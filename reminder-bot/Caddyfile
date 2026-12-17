@@ -1,0 +1,19 @@
+# Caddy tự xin và gia hạn chứng chỉ HTTPS cho domain trong biến BOT_DOMAIN (vd bot.tenmien.com).
+{$BOT_DOMAIN} {
+    # Chỉ mở các đường dẫn cần thiết ra Internet
+    @public path / /privacy.html /app /app/* /api/auth/* /api/app/* /webhook/* /actuator/health /p/* /api/share/* /zalo/oauth/*
+    handle @public {
+        request_body {
+            max_size 2MB
+        }
+        header {
+            X-Content-Type-Options nosniff
+            Referrer-Policy no-referrer
+            Strict-Transport-Security "max-age=31536000"
+        }
+        reverse_proxy app:8080
+    }
+    handle {
+        respond 404
+    }
+}

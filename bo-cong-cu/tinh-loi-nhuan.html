@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính Lợi Nhuận & Định Giá</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --brand:#2563eb; --line:#e4e7ec; --good:#059669; --bad:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  .top { max-width:1100px; margin:0 auto; padding:20px; display:flex; align-items:center; gap:12px; }
+  .top a { color:var(--brand); text-decoration:none; font-size:14px; }
+  h1 { font-size:24px; margin:0; flex:1; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px 40px; display:grid; grid-template-columns:1.1fr 1fr; gap:18px; }
+  @media (max-width:820px){ .wrap { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  h2 { font-size:16px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:15px; font-family:inherit; }
+  input:focus, select:focus { outline:2px solid #bfdbfe; border-color:var(--brand); }
+  .sec { margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:14px; font-family:inherit; }
+  button.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .big { font-size:34px; font-weight:700; margin:4px 0; }
+  .pos { color:var(--good); } .neg { color:var(--bad); }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  td { padding:7px 0; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  .kpi { background:var(--bg); border-radius:10px; padding:12px; }
+  .kpi span { display:block; font-size:12.5px; color:var(--muted); }
+  .kpi b { font-size:18px; }
+  .note { font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.5; }
+  .bar { height:14px; border-radius:7px; overflow:hidden; display:flex; background:var(--bg); margin:10px 0 4px; }
+  .bar div { height:100%; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Bộ công cụ</a><h1>📈 Tính lợi nhuận & định giá</h1></div>
+<div class="wrap">
+  <div class="card">
+    <div class="row">
+      <select id="preset" style="flex:1"></select>
+      <button id="savePreset">Lưu cấu hình phí</button>
+      <button id="delPreset">Xóa</button>
+    </div>
+    <h2>Sản phẩm</h2>
+    <div class="grid">
+      <div><label>Giá bán (đ)</label><input id="price" inputmode="numeric" value="199.000"></div>
+      <div><label>Giá vốn / nhập hàng (đ)</label><input id="cost" inputmode="numeric" value="85.000"></div>
+      <div><label>Đóng gói (đ/đơn)</label><input id="pack" inputmode="numeric" value="3.000"></div>
+      <div><label>Voucher shop tài trợ (đ/đơn)</label><input id="voucher" inputmode="numeric" value="10.000"></div>
+    </div>
+    <div class="sec">
+      <h2>Phí & thuế (có thể chỉnh theo biểu phí bạn đang chịu)</h2>
+      <div class="grid">
+        <div><label>Phí cố định / hoa hồng (%)</label><input id="fFixed" inputmode="decimal"></div>
+        <div><label>Phí thanh toán (%)</label><input id="fPay" inputmode="decimal"></div>
+        <div><label>Phí dịch vụ / chương trình (%)</label><input id="fSvc" inputmode="decimal"></div>
+        <div><label>Phí khác cố định (đ/đơn)</label><input id="fFlat" inputmode="numeric"></div>
+        <div><label>Thuế khoán trên doanh thu (%)</label><input id="tax" inputmode="decimal"></div>
+        <div><label>Quảng cáo (% doanh thu)</label><input id="ads" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Mục tiêu</h2>
+      <div class="grid">
+        <div><label>Biên lợi nhuận mong muốn (%)</label><input id="target" inputmode="decimal" value="20"></div>
+        <div><label>Lợi nhuận mục tiêu / tháng (đ)</label><input id="monthly" inputmode="numeric" value="20.000.000"></div>
+      </div>
+    </div>
+    <p class="note">⚠️ Các cấu hình mẫu chỉ để minh họa. Biểu phí của từng sàn và mức thuế thay đổi theo thời gian, ngành hàng — hãy nhập đúng số bạn đang chịu rồi bấm “Lưu cấu hình phí”.</p>
+  </div>
+
+  <div class="card">
+    <h2>Kết quả mỗi đơn</h2>
+    <div style="color:var(--muted);font-size:13px">Lợi nhuận ròng / đơn</div>
+    <div class="big" id="profit">0 đ</div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="kpis">
+      <div class="kpi"><span>Biên lợi nhuận</span><b id="margin">–</b></div>
+      <div class="kpi"><span>Lãi trên vốn (ROI)</span><b id="roi">–</b></div>
+      <div class="kpi"><span>Giá hòa vốn</span><b id="breakeven">–</b></div>
+      <div class="kpi"><span id="suggestLbl">Giá nên bán</span><b id="suggest">–</b></div>
+    </div>
+    <table id="detail"></table>
+    <div class="kpi" style="margin-top:14px"><span>Số đơn cần bán mỗi tháng để đạt mục tiêu</span><b id="orders">–</b></div>
+    <p class="note">Công thức: Doanh thu thực = Giá bán − Voucher. Các khoản % tính trên doanh thu thực. Lợi nhuận = Doanh thu thực − phí % − giá vốn − đóng gói − phí cố định.</p>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => (isFinite(n) ? Math.round(n).toLocaleString('vi-VN') : '–') + ' đ';
+const num = id => { const v = $(id).value.replace(/\./g,'').replace(',', '.').replace(/[^\d.-]/g,''); return parseFloat(v) || 0; };
+const pct = id => parseFloat($(id).value.replace(',', '.')) || 0;
+
+const DEFAULT_PRESETS = {
+  'Sàn TMĐT (mẫu)':      { fFixed:10, fPay:5, fSvc:4, fFlat:0, tax:1.5, ads:8 },
+  'Website riêng (mẫu)': { fFixed:0,  fPay:2, fSvc:0, fFlat:0, tax:1.5, ads:15 },
+  'Facebook/Zalo (mẫu)': { fFixed:0,  fPay:0, fSvc:0, fFlat:0, tax:1.5, ads:12 },
+};
+const FEE_FIELDS = ['fFixed','fPay','fSvc','fFlat','tax','ads'];
+let presets = JSON.parse(localStorage.getItem('lnPresets') || 'null') || DEFAULT_PRESETS;
+
+function renderPresets(sel) {
+  $('preset').innerHTML = Object.keys(presets).map(k => `<option>${k.replace(/</g,'&lt;')}</option>`).join('');
+  if (sel) $('preset').value = sel;
+}
+function applyPreset() {
+  const p = presets[$('preset').value]; if (!p) return;
+  FEE_FIELDS.forEach(f => $(f).value = f === 'fFlat' ? Number(p[f]).toLocaleString('vi-VN') : p[f]);
+  calc();
+}
+$('preset').onchange = applyPreset;
+$('savePreset').onclick = () => {
+  const name = prompt('Tên cấu hình (ví dụ: Shop của tôi trên sàn X):', $('preset').value);
+  if (!name) return;
+  presets[name] = Object.fromEntries(FEE_FIELDS.map(f => [f, f === 'fFlat' ? num(f) : pct(f)]));
+  localStorage.setItem('lnPresets', JSON.stringify(presets));
+  renderPresets(name);
+};
+$('delPreset').onclick = () => {
+  const k = $('preset').value;
+  if (Object.keys(presets).length <= 1 || !confirm(`Xóa cấu hình "${k}"?`)) return;
+  delete presets[k]; localStorage.setItem('lnPresets', JSON.stringify(presets));
+  renderPresets(); applyPreset();
+};
+
+// Định dạng số khi rời ô tiền
+document.querySelectorAll('input[inputmode=numeric]').forEach(el => {
+  el.addEventListener('blur', () => { el.value = num(el.id).toLocaleString('vi-VN'); });
+});
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', calc));
+
+function calc() {
+  const price = num('price'), cost = num('cost'), pack = num('pack'), voucher = num('voucher'), flat = num('fFlat');
+  const rev = price - voucher;
+  const parts = [
+    ['Phí cố định', pct('fFixed'), '#f59e0b'],
+    ['Phí thanh toán', pct('fPay'), '#ef4444'],
+    ['Phí dịch vụ', pct('fSvc'), '#ec4899'],
+    ['Thuế', pct('tax'), '#8b5cf6'],
+    ['Quảng cáo', pct('ads'), '#06b6d4'],
+  ];
+  const totalPct = parts.reduce((s,p) => s + p[1], 0) / 100;
+  const feeMoney = rev * totalPct;
+  const fixedCost = cost + pack + flat;
+  const profit = rev - feeMoney - fixedCost;
+  const margin = rev > 0 ? profit / rev : NaN;
+
+  $('profit').textContent = fmt(profit);
+  $('profit').className = 'big ' + (profit >= 0 ? 'pos' : 'neg');
+  $('margin').textContent = isFinite(margin) ? (margin*100).toFixed(1) + '%' : '–';
+  $('roi').textContent = fixedCost > 0 ? (profit/fixedCost*100).toFixed(1) + '%' : '–';
+
+  const be = totalPct < 1 ? fixedCost / (1 - totalPct) + voucher : NaN;
+  $('breakeven').textContent = fmt(be);
+  const t = pct('target') / 100;
+  $('suggestLbl').textContent = `Giá nên bán (biên ${pct('target')}%)`;
+  const sug = (1 - totalPct - t) > 0 ? fixedCost / (1 - totalPct - t) + voucher : NaN;
+  // làm tròn lên bội số 1.000 cho đẹp
+  $('suggest').textContent = isFinite(sug) ? fmt(Math.ceil(sug/1000)*1000) : 'Không khả thi';
+
+  const rows = [
+    ['Giá bán', price], ['− Voucher shop', -voucher], ['= Doanh thu thực', rev],
+    ...parts.filter(p => p[1]).map(p => [`− ${p[0]} (${p[1]}%)`, -rev*p[1]/100]),
+    ['− Giá vốn', -cost], ['− Đóng gói', -pack],
+    ...(flat ? [['− Phí khác cố định', -flat]] : []),
+    ['= Lợi nhuận ròng', profit],
+  ];
+  $('detail').innerHTML = rows.map(([k,v]) => `<tr><td${k.startsWith('=')?' style="font-weight:600"':''}>${k}</td><td>${fmt(v)}</td></tr>`).join('');
+
+  // Thanh phân bổ giá bán
+  const segs = [['Giá vốn+đóng gói', cost+pack+flat, '#64748b'], ...parts.map(p => [p[0], rev*p[1]/100, p[2]]), ['Voucher', voucher, '#a3a3a3'], ['Lợi nhuận', Math.max(profit,0), '#10b981']];
+  const tot = segs.reduce((s,x) => s + Math.max(x[1],0), 0) || 1;
+  $('bar').innerHTML = segs.map(s => s[1] > 0 ? `<div title="${s[0]}: ${fmt(s[1])}" style="width:${s[1]/tot*100}%;background:${s[2]}"></div>` : '').join('');
+  $('legend').innerHTML = segs.filter(s => s[1] > 0).map(s => `<span><i style="background:${s[2]}"></i>${s[0]}</span>`).join('');
+
+  const monthly = num('monthly');
+  $('orders').textContent = profit > 0 ? Math.ceil(monthly / profit).toLocaleString('vi-VN') + ' đơn  (~' + Math.ceil(monthly/profit/30) + ' đơn/ngày)' : 'Đang lỗ — cần tăng giá hoặc giảm chi phí';
+}
+
+renderPresets(); applyPreset();
+</script>
+</body>
+</html>

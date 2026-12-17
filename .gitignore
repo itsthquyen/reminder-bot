@@ -1,0 +1,4 @@
+reminder-bot/.env
+reminder-bot/data/
+reminder-bot/target/
+*.log

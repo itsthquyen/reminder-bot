@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tiến độ nhóm</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --line:#e4e7ec;
+          --open:#2563eb; --late:#dc2626; --done:#059669; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 48px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .stat b { display:block; font-size:26px; }
+  .stat.done b { color:var(--done); } .stat.open b { color:var(--open); } .stat.late b { color:var(--late); }
+  .bar { height:10px; border-radius:5px; background:var(--line); overflow:hidden; display:flex; margin-bottom:18px; }
+  .bar div { height:100%; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--open);
+       border-radius:10px; padding:12px 14px; margin-bottom:8px; }
+  li.overdue { border-left-color:var(--late); } li.done { border-left-color:var(--done); opacity:.75; }
+  li.done .title { text-decoration:line-through; }
+  .title { font-weight:600; } .meta { color:var(--muted); font-size:13px; margin-top:3px; }
+  .tag { font-size:12px; font-weight:600; margin-left:6px; }
+  .overdue .tag { color:var(--late); } .done .tag { color:var(--done); }
+  .empty, .error { text-align:center; padding:40px 10px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="group">Đang tải…</h1>
+  <div class="muted" id="updated"></div>
+  <div class="stats">
+    <div class="stat done"><span class="muted">Xong (7 ngày)</span><b id="sDone">–</b></div>
+    <div class="stat open"><span class="muted">Đang làm</span><b id="sOpen">–</b></div>
+    <div class="stat late"><span class="muted">Trễ hạn</span><b id="sLate">–</b></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <ul id="list"></ul>
+  <p class="muted" style="text-align:center;margin-top:24px">Tự cập nhật mỗi phút · Link hết hạn sau 7 ngày kể từ khi tạo</p>
+</main>
+<script>
+  const token = location.pathname.split('/').filter(Boolean).pop();
+  const $ = id => document.getElementById(id);
+  const LABEL = { open: '', overdue: 'TRỄ HẠN', done: 'XONG' };
+
+  function render(d) {
+    document.title = 'Tiến độ — ' + d.group;
+    $('group').textContent = '📊 ' + d.group;
+    $('updated').textContent = 'Cập nhật: ' + d.updatedAt;
+    $('sDone').textContent = d.done; $('sOpen').textContent = d.open; $('sLate').textContent = d.overdue;
+    const total = d.done + d.open + d.overdue || 1;
+    $('bar').innerHTML = '';
+    [['done', d.done, 'var(--done)'], ['open', d.open, 'var(--open)'], ['late', d.overdue, 'var(--late)']]
+      .forEach(([, n, c]) => { if (n) { const s = document.createElement('div');
+        s.style.width = (n / total * 100) + '%'; s.style.background = c; $('bar').appendChild(s); } });
+    const ul = $('list'); ul.innerHTML = '';
+    if (!d.tasks.length) { ul.innerHTML = '<li class="empty">Chưa có việc nào. Giao việc trong nhóm bằng /giao</li>'; return; }
+    for (const t of d.tasks) {
+      const li = document.createElement('li'); li.className = t.status;
+      const title = document.createElement('div'); title.className = 'title';
+      title.textContent = '#' + t.id + ' ' + t.title;
+      if (LABEL[t.status]) { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = LABEL[t.status]; title.appendChild(tag); }
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = '👤 ' + t.assignee + (t.deadline ? '  ·  ⏰ ' + t.deadline : '');
+      li.append(title, meta); ul.appendChild(li);
+    }
+  }
+
+  async function load() {
+    try {
+      const r = await fetch('/api/share/' + encodeURIComponent(token), { cache: 'no-store' });
+      if (r.status === 404) { $('group').textContent = 'Link không tồn tại hoặc đã hết hạn';
+        $('list').innerHTML = '<li class="error">Gõ /web trong nhóm để tạo link mới.</li>'; return false; }
+      render(await r.json()); return true;
+    } catch (e) { $('updated').textContent = 'Không tải được dữ liệu, sẽ thử lại…'; return true; }
+  }
+  load().then(ok => { if (ok) setInterval(load, 60000); });
+</script>
+</body>
+</html>

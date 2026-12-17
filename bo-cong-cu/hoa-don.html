@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo Hóa Đơn / Báo Giá</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --brand:#2563eb; --line:#e4e7ec; --accent:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  .top { max-width:1300px; margin:0 auto; padding:20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .top a { color:var(--brand); text-decoration:none; font-size:14px; }
+  h1 { font-size:24px; margin:0; flex:1; }
+  .wrap { max-width:1300px; margin:0 auto; padding:0 20px 40px; display:grid; grid-template-columns:440px 1fr; gap:18px; align-items:start; }
+  @media (max-width:980px){ .wrap { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  details { border-bottom:1px solid var(--line); padding:10px 0; }
+  details:last-child { border:none; }
+  summary { cursor:pointer; font-weight:600; font-size:15px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .full { grid-column:1/-1; }
+  label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:3px; }
+  input, select, textarea { width:100%; padding:8px 9px; border:1px solid var(--line); border-radius:8px; font-size:14px; font-family:inherit; }
+  textarea { resize:vertical; min-height:56px; }
+  button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:14px; font-family:inherit; }
+  button.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .item { display:grid; grid-template-columns:1fr 60px 52px 100px 28px; gap:6px; margin-top:6px; }
+  .item button { padding:0; color:#dc2626; }
+  /* ---- Hóa đơn ---- */
+  .paper { background:#fff; border:1px solid var(--line); border-radius:6px; padding:44px 48px; min-height:1000px; box-shadow:0 8px 24px rgba(16,24,40,.06); font-size:14px; }
+  .inv-head { display:flex; justify-content:space-between; gap:20px; padding-bottom:18px; border-bottom:3px solid var(--accent); }
+  .inv-head img { max-height:70px; max-width:180px; margin-bottom:8px; }
+  .shop-name { font-size:20px; font-weight:700; color:var(--accent); }
+  .muted { color:var(--muted); line-height:1.55; }
+  .inv-title { text-align:right; }
+  .inv-title h2 { margin:0; font-size:26px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); }
+  .meta { display:flex; justify-content:space-between; margin:22px 0; gap:20px; }
+  .meta h4 { margin:0 0 4px; font-size:12px; text-transform:uppercase; color:var(--muted); letter-spacing:.5px; }
+  table.items { width:100%; border-collapse:collapse; }
+  table.items th { background:var(--accent); color:#fff; padding:9px 8px; font-size:12.5px; text-align:left; }
+  table.items td { padding:9px 8px; border-bottom:1px solid var(--line); }
+  .r { text-align:right; } .c { text-align:center; }
+  .totals { margin-left:auto; width:320px; margin-top:14px; }
+  .totals div { display:flex; justify-content:space-between; padding:5px 0; }
+  .totals .grand { border-top:2px solid var(--accent); margin-top:6px; padding-top:10px; font-size:18px; font-weight:700; color:var(--accent); }
+  .words { margin-top:14px; font-style:italic; }
+  .foot { display:flex; justify-content:space-between; margin-top:28px; gap:20px; }
+  .sign { text-align:center; width:220px; }
+  .sign .space { height:80px; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; }
+    .top, .form { display:none !important; }
+    .wrap { display:block; padding:0; max-width:none; }
+    .paper { border:none; box-shadow:none; padding:0; min-height:0; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html">← Bộ công cụ</a><h1>🧾 Tạo hóa đơn / báo giá</h1>
+  <button id="newBtn">+ Hóa đơn mới</button>
+  <button class="primary" onclick="window.print()">🖨️ In / Lưu PDF</button>
+</div>
+<div class="wrap">
+  <div class="card form">
+    <details open><summary>Thông tin chứng từ</summary>
+      <div class="grid">
+        <div><label>Loại</label><select id="type"><option>Hóa đơn bán hàng</option><option>Báo giá</option><option>Phiếu thu</option><option>Phiếu giao hàng</option></select></div>
+        <div><label>Số</label><input id="no"></div>
+        <div><label>Ngày</label><input id="date" type="date"></div>
+        <div><label>Màu chủ đạo</label><input id="color" type="color" value="#2563eb" style="padding:2px;height:36px"></div>
+      </div>
+    </details>
+    <details><summary>Cửa hàng của bạn (tự lưu)</summary>
+      <div class="grid">
+        <div class="full"><label>Logo</label><input id="logo" type="file" accept="image/*"></div>
+        <div class="full"><label>Tên cửa hàng / công ty</label><input id="sName" data-save></div>
+        <div class="full"><label>Địa chỉ</label><input id="sAddr" data-save></div>
+        <div><label>Điện thoại</label><input id="sPhone" data-save></div>
+        <div><label>Email / Website</label><input id="sEmail" data-save></div>
+        <div><label>Mã số thuế</label><input id="sTax" data-save></div>
+        <div><label>Người lập</label><input id="sSigner" data-save></div>
+        <div class="full"><label>Thông tin chuyển khoản</label><textarea id="sBank" data-save placeholder="Ngân hàng ... – STK ... – Chủ TK ..."></textarea></div>
+      </div>
+    </details>
+    <details open><summary>Khách hàng</summary>
+      <div class="grid">
+        <div class="full"><label>Tên khách hàng</label><input id="cName"></div>
+        <div><label>Điện thoại</label><input id="cPhone"></div>
+        <div><label>Email</label><input id="cEmail"></div>
+        <div class="full"><label>Địa chỉ</label><input id="cAddr"></div>
+      </div>
+    </details>
+    <details open><summary>Hàng hóa / dịch vụ</summary>
+      <div class="item" style="font-size:12px;color:var(--muted)"><span>Tên</span><span>ĐVT</span><span>SL</span><span>Đơn giá</span><span></span></div>
+      <div id="items"></div>
+      <button id="addItem" style="margin-top:8px">+ Thêm dòng</button>
+      <div class="grid">
+        <div><label>Giảm giá</label><input id="disc" value="0"></div>
+        <div><label>Kiểu giảm</label><select id="discType"><option value="vnd">đ</option><option value="pct">%</option></select></div>
+        <div><label>Phí vận chuyển (đ)</label><input id="ship" value="0"></div>
+        <div><label>Thuế VAT (%)</label><input id="vat" value="0"></div>
+        <div class="full"><label>Ghi chú</label><textarea id="note">Cảm ơn quý khách đã mua hàng!</textarea></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="paper" id="paper"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toNum = v => parseFloat(String(v).replace(/\./g,'').replace(',', '.').replace(/[^\d.-]/g,'')) || 0;
+const money = n => Math.round(n).toLocaleString('vi-VN') + ' đ';
+
+/* ---------- Đọc số thành chữ ---------- */
+const CS = ['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+function doc3(n, full) {
+  const tr = Math.floor(n/100), ch = Math.floor(n%100/10), dv = n%10, w = [];
+  if (full || tr > 0) w.push(CS[tr], 'trăm');
+  if (ch > 1) { w.push(CS[ch], 'mươi'); if (dv === 1) w.push('mốt'); else if (dv === 5) w.push('lăm'); else if (dv) w.push(CS[dv]); }
+  else if (ch === 1) { w.push('mười'); if (dv === 5) w.push('lăm'); else if (dv) w.push(CS[dv]); }
+  else if (dv) { if (full || tr > 0) w.push('lẻ'); w.push(CS[dv]); }
+  return w.join(' ');
+}
+function docSo(n) {
+  n = Math.round(Math.abs(n));
+  if (!n) return 'Không đồng';
+  const U = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ', 'triệu tỷ'], g = [];
+  while (n > 0) { g.push(n % 1000); n = Math.floor(n/1000); }
+  const out = [];
+  for (let i = g.length-1; i >= 0; i--) {
+    if (!g[i]) continue;
+    out.push(doc3(g[i], out.length > 0), U[i]);
+  }
+  const s = out.filter(Boolean).join(' ');
+  return s.charAt(0).toUpperCase() + s.slice(1) + ' đồng';
+}
+
+/* ---------- Dòng hàng ---------- */
+function addItem(d = {name:'', unit:'cái', qty:1, price:0}) {
+  const row = document.createElement('div'); row.className = 'item';
+  row.innerHTML = `<input class="n" placeholder="Tên sản phẩm"><input class="u"><input class="q" inputmode="decimal"><input class="p" inputmode="numeric"><button title="Xóa">✕</button>`;
+  row.querySelector('.n').value = d.name; row.querySelector('.u').value = d.unit;
+  row.querySelector('.q').value = d.qty; row.querySelector('.p').value = Number(d.price).toLocaleString('vi-VN');
+  row.querySelector('button').onclick = () => { row.remove(); render(); };
+  row.querySelector('.p').addEventListener('blur', e => e.target.value = toNum(e.target.value).toLocaleString('vi-VN'));
+  row.addEventListener('input', render);
+  $('items').appendChild(row);
+}
+const items = () => [...$('items').children].map(r => ({
+  name: r.querySelector('.n').value, unit: r.querySelector('.u').value,
+  qty: parseFloat(r.querySelector('.q').value.replace(',', '.')) || 0, price: toNum(r.querySelector('.p').value)
+})).filter(i => i.name || i.price);
+
+/* ---------- Lưu thông tin cửa hàng ---------- */
+const shop = JSON.parse(localStorage.getItem('hdShop') || '{}');
+document.querySelectorAll('[data-save]').forEach(el => {
+  el.value = shop[el.id] || '';
+  el.addEventListener('input', () => { shop[el.id] = el.value; localStorage.setItem('hdShop', JSON.stringify(shop)); });
+});
+$('color').value = shop.color || '#2563eb';
+$('color').addEventListener('input', () => { shop.color = $('color').value; localStorage.setItem('hdShop', JSON.stringify(shop)); });
+$('logo').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { shop.logo = rd.result; try { localStorage.setItem('hdShop', JSON.stringify(shop)); } catch { alert('Logo quá lớn để lưu, hãy dùng ảnh nhỏ hơn 1MB.'); } render(); };
+  rd.readAsDataURL(f);
+};
+
+function nextNo() {
+  const n = (parseInt(localStorage.getItem('hdCounter') || '0') + 1);
+  return 'HD' + new Date().getFullYear() + '-' + String(n).padStart(4, '0');
+}
+// Bấm "Hóa đơn mới" = đánh dấu số hiện tại đã dùng, chuyển sang số kế tiếp
+function newInvoice() {
+  localStorage.setItem('hdCounter', String(parseInt(localStorage.getItem('hdCounter') || '0') + 1));
+  $('no').value = nextNo();
+  $('date').valueAsDate = new Date();
+  ['cName','cPhone','cEmail','cAddr'].forEach(id => $(id).value = '');
+  $('items').innerHTML = ''; addItem(); render();
+}
+$('newBtn').onclick = newInvoice;
+$('addItem').onclick = () => { addItem(); render(); };
+
+/* ---------- Vẽ hóa đơn ---------- */
+function render() {
+  document.documentElement.style.setProperty('--accent', $('color').value);
+  const its = items();
+  const sub = its.reduce((s,i) => s + i.qty*i.price, 0);
+  const discV = $('discType').value === 'pct' ? sub * toNum($('disc').value) / 100 : toNum($('disc').value);
+  const ship = toNum($('ship').value);
+  const vatPct = parseFloat($('vat').value.replace(',', '.')) || 0;
+  const vat = (sub - discV) * vatPct / 100;
+  const total = sub - discV + vat + ship;
+  const [yy, mm, dd] = ($('date').value || new Date().toISOString().slice(0,10)).split('-').map(Number);
+  const d = new Date(yy, mm - 1, dd);
+  const S = id => esc($(id).value);
+
+  $('paper').innerHTML = `
+    <div class="inv-head">
+      <div>
+        ${shop.logo ? `<img src="${shop.logo}" alt="logo">` : ''}
+        <div class="shop-name">${S('sName') || 'Tên cửa hàng của bạn'}</div>
+        <div class="muted">${S('sAddr')}${S('sPhone') ? '<br>ĐT: ' + S('sPhone') : ''}${S('sEmail') ? ' · ' + S('sEmail') : ''}${S('sTax') ? '<br>MST: ' + S('sTax') : ''}</div>
+      </div>
+      <div class="inv-title">
+        <h2>${S('type')}</h2>
+        <div class="muted">Số: <b>${S('no')}</b><br>Ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><h4>Khách hàng</h4><b>${S('cName') || '—'}</b><div class="muted">${S('cAddr')}${S('cPhone') ? '<br>ĐT: ' + S('cPhone') : ''}${S('cEmail') ? '<br>' + S('cEmail') : ''}</div></div>
+    </div>
+    <table class="items">
+      <thead><tr><th class="c" style="width:40px">STT</th><th>Hàng hóa / dịch vụ</th><th class="c">ĐVT</th><th class="r">SL</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th></tr></thead>
+      <tbody>${its.map((i,k) => `<tr><td class="c">${k+1}</td><td>${esc(i.name)}</td><td class="c">${esc(i.unit)}</td><td class="r">${i.qty.toLocaleString('vi-VN')}</td><td class="r">${money(i.price)}</td><td class="r">${money(i.qty*i.price)}</td></tr>`).join('') || '<tr><td colspan="6" class="c muted">Chưa có dòng hàng</td></tr>'}</tbody>
+    </table>
+    <div class="totals">
+      <div><span>Cộng tiền hàng</span><span>${money(sub)}</span></div>
+      ${discV ? `<div><span>Giảm giá${$('discType').value==='pct' ? ' (' + toNum($('disc').value) + '%)' : ''}</span><span>− ${money(discV)}</span></div>` : ''}
+      ${vatPct ? `<div><span>Thuế VAT (${vatPct}%)</span><span>${money(vat)}</span></div>` : ''}
+      ${ship ? `<div><span>Phí vận chuyển</span><span>${money(ship)}</span></div>` : ''}
+      <div class="grand"><span>TỔNG CỘNG</span><span>${money(total)}</span></div>
+    </div>
+    <div class="words">Bằng chữ: <b>${docSo(total)}</b>.</div>
+    ${S('sBank') ? `<div style="margin-top:18px"><h4 style="margin:0 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase">Thông tin thanh toán</h4><div style="white-space:pre-line">${S('sBank')}</div></div>` : ''}
+    ${S('note') ? `<div class="muted" style="margin-top:14px;white-space:pre-line">${S('note')}</div>` : ''}
+    <div class="foot">
+      <div class="sign"><b>Khách hàng</b><div class="muted">(Ký, ghi rõ họ tên)</div><div class="space"></div></div>
+      <div class="sign"><b>Người lập</b><div class="muted">(Ký, ghi rõ họ tên)</div><div class="space"></div>${S('sSigner')}</div>
+    </div>`;
+}
+document.querySelector('.form').addEventListener('input', render);
+document.querySelector('.form').addEventListener('change', render);
+
+// Khởi tạo với dữ liệu mẫu
+$('no').value = nextNo(); $('date').valueAsDate = new Date();
+addItem({name:'Áo thun cotton basic', unit:'cái', qty:2, price:150000});
+addItem({name:'Quần jean slim fit', unit:'cái', qty:1, price:390000});
+render();
+</script>
+</body>
+</html>

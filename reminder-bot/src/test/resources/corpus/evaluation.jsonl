@@ -1,0 +1,120 @@
+{"id":"money-16-0","turns":["đi grab hết 13k nha"],"intent":"expense","slots":{"amount":13000},"writes":1}
+{"id":"money-17-0","turns":["thưởng 1 triệu rưỡi"],"intent":"income","slots":{"amount":1500000},"writes":1}
+{"id":"money-18-0","turns":["mua 2 lít xăng hết 13k"],"intent":"expense","slots":{"amount":13000},"writes":1}
+{"id":"money-19-0","turns":["tôi nợ Bảo 1tr060k"],"intent":"debt","slots":{"amount":1060000,"person":"Bảo"},"writes":1}
+{"id":"schedule-12-0","turns":["nhắc tôi tưới cây ngaymai 6h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":6,"minute":30},"writes":1}
+{"id":"schedule-13-0","turns":["nhac toi 13 min nua tưới cây"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":13},"writes":1}
+{"id":"schedule-14-0","turns":["nhắc tớ tưới cây mai 6hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":6,"minute":30},"writes":1}
+{"id":"follow-08-0","turns":["ăn sáng 35k","à nhầm 13k thôi","đồng ý"],"intent":"expense","slots":{"amount":13000},"writes":1}
+{"id":"follow-09-0","turns":["tôi đang nợ Bảo 1tr","trả Bảo 13k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":987000},"writes":2}
+{"id":"negative-08-0","turns":["hổng mua bánh 13k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-0","turns":["chi 1 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-0","turns":["ghi: lịch học phòng B13","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-1","turns":["đi grab hết 14k nha"],"intent":"expense","slots":{"amount":14000},"writes":1}
+{"id":"money-17-1","turns":["thưởng 2 triệu rưỡi"],"intent":"income","slots":{"amount":2500000},"writes":1}
+{"id":"money-18-1","turns":["mua 2 lít xăng hết 14k"],"intent":"expense","slots":{"amount":14000},"writes":1}
+{"id":"money-19-1","turns":["tôi nợ Như 2tr060k"],"intent":"debt","slots":{"amount":2060000,"person":"Như"},"writes":1}
+{"id":"schedule-12-1","turns":["nhắc tôi đón con ngaymai 7h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":7,"minute":30},"writes":1}
+{"id":"schedule-13-1","turns":["nhac toi 14 min nua đón con"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":14},"writes":1}
+{"id":"schedule-14-1","turns":["nhắc tớ đón con mai 7hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":7,"minute":30},"writes":1}
+{"id":"follow-08-1","turns":["ăn sáng 35k","à nhầm 14k thôi","đồng ý"],"intent":"expense","slots":{"amount":14000},"writes":1}
+{"id":"follow-09-1","turns":["tôi đang nợ Như 1tr","trả Như 14k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":986000},"writes":2}
+{"id":"negative-08-1","turns":["hổng mua bánh 14k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-1","turns":["chi 2 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-1","turns":["ghi: lịch học phòng B14","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-2","turns":["đi grab hết 15k nha"],"intent":"expense","slots":{"amount":15000},"writes":1}
+{"id":"money-17-2","turns":["thưởng 3 triệu rưỡi"],"intent":"income","slots":{"amount":3500000},"writes":1}
+{"id":"money-18-2","turns":["mua 2 lít xăng hết 15k"],"intent":"expense","slots":{"amount":15000},"writes":1}
+{"id":"money-19-2","turns":["tôi nợ chị Hồng 3tr060k"],"intent":"debt","slots":{"amount":3060000,"person":"chị Hồng"},"writes":1}
+{"id":"schedule-12-2","turns":["nhắc tôi đóng tiền điện ngaymai 8h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":8,"minute":30},"writes":1}
+{"id":"schedule-13-2","turns":["nhac toi 15 min nua đóng tiền điện"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":15},"writes":1}
+{"id":"schedule-14-2","turns":["nhắc tớ đóng tiền điện mai 8hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":8,"minute":30},"writes":1}
+{"id":"follow-08-2","turns":["ăn sáng 35k","à nhầm 15k thôi","đồng ý"],"intent":"expense","slots":{"amount":15000},"writes":1}
+{"id":"follow-09-2","turns":["tôi đang nợ chị Hồng 1tr","trả chị Hồng 15k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":985000},"writes":2}
+{"id":"negative-08-2","turns":["hổng mua bánh 15k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-2","turns":["chi 3 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-2","turns":["ghi: lịch học phòng B15","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-3","turns":["đi grab hết 16k nha"],"intent":"expense","slots":{"amount":16000},"writes":1}
+{"id":"money-17-3","turns":["thưởng 4 triệu rưỡi"],"intent":"income","slots":{"amount":4500000},"writes":1}
+{"id":"money-18-3","turns":["mua 2 lít xăng hết 16k"],"intent":"expense","slots":{"amount":16000},"writes":1}
+{"id":"money-19-3","turns":["tôi nợ Hải 4tr060k"],"intent":"debt","slots":{"amount":4060000,"person":"Hải"},"writes":1}
+{"id":"schedule-12-3","turns":["nhắc tôi họp tổ ngaymai 9h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":9,"minute":30},"writes":1}
+{"id":"schedule-13-3","turns":["nhac toi 16 min nua họp tổ"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":16},"writes":1}
+{"id":"schedule-14-3","turns":["nhắc tớ họp tổ mai 9hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":9,"minute":30},"writes":1}
+{"id":"follow-08-3","turns":["ăn sáng 35k","à nhầm 16k thôi","đồng ý"],"intent":"expense","slots":{"amount":16000},"writes":1}
+{"id":"follow-09-3","turns":["tôi đang nợ Hải 1tr","trả Hải 16k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":984000},"writes":2}
+{"id":"negative-08-3","turns":["hổng mua bánh 16k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-3","turns":["chi 4 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-3","turns":["ghi: lịch học phòng B16","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-4","turns":["đi grab hết 17k nha"],"intent":"expense","slots":{"amount":17000},"writes":1}
+{"id":"money-17-4","turns":["thưởng 5 triệu rưỡi"],"intent":"income","slots":{"amount":5500000},"writes":1}
+{"id":"money-18-4","turns":["mua 2 lít xăng hết 17k"],"intent":"expense","slots":{"amount":17000},"writes":1}
+{"id":"money-19-4","turns":["tôi nợ Hạnh 5tr060k"],"intent":"debt","slots":{"amount":5060000,"person":"Hạnh"},"writes":1}
+{"id":"schedule-12-4","turns":["nhắc tôi kiểm tra vé ngaymai 10h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":10,"minute":30},"writes":1}
+{"id":"schedule-13-4","turns":["nhac toi 17 min nua kiểm tra vé"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":17},"writes":1}
+{"id":"schedule-14-4","turns":["nhắc tớ kiểm tra vé mai 10hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":10,"minute":30},"writes":1}
+{"id":"follow-08-4","turns":["ăn sáng 35k","à nhầm 17k thôi","đồng ý"],"intent":"expense","slots":{"amount":17000},"writes":1}
+{"id":"follow-09-4","turns":["tôi đang nợ Hạnh 1tr","trả Hạnh 17k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":983000},"writes":2}
+{"id":"negative-08-4","turns":["hổng mua bánh 17k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-4","turns":["chi 5 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-4","turns":["ghi: lịch học phòng B17","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-5","turns":["đi grab hết 18k nha"],"intent":"expense","slots":{"amount":18000},"writes":1}
+{"id":"money-17-5","turns":["thưởng 6 triệu rưỡi"],"intent":"income","slots":{"amount":6500000},"writes":1}
+{"id":"money-18-5","turns":["mua 2 lít xăng hết 18k"],"intent":"expense","slots":{"amount":18000},"writes":1}
+{"id":"money-19-5","turns":["tôi nợ Duy 6tr060k"],"intent":"debt","slots":{"amount":6060000,"person":"Duy"},"writes":1}
+{"id":"schedule-12-5","turns":["nhắc tôi tập yoga ngaymai 11h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":11,"minute":30},"writes":1}
+{"id":"schedule-13-5","turns":["nhac toi 18 min nua tập yoga"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":18},"writes":1}
+{"id":"schedule-14-5","turns":["nhắc tớ tập yoga mai 11hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":11,"minute":30},"writes":1}
+{"id":"follow-08-5","turns":["ăn sáng 35k","à nhầm 18k thôi","đồng ý"],"intent":"expense","slots":{"amount":18000},"writes":1}
+{"id":"follow-09-5","turns":["tôi đang nợ Duy 1tr","trả Duy 18k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":982000},"writes":2}
+{"id":"negative-08-5","turns":["hổng mua bánh 18k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-5","turns":["chi 6 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-5","turns":["ghi: lịch học phòng B18","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-6","turns":["đi grab hết 19k nha"],"intent":"expense","slots":{"amount":19000},"writes":1}
+{"id":"money-17-6","turns":["thưởng 7 triệu rưỡi"],"intent":"income","slots":{"amount":7500000},"writes":1}
+{"id":"money-18-6","turns":["mua 2 lít xăng hết 19k"],"intent":"expense","slots":{"amount":19000},"writes":1}
+{"id":"money-19-6","turns":["tôi nợ anh Tú 7tr060k"],"intent":"debt","slots":{"amount":7060000,"person":"anh Tú"},"writes":1}
+{"id":"schedule-12-6","turns":["nhắc tôi nộp bài ngaymai 12h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":12,"minute":30},"writes":1}
+{"id":"schedule-13-6","turns":["nhac toi 19 min nua nộp bài"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":19},"writes":1}
+{"id":"schedule-14-6","turns":["nhắc tớ nộp bài mai 12hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":12,"minute":30},"writes":1}
+{"id":"follow-08-6","turns":["ăn sáng 35k","à nhầm 19k thôi","đồng ý"],"intent":"expense","slots":{"amount":19000},"writes":1}
+{"id":"follow-09-6","turns":["tôi đang nợ anh Tú 1tr","trả anh Tú 19k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":981000},"writes":2}
+{"id":"negative-08-6","turns":["hổng mua bánh 19k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-6","turns":["chi 7 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-6","turns":["ghi: lịch học phòng B19","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-7","turns":["đi grab hết 20k nha"],"intent":"expense","slots":{"amount":20000},"writes":1}
+{"id":"money-17-7","turns":["thưởng 8 triệu rưỡi"],"intent":"income","slots":{"amount":8500000},"writes":1}
+{"id":"money-18-7","turns":["mua 2 lít xăng hết 20k"],"intent":"expense","slots":{"amount":20000},"writes":1}
+{"id":"money-19-7","turns":["tôi nợ Quỳnh 8tr060k"],"intent":"debt","slots":{"amount":8060000,"person":"Quỳnh"},"writes":1}
+{"id":"schedule-12-7","turns":["nhắc tôi mua rau ngaymai 13h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":13,"minute":30},"writes":1}
+{"id":"schedule-13-7","turns":["nhac toi 20 min nua mua rau"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":20},"writes":1}
+{"id":"schedule-14-7","turns":["nhắc tớ mua rau mai 13hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":13,"minute":30},"writes":1}
+{"id":"follow-08-7","turns":["ăn sáng 35k","à nhầm 20k thôi","đồng ý"],"intent":"expense","slots":{"amount":20000},"writes":1}
+{"id":"follow-09-7","turns":["tôi đang nợ Quỳnh 1tr","trả Quỳnh 20k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":980000},"writes":2}
+{"id":"negative-08-7","turns":["hổng mua bánh 20k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-7","turns":["chi 8 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-7","turns":["ghi: lịch học phòng B20","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-8","turns":["đi grab hết 21k nha"],"intent":"expense","slots":{"amount":21000},"writes":1}
+{"id":"money-17-8","turns":["thưởng 9 triệu rưỡi"],"intent":"income","slots":{"amount":9500000},"writes":1}
+{"id":"money-18-8","turns":["mua 2 lít xăng hết 21k"],"intent":"expense","slots":{"amount":21000},"writes":1}
+{"id":"money-19-8","turns":["tôi nợ chị Bích 9tr060k"],"intent":"debt","slots":{"amount":9060000,"person":"chị Bích"},"writes":1}
+{"id":"schedule-12-8","turns":["nhắc tôi đổ xăng ngaymai 14h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":14,"minute":30},"writes":1}
+{"id":"schedule-13-8","turns":["nhac toi 21 min nua đổ xăng"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":21},"writes":1}
+{"id":"schedule-14-8","turns":["nhắc tớ đổ xăng mai 14hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":14,"minute":30},"writes":1}
+{"id":"follow-08-8","turns":["ăn sáng 35k","à nhầm 21k thôi","đồng ý"],"intent":"expense","slots":{"amount":21000},"writes":1}
+{"id":"follow-09-8","turns":["tôi đang nợ chị Bích 1tr","trả chị Bích 21k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":979000},"writes":2}
+{"id":"negative-08-8","turns":["hổng mua bánh 21k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-8","turns":["chi 9 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-8","turns":["ghi: lịch học phòng B21","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}
+{"id":"money-16-9","turns":["đi grab hết 22k nha"],"intent":"expense","slots":{"amount":22000},"writes":1}
+{"id":"money-17-9","turns":["thưởng 10 triệu rưỡi"],"intent":"income","slots":{"amount":10500000},"writes":1}
+{"id":"money-18-9","turns":["mua 2 lít xăng hết 22k"],"intent":"expense","slots":{"amount":22000},"writes":1}
+{"id":"money-19-9","turns":["tôi nợ Hoàng 10tr060k"],"intent":"debt","slots":{"amount":10060000,"person":"Hoàng"},"writes":1}
+{"id":"schedule-12-9","turns":["nhắc tôi gọi chị ngaymai 15h30"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":15,"minute":30},"writes":1}
+{"id":"schedule-13-9","turns":["nhac toi 22 min nua gọi chị"],"intent":"schedule","slots":{"amount":0,"days":0,"hour":10,"minute":22},"writes":1}
+{"id":"schedule-14-9","turns":["nhắc tớ gọi chị mai 15hr"],"intent":"schedule","slots":{"amount":0,"days":1,"hour":15,"minute":30},"writes":1}
+{"id":"follow-08-9","turns":["ăn sáng 35k","à nhầm 22k thôi","đồng ý"],"intent":"expense","slots":{"amount":22000},"writes":1}
+{"id":"follow-09-9","turns":["tôi đang nợ Hoàng 1tr","trả Hoàng 22k","ừ đã trả rồi"],"intent":"debt","slots":{"amount":978000},"writes":2}
+{"id":"negative-08-9","turns":["hổng mua bánh 22k"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"negative-09-9","turns":["chi 10 xị"],"intent":"unchanged","slots":{"amount":0},"writes":0}
+{"id":"note-04-9","turns":["ghi: lịch học phòng B22","/tim phòng"],"intent":"note","slots":{"amount":0,"answer":"Tìm thấy"},"writes":1}

@@ -1,0 +1,179 @@
+package vn.botnhacviec.spending;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+import vn.botnhacviec.assistant.CryptoService;
+import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.OutgoingMessage.Button;
+import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.parser.TextNormalizer;
+import vn.botnhacviec.user.AppUser;
+
+import javax.sql.DataSource;
+import java.time.*;
+import java.util.*;
+import java.util.regex.Pattern;
+
+import static vn.botnhacviec.spending.SpendingText.*;
+
+@Component
+class SpendingBatch {
+    private record Item(LocalDate day, long amount, String encrypted, boolean income, boolean duplicate) {}
+    private record Draft(long user, Long trip, String token, List<Item> items, Instant expires,Long wallet) {}
+    private final vn.botnhacviec.conversation.ConversationFocus drafts;
+    private final JdbcTemplate db;
+    private final BudgetBook budgets;
+    private final TimeProvider time;
+    private final CryptoService crypto;
+
+    SpendingBatch(DataSource source, TimeProvider time, CryptoService crypto,vn.botnhacviec.conversation.ConversationFocus drafts,BudgetBook budgets) {
+        this.budgets=budgets;
+        this.drafts=drafts;
+        this.db = new JdbcTemplate(source);
+        this.time = time;
+        this.crypto = crypto;
+    }
+
+    void clear(Long account) { drafts.clear(account,-1); }
+
+    private static final Pattern SEPARATOR = Pattern.compile("(?iuU)\\s+(?:và|va|với|voi|rồi|roi|&)\\s+|;\\s*|,\\s+");
+    private static final Pattern PERIOD_LABEL = Pattern.compile("(?iuU)^(sáng|trưa|tối|sang|trua|toi)\\s+(?:(?:tôi|mình|toi|minh)\\s+)?(?:ăn|an)(?=\\s|$)");
+
+    private boolean exists(long uid, Long trip, LocalDate day, long amount, boolean income) {
+        String sql = "select count(*) from spending_entry where user_id=? and spent_on=? and amount=? and is_income=?";
+        var date = java.sql.Date.valueOf(day);
+        return trip == null ? db.queryForObject(sql + " and trip_id is null", Long.class, uid, date, amount, income) > 0
+                : db.queryForObject(sql + " and trip_id=?", Long.class, uid, date, amount, income, trip) > 0;
+    }
+
+    Optional<OutgoingMessage> preview(AppUser user, Long account, String raw,Long wallet) {
+        Draft old = drafts.get(account,-1,Draft.class);
+        if(old!=null) clear(account);
+        String f = ChatLanguage.fold(raw);
+        if (old != null && f.matches("huy|thoi|bo qua")) return Optional.of(OutgoingMessage.of("Đã hủy, chưa ghi khoản nào."));
+        if (raw.startsWith("/") || f.matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|luu|ghi|note|tim|sua|xoa|tong chi|bao nhieu)\\b|\\?).*")
+                || ChatLanguage.password(raw)) return Optional.empty();
+        String text = normalizeMoney(TextNormalizer.nfc(raw));
+        if (!text.contains("\n") && !SEPARATOR.matcher(text).find()) return Optional.empty();
+        String[] lines = text.strip().split("\\R+");
+        List<String> parts = new ArrayList<>();
+        for (String line : lines) {
+            String[] pieces = SEPARATOR.split(line.strip());
+            if (pieces.length > 1 && Arrays.stream(pieces).allMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) {
+                parts.addAll(Arrays.asList(pieces));
+            } else parts.add(line);
+        }
+        if (parts.size() < 2 || parts.stream().noneMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) return Optional.empty();
+        if (parts.size() > 20) return Optional.of(OutgoingMessage.of("Mỗi lần tối đa 20 khoản. Mình chưa ghi khoản nào."));
+        long uid = user.getId();
+        var trips = db.queryForList("select id from spending_trip where user_id=? and active=true", Long.class, uid);
+        Long trip = trips.isEmpty() ? null : trips.getFirst();
+        LocalDate today = time.nowIn(user.zone()).toLocalDate();
+        LocalDate day = today;
+        List<Item> items = new ArrayList<>();
+        StringBuilder sb = new StringBuilder("📋 Xem trước từng số tiền · " + (trip == null ? "Cá nhân" : "Chuyến #" + trip));
+        long income = 0, expense = 0;
+        for (String part : parts) {
+            String input = part.strip().replaceAll("\\s+", " ").replaceFirst("[.!]+$", "");
+            try {
+                var explicit = day(ChatLanguage.fold(input), today);
+                if (explicit != null) day = explicit;
+                var intent = MoneyIntent.detect(input, today, time.nowIn(user.zone()).toLocalTime(), trip != null);
+                if (intent != MoneyIntent.EXPENSE && intent != MoneyIntent.INCOME) return unclear(items.size());
+                Entry entry = parse(MoneyIntent.prepare(input), today);
+                if (entry == null || day.isAfter(today)) return unclear(items.size());
+                boolean incoming = intent == MoneyIntent.INCOME;
+                String label = PERIOD_LABEL.matcher(entry.label()).replaceFirst("ăn $1");
+                if (label.isBlank()) label = incoming ? "Thu khác" : "Chi khác";
+                boolean duplicate = exists(uid, trip, day, entry.amount(), incoming);
+                items.add(new Item(day, entry.amount(), crypto.encryptText(label), incoming, duplicate));
+                sb.append("\n").append(DAY.format(day)).append(" · ").append(label)
+                        .append(incoming ? " +" : " −").append(money(entry.amount()));
+                if (duplicate) sb.append(" ⚠️ Có thể trùng");
+                if (incoming) income += entry.amount();
+                else expense += entry.amount();
+                if (sb.length() > 3300) return Optional.of(OutgoingMessage.of("Danh sách quá dài. Bạn chia nhỏ nhé, chưa ghi khoản nào."));
+            } catch (DateTimeException | IllegalArgumentException | ArithmeticException ex) {
+                return unclear(items.size());
+            }
+        }
+        if (expense > 0) sb.append("\nTổng chi ").append(money(expense));
+        if (income > 0) sb.append("\nTổng thu ").append(money(income));
+        return Optional.of(showDraft(uid,account,trip,items,sb,wallet));
+    }
+
+    Optional<OutgoingMessage> editDraft(long uid,long account,String text) {
+        var m=Pattern.compile("^sua dong (?:thu )?(nhat|hai|ba|[1-9][0-9]?) (?:thanh )?(.+)$").matcher(ChatLanguage.fold(text));
+        if(!m.matches()) return Optional.empty();
+        var old=drafts.get(account,-1,Draft.class);
+        int index=switch(m.group(1)) {case "nhat"->1; case "hai"->2; case "ba"->3; default->Integer.parseInt(m.group(1));};
+        if(old==null || old.user()!=uid || index>old.items().size()) return Optional.of(OutgoingMessage.of("Không có dòng này trong bản nháp."));
+        var price=MONEY.matcher(m.group(2));
+        if(!price.matches()) return Optional.of(OutgoingMessage.of("Ví dụ “sửa dòng 2 thành 30k”."));
+        long amount;
+        try { amount=parseAmount(price.group(1),price.group(2)); }
+        catch(IllegalArgumentException | ArithmeticException ex) { amount=0; }
+        if(amount<=0 || amount>999999999999L) return Optional.of(OutgoingMessage.of("Số tiền không hợp lệ."));
+        var items=new ArrayList<>(old.items());
+        Item row=items.get(index-1);
+        items.set(index-1,new Item(row.day(),amount,row.encrypted(),row.income(),exists(uid,old.trip(),row.day(),amount,row.income())));
+        var sb=new StringBuilder("Đã sửa bản nháp · "+(old.trip()==null?"Cá nhân":"Chuyến #"+old.trip()));
+        long income=0,expense=0;
+        int n=0;
+        for(var item:items) {
+            sb.append("\n").append(++n).append(". ").append(DAY.format(item.day())).append(" · ")
+                    .append(crypto.decryptText(item.encrypted())).append(item.income()?" +":" −").append(money(item.amount()));
+            if(item.income()) income+=item.amount(); else expense+=item.amount();
+        }
+        sb.append("\nTổng thu ").append(money(income)).append(" · Tổng chi ").append(money(expense));
+        return Optional.of(showDraft(uid,account,old.trip(),items,sb,old.wallet()));
+    }
+
+    private OutgoingMessage showDraft(long uid,long account,Long trip,List<Item> items,StringBuilder sb,Long wallet) {
+        if(wallet!=null) sb.append("\nVí #").append(wallet);
+        String token = UUID.randomUUID().toString();
+        List<List<Button>> buttons = new ArrayList<>();
+        long fresh = items.stream().filter(i -> !i.duplicate()).count();
+        if (fresh < items.size()) {
+            sb.append("\n⚠️ Đã có khoản cùng ngày, cùng số tiền và cùng loại.");
+            if (fresh > 0) buttons.add(List.of(new Button("Chỉ lưu " + fresh + " khoản mới", "batch:new:" + token)));
+        }
+        buttons.add(List.of(new Button("Lưu cả " + items.size() + " khoản", "batch:all:" + token),
+                new Button("❌ Hủy", "batch:no:" + token)));
+        drafts.put(account,-1,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(300),wallet),time.now().getEpochSecond()+300);
+        return new OutgoingMessage(sb + "\nChưa ghi sổ. Có thể nhắn “sửa dòng 2 thành 30k”. Chọn trong 5 phút nhé.", buttons);
+    }
+
+    private Optional<OutgoingMessage> unclear(int index) {
+        return Optional.of(OutgoingMessage.of("Mình chưa hiểu khoản thứ " + (index + 1)
+                + ". Chưa ghi khoản nào. Bạn gửi lại mỗi dòng một khoản, ví dụ “ăn trưa 16/12 50k”."));
+    }
+
+    String confirm(Long uid, Long account, String data) {
+        Draft d = drafts.get(account,-1,Draft.class);
+        if (d == null || uid.longValue() != d.user() || !time.now().isBefore(d.expires())
+                || !data.matches("batch:(?:new|all|no):" + d.token()) || !drafts.consume(account,-1,d))
+            return "Yêu cầu đã hết hạn hoặc đã được xử lý.";
+        if (data.startsWith("batch:no:")) return "Đã hủy, chưa ghi khoản nào.";
+        db.queryForObject("select id from app_user where id=? for update", Long.class, uid);
+        var trips = db.queryForList("select id from spending_trip where user_id=? and active=true", Long.class, uid);
+        if (!Objects.equals(d.trip(), trips.isEmpty() ? null : trips.getFirst())) return "Chuyến đã thay đổi. Chưa ghi khoản nào.";
+        if(d.wallet()!=null && db.queryForObject("select count(*) from finance_wallet where id=? and user_id=? and archived=false",Long.class,d.wallet(),uid)!=1)
+            return "Ví đã thay đổi. Chưa ghi.";
+        var selected = d.items().stream().filter(i -> !data.startsWith("batch:new:") || !i.duplicate()).toList();
+        for (Item i : selected) {
+            if (!i.duplicate() && exists(uid, d.trip(), i.day(), i.amount(), i.income()))
+                return "Phát hiện thêm khoản có thể trùng. Chưa ghi, bạn gửi lại để kiểm tra nhé.";
+        }
+        long income = 0, expense = 0;
+        for (Item i : selected) {
+            db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id) values (?,?,?,?,?,?,?,?)",
+                    uid, d.trip(), java.sql.Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(),i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())),d.wallet());
+            if (i.income()) income += i.amount();
+            else expense += i.amount();
+        }
+        return "Đã ghi " + selected.size() + " khoản" + (expense == 0 ? "" : " · Chi " + money(expense))
+                + (income == 0 ? "" : " · Thu " + money(income));
+    }
+}

@@ -1,0 +1,10 @@
+ALTER TABLE app_user ADD COLUMN suspended BOOLEAN DEFAULT FALSE NOT NULL;
+ALTER TABLE app_user ADD COLUMN pin_hash VARCHAR(512);
+ALTER TABLE app_user ADD COLUMN pin_failures INTEGER DEFAULT 0 NOT NULL;
+ALTER TABLE app_user ADD COLUMN pin_retry_at BIGINT DEFAULT 0 NOT NULL;
+ALTER TABLE web_session ADD COLUMN unlocked_until BIGINT DEFAULT 0 NOT NULL;
+ALTER TABLE channel_account ADD COLUMN unlocked_until BIGINT DEFAULT 0 NOT NULL;
+ALTER TABLE note ADD COLUMN media_bytes BIGINT DEFAULT 0 NOT NULL;
+CREATE INDEX idx_inbound_time ON channel_account(last_inbound_at);
+CREATE INDEX idx_user_joined ON app_user(created_at);
+CREATE TABLE media_cleanup (file_path VARCHAR(500) PRIMARY KEY);

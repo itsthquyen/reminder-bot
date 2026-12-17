@@ -1,0 +1,56 @@
+# Chuẩn bị mở Bot Nhắc Việc cho người dùng
+
+## Cấu hình riêng cho từng môi trường
+
+1. Dùng một bot thử nghiệm để chạy thử, một bot riêng khi mở công khai. Nhắn `/id` trong chat riêng Telegram bằng tài khoản bạn sở hữu. Chép phần số vào `APP_ADMIN_TELEGRAM_IDS` của file `.env` trên máy chủ. Chỉ dùng tài khoản Telegram không liên kết thêm kênh khác để quản trị. Có thể cấu hình nhiều ID cách nhau bằng dấu phẩy. Để trống sẽ tắt quản trị. `APP_ADMIN_KEY` dùng riêng cho cấu hình Zalo.
+2. Điền `APP_BASE_URL=https://...`, `BOT_DOMAIN`, thông tin bot, bí mật webhook và mật khẩu database riêng. Tạo khóa bằng `openssl rand -base64 32` khi khởi tạo một kho mới. Lưu vào `NOTES_ENCRYPTION_KEY` và giữ bản dự phòng tách khỏi máy chủ. Khi khôi phục dữ liệu phải dùng lại đúng khóa ban đầu. Không đưa khóa vào Git, ảnh màn hình hoặc tin nhắn. Đặt quyền file `.env` là 600.
+3. Xem lại [trang quyền riêng tư](src/main/resources/static/privacy.html), bổ sung tên và thông tin liên hệ thật của người vận hành, đối chiếu việc lưu trữ và nhà cung cấp đang dùng. Xác định quy trình xử lý yêu cầu hỗ trợ, mất PIN và xóa dữ liệu trong bản sao. Đây là nội dung dự thảo cho chủ dịch vụ rà soát.
+4. Máy cá nhân dùng H2. Docker Compose dùng PostgreSQL 17. Docker không tự chuyển lịch sử H2 hay tệp `data/notes.key` của máy cá nhân. Không sao chép cơ sở dữ liệu thử hoặc kho cá nhân lên dịch vụ công khai nếu không có nhu cầu và kế hoạch chuyển đổi.
+5. Trên VPS Linux, kiểm tra cấu hình với `docker compose config -q`. Chỉ mở cổng cần thiết, để PostgreSQL trong mạng Docker. Dừng bản polling trên máy nếu dùng chung bot. Chạy `docker compose up -d --build` khi sẵn sàng và kiểm tra `docker compose ps`, `docker compose logs --tail=50 app backup`, đường dẫn HTTPS `/actuator/health` và `/privacy.html`.
+
+## Quyền và hạn mức
+
+| Biến | Mặc định | Hiệu lực |
+|---|---:|---|
+| APP_ADMIN_TELEGRAM_IDS | Trống | Danh sách tài khoản Telegram được quản trị |
+| APP_MESSAGES_PER_MINUTE | 30 | Cửa sổ trượt 60 giây cho tin nhắn và nút bấm, tính trên từng tiến trình |
+| APP_PHOTO_QUOTA_BYTES | 52428800 | 50 MiB ảnh gốc mỗi người, tối đa 10 MiB một ảnh |
+
+- Thay đổi cấu hình rồi tạo lại container app. Chạy một instance ở giai đoạn đầu. Hạn mức tin nhắn lưu trong RAM và đặt lại khi khởi động. Nếu tăng số instance, chuyển bộ đếm sang kho dùng chung.
+- Mở `/dangnhap` → **Cài đặt → Bảo mật và dữ liệu**. Đặt PIN 6–12 chữ số và lưu ở nơi an toàn. Không nhắn mã cho bot. Chưa có chức năng tự đặt lại khi quên PIN. Trang **Quản trị** chỉ mở sau khi tài khoản nằm trong danh sách quản trị và có PIN. Có thể tải lại trang sau khi đặt PIN.
+- Telegram không tự khóa theo giờ. Nhắn `/khoa` hoặc bấm **Khóa ngay** khi đã đặt PIN để khóa thủ công. Vào Cài đặt để mở lại. Các khóa Telegram từ bản cũ không phân biệt được với hết hạn tự động, nên cần khóa lại sau nâng cấp nếu muốn. Kênh khác và phiên web không ghi nhớ vẫn mở trong 15 phút. Năm lần sai PIN liên tiếp sẽ tạm khóa xác thực PIN trong 15 phút.
+- Không liên kết từ tài khoản có PIN hoặc tài khoản quản trị. Với hai kênh cá nhân, tạo mã ở tài khoản đích, nhập ở kênh chưa có PIN. Không liên kết nếu tổng dung lượng vượt hạn mức.
+- Thống kê gồm tài khoản đã có kênh, người có tương tác trong 7 ngày và số tài khoản bị khóa. Khi khóa tài khoản, phiên và đường dẫn đăng nhập bị thu hồi, chặn tin nhắn đến và tạm hoãn nhắc riêng. Khi mở lại, lịch quá hạn có thể được gửi bù.
+- Xuất ZIP cần PIN. Tệp chứa JSON và bản ảnh đã giải mã nếu có. Ảnh mất tệp sẽ có cờ `photoUnavailable`. Xóa tài khoản cần PIN và cụm `XÓA TÀI KHOẢN`. Dữ liệu chung vẫn thuộc nhóm, tác giả cũ được ẩn tên. Không thu hồi lịch sử tin trên hệ thống chat hoặc bản sao người khác đã tải.
+
+## Sao lưu và diễn tập khôi phục
+
+Docker Compose chạy dịch vụ `backup` ngay khi khởi động và 24 giờ sau mỗi lần thành công. Nếu có lỗi, dịch vụ thử lại sau một giờ. Lần đầu có thể chạy trước khi Flyway tạo bảng, hãy kiểm tra log và chạy thủ công nếu cần. Bản sao đặt trong `./backups/<mốc UTC>/`, giữ 14 bản thành công gần nhất. Bản ghi database và ảnh có thể thay đổi trong lúc sao chép, bộ kiểm tra từ chối bản thiếu tệp ảnh mà database cần. Kiểm tra dung lượng đĩa kể cả chỗ cho database và ảnh tạm. Không chạy hai lần sao lưu cùng lúc.
+
+```sh
+docker compose exec -T backup sh /ops/backup.sh once
+docker compose logs --tail=60 backup
+# Thay mốc minh họa bằng đúng tên thư mục đã tạo
+docker compose run --rm --no-deps backup verify 20261216T090953Z
+```
+
+Công cụ dùng [pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html), kiểm tra SHA-256, chạy [pg_restore](https://www.postgresql.org/docs/17/app-pgrestore.html) vào một cụm PostgreSQL tạm không mở TCP, đọc bảng và kiểm tra từng đường dẫn ảnh. Không ghi đè database đang chạy. Phép thử chưa xác nhận khóa giải mã đúng. Chỉ phục hồi từ nguồn tin cậy. Archive chứa dữ liệu nhạy cảm, chưa mã hóa toàn bộ. Bảo vệ thư mục, dùng ổ đĩa mã hóa và lưu bản mã hóa ngoài máy chủ. Không trộn khóa giải mã vào bản sao. Thiết lập cảnh báo nếu quá 26 giờ không có bản thành công.
+
+Khi cần chuyển sang máy mới, dùng thư mục triển khai trống và project Compose riêng. Ví dụ dưới đây chỉ dành cho database và volume **mới**, chưa có người dùng. Đặt đúng `.env` và đưa bản sao đã kiểm tra vào `./backups`. Không bật polling/webhook của máy mới khi máy cũ vẫn đang chạy.
+
+```sh
+stamp=20261216T090953Z
+docker compose -p bnv_recovery up -d --wait db
+docker compose -p bnv_recovery exec -T db sh -c 'pg_restore --exit-on-error --no-owner --no-privileges -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "backups/$stamp/database.dump"
+docker compose -p bnv_recovery run --rm --no-deps -T --user root --entrypoint sh app -c 'tar -xzf - -C /app/data && chown -R app /app/data' < "backups/$stamp/media.tar.gz"
+```
+
+Build image app trước bước giải nén nếu cần. Trước khi mở lại, xử lý yêu cầu xóa sau mốc sao lưu, thu hồi các phiên và liên kết đăng nhập cũ, đối chiếu các lịch sắp gửi và kiểm tra mở được ghi chú, ảnh thử bằng đúng khóa. Đưa bản khôi phục lên bằng cùng project `bnv_recovery` sau khi xác nhận môi trường.
+
+## Kiểm tra trước khi phát hành
+
+- [ ] Chạy `mvn test`, `npm run typecheck` và `npm run build` trong thư mục tương ứng. Để chạy lại với PostgreSQL, dùng database thử **trống** và biến `TEST_DB_URL`, `TEST_DB_USER`, `TEST_DB_PASSWORD`. Bộ test tạo và xóa dữ liệu giả.
+- [ ] Dùng hai tài khoản thử khác nhau. Kiểm tra người thường không truy cập được quản trị, không đọc được ghi chú và ảnh của người khác, không nhận được dữ liệu khi PIN khóa. Kiểm tra khóa và mở khóa với tài khoản thử.
+- [ ] Thử giới hạn ảnh và tin, xuất ZIP, đọc ảnh, xóa tài khoản thử và kiểm tra tài khoản còn lại. Kiểm tra cả nội dung dùng chung sau khi chủ nhóm rời đi.
+- [ ] Kiểm tra webhook thật, backup ngoài máy chủ, phục hồi đầy đủ, cảnh báo lỗi, kiểm thử tải và rà soát bảo mật độc lập trước khi tăng số người dùng.
+

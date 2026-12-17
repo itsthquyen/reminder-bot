@@ -1,0 +1,27 @@
+# Chạy trên server: PostgreSQL
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+  tomcat:
+    max-swallow-size: 2MB
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+
+logging:
+  level:
+    root: INFO
+    vn.botnhacviec: INFO
+
+app:
+  telegram:
+    mode: ${TELEGRAM_MODE:webhook}
+  notes:
+    # Trên server bắt buộc đặt NOTES_ENCRYPTION_KEY (mất khóa = mất toàn bộ ghi chú)
+    require-key: true

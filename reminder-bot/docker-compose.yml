@@ -1,0 +1,70 @@
+# Chạy toàn bộ: PostgreSQL + bot + Caddy (HTTPS tự động).
+#   docker compose up -d --build
+# Trên máy (không có domain): docker compose up -d db app   (bỏ caddy, dùng TELEGRAM_MODE=polling)
+services:
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_DB: botnhacviec
+      POSTGRES_USER: ${DB_USER:-botuser}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Hãy đặt DB_PASSWORD trong file .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-botuser} -d botnhacviec"]
+      interval: 10s
+      retries: 5
+
+  app:
+    build: .
+    restart: always
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/botnhacviec
+      APP_DATA_DIR: /app/data
+    volumes:
+      - appdata:/app/data          # ảnh sao lưu (đã mã hóa) của ghi chú
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backup:
+    image: postgres:17
+    restart: unless-stopped
+    entrypoint: ["sh", "/ops/backup.sh"]
+    command: ["daily"]
+    environment:
+      PGHOST: db
+      PGUSER: ${DB_USER:-botuser}
+      PGPASSWORD: ${DB_PASSWORD:?Cần đặt DB_PASSWORD}
+      PGDATABASE: botnhacviec
+    volumes:
+      - ./ops/backup.sh:/ops/backup.sh:ro
+      - ./backups:/backups
+      - appdata:/app/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+  caddy:
+    image: caddy:2
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      BOT_DOMAIN: ${BOT_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
+  appdata:
+  caddy_data:

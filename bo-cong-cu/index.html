@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ Công Cụ Bán Hàng Online</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --brand:#2563eb; --line:#e4e7ec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:48px 20px 24px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:30px; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:960px; margin:0 auto; padding:0 20px 48px; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; text-decoration:none; color:inherit; transition:transform .15s, box-shadow .15s; }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(16,24,40,.08); }
+  .icon { font-size:34px; }
+  h2 { font-size:19px; margin:12px 0 6px; }
+  .card p { margin:0; color:var(--muted); line-height:1.5; font-size:14.5px; }
+  .go { margin-top:14px; color:var(--brand); font-weight:600; font-size:14px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding-bottom:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧰 Bộ Công Cụ Bán Hàng Online</h1>
+  <p>Chạy ngay trên trình duyệt · Không cần cài đặt · Dữ liệu lưu trên máy của bạn</p>
+</header>
+<main>
+  <a class="card" href="tinh-loi-nhuan.html">
+    <div class="icon">📈</div>
+    <h2>Tính lợi nhuận & định giá</h2>
+    <p>Nhập giá vốn, phí sàn, quảng cáo, thuế… biết ngay lãi thật mỗi đơn, giá hòa vốn và giá nên bán.</p>
+    <div class="go">Mở công cụ →</div>
+  </a>
+  <a class="card" href="hoa-don.html">
+    <div class="icon">🧾</div>
+    <h2>Tạo hóa đơn / báo giá</h2>
+    <p>Tạo hóa đơn đẹp có logo, tự đọc số tiền bằng chữ, in hoặc lưu PDF chỉ với một cú nhấp.</p>
+    <div class="go">Mở công cụ →</div>
+  </a>
+  <a class="card" href="quan-ly-don.html">
+    <div class="icon">📦</div>
+    <h2>Quản lý đơn hàng</h2>
+    <p>Ghi đơn, theo dõi trạng thái, thống kê doanh thu, xuất Excel (CSV) và sao lưu dữ liệu.</p>
+    <div class="go">Mở công cụ →</div>
+  </a>
+</main>
+<footer>© <span id="y"></span> — Tên thương hiệu của bạn · Bản quyền dành cho người mua</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

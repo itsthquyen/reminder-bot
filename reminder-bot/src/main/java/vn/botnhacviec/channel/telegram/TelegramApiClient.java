@@ -1,0 +1,228 @@
+package vn.botnhacviec.channel.telegram;
+
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+import vn.botnhacviec.channel.telegram.TelegramDtos.TgResponse;
+import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
+import vn.botnhacviec.channel.telegram.TelegramDtos.User;
+
+import java.net.http.HttpClient;
+import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Gọi Telegram Bot API trực tiếp bằng RestClient (không dùng thư viện ngoài → không lo tương thích
+ * phiên bản Spring Boot). Mọi thông báo lỗi đều được che token.
+ */
+public class TelegramApiClient {
+
+    /** Thời gian chờ tối đa của long polling (giây). */
+    public static final int POLL_TIMEOUT = 50;
+    public static final List<String> ALLOWED_UPDATES = List.of("message", "callback_query", "my_chat_member");
+
+    private final RestClient rest;
+    private final RestClient files;
+    private final String token;
+
+    public TelegramApiClient(RestClient.Builder builder, String apiUrl, String token) {
+        this.token = token;
+        HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10))
+                .followRedirects(HttpClient.Redirect.NORMAL).build();
+        JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
+        factory.setReadTimeout(Duration.ofSeconds(POLL_TIMEOUT + 20L));
+        this.rest = builder.clone()
+                .baseUrl(apiUrl + "/bot" + token)
+                .requestFactory(factory)
+                .build();
+        this.files = builder.clone()
+                .baseUrl(apiUrl + "/file/bot" + token)
+                .requestFactory(factory)
+                .build();
+    }
+
+    public User getMe() {
+        return call("getMe", Map.of(), new ParameterizedTypeReference<TgResponse<User>>() {
+        });
+    }
+
+    public List<Update> getUpdates(long offset, int timeoutSeconds) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("offset", offset);
+        body.put("timeout", timeoutSeconds);
+        body.put("allowed_updates", ALLOWED_UPDATES);
+        return call("getUpdates", body, new ParameterizedTypeReference<TgResponse<List<Update>>>() {
+        });
+    }
+
+    public void sendMessage(String chatId, String text, Map<String, Object> replyMarkup) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("chat_id", chatId(chatId));
+        body.put("text", text);
+        body.put("link_preview_options", Map.of("is_disabled", true));
+        if (replyMarkup != null) {
+            body.put("reply_markup", replyMarkup);
+        }
+        call("sendMessage", body, new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    // Giữ loại tệp cùng file_id để gửi lại bằng đúng phương thức Telegram.
+    static final String DOCUMENT = "document:";
+
+    /** Tải file người dùng gửi (bot tải được tối đa 20 MB). */
+    public byte[] downloadFile(String fileId) {
+        if (fileId.startsWith(DOCUMENT)) fileId = fileId.substring(DOCUMENT.length());
+        TelegramDtos.TgFile f = call("getFile", Map.of("file_id", fileId),
+                new ParameterizedTypeReference<TgResponse<TelegramDtos.TgFile>>() {
+                });
+        if (f != null && f.fileSize() != null && f.fileSize() > 10_485_760L)
+            throw new TelegramApiException(413,"Ảnh vượt 10 MiB",null,false);
+        if (f == null || f.filePath() == null) {
+            throw new TelegramApiException(0, "Telegram không trả đường dẫn file", null, false);
+        }
+        try {
+            byte[] data = files.get().uri("/" + f.filePath()).exchange((request,response) -> {
+                if (!response.getStatusCode().is2xxSuccessful()) return null;
+                byte[] body = response.getBody().readNBytes(10_485_761);
+                return body.length > 10_485_760 ? null : body;
+            });
+            if (data == null) {
+                throw new TelegramApiException(0, "File rỗng", null, true);
+            }
+            return data;
+        } catch (RestClientException e) {
+            throw new TelegramApiException(0, hideToken(String.valueOf(e.getMessage())), null, true);
+        }
+    }
+
+    /** Gửi lại ảnh bằng file_id (không phải tải lên lại). */
+    public void sendPhoto(String chatId, String fileId, String caption, Map<String, Object> keyboard) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        if (keyboard != null) body.put("reply_markup", keyboard);
+        body.put("chat_id", chatId(chatId));
+        boolean document = fileId.startsWith(DOCUMENT);
+        if (document) body.put("document", fileId.substring(DOCUMENT.length()));
+        else body.put("photo", fileId);
+        if (caption != null) {
+            body.put("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
+        }
+        call(document ? "sendDocument" : "sendPhoto", body, new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    /** Tải ảnh lên từ bộ nhớ (dùng khi file_id không còn dùng được). */
+    public void uploadPhoto(String chatId, byte[] image, String caption, Map<String, Object> keyboard) {
+        org.springframework.util.LinkedMultiValueMap<String, Object> form = new org.springframework.util.LinkedMultiValueMap<>();
+        form.add("chat_id", chatId);
+        if (keyboard != null) form.add("reply_markup", JSON.writeValueAsString(keyboard));
+        if (caption != null) {
+            form.add("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
+        }
+        form.add("photo", new org.springframework.core.io.ByteArrayResource(image) {
+            @Override
+            public String getFilename() {
+                return "photo.jpg";
+            }
+        });
+        TgResponse<Object> r;
+        try {
+            r = rest.post().uri("/sendPhoto").contentType(MediaType.MULTIPART_FORM_DATA).body(form)
+                    .exchange((req, res) -> res.bodyTo(new ParameterizedTypeReference<TgResponse<Object>>() {
+                    }));
+        } catch (RestClientException e) {
+            throw new TelegramApiException(0, hideToken(String.valueOf(e.getMessage())), null, true);
+        }
+        if (r == null || !r.ok()) {
+            throw new TelegramApiException(r == null || r.errorCode() == null ? 0 : r.errorCode(),
+                    r == null ? "phản hồi rỗng" : hideToken(String.valueOf(r.description())), null, r == null);
+        }
+    }
+
+    private static final tools.jackson.databind.ObjectMapper JSON = new tools.jackson.databind.ObjectMapper();
+
+    public void answerCallbackQuery(String callbackId, String text) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("callback_query_id", callbackId);
+        if (text != null) {
+            body.put("text", text);
+        }
+        call("answerCallbackQuery", body, new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    /** Sửa nội dung tin; không gửi reply_markup nghĩa là gỡ hết nút. */
+    public void editMessageText(String chatId, String messageId, String text) {
+        call("editMessageText", Map.of("chat_id", chatId(chatId), "message_id", Long.parseLong(messageId), "text", text),
+                new ParameterizedTypeReference<TgResponse<Object>>() {
+                });
+    }
+
+    /** Gỡ nút khỏi tin nhắn. */
+    public void removeKeyboard(String chatId, String messageId) {
+        call("editMessageReplyMarkup", Map.of("chat_id", chatId(chatId), "message_id", Long.parseLong(messageId)),
+                new ParameterizedTypeReference<TgResponse<Object>>() {
+                });
+    }
+
+    public void setMyCommands(List<Map<String, String>> commands) {
+        call("setMyCommands", Map.of("commands", commands), new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    /** Nút menu của bot mở dashboard dưới dạng Telegram Mini App (URL phải là https). */
+    public void setMenuWebApp(String text, String url) {
+        call("setChatMenuButton", Map.of("menu_button", Map.of("type", "web_app", "text", text,
+                "web_app", Map.of("url", url))), new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    public void deleteWebhook() {
+        call("deleteWebhook", Map.of("drop_pending_updates", false), new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    public void setWebhook(String url, String secret) {
+        call("setWebhook", Map.of("url", url, "secret_token", secret, "allowed_updates", ALLOWED_UPDATES),
+                new ParameterizedTypeReference<TgResponse<Object>>() {
+                });
+    }
+
+    private <T> T call(String method, Map<String, Object> body, ParameterizedTypeReference<TgResponse<T>> type) {
+        TgResponse<T> r;
+        try {
+            r = rest.post()
+                    .uri("/" + method)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(body)
+                    .exchange((req, res) -> res.bodyTo(type));
+        } catch (RestClientException e) {
+            throw new TelegramApiException(0, hideToken(String.valueOf(e.getMessage())), null, true);
+        }
+        if (r == null) {
+            throw new TelegramApiException(0, "Phản hồi rỗng từ " + method, null, true);
+        }
+        if (!r.ok()) {
+            Integer retry = r.parameters() == null ? null : r.parameters().retryAfter();
+            throw new TelegramApiException(r.errorCode() == null ? 0 : r.errorCode(),
+                    hideToken(String.valueOf(r.description())), retry, false);
+        }
+        return r.result();
+    }
+
+    private String hideToken(String s) {
+        return token == null || token.isEmpty() ? s : s.replace(token, "***");
+    }
+
+    private static Object chatId(String id) {
+        try {
+            return Long.parseLong(id);
+        } catch (NumberFormatException e) {
+            return id;
+        }
+    }
+}

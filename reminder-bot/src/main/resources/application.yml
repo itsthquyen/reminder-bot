@@ -1,0 +1,73 @@
+# Cấu hình chung. Giá trị bí mật lấy từ biến môi trường hoặc file .env (cùng thư mục chạy app).
+spring:
+  application:
+    name: reminder-bot
+  profiles:
+    default: dev
+  config:
+    # Đọc file .env (KEY=VALUE) nếu có, để chạy trên máy không cần khai báo biến môi trường
+    import: optional:file:.env[.properties]
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # bảng do Flyway tạo, Hibernate chỉ kiểm tra
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  default-timezone: Asia/Ho_Chi_Minh
+
+  scheduler:
+    poll-interval: 30s
+    batch-size: 50
+    max-attempts: 3
+    stuck-after: 5m
+
+  telegram:
+    enabled: ${TELEGRAM_ENABLED:true}
+    token: ${TELEGRAM_BOT_TOKEN:}
+    username: ${TELEGRAM_BOT_USERNAME:}
+    mode: ${TELEGRAM_MODE:polling}          # polling | webhook
+    webhook-secret: ${TELEGRAM_WEBHOOK_SECRET:}
+    api-url: https://api.telegram.org
+
+  # Khóa quản trị: dùng cho các trang chỉ chủ bot được mở (vd kết nối Zalo OA)
+  admin-key: ${APP_ADMIN_KEY:}
+
+  zalo:
+    enabled: ${ZALO_ENABLED:false}
+    app-id: ${ZALO_APP_ID:}
+    app-secret: ${ZALO_APP_SECRET:}
+    oa-secret-key: ${ZALO_OA_SECRET_KEY:}
+    messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
+
+  ai:
+    enabled: ${AI_ENABLED:false}
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${AI_MODEL:claude-opus-5-5}
+    effort: ${AI_EFFORT:medium}
+
+  notes:
+    encryption-key: ${NOTES_ENCRYPTION_KEY:}
+    data-dir: ${APP_DATA_DIR:./data}
+
+  billing:
+    enforce-limits: ${BILLING_ENFORCE_LIMITS:false}   # bật khi có gói trả phí
+    free-pending-reminders: 5
+    free-recurring-reminders: 1
