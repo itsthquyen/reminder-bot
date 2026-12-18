@@ -97,6 +97,7 @@ public class TransactionInterpreter {
             if(!found.find()) return fail("Tách mỗi khoản kèm một số tiền.");
             String label=(part.substring(0,found.start())+" "+part.substring(found.end())).strip();
             var intent=MoneyIntent.detect(part,java.time.LocalDate.of(2000,1,1),java.time.LocalTime.MAX,false);
+            if(ChatLanguage.fold(part).startsWith("thu ") && intent==MoneyIntent.AMBIGUOUS) intent=MoneyIntent.INCOME;
             if(label.isBlank() || label.length()>80 || intent!=MoneyIntent.INCOME && intent!=MoneyIntent.EXPENSE)
                 return fail("AI đang tắt. Ghi rõ “thu” hoặc “chi” trước từng khoản.");
             lines.add(new Line(label,amounts.get(lines.size()),intent==MoneyIntent.INCOME));

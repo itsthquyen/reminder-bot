@@ -53,6 +53,9 @@ public class PersonalData {
         data.put("channels",rows("select channel,external_user_id,username,created_at,last_inbound_at from channel_account where user_id=?",uid));
         data.put("reminders",rows("select id,debt_id,content,source_text,event_at,fire_at,recurrence,status,created_at from reminder where user_id=?",uid));
         data.put("conversationFeedback",rows("select observed_on,reason,occurrences from conversation_feedback where user_id=?",uid));
+        data.put("organizer",rows("select * from personal_item where user_id=?",uid));
+        data.put("organizerEvents",rows("select e.* from personal_event e join personal_item p on e.item_id=p.id where p.user_id=?",uid));
+        data.put("documents",rows("select d.item_id,d.file_size,d.media_type from personal_document d join personal_item p on d.item_id=p.id where p.user_id=?",uid));
         data.put("budgets",rows("select id,month_start,category,amount from finance_budget where user_id=?",uid));
         data.put("categoryRules",rows("select id,phrase_enc,category from finance_rule where user_id=?",uid));
         data.put("wallets",rows("select id,name_enc,opening,is_default,archived from finance_wallet where user_id=?",uid));
@@ -71,6 +74,12 @@ public class PersonalData {
         data.put("deliveries",rows("select reminder_id,sent_at,success from delivery_log where reminder_id in (select id from reminder where user_id=?)",uid));
         var entries = new ArrayList<Map<String,Object>>();
         try (ZipOutputStream zip = new ZipOutputStream(output)) {
+            for(var doc:db.queryForList("select d.item_id,d.data_enc,p.title_enc from personal_document d join personal_item p on p.id=d.item_id where p.user_id=?",uid)) {
+                String name=crypto.decryptText((String)doc.get("title_enc")).replaceAll("[^\\p{L}0-9._ -]","_");
+                zip.putNextEntry(new ZipEntry("documents/"+doc.get("item_id")+"-"+name));
+                zip.write(crypto.decrypt(Base64.getDecoder().decode((String)doc.get("data_enc"))));
+                zip.closeEntry();
+            }
             for(var n:notes.all(uid)) {
                 Map<String,Object> item = new LinkedHashMap<>();
                 item.put("id",n.id());
@@ -111,7 +120,7 @@ public class PersonalData {
         db.update("delete from pending_choice where account_id in (select id from channel_account where user_id=?)",uid);
         db.update("delete from share_link where created_by=?",uid);
         for(String table:List.of("web_password","web_session","web_login","link_code","payment","reminder","conversation_feedback","finance_budget","finance_rule","finance_session","finance_receipt","debt_event","spending_part","spending_entry",
-                "finance_proposal","shared_bill","wallet_transfer","finance_wallet","spending_trip","personal_debt","chat_lesson","note","channel_account","workspace_member"))
+                "personal_context","personal_item","finance_proposal","shared_bill","wallet_transfer","finance_wallet","spending_trip","personal_debt","chat_lesson","note","channel_account","workspace_member"))
             db.update("delete from "+table+" where user_id=?",uid);
         db.update("update task set assignee_id=null where assignee_id=?",uid);
         // Không xóa dữ liệu của thành viên khác, không gán tác giả cũ cho người mới.

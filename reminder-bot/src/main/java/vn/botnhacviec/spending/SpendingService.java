@@ -205,6 +205,9 @@ public class SpendingService {
     public void moveUser(long from, long to) {
         db.update("delete from finance_proposal where user_id in (?,?)",from,to);
         db.update("update finance_wallet set user_id=?,is_default=false where user_id=?",to,from);
+        db.update("delete from personal_context where user_id in (?,?)",from,to);
+        db.update("delete from personal_receipt where account_id in (select id from channel_account where user_id in (?,?))",from,to);
+        db.update("update personal_item set user_id=? where user_id=?",to,from);
         db.update("update spending_trip set user_id=?, active=false where user_id=?", to, from);
         db.update("update spending_entry set user_id=? where user_id=?", to, from);
         db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id in (?,?))",from,to);

@@ -12,11 +12,13 @@ import Groups from './pages/Groups'
 import GroupDetail from './pages/GroupDetail'
 import Settings from './pages/Settings'
 import Finance from './pages/Finance'
+import Organizer from './pages/Organizer'
 import { Admin, Unlock, type Access } from './pages/Account'
 
 const NAV = [
   { path: '/', ico: '🏠', label: 'Tổng quan', short: 'Tổng quan' },
   { path: '/finance', ico: '💰', label: 'Thu chi', short: 'Thu chi' },
+  { path: '/organizer', ico: '📒', label: 'Sổ cá nhân', short: 'Sổ cá nhân' },
   { path: '/reminders', ico: '⏰', label: 'Nhắc việc', short: 'Nhắc' },
   { path: '/calendar', ico: '📅', label: 'Lịch', short: 'Lịch' },
   { path: '/notes', ico: '🗂️', label: 'Ghi chú & ảnh', short: 'Ghi chú' },
@@ -120,6 +122,7 @@ export default function App() {
   if (route.path.startsWith('/groups/')) page = <GroupDetail id={Number(route.path.split('/')[2])} me={me} />
   else
     switch (route.path) {
+      case '/organizer': page = <Organizer/>; break
       case '/finance': page = <Finance/>; break
       case '/reminders': page = <Reminders />; break
       case '/calendar': page = <Calendar />; break

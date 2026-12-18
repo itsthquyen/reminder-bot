@@ -61,6 +61,8 @@ public class ConversationService {
     private final ChatEdits edits;
     private final ChatCoach coach;
     private final ConversationFeedback feedback;
+    private final vn.botnhacviec.spending.OrganizerChat organizer;
+    private final vn.botnhacviec.spending.PersonalFiles files;
     private final vn.botnhacviec.spending.TransactionInterpreter interpreter;
     private final vn.botnhacviec.web.AccountGuard guard;
     private final vn.botnhacviec.spending.SpendingService spending;
@@ -77,7 +79,7 @@ public class ConversationService {
     public ConversationService(ChannelRegistry channels, UserService users, ReminderService reminders,
                                TeamService team, GroupConversation group, CallbackHandler callbacks,
                                MessageSender sender, VietnameseTimeParser parser, TimeProvider time,
-                               AssistantService assistant, NoteService notes, ChatEdits edits, ChatCoach coach, ConversationFeedback feedback, vn.botnhacviec.spending.TransactionInterpreter interpreter,
+                               AssistantService assistant, NoteService notes, ChatEdits edits, ChatCoach coach, ConversationFeedback feedback, vn.botnhacviec.spending.OrganizerChat organizer, vn.botnhacviec.spending.PersonalFiles files, vn.botnhacviec.spending.TransactionInterpreter interpreter,
                                vn.botnhacviec.spending.SpendingService spending,
                                vn.botnhacviec.web.AccountGuard guard,
                                @org.springframework.context.annotation.Lazy vn.botnhacviec.web.WebAuthService webAuth) {
@@ -87,6 +89,8 @@ public class ConversationService {
         this.notes = notes;
         this.edits = edits;
         this.coach = coach;
+        this.files=files;
+        this.organizer=organizer;
         this.feedback=feedback;
         this.interpreter=interpreter;
         this.guard = guard;
@@ -102,6 +106,13 @@ public class ConversationService {
     }
 
     public void handle(IncomingMessage msg) {
+        String menu = msg.privateChat() && msg.text() != null && !msg.hasPhoto() && !msg.isCallback()
+                ? Replies.menuCommand(msg.text().strip()) : null;
+        route(menu == null ? msg : IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(),
+                true, msg.displayName(), menu).withUsername(msg.username()).withSourceId(msg.messageId()));
+    }
+
+    private void route(IncomingMessage msg) {
         ChannelAdapter adapter = channels.get(msg.channel())
                 .orElseThrow(() -> new IllegalStateException("Chưa cấu hình kênh " + msg.channel()));
 
@@ -121,6 +132,7 @@ public class ConversationService {
         }
         if (msg.isCallback()) {
             UserContext ctx = users.resolve(msg);
+            if(msg.privateChat()) organizer.clear(ctx.account().getId());
             handleButton(ctx, msg, adapter);
             return;
         }
@@ -138,9 +150,30 @@ public class ConversationService {
         }
         AssistantService.Out out = out(adapter, msg.externalChatId(), ctx.account().getId());
         if (msg.hasPhoto()) {
+            organizer.clear(ctx.account().getId());
             spending.clear(ctx.account().getId());
             coach.clear(ctx.account().getId());
             edits.clear(ctx.account().getId());
+            boolean voice=msg.photoRef().startsWith("voice:");
+            boolean document=msg.photoRef().startsWith("file:");
+            boolean receipt=msg.text()!=null && ChatLanguage.fold(msg.text()).matches("/ocr|doc hoa don|quet hoa don");
+            if(voice || document || receipt) {
+                String[] parts=msg.photoRef().split(":",3);
+                var data=adapter.downloadPhoto(document?parts[2]:voice?parts[1]:msg.photoRef());
+                if(data.isEmpty()) {reply.send(Replies.text("Không tải được tệp."));return;}
+                try {
+                    if(document) {
+                        String name=new String(java.util.Base64.getUrlDecoder().decode(parts[1]),java.nio.charset.StandardCharsets.UTF_8);
+                        var saved=files.store(ctx.user().getId(),name,data.get());
+                        reply.send(Replies.text("Đã lưu tài liệu #"+saved.id()+" · "+saved.title()+"\nNhắn “tìm tài liệu” kèm từ khóa."));
+                    } else {
+                        var read=files.recognize(voice,data.get());
+                        if(!guard.chatLocked(ctx.account().getId())) reply.send(Replies.text("Bản đọc thử · Chưa thực hiện thao tác nào.\n"+read.text()+
+                                (read.suggestion().isBlank()?"":"\nKiểm tra rồi gửi lại lệnh nếu đúng · "+read.suggestion())));
+                    }
+                } catch(vn.botnhacviec.web.ApiException e) {reply.send(Replies.text(e.getMessage()));}
+                return;
+            }
             if (guard.usage(ctx.user().getId()) >= guard.quota()) {
                 reply.send(Replies.text("Đã hết dung lượng ảnh. Xóa bớt ảnh trong /ghichu để tiếp tục."));
                 return;
@@ -182,6 +215,14 @@ public class ConversationService {
             return;
         }
 
+        var personal=organizer.handle(ctx.user().getId(),ctx.account().getId(),msg.messageId(),text);
+        if(personal!=null) {
+            spending.clear(ctx.account().getId());
+            coach.clear(ctx.account().getId());
+            edits.clear(ctx.account().getId());
+            reply.send(Replies.text(personal));
+            return;
+        }
         String folded=ChatLanguage.fold(text);
         if(folded.equals("quen ngu canh")) {
             spending.forget(ctx.account().getId());
@@ -310,6 +351,13 @@ public class ConversationService {
             return;
         }
         coach.clear(account);
+        if (msg.privateChat() && data.startsWith("menu:") && Replies.MENU_COMMANDS.containsKey(data.substring(5))) {
+            adapter.acknowledgeTap(msg);
+            // Chạy như người dùng tự gõ câu lệnh.
+            handle(IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true,
+                    msg.displayName(), Replies.MENU_COMMANDS.get(data.substring(5))));
+            return;
+        }
         var item = ItemActions.ACTION.matcher(data);
         var more = ItemActions.MORE.matcher(data);
         if (msg.privateChat() && (item.matches() || more.matches())) {
@@ -393,6 +441,7 @@ public class ConversationService {
         switch (cmd) {
             case "start" -> reply.send(Replies.welcome(user.getDisplayName()));
             case "help", "huongdan", "trogiup" -> reply.send(Replies.help());
+            case "menu" -> reply.send(Replies.menu());
             case "id" -> reply.send(Replies.text("Mã " + msg.channel() + " của bạn là " + msg.externalUserId()));
             case "privacy" -> reply.send(Replies.text("Quyền riêng tư, xuất và xóa dữ liệu: " + webAuth.dashboardUrl() + "privacy.html"));
             case "pin" -> reply.send(Replies.text("Không gửi PIN vào chat. Nhắn /dangnhap rồi vào Cài đặt → Bảo mật để đặt PIN hoặc mở chat."));

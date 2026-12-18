@@ -70,7 +70,7 @@ public class FinanceController {
             throw ApiException.notFound("Không có chuyến này.");
         var args = new java.util.ArrayList<Object>(List.of(uid,java.sql.Date.valueOf(from),java.sql.Date.valueOf(to)));
         var parts=actions.parts(uid);
-        String sql = "select id,label_enc,amount,spent_on,is_income,trip_id,revision,refund_of,exists(select 1 from spending_entry r where r.refund_of=e.id),category_override,wallet_id,transfer_id,bill_id from spending_entry e where user_id=? and spent_on between ? and ?";
+        String sql = "select id,label_enc,amount,spent_on,is_income,trip_id,revision,refund_of,exists(select 1 from spending_entry r where r.refund_of=e.id),category_override,wallet_id,transfer_id,bill_id,recurring_id from spending_entry e where user_id=? and spent_on between ? and ?";
         if (trip != null) {
             if (trip==0) sql += " and trip_id is null";
             else { sql += " and trip_id=?"; args.add(trip); }
@@ -82,7 +82,7 @@ public class FinanceController {
             Long refund=rs.getObject(8,Long.class);
             return new Entry(id,label,refund==null?rs.getLong(3):-rs.getLong(3),rs.getDate(4).toLocalDate(),income,
                     rs.getObject(6,Long.class),rs.getString(10)==null?MoneyIntent.category(label,income):rs.getString(10),rs.getLong(7),refund,
-                    rs.getObject(11,Long.class),rs.getObject(12)!=null || rs.getObject(13)!=null || refund!=null || rs.getBoolean(9) || parts.containsKey(id),parts.getOrDefault(id,List.of()));
+                    rs.getObject(11,Long.class),rs.getObject(14)!=null || rs.getObject(12)!=null || rs.getObject(13)!=null || refund!=null || rs.getBoolean(9) || parts.containsKey(id),parts.getOrDefault(id,List.of()));
         },args.toArray());
         long income=0,expense=0;
         for(var row:rows) {

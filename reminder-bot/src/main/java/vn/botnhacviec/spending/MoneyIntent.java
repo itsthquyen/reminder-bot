@@ -20,7 +20,7 @@ enum MoneyIntent {
     private static final Pattern IN = words("thu nhap|thu ve|thu duoc|nhan|luong|thuong|hoan tien|tien vao|tien ve|kiem duoc|lai duoc|ban duoc|ban hang|khach tra|duoc tra|duoc cho|duoc tang|duoc chuyen|duoc gui|tip|li xi|tien cong|co tuc|tro cap"
             + "|(?:me|bo|ba|cha|anh|chi|ban|ong|ba ngoai|cong ty|sep|khach) (?:vua |moi |da )?(?:cho|tang|gui|chuyen|ck|tra)"
             + "|(?:cho|chuyen|ck|gui|tra|tang) (?:minh|toi|tui|em|t)");
-    private static final Pattern OUT = words("an|uong|com|pho|bun|mi|banh|tra sua|ca phe|cafe|cf|coffee|nuoc|do an|nha hang|an vat|mua|sam|sieu thi|di cho"
+    private static final Pattern OUT = words("an|uong|com|pho|bun|mi|banh|hu tieu|tra sua|ca phe|cafe|cf|coffee|nuoc|do an|nha hang|an vat|mua|sam|sieu thi|di cho"
             + "|xang|xe om|grab|be bike|taxi|gui xe|do xe|ve xe|ve tau|ve may bay|di xe|xe buyt|phi duong|cuoc xe"
             + "|tra da|khach san|nha nghi|homestay|thue|nha tro|tien nha|tien tro|tien dien|tien mang|internet|hoc phi|vien phi|kham|thuoc|cat toc|ve phim|xem phim|ship|shopee|thanh toan|dong tien|nap tien|chuyen cho|gui cho|tra tien|tra no|het|ton|chi tieu|tieu|da chi|vua chi");
     private static final Pattern DONE = words("vua|da|xong|roi|luc nay|hoi nay|ban nay|khi nay");
@@ -38,12 +38,14 @@ enum MoneyIntent {
 
     static MoneyIntent detect(String text, LocalDate today, LocalTime now, boolean active) {
         String f = ChatLanguage.fold(text);
-        boolean explicit = SpendingText.PREFIX.matcher(f).find();
-        if (PLAN.matcher(f).find() || OTHER_DATA.matcher(ChatLanguage.fold(text.replaceAll("(?iuU)\\bsữa\\b","milk")).replace("tra sua","tra milk")).find() || ChatLanguage.password(text)
+        // Ngày có thể đứng trước chữ chi: “10/12 chi: 90k xe”.
+        boolean explicit = SpendingText.PREFIX.matcher(SpendingText.DATE.matcher(f).replaceFirst("").strip()).find();
+        String keywords = ChatLanguage.fold(ChatLanguage.maskProducts(text));
+        if (PLAN.matcher(keywords).find() || OTHER_DATA.matcher(keywords.replace("tra sua","tra milk")).find() || ChatLanguage.password(text)
                 || f.matches(".*[$€£?=].*")) return OTHER;
         if (!money(f) && !explicit && !(active && f.matches("\\d+"))) return OTHER;
         if (f.matches(".*\\b(?:ngay mot|toi thu|sang thu|chieu thu)\\b.*")) return OTHER;
-        if (ChatLanguage.negative(text) || NEGATIVE.matcher(f).find()) return SKIP;
+        if (ChatLanguage.negative(text) || NEGATIVE.matcher(keywords).find()) return SKIP;
         LocalDate day = SpendingText.day(f, today);
         if (day != null && day.isAfter(today)) return OTHER;
         boolean completed = DONE.matcher(f).find() || day != null && day.isBefore(today);

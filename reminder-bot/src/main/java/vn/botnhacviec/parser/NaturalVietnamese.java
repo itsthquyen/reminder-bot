@@ -13,9 +13,10 @@ public final class NaturalVietnamese {
         "(?iuU)\\b(?:khum|khôm|khum có|hok|hông|hổng|hem|hong|ko|khg|k0|chưa|chua|chưa hề|chưa có|không|khong|chẳng|đâu có|đâu đã|chả có|đừng|đừng có|khoan|hủy|huỷ|giả sử|giả dụ|lỡ như|có nên|định|tính sẽ|sắp|dự kiến|dự định|đang tính|mai sẽ)\\b");
     private static final Pattern MONEY=Pattern.compile("(?iuU)\\d[\\d.,]* *(?:k|tr\\d*k?|triệu|trieu|nghìn|ngàn|nghin|ngan|củ|đ|₫|đồng|vnd)\\b|\\b\\d{4,12}\\b");
 
-    public static boolean hypothetical(String text) {
+    public static boolean hypothetical(String raw) {
+        String text=ChatLanguage.maskProducts(raw);
         String f=ChatLanguage.fold(text);
-        return MONEY.matcher(text).find() && (NEG.matcher(text).find() ||
+        return MONEY.matcher(text).find() && (NEG.matcher(text).find() || DialogueVietnamese.uncertain(f) ||
                 f.matches("(?s).*\\b(?:k|kh|chang|chua|dung co|dinh mua|co nen|du kien|chac la|gia su|neu nhu|tinh mua|tinh an|sap mua|se mua|mai mua|du tinh|muon mua|muon tra|muon vay|muon chi|nghe noi|bao gia|du toan)\\b.*")
                 || f.matches(".*(?: dung khong| dung ko| phai ko| phai khong| ha| a khong| duoc khong| chua nhi| chua vay| chua a| chua| dung k| dung hong| that khong| hay sao| khong nhi)[.!?]*$"));
     }
@@ -28,6 +29,16 @@ public final class NaturalVietnamese {
         boolean q=text.endsWith("?");
         String s=TAIL.matcher(text.replaceFirst("[.!?]+$","")).replaceFirst("").strip();
         String key=ChatLanguage.fold(s);
+        if(!q && !key.startsWith("huy ") && !key.matches(".*\\b(?:nhac|hen gio|ghi chu|luu|tim|lich|doi ten|tieu de)\\b.*") && !key.contains("#")) {
+            String priced=SpokenAmount.expand(s);
+            if(!priced.equals(s)) {
+                s=priced;
+                key=ChatLanguage.fold(s);
+                text=s;
+            }
+        }
+        String turn=DialogueVietnamese.expand(s,key,q);
+        if(turn!=null) return turn;
         if(key.matches("(?:oke|okie|oki|okela|chot|chot di|chot luon|luu di|luu luon|dung roi)"))
             return q?raw:"đồng ý";
         if(key.matches("thoi bo|thoi khoi|bo di|huy di|thoi dung|khoi luu|thoi khong luu|dung ghi|huy bo|bo qua di")) return "hủy";
@@ -42,7 +53,9 @@ public final class NaturalVietnamese {
         if(key.matches("(?:hoan tac|bo|huy) (?:lan |khoan )?(?:ung ho|chia tien|chia hoa don|hoa don chung)(?: vua roi| hoi nay| luc nay| gan nhat)?")) return q?raw:"hoàn tác ứng hộ";
         if(key.matches(".*\\b(?:nhac|hen gio|dat lich|remind)\\b.*")) {
             if(NEG.matcher(s).find() && key.matches("^(?:dung|khong|hok|khum|khoan|ko|hem|hong) .*")) return "không nhắc";
-            return s.replaceFirst("(?iuU)^(?:nhắc|nhac) (?:giùm|dùm|giúp|hộ|gium|dum) (?:mình|tui|tôi|toi|tớ|em|t) ","nhắc tôi ")
+            return s.replaceFirst("(?iuU)^(?:nhớ |nho )?(?:nhắc|nhac) (?:mình|tui|tớ|toi|tôi|em|t)(?: giùm| dùm| với| nha) ", "nhắc tôi ")
+                    .replaceFirst("(?iuU)^(?:nhớ nhắc|nho nhac) ","nhắc ")
+                    .replaceFirst("(?iuU)^(?:nhắc|nhac) (?:giùm|dùm|giúp|hộ|gium|dum) (?:mình|tui|tôi|toi|tớ|em|t) ","nhắc tôi ")
                     .replaceAll("(?iuU)\\b(?:bữa mốt|ngày mốt|ngay mot)\\b","ngày kia")
                     .replaceAll("(?iuU)\\b(?:nửa tiếng nữa|30p sau)\\b","30 phút nữa")
                     .replaceAll("(?iuU)\\b(\\d{1,3}) *(?:phút|phut|p|ph) sau\\b","$1 phút nữa")+(q?"?":"");

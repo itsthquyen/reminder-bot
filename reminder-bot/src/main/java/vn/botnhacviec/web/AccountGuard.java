@@ -105,7 +105,8 @@ public class AccountGuard {
                 .stream().findFirst().orElse(true);
     }
     public long usage(long uid) {
-        return db.queryForObject("select coalesce(sum(media_bytes),0) from note where user_id=?",Long.class,uid);
+        return db.queryForObject("select (select coalesce(sum(media_bytes),0) from note where user_id=?) + "
+                +"(select coalesce(sum(d.file_size),0) from personal_document d join personal_item p on p.id=d.item_id where p.user_id=?)",Long.class,uid,uid);
     }
     public void queueDeletion(String path) {
         db.update("insert into media_cleanup(file_path) values (?)",path);
@@ -155,6 +156,7 @@ public class AccountGuard {
     private void resetSessions(long uid) {
         db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id=?)",uid);
         db.update("delete from pending_choice where account_id in (select id from channel_account where user_id=?)",uid);
+        db.update("delete from personal_context where user_id=?",uid);
         db.update("delete from finance_proposal where user_id=?",uid);
         db.update("delete from finance_session where user_id=?",uid);
         db.update("update finance_receipt set next_attempt=null where user_id=?",uid);

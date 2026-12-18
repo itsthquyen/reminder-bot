@@ -150,7 +150,7 @@ class AssistantFlowTest extends FlowTestBase {
         assertThat(Files.exists(Path.of(path))).isTrue();
 
         say("/ghichu");
-        assertThat(tg.to(chat).reversed().get(1).text()).contains("Ghi chú của bạn (2)", "📸 #" + photoId);
+        assertThat(last()).contains("Ghi chú của bạn (2)", "📸 #" + photoId);
         assertThat(last()).contains("biển số xe");
 
         say("/xoaghichu " + photoId);
@@ -436,9 +436,9 @@ class AssistantFlowTest extends FlowTestBase {
 
     @Test
     void moreNotesHaveActions() {
-        for (int i = 0; i < 6; i++) say("ghi: mục " + i);
+        for (int i = 0; i < 11; i++) say("ghi: mục " + i);
         say("/ghichu");
-        assertThat(last()).contains("mục 1");
+        assertThat(last()).contains("(11)", "mục 10", "mục 1").doesNotContain("mục 0");
         pressDelete(chat, tg.last(chat).buttons().getLast().getFirst().data());
         assertThat(last()).contains("mục 0");
         assertThat(tg.last(chat).buttons().getFirst()).hasSize(2);

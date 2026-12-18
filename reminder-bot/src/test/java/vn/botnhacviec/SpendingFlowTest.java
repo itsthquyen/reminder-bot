@@ -33,6 +33,43 @@ class SpendingFlowTest extends FlowTestBase {
     }
 
     @Test
+    void shoppingListWithProductNamesThatLookLikeCommandsOrNegations() {
+        assertThat(say("""
+                -867k đồ ăn Trang
+                -90k xe lên hnoi center
+                -27k đồ ăn
+                -225k sữa tắm chip
+                -80k bún riêu trứng
+                -40k nc dừa
+                -28k bvs
+                -83k túi hút chân không"""))
+                .contains("Xem trước", "sữa tắm chip", "túi hút chân không", "Tổng chi 1.440.000 đ");
+    }
+
+    @Test
+    void listWithDateBeforeSpendingPrefix() {
+        assertThat(say("""
+                11/12 chi: 867k đồ ăn Trang
+                10/12 chi: 90k xe grav
+                10/12 chi: 27k đồ ăn
+                10/12 chi: 225k sữa tắm
+                9/12 chi: 80k bún riêu
+                8/12 chi: 40k nc dừa
+                10/12 chi: 28k bvs
+                3/12 chi: 83k túi"""))
+                .contains("Xem trước", "10/12/2026 · xe grav −90.000", "03/12/2026 · túi −83.000", "Tổng chi 1.440.000 đ");
+        assertThat(say("10/12 chi: 90k đặt xe")).contains("Đã ghi", "90.000");
+    }
+
+    @Test
+    void productNamesAreNotReadAsCommandsOrNegations() {
+        assertThat(say("-83k túi hút chân không")).contains("Đã ghi", "83.000");
+        assertThat(say("mua tai nghe không dây 200k")).contains("Đã ghi", "200.000");
+        assertThat(say("mua lựu 30k; mua khăn tím 40k")).contains("Xem trước", "Tổng chi 70.000 đ");
+        assertThat(say("không mua túi hút chân không 90k")).doesNotContain("Đã ghi");
+    }
+
+    @Test
     void debtWithMillionsAndThousands() {
         assertThat(say("Tôi đang nợ Séc 2tr060k")).contains("Séc 2.060.000 đ");
         assertThat(say("Tôi nợ Séc 2tr060k")).contains("Séc 2.060.000 đ");

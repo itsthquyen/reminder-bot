@@ -67,6 +67,32 @@ class BotFlowTest extends FlowTestBase {
         conversation.handle(IncomingMessage.callback(Channel.TELEGRAM, chat, chat, "Minh", "cb", data, "1", "tin cũ"));
     }
 
+    @Test
+    void menuButtonsRunTheMatchingCommand() {
+        say("/menu");
+        var menu = fake.last(chat);
+        assertThat(menu.buttons().stream().flatMap(List::stream).map(OutgoingMessage.Button::data))
+                .contains("menu:list", "menu:notes", "menu:month", "menu:help");
+        press("menu:help");
+        assertThat(fake.last(chat).text()).contains("Mình là bot nhắc việc");
+        press("menu:notes");
+        assertThat(fake.last(chat).text()).contains("ghi chú");
+        for (var row : menu.buttons()) {
+            for (var button : row) {
+                press(button.data());
+                assertThat(fake.last(chat).text()).doesNotContain("không biết lệnh", "không còn dùng được");
+            }
+        }
+    }
+
+    @Test
+    void pinnedMenuKeySendsItsLabelAndRunsTheCommand() {
+        say("📊 Thu chi tháng này");
+        assertThat(fake.last(chat).text()).contains("📊").doesNotContain("Chưa ghi");
+        say("📋 Việc sắp tới");
+        assertThat(fake.last(chat).text()).doesNotContain("không biết lệnh");
+    }
+
     private Reminder only() {
         Long uid = accounts.findByChannelAndExternalUserId(Channel.TELEGRAM, chat).orElseThrow().getUserId();
         List<Reminder> all = reminders.findAll().stream().filter(r -> r.getUserId().equals(uid)).toList();

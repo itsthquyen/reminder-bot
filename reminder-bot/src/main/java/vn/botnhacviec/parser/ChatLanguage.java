@@ -34,8 +34,17 @@ public final class ChatLanguage {
     private static final Pattern CASUAL_NO=Pattern.compile("(?iuU)\\b(?:hok|hông|hong|hổng|khum|hem|hôngg|khong|không|ko|k0|khg|chưa|chua|chẳng)\\b");
     private static final Pattern PRIVATE=Pattern.compile("\\b(?:ma pin|pin|ma otp|otp|stk|so tai khoan|cccd|can cuoc|ma xac nhan|ma xac thuc)\\b|(?<!\\d)(?:\\d[ .-]?){9,19}(?!\\d)");
 
+    // Tên hàng có chữ trông như phủ định ("chân không") hoặc bỏ dấu thì trùng lệnh ("sữa" → "sua").
+    private static final Pattern PRODUCT=Pattern.compile(
+            "(?iuU)\\b(?:chân không|hut chan khong|không (?:dây|đường|cồn|độ|khí)|sữa|lựu|tím|nhạc)\\b");
+
+    /** Che tên hàng trước khi dò từ khóa. Chỉ dùng để phân loại, không dùng làm nội dung lưu. */
+    public static String maskProducts(String text) {
+        return PRODUCT.matcher(TextNormalizer.nfc(text)).replaceAll("hàng");
+    }
+
     public static boolean negative(String text) {
-        return CASUAL_NO.matcher(TextNormalizer.nfc(text)).find();
+        return CASUAL_NO.matcher(maskProducts(text)).find();
     }
 
     public static boolean sensitive(String text) {

@@ -134,6 +134,13 @@ public class TelegramAdapter implements ChannelAdapter {
         if (m.buttons().isEmpty()) {
             return null;
         }
+        // Menu chính: bàn phím ghim dưới ô nhập, mở đoạn chat là thấy. Bấm nút sẽ gửi đúng chữ trên nút.
+        if (m.buttons().stream().flatMap(List::stream).allMatch(b -> b.data().startsWith("menu:"))) {
+            var keys = m.buttons().stream()
+                    .map(row -> row.stream().map(b -> Map.of("text", b.label())).toList())
+                    .toList();
+            return Map.of("keyboard", keys, "resize_keyboard", true, "is_persistent", true);
+        }
         List<List<Map<String, String>>> rows = m.buttons().stream()
                 .map(row -> row.stream().map(b -> Map.of("text", b.label(), "callback_data", b.data())).toList())
                 .toList();

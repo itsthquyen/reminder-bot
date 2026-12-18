@@ -44,6 +44,7 @@ public class DeliveryService {
     private static final Logger log = LoggerFactory.getLogger(DeliveryService.class);
 
     private final vn.botnhacviec.spending.DebtLedger ledger;
+    private final vn.botnhacviec.spending.Organizer organizer;
     private final ReminderRepository reminders;
     private final AppUserRepository users;
     private final ChannelAccountRepository accounts;
@@ -61,7 +62,8 @@ public class DeliveryService {
                            DeliveryLogRepository logs, ChannelRegistry channels, TimeProvider time,
                            AppProperties props, TransactionTemplate tx, MessageSender sender, TeamService team,
                            TeamNotifier notifier, vn.botnhacviec.web.AccountGuard guard,
-                           vn.botnhacviec.spending.DebtLedger ledger) {
+                           vn.botnhacviec.spending.DebtLedger ledger,vn.botnhacviec.spending.Organizer organizer) {
+        this.organizer=organizer;
         this.ledger=ledger;
         this.guard=guard;
         this.reminders = reminders;
@@ -132,6 +134,19 @@ public class DeliveryService {
             nextFire = f;
         }
 
+        var repeat=organizer.repeat(user.getId(),reminderId,r.getEventAt().atZone(zone).toLocalDate());
+        if(repeat.birthday()!=null) {
+            var md=java.time.MonthDay.from(repeat.birthday());
+            int year=localNow.getYear()+1;
+            nextEvent=md.atYear(year).atTime(8,0).atZone(zone).toInstant();
+            nextFire=nextEvent;
+        }
+        if(repeat.skip() && nextEvent!=null) {
+            final Instant event=nextEvent, scheduled=nextFire;
+            tx.executeWithoutResult(st->reminders.findById(reminderId).filter(x->x.getStatus()==Reminder.Status.SENDING)
+                    .ifPresent(x->x.advanceRecurring(event,scheduled,now)));
+            return;
+        }
         OutgoingMessage msg = Replies.due(r, zone, localNow.toLocalDate(), nextEvent);
         if(r.getDebtId()!=null) {
             var debt=ledger.all(user.getId()).stream().filter(d->r.getDebtId().equals(d.id()) && d.amount()>0).findFirst();

@@ -1,5 +1,9 @@
 # Cấu hình chung. Giá trị bí mật lấy từ biến môi trường hoặc file .env (cùng thư mục chạy app).
 spring:
+  servlet:
+    multipart:
+      max-file-size: 1800000B
+      max-request-size: 2MB
   application:
     name: reminder-bot
   profiles:

@@ -3,6 +3,9 @@ data/
 backups/
 target/
 frontend/node_modules/
+media-runtime/node_modules/
+media-runtime/models/
+media-runtime/*.log
 frontend/node/
 .idea/
 .vscode/

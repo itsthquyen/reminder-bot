@@ -1,0 +1,27 @@
+.organizer,.org-modal form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.organizer .page-head,.organizer h2{margin-bottom:0}
+.org-tabs,.org-heading,.org-item .inline,.org-modal .inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.org-tabs .btn[aria-pressed=true]{color:white;background:var(--brand);border-color:var(--brand)}
+.org-heading{justify-content:space-between;margin:12px 0}
+.org-heading select.input{width:auto;max-width:100%}
+.org-heading b,.org-board article,.org-detail,.organizer pre{overflow-wrap:anywhere}
+.org-check{display:flex;align-items:baseline;gap:8px;margin:8px 0}.org-check:has(input:checked){text-decoration:line-through;color:var(--muted)}
+.org-item{border-top:1px solid var(--line);padding:8px 0}
+.org-item:first-of-type{margin-top:14px}
+.org-history{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid var(--line)}
+.organizer small,.org-modal small{font-size:13px;color:var(--muted);font-weight:500}
+.organizer progress{width:100%;height:10px;accent-color:var(--brand)}
+.org-board,.org-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.org-board section,.org-metrics>div,.organizer pre{padding:14px;background:var(--surface-2);border-radius:14px}
+.org-board h3{margin:4px 0 10px;font-size:16px}
+.org-board article{padding:14px;border-radius:10px;background:var(--surface);margin-top:12px;border:1px solid var(--line)}
+.org-board article .input,.org-board article .inline{margin-top:10px}
+.org-metrics strong{display:block;font-size:19px;margin-top:8px;overflow-wrap:anywhere}
+.org-modal{margin:auto;max-height:90dvh;overflow:auto;width:min(480px,94vw);color:var(--text)}
+.org-modal::backdrop{background:#14244e70}
+.organizer .input,.org-modal .input,.organizer input{min-width:0;max-width:100%}
+.org-modal textarea.input{height:auto;resize:vertical}
+.organizer pre,.org-detail{white-space:pre-wrap;font:inherit;max-height:45vh;overflow:auto}
+.organizer .card>.inline{margin-top:12px;flex-wrap:wrap}
+@media(max-width:960px){.org-board{grid-template-columns:1fr}.org-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.org-tabs .btn{padding:8px 10px;font-size:14px}.org-metrics strong{font-size:16px}}

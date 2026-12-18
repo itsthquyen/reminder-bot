@@ -52,7 +52,7 @@ class SpendingBatch {
         if(old!=null) clear(account);
         String f = ChatLanguage.fold(raw);
         if (old != null && f.matches("huy|thoi|bo qua")) return Optional.of(OutgoingMessage.of("Đã hủy, chưa ghi khoản nào."));
-        if (raw.startsWith("/") || f.matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|luu|ghi|note|tim|sua|xoa|tong chi|bao nhieu)\\b|\\?).*")
+        if (raw.startsWith("/") || ChatLanguage.fold(ChatLanguage.maskProducts(raw)).matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|luu|ghi|note|tim|sua|xoa|tong chi|bao nhieu)\\b|\\?).*")
                 || ChatLanguage.password(raw)) return Optional.empty();
         String text = normalizeMoney(TextNormalizer.nfc(raw));
         if (!text.contains("\n") && !SEPARATOR.matcher(text).find()) return Optional.empty();

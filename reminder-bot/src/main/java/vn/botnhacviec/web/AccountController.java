@@ -55,6 +55,7 @@ public class AccountController {
     public void forgetContext(HttpServletRequest request) {
         long id=uid(request);
         guard.lockRow(id);
+        db.update("delete from personal_context where user_id=?",id);
         db.update("delete from finance_proposal where user_id=?",id);
         db.update("delete from finance_session where user_id=?",id);
         db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id=?)",id);

@@ -65,6 +65,13 @@ public class TelegramUpdateHandler {
                 m.chat().title(), text, photo ? List.of() : mentions(m, text), null, null, String.valueOf(u.updateId()), null,
                 IncomingMessage.Event.MESSAGE).referring(m.messageId(),m.replyTo()==null?null:m.replyTo().messageId());
         // Ảnh: lấy kích cỡ lớn nhất (phần tử cuối)
+        if(m.chat().isPrivate() && m.voice()!=null && m.voice().fileId()!=null)
+            return Optional.of(in.withPhoto("voice:"+m.voice().fileId()));
+        if(m.chat().isPrivate() && !imageFile && m.document()!=null && m.document().fileId()!=null &&
+                m.document().fileName()!=null && m.document().fileName().matches("(?iu).+\\.(?:pdf|docx|xlsx|txt|csv)")) {
+            String filename=java.util.Base64.getUrlEncoder().encodeToString(m.document().fileName().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return Optional.of(in.withPhoto("file:"+filename+":"+m.document().fileId()));
+        }
         if (photo) return Optional.of(in.withPhoto(m.photo().getLast().fileId()));
         return Optional.of(imageFile ? in.withPhoto(TelegramApiClient.DOCUMENT + m.document().fileId()) : in);
     }

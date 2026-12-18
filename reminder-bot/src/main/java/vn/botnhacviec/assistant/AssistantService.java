@@ -158,16 +158,25 @@ public class AssistantService {
             out.send(OutgoingMessage.of(all.isEmpty() ? "📭 Bạn chưa lưu ghi chú nào." : "Không còn ghi chú. Gõ /ghichu để xem lại."));
             return;
         }
-        int end = Math.min(all.size(), offset + ItemActions.PAGE);
-        out.focusNotes(all.subList(offset, end).stream().map(NoteView::id).toList());
-        for (int i = offset; i < end; i++) {
-            NoteView n = all.get(i);
-            String header = i == offset ? "🗂️ Ghi chú của bạn (" + all.size() + ")\n" : "";
+        // Gộp cả danh sách vào một tin; mỗi ghi chú có một hàng nút riêng.
+        StringBuilder text = new StringBuilder("🗂️ Ghi chú của bạn (" + all.size() + ")");
+        List<List<OutgoingMessage.Button>> buttons = new ArrayList<>();
+        List<Long> shown = new ArrayList<>();
+        int end = offset;
+        for (; end < all.size() && shown.size() < 10; end++) {
+            NoteView n = all.get(end);
             String body = ChatLanguage.password(n.fullText()) ? "🔒 Mật khẩu (đã ẩn)" : preview(n, 300);
-            var message = ItemActions.note(header + (n.isPhoto() ? "📸 #" : "📝 #") + n.id()
-                    + " (" + date(n.createdAt(), user.zone()) + ")\n" + body, n.id());
-            out.send(i + 1 == end && end < all.size() ? ItemActions.more(message, "note", end) : message);
+            String entry = "\n\n" + (n.isPhoto() ? "📸 #" : "📝 #") + n.id()
+                    + " (" + date(n.createdAt(), user.zone()) + ")\n" + body;
+            if (!shown.isEmpty() && text.length() + entry.length() > 3500) break;
+            text.append(entry);
+            shown.add(n.id());
+            buttons.add(ItemActions.note("", n.id()).buttons().getFirst().stream()
+                    .map(b -> new OutgoingMessage.Button(b.label() + " #" + n.id(), b.data())).toList());
         }
+        if (end < all.size()) buttons.add(List.of(new OutgoingMessage.Button("Xem thêm ›", "more:note:" + end)));
+        out.focusNotes(shown);
+        out.send(new OutgoingMessage(text.toString(), buttons));
     }
 
     /** Tìm theo từ khóa (không dùng AI). @return false nếu không thấy gì */

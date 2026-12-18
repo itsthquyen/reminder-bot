@@ -156,6 +156,7 @@ class AccountControlTest extends FlowTestBase {
         say(chat,"chi taxi 70k");
         say(chat,"tôi nợ Minh 2tr");
         say(chat,"nhắc tôi mai 8h đi làm");
+        say(chat,"nhớ giúp tôi màu yêu thích là xanh ngọc");
         var pic=notes.savePhoto(uid,"test","TELEGRAM","not-for-export",new byte[]{1,2,3},"image/jpeg");
         String path=db.queryForObject("select media_path from note where id=?",String.class,pic.id());
         write(token,"/export","{}").andExpect(status().isForbidden());
@@ -167,7 +168,7 @@ class AccountControlTest extends FlowTestBase {
         }
         assertThat(files.get("photos/"+pic.id()+".jpg")).containsExactly(1,2,3);
         assertThat(new String(files.get("account.json"),java.nio.charset.StandardCharsets.UTF_8))
-            .contains("own-data","taxi","70000","Minh","2000000").doesNotContain("other-data","not-for-export","pin_hash",token);
+            .contains("own-data","taxi","70000","Minh","2000000","xanh ngọc").doesNotContain("other-data","not-for-export","pin_hash",token);
         write(token,"/erase",PIN).andExpect(status().isBadRequest());
         String erase="{\"pin\":\"861247\",\"confirmation\":\"XÓA TÀI KHOẢN\"}";
         write(token,"/erase",erase.replace("861247","111111")).andExpect(status().isForbidden());
@@ -175,7 +176,7 @@ class AccountControlTest extends FlowTestBase {
         write(token,"/erase",erase).andExpect(status().isNoContent());
         read(token,"/me").andExpect(status().isUnauthorized());
         assertThat(java.nio.file.Files.exists(java.nio.file.Path.of(path))).isFalse();
-        for(String table:List.of("note","spending_entry","personal_debt","channel_account","reminder","web_session","workspace_member"))
+        for(String table:List.of("note","spending_entry","personal_debt","personal_item","personal_context","channel_account","reminder","web_session","workspace_member"))
             assertThat(db.queryForObject("select count(*) from "+table+" where user_id=?",Long.class,uid)).isZero();
         assertThat(notes.count(other)).isOne();
     }

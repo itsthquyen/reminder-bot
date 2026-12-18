@@ -44,7 +44,11 @@ public final class TelegramDtos {
             java.util.List<PhotoSize> photo,
             String caption,
             Document document,
-            @JsonProperty("reply_to_message") ReplyTarget replyTo) {
+            @JsonProperty("reply_to_message") ReplyTarget replyTo, Voice voice) {
+        public Message(long id,User from,Chat chat,String text,java.util.List<MessageEntity> entities,
+                       java.util.List<PhotoSize> photo,String caption,Document document,ReplyTarget replyTo) {
+            this(id,from,chat,text,entities,photo,caption,document,replyTo,null);
+        }
         public Message(long id,User from,Chat chat,String text,java.util.List<MessageEntity> entities,
                        java.util.List<PhotoSize> photo,String caption,Document document) {
             this(id,from,chat,text,entities,photo,caption,document,null);
@@ -63,6 +67,9 @@ public final class TelegramDtos {
             this(messageId, from, chat, text, entities, null, null);
         }
     }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Voice(@JsonProperty("file_id") String fileId) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ReplyTarget(@JsonProperty("message_id") long messageId) {}

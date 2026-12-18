@@ -52,6 +52,7 @@ public final class Replies {
             /pin – bảo vệ tài khoản · /khoa – khóa ngay · /privacy – quyền riêng tư
             /id – xem mã tài khoản của bạn trên kênh này
             /chitieu – “ăn sáng 35k”, “mẹ cho 500k”, “thu chi tháng này” hoặc “bắt đầu chuyến Đà Lạt”
+            /sotay – bộ nhớ, sinh nhật, dự án, hóa đơn, tiết kiệm và thói quen
             /hieusai – các lý do bot hỏi lại trong 7 ngày qua
             /hoc – dạy cách nói riêng, ví dụ “học: đi gym = nhắc tôi mỗi tối 7h tập gym”
             /thu – thử một câu · /dahoc – xem mẫu · /quen 12 – quên mẫu #12
@@ -69,11 +70,32 @@ public final class Replies {
 
     public static OutgoingMessage welcome(String name) {
         String hi = name == null || name.isBlank() ? "Chào bạn!" : "Chào " + name + "!";
-        return OutgoingMessage.of(hi + " 👋\n\n" + HELP);
+        return new OutgoingMessage(hi + " 👋\n\n" + HELP, MENU);
     }
 
     public static OutgoingMessage help() {
-        return OutgoingMessage.of(HELP);
+        return new OutgoingMessage(HELP, MENU);
+    }
+
+    /** Nút menu: khóa sau "menu:" → câu lệnh chạy hộ người dùng khi bấm. */
+    static final java.util.Map<String, String> MENU_COMMANDS = java.util.Map.of(
+            "list", "/list", "notes", "/ghichu", "today", "tổng chi hôm nay", "month", "thu chi tháng này",
+            "debts", "sổ nợ", "settings", "/caidat", "web", "/dangnhap", "help", "/help");
+
+    private static final List<List<Button>> MENU = List.of(
+            List.of(new Button("📋 Việc sắp tới", "menu:list"), new Button("🗂️ Ghi chú", "menu:notes")),
+            List.of(new Button("💸 Chi hôm nay", "menu:today"), new Button("📊 Thu chi tháng này", "menu:month")),
+            List.of(new Button("🧾 Sổ nợ", "menu:debts"), new Button("⚙️ Cài đặt", "menu:settings")),
+            List.of(new Button("🌐 Mở web", "menu:web"), new Button("❓ Hướng dẫn", "menu:help")));
+
+    public static OutgoingMessage menu() {
+        return new OutgoingMessage("👇 Bấm để chọn nhanh:", MENU);
+    }
+
+    /** Câu lệnh ứng với chữ trên nút menu (bàn phím ghim gửi lại đúng chữ đó), hoặc null. */
+    static String menuCommand(String label) {
+        return MENU.stream().flatMap(List::stream).filter(b -> b.label().equals(label))
+                .map(b -> MENU_COMMANDS.get(b.data().substring(5))).findFirst().orElse(null);
     }
 
     public static OutgoingMessage noTime() {

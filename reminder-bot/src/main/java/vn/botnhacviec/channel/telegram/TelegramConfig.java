@@ -31,6 +31,7 @@ public class TelegramConfig {
 
     /** Menu lệnh hiện trong Telegram (tự đăng ký khi khởi động). */
     static final List<Map<String, String>> COMMANDS = List.of(
+            Map.of("command", "menu", "description", "Bảng nút bấm nhanh"),
             Map.of("command", "list", "description", "Xem việc sắp tới"),
             Map.of("command", "xoa", "description", "Xóa nhắc, vd: /xoa 2"),
             Map.of("command", "sua", "description", "Đổi giờ, vd: /sua 2 9h"),
@@ -39,6 +40,7 @@ public class TelegramConfig {
             Map.of("command", "pin", "description", "Bảo mật tài khoản bằng PIN trên web"),
             Map.of("command", "khoa", "description", "Khóa chat và phiên web"),
             Map.of("command", "privacy", "description", "Chính sách riêng tư và hướng dẫn xóa dữ liệu"),
+            Map.of("command", "sotay", "description", "Bộ nhớ, dự án, hóa đơn, tiết kiệm và thói quen"),
             Map.of("command", "chitieu", "description", "Ghi thu chi và xem tổng theo ngày, tháng hoặc chuyến"),
             Map.of("command", "thu", "description", "Thử một câu mà không tạo dữ liệu"),
             Map.of("command", "dahoc", "description", "Xem các mẫu đã học"),

@@ -108,9 +108,9 @@ final class DebtBook {
                 }
             }
         }
-        if(follow && f.matches("(?:the |vay )?con .{1,60}(?: thi sao)?") && !MoneyIntent.money(f)) {
+        if(follow && f.matches("(?:(?:the |vay )?con |the ).{1,60}(?: thi sao)?") && !MoneyIntent.money(f)) {
             Debt current=find(uid,state.debt);
-            String who=f.replaceFirst("^(?:the |vay )?con ","").replaceFirst(" thi sao$","");
+            String who=f.replaceFirst("^(?:(?:the |vay )?con (?:ben )?|the )","").replaceFirst(" (?:thi sao|nhieu vay|bao nhieu vay)$","");
             if(current!=null && !who.matches("bao nhieu|ai|lai|no|hom qua|hom nay|thang nay|thang truoc")) {
                 var matches=ledger.side(uid,current.receivable()).stream().filter(d->ChatLanguage.fold(d.name()).equals(who)).toList();
                 if(matches.size()==1) {
