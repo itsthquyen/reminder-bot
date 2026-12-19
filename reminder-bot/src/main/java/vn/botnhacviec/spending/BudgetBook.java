@@ -96,6 +96,30 @@ class BudgetBook {
                 +(projected>0?" · Nếu chi thêm "+money(projected):"")+(left<0?" · Vượt ":" · Còn ")+money(Math.abs(left));
     }
 
+    String outlook(long uid, LocalDate date, boolean alertsOnly) {
+        var rows = new ArrayList<String>();
+        for (var limit : limits(uid,date)) {
+            long used = limit.spent();
+            long cap = limit.amount();
+            long estimate = Math.round((double)used / date.getDayOfMonth() * date.lengthOfMonth());
+            String status = used > cap ? "🔴 Vượt " + money(used-cap)
+                    : used == cap ? "🔴 Đã hết hạn mức"
+                    : used >= cap-cap/5 ? "🟠 Đã dùng " + Math.round(100.0*used/cap) + "%"
+                    : estimate > cap ? "🟡 Có thể vượt cuối tháng" : "";
+            if (alertsOnly && status.isEmpty()) continue;
+            StringBuilder line = new StringBuilder(limit.category()).append(" · ").append(money(used))
+                    .append(" / ").append(money(cap));
+            if (!status.isEmpty()) line.append(" · ").append(status);
+            if (!alertsOnly || estimate > cap && used < cap)
+                line.append(" · Dự báo ").append(money(estimate));
+            if (used < cap) line.append(" · Còn ").append(money((cap-used)/(date.lengthOfMonth()-date.getDayOfMonth()+1)))
+                    .append("/ngày từ hôm nay");
+            rows.add(line.toString());
+        }
+        if (rows.isEmpty()) return alertsOnly ? "" : "Chưa đặt hạn mức. Thử “đặt ngân sách ăn uống 3tr tháng này”.";
+        return "Ngân sách " + MONTH.format(date) + "\n" + String.join("\n",rows);
+    }
+
     String warning(long uid,LocalDate date,String category) {
         StringBuilder result=new StringBuilder();
         for(var l:limits(uid,date)) {

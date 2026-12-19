@@ -62,6 +62,9 @@ public final class Replies {
             /caidat – xem cài đặt
             /tomtat 07:00 – giờ tóm tắt buổi sáng (/tomtat tat để tắt)
             /bantin 07:00 21:00 – lịch, hóa đơn, thói quen và sinh nhật (/bantin tat để tắt)
+            /taichinh – phân tích chi tiêu, dự báo và cảnh báo ngân sách
+            Xếp lịch mai đọc sách · Tìm giờ trống mai
+            Ảnh kèm /ocr hoặc /ocr thu, /ocr chi · Gửi thoại để xem trước lệnh
             /yenlang 23:00-06:00 – giờ không làm phiền (/yenlang tat để tắt)
             /cuatoi – việc nhóm được giao cho bạn · /xong 12 – xong việc #12
             /lienket – dùng chung với Zalo/Telegram

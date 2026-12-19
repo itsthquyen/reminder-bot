@@ -103,6 +103,24 @@ class SpendingBatch {
         return Optional.of(showDraft(uid,account,trip,items,sb,wallet));
     }
 
+    OutgoingMessage media(long uid, long account, List<MediaMoney.Row> rows, Long wallet) {
+        var trips = db.queryForList("select id from spending_trip where user_id=? and active=true",Long.class,uid);
+        Long trip = trips.isEmpty() ? null : trips.getFirst();
+        var sb = new StringBuilder("Kiểm tra trước khi lưu · " + (trip == null ? "Cá nhân" : "Chuyến #" + trip));
+        var items = new ArrayList<Item>();
+        long expense = 0, income = 0;
+        for (var row : rows) {
+            boolean duplicate = exists(uid,trip,row.day(),row.amount(),row.income());
+            items.add(new Item(row.day(),row.amount(),crypto.encryptText(row.label()),row.income(),duplicate));
+            sb.append("\n").append(items.size()).append(". ").append(DAY.format(row.day())).append(" · ")
+                    .append(row.label()).append(row.income() ? " +" : " −").append(money(row.amount()));
+            if (duplicate) sb.append(" ⚠️ Có thể trùng");
+            if (row.income()) income += row.amount(); else expense += row.amount();
+        }
+        sb.append("\nTổng thu ").append(money(income)).append(" · Tổng chi ").append(money(expense));
+        return showDraft(uid,account,trip,items,sb,wallet);
+    }
+
     Optional<OutgoingMessage> editDraft(long uid,long account,String text) {
         var m=Pattern.compile("^sua dong (?:thu )?(nhat|hai|ba|[1-9][0-9]?) (?:thanh )?(.+)$").matcher(ChatLanguage.fold(text));
         if(!m.matches()) return Optional.empty();
@@ -142,7 +160,7 @@ class SpendingBatch {
         buttons.add(List.of(new Button("Lưu cả " + items.size() + " khoản", "batch:all:" + token),
                 new Button("❌ Hủy", "batch:no:" + token)));
         drafts.put(account,-1,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(300),wallet),time.now().getEpochSecond()+300);
-        return new OutgoingMessage(sb + "\nChưa ghi sổ. Có thể nhắn “sửa dòng 2 thành 30k”. Chọn trong 5 phút nhé.", buttons);
+        return new OutgoingMessage(sb + "\nChưa ghi sổ. Có thể nhắn “sửa dòng " + Math.min(2,items.size()) + " thành 30k”. Chọn trong 5 phút nhé.", buttons);
     }
 
     private Optional<OutgoingMessage> unclear(int index) {
@@ -173,7 +191,16 @@ class SpendingBatch {
             if (i.income()) income += i.amount();
             else expense += i.amount();
         }
+        String warnings = "";
+        if (expense > 0) {
+            var zone = ZoneId.of(db.queryForObject("select timezone from app_user where id=?",String.class,uid));
+            var today = time.nowIn(zone).toLocalDate();
+            if (selected.stream().anyMatch(i -> !i.income() && YearMonth.from(i.day()).equals(YearMonth.from(today)))) {
+                String alerts = budgets.outlook(uid,today,true);
+                if (!alerts.isEmpty()) warnings = "\n" + alerts;
+            }
+        }
         return "Đã ghi " + selected.size() + " khoản" + (expense == 0 ? "" : " · Chi " + money(expense))
-                + (income == 0 ? "" : " · Thu " + money(income));
+                + (income == 0 ? "" : " · Thu " + money(income)) + warnings;
     }
 }

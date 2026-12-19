@@ -126,6 +126,10 @@ public class DailyDigestJob {
     private OutgoingMessage briefing(Organizer.View view, List<Reminder> reminders, AppUser user, boolean evening) {
         var today = view.today();
         var lines = new StringBuilder(evening ? "🌙 Tổng kết hôm nay" : "☀️ Chào buổi sáng!");
+        if (evening) {
+            String alerts = organizer.budgetAlerts(user.getId(),today);
+            if (!alerts.isEmpty()) lines.append("\n").append(alerts);
+        }
         var linked = new java.util.HashSet<Long>();
         for (var i : view.items()) {
             var due = i.due();

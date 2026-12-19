@@ -32,6 +32,8 @@ public class OrganizerChat {
             • Người yêu tôi tên Linh → Linh thích hoa tulip → Sinh nhật cô ấy 25/12
             • Nên mua gì tặng người yêu? · Linh thích gì?
             • /bantin 07:00 21:00 · /bantin tat
+            • /taichinh · Xếp lịch mai đọc sách · Tìm giờ trống mai
+            • Ảnh hóa đơn kèm /ocr · Giao dịch kèm /ocr thu hoặc /ocr chi
             • Sinh nhật Lan 20/10 · Còn bao lâu đến sinh nhật Lan?
             • Tạo dự án Website → Thêm việc làm API hạn mai → Việc đầu tiên xong rồi
             • Thêm hóa đơn tiền mạng 250k ngày 15 → Đã đóng tiền mạng
@@ -65,7 +67,7 @@ public class OrganizerChat {
         String f=ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip();
         if(f.matches("^(?:tao muc tieu|them hoa don|moi thang ngay|toi muon mua|muc tieu|them thoi quen|tao du an|them viec|theo doi thoi quen) .*") &&
                 (text.contains("?") || ChatLanguage.negative(text))) return "Chưa lưu. Hãy gửi một yêu cầu rõ ràng để tạo mục.";
-        if(!TOPIC.matcher(f).matches() && !f.contains(" cua ") && !f.contains(" quy ")
+        if(!TOPIC.matcher(f).matches() && !f.matches("/taichinh|du bao ngan sach|canh bao ngan sach") && !f.contains(" cua ") && !f.contains(" quy ")
                 && !f.contains(" thich ") && !f.contains(" tang ") && !COMPARE.matcher(f).matches()
                 && !PERSONAL_EDIT.matcher(f).matches() && !PERSONAL_DELETE.matcher(f).matches()) {
             clear(account);
@@ -186,6 +188,7 @@ public class OrganizerChat {
 
     private String route(long uid,long account,String text,String f,Focus ctx) {
         boolean question=text.contains("?");
+        if (f.matches("/taichinh|du bao ngan sach|canh bao ngan sach")) return book.analysis(uid);
         if (ctx != null && ctx.step.equals("DELETE") && f.equals("xac nhan xoa") && !question) {
             if (ctx.expires <= now()) return "Yêu cầu đã hết hạn. Chưa xóa gì.";
             book.remove(uid,ctx.id,ctx.version);

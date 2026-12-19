@@ -41,7 +41,10 @@ class ChatEdits {
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
 
-    ChatEdits(NoteService notes, ReminderService reminders, VietnameseTimeParser parser, TimeProvider time, ConversationFocus focus) {
+    private final ChatPlans plans;
+
+    ChatEdits(NoteService notes, ReminderService reminders, VietnameseTimeParser parser, TimeProvider time, ConversationFocus focus, ChatPlans plans) {
+        this.plans = plans;
         this.focus=focus;
         this.notes = notes;
         this.reminders = reminders;
@@ -502,7 +505,8 @@ class ChatEdits {
         reminder(account, id);
         var r = changed.get();
         return Optional.of(ItemActions.reminder("✏️ Đã sửa lịch " + r.getContent() + "\n⏰ "
-                + VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), now.toLocalDate()), id));
+                + VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), now.toLocalDate())
+                + plans.conflict(user,LocalDateTime.ofInstant(r.getEventAt(), user.zone()),id), id));
     }
 
     private static Optional<OutgoingMessage> say(String body) {

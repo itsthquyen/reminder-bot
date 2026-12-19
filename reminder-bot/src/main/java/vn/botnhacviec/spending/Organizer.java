@@ -41,6 +41,23 @@ public class Organizer {
         this.reminders=reminders;this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     }
 
+    public String budgetAlerts(long uid, LocalDate date) {
+        return budgets.outlook(uid,date,true);
+    }
+
+    public String analysis(long uid) {
+        var view = view(uid);
+        var stats = view.stats();
+        long delta = stats.expense() - stats.previousExpense();
+        return "Thu " + SpendingText.money(stats.income()) + " · Chi " + SpendingText.money(stats.expense())
+                + " · Thu trừ chi " + SpendingText.money(stats.income()-stats.expense())
+                + "\nSo với cùng kỳ tháng trước, chi " + (delta == 0 ? "không đổi" :
+                    (delta > 0 ? "tăng " : "giảm ") + SpendingText.money(Math.abs(delta)))
+                + "\nDự báo chi cuối tháng theo bình quân ngày " + SpendingText.money(stats.forecast())
+                + "\nHóa đơn chưa đóng " + SpendingText.money(stats.unpaid())
+                + "\n" + budgets.outlook(uid,view.today(),false);
+    }
+
     LocalDateTime localTime(long uid) {
         return time.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound("Không có tài khoản.")).zone());
     }

@@ -172,6 +172,15 @@ public class SpendingService {
         pending.clear(account,-5);
     }
 
+    @Transactional
+    public Optional<OutgoingMessage> mediaPreview(AppUser user, long account, String text, boolean voice, String direction) {
+        if (!policy.writable(user.getId())) return reply(FinancePolicy.PAUSED);
+        var local = time.nowIn(user.zone());
+        var rows = voice ? MediaMoney.voice(text,local) : MediaMoney.receipt(text,local.toLocalDate(),direction);
+        if (rows.isEmpty()) return Optional.empty();
+        return Optional.of(batch.media(user.getId(),account,rows,wallets.primary(user.getId())));
+    }
+
     public void clear(Long account) {
         batch.clear(account);
         pending.clear(account,-2);

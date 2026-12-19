@@ -9,10 +9,20 @@ COPY frontend/src ./frontend/src
 COPY src ./src
 RUN mvn -q -B -DskipTests package
 
+# Chuẩn bị OCR và Whisper khi build để không tải mô hình lúc nhận tin.
+FROM node:22-bookworm AS media
+WORKDIR /media
+COPY media-runtime/package.json media-runtime/package-lock.json ./
+RUN ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --omit=dev --no-audit --no-fund
+COPY media-runtime/read.mjs media-runtime/download.mjs ./
+RUN node download.mjs
+
 # ---- Bước 2: chạy ----
 FROM eclipse-temurin:25-jre
 WORKDIR /app
 RUN useradd --system --create-home app && mkdir -p /app/data && chown -R app /app
+COPY --from=media /usr/local/bin/node /usr/local/bin/node
+COPY --from=media --chown=app:app /media /app/media-runtime
 USER app
 COPY --from=build /app/target/reminder-bot-*.jar app.jar
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=70 -Duser.timezone=UTC" \
