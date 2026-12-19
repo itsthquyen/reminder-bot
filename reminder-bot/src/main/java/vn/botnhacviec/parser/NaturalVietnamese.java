@@ -29,6 +29,24 @@ public final class NaturalVietnamese {
         boolean q=text.endsWith("?");
         String s=TAIL.matcher(text.replaceFirst("[.!?]+$","")).replaceFirst("").strip();
         String key=ChatLanguage.fold(s);
+        if (!q && !hypothetical(s)) {
+            var reminder = Pattern.compile("^(mai|ngay mai|hnay|hom nay|t[2-7]) (\\d{1,2}[hg]\\d{0,2}) (?:nhac|nhak|nhacc|nhca) (?:t|toi|minh|tui) (.+)$").matcher(key);
+            if (reminder.matches()) {
+                String day = reminder.group(1);
+                if (day.matches("t[2-7]")) day = "thứ " + day.substring(1);
+                return "nhắc " + (day.equals("hnay") ? "hôm nay" : day) + " " + reminder.group(2)
+                        + " " + s.substring(reminder.start(3));
+            }
+            var yesterday = Pattern.compile("^(?:hom qua|hqua|hqa) (?:quen ghi|quen luu) (\\d+(?:k|tr|d)) (.+)$").matcher(key);
+            if (yesterday.matches() && !key.matches(".*\\b(?:thu|no|tra|vay|muon|luong|chuyen|nhan|cho)\\b.*"))
+                return "chi " + s.substring(yesterday.start(1)) + " hôm qua";
+            var pair = Pattern.compile("^(?:vua |moi )?(an sang|an trua|an toi) (?:het )?(\\d+k) (?:vs|voi|va) (?:cf|cafe|ca phe) (\\d+)(k?)$").matcher(key);
+            if (pair.matches()) {
+                // Cùng đơn vị k với món đầu. Luôn qua bản xem trước nhiều dòng, không tự ghi.
+                if (pair.group(4).isEmpty() && pair.group(3).length() > 3) return text;
+                return "chi " + s.substring(pair.start(1),pair.end(1)) + " " + pair.group(2) + "\nchi cà phê " + pair.group(3) + "k";
+            }
+        }
         if(!q && !key.startsWith("huy ") && !key.matches(".*\\b(?:nhac|hen gio|ghi chu|luu|tim|lich|doi ten|tieu de)\\b.*") && !key.contains("#")) {
             String priced=SpokenAmount.expand(s);
             if(!priced.equals(s)) {

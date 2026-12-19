@@ -169,6 +169,11 @@ public class UserService {
         return accounts.findByUserIdOrderByPrimaryDescIdAsc(userId);
     }
 
+    @org.springframework.transaction.annotation.Transactional
+    public void updateBriefing(Long userId, LocalTime morning, LocalTime evening) {
+        users.findLockedById(userId).orElseThrow().setBriefing(morning, evening);
+    }
+
     @Transactional
     public AppUser updateDigest(Long userId, LocalTime digest) {
         AppUser u = users.findById(userId).orElseThrow();

@@ -61,6 +61,7 @@ public final class Replies {
             /sua 2 9h – đổi giờ việc số 2
             /caidat – xem cài đặt
             /tomtat 07:00 – giờ tóm tắt buổi sáng (/tomtat tat để tắt)
+            /bantin 07:00 21:00 – lịch, hóa đơn, thói quen và sinh nhật (/bantin tat để tắt)
             /yenlang 23:00-06:00 – giờ không làm phiền (/yenlang tat để tắt)
             /cuatoi – việc nhóm được giao cho bạn · /xong 12 – xong việc #12
             /lienket – dùng chung với Zalo/Telegram
@@ -184,6 +185,8 @@ public final class Replies {
     public static OutgoingMessage settings(AppUser u, Workspace ws, Instant now) {
         String digest = u.getDigestTime() == null ? "tắt (bật: /tomtat 07:00)"
                 : VnFormat.time(u.getDigestTime()) + " (đổi: /tomtat 06:30 · tắt: /tomtat tat)";
+        if (u.getBriefingMorning() != null)
+            digest = "bản tin cá nhân " + u.getBriefingMorning() + " và " + u.getBriefingEvening() + " (/bantin tat để tắt)";
         String quiet = u.getQuietFrom() == null ? "tắt (bật: /yenlang 23:00-06:00)"
                 : VnFormat.time(u.getQuietFrom()) + "–" + VnFormat.time(u.getQuietTo()) + " (tắt: /yenlang tat)";
         String plan = switch (ws.effectivePlan(now)) {

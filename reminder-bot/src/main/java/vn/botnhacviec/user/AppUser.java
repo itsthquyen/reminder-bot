@@ -35,6 +35,22 @@ public class AppUser {
     @Column(name = "last_digest_on")
     private LocalDate lastDigestOn;
 
+    @Column(name = "briefing_morning")
+    private LocalTime briefingMorning;
+    @Column(name = "briefing_evening")
+    private LocalTime briefingEvening;
+    @Column(name = "last_evening_on")
+    private LocalDate lastEveningOn;
+
+    public LocalTime getBriefingMorning() { return briefingMorning; }
+    public LocalTime getBriefingEvening() { return briefingEvening; }
+    public LocalDate getLastEveningOn() { return lastEveningOn; }
+    public void setLastEveningOn(LocalDate date) { lastEveningOn = date; }
+    public void setBriefing(LocalTime morning, LocalTime evening) {
+        briefingMorning = morning;
+        briefingEvening = evening;
+    }
+
     @Column(name = "quiet_from")
     private LocalTime quietFrom;
 

@@ -102,13 +102,14 @@ class TeamFlowTest extends FlowTestBase {
         botAdded();
         assertThat(tg.last(group).text()).contains("Chào cả nhóm Nhóm BTL").contains("/giao");
 
-        inGroup(b, "Nam", "nam", "/tiendo"); // Nam xuất hiện trong nhóm, chưa nhắn riêng với bot
+        String handle = "nam" + b;
+        inGroup(b, "Nam", handle, "/tiendo"); // Chưa nhắn riêng, tên độc lập với tài khoản trong các test khác.
         assertThat(tg.last(group).text()).contains("Tiến độ nhóm Nhóm BTL");
 
-        String cmd = "/giao @nam làm slide thứ 5 20h";
-        inGroup(a, "Minh", "minh", cmd, List.of(at(cmd, "@nam", "nam", null, null)));
+        String cmd = "/giao @" + handle + " làm slide thứ 5 20h";
+        inGroup(a, "Minh", "minh", cmd, List.of(at(cmd, "@" + handle, handle, null, null)));
         String reply = tg.last(group).text();
-        assertThat(reply).contains("cho @nam: Làm slide").contains("Hạn: 20:00 · Thứ Năm 17/12")
+        assertThat(reply).contains("cho @" + handle + ": Làm slide").contains("Hạn: 20:00 · Thứ Năm 17/12")
                 .contains("trước 1 ngày và 2 giờ").contains("chưa nhắn riêng");
 
         Task task = onlyOpenTaskOf(b);
@@ -118,10 +119,10 @@ class TeamFlowTest extends FlowTestBase {
         // Trước 1 ngày: Nam chưa nhắn riêng → nhắc trong nhóm, gọi tên
         clock.set(Instant.parse("2026-12-16T13:00:05Z"));
         scheduler.tick();
-        assertThat(tg.last(group).text()).startsWith("📌 @nam ơi!").contains("Làm slide (nhóm Nhóm BTL)");
+        assertThat(tg.last(group).text()).startsWith("📌 @" + handle + " ơi!").contains("Làm slide (nhóm Nhóm BTL)");
 
         // Nam nhắn /start riêng → lần nhắc sau (trước 2 giờ) gửi riêng
-        conversation.handle(IncomingMessage.text(Channel.TELEGRAM, b, b, true, "Nam", "/start").withUsername("nam"));
+        conversation.handle(IncomingMessage.text(Channel.TELEGRAM, b, b, true, "Nam", "/start").withUsername(handle));
         clock.set(Instant.parse("2026-12-17T11:00:05Z"));
         scheduler.tick();
         OutgoingMessage due = tg.last(b);
@@ -130,7 +131,7 @@ class TeamFlowTest extends FlowTestBase {
         // Bấm Xong trong chat riêng → việc xong + báo nhóm
         conversation.handle(IncomingMessage.callback(Channel.TELEGRAM, b, b, "Nam", "cb", button(due, "✔️"), "9", due.text()));
         assertThat(tasks.findById(task.getId()).orElseThrow().getStatus()).isEqualTo(Task.Status.DONE);
-        assertThat(tg.last(group).text()).contains("✅ @nam đã xong #" + task.getId());
+        assertThat(tg.last(group).text()).contains("✅ @" + handle + " đã xong #" + task.getId());
     }
 
     @Test

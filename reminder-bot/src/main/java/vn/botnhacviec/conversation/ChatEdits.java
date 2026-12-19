@@ -85,6 +85,33 @@ class ChatEdits {
     private static final Pattern ASSIGN = Pattern.compile("\\s+la\\s+|\\s*[:=]\\s*");
     private static final Pattern CLOCK = Pattern.compile("\\d{1,2}(?:(?:h|g| gio)(?:\\s*\\d{1,2})?|:\\d{2})(?: (?:sang|chieu|toi|dem|trua))?");
 
+    private static final Pattern POSITION = Pattern.compile(
+            "^(?:(xoa|sua|doi|chinh sua)(?: lai)? )?(?:(?:cai|muc|dong|ghi chu) )?"
+            + "(dau tien|dau|cuoi cung|cuoi|(?:thu |so )(?:nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|\\d{1,3}))"
+            + "(?: di| (?:thanh|sang|la) (.+))?$");
+    private static final Pattern SHIFT = Pattern.compile(
+            "^(?:thoi )?(?:doi|chuyen|doi lich|lui|dich|doi gio|doi lai|doi cai do) (?:sang|qua|thanh) (sang|chieu|toi) (?:t|thu )([2-7])(?: di)?$");
+    private static final Pattern CANCEL = Pattern.compile(
+            "^(?:thoi |a |thoi thoi )?(?:huy(?: bo| sua| xoa| thao tac| yeu cau)?|giu (?:lai|nguyen|nhu cu)|"
+            + "(?:dung|khoan|khoi|khong|ko|k|chua) (?:co )?(?:sua|xoa|doi|chinh sua)(?: nua| dau| voi)?|bo qua|de nguyen)(?: di| nhe| nha| da)?$");
+
+    private static int position(String word, int size) {
+        if (word.startsWith("cuoi")) return size;
+        return switch (word.replaceFirst("^(thu|so) ", "")) {
+            case "dau", "dau tien", "nhat" -> 1;
+            case "hai" -> 2;
+            case "ba" -> 3;
+            case "tu", "bon" -> 4;
+            case "nam" -> 5;
+            case "sau" -> 6;
+            case "bay" -> 7;
+            case "tam" -> 8;
+            case "chin" -> 9;
+            case "muoi" -> 10;
+            default -> Integer.parseInt(word.substring(word.indexOf(' ') + 1));
+        };
+    }
+
     Optional<OutgoingMessage> handle(AppUser user, Long account, String raw) {
         Focus current = focus.get(account,0,Focus.class);
         if (current != null && !time.now().isBefore(current.until())) {
@@ -94,6 +121,65 @@ class ChatEdits {
         String text = TextNormalizer.nfc(raw);
         String f = ChatLanguage.fold(text);
         String command = f.replaceAll("\\s+", " ").replaceFirst("[.!]+$", "").strip();
+        if (current == null && command.matches("(?:sua|doi)(?: lai)? (?:cai|khoan|giao dich) (?:vua roi|vua ghi|hoi nay|luc nay) (?:thanh|sang) \\d+(?:k|tr|d)"))
+            return Optional.empty();
+        if (current != null && current.step() != Step.VIEW &&
+                (CANCEL.matcher(command).matches() || command.matches("(?:cai|muc) (?:vua roi|luc nay) huy(?: di)?"))) {
+            clear(account);
+            return say(current.step() == Step.EDIT ? "Đã hủy sửa, nội dung vẫn giữ nguyên."
+                    : "Đã hủy yêu cầu xóa. Mục này vẫn được giữ nguyên.");
+        }
+        if (current != null && (command.matches("^(?:sua|doi|chinh|xoa|cap nhat)\\b.*(?:\\?| duoc khong| duoc ko| duoc k| khong nhi| hay khong)$")
+                || current.step() == Step.EDIT && command.matches("^(?:neu |gia su |hay la |co nen |hinh nhu |dung |khoan |chua |khong |ko |k |thoi |khoi ).*"))) {
+            clear(account);
+            return say("Chưa thay đổi gì. Hãy gửi lại yêu cầu khi bạn chắc chắn.");
+        }
+        if (current != null && current.step() != Step.CONFIRM_DELETE && !text.contains("\n")) {
+            if (current.step() == Step.EDIT && !command.matches("^(?:thanh|la|sang|sua|doi|chinh|cap nhat) .*")
+                    && (command.matches("^(?:an sang|an trua|an toi|chi|thu|mua|ca phe|cf|tra no|tien xang) .*\\d.*")
+                    || command.matches("^(?:tong chi|thu chi|chi tiet thu chi|xem lich|tao lich|nhac toi|xem ghi chu)\\b.*")))
+                return Optional.empty();
+            if (current.step() == Step.EDIT && command.matches("^(?:ok|co|dong y|xac nhan|yes|uh|u|sao|gi|xoa het|xoa tat ca)$"))
+                return say("Chưa sửa gì. Hãy gửi nội dung mới hoặc nhắn “hủy”.");
+            if (command.matches("^(?:sua|doi|xoa|chinh sua) (?:het|tat ca|ca hai|ca 2|toan bo)(?: .*|$)")) {
+                clear(account);
+                return say("Chưa thay đổi gì. Hãy chọn từng mục bằng mã # để tránh nhầm.");
+            }
+            if (command.matches("^(?:sua|doi|chinh sua|xoa) (?:cai|muc|ghi chu|dong) (?:thu |so )?\\d{1,4}.*")
+                    && !POSITION.matcher(command).matches())
+                return say("Chưa rõ vị trí. Hãy dùng “cái thứ hai” hoặc mã # trong danh sách.");
+            var ordinal = POSITION.matcher(command);
+            if (!current.reminder() && ordinal.matches() && (ordinal.group(1) != null || current.step() != Step.VIEW)) {
+                int n = position(ordinal.group(2), current.ids().size());
+                if (n < 1 || n > current.ids().size()) return say("Không có vị trí này trong danh sách vừa xem. Chưa thay đổi gì.");
+                String id = current.ids().get(n - 1).toString();
+                boolean remove = ordinal.group(1) == null ? current.step() == Step.CHOOSE_DELETE : ordinal.group(1).equals("xoa");
+                if (remove && ordinal.group(3) == null) return askDelete(user, account, current, id, false);
+                if (remove || current.step() == Step.CHOOSE_DELETE) {
+                    clear(account);
+                    return say("Đã dừng yêu cầu xóa. Hãy chọn lại mục cần sửa.");
+                }
+                String normalized = text.strip().replaceAll("\\s+", " ");
+                text = "sửa #" + id + (ordinal.group(3) == null ? "" : " thành " + normalized.substring(ordinal.start(3)));
+            }
+            if (command.matches("(?:cai|muc|lich|ghi chu) (?:vua roi|vua tao|vua luu|luc nay|hoi nay|do|nay) (?:huy|xoa)(?: di)?"
+                    + "|(?:huy|xoa|bo) (?:cai|muc|lich|ghi chu) (?:vua roi|luc nay|hoi nay|do|nay)(?: di)?")) {
+                if (command.contains("lich") && !current.reminder() || command.contains("ghi chu") && current.reminder())
+                    return say("Mục vừa xem khác loại bạn muốn xóa. Mình chưa xóa gì.");
+                return askDelete(user, account, current, null, false);
+            }
+            var shift = SHIFT.matcher(command);
+            if (current.reminder() && shift.matches()) {
+                int hour = switch (shift.group(1)) { case "sang" -> 8; case "chieu" -> 14; default -> 20; };
+                text = "đổi sang thứ " + shift.group(2) + " " + hour + "h";
+            }
+            if (command.matches("(?:sua|doi|chinh sua)(?: lai)? (?:ghi chu|lich|lich nhac|loi nhac)(?: .*|$)")
+                    && current.reminder() == command.contains("ghi chu") && !command.contains("#"))
+                return say("Khác loại mục vừa xem. Chưa sửa gì.");
+            f = ChatLanguage.fold(text);
+        }
+        if (current != null && current.step() == Step.EDIT && command.matches("^(?:xoa khoan|sua khoan|xoa giao dich|xac nhan xoa khoan)\\b.*"))
+            return Optional.empty();
         var title=vn.botnhacviec.spending.SpendingService.titleEdit(text);
         if(title.isPresent()) {
             var request=title.get();
@@ -262,14 +348,14 @@ class ChatEdits {
                 clear(account);
                 return say("Không có ảnh trong mục vừa xem. Mình chưa xóa gì.");
             }
-            current = new Focus(false, photos, Step.VIEW, current.until(), null);
+            current = new Focus(false, photos, Step.VIEW, current.until(), null, current.versions());
         }
         if (number != null && (current.reminder() || !current.ids().contains(Long.valueOf(number)))) {
             clear(account);
             return say("Mã đó không nằm trong kết quả vừa xem. Mình chưa xóa gì. Bạn tìm lại ghi chú nhé.");
         }
         if (current.ids().size() > 1 && number == null) {
-            remember(account, new Focus(false, current.ids(), Step.CHOOSE_DELETE, time.now().plusSeconds(300), null));
+            remember(account, new Focus(false, current.ids(), Step.CHOOSE_DELETE, time.now().plusSeconds(300), null, current.versions()));
             return say("Bạn muốn xóa ghi chú nào? Chọn một mã " + current.ids().stream()
                     .map(id -> "#" + id).collect(Collectors.joining(", ")) + ". Mình sẽ hỏi lại trước khi xóa.");
         }
@@ -295,6 +381,10 @@ class ChatEdits {
             version = target.get().updatedAt();
             question = "Bạn muốn xóa vĩnh viễn " + (target.get().photo()
                     ? "ảnh #" + id + " cùng chú thích và bản sao lưu trong bot" : "ghi chú #" + id) + "?";
+        }
+        if (current.versions() != null && !version.equals(current.versions().get(id))) {
+            clear(account);
+            return say("Mục đã thay đổi từ lúc bạn xem. Chưa xóa gì, hãy mở lại danh sách.");
         }
         return Optional.of(prompt(account, current.reminder(), Map.of(id, version), question));
     }

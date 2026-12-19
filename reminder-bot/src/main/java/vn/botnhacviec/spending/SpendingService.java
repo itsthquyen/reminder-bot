@@ -389,13 +389,17 @@ public class SpendingService {
         return Optional.empty();
     }
 
+    private static final Pattern RECENT_CORRECTION = Pattern.compile(
+            "^(?:sua|doi)(?: lai)? (?:cai|khoan|giao dich) (?:vua roi|vua ghi|hoi nay|luc nay) (?:thanh|sang) (\\d+(?:k|tr|d))$");
+
     private Optional<OutgoingMessage> withWallet(AppUser user,long account,String raw,FinanceMemory.State s,
                                                  TransactionInterpreter.Result ai) {
         long uid=user.getId(),now=memory.now();
         LocalDate today=time.nowIn(user.zone()).toLocalDate();
         String text=TextNormalizer.nfc(raw.strip()).replaceAll("[ \\t]+"," ");
         String f=ChatLanguage.fold(text).replaceFirst("[.!]+$","").strip();
-        if(ai==null && vn.botnhacviec.parser.NaturalVietnamese.hypothetical(text)
+        // “khoan” trong “sua khoan vua ghi” là danh từ, không phải yêu cầu tạm dừng.
+        if(ai==null && !RECENT_CORRECTION.matcher(f).matches() && vn.botnhacviec.parser.NaturalVietnamese.hypothetical(text)
                 && !f.matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|ghi chu|luu|tim)\\b|^ghi:|^note:|^/).*")) {
             s.pending=null;
             pending.clear(account,-2);
@@ -467,7 +471,43 @@ public class SpendingService {
         var p=state.pending;
         state.pending=null;
         var old=pending.get(account,-2,Pending.class);
+        String intent = ChatLanguage.fold(raw).strip().replaceFirst("[.!]+$", "");
+        if (p != null && intent.matches("(?:thoi |a )?(?:dung sua|khoan sua|khoi sua|huy sua|giu lai|giu nguyen|bo qua|khong sua|ko sua|cai vua roi huy)(?: nua| di| dau)?"))
+            return reply("Đã hủy, chưa ghi thay đổi.");
+        if (intent.equals("xac nhan xoa khoan")) {
+            if (old == null) return reply("Không có yêu cầu xóa khoản còn hiệu lực. Chưa xóa gì.");
+            return reply(confirm(uid, account, "spend:y:" + old.token()));
+        }
         if(old!=null) pending.clear(account,-2);
+        var correction = RECENT_CORRECTION.matcher(intent);
+        if (correction.matches()) {
+            if (state.entry == 0 || p != null || !state.shown.isEmpty())
+                return reply("Chưa rõ giao dịch. Hãy xem lại chi tiết thu chi rồi chọn mã khoản.");
+            return route(user,account,"sửa thành " + correction.group(1),state);
+        }
+        if (old != null && intent.matches("(?:thoi )?(?:dung xoa|khoan xoa|giu lai|huy xoa|khong xoa|ko xoa|giu nguyen|huy)(?: nua| di)?"))
+            return reply("Đã giữ giao dịch.");
+        var ordinalDelete = Pattern.compile("^xoa (?:khoan|giao dich) (dau tien|cuoi|cuoi cung|thu (?:nhat|hai|ba|[1-9][0-9]?))(?: di)?$").matcher(intent);
+        if (ordinalDelete.matches()) {
+            int index = switch (ordinalDelete.group(1)) {
+                case "dau tien", "thu nhat" -> 1;
+                case "thu hai" -> 2;
+                case "thu ba" -> 3;
+                case "cuoi", "cuoi cung" -> state.shown.size();
+                default -> Integer.parseInt(ordinalDelete.group(1).substring(4));
+            };
+            if (index < 1 || index > state.shown.size() || p != null)
+                return reply("Không thấy vị trí này. Hãy mở lại chi tiết thu chi. Chưa xóa gì.");
+            var ref = state.shown.get(index - 1);
+            state.entry(ref.id(),ref.revision());
+            return normal(user,account,"xóa khoản #" + ref.id(),null,state);
+        }
+        if (intent.matches("(?:xoa|bo|huy) (?:khoan(?: chi| thu)?|giao dich|cai) (?:nay|do|vua roi|vua ghi|hoi nay|luc nay)(?: di)?"
+                + "|(?:cai|khoan|giao dich) (?:vua roi|luc nay|hoi nay|nay) (?:huy|xoa)(?: di)?")) {
+            if (state.entry == 0 || p != null || !state.shown.isEmpty())
+                return reply("Chưa rõ khoản cần xóa. Hãy xem chi tiết thu chi rồi nhắn “xóa khoản #…”.");
+            return normal(user,account,"xóa khoản #" + state.entry,null,state);
+        }
         String text=normalizeMoney(TextNormalizer.nfc(raw.strip()).replaceAll("[ \\t]+"," "));
         if(ChatLanguage.fold(text).matches("^nay (?:an|chi|thu|mua|di|uong|tieu|het|ton) .*")) text="hôm "+text;
         String f=ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip();
@@ -614,12 +654,14 @@ public class SpendingService {
         var delete = Pattern.compile("^xoa khoan(?: chi)? #?(\\d{1,18})$").matcher(f);
         if (delete.matches()) {
             long id = Long.parseLong(delete.group(1));
-            var amounts = db.queryForList("select amount from spending_entry where user_id=? and id=?", Long.class, user.getId(), id);
-            if (amounts.isEmpty()) return Optional.of(OutgoingMessage.of("Không tìm thấy khoản này."));
+            var rows = db.queryForList("select amount,revision from spending_entry where user_id=? and id=?",user.getId(),id);
+            if (rows.isEmpty()) return reply("Không tìm thấy khoản này.");
+            long amount = ((Number) rows.getFirst().get("amount")).longValue();
+            long revision = ((Number) rows.getFirst().get("revision")).longValue();
+            if (state.entry == id && state.revision != revision) return reply("Khoản đã thay đổi. Hãy xem lại trước khi xóa.");
             var token = UUID.randomUUID().toString();
-            long revision=db.queryForObject("select revision from spending_entry where id=? and user_id=?",Long.class,id,user.getId());
-            pending.put(account,-2,new Pending(user.getId(), id, amounts.getFirst(),revision, token, time.now().plusSeconds(300)),memory.now()+300);
-            return Optional.of(new OutgoingMessage("Xóa khoản #" + id + " · " + money(amounts.getFirst()) + "? Xác nhận trong 5 phút.",
+            pending.put(account,-2,new Pending(user.getId(), id, amount,revision, token, time.now().plusSeconds(300)),memory.now()+300);
+            return Optional.of(new OutgoingMessage("Xóa khoản #" + id + " · " + money(amount) + "? Nhắn “xác nhận xóa khoản” trong 5 phút hoặc “hủy”.",
                     List.of(List.of(new Button("🗑️ Xác nhận xóa", "spend:y:" + token), new Button("❌ Hủy", "spend:n:" + token)))));
         }
         return respond(user, account, raw,state).map(OutgoingMessage::of);

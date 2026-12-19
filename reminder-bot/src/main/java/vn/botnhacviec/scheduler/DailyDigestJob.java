@@ -8,6 +8,10 @@ import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.Replies;
+import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.spending.Organizer;
+import java.time.temporal.ChronoUnit;
+import java.util.Locale;
 import vn.botnhacviec.reminder.Reminder;
 import vn.botnhacviec.reminder.ReminderService;
 import vn.botnhacviec.user.AppUser;
@@ -25,7 +29,7 @@ import java.util.Optional;
 
 /**
  * Gửi tóm tắt việc trong ngày vào giờ người dùng chọn (mặc định 07:00). Chạy mỗi phút.
- * Chỉ gửi khi hôm đó có việc; mỗi ngày tối đa một lần.
+ * Khi bật bản tin cá nhân, thay tóm tắt cũ bằng hai khung giờ sáng và tối.
  */
 @Component
 public class DailyDigestJob {
@@ -40,10 +44,13 @@ public class DailyDigestJob {
     private final ChannelRegistry channels;
     private final TimeProvider time;
     private final TransactionTemplate tx;
+    private final Organizer organizer;
     private final vn.botnhacviec.web.AccountGuard guard;
 
     public DailyDigestJob(AppUserRepository users, ChannelAccountRepository accounts, ReminderService reminders,
-                          ChannelRegistry channels, TimeProvider time, TransactionTemplate tx, vn.botnhacviec.web.AccountGuard guard) {
+                          ChannelRegistry channels, TimeProvider time, TransactionTemplate tx, vn.botnhacviec.web.AccountGuard guard,
+                          Organizer organizer) {
+        this.organizer = organizer;
         this.guard=guard;
         this.users = users;
         this.accounts = accounts;
@@ -56,7 +63,7 @@ public class DailyDigestJob {
     public int run() {
         int sent = 0;
         Instant now = time.now();
-        for (AppUser u : users.findByDigestTimeIsNotNull()) {
+        for (AppUser u : users.findByDigestTimeIsNotNullOrBriefingMorningIsNotNull()) {
             try {
                 if (process(u, now)) {
                     sent++;
@@ -72,25 +79,30 @@ public class DailyDigestJob {
         if (guard.suspended(u.getId())) return false;
         LocalDateTime local = time.nowIn(u.zone());
         LocalDate today = local.toLocalDate();
-        LocalTime at = u.getDigestTime();
-        long late = Duration.between(at, local.toLocalTime().withSecond(0).withNano(0)).toMinutes();
-        if (today.equals(u.getLastDigestOn()) || late < 0 || late >= WINDOW_MINUTES) {
-            return false;
-        }
-        // Đánh dấu trước để không gửi trùng nếu gửi lỗi giữa chừng
-        tx.executeWithoutResult(s -> users.findById(u.getId()).ifPresent(x -> x.setLastDigestOn(today)));
-
+        if (!due(u, local)) return false;
+        boolean personal = u.getBriefingMorning() != null;
+        boolean evening = personal && !local.toLocalTime().isBefore(LocalTime.NOON);
         List<Reminder> items = reminders.today(u);
-        if (items.isEmpty()) {
-            return false;
-        }
+        if (!personal && items.isEmpty()) return false;
+        OutgoingMessage message = personal
+                ? briefing(organizer.view(u.getId()), items, u, evening)
+                : Replies.digest(items, u.zone(), today);
+        // Kiểm tra lại dưới khóa để hai tiến trình không cùng gửi một khung giờ.
+        boolean claimed = Boolean.TRUE.equals(tx.execute(s -> users.findLockedById(u.getId()).map(current -> {
+            if (!due(current, local) || personal != (current.getBriefingMorning() != null)
+                    || !current.zone().equals(u.zone())) return false;
+            if (evening) current.setLastEveningOn(today);
+            else current.setLastDigestOn(today);
+            return true;
+        }).orElse(false)));
+        if (!claimed) return false;
         for (ChannelAccount acc : accounts.findByUserIdOrderByPrimaryDescIdAsc(u.getId())) {
             Optional<ChannelAdapter> adapter = channels.get(acc.getChannel());
             if (adapter.isPresent() && adapter.get().canSendNow(acc, now)) {
                 try {
                     adapter.get().send(acc.getExternalChatId(), guard.chatLocked(acc.getId())
                             ? vn.botnhacviec.channel.OutgoingMessage.of("🔒 Bạn có việc hôm nay. Xem trong /dangnhap.")
-                            : Replies.digest(items, u.zone(), today));
+                            : message);
                     return true;
                 } catch (RuntimeException e) {
                     log.warn("Gửi tóm tắt qua {} lỗi: {}", acc.getChannel(), e.getMessage());
@@ -98,5 +110,50 @@ public class DailyDigestJob {
             }
         }
         return false;
+    }
+
+    private boolean due(AppUser u, LocalDateTime local) {
+        LocalTime now = local.toLocalTime();
+        boolean personal = u.getBriefingMorning() != null;
+        if (personal && u.isQuiet(now)) return false;
+        boolean evening = personal && !now.isBefore(LocalTime.NOON);
+        LocalTime at = evening ? u.getBriefingEvening() : personal ? u.getBriefingMorning() : u.getDigestTime();
+        if (at == null || local.toLocalDate().equals(evening ? u.getLastEveningOn() : u.getLastDigestOn())) return false;
+        long late = Duration.between(at, now.withSecond(0).withNano(0)).toMinutes();
+        return late >= 0 && late < WINDOW_MINUTES;
+    }
+
+    private OutgoingMessage briefing(Organizer.View view, List<Reminder> reminders, AppUser user, boolean evening) {
+        var today = view.today();
+        var lines = new StringBuilder(evening ? "🌙 Tổng kết hôm nay" : "☀️ Chào buổi sáng!");
+        var linked = new java.util.HashSet<Long>();
+        for (var i : view.items()) {
+            var due = i.due();
+            String line = switch (i.kind()) {
+                case "BILL" -> !i.logged() && due != null && !due.isAfter(today)
+                        ? "💰 " + i.title() + String.format(Locale.GERMANY, " %,d đ", i.amount())
+                            + (due.isBefore(today) ? " · quá hạn" : " · đến hạn hôm nay") : null;
+                case "CONTACT" -> due != null && !due.isAfter(today.plusDays(7))
+                        ? "🎂 Sinh nhật " + i.title() + (due.equals(today) ? " hôm nay" :
+                            " sau " + ChronoUnit.DAYS.between(today, due) + " ngày") : null;
+                case "TASK" -> !"DONE".equals(i.stage()) && due != null && !due.isAfter(today)
+                        ? "📌 " + i.title() + (due.isBefore(today) ? " · quá hạn" : " · hạn hôm nay") : null;
+                case "HABIT" -> "🏃 " + i.title() + " · chuỗi " + i.streak() + " ngày"
+                        + (i.logged() ? " · đã xong" : " · chưa đánh dấu");
+                default -> null;
+            };
+            if (line != null) {
+                lines.append("\n").append(line);
+                if (i.reminder() != null) linked.add(i.reminder());
+            }
+        }
+        for (var r : reminders) {
+            if (!linked.contains(r.getId())) lines.append("\n⏰ ")
+                    .append(r.getEventAt().atZone(user.zone()).toLocalTime().withNano(0).withSecond(0))
+                    .append(" — ").append(r.getContent());
+        }
+        if (lines.indexOf("\n") < 0) lines.append("\nKhông có việc cần nhắc hôm nay.");
+        if (lines.length() > 3700) return OutgoingMessage.of(lines.substring(0, 3650) + "\n… Xem thêm trên web.");
+        return OutgoingMessage.of(lines.toString());
     }
 }

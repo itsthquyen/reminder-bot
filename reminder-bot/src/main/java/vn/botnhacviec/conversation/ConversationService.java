@@ -455,6 +455,7 @@ public class ConversationService {
             case "sua", "edit" -> edit(user, arg, reply);
             case "caidat", "settings" -> reply.send(Replies.settings(user, ctx.personal(), time.now()));
             case "tomtat" -> digest(user, arg, reply);
+            case "bantin" -> briefing(user, arg, reply);
             case "yenlang" -> quiet(user, arg, reply);
             case "cuatoi", "viec" -> reply.send(TeamReplies.myTasks(team.openTasksOf(user.getId()), user.zone(),
                     today(user), time.now()));
@@ -541,7 +542,35 @@ public class ConversationService {
                 + VnFormat.when(LocalDateTime.ofInstant(x.getEventAt(), zone), today(user)), x.getId()));
     }
 
+    private void briefing(AppUser user, String arg, Reply reply) {
+        if (isOff(arg)) {
+            users.updateBriefing(user.getId(), null, null);
+            reply.send(Replies.text("Đã tắt bản tin cá nhân. Áp dụng lại cài đặt /tomtat."));
+            return;
+        }
+        String[] times = arg.strip().split("\\s+");
+        if (times.length == 2) {
+            LocalTime morning = clock(times[0]).orElse(null);
+            LocalTime evening = clock(times[1]).orElse(null);
+            if (morning != null && morning.isBefore(LocalTime.NOON)
+                    && evening != null && !evening.isBefore(LocalTime.NOON)) {
+                users.updateBriefing(user.getId(), morning, evening);
+                reply.send(Replies.text("Đã bật bản tin cá nhân lúc " + morning + " và " + evening
+                        + " thay cho /tomtat. Tắt bằng /bantin tat."));
+                return;
+            }
+        }
+        String state = user.getBriefingMorning() == null ? "đang tắt"
+                : user.getBriefingMorning() + " và " + user.getBriefingEvening();
+        reply.send(Replies.text("Bản tin cá nhân " + state
+                + ". Dùng /bantin 07:00 21:00 (sáng trước 12h, tối từ 12h) hoặc /bantin tat."));
+    }
+
     private void digest(AppUser user, String arg, Reply reply) {
+        if (user.getBriefingMorning() != null) {
+            reply.send(Replies.text("Bạn đang dùng bản tin cá nhân. Gõ /bantin để xem giờ hoặc /bantin tat để dùng lại /tomtat."));
+            return;
+        }
         if (isOff(arg)) {
             users.updateDigest(user.getId(), null);
             reply.send(Replies.text("🔕 Đã tắt tóm tắt buổi sáng."));

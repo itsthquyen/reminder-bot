@@ -29,6 +29,9 @@ public class OrganizerChat {
             Sổ cá nhân · dùng trong chat riêng
             • Nhớ giúp tôi màu yêu thích là xanh
             • Thêm liên hệ Lan là bạn thân
+            • Người yêu tôi tên Linh → Linh thích hoa tulip → Sinh nhật cô ấy 25/12
+            • Nên mua gì tặng người yêu? · Linh thích gì?
+            • /bantin 07:00 21:00 · /bantin tat
             • Sinh nhật Lan 20/10 · Còn bao lâu đến sinh nhật Lan?
             • Tạo dự án Website → Thêm việc làm API hạn mai → Việc đầu tiên xong rồi
             • Thêm hóa đơn tiền mạng 250k ngày 15 → Đã đóng tiền mạng
@@ -62,7 +65,9 @@ public class OrganizerChat {
         String f=ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip();
         if(f.matches("^(?:tao muc tieu|them hoa don|moi thang ngay|toi muon mua|muc tieu|them thoi quen|tao du an|them viec|theo doi thoi quen) .*") &&
                 (text.contains("?") || ChatLanguage.negative(text))) return "Chưa lưu. Hãy gửi một yêu cầu rõ ràng để tạo mục.";
-        if(!TOPIC.matcher(f).matches() && !f.contains(" cua ") && !f.contains(" quy ")) {
+        if(!TOPIC.matcher(f).matches() && !f.contains(" cua ") && !f.contains(" quy ")
+                && !f.contains(" thich ") && !f.contains(" tang ") && !COMPARE.matcher(f).matches()
+                && !PERSONAL_EDIT.matcher(f).matches() && !PERSONAL_DELETE.matcher(f).matches()) {
             clear(account);
             return null;
         }
@@ -143,8 +148,49 @@ public class OrganizerChat {
         return detail+" · "+item.title()+"? Chưa ghi. Nhắn “đồng ý” hoặc “hủy” trong 5 phút.";
     }
 
+    private static final Pattern PERSONAL_DELETE = Pattern.compile(
+            "(?:xoa (?:muc nay|muc vua tao|muc vua luu|cai vua roi|muc do|muc ca nhan nay)(?: di)?|cai vua roi huy di)");
+    private static final Pattern PERSONAL_EDIT = Pattern.compile(
+            "^(sua|doi ten|chinh sua) (?:lai )?(?:muc nay|muc vua tao|muc vua luu|muc do|bo nho nay|cai vua roi) (?:thanh|sang) (.+)$");
+    private static final Pattern COMPARE = Pattern.compile(
+            "thang nay (?:(?:toi|t|minh|tui) )?(?:tieu|chi|xai) (?:nhieu|it) hon thang truoc (?:bn|bnh|bao nhieu)");
+    private static final Pattern GIFT = Pattern.compile(
+            "^(?:sap toi )?(?:(?:toi|minh) )?(?:nen )?(?:mua gi tang|tang qua gi cho|mua qua gi cho|goi y qua tang) (.+)$");
+    private static final Pattern LIKE = Pattern.compile("^([\\p{L} ]{1,60}?) (?:rat )?thich (.+)$");
+    private static final String RELATION = "nguoi yeu|ban than|vo|chong";
+    private static final String PREF = "Sở thích của ";
+
+    private String person(long uid, String key, Focus ctx) {
+        key = ChatLanguage.fold(key).replaceFirst("^cua ", "").replaceFirst(" (?:toi|minh)$","");
+        if (key.matches("co ay|anh ay|ban ay|nguoi ay|em ay")) {
+            if (ctx == null) return null;
+            Item item = book.get(uid, ctx.id);
+            if (item.revision() != ctx.version) return null;
+            if (item.kind().equals("CONTACT")) return item.title();
+            if (!item.kind().equals("MEMORY")) return null;
+            if (item.title().startsWith(PREF)) return item.title().substring(PREF.length());
+            return ChatLanguage.fold(item.title()).matches(RELATION) ? item.detail() : null;
+        }
+        if (key.matches(RELATION)) {
+            Item relation = find(uid,"MEMORY",key);
+            return relation == null ? null : relation.detail();
+        }
+        Item contact = find(uid,"CONTACT",key);
+        if (contact != null) return contact.title();
+        for (var item : book.view(uid).items()) {
+            if (item.kind().equals("MEMORY") && ChatLanguage.fold(item.title()).matches(RELATION)
+                    && ChatLanguage.fold(item.detail()).equals(key)) return item.detail();
+        }
+        return null;
+    }
+
     private String route(long uid,long account,String text,String f,Focus ctx) {
         boolean question=text.contains("?");
+        if (ctx != null && ctx.step.equals("DELETE") && f.equals("xac nhan xoa") && !question) {
+            if (ctx.expires <= now()) return "Yêu cầu đã hết hạn. Chưa xóa gì.";
+            book.remove(uid,ctx.id,ctx.version);
+            return "Đã xóa mục #" + ctx.id;
+        }
         if(ctx!=null && !ctx.step.equals("OPEN") && !question && f.matches("dong y|xac nhan|ok|huy|thoi|khong")) {
             if(f.matches("huy|thoi|khong")) return "Đã hủy, không thay đổi dữ liệu.";
             if(ctx.expires<=now()) return "Yêu cầu đã hết hạn. Chưa ghi.";
@@ -155,6 +201,22 @@ public class OrganizerChat {
             return "Đã cập nhật "+describe(item,book.today(uid));
         }
         if(ctx!=null && (!ctx.step.equals("OPEN") || ctx.expires<=now())) ctx=null;
+        var edit = PERSONAL_EDIT.matcher(f);
+        if (ctx != null && (PERSONAL_DELETE.matcher(f).matches() || edit.matches())) {
+            if (question || ChatLanguage.sensitive(text)) return "Chưa thay đổi gì. Hãy mở lại mục cần sửa.";
+            Item item = book.get(uid,ctx.id);
+            if (item.revision() != ctx.version) return "Mục đã thay đổi. Hãy xem lại trước khi tiếp tục.";
+            if (!edit.matches()) return pending(uid,account,item,"DELETE",0);
+            boolean rename = edit.group(1).equals("doi ten");
+            if (rename ? !Set.of("TASK","PROJECT","GOAL","HABIT","BILL").contains(item.kind())
+                       : !item.kind().equals("MEMORY"))
+                return "Chưa sửa. Dùng “đổi tên mục này thành …” cho dự án, việc, quỹ, thói quen hoặc hóa đơn. Sửa chi tiết trên web.";
+            if (ChatLanguage.negative(text) || f.matches(".*\\b(?:duoc khong|duoc ko|duoc k|hay khong|hay la)\\b.*"))
+                return "Chưa sửa. Hãy gửi lại khi bạn chắc chắn.";
+            String value = text.substring(edit.start(2),edit.end(2));
+            return saved(uid,account,new Input(item.kind(),rename ? value : item.title(),rename ? item.detail() : value,
+                    item.due(),item.parent(),item.blockedBy(),item.priority(),item.amount(),item.cycleDay(),item.revision()),item.id());
+        }
         if(f.equals("/sotay") || f.equals("so tay ca nhan")) return HELP+"\n• Ảnh kèm /ocr · Voice tiếng Việt tối đa 30 giây · Tệp tối đa 1,8 MB";
         if(f.startsWith("/") || f.matches("^(ghi:|ghi chu |luu |note:|hoc:|nhac |dat lich |hen gio ).*")) return null;
         if(f.matches("xem muc #\\d{1,18}|xoa muc ca nhan #\\d{1,18}")) {
@@ -176,6 +238,13 @@ public class OrganizerChat {
         if(kind!=null) {
             var v=book.view(uid);
             return list(v.items().stream().filter(i->i.kind().equals(kind)).toList(),v.today());
+        }
+        if (COMPARE.matcher(f).matches()) {
+            var stats = book.view(uid).stats();
+            long diff = stats.expense() - stats.previousExpense();
+            return "Tháng này chi " + money(stats.expense()) + (diff == 0 ? ", bằng" :
+                    (diff > 0 ? ", nhiều hơn " : ", ít hơn ") + money(Math.abs(diff)) + " so với")
+                    + " cùng kỳ tháng trước (" + money(stats.previousExpense()) + ").";
         }
         if(f.equals("bao cao tai chinh") || f.equals("phan tich tai chinh thang nay")) {
             var stats=book.view(uid).stats();
@@ -230,16 +299,52 @@ public class OrganizerChat {
             long completed=db.queryForObject("select count(*) from personal_event where item_id=? and event_day between ? and ?",Long.class,h.id(),start,today);
             return h.title()+" · Tuần này đã thực hiện "+completed+" ngày, chưa đánh dấu "+(ChronoUnit.DAYS.between(start,today)+1-completed)+" ngày (kể cả hôm nay).";
         }
+        var gift = GIFT.matcher(f);
+        var like = LIKE.matcher(f);
+        if (gift.matches() || like.matches() && !like.group(1).matches("toi|minh|toi hay|minh hay|toi thuong|minh thuong")
+                && !f.contains(" thich cua ")
+                && !f.matches("^(?:nho giup|hay nho|ghi nho|them lien he|cap nhat bo nho|quen thong tin|tao|them) .*")) {
+            String key = gift.matches() ? gift.group(1) : like.group(1);
+            String name = person(uid,key,ctx);
+            if (name == null) {
+                if (gift.matches() || key.matches("co ay|anh ay|ban ay|em ay|nguoi ay"))
+                    return "Bạn đang nói đến ai? Hãy ghi rõ tên hoặc thêm liên hệ trước.";
+                return null;
+            }
+            Item preference = find(uid,"MEMORY",PREF + name);
+            if (gift.matches() || like.group(2).matches("gi|nhung gi|cai gi")) {
+                Item contact = find(uid,"CONTACT",name);
+                if (preference == null) return "Mình chưa biết sở thích của " + name + ".";
+                focus(uid,account,preference,"OPEN");
+                String answer = name + " thích " + preference.detail() + ".";
+                if (gift.matches()) answer += " Bạn có thể chọn quà liên quan đến " + preference.detail() + ".";
+                if (contact != null && contact.due() != null) {
+                    answer += " Sinh nhật " + name + " ngày " + DAY.format(contact.due()) + ".";
+                    if (gift.matches() && contact.due().isAfter(book.today(uid).plusDays(2))) {
+                        var date = contact.due().minusDays(2);
+                        answer += "\nĐể nhắc trước 2 ngày, nhắn “nhắc 9h " + date.getDayOfMonth()
+                                + "/" + date.getMonthValue() + " mua quà cho " + name + "”.";
+                    }
+                }
+                return answer;
+            }
+            if (question || ChatLanguage.sensitive(text) || MoneyIntent.money(f) || ChatLanguage.negative(text)
+                    || f.matches(".*\\b(?:neu|chua|khong|co le|hinh nhu|khum|ko)\\b.*")) return null;
+            if (preference != null) return "Đã có sở thích. Để sửa, nhắn “cập nhật bộ nhớ " + PREF + name + " thành …”.";
+            return saved(uid,account,new Input("MEMORY",PREF + name,text.substring(like.start(2),like.end(2)),
+                    null,null,null,null,null,null,null),null);
+        }
         var recall=Pattern.compile("^(?:(?:con bao lau den|bao gio den|may ngay nua den) )?sinh nhat (.+?)(?: la ngay nao| khi nao| ngay nao| con bao nhieu ngay)?$").matcher(f);
         if(recall.matches() && !f.matches(".*\\d/\\d.*")) {
-            String person=recall.group(1).replaceFirst(" toi$","");
-            var relation=find(uid,"MEMORY",person);
-            var item=find(uid,"CONTACT",relation==null?recall.group(1):relation.detail());
+            String name = person(uid,recall.group(1),ctx);
+            var item = name == null ? null : find(uid,"CONTACT",name);
+            if (item != null) focus(uid,account,item,"OPEN");
             return item==null?"Chưa có ngày sinh nhật này.":describe(item,book.today(uid));
         }
         if(f.matches("(?:toi|minh) (?:hay |thuong )?thich (?:gi|uong gi|an gi)|(?:nguoi yeu|ban than|vo|chong) toi (?:ten )?la ai|(?:nguoi yeu|ban than|vo|chong) toi ten gi")) {
             String key=f.contains("thich")?"Sở thích":f.split(" toi ")[0];
             var item=find(uid,"MEMORY",key);
+            if (item != null) focus(uid,account,item,"OPEN");
             return item==null?"Mình chưa có thông tin này.":describe(item,book.today(uid));
         }
         var lookup=Pattern.compile("^(.+?) cua (?:toi|minh) (?:la gi|la ai|the nao)$").matcher(f);
@@ -263,7 +368,7 @@ public class OrganizerChat {
             String label=fact.group(1)!=null?text.substring(0,fact.end(1)):fact.group(2)!=null?"Sở thích":fact.group(3)!=null?"Giờ làm việc":"Ngày nhận lương";
             var existing=find(uid,"MEMORY",label);
             if(existing!=null) return "Đã có mục "+label+". Để sửa, nhắn “cập nhật bộ nhớ "+label+" thành …”.";
-            return saved(uid,account,new Input("MEMORY",label,text.substring(fact.start(5)),null,null,null,null,null,null,null),null);
+            return saved(uid,account,new Input("MEMORY",label,text.substring(fact.start(5),fact.end(5)),null,null,null,null,null,null,null),null);
         }
         var changeMemory=Pattern.compile("^cap nhat bo nho (.+?) thanh (.+)$").matcher(f);
         if(changeMemory.matches()) {
@@ -288,6 +393,10 @@ public class OrganizerChat {
         var birthday=Pattern.compile("^sinh nhat (.+?) (?:la |ngay )?(\\d{1,2})/(\\d{1,2})(?:/\\d{4})?$").matcher(f);
         if(birthday.matches()) {
             String who=text.substring(birthday.start(1),birthday.end(1));
+            String resolved = person(uid,who,ctx);
+            if (resolved != null) who = resolved;
+            else if (birthday.group(1).matches("(?:cua )?(?:co ay|anh ay|ban ay|nguoi ay|em ay|(?:" + RELATION + ")(?: toi)?)"))
+                return "Bạn muốn lưu sinh nhật của ai? Hãy ghi rõ tên.";
             var old=find(uid,"CONTACT",who);
             var day=LocalDate.of(2000,Integer.parseInt(birthday.group(3)),Integer.parseInt(birthday.group(2)));
             if(old!=null && old.due()!=null) return "Đã lưu "+describe(old,book.today(uid))+". Sửa ngày trên web nếu cần.";
