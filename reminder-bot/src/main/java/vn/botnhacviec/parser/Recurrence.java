@@ -8,6 +8,7 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -15,9 +16,14 @@ import java.util.stream.Collectors;
  * Quy tắc lặp lại của một nhắc việc.
  * Lưu vào DB dạng chuỗi, ví dụ: {@code DAILY|07:00}, {@code WEEKLY|MO,WE,FR|18:00}, {@code MONTHLY|5|08:00}.
  */
-public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime time) {
+public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime time,
+                         LocalDate anchor, int intervalMinutes, List<LocalTime> slots) {
 
-    public enum Freq { DAILY, WEEKLY, MONTHLY }
+    public enum Freq { DAILY, WEEKLY, MONTHLY, INTERVAL, YEARLY }
+
+    public Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime time) {
+        this(freq,days,monthDay,time,null,0,List.of());
+    }
 
     private static final DateTimeFormatter HM = DateTimeFormatter.ofPattern("HH:mm");
 
@@ -31,7 +37,10 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         if (freq == Freq.MONTHLY && (monthDay < 1 || monthDay > 31)) {
             throw new IllegalArgumentException("Ngày trong tháng không hợp lệ: " + monthDay);
         }
+        if (freq == Freq.INTERVAL && (anchor == null || intervalMinutes <= 0)
+                || freq == Freq.YEARLY && anchor == null) throw new IllegalArgumentException("Thiếu mốc lặp");
         time = time.withSecond(0).withNano(0);
+        slots = List.copyOf(slots);
     }
 
     public static Recurrence daily(LocalTime time) {
@@ -46,11 +55,49 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         return new Recurrence(Freq.MONTHLY, null, day, time);
     }
 
+    public static Recurrence interval(LocalDateTime first, int minutes) {
+        return new Recurrence(Freq.INTERVAL,null,0,first.toLocalTime(),first.toLocalDate(),minutes,List.of());
+    }
+
+    public static Recurrence yearly(java.time.MonthDay date, LocalTime time) {
+        return new Recurrence(Freq.YEARLY,null,0,time,date.atYear(2000),0,List.of());
+    }
+
+    public static Recurrence dailyAt(List<LocalTime> values) {
+        var sorted=values.stream().map(t->t.withSecond(0).withNano(0)).distinct().sorted().toList();
+        if(sorted.size()==1) return daily(sorted.getFirst());
+        return new Recurrence(Freq.DAILY,null,0,sorted.getFirst(),null,0,sorted);
+    }
+
+    public Recurrence changeTime(LocalTime oldTime,LocalTime value) {
+        if(!slots.isEmpty()) return dailyAt(slots.stream().map(t->t.equals(oldTime)?value:t).toList());
+        return new Recurrence(freq,days,monthDay,value,anchor,intervalMinutes,List.of());
+    }
+
+    /** A one-off time edit must not send the regular slot again on the same day. */
+    public LocalDateTime afterOccurrence(LocalDateTime event) {
+        return nextAfter(freq == Freq.INTERVAL || !slots.isEmpty() ? event : event.toLocalDate().atTime(LocalTime.MAX));
+    }
+
     /** Lần xảy ra kế tiếp, <b>sau hẳn</b> thời điểm {@code after} (giờ địa phương của người dùng). */
     public LocalDateTime nextAfter(LocalDateTime after) {
         LocalDate start = after.toLocalDate();
         switch (freq) {
+            case INTERVAL -> {
+                LocalDateTime first=anchor.atTime(time);
+                if (after.isBefore(first)) return first;
+                long elapsed=java.time.temporal.ChronoUnit.MINUTES.between(first,after);
+                return first.plusMinutes((elapsed / intervalMinutes + 1) * intervalMinutes);
+            }
+            case YEARLY -> {
+                var date=java.time.MonthDay.from(anchor);
+                var candidate=date.atYear(start.getYear()).atTime(time);
+                return candidate.isAfter(after) ? candidate : date.atYear(start.getYear()+1).atTime(time);
+            }
             case DAILY -> {
+                for(var slot:slots) {
+                    if(slot.isAfter(after.toLocalTime())) return start.atTime(slot);
+                }
                 LocalDateTime c = start.atTime(time);
                 return c.isAfter(after) ? c : c.plusDays(1);
             }
@@ -84,9 +131,11 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
 
     public String encode() {
         return switch (freq) {
-            case DAILY -> "DAILY|" + time.format(HM);
+            case DAILY -> "DAILY|" + (slots.isEmpty()?time.format(HM):slots.stream().map(t->t.format(HM)).collect(Collectors.joining(",")));
             case WEEKLY -> "WEEKLY|" + days.stream().map(Recurrence::code).collect(Collectors.joining(",")) + "|" + time.format(HM);
             case MONTHLY -> "MONTHLY|" + monthDay + "|" + time.format(HM);
+            case INTERVAL -> "INTERVAL|" + intervalMinutes + "|" + anchor + "|" + time.format(HM);
+            case YEARLY -> "YEARLY|" + java.time.MonthDay.from(anchor) + "|" + time.format(HM);
         };
     }
 
@@ -96,7 +145,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         }
         String[] p = s.split("\\|");
         return switch (Freq.valueOf(p[0])) {
-            case DAILY -> daily(LocalTime.parse(p[1], HM));
+            case DAILY -> dailyAt(java.util.Arrays.stream(p[1].split(",")).map(t->LocalTime.parse(t,HM)).toList());
             case WEEKLY -> {
                 EnumSet<DayOfWeek> set = EnumSet.noneOf(DayOfWeek.class);
                 for (String c : p[1].split(",")) {
@@ -105,6 +154,8 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
                 yield weekly(set, LocalTime.parse(p[2], HM));
             }
             case MONTHLY -> monthly(Integer.parseInt(p[1]), LocalTime.parse(p[2], HM));
+            case INTERVAL -> interval(LocalDate.parse(p[2]).atTime(LocalTime.parse(p[3],HM)),Integer.parseInt(p[1]));
+            case YEARLY -> yearly(java.time.MonthDay.parse(p[1]),LocalTime.parse(p[2],HM));
         };
     }
 
@@ -112,7 +163,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
     public String describe() {
         String t = "lúc " + time.format(HM);
         return switch (freq) {
-            case DAILY -> "mỗi ngày " + t;
+            case DAILY -> "mỗi ngày " + (slots.isEmpty()?t:"lúc "+slots.stream().map(s->s.format(HM)).collect(Collectors.joining(", ")));
             case WEEKLY -> {
                 if (days.size() == 7) {
                     yield "mỗi ngày " + t;
@@ -120,7 +171,14 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
                 String list = days.stream().map(Recurrence::dayName).collect(Collectors.joining(", "));
                 yield list + " hằng tuần " + t;
             }
-            case MONTHLY -> "ngày " + monthDay + " hằng tháng " + t;
+            case MONTHLY -> (monthDay == 31 ? "ngày cuối tháng " : "ngày " + monthDay + " hằng tháng ") + t;
+            case YEARLY -> "ngày " + anchor.format(DateTimeFormatter.ofPattern("dd/MM")) + " hằng năm " + t;
+            case INTERVAL -> {
+                if (intervalMinutes % 10080 == 0) yield "mỗi " + intervalMinutes/10080 + " tuần " + t;
+                if (intervalMinutes % 1440 == 0) yield "mỗi " + intervalMinutes/1440 + " ngày " + t;
+                if (intervalMinutes % 60 == 0) yield "mỗi " + intervalMinutes/60 + " giờ";
+                yield "mỗi " + intervalMinutes + " phút";
+            }
         };
     }
 

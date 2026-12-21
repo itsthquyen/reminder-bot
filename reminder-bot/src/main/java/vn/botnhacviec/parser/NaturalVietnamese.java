@@ -24,6 +24,7 @@ public final class NaturalVietnamese {
     public static String expand(String raw) {
         if(raw.startsWith("/") || raw.contains("\n") || ChatLanguage.sensitive(raw)) return raw;
         String text=FILLER.matcher(TextNormalizer.nfc(raw)).replaceFirst("").strip();
+        text=text.replaceFirst("(?iuU)^(?:(?:đặt|dat|tạo|tao) )?(?:báo thức|bao thuc|lời nhắc|loi nhac|lịch nhắc|lich nhac)(?: cho)? (?=.+\\d|\\d|mai |mỗi |hằng |hàng )","nhắc ");
         String f=ChatLanguage.fold(text);
         if(f.matches("^(?:ghi:|luu |ghi chu|ghi nho|note:|hoc:|tim |ai:|nhac lai cho|mat khau|pass |doi ten vi).*")) return text;
         boolean q=text.endsWith("?");
@@ -100,7 +101,6 @@ public final class NaturalVietnamese {
                 .replaceFirst("(?iuU)^(?:hqua|h qua|hom wa|hqa|hôm wa|bữa qua) ","hôm qua ")
                 .replaceFirst("(?iuU)^(?:hnay|homnay|bữa nay) ","hôm nay ")
                 .replaceFirst("(?iuU)^(?:tui |mình |tớ |tôi |t |em )?(?:xài|tiêu mất|hết mất|mất toi|đã xài|vừa xài|xai) ","chi ")
-                .replaceFirst("(?iuU)^(?:tôi |tui |mình |em |t )?(?:vừa |mới |đã )(?:mượn|vay)(?: của)? ","vay thêm ")
                 .replaceFirst("(?iuU)^(?:tôi |tui |mình |em |t )?(?:vừa |đã |mới )?ứng giùm ","ứng hộ ")
                 .replaceFirst("(?iuU)^(?:tôi |tui |mình |em |t )?(?:vừa |đã |mới )?trả dùm ","ứng hộ ")
                 .replaceFirst("(?iuU)^(?:lương đã về|lương về rồi|đã nhận lương|vừa lĩnh lương|mới nhận lương|thực lãnh|lãnh lương) ","lương về ")

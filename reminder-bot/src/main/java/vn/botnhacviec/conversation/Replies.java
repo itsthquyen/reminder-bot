@@ -32,6 +32,11 @@ public final class Replies {
             • nhắc tôi mỗi sáng 7h uống thuốc
             • nhắc tôi thứ 2, 4, 6 lúc 18h học tiếng Anh
             • nhắc tôi ngày 5 hàng tháng đóng tiền nhà
+            • nhắc tôi sau 1 tiếng 15 phút lấy đồ
+            • cứ 2 tiếng nhắc tôi đứng dậy
+            • nhắc tôi từ thứ hai đến thứ sáu 8h chấm công
+            • nhắc tôi 17h cuối mỗi tháng chốt sổ
+            • nhắc tôi ngày 12/8 hằng năm sinh nhật mẹ
 
             🧠 Trợ lý cá nhân — lưu thông tin, hỏi lại bất cứ lúc nào:
             • xe mình để tầng B2 → hỏi “xe mình để đâu?”
@@ -106,6 +111,10 @@ public final class Replies {
         return OutgoingMessage.of("🤔 Mình chưa thấy thời gian trong câu này.\n"
                 + "Bạn muốn đặt lịch, lưu hay tìm? Thử “nhắc tôi mai 8h nộp bài”, “lưu lại mã cửa 1234” hoặc “tìm mã cửa” nhé.\n"
                 + "Bạn cũng có thể dạy mình bằng “học: câu bạn hay nói = câu mình hiểu” hoặc xem /hoc.");
+    }
+
+    public static OutgoingMessage invalidTime() {
+        return OutgoingMessage.of("Chưa đặt lịch. Kiểm tra lại ngày, giờ và chu kỳ lặp. Ví dụ “nhắc tôi mỗi ngày 8h và 20h đọc sách”.");
     }
 
     public static OutgoingMessage past() {

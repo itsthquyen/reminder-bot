@@ -4,9 +4,10 @@ import {Empty, Loading, PageHead, useAction, useLoad, useToast} from '../ui'
 import Wallets,{WalletSelect,type Wallet} from './Wallets'
 import './finance.css'
 
-type Entry={id:number;walletId:number|null; day:string; label:string; amount:number; income:boolean; tripId:number|null; category:string;revision:number;linked:boolean;refundOf:number|null;parts:{label:string;amount:number;category:string}[]}
+type Part={label:string;amount:number;category:string;subcategory:string}
+type Entry=Part & {id:number;walletId:number|null;day:string;income:boolean;tripId:number|null;revision:number;linked:boolean;refundOf:number|null;parts:Part[]}
 type Trip={id:number; title:string; active:boolean}
-type Report={wallets:Wallet[];advanced:number;from:string;to:string;today:string;expense:number;income:number;repayments:number;collections:number;budgets:{id:number;category:string;amount:number;spent:number}[];entries:Entry[];trips:Trip[]}
+type Report={expenseCategories:string[];wallets:Wallet[];advanced:number;from:string;to:string;today:string;expense:number;income:number;repayments:number;collections:number;budgets:{id:number;category:string;amount:number;spent:number}[];entries:Entry[];trips:Trip[]}
 type Filter={from:string;to:string;trip:string}
 type Draft={id?:number;walletId?:number|null;revision?:number;label:string;day:string;amount:string;income:boolean;trip:string}
 const endpoint='/api/app/finance'
@@ -135,7 +136,7 @@ function BudgetEditor({r,refresh}:{r:Report;refresh:()=>void}){
       <form className="protected" onSubmit={e=>{e.preventDefault();void save(Number(edit.value))}}>
         <strong>Ngân sách tháng {edit.month.slice(5,7)}/{edit.month.slice(0,4)}</strong>
         <label className="field">Danh mục<select className="input" value={edit.category} onChange={e=>choose(e.target.value)}>
-          {['Tất cả','Ăn uống','Đi lại','Mua sắm','Lưu trú','Sinh hoạt','Chi khác'].map(c=><option key={c}>{c}</option>)}
+          {['Tất cả',...r.expenseCategories].map(c=><option key={c}>{c}</option>)}
         </select></label>
         <label className="field">Hạn mức (đồng)<input required className="input" maxLength={12} inputMode="numeric" pattern="[1-9][0-9]*"
           value={edit.value} onChange={e=>setEdit({...edit,value:e.target.value})}/></label>
@@ -262,9 +263,17 @@ export default function Finance(){
     </section>
     <Loading state={state}>{r=>{
       const match=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d')
-      const entries=r.entries.filter(e=>(!kind||e.income===(kind==='in'))&&match(e.label+' '+e.category+' '+e.parts.map(p=>p.label+' '+p.category).join(" ")).includes(match(search.trim())))
+      const tag=(p:Part)=>p.subcategory?p.category+' › '+p.subcategory:p.category
+      const entries=r.entries.filter(e=>(!kind||e.income===(kind==='in'))&&match(e.label+' '+(e.parts.length?e.parts.map(p=>p.label+' '+tag(p)).join(" "):tag(e))).includes(match(search.trim())))
       const categories=new Map<string,number>()
-      for(const e of r.entries) if(!e.income) for(const part of e.parts.length?e.parts:[e]) categories.set(part.category,(categories.get(part.category)||0)+part.amount)
+      const items=new Map<string,Map<string,number>>()
+      for(const e of r.entries) if(!e.income) for(const part of e.parts.length?e.parts:[e]) {
+        categories.set(part.category,(categories.get(part.category)||0)+part.amount)
+        const children=items.get(part.category)??new Map<string,number>()
+        const name=part.subcategory||'Khác'
+        children.set(name,(children.get(name)||0)+part.amount)
+        items.set(part.category,children)
+      }
       const tripName=(id:number|null)=>r.trips.find(t=>t.id===id)?.title||'Cá nhân'
       return <>
         <Wallets rows={r.wallets} refresh={state.reload}/>
@@ -295,7 +304,7 @@ export default function Finance(){
             {entries.slice(0,limit).map((e,i)=><div key={e.id}>
               {entries[i-1]?.day!==e.day && <h3 className="cashdate">{date(e.day)}</h3>}
               <div className="cashrow">
-                <div><b>{e.refundOf?"Hoàn · ":""}{e.label}</b>{e.parts.map((p,i)=><div key={i} className="hint">{p.label} · {money(p.amount)}</div>)}<div className="hint">{e.category} · {tripName(e.tripId)} · {r.wallets.find(w=>w.id===e.walletId)?.name||'Chưa gắn ví'} · #{e.id}</div></div>
+                <div><b>{e.refundOf?"Hoàn · ":""}{e.label}</b>{e.parts.map((p,i)=><div key={i} className="hint">{p.label} · {tag(p)} · {money(p.amount)}</div>)}<div className="hint">{e.parts.length?'Đã tách':tag(e)} · {tripName(e.tripId)} · {r.wallets.find(w=>w.id===e.walletId)?.name||'Chưa gắn ví'} · #{e.id}</div></div>
                 <strong className={e.income?'inflow':'outflow'}>{e.income||e.refundOf?'+':'−'}{money(Math.abs(e.amount))}</strong>
                 {e.linked?<small className="hint">Đã liên kết</small>:<div className="inline"><button className="btn small" onClick={()=>setDraft({...e,amount:String(e.amount),trip:String(e.tripId||'')})}>Sửa</button>
                   <button className="btn small danger" disabled={busy} onClick={()=>remove(e)}>Xóa</button></div>}
@@ -308,7 +317,10 @@ export default function Finance(){
             {Array.from(categories).sort((a,b)=>b[1]-a[1]).map(([name,n])=><div key={name} className="cashcat">
               <div><button className="btn small" onClick={()=>{setSearch(name);setKind('out');setLimit(30)}}>{name}</button><b>{money(n)}</b></div>
               {r.expense>0 && n>=0 && n<=r.expense && <><progress max={r.expense} value={n} aria-label={name}/>
-              <small className="hint">{Math.round(n*100/r.expense)}% tổng chi</small></>}</div>)}
+              <small className="hint">{Math.round(n*100/r.expense)}% tổng chi</small></>}
+              {Array.from(items.get(name)??[]).sort((a,b)=>b[1]-a[1]).map(([child,value])=>
+                <div className="hint" key={child}><span>{child}</span><span>{money(value)}</span></div>)}
+            </div>)}
           </aside>
         </div>
         {draft && <Editor wallets={r.wallets} draft={draft} trips={r.trips} today={r.today} close={()=>setDraft(null)} saved={saved}/>}

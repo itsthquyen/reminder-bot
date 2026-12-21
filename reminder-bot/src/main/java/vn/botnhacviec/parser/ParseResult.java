@@ -26,7 +26,8 @@ public record ParseResult(
         /** Không tìm thấy thông tin thời gian nào. */
         NO_TIME,
         /** Thời điểm đã qua. */
-        PAST
+        PAST,
+        INVALID
     }
 
     public boolean ok() {

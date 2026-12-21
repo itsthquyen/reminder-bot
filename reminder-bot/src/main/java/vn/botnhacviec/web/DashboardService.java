@@ -204,10 +204,10 @@ public class DashboardService {
             if (next.isBefore(start)) {
                 next = rule.nextAfter(start.minusMinutes(1));
             }
-            for (int i = 0; i < 70 && next.isBefore(end); i++) {
+            while (next.isBefore(end)) {
                 out.add(new CalendarEvent("reminder", r.getId(), "🔁 " + r.getContent(), next.toString(),
                         "PENDING", null));
-                next = rule.nextAfter(next.toLocalDate().atTime(java.time.LocalTime.MAX));
+                next = rule.afterOccurrence(next);
             }
         }
         for (TaskView t : myTasks(uid)) {
@@ -226,8 +226,7 @@ public class DashboardService {
 
     public List<NoteDto> notes(long uid, String q) {
         AppUser u = user(uid);
-        List<NoteView> all = notes.all(uid);
-        List<NoteView> list = q == null || q.isBlank() ? all : notes.search(all, q, 50);
+        List<NoteView> list = q == null || q.isBlank() ? notes.all(uid) : notes.lookup(uid,u.zone(),q,50);
         return list.stream().map(n -> note(n, u.zone())).toList();
     }
 
@@ -262,8 +261,10 @@ public class DashboardService {
         }
         List<String> texts = new ArrayList<>();
         List<Long> photos = new ArrayList<>();
-        var finance=spending.webAsk(user(uid),session,question.strip());
-        if(finance.isPresent()) return new AskResult(List.of(finance.get()),List.of());
+        if(!vn.botnhacviec.parser.NoteLanguage.recall(question) && !vn.botnhacviec.parser.NoteLanguage.fieldQuestion(question)) {
+            var finance=spending.webAsk(user(uid),session,question.strip());
+            if(finance.isPresent()) return new AskResult(List.of(finance.get()),List.of());
+        }
         boolean answered = assistant.answer(user(uid), question.strip(), new AssistantService.Out() {
             @Override
             public String scope() { return "web-"+session; }

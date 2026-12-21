@@ -12,6 +12,7 @@ import vn.botnhacviec.support.MutableClock;
 
 import java.time.Instant;
 import java.util.UUID;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -148,6 +149,217 @@ class SpendingFlowTest extends FlowTestBase {
         assertThat(say("tổng chi ngày 15/12")).contains("133.000 đ", "3 khoản");
         assertThat(say("hôm nay ăn bao nhiêu rồi")).contains("20.000 đ", "1 khoản");
         assertThat(say("tổng chi tháng này")).contains("153.000 đ", "4 khoản");
+    }
+
+    @Test
+    void repeatedLoanRequiresConfirmationAndBalanceIsNotAnAdditionalLoan() {
+        assertThat(say("vay của Tuấn 1tr")).contains("còn nợ Tuấn 1.000.000 đ");
+        assertThat(say("vay của Tuấn 1tr")).contains("Xác nhận","2.000.000 đ","Chưa ghi");
+        say("hủy");
+        assertThat(say("tôi còn nợ Tuấn 650k")).contains("đổi số dư","650.000 đ");
+        say("đồng ý");
+        assertThat(say("công nợ")).contains("Tuấn · 650.000 đ","Phải thu 0 đ");
+        assertThat(say("tháng này đã trả nợ bao nhiêu?")).contains("Đã trả nợ gốc 0 đ");
+    }
+
+    @Test
+    void collectionQuestionsAndInterestKeepThePrincipalSafe() {
+        assertThat(say("Minh mượn mình hai triệu")).contains("Minh còn nợ bạn 2.000.000 đ");
+        assertThat(say("Minh vừa trả mình")).contains("vừa trả bạn bao nhiêu");
+        assertThat(say("300k")).contains("nhận lại", "1.700.000 đ","Chưa ghi");
+        say("đồng ý");
+        assertThat(say("Minh trả thêm 200k")).contains("nhận lại","1.500.000 đ","Chưa ghi");
+        say("đồng ý");
+        assertThat(say("Minh mới trả mình 100k")).contains("1.400.000 đ");
+        assertThat(say("Minh trả lãi mình 50k")).contains("Chưa ghi");
+        assertThat(say("Minh còn nợ tôi?")).contains("1.400.000 đ");
+        assertThat(say("tôi còn nợ ai?")).contains("chưa ghi khoản nợ");
+    }
+
+    @Test
+    void borrowingAndLendingAreOppositeEvenForSamePerson() {
+        assertThat(say("anh Nam cho tôi mượn 2tr")).contains("Bạn còn nợ anh Nam 2.000.000 đ");
+        assertThat(say("mình vay 500k của anh Nam")).contains("2.500.000 đ");
+        assertThat(say("anh Nam mượn của tôi 900k")).contains("anh Nam còn nợ bạn 900.000 đ");
+        assertThat(say("mình cho anh Nam vay 200k")).contains("cho anh Nam vay thêm","1.100.000 đ","Chưa ghi");
+        say("đồng ý");
+        assertThat(say("anh Nam vừa trả trước cho mình 300k")).contains("còn nợ bạn 800.000 đ");
+        assertThat(say("đã trả 750k cho anh Nam")).contains("còn nợ anh Nam 1.750.000 đ");
+        assertThat(say("tôi còn thiếu anh Nam bn?")).contains("1.750.000 đ");
+        assertThat(say("anh Nam còn thiếu mình bao nhiêu?")).contains("800.000 đ");
+        assertThat(say("ai đang mượn tiền của tôi?")).contains("Tổng phải thu 800.000 đ");
+        assertThat(say("tôi vay của ai?")).contains("Tổng nợ 1.750.000 đ");
+        assertThat(say("báo cáo công nợ")).contains("Phải trả 1.750.000 đ","Phải thu 800.000 đ");
+        assertThat(say("thu chi hôm nay")).contains("Tổng thu 0 đ","Tổng chi 0 đ");
+    }
+
+    @Test
+    void datedDebtReportsAccountForReversalsAndConfirmations() {
+        say("15/11 tôi mượn Lan 1tr");
+        assertThat(say("18/11 đã trả Lan 300k")).contains("700.000 đ","18/11/2026");
+        assertThat(say("tháng 11 tôi đã trả nợ bao nhiêu?")).contains("Lan · 300.000 đ");
+        say("tôi nợ Lan bao nhiêu?");
+        say("hoàn tác");
+        say("đồng ý");
+        assertThat(say("tháng 11 đã trả nợ bao nhiêu?")).contains("Đã trả nợ gốc 0 đ");
+        assertThat(say("hôm qua đã tất toán cho Lan")).contains("Xác nhận","30/12/2026");
+        say("đồng ý");
+        assertThat(say("đã trả nợ hôm qua bao nhiêu?")).contains("Lan · 1.000.000 đ");
+        assertThat(say("tổng trả nợ hôm nay")).contains("Đã trả nợ gốc 0 đ");
+        say("mình cho Huy mượn 1tr");
+        assertThat(say("nhận lại 100k")).contains("nhận lại","900.000 đ","Chưa ghi");
+        say("đồng ý");
+        assertThat(say("đã thu hồi nợ tháng này bao nhiêu?")).contains("Huy · 100.000 đ");
+        assertThat(say("Huy trả hết nợ cho mình")).contains("Xác nhận","900.000 đ");
+        say("đồng ý");
+        assertThat(say("ai còn nợ tôi?")).contains("chưa ghi khoản phải thu");
+    }
+
+    @Test
+    void debtPromisesAndQuestionsDoNotMoveMoney() {
+        say("tôi vay Nam 2tr");
+        say("Nam vay tôi 1tr");
+        for(String phrase:List.of("Nam hứa trả tôi 400k","Nam hẹn mai trả tôi 500k","Nam xin khất nợ 100k",
+                "Nam muốn vay tôi 600k","Nam hỏi mượn tôi 200k","tôi sẽ trả Nam 300k","tôi chưa trả Nam 100k",
+                "tôi đã trả Nam 300k chưa?","Nam đã trả tôi 100k?","cho tôi mượn 1tr được không?",
+                "đã trả Nam 700k cả gốc và lãi","tôi vay hộ Nam 2tr","tôi cho Nam vay 3tr?")) {
+            assertThat(say(phrase)).as(phrase).doesNotStartWith("Đã trả Nam").doesNotContain("Đã ghi khoản","Đã cập nhật");
+            assertThat(say("công nợ")).as(phrase).contains("Phải trả 2.000.000 đ","Phải thu 1.000.000 đ");
+        }
+        assertThat(say("công nợ")).contains("Phải trả 2.000.000 đ","Phải thu 1.000.000 đ");
+        assertThat(say("thu chi hôm nay")).contains("Tổng thu 0 đ","Tổng chi 0 đ","Tổng tiền ra 0 đ");
+    }
+
+    @Test
+    void dataPlansAndRepairBatch() {
+        assertThat(say("nạp gói 4G 90k")).contains("Đã ghi khoản chi", "Điện thoại");
+        assertThat(say("xem chi điện thoại tháng này")).contains("Tổng chi 90.000 đ");
+        assertThat(say("sửa xe 250k và đổ xăng 70k")).contains("Bảo dưỡng xe","Xăng dầu","320.000 đ");
+        say("hủy");
+        assertThat(say("tổng chi hôm nay")).contains("Tổng chi 90.000 đ","1 khoản");
+    }
+
+    @Test
+    void expenseGroupsKeepTheirMonthAndExcludeDriverIncome() {
+        assertThat(say("15/11 đổ xăng 80k")).contains("Đi lại › Xăng dầu");
+        assertThat(say("hôm qua đổ xăng chạy Grab 90k")).contains("Đã ghi khoản chi", "Xăng dầu");
+        assertThat(say("gửi xe ở công ty 10k")).contains("Đi lại › Gửi xe");
+        assertThat(say("sửa xe 250k")).contains("Đã ghi khoản chi", "Bảo dưỡng xe");
+        assertThat(say("chạy Grab 450k")).contains("Đã ghi khoản thu");
+        assertThat(say("tiền xăng tháng này")).contains("Tổng chi 90.000 đ","1 khoản").doesNotContain("450.000");
+        assertThat(say("còn tiền gửi xe thì sao?")).contains("Tổng chi 10.000 đ","12/2026");
+        assertThat(say("còn tháng trước?")).contains("Tổng chi 0 đ","11/2026");
+        assertThat(say("còn xăng?")).contains("Tổng chi 80.000 đ","11/2026");
+        assertThat(say("chi xăng tháng 11 12")).contains("Tổng chi 170.000 đ", "80.000 đ", "90.000 đ");
+        assertThat(say("đi lại tháng này")).contains("Tổng chi 350.000 đ","Bảo dưỡng xe · 250.000 đ","Gửi xe · 10.000 đ","Xăng dầu · 90.000 đ");
+    }
+
+    @Test
+    void householdAndPersonalCosts() {
+        assertThat(say("đóng tiền điện 620k")).contains("Sinh hoạt › Tiền điện");
+        assertThat(say("nạp thẻ điện thoại 50k")).contains("Sinh hoạt › Điện thoại");
+        assertThat(say("mua bỉm cho con 240k")).contains("Gia đình › Bỉm sữa");
+        assertThat(say("hôm qua đi chợ hết 160k")).contains("Thực phẩm › Đi chợ");
+        assertThat(say("gia hạn Netflix 70k")).contains("Giải trí › Thuê bao số");
+        assertThat(say("mừng cưới bạn 500k")).contains("Đám cưới");
+        assertThat(say("mua cát mèo 90k")).contains("Thú cưng");
+        assertThat(say("tiền điện tháng này bao nhiêu")).contains("Tổng chi 620.000 đ","1 khoản");
+        assertThat(say("tổng chi theo danh mục tháng này")).contains("Tổng chi 1.730.000 đ","7 khoản",
+                "Sinh hoạt · 670.000 đ","Điện thoại · 50.000 đ","Thú cưng · 90.000 đ","Bỉm sữa · 240.000 đ");
+    }
+
+    @Test
+    void expenseBudgetAndNoPlansPosted() {
+        assertThat(say("đặt ngân sách sức khỏe 1tr")).contains("Sức khỏe");
+        say("đồng ý");
+        assertThat(say("nhổ răng khôn 850k")).contains("Sức khỏe › Nha khoa", "Còn 150.000 đ");
+        say("chưa mua thuốc 200k");
+        say("mai đóng học phí 2tr");
+        say("tập gym 500k/tháng");
+        assertThat(say("tổng chi hôm nay")).contains("Tổng chi 850.000 đ","1 khoản");
+    }
+
+    @Test
+    void projectBonusIsNotFood() {
+        assertThat(say("Bonus dự án 1tr2")).contains("Đã ghi khoản thu", "Thưởng");
+        assertThat(say("bonus dự án tháng này bao nhiêu?")).contains("Tổng thu 1.200.000 đ", "1 khoản");
+        assertThat(say("hôm nay ăn bao nhiêu?")).contains("Tổng chi 0 đ");
+    }
+
+    @Test
+    void confirmDriverNetOnceUnderOriginalSource() {
+        assertThat(say("chạy Grab 600k trừ phí 90k thực nhận 510k")).contains("Grab thực nhận 510k");
+        assertThat(say("đồng ý")).contains("Đã ghi khoản thu", "Grab", "510.000 đ");
+        assertThat(say("thu Grab hôm nay")).contains("Tổng thu 510.000 đ", "1 khoản");
+        assertThat(say("thu lương hôm nay")).contains("Tổng thu 0 đ");
+    }
+
+    @Test
+    void driversAndSellersUseActualReceipts() {
+        assertThat(say("qua chạy Grab 12 cuốc được 450k")).contains("Đã ghi khoản thu", "450.000 đ", "30/12/2026");
+        assertThat(say("nay chạy Shopee Food 8 đơn bỏ túi 330k")).contains("Đã ghi khoản thu", "330.000 đ");
+        assertThat(say("15/11 SPX đối soát 190k")).contains("Đã ghi khoản thu");
+        assertThat(say("tăng ca 2 tiếng 120k")).contains("Đã ghi khoản thu", "Lương");
+        assertThat(say("nhuận bút 3 bài 600k")).contains("Đã ghi khoản thu", "Freelance");
+        assertThat(say("thu shoppe t11")).contains("Tổng thu 190.000 đ", "11/2026");
+        assertThat(say("còn thg 12?")).contains("Tổng thu 330.000 đ", "12/2026");
+        assertThat(say("từ đầu tháng tới giờ chạy Grab được nhiêu")).contains("Tổng thu 450.000 đ", "12/2026");
+        assertThat(say("qua chạy Grab dc bao nhiu?")).contains("30/12/2026", "Tổng thu 450.000 đ");
+        assertThat(say("thu shoppe tháng rồi")).contains("Tổng thu 190.000 đ");
+        assertThat(say("tổng thu tháng này")).contains("Tổng thu 1.500.000 đ", "4 khoản");
+    }
+
+    @Test
+    void unconfirmedAmountsStayOutOfBothLedgers() {
+        for (String text : List.of("Grab thu hộ COD 900k", "ứng tiền hàng ShopeeFood 75k",
+                "hoa hồng TikTok ước tính 250k", "thưởng Shopee đang chờ duyệt 80k",
+                "lương gross 19tr", "gia sư 200k/buổi", "job ngoài khách hẹn trả 900k",
+                "trung bình chạy Grab được 450k", "chạy Grab 500k được không?")) {
+            assertThat(say(text)).as(text).doesNotContain("Đã ghi khoản", "Lưu cả");
+        }
+        assertThat(say("thu chi hôm nay")).contains("Tổng thu 0 đ", "Tổng chi 0 đ", "0 khoản");
+    }
+
+    @Test
+    void sideJobsAndHypotheticalIncome() {
+        assertThat(say("gia sư 350k")).contains("Đã ghi khoản thu", "Freelance");
+        assertThat(say("hoa hong 200k")).contains("Đã ghi khoản thu", "Hoa hồng");
+        assertThat(say("giả sử nhận lương 5tr")).doesNotContain("Đã ghi khoản thu");
+        assertThat(say("cho tôi xem tổng thu tháng này")).contains("Tổng thu 550.000 đ", "2 khoản");
+        assertThat(say("thu Shopee tháng 11 và 12")).contains("Tổng thu 0 đ", "11/2026", "12/2026");
+    }
+
+    @Test
+    void incomeBySourceAndMonth() {
+        assertThat(say("15/11 chạy Shoppe 320k")).contains("Đã ghi khoản thu", "Shopee");
+        assertThat(say("chạy ShopeeFood 450k")).contains("Đã ghi khoản thu", "Shopee");
+        assertThat(say("hôm qua chạy Grab 280k")).contains("Đã ghi khoản thu", "Grab");
+        assertThat(say("đi Grab 40k")).contains("Đã ghi khoản chi");
+        assertThat(say("mua đồ Shopee 99k")).contains("Đã ghi khoản chi");
+        assertThat(say("nhận lương 12tr")).contains("Đã ghi khoản thu", "Lương");
+        assertThat(say("thưởng 1tr")).contains("Đã ghi khoản thu", "Thưởng");
+        assertThat(say("thu shoppe tháng này")).contains("ShopeeFood", "Tổng thu 450.000 đ", "1 khoản").doesNotContain("Grab");
+        assertThat(say("còn tháng 11?")).contains("Tổng thu 320.000 đ", "Shoppe");
+        assertThat(say("tiền vào khi chạy shoppe tháng 11 12")).contains("Tổng thu 770.000 đ", "320.000 đ", "450.000 đ", "2 khoản");
+        assertThat(say("còn Grab thì sao?")).contains("Tổng thu 280.000 đ", "1 khoản");
+        assertThat(say("lương tháng này bao nhiêu")).contains("Tổng thu 12.000.000 đ", "1 khoản");
+        assertThat(say("tổng thu tháng này")).contains("Tổng thu 13.730.000 đ", "Grab · 280.000 đ",
+                "Shopee · 450.000 đ", "Lương · 12.000.000 đ", "Thưởng · 1.000.000 đ");
+    }
+
+    @Test
+    void sharedMealPrice() {
+        assertThat(say("Cơm và trà đá 50k")).contains("Cơm và trà đá", "50.000 đ");
+        assertThat(say("tổng chi hôm nay")).contains("50.000 đ", "1 khoản");
+    }
+
+    @Test
+    void separateMealPrices() {
+        var preview = say("Cơm 40k và trà đá 10k");
+        assertThat(preview).contains("Cơm −40.000 đ", "trà đá −10.000 đ");
+        var confirm = tg.last(chat).buttons().getLast().getFirst();
+        conversation.handle(IncomingMessage.callback(Channel.TELEGRAM, chat, chat, "Lan", "cb", confirm.data(), "1", preview));
+        assertThat(say("tổng chi hôm nay")).contains("50.000 đ", "2 khoản");
     }
 
     @Test
@@ -432,6 +644,7 @@ class SpendingFlowTest extends FlowTestBase {
         assertThat(say("đồng ý")).contains("Đã ghi");
         assertThat(say("hoàn 450k tiền áo")).contains("vượt");
         assertThat(say("thu chi hôm nay")).contains("Tổng thu 0 đ","Tổng chi 400.000 đ");
+        assertThat(say("chi quần áo tháng này")).contains("Tổng chi 400.000 đ", "hoàn 100.000 đ");
         say("lương về 2tr060k");
         assertThat(say("thu chi hôm nay")).contains("2.060.000 đ");
     }
@@ -613,6 +826,7 @@ class SpendingFlowTest extends FlowTestBase {
         assertThat(say("còn lại ăn uống")).contains("600.000 đ");
         say("đồng ý");
         assertThat(say("tổng chi hôm nay")).contains("2.000.000 đ","1 khoản");
+        assertThat(say("tổng chi theo danh mục hôm nay")).contains("Lưu trú · 800.000 đ","Đi lại · 600.000 đ","Ăn uống · 600.000 đ","1 khoản");
         assertThat(say("thế ăn uống?")).contains("600.000 đ");
     }
 

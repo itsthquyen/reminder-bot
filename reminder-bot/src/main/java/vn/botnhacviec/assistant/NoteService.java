@@ -1,6 +1,7 @@
 package vn.botnhacviec.assistant;
 
 import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.parser.NoteLanguage;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,6 +13,8 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -31,7 +34,8 @@ public class NoteService {
             "o", "dau", "nao", "the", "thi", "va", "voi", "may", "cai", "con", "duoc", "da", "dang", "se", "nay",
             "kia", "do", "ay", "a", "oi", "hay", "hoi", "tim", "gui", "lai", "xem", "ban", "em", "anh", "chi",
             "mot", "nhung", "cac", "ve", "tu", "den", "truoc", "sau", "khi", "nhu", "biet",
-            "nho", "nhac", "giup", "kiem", "tra", "cuu", "vay", "nua", "hong", "chua");
+            "nho", "nhac", "giup", "kiem", "tra", "cuu", "vay", "nua", "hong", "chua",
+            "rang","dum","gium","ho","vua","roi","duoi","tren","xin");
 
     private final NoteRepository notes;
     private final CryptoService crypto;
@@ -178,50 +182,117 @@ public class NoteService {
         return n.isPresent();
     }
 
+    /** Date filters refer to when the user saved a note, not dates mentioned in its body. */
+    public List<NoteView> lookup(Long uid, ZoneId zone, String query, int limit) {
+        String topic=NoteLanguage.topic(query);
+        String period=NoteLanguage.period(query);
+        LocalDate today=time.nowIn(zone).toLocalDate();
+        boolean photos=query.matches("(?isuU).*\\b(?:ảnh|hình|hình ảnh|photo)\\b.*")
+                || topic.matches("(?i)^hinh .*");
+        if (photos) topic=topic.replaceFirst("(?iuU)^(?:hình ảnh|hinh anh|ảnh|anh|hình|hinh|photo)\\s*","").strip();
+        if (NoteLanguage.newest(query) || query.strip().endsWith("?") && !NoteLanguage.recall(query)
+                && hasField(query) && !ChatLanguage.fold(query).matches("^(?:tim|xem|liet ke|gui).*")) limit=1;
+        if (topic.matches("(?:#|so )\\d{1,18}")) {
+            long id=Long.parseLong(topic.replaceFirst("^(?:#|so )",""));
+            return find(uid,id).filter(n->!photos || n.isPhoto()).stream().toList();
+        }
+        var candidates=all(uid).stream().filter(n->!photos || n.isPhoto())
+                .filter(n->period.isEmpty() || inPeriod(n.createdAt().atZone(zone).toLocalDate(),today,period))
+                .sorted(Comparator.comparing(NoteView::createdAt).thenComparingLong(NoteView::id).reversed()).toList();
+        if (topic.isBlank() && (NoteLanguage.recall(query) || photos))
+            return candidates.stream().limit(limit).toList();
+        return search(candidates,topic,limit);
+    }
+
+    private static boolean inPeriod(LocalDate date,LocalDate today,String period) {
+        LocalDate monday=today.minusDays(today.getDayOfWeek().getValue()-1);
+        return switch(period) {
+            case "hom nay" -> date.equals(today);
+            case "hom qua" -> date.equals(today.minusDays(1));
+            case "hom kia" -> date.equals(today.minusDays(2));
+            case "tuan nay" -> !date.isBefore(monday) && !date.isAfter(today);
+            case "tuan truoc" -> !date.isBefore(monday.minusWeeks(1)) && date.isBefore(monday);
+            case "thang nay" -> date.withDayOfMonth(1).equals(today.withDayOfMonth(1));
+            case "thang truoc" -> date.withDayOfMonth(1).equals(today.withDayOfMonth(1).minusMonths(1));
+            default -> {
+                String[] parts=period.substring(period.indexOf(' ')+1).split("/");
+                boolean day=period.startsWith("ngay ");
+                int monthIndex=day?1:0;
+                int year=parts.length>monthIndex+1?Integer.parseInt(parts[monthIndex+1]):today.getYear();
+                yield date.getYear()==year && date.getMonthValue()==Integer.parseInt(parts[monthIndex])
+                        && (!day || date.getDayOfMonth()==Integer.parseInt(parts[0]));
+            }
+        };
+    }
+
     /** Tìm theo từ khóa (không phân biệt dấu, hoa/thường). Trả về tối đa {@code limit} kết quả khớp nhất. */
     public List<NoteView> search(List<NoteView> all, String query, int limit) {
+        return rank(all,query,limit);
+    }
+
+    static List<NoteView> rank(List<NoteView> all, String query, int limit) {
         Set<String> words = keywords(query);
         if (words.isEmpty()) {
             return List.of();
         }
-        record Hit(NoteView note, int score) {
+        record Hit(NoteView note, int score, boolean complete) {
         }
         List<Hit> hits = new ArrayList<>();
         boolean specific = words.stream().anyMatch(w -> !LABELS.contains(w));
+        boolean typed = words.stream().anyMatch(LABELS::contains);
+        var tags=tags(query);
         for (NoteView n : all) {
+            if (!tags.isEmpty() && !tags(n.fullText()).containsAll(tags)) continue;
             String hay = " " + fold(n.fullText()) + " ";
-            if (words.contains("pass") && !hay.contains(" pass ")) continue;
+            if (words.stream().anyMatch(w->LABELS.contains(w) && !hay.contains(" "+w+" "))) continue;
             if (hay.contains(" pass ")) {
                 if (!words.contains("pass") && !words.contains("wifi") && !words.contains("mang")) continue;
                 if (words.stream().anyMatch(w -> !w.equals("mang") && !hay.contains(" " + w + " "))) continue;
             }
-            int score = 0;
+            int score = 0, matched=0;
             boolean matchedSpecific = false;
             for (String w : words) {
                 boolean label = LABELS.contains(w);
-                if (hay.contains(" " + w + " ") || hay.contains(" " + w) && w.length() >= 4) {
-                    score += label ? 1 : 3;
+                boolean exact=hay.contains(" " + w + " ");
+                if (exact || !typed && hay.contains(" " + w) && w.length() >= 4) {
+                    score += exact ? (label ? 2 : 4) : 1;
+                    matched++;
                     matchedSpecific |= !label;
                 }
             }
+            if (typed && matched<words.size() && !words.contains("pass")) continue;
+            if (matched<words.size() && !words.contains("pass") && ChatLanguage.sensitive(n.fullText())) continue;
             if (score > 0 && (!specific || matchedSpecific)) {
-                hits.add(new Hit(n, score));
+                hits.add(new Hit(n, score,matched==words.size()));
             }
         }
-        return hits.stream().sorted(Comparator.comparingInt(Hit::score).reversed()
+        boolean complete=hits.stream().anyMatch(Hit::complete);
+        return hits.stream().filter(h->!complete || h.complete()).sorted(Comparator.comparingInt(Hit::score).reversed()
                         .thenComparing(h -> h.note().createdAt(), Comparator.reverseOrder())
                         .thenComparing(h -> h.note().id(), Comparator.reverseOrder()))
                 .limit(limit).map(Hit::note).toList();
     }
 
     private static final Set<String> LABELS = Set.of("pass", "sdt", "stk", "taikhoan", "diachi", "sinhnhat",
-            "email", "bienso", "wifi", "cccd");
+            "email", "bienso", "wifi", "cccd", "mssv", "mst", "hochieu", "chiakhoa", "madon",
+            "madatcho", "mavan", "mahopdong", "link", "banglai", "baohanh", "macua", "maphong");
+
+    private static final java.util.regex.Pattern TAG=java.util.regex.Pattern.compile("(?U)(?<!\\S)#([\\p{L}][\\p{L}\\d_-]*)");
+    private static Set<String> tags(String text) {
+        return TAG.matcher(ChatLanguage.fold(text)).results().map(m->m.group(1)).collect(java.util.stream.Collectors.toSet());
+    }
+
+    static boolean hasField(String question) {
+        return keywords(question).stream().anyMatch(LABELS::contains);
+    }
 
     static Set<String> keywords(String q) {
         Set<String> out = new LinkedHashSet<>();
         // “vé” và từ nối “về” cùng thành “ve” sau khi bỏ dấu.
         if (q != null && java.util.regex.Pattern.compile("(?iU)\\bvé\\b").matcher(q).find()) out.add("ve");
-        for (String w : fold(q).split("[^\\p{L}\\p{N}]+")) {
+        String cleaned=fold(q).replaceAll("\\b(?:ghi chu|ghi nho|luu lai|da luu|luu|tim lai|nhac lai|doc lai|xem lai|cho xem|tra cuu|o dau|cho nao|de dau|cat dau|de o dau|cat o dau|so may|ngay nao|hom nao|luc nao|ten gi|moi nhat|gan nhat)\\b"," ");
+        cleaned=cleaned.replaceAll("\\b(?:de|cat|nam o|nam cho|vay ta|ta|nha ban|hom bua|thong tin|cho xin|nhac lai)\\b"," ");
+        for (String w : cleaned.split("[^\\p{L}\\p{N}]+")) {
             if (!w.isBlank() && !STOPWORDS.contains(w) && (w.length() >= 2 || w.chars().allMatch(Character::isDigit))) {
                 out.add(w);
             }
@@ -230,7 +301,30 @@ public class NoteService {
     }
 
     static String fold(String s) {
-        return ChatLanguage.terms(s == null ? "" : s)
+        String original=s==null?"":s.replaceAll("(?U)\\bMinh\\b","tenminh").replaceAll("(?iuU)\\bHồng\\b","tenhong");
+        return ChatLanguage.terms(original)
+                .replaceAll("\\b(?:so lien lac|so lien he|so di dong|hotline|phone|tel)\\b","sdt")
+                .replaceAll("\\b(?:diachi email|hop thu dien tu|thu dien tu|e mail)\\b","email")
+                .replaceAll("\\b(?:noi o|nha rieng|dia diem|dia chi nha)\\b","diachi")
+                .replaceAll("\\b(?:chia khoa|chum chia|key)\\b","chiakhoa")
+                .replaceAll("\\b(?:ho chieu|passport)\\b","hochieu")
+                .replaceAll("\\b(?:bang lai(?: xe)?|giay phep lai xe|gplx)\\b","banglai")
+                .replaceAll("\\b(?:ma don hang|ma don|ma dh|ma dhang|order id)\\b","madon")
+                .replaceAll("\\b(?:ma van don|ma van chuyen|ma tra cuu don|tracking code|tracking)\\b","mavan")
+                .replaceAll("\\b(?:ma dat cho|ma dat phong|ma dat ve|booking code|ma booking|booking|pnr)\\b","madatcho")
+                .replaceAll("\\b(?:ma hop dong|so hop dong|ma hd)\\b","mahopdong")
+                .replaceAll("\\b(?:ma vao cua|ma cua|ma khoa cua)\\b","macua")
+                .replaceAll("\\b(?:so phong|ma phong|phong so)\\b","maphong")
+                .replaceAll("\\b(?:duong link|duong dan|lien ket|url|link)\\b","link")
+                .replaceAll("\\b(?:bao hanh|warranty)\\b","baohanh")
+                .replaceAll("\\b(?:hoa don|bill|bien lai)\\b","hoadon")
+                .replaceAll("\\b(?:bien ban hop|ghi chep cuoc hop|noi dung cuoc hop|cuoc hop|hop nhom)\\b","hop")
+                .replaceAll("\\b(?:y tuong|idea)\\b","ytuong")
+                .replaceAll("\\b(?:danh sach|checklist|list)\\b","danhsach")
+                .replaceAll("\\b(?:do xe|gui xe|dau xe|bai xe|cho de xe|cho dau xe|vi tri xe)\\b","xe")
+                .replaceAll("\\b(?:vi tien|bop tien|cai vi|cai bop)\\b","vi")
+                .replaceAll("\\b(?:mat kinh|kinh mat|kinh can)\\b","kinh")
+                .replaceAll("\\b(?:sac pin du phong|pin du phong)\\b","sac du phong")
                 .replaceAll("[^\\p{L}\\p{N}]+", " ");
     }
 

@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.assistant.CryptoService;
+import vn.botnhacviec.assistant.NoteService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.ConversationFeedback;
 import vn.botnhacviec.conversation.ConversationFeedback.Reason;
@@ -36,17 +37,23 @@ public class SpendingService {
     private static final Pattern FOOD_QUERY = Pattern.compile("\\b(?:an uong|tien an|do an|tien com|an|uong|bua an|com)\\b");
     private static final Pattern COST_QUERY = Pattern.compile("\\b(?:bao nhieu|bao nhiu|bn|bnh|may tien|het may|tong chi|tong tien|chi tiet|thong ke|het nhiu)\\b");
 
-    private static String category(String text) {
-        var m=Pattern.compile("\\b(di lai|luu tru|mua sam|sinh hoat)\\b").matcher(text);
-        return m.find()?m.group():"";
+    private static ExpenseCategory expenseFilter(String f) {
+        var meal = MEAL.matcher(f);
+        if (meal.find()) return ExpenseCategory.find("an " + meal.group(1));
+        var item = ExpenseCategory.find(f);
+        if (item != null) return item;
+        return foodFilter(f).isEmpty() ? null : new ExpenseCategory("Ăn uống", "");
     }
 
     private static String period(String text) {
+        var pair = MONTH_PAIR.matcher(text);
+        if (pair.find()) return pair.group();
         var m=Pattern.compile("\\b(?:hom (?:nay|qua|kia)|(?:tuan|thang) (?:nay|truoc)|thang \\d{1,2}(?:/\\d{4})?)\\b").matcher(text);
         return m.find()?m.group():"";
     }
 
     private static String foodFilter(String f) {
+        f = f.replace("du an", "");
         var meal = MEAL.matcher(f);
         if (meal.find()) return "an " + meal.group(1);
         if (FOOD_QUERY.matcher(f).find() && COST_QUERY.matcher(f).find()
@@ -103,6 +110,7 @@ public class SpendingService {
         return Optional.of(new Fix(Long.parseLong(m.group(3)), m.group(4)));
     }
 
+    private static final Pattern MONTH_PAIR = Pattern.compile("\\bthang (\\d{1,2})(?:\\s*[-–,]\\s*| (?:va |den |toi )?)(?:thang )?(\\d{1,2})(?:/(\\d{4}))?\\b(?!/)");
     private static final Pattern NET =Pattern.compile("\\b(?:thu chi|chi thu|so du|con lai|con bao nhieu tien|du bao nhieu|tiet kiem duoc|chenh lech|dong tien)\\b");
     private static final Pattern RECEIPTS = Pattern.compile("\\b(?:thu nhap|tong thu|khoan thu|tien vao|thu ve|thu duoc|kiem duoc|nhan (?:duoc )?(?:bao nhieu|bn|may tien)|thu bao nhieu|luong (?:bao nhieu|bn))\\b");
     private static final Pattern START = Pattern.compile("^(?:/chuyen|(?:bat dau|mo|tao) chuyen(?: di choi| di)?)(?:\\s*:\\s*|\\s+)");
@@ -114,6 +122,8 @@ public class SpendingService {
             • Tôi trả 900k tiền ăn chia đều tôi, Nam, Lan · Ứng hộ Nam 200k, Lan 100k
             • /ai ăn sáng 30k, nhận lương 12tr · Chỉ ghi sau khi xác nhận
             • Tôi đang nợ Nam 2tr · Đã trả Nam 500k · Lịch sử nợ Nam · Đã trả hết nợ Nam
+            • Vay của Nam 2tr · Nam mượn tôi 500k · Đã trả 300k cho Nam · Công nợ
+            • Tháng này đã trả nợ bao nhiêu? · Đã thu hồi nợ tháng trước bao nhiêu?
             • Nam nợ tôi 500k · Nam trả tôi 100k · Ai nợ tôi? · Lịch sử phải thu Nam
             • Đặt ngân sách ăn uống 3tr · Ngân sách ăn uống còn bao nhiêu? · Nếu chi thêm 200k?
             • Lần nào Grab cũng xếp Đi lại · Quy tắc chi tiêu · Bỏ quy tắc #1
@@ -122,10 +132,15 @@ public class SpendingService {
             • Gửi lại cùng tên để cập nhật số còn nợ. Nợ được lưu riêng với thu chi.
             • Trưa nay mình ăn mì Indo 20k nhé
             • Mẹ cho 500k · Lương về 12tr
+            • Chạy Shopee 350k · Chạy Grab 250k · Thưởng 1tr · Freelance 800k
+            • Thu Shopee tháng này · Tiền vào khi chạy Grab tháng 11 và 12 · Còn lương thì sao?
             • Thu chi hôm nay · Tổng thu tháng này · Còn bao nhiêu tiền?
+            • Tổng chi theo danh mục tháng này · Tiền xăng tháng 11 · Còn gửi xe thì sao?
+            • Sửa xe 250k · Đi chợ 180k · Tiền điện 450k · Mừng cưới 1tr
             • Mai 8h nhắc mua đồ 100k → chỉ đặt lịch
             • Bắt đầu chuyến Đà Lạt
-            • Gửi nhiều khoản bằng cách xuống dòng hoặc nối bằng “và”. Xem trước rồi bấm lưu.
+            • “Cơm và trà đá 50k” ghi chung 1 khoản 50.000 đ.
+            • “Cơm 40k và trà đá 10k” tách thành 2 khoản. Có thể xuống dòng thay cho “và”. Xem trước rồi bấm lưu.
             • Hôm qua 50k cà phê
             • Hôm nay tiêu bao nhiêu? · Tổng chi tháng này
             • Thu chi từ 15/12 đến 16/12 · Chi tiết thu chi 15/12 - 16/12
@@ -148,6 +163,7 @@ public class SpendingService {
     private final BudgetBook budgets;
     private final WalletBook wallets;
     private final MoneyPlans plans;
+    private final NoteService notes;
     private final ConversationFeedback feedback;
     private record WebKey(long uid,String session) {}
     private record WebReport(Report scope,String category,String period,long expires) {}
@@ -188,7 +204,8 @@ public class SpendingService {
     }
 
     public SpendingService(DataSource ds, CryptoService crypto, TimeProvider time, SpendingBatch batch, FinanceMemory memory, DebtLedger ledger, EntryActions actions,
-                           vn.botnhacviec.conversation.ConversationFocus pending, FinancePolicy policy,BudgetBook budgets,ConversationFeedback feedback,WalletBook wallets,MoneyPlans plans) {
+                           vn.botnhacviec.conversation.ConversationFocus pending, FinancePolicy policy,BudgetBook budgets,ConversationFeedback feedback,WalletBook wallets,MoneyPlans plans,NoteService notes) {
+        this.notes=notes;
         this.wallets=wallets;
         this.plans=plans;
         this.feedback=feedback;
@@ -348,36 +365,68 @@ public class SpendingService {
         return matches.size()==1?Optional.of(matches.getFirst().id()):Optional.empty();
     }
 
+    private static Report reportScope(String f) {
+        if (NET.matcher(f).find()) return Report.BOTH;
+        return RECEIPTS.matcher(f).find() || IncomeSource.query(f) ? Report.INCOME : Report.EXPENSE;
+    }
+
+    private static String reportLanguage(String f) {
+        if (MoneyIntent.money(f)) return f;
+        return f.replaceAll("\\b(?:thg ?|t)(0?[1-9]|1[0-2])\\b", "thang $1")
+                .replaceAll("\\b(?:thang roi|thang vua roi)\\b", "thang truoc")
+                .replaceAll("\\b(?:tu )?dau thang(?: nay)?(?: (?:den|toi) (?:gio|nay))?\\b", "thang nay")
+                .replaceAll("^(?:nay|bua nay) (?=chay |kiem |thu |luong )", "hom nay ")
+                .replaceAll("^(?:qua|bua qua) (?=chay |kiem |thu |luong )", "hom qua ")
+                .replaceAll("\\b(?:bnh|bnhiu|bao nhiu|duoc nhieu|dc nhieu|may dong)\\b", "bao nhieu");
+    }
+
+    private static String reportFilter(Report scope, String f) {
+        if (scope == Report.INCOME) {
+            var source = IncomeSource.find(f);
+            return source == null ? "" : ChatLanguage.fold(source.title);
+        }
+        var item = scope == Report.EXPENSE ? expenseFilter(f) : null;
+        return item == null ? "" : ChatLanguage.fold(item.name());
+    }
+
     @Transactional(readOnly=true)
     public Optional<String> webAsk(AppUser user,String session,String text) {
         var key=new WebKey(user.getId(),session);
         var prior=webReports.remove(key);
-        String f=ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip();
+        String f=reportLanguage(ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip());
         if(prior!=null && prior.expires()>memory.now()) {
             String prefix=switch(prior.scope()) {case BOTH->"thu chi "; case INCOME->"tong thu ";default->"tong chi ";};
-            if(f.matches("(?:the |con )?(?:hom nay|hom qua|hom kia|thang nay|thang truoc|tuan nay|tuan truoc)(?: thi sao)?"))
+            if(prior.scope()==Report.INCOME && IncomeSource.followUp(f))
+                text="tong thu "+f+" "+prior.period();
+            else if(f.matches("(?:the |con )?(?:hom nay|hom qua|hom kia|thang nay|thang truoc|tuan nay|tuan truoc|thang \\d{1,2}(?:/\\d{4})?)(?: thi sao)?"))
                 text=prefix+f+" "+prior.category();
-            else if(f.matches("(?:the |con )?(?:an uong|di lai|mua sam|sinh hoat|luu tru)(?: thi sao)?"))
+            else if(ExpenseCategory.followUp(f))
                 text="tong chi "+f+" "+prior.period();
         }
         var result=ask(user,text);
         if(result.isPresent() && result.get().startsWith("📊")) {
-            String query=ChatLanguage.fold(text);
-            var scope=NET.matcher(query).find()?Report.BOTH:RECEIPTS.matcher(query).find()?Report.INCOME:Report.EXPENSE;
-            String filter=foodFilter(query);
-            webReports.put(key,new WebReport(scope,filter.isEmpty()?category(query):filter,period(query),memory.now()+900));
+            String query=reportLanguage(ChatLanguage.fold(text));
+            var scope=reportScope(query);
+            webReports.put(key,new WebReport(scope,reportFilter(scope,query),period(query),memory.now()+900));
         }
         return result;
     }
 
     @Transactional(readOnly=true)
     public Optional<String> ask(AppUser user,String text) {
-        String f=ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip();
+        String f=reportLanguage(ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip());
         if(ChatLanguage.password(text)) return Optional.empty();
         long uid=user.getId();
         if(f.matches("danh sach vi|so du vi|tong tien cac vi|cac vi")) return Optional.of(wallets.show(uid));
         if(f.matches("lich su (?:ung ho|chuyen vi)")) return Optional.of(plans.history(uid,f.contains("chuyen vi")));
         LocalDate today=time.nowIn(user.zone()).toLocalDate();
+        String paymentReport=debts.paymentReport(uid,f,today);
+        if(paymentReport!=null) return Optional.of(paymentReport);
+        String alias=DebtLanguage.queryAlias(f);
+        if(alias!=null) return Optional.ofNullable(debts.handle(uid,alias+"?",today,new FinanceMemory.State(),null,memory.now()));
+        var debtQuery=DebtLanguage.parse(TextNormalizer.nfc(text.strip()).replaceFirst("[.!?]+$","").strip());
+        if(debtQuery!=null && (debtQuery.kind()==DebtLanguage.Kind.ASK_DUE || debtQuery.kind()==DebtLanguage.Kind.ASK_OWE))
+            return Optional.ofNullable(debts.handle(uid,debtQuery.canonical()+"?",today,new FinanceMemory.State(),null,memory.now()));
         if(f.matches("cong no|no hai chieu|tong hop cong no"))
             return Optional.ofNullable(debts.handle(uid,text,today,new FinanceMemory.State(),null,memory.now()));
         if(f.matches("(?:ngan sach|han muc)(?: .*)?|quy tac chi tieu") && !MoneyIntent.money(f))
@@ -387,10 +436,10 @@ public class SpendingService {
             var state=new FinanceMemory.State();
             return Optional.ofNullable(debts.handle(uid,f.startsWith("lich su")?text:text+"?",today,state,null,memory.now()));
         }
-        if(f.matches(".*\\b(thu chi|tong thu|tong chi|tong tien ra|chi tieu|thu nhap|tien an|an uong|di lai|mua sam|luu tru|sinh hoat|con bao nhieu tien)\\b.*")
+        if((reportScope(f)==Report.INCOME || ExpenseCategory.query(f) || f.matches(".*\\b(thu chi|tong thu|tong chi|tong tien ra|chi tieu|thu nhap|tien an|an uong|di lai|mua sam|luu tru|sinh hoat|con bao nhieu tien)\\b.*"))
                 && !MoneyIntent.money(f) && !f.contains("chuyen")) {
-            var scope=NET.matcher(f).find()?Report.BOTH:RECEIPTS.matcher(f).find()?Report.INCOME:Report.EXPENSE;
-            try { return Optional.of(summary(uid,null,f,today,scope,new FinanceMemory.State())); }
+            var scope=reportScope(f);
+            try { return Optional.ofNullable(summary(uid,null,f,today,scope,new FinanceMemory.State())); }
             catch(DateTimeException | IllegalArgumentException ex) { return Optional.of("Kiểm tra lại khoảng ngày."); }
         }
         if(MoneyIntent.money(f) || f.matches(".*\\b(tra no|so no|khoan chi|khoan thu|ngan sach|han muc|phai thu|da tra|toi no)\\b.*"))
@@ -408,7 +457,7 @@ public class SpendingService {
         String text=TextNormalizer.nfc(raw.strip()).replaceAll("[ \\t]+"," ");
         String f=ChatLanguage.fold(text).replaceFirst("[.!]+$","").strip();
         // “khoan” trong “sua khoan vua ghi” là danh từ, không phải yêu cầu tạm dừng.
-        if(ai==null && !RECENT_CORRECTION.matcher(f).matches() && vn.botnhacviec.parser.NaturalVietnamese.hypothetical(text)
+        if(ai==null && !RECENT_CORRECTION.matcher(f).matches() && vn.botnhacviec.parser.NaturalVietnamese.hypothetical(IncomeSource.intentText(text))
                 && !f.matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|ghi chu|luu|tim)\\b|^ghi:|^note:|^/).*")) {
             s.pending=null;
             pending.clear(account,-2);
@@ -444,6 +493,14 @@ public class SpendingService {
         if(f.matches("lich su (?:chuyen vi|ung ho)\\??")) { 
             s.pending=null;
             return reply(plans.history(uid,f.contains("chuyen vi")));
+        }
+        if (ai == null && MoneyIntent.money(ChatLanguage.fold(normalizeMoney(text)))) {
+            String reason = IncomeSource.holdReason(f);
+            if (reason != null) {
+                s.pending = null;
+                batch.clear(account);
+                return reply(reason);
+            }
         }
         Long defaultId=wallets.primary(uid);
         boolean continued=draft!=null && now<draft.expires() && (approval || f.matches("da tra roi|u da tra roi|tra them|vay them|nhan lai|cho vay them|giu tong|doi tong|k|tr|d")
@@ -547,7 +604,7 @@ public class SpendingService {
         }
         if(!f.matches("(?s)^(?:ghi:|ghi chu |note:|luu |tim |nhac |dat lich |hen gio ).*") && !ChatLanguage.password(text)) {
             LocalDate day=time.nowIn(user.zone()).toLocalDate();
-            if(ChatLanguage.negative(text) && !f.contains("nhac") &&
+            if(ChatLanguage.negative(IncomeSource.intentText(text)) && !f.contains("nhac") &&
                     (MoneyIntent.money(f) || f.matches(".*\\b(?:tra|vay|no)\\b.*")))
                 return reply("Đây là câu phủ định hoặc chưa thực hiện. Mình chưa ghi tiền.");
             if(p!=null && p.action().equals("UNIT") && !text.contains("?")) {
@@ -592,11 +649,14 @@ public class SpendingService {
             }
             if(f.matches(".*\\b(?:chi tieu|chi) \\d+.*") && f.startsWith("thang nay chi tieu ") && MoneyIntent.money(f))
                 return reply("Bạn đặt hạn mức hay báo số đã chi? Chưa ghi. Gửi “đã chi …” nếu đã thanh toán.");
-            if(f.matches(".*\\b(?:luong|thu nhap)\\b.*\\btru\\b.*\\bnhan\\b.*") && MoneyIntent.money(f)) {
+            if(f.matches(".*\\b(?:luong|thu nhap|chay|doanh thu)\\b.*\\btru\\b.*\\bnhan\\b.*") && MoneyIntent.money(f)) {
                 var net=MONEY.matcher(f.substring(f.lastIndexOf("nhan ")+5));
-                if(!text.contains("?") && net.matches() && !f.matches(".*\\b(?:mai|chua|se|neu|khong)\\b.*")) {
-                    state.ask("NET",0,0,0,"lương về "+net.group(),now);
-                    return reply("Chỉ ghi lương thực nhận "+net.group()+" hôm nay? Nhắn “đồng ý” hoặc “hủy”.");
+                if(!text.contains("?") && net.matches() && MoneyIntent.money(net.group())
+                        && !f.matches(".*\\b(?:mai|chua|se|neu|khong|hom qua|hom kia|thang|tuan|qua|\\d+/\\d+)\\b.*")) {
+                    var source = IncomeSource.find(f);
+                    String title = source == null ? "Thu khác" : source.title;
+                    state.ask("NET",0,0,0,"thu "+title+" thực nhận "+net.group(),now);
+                    return reply("Chỉ ghi "+title+" thực nhận "+net.group()+" hôm nay? Nhắn “đồng ý” hoặc “hủy”.");
                 }
                 return reply("Gửi riêng số tiền thực nhận. Chưa ghi.");
             }
@@ -619,7 +679,7 @@ public class SpendingService {
                 batch.clear(account);
                 return reply(debt);
             }
-            if(f.matches("(?s).*\\b(?:du dinh|sap tra|dinh tra|chua tra|neu toi|gia su|neu minh|neu tra|co nen|gia bao nhieu)\\b.*")
+            if(ChatLanguage.fold(IncomeSource.intentText(text)).matches("(?s).*\\b(?:du dinh|sap tra|dinh tra|chua tra|neu toi|gia su|neu minh|neu tra|co nen|gia bao nhieu)\\b.*")
                     && MoneyIntent.money(f) && !f.contains("nhac")) return reply("Mình chưa ghi giao dịch. Đây là dự định hay khoản đã thanh toán?");
             if(f.matches("(?s).*\\b(?:chuyen khoan noi bo|rut (?:tien|atm)|chuyen .*sang vi|chia deu|chi tieu toi da|ngan sach|han muc|du tinh|neu mua|neu tra|neu dong|chua tra|khong tra)\\b.*")
                     && MoneyIntent.money(f) && !f.contains("nhac"))
@@ -697,8 +757,11 @@ public class SpendingService {
         var change = fixCommand(text);
         if (change.isPresent()) f = "sua khoan #" + change.get().id() + " " + change.get().value();
         var prior=state.report;
+        f=reportLanguage(f);
+        if(prior!=null && prior.scope().equals("INCOME") && IncomeSource.followUp(f))
+            f="tong thu "+f+" "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
         if(f.equals("con bao nhieu") && prior!=null)  f="thu chi "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
-        boolean byCategory=prior!=null && f.matches("(?:the |con |vay )?(?:an uong|di lai|luu tru|mua sam|sinh hoat)(?: thi sao)?");
+        boolean byCategory=prior!=null && ExpenseCategory.followUp(f);
         boolean compare=prior!=null && f.matches("(?:the )?so (?:voi )?thang truoc(?: thi sao)?");
         boolean follow=prior!=null && (compare || byCategory || f.matches("(?:the |vay )?(?:con )?(?:hom nay|hom qua|hom kia|thang nay|thang truoc|ca thang|tuan nay|tuan truoc|thang \\d{1,2}(?:/\\d{4})?|(?:chia |tong hop )?theo (?:ngay|thang))(?: thi sao)?"));
         if(follow) {
@@ -725,8 +788,8 @@ public class SpendingService {
         boolean fix = f.startsWith("sua khoan ");
         if (!open && !fix && (ChatLanguage.password(text) || f.matches(".*\\b(?:nhac|ghi nho|dat lich|hen gio)\\b.*"))) return Optional.empty();
         boolean question = raw.endsWith("?") || f.matches(".*\\b(?:bao nhieu|bao nhiu|bn|may tien|thong ke|bao cao|tong thu|tong hop|xem lai|chi tiet)\\b.*");
-        Report scope = NET.matcher(f).find() ? Report.BOTH : RECEIPTS.matcher(f).find() ? Report.INCOME : Report.EXPENSE;
-        boolean report = !fix && (follow || f.startsWith("xem chi ") || f.contains("tong tien ra") || f.contains("chi sinh hoat") || f.contains("du bao nhieu") || REPORT.matcher(f).find() && (f.matches(".*\\b(?:tong|bao cao|thong ke|bao nhieu|bn|may tien|chi tiet|theo|xem|het nhiu|het may|het bao nhieu)\\b.*")
+        Report scope = reportScope(f);
+        boolean report = !fix && (follow || f.startsWith("xem chi ") || f.contains("tong tien ra") || f.contains("du bao nhieu") || REPORT.matcher(f).find() && (f.matches(".*\\b(?:tong|bao cao|thong ke|bao nhieu|bn|may tien|chi tiet|theo|xem|het nhiu|het may|het bao nhieu)\\b.*")
                 || !MONEY.matcher(f).find() || raw.endsWith("?"))
                 || f.matches("(?:tong hop|thong ke|bao cao|chia) theo (?:ngay|thang).*")
                 || f.matches(".*\\b(?:chi|tieu|ton|het) (?:het )?(?:bn|bao nhieu|bao nhieu tien|bao nhiu|may tien)\\b.*")
@@ -734,10 +797,9 @@ public class SpendingService {
         if (scope != Report.EXPENSE && !fix && (question || !MoneyIntent.money(f))) report = true;
         if (!fix && f.matches(".*\\b(?:thu chi|tong chi|tong thu|chi tieu|da chi|da tieu|thu nhap)\\b.*")
                 && f.matches(".*\\d{1,2}/\\d{1,2}.*\\d{1,2}/\\d{1,2}.*") && !MoneyIntent.money(f)) report = true;
-        String food = foodFilter(f);
-        if ((!food.isEmpty() || !category(f).isEmpty()) && (question || COST_QUERY.matcher(f).find())) {
+        if (!fix && scope == Report.EXPENSE && (ExpenseCategory.query(f)
+                || !foodFilter(f).isEmpty() && (question || COST_QUERY.matcher(f).find()))) {
             report = true;
-            scope = Report.EXPENSE;
         }
         if (report && f.matches(".*\\b(?:mai|ngay kia|tuan sau|moi ngay|hang ngay|hang thang|\\d+[hg]\\d*)\\b.*") && !question)
             return Optional.empty();
@@ -787,7 +849,7 @@ public class SpendingService {
                     current = trips.stream().filter(t -> t.id() == id).findFirst().orElse(null);
                     if (current == null) return Optional.of("Bạn không có chuyến này.");
                 } else if (f.contains("tat ca")) current = null;
-                else if(f.matches(".*\\bchuyen (?!nay|di |dang mo).*") || f.startsWith("xem chi ")) {
+                else if(f.matches(".*\\bchuyen (?!nay|di |dang mo).*") || f.startsWith("xem chi ") && !f.startsWith("xem chi tiet ") && expenseFilter(f)==null) {
                     String questionText=" "+f+" ";
                     var matching=trips.stream().filter(t->questionText.contains(" "+ChatLanguage.fold(t.title())+" ")).toList();
                     if(matching.size()==1) current=matching.getFirst();
@@ -806,7 +868,8 @@ public class SpendingService {
                             +"\n\nCùng kỳ tháng trước\n"+summary(uid,current,filters+" tu "+DAY.format(previous)+" den "+DAY.format(end),today,scope,state);
                     if(reportText.contains(" · 0 khoản")) reportText+="\nCó kỳ chưa ghi giao dịch. Chưa đủ dữ liệu để so tỷ lệ.";
                 } else reportText = summary(uid, current, f, today, scope,state);
-                state.report=new FinanceMemory.Report(current==null?null:current.id(),scope.name(),food.isEmpty()?category(f):food,period(f));
+                if(reportText==null) return Optional.empty();
+                state.report=new FinanceMemory.Report(current==null?null:current.id(),scope.name(),reportFilter(scope,f),period(f));
                 return Optional.of(reportText);
             }
             var intent = MoneyIntent.detect(text, today, time.nowIn(user.zone()).toLocalTime(), current != null);
@@ -830,6 +893,7 @@ public class SpendingService {
             }
             String custom=income?null:budgets.category(uid,label);
             String group=custom==null?MoneyIntent.category(label,income):custom;
+            String display=income ? group : ExpenseCategory.classify(label,custom).display();
             db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id) values (?,?,?,?,?,?,?,?)",
                     uid, current == null ? null : current.id(), java.sql.Date.valueOf(entry.day()), entry.amount(), crypto.encryptText(label), income,custom,state.wallet);
             Long id = db.queryForObject("select max(id) from spending_entry where user_id=?", Long.class, uid);
@@ -839,7 +903,7 @@ public class SpendingService {
             state.report=new FinanceMemory.Report(current==null?null:current.id(),income?"INCOME":"EXPENSE","","");
             return Optional.of((income ? "💰 Đã ghi khoản thu #" : "💸 Đã ghi khoản chi #") + id + " · " + DAY.format(entry.day())
                     + "\n" + label + " · " + (income ? "+" : "−") + money(entry.amount())
-                    + "\n" + group + " · " + (current == null ? "Cá nhân" : name(current))+(state.wallet==null?"":" · Ví "+wallets.require(uid,state.wallet).name())+(income?"":budgets.warning(uid,entry.day(),group))
+                    + "\n" + display + " · " + (current == null ? "Cá nhân" : name(current))+(state.wallet==null?"":" · Ví "+wallets.require(uid,state.wallet).name())+(income?"":budgets.warning(uid,entry.day(),group))
                     +(!income && current==null && ChatLanguage.fold(label).matches("di [a-z ]+") && group.equals("Chi khác")
                     ?"\nMuốn theo dõi riêng? Nhắn “gắn khoản này vào chuyến "+label.substring(3)+"”.":""));
         } catch (DateTimeException e) {
@@ -864,10 +928,38 @@ public class SpendingService {
 
     private String name(Trip trip) { return trip.title() + " (#" + trip.id() + ")"; }
 
+    private static void addExpense(TreeMap<String,Long> groups, TreeMap<String,TreeMap<String,Long>> items,
+                                   ExpenseCategory category, long amount) {
+        groups.merge(category.group(),amount,Math::addExact);
+        items.computeIfAbsent(category.group(), ignored -> new TreeMap<>())
+                .merge(category.detail().isEmpty() ? "Khác" : category.detail(), amount,Math::addExact);
+    }
+
+    // A question about a bill may refer to a saved document instead of a posted expense.
+    private boolean savedBill(long uid, String f) {
+        var bill=Pattern.compile("^(tien (?:dien|nuoc|mang|nha|tro) thang \\d{1,2}(?:/\\d{4})?) (?:la )?(?:bao nhieu|bn)(?: tien)?$").matcher(f);
+        if(!bill.matches()) return false;
+        var phrase=Pattern.compile("\\b"+Pattern.quote(bill.group(1))+"\\b");
+        return notes.all(uid).stream().anyMatch(n->phrase.matcher(ChatLanguage.fold(n.fullText())).find());
+    }
+
     private String summary(long uid, Trip trip, String f, LocalDate today, Report scope,FinanceMemory.State state) {
+        var pair = MONTH_PAIR.matcher(f);
+        YearMonth firstMonth = null, lastMonth = null;
+        if (pair.find()) {
+            int year = pair.group(3)==null ? today.getYear() : Integer.parseInt(pair.group(3));
+            firstMonth = YearMonth.of(year, Integer.parseInt(pair.group(1)));
+            lastMonth = YearMonth.of(year, Integer.parseInt(pair.group(2)));
+            if (firstMonth.isAfter(lastMonth)) return "Hãy ghi tháng trước rồi đến tháng sau trong cùng năm.";
+            f = pair.replaceFirst("").strip();
+        }
         DateRange range = reportRange(f, today);
         LocalDate day = range == null ? day(f, today) : null;
         YearMonth month = month(f, today);
+        if (firstMonth != null) {
+            if (range!=null || day!=null || month!=null) return "Bạn chọn một khoảng tháng nhé.";
+            range = new DateRange(firstMonth.atDay(1), lastMonth.atEndOfMonth());
+        }
         if (range == null && day == null && month == null && f.matches(".*\\b(?:tuan|nam nay|nam truoc|ngay \\d+|thang \\d+|mai|ngay kia)\\b.*"))
             return "Bạn chọn ngày hoặc tháng cụ thể, ví dụ “tổng chi 15/12/2026” hoặc “tổng chi tháng 12/2026”.";
         if ((range != null || day != null) && month != null) return "Bạn chọn khoảng ngày hoặc một tháng nhé.";
@@ -889,45 +981,52 @@ public class SpendingService {
         var rows = db.query(sql + " order by spent_on desc,id desc", (rs, i) -> new Row(rs.getLong(1),
                 rs.getDate(2).toLocalDate(), rs.getLong(3), rs.getString(4), rs.getBoolean(5),rs.getLong(6),rs.getString(7)), args.toArray());
         var result = new StringBuilder("📊 ").append(trip == null ? "Tất cả giao dịch" : name(trip));
-        var meal = MEAL.matcher(f);
-        String category=category(f);
-        if (!category.isEmpty() || !foodFilter(f).isEmpty()) {
-            var allParts=actions.parts(uid);
-            List<Row> expanded=new ArrayList<>();
-            for(var r:rows) {
-                if(!allParts.containsKey(r.id())) expanded.add(r);
-                else for(var part:allParts.get(r.id())) expanded.add(new Row(r.id(),r.day(),part.amount(),crypto.encryptText(part.label()),false,r.revision(),part.category()));
+        var source = scope == Report.INCOME ? IncomeSource.find(f) : null;
+        if (source != null) {
+            rows = rows.stream().filter(r -> source.title.equals(IncomeSource.category(crypto.decryptText(r.label())))).toList();
+            result.append(" · ").append(source.title);
+        }
+        var filter = scope == Report.EXPENSE ? expenseFilter(f) : null;
+        var expenseGroups = new TreeMap<String,Long>();
+        var expenseItems = new TreeMap<String,TreeMap<String,Long>>();
+        if (scope != Report.INCOME) {
+            var parts = actions.parts(uid);
+            var selected = new ArrayList<Row>();
+            for (var row : rows) {
+                if (row.income()) continue;
+                var items = parts.get(row.id());
+                if (items == null) {
+                    var tag = ExpenseCategory.classify(crypto.decryptText(row.label()),row.category());
+                    if (filter != null && !filter.includes(tag)) continue;
+                    addExpense(expenseGroups,expenseItems,tag,row.amount());
+                    if (filter != null) selected.add(row);
+                } else for (var part : items) {
+                    var tag = ExpenseCategory.classify(part.label(),part.category());
+                    if (filter != null && !filter.includes(tag)) continue;
+                    addExpense(expenseGroups,expenseItems,tag,part.amount());
+                    if (filter != null) selected.add(new Row(row.id(),row.day(),part.amount(),
+                            crypto.encryptText(part.label()),false,row.revision(),part.category()));
+                }
             }
-            rows=expanded;
+            // Keep the original invoice count and totals unless filtering individual parts.
+            if (filter != null) {
+                rows = selected;
+                result.append(" · ").append(filter.display());
+            }
         }
-        if (!category.isEmpty()) {
-            rows=rows.stream().filter(r->category.equals(ChatLanguage.fold(r.category()!=null?r.category():MoneyIntent.category(crypto.decryptText(r.label()),r.income())))).toList();
-            result.append(" · ").append(category);
-        } else if (meal.find()) {
-            String period = meal.group(1);
-            rows = rows.stream().filter(row -> {
-                String description = ChatLanguage.fold(crypto.decryptText(row.label()));
-                var label = MEAL.matcher(description);
-                return description.equals(period) || label.find() && label.group(1).equals(period);
-            }).toList();
-            result.append(" · Bữa ").append(switch (period) {
-                case "sang" -> "sáng";
-                case "trua" -> "trưa";
-                default -> "tối";
-            });
-        } else if (!foodFilter(f).isEmpty()) {
-            rows = rows.stream().filter(row -> !row.income() && (row.category()==null?MoneyIntent.food(crypto.decryptText(row.label())):row.category().equals("Ăn uống"))).toList();
-            result.append(" · Ăn uống");
-        }
+        if (scope==Report.EXPENSE && rows.isEmpty() && savedBill(uid,f)) return null;
         if (range != null) result.append(" · ").append(DAY.format(range.start())).append(" – ").append(DAY.format(range.end()));
         else result.append(day != null ? " · " + DAY.format(day) : month != null ? " · " + MONTH.format(month) : " · toàn kỳ");
-        boolean byMonth = f.contains("theo thang") || from == null && !f.contains("theo ngay") && trip == null;
-        boolean detail = day != null || f.contains("chi tiet");
+        boolean byMonth = firstMonth != null || f.contains("theo thang") || from == null && !f.contains("theo ngay") && trip == null;
+        boolean detail = day != null || f.contains("chi tiet") || (source != null || filter != null) && !f.contains("theo ");
+        var sources = new TreeMap<String, Long>();
         var groups = new TreeMap<LocalDate, Long>();
         var receipts = new TreeMap<LocalDate, Long>();
         var costs = new TreeMap<LocalDate, Long>();
         long income = 0, expense = 0;
         for (Row row : rows) {
+            if (row.income() && source == null)
+                sources.merge(IncomeSource.category(crypto.decryptText(row.label())), row.amount(), Math::addExact);
             long signed = scope == Report.BOTH && !row.income() ? -row.amount() : row.amount();
             LocalDate key = byMonth ? row.day().withDayOfMonth(1) : row.day();
             groups.merge(key, signed, Math::addExact);
@@ -943,10 +1042,29 @@ public class SpendingService {
         }
         if (scope == Report.BOTH) result.append("\nChênh lệch thu − chi ").append(money(income - expense));
         result.append(" · ").append(rows.size()).append(" khoản");
+        if (!sources.isEmpty()) {
+            result.append("\nThu theo nguồn");
+            sources.forEach((name,total) -> result.append("\n• ").append(name).append(" · ").append(money(total)));
+        }
+        if (!expenseGroups.isEmpty() && (filter == null || filter.detail().isEmpty())) {
+            result.append("\nChi theo danh mục");
+            for (var entry : expenseGroups.entrySet()) {
+                result.append("\n• ").append(entry.getKey()).append(" · ").append(money(entry.getValue()));
+                if (filter != null || f.contains("theo danh muc") || f.contains("theo nhom")) {
+                    for (var item : expenseItems.get(entry.getKey()).entrySet()) {
+                        result.append("\n  – ").append(item.getKey()).append(" · ").append(money(item.getValue()));
+                    }
+                }
+            }
+        }
+        if (detail && firstMonth != null) {
+            for (YearMonth m = firstMonth; !m.isAfter(lastMonth); m=m.plusMonths(1))
+                result.append("\n").append(MONTH.format(m)).append(" · ").append(money(groups.getOrDefault(m.atDay(1),0L)));
+        }
         if (scope == Report.BOTH) result.append("\nChỉ tính khoản đã ghi, chưa gồm số dư ban đầu.");
         state.shown=detail?rows.stream().limit(30).map(r->new FinanceMemory.Ref(r.id(),r.revision())).toList():List.of();
         long advanced=wallets.advanced(uid,trip==null?null:trip.id(),from,to);
-        if(advanced>0 && scope!=Report.INCOME) result.append("\nỨng hộ ").append(money(advanced));
+        if(advanced>0 && scope!=Report.INCOME && filter==null) result.append("\nỨng hộ ").append(money(advanced));
         if(trip==null && (scope==Report.BOTH || f.contains("tien ra"))) { 
             long paid=ledger.repayments(uid,from,to);
             long collected=ledger.principal(uid,from,to,true);

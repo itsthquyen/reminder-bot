@@ -54,6 +54,25 @@ Bot dùng quy tắc tiếng Việt ngay trên máy, dùng được cả khi tắ
 | `xe mình để tầng B2` | `xe mình để đâu` |
 | `sn mẹ 20/3` | `sinh nhật mẹ ngày nào?` |
 | `lưu lại màu yêu thích của An là xanh` | `tìm màu yêu thích của An` |
+| `Ghi nhanh Hộ chiếu của mẹ trong két xanh` | `Passport mẹ cất ở đâu?` |
+| `Mình vừa cất hộ chiếu trong ngăn kéo` | `Hộ chiếu mình để đâu?` |
+| `Lưu giùm tui email Lan là lan@example.org` | `Tìm ghi chú về mail Lan` |
+| `Lưu hộ tôi mã vận đơn Shopee VN-123` | `Mã vận chuyển Shopee là gì?` |
+| `Ghi chú lại mã đặt phòng khách sạn Huế HS-77` | `Tìm ghi chú booking khách sạn Huế` |
+| `Note lại giúp mình link lớp tiếng Anh https://example.org/EN` | `Đọc lại ghi chú đường dẫn lớp tiếng Anh` |
+| `Ghi: Danh sách đi chợ gồm rau, trứng, thịt` | `Cho mình xem ghi chú về checklist đi chợ` |
+| `Ghi: #DuLich Vé tàu đi Huế` | `Lọc ghi chú #DuLich` |
+| `Ghi: Ý tưởng dự án Sen là dùng tông xanh` | `Tìm ghi chú về idea dự án Sen mới nhất` |
+
+**Tra cứu theo ngữ cảnh**
+
+- Sau khi tìm được một ghi chú bắt đầu bằng email, số điện thoại hoặc địa chỉ của Lan, hỏi `còn Nam thì sao?` để đổi người và giữ loại thông tin. Bot dùng danh sách vừa hiển thị trong cùng cuộc trò chuyện.
+- Dùng `ghi chú mới nhất`, `hôm qua tôi đã lưu gì?`, `xem ghi chú ngày 15/12/2026`, `ghi chú tháng 11` hoặc `tìm ghi chú về dự án Sen tuần này`. Mốc thời gian dùng để lọc theo ngày lưu của tài khoản. Nếu bỏ năm, bot dùng năm hiện tại.
+- Sau khi xem danh sách, nhắn `đọc lại ghi chú thứ hai`. Để chọn trực tiếp theo mã, dùng `xem ghi chú #12`. Tìm trong chat hiển thị tối đa 5 kết quả mỗi lần. Dùng `/ghichu` để xem thêm.
+- Gửi ảnh kèm chú thích, sau đó nhắn `tìm ghi chú ảnh vé tàu Đà Nẵng`. Bot tìm trong chú thích và nội dung ảnh đã đọc nếu có.
+- Dùng `ghi:` khi cần giữ nội dung nhiều dòng, câu hỏi, đường dẫn hoặc câu có giờ và số tiền. Ví dụ `ghi: Mai 9h gửi báo giá 500k` chỉ lưu vào ghi chú.
+
+[Các cặp câu lưu và hỏi lại](src/test/resources/note-dialogues.psv) dùng dữ liệu giả, viết lại từ nhu cầu được chia sẻ trong [thảo luận về lưu tài liệu học](https://www.reddit.com/r/vozforums/comments/1f9i87h/), [ghi nhanh công việc](https://www.reddit.com/r/vozforums/comments/1qohlp8/), [ghi lại ý tưởng](https://tinhte.vn/thread/share-letmenote-app-ghi-chu-bang-giong-noi-ai-tu-lam-het-moi-thu-minh-chi-can-noi.4113045/), [tìm vị trí đỗ xe](https://dantri.com.vn/o-to-xe-may/meo-su-dung-dien-thoai-thong-minh-de-luu-va-tim-vi-tri-do-xe-20201006163512027.htm) và các ví dụ [ghi nhớ đồ vật](https://support.google.com/assistant/answer/7536723?hl=en), [tìm ghi chú và danh sách](https://support.google.com/keep/answer/2888263?hl=vi).
 
 - Đặt lịch bằng `nhắc tôi ngmai 9h họp nhóm`, `nhắc tôi 30p nx nộp bt`, `nhắc t 8hr gọi mẹ`. Hỏi lại bằng `mai có việc gì?`, `mai mấy giờ họp` hoặc `xem lịch`.
 - Các cách viết tương đương khi tìm gồm `mk / pass / mật khẩu`, `sđt / số điện thoại`, `stk / số tài khoản`, `bsx / biển số xe`, `sn / sinh nhật`, `wf / wifi`. Bot giữ nguyên nội dung ghi chú.
@@ -70,6 +89,17 @@ Bot dùng quy tắc tiếng Việt ngay trên máy, dùng được cả khi tắ
 | `nhắc tôi mỗi sáng 7h uống thuốc` | Lặp mỗi ngày 07:00 |
 | `nhắc tôi thứ 2, 4, 6 lúc 18h học tiếng Anh` | Lặp hằng tuần |
 | `nhắc tôi ngày 5 hàng tháng đóng tiền nhà` | Lặp hằng tháng |
+| `sau 1 tiếng 15 phút nhắc tôi lấy đồ` | Nhắc một lần sau 75 phút |
+| `đặt báo thức 5r sáng mai chạy bộ` | Gửi tin nhắn lúc 05:30 ngày mai, không bật chuông điện thoại |
+| `nhắc tôi cuối tháng này 17h nộp bảng chấm công` | Một lần vào ngày cuối tháng hiện tại |
+| `cứ 2 tiếng nhắc tôi đứng dậy` | Lần đầu sau 2 tiếng, các lần sau cách nhau 2 tiếng |
+| `nhắc tôi mỗi ngày 7h, 12h và 20h kiểm tra email` | Ba khung giờ mỗi ngày, cùng một lịch |
+| `từ mai cứ 2 ngày 8h nhắc tôi tưới lan` | Ngày mai lúc 08:00, sau đó cách ngày |
+| `từ thứ hai đến thứ sáu 17h nhắc tôi đón bé` | Các ngày thứ Hai tới thứ Sáu, kể cả ngày lễ |
+| `mỗi cuối tuần 9h nhắc tôi dọn nhà` | Cả thứ Bảy và Chủ nhật |
+| `nhắc tôi đầu mỗi tháng 8h kiểm tra hóa đơn` | Ngày 1 mỗi tháng |
+| `nhắc tôi cuối mỗi tháng 17h chốt sổ` | Ngày cuối tháng, tự điều chỉnh cho tháng ngắn |
+| `nhắc tôi 20/3 hằng năm 8h sinh nhật mẹ, nhắc trước 1 ngày` | Nhắc lúc 08:00 ngày 19/3 hằng năm |
 | `/list` | Danh sách việc sắp tới |
 | `/xoa 2` · `/xoa 1 3` | Xóa việc số 2 · xóa việc 1 và 3 |
 | `/sua 2 9h` · `/sua 2 thứ 6 14h nộp báo cáo` | Đổi giờ (và nội dung) |
@@ -81,6 +111,10 @@ Bot dùng quy tắc tiếng Việt ngay trên máy, dùng được cả khi tắ
 | `/lienket` | Lấy mã 6 số để dùng chung tài khoản giữa Telegram và Zalo |
 
 Khi đến giờ, tin nhắc có nút **✔️ Xong · ⏰ +10 phút · ⏰ +1 giờ · 📅 Mai**. Gõ có dấu hay không dấu đều được.
+
+Bot dùng giờ địa phương của tài khoản và lịch dương. Nếu ngày lặp là 29/2, năm không nhuận sẽ nhắc ngày 28/2 rồi trở lại 29/2 trong năm nhuận. Lịch ngày 31 dùng ngày cuối cùng của tháng ngắn. Lịch cách quãng có thể chạy cả ban đêm. Dùng `/yenlang 23:00-06:00` để dời thông báo trong khoảng giờ nghỉ, hoặc chọn các giờ cụ thể như `mỗi ngày 8h và 17h`. Kiểm tra ngày, giờ và dòng “Lặp lại” sau khi tạo.
+
+Các [mẫu câu theo giờ](src/test/resources/reminder-dialogues.psv) và [tình huống đời thường](src/test/resources/reminder-stories.psv) được viết lại để kiểm thử với mốc 10:00 thứ Ba 15/12/2026. Nguồn tham khảo gồm [cách nói lệnh Siri trên Tinh tế](https://tinhte.vn/thread/nhung-gi-ban-co-the-lam-voi-siri-tieng-viet.3963327/), [ví dụ tạo lời nhắc bằng giọng nói](https://didong3tot.com/blogs/blog-ky-thuat/cach-dung-siri-voi-ung-dung-nhac-viec-reminders-de-quan-ly-cong-viec), [lịch họp và nhắc định kỳ](https://spinx-ai.com/huong-dan/), thảo luận về [giờ thức dậy](https://www.reddit.com/r/vozforums/comments/114d7nz/) và [nhớ ngày sinh nhật](https://www.reddit.com/r/vozforums/comments/1cf6eui/).
 Trên Zalo (không có nút), bot ghi *"Trả lời bằng số: 1 = Xong · 2 = +10 phút…"*, bạn chỉ cần nhắn số.
 
 ### 🖥️ Web dashboard (giao diện đầy đủ)
@@ -106,7 +140,80 @@ Chạy trên máy: http://localhost:8080/app/
 
 Trong chat riêng, bạn có thể nhắn ngay cả khi không đi chơi. Bot dùng VND và múi giờ của tài khoản, mã hóa tên chuyến cùng mô tả giao dịch. Số tiền, loại thu hoặc chi và ngày được lưu để tổng hợp. Chức năng này không cần AI. Nhắn `/chitieu` để xem ví dụ.
 
-**Sổ nợ cá nhân** lưu số tiền bạn còn nợ từng người, tách riêng khỏi thu chi và chuyến đi. Tên người cho vay được mã hóa. Gửi mỗi người một tin, dùng cùng cách viết tên và dấu tiếng Việt khi cập nhật.
+#### Chi tiêu theo nhóm và mục nhỏ
+
+| Tin nhắn | Kết quả |
+|---|---|
+| `đổ xăng chạy Grab 90k` | Ghi chi vào Đi lại › Xăng dầu. `chạy Grab 450k` vẫn là khoản thu. |
+| `mua 2 bịch bỉm cho bé 540k` | Ghi một khoản 540.000 đ vào Gia đình › Bỉm sữa. |
+| `tổng chi theo danh mục tháng này` | Xem tổng nhóm và từng mục nhỏ, đã trừ khoản hoàn. |
+| `đi lại tháng này` | Xem các mục thuộc Đi lại kèm giao dịch. |
+| `tiền xăng tháng 11`, `còn tiền gửi xe thì sao?`, `còn tháng trước?` | Đổi mục và giữ tháng, sau đó đổi tháng và giữ mục. |
+| `đặt ngân sách sức khỏe 1tr` | Xác nhận hạn mức tháng cho cả nhóm Sức khỏe. |
+
+| Nhóm | Các mục chi |
+|---|---|
+| Thú cưng | Đồ cho thú cưng, Thú y |
+| Gia đình | Bỉm sữa, Trông trẻ, Biếu bố mẹ |
+| Quà tặng và hiếu hỉ | Đám cưới, Hiếu hỉ, Quà tặng, Từ thiện |
+| Sức khỏe | Nha khoa, Khám chữa bệnh, Thuốc, Bảo hiểm y tế |
+| Học tập | Học phí, Sách vở |
+| Đi lại | Bảo dưỡng xe, Gửi xe, Xăng dầu, Phí đường bộ, Vé máy bay, Tàu xe, Taxi, Grab |
+| Sinh hoạt | Điện nước, Tiền điện, Tiền nước, Tiền nhà, Internet, Điện thoại, Phí chung cư, Đồ gia dụng, Giặt ủi |
+| Lưu trú | Khách sạn |
+| Ăn uống | Cà phê, Trà sữa, Đồ uống, Ăn vặt, Ăn ngoài, Đặt đồ ăn, Ăn sáng, Ăn trưa, Ăn tối, Bữa ăn |
+| Thực phẩm | Đi chợ, Siêu thị |
+| Chăm sóc cá nhân | Tóc và làm đẹp, Mỹ phẩm |
+| Thể thao | Gym, Sân bãi |
+| Giải trí | Phim ảnh, Thuê bao số, Vui chơi |
+| Mua sắm | Quần áo, Giày dép, Điện tử, Phí giao hàng, Mua online |
+| Tài chính | Phí ngân hàng, Bảo hiểm |
+| Công việc | Chi phí chạy app, Vật tư |
+| Chi khác | Giao dịch chưa xác định được nhóm |
+
+Mỗi khoản có một nhóm. Nếu một hóa đơn có nhiều mục, dùng `trong đó khách sạn 800k` rồi `còn lại là ăn uống` để tách. Báo cáo cộng các phần vào từng nhóm và chỉ tính hóa đơn gốc một lần. Quy tắc và danh mục bạn tự gán được ưu tiên. Khi xem lại, các khoản cũ chưa gán danh mục được phân loại theo mô tả hiện có. Hạn mức áp dụng cho nhóm lớn. Khi danh sách bị rút gọn, hãy hỏi theo ngày để xem chi tiết.
+
+Hai bộ [cách gọi từng mục](src/test/resources/expense-dialogues.psv) và [câu chi tiêu đời thường](src/test/resources/expense-stories.psv) dùng câu tự viết, số tiền minh họa. Tham khảo thảo luận về [sinh viên](https://www.reddit.com/r/vozforums/comments/1q3naxx/), [ăn sáng](https://www.reddit.com/r/vozforums/comments/1ijldlb/), [nuôi xe](https://www.reddit.com/r/vozforums/comments/1hbopof/), [thay dầu](https://www.reddit.com/r/vozforums/comments/1fvt1z9/), [đi đám](https://www.reddit.com/r/vozforums/comments/1e3s8rx/), [nuôi mèo](https://www.reddit.com/r/vozforums/comments/1ds1cr2/), [tập luyện](https://www.reddit.com/r/vozforums/comments/1ilb6rv/), [giải trí](https://www.reddit.com/r/vozforums/comments/1ldg50e/) và [chi tiêu gia đình](https://ngoisao.vnexpress.net/gia-dinh-4-nguoi-thu-nhap-35-trieu-van-tiet-kiem-mot-chi-vang-thang-5047243.html).
+
+#### Ghi và xem thu nhập theo nguồn
+
+| Tin nhắn | Bot xử lý |
+|---|---|
+| `15/11 chạy Shoppe 320k`, `chạy ShopeeFood 450k` | Gộp Shoppe, ShopeeFood, Shopee Express và SPX vào Shopee. Ngày mặc định là hôm nay. |
+| `hôm qua chạy Grab 280k`, `đi Grab 40k` | Ghi thu Grab và chi đi lại riêng. |
+| `nhận lương 12tr`, `thưởng Tết 1tr` | Tách lương và thưởng thành hai nguồn. |
+| `gia sư 350k`, `hoa hồng 200k`, `lãi tiết kiệm 70k`, `cho thuê nhà 6tr` | Phân loại lần lượt vào Freelance, Hoa hồng, Đầu tư và Cho thuê. |
+| `tổng thu tháng này` | Xem tổng và số tiền từng nguồn. |
+| `thu shoppe tháng 11/2026` | Xem ngày, mã, mô tả và số tiền từng khoản thu Shopee. |
+| `tiền vào khi chạy shoppe tháng 11 12` | Xem từ đầu tháng 11 tới hết tháng 12 năm hiện tại, có tổng từng tháng. |
+| `còn Grab thì sao?`, sau đó `còn tháng trước?` | Đổi nguồn và giữ kỳ vừa hỏi, sau đó xem Grab tháng trước. |
+| `qua chạy Grab 12 cuốc được 450k` | Ghi 450.000 đ cho hôm qua, giữ số cuốc trong mô tả. |
+| `chạy Grab 600k trừ phí 90k thực nhận 510k` | Đề nghị ghi 510.000 đ vào Grab hôm nay. Chỉ ghi sau khi xác nhận, phí không ghi riêng. |
+| `thu shoppe t11`, `còn thg 12?`, `thu shoppe tháng rồi` | Tra cứu tháng 11, tháng 12 và tháng trước. |
+| `Grab thu hộ COD 900k`, `hoa hồng TikTok ước tính 250k`, `gia sư 200k/buổi` | Chưa ghi. Gửi số thực nhận riêng, ví dụ `đã nhận 600k tiền dạy 3 buổi`. |
+
+Bot xếp mỗi khoản vào một nguồn theo mô tả, ưu tiên tên nền tảng khi có cả tên nền tảng và loại thu nhập. Ví dụ, `thưởng Grab 100k` tính vào Grab. Các khoản thu cũ có mô tả phù hợp cũng được phân nhóm khi tra cứu. Giao dịch từng ghi là chi vẫn là chi. Nếu danh sách dài, hỏi theo ngày hoặc khoảng ngày để xem phần chi tiết còn lại.
+
+Các [câu kiểm thử thu nhập](src/test/resources/income-dialogues.psv) được viết lại từ những tình huống thường gặp trong thảo luận về [chạy xe](https://www.reddit.com/r/vozforums/comments/1rzo4y6/), [lương và việc ngoài](https://www.reddit.com/r/vozforums/comments/1huxqw2/) và [gia sư](https://www.reddit.com/r/vozforums/comments/1fkanow/). Các ví dụ phân biệt tiền công, tiền ứng và khoản chưa nhận tham khảo [GrabExpress](https://www.grab.com/vn/en/blog/driver/thay-doi-giao-dien-ecom/), [thưởng ShopeeFood](https://driver.shopeefood.vn/tin-tuc/nhom-2-chinh-sach-thuong-ngay-ap-dung-tu-23-05-2023/) và [hoa hồng TikTok Shop](https://seller-vn.tiktok.com/university/essay?knowledge_id=7904880287155985&lang=vi-VN). Tên nguồn và số tiền trong các ca kiểm thử là dữ liệu minh họa.
+
+#### Vay, cho vay và trả nợ
+
+Nhắn riêng cho bot, mỗi tin một người và một số tiền. Sổ nợ lưu riêng hai chiều theo từng người, kể cả khi bạn vừa nợ họ vừa cho họ vay. Dùng đúng tên đã ghi, kể cả cách xưng hô và dấu tiếng Việt. Tên được mã hóa khi lưu.
+
+| Câu mẫu | Cách ghi |
+|---|---|
+| `Anh Nam cho tôi mượn 2tr`, `tôi vay 2tr của anh Nam` | Tăng khoản bạn phải trả anh Nam. |
+| `Tôi cho anh Nam vay 900k`, `anh Nam mượn của tôi 900k` | Tăng khoản bạn phải thu từ anh Nam. Khi đã có số dư, xem lại phép cộng trước khi xác nhận. |
+| `Tôi còn thiếu anh Nam 1tr5`, `anh Nam còn nợ tôi 700k` | Khai báo số dư còn lại theo đúng chiều. Kiểm tra trước khi thay số dư cũ. |
+| `Đã trả 500k cho anh Nam`, `anh Nam trả tôi 300k` | Câu đầu giảm nợ phải trả. Câu sau giảm nợ phải thu. |
+| `Anh Nam vừa trả tôi` → `200k` → `đồng ý` | Bot hỏi số tiền, hiển thị số dư sau khi thu hồi và chờ xác nhận. |
+| `Hôm qua đã tất toán cho anh Nam`, `anh Nam đã trả hết nợ cho tôi` | Kiểm tra ngày, tên và chiều nợ, rồi xác nhận hoặc hủy. |
+| `Công nợ`, `tôi vay của ai?`, `ai đang mượn tiền của tôi?` | Xem số dư hiện tại theo người và theo chiều. |
+| `Tháng 11 đã trả nợ bao nhiêu?`, `đã thu hồi nợ tháng này bao nhiêu?` | Tổng tiền gốc theo người trong kỳ. Tính cả điều chỉnh và hoàn tác. |
+
+Gửi ngày ở đầu hoặc cuối tin, ví dụ `15/11 tôi vay Lan 2tr`, `đã trả Lan 300k hôm qua`. Khi ghi số dư hiện tại, việc giảm số dư bằng tay không tạo lần trả nợ. Nếu muốn khoản tiền xuất hiện trong báo cáo đã trả hoặc thu hồi, hãy ghi lần trả cụ thể. Việc ghi vay hay cho vay chỉ cập nhật sổ nợ. Các lần trả gốc và thu hồi có liên kết ví, tách khỏi thu nhập và chi tiêu.
+
+Các [mẫu kiểm thử](src/test/resources/debt-dialogues.psv) dùng tên giả và tình huống viết lại sau khi đọc thảo luận về [bạn bè mượn tiền](https://www.reddit.com/r/vozforums/comments/1rvu9jj/), [vay nhiều lần](https://www.reddit.com/r/vozforums/comments/1bfe5so/), [khất nợ](https://vnexpress.net/ban-be-bo-tin-nhan-vi-so-toi-doi-no-4344304.html), [đòi nợ](https://www.reddit.com/r/vozforums/comments/1pa60iw/) và [khoản có cả gốc lẫn lãi](https://www.reddit.com/r/vozforums/comments/1f2dhek/). Bot chưa tự phân bổ gốc và lãi. Hãy gửi riêng số gốc thực trả và khoản chi lãi.
 
 - `Tôi đang nợ anh Nam 2tr` lưu số dư 2.000.000 đ.
 - `Tôi còn nợ anh Nam 500k` đề nghị thay số dư cũ bằng 500.000 đ. Nhắn `đồng ý` trong 5 phút để lưu.

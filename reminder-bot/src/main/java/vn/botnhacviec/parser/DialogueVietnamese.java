@@ -42,9 +42,9 @@ final class DialogueVietnamese {
         if(move.matches()) return "đổi giờ "+move.group(1);
         var fix=FIX.matcher(f);
         if(fix.matches()) return "à nhầm "+text.substring(fix.start(1),fix.end(1));
-        if(uncertain(f) || ChatLanguage.negative(text)) return null;
+        if(uncertain(f) || ChatLanguage.negative(text) || text.matches("(?iuU).*\\blãi\\b.*")) return null;
         var received=RECEIVED.matcher(f);
-        if(received.matches() && !f.matches("^(?:toi|minh|tui|to|em|t|da|vua|moi) .*")) {
+        if(received.matches() && (text.startsWith("Minh ") || !f.matches("^(?:toi|minh|tui|to|em|t|da|vua|moi) .*"))) {
             String who=text.substring(received.start(1),received.end(1));
             if(!who.matches("[\\p{L} ]+")) return null;
             return who+" trả tôi "+text.substring(received.start(2),received.end(2));

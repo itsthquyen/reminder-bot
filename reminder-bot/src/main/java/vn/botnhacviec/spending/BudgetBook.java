@@ -19,7 +19,7 @@ class BudgetBook {
     record Limit(long id, String category,long amount,long spent,long revision) {}
     record Rule(long id,String phrase,String category,long revision) {}
     private static final String ALL="Tất cả";
-    private static final List<String> CATEGORIES=List.of("Ăn uống","Đi lại","Lưu trú","Mua sắm","Sinh hoạt","Chi khác");
+    private static final List<String> CATEGORIES=ExpenseCategory.GROUPS;
     private static final Pattern RULE=Pattern.compile("^(?:lan nao |tu nay )?(.+?) (?:cung xep|xep vao|thuoc nhom|luon la) (.+)$");
     private static final Pattern LIMIT=Pattern.compile("^(?:dat |doi |cap nhat )?(?:ngan sach|han muc)(?: (.*))?$");
     private static final String STALE="Hạn mức hoặc quy tắc đã thay đổi. Hãy kiểm tra lại.";

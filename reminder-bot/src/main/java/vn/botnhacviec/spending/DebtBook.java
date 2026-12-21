@@ -5,6 +5,7 @@ import vn.botnhacviec.spending.DebtLedger.Debt;
 import vn.botnhacviec.spending.FinanceMemory.State;
 
 import java.time.LocalDate;
+import java.time.DateTimeException;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -74,7 +75,133 @@ final class DebtBook {
         return amount==0?d.name()+" đã trả hết nợ bạn.":d.name()+" còn nợ bạn "+money(amount)+".";
     }
 
+    private static final Pattern PAYMENT_QUERY = Pattern.compile(
+            "^(?:(?:xem|tong|thong ke|bao cao|chi tiet|toi|minh|tui|da|tien|so tien|goc) )*"
+            +"(tra no|tra no goc|tra goc|thu hoi no|thu hoi duoc|thu no|doi duoc no|nhan lai tien no)"
+            +"(?: (?:duoc|het|la|bao nhieu|bao nhiu|may tien|bn|tien|roi|tu ai|cho ai|theo nguoi))*$");
+
+    String paymentReport(long uid,String f,LocalDate today) {
+        if(!f.matches(".*\\b(?:tra no|tra goc|thu hoi|thu no|doi duoc no|nhan lai tien no)\\b.*")
+                || MoneyIntent.money(f)) return null;
+        String key=f.replaceAll("\\b(?:thang (?:nay|truoc|\\d{1,2}(?:/\\d{4})?)|tuan (?:nay|truoc)|hom (?:nay|qua|kia)|\\d{1,2}/\\d{1,2}(?:/\\d{4})?)\\b"," ")
+                .replaceAll("\\s+"," ").strip();
+        var m=PAYMENT_QUERY.matcher(key);
+        if(!m.matches() || key.equals(f) && !key.matches(".*\\b(?:tong|xem|bao nhieu|bn|bao cao|thong ke|chi tiet|cho ai|tu ai)\\b.*")) return null;
+        boolean incoming=!m.group(1).startsWith("tra ");
+        LocalDate start=null,until=null;
+        try {
+            var range=reportRange(f,today);
+            var month=month(f,today);
+            var day=day(f,today);
+            var periods=PERIOD.matcher(f);
+            if((range!=null?1:0)+(month!=null?1:0)+(day!=null?1:0)>1 || periods.find() && periods.find())
+                return "Hãy chọn một kỳ báo cáo công nợ.";
+            if(range!=null) {start=range.start();until=range.end().plusDays(1);}
+            else if(month!=null) {start=month.atDay(1);until=month.plusMonths(1).atDay(1);}
+            else if(day!=null) {start=day;until=day.plusDays(1);}
+        } catch (DateTimeException | IllegalArgumentException e) {return "Kiểm tra lại kỳ báo cáo công nợ.";}
+        var totals=ledger.payments(uid,incoming,start,until);
+        long total=totals.stream().mapToLong(DebtLedger.PaymentTotal::amount).reduce(0,Math::addExact);
+        StringBuilder out=new StringBuilder(incoming?"Đã thu hồi nợ ":"Đã trả nợ gốc ").append(money(total))
+                .append(" · ").append(start==null?"toàn kỳ":DAY.format(start)+" – "+DAY.format(until.minusDays(1)));
+        for(var row:totals) {
+            if(out.length()>3200) {out.append("\n… Tổng đã tính đủ.");break;}
+            out.append("\n• ").append(row.name()).append(" · ").append(money(row.amount()));
+        }
+        return out.toString();
+    }
+
     String handle(long uid,String raw,LocalDate today,State state,FinanceMemory.Pending pending,long now) {
+        String text=raw.strip().replaceAll("\\s+"," ").replaceFirst("[.!?]+$","").strip();
+        String f=ChatLanguage.fold(text);
+        String payments=paymentReport(uid,f,today);
+        if(payments!=null) {state.debt(0);return payments;}
+        String alias=DebtLanguage.queryAlias(f);
+        if(alias!=null) return handleTurn(uid,alias+"?",today,state,pending,now);
+        if (pending!=null && pending.action().startsWith("DEBT_") && !pending.text().isBlank()
+                && f.matches("dong y|xac nhan|co|ok|(?:u |uh |vang )?da tra roi"))
+            return handleTurn(uid,raw,LocalDate.parse(pending.text()),state,pending,now);
+
+        boolean loan=DebtLanguage.isLoan(text);
+        if(text.matches("(?iuU).*\\b(?:trả|tra)\\b.*\\blãi\\b.*") && MoneyIntent.money(f))
+            return "Chưa ghi. Tách tiền gốc và tiền lãi, ví dụ “đã trả Nam 500k” và “chi tiền lãi 50k”.";
+        boolean repayment=f.matches(".*\\b(?:tra (?:lai |bot |them |cho )?(?:toi|minh|tui|to)|thu hoi no|nhan lai tien no|tat toan)\\b.*");
+        if ((loan || repayment) && (DebtLanguage.uncertain(f) || raw.contains("\n") ||
+                f.matches(".*\\b(?:lai suat|tien lai|ca goc|goc va lai|goc lan lai|tra gop|moi thang)\\b.*")))
+            return "Chưa ghi. Chỉ gửi tiền gốc đã giao hoặc nhận, ví dụ “đã trả Nam 500k” hoặc “Nam trả tôi 500k”.";
+        LocalDate date=today;
+        var dateMatch=DATE.matcher(f);
+        if ((loan || repayment || f.matches(".*\\b(?:da|vua|moi) tra .*")) && dateMatch.find()
+                && (dateMatch.start()==0 || dateMatch.end()==f.length())) {
+            try { date=day(f,today); } catch (DateTimeException e) {return GUIDE;}
+            if(date.isAfter(today)) return GUIDE;
+            text=(text.substring(0,dateMatch.start())+" "+text.substring(dateMatch.end())).strip();
+        }
+        var turn=DebtLanguage.parse(text);
+        // “vậy” (so) folds to “vay” (borrow): mask it before looking for debt words.
+        String debtWords=ChatLanguage.fold(text.replaceAll("(?iu)\\bvậy\\b","xx"));
+        if(turn==null && raw.contains("?") && !MoneyIntent.money(f) && debtWords.matches(".*\\b(?:no|thieu|vay|muon)\\b.*")) {
+            var balance=DebtLanguage.parse(text+" bao nhieu");
+            if(balance!=null && (balance.kind()==DebtLanguage.Kind.ASK_OWE || balance.kind()==DebtLanguage.Kind.ASK_DUE))
+                return handleTurn(uid,balance.canonical()+"?",today,state,pending,now);
+        }
+        if(turn==null && !raw.contains("?") && !raw.contains("\n") && date.equals(today)) {
+            var shortPayment=DebtLanguage.unnamedRecipient(text);
+            if(shortPayment!=null) {
+                var due=ledger.side(uid,true).stream().filter(d->d.name().equalsIgnoreCase(shortPayment.name()) && d.amount()>0).toList();
+                if(due.size()==1) {
+                    long n=amount(shortPayment.amount());
+                    if(n<=0 || n>due.getFirst().amount()) return GUIDE;
+                    return preview(state,due.getFirst(),"PAY",n,now);
+                }
+            }
+            if(!MoneyIntent.money(f)) {
+                var who=DebtLanguage.collectorName(text);
+                if(who!=null) {
+                    var due=ledger.side(uid,true).stream().filter(d->d.name().equalsIgnoreCase(who) && d.amount()>0).toList();
+                    if(due.size()!=1) return "Chưa xác định được khoản phải thu. Hỏi “ai nợ tôi?” để kiểm tra.";
+                    var d=due.getFirst();
+                    state.debt(d.id());
+                    state.ask("PAY_AMOUNT",d.id(),d.revision(),0,"",now);
+                    return d.name()+" vừa trả bạn bao nhiêu? Hiện còn "+money(d.amount())+". Chưa ghi.";
+                }
+            }
+        }
+        if(turn!=null) {
+            boolean query=turn.kind()==DebtLanguage.Kind.ASK_DUE || turn.kind()==DebtLanguage.Kind.ASK_OWE;
+            if(!query && (raw.contains("?") || raw.contains("\n"))) return GUIDE;
+            if(!query && !turn.amount().isEmpty() && !MoneyIntent.money(turn.amount()))
+                return "Chưa ghi. Gửi số tiền kèm đơn vị như 500k hoặc 2tr.";
+            if(!query && date.isBefore(today) && (turn.kind()==DebtLanguage.Kind.OWE || turn.kind()==DebtLanguage.Kind.DUE))
+                return "Chưa ghi. Gửi số dư hiện tại hoặc ghi rõ ngày vay, ngày trả.";
+            String result=handleTurn(uid,turn.canonical()+(query?"?":""),date,state,pending,now);
+            if(result!=null && !query && date.isBefore(today)) {
+                var p=state.pending;
+                if(p!=null && p.action().startsWith("DEBT_"))
+                    state.pending=new FinanceMemory.Pending(p.action(),p.target(),p.revision(),p.amount(),date.toString(),p.expires());
+                return result+"\nNgày giao dịch "+DAY.format(date);
+            }
+            return result;
+        }
+        if(state.debt!=0 && !raw.contains("?") && !raw.contains("\n")) {
+            var follow=Pattern.compile("^(?:(?:toi|minh|tui) )?(?:(?:da|vua|moi) )?(cho vay them|cho muon them|nhan lai|thu hoi them|thu them no|vay them|muon them|tra bot|tra them) (.+)$").matcher(f);
+            if(follow.matches() && MoneyIntent.money(follow.group(2))) {
+                var current=find(uid,state.debt);
+                boolean due=follow.group(1).matches("cho .*|nhan lai|thu .*");
+                boolean increase=follow.group(1).matches(".*(?:vay|muon) them");
+                long n=amount(follow.group(2));
+                if(current==null || due!=current.receivable() || n<=0 || increase && n>999999999999L-current.amount()) return GUIDE;
+                if(!due && !increase && f.matches(".*\\b(?:da|vua|moi) tra (?:bot|them) .*"))
+                    return handleTurn(uid,"đã trả thêm "+follow.group(2),today,state,pending,now);
+                return preview(state,current,increase?"BORROW":"PAY",n,now);
+            }
+        }
+        if(loan && MoneyIntent.money(f) && !f.matches("^(?:vay them|tra them|da tra them) \\d.*")
+                && !f.matches("^(?:a )?nham.*")) return GUIDE;
+        return handleTurn(uid,raw,today,state,pending,now);
+    }
+
+    private String handleTurn(long uid,String raw,LocalDate today,State state,FinanceMemory.Pending pending,long now) {
         String text=raw.strip().replaceAll("\\s+"," ").replaceFirst("[.!?]+$","").strip();
         String f=ChatLanguage.fold(text);
         if(f.matches("so no|danh sach no|tong no(?: la)?(?: bao nhieu)?|/no|"+SUBJECT+"(?:dang |con )?no(?: (?:nhung )?ai)?(?: bao nhieu(?: tien)?| bn| may tien)?")) {
@@ -126,7 +253,17 @@ final class DebtBook {
             long owed=all.stream().filter(d->!d.receivable()).mapToLong(Debt::amount).reduce(0,Math::addExact);
             long due=all.stream().filter(Debt::receivable).mapToLong(Debt::amount).reduce(0,Math::addExact);
             state.debt(0);
-            return "Công nợ · Phải trả "+money(owed)+" · Phải thu "+money(due)+"\nHai chiều được theo dõi riêng.";
+            var out=new StringBuilder("Công nợ · Phải trả ").append(money(owed)).append(" · Phải thu ").append(money(due));
+            for(boolean receivable : List.of(false,true)) {
+                if((receivable?due:owed)==0) continue;
+                out.append(receivable?"\nNgười nợ bạn":"\nBạn đang nợ");
+                for(var d:all) {
+                    if(d.receivable()!=receivable || d.amount()==0) continue;
+                    if(out.length()>3200) return out+"\n… Tổng đã tính đủ. Mở sổ nợ trên web để xem thêm.";
+                    out.append("\n• ").append(d.name()).append(" · ").append(money(d.amount()));
+                }
+            }
+            return out+"\nHai chiều được theo dõi riêng.";
         }
         if(follow && f.matches("(?:the )?con ai(?: nua)?|(?:toi )?con no ai nua|con ai no toi nua")) {
             var current=find(uid,state.debt);
@@ -260,7 +397,7 @@ final class DebtBook {
         if(borrow && amount>999999999999L-d.amount()) return GUIDE;
         String kind=set?"SET":borrow?"BORROW":"PAY";
         var last=ledger.history(uid,d.id()).getFirst();
-        if(set || full || paying && amount==d.amount() || last.kind().equals(kind) &&
+        if(set || full || paying && amount==d.amount() || (last.kind().equals(kind) || borrow && last.kind().equals("OPENING")) &&
                 Math.abs(last.afterVnd()-last.beforeVnd())==amount && now-last.createdAt()<120)
             return preview(state,d,kind,amount,now);
         return apply(uid,state,d,kind,amount,today);

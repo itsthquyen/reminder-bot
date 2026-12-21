@@ -95,6 +95,117 @@ class AssistantFlowTest extends FlowTestBase {
     // ------------------------------------------------------------------ không có AI
 
     @Test
+    void tagsAreExactAndPrivateFieldsAreNotSentToAi() {
+        say("ghi: #Travel Vé tàu đi Huế");
+        say("ghi: #TravelTips Cẩm nang du lịch");
+        say("ghi: Travel không gắn thẻ");
+        say("lọc ghi chú #travel");
+        assertThat(last()).contains("Tìm thấy 1 ghi chú","Vé tàu đi Huế");
+        say("ghi: SĐT Nam 0900000001");
+        say("ghi: SĐT Nam 0900000002");
+        ai.enabled=true;
+        say("ghi chú mới nhất");
+        assertThat(last()).contains("ẩn nội dung").doesNotContain("0900000002");
+        say("Số liên hệ Nam là gì?");
+        assertThat(last()).contains("0900000002").doesNotContain("0900000001");
+        assertThat(ai.knowledgeSeen).isEmpty();
+    }
+
+    @Test
+    void naturalNoteCommandsRespectThePayload() {
+        String body="Danh sách đi chợ\n- Cà phê 75k\n- Sữa 40k\n- Gọi Lan lúc 8h";
+        say("bot ơi, ghi chú lại "+body);
+        long id=idFrom(last(),"Đã lưu ghi chú #");
+        assertThat(notes.find(userId(),id).orElseThrow().content()).isEqualTo(body);
+        say("cho mình xem ghi chú về checklist đi chợ");
+        assertThat(last()).contains(body);
+        say("tổng chi hôm nay");
+        assertThat(last()).contains("Tổng chi 0 đ");
+        say("note lại giúp mình link lớp tiếng Anh https://example.org/EN?group=A&lang=vi");
+        say("đọc lại ghi chú đường dẫn lớp tiếng Anh");
+        assertThat(last()).contains("https://example.org/EN?group=A&lang=vi");
+        say("ghi: Nhắc tôi mai 9h mang tài liệu");
+        say("ghi chú mới nhất");
+        assertThat(last()).contains("Nhắc tôi mai 9h mang tài liệu");
+        assertThat(notes.count(userId())).isEqualTo(3);
+        assertThat(reminders.findAll()).noneMatch(r->r.getUserId().equals(userId()));
+    }
+
+    @Test
+    void looksUpBySubjectAndFollowsTheLastField() {
+        say("lưu hộ tôi email Lan là lan@example.org");
+        say("lưu giùm tui email Nam là nam@example.org");
+        say("ghi nhanh SĐT Lan 0900000001");
+        say("ghi chú lại SĐT Nam 0900000002");
+        say("tìm ghi chú về mail Lan");
+        assertThat(last()).contains("lan@example.org").doesNotContain("0900000001","nam@example.org");
+        say("còn Nam thì sao?");
+        assertThat(last()).contains("nam@example.org").doesNotContain("0900000002","lan@example.org");
+        say("cho mình xem ghi chú số liên hệ Lan");
+        assertThat(last()).contains("0900000001");
+        say("còn Nam thì sao?");
+        assertThat(last()).contains("0900000002");
+        say("tìm ghi chú email Minh");
+        assertThat(last()).contains("không thấy").doesNotContain("@example.org");
+        assertThat(notes.count(userId())).isEqualTo(4);
+    }
+
+    @Test
+    void dateAndDisplayedPositionAreScopedToTheOwner() {
+        say("ghi nhanh Hộ chiếu trong két xanh");
+        long id=idFrom(last(),"Đã lưu ghi chú #");
+        clock.advance(java.time.Duration.ofDays(1));
+        say("ghi chú lại ý tưởng dự án Sen bản đỏ");
+        say("ghi chú lại ý tưởng dự án Sen bản xanh");
+        say("hôm qua tôi đã lưu gì?");
+        assertThat(last()).contains("Hộ chiếu trong két xanh").doesNotContain("dự án Sen");
+        say("xem ghi chú ngày 15/12/2026");
+        assertThat(last()).contains("Hộ chiếu trong két xanh").doesNotContain("dự án Sen");
+        say("ghi chú tháng 11");
+        assertThat(last()).contains("không thấy");
+        say("tìm ghi chú về idea dự án Sen hôm nay");
+        assertThat(last()).contains("bản đỏ");
+        say("đọc lại ghi chú thứ hai");
+        assertThat(last()).contains("bản đỏ");
+        say("tìm ghi chú về dự án Sen mới nhất");
+        assertThat(last()).contains("bản xanh");
+        say("xem ghi chú #"+id);
+        assertThat(last()).contains("két xanh");
+        String other=chat+"7";
+        conversation.handle(IncomingMessage.text(Channel.TELEGRAM,other,other,true,"An","xem ghi chú #"+id));
+        assertThat(tg.last(other).text()).doesNotContain("két xanh");
+        assertThat(notes.count(userId())).isEqualTo(3);
+    }
+
+    @Test
+    void locationQueriesAreNotTransactionsOrNewNotes() {
+        say("Mình vừa cất hộ chiếu trong ngăn kéo màu xanh");
+        assertThat(last()).contains("Đã lưu ghi chú");
+        say("Passport mình cất ở đâu?");
+        assertThat(last()).contains("ngăn kéo màu xanh");
+        say("lưu lại giùm mình mã vận đơn Shopee VN-123");
+        say("tìm ghi chú mã vận chuyển Shopee");
+        assertThat(last()).contains("VN-123");
+        say("Mã vận đơn Shopee bao nhiêu?");
+        assertThat(last()).contains("VN-123").doesNotContain("Tổng chi");
+        say("đừng lưu lại mã mới VN-234");
+        say("ghi chú mới nhất là gì?");
+        assertThat(last()).contains("VN-123");
+        assertThat(notes.count(userId())).isEqualTo(2);
+    }
+
+    @Test
+    void photoLookupAndExplicitSearchStayLocal() {
+        sendPhoto("bill-"+chat,JPEG,"vé tàu Đà Nẵng");
+        say("ghi: vé tàu Đà Nẵng bản chữ");
+        ai.enabled=true;
+        say("tìm ghi chú ảnh vé tàu Đà Nẵng");
+        assertThat(tg.photosTo(chat)).hasSize(1);
+        assertThat(last()).doesNotContain("bản chữ");
+        assertThat(ai.knowledgeSeen).isEmpty();
+    }
+
+    @Test
     void textNoteIsEncryptedAndFoundByKeywordsWithoutAi() {
         say("ghi: mật khẩu wifi nhà Nam là 12345678");
         long id = idFrom(last(), "Đã lưu ghi chú #");

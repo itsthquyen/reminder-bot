@@ -1,0 +1,111 @@
+# Ý định|Câu tự viết. %s là tên giả được thay khi chạy kiểm thử.
+BORROW|tôi vay %s 750k
+BORROW|tui vừa mượn của %s 750 nghìn
+BORROW|mình có vay %s 750k
+BORROW|vay thêm của %s 750k
+BORROW|mình mượn thêm %s 750k
+BORROW|%s cho tôi mượn 750k
+BORROW|%s vừa cho mình vay 750k
+BORROW|tớ vay 750k của %s
+BORROW|tui vay tiền từ %s 750.000đ
+BORROW|vừa mới mượn 750k từ %s
+BORROW|đã vay thêm %s 750k
+BORROW|%s cho tui vay thêm 750k
+BORROW|t vay cua %s 750k
+BORROW|đi vay %s 750k
+LEND|cho %s mượn 750k
+LEND|mình mới cho %s vay 750k
+LEND|%s mượn tiền của tui 750k
+LEND|%s vay mình 750k
+LEND|%s vừa mượn 750k của mình
+LEND|t có cho %s mượn tiền 750k
+LEND|tôi cho %s vay thêm 750 nghìn
+LEND|%s mượn thêm của mình 750k
+LEND|cho %s 750k mượn
+LEND|cho vay %s 750k
+LEND|%s vừa vay thêm tôi 750k
+LEND|toi cho %s muon 750k
+LEND|%s vay của t 750k
+LEND|%s có mượn tiền mình 750k
+OWE|tôi đang nợ %s 750k
+OWE|tui còn thiếu %s 750k
+OWE|mình vẫn còn nợ %s 750k
+OWE|em nợ %s 750.000đ
+OWE|con no %s 750k
+OWE|nợ %s 750k
+DUE|%s đang nợ tôi 750k
+DUE|%s còn thiếu mình 750k
+DUE|%s nợ t 750k
+DUE|%s thiếu tui 750k
+DUE|%s vẫn còn nợ tôi 750 nghìn
+PAY|đã trả %s 750k
+PAY|tui vừa trả bớt cho %s 750k
+PAY|mình đã gửi trả %s 750k
+PAY|đã chuyển trả cho %s 750k
+PAY|tớ vừa ck trả %s 750k
+PAY|trả %s 750k rồi
+PAY|mình trả 750k cho %s rồi
+PAY|mới trả nợ cho %s 750k
+PAY|đã trả trước %s 750k
+PAY|vừa trả thêm %s 750k
+PAY|đã trả một phần cho %s 750k
+PAY|tôi vừa chuyển khoản trả %s 750k
+PAY|đã ck cho %s 750k tiền nợ
+PAY|đã trả %s 750 nghìn tiền vay
+PAY|tui mới trả dần %s 750k
+PAY|da tra %s 750k
+RECEIVE|%s trả tôi 750k
+RECEIVE|%s mới trả mình 750k
+RECEIVE|%s trả lại cho tôi 750k
+RECEIVE|%s vừa trả trước 750k cho tôi
+RECEIVE|%s trả thêm cho t 750k
+RECEIVE|%s đã trả bớt cho mình 750k
+RECEIVE|%s mới trả nợ mình 750k
+RECEIVE|%s đã ck cho tôi 750k tiền nợ
+RECEIVE|%s vừa chuyển khoản trả tôi 750k
+RECEIVE|%s gửi trả tui 750k rồi
+RECEIVE|%s trả cho mình 750k tiền vay
+RECEIVE|%s trả mình 750k tiền mượn
+RECEIVE|tôi đã nhận lại 750k tiền nợ từ %s
+RECEIVE|thu hồi nợ từ %s 750k
+RECEIVE|tui thu được 750k tiền nợ của %s
+RECEIVE|%s tra lai cho toi 750k
+CLOSE|tôi đã trả hết nợ %s
+CLOSE|đã trả nốt cho %s
+CLOSE|vừa tất toán cho %s
+CLOSE|mình đã trả đủ cho %s
+COLLECT|%s trả hết nợ cho mình
+COLLECT|%s đã trả đủ cho tôi
+COLLECT|%s trả tôi hết rồi
+COLLECT|%s vừa trả nốt cho mình
+ASK_OWE|tôi còn nợ %s bao nhiêu
+ASK_OWE|mình còn thiếu %s bn
+ASK_OWE|tui vay của %s bao nhiêu tiền
+ASK_OWE|mình còn nợ bao nhiêu của %s
+ASK_OWE|t nợ %s bao nhiu
+ASK_DUE|%s còn nợ tôi bao nhiêu
+ASK_DUE|%s thiếu mình mấy đồng
+ASK_DUE|%s mượn của tôi bn
+ASK_DUE|%s vay tui bao nhiêu vậy
+ASK_DUE|%s nợ t bnhiu
+HOLD|%s hứa trả mình 750k
+HOLD|%s hẹn mai trả tôi 750k
+HOLD|%s hỏi mượn mình 750k
+HOLD|%s bảo sẽ trả tôi 750k
+HOLD|%s chưa trả tôi 750k
+HOLD|%s tính vay mình 750k
+HOLD|%s muốn vay tôi 750k
+HOLD|%s xin khất nợ 750k
+HOLD|tính cho %s vay 750k
+HOLD|chưa cho %s vay 750k
+HOLD|dự định trả %s 750k
+HOLD|tôi vay hộ %s 750k
+HOLD|tôi trả giùm %s 750k
+HOLD|nếu vay %s 750k
+HOLD|mình sẽ trả %s 750k
+HOLD|đang đợi lương trả %s 750k
+HOLD|mình muốn trả %s 750k
+HOLD|định mượn %s 750k
+HOLD|tôi chưa trả cho %s 750k
+HOLD|%s xin vay tôi 750k
+HOLD|%s nhờ tôi đứng tên vay 750k

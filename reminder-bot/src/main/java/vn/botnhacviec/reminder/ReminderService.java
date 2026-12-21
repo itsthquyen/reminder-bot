@@ -192,7 +192,7 @@ public class ReminderService {
             } else if (r.isRecurring()) {
                 // Giữ kiểu lặp, chỉ đổi giờ → tính lại lần kế tiếp theo giờ mới
                 Recurrence old = r.recurrenceRule();
-                Recurrence updated = new Recurrence(old.freq(), old.days(), old.monthDay(), eventLocal.toLocalTime());
+                Recurrence updated = old.changeTime(r.getEventAt().atZone(zone).toLocalTime(),eventLocal.toLocalTime());
                 r.setRecurrence(updated);
                 eventLocal = updated.nextAfter(time.nowIn(zone));
             }

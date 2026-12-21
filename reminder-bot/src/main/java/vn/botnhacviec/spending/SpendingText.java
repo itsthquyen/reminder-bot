@@ -19,6 +19,7 @@ final class SpendingText {
     private static final Pattern MILLIONS_AND_THOUSANDS = Pattern.compile(
             "(?iuU)\\b(\\d{1,6}) *(?:tr|trieu|triệu) *(?:(\\d{1,3}) *(?:k|nghin|ngan|nghìn|ngàn)|(\\d{3}))(?: *(?:dong|đồng|vnd|đ|d|₫))?\\b");
     static String normalizeMoney(String text) {
+        text = text.replaceFirst("(?iuU)^(?:qua|bữa qua|bua qua) (?=chạy |chay |kiếm |kiem |thu |lương |luong )", "hôm qua ");
         // Work only on complete money units. A count such as “2 chai nước” is not a price.
         text=text.replaceAll("(?iuU)\\b(\\d{1,6}) *(?:triệu|trieu|tr|củ) +(?:rưỡi|ruoi)\\b","$1,5tr")
                 .replaceAll("(?iuU)\\b(\\d{1,6}) *(?:nghìn|ngàn|nghin|ngan|k) +(?:rưỡi|ruoi)\\b","$1,5k")
@@ -36,8 +37,8 @@ final class SpendingText {
     static final Pattern MONEY = Pattern.compile("(?<![\\p{L}\\d.,+/-])"
             + "(\\d{1,3}(?:\\.\\d{3})+|\\d{1,3}(?:,\\d{3})+|\\d+(?:[.,]\\d{1,2})?)"
             + "(?:\\s*(trieu|tr|nghin|ngan|k|dong|vnd|d|₫)(?:\\s*(?:dong|vnd|d|₫))?)?(?![\\p{L}\\d/]|[.,]\\d)");
-    private static final Pattern COUNT = Pattern.compile("\\b\\d{1,3}\\s*(?:to|bat|dia|ly|coc|chai|lon|suat|phan|cai|goi|hop|qua|kg|lit|ve|dem|nguoi|chiec|cu|banh|o banh|lan)\\b");
-    static final Pattern PREFIX = Pattern.compile("^(?:toi |minh |tui |t )?(?:vua |da |moi )?(?:chi tieu|chi|tieu|ton|het|tra(?! sua\\b| da\\b)|mat)(?:\\s+het)?(?:\\s*:\\s*|\\s+)");
+    private static final Pattern COUNT = Pattern.compile("\\b\\d{1,3}\\s*(?:to|bat|dia|ly|coc|chai|lon|suat|phan|cai|goi|hop|bich|tui|qua|kg|lit|ve|dem|nguoi|chiec|cu|banh|o banh|lan|cuoc|don|chuyen|km|tieng|buoi|ca|job|bai|san pham)\\b");
+    static final Pattern PREFIX = Pattern.compile("^(?:toi |minh |tui |t )?(?:vua |da |moi )?(?:chi tieu|chi|tieu|ton|het|tra(?! (?:sua|da|dao|chanh|tac|quat)\\b)|mat)(?:\\s+het)?(?:\\s*:\\s*|\\s+)");
     static final Pattern REPORT = Pattern.compile("\\b(?:chi tieu|da chi|da tieu|tieu het|tong chi|bao cao chi|tong hop chi|chuyen nay|ca chuyen|chuyen vua roi|chuyen #\\d+|so chi tieu|khoan chi|tieu bao nhieu|chi bao nhieu|het bao nhieu)\\b");
     record Entry(long amount, LocalDate day, String label) {}
 

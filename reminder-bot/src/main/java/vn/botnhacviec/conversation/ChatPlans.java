@@ -53,10 +53,8 @@ class ChatPlans {
         String f = ChatLanguage.fold(input);
         if (input.contains("?") || input.contains("\n") || ChatLanguage.sensitive(input))
             return "Chưa có lệnh rõ ràng. Hãy gửi lại bằng chữ.";
-        if (f.matches("^(?:ghi chu|ghi lai|luu lai|ghi:|luu:|note:).*")) {
-            var note = ConversationService.notePrefix(input);
-            if (note.isPresent()) return preview(u,account,note.get(),null,false);
-        }
+        var note = ConversationService.notePrefix(input);
+        if (note.isPresent()) return preview(u,account,note.get(),null,false);
         if (f.matches("^(?:nhac|dat lich|hen gio|mai|ngay mai|hom nay) .*")
                 && !f.matches(".*\\b(?:huy|xoa|dung nhac|khong nhac|chua nhac)\\b.*")) {
             var parsed = parser.parse(ChatLanguage.reminder(NaturalVietnamese.expand(input)),time.nowIn(u.zone()));

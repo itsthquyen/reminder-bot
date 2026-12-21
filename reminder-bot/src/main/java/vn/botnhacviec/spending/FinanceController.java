@@ -46,9 +46,15 @@ public class FinanceController {
     public record Trip(long id, String title, boolean active) {}
     public record Input(String label, BigDecimal amount, LocalDate day, Boolean income, Long tripId, Long revision,Long walletId) {}
     public record Entry(long id, String label, long amount, LocalDate day, boolean income, Long tripId, String category, long revision,
-                        Long refundOf, Long walletId, boolean linked, List<EntryActions.Part> parts) {}
+                        Long refundOf, Long walletId, boolean linked, List<EntryActions.Part> parts) {
+        public String getSubcategory() {
+            return income || !parts.isEmpty() ? "" : ExpenseCategory.classify(label,category).detail();
+        }
+    }
     public record Report(LocalDate today, LocalDate from, LocalDate to, long income, long expense,
-                         long repayments, long collections,long advanced,List<WalletBook.Wallet> wallets,List<BudgetBook.Limit> budgets, List<Trip> trips, List<Entry> entries) {}
+                         long repayments, long collections,long advanced,List<WalletBook.Wallet> wallets,List<BudgetBook.Limit> budgets, List<Trip> trips, List<Entry> entries) {
+        public List<String> getExpenseCategories() { return ExpenseCategory.GROUPS; }
+    }
 
     private LocalDate today(long uid) {
         return time.nowIn(users.find(uid).orElseThrow(() -> ApiException.notFound("Không có tài khoản")).zone()).toLocalDate();

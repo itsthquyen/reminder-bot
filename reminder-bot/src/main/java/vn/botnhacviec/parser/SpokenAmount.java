@@ -8,7 +8,7 @@ final class SpokenAmount {
     private SpokenAmount() {}
     private static final List<String> DIGITS=List.of("không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín");
     private static final Pattern END=Pattern.compile("(?iuU)(?:^| )((?:(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mốt|mười|mươi|trăm|linh|lẻ|triệu|củ|ngàn|nghìn|rưỡi) ){1,14}(?:ngàn|nghìn|triệu|củ|rưỡi))(?: đồng)?$");
-    private static final Pattern INTENT=Pattern.compile("\\b(?:an|uong|mua|chi|thu|tra|vay|no|luong|thuong|nhan|taxi|ca phe|cf|do xang|grab|tieu|xai|phi|com|bun|pho|banh|doi|sua|nham|het|gia)\\b");
+    private static final Pattern INTENT=Pattern.compile("\\b(?:an|uong|mua|chi|thu|tra|vay|muon|thieu|no|luong|thuong|nhan|taxi|ca phe|cf|do xang|grab|tieu|xai|phi|com|bun|pho|banh|doi|sua|nham|het|gia)\\b");
 
     static String expand(String text) {
         var m=END.matcher(text);

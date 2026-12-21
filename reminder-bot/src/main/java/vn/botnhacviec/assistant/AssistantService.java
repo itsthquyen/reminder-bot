@@ -1,6 +1,7 @@
 package vn.botnhacviec.assistant;
 
 import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.parser.NoteLanguage;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -181,16 +182,24 @@ public class AssistantService {
 
     /** Tìm theo từ khóa (không dùng AI). @return false nếu không thấy gì */
     public boolean search(AppUser user, String query, Out out) {
-        List<NoteView> hits = notes.search(notes.all(user.getId()), query, 5);
+        List<NoteView> hits = notes.lookup(user.getId(),user.zone(),query,5);
         out.focusNotes(hits.stream().map(NoteView::id).toList());
         if (hits.isEmpty()) {
             return false;
         }
         int shown = 0;
+        boolean broad=NoteLanguage.recall(query) && NoteLanguage.topic(query).isBlank();
         for (NoteView n : hits) {
             String header = shown++ == 0 ? "🔎 Tìm thấy " + hits.size() + " ghi chú\n" : "";
+            String body = hits.size()==1 && n.content()!=null ? n.content() : preview(n,600);
+            if(body.length()>3700) body=body.substring(0,3700)+"…";
+            if ((ChatLanguage.sensitive(n.fullText()) && broad) || (ChatLanguage.password(n.fullText())
+                    && !ChatLanguage.password(query) && !ChatLanguage.terms(query).matches(".*\\b(?:wifi|mang)\\b.*"))) {
+                out.send(ItemActions.note(header+"🔒 #"+n.id()+" · Đã ẩn nội dung nhạy cảm. Hãy hỏi theo tên cụ thể.",n.id()));
+                continue;
+            }
             out.send(ItemActions.note(header + (n.isPhoto() ? "📸 #" : "📝 #") + n.id()
-                    + " (" + date(n.createdAt(), user.zone()) + ")\n" + preview(n, 600), n.id()));
+                    + " (" + date(n.createdAt(), user.zone()) + ")\n" + body, n.id()));
             if (n.isPhoto()) out.sendPhoto(n, "📸 Ảnh #" + n.id() + caption(n));
         }
         return true;
@@ -204,7 +213,10 @@ public class AssistantService {
      * @return false nếu không có gì để trả lời (không AI và không ghi chú nào khớp)
      */
     public boolean answer(AppUser user, String question, Out out) {
-        if (ChatLanguage.sensitive(question)) return search(user, question, out);
+        if (ChatLanguage.sensitive(question) || NoteService.hasField(question) || NoteLanguage.recall(question) &&
+                (!aiEnabled() || NoteLanguage.newest(question) || !NoteLanguage.period(question).isEmpty()
+                        || !NoteLanguage.topic(question).isBlank()))
+            return search(user, question, out);
         List<NoteView> all = notes.all(user.getId());
         ClaudeClient ai = ai();
         if (ai != null) {

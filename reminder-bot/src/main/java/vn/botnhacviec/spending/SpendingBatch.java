@@ -52,7 +52,7 @@ class SpendingBatch {
         if(old!=null) clear(account);
         String f = ChatLanguage.fold(raw);
         if (old != null && f.matches("huy|thoi|bo qua")) return Optional.of(OutgoingMessage.of("Đã hủy, chưa ghi khoản nào."));
-        if (raw.startsWith("/") || ChatLanguage.fold(ChatLanguage.maskProducts(raw)).matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|luu|ghi|note|tim|sua|xoa|tong chi|bao nhieu)\\b|\\?).*")
+        if (raw.startsWith("/") || ExpenseCategory.intentWords(ChatLanguage.fold(ChatLanguage.maskProducts(raw))).matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|luu|ghi|note|tim|sua|xoa|tong chi|bao nhieu)\\b|\\?).*")
                 || ChatLanguage.password(raw)) return Optional.empty();
         String text = normalizeMoney(TextNormalizer.nfc(raw));
         if (!text.contains("\n") && !SEPARATOR.matcher(text).find()) return Optional.empty();
@@ -89,7 +89,9 @@ class SpendingBatch {
                 boolean duplicate = exists(uid, trip, day, entry.amount(), incoming);
                 items.add(new Item(day, entry.amount(), crypto.encryptText(label), incoming, duplicate));
                 sb.append("\n").append(DAY.format(day)).append(" · ").append(label)
-                        .append(incoming ? " +" : " −").append(money(entry.amount()));
+                        .append(incoming ? " +" : " −").append(money(entry.amount()))
+                        .append(" · ").append(incoming ? IncomeSource.category(label)
+                                : ExpenseCategory.classify(label,budgets.category(uid,label)).display());
                 if (duplicate) sb.append(" ⚠️ Có thể trùng");
                 if (incoming) income += entry.amount();
                 else expense += entry.amount();

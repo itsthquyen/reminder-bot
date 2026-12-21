@@ -32,8 +32,10 @@ enum ChatIntent {
         String f = ChatLanguage.terms(text);
         if (f.matches("^(?:dung|khoi|khong|ko|k) (?:nhac|luu|ghi|tao lich|dat lich)\\b.*")) return IGNORE;
         if (f.matches("(?:xem |liet ke |ds |danh sach )?(?:tat ca )?ghi chu(?: cua (?:toi|minh))?[?!.]*")) return NOTES;
+        if (vn.botnhacviec.parser.NoteLanguage.recall(text)) return ASK;
         if (f.matches("(?:xem |ds |danh sach )?(?:lich|lich nhac|viec sap toi|nhac viec)(?: cua (?:toi|minh))?[?!.]*")) return SCHEDULE;
-        if (f.startsWith("nhac lai ") && (FIELD_START.matcher(f.substring("nhac lai ".length())).find() || f.startsWith("nhac lai cho "))) return ASK;
+        if (f.startsWith("nhac lai ") && (FIELD_START.matcher(f.substring("nhac lai ".length())).find() || f.startsWith("nhac lai cho "))
+                && !f.matches(".*\\b(?:mai|hom nay|ngay kia|moi ngay|hang ngay|\\d+ *(?:phut|tieng|gio|[hg]\\d*|p)|\\d+:\\d+)\\b.*")) return ASK;
         if (f.matches(".*\\b(?:dung|khoi|khong|ko|k)(?: can| muon)? (?:nhac|dat lich|hen gio|tao nhac)\\b.*")) return IGNORE;
         if (REQUEST.matcher(text).find()
                 && !f.matches(".*\\b(?:loi nhac|lich nhac|duoc nhac|da nhac|co nhac|may gio nhac)\\b.*")
@@ -45,6 +47,9 @@ enum ChatIntent {
         if (f.matches("^(?:pass|wifi)\\b.*(?: la |[:=] *)\\S+\\?$")
                 && !QUESTION.matcher(f.substring(0, f.length() - 1)).find()) return SAVE;
         if (text.endsWith("?") || QUESTION.matcher(f).find()) return ASK;
+        if(f.matches(".*\\b(?:de cho nao|cat dau|cat o dau|nam dau|dau roi|de o cho nao|da luu chua|tang may|o tang may|so may|ten gi|la bao nhieu)\\b.*")) return ASK;
+        if(f.matches("^(?:(?:minh|toi|tui|t|em) )?(?:(?:vua|moi|da) )?(?:de|cat|bo|dat|gui|dau|do) (?:chum |cai |chiec |bo )?(?:chia khoa|chia khoa xe|ho chieu|vi|xe|the xe|kinh|sdt|tai nghe|ho so|giay to|lap top|laptop|sac du phong|giay dang ky|bang lai|so ho khau)\\b.* (?:o|tai|trong|tren|duoi|ngan|tu|tang|ham|cot|ke|ban) .+")
+                && !f.matches(".*\\b(?:se|sap|mai|ngay kia|khong|chua|dung|dinh|nen|muon|luc)\\b.*")) return SAVE;
         if (field && !assignment && f.matches(".*\\b(?:nhac|luc|\\d+[hg]\\d*)\\b.*")) return TRY_TIME;
         if (field && (assignment || f.matches(".* (?:\\S*\\d\\S*|\\S+@\\S+|https?://\\S+)(?: .*)?")
                 || f.matches("^(?:diachi|sinhnhat|ngay sinh) .+ (?:o|tai|ngay) .+"))) return SAVE;

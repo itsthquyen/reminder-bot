@@ -178,6 +178,73 @@ class BotFlowTest extends FlowTestBase {
     }
 
     @Test
+    void timedDebtRequestKeepsAmountAndDoesNotPay() {
+        say("tôi nợ Nam 2tr");
+        say("ngày mai 9h nhắc mình trả nợ Nam 500k");
+        assertThat(fake.last(chat).text()).contains("Đã đặt nhắc","09:00","Trả nợ Nam 500k");
+        assertThat(only().getEventAt()).isEqualTo("2026-12-16T02:00:00Z");
+        say("tôi nợ Nam bao nhiêu?");
+        assertThat(fake.last(chat).text()).contains("2.000.000 đ");
+    }
+
+    @Test
+    void workdaysAndAnniversariesAreStoredWithTheirRules() {
+        say("nhắc tôi từ thứ hai đến thứ sáu 8h chấm công");
+        assertThat(only().getRecurrence()).isEqualTo("WEEKLY|MO,TU,WE,TH,FR|08:00");
+        say("nhắc tôi ngày 20/3 hàng năm lúc 8h sinh nhật mẹ, nhắc trước 1 ngày");
+        assertThat(fake.last(chat).text()).contains("Sinh nhật mẹ","20/03","hằng năm","Nhắc trước 1 ngày");
+        say("đừng nhắc tôi mỗi sáng 6h tập gym");
+        assertThat(fake.last(chat).text()).doesNotContain("Đã đặt nhắc");
+    }
+
+    @Test
+    void intervalReminderFiresTwiceAndSkipsMissedSlots() {
+        say("cứ 30 phút nhắc tôi đứng dậy");
+        assertThat(fake.last(chat).text()).contains("Đã đặt nhắc", "10:30", "mỗi 30 phút");
+        Reminder r=only();
+        clock.set(START.plusSeconds(1805));
+        scheduler.tick();
+        assertThat(reload(r).getEventAt()).isEqualTo(START.plusSeconds(3600));
+        assertThat(fake.last(chat).text()).contains("Đứng dậy","11:00");
+        clock.set(START.plusSeconds(3*3600+120));
+        scheduler.tick();
+        assertThat(reload(r).getEventAt()).isEqualTo(START.plusSeconds(3*3600+1800));
+    }
+
+    @Test
+    void dailySlotsKeepTheEveningAfterTheMorningDelivery() {
+        say("nhắc tôi mỗi ngày 11h và 20h đọc sách");
+        assertThat(fake.last(chat).text()).contains("Đã đặt nhắc", "11:00, 20:00");
+        Reminder r=only();
+        clock.set(START.plusSeconds(3601));
+        scheduler.tick();
+        assertThat(reload(r).getEventAt()).isEqualTo(START.plusSeconds(36000));
+        clock.set(START.plusSeconds(36001));
+        scheduler.tick();
+        assertThat(reload(r).getEventAt()).isEqualTo(START.plusSeconds(25*3600));
+    }
+
+    @Test
+    void recurringPaymentsAreRemindersAndNotExpenses() {
+        say("nhắc tôi cuối mỗi tháng 17h đóng tiền điện 500k");
+        assertThat(fake.last(chat).text()).contains("Đã đặt nhắc","cuối tháng","500k");
+        assertThat(only().getEventAt()).isEqualTo("2026-12-31T10:00:00Z");
+        say("tổng chi tháng này");
+        assertThat(fake.last(chat).text()).contains("Tổng chi 0 đ");
+    }
+
+    @Test
+    void explicitRemindersDoNotCreateInvalidDatesOrGuessedTimes() {
+        say("nhắc tôi 31/02 lúc 9h nộp bài");
+        assertThat(fake.last(chat).text()).contains("Chưa đặt lịch");
+        say("nhắc tôi mai 25h họp");
+        assertThat(fake.last(chat).text()).contains("Chưa đặt lịch");
+        say("đặt báo thức 6h15 sáng mai dậy đi làm");
+        assertThat(fake.last(chat).text()).contains("Đã đặt nhắc", "Dậy đi làm","06:15");
+        assertThat(only().isRecurring()).isFalse();
+    }
+
+    @Test
     void recurringReminderMovesToNextOccurrence() {
         say("nhắc tôi mỗi ngày 7h uống thuốc");
         Reminder r = only();

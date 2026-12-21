@@ -78,6 +78,29 @@ class ChatEdits {
         return Optional.of(value.ids().get(index-1));
     }
 
+    /** Use only the list shown in this chat, never the current order in the database. */
+    Optional<String> noteReference(AppUser user, long account, String raw) {
+        String input=TextNormalizer.nfc(raw.strip()).replaceFirst("[.!?]+$","").strip();
+        String f=ChatLanguage.fold(input);
+        var item=Pattern.compile("^(?:(?:doc|xem|mo|gui)(?: lai)? )?(?:ghi chu|note|cai|muc) (?:thu |so )?(dau tien|dau|cuoi|cuoi cung|nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|[1-9]\\d?)$").matcher(f);
+        var other=Pattern.compile("^(?:the |vay )?con (.{1,55}?) thi sao$").matcher(f);
+        if(!item.matches() && !other.matches()) return Optional.empty();
+        Focus shown=focus.get(account,0,Focus.class);
+        if(shown==null || shown.reminder() || shown.step()!=Step.VIEW || !time.now().isBefore(shown.until())) return Optional.empty();
+        if(item.matches()) {
+            int index=position(item.group(1),shown.ids().size());
+            if(index<1 || index>shown.ids().size()) return Optional.of("");
+            return Optional.of("ghi chú #"+shown.ids().get(index-1));
+        }
+        if(shown.ids().size()!=1) return Optional.empty();
+        String subject=input.substring(other.start(1),other.end(1));
+        if(!subject.matches("[\\p{L} '-]{1,55}")) return Optional.empty();
+        return notes.find(user.getId(),shown.ids().getFirst()).filter(n->!n.isPhoto())
+                .map(n->ChatLanguage.terms(n.content()).split(" ",2)[0])
+                .filter(field->field.matches("email|sdt|diachi|sinhnhat|bienso|mssv|mst"))
+                .map(field->"tìm ghi chú "+field+" "+subject);
+    }
+
     private static final Pattern EDIT = Pattern.compile(
             "^(?:sua(?: lai)?|chinh(?: sua)?(?: lai)?|doi(?: lai| gio| lich)?|cap nhat(?: lai)?|edit)"
             + "(?:\\s+(?:ghi chu|thong tin|lich nhac|loi nhac|cai|muc|anh)(?: (?:do|nay|vua roi|vua luu|vua tao))?)?"
@@ -491,6 +514,7 @@ class ChatEdits {
         String input = ChatLanguage.reminder(value);
         ParseResult parsed = parser.parse(input, now);
         if (parsed.error() == ParseResult.Error.PAST) return Optional.of(Replies.past());
+        if (parsed.error() == ParseResult.Error.INVALID) return Optional.of(Replies.invalidTime());
         if (!parsed.ok()) {
             if (value.length() > ReminderService.MAX_CONTENT || !old.isAfter(now)) return say("Bạn gửi lại nội dung ngắn hơn kèm thời gian mới nhé.");
             parsed = new ParseResult(old, null, null, value, false, null);

@@ -76,6 +76,21 @@ public class DebtLedger {
         return principal(uid,from,until,false);
     }
 
+    record PaymentTotal(String name,long amount) {}
+
+    // paid includes signed corrections and reversals on the original payment date.
+    List<PaymentTotal> payments(long uid, boolean receivable, LocalDate from, LocalDate until) {
+        String sql = """
+                select d.creditor_enc, p.total from personal_debt d join
+                  (select debt_id,sum(paid) total from debt_event where user_id=?
+                """ + (from == null ? "" : " and occurred_on>=? and occurred_on<? ") + """
+                   group by debt_id having sum(paid)>0) p on p.debt_id=d.id
+                 where d.user_id=? and d.receivable=? order by p.total desc,d.id
+                """;
+        return db.query(sql,(rs,i)->new PaymentTotal(crypto.decryptText(rs.getString(1)),rs.getLong(2)),
+                from==null ? new Object[]{uid,uid,receivable} : new Object[]{uid,from,until,uid,receivable});
+    }
+
     public long principal(long uid,LocalDate from,LocalDate until,boolean receivable) {
         return db.queryForObject("select coalesce(sum(e.paid),0) from debt_event e join personal_debt d on d.id=e.debt_id and d.user_id=e.user_id where e.user_id=? and d.receivable=?"
                 +(from==null?"":" and occurred_on>=? and occurred_on<?"),Long.class,

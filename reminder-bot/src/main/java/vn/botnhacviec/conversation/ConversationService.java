@@ -8,6 +8,7 @@ import vn.botnhacviec.assistant.NoteService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.parser.TextNormalizer;
 import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.parser.NoteLanguage;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -49,11 +50,6 @@ public class ConversationService {
     private static final Pattern CLOCK = Pattern.compile("^(\\d{1,2})(?:\\s*(?::|h|g|giờ)\\s*(\\d{1,2})?)?$");
     private static final Pattern RANGE = Pattern.compile("^(.+?)\\s*(?:-|–|đến|toi|tới)\\s*(.+)$");
     private static final int MAX_INPUT = 4000;
-    private static final Pattern NOTE_PREFIX = Pattern.compile(
-            "^\\s*(?:ghi\\s*nhớ|ghi\\s*nho|ghi|lưu|luu|note)\\s*:\\s*", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-    private static final Pattern SAVE_REQUEST = Pattern.compile(
-            "^(?:luu(?: lai)?|ghi (?:nho|chu|lai)|nho giup|nho ho|nho la|note|save)"
-            + "(?:\\s+(?:giup|ho|cho)(?:\\s+(?:minh|toi|tui|em|t)\\b)?)?(?:\\s+rang)?(?:\\s*[:,-]\\s*|\\s+)");
 
     private final ChannelRegistry channels;
     private final AssistantService assistant;
@@ -253,7 +249,10 @@ public class ConversationService {
             reply.send(Replies.text(proposal));
             return;
         }
-        var personal=organizer.handle(ctx.user().getId(),ctx.account().getId(),msg.messageId(),text);
+        var noteInput=notePrefix(text);
+        boolean memoryRequest=intent.matches("^(?:nho giup toi|hay nho|ghi nho rang) .+ la .+");
+        var personal=noteInput.isPresent() && !memoryRequest ? null :
+                organizer.handle(ctx.user().getId(),ctx.account().getId(),msg.messageId(),text);
         if(personal!=null) {
             spending.clear(ctx.account().getId());
             coach.clear(ctx.account().getId());
@@ -289,6 +288,29 @@ public class ConversationService {
             reply.send(training.get());
             return;
         }
+        if (noteInput.isPresent()) {
+            organizer.clear(chatAccount);
+            spending.clear(chatAccount);
+            edits.clear(chatAccount);
+            reply.send(assistant.saveText(ctx.user(),noteInput.get(),out));
+            return;
+        }
+        var reference=edits.noteReference(ctx.user(),chatAccount,text);
+        if(reference.isPresent()) {
+            spending.clear(chatAccount);
+            if(reference.get().isBlank() || !assistant.search(ctx.user(),reference.get(),out))
+                reply.send(Replies.text("Không tìm thấy mục này trong các ghi chú của bạn."));
+            return;
+        }
+        if (NoteLanguage.recall(text) || NoteLanguage.fieldQuestion(text)) {
+            var kind=ChatIntent.detect(text);
+            if (kind!=ChatIntent.NOTES && kind!=ChatIntent.REMIND) {
+                spending.clear(chatAccount);
+                edits.clear(chatAccount);
+                if (!assistant.answer(ctx.user(),text,out)) reply.send(Replies.text("Mình không thấy bạn lưu thông tin này. Thử tìm bằng /tim kèm từ khóa nhé."));
+                return;
+            }
+        }
         text=vn.botnhacviec.parser.NaturalVietnamese.expand(text);
         if (!text.startsWith("/")) {
             Optional<OutgoingMessage> response = edits.handle(ctx.user(), ctx.account().getId(), text);
@@ -317,6 +339,12 @@ public class ConversationService {
             return;
         }
         var linkedDebt=spending.debtForReminder(ctx.user().getId(),ctx.account().getId(),text);
+        // A time-first request can contain a complete financial phrase including a name and amount.
+        if (notePrefix(text).isEmpty() && ChatIntent.detect(text)==ChatIntent.REMIND) {
+            spending.clear(ctx.account().getId());
+            createReminder(ctx,text,reply,linkedDebt.orElse(null));
+            return;
+        }
         var expense = spending.handle(ctx.user(), ctx.account().getId(), text, msg,null);
         if (expense.isPresent()) {
             if(reply.send(expense.get())) spending.delivered(ctx.account().getId(),msg.messageId());
@@ -424,14 +452,7 @@ public class ConversationService {
 
     /** "ghi: …", "ghi nhớ: …", "lưu: …", "note: …" → nội dung cần lưu. */
     static Optional<String> notePrefix(String text) {
-        Matcher m = NOTE_PREFIX.matcher(text);
-        if (m.lookingAt()) return Optional.of(text.substring(m.end()).strip());
-        String original = TextNormalizer.nfc(text);
-        if (ChatLanguage.fold(original).matches("ghi chu cua (?:toi|minh)[?!.]*")) return Optional.empty();
-        Matcher request = SAVE_REQUEST.matcher(ChatLanguage.fold(original));
-        if (!request.find()) return Optional.empty();
-        String value = original.substring(request.end()).strip();
-        return value.isEmpty() || ChatLanguage.fold(value).equals("sau") ? Optional.empty() : Optional.of(value);
+        return NoteLanguage.save(text);
     }
 
     private boolean answerSchedule(AppUser user, String text, Reply reply) {
@@ -455,7 +476,8 @@ public class ConversationService {
             }
             if (date.equals(when.toLocalDate()) && ChatLanguage.fold(item.getContent()).contains(topic)) {
                 reply.send(ItemActions.reminder((count == 0 ? result + "\n" : "")
-                        + VnFormat.time(when.toLocalTime()) + " — " + item.getContent(), item.getId()));
+                        + VnFormat.time(when.toLocalTime()) + " — " + item.getContent()
+                        + (item.isRecurring() ? " · " + item.recurrenceRule().describe() : ""), item.getId()));
                 if (++count == 20) break;
             }
         }
@@ -543,6 +565,10 @@ public class ConversationService {
         AppUser user = ctx.user();
         ZoneId zone = user.zone();
         ParseResult parsed = parser.parse(ChatLanguage.reminder(text), time.nowIn(zone));
+        if (parsed.error() == ParseResult.Error.INVALID) {
+            reply.send(Replies.invalidTime());
+            return;
+        }
         if (parsed.error() == ParseResult.Error.PAST) {
             reply.send(Replies.past());
             return;

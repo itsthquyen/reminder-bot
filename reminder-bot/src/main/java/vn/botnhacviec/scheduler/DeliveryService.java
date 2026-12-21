@@ -125,7 +125,10 @@ public class DeliveryService {
         Instant nextFire = null;
         Recurrence rule = r.recurrenceRule();
         if (rule != null) {
-            LocalDateTime n = rule.nextAfter(LocalDateTime.ofInstant(r.getEventAt(),zone).toLocalDate().atTime(java.time.LocalTime.MAX));
+            LocalDateTime n = rule.afterOccurrence(LocalDateTime.ofInstant(r.getEventAt(),zone));
+            if (rule.freq()==Recurrence.Freq.INTERVAL && !n.isAfter(localNow)) {
+                n=rule.nextAfter(localNow);
+            }
             Instant f;
             while (!(f = fire(n, zone, r.getRemindBeforeMinutes())).isAfter(now)) {
                 n = rule.nextAfter(n);

@@ -14,6 +14,7 @@ import static vn.botnhacviec.spending.SpendingText.*;
 @Component
 class EntryActions {
     record Part(String label,long amount,boolean remainder,String category) {
+        public String getSubcategory() { return ExpenseCategory.classify(label,category).detail(); }
         Part(String label,long amount,boolean remainder) { this(label,amount,remainder,MoneyIntent.category(label,false)); }
     }
     record Item(long id,String label,long amount,long revision,boolean income,Long trip) {}
@@ -184,7 +185,7 @@ class EntryActions {
                 description=(expected<0?"chuyến mới ":"chuyến ")+tripName+" (giữ nguyên chuyến đang mở)";
             }
         } else {
-            var category=List.of("Ăn uống","Đi lại","Mua sắm","Lưu trú","Sinh hoạt","Chi khác").stream()
+            var category=ExpenseCategory.GROUPS.stream()
                     .filter(c->ChatLanguage.fold(c).equals(value)).findFirst();
             if(item.income() || category.isEmpty()) return "Ví dụ “khoản này là hôm qua”, “khoản này là ăn uống” hoặc “gắn khoản này vào chuyến Đà Nẵng”.";
             description="danh mục "+category.get();
@@ -235,6 +236,7 @@ class EntryActions {
         }
         boolean split=f.startsWith("trong do ") || f.startsWith("bao gom ") || f.startsWith("con lai la ");
         boolean refund=f.matches("^(?:toi |shop |duoc |vua |da )*(?:hoan|hoan tien) .*") && MoneyIntent.money(f);
+        if ((ExpenseCategory.repair(f) || text.matches("(?iuU)^sữa .*")) && !f.contains("thanh ")) return null;
         boolean edit=f.matches("^(?:a |nham,? |sua |doi |cong |luong thuc nhan ).*\\d.*")
                 || f.matches(".+ co \\d.* thoi");
         if(!split && !refund && !edit || f.contains("#") || f.matches("^(sua|doi) (khoan (?!thu (?:nhat|hai|ba|[1-9]) )|lich |ghi chu ).*")) return null;

@@ -41,12 +41,16 @@ public class VietnameseTimeParser {
     private static final String WD = "(?:thu\\s*([2-7])|thu\\s+(hai|ba|tu|nam|sau|bay)|t([2-7])|(chu\\s*nhat|cn))";
     private static final Pattern WD_TOKEN = Pattern.compile(B + WD + E);
     private static final Pattern WD_NEXT = Pattern.compile(
-            "(?:\\s*[,&/\\-]\\s*|\\s+va\\s+|\\s+)(?:" + B + WD + E + "|" + B + "([2-7])(?!\\d|:|\\s*(?:gio|h|g)(?![\\p{L}]))" + E + ")");
+            "(?:\\s*[,&/\\-]\\s*|\\s+va\\s+|\\s+)(?:" + B + WD + E + "|" + B + "([2-7])(?!\\d|:|\\s*(?:gio|h|g)(?![\\p{L}]))" + E + "|(?<=[ ,])(?:(hai|ba|tu|nam|sau|bay))"+E+")");
 
     private static final Pattern REMIND_BEFORE_1 = Pattern.compile(B + "nhac\\s+truoc\\s+(\\d{1,3})\\s*(phut|p|tieng|gio|h|ngay|tuan)" + E);
     private static final Pattern REMIND_BEFORE_2 = Pattern.compile(B + "truoc\\s+(\\d{1,3})\\s*(phut|tieng|ngay|tuan)" + E);
 
-    private static final Pattern REL_SAU = Pattern.compile(B + "sau\\s+(\\d{1,3})\\s*(phut|p|tieng|ngay|tuan|thang)(\\s+ruoi)?(?:\\s+nua)?" + E);
+    private static final Pattern REL_SAU = Pattern.compile(B + "sau\\s+(\\d{1,3})\\s*(phut|p|tieng|gio|h|ngay|tuan|thang)(\\s+ruoi)?(?:\\s+nua)?" + E);
+    private static final Pattern REL_COMBINED = Pattern.compile(B+"(sau )?(\\d{1,3}) *(?:tieng|gio|h) *(\\d{1,2}) *(?:phut|p)?( nua|nua)?"+E);
+    private static final Pattern INTERVAL = Pattern.compile(B+"(?:cu|moi|cach) (\\d{1,4}) *(phut|p|tieng|gio|h|ngay|tuan)(?: (?:mot lan|1 lan))?"+E);
+    private static final Pattern YEARLY = Pattern.compile(B+"(?:moi|hang) nam(?: vao)?"+E);
+    private static final Pattern START_ON = Pattern.compile(B+"(?:bat dau |ke )?tu (?:ngay )?(mai|hom nay|ngay kia|\\d{1,2}/\\d{1,2}(?:/\\d{4})?)"+E);
     private static final Pattern REL_NUA = Pattern.compile(B + "(\\d{1,3})\\s*(phut|p|tieng|gio|h|ngay|tuan|thang)(\\s+ruoi)?\\s+nua" + E);
     private static final Pattern REL_HALF = Pattern.compile(B + "(?:sau\\s+nua\\s+(?:tieng|gio)(?:\\s+nua)?|nua\\s+(?:tieng|gio)\\s+nua)" + E);
 
@@ -72,6 +76,9 @@ public class VietnameseTimeParser {
     private static final Pattern TIME_COLON = Pattern.compile(B + "(\\d{1,2}):(\\d{2})" + E);
     private static final Pattern TIME_HM = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)(?:\\s*(\\d{1,2})(?:\\s*(?:phut|p))?)?" + E);
     private static final Pattern TIME_LUC = Pattern.compile(B + "luc\\s+(\\d{1,2})" + E);
+    private static final String SLOT = "(\\d{1,2})(?:h|g| gio|:)(\\d{1,2})?(?: "+PERIOD+")?";
+    private static final Pattern SLOT_LIST = Pattern.compile(B+SLOT+"(?: *(?:,|va|&) *"+SLOT+")+"+E);
+    private static final Pattern SLOT_ITEM = Pattern.compile(SLOT);
     private static final Pattern PERIOD_AFTER = Pattern.compile("\\s*(?:buoi\\s+)?" + PERIOD + E);
     private static final Pattern PERIOD_BEFORE = Pattern.compile(B + "(?:buoi\\s+)?" + PERIOD + "(?:\\s+luc)?\\s*$");
     private static final Pattern PERIOD_ALONE = Pattern.compile(B + "(?:buoi\\s+)?" + PERIOD + E);
@@ -141,7 +148,7 @@ public class VietnameseTimeParser {
         }
         now = now.truncatedTo(ChronoUnit.MINUTES);
         LocalDate today = now.toLocalDate();
-        Ctx c = new Ctx(input.strip());
+        Ctx c = new Ctx(ReminderLanguage.normalize(input,today));
 
         markFillerPrefix(c);
 
@@ -156,17 +163,56 @@ public class VietnameseTimeParser {
             c.use(m);
         }
 
+        int interval=0;
+        LocalDate starts=null;
+        java.time.MonthDay annual=null;
+        m=c.find(INTERVAL, x -> true);
+        if(m!=null) {
+            interval=Math.toIntExact(toDuration(Integer.parseInt(m.group(1)),m.group(2)).toMinutes());
+            if(interval<=0 || before!=null && before.toMinutes()>=interval) return invalid(c);
+            c.use(m);
+        }
+        m=c.find(YEARLY,x->!c.accented || c.lower.substring(x.start(),x.end()).matches("(?:hàng|hằng|mỗi) năm.*"));
+        if(m!=null) {
+            c.use(m);
+            var md=c.find(DATE_SLASH,x->true);
+            if(md==null) md=c.find(DATE_TEXT,x->true);
+            if(md==null || md.group(3)!=null || interval>0) return invalid(c);
+            try {
+                annual=java.time.MonthDay.of(Integer.parseInt(md.group(2)), Integer.parseInt(md.group(1)));
+            } catch (DateTimeException ex) { return invalid(c); }
+            c.use(md);
+        }
+        m=c.find(START_ON,x->true);
+        if(m!=null) {
+            String[] parts=m.group(1).split("/");
+            starts=switch(m.group(1)) {
+                case "mai" -> today.plusDays(1);
+                case "hom nay" -> today;
+                case "ngay kia" -> today.plusDays(2);
+                default -> safeDate(parts.length==3?Integer.parseInt(parts[2]):today.getYear(),
+                        Integer.parseInt(parts[1]),Integer.parseInt(parts[0]));
+            };
+            if(starts==null) return invalid(c);
+            if(parts.length==2 && starts.isBefore(today)) starts=starts.plusYears(1);
+            c.use(m);
+        }
+
         // 2. Khoảng thời gian tương đối: "30 phút nữa", "sau 3 ngày"
         LocalDateTime exact = null;
         LocalDate date = null;
         boolean weekdayImplicit = false;
-        boolean yearImplicit = false;
-        m = c.find(REL_HALF, x -> true);
-        if (m != null) {
+        m=c.find(REL_COMBINED, x->x.group(1)!=null ? relativeAfter(c,x) : x.group(4)!=null);
+        if (m!=null) {
+            int minutes=Integer.parseInt(m.group(3));
+            if(minutes>=60) return invalid(c);
+            exact=now.plusHours(Integer.parseInt(m.group(2))).plusMinutes(minutes);
+            c.use(m);
+        } else if ((m = c.find(REL_HALF, x -> true)) != null) {
             exact = now.plusMinutes(30);
             c.use(m);
         } else {
-            m = c.find(REL_SAU, x -> true);
+            m = c.find(REL_SAU, x -> relativeAfter(c,x));
             if (m == null) {
                 m = c.find(REL_NUA, x -> true);
             }
@@ -187,12 +233,13 @@ public class VietnameseTimeParser {
         }
 
         // 3. Lặp lại
-        Recurrence.Freq freq = null;
+        Recurrence.Freq freq = interval>0 ? Recurrence.Freq.INTERVAL : annual!=null ? Recurrence.Freq.YEARLY : null;
+        if(exact!=null && (freq!=null || !exact.isAfter(now))) return invalid(c);
         Set<DayOfWeek> days = EnumSet.noneOf(DayOfWeek.class);
         int monthDay = 0;
         Period period = null;
 
-        if (exact == null) {
+        if (exact == null && freq == null) {
             m = c.find(MONTHLY_1, x -> c.accentOk(x, 2));
             if (m != null) {
                 monthDay = Integer.parseInt(m.group(1));
@@ -202,7 +249,8 @@ public class VietnameseTimeParser {
                     monthDay = Integer.parseInt(m.group(2));
                 }
             }
-            if (m != null && monthDay >= 1 && monthDay <= 31) {
+            if (m!=null && (monthDay<1 || monthDay>31)) return invalid(c);
+            if (m != null) {
                 freq = Recurrence.Freq.MONTHLY;
                 c.use(m);
             } else {
@@ -261,6 +309,7 @@ public class VietnameseTimeParser {
             }
         }
 
+        if(starts!=null && freq==null && date==null) date=starts;
         // 4. Ngày cụ thể
         if (exact == null && freq == null && date == null) {
             m = c.find(DATE_TEXT, x -> true);
@@ -275,10 +324,16 @@ public class VietnameseTimeParser {
                     y += 2000;
                 }
                 LocalDate candidate = safeDate(y == null ? today.getYear() : y, mo, d);
+                if (candidate==null && y==null && mo==2 && d==29) {
+                    for(int i=1;i<=8 && candidate==null;i++) candidate=safeDate(today.getYear()+i,mo,d);
+                }
+                if(candidate==null) return invalid(c);
                 if (candidate != null) {
                     if (y == null && candidate.isBefore(today)) {
-                        candidate = safeDate(today.getYear() + 1, mo, d);
-                        yearImplicit = true;
+                        for(int i=1;i<=8;i++) {
+                            candidate=safeDate(today.getYear()+i,mo,d);
+                            if(candidate!=null) break;
+                        }
                     }
                     date = candidate;
                     c.use(m);
@@ -289,6 +344,7 @@ public class VietnameseTimeParser {
             m = c.find(DAY_ONLY, x -> true);
             if (m != null) {
                 int d = Integer.parseInt(m.group(1));
+                if(d==0 || d>31) return invalid(c);
                 LocalDate candidate = null;
                 YearMonth ym = YearMonth.from(today);
                 for (int i = 0; i < 12 && candidate == null; i++) {
@@ -340,6 +396,8 @@ public class VietnameseTimeParser {
         if (exact == null && freq == null && date == null) {
             m = c.find(DAY_WORD, x -> {
                 String word = x.group(2).replaceAll("\\s+", " ");
+                if (word.equals("mai") && c.original.startsWith("Mai",x.start(2))
+                        && c.folded.substring(0,x.start(2)).matches("(?s).*\\b(?:goi|cho|gap|chi|ban|co|em|don|voi|cua)\\s+$")) return false;
                 if (x.group(1) != null && !c.accentOk(x, 1)) {
                     return false;
                 }
@@ -385,6 +443,19 @@ public class VietnameseTimeParser {
         }
 
         // 8. Giờ
+        List<LocalTime> slots=new java.util.ArrayList<>();
+        m=c.find(SLOT_LIST,x->true);
+        if(m!=null) {
+            if(freq!=Recurrence.Freq.DAILY || period!=null) return invalid(c);
+            var items=SLOT_ITEM.matcher(m.group());
+            while(items.find()) {
+                String minutes=items.group(2)==null?"0":items.group(2);
+                if(!validHm(items.group(1),minutes)) return invalid(c);
+                int h=adjust(Integer.parseInt(items.group(1)),items.group(3)==null?null:Period.of(items.group(3)))[0];
+                slots.add(LocalTime.of(h,Integer.parseInt(minutes)));
+            }
+            c.use(m);
+        }
         int hour = -1;
         int minute = 0;
         if (exact == null) {
@@ -412,9 +483,8 @@ public class VietnameseTimeParser {
             }
             if (t != null) {
                 c.use(t);
-                if (period == null) {
-                    period = adjacentPeriod(c, t.start(), t.end());
-                }
+                Period adjacent = adjacentPeriod(c, t.start(), t.end());
+                if (period == null) period = adjacent;
             }
         }
 
@@ -429,6 +499,15 @@ public class VietnameseTimeParser {
         }
 
         String content = c.content();
+        if (c.find(TIME_HM,x->true)!=null || c.find(TIME_COLON,x->true)!=null ||
+                c.find(INTERVAL,x->true)!=null || freq!=null && ChatLanguage.fold(content)
+                    .matches(".*\\b(?:tru thu|tru chu nhat|den het|cho den|am lich|lich am)\\b.*")) return invalid(c);
+        if(!slots.isEmpty()) {
+            var rule=Recurrence.dailyAt(slots);
+            if(rule.encode().length()>100 || hour>=0) return invalid(c);
+            var boundary=starts!=null && starts.isAfter(today)?starts.atStartOfDay().minusMinutes(1):now;
+            return new ParseResult(rule.nextAfter(boundary),rule,before,content,false,null);
+        }
 
         // ===== Ghép kết quả =====
         if (exact != null) {
@@ -452,8 +531,20 @@ public class VietnameseTimeParser {
         }
 
         if (freq != null) {
-            Recurrence rec = new Recurrence(freq, days, monthDay, time);
-            return new ParseResult(rec.nextAfter(now), rec, before, content, defaulted, null);
+            LocalDateTime boundary=starts!=null && starts.isAfter(today) ? starts.atStartOfDay().minusMinutes(1) : now;
+            Recurrence rec;
+            if (interval>0) {
+                LocalDateTime first;
+                if (hour<0 && period==null && starts==null) {
+                    first=now.plusMinutes(interval);
+                    defaulted=false;
+                } else if(starts!=null) first=starts.atTime(time);
+                else if(interval>=1440 && interval%1440==0) first=today.plusDays(interval/1440).atTime(time);
+                else first=today.atTime(time);
+                rec=Recurrence.interval(first,interval);
+            } else if (annual!=null) rec=Recurrence.yearly(annual,time);
+            else rec = new Recurrence(freq, days, monthDay, time);
+            return new ParseResult(rec.nextAfter(boundary), rec, before, content, defaulted, null);
         }
 
         if (date == null) {
@@ -479,6 +570,15 @@ public class VietnameseTimeParser {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private static ParseResult invalid(Ctx c) {
+        return ParseResult.fail(ParseResult.Error.INVALID,c.original);
+    }
+
+    private static boolean relativeAfter(Ctx c, MatchResult m) {
+        return c.lower.startsWith("sau",m.start()) &&
+                !c.lower.substring(0,m.start()).matches("(?s).*\\b(?:tuần|tuan|thứ|thu|tháng|thang|năm)\\s+$");
+    }
 
     /** Bỏ qua "nhắc tôi", "nhớ giùm mình"… ở đầu câu (để "tôi" không bị hiểu thành "tối"). */
     private static void markFillerPrefix(Ctx c) {
@@ -519,7 +619,10 @@ public class VietnameseTimeParser {
             if (!next.lookingAt() || !c.isFree(end, next.end()) || !weekdayAccentOk(c, end, next.end())) {
                 break;
             }
-            if (next.group(5) != null) {
+            if (next.group(6) != null) {
+                if (!next.group().matches("(?s).*[,/&-].*|.*\\bva\\b.*")) break;
+                days.add(DayOfWeek.of(List.of("hai","ba","tu","nam","sau","bay").indexOf(next.group(6))+1));
+            } else if (next.group(5) != null) {
                 days.add(DayOfWeek.of(Integer.parseInt(next.group(5)) - 1));
             } else {
                 days.add(weekday(next.toMatchResult(), 0));
@@ -581,7 +684,8 @@ public class VietnameseTimeParser {
         Matcher bef = PERIOD_BEFORE.matcher(c.folded).region(0, start)
                 .useTransparentBounds(true).useAnchoringBounds(true);
         if (bef.find() && c.isFree(bef.start(), start) && c.accentOk(bef.toMatchResult(), 1)) {
-            c.use(bef.start(), start);
+            if (!c.folded.substring(0,bef.start(1)).matches("(?s).*\\b(?:an|bua|com|do an|suat an)\\s+$"))
+                c.use(bef.start(), start);
             return Period.of(bef.group(1));
         }
         return null;

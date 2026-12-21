@@ -130,6 +130,51 @@ class WebFlowTest extends FlowTestBase {
     }
 
     @Test
+    void debtReportsAreReadOnlyAndKeepBothDirections() throws Exception {
+        String token=login(chat);
+        say(chat,"vay Nam 1tr");
+        say(chat,"Nam mượn tôi 500k");
+        say(chat,"Nam trả tôi 100k");
+        call(token,post("/api/app/ask").content("{\"text\":\"tôi vay của ai?\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Tổng nợ 1.000.000 đ")));
+        call(token,post("/api/app/ask").content("{\"text\":\"tháng này đã thu hồi nợ bao nhiêu?\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Nam · 100.000 đ")));
+        call(token,post("/api/app/ask").content("{\"text\":\"Nam trả tôi 200k\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("chỉ tra cứu")));
+        call(token,post("/api/app/ask").content("{\"text\":\"Nam còn thiếu tôi bn?\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("400.000 đ")));
+    }
+
+    @Test
+    void expenseDetailsAndCategoryFollowUp() throws Exception {
+        String token=login(chat);
+        say(chat,"đổ xăng 90k");
+        say(chat,"gửi xe 10k");
+        call(token,get("/api/app/finance"))
+                .andExpect(jsonPath("$.expenseCategories").isArray())
+                .andExpect(jsonPath("$.entries[0].category").value("Đi lại"))
+                .andExpect(jsonPath("$.entries[0].subcategory").value("Gửi xe"));
+        call(token,post("/api/app/ask").content("{\"text\":\"tiền xăng tháng này\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Tổng chi 90.000 đ")));
+        call(token,post("/api/app/ask").content("{\"text\":\"còn gửi xe?\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Tổng chi 10.000 đ")));
+    }
+
+    @Test
+    void askFollowsIncomeSource() throws Exception {
+        String token=login(chat);
+        say(chat,"chạy Grab 220k");
+        say(chat,"chạy Shopee 510k");
+        say(chat,"hôm qua chạy Grab 100k");
+        call(token,post("/api/app/ask").content("{\"text\":\"thu shoppe hôm nay\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Tổng thu 510.000 đ")));
+        call(token,post("/api/app/ask").content("{\"text\":\"còn Grab thì sao?\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Tổng thu 220.000 đ")));
+        call(token,post("/api/app/ask").content("{\"text\":\"còn hôm qua?\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("Tổng thu 100.000 đ")));
+    }
+
+    @Test
     void askFollowsReadOnlyReport() throws Exception {
         String t=login(chat);
         say(chat,"ăn sáng 50k");
@@ -305,6 +350,19 @@ class WebFlowTest extends FlowTestBase {
     // ------------------------------------------------------------------ nhắc việc + lịch
 
     @Test
+    void calendarIncludesEveryIntervalAndSlot() throws Exception {
+        String t=login(chat);
+        call(t,post("/api/app/reminders").content("{\"text\":\"cứ 2 tiếng đứng dậy\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.recurrence").value("mỗi 2 giờ"));
+        call(t,post("/api/app/reminders").content("{\"text\":\"mỗi ngày 7h và 21h đọc sách\"}"))
+                .andExpect(status().isOk());
+        call(t,get("/api/app/calendar?from=2026-12-15&to=2026-12-15"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(7));
+        call(t,get("/api/app/calendar?from=2026-12-16&to=2026-12-22"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(98));
+    }
+
+    @Test
     void remindersAndCalendar() throws Exception {
         String t = login(chat);
         String created = call(t, post("/api/app/reminders").content("{\"text\":\"mai 8h nộp bài\"}"))
@@ -352,6 +410,18 @@ class WebFlowTest extends FlowTestBase {
     }
 
     // ------------------------------------------------------------------ ghi chú + trợ lý
+
+    @Test
+    void noteLookupOnWebUsesTheSameAliasesAndAvoidsFinancialReports() throws Exception {
+        String token=login(chat);
+        say(chat,"ghi nhanh mã đơn hàng Shopee SP-987");
+        say(chat,"ghi: tiền điện tháng này dự kiến 450k");
+        call(token,get("/api/app/notes").param("q","mã ĐH Shopee"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].content").value("mã đơn hàng Shopee SP-987"));
+        call(token,post("/api/app/ask").content("{\"text\":\"tìm ghi chú tiền điện tháng này\"}"))
+                .andExpect(jsonPath("$.texts[0]").value(org.hamcrest.Matchers.containsString("450k")));
+    }
 
     @Test
     void notesSearchAndAskWithoutAi() throws Exception {
