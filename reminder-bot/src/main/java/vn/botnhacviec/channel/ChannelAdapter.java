@@ -1,6 +1,6 @@
 package vn.botnhacviec.channel;
 
-import vn.botnhacviec.user.ChannelAccount;
+import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Instant;
 import java.util.Optional;

@@ -3,13 +3,18 @@ package vn.botnhacviec;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import vn.botnhacviec.channel.*;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.scheduler.DailyDigestJob;
-import vn.botnhacviec.support.*;
-import vn.botnhacviec.assistant.NoteService;
+import vn.botnhacviec.briefing.service.BriefingService;
+import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.note.service.NoteService;
+import vn.botnhacviec.support.FakeChannelAdapter;
+import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.MutableClock;
+
 import java.time.*;
 import java.util.*;
+
 import static org.assertj.core.api.Assertions.*;
 
 class PersonalDialogueTest extends FlowTestBase {
@@ -17,7 +22,7 @@ class PersonalDialogueTest extends FlowTestBase {
     @Autowired FakeChannelAdapter tg;
     @Autowired MutableClock clock;
     @Autowired JdbcTemplate db;
-    @Autowired DailyDigestJob digest;
+    @Autowired BriefingService digest;
     @Autowired NoteService notes;
     String chat;
 

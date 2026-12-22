@@ -1,8 +1,8 @@
 package vn.botnhacviec.conversation.utils;
 
 import vn.botnhacviec.conversation.constants.PlainTalkMessages;
-import vn.botnhacviec.parser.ChatLanguage;
-import vn.botnhacviec.parser.TextNormalizer;
+import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.TextNormalizer;
 
 import java.util.Optional;
 

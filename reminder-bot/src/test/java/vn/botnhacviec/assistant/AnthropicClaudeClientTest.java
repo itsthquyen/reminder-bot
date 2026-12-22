@@ -6,6 +6,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.note.client.AnthropicClaudeClient;
 
 import java.io.OutputStream;
 import java.net.InetSocketAddress;

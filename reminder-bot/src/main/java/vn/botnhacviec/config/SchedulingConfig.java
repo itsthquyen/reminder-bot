@@ -2,34 +2,34 @@ package vn.botnhacviec.config;
 
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import vn.botnhacviec.channel.zalo.ZaloTokenService;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.SchedulingConfigurer;
 import org.springframework.scheduling.config.FixedDelayTask;
 import org.springframework.scheduling.config.ScheduledTaskRegistrar;
-import vn.botnhacviec.scheduler.DailyDigestJob;
-import vn.botnhacviec.scheduler.ReminderScheduler;
-import vn.botnhacviec.scheduler.TeamJobs;
+import vn.botnhacviec.briefing.service.BriefingService;
+import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.reminder.job.ReminderDispatchJob;
+import vn.botnhacviec.team.service.TeamSummaryService;
 
 import java.time.Duration;
 
 /**
  * Đăng ký các việc chạy định kỳ. Tắt bằng {@code app.scheduler.enabled=false} (test dùng cách này
- * để tự gọi {@link ReminderScheduler#tick()}).
+ * để tự gọi {@link ReminderDispatchJob#tick()}).
  */
 @Configuration
 @EnableScheduling
 @ConditionalOnProperty(name = "app.scheduler.enabled", havingValue = "true", matchIfMissing = true)
 public class SchedulingConfig implements SchedulingConfigurer {
 
-    private final ReminderScheduler reminderScheduler;
-    private final DailyDigestJob digestJob;
-    private final TeamJobs teamJobs;
+    private final ReminderDispatchJob reminderScheduler;
+    private final BriefingService digestJob;
+    private final TeamSummaryService teamJobs;
     private final AppProperties props;
     private final ObjectProvider<ZaloTokenService> zaloTokens;
 
-    public SchedulingConfig(ReminderScheduler reminderScheduler, DailyDigestJob digestJob, TeamJobs teamJobs,
+    public SchedulingConfig(ReminderDispatchJob reminderScheduler, BriefingService digestJob, TeamSummaryService teamJobs,
                             AppProperties props, ObjectProvider<ZaloTokenService> zaloTokens) {
         this.reminderScheduler = reminderScheduler;
         this.digestJob = digestJob;

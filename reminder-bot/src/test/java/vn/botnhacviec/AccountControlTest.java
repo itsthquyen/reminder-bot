@@ -1,25 +1,32 @@
 package vn.botnhacviec;
 
+import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import vn.botnhacviec.account.service.PersonalDataService;
+import vn.botnhacviec.account.service.WebAuthService;
+import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.common.exception.ApiException;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.note.service.NoteService;
+import vn.botnhacviec.support.FakeChannelAdapter;
+import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.MutableClock;
+import vn.botnhacviec.team.service.TeamService;
+import vn.botnhacviec.user.service.UserService;
+
 import java.io.ByteArrayInputStream;
 import java.time.*;
 import java.util.*;
 import java.util.zip.ZipInputStream;
 import javax.sql.DataSource;
-
-import org.junit.jupiter.api.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.http.MediaType;
-import vn.botnhacviec.assistant.NoteService;
-import vn.botnhacviec.channel.*;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.support.*;
-import vn.botnhacviec.user.UserService;
-import vn.botnhacviec.web.*;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -36,8 +43,8 @@ class AccountControlTest extends FlowTestBase {
     @Autowired ConversationService bot;
     @Autowired NoteService notes;
     @Autowired FakeChannelAdapter tg;
-    @Autowired vn.botnhacviec.team.TeamService team;
-    @Autowired PersonalData personal;
+    @Autowired TeamService team;
+    @Autowired PersonalDataService personal;
     @Autowired DataSource source;
     JdbcTemplate db;
     String chat, token;

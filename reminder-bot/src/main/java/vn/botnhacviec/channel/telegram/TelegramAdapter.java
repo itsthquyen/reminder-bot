@@ -123,7 +123,7 @@ public class TelegramAdapter implements ChannelAdapter {
                 || "localhost".equalsIgnoreCase(host) || "127.0.0.1".equals(host) || "[::1]".equals(host);
     }
 
-    static Map<String, Object> keyboard(OutgoingMessage m) {
+    public static Map<String, Object> keyboard(OutgoingMessage m) {
         String link = m.dashboardLink();
         if (link != null) {
             Map<String, Object> button = localLink(link)
@@ -147,7 +147,7 @@ public class TelegramAdapter implements ChannelAdapter {
         return Map.of("inline_keyboard", rows);
     }
 
-    static ChannelException translate(TelegramApiException e) {
+    public static ChannelException translate(TelegramApiException e) {
         String msg = e.getMessage() == null ? "" : e.getMessage().toLowerCase(Locale.ROOT);
         if (e.isNetwork() || e.errorCode() == 429 || e.errorCode() >= 500) {
             return new ChannelException(ChannelException.Kind.TEMPORARY, e.getMessage(), e);

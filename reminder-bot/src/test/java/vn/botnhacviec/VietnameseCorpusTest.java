@@ -4,11 +4,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import tools.jackson.databind.ObjectMapper;
-import vn.botnhacviec.assistant.CryptoService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.support.*;
+import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.support.FakeChannelAdapter;
+import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.MutableClock;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;

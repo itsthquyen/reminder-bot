@@ -1,13 +1,17 @@
 package vn.botnhacviec.spending;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import vn.botnhacviec.debt.utils.DebtLanguage;
+import vn.botnhacviec.expense.utils.SpendingText;
+import vn.botnhacviec.language.utils.NaturalVietnamese;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.stream.Stream;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
-import vn.botnhacviec.parser.NaturalVietnamese;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 class DebtLanguageTest {

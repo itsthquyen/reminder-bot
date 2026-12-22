@@ -1,5 +1,6 @@
 package vn.botnhacviec.channel.zalo;
 
+import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
@@ -10,6 +11,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
+import vn.botnhacviec.channel.zalo.rest.ZaloWebhookController;
+import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 
@@ -28,23 +32,23 @@ public class ZaloConfig {
     }
 
     @Bean
-    ZaloApiClient zaloApiClient(RestClient.Builder builder, AppProperties props) {
+    public ZaloApiClient zaloApiClient(RestClient.Builder builder, AppProperties props) {
         AppProperties.Zalo z = props.zalo();
         return new ZaloApiClient(builder, z.apiUrl(), z.oauthUrl(), z.appId(), z.appSecret());
     }
 
     @Bean
-    ZaloTokenService zaloTokenService(PlatformTokenRepository repo, ZaloApiClient api, TimeProvider time,
+    public ZaloTokenService zaloTokenService(PlatformTokenRepository repo, ZaloApiClient api, TimeProvider time,
                                       TransactionTemplate tx) {
-        return new ZaloTokenService(repo, api, time, tx);
+        return new ZaloTokenServiceImpl(repo, api, time, tx);
     }
 
     @Bean
-    ZaloAdapter zaloAdapter(ZaloApiClient api, ZaloTokenService tokens, AppProperties props) {
+    public ZaloAdapter zaloAdapter(ZaloApiClient api, ZaloTokenService tokens, AppProperties props) {
         return new ZaloAdapter(api, tokens, props.zalo().messagingWindow());
     }
 
-    static class OnZaloActive implements Condition {
+    public static class OnZaloActive implements Condition {
         @Override
         public boolean matches(ConditionContext ctx, AnnotatedTypeMetadata md) {
             var env = ctx.getEnvironment();

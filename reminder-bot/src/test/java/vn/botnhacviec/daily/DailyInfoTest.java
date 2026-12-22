@@ -1,13 +1,16 @@
 package vn.botnhacviec.daily;
 
+import vn.botnhacviec.daily.service.impl.DailyInfoServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
-import vn.botnhacviec.support.MutableClock;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.daily.service.DailyInfoService;
+import vn.botnhacviec.daily.utils.NewsFeedParser;
+import vn.botnhacviec.support.MutableClock;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -16,10 +19,10 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
-import static org.hamcrest.Matchers.containsString;
 
 class DailyInfoTest {
     private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
@@ -30,7 +33,7 @@ class DailyInfoTest {
 
     private final JdbcTemplate db;
     private final MockRestServiceServer server;
-    private final DailyInfo info;
+    private final DailyInfoService info;
 
     DailyInfoTest() {
         db = new JdbcTemplate(new DriverManagerDataSource("jdbc:h2:mem:daily-" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1", "sa", ""));
@@ -39,7 +42,7 @@ class DailyInfoTest {
         RestClient.Builder builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).ignoreExpectOrder(true).build();
         var clock = new MutableClock(Instant.parse("2026-12-22T00:00:00Z"));
-        info = new DailyInfo(builder.build(), db, new TimeProvider(clock), true,
+        info = new DailyInfoServiceImpl(builder.build(), db, new TimeProvider(clock), true,
                 "https://weather.test/f", "https://geo.test/s", "https://news.test/rss");
     }
 
@@ -84,7 +87,7 @@ class DailyInfoTest {
     void topicNewsUsesItsOwnFeed() {
         RestClient.Builder builder = RestClient.builder();
         var feeds = MockRestServiceServer.bindTo(builder).ignoreExpectOrder(true).build();
-        var real = new DailyInfo(builder.build(), db, new TimeProvider(new MutableClock(Instant.parse("2026-12-22T00:00:00Z"))), true,
+        var real = new DailyInfoServiceImpl(builder.build(), db, new TimeProvider(new MutableClock(Instant.parse("2026-12-22T00:00:00Z"))), true,
                 "https://weather.test/f", "https://geo.test/s", "https://dantri.test/rss/home.rss");
         feeds.expect(requestTo("https://dantri.test/rss/the-thao.rss")).andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
         feeds.expect(requestTo("https://dantri.test/rss/home.rss")).andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
@@ -109,6 +112,6 @@ class DailyInfoTest {
     @Test
     void feedWithDoctypeIsRejected() {
         String evil = "<?xml version=\"1.0\"?><!DOCTYPE rss [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><rss/>";
-        assertThatThrownBy(() -> DailyInfo.parse(evil.getBytes(StandardCharsets.UTF_8))).hasMessageContaining("DOCTYPE");
+        assertThatThrownBy(() -> NewsFeedParser.parse(evil.getBytes(StandardCharsets.UTF_8))).hasMessageContaining("DOCTYPE");
     }
 }

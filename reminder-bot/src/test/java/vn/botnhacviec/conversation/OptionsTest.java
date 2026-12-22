@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
 import vn.botnhacviec.support.MutableClock;

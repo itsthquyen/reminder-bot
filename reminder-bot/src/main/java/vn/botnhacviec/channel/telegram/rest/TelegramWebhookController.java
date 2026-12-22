@@ -1,0 +1,52 @@
+package vn.botnhacviec.channel.telegram.rest;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Conditional;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RestController;
+import vn.botnhacviec.channel.telegram.TelegramConfig;
+import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
+import vn.botnhacviec.channel.telegram.TelegramUpdateHandler;
+import vn.botnhacviec.config.AppProperties;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.concurrent.ExecutorService;
+
+/**
+ * Nhận update qua webhook (chạy trên server có HTTPS). Chỉ được tạo khi có token và {@code TELEGRAM_MODE=webhook}.
+ * Mọi request phải có header secret đúng, nếu không trả 403.
+ */
+@RestController
+@Conditional({TelegramConfig.OnTelegramActive.class, TelegramConfig.OnWebhook.class})
+public class TelegramWebhookController {
+
+    public static final String PATH = "/webhook/telegram";
+    private static final String SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token";
+
+    private final TelegramUpdateHandler handler;
+    private final ExecutorService executor;
+    private final byte[] secret;
+
+    public TelegramWebhookController(TelegramUpdateHandler handler,
+                                     @Qualifier("messageExecutor") ExecutorService executor,
+                                     AppProperties props) {
+        this.handler = handler;
+        this.executor = executor;
+        this.secret = props.telegram().webhookSecret().getBytes(StandardCharsets.UTF_8);
+    }
+
+    @PostMapping(PATH)
+    public ResponseEntity<Void> receive(@RequestHeader(value = SECRET_HEADER, required = false) String header,
+                                        @RequestBody Update update) {
+        if (header == null || !MessageDigest.isEqual(secret, header.getBytes(StandardCharsets.UTF_8))) {
+            return ResponseEntity.status(403).build();
+        }
+        // Trả 200 ngay, xử lý ở luồng khác để Telegram không gửi lại
+        executor.submit(() -> handler.handle(update));
+        return ResponseEntity.ok().build();
+    }
+}

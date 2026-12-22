@@ -1,32 +1,11 @@
 package vn.botnhacviec;
 
-import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import vn.botnhacviec.assistant.CryptoService;
-import vn.botnhacviec.channel.Channel;
-import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.parser.ChatLanguage;
-import vn.botnhacviec.support.FakeChannelAdapter;
-import vn.botnhacviec.support.FlowTestBase;
-import vn.botnhacviec.support.MutableClock;
 
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

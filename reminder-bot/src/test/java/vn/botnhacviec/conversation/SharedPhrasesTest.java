@@ -2,6 +2,7 @@ package vn.botnhacviec.conversation;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import vn.botnhacviec.conversation.utils.PhraseMasker;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -19,6 +20,6 @@ class SharedPhrasesTest {
             "lương 15.000.000 đ tháng 12 | lương 15.000.000 đ tháng 12",
     })
     void hidesContactsAndNamesButKeepsMoneyAndTime(String raw, String masked) {
-        assertThat(SharedPhrases.mask(raw)).isEqualTo(masked);
+        assertThat(PhraseMasker.mask(raw)).isEqualTo(masked);
     }
 }

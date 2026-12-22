@@ -34,7 +34,7 @@ public class ZaloApiClient {
     }
 
     /** Dùng trong test: giữ nguyên request factory của builder (vd MockRestServiceServer). */
-    ZaloApiClient(RestClient.Builder builder, String apiUrl, String oauthUrl, String appId, String appSecret,
+    public ZaloApiClient(RestClient.Builder builder, String apiUrl, String oauthUrl, String appId, String appSecret,
                   boolean ignored) {
         this.api = builder.clone().baseUrl(apiUrl).build();
         this.oauth = builder.clone().baseUrl(oauthUrl).build();
@@ -50,10 +50,10 @@ public class ZaloApiClient {
         return builder.clone().requestFactory(factory);
     }
 
-    static final int MAX_IMAGE = 10_485_760;
+    public static final int MAX_IMAGE = 10_485_760;
 
     /** Chỉ tải từ máy chủ ảnh của Zalo, để địa chỉ lạ không khiến máy chủ gọi ra ngoài. */
-    static boolean trustedImageUrl(String url) {
+    public static boolean trustedImageUrl(String url) {
         try {
             var uri = java.net.URI.create(url);
             String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(java.util.Locale.ROOT);

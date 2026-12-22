@@ -1,16 +1,21 @@
 package vn.botnhacviec;
 
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.time.*;
-import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import tools.jackson.databind.ObjectMapper;
-import vn.botnhacviec.channel.*;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.support.*;
+import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.support.FakeChannelAdapter;
+import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.MutableClock;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.time.*;
+import java.util.*;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 class DialogueRegressionTest extends FlowTestBase {

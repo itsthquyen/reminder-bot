@@ -11,8 +11,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.channel.telegram.rest.TelegramWebhookController;
 import vn.botnhacviec.config.AppProperties;
-import vn.botnhacviec.conversation.ConversationService;
+import vn.botnhacviec.conversation.service.ConversationService;
 
 import java.util.List;
 import java.util.Map;
@@ -30,7 +31,7 @@ public class TelegramConfig {
     private static final String SECRET_CHARS = "[A-Za-z0-9_-]{16,256}";
 
     /** Menu lệnh hiện trong Telegram (tự đăng ký khi khởi động). */
-    static final List<Map<String, String>> COMMANDS = List.of(
+    public static final List<Map<String, String>> COMMANDS = List.of(
             Map.of("command", "menu", "description", "Bảng nút bấm nhanh"),
             Map.of("command", "list", "description", "Xem việc sắp tới"),
             Map.of("command", "xoa", "description", "Xóa nhắc, vd: /xoa 2"),
@@ -70,29 +71,29 @@ public class TelegramConfig {
     }
 
     @Bean
-    TelegramApiClient telegramApiClient(RestClient.Builder builder) {
+    public TelegramApiClient telegramApiClient(RestClient.Builder builder) {
         return new TelegramApiClient(builder, props.telegram().apiUrl(), props.telegram().token());
     }
 
     @Bean
-    TelegramAdapter telegramAdapter(TelegramApiClient api) {
+    public TelegramAdapter telegramAdapter(TelegramApiClient api) {
         return new TelegramAdapter(api);
     }
 
     @Bean
-    TelegramUpdateHandler telegramUpdateHandler(ConversationService conversation) {
+    public TelegramUpdateHandler telegramUpdateHandler(ConversationService conversation) {
         return new TelegramUpdateHandler(conversation);
     }
 
     @Bean
     @Conditional(OnPolling.class)
-    TelegramPoller telegramPoller(TelegramApiClient api, TelegramUpdateHandler handler) {
+    public TelegramPoller telegramPoller(TelegramApiClient api, TelegramUpdateHandler handler) {
         return new TelegramPoller(api, handler);
     }
 
     /** Khi app sẵn sàng: kiểm tra token, đăng ký menu lệnh, (webhook) đăng ký URL với Telegram. */
     @EventListener(ApplicationReadyEvent.class)
-    void onReady(ApplicationReadyEvent e) {
+    public void onReady(ApplicationReadyEvent e) {
         TelegramApiClient api = e.getApplicationContext().getBean(TelegramApiClient.class);
         try {
             var me = api.getMe();
@@ -115,7 +116,7 @@ public class TelegramConfig {
 
     // ------------------------------------------------------------------ điều kiện bật
 
-    static class OnTelegramActive implements Condition {
+    public static class OnTelegramActive implements Condition {
         private static final AtomicBoolean WARNED = new AtomicBoolean();
 
         @Override
@@ -131,14 +132,14 @@ public class TelegramConfig {
         }
     }
 
-    static class OnWebhook implements Condition {
+    public static class OnWebhook implements Condition {
         @Override
         public boolean matches(ConditionContext ctx, AnnotatedTypeMetadata md) {
             return "webhook".equalsIgnoreCase(ctx.getEnvironment().getProperty("app.telegram.mode", "polling"));
         }
     }
 
-    static class OnPolling implements Condition {
+    public static class OnPolling implements Condition {
         @Override
         public boolean matches(ConditionContext ctx, AnnotatedTypeMetadata md) {
             return !new OnWebhook().matches(ctx, md);

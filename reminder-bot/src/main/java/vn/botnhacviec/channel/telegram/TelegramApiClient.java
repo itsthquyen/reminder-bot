@@ -72,7 +72,7 @@ public class TelegramApiClient {
     }
 
     // Giữ loại tệp cùng file_id để gửi lại bằng đúng phương thức Telegram.
-    static final String DOCUMENT = "document:";
+    public static final String DOCUMENT = "document:";
 
     /** Tải file người dùng gửi (bot tải được tối đa 20 MB). */
     public byte[] downloadFile(String fileId) {

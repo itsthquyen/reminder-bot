@@ -9,7 +9,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.conversation.ConversationService;
+import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
 import vn.botnhacviec.support.MutableClock;

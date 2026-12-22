@@ -4,7 +4,7 @@ import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;

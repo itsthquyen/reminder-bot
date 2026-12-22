@@ -1,16 +1,16 @@
 package vn.botnhacviec;
 
 import com.sun.net.httpserver.HttpServer;
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import vn.botnhacviec.assistant.CryptoService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
 import vn.botnhacviec.support.MutableClock;
@@ -18,8 +18,6 @@ import vn.botnhacviec.support.MutableClock;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -41,7 +39,7 @@ abstract class PhraseCheck extends FlowTestBase {
     @Autowired ConversationService bot;
     @Autowired FakeChannelAdapter tg;
     @Autowired MutableClock clock;
-    @Autowired vn.botnhacviec.scheduler.ReminderScheduler scheduler;
+    @Autowired ReminderDispatchJob scheduler;
 
     @DynamicPropertySource
     static void fakeWeatherAndNews(DynamicPropertyRegistry registry) throws Exception {

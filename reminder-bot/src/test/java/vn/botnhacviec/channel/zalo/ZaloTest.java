@@ -1,5 +1,6 @@
 package vn.botnhacviec.channel.zalo;
 
+import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.http.HttpMethod;
@@ -11,9 +12,14 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.zalo.constants.ZaloConstants;
+import vn.botnhacviec.channel.zalo.domain.PlatformToken;
+import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
+import vn.botnhacviec.channel.zalo.rest.ZaloOAuthController;
+import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.support.MutableClock;
-import vn.botnhacviec.user.ChannelAccount;
+import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -188,12 +194,12 @@ class ZaloTest {
         MutableClock clock = new MutableClock(Instant.parse("2026-12-15T00:00:00Z"));
         PlatformTokenRepository repo = Mockito.mock(PlatformTokenRepository.class);
         ZaloApiClient client = Mockito.mock(ZaloApiClient.class);
-        PlatformToken token = new PlatformToken(ZaloTokenService.NAME);
+        PlatformToken token = new PlatformToken(ZaloConstants.NAME);
         token.update("a1", "r1", clock.instant().plus(Duration.ofHours(10)), clock.instant());
-        Mockito.when(repo.lockByName(ZaloTokenService.NAME)).thenReturn(Optional.of(token));
-        Mockito.when(repo.findById(ZaloTokenService.NAME)).thenReturn(Optional.of(token));
+        Mockito.when(repo.lockByName(ZaloConstants.NAME)).thenReturn(Optional.of(token));
+        Mockito.when(repo.findById(ZaloConstants.NAME)).thenReturn(Optional.of(token));
         Mockito.when(client.refresh("r1")).thenReturn(new ZaloApiClient.TokenResponse("a2", "r2", 90000));
-        ZaloTokenService svc = new ZaloTokenService(repo, client, new TimeProvider(clock), new DirectTx());
+        ZaloTokenService svc = new ZaloTokenServiceImpl(repo, client, new TimeProvider(clock), new DirectTx());
 
         assertThat(svc.refreshIfNeeded()).isFalse(); // còn 10 giờ
         assertThat(svc.accessToken()).isEqualTo("a1");

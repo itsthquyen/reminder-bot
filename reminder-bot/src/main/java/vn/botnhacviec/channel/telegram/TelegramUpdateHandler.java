@@ -10,7 +10,7 @@ import vn.botnhacviec.channel.telegram.TelegramDtos.ChatMemberUpdated;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Message;
 import vn.botnhacviec.channel.telegram.TelegramDtos.MessageEntity;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
-import vn.botnhacviec.conversation.ConversationService;
+import vn.botnhacviec.conversation.service.ConversationService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +35,7 @@ public class TelegramUpdateHandler {
         }
     }
 
-    static Optional<IncomingMessage> toIncoming(Update u) {
+    public static Optional<IncomingMessage> toIncoming(Update u) {
         if (u.myChatMember() != null) {
             return botMembership(u.myChatMember());
         }
