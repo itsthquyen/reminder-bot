@@ -14,6 +14,7 @@ import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.note.service.AssistantService;
 
 import java.io.IOException;
@@ -29,16 +30,18 @@ public class AccountController {
 
     private final PasswordService passwords;
     private final ExpenseConversationService finance;
+    private final ExpenseReportService expenseReportService;
     private final AssistantService assistant;
     private final PhraseTeachingService coach;
     private final SharedPhraseService phrases;
     public AccountController(DataSource ds, AccountGuardService guard, PersonalDataService personal, PasswordService passwords,
-                             ExpenseConversationService finance,
+                             ExpenseConversationService finance, ExpenseReportService expenseReportService,
                              AssistantService assistant,
                              PhraseTeachingService coach,
                              SharedPhraseService phrases) {
         this.phrases=phrases;
         this.finance=finance;
+        this.expenseReportService = expenseReportService;
         this.assistant=assistant;
         this.coach=coach;
         this.passwords = passwords;
@@ -75,7 +78,7 @@ public class AccountController {
         db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id=?)",id);
         db.update("delete from pending_choice where account_id in (select id from channel_account where user_id=?)",id);
         db.queryForList("select id from channel_account where user_id=?",Long.class,id).forEach(coach::clear);
-        finance.forgetWeb(id);
+        expenseReportService.forgetWeb(id);
         assistant.clearMemory(id);
     }
 

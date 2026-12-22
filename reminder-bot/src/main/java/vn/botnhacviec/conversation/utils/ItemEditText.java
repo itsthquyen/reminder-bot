@@ -1,8 +1,10 @@
 package vn.botnhacviec.conversation.utils;
 
+import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
+import java.util.Optional;
 import java.util.regex.Pattern;
 
 public final class ItemEditText {
@@ -33,6 +35,27 @@ public final class ItemEditText {
             return original.substring(0, last.start()) + " " + value;
         }
         return value;
+    }
+
+    public static int position(String word, int size) {
+        if (word.startsWith("cuoi")) return size;
+        return switch (word.replaceFirst("^(thu|so) ", "")) {
+            case "dau", "dau tien", "nhat" -> 1;
+            case "hai" -> 2;
+            case "ba" -> 3;
+            case "tu", "bon" -> 4;
+            case "nam" -> 5;
+            case "sau" -> 6;
+            case "bay" -> 7;
+            case "tam" -> 8;
+            case "chin" -> 9;
+            case "muoi" -> 10;
+            default -> Integer.parseInt(word.substring(word.indexOf(' ') + 1));
+        };
+    }
+
+    public static Optional<OutgoingMessage> say(String body) {
+        return Optional.of(OutgoingMessage.of(body));
     }
 
     private ItemEditText() {

@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.utils;
 
-import vn.botnhacviec.conversation.service.impl.FollowUpServiceImpl;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -30,7 +29,7 @@ public final class EverydayText {
     }
 
     /** Số tiền duy nhất trong câu nếu ngoài nó chỉ còn từ đệm. */
-    public static String amountOnly(String s, FollowUpServiceImpl.Words fill, String more) {
+    public static String amountOnly(String s, FollowUpText.Words fill, String more) {
         String spoken = MoneyWords.expand(s);
         var m = Pattern.compile(AMT).matcher(ChatLanguage.fold(spoken));
         if (!m.find()) return null;
@@ -119,11 +118,11 @@ public final class EverydayText {
         } catch (DateTimeException e) { return null; }
     }
 
-    public static String labels(List<ExpenseConversationService.EntryView> entries) {
-        return String.join(", ", entries.stream().map(ExpenseConversationService.EntryView::label).toList());
+    public static String labels(List<EntryView> entries) {
+        return String.join(", ", entries.stream().map(EntryView::label).toList());
     }
 
-    public static ExpenseConversationService.EntryView byLabel(List<ExpenseConversationService.EntryView> latest, String key) {
+    public static EntryView byLabel(List<EntryView> latest, String key) {
         String k = key.strip();
         if (k.length() < 2) return null;
         var exact = latest.stream().filter(e -> ChatLanguage.fold(e.label()).equals(k)).toList();

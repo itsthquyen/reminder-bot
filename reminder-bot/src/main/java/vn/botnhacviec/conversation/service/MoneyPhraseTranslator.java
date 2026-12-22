@@ -11,10 +11,6 @@ public interface MoneyPhraseTranslator {
     /** Chữ nhận từ giọng nói: bỏ tiếng ngập ngừng, lấy số nói lại sau cùng, rồi dịch sang câu bot quen đọc. Nhiều khoản tiền thì mỗi khoản một dòng. */
     String heardAs(String raw, LocalDate today);
 
-    PhraseStep questions(AppUser user, long account, String s, String f, String low, LocalDate today);
-
-    PhraseStep biggest(long uid, long account, String when, LocalDate today);
-
     // ------------------------------------------------------------------ sửa khoản vừa ghi
     PhraseStep moneyEdits(AppUser user, long account, String s, String f, LocalDate today, boolean question);
 

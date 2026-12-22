@@ -11,8 +11,8 @@ import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.IncomeSource;
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.service.ExpenseBatchService;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.utils.MediaMoney;
 import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -141,11 +141,11 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     }
 
     @Override
-    public List<ExpenseConversationService.EntryView> lines(long uid,long account) {
+    public List<EntryView> lines(long uid,long account) {
         Draft d=live(uid,account);
         if(d==null) return List.of();
-        var out=new ArrayList<ExpenseConversationService.EntryView>();
-        for(Item i:d.items()) out.add(new ExpenseConversationService.EntryView(out.size()+1,crypto.decryptText(i.encrypted()),i.amount(),i.income(),i.day()));
+        var out=new ArrayList<EntryView>();
+        for(Item i:d.items()) out.add(new EntryView(out.size()+1,crypto.decryptText(i.encrypted()),i.amount(),i.income(),i.day()));
         return out;
     }
 

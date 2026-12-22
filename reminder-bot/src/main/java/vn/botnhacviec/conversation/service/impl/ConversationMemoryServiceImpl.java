@@ -12,7 +12,9 @@ import vn.botnhacviec.conversation.dto.WaitingReminder;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.utils.EverydayText;
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.reminder.dto.ReminderSent;
 
@@ -29,11 +31,13 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     private final TimeProvider time;
     private final ConversationFocusService focus;
     private final ExpenseConversationService spending;
+    private final ExpenseEntryService expenseEntryService;
 
-    public ConversationMemoryServiceImpl(TimeProvider time, ConversationFocusService focus, ExpenseConversationService spending) {
+    public ConversationMemoryServiceImpl(TimeProvider time, ConversationFocusService focus, ExpenseConversationService spending, ExpenseEntryService expenseEntryService) {
         this.time = time;
         this.focus = focus;
         this.spending = spending;
+        this.expenseEntryService = expenseEntryService;
     }
 
     @Override
@@ -91,7 +95,7 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     public TalkTopic topic(long account) { return focus.get(account, FocusSlot.TALK_TOPIC, TalkTopic.class); }
 
     @Override
-    public List<ExpenseConversationService.EntryView> batch(long account, List<ExpenseConversationService.EntryView> latest) {
+    public List<EntryView> batch(long account, List<EntryView> latest) {
         var b = focus.get(account, FocusSlot.RECORDED_BATCH, RecordedBatch.class);
         return b == null ? List.of() : latest.stream().filter(e -> b.ids().contains(e.id())).toList();
     }
@@ -119,7 +123,7 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     public void touchedBatch(long uid, long account, String reply) {
         var m = Pattern.compile("(?s)^Đã ghi (\\d{1,2}) khoản.*").matcher(reply);
         if (!m.matches()) return;
-        var ids = spending.latest(uid, Integer.parseInt(m.group(1))).stream().map(ExpenseConversationService.EntryView::id).toList();
+        var ids = expenseEntryService.latest(uid, Integer.parseInt(m.group(1))).stream().map(EntryView::id).toList();
         long now = time.now().getEpochSecond();
         focus.put(account, FocusSlot.RECORDED_BATCH, new RecordedBatch(ids), now + 1800);
         focus.clear(account, FocusSlot.TALK_TOPIC);

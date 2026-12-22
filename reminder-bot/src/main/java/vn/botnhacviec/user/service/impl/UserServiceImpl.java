@@ -11,6 +11,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.repository.ChatLessonRepository;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.note.repository.NoteRepository;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.team.repository.TaskRepository;
@@ -53,6 +54,7 @@ public class UserServiceImpl implements UserService {
     private final ChatLessonRepository lessons;
     private final AccountGuardService guard;
     private final ExpenseConversationService spending;
+    private final ExpenseEntryService expenseEntryService;
     private final TimeProvider time;
     private final AppProperties props;
     private final TransactionTemplate tx;
@@ -60,10 +62,11 @@ public class UserServiceImpl implements UserService {
     public UserServiceImpl(AppUserRepository users, WorkspaceRepository workspaces, WorkspaceMemberRepository members,
                        ChannelAccountRepository accounts, LinkCodeRepository linkCodes, ReminderRepository reminders,
                        TaskRepository tasks, NoteRepository notes, TimeProvider time, AppProperties props,
-                       TransactionTemplate tx, ChatLessonRepository lessons, ExpenseConversationService spending,
+                       TransactionTemplate tx, ChatLessonRepository lessons, ExpenseConversationService spending, ExpenseEntryService expenseEntryService,
                        AccountGuardService guard) {
         this.guard = guard;
         this.spending = spending;
+        this.expenseEntryService = expenseEntryService;
         this.lessons = lessons;
         this.notes = notes;
         this.users = users;
@@ -248,7 +251,7 @@ public class UserServiceImpl implements UserService {
         tasks.reassignAll(fromId, targetId);
         notes.moveUser(fromId, targetId);
         lessons.moveUser(fromId, targetId);
-        spending.moveUser(fromId, targetId);
+        expenseEntryService.moveUser(fromId, targetId);
         for (WorkspaceMember m : members.findByUserId(fromId)) {
             if (m.getWorkspaceId().equals(current.personal().getId())) {
                 continue;

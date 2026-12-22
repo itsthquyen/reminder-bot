@@ -14,6 +14,7 @@ import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.EverydayPhraseService;
+import vn.botnhacviec.conversation.service.ExpenseQuestionTranslator;
 import vn.botnhacviec.conversation.service.FollowUpService;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
@@ -21,10 +22,12 @@ import vn.botnhacviec.conversation.service.NotePhraseTranslator;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
 import vn.botnhacviec.conversation.service.SettingPhraseTranslator;
+import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.PlainTalkDetector;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.LunarCalendar;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -48,8 +51,10 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     private final ReminderService reminders;
     public final VietnameseTimeParser parser;
     private final ExpenseConversationService spending;
+    private final FinanceFocusService financeFocusService;
     public final PersonalItemConversationService organizer;
     public final ItemEditService edits;
+    public final ShownItemMemoryService shownItemMemoryService;
     private final FollowUpService follow;
     public final ReminderDraftService plans;
     private final TimeProvider time;
@@ -57,15 +62,17 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     private final AgendaPhraseTranslator agendaPhraseTranslator;
     private final ConversationMemoryService conversationMemoryService;
     private final MoneyPhraseTranslator moneyPhraseTranslator;
+    private final ExpenseQuestionTranslator expenseQuestionTranslator;
     private final NotePhraseTranslator notePhraseTranslator;
     private final ReminderPhraseTranslator reminderPhraseTranslator;
     private final SettingPhraseTranslator settingPhraseTranslator;
 
-    public EverydayPhraseServiceImpl(ConversationFocusService focus, ReminderService reminders, VietnameseTimeParser parser, ExpenseConversationService spending,
-             PersonalItemConversationService organizer, ItemEditService edits, ReminderDraftService plans, TimeProvider time, AgendaPhraseTranslator agendaPhraseTranslator, ConversationMemoryService conversationMemoryService, MoneyPhraseTranslator moneyPhraseTranslator, NotePhraseTranslator notePhraseTranslator, ReminderPhraseTranslator reminderPhraseTranslator, SettingPhraseTranslator settingPhraseTranslator, FollowUpService follow) {
+    public EverydayPhraseServiceImpl(ConversationFocusService focus, ReminderService reminders, VietnameseTimeParser parser, ExpenseConversationService spending, FinanceFocusService financeFocusService,
+             PersonalItemConversationService organizer, ItemEditService edits, ShownItemMemoryService shownItemMemoryService, ReminderDraftService plans, TimeProvider time, AgendaPhraseTranslator agendaPhraseTranslator, ConversationMemoryService conversationMemoryService, MoneyPhraseTranslator moneyPhraseTranslator, ExpenseQuestionTranslator expenseQuestionTranslator, NotePhraseTranslator notePhraseTranslator, ReminderPhraseTranslator reminderPhraseTranslator, SettingPhraseTranslator settingPhraseTranslator, FollowUpService follow) {
         this.agendaPhraseTranslator = agendaPhraseTranslator;
         this.conversationMemoryService = conversationMemoryService;
         this.moneyPhraseTranslator = moneyPhraseTranslator;
+        this.expenseQuestionTranslator = expenseQuestionTranslator;
         this.notePhraseTranslator = notePhraseTranslator;
         this.reminderPhraseTranslator = reminderPhraseTranslator;
         this.settingPhraseTranslator = settingPhraseTranslator;
@@ -73,8 +80,10 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         this.reminders = reminders;
         this.parser = parser;
         this.spending = spending;
+        this.financeFocusService = financeFocusService;
         this.organizer = organizer;
         this.edits = edits;
+        this.shownItemMemoryService = shownItemMemoryService;
         this.plans = plans;
         this.time = time;
         this.follow = follow;
@@ -134,7 +143,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
             if (step != null) return step;
         }
         // Đồng ý xóa bằng câu có nói rõ là xóa. "ok", "ừ" trơn vẫn chưa đủ, vì xóa rồi không lấy lại được.
-        if (edits.confirming(account)) {
+        if (shownItemMemoryService.confirming(account)) {
             String said = ChatLanguage.fold(raw).replaceFirst("[.!]+$", "").strip();
             if (said.matches("(?:(?:u|uh|ok|oke|okie|vang|co|yes|dung roi|dong y|chac chan)[, ]+)?(?:xoa|huy|bo)(?: di| luon| luon di| no di| lich do| giup minh| het)+|(?:(?:u|uh|ok|oke|okie|vang|co|yes|dung roi|dong y|chac chan)[, ]+)(?:xoa|huy|bo)(?: di| luon| nhe| nha)*")) return PhraseStep.as("xác nhận xóa");
             if (said.matches("chac chan(?: roi| ma)?|dung roi|u|uh|vang")) return PhraseStep.as("ok");
@@ -143,7 +152,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         var notice = PlainTalkDetector.replyToPastedNotice(raw);
         if (notice.isPresent()) return PhraseStep.say(notice.get());
         // Đang chờ trả lời một bước sửa hoặc xóa: để nguyên cho bước đó.
-        if (raw.startsWith("/") || raw.contains("\n") || raw.length() > 400 || edits.waiting(account)) {
+        if (raw.startsWith("/") || raw.contains("\n") || raw.length() > 400 || shownItemMemoryService.waiting(account)) {
             focus.clear(account, FocusSlot.WAITING_FOR_TIME);
             focus.clear(account, FocusSlot.PROPOSED_REMINDER);
             return PhraseStep.NONE;
@@ -213,7 +222,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         // "hôm nay âm lịch ngày mấy" có chữ "hôm nay… lịch" nên phải trả lời trước phần xem lịch
         if (step == null && f.matches(".*\\bam\\b.*") && clockQuestion(f, now, user) != null) step = PhraseStep.say(clockQuestion(f, now, user));
         if (step == null) step = agendaPhraseTranslator.agenda(user, account, s, f, low, now);
-        if (step == null) step = moneyPhraseTranslator.questions(user, account, s, f, low, now.toLocalDate());
+        if (step == null) step = expenseQuestionTranslator.questions(user, account, s, f, low, now.toLocalDate());
         if (step == null) step = notePhraseTranslator.notebook(uid, s, f, low);
         if (step == null) step = moneyPhraseTranslator.money(uid, account, s, f, low, question, now.toLocalDate());
         if (step == null && !text.equals(TextNormalizer.nfc(raw).strip().replaceAll("\\s+", " "))) return PhraseStep.as(text);
@@ -323,10 +332,10 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         if (clock != null) return PhraseStep.say(clock);
         if (f.matches("xong|xong roi|xong het roi|xong viec roi")) {
             var recent = conversationMemoryService.recent(account);
-            var owed = spending.balances(user.getId());
+            var owed = financeFocusService.balances(user.getId());
             var item = "D".equals(recent.last()) && recent.reminder() != null ? reminders.upcoming(user.getId()).stream().filter(r -> r.getId().equals(recent.reminder())).findFirst().orElse(null) : null;
             if (item != null && !owed.isEmpty()) {
-                var debt = spending.lastBalance(user.getId(), account).orElse(owed.getFirst());
+                var debt = financeFocusService.lastBalance(user.getId(), account).orElse(owed.getFirst());
                 return PhraseStep.say("Bạn xong việc nào?\n• “" + item.getContent() + "” " + VnFormat.when(EverydayText.at(item, user), now.toLocalDate()) + ": nhắn “hủy lịch " + item.getContent().toLowerCase(Locale.ROOT)
                         + "” để khỏi nhắc nữa\n• " + (debt.receivable() ? debt.name() + " nợ bạn " + EverydayText.money(debt.amount()) + ": nhắn “" + debt.name() + " trả hết rồi”"
                         : "Bạn nợ " + debt.name() + " " + EverydayText.money(debt.amount()) + ": nhắn “đã trả hết nợ " + debt.name() + "”") + "\nChưa đổi gì.");

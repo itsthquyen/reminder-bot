@@ -1,6 +1,7 @@
 package vn.botnhacviec.expense.service;
 
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.utils.MediaMoney;
 import vn.botnhacviec.user.domain.AppUser;
 
@@ -18,7 +19,7 @@ public interface ExpenseBatchService {
     OutgoingMessage media(long uid, long account, List<MediaMoney.Row> rows, Long wallet);
 
     /** Các dòng của bản nháp đang chờ, trống nếu không có bản nháp. */
-    List<ExpenseConversationService.EntryView> lines(long uid,long account);
+    List<EntryView> lines(long uid,long account);
 
     /** Sửa số tiền của một dòng, amount = 0 là bỏ dòng đó. */
     OutgoingMessage change(long uid,long account,int row,long amount);

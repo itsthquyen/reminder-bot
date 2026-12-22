@@ -13,6 +13,7 @@ import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -32,16 +33,18 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
     private final ConversationFocusService focus;
     private final TimeProvider time;
     private final ExpenseConversationService spending;
+    private final ExpenseEntryService expenseEntryService;
     private final ConversationMemoryService conversationMemoryService;
 
     public ChoicePromptServiceImpl(
             ConversationFocusService focus,
             TimeProvider time,
-            ExpenseConversationService spending,
+            ExpenseConversationService spending, ExpenseEntryService expenseEntryService,
             ConversationMemoryService conversationMemoryService) {
         this.focus = focus;
         this.time = time;
         this.spending = spending;
+        this.expenseEntryService = expenseEntryService;
         this.conversationMemoryService = conversationMemoryService;
     }
 
@@ -104,7 +107,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
             var recent = conversationMemoryService.recent(account);
             // Vừa ghi một khoản rồi nhắn số trơn: có thể là đang sửa khoản đó
             if (who.isEmpty() && "S".equals(recent.last()) && recent.entry() != null) {
-                var last = spending.latest(uid, 20).stream().filter(e -> e.id() == recent.entry()).findFirst();
+                var last = expenseEntryService.latest(uid, 20).stream().filter(e -> e.id() == recent.entry()).findFirst();
                 if (last.isPresent()) {
                     String fixed = EverydayText.money(spending.value(amount));
                     options.addFirst(new ChoiceOption("✏️ Sửa “" + last.get().label() + "” thành " + fixed, "sửa khoản #" + last.get().id() + " " + spending.value(amount) + "đ"));

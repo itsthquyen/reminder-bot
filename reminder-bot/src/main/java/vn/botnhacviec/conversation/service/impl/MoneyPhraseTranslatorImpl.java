@@ -18,7 +18,10 @@ import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
 import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.MoneyMention;
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.ExpenseEntryService;
+import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -41,6 +44,8 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
     private static final Pattern PIECE = Pattern.compile("(.+?)[ :]" + EverydayText.AMT + "(?:[ ,;+]+|$)");
 
     private final ExpenseConversationService spending;
+    private final FinanceFocusService financeFocusService;
+    private final ExpenseEntryService expenseEntryService;
     private final TimeProvider time;
     private final ConversationFocusService focus;
     private final ChoicePromptService choicePromptService;
@@ -49,7 +54,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
     private final ReminderPhraseTranslator reminderPhraseTranslator;
 
     public MoneyPhraseTranslatorImpl(
-            ExpenseConversationService spending,
+            ExpenseConversationService spending, FinanceFocusService financeFocusService, ExpenseEntryService expenseEntryService,
             TimeProvider time,
             ConversationFocusService focus,
             ChoicePromptService choicePromptService,
@@ -57,6 +62,8 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             DebtPhraseTranslator debtPhraseTranslator,
             ReminderPhraseTranslator reminderPhraseTranslator) {
         this.spending = spending;
+        this.financeFocusService = financeFocusService;
+        this.expenseEntryService = expenseEntryService;
         this.time = time;
         this.focus = focus;
         this.choicePromptService = choicePromptService;
@@ -79,56 +86,6 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         return parts == null || parts.text() == null ? money : parts.text();
     }
 
-    @Override
-    public PhraseStep questions(AppUser user, long account, String s, String f, String low, LocalDate today) {
-        long uid = user.getId();
-        if (MoneyMention.has(f) || f.matches(".*\\b(?:nhac|ghi chu|luu)\\b.*")) return null;
-        String when = EverydayText.period(f, today);
-        // Ngân sách
-        String category = spending.categoryIn(f);
-        if (f.matches(".*\\b(?:con duoc|duoc) (?:tieu|xai|chi)\\b.*") || f.matches(".*\\bcon(?: lai)? (?:bao nhieu|nhieu|bn)\\b.*\\bngan sach\\b.*|.*\\bngan sach\\b.*\\bcon\\b.*") && category != null)
-            return PhraseStep.as(category == null ? "ngân sách" : "ngân sách " + category + " còn bao nhiêu?");
-        if (f.matches(".*\\b(?:qua tay|vung tay|tieu nhieu qua|chi tieu (?:co )?on|tieu hoang)\\b.*") && f.matches(".*\\b(?:khong|chua|k|ko)$")) return PhraseStep.as("/taichinh");
-        // Chuyến đi
-        if (f.matches("tong(?: chi)?(?: ca)? chuyen(?: nay| di| di nay)?|(?:ca )?chuyen(?: di)? nay (?:het|ton|tieu)? ?" + EverydayText.HOW_MUCH)) return PhraseStep.as("tổng chi chuyến này");
-        if (f.matches("(?:cac |may |nhung )?chuyen (?:di )?(?:truoc|cu|da di|truoc day)(?: cua (?:minh|toi))?|(?:xem )?(?:cac|may) chuyen(?: di)?(?: cua (?:minh|toi))?")) return PhraseStep.as("danh sách chuyến");
-        // Ví
-        if (f.matches("(?:vi nao|cai vi nao) (?:con )?(?:nhieu|it).*|(?:minh|toi) co (?:bao nhieu|may|nhung) vi(?: nao)?|(?:tong )?tien trong (?:cac |tat ca )?vi(?: .*)?")) return PhraseStep.as("danh sách ví");
-        for (String wallet : spending.walletNames(uid))
-            if (f.matches("(?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + " con(?: lai)? " + EverydayText.HOW_MUCH + "|(?:con|the|vay) (?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + "(?: thi sao| sao| the nao)?")) return PhraseStep.as("ví " + wallet + " còn bao nhiêu");
-        // Nợ
-        if (f.matches("(?:nhung )?ai (?:van |con )?chua tra(?: tien| no)?(?: cho)? (?:minh|toi|tui)|(?:nhung )?ai (?:dang |con )?(?:thieu|no) (?:tien )?(?:minh|toi|tui)")) return PhraseStep.as("ai nợ tôi?");
-        if (f.matches("(?:no nan|cong no|tinh hinh no)(?: .*)?|(?:minh|toi) no hay (?:duoc|bi) no.*|(?:tong )?no hai chieu")) return PhraseStep.as("công nợ");
-        if (f.matches("(?:khoan|cai|mon) no (?:kia|do|ay|nay|hoi nay|luc nay|vua roi)(?: con)?(?: lai)? " + EverydayText.HOW_MUCH)) {
-            var all = spending.balances(uid);
-            if (all.size() == 1) return PhraseStep.as(all.getFirst().receivable() ? all.getFirst().name() + " còn nợ tôi bao nhiêu?" : "tôi còn nợ " + all.getFirst().name() + " bao nhiêu?");
-            return PhraseStep.as("công nợ");
-        }
-        // Vừa nói chuyện chi tiêu thì "hôm nay bao nhiêu" là hỏi tổng chi
-        if (!when.isEmpty() && "S".equals(conversationMemoryService.recent(account).last()) && f.matches("(?:the |vay |con )?(?:hom nay|hom qua|hom kia|nay|tuan nay|tuan truoc|thang nay|thang truoc) (?:la |het |tong )?bao nhieu(?: tien| roi)*")) return PhraseStep.as("tổng chi " + when);
-        // Khoản lớn nhất, trung bình
-        if (f.matches(".*\\b(?:khoan|muc|cai|thu) (?:nao|gi|chi)?.*\\b(?:lon nhat|nhieu nhat|ngon nhat|ton nhat|dat nhat|cao nhat|nhieu tien nhat)\\b.*|.*\\b(?:tieu|chi|ton|xai) (?:nhieu nhat|nhieu tien nhat) (?:vao|cho|o)?.*"))
-            return biggest(uid, account, when.isEmpty() ? "tháng này" : when, today);
-        if (f.matches(".*\\b(?:trung binh|binh quan)\\b.*\\b(?:tieu|chi|xai|ngay)\\b.*")) return PhraseStep.say(spending.average(uid, today));
-        if (f.matches("(?:chi tieu |tieu |chi )?thang nay (?:chi |tieu |so |co )*(?:so )?voi thang truoc.*|so (?:sanh )?(?:chi tieu )?thang nay (?:voi|va) thang truoc.*"))
-            return PhraseStep.as("tháng này tôi tiêu nhiều hơn tháng trước bao nhiêu");
-        if (f.matches("(?:cho (?:minh |toi )?)?(?:xem )?(?:bao cao|tong ket|thong ke|tong hop)(?: chi tieu| thu chi)? (?:hom nay|hom qua|tuan nay|tuan truoc|thang nay|thang truoc|thang \\d{1,2})(?: di)?")) return PhraseStep.as("thu chi " + when);
-        if (f.matches("(?:cho (?:minh |toi )?)?(?:xem|liet ke|ke|cho xem) (?:lai )?(?:cac |nhung |tat ca |het )?(?:khoan|chi tieu|giao dich|mon)(?: chi| thu| tieu| chi tieu)? .*") && !when.isEmpty()
-                || f.matches("(?:hom nay|hom qua|hom kia|tuan nay|tuan truoc|nay) " + EverydayText.ME + "?(?:da )?(?:tieu|chi|mua|xai) (?:nhung )?gi(?: roi)?")) return PhraseStep.as("chi tiết thu chi " + when);
-        if (f.matches("^.*\\b(?:dot|xai|tieu|nuong|bay|chi)(?: het| mat| ton)* " + EverydayText.HOW_MUCH + "$") && category == null
-                && !f.matches(".*\\b(?:thu|kiem|luong|no|vi|an uong|xang|dien|nha|so voi|neu|gia su|moi ngay)\\b.*")) return PhraseStep.as("tổng chi " + (when.isEmpty() ? "hôm nay" : when));
-        return null;
-    }
-
-    @Override
-    public PhraseStep biggest(long uid, long account, String when, LocalDate today) {
-        var id = spending.largestId(uid, when, today);
-        var old = conversationMemoryService.recent(account);
-        id.ifPresent(x -> conversationMemoryService.remember(account, new RecentItem(old.reminder(), x, old.note(), "S", time.now().getEpochSecond()), 1800));
-        conversationMemoryService.topic(account, "Q", when);
-        return PhraseStep.say(spending.largest(uid, when, today));
-    }
-
     /** Số tiền không có dấu phẩy: "thu 2,5tr" từng bị hiểu nhầm thành thứ Hai. */
     private String plain(String amount) {
         long v = spending.value(EverydayText.compact(amount));
@@ -138,17 +95,17 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
     @Override
     public PhraseStep moneyEdits(AppUser user, long account, String s, String f, LocalDate today, boolean question) {
         long uid = user.getId();
-        if (spending.awaiting(uid, account) && f.matches("(?:bi )?trung(?: roi)?(?:[, ].*)?|(?:ghi )?nham(?: roi)?")) return PhraseStep.as("hủy");
+        if (financeFocusService.awaiting(uid, account) && f.matches("(?:bi )?trung(?: roi)?(?:[, ].*)?|(?:ghi )?nham(?: roi)?")) return PhraseStep.as("hủy");
         // Đang chờ xác nhận thì mọi câu hủy, đồng ý, bổ sung thuộc về thao tác đó.
-        if (question || f.matches(".*\\b(?:nhac|bao nhieu|ngan sach|han muc)\\b.*") || spending.awaiting(uid, account)) return null;
+        if (question || f.matches(".*\\b(?:nhac|bao nhieu|ngan sach|han muc)\\b.*") || financeFocusService.awaiting(uid, account)) return null;
         var recent = conversationMemoryService.recent(account);
         String spoken = MoneyWords.expand(s), g = ChatLanguage.fold(spoken);
         if ("D".equals(recent.last())) {
             var fix = Pattern.compile("^(?:a |ua )?(?:nham|ghi nham|quen|khong phai)(?: roi)?[, ]+(?:la |phai la )?" + EverydayText.AMT + "(?: co| moi dung| thoi| chu)?$").matcher(g);
-            var last = spending.lastBalance(uid, account);
-            if (fix.matches() && last.isPresent() && !spending.lastDebtWasPayment(uid, account)) return PhraseStep.as((last.get().receivable() ? last.get().name() + " nợ tôi " : "tôi nợ " + last.get().name() + " ") + EverydayText.compact(spoken.substring(fix.start(1), fix.end(1))));
+            var last = financeFocusService.lastBalance(uid, account);
+            if (fix.matches() && last.isPresent() && !financeFocusService.lastDebtWasPayment(uid, account)) return PhraseStep.as((last.get().receivable() ? last.get().name() + " nợ tôi " : "tôi nợ " + last.get().name() + " ") + EverydayText.compact(spoken.substring(fix.start(1), fix.end(1))));
         }
-        var latest = spending.latest(uid, 20);
+        var latest = expenseEntryService.latest(uid, 20);
         if (latest.isEmpty()) return null;
         var current = "S".equals(recent.last()) ? latest.stream().filter(e -> e.id() == Objects.requireNonNullElse(recent.entry(), 0L)).findFirst().orElse(null) : null;
         // Nêu tên khoản: "sửa khoản ăn trưa thành 70k", "xăng là 90k", "xóa khoản ăn trưa"
@@ -175,18 +132,18 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             if (hit != null && value != null && (value.matches(".*\\D.*") || value.length() > 3)) return PhraseStep.as("sửa khoản #" + hit.id() + " " + value);
         }
         var batch = focus.get(account, FocusSlot.RECORDED_BATCH, RecordedBatch.class);
-        var together = batch == null ? List.<ExpenseConversationService.EntryView>of() : latest.stream().filter(e -> batch.ids().contains(e.id())).sorted(Comparator.comparingLong(ExpenseConversationService.EntryView::id)).toList();
+        var together = batch == null ? List.<EntryView>of() : latest.stream().filter(e -> batch.ids().contains(e.id())).sorted(Comparator.comparingLong(EntryView::id)).toList();
         var all = Pattern.compile("^(?:(?:chuyen|doi) )?(?:ca|tat ca|het|toan bo)(?: (?:\\d{1,2}|hai|ba|bon|nam|may))?(?: (?:khoan|cai|mon))?(?: (?:do|nay|kia|vua roi))?(?: deu)? (?:la|sang|qua|ve|cua) (?:ngay )?" + PAST_DAY + "(?: co| chu| moi dung| ma)?$").matcher(f);
         if (all.matches() && together.size() > 1) {
             var day = EverydayText.pastDay(all.group(1), today);
             if (day == null) return PhraseStep.say("Ngày chi không hợp lệ hoặc ở tương lai. Chưa sửa.");
-            together.forEach(e -> spending.moveEntry(uid, e.id(), day));
+            together.forEach(e -> expenseEntryService.moveEntry(uid, e.id(), day));
             return PhraseStep.say("Đã chuyển " + together.size() + " khoản sang ngày " + EverydayText.DAY.format(day) + ": " + EverydayText.labels(together) + ".");
         }
         var one = Pattern.compile("^(?:khoan |tien |cai )?(\\p{L}.*?) (?:la|cua) (?:ngay )?" + PAST_DAY + "(?: co| chu| moi dung| ma)?$").matcher(f);
         if (one.matches() && EverydayText.byLabel(latest, one.group(1)) != null) {
             var day = EverydayText.pastDay(one.group(2), today);
-            return PhraseStep.say(day == null ? "Ngày chi không hợp lệ hoặc ở tương lai. Chưa sửa." : spending.moveEntry(uid, EverydayText.byLabel(latest, one.group(1)).id(), day));
+            return PhraseStep.say(day == null ? "Ngày chi không hợp lệ hoặc ở tương lai. Chưa sửa." : expenseEntryService.moveEntry(uid, EverydayText.byLabel(latest, one.group(1)).id(), day));
         }
         if (together.size() > 1 && "S".equals(recent.last()) && (current == null || batch.ids().contains(current.id())) && MOVED.matcher(f).matches()) {
             String day = s.substring(MOVED.matcher(f).replaceFirst("").length()).replaceFirst(EverydayText.F + ".*?((?:hôm|hom|bữa|bua) (?:qua|kia)|\\d{1,2}/\\d{1,2}).*", "$1");
@@ -196,7 +153,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         if (current == null) return null;
         String id = "#" + current.id();
         // Vẫn đang nói về khoản này thì dùng luồng sửa sẵn có, luôn cho xem trước. Đã đổi chủ đề thì gọi đúng mã.
-        boolean live = spending.entryFocus(uid, account) == current.id();
+        boolean live = financeFocusService.entryFocus(uid, account) == current.id();
         if (live && f.matches("(?:sua|doi)(?: lai)? (?:thanh )?\\d.*|a nham \\d.*")) return null;
         // Số tiền mới
         var fix = Pattern.compile("^(?:(?:a|ua|oi|uh|y|thoi) )*(?:(?:quen|nham|ghi nham|go nham|lon|ghi lon|sai|sai roi|nham roi|khong phai(?: \\S+){1,2}? ma(?: la)?|sua(?: lai)?(?: thanh)?|phai la|dung ra la|thuc ra(?: la)?|chinh lai(?: thanh)?)[, ]+)?"
@@ -215,15 +172,15 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             LocalDate day = EverydayText.pastDay(move.group(1), today);
             if (day == null) return PhraseStep.say("Ngày chi không hợp lệ hoặc ở tương lai. Chưa sửa.");
             if (live) return PhraseStep.as("khoản này là " + (move.group(1).equals("hom qua") || move.group(1).equals("bua qua") ? "hôm qua" : EverydayText.DAY.format(day)));
-            return PhraseStep.say(spending.moveEntry(uid, current.id(), day));
+            return PhraseStep.say(expenseEntryService.moveEntry(uid, current.id(), day));
         }
-        if (f.matches("(?:(?:cai|khoan)(?: (?:nay|do|kia|vua roi))? )?(?:la )?(?:khoan |tien )?thu (?:chu )?(?:khong phai|khong phai la) (?:khoan |tien )?chi.*")) return PhraseStep.say(spending.flipEntry(uid, current.id(), true));
-        if (f.matches("(?:(?:cai|khoan)(?: (?:nay|do|kia|vua roi))? )?(?:la )?(?:khoan |tien )?chi (?:chu )?(?:khong phai|khong phai la) (?:khoan |tien )?thu.*")) return PhraseStep.say(spending.flipEntry(uid, current.id(), false));
+        if (f.matches("(?:(?:cai|khoan)(?: (?:nay|do|kia|vua roi))? )?(?:la )?(?:khoan |tien )?thu (?:chu )?(?:khong phai|khong phai la) (?:khoan |tien )?chi.*")) return PhraseStep.say(expenseEntryService.flipEntry(uid, current.id(), true));
+        if (f.matches("(?:(?:cai|khoan)(?: (?:nay|do|kia|vua roi))? )?(?:la )?(?:khoan |tien )?chi (?:chu )?(?:khong phai|khong phai la) (?:khoan |tien )?thu.*")) return PhraseStep.say(expenseEntryService.flipEntry(uid, current.id(), false));
         var tag = Pattern.compile("^(?:(?:cai|khoan)(?: (?:nay|do|kia|vua roi))? la|(?:xep|chuyen|doi)(?: no| khoan nay)? (?:vao|sang)(?: nhom| muc)?) (.+?)(?: (?:chu )?khong phai .+)?$").matcher(f);
         if (tag.matches()) {
             String category = spending.exactCategory(tag.group(1));
             if (category != null && live) return PhraseStep.as("khoản này là " + category);
-            if (category != null) return PhraseStep.say(spending.tagEntry(uid, current.id(), category));
+            if (category != null) return PhraseStep.say(expenseEntryService.tagEntry(uid, current.id(), category));
         }
         var rename = Pattern.compile("^(?:doi|sua) (?:ten|noi dung|tieu de)(?: khoan)?(?: (?:nay|do))? (?:thanh|sang|la) (.+)$").matcher(f);
         if (rename.matches()) return PhraseStep.as("sửa khoản " + id + " thành " + s.substring(rename.start(1)));
@@ -338,7 +295,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             return PhraseStep.say("Khoản này là ngày nào? Bạn gửi lại kèm ngày để ghi đúng, ví dụ “15/" + month.group(1) + " nộp thuế 500k”. Chưa ghi.");
         // "sửa điện thoại 300k" là đi sửa đồ, không phải sửa khoản đã ghi
         var repair = Pattern.compile("^sua (?!.*\\bthanh\\b)(?!khoan\\b|lai\\b|dong\\b|cai\\b|so\\b|tien\\b|[#\\d])(.+?) (?:het )?" + EverydayText.AMT + "$").matcher(g);
-        if (repair.matches() && low.startsWith("sửa ") && EverydayText.byLabel(spending.latest(uid, 50), repair.group(1)) == null) return PhraseStep.as("chi " + spoken);
+        if (repair.matches() && low.startsWith("sửa ") && EverydayText.byLabel(expenseEntryService.latest(uid, 50), repair.group(1)) == null) return PhraseStep.as("chi " + spoken);
         PhraseStep step = debtPhraseTranslator.debts(uid, spoken, g);
         if (step == null) step = debtPhraseTranslator.splits(spoken, g);
         if (step == null) step = budgetsAndWallets(uid, account, spoken, g);
@@ -359,7 +316,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         m = Pattern.compile("^dat (?:han muc|ngan sach) (.+?) " + EverydayText.AMT + " (?:mot|1|moi|hang) thang$").matcher(g);
         if (m.matches()) return PhraseStep.as("đặt ngân sách " + s.substring(m.start(1), m.end(1)) + " " + EverydayText.compact(s.substring(m.start(2), m.end(2))));
         m = Pattern.compile("^(?:nang|tang|giam|ha|doi|sua)(?: no)?(?: len| xuong| thanh| con)+ " + EverydayText.AMT + "$").matcher(g);
-        String focused = spending.budgetFocus(uid, account);
+        String focused = financeFocusService.budgetFocus(uid, account);
         if (m.matches() && focused != null) return PhraseStep.as("đặt ngân sách " + focused + " " + EverydayText.compact(s.substring(m.start(1), m.end(1))));
         m = Pattern.compile("^((?:tao|mo|them) vi .+?) (?:co|voi|so du) " + EverydayText.AMT + "$").matcher(g);
         if (m.matches()) return PhraseStep.as(s.substring(0, m.end(1)) + " " + EverydayText.compact(s.substring(m.start(2), m.end(2))));
@@ -393,7 +350,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         m = Pattern.compile("^(?:cong ty|sep|ben .+?) (?:vua |moi |da )?tra (?:tien )?(.+?) " + EverydayText.AMT + "$").matcher(g);
         if (m.matches()) return PhraseStep.as("thu " + plain(s.substring(m.start(2), m.end(2))) + " tiền " + s.substring(m.start(1), m.end(1)));
         m = Pattern.compile("^(?:duoc )?hoan tien (.+?) " + EverydayText.AMT + "$").matcher(g);
-        if (m.matches() && EverydayText.byLabel(spending.latest(uid, 50), m.group(1)) == null) return PhraseStep.as("thu " + plain(s.substring(m.start(2), m.end(2))) + " hoàn tiền " + s.substring(m.start(1), m.end(1)));
+        if (m.matches() && EverydayText.byLabel(expenseEntryService.latest(uid, 50), m.group(1)) == null) return PhraseStep.as("thu " + plain(s.substring(m.start(2), m.end(2))) + " hoàn tiền " + s.substring(m.start(1), m.end(1)));
         return null;
     }
 

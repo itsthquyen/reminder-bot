@@ -11,6 +11,7 @@ import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.dashboard.service.DashboardService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.NoteLanguage;
@@ -58,6 +59,7 @@ public class DashboardServiceImpl implements DashboardService {
     private final NoteService notes;
     private final AssistantService assistant;
     private final ExpenseConversationService spending;
+    private final ExpenseReportService expenseReportService;
     private final TeamService team;
     private final TeamNotificationService notifier;
     private final WorkspaceMemberRepository members;
@@ -69,8 +71,9 @@ public class DashboardServiceImpl implements DashboardService {
     public DashboardServiceImpl(UserService users, ReminderService reminders, NoteService notes, AssistantService assistant,
                             TeamService team, TeamNotificationService notifier, WorkspaceMemberRepository members,
                             ChannelRegistry channels, VietnameseTimeParser parser, TimeProvider time,
-                            AppProperties props,ExpenseConversationService spending) {
+                            AppProperties props,ExpenseConversationService spending, ExpenseReportService expenseReportService) {
         this.spending=spending;
+        this.expenseReportService = expenseReportService;
         this.users = users;
         this.reminders = reminders;
         this.notes = notes;
@@ -238,7 +241,7 @@ public class DashboardServiceImpl implements DashboardService {
         List<String> texts = new ArrayList<>();
         List<Long> photos = new ArrayList<>();
         if(!NoteLanguage.recall(question) && !NoteLanguage.fieldQuestion(question)) {
-            var finance=spending.webAsk(user(uid),session,question.strip());
+            var finance=expenseReportService.webAsk(user(uid),session,question.strip());
             if(finance.isPresent()) return new AskResult(List.of(finance.get()),List.of());
         }
         boolean answered = assistant.answer(user(uid), question.strip(), new AssistantService.Out() {

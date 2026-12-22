@@ -3,13 +3,16 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.FocusSlot;
+import vn.botnhacviec.conversation.dto.ItemEditStep;
+import vn.botnhacviec.conversation.dto.ShownItems;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
+import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
+import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
 import vn.botnhacviec.conversation.utils.ItemEditText;
@@ -17,7 +20,6 @@ import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
-import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.note.service.NoteService;
@@ -28,23 +30,13 @@ import vn.botnhacviec.user.domain.AppUser;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @Service
 public class ItemEditServiceImpl implements ItemEditService {
-    private enum Step { VIEW, EDIT, CHOOSE_DELETE, CONFIRM_DELETE }
-    private record Deletion(String token, Map<Long, Instant> versions) {}
-    private record Focus(boolean reminder, List<Long> ids, Step step, Instant until, Deletion deletion,Map<Long,Instant> versions) {
-        Focus(boolean reminder,List<Long> ids,Step step,Instant until,Deletion deletion) {
-            this(reminder,ids,step,until,deletion,null);
-        }
-    }
     private final ConversationFocusService focus;
     private final NoteService notes;
     private final ReminderService reminders;
@@ -53,84 +45,18 @@ public class ItemEditServiceImpl implements ItemEditService {
 
     private final ReminderDraftService plans;
 
-    public ItemEditServiceImpl(NoteService notes, ReminderService reminders, VietnameseTimeParser parser, TimeProvider time, ConversationFocusService focus, ReminderDraftService plans) {
+    private final ItemDeletionService itemDeletionService;
+    private final ShownItemMemoryService shownItemMemoryService;
+
+    public ItemEditServiceImpl(NoteService notes, ReminderService reminders, VietnameseTimeParser parser, TimeProvider time, ConversationFocusService focus, ReminderDraftService plans, ItemDeletionService itemDeletionService, ShownItemMemoryService shownItemMemoryService) {
+        this.itemDeletionService = itemDeletionService;
+        this.shownItemMemoryService = shownItemMemoryService;
         this.plans = plans;
         this.focus=focus;
         this.notes = notes;
         this.reminders = reminders;
         this.parser = parser;
         this.time = time;
-    }
-
-    @Override
-    public void notes(Long account, List<Long> ids) {
-        if (ids.isEmpty()) clear(account);
-        else remember(account, new Focus(false, List.copyOf(ids), Step.VIEW, time.now().plusSeconds(1800), null));
-    }
-
-    @Override
-    public void reminder(Long account, long id) {
-        remember(account, new Focus(true, List.of(id), Step.VIEW, time.now().plusSeconds(1800), null));
-    }
-
-    @Override
-    public boolean waiting(long account) {
-        Focus value=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
-        return value!=null && value.step()!=Step.VIEW && time.now().isBefore(value.until());
-    }
-
-    @Override
-    public boolean confirming(long account) {
-        Focus value=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
-        return value!=null && value.step()==Step.CONFIRM_DELETE && time.now().isBefore(value.until());
-    }
-
-    @Override
-    public java.util.Optional<String> noteText(long uid,long id) {
-        return notes.find(uid,id).filter(n->!n.isPhoto()).map(NoteService.NoteView::content);
-    }
-
-    @Override
-    public java.util.Optional<Map.Entry<Long,String>> noteNamed(long uid,String name) {
-        var hits=notes.all(uid).stream().filter(n->!n.isPhoto() && n.content()!=null && ChatLanguage.fold(n.content()).matches("^"+Pattern.quote(name)+"(?: cua (?:minh|toi))? ?(?:la|:|=)? ?\\S+$")).toList();
-        return hits.size()==1?Optional.of(Map.entry(hits.getFirst().id(),hits.getFirst().content())):Optional.empty();
-    }
-
-    @Override
-    public void clear(Long account) {
-        focus.clear(account, FocusSlot.SHOWN_ITEMS);
-    }
-
-    private void remember(long account,Focus value) {
-        if(value.versions()==null && value.step()!=Step.CONFIRM_DELETE)
-            value=new Focus(value.reminder(),value.ids(),value.step(),value.until(),value.deletion(),
-                    focus.versions(account,value.reminder(),value.ids()));
-        focus.put(account, FocusSlot.SHOWN_ITEMS,value,value.until().getEpochSecond());
-    }
-
-    @Override
-    public Optional<Long> photo(long account,int index) {
-        Focus value=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
-        if(value==null || value.reminder() || index<1 || index>value.ids().size()) return Optional.empty();
-        return Optional.of(value.ids().get(index-1));
-    }
-
-    @Override
-    public Optional<String> noteReference(AppUser user, long account, String raw) {
-        String input=TextNormalizer.nfc(raw.strip()).replaceFirst("[.!?]+$","").strip();
-        String f=ChatLanguage.fold(input);
-        var item=Pattern.compile("^(?:(?:doc|xem|mo|gui)(?: lai)? )?(?:ghi chu|note|cai|muc) (?:thu |so )?(dau tien|dau|cuoi|cuoi cung|nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|[1-9]\\d?)$").matcher(f);
-        if(!item.matches() && !NoteLanguage.followUp(input)) return Optional.empty();
-        Focus shown=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
-        if(shown==null || shown.reminder() || shown.step()!=Step.VIEW || !time.now().isBefore(shown.until())) return Optional.empty();
-        if(item.matches()) {
-            int index=position(item.group(1),shown.ids().size());
-            if(index<1 || index>shown.ids().size()) return Optional.of("");
-            return Optional.of("ghi chú #"+shown.ids().get(index-1));
-        }
-        if(shown.ids().size()!=1) return Optional.empty();
-        return notes.find(user.getId(),shown.ids().getFirst()).filter(n->!n.isPhoto())
-                .flatMap(n->NoteLanguage.continueFrom(input,n.content()));
     }
 
     private static final Pattern EDIT = Pattern.compile(
@@ -152,26 +78,9 @@ public class ItemEditServiceImpl implements ItemEditService {
             "^(?:thoi |a |thoi thoi )?(?:huy(?: bo| sua| xoa| thao tac| yeu cau)?|giu (?:lai|nguyen|nhu cu)|"
             + "(?:dung|khoan|khoi|khong|ko|k|chua) (?:co )?(?:sua|xoa|doi|chinh sua)(?: nua| dau| voi)?|bo qua|de nguyen)(?: di| nhe| nha| da)?$");
 
-    private static int position(String word, int size) {
-        if (word.startsWith("cuoi")) return size;
-        return switch (word.replaceFirst("^(thu|so) ", "")) {
-            case "dau", "dau tien", "nhat" -> 1;
-            case "hai" -> 2;
-            case "ba" -> 3;
-            case "tu", "bon" -> 4;
-            case "nam" -> 5;
-            case "sau" -> 6;
-            case "bay" -> 7;
-            case "tam" -> 8;
-            case "chin" -> 9;
-            case "muoi" -> 10;
-            default -> Integer.parseInt(word.substring(word.indexOf(' ') + 1));
-        };
-    }
-
     @Override
     public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw) {
-        Focus current = focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
+        ShownItems current = focus.get(account, FocusSlot.SHOWN_ITEMS,ShownItems.class);
         if (current != null && !time.now().isBefore(current.until())) {
             focus.consume(account,0,current);
             current = null;
@@ -181,41 +90,41 @@ public class ItemEditServiceImpl implements ItemEditService {
         String command = f.replaceAll("\\s+", " ").replaceFirst("[.!]+$", "").strip();
         if (current == null && command.matches("(?:sua|doi)(?: lai)? (?:cai|khoan|giao dich) (?:vua roi|vua ghi|hoi nay|luc nay) (?:thanh|sang) \\d+(?:k|tr|d)"))
             return Optional.empty();
-        if (current != null && current.step() != Step.VIEW &&
+        if (current != null && current.step() != ItemEditStep.VIEW &&
                 (CANCEL.matcher(command).matches() || command.matches("(?:cai|muc) (?:vua roi|luc nay) huy(?: di)?"))) {
-            clear(account);
-            return say(current.step() == Step.EDIT ? "Đã hủy sửa, nội dung vẫn giữ nguyên."
+            shownItemMemoryService.clear(account);
+            return ItemEditText.say(current.step() == ItemEditStep.EDIT ? "Đã hủy sửa, nội dung vẫn giữ nguyên."
                     : "Đã hủy yêu cầu xóa. Mục này vẫn được giữ nguyên.");
         }
         if (current != null && (command.matches("^(?:sua|doi|chinh|xoa|cap nhat)\\b.*(?:\\?| duoc khong| duoc ko| duoc k| khong nhi| hay khong)$")
-                || current.step() == Step.EDIT && command.matches("^(?:neu |gia su |hay la |co nen |hinh nhu |dung |khoan |chua |khong |ko |k |thoi |khoi ).*"))) {
-            clear(account);
-            return say("Chưa thay đổi gì. Hãy gửi lại yêu cầu khi bạn chắc chắn.");
+                || current.step() == ItemEditStep.EDIT && command.matches("^(?:neu |gia su |hay la |co nen |hinh nhu |dung |khoan |chua |khong |ko |k |thoi |khoi ).*"))) {
+            shownItemMemoryService.clear(account);
+            return ItemEditText.say("Chưa thay đổi gì. Hãy gửi lại yêu cầu khi bạn chắc chắn.");
         }
-        if (current != null && current.step() != Step.CONFIRM_DELETE && !text.contains("\n")) {
-            if (current.step() == Step.EDIT && !command.matches("^(?:thanh|la|sang|sua|doi|chinh|cap nhat) .*")
+        if (current != null && current.step() != ItemEditStep.CONFIRM_DELETE && !text.contains("\n")) {
+            if (current.step() == ItemEditStep.EDIT && !command.matches("^(?:thanh|la|sang|sua|doi|chinh|cap nhat) .*")
                     && (command.matches("^(?:an sang|an trua|an toi|chi|thu|mua|ca phe|cf|tra no|tien xang) .*\\d.*")
                     || command.matches("^(?:tong chi|thu chi|chi tiet thu chi|xem lich|tao lich|nhac toi|xem ghi chu)\\b.*")))
                 return Optional.empty();
-            if (current.step() == Step.EDIT && command.matches("^(?:ok|co|dong y|xac nhan|yes|uh|u|sao|gi|xoa het|xoa tat ca)$"))
-                return say("Chưa sửa gì. Hãy gửi nội dung mới hoặc nhắn “hủy”.");
+            if (current.step() == ItemEditStep.EDIT && command.matches("^(?:ok|co|dong y|xac nhan|yes|uh|u|sao|gi|xoa het|xoa tat ca)$"))
+                return ItemEditText.say("Chưa sửa gì. Hãy gửi nội dung mới hoặc nhắn “hủy”.");
             if (command.matches("^(?:sua|doi|xoa|chinh sua) (?:het|tat ca|ca hai|ca 2|toan bo)(?: .*|$)")) {
-                clear(account);
-                return say("Chưa thay đổi gì. Hãy chọn từng mục bằng mã # để tránh nhầm.");
+                shownItemMemoryService.clear(account);
+                return ItemEditText.say("Chưa thay đổi gì. Hãy chọn từng mục bằng mã # để tránh nhầm.");
             }
             if (command.matches("^(?:sua|doi|chinh sua|xoa) (?:cai|muc|ghi chu|dong) (?:thu |so )?\\d{1,4}.*")
                     && !POSITION.matcher(command).matches())
-                return say("Chưa rõ vị trí. Hãy dùng “cái thứ hai” hoặc mã # trong danh sách.");
+                return ItemEditText.say("Chưa rõ vị trí. Hãy dùng “cái thứ hai” hoặc mã # trong danh sách.");
             var ordinal = POSITION.matcher(command);
-            if (!current.reminder() && ordinal.matches() && (ordinal.group(1) != null || current.step() != Step.VIEW)) {
-                int n = position(ordinal.group(2), current.ids().size());
-                if (n < 1 || n > current.ids().size()) return say("Không có vị trí này trong danh sách vừa xem. Chưa thay đổi gì.");
+            if (!current.reminder() && ordinal.matches() && (ordinal.group(1) != null || current.step() != ItemEditStep.VIEW)) {
+                int n = ItemEditText.position(ordinal.group(2), current.ids().size());
+                if (n < 1 || n > current.ids().size()) return ItemEditText.say("Không có vị trí này trong danh sách vừa xem. Chưa thay đổi gì.");
                 String id = current.ids().get(n - 1).toString();
-                boolean remove = ordinal.group(1) == null ? current.step() == Step.CHOOSE_DELETE : ordinal.group(1).equals("xoa");
-                if (remove && ordinal.group(3) == null) return askDelete(user, account, current, id, false);
-                if (remove || current.step() == Step.CHOOSE_DELETE) {
-                    clear(account);
-                    return say("Đã dừng yêu cầu xóa. Hãy chọn lại mục cần sửa.");
+                boolean remove = ordinal.group(1) == null ? current.step() == ItemEditStep.CHOOSE_DELETE : ordinal.group(1).equals("xoa");
+                if (remove && ordinal.group(3) == null) return itemDeletionService.askDelete(user, account, current, id, false);
+                if (remove || current.step() == ItemEditStep.CHOOSE_DELETE) {
+                    shownItemMemoryService.clear(account);
+                    return ItemEditText.say("Đã dừng yêu cầu xóa. Hãy chọn lại mục cần sửa.");
                 }
                 String normalized = text.strip().replaceAll("\\s+", " ");
                 text = "sửa #" + id + (ordinal.group(3) == null ? "" : " thành " + normalized.substring(ordinal.start(3)));
@@ -223,8 +132,8 @@ public class ItemEditServiceImpl implements ItemEditService {
             if (command.matches("(?:cai|muc|lich|ghi chu) (?:vua roi|vua tao|vua luu|luc nay|hoi nay|do|nay) (?:huy|xoa)(?: di)?"
                     + "|(?:huy|xoa|bo) (?:cai|muc|lich|ghi chu) (?:vua roi|luc nay|hoi nay|do|nay)(?: di)?")) {
                 if (command.contains("lich") && !current.reminder() || command.contains("ghi chu") && current.reminder())
-                    return say("Mục vừa xem khác loại bạn muốn xóa. Mình chưa xóa gì.");
-                return askDelete(user, account, current, null, false);
+                    return ItemEditText.say("Mục vừa xem khác loại bạn muốn xóa. Mình chưa xóa gì.");
+                return itemDeletionService.askDelete(user, account, current, null, false);
             }
             var shift = SHIFT.matcher(command);
             if (current.reminder() && shift.matches()) {
@@ -233,10 +142,10 @@ public class ItemEditServiceImpl implements ItemEditService {
             }
             if (command.matches("(?:sua|doi|chinh sua)(?: lai)? (?:ghi chu|lich|lich nhac|loi nhac)(?: .*|$)")
                     && current.reminder() == command.contains("ghi chu") && !command.contains("#"))
-                return say("Khác loại mục vừa xem. Chưa sửa gì.");
+                return ItemEditText.say("Khác loại mục vừa xem. Chưa sửa gì.");
             f = ChatLanguage.fold(text);
         }
-        if (current != null && current.step() == Step.EDIT && command.matches("^(?:xoa khoan|sua khoan|xoa giao dich|xac nhan xoa khoan)\\b.*"))
+        if (current != null && current.step() == ItemEditStep.EDIT && command.matches("^(?:xoa khoan|sua khoan|xoa giao dich|xac nhan xoa khoan)\\b.*"))
             return Optional.empty();
         var title=ExpenseCommandParser.titleEdit(text);
         if(title.isPresent()) {
@@ -247,15 +156,15 @@ public class ItemEditServiceImpl implements ItemEditService {
             boolean focused=current!=null && !current.reminder() && current.ids().contains(id);
             if(!focused || explicitNote) {
                 var item=notes.find(user.getId(),id);
-                if(item.isEmpty()) return explicitNote?say("Không tìm thấy ghi chú #"+id+" của bạn."):Optional.empty();
+                if(item.isEmpty()) return explicitNote?ItemEditText.say("Không tìm thấy ghi chú #"+id+" của bạn."):Optional.empty();
                 if(!explicitNote && focus.hasEntry(user.getId(),id))
-                    return say("Bạn có cả ghi chú và giao dịch #"+id+". Gửi “sửa khoản #"+id+" thành …” hoặc “sửa ghi chú #"+id+" thành …”. Chưa sửa.");
-                if(request.type().equals("anh") && !item.get().isPhoto()) return say("Mục này không phải ảnh. Chưa sửa.");
+                    return ItemEditText.say("Bạn có cả ghi chú và giao dịch #"+id+". Gửi “sửa khoản #"+id+" thành …” hoặc “sửa ghi chú #"+id+" thành …”. Chưa sửa.");
+                if(request.type().equals("anh") && !item.get().isPhoto()) return ItemEditText.say("Mục này không phải ảnh. Chưa sửa.");
                 var version=focused && current.versions()!=null?current.versions().get(id):
                         notes.deletionTarget(user.getId(),id).map(NoteService.DeletionTarget::updatedAt).orElse(null);
                 if(version==null || !notes.updateUnchanged(user.getId(),id,request.title(),version))
-                    return say("Ghi chú đã thay đổi hoặc nội dung quá dài. Chưa sửa.");
-                notes(account,List.of(id));
+                    return ItemEditText.say("Ghi chú đã thay đổi hoặc nội dung quá dài. Chưa sửa.");
+                shownItemMemoryService.notes(account,List.of(id));
                 return Optional.of(ItemActions.note("Đã sửa "+(item.get().isPhoto()?"chú thích ảnh #":"ghi chú #")+id+".",id));
             }
         }
@@ -263,44 +172,44 @@ public class ItemEditServiceImpl implements ItemEditService {
         if(current==null && f.matches(".*(?:k|tr|nghin|trieu|d|₫)$") && f.matches("(?:sua|doi)(?: lai)? (?:thanh |khoan thu ).*\\d.*")) return Optional.empty();
         if(current!=null && current.reminder() && command.matches("rieng (?:mai|hom nay) .+")) {
             var parsed=parser.parse(command.substring(6)+" nhac",time.nowIn(user.zone()));
-            if(!parsed.ok() || parsed.timeDefaulted()) return say("Hãy ghi giờ cụ thể, ví dụ “riêng mai 9h”.");
-            return say(reminders.changeOccurrence(user,current.ids().getFirst(),parsed.eventAt())
+            if(!parsed.ok() || parsed.timeDefaulted()) return ItemEditText.say("Hãy ghi giờ cụ thể, ví dụ “riêng mai 9h”.");
+            return ItemEditText.say(reminders.changeOccurrence(user,current.ids().getFirst(),parsed.eventAt())
                     ?"Đã đổi riêng lần nhắc này. Những ngày sau giữ nguyên giờ cũ.":"Chỉ đổi được lần lặp sắp tới trong cùng ngày.");
         }
         if (command.equals("xac nhan xoa")) {
-            return confirmDelete(user, account, current);
+            return itemDeletionService.confirmDelete(user, account, current);
         }
-        if (current != null && (current.step() == Step.CHOOSE_DELETE || current.step() == Step.CONFIRM_DELETE)) {
+        if (current != null && (current.step() == ItemEditStep.CHOOSE_DELETE || current.step() == ItemEditStep.CONFIRM_DELETE)) {
             if (command.matches("huy|huy xoa|khong|ko|k|khong xoa|dung xoa|thoi|bo qua|giu nguyen|cancel")) {
-                clear(account);
-                return say("Đã hủy yêu cầu xóa. Mục này vẫn được giữ nguyên.");
+                shownItemMemoryService.clear(account);
+                return ItemEditText.say("Đã hủy yêu cầu xóa. Mục này vẫn được giữ nguyên.");
             }
-            if (current.step() == Step.CHOOSE_DELETE && command.matches("#?\\d{1,18}")) {
-                return askDelete(user, account, current, command.replace("#", ""), false);
+            if (current.step() == ItemEditStep.CHOOSE_DELETE && command.matches("#?\\d{1,18}")) {
+                return itemDeletionService.askDelete(user, account, current, command.replace("#", ""), false);
             }
             if (command.matches("ok|co|dong y|xac nhan|yes|uh|u")) {
-                return say(current.step() == Step.CHOOSE_DELETE ? "Bạn chọn một mã # trong danh sách trước nhé."
+                return ItemEditText.say(current.step() == ItemEditStep.CHOOSE_DELETE ? "Bạn chọn một mã # trong danh sách trước nhé."
                         : "Chưa xóa. Nhắn đúng “xác nhận xóa” để tiếp tục hoặc “hủy” để giữ nguyên.");
             }
         }
         var deletion = DELETE.matcher(command);
         if (deletion.matches()) {
-            if (current == null) return say("Mình chưa biết bạn muốn xóa mục nào. Hãy tìm lại ghi chú hoặc xem /ghichu rồi nhắn “xóa đi”.");
+            if (current == null) return ItemEditText.say("Mình chưa biết bạn muốn xóa mục nào. Hãy tìm lại ghi chú hoặc xem /ghichu rồi nhắn “xóa đi”.");
             if (current.reminder() && command.matches(".*\\b(?:ghi chu|anh|thong tin)\\b.*")
                     || !current.reminder() && command.matches(".*\\b(?:lich|loi nhac)\\b.*")) {
-                clear(account);
-                return say("Mục vừa xem khác loại bạn muốn xóa. Mình chưa xóa gì.");
+                shownItemMemoryService.clear(account);
+                return ItemEditText.say("Mục vừa xem khác loại bạn muốn xóa. Mình chưa xóa gì.");
             }
-            return askDelete(user, account, current, deletion.group(1), command.contains(" anh"));
+            return itemDeletionService.askDelete(user, account, current, deletion.group(1), command.contains(" anh"));
         }
-        if (current != null && (current.step() == Step.CHOOSE_DELETE || current.step() == Step.CONFIRM_DELETE)) {
-            clear(account);
+        if (current != null && (current.step() == ItemEditStep.CHOOSE_DELETE || current.step() == ItemEditStep.CONFIRM_DELETE)) {
+            shownItemMemoryService.clear(account);
             return Optional.empty();
         }
-        boolean waiting = current != null && current.step() == Step.EDIT;
+        boolean waiting = current != null && current.step() == ItemEditStep.EDIT;
         if (waiting && f.matches("(?:huy|huy sua|bo qua|thoi|khong sua nua|giu nguyen|cancel)[.!]*")) {
-            clear(account);
-            return say("Đã hủy sửa, nội dung vẫn giữ nguyên.");
+            shownItemMemoryService.clear(account);
+            return ItemEditText.say("Đã hủy sửa, nội dung vẫn giữ nguyên.");
         }
         // Mã không thuộc ghi chú vừa xem mà kèm số tiền → để sổ thu chi xử lý.
         var money = ExpenseCommandParser.fixCommand(text);
@@ -319,7 +228,7 @@ public class ItemEditServiceImpl implements ItemEditService {
         if (!edit && !waiting) return Optional.empty();
         if (current == null) {
             if (!f.matches("^(?:sua|chinh sua|doi|cap nhat|edit)(?: lai| thanh| sang| ghi chu| #|$).*")) return Optional.empty();
-            return say("Mình chưa biết bạn muốn sửa mục nào. Hãy tìm lại ghi chú hoặc xem /list để sửa lịch bằng /sua.");
+            return ItemEditText.say("Mình chưa biết bạn muốn sửa mục nào. Hãy tìm lại ghi chú hoặc xem /list để sửa lịch bằng /sua.");
         }
         if (!edit && !select && !VALUE.matcher(f).find()) {
             ChatIntent next = ChatIntent.detect(text);
@@ -337,41 +246,41 @@ public class ItemEditServiceImpl implements ItemEditService {
         }
         String number = select ? f.substring(1) : edit ? match.group(1) : null;
         if (number != null && (current.reminder() || !current.ids().contains(Long.valueOf(number)))) {
-            return say("Mã này không nằm trong kết quả vừa xem. Bạn tìm lại đúng ghi chú nhé.");
+            return ItemEditText.say("Mã này không nằm trong kết quả vừa xem. Bạn tìm lại đúng ghi chú nhé.");
         }
         if (current.ids().size() > 1 && number == null) {
             waitFor(account, current, current.ids());
-            return say("Bạn muốn sửa ghi chú nào? Gửi mã " + current.ids().stream()
+            return ItemEditText.say("Bạn muốn sửa ghi chú nào? Gửi mã " + current.ids().stream()
                     .map(id -> "#" + id).collect(Collectors.joining(", ")) + " hoặc nhắn “hủy”.");
         }
         long id = number == null ? current.ids().getFirst() : Long.parseLong(number);
         if (value.isEmpty()) {
             waitFor(account, current, List.of(id));
-            return say((current.reminder() ? "Bạn muốn đổi lịch vừa tạo sang lúc nào?"
+            return ItemEditText.say((current.reminder() ? "Bạn muốn đổi lịch vừa tạo sang lúc nào?"
                     : "Bạn muốn sửa ghi chú #" + id + " thành gì? Gửi giá trị mới hoặc cả câu.")
                     + " Nhắn “hủy” để giữ nguyên.");
         }
         Instant shown=current.versions()==null?null:current.versions().get(id);
-        if(shown==null) return say("Mục này đã thay đổi. Hãy xem lại trước khi sửa.");
+        if(shown==null) return ItemEditText.say("Mục này đã thay đổi. Hãy xem lại trước khi sửa.");
         if (current.reminder()) return changeTime(user, account, id, value,shown);
         var item = notes.find(user.getId(), id);
         if (item.isEmpty()) {
-            clear(account);
-            return say("Ghi chú này không còn tồn tại. Mình chưa thay đổi gì.");
+            shownItemMemoryService.clear(account);
+            return ItemEditText.say("Ghi chú này không còn tồn tại. Mình chưa thay đổi gì.");
         }
         String replacement = item.get().isPhoto() ? value : ItemEditText.replaceValue(item.get().content(), value);
-        if (replacement.length() > NoteSearchRanker.MAX_TEXT) return say("Nội dung quá dài. Bạn gửi lại câu ngắn hơn nhé.");
+        if (replacement.length() > NoteSearchRanker.MAX_TEXT) return ItemEditText.say("Nội dung quá dài. Bạn gửi lại câu ngắn hơn nhé.");
         if (!notes.updateUnchanged(user.getId(), id, replacement,shown)) {
-            clear(account);
-            return say("Ghi chú đã thay đổi hoặc không còn ở đây. Hãy tìm lại trước khi sửa.");
+            shownItemMemoryService.clear(account);
+            return ItemEditText.say("Ghi chú đã thay đổi hoặc không còn ở đây. Hãy tìm lại trước khi sửa.");
         }
-        notes(account, List.of(id));
+        shownItemMemoryService.notes(account, List.of(id));
         return Optional.of(ItemActions.note("✏️ Đã sửa " + (item.get().isPhoto() ? "chú thích ảnh #" : "ghi chú #") + id + ".", id));
     }
 
     @Override
     public OutgoingMessage selectItem(AppUser user, Long account, boolean isReminder, long id, boolean delete) {
-        clear(account);
+        shownItemMemoryService.clear(account);
         String prompt;
         if (isReminder) {
             var r = reminders.upcoming(user.getId()).stream().filter(x -> x.getId() == id).findFirst();
@@ -383,14 +292,14 @@ public class ItemEditServiceImpl implements ItemEditService {
             prompt = n.get().photo() ? "Gửi chú thích mới cho ảnh #" + id + "."
                     : "Bạn muốn sửa ghi chú #" + id + " thành gì? Gửi giá trị mới hoặc cả câu.";
         }
-        Focus selected = new Focus(isReminder, List.of(id), Step.VIEW, time.now(), null);
-        if (delete) return askDelete(user, account, selected, null, false).orElseThrow();
+        ShownItems selected = new ShownItems(isReminder, List.of(id), ItemEditStep.VIEW, time.now(), null);
+        if (delete) return itemDeletionService.askDelete(user, account, selected, null, false).orElseThrow();
         waitFor(account, selected, selected.ids());
         return OutgoingMessage.of(prompt + "\nNhắn “hủy” để giữ nguyên.");
     }
 
-    private void waitFor(Long account, Focus current, List<Long> ids) {
-        remember(account, new Focus(current.reminder(), ids, Step.EDIT, time.now().plusSeconds(300), null,current.versions()));
+    private void waitFor(Long account, ShownItems current, List<Long> ids) {
+        shownItemMemoryService.remember(account, new ShownItems(current.reminder(), ids, ItemEditStep.EDIT, time.now().plusSeconds(300), null,current.versions()));
     }
 
     private static final Pattern DELETE = Pattern.compile(
@@ -399,128 +308,12 @@ public class ItemEditServiceImpl implements ItemEditService {
             + "(?: (?:nay|do|ay|vua roi|vua luu|vua tao|vua them|moi luu|moi tao|vua gui|vua sua))?"
             + "(?: #(\\d{1,18}))?(?: di)?(?: nhe| nha| dum| giup minh| giup toi)?$");
 
-    private Optional<OutgoingMessage> askDelete(AppUser user, Long account, Focus current, String number, boolean photoOnly) {
-        if (photoOnly) {
-            var photos = current.ids().stream().filter(id -> notes.deletionTarget(user.getId(), id)
-                    .map(NoteService.DeletionTarget::photo).orElse(false)).toList();
-            if (photos.isEmpty()) {
-                clear(account);
-                return say("Không có ảnh trong mục vừa xem. Mình chưa xóa gì.");
-            }
-            current = new Focus(false, photos, Step.VIEW, current.until(), null, current.versions());
-        }
-        if (number != null && (current.reminder() || !current.ids().contains(Long.valueOf(number)))) {
-            clear(account);
-            return say("Mã đó không nằm trong kết quả vừa xem. Mình chưa xóa gì. Bạn tìm lại ghi chú nhé.");
-        }
-        if (current.ids().size() > 1 && number == null) {
-            remember(account, new Focus(false, current.ids(), Step.CHOOSE_DELETE, time.now().plusSeconds(300), null, current.versions()));
-            return say("Bạn muốn xóa ghi chú nào? Chọn một mã " + current.ids().stream()
-                    .map(id -> "#" + id).collect(Collectors.joining(", ")) + ". Mình sẽ hỏi lại trước khi xóa.");
-        }
-        long id = number == null ? current.ids().getFirst() : Long.parseLong(number);
-        Instant version;
-        String question;
-        if (current.reminder()) {
-            var item = reminders.upcoming(user.getId()).stream().filter(r -> r.getId() == id).findFirst();
-            if (item.isEmpty()) {
-                clear(account);
-                return say("Lịch này không còn chờ nhắc. Mình chưa xóa gì.");
-            }
-            var r = item.get();
-            version = r.getUpdatedAt();
-            question = "Bạn muốn hủy " + (r.isRecurring() ? "cả lịch nhắc lặp" : "lời nhắc") + " #" + id
-                    + " vào " + VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), time.nowIn(user.zone()).toLocalDate()) + "?";
-        } else {
-            var target = notes.deletionTarget(user.getId(), id);
-            if (target.isEmpty()) {
-                clear(account);
-                return say("Không có ghi chú #" + id + ". Mình chưa xóa gì.");
-            }
-            version = target.get().updatedAt();
-            question = "Bạn muốn xóa vĩnh viễn " + (target.get().photo()
-                    ? "ảnh #" + id + " cùng chú thích và bản sao lưu trong bot" : "ghi chú #" + id) + "?";
-        }
-        if (current.versions() != null && !version.equals(current.versions().get(id))) {
-            clear(account);
-            return say("Mục đã thay đổi từ lúc bạn xem. Chưa xóa gì, hãy mở lại danh sách.");
-        }
-        return Optional.of(prompt(account, current.reminder(), Map.of(id, version), question));
-    }
-
-    @Override
-    public OutgoingMessage askNote(AppUser user, Long account, String arg) {
-        if (!arg.matches("#?\\d{1,12}")) return OutgoingMessage.of("Gõ /xoaghichu kèm mã trong /ghichu, ví dụ /xoaghichu 12.");
-        long id = Long.parseLong(arg.replace("#", ""));
-        Focus target = new Focus(false, List.of(id), Step.VIEW, time.now(), null);
-        return askDelete(user, account, target, null, false).orElseThrow();
-    }
-
-    @Override
-    public OutgoingMessage askReminders(AppUser user, Long account, List<Integer> numbers) {
-        var upcoming = reminders.upcoming(user.getId());
-        Map<Long, Instant> versions = new LinkedHashMap<>();
-        StringBuilder question = new StringBuilder("Bạn muốn xóa " + numbers.size() + " lịch nhắc sau?");
-        for (int n : numbers) {
-            if (n < 1 || n > upcoming.size()) {
-                return OutgoingMessage.of("Không có việc số " + n + ". Chưa xóa gì. Bạn xem lại /list nhé.");
-            }
-            var r = upcoming.get(n - 1);
-            versions.put(r.getId(), r.getUpdatedAt());
-            String title = r.getContent().replaceAll("\\s+", " ");
-            if (ChatLanguage.password(title)) title = "(đã ẩn nội dung)";
-            if (title.length() > 64) title = title.substring(0, 64) + "…";
-            question.append("\n").append(n).append(". ").append(title).append(" · ")
-                    .append(VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), time.nowIn(user.zone()).toLocalDate()));
-            if (r.isRecurring()) question.append(" (hủy cả lịch lặp)");
-            if (question.length() > 3600) return OutgoingMessage.of("Danh sách quá dài để xác nhận. Bạn chia thành vài lần /xoa nhé.");
-        }
-        return prompt(account, true, versions, question.toString());
-    }
-
-    private OutgoingMessage prompt(Long account, boolean reminder, Map<Long, Instant> versions, String question) {
-        String token = UUID.randomUUID().toString();
-        remember(account, new Focus(reminder, List.copyOf(versions.keySet()), Step.CONFIRM_DELETE,
-                time.now().plusSeconds(300), new Deletion(token, Map.copyOf(versions))));
-        return new OutgoingMessage(question + "\nTrong 5 phút, chọn nút bên dưới hoặc nhắn “xác nhận xóa” hay “hủy”.",
-                List.of(List.of(new Button("🗑️ Xác nhận xóa", ItemEditText.DELETE_BUTTON + "yes:" + token),
-                        new Button("❌ Hủy", ItemEditText.DELETE_BUTTON + "no:" + token))));
-    }
-
-    @Override
-    public String pressDelete(AppUser user, Long account, String data) {
-        Focus current = focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
-        if (current != null && current.step() == Step.CONFIRM_DELETE && time.now().isBefore(current.until())) {
-            String token = current.deletion().token();
-            if (data.equals(ItemEditText.DELETE_BUTTON + "yes:" + token)) {
-                return confirmDelete(user, account, current).orElseThrow().text();
-            }
-            if (data.equals(ItemEditText.DELETE_BUTTON + "no:" + token) && focus.consume(account,0,current)) {
-                return "Đã hủy yêu cầu xóa. Dữ liệu vẫn giữ nguyên.";
-            }
-        }
-        return "Nút này đã hết hạn hoặc yêu cầu đã được xử lý.";
-    }
-
-    private Optional<OutgoingMessage> confirmDelete(AppUser user, Long account, Focus current) {
-        if (current == null || current.step() != Step.CONFIRM_DELETE || !focus.consume(account,0,current)) {
-            return say("Chưa có yêu cầu xóa hợp lệ hoặc yêu cầu đã hết hạn. Mình chưa xóa gì.");
-        }
-        long id = current.ids().getFirst();
-        var versions = current.deletion().versions();
-        boolean done = current.reminder() ? reminders.cancelUnchanged(user.getId(), versions)
-                : notes.deleteUnchanged(user.getId(), id, versions.get(id));
-        if (!done) return say("Mục này đã thay đổi hoặc không còn tồn tại. Mình chưa xóa gì.");
-        if (versions.size() > 1) return say("Đã hủy " + versions.size() + " lịch nhắc.");
-        return say((current.reminder() ? "Đã hủy lịch nhắc #" : "Đã xóa vĩnh viễn ghi chú #") + id + ".");
-    }
-
 
     private Optional<OutgoingMessage> changeTime(AppUser user, Long account, long id, String value,Instant shown) {
         var target = reminders.upcoming(user.getId()).stream().filter(r -> r.getId() == id).findFirst();
         if (target.isEmpty()) {
-            clear(account);
-            return say("Lịch này không còn chờ nhắc. Bạn xem lại /list nhé.");
+            shownItemMemoryService.clear(account);
+            return ItemEditText.say("Lịch này không còn chờ nhắc. Bạn xem lại /list nhé.");
         }
         var now = time.nowIn(user.zone());
         var old = LocalDateTime.ofInstant(target.get().getEventAt(), user.zone());
@@ -529,7 +322,7 @@ public class ItemEditServiceImpl implements ItemEditService {
         if (parsed.error() == ParseResult.Error.PAST) return Optional.of(ReplyBuilder.past());
         if (parsed.error() == ParseResult.Error.INVALID) return Optional.of(ReplyBuilder.invalidTime());
         if (!parsed.ok()) {
-            if (value.length() > ReminderConstants.MAX_CONTENT || !old.isAfter(now)) return say("Bạn gửi lại nội dung ngắn hơn kèm thời gian mới nhé.");
+            if (value.length() > ReminderConstants.MAX_CONTENT || !old.isAfter(now)) return ItemEditText.say("Bạn gửi lại nội dung ngắn hơn kèm thời gian mới nhé.");
             parsed = new ParseResult(old, null, null, value, false, null);
         }
         LocalDateTime event = parsed.eventAt();
@@ -538,15 +331,12 @@ public class ItemEditServiceImpl implements ItemEditService {
         if (!event.isAfter(now) && !target.get().isRecurring()) return Optional.of(ReplyBuilder.past());
         var update = new ParseResult(event, parsed.recurrence(), parsed.remindBefore(), parsed.content(), false, null);
         var changed = reminders.editUnchanged(user, id, update,shown);
-        if (changed.isEmpty()) return say("Lịch đã thay đổi hoặc không còn chờ nhắc. Hãy xem lại /list.");
-        reminder(account, id);
+        if (changed.isEmpty()) return ItemEditText.say("Lịch đã thay đổi hoặc không còn chờ nhắc. Hãy xem lại /list.");
+        shownItemMemoryService.reminder(account, id);
         var r = changed.get();
         return Optional.of(ItemActions.reminder("✏️ Đã sửa lịch " + r.getContent() + "\n⏰ "
                 + VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), now.toLocalDate())
                 + plans.conflict(user,LocalDateTime.ofInstant(r.getEventAt(), user.zone()),id), id));
     }
 
-    private static Optional<OutgoingMessage> say(String body) {
-        return Optional.of(OutgoingMessage.of(body));
-    }
 }

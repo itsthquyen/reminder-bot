@@ -3,7 +3,7 @@ package vn.botnhacviec.conversation.service;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.dto.TalkTopic;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.dto.EntryView;
 
 import java.time.*;
 import java.util.*;
@@ -27,7 +27,7 @@ public interface ConversationMemoryService {
     TalkTopic topic(long account);
 
     /** Các khoản vừa lưu cùng lúc mà vẫn còn trong sổ. */
-    List<ExpenseConversationService.EntryView> batch(long account, List<ExpenseConversationService.EntryView> latest);
+    List<EntryView> batch(long account, List<EntryView> latest);
 
     void touchedMoney(long account, String reply, String text, LocalDate today);
 

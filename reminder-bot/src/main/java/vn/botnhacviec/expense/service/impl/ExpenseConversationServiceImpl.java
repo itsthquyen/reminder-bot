@@ -16,13 +16,18 @@ import vn.botnhacviec.conversation.service.ConversationFeedbackService.Reason;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.debt.service.DebtConversationService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
-import vn.botnhacviec.debt.utils.DebtLanguage;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.FinancePolicyConstants;
 import vn.botnhacviec.expense.constants.IncomeSource;
+import vn.botnhacviec.expense.constants.ReportScope;
+import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.dto.PendingEntryChange;
+import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.service.ExpenseBatchService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
+import vn.botnhacviec.expense.service.ExpenseEntryService;
+import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.expense.service.MoneyPlanService;
@@ -33,18 +38,13 @@ import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
 import vn.botnhacviec.language.utils.TextNormalizer;
-import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.DateTimeException;
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.YearMonth;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.TreeMap;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import javax.sql.DataSource;
@@ -53,63 +53,11 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
 public class ExpenseConversationServiceImpl implements ExpenseConversationService {
-    private record Trip(long id, String title, boolean active) {}
-    private record Row(long id, LocalDate day, long amount, String label, boolean income, long revision,String category) {}
-    private enum Report { EXPENSE, INCOME, BOTH }
-    private static final Pattern MEAL = Pattern.compile("\\b(?:an|bua|com) (sang|trua|toi)\\b");
-    private static final Pattern FOOD_QUERY = Pattern.compile("\\b(?:an uong|tien an|do an|tien com|an|uong|bua an|com)\\b");
-    private static final Pattern COST_QUERY = Pattern.compile("\\b(?:bao nhieu|bao nhiu|bn|bnh|may tien|het may|tong chi|tong tien|chi tiet|thong ke|het nhiu)\\b");
-
-    private static ExpenseCategory expenseFilter(String f) {
-        var meal = MEAL.matcher(f);
-        if (meal.find()) return ExpenseCategory.find("an " + meal.group(1));
-        var item = ExpenseCategory.find(f);
-        if (item != null) return item;
-        return foodFilter(f).isEmpty() ? null : new ExpenseCategory("Ăn uống", "");
-    }
-
-    private static String period(String text) {
-        var pair = MONTH_PAIR.matcher(text);
-        if (pair.find()) return pair.group();
-        var m=Pattern.compile("\\b(?:hom (?:nay|qua|kia)|(?:tuan|thang) (?:nay|truoc)|thang \\d{1,2}(?:/\\d{4})?)\\b").matcher(text);
-        return m.find()?m.group():"";
-    }
-
-    private static String foodFilter(String f) {
-        f = f.replace("du an", "");
-        var meal = MEAL.matcher(f);
-        if (meal.find()) return "an " + meal.group(1);
-        if (FOOD_QUERY.matcher(f).find() && COST_QUERY.matcher(f).find()
-                && !f.matches(".*\\b(?:calo|kcal|gam|kilogram|kg|may bua|bao nhieu bua|bao nhieu lan)\\b.*")) return "an uong";
-        return "";
-    }
 
 
 
-    private String renameEntry(long uid,TitleEdit edit,FinanceContextService.State state) {
-        long id=edit.id();
-        if(edit.type().equals("ghi chu") || edit.type().equals("anh")) return "Không tìm thấy ghi chú #"+id+".";
-        if(edit.title().length()>250) return "Tiêu đề tối đa 250 ký tự. Chưa sửa.";
-        var rows=db.queryForList("select amount,revision,is_income from spending_entry where user_id=? and id=?",uid,id);
-        if(rows.isEmpty()) return "Không tìm thấy mục #"+id+" trong sổ của bạn. Xem “chi tiết thu chi hôm nay” hoặc /ghichu.";
-        if(actions.linked(uid,id)) return "Không thể đổi trực tiếp tiêu đề khoản đã liên kết.";
-        var row=rows.getFirst();
-        boolean income=(boolean)row.get("is_income");
-        if(edit.type().equals("khoan chi") && income || edit.type().equals("khoan thu") && !income)
-            return "Loại giao dịch không khớp. Chưa sửa.";
-        long version=((Number)row.get("revision")).longValue();
-        if(state.entry==id && state.revision!=version) return "Khoản đã thay đổi. Hãy xem lại trước khi sửa.";
-        if(db.update("update spending_entry set label_enc=?,revision=revision+1 where user_id=? and id=? and revision=?",
-                crypto.encryptText(edit.title()),uid,id,version)!=1) return "Khoản đã thay đổi. Chưa sửa.";
-        state.entry(id,version+1);
-        return "Đã sửa tiêu đề khoản "+(income?"thu":"chi")+" #"+id+" · "+edit.title()+" · "+money(((Number)row.get("amount")).longValue());
-    }
 
 
-
-    private static final Pattern MONTH_PAIR = Pattern.compile("\\bthang (\\d{1,2})(?:\\s*[-–,]\\s*| (?:va |den |toi )?)(?:thang )?(\\d{1,2})(?:/(\\d{4}))?\\b(?!/)");
-    private static final Pattern NET =Pattern.compile("\\b(?:thu chi|chi thu|so du|con lai|con bao nhieu tien|du bao nhieu|tiet kiem duoc|chenh lech|dong tien)\\b");
-    private static final Pattern RECEIPTS = Pattern.compile("\\b(?:thu nhap|tong thu|khoan thu|tien vao|thu ve|thu duoc|kiem duoc|nhan (?:duoc )?(?:bao nhieu|bn|may tien)|thu bao nhieu|luong (?:bao nhieu|bn))\\b");
     private static final Pattern START = Pattern.compile("^(?:/chuyen|(?:bat dau|mo|tao) chuyen(?: di choi| di)?)(?:\\s*:\\s*|\\s+)");
     private static final Pattern TRIP_ID = Pattern.compile("(?<!\\S)#(\\d{1,18})\\b");
     private static final String HELP = """
@@ -160,24 +108,8 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     private final BudgetService budgets;
     private final WalletService wallets;
     private final MoneyPlanService plans;
-    private final NoteService notes;
     private final ConversationFeedbackService feedback;
-    private record WebKey(long uid,String session) {}
-    private record WebReport(Report scope,String category,String period,long expires) {}
-    private final java.util.concurrent.ConcurrentHashMap<WebKey,WebReport> webReports=new java.util.concurrent.ConcurrentHashMap<>();
-    private record Pending(long user, long id, long amount, long revision, String token, Instant until) {}
     private final ConversationFocusService pending;
-
-    @org.springframework.scheduling.annotation.Scheduled(fixedDelay = 300000)
-    public void expire() {
-        memory.expire();
-        webReports.values().removeIf(r->r.expires()<=memory.now());
-    }
-
-    @Override
-    public void forgetWeb(long uid) {
-        webReports.keySet().removeIf(k->k.uid()==uid);
-    }
 
     @Override
     public void forget(Long account) {
@@ -204,9 +136,13 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         memory.clear(account);
     }
 
+    private final ExpenseEntryService expenseEntryService;
+    private final ExpenseReportService expenseReportService;
+
     public ExpenseConversationServiceImpl(DataSource ds, CryptoService crypto, TimeProvider time, ExpenseBatchService batch, FinanceContextService memory, DebtLedgerService ledger, DebtConversationService debts, ExpenseEntryEditService actions,
-                           ConversationFocusService pending, FinancePolicyService policy,BudgetService budgets,ConversationFeedbackService feedback,WalletService wallets,MoneyPlanService plans,NoteService notes) {
-        this.notes=notes;
+                           ConversationFocusService pending, FinancePolicyService policy,BudgetService budgets,ConversationFeedbackService feedback,WalletService wallets,MoneyPlanService plans, ExpenseEntryService expenseEntryService, ExpenseReportService expenseReportService) {
+        this.expenseEntryService = expenseEntryService;
+        this.expenseReportService = expenseReportService;
         this.wallets=wallets;
         this.plans=plans;
         this.feedback=feedback;
@@ -225,12 +161,6 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
 
 
     @Override
-    @Transactional(readOnly=true)
-    public List<EntryView> latest(long uid,int limit) {
-        return db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and refund_of is null order by id desc limit "+Math.min(limit,100),
-                (rs,i)->new EntryView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getBoolean(4),rs.getDate(5).toLocalDate()),uid);
-    }
-    @Override
     @Transactional
     public Optional<String> approveBatch(long uid,long account) {
         return batch.approval(uid,account).map(data->data.startsWith("batch:")?confirm(uid,account,data):data);
@@ -242,41 +172,9 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     public OutgoingMessage addToDraft(long uid,long account,String label,long amount) { return batch.add(uid,account,label,amount); }
     @Override
-    public String pendingAction(long uid,long account) {
-        var p=memory.load(uid,account).pending;
-        return p==null || memory.now()>=p.expires()?null:p.action();
-    }
-    @Override
-    public String pendingText(long uid,long account) {
-        var p=memory.load(uid,account).pending;
-        return p==null || p.text()==null?"":p.text();
-    }
-    @Override
-    public boolean deletePending(long account) { return pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,Pending.class)!=null; }
-    @Override
-    public List<Balance> balances(long uid) {
-        return ledger.all(uid).stream().filter(d->d.amount()>0).map(d->new Balance(d.name(),d.amount(),d.receivable())).toList();
-    }
-    @Override
-    public Optional<Balance> lastBalance(long uid,long account) {
-        long id=memory.load(uid,account).debt;
-        return ledger.all(uid).stream().filter(d->d.id()==id && d.amount()>0).findFirst().map(d->new Balance(d.name(),d.amount(),d.receivable()));
-    }
+    public boolean deletePending(long account) { return pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class)!=null; }
     @Override
     public List<String> walletNames(long uid) { return wallets.list(uid).stream().filter(w->!w.archived()).map(WalletService.Wallet::name).toList(); }
-    @Override
-    public boolean awaiting(long uid,long account) { return memory.load(uid,account).pending!=null; }
-    @Override
-    public long entryFocus(long uid,long account) { return memory.load(uid,account).entry; }
-    @Override
-    public boolean lastDebtWasPayment(long uid,long account) {
-        long id=memory.load(uid,account).debt;
-        if(id==0) return false;
-        var history=ledger.history(uid,id);
-        return !history.isEmpty() && history.getFirst().kind().matches("PAY|CORRECT|UNDO");
-    }
-    @Override
-    public String budgetFocus(long uid,long account) { return memory.load(uid,account).budget; }
     @Override
     public String categoryIn(String folded) {
         return ExpenseCategory.GROUPS.stream().filter(g->(" "+folded+" ").contains(" "+ChatLanguage.fold(g)+" ")).findFirst().orElse(null);
@@ -292,90 +190,6 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         catch(IllegalArgumentException|ArithmeticException e) { return 0; }
     }
 
-    private LocalDate[] span(String period,LocalDate today) {
-        String f=ChatLanguage.fold(period);
-        var range=reportRange(f,today);
-        if(range!=null) return new LocalDate[]{range.start(),range.end()};
-        var day=day(f,today);
-        if(day!=null) return new LocalDate[]{day,day};
-        var month=month(f,today);
-        if(month==null) month=YearMonth.from(today);
-        return new LocalDate[]{month.atDay(1),month.equals(YearMonth.from(today))?today:month.atEndOfMonth()};
-    }
-
-    @Override
-    @Transactional(readOnly=true)
-    public Optional<Long> largestId(long uid,String period,LocalDate today) {
-        LocalDate[] span=span(period,today);
-        return db.queryForList("select id from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 1",
-                Long.class,uid,java.sql.Date.valueOf(span[0]),java.sql.Date.valueOf(span[1])).stream().findFirst();
-    }
-
-    @Override
-    @Transactional(readOnly=true)
-    public String largest(long uid,String period,LocalDate today) {
-        LocalDate[] span=span(period,today);
-        var rows=db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 3",
-                (rs,i)->new EntryView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),false,rs.getDate(5).toLocalDate()),uid,java.sql.Date.valueOf(span[0]),java.sql.Date.valueOf(span[1]));
-        if(rows.isEmpty()) return "Chưa có khoản chi nào "+period+".";
-        var out=new StringBuilder("📊 Khoản chi lớn nhất "+period);
-        for(var r:rows) out.append("\n• ").append(r.label()).append(" · ").append(money(r.amount())).append(" · ").append(DAY.format(r.day())).append(" (#").append(r.id()).append(")");
-        return out.append("\nXem theo nhóm: “tổng chi theo danh mục ").append(period).append("”.").toString();
-    }
-
-    @Override
-    @Transactional(readOnly=true)
-    public String average(long uid,LocalDate today) {
-        LocalDate first=today.withDayOfMonth(1);
-        long total=db.queryForObject("select coalesce(sum(case when refund_of is null then amount else -amount end),0) from spending_entry where user_id=? and is_income=false and spent_on between ? and ?",
-                Long.class,uid,java.sql.Date.valueOf(first),java.sql.Date.valueOf(today));
-        int days=today.getDayOfMonth();
-        return "📊 Tháng này bạn chi trung bình "+money(total/days)+" mỗi ngày · Tổng "+money(total)+" trong "+days+" ngày.";
-    }
-
-    private String change(long uid,long id,String sql,Object value,String done) {
-        if(!policy.writable(uid)) return FinancePolicyConstants.PAUSED;
-        db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
-        if(actions.linked(uid,id)) return "Khoản này đã tách, hoàn hoặc liên kết nên chưa sửa trực tiếp được. Hãy sửa trên web.";
-        return db.update("update spending_entry set revision=revision+1,"+sql+" where user_id=? and id=?",value,uid,id)==1?done:"Không tìm thấy khoản này.";
-    }
-    @Override
-    @Transactional
-    public String moveEntry(long uid,long id,LocalDate day) {
-        return change(uid,id,"spent_on=?",java.sql.Date.valueOf(day),"Đã sửa khoản #"+id+" sang ngày "+DAY.format(day)+".");
-    }
-    @Override
-    @Transactional
-    public String flipEntry(long uid,long id,boolean income) {
-        return change(uid,id,"category_override=null,is_income=?",income,"Đã sửa khoản #"+id+" thành khoản "+(income?"thu":"chi")+".");
-    }
-    @Override
-    @Transactional
-    public String tagEntry(long uid,long id,String category) {
-        return change(uid,id,"category_override=?",category,"Đã sửa khoản #"+id+" sang nhóm "+category+".");
-    }
-
-    private List<Trip> trips(long user) {
-        return db.query("select id,title_enc,active from spending_trip where user_id=? order by id desc",
-                (rs, i) -> new Trip(rs.getLong(1), crypto.decryptText(rs.getString(2)), rs.getBoolean(3)), user);
-    }
-
-    @Override
-    @Transactional
-    public void moveUser(long from, long to) {
-        db.update("delete from finance_proposal where user_id in (?,?)",from,to);
-        db.update("update finance_wallet set user_id=?,is_default=false where user_id=?",to,from);
-        db.update("delete from personal_context where user_id in (?,?)",from,to);
-        db.update("delete from personal_receipt where account_id in (select id from channel_account where user_id in (?,?))",from,to);
-        db.update("update personal_item set user_id=? where user_id=?",to,from);
-        db.update("update spending_trip set user_id=?, active=false where user_id=?", to, from);
-        db.update("update spending_entry set user_id=? where user_id=?", to, from);
-        db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id in (?,?))",from,to);
-        db.update("delete from finance_session where user_id in (?,?)",from,to);
-        for(String table:List.of("debt_event","finance_receipt","spending_part","finance_budget","finance_rule","conversation_feedback","wallet_transfer","shared_bill","shared_phrase"))
-            db.update("update "+table+" set user_id=? where user_id=?",to,from);
-        db.update("update personal_debt set user_id=? where user_id=?", to, from);
-    }
 
     @Override
     @Transactional
@@ -389,7 +203,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             clear(account);
             String input=ChatLanguage.fold(raw);
             if(input.matches("(?s).*(?:\\bnhac\\b|^ghi:|^luu |^tim ).*")) return Optional.empty();
-            var read=ask(user,raw);
+            var read=expenseReportService.ask(user,raw);
             if(read.isPresent() && !MoneyIntent.money(input)) return reply(read.get());
             if(read.isPresent() || MoneyIntent.money(input) || input.matches(".*\\b(?:no|tra|chi|thu|chuyen|dong y|xac nhan)\\b.*"))
                 return reply(FinancePolicyConstants.PAUSED);
@@ -461,7 +275,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         if(title.isPresent()) {
             state.pending=null;
             pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
-            result=reply(renameEntry(uid,title.get(),state));
+            result=reply(expenseEntryService.renameEntry(uid,title.get(),state));
         } else result=withWallet(user,account,raw,state,ai);
         if(!ChatLanguage.fold(raw).startsWith("sua dong ") && result.isPresent() &&
                 result.get().buttons().stream().flatMap(List::stream).noneMatch(b->b.data().startsWith("batch:"))) batch.clear(account);
@@ -489,102 +303,6 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
 
     @Override
     public void delivered(long account,String source) { memory.delivered(account,source); }
-
-    @Override
-    public Optional<Long> debtForReminder(long uid,long account,String text) {
-        String f=ChatLanguage.fold(text).replaceFirst("[.!]+$","");
-        if(!f.contains("nhac") || !f.contains("tra ")) return Optional.empty();
-        var state=memory.load(uid,account);
-        var matches=ledger.side(uid,false).stream().filter(d->d.amount()>0 && (
-                f.endsWith("tra not") && d.id()==state.debt ||
-                f.endsWith("tra no "+ChatLanguage.fold(d.name())) ||
-                f.endsWith("tra "+ChatLanguage.fold(d.name())))).toList();
-        return matches.size()==1?Optional.of(matches.getFirst().id()):Optional.empty();
-    }
-
-    private static Report reportScope(String f) {
-        if (NET.matcher(f).find()) return Report.BOTH;
-        return RECEIPTS.matcher(f).find() || IncomeSource.query(f) ? Report.INCOME : Report.EXPENSE;
-    }
-
-    private static String reportLanguage(String f) {
-        if (MoneyIntent.money(f)) return f;
-        return f.replaceAll("\\b(?:thg ?|t)(0?[1-9]|1[0-2])\\b", "thang $1")
-                .replaceAll("\\b(?:thang roi|thang vua roi)\\b", "thang truoc")
-                .replaceAll("\\b(?:tu )?dau thang(?: nay)?(?: (?:den|toi) (?:gio|nay))?\\b", "thang nay")
-                .replaceAll("^(?:nay|bua nay) (?=chay |kiem |thu |luong )", "hom nay ")
-                .replaceAll("^(?:qua|bua qua) (?=chay |kiem |thu |luong )", "hom qua ")
-                .replaceAll("\\b(?:bnh|bnhiu|bao nhiu|duoc nhieu|dc nhieu|may dong)\\b", "bao nhieu");
-    }
-
-    private static String reportFilter(Report scope, String f) {
-        if (scope == Report.INCOME) {
-            var source = IncomeSource.find(f);
-            return source == null ? "" : ChatLanguage.fold(source.title);
-        }
-        var item = scope == Report.EXPENSE ? expenseFilter(f) : null;
-        return item == null ? "" : ChatLanguage.fold(item.name());
-    }
-
-    @Override
-    @Transactional(readOnly=true)
-    public Optional<String> webAsk(AppUser user,String session,String text) {
-        var key=new WebKey(user.getId(),session);
-        var prior=webReports.remove(key);
-        String f=reportLanguage(ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip());
-        if(prior!=null && prior.expires()>memory.now()) {
-            String prefix=switch(prior.scope()) {case BOTH->"thu chi "; case INCOME->"tong thu ";default->"tong chi ";};
-            if(prior.scope()==Report.INCOME && IncomeSource.followUp(f))
-                text="tong thu "+f+" "+prior.period();
-            else if(f.matches("(?:the |con )?(?:hom nay|hom qua|hom kia|thang nay|thang truoc|tuan nay|tuan truoc|thang \\d{1,2}(?:/\\d{4})?)(?: thi sao)?"))
-                text=prefix+f+" "+prior.category();
-            else if(ExpenseCategory.followUp(f))
-                text="tong chi "+f+" "+prior.period();
-        }
-        var result=ask(user,text);
-        if(result.isPresent() && result.get().startsWith("📊")) {
-            String query=reportLanguage(ChatLanguage.fold(text));
-            var scope=reportScope(query);
-            webReports.put(key,new WebReport(scope,reportFilter(scope,query),period(query),memory.now()+900));
-        }
-        return result;
-    }
-
-    @Override
-    @Transactional(readOnly=true)
-    public Optional<String> ask(AppUser user,String text) {
-        String f=reportLanguage(ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip());
-        if(ChatLanguage.password(text)) return Optional.empty();
-        long uid=user.getId();
-        if(f.matches("danh sach vi|so du vi|tong tien cac vi|cac vi")) return Optional.of(wallets.show(uid));
-        if(f.matches("lich su (?:ung ho|chuyen vi)")) return Optional.of(plans.history(uid,f.contains("chuyen vi")));
-        LocalDate today=time.nowIn(user.zone()).toLocalDate();
-        String paymentReport=debts.paymentReport(uid,f,today);
-        if(paymentReport!=null) return Optional.of(paymentReport);
-        String alias=DebtLanguage.queryAlias(f);
-        if(alias!=null) return Optional.ofNullable(debts.handle(uid,alias+"?",today,new FinanceContextService.State(),null,memory.now()));
-        var debtQuery=DebtLanguage.parse(TextNormalizer.nfc(text.strip()).replaceFirst("[.!?]+$","").strip());
-        if(debtQuery!=null && (debtQuery.kind()==DebtLanguage.Kind.ASK_DUE || debtQuery.kind()==DebtLanguage.Kind.ASK_OWE))
-            return Optional.ofNullable(debts.handle(uid,debtQuery.canonical()+"?",today,new FinanceContextService.State(),null,memory.now()));
-        if(f.matches("cong no|no hai chieu|tong hop cong no"))
-            return Optional.ofNullable(debts.handle(uid,text,today,new FinanceContextService.State(),null,memory.now()));
-        if(f.matches("(?:ngan sach|han muc)(?: .*)?|quy tac chi tieu") && !MoneyIntent.money(f))
-            return Optional.ofNullable(budgets.handle(uid,text+"?",today,new FinanceContextService.State(),null,memory.now()));
-        if(f.matches("(?:toi |minh )?(?:dang |con )?no (?:ai|.* bao nhieu(?: tien)?)|so no|tong no|ai no toi|ai con no toi|so phai thu|tong phai thu|.+ no toi bao nhieu|lich su phai thu .*|lich su no .*")
-                && !MoneyIntent.money(f)) {
-            var state=new FinanceContextService.State();
-            return Optional.ofNullable(debts.handle(uid,f.startsWith("lich su")?text:text+"?",today,state,null,memory.now()));
-        }
-        if((reportScope(f)==Report.INCOME || ExpenseCategory.query(f) || f.matches(".*\\b(thu chi|tong thu|tong chi|tong tien ra|chi tieu|thu nhap|tien an|an uong|di lai|mua sam|luu tru|sinh hoat|con bao nhieu tien)\\b.*"))
-                && !MoneyIntent.money(f) && !f.contains("chuyen")) {
-            var scope=reportScope(f);
-            try { return Optional.ofNullable(summary(uid,null,f,today,scope,new FinanceContextService.State())); }
-            catch(DateTimeException | IllegalArgumentException ex) { return Optional.of("Kiểm tra lại khoảng ngày."); }
-        }
-        if(MoneyIntent.money(f) || f.matches(".*\\b(tra no|so no|khoan chi|khoan thu|ngan sach|han muc|phai thu|da tra|toi no)\\b.*"))
-            return Optional.of("Hỏi đáp chỉ tra cứu. Mở Thu chi hoặc nhắn bot riêng để ghi giao dịch.");
-        return Optional.empty();
-    }
 
     private static final Pattern RECENT_CORRECTION = Pattern.compile(
             "^(?:sua|doi)(?: lai)? (?:cai|khoan|giao dich) (?:vua roi|vua ghi|hoi nay|luc nay) (?:thanh|sang) (\\d+(?:k|tr|d))$");
@@ -675,7 +393,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         long now=memory.now();
         var p=state.pending;
         state.pending=null;
-        var old=pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,Pending.class);
+        var old=pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class);
         String intent = ChatLanguage.fold(raw).strip().replaceFirst("[.!]+$", "");
         if (p != null && intent.matches("(?:thoi |a )?(?:dung sua|khoan sua|khoi sua|huy sua|giu lai|giu nguyen|bo qua|khong sua|ko sua|cai vua roi huy)(?: nua| di| dau)?"))
             return reply("Đã hủy, chưa ghi thay đổi.");
@@ -851,7 +569,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         return Optional.of(OutgoingMessage.of(message));
     }
 
-    private Optional<OutgoingMessage> normal(AppUser user,Long account,String raw,Pending old,FinanceContextService.State state) {
+    private Optional<OutgoingMessage> normal(AppUser user,Long account,String raw,PendingEntryChange old,FinanceContextService.State state) {
         var preview = batch.preview(user, account, raw,state.wallet);
         if (preview.isPresent()) {
             state.debt(0);
@@ -868,7 +586,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             long revision = ((Number) rows.getFirst().get("revision")).longValue();
             if (state.entry == id && state.revision != revision) return reply("Khoản đã thay đổi. Hãy xem lại trước khi xóa.");
             var token = UUID.randomUUID().toString();
-            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,new Pending(user.getId(), id, amount,revision, token, time.now().plusSeconds(300)),memory.now()+300);
+            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,new PendingEntryChange(user.getId(), id, amount,revision, token, time.now().plusSeconds(300)),memory.now()+300);
             return Optional.of(new OutgoingMessage("Xóa khoản #" + id + " · " + money(amount) + "? Nhắn “xác nhận xóa khoản” trong 5 phút hoặc “hủy”.",
                     List.of(List.of(new Button("🗑️ Xác nhận xóa", "spend:y:" + token), new Button("❌ Hủy", "spend:n:" + token)))));
         }
@@ -881,7 +599,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
         if(!policy.writable(uid)) return FinancePolicyConstants.PAUSED;
         if (data.startsWith("batch:")) return batch.confirm(uid, account, data);
-        var p = pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,Pending.class);
+        var p = pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class);
         if (p == null || p.user() != uid.longValue() || !time.now().isBefore(p.until())
                 || !(data.equals("spend:y:" + p.token()) || data.equals("spend:n:" + p.token()))
                 || !pending.consume(account, FocusSlot.EXPENSE_CONFIRMATION,p)) return "Yêu cầu không còn hiệu lực.";
@@ -897,7 +615,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         var change = ExpenseCommandParser.fixCommand(text);
         if (change.isPresent()) f = "sua khoan #" + change.get().id() + " " + change.get().value();
         var prior=state.report;
-        f=reportLanguage(f);
+        f=ExpenseCommandParser.reportLanguage(f);
         if(prior!=null && prior.scope().equals("INCOME") && IncomeSource.followUp(f))
             f="tong thu "+f+" "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
         if(f.equals("con bao nhieu") && prior!=null)  f="thu chi "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
@@ -928,17 +646,17 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         boolean fix = f.startsWith("sua khoan ");
         if (!open && !fix && (ChatLanguage.password(text) || f.matches(".*\\b(?:nhac|ghi nho|dat lich|hen gio)\\b.*"))) return Optional.empty();
         boolean question = raw.endsWith("?") || f.matches(".*\\b(?:bao nhieu|bao nhiu|bn|may tien|thong ke|bao cao|tong thu|tong hop|xem lai|chi tiet)\\b.*");
-        Report scope = reportScope(f);
+        ReportScope scope = ExpenseCommandParser.reportScope(f);
         boolean report = !fix && (follow || f.startsWith("xem chi ") || f.contains("tong tien ra") || f.contains("du bao nhieu") || REPORT.matcher(f).find() && (f.matches(".*\\b(?:tong|bao cao|thong ke|bao nhieu|bn|may tien|chi tiet|theo|xem|het nhiu|het may|het bao nhieu)\\b.*")
                 || !MONEY.matcher(f).find() || raw.endsWith("?"))
                 || f.matches("(?:tong hop|thong ke|bao cao|chia) theo (?:ngay|thang).*")
                 || f.matches(".*\\b(?:chi|tieu|ton|het) (?:het )?(?:bn|bao nhieu|bao nhieu tien|bao nhiu|may tien)\\b.*")
                 || f.matches("(?:tong ket|tong hop|thong ke) chuyen(?: di| nay)?"));
-        if (scope != Report.EXPENSE && !fix && (question || !MoneyIntent.money(f))) report = true;
+        if (scope != ReportScope.EXPENSE && !fix && (question || !MoneyIntent.money(f))) report = true;
         if (!fix && f.matches(".*\\b(?:thu chi|tong chi|tong thu|chi tieu|da chi|da tieu|thu nhap)\\b.*")
                 && f.matches(".*\\d{1,2}/\\d{1,2}.*\\d{1,2}/\\d{1,2}.*") && !MoneyIntent.money(f)) report = true;
-        if (!fix && scope == Report.EXPENSE && (ExpenseCategory.query(f)
-                || !foodFilter(f).isEmpty() && (question || COST_QUERY.matcher(f).find()))) {
+        if (!fix && scope == ReportScope.EXPENSE && (ExpenseCategory.query(f)
+                || !ExpenseCommandParser.foodFilter(f).isEmpty() && (question || ExpenseCommandParser.COST_QUERY.matcher(f).find()))) {
             report = true;
         }
         if (report && f.matches(".*\\b(?:mai|ngay kia|tuan sau|moi ngay|hang ngay|hang thang|\\d+[hg]\\d*)\\b.*") && !question)
@@ -949,35 +667,35 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         LocalDate today = time.nowIn(user.zone()).toLocalDate();
         try {
             db.queryForObject("select id from app_user where id=? for update", Long.class, uid);
-            List<Trip> trips = trips(uid);
-            Trip current = trips.stream().filter(Trip::active).findFirst().orElse(null);
+            List<SpendingTrip> trips = expenseEntryService.trips(uid);
+            SpendingTrip current = trips.stream().filter(SpendingTrip::active).findFirst().orElse(null);
             if (open) {
                 String title = text.substring(start.end()).strip();
                 if (title.isEmpty() || title.length() > 100 || title.matches("#(?!\\d{1,18}$).*"))
                     return Optional.of("Đặt tên chuyến từ 1–100 ký tự, ví dụ “bắt đầu chuyến Đà Lạt”.");
-                Trip selected = trips.stream().filter(t -> ("#" + t.id()).equals(title)
+                SpendingTrip selected = trips.stream().filter(t -> ("#" + t.id()).equals(title)
                         || ChatLanguage.fold(t.title()).equals(ChatLanguage.fold(title))).findFirst().orElse(null);
                 if (title.startsWith("#") && selected == null) return Optional.of("Bạn không có chuyến này.");
                 db.update("update spending_trip set active=false where user_id=? and active=true", uid);
                 if (selected == null) {
                     db.update("insert into spending_trip(user_id,title_enc) values (?,?)", uid, crypto.encryptText(title));
-                    selected = trips(uid).getFirst();
+                    selected = expenseEntryService.trips(uid).getFirst();
                 } else db.update("update spending_trip set active=true where user_id=? and id=?", uid, selected.id());
-                return Optional.of("🧳 Đang ghi cho " + name(selected) + ". Gửi từng khoản như “ăn sáng 35k” hoặc “50k”. Nhắn “kết thúc chuyến” khi xong.");
+                return Optional.of("🧳 Đang ghi cho " + expenseReportService.name(selected) + ". Gửi từng khoản như “ăn sáng 35k” hoặc “50k”. Nhắn “kết thúc chuyến” khi xong.");
             }
             if (list) {
                 if (trips.isEmpty()) return Optional.of("Bạn chưa tạo chuyến nào. Nhắn “bắt đầu chuyến Đà Lạt” nhé.");
                 StringBuilder sb = new StringBuilder("🧳 Các chuyến gần đây");
-                trips.stream().limit(25).forEach(t -> sb.append("\n").append(t.active() ? "🟢 " : "").append(name(t)));
+                trips.stream().limit(25).forEach(t -> sb.append("\n").append(t.active() ? "🟢 " : "").append(expenseReportService.name(t)));
                 return Optional.of(sb.append("\nXem lại bằng “tổng chi chuyến #…”").toString());
             }
             if (close) {
                 if (current == null) return Optional.of("Không có chuyến đang mở.");
                 db.update("update spending_trip set active=false where user_id=? and id=?", uid, current.id());
                 state.report=new FinanceContextService.Report(current.id(),"EXPENSE","","");
-                return Optional.of("Đã kết thúc chuyến. Các khoản sau sẽ không vào chuyến này.\n" + summary(uid, current, "theo ngay", today, Report.EXPENSE,state));
+                return Optional.of("Đã kết thúc chuyến. Các khoản sau sẽ không vào chuyến này.\n" + expenseReportService.summary(uid, current, "theo ngay", today, ReportScope.EXPENSE,state));
             }
-            if (fix) return Optional.of(correct(uid, f, today));
+            if (fix) return Optional.of(expenseEntryService.correct(uid, f, today));
             if(f.startsWith("rieng khoan nay de ca nhan")) {
                 text=text.substring("rieng khoan nay de ca nhan".length()).replaceFirst("^,? *","");
             }
@@ -989,7 +707,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                     current = trips.stream().filter(t -> t.id() == id).findFirst().orElse(null);
                     if (current == null) return Optional.of("Bạn không có chuyến này.");
                 } else if (f.contains("tat ca")) current = null;
-                else if(f.matches(".*\\bchuyen (?!nay|di |dang mo).*") || f.startsWith("xem chi ") && !f.startsWith("xem chi tiet ") && expenseFilter(f)==null) {
+                else if(f.matches(".*\\bchuyen (?!nay|di |dang mo).*") || f.startsWith("xem chi ") && !f.startsWith("xem chi tiet ") && ExpenseCommandParser.expenseFilter(f)==null) {
                     String questionText=" "+f+" ";
                     var matching=trips.stream().filter(t->questionText.contains(" "+ChatLanguage.fold(t.title())+" ")).toList();
                     if(matching.size()==1) current=matching.getFirst();
@@ -1004,12 +722,12 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                     LocalDate first=today.withDayOfMonth(1), previous=first.minusMonths(1);
                     LocalDate end=previous.withDayOfMonth(Math.min(previous.lengthOfMonth(),today.getDayOfMonth()));
                     String filters=f.replace("thang nay","").strip();
-                    reportText=summary(uid,current,filters+" tu "+DAY.format(first)+" den "+DAY.format(today),today,scope,state)
-                            +"\n\nCùng kỳ tháng trước\n"+summary(uid,current,filters+" tu "+DAY.format(previous)+" den "+DAY.format(end),today,scope,state);
+                    reportText=expenseReportService.summary(uid,current,filters+" tu "+DAY.format(first)+" den "+DAY.format(today),today,scope,state)
+                            +"\n\nCùng kỳ tháng trước\n"+expenseReportService.summary(uid,current,filters+" tu "+DAY.format(previous)+" den "+DAY.format(end),today,scope,state);
                     if(reportText.contains(" · 0 khoản")) reportText+="\nCó kỳ chưa ghi giao dịch. Chưa đủ dữ liệu để so tỷ lệ.";
-                } else reportText = summary(uid, current, f, today, scope,state);
+                } else reportText = expenseReportService.summary(uid, current, f, today, scope,state);
                 if(reportText==null) return Optional.empty();
-                state.report=new FinanceContextService.Report(current==null?null:current.id(),scope.name(),reportFilter(scope,f),period(f));
+                state.report=new FinanceContextService.Report(current==null?null:current.id(),scope.name(),ExpenseCommandParser.reportFilter(scope,f),ExpenseCommandParser.period(f));
                 return Optional.of(reportText);
             }
             var intent = MoneyIntent.detect(text, today, time.nowIn(user.zone()).toLocalTime(), current != null);
@@ -1043,7 +761,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             state.report=new FinanceContextService.Report(current==null?null:current.id(),income?"INCOME":"EXPENSE","","");
             return Optional.of((income ? "💰 Đã ghi khoản thu #" : "💸 Đã ghi khoản chi #") + id + " · " + DAY.format(entry.day())
                     + "\n" + label + " · " + (income ? "+" : "−") + money(entry.amount())
-                    + "\n" + display + " · " + (current == null ? "Cá nhân" : name(current))+(state.wallet==null?"":" · Ví "+wallets.require(uid,state.wallet).name())+(income?"":budgets.warning(uid,entry.day(),group))
+                    + "\n" + display + " · " + (current == null ? "Cá nhân" : expenseReportService.name(current))+(state.wallet==null?"":" · Ví "+wallets.require(uid,state.wallet).name())+(income?"":budgets.warning(uid,entry.day(),group))
                     +(!income && current==null && ChatLanguage.fold(label).matches("di [a-z ]+") && group.equals("Chi khác")
                     ?"\nMuốn theo dõi riêng? Nhắn “gắn khoản này vào chuyến "+label.substring(3)+"”.":""));
         } catch (DateTimeException e) {
@@ -1055,178 +773,4 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         }
     }
 
-    private String correct(long uid, String f, LocalDate today) {
-        var m = Pattern.compile("^sua khoan(?: chi)? #?(\\d{1,18}) (?:thanh )?(.+)$").matcher(f);
-        if (!m.matches() || !MONEY.matcher(m.group(2)).matches()) return "Ví dụ “sửa khoản #12 45k”.";
-        long id = Long.parseLong(m.group(1));
-        Entry change = parse(m.group(2), today);
-        if (change == null) return "Chỉ gửi số tiền mới, ví dụ “sửa khoản #12 45k”.";
-        if(actions.linked(uid,id)) return "Không thể sửa trực tiếp khoản đã tách hoặc hoàn.";
-        int updated = db.update("update spending_entry set revision=revision+1,amount=? where user_id=? and id=?", change.amount(), uid, id);
-        return updated == 1 ? "Đã sửa khoản #" + id + " thành " + money(change.amount()) : "Không tìm thấy khoản này.";
-    }
-
-    private String name(Trip trip) { return trip.title() + " (#" + trip.id() + ")"; }
-
-    private static void addExpense(TreeMap<String,Long> groups, TreeMap<String,TreeMap<String,Long>> items,
-                                   ExpenseCategory category, long amount) {
-        groups.merge(category.group(),amount,Math::addExact);
-        items.computeIfAbsent(category.group(), ignored -> new TreeMap<>())
-                .merge(category.detail().isEmpty() ? "Khác" : category.detail(), amount,Math::addExact);
-    }
-
-    // A question about a bill may refer to a saved document instead of a posted expense.
-    private boolean savedBill(long uid, String f) {
-        var bill=Pattern.compile("^(tien (?:dien|nuoc|mang|nha|tro) thang \\d{1,2}(?:/\\d{4})?) (?:la )?(?:bao nhieu|bn)(?: tien)?$").matcher(f);
-        if(!bill.matches()) return false;
-        var phrase=Pattern.compile("\\b"+Pattern.quote(bill.group(1))+"\\b");
-        return notes.all(uid).stream().anyMatch(n->phrase.matcher(ChatLanguage.fold(n.fullText())).find());
-    }
-
-    private String summary(long uid, Trip trip, String f, LocalDate today, Report scope,FinanceContextService.State state) {
-        var pair = MONTH_PAIR.matcher(f);
-        YearMonth firstMonth = null, lastMonth = null;
-        if (pair.find()) {
-            int year = pair.group(3)==null ? today.getYear() : Integer.parseInt(pair.group(3));
-            firstMonth = YearMonth.of(year, Integer.parseInt(pair.group(1)));
-            lastMonth = YearMonth.of(year, Integer.parseInt(pair.group(2)));
-            if (firstMonth.isAfter(lastMonth)) return "Hãy ghi tháng trước rồi đến tháng sau trong cùng năm.";
-            f = pair.replaceFirst("").strip();
-        }
-        DateRange range = reportRange(f, today);
-        LocalDate day = range == null ? day(f, today) : null;
-        YearMonth month = month(f, today);
-        if (firstMonth != null) {
-            if (range!=null || day!=null || month!=null) return "Bạn chọn một khoảng tháng nhé.";
-            range = new DateRange(firstMonth.atDay(1), lastMonth.atEndOfMonth());
-        }
-        if (range == null && day == null && month == null && f.matches(".*\\b(?:tuan|nam nay|nam truoc|ngay \\d+|thang \\d+|mai|ngay kia)\\b.*"))
-            return "Bạn chọn ngày hoặc tháng cụ thể, ví dụ “tổng chi 15/12/2026” hoặc “tổng chi tháng 12/2026”.";
-        if ((range != null || day != null) && month != null) return "Bạn chọn khoảng ngày hoặc một tháng nhé.";
-        LocalDate from = range != null ? range.start() : day != null ? day : month == null ? null : month.atDay(1);
-        LocalDate to = range != null ? range.end().plusDays(1) : day != null ? day.plusDays(1) : month == null ? null : month.plusMonths(1).atDay(1);
-        String sql = "select id,spent_on,case when refund_of is null then amount else -amount end,label_enc,is_income,revision,category_override from spending_entry where user_id=?";
-        List<Object> args = new ArrayList<>();
-        args.add(uid);
-        if (scope != Report.BOTH) {
-            sql += " and is_income=?";
-            args.add(scope == Report.INCOME);
-        }
-        if (trip != null) { sql += " and trip_id=?"; args.add(trip.id()); }
-        if (from != null) {
-            sql += " and spent_on>=? and spent_on<?";
-            args.add(java.sql.Date.valueOf(from));
-            args.add(java.sql.Date.valueOf(to));
-        }
-        var rows = db.query(sql + " order by spent_on desc,id desc", (rs, i) -> new Row(rs.getLong(1),
-                rs.getDate(2).toLocalDate(), rs.getLong(3), rs.getString(4), rs.getBoolean(5),rs.getLong(6),rs.getString(7)), args.toArray());
-        var result = new StringBuilder("📊 ").append(trip == null ? "Tất cả giao dịch" : name(trip));
-        var source = scope == Report.INCOME ? IncomeSource.find(f) : null;
-        if (source != null) {
-            rows = rows.stream().filter(r -> source.title.equals(IncomeSource.category(crypto.decryptText(r.label())))).toList();
-            result.append(" · ").append(source.title);
-        }
-        var filter = scope == Report.EXPENSE ? expenseFilter(f) : null;
-        var expenseGroups = new TreeMap<String,Long>();
-        var expenseItems = new TreeMap<String,TreeMap<String,Long>>();
-        if (scope != Report.INCOME) {
-            var parts = actions.parts(uid);
-            var selected = new ArrayList<Row>();
-            for (var row : rows) {
-                if (row.income()) continue;
-                var items = parts.get(row.id());
-                if (items == null) {
-                    var tag = ExpenseCategory.classify(crypto.decryptText(row.label()),row.category());
-                    if (filter != null && !filter.includes(tag)) continue;
-                    addExpense(expenseGroups,expenseItems,tag,row.amount());
-                    if (filter != null) selected.add(row);
-                } else for (var part : items) {
-                    var tag = ExpenseCategory.classify(part.label(),part.category());
-                    if (filter != null && !filter.includes(tag)) continue;
-                    addExpense(expenseGroups,expenseItems,tag,part.amount());
-                    if (filter != null) selected.add(new Row(row.id(),row.day(),part.amount(),
-                            crypto.encryptText(part.label()),false,row.revision(),part.category()));
-                }
-            }
-            // Keep the original invoice count and totals unless filtering individual parts.
-            if (filter != null) {
-                rows = selected;
-                result.append(" · ").append(filter.display());
-            }
-        }
-        if (scope==Report.EXPENSE && rows.isEmpty() && savedBill(uid,f)) return null;
-        if (range != null) result.append(" · ").append(DAY.format(range.start())).append(" – ").append(DAY.format(range.end()));
-        else result.append(day != null ? " · " + DAY.format(day) : month != null ? " · " + MONTH.format(month) : " · toàn kỳ");
-        boolean byMonth = firstMonth != null || f.contains("theo thang") || from == null && !f.contains("theo ngay") && trip == null;
-        boolean detail = day != null || f.contains("chi tiet") || (source != null || filter != null) && !f.contains("theo ");
-        var sources = new TreeMap<String, Long>();
-        var groups = new TreeMap<LocalDate, Long>();
-        var receipts = new TreeMap<LocalDate, Long>();
-        var costs = new TreeMap<LocalDate, Long>();
-        long income = 0, expense = 0;
-        for (Row row : rows) {
-            if (row.income() && source == null)
-                sources.merge(IncomeSource.category(crypto.decryptText(row.label())), row.amount(), Math::addExact);
-            long signed = scope == Report.BOTH && !row.income() ? -row.amount() : row.amount();
-            LocalDate key = byMonth ? row.day().withDayOfMonth(1) : row.day();
-            groups.merge(key, signed, Math::addExact);
-            if (scope == Report.BOTH) (row.income() ? receipts : costs).merge(key, row.amount(), Math::addExact);
-            if (row.income()) income = Math.addExact(income, row.amount());
-            else expense = Math.addExact(expense, row.amount());
-        }
-        if (scope != Report.EXPENSE) result.append("\nTổng thu ").append(money(income));
-        if (scope != Report.INCOME) {
-            result.append("\nTổng chi ").append(money(expense));
-            long returned=-rows.stream().filter(r->r.amount()<0).mapToLong(Row::amount).sum();
-            if(returned>0) result.append(" (gốc ").append(money(expense+returned)).append(", hoàn ").append(money(returned)).append(")");
-        }
-        if (scope == Report.BOTH) result.append("\nChênh lệch thu − chi ").append(money(income - expense));
-        result.append(" · ").append(rows.size()).append(" khoản");
-        if (!sources.isEmpty()) {
-            result.append("\nThu theo nguồn");
-            sources.forEach((name,total) -> result.append("\n• ").append(name).append(" · ").append(money(total)));
-        }
-        if (!expenseGroups.isEmpty() && (filter == null || filter.detail().isEmpty())) {
-            result.append("\nChi theo danh mục");
-            for (var entry : expenseGroups.entrySet()) {
-                result.append("\n• ").append(entry.getKey()).append(" · ").append(money(entry.getValue()));
-                if (filter != null || f.contains("theo danh muc") || f.contains("theo nhom")) {
-                    for (var item : expenseItems.get(entry.getKey()).entrySet()) {
-                        result.append("\n  – ").append(item.getKey()).append(" · ").append(money(item.getValue()));
-                    }
-                }
-            }
-        }
-        if (detail && firstMonth != null) {
-            for (YearMonth m = firstMonth; !m.isAfter(lastMonth); m=m.plusMonths(1))
-                result.append("\n").append(MONTH.format(m)).append(" · ").append(money(groups.getOrDefault(m.atDay(1),0L)));
-        }
-        if (scope == Report.BOTH) result.append("\nChỉ tính khoản đã ghi, chưa gồm số dư ban đầu.");
-        state.shown=detail?rows.stream().limit(30).map(r->new FinanceContextService.Ref(r.id(),r.revision())).toList():List.of();
-        long advanced=wallets.advanced(uid,trip==null?null:trip.id(),from,to);
-        if(advanced>0 && scope!=Report.INCOME && filter==null) result.append("\nỨng hộ ").append(money(advanced));
-        if(trip==null && (scope==Report.BOTH || f.contains("tien ra"))) { 
-            long paid=ledger.repayments(uid,from,to);
-            long collected=ledger.principal(uid,from,to,true);
-            if(collected!=0) result.append("\nThu hồi nợ ").append(money(collected)).append(" · Tách khỏi thu nhập");
-            result.append("\nTrả nợ gốc ").append(money(paid)).append(" · Tổng tiền ra ").append(money(expense+paid+advanced));
-        }
-        if (detail) {
-            for (Row row : rows) {
-                if (result.length() > 3400) { result.append("\n… còn khoản khác, tổng đã tính đủ."); break; }
-                result.append("\n#").append(row.id()).append(" · ").append(DAY.format(row.day())).append(" · ")
-                        .append(crypto.decryptText(row.label())).append(row.income() ? " · +" : row.amount()<0?" · Hoàn +":" · −").append(money(Math.abs(row.amount())));
-            }
-        } else {
-            for (var group : groups.descendingMap().entrySet()) {
-                if (result.length() > 3500) { result.append("\n… còn kỳ khác, tổng đã tính đủ."); break; }
-                result.append("\n").append((byMonth ? MONTH : DAY).format(group.getKey()));
-                if (scope == Report.BOTH) {
-                    result.append(" · Thu ").append(money(receipts.getOrDefault(group.getKey(), 0L)))
-                            .append(" · Chi ").append(money(costs.getOrDefault(group.getKey(), 0L)));
-                } else result.append(" · ").append(money(group.getValue()));
-            }
-        }
-        return result.toString();
-    }
 }

@@ -4,7 +4,9 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.DebtPhraseTranslator;
 import vn.botnhacviec.conversation.utils.EverydayText;
+import vn.botnhacviec.expense.dto.DebtBalance;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
@@ -20,9 +22,11 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
     private static final Pattern PEOPLE = Pattern.compile("^(?:\\p{L}+(?: \\p{L}+)?)(?:(?:, ?| và | với | cùng | )(?:\\p{L}+(?: \\p{L}+)?))*$");
 
     private final ExpenseConversationService spending;
+    private final FinanceFocusService financeFocusService;
 
-    public DebtPhraseTranslatorImpl(ExpenseConversationService spending) {
+    public DebtPhraseTranslatorImpl(ExpenseConversationService spending, FinanceFocusService financeFocusService) {
         this.spending = spending;
+        this.financeFocusService = financeFocusService;
     }
 
     private static String person(String name) {
@@ -45,7 +49,7 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
             return PhraseStep.as(lend(uid, s, m, a, a + 1));
         }
         m = Pattern.compile("^" + NAME + " cung (?:vay|muon)(?: (?:minh|toi|tui))? " + EverydayText.AMT + "$").matcher(g);
-        if (m.matches() && spending.balances(uid).stream().anyMatch(ExpenseConversationService.Balance::receivable)) return PhraseStep.as(lend(uid, s, m, 1, 2));
+        if (m.matches() && financeFocusService.balances(uid).stream().anyMatch(DebtBalance::receivable)) return PhraseStep.as(lend(uid, s, m, 1, 2));
         m = Pattern.compile("^" + NAME + " (?:da |vua |moi )?(?:tra|dua|gui|chuyen|ck|chuyen khoan|thanh toan)(?: bot| truoc| lai)?(?: (?:cho )?(?:minh|toi|tui))? " + EverydayText.AMT + "(?: roi)?$").matcher(g);
         if (m.matches() && !TextNormalizer.lower(s).matches("(?U).*\\blãi\\b.*")) {
             var due = balance(uid, s.substring(m.start(1), m.end(1)), true);
@@ -71,16 +75,16 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
         return due == null ? name + " mượn tôi " + amount : "cho " + due.name() + " vay thêm " + amount;
     }
 
-    private ExpenseConversationService.Balance balance(long uid, String name, boolean receivable) {
+    private DebtBalance balance(long uid, String name, boolean receivable) {
         String key = ChatLanguage.fold(person(name));
-        return spending.balances(uid).stream().filter(b -> b.receivable() == receivable && ChatLanguage.fold(b.name()).equals(key)).findFirst().orElse(null);
+        return financeFocusService.balances(uid).stream().filter(b -> b.receivable() == receivable && ChatLanguage.fold(b.name()).equals(key)).findFirst().orElse(null);
     }
 
     @Override
     public PhraseStep debtWithoutAmount(long uid, long account, String s, String f) {
         if (!f.matches(".*\\b(?:tra|xoa no|bo no)\\b.*") || f.matches(".*\\b(?:chua|khong|se|dinh|ai|bao nhieu)\\b.*")) return null;
         if (f.matches("(?:" + EverydayText.ME + ")?(?:da |vua )?tra (?:het|xong)(?: no)?(?: roi)?")) {
-            var owed = spending.balances(uid).stream().filter(b -> !b.receivable()).toList();
+            var owed = financeFocusService.balances(uid).stream().filter(b -> !b.receivable()).toList();
             if (owed.size() == 1) return PhraseStep.as("đã trả hết nợ " + owed.getFirst().name());
         }
         var m = Pattern.compile("^" + NAME + " (?:da )?tra (?:het|xong|du)(?: no| tien)?(?: (?:cho )?(?:toi|minh|tui))?(?: roi)?$").matcher(f);

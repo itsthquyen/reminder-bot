@@ -10,6 +10,7 @@ import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
+import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
@@ -40,6 +41,7 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
     private final ReminderService reminders;
     private final TimeProvider time;
     private final ItemEditService edits;
+    private final ShownItemMemoryService shownItemMemoryService;
     private final ReminderDraftService plans;
     private final VietnameseTimeParser parser;
     private final ConversationMemoryService conversationMemoryService;
@@ -47,13 +49,14 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
     public ReminderPhraseTranslatorImpl(
             ReminderService reminders,
             TimeProvider time,
-            ItemEditService edits,
+            ItemEditService edits, ShownItemMemoryService shownItemMemoryService,
             ReminderDraftService plans,
             VietnameseTimeParser parser,
             ConversationMemoryService conversationMemoryService) {
         this.reminders = reminders;
         this.time = time;
         this.edits = edits;
+        this.shownItemMemoryService = shownItemMemoryService;
         this.plans = plans;
         this.parser = parser;
         this.conversationMemoryService = conversationMemoryService;
@@ -101,7 +104,7 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
         var updated = reminders.change(user, r.getId(), at, rule, setRule, before, content);
         if (updated.isEmpty()) return PhraseStep.say("Lịch này không còn chờ nhắc. Xem lại bằng /list.");
         var x = updated.get();
-        edits.reminder(account, x.getId());
+        shownItemMemoryService.reminder(account, x.getId());
         conversationMemoryService.touchedReminder(account, x.getId());
         return PhraseStep.say("✏️ Đã sửa lịch " + x.getContent() + "\n⏰ " + VnFormat.when(EverydayText.at(x, user), now.toLocalDate())
                 + (x.recurrenceRule() == null ? "" : "\n🔁 Lặp lại " + x.recurrenceRule().describe())
