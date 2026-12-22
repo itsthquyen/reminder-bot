@@ -6,6 +6,7 @@ import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.ReminderDraftMessages;
 import vn.botnhacviec.conversation.constants.ReminderDraftPatterns;
+import vn.botnhacviec.conversation.dto.ReminderDraft;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
@@ -38,14 +39,14 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     @Override
     public void clear(long account) { focus.clear(account,FocusSlot.REMINDER_DRAFT); }
     @Override
-    public Draft take(long uid,long account) {
-        var draft = focus.get(account,FocusSlot.REMINDER_DRAFT,Draft.class);
+    public ReminderDraft take(long uid,long account) {
+        var draft = focus.get(account,FocusSlot.REMINDER_DRAFT,ReminderDraft.class);
         return draft != null && draft.user() == uid && focus.consume(account,FocusSlot.REMINDER_DRAFT,draft) ? draft : null;
     }
 
     private String preview(AppUser u,long account,String content,LocalDateTime at,boolean automatic) {
         if (content.isBlank() || content.length() > 500) return ReminderDraftMessages.NOI_DUNG_CAN_DAI_TU;
-        var draft = new Draft(u.getId(),content,at,u.getTimezone(),automatic,UUID.randomUUID().toString());
+        var draft = new ReminderDraft(u.getId(),content,at,u.getTimezone(),automatic,UUID.randomUUID().toString());
         focus.put(account,FocusSlot.REMINDER_DRAFT,draft,time.now().getEpochSecond()+300);
         String title = at == null ? ReminderDraftMessages.GHI_CHU : ReminderDraftMessages.LICH.formatted(WHEN.format(at));
         String warning = at == null || automatic ? "" : conflict(u,at);
@@ -53,7 +54,7 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     }
 
     @Override
-    public boolean pending(long account) { return focus.get(account,FocusSlot.REMINDER_DRAFT,Draft.class) != null; }
+    public boolean pending(long account) { return focus.get(account,FocusSlot.REMINDER_DRAFT,ReminderDraft.class) != null; }
 
     @Override
     public String voice(AppUser u,long account,String raw) {

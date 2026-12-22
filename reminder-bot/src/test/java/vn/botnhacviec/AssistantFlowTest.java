@@ -9,6 +9,7 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.note.domain.Note;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.repository.NoteRepository;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
@@ -342,7 +343,7 @@ class AssistantFlowTest extends FlowTestBase {
         long id = idFrom(last(), "Đã lưu ảnh #");
         byte[] onDisk = Files.readAllBytes(Path.of(noteRepo.findById(id).orElseThrow().getMediaPath()));
         assertThat(onDisk).isNotEqualTo(original);
-        NoteService.NoteView v = notes.find(userId(), id).orElseThrow();
+        NoteView v = notes.find(userId(), id).orElseThrow();
         assertThat(notes.readBackup(v)).hasValue(original);
     }
 

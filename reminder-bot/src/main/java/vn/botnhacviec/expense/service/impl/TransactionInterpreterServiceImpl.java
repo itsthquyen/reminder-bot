@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.expense.constants.TransactionInterpreterMessages;
 import vn.botnhacviec.expense.constants.TransactionInterpreterPatterns;
+import vn.botnhacviec.expense.dto.InterpretedLine;
+import vn.botnhacviec.expense.dto.InterpretedTransactions;
 import vn.botnhacviec.expense.service.TransactionInterpreterService;
 import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -35,7 +37,7 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
     public boolean requested(String text) { return TransactionInterpreterPatterns.REQUEST.matcher(text).matches(); }
 
     @Override
-    public Result prepare(String raw) {
+    public InterpretedTransactions prepare(String raw) {
         var request=TransactionInterpreterPatterns.REQUEST.matcher(raw);
         if(!request.matches()) return null;
         String text=normalizeMoney(TextNormalizer.nfc(request.group(1).strip())).replaceAll("\\s+"," ");
@@ -67,7 +69,7 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
                 if(response.length()>5000) return fail(TransactionInterpreterMessages.PHAN_HOI_AI_QUA_DAI);
                 var items=json.readTree(response).get("items");
                 if(items==null || !items.isArray() || items.size()!=amounts.size()) return fail(TransactionInterpreterMessages.AI_CHUA_XAC_DINH_DU);
-                var lines=new ArrayList<Line>();
+                var lines=new ArrayList<InterpretedLine>();
                 int i=0;
                 for(var item:items) {
                     if(!item.isObject() || item.size()!=3 || !item.path("index").isIntegralNumber()
@@ -76,16 +78,16 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
                     String kind=item.get("kind").asString(),label=item.get("label").asString().strip();
                     if(!TransactionInterpreterPatterns.THU_CHI.matcher(kind).matches() || !TransactionInterpreterPatterns.PREPARE_PATTERN_0_79.matcher(label).matches() ||
                             !TextNormalizer.lower(text).contains(TextNormalizer.lower(label))) return fail(TransactionInterpreterMessages.AI_DUA_RA_NOI_DUNG);
-                    lines.add(new Line(label,amounts.get(i-1),kind.equals("THU")));
+                    lines.add(new InterpretedLine(label,amounts.get(i-1),kind.equals("THU")));
                 }
-                return new Result(lines,"Claude",null);
+                return new InterpretedTransactions(lines,"Claude",null);
             } catch(RuntimeException ignored) {
                 return fail(TransactionInterpreterMessages.AI_KHONG_PHAN_HOI_DUNG);
             }
         }
         // Local parser is deliberately conservative and never calls an external API.
         var parts=TransactionInterpreterPatterns.VA_ROI.split(text);
-        List<Line> lines=new ArrayList<>();
+        List<InterpretedLine> lines=new ArrayList<>();
         if(parts.length!=amounts.size()) return fail(TransactionInterpreterMessages.AI_DANG_TAT_TACH_TUNG);
         for(var part:parts) {
             var found=MONEY.matcher(ChatLanguage.fold(part));
@@ -95,10 +97,10 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
             if(ChatLanguage.fold(part).startsWith("thu ") && intent==MoneyIntent.AMBIGUOUS) intent=MoneyIntent.INCOME;
             if(label.isBlank() || label.length()>80 || intent!=MoneyIntent.INCOME && intent!=MoneyIntent.EXPENSE)
                 return fail(TransactionInterpreterMessages.AI_DANG_TAT_GHI_RO);
-            lines.add(new Line(label,amounts.get(lines.size()),intent==MoneyIntent.INCOME));
+            lines.add(new InterpretedLine(label,amounts.get(lines.size()),intent==MoneyIntent.INCOME));
         }
-        return new Result(lines,TransactionInterpreterMessages.QUY_TAC_CUC_BO_AI,null);
+        return new InterpretedTransactions(lines,TransactionInterpreterMessages.QUY_TAC_CUC_BO_AI,null);
     }
 
-    private Result fail(String reason) { return new Result(List.of(),"",TransactionInterpreterMessages.CHUA_GHI.formatted(reason)); }
+    private InterpretedTransactions fail(String reason) { return new InterpretedTransactions(List.of(),"",TransactionInterpreterMessages.CHUA_GHI.formatted(reason)); }
 }

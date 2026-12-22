@@ -1,5 +1,8 @@
 package vn.botnhacviec.wallet.service;
 
+import vn.botnhacviec.wallet.dto.WalletSelection;
+import vn.botnhacviec.wallet.dto.WalletView;
+
 import java.time.LocalDate;
 import java.util.*;
 
@@ -8,23 +11,21 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface WalletService {
 
-    record Wallet(long id,String name,long opening,long balance,boolean primary,boolean archived) {}
 
-    record Selection(String text,Long wallet) {}
 
-    List<Wallet> list(long uid);
+    List<WalletView> list(long uid);
 
     Long primary(long uid);
 
-    Wallet require(long uid,long id);
+    WalletView require(long uid,long id);
 
-    Wallet named(long uid,String input);
+    WalletView named(long uid,String input);
 
     String cleanName(long uid,String name,Long except);
 
     String show(long uid);
 
-    Selection select(long uid,String text,Long fallback);
+    WalletSelection select(long uid,String text,Long fallback);
 
     void create(long uid,String name,long opening);
 

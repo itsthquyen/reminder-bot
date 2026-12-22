@@ -5,6 +5,8 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.debt.constants.DebtApiMessages;
+import vn.botnhacviec.debt.dto.DebtEventView;
+import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.user.service.UserService;
 
@@ -29,7 +31,7 @@ public class DebtController {
     public record Opening(String name,java.math.BigDecimal amountVnd,Boolean receivable) {}
 
     @PostMapping("/debts")
-    public DebtLedgerService.Debt create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody Opening input) {
+    public DebtView create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody Opening input) {
         if(input.amountVnd()==null || input.amountVnd().stripTrailingZeros().scale()>0
                 || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(999999999999L))>0 || input.amountVnd().signum()<=0)
             throw new ApiException(422,DebtApiMessages.NHAP_SO_TIEN_NGUYEN_DUONG);
@@ -38,12 +40,12 @@ public class DebtController {
     }
 
     @GetMapping("/debts")
-    public List<DebtLedgerService.Debt> list(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<DebtView> list(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return ledger.all(uid);
     }
 
     @GetMapping("/debts/{id}/events")
-    public List<DebtLedgerService.Event> events(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
+    public List<DebtEventView> events(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
         var rows=ledger.history(uid,id);
         if(rows.isEmpty()) throw ApiException.notFound(DebtApiMessages.KHONG_CO_KHOAN_NO_NAY);
         return rows;
@@ -52,14 +54,14 @@ public class DebtController {
     public record Reversal(Long expectedVersion) {}
 
     @PostMapping("/debt-events/{id}/reverse")
-    public DebtLedgerService.Event undo(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,
+    public DebtEventView undo(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,
                                  @RequestHeader("Idempotency-Key") UUID key,@RequestBody Reversal input) {
         if(input.expectedVersion()==null) throw new ApiException(422,DebtApiMessages.THIEU_PHIEN_BAN_SO_DU);
         return ledger.reverse(uid,id,input.expectedVersion(),key);
     }
 
     @PostMapping("/debts/{id}/repayments")
-    public DebtLedgerService.Event pay(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,
+    public DebtEventView pay(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,
                                 @RequestHeader("Idempotency-Key") UUID key,@RequestBody Payment input) {
         if(input.expectedVersion()==null || input.amountVnd()==null || input.amountVnd().signum()<=0
                 || input.amountVnd().stripTrailingZeros().scale()>0 || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(999999999999L))>0)

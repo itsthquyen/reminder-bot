@@ -15,6 +15,13 @@ import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.personalitem.constants.PersonalItemMessages;
 import vn.botnhacviec.personalitem.constants.PersonalItemPatterns;
+import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
+import vn.botnhacviec.personalitem.dto.PersonalItemInput;
+import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
+import vn.botnhacviec.personalitem.dto.PersonalItemStats;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
+import vn.botnhacviec.personalitem.dto.RepeatDecision;
+import vn.botnhacviec.personalitem.repository.PersonalItemRepository;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.service.UserService;
@@ -29,6 +36,7 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 @Service
 public class PersonalItemServiceImpl implements PersonalItemService {
     private final JdbcTemplate db;
+    private final PersonalItemRepository repository;
     private final CryptoService crypto;
     private final TimeProvider time;
     private final AccountGuardService guard;
@@ -38,9 +46,10 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     private final FinancePolicyService policy;
     private final BudgetService budgets;
 
-    public PersonalItemServiceImpl(JdbcTemplate db,CryptoService crypto,TimeProvider time,AccountGuardService guard,UserService users,
+    public PersonalItemServiceImpl(JdbcTemplate db, PersonalItemRepository repository,CryptoService crypto,TimeProvider time,AccountGuardService guard,UserService users,
               ReminderService reminders,WalletService wallets,FinancePolicyService policy,BudgetService budgets) {
-        this.db=db;this.crypto=crypto;this.time=time;this.guard=guard;this.users=users;
+        this.db=db;
+        this.repository = repository;this.crypto=crypto;this.time=time;this.guard=guard;this.users=users;
         this.reminders=reminders;this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     }
 
@@ -85,13 +94,12 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         return date.isBefore(now)?md.atYear(now.getYear()+1):date;
     }
 
-    private List<Item> load(long uid,LocalDate now,Long only) {
+    private List<PersonalItemView> load(long uid,LocalDate now,Long only) {
         Map<Long,Map<LocalDate,Long>> history=new HashMap<>();
         String filter=only==null?"":" and p.id=?";
         Object[] args=only==null?new Object[]{uid}:new Object[]{uid,only};
-        db.query("select e.item_id,e.event_day,e.amount from personal_event e join personal_item p on p.id=e.item_id where p.user_id=?"+filter,
-                r->{history.computeIfAbsent(r.getLong(1),k->new HashMap<>()).merge(r.getObject(2,LocalDate.class),r.getLong(3),Math::addExact);},args);
-        var paid=new HashSet<>(db.queryForList("select recurring_id from spending_entry where user_id=? and recurring_period=?",Long.class,uid,now.withDayOfMonth(1)));
+        repository.findPersonalEventByUserId(filter, history, args);
+        var paid=new HashSet<>(repository.findRecurringIdOfSpendingEntryByUserIdAndRecurringPeriod(uid, now.withDayOfMonth(1)));
         return db.query("select p.* from personal_item p where p.user_id=?"+filter+" order by p.id desc",(r,i)->{
             long id=r.getLong("id");
             String kind=r.getString("kind");
@@ -106,7 +114,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             if(kind.equals("BILL")) date=next(cycle,YearMonth.from(now));
             String detail=crypto.decryptText(r.getString("detail_enc"));
             if(kind.equals("DOCUMENT") && only==null && detail.length()>300) detail=detail.substring(0,300)+"…";
-            return new Item(id,kind,crypto.decryptText(r.getString("title_enc")),detail,date,r.getObject("parent_id",Long.class),
+            return new PersonalItemView(id,kind,crypto.decryptText(r.getString("title_enc")),detail,date,r.getObject("parent_id",Long.class),
                     r.getObject("blocked_by",Long.class),r.getString("stage"),r.getInt("priority"),r.getLong("amount"),cycle,
                     r.getLong("revision"),r.getObject("reminder_id",Long.class),log.values().stream().mapToLong(Long::longValue).sum(),
                     streak,days,kind.equals("BILL")?paid.contains(id):log.containsKey(now),r.getObject("created_on",LocalDate.class));
@@ -114,24 +122,22 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     }
 
     @Override
-    public Item get(long uid,long id) {
+    public PersonalItemView get(long uid,long id) {
         return load(uid,today(uid),id).stream().findFirst().orElseThrow(()->ApiException.notFound(PersonalItemMessages.KHONG_TIM_THAY_MUC.formatted(id)));
     }
 
     @Override
-    public List<Event> events(long uid,long id) {
+    public List<PersonalItemEvent> events(long uid,long id) {
         get(uid,id);
-        return db.query("select id,event_day,kind,amount from personal_event where item_id=? order by id desc limit 100",
-                (r,i)->new Event(r.getLong(1),r.getObject(2,LocalDate.class),r.getString(3),r.getLong(4)),id);
+        return repository.findPersonalEventByItemId(id);
     }
 
     private long sum(long uid,LocalDate start,LocalDate end,boolean income) {
-        return db.queryForObject("select coalesce(sum(case when refund_of is null then amount else -amount end),0) from spending_entry where user_id=? and spent_on between ? and ? and is_income=?",
-                Long.class,uid,start,end,income);
+        return repository.sumSpendingEntryByUserIdAndSpentOnAndIsIncome(uid, start, end, income);
     }
 
     @Override
-    public View view(long uid) {
+    public PersonalItemOverview view(long uid) {
         LocalDate date=today(uid), first=date.withDayOfMonth(1);
         var items=load(uid,date,null);
         long income=sum(uid,first,date,true),expense=sum(uid,first,date,false);
@@ -144,8 +150,8 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             }
             if(row.kind().equals("GOAL")) saved+=row.progress();
         }
-        var max=db.queryForList("select amount,label_enc from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 1",uid,first,date);
-        return new View(date,items,new Stats(income,expense,previous,Math.round((double)expense/date.getDayOfMonth()*date.lengthOfMonth()),fixed,unpaid,saved,
+        var max=repository.findSpendingEntryByUserIdAndIsIncomeAndRefundOf(uid, first, date);
+        return new PersonalItemOverview(date,items,new PersonalItemStats(income,expense,previous,Math.round((double)expense/date.getDayOfMonth()*date.lengthOfMonth()),fixed,unpaid,saved,
                 max.isEmpty()?0:((Number)max.getFirst().get("amount")).longValue(),max.isEmpty()?"":crypto.decryptText((String)max.getFirst().get("label_enc"))));
     }
 
@@ -187,21 +193,21 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     }
 
     private void cancel(long uid,Long id) {
-        if(id!=null) db.update("update reminder set status='CANCELLED' where id=? and user_id=? and status='PENDING'",id,uid);
+        if(id!=null) repository.updateReminderStatusByIdAndUserIdAndStatus(id, uid);
     }
 
     @Override
     @Transactional
-    public Item save(long uid,Long id,Input body) {
+    public PersonalItemView save(long uid,Long id,PersonalItemInput body) {
         guard.lockRow(uid);
         var now=today(uid);
-        Item old=id==null?null:get(uid,id);
+        PersonalItemView old=id==null?null:get(uid,id);
         String kind=body.kind(), title=Objects.toString(body.title(),"").strip(), detail=Objects.toString(body.detail(),"").strip();
         check(kind!=null && KINDS.contains(kind),PersonalItemMessages.LOAI_MUC_KHONG_HOP_LE);
         if(FINANCE.contains(kind)) policy.check(uid);
         if(old!=null) check(old.kind().equals(kind) && Objects.equals(body.revision(),old.revision()),PersonalItemPatterns.STALE);
         if(kind.equals("CONTACT") && body.due()!=null && body.due().getYear()!=2000)
-            body=new Input(kind,title,detail,MonthDay.from(body.due()).atYear(2000),body.parent(),body.blockedBy(),body.priority(),body.amount(),body.cycleDay(),body.revision());
+            body=new PersonalItemInput(kind,title,detail,MonthDay.from(body.due()).atYear(2000),body.parent(),body.blockedBy(),body.priority(),body.amount(),body.cycleDay(),body.revision());
         check(!title.isEmpty() && title.length()<=160 && detail.length()<=(kind.equals("DOCUMENT")?30000:3000),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
         check(!ChatLanguage.sensitive(title),PersonalItemMessages.KHONG_DUA_MA_BAO_MAT);
         long amount=body.amount()==null?0:body.amount();
@@ -228,25 +234,22 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             }
         } else check(body.parent()==null && body.blockedBy()==null,PersonalItemMessages.CHI_CONG_VIEC_DUOC_GAN);
         if(!kind.equals("DOCUMENT")) {
-            var others=db.queryForList("select title_enc from personal_item where user_id=? and kind=? and coalesce(parent_id,0)=? and id<>?",
-                    String.class,uid,kind,Objects.requireNonNullElse(body.parent(),0L),Objects.requireNonNullElse(id,0L));
+            var others=repository.findTitleEncOfPersonalItemByUserIdAndKindAndId(uid, kind, Objects.requireNonNullElse(body.parent(),0L), Objects.requireNonNullElse(id,0L));
             check(others.stream().map(crypto::decryptText).noneMatch(title::equalsIgnoreCase),PersonalItemMessages.TEN_DA_TON_TAI_CHON);
         }
         if(old!=null) cancel(uid,old.reminder()); 
         Long reminder=old!=null && old.stage().equals("DONE")?null:schedule(uid,kind,title,body.due(),body.cycleDay());
         String enc=crypto.encryptText(title),desc=crypto.encryptText(detail);
         if(id==null) {
-            db.update("insert into personal_item(user_id,kind,title_enc,detail_enc,due_on,parent_id,blocked_by,priority,amount,cycle_day,reminder_id,created_on) values(?,?,?,?,?,?,?,?,?,?,?,?)",
-                uid,kind,enc,desc,body.due(),body.parent(),body.blockedBy(),priority,amount,body.cycleDay(),reminder,now);
-            id=db.queryForObject("select max(id) from personal_item where user_id=?",Long.class,uid);
-        } else db.update("update personal_item set title_enc=?,detail_enc=?,due_on=?,blocked_by=?,priority=?,amount=?,cycle_day=?,reminder_id=?,revision=revision+1 where user_id=? and id=?",
-                enc,desc,body.due(),body.blockedBy(),priority,amount,body.cycleDay(),reminder,uid,id);
+            repository.insertPersonalItem(uid, kind, enc, desc, body.due(), body.parent(), body.blockedBy(), priority, amount, body.cycleDay(), reminder, now);
+            id=repository.findPersonalItemByUserId(uid);
+        } else repository.updatePersonalItemTitleEncDetailEncByUserIdAndId(enc, desc, body.due(), body.blockedBy(), priority, amount, body.cycleDay(), reminder, uid, id);
         return get(uid,id);
     }
 
     @Override
     @Transactional
-    public Item change(long uid,long id,long revision,String action,long amount) {
+    public PersonalItemView change(long uid,long id,long revision,String action,long amount) {
         guard.lockRow(uid);
         var item=get(uid,id);
         check(revision==item.revision(),PersonalItemPatterns.STALE);
@@ -258,51 +261,48 @@ public class PersonalItemServiceImpl implements PersonalItemService {
                 if(action.equals("DONE")) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.VAN_CON_MUC_KIEM_TRA);
                 if(!action.equals("TODO") && item.blockedBy()!=null)
                     check(get(uid,item.blockedBy()).stage().equals("DONE"),PersonalItemMessages.HAY_HOAN_THANH_VIEC_PHU);
-                if(!action.equals("DONE")) check(db.queryForObject("select count(*) from personal_item where blocked_by=? and stage<>'TODO'",Long.class,id)==0,
+                if(!action.equals("DONE")) check(repository.countPersonalItemByBlockedByAndStage(id)==0,
                         PersonalItemMessages.CO_VIEC_PHU_THUOC_DA);
                 Long reminder=item.reminder();
                 if(action.equals("DONE")) { cancel(uid,reminder);reminder=null; }
                 else if(item.stage().equals("DONE")) reminder=schedule(uid,item.kind(),item.title(),item.due(),null);
-                db.update("update personal_item set stage=?,reminder_id=? where id=? and user_id=?",action,reminder,id,uid);
+                repository.updatePersonalItemStageReminderIdByIdAndUserId(action, reminder, id, uid);
             }
             case "PAY" -> {
                 check(item.kind().equals("BILL") && !item.logged(),PersonalItemMessages.HOA_DON_DA_THANH_TOAN);
                 var period=now.withDayOfMonth(1);
-                db.update("insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period) values(?,?,?,?,false,?,?,?,?)",
-                        uid,now,item.amount(),crypto.encryptText(item.title()),budgets.category(uid,item.title()),wallets.primary(uid),id,period);
-                db.update("insert into personal_event(item_id,event_day,kind,amount,period_key) values(?,?,'PAY',?,?)",id,now,item.amount(),period.toString());
+                repository.insertSpendingEntry(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()), wallets.primary(uid), id, period);
+                repository.insertPersonalEvent(id, now, item.amount(), period.toString());
             }
             case "LOG","UNLOG" -> {
                 check(item.kind().equals("HABIT"),PersonalItemMessages.CHON_THOI_QUEN);
                 if(action.equals("LOG") && !item.logged())
-                    db.update("insert into personal_event(item_id,event_day,kind,amount,period_key) values(?,?,'LOG',1,?)",id,now,now.toString());
-                else if(action.equals("UNLOG")) db.update("delete from personal_event where item_id=? and period_key=?",id,now.toString());
+                    repository.insertPersonalEvent2(id, now, now.toString());
+                else if(action.equals("UNLOG")) repository.deletePersonalEventByItemIdAndPeriodKey(id, now.toString());
             }
             case "ADD","WITHDRAW" -> {
                 check(item.kind().equals("GOAL") && amount>0 && amount<=999999999999L,PersonalItemMessages.KIEM_TRA_SO_TIEN_TIET);
                 long delta=action.equals("ADD")?amount:-amount;
                 check(item.progress()+delta>=0 && item.progress()+delta<=item.amount(),PersonalItemMessages.SO_DU_QUY_PHAI_NAM);
-                db.update("insert into personal_event(item_id,event_day,kind,amount) values(?,?,?,?)",id,now,action,delta);
+                repository.insertPersonalEvent3(id, now, action, delta);
             }
             default -> throw ApiException.badRequest(PersonalItemMessages.THAO_TAC_KHONG_HOP_LE);
         }
-        db.update("update personal_item set revision=revision+1 where id=? and user_id=?",id,uid);
+        repository.updatePersonalItemRevisionByIdAndUserId(id, uid);
         return get(uid,id);
     }
 
     @Override
-    public Repeat repeat(long uid,long reminderId,LocalDate date) {
-        var attached=db.queryForList("select id,kind,due_on from personal_item where user_id=? and reminder_id=?",uid,reminderId);
-        if(attached.isEmpty()) return new Repeat(null,false);
+    public RepeatDecision repeat(long uid,long reminderId,LocalDate date) {
+        var attached=repository.findPersonalItemByUserIdAndReminderId(uid, reminderId);
+        if(attached.isEmpty()) return new RepeatDecision(null,false);
         var row=attached.getFirst();
         long id=((Number)row.get("id")).longValue();
         return switch(row.get("kind").toString()) {
-            case "BILL" -> new Repeat(null,db.queryForObject("select count(*) from spending_entry where user_id=? and recurring_id=? and recurring_period=?",
-                    Long.class,uid,id,date.withDayOfMonth(1))>0);
-            case "HABIT" -> new Repeat(null,db.queryForObject("select count(*) from personal_event where item_id=? and event_day=?",
-                    Long.class,id,date)>0);
-            case "CONTACT" -> new Repeat(db.queryForObject("select due_on from personal_item where id=? and user_id=?",LocalDate.class,id,uid),false);
-            default -> new Repeat(null,false);
+            case "BILL" -> new RepeatDecision(null,repository.countSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(uid, id, date.withDayOfMonth(1))>0);
+            case "HABIT" -> new RepeatDecision(null,repository.countPersonalEventByItemIdAndEventDay(id, date)>0);
+            case "CONTACT" -> new RepeatDecision(repository.findDueOnOfPersonalItemByIdAndUserId(id, uid),false);
+            default -> new RepeatDecision(null,false);
         };
     }
 
@@ -314,14 +314,14 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         var bill=get(uid,id);
         check(bill.kind().equals("BILL") && bill.revision()==revision && bill.logged(),PersonalItemPatterns.STALE);
         var period=today(uid).withDayOfMonth(1);
-        check(db.update("delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?",uid,id,period)==1,PersonalItemPatterns.STALE);
-        db.update("delete from personal_event where item_id=? and period_key=?",id,period.toString());
-        db.update("update personal_item set revision=revision+1 where id=? and user_id=?",id,uid);
+        check(repository.deleteSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(uid, id, period)==1,PersonalItemPatterns.STALE);
+        repository.deletePersonalEventByItemIdAndPeriodKey(id, period.toString());
+        repository.updatePersonalItemRevisionByIdAndUserId(id, uid);
     }
 
     @Override
     @Transactional
-    public Item toggle(long uid,long id,long revision,int line) {
+    public PersonalItemView toggle(long uid,long id,long revision,int line) {
         guard.lockRow(uid);
         var item=get(uid,id);
         check(item.kind().equals("TASK") && item.revision()==revision,PersonalItemPatterns.STALE);
@@ -331,7 +331,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         String value=parts[line];
         check(value.startsWith("[ ] ") || value.startsWith("[x] "),PersonalItemMessages.DAY_KHONG_PHAI_MUC_KIEM);
         parts[line]=(value.startsWith("[ ] ")?"[x] ":"[ ] ")+value.substring(4);
-        db.update("update personal_item set detail_enc=?,revision=revision+1 where user_id=? and id=?",crypto.encryptText(String.join("\n",parts)),uid,id);
+        repository.updatePersonalItemDetailEncByUserIdAndId(crypto.encryptText(String.join("\n",parts)), uid, id);
         return get(uid,id);
     }
 
@@ -342,10 +342,10 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         var item=get(uid,id);
         check(item.revision()==revision,PersonalItemPatterns.STALE);
         if(FINANCE.contains(item.kind())) policy.check(uid);
-        check(db.queryForObject("select count(*) from personal_item where parent_id=? or blocked_by=?",Long.class,id,id)==0,
+        check(repository.countPersonalItemByParentIdAndBlockedBy(id)==0,
                 PersonalItemMessages.CON_CONG_VIEC_HOAC_PHU);
         cancel(uid,item.reminder());
-        db.update("delete from personal_context where user_id=? and item_id=?",uid,id);
-        db.update("delete from personal_item where user_id=? and id=?",uid,id);
+        repository.deletePersonalContextByUserIdAndItemId(uid, id);
+        repository.deletePersonalItemByUserIdAndId(uid, id);
     }
 }

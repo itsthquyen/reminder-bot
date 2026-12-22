@@ -15,17 +15,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.dashboard.dto.AskResultDto;
+import vn.botnhacviec.dashboard.dto.CalendarEventDto;
+import vn.botnhacviec.dashboard.dto.GroupDetailDto;
+import vn.botnhacviec.dashboard.dto.GroupSummaryDto;
+import vn.botnhacviec.dashboard.dto.MeDto;
+import vn.botnhacviec.dashboard.dto.NoteDto;
+import vn.botnhacviec.dashboard.dto.OverviewDto;
+import vn.botnhacviec.dashboard.dto.PhotoDto;
+import vn.botnhacviec.dashboard.dto.ReminderDto;
+import vn.botnhacviec.dashboard.dto.SettingsDto;
+import vn.botnhacviec.dashboard.dto.TaskDto;
 import vn.botnhacviec.dashboard.service.DashboardService;
-import vn.botnhacviec.dashboard.service.DashboardService.AskResult;
-import vn.botnhacviec.dashboard.service.DashboardService.CalendarEvent;
-import vn.botnhacviec.dashboard.service.DashboardService.GroupDetail;
-import vn.botnhacviec.dashboard.service.DashboardService.GroupSummary;
-import vn.botnhacviec.dashboard.service.DashboardService.Me;
-import vn.botnhacviec.dashboard.service.DashboardService.NoteDto;
-import vn.botnhacviec.dashboard.service.DashboardService.Overview;
-import vn.botnhacviec.dashboard.service.DashboardService.ReminderView;
-import vn.botnhacviec.dashboard.service.DashboardService.Settings;
-import vn.botnhacviec.dashboard.service.DashboardService.TaskView;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
 
 import java.time.Duration;
@@ -53,29 +54,29 @@ public class AppApiController {
     }
 
     @GetMapping("/me")
-    public Me me(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public MeDto me(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return svc.me(uid);
     }
 
     @GetMapping("/overview")
-    public Overview overview(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public OverviewDto overview(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return svc.overview(uid);
     }
 
     // ---------------------------------------------------------------- nhắc việc
 
     @GetMapping("/reminders")
-    public List<ReminderView> reminders(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<ReminderDto> reminders(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return svc.reminders(uid);
     }
 
     @PostMapping("/reminders")
-    public ReminderView createReminder(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b) {
+    public ReminderDto createReminder(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b) {
         return svc.createReminder(uid, b.text());
     }
 
     @PutMapping("/reminders/{id}")
-    public ReminderView editReminder(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
+    public ReminderDto editReminder(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
                                      @RequestBody TextBody b) {
         return svc.editReminder(uid, id, b.text());
     }
@@ -93,7 +94,7 @@ public class AppApiController {
     }
 
     @GetMapping("/calendar")
-    public List<CalendarEvent> calendar(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
+    public List<CalendarEventDto> calendar(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
                                         @RequestParam LocalDate from, @RequestParam LocalDate to) {
         return svc.calendar(uid, from, to);
     }
@@ -119,7 +120,7 @@ public class AppApiController {
 
     @GetMapping("/notes/{id}/photo")
     public ResponseEntity<byte[]> photo(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
-        DashboardService.Photo p = svc.photo(uid, id);
+        PhotoDto p = svc.photo(uid, id);
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofHours(1)).cachePrivate())
                 .contentType(MediaType.parseMediaType(p.type()))
@@ -127,30 +128,30 @@ public class AppApiController {
     }
 
     @PostMapping("/ask")
-    public AskResult ask(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b, jakarta.servlet.http.HttpServletRequest req) {
+    public AskResultDto ask(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b, jakarta.servlet.http.HttpServletRequest req) {
         return svc.ask(uid, b.text(),SessionTokens.sha256(req.getHeader("Authorization")));
     }
 
     // ---------------------------------------------------------------- nhóm
 
     @GetMapping("/groups")
-    public List<GroupSummary> groups(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<GroupSummaryDto> groups(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return svc.groups(uid);
     }
 
     @GetMapping("/groups/{id}")
-    public GroupDetail group(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public GroupDetailDto group(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
         return svc.group(uid, id);
     }
 
     @PostMapping("/groups/{id}/tasks")
-    public TaskView assign(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
+    public TaskDto assign(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
                            @RequestBody AssignBody b) {
         return svc.assign(uid, id, b.text(), b.assigneeId());
     }
 
     @GetMapping("/tasks")
-    public List<TaskView> myTasks(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<TaskDto> myTasks(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return svc.myTasks(uid);
     }
 
@@ -169,12 +170,12 @@ public class AppApiController {
     // ---------------------------------------------------------------- cài đặt
 
     @GetMapping("/settings")
-    public Settings settings(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public SettingsDto settings(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return svc.settings(uid);
     }
 
     @PutMapping("/settings")
-    public Settings updateSettings(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody SettingsBody b) {
+    public SettingsDto updateSettings(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody SettingsBody b) {
         return svc.updateSettings(uid, b.digestTime(), b.quietFrom(), b.quietTo());
     }
 }

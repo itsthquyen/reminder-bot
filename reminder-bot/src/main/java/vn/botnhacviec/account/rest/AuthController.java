@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vn.botnhacviec.account.constants.AuthApiMessages;
+import vn.botnhacviec.account.dto.CredentialsDto;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.config.AuthInterceptor;
@@ -28,12 +29,12 @@ public class AuthController {
     }
 
     @PostMapping("/password")
-    public Map<String,String> password(@RequestBody PasswordService.Credentials body,HttpServletRequest request) {
+    public Map<String,String> password(@RequestBody CredentialsDto body,HttpServletRequest request) {
         return Map.of("token",passwords.login(body,request.getRemoteAddr()));
     }
 
     @PostMapping("/register")
-    public Map<String,String> register(@RequestBody PasswordService.Credentials body,HttpServletRequest request) {
+    public Map<String,String> register(@RequestBody CredentialsDto body,HttpServletRequest request) {
         return Map.of("token",passwords.register(body,request.getRemoteAddr()));
     }
 

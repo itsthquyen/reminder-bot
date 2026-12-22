@@ -1,6 +1,7 @@
 package vn.botnhacviec.expense.service;
 
 import vn.botnhacviec.expense.constants.ReportScope;
+import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.user.domain.AppUser;
 
@@ -27,5 +28,5 @@ public interface ExpenseReportService {
 
     String name(SpendingTrip trip);
 
-    String summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope,FinanceContextService.State state);
+    String summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope,FinanceContext state);
 }

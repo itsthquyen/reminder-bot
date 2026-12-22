@@ -24,6 +24,7 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.note.dto.NoteDeletionTarget;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.note.utils.NoteSearchRanker;
 import vn.botnhacviec.reminder.constants.ReminderConstants;
@@ -144,7 +145,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                     return ItemEditText.say(ItemEditMessages.BAN_CO_CA_GHI_CHU.formatted(id, id, id));
                 if(request.type().equals("anh") && !item.get().isPhoto()) return ItemEditText.say(ItemEditMessages.MUC_NAY_KHONG_PHAI_ANH);
                 var version=focused && current.versions()!=null?current.versions().get(id):
-                        notes.deletionTarget(user.getId(),id).map(NoteService.DeletionTarget::updatedAt).orElse(null);
+                        notes.deletionTarget(user.getId(),id).map(NoteDeletionTarget::updatedAt).orElse(null);
                 if(version==null || !notes.updateUnchanged(user.getId(),id,request.title(),version))
                     return ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI);
                 shownItemMemoryService.notes(account,List.of(id));

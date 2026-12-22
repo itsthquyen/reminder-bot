@@ -21,6 +21,7 @@ import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.team.domain.ShareLink;
 import vn.botnhacviec.team.domain.Task;
+import vn.botnhacviec.team.dto.TaskAssignment;
 import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.service.TeamService.ChangeOutcome;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
@@ -337,7 +338,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         }
         title = Character.toUpperCase(title.charAt(0)) + title.substring(1);
 
-        TeamService.Assigned a = team.assign(ws, actor.user(), assignee, title, deadline);
+        TaskAssignment a = team.assign(ws, actor.user(), assignee, title, deadline);
         focus.put(actor.account().getId(),ws.getId(),new AssignedTask(a.task().getId(),deadline),time.now().getEpochSecond()+900);
         log.info("Nhóm {}: giao việc #{} cho người dùng {}", ws.getId(), a.task().getId(), assignee.getId());
         reply.send(TeamReplyBuilder.assigned(a.task(), team.nameOf(assignee.getId()), assigneeAcc.isDmOpen(),

@@ -12,6 +12,8 @@ import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.constants.NoteMessages;
 import vn.botnhacviec.note.constants.NotePatterns;
 import vn.botnhacviec.note.domain.Note;
+import vn.botnhacviec.note.dto.NoteDeletionTarget;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.repository.NoteRepository;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.note.utils.NoteSearchRanker;
@@ -144,9 +146,9 @@ public class NoteServiceImpl implements NoteService {
 
 
     @Override
-    public Optional<DeletionTarget> deletionTarget(Long userId, long id) {
+    public Optional<NoteDeletionTarget> deletionTarget(Long userId, long id) {
         return notes.findById(id).filter(n -> n.getUserId().equals(userId))
-                .map(n -> new DeletionTarget(n.getKind() == Note.Kind.PHOTO, n.getUpdatedAt()));
+                .map(n -> new NoteDeletionTarget(n.getKind() == Note.Kind.PHOTO, n.getUpdatedAt()));
     }
 
     @Override

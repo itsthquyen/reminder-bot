@@ -15,13 +15,14 @@ import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.client.ClaudeClient;
 import vn.botnhacviec.note.constants.AssistantMessages;
 import vn.botnhacviec.note.constants.AssistantPatterns;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
-import vn.botnhacviec.note.service.NoteService.NoteView;
 import vn.botnhacviec.note.utils.ImageTypeDetector;
 import vn.botnhacviec.note.utils.NoteSearchRanker;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;
+import vn.botnhacviec.team.dto.MyTask;
 import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.user.domain.AppUser;
 
@@ -275,7 +276,7 @@ public class AssistantServiceImpl implements AssistantService {
         upcoming.stream().filter(r->!ChatLanguage.sensitive(r.getContent()) && r.getDebtId()==null).limit(50).forEach(r -> sb.append("- ")
                 .append(VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), zone), today)).append(": ")
                 .append(r.getContent()).append(r.isRecurring() ? AssistantMessages.LAP_LAI : "").append('\n'));
-        List<TeamService.MyTask> tasks = team.openTasksOf(user.getId());
+        List<MyTask> tasks = team.openTasksOf(user.getId());
         sb.append(AssistantMessages.VIEC_NHOM_DANG_CHO).append(tasks.size()).append(") ---\n");
         tasks.stream().filter(t->!ChatLanguage.sensitive(t.task().getTitle())).limit(50).forEach(t -> sb.append("- #").append(t.task().getId()).append(' ')
                 .append(t.task().getTitle()).append(AssistantMessages.NHOM).append(t.workspaceName()).append(']')

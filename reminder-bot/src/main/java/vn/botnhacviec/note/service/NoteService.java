@@ -1,6 +1,7 @@
 package vn.botnhacviec.note.service;
 
-import vn.botnhacviec.note.domain.Note;
+import vn.botnhacviec.note.dto.NoteDeletionTarget;
+import vn.botnhacviec.note.dto.NoteView;
 
 import java.time.Instant;
 import java.time.ZoneId;
@@ -10,21 +11,7 @@ import java.util.Optional;
 /** Lưu, đọc, tìm, xóa ghi chú cá nhân. Mã hóa/giải mã ở đây — phần còn lại của app chỉ thấy chữ thường. */
 public interface NoteService {
 
-    /** Ghi chú đã giải mã. */
-    record NoteView(long id, Note.Kind kind, String content, String aiText, String mediaChannel,
-                           String mediaRef, String mediaType, boolean hasBackup, Instant createdAt) {
 
-        public boolean isPhoto() {
-            return kind == Note.Kind.PHOTO;
-        }
-
-        /** Toàn bộ chữ để tìm kiếm / đưa cho AI. */
-        public String fullText() {
-            return ((content == null ? "" : content) + " " + (aiText == null ? "" : aiText)).strip();
-        }
-    }
-
-    record DeletionTarget(boolean photo, Instant updatedAt) {}
 
     Optional<NoteView> latestPhoto(Long userId);
 
@@ -52,7 +39,7 @@ public interface NoteService {
     /** Ảnh gốc (giải mã từ bản sao lưu), nếu có. */
     Optional<byte[]> readBackup(NoteView v);
 
-    Optional<DeletionTarget> deletionTarget(Long userId, long id);
+    Optional<NoteDeletionTarget> deletionTarget(Long userId, long id);
 
     boolean deleteUnchanged(Long userId, long id, Instant updatedAt);
 

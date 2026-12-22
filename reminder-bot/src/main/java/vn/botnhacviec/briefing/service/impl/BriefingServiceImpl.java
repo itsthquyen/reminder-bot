@@ -13,6 +13,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.daily.service.DailyInfoService;
+import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;
@@ -135,7 +136,7 @@ public class BriefingServiceImpl implements BriefingService {
         return OutgoingMessage.of(text.length() > 4000 ? text.substring(0, 3999) + "…" : text);
     }
 
-    private OutgoingMessage briefing(PersonalItemService.View view, List<Reminder> reminders, AppUser user, boolean evening) {
+    private OutgoingMessage briefing(PersonalItemOverview view, List<Reminder> reminders, AppUser user, boolean evening) {
         var today = view.today();
         var lines = new StringBuilder(evening ? BriefingMessages.TONG_KET_HOM_NAY : BriefingMessages.CHAO_BUOI_SANG);
         if (evening) {

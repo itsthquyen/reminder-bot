@@ -1,6 +1,5 @@
 package vn.botnhacviec.expense.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.budget.service.BudgetService;
@@ -10,9 +9,9 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.constants.FeedbackReason;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFeedbackService;
-import vn.botnhacviec.conversation.service.ConversationFeedbackService.Reason;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.debt.service.DebtConversationService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
@@ -24,8 +23,12 @@ import vn.botnhacviec.expense.constants.FinancePolicyConstants;
 import vn.botnhacviec.expense.constants.IncomeSource;
 import vn.botnhacviec.expense.constants.ReportScope;
 import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.expense.dto.InterpretedTransactions;
 import vn.botnhacviec.expense.dto.PendingEntryChange;
+import vn.botnhacviec.expense.dto.ReportContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
+import vn.botnhacviec.expense.repository.ExpenseConversationRepository;
 import vn.botnhacviec.expense.service.ExpenseBatchService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
@@ -34,7 +37,6 @@ import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.expense.service.MoneyPlanService;
-import vn.botnhacviec.expense.service.TransactionInterpreterService;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
 import vn.botnhacviec.expense.utils.MediaMoney;
 import vn.botnhacviec.expense.utils.MoneyIntent;
@@ -42,6 +44,7 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.user.domain.AppUser;
+import vn.botnhacviec.wallet.dto.WalletView;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.DateTimeException;
@@ -49,7 +52,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import javax.sql.DataSource;
 
 import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
@@ -61,7 +63,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
 
 
 
-    private final JdbcTemplate db;
+    private final ExpenseConversationRepository repository;
     private final ExpenseBatchService batch;
     private final DebtConversationService debts;
     private final CryptoService crypto;
@@ -104,7 +106,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     private final ExpenseEntryService expenseEntryService;
     private final ExpenseReportService expenseReportService;
 
-    public ExpenseConversationServiceImpl(DataSource ds, CryptoService crypto, TimeProvider time, ExpenseBatchService batch, FinanceContextService memory, DebtLedgerService ledger, DebtConversationService debts, ExpenseEntryEditService actions,
+    public ExpenseConversationServiceImpl(ExpenseConversationRepository repository, CryptoService crypto, TimeProvider time, ExpenseBatchService batch, FinanceContextService memory, DebtLedgerService ledger, DebtConversationService debts, ExpenseEntryEditService actions,
                            ConversationFocusService pending, FinancePolicyService policy,BudgetService budgets,ConversationFeedbackService feedback,WalletService wallets,MoneyPlanService plans, ExpenseEntryService expenseEntryService, ExpenseReportService expenseReportService) {
         this.expenseEntryService = expenseEntryService;
         this.expenseReportService = expenseReportService;
@@ -115,7 +117,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         this.policy=policy;
         this.pending=pending;
         this.batch = batch;
-        db = new JdbcTemplate(ds);
+        this.repository = repository;
         this.memory=memory;
         this.ledger=ledger;
         this.actions=actions;
@@ -139,7 +141,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     public boolean deletePending(long account) { return pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class)!=null; }
     @Override
-    public List<String> walletNames(long uid) { return wallets.list(uid).stream().filter(w->!w.archived()).map(WalletService.Wallet::name).toList(); }
+    public List<String> walletNames(long uid) { return wallets.list(uid).stream().filter(w->!w.archived()).map(WalletView::name).toList(); }
     @Override
     public String categoryIn(String folded) {
         return ExpenseCategory.GROUPS.stream().filter(g->(" "+folded+" ").contains(" "+ChatLanguage.fold(g)+" ")).findFirst().orElse(null);
@@ -158,7 +160,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
 
     @Override
     @Transactional
-    public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw, IncomingMessage msg, TransactionInterpreterService.Result ai) {
+    public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw, IncomingMessage msg, InterpretedTransactions ai) {
         long started=System.nanoTime();
         if(ExpenseConversationPatterns.HIEUSAI_BOT_CHUA_HIEU.matcher(ChatLanguage.fold(raw)).matches()) {
             clear(account);
@@ -176,7 +178,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         }
         String sourceId=msg.messageId();
         long uid=user.getId();
-        db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
+        repository.lockAppUserById(uid);
         var replay=memory.replay(uid,account,sourceId);
         if(replay!=null) {
             policy.measure("replay",started);
@@ -202,7 +204,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         }
         if(ExpenseConversationPatterns.QUAY_LAI_TIEP_TUC.matcher(topic).matches()) {
             boolean finance=ExpenseConversationPatterns.THU_CHI_BAO_CAO.matcher(topic).matches();
-            var previous=pending.get(account,finance?FocusSlot.FINANCE_CONTEXT:topic.endsWith("phai thu")?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,FinanceContextService.State.class);
+            var previous=pending.get(account,finance?FocusSlot.FINANCE_CONTEXT:topic.endsWith("phai thu")?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,FinanceContext.class);
             clear(account);
             if(previous==null) return reply(ExpenseConversationMessages.CHU_DE_DA_HET_HAN);
             previous.pending=null;
@@ -215,7 +217,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                 return reply((d.receivable()?ExpenseConversationMessages.CON_NO_BAN.formatted(d.name()):ExpenseConversationMessages.BAN_CON_NO.formatted(d.name()))+" "+money(d.amount())+".");
             }
             if(previous.entry!=0) {
-                var labels=db.queryForList("select label_enc from spending_entry where user_id=? and id=? and revision=?",String.class,uid,previous.entry,previous.revision);
+                var labels=repository.findLabelEncOfSpendingEntryByUserIdAndIdAndRevision(uid, previous.entry, previous.revision);
                 if(labels.isEmpty()) return reply(ExpenseConversationMessages.KHOAN_NAY_DA_THAY_DOI);
                 memory.save(uid,account,previous);
                 return reply(ExpenseConversationMessages.DANG_XEM_KHOAN_BAN_CO.formatted(previous.entry, crypto.decryptText(labels.getFirst())));
@@ -248,11 +250,11 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         else {
             policy.measure(state.pending!=null?"pending":"handled",started);
             if(state.pending!=null) {
-                Reason problem=switch(state.pending.action()) {
-                    case "UNIT"->Reason.UNIT;
-                    case "DIRECTION"->Reason.DIRECTION;
-                    case "WHO"->Reason.WHO;
-                    case "REPEAT"->Reason.DUPLICATE;
+                FeedbackReason problem=switch(state.pending.action()) {
+                    case "UNIT"->FeedbackReason.UNIT;
+                    case "DIRECTION"->FeedbackReason.DIRECTION;
+                    case "WHO"->FeedbackReason.WHO;
+                    case "REPEAT"->FeedbackReason.DUPLICATE;
                     default->null;
                 };
                 if(problem!=null) feedback.record(uid,time.nowIn(user.zone()).toLocalDate(),problem);
@@ -270,8 +272,8 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     public void delivered(long account,String source) { memory.delivered(account,source); }
 
 
-    private Optional<OutgoingMessage> withWallet(AppUser user,long account,String raw,FinanceContextService.State s,
-                                                 TransactionInterpreterService.Result ai) {
+    private Optional<OutgoingMessage> withWallet(AppUser user,long account,String raw,FinanceContext s,
+                                                 InterpretedTransactions ai) {
         long uid=user.getId(),now=memory.now();
         LocalDate today=time.nowIn(user.zone()).toLocalDate();
         String text=ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(raw.strip())).replaceAll(" ");
@@ -351,7 +353,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         return route(user,account,text,s);
     }
 
-    private Optional<OutgoingMessage> route(AppUser user,Long account,String raw,FinanceContextService.State state) {
+    private Optional<OutgoingMessage> route(AppUser user,Long account,String raw,FinanceContext state) {
         long uid=user.getId();
         long now=memory.now();
         var p=state.pending;
@@ -397,7 +399,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         if(ExpenseConversationPatterns.NAY_AN_CHI_THU.matcher(ChatLanguage.fold(text)).matches()) text=ExpenseConversationMessages.HOM.formatted(text);
         String f=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
         if(p!=null && p.action().equals("REPEAT") && p.expires()>now && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(f).matches() && !raw.contains("?")) {
-            var trips=db.queryForList("select id from spending_trip where user_id=? and active=true",Long.class,uid);
+            var trips=repository.findSpendingTripByUserIdAndActive(uid);
             if(p.target()!=(trips.isEmpty()?0:trips.getFirst()) || p.revision()!=time.nowIn(user.zone()).toLocalDate().toEpochDay())
                 return reply(ExpenseConversationMessages.NGAY_HOAC_CHUYEN_DA_DOI);
             state.recentUntil=0;
@@ -405,7 +407,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         }
         if(ExpenseConversationPatterns.CAI_KHOAN_GIAO_DICH.matcher(f).matches()) {
             if(state.entry==0) return reply(ExpenseConversationMessages.BAN_MUON_XEM_KHOAN_NAO);
-            var labels=db.queryForList("select label_enc,amount,is_income from spending_entry where user_id=? and id=?",uid,state.entry);
+            var labels=repository.findSpendingEntryByUserIdAndId(uid, state.entry);
             if(labels.isEmpty()) return reply(ExpenseConversationMessages.KHOAN_VUA_XEM_DA_BI);
             var row=labels.getFirst();
             return reply(ExpenseConversationMessages.CO_THE_NHAN_SUA_THANH.formatted(state.entry, crypto.decryptText((String)row.get("label_enc")), ((boolean)row.get("is_income")?"+":"−"), money(((Number)row.get("amount")).longValue())));
@@ -451,8 +453,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                     long cost=parseAmount(price.group(1),price.group(2));
                     if(cost<=0 || cost>999999999999L || price.find() || f.contains("thang truoc") || f.contains("thang sau"))
                         return reply(ExpenseConversationMessages.GUI_MOT_KHOAN_CAN_THU);
-                    long net=db.queryForObject("select coalesce(sum(case when is_income or refund_of is not null then amount else -amount end),0) from spending_entry where user_id=? and spent_on between ? and ?",
-                            Long.class,uid,day.withDayOfMonth(1),day);
+                    long net=repository.sumSpendingEntryByUserIdAndSpentOn(uid, day.withDayOfMonth(1), day);
                     return reply(ExpenseConversationMessages.MO_PHONG_THANG_NAY_CA.formatted(money(net), money(cost), money(Math.subtractExact(net,cost))));
                 } catch(ArithmeticException|IllegalArgumentException ex) { return reply(ExpenseConversationMessages.SO_TIEN_KHONG_HOP_LE); }
             }
@@ -528,7 +529,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         return Optional.of(OutgoingMessage.of(message));
     }
 
-    private Optional<OutgoingMessage> normal(AppUser user,Long account,String raw,PendingEntryChange old,FinanceContextService.State state) {
+    private Optional<OutgoingMessage> normal(AppUser user,Long account,String raw,PendingEntryChange old,FinanceContext state) {
         var preview = batch.preview(user, account, raw,state.wallet);
         if (preview.isPresent()) {
             state.debt(0);
@@ -539,7 +540,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         var delete = ExpenseConversationPatterns.XOA_KHOAN_CHI.matcher(f);
         if (delete.matches()) {
             long id = Long.parseLong(delete.group(1));
-            var rows = db.queryForList("select amount,revision from spending_entry where user_id=? and id=?",user.getId(),id);
+            var rows = repository.findSpendingEntryByUserIdAndId2(user.getId(), id);
             if (rows.isEmpty()) return reply(ExpenseConversationMessages.KHONG_TIM_THAY_KHOAN_NAY);
             long amount = ((Number) rows.getFirst().get("amount")).longValue();
             long revision = ((Number) rows.getFirst().get("revision")).longValue();
@@ -555,7 +556,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     @Transactional
     public String confirm(Long uid, Long account, String data) {
-        db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
+        repository.lockAppUserById2(uid);
         if(!policy.writable(uid)) return FinancePolicyConstants.PAUSED;
         if (data.startsWith("batch:")) return batch.confirm(uid, account, data);
         var p = pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class);
@@ -564,11 +565,11 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                 || !pending.consume(account, FocusSlot.EXPENSE_CONFIRMATION,p)) return ExpenseConversationMessages.YEU_CAU_KHONG_CON_HIEU;
         if (data.startsWith("spend:n:")) return ExpenseConversationMessages.DA_GIU_GIAO_DICH;
         if(actions.linked(uid,p.id())) return ExpenseConversationMessages.KHONG_THE_XOA_TRUC_TIEP;
-        int removed = db.update("delete from spending_entry where id=? and user_id=? and amount=? and revision=?", p.id(), uid, p.amount(),p.revision());
+        int removed = repository.deleteSpendingEntryByIdAndUserIdAndAmount(p.id(), uid, p.amount(), p.revision());
         return removed == 1 ? ExpenseConversationMessages.DA_XOA_KHOAN.formatted(p.id()) : ExpenseConversationMessages.KHOAN_NAY_DA_THAY_DOI_2;
     }
 
-    private Optional<String> respond(AppUser user, Long account, String raw,FinanceContextService.State state) {
+    private Optional<String> respond(AppUser user, Long account, String raw,FinanceContext state) {
         String text = ExpenseConversationPatterns.HANDLE_PATTERN.matcher(TextNormalizer.nfc(raw.strip()).replace('−', '-').replaceAll("\\s+", " ")).replaceFirst("").strip();
         String f = ChatLanguage.fold(text);
         var change = ExpenseCommandParser.fixCommand(text);
@@ -625,7 +626,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         long uid = user.getId();
         LocalDate today = time.nowIn(user.zone()).toLocalDate();
         try {
-            db.queryForObject("select id from app_user where id=? for update", Long.class, uid);
+            repository.lockAppUserById(uid);
             List<SpendingTrip> trips = expenseEntryService.trips(uid);
             SpendingTrip current = trips.stream().filter(SpendingTrip::active).findFirst().orElse(null);
             if (open) {
@@ -635,11 +636,11 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                 SpendingTrip selected = trips.stream().filter(t -> ("#" + t.id()).equals(title)
                         || ChatLanguage.fold(t.title()).equals(ChatLanguage.fold(title))).findFirst().orElse(null);
                 if (title.startsWith("#") && selected == null) return Optional.of(ExpenseConversationMessages.BAN_KHONG_CO_CHUYEN_NAY);
-                db.update("update spending_trip set active=false where user_id=? and active=true", uid);
+                repository.updateSpendingTripActiveByUserIdAndActive(uid);
                 if (selected == null) {
-                    db.update("insert into spending_trip(user_id,title_enc) values (?,?)", uid, crypto.encryptText(title));
+                    repository.insertSpendingTrip(uid, crypto.encryptText(title));
                     selected = expenseEntryService.trips(uid).getFirst();
-                } else db.update("update spending_trip set active=true where user_id=? and id=?", uid, selected.id());
+                } else repository.updateSpendingTripActiveByUserIdAndId(uid, selected.id());
                 return Optional.of(ExpenseConversationMessages.DANG_GHI_CHO_GUI_TUNG.formatted(expenseReportService.name(selected)));
             }
             if (list) {
@@ -650,8 +651,8 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             }
             if (close) {
                 if (current == null) return Optional.of(ExpenseConversationMessages.KHONG_CO_CHUYEN_DANG_MO);
-                db.update("update spending_trip set active=false where user_id=? and id=?", uid, current.id());
-                state.report=new FinanceContextService.Report(current.id(),"EXPENSE","","");
+                repository.updateSpendingTripActiveByUserIdAndId2(uid, current.id());
+                state.report=new ReportContext(current.id(),"EXPENSE","","");
                 return Optional.of(ExpenseConversationMessages.DA_KET_THUC_CHUYEN_CAC.formatted(expenseReportService.summary(uid, current, "theo ngay", today, ReportScope.EXPENSE,state)));
             }
             if (fix) return Optional.of(expenseEntryService.correct(uid, f, today));
@@ -685,7 +686,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                     if(reportText.contains(ExpenseConversationMessages.RESPOND_TEXT_0_KHOAN)) reportText+=ExpenseConversationMessages.CO_KY_CHUA_GHI_GIAO;
                 } else reportText = expenseReportService.summary(uid, current, f, today, scope,state);
                 if(reportText==null) return Optional.empty();
-                state.report=new FinanceContextService.Report(current==null?null:current.id(),scope.name(),ExpenseCommandParser.reportFilter(scope,f),ExpenseCommandParser.period(f));
+                state.report=new ReportContext(current==null?null:current.id(),scope.name(),ExpenseCommandParser.reportFilter(scope,f),ExpenseCommandParser.period(f));
                 return Optional.of(reportText);
             }
             var intent = MoneyIntent.detect(text, today, time.nowIn(user.zone()).toLocalTime(), current != null);
@@ -703,20 +704,19 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             if (entry == null) return Optional.empty();
             String label = entry.label().isBlank() ? (income ? ExpenseConversationMessages.THU_KHAC : ExpenseConversationMessages.CHI_KHAC) : entry.label();
             if(state.recentUntil>memory.now() && text.equalsIgnoreCase(state.recentInput)) {
-                var active=db.queryForList("select id from spending_trip where user_id=? and active=true",Long.class,uid);
+                var active=repository.findSpendingTripByUserIdAndActive(uid);
                 state.ask("REPEAT",active.isEmpty()?0:active.getFirst(),today.toEpochDay(),entry.amount(),raw,memory.now());
                 return Optional.of(ExpenseConversationMessages.BAN_VUA_GHI_DAY_CO.formatted(label, money(entry.amount())));
             }
             String custom=income?null:budgets.category(uid,label);
             String group=custom==null?MoneyIntent.category(label,income):custom;
             String display=income ? group : ExpenseCategory.classify(label,custom).display();
-            db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id) values (?,?,?,?,?,?,?,?)",
-                    uid, current == null ? null : current.id(), java.sql.Date.valueOf(entry.day()), entry.amount(), crypto.encryptText(label), income,custom,state.wallet);
-            Long id = db.queryForObject("select max(id) from spending_entry where user_id=?", Long.class, uid);
+            repository.insertSpendingEntry(uid, current == null ? null : current.id(), java.sql.Date.valueOf(entry.day()), entry.amount(), crypto.encryptText(label), income, custom, state.wallet);
+            Long id = repository.findSpendingEntryByUserId(uid);
             state.entry(id,0);
             state.recentInput=text;
             state.recentUntil=memory.now()+120;
-            state.report=new FinanceContextService.Report(current==null?null:current.id(),income?"INCOME":"EXPENSE","","");
+            state.report=new ReportContext(current==null?null:current.id(),income?"INCOME":"EXPENSE","","");
             return Optional.of((income ? ExpenseConversationMessages.DA_GHI_KHOAN_THU : ExpenseConversationMessages.DA_GHI_KHOAN_CHI) + id + " · " + DAY.format(entry.day())
                     + "\n" + label + " · " + (income ? "+" : "−") + money(entry.amount())
                     + "\n" + display + " · " + (current == null ? ExpenseConversationMessages.CA_NHAN : expenseReportService.name(current))+(state.wallet==null?"":ExpenseConversationMessages.VI.formatted(wallets.require(uid,state.wallet).name()))+(income?"":budgets.warning(uid,entry.day(),group))

@@ -9,9 +9,7 @@ import java.util.*;
  */
 public interface DailyInfoService {
 
-    record Place(String name, double lat, double lon) {}
 
-    record Headline(String title, String link) {}
 
     /** Trả lời nếu tin nhắn hỏi thời tiết, tin tức hoặc đổi nơi xem. Empty = không phải việc của phần này. */
     Optional<String> reply(long userId, ZoneId zone, String text);

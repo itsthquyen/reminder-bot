@@ -42,7 +42,7 @@ class DailyInfoTest {
         RestClient.Builder builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).ignoreExpectOrder(true).build();
         var clock = new MutableClock(Instant.parse("2026-12-22T00:00:00Z"));
-        info = new DailyInfoServiceImpl(builder.build(), db, new TimeProvider(clock), true,
+        info = new DailyInfoServiceImpl(builder.build(), new vn.botnhacviec.daily.repository.impl.DailyInfoRepositoryImpl(db), new TimeProvider(clock), true,
                 "https://weather.test/f", "https://geo.test/s", "https://news.test/rss");
     }
 
@@ -87,7 +87,7 @@ class DailyInfoTest {
     void topicNewsUsesItsOwnFeed() {
         RestClient.Builder builder = RestClient.builder();
         var feeds = MockRestServiceServer.bindTo(builder).ignoreExpectOrder(true).build();
-        var real = new DailyInfoServiceImpl(builder.build(), db, new TimeProvider(new MutableClock(Instant.parse("2026-12-22T00:00:00Z"))), true,
+        var real = new DailyInfoServiceImpl(builder.build(), new vn.botnhacviec.daily.repository.impl.DailyInfoRepositoryImpl(db), new TimeProvider(new MutableClock(Instant.parse("2026-12-22T00:00:00Z"))), true,
                 "https://weather.test/f", "https://geo.test/s", "https://dantri.test/rss/home.rss");
         feeds.expect(requestTo("https://dantri.test/rss/the-thao.rss")).andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
         feeds.expect(requestTo("https://dantri.test/rss/home.rss")).andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));

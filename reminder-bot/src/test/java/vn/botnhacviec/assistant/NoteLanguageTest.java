@@ -6,7 +6,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.domain.Note;
-import vn.botnhacviec.note.service.NoteService;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.utils.NoteSearchRanker;
 
 import java.io.BufferedReader;
@@ -58,8 +58,8 @@ class NoteLanguageTest {
                 .map(input->Arguments.of(input,row[0])));
     }
 
-    static NoteService.NoteView note(long id,String value) {
-        return new NoteService.NoteView(id,Note.Kind.TEXT,value,null,null,null,null,false,Instant.EPOCH);
+    static NoteView note(long id,String value) {
+        return new NoteView(id,Note.Kind.TEXT,value,null,null,null,null,false,Instant.EPOCH);
     }
 
     @ParameterizedTest(name="{0}")

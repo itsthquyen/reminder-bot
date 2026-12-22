@@ -1,6 +1,8 @@
 package vn.botnhacviec.personalfile.service;
 
-import vn.botnhacviec.personalitem.service.PersonalItemService;
+import vn.botnhacviec.personalfile.dto.FileDownload;
+import vn.botnhacviec.personalfile.dto.MediaReading;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
 
 import java.io.*;
 import java.nio.file.*;
@@ -10,13 +12,11 @@ import javax.xml.stream.*;
 
 public interface PersonalFileService {
 
-    record Download(String name,byte[] data) {}
 
-    record Reading(String text,String suggestion) {}
 
-    PersonalItemService.Item store(long uid,String filename,byte[] data);
+    PersonalItemView store(long uid,String filename,byte[] data);
 
-    Download download(long uid,long id);
+    FileDownload download(long uid,long id);
 
-    Reading recognize(boolean voice,byte[] data);
+    MediaReading recognize(boolean voice,byte[] data);
 }

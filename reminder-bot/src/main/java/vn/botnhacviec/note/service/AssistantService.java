@@ -1,7 +1,7 @@
 package vn.botnhacviec.note.service;
 
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.note.service.NoteService.NoteView;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.user.domain.AppUser;
 
 import java.util.List;

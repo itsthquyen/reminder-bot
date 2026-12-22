@@ -1,7 +1,6 @@
 package vn.botnhacviec.personalfile.service.impl;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.account.service.AccountGuardService;
@@ -9,8 +8,13 @@ import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.personalfile.constants.PersonalFileMessages;
 import vn.botnhacviec.personalfile.constants.PersonalFilePatterns;
+import vn.botnhacviec.personalfile.dto.FileDownload;
+import vn.botnhacviec.personalfile.dto.MediaReading;
+import vn.botnhacviec.personalfile.repository.PersonalFileRepository;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
 import vn.botnhacviec.personalfile.utils.DocumentTextExtractor;
+import vn.botnhacviec.personalitem.dto.PersonalItemInput;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 
 import java.io.*;
@@ -24,43 +28,42 @@ import javax.xml.stream.*;
 public class PersonalFileServiceImpl implements PersonalFileService {
     private final PersonalItemService book;
     private final CryptoService crypto;
-    private final JdbcTemplate db;
+    private final PersonalFileRepository repository;
     private final AccountGuardService guard;
     private final String ocr,whisper;
     private final java.util.concurrent.Semaphore slots=new java.util.concurrent.Semaphore(1);
 
-    public PersonalFileServiceImpl(PersonalItemService book,CryptoService crypto,JdbcTemplate db,AccountGuardService guard,
+    public PersonalFileServiceImpl(PersonalItemService book,CryptoService crypto,PersonalFileRepository repository,AccountGuardService guard,
                   @Value("${APP_TESSERACT:}") String ocr,@Value("${APP_WHISPER:}") String whisper) {
-        this.book=book; this.crypto=crypto; this.db=db; this.guard=guard; this.ocr=ocr; this.whisper=whisper;
+        this.book=book; this.crypto=crypto; this.repository = repository; this.guard=guard; this.ocr=ocr; this.whisper=whisper;
     }
 
 
 
     @Override
     @Transactional
-    public PersonalItemService.Item store(long uid,String filename,byte[] data) {
+    public PersonalItemView store(long uid,String filename,byte[] data) {
         guard.lockRow(uid);
         String name=PersonalFilePatterns.STORE_PATTERN.matcher(Objects.toString(filename,"")).replaceAll("_").strip();
         DocumentTextExtractor.check(!name.isBlank() && name.length()<=150,PersonalFileMessages.TEN_TEP_TOI_DA_KY);
         DocumentTextExtractor.check(guard.usage(uid)+data.length<=guard.quota(),PersonalFileMessages.KHONG_DU_DUNG_LUONG);
         String text=DocumentTextExtractor.extract(name,data).strip();
         if(text.length()>30000)text=text.substring(0,30000);
-        var item=book.save(uid,null,new PersonalItemService.Input("DOCUMENT",name,text,null,null,null,null,null,null,null));
-        db.update("insert into personal_document(item_id,data_enc,file_size,media_type) values(?,?,?,?)",
-                item.id(),Base64.getEncoder().encodeToString(crypto.encrypt(data)),data.length,"application/octet-stream");
+        var item=book.save(uid,null,new PersonalItemInput("DOCUMENT",name,text,null,null,null,null,null,null,null));
+        repository.insertPersonalDocument(item.id(), Base64.getEncoder().encodeToString(crypto.encrypt(data)), data.length);
         return item;
     }
 
     @Override
-    public Download download(long uid,long id) {
+    public FileDownload download(long uid,long id) {
         var item=book.get(uid,id);
-        var rows=db.queryForList("select data_enc from personal_document where item_id=?",String.class,id);
+        var rows=repository.findDataEncOfPersonalDocumentByItemId(id);
         if(rows.isEmpty()) throw ApiException.notFound(PersonalFileMessages.KHONG_CO_TEP);
-        return new Download(item.title(),crypto.decrypt(Base64.getDecoder().decode(rows.getFirst())));
+        return new FileDownload(item.title(),crypto.decrypt(Base64.getDecoder().decode(rows.getFirst())));
     }
 
     @Override
-    public Reading recognize(boolean voice,byte[] data) {
+    public MediaReading recognize(boolean voice,byte[] data) {
         String binary=voice?whisper:ocr;
         Path local=Path.of("media-runtime","read.mjs").toAbsolutePath();
         if(binary.isBlank()) {
@@ -91,7 +94,7 @@ public class PersonalFileServiceImpl implements PersonalFileService {
             String text=Files.readString(output).strip();
             DocumentTextExtractor.check(!text.isEmpty(),PersonalFileMessages.KHONG_TIM_THAY_NOI_DUNG);
             String hint=voice?text.substring(0,Math.min(text.length(),800)):DocumentTextExtractor.receipt(text);
-            return new Reading(text.substring(0,Math.min(2500,text.length())),hint);
+            return new MediaReading(text.substring(0,Math.min(2500,text.length())),hint);
         } catch(IOException ex) {throw ApiException.badRequest(PersonalFileMessages.KIEM_TRA_CONG_CU_NHAN);}
         catch(InterruptedException ex) {Thread.currentThread().interrupt();throw ApiException.badRequest(PersonalFileMessages.DA_DUNG_NHAN_DANG);}
         finally {

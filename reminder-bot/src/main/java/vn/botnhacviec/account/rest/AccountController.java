@@ -3,15 +3,19 @@ package vn.botnhacviec.account.rest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.account.constants.AccountApiMessages;
+import vn.botnhacviec.account.dto.AccountChangeDto;
+import vn.botnhacviec.account.dto.CredentialsDto;
+import vn.botnhacviec.account.dto.PinDto;
+import vn.botnhacviec.account.repository.AccountApiRepository;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.PersonalDataService;
 import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.conversation.dto.SharedPhrase;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
@@ -20,12 +24,11 @@ import vn.botnhacviec.note.service.AssistantService;
 
 import java.io.IOException;
 import java.util.*;
-import javax.sql.DataSource;
 
 @RestController
 @RequestMapping("/api/app/account")
 public class AccountController {
-    private final JdbcTemplate db;
+    private final AccountApiRepository repository;
     private final AccountGuardService guard;
     private final PersonalDataService personal;
 
@@ -35,7 +38,7 @@ public class AccountController {
     private final AssistantService assistant;
     private final PhraseTeachingService coach;
     private final SharedPhraseService phrases;
-    public AccountController(DataSource ds, AccountGuardService guard, PersonalDataService personal, PasswordService passwords,
+    public AccountController(AccountApiRepository repository, AccountGuardService guard, PersonalDataService personal, PasswordService passwords,
                              ExpenseConversationService finance, ExpenseReportService expenseReportService,
                              AssistantService assistant,
                              PhraseTeachingService coach,
@@ -46,13 +49,11 @@ public class AccountController {
         this.assistant=assistant;
         this.coach=coach;
         this.passwords = passwords;
-        db = new JdbcTemplate(ds);
+        this.repository = repository;
         this.guard = guard;
         this.personal = personal;
     }
 
-    public record Pin(String pin, String next, String confirmation) {}
-    public record Change(Boolean suspended) {}
     private static String session(HttpServletRequest req) {
         return SessionTokens.sha256(AuthInterceptor.bearer(req).strip());
     }
@@ -65,7 +66,7 @@ public class AccountController {
         return Map.of("locked",false,"pin",guard.protectedByPin(uid),"admin",guard.admin(uid),
                 "username",passwords.username(uid),
                 "used",guard.usage(uid),"quota",guard.quota(),"limit",guard.messageLimit(),
-                "channels",db.queryForList("select distinct channel from channel_account where user_id=? and dm_open=true",String.class,uid));
+                "channels",repository.findChannelAccountByUserIdAndDmOpen(uid));
     }
     @DeleteMapping("/context")
     @org.springframework.transaction.annotation.Transactional
@@ -73,32 +74,32 @@ public class AccountController {
     public void forgetContext(HttpServletRequest request) {
         long id=uid(request);
         guard.lockRow(id);
-        db.update("delete from personal_context where user_id=?",id);
-        db.update("delete from finance_proposal where user_id=?",id);
-        db.update("delete from finance_session where user_id=?",id);
-        db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id=?)",id);
-        db.update("delete from pending_choice where account_id in (select id from channel_account where user_id=?)",id);
-        db.queryForList("select id from channel_account where user_id=?",Long.class,id).forEach(coach::clear);
+        repository.deletePersonalContextByUserId(id);
+        repository.deleteFinanceProposalByUserId(id);
+        repository.deleteFinanceSessionByUserId(id);
+        repository.deleteConversationFocusByUserId(id);
+        repository.deletePendingChoiceByUserId(id);
+        repository.findChannelAccountByUserId(id).forEach(coach::clear);
         expenseReportService.forgetWeb(id);
         assistant.clearMemory(id);
     }
 
     @PostMapping("/password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void configurePassword(HttpServletRequest req,@RequestBody PasswordService.Credentials body) {
+    public void configurePassword(HttpServletRequest req,@RequestBody CredentialsDto body) {
         passwords.configure(uid(req),session(req),body);
     }
 
     @PostMapping("/unlock")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void unlock(HttpServletRequest req,@RequestBody Pin body) {
+    public void unlock(HttpServletRequest req,@RequestBody PinDto body) {
         long id = uid(req);
         guard.verify(id,body.pin(),true);
         guard.unlock(id,session(req));
     }
     @PostMapping("/pin")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void pin(HttpServletRequest req,@RequestBody Pin body) {
+    public void pin(HttpServletRequest req,@RequestBody PinDto body) {
         guard.setPin(uid(req),body.pin(),body.next(),session(req));
     }
     @PostMapping("/chat/{channel}")
@@ -111,7 +112,7 @@ public class AccountController {
     public void lock(HttpServletRequest req) { guard.lock(uid(req)); }
 
     @PostMapping("/export")
-    public void export(HttpServletRequest req,HttpServletResponse res,@RequestBody Pin body) throws IOException {
+    public void export(HttpServletRequest req,HttpServletResponse res,@RequestBody PinDto body) throws IOException {
         long id = uid(req);
         guard.verify(id,body.pin(),true);
         if (guard.take("export/"+id,3)!=0) throw new ApiException(429,AccountApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
@@ -122,7 +123,7 @@ public class AccountController {
 
     @PostMapping("/erase")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void erase(HttpServletRequest req,@RequestBody Pin body) {
+    public void erase(HttpServletRequest req,@RequestBody PinDto body) {
         if (!AccountApiMessages.XOA_TAI_KHOAN.equals(body.confirmation())) throw ApiException.badRequest(AccountApiMessages.CAN_NHAP_DUNG_CUM_XAC);
         guard.verify(uid(req),body.pin(),true);
         personal.erase(uid(req));
@@ -139,24 +140,16 @@ public class AccountController {
         String where = " from app_user u where (exists(select 1 from channel_account a where a.user_id=u.id) or exists(select 1 from web_password p where p.user_id=u.id))";
         String filter = " and (lower(u.display_name) like ? or cast(u.id as varchar)=?)";
         String like = "%"+q.toLowerCase(Locale.ROOT).strip()+"%";
-        long total = db.queryForObject("select count(*)"+where,Long.class);
-        long banned = db.queryForObject("select count(*)"+where+" and u.suspended=true",Long.class);
-        long active = db.queryForObject("select count(distinct user_id) from channel_account where last_inbound_at>=?",
-                Long.class,java.sql.Timestamp.from(java.time.Instant.ofEpochSecond(guard.now()-604800)));
-        long matched = db.queryForObject("select count(*)"+where+filter,Long.class,like,q);
-        var rows = db.query("select u.id,u.display_name,u.suspended,u.created_at,"+
-                "(select max(last_inbound_at) from channel_account where user_id=u.id),"+
-                "(select coalesce(sum(media_bytes),0) from note where user_id=u.id)"+where+filter+
-                " order by u.id desc limit 20 offset ?", (rs,i) -> new AdminRow(rs.getLong(1),rs.getString(2),
-                    rs.getBoolean(3),rs.getTimestamp(4).toInstant().toString(),
-                    rs.getTimestamp(5)==null ? null : rs.getTimestamp(5).toInstant().toString(),rs.getLong(6)),
-                like,q,page*20);
+        long total = repository.run(where);
+        long banned = repository.run2(where);
+        long active = repository.countChannelAccountByLastInboundAt(java.sql.Timestamp.from(java.time.Instant.ofEpochSecond(guard.now()-604800)));
+        long matched = repository.run3(where, filter, like, q);
+        var rows = repository.findChannelAccountByUserId2(where, filter, like, q, page*20);
         return Map.of("total",total,"blocked",banned,"active",active,"matched",matched,"users",rows);
     }
-    public record AdminRow(long id,String name,boolean suspended,String created,String last,long used) {}
     /** Câu người dùng tự gửi để dạy bot, đã che số và tên, không kèm người gửi. */
     @GetMapping("/admin/phrases")
-    public List<SharedPhraseService.Phrase> phrases(HttpServletRequest req) {
+    public List<SharedPhrase> phrases(HttpServletRequest req) {
         requireAdmin(uid(req));
         return phrases.all(200);
     }
@@ -168,7 +161,7 @@ public class AccountController {
     }
     @PostMapping("/admin/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void change(HttpServletRequest req,@PathVariable long id,@RequestBody Change body) {
+    public void change(HttpServletRequest req,@PathVariable long id,@RequestBody AccountChangeDto body) {
         requireAdmin(uid(req));
         if (body.suspended()==null) throw ApiException.badRequest(AccountApiMessages.THIEU_TRANG_THAI);
         guard.suspend(uid(req),id,body.suspended());

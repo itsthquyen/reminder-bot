@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.team.domain.Task;
+import vn.botnhacviec.team.dto.TeamProgress;
 import vn.botnhacviec.team.service.TeamService;
 
 import java.time.LocalDate;
@@ -56,7 +57,7 @@ public class ShareController {
                 .body(new ClassPathResource("static/progress.html"));
     }
 
-    public ProgressView view(TeamService.Progress p) {
+    public ProgressView view(TeamProgress p) {
         ZoneId zone = p.workspace().zone();
         LocalDate today = time.nowIn(zone).toLocalDate();
         List<TaskView> list = new ArrayList<>();

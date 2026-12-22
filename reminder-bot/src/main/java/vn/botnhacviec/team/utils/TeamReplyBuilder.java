@@ -5,7 +5,8 @@ import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.team.constants.TeamReplyBuilderMessages;
 import vn.botnhacviec.team.domain.Task;
-import vn.botnhacviec.team.service.TeamService;
+import vn.botnhacviec.team.dto.MyTask;
+import vn.botnhacviec.team.dto.TeamProgress;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -49,7 +50,7 @@ public final class TeamReplyBuilder {
                 List.of(List.of(new Button(TeamReplyBuilderMessages.XONG, "td:" + t.getId()))));
     }
 
-    public static OutgoingMessage progress(TeamService.Progress p, Function<Long, String> names, ZoneId zone,
+    public static OutgoingMessage progress(TeamProgress p, Function<Long, String> names, ZoneId zone,
                                            LocalDate today) {
         List<Task> open = p.open();
         StringBuilder sb = new StringBuilder(TeamReplyBuilderMessages.TIEN_DO_NHOM).append(p.workspace().getName()).append('\n')
@@ -78,12 +79,12 @@ public final class TeamReplyBuilder {
         return OutgoingMessage.of(sb.toString());
     }
 
-    public static OutgoingMessage myTasks(List<TeamService.MyTask> list, ZoneId zone, LocalDate today, Instant now) {
+    public static OutgoingMessage myTasks(List<MyTask> list, ZoneId zone, LocalDate today, Instant now) {
         if (list.isEmpty()) {
             return OutgoingMessage.of(TeamReplyBuilderMessages.BAN_KHONG_CO_VIEC_NHOM);
         }
         StringBuilder sb = new StringBuilder(TeamReplyBuilderMessages.VIEC_NHOM_CUA_BAN.formatted(list.size()));
-        for (TeamService.MyTask m : list) {
+        for (MyTask m : list) {
             Task t = m.task();
             sb.append('\n').append(t.isOverdue(now) ? TeamReplyBuilderMessages.PROGRESS_TEXT : "⏳ #").append(t.getId()).append(' ')
                     .append(t.getTitle()).append(" [").append(m.workspaceName()).append(']');
@@ -104,7 +105,7 @@ public final class TeamReplyBuilder {
                 List.of(List.of(new Button(TeamReplyBuilderMessages.DA_XONG_ROI, "td:" + t.getId()))));
     }
 
-    public static OutgoingMessage weekly(String groupName, List<Task> doneThisWeek, TeamService.Progress p,
+    public static OutgoingMessage weekly(String groupName, List<Task> doneThisWeek, TeamProgress p,
                                          Function<Long, String> names) {
         StringBuilder sb = new StringBuilder(TeamReplyBuilderMessages.TONG_KET_TUAN_NHOM).append(groupName).append('\n')
                 .append(TeamReplyBuilderMessages.DA_XONG_2).append(doneThisWeek.size()).append(TeamReplyBuilderMessages.VIEC)

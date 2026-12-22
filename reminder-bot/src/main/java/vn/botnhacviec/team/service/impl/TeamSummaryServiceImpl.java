@@ -12,6 +12,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.service.MessageSendingService;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.domain.WorkspaceChat;
+import vn.botnhacviec.team.dto.TeamProgress;
 import vn.botnhacviec.team.repository.TaskRepository;
 import vn.botnhacviec.team.repository.WorkspaceChatRepository;
 import vn.botnhacviec.team.service.TeamNotificationService;
@@ -119,7 +120,7 @@ public class TeamSummaryServiceImpl implements TeamSummaryService {
             Instant monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).atStartOfDay(ws.zone()).toInstant();
             List<Task> done = tasks.findByWorkspaceIdAndStatusAndDoneAtAfterOrderByDoneAtDesc(ws.getId(),
                     Task.Status.DONE, monday);
-            TeamService.Progress p = team.progress(ws.getId());
+            TeamProgress p = team.progress(ws.getId());
             if (done.isEmpty() && p.open().isEmpty()) {
                 continue;
             }

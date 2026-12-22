@@ -15,11 +15,13 @@ import vn.botnhacviec.expense.constants.ExpenseReportMessages;
 import vn.botnhacviec.expense.constants.ExpenseReportPatterns;
 import vn.botnhacviec.expense.constants.IncomeSource;
 import vn.botnhacviec.expense.constants.ReportScope;
-import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.dto.EntryReference;
 import vn.botnhacviec.expense.dto.ExpenseRow;
+import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.dto.WebReportKey;
 import vn.botnhacviec.expense.dto.WebReportState;
+import vn.botnhacviec.expense.repository.ExpenseReportRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.expense.service.FinanceContextService;
@@ -50,6 +52,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
     private final FinanceContextService memory;
     private final java.util.concurrent.ConcurrentHashMap<WebReportKey,WebReportState> webReports=new java.util.concurrent.ConcurrentHashMap<>();
     private final JdbcTemplate db;
+    private final ExpenseReportRepository repository;
     private final CryptoService crypto;
     private final WalletService wallets;
     private final MoneyPlanService plans;
@@ -62,7 +65,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
 
     public ExpenseReportServiceImpl(
             FinanceContextService memory,
-            JdbcTemplate db,
+            JdbcTemplate db, ExpenseReportRepository repository,
             CryptoService crypto,
             WalletService wallets,
             MoneyPlanService plans,
@@ -74,6 +77,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
             DebtLedgerService ledger) {
         this.memory = memory;
         this.db = db;
+        this.repository = repository;
         this.crypto = crypto;
         this.wallets = wallets;
         this.plans = plans;
@@ -111,16 +115,14 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
     @Transactional(readOnly=true)
     public Optional<Long> largestId(long uid,String period,LocalDate today) {
         LocalDate[] span=span(period,today);
-        return db.queryForList("select id from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 1",
-                Long.class,uid,java.sql.Date.valueOf(span[0]),java.sql.Date.valueOf(span[1])).stream().findFirst();
+        return repository.findSpendingEntryByUserIdAndIsIncomeAndRefundOf(uid, java.sql.Date.valueOf(span[0]), java.sql.Date.valueOf(span[1])).stream().findFirst();
     }
 
     @Override
     @Transactional(readOnly=true)
     public String largest(long uid,String period,LocalDate today) {
         LocalDate[] span=span(period,today);
-        var rows=db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 3",
-                (rs,i)->new EntryView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),false,rs.getDate(5).toLocalDate()),uid,java.sql.Date.valueOf(span[0]),java.sql.Date.valueOf(span[1]));
+        var rows=repository.findSpendingEntryByUserIdAndIsIncomeAndRefundOf2(uid, java.sql.Date.valueOf(span[0]), java.sql.Date.valueOf(span[1]));
         if(rows.isEmpty()) return ExpenseReportMessages.CHUA_CO_KHOAN_CHI_NAO.formatted(period);
         var out=new StringBuilder(ExpenseReportMessages.KHOAN_CHI_LON_NHAT.formatted(period));
         for(var r:rows) out.append("\n• ").append(r.label()).append(" · ").append(money(r.amount())).append(" · ").append(DAY.format(r.day())).append(" (#").append(r.id()).append(")");
@@ -131,8 +133,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
     @Transactional(readOnly=true)
     public String average(long uid,LocalDate today) {
         LocalDate first=today.withDayOfMonth(1);
-        long total=db.queryForObject("select coalesce(sum(case when refund_of is null then amount else -amount end),0) from spending_entry where user_id=? and is_income=false and spent_on between ? and ?",
-                Long.class,uid,java.sql.Date.valueOf(first),java.sql.Date.valueOf(today));
+        long total=repository.sumSpendingEntryByUserIdAndIsIncomeAndSpentOn(uid, java.sql.Date.valueOf(first), java.sql.Date.valueOf(today));
         int days=today.getDayOfMonth();
         return ExpenseReportMessages.THANG_NAY_BAN_CHI_TRUNG.formatted(money(total/days), money(total), days);
     }
@@ -173,23 +174,23 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         String paymentReport=debts.paymentReport(uid,f,today);
         if(paymentReport!=null) return Optional.of(paymentReport);
         String alias=DebtLanguage.queryAlias(f);
-        if(alias!=null) return Optional.ofNullable(debts.handle(uid,alias+"?",today,new FinanceContextService.State(),null,memory.now()));
+        if(alias!=null) return Optional.ofNullable(debts.handle(uid,alias+"?",today,new FinanceContext(),null,memory.now()));
         var debtQuery=DebtLanguage.parse(ExpenseReportPatterns.WEB_ASK_PATTERN.matcher(TextNormalizer.nfc(text.strip())).replaceFirst("").strip());
         if(debtQuery!=null && (debtQuery.kind()==DebtLanguage.Kind.ASK_DUE || debtQuery.kind()==DebtLanguage.Kind.ASK_OWE))
-            return Optional.ofNullable(debts.handle(uid,debtQuery.canonical()+"?",today,new FinanceContextService.State(),null,memory.now()));
+            return Optional.ofNullable(debts.handle(uid,debtQuery.canonical()+"?",today,new FinanceContext(),null,memory.now()));
         if(ExpenseReportPatterns.CONG_NO_HAI_CHIEU.matcher(f).matches())
-            return Optional.ofNullable(debts.handle(uid,text,today,new FinanceContextService.State(),null,memory.now()));
+            return Optional.ofNullable(debts.handle(uid,text,today,new FinanceContext(),null,memory.now()));
         if(ExpenseReportPatterns.NGAN_SACH_HAN_MUC.matcher(f).matches() && !MoneyIntent.money(f))
-            return Optional.ofNullable(budgets.handle(uid,text+"?",today,new FinanceContextService.State(),null,memory.now()));
+            return Optional.ofNullable(budgets.handle(uid,text+"?",today,new FinanceContext(),null,memory.now()));
         if(ExpenseReportPatterns.TOI_MINH_DANG_CON.matcher(f).matches()
                 && !MoneyIntent.money(f)) {
-            var state=new FinanceContextService.State();
+            var state=new FinanceContext();
             return Optional.ofNullable(debts.handle(uid,f.startsWith("lich su")?text:text+"?",today,state,null,memory.now()));
         }
         if((ExpenseCommandParser.reportScope(f)==ReportScope.INCOME || ExpenseCategory.query(f) || ExpenseReportPatterns.THU_CHI_TONG_TIEN.matcher(f).matches())
                 && !MoneyIntent.money(f) && !f.contains("chuyen")) {
             var scope=ExpenseCommandParser.reportScope(f);
-            try { return Optional.ofNullable(summary(uid,null,f,today,scope,new FinanceContextService.State())); }
+            try { return Optional.ofNullable(summary(uid,null,f,today,scope,new FinanceContext())); }
             catch(DateTimeException | IllegalArgumentException ex) { return Optional.of(ExpenseReportMessages.KIEM_TRA_LAI_KHOANG_NGAY); }
         }
         if(MoneyIntent.money(f) || ExpenseReportPatterns.TRA_NO_SO_KHOAN.matcher(f).matches())
@@ -216,7 +217,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
     }
 
     @Override
-    public String summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope,FinanceContextService.State state) {
+    public String summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope,FinanceContext state) {
         var pair = ExpenseCommandParserPatterns.MONTH_PAIR.matcher(f);
         YearMonth firstMonth = null, lastMonth = null;
         if (pair.find()) {
@@ -335,7 +336,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
                 result.append("\n").append(MONTH.format(m)).append(" · ").append(money(groups.getOrDefault(m.atDay(1),0L)));
         }
         if (scope == ReportScope.BOTH) result.append(ExpenseReportMessages.CHI_TINH_KHOAN_DA_GHI);
-        state.shown=detail?rows.stream().limit(30).map(r->new FinanceContextService.Ref(r.id(),r.revision())).toList():List.of();
+        state.shown=detail?rows.stream().limit(30).map(r->new EntryReference(r.id(),r.revision())).toList():List.of();
         long advanced=wallets.advanced(uid,trip==null?null:trip.id(),from,to);
         if(advanced>0 && scope!=ReportScope.INCOME && filter==null) result.append(ExpenseReportMessages.UNG_HO).append(money(advanced));
         if(trip==null && (scope==ReportScope.BOTH || f.contains("tien ra"))) { 

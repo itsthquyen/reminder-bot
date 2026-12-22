@@ -14,6 +14,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
+import vn.botnhacviec.conversation.constants.FeedbackReason;
 import vn.botnhacviec.conversation.constants.ItemEditTextPatterns;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.ChatCommandService;
@@ -48,6 +49,7 @@ import vn.botnhacviec.language.utils.NaturalVietnamese;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
@@ -357,7 +359,7 @@ public class ConversationServiceImpl implements ConversationService {
             String ordinal=folded.substring(folded.lastIndexOf(' ')+1);
             int index=switch(ordinal) {case "nhat"->1; case "hai"->2; case "ba"->3; default->Integer.parseInt(ordinal);};
             shownItemMemoryService.photo(ctx.account().getId(),index).flatMap(id->notes.find(ctx.user().getId(),id))
-                    .filter(NoteService.NoteView::isPhoto).ifPresentOrElse(n->{
+                    .filter(NoteView::isPhoto).ifPresentOrElse(n->{
                         out.focusNotes(List.of(n.id()));
                         out.sendPhoto(n,ConversationMessages.ANH.formatted(n.id()));
                     },()->reply.send(ReplyBuilder.text(ConversationMessages.KHONG_CO_ANH_VI_TRI)));
@@ -455,7 +457,7 @@ public class ConversationServiceImpl implements ConversationService {
                 case ASK -> {
                     if (!reminderCommandService.answerSchedule(ctx, text, reply) && !assistant.answer(user, text, out)
                             && !understoodLate(ctx, msg, reply, out, text, depth)) {
-                        feedback.record(user.getId(),reminderCommandService.today(user),ConversationFeedbackService.Reason.UNCLEAR);
+                        feedback.record(user.getId(),reminderCommandService.today(user),FeedbackReason.UNCLEAR);
                         reply.send(coach.offer(user.getId(), ctx.account().getId(), text, choicePromptService.unsure(ctx.account().getId(), text, true,
                                 ReplyBuilder.text(ConversationMessages.MINH_KHONG_THAY_BAN_LUU_2))));
                     }
@@ -467,7 +469,7 @@ public class ConversationServiceImpl implements ConversationService {
                     if (parsed.ok() || parsed.error() == ParseResult.Error.PAST) {
                         reply.send(choicePromptService.propose(ctx, text, parsed));
                     } else if (!assistant.answer(user, text, out)) {
-                        feedback.record(user.getId(),reminderCommandService.today(user),ConversationFeedbackService.Reason.UNCLEAR);
+                        feedback.record(user.getId(),reminderCommandService.today(user),FeedbackReason.UNCLEAR);
                         reply.send(coach.offer(user.getId(), ctx.account().getId(), text, choicePromptService.unsure(ctx.account().getId(), text, false, ReplyBuilder.noTime())));
                     }
                 }
@@ -616,7 +618,7 @@ public class ConversationServiceImpl implements ConversationService {
             }
 
             @Override
-            public void sendPhoto(NoteService.NoteView n, String caption) {
+            public void sendPhoto(NoteView n, String caption) {
                 if (guard.chatLocked(accountId)) return;
                 try {
                     String ref = adapter.channel().name().equals(n.mediaChannel()) ? n.mediaRef() : null;

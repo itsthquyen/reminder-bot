@@ -1,7 +1,7 @@
 package vn.botnhacviec.debt.service;
 
-import vn.botnhacviec.expense.service.FinanceContextService;
-import vn.botnhacviec.expense.service.FinanceContextService.State;
+import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.expense.dto.PendingFinanceAction;
 
 import java.time.LocalDate;
 
@@ -12,5 +12,5 @@ public interface DebtConversationService {
 
     String paymentReport(long uid,String f,LocalDate today);
 
-    String handle(long uid,String raw,LocalDate today,State state,FinanceContextService.Pending pending,long now);
+    String handle(long uid,String raw,LocalDate today,FinanceContext state,PendingFinanceAction pending,long now);
 }

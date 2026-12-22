@@ -4,6 +4,9 @@ import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.team.domain.ShareLink;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.domain.WorkspaceChat;
+import vn.botnhacviec.team.dto.MyTask;
+import vn.botnhacviec.team.dto.TaskAssignment;
+import vn.botnhacviec.team.dto.TeamProgress;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.Workspace;
 
@@ -14,10 +17,6 @@ import java.util.Optional;
 /** Nghiệp vụ nhóm: tạo nhóm, giao việc, hoàn thành, tiến độ, link chia sẻ. */
 public interface TeamService {
 
-    // ------------------------------------------------------------------ giao việc
-
-    record Assigned(Task task, int reminders) {
-    }
 
     sealed interface ChangeOutcome {
         record Ok(Task task) implements ChangeOutcome {
@@ -33,16 +32,7 @@ public interface TeamService {
         }
     }
 
-    // ------------------------------------------------------------------ xem
 
-    record Progress(Workspace workspace, List<Task> open, List<Task> recentlyDone, Instant now) {
-        public long overdue() {
-            return open.stream().filter(t -> t.isOverdue(now)).count();
-        }
-    }
-
-    record MyTask(Task task, String workspaceName) {
-    }
 
     // ------------------------------------------------------------------ nhóm
 
@@ -56,7 +46,7 @@ public interface TeamService {
     Optional<Workspace> workspace(Long id);
 
     /** Giao việc và tạo sẵn các nhắc trước hạn cho người được giao. */
-    Assigned assign(Workspace ws, AppUser actor, AppUser assignee, String title, Instant deadline);
+    TaskAssignment assign(Workspace ws, AppUser actor, AppUser assignee, String title, Instant deadline);
 
     Optional<Task> reschedule(Workspace ws,AppUser actor,long id,Instant expected,Instant deadline);
 
@@ -70,7 +60,7 @@ public interface TeamService {
     /** Hủy việc. Chỉ người giao hoặc chủ/quản trị nhóm. */
     ChangeOutcome cancel(long taskId, AppUser actor, Long workspaceId);
 
-    Progress progress(Long workspaceId);
+    TeamProgress progress(Long workspaceId);
 
     List<MyTask> openTasksOf(Long userId);
 
@@ -80,7 +70,7 @@ public interface TeamService {
     // ------------------------------------------------------------------ chia sẻ
     ShareLink createShareLink(Long workspaceId, Long userId);
 
-    Optional<Progress> progressByToken(String token);
+    Optional<TeamProgress> progressByToken(String token);
 
     String shareUrl(ShareLink link);
 }

@@ -10,6 +10,19 @@ import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.dashboard.constants.DashboardMessages;
+import vn.botnhacviec.dashboard.dto.AskResultDto;
+import vn.botnhacviec.dashboard.dto.CalendarEventDto;
+import vn.botnhacviec.dashboard.dto.ChannelAccountDto;
+import vn.botnhacviec.dashboard.dto.GroupDetailDto;
+import vn.botnhacviec.dashboard.dto.GroupMemberDto;
+import vn.botnhacviec.dashboard.dto.GroupSummaryDto;
+import vn.botnhacviec.dashboard.dto.MeDto;
+import vn.botnhacviec.dashboard.dto.NoteDto;
+import vn.botnhacviec.dashboard.dto.OverviewDto;
+import vn.botnhacviec.dashboard.dto.PhotoDto;
+import vn.botnhacviec.dashboard.dto.ReminderDto;
+import vn.botnhacviec.dashboard.dto.SettingsDto;
+import vn.botnhacviec.dashboard.dto.TaskDto;
 import vn.botnhacviec.dashboard.service.DashboardService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
@@ -17,15 +30,17 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
-import vn.botnhacviec.note.service.NoteService.NoteView;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
 import vn.botnhacviec.reminder.service.ReminderService.ActionOutcome;
 import vn.botnhacviec.reminder.service.ReminderService.CreateOutcome;
 import vn.botnhacviec.team.domain.Task;
+import vn.botnhacviec.team.dto.TaskAssignment;
+import vn.botnhacviec.team.dto.TeamProgress;
 import vn.botnhacviec.team.service.TeamNotificationService;
 import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.service.TeamService.ChangeOutcome;
@@ -107,36 +122,36 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public Me me(long uid) {
+    public MeDto me(long uid) {
         AppUser u = user(uid);
-        return new Me(u.getId(), u.getDisplayName() == null ? DashboardMessages.BAN : u.getDisplayName(), u.getTimezone(),
+        return new MeDto(u.getId(), u.getDisplayName() == null ? DashboardMessages.BAN : u.getDisplayName(), u.getTimezone(),
                 assistant.aiEnabled(), props.telegram().username());
     }
 
     @Override
-    public Overview overview(long uid) {
+    public OverviewDto overview(long uid) {
         AppUser u = user(uid);
         ZoneId zone = u.zone();
         LocalDate today = time.nowIn(zone).toLocalDate();
         List<Reminder> up = reminders.upcoming(uid);
-        List<ReminderView> todayList = up.stream()
+        List<ReminderDto> todayList = up.stream()
                 .filter(r -> LocalDateTime.ofInstant(r.getEventAt(), zone).toLocalDate().equals(today))
                 .map(r -> view(r, zone, today)).toList();
         List<NoteView> all = notes.all(uid);
-        return new Overview(me(uid), todayList, up.stream().limit(8).map(r -> view(r, zone, today)).toList(),
+        return new OverviewDto(me(uid), todayList, up.stream().limit(8).map(r -> view(r, zone, today)).toList(),
                 myTasks(uid), all.stream().limit(6).map(n -> note(n, zone)).toList(), up.size(), all.size(),
                 groups(uid).size());
     }
 
     @Override
-    public List<ReminderView> reminders(long uid) {
+    public List<ReminderDto> reminders(long uid) {
         AppUser u = user(uid);
         LocalDate today = time.nowIn(u.zone()).toLocalDate();
         return reminders.upcoming(uid).stream().map(r -> view(r, u.zone(), today)).toList();
     }
 
     @Override
-    public ReminderView createReminder(long uid, String text) {
+    public ReminderDto createReminder(long uid, String text) {
         UserContext ctx = users.contextOf(uid);
         ParseResult p = parse(ctx.user(), text);
         CreateOutcome out = reminders.create(ctx, p, text.strip());
@@ -147,7 +162,7 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public ReminderView editReminder(long uid, long id, String text) {
+    public ReminderDto editReminder(long uid, long id, String text) {
         AppUser u = user(uid);
         ParseResult p = parse(u, text);
         return reminders.editById(u, id, p).map(r -> view(r, u.zone(), today(u)))
@@ -162,7 +177,7 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public List<CalendarEvent> calendar(long uid, LocalDate from, LocalDate to) {
+    public List<CalendarEventDto> calendar(long uid, LocalDate from, LocalDate to) {
         if (to.isBefore(from) || Duration.between(from.atStartOfDay(), to.atStartOfDay()).toDays() > 62) {
             throw ApiException.badRequest(DashboardMessages.KHOANG_NGAY_KHONG_HOP_LE);
         }
@@ -170,11 +185,11 @@ public class DashboardServiceImpl implements DashboardService {
         ZoneId zone = u.zone();
         LocalDateTime start = from.atStartOfDay();
         LocalDateTime end = to.plusDays(1).atStartOfDay();
-        List<CalendarEvent> out = new ArrayList<>();
+        List<CalendarEventDto> out = new ArrayList<>();
         for (Reminder r : reminders.inRange(uid, start.atZone(zone).toInstant(), end.atZone(zone).toInstant())) {
             Recurrence rule = r.recurrenceRule();
             if (rule == null) {
-                out.add(new CalendarEvent("reminder", r.getId(), r.getContent(),
+                out.add(new CalendarEventDto("reminder", r.getId(), r.getContent(),
                         LocalDateTime.ofInstant(r.getEventAt(), zone).toString(), r.getStatus().name(), null));
                 continue;
             }
@@ -183,20 +198,20 @@ public class DashboardServiceImpl implements DashboardService {
                 next = rule.nextAfter(start.minusMinutes(1));
             }
             while (next.isBefore(end)) {
-                out.add(new CalendarEvent("reminder", r.getId(), DashboardMessages.CALENDAR_TEXT.formatted(r.getContent()), next.toString(),
+                out.add(new CalendarEventDto("reminder", r.getId(), DashboardMessages.CALENDAR_TEXT.formatted(r.getContent()), next.toString(),
                         "PENDING", null));
                 next = rule.afterOccurrence(next);
             }
         }
-        for (TaskView t : myTasks(uid)) {
+        for (TaskDto t : myTasks(uid)) {
             if (t.deadlineAt() != null) {
                 LocalDateTime d = LocalDateTime.parse(t.deadlineAt());
                 if (!d.isBefore(start) && d.isBefore(end)) {
-                    out.add(new CalendarEvent("task", t.id(), DashboardMessages.CALENDAR_TEXT_2.formatted(t.title()), t.deadlineAt(), t.status(), t.group()));
+                    out.add(new CalendarEventDto("task", t.id(), DashboardMessages.CALENDAR_TEXT_2.formatted(t.title()), t.deadlineAt(), t.status(), t.group()));
                 }
             }
         }
-        out.sort(Comparator.comparing(CalendarEvent::start));
+        out.sort(Comparator.comparing(CalendarEventDto::start));
         return out;
     }
 
@@ -223,19 +238,19 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public Photo photo(long uid, long id) {
+    public PhotoDto photo(long uid, long id) {
         NoteView n = notes.find(uid, id).filter(NoteView::isPhoto)
                 .orElseThrow(() -> ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_ANH));
         Optional<byte[]> data = notes.readBackup(n);
         if (data.isEmpty() && n.mediaChannel() != null && n.mediaRef() != null) {
             data = channels.get(Channel.valueOf(n.mediaChannel())).flatMap(a -> a.downloadPhoto(n.mediaRef()));
         }
-        return data.map(d -> new Photo(d, n.mediaType() == null ? "image/jpeg" : n.mediaType()))
+        return data.map(d -> new PhotoDto(d, n.mediaType() == null ? "image/jpeg" : n.mediaType()))
                 .orElseThrow(() -> ApiException.notFound(DashboardMessages.ANH_KHONG_CON_TAI_DUOC));
     }
 
     @Override
-    public AskResult ask(long uid, String question,String session) {
+    public AskResultDto ask(long uid, String question,String session) {
         if (question == null || question.isBlank()) {
             throw ApiException.badRequest(DashboardMessages.BAN_MUON_HOI_GI);
         }
@@ -243,7 +258,7 @@ public class DashboardServiceImpl implements DashboardService {
         List<Long> photos = new ArrayList<>();
         if(!NoteLanguage.recall(question) && !NoteLanguage.fieldQuestion(question)) {
             var finance=expenseReportService.webAsk(user(uid),session,question.strip());
-            if(finance.isPresent()) return new AskResult(List.of(finance.get()),List.of());
+            if(finance.isPresent()) return new AskResultDto(List.of(finance.get()),List.of());
         }
         boolean answered = assistant.answer(user(uid), question.strip(), new AssistantService.Out() {
             @Override
@@ -262,17 +277,17 @@ public class DashboardServiceImpl implements DashboardService {
             texts.add(assistant.aiEnabled() ? DashboardMessages.MINH_KHONG_TRA_LOI_DUOC
                     : DashboardMessages.MINH_KHONG_THAY_GHI_CHU);
         }
-        return new AskResult(texts, photos);
+        return new AskResultDto(texts, photos);
     }
 
     @Override
-    public List<GroupSummary> groups(long uid) {
-        List<GroupSummary> out = new ArrayList<>();
+    public List<GroupSummaryDto> groups(long uid) {
+        List<GroupSummaryDto> out = new ArrayList<>();
         for (WorkspaceMember m : members.findByUserId(uid)) {
             Optional<Workspace> ws = team.workspace(m.getWorkspaceId()).filter(w -> w.getType() == Workspace.Type.GROUP);
             ws.ifPresent(w -> {
-                TeamService.Progress p = team.progress(w.getId());
-                out.add(new GroupSummary(w.getId(), w.getName(), m.getRole().name(), p.open().size(), p.overdue(),
+                TeamProgress p = team.progress(w.getId());
+                out.add(new GroupSummaryDto(w.getId(), w.getName(), m.getRole().name(), p.open().size(), p.overdue(),
                         p.recentlyDone().size()));
             });
         }
@@ -280,21 +295,21 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public GroupDetail group(long uid, long groupId) {
+    public GroupDetailDto group(long uid, long groupId) {
         WorkspaceMember me = membership(uid, groupId);
         AppUser u = user(uid);
-        TeamService.Progress p = team.progress(groupId);
+        TeamProgress p = team.progress(groupId);
         LocalDate today = today(u);
-        List<TaskView> tasks = new ArrayList<>();
+        List<TaskDto> tasks = new ArrayList<>();
         p.open().forEach(t -> tasks.add(task(t, p.workspace(), u.zone(), today, p.now())));
         p.recentlyDone().forEach(t -> tasks.add(task(t, p.workspace(), u.zone(), today, p.now())));
-        List<Member> ms = members.findByWorkspaceId(groupId).stream()
-                .map(m -> new Member(m.getUserId(), team.nameOf(m.getUserId()), m.getRole().name())).toList();
-        return new GroupDetail(groupId, p.workspace().getName(), me.getRole().name(), ms, tasks);
+        List<GroupMemberDto> ms = members.findByWorkspaceId(groupId).stream()
+                .map(m -> new GroupMemberDto(m.getUserId(), team.nameOf(m.getUserId()), m.getRole().name())).toList();
+        return new GroupDetailDto(groupId, p.workspace().getName(), me.getRole().name(), ms, tasks);
     }
 
     @Override
-    public TaskView assign(long uid, long groupId, String text, Long assigneeId) {
+    public TaskDto assign(long uid, long groupId, String text, Long assigneeId) {
         membership(uid, groupId);
         AppUser actor = user(uid);
         Long target = assigneeId == null ? uid : assigneeId;
@@ -315,7 +330,7 @@ public class DashboardServiceImpl implements DashboardService {
         }
         title = Character.toUpperCase(title.charAt(0)) + title.substring(1);
         Instant deadline = p.ok() ? p.eventAt().atZone(zone).toInstant() : null;
-        TeamService.Assigned a = team.assign(ws, actor, assignee, title, deadline);
+        TaskAssignment a = team.assign(ws, actor, assignee, title, deadline);
         boolean canDm = users.accountsOf(target).stream().anyMatch(ChannelAccount::isDmOpen);
         notifier.sendToGroup(groupId, TeamReplyBuilder.assigned(a.task(), team.nameOf(target), canDm, a.reminders(),
                 props.telegram().username(), zone, today(actor)));
@@ -339,13 +354,13 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public List<TaskView> myTasks(long uid) {
+    public List<TaskDto> myTasks(long uid) {
         AppUser u = user(uid);
         LocalDate today = today(u);
         Instant now = time.now();
         return team.openTasksOf(uid).stream().map(m -> {
             Task t = m.task();
-            return new TaskView(t.getId(), t.getTitle(), t.getAssigneeId(), team.nameOf(t.getAssigneeId()),
+            return new TaskDto(t.getId(), t.getTitle(), t.getAssigneeId(), team.nameOf(t.getAssigneeId()),
                     t.getDeadline() == null ? null : VnFormat.when(LocalDateTime.ofInstant(t.getDeadline(), u.zone()), today),
                     t.getDeadline() == null ? null : LocalDateTime.ofInstant(t.getDeadline(), u.zone()).toString(),
                     t.isOverdue(now) ? "overdue" : "open", m.workspaceName(), t.getWorkspaceId());
@@ -353,18 +368,18 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
-    public Settings settings(long uid) {
+    public SettingsDto settings(long uid) {
         AppUser u = user(uid);
         UserContext ctx = users.contextOf(uid);
-        List<Account> accs = users.accountsOf(uid).stream()
-                .map(a -> new Account(a.getChannel().name(), a.getUsername(), a.isDmOpen(), a.isPrimary())).toList();
-        return new Settings(u.getDisplayName(), u.getTimezone(), t(u.getDigestTime()), t(u.getQuietFrom()),
+        List<ChannelAccountDto> accs = users.accountsOf(uid).stream()
+                .map(a -> new ChannelAccountDto(a.getChannel().name(), a.getUsername(), a.isDmOpen(), a.isPrimary())).toList();
+        return new SettingsDto(u.getDisplayName(), u.getTimezone(), t(u.getDigestTime()), t(u.getQuietFrom()),
                 t(u.getQuietTo()), ctx.personal().effectivePlan(time.now()).name(), assistant.aiEnabled(),
                 assistant.aiEnabled() ? props.ai().model() : null, accs);
     }
 
     @Override
-    public Settings updateSettings(long uid, String digest, String quietFrom, String quietTo) {
+    public SettingsDto updateSettings(long uid, String digest, String quietFrom, String quietTo) {
         users.updateDigest(uid, time(digest));
         LocalTime qf = time(quietFrom);
         LocalTime qt = time(quietTo);
@@ -400,18 +415,18 @@ public class DashboardServiceImpl implements DashboardService {
         return time.nowIn(u.zone()).toLocalDate();
     }
 
-    private ReminderView view(Reminder r, ZoneId zone, LocalDate today) {
+    private ReminderDto view(Reminder r, ZoneId zone, LocalDate today) {
         Recurrence rule = r.recurrenceRule();
-        return new ReminderView(r.getId(), r.getContent(), LocalDateTime.ofInstant(r.getEventAt(), zone).toString(),
+        return new ReminderDto(r.getId(), r.getContent(), LocalDateTime.ofInstant(r.getEventAt(), zone).toString(),
                 VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), zone), today), rule != null,
                 rule == null ? null : rule.describe(),
                 r.getRemindBeforeMinutes() == null ? null : VnFormat.duration(r.getRemindBeforeMinutes()),
                 r.getStatus().name());
     }
 
-    private TaskView task(Task t, Workspace ws, ZoneId zone, LocalDate today, Instant now) {
+    private TaskDto task(Task t, Workspace ws, ZoneId zone, LocalDate today, Instant now) {
         String status = t.getStatus() == Task.Status.DONE ? "done" : t.isOverdue(now) ? "overdue" : "open";
-        return new TaskView(t.getId(), t.getTitle(), t.getAssigneeId(), team.nameOf(t.getAssigneeId()),
+        return new TaskDto(t.getId(), t.getTitle(), t.getAssigneeId(), team.nameOf(t.getAssigneeId()),
                 t.getDeadline() == null ? null : VnFormat.when(LocalDateTime.ofInstant(t.getDeadline(), zone), today),
                 t.getDeadline() == null ? null : LocalDateTime.ofInstant(t.getDeadline(), zone).toString(),
                 status, ws.getName(), ws.getId());

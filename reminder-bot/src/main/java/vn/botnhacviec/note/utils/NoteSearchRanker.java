@@ -4,7 +4,7 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.constants.NoteSearchRankerMessages;
 import vn.botnhacviec.note.constants.NoteSearchRankerPatterns;
-import vn.botnhacviec.note.service.NoteService;
+import vn.botnhacviec.note.dto.NoteView;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -25,19 +25,19 @@ public final class NoteSearchRanker {
             "nho", "nhac", "giup", "kiem", "tra", "cuu", "vay", "nua", "hong", "chua",
             "rang","dum","gium","ho","vua","roi","duoi","tren","xin");
 
-    public static List<NoteService.NoteView> rank(List<NoteService.NoteView> all, String query, int limit) {
+    public static List<NoteView> rank(List<NoteView> all, String query, int limit) {
         Set<String> words = keywords(query);
         if (words.isEmpty()) {
             return List.of();
         }
-        record Hit(NoteService.NoteView note, int score, boolean complete) {
+        record Hit(NoteView note, int score, boolean complete) {
         }
         List<Hit> hits = new ArrayList<>();
         boolean specific = words.stream().anyMatch(w -> !LABELS.contains(w));
         boolean typed = words.stream().anyMatch(LABELS::contains);
         String person=typed ? contactQuery(query) : "";
         var tags=tags(query);
-        for (NoteService.NoteView n : all) {
+        for (NoteView n : all) {
             if (!tags.isEmpty() && !tags(n.fullText()).containsAll(tags)) continue;
             String hay = " " + fold(n.fullText()) + " ";
             if (words.stream().anyMatch(w->LABELS.contains(w) && !hay.contains(" "+w+" "))) continue;

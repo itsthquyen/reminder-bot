@@ -14,6 +14,7 @@ import vn.botnhacviec.expense.constants.ExpenseBatchPatterns;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.IncomeSource;
 import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.repository.ExpenseBatchRepository;
 import vn.botnhacviec.expense.service.ExpenseBatchService;
 import vn.botnhacviec.expense.utils.MediaMoney;
 import vn.botnhacviec.expense.utils.MoneyIntent;
@@ -34,14 +35,16 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     private record Draft(long user, Long trip, String token, List<Item> items, Instant expires,Long wallet) {}
     private final ConversationFocusService drafts;
     private final JdbcTemplate db;
+    private final ExpenseBatchRepository repository;
     private final BudgetService budgets;
     private final TimeProvider time;
     private final CryptoService crypto;
 
-    public ExpenseBatchServiceImpl(DataSource source, TimeProvider time, CryptoService crypto,ConversationFocusService drafts,BudgetService budgets) {
+    public ExpenseBatchServiceImpl(DataSource source, ExpenseBatchRepository repository, TimeProvider time, CryptoService crypto,ConversationFocusService drafts,BudgetService budgets) {
         this.budgets=budgets;
         this.drafts=drafts;
         this.db = new JdbcTemplate(source);
+        this.repository = repository;
         this.time = time;
         this.crypto = crypto;
     }
@@ -78,7 +81,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         if (parts.size() < 2 || parts.stream().noneMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) return Optional.empty();
         if (parts.size() > 20) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.MOI_LAN_TOI_DA_20));
         long uid = user.getId();
-        var trips = db.queryForList("select id from spending_trip where user_id=? and active=true", Long.class, uid);
+        var trips = repository.findSpendingTripByUserIdAndActive(uid);
         Long trip = trips.isEmpty() ? null : trips.getFirst();
         LocalDate today = time.nowIn(user.zone()).toLocalDate();
         LocalDate day = today;
@@ -118,7 +121,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
     @Override
     public OutgoingMessage media(long uid, long account, List<MediaMoney.Row> rows, Long wallet) {
-        var trips = db.queryForList("select id from spending_trip where user_id=? and active=true",Long.class,uid);
+        var trips = repository.findSpendingTripByUserIdAndActive(uid);
         Long trip = trips.isEmpty() ? null : trips.getFirst();
         var sb = new StringBuilder(ExpenseBatchMessages.KIEM_TRA_TRUOC_KHI_LUU.formatted((trip == null ? ExpenseBatchMessages.CA_NHAN : ExpenseBatchMessages.CHUYEN.formatted(trip))));
         var items = new ArrayList<Item>();
@@ -241,10 +244,10 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
                 || !data.matches("batch:(?:new|all|no):" + d.token()) || !drafts.consume(account, FocusSlot.EXPENSE_BATCH,d))
             return ExpenseBatchMessages.YEU_CAU_DA_HET_HAN;
         if (data.startsWith("batch:no:")) return ExpenseBatchMessages.DA_HUY_CHUA_GHI_KHOAN;
-        db.queryForObject("select id from app_user where id=? for update", Long.class, uid);
-        var trips = db.queryForList("select id from spending_trip where user_id=? and active=true", Long.class, uid);
+        repository.lockAppUserById(uid);
+        var trips = repository.findSpendingTripByUserIdAndActive2(uid);
         if (!Objects.equals(d.trip(), trips.isEmpty() ? null : trips.getFirst())) return ExpenseBatchMessages.CHUYEN_DA_THAY_DOI_CHUA;
-        if(d.wallet()!=null && db.queryForObject("select count(*) from finance_wallet where id=? and user_id=? and archived=false",Long.class,d.wallet(),uid)!=1)
+        if(d.wallet()!=null && repository.countFinanceWalletByIdAndUserIdAndArchived(d.wallet(), uid)!=1)
             return ExpenseBatchMessages.VI_DA_THAY_DOI_CHUA;
         var selected = d.items().stream().filter(i -> !data.startsWith("batch:new:") || !i.duplicate()).toList();
         for (Item i : selected) {
@@ -253,14 +256,13 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         }
         long income = 0, expense = 0;
         for (Item i : selected) {
-            db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id) values (?,?,?,?,?,?,?,?)",
-                    uid, d.trip(), java.sql.Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(),i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())),d.wallet());
+            repository.insertSpendingEntry(uid, d.trip(), java.sql.Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(), i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())), d.wallet());
             if (i.income()) income += i.amount();
             else expense += i.amount();
         }
         String warnings = "";
         if (expense > 0) {
-            var zone = ZoneId.of(db.queryForObject("select timezone from app_user where id=?",String.class,uid));
+            var zone = ZoneId.of(repository.findTimezoneOfAppUserById(uid));
             var today = time.nowIn(zone).toLocalDate();
             if (selected.stream().anyMatch(i -> !i.income() && YearMonth.from(i.day()).equals(YearMonth.from(today)))) {
                 String alerts = budgets.outlook(uid,today,true);

@@ -11,6 +11,9 @@ import vn.botnhacviec.team.constants.TeamMessages;
 import vn.botnhacviec.team.domain.ShareLink;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.domain.WorkspaceChat;
+import vn.botnhacviec.team.dto.MyTask;
+import vn.botnhacviec.team.dto.TaskAssignment;
+import vn.botnhacviec.team.dto.TeamProgress;
 import vn.botnhacviec.team.repository.ShareLinkRepository;
 import vn.botnhacviec.team.repository.TaskRepository;
 import vn.botnhacviec.team.repository.WorkspaceChatRepository;
@@ -119,11 +122,11 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     @Transactional
-    public Assigned assign(Workspace ws, AppUser actor, AppUser assignee, String title, Instant deadline) {
+    public TaskAssignment assign(Workspace ws, AppUser actor, AppUser assignee, String title, Instant deadline) {
         Instant now = time.now();
         ensureMember(ws.getId(), assignee.getId(), WorkspaceMember.Role.MEMBER, now);
         Task t = tasks.save(new Task(ws.getId(), truncate(title), assignee.getId(), actor.getId(), deadline, now));
-        return new Assigned(t, scheduleTask(ws,t,now));
+        return new TaskAssignment(t, scheduleTask(ws,t,now));
     }
 
     @Override
@@ -203,10 +206,10 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     @Transactional(readOnly = true)
-    public Progress progress(Long workspaceId) {
+    public TeamProgress progress(Long workspaceId) {
         Instant now = time.now();
         Workspace ws = workspaces.findById(workspaceId).orElseThrow();
-        return new Progress(ws,
+        return new TeamProgress(ws,
                 tasks.findByWorkspaceIdAndStatusOrderByDeadlineAscIdAsc(workspaceId, Task.Status.TODO),
                 tasks.findByWorkspaceIdAndStatusAndDoneAtAfterOrderByDoneAtDesc(workspaceId, Task.Status.DONE,
                         now.minus(Duration.ofDays(7))),
@@ -249,7 +252,7 @@ public class TeamServiceImpl implements TeamService {
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<Progress> progressByToken(String token) {
+    public Optional<TeamProgress> progressByToken(String token) {
         return shares.findById(token)
                 .filter(s -> s.getExpiresAt().isAfter(time.now()))
                 .map(s -> progress(s.getWorkspaceId()));

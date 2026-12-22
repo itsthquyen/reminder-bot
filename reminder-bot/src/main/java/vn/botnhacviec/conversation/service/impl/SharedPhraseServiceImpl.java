@@ -7,6 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.conversation.constants.SharedPhraseMessages;
+import vn.botnhacviec.conversation.dto.SharedPhrase;
+import vn.botnhacviec.conversation.repository.SharedPhraseRepository;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.utils.PhraseMasker;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -20,11 +22,13 @@ public class SharedPhraseServiceImpl implements SharedPhraseService {
     private static final long KEEP_SECONDS = 180L * 86400;
 
     private final JdbcTemplate db;
+    private final SharedPhraseRepository repository;
     private final CryptoService crypto;
     private final TimeProvider time;
 
-    public SharedPhraseServiceImpl(JdbcTemplate db, CryptoService crypto, TimeProvider time) {
+    public SharedPhraseServiceImpl(JdbcTemplate db, SharedPhraseRepository repository, CryptoService crypto, TimeProvider time) {
         this.db = db;
+        this.repository = repository;
         this.crypto = crypto;
         this.time = time;
     }
@@ -36,33 +40,33 @@ public class SharedPhraseServiceImpl implements SharedPhraseService {
         if (ChatLanguage.password(raw)) return SharedPhraseMessages.CAU_NAY_CO_MAT_KHAU;
         String text = PhraseMasker.mask(raw);
         if (text.length() < 2 || text.length() > 300) return SharedPhraseMessages.CAU_NAY_QUA_DAI_HOAC;
-        db.queryForObject("select id from app_user where id=? for update", Long.class, uid);
-        var old = db.queryForList("select phrase_enc from shared_phrase where user_id=?", String.class, uid);
+        repository.lockAppUserById(uid);
+        var old = repository.findPhraseEncOfSharedPhraseByUserId(uid);
         if (old.size() >= PER_USER) return SharedPhraseMessages.BAN_DA_GUI_DU_CAU.formatted(PER_USER);
         if (old.stream().noneMatch(x -> crypto.decryptText(x).equals(text)))
-            db.update("insert into shared_phrase(user_id,phrase_enc,created_at) values(?,?,?)", uid, crypto.encryptText(text), time.now().getEpochSecond());
+            repository.insertSharedPhrase(uid, crypto.encryptText(text), time.now().getEpochSecond());
         return SharedPhraseMessages.DA_GUI_CAM_ON_BAN.formatted(text);
     }
 
     @Override
     @Transactional
     public String withdraw(long uid) {
-        int n = db.update("delete from shared_phrase where user_id=?", uid);
+        int n = repository.deleteSharedPhraseByUserId(uid);
         return n == 0 ? SharedPhraseMessages.BAN_CHUA_GUI_CAU_NAO : SharedPhraseMessages.DA_XOA_CAU_BAN_TUNG.formatted(n);
     }
 
     @Override
-    public List<Phrase> all(int limit) {
+    public List<SharedPhrase> all(int limit) {
         return db.query("select id,phrase_enc,created_at from shared_phrase order by id desc limit " + Math.clamp(limit, 1, 500),
-                (rs, i) -> new Phrase(rs.getLong(1), crypto.decryptText(rs.getString(2)), Instant.ofEpochSecond(rs.getLong(3)).toString()));
+                (rs, i) -> new SharedPhrase(rs.getLong(1), crypto.decryptText(rs.getString(2)), Instant.ofEpochSecond(rs.getLong(3)).toString()));
     }
 
     @Override
-    public void remove(long id) { db.update("delete from shared_phrase where id=?", id); }
+    public void remove(long id) { repository.deleteSharedPhraseById(id); }
 
     @Override
     @Scheduled(fixedDelay = 86_400_000, initialDelay = 600_000)
     public void expire() {
-        db.update("delete from shared_phrase where created_at<?", time.now().getEpochSecond() - KEEP_SECONDS);
+        repository.deleteSharedPhraseByCreatedAt(time.now().getEpochSecond() - KEEP_SECONDS);
     }
 }

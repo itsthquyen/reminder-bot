@@ -13,6 +13,9 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.daily.constants.DailyInfoMessages;
 import vn.botnhacviec.daily.constants.DailyInfoPatterns;
+import vn.botnhacviec.daily.dto.NewsHeadline;
+import vn.botnhacviec.daily.dto.UserPlace;
+import vn.botnhacviec.daily.repository.DailyInfoRepository;
 import vn.botnhacviec.daily.service.DailyInfoService;
 import vn.botnhacviec.daily.utils.NewsFeedParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -41,30 +44,30 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     private static Map.Entry<String, String[]> feed(String word, String file, String name) { return Map.entry(word, new String[]{file, name}); }
 
-    private static final Place DEFAULT = new Place(DailyInfoMessages.HA_NOI, 21.0285, 105.8542);
+    private static final UserPlace DEFAULT = new UserPlace(DailyInfoMessages.HA_NOI, 21.0285, 105.8542);
     private record Cached<T>(T value, Instant until) {}
 
     private final RestClient http;
-    private final JdbcTemplate db;
+    private final DailyInfoRepository repository;
     private final TimeProvider time;
     private final boolean enabled;
     private final String weatherUrl, geocodeUrl, newsUrl;
     private final Map<String, Cached<Map<String, Object>>> weather = new ConcurrentHashMap<>();
-    private final Map<String, Cached<List<Headline>>> news = new ConcurrentHashMap<>();
+    private final Map<String, Cached<List<NewsHeadline>>> news = new ConcurrentHashMap<>();
 
     @Autowired
-    public DailyInfoServiceImpl(RestClient.Builder builder, JdbcTemplate db, TimeProvider time,
+    public DailyInfoServiceImpl(RestClient.Builder builder, DailyInfoRepository repository, TimeProvider time,
               @Value("${app.daily.enabled:true}") boolean enabled,
               @Value("${app.daily.weather-url:https://api.open-meteo.com/v1/forecast}") String weatherUrl,
               @Value("${app.daily.geocode-url:https://geocoding-api.open-meteo.com/v1/search}") String geocodeUrl,
               @Value("${app.daily.news-url:https://dantri.com.vn/rss/home.rss}") String newsUrl) {
-        this(withTimeouts(builder).build(), db, time, enabled, weatherUrl, geocodeUrl, newsUrl);
+        this(withTimeouts(builder).build(), repository, time, enabled, weatherUrl, geocodeUrl, newsUrl);
     }
 
-    public DailyInfoServiceImpl(RestClient http, JdbcTemplate db, TimeProvider time, boolean enabled,
+    public DailyInfoServiceImpl(RestClient http, DailyInfoRepository repository, TimeProvider time, boolean enabled,
               String weatherUrl, String geocodeUrl, String newsUrl) {
         this.http = http;
-        this.db = db;
+        this.repository = repository;
         this.time = time;
         this.enabled = enabled;
         this.weatherUrl = weatherUrl;
@@ -113,11 +116,11 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         String where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(clean).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
         var tricky = DailyInfoPatterns.TRICKY_PLACE.matcher(clean);
         if (tricky.find()) where = tricky.group(1);
-        Place place = place(userId);
+        UserPlace place = place(userId);
         if (where.length() >= 2) {
             boolean named = tricky.reset().find() || where.chars().anyMatch(Character::isUpperCase) || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(f).matches();
             if (!named || where.length() > 40) return Optional.empty();
-            Place found = find(where);
+            UserPlace found = find(where);
             if (found == null) return Optional.of(DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI.formatted(where));
             place = found;
         }
@@ -171,13 +174,12 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         return String.join("\n\n", parts);
     }
 
-    private Place place(long userId) {
-        var rows = db.query("select place_name,place_lat,place_lon from app_user where id=? and place_name is not null",
-                (rs, i) -> new Place(rs.getString(1), rs.getDouble(2), rs.getDouble(3)), userId);
+    private UserPlace place(long userId) {
+        var rows = repository.findAppUserByIdAndPlaceName(userId);
         return rows.isEmpty() ? DEFAULT : rows.getFirst();
     }
 
-    private Place find(String typed) {
+    private UserPlace find(String typed) {
         String name = ChatLanguage.fold(typed);
         String search = DailyInfoPatterns.TP_HCM_HO_CHI.matcher(name).matches() ? DailyInfoMessages.HO_CHI_MINH : typed.strip();
         try {
@@ -187,7 +189,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
             if (results == null || results.isEmpty()) return null;
             Map<?, ?> found = (Map<?, ?>) results.stream().filter(r -> "VN".equals(((Map<?, ?>) r).get("country_code")))
                     .map(r -> (Object) r).findFirst().orElse(results.getFirst());
-            return new Place(String.valueOf(found.get("name")), ((Number) found.get("latitude")).doubleValue(),
+            return new UserPlace(String.valueOf(found.get("name")), ((Number) found.get("latitude")).doubleValue(),
                     ((Number) found.get("longitude")).doubleValue());
         } catch (RuntimeException e) {
             log.warn("Không tìm được nơi xem thời tiết: {}", e.getClass().getSimpleName());
@@ -197,9 +199,9 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     private String choose(long userId, ZoneId zone, String typed) {
         if (typed.strip().length() > 60) return DailyInfoMessages.TEN_NOI_DAI_QUA_VI;
-        Place p = find(typed);
+        UserPlace p = find(typed);
         if (p == null) return DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI_2;
-        db.update("update app_user set place_name=?,place_lat=?,place_lon=? where id=?", p.name(), p.lat(), p.lon(), userId);
+        repository.updateAppUserPlaceNamePlaceLatById(p.name(), p.lat(), p.lon(), userId);
         String section = weatherSection(userId, zone);
         return DailyInfoMessages.DA_CHON_DE_XEM_THOI.formatted(p.name(), (section.isEmpty() ? "" : "\n" + section));
     }
@@ -207,7 +209,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     private String weatherSection(long userId, ZoneId zone) { return now(place(userId), zone); }
 
     /** Dự báo 7 ngày của một nơi, giữ lại 20 phút. Null nếu nguồn lỗi. */
-    private Map<String, Object> forecast(Place p, ZoneId zone) {
+    private Map<String, Object> forecast(UserPlace p, ZoneId zone) {
         String key = p.lat() + "," + p.lon() + "," + zone;
         var hit = weather.get(key);
         if (hit != null && time.now().isBefore(hit.until())) return hit.value();
@@ -226,7 +228,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         }
     }
 
-    private String now(Place p, ZoneId zone) {
+    private String now(UserPlace p, ZoneId zone) {
         var body = forecast(p, zone);
         if (body == null) return "";
         try {
@@ -246,7 +248,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         }
     }
 
-    private String days(Place p, ZoneId zone, LocalDate today, LocalDate from, LocalDate to) {
+    private String days(UserPlace p, ZoneId zone, LocalDate today, LocalDate from, LocalDate to) {
         var body = forecast(p, zone);
         if (body == null) return "";
         try {
@@ -303,7 +305,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         return out.toString();
     }
 
-    private List<Headline> headlines(String url) {
+    private List<NewsHeadline> headlines(String url) {
         var hit = news.get(url);
         if (hit != null && time.now().isBefore(hit.until())) return hit.value();
         try {

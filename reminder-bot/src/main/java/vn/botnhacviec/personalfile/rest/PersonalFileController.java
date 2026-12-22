@@ -6,8 +6,9 @@ import org.springframework.web.multipart.MultipartFile;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.personalfile.constants.PersonalFileApiMessages;
+import vn.botnhacviec.personalfile.dto.MediaReading;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
-import vn.botnhacviec.personalitem.service.PersonalItemService;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -19,7 +20,7 @@ public class PersonalFileController {
     public PersonalFileController(PersonalFileService files) {this.files=files;}
 
     @PostMapping
-    public PersonalItemService.Item upload(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestParam MultipartFile file) throws IOException {
+    public PersonalItemView upload(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestParam MultipartFile file) throws IOException {
         return files.store(uid,file.getOriginalFilename(),file.getBytes());
     }
 
@@ -32,7 +33,7 @@ public class PersonalFileController {
     }
 
     @PostMapping("/read")
-    public PersonalFileService.Reading read(@RequestParam MultipartFile file,@RequestParam String mode) throws IOException {
+    public MediaReading read(@RequestParam MultipartFile file,@RequestParam String mode) throws IOException {
         if(!mode.equals("voice") && !mode.equals("receipt")) throw ApiException.badRequest(PersonalFileApiMessages.CHON_LOAI_NHAN_DANG);
         return files.recognize(mode.equals("voice"),file.getBytes());
     }

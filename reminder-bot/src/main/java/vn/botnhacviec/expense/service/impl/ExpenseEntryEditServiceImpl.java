@@ -1,14 +1,16 @@
 package vn.botnhacviec.expense.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.ExpenseEntryEditMessages;
 import vn.botnhacviec.expense.constants.ExpenseEntryEditPatterns;
+import vn.botnhacviec.expense.dto.EditableEntry;
+import vn.botnhacviec.expense.dto.EntryPart;
+import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.expense.dto.PendingFinanceAction;
+import vn.botnhacviec.expense.repository.ExpenseEntryEditRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
-import vn.botnhacviec.expense.service.FinanceContextService.Pending;
-import vn.botnhacviec.expense.service.FinanceContextService.State;
 import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
@@ -20,38 +22,31 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
 public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
-    private final JdbcTemplate db;
+    private final ExpenseEntryEditRepository repository;
     private final CryptoService crypto;
 
-    public ExpenseEntryEditServiceImpl(JdbcTemplate db,CryptoService crypto) {
-        this.db=db;
+    public ExpenseEntryEditServiceImpl(ExpenseEntryEditRepository repository,CryptoService crypto) {
+        this.repository = repository;
         this.crypto=crypto;
     }
 
     @Override
-    public Map<Long,List<Part>> parts(long uid) {
-        Map<Long,List<Part>> result=new HashMap<>();
-        db.query("select entry_id,label_enc,amount,remainder from spending_part where user_id=? order by id",rs->{
-            result.computeIfAbsent(rs.getLong(1),k->new ArrayList<>()).add(
-                    new Part(crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getBoolean(4)));
-        },uid);
+    public Map<Long,List<EntryPart>> parts(long uid) {
+        Map<Long,List<EntryPart>> result=new HashMap<>();
+        repository.findSpendingPartByUserId(result, uid);
         return result;
     }
 
     @Override
     public boolean linked(long uid,long id) {
-        return db.queryForObject("select count(*) from spending_entry where user_id=? and (refund_of=? or (id=? and (recurring_id is not null or transfer_id is not null or bill_id is not null or refund_of is not null or exists(select 1 from spending_part where entry_id=?))))",
-                Long.class,uid,id,id,id)>0;
+        return repository.countSpendingEntryByEntryId(uid, id)>0;
     }
 
-    private List<Item> candidates(long uid,long id) {
-        return db.query("select id,label_enc,amount,revision,is_income,trip_id from spending_entry where user_id=? and refund_of is null and transfer_id is null and bill_id is null and recurring_id is null "
-                        +(id==0?"":"and id=? ")+"order by id desc limit 100",
-                (rs,i)->new Item(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getLong(4),
-                        rs.getBoolean(5),rs.getObject(6,Long.class)),id==0?new Object[]{uid}:new Object[]{uid,id});
+    private List<EditableEntry> candidates(long uid,long id) {
+        return repository.findSpendingEntryByUserIdAndRefundOfAndTransferId(id, id==0?new Object[]{uid}:new Object[]{uid,id});
     }
 
-    private String combined(long uid,String text,LocalDate date,State s,Pending pending,long now) {
+    private String combined(long uid,String text,LocalDate date,FinanceContext s,PendingFinanceAction pending,long now) {
         String f=ChatLanguage.fold(text);
         boolean confirm=pending!=null && pending.action().equals("COMBINED") && ExpenseEntryEditPatterns.DONG_XAC_NHAN.matcher(f).matches();
         if(confirm) {
@@ -64,18 +59,18 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         if(f.contains("?") || !total.matches()) return ExpenseEntryEditMessages.CHUA_GHI_VI_DU_TONG;
         long amount=parseAmount(total.group(1),total.group(2));
         if(amount<=0 || amount>999999999999L) return ExpenseEntryEditMessages.TONG_KHONG_HOP_LE;
-        var items=new ArrayList<Part>();
+        var items=new ArrayList<EntryPart>();
         long remainder=amount;
         for(String piece:ExpenseEntryEditPatterns.VA.split(text.substring(pattern.start(2)))) {
             Entry entry=parse(piece.strip(),date);
             if(entry==null || entry.label().isBlank() || items.size()>=20 || !entry.day().equals(date))
                 return ExpenseEntryEditMessages.CHUA_GHI_GUI_TUNG_PHAN;
             remainder-=entry.amount();
-            items.add(new Part(entry.label(),entry.amount(),false));
+            items.add(new EntryPart(entry.label(),entry.amount(),false));
         }
         if(remainder<0) return ExpenseEntryEditMessages.VUOT_TONG_GOC_CHUA_GHI.formatted(money(-remainder));
-        if(remainder>0) items.add(new Part(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,remainder,true));
-        var trips=db.queryForList("select id from spending_trip where user_id=? and active=true",Long.class,uid);
+        if(remainder>0) items.add(new EntryPart(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,remainder,true));
+        var trips=repository.findSpendingTripByUserIdAndActive(uid);
         Long trip=trips.isEmpty()?null:trips.getFirst();
         long scope=trip==null?0:trip;
         if(!confirm) {
@@ -86,21 +81,19 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             return ExpenseEntryEditMessages.CHUA_GHI_NHAN_DONG_HOAC.formatted(out);
         }
         if(scope!=pending.target() || date.toEpochDay()!=pending.revision()) return ExpenseEntryEditMessages.NGAY_HOAC_CHUYEN_DA_DOI;
-        db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,wallet_id) values(?,?,?,?,?,false,?)",
-                uid,trip,date,amount,crypto.encryptText(ExpenseEntryEditMessages.HOA_DON_NHIEU_PHAN),s.wallet);
-        long id=db.queryForObject("select max(id) from spending_entry where user_id=?",Long.class,uid);
+        repository.insertSpendingEntry(uid, trip, date, amount, crypto.encryptText(ExpenseEntryEditMessages.HOA_DON_NHIEU_PHAN), s.wallet);
+        long id=repository.findSpendingEntryByUserId(uid);
         saveParts(uid,id,items);
         s.entry(id,0);
         return ExpenseEntryEditMessages.DA_GHI_MOT_HOA_DON.formatted(id, money(amount));
     }
 
-    private void saveParts(long uid,long id,List<Part> items) {
-        db.update("delete from spending_part where user_id=? and entry_id=?",uid,id);
-        for(Part part:items) db.update("insert into spending_part(user_id,entry_id,label_enc,amount,remainder) values(?,?,?,?,?)",
-                uid,id,crypto.encryptText(part.label()),part.amount(),part.remainder());
+    private void saveParts(long uid,long id,List<EntryPart> items) {
+        repository.deleteSpendingPartByUserIdAndEntryId(uid, id);
+        for(EntryPart part:items) repository.insertSpendingPart(uid, id, crypto.encryptText(part.label()), part.amount(), part.remainder());
     }
 
-    private String changePart(long uid,String text,State s,Pending p,long now) {
+    private String changePart(long uid,String text,FinanceContext s,PendingFinanceAction p,long now) {
         String f=ChatLanguage.fold(text);
         boolean choose=p!=null && p.action().equals("PART") && ExpenseEntryEditPatterns.GIU_TONG_DOI.matcher(f).matches();
         boolean commit=p!=null && p.action().startsWith("PART_") && ExpenseEntryEditPatterns.DONG_XAC_NHAN.matcher(f).matches();
@@ -129,26 +122,25 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         }
         boolean keep=choose?f.equals("giu tong"):p.action().equals("PART_KEEP");
         long next=keep?total:revised;
-        var updated=new ArrayList<Part>();
+        var updated=new ArrayList<EntryPart>();
         for(var part:original) {
-            if(part==target) updated.add(new Part(part.label(),value,false));
+            if(part==target) updated.add(new EntryPart(part.label(),value,false));
             else if(!part.remainder()) updated.add(part);
         }
-        long left=next-updated.stream().mapToLong(Part::amount).sum();
+        long left=next-updated.stream().mapToLong(EntryPart::amount).sum();
         if(left<0 || next>999999999999L) return ExpenseEntryEditMessages.KHONG_DU_PHAN_CHUA_LOAI;
-        if(left>0) updated.add(new Part(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,left,true));
+        if(left>0) updated.add(new EntryPart(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,left,true));
         if(!commit) {
             s.ask(keep?"PART_KEEP":"PART_TOTAL",id,version,value,command,now);
             return ExpenseEntryEditMessages.XAC_NHAN_SUA_THANH_TONG.formatted(target.label(), money(value), money(next), money(left));
         }
-        if(db.update("update spending_entry set amount=?,revision=revision+1 where user_id=? and id=? and revision=?",
-                next,uid,id,version)!=1) return ExpenseEntryEditPatterns.STALE;
+        if(repository.updateSpendingEntryAmountByUserIdAndIdAndRevision(next, uid, id, version)!=1) return ExpenseEntryEditPatterns.STALE;
         saveParts(uid,id,updated);
         s.entry(id,version+1);
         return ExpenseEntryEditMessages.DA_SUA_HOA_DON_TONG.formatted(id, money(next));
     }
 
-    private String metadata(long uid,String raw,LocalDate today,State state,Pending p,long now) {
+    private String metadata(long uid,String raw,LocalDate today,FinanceContext state,PendingFinanceAction p,long now) {
         boolean commit=p!=null && p.action().equals("META") && ExpenseEntryEditPatterns.DONG_XAC_NHAN_OK.matcher(ChatLanguage.fold(raw)).matches();
         String text=commit?p.text():raw.strip();
         String f=ChatLanguage.fold(text);
@@ -179,8 +171,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
                 tripName=text.substring(command.start(1)+7).strip();
                 if(tripName.isBlank() || tripName.length()>100 || tripName.startsWith("#")) return ExpenseEntryEditMessages.HAY_GHI_TEN_CHUYEN_CU;
                 String key=ChatLanguage.fold(tripName);
-                var trips=db.query("select id,title_enc from spending_trip where user_id=?",(rs,i)->
-                        new AbstractMap.SimpleEntry<>(rs.getLong(1),crypto.decryptText(rs.getString(2))),uid)
+                var trips=repository.findSpendingTripByUserId(uid)
                         .stream().filter(t->ChatLanguage.fold(t.getValue()).equals(key)).toList();
                 if(trips.size()>1) return ExpenseEntryEditMessages.CO_NHIEU_CHUYEN_TRUNG_TEN;
                 expected=trips.isEmpty()?-1:trips.getFirst().getKey();
@@ -200,26 +191,26 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         }
         if(p.amount()!=expected) return ExpenseEntryEditPatterns.STALE;
         if(description.startsWith(ExpenseEntryEditMessages.NGAY_2)) {
-            db.update("update spending_entry set spent_on=?,revision=revision+1 where user_id=? and id=?",LocalDate.ofEpochDay(expected),uid,id);
+            repository.updateSpendingEntrySpentOnByUserIdAndId(LocalDate.ofEpochDay(expected), uid, id);
         } else if(description.startsWith(ExpenseEntryEditMessages.DANH_MUC_2)) {
-            db.update("update spending_entry set category_override=?,revision=revision+1 where user_id=? and id=?",description.substring(ExpenseEntryEditMessages.DANH_MUC_2.length()),uid,id);
+            repository.updateSpendingEntryCategoryOverrideByUserIdAndId(description.substring(ExpenseEntryEditMessages.DANH_MUC_2.length()), uid, id);
         } else {
             if(expected<0) {
-                db.update("insert into spending_trip(user_id,title_enc,active) values(?,?,false)",uid,crypto.encryptText(tripName));
-                expected=db.queryForObject("select max(id) from spending_trip where user_id=?",Long.class,uid);
+                repository.insertSpendingTrip(uid, crypto.encryptText(tripName));
+                expected=repository.findSpendingTripByUserId2(uid);
             }
-            db.update("update spending_entry set trip_id=?,revision=revision+1 where user_id=? and id=?",expected==0?null:expected,uid,id);
+            repository.updateSpendingEntryTripIdByUserIdAndId(expected==0?null:expected, uid, id);
         }
         state.entry(id,version+1);
         return ExpenseEntryEditMessages.DA_SUA.formatted(message);
     }
 
     @Override
-    public String handle(long uid,String text,LocalDate date,State s,Pending p,long now) {
+    public String handle(long uid,String text,LocalDate date,FinanceContext s,PendingFinanceAction p,long now) {
         String shortForm=ChatLanguage.fold(text);
         if(s.entry!=0 && !text.contains("?") && !text.contains("\n") &&
                 ExpenseEntryEditPatterns.CON_LAI_LA_VE.matcher(shortForm).matches()) {
-            boolean remaining=parts(uid).getOrDefault(s.entry,List.of()).stream().anyMatch(Part::remainder);
+            boolean remaining=parts(uid).getOrDefault(s.entry,List.of()).stream().anyMatch(EntryPart::remainder);
             if(remaining) {
                 if(shortForm.startsWith("con lai ")) text=ExpenseEntryEditMessages.CON_LAI_LA.formatted(text.substring("con lai ".length()));
                 else text=ExpenseEntryEditMessages.TRONG_DO.formatted(text);
@@ -271,7 +262,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
                 var matches=candidates(uid,0).stream().filter(i->(!refund || !i.income()) &&
                         (" "+ChatLanguage.fold(i.label())+" ").contains(key)).toList();
                 if(matches.size()!=1) return ExpenseEntryEditMessages.CHUA_XAC_DINH_DUOC_MOT;
-                Item found=matches.getFirst();
+                EditableEntry found=matches.getFirst();
                 if(id!=found.id()) version=found.revision();
                 id=found.id();
             }
@@ -279,30 +270,30 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         if(id==0) return ExpenseEntryEditMessages.MINH_CHUA_BIET_BAN_MUON;
         var rows=candidates(uid,id);
         if(rows.isEmpty() || rows.getFirst().revision()!=version) return ExpenseEntryEditPatterns.STALE;
-        Item item=rows.getFirst();
+        EditableEntry item=rows.getFirst();
         if((split || refund) && item.income()) return ExpenseEntryEditMessages.CHON_KHOAN_CHI_CAN_TACH;
         String message;
-        List<Part> allocation=new ArrayList<>();
+        List<EntryPart> allocation=new ArrayList<>();
         if(split) {
             var old=parts(uid).getOrDefault(id,List.of());
             if(f.startsWith("con lai la ")) {
                 String name=text.substring(11).strip();
                 if(name.isBlank() || name.length()>100 || MoneyIntent.money(f)) return ExpenseEntryEditMessages.CHI_GUI_TEN_CHO_PHAN;
-                if(old.stream().noneMatch(Part::remainder)) return ExpenseEntryEditMessages.KHOAN_NAY_KHONG_CO_PHAN;
-                for(Part part:old) allocation.add(part.remainder()?new Part(name,part.amount(),false):part);
+                if(old.stream().noneMatch(EntryPart::remainder)) return ExpenseEntryEditMessages.KHOAN_NAY_KHONG_CO_PHAN;
+                for(EntryPart part:old) allocation.add(part.remainder()?new EntryPart(name,part.amount(),false):part);
             } else {
                 if(old.isEmpty() && linked(uid,id)) return ExpenseEntryEditMessages.KHOAN_DA_HOAN_TIEN_KHONG;
-                for(Part part:old) if(!part.remainder()) allocation.add(part);
-                long remaining=item.amount()-allocation.stream().mapToLong(Part::amount).sum();
+                for(EntryPart part:old) if(!part.remainder()) allocation.add(part);
+                long remaining=item.amount()-allocation.stream().mapToLong(EntryPart::amount).sum();
                 for(String piece:ExpenseEntryEditPatterns.VA.split(text.substring(f.startsWith("bao gom ")?8:9))) {
                     Entry entry=parse(piece.strip(),date);
                     if(entry==null || entry.label().isBlank() || allocation.size()>=20)
                         return ExpenseEntryEditMessages.VI_DU_TRONG_DO_KHACH;
                     remaining-=entry.amount();
-                    allocation.add(new Part(entry.label(),entry.amount(),false));
+                    allocation.add(new EntryPart(entry.label(),entry.amount(),false));
                 }
                 if(remaining<0) return ExpenseEntryEditMessages.VUOT_TONG_GOC_CHUA_TACH.formatted(money(-remaining));
-                if(remaining>0) allocation.add(new Part(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,remaining,true));
+                if(remaining>0) allocation.add(new EntryPart(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,remaining,true));
             }
             var out=new StringBuilder(ExpenseEntryEditMessages.TACH.formatted(id, money(item.amount())));
             for(var part:allocation) out.append("\n").append(part.label()).append(" · ").append(money(part.amount()));
@@ -310,7 +301,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             if(message.length()>3200) return ExpenseEntryEditMessages.DANH_SACH_QUA_DAI_HAY;
         } else if(refund) {
             if(parts(uid).containsKey(id)) return ExpenseEntryEditMessages.KHOAN_NAY_DA_TACH_CHUA;
-            long returned=db.queryForObject("select coalesce(sum(amount),0) from spending_entry where user_id=? and refund_of=?",Long.class,uid,id);
+            long returned=repository.sumSpendingEntryByUserIdAndRefundOf(uid, id);
             if(value>item.amount()-returned) return ExpenseEntryEditMessages.TIEN_HOAN_VUOT_GIA_TRI.formatted(money(item.amount()-returned));
             message=ExpenseEntryEditMessages.HOAN_CHO_CHI_RONG_CON.formatted(money(value), id, item.label(), money(item.amount()-returned-value));
         } else {
@@ -324,14 +315,11 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             return ExpenseEntryEditMessages.CHUA_GHI_NHAN_DONG_HOAC.formatted(message);
         }
         if(value!=p.amount()) return ExpenseEntryEditPatterns.STALE;
-        if(db.update("update spending_entry set revision=revision+1,amount=? where user_id=? and id=? and revision=?",
-                split||refund?item.amount():value,uid,id,version)!=1) return ExpenseEntryEditPatterns.STALE;
+        if(repository.updateSpendingEntryRevisionAmountByUserIdAndIdAndRevision(split||refund?item.amount():value, uid, id, version)!=1) return ExpenseEntryEditPatterns.STALE;
         if(split) {
             saveParts(uid,id,allocation);
         } else if(refund) {
-            db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,refund_of,category_override,wallet_id) "
-                    +"select user_id,trip_id,?,?,label_enc,false,id,category_override,wallet_id from spending_entry where user_id=? and id=?",
-                    date,value,uid,id);
+            repository.insertSpendingEntry2(date, value, uid, id);
         }
         s.entry(id,version+1);
         return ExpenseEntryEditMessages.DA_GHI.formatted(message);

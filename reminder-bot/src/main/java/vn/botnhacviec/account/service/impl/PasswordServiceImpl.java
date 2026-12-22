@@ -1,11 +1,12 @@
 package vn.botnhacviec.account.service.impl;
 
 import org.springframework.dao.DuplicateKeyException;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.account.constants.PasswordMessages;
 import vn.botnhacviec.account.constants.PasswordPatterns;
+import vn.botnhacviec.account.dto.CredentialsDto;
+import vn.botnhacviec.account.repository.PasswordRepository;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
@@ -20,11 +21,10 @@ import java.security.*;
 import java.util.*;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
-import javax.sql.DataSource;
 
 @Service
 public class PasswordServiceImpl implements PasswordService {
-    private final JdbcTemplate db;
+    private final PasswordRepository repository;
     private final AccountGuardService guard;
     private final AppUserRepository users;
     private final UserService profiles;
@@ -34,9 +34,9 @@ public class PasswordServiceImpl implements PasswordService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final int ROUNDS = 600000;
 
-    public PasswordServiceImpl(DataSource source, AccountGuardService guard, AppUserRepository users, UserService profiles,
+    public PasswordServiceImpl(PasswordRepository repository, AccountGuardService guard, AppUserRepository users, UserService profiles,
                     TimeProvider clock, AppProperties props, WebAuthService auth) {
-        this.db = new JdbcTemplate(source);
+        this.repository = repository;
         this.guard = guard;
         this.users = users;
         this.profiles = profiles;
@@ -73,7 +73,7 @@ public class PasswordServiceImpl implements PasswordService {
                 derive(password, b64.decode(parts[1]), Integer.parseInt(parts[0])));
     }
 
-    private static String name(Credentials c) {
+    private static String name(CredentialsDto c) {
         String name = Objects.toString(c.username(), "").strip().toLowerCase(Locale.ROOT);
         if (!PasswordPatterns.NAME_PATTERN_2_39.matcher(name).matches())
             throw ApiException.badRequest(PasswordMessages.TEN_DANG_NHAP_CAN_3);
@@ -85,8 +85,8 @@ public class PasswordServiceImpl implements PasswordService {
                 || password.strip().equalsIgnoreCase(name))
             throw ApiException.badRequest(PasswordMessages.DUNG_MAT_KHAU_12_KY);
         try {
-            if (existing) db.update("update web_password set login_name=?,password_hash=? where user_id=?",name,hash(password),uid);
-            else db.update("insert into web_password(login_name,password_hash,user_id) values (?,?,?)",name,hash(password),uid);
+            if (existing) repository.updateWebPasswordLoginNamePasswordHashByUserId(name, hash(password), uid);
+            else repository.insertWebPassword(name, hash(password), uid);
         } catch (DuplicateKeyException e) {
             throw new ApiException(409,PasswordMessages.TEN_DANG_NHAP_DA_DUOC);
         }
@@ -98,7 +98,7 @@ public class PasswordServiceImpl implements PasswordService {
 
     @Override
     @Transactional
-    public String register(Credentials c, String ip) {
+    public String register(CredentialsDto c, String ip) {
         limit("register/"+ip,5);
         var name = name(c);
         var user = users.saveAndFlush(new AppUser(name, props.defaultTimezone(), null, clock.now()));
@@ -109,32 +109,31 @@ public class PasswordServiceImpl implements PasswordService {
 
     @Override
     @Transactional
-    public String login(Credentials c, String ip) {
+    public String login(CredentialsDto c, String ip) {
         limit("signin/"+ip,40);
         var name = name(c);
         limit("password/"+name,8);
-        var rows = db.queryForList("select user_id,password_hash from web_password where login_name=?",name);
+        var rows = repository.findWebPasswordByLoginName(name);
         String stored = rows.isEmpty() ? null : (String) rows.getFirst().get("password_hash");
         if (!matches(c.password(),stored)) throw new ApiException(401,PasswordMessages.TEN_DANG_NHAP_HOAC_MAT);
         long uid = ((Number)rows.getFirst().get("user_id")).longValue();
         guard.lockRow(uid);
-        if (guard.suspended(uid) || db.queryForObject("select count(*) from web_password where user_id=? and password_hash=?",
-                Long.class,uid,stored)==0) throw ApiException.forbidden(PasswordMessages.TAI_KHOAN_KHONG_KHA_DUNG);
+        if (guard.suspended(uid) || repository.countWebPasswordByUserIdAndPasswordHash(uid, stored)==0) throw ApiException.forbidden(PasswordMessages.TAI_KHOAN_KHONG_KHA_DUNG);
         return auth.newSession(uid,clock.now(),c.trusted());
     }
 
     @Override
     public String username(long uid) {
-        return db.queryForList("select login_name from web_password where user_id=?",String.class,uid)
+        return repository.findLoginNameOfWebPasswordByUserId(uid)
                 .stream().findFirst().orElse("");
     }
 
     @Override
     @Transactional(noRollbackFor=PinFailure.class)
-    public void configure(long uid, String session, Credentials c) {
+    public void configure(long uid, String session, CredentialsDto c) {
         limit("configure/"+uid,8);
         guard.lockRow(uid);
-        var passwords = db.queryForList("select password_hash from web_password where user_id=?",String.class,uid);
+        var passwords = repository.findPasswordHashOfWebPasswordByUserId(uid);
         if (!passwords.isEmpty() && !matches(c.currentPassword(),passwords.getFirst()))
             throw ApiException.forbidden(PasswordMessages.MAT_KHAU_HIEN_TAI_KHONG);
         if (guard.protectedByPin(uid)) {
@@ -142,9 +141,9 @@ public class PasswordServiceImpl implements PasswordService {
             catch (ApiException e) { throw new PinFailure(e); }
         }
         store(uid,name(c),c.password(),!passwords.isEmpty());
-        db.update("delete from web_session where user_id=? and token_hash<>?",uid,session);
-        db.update("delete from web_login where user_id=?",uid);
-        db.update("update web_session set remember_device=? where user_id=? and token_hash=?",c.trusted(),uid,session);
+        repository.deleteWebSessionByUserIdAndTokenHash(uid, session);
+        repository.deleteWebLoginByUserId(uid);
+        repository.updateWebSessionRememberDeviceByUserIdAndTokenHash(c.trusted(), uid, session);
         guard.unlock(uid,session);
     }
 

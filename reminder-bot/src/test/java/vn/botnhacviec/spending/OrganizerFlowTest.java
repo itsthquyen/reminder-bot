@@ -9,6 +9,8 @@ import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
 import vn.botnhacviec.personalfile.utils.DocumentTextExtractor;
+import vn.botnhacviec.personalitem.dto.PersonalItemInput;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
@@ -41,7 +43,7 @@ class OrganizerFlowTest extends FlowTestBase {
         return tg.last(chat).text();
     }
     long uid(){return db.queryForObject("select user_id from channel_account where external_user_id=?",Long.class,chat);}
-    Item only(String kind){return book.view(uid()).items().stream().filter(i->i.kind().equals(kind)).findFirst().orElseThrow();}
+    PersonalItemView only(String kind){return book.view(uid()).items().stream().filter(i->i.kind().equals(kind)).findFirst().orElseThrow();}
     @Test void memoryAndBirthday() {
         assertThat(say("nhớ giúp tôi màu yêu thích là xanh")).contains("Đã lưu");
         assertThat(say("màu yêu thích của tôi là gì?")).contains("xanh");
@@ -60,7 +62,7 @@ class OrganizerFlowTest extends FlowTestBase {
         assertThat(say("thêm việc làm API hạn mai")).contains("17/12/2026");
         var a=only("TASK");
         long uid=uid();
-        var b=book.save(uid,null,new Input("TASK","Giao diện","",null,a.parent(),a.id(),1,null,null,null));
+        var b=book.save(uid,null,new PersonalItemInput("TASK","Giao diện","",null,a.parent(),a.id(),1,null,null,null));
         assertThatThrownBy(()->book.change(uid,b.id(),0,"DOING",0)).hasMessageContaining("phụ thuộc");
         assertThat(say("việc đầu tiên xong rồi")).contains("đồng ý");
         assertThat(say("đồng ý")).contains("Đã xong");
@@ -127,7 +129,7 @@ class OrganizerFlowTest extends FlowTestBase {
         book.undoPayment(uid(),bill.id(),paid.revision());
         assertThat(book.view(uid()).stats().expense()).isZero();
         say("tạo dự án Học tập");
-        var t=book.save(uid(),null,new Input("TASK","Bài tập","[ ] Nộp bài",null,only("PROJECT").id(),null,1,null,null,null));
+        var t=book.save(uid(),null,new PersonalItemInput("TASK","Bài tập","[ ] Nộp bài",null,only("PROJECT").id(),null,1,null,null,null));
         assertThatThrownBy(()->book.change(uid(),t.id(),0,"DONE",0)).hasMessageContaining("chưa xong");
         assertThat(book.toggle(uid(),t.id(),0,0).detail()).isEqualTo("[x] Nộp bài");
         assertThat(book.change(uid(),t.id(),1,"DONE",0).stage()).isEqualTo("DONE");

@@ -13,6 +13,7 @@ import vn.botnhacviec.conversation.utils.ItemEditText;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
+import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.user.domain.AppUser;
 
@@ -59,7 +60,7 @@ public class ShownItemMemoryServiceImpl implements ShownItemMemoryService {
 
     @Override
     public java.util.Optional<String> noteText(long uid,long id) {
-        return notes.find(uid,id).filter(n->!n.isPhoto()).map(NoteService.NoteView::content);
+        return notes.find(uid,id).filter(n->!n.isPhoto()).map(NoteView::content);
     }
 
     @Override

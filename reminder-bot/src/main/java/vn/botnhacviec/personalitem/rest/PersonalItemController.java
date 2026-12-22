@@ -5,6 +5,10 @@ import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.personalitem.constants.PersonalItemApiMessages;
+import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
+import vn.botnhacviec.personalitem.dto.PersonalItemInput;
+import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 
 import java.util.List;
@@ -17,29 +21,29 @@ public class PersonalItemController {
     public record Action(Long revision,String action,Long amount) {}
 
     @GetMapping
-    public PersonalItemService.View view(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public PersonalItemOverview view(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
         return organizer.view(uid);
     }
     @GetMapping("/{id}")
-    public PersonalItemService.Item get(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
+    public PersonalItemView get(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
         return organizer.get(uid,id);
     }
     @GetMapping("/{id}/events")
-    public List<PersonalItemService.Event> history(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
+    public List<PersonalItemEvent> history(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
         return organizer.events(uid,id);
     }
     @PostMapping
-    public PersonalItemService.Item create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody PersonalItemService.Input input) {
+    public PersonalItemView create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody PersonalItemInput input) {
         if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.HAY_TAI_TEP_LEN);
         return organizer.save(uid,null,input);
     }
     @PutMapping("/{id}")
-    public PersonalItemService.Item edit(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody PersonalItemService.Input input) {
+    public PersonalItemView edit(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody PersonalItemInput input) {
         if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.KHONG_SUA_NOI_DUNG_TEP);
         return organizer.save(uid,id,input);
     }
     @PostMapping("/{id}/action")
-    public PersonalItemService.Item act(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody Action body) {
+    public PersonalItemView act(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody Action body) {
         if(body.action()==null || body.revision()==null) throw ApiException.badRequest(PersonalItemApiMessages.THIEU_THAO_TAC_HOAC_PHIEN);
         if(body.action().equals("UNDO_PAY")) {
             organizer.undoPayment(uid,id,body.revision());

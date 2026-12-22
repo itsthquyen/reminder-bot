@@ -17,6 +17,7 @@ import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.ItemEditText;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.note.dto.NoteDeletionTarget;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
@@ -56,7 +57,7 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
     public Optional<OutgoingMessage> askDelete(AppUser user, Long account, ShownItems current, String number, boolean photoOnly) {
         if (photoOnly) {
             var photos = current.ids().stream().filter(id -> notes.deletionTarget(user.getId(), id)
-                    .map(NoteService.DeletionTarget::photo).orElse(false)).toList();
+                    .map(NoteDeletionTarget::photo).orElse(false)).toList();
             if (photos.isEmpty()) {
                 shownItemMemoryService.clear(account);
                 return ItemEditText.say(ItemDeletionMessages.KHONG_CO_ANH_TRONG_MUC);

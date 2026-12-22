@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.account.constants.PersonalDataMessages;
 import vn.botnhacviec.account.constants.PersonalDataPatterns;
+import vn.botnhacviec.account.repository.PersonalDataRepository;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PersonalDataService;
 import vn.botnhacviec.common.service.CryptoService;
@@ -20,15 +21,17 @@ import javax.sql.DataSource;
 @Service
 public class PersonalDataServiceImpl implements PersonalDataService {
     private final JdbcTemplate db;
+    private final PersonalDataRepository repository;
     private final AccountGuardService guard;
     private final CryptoService crypto;
     private final NoteService notes;
     private final AssistantService assistant;
     private final ObjectMapper json;
 
-    public PersonalDataServiceImpl(DataSource source, AccountGuardService guard, CryptoService crypto, NoteService notes,
+    public PersonalDataServiceImpl(DataSource source, PersonalDataRepository repository, AccountGuardService guard, CryptoService crypto, NoteService notes,
                         AssistantService assistant, ObjectMapper json) {
         this.db = new JdbcTemplate(source);
+        this.repository = repository;
         this.guard = guard;
         this.crypto = crypto;
         this.notes = notes;
@@ -83,7 +86,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         data.put("deliveries",rows("select reminder_id,sent_at,success from delivery_log where reminder_id in (select id from reminder where user_id=?)",uid));
         var entries = new ArrayList<Map<String,Object>>();
         try (ZipOutputStream zip = new ZipOutputStream(output)) {
-            for(var doc:db.queryForList("select d.item_id,d.data_enc,p.title_enc from personal_document d join personal_item p on p.id=d.item_id where p.user_id=?",uid)) {
+            for(var doc:repository.findPersonalDocumentByUserId(uid)) {
                 String name=PersonalDataPatterns.EXPORT_PATTERN.matcher(crypto.decryptText((String)doc.get("title_enc"))).replaceAll("_");
                 zip.putNextEntry(new ZipEntry("documents/"+doc.get("item_id")+"-"+name));
                 zip.write(crypto.decrypt(Base64.getDecoder().decode((String)doc.get("data_enc"))));
@@ -124,32 +127,32 @@ public class PersonalDataServiceImpl implements PersonalDataService {
     @Transactional
     public void erase(long uid) {
         guard.lockRow(uid);
-        for(String path:db.queryForList("select media_path from note where user_id=? and media_path is not null",String.class,uid))
+        for(String path:repository.findMediaPathOfNoteByUserIdAndMediaPath(uid))
             guard.queueDeletion(path);
-        db.update("delete from delivery_log where reminder_id in (select id from reminder where user_id=?) or account_id in (select id from channel_account where user_id=?)",uid,uid);
-        db.update("delete from pending_choice where account_id in (select id from channel_account where user_id=?)",uid);
-        db.update("delete from share_link where created_by=?",uid);
+        repository.deleteDeliveryLogByUserId(uid);
+        repository.deletePendingChoiceByUserId(uid);
+        repository.deleteShareLinkByCreatedBy(uid);
         for(String table:List.of("web_password","web_session","web_login","link_code","payment","reminder","conversation_feedback","finance_budget","finance_rule","finance_session","finance_receipt","debt_event","spending_part","spending_entry",
                 "personal_context","personal_item","finance_proposal","shared_bill","wallet_transfer","finance_wallet","spending_trip","personal_debt","chat_lesson","shared_phrase","note","channel_account","workspace_member"))
-            db.update("delete from "+table+" where user_id=?",uid);
-        db.update("update task set assignee_id=null where assignee_id=?",uid);
+            repository.deleteWhereByUserId(table, uid);
+        repository.updateTaskAssigneeIdByAssigneeId(uid);
         // Không xóa dữ liệu của thành viên khác, không gán tác giả cũ cho người mới.
-        for(long ws:db.queryForList("select id from workspace where owner_id=?",Long.class,uid)) {
-            var others = db.queryForList("select user_id from workspace_member where workspace_id=? order by joined_at,user_id",Long.class,ws);
+        for(long ws:repository.findWorkspaceByOwnerId(uid)) {
+            var others = repository.findUserIdOfWorkspaceMemberByWorkspaceId(ws);
             if (!others.isEmpty()) {
                 long owner = others.getFirst();
-                db.update("update workspace set owner_id=? where id=?",owner,ws);
-                db.update("update workspace_member set role='OWNER' where workspace_id=? and user_id=?",ws,owner);
+                repository.updateWorkspaceOwnerIdById(owner, ws);
+                repository.updateWorkspaceMemberRoleByWorkspaceIdAndUserId(ws, owner);
             } else {
-                db.update("delete from share_link where workspace_id=?",ws);
-                db.update("delete from workspace_chat where workspace_id=?",ws);
-                db.update("delete from task where workspace_id=?",ws);
-                db.update("delete from workspace where id=?",ws);
+                repository.deleteShareLinkByWorkspaceId(ws);
+                repository.deleteWorkspaceChatByWorkspaceId(ws);
+                repository.deleteTaskByWorkspaceId(ws);
+                repository.deleteWorkspaceById(ws);
             }
         }
-        if(db.queryForObject("select count(*) from task where created_by=?",Long.class,uid)>0)
+        if(repository.countTaskByCreatedBy(uid)>0)
             db.update(PersonalDataMessages.UPDATE_APP_USER_SET_DISPLAY,uid);
-        else db.update("delete from app_user where id=?",uid);
+        else repository.deleteAppUserById(uid);
         assistant.clearMemory(uid);
     }
 }

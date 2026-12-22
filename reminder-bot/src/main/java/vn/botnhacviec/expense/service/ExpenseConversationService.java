@@ -3,6 +3,7 @@ package vn.botnhacviec.expense.service;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.dto.InterpretedTransactions;
 import vn.botnhacviec.user.domain.AppUser;
 
 import java.util.List;
@@ -45,7 +46,7 @@ public interface ExpenseConversationService {
     /** Số đồng của một cụm tiền như 45k, 1tr2, 50.000đ. 0 nếu không đọc được. */
     long value(String amount);
 
-    Optional<OutgoingMessage> handle(AppUser user, Long account, String raw, IncomingMessage msg, TransactionInterpreterService.Result ai);
+    Optional<OutgoingMessage> handle(AppUser user, Long account, String raw, IncomingMessage msg, InterpretedTransactions ai);
 
     void delivered(long account,String source);
 

@@ -1,5 +1,11 @@
 package vn.botnhacviec.personalitem.service;
 
+import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
+import vn.botnhacviec.personalitem.dto.PersonalItemInput;
+import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
+import vn.botnhacviec.personalitem.dto.PersonalItemView;
+import vn.botnhacviec.personalitem.dto.RepeatDecision;
+
 import java.time.*;
 import java.util.*;
 
@@ -8,20 +14,11 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface PersonalItemService {
 
-    record Input(String kind,String title,String detail,LocalDate due,Long parent,Long blockedBy,
-                        Integer priority,Long amount,Integer cycleDay,Long revision) {}
 
-    record Item(long id,String kind,String title,String detail,LocalDate due,Long parent,Long blockedBy,
-                       String stage,int priority,long amount,Integer cycleDay,long revision,Long reminder,
-                       long progress,int streak,int days,boolean logged,LocalDate created) {}
 
-    record Stats(long income,long expense,long previousExpense,long forecast,long fixed,long unpaid,long saved,long largest,String largestLabel) {}
 
-    record View(LocalDate today,List<Item> items,Stats stats) {}
 
-    record Event(long id,LocalDate day,String kind,long amount) {}
 
-    record Repeat(LocalDate birthday,boolean skip) {}
 
     String budgetAlerts(long uid, LocalDate date);
 
@@ -31,21 +28,21 @@ public interface PersonalItemService {
 
     LocalDate today(long uid);
 
-    Item get(long uid,long id);
+    PersonalItemView get(long uid,long id);
 
-    List<Event> events(long uid,long id);
+    List<PersonalItemEvent> events(long uid,long id);
 
-    View view(long uid);
+    PersonalItemOverview view(long uid);
 
-    Item save(long uid,Long id,Input body);
+    PersonalItemView save(long uid,Long id,PersonalItemInput body);
 
-    Item change(long uid,long id,long revision,String action,long amount);
+    PersonalItemView change(long uid,long id,long revision,String action,long amount);
 
-    Repeat repeat(long uid,long reminderId,LocalDate date);
+    RepeatDecision repeat(long uid,long reminderId,LocalDate date);
 
     void undoPayment(long uid,long id,long revision);
 
-    Item toggle(long uid,long id,long revision,int line);
+    PersonalItemView toggle(long uid,long id,long revision,int line);
 
     void remove(long uid,long id,long revision);
 }

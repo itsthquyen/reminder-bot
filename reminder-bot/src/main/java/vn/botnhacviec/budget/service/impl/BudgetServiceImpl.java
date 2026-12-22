@@ -1,17 +1,18 @@
 package vn.botnhacviec.budget.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.budget.constants.BudgetMessages;
 import vn.botnhacviec.budget.constants.BudgetPatterns;
+import vn.botnhacviec.budget.dto.BudgetLimit;
+import vn.botnhacviec.budget.dto.CategoryRule;
+import vn.botnhacviec.budget.repository.BudgetRepository;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
+import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.expense.dto.PendingFinanceAction;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
-import vn.botnhacviec.expense.service.FinanceContextService.Pending;
-import vn.botnhacviec.expense.service.FinanceContextService.State;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.time.LocalDate;
@@ -23,26 +24,25 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 @Service
 public class BudgetServiceImpl implements BudgetService {
     private static final List<String> CATEGORIES=ExpenseCategory.GROUPS;
-    private final JdbcTemplate db;
+    private final BudgetRepository repository;
     private final CryptoService crypto;
     private final ExpenseEntryEditService actions;
 
-    public BudgetServiceImpl(JdbcTemplate db,CryptoService crypto,ExpenseEntryEditService actions) {
-        this.db=db;
+    public BudgetServiceImpl(BudgetRepository repository,CryptoService crypto,ExpenseEntryEditService actions) {
+        this.repository = repository;
         this.crypto=crypto;
         this.actions=actions;
     }
 
-    private List<Rule> rules(long uid) {
-        return db.query("select id,phrase_enc,category,revision from finance_rule where user_id=? order by id desc",
-                (rs,i)->new Rule(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getString(3),rs.getLong(4)),uid);
+    private List<CategoryRule> rules(long uid) {
+        return repository.findFinanceRuleByUserId(uid);
     }
 
     @Override
     public String category(long uid,String label) {
         String normalized=" "+BudgetPatterns.CATEGORY_PATTERN.matcher(ChatLanguage.fold(label)).replaceAll(" ").strip()+" ";
         return rules(uid).stream().filter(r->normalized.contains(" "+ChatLanguage.fold(r.phrase())+" "))
-                .max(Comparator.comparingInt(r->r.phrase().length())).map(Rule::category).orElse(null);
+                .max(Comparator.comparingInt(r->r.phrase().length())).map(CategoryRule::category).orElse(null);
     }
 
     @Override
@@ -50,13 +50,13 @@ public class BudgetServiceImpl implements BudgetService {
         var month=today.withDayOfMonth(1);
         if(!BudgetPatterns.ALL.equals(category) && !CATEGORIES.contains(category) || value<0 || value>999999999999L)
             throw new ApiException(422,BudgetMessages.DANH_MUC_HOAC_SO_TIEN);
-        long last=limits(uid,today).stream().filter(l->l.category().equals(category)).mapToLong(Limit::id).findFirst().orElse(0);
+        long last=limits(uid,today).stream().filter(l->l.category().equals(category)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
         if(expectedId!=last) throw new ApiException(409,BudgetPatterns.STALE);
         if(value==0) {
-            db.update("delete from finance_budget where user_id=? and month_start=? and category=?",uid,month,category);
+            repository.deleteFinanceBudgetByUserIdAndMonthStartAndCategory(uid, month, category);
             return;
         }
-        db.update("insert into finance_budget(user_id,month_start,category,amount) values(?,?,?,?)",uid,month,category,value);
+        repository.insertFinanceBudget(uid, month, category, value);
     }
 
     private String categoryName(String raw) {
@@ -67,33 +67,22 @@ public class BudgetServiceImpl implements BudgetService {
     private Map<String,Long> spending(long uid,LocalDate first) {
         var sums=new HashMap<String,Long>();
         var parts=actions.parts(uid);
-        db.query("select id,label_enc,amount,category_override,refund_of from spending_entry where user_id=? and is_income=false and spent_on>=? and spent_on<?",
-                rs->{
-                    long amount=rs.getLong(3)*(rs.getObject(5)==null?1:-1);
-                    sums.merge(BudgetPatterns.ALL,amount,Math::addExact);
-                    var items=parts.get(rs.getLong(1));
-                    if(items==null) {
-                        String category=rs.getString(4);
-                        if(category==null) category=MoneyIntent.category(crypto.decryptText(rs.getString(2)),false);
-                        sums.merge(category,amount,Math::addExact);
-                    } else for(var part:items) sums.merge(part.category(),part.amount(),Math::addExact);
-                },uid,first,first.plusMonths(1));
+        repository.findSpendingEntryByUserIdAndIsIncomeAndSpentOn(sums, parts, uid, first, first.plusMonths(1));
         return sums;
     }
 
     @Override
-    public List<Limit> limits(long uid,LocalDate date) {
+    public List<BudgetLimit> limits(long uid,LocalDate date) {
         LocalDate first=date.withDayOfMonth(1);
-        var limits=db.query("select id,category,amount,revision from finance_budget where user_id=? and month_start=? order by id desc",
-                (rs,i)->new Limit(rs.getLong(1),rs.getString(2),rs.getLong(3),0,rs.getLong(4)),uid,first);
+        var limits=repository.findFinanceBudgetByUserIdAndMonthStart(uid, first);
         if(limits.isEmpty()) return List.of();
         var spent=spending(uid,first);
-        Map<String,Limit> active=new LinkedHashMap<>();
-        for(var l:limits) active.putIfAbsent(l.category(),new Limit(l.id(),l.category(),l.amount(),spent.getOrDefault(l.category(),0L),l.revision()));
+        Map<String,BudgetLimit> active=new LinkedHashMap<>();
+        for(var l:limits) active.putIfAbsent(l.category(),new BudgetLimit(l.id(),l.category(),l.amount(),spent.getOrDefault(l.category(),0L),l.revision()));
         return List.copyOf(active.values());
     }
 
-    private static String describe(Limit l,long projected) {
+    private static String describe(BudgetLimit l,long projected) {
         long left=l.amount()-l.spent()-projected;
         return BudgetMessages.DA_CHI.formatted(l.category(), money(l.spent()), money(l.amount()), (projected>0?BudgetMessages.NEU_CHI_THEM.formatted(money(projected)):""), (left<0?BudgetMessages.VUOT:BudgetMessages.CON), money(Math.abs(left)));
     }
@@ -143,12 +132,12 @@ public class BudgetServiceImpl implements BudgetService {
     }
 
     @Override
-    public String handle(long uid,String text,LocalDate today,State s,Pending p,long now) {
+    public String handle(long uid,String text,LocalDate today,FinanceContext s,PendingFinanceAction p,long now) {
         String f=BudgetPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
         boolean confirm=p!=null && BudgetPatterns.XAC_NHAN_DONG_OK.matcher(f).matches() && !text.contains("?");
         if(confirm && p.action().equals("BUDGET")) {
             if(today.withDayOfMonth(1).toEpochDay()!=p.revision()) return BudgetMessages.DA_DOI_THANG_CHUA_LUU;
-            long last=limits(uid,today).stream().filter(l->l.category().equals(p.text())).mapToLong(Limit::id).findFirst().orElse(0);
+            long last=limits(uid,today).stream().filter(l->l.category().equals(p.text())).mapToLong(BudgetLimit::id).findFirst().orElse(0);
             if(last!=p.target()) return BudgetPatterns.STALE;
             setLimit(uid,today,p.text(),p.amount(),p.target());
             s.debt(0);
@@ -160,13 +149,13 @@ public class BudgetServiceImpl implements BudgetService {
             String[] fields=p.text().split("\\|",2);
             var existing=rule(uid,fields[0]);
             if(existing==null && p.target()==0)
-                db.update("insert into finance_rule(user_id,phrase_enc,category) values(?,?,?)",uid,crypto.encryptText(fields[0]),fields[1]);
+                repository.insertFinanceRule(uid, crypto.encryptText(fields[0]), fields[1]);
             else if(existing==null || existing.id()!=p.target() || existing.revision()!=p.revision()) return BudgetPatterns.STALE;
-            else db.update("update finance_rule set category=?,revision=revision+1 where id=? and user_id=?",fields[1],p.target(),uid);
+            else repository.updateFinanceRuleCategoryByIdAndUserId(fields[1], p.target(), uid);
             return BudgetMessages.DA_LUU_QUY_TAC_CHI.formatted(fields[0], fields[1]);
         }
         if(confirm && p.action().equals("REMOVE_RULE")) {
-            return db.update("delete from finance_rule where id=? and user_id=? and revision=?",p.target(),uid,p.revision())==1?
+            return repository.deleteFinanceRuleByIdAndUserIdAndRevision(p.target(), uid, p.revision())==1?
                     BudgetMessages.DA_BO_QUY_TAC_CAC:BudgetPatterns.STALE;
         }
         if(f.equals("quy tac chi tieu")) {
@@ -215,7 +204,7 @@ public class BudgetServiceImpl implements BudgetService {
                 if(category==null || n==0 || previous || text.contains("?") || value.find())
                     return BudgetMessages.CHUA_LUU_VI_DU_DAT;
                 String key=category;
-                long last=limits(uid,today).stream().filter(l->l.category().equals(key)).mapToLong(Limit::id).findFirst().orElse(0);
+                long last=limits(uid,today).stream().filter(l->l.category().equals(key)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
                 s.ask("BUDGET",last,today.withDayOfMonth(1).toEpochDay(),n,category,now);
                 return BudgetMessages.DAT_HAN_MUC_THANG_LA.formatted(category, MONTH.format(today), money(n));
             }
@@ -243,7 +232,7 @@ public class BudgetServiceImpl implements BudgetService {
         return out.toString();
     }
 
-    private Rule rule(long uid,String phrase) {
+    private CategoryRule rule(long uid,String phrase) {
         return rules(uid).stream().filter(r->ChatLanguage.fold(r.phrase()).equals(ChatLanguage.fold(phrase))).findFirst().orElse(null);
     }
 }

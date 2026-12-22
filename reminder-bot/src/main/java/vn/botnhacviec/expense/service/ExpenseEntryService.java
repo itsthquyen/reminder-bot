@@ -1,6 +1,7 @@
 package vn.botnhacviec.expense.service;
 
 import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.dto.TitleEdit;
 
@@ -12,7 +13,7 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface ExpenseEntryService {
 
-    String renameEntry(long uid,TitleEdit edit,FinanceContextService.State state);
+    String renameEntry(long uid,TitleEdit edit,FinanceContext state);
 
     List<EntryView> latest(long uid,int limit);
 
