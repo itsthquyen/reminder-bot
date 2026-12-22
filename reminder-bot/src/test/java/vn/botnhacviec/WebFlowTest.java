@@ -263,6 +263,39 @@ class WebFlowTest extends FlowTestBase {
         assertThat(tg.last(chat).text()).contains("135.000 đ");
     }
 
+    private static String sheetOf(byte[] zipped) throws Exception {
+        try (var zip = new java.util.zip.ZipInputStream(new java.io.ByteArrayInputStream(zipped))) {
+            for (var e = zip.getNextEntry(); e != null; e = zip.getNextEntry())
+                if (e.getName().equals("xl/worksheets/sheet1.xml")) return new String(zip.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        throw new AssertionError("Không có sheet1");
+    }
+
+    @Test
+    void financeExportAndTrendOnlyShowOwnData() throws Exception {
+        String t=login(chat), other=login(chat+"9");
+        say(chat,"ăn trưa 50k");
+        say(chat,"mẹ cho 200k");
+        var xlsx=call(t,get("/api/app/finance/export.xlsx")).andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header().string("Content-Type","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header().string("Content-Disposition",org.hamcrest.Matchers.containsString("thu-chi-2026-12-01_2026-12-15.xlsx")))
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(xlsx[0]).isEqualTo((byte)'P');
+        String sheet=sheetOf(xlsx);
+        assertThat(sheet).contains("<v>50000</v>").contains("<v>200000</v>").contains(">Thu<").contains(">Chi<");
+        var empty=call(other,get("/api/app/finance/export.xlsx")).andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
+        assertThat(sheetOf(empty)).doesNotContain("<v>50000</v>").doesNotContain("<v>200000</v>");
+        call(t,get("/api/app/finance/export.xlsx?from=2026-12-15&to=2026-12-01")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/app/finance/export.xlsx")).andExpect(status().isUnauthorized());
+
+        call(t,get("/api/app/finance/trend?months=3")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$[2].month").value("2026-12")).andExpect(jsonPath("$[2].income").value(200000))
+                .andExpect(jsonPath("$[2].expense").value(50000)).andExpect(jsonPath("$[0].income").value(0));
+        call(other,get("/api/app/finance/trend")).andExpect(jsonPath("$.length()").value(6)).andExpect(jsonPath("$[5].income").value(0));
+        call(t,get("/api/app/finance/trend?months=0")).andExpect(status().isBadRequest());
+        call(t,get("/api/app/finance/trend?months=13")).andExpect(status().isBadRequest());
+    }
+
     private String credentials(String endpoint,String body) throws Exception {
         String result=mvc.perform(post("/api/auth/"+endpoint).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();

@@ -25,6 +25,7 @@ public class ZaloApiClient {
 
     private final RestClient api;
     private final RestClient oauth;
+    private final RestClient files;
     private final String appId;
     private final String appSecret;
 
@@ -37,6 +38,7 @@ public class ZaloApiClient {
                   boolean ignored) {
         this.api = builder.clone().baseUrl(apiUrl).build();
         this.oauth = builder.clone().baseUrl(oauthUrl).build();
+        this.files = builder.clone().build();
         this.appId = appId;
         this.appSecret = appSecret;
     }
@@ -46,6 +48,35 @@ public class ZaloApiClient {
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
         factory.setReadTimeout(Duration.ofSeconds(20));
         return builder.clone().requestFactory(factory);
+    }
+
+    static final int MAX_IMAGE = 10_485_760;
+
+    /** Chỉ tải từ máy chủ ảnh của Zalo, để địa chỉ lạ không khiến máy chủ gọi ra ngoài. */
+    static boolean trustedImageUrl(String url) {
+        try {
+            var uri = java.net.URI.create(url);
+            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(java.util.Locale.ROOT);
+            boolean scheme = "https".equals(uri.getScheme()) || "http".equals(uri.getScheme());
+            return scheme && uri.getUserInfo() == null && (host.equals("zdn.vn") || host.endsWith(".zdn.vn")
+                    || host.equals("zalo.me") || host.endsWith(".zalo.me"));
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    /** Tải ảnh người dùng gửi. Trả về null nếu địa chỉ lạ, lỗi mạng hoặc ảnh lớn hơn 10 MiB. */
+    public byte[] downloadImage(String url) {
+        if (url == null || !trustedImageUrl(url)) return null;
+        try {
+            return files.get().uri(java.net.URI.create(url)).exchange((req, res) -> {
+                if (!res.getStatusCode().is2xxSuccessful()) return null;
+                byte[] body = res.getBody().readNBytes(MAX_IMAGE + 1);
+                return body.length > MAX_IMAGE ? null : body;
+            });
+        } catch (RestClientException e) {
+            return null;
+        }
     }
 
     public record TokenResponse(String accessToken, String refreshToken, long expiresInSeconds) {

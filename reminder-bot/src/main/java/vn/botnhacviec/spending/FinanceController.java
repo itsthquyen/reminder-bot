@@ -99,6 +99,76 @@ public class FinanceController {
                 trip==null||trip==0?ledger.principal(uid,from,to.plusDays(1),true):0,wallets.advanced(uid,trip,from,to.plusDays(1)),wallets.list(uid),budgets.limits(uid,today),trips,rows);
     }
 
+    /** Xuất giao dịch và tổng hợp của khoảng đang xem ra tệp Excel. Chỉ đọc dữ liệu của chính người dùng. */
+    @GetMapping("/export.xlsx")
+    @Transactional(readOnly=true)
+    public void exportXlsx(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
+                           @RequestParam(required=false) LocalDate from, @RequestParam(required=false) LocalDate to,
+                           @RequestParam(required=false) Long trip, jakarta.servlet.http.HttpServletResponse res) throws java.io.IOException {
+        if (guard.take("finance-export/"+uid,10)!=0) throw new ApiException(429,"Chờ một phút trước khi xuất lại.");
+        var r = report(uid,from,to,trip);
+        var tripNames = new java.util.HashMap<Long,String>();
+        r.trips().forEach(t -> tripNames.put(t.id(),t.title()));
+        var walletNames = new java.util.HashMap<Long,String>();
+        r.wallets().forEach(w -> walletNames.put(w.id(),w.name()));
+
+        var rows = new java.util.ArrayList<List<Object>>();
+        rows.add(List.of(new XlsxWriter.Head("Ngày"),new XlsxWriter.Head("Loại"),new XlsxWriter.Head("Danh mục"),
+                new XlsxWriter.Head("Mô tả"),new XlsxWriter.Head("Số tiền (đ)"),new XlsxWriter.Head("Chuyến"),new XlsxWriter.Head("Ví")));
+        var byCategory = new java.util.TreeMap<String,Long>();
+        for (var e : r.entries()) {
+            String kind = e.income() ? "Thu" : e.refundOf()!=null ? "Hoàn chi" : "Chi";
+            var row = new java.util.ArrayList<Object>();
+            row.add(e.day()); row.add(kind); row.add(e.category()); row.add(e.label()); row.add(e.amount());
+            row.add(e.tripId()==null?"":tripNames.getOrDefault(e.tripId(),"")); row.add(e.walletId()==null?"":walletNames.getOrDefault(e.walletId(),""));
+            rows.add(row);
+            if (!e.income()) byCategory.merge(e.category(),e.amount(),Math::addExact);
+        }
+
+        var summary = new java.util.ArrayList<List<Object>>();
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Từ ngày"),r.from()));
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Đến ngày"),r.to()));
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Thu nhập (đ)"),r.income()));
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Chi ròng (đ)"),r.expense()));
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Chênh lệch (đ)"),r.income()-r.expense()));
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Trả nợ gốc, tính riêng (đ)"),r.repayments()));
+        summary.add(java.util.Arrays.asList(new XlsxWriter.Head("Thu hồi nợ, tính riêng (đ)"),r.collections()));
+        summary.add(new java.util.ArrayList<>());
+        summary.add(List.of(new XlsxWriter.Head("Chi theo danh mục"),new XlsxWriter.Head("Số tiền (đ)")));
+        byCategory.entrySet().stream().sorted(java.util.Map.Entry.<String,Long>comparingByValue().reversed())
+                .forEach(c -> summary.add(java.util.Arrays.asList(c.getKey(),c.getValue())));
+        summary.add(new java.util.ArrayList<>());
+        summary.add(List.of(new XlsxWriter.Head("Ngân sách tháng này"),new XlsxWriter.Head("Hạn mức (đ)"),new XlsxWriter.Head("Đã chi (đ)")));
+        r.budgets().forEach(b -> summary.add(java.util.Arrays.asList(b.category(),b.amount(),b.spent())));
+
+        res.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        res.setHeader("Content-Disposition","attachment; filename=\"thu-chi-"+r.from()+"_"+r.to()+".xlsx\"");
+        res.setHeader("Cache-Control","no-store");
+        XlsxWriter.write(List.of(new XlsxWriter.Sheet("Giao dịch",rows,new int[]{12,10,16,40,16,18,16}),
+                new XlsxWriter.Sheet("Tổng hợp",summary,new int[]{30,18,16})),res.getOutputStream());
+    }
+
+    public record Month(String month,long income,long expense) {}
+
+    /** Thu và chi từng tháng gần nhất (tối đa 12), dùng cho biểu đồ xu hướng. Hoàn chi trừ vào chi. */
+    @GetMapping("/trend")
+    @Transactional(readOnly=true)
+    public List<Month> trend(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestParam(defaultValue="6") int months) {
+        if (months<1 || months>12) throw ApiException.badRequest("Chọn từ 1 đến 12 tháng.");
+        var first = today(uid).withDayOfMonth(1).minusMonths(months-1L);
+        var sums = new java.util.TreeMap<String,long[]>();
+        for (int i=0;i<months;i++) sums.put(first.plusMonths(i).toString().substring(0,7),new long[2]);
+        db.query("select spent_on,is_income,refund_of,amount from spending_entry where user_id=? and spent_on>=?",rs -> {
+            var key = rs.getDate(1).toLocalDate().toString().substring(0,7);
+            var cell = sums.get(key);
+            if (cell==null) return;
+            long amount = rs.getLong(4);
+            if (rs.getBoolean(2)) cell[0]=Math.addExact(cell[0],amount);
+            else cell[1]=Math.addExact(cell[1],rs.getObject(3)==null?amount:-amount);
+        },uid,java.sql.Date.valueOf(first));
+        return sums.entrySet().stream().map(e -> new Month(e.getKey(),e.getValue()[0],e.getValue()[1])).toList();
+    }
+
     private void save(long uid, Long id, Input body) {
         if (body.amount()==null || body.amount().stripTrailingZeros().scale()>0 || body.amount().signum()<=0
                 || body.amount().compareTo(BigDecimal.valueOf(999999999999L))>0)

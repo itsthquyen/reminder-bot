@@ -60,6 +60,66 @@ class ZaloTest {
     }
 
     @Test
+    void mapsImageEventWithCaption() {
+        var attachment = new ZaloWebhook.Attachment("image", new ZaloWebhook.AttachmentPayload(
+                "http://f6.photo.talk.zdn.vn/9c2db3ccc0a223fc7ab3.jpg", "http://t.f6.photo.talk.zdn.vn/9c2db3ccc0a223fc7ab3.jpg"));
+        IncomingMessage image = ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_image", "1",
+                new ZaloWebhook.Party("u1"), null,
+                new ZaloWebhook.ZMessage("/ocr chi", "m9", java.util.List.of(attachment)))).orElseThrow();
+        assertThat(image.hasPhoto()).isTrue();
+        assertThat(image.photoRef()).isEqualTo("http://f6.photo.talk.zdn.vn/9c2db3ccc0a223fc7ab3.jpg");
+        assertThat(image.text()).isEqualTo("/ocr chi");
+        assertThat(image.externalUserId()).isEqualTo("u1");
+
+        // Thiếu ảnh hợp lệ thì bỏ qua, không tạo tin rỗng
+        assertThat(ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_image", "1",
+                new ZaloWebhook.Party("u1"), null, new ZaloWebhook.ZMessage(null, "m9")))).isEmpty();
+        assertThat(ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_image", "1",
+                new ZaloWebhook.Party("u1"), null, new ZaloWebhook.ZMessage(null, "m9",
+                java.util.List.of(new ZaloWebhook.Attachment("gif", new ZaloWebhook.AttachmentPayload("http://x.zdn.vn/a", null))))))).isEmpty();
+    }
+
+    @Test
+    void parsesImageEventJsonFromDocs() throws Exception {
+        String body = "{\"app_id\":\"1\",\"event_name\":\"user_send_image\",\"timestamp\":\"1\",\"sender\":{\"id\":\"u1\"},"
+                + "\"message\":{\"msg_id\":\"m1\",\"text\":\"\",\"attachments\":[{\"payload\":{\"thumbnail\":\"http://t.zdn.vn/a.jpg\","
+                + "\"url\":\"http://f6.photo.talk.zdn.vn/a.jpg\"},\"type\":\"image\"}],\"extra\":1}}";
+        var event = new com.fasterxml.jackson.databind.ObjectMapper().readValue(body, ZaloWebhook.Event.class);
+        assertThat(ZaloWebhook.toIncoming(event).orElseThrow().photoRef()).isEqualTo("http://f6.photo.talk.zdn.vn/a.jpg");
+    }
+
+    @Test
+    void downloadsOnlyFromZaloImageHosts() {
+        assertThat(ZaloApiClient.trustedImageUrl("https://f6.photo.talk.zdn.vn/a.jpg")).isTrue();
+        assertThat(ZaloApiClient.trustedImageUrl("http://f6.photo.talk.zdn.vn/a.jpg")).isTrue();
+        assertThat(ZaloApiClient.trustedImageUrl("https://zdn.vn.evil.com/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("https://evilzdn.vn/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("https://zdn.vn@evil.com/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("http://127.0.0.1/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("file:///etc/passwd")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("không phải địa chỉ")).isFalse();
+        assertThat(api().client().downloadImage("http://127.0.0.1/a.jpg")).isNull();
+    }
+
+    @Test
+    void downloadImageReturnsBytesAndRejectsOversize() {
+        Api a = api(), b = api(), c = api();
+        byte[] jpg = {1, 2, 3, 4};
+        a.server().expect(requestTo("https://f6.photo.talk.zdn.vn/a.jpg"))
+                .andRespond(withSuccess(jpg, MediaType.IMAGE_JPEG));
+        assertThat(a.client().downloadImage("https://f6.photo.talk.zdn.vn/a.jpg")).isEqualTo(jpg);
+
+        b.server().expect(requestTo("https://f6.photo.talk.zdn.vn/big.jpg"))
+                .andRespond(withSuccess(new byte[ZaloApiClient.MAX_IMAGE + 1], MediaType.IMAGE_JPEG));
+        assertThat(b.client().downloadImage("https://f6.photo.talk.zdn.vn/big.jpg")).isNull();
+
+        c.server().expect(requestTo("https://f6.photo.talk.zdn.vn/gone.jpg"))
+                .andRespond(org.springframework.test.web.client.response.MockRestResponseCreators.withStatus(
+                        org.springframework.http.HttpStatus.NOT_FOUND));
+        assertThat(c.client().downloadImage("https://f6.photo.talk.zdn.vn/gone.jpg")).isNull();
+    }
+
+    @Test
     void pkceChallengeMatchesRfc7636Example() {
         assertThat(ZaloOAuthController.challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"))
                 .isEqualTo("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");

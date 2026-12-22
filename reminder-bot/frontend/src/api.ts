@@ -56,6 +56,25 @@ export const api = {
   post: <T>(p: string, b?: unknown) => request<T>('POST', p, b ?? {}),
   put: <T>(p: string, b?: unknown) => request<T>('PUT', p, b ?? {}),
   del: <T>(p: string) => request<T>('DELETE', p),
+  /** Tải tệp (Excel…) cần header Authorization nên dùng fetch rồi cho trình duyệt lưu từ URL tạm. */
+  async download(path: string, fallbackName: string): Promise<void> {
+    const res = await fetch(path, { headers: auth.token ? { Authorization: `Bearer ${auth.token}` } : {} })
+    if (res.status === 423) window.dispatchEvent(new Event('pin-required'))
+    if (!res.ok) {
+      let msg = `Lỗi ${res.status}`
+      try { const j = await res.json(); if (j?.error) msg = j.error } catch { /* không có JSON */ }
+      throw new ApiError(res.status, msg)
+    }
+    const name = /filename="?([^";]+)"?/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ?? fallbackName
+    const url = URL.createObjectURL(await res.blob())
+    const a = document.createElement('a')
+    a.href = url
+    a.download = name
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 10000)
+  },
   /** Ảnh cần header Authorization nên tải bằng fetch rồi tạo URL tạm. */
   async photoUrl(noteId: number): Promise<string> {
     const res = await fetch(`/api/app/notes/${noteId}/photo`, {

@@ -41,6 +41,11 @@ public class ZaloAdapter implements ChannelAdapter {
     }
 
     @Override
+    public java.util.Optional<byte[]> downloadPhoto(String photoRef) {
+        return java.util.Optional.ofNullable(api.downloadImage(photoRef));
+    }
+
+    @Override
     public void send(String chatId, OutgoingMessage message) {
         try {
             api.sendText(tokens.accessToken(), chatId, message.text());
