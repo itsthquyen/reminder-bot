@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.FinanceContextPatterns;
 import vn.botnhacviec.expense.dto.EntryReference;
@@ -44,7 +45,7 @@ public final class FinanceContextServiceImpl implements FinanceContextService {
     public void save(long uid,long account,FinanceContext state) {
         clear(account);
         if(state.budget!=null || state.pending!=null || state.report!=null || state.entry!=0 || state.debt!=0)
-            repository.insertFinanceSession(account, uid, crypto.encryptText(json.writeValueAsString(state)), now()+900);
+            repository.insertFinanceSession(account, uid, crypto.encryptText(json.writeValueAsString(state)), now()+TalkTimeouts.CONTEXT_SECONDS);
     }
 
     @Override
@@ -63,7 +64,7 @@ public final class FinanceContextServiceImpl implements FinanceContextService {
     @Override
     public void record(long uid,long account,String id,OutgoingMessage response,Long nativeId,FinanceContext state) {
         if(id!=null && !id.isBlank())
-            repository.insertFinanceReceipt(account, uid, id, crypto.encryptText(json.writeValueAsString(response)), now()+604800, response.buttons().isEmpty() && FinanceContextPatterns.DA_GHI_TRA_CAP.matcher(response.text()).matches()?now()+90:null, nativeId, state.entry!=0 && state.pending==null?state.entry:null, state.revision);
+            repository.insertFinanceReceipt(account, uid, id, crypto.encryptText(json.writeValueAsString(response)), now()+TalkTimeouts.REPLAY_SECONDS, response.buttons().isEmpty() && FinanceContextPatterns.DA_GHI_TRA_CAP.matcher(response.text()).matches()?now()+90:null, nativeId, state.entry!=0 && state.pending==null?state.entry:null, state.revision);
     }
 
     @Override

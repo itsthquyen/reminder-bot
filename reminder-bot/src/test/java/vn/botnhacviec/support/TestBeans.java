@@ -4,6 +4,7 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 
 import java.time.Instant;
 
@@ -21,6 +22,11 @@ public class TestBeans {
     @Primary
     public FakeChannelAdapter fakeChannelAdapter() {
         return new FakeChannelAdapter();
+    }
+
+    @Bean
+    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders) {
+        return new TalkEvents(clock, reminders);
     }
 
     /** AI giả (mặc định tắt). */

@@ -1,6 +1,7 @@
 package vn.botnhacviec.debt.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.debt.constants.DebtConversationMessages;
 import vn.botnhacviec.debt.constants.DebtConversationPatterns;
 import vn.botnhacviec.debt.dto.DebtPaymentTotal;
@@ -63,7 +64,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         }
         if(pay && amount>d.amount()) return DebtConversationMessages.VUOT_KHOAN_PHAI_THU_CHUA.formatted(money(amount-d.amount()));
         boolean extra=lend && loan.group(2)!=null;
-        if(extra && d.amount()>999999999999L-amount) return DebtConversationPatterns.GUIDE;
+        if(extra && d.amount()>MoneyLimits.MAX_AMOUNT-amount) return DebtConversationPatterns.GUIDE;
         if(!pay && !extra && d.amount()==amount) { s.debt(d.id());return balance(d,d.amount()); }
         var last=ledger.history(uid,d.id()).getFirst();
         if(!pay || full || amount==d.amount() || last.paid()==amount && now-last.createdAt()<120)
@@ -189,7 +190,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
                 boolean due=DebtConversationPatterns.CHO_NHAN_LAI_THU.matcher(follow.group(1)).matches();
                 boolean increase=DebtConversationPatterns.VAY_MUON_THEM.matcher(follow.group(1)).matches();
                 long n=amount(follow.group(2));
-                if(current==null || due!=current.receivable() || n<=0 || increase && n>999999999999L-current.amount()) return DebtConversationPatterns.GUIDE;
+                if(current==null || due!=current.receivable() || n<=0 || increase && n>MoneyLimits.MAX_AMOUNT-current.amount()) return DebtConversationPatterns.GUIDE;
                 if(!due && !increase && DebtConversationPatterns.DA_VUA_MOI_TRA_2.matcher(f).matches())
                     return handleTurn(uid,DebtConversationMessages.DA_TRA_THEM.formatted(follow.group(2)),today,state,pending,now);
                 return preview(state,current,increase?"BORROW":"PAY",n,now);
@@ -278,7 +279,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
             if(d==null || d.revision()!=pending.revision()) return DebtConversationMessages.SO_DU_DA_THAY_DOI;
             boolean decrease=DebtConversationPatterns.TRA_THEM_DA_NHAN.matcher(f).matches();
             if(d.receivable()!=DebtConversationPatterns.NHAN_LAI_CHO_VAY.matcher(f).matches()) return DebtConversationPatterns.GUIDE;
-            if(decrease && pending.amount()>d.amount() || !decrease && pending.amount()>999999999999L-d.amount()) return DebtConversationPatterns.GUIDE;
+            if(decrease && pending.amount()>d.amount() || !decrease && pending.amount()>MoneyLimits.MAX_AMOUNT-d.amount()) return DebtConversationPatterns.GUIDE;
             return preview(state,d,decrease?"PAY":"BORROW",pending.amount(),now);
         }
         if(follow && DebtConversationPatterns.CONG_THEM_NUA.matcher(f).matches() && !raw.contains("?")) {
@@ -393,7 +394,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         if(paying && (amount==0 || amount>d.amount()))
             return DebtConversationMessages.CHUA_GHI_SO_TIEN_VUOT.formatted(balance(d,d.amount()), money(amount-d.amount()));
         if(set && d.amount()==amount) { state.debt(d.id()); return balance(d.name(),amount); }
-        if(borrow && amount>999999999999L-d.amount()) return DebtConversationPatterns.GUIDE;
+        if(borrow && amount>MoneyLimits.MAX_AMOUNT-d.amount()) return DebtConversationPatterns.GUIDE;
         String kind=set?"SET":borrow?"BORROW":"PAY";
         var last=ledger.history(uid,d.id()).getFirst();
         if(set || full || paying && amount==d.amount() || (last.kind().equals(kind) || borrow && last.kind().equals("OPENING")) &&
@@ -407,7 +408,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         if(!m.matches()) return -1;
         try {
             long n=parseAmount(m.group(1),m.group(2));
-            return n>0 && n<=999999999999L?n:-1;
+            return n>0 && n<=MoneyLimits.MAX_AMOUNT?n:-1;
         } catch(IllegalArgumentException | ArithmeticException e) { return -1; }
     }
 

@@ -1,5 +1,7 @@
 package vn.botnhacviec.account.repository;
 
+import vn.botnhacviec.account.dto.ChannelLock;
+
 import java.security.*;
 import java.time.*;
 import java.util.*;
@@ -76,4 +78,7 @@ public interface AccountGuardRepository {
     int deletePendingChoiceByUserId2(long id);
 
     int deleteShareLinkByCreatedBy(long id);
+
+    /** Rỗng nếu tài khoản bị tạm ngưng hoặc không còn. */
+    List<ChannelLock> findChannelLock(long accountId);
 }

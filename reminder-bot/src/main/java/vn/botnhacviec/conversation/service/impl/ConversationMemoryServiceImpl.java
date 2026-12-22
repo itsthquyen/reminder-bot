@@ -2,9 +2,12 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.conversation.constants.ConversationMemoryMessages;
 import vn.botnhacviec.conversation.constants.ConversationMemoryPatterns;
 import vn.botnhacviec.conversation.constants.FocusSlot;
+import vn.botnhacviec.conversation.constants.RecentKind;
+import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.FiredReminders;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
@@ -42,12 +45,14 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     @Override
     public void touchedReminder(long account, long id) {
         var old = recent(account);
-        remember(account, new RecentItem(id, old.entry(), old.note(), "R", time.now().getEpochSecond()), 1800);
+        remember(account, new RecentItem(id, old.entry(), old.note(), RecentKind.REMINDER, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
     public void remember(long account, RecentItem recent, long seconds) {
         focus.clear(account, FocusSlot.TALK_TOPIC);
+        // Chỉ xem mà không thấy ghi chú nào thì chưa đổi chuyện, tính năng đang nói dở vẫn được nhớ
+        if (!RecentKind.NOTE.equals(recent.last()) || recent.note() != null) focus.clear(account, FocusSlot.FEATURE);
         focus.put(account, FocusSlot.RECENT_ITEM, recent, time.now().getEpochSecond() + seconds);
     }
 
@@ -59,9 +64,9 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         var ids = new ArrayList<Long>(before == null || now - before.at() > 600 ? List.of() : before.ids());
         ids.remove(sent.reminderId());
         ids.add(sent.reminderId());
-        focus.put(sent.accountId(), FocusSlot.FIRED_REMINDER, new FiredReminders(List.copyOf(ids), now), now + 6 * 3600);
+        focus.put(sent.accountId(), FocusSlot.FIRED_REMINDER, new FiredReminders(List.copyOf(ids), now), now + TalkTimeouts.FIRED_REMINDER_SECONDS);
         var old = recent(sent.accountId());
-        remember(sent.accountId(), new RecentItem(sent.reminderId(), old.entry(), old.note(), "F", time.now().getEpochSecond()), 6 * 3600);
+        remember(sent.accountId(), new RecentItem(sent.reminderId(), old.entry(), old.note(), RecentKind.FIRED_REMINDER, time.now().getEpochSecond()), 6 * 3600);
     }
 
     @Override
@@ -76,18 +81,18 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         if (f == null) return;
         var left = f.ids().stream().filter(x -> x != id).toList();
         if (left.isEmpty()) focus.clear(account, FocusSlot.FIRED_REMINDER);
-        else focus.put(account, FocusSlot.FIRED_REMINDER, new FiredReminders(left, f.at()), time.now().getEpochSecond() + 6 * 3600);
+        else focus.put(account, FocusSlot.FIRED_REMINDER, new FiredReminders(left, f.at()), time.now().getEpochSecond() + TalkTimeouts.FIRED_REMINDER_SECONDS);
     }
 
     @Override
     public void touchedNotes(long account, List<Long> ids) {
         var old = recent(account);
-        remember(account, new RecentItem(old.reminder(), old.entry(), ids.size() == 1 ? ids.getFirst() : null, "N", time.now().getEpochSecond()), 1800);
+        remember(account, new RecentItem(old.reminder(), old.entry(), ids.size() == 1 ? ids.getFirst() : null, RecentKind.NOTE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
     public void topic(long account, String kind, String detail) {
-        focus.put(account, FocusSlot.TALK_TOPIC, new TalkTopic(kind, detail == null ? "" : detail), time.now().getEpochSecond() + 900);
+        focus.put(account, FocusSlot.TALK_TOPIC, new TalkTopic(kind, detail == null ? "" : detail), time.now().getEpochSecond() + TalkTimeouts.CONTEXT_SECONDS);
     }
 
     @Override
@@ -104,18 +109,18 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         String f = ChatLanguage.fold(text);
         var limit = ConversationMemoryPatterns.LIMIT.matcher(reply);
         if (limit.matches()) {
-            topic(account, "B", limit.group(1));
+            topic(account, TopicKind.BUDGET, limit.group(1));
             return;
         }
         if (reply.startsWith(ConversationMemoryMessages.TOUCHED_MONEY_TEXT) || ConversationMemoryPatterns.TONG_CHI_BAO_NHIEU.matcher(f).matches() && !ConversationMemoryPatterns.ENTRY.matcher(reply).matches()) {
-            topic(account, "Q", EverydayText.period(f, today));
+            topic(account, TopicKind.EXPENSE_REPORT, EverydayText.period(f, today));
             return;
         }
         var m = ConversationMemoryPatterns.ENTRY.matcher(reply);
         var old = recent(account);
-        if (m.matches()) remember(account, new RecentItem(old.reminder(), Long.valueOf(m.group(1)), old.note(), "S", time.now().getEpochSecond()), 1800);
+        if (m.matches()) remember(account, new RecentItem(old.reminder(), Long.valueOf(m.group(1)), old.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
         else if (ConversationMemoryPatterns.NO_TRA.matcher(reply).matches() && !reply.startsWith(ConversationMemoryMessages.CHUA))
-            remember(account, new RecentItem(old.reminder(), old.entry(), old.note(), "D", time.now().getEpochSecond()), 1800);
+            remember(account, new RecentItem(old.reminder(), old.entry(), old.note(), RecentKind.DEBT, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
@@ -124,24 +129,24 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         if (!m.matches()) return;
         var ids = expenseEntryService.latest(uid, Integer.parseInt(m.group(1))).stream().map(EntryView::id).toList();
         long now = time.now().getEpochSecond();
-        focus.put(account, FocusSlot.RECORDED_BATCH, new RecordedBatch(ids), now + 1800);
+        focus.put(account, FocusSlot.RECORDED_BATCH, new RecordedBatch(ids), now + TalkTimeouts.RECENT_ITEM_SECONDS);
         focus.clear(account, FocusSlot.TALK_TOPIC);
-        focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent(account).reminder(), ids.size() == 1 ? ids.getFirst() : null, null, "S", now), now + 1800);
+        focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent(account).reminder(), ids.size() == 1 ? ids.getFirst() : null, null, RecentKind.EXPENSE, now), now + TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
     public void waitForTime(long account, String content) {
-        focus.put(account, FocusSlot.WAITING_FOR_TIME, new WaitingReminder(content), time.now().getEpochSecond() + 300);
+        focus.put(account, FocusSlot.WAITING_FOR_TIME, new WaitingReminder(content), time.now().getEpochSecond() + TalkTimeouts.CONFIRMATION_SECONDS);
     }
 
     @Override
     public void touchedDaily(long account, String text, String reply) {
-        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT)) topic(account, "T", "");
+        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT)) topic(account, TopicKind.NEWS, "");
         if (!reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT_2)) return;
         String f = ChatLanguage.fold(text), place = ConversationMemoryPatterns.THOI_TIET.matcher(reply).replaceFirst("$1");
         var when = ConversationMemoryPatterns.HOM_NAY_NGAY_MAI.matcher(f);
         String day = when.find() ? text.length() == f.length() ? text.substring(when.start(), when.end()) : when.group() : ConversationMemoryMessages.HOM_NAY;
-        topic(account, "W", (f.contains(ChatLanguage.fold(place)) ? place : "") + "|" + day);
+        topic(account, TopicKind.WEATHER, (f.contains(ChatLanguage.fold(place)) ? place : "") + "|" + day);
     }
 
     @Override
@@ -157,7 +162,7 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
 
     @Override
     public PhraseStep awaitAmount(long account, String question, long entry) {
-        topic(account, "X", String.valueOf(entry));
+        topic(account, TopicKind.CORRECT_AMOUNT, String.valueOf(entry));
         return PhraseStep.say(question);
     }
 }

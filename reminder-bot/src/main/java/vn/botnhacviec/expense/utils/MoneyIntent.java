@@ -47,7 +47,7 @@ public enum MoneyIntent {
         String intentText = IncomeSource.intentText(text);
         String keywords = ChatLanguage.fold(ChatLanguage.maskProducts(intentText));
         // “Nhổ” and “sửa” here describe a service, not a reminder or an edit.
-        keywords = ExpenseCategory.intentWords(keywords);
+        keywords = MoneyIntentPatterns.SOUR_FOOD.matcher(ExpenseCategory.intentWords(keywords)).replaceAll("$1");
         if (PLAN.matcher(keywords).find() || OTHER_DATA.matcher(keywords.replace("tra sua","tra milk")).find() || ChatLanguage.password(text)
                 || MoneyIntentPatterns.DETECT_PATTERN.matcher(f).matches()) return OTHER;
         if (!money(f) && !explicit && !(active && f.matches("\\d+"))) return OTHER;

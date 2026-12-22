@@ -58,4 +58,12 @@ public class ExpenseBatchRepositoryImpl implements ExpenseBatchRepository {
     public String findTimezoneOfAppUserById(Long uid) {
         return db.queryForObject(FIND_TIMEZONE_OF_APP_USER_BY_ID, String.class, uid);
     }
+
+    @Override
+    public long countSameEntry(long uid, Long trip, LocalDate day, long amount, boolean income) {
+        String sql = "select count(*) from spending_entry where user_id=? and spent_on=? and amount=? and is_income=?";
+        var date = java.sql.Date.valueOf(day);
+        return trip == null ? db.queryForObject(sql + " and trip_id is null", Long.class, uid, date, amount, income)
+                : db.queryForObject(sql + " and trip_id=?", Long.class, uid, date, amount, income, trip);
+    }
 }

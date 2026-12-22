@@ -26,4 +26,7 @@ public interface WalletRepository {
     Long findWalletTransferByUserId(long uid);
 
     int insertSpendingEntry(long uid, long from, long id, long fee, LocalDate day, String labelEnc);
+
+    /** Tiền đã ứng hộ người khác trong hóa đơn chia. trip = 0 là khoản không thuộc chuyến nào, null là tất cả. */
+    long sumAdvancedForOthers(long uid, Long trip, LocalDate from, LocalDate until);
 }

@@ -13,6 +13,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.daily.service.DailyInfoService;
+import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.domain.Reminder;
@@ -147,14 +148,14 @@ public class BriefingServiceImpl implements BriefingService {
         for (var i : view.items()) {
             var due = i.due();
             String line = switch (i.kind()) {
-                case "BILL" -> !i.logged() && due != null && !due.isAfter(today)
+                case PersonalItemKind.BILL -> !i.logged() && due != null && !due.isAfter(today)
                         ? BriefingMessages.BRIEFING_TEXT_2.formatted(i.title(), String.format(Locale.GERMANY, BriefingMessages.BRIEFING_TEXT, i.amount()), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.DEN_HAN_HOM_NAY)) : null;
-                case "CONTACT" -> due != null && !due.isAfter(today.plusDays(7))
+                case PersonalItemKind.CONTACT -> due != null && !due.isAfter(today.plusDays(7))
                         ? BriefingMessages.SINH_NHAT.formatted(i.title(), (due.equals(today) ? BriefingMessages.HOM_NAY :
                             BriefingMessages.SAU_NGAY.formatted(ChronoUnit.DAYS.between(today, due)))) : null;
-                case "TASK" -> !"DONE".equals(i.stage()) && due != null && !due.isAfter(today)
+                case PersonalItemKind.TASK -> !"DONE".equals(i.stage()) && due != null && !due.isAfter(today)
                         ? BriefingMessages.BRIEFING_TEXT_3.formatted(i.title(), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.HAN_HOM_NAY)) : null;
-                case "HABIT" -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(), (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));
+                case PersonalItemKind.HABIT -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(), (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));
                 default -> null;
             };
             if (line != null) {

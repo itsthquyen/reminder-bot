@@ -1,6 +1,7 @@
 package vn.botnhacviec.personalitem.repository;
 
 import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
+import vn.botnhacviec.personalitem.dto.PersonalItemRow;
 
 import java.time.*;
 import java.util.*;
@@ -8,7 +9,7 @@ import java.util.*;
 /** Truy vấn cơ sở dữ liệu của PersonalItemService. */
 public interface PersonalItemRepository {
 
-    void findPersonalEventByUserId(String filter, Map<Long,Map<LocalDate,Long>> history, Object[] args);
+    void findPersonalEventByUserId(long uid, Long only, Map<Long,Map<LocalDate,Long>> history);
 
     List<Long> findRecurringIdOfSpendingEntryByUserIdAndRecurringPeriod(long uid, LocalDate recurringPeriod);
 
@@ -61,4 +62,7 @@ public interface PersonalItemRepository {
     int deletePersonalContextByUserIdAndItemId(long uid, long id);
 
     int deletePersonalItemByUserIdAndId(long uid, long id);
+
+    /** Mọi mục của người dùng, mới nhất trước, hoặc chỉ một mục. */
+    List<PersonalItemRow> findPersonalItems(long uid, Long only);
 }

@@ -2,6 +2,7 @@ package vn.botnhacviec.account.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import vn.botnhacviec.account.dto.ChannelLock;
 import vn.botnhacviec.account.repository.AccountGuardRepository;
 
 import java.security.*;
@@ -261,5 +262,11 @@ public class AccountGuardRepositoryImpl implements AccountGuardRepository {
     @Override
     public int deleteShareLinkByCreatedBy(long id) {
         return db.update(DELETE_SHARE_LINK_BY_CREATED_BY, id);
+    }
+
+    @Override
+    public List<ChannelLock> findChannelLock(long accountId) {
+        return db.query("select a.channel,a.unlocked_until,u.pin_hash is not null as secured from channel_account a join app_user u on u.id=a.user_id where a.id=? and u.suspended=false",
+                (rs, i) -> new ChannelLock(rs.getString(1), rs.getLong(2), rs.getBoolean(3)), accountId);
     }
 }

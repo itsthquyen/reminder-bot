@@ -1,0 +1,2 @@
+# Điểm phải giữ khi chạy nhanh: mã|phần mở %|cất riêng %
+18|0|0

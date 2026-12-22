@@ -1,11 +1,12 @@
 package vn.botnhacviec.expense.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
@@ -34,7 +35,6 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     private record Item(LocalDate day, long amount, String encrypted, boolean income, boolean duplicate) {}
     private record Draft(long user, Long trip, String token, List<Item> items, Instant expires,Long wallet) {}
     private final ConversationFocusService drafts;
-    private final JdbcTemplate db;
     private final ExpenseBatchRepository repository;
     private final BudgetService budgets;
     private final TimeProvider time;
@@ -43,7 +43,6 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     public ExpenseBatchServiceImpl(DataSource source, ExpenseBatchRepository repository, TimeProvider time, CryptoService crypto,ConversationFocusService drafts,BudgetService budgets) {
         this.budgets=budgets;
         this.drafts=drafts;
-        this.db = new JdbcTemplate(source);
         this.repository = repository;
         this.time = time;
         this.crypto = crypto;
@@ -54,10 +53,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
 
     private boolean exists(long uid, Long trip, LocalDate day, long amount, boolean income) {
-        String sql = "select count(*) from spending_entry where user_id=? and spent_on=? and amount=? and is_income=?";
-        var date = java.sql.Date.valueOf(day);
-        return trip == null ? db.queryForObject(sql + " and trip_id is null", Long.class, uid, date, amount, income) > 0
-                : db.queryForObject(sql + " and trip_id=?", Long.class, uid, date, amount, income, trip) > 0;
+        return repository.countSameEntry(uid, trip, day, amount, income) > 0;
     }
 
     @Override
@@ -156,7 +152,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     public OutgoingMessage change(long uid,long account,int row,long amount) {
         Draft old=live(uid,account);
         if(old==null || row<0 || row>=old.items().size()) return OutgoingMessage.of(ExpenseBatchMessages.KHONG_CO_DONG_NAY_TRONG);
-        if(amount<0 || amount>999999999999L) return OutgoingMessage.of(ExpenseBatchMessages.SO_TIEN_KHONG_HOP_LE);
+        if(amount<0 || amount>MoneyLimits.MAX_AMOUNT) return OutgoingMessage.of(ExpenseBatchMessages.SO_TIEN_KHONG_HOP_LE);
         var items=new ArrayList<>(old.items());
         Item i=items.get(row);
         if(amount==0) items.remove(row);
@@ -171,7 +167,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     @Override
     public OutgoingMessage add(long uid,long account,String label,long amount) {
         Draft old=live(uid,account);
-        if(old==null || old.items().size()>=20 || amount<=0 || amount>999999999999L) return OutgoingMessage.of(ExpenseBatchMessages.CHUA_THEM_DUOC_DONG_NAY);
+        if(old==null || old.items().size()>=20 || amount<=0 || amount>MoneyLimits.MAX_AMOUNT) return OutgoingMessage.of(ExpenseBatchMessages.CHUA_THEM_DUOC_DONG_NAY);
         var items=new ArrayList<>(old.items());
         var day=items.getFirst().day();
         items.add(new Item(day,amount,crypto.encryptText(label),false,exists(uid,old.trip(),day,amount,false)));
@@ -190,7 +186,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         long amount;
         try { amount=parseAmount(price.group(1),price.group(2)); }
         catch(IllegalArgumentException | ArithmeticException ex) { amount=0; }
-        if(amount<=0 || amount>999999999999L) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.SO_TIEN_KHONG_HOP_LE));
+        if(amount<=0 || amount>MoneyLimits.MAX_AMOUNT) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.SO_TIEN_KHONG_HOP_LE));
         var items=new ArrayList<>(old.items());
         Item row=items.get(index-1);
         items.set(index-1,new Item(row.day(),amount,row.encrypted(),row.income(),exists(uid,old.trip(),row.day(),amount,row.income())));
@@ -221,7 +217,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         }
         buttons.add(List.of(new Button(ExpenseBatchMessages.LUU_CA_KHOAN.formatted(items.size()), "batch:all:" + token),
                 new Button(ExpenseBatchMessages.HUY, "batch:no:" + token)));
-        drafts.put(account, FocusSlot.EXPENSE_BATCH,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(300),wallet),time.now().getEpochSecond()+300);
+        drafts.put(account, FocusSlot.EXPENSE_BATCH,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS),wallet),time.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
         return new OutgoingMessage(ExpenseBatchMessages.CHUA_GHI_SO_CO_THE.formatted(sb, Math.min(2,items.size())), buttons);
     }
 

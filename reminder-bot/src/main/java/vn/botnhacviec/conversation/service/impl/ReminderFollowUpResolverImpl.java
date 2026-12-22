@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.ReminderFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.ReminderFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.ReminderFollowUpResolverPatterns;
@@ -170,7 +171,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
                 || g.contains("ghi chu") && !ReminderFollowUpResolverPatterns.THEM_GHI_CHU.matcher(g).matches()) return null;
         var items = reminders.upcoming(user.getId());
         if (items.isEmpty()) return null;
-        boolean live = recent.reminder() != null && ("R".equals(recent.last()) || "F".equals(recent.last()));
+        boolean live = recent.reminder() != null && (RecentKind.REMINDER.equals(recent.last()) || RecentKind.FIRED_REMINDER.equals(recent.last()));
         boolean plain = FollowUpText.plain(s);
         var ref = refer(user, recent, items, s);
         Reminder focus = ref.item() != null ? ref.item() : recent.reminder() == null ? null : items.stream().filter(r -> r.getId().equals(recent.reminder())).findFirst().orElse(null);

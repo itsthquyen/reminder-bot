@@ -1,5 +1,7 @@
 package vn.botnhacviec.expense.utils;
 
+import vn.botnhacviec.common.constants.DateFormats;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.conversation.utils.PlainTalkDetector;
 import vn.botnhacviec.expense.constants.SpendingTextMessages;
 import vn.botnhacviec.expense.constants.SpendingTextPatterns;
@@ -14,8 +16,8 @@ import java.util.Locale;
 
 public final class SpendingText {
     private SpendingText() {}
-    public static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    public static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("MM/yyyy");
+    public static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern(DateFormats.DAY);
+    public static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern(DateFormats.MONTH);
     public static String normalizeMoney(String text) {
         text = SpendingTextPatterns.QUA_BUA_CHAY_KIEM.matcher(text).replaceFirst(SpendingTextMessages.HOM_QUA);
         // Work only on complete money units. A count such as “2 chai nước” is not a price.
@@ -113,7 +115,7 @@ public final class SpendingText {
         if (unit == null && !explicit && !label.isEmpty() && !SpendingTextPatterns.PARSE_PATTERN.matcher(digits).matches()) return null;
         if (unit == null && SpendingTextPatterns.PARSE_PATTERN_0.matcher(digits).matches()) return null;
         long amount = parseAmount(digits, unit);
-        if (amount <= 0 || amount > 999_999_999_999L || label.length() > 250)
+        if (amount <= 0 || amount > MoneyLimits.MAX_AMOUNT || label.length() > 250)
             throw new IllegalArgumentException(SpendingTextMessages.KIEM_TRA_LAI_SO_TIEN);
         if (date != null && date.isAfter(today)) throw new IllegalArgumentException(SpendingTextMessages.NGAY_CHI_TUONG_LAI_MINH);
         return new Entry(amount, date == null ? today : date, MoneyIntent.cleanLabel(label));

@@ -8,6 +8,8 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.conversation.constants.FeedbackReason;
 import vn.botnhacviec.conversation.constants.FocusSlot;
@@ -262,7 +264,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             memory.save(uid,account,state);
             if(state.pending==null && (state.debt!=0 || state.report!=null || state.entry!=0))
                 pending.put(account,state.debt==0?FocusSlot.FINANCE_CONTEXT:
-                        ledger.side(uid,true).stream().anyMatch(d->d.id()==state.debt)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,state,memory.now()+900);
+                        ledger.side(uid,true).stream().anyMatch(d->d.id()==state.debt)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,state,memory.now()+TalkTimeouts.CONTEXT_SECONDS);
             memory.record(uid,account,sourceId,result.get(),msg.nativeId(),state);
         }
         return result;
@@ -451,7 +453,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                 if(!price.find() || price.group(2)==null) return reply(ExpenseConversationMessages.BAN_MUON_THU_KHOAN_CHI);
                 try {
                     long cost=parseAmount(price.group(1),price.group(2));
-                    if(cost<=0 || cost>999999999999L || price.find() || f.contains("thang truoc") || f.contains("thang sau"))
+                    if(cost<=0 || cost>MoneyLimits.MAX_AMOUNT || price.find() || f.contains("thang truoc") || f.contains("thang sau"))
                         return reply(ExpenseConversationMessages.GUI_MOT_KHOAN_CAN_THU);
                     long net=repository.sumSpendingEntryByUserIdAndSpentOn(uid, day.withDayOfMonth(1), day);
                     return reply(ExpenseConversationMessages.MO_PHONG_THANG_NAY_CA.formatted(money(net), money(cost), money(Math.subtractExact(net,cost))));
@@ -546,7 +548,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             long revision = ((Number) rows.getFirst().get("revision")).longValue();
             if (state.entry == id && state.revision != revision) return reply(ExpenseConversationMessages.KHOAN_DA_THAY_DOI_HAY);
             var token = UUID.randomUUID().toString();
-            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,new PendingEntryChange(user.getId(), id, amount,revision, token, time.now().plusSeconds(300)),memory.now()+300);
+            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,new PendingEntryChange(user.getId(), id, amount,revision, token, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)),memory.now()+TalkTimeouts.CONFIRMATION_SECONDS);
             return Optional.of(new OutgoingMessage(ExpenseConversationMessages.XOA_KHOAN_NHAN_XAC_TRONG.formatted(id, money(amount)),
                     List.of(List.of(new Button(ExpenseConversationMessages.XAC_NHAN_XOA, "spend:y:" + token), new Button(ExpenseConversationMessages.HUY, "spend:n:" + token)))));
         }
@@ -715,7 +717,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             Long id = repository.findSpendingEntryByUserId(uid);
             state.entry(id,0);
             state.recentInput=text;
-            state.recentUntil=memory.now()+120;
+            state.recentUntil=memory.now()+TalkTimeouts.DUPLICATE_CHECK_SECONDS;
             state.report=new ReportContext(current==null?null:current.id(),income?"INCOME":"EXPENSE","","");
             return Optional.of((income ? ExpenseConversationMessages.DA_GHI_KHOAN_THU : ExpenseConversationMessages.DA_GHI_KHOAN_CHI) + id + " · " + DAY.format(entry.day())
                     + "\n" + label + " · " + (income ? "+" : "−") + money(entry.amount())

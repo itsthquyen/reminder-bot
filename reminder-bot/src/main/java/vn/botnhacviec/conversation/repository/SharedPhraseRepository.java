@@ -1,5 +1,7 @@
 package vn.botnhacviec.conversation.repository;
 
+import vn.botnhacviec.conversation.dto.SharedPhrase;
+
 import java.time.*;
 import java.util.*;
 import java.util.List;
@@ -18,4 +20,7 @@ public interface SharedPhraseRepository {
     int deleteSharedPhraseById(long id);
 
     int deleteSharedPhraseByCreatedAt(long createdAt);
+
+    /** Câu người dùng gửi để dạy bot, mới nhất trước. */
+    List<SharedPhrase> findLatestPhrases(int limit);
 }

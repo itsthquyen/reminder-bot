@@ -1,12 +1,14 @@
 package vn.botnhacviec.budget.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.budget.constants.BudgetConstants;
 import vn.botnhacviec.budget.constants.BudgetMessages;
 import vn.botnhacviec.budget.constants.BudgetPatterns;
 import vn.botnhacviec.budget.dto.BudgetLimit;
 import vn.botnhacviec.budget.dto.CategoryRule;
 import vn.botnhacviec.budget.repository.BudgetRepository;
 import vn.botnhacviec.budget.service.BudgetService;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
@@ -48,7 +50,7 @@ public class BudgetServiceImpl implements BudgetService {
     @Override
     public void setLimit(long uid,LocalDate today,String category,long value,long expectedId) {
         var month=today.withDayOfMonth(1);
-        if(!BudgetPatterns.ALL.equals(category) && !CATEGORIES.contains(category) || value<0 || value>999999999999L)
+        if(!BudgetPatterns.ALL.equals(category) && !CATEGORIES.contains(category) || value<0 || value>MoneyLimits.MAX_AMOUNT)
             throw new ApiException(422,BudgetMessages.DANH_MUC_HOAC_SO_TIEN);
         long last=limits(uid,today).stream().filter(l->l.category().equals(category)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
         if(expectedId!=last) throw new ApiException(409,BudgetPatterns.STALE);
@@ -96,7 +98,7 @@ public class BudgetServiceImpl implements BudgetService {
             long estimate = Math.round((double)used / date.getDayOfMonth() * date.lengthOfMonth());
             String status = used > cap ? BudgetMessages.VUOT_2.formatted(money(used-cap))
                     : used == cap ? BudgetMessages.DA_HET_HAN_MUC
-                    : used >= cap-cap/5 ? BudgetMessages.DA_DUNG.formatted(Math.round(100.0*used/cap))
+                    : used >= BudgetConstants.warningThreshold(cap) ? BudgetMessages.DA_DUNG.formatted(Math.round(100.0*used/cap))
                     : estimate > cap ? BudgetMessages.CO_THE_VUOT_CUOI_THANG : "";
             if (alertsOnly && status.isEmpty()) continue;
             StringBuilder line = new StringBuilder(limit.category()).append(" · ").append(money(used))
@@ -116,7 +118,7 @@ public class BudgetServiceImpl implements BudgetService {
     public String warning(long uid,LocalDate date,String category) {
         StringBuilder result=new StringBuilder();
         for(var l:limits(uid,date)) {
-            if((l.category().equals(BudgetPatterns.ALL) || l.category().equals(category)) && l.spent()>=l.amount()-l.amount()/5)
+            if((l.category().equals(BudgetPatterns.ALL) || l.category().equals(category)) && l.spent()>=BudgetConstants.warningThreshold(l.amount()))
                 result.append(BudgetMessages.HAN_MUC).append(MONTH.format(date)).append(" · ").append(describe(l,0));
         }
         return result.toString();
@@ -127,7 +129,7 @@ public class BudgetServiceImpl implements BudgetService {
         if(!match.matches()) return 0;
         try {
             long value=parseAmount(match.group(1),match.group(2));
-            return value>0 && value<=999999999999L?value:0;
+            return value>0 && value<=MoneyLimits.MAX_AMOUNT?value:0;
         } catch(ArithmeticException|IllegalArgumentException ex) { return 0; }
     }
 

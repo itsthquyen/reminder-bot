@@ -1,6 +1,5 @@
 package vn.botnhacviec.expense.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.service.CryptoService;
@@ -25,14 +24,14 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 @Service
 public class ExpenseEntryServiceImpl implements ExpenseEntryService {
 
-    private final JdbcTemplate db;
+    private static final int MAX_LATEST = 100;
+
     private final ExpenseEntryRepository repository;
     private final ExpenseEntryEditService actions;
     private final CryptoService crypto;
     private final FinancePolicyService policy;
 
-    public ExpenseEntryServiceImpl(JdbcTemplate db, ExpenseEntryRepository repository, ExpenseEntryEditService actions, CryptoService crypto, FinancePolicyService policy) {
-        this.db = db;
+    public ExpenseEntryServiceImpl(ExpenseEntryRepository repository, ExpenseEntryEditService actions, CryptoService crypto, FinancePolicyService policy) {
         this.repository = repository;
         this.actions = actions;
         this.crypto = crypto;
@@ -61,8 +60,7 @@ public class ExpenseEntryServiceImpl implements ExpenseEntryService {
     @Override
     @Transactional(readOnly=true)
     public List<EntryView> latest(long uid,int limit) {
-        return db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and refund_of is null order by id desc limit "+Math.min(limit,100),
-                (rs,i)->new EntryView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getBoolean(4),rs.getDate(5).toLocalDate()),uid);
+        return repository.findLatestEntries(uid, Math.min(limit, MAX_LATEST));
     }
 
     private String change(long uid,long id,String sql,Object value,String done) {

@@ -2,6 +2,8 @@ package vn.botnhacviec.conversation.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.dto.SharedPhrase;
 import vn.botnhacviec.conversation.repository.SharedPhraseRepository;
 
 import java.time.*;
@@ -25,9 +27,11 @@ public class SharedPhraseRepositoryImpl implements SharedPhraseRepository {
             "delete from shared_phrase where created_at<?";
 
     private final JdbcTemplate db;
+    private final CryptoService crypto;
 
-    public SharedPhraseRepositoryImpl(JdbcTemplate db) {
+    public SharedPhraseRepositoryImpl(JdbcTemplate db, CryptoService crypto) {
         this.db = db;
+        this.crypto = crypto;
     }
 
     @Override
@@ -58,5 +62,11 @@ public class SharedPhraseRepositoryImpl implements SharedPhraseRepository {
     @Override
     public int deleteSharedPhraseByCreatedAt(long createdAt) {
         return db.update(DELETE_SHARED_PHRASE_BY_CREATED_AT, createdAt);
+    }
+
+    @Override
+    public List<SharedPhrase> findLatestPhrases(int limit) {
+        return db.query("select id,phrase_enc,created_at from shared_phrase order by id desc limit ?",
+                (rs, i) -> new SharedPhrase(rs.getLong(1), crypto.decryptText(rs.getString(2)), Instant.ofEpochSecond(rs.getLong(3)).toString()), limit);
     }
 }

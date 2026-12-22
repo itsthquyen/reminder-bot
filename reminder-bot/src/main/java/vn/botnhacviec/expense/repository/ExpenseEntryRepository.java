@@ -1,5 +1,6 @@
 package vn.botnhacviec.expense.repository;
 
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 
 import java.time.*;
@@ -42,4 +43,7 @@ public interface ExpenseEntryRepository {
     int updatePersonalDebtUserIdByUserId(long to, long from);
 
     int updateSpendingEntryRevisionAmountByUserIdAndId(long amount, long uid, long id);
+
+    /** Các khoản mới ghi nhất, bỏ khoản hoàn tiền. */
+    List<EntryView> findLatestEntries(long uid, int limit);
 }

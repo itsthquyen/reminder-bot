@@ -2,6 +2,7 @@ package vn.botnhacviec.debt.rest;
 
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.debt.constants.DebtApiMessages;
@@ -33,7 +34,7 @@ public class DebtController {
     @PostMapping("/debts")
     public DebtView create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody Opening input) {
         if(input.amountVnd()==null || input.amountVnd().stripTrailingZeros().scale()>0
-                || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(999999999999L))>0 || input.amountVnd().signum()<=0)
+                || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0 || input.amountVnd().signum()<=0)
             throw new ApiException(422,DebtApiMessages.NHAP_SO_TIEN_NGUYEN_DUONG);
         var user=users.find(uid).orElseThrow(()->ApiException.notFound(DebtApiMessages.KHONG_TIM_THAY_TAI_KHOAN));
         return ledger.create(uid,input.name(),input.amountVnd().longValueExact(),time.nowIn(user.zone()).toLocalDate(),Boolean.TRUE.equals(input.receivable()));
@@ -64,7 +65,7 @@ public class DebtController {
     public DebtEventView pay(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,
                                 @RequestHeader("Idempotency-Key") UUID key,@RequestBody Payment input) {
         if(input.expectedVersion()==null || input.amountVnd()==null || input.amountVnd().signum()<=0
-                || input.amountVnd().stripTrailingZeros().scale()>0 || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(999999999999L))>0)
+                || input.amountVnd().stripTrailingZeros().scale()>0 || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0)
             throw new ApiException(422,DebtApiMessages.KIEM_TRA_SO_TIEN);
         var user=users.find(uid).orElseThrow(()->ApiException.notFound(DebtApiMessages.KHONG_TIM_THAY_TAI_KHOAN));
         return ledger.change(uid,id,input.expectedVersion(),"PAY",input.amountVnd().longValueExact(),

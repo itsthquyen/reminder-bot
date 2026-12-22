@@ -7,6 +7,7 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.constants.ChatCommandMessages;
+import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.BriefingSettingService;
 import vn.botnhacviec.conversation.service.ChatCommandService;
@@ -92,7 +93,7 @@ public class ChatCommandServiceImpl implements ChatCommandService {
             case "tomtat" -> briefingSettingService.digest(user, arg, reply);
             case "bantin" -> {
                 briefingSettingService.briefing(user, arg, reply);
-                ChatInputParser.clock(arg.strip().split("\\s+")[0]).ifPresent(t -> conversationMemoryService.topic(ctx.account().getId(), "G", t.toString()));
+                ChatInputParser.clock(arg.strip().split("\\s+")[0]).ifPresent(t -> conversationMemoryService.topic(ctx.account().getId(), TopicKind.BRIEFING, t.toString()));
             }
             case "yenlang" -> briefingSettingService.quiet(user, arg, reply);
             case "cuatoi", "viec" -> reply.send(TeamReplyBuilder.myTasks(team.openTasksOf(user.getId()), user.zone(),

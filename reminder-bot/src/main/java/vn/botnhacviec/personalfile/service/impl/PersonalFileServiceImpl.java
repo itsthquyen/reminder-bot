@@ -13,6 +13,7 @@ import vn.botnhacviec.personalfile.dto.MediaReading;
 import vn.botnhacviec.personalfile.repository.PersonalFileRepository;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
 import vn.botnhacviec.personalfile.utils.DocumentTextExtractor;
+import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
@@ -49,7 +50,7 @@ public class PersonalFileServiceImpl implements PersonalFileService {
         DocumentTextExtractor.check(guard.usage(uid)+data.length<=guard.quota(),PersonalFileMessages.KHONG_DU_DUNG_LUONG);
         String text=DocumentTextExtractor.extract(name,data).strip();
         if(text.length()>30000)text=text.substring(0,30000);
-        var item=book.save(uid,null,new PersonalItemInput("DOCUMENT",name,text,null,null,null,null,null,null,null));
+        var item=book.save(uid,null,new PersonalItemInput(PersonalItemKind.DOCUMENT,name,text,null,null,null,null,null,null,null));
         repository.insertPersonalDocument(item.id(), Base64.getEncoder().encodeToString(crypto.encrypt(data)), data.length);
         return item;
     }

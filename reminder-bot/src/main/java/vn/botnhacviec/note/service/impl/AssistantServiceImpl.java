@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -49,7 +50,7 @@ import java.util.regex.Matcher;
 public class AssistantServiceImpl implements AssistantService {
 
     private static final Logger log = LoggerFactory.getLogger(AssistantServiceImpl.class);
-    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern(DateFormats.DAY);
     private static final int MAX_PHOTOS_PER_ANSWER = 5;
     private static final Duration MEMORY_TTL = Duration.ofMinutes(30);
     private static final int MEMORY_TURNS = 3;

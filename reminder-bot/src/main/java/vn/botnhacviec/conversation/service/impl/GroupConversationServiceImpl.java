@@ -8,6 +8,7 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.IncomingMessage.Mention;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.constants.GroupConversationMessages;
@@ -129,7 +130,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         var moved=team.reschedule(ws,actor.user(),task.id(),task.deadline(),deadline);
         if(moved.isEmpty()) reply.send(OutgoingMessage.of(GroupConversationMessages.VIEC_DA_DOI_HOAC_BAN));
         else {
-            focus.put(actor.account().getId(),ws.getId(),new AssignedTask(task.id(),deadline),time.now().getEpochSecond()+900);
+            focus.put(actor.account().getId(),ws.getId(),new AssignedTask(task.id(),deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
             reply.send(OutgoingMessage.of(GroupConversationMessages.DA_DOI_HAN_DEN.formatted(task.id(), moved.get().getTitle(), parsed.eventAt().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")))));
         }
     }
@@ -339,7 +340,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         title = Character.toUpperCase(title.charAt(0)) + title.substring(1);
 
         TaskAssignment a = team.assign(ws, actor.user(), assignee, title, deadline);
-        focus.put(actor.account().getId(),ws.getId(),new AssignedTask(a.task().getId(),deadline),time.now().getEpochSecond()+900);
+        focus.put(actor.account().getId(),ws.getId(),new AssignedTask(a.task().getId(),deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
         log.info("Nhóm {}: giao việc #{} cho người dùng {}", ws.getId(), a.task().getId(), assignee.getId());
         reply.send(TeamReplyBuilder.assigned(a.task(), team.nameOf(assignee.getId()), assigneeAcc.isDmOpen(),
                 a.reminders(), botName(), zone, today(ws)));

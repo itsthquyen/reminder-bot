@@ -229,7 +229,7 @@ $cho=siêu thị|chợ|Bách Hóa Xanh|WinMart|tạp hóa
 - cái cuối bỏ đi => SHOPPING_REMOVE item={mon2}
 - thêm {mon3} >> nhầm, {mon4} => SHOPPING_REPLACE item={mon3} by={mon4}
 - thêm {mon3} >> lấy {sl1} => SHOPPING_SET item={mon3} quantity={sl1#}
-- {mon1} loại nào rẻ thôi => SHOPPING_SET item={mon1} note=loại rẻ
+- {mon1} loại nào rẻ thôi => SHOPPING_SET item={mon1} note=loại nào rẻ
 ## Đang đi mua
 @ cần mua {mon1}, {mon2}, {mon3} >> mình đang ở {cho1}
 @ danh sách đi chợ: {mon1}, {mon2}, {mon3}

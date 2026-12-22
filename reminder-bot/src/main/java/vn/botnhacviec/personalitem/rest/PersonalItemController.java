@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.personalitem.constants.PersonalItemApiMessages;
+import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
 import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
@@ -34,12 +35,12 @@ public class PersonalItemController {
     }
     @PostMapping
     public PersonalItemView create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody PersonalItemInput input) {
-        if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.HAY_TAI_TEP_LEN);
+        if(PersonalItemKind.DOCUMENT.equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.HAY_TAI_TEP_LEN);
         return organizer.save(uid,null,input);
     }
     @PutMapping("/{id}")
     public PersonalItemView edit(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody PersonalItemInput input) {
-        if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.KHONG_SUA_NOI_DUNG_TEP);
+        if(PersonalItemKind.DOCUMENT.equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.KHONG_SUA_NOI_DUNG_TEP);
         return organizer.save(uid,id,input);
     }
     @PostMapping("/{id}/action")

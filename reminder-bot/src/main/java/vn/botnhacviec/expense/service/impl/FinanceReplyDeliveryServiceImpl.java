@@ -7,6 +7,7 @@ import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.expense.constants.FinancePolicyConstants;
 import vn.botnhacviec.expense.repository.FinanceReplyDeliveryRepository;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.service.FinanceReplyDeliveryService;
@@ -38,7 +39,7 @@ public class FinanceReplyDeliveryServiceImpl implements FinanceReplyDeliveryServ
         long now=memory.now();
         var due=repository.findFinanceReceiptByNextAttemptAndAttemptsAndExpiresAt(now);
         for(var r:due) {
-            if(repository.updateFinanceReceiptNextAttemptAttemptsByAccountIdAndSourceIdAndNextAttempt(now+120, r.account(), r.source(), now)==0) continue;
+            if(repository.updateFinanceReceiptNextAttemptAttemptsByAccountIdAndSourceIdAndNextAttempt(now+FinancePolicyConstants.RETRY_LEASE_SECONDS, r.account(), r.source(), now)==0) continue;
             var account=accounts.findById(r.account()).orElse(null);
             if(account==null || account.getUserId()!=r.uid() || guard.chatLocked(r.account())) continue;
             var adapter=channels.get(account.getChannel()).orElse(null);

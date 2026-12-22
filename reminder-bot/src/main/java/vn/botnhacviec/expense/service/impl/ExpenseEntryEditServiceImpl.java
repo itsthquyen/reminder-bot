@@ -1,6 +1,7 @@
 package vn.botnhacviec.expense.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.ExpenseEntryEditMessages;
@@ -58,7 +59,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         var total=MONEY.matcher(pattern.group(1));
         if(f.contains("?") || !total.matches()) return ExpenseEntryEditMessages.CHUA_GHI_VI_DU_TONG;
         long amount=parseAmount(total.group(1),total.group(2));
-        if(amount<=0 || amount>999999999999L) return ExpenseEntryEditMessages.TONG_KHONG_HOP_LE;
+        if(amount<=0 || amount>MoneyLimits.MAX_AMOUNT) return ExpenseEntryEditMessages.TONG_KHONG_HOP_LE;
         var items=new ArrayList<EntryPart>();
         long remainder=amount;
         for(String piece:ExpenseEntryEditPatterns.VA.split(text.substring(pattern.start(2)))) {
@@ -110,7 +111,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         var m=MONEY.matcher(command.substring(pos+7));
         if(!m.matches()) return ExpenseEntryEditMessages.SO_TIEN_CHUA_RO_GHI;
         long value=parseAmount(m.group(1),m.group(2));
-        if(value<=0 || value>999999999999L) return ExpenseEntryEditMessages.SO_TIEN_KHONG_HOP_LE;
+        if(value<=0 || value>MoneyLimits.MAX_AMOUNT) return ExpenseEntryEditMessages.SO_TIEN_KHONG_HOP_LE;
         var current=candidates(uid,id);
         if(current.isEmpty() || current.getFirst().revision()!=version) return ExpenseEntryEditPatterns.STALE;
         long total=current.getFirst().amount();
@@ -128,7 +129,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             else if(!part.remainder()) updated.add(part);
         }
         long left=next-updated.stream().mapToLong(EntryPart::amount).sum();
-        if(left<0 || next>999999999999L) return ExpenseEntryEditMessages.KHONG_DU_PHAN_CHUA_LOAI;
+        if(left<0 || next>MoneyLimits.MAX_AMOUNT) return ExpenseEntryEditMessages.KHONG_DU_PHAN_CHUA_LOAI;
         if(left>0) updated.add(new EntryPart(ExpenseEntryEditMessages.CHUA_PHAN_LOAI,left,true));
         if(!commit) {
             s.ask(keep?"PART_KEEP":"PART_TOTAL",id,version,value,command,now);
@@ -245,7 +246,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             value=parseAmount(m.group(1),m.group(2));
             String head=f.substring(0,m.start()).strip();
             String tail=f.substring(m.end()).strip();
-            if(m.find() || value<=0 || value>999999999999L) return ExpenseEntryEditMessages.CHI_GUI_MOT_SO_TIEN;
+            if(m.find() || value<=0 || value>MoneyLimits.MAX_AMOUNT) return ExpenseEntryEditMessages.CHI_GUI_MOT_SO_TIEN;
             String name=refund?ExpenseEntryEditPatterns.TIEN.matcher((ExpenseEntryEditPatterns.TOI_SHOP_DUOC_VUA_2.matcher(head).replaceFirst("")+" "+tail).strip()).replaceFirst(""):
                     ExpenseEntryEditPatterns.EDIT.matcher(head+" ").replaceFirst("$1").strip();
             if(!refund && !ExpenseEntryEditPatterns.THOI_CO_VAO_HOA.matcher(tail).matches()) return ExpenseEntryEditMessages.BAN_MUON_SUA_KHOAN_NAO;
@@ -307,7 +308,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         } else {
             if(linked(uid,id)) return ExpenseEntryEditMessages.KHONG_THE_SUA_TRUC_TIEP;
             if(f.startsWith("cong ")) value+=item.amount();
-            if(value>999999999999L) return ExpenseEntryEditMessages.SO_TIEN_QUA_LON;
+            if(value>MoneyLimits.MAX_AMOUNT) return ExpenseEntryEditMessages.SO_TIEN_QUA_LON;
             message=ExpenseEntryEditMessages.DOI_TU_THANH.formatted(id, item.label(), money(item.amount()), money(value));
         }
         if(!confirmed) {

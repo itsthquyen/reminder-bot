@@ -5,6 +5,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AuthInterceptor;
@@ -78,7 +79,7 @@ public class WalletController {
             if(d==null || d.plan()==null) throw ApiException.badRequest(d==null?WalletApiMessages.CAN_TEN_TUNG_NGUOI_VA:d.answer());
             String token=UUID.randomUUID().toString();
             repository.deleteFinanceProposalByUserIdAndScopeKeyAndApplied(uid, scope(auth));
-            repository.insertFinanceProposal(token, uid, scope(auth), crypto.encryptText(plans.encode(d.plan())), clock.now().getEpochSecond()+300);
+            repository.insertFinanceProposal(token, uid, scope(auth), crypto.encryptText(plans.encode(d.plan())), clock.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
             return new WalletPreviewDto(token,d.plan().preview());
         });
     }

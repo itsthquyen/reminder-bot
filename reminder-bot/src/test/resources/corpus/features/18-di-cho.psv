@@ -265,7 +265,7 @@
 18-0263|Thêm món|tự soạn + tatoeba|mở|chuẩn|cần mua nước rửa chén, cá hồi >> Tôi nghĩ anh ta rất lanh lợi. >> cái cuối bỏ đi|SHOPPING_REMOVE item=cá hồi
 18-0264|Thêm món|tự soạn + tatoeba|mở|chuẩn|cần mua thịt ba chỉ, gạo >> Cô ta từ chối đề án của chúng tôi. >> thêm nước mắm >> nhầm, đậu phụ|SHOPPING_REPLACE item=nước mắm by=đậu phụ
 18-0265|Thêm món|tự soạn + tatoeba|mở|chuẩn|cần mua đậu phụ, kem đánh răng >> Anh ta và tôi là bạn cùng lớp. >> thêm giấy vệ sinh >> lấy một vỉ|SHOPPING_SET item=giấy vệ sinh quantity=1
-18-0266|Thêm món|tự soạn + wildchat|mở|chuẩn|cần mua bỉm cho bé, bánh mì >> hãy thử dùng với 1 số khác >> bỉm cho bé loại nào rẻ thôi|SHOPPING_SET item=bỉm cho bé note=loại rẻ
+18-0266|Thêm món|tự soạn + wildchat|mở|chuẩn|cần mua bỉm cho bé, bánh mì >> hãy thử dùng với 1 số khác >> bỉm cho bé loại nào rẻ thôi|SHOPPING_SET item=bỉm cho bé note=loại nào rẻ
 18-0267|Đang đi mua|tự soạn + tatoeba|mở|chuẩn|cần mua hành tây, bỉm cho bé, nước rửa chén >> mình đang ở chợ >> Chúng ta cần phải động não hơn nữa >> mua hành tây rồi|SHOPPING_CHECK item=hành tây
 18-0268|Đang đi mua|tự soạn + tatoeba|mở|viết tắt|cần mua thịt ba chỉ, gạo, giấy vệ sinh >> mình đang ở siêu thị >> Cái rơmoóc đi kèm với ô tô. >> có gạo r|SHOPPING_CHECK item=gạo
 18-0269|Đang đi mua|tự soạn + tatoeba|cất riêng|chuẩn|cần mua thịt ba chỉ, đậu phụ, nước rửa chén >> mình đang ở WinMart >> Tôi sẽ tìm ra giải pháp cho vấn đề. >> xong thịt ba chỉ với nước rửa chén|SHOPPING_CHECK item=thịt ba chỉ,nước rửa chén
@@ -316,7 +316,7 @@
 18-0314|Thêm món|tự soạn + wildchat|mở|chuẩn|ghi vào danh sách đi chợ: cà chua và bỉm cho bé >> trần đức lương là ai >> cái cuối bỏ đi|SHOPPING_REMOVE item=bỉm cho bé
 18-0315|Thêm món|tự soạn + tatoeba|mở|không dấu|ghi vào danh sách đi chợ: kem đánh răng và bánh mì >> Họ đang bị mắc kẹt. >> thêm trứng >> nham, nuoc mam|SHOPPING_REPLACE item=trứng by=nước mắm
 18-0316|Thêm món|tự soạn + tatoeba|mở|chuẩn|ghi vào danh sách đi chợ: trứng và cà phê gói >> Tom là ca sĩ xuất chúng nhất trong câu lạc bộ này. >> thêm cá hồi >> lấy 5 quả|SHOPPING_SET item=cá hồi quantity=5
-18-0317|Thêm món|tự soạn + tatoeba|mở|chuẩn|ghi vào danh sách đi chợ: nước rửa chén và đậu phụ >> Tom bị điếc một tai. >> nước rửa chén loại nào rẻ thôi|SHOPPING_SET item=nước rửa chén note=loại rẻ
+18-0317|Thêm món|tự soạn + tatoeba|mở|chuẩn|ghi vào danh sách đi chợ: nước rửa chén và đậu phụ >> Tom bị điếc một tai. >> nước rửa chén loại nào rẻ thôi|SHOPPING_SET item=nước rửa chén note=loại nào rẻ
 18-0318|Đang đi mua|tự soạn + wildchat|mở|chuẩn|danh sách đi chợ: kem đánh răng, bột giặt, giấy vệ sinh >> Tại sao bảo tồn đa dạng sinh học phải dựa trên cơ sở cộng đồng >> mua kem đánh răng rồi|SHOPPING_CHECK item=kem đánh răng
 18-0319|Đang đi mua|tự soạn + tatoeba|mở|chuẩn|danh sách đi chợ: thịt ba chỉ, nước rửa chén, cà chua >> Đây là một quyển sách rất hay. >> có nước rửa chén rồi|SHOPPING_CHECK item=nước rửa chén
 18-0320|Đang đi mua|tự soạn + tatoeba|cất riêng|không dấu|danh sách đi chợ: gạo, thịt ba chỉ, trái cây >> Họ đã đi Kyoto năm ngoái. >> xong gao voi trai cay|SHOPPING_CHECK item=gạo,trái cây
@@ -367,7 +367,7 @@
 18-0365|Thêm món|tự soạn + tatoeba|mở|chuẩn|thêm nước mắm với dầu ăn vào danh sách mua sắm >> Cô ấy là mối tình đầu của tôi. >> cái cuối bỏ đi|SHOPPING_REMOVE item=dầu ăn
 18-0366|Thêm món|tự soạn + wildchat|mở|không dấu|thêm dầu ăn với trái cây vào danh sách mua sắm >> ‘cv::xfeatures2d::SURF::create’ còn cách nào khác không tôi sử dụng python 11 >> thêm hành tây >> nham, ca phe goi|SHOPPING_REPLACE item=hành tây by=cà phê gói
 18-0367|Thêm món|tự soạn + tatoeba|mở|chuẩn|thêm nước rửa chén với giấy vệ sinh vào danh sách mua sắm >> Tôi dừng lại. >> thêm cá hồi >> lấy 3 gói|SHOPPING_SET item=cá hồi quantity=3
-18-0368|Thêm món|tự soạn + tatoeba|mở|thêm từ đệm|thêm cá hồi với thịt ba chỉ vào danh sách mua sắm >> Mọi người sống ở khắp nơi trên thế giới. >> à cá hồi loại nào rẻ thôi|SHOPPING_SET item=cá hồi note=loại rẻ
+18-0368|Thêm món|tự soạn + tatoeba|mở|thêm từ đệm|thêm cá hồi với thịt ba chỉ vào danh sách mua sắm >> Mọi người sống ở khắp nơi trên thế giới. >> à cá hồi loại nào rẻ thôi|SHOPPING_SET item=cá hồi note=loại nào rẻ
 18-0369|Đang đi mua|tự soạn + tatoeba|mở|chuẩn|đi chợ mua rau muống, dầu ăn, bỉm cho bé nhé >> tới siêu thị rồi >> Đây là tuyến đường ngắn nhất. >> mua rau muống rồi|SHOPPING_CHECK item=rau muống
 18-0370|Đang đi mua|tự soạn + wildchat|mở|chuẩn|đi chợ mua cà chua, bỉm cho bé, thịt ba chỉ nhé >> tới tạp hóa rồi >> Những thuận lợi và khó khăn của bạn để ứng dụng GIS và viễn thám >> có bỉm cho bé rồi|SHOPPING_CHECK item=bỉm cho bé
 18-0371|Đang đi mua|tự soạn + tatoeba|cất riêng|viết tắt|đi chợ mua nước rửa chén, kem đánh răng, thịt ba chỉ nhé >> tới WinMart rồi >> Tom nghĩ khác. >> xong nước rửa chén vs thịt ba chỉ|SHOPPING_CHECK item=nước rửa chén,thịt ba chỉ
@@ -418,7 +418,7 @@
 18-0416|Thêm món|tự soạn + tatoeba|mở|chuẩn|đi chợ nhớ mua trứng, bột giặt >> Tôi muốn gọi điện thoại tới cha mẹ. >> cái cuối bỏ đi|SHOPPING_REMOVE item=bột giặt
 18-0417|Thêm món|tự soạn + tatoeba|mở|chuẩn|đi chợ nhớ mua nước rửa chén, trứng >> Tôi sẽ cực kỳ cẩn thận. >> thêm trái cây >> nhầm, dầu ăn|SHOPPING_REPLACE item=trái cây by=dầu ăn
 18-0418|Thêm món|tự soạn + wildchat|mở|không dấu|đi chợ nhớ mua cá hồi, cà phê gói >> thông tin của bạn được cập nhật đến thời gian nào >> them ca chua >> lấy 2 hộp|SHOPPING_SET item=cà chua quantity=2
-18-0419|Thêm món|tự soạn + tatoeba|mở|chuẩn|đi chợ nhớ mua trứng, bỉm cho bé >> Cái máy này do nước ta chế tạo ra. >> trứng loại nào rẻ thôi|SHOPPING_SET item=trứng note=loại rẻ
+18-0419|Thêm món|tự soạn + tatoeba|mở|chuẩn|đi chợ nhớ mua trứng, bỉm cho bé >> Cái máy này do nước ta chế tạo ra. >> trứng loại nào rẻ thôi|SHOPPING_SET item=trứng note=loại nào rẻ
 18-0420|Đang đi mua|tự soạn + tatoeba|mở|chuẩn|cần mua trái cây, cá hồi, cà chua >> mình đang ở chợ >> Tôi sẽ tìm hiểu nó ngay lập tức. >> mua trái cây rồi|SHOPPING_CHECK item=trái cây
 18-0421|Đang đi mua|tự soạn + tatoeba|mở|chuẩn|cần mua trái cây, bột giặt, hành tây >> mình đang ở tạp hóa >> Họ ngồi trong bếp. >> có bột giặt rồi|SHOPPING_CHECK item=bột giặt
 18-0422|Đang đi mua|tự soạn + wildchat|cất riêng|không dấu|cần mua trái cây, bánh mì, giấy vệ sinh >> mình đang ở chợ >> hình như bạn chưa quy đổi 0.028 sang số phần trăm >> xong trai cay voi giay ve sinh|SHOPPING_CHECK item=trái cây,giấy vệ sinh
@@ -465,7 +465,7 @@
 18-0463|Thêm món|tự soạn|mở|chuẩn|hết nước mắm rồi, cả dầu ăn nữa, ghi vào danh sách mua >> cái cuối bỏ đi|SHOPPING_REMOVE item=dầu ăn
 18-0464|Thêm món|tự soạn|mở|chuẩn|hết cà phê gói rồi, cả rau muống nữa, ghi vào danh sách mua >> thêm cá hồi >> nhầm, gạo|SHOPPING_REPLACE item=cá hồi by=gạo
 18-0465|Thêm món|tự soạn|mở|chuẩn|hết gạo rồi, cả mì gói nữa, ghi vào danh sách mua >> thêm kem đánh răng >> lấy 2 chai|SHOPPING_SET item=kem đánh răng quantity=2
-18-0466|Thêm món|tự soạn|mở|chuẩn|hết nước mắm rồi, cả cà chua nữa, ghi vào danh sách mua >> nước mắm loại nào rẻ thôi|SHOPPING_SET item=nước mắm note=loại rẻ
+18-0466|Thêm món|tự soạn|mở|chuẩn|hết nước mắm rồi, cả cà chua nữa, ghi vào danh sách mua >> nước mắm loại nào rẻ thôi|SHOPPING_SET item=nước mắm note=loại nào rẻ
 18-0467|Đang đi mua|tự soạn|mở|viết tắt|danh sách đi chợ: kem đánh răng, giấy vệ sinh, dầu ăn >> mua kem đánh răng r|SHOPPING_CHECK item=kem đánh răng
 18-0468|Đang đi mua|tự soạn|mở|chuẩn|danh sách đi chợ: đậu phụ, dầu ăn, kem đánh răng >> có dầu ăn rồi|SHOPPING_CHECK item=dầu ăn
 18-0469|Đang đi mua|tự soạn|cất riêng|viết tắt|danh sách đi chợ: cà chua, bột giặt, giấy vệ sinh >> xong cà chua vs giấy vệ sinh|SHOPPING_CHECK item=cà chua,giấy vệ sinh
@@ -516,7 +516,7 @@
 18-0514|Thêm món|tự soạn|mở|chuẩn|cần mua kem đánh răng, gạo >> cái cuối bỏ đi|SHOPPING_REMOVE item=gạo
 18-0515|Thêm món|tự soạn|mở|thêm từ đệm|cần mua gạo, bột giặt >> thêm bỉm cho bé >> nhầm, thịt ba chỉ nhá|SHOPPING_REPLACE item=bỉm cho bé by=thịt ba chỉ
 18-0516|Thêm món|tự soạn|mở|chuẩn|cần mua bánh mì, dầu ăn >> thêm rau muống >> lấy 5 quả|SHOPPING_SET item=rau muống quantity=5
-18-0517|Thêm món|tự soạn|mở|chuẩn|cần mua giấy vệ sinh, đậu phụ >> giấy vệ sinh loại nào rẻ thôi|SHOPPING_SET item=giấy vệ sinh note=loại rẻ
+18-0517|Thêm món|tự soạn|mở|chuẩn|cần mua giấy vệ sinh, đậu phụ >> giấy vệ sinh loại nào rẻ thôi|SHOPPING_SET item=giấy vệ sinh note=loại nào rẻ
 18-0518|Đang đi mua|tự soạn|mở|chuẩn|đi chợ mua đậu phụ, rau muống, bánh mì nhé >> tới chợ rồi >> mua đậu phụ rồi|SHOPPING_CHECK item=đậu phụ
 18-0519|Đang đi mua|tự soạn|mở|không dấu|đi chợ mua thịt ba chỉ, sữa, đậu phụ nhé >> tới Bách Hóa Xanh rồi >> co sua roi|SHOPPING_CHECK item=sữa
 18-0520|Đang đi mua|tự soạn|cất riêng|thêm từ đệm|đi chợ mua mì gói, cà chua, bột giặt nhé >> tới tạp hóa rồi >> xong mì gói với bột giặt nha|SHOPPING_CHECK item=mì gói,bột giặt
@@ -567,7 +567,7 @@
 18-0565|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: rau muống và cà chua >> cái cuối bỏ đi|SHOPPING_REMOVE item=cà chua
 18-0566|Thêm món|tự soạn|mở|thêm từ đệm|ghi vào danh sách đi chợ: nước rửa chén và giấy vệ sinh >> thêm sữa nghen >> nhầm, cá hồi|SHOPPING_REPLACE item=sữa by=cá hồi
 18-0567|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: bỉm cho bé và thịt ba chỉ >> thêm dầu ăn >> lấy 1kg|SHOPPING_SET item=dầu ăn quantity=1kg
-18-0568|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: hành tây và trứng >> hành tây loại nào rẻ thôi|SHOPPING_SET item=hành tây note=loại rẻ
+18-0568|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: hành tây và trứng >> hành tây loại nào rẻ thôi|SHOPPING_SET item=hành tây note=loại nào rẻ
 18-0569|Đang đi mua|tự soạn|mở|chuẩn|cần mua hành tây, trái cây, bánh mì >> mình đang ở siêu thị >> mua hành tây rồi|SHOPPING_CHECK item=hành tây
 18-0570|Đang đi mua|tự soạn|mở|viết tắt|cần mua gạo, rau muống, cá hồi >> mình đang ở Bách Hóa Xanh >> có rau muống r|SHOPPING_CHECK item=rau muống
 18-0571|Đang đi mua|tự soạn|cất riêng|viết tắt|cần mua dầu ăn, bột giặt, cá hồi >> mình đang ở WinMart >> xong dầu ăn vs cá hồi|SHOPPING_CHECK item=dầu ăn,cá hồi
@@ -618,7 +618,7 @@
 18-0616|Thêm món|tự soạn|mở|không dấu|thêm bỉm cho bé với trứng vào danh sách mua sắm >> cai cuoi bo di|SHOPPING_REMOVE item=trứng
 18-0617|Thêm món|tự soạn|mở|chuẩn|thêm hành tây với giấy vệ sinh vào danh sách mua sắm >> thêm sữa >> nhầm, gạo|SHOPPING_REPLACE item=sữa by=gạo
 18-0618|Thêm món|tự soạn|mở|chuẩn|thêm thịt ba chỉ với bánh mì vào danh sách mua sắm >> thêm cà chua >> lấy 5 quả|SHOPPING_SET item=cà chua quantity=5
-18-0619|Thêm món|tự soạn|mở|chuẩn|thêm bánh mì với gạo vào danh sách mua sắm >> bánh mì loại nào rẻ thôi|SHOPPING_SET item=bánh mì note=loại rẻ
+18-0619|Thêm món|tự soạn|mở|chuẩn|thêm bánh mì với gạo vào danh sách mua sắm >> bánh mì loại nào rẻ thôi|SHOPPING_SET item=bánh mì note=loại nào rẻ
 18-0620|Đang đi mua|tự soạn|mở|thêm từ đệm|danh sách đi chợ: nước rửa chén, thịt ba chỉ, nước mắm >> bot ơi mua nước rửa chén rồi|SHOPPING_CHECK item=nước rửa chén
 18-0621|Đang đi mua|tự soạn|mở|chuẩn|danh sách đi chợ: dầu ăn, giấy vệ sinh, cá hồi >> có giấy vệ sinh rồi|SHOPPING_CHECK item=giấy vệ sinh
 18-0622|Đang đi mua|tự soạn|cất riêng|không dấu|danh sách đi chợ: bột giặt, dầu ăn, nước mắm >> xong bot giat voi nuoc mam|SHOPPING_CHECK item=bột giặt,nước mắm
@@ -669,7 +669,7 @@
 18-0667|Thêm món|tự soạn|mở|không dấu|đi chợ nhớ mua dầu ăn, cà phê gói >> cai cuoi bo di|SHOPPING_REMOVE item=cà phê gói
 18-0668|Thêm món|tự soạn|mở|chuẩn|đi chợ nhớ mua thịt ba chỉ, gạo >> thêm trái cây >> nhầm, cà phê gói|SHOPPING_REPLACE item=trái cây by=cà phê gói
 18-0669|Thêm món|tự soạn|mở|không dấu|đi chợ nhớ mua sữa, mì gói >> them nuoc mam >> ê lấy 2 hộp|SHOPPING_SET item=nước mắm quantity=2
-18-0670|Thêm món|tự soạn|mở|chuẩn|đi chợ nhớ mua gạo, trái cây >> gạo loại nào rẻ thôi|SHOPPING_SET item=gạo note=loại rẻ
+18-0670|Thêm món|tự soạn|mở|chuẩn|đi chợ nhớ mua gạo, trái cây >> gạo loại nào rẻ thôi|SHOPPING_SET item=gạo note=loại nào rẻ
 18-0671|Đang đi mua|tự soạn|mở|chuẩn|đi chợ mua trái cây, nước rửa chén, cà phê gói nhé >> tới tạp hóa rồi >> mua trái cây rồi|SHOPPING_CHECK item=trái cây
 18-0672|Đang đi mua|tự soạn|mở|chuẩn|đi chợ mua bánh mì, bỉm cho bé, nước rửa chén nhé >> tới siêu thị rồi >> có bỉm cho bé rồi|SHOPPING_CHECK item=bỉm cho bé
 18-0673|Đang đi mua|tự soạn|cất riêng|chuẩn|đi chợ mua nước rửa chén, hành tây, trái cây nhé >> tới chợ rồi >> xong nước rửa chén với trái cây|SHOPPING_CHECK item=nước rửa chén,trái cây
@@ -720,7 +720,7 @@
 18-0718|Thêm món|tự soạn|mở|chuẩn|hết cá hồi rồi, cả hành tây nữa, ghi vào danh sách mua >> cái cuối bỏ đi|SHOPPING_REMOVE item=hành tây
 18-0719|Thêm món|tự soạn|mở|chuẩn|hết kem đánh răng rồi, cả thịt ba chỉ nữa, ghi vào danh sách mua >> thêm cà phê gói >> nhầm, hành tây|SHOPPING_REPLACE item=cà phê gói by=hành tây
 18-0720|Thêm món|tự soạn|mở|chuẩn|hết cá hồi rồi, cả cà chua nữa, ghi vào danh sách mua >> thêm bánh mì >> lấy 2 chai|SHOPPING_SET item=bánh mì quantity=2
-18-0721|Thêm món|tự soạn|mở|thêm từ đệm|hết sữa rồi, cả mì gói nữa, ghi vào danh sách mua >> này sữa loại nào rẻ thôi|SHOPPING_SET item=sữa note=loại rẻ
+18-0721|Thêm món|tự soạn|mở|thêm từ đệm|hết sữa rồi, cả mì gói nữa, ghi vào danh sách mua >> này sữa loại nào rẻ thôi|SHOPPING_SET item=sữa note=loại nào rẻ
 18-0722|Đang đi mua|tự soạn|mở|viết tắt|cần mua trái cây, bỉm cho bé, bột giặt >> mình đang ở tạp hóa >> mua trái cây r|SHOPPING_CHECK item=trái cây
 18-0723|Đang đi mua|tự soạn|mở|chuẩn|cần mua nước mắm, bánh mì, cà phê gói >> mình đang ở siêu thị >> có bánh mì rồi|SHOPPING_CHECK item=bánh mì
 18-0724|Đang đi mua|tự soạn|cất riêng|chuẩn|cần mua bánh mì, kem đánh răng, sữa >> mình đang ở siêu thị >> xong bánh mì với sữa|SHOPPING_CHECK item=bánh mì,sữa
@@ -771,7 +771,7 @@
 18-0769|Thêm món|tự soạn|mở|chuẩn|cần mua mì gói, cà phê gói >> cái cuối bỏ đi|SHOPPING_REMOVE item=cà phê gói
 18-0770|Thêm món|tự soạn|mở|chuẩn|cần mua nước rửa chén, trái cây >> thêm sữa >> nhầm, hành tây|SHOPPING_REPLACE item=sữa by=hành tây
 18-0771|Thêm món|tự soạn|mở|thêm từ đệm|cần mua cà chua, rau muống >> thêm kem đánh răng >> lấy 2 chai nhe|SHOPPING_SET item=kem đánh răng quantity=2
-18-0772|Thêm món|tự soạn|mở|chuẩn|cần mua kem đánh răng, thịt ba chỉ >> kem đánh răng loại nào rẻ thôi|SHOPPING_SET item=kem đánh răng note=loại rẻ
+18-0772|Thêm món|tự soạn|mở|chuẩn|cần mua kem đánh răng, thịt ba chỉ >> kem đánh răng loại nào rẻ thôi|SHOPPING_SET item=kem đánh răng note=loại nào rẻ
 18-0773|Đang đi mua|tự soạn|mở|chuẩn|danh sách đi chợ: gạo, cà chua, bánh mì >> mua gạo rồi|SHOPPING_CHECK item=gạo
 18-0774|Đang đi mua|tự soạn|mở|chuẩn|danh sách đi chợ: hành tây, dầu ăn, bánh mì >> có dầu ăn rồi|SHOPPING_CHECK item=dầu ăn
 18-0775|Đang đi mua|tự soạn|cất riêng|thêm từ đệm|danh sách đi chợ: cá hồi, gạo, trứng >> xong cá hồi với trứng nhe|SHOPPING_CHECK item=cá hồi,trứng
@@ -822,7 +822,7 @@
 18-0820|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: sữa và giấy vệ sinh >> cái cuối bỏ đi|SHOPPING_REMOVE item=giấy vệ sinh
 18-0821|Thêm món|tự soạn|mở|không dấu|ghi vào danh sách đi chợ: bánh mì và nước rửa chén >> them nuoc mam >> nhầm, kem đánh răng|SHOPPING_REPLACE item=nước mắm by=kem đánh răng
 18-0822|Thêm món|tự soạn|mở|không dấu|ghi vào danh sách đi chợ: cà phê gói và rau muống >> thêm thịt ba chỉ >> lay nua ky|SHOPPING_SET item=thịt ba chỉ quantity=0.5kg
-18-0823|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: cá hồi và rau muống >> cá hồi loại nào rẻ thôi|SHOPPING_SET item=cá hồi note=loại rẻ
+18-0823|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: cá hồi và rau muống >> cá hồi loại nào rẻ thôi|SHOPPING_SET item=cá hồi note=loại nào rẻ
 18-0824|Đang đi mua|tự soạn|mở|chuẩn|đi chợ mua trái cây, đậu phụ, nước mắm nhé >> tới chợ rồi >> mua trái cây rồi|SHOPPING_CHECK item=trái cây
 18-0825|Đang đi mua|tự soạn|mở|chuẩn|đi chợ mua bánh mì, dầu ăn, cà phê gói nhé >> tới chợ rồi >> có dầu ăn rồi|SHOPPING_CHECK item=dầu ăn
 18-0826|Đang đi mua|tự soạn|cất riêng|không dấu|đi chợ mua cà chua, thịt ba chỉ, trứng nhé >> tới siêu thị rồi >> xong ca chua voi trung|SHOPPING_CHECK item=cà chua,trứng
@@ -873,7 +873,7 @@
 18-0871|Thêm món|tự soạn|mở|chuẩn|thêm dầu ăn với cà phê gói vào danh sách mua sắm >> cái cuối bỏ đi|SHOPPING_REMOVE item=cà phê gói
 18-0872|Thêm món|tự soạn|mở|không dấu|thêm sữa với đậu phụ vào danh sách mua sắm >> them giay ve sinh >> nhầm, mì gói nhá|SHOPPING_REPLACE item=giấy vệ sinh by=mì gói
 18-0873|Thêm món|tự soạn|mở|chuẩn|thêm thịt ba chỉ với kem đánh răng vào danh sách mua sắm >> thêm nước mắm >> lấy 2 chai|SHOPPING_SET item=nước mắm quantity=2
-18-0874|Thêm món|tự soạn|mở|chuẩn|thêm bột giặt với giấy vệ sinh vào danh sách mua sắm >> bột giặt loại nào rẻ thôi|SHOPPING_SET item=bột giặt note=loại rẻ
+18-0874|Thêm món|tự soạn|mở|chuẩn|thêm bột giặt với giấy vệ sinh vào danh sách mua sắm >> bột giặt loại nào rẻ thôi|SHOPPING_SET item=bột giặt note=loại nào rẻ
 18-0875|Đang đi mua|tự soạn|mở|chuẩn|cần mua nước rửa chén, trái cây, bánh mì >> mình đang ở tạp hóa >> mua nước rửa chén rồi|SHOPPING_CHECK item=nước rửa chén
 18-0876|Đang đi mua|tự soạn|mở|không dấu|cần mua thịt ba chỉ, bánh mì, trứng >> mình đang ở tạp hóa >> co banh mi roi|SHOPPING_CHECK item=bánh mì
 18-0877|Đang đi mua|tự soạn|cất riêng|thêm từ đệm|cần mua bánh mì, gạo, bột giặt >> mình đang ở siêu thị >> xong bánh mì với bột giặt nghen|SHOPPING_CHECK item=bánh mì,bột giặt
@@ -924,7 +924,7 @@
 18-0922|Thêm món|tự soạn|mở|chuẩn|đi chợ nhớ mua cà chua, trứng >> cái cuối bỏ đi|SHOPPING_REMOVE item=trứng
 18-0923|Thêm món|tự soạn|mở|chuẩn|đi chợ nhớ mua mì gói, rau muống >> thêm bột giặt >> nhầm, bánh mì|SHOPPING_REPLACE item=bột giặt by=bánh mì
 18-0924|Thêm món|tự soạn|mở|thêm từ đệm|đi chợ nhớ mua bỉm cho bé, kem đánh răng >> ê thêm cà phê gói >> lấy nửa ký|SHOPPING_SET item=cà phê gói quantity=0.5kg
-18-0925|Thêm món|tự soạn|mở|thêm từ đệm|đi chợ nhớ mua cá hồi, hành tây >> bot ơi cá hồi loại nào rẻ thôi|SHOPPING_SET item=cá hồi note=loại rẻ
+18-0925|Thêm món|tự soạn|mở|thêm từ đệm|đi chợ nhớ mua cá hồi, hành tây >> bot ơi cá hồi loại nào rẻ thôi|SHOPPING_SET item=cá hồi note=loại nào rẻ
 18-0926|Đang đi mua|tự soạn|mở|không dấu|danh sách đi chợ: trái cây, thịt ba chỉ, gạo >> mua trai cay roi|SHOPPING_CHECK item=trái cây
 18-0927|Đang đi mua|tự soạn|mở|viết tắt|danh sách đi chợ: mì gói, bỉm cho bé, trái cây >> có bỉm cho bé r|SHOPPING_CHECK item=bỉm cho bé
 18-0928|Đang đi mua|tự soạn|cất riêng|chuẩn|danh sách đi chợ: kem đánh răng, sữa, rau muống >> xong kem đánh răng với rau muống|SHOPPING_CHECK item=kem đánh răng,rau muống
@@ -975,7 +975,7 @@
 18-0973|Thêm món|tự soạn|mở|chuẩn|hết bỉm cho bé rồi, cả bột giặt nữa, ghi vào danh sách mua >> cái cuối bỏ đi|SHOPPING_REMOVE item=bột giặt
 18-0974|Thêm món|tự soạn|mở|không dấu|hết mì gói rồi, cả trái cây nữa, ghi vào danh sách mua >> thêm bánh mì >> nham, nuoc mam|SHOPPING_REPLACE item=bánh mì by=nước mắm
 18-0975|Thêm món|tự soạn|mở|thêm từ đệm|hết mì gói rồi, cả cà chua nữa, ghi vào danh sách mua >> thêm trứng >> lấy 5 quả nghen|SHOPPING_SET item=trứng quantity=5
-18-0976|Thêm món|tự soạn|mở|không dấu|hết bỉm cho bé rồi, cả nước rửa chén nữa, ghi vào danh sách mua >> bim cho be loai nao re thoi|SHOPPING_SET item=bỉm cho bé note=loại rẻ
+18-0976|Thêm món|tự soạn|mở|không dấu|hết bỉm cho bé rồi, cả nước rửa chén nữa, ghi vào danh sách mua >> bim cho be loai nao re thoi|SHOPPING_SET item=bỉm cho bé note=loại nào rẻ
 18-0977|Đang đi mua|tự soạn|mở|viết tắt|đi chợ mua bánh mì, hành tây, gạo nhé >> tới siêu thị rồi >> mua bánh mì r|SHOPPING_CHECK item=bánh mì
 18-0978|Đang đi mua|tự soạn|mở|chuẩn|đi chợ mua rau muống, trứng, bỉm cho bé nhé >> tới chợ rồi >> có trứng rồi|SHOPPING_CHECK item=trứng
 18-0979|Đang đi mua|tự soạn|cất riêng|thêm từ đệm|đi chợ mua sữa, cà chua, kem đánh răng nhé >> tới tạp hóa rồi >> này xong sữa với kem đánh răng|SHOPPING_CHECK item=sữa,kem đánh răng
@@ -1026,7 +1026,7 @@
 18-1024|Thêm món|tự soạn|mở|chuẩn|cần mua trứng, bánh mì >> cái cuối bỏ đi|SHOPPING_REMOVE item=bánh mì
 18-1025|Thêm món|tự soạn|mở|thêm từ đệm|cần mua giấy vệ sinh, cà chua >> thêm rau muống nhé >> nhầm, kem đánh răng|SHOPPING_REPLACE item=rau muống by=kem đánh răng
 18-1026|Thêm món|tự soạn|mở|thêm từ đệm|cần mua đậu phụ, trái cây >> thêm trứng giùm cái >> lấy 2 chai|SHOPPING_SET item=trứng quantity=2
-18-1027|Thêm món|tự soạn|mở|thêm từ đệm|cần mua nước mắm, cà phê gói >> ê nước mắm loại nào rẻ thôi|SHOPPING_SET item=nước mắm note=loại rẻ
+18-1027|Thêm món|tự soạn|mở|thêm từ đệm|cần mua nước mắm, cà phê gói >> ê nước mắm loại nào rẻ thôi|SHOPPING_SET item=nước mắm note=loại nào rẻ
 18-1028|Đang đi mua|tự soạn|mở|chuẩn|cần mua đậu phụ, rau muống, cà chua >> mình đang ở chợ >> mua đậu phụ rồi|SHOPPING_CHECK item=đậu phụ
 18-1029|Đang đi mua|tự soạn|mở|không dấu|cần mua cà chua, gạo, rau muống >> mình đang ở WinMart >> co gao roi|SHOPPING_CHECK item=gạo
 18-1030|Đang đi mua|tự soạn|cất riêng|chuẩn|cần mua cà chua, cá hồi, dầu ăn >> mình đang ở Bách Hóa Xanh >> xong cà chua với dầu ăn|SHOPPING_CHECK item=cà chua,dầu ăn
@@ -1077,7 +1077,7 @@
 18-1075|Thêm món|tự soạn|mở|không dấu|ghi vào danh sách đi chợ: đậu phụ và trứng >> cai cuoi bo di|SHOPPING_REMOVE item=trứng
 18-1076|Thêm món|tự soạn|mở|không dấu|ghi vào danh sách đi chợ: thịt ba chỉ và trứng >> them sua >> nhầm, nước mắm|SHOPPING_REPLACE item=sữa by=nước mắm
 18-1077|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: kem đánh răng và bột giặt >> thêm dầu ăn >> lấy 2 chai|SHOPPING_SET item=dầu ăn quantity=2
-18-1078|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: hành tây và bỉm cho bé >> hành tây loại nào rẻ thôi|SHOPPING_SET item=hành tây note=loại rẻ
+18-1078|Thêm món|tự soạn|mở|chuẩn|ghi vào danh sách đi chợ: hành tây và bỉm cho bé >> hành tây loại nào rẻ thôi|SHOPPING_SET item=hành tây note=loại nào rẻ
 18-1079|Đang đi mua|tự soạn|mở|chuẩn|danh sách đi chợ: cà phê gói, nước mắm, thịt ba chỉ >> mua cà phê gói rồi|SHOPPING_CHECK item=cà phê gói
 18-1080|Đang đi mua|tự soạn|mở|viết tắt|danh sách đi chợ: trứng, bỉm cho bé, nước rửa chén >> có bỉm cho bé r|SHOPPING_CHECK item=bỉm cho bé
 18-1081|Đang đi mua|tự soạn|cất riêng|thêm từ đệm|danh sách đi chợ: hành tây, cá hồi, giấy vệ sinh >> xong hành tây với giấy vệ sinh nhá|SHOPPING_CHECK item=hành tây,giấy vệ sinh

@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.utils.MoneyIntent;
@@ -13,6 +15,7 @@ import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.personalitem.constants.PersonalItemConversationMessages;
 import vn.botnhacviec.personalitem.constants.PersonalItemConversationPatterns;
+import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.dto.PersonalItemFocus;
 import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
@@ -59,12 +62,12 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
         if(ids.isEmpty()) return "";
         var item=book.view(uid).items().stream().filter(i->i.id()==ids.getFirst()).findFirst().orElse(null);
         if(item==null) return "";
-        if(!item.kind().equals("TASK")) return item.kind()+"|"+item.title();
+        if(!item.kind().equals(PersonalItemKind.TASK)) return item.kind()+"|"+item.title();
         return book.view(uid).items().stream().filter(i->java.util.Objects.equals(i.id(),item.parent())).findFirst().map(p->"PROJECT|"+p.title()).orElse("");
     }
     @Override
     public List<String> taskTitles(long uid,String project) {
-        var root=find(uid,"PROJECT",project);
+        var root=find(uid,PersonalItemKind.PROJECT,project);
         return root==null?List.of():tasks(uid,root.id()).stream().map(PersonalItemView::title).toList();
     }
     private long now(){return time.now().getEpochSecond();}
@@ -72,7 +75,7 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
     public void clear(long account){repository.deletePersonalContextByAccountId(account);}
     private void focus(long uid,long account,PersonalItemView item,String step) {
         clear(account);
-        repository.insertPersonalContext(account, uid, item.id(), step, item.revision(), now()+(step.equals("OPEN")?900:300));
+        repository.insertPersonalContext(account, uid, item.id(), step, item.revision(), now()+(step.equals("OPEN")?TalkTimeouts.CONTEXT_SECONDS:TalkTimeouts.CONFIRMATION_SECONDS));
     }
 
     @Override
@@ -101,7 +104,7 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
                 String result=route(uid,account,text,f,ctx);
                 if(result==null) return null;
                 if(result.length()>3700) result=PersonalItemConversationMessages.XEM_DAY_DU_TREN_WEB.formatted(result.substring(0,3650));
-                if(source!=null) repository.insertPersonalReceipt(account, source, crypto.encryptText(result), now()+604800);
+                if(source!=null) repository.insertPersonalReceipt(account, source, crypto.encryptText(result), now()+TalkTimeouts.REPLAY_SECONDS);
                 return result;
             });
         } catch(ApiException ex) {clear(account);return ex.getMessage();}
@@ -112,7 +115,7 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
         var m=MONEY.matcher(ChatLanguage.fold(normalizeMoney(text)));
         if(!m.matches() || m.group(2)==null && !PersonalItemConversationPatterns.AMOUNT_PATTERN.matcher(m.group(1)).matches()) throw new IllegalArgumentException();
         long n=parseAmount(m.group(1),m.group(2));
-        if(n<=0 || n>999999999999L) throw new IllegalArgumentException();
+        if(n<=0 || n>MoneyLimits.MAX_AMOUNT) throw new IllegalArgumentException();
         return n;
     }
     private PersonalItemView find(long uid,String kind,String title) {
@@ -124,17 +127,17 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
     private String describe(PersonalItemView i,LocalDate date) {
         String base="#"+i.id()+" · "+i.title();
         return base+switch(i.kind()) {
-            case "HABIT" -> PersonalItemConversationMessages.NGAY_THANG_NAY_CHUOI.formatted(i.days(), i.streak(), (i.logged()?PersonalItemConversationMessages.HOM_NAY_DA_XONG:""));
-            case "GOAL" -> {
+            case PersonalItemKind.HABIT -> PersonalItemConversationMessages.NGAY_THANG_NAY_CHUOI.formatted(i.days(), i.streak(), (i.logged()?PersonalItemConversationMessages.HOM_NAY_DA_XONG:""));
+            case PersonalItemKind.GOAL -> {
                 long months=i.due()==null?1:Math.max(1,ChronoUnit.MONTHS.between(YearMonth.from(date),YearMonth.from(i.due())));
                 long left=i.amount()-i.progress();
                 yield PersonalItemConversationMessages.CON.formatted(money(i.progress()), money(i.amount()), money(left), (i.due()==null?"":PersonalItemConversationMessages.HAN_THANG.formatted(DAY.format(i.due()), money((left+months-1)/months))));
             }
-            case "BILL" -> " · "+money(i.amount())+" · "+DAY.format(i.due())+(i.logged()?PersonalItemConversationMessages.DA_DONG:date.isAfter(i.due())?PersonalItemConversationMessages.QUA_HAN:PersonalItemConversationMessages.CHUA_DONG);
-            case "TASK" -> " · "+switch(i.stage()){case "DONE"->PersonalItemConversationMessages.DA_XONG;case "DOING"->PersonalItemConversationMessages.DANG_LAM;default->PersonalItemConversationMessages.CHO_LAM;}+
+            case PersonalItemKind.BILL -> " · "+money(i.amount())+" · "+DAY.format(i.due())+(i.logged()?PersonalItemConversationMessages.DA_DONG:date.isAfter(i.due())?PersonalItemConversationMessages.QUA_HAN:PersonalItemConversationMessages.CHUA_DONG);
+            case PersonalItemKind.TASK -> " · "+switch(i.stage()){case "DONE"->PersonalItemConversationMessages.DA_XONG;case "DOING"->PersonalItemConversationMessages.DANG_LAM;default->PersonalItemConversationMessages.CHO_LAM;}+
                     (i.due()==null?"":" · "+DAY.format(i.due()));
-            case "CONTACT" -> " · "+i.detail()+(i.due()==null?"":PersonalItemConversationMessages.SINH_NHAT_CON_NGAY.formatted(DAY.format(i.due()), ChronoUnit.DAYS.between(date,i.due())));
-            case "DOCUMENT" -> " · "+i.detail().substring(0,Math.min(i.detail().length(),400));
+            case PersonalItemKind.CONTACT -> " · "+i.detail()+(i.due()==null?"":PersonalItemConversationMessages.SINH_NHAT_CON_NGAY.formatted(DAY.format(i.due()), ChronoUnit.DAYS.between(date,i.due())));
+            case PersonalItemKind.DOCUMENT -> " · "+i.detail().substring(0,Math.min(i.detail().length(),400));
             default -> i.detail().isBlank()?"":" · "+i.detail();
         };
     }
@@ -168,19 +171,19 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             if (ctx == null) return null;
             PersonalItemView item = book.get(uid, ctx.id());
             if (item.revision() != ctx.version()) return null;
-            if (item.kind().equals("CONTACT")) return item.title();
-            if (!item.kind().equals("MEMORY")) return null;
+            if (item.kind().equals(PersonalItemKind.CONTACT)) return item.title();
+            if (!item.kind().equals(PersonalItemKind.MEMORY)) return null;
             if (item.title().startsWith(PersonalItemConversationPatterns.PREF)) return item.title().substring(PersonalItemConversationPatterns.PREF.length());
             return PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches() ? item.detail() : null;
         }
         if (PersonalItemConversationPatterns.PERSON_PATTERN.matcher(key).matches()) {
-            PersonalItemView relation = find(uid,"MEMORY",key);
+            PersonalItemView relation = find(uid,PersonalItemKind.MEMORY,key);
             return relation == null ? null : relation.detail();
         }
-        PersonalItemView contact = find(uid,"CONTACT",key);
+        PersonalItemView contact = find(uid,PersonalItemKind.CONTACT,key);
         if (contact != null) return contact.title();
         for (var item : book.view(uid).items()) {
-            if (item.kind().equals("MEMORY") && PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches()
+            if (item.kind().equals(PersonalItemKind.MEMORY) && PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches()
                     && ChatLanguage.fold(item.detail()).equals(key)) return item.detail();
         }
         return null;
@@ -211,8 +214,8 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             if (item.revision() != ctx.version()) return PersonalItemConversationMessages.MUC_DA_THAY_DOI_HAY;
             if (!edit.matches()) return pending(uid,account,item,"DELETE",0);
             boolean rename = edit.group(1).equals("doi ten");
-            if (rename ? !Set.of("TASK","PROJECT","GOAL","HABIT","BILL").contains(item.kind())
-                       : !item.kind().equals("MEMORY"))
+            if (rename ? !Set.of(PersonalItemKind.TASK,PersonalItemKind.PROJECT,PersonalItemKind.GOAL,PersonalItemKind.HABIT,PersonalItemKind.BILL).contains(item.kind())
+                       : !item.kind().equals(PersonalItemKind.MEMORY))
                 return PersonalItemConversationMessages.CHUA_SUA_DUNG_DOI_TEN;
             if (ChatLanguage.negative(text) || PersonalItemConversationPatterns.DUOC_KHONG_KO_HAY.matcher(f).matches())
                 return PersonalItemConversationMessages.CHUA_SUA_HAY_GUI_LAI;
@@ -229,13 +232,13 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             return describe(item,book.today(uid));
         }
         String kind=switch(f) {
-            case "ban nho gi ve toi","ban dang nho nhung gi ve toi","bo nho cua toi","xem bo nho"->"MEMORY";
-            case "danh ba","danh sach sinh nhat","lien he cua toi"->"CONTACT";
-            case "du an cua toi","danh sach du an"->"PROJECT";
-            case "hoa don thang nay","cac khoan co dinh","hoa don dinh ky"->"BILL";
-            case "muc tieu cua toi","cac quy tiet kiem","tien do tiet kiem"->"GOAL";
-            case "thong ke thoi quen","thoi quen cua toi","danh sach thoi quen"->"HABIT";
-            case "tai lieu cua toi","danh sach tai lieu"->"DOCUMENT";
+            case "ban nho gi ve toi","ban dang nho nhung gi ve toi","bo nho cua toi","xem bo nho"->PersonalItemKind.MEMORY;
+            case "danh ba","danh sach sinh nhat","lien he cua toi"->PersonalItemKind.CONTACT;
+            case "du an cua toi","danh sach du an"->PersonalItemKind.PROJECT;
+            case "hoa don thang nay","cac khoan co dinh","hoa don dinh ky"->PersonalItemKind.BILL;
+            case "muc tieu cua toi","cac quy tiet kiem","tien do tiet kiem"->PersonalItemKind.GOAL;
+            case "thong ke thoi quen","thoi quen cua toi","danh sach thoi quen"->PersonalItemKind.HABIT;
+            case "tai lieu cua toi","danh sach tai lieu"->PersonalItemKind.DOCUMENT;
             default->null;
         };
         if(kind!=null) {
@@ -254,12 +257,12 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
         }
         if(f.startsWith("tim tai lieu ")) { 
             var v=book.view(uid);
-            return list(v.items().stream().filter(i->i.kind().equals("DOCUMENT"))
+            return list(v.items().stream().filter(i->i.kind().equals(PersonalItemKind.DOCUMENT))
                     .filter(i->ChatLanguage.fold(i.title()+" "+book.get(uid,i.id()).detail()).contains(f.substring(13))).toList(),v.today());
         }
         if(PersonalItemConversationPatterns.BAO_GIO_KHI_NAO.matcher(f).matches()) {
             boolean salary=f.contains("luong");
-            PersonalItemView stored=find(uid,"MEMORY",salary?PersonalItemConversationMessages.NGAY_NHAN_LUONG:PersonalItemConversationMessages.GIO_LAM_VIEC);
+            PersonalItemView stored=find(uid,PersonalItemKind.MEMORY,salary?PersonalItemConversationMessages.NGAY_NHAN_LUONG:PersonalItemConversationMessages.GIO_LAM_VIEC);
             if(stored==null) return PersonalItemConversationMessages.CHUA_CO_THONG_TIN_NAY;
             if(salary && PersonalItemConversationPatterns.ROUTE_PATTERN_3.matcher(stored.detail()).matches()) {
                 int day=Integer.parseInt(stored.detail());
@@ -275,22 +278,22 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             return describe(stored,book.today(uid));
         }
         if(PersonalItemConversationPatterns.TOI_MINH_HAY_THUONG.matcher(f).matches()) {
-            var item=find(uid,"MEMORY",PersonalItemConversationMessages.SO_THICH);
+            var item=find(uid,PersonalItemKind.MEMORY,PersonalItemConversationMessages.SO_THICH);
             if(item!=null) return describe(item,book.today(uid));
         }
         if(PersonalItemConversationPatterns.XEM_TIEN_DO_QUY.matcher(f).matches()) {
-            var goal=find(uid,"GOAL",PersonalItemConversationPatterns.XEM_TIEN_DO_QUY_2.matcher(f).replaceFirst(""));
+            var goal=find(uid,PersonalItemKind.GOAL,PersonalItemConversationPatterns.XEM_TIEN_DO_QUY_2.matcher(f).replaceFirst(""));
             if(goal==null) return PersonalItemConversationMessages.CHUA_CO_MUC_TIEU_NAY;
             focus(uid,account,goal,"OPEN");
             return describe(goal,book.today(uid));
         }
         if(ctx!=null && f.startsWith("gop them ") && !question) {
             PersonalItemView current=book.get(uid,ctx.id());
-            if(current.kind().equals("GOAL")) return pending(uid,account,current,"ADD",amount(f.substring(9)));
+            if(current.kind().equals(PersonalItemKind.GOAL)) return pending(uid,account,current,"ADD",amount(f.substring(9)));
         }
         if(f.startsWith("tuan nay ") && PersonalItemConversationPatterns.MAY_HOM_NGAY_BAO.matcher(f).matches()) {
             LocalDate today=book.today(uid),monday=today.minusDays(today.getDayOfWeek().getValue()-1);
-            var habits=book.view(uid).items().stream().filter(i->i.kind().equals("HABIT") && (" "+f+" ").contains(" "+ChatLanguage.fold(i.title())+" ")).toList();
+            var habits=book.view(uid).items().stream().filter(i->i.kind().equals(PersonalItemKind.HABIT) && (" "+f+" ").contains(" "+ChatLanguage.fold(i.title())+" ")).toList();
             if(habits.size()!=1) return PersonalItemConversationMessages.GHI_RO_TEN_THOI_QUEN;
             var h=habits.getFirst();
             LocalDate start=h.created().isAfter(monday)?h.created():monday;
@@ -309,9 +312,9 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
                     return PersonalItemConversationMessages.BAN_DANG_NOI_DEN_AI;
                 return null;
             }
-            PersonalItemView preference = find(uid,"MEMORY",PersonalItemConversationPatterns.PREF + name);
+            PersonalItemView preference = find(uid,PersonalItemKind.MEMORY,PersonalItemConversationPatterns.PREF + name);
             if (gift.matches() || PersonalItemConversationPatterns.GI_NHUNG_CAI.matcher(like.group(2)).matches()) {
-                PersonalItemView contact = find(uid,"CONTACT",name);
+                PersonalItemView contact = find(uid,PersonalItemKind.CONTACT,name);
                 if (preference == null) return PersonalItemConversationMessages.MINH_CHUA_BIET_SO_THICH.formatted(name);
                 focus(uid,account,preference,"OPEN");
                 String answer = PersonalItemConversationMessages.THICH.formatted(name, preference.detail());
@@ -328,32 +331,32 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             if (question || ChatLanguage.sensitive(text) || MoneyIntent.money(f) || ChatLanguage.negative(text)
                     || PersonalItemConversationPatterns.NEU_CHUA_KHONG_CO.matcher(f).matches()) return null;
             if (preference != null) return PersonalItemConversationMessages.DA_CO_SO_THICH_DE.formatted(PersonalItemConversationPatterns.PREF, name);
-            return saved(uid,account,new PersonalItemInput("MEMORY",PersonalItemConversationPatterns.PREF + name,text.substring(like.start(2),like.end(2)),
+            return saved(uid,account,new PersonalItemInput(PersonalItemKind.MEMORY,PersonalItemConversationPatterns.PREF + name,text.substring(like.start(2),like.end(2)),
                     null,null,null,null,null,null,null),null);
         }
         var recall=PersonalItemConversationPatterns.CON_BAO_LAU_DEN.matcher(f);
         if(recall.matches() && !PersonalItemConversationPatterns.ROUTE_PATTERN_2.matcher(f).matches()) {
             String name = person(uid,recall.group(1),ctx);
-            var item = name == null ? null : find(uid,"CONTACT",name);
+            var item = name == null ? null : find(uid,PersonalItemKind.CONTACT,name);
             if (item != null) focus(uid,account,item,"OPEN");
             return item==null?PersonalItemConversationMessages.CHUA_CO_NGAY_SINH_NHAT:describe(item,book.today(uid));
         }
         if(PersonalItemConversationPatterns.TOI_MINH_HAY_THUONG_3.matcher(f).matches()) {
             String key=f.contains("thich")?PersonalItemConversationMessages.SO_THICH:PersonalItemConversationPatterns.TOI.split(f)[0];
-            var item=find(uid,"MEMORY",key);
+            var item=find(uid,PersonalItemKind.MEMORY,key);
             if (item != null) focus(uid,account,item,"OPEN");
             return item==null?PersonalItemConversationMessages.MINH_CHUA_CO_THONG_TIN:describe(item,book.today(uid));
         }
         var lookup=PersonalItemConversationPatterns.CUA_TOI_MINH_LA.matcher(f);
         if(lookup.matches()) {
-            var item=find(uid,"MEMORY",lookup.group(1));
+            var item=find(uid,PersonalItemKind.MEMORY,lookup.group(1));
             if(item!=null) return describe(item,book.today(uid));
         }
         var project=PersonalItemConversationPatterns.TIEN_DO_DU_AN.matcher(f);
         if(project.matches() || ctx!=null && PersonalItemConversationPatterns.TIEN_DO_SAO_ROI.matcher(f).matches()) {
-            PersonalItemView root=project.matches() && !f.equals("du an duoc bao nhieu phan tram roi")?find(uid,"PROJECT",project.group(1)):ctx==null?null:book.get(uid,ctx.id());
-            if(root!=null && root.kind().equals("TASK")) root=book.get(uid,root.parent());
-            if(root==null || !root.kind().equals("PROJECT")) return PersonalItemConversationMessages.CHON_DU_AN_BANG_MO;
+            PersonalItemView root=project.matches() && !f.equals("du an duoc bao nhieu phan tram roi")?find(uid,PersonalItemKind.PROJECT,project.group(1)):ctx==null?null:book.get(uid,ctx.id());
+            if(root!=null && root.kind().equals(PersonalItemKind.TASK)) root=book.get(uid,root.parent());
+            if(root==null || !root.kind().equals(PersonalItemKind.PROJECT)) return PersonalItemConversationMessages.CHON_DU_AN_BANG_MO;
             var tasks=tasks(uid,root.id());
             long done=tasks.stream().filter(i->i.stage().equals("DONE")).count();
             focus(uid,account,root,"OPEN");
@@ -363,25 +366,25 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
         var fact=PersonalItemConversationPatterns.NGUOI_YEU_BAN_THAN.matcher(f);
         if(fact.matches() && !ChatLanguage.sensitive(text) && !MoneyIntent.money(f) && !PersonalItemConversationPatterns.NAY_NO_DO.matcher(f).matches()) {
             String label=fact.group(1)!=null?text.substring(0,fact.end(1)):fact.group(2)!=null?PersonalItemConversationMessages.SO_THICH:fact.group(3)!=null?PersonalItemConversationMessages.GIO_LAM_VIEC:PersonalItemConversationMessages.NGAY_NHAN_LUONG;
-            var existing=find(uid,"MEMORY",label);
+            var existing=find(uid,PersonalItemKind.MEMORY,label);
             if(existing!=null) return PersonalItemConversationMessages.DA_CO_MUC_DE_SUA.formatted(label, label);
-            return saved(uid,account,new PersonalItemInput("MEMORY",label,text.substring(fact.start(5),fact.end(5)),null,null,null,null,null,null,null),null);
+            return saved(uid,account,new PersonalItemInput(PersonalItemKind.MEMORY,label,text.substring(fact.start(5),fact.end(5)),null,null,null,null,null,null,null),null);
         }
         var changeMemory=PersonalItemConversationPatterns.CAP_NHAT_BO_NHO.matcher(f);
         if(changeMemory.matches()) {
-            var old=find(uid,"MEMORY",changeMemory.group(1));
+            var old=find(uid,PersonalItemKind.MEMORY,changeMemory.group(1));
             if(old==null) return PersonalItemConversationMessages.KHONG_CO_THONG_TIN_NAY;
             if(ChatLanguage.sensitive(text)) return PersonalItemConversationMessages.KHONG_LUU_THONG_TIN_BAO;
-            return saved(uid,account,new PersonalItemInput("MEMORY",old.title(),text.substring(changeMemory.start(2)),null,null,null,null,null,null,old.revision()),old.id());
+            return saved(uid,account,new PersonalItemInput(PersonalItemKind.MEMORY,old.title(),text.substring(changeMemory.start(2)),null,null,null,null,null,null,old.revision()),old.id());
         }
         if(f.startsWith("quen thong tin ")) {
-            PersonalItemView item=find(uid,"MEMORY",f.substring("quen thong tin ".length()));
+            PersonalItemView item=find(uid,PersonalItemKind.MEMORY,f.substring("quen thong tin ".length()));
             return item==null?PersonalItemConversationMessages.KHONG_THAY_THONG_TIN_NAY:pending(uid,account,item,"DELETE",0);
         }
         var info=PersonalItemConversationPatterns.NHO_GIUP_TOI_HAY.matcher(f);
         if(info.matches()) {
             if(ChatLanguage.sensitive(text)) return PersonalItemConversationMessages.KHONG_DUNG_BO_NHO_CA;
-            String type=info.group(1).equals("them lien he")? "CONTACT":"MEMORY";
+            String type=info.group(1).equals("them lien he")? PersonalItemKind.CONTACT:PersonalItemKind.MEMORY;
             String name=text.substring(info.start(2),info.end(2));
             var old=find(uid,type,name);
             if(old!=null) return PersonalItemConversationMessages.DA_CO_MUC_HAY_SUA.formatted(old.id());
@@ -394,29 +397,29 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             if (resolved != null) who = resolved;
             else if (PersonalItemConversationPatterns.CUA_CO_AY_ANH.matcher(birthday.group(1)).matches())
                 return PersonalItemConversationMessages.BAN_MUON_LUU_SINH_NHAT;
-            var old=find(uid,"CONTACT",who);
+            var old=find(uid,PersonalItemKind.CONTACT,who);
             var day=LocalDate.of(2000,Integer.parseInt(birthday.group(3)),Integer.parseInt(birthday.group(2)));
             if(old!=null && old.due()!=null) return PersonalItemConversationMessages.DA_LUU_SUA_NGAY_TREN.formatted(describe(old,book.today(uid)));
-            return saved(uid,account,new PersonalItemInput("CONTACT",who,old==null?"":old.detail(),day,null,null,null,null,null,old==null?null:old.revision()),old==null?null:old.id());
+            return saved(uid,account,new PersonalItemInput(PersonalItemKind.CONTACT,who,old==null?"":old.detail(),day,null,null,null,null,null,old==null?null:old.revision()),old==null?null:old.id());
         }
         var listed=PersonalItemConversationPatterns.TAO_DU_AN_GOM.matcher(f);
         if(listed.matches() && (text.equals(ChatLanguage.fold(text)) || PersonalItemConversationPatterns.GOM_CAC_VIEC.matcher(text).matches())) {
             String title=text.substring(listed.start(1),listed.end(1));
             var works=java.util.Arrays.stream(PersonalItemConversationPatterns.VA.split(text.substring(listed.start(2)))).map(String::strip).filter(w->!w.isEmpty()).toList();
             if(works.size()>20) return PersonalItemConversationMessages.MOI_LAN_TAO_TOI_DA;
-            if(find(uid,"PROJECT",title)!=null) return PersonalItemConversationMessages.DA_CO_DU_AN_NHAN.formatted(title, title);
-            String done=saved(uid,account,new PersonalItemInput("PROJECT",title,"",null,null,null,null,null,null,null),null);
-            var root=find(uid,"PROJECT",title);
+            if(find(uid,PersonalItemKind.PROJECT,title)!=null) return PersonalItemConversationMessages.DA_CO_DU_AN_NHAN.formatted(title, title);
+            String done=saved(uid,account,new PersonalItemInput(PersonalItemKind.PROJECT,title,"",null,null,null,null,null,null,null),null);
+            var root=find(uid,PersonalItemKind.PROJECT,title);
             if(root==null) return done;
-            for(String work:works) saved(uid,account,new PersonalItemInput("TASK",work,"",null,root.id(),null,2,null,null,null),null);
+            for(String work:works) saved(uid,account,new PersonalItemInput(PersonalItemKind.TASK,work,"",null,root.id(),null,2,null,null,null),null);
             focus(uid,account,root,"OPEN");
             return PersonalItemConversationMessages.DA_TAO_DU_AN_VOI.formatted(title, works.size(), list(tasks(uid,root.id()),book.today(uid)));
         }
-        if(f.startsWith("tao du an ")) return saved(uid,account,new PersonalItemInput("PROJECT",text.substring("tao du an ".length()),"",null,null,null,null,null,null,null),null);
+        if(f.startsWith("tao du an ")) return saved(uid,account,new PersonalItemInput(PersonalItemKind.PROJECT,text.substring("tao du an ".length()),"",null,null,null,null,null,null,null),null);
         if(f.startsWith("them viec ") || f.startsWith("them cong viec ")) {
             if(ctx==null) return PersonalItemConversationMessages.HAY_MO_DU_AN_TRUOC;
             var current=book.get(uid,ctx.id());
-            Long parent=current.kind().equals("PROJECT")?Long.valueOf(current.id()):current.parent();
+            Long parent=current.kind().equals(PersonalItemKind.PROJECT)?Long.valueOf(current.id()):current.parent();
             if(parent==null) return PersonalItemConversationMessages.HAY_MO_DU_AN_TRUOC_2;
             String title=text.substring(f.startsWith("them viec ")?10:15);
             LocalDate date=null;
@@ -427,12 +430,12 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
                 date=parsed.eventAt().toLocalDate();
                 title=title.substring(0,at);
             }
-            return saved(uid,account,new PersonalItemInput("TASK",title,"",date,parent,null,2,null,null,null),null);
+            return saved(uid,account,new PersonalItemInput(PersonalItemKind.TASK,title,"",date,parent,null,2,null,null,null),null);
         }
         var complete=PersonalItemConversationPatterns.VIEC_THU_DAU_TIEN.matcher(f);
         if(ctx!=null && complete.matches()) {
             var current=book.get(uid,ctx.id());
-            Long parent=current.kind().equals("PROJECT")?Long.valueOf(current.id()):current.parent();
+            Long parent=current.kind().equals(PersonalItemKind.PROJECT)?Long.valueOf(current.id()):current.parent();
             if(parent==null) return PersonalItemConversationMessages.MO_DU_AN_TRUOC_NHE;
             int index=switch(complete.group(1)){case "dau tien","nhat"->1;case "hai"->2;case "ba"->3;default->Integer.parseInt(complete.group(1));};
             var tasks=tasks(uid,parent);
@@ -441,31 +444,31 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             return pending(uid,account,task,"DONE",0);
         }
         var monthly=PersonalItemConversationPatterns.MOI_THANG_NGAY_TOI.matcher(f);
-        if(monthly.matches()) return saved(uid,account,new PersonalItemInput("BILL",text.substring(monthly.start(2),monthly.end(2)),"",null,null,null,null,amount(monthly.group(3)),Integer.valueOf(monthly.group(1)),null),null);
+        if(monthly.matches()) return saved(uid,account,new PersonalItemInput(PersonalItemKind.BILL,text.substring(monthly.start(2),monthly.end(2)),"",null,null,null,null,amount(monthly.group(3)),Integer.valueOf(monthly.group(1)),null),null);
         var bill=PersonalItemConversationPatterns.THEM_HOA_DON_MOI.matcher(f);
-        if(bill.matches()) return saved(uid,account,new PersonalItemInput("BILL",text.substring(bill.start(1),bill.end(1)),"",null,null,null,null,amount(bill.group(2)),Integer.valueOf(bill.group(3)),null),null);
+        if(bill.matches()) return saved(uid,account,new PersonalItemInput(PersonalItemKind.BILL,text.substring(bill.start(1),bill.end(1)),"",null,null,null,null,amount(bill.group(2)),Integer.valueOf(bill.group(3)),null),null);
         var pay=PersonalItemConversationPatterns.TOI_MINH_DA_DONG.matcher(f);
         if(pay.matches()) {
-            var item=find(uid,"BILL",pay.group(1));
+            var item=find(uid,PersonalItemKind.BILL,pay.group(1));
             if(item!=null) return pending(uid,account,item,"PAY",0);
         }
         if(PersonalItemConversationPatterns.THEM_HOA_DON_MOI_2.matcher(f).matches() && !f.contains(" trong ") && !f.contains("nhac"))
             return PersonalItemConversationMessages.CHUA_LUU_VI_DU_THEM;
         var goal=PersonalItemConversationPatterns.TAO_MUC_TIEU_TOI.matcher(f);
-        if(goal.matches()) return saved(uid,account,new PersonalItemInput("GOAL",text.substring(goal.start(1),goal.end(1)),"",
+        if(goal.matches()) return saved(uid,account,new PersonalItemInput(PersonalItemKind.GOAL,text.substring(goal.start(1),goal.end(1)),"",
                 book.today(uid).plusMonths(Integer.parseInt(goal.group(3))),null,null,null,amount(goal.group(2)),null,null),null);
         var contribution=PersonalItemConversationPatterns.TOI_MINH_VUA_GOP.matcher(f);
         if(contribution.matches()) {
-            PersonalItemView goalItem=find(uid,"GOAL",contribution.group(3));
+            PersonalItemView goalItem=find(uid,PersonalItemKind.GOAL,contribution.group(3));
             if(goalItem==null) return PersonalItemConversationMessages.KHONG_THAY_QUY_NAY_CHUA;
             return pending(uid,account,goalItem,contribution.group(1).equals("rut")?"WITHDRAW":"ADD",amount(contribution.group(2)));
         }
         var habit=PersonalItemConversationPatterns.THEO_DOI_THOI_QUEN.matcher(f);
-        if(habit.matches()) return saved(uid,account,new PersonalItemInput("HABIT",text.substring(habit.start(1),habit.end(1)),"",null,null,null,null,null,habit.group(2)==null?null:Integer.valueOf(habit.group(2)),null),null);
+        if(habit.matches()) return saved(uid,account,new PersonalItemInput(PersonalItemKind.HABIT,text.substring(habit.start(1),habit.end(1)),"",null,null,null,null,null,habit.group(2)==null?null:Integer.valueOf(habit.group(2)),null),null);
         var log=PersonalItemConversationPatterns.HOM_NAY_TOI_DA.matcher(f);
         if(log.matches() && !MoneyIntent.money(f) || ctx!=null && f.equals("hom nay xong roi")) {
-            PersonalItemView item=ctx!=null && f.equals("hom nay xong roi")?book.get(uid,ctx.id()):find(uid,"HABIT",log.group(1));
-            if(item!=null && item.kind().equals("HABIT")) {
+            PersonalItemView item=ctx!=null && f.equals("hom nay xong roi")?book.get(uid,ctx.id()):find(uid,PersonalItemKind.HABIT,log.group(1));
+            if(item!=null && item.kind().equals(PersonalItemKind.HABIT)) {
                 var done=book.change(uid,item.id(),item.revision(),"LOG",0);
                 focus(uid,account,done,"OPEN");
                 return describe(done,book.today(uid));

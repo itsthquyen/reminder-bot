@@ -5,6 +5,7 @@ import vn.botnhacviec.conversation.constants.FollowUpCommands;
 import vn.botnhacviec.conversation.constants.FollowUpMessages;
 import vn.botnhacviec.conversation.constants.FollowUpPatterns;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -22,6 +23,7 @@ import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TimeWords;
+import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.user.dto.UserContext;
 
@@ -109,13 +111,13 @@ public class FollowUpServiceImpl implements FollowUpService {
         var about = FollowUpPatterns.LICH.matcher(raw);
         if (about.matches()) {
             String said = about.group(2);
-            return reminderFollowUpResolver.fired(user, account, new RecentItem(Long.valueOf(about.group(1)), recent.entry(), recent.note(), "F", recent.at()), core(said), ChatLanguage.fold(core(said)), ChatLanguage.fold(said), now, true);
+            return reminderFollowUpResolver.fired(user, account, new RecentItem(Long.valueOf(about.group(1)), recent.entry(), recent.note(), RecentKind.FIRED_REMINDER, recent.at()), core(said), ChatLanguage.fold(core(said)), ChatLanguage.fold(said), now, true);
         }
         PhraseStep step = moneyFollowUpResolver.draft(uid, account, s, g, f);
         if (step == null) step = book(uid, account, s, g, raw);
         if (step == null) step = moneyFollowUpResolver.pendingMoney(uid, account, g, f);
         if (step == null && talking && financeFocusService.pendingAction(uid, account) == null) step = topicFollowUpResolver.topic(user, account, topic, s, g, now);
-        if (step == null && !talking && "F".equals(recent.last())) step = reminderFollowUpResolver.fired(user, account, recent, s, g, f, now, false);
+        if (step == null && !talking && RecentKind.FIRED_REMINDER.equals(recent.last())) step = reminderFollowUpResolver.fired(user, account, recent, s, g, f, now, false);
         if (step == null) step = reminderFollowUpResolver.reminder(ctx, account, recent, s, g, raw, now, talking);
         if (step == null && !question) step = debtFollowUpResolver.debt(uid, account, recent, s, g, now);
         if (step == null && !FollowUpPatterns.APPLY_PATTERN.matcher(raw).matches()) step = moneyFollowUpResolver.money(uid, account, recent, s, g, raw, now.toLocalDate(), talking);
@@ -129,7 +131,7 @@ public class FollowUpServiceImpl implements FollowUpService {
     private PhraseStep book(long uid, long account, String s, String g, String raw) {
         String[] open = organizer.focused(uid, account).split("\\|", 2);
         if (open.length < 2 || MoneyMention.has(g)) return null;
-        if (open[0].equals("PROJECT")) {
+        if (open[0].equals(PersonalItemKind.PROJECT)) {
             var tasks = organizer.taskTitles(uid, open[1]);
             if (FollowUpPatterns.CON_CO_NHUNG_VIEC.matcher(g).matches()) return PhraseStep.as(FollowUpCommands.CON_VIEC_NAO);
             var done = FollowUpPatterns.DA_VUA_MINH_LAM.matcher(g);
@@ -141,7 +143,7 @@ public class FollowUpServiceImpl implements FollowUpService {
             var add = FollowUpPatterns.QUEN_THEM_BO_SUNG.matcher(wf);
             if (add.matches() && !FollowUpPatterns.GI_NAO_DAU_BAO.matcher(wf).matches() && add.group(1).split(" ").length <= 8) return PhraseStep.as(FollowUpCommands.THEM_VIEC.formatted(whole.substring(add.start(1), add.end(1))));
         }
-        if (open[0].equals("HABIT")) {
+        if (open[0].equals(PersonalItemKind.HABIT)) {
             String title = ChatLanguage.fold(open[1]);
             if (g.matches("(?:hom nay |nay )?(?:da )?(?:lam |tap |xong)(?:xong )?(?:roi)?|(?:hom nay|nay) (?:da )?(?:lam|xong|lam xong)(?: roi)?|danh dau(?: cho)?(?: hom nay| nay)?|(?:hom nay |nay |vua |da )*" + Pattern.quote(title) + "(?: xong)?(?: roi)?")) return PhraseStep.as(FollowUpCommands.HOM_NAY_DA.formatted(open[1]));
             if (FollowUpPatterns.CHUOI_DUOC_BAO_NHIEU.matcher(g).matches()) return PhraseStep.as(FollowUpCommands.THONG_KE_THOI_QUEN);

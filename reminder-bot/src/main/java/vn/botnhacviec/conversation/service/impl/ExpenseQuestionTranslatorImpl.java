@@ -2,10 +2,13 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorCommands;
 import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorMessages;
 import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
+import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -68,7 +71,7 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
             return PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO);
         }
         // Vừa nói chuyện chi tiêu thì "hôm nay bao nhiêu" là hỏi tổng chi
-        if (!when.isEmpty() && "S".equals(conversationMemoryService.recent(account).last()) && ExpenseQuestionTranslatorPatterns.THE_VAY_CON_HOM.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted(when));
+        if (!when.isEmpty() && RecentKind.EXPENSE.equals(conversationMemoryService.recent(account).last()) && ExpenseQuestionTranslatorPatterns.THE_VAY_CON_HOM.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted(when));
         // Khoản lớn nhất, trung bình
         if (ExpenseQuestionTranslatorPatterns.KHOAN_MUC_CAI_THU.matcher(f).matches())
             return biggest(uid, account, when.isEmpty() ? ExpenseQuestionTranslatorMessages.THANG_NAY : when, today);
@@ -87,8 +90,8 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
     public PhraseStep biggest(long uid, long account, String when, LocalDate today) {
         var id = expenseReportService.largestId(uid, when, today);
         var old = conversationMemoryService.recent(account);
-        id.ifPresent(x -> conversationMemoryService.remember(account, new RecentItem(old.reminder(), x, old.note(), "S", time.now().getEpochSecond()), 1800));
-        conversationMemoryService.topic(account, "Q", when);
+        id.ifPresent(x -> conversationMemoryService.remember(account, new RecentItem(old.reminder(), x, old.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS));
+        conversationMemoryService.topic(account, TopicKind.EXPENSE_REPORT, when);
         return PhraseStep.say(expenseReportService.largest(uid, when, today));
     }
 }

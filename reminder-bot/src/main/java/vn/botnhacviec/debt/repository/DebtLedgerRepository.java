@@ -1,6 +1,7 @@
 package vn.botnhacviec.debt.repository;
 
 import vn.botnhacviec.debt.dto.DebtEventView;
+import vn.botnhacviec.debt.dto.DebtPaymentTotal;
 import vn.botnhacviec.debt.dto.DebtView;
 
 import java.time.*;
@@ -30,4 +31,7 @@ public interface DebtLedgerRepository {
     int updateReminderStatusByUserIdAndDebtIdAndStatus(long uid, long id);
 
     int insertDebtEvent2(long uid, long id, String kind, long before, long after, long paid, LocalDate date, long createdAt, Long reversal, Object requestKey, Long wallet);
+
+    /** Tổng đã trả của từng người, nhiều nhất trước. from = null là tính từ đầu. */
+    List<DebtPaymentTotal> sumPaymentsByPerson(long uid, boolean receivable, LocalDate from, LocalDate until);
 }

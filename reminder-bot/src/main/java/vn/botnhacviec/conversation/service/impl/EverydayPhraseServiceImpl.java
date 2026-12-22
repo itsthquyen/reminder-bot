@@ -2,6 +2,7 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.EverydayPhraseCommands;
 import vn.botnhacviec.conversation.constants.EverydayPhraseMessages;
@@ -10,6 +11,7 @@ import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.PlainTalkMessages;
 import vn.botnhacviec.conversation.constants.PlainTalkPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.ChoiceList;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.ProposedReminder;
@@ -101,7 +103,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         if (m.matches()) {
             int i = switch (m.group(1)) { case "mot", "nhat", "dau", "dau tien" -> 1; case "hai" -> 2; case "ba" -> 3; case "bon", "tu" -> 4; case "nam" -> 5; case "giua" -> (n + 1) / 2; case "cuoi", "cuoi cung" -> n; default -> Integer.parseInt(m.group(1)); };
             if (i >= 1 && i <= n) return run(ctx, o.items().get(i - 1).text());
-            focus.put(account, FocusSlot.CHOICES, o, time.now().getEpochSecond() + 600);
+            focus.put(account, FocusSlot.CHOICES, o, time.now().getEpochSecond() + TalkTimeouts.CHOICE_SECONDS);
             return PhraseStep.say(EverydayPhraseMessages.KHONG_CO_LUA_CHON_BAN.formatted(m.group(1), n));
         }
         if (EverydayPhrasePatterns.KHONG_PHAI_KO_CAI.matcher(f).matches()) {
@@ -332,7 +334,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         if (EverydayPhrasePatterns.XONG_ROI_HET_VIEC.matcher(f).matches()) {
             var recent = conversationMemoryService.recent(account);
             var owed = financeFocusService.balances(user.getId());
-            var item = "D".equals(recent.last()) && recent.reminder() != null ? reminders.upcoming(user.getId()).stream().filter(r -> r.getId().equals(recent.reminder())).findFirst().orElse(null) : null;
+            var item = RecentKind.DEBT.equals(recent.last()) && recent.reminder() != null ? reminders.upcoming(user.getId()).stream().filter(r -> r.getId().equals(recent.reminder())).findFirst().orElse(null) : null;
             if (item != null && !owed.isEmpty()) {
                 var debt = financeFocusService.lastBalance(user.getId(), account).orElse(owed.getFirst());
                 return PhraseStep.say(EverydayPhraseMessages.BAN_XONG_VIEC_NAO_NHAN.formatted(item.getContent(), VnFormat.when(EverydayText.at(item, user), now.toLocalDate()), item.getContent().toLowerCase(Locale.ROOT), (debt.receivable() ? EverydayPhraseMessages.NO_BAN_NHAN_TRA_HET.formatted(debt.name(), EverydayText.money(debt.amount()), debt.name())

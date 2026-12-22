@@ -41,4 +41,10 @@ public interface PersonalDataRepository {
     Long countTaskByCreatedBy(long uid);
 
     int deleteAppUserById(long uid);
+
+    /** Mọi bảng có dữ liệu của người dùng, theo tên mục trong file xuất. */
+    Map<String,List<Map<String,Object>>> exportRows(long uid);
+
+    /** Giữ hàng tài khoản khi còn việc nhóm trỏ tới, nhưng xóa mọi thông tin riêng. */
+    void anonymizeUser(long uid, String replacementName);
 }

@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.ItemEditMessages;
@@ -282,7 +283,7 @@ public class ItemEditServiceImpl implements ItemEditService {
     }
 
     private void waitFor(Long account, ShownItems current, List<Long> ids) {
-        shownItemMemoryService.remember(account, new ShownItems(current.reminder(), ids, ItemEditStep.EDIT, time.now().plusSeconds(300), null,current.versions()));
+        shownItemMemoryService.remember(account, new ShownItems(current.reminder(), ids, ItemEditStep.EDIT, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null,current.versions()));
     }
 
 

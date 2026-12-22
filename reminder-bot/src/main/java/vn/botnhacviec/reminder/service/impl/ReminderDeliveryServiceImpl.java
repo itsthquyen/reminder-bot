@@ -16,6 +16,7 @@ import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
+import vn.botnhacviec.reminder.constants.ReminderConstants;
 import vn.botnhacviec.reminder.constants.ReminderDeliveryMessages;
 import vn.botnhacviec.reminder.domain.DeliveryLog;
 import vn.botnhacviec.reminder.domain.Reminder;
@@ -107,7 +108,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
         AppUser user = s.user();
         if (guard.suspended(user.getId())) {
             tx.executeWithoutResult(st -> reminders.findById(reminderId).filter(x -> x.getStatus()==Reminder.Status.SENDING)
-                    .ifPresent(x -> x.deferTo(time.now().plusSeconds(900))));
+                    .ifPresent(x -> x.deferTo(time.now().plusSeconds(ReminderConstants.SUSPENDED_RETRY_SECONDS))));
             return;
         }
         ZoneId zone = user.zone();

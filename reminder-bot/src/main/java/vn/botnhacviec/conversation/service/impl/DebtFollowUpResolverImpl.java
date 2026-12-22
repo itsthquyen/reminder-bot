@@ -5,6 +5,7 @@ import vn.botnhacviec.conversation.constants.DebtFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.DebtFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.DebtFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.DebtFollowUpResolver;
@@ -38,7 +39,7 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
 
     @Override
     public PhraseStep debt(long uid, long account, RecentItem recent, String s, String g, LocalDateTime now) {
-        if (!"D".equals(recent.last()) || financeFocusService.awaiting(uid, account)) return null;
+        if (!RecentKind.DEBT.equals(recent.last()) || financeFocusService.awaiting(uid, account)) return null;
         if (financeFocusService.balances(uid).stream().anyMatch(DebtBalance::receivable) && DebtFollowUpResolverPatterns.CON_NHUNG_AI_NUA.matcher(g).matches()) return PhraseStep.as(DebtFollowUpResolverCommands.AI_NO_TOI);
         var last = financeFocusService.lastBalance(uid, account).orElse(null);
         if (last == null) return null;

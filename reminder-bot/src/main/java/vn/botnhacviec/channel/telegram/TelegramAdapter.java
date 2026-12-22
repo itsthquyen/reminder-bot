@@ -118,6 +118,21 @@ public class TelegramAdapter implements ChannelAdapter {
         }
     }
 
+    @Override
+    public void refresh(IncomingMessage cb, OutgoingMessage message) {
+        acknowledgeTap(cb);
+        if (cb.messageId() == null) {
+            send(cb.externalChatId(), message);
+            return;
+        }
+        try {
+            api.editMessage(cb.externalChatId(), cb.messageId(), message.text(), keyboard(message));
+        } catch (TelegramApiException e) {
+            // Nội dung không đổi hoặc tin quá cũ: không cần báo người dùng
+            log.debug("Cập nhật tin lỗi: {}", e.getMessage());
+        }
+    }
+
     private static boolean localLink(String link) {
         String host = java.net.URI.create(link).getHost();
         return !"https".equalsIgnoreCase(java.net.URI.create(link).getScheme())

@@ -4,8 +4,11 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.expense.dto.EntryDto;
+import vn.botnhacviec.expense.dto.EntryPart;
 import vn.botnhacviec.expense.dto.TripDto;
 import vn.botnhacviec.expense.repository.FinanceApiRepository;
+import vn.botnhacviec.expense.utils.MoneyIntent;
 
 import java.time.*;
 import java.util.*;
@@ -84,5 +87,25 @@ public class FinanceApiRepositoryImpl implements FinanceApiRepository {
     @Override
     public int deleteSpendingEntryByIdAndUserId(long id, Long uid) {
         return db.update(DELETE_SPENDING_ENTRY_BY_ID_AND_USER_ID, id, uid);
+    }
+
+    @Override
+    public List<EntryDto> findEntries(long uid, LocalDate from, LocalDate until, Long trip, Map<Long,List<EntryPart>> parts) {
+        var sql = new StringBuilder("select id,label_enc,amount,spent_on,is_income,trip_id,revision,refund_of,exists(select 1 from spending_entry r where r.refund_of=e.id),category_override,wallet_id,transfer_id,bill_id,recurring_id from spending_entry e where user_id=? and spent_on between ? and ?");
+        var args = new ArrayList<Object>(List.of(uid, java.sql.Date.valueOf(from), java.sql.Date.valueOf(until)));
+        if (trip != null && trip == 0) sql.append(" and trip_id is null");
+        else if (trip != null) {
+            sql.append(" and trip_id=?");
+            args.add(trip);
+        }
+        return db.query(sql.append(" order by spent_on desc,id desc").toString(), (rs, i) -> {
+            String label=crypto.decryptText(rs.getString(2));
+            boolean income=rs.getBoolean(5);
+            long id=rs.getLong(1);
+            Long refund=rs.getObject(8,Long.class);
+            return new EntryDto(id,label,refund==null?rs.getLong(3):-rs.getLong(3),rs.getDate(4).toLocalDate(),income,
+                    rs.getObject(6,Long.class),rs.getString(10)==null?MoneyIntent.category(label,income):rs.getString(10),rs.getLong(7),refund,
+                    rs.getObject(11,Long.class),rs.getObject(14)!=null || rs.getObject(12)!=null || rs.getObject(13)!=null || refund!=null || rs.getBoolean(9) || parts.containsKey(id),parts.getOrDefault(id,List.of()));
+        }, args.toArray());
     }
 }

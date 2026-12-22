@@ -1,5 +1,6 @@
 package vn.botnhacviec.common.utils;
 
+import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.constants.VnFormatMessages;
 
 import java.time.DayOfWeek;
@@ -14,7 +15,7 @@ public final class VnFormat {
 
     private static final DateTimeFormatter HM = DateTimeFormatter.ofPattern("HH:mm");
     private static final DateTimeFormatter DM = DateTimeFormatter.ofPattern("dd/MM");
-    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern(DateFormats.DAY);
 
     private VnFormat() {
     }

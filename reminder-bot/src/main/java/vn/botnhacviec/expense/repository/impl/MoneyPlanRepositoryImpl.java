@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.MoneyPlanMessages;
 import vn.botnhacviec.expense.dto.DebtEventUndo;
+import vn.botnhacviec.expense.dto.SharedBillRow;
 import vn.botnhacviec.expense.repository.MoneyPlanRepository;
 
 import java.time.*;
@@ -123,5 +124,13 @@ public class MoneyPlanRepositoryImpl implements MoneyPlanRepository {
     @Override
     public List<String> findSharedBillByUserId2(long uid) {
         return db.query(FIND_SHARED_BILL_BY_USER_ID2, (r,i)->MoneyPlanMessages.TONG_UNG.formatted((r.getObject(6)==null?"":MoneyPlanMessages.HISTORY_TEXT), r.getLong(1), DAY.format(r.getObject(2,LocalDate.class)), crypto.decryptText(r.getString(3)), money(r.getLong(4)), money(r.getLong(4)-r.getLong(5))), uid);
+    }
+
+    @Override
+    public List<SharedBillRow> findLatestSharedBill(long uid, Long id) {
+        String sql = "select id,total,own_share,wallet_id,label_enc from shared_bill where user_id=? and reversed_at is null"
+                + (id == null ? "" : " and id=?") + " order by id desc limit 1";
+        return db.query(sql, (rs, i) -> new SharedBillRow(rs.getLong(1), rs.getLong(2), rs.getLong(3), rs.getObject(4, Long.class),
+                crypto.decryptText(rs.getString(5))), id == null ? new Object[]{uid} : new Object[]{uid, id});
     }
 }

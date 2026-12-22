@@ -156,6 +156,17 @@ public class TelegramApiClient {
     }
 
     /** Sửa nội dung tin; không gửi reply_markup nghĩa là gỡ hết nút. */
+    /** Thay cả nội dung và hàng nút của một tin đã gửi. */
+    public void editMessage(String chatId, String messageId, String text, Map<String, Object> keyboard) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("chat_id", chatId(chatId));
+        body.put("message_id", Long.parseLong(messageId));
+        body.put("text", text);
+        if (keyboard != null) body.put("reply_markup", keyboard);
+        call("editMessageText", body, new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
     public void editMessageText(String chatId, String messageId, String text) {
         call("editMessageText", Map.of("chat_id", chatId(chatId), "message_id", Long.parseLong(messageId), "text", text),
                 new ParameterizedTypeReference<TgResponse<Object>>() {

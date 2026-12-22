@@ -1,5 +1,7 @@
 package vn.botnhacviec.expense.dto;
 
+import vn.botnhacviec.common.constants.TalkTimeouts;
+
 import java.util.List;
 
 public final class FinanceContext {
@@ -24,6 +26,6 @@ public final class FinanceContext {
         revision = version;
     }
     public void ask(String action,long target,long version,long amount,String text,long now) {
-        pending = new PendingFinanceAction(action,target,version,amount,text,now+300);
+        pending = new PendingFinanceAction(action,target,version,amount,text,now+TalkTimeouts.CONFIRMATION_SECONDS);
     }
 }

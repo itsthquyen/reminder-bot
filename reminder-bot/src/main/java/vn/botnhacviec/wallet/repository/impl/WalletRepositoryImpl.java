@@ -90,4 +90,21 @@ public class WalletRepositoryImpl implements WalletRepository {
     public int insertSpendingEntry(long uid, long from, long id, long fee, LocalDate day, String labelEnc) {
         return db.update(INSERT_SPENDING_ENTRY, uid, from, id, fee, day, labelEnc);
     }
+
+    @Override
+    public long sumAdvancedForOthers(long uid, Long trip, LocalDate from, LocalDate until) {
+        var sql = new StringBuilder("select coalesce(sum(total-own_share),0) from shared_bill where user_id=? and reversed_at is null");
+        var args = new ArrayList<Object>(List.of(uid));
+        if (trip != null && trip == 0) sql.append(" and trip_id is null");
+        else if (trip != null) {
+            sql.append(" and trip_id=?");
+            args.add(trip);
+        }
+        if (from != null) {
+            sql.append(" and booked_on>=? and booked_on<?");
+            args.add(from);
+            args.add(until);
+        }
+        return db.queryForObject(sql.toString(), Long.class, args.toArray());
+    }
 }

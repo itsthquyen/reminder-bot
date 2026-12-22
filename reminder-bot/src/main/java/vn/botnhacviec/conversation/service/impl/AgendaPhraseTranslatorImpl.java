@@ -5,6 +5,7 @@ import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.AgendaPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.AgendaPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.AgendaPhraseTranslatorPatterns;
+import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -36,7 +37,7 @@ public class AgendaPhraseTranslatorImpl implements AgendaPhraseTranslator {
 
     @Override
     public PhraseStep showAgenda(AppUser user, long account, LocalDate from, LocalDate to, String part, LocalDate today) {
-        conversationMemoryService.topic(account, "A", from.toString());
+        conversationMemoryService.topic(account, TopicKind.AGENDA, from.toString());
         return PhraseStep.say(agendaText(user, from, to, part, today));
     }
 

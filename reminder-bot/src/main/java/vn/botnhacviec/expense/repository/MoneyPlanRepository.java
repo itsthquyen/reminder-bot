@@ -1,6 +1,7 @@
 package vn.botnhacviec.expense.repository;
 
 import vn.botnhacviec.expense.dto.DebtEventUndo;
+import vn.botnhacviec.expense.dto.SharedBillRow;
 
 import java.time.*;
 import java.time.LocalDate;
@@ -36,4 +37,7 @@ public interface MoneyPlanRepository {
     List<String> findWalletTransferByUserId(long uid);
 
     List<String> findSharedBillByUserId2(long uid);
+
+    /** Hóa đơn chia gần nhất chưa hoàn tác, hoặc đúng hóa đơn có mã đã cho. */
+    List<SharedBillRow> findLatestSharedBill(long uid, Long id);
 }

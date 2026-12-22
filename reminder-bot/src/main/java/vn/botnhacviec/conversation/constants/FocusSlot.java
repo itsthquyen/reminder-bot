@@ -28,7 +28,9 @@ public enum FocusSlot {
     TALK_TOPIC(-26),
     CHOICES(-27),
     /** Lời nhắc bot vừa gửi. */
-    FIRED_REMINDER(-28);
+    FIRED_REMINDER(-28),
+    /** Tính năng mới đang nói dở, xem FeatureContextService. */
+    FEATURE(-30);
 
     private final long key;
 

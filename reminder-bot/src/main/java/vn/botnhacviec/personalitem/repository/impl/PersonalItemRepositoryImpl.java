@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
+import vn.botnhacviec.personalitem.dto.PersonalItemRow;
 import vn.botnhacviec.personalitem.repository.PersonalItemRepository;
 
 import java.time.*;
@@ -74,8 +75,9 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     }
 
     @Override
-    public void findPersonalEventByUserId(String filter, Map<Long,Map<LocalDate,Long>> history, Object[] args) {
-        db.query("select e.item_id,e.event_day,e.amount from personal_event e join personal_item p on p.id=e.item_id where p.user_id=?"+filter, r->{history.computeIfAbsent(r.getLong(1),k->new HashMap<>()).merge(r.getObject(2,LocalDate.class),r.getLong(3),Math::addExact);}, args);
+    public void findPersonalEventByUserId(long uid, Long only, Map<Long,Map<LocalDate,Long>> history) {
+        String filter = only == null ? "" : " and p.id=?";
+        db.query("select e.item_id,e.event_day,e.amount from personal_event e join personal_item p on p.id=e.item_id where p.user_id=?"+filter, r->{history.computeIfAbsent(r.getLong(1),k->new HashMap<>()).merge(r.getObject(2,LocalDate.class),r.getLong(3),Math::addExact);}, only == null ? new Object[]{uid} : new Object[]{uid, only});
     }
 
     @Override
@@ -206,5 +208,15 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     @Override
     public int deletePersonalItemByUserIdAndId(long uid, long id) {
         return db.update(DELETE_PERSONAL_ITEM_BY_USER_ID_AND_ID, uid, id);
+    }
+
+    @Override
+    public List<PersonalItemRow> findPersonalItems(long uid, Long only) {
+        String sql = "select p.* from personal_item p where p.user_id=?" + (only == null ? "" : " and p.id=?") + " order by p.id desc";
+        return db.query(sql, (rs, i) -> new PersonalItemRow(rs.getLong("id"), rs.getString("kind"), crypto.decryptText(rs.getString("title_enc")),
+                crypto.decryptText(rs.getString("detail_enc")), rs.getObject("due_on", LocalDate.class), rs.getObject("parent_id", Long.class),
+                rs.getObject("blocked_by", Long.class), rs.getString("stage"), rs.getInt("priority"), rs.getLong("amount"),
+                rs.getObject("cycle_day", Integer.class), rs.getLong("revision"), rs.getObject("reminder_id", Long.class),
+                rs.getObject("created_on", LocalDate.class)), only == null ? new Object[]{uid} : new Object[]{uid, only});
     }
 }

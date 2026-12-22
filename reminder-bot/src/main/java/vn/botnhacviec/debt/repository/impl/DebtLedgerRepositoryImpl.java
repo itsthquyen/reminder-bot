@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.dto.DebtEventView;
+import vn.botnhacviec.debt.dto.DebtPaymentTotal;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.repository.DebtLedgerRepository;
 
@@ -91,5 +92,14 @@ public class DebtLedgerRepositoryImpl implements DebtLedgerRepository {
     @Override
     public int insertDebtEvent2(long uid, long id, String kind, long before, long after, long paid, LocalDate date, long createdAt, Long reversal, Object requestKey, Long wallet) {
         return db.update(INSERT_DEBT_EVENT2, uid, id, kind, before, after, paid, date, createdAt, reversal, requestKey, wallet);
+    }
+
+    @Override
+    public List<DebtPaymentTotal> sumPaymentsByPerson(long uid, boolean receivable, LocalDate from, LocalDate until) {
+        String sql = "select d.creditor_enc, p.total from personal_debt d join (select debt_id,sum(paid) total from debt_event where user_id=?"
+                + (from == null ? "" : " and occurred_on>=? and occurred_on<?")
+                + " group by debt_id having sum(paid)>0) p on p.debt_id=d.id where d.user_id=? and d.receivable=? order by p.total desc,d.id";
+        return db.query(sql, (rs, i) -> new DebtPaymentTotal(crypto.decryptText(rs.getString(1)), rs.getLong(2)),
+                from == null ? new Object[]{uid, uid, receivable} : new Object[]{uid, from, until, uid, receivable});
     }
 }

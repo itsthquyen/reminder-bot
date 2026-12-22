@@ -1,26 +1,24 @@
 package vn.botnhacviec.expense.rest;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.constants.FinanceApiMessages;
 import vn.botnhacviec.expense.dto.BudgetInputDto;
-import vn.botnhacviec.expense.dto.EntryDto;
 import vn.botnhacviec.expense.dto.EntryInputDto;
 import vn.botnhacviec.expense.dto.MonthDto;
 import vn.botnhacviec.expense.dto.ReportDto;
 import vn.botnhacviec.expense.repository.FinanceApiRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.service.FinancePolicyService;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.expense.utils.XlsxWriter;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
@@ -33,7 +31,6 @@ import javax.sql.DataSource;
 @RestController
 @RequestMapping("/api/app/finance")
 public class FinanceController {
-    private final JdbcTemplate db;
     private final FinanceApiRepository repository;
     private final CryptoService crypto;
     private final AccountGuardService guard;
@@ -51,7 +48,6 @@ public class FinanceController {
         this.policy=policy;
         this.actions=actions;
         this.ledger=ledger;
-        db = new JdbcTemplate(source);
         this.repository = repository;
         this.crypto = crypto;
         this.guard = guard;
@@ -77,22 +73,8 @@ public class FinanceController {
         var trips = repository.findSpendingTripByUserId(uid);
         if (trip != null && trip != 0 && trips.stream().noneMatch(t -> t.id()==trip))
             throw ApiException.notFound(FinanceApiMessages.KHONG_CO_CHUYEN_NAY);
-        var args = new java.util.ArrayList<Object>(List.of(uid,java.sql.Date.valueOf(from),java.sql.Date.valueOf(to)));
         var parts=actions.parts(uid);
-        String sql = "select id,label_enc,amount,spent_on,is_income,trip_id,revision,refund_of,exists(select 1 from spending_entry r where r.refund_of=e.id),category_override,wallet_id,transfer_id,bill_id,recurring_id from spending_entry e where user_id=? and spent_on between ? and ?";
-        if (trip != null) {
-            if (trip==0) sql += " and trip_id is null";
-            else { sql += " and trip_id=?"; args.add(trip); }
-        }
-        var rows = db.query(sql+" order by spent_on desc,id desc",(rs,i)->{
-            String label=crypto.decryptText(rs.getString(2));
-            boolean income=rs.getBoolean(5);
-            long id=rs.getLong(1);
-            Long refund=rs.getObject(8,Long.class);
-            return new EntryDto(id,label,refund==null?rs.getLong(3):-rs.getLong(3),rs.getDate(4).toLocalDate(),income,
-                    rs.getObject(6,Long.class),rs.getString(10)==null?MoneyIntent.category(label,income):rs.getString(10),rs.getLong(7),refund,
-                    rs.getObject(11,Long.class),rs.getObject(14)!=null || rs.getObject(12)!=null || rs.getObject(13)!=null || refund!=null || rs.getBoolean(9) || parts.containsKey(id),parts.getOrDefault(id,List.of()));
-        },args.toArray());
+        var rows = repository.findEntries(uid, from, to, trip, parts);
         long income=0,expense=0;
         for(var row:rows) {
             if(row.income()) income=Math.addExact(income,row.amount());
@@ -166,7 +148,7 @@ public class FinanceController {
 
     private void save(long uid, Long id, EntryInputDto body) {
         if (body.amount()==null || body.amount().stripTrailingZeros().scale()>0 || body.amount().signum()<=0
-                || body.amount().compareTo(BigDecimal.valueOf(999999999999L))>0)
+                || body.amount().compareTo(BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0)
             throw ApiException.badRequest(FinanceApiMessages.NHAP_SO_DONG_NGUYEN_DUONG);
         if (body.label()==null || body.label().isBlank() || body.label().length()>250 || body.income()==null
                 || body.day()==null || body.day().getYear()<1 || body.day().isAfter(today(uid)))
@@ -204,7 +186,7 @@ public class FinanceController {
         var date=today(uid);
         if(!date.withDayOfMonth(1).equals(body.month()) || body.category()==null || body.expectedId()==null ||
                 body.amount()==null || body.amount().signum()<0 || body.amount().stripTrailingZeros().scale()>0 ||
-                body.amount().compareTo(BigDecimal.valueOf(999999999999L))>0)
+                body.amount().compareTo(BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0)
             throw new ApiException(422,FinanceApiMessages.KIEM_TRA_LAI_THANG_VA);
         budgets.setLimit(uid,date,body.category(),body.amount().longValueExact(),body.expectedId());
     }

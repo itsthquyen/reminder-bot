@@ -1,6 +1,8 @@
 package vn.botnhacviec.expense.repository;
 
 import org.springframework.web.bind.annotation.*;
+import vn.botnhacviec.expense.dto.EntryDto;
+import vn.botnhacviec.expense.dto.EntryPart;
 import vn.botnhacviec.expense.dto.TripDto;
 
 import java.time.*;
@@ -25,4 +27,7 @@ public interface FinanceApiRepository {
     List<Long> findRevisionOfSpendingEntryByUserIdAndId(long uid, long id);
 
     int deleteSpendingEntryByIdAndUserId(long id, Long uid);
+
+    /** Giao dịch trong khoảng ngày cho trang web. trip = 0 là không thuộc chuyến nào, null là tất cả. */
+    List<EntryDto> findEntries(long uid, LocalDate from, LocalDate until, Long trip, Map<Long,List<EntryPart>> parts);
 }

@@ -5,6 +5,7 @@ import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.TopicFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.TopicFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.TopicFollowUpResolverPatterns;
+import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.TalkTopic;
 import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
@@ -53,7 +54,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
         var m = TopicFollowUpResolverPatterns.THE_CON_VAY_CA.matcher(g);
         if (!m.matches()) return null;
         String x = m.group(1).replaceFirst("^o ", "").strip(), spoken = s.substring(m.start(1), m.end(1)).strip();
-        if (TopicFollowUpResolverPatterns.THANG_TUAN_NAM_VUA.matcher(g).matches()) return topic.kind().equals("Q") ? PhraseStep.NONE : null;
+        if (TopicFollowUpResolverPatterns.THANG_TUAN_NAM_VUA.matcher(g).matches()) return topic.kind().equals(TopicKind.EXPENSE_REPORT) ? PhraseStep.NONE : null;
         boolean bare = g.equals(x);
         String when = switch (x) {
             case "ca tuan", "tuan", "ca tuan nay" -> "tuan nay";
@@ -64,7 +65,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
         };
         boolean period = TopicFollowUpResolverPatterns.HOM_NAY_QUA_KIA.matcher(when).matches();
         switch (topic.kind()) {
-            case "Q" -> {
+            case TopicKind.EXPENSE_REPORT -> {
                 if (period && TopicFollowUpResolverPatterns.HOM_TUAN_NAY_TRUOC.matcher(when).matches())
                     return g.matches("(?:(?:con|the|vay) )?" + Pattern.quote(when) + "(?: thi sao| nua)?") ? PhraseStep.NONE : PhraseStep.as(TopicFollowUpResolverCommands.CON.formatted(accent(when)));
                 String asked = EverydayText.period(g, today);
@@ -78,7 +79,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
                 if (category == null && TopicFollowUpResolverPatterns.RIENG_CHI.matcher(g).matches() && !period && x.split(" ").length <= 3 && !TopicFollowUpResolverPatterns.HOM_TUAN_THANG_NGAY.matcher(x).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(spoken, kept));
                 if (category != null && !MoneyMention.has(g) && FollowUpText.left(TopicFollowUpResolverPatterns.DO_XE.matcher(x).replaceAll(" "), FollowUpText.Words.of(FollowUpTextPatterns.BASE), true).size() <= 3) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(category, kept));
             }
-            case "A" -> {
+            case TopicKind.AGENDA -> {
                 if (!period) return null;
                 String part = TopicFollowUpResolverPatterns.SANG_TRUA_CHIEU_TOI.matcher(when).replaceFirst("$1");
                 if (TopicFollowUpResolverPatterns.SANG_TRUA_CHIEU_TOI_2.matcher(part).matches()) {
@@ -88,7 +89,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
                 var range = range(when, today);
                 return range == null ? null : agendaPhraseTranslator.showAgenda(user, account, range[0], range[1], "", today);
             }
-            case "W" -> {
+            case TopicKind.WEATHER -> {
                 String[] old = (topic.detail() + "|").split("\\|", -1);
                 if (period) return PhraseStep.as(TopicFollowUpResolverCommands.THOI_TIET.formatted((old[0].isEmpty() ? "" : "ở " + old[0] + " "), accent(when)));
                 var there = TopicFollowUpResolverPatterns.DO_DAY_TRONG.matcher(x);
@@ -101,12 +102,12 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
                     if (TopicFollowUpResolverPatterns.TOPIC_PATTERN_1_30.matcher(place).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.THOI_TIET_2.formatted(place, (old[1].isEmpty() ? TopicFollowUpResolverMessages.HOM_NAY : old[1])));
                 }
             }
-            case "X" -> {
+            case TopicKind.CORRECT_AMOUNT -> {
                 String value = EverydayText.amountOnly(s, FollowUpText.MONEY_FILL, TopicFollowUpResolverMessages.DUNG);
                 if (value != null) return PhraseStep.as(TopicFollowUpResolverCommands.SUA_KHOAN.formatted(topic.detail(), value));
             }
-            case "T" -> { if (TopicFollowUpResolverPatterns.TIN_THE_THAO_BONG.matcher(x).matches()) return PhraseStep.as("tin " + TopicFollowUpResolverPatterns.CO_GI.matcher(TopicFollowUpResolverPatterns.TIN.matcher(spoken).replaceFirst("")).replaceFirst("")); }
-            case "B" -> {
+            case TopicKind.NEWS -> { if (TopicFollowUpResolverPatterns.TIN_THE_THAO_BONG.matcher(x).matches()) return PhraseStep.as("tin " + TopicFollowUpResolverPatterns.CO_GI.matcher(TopicFollowUpResolverPatterns.TIN.matcher(spoken).replaceFirst("")).replaceFirst("")); }
+            case TopicKind.BUDGET -> {
                 String value = EverydayText.amountOnly(s, FollowUpText.MONEY_FILL, TopicFollowUpResolverMessages.IT_NHIEU_QUA_DAT_NGAN);
                 if (value != null) return PhraseStep.as(TopicFollowUpResolverCommands.DAT_NGAN_SACH.formatted(topic.detail(), value));
                 var other = TopicFollowUpResolverPatterns.TOPIC_PATTERN.matcher(ChatLanguage.fold(MoneyWords.expand(s)));
@@ -115,7 +116,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
                 if (other.find() && category != null) return PhraseStep.as(TopicFollowUpResolverCommands.DAT_NGAN_SACH.formatted(category, EverydayText.compact(other.group(1))));
                 if (TopicFollowUpResolverPatterns.CON_XAI_TIEU_DA.matcher(g).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(topic.detail()));
             }
-            case "G" -> {
+            case TopicKind.BRIEFING -> {
                 if (TopicFollowUpResolverPatterns.THOI_TAT_BO_HUY.matcher(g).matches()) return PhraseStep.as("/bantin tat");
                 var old = LocalTime.parse(topic.detail());
                 String n = TimeWords.normalize(s, today);

@@ -5,6 +5,9 @@ import java.util.regex.Pattern;
 /** Mẫu câu MoneyIntent dùng để nhận ý. Biên dịch sẵn một lần. */
 public final class MoneyIntentPatterns {
 
+    /** “cà chua”, “sữa chua” bỏ dấu thì lẫn với “chưa”. */
+    public static final Pattern SOUR_FOOD = Pattern.compile("\\b(ca|sua|canh|me|nem|mang|dua|bun|lau) chua\\b");
+
     public static final Pattern CLOCK = Pattern.compile("\\b(?!(?<=goi |data |mang |nap )[345]g\\b)(\\d{1,2})(?:h|g|:| gio)(\\d{1,2})?\\b");
     public static final Pattern SIGNED = Pattern.compile("^[+-]\\s*(?=\\d)");
 

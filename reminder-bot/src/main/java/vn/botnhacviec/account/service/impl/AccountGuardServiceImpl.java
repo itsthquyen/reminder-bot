@@ -1,9 +1,9 @@
 package vn.botnhacviec.account.service.impl;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.account.constants.AccountGuardConstants;
 import vn.botnhacviec.account.constants.AccountGuardMessages;
 import vn.botnhacviec.account.constants.AccountGuardPatterns;
 import vn.botnhacviec.account.repository.AccountGuardRepository;
@@ -22,7 +22,6 @@ import javax.sql.DataSource;
 
 @Service
 public class AccountGuardServiceImpl implements AccountGuardService {
-    private final JdbcTemplate db;
     private final AccountGuardRepository repository;
     private final TimeProvider clock;
     private final CryptoService crypto;
@@ -36,7 +35,6 @@ public class AccountGuardServiceImpl implements AccountGuardService {
                         @Value("${APP_ADMIN_TELEGRAM_IDS:}") String ids,
                         @Value("${APP_MESSAGES_PER_MINUTE:30}") int limit,
                         @Value("${APP_PHOTO_QUOTA_BYTES:52428800}") long quota) {
-        db = new JdbcTemplate(source);
         this.repository = repository;
         this.clock = clock;
         this.crypto = crypto;
@@ -114,10 +112,8 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     }
     @Override
     public boolean chatLocked(long id) {
-        return db.query("select a.channel,a.unlocked_until,u.pin_hash is not null as secured from channel_account a " +
-                "join app_user u on u.id=a.user_id where a.id=? and u.suspended=false",
-                (rs,i) -> rs.getBoolean(3) && locked(rs.getString(1),rs.getLong(2)),id)
-                .stream().findFirst().orElse(true);
+        return repository.findChannelLock(id).stream().findFirst()
+                .map(lock -> lock.secured() && locked(lock.channel(), lock.unlockedUntil())).orElse(true);
     }
     @Override
     public long usage(long uid) {
@@ -204,7 +200,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         String[] hash = crypto.decryptText(cipher).split(":");
         if (!valid(pin) || !MessageDigest.isEqual(Base64.getDecoder().decode(hash[1]),derive(pin,Base64.getDecoder().decode(hash[0])))) {
             int n = ((Number)row.get("pin_failures")).intValue()+1;
-            repository.updateAppUserPinFailuresPinRetryAtById(n>=5?0:n, n>=5?now()+900:0, uid);
+            repository.updateAppUserPinFailuresPinRetryAtById(n>=5?0:n, n>=5?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
             throw new ApiException(n>=5?429:403, n>=5?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
         }
         repository.updateAppUserPinFailuresPinRetryAtById2(uid);
@@ -229,11 +225,11 @@ public class AccountGuardServiceImpl implements AccountGuardService {
 
     @Override
     public void unlock(long uid,String hash) {
-        repository.updateWebSessionUnlockedUntilByUserIdAndTokenHash(now()+SessionTokens.SESSION_TTL.toSeconds(), now()+900, uid, hash);
+        repository.updateWebSessionUnlockedUntilByUserIdAndTokenHash(now()+SessionTokens.SESSION_TTL.toSeconds(), now()+AccountGuardConstants.UNLOCK_SECONDS, uid, hash);
     }
     @Override
     public void unlockChat(long uid,String channel) {
-        long until = "TELEGRAM".equals(channel) ? 0 : now()+900;
+        long until = "TELEGRAM".equals(channel) ? 0 : now()+AccountGuardConstants.UNLOCK_SECONDS;
         int n = repository.updateChannelAccountUnlockedUntilByUserIdAndChannelAndDmOpen(until, uid, channel);
         if(n==0) throw ApiException.badRequest(AccountGuardMessages.HAY_MO_CHAT_RIENG_VOI);
     }

@@ -2,6 +2,7 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.ReminderDraftMessages;
@@ -47,7 +48,7 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     private String preview(AppUser u,long account,String content,LocalDateTime at,boolean automatic) {
         if (content.isBlank() || content.length() > 500) return ReminderDraftMessages.NOI_DUNG_CAN_DAI_TU;
         var draft = new ReminderDraft(u.getId(),content,at,u.getTimezone(),automatic,UUID.randomUUID().toString());
-        focus.put(account,FocusSlot.REMINDER_DRAFT,draft,time.now().getEpochSecond()+300);
+        focus.put(account,FocusSlot.REMINDER_DRAFT,draft,time.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
         String title = at == null ? ReminderDraftMessages.GHI_CHU : ReminderDraftMessages.LICH.formatted(WHEN.format(at));
         String warning = at == null || automatic ? "" : conflict(u,at);
         return ReminderDraftMessages.CHUA_LUU_NHAN_XAC_HOAC.formatted(title, content, warning, (at == null ? ReminderDraftMessages.GHI_CHU_2 : ReminderDraftMessages.LICH_2));

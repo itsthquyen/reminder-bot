@@ -5,6 +5,7 @@ import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
@@ -68,7 +69,7 @@ import java.util.Optional;
 @Service
 public class DashboardServiceImpl implements DashboardService {
 
-    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DMY = DateTimeFormatter.ofPattern(DateFormats.DAY);
 
     private final UserService users;
     private final ReminderService reminders;

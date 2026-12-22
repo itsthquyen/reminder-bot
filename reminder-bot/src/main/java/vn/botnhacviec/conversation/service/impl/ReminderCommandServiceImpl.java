@@ -5,9 +5,11 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.ReminderCommandMessages;
 import vn.botnhacviec.conversation.constants.ReminderCommandPatterns;
+import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -89,7 +91,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         });
         String topic = day.group(2) == null ? "" : ReminderCommandPatterns.MINH_TOI_TUI_CO.matcher(day.group(2)).replaceAll("")
                 .replaceAll("\\s+", " ").strip();
-        StringBuilder result = new StringBuilder(ReminderCommandMessages.LICH_NHAC_NGAY.formatted(date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))));
+        StringBuilder result = new StringBuilder(ReminderCommandMessages.LICH_NHAC_NGAY.formatted(date.format(java.time.format.DateTimeFormatter.ofPattern(DateFormats.DAY))));
         int count = 0;
         for (Reminder item : reminders.upcoming(user.getId())) {
             LocalDateTime when = LocalDateTime.ofInstant(item.getEventAt(), user.zone());
@@ -105,7 +107,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         }
         if (count == 0 && !topic.isEmpty() && !ReminderCommandPatterns.LICH_MAY_GIO_CO.matcher(f).matches()) return false;
         if (count == 0) reply.send(ReplyBuilder.text(ReminderCommandMessages.CHUA_CO_LOI_NHAC_NAO.formatted(result)));
-        conversationMemoryService.topic(ctx.account().getId(), "A", date.toString());
+        conversationMemoryService.topic(ctx.account().getId(), TopicKind.AGENDA, date.toString());
         return true;
     }
 

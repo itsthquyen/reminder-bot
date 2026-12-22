@@ -6,6 +6,7 @@ import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.ChoiceOption;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
@@ -135,9 +136,9 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
     @Override
     public PhraseStep money(long uid, long account, RecentItem recent, String s, String g, String raw, LocalDate today, boolean talking) {
         if (financeFocusService.awaiting(uid, account) || MoneyFollowUpResolverPatterns.NHAC_NEU_GIA_SU.matcher(g).matches() || MoneyFollowUpResolverPatterns.VAY_MUON.matcher(TextNormalizer.lower(s)).matches() && !MoneyFollowUpResolverPatterns.VAY_LA_BAO_NHIEU.matcher(g).matches()) return null;
-        boolean live = "S".equals(recent.last()), plain = FollowUpText.plain(s);
+        boolean live = RecentKind.EXPENSE.equals(recent.last()), plain = FollowUpText.plain(s);
         var latest = expenseEntryService.latest(uid, 20);
-        if (latest.isEmpty() || !live && !"R".equals(recent.last()) && !"F".equals(recent.last()) && !rfNamed(raw)) return null;
+        if (latest.isEmpty() || !live && !RecentKind.REMINDER.equals(recent.last()) && !RecentKind.FIRED_REMINDER.equals(recent.last()) && !rfNamed(raw)) return null;
         var current = recent.entry() == null ? null : latest.stream().filter(e -> e.id() == recent.entry()).findFirst().orElse(null);
         var batch = conversationMemoryService.batch(account, latest);
         String spoken = FollowUpText.spokenMoney(s), m = ChatLanguage.fold(spoken), rf = ChatLanguage.fold(raw);

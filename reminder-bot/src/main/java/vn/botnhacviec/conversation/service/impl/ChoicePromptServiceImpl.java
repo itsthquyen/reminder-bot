@@ -3,10 +3,12 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.ChoicePromptMessages;
 import vn.botnhacviec.conversation.constants.ChoicePromptPatterns;
 import vn.botnhacviec.conversation.constants.FocusSlot;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.ChoiceList;
 import vn.botnhacviec.conversation.dto.ChoiceOption;
 import vn.botnhacviec.conversation.dto.ProposedReminder;
@@ -52,7 +54,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
     @Override
     public OutgoingMessage ask(long account, String question, String template, ChoiceOption... options) {
         String token = Long.toString(java.util.concurrent.ThreadLocalRandom.current().nextLong(1L << 40), 36);
-        focus.put(account, FocusSlot.CHOICES, new ChoiceList(token, List.of(options), template), time.now().getEpochSecond() + 600);
+        focus.put(account, FocusSlot.CHOICES, new ChoiceList(token, List.of(options), template), time.now().getEpochSecond() + TalkTimeouts.CHOICE_SECONDS);
         var rows = new ArrayList<List<OutgoingMessage.Button>>();
         for (int i = 0; i < options.length; i++) rows.add(List.of(new OutgoingMessage.Button(options[i].label().length() > 40 ? options[i].label().substring(0, 39) + "…" : options[i].label(), "opt:" + token + ":" + i)));
         return new OutgoingMessage(ChoicePromptMessages.BAM_CHON_HOAC_NHAN_SO.formatted(question, options.length), rows);
@@ -107,7 +109,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
             String question = reply.text();
             var recent = conversationMemoryService.recent(account);
             // Vừa ghi một khoản rồi nhắn số trơn: có thể là đang sửa khoản đó
-            if (who.isEmpty() && "S".equals(recent.last()) && recent.entry() != null) {
+            if (who.isEmpty() && RecentKind.EXPENSE.equals(recent.last()) && recent.entry() != null) {
                 var last = expenseEntryService.latest(uid, 20).stream().filter(e -> e.id() == recent.entry()).findFirst();
                 if (last.isPresent()) {
                     String fixed = EverydayText.money(spending.value(amount));
@@ -141,7 +143,15 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
                 || ChoicePromptPatterns.RIENG_THI_LA_BAY.matcher(ChatLanguage.fold(task)).matches()
                 || ChoicePromptPatterns.HOM_QUA_KIA_DA.matcher(TextNormalizer.lower(text)).matches())
             return OutgoingMessage.of(plain);
-        focus.put(account, FocusSlot.PROPOSED_REMINDER, new ProposedReminder(ChoicePromptPatterns.NHAC_TOI_MINH_TUI.matcher(text).replaceFirst(""), task, parsed.recurrence() == null ? parsed.eventAt().toString() : null), time.now().getEpochSecond() + 300);
+        focus.put(account, FocusSlot.PROPOSED_REMINDER, new ProposedReminder(ChoicePromptPatterns.NHAC_TOI_MINH_TUI.matcher(text).replaceFirst(""), task, parsed.recurrence() == null ? parsed.eventAt().toString() : null), time.now().getEpochSecond() + TalkTimeouts.CONFIRMATION_SECONDS);
         return OutgoingMessage.of(ChoicePromptMessages.MINH_CHUA_DAT_LICH_NHAC.formatted(task, (parsed.recurrence() == null ? ChoicePromptMessages.LUC.formatted(VnFormat.when(parsed.eventAt(), now.toLocalDate())) : parsed.recurrence().describe()), (parsed.remindBefore() == null ? "" : ChoicePromptMessages.NHAC_TRUOC.formatted(VnFormat.duration((int) parsed.remindBefore().toMinutes())))));
+    }
+
+    @Override
+    public boolean waiting(long account, String text) {
+        var choices = focus.get(account, FocusSlot.CHOICES, ChoiceList.class);
+        if (choices == null) return false;
+        String said = ChatLanguage.fold(text).strip();
+        return said.matches("[1-9]") || choices.items().stream().anyMatch(c -> ChatLanguage.fold(c.label()).endsWith(said));
     }
 }

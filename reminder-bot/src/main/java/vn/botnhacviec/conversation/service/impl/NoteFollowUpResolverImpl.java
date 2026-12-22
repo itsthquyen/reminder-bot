@@ -5,6 +5,7 @@ import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.NoteFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.NoteFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.NoteFollowUpResolverPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
@@ -34,7 +35,7 @@ public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
 
     @Override
     public PhraseStep note(AppUser user, long account, RecentItem recent, String s, String g, String f) {
-        boolean live = "N".equals(recent.last()) && recent.note() != null, plain = FollowUpText.plain(s);
+        boolean live = RecentKind.NOTE.equals(recent.last()) && recent.note() != null, plain = FollowUpText.plain(s);
         String text = live ? shownItemMemoryService.noteText(user.getId(), recent.note()).orElse(null) : null;
         // Nội dung nhạy cảm và các lệnh sửa, xóa quen thuộc đã có bộ ghi chú lo, kèm kiểm tra phiên bản
         if (text != null && !ChatLanguage.sensitive(text) && !NoteFollowUpResolverPatterns.XOA_SUA_DOI_CHINH.matcher(g).matches()) {

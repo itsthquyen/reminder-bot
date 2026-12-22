@@ -1,5 +1,8 @@
 package vn.botnhacviec.conversation.service.impl;
 
+import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.FeatureRouterService;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -89,6 +92,7 @@ public class ConversationServiceImpl implements ConversationService {
     private final ConversationMemoryService conversationMemoryService;
     private final ChoicePromptService choicePromptService;
     private final SharedPhraseService shared;
+    private final FeatureRouterService features;
     private final UserService users;
     private final GroupConversationService group;
     private final ReminderButtonService callbacks;
@@ -106,7 +110,9 @@ public class ConversationServiceImpl implements ConversationService {
                                AccountGuardService guard,
                                DailyInfoService dailyInfo,
                                EverydayPhraseService everyday, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
-                               SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService) {
+                               SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
+                               FeatureRouterService features) {
+        this.features = features;
         this.chatCommandService = chatCommandService;
         this.reminderCommandService = reminderCommandService;
         this.dailyInfo = dailyInfo;
@@ -272,7 +278,21 @@ public class ConversationServiceImpl implements ConversationService {
     }
 
     /** Dịch câu đời thường sang lệnh quen thuộc trước khi chuyển cho các bộ xử lý. */
+    /** Tính năng trả lời xong, hoặc nhờ bộ có sẵn chạy một câu lệnh chuẩn. */
+    private void answerFeature(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, FeatureResult result) {
+        if (result.reply() != null) reply.send(result.reply());
+        if (result.command() == null) return;
+        var step = everyday.early(ctx, result.command(), false);
+        if (step.reply() != null) reply.send(step.reply());
+        else route(ctx, msg, reply, out, step.text() == null ? result.command() : step.text(), 0);
+    }
+
     private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text) {
+        var feature = choicePromptService.waiting(ctx.account().getId(), text) || msg.replyTo() != null ? Optional.<FeatureResult>empty() : features.route(ctx, text);
+        if (feature.isPresent()) {
+            answerFeature(ctx, msg, reply, out, feature.get());
+            return;
+        }
         var step = everyday.early(ctx, text, msg.replyTo() != null);
         if (step.reply() != null) reply.send(step.reply());
         else route(ctx, msg, reply, out, step.text() == null ? text : step.text(), 0);
@@ -477,6 +497,21 @@ public class ConversationServiceImpl implements ConversationService {
         }
     }
 
+    private void pressFeature(UserContext ctx, IncomingMessage msg, ChannelAdapter adapter, String data) {
+        var result = features.press(ctx, data);
+        if (result.isEmpty()) {
+            adapter.acknowledge(msg, ConversationMessages.LUA_CHON_NAY_DA_HET, null);
+            return;
+        }
+        if (result.get().reply() != null) adapter.refresh(msg, result.get().reply());
+        else adapter.acknowledgeTap(msg);
+        if (result.get().command() == null) return;
+        Long account = ctx.account().getId();
+        var typed = IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true, msg.displayName(), result.get().command())
+                .withSourceId(msg.callbackId() == null ? data : msg.callbackId());
+        understand(ctx, typed, new ChatReply(sender, adapter, msg.externalChatId(), account), out(adapter, msg.externalChatId(), account), result.get().command());
+    }
+
     private void handleButton(UserContext ctx, IncomingMessage msg, ChannelAdapter adapter) {
         Long account = ctx.account().getId();
         String data = msg.callbackData() == null ? "" : msg.callbackData();
@@ -497,6 +532,10 @@ public class ConversationServiceImpl implements ConversationService {
             var typed = IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true, msg.displayName(), chosen)
                     .withSourceId(msg.callbackId() == null ? data : msg.callbackId());
             understand(ctx, typed, new ChatReply(sender, adapter, msg.externalChatId(), account), out(adapter, msg.externalChatId(), account), chosen);
+            return;
+        }
+        if (data.startsWith(FeatureRouterService.BUTTON_PREFIX) && msg.privateChat()) {
+            pressFeature(ctx, msg, adapter, data);
             return;
         }
         spending.clear(account);

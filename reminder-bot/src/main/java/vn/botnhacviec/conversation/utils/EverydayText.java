@@ -1,5 +1,6 @@
 package vn.botnhacviec.conversation.utils;
 
+import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.conversation.constants.EverydayTextMessages;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.expense.dto.EntryView;
@@ -18,7 +19,7 @@ public final class EverydayText {
 
 
 
-    public static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    public static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern(DateFormats.DAY);
 
     public static LocalTime eventTime(Reminder r, AppUser user) { return at(r, user).toLocalTime(); }
 

@@ -1,6 +1,5 @@
 package vn.botnhacviec.conversation.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,21 +12,20 @@ import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.utils.PhraseMasker;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
-import java.time.Instant;
 import java.util.List;
 
 @Service
 public class SharedPhraseServiceImpl implements SharedPhraseService {
+
+    private static final int MAX_LISTED = 500;
     public static final int PER_USER = 200;
     private static final long KEEP_SECONDS = 180L * 86400;
 
-    private final JdbcTemplate db;
     private final SharedPhraseRepository repository;
     private final CryptoService crypto;
     private final TimeProvider time;
 
-    public SharedPhraseServiceImpl(JdbcTemplate db, SharedPhraseRepository repository, CryptoService crypto, TimeProvider time) {
-        this.db = db;
+    public SharedPhraseServiceImpl(SharedPhraseRepository repository, CryptoService crypto, TimeProvider time) {
         this.repository = repository;
         this.crypto = crypto;
         this.time = time;
@@ -57,8 +55,7 @@ public class SharedPhraseServiceImpl implements SharedPhraseService {
 
     @Override
     public List<SharedPhrase> all(int limit) {
-        return db.query("select id,phrase_enc,created_at from shared_phrase order by id desc limit " + Math.clamp(limit, 1, 500),
-                (rs, i) -> new SharedPhrase(rs.getLong(1), crypto.decryptText(rs.getString(2)), Instant.ofEpochSecond(rs.getLong(3)).toString()));
+        return repository.findLatestPhrases(Math.clamp(limit, 1, MAX_LISTED));
     }
 
     @Override

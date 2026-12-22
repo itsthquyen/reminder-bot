@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.ItemDeletionMessages;
@@ -69,7 +70,7 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
             return ItemEditText.say(ItemDeletionMessages.MA_DO_KHONG_NAM_TRONG);
         }
         if (current.ids().size() > 1 && number == null) {
-            shownItemMemoryService.remember(account, new ShownItems(false, current.ids(), ItemEditStep.CHOOSE_DELETE, time.now().plusSeconds(300), null, current.versions()));
+            shownItemMemoryService.remember(account, new ShownItems(false, current.ids(), ItemEditStep.CHOOSE_DELETE, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null, current.versions()));
             return ItemEditText.say(ItemDeletionMessages.BAN_MUON_XOA_GHI_CHU.formatted(current.ids().stream()
                     .map(id -> "#" + id).collect(Collectors.joining(", "))));
         }
@@ -135,7 +136,7 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
     private OutgoingMessage prompt(Long account, boolean reminder, Map<Long, Instant> versions, String question) {
         String token = UUID.randomUUID().toString();
         shownItemMemoryService.remember(account, new ShownItems(reminder, List.copyOf(versions.keySet()), ItemEditStep.CONFIRM_DELETE,
-                time.now().plusSeconds(300), new PendingDeletion(token, Map.copyOf(versions))));
+                time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), new PendingDeletion(token, Map.copyOf(versions))));
         return new OutgoingMessage(ItemDeletionMessages.TRONG_5_PHUT_CHON_NUT.formatted(question),
                 List.of(List.of(new Button(ItemDeletionMessages.XAC_NHAN_XOA, ItemEditTextPatterns.DELETE_BUTTON + "yes:" + token),
                         new Button(ItemDeletionMessages.HUY, ItemEditTextPatterns.DELETE_BUTTON + "no:" + token))));

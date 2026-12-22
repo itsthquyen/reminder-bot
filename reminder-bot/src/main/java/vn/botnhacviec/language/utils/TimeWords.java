@@ -1,5 +1,6 @@
 package vn.botnhacviec.language.utils;
 
+import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.language.constants.TimeWordsMessages;
 import vn.botnhacviec.language.constants.TimeWordsPatterns;
 import vn.botnhacviec.language.dto.Recurrence;
@@ -16,7 +17,7 @@ import java.util.regex.Pattern;
 public final class TimeWords {
     private TimeWords() {}
     private static final List<String> DIGITS = List.of(TimeWordsMessages.KHONG, TimeWordsMessages.MOT, "hai", "ba", TimeWordsMessages.BON, TimeWordsMessages.NAM, TimeWordsMessages.SAU, TimeWordsMessages.BAY, TimeWordsMessages.TAM, TimeWordsMessages.CHIN);
-    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern(DateFormats.DAY);
 
     /** Số 0–99 viết bằng chữ, -1 nếu không phải một số trọn vẹn. */
     public static int number(String words) {

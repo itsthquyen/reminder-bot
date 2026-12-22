@@ -2,6 +2,7 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.ShownItemMemoryMessages;
 import vn.botnhacviec.conversation.constants.ShownItemMemoryPatterns;
@@ -38,12 +39,12 @@ public class ShownItemMemoryServiceImpl implements ShownItemMemoryService {
     @Override
     public void notes(Long account, List<Long> ids) {
         if (ids.isEmpty()) clear(account);
-        else remember(account, new ShownItems(false, List.copyOf(ids), ItemEditStep.VIEW, time.now().plusSeconds(1800), null));
+        else remember(account, new ShownItems(false, List.copyOf(ids), ItemEditStep.VIEW, time.now().plusSeconds(TalkTimeouts.RECENT_ITEM_SECONDS), null));
     }
 
     @Override
     public void reminder(Long account, long id) {
-        remember(account, new ShownItems(true, List.of(id), ItemEditStep.VIEW, time.now().plusSeconds(1800), null));
+        remember(account, new ShownItems(true, List.of(id), ItemEditStep.VIEW, time.now().plusSeconds(TalkTimeouts.RECENT_ITEM_SECONDS), null));
     }
 
     @Override

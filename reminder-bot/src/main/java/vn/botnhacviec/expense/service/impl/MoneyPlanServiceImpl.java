@@ -1,10 +1,10 @@
 package vn.botnhacviec.expense.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.constants.MoneyPlanMessages;
@@ -31,7 +31,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 @Service
 public class MoneyPlanServiceImpl implements MoneyPlanService {
     private final TimeProvider clock;
-    private final JdbcTemplate db;
     private final MoneyPlanRepository repository;
     private final WalletService wallets;
     private final DebtLedgerService debts;
@@ -39,9 +38,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     private final BudgetService budgets;
     private final ObjectMapper json;
 
-    public MoneyPlanServiceImpl(JdbcTemplate db, MoneyPlanRepository repository,WalletService wallets,DebtLedgerService debts,CryptoService crypto,BudgetService budgets,ObjectMapper json,TimeProvider clock) {
+    public MoneyPlanServiceImpl(MoneyPlanRepository repository,WalletService wallets,DebtLedgerService debts,CryptoService crypto,BudgetService budgets,ObjectMapper json,TimeProvider clock) {
         this.clock=clock;
-        this.db=db;
         this.repository = repository; this.wallets=wallets; this.debts=debts; this.crypto=crypto; this.budgets=budgets; this.json=json;
     }
 
@@ -59,7 +57,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         if(!match.matches() || match.group(2)==null && !MoneyPlanPatterns.PRICE_PATTERN_0.matcher(match.group(1)).matches())
             throw new IllegalArgumentException(MoneyPlanMessages.CAN_SO_TIEN_KEM_DON);
         long n=parseAmount(match.group(1),match.group(2));
-        if(n<0 || n>999999999999L) throw new IllegalArgumentException(MoneyPlanMessages.VUOT_GIOI_HAN_SO_TIEN);
+        if(n<0 || n>MoneyLimits.MAX_AMOUNT) throw new IllegalArgumentException(MoneyPlanMessages.VUOT_GIOI_HAN_SO_TIEN);
         return n;
     }
 
@@ -76,15 +74,14 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     }
 
     private MoneyPlanDecision reversal(long uid,String ref,LocalDate day) {
-        var bills=db.query("select id,total,own_share,wallet_id,label_enc from shared_bill where user_id=? and reversed_at is null "+
-                (ref==null?"":"and id=? ")+"order by id desc limit 1",(r,i)->{
-            long id=r.getLong(1),total=r.getLong(2),own=r.getLong(3);
-            Long wid=r.getObject(4,Long.class);
-            var out=new StringBuilder(MoneyPlanMessages.HOAN_TAC_HOA_DON_BO.formatted(id, crypto.decryptText(r.getString(5)), money(own), money(total), walletName(uid,wid)));
+        var bills=repository.findLatestSharedBill(uid, ref==null?null:Long.parseLong(ref)).stream().map(bill->{
+            long id=bill.id(),total=bill.total(),own=bill.ownShare();
+            Long wid=bill.wallet();
+            var out=new StringBuilder(MoneyPlanMessages.HOAN_TAC_HOA_DON_BO.formatted(id, bill.label(), money(own), money(total), walletName(uid,wid)));
             for(var u:reversible(uid,id,total-own)) out.append("\n").append(u.name()).append(MoneyPlanMessages.PHAI_THU)
                     .append(money(u.after())).append(" → ").append(money(u.before()));
             return new MoneyPlan("REVERSE","",day,wid,id,null,total,own,List.of(),List.of(),out.toString());
-        },ref==null?new Object[]{uid}:new Object[]{uid,Long.parseLong(ref)});
+        }).toList();
         if(bills.isEmpty()) return say(MoneyPlanMessages.KHONG_TIM_THAY_HOA_DON);
         return new MoneyPlanDecision(bills.getFirst(),null);
     }
@@ -222,7 +219,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                     name=(name.substring(0,m.start())+" "+name.substring(m.end())).strip();
                     total+=n;
                 }
-                if(n<=0 || total>999999999999L) return say(MoneyPlanMessages.SO_TIEN_MOI_PHAN_PHAI);
+                if(n<=0 || total>MoneyLimits.MAX_AMOUNT) return say(MoneyPlanMessages.SO_TIEN_MOI_PHAN_PHAI);
                 String key=ChatLanguage.fold(name);
                 if(MoneyPlanPatterns.TOI_MINH_TUI_TO.matcher(name).matches()) {
                     if(self || !equal) return say(MoneyPlanMessages.CHI_GHI_BAN_MOT_LAN);
@@ -237,7 +234,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 if(matches.size()>1 || !matches.isEmpty() && !matches.getFirst().name().equalsIgnoreCase(who))
                     return say(MoneyPlanMessages.TEN_DE_NHAM_VOI_KHOAN.formatted(name));
                 var d=matches.isEmpty()?null:matches.getFirst();
-                if(d!=null && d.amount()+n>999999999999L) return say(MoneyPlanMessages.SO_DU_CUA_SE_VUOT.formatted(name));
+                if(d!=null && d.amount()+n>MoneyLimits.MAX_AMOUNT) return say(MoneyPlanMessages.SO_DU_CUA_SE_VUOT.formatted(name));
                 items.add(new MoneyPlanShare(name,n,d==null?0:d.id(),d==null?0:d.revision()));
             }
             if(items.isEmpty()) return say(MoneyPlanMessages.CAN_IT_NHAT_MOT_NGUOI);

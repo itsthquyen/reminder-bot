@@ -1,9 +1,9 @@
 package vn.botnhacviec.debt.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.constants.DebtLedgerMessages;
@@ -23,17 +23,15 @@ import java.util.UUID;
 
 @Service
 public class DebtLedgerServiceImpl implements DebtLedgerService {
-    private final JdbcTemplate db;
     private final DebtLedgerRepository repository;
     private final CryptoService crypto;
     private final TimeProvider time;
     private final FinancePolicyService policy;
     private final WalletService wallets;
 
-    public DebtLedgerServiceImpl(JdbcTemplate db, DebtLedgerRepository repository,CryptoService crypto,TimeProvider time,FinancePolicyService policy, WalletService wallets) {
+    public DebtLedgerServiceImpl(DebtLedgerRepository repository,CryptoService crypto,TimeProvider time,FinancePolicyService policy, WalletService wallets) {
         this.wallets=wallets;
         this.policy=policy;
-        this.db=db;
         this.repository = repository;
         this.crypto=crypto;
         this.time=time;
@@ -66,7 +64,7 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
     public DebtView create(long uid,String name,long value,LocalDate date,boolean receivable) {
         policy.check(uid);
         repository.lockAppUserById(uid);
-        if(value<=0 || value>999999999999L || name==null || name.length()>100 ||
+        if(value<=0 || value>MoneyLimits.MAX_AMOUNT || name==null || name.length()>100 ||
                 !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(422,DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
         if(side(uid,receivable).stream().anyMatch(d->ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(name))))
             throw new ApiException(409,DebtLedgerMessages.TEN_DA_CO_TRONG_SO);
@@ -89,15 +87,7 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
 
     @Override
     public List<DebtPaymentTotal> payments(long uid, boolean receivable, LocalDate from, LocalDate until) {
-        String sql = """
-                select d.creditor_enc, p.total from personal_debt d join
-                  (select debt_id,sum(paid) total from debt_event where user_id=?
-                """ + (from == null ? "" : " and occurred_on>=? and occurred_on<? ") + """
-                   group by debt_id having sum(paid)>0) p on p.debt_id=d.id
-                 where d.user_id=? and d.receivable=? order by p.total desc,d.id
-                """;
-        return db.query(sql,(rs,i)->new DebtPaymentTotal(crypto.decryptText(rs.getString(1)),rs.getLong(2)),
-                from==null ? new Object[]{uid,uid,receivable} : new Object[]{uid,from,until,uid,receivable});
+        return repository.sumPaymentsByPerson(uid, receivable, from, until);
     }
 
     @Override
@@ -149,7 +139,7 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         if(row.revision()!=revision) throw new ApiException(409,DebtLedgerMessages.SO_DU_DA_THAY_DOI);
         long before=row.amount(), after, paid=0;
         Long reversal=null;
-        if(value<0 || value>999999999999L) throw new ApiException(422,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
+        if(value<0 || value>MoneyLimits.MAX_AMOUNT) throw new ApiException(422,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
         switch(kind) {
             case "PAY" -> {
                 if(value==0 || value>before) throw new ApiException(422,DebtLedgerMessages.KIEM_TRA_SO_TIEN);
@@ -175,7 +165,7 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
             }
             default -> throw new IllegalArgumentException(DebtLedgerMessages.KHONG_RO_LOAI_THAY_DOI);
         }
-        if(after>999999999999L) throw new ApiException(422,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
+        if(after>MoneyLimits.MAX_AMOUNT) throw new ApiException(422,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
         // V10 requires a positive amount. A closed debt keeps its last positive value internally.
         repository.updatePersonalDebtClosedAmountByUserIdAndId(after==0, after==0?before:after, uid, id);
         if(after==0) repository.updateReminderStatusByUserIdAndDebtIdAndStatus(uid, id);

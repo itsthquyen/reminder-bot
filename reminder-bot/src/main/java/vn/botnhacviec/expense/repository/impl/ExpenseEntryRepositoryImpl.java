@@ -3,6 +3,7 @@ package vn.botnhacviec.expense.repository.impl;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.repository.ExpenseEntryRepository;
 
@@ -135,5 +136,11 @@ public class ExpenseEntryRepositoryImpl implements ExpenseEntryRepository {
     @Override
     public int updateSpendingEntryRevisionAmountByUserIdAndId(long amount, long uid, long id) {
         return db.update(UPDATE_SPENDING_ENTRY_REVISION_AMOUNT_BY_USER_ID_AND_ID, amount, uid, id);
+    }
+
+    @Override
+    public List<EntryView> findLatestEntries(long uid, int limit) {
+        return db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and refund_of is null order by id desc limit ?",
+                (rs, i) -> new EntryView(rs.getLong(1), crypto.decryptText(rs.getString(2)), rs.getLong(3), rs.getBoolean(4), rs.getDate(5).toLocalDate()), uid, limit);
     }
 }

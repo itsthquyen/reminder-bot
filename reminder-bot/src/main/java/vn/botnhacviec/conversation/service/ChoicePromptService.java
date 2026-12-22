@@ -29,4 +29,7 @@ public interface ChoicePromptService {
     OutgoingMessage propose(UserContext ctx, String text, ParseResult parsed);
 
     OutgoingMessage propose(AppUser user, long account, String text, ParseResult parsed);
+
+    /** Câu này có phải là câu trả lời cho danh sách lựa chọn đang chờ không. */
+    boolean waiting(long account, String text);
 }

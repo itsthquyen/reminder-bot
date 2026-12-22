@@ -34,6 +34,12 @@ public interface ChannelAdapter {
         return !account.isBlocked() && account.isDmOpen();
     }
 
+    /** Thay nội dung và nút của tin vừa được bấm. Nền tảng không sửa được tin cũ thì gửi tin mới. */
+    default void refresh(IncomingMessage callback, OutgoingMessage message) {
+        acknowledgeTap(callback);
+        send(callback.externalChatId(), message);
+    }
+
     /** Nền tảng có nút bấm không. Không có → bot gửi "1 = …, 2 = …" và hiểu khi người dùng trả lời số. */
     default boolean supportsButtons() {
         return true;

@@ -3,6 +3,7 @@ package vn.botnhacviec.expense.service.impl;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
+import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.expense.constants.TransactionInterpreterMessages;
 import vn.botnhacviec.expense.constants.TransactionInterpreterPatterns;
 import vn.botnhacviec.expense.dto.InterpretedLine;
@@ -55,7 +56,7 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
             long value;
             try { value=parseAmount(match.group(1),match.group(2)); }
             catch(ArithmeticException|IllegalArgumentException ex) { return fail(TransactionInterpreterMessages.SO_TIEN_KHONG_HOP_LE); }
-            if(value<=0 || value>999999999999L) return fail(TransactionInterpreterMessages.SO_TIEN_NGOAI_GIOI_HAN);
+            if(value<=0 || value>MoneyLimits.MAX_AMOUNT) return fail(TransactionInterpreterMessages.SO_TIEN_NGOAI_GIOI_HAN);
             amounts.add(value);
             masked.append(text,pos,match.start()).append("<M").append(amounts.size()).append(">");
             pos=match.end();

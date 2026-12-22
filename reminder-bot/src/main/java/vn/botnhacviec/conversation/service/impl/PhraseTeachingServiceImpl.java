@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.conversation.constants.PhraseTeachingMessages;
 import vn.botnhacviec.conversation.constants.PhraseTeachingPatterns;
@@ -87,7 +88,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         if (phrase.length() < 2 || phrase.length() > 100 || reserved(ChatLanguage.fold(phrase))
                 || ChatLanguage.password(phrase) || phrase.matches("\\d+")) return fallback;
         String token = UUID.randomUUID().toString();
-        hints.put(account, new Hint(uid, token, crypto.encryptText(phrase), false, time.now().plusSeconds(300)));
+        hints.put(account, new Hint(uid, token, crypto.encryptText(phrase), false, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)));
         var rows = new java.util.ArrayList<>(fallback.buttons());
         rows.addAll(List.of(List.of(new Button(PhraseTeachingMessages.DAY_CAU_NAY, "teach:" + token)),
                 List.of(new Button(PhraseTeachingMessages.GUI_CAU_NAY_DE_DAY, "share:" + token))));
@@ -107,7 +108,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         var h = hints.get(account);
         if (h == null || h.waiting() || h.user() != uid.longValue() || !data.equals("teach:" + h.token())
                 || !time.now().isBefore(h.until()) || !hints.replace(account, h,
-                new Hint(uid, h.token(), h.encrypted(), true, time.now().plusSeconds(300)))) {
+                new Hint(uid, h.token(), h.encrypted(), true, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)))) {
             return PhraseTeachingMessages.NUT_DA_HET_HAN_DUNG;
         }
         return PhraseTeachingMessages.BAN_MUON_MINH_HIEU_CAU;
@@ -212,7 +213,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
 
     private OutgoingMessage prompt(Long uid, Long account, String phrase, String meaning, long previous, String question) {
         String token = UUID.randomUUID().toString();
-        drafts.put(account, new Draft(uid, token, crypto.encryptText(phrase), crypto.encryptText(meaning), previous, time.now().plusSeconds(300)));
+        drafts.put(account, new Draft(uid, token, crypto.encryptText(phrase), crypto.encryptText(meaning), previous, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)));
         return new OutgoingMessage(PhraseTeachingMessages.XAC_NHAN_TRONG_5_PHUT.formatted(question), List.of(List.of(
                 new Button(meaning == null ? PhraseTeachingMessages.QUEN_MAU : PhraseTeachingMessages.HOC_CACH_NAY, "learn:y:" + token),
                 new Button(PhraseTeachingMessages.HUY, "learn:n:" + token))));

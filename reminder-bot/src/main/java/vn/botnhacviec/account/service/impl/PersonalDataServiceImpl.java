@@ -1,6 +1,5 @@
 package vn.botnhacviec.account.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
@@ -20,7 +19,6 @@ import javax.sql.DataSource;
 
 @Service
 public class PersonalDataServiceImpl implements PersonalDataService {
-    private final JdbcTemplate db;
     private final PersonalDataRepository repository;
     private final AccountGuardService guard;
     private final CryptoService crypto;
@@ -30,7 +28,6 @@ public class PersonalDataServiceImpl implements PersonalDataService {
 
     public PersonalDataServiceImpl(DataSource source, PersonalDataRepository repository, AccountGuardService guard, CryptoService crypto, NoteService notes,
                         AssistantService assistant, ObjectMapper json) {
-        this.db = new JdbcTemplate(source);
         this.repository = repository;
         this.guard = guard;
         this.crypto = crypto;
@@ -39,8 +36,8 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         this.json = json;
     }
 
-    private List<Map<String,Object>> rows(String sql, long uid) {
-        var rows = db.queryForList(sql,uid);
+    /** Giải mã các cột _enc và bỏ hậu tố trong tên cột. */
+    private List<Map<String,Object>> readable(List<Map<String,Object>> rows) {
         for(var row: rows) {
             for(String key:List.copyOf(row.keySet())) {
                 Object value = row.get(key);
@@ -59,31 +56,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
     public void export(long uid, OutputStream output) throws IOException {
         guard.lockRow(uid);
         Map<String,Object> data = new LinkedHashMap<>();
-        data.put("login",rows("select login_name from web_password where user_id=?",uid));
-        data.put("profile",rows("select id,display_name,email,timezone,digest_time,quiet_from,quiet_to,created_at from app_user where id=?",uid));
-        data.put("channels",rows("select channel,external_user_id,username,created_at,last_inbound_at from channel_account where user_id=?",uid));
-        data.put("reminders",rows("select id,debt_id,content,source_text,event_at,fire_at,recurrence,status,created_at from reminder where user_id=?",uid));
-        data.put("conversationFeedback",rows("select observed_on,reason,occurrences from conversation_feedback where user_id=?",uid));
-        data.put("organizer",rows("select * from personal_item where user_id=?",uid));
-        data.put("organizerEvents",rows("select e.* from personal_event e join personal_item p on e.item_id=p.id where p.user_id=?",uid));
-        data.put("documents",rows("select d.item_id,d.file_size,d.media_type from personal_document d join personal_item p on d.item_id=p.id where p.user_id=?",uid));
-        data.put("budgets",rows("select id,month_start,category,amount from finance_budget where user_id=?",uid));
-        data.put("categoryRules",rows("select id,phrase_enc,category from finance_rule where user_id=?",uid));
-        data.put("wallets",rows("select id,name_enc,opening,is_default,archived from finance_wallet where user_id=?",uid));
-        data.put("transfers",rows("select id,source_id,destination_id,amount,booked_on from wallet_transfer where user_id=?",uid));
-        data.put("sharedBills",rows("select id,wallet_id,trip_id,label_enc,booked_on,total,own_share,reversed_at from shared_bill where user_id=?",uid));
-        data.put("debts",rows("select id,creditor_enc,receivable,case when closed then 0 else amount end as amount,closed from personal_debt where user_id=?",uid));
-        data.put("debtEvents",rows("select id,debt_id,kind,before_vnd,after_vnd,paid,occurred_on,reversal_of,wallet_id,bill_id from debt_event where user_id=?",uid));
-        data.put("allocations",rows("select entry_id,label_enc,amount,remainder from spending_part where user_id=?",uid));
-        data.put("trips",rows("select id,title_enc,active from spending_trip where user_id=?",uid));
-        data.put("transactions",rows("select id,trip_id,spent_on,amount,is_income,refund_of,category_override,label_enc,wallet_id,bill_id,transfer_id from spending_entry where user_id=?",uid));
-        data.put("lessons",rows("select id,trigger_enc,meaning_enc from chat_lesson where user_id=?",uid));
-        data.put("sharedPhrases",rows("select id,phrase_enc,created_at from shared_phrase where user_id=?",uid));
-        data.put("memberships",rows("select workspace_id,role,joined_at from workspace_member where user_id=?",uid));
-        data.put("workspaces",rows("select id,name,type,plan,created_at from workspace where owner_id=?",uid));
-        data.put("tasks",rows("select id,title,status,deadline,created_at from task where ? in (created_by,assignee_id)",uid));
-        data.put("payments",rows("select id,code,amount,status,created_at,paid_at from payment where user_id=?",uid));
-        data.put("deliveries",rows("select reminder_id,sent_at,success from delivery_log where reminder_id in (select id from reminder where user_id=?)",uid));
+        repository.exportRows(uid).forEach((section, rows) -> data.put(section, readable(rows)));
         var entries = new ArrayList<Map<String,Object>>();
         try (ZipOutputStream zip = new ZipOutputStream(output)) {
             for(var doc:repository.findPersonalDocumentByUserId(uid)) {
@@ -151,7 +124,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
             }
         }
         if(repository.countTaskByCreatedBy(uid)>0)
-            db.update(PersonalDataMessages.UPDATE_APP_USER_SET_DISPLAY,uid);
+            repository.anonymizeUser(uid, PersonalDataMessages.DELETED_USER_NAME);
         else repository.deleteAppUserById(uid);
         assistant.clearMemory(uid);
     }

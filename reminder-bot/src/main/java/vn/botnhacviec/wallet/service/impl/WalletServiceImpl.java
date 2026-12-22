@@ -1,6 +1,5 @@
 package vn.botnhacviec.wallet.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -19,12 +18,10 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
 public class WalletServiceImpl implements WalletService {
-    private final JdbcTemplate db;
     private final WalletRepository repository;
     private final CryptoService crypto;
 
-    public WalletServiceImpl(JdbcTemplate db, WalletRepository repository,CryptoService crypto) {
-        this.db=db;
+    public WalletServiceImpl(WalletRepository repository,CryptoService crypto) {
         this.repository = repository;
         this.crypto=crypto;
     }
@@ -121,12 +118,6 @@ public class WalletServiceImpl implements WalletService {
 
     @Override
     public long advanced(long uid,Long trip,LocalDate from,LocalDate until) {
-        var args=new ArrayList<Object>();
-        args.add(uid);
-        String sql="select coalesce(sum(total-own_share),0) from shared_bill where user_id=? and reversed_at is null";
-        if(trip!=null && trip==0) sql+=" and trip_id is null";
-        else if(trip!=null) {sql+=" and trip_id=?";args.add(trip);}
-        if(from!=null) {sql+=" and booked_on>=? and booked_on<?";args.add(from);args.add(until);}
-        return db.queryForObject(sql,Long.class,args.toArray());
+        return repository.sumAdvancedForOthers(uid, trip, from, until);
     }
 }

@@ -1,10 +1,10 @@
 package vn.botnhacviec.expense.service.impl;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.service.DebtConversationService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
@@ -51,7 +51,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
 
     private final FinanceContextService memory;
     private final java.util.concurrent.ConcurrentHashMap<WebReportKey,WebReportState> webReports=new java.util.concurrent.ConcurrentHashMap<>();
-    private final JdbcTemplate db;
     private final ExpenseReportRepository repository;
     private final CryptoService crypto;
     private final WalletService wallets;
@@ -65,7 +64,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
 
     public ExpenseReportServiceImpl(
             FinanceContextService memory,
-            JdbcTemplate db, ExpenseReportRepository repository,
+            ExpenseReportRepository repository,
             CryptoService crypto,
             WalletService wallets,
             MoneyPlanService plans,
@@ -76,7 +75,6 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
             ExpenseEntryEditService actions,
             DebtLedgerService ledger) {
         this.memory = memory;
-        this.db = db;
         this.repository = repository;
         this.crypto = crypto;
         this.wallets = wallets;
@@ -157,7 +155,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         if(result.isPresent() && result.get().startsWith(ExpenseReportMessages.WEB_ASK_TEXT)) {
             String query=ExpenseCommandParser.reportLanguage(ChatLanguage.fold(text));
             var scope=ExpenseCommandParser.reportScope(query);
-            webReports.put(key,new WebReportState(scope,ExpenseCommandParser.reportFilter(scope,query),ExpenseCommandParser.period(query),memory.now()+900));
+            webReports.put(key,new WebReportState(scope,ExpenseCommandParser.reportFilter(scope,query),ExpenseCommandParser.period(query),memory.now()+TalkTimeouts.CONTEXT_SECONDS));
         }
         return result;
     }
@@ -239,21 +237,8 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         if ((range != null || day != null) && month != null) return ExpenseReportMessages.BAN_CHON_KHOANG_NGAY_HOAC;
         LocalDate from = range != null ? range.start() : day != null ? day : month == null ? null : month.atDay(1);
         LocalDate to = range != null ? range.end().plusDays(1) : day != null ? day.plusDays(1) : month == null ? null : month.plusMonths(1).atDay(1);
-        String sql = "select id,spent_on,case when refund_of is null then amount else -amount end,label_enc,is_income,revision,category_override from spending_entry where user_id=?";
-        List<Object> args = new ArrayList<>();
-        args.add(uid);
-        if (scope != ReportScope.BOTH) {
-            sql += " and is_income=?";
-            args.add(scope == ReportScope.INCOME);
-        }
-        if (trip != null) { sql += " and trip_id=?"; args.add(trip.id()); }
-        if (from != null) {
-            sql += " and spent_on>=? and spent_on<?";
-            args.add(java.sql.Date.valueOf(from));
-            args.add(java.sql.Date.valueOf(to));
-        }
-        var rows = db.query(sql + " order by spent_on desc,id desc", (rs, i) -> new ExpenseRow(rs.getLong(1),
-                rs.getDate(2).toLocalDate(), rs.getLong(3), rs.getString(4), rs.getBoolean(5),rs.getLong(6),rs.getString(7)), args.toArray());
+        Boolean onlyIncome = scope == ReportScope.BOTH ? null : scope == ReportScope.INCOME;
+        var rows = repository.findReportRows(uid, onlyIncome, trip == null ? null : trip.id(), from, to);
         var result = new StringBuilder(ExpenseReportMessages.SUMMARY_TEXT).append(trip == null ? ExpenseReportMessages.TAT_CA_GIAO_DICH : name(trip));
         var source = scope == ReportScope.INCOME ? IncomeSource.find(f) : null;
         if (source != null) {

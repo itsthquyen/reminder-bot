@@ -2,12 +2,14 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorPatterns;
+import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.ChoiceOption;
 import vn.botnhacviec.conversation.dto.HeardPrice;
 import vn.botnhacviec.conversation.dto.HeardPrices;
@@ -97,14 +99,14 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         if (question || MoneyPhraseTranslatorPatterns.NHAC_BAO_NHIEU_NGAN.matcher(f).matches() || financeFocusService.awaiting(uid, account)) return null;
         var recent = conversationMemoryService.recent(account);
         String spoken = MoneyWords.expand(s), g = ChatLanguage.fold(spoken);
-        if ("D".equals(recent.last())) {
+        if (RecentKind.DEBT.equals(recent.last())) {
             var fix = MoneyPhraseTranslatorPatterns.UA_NHAM_GHI_QUEN.matcher(g);
             var last = financeFocusService.lastBalance(uid, account);
             if (fix.matches() && last.isPresent() && !financeFocusService.lastDebtWasPayment(uid, account)) return PhraseStep.as((last.get().receivable() ? MoneyPhraseTranslatorCommands.NO_TOI.formatted(last.get().name()) : MoneyPhraseTranslatorCommands.TOI_NO.formatted(last.get().name())) + EverydayText.compact(spoken.substring(fix.start(1), fix.end(1))));
         }
         var latest = expenseEntryService.latest(uid, 20);
         if (latest.isEmpty()) return null;
-        var current = "S".equals(recent.last()) ? latest.stream().filter(e -> e.id() == Objects.requireNonNullElse(recent.entry(), 0L)).findFirst().orElse(null) : null;
+        var current = RecentKind.EXPENSE.equals(recent.last()) ? latest.stream().filter(e -> e.id() == Objects.requireNonNullElse(recent.entry(), 0L)).findFirst().orElse(null) : null;
         // Nêu tên khoản: "sửa khoản ăn trưa thành 70k", "xăng là 90k", "xóa khoản ăn trưa"
         var named = MoneyPhraseTranslatorPatterns.SUA_DOI_LAI_KHOAN.matcher(g);
         if (named.matches()) {
@@ -116,7 +118,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         if (named.matches() && !MoneyPhraseTranslatorPatterns.NAY_DO_KIA_VUA.matcher(named.group(1)).matches()) {
             var hit = EverydayText.byLabel(latest, named.group(1));
             if (hit != null) {
-                focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent.reminder(), hit.id(), recent.note(), "S", time.now().getEpochSecond()), time.now().getEpochSecond() + 1800);
+                focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent.reminder(), hit.id(), recent.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), time.now().getEpochSecond() + TalkTimeouts.RECENT_ITEM_SECONDS);
                 return PhraseStep.as(MoneyPhraseTranslatorCommands.XOA_KHOAN.formatted(hit.id()));
             }
         }
@@ -142,7 +144,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             var day = EverydayText.pastDay(one.group(2), today);
             return PhraseStep.say(day == null ? MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE : expenseEntryService.moveEntry(uid, EverydayText.byLabel(latest, one.group(1)).id(), day));
         }
-        if (together.size() > 1 && "S".equals(recent.last()) && (current == null || batch.ids().contains(current.id())) && MoneyPhraseTranslatorPatterns.MOVED.matcher(f).matches()) {
+        if (together.size() > 1 && RecentKind.EXPENSE.equals(recent.last()) && (current == null || batch.ids().contains(current.id())) && MoneyPhraseTranslatorPatterns.MOVED.matcher(f).matches()) {
             String day = MoneyPhraseTranslatorPatterns.HOM_BUA_QUA_KIA.matcher(s.substring(MoneyPhraseTranslatorPatterns.MOVED.matcher(f).replaceFirst("").length())).replaceFirst("$1");
             return PhraseStep.say(MoneyPhraseTranslatorMessages.BAN_VUA_LUU_KHOAN_CUNG.formatted(together.size(), EverydayText.labels(together), together.size(), day, together.getFirst().label(), day));
         }
@@ -194,7 +196,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         var old = focus.get(account, FocusSlot.HEARD_PRICES, HeardPrices.class);
         var items = new ArrayList<HeardPrice>(old == null ? List.of() : old.items());
         items.addFirst(new HeardPrice(label, EverydayText.compact(spoken.substring(m.start(1), m.end(1)))));
-        focus.put(account, FocusSlot.HEARD_PRICES, new HeardPrices(List.copyOf(items.subList(0, Math.min(3, items.size())))), time.now().getEpochSecond() + 900);
+        focus.put(account, FocusSlot.HEARD_PRICES, new HeardPrices(List.copyOf(items.subList(0, Math.min(3, items.size())))), time.now().getEpochSecond() + TalkTimeouts.CONTEXT_SECONDS);
     }
 
     @Override
@@ -215,7 +217,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         for (var p : prices.items()) {
             if (Arrays.stream(ChatLanguage.fold(p.label()).split(" ")).noneMatch(w -> w.length() > 1 && !MoneyPhraseTranslatorPatterns.CAI_CON_CHIEC.matcher(w).matches() && words.contains(w))) continue;
             var item = new HeardPrice(s.substring(m.start(1), m.end(1)), p.amount());
-            focus.put(account, FocusSlot.BUYING_ITEM, item, time.now().getEpochSecond() + 300);
+            focus.put(account, FocusSlot.BUYING_ITEM, item, time.now().getEpochSecond() + TalkTimeouts.CONFIRMATION_SECONDS);
             return PhraseStep.say(MoneyPhraseTranslatorMessages.BAN_MUA_VOI_GIA_PHAI.formatted(item.label(), EverydayText.money(spending.value(p.amount()))));
         }
         return null;
