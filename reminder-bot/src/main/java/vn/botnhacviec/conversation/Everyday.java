@@ -3,6 +3,9 @@ package vn.botnhacviec.conversation;
 import org.springframework.stereotype.Component;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.VnFormat;
+import vn.botnhacviec.conversation.constants.PlainTalkMessages;
+import vn.botnhacviec.conversation.constants.PlainTalkPatterns;
+import vn.botnhacviec.conversation.utils.PlainTalkDetector;
 import vn.botnhacviec.parser.*;
 import vn.botnhacviec.reminder.Reminder;
 import vn.botnhacviec.reminder.ReminderService;
@@ -398,6 +401,8 @@ class Everyday {
             if (said.matches("chac chan(?: roi| ma)?|dung roi|u|uh|vang")) return Step.as("ok");
             if (said.matches("(?:nham[, ]+)?(?:thoi|khong|khoan|dung)(?:[, ]+(?:xoa|huy|giu lai|giu nguyen|de do|de lai|di|da|nua))+|giu lai(?: di)?|de do(?: di)?|khoan")) return Step.as("hủy");
         }
+        var notice = PlainTalkDetector.replyToPastedNotice(raw);
+        if (notice.isPresent()) return Step.say(notice.get());
         // Đang chờ trả lời một bước sửa hoặc xóa: để nguyên cho bước đó.
         if (raw.startsWith("/") || raw.contains("\n") || raw.length() > 400 || edits.waiting(account)) {
             focus.clear(account, WAITING);
@@ -416,6 +421,8 @@ class Everyday {
         // Trả lời đúng một khoản cũ: bộ thu chi biết đó là khoản nào
         if (quoted && f.matches("(?:\\d+.* thoi|(?:sua |doi thanh |trong do |bao gom |con lai la ).*)")) return Step.NONE;
         boolean question = raw.strip().endsWith("?");
+        if (!question && PlainTalkDetector.dependsOnWeather(s)) return Step.say(PlainTalkMessages.WEATHER_CONDITION);
+        if (PlainTalkPatterns.ASK_ALLOWANCE_FOLDED.matcher(f).matches()) return Step.as("ngân sách tháng này");
         long uid = user.getId();
         var now = time.nowIn(user.zone());
 

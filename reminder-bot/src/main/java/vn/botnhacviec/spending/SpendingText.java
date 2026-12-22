@@ -110,7 +110,7 @@ final class SpendingText {
         boolean explicit = prefix.find();
         if (explicit) text = text.substring(prefix.end()).strip();
         // Giữ vị trí để tách nhãn từ câu gốc, chỉ che số lượng khi dò tiền.
-        String masked = COUNT.matcher(ChatLanguage.fold(text)).replaceAll(match -> " ".repeat(match.group().length()));
+        String masked = COUNT.matcher(vn.botnhacviec.conversation.utils.PlainTalkDetector.maskMeasuredNumbers(ChatLanguage.fold(text))).replaceAll(match -> " ".repeat(match.group().length()));
         var m = MONEY.matcher(masked);
         if (!m.find()) return null;
         // "tiền học tháng 12 cho con 2tr8": số trần không đơn vị chỉ là mô tả khi đã có đúng một số tiền rõ ràng

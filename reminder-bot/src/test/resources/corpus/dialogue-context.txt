@@ -422,3 +422,42 @@
 = D1 S0
 > nó trả 200k rồi
 < nam con no ban 300\.000
+## Con số không phải tiền, chuyện kể không phải ghi chú
+> viết cho tôi 1 đoạn văn 1000 từ tả hồ gươm
+= S0 N0
+> phim đó doanh thu 120k
+= S0 N0
+> xe thay nhớt lúc 12000 km
+= S0 N0
+> trừ tiền nhà 500k ra thì sao
+= S0 N0
+> Tôi là một bác sĩ.
+= S0 N0
+> Cô ấy đã quyết định là sẽ đi du học.
+= S0 N0
+> nói chung là mệt
+= S0 N0
+> để dành được 200 nghìn
+< chua ghi
+= S0 N0
+> wifi nhà là 88888888
+< da luu ghi chu
+= S0 N1
+> thay nhớt 120k ở 12000 km
+< 120\.000
+= S1 N1
+## Tin OTP, quảng cáo và điều kiện thời tiết
+> mã OTP là 123456
+< khong luu
+= S0 N0
+> (QC) Tang 50.000d vao TKC khi soan V gui 9113 (3.000d), them co hoi trung 10 cay vang
+< quang cao
+= S0 N0
+> Ban co the qua NAP DIEN THOAI MIEN PHI 500.000d trong MoMo, het han 30/4. Mo Vi > UU DAI > QUA CUA TOI dung ngay!
+< quang cao
+= S0 N0
+> mai mưa thì nhắc mình mang áo mưa
+= R0 S0 N0
+> nạp điện thoại 50k
+< 50\.000
+= S1

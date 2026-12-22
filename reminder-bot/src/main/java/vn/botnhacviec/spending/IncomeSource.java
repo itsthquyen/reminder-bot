@@ -91,6 +91,8 @@ enum IncomeSource {
     static String holdReason(String f) {
         if (PASS_THROUGH.matcher(f).find())
             return "Chưa ghi. Tiền thu hộ hoặc ứng hộ có thể gồm tiền hàng. Hãy gửi riêng tiền công, ví dụ “chạy Grab được 80k”.";
+        if (vn.botnhacviec.conversation.utils.PlainTalkDetector.isSavedMoney(f))
+            return vn.botnhacviec.conversation.constants.PlainTalkMessages.SAVED_MONEY;
         if (find(f) == null) return null;
         if (PENDING.matcher(f).find() || RATE.matcher(f).find())
             return "Chưa ghi. Hãy gửi số tiền đã nhận, ví dụ “đã nhận 300k tiền dạy thêm”.";

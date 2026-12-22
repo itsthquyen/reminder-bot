@@ -1,6 +1,8 @@
 package vn.botnhacviec.spending;
 
 import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.conversation.utils.PlainTalkDetector;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.regex.Pattern;
@@ -29,7 +31,7 @@ enum MoneyIntent {
     private static final Pattern SIGNED = Pattern.compile("^[+-]\\s*(?=\\d)");
 
     static boolean money(String f) {
-        var m = SpendingText.MONEY.matcher(SIGNED.matcher(f).replaceFirst(""));
+        var m = SpendingText.MONEY.matcher(PlainTalkDetector.maskMeasuredNumbers(SIGNED.matcher(f).replaceFirst("")));
         while (m.find()) {
             if (m.group(2) != null || m.group(1).matches("[1-9]\\d{3,7}|\\d{1,3}(?:[.,]\\d{3})+")) return true;
         }
@@ -47,6 +49,7 @@ enum MoneyIntent {
         if (PLAN.matcher(keywords).find() || OTHER_DATA.matcher(keywords.replace("tra sua","tra milk")).find() || ChatLanguage.password(text)
                 || f.matches(".*[$€£?=].*")) return OTHER;
         if (!money(f) && !explicit && !(active && f.matches("\\d+"))) return OTHER;
+        if (PlainTalkDetector.mentionsMoneyOnly(f)) return OTHER;
         if (f.matches(".*\\b(?:ngay mot|toi thu|sang thu|chieu thu)\\b.*")) return OTHER;
         if (ChatLanguage.negative(intentText) || NEGATIVE.matcher(keywords).find()) return SKIP;
         if (IncomeSource.holdReason(f) != null) return SKIP;

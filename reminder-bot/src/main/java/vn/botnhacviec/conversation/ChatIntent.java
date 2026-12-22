@@ -33,6 +33,7 @@ enum ChatIntent {
         String low = vn.botnhacviec.parser.TextNormalizer.lower(vn.botnhacviec.parser.TextNormalizer.nfc(text));
         boolean accented = !low.equals(vn.botnhacviec.parser.TextNormalizer.fold(low));
         if (accented && !low.matches("(?sU).*(?:\\blà\\b|=).*")) return false;
+        if (vn.botnhacviec.conversation.utils.PlainTalkDetector.isStory(text)) return false;
         // Có từ để hỏi thì là câu hỏi, dù không có dấu "?"
         if (accented && low.matches("(?sU).*(?:\\b(?:nào|gì|bao lâu|bao nhiêu|bao giờ|mấy|đâu)\\b|\\blà ai\\b|\\bai là\\b).*")) return false;
         return !f.matches("^(?:ai|dau|cai gi|day|do|kia|(?:cai|khoan|viec|chuyen|dieu|nguoi|con|mon) (?:do|nay|kia|ay|vua roi)|bay gio|gio|hom nay|hinh nhu|co phai|co ve|chac|co le|cho (?:toi|minh)|thong bao|hay|lam on|toi (?:can|muon)|minh (?:can|muon)|nhung|mo|tra loi|phat|bat|tat|gui|viet|goi|doc|nghe|choi)\\b.*|.*\\b(?:nen la|co phai la|duoc coi la|neu|dung la|phan lon la)\\b.*|.* la .+ hay .+|.* la (?:ngay )?(?:hom qua|hom kia|bua qua|hom nay)(?: co| ma)?[.!]*");
@@ -63,10 +64,11 @@ enum ChatIntent {
         if (field && !assignment && f.matches(".*\\b(?:nhac|luc|\\d+[hg]\\d*)\\b.*")) return TRY_TIME;
         if (field && (assignment || f.matches(".* (?:\\S*\\d\\S*|\\S+@\\S+|https?://\\S+)(?: .*)?")
                 || f.matches("^(?:diachi|sinhnhat|ngay sinh) .+ (?:o|tai|ngay) .+"))) return SAVE;
-        if (f.matches("^(?:minh|toi|tui|em|t) (?:ten la|sinh ngay|song o|o tai|lam viec tai|thich) .+")
+        boolean story = vn.botnhacviec.conversation.utils.PlainTalkDetector.isStory(text) && !f.matches("^(?:minh|toi|tui|em|t) (?:ten la|sinh ngay)\\b.*");
+        if (!story && f.matches("^(?:minh|toi|tui|em|t) (?:ten la|sinh ngay|song o|o tai|lam viec tai|thich) .+")
                 || f.matches("^(?:ten|nha|cong ty|truong|lop|que) (?:minh|toi|tui|em) (?:la|o|tai) .+")
                 || f.matches("^(?:[\\p{L} ]{1,40}) (?:co (?:sdt|stk|email)(?! (?:nao|gi|moi))|sinh ngay|la (?:sdt|stk|email|pass)) .+")) return SAVE;
-        if (PLACE.matcher(f).find() && !f.matches(".*\\b(?:mai|hom nay|ngay kia|luc|\\d+[hg]\\d*)\\b.*")) return SAVE;
+        if (!story && PLACE.matcher(f).find() && !f.matches(".*\\b(?:mai|hom nay|ngay kia|luc|\\d+[hg]\\d*)\\b.*")) return SAVE;
         if (f.matches("^(?:[\\p{L} ]{1,32}) (?:cua (?:minh|toi|tui|em|t)|yeu thich) la .+")
                 || f.matches("^(?:minh|toi|tui|em|t) (?:da )?(?:de|cat|gui|dau) .+ (?:o|tai|trong|tren|duoi) .+")) return SAVE;
         if (field) return ASK;
