@@ -92,7 +92,18 @@ public class ChatCoach {
                 || ChatLanguage.password(phrase) || phrase.matches("\\d+")) return fallback;
         String token = UUID.randomUUID().toString();
         hints.put(account, new Hint(uid, token, crypto.encryptText(phrase), false, time.now().plusSeconds(300)));
-        return new OutgoingMessage(fallback.text(), List.of(List.of(new Button("🎓 Dạy câu này", "teach:" + token))));
+        var rows = new java.util.ArrayList<>(fallback.buttons());
+        rows.addAll(List.of(List.of(new Button("🎓 Dạy câu này", "teach:" + token)),
+                List.of(new Button("📨 Gửi câu này để dạy bot", "share:" + token))));
+        return new OutgoingMessage(fallback.text(), rows);
+    }
+
+    /** Câu vừa không hiểu, chỉ lấy được một lần bằng đúng nút của người gửi. */
+    public Optional<String> unclear(Long uid, Long account, String data) {
+        var h = hints.get(account);
+        if (h == null || h.waiting() || h.user() != uid.longValue() || !data.equals("share:" + h.token())
+                || !time.now().isBefore(h.until()) || !hints.remove(account, h)) return Optional.empty();
+        return Optional.of(crypto.decryptText(h.encrypted()));
     }
 
     public String start(Long uid, Long account, String data) {
@@ -150,7 +161,7 @@ public class ChatCoach {
             case SCHEDULE -> "📅 Xem lịch";
             case NOTES -> "📖 Xem ghi chú";
             case IGNORE -> "Không thực hiện";
-            case TRY_TIME -> "Chưa có yêu cầu rõ. Dùng “nhắc tôi …” để đặt lịch, “ghi: …” để lưu hoặc “tìm …” để tra cứu.";
+            case TRY_TIME -> vn.botnhacviec.spending.SpendingService.moneyStatement(value) ? "💸 Ghi sổ như khi bạn tự nhắn “" + value + "”" : "Chưa có yêu cầu rõ. Dùng “nhắc tôi …” để đặt lịch, “ghi: …” để lưu hoặc “tìm …” để tra cứu.";
             case REMIND -> {
                 var parsed = parser.parse(ChatLanguage.reminder(value), time.nowIn(user.zone()));
                 if (!parsed.ok()) yield "Chưa rõ cách xử lý. Hãy thêm giờ, “ghi:” hoặc “tìm”.";
@@ -211,6 +222,16 @@ public class ChatCoach {
         return new OutgoingMessage(question + "\nXác nhận trong 5 phút.", List.of(List.of(
                 new Button(meaning == null ? "🗑️ Quên mẫu" : "✅ Học cách này", "learn:y:" + token),
                 new Button("❌ Hủy", "learn:n:" + token))));
+    }
+
+    /** Người dùng gõ chữ đồng ý hoặc hủy thay vì bấm nút. */
+    @Transactional
+    public Optional<String> answer(Long uid, Long account, String text) {
+        Draft draft = drafts.get(account);
+        if (draft == null || draft.user() != uid.longValue() || !time.now().isBefore(draft.until())) return Optional.empty();
+        String f = ChatLanguage.fold(text).replaceFirst("[.!]+$", "").strip();
+        if (f.matches("dong y|ok|oke|u|uh|xac nhan|dung roi|hoc di|luu|luu di")) return Optional.of(press(uid, account, "learn:y:" + draft.token()));
+        return f.matches("huy|thoi|khong|bo qua") ? Optional.of(press(uid, account, "learn:n:" + draft.token())) : Optional.empty();
     }
 
     @Transactional

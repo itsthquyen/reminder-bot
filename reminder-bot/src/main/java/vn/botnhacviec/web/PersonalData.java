@@ -67,6 +67,7 @@ public class PersonalData {
         data.put("trips",rows("select id,title_enc,active from spending_trip where user_id=?",uid));
         data.put("transactions",rows("select id,trip_id,spent_on,amount,is_income,refund_of,category_override,label_enc,wallet_id,bill_id,transfer_id from spending_entry where user_id=?",uid));
         data.put("lessons",rows("select id,trigger_enc,meaning_enc from chat_lesson where user_id=?",uid));
+        data.put("sharedPhrases",rows("select id,phrase_enc,created_at from shared_phrase where user_id=?",uid));
         data.put("memberships",rows("select workspace_id,role,joined_at from workspace_member where user_id=?",uid));
         data.put("workspaces",rows("select id,name,type,plan,created_at from workspace where owner_id=?",uid));
         data.put("tasks",rows("select id,title,status,deadline,created_at from task where ? in (created_by,assignee_id)",uid));
@@ -120,7 +121,7 @@ public class PersonalData {
         db.update("delete from pending_choice where account_id in (select id from channel_account where user_id=?)",uid);
         db.update("delete from share_link where created_by=?",uid);
         for(String table:List.of("web_password","web_session","web_login","link_code","payment","reminder","conversation_feedback","finance_budget","finance_rule","finance_session","finance_receipt","debt_event","spending_part","spending_entry",
-                "personal_context","personal_item","finance_proposal","shared_bill","wallet_transfer","finance_wallet","spending_trip","personal_debt","chat_lesson","note","channel_account","workspace_member"))
+                "personal_context","personal_item","finance_proposal","shared_bill","wallet_transfer","finance_wallet","spending_trip","personal_debt","chat_lesson","shared_phrase","note","channel_account","workspace_member"))
             db.update("delete from "+table+" where user_id=?",uid);
         db.update("update task set assignee_id=null where assignee_id=?",uid);
         // Không xóa dữ liệu của thành viên khác, không gán tác giả cũ cho người mới.

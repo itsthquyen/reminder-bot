@@ -155,6 +155,46 @@ public class ReminderService {
         return found;
     }
 
+    /** Sửa đúng phần được nêu, phần để null giữ nguyên. setRule cho biết rule có được dùng không. */
+    @Transactional
+    public Optional<Reminder> change(AppUser user, long id, LocalDateTime at, Recurrence rule, boolean setRule, Integer before, String content) {
+        var found = reminders.lockPersonal(id, user.getId()).filter(r -> r.getStatus() == Reminder.Status.PENDING);
+        found.ifPresent(r -> {
+            if (setRule) r.setRecurrence(rule);
+            if (before != null) r.setRemindBeforeMinutes(before);
+            if (content != null && !content.isBlank()) {
+                r.setDebtId(null);
+                r.setContent(cleanContent(content));
+            }
+            Instant event = at == null ? r.getEventAt() : at.atZone(user.zone()).toInstant();
+            Instant fire = fireTime(event, r.getRemindBeforeMinutes());
+            r.schedule(event, fire.isBefore(time.now()) ? time.now() : fire);
+        });
+        return found;
+    }
+
+    /** Tách một thứ trong tuần ra giờ riêng: lịch cũ giữ các thứ còn lại, thứ này thành một lịch mới. */
+    @Transactional
+    public Optional<CreateOutcome> splitDay(UserContext ctx, long id, java.time.DayOfWeek day, java.time.LocalTime at) {
+        AppUser user = ctx.user();
+        var r = reminders.lockPersonal(id, user.getId()).filter(x -> x.getStatus() == Reminder.Status.PENDING).orElse(null);
+        Recurrence rule = r == null ? null : r.recurrenceRule();
+        var days = rule == null ? java.util.Set.<java.time.DayOfWeek>of() : rule.freq() == Recurrence.Freq.DAILY && rule.slots().isEmpty()
+                ? java.util.EnumSet.allOf(java.time.DayOfWeek.class) : rule.days();
+        if (days.size() < 2 || !days.contains(day)) return Optional.empty();
+        var alone = Recurrence.weekly(java.util.Set.of(day), at);
+        var now = time.nowIn(user.zone());
+        var created = create(ctx, new ParseResult(alone.nextAfter(now), alone,
+                r.getRemindBeforeMinutes() == null ? null : Duration.ofMinutes(r.getRemindBeforeMinutes()), r.getContent(), false, null), r.getContent());
+        if (created instanceof CreateOutcome.Created) {
+            var rest = java.util.EnumSet.copyOf(days);
+            rest.remove(day);
+            var kept = Recurrence.weekly(rest, rule.time());
+            change(user, id, kept.nextAfter(now), kept, true, null, null);
+        }
+        return Optional.of(created);
+    }
+
     @Transactional
     public Optional<Reminder> editById(AppUser user, long id, ParseResult parsed) {
         Optional<Reminder> found = reminders.findById(id)
@@ -211,6 +251,25 @@ public class ReminderService {
             }
             r.schedule(event, fire);
         });
+    }
+
+    /** Lịch của người dùng, kể cả lịch đã nhắc xong. */
+    @Transactional(readOnly = true)
+    public Optional<Reminder> any(Long userId, long id) {
+        return reminders.findById(id).filter(r -> r.getUserId().equals(userId) && r.getStatus() != Reminder.Status.CANCELLED);
+    }
+
+    /** Nhắc lại việc vừa tới giờ vào lúc khác. Lịch lặp giữ nguyên, chỉ thêm một lời nhắc cho lần này. */
+    @Transactional
+    public Optional<Reminder> postpone(AppUser user, long id, LocalDateTime at) {
+        var found = any(user.getId(), id);
+        Instant when = at.atZone(user.zone()).toInstant();
+        if (found.isEmpty() || !when.isAfter(time.now())) return Optional.empty();
+        var r = found.get();
+        if (r.isRecurring()) return Optional.of(reminders.save(new Reminder(r.getWorkspaceId(), r.getUserId(), r.getTargetAccountId(),
+                r.getContent(), r.getSourceText(), when, when, null, null, time.now())));
+        r.snooze(when);
+        return Optional.of(r);
     }
 
     public enum Action { DONE, SNOOZE_10, SNOOZE_60, TOMORROW, CANCEL }

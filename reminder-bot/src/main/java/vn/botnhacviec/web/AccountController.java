@@ -20,10 +20,13 @@ public class AccountController {
     private final vn.botnhacviec.spending.SpendingService finance;
     private final vn.botnhacviec.assistant.AssistantService assistant;
     private final vn.botnhacviec.conversation.ChatCoach coach;
+    private final vn.botnhacviec.conversation.SharedPhrases phrases;
     public AccountController(DataSource ds, AccountGuard guard, PersonalData personal, PasswordService passwords,
                              vn.botnhacviec.spending.SpendingService finance,
                              vn.botnhacviec.assistant.AssistantService assistant,
-                             vn.botnhacviec.conversation.ChatCoach coach) {
+                             vn.botnhacviec.conversation.ChatCoach coach,
+                             vn.botnhacviec.conversation.SharedPhrases phrases) {
+        this.phrases=phrases;
         this.finance=finance;
         this.assistant=assistant;
         this.coach=coach;
@@ -136,6 +139,18 @@ public class AccountController {
         return Map.of("total",total,"blocked",banned,"active",active,"matched",matched,"users",rows);
     }
     record AdminRow(long id,String name,boolean suspended,String created,String last,long used) {}
+    /** Câu người dùng tự gửi để dạy bot, đã che số và tên, không kèm người gửi. */
+    @GetMapping("/admin/phrases")
+    public List<vn.botnhacviec.conversation.SharedPhrases.Phrase> phrases(HttpServletRequest req) {
+        requireAdmin(uid(req));
+        return phrases.all(200);
+    }
+    @DeleteMapping("/admin/phrases/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void removePhrase(HttpServletRequest req,@PathVariable long id) {
+        requireAdmin(uid(req));
+        phrases.remove(id);
+    }
     @PostMapping("/admin/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void change(HttpServletRequest req,@PathVariable long id,@RequestBody Change body) {

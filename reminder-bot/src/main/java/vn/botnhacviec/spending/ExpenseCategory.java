@@ -90,6 +90,8 @@ record ExpenseCategory(String group, String detail) {
     static boolean repair(String f) { return REPAIR.matcher(f).find(); }
 
     static String intentWords(String f) {
+        // Có chữ "chi" đứng trước thì "sửa điện thoại" là tiền công sửa, không phải lệnh sửa khoản.
+        f = f.replaceFirst("^chi sua (?!(?:khoan|lai|thanh|dong|so|tien)\\b|[#\\d])(?!.*\\bthanh\\b)", "chi bao tri ");
         return REPAIR.matcher(f.replace("nho rang", "nha khoa")).replaceAll("bao tri");
     }
 

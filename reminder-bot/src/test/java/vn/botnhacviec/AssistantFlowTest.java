@@ -278,8 +278,10 @@ class AssistantFlowTest extends FlowTestBase {
 
         say("số điện thoại bác sĩ Lan?");
         assertThat(last()).contains("không thấy bạn lưu");
-        say("xin chào");
+        say("lung tung beng");
         assertThat(last()).contains("chưa thấy thời gian");
+        say("xin chào");
+        assertThat(last()).contains("Chào bạn");
     }
 
     @Test
@@ -369,7 +371,7 @@ class AssistantFlowTest extends FlowTestBase {
         say("nhắc tôi mai 9h họp nhóm");
         say("ghi: sinh nhật mẹ ngày 20/3");
         say("ghi: mã cửa nhà 4321");
-        say("tuần này mình có việc gì?");
+        say("bạn biết gì về việc của mình?");
         String k = ai.knowledgeSeen.getLast();
         assertThat(k).contains("Họp nhóm").contains("sinh nhật mẹ ngày 20/3").contains("mã cửa nhà 4321");
 
@@ -502,8 +504,7 @@ class AssistantFlowTest extends FlowTestBase {
     @Test
     void teachUnrecognizedMessageWithButton() {
         say("chạy deadline");
-        var teach = tg.last(chat).buttons().getFirst().getFirst();
-        assertThat(teach.label()).contains("Dạy câu này");
+        var teach = tg.last(chat).buttons().stream().flatMap(java.util.List::stream).filter(b -> b.label().contains("Dạy câu này")).findFirst().orElseThrow();
         pressDelete(chat, teach.data());
         say("nhắc tôi mai 9h làm báo cáo");
         assertThat(last()).contains("Chỉ lưu mẫu", "chạy deadline");

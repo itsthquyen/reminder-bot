@@ -8,22 +8,23 @@ if(!input||!output||!['voice','receipt'].includes(mode))throw Error('mode input 
 let text=''
 if(mode==='voice'){
   const {default:ffmpeg}=await import('@ffmpeg-installer/ffmpeg')
-  const {env,pipeline}=await import('@huggingface/transformers')
-  env.allowRemoteModels=false
-  env.localModelPath=path('./models/')
   const magic=(await readFile(input)).subarray(0,4).toString('hex')
   const format=({'4f676753':'ogg','1a45dfa3':'webm','52494646':'wav'})[magic]
   if(!format)throw Error('Expected OGG, WebM or WAV')
   const samples=execFileSync(ffmpeg.path,['-v','error','-nostdin','-protocol_whitelist','file,pipe','-f',format,'-i',input,
     '-t','31','-ar','16000','-ac','1','-f','f32le','pipe:1'],{windowsHide:true,maxBuffer:2100000})
   if(!samples.length||samples.length>16000*30*4)throw Error('Audio must be 1–30 seconds')
-  const model=await pipeline('automatic-speech-recognition','whisper-tiny',{dtype:'q8',device:'cpu',
-    session_options:{intraOpNumThreads:2,interOpNumThreads:1}})
-  try{
-    const audio=new Float32Array(samples.buffer,samples.byteOffset,samples.byteLength/4)
-    text=(await model(audio,{language:'vi',task:'transcribe',max_new_tokens:180,no_repeat_ngram_size:5})).text
-    if(/(.{6,60})\1{3,}/u.test(text)) throw Error('Repetitive transcript')
-  }finally{await model.dispose()}
+  // viet-asr (Apache-2.0) chạy bằng sherpa-onnx, hoàn toàn trên máy này
+  const {default:sherpa}=await import('sherpa-onnx-node')
+  const dir=path('./models/viet-asr/')
+  const recognizer=new sherpa.OfflineRecognizer({featConfig:{sampleRate:16000,featureDim:80},modelConfig:{
+    transducer:{encoder:dir+'encoder.int8.onnx',decoder:dir+'decoder.int8.onnx',joiner:dir+'joiner.int8.onnx'},
+    tokens:dir+'tokens.txt',modelType:'transducer',provider:'cpu',numThreads:2}})
+  const stream=recognizer.createStream()
+  stream.acceptWaveform({sampleRate:16000,samples:new Float32Array(samples.buffer.slice(samples.byteOffset,samples.byteOffset+samples.byteLength))})
+  recognizer.decode(stream)
+  text=recognizer.getResult(stream).text
+  if(/(.{6,60})\1{3,}/u.test(text)) throw Error('Repetitive transcript')
 }else{
   const {createWorker}=await import('tesseract.js')
   const dir=path('./models/tessdata/');await mkdir(dir,{recursive:true})

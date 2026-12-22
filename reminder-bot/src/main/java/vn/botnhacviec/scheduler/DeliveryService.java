@@ -41,6 +41,9 @@ import java.util.Optional;
 @Service
 public class DeliveryService {
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private org.springframework.context.ApplicationEventPublisher events;
+
     private static final Logger log = LoggerFactory.getLogger(DeliveryService.class);
 
     private final vn.botnhacviec.spending.DebtLedger ledger;
@@ -215,6 +218,8 @@ public class DeliveryService {
                 return; // người dùng đã hủy/sửa trong lúc đang gửi → giữ thay đổi của họ
             }
             if (ok) {
+                attempts.stream().filter(a -> a.success() && a.accountId() != null).findFirst()
+                        .ifPresent(a -> events.publishEvent(new vn.botnhacviec.reminder.ReminderSent(a.accountId(), reminderId)));
                 if (ne != null) {
                     x.advanceRecurring(ne, nf, now);
                 } else {

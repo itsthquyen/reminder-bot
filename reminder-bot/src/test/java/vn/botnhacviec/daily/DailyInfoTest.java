@@ -81,6 +81,32 @@ class DailyInfoTest {
     }
 
     @Test
+    void topicNewsUsesItsOwnFeed() {
+        RestClient.Builder builder = RestClient.builder();
+        var feeds = MockRestServiceServer.bindTo(builder).ignoreExpectOrder(true).build();
+        var real = new DailyInfo(builder.build(), db, new TimeProvider(new MutableClock(Instant.parse("2026-12-22T00:00:00Z"))), true,
+                "https://weather.test/f", "https://geo.test/s", "https://dantri.test/rss/home.rss");
+        feeds.expect(requestTo("https://dantri.test/rss/the-thao.rss")).andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
+        feeds.expect(requestTo("https://dantri.test/rss/home.rss")).andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
+        assertThat(real.reply(1, ZONE, "tin thể thao hôm nay").orElseThrow()).contains("Tin thể thao", "Tin một");
+        assertThat(real.reply(1, ZONE, "có bất kỳ tin tức gì mới không").orElseThrow()).contains("Tin mới", "Tin một");
+        feeds.verify();
+    }
+
+    @Test
+    void forecastBeyondSevenDaysIsNotGuessed() {
+        assertThat(info.reply(1, ZONE, "thời tiết ngày 15/1 thế nào?").orElseThrow()).contains("7 ngày tới", "28/12");
+    }
+
+    @Test
+    void clothesQuestionsMeanWeatherButShoppingDoesNot() {
+        server.expect(requestTo(containsString("latitude=21.0285"))).andRespond(withSuccess(WEATHER, MediaType.APPLICATION_JSON));
+        assertThat(info.reply(1, ZONE, "nay có cần mang áo khoác không").orElseThrow()).contains("Hà Nội", "16°C");
+        for (String text : new String[]{"có nên mua áo khoác không", "mua áo khoác 300k", "giảm nhiệt độ máy lạnh", "nhiệt độ tủ lạnh bao nhiêu"})
+            assertThat(info.reply(1, ZONE, text)).as(text).isEmpty();
+    }
+
+    @Test
     void feedWithDoctypeIsRejected() {
         String evil = "<?xml version=\"1.0\"?><!DOCTYPE rss [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><rss/>";
         assertThatThrownBy(() -> DailyInfo.parse(evil.getBytes(StandardCharsets.UTF_8))).hasMessageContaining("DOCTYPE");

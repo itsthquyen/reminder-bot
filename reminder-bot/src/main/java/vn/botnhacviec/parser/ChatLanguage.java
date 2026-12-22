@@ -36,7 +36,7 @@ public final class ChatLanguage {
 
     // Tên hàng có chữ trông như phủ định ("chân không") hoặc bỏ dấu thì trùng lệnh ("sữa" → "sua").
     private static final Pattern PRODUCT=Pattern.compile(
-            "(?iuU)\\b(?:chân không|hut chan khong|không (?:dây|đường|cồn|độ|khí)|sữa|lựu|tím|nhạc)\\b");
+            "(?iuU)\\b(?:chân không|hut chan khong|không (?:dây|đường|cồn|độ|khí)|sữa|lựu|tím|nhạc|váy)\\b");
 
     /** Che tên hàng trước khi dò từ khóa. Chỉ dùng để phân loại, không dùng làm nội dung lưu. */
     public static String maskProducts(String text) {

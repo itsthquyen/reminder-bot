@@ -62,6 +62,28 @@ class ChatEdits {
         remember(account, new Focus(true, List.of(id), Step.VIEW, time.now().plusSeconds(1800), null));
     }
 
+    /** Đang chờ người dùng trả lời một bước sửa hoặc xóa. */
+    boolean waiting(long account) {
+        Focus value=focus.get(account,0,Focus.class);
+        return value!=null && value.step()!=Step.VIEW && time.now().isBefore(value.until());
+    }
+
+    /** Đang chờ đồng ý xóa một mục. */
+    boolean confirming(long account) {
+        Focus value=focus.get(account,0,Focus.class);
+        return value!=null && value.step()==Step.CONFIRM_DELETE && time.now().isBefore(value.until());
+    }
+
+    java.util.Optional<String> noteText(long uid,long id) {
+        return notes.find(uid,id).filter(n->!n.isPhoto()).map(NoteService.NoteView::content);
+    }
+
+    /** Ghi chú duy nhất có dạng "tên là giá trị" với đúng tên này. */
+    java.util.Optional<Map.Entry<Long,String>> noteNamed(long uid,String name) {
+        var hits=notes.all(uid).stream().filter(n->!n.isPhoto() && n.content()!=null && ChatLanguage.fold(n.content()).matches("^"+Pattern.quote(name)+"(?: cua (?:minh|toi))? ?(?:la|:|=)? ?\\S+$")).toList();
+        return hits.size()==1?Optional.of(Map.entry(hits.getFirst().id(),hits.getFirst().content())):Optional.empty();
+    }
+
     void clear(Long account) {
         focus.clear(account,0);
     }

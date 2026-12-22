@@ -1,5 +1,7 @@
 # 06 · Kế hoạch "train" ngữ cảnh cho bot Telegram
 
+> **Đã thay bằng [kế hoạch 13](13-KE-HOACH-TRAIN-TOAN-BO.md) ngày 22/12/2026.** Giữ lại để tham khảo, một số lỗ hổng nêu ở đây đã được vá.
+
 Ngày lập: 17/12/2026. Bổ sung cho [kế hoạch 04](04-KE-HOACH-NANG-CAP-NGU-CANH.md) (cách nhớ ngữ cảnh) và [bộ ca 05](05-CA-KIEM-THU-NGU-CANH.md). File này chỉ nói về việc **làm cho bot hiểu được nhiều cách nói hơn**.
 
 ## 1. "Train" ở đây nghĩa là gì

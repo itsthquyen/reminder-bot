@@ -123,6 +123,45 @@ class SpendingBatch {
         return showDraft(uid,account,trip,items,sb,wallet);
     }
 
+    private Draft live(long uid,long account) {
+        Draft d=drafts.get(account,-1,Draft.class);
+        return d==null || d.user()!=uid || !time.now().isBefore(d.expires())?null:d;
+    }
+
+    /** Các dòng của bản nháp đang chờ, trống nếu không có bản nháp. */
+    List<SpendingService.EntryView> lines(long uid,long account) {
+        Draft d=live(uid,account);
+        if(d==null) return List.of();
+        var out=new ArrayList<SpendingService.EntryView>();
+        for(Item i:d.items()) out.add(new SpendingService.EntryView(out.size()+1,crypto.decryptText(i.encrypted()),i.amount(),i.income(),i.day()));
+        return out;
+    }
+
+    /** Sửa số tiền của một dòng, amount = 0 là bỏ dòng đó. */
+    OutgoingMessage change(long uid,long account,int row,long amount) {
+        Draft old=live(uid,account);
+        if(old==null || row<0 || row>=old.items().size()) return OutgoingMessage.of("Không có dòng này trong bản nháp.");
+        if(amount<0 || amount>999999999999L) return OutgoingMessage.of("Số tiền không hợp lệ.");
+        var items=new ArrayList<>(old.items());
+        Item i=items.get(row);
+        if(amount==0) items.remove(row);
+        else items.set(row,new Item(i.day(),amount,i.encrypted(),i.income(),exists(uid,old.trip(),i.day(),amount,i.income())));
+        if(items.isEmpty()) {
+            clear(account);
+            return OutgoingMessage.of("Đã bỏ hết các dòng, chưa ghi khoản nào.");
+        }
+        return render(uid,account,old,items);
+    }
+
+    OutgoingMessage add(long uid,long account,String label,long amount) {
+        Draft old=live(uid,account);
+        if(old==null || old.items().size()>=20 || amount<=0 || amount>999999999999L) return OutgoingMessage.of("Chưa thêm được dòng này. Bạn gửi lại cả danh sách nhé.");
+        var items=new ArrayList<>(old.items());
+        var day=items.getFirst().day();
+        items.add(new Item(day,amount,crypto.encryptText(label),false,exists(uid,old.trip(),day,amount,false)));
+        return render(uid,account,old,items);
+    }
+
     Optional<OutgoingMessage> editDraft(long uid,long account,String text) {
         var m=Pattern.compile("^sua dong (?:thu )?(nhat|hai|ba|[1-9][0-9]?) (?:thanh )?(.+)$").matcher(ChatLanguage.fold(text));
         if(!m.matches()) return Optional.empty();
@@ -138,6 +177,10 @@ class SpendingBatch {
         var items=new ArrayList<>(old.items());
         Item row=items.get(index-1);
         items.set(index-1,new Item(row.day(),amount,row.encrypted(),row.income(),exists(uid,old.trip(),row.day(),amount,row.income())));
+        return Optional.of(render(uid,account,old,items));
+    }
+
+    private OutgoingMessage render(long uid,long account,Draft old,List<Item> items) {
         var sb=new StringBuilder("Đã sửa bản nháp · "+(old.trip()==null?"Cá nhân":"Chuyến #"+old.trip()));
         long income=0,expense=0;
         int n=0;
@@ -147,7 +190,7 @@ class SpendingBatch {
             if(item.income()) income+=item.amount(); else expense+=item.amount();
         }
         sb.append("\nTổng thu ").append(money(income)).append(" · Tổng chi ").append(money(expense));
-        return Optional.of(showDraft(uid,account,old.trip(),items,sb,old.wallet()));
+        return showDraft(uid,account,old.trip(),items,sb,old.wallet());
     }
 
     private OutgoingMessage showDraft(long uid,long account,Long trip,List<Item> items,StringBuilder sb,Long wallet) {
@@ -168,6 +211,14 @@ class SpendingBatch {
     private Optional<OutgoingMessage> unclear(int index) {
         return Optional.of(OutgoingMessage.of("Mình chưa hiểu khoản thứ " + (index + 1)
                 + ". Chưa ghi khoản nào. Bạn gửi lại mỗi dòng một khoản, ví dụ “ăn trưa 16/12 50k”."));
+    }
+
+    /** Dữ liệu nút lưu của bản nháp đang chờ. Có khoản nghi trùng thì phải bấm nút để chọn. */
+    Optional<String> approval(long uid, long account) {
+        Draft d = drafts.get(account,-1,Draft.class);
+        if (d == null || d.user() != uid || !time.now().isBefore(d.expires())) return Optional.empty();
+        return Optional.of(d.items().stream().anyMatch(Item::duplicate)
+                ? "Có khoản có thể trùng. Bạn bấm nút trong bản xem trước để chọn lưu. Chưa ghi." : "batch:all:" + d.token());
     }
 
     String confirm(Long uid, Long account, String data) {

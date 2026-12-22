@@ -1,0 +1,267 @@
+# Hội thoại nhiều lượt trong 15-BO-CAU-VA-HOI-THOAI.md và các ca bổ sung.
+# > câu người dùng   < biểu thức phải có trong câu trả lời (không dấu)   = số mục: R lịch, N ghi chú, S thu chi, D dòng sổ nợ, P sổ cá nhân
+## B1 Lịch và báo thức
+> Đặt báo thức 5 rưỡi sáng mai
+< bao thuc.*05:30.*17/12
+> À lùi 15 phút
+< 05:45.*17/12
+> Lặp lại từ thứ 2 tới thứ 6 nhé
+< thu 2, thu 3, thu 4, thu 5, thu 6 hang tuan luc 05:45
+> Riêng thứ 6 thì 6 giờ
+< thu 6.*06:00.*thu 2, thu 3, thu 4, thu 5 van 05:45
+= R2
+> Mai mình có những gì?
+< 17/12/2026.*05:45
+> Thôi hủy cái báo thức đi
+< ban muon huy.*xac nhan xoa
+= R2
+## B2 Âm lịch
+> 25 tháng chạp nhắc dọn nhà
+< 01/02/2027
+> Mồng 5 Tết nhắc đi chúc Tết cô giáo
+< 10/02/2027
+> 30 Tết nhắc đón ông bà
+< chi co 29 ngay.*05/02/2027
+= R2
+> Giỗ ông nội 12 tháng 3 âm, năm nào cũng nhắc trước 3 ngày
+< 18/04/2027.*ngay 12 thang 3 am lich hang nam.*15/04/2027
+= R3
+## Rằm và mùng 1
+> nhắc rằm hàng tháng 7h thắp hương
+< 07:00.*23/12.*ram am lich hang thang
+> mùng 1 và rằm hàng tháng nhắc đi chùa 6h sáng
+< 06:00.*23/12.*mung 1 va ram am lich hang thang luc 06:00
+= R2
+## B3 Chi tiêu và sửa khoản
+> Đi chợ rau 15k, thịt 80k, trứng 35k
+< 130\.000
+= S0
+> Ừ lưu đi
+< da ghi 3 khoan
+= S3
+> À quên, thịt 85 mới đúng
+< da sua khoan.*85\.000
+> Cái đó là hôm qua cơ
+< vua luu 3 khoan.*chua sua gi
+= S3 N0
+> Cả 3 khoản là hôm qua
+< da chuyen 3 khoan sang ngay 15/12/2026
+> hôm qua tiêu bao nhiêu
+< 135\.000
+## B4 Có số tiền nhưng không được ghi
+> Thằng bạn mới tậu con xe 60 triệu
+< chua ghi
+> Ăn gì mà hết tận 200k vậy trời
+< chua ghi
+> Cái áo đó sale còn 300k
+< chua ghi
+> Nghe nói sang năm tiền nhà lên 4 triệu
+< chua ghi
+> Ừ thì mình cũng mua luôn cái áo đó rồi
+< 300\.000 d phai khong.*chua ghi
+= S0
+> đúng rồi
+< da ghi khoan chi.*300\.000
+= S1
+## Nghe giá rồi trả giá khác
+> cái váy đó đang sale còn 450k
+< chua ghi
+> mình mua cái váy rồi
+< 450\.000 d phai khong
+> 400k
+< mua vay.*400\.000
+= S1 D0
+## Váy không phải vay
+> mua váy 450k
+< da ghi khoan chi.*450\.000
+= S1 D0
+## B5 Nợ và chia tiền
+> Cho Tí mượn 300 ngàn
+< ti con no ban 300\.000
+> Tí mới trả một nửa
+< ti con no ban 150\.000
+> Ăn lẩu 600k chia 4 với Nam, Lan, Hùng
+< chi cua ban 150\.000.*chua ghi
+> đồng ý
+< da ghi hoa don chung
+> Lan trả rồi nha
+< nhan lai 150\.000 d tu lan.*chua ghi
+> đồng ý
+< lan da tra het
+> Ai còn nợ mình?
+< ti .*150\.000.*nam .*150\.000.*hung .*150\.000.*450\.000
+## B6 Ngân sách, chuyến đi
+> Tháng này ăn uống tối đa 3 củ thôi
+< 3\.000\.000
+> đồng ý
+< da luu han muc
+> ăn trưa 50k
+< 50\.000
+> Còn được xài bao nhiêu nữa?
+< 2\.950\.000
+> bắt đầu chuyến Sa Pa
+< sa pa
+> Về tới nhà rồi, đóng chuyến Sa Pa giúp
+< da ket thuc chuyen
+## B7 Ghi chú, sổ cá nhân
+> Lưu số thợ điện 0900000001 tên Lâm
+< da luu
+> Cho xin số ông thợ điện
+< 0900000001
+> Con gái tên Bống, dị ứng tôm
+< da luu
+> Bống kiêng ăn gì ấy nhỉ?
+< tom
+> tạo dự án sửa nhà gồm sơn tường, lát sàn
+< sua nha voi 2 viec
+= P3 N2
+> Dự án sửa nhà tới đâu rồi?
+< 0/2
+> tạo thói quen tập plank
+< tap plank
+> Nay tập plank xong rồi nè
+< chuoi 1 ngay
+## B8 Bản tin, cài đặt
+> Sáng nào cũng gửi thời tiết lúc 6h30 nhé
+< 06:30
+> Đừng làm phiền từ 11h đêm tới 6h sáng
+< 23:00 den 06:00
+> Quên mấy cái vừa nói đi
+< da quen ngu canh tam
+## B9 Đổi chủ đề giữa chừng
+> Tôi nợ Huy 1 triệu
+< 1\.000\.000
+> Mai 8h nhắc họp
+< 08:00
+> Dời họp sang 10h
+< 10:00
+> Khoản nợ kia còn bao nhiêu?
+< huy.*1\.000\.000
+> Xong rồi
+< ban xong viec nao.*hop.*huy.*chua doi gi
+= R1 D1
+## B10 Trò chuyện thường
+> Cảm ơn nha
+< khong co gi dau
+> Bạn làm được gì?
+< nhac viec.*thu chi
+> Buồn quá
+< nghi mot chut
+> Bật đèn phòng khách
+< chua lam duoc
+= R0 N0 S0 D0 P0
+## Đề nghị đặt lịch khi câu có ngày giờ
+> mai 9h ăn sáng với Lan
+< chua dat lich.*an sang voi lan.*09:00.*nhan .u. de dat
+= R0
+> ừ
+< da dat nhac.*an sang voi lan.*09:00
+= R1
+> tối nay 7h đá bóng
+< da bong.*19:00
+> ăn phở 50k
+< 50\.000
+> ừ
+= R1 S1
+> hôm qua 9h mình đi khám
+< ^minh chua dat lich\. muon duoc nhac
+## Không có gì đang chờ
+> xin chào
+> đồng ý
+< khong co gi dang cho
+> hủy
+< khong co gi dang cho
+= R0 N0 S0 D0 P0
+## Ngày giờ, âm lịch hôm nay
+> hôm nay âm lịch ngày mấy
+< mung 8 thang 11 am lich
+> còn bao nhiêu ngày nữa đến Tết
+< con 52 ngay nua.*06/02/2027
+> thứ 3 tuần sau là ngày bao nhiêu
+< 22/12/2026
+> bây giờ ở Nhật mấy giờ
+< 12:0
+## Xem lịch theo tên việc
+> nhắc mình thứ 6 9h họp với Nam
+< 18/12
+> cuộc họp với Nam mấy giờ
+< hop voi nam.*09:00
+> lời nhắc tiếp theo của mình là gì
+< hop voi nam
+> tuần sau có cuộc hẹn nào không
+< chua co lich nao
+## "đóng" không phải "đồng"
+> ngày 20 đóng tiền học cho con
+< chua dat lich.*nop tien hoc cho con.*20/12
+= S0 R0
+> ngày 20 đóng tiền học cho con 2tr
+< ngay 20 thang nay chua toi
+= S0
+> ngày 10 đóng tiền học cho con 2tr
+< da ghi khoan chi.*10/12/2026.*2\.000\.000
+= S1
+## Giá tăng không phải khoản chi
+> tiền nhà lên 4 triệu
+< chua ghi
+> lương lên 20tr
+< chua ghi
+> xăng lên 25k
+< chua ghi
+= S0
+> đi taxi lên sân bay 200k
+< da ghi khoan chi.*200\.000
+= S1
+## Câu trỏ tới khoản không có thì không lưu thành ghi chú
+> cả 3 khoản là hôm qua
+> thịt là hôm qua
+> cái đó là hôm qua cơ
+> thời gian luộc trứng là bao lâu
+= N0 S0
+## Đổi giờ ngay trong lúc đề nghị
+> thứ 6 9h ăn sáng với Lan
+< 09:00.*18/12
+> đổi thành 8h
+< da dat nhac.*an sang voi lan.*08:00.*18/12
+= R1
+> tối nay 7h đá bóng
+< da bong.*19:00
+> thôi
+< khong dat lich nay
+= R1
+> bây giờ là 3h chiều
+< ^minh chua dat lich\. muon duoc nhac
+## Mai nghỉ chỉ áp dụng khi mai có lịch
+> nhắc rằm tháng 7 âm hàng năm 8h cúng cô hồn
+< 16/08/2027
+> mai nghỉ
+= R1
+> /list
+< 16/08/2027
+> nhắc mình mỗi ngày 7h uống thuốc
+< 17/12
+> mai nghỉ
+< 07:00.*18/12
+## Hôm nay bao nhiêu
+> ăn phở 50k
+< 50\.000
+> hôm nay bao nhiêu
+< tong chi 50\.000
+> hôm nay thứ mấy
+< thu tu
+## Số tiền nhỏ bất thường thì hỏi lại
+> 20 đồng tiền gửi xe
+< 20 dong hay 20 nghin.*chua ghi
+> mua 20 đồng xu 50k
+< chua ghi
+= S0
+> gửi xe 5.000đ
+< da ghi khoan chi.*5\.000
+= S1
+## Mã cửa không phải số tiền
+> mã cửa là 1234
+< da luu
+> mã két sắt 5678
+< da luu
+= N2 S0
+> mã cửa là gì
+< 1234

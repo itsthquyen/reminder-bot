@@ -14,16 +14,20 @@ import java.util.stream.Collectors;
 
 /**
  * Quy tắc lặp lại của một nhắc việc.
- * Lưu vào DB dạng chuỗi, ví dụ: {@code DAILY|07:00}, {@code WEEKLY|MO,WE,FR|18:00}, {@code MONTHLY|5|08:00}.
+ * Lưu vào DB dạng chuỗi, ví dụ: {@code DAILY|07:00}, {@code WEEKLY|MO,WE,FR|18:00}, {@code MONTHLY|5|08:00},
+ * {@code LUNAR|15|0|08:00} (rằm mỗi tháng âm), {@code LUNAR|12|3|08:00} (12 tháng 3 âm mỗi năm).
  */
 public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime time,
                          LocalDate anchor, int intervalMinutes, List<LocalTime> slots) {
 
-    public enum Freq { DAILY, WEEKLY, MONTHLY, INTERVAL, YEARLY }
+    public enum Freq { DAILY, WEEKLY, MONTHLY, INTERVAL, YEARLY, LUNAR }
 
     public Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime time) {
         this(freq,days,monthDay,time,null,0,List.of());
     }
+
+    /** Giá trị monthDay của LUNAR khi lặp cả mùng 1 lẫn rằm. */
+    public static final int NEW_AND_FULL_MOON = 115;
 
     private static final DateTimeFormatter HM = DateTimeFormatter.ofPattern("HH:mm");
 
@@ -37,6 +41,9 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         if (freq == Freq.MONTHLY && (monthDay < 1 || monthDay > 31)) {
             throw new IllegalArgumentException("Ngày trong tháng không hợp lệ: " + monthDay);
         }
+        // LUNAR: monthDay là ngày âm, intervalMinutes là tháng âm (0 = mọi tháng)
+        if (freq == Freq.LUNAR && ((monthDay < 1 || monthDay > 30) && (monthDay != NEW_AND_FULL_MOON || intervalMinutes != 0) || intervalMinutes < 0 || intervalMinutes > 12))
+            throw new IllegalArgumentException("Ngày âm lịch không hợp lệ");
         if (freq == Freq.INTERVAL && (anchor == null || intervalMinutes <= 0)
                 || freq == Freq.YEARLY && anchor == null) throw new IllegalArgumentException("Thiếu mốc lặp");
         time = time.withSecond(0).withNano(0);
@@ -57,6 +64,11 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
 
     public static Recurrence interval(LocalDateTime first, int minutes) {
         return new Recurrence(Freq.INTERVAL,null,0,first.toLocalTime(),first.toLocalDate(),minutes,List.of());
+    }
+
+    /** Lặp theo âm lịch, month = 0 là mỗi tháng. */
+    public static Recurrence lunar(int day, int month, LocalTime time) {
+        return new Recurrence(Freq.LUNAR, null, day, time, null, month, List.of());
     }
 
     public static Recurrence yearly(java.time.MonthDay date, LocalTime time) {
@@ -88,6 +100,10 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
                 if (after.isBefore(first)) return first;
                 long elapsed=java.time.temporal.ChronoUnit.MINUTES.between(first,after);
                 return first.plusMinutes((elapsed / intervalMinutes + 1) * intervalMinutes);
+            }
+            case LUNAR -> {
+                LocalDateTime c = lunarDate(start).atTime(time);
+                return c.isAfter(after) ? c : lunarDate(start.plusDays(1)).atTime(time);
             }
             case YEARLY -> {
                 var date=java.time.MonthDay.from(anchor);
@@ -129,12 +145,19 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         }
     }
 
+    private LocalDate lunarDate(LocalDate from) {
+        if (monthDay != NEW_AND_FULL_MOON) return LunarCalendar.onOrAfter(monthDay, intervalMinutes, from);
+        LocalDate first = LunarCalendar.onOrAfter(1, 0, from), full = LunarCalendar.onOrAfter(15, 0, from);
+        return first.isBefore(full) ? first : full;
+    }
+
     public String encode() {
         return switch (freq) {
             case DAILY -> "DAILY|" + (slots.isEmpty()?time.format(HM):slots.stream().map(t->t.format(HM)).collect(Collectors.joining(",")));
             case WEEKLY -> "WEEKLY|" + days.stream().map(Recurrence::code).collect(Collectors.joining(",")) + "|" + time.format(HM);
             case MONTHLY -> "MONTHLY|" + monthDay + "|" + time.format(HM);
             case INTERVAL -> "INTERVAL|" + intervalMinutes + "|" + anchor + "|" + time.format(HM);
+            case LUNAR -> "LUNAR|" + (monthDay == NEW_AND_FULL_MOON ? "1,15" : monthDay) + "|" + intervalMinutes + "|" + time.format(HM);
             case YEARLY -> "YEARLY|" + java.time.MonthDay.from(anchor) + "|" + time.format(HM);
         };
     }
@@ -155,6 +178,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
             }
             case MONTHLY -> monthly(Integer.parseInt(p[1]), LocalTime.parse(p[2], HM));
             case INTERVAL -> interval(LocalDate.parse(p[2]).atTime(LocalTime.parse(p[3],HM)),Integer.parseInt(p[1]));
+            case LUNAR -> lunar(p[1].equals("1,15") ? NEW_AND_FULL_MOON : Integer.parseInt(p[1]), Integer.parseInt(p[2]), LocalTime.parse(p[3], HM));
             case YEARLY -> yearly(java.time.MonthDay.parse(p[1]),LocalTime.parse(p[2],HM));
         };
     }
@@ -172,6 +196,8 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
                 yield list + " hằng tuần " + t;
             }
             case MONTHLY -> (monthDay == 31 ? "ngày cuối tháng " : "ngày " + monthDay + " hằng tháng ") + t;
+            case LUNAR -> (monthDay == NEW_AND_FULL_MOON ? "mùng 1 và rằm" : monthDay == 15 ? "rằm" : (monthDay <= 10 ? "mùng " : "ngày ") + monthDay)
+                    + (intervalMinutes == 0 ? " âm lịch hằng tháng " : " tháng " + (intervalMinutes == 1 ? "Giêng" : intervalMinutes == 12 ? "Chạp" : intervalMinutes) + " âm lịch hằng năm ") + t;
             case YEARLY -> "ngày " + anchor.format(DateTimeFormatter.ofPattern("dd/MM")) + " hằng năm " + t;
             case INTERVAL -> {
                 if (intervalMinutes % 10080 == 0) yield "mỗi " + intervalMinutes/10080 + " tuần " + t;

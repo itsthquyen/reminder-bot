@@ -27,7 +27,7 @@ final class ReminderLanguage {
     }
 
     static String normalize(String raw, LocalDate today) {
-        String s=ChatLanguage.reminder(TextNormalizer.nfc(raw).strip().replaceAll("\\s+"," "))
+        String s=ChatLanguage.reminder(TimeWords.normalize(raw,today))
                 .replaceFirst(FLAG+"^(?:hãy |hay |làm ơn |lam on )?(?:tạo |tao |đặt |dat )?(?:lời nhắc|loi nhac|báo thức|bao thuc|lịch nhắc|lich nhac|nhắc lại|nhac lai)(?: (?:cho|giúp|giùm|hộ|giup|gium|ho))? +","nhắc ")
                 .replaceFirst(FLAG+"^(?:hãy |hay |làm ơn |lam on |nhớ |nho )?(?:nhắc|nhac)(?: (?:cho|giúp|giùm|hộ|dùm|giup|gium|ho|dum))? (?:tôi|toi|minh|mình|tui|tớ|em|t|mk)(?: (?:giúp|giùm|hộ|dùm|với|giup|gium|dum))? +","nhắc ")
                 .replaceFirst(FLAG+"^(?:hãy|làm ơn|lam on) (?=nhắc|nhac)","")

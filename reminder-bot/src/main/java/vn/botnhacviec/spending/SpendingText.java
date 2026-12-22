@@ -113,10 +113,18 @@ final class SpendingText {
         String masked = COUNT.matcher(ChatLanguage.fold(text)).replaceAll(match -> " ".repeat(match.group().length()));
         var m = MONEY.matcher(masked);
         if (!m.find()) return null;
-        String digits = m.group(1);
-        String unit = m.group(2);
-        String label = (text.substring(0, m.start()) + " " + text.substring(m.end())).strip().replaceAll("\\s+", " ");
-        if (m.find()) throw new IllegalArgumentException("Bạn tách từng số tiền bằng cách xuống dòng hoặc nối bằng “và” nhé.");
+        // "tiền học tháng 12 cho con 2tr8": số trần không đơn vị chỉ là mô tả khi đã có đúng một số tiền rõ ràng
+        var found = m.toMatchResult();
+        int clear = clear(found) ? 1 : 0, all = 1;
+        while (m.find()) {
+            all++;
+            if (!clear(m)) continue;
+            if (clear++ == 0) found = m.toMatchResult();
+        }
+        if (all > 1 && clear != 1) throw new IllegalArgumentException("Bạn tách từng số tiền bằng cách xuống dòng hoặc nối bằng “và” nhé.");
+        String digits = found.group(1);
+        String unit = found.group(2);
+        String label = (text.substring(0, found.start()) + " " + text.substring(found.end())).strip().replaceAll("\\s+", " ");
         if (unit == null && !explicit && !label.isEmpty() && !digits.matches(".*[.,].*|[1-9]\\d{3,7}")) return null;
         if (unit == null && digits.matches("0\\d+|\\d{9,}")) return null;
         long amount = parseAmount(digits, unit);
@@ -124,6 +132,10 @@ final class SpendingText {
             throw new IllegalArgumentException("Kiểm tra lại số tiền và mô tả tối đa 250 ký tự nhé.");
         if (date != null && date.isAfter(today)) throw new IllegalArgumentException("Ngày chi ở tương lai. Mình chưa ghi khoản này.");
         return new Entry(amount, date == null ? today : date, MoneyIntent.cleanLabel(label));
+    }
+
+    private static boolean clear(java.util.regex.MatchResult m) {
+        return m.group(2) != null || m.group(1).matches("[1-9]\\d{3,7}|\\d{1,3}(?:[.,]\\d{3})+");
     }
 
     static long parseAmount(String digits, String unit) {

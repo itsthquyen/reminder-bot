@@ -52,6 +52,25 @@ public class OrganizerChat {
         db.update("delete from personal_context where expires<=?",now());
         db.update("delete from personal_receipt where expires<=?",now());
     }
+    /** Mã của mục có đúng loại và tên này. */
+    public java.util.Optional<Long> lookup(long uid,String kind,String title) {
+        String key=ChatLanguage.fold(title).strip();
+        return book.view(uid).items().stream().filter(i->i.kind().equals(kind) && ChatLanguage.fold(i.title()).equals(key)).map(Item::id).findFirst();
+    }
+    /** Mục đang nói tới trong chat này: loại và tên, ví dụ PROJECT|website. Trống nếu không có. */
+    public String focused(long uid,long account) {
+        var ids=db.queryForList("select item_id from personal_context where account_id=? and user_id=? and step='OPEN' and expires>?",Long.class,account,uid,now());
+        if(ids.isEmpty()) return "";
+        var item=book.view(uid).items().stream().filter(i->i.id()==ids.getFirst()).findFirst().orElse(null);
+        if(item==null) return "";
+        if(!item.kind().equals("TASK")) return item.kind()+"|"+item.title();
+        return book.view(uid).items().stream().filter(i->java.util.Objects.equals(i.id(),item.parent())).findFirst().map(p->"PROJECT|"+p.title()).orElse("");
+    }
+    /** Tên các việc của dự án đang mở, theo thứ tự hiện cho người dùng. */
+    public List<String> taskTitles(long uid,String project) {
+        var root=find(uid,"PROJECT",project);
+        return root==null?List.of():tasks(uid,root.id()).stream().map(Item::title).toList();
+    }
     private long now(){return time.now().getEpochSecond();}
     public void clear(long account){db.update("delete from personal_context where account_id=?",account);}
     private void focus(long uid,long account,Item item,String step) {
@@ -367,7 +386,7 @@ public class OrganizerChat {
         }
         if(question || f.matches(".*\\b(?:khong|chua|dung ghi|khum|neu|du dinh|du kien)\\b.*")) return null;
         var fact=Pattern.compile("^(?:(nguoi yeu|ban than|vo|chong) toi ten (?:la )?|(?:toi|minh) (thich) |toi (lam viec) tu |toi thuong (nhan luong) ngay )(.+)$").matcher(f);
-        if(fact.matches() && !ChatLanguage.sensitive(text) && !MoneyIntent.money(f)) {
+        if(fact.matches() && !ChatLanguage.sensitive(text) && !MoneyIntent.money(f) && !f.matches(".*\\b(?:nay|no|do)(?: .*)?")) {
             String label=fact.group(1)!=null?text.substring(0,fact.end(1)):fact.group(2)!=null?"Sở thích":fact.group(3)!=null?"Giờ làm việc":"Ngày nhận lương";
             var existing=find(uid,"MEMORY",label);
             if(existing!=null) return "Đã có mục "+label+". Để sửa, nhắn “cập nhật bộ nhớ "+label+" thành …”.";
@@ -404,6 +423,19 @@ public class OrganizerChat {
             var day=LocalDate.of(2000,Integer.parseInt(birthday.group(3)),Integer.parseInt(birthday.group(2)));
             if(old!=null && old.due()!=null) return "Đã lưu "+describe(old,book.today(uid))+". Sửa ngày trên web nếu cần.";
             return saved(uid,account,new Input("CONTACT",who,old==null?"":old.detail(),day,null,null,null,null,null,old==null?null:old.revision()),old==null?null:old.id());
+        }
+        var listed=Pattern.compile("^tao du an (.+?) (?:gom|co cac viec|voi cac viec)(?: cac viec| viec)? (.+)$").matcher(f);
+        if(listed.matches() && (text.equals(ChatLanguage.fold(text)) || text.matches("(?iuU).* (?:gồm|các việc) .*"))) {
+            String title=text.substring(listed.start(1),listed.end(1));
+            var works=java.util.Arrays.stream(text.substring(listed.start(2)).split("(?iuU),| và ")).map(String::strip).filter(w->!w.isEmpty()).toList();
+            if(works.size()>20) return "Mỗi lần tạo tối đa 20 việc. Bạn chia nhỏ giúp mình. Chưa lưu.";
+            if(find(uid,"PROJECT",title)!=null) return "Đã có dự án "+title+". Nhắn “mở dự án "+title+"” rồi “thêm việc …”. Chưa lưu.";
+            String done=saved(uid,account,new Input("PROJECT",title,"",null,null,null,null,null,null,null),null);
+            var root=find(uid,"PROJECT",title);
+            if(root==null) return done;
+            for(String work:works) saved(uid,account,new Input("TASK",work,"",null,root.id(),null,2,null,null,null),null);
+            focus(uid,account,root,"OPEN");
+            return "Đã tạo dự án "+title+" với "+works.size()+" việc\n"+list(tasks(uid,root.id()),book.today(uid));
         }
         if(f.startsWith("tao du an ")) return saved(uid,account,new Input("PROJECT",text.substring("tao du an ".length()),"",null,null,null,null,null,null,null),null);
         if(f.startsWith("them viec ") || f.startsWith("them cong viec ")) {

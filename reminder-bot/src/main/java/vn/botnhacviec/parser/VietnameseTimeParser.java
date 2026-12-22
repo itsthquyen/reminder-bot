@@ -148,6 +148,22 @@ public class VietnameseTimeParser {
         }
         now = now.truncatedTo(ChronoUnit.MINUTES);
         LocalDate today = now.toLocalDate();
+        var lunar = TimeWords.lunarRepeat(input, today).orElse(null);
+        if (lunar != null) {
+            ParseResult first = parse(lunar.once(), now);
+            if (!first.ok() || first.recurrence() != null) return first.ok() ? ParseResult.fail(ParseResult.Error.INVALID, first.content()) : first;
+            var rule = Recurrence.lunar(lunar.day(), lunar.month(), first.eventAt().toLocalTime());
+            return new ParseResult(rule.nextAfter(now), rule, first.remindBefore(), first.content(), first.timeDefaulted(), null);
+        }
+        var weeks = TimeWords.EVERY_WEEKS.matcher(TextNormalizer.nfc(input));
+        if (weeks.find()) {
+            // "cách tuần thứ 6": lần đầu theo ngày trong câu, sau đó cách đúng số tuần
+            String rest = (input.substring(0, weeks.start()) + " " + input.substring(weeks.end())).replaceAll("(?iuU)\\b(?:mỗi|hàng tuần|hằng tuần|vào)\\b", " ").replaceAll("\\s+", " ").strip();
+            ParseResult first = parse(rest, now);
+            if (first.ok() && first.recurrence() == null && Pattern.compile("(?iuU)\\b(?:thứ|t[2-7]|chủ nhật|cn|mai|mốt|hôm nay|ngày)\\b").matcher(rest).find())
+                return new ParseResult(first.eventAt(), Recurrence.interval(first.eventAt(), TimeWords.weeks(weeks.toMatchResult()) * 10080),
+                        first.remindBefore(), first.content(), first.timeDefaulted(), null);
+        }
         Ctx c = new Ctx(ReminderLanguage.normalize(input,today));
 
         markFillerPrefix(c);

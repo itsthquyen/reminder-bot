@@ -42,4 +42,6 @@ Bot tìm trong lịch cá nhân đang chờ, có tính lịch lặp và giờ y�
 
 Chạy từ thư mục `reminder-bot`. Cài phụ thuộc bằng `npm ci --prefix media-runtime` rồi dùng `node media-runtime/download.mjs` để lấy mô hình trước khi chạy. Bản Docker chuẩn bị cả hai bước khi build, cần truy cập npm và Hugging Face trong quá trình đó. Có thể cấu hình riêng đường dẫn chương trình bằng `APP_TESSERACT` và `APP_WHISPER`. Không cần migration mới.
 
+Từ 23/12/2026 giọng nói dùng mô hình viet-asr thay cho Whisper tiny. Cài lại bằng hai lệnh trên khi nâng cấp.
+
 Chạy kiểm thử tích hợp bằng JDK 25 với `mvn "-Dskip.frontend=true" "-Dtest=AssistantUpgradeTest" test`. Bộ test đưa văn bản đã nhận dạng vào luồng nghiệp vụ và dùng đồng hồ giả. Độ chính xác nhận dạng trên ảnh chụp hoặc giọng nói thật phụ thuộc chất lượng đầu vào.

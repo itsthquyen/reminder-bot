@@ -9,11 +9,11 @@ COPY frontend/src ./frontend/src
 COPY src ./src
 RUN mvn -q -B -DskipTests package
 
-# Chuẩn bị OCR và Whisper khi build để không tải mô hình lúc nhận tin.
+# Chuẩn bị bộ đọc ảnh và nhận giọng nói khi build để không tải mô hình lúc nhận tin.
 FROM node:22-bookworm AS media
 WORKDIR /media
 COPY media-runtime/package.json media-runtime/package-lock.json ./
-RUN ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --omit=dev --no-audit --no-fund
+RUN npm ci --omit=dev --no-audit --no-fund
 COPY media-runtime/read.mjs media-runtime/download.mjs ./
 RUN node download.mjs
 

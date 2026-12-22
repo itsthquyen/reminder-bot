@@ -66,6 +66,10 @@ public class ConversationService {
     private final vn.botnhacviec.web.WebAuthService webAuth;
     @org.springframework.beans.factory.annotation.Autowired
     private vn.botnhacviec.daily.DailyInfo dailyInfo;
+    @org.springframework.beans.factory.annotation.Autowired
+    private Everyday everyday;
+    @org.springframework.beans.factory.annotation.Autowired
+    private SharedPhrases shared;
     private final UserService users;
     private final ReminderService reminders;
     private final TeamService team;
@@ -173,6 +177,7 @@ public class ConversationService {
                         reply.send(Replies.text("Đã lưu tài liệu #"+saved.id()+" · "+saved.title()+"\nNhắn “tìm tài liệu” kèm từ khóa."));
                     } else {
                         var read=files.recognize(voice,data.get());
+                        if(voice && !guard.chatLocked(ctx.account().getId()) && answerSpoken(msg,read.text())) return;
                         if(!guard.chatLocked(ctx.account().getId())) {
                             String direction = caption.startsWith("/ocr ") ? caption.substring(5) : "";
                             reply.send(recognized(ctx.user(),ctx.account().getId(),voice,read.text(),direction));
@@ -197,7 +202,8 @@ public class ConversationService {
             }
             return;
         }
-        String text = msg.text() == null ? "" : msg.text().strip();
+        // Có máy gõ dấu tách rời khỏi chữ (NFD): ghép lại trước, nếu không các mẫu có dấu đều trượt
+        String text = msg.text() == null ? "" : vn.botnhacviec.parser.TextNormalizer.nfc(msg.text()).strip();
         if (text.isEmpty()) {
             edits.clear(ctx.account().getId());
             reply.send(Replies.text("Bạn gửi tin nhắn chữ hoặc ảnh PNG, JPG, WebP, GIF nhé. Có thể gửi ảnh dưới dạng tệp."));
@@ -222,6 +228,37 @@ public class ConversationService {
             return;
         }
 
+        var lesson = coach.answer(ctx.user().getId(), ctx.account().getId(), text);
+        if (lesson.isPresent()) {
+            reply.send(Replies.text(lesson.get()));
+            return;
+        }
+        // "ăn sáng 35k, nhắc mình 5h đón con": làm lần lượt từng việc
+        var parts = Clauses.split(text, time.nowIn(ctx.user().zone()), parser);
+        for (int i = 0; i < parts.size(); i++) {
+            if (i == 0 && parts.size() > 1 && ctx.isNew()) reply.send(Replies.welcome(msg.displayName()));
+            understand(ctx, parts.size() == 1 ? msg : msg.withSourceId(msg.messageId() + "#" + i), reply, out, parts.size() == 1 ? text : parts.get(i));
+        }
+    }
+
+    /** Dịch câu đời thường sang lệnh quen thuộc trước khi chuyển cho các bộ xử lý. */
+    private void understand(UserContext ctx, IncomingMessage msg, Reply reply, AssistantService.Out out, String text) {
+        var step = everyday.early(ctx, text, msg.replyTo() != null);
+        if (step.reply() != null) reply.send(step.reply());
+        else route(ctx, msg, reply, out, step.text() == null ? text : step.text(), 0);
+    }
+
+    /** Câu không bộ nào hiểu: thử lớp đời thường lần cuối trước khi trả lời "chưa hiểu". */
+    private boolean understoodLate(UserContext ctx, IncomingMessage msg, Reply reply, AssistantService.Out out, String text, int depth) {
+        if (depth > 0) return false;
+        var step = everyday.late(ctx, text);
+        if (step.reply() != null) reply.send(step.reply());
+        else if (step.text() != null) route(ctx, msg, reply, out, step.text(), depth + 1);
+        else return false;
+        return true;
+    }
+
+    private void route(UserContext ctx, IncomingMessage msg, Reply reply, AssistantService.Out out, String text, int depth) {
         long chatAccount = ctx.account().getId();
         String intent = ChatLanguage.fold(text);
         if (intent.matches("xac nhan (?:ghi chu|lich)|huy|thoi|bo qua")) {
@@ -255,6 +292,11 @@ public class ConversationService {
         boolean memoryRequest=intent.matches("^(?:nho giup toi|hay nho|ghi nho rang) .+ la .+");
         var personal=noteInput.isPresent() && !memoryRequest ? null :
                 organizer.handle(ctx.user().getId(),ctx.account().getId(),msg.messageId(),text);
+        if("Chưa có ngày sinh nhật này.".equals(personal)) {
+            // Ngày sinh có thể đang nằm trong ghi chú, ví dụ "vợ mình sinh ngày 8/3"
+            var who=Pattern.compile("^(?:.*\\b)?sinh nhat (?:cua )?(.+?)(?: la| khi| ngay| hom| con|$)").matcher(intent.replaceFirst("[?!.]+$",""));
+            if(who.find() && assistant.search(ctx.user(),who.group(1)+" sinh",out)) return;
+        }
         if(personal!=null) {
             spending.clear(ctx.account().getId());
             coach.clear(ctx.account().getId());
@@ -265,7 +307,12 @@ public class ConversationService {
         String folded=ChatLanguage.fold(text);
         var daily = dailyInfo.reply(ctx.user().getId(), ctx.user().zone(), text);
         if (daily.isPresent()) {
+            everyday.touchedDaily(chatAccount, text, daily.get());
             reply.send(Replies.text(daily.get()));
+            return;
+        }
+        if(folded.matches("(?:xoa|rut lai|thu hoi)(?: het| tat ca| cac| nhung| may)* cau (?:(?:minh|toi) )?da gui(?: di)?")) {
+            reply.send(Replies.text(shared.withdraw(ctx.user().getId())));
             return;
         }
         if(folded.equals("quen ngu canh")) {
@@ -274,6 +321,7 @@ public class ConversationService {
             coach.clear(ctx.account().getId());
             assistant.clearMemory(ctx.user().getId());
             sender.clearChoices(ctx.account().getId());
+            everyday.forget(chatAccount);
             reply.send(Replies.text("Đã quên ngữ cảnh tạm. Sổ, ghi chú và lịch vẫn được giữ."));
             return;
         }
@@ -287,7 +335,7 @@ public class ConversationService {
                     },()->reply.send(Replies.text("Không có ảnh ở vị trí đó. Hãy tìm lại ảnh.")));
             return;
         }
-        if(!adapter.supportsButtons() && !text.matches("[1-9]")) sender.clearChoices(ctx.account().getId());
+        if(!channels.get(msg.channel()).orElseThrow().supportsButtons() && !text.matches("[1-9]")) sender.clearChoices(ctx.account().getId());
         var training = coach.control(ctx.user(), ctx.account().getId(), text);
         if (training.isPresent()) {
             spending.clear(ctx.account().getId());
@@ -331,6 +379,7 @@ public class ConversationService {
         if (text.startsWith("/") || interpreter.requested(text)) {
             var expense = spending.handle(ctx.user(), ctx.account().getId(), text, msg,interpreter.prepare(text));
             if (expense.isPresent()) {
+                everyday.touchedMoney(chatAccount,expense.get().text(),text,today(ctx.user()));
                 if(reply.send(expense.get())) spending.delivered(ctx.account().getId(),msg.messageId());
                 return;
             }
@@ -354,7 +403,8 @@ public class ConversationService {
         }
         var expense = spending.handle(ctx.user(), ctx.account().getId(), text, msg,null);
         if (expense.isPresent()) {
-            if(reply.send(expense.get())) spending.delivered(ctx.account().getId(),msg.messageId());
+            everyday.touchedMoney(chatAccount,expense.get().text(),text,today(ctx.user()));
+                if(reply.send(everyday.choices(ctx.user().getId(),chatAccount,text,expense.get()))) spending.delivered(ctx.account().getId(),msg.messageId());
             return;
         }
         Optional<String> note = notePrefix(text);
@@ -376,21 +426,22 @@ public class ConversationService {
                 case SCHEDULE -> listReminders(user, out, 0);
                 case IGNORE -> reply.send(Replies.text("Mình không tạo hay thay đổi gì. Bạn có thể xem lại bằng /list hoặc /ghichu."));
                 case ASK -> {
-                    if (!answerSchedule(user, text, reply) && !assistant.answer(user, text, out)) {
+                    if (!answerSchedule(ctx, text, reply) && !assistant.answer(user, text, out)
+                            && !understoodLate(ctx, msg, reply, out, text, depth)) {
                         feedback.record(user.getId(),today(user),ConversationFeedback.Reason.UNCLEAR);
-                        reply.send(coach.offer(user.getId(), ctx.account().getId(), text,
-                                Replies.text("🤔 Mình không thấy bạn lưu thông tin này. Bạn có thể nhắn “lưu lại …” kèm nội dung.")));
+                        reply.send(coach.offer(user.getId(), ctx.account().getId(), text, everyday.unsure(ctx.account().getId(), text, true,
+                                Replies.text("🤔 Mình không thấy bạn lưu thông tin này. Bạn có thể nhắn “lưu lại …” kèm nội dung."))));
                     }
                 }
                 case REMIND -> createReminder(ctx, text, reply,linkedDebt.orElse(null));
                 case TRY_TIME -> {
                     var parsed = parser.parse(ChatLanguage.reminder(text), time.nowIn(user.zone()));
+                    if (understoodLate(ctx, msg, reply, out, text, depth)) return;
                     if (parsed.ok() || parsed.error() == ParseResult.Error.PAST) {
-                        reply.send(Replies.text("Mình chưa đặt lịch. Muốn được nhắc, bạn nhắn “nhắc tôi mai 8h họp”. "
-                                + "Muốn lưu thông tin, bạn nhắn “ghi: …”."));
+                        reply.send(everyday.propose(ctx, text, parsed));
                     } else if (!assistant.answer(user, text, out)) {
                         feedback.record(user.getId(),today(user),ConversationFeedback.Reason.UNCLEAR);
-                        reply.send(coach.offer(user.getId(), ctx.account().getId(), text, Replies.noTime()));
+                        reply.send(coach.offer(user.getId(), ctx.account().getId(), text, everyday.unsure(ctx.account().getId(), text, false, Replies.noTime())));
                     }
                 }
             }
@@ -407,13 +458,32 @@ public class ConversationService {
         if (data.startsWith("spend:") || data.startsWith("batch:")) {
             String result = msg.privateChat() ? spending.confirm(ctx.user().getId(), account, data)
                     : "Chỉ xác nhận trong chat riêng.";
+            if (msg.privateChat()) everyday.touchedBatch(ctx.user().getId(), account, result);
             adapter.acknowledge(msg, result, result);
+            return;
+        }
+        if (data.startsWith("opt:")) {
+            String chosen = msg.privateChat() ? everyday.option(account, data) : null;
+            if (chosen == null) {
+                adapter.acknowledge(msg, "Lựa chọn này đã hết hạn. Bạn nhắn lại nhé.", null);
+                return;
+            }
+            adapter.acknowledgeTap(msg);
+            var typed = IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true, msg.displayName(), chosen)
+                    .withSourceId(msg.callbackId() == null ? data : msg.callbackId());
+            understand(ctx, typed, new Reply(sender, adapter, msg.externalChatId(), account), out(adapter, msg.externalChatId(), account), chosen);
             return;
         }
         spending.clear(account);
         if (data.startsWith("teach:")) {
             String result = msg.privateChat() ? coach.start(ctx.user().getId(), account, data)
                     : "Chỉ dạy bot trong chat riêng.";
+            adapter.acknowledge(msg, result, result);
+            return;
+        }
+        if (data.startsWith("share:")) {
+            String result = !msg.privateChat() ? "Chỉ gửi câu trong chat riêng."
+                    : coach.unclear(ctx.user().getId(), account, data).map(p -> shared.send(ctx.user().getId(), p)).orElse("Nút đã hết hạn. Nhắn lại câu đó rồi bấm gửi nhé.");
             adapter.acknowledge(msg, result, result);
             return;
         }
@@ -462,7 +532,8 @@ public class ConversationService {
         return NoteLanguage.save(text);
     }
 
-    private boolean answerSchedule(AppUser user, String text, Reply reply) {
+    private boolean answerSchedule(UserContext ctx, String text, Reply reply) {
+        AppUser user = ctx.user();
         String f = ChatLanguage.fold(ChatLanguage.reminder(text)).replaceAll("[?!.]+$", "");
         Matcher day = Pattern.compile("^(?:xem )?(?:lich )?(hom nay|ngay mai|mai|ngay kia|mot)(?: (.+))?$").matcher(f);
         if (!day.matches()) return false;
@@ -490,6 +561,7 @@ public class ConversationService {
         }
         if (count == 0 && !topic.isEmpty() && !f.matches(".*\\b(?:lich|may gio|may h|co .+ (?:khong|ko|k))\\b.*")) return false;
         if (count == 0) reply.send(Replies.text(result + "\nChưa có lời nhắc nào."));
+        everyday.topic(ctx.account().getId(), "A", date.toString());
         return true;
     }
 
@@ -522,7 +594,10 @@ public class ConversationService {
             case "sua", "edit" -> edit(user, arg, reply);
             case "caidat", "settings" -> reply.send(Replies.settings(user, ctx.personal(), time.now()));
             case "tomtat" -> digest(user, arg, reply);
-            case "bantin" -> briefing(user, arg, reply);
+            case "bantin" -> {
+                briefing(user, arg, reply);
+                clock(arg.strip().split("\\s+")[0]).ifPresent(t -> everyday.topic(ctx.account().getId(), "G", t.toString()));
+            }
             case "yenlang" -> quiet(user, arg, reply);
             case "cuatoi", "viec" -> reply.send(TeamReplies.myTasks(team.openTasksOf(user.getId()), user.zone(),
                     today(user), time.now()));
@@ -550,16 +625,43 @@ public class ConversationService {
         }
     }
 
+    /** Câu hỏi nói bằng giọng, chỉ đọc dữ liệu: trả lời luôn. False nếu câu này không phải loại đó. */
+    boolean answerSpoken(IncomingMessage msg,String raw) {
+        if (!Everyday.readOnly(raw)) return false;
+        String text = raw.strip().replaceFirst("[.!?]+$","");
+        ChannelAdapter adapter = channels.get(msg.channel()).orElseThrow();
+        UserContext ctx = users.resolve(msg);
+        Reply reply = new Reply(sender,adapter,msg.externalChatId(),ctx.account().getId());
+        reply.send(Replies.text("🎙️ " + text));
+        var typed = IncomingMessage.text(msg.channel(),msg.externalUserId(),msg.externalChatId(),true,msg.displayName(),text + "?").withSourceId(msg.messageId());
+        var step = everyday.early(ctx,text + "?");
+        if (step.reply() != null) reply.send(step.reply());
+        else route(ctx,typed,reply,out(adapter,msg.externalChatId(),ctx.account().getId()),step.text() == null ? text + "?" : step.text(),0);
+        return true;
+    }
+
     OutgoingMessage recognized(AppUser user,long account,boolean voice,String raw,String direction) {
         String text = raw.strip();
         if (text.isBlank() || text.length() >= 2500 || voice && ChatLanguage.sensitive(text))
             return Replies.text("Không thể tạo bản nháp từ nội dung trống, quá dài hoặc nhạy cảm. Chưa lưu.");
-        var money = spending.mediaPreview(user,account,text,voice,direction);
+        String heard = voice ? everyday.heardAs(text,today(user)) : text;
+        if (voice && Everyday.notMine(heard)) return Replies.text("🎙️ " + text + "\nCâu này có vẻ không phải khoản bạn vừa thu hay chi nên chưa ghi.");
+        var money = spending.mediaPreview(user,account,heard,voice,direction);
         if (money.isPresent()) {
             var draft = money.get();
             return new OutgoingMessage((voice ? "🎙️ " + text + "\n" : "🧾 ") + draft.text(),draft.buttons());
         }
-        if (voice) return Replies.text("🎙️ " + text + "\n" + plans.voice(user,account,text));
+        if (voice) {
+            // Lịch lặp, nhắc trước hoặc chưa nói giờ: đọc lại và chờ người dùng đồng ý
+            var parsed = parser.parse(ChatLanguage.reminder(heard),time.nowIn(user.zone()));
+            boolean asked = ChatLanguage.fold(heard).matches("^(?:nhac|dat lich|hen gio) .*");
+            if (parsed.ok() && !ChatLanguage.fold(heard).matches(".*\\b(?:huy|xoa|dung nhac|khong nhac|chua nhac)\\b.*") && !heard.contains("?") && !heard.contains("\n")
+                    && notePrefix(heard).isEmpty() && (!asked || parsed.recurrence() != null || parsed.remindBefore() != null || parsed.timeDefaulted())) {
+                var offer = everyday.propose(user,account,heard,parsed).text();
+                if (offer.contains("Nhắn “ừ”")) return Replies.text("🎙️ " + text + "\n" + offer);
+            }
+            return Replies.text("🎙️ " + text + "\n" + plans.voice(user,account,heard));
+        }
         return Replies.text("Chưa ghi. Cần một tổng tiền rõ ràng. Với ảnh chuyển khoản, gửi lại kèm /ocr thu hoặc /ocr chi."
                 + (ChatLanguage.sensitive(text) ? "" : "\n" + text));
     }
@@ -581,7 +683,16 @@ public class ConversationService {
             return;
         }
         if (!parsed.ok()) {
-            reply.send(Replies.noTime());
+            String task = parsed.content() == null ? "" : parsed.content().strip();
+            if (ChatLanguage.fold(text).matches("^(?:nho )?nhac .*") && task.length() >= 3 && !text.endsWith("?")) {
+                reply.send(everyday.askTime(ctx, task));
+            } else reply.send(Replies.noTime());
+            return;
+        }
+        // Còn sót cụm chỉ thời gian trong nội dung nghĩa là mình hiểu thiếu: hỏi lại, không đặt lịch sai.
+        var missed = vn.botnhacviec.parser.TimeWords.leftover(parsed.content() == null ? "" : parsed.content());
+        if (missed.isPresent()) {
+            reply.send(Replies.text("Mình chưa chắc phần “" + missed.get() + "” nên chưa đặt lịch. Bạn viết rõ ngày giờ giúp mình, ví dụ “nhắc mình 20/12 7h30 đi khám”."));
             return;
         }
         saveReminder(ctx,parsed,text,reply,debtId);
@@ -596,9 +707,11 @@ public class ConversationService {
             case CreateOutcome.LimitReached l -> reply.send(Replies.limit(l.reason()));
             case CreateOutcome.Created c -> {
                 edits.reminder(ctx.account().getId(), c.reminder().getId());
+                everyday.touchedReminder(ctx.account().getId(), c.reminder().getId());
+                String lunar = vn.botnhacviec.parser.TimeWords.lunarNote(text, today(user)).map(n -> "\n" + n).orElse("");
                 int index = indexOf(user.getId(), c.reminder().getId());
                 var message = Replies.created(c.reminder(), index, parsed.timeDefaulted(), c.fireAdjusted(), zone, today(user));
-                reply.send(new OutgoingMessage(message.text()+conflict,message.buttons()));
+                reply.send(new OutgoingMessage(message.text()+lunar+conflict,message.buttons()));
             }
         }
     }
@@ -645,7 +758,8 @@ public class ConversationService {
         String[] times = arg.strip().split("\\s+");
         if (times.length == 2) {
             LocalTime morning = clock(times[0]).orElse(null);
-            LocalTime evening = clock(times[1]).orElse(null);
+            LocalTime evening = times[1].equals("giu") ? Optional.ofNullable(user.getBriefingEvening()).orElse(LocalTime.of(21, 0))
+                    : clock(times[1]).orElse(null);
             if (morning != null && morning.isBefore(LocalTime.NOON)
                     && evening != null && !evening.isBefore(LocalTime.NOON)) {
                 users.updateBriefing(user.getId(), morning, evening);
@@ -781,6 +895,7 @@ public class ConversationService {
             public String scope() { return "chat-"+accountId; }
             @Override
             public void focusNotes(List<Long> ids) {
+                everyday.touchedNotes(accountId, ids);
                 edits.notes(accountId, ids);
             }
 

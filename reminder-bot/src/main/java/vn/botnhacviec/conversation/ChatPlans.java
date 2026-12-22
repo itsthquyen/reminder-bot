@@ -48,6 +48,9 @@ class ChatPlans {
                 + (at == null ? "ghi chú" : "lịch") + "” hoặc “hủy” trong 5 phút.";
     }
 
+    /** Có bản nháp ghi chú hoặc lịch đang chờ xác nhận. */
+    boolean pending(long account) { return focus.get(account,SLOT,Draft.class) != null; }
+
     String voice(AppUser u,long account,String raw) {
         String input = raw.strip().replaceFirst("[.!]+$","");
         String f = ChatLanguage.fold(input);
@@ -79,6 +82,18 @@ class ChatPlans {
                     + String.join(", ",free.stream().limit(5).map(t -> VnFormat.time(t.toLocalTime())).toList())
                     + ". Nhắn “xếp lịch mai đọc sách” để chọn giờ đầu tiên.";
         return preview(u,account,normalized.substring(m.start(2),m.end(2)),free.getFirst(),true);
+    }
+
+    /** Giờ trống của một ngày, có thể chỉ xét một buổi. */
+    String freeTimes(AppUser u, LocalDate date, String part) {
+        int a = switch (part) { case "trua" -> 11; case "chieu" -> 13; case "toi" -> 18; default -> 8; };
+        int b = switch (part) { case "sang" -> 12; case "trua" -> 14; case "chieu" -> 18; default -> 21; };
+        var free = free(u,date,busy(u,date,null),date.atTime(a,0)).stream().filter(t -> t.getHour() < b).toList();
+        String day = VnFormat.dayName(date.getDayOfWeek()) + " " + date.format(DateTimeFormatter.ofPattern("dd/MM"))
+                + switch (part) { case "sang" -> " buổi sáng"; case "trua" -> " buổi trưa"; case "chieu" -> " buổi chiều"; case "toi" -> " buổi tối"; default -> ""; };
+        if (free.isEmpty()) return "Bạn không còn khoảng trống 30 phút trong " + day + ".";
+        return "Giờ trống " + day + " · " + String.join(", ",free.stream().limit(8).map(t -> VnFormat.time(t.toLocalTime())).toList())
+                + "\nĐặt lịch: “nhắc mình " + date.format(DateTimeFormatter.ofPattern("d/M")) + " " + VnFormat.time(free.getFirst().toLocalTime()) + " đọc sách”.";
     }
 
     private List<LocalDateTime> busy(AppUser u,LocalDate date,Long ignoreId) {

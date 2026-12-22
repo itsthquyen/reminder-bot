@@ -222,6 +222,130 @@ public class SpendingService {
         this.time = time;
     }
 
+    // ------------------------------------------------------------------ cho lớp hiểu câu đời thường (chỉ đọc, trừ ba hàm sửa cuối)
+
+    public record EntryView(long id,String label,long amount,boolean income,LocalDate day) {}
+    public record Balance(String name,long amount,boolean receivable) {}
+
+    @Transactional(readOnly=true)
+    public List<EntryView> latest(long uid,int limit) {
+        return db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and refund_of is null order by id desc limit "+Math.min(limit,100),
+                (rs,i)->new EntryView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getBoolean(4),rs.getDate(5).toLocalDate()),uid);
+    }
+    /** Có đúng cụm tiền rõ ràng, dùng để mô tả mẫu câu người dùng dạy. */
+    public static boolean moneyStatement(String text) { return MoneyIntent.money(ChatLanguage.fold(normalizeMoney(text))); }
+    /** Người dùng gõ chữ đồng ý thay vì bấm nút lưu bản nháp nhiều khoản. */
+    @Transactional
+    public Optional<String> approveBatch(long uid,long account) {
+        return batch.approval(uid,account).map(data->data.startsWith("batch:")?confirm(uid,account,data):data);
+    }
+    /** Các dòng của bản nháp nhiều khoản đang chờ lưu. */
+    public List<EntryView> draft(long uid,long account) { return batch.lines(uid,account); }
+    public OutgoingMessage editDraft(long uid,long account,int row,long amount) { return batch.change(uid,account,row,amount); }
+    public OutgoingMessage addToDraft(long uid,long account,String label,long amount) { return batch.add(uid,account,label,amount); }
+    /** Bot đang hỏi thêm điều gì về tiền: UNIT, DIRECTION…, null nếu không hỏi gì. */
+    public String pendingAction(long uid,long account) {
+        var p=memory.load(uid,account).pending;
+        return p==null || memory.now()>=p.expires()?null:p.action();
+    }
+    public String pendingText(long uid,long account) {
+        var p=memory.load(uid,account).pending;
+        return p==null || p.text()==null?"":p.text();
+    }
+    public boolean deletePending(long account) { return pending.get(account,-2,Pending.class)!=null; }
+    public List<Balance> balances(long uid) {
+        return ledger.all(uid).stream().filter(d->d.amount()>0).map(d->new Balance(d.name(),d.amount(),d.receivable())).toList();
+    }
+    /** Khoản nợ đang nói tới trong chat này. */
+    public Optional<Balance> lastBalance(long uid,long account) {
+        long id=memory.load(uid,account).debt;
+        return ledger.all(uid).stream().filter(d->d.id()==id && d.amount()>0).findFirst().map(d->new Balance(d.name(),d.amount(),d.receivable()));
+    }
+    public List<String> walletNames(long uid) { return wallets.list(uid).stream().filter(w->!w.archived()).map(WalletBook.Wallet::name).toList(); }
+    /** Đang chờ người dùng đồng ý, hủy hoặc bổ sung cho một thao tác tiền. */
+    public boolean awaiting(long uid,long account) { return memory.load(uid,account).pending!=null; }
+    /** Khoản đang nói tới ngay trước tin này, 0 nếu đã đổi chủ đề. */
+    public long entryFocus(long uid,long account) { return memory.load(uid,account).entry; }
+    /** Việc vừa làm với khoản nợ đang nói tới là một lần trả. */
+    public boolean lastDebtWasPayment(long uid,long account) {
+        long id=memory.load(uid,account).debt;
+        if(id==0) return false;
+        var history=ledger.history(uid,id);
+        return !history.isEmpty() && history.getFirst().kind().matches("PAY|CORRECT|UNDO");
+    }
+    public String budgetFocus(long uid,long account) { return memory.load(uid,account).budget; }
+    /** Tên nhóm chi có trong câu, ví dụ “Ăn uống”. */
+    public String categoryIn(String folded) {
+        return ExpenseCategory.GROUPS.stream().filter(g->(" "+folded+" ").contains(" "+ChatLanguage.fold(g)+" ")).findFirst().orElse(null);
+    }
+    public String exactCategory(String folded) {
+        return ExpenseCategory.GROUPS.stream().filter(g->ChatLanguage.fold(g).equals(folded)).findFirst().orElse(null);
+    }
+    /** Số đồng của một cụm tiền như 45k, 1tr2, 50.000đ. 0 nếu không đọc được. */
+    public long value(String amount) {
+        var m=MONEY.matcher(ChatLanguage.fold(normalizeMoney(amount)));
+        try { return m.matches()?parseAmount(m.group(1),m.group(2)):0; }
+        catch(IllegalArgumentException|ArithmeticException e) { return 0; }
+    }
+
+    private LocalDate[] span(String period,LocalDate today) {
+        String f=ChatLanguage.fold(period);
+        var range=reportRange(f,today);
+        if(range!=null) return new LocalDate[]{range.start(),range.end()};
+        var day=day(f,today);
+        if(day!=null) return new LocalDate[]{day,day};
+        var month=month(f,today);
+        if(month==null) month=YearMonth.from(today);
+        return new LocalDate[]{month.atDay(1),month.equals(YearMonth.from(today))?today:month.atEndOfMonth()};
+    }
+
+    /** Khoản chi lớn nhất của kỳ, để câu "xóa khoản đó" ngay sau trỏ đúng khoản. */
+    @Transactional(readOnly=true)
+    public Optional<Long> largestId(long uid,String period,LocalDate today) {
+        LocalDate[] span=span(period,today);
+        return db.queryForList("select id from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 1",
+                Long.class,uid,java.sql.Date.valueOf(span[0]),java.sql.Date.valueOf(span[1])).stream().findFirst();
+    }
+
+    @Transactional(readOnly=true)
+    public String largest(long uid,String period,LocalDate today) {
+        LocalDate[] span=span(period,today);
+        var rows=db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 3",
+                (rs,i)->new EntryView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),false,rs.getDate(5).toLocalDate()),uid,java.sql.Date.valueOf(span[0]),java.sql.Date.valueOf(span[1]));
+        if(rows.isEmpty()) return "Chưa có khoản chi nào "+period+".";
+        var out=new StringBuilder("📊 Khoản chi lớn nhất "+period);
+        for(var r:rows) out.append("\n• ").append(r.label()).append(" · ").append(money(r.amount())).append(" · ").append(DAY.format(r.day())).append(" (#").append(r.id()).append(")");
+        return out.append("\nXem theo nhóm: “tổng chi theo danh mục ").append(period).append("”.").toString();
+    }
+
+    @Transactional(readOnly=true)
+    public String average(long uid,LocalDate today) {
+        LocalDate first=today.withDayOfMonth(1);
+        long total=db.queryForObject("select coalesce(sum(case when refund_of is null then amount else -amount end),0) from spending_entry where user_id=? and is_income=false and spent_on between ? and ?",
+                Long.class,uid,java.sql.Date.valueOf(first),java.sql.Date.valueOf(today));
+        int days=today.getDayOfMonth();
+        return "📊 Tháng này bạn chi trung bình "+money(total/days)+" mỗi ngày · Tổng "+money(total)+" trong "+days+" ngày.";
+    }
+
+    private String change(long uid,long id,String sql,Object value,String done) {
+        if(!policy.writable(uid)) return FinancePolicy.PAUSED;
+        db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
+        if(actions.linked(uid,id)) return "Khoản này đã tách, hoàn hoặc liên kết nên chưa sửa trực tiếp được. Hãy sửa trên web.";
+        return db.update("update spending_entry set revision=revision+1,"+sql+" where user_id=? and id=?",value,uid,id)==1?done:"Không tìm thấy khoản này.";
+    }
+    @Transactional
+    public String moveEntry(long uid,long id,LocalDate day) {
+        return change(uid,id,"spent_on=?",java.sql.Date.valueOf(day),"Đã sửa khoản #"+id+" sang ngày "+DAY.format(day)+".");
+    }
+    @Transactional
+    public String flipEntry(long uid,long id,boolean income) {
+        return change(uid,id,"category_override=null,is_income=?",income,"Đã sửa khoản #"+id+" thành khoản "+(income?"thu":"chi")+".");
+    }
+    @Transactional
+    public String tagEntry(long uid,long id,String category) {
+        return change(uid,id,"category_override=?",category,"Đã sửa khoản #"+id+" sang nhóm "+category+".");
+    }
+
     private List<Trip> trips(long user) {
         return db.query("select id,title_enc,active from spending_trip where user_id=? order by id desc",
                 (rs, i) -> new Trip(rs.getLong(1), crypto.decryptText(rs.getString(2)), rs.getBoolean(3)), user);
@@ -238,7 +362,7 @@ public class SpendingService {
         db.update("update spending_entry set user_id=? where user_id=?", to, from);
         db.update("delete from conversation_focus where account_id in (select id from channel_account where user_id in (?,?))",from,to);
         db.update("delete from finance_session where user_id in (?,?)",from,to);
-        for(String table:List.of("debt_event","finance_receipt","spending_part","finance_budget","finance_rule","conversation_feedback","wallet_transfer","shared_bill"))
+        for(String table:List.of("debt_event","finance_receipt","spending_part","finance_budget","finance_rule","conversation_feedback","wallet_transfer","shared_bill","shared_phrase"))
             db.update("update "+table+" set user_id=? where user_id=?",to,from);
         db.update("update personal_debt set user_id=? where user_id=?", to, from);
     }
@@ -617,7 +741,7 @@ public class SpendingService {
             }
             if(!f.contains("nhac") && f.matches(".*\\b\\d+ *(?:lit|xi|chai)(?: thoi| nha| nhe)?[.!?]*$")) {
                 if(!text.contains("?")) state.ask("UNIT",0,0,0,text.replaceFirst("(?iuU)\\b\\d+ *(?:lít|lit|xị|xi|chai)\\b.*$","").strip(),now);
-                return reply("Bạn muốn nói bao nhiêu đồng? Gửi số tiền đầy đủ như “300k” để tránh nhầm số lượng. Chưa ghi.");
+                return reply("“"+f.replaceFirst("^.*\\b(\\d+ *(?:lit|xi|chai)).*$","$1").replace("xi","xị").replace("lit","lít")+"” là bao nhiêu đồng? Gửi số tiền đầy đủ như “300k” để tránh nhầm số lượng. Chưa ghi.");
             }
             if(f.matches(".*\\b(?:mua|chi|tieu|do xang|an|uong|tra|vay|no|luong|nhan|taxi|grab)\\b.* \\d{1,3}$")
                     && !f.contains("nhac") && !f.contains("thang ") && !f.contains("ngay ") && !MoneyIntent.money(f)) {

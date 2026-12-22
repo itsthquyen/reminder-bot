@@ -89,6 +89,34 @@ class AccountControlTest extends FlowTestBase {
         assertThat(notes.count(uid)).isEqualTo(2);
     }
 
+    @Test void unclearPhraseIsSharedOnlyWhenPressedAndIsMasked() throws Exception {
+        say(chat,"xin chào");
+        say(chat,"phập phù với Hùng Dũng 0912345678 nhé");
+        assertThat(db.queryForObject("select count(*) from shared_phrase where user_id=?",Long.class,uid)).isZero();
+        String share=tg.last(chat).buttons().stream().flatMap(List::stream).map(OutgoingMessage.Button::data)
+                .filter(d->d.startsWith("share:")).findFirst().orElseThrow();
+        // Người khác không dùng được nút này
+        bot.handle(IncomingMessage.callback(Channel.TELEGRAM,chat+"9",chat+"9","An","x",share,"1",""));
+        assertThat(db.queryForObject("select count(*) from shared_phrase",Long.class)).isZero();
+        bot.handle(IncomingMessage.callback(Channel.TELEGRAM,chat,chat,"Lan","x",share,"1",""));
+        bot.handle(IncomingMessage.callback(Channel.TELEGRAM,chat,chat,"Lan","x",share,"1",""));
+        assertThat(db.queryForObject("select count(*) from shared_phrase where user_id=?",Long.class,uid)).isOne();
+        assertThat(db.queryForObject("select phrase_enc from shared_phrase where user_id=?",String.class,uid)).doesNotContain("phập phù");
+
+        read(token,"/account/admin/phrases").andExpect(status().isForbidden());
+        long root=user("998877665544");
+        db.update("update app_user set pin_hash=null where id=?",root);
+        String admin=login(root);
+        read(admin,"/account/admin/phrases").andExpect(status().isForbidden());
+        enable(admin);
+        read(admin,"/account/admin/phrases").andExpect(status().isOk()).andExpect(jsonPath("$[0].text").value("phập phù với [tên] [số] nhé"))
+                .andExpect(jsonPath("$[0].user").doesNotExist());
+        say(chat,"xóa câu đã gửi");
+        assertThat(tg.last(chat).text()).contains("Đã xóa 1 câu");
+        read(admin,"/account/admin/phrases").andExpect(jsonPath("$.length()").value(0));
+        db.update("update app_user set pin_hash=null where id=?",root); // tài khoản quản trị dùng chung giữa các test
+    }
+
     @Test void eraseGroupOwnerKeepsOtherMembersAndSharedTasks() {
         var owner=users.resolve(Channel.TELEGRAM,chat,chat,"Lan").user();
         var peer=users.resolve(Channel.TELEGRAM,chat+"other",chat+"other","An").user();

@@ -152,7 +152,14 @@ public class PersonalFiles {
             List<String> args=voice?List.of(binary,in.toString(),"--language","vi","--model","base","--output_format","txt","--output_dir",dir.toString()):
                     List.of(binary,in.toString(),dir.resolve("receipt").toString(),"-l","vie+eng");
             if(binary.isBlank()) args=List.of("node",local.toString(),voice?"voice":"receipt",in.toString(),output.toString());
-            process=new ProcessBuilder(args).redirectError(ProcessBuilder.Redirect.DISCARD).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
+            var builder=new ProcessBuilder(args).redirectError(ProcessBuilder.Redirect.DISCARD).redirectOutput(ProcessBuilder.Redirect.DISCARD);
+            if(binary.isBlank()) {
+                // Trên Linux, thư viện nhận giọng nói cần biết chỗ đặt tệp .so đi kèm
+                String arch=System.getProperty("os.arch").matches("aarch64|arm64")?"arm64":"x64";
+                String old=builder.environment().getOrDefault("LD_LIBRARY_PATH","");
+                builder.environment().put("LD_LIBRARY_PATH",local.getParent().resolve("node_modules").resolve("sherpa-onnx-linux-"+arch)+(old.isBlank()?"":":"+old));
+            }
+            process=builder.start();
             check(process.waitFor(60,TimeUnit.SECONDS) && process.exitValue()==0 && Files.isRegularFile(output) && Files.size(output)<200000,"Không nhận dạng được. Hãy thử tệp rõ hơn.");
             String text=Files.readString(output).strip();
             check(!text.isEmpty(),"Không tìm thấy nội dung.");

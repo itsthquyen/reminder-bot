@@ -30,6 +30,7 @@ public final class TeamReplies {
                 • /xong 12 – đánh dấu xong việc #12
                 • /huyviec 12 – hủy việc #12 (người giao / trưởng nhóm)
                 • /web – link xem tiến độ trên trình duyệt
+                Gọi tên mình rồi nói thường cũng được, ví dụ “bot ơi slide xong chưa?”
 
                 Người được giao sẽ được nhắc trước hạn 1 ngày và 2 giờ.
                 📩 Mỗi người nên nhắn /start riêng với %s để nhận nhắc riêng; chưa nhắn thì mình nhắc trong nhóm."""

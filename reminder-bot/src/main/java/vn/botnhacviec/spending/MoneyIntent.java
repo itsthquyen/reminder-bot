@@ -22,7 +22,7 @@ enum MoneyIntent {
             + "|(?:cho|chuyen|ck|gui|tra|tang) (?:minh|toi|tui|em|t)");
     private static final Pattern OUT = words("an|uong|com|pho|bun|mi|banh|hu tieu|tra sua|ca phe|cafe|cf|coffee|nuoc|do an|nha hang|an vat|mua|sam|sieu thi|di cho"
             + "|xang|xe om|grab|be bike|taxi|gui xe|do xe|ve xe|ve tau|ve may bay|di xe|xe buyt|phi duong|cuoc xe"
-            + "|tra da|khach san|nha nghi|homestay|thue|nha tro|tien nha|tien tro|tien dien|tien mang|internet|hoc phi|vien phi|kham|thuoc|cat toc|ve phim|xem phim|ship|shopee|thanh toan|dong tien|nap tien|chuyen cho|gui cho|tra tien|tra no|het|ton|chi tieu|tieu|da chi|vua chi");
+            + "|tra da|khach san|nha nghi|homestay|thue|nha tro|tien nha|tien tro|tien dien|tien mang|internet|hoc phi|vien phi|kham|thuoc|cat toc|ve phim|xem phim|ship|shopee|thanh toan|dong tien|nap tien|bieu|dong ho|dong hui|ung ho|quyen gop|cong duc|mung cuoi|phi|nop|phat|chuyen cho|gui cho|tra tien|tra no|het|ton|chi tieu|tieu|da chi|vua chi");
     private static final Pattern DONE = words("vua|da|xong|roi|luc nay|hoi nay|ban nay|khi nay");
     private static final Pattern CLOCK = Pattern.compile("\\b(?!(?<=goi |data |mang |nap )[345]g\\b)(\\d{1,2})(?:h|g|:| gio)(\\d{1,2})?\\b");
     private static final Pattern PERIOD = words("sang nay|trua nay|chieu nay|toi nay|dem nay");
@@ -74,7 +74,7 @@ enum MoneyIntent {
         }
         if (f.startsWith("+")) return INCOME;
         if (f.startsWith("-")) return EXPENSE;
-        if (words("vay|muon tien|cho muon|chuyen khoan noi bo|rut tien").matcher(f).find()) return AMBIGUOUS;
+        if (words("vay|muon tien|cho muon|chuyen khoan noi bo|rut tien").matcher(ChatLanguage.fold(ChatLanguage.maskProducts(text))).find()) return AMBIGUOUS;
         var expense = ExpenseCategory.find(f);
         if (expense != null && (f.matches(".*?/\\s*(?:ngay|thang|nam|buoi|lan|gio|suat|cai|chiec)\\b.*")
                 || words("uoc tinh|du tru|du toan|tham khao|gia niem yet|don gia|gia ban|bao gia|trung binh").matcher(f).find())) return SKIP;

@@ -51,10 +51,22 @@ final class MediaMoney {
     }
 
     static List<Row> voice(String text, LocalDateTime now) {
-        if (text.contains("?") || text.contains("\n") || ChatLanguage.sensitive(text)) return List.of();
+        if (!text.contains("\n")) return line(text,now);
+        // Nhiều khoản trong một câu nói: khoản nào không chắc thì bỏ cả câu, không ghi thiếu
+        var rows = new ArrayList<Row>();
+        for (String part : text.split("\\n")) {
+            var row = line(part,now);
+            if (row.size() != 1 || rows.size() == 20) return List.of();
+            rows.add(row.getFirst());
+        }
+        return List.copyOf(rows);
+    }
+
+    private static List<Row> line(String text, LocalDateTime now) {
+        if (text.contains("?") || ChatLanguage.sensitive(text)) return List.of();
         String input = NaturalVietnamese.expand(text.replaceFirst("[.!]+$","")).strip();
-        String f = ChatLanguage.fold(input);
-        if (!f.matches("^(?:chi|thu|an sang|an trua|an toi|ca phe|mua|do xang|luong ve) .+")
+        String f = ChatLanguage.fold(ChatLanguage.maskProducts(input));
+        if (!f.matches("^(?:(?:minh|toi|tui|em|hom nay|hom qua|sang nay|trua nay|chieu nay|toi nay|toi qua|nay|vua|moi|da) )*(?:chi|thu|an|uong|ca phe|tra|mua|do|luong|thuong|tien|dong|nop|gui xe|taxi|grab|di|cat toc|sua|kham|bia|com|pho|bun|banh) .+")
                 || f.matches(".*\\b(?:sua lai|xoa|huy|nhac|doi thanh|khong|chua|neu|vay|tra no|chuyen khoan|se|mai|dinh)\\b.*")
                 || NaturalVietnamese.hypothetical(input)) return List.of();
         try {

@@ -18,7 +18,7 @@ public final class NaturalVietnamese {
         String f=ChatLanguage.fold(text);
         return MONEY.matcher(text).find() && (NEG.matcher(text).find() || DialogueVietnamese.uncertain(f) ||
                 f.matches("(?s).*\\b(?:k|kh|chang|chua|dung co|dinh mua|co nen|du kien|chac la|gia su|neu nhu|tinh mua|tinh an|sap mua|se mua|mai mua|du tinh|muon mua|muon tra|muon vay|muon chi|nghe noi|bao gia|du toan)\\b.*")
-                || f.matches(".*(?: dung khong| dung ko| phai ko| phai khong| ha| a khong| duoc khong| chua nhi| chua vay| chua a| chua| dung k| dung hong| that khong| hay sao| khong nhi)[.!?]*$"));
+                || !text.matches("(?iuU).*\\bhà[.!]*$") && f.matches(".*(?: dung khong| dung ko| phai ko| phai khong| ha| a khong| duoc khong| chua nhi| chua vay| chua a| chua| dung k| dung hong| that khong| hay sao| khong nhi)[.!?]*$"));
     }
 
     public static String expand(String raw) {

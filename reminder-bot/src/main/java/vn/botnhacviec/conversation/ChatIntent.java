@@ -28,6 +28,16 @@ enum ChatIntent {
             + "|^(?:tim(?! viec)|tra cuu|xem (?:lich|lai|anh|ghi chu)|hoi(?! [\\d])|lay lai|kiem giup|doc lai|nhac lai cho)\\b"
             + "| (?:dau|gi|j|nao|may|ko|khong|k|hong|hok|chua nhi|nhi)[.!]*$");
 
+    /** "X là Y" chỉ là điều cần lưu khi đúng chữ "là", không phải "lá", "la", và không phải câu hỏi hay câu chỉ trỏ. */
+    private static boolean states(String text, String f) {
+        String low = vn.botnhacviec.parser.TextNormalizer.lower(vn.botnhacviec.parser.TextNormalizer.nfc(text));
+        boolean accented = !low.equals(vn.botnhacviec.parser.TextNormalizer.fold(low));
+        if (accented && !low.matches("(?sU).*(?:\\blà\\b|=).*")) return false;
+        // Có từ để hỏi thì là câu hỏi, dù không có dấu "?"
+        if (accented && low.matches("(?sU).*(?:\\b(?:nào|gì|bao lâu|bao nhiêu|bao giờ|mấy|đâu)\\b|\\blà ai\\b|\\bai là\\b).*")) return false;
+        return !f.matches("^(?:ai|dau|cai gi|day|do|kia|(?:cai|khoan|viec|chuyen|dieu|nguoi|con|mon) (?:do|nay|kia|ay|vua roi)|bay gio|gio|hom nay|hinh nhu|co phai|co ve|chac|co le|cho (?:toi|minh)|thong bao|hay|lam on|toi (?:can|muon)|minh (?:can|muon)|nhung|mo|tra loi|phat|bat|tat|gui|viet|goi|doc|nghe|choi)\\b.*|.*\\b(?:nen la|co phai la|duoc coi la|neu|dung la|phan lon la)\\b.*|.* la .+ hay .+|.* la (?:ngay )?(?:hom qua|hom kia|bua qua|hom nay)(?: co| ma)?[.!]*");
+    }
+
     static ChatIntent detect(String text) {
         String f = ChatLanguage.terms(text);
         if (f.matches("^(?:dung|khoi|khong|ko|k) (?:nhac|luu|ghi|tao lich|dat lich)\\b.*")) return IGNORE;
@@ -55,12 +65,12 @@ enum ChatIntent {
                 || f.matches("^(?:diachi|sinhnhat|ngay sinh) .+ (?:o|tai|ngay) .+"))) return SAVE;
         if (f.matches("^(?:minh|toi|tui|em|t) (?:ten la|sinh ngay|song o|o tai|lam viec tai|thich) .+")
                 || f.matches("^(?:ten|nha|cong ty|truong|lop|que) (?:minh|toi|tui|em) (?:la|o|tai) .+")
-                || f.matches("^(?:[\\p{L} ]{1,40}) (?:co (?:sdt|stk|email)|sinh ngay|la (?:sdt|stk|email|pass)) .+")) return SAVE;
+                || f.matches("^(?:[\\p{L} ]{1,40}) (?:co (?:sdt|stk|email)(?! (?:nao|gi|moi))|sinh ngay|la (?:sdt|stk|email|pass)) .+")) return SAVE;
         if (PLACE.matcher(f).find() && !f.matches(".*\\b(?:mai|hom nay|ngay kia|luc|\\d+[hg]\\d*)\\b.*")) return SAVE;
         if (f.matches("^(?:[\\p{L} ]{1,32}) (?:cua (?:minh|toi|tui|em|t)|yeu thich) la .+")
                 || f.matches("^(?:minh|toi|tui|em|t) (?:da )?(?:de|cat|gui|dau) .+ (?:o|tai|trong|tren|duoi) .+")) return SAVE;
         if (field) return ASK;
-        if (f.matches("^[\\p{L}\\d][\\p{L}\\d ._-]{1,48} (?:la|=) .+")
+        if (f.matches("^[\\p{L}\\d][\\p{L}\\d ._-]{1,48} (?:la|=) .+") && states(text, f)
                 && !f.matches(".*\\b(?:mai|hom nay|ngay kia|luc|\\d+[hg]\\d*|nhac|khong)\\b.*")) return SAVE;
         return TRY_TIME;
     }
