@@ -32,9 +32,9 @@ import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.domain.WorkspaceMember;
+import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.repository.WorkspaceMemberRepository;
 import vn.botnhacviec.user.service.UserService;
-import vn.botnhacviec.user.service.UserService.UserContext;
 
 import java.time.Duration;
 import java.time.Instant;

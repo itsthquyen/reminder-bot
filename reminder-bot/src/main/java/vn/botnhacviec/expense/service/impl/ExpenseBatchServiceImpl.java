@@ -7,6 +7,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.IncomeSource;
@@ -44,7 +45,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     }
 
     @Override
-    public void clear(Long account) { drafts.clear(account,-1); }
+    public void clear(Long account) { drafts.clear(account, FocusSlot.EXPENSE_BATCH); }
 
     private static final Pattern SEPARATOR = Pattern.compile("(?iuU)\\s+(?:và|va|với|voi|rồi|roi|&)\\s+|;\\s*|,\\s+");
     private static final Pattern PERIOD_LABEL = Pattern.compile("(?iuU)^(sáng|trưa|tối|sang|trua|toi)\\s+(?:(?:tôi|mình|toi|minh)\\s+)?(?:ăn|an)(?=\\s|$)");
@@ -58,7 +59,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
     @Override
     public Optional<OutgoingMessage> preview(AppUser user, Long account, String raw,Long wallet) {
-        Draft old = drafts.get(account,-1,Draft.class);
+        Draft old = drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
         if(old!=null) clear(account);
         String f = ChatLanguage.fold(raw);
         if (old != null && f.matches("huy|thoi|bo qua")) return Optional.of(OutgoingMessage.of("Đã hủy, chưa ghi khoản nào."));
@@ -135,7 +136,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     }
 
     private Draft live(long uid,long account) {
-        Draft d=drafts.get(account,-1,Draft.class);
+        Draft d=drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
         return d==null || d.user()!=uid || !time.now().isBefore(d.expires())?null:d;
     }
 
@@ -178,7 +179,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     public Optional<OutgoingMessage> editDraft(long uid,long account,String text) {
         var m=Pattern.compile("^sua dong (?:thu )?(nhat|hai|ba|[1-9][0-9]?) (?:thanh )?(.+)$").matcher(ChatLanguage.fold(text));
         if(!m.matches()) return Optional.empty();
-        var old=drafts.get(account,-1,Draft.class);
+        var old=drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
         int index=switch(m.group(1)) {case "nhat"->1; case "hai"->2; case "ba"->3; default->Integer.parseInt(m.group(1));};
         if(old==null || old.user()!=uid || index>old.items().size()) return Optional.of(OutgoingMessage.of("Không có dòng này trong bản nháp."));
         var price=MONEY.matcher(m.group(2));
@@ -217,7 +218,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         }
         buttons.add(List.of(new Button("Lưu cả " + items.size() + " khoản", "batch:all:" + token),
                 new Button("❌ Hủy", "batch:no:" + token)));
-        drafts.put(account,-1,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(300),wallet),time.now().getEpochSecond()+300);
+        drafts.put(account, FocusSlot.EXPENSE_BATCH,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(300),wallet),time.now().getEpochSecond()+300);
         return new OutgoingMessage(sb + "\nChưa ghi sổ. Có thể nhắn “sửa dòng " + Math.min(2,items.size()) + " thành 30k”. Chọn trong 5 phút nhé.", buttons);
     }
 
@@ -228,7 +229,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
     @Override
     public Optional<String> approval(long uid, long account) {
-        Draft d = drafts.get(account,-1,Draft.class);
+        Draft d = drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
         if (d == null || d.user() != uid || !time.now().isBefore(d.expires())) return Optional.empty();
         return Optional.of(d.items().stream().anyMatch(Item::duplicate)
                 ? "Có khoản có thể trùng. Bạn bấm nút trong bản xem trước để chọn lưu. Chưa ghi." : "batch:all:" + d.token());
@@ -236,9 +237,9 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
     @Override
     public String confirm(Long uid, Long account, String data) {
-        Draft d = drafts.get(account,-1,Draft.class);
+        Draft d = drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
         if (d == null || uid.longValue() != d.user() || !time.now().isBefore(d.expires())
-                || !data.matches("batch:(?:new|all|no):" + d.token()) || !drafts.consume(account,-1,d))
+                || !data.matches("batch:(?:new|all|no):" + d.token()) || !drafts.consume(account, FocusSlot.EXPENSE_BATCH,d))
             return "Yêu cầu đã hết hạn hoặc đã được xử lý.";
         if (data.startsWith("batch:no:")) return "Đã hủy, chưa ghi khoản nào.";
         db.queryForObject("select id from app_user where id=? for update", Long.class, uid);

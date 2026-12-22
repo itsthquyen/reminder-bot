@@ -12,7 +12,7 @@ import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.Workspace;
-import vn.botnhacviec.user.service.UserService.UserContext;
+import vn.botnhacviec.user.dto.UserContext;
 
 import java.time.Duration;
 import java.time.Instant;

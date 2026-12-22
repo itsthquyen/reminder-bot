@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.utils;
 
-import vn.botnhacviec.conversation.service.EverydayPhraseService;
-import vn.botnhacviec.conversation.service.impl.FollowUp;
+import vn.botnhacviec.conversation.service.impl.FollowUpServiceImpl;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
@@ -31,7 +30,7 @@ public final class EverydayText {
     }
 
     /** Số tiền duy nhất trong câu nếu ngoài nó chỉ còn từ đệm. */
-    public static String amountOnly(String s, FollowUp.Words fill, String more) {
+    public static String amountOnly(String s, FollowUpServiceImpl.Words fill, String more) {
         String spoken = MoneyWords.expand(s);
         var m = Pattern.compile(AMT).matcher(ChatLanguage.fold(spoken));
         if (!m.find()) return null;
@@ -56,7 +55,7 @@ public final class EverydayText {
     public static boolean readOnly(String text) {
         String low = TextNormalizer.lower(TextNormalizer.nfc(text)).strip();
         return low.length() <= 120 && !low.contains("\n") && !low.startsWith("/") && !ChatLanguage.sensitive(text)
-                && ASKING.matcher(low).matches() && !CHANGING.matcher(low).matches() && !EverydayPhraseService.MoneyLike.has(ChatLanguage.fold(MoneyWords.expand(low)));
+                && ASKING.matcher(low).matches() && !CHANGING.matcher(low).matches() && !MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(low)));
     }
 
     public static LocalDateTime at(Reminder r, AppUser user) { return LocalDateTime.ofInstant(r.getEventAt(), user.zone()); }
@@ -155,6 +154,27 @@ public final class EverydayText {
     public static final Pattern DIALECT_QUESTION = Pattern.compile(F + ".*\\b(?:ăn|mua|tiêu|xài|làm|uống) (?:chi|gì|cái gì) mà (?:hết|tốn|mất|tận).*|.*\\b(?:sao|răng) (?:mà )?(?:hết|tốn|mất|đắt|mắc)\\b.*");
 
     public static String money(long n) { return String.format(Locale.GERMANY, "%,d đ", n); }
+
+    public static final String ME = "(?:(?:toi|minh|tui|t|to|em|tau|choa|mk) )";
+
+    public static final Pattern HEAD = Pattern.compile(EverydayText.F + "^(?:(?:à mà|ờ thì|ừ thì|thì là|ê|này|ơ|ờ|ừm|à ừ|bot ơi|ad ơi)[, ]+)+");
+
+    public static final Pattern TAIL = Pattern.compile(EverydayText.F + "(?:[, ]+(?:nhé|nha|nhá|nhe|nghen|hen|hí|hè|hỉ|(?-i:hà)|nè|nì|ạ|nhỉ|nhở|vậy|ta|ha|giùm mình|giúp mình|giúp tôi|hộ mình|dùm mình|với|luôn|đi bạn|bot ơi|đó))+$");
+
+    // ------------------------------------------------------------------ sửa lịch
+
+    public static final Pattern DATEISH = Pattern.compile(EverydayText.F + "\\b(?:mai|mốt|kia|nay|thứ|t[2-7]|chủ nhật|cn|tuần|tháng|ngày|rằm|\\d{1,2}/\\d{1,2})\\b");
+
+    public static final Pattern CLOCKISH = Pattern.compile("\\d{1,2}(?:[:hg]| ?giờ| ?gio| rưỡi| ruoi)");
+
+    public static final Pattern PERIODISH = Pattern.compile(EverydayText.F + "\\b(?:sáng|trưa|chiều|tối|đêm|sang|trua|chieu)\\b");
+
+    public static String noun(String part) {
+        return part == null ? "" : part.replaceAll("\\b(?:cai|lich|nhac|bao thuc|hen|cuoc|buoi|viec|do|nay|kia|ay|vua roi|vua dat|hoi nay|luc nay|ngay|sang|chieu|toi|mai|hom nay|di|cua minh|cua toi|gio|giup|minh|cho|no|lai|thoi|a|u|uh|len|xuong)\\b", " ")
+                .replaceAll("\\s+", " ").strip();
+    }
+
+    public static final String HOW_MUCH = "(?:bao nhieu|bao nhiu|nhieu|nhiu|may dong|may tien|may|bn|bnh|the nao)(?: tien| dong)?(?: roi| the| nua| hen| ro)*";
 
     private EverydayText() {
     }

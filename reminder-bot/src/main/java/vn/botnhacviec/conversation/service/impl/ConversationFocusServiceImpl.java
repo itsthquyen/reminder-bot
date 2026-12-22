@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 
 @Service
@@ -79,4 +80,18 @@ public class ConversationFocusServiceImpl implements ConversationFocusService {
     public void expire() {
         db.update("delete from conversation_focus where expires_at<=?",time.now().getEpochSecond());
     }
+
+    @Override
+    @Transactional
+    public void put(long account, FocusSlot slot, Object value, long expires) { put(account, slot.key(), value, expires); }
+
+    @Override
+    public <T> T get(long account, FocusSlot slot, Class<T> type) { return get(account, slot.key(), type); }
+
+    @Override
+    public void clear(long account, FocusSlot slot) { clear(account, slot.key()); }
+
+    @Override
+    @Transactional
+    public boolean consume(long account, FocusSlot slot, Object expected) { return consume(account, slot.key(), expected); }
 }

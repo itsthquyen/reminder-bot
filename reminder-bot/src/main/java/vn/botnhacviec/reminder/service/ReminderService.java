@@ -4,7 +4,7 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.user.domain.AppUser;
-import vn.botnhacviec.user.service.UserService.UserContext;
+import vn.botnhacviec.user.dto.UserContext;
 
 import java.time.Instant;
 import java.time.LocalDateTime;

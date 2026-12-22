@@ -6,6 +6,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
@@ -74,13 +75,13 @@ public class ItemEditServiceImpl implements ItemEditService {
 
     @Override
     public boolean waiting(long account) {
-        Focus value=focus.get(account,0,Focus.class);
+        Focus value=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
         return value!=null && value.step()!=Step.VIEW && time.now().isBefore(value.until());
     }
 
     @Override
     public boolean confirming(long account) {
-        Focus value=focus.get(account,0,Focus.class);
+        Focus value=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
         return value!=null && value.step()==Step.CONFIRM_DELETE && time.now().isBefore(value.until());
     }
 
@@ -97,19 +98,19 @@ public class ItemEditServiceImpl implements ItemEditService {
 
     @Override
     public void clear(Long account) {
-        focus.clear(account,0);
+        focus.clear(account, FocusSlot.SHOWN_ITEMS);
     }
 
     private void remember(long account,Focus value) {
         if(value.versions()==null && value.step()!=Step.CONFIRM_DELETE)
             value=new Focus(value.reminder(),value.ids(),value.step(),value.until(),value.deletion(),
                     focus.versions(account,value.reminder(),value.ids()));
-        focus.put(account,0,value,value.until().getEpochSecond());
+        focus.put(account, FocusSlot.SHOWN_ITEMS,value,value.until().getEpochSecond());
     }
 
     @Override
     public Optional<Long> photo(long account,int index) {
-        Focus value=focus.get(account,0,Focus.class);
+        Focus value=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
         if(value==null || value.reminder() || index<1 || index>value.ids().size()) return Optional.empty();
         return Optional.of(value.ids().get(index-1));
     }
@@ -120,7 +121,7 @@ public class ItemEditServiceImpl implements ItemEditService {
         String f=ChatLanguage.fold(input);
         var item=Pattern.compile("^(?:(?:doc|xem|mo|gui)(?: lai)? )?(?:ghi chu|note|cai|muc) (?:thu |so )?(dau tien|dau|cuoi|cuoi cung|nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|[1-9]\\d?)$").matcher(f);
         if(!item.matches() && !NoteLanguage.followUp(input)) return Optional.empty();
-        Focus shown=focus.get(account,0,Focus.class);
+        Focus shown=focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
         if(shown==null || shown.reminder() || shown.step()!=Step.VIEW || !time.now().isBefore(shown.until())) return Optional.empty();
         if(item.matches()) {
             int index=position(item.group(1),shown.ids().size());
@@ -170,7 +171,7 @@ public class ItemEditServiceImpl implements ItemEditService {
 
     @Override
     public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw) {
-        Focus current = focus.get(account,0,Focus.class);
+        Focus current = focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
         if (current != null && !time.now().isBefore(current.until())) {
             focus.consume(account,0,current);
             current = null;
@@ -488,7 +489,7 @@ public class ItemEditServiceImpl implements ItemEditService {
 
     @Override
     public String pressDelete(AppUser user, Long account, String data) {
-        Focus current = focus.get(account,0,Focus.class);
+        Focus current = focus.get(account, FocusSlot.SHOWN_ITEMS,Focus.class);
         if (current != null && current.step() == Step.CONFIRM_DELETE && time.now().isBefore(current.until())) {
             String token = current.deletion().token();
             if (data.equals(ItemEditText.DELETE_BUTTON + "yes:" + token)) {

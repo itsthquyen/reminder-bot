@@ -1,6 +1,5 @@
 package vn.botnhacviec.channel.zalo;
 
-import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.http.HttpMethod;
@@ -17,6 +16,7 @@ import vn.botnhacviec.channel.zalo.domain.PlatformToken;
 import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
 import vn.botnhacviec.channel.zalo.rest.ZaloOAuthController;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.support.MutableClock;
 import vn.botnhacviec.user.domain.ChannelAccount;

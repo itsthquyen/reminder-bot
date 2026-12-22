@@ -1,6 +1,5 @@
 package vn.botnhacviec.conversation.utils;
 
-import vn.botnhacviec.conversation.service.EverydayPhraseService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -61,7 +60,7 @@ public final class ClauseSplitter {
     }
 
     private static boolean money(String s) {
-        return EverydayPhraseService.MoneyLike.has(ChatLanguage.fold(MoneyWords.expand(s))) && s.matches("(?U).*\\p{L}{2,}.*");
+        return MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(s))) && s.matches("(?U).*\\p{L}{2,}.*");
     }
 
     /** Một lời nhắc trọn vẹn: có việc và có giờ hoặc ngày, không lặp. */

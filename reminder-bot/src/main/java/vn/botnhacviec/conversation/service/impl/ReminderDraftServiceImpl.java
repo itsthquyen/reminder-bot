@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
@@ -20,7 +21,6 @@ import java.util.regex.Pattern;
 
 @Service
 public class ReminderDraftServiceImpl implements ReminderDraftService {
-    private static final long SLOT = -6;
     private static final Pattern AUTO = Pattern.compile(
             "^(?:tu dong )?(?:xep lich|sap xep lich|tim gio trong)(?: cho toi| cho minh)? (hom nay|mai|ngay mai|ngay kia)(?: (.+))?$");
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy");
@@ -37,17 +37,17 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     }
 
     @Override
-    public void clear(long account) { focus.clear(account,SLOT); }
+    public void clear(long account) { focus.clear(account,FocusSlot.REMINDER_DRAFT); }
     @Override
     public Draft take(long uid,long account) {
-        var draft = focus.get(account,SLOT,Draft.class);
-        return draft != null && draft.user() == uid && focus.consume(account,SLOT,draft) ? draft : null;
+        var draft = focus.get(account,FocusSlot.REMINDER_DRAFT,Draft.class);
+        return draft != null && draft.user() == uid && focus.consume(account,FocusSlot.REMINDER_DRAFT,draft) ? draft : null;
     }
 
     private String preview(AppUser u,long account,String content,LocalDateTime at,boolean automatic) {
         if (content.isBlank() || content.length() > 500) return "Nội dung cần dài từ 1 đến 500 ký tự. Chưa lưu.";
         var draft = new Draft(u.getId(),content,at,u.getTimezone(),automatic,UUID.randomUUID().toString());
-        focus.put(account,SLOT,draft,time.now().getEpochSecond()+300);
+        focus.put(account,FocusSlot.REMINDER_DRAFT,draft,time.now().getEpochSecond()+300);
         String title = at == null ? "Ghi chú" : "Lịch " + WHEN.format(at);
         String warning = at == null || automatic ? "" : conflict(u,at);
         return title + " · " + content + warning + "\nChưa lưu. Nhắn “xác nhận "
@@ -55,7 +55,7 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     }
 
     @Override
-    public boolean pending(long account) { return focus.get(account,SLOT,Draft.class) != null; }
+    public boolean pending(long account) { return focus.get(account,FocusSlot.REMINDER_DRAFT,Draft.class) != null; }
 
     @Override
     public String voice(AppUser u,long account,String raw) {

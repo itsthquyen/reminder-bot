@@ -10,6 +10,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFeedbackService;
 import vn.botnhacviec.conversation.service.ConversationFeedbackService.Reason;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
@@ -181,9 +182,9 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     public void forget(Long account) {
         clear(account);
-        pending.clear(account,-3);
-        pending.clear(account,-4);
-        pending.clear(account,-5);
+        pending.clear(account, FocusSlot.DEBT_CONTEXT);
+        pending.clear(account, FocusSlot.FINANCE_CONTEXT);
+        pending.clear(account, FocusSlot.RECEIVABLE_CONTEXT);
     }
 
     @Override
@@ -199,7 +200,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     public void clear(Long account) {
         batch.clear(account);
-        pending.clear(account,-2);
+        pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
         memory.clear(account);
     }
 
@@ -251,7 +252,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         return p==null || p.text()==null?"":p.text();
     }
     @Override
-    public boolean deletePending(long account) { return pending.get(account,-2,Pending.class)!=null; }
+    public boolean deletePending(long account) { return pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,Pending.class)!=null; }
     @Override
     public List<Balance> balances(long uid) {
         return ledger.all(uid).stream().filter(d->d.amount()>0).map(d->new Balance(d.name(),d.amount(),d.receivable())).toList();
@@ -422,7 +423,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         }
         if(topic.matches("(?:quay lai|tiep tuc)(?: khoan no| so no| phai thu| thu chi| bao cao| giao dich)")) {
             boolean finance=topic.matches(".*(thu chi|bao cao|giao dich)$");
-            var previous=pending.get(account,finance?-4:topic.endsWith("phai thu")?-5:-3,FinanceContextService.State.class);
+            var previous=pending.get(account,finance?FocusSlot.FINANCE_CONTEXT:topic.endsWith("phai thu")?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,FinanceContextService.State.class);
             clear(account);
             if(previous==null) return reply("Chủ đề đã hết hạn. Hãy hỏi lại theo tên hoặc ngày.");
             previous.pending=null;
@@ -459,7 +460,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         Optional<OutgoingMessage> result;
         if(title.isPresent()) {
             state.pending=null;
-            pending.clear(account,-2);
+            pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
             result=reply(renameEntry(uid,title.get(),state));
         } else result=withWallet(user,account,raw,state,ai);
         if(!ChatLanguage.fold(raw).startsWith("sua dong ") && result.isPresent() &&
@@ -479,8 +480,8 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             }
             memory.save(uid,account,state);
             if(state.pending==null && (state.debt!=0 || state.report!=null || state.entry!=0))
-                pending.put(account,state.debt==0?-4:
-                        ledger.side(uid,true).stream().anyMatch(d->d.id()==state.debt)?-5:-3,state,memory.now()+900);
+                pending.put(account,state.debt==0?FocusSlot.FINANCE_CONTEXT:
+                        ledger.side(uid,true).stream().anyMatch(d->d.id()==state.debt)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,state,memory.now()+900);
             memory.record(uid,account,sourceId,result.get(),msg.nativeId(),state);
         }
         return result;
@@ -598,7 +599,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         if(ai==null && !RECENT_CORRECTION.matcher(f).matches() && NaturalVietnamese.hypothetical(IncomeSource.intentText(text))
                 && !f.matches("(?s).*(?:\\b(?:nhac|dat lich|hen gio|ghi chu|luu|tim)\\b|^ghi:|^note:|^/).*")) {
             s.pending=null;
-            pending.clear(account,-2);
+            pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
             return reply("Câu này chưa xác định giao dịch đã xảy ra. Chưa ghi tiền.");
         }
         var draft=s.pending;
@@ -648,7 +649,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             var decision=plans.parse(uid,text,today,ai,selected);
             if(decision!=null) {
                 s.pending=null;
-                pending.clear(account,-2);
+                pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
                 if(decision.answer()!=null) return reply(decision.answer());
                 s.ask("PLAN",0,0,0,plans.encode(decision.plan()),now);
                 return reply("Xem trước · "+decision.plan().preview()+"\nChưa ghi. Nhắn “đồng ý” hoặc “hủy” trong 5 phút.");
@@ -674,7 +675,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         long now=memory.now();
         var p=state.pending;
         state.pending=null;
-        var old=pending.get(account,-2,Pending.class);
+        var old=pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,Pending.class);
         String intent = ChatLanguage.fold(raw).strip().replaceFirst("[.!]+$", "");
         if (p != null && intent.matches("(?:thoi |a )?(?:dung sua|khoan sua|khoi sua|huy sua|giu lai|giu nguyen|bo qua|khong sua|ko sua|cai vua roi huy)(?: nua| di| dau)?"))
             return reply("Đã hủy, chưa ghi thay đổi.");
@@ -682,7 +683,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             if (old == null) return reply("Không có yêu cầu xóa khoản còn hiệu lực. Chưa xóa gì.");
             return reply(confirm(uid, account, "spend:y:" + old.token()));
         }
-        if(old!=null) pending.clear(account,-2);
+        if(old!=null) pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
         var correction = RECENT_CORRECTION.matcher(intent);
         if (correction.matches()) {
             if (state.entry == 0 || p != null || !state.shown.isEmpty())
@@ -867,7 +868,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             long revision = ((Number) rows.getFirst().get("revision")).longValue();
             if (state.entry == id && state.revision != revision) return reply("Khoản đã thay đổi. Hãy xem lại trước khi xóa.");
             var token = UUID.randomUUID().toString();
-            pending.put(account,-2,new Pending(user.getId(), id, amount,revision, token, time.now().plusSeconds(300)),memory.now()+300);
+            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,new Pending(user.getId(), id, amount,revision, token, time.now().plusSeconds(300)),memory.now()+300);
             return Optional.of(new OutgoingMessage("Xóa khoản #" + id + " · " + money(amount) + "? Nhắn “xác nhận xóa khoản” trong 5 phút hoặc “hủy”.",
                     List.of(List.of(new Button("🗑️ Xác nhận xóa", "spend:y:" + token), new Button("❌ Hủy", "spend:n:" + token)))));
         }
@@ -880,10 +881,10 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
         db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
         if(!policy.writable(uid)) return FinancePolicyConstants.PAUSED;
         if (data.startsWith("batch:")) return batch.confirm(uid, account, data);
-        var p = pending.get(account,-2,Pending.class);
+        var p = pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,Pending.class);
         if (p == null || p.user() != uid.longValue() || !time.now().isBefore(p.until())
                 || !(data.equals("spend:y:" + p.token()) || data.equals("spend:n:" + p.token()))
-                || !pending.consume(account,-2,p)) return "Yêu cầu không còn hiệu lực.";
+                || !pending.consume(account, FocusSlot.EXPENSE_CONFIRMATION,p)) return "Yêu cầu không còn hiệu lực.";
         if (data.startsWith("spend:n:")) return "Đã giữ giao dịch.";
         if(actions.linked(uid,p.id())) return "Không thể xóa trực tiếp khoản đã tách hoặc hoàn.";
         int removed = db.update("delete from spending_entry where id=? and user_id=? and amount=? and revision=?", p.id(), uid, p.amount(),p.revision());

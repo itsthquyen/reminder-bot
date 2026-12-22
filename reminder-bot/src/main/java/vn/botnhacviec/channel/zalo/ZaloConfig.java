@@ -1,6 +1,5 @@
 package vn.botnhacviec.channel.zalo;
 
-import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
@@ -14,6 +13,7 @@ import org.springframework.web.client.RestClient;
 import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
 import vn.botnhacviec.channel.zalo.rest.ZaloWebhookController;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 

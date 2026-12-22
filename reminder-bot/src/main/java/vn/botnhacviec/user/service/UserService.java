@@ -4,7 +4,7 @@ import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.ChannelAccount;
-import vn.botnhacviec.user.domain.Workspace;
+import vn.botnhacviec.user.dto.UserContext;
 
 import java.time.LocalTime;
 import java.util.List;
@@ -12,9 +12,6 @@ import java.util.Optional;
 
 public interface UserService {
 
-    /** Thông tin người đang nhắn tin. */
-    record UserContext(AppUser user, ChannelAccount account, Workspace personal, boolean isNew) {
-    }
 
     sealed interface LinkOutcome {
         record Linked(AppUser target) implements LinkOutcome {

@@ -25,8 +25,8 @@ import vn.botnhacviec.team.utils.TeamReplyBuilder;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.Workspace;
+import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.service.UserService;
-import vn.botnhacviec.user.service.UserService.UserContext;
 
 import java.time.Instant;
 import java.time.LocalDate;
