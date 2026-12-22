@@ -5,6 +5,7 @@ import vn.botnhacviec.expense.dto.DebtBalance;
 import java.util.List;
 import java.util.Optional;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface FinanceFocusService {

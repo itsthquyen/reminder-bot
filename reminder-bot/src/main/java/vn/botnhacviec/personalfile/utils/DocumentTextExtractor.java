@@ -4,6 +4,8 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.text.PDFTextStripper;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.personalfile.constants.DocumentTextExtractorMessages;
+import vn.botnhacviec.personalfile.constants.DocumentTextExtractorPatterns;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -22,11 +24,11 @@ public final class DocumentTextExtractor {
 
     public static String extract(String name,byte[] bytes) {
         String file=name.toLowerCase(Locale.ROOT);
-        check(bytes.length>0 && bytes.length<=MAX,"Tệp cần nhỏ hơn 1,8 MB.");
+        check(bytes.length>0 && bytes.length<=MAX,DocumentTextExtractorMessages.TEP_CAN_NHO_HON_1);
         try {
             if(file.endsWith(".pdf")) {
                 try(var pdf=Loader.loadPDF(bytes)) {
-                    check(!pdf.isEncrypted() && pdf.getNumberOfPages()<=80,"PDF cần mở khóa và tối đa 80 trang.");
+                    check(!pdf.isEncrypted() && pdf.getNumberOfPages()<=80,DocumentTextExtractorMessages.PDF_CAN_MO_KHOA_VA);
                     PDFTextStripper reader=new PDFTextStripper();
                     var buffer=new StringWriter(){
                         @Override public void write(String s,int off,int len) {
@@ -39,24 +41,24 @@ public final class DocumentTextExtractor {
             }
             if(file.endsWith(".txt") || file.endsWith(".csv")) {
                 var text=StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString();
-                check(!text.contains("\0"),"Chỉ nhận văn bản UTF-8.");
+                check(!text.contains("\0"),DocumentTextExtractorMessages.CHI_NHAN_VAN_BAN_UTF);
                 return text;
             }
             boolean word=file.endsWith(".docx");
-            check(word || file.endsWith(".xlsx"),"Hỗ trợ PDF, DOCX, XLSX, CSV và TXT.");
+            check(word || file.endsWith(".xlsx"),DocumentTextExtractorMessages.HO_TRO_PDF_DOCX_XLSX);
             var parts=new TreeMap<String,byte[]>();
             try(var zip=new ZipInputStream(new ByteArrayInputStream(bytes))) {
                 int total=0, count=0;
                 for(ZipEntry e;(e=zip.getNextEntry())!=null;) {
-                    check(++count<=400,"Tệp chứa quá nhiều phần.");
+                    check(++count<=400,DocumentTextExtractorMessages.TEP_CHUA_QUA_NHIEU_PHAN);
                     var data=zip.readNBytes(8000001-total);
                     total+=data.length;
-                    check(total<=8000000,"Tệp giải nén quá lớn.");
-                    if(word?e.getName().equals("word/document.xml"):e.getName().matches("xl/(sharedStrings|worksheets/sheet\\d+)\\.xml"))
+                    check(total<=8000000,DocumentTextExtractorMessages.TEP_GIAI_NEN_QUA_LON);
+                    if(word?e.getName().equals("word/document.xml"):DocumentTextExtractorPatterns.XL_SHAREDSTRINGS_WORKSHEETS_SHEET.matcher(e.getName()).matches())
                         parts.put(e.getName(),data);
                 }
             }
-            check(!parts.isEmpty(),"Không tìm thấy dữ liệu trong tệp.");
+            check(!parts.isEmpty(),DocumentTextExtractorMessages.KHONG_TIM_THAY_DU_LIEU);
             var xml=XMLInputFactory.newFactory();
             xml.setProperty(XMLInputFactory.SUPPORT_DTD,false);
             xml.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES,false);
@@ -91,7 +93,7 @@ public final class DocumentTextExtractor {
             }
             return out.toString();
         } catch(IOException|XMLStreamException|IndexOutOfBoundsException|NumberFormatException ex) {
-            throw ApiException.badRequest("Không đọc được tệp. Kiểm tra định dạng và mật khẩu.");
+            throw ApiException.badRequest(DocumentTextExtractorMessages.KHONG_DOC_DUOC_TEP_KIEM);
         }
     }
 
@@ -105,7 +107,7 @@ public final class DocumentTextExtractor {
                 if(digits.length()<=12 && Long.parseLong(digits)>0) amounts.add(Long.parseLong(digits));
             }
         }
-        return amounts.size()==1?"chi hóa đơn "+amounts.iterator().next()+"đ":"";
+        return amounts.size()==1?DocumentTextExtractorMessages.CHI_HOA_DON.formatted(amounts.iterator().next()):"";
     }
 
     private DocumentTextExtractor() {

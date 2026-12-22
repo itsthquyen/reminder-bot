@@ -6,6 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.debt.constants.DebtLedgerMessages;
+import vn.botnhacviec.debt.constants.DebtLedgerPatterns;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -63,9 +65,9 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         policy.check(uid);
         db.queryForObject("select id from app_user where id=? for update",Long.class,uid);
         if(value<=0 || value>999999999999L || name==null || name.length()>100 ||
-                !name.matches("[\\p{L}]+(?:[ '-][\\p{L}]+)*")) throw new ApiException(422,"Kiểm tra tên và số tiền nợ.");
+                !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(422,DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
         if(side(uid,receivable).stream().anyMatch(d->ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(name))))
-            throw new ApiException(409,"Tên đã có trong sổ. Hãy cập nhật số dư qua chat.");
+            throw new ApiException(409,DebtLedgerMessages.TEN_DA_CO_TRONG_SO);
         return new Debt(open(uid,name,value,date,receivable),name,value,0,receivable);
     }
 
@@ -113,14 +115,14 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         if(!previous.isEmpty()) {
             var old=previous.getFirst();
             if(!"UNDO".equals(old.kind()) || !Long.valueOf(eventId).equals(old.reversalOf()))
-                throw new ApiException(409,"Mã yêu cầu đã dùng cho thao tác khác.");
+                throw new ApiException(409,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG);
             return old;
         }
         var rows=events(uid,"and id=?",eventId);
-        if(rows.isEmpty()) throw ApiException.notFound("Không có giao dịch này.");
+        if(rows.isEmpty()) throw ApiException.notFound(DebtLedgerMessages.KHONG_CO_GIAO_DICH_NAY);
         var event=rows.getFirst();
         if(!event.kind().equals("PAY") || history(uid,event.debtId()).getFirst().id()!=eventId)
-            throw new ApiException(409,"Chỉ hoàn tác khoản trả gần nhất khi số dư chưa đổi.");
+            throw new ApiException(409,DebtLedgerMessages.CHI_HOAN_TAC_KHOAN_TRA);
         return change(uid,event.debtId(),revision,"UNDO",0,event.day(),key);
     }
 
@@ -140,22 +142,22 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
             if(!previous.isEmpty()) {
                 Event e=previous.getFirst();
                 if(e.debtId()!=id || !e.kind().equals(kind) || e.paid()!=value || wallet!=null && !wallet.equals(e.walletId()))
-                    throw new ApiException(409,"Mã yêu cầu đã dùng cho giao dịch khác.");
+                    throw new ApiException(409,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG_2);
                 return e;
             }
         }
-        var row=all(uid).stream().filter(d->d.id()==id).findFirst().orElseThrow(()->ApiException.notFound("Không có khoản nợ này."));
-        if(row.revision()!=revision) throw new ApiException(409,"Số dư đã thay đổi. Vui lòng xem lại.");
+        var row=all(uid).stream().filter(d->d.id()==id).findFirst().orElseThrow(()->ApiException.notFound(DebtLedgerMessages.KHONG_CO_KHOAN_NO_NAY));
+        if(row.revision()!=revision) throw new ApiException(409,DebtLedgerMessages.SO_DU_DA_THAY_DOI);
         long before=row.amount(), after, paid=0;
         Long reversal=null;
-        if(value<0 || value>999999999999L) throw new ApiException(422,"Số tiền không hợp lệ.");
+        if(value<0 || value>999999999999L) throw new ApiException(422,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
         switch(kind) {
             case "PAY" -> {
-                if(value==0 || value>before) throw new ApiException(422,"Kiểm tra số tiền trả.");
+                if(value==0 || value>before) throw new ApiException(422,DebtLedgerMessages.KIEM_TRA_SO_TIEN);
                 if(wallet==null) wallet=wallets.primary(uid);
                 if(wallet!=null) {
                     try { wallets.require(uid,wallet); }
-                    catch(IllegalArgumentException e) { throw ApiException.notFound("Không có ví này."); }
+                    catch(IllegalArgumentException e) { throw ApiException.notFound(DebtLedgerMessages.KHONG_CO_VI_NAY); }
                 }
                 paid=value;
                 after=before-paid;
@@ -165,16 +167,16 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
             case "UNDO","CORRECT" -> {
                 var last=history(uid,id).getFirst();
                 if(!last.kind().equals("PAY") || value>last.beforeVnd())
-                    throw new ApiException(409,"Chỉ sửa hoặc hoàn tác lần trả gần nhất khi số dư chưa thay đổi.");
+                    throw new ApiException(409,DebtLedgerMessages.CHI_SUA_HOAC_HOAN_TAC);
                 wallet=last.walletId();
                 reversal=last.id();
                 paid=value-last.paid();
                 after=last.beforeVnd()-value;
                 date=last.day();
             }
-            default -> throw new IllegalArgumentException("Không rõ loại thay đổi.");
+            default -> throw new IllegalArgumentException(DebtLedgerMessages.KHONG_RO_LOAI_THAY_DOI);
         }
-        if(after>999999999999L) throw new ApiException(422,"Số dư vượt giới hạn.");
+        if(after>999999999999L) throw new ApiException(422,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
         // V10 requires a positive amount. A closed debt keeps its last positive value internally.
         db.update("update personal_debt set closed=?,amount=?,revision=revision+1 where user_id=? and id=?",
                 after==0,after==0?before:after,uid,id);

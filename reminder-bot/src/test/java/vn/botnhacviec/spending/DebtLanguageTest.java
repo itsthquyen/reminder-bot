@@ -4,6 +4,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import vn.botnhacviec.debt.utils.DebtLanguage;
+import vn.botnhacviec.expense.constants.SpendingTextPatterns;
 import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
 
@@ -38,7 +39,7 @@ class DebtLanguageTest {
         assertThat(turn.kind().name()).as(text).isEqualTo(expected);
         assertThat(turn.name()).as(text).isEqualTo(who);
         if(!expected.matches("CLOSE|COLLECT|ASK_.*")) {
-            var amount=SpendingText.MONEY.matcher(turn.amount());
+            var amount=SpendingTextPatterns.MONEY.matcher(turn.amount());
             assertThat(amount.matches()).as(text).isTrue();
             assertThat(SpendingText.parseAmount(amount.group(1),amount.group(2))).as(text).isEqualTo(750000L);
         }

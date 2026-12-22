@@ -8,6 +8,7 @@ import vn.botnhacviec.expense.utils.MoneyIntent;
 import java.time.LocalDate;
 import java.util.*;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface ExpenseEntryEditService {

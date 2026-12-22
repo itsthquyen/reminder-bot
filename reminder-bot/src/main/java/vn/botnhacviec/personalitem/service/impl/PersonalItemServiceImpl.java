@@ -13,6 +13,8 @@ import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.personalitem.constants.PersonalItemMessages;
+import vn.botnhacviec.personalitem.constants.PersonalItemPatterns;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.service.UserService;
@@ -21,6 +23,7 @@ import vn.botnhacviec.wallet.service.WalletService;
 import java.time.*;
 import java.util.*;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
@@ -51,30 +54,24 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         var view = view(uid);
         var stats = view.stats();
         long delta = stats.expense() - stats.previousExpense();
-        return "Thu " + SpendingText.money(stats.income()) + " · Chi " + SpendingText.money(stats.expense())
-                + " · Thu trừ chi " + SpendingText.money(stats.income()-stats.expense())
-                + "\nSo với cùng kỳ tháng trước, chi " + (delta == 0 ? "không đổi" :
-                    (delta > 0 ? "tăng " : "giảm ") + SpendingText.money(Math.abs(delta)))
-                + "\nDự báo chi cuối tháng theo bình quân ngày " + SpendingText.money(stats.forecast())
-                + "\nHóa đơn chưa đóng " + SpendingText.money(stats.unpaid())
-                + "\n" + budgets.outlook(uid,view.today(),false);
+        return PersonalItemMessages.THU_CHI_TRU_SO_VOI.formatted(SpendingText.money(stats.income()), SpendingText.money(stats.expense()), SpendingText.money(stats.income()-stats.expense()), (delta == 0 ? PersonalItemMessages.KHONG_DOI :
+                    (delta > 0 ? PersonalItemMessages.TANG : PersonalItemMessages.GIAM) + SpendingText.money(Math.abs(delta))), SpendingText.money(stats.forecast()), SpendingText.money(stats.unpaid()), budgets.outlook(uid,view.today(),false));
     }
 
     @Override
     public LocalDateTime localTime(long uid) {
-        return time.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound("Không có tài khoản.")).zone());
+        return time.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound(PersonalItemMessages.KHONG_CO_TAI_KHOAN)).zone());
     }
 
     @Override
     public LocalDate today(long uid) {
-        return time.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound("Không có tài khoản.")).zone()).toLocalDate();
+        return time.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound(PersonalItemMessages.KHONG_CO_TAI_KHOAN)).zone()).toLocalDate();
     }
 
     private static void check(boolean ok,String message) {
         if(!ok) throw ApiException.badRequest(message);
     }
 
-    private static final String STALE="Dữ liệu đã thay đổi. Hãy xem lại trước khi tiếp tục.";
     private static final Set<String> KINDS=Set.of("MEMORY","CONTACT","PROJECT","TASK","BILL","GOAL","HABIT","DOCUMENT");
     private static final Set<String> FINANCE=Set.of("BILL","GOAL");
 
@@ -118,7 +115,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
 
     @Override
     public Item get(long uid,long id) {
-        return load(uid,today(uid),id).stream().findFirst().orElseThrow(()->ApiException.notFound("Không tìm thấy mục #"+id+"."));
+        return load(uid,today(uid),id).stream().findFirst().orElseThrow(()->ApiException.notFound(PersonalItemMessages.KHONG_TIM_THAY_MUC.formatted(id)));
     }
 
     @Override
@@ -162,31 +159,31 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             case "BILL" -> {
                 rule=Recurrence.monthly(cycle,LocalTime.of(8,0));
                 at=rule.nextAfter(now);
-                label="Đến hạn thanh toán "+title;
+                label=PersonalItemMessages.DEN_HAN_THANH_TOAN.formatted(title);
             }
             case "HABIT" -> {
                 if(cycle==null) return null;
                 rule=Recurrence.daily(LocalTime.of(cycle,0));
                 at=rule.nextAfter(now);
-                label="Thói quen · "+title;
+                label=PersonalItemMessages.THOI_QUEN.formatted(title);
             }
             case "CONTACT" -> {
                 if(due==null) return null;
                 at=birthday(due,now.toLocalDate()).atTime(8,0);
                 if(!at.isAfter(now)) at=MonthDay.from(due).atYear(at.getYear()+1).atTime(8,0);
-                label="Sinh nhật "+title;
+                label=PersonalItemMessages.SINH_NHAT.formatted(title);
             }
             case "TASK","GOAL" -> {
                 if(due==null) return null;
                 at=due.atTime(9,0);
                 if(!at.isAfter(now)) return null;
-                label=(kind.equals("TASK")?"Hạn công việc · ":"Hạn tiết kiệm · ")+title;
+                label=(kind.equals("TASK")?PersonalItemMessages.HAN_CONG_VIEC:PersonalItemMessages.HAN_TIET_KIEM)+title;
             }
             default -> {return null;}
         }
         var result=reminders.create(ctx,new ParseResult(at,rule,null,label,false,null),label);
         if(result instanceof ReminderService.CreateOutcome.Created c) return c.reminder().getId();
-        throw ApiException.badRequest("Không tạo được lịch. Hãy kiểm tra hạn mức lời nhắc.");
+        throw ApiException.badRequest(PersonalItemMessages.KHONG_TAO_DUOC_LICH_HAY);
     }
 
     private void cancel(long uid,Long id) {
@@ -200,40 +197,40 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         var now=today(uid);
         Item old=id==null?null:get(uid,id);
         String kind=body.kind(), title=Objects.toString(body.title(),"").strip(), detail=Objects.toString(body.detail(),"").strip();
-        check(kind!=null && KINDS.contains(kind),"Loại mục không hợp lệ.");
+        check(kind!=null && KINDS.contains(kind),PersonalItemMessages.LOAI_MUC_KHONG_HOP_LE);
         if(FINANCE.contains(kind)) policy.check(uid);
-        if(old!=null) check(old.kind().equals(kind) && Objects.equals(body.revision(),old.revision()),STALE);
+        if(old!=null) check(old.kind().equals(kind) && Objects.equals(body.revision(),old.revision()),PersonalItemPatterns.STALE);
         if(kind.equals("CONTACT") && body.due()!=null && body.due().getYear()!=2000)
             body=new Input(kind,title,detail,MonthDay.from(body.due()).atYear(2000),body.parent(),body.blockedBy(),body.priority(),body.amount(),body.cycleDay(),body.revision());
-        check(!title.isEmpty() && title.length()<=160 && detail.length()<=(kind.equals("DOCUMENT")?30000:3000),"Kiểm tra tên và độ dài nội dung.");
-        check(!ChatLanguage.sensitive(title),"Không đưa mã bảo mật hoặc thông tin nhạy cảm vào tên.");
+        check(!title.isEmpty() && title.length()<=160 && detail.length()<=(kind.equals("DOCUMENT")?30000:3000),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
+        check(!ChatLanguage.sensitive(title),PersonalItemMessages.KHONG_DUA_MA_BAO_MAT);
         long amount=body.amount()==null?0:body.amount();
         int priority=body.priority()==null?2:body.priority();
-        check(priority>=1 && priority<=3,"Ưu tiên từ 1 đến 3.");
-        if(FINANCE.contains(kind)) check(amount>0 && amount<=999999999999L,"Nhập số tiền dương tối đa 12 chữ số.");
-        if(kind.equals("GOAL") && old!=null) check(amount>=old.progress(),"Mục tiêu thấp hơn số tiền đã tích lũy.");
+        check(priority>=1 && priority<=3,PersonalItemMessages.UU_TIEN_TU_1_DEN);
+        if(FINANCE.contains(kind)) check(amount>0 && amount<=999999999999L,PersonalItemMessages.NHAP_SO_TIEN_DUONG_TOI);
+        if(kind.equals("GOAL") && old!=null) check(amount>=old.progress(),PersonalItemMessages.MUC_TIEU_THAP_HON_SO);
         if(kind.equals("BILL") && old!=null && old.logged())
-            check(amount==old.amount(),"Hoàn tác thanh toán tháng này trước khi đổi số tiền.");
-        if(kind.equals("BILL")) check(body.cycleDay()!=null && body.cycleDay()>=1 && body.cycleDay()<=31,"Ngày thanh toán từ 1 đến 31.");
-        if(kind.equals("HABIT") && body.cycleDay()!=null) check(body.cycleDay()>=0 && body.cycleDay()<=23,"Giờ nhắc từ 0 đến 23.");
-        if(body.due()!=null) check(body.due().getYear()>=1 && body.due().getYear()<=9999,"Ngày không hợp lệ.");
+            check(amount==old.amount(),PersonalItemMessages.HOAN_TAC_THANH_TOAN_THANG);
+        if(kind.equals("BILL")) check(body.cycleDay()!=null && body.cycleDay()>=1 && body.cycleDay()<=31,PersonalItemMessages.NGAY_THANH_TOAN_TU_1);
+        if(kind.equals("HABIT") && body.cycleDay()!=null) check(body.cycleDay()>=0 && body.cycleDay()<=23,PersonalItemMessages.GIO_NHAC_TU_0_DEN);
+        if(body.due()!=null) check(body.due().getYear()>=1 && body.due().getYear()<=9999,PersonalItemMessages.NGAY_KHONG_HOP_LE);
         if(kind.equals("TASK")) {
-            check(body.parent()!=null && get(uid,body.parent()).kind().equals("PROJECT"),"Chọn dự án hợp lệ.");
-            if(old!=null && old.stage().equals("DONE")) check(detail.lines().noneMatch(line->line.startsWith("[ ] ")),"Hãy mở lại việc trước khi thêm mục chưa xong.");
-            if(old!=null) check(Objects.equals(old.parent(),body.parent()),"Không đổi dự án của việc đã tạo.");
+            check(body.parent()!=null && get(uid,body.parent()).kind().equals("PROJECT"),PersonalItemMessages.CHON_DU_AN_HOP_LE);
+            if(old!=null && old.stage().equals("DONE")) check(detail.lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
+            if(old!=null) check(Objects.equals(old.parent(),body.parent()),PersonalItemMessages.KHONG_DOI_DU_AN_CUA);
             Long dep=body.blockedBy();
             Set<Long> visited=new HashSet<>();
             while(dep!=null) {
-                check(!dep.equals(id) && visited.add(dep),"Không thể tạo vòng phụ thuộc.");
+                check(!dep.equals(id) && visited.add(dep),PersonalItemMessages.KHONG_THE_TAO_VONG_PHU);
                 var task=get(uid,dep);
-                check(task.kind().equals("TASK") && Objects.equals(task.parent(),body.parent()),"Việc phụ thuộc phải cùng dự án.");
+                check(task.kind().equals("TASK") && Objects.equals(task.parent(),body.parent()),PersonalItemMessages.VIEC_PHU_THUOC_PHAI_CUNG);
                 dep=task.blockedBy();
             }
-        } else check(body.parent()==null && body.blockedBy()==null,"Chỉ công việc được gắn dự án.");
+        } else check(body.parent()==null && body.blockedBy()==null,PersonalItemMessages.CHI_CONG_VIEC_DUOC_GAN);
         if(!kind.equals("DOCUMENT")) {
             var others=db.queryForList("select title_enc from personal_item where user_id=? and kind=? and coalesce(parent_id,0)=? and id<>?",
                     String.class,uid,kind,Objects.requireNonNullElse(body.parent(),0L),Objects.requireNonNullElse(id,0L));
-            check(others.stream().map(crypto::decryptText).noneMatch(title::equalsIgnoreCase),"Tên đã tồn tại. Chọn mục cũ để sửa hoặc dùng tên khác.");
+            check(others.stream().map(crypto::decryptText).noneMatch(title::equalsIgnoreCase),PersonalItemMessages.TEN_DA_TON_TAI_CHON);
         }
         if(old!=null) cancel(uid,old.reminder()); 
         Long reminder=old!=null && old.stage().equals("DONE")?null:schedule(uid,kind,title,body.due(),body.cycleDay());
@@ -252,42 +249,42 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     public Item change(long uid,long id,long revision,String action,long amount) {
         guard.lockRow(uid);
         var item=get(uid,id);
-        check(revision==item.revision(),STALE);
+        check(revision==item.revision(),PersonalItemPatterns.STALE);
         if(FINANCE.contains(item.kind())) policy.check(uid);
         LocalDate now=today(uid);
         switch(action) {
             case "TODO","DOING","DONE" -> {
-                check(item.kind().equals("TASK"),"Đây không phải công việc.");
-                if(action.equals("DONE")) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),"Vẫn còn mục kiểm tra chưa xong.");
+                check(item.kind().equals("TASK"),PersonalItemMessages.DAY_KHONG_PHAI_CONG_VIEC);
+                if(action.equals("DONE")) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.VAN_CON_MUC_KIEM_TRA);
                 if(!action.equals("TODO") && item.blockedBy()!=null)
-                    check(get(uid,item.blockedBy()).stage().equals("DONE"),"Hãy hoàn thành việc phụ thuộc trước.");
+                    check(get(uid,item.blockedBy()).stage().equals("DONE"),PersonalItemMessages.HAY_HOAN_THANH_VIEC_PHU);
                 if(!action.equals("DONE")) check(db.queryForObject("select count(*) from personal_item where blocked_by=? and stage<>'TODO'",Long.class,id)==0,
-                        "Có việc phụ thuộc đã bắt đầu.");
+                        PersonalItemMessages.CO_VIEC_PHU_THUOC_DA);
                 Long reminder=item.reminder();
                 if(action.equals("DONE")) { cancel(uid,reminder);reminder=null; }
                 else if(item.stage().equals("DONE")) reminder=schedule(uid,item.kind(),item.title(),item.due(),null);
                 db.update("update personal_item set stage=?,reminder_id=? where id=? and user_id=?",action,reminder,id,uid);
             }
             case "PAY" -> {
-                check(item.kind().equals("BILL") && !item.logged(),"Hóa đơn đã thanh toán hoặc không hợp lệ.");
+                check(item.kind().equals("BILL") && !item.logged(),PersonalItemMessages.HOA_DON_DA_THANH_TOAN);
                 var period=now.withDayOfMonth(1);
                 db.update("insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period) values(?,?,?,?,false,?,?,?,?)",
                         uid,now,item.amount(),crypto.encryptText(item.title()),budgets.category(uid,item.title()),wallets.primary(uid),id,period);
                 db.update("insert into personal_event(item_id,event_day,kind,amount,period_key) values(?,?,'PAY',?,?)",id,now,item.amount(),period.toString());
             }
             case "LOG","UNLOG" -> {
-                check(item.kind().equals("HABIT"),"Chọn thói quen.");
+                check(item.kind().equals("HABIT"),PersonalItemMessages.CHON_THOI_QUEN);
                 if(action.equals("LOG") && !item.logged())
                     db.update("insert into personal_event(item_id,event_day,kind,amount,period_key) values(?,?,'LOG',1,?)",id,now,now.toString());
                 else if(action.equals("UNLOG")) db.update("delete from personal_event where item_id=? and period_key=?",id,now.toString());
             }
             case "ADD","WITHDRAW" -> {
-                check(item.kind().equals("GOAL") && amount>0 && amount<=999999999999L,"Kiểm tra số tiền tiết kiệm.");
+                check(item.kind().equals("GOAL") && amount>0 && amount<=999999999999L,PersonalItemMessages.KIEM_TRA_SO_TIEN_TIET);
                 long delta=action.equals("ADD")?amount:-amount;
-                check(item.progress()+delta>=0 && item.progress()+delta<=item.amount(),"Số dư quỹ phải nằm trong giới hạn mục tiêu.");
+                check(item.progress()+delta>=0 && item.progress()+delta<=item.amount(),PersonalItemMessages.SO_DU_QUY_PHAI_NAM);
                 db.update("insert into personal_event(item_id,event_day,kind,amount) values(?,?,?,?)",id,now,action,delta);
             }
-            default -> throw ApiException.badRequest("Thao tác không hợp lệ.");
+            default -> throw ApiException.badRequest(PersonalItemMessages.THAO_TAC_KHONG_HOP_LE);
         }
         db.update("update personal_item set revision=revision+1 where id=? and user_id=?",id,uid);
         return get(uid,id);
@@ -315,9 +312,9 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         guard.lockRow(uid);
         policy.check(uid);
         var bill=get(uid,id);
-        check(bill.kind().equals("BILL") && bill.revision()==revision && bill.logged(),STALE);
+        check(bill.kind().equals("BILL") && bill.revision()==revision && bill.logged(),PersonalItemPatterns.STALE);
         var period=today(uid).withDayOfMonth(1);
-        check(db.update("delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?",uid,id,period)==1,STALE);
+        check(db.update("delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?",uid,id,period)==1,PersonalItemPatterns.STALE);
         db.update("delete from personal_event where item_id=? and period_key=?",id,period.toString());
         db.update("update personal_item set revision=revision+1 where id=? and user_id=?",id,uid);
     }
@@ -327,12 +324,12 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     public Item toggle(long uid,long id,long revision,int line) {
         guard.lockRow(uid);
         var item=get(uid,id);
-        check(item.kind().equals("TASK") && item.revision()==revision,STALE);
-        check(!item.stage().equals("DONE"),"Hãy mở lại việc trước khi sửa danh sách.");
+        check(item.kind().equals("TASK") && item.revision()==revision,PersonalItemPatterns.STALE);
+        check(!item.stage().equals("DONE"),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC_2);
         String[] parts=item.detail().split("\\R",-1);
-        check(line>=0 && line<parts.length,"Dòng không hợp lệ.");
+        check(line>=0 && line<parts.length,PersonalItemMessages.DONG_KHONG_HOP_LE);
         String value=parts[line];
-        check(value.startsWith("[ ] ") || value.startsWith("[x] "),"Đây không phải mục kiểm tra.");
+        check(value.startsWith("[ ] ") || value.startsWith("[x] "),PersonalItemMessages.DAY_KHONG_PHAI_MUC_KIEM);
         parts[line]=(value.startsWith("[ ] ")?"[x] ":"[ ] ")+value.substring(4);
         db.update("update personal_item set detail_enc=?,revision=revision+1 where user_id=? and id=?",crypto.encryptText(String.join("\n",parts)),uid,id);
         return get(uid,id);
@@ -343,10 +340,10 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     public void remove(long uid,long id,long revision) {
         guard.lockRow(uid);
         var item=get(uid,id);
-        check(item.revision()==revision,STALE);
+        check(item.revision()==revision,PersonalItemPatterns.STALE);
         if(FINANCE.contains(item.kind())) policy.check(uid);
         check(db.queryForObject("select count(*) from personal_item where parent_id=? or blocked_by=?",Long.class,id,id)==0,
-                "Còn công việc con hoặc phụ thuộc. Hãy xử lý các việc đó trước.");
+                PersonalItemMessages.CON_CONG_VIEC_HOAC_PHU);
         cancel(uid,item.reminder());
         db.update("delete from personal_context where user_id=? and item_id=?",uid,id);
         db.update("delete from personal_item where user_id=? and id=?",uid,id);

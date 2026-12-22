@@ -11,6 +11,8 @@ import org.springframework.web.util.UriComponentsBuilder;
 import vn.botnhacviec.channel.zalo.ZaloApiClient;
 import vn.botnhacviec.channel.zalo.ZaloApiException;
 import vn.botnhacviec.channel.zalo.ZaloConfig;
+import vn.botnhacviec.channel.zalo.constants.ZaloOAuthApiMessages;
+import vn.botnhacviec.channel.zalo.constants.ZaloOAuthApiPatterns;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
@@ -35,7 +37,6 @@ import java.util.concurrent.ConcurrentHashMap;
 @Conditional(ZaloConfig.OnZaloActive.class)
 public class ZaloOAuthController {
 
-    public static final String CALLBACK = "/zalo/oauth/callback";
     private static final Duration STATE_TTL = Duration.ofMinutes(10);
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -62,7 +63,7 @@ public class ZaloOAuthController {
         if (admin == null || admin.length() < 16 || key == null
                 || !MessageDigest.isEqual(admin.getBytes(StandardCharsets.UTF_8), key.getBytes(StandardCharsets.UTF_8))) {
             return ResponseEntity.status(403).contentType(MediaType.TEXT_PLAIN)
-                    .body("Sai khóa quản trị (APP_ADMIN_KEY phải dài tối thiểu 16 ký tự).");
+                    .body(ZaloOAuthApiMessages.SAI_KHOA_QUAN_TRI_APP);
         }
         Instant now = time.now();
         pending.values().removeIf(p -> p.expires().isBefore(now));
@@ -71,25 +72,25 @@ public class ZaloOAuthController {
         pending.put(state, new Pending(verifier, now.plus(STATE_TTL)));
         URI uri = UriComponentsBuilder.fromUriString(props.zalo().oauthUrl() + "/v4/oa/permission")
                 .queryParam("app_id", props.zalo().appId())
-                .queryParam("redirect_uri", props.baseUrl().replaceAll("/+$", "") + CALLBACK)
+                .queryParam("redirect_uri", props.baseUrl().replaceAll("/+$", "") + ZaloOAuthApiPatterns.CALLBACK)
                 .queryParam("code_challenge", challenge(verifier))
                 .queryParam("state", state)
                 .encode().build().toUri();
         return ResponseEntity.status(302).header(HttpHeaders.LOCATION, uri.toString()).build();
     }
 
-    @GetMapping(CALLBACK)
+    @GetMapping(ZaloOAuthApiPatterns.CALLBACK)
     public ResponseEntity<String> callback(@RequestParam(value = "code", required = false) String code,
                                            @RequestParam(value = "state", required = false) String state) {
         Pending p = state == null ? null : pending.remove(state);
         if (code == null || p == null || p.expires().isBefore(time.now())) {
-            return text(400, "Yêu cầu không hợp lệ hoặc đã hết hạn. Mở lại /zalo/oauth/start.");
+            return text(400, ZaloOAuthApiMessages.YEU_CAU_KHONG_HOP_LE);
         }
         try {
             tokens.store(api.exchangeCode(code, p.verifier()));
-            return text(200, "✅ Đã kết nối Zalo OA. Bạn có thể đóng trang này.");
+            return text(200, ZaloOAuthApiMessages.DA_KET_NOI_ZALO_OA);
         } catch (ZaloApiException e) {
-            return text(502, "❌ Không lấy được token từ Zalo: " + e.getMessage());
+            return text(502, ZaloOAuthApiMessages.KHONG_LAY_DUOC_TOKEN_TU.formatted(e.getMessage()));
         }
     }
 

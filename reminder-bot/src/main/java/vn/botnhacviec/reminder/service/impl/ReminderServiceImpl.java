@@ -7,6 +7,8 @@ import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.reminder.constants.ReminderConstants;
+import vn.botnhacviec.reminder.constants.ReminderMessages;
+import vn.botnhacviec.reminder.constants.ReminderPatterns;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.reminder.service.ReminderService;
@@ -24,7 +26,6 @@ import java.util.Optional;
 @Service
 public class ReminderServiceImpl implements ReminderService {
 
-    private static final String DEFAULT_CONTENT = "Nhắc nhở";
 
     private final ReminderRepository reminders;
     private final TimeProvider time;
@@ -47,7 +48,7 @@ public class ReminderServiceImpl implements ReminderService {
     @Transactional
     public CreateOutcome create(UserContext ctx,ParseResult parsed,String sourceText,Long debtId) {
         if (!parsed.ok()) {
-            throw new IllegalArgumentException("ParseResult có lỗi: " + parsed.error());
+            throw new IllegalArgumentException(ReminderMessages.PARSERESULT_CO_LOI.formatted(parsed.error()));
         }
         Instant now = time.now();
         Optional<String> limit = checkLimits(ctx, parsed.recurrence() != null, now);
@@ -78,11 +79,11 @@ public class ReminderServiceImpl implements ReminderService {
         }
         Long uid = ctx.user().getId();
         if (reminders.countByUserIdAndStatus(uid, Reminder.Status.PENDING) >= b.freePendingReminders()) {
-            return Optional.of("Gói miễn phí giữ tối đa " + b.freePendingReminders() + " nhắc đang chờ.");
+            return Optional.of(ReminderMessages.GOI_MIEN_PHI_GIU_TOI.formatted(b.freePendingReminders()));
         }
         if (recurring && reminders.countByUserIdAndStatusAndRecurrenceIsNotNull(uid, Reminder.Status.PENDING)
                 >= b.freeRecurringReminders()) {
-            return Optional.of("Gói miễn phí có tối đa " + b.freeRecurringReminders() + " nhắc lặp lại.");
+            return Optional.of(ReminderMessages.GOI_MIEN_PHI_CO_TOI.formatted(b.freeRecurringReminders()));
         }
         return Optional.empty();
     }
@@ -319,7 +320,7 @@ public class ReminderServiceImpl implements ReminderService {
 
     public static String cleanContent(String s) {
         if (s == null || s.isBlank()) {
-            return DEFAULT_CONTENT;
+            return ReminderPatterns.DEFAULT_CONTENT;
         }
         String t = s.strip();
         t = Character.toUpperCase(t.charAt(0)) + t.substring(1);

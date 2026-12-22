@@ -6,6 +6,7 @@ import vn.botnhacviec.expense.service.FinanceContextService.State;
 import java.time.LocalDate;
 import java.util.*;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 /** Monthly limits include personal and trip expenses. Principal repayments are separate. */

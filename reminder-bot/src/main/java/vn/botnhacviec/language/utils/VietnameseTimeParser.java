@@ -1,5 +1,8 @@
 package vn.botnhacviec.language.utils;
 
+import vn.botnhacviec.language.constants.TimeWordsPatterns;
+import vn.botnhacviec.language.constants.VietnameseTimeParserMessages;
+import vn.botnhacviec.language.constants.VietnameseTimeParserPatterns;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 
@@ -36,91 +39,47 @@ import java.util.regex.Pattern;
  */
 public class VietnameseTimeParser {
 
-    // Ranh giới từ: trước/sau không phải chữ hoặc số
-    private static final String B = "(?<![\\p{L}\\d])";
-    private static final String E = "(?![\\p{L}\\d])";
-    private static final String PERIOD = "(sang|trua|chieu|toi|dem|khuya)";
 
-    private static final String WD = "(?:thu\\s*([2-7])|thu\\s+(hai|ba|tu|nam|sau|bay)|t([2-7])|(chu\\s*nhat|cn))";
-    private static final Pattern WD_TOKEN = Pattern.compile(B + WD + E);
-    private static final Pattern WD_NEXT = Pattern.compile(
-            "(?:\\s*[,&/\\-]\\s*|\\s+va\\s+|\\s+)(?:" + B + WD + E + "|" + B + "([2-7])(?!\\d|:|\\s*(?:gio|h|g)(?![\\p{L}]))" + E + "|(?<=[ ,])(?:(hai|ba|tu|nam|sau|bay))"+E+")");
 
-    private static final Pattern REMIND_BEFORE_1 = Pattern.compile(B + "nhac\\s+truoc\\s+(\\d{1,3})\\s*(phut|p|tieng|gio|h|ngay|tuan)" + E);
-    private static final Pattern REMIND_BEFORE_2 = Pattern.compile(B + "truoc\\s+(\\d{1,3})\\s*(phut|tieng|ngay|tuan)" + E);
 
-    private static final Pattern REL_SAU = Pattern.compile(B + "sau\\s+(\\d{1,3})\\s*(phut|p|tieng|gio|h|ngay|tuan|thang)(\\s+ruoi)?(?:\\s+nua)?" + E);
-    private static final Pattern REL_COMBINED = Pattern.compile(B+"(sau )?(\\d{1,3}) *(?:tieng|gio|h) *(\\d{1,2}) *(?:phut|p)?( nua|nua)?"+E);
-    private static final Pattern INTERVAL = Pattern.compile(B+"(?:cu|moi|cach) (\\d{1,4}) *(phut|p|tieng|gio|h|ngay|tuan)(?: (?:mot lan|1 lan))?"+E);
-    private static final Pattern YEARLY = Pattern.compile(B+"(?:moi|hang) nam(?: vao)?"+E);
-    private static final Pattern START_ON = Pattern.compile(B+"(?:bat dau |ke )?tu (?:ngay )?(mai|hom nay|ngay kia|\\d{1,2}/\\d{1,2}(?:/\\d{4})?)"+E);
-    private static final Pattern REL_NUA = Pattern.compile(B + "(\\d{1,3})\\s*(phut|p|tieng|gio|h|ngay|tuan|thang)(\\s+ruoi)?\\s+nua" + E);
-    private static final Pattern REL_HALF = Pattern.compile(B + "(?:sau\\s+nua\\s+(?:tieng|gio)(?:\\s+nua)?|nua\\s+(?:tieng|gio)\\s+nua)" + E);
 
-    private static final Pattern MONTHLY_1 = Pattern.compile(B + "ngay\\s+(\\d{1,2})\\s+(hang|moi)\\s+thang" + E);
-    private static final Pattern MONTHLY_2 = Pattern.compile(B + "(hang|moi)\\s+thang(?:\\s+vao)?\\s+ngay\\s+(\\d{1,2})" + E);
-    private static final Pattern MONTHLY_3 = Pattern.compile(B + "(hang|moi)\\s+thang" + E);
-    private static final Pattern DAILY = Pattern.compile(B + "(?:(hang|moi)\\s+ngay|ngay\\s+nao\\s+cung|(hang|moi)\\s+(?:buoi\\s+)?" + PERIOD + ")" + E);
-    private static final Pattern WEEKLY_ALONE = Pattern.compile(B + "(hang|moi)\\s+tuan" + E);
-    private static final Pattern WEEKLY_PREFIX = Pattern.compile(B + "(?:vao\\s+)?(moi|cac)\\s+$");
-    private static final Pattern WEEKLY_SUFFIX = Pattern.compile("\\s+(hang|moi)\\s+tuan" + E);
 
-    private static final Pattern DATE_TEXT = Pattern.compile(B + "(?:ngay\\s+)?(\\d{1,2})\\s+thang\\s+(\\d{1,2})(?:\\s+nam\\s+(\\d{4}))?" + E);
-    private static final Pattern DATE_SLASH = Pattern.compile(B + "(?:ngay\\s+)?(\\d{1,2})\\s*[/\\-]\\s*(\\d{1,2})(?:\\s*[/\\-]\\s*(\\d{4}|\\d{2}))?" + E);
-    private static final Pattern DAY_ONLY = Pattern.compile(B + "ngay\\s+(\\d{1,2})" + E);
-    private static final Pattern WD_MODIFIER = Pattern.compile("\\s+(tuan\\s+sau\\s+nua|tuan\\s+sau|tuan\\s+toi|tuan\\s+nay|nay)" + E);
-    private static final Pattern DAY_WORD = Pattern.compile(
-            B + "(?:(?:buoi\\s+)?" + PERIOD + "\\s+)?(hom\\s+nay|bua\\s+nay|ngay\\s+mai|ngay\\s+kia|mai|mot|nay)" + E);
-    private static final Pattern WEEKEND = Pattern.compile(B + "cuoi\\s+tuan(?:\\s+(nay|sau|toi))?" + E);
-    private static final Pattern NEXT_WEEK = Pattern.compile(B + "tuan\\s+(sau|toi)" + E);
 
-    private static final Pattern TIME_KEM = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)\\s*kem\\s*(\\d{1,2})(?:\\s*(?:phut|p))?" + E);
-    private static final Pattern TIME_RUOI = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)\\s*ruoi" + E);
-    private static final Pattern TIME_COLON = Pattern.compile(B + "(\\d{1,2}):(\\d{2})" + E);
-    private static final Pattern TIME_HM = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)(?:\\s*(\\d{1,2})(?:\\s*(?:phut|p))?)?" + E);
-    private static final Pattern TIME_LUC = Pattern.compile(B + "luc\\s+(\\d{1,2})" + E);
-    private static final String SLOT = "(\\d{1,2})(?:h|g| gio|:)(\\d{1,2})?(?: "+PERIOD+")?";
-    private static final Pattern SLOT_LIST = Pattern.compile(B+SLOT+"(?: *(?:,|va|&) *"+SLOT+")+"+E);
-    private static final Pattern SLOT_ITEM = Pattern.compile(SLOT);
-    private static final Pattern PERIOD_AFTER = Pattern.compile("\\s*(?:buoi\\s+)?" + PERIOD + E);
-    private static final Pattern PERIOD_BEFORE = Pattern.compile(B + "(?:buoi\\s+)?" + PERIOD + "(?:\\s+luc)?\\s*$");
-    private static final Pattern PERIOD_ALONE = Pattern.compile(B + "(?:buoi\\s+)?" + PERIOD + E);
 
-    private static final Pattern WORD = Pattern.compile("\\s*(\\p{L}+)");
 
     /** Dạng có dấu đúng của các từ dễ nhầm (khi người dùng gõ có dấu). */
     private static final Map<String, List<String>> ACCENTED = Map.of(
-            "sang", List.of("sáng"),
-            "trua", List.of("trưa"),
-            "chieu", List.of("chiều"),
-            "toi", List.of("tối"),
-            "dem", List.of("đêm"),
+            "sang", List.of(VietnameseTimeParserMessages.SANG),
+            "trua", List.of(VietnameseTimeParserMessages.TRUA),
+            "chieu", List.of(VietnameseTimeParserMessages.CHIEU),
+            "toi", List.of(VietnameseTimeParserMessages.TOI),
+            "dem", List.of(VietnameseTimeParserMessages.DEM),
             "khuya", List.of("khuya"),
-            "moi", List.of("mỗi"),
-            "cac", List.of("các"),
-            "mot", List.of("mốt"),
-            "hang", List.of("hàng", "hằng"));
+            "moi", List.of(VietnameseTimeParserMessages.MOI),
+            "cac", List.of(VietnameseTimeParserMessages.CAC),
+            "mot", List.of(VietnameseTimeParserMessages.MOT),
+            "hang", List.of(VietnameseTimeParserMessages.HANG, VietnameseTimeParserMessages.HANG_2));
 
     /** Từ mở đầu câu kiểu "nhắc tôi…", "nhớ giùm mình…" (khóa = không dấu, giá trị = dạng có dấu hợp lệ). */
     private static final Map<String, List<String>> PREFIX_FIRST = Map.of(
-            "nhac", List.of("nhắc"),
-            "nho", List.of("nhớ"));
+            "nhac", List.of(VietnameseTimeParserMessages.NHAC),
+            "nho", List.of(VietnameseTimeParserMessages.NHO));
     private static final Map<String, List<String>> PREFIX_NEXT = Map.of(
-            "nho", List.of("nhở", "nhớ"),
-            "toi", List.of("tôi"),
-            "minh", List.of("mình"),
-            "giup", List.of("giúp"),
-            "gium", List.of("giùm"),
-            "ho", List.of("hộ"),
+            "nho", List.of(VietnameseTimeParserMessages.NHO_2, VietnameseTimeParserMessages.NHO),
+            "toi", List.of(VietnameseTimeParserMessages.TOI_2),
+            "minh", List.of(VietnameseTimeParserMessages.MINH),
+            "giup", List.of(VietnameseTimeParserMessages.GIUP),
+            "gium", List.of(VietnameseTimeParserMessages.GIUM),
+            "ho", List.of(VietnameseTimeParserMessages.HO),
             "tui", List.of("tui"),
             "em", List.of("em"),
-            "voi", List.of("với"));
+            "voi", List.of(VietnameseTimeParserMessages.VOI));
 
     private static final List<String> LEADING_FILLER = List.of(
-            "nhắc nhở", "nhắc", "nhac nho", "nhac", "nhớ", "nho", "giúp", "giup", "hộ", "ho",
-            "tôi", "toi", "mình", "minh", "tui", "lúc", "luc", "là", "la", "để", "de", "rằng", "rang", "nhé", "nhe", "nha");
+            VietnameseTimeParserMessages.NHAC_NHO, VietnameseTimeParserMessages.NHAC, "nhac nho", "nhac", VietnameseTimeParserMessages.NHO, "nho", VietnameseTimeParserMessages.GIUP, "giup", VietnameseTimeParserMessages.HO, "ho",
+            VietnameseTimeParserMessages.TOI_2, "toi", VietnameseTimeParserMessages.MINH, "minh", "tui", VietnameseTimeParserMessages.LUC, "luc", VietnameseTimeParserMessages.LA, "la", VietnameseTimeParserMessages.DE, "de", VietnameseTimeParserMessages.RANG, "rang", VietnameseTimeParserMessages.NHE, "nhe", "nha");
     private static final List<String> TRAILING_FILLER = List.of(
-            "vào lúc", "vao luc", "lúc", "luc", "vào", "vao", "nhé", "nhe", "nha", "nhá", "nhen", "và", "va");
+            VietnameseTimeParserMessages.VAO_LUC, "vao luc", VietnameseTimeParserMessages.LUC, "luc", VietnameseTimeParserMessages.VAO, "vao", VietnameseTimeParserMessages.NHE, "nhe", "nha", VietnameseTimeParserMessages.NHA, "nhen", VietnameseTimeParserMessages.VA, "va");
 
     public enum Period {
         SANG(LocalTime.of(8, 0)), TRUA(LocalTime.of(12, 0)), CHIEU(LocalTime.of(14, 0)),
@@ -158,12 +117,12 @@ public class VietnameseTimeParser {
             var rule = Recurrence.lunar(lunar.day(), lunar.month(), first.eventAt().toLocalTime());
             return new ParseResult(rule.nextAfter(now), rule, first.remindBefore(), first.content(), first.timeDefaulted(), null);
         }
-        var weeks = TimeWords.EVERY_WEEKS.matcher(TextNormalizer.nfc(input));
+        var weeks = TimeWordsPatterns.EVERY_WEEKS.matcher(TextNormalizer.nfc(input));
         if (weeks.find()) {
             // "cách tuần thứ 6": lần đầu theo ngày trong câu, sau đó cách đúng số tuần
-            String rest = (input.substring(0, weeks.start()) + " " + input.substring(weeks.end())).replaceAll("(?iuU)\\b(?:mỗi|hàng tuần|hằng tuần|vào)\\b", " ").replaceAll("\\s+", " ").strip();
+            String rest = VietnameseTimeParserPatterns.MOI_HANG_TUAN_VAO.matcher((input.substring(0, weeks.start()) + " " + input.substring(weeks.end()))).replaceAll(" ").replaceAll("\\s+", " ").strip();
             ParseResult first = parse(rest, now);
-            if (first.ok() && first.recurrence() == null && Pattern.compile("(?iuU)\\b(?:thứ|t[2-7]|chủ nhật|cn|mai|mốt|hôm nay|ngày)\\b").matcher(rest).find())
+            if (first.ok() && first.recurrence() == null && VietnameseTimeParserPatterns.THU_CHU_NHAT_CN.matcher(rest).find())
                 return new ParseResult(first.eventAt(), Recurrence.interval(first.eventAt(), TimeWords.weeks(weeks.toMatchResult()) * 10080),
                         first.remindBefore(), first.content(), first.timeDefaulted(), null);
         }
@@ -173,9 +132,9 @@ public class VietnameseTimeParser {
 
         // 1. Nhắc trước
         Duration before = null;
-        MatchResult m = c.find(REMIND_BEFORE_1, x -> true);
+        MatchResult m = c.find(VietnameseTimeParserPatterns.REMIND_BEFORE_1, x -> true);
         if (m == null) {
-            m = c.find(REMIND_BEFORE_2, x -> true);
+            m = c.find(VietnameseTimeParserPatterns.REMIND_BEFORE_2, x -> true);
         }
         if (m != null) {
             before = toDuration(Integer.parseInt(m.group(1)), m.group(2));
@@ -185,24 +144,24 @@ public class VietnameseTimeParser {
         int interval=0;
         LocalDate starts=null;
         java.time.MonthDay annual=null;
-        m=c.find(INTERVAL, x -> true);
+        m=c.find(VietnameseTimeParserPatterns.INTERVAL, x -> true);
         if(m!=null) {
             interval=Math.toIntExact(toDuration(Integer.parseInt(m.group(1)),m.group(2)).toMinutes());
             if(interval<=0 || before!=null && before.toMinutes()>=interval) return invalid(c);
             c.use(m);
         }
-        m=c.find(YEARLY,x->!c.accented || c.lower.substring(x.start(),x.end()).matches("(?:hàng|hằng|mỗi) năm.*"));
+        m=c.find(VietnameseTimeParserPatterns.YEARLY,x->!c.accented || VietnameseTimeParserPatterns.HANG_MOI_NAM.matcher(c.lower.substring(x.start(),x.end())).matches());
         if(m!=null) {
             c.use(m);
-            var md=c.find(DATE_SLASH,x->true);
-            if(md==null) md=c.find(DATE_TEXT,x->true);
+            var md=c.find(VietnameseTimeParserPatterns.DATE_SLASH,x->true);
+            if(md==null) md=c.find(VietnameseTimeParserPatterns.DATE_TEXT,x->true);
             if(md==null || md.group(3)!=null || interval>0) return invalid(c);
             try {
                 annual=java.time.MonthDay.of(Integer.parseInt(md.group(2)), Integer.parseInt(md.group(1)));
             } catch (DateTimeException ex) { return invalid(c); }
             c.use(md);
         }
-        m=c.find(START_ON,x->true);
+        m=c.find(VietnameseTimeParserPatterns.START_ON,x->true);
         if(m!=null) {
             String[] parts=m.group(1).split("/");
             starts=switch(m.group(1)) {
@@ -221,19 +180,19 @@ public class VietnameseTimeParser {
         LocalDateTime exact = null;
         LocalDate date = null;
         boolean weekdayImplicit = false;
-        m=c.find(REL_COMBINED, x->x.group(1)!=null ? relativeAfter(c,x) : x.group(4)!=null);
+        m=c.find(VietnameseTimeParserPatterns.REL_COMBINED, x->x.group(1)!=null ? relativeAfter(c,x) : x.group(4)!=null);
         if (m!=null) {
             int minutes=Integer.parseInt(m.group(3));
             if(minutes>=60) return invalid(c);
             exact=now.plusHours(Integer.parseInt(m.group(2))).plusMinutes(minutes);
             c.use(m);
-        } else if ((m = c.find(REL_HALF, x -> true)) != null) {
+        } else if ((m = c.find(VietnameseTimeParserPatterns.REL_HALF, x -> true)) != null) {
             exact = now.plusMinutes(30);
             c.use(m);
         } else {
-            m = c.find(REL_SAU, x -> relativeAfter(c,x));
+            m = c.find(VietnameseTimeParserPatterns.REL_SAU, x -> relativeAfter(c,x));
             if (m == null) {
-                m = c.find(REL_NUA, x -> true);
+                m = c.find(VietnameseTimeParserPatterns.REL_NUA, x -> true);
             }
             if (m != null) {
                 int n = Integer.parseInt(m.group(1));
@@ -259,11 +218,11 @@ public class VietnameseTimeParser {
         Period period = null;
 
         if (exact == null && freq == null) {
-            m = c.find(MONTHLY_1, x -> c.accentOk(x, 2));
+            m = c.find(VietnameseTimeParserPatterns.MONTHLY_1, x -> c.accentOk(x, 2));
             if (m != null) {
                 monthDay = Integer.parseInt(m.group(1));
             } else {
-                m = c.find(MONTHLY_2, x -> c.accentOk(x, 1));
+                m = c.find(VietnameseTimeParserPatterns.MONTHLY_2, x -> c.accentOk(x, 1));
                 if (m != null) {
                     monthDay = Integer.parseInt(m.group(2));
                 }
@@ -274,7 +233,7 @@ public class VietnameseTimeParser {
                 c.use(m);
             } else {
                 monthDay = 0;
-                m = c.find(MONTHLY_3, x -> c.accentOk(x, 1));
+                m = c.find(VietnameseTimeParserPatterns.MONTHLY_3, x -> c.accentOk(x, 1));
                 if (m != null) {
                     freq = Recurrence.Freq.MONTHLY;
                     monthDay = today.getDayOfMonth();
@@ -283,7 +242,7 @@ public class VietnameseTimeParser {
             }
 
             if (freq == null) {
-                m = c.find(DAILY, x -> c.accentOk(x, 1) && c.accentOk(x, 2) && c.accentOk(x, 3));
+                m = c.find(VietnameseTimeParserPatterns.DAILY, x -> c.accentOk(x, 1) && c.accentOk(x, 2) && c.accentOk(x, 3));
                 if (m != null) {
                     freq = Recurrence.Freq.DAILY;
                     if (m.group(3) != null) {
@@ -299,13 +258,13 @@ public class VietnameseTimeParser {
                     boolean recurring = list.days.size() > 1;
                     int start = list.start;
                     int end = list.end;
-                    Matcher pre = WEEKLY_PREFIX.matcher(c.folded).region(0, start)
+                    Matcher pre = VietnameseTimeParserPatterns.WEEKLY_PREFIX.matcher(c.folded).region(0, start)
                             .useTransparentBounds(true).useAnchoringBounds(true);
                     if (pre.find() && c.isFree(pre.start(), start) && c.accentOk(pre.toMatchResult(), 1)) {
                         recurring = true;
                         start = pre.start();
                     }
-                    Matcher suf = WEEKLY_SUFFIX.matcher(c.folded).region(end, c.folded.length())
+                    Matcher suf = VietnameseTimeParserPatterns.WEEKLY_SUFFIX.matcher(c.folded).region(end, c.folded.length())
                             .useTransparentBounds(true);
                     if (suf.lookingAt() && c.isFree(end, suf.end()) && c.accentOk(suf.toMatchResult(), 1)) {
                         recurring = true;
@@ -319,7 +278,7 @@ public class VietnameseTimeParser {
                 }
             }
             if (freq == null) {
-                m = c.find(WEEKLY_ALONE, x -> c.accentOk(x, 1));
+                m = c.find(VietnameseTimeParserPatterns.WEEKLY_ALONE, x -> c.accentOk(x, 1));
                 if (m != null) {
                     freq = Recurrence.Freq.WEEKLY;
                     days.add(today.getDayOfWeek());
@@ -331,9 +290,9 @@ public class VietnameseTimeParser {
         if(starts!=null && freq==null && date==null) date=starts;
         // 4. Ngày cụ thể
         if (exact == null && freq == null && date == null) {
-            m = c.find(DATE_TEXT, x -> true);
+            m = c.find(VietnameseTimeParserPatterns.DATE_TEXT, x -> true);
             if (m == null) {
-                m = c.find(DATE_SLASH, x -> true);
+                m = c.find(VietnameseTimeParserPatterns.DATE_SLASH, x -> true);
             }
             if (m != null) {
                 int d = Integer.parseInt(m.group(1));
@@ -360,7 +319,7 @@ public class VietnameseTimeParser {
             }
         }
         if (exact == null && freq == null && date == null) {
-            m = c.find(DAY_ONLY, x -> true);
+            m = c.find(VietnameseTimeParserPatterns.DAY_ONLY, x -> true);
             if (m != null) {
                 int d = Integer.parseInt(m.group(1));
                 if(d==0 || d>31) return invalid(c);
@@ -384,11 +343,11 @@ public class VietnameseTimeParser {
 
         // 5. Thứ trong tuần (một ngày)
         if (exact == null && freq == null && date == null) {
-            m = c.find(WD_TOKEN, x -> weekdayAccentOk(c, x.start(), x.end()));
+            m = c.find(VietnameseTimeParserPatterns.WD_TOKEN, x -> weekdayAccentOk(c, x.start(), x.end()));
             if (m != null) {
                 DayOfWeek dow = weekday(m, 0);
                 int end = m.end();
-                Matcher mod = WD_MODIFIER.matcher(c.folded).region(end, c.folded.length()).useTransparentBounds(true);
+                Matcher mod = VietnameseTimeParserPatterns.WD_MODIFIER.matcher(c.folded).region(end, c.folded.length()).useTransparentBounds(true);
                 String modifier = null;
                 if (mod.lookingAt() && c.isFree(end, mod.end())) {
                     modifier = mod.group(1).replaceAll("\\s+", " ");
@@ -413,10 +372,10 @@ public class VietnameseTimeParser {
 
         // 6. hôm nay / mai / ngày kia / mốt / tối nay …
         if (exact == null && freq == null && date == null) {
-            m = c.find(DAY_WORD, x -> {
+            m = c.find(VietnameseTimeParserPatterns.DAY_WORD, x -> {
                 String word = x.group(2).replaceAll("\\s+", " ");
                 if (word.equals("mai") && c.original.startsWith("Mai",x.start(2))
-                        && c.folded.substring(0,x.start(2)).matches("(?s).*\\b(?:goi|cho|gap|chi|ban|co|em|don|voi|cua)\\s+$")) return false;
+                        && VietnameseTimeParserPatterns.GOI_CHO_GAP_CHI.matcher(c.folded.substring(0,x.start(2))).matches()) return false;
                 if (x.group(1) != null && !c.accentOk(x, 1)) {
                     return false;
                 }
@@ -444,7 +403,7 @@ public class VietnameseTimeParser {
 
         // 7. cuối tuần / tuần sau
         if (exact == null && freq == null && date == null) {
-            m = c.find(WEEKEND, x -> true);
+            m = c.find(VietnameseTimeParserPatterns.WEEKEND, x -> true);
             if (m != null) {
                 LocalDate sat = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
                 if (today.getDayOfWeek() == DayOfWeek.SUNDAY) {
@@ -453,7 +412,7 @@ public class VietnameseTimeParser {
                 date = m.group(1) != null && !m.group(1).equals("nay") ? sat.plusWeeks(1) : sat;
                 c.use(m);
             } else {
-                m = c.find(NEXT_WEEK, x -> true);
+                m = c.find(VietnameseTimeParserPatterns.NEXT_WEEK, x -> true);
                 if (m != null) {
                     date = today.plusWeeks(1);
                     c.use(m);
@@ -463,10 +422,10 @@ public class VietnameseTimeParser {
 
         // 8. Giờ
         List<LocalTime> slots=new java.util.ArrayList<>();
-        m=c.find(SLOT_LIST,x->true);
+        m=c.find(VietnameseTimeParserPatterns.SLOT_LIST,x->true);
         if(m!=null) {
             if(freq!=Recurrence.Freq.DAILY || period!=null) return invalid(c);
-            var items=SLOT_ITEM.matcher(m.group());
+            var items=VietnameseTimeParserPatterns.SLOT_ITEM.matcher(m.group());
             while(items.find()) {
                 String minutes=items.group(2)==null?"0":items.group(2);
                 if(!validHm(items.group(1),minutes)) return invalid(c);
@@ -479,7 +438,7 @@ public class VietnameseTimeParser {
         int minute = 0;
         if (exact == null) {
             MatchResult t;
-            if ((t = c.find(TIME_KEM, x -> validHm(x.group(1), x.group(2)))) != null) {
+            if ((t = c.find(VietnameseTimeParserPatterns.TIME_KEM, x -> validHm(x.group(1), x.group(2)))) != null) {
                 int h = Integer.parseInt(t.group(1));
                 int k = Integer.parseInt(t.group(2));
                 hour = (h + 23) % 24;
@@ -488,16 +447,16 @@ public class VietnameseTimeParser {
                     hour = h;
                     minute = 0;
                 }
-            } else if ((t = c.find(TIME_RUOI, x -> validHm(x.group(1), "0"))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_RUOI, x -> validHm(x.group(1), "0"))) != null) {
                 hour = Integer.parseInt(t.group(1));
                 minute = 30;
-            } else if ((t = c.find(TIME_COLON, x -> validHm(x.group(1), x.group(2)))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_COLON, x -> validHm(x.group(1), x.group(2)))) != null) {
                 hour = Integer.parseInt(t.group(1));
                 minute = Integer.parseInt(t.group(2));
-            } else if ((t = c.find(TIME_HM, x -> validHm(x.group(1), x.group(2) == null ? "0" : x.group(2)))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_HM, x -> validHm(x.group(1), x.group(2) == null ? "0" : x.group(2)))) != null) {
                 hour = Integer.parseInt(t.group(1));
                 minute = t.group(2) == null ? 0 : Integer.parseInt(t.group(2));
-            } else if ((t = c.find(TIME_LUC, x -> validHm(x.group(1), "0"))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_LUC, x -> validHm(x.group(1), "0"))) != null) {
                 hour = Integer.parseInt(t.group(1));
             }
             if (t != null) {
@@ -509,8 +468,8 @@ public class VietnameseTimeParser {
 
         // 9. Buổi đứng riêng ("chiều thứ 6 3h") — chỉ khi gõ có dấu để tránh nhầm "sang"/"tôi"
         if (period == null && c.accented && exact == null) {
-            MatchResult p = c.find(PERIOD_ALONE, x -> c.accentOk(x, 1)
-                    && !c.folded.substring(0,x.start(1)).matches("(?s).*\\b(?:an|bua|com|do an|suat an)\\s+$"));
+            MatchResult p = c.find(VietnameseTimeParserPatterns.PERIOD_ALONE, x -> c.accentOk(x, 1)
+                    && !VietnameseTimeParserPatterns.AN_BUA_COM_DO.matcher(c.folded.substring(0,x.start(1))).matches());
             if (p != null) {
                 period = Period.of(p.group(1));
                 c.use(p);
@@ -518,9 +477,8 @@ public class VietnameseTimeParser {
         }
 
         String content = c.content();
-        if (c.find(TIME_HM,x->true)!=null || c.find(TIME_COLON,x->true)!=null ||
-                c.find(INTERVAL,x->true)!=null || freq!=null && ChatLanguage.fold(content)
-                    .matches(".*\\b(?:tru thu|tru chu nhat|den het|cho den|am lich|lich am)\\b.*")) return invalid(c);
+        if (c.find(VietnameseTimeParserPatterns.TIME_HM,x->true)!=null || c.find(VietnameseTimeParserPatterns.TIME_COLON,x->true)!=null ||
+                c.find(VietnameseTimeParserPatterns.INTERVAL,x->true)!=null || freq!=null && VietnameseTimeParserPatterns.TRU_THU_CHU_NHAT.matcher(ChatLanguage.fold(content)).matches()) return invalid(c);
         if(!slots.isEmpty()) {
             var rule=Recurrence.dailyAt(slots);
             if(rule.encode().length()>100 || hour>=0) return invalid(c);
@@ -596,12 +554,12 @@ public class VietnameseTimeParser {
 
     private static boolean relativeAfter(Ctx c, MatchResult m) {
         return c.lower.startsWith("sau",m.start()) &&
-                !c.lower.substring(0,m.start()).matches("(?s).*\\b(?:tuần|tuan|thứ|thu|tháng|thang|năm)\\s+$");
+                !VietnameseTimeParserPatterns.TUAN_THU_THANG_NAM.matcher(c.lower.substring(0,m.start())).matches();
     }
 
     /** Bỏ qua "nhắc tôi", "nhớ giùm mình"… ở đầu câu (để "tôi" không bị hiểu thành "tối"). */
     private static void markFillerPrefix(Ctx c) {
-        Matcher w = WORD.matcher(c.folded);
+        Matcher w = VietnameseTimeParserPatterns.WORD.matcher(c.folded);
         int pos = 0;
         int end = -1;
         boolean first = true;
@@ -626,20 +584,20 @@ public class VietnameseTimeParser {
     }
 
     private static WeekdayList findWeekdayList(Ctx c) {
-        MatchResult first = c.find(WD_TOKEN, x -> weekdayAccentOk(c, x.start(), x.end()));
+        MatchResult first = c.find(VietnameseTimeParserPatterns.WD_TOKEN, x -> weekdayAccentOk(c, x.start(), x.end()));
         if (first == null) {
             return null;
         }
         Set<DayOfWeek> days = EnumSet.of(weekday(first, 0));
         int end = first.end();
-        Matcher next = WD_NEXT.matcher(c.folded).useTransparentBounds(true);
+        Matcher next = VietnameseTimeParserPatterns.WD_NEXT.matcher(c.folded).useTransparentBounds(true);
         while (end < c.folded.length()) {
             next.region(end, c.folded.length());
             if (!next.lookingAt() || !c.isFree(end, next.end()) || !weekdayAccentOk(c, end, next.end())) {
                 break;
             }
             if (next.group(6) != null) {
-                if (!next.group().matches("(?s).*[,/&-].*|.*\\bva\\b.*")) break;
+                if (!VietnameseTimeParserPatterns.VA.matcher(next.group()).matches()) break;
                 days.add(DayOfWeek.of(List.of("hai","ba","tu","nam","sau","bay").indexOf(next.group(6))+1));
             } else if (next.group(5) != null) {
                 days.add(DayOfWeek.of(Integer.parseInt(next.group(5)) - 1));
@@ -663,10 +621,10 @@ public class VietnameseTimeParser {
             if (!boundary) {
                 continue;
             }
-            if (c.folded.startsWith("thu", i) && !c.lower.startsWith("thứ", i)) {
+            if (c.folded.startsWith("thu", i) && !c.lower.startsWith(VietnameseTimeParserMessages.THU, i)) {
                 return false;
             }
-            if (c.folded.startsWith("chu", i) && !c.lower.startsWith("chủ", i)) {
+            if (c.folded.startsWith("chu", i) && !c.lower.startsWith(VietnameseTimeParserMessages.CHU, i)) {
                 return false;
             }
         }
@@ -695,15 +653,15 @@ public class VietnameseTimeParser {
     }
 
     private static Period adjacentPeriod(Ctx c, int start, int end) {
-        Matcher after = PERIOD_AFTER.matcher(c.folded).region(end, c.folded.length()).useTransparentBounds(true);
+        Matcher after = VietnameseTimeParserPatterns.PERIOD_AFTER.matcher(c.folded).region(end, c.folded.length()).useTransparentBounds(true);
         if (after.lookingAt() && c.isFree(end, after.end()) && c.accentOk(after.toMatchResult(), 1)) {
             c.use(end, after.end());
             return Period.of(after.group(1));
         }
-        Matcher bef = PERIOD_BEFORE.matcher(c.folded).region(0, start)
+        Matcher bef = VietnameseTimeParserPatterns.PERIOD_BEFORE.matcher(c.folded).region(0, start)
                 .useTransparentBounds(true).useAnchoringBounds(true);
         if (bef.find() && c.isFree(bef.start(), start) && c.accentOk(bef.toMatchResult(), 1)) {
-            if (!c.folded.substring(0,bef.start(1)).matches("(?s).*\\b(?:an|bua|com|do an|suat an)\\s+$"))
+            if (!VietnameseTimeParserPatterns.AN_BUA_COM_DO.matcher(c.folded.substring(0,bef.start(1))).matches())
                 c.use(bef.start(), start);
             return Period.of(bef.group(1));
         }
@@ -858,7 +816,7 @@ public class VietnameseTimeParser {
             boolean changed = true;
             while (changed && !s.isEmpty()) {
                 changed = false;
-                String t = s.replaceAll("^[\\s,.;:!?\\-–—]+|[\\s,.;:!?\\-–—]+$", "");
+                String t = VietnameseTimeParserPatterns.CONTENT_PATTERN.matcher(s).replaceAll("");
                 if (!t.equals(s)) {
                     s = t;
                     changed = true;

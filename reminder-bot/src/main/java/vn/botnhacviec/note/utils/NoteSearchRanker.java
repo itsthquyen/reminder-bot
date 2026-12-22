@@ -2,6 +2,8 @@ package vn.botnhacviec.note.utils;
 
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
+import vn.botnhacviec.note.constants.NoteSearchRankerMessages;
+import vn.botnhacviec.note.constants.NoteSearchRankerPatterns;
 import vn.botnhacviec.note.service.NoteService;
 
 import java.util.ArrayList;
@@ -78,10 +80,9 @@ public final class NoteSearchRanker {
             "email", "bienso", "wifi", "cccd", "mssv", "mst", "hochieu", "chiakhoa", "madon",
             "madatcho", "mavan", "mahopdong", "link", "banglai", "baohanh", "macua", "maphong");
 
-    public static final java.util.regex.Pattern TAG=java.util.regex.Pattern.compile("(?U)(?<!\\S)#([\\p{L}][\\p{L}\\d_-]*)");
 
     public static Set<String> tags(String text) {
-        return TAG.matcher(ChatLanguage.fold(text)).results().map(m->m.group(1)).collect(java.util.stream.Collectors.toSet());
+        return NoteSearchRankerPatterns.TAG.matcher(ChatLanguage.fold(text)).results().map(m->m.group(1)).collect(java.util.stream.Collectors.toSet());
     }
 
     public static boolean hasField(String question) {
@@ -89,23 +90,22 @@ public final class NoteSearchRanker {
     }
 
     public static String personKey(String s) {
-        return s.replaceFirst("^(?:anh|chi|ban|co|chu|bac|em) ","");
+        return NoteSearchRankerPatterns.ANH_CHI_BAN_CO.matcher(s).replaceFirst("");
     }
 
     public static String contactQuery(String query) {
-        String f=fold(query).strip().replaceFirst("^(?:tim lai|tim|cho minh xin|cho toi xin) ","");
-        if(!f.matches("^(?:sdt|email|sinhnhat|mssv) .+")) return "";
-        return personKey(f.replaceFirst("^\\w+ (?:cua )?","")
-                .replaceFirst(" (?:la gi|la j|la bao nhieu|bao nhieu|ngay nao|so may|la so may|khi nao|hom nao|la ngay nao)(?: nhi| vay)?$",""));
+        String f=NoteSearchRankerPatterns.TIM_LAI_CHO_MINH.matcher(fold(query).strip()).replaceFirst("");
+        if(!NoteSearchRankerPatterns.SDT_EMAIL_SINHNHAT_MSSV.matcher(f).matches()) return "";
+        return personKey(NoteSearchRankerPatterns.LA_GI_BAO_NHIEU.matcher(NoteSearchRankerPatterns.CUA.matcher(f).replaceFirst("")).replaceFirst(""));
     }
 
     public static Set<String> keywords(String q) {
         Set<String> out = new LinkedHashSet<>();
         // “vé” và từ nối “về” cùng thành “ve” sau khi bỏ dấu.
-        if (q != null && java.util.regex.Pattern.compile("(?iU)\\bvé\\b").matcher(q).find()) out.add("ve");
-        String cleaned=fold(q).replaceAll("\\b(?:ghi chu|ghi nho|luu lai|da luu|luu|tim lai|nhac lai|doc lai|xem lai|cho xem|tra cuu|o dau|cho nao|de dau|cat dau|de o dau|cat o dau|so may|ngay nao|hom nao|luc nao|ten gi|moi nhat|gan nhat)\\b"," ");
-        cleaned=cleaned.replaceAll("\\b(?:de|cat|nam o|nam cho|vay ta|ta|nha ban|hom bua|thong tin|cho xin|nhac lai)\\b"," ");
-        for (String w : cleaned.split("[^\\p{L}\\p{N}]+")) {
+        if (q != null && java.util.regex.Pattern.compile(NoteSearchRankerMessages.BVE).matcher(q).find()) out.add("ve");
+        String cleaned=NoteSearchRankerPatterns.GHI_CHU_NHO_LUU.matcher(fold(q)).replaceAll(" ");
+        cleaned=NoteSearchRankerPatterns.DE_CAT_NAM_CHO.matcher(cleaned).replaceAll(" ");
+        for (String w : NoteSearchRankerPatterns.KEYWORDS_PATTERN.split(cleaned)) {
             if (!w.isBlank() && !STOPWORDS.contains(w) && (w.length() >= 2 || w.chars().allMatch(Character::isDigit))) {
                 out.add(w);
             }
@@ -115,30 +115,7 @@ public final class NoteSearchRanker {
 
     public static String fold(String s) {
         String original=s==null?"":NoteLanguage.protectNames(s);
-        return NoteVocabulary.normalize(ChatLanguage.terms(original)
-                .replaceAll("\\b(?:so lien lac|so lien he|so di dong|hotline|phone|tel)\\b","sdt")
-                .replaceAll("\\b(?:diachi email|hop thu dien tu|thu dien tu|e mail)\\b","email")
-                .replaceAll("\\b(?:noi o|nha rieng|dia diem|dia chi nha)\\b","diachi")
-                .replaceAll("\\b(?:chia khoa|chum chia|key)\\b","chiakhoa")
-                .replaceAll("\\b(?:ho chieu|passport)\\b","hochieu")
-                .replaceAll("\\b(?:bang lai(?: xe)?|giay phep lai xe|gplx)\\b","banglai")
-                .replaceAll("\\b(?:ma don hang|ma don|ma dh|ma dhang|order id)\\b","madon")
-                .replaceAll("\\b(?:ma van don|ma van chuyen|ma tra cuu don|tracking code|tracking)\\b","mavan")
-                .replaceAll("\\b(?:ma dat cho|ma dat phong|ma dat ve|booking code|ma booking|booking|pnr)\\b","madatcho")
-                .replaceAll("\\b(?:ma hop dong|so hop dong|ma hd)\\b","mahopdong")
-                .replaceAll("\\b(?:ma vao cua|ma cua|ma khoa cua)\\b","macua")
-                .replaceAll("\\b(?:so phong|ma phong|phong so)\\b","maphong")
-                .replaceAll("\\b(?:duong link|duong dan|lien ket|url|link)\\b","link")
-                .replaceAll("\\b(?:bao hanh|warranty)\\b","baohanh")
-                .replaceAll("\\b(?:hoa don|bill|bien lai)\\b","hoadon")
-                .replaceAll("\\b(?:bien ban hop|ghi chep cuoc hop|noi dung cuoc hop|cuoc hop|hop nhom)\\b","hop")
-                .replaceAll("\\b(?:y tuong|idea)\\b","ytuong")
-                .replaceAll("\\b(?:danh sach|checklist|list)\\b","danhsach")
-                .replaceAll("\\b(?:do xe|gui xe|dau xe|bai xe|cho de xe|cho dau xe|vi tri xe)\\b","xe")
-                .replaceAll("\\b(?:vi tien|bop tien|cai vi|cai bop)\\b","vi")
-                .replaceAll("\\b(?:mat kinh|kinh mat|kinh can)\\b","kinh")
-                .replaceAll("\\b(?:sac pin du phong|pin du phong)\\b","sac du phong")
-                .replaceAll("[^\\p{L}\\p{N}]+", " "));
+        return NoteVocabulary.normalize(NoteSearchRankerPatterns.KEYWORDS_PATTERN.matcher(NoteSearchRankerPatterns.SAC_PIN_DU_PHONG.matcher(NoteSearchRankerPatterns.MAT_KINH_CAN.matcher(NoteSearchRankerPatterns.VI_TIEN_BOP_CAI.matcher(NoteSearchRankerPatterns.DO_XE_GUI_DAU.matcher(NoteSearchRankerPatterns.DANH_SACH_CHECKLIST_LIST.matcher(NoteSearchRankerPatterns.TUONG_IDEA.matcher(NoteSearchRankerPatterns.BIEN_BAN_HOP_GHI.matcher(NoteSearchRankerPatterns.HOA_DON_BILL_BIEN.matcher(NoteSearchRankerPatterns.BAO_HANH_WARRANTY.matcher(NoteSearchRankerPatterns.DUONG_LINK_DAN_LIEN.matcher(NoteSearchRankerPatterns.SO_PHONG_MA.matcher(NoteSearchRankerPatterns.MA_VAO_CUA_KHOA.matcher(NoteSearchRankerPatterns.MA_HOP_DONG_SO.matcher(NoteSearchRankerPatterns.MA_DAT_CHO_PHONG.matcher(NoteSearchRankerPatterns.MA_VAN_DON_CHUYEN.matcher(NoteSearchRankerPatterns.MA_DON_HANG_DH.matcher(NoteSearchRankerPatterns.BANG_LAI_XE_GIAY.matcher(NoteSearchRankerPatterns.HO_CHIEU_PASSPORT.matcher(NoteSearchRankerPatterns.CHIA_KHOA_CHUM_KEY.matcher(NoteSearchRankerPatterns.NOI_NHA_RIENG_DIA.matcher(NoteSearchRankerPatterns.DIACHI_EMAIL_HOP_THU.matcher(NoteSearchRankerPatterns.SO_LIEN_LAC_HE.matcher(ChatLanguage.terms(original)).replaceAll("sdt")).replaceAll("email")).replaceAll("diachi")).replaceAll("chiakhoa")).replaceAll("hochieu")).replaceAll("banglai")).replaceAll("madon")).replaceAll("mavan")).replaceAll("madatcho")).replaceAll("mahopdong")).replaceAll("macua")).replaceAll("maphong")).replaceAll("link")).replaceAll("baohanh")).replaceAll("hoadon")).replaceAll("hop")).replaceAll("ytuong")).replaceAll("danhsach")).replaceAll("xe")).replaceAll("vi")).replaceAll("kinh")).replaceAll("sac du phong")).replaceAll(" "));
     }
 
     private NoteSearchRanker() {

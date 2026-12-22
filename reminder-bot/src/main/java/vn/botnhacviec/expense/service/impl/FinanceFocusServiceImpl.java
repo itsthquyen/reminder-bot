@@ -2,6 +2,7 @@ package vn.botnhacviec.expense.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.debt.service.DebtLedgerService;
+import vn.botnhacviec.expense.constants.FinanceFocusPatterns;
 import vn.botnhacviec.expense.dto.DebtBalance;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
@@ -10,6 +11,7 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import java.util.List;
 import java.util.Optional;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
@@ -57,7 +59,7 @@ public class FinanceFocusServiceImpl implements FinanceFocusService {
         long id=memory.load(uid,account).debt;
         if(id==0) return false;
         var history=ledger.history(uid,id);
-        return !history.isEmpty() && history.getFirst().kind().matches("PAY|CORRECT|UNDO");
+        return !history.isEmpty() && FinanceFocusPatterns.PAY_CORRECT_UNDO.matcher(history.getFirst().kind()).matches();
     }
 
     @Override
@@ -65,7 +67,7 @@ public class FinanceFocusServiceImpl implements FinanceFocusService {
 
     @Override
     public Optional<Long> debtForReminder(long uid,long account,String text) {
-        String f=ChatLanguage.fold(text).replaceFirst("[.!]+$","");
+        String f=FinanceFocusPatterns.DEBT_FOR_REMINDER_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("");
         if(!f.contains("nhac") || !f.contains("tra ")) return Optional.empty();
         var state=memory.load(uid,account);
         var matches=ledger.side(uid,false).stream().filter(d->d.amount()>0 && (

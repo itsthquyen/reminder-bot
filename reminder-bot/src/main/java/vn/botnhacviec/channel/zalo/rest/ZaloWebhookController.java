@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.channel.zalo.ZaloConfig;
 import vn.botnhacviec.channel.zalo.ZaloWebhook;
+import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.service.ConversationService;
 
@@ -22,7 +23,6 @@ import java.util.concurrent.ExecutorService;
 @Conditional(ZaloConfig.OnZaloActive.class)
 public class ZaloWebhookController {
 
-    public static final String PATH = "/webhook/zalo";
     private static final Logger log = LoggerFactory.getLogger(ZaloWebhookController.class);
 
     private final ConversationService conversation;
@@ -39,7 +39,7 @@ public class ZaloWebhookController {
         this.cfg = props.zalo();
     }
 
-    @PostMapping(PATH)
+    @PostMapping(ZaloWebhookApiPatterns.PATH)
     public ResponseEntity<Void> receive(@RequestHeader(value = "X-ZEvent-Signature", required = false) String signature,
                                         @RequestBody String body) {
         ZaloWebhook.Event event;

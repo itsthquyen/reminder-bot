@@ -16,6 +16,7 @@ import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
+import vn.botnhacviec.reminder.constants.ReminderDeliveryMessages;
 import vn.botnhacviec.reminder.domain.DeliveryLog;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.dto.ReminderSent;
@@ -163,8 +164,8 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
                         .ifPresent(x->x.setStatus(Reminder.Status.CANCELLED)));
                 return;
             }
-            String balance=String.format(java.util.Locale.GERMANY,"%,d đ",debt.get().amount());
-            msg=new OutgoingMessage(msg.text()+"\nHiện còn nợ "+debt.get().name()+" "+balance+". Đánh dấu xong chỉ đóng lời nhắc.",msg.buttons());
+            String balance=String.format(java.util.Locale.GERMANY,ReminderDeliveryMessages.DELIVER_TEXT,debt.get().amount());
+            msg=new OutgoingMessage(ReminderDeliveryMessages.HIEN_CON_NO_DANH_DAU.formatted(msg.text(), debt.get().name(), balance),msg.buttons());
         }
         List<Attempt> attempts = new ArrayList<>();
         boolean sent = false;
@@ -176,7 +177,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
             }
             try {
                 sender.send(adapter.get(), acc.getExternalChatId(), acc.getId(), guard.chatLocked(acc.getId())
-                        ? OutgoingMessage.of("🔒 Có lời nhắc đến giờ. Mở /dangnhap để xem.") : msg);
+                        ? OutgoingMessage.of(ReminderDeliveryMessages.CO_LOI_NHAC_DEN_GIO) : msg);
                 attempts.add(new Attempt(acc.getId(), true, null));
                 sent = true;
                 break;
@@ -196,15 +197,15 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
         }
         // Việc nhóm mà người được giao chưa nhắn riêng với bot → nhắc trong nhóm, có gọi tên
         if (!sent && r.getGroupTaskId() != null) {
-            OutgoingMessage inGroup = new OutgoingMessage("📌 " + team.nameOf(user.getId()) + " ơi!\n" + msg.text(),
+            OutgoingMessage inGroup = new OutgoingMessage(ReminderDeliveryMessages.OI.formatted(team.nameOf(user.getId()), msg.text()),
                     msg.buttons());
             if (notifier.sendToGroup(r.getWorkspaceId(), inGroup)) {
-                attempts.add(new Attempt(null, true, "gửi trong nhóm"));
+                attempts.add(new Attempt(null, true, ReminderDeliveryMessages.GUI_TRONG_NHOM));
                 sent = true;
             }
         }
         if (attempts.isEmpty()) {
-            attempts.add(new Attempt(null, false, "Không có kênh nào nhắn được"));
+            attempts.add(new Attempt(null, false, ReminderDeliveryMessages.KHONG_CO_KENH_NAO_NHAN));
         }
 
         final boolean ok = sent;

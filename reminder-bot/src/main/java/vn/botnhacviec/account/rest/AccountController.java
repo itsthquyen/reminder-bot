@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+import vn.botnhacviec.account.constants.AccountApiMessages;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.PersonalDataService;
@@ -113,7 +114,7 @@ public class AccountController {
     public void export(HttpServletRequest req,HttpServletResponse res,@RequestBody Pin body) throws IOException {
         long id = uid(req);
         guard.verify(id,body.pin(),true);
-        if (guard.take("export/"+id,3)!=0) throw new ApiException(429,"Chờ một phút trước khi xuất lại.");
+        if (guard.take("export/"+id,3)!=0) throw new ApiException(429,AccountApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
         res.setContentType("application/zip");
         res.setHeader("Content-Disposition","attachment; filename=bot-nhac-viec.zip");
         personal.export(id,res.getOutputStream());
@@ -122,19 +123,19 @@ public class AccountController {
     @PostMapping("/erase")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void erase(HttpServletRequest req,@RequestBody Pin body) {
-        if (!"XÓA TÀI KHOẢN".equals(body.confirmation())) throw ApiException.badRequest("Cần nhập đúng cụm xác nhận.");
+        if (!AccountApiMessages.XOA_TAI_KHOAN.equals(body.confirmation())) throw ApiException.badRequest(AccountApiMessages.CAN_NHAP_DUNG_CUM_XAC);
         guard.verify(uid(req),body.pin(),true);
         personal.erase(uid(req));
     }
 
     private void requireAdmin(long uid) {
-        if (!guard.admin(uid) || !guard.protectedByPin(uid)) throw ApiException.forbidden("Cần quyền quản trị và PIN.");
+        if (!guard.admin(uid) || !guard.protectedByPin(uid)) throw ApiException.forbidden(AccountApiMessages.CAN_QUYEN_QUAN_TRI_VA);
     }
     @GetMapping("/admin")
     public Map<String,Object> admin(HttpServletRequest req,@RequestParam(defaultValue="") String q,
                                      @RequestParam(defaultValue="0") int page) {
         requireAdmin(uid(req));
-        if (page<0 || page>1000000 || q.length()>100) throw ApiException.badRequest("Bộ lọc không hợp lệ.");
+        if (page<0 || page>1000000 || q.length()>100) throw ApiException.badRequest(AccountApiMessages.BO_LOC_KHONG_HOP_LE);
         String where = " from app_user u where (exists(select 1 from channel_account a where a.user_id=u.id) or exists(select 1 from web_password p where p.user_id=u.id))";
         String filter = " and (lower(u.display_name) like ? or cast(u.id as varchar)=?)";
         String like = "%"+q.toLowerCase(Locale.ROOT).strip()+"%";
@@ -169,7 +170,7 @@ public class AccountController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void change(HttpServletRequest req,@PathVariable long id,@RequestBody Change body) {
         requireAdmin(uid(req));
-        if (body.suspended()==null) throw ApiException.badRequest("Thiếu trạng thái.");
+        if (body.suspended()==null) throw ApiException.badRequest(AccountApiMessages.THIEU_TRANG_THAI);
         guard.suspend(uid(req),id,body.suspended());
     }
 }

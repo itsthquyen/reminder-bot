@@ -7,6 +7,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import vn.botnhacviec.channel.zalo.constants.ZaloApiClientMessages;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -96,11 +97,11 @@ public class ZaloApiClient {
                     .body(body)
                     .exchange((req, res) -> res.bodyTo(MAP));
         } catch (RestClientException e) {
-            throw new ZaloApiException(0, "Lỗi mạng: " + e.getMessage(), true);
+            throw new ZaloApiException(0, ZaloApiClientMessages.LOI_MANG.formatted(e.getMessage()), true);
         }
         int code = errorCode(r);
         if (code != 0) {
-            throw new ZaloApiException(code, String.valueOf(r == null ? "phản hồi rỗng" : r.get("message")), false);
+            throw new ZaloApiException(code, String.valueOf(r == null ? ZaloApiClientMessages.PHAN_HOI_RONG : r.get("message")), false);
         }
     }
 
@@ -131,11 +132,11 @@ public class ZaloApiClient {
                     .body(form)
                     .exchange((req, res) -> res.bodyTo(MAP));
         } catch (RestClientException e) {
-            throw new ZaloApiException(0, "Lỗi mạng khi lấy token: " + e.getMessage(), true);
+            throw new ZaloApiException(0, ZaloApiClientMessages.LOI_MANG_KHI_LAY_TOKEN.formatted(e.getMessage()), true);
         }
         if (r == null || r.get("access_token") == null) {
-            Object desc = r == null ? "phản hồi rỗng" : r.getOrDefault("error_description", r.get("error_name"));
-            throw new ZaloApiException(errorCode(r), "Không lấy được token: " + desc, false);
+            Object desc = r == null ? ZaloApiClientMessages.PHAN_HOI_RONG : r.getOrDefault("error_description", r.get("error_name"));
+            throw new ZaloApiException(errorCode(r), ZaloApiClientMessages.KHONG_LAY_DUOC_TOKEN.formatted(desc), false);
         }
         long expires = Long.parseLong(String.valueOf(r.getOrDefault("expires_in", "3600")));
         Object refresh = r.get("refresh_token");

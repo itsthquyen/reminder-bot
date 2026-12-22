@@ -15,6 +15,7 @@ import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.note.repository.NoteRepository;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.team.repository.TaskRepository;
+import vn.botnhacviec.user.constants.UserMessages;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.LinkCode;
@@ -154,7 +155,7 @@ public class UserServiceImpl implements UserService {
     private Workspace personalWorkspace(AppUser user, Instant now) {
         return workspaces.findFirstByOwnerIdAndTypeOrderByIdAsc(user.getId(), Workspace.Type.PERSONAL)
                 .orElseGet(() -> {
-                    Workspace ws = workspaces.save(new Workspace(Workspace.Type.PERSONAL, "Cá nhân",
+                    Workspace ws = workspaces.save(new Workspace(Workspace.Type.PERSONAL, UserMessages.CA_NHAN,
                             user.getId(), user.getTimezone(), now));
                     members.save(new WorkspaceMember(ws.getId(), user.getId(), WorkspaceMember.Role.OWNER, now));
                     return ws;

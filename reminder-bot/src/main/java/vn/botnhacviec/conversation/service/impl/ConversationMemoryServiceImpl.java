@@ -2,6 +2,8 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.conversation.constants.ConversationMemoryMessages;
+import vn.botnhacviec.conversation.constants.ConversationMemoryPatterns;
 import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.dto.FiredReminders;
 import vn.botnhacviec.conversation.dto.PhraseStep;
@@ -20,13 +22,10 @@ import vn.botnhacviec.reminder.dto.ReminderSent;
 
 import java.time.*;
 import java.util.*;
-import java.util.regex.Pattern;
 
 @Service
 public class ConversationMemoryServiceImpl implements ConversationMemoryService {
 
-    private static final Pattern ENTRY = Pattern.compile("(?s)^(?:💸 |💰 )?Đã (?:ghi|sửa|cập nhật)[^#]*khoản[^#]*#(\\d{1,18}).*");
-    private static final Pattern LIMIT = Pattern.compile("(?s)^(?:Đã lưu hạn mức tháng \\d+/\\d+ · |Ngân sách \\d+/\\d+ · [^\n]*\n)(.+?) (?:· Đã chi|[\\d.]+ đ).*");
 
     private final TimeProvider time;
     private final ConversationFocusService focus;
@@ -103,25 +102,25 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     @Override
     public void touchedMoney(long account, String reply, String text, LocalDate today) {
         String f = ChatLanguage.fold(text);
-        var limit = LIMIT.matcher(reply);
+        var limit = ConversationMemoryPatterns.LIMIT.matcher(reply);
         if (limit.matches()) {
             topic(account, "B", limit.group(1));
             return;
         }
-        if (reply.startsWith("📊") || f.matches(".*\\b(?:tong chi|chi bao nhieu|tieu bao nhieu|chi tiet thu chi|thu chi)\\b.*") && !ENTRY.matcher(reply).matches()) {
+        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_MONEY_TEXT) || ConversationMemoryPatterns.TONG_CHI_BAO_NHIEU.matcher(f).matches() && !ConversationMemoryPatterns.ENTRY.matcher(reply).matches()) {
             topic(account, "Q", EverydayText.period(f, today));
             return;
         }
-        var m = ENTRY.matcher(reply);
+        var m = ConversationMemoryPatterns.ENTRY.matcher(reply);
         var old = recent(account);
         if (m.matches()) remember(account, new RecentItem(old.reminder(), Long.valueOf(m.group(1)), old.note(), "S", time.now().getEpochSecond()), 1800);
-        else if (reply.matches("(?s).*(?:nợ|trả nợ).*") && !reply.startsWith("Chưa"))
+        else if (ConversationMemoryPatterns.NO_TRA.matcher(reply).matches() && !reply.startsWith(ConversationMemoryMessages.CHUA))
             remember(account, new RecentItem(old.reminder(), old.entry(), old.note(), "D", time.now().getEpochSecond()), 1800);
     }
 
     @Override
     public void touchedBatch(long uid, long account, String reply) {
-        var m = Pattern.compile("(?s)^Đã ghi (\\d{1,2}) khoản.*").matcher(reply);
+        var m = ConversationMemoryPatterns.DA_GHI_KHOAN.matcher(reply);
         if (!m.matches()) return;
         var ids = expenseEntryService.latest(uid, Integer.parseInt(m.group(1))).stream().map(EntryView::id).toList();
         long now = time.now().getEpochSecond();
@@ -137,11 +136,11 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
 
     @Override
     public void touchedDaily(long account, String text, String reply) {
-        if (reply.startsWith("📰")) topic(account, "T", "");
-        if (!reply.startsWith("🌤")) return;
-        String f = ChatLanguage.fold(text), place = reply.replaceFirst("(?s)^🌤 Thời tiết ([^:\n]+)[:\n].*$", "$1");
-        var when = Pattern.compile("\\b(hom nay|(?:ngay )?mai|ngay kia|mot|cuoi tuan|tuan nay|(?:thu [2-7]|thu (?:hai|ba|tu|nam|sau|bay))|chu nhat)\\b").matcher(f);
-        String day = when.find() ? text.length() == f.length() ? text.substring(when.start(), when.end()) : when.group() : "hôm nay";
+        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT)) topic(account, "T", "");
+        if (!reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT_2)) return;
+        String f = ChatLanguage.fold(text), place = ConversationMemoryPatterns.THOI_TIET.matcher(reply).replaceFirst("$1");
+        var when = ConversationMemoryPatterns.HOM_NAY_NGAY_MAI.matcher(f);
+        String day = when.find() ? text.length() == f.length() ? text.substring(when.start(), when.end()) : when.group() : ConversationMemoryMessages.HOM_NAY;
         topic(account, "W", (f.contains(ChatLanguage.fold(place)) ? place : "") + "|" + day);
     }
 

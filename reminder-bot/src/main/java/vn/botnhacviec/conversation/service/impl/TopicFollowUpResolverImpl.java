@@ -1,6 +1,10 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
+import vn.botnhacviec.conversation.constants.TopicFollowUpResolverCommands;
+import vn.botnhacviec.conversation.constants.TopicFollowUpResolverMessages;
+import vn.botnhacviec.conversation.constants.TopicFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.TalkTopic;
 import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
@@ -46,10 +50,10 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
     @Override
     public PhraseStep topic(AppUser user, long account, TalkTopic topic, String s, String g, LocalDateTime now) {
         var today = now.toLocalDate();
-        var m = Pattern.compile("^(?:a )?(?:(?:the con|vay con|con ca|con|the|vay|va|rieng|chi|tinh|trong do|gom ca) )?(.+?)(?: (?:thi sao|thi bao nhieu|thi|the nao|sao nhi|sao|nhieu|nhiu|bao nhieu|het may|het bao nhieu|nua|thoi|nhi|co gi khong|co gi|roi|tong bao nhieu))*$").matcher(g);
+        var m = TopicFollowUpResolverPatterns.THE_CON_VAY_CA.matcher(g);
         if (!m.matches()) return null;
         String x = m.group(1).replaceFirst("^o ", "").strip(), spoken = s.substring(m.start(1), m.end(1)).strip();
-        if (g.matches(".*\\b(?:thang|tuan|nam) (?:vua )?roi\\b.*")) return topic.kind().equals("Q") ? PhraseStep.NONE : null;
+        if (TopicFollowUpResolverPatterns.THANG_TUAN_NAM_VUA.matcher(g).matches()) return topic.kind().equals("Q") ? PhraseStep.NONE : null;
         boolean bare = g.equals(x);
         String when = switch (x) {
             case "ca tuan", "tuan", "ca tuan nay" -> "tuan nay";
@@ -58,26 +62,26 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
             case "hqua" -> "hom qua";
             default -> x;
         };
-        boolean period = when.matches("hom (?:nay|qua|kia)|tuan (?:nay|truoc|sau|toi)|thang (?:nay|truoc|sau|\\d{1,2})|(?:ngay )?mai|mot|ngay (?:kia|mot)|cuoi tuan|(?:thu |t)(?:[2-7]|hai|ba|tu|nam|sau|bay)|chu nhat|cn|(?:sang|trua|chieu|toi)(?: nay| mai)?|\\d{1,2}/\\d{1,2}|ngay \\d{1,2}");
+        boolean period = TopicFollowUpResolverPatterns.HOM_NAY_QUA_KIA.matcher(when).matches();
         switch (topic.kind()) {
             case "Q" -> {
-                if (period && when.matches("hom.*|tuan (?:nay|truoc)|thang (?:nay|truoc|\\d+)|\\d.*"))
-                    return g.matches("(?:(?:con|the|vay) )?" + Pattern.quote(when) + "(?: thi sao| nua)?") ? PhraseStep.NONE : PhraseStep.as("còn " + accent(when));
+                if (period && TopicFollowUpResolverPatterns.HOM_TUAN_NAY_TRUOC.matcher(when).matches())
+                    return g.matches("(?:(?:con|the|vay) )?" + Pattern.quote(when) + "(?: thi sao| nua)?") ? PhraseStep.NONE : PhraseStep.as(TopicFollowUpResolverCommands.CON.formatted(accent(when)));
                 String asked = EverydayText.period(g, today);
-                if (g.matches(".*\\b(?:lon nhat|ton nhat|to nhat|nhieu nhat|dat nhat|cao nhat)\\b.*") && !asked.isEmpty()) return expenseQuestionTranslator.biggest(user.getId(), account, asked, today);
+                if (TopicFollowUpResolverPatterns.LON_NHAT_TON_TO.matcher(g).matches() && !asked.isEmpty()) return expenseQuestionTranslator.biggest(user.getId(), account, asked, today);
                 // Câu đã nêu cả nhóm lẫn kỳ thì bộ thu chi hiểu trọn vẹn
-                if (x.matches(".*\\b(?:hom|tuan|thang|thg|t\\d{1,2}|ngay|bua|nam)\\b.*")) return PhraseStep.NONE;
-                String kept = topic.detail() == null || topic.detail().isEmpty() ? "hôm nay" : topic.detail();
-                if (g.matches(".*\\b(?:lon nhat|ton nhat|to nhat|nhieu nhat|dat nhat|cao nhat)\\b.*")) return expenseQuestionTranslator.biggest(user.getId(), account, kept, today);
-                if (g.matches("(?:liet ke|ke|chi tiet|cu the|xem)(?: ra| tung khoan| chi tiet| cu the| xem| di| tung cai)*|(?:gom|co)(?: nhung)?(?: khoan)? (?:gi|nao)|tung khoan(?: di| xem)?")) return PhraseStep.as("chi tiết thu chi " + kept);
+                if (TopicFollowUpResolverPatterns.HOM_TUAN_THANG_THG.matcher(x).matches()) return PhraseStep.NONE;
+                String kept = topic.detail() == null || topic.detail().isEmpty() ? TopicFollowUpResolverMessages.HOM_NAY : topic.detail();
+                if (TopicFollowUpResolverPatterns.LON_NHAT_TON_TO.matcher(g).matches()) return expenseQuestionTranslator.biggest(user.getId(), account, kept, today);
+                if (TopicFollowUpResolverPatterns.LIET_KE_CHI_TIET.matcher(g).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.CHI_TIET_THU.formatted(kept));
                 String category = spending.categoryIn(x);
-                if (category == null && g.matches("(?:rieng|chi) .+") && !period && x.split(" ").length <= 3 && !x.matches(".*\\b(?:hom|tuan|thang|ngay|bua|nam)\\b.*")) return PhraseStep.as("tổng chi " + spoken + " " + kept);
-                if (category != null && !MoneyMention.has(g) && FollowUpText.left(x.replaceAll("\\b(?:do|xe)\\b", " "), FollowUpText.Words.of(FollowUpText.BASE), true).size() <= 3) return PhraseStep.as("tổng chi " + category + " " + kept);
+                if (category == null && TopicFollowUpResolverPatterns.RIENG_CHI.matcher(g).matches() && !period && x.split(" ").length <= 3 && !TopicFollowUpResolverPatterns.HOM_TUAN_THANG_NGAY.matcher(x).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(spoken, kept));
+                if (category != null && !MoneyMention.has(g) && FollowUpText.left(TopicFollowUpResolverPatterns.DO_XE.matcher(x).replaceAll(" "), FollowUpText.Words.of(FollowUpTextPatterns.BASE), true).size() <= 3) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(category, kept));
             }
             case "A" -> {
                 if (!period) return null;
-                String part = when.replaceFirst("^(sang|trua|chieu|toi)(?: (?:nay|mai))?$", "$1");
-                if (part.matches("sang|trua|chieu|toi")) {
+                String part = TopicFollowUpResolverPatterns.SANG_TRUA_CHIEU_TOI.matcher(when).replaceFirst("$1");
+                if (TopicFollowUpResolverPatterns.SANG_TRUA_CHIEU_TOI_2.matcher(part).matches()) {
                     var date = when.endsWith(" mai") ? today.plusDays(1) : when.endsWith(" nay") ? today : LocalDate.parse(topic.detail());
                     return agendaPhraseTranslator.showAgenda(user, account, date, date, part, today);
                 }
@@ -86,40 +90,40 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
             }
             case "W" -> {
                 String[] old = (topic.detail() + "|").split("\\|", -1);
-                if (period) return PhraseStep.as("thời tiết " + (old[0].isEmpty() ? "" : "ở " + old[0] + " ") + accent(when));
-                var there = Pattern.compile("^(.+?) (?:o do|o day|trong do|o day|do|day)$|^(?:do|day|trong do|o day) (.+)$").matcher(x);
+                if (period) return PhraseStep.as(TopicFollowUpResolverCommands.THOI_TIET.formatted((old[0].isEmpty() ? "" : "ở " + old[0] + " "), accent(when)));
+                var there = TopicFollowUpResolverPatterns.DO_DAY_TRONG.matcher(x);
                 if (there.matches()) {
                     String time = there.group(1) != null ? there.group(1) : there.group(2);
-                    if (range(time, today) != null) return PhraseStep.as("thời tiết " + (old[0].isEmpty() ? "" : "ở " + old[0] + " ") + accent(time));
+                    if (range(time, today) != null) return PhraseStep.as(TopicFollowUpResolverCommands.THOI_TIET.formatted((old[0].isEmpty() ? "" : "ở " + old[0] + " "), accent(time)));
                 }
                 if (!bare || Character.isUpperCase(spoken.charAt(0))) {
-                    String place = spoken.replaceFirst(FollowUpText.F + "^(?:ở|trong|tại|ngoài) ", "").strip();
-                    if (place.matches("(?U)\\p{Lu}[\\p{L} ]{1,30}")) return PhraseStep.as("thời tiết ở " + place + " " + (old[1].isEmpty() ? "hôm nay" : old[1]));
+                    String place = TopicFollowUpResolverPatterns.TRONG_TAI_NGOAI.matcher(spoken).replaceFirst("").strip();
+                    if (TopicFollowUpResolverPatterns.TOPIC_PATTERN_1_30.matcher(place).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.THOI_TIET_2.formatted(place, (old[1].isEmpty() ? TopicFollowUpResolverMessages.HOM_NAY : old[1])));
                 }
             }
             case "X" -> {
-                String value = EverydayText.amountOnly(s, FollowUpText.MONEY_FILL, "đúng");
-                if (value != null) return PhraseStep.as("sửa khoản #" + topic.detail() + " " + value);
+                String value = EverydayText.amountOnly(s, FollowUpText.MONEY_FILL, TopicFollowUpResolverMessages.DUNG);
+                if (value != null) return PhraseStep.as(TopicFollowUpResolverCommands.SUA_KHOAN.formatted(topic.detail(), value));
             }
-            case "T" -> { if (x.matches("(?:tin )?(?:the thao|bong da|kinh te|kinh doanh|the gioi|phap luat|giai tri|cong nghe|suc khoe|giao duc|thoi su).*")) return PhraseStep.as("tin " + spoken.replaceFirst(FollowUpText.F + "^tin ", "").replaceFirst(FollowUpText.F + " có gì.*", "")); }
+            case "T" -> { if (TopicFollowUpResolverPatterns.TIN_THE_THAO_BONG.matcher(x).matches()) return PhraseStep.as("tin " + TopicFollowUpResolverPatterns.CO_GI.matcher(TopicFollowUpResolverPatterns.TIN.matcher(spoken).replaceFirst("")).replaceFirst("")); }
             case "B" -> {
-                String value = EverydayText.amountOnly(s, FollowUpText.MONEY_FILL, "ít nhiều quá đặt ngân sách hạn mức");
-                if (value != null) return PhraseStep.as("đặt ngân sách " + topic.detail() + " " + value);
-                var other = Pattern.compile(EverydayText.AMT).matcher(ChatLanguage.fold(MoneyWords.expand(s)));
+                String value = EverydayText.amountOnly(s, FollowUpText.MONEY_FILL, TopicFollowUpResolverMessages.IT_NHIEU_QUA_DAT_NGAN);
+                if (value != null) return PhraseStep.as(TopicFollowUpResolverCommands.DAT_NGAN_SACH.formatted(topic.detail(), value));
+                var other = TopicFollowUpResolverPatterns.TOPIC_PATTERN.matcher(ChatLanguage.fold(MoneyWords.expand(s)));
                 String category = spending.categoryIn(g);
-                if (category != null && g.matches(".*\\bcon\\b.*\\b(?:bao nhieu|nhieu|nhiu|bn)\\b.*")) return PhraseStep.as("ngân sách " + category + " còn bao nhiêu?");
-                if (other.find() && category != null) return PhraseStep.as("đặt ngân sách " + category + " " + EverydayText.compact(other.group(1)));
-                if (g.matches("(?:con|xai|tieu|da tieu|da xai|chi)?(?: lai| duoc tieu| duoc xai| duoc)?(?: het)? ?(?:bao nhieu|nhieu|nhiu|may|bn)(?: nua| roi)*")) return PhraseStep.as("ngân sách " + topic.detail() + " còn bao nhiêu?");
+                if (category != null && TopicFollowUpResolverPatterns.CON_BAO_NHIEU_NHIU.matcher(g).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(category));
+                if (other.find() && category != null) return PhraseStep.as(TopicFollowUpResolverCommands.DAT_NGAN_SACH.formatted(category, EverydayText.compact(other.group(1))));
+                if (TopicFollowUpResolverPatterns.CON_XAI_TIEU_DA.matcher(g).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(topic.detail()));
             }
             case "G" -> {
-                if (g.matches("(?:thoi )?(?:tat|bo|huy|dung)(?: di| ban tin| no di)*")) return PhraseStep.as("/bantin tat");
+                if (TopicFollowUpResolverPatterns.THOI_TAT_BO_HUY.matcher(g).matches()) return PhraseStep.as("/bantin tat");
                 var old = LocalTime.parse(topic.detail());
                 String n = TimeWords.normalize(s, today);
                 var span = FollowUpText.span(n);
-                if (span != null && FollowUpText.left(span.rest(), FollowUpText.SHIFT_FILL, FollowUpText.plain(s)).isEmpty() && g.matches(".*\\b(?:som|tre|muon|lui)\\b.*")) return PhraseStep.as("/bantin " + old.plusMinutes(g.contains("som") ? -span.minutes() : span.minutes()) + " giu");
+                if (span != null && FollowUpText.left(span.rest(), FollowUpText.SHIFT_FILL, FollowUpText.plain(s)).isEmpty() && TopicFollowUpResolverPatterns.SOM_TRE_MUON_LUI.matcher(g).matches()) return PhraseStep.as("/bantin " + old.plusMinutes(g.contains("som") ? -span.minutes() : span.minutes()) + " giu");
                 var timed = FollowUpText.timed(n);
                 if (timed != null && timed.clock() && FollowUpText.left(timed.rest(), FollowUpText.TIME_FILL, FollowUpText.plain(s)).isEmpty()) {
-                    var parsed = parser.parse("nhắc " + timed.phrase(), today.atStartOfDay());
+                    var parsed = parser.parse(TopicFollowUpResolverMessages.NHAC.formatted(timed.phrase()), today.atStartOfDay());
                     if (parsed.ok()) return PhraseStep.as("/bantin " + EverydayText.near(parsed.eventAt().toLocalTime(), timed.phrase(), old) + " giu");
                 }
             }
@@ -129,19 +133,16 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
     }
 
     private static String accent(String when) {
-        return when.replaceFirst("^hom nay$", "hôm nay").replaceFirst("^hom qua$", "hôm qua").replaceFirst("^hom kia$", "hôm kia").replaceFirst("^tuan nay$", "tuần này").replaceFirst("^tuan truoc$", "tuần trước")
-                .replaceFirst("^tuan (?:sau|toi)$", "tuần tới").replaceFirst("^thang nay$", "tháng này").replaceFirst("^thang truoc$", "tháng trước").replaceFirst("^thang (\\d+)$", "tháng $1").replaceFirst("^(?:ngay )?mai$", "ngày mai")
-                .replaceFirst("^(?:mot|ngay mot|ngay kia)$", "ngày kia").replaceFirst("^cuoi tuan$", "cuối tuần").replaceFirst("^(?:chu nhat|cn)$", "chủ nhật").replaceFirst("^(?:thu |t)(\\S+)$", "thứ $1")
-                .replaceFirst("^ngay (\\d+)$", "ngày $1");
+        return TopicFollowUpResolverPatterns.NGAY.matcher(TopicFollowUpResolverPatterns.THU.matcher(TopicFollowUpResolverPatterns.CHU_NHAT_CN.matcher(TopicFollowUpResolverPatterns.CUOI_TUAN.matcher(TopicFollowUpResolverPatterns.MOT_NGAY_KIA.matcher(TopicFollowUpResolverPatterns.NGAY_MAI.matcher(TopicFollowUpResolverPatterns.THANG.matcher(TopicFollowUpResolverPatterns.THANG_TRUOC.matcher(TopicFollowUpResolverPatterns.THANG_NAY.matcher(TopicFollowUpResolverPatterns.TUAN_SAU_TOI.matcher(TopicFollowUpResolverPatterns.TUAN_TRUOC.matcher(TopicFollowUpResolverPatterns.TUAN_NAY.matcher(TopicFollowUpResolverPatterns.HOM_KIA.matcher(TopicFollowUpResolverPatterns.HOM_QUA.matcher(TopicFollowUpResolverPatterns.HOM_NAY.matcher(when).replaceFirst(TopicFollowUpResolverMessages.HOM_NAY)).replaceFirst(TopicFollowUpResolverMessages.HOM_QUA)).replaceFirst(TopicFollowUpResolverMessages.HOM_KIA)).replaceFirst(TopicFollowUpResolverMessages.TUAN_NAY)).replaceFirst(TopicFollowUpResolverMessages.TUAN_TRUOC)).replaceFirst(TopicFollowUpResolverMessages.TUAN_TOI)).replaceFirst(TopicFollowUpResolverMessages.THANG_NAY)).replaceFirst(TopicFollowUpResolverMessages.THANG_TRUOC)).replaceFirst(TopicFollowUpResolverMessages.THANG_1)).replaceFirst(TopicFollowUpResolverMessages.NGAY_MAI)).replaceFirst(TopicFollowUpResolverMessages.NGAY_KIA)).replaceFirst(TopicFollowUpResolverMessages.CUOI_TUAN)).replaceFirst(TopicFollowUpResolverMessages.CHU_NHAT)).replaceFirst(TopicFollowUpResolverMessages.THU_1)).replaceFirst(TopicFollowUpResolverMessages.NGAY_1);
     }
 
     private static LocalDate[] range(String when, LocalDate today) {
         LocalDate a, b;
-        if (when.matches("hom nay")) a = b = today;
-        else if (when.matches("(?:ngay )?mai")) a = b = today.plusDays(1);
-        else if (when.matches("mot|ngay (?:kia|mot)")) a = b = today.plusDays(2);
+        if (TopicFollowUpResolverPatterns.HOM_NAY_2.matcher(when).matches()) a = b = today;
+        else if (TopicFollowUpResolverPatterns.NGAY_MAI_2.matcher(when).matches()) a = b = today.plusDays(1);
+        else if (TopicFollowUpResolverPatterns.MOT_NGAY_KIA_2.matcher(when).matches()) a = b = today.plusDays(2);
         else if (when.equals("tuan nay")) { a = today; b = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); }
-        else if (when.matches("tuan (?:sau|toi)")) { a = today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)); b = a.plusDays(6); }
+        else if (TopicFollowUpResolverPatterns.TUAN_SAU_TOI_2.matcher(when).matches()) { a = today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)); b = a.plusDays(6); }
         else if (when.equals("cuoi tuan")) { b = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); a = b.minusDays(1).isBefore(today) ? today : b.minusDays(1); }
         else if (when.equals("thang nay")) { a = today; b = YearMonth.from(today).atEndOfMonth(); }
         else if (when.equals("thang sau")) { a = YearMonth.from(today).plusMonths(1).atDay(1); b = YearMonth.from(a).atEndOfMonth(); }

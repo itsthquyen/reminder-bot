@@ -2,6 +2,7 @@ package vn.botnhacviec.channel.telegram;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import vn.botnhacviec.channel.telegram.constants.TelegramDtosPatterns;
 
 /** Các kiểu dữ liệu của Telegram Bot API (chỉ những trường bot cần). */
 public final class TelegramDtos {
@@ -81,9 +82,9 @@ public final class TelegramDtos {
         public boolean isImage() {
             if (fileId == null || fileId.isBlank()) return false;
             if (mimeType == null || mimeType.isBlank() || mimeType.equalsIgnoreCase("application/octet-stream")) {
-                return fileName != null && fileName.matches("(?i).*\\.(png|jpe?g|webp|gif)");
+                return fileName != null && TelegramDtosPatterns.PNG_JPE_WEBP_GIF.matcher(fileName).matches();
             }
-            return mimeType.matches("(?i)image/(png|jpe?g|webp|gif)");
+            return TelegramDtosPatterns.IMAGE_PNG_JPE_WEBP.matcher(mimeType).matches();
         }
     }
 

@@ -9,6 +9,8 @@ import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
+import vn.botnhacviec.note.constants.NoteMessages;
+import vn.botnhacviec.note.constants.NotePatterns;
 import vn.botnhacviec.note.domain.Note;
 import vn.botnhacviec.note.repository.NoteRepository;
 import vn.botnhacviec.note.service.NoteService;
@@ -64,7 +66,7 @@ public class NoteServiceImpl implements NoteService {
         guard.lockRow(userId);
         long size = bytes == null ? 0 : bytes.length;
         if (size > 10_485_760 || size + guard.usage(userId) > guard.quota()) {
-            throw new ApiException(413, "Ảnh vượt hạn mức. Xem dung lượng trong Cài đặt và xóa bớt ảnh nếu cần.");
+            throw new ApiException(413, NoteMessages.ANH_VUOT_HAN_MUC_XEM);
         }
         String c = caption == null || caption.isBlank() ? null : crypto.encryptText(truncate(caption));
         Note n = notes.save(new Note(userId, Note.Kind.PHOTO, c, time.now()));
@@ -77,7 +79,7 @@ public class NoteServiceImpl implements NoteService {
                 Files.write(file, crypto.encrypt(bytes));
                 path = file.toString();
             } catch (IOException e) {
-                throw new UncheckedIOException("Không lưu được ảnh", e);
+                throw new UncheckedIOException(NoteMessages.KHONG_LUU_DUOC_ANH, e);
             }
         }
         n.attachMedia(channel, ref, path, mediaType);
@@ -172,15 +174,15 @@ public class NoteServiceImpl implements NoteService {
         String topic=NoteLanguage.topic(query);
         String period=NoteLanguage.period(query);
         LocalDate today=time.nowIn(zone).toLocalDate();
-        boolean photos=query.matches("(?isuU).*\\b(?:ảnh|hình|photo)\\b.*") &&
-                (ChatLanguage.fold(topic).matches("^(?:anh|hinh|photo)\\b.*") ||
-                        query.matches("(?iuU)^(?:gửi|xem|tìm|mở)(?: lại)? (?:ảnh|hình|photo)\\b.*"));
-        if (photos) topic=topic.replaceFirst("(?iuU)^(?:hình ảnh|hinh anh|ảnh|anh|hình|hinh|photo)\\s*","").strip();
+        boolean photos=NotePatterns.ANH_HINH_PHOTO.matcher(query).matches() &&
+                (NotePatterns.ANH_HINH_PHOTO_2.matcher(ChatLanguage.fold(topic)).matches() ||
+                        NotePatterns.GUI_XEM_TIM_MO.matcher(query).matches());
+        if (photos) topic=NotePatterns.HINH_ANH_PHOTO.matcher(topic).replaceFirst("").strip();
         limit=NoteLanguage.resultLimit(query,limit);
         if (query.strip().endsWith("?") && !NoteLanguage.recall(query)
-                && NoteSearchRanker.hasField(query) && !ChatLanguage.fold(query).matches("^(?:tim|xem|liet ke|gui).*")) limit=1;
-        if (topic.matches("(?:#|so )\\d{1,18}")) {
-            long id=Long.parseLong(topic.replaceFirst("^(?:#|so )",""));
+                && NoteSearchRanker.hasField(query) && !NotePatterns.TIM_XEM_LIET_KE.matcher(ChatLanguage.fold(query)).matches()) limit=1;
+        if (NotePatterns.SO.matcher(topic).matches()) {
+            long id=Long.parseLong(NotePatterns.SO_2.matcher(topic).replaceFirst(""));
             return find(uid,id).filter(n->!photos || n.isPhoto()).stream().toList();
         }
         var candidates=all(uid).stream().filter(n->!photos || n.isPhoto())

@@ -4,6 +4,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
+import vn.botnhacviec.account.constants.PersonalDataMessages;
+import vn.botnhacviec.account.constants.PersonalDataPatterns;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PersonalDataService;
 import vn.botnhacviec.common.service.CryptoService;
@@ -82,7 +84,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         var entries = new ArrayList<Map<String,Object>>();
         try (ZipOutputStream zip = new ZipOutputStream(output)) {
             for(var doc:db.queryForList("select d.item_id,d.data_enc,p.title_enc from personal_document d join personal_item p on p.id=d.item_id where p.user_id=?",uid)) {
-                String name=crypto.decryptText((String)doc.get("title_enc")).replaceAll("[^\\p{L}0-9._ -]","_");
+                String name=PersonalDataPatterns.EXPORT_PATTERN.matcher(crypto.decryptText((String)doc.get("title_enc"))).replaceAll("_");
                 zip.putNextEntry(new ZipEntry("documents/"+doc.get("item_id")+"-"+name));
                 zip.write(crypto.decrypt(Base64.getDecoder().decode((String)doc.get("data_enc"))));
                 zip.closeEntry();
@@ -146,7 +148,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
             }
         }
         if(db.queryForObject("select count(*) from task where created_by=?",Long.class,uid)>0)
-            db.update("update app_user set display_name='Thành viên đã xóa',email=null,timezone='UTC',digest_time=null,quiet_from=null,quiet_to=null,last_digest_on=null,pin_hash=null,pin_failures=0,pin_retry_at=0,suspended=false,created_at=current_timestamp where id=?",uid);
+            db.update(PersonalDataMessages.UPDATE_APP_USER_SET_DISPLAY,uid);
         else db.update("delete from app_user where id=?",uid);
         assistant.clearMemory(uid);
     }

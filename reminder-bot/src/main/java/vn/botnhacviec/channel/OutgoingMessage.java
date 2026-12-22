@@ -1,5 +1,7 @@
 package vn.botnhacviec.channel;
 
+import vn.botnhacviec.channel.constants.OutgoingMessageMessages;
+
 import java.util.List;
 
 /**
@@ -16,8 +18,7 @@ public record OutgoingMessage(String text, List<List<Button>> buttons, String da
     }
 
     public static OutgoingMessage login(String link) {
-        return new OutgoingMessage("🖥️ Mở dashboard (link dùng 1 lần, hết hạn sau 10 phút):\n" + link
-                + "\n\nĐừng gửi link này cho người khác.", List.of(), link);
+        return new OutgoingMessage(OutgoingMessageMessages.MO_DASHBOARD_LINK_DUNG_1.formatted(link), List.of(), link);
     }
 
     public record Button(String label, String data) {

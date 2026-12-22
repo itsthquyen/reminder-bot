@@ -6,6 +6,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.zalo.ZaloApiClient;
 import vn.botnhacviec.channel.zalo.constants.ZaloConstants;
+import vn.botnhacviec.channel.zalo.constants.ZaloTokenMessages;
 import vn.botnhacviec.channel.zalo.domain.PlatformToken;
 import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
@@ -38,7 +39,7 @@ public class ZaloTokenServiceImpl implements ZaloTokenService {
         PlatformToken t = tx.execute(s -> repo.findById(ZaloConstants.NAME).orElse(null));
         if (t == null) {
             throw new ChannelException(ChannelException.Kind.PERMANENT,
-                    "Chưa kết nối Zalo OA. Mở /zalo/oauth/start?key=<APP_ADMIN_KEY> để kết nối.");
+                    ZaloTokenMessages.CHUA_KET_NOI_ZALO_OA);
         }
         if (t.getExpiresAt().isBefore(time.now().plus(Duration.ofMinutes(5)))) {
             refreshIfNeeded();

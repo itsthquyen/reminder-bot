@@ -7,6 +7,7 @@ import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.telegram.constants.TelegramAdapterMessages;
 
 import java.util.List;
 import java.util.Locale;
@@ -37,9 +38,9 @@ public class TelegramAdapter implements ChannelAdapter {
         String link = message.dashboardLink();
         if (link != null) {
             boolean local = localLink(link);
-            String hint = local ? "Bấm Sao chép liên kết rồi dán vào thanh địa chỉ trình duyệt trên máy chạy bot."
-                    : "Bấm Mở dashboard để đăng nhập.";
-            text = "🔐 " + hint + "\nChỉ dùng một lần trong 10 phút. Không chia sẻ liên kết.";
+            String hint = local ? TelegramAdapterMessages.BAM_SAO_CHEP_LIEN_KET
+                    : TelegramAdapterMessages.BAM_MO_DASHBOARD_DE_DANG;
+            text = TelegramAdapterMessages.CHI_DUNG_MOT_LAN_TRONG.formatted(hint);
         }
         try {
             api.sendMessage(chatId, text, keyboard(message));
@@ -77,7 +78,7 @@ public class TelegramAdapter implements ChannelAdapter {
             log.info("Gửi ảnh bằng file_id lỗi ({}), tải lên từ bản sao lưu", e.getMessage());
         }
         if (backup == null) {
-            throw new ChannelException(ChannelException.Kind.PERMANENT, "Không có ảnh để gửi");
+            throw new ChannelException(ChannelException.Kind.PERMANENT, TelegramAdapterMessages.KHONG_CO_ANH_DE_GUI);
         }
         try {
             api.uploadPhoto(chatId, backup, message.text(), keyboard(message));
@@ -127,8 +128,8 @@ public class TelegramAdapter implements ChannelAdapter {
         String link = m.dashboardLink();
         if (link != null) {
             Map<String, Object> button = localLink(link)
-                    ? Map.of("text", "📋 Sao chép liên kết", "copy_text", Map.of("text", link))
-                    : Map.of("text", "🖥️ Mở dashboard", "url", link);
+                    ? Map.of("text", TelegramAdapterMessages.SAO_CHEP_LIEN_KET, "copy_text", Map.of("text", link))
+                    : Map.of("text", TelegramAdapterMessages.MO_DASHBOARD, "url", link);
             return Map.of("inline_keyboard", List.of(List.of(button)));
         }
         if (m.buttons().isEmpty()) {

@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.personalitem.constants.PersonalItemApiMessages;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 
 import java.util.List;
@@ -29,17 +30,17 @@ public class PersonalItemController {
     }
     @PostMapping
     public PersonalItemService.Item create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody PersonalItemService.Input input) {
-        if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest("Hãy tải tệp lên.");
+        if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.HAY_TAI_TEP_LEN);
         return organizer.save(uid,null,input);
     }
     @PutMapping("/{id}")
     public PersonalItemService.Item edit(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody PersonalItemService.Input input) {
-        if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest("Không sửa nội dung tệp gốc.");
+        if("DOCUMENT".equals(input.kind())) throw ApiException.badRequest(PersonalItemApiMessages.KHONG_SUA_NOI_DUNG_TEP);
         return organizer.save(uid,id,input);
     }
     @PostMapping("/{id}/action")
     public PersonalItemService.Item act(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody Action body) {
-        if(body.action()==null || body.revision()==null) throw ApiException.badRequest("Thiếu thao tác hoặc phiên bản.");
+        if(body.action()==null || body.revision()==null) throw ApiException.badRequest(PersonalItemApiMessages.THIEU_THAO_TAC_HOAC_PHIEN);
         if(body.action().equals("UNDO_PAY")) {
             organizer.undoPayment(uid,id,body.revision());
             return organizer.get(uid,id);

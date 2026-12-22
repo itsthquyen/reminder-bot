@@ -3,6 +3,7 @@ package vn.botnhacviec.common.service.impl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.constants.CryptoMessages;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AppProperties;
 
@@ -38,12 +39,12 @@ public class CryptoServiceImpl implements CryptoService {
         if (cfg.encryptionKey() != null && !cfg.encryptionKey().isBlank()) {
             byte[] k = Base64.getDecoder().decode(cfg.encryptionKey().strip());
             if (k.length != 32) {
-                throw new IllegalStateException("NOTES_ENCRYPTION_KEY phải là base64 của đúng 32 byte");
+                throw new IllegalStateException(CryptoMessages.NOTES_ENCRYPTION_KEY_PHAI_LA);
             }
             return k;
         }
         if (cfg.requireKey()) {
-            throw new IllegalStateException("Thiếu NOTES_ENCRYPTION_KEY. Tạo khóa: openssl rand -base64 32");
+            throw new IllegalStateException(CryptoMessages.THIEU_NOTES_ENCRYPTION_KEY_TAO);
         }
         Path file = Path.of(cfg.dataDir(), "notes.key");
         try {
@@ -57,7 +58,7 @@ public class CryptoServiceImpl implements CryptoService {
             log.warn("Chưa có NOTES_ENCRYPTION_KEY → đã tạo khóa mã hóa ghi chú tại {}. Giữ file này cẩn thận!", file);
             return k;
         } catch (IOException e) {
-            throw new UncheckedIOException("Không đọc/tạo được file khóa " + file, e);
+            throw new UncheckedIOException(CryptoMessages.KHONG_DOC_TAO_DUOC_FILE.formatted(file), e);
         }
     }
 
@@ -71,7 +72,7 @@ public class CryptoServiceImpl implements CryptoService {
             byte[] ct = c.doFinal(plain);
             return ByteBuffer.allocate(IV_LEN + ct.length).put(iv).put(ct).array();
         } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("Mã hóa thất bại", e);
+            throw new IllegalStateException(CryptoMessages.MA_HOA_THAT_BAI, e);
         }
     }
 
@@ -82,7 +83,7 @@ public class CryptoServiceImpl implements CryptoService {
             c.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, data, 0, IV_LEN));
             return c.doFinal(data, IV_LEN, data.length - IV_LEN);
         } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("Giải mã thất bại (sai khóa NOTES_ENCRYPTION_KEY?)", e);
+            throw new IllegalStateException(CryptoMessages.GIAI_MA_THAT_BAI_SAI, e);
         }
     }
 

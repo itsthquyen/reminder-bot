@@ -7,6 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.personalfile.constants.PersonalFileMessages;
+import vn.botnhacviec.personalfile.constants.PersonalFilePatterns;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
 import vn.botnhacviec.personalfile.utils.DocumentTextExtractor;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
@@ -38,9 +40,9 @@ public class PersonalFileServiceImpl implements PersonalFileService {
     @Transactional
     public PersonalItemService.Item store(long uid,String filename,byte[] data) {
         guard.lockRow(uid);
-        String name=Objects.toString(filename,"").replaceAll("[\\p{Cntrl}\\\\/]","_").strip();
-        DocumentTextExtractor.check(!name.isBlank() && name.length()<=150,"Tên tệp tối đa 150 ký tự.");
-        DocumentTextExtractor.check(guard.usage(uid)+data.length<=guard.quota(),"Không đủ dung lượng.");
+        String name=PersonalFilePatterns.STORE_PATTERN.matcher(Objects.toString(filename,"")).replaceAll("_").strip();
+        DocumentTextExtractor.check(!name.isBlank() && name.length()<=150,PersonalFileMessages.TEN_TEP_TOI_DA_KY);
+        DocumentTextExtractor.check(guard.usage(uid)+data.length<=guard.quota(),PersonalFileMessages.KHONG_DU_DUNG_LUONG);
         String text=DocumentTextExtractor.extract(name,data).strip();
         if(text.length()>30000)text=text.substring(0,30000);
         var item=book.save(uid,null,new PersonalItemService.Input("DOCUMENT",name,text,null,null,null,null,null,null,null));
@@ -53,7 +55,7 @@ public class PersonalFileServiceImpl implements PersonalFileService {
     public Download download(long uid,long id) {
         var item=book.get(uid,id);
         var rows=db.queryForList("select data_enc from personal_document where item_id=?",String.class,id);
-        if(rows.isEmpty()) throw ApiException.notFound("Không có tệp.");
+        if(rows.isEmpty()) throw ApiException.notFound(PersonalFileMessages.KHONG_CO_TEP);
         return new Download(item.title(),crypto.decrypt(Base64.getDecoder().decode(rows.getFirst())));
     }
 
@@ -63,10 +65,10 @@ public class PersonalFileServiceImpl implements PersonalFileService {
         Path local=Path.of("media-runtime","read.mjs").toAbsolutePath();
         if(binary.isBlank()) {
             DocumentTextExtractor.check(Files.isRegularFile(local) && Files.isDirectory(local.getParent().resolve("node_modules")),
-                    "Máy chủ chưa cấu hình nhận dạng. Hãy gửi văn bản.");
+                    PersonalFileMessages.MAY_CHU_CHUA_CAU_HINH);
         }
-        DocumentTextExtractor.check(data.length>0 && data.length<=DocumentTextExtractor.MAX,"Tệp nhận dạng tối đa 1,8 MB.");
-        DocumentTextExtractor.check(slots.tryAcquire(),"Đang đọc một tệp khác. Hãy thử lại sau.");
+        DocumentTextExtractor.check(data.length>0 && data.length<=DocumentTextExtractor.MAX,PersonalFileMessages.TEP_NHAN_DANG_TOI_DA);
+        DocumentTextExtractor.check(slots.tryAcquire(),PersonalFileMessages.DANG_DOC_MOT_TEP_KHAC);
         Path dir=null;
         Process process=null;
         try {
@@ -80,18 +82,18 @@ public class PersonalFileServiceImpl implements PersonalFileService {
             var builder=new ProcessBuilder(args).redirectError(ProcessBuilder.Redirect.DISCARD).redirectOutput(ProcessBuilder.Redirect.DISCARD);
             if(binary.isBlank()) {
                 // Trên Linux, thư viện nhận giọng nói cần biết chỗ đặt tệp .so đi kèm
-                String arch=System.getProperty("os.arch").matches("aarch64|arm64")?"arm64":"x64";
+                String arch=PersonalFilePatterns.AARCH_ARM.matcher(System.getProperty("os.arch")).matches()?"arm64":"x64";
                 String old=builder.environment().getOrDefault("LD_LIBRARY_PATH","");
                 builder.environment().put("LD_LIBRARY_PATH",local.getParent().resolve("node_modules").resolve("sherpa-onnx-linux-"+arch)+(old.isBlank()?"":":"+old));
             }
             process=builder.start();
-            DocumentTextExtractor.check(process.waitFor(60,TimeUnit.SECONDS) && process.exitValue()==0 && Files.isRegularFile(output) && Files.size(output)<200000,"Không nhận dạng được. Hãy thử tệp rõ hơn.");
+            DocumentTextExtractor.check(process.waitFor(60,TimeUnit.SECONDS) && process.exitValue()==0 && Files.isRegularFile(output) && Files.size(output)<200000,PersonalFileMessages.KHONG_NHAN_DANG_DUOC_HAY);
             String text=Files.readString(output).strip();
-            DocumentTextExtractor.check(!text.isEmpty(),"Không tìm thấy nội dung.");
+            DocumentTextExtractor.check(!text.isEmpty(),PersonalFileMessages.KHONG_TIM_THAY_NOI_DUNG);
             String hint=voice?text.substring(0,Math.min(text.length(),800)):DocumentTextExtractor.receipt(text);
             return new Reading(text.substring(0,Math.min(2500,text.length())),hint);
-        } catch(IOException ex) {throw ApiException.badRequest("Kiểm tra công cụ nhận dạng trên máy chủ.");}
-        catch(InterruptedException ex) {Thread.currentThread().interrupt();throw ApiException.badRequest("Đã dừng nhận dạng.");}
+        } catch(IOException ex) {throw ApiException.badRequest(PersonalFileMessages.KIEM_TRA_CONG_CU_NHAN);}
+        catch(InterruptedException ex) {Thread.currentThread().interrupt();throw ApiException.badRequest(PersonalFileMessages.DA_DUNG_NHAN_DANG);}
         finally {
             slots.release();
             if(process!=null && process.isAlive()) {

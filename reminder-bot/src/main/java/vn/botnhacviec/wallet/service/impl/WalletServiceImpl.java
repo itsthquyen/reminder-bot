@@ -4,19 +4,20 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.wallet.constants.WalletMessages;
+import vn.botnhacviec.wallet.constants.WalletPatterns;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.regex.Pattern;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
 public class WalletServiceImpl implements WalletService {
     private final JdbcTemplate db;
     private final CryptoService crypto;
-    private static final Pattern SUFFIX=Pattern.compile(" (?:tu|bang|vao|qua|trong) vi (.+)$");
 
     public WalletServiceImpl(JdbcTemplate db,CryptoService crypto) {
         this.db=db;
@@ -43,7 +44,7 @@ public class WalletServiceImpl implements WalletService {
     @Override
     public Wallet require(long uid,long id) {
         return list(uid).stream().filter(w->w.id()==id && !w.archived()).findFirst()
-                .orElseThrow(()->new IllegalArgumentException("Ví không tồn tại hoặc đã lưu trữ."));
+                .orElseThrow(()->new IllegalArgumentException(WalletMessages.VI_KHONG_TON_TAI_HOAC));
     }
 
     @Override
@@ -51,39 +52,39 @@ public class WalletServiceImpl implements WalletService {
         String name=ChatLanguage.fold(input).strip();
         var matches=list(uid).stream().filter(w->!w.archived() &&
                 (name.equals("#"+w.id()) || ChatLanguage.fold(w.name()).equals(name))).toList();
-        if(matches.size()!=1) throw new IllegalArgumentException("Chưa rõ ví “"+input+"”. Nhắn “danh sách ví” rồi chọn đúng tên hoặc #mã.");
+        if(matches.size()!=1) throw new IllegalArgumentException(WalletMessages.CHUA_RO_VI_NHAN_DANH.formatted(input));
         return matches.getFirst();
     }
 
     @Override
     public String cleanName(long uid,String name,Long except) {
         String n=name.strip().replaceAll("\\s+"," ");
-        if(!n.matches("[\\p{L}][\\p{L}\\d _-]{0,39}") || ChatLanguage.sensitive(n))
-            throw new IllegalArgumentException("Tên ví cần 1–40 ký tự, bắt đầu bằng chữ. Không dùng số tài khoản.");
+        if(!WalletPatterns.CLEAN_NAME_PATTERN_0_39.matcher(n).matches() || ChatLanguage.sensitive(n))
+            throw new IllegalArgumentException(WalletMessages.TEN_VI_CAN_1_40);
         var all=list(uid);
-        if(except==null && all.size()>=50) throw new IllegalArgumentException("Mỗi tài khoản tối đa 50 ví.");
+        if(except==null && all.size()>=50) throw new IllegalArgumentException(WalletMessages.MOI_TAI_KHOAN_TOI_DA);
         if(all.stream().anyMatch(w->!Objects.equals(w.id(),except) && ChatLanguage.fold(w.name()).equals(ChatLanguage.fold(n))))
-            throw new IllegalArgumentException("Đã có ví trùng tên. Hãy chọn tên khác.");
+            throw new IllegalArgumentException(WalletMessages.DA_CO_VI_TRUNG_TEN);
         return n;
     }
 
     @Override
     public String show(long uid) {
         var rows=list(uid);
-        if(rows.isEmpty()) return "Chưa có ví. Nhắn “tạo ví Tiền mặt 2tr” hoặc “tạo ví Ngân hàng”.";
-        StringBuilder out=new StringBuilder("Ví của bạn");
+        if(rows.isEmpty()) return WalletMessages.CHUA_CO_VI_NHAN_TAO;
+        StringBuilder out=new StringBuilder(WalletMessages.VI_CUA_BAN);
         long total=0;
         for(var row:rows) {
             out.append("\n#").append(row.id()).append(" · ").append(row.name())
-                .append(row.primary()?" (mặc định)":row.archived()?" (lưu trữ)":"").append(" · ").append(money(row.balance()));
+                .append(row.primary()?WalletMessages.MAC_DINH:row.archived()?WalletMessages.LUU_TRU:"").append(" · ").append(money(row.balance()));
             total=Math.addExact(total,row.balance());
         }
-        return out+"\nTổng các ví "+money(total)+"\nChưa gồm giao dịch không gắn ví.";
+        return WalletMessages.TONG_CAC_VI_CHUA_GOM.formatted(out, money(total));
     }
 
     @Override
     public Selection select(long uid,String text,Long fallback) {
-        var m=SUFFIX.matcher(ChatLanguage.fold(text));
+        var m=WalletPatterns.SUFFIX.matcher(ChatLanguage.fold(text));
         if(!m.find()) return new Selection(text,fallback);
         return new Selection(text.substring(0,m.start()).strip(),named(uid,text.substring(m.start(1))).id());
     }
@@ -110,7 +111,7 @@ public class WalletServiceImpl implements WalletService {
     @Override
     public void archive(long uid,long id) {
         var wallet=require(uid,id);
-        if(wallet.balance()!=0 || wallet.primary()) throw new IllegalArgumentException("Chỉ lưu trữ ví đã về 0 và không phải ví mặc định.");
+        if(wallet.balance()!=0 || wallet.primary()) throw new IllegalArgumentException(WalletMessages.CHI_LUU_TRU_VI_DA);
         db.update("update finance_wallet set archived=true where user_id=? and id=?",uid,id);
     }
 
@@ -120,7 +121,7 @@ public class WalletServiceImpl implements WalletService {
                 uid,from,to,amount,day);
         long id=db.queryForObject("select max(id) from wallet_transfer where user_id=?",Long.class,uid);
         if(fee>0) db.update("insert into spending_entry(user_id,wallet_id,transfer_id,amount,spent_on,is_income,label_enc) values(?,?,?,?,?,false,?)",
-                uid,from,id,fee,day,crypto.encryptText("Phí chuyển ví"));
+                uid,from,id,fee,day,crypto.encryptText(WalletMessages.PHI_CHUYEN_VI));
         return id;
     }
 

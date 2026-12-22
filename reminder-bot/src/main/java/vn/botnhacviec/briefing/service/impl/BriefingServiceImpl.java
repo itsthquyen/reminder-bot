@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.account.service.AccountGuardService;
+import vn.botnhacviec.briefing.constants.BriefingMessages;
 import vn.botnhacviec.briefing.service.BriefingService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelRegistry;
@@ -103,7 +104,7 @@ public class BriefingServiceImpl implements BriefingService {
             if (adapter.isPresent() && adapter.get().canSendNow(acc, now)) {
                 try {
                     adapter.get().send(acc.getExternalChatId(), guard.chatLocked(acc.getId())
-                            ? OutgoingMessage.of("🔒 Bạn có việc hôm nay. Xem trong /dangnhap.")
+                            ? OutgoingMessage.of(BriefingMessages.BAN_CO_VIEC_HOM_NAY)
                             : message);
                     return true;
                 } catch (RuntimeException e) {
@@ -136,7 +137,7 @@ public class BriefingServiceImpl implements BriefingService {
 
     private OutgoingMessage briefing(PersonalItemService.View view, List<Reminder> reminders, AppUser user, boolean evening) {
         var today = view.today();
-        var lines = new StringBuilder(evening ? "🌙 Tổng kết hôm nay" : "☀️ Chào buổi sáng!");
+        var lines = new StringBuilder(evening ? BriefingMessages.TONG_KET_HOM_NAY : BriefingMessages.CHAO_BUOI_SANG);
         if (evening) {
             String alerts = organizer.budgetAlerts(user.getId(),today);
             if (!alerts.isEmpty()) lines.append("\n").append(alerts);
@@ -146,15 +147,13 @@ public class BriefingServiceImpl implements BriefingService {
             var due = i.due();
             String line = switch (i.kind()) {
                 case "BILL" -> !i.logged() && due != null && !due.isAfter(today)
-                        ? "💰 " + i.title() + String.format(Locale.GERMANY, " %,d đ", i.amount())
-                            + (due.isBefore(today) ? " · quá hạn" : " · đến hạn hôm nay") : null;
+                        ? BriefingMessages.BRIEFING_TEXT_2.formatted(i.title(), String.format(Locale.GERMANY, BriefingMessages.BRIEFING_TEXT, i.amount()), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.DEN_HAN_HOM_NAY)) : null;
                 case "CONTACT" -> due != null && !due.isAfter(today.plusDays(7))
-                        ? "🎂 Sinh nhật " + i.title() + (due.equals(today) ? " hôm nay" :
-                            " sau " + ChronoUnit.DAYS.between(today, due) + " ngày") : null;
+                        ? BriefingMessages.SINH_NHAT.formatted(i.title(), (due.equals(today) ? BriefingMessages.HOM_NAY :
+                            BriefingMessages.SAU_NGAY.formatted(ChronoUnit.DAYS.between(today, due)))) : null;
                 case "TASK" -> !"DONE".equals(i.stage()) && due != null && !due.isAfter(today)
-                        ? "📌 " + i.title() + (due.isBefore(today) ? " · quá hạn" : " · hạn hôm nay") : null;
-                case "HABIT" -> "🏃 " + i.title() + " · chuỗi " + i.streak() + " ngày"
-                        + (i.logged() ? " · đã xong" : " · chưa đánh dấu");
+                        ? BriefingMessages.BRIEFING_TEXT_3.formatted(i.title(), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.HAN_HOM_NAY)) : null;
+                case "HABIT" -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(), (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));
                 default -> null;
             };
             if (line != null) {
@@ -167,8 +166,8 @@ public class BriefingServiceImpl implements BriefingService {
                     .append(r.getEventAt().atZone(user.zone()).toLocalTime().withNano(0).withSecond(0))
                     .append(" — ").append(r.getContent());
         }
-        if (lines.indexOf("\n") < 0) lines.append("\nKhông có việc cần nhắc hôm nay.");
-        if (lines.length() > 3700) return OutgoingMessage.of(lines.substring(0, 3650) + "\n… Xem thêm trên web.");
+        if (lines.indexOf("\n") < 0) lines.append(BriefingMessages.KHONG_CO_VIEC_CAN_NHAC);
+        if (lines.length() > 3700) return OutgoingMessage.of(BriefingMessages.XEM_THEM_TREN_WEB.formatted(lines.substring(0, 3650)));
         return OutgoingMessage.of(lines.toString());
     }
 }

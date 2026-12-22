@@ -6,6 +6,7 @@ import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.expense.constants.FinanceContextPatterns;
 import vn.botnhacviec.expense.service.FinanceContextService;
 
 @Service
@@ -66,7 +67,7 @@ public final class FinanceContextServiceImpl implements FinanceContextService {
         if(id!=null && !id.isBlank())
             db.update("insert into finance_receipt(account_id,user_id,source_id,result_enc,expires_at,next_attempt,native_id,entry_id,entry_revision) values(?,?,?,?,?,?,?,?,?)",
                     account,uid,id,crypto.encryptText(json.writeValueAsString(response)),now()+604800,
-                    response.buttons().isEmpty() && response.text().matches("(?s)^(?:💸 |💰 )?Đã (?:ghi|trả|cập nhật|sửa).*")?now()+90:null,nativeId,
+                    response.buttons().isEmpty() && FinanceContextPatterns.DA_GHI_TRA_CAP.matcher(response.text()).matches()?now()+90:null,nativeId,
                     state.entry!=0 && state.pending==null?state.entry:null,state.revision);
     }
 

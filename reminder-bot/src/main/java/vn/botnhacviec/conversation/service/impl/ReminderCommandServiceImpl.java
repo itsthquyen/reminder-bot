@@ -6,6 +6,8 @@ import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ReminderCommandMessages;
+import vn.botnhacviec.conversation.constants.ReminderCommandPatterns;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -34,7 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Service
 public class ReminderCommandServiceImpl implements ReminderCommandService {
@@ -78,18 +79,17 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public boolean answerSchedule(UserContext ctx, String text, ChatReply reply) {
         AppUser user = ctx.user();
-        String f = ChatLanguage.fold(ChatLanguage.reminder(text)).replaceAll("[?!.]+$", "");
-        Matcher day = Pattern.compile("^(?:xem )?(?:lich )?(hom nay|ngay mai|mai|ngay kia|mot)(?: (.+))?$").matcher(f);
+        String f = ReminderCommandPatterns.ANSWER_SCHEDULE_PATTERN.matcher(ChatLanguage.fold(ChatLanguage.reminder(text))).replaceAll("");
+        Matcher day = ReminderCommandPatterns.XEM_LICH_HOM_NAY.matcher(f);
         if (!day.matches()) return false;
         LocalDate date = today(user).plusDays(switch (day.group(1)) {
             case "hom nay" -> 0;
             case "mai", "ngay mai" -> 1;
             default -> 2;
         });
-        String topic = day.group(2) == null ? "" : day.group(2)
-                .replaceAll("\\b(?:minh|toi|tui|co|lich|viec|gi|j|nao|khong|ko|k|may gio|may h|luc|nhi|phai|lam)\\b", "")
+        String topic = day.group(2) == null ? "" : ReminderCommandPatterns.MINH_TOI_TUI_CO.matcher(day.group(2)).replaceAll("")
                 .replaceAll("\\s+", " ").strip();
-        StringBuilder result = new StringBuilder("📅 Lịch nhắc ngày " + date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        StringBuilder result = new StringBuilder(ReminderCommandMessages.LICH_NHAC_NGAY.formatted(date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))));
         int count = 0;
         for (Reminder item : reminders.upcoming(user.getId())) {
             LocalDateTime when = LocalDateTime.ofInstant(item.getEventAt(), user.zone());
@@ -103,8 +103,8 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
                 if (++count == 20) break;
             }
         }
-        if (count == 0 && !topic.isEmpty() && !f.matches(".*\\b(?:lich|may gio|may h|co .+ (?:khong|ko|k))\\b.*")) return false;
-        if (count == 0) reply.send(ReplyBuilder.text(result + "\nChưa có lời nhắc nào."));
+        if (count == 0 && !topic.isEmpty() && !ReminderCommandPatterns.LICH_MAY_GIO_CO.matcher(f).matches()) return false;
+        if (count == 0) reply.send(ReplyBuilder.text(ReminderCommandMessages.CHUA_CO_LOI_NHAC_NAO.formatted(result)));
         conversationMemoryService.topic(ctx.account().getId(), "A", date.toString());
         return true;
     }
@@ -128,7 +128,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         }
         if (!parsed.ok()) {
             String task = parsed.content() == null ? "" : parsed.content().strip();
-            if (ChatLanguage.fold(text).matches("^(?:nho )?nhac .*") && task.length() >= 3 && !text.endsWith("?")) {
+            if (ReminderCommandPatterns.NHO_NHAC.matcher(ChatLanguage.fold(text)).matches() && task.length() >= 3 && !text.endsWith("?")) {
                 reply.send(choicePromptService.askTime(ctx, task));
             } else reply.send(ReplyBuilder.noTime());
             return;
@@ -136,7 +136,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         // Còn sót cụm chỉ thời gian trong nội dung nghĩa là mình hiểu thiếu: hỏi lại, không đặt lịch sai.
         var missed = TimeWords.leftover(parsed.content() == null ? "" : parsed.content());
         if (missed.isPresent()) {
-            reply.send(ReplyBuilder.text("Mình chưa chắc phần “" + missed.get() + "” nên chưa đặt lịch. Bạn viết rõ ngày giờ giúp mình, ví dụ “nhắc mình 20/12 7h30 đi khám”."));
+            reply.send(ReplyBuilder.text(ReminderCommandMessages.MINH_CHUA_CHAC_PHAN_NEN.formatted(missed.get())));
             return;
         }
         saveReminder(ctx,parsed,text,reply,debtId);
@@ -164,8 +164,8 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public void delete(UserContext ctx, String arg, ChatReply reply) {
         List<Integer> nums = numbers(arg);
-        if (nums.isEmpty() || !arg.matches("\\d{1,4}(?:[\\s,]+\\d{1,4})*")) {
-            reply.send(ReplyBuilder.text("Gõ /xoa kèm số thứ tự trong /list, ví dụ: /xoa 2 (xóa nhiều: /xoa 1 3)"));
+        if (nums.isEmpty() || !ReminderCommandPatterns.DELETE_PATTERN.matcher(arg).matches()) {
+            reply.send(ReplyBuilder.text(ReminderCommandMessages.GO_XOA_KEM_SO_THU));
             return;
         }
         reply.send(itemDeletionService.askReminders(ctx.user(), ctx.account().getId(), nums));
@@ -174,8 +174,8 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public void edit(AppUser user, String arg, ChatReply reply) {
         String[] p = arg.split("\\s+", 2);
-        if (p.length < 2 || !p[0].matches("\\d{1,4}")) {
-            reply.send(ReplyBuilder.text("Gõ /sua <số thứ tự> <thời gian mới>, ví dụ: /sua 2 9h hoặc /sua 2 thứ 6 14h nộp báo cáo"));
+        if (p.length < 2 || !ReminderCommandPatterns.EDIT_PATTERN.matcher(p[0]).matches()) {
+            reply.send(ReplyBuilder.text(ReminderCommandMessages.GO_SUA_SO_THU_TU));
             return;
         }
         int index = Integer.parseInt(p[0]);
@@ -187,28 +187,26 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         }
         Optional<Reminder> r = reminders.edit(user, index, parsed);
         if (r.isEmpty()) {
-            reply.send(ReplyBuilder.text("Không có việc số " + index + ". Xem số thứ tự bằng /list"));
+            reply.send(ReplyBuilder.text(ReminderCommandMessages.KHONG_CO_VIEC_SO_XEM.formatted(index)));
             return;
         }
         Reminder x = r.get();
-        reply.send(ItemActions.reminder("✏️ Đã sửa: " + x.getContent() + "\n⏰ "
-                + VnFormat.when(LocalDateTime.ofInstant(x.getEventAt(), zone), today(user))
-                + plans.conflict(user,LocalDateTime.ofInstant(x.getEventAt(),zone),x.getId()), x.getId()));
+        reply.send(ItemActions.reminder(ReminderCommandMessages.DA_SUA.formatted(x.getContent(), VnFormat.when(LocalDateTime.ofInstant(x.getEventAt(), zone), today(user)), plans.conflict(user,LocalDateTime.ofInstant(x.getEventAt(),zone),x.getId())), x.getId()));
     }
 
     @Override
     public void completeTask(UserContext ctx, String arg, ChatReply reply, IncomingMessage msg) {
         String num = arg.replace("#", "").strip();
-        if (!num.matches("\\d{1,9}")) {
-            reply.send(ReplyBuilder.text("Gõ /xong <số việc>, vd /xong 12. Xem số việc bằng /cuatoi"));
+        if (!ReminderCommandPatterns.COMPLETE_TASK_PATTERN.matcher(num).matches()) {
+            reply.send(ReplyBuilder.text(ReminderCommandMessages.GO_XONG_SO_VIEC_VD));
             return;
         }
         ChangeOutcome out = callbacks.completeTask(Long.parseLong(num), ctx.user(), msg);
         reply.send(ReplyBuilder.text(switch (out) {
-            case ChangeOutcome.Ok ok -> "✅ Đã xong #" + num + ": " + ok.task().getTitle() + ". Mình đã báo cho nhóm!";
-            case ChangeOutcome.NotFound n -> "Không có việc #" + num + ". Xem bằng /cuatoi";
-            case ChangeOutcome.Forbidden f -> "Việc #" + num + " không phải của bạn.";
-            case ChangeOutcome.AlreadyClosed c -> "Việc #" + num + " đã đóng rồi.";
+            case ChangeOutcome.Ok ok -> ReminderCommandMessages.DA_XONG_MINH_BAO_CHO.formatted(num, ok.task().getTitle());
+            case ChangeOutcome.NotFound n -> ReminderCommandMessages.KHONG_CO_VIEC_XEM_BANG.formatted(num);
+            case ChangeOutcome.Forbidden f -> ReminderCommandMessages.VIEC_KHONG_PHAI_CUA_BAN.formatted(num);
+            case ChangeOutcome.AlreadyClosed c -> ReminderCommandMessages.VIEC_DA_DONG_ROI.formatted(num);
         }));
     }
 
@@ -231,8 +229,8 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
 
     private static List<Integer> numbers(String s) {
         List<Integer> out = new ArrayList<>();
-        for (String p : s.split("[\\s,]+")) {
-            if (p.matches("\\d{1,4}") && !out.contains(Integer.parseInt(p))) {
+        for (String p : ReminderCommandPatterns.NUMBERS_PATTERN.split(s)) {
+            if (ReminderCommandPatterns.EDIT_PATTERN.matcher(p).matches() && !out.contains(Integer.parseInt(p))) {
                 out.add(Integer.parseInt(p));
             }
         }

@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.account.constants.AccountGuardMessages;
+import vn.botnhacviec.account.constants.AccountGuardPatterns;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -35,9 +37,9 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         db = new JdbcTemplate(source);
         this.clock = clock;
         this.crypto = crypto;
-        admins = new HashSet<>(Arrays.asList(ids.strip().split("\\s*,\\s*")));
+        admins = new HashSet<>(Arrays.asList(AccountGuardPatterns.SETUP_PATTERN.split(ids.strip())));
         admins.remove("");
-        if (limit < 1 || quota < 1) throw new IllegalArgumentException("Kiểm tra giới hạn tin nhắn và ảnh");
+        if (limit < 1 || quota < 1) throw new IllegalArgumentException(AccountGuardMessages.KIEM_TRA_GIOI_HAN_TIN);
         this.limit = limit;
         this.quota = quota;
     }
@@ -158,7 +160,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
             try {
                 if(java.nio.file.Files.isRegularFile(path))
                     db.update("update note set media_bytes=? where id=?",crypto.decrypt(java.nio.file.Files.readAllBytes(path)).length,row.get("id"));
-            } catch(java.io.IOException e) { throw new IllegalStateException("Không đọc được kho ảnh",e); }
+            } catch(java.io.IOException e) { throw new IllegalStateException(AccountGuardMessages.KHONG_DOC_DUOC_KHO_ANH,e); }
         }
     }
     @Override
@@ -187,7 +189,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
         finally { spec.clearPassword(); }
     }
-    private static boolean valid(String pin) { return pin != null && pin.matches("[0-9]{6,12}"); }
+    private static boolean valid(String pin) { return pin != null && AccountGuardPatterns.VALID_PATTERN_6_12.matcher(pin).matches(); }
 
     @Override
     @Transactional(noRollbackFor = ApiException.class)
@@ -196,15 +198,15 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         var row = db.queryForMap("select pin_hash,pin_failures,pin_retry_at from app_user where id=?",uid);
         String cipher = (String)row.get("pin_hash");
         if (cipher == null) {
-            if (required) throw ApiException.forbidden("Hãy đặt PIN trước.");
+            if (required) throw ApiException.forbidden(AccountGuardMessages.HAY_DAT_PIN_TRUOC);
             return;
         }
-        if (((Number)row.get("pin_retry_at")).longValue()>now()) throw new ApiException(429,"PIN tạm khóa. Thử lại sau 15 phút.");
+        if (((Number)row.get("pin_retry_at")).longValue()>now()) throw new ApiException(429,AccountGuardMessages.PIN_TAM_KHOA_THU_LAI);
         String[] hash = crypto.decryptText(cipher).split(":");
         if (!valid(pin) || !MessageDigest.isEqual(Base64.getDecoder().decode(hash[1]),derive(pin,Base64.getDecoder().decode(hash[0])))) {
             int n = ((Number)row.get("pin_failures")).intValue()+1;
             db.update("update app_user set pin_failures=?,pin_retry_at=? where id=?",n>=5?0:n,n>=5?now()+900:0,uid);
-            throw new ApiException(n>=5?429:403, n>=5?"PIN tạm khóa 15 phút.":"PIN không đúng.");
+            throw new ApiException(n>=5?429:403, n>=5?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
         }
         db.update("update app_user set pin_failures=0,pin_retry_at=0 where id=?",uid);
     }
@@ -212,7 +214,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     @Override
     @Transactional(noRollbackFor = ApiException.class)
     public void setPin(long uid,String current,String next,String session) {
-        if (!valid(next)) throw ApiException.badRequest("PIN cần 6–12 chữ số.");
+        if (!valid(next)) throw ApiException.badRequest(AccountGuardMessages.PIN_CAN_6_12_CHU);
         verify(uid,current,false);
         byte[] salt = new byte[16];
         RANDOM.nextBytes(salt);
@@ -235,14 +237,14 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     public void unlockChat(long uid,String channel) {
         long until = "TELEGRAM".equals(channel) ? 0 : now()+900;
         int n = db.update("update channel_account set unlocked_until=? where user_id=? and channel=? and dm_open=true",until,uid,channel);
-        if(n==0) throw ApiException.badRequest("Hãy mở chat riêng với bot trên kênh này trước.");
+        if(n==0) throw ApiException.badRequest(AccountGuardMessages.HAY_MO_CHAT_RIENG_VOI);
     }
 
     @Override
     @Transactional
     public void suspend(long actor,long id, boolean value) {
-        if (!admin(actor) || suspended(actor) || actor==id || admin(id)) throw ApiException.forbidden("Không được đổi trạng thái tài khoản này.");
-        if(db.update("update app_user set suspended=? where id=?",value,id)!=1) throw ApiException.notFound("Không tìm thấy người dùng.");
+        if (!admin(actor) || suspended(actor) || actor==id || admin(id)) throw ApiException.forbidden(AccountGuardMessages.KHONG_DUOC_DOI_TRANG_THAI);
+        if(db.update("update app_user set suspended=? where id=?",value,id)!=1) throw ApiException.notFound(AccountGuardMessages.KHONG_TIM_THAY_NGUOI_DUNG);
         if(value) {
             resetSessions(id);
             for(String table: List.of("web_session","web_login","link_code"))

@@ -9,6 +9,7 @@ import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
+import vn.botnhacviec.dashboard.constants.DashboardMessages;
 import vn.botnhacviec.dashboard.service.DashboardService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
@@ -102,13 +103,13 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public AppUser user(long uid) {
-        return users.find(uid).orElseThrow(() -> new ApiException(401, "Tài khoản không còn tồn tại"));
+        return users.find(uid).orElseThrow(() -> new ApiException(401, DashboardMessages.TAI_KHOAN_KHONG_CON_TON));
     }
 
     @Override
     public Me me(long uid) {
         AppUser u = user(uid);
-        return new Me(u.getId(), u.getDisplayName() == null ? "Bạn" : u.getDisplayName(), u.getTimezone(),
+        return new Me(u.getId(), u.getDisplayName() == null ? DashboardMessages.BAN : u.getDisplayName(), u.getTimezone(),
                 assistant.aiEnabled(), props.telegram().username());
     }
 
@@ -150,20 +151,20 @@ public class DashboardServiceImpl implements DashboardService {
         AppUser u = user(uid);
         ParseResult p = parse(u, text);
         return reminders.editById(u, id, p).map(r -> view(r, u.zone(), today(u)))
-                .orElseThrow(() -> ApiException.notFound("Không tìm thấy nhắc này"));
+                .orElseThrow(() -> ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_NHAC_NAY));
     }
 
     @Override
     public void act(long uid, long id, Action action) {
         if (reminders.act(user(uid), id, action) instanceof ActionOutcome.NotFound) {
-            throw ApiException.notFound("Không tìm thấy nhắc này");
+            throw ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_NHAC_NAY);
         }
     }
 
     @Override
     public List<CalendarEvent> calendar(long uid, LocalDate from, LocalDate to) {
         if (to.isBefore(from) || Duration.between(from.atStartOfDay(), to.atStartOfDay()).toDays() > 62) {
-            throw ApiException.badRequest("Khoảng ngày không hợp lệ (tối đa 62 ngày)");
+            throw ApiException.badRequest(DashboardMessages.KHOANG_NGAY_KHONG_HOP_LE);
         }
         AppUser u = user(uid);
         ZoneId zone = u.zone();
@@ -182,7 +183,7 @@ public class DashboardServiceImpl implements DashboardService {
                 next = rule.nextAfter(start.minusMinutes(1));
             }
             while (next.isBefore(end)) {
-                out.add(new CalendarEvent("reminder", r.getId(), "🔁 " + r.getContent(), next.toString(),
+                out.add(new CalendarEvent("reminder", r.getId(), DashboardMessages.CALENDAR_TEXT.formatted(r.getContent()), next.toString(),
                         "PENDING", null));
                 next = rule.afterOccurrence(next);
             }
@@ -191,7 +192,7 @@ public class DashboardServiceImpl implements DashboardService {
             if (t.deadlineAt() != null) {
                 LocalDateTime d = LocalDateTime.parse(t.deadlineAt());
                 if (!d.isBefore(start) && d.isBefore(end)) {
-                    out.add(new CalendarEvent("task", t.id(), "📌 " + t.title(), t.deadlineAt(), t.status(), t.group()));
+                    out.add(new CalendarEvent("task", t.id(), DashboardMessages.CALENDAR_TEXT_2.formatted(t.title()), t.deadlineAt(), t.status(), t.group()));
                 }
             }
         }
@@ -209,7 +210,7 @@ public class DashboardServiceImpl implements DashboardService {
     @Override
     public NoteDto addNote(long uid, String text) {
         if (text == null || text.isBlank()) {
-            throw ApiException.badRequest("Nội dung ghi chú đang trống");
+            throw ApiException.badRequest(DashboardMessages.NOI_DUNG_GHI_CHU_DANG);
         }
         return note(notes.saveText(uid, text.strip()), user(uid).zone());
     }
@@ -217,26 +218,26 @@ public class DashboardServiceImpl implements DashboardService {
     @Override
     public void deleteNote(long uid, long id) {
         if (!notes.delete(uid, id)) {
-            throw ApiException.notFound("Không tìm thấy ghi chú này");
+            throw ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_GHI_CHU);
         }
     }
 
     @Override
     public Photo photo(long uid, long id) {
         NoteView n = notes.find(uid, id).filter(NoteView::isPhoto)
-                .orElseThrow(() -> ApiException.notFound("Không tìm thấy ảnh"));
+                .orElseThrow(() -> ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_ANH));
         Optional<byte[]> data = notes.readBackup(n);
         if (data.isEmpty() && n.mediaChannel() != null && n.mediaRef() != null) {
             data = channels.get(Channel.valueOf(n.mediaChannel())).flatMap(a -> a.downloadPhoto(n.mediaRef()));
         }
         return data.map(d -> new Photo(d, n.mediaType() == null ? "image/jpeg" : n.mediaType()))
-                .orElseThrow(() -> ApiException.notFound("Ảnh không còn tải được"));
+                .orElseThrow(() -> ApiException.notFound(DashboardMessages.ANH_KHONG_CON_TAI_DUOC));
     }
 
     @Override
     public AskResult ask(long uid, String question,String session) {
         if (question == null || question.isBlank()) {
-            throw ApiException.badRequest("Bạn muốn hỏi gì?");
+            throw ApiException.badRequest(DashboardMessages.BAN_MUON_HOI_GI);
         }
         List<String> texts = new ArrayList<>();
         List<Long> photos = new ArrayList<>();
@@ -258,8 +259,8 @@ public class DashboardServiceImpl implements DashboardService {
             }
         });
         if (!answered) {
-            texts.add(assistant.aiEnabled() ? "Mình không trả lời được câu này."
-                    : "Mình không thấy ghi chú nào khớp. (Bật AI để hỏi bằng câu tự nhiên.)");
+            texts.add(assistant.aiEnabled() ? DashboardMessages.MINH_KHONG_TRA_LOI_DUOC
+                    : DashboardMessages.MINH_KHONG_THAY_GHI_CHU);
         }
         return new AskResult(texts, photos);
     }
@@ -302,15 +303,15 @@ public class DashboardServiceImpl implements DashboardService {
         Workspace ws = team.workspace(groupId).orElseThrow();
         ZoneId zone = ws.zone();
         if (text == null || text.isBlank()) {
-            throw ApiException.badRequest("Bạn chưa ghi nội dung việc");
+            throw ApiException.badRequest(DashboardMessages.BAN_CHUA_GHI_NOI_DUNG);
         }
         ParseResult p = parser.parse(text.strip(), time.nowIn(zone));
         if (p.error() == ParseResult.Error.PAST) {
-            throw ApiException.badRequest("Thời hạn này đã qua");
+            throw ApiException.badRequest(DashboardMessages.THOI_HAN_NAY_DA_QUA);
         }
         String title = p.ok() ? p.content() : text.strip();
         if (title == null || title.isBlank()) {
-            throw ApiException.badRequest("Bạn chưa ghi nội dung việc");
+            throw ApiException.badRequest(DashboardMessages.BAN_CHUA_GHI_NOI_DUNG);
         }
         title = Character.toUpperCase(title.charAt(0)) + title.substring(1);
         Instant deadline = p.ok() ? p.eventAt().atZone(zone).toInstant() : null;
@@ -328,12 +329,12 @@ public class DashboardServiceImpl implements DashboardService {
         switch (out) {
             case ChangeOutcome.Ok ok -> notifier.sendToGroup(ok.task().getWorkspaceId(), done
                     ? TeamReplyBuilder.done(ok.task(), team.nameOf(uid))
-                    : OutgoingMessage.of("🗑️ " + team.nameOf(uid) + " đã hủy #" + taskId + ": " + ok.task().getTitle()));
-            case ChangeOutcome.NotFound n -> throw ApiException.notFound("Không tìm thấy việc này");
+                    : OutgoingMessage.of(DashboardMessages.DA_HUY.formatted(team.nameOf(uid), taskId, ok.task().getTitle())));
+            case ChangeOutcome.NotFound n -> throw ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_VIEC_NAY);
             case ChangeOutcome.Forbidden f -> throw ApiException.forbidden(done
-                    ? "Chỉ người được giao, người giao việc hoặc trưởng nhóm mới đánh dấu xong được"
-                    : "Chỉ người giao việc hoặc trưởng nhóm mới hủy được");
-            case ChangeOutcome.AlreadyClosed c -> throw ApiException.badRequest("Việc này đã đóng rồi");
+                    ? DashboardMessages.CHI_NGUOI_DUOC_GIAO_VIEC
+                    : DashboardMessages.CHI_NGUOI_GIAO_VIEC_HOAC);
+            case ChangeOutcome.AlreadyClosed c -> throw ApiException.badRequest(DashboardMessages.VIEC_NAY_DA_DONG_ROI);
         }
     }
 
@@ -368,7 +369,7 @@ public class DashboardServiceImpl implements DashboardService {
         LocalTime qf = time(quietFrom);
         LocalTime qt = time(quietTo);
         if ((qf == null) != (qt == null) || qf != null && qf.equals(qt)) {
-            throw ApiException.badRequest("Giờ yên lặng cần đủ giờ bắt đầu và kết thúc (khác nhau)");
+            throw ApiException.badRequest(DashboardMessages.GIO_YEN_LANG_CAN_DU);
         }
         users.updateQuiet(uid, qf, qt);
         return settings(uid);
@@ -378,19 +379,19 @@ public class DashboardServiceImpl implements DashboardService {
 
     private WorkspaceMember membership(long uid, long groupId) {
         return members.findByWorkspaceIdAndUserId(groupId, uid)
-                .orElseThrow(() -> ApiException.forbidden("Bạn không ở trong nhóm này"));
+                .orElseThrow(() -> ApiException.forbidden(DashboardMessages.BAN_KHONG_TRONG_NHOM_NAY));
     }
 
     private ParseResult parse(AppUser u, String text) {
         if (text == null || text.isBlank()) {
-            throw ApiException.badRequest("Bạn chưa nhập nội dung");
+            throw ApiException.badRequest(DashboardMessages.BAN_CHUA_NHAP_NOI_DUNG);
         }
         ParseResult p = parser.parse(text.strip(), time.nowIn(u.zone()));
         if (p.error() == ParseResult.Error.PAST) {
-            throw ApiException.badRequest("Thời điểm này đã qua rồi");
+            throw ApiException.badRequest(DashboardMessages.THOI_DIEM_NAY_DA_QUA);
         }
         if (!p.ok()) {
-            throw ApiException.badRequest("Mình chưa thấy thời gian. Thử: \"mai 8h nộp bài\"");
+            throw ApiException.badRequest(DashboardMessages.MINH_CHUA_THAY_THOI_GIAN);
         }
         return p;
     }
@@ -431,6 +432,6 @@ public class DashboardServiceImpl implements DashboardService {
         }
         // Dùng lại bộ đọc giờ "7h", "07:30" của phần chat
         return ChatInputParser.parseClock(s)
-                .orElseThrow(() -> ApiException.badRequest("Giờ không hợp lệ: " + s));
+                .orElseThrow(() -> ApiException.badRequest(DashboardMessages.GIO_KHONG_HOP_LE.formatted(s)));
     }
 }

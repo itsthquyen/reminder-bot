@@ -2,6 +2,8 @@ package vn.botnhacviec.budget.service.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.budget.constants.BudgetMessages;
+import vn.botnhacviec.budget.constants.BudgetPatterns;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
@@ -14,17 +16,13 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.regex.Pattern;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
 public class BudgetServiceImpl implements BudgetService {
-    private static final String ALL="Tất cả";
     private static final List<String> CATEGORIES=ExpenseCategory.GROUPS;
-    private static final Pattern RULE=Pattern.compile("^(?:lan nao |tu nay )?(.+?) (?:cung xep|xep vao|thuoc nhom|luon la) (.+)$");
-    private static final Pattern LIMIT=Pattern.compile("^(?:dat |doi |cap nhat )?(?:ngan sach|han muc)(?: (.*))?$");
-    private static final String STALE="Hạn mức hoặc quy tắc đã thay đổi. Hãy kiểm tra lại.";
     private final JdbcTemplate db;
     private final CryptoService crypto;
     private final ExpenseEntryEditService actions;
@@ -42,7 +40,7 @@ public class BudgetServiceImpl implements BudgetService {
 
     @Override
     public String category(long uid,String label) {
-        String normalized=" "+ChatLanguage.fold(label).replaceAll("[^a-z0-9]+"," ").strip()+" ";
+        String normalized=" "+BudgetPatterns.CATEGORY_PATTERN.matcher(ChatLanguage.fold(label)).replaceAll(" ").strip()+" ";
         return rules(uid).stream().filter(r->normalized.contains(" "+ChatLanguage.fold(r.phrase())+" "))
                 .max(Comparator.comparingInt(r->r.phrase().length())).map(Rule::category).orElse(null);
     }
@@ -50,10 +48,10 @@ public class BudgetServiceImpl implements BudgetService {
     @Override
     public void setLimit(long uid,LocalDate today,String category,long value,long expectedId) {
         var month=today.withDayOfMonth(1);
-        if(!ALL.equals(category) && !CATEGORIES.contains(category) || value<0 || value>999999999999L)
-            throw new ApiException(422,"Danh mục hoặc số tiền không hợp lệ.");
+        if(!BudgetPatterns.ALL.equals(category) && !CATEGORIES.contains(category) || value<0 || value>999999999999L)
+            throw new ApiException(422,BudgetMessages.DANH_MUC_HOAC_SO_TIEN);
         long last=limits(uid,today).stream().filter(l->l.category().equals(category)).mapToLong(Limit::id).findFirst().orElse(0);
-        if(expectedId!=last) throw new ApiException(409,STALE);
+        if(expectedId!=last) throw new ApiException(409,BudgetPatterns.STALE);
         if(value==0) {
             db.update("delete from finance_budget where user_id=? and month_start=? and category=?",uid,month,category);
             return;
@@ -62,7 +60,7 @@ public class BudgetServiceImpl implements BudgetService {
     }
 
     private String categoryName(String raw) {
-        if(raw.isBlank() || raw.matches("tat ca|tong|chi tieu|chung")) return ALL;
+        if(raw.isBlank() || BudgetPatterns.TAT_CA_TONG_CHI.matcher(raw).matches()) return BudgetPatterns.ALL;
         return CATEGORIES.stream().filter(c->ChatLanguage.fold(c).equals(raw)).findFirst().orElse(null);
     }
 
@@ -72,7 +70,7 @@ public class BudgetServiceImpl implements BudgetService {
         db.query("select id,label_enc,amount,category_override,refund_of from spending_entry where user_id=? and is_income=false and spent_on>=? and spent_on<?",
                 rs->{
                     long amount=rs.getLong(3)*(rs.getObject(5)==null?1:-1);
-                    sums.merge(ALL,amount,Math::addExact);
+                    sums.merge(BudgetPatterns.ALL,amount,Math::addExact);
                     var items=parts.get(rs.getLong(1));
                     if(items==null) {
                         String category=rs.getString(4);
@@ -97,8 +95,7 @@ public class BudgetServiceImpl implements BudgetService {
 
     private static String describe(Limit l,long projected) {
         long left=l.amount()-l.spent()-projected;
-        return l.category()+" · Đã chi "+money(l.spent())+" / "+money(l.amount())
-                +(projected>0?" · Nếu chi thêm "+money(projected):"")+(left<0?" · Vượt ":" · Còn ")+money(Math.abs(left));
+        return BudgetMessages.DA_CHI.formatted(l.category(), money(l.spent()), money(l.amount()), (projected>0?BudgetMessages.NEU_CHI_THEM.formatted(money(projected)):""), (left<0?BudgetMessages.VUOT:BudgetMessages.CON), money(Math.abs(left)));
     }
 
     @Override
@@ -108,30 +105,30 @@ public class BudgetServiceImpl implements BudgetService {
             long used = limit.spent();
             long cap = limit.amount();
             long estimate = Math.round((double)used / date.getDayOfMonth() * date.lengthOfMonth());
-            String status = used > cap ? "🔴 Vượt " + money(used-cap)
-                    : used == cap ? "🔴 Đã hết hạn mức"
-                    : used >= cap-cap/5 ? "🟠 Đã dùng " + Math.round(100.0*used/cap) + "%"
-                    : estimate > cap ? "🟡 Có thể vượt cuối tháng" : "";
+            String status = used > cap ? BudgetMessages.VUOT_2.formatted(money(used-cap))
+                    : used == cap ? BudgetMessages.DA_HET_HAN_MUC
+                    : used >= cap-cap/5 ? BudgetMessages.DA_DUNG.formatted(Math.round(100.0*used/cap))
+                    : estimate > cap ? BudgetMessages.CO_THE_VUOT_CUOI_THANG : "";
             if (alertsOnly && status.isEmpty()) continue;
             StringBuilder line = new StringBuilder(limit.category()).append(" · ").append(money(used))
                     .append(" / ").append(money(cap));
             if (!status.isEmpty()) line.append(" · ").append(status);
             if (!alertsOnly || estimate > cap && used < cap)
-                line.append(" · Dự báo ").append(money(estimate));
-            if (used < cap) line.append(" · Còn ").append(money((cap-used)/(date.lengthOfMonth()-date.getDayOfMonth()+1)))
-                    .append("/ngày từ hôm nay");
+                line.append(BudgetMessages.DU_BAO).append(money(estimate));
+            if (used < cap) line.append(BudgetMessages.CON).append(money((cap-used)/(date.lengthOfMonth()-date.getDayOfMonth()+1)))
+                    .append(BudgetMessages.NGAY_TU_HOM_NAY);
             rows.add(line.toString());
         }
-        if (rows.isEmpty()) return alertsOnly ? "" : "Chưa đặt hạn mức. Thử “đặt ngân sách ăn uống 3tr tháng này”.";
-        return "Ngân sách " + MONTH.format(date) + "\n" + String.join("\n",rows);
+        if (rows.isEmpty()) return alertsOnly ? "" : BudgetMessages.CHUA_DAT_HAN_MUC_THU;
+        return BudgetMessages.NGAN_SACH.formatted(MONTH.format(date), String.join("\n",rows));
     }
 
     @Override
     public String warning(long uid,LocalDate date,String category) {
         StringBuilder result=new StringBuilder();
         for(var l:limits(uid,date)) {
-            if((l.category().equals(ALL) || l.category().equals(category)) && l.spent()>=l.amount()-l.amount()/5)
-                result.append("\nHạn mức ").append(MONTH.format(date)).append(" · ").append(describe(l,0));
+            if((l.category().equals(BudgetPatterns.ALL) || l.category().equals(category)) && l.spent()>=l.amount()-l.amount()/5)
+                result.append(BudgetMessages.HAN_MUC).append(MONTH.format(date)).append(" · ").append(describe(l,0));
         }
         return result.toString();
     }
@@ -147,91 +144,91 @@ public class BudgetServiceImpl implements BudgetService {
 
     @Override
     public String handle(long uid,String text,LocalDate today,State s,Pending p,long now) {
-        String f=ChatLanguage.fold(text).replaceFirst("[.!?]+$","").strip();
-        boolean confirm=p!=null && f.matches("xac nhan|dong y|ok") && !text.contains("?");
+        String f=BudgetPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
+        boolean confirm=p!=null && BudgetPatterns.XAC_NHAN_DONG_OK.matcher(f).matches() && !text.contains("?");
         if(confirm && p.action().equals("BUDGET")) {
-            if(today.withDayOfMonth(1).toEpochDay()!=p.revision()) return "Đã đổi tháng. Chưa lưu hạn mức.";
+            if(today.withDayOfMonth(1).toEpochDay()!=p.revision()) return BudgetMessages.DA_DOI_THANG_CHUA_LUU;
             long last=limits(uid,today).stream().filter(l->l.category().equals(p.text())).mapToLong(Limit::id).findFirst().orElse(0);
-            if(last!=p.target()) return STALE;
+            if(last!=p.target()) return BudgetPatterns.STALE;
             setLimit(uid,today,p.text(),p.amount(),p.target());
             s.debt(0);
             s.budget=p.text();
-            if(p.amount()==0) return "Đã bỏ hạn mức "+p.text()+" tháng "+MONTH.format(today)+".";
-            return "Đã lưu hạn mức tháng "+MONTH.format(today)+" · "+p.text()+" "+money(p.amount())+".";
+            if(p.amount()==0) return BudgetMessages.DA_BO_HAN_MUC_THANG.formatted(p.text(), MONTH.format(today));
+            return BudgetMessages.DA_LUU_HAN_MUC_THANG.formatted(MONTH.format(today), p.text(), money(p.amount()));
         }
         if(confirm && p.action().equals("CATEGORY")) {
             String[] fields=p.text().split("\\|",2);
             var existing=rule(uid,fields[0]);
             if(existing==null && p.target()==0)
                 db.update("insert into finance_rule(user_id,phrase_enc,category) values(?,?,?)",uid,crypto.encryptText(fields[0]),fields[1]);
-            else if(existing==null || existing.id()!=p.target() || existing.revision()!=p.revision()) return STALE;
+            else if(existing==null || existing.id()!=p.target() || existing.revision()!=p.revision()) return BudgetPatterns.STALE;
             else db.update("update finance_rule set category=?,revision=revision+1 where id=? and user_id=?",fields[1],p.target(),uid);
-            return "Đã lưu quy tắc "+fields[0]+" → "+fields[1]+". Chỉ áp dụng cho khoản chi mới.";
+            return BudgetMessages.DA_LUU_QUY_TAC_CHI.formatted(fields[0], fields[1]);
         }
         if(confirm && p.action().equals("REMOVE_RULE")) {
             return db.update("delete from finance_rule where id=? and user_id=? and revision=?",p.target(),uid,p.revision())==1?
-                    "Đã bỏ quy tắc. Các khoản cũ vẫn giữ danh mục.":STALE;
+                    BudgetMessages.DA_BO_QUY_TAC_CAC:BudgetPatterns.STALE;
         }
         if(f.equals("quy tac chi tieu")) {
-            var out=new StringBuilder("Quy tắc chi tiêu");
+            var out=new StringBuilder(BudgetMessages.QUY_TAC_CHI_TIEU);
             for(var r:rules(uid)) out.append("\n#").append(r.id()).append(" · ").append(r.phrase()).append(" → ").append(r.category());
             return out.toString();
         }
-        if(f.matches("bo quy tac #?[0-9]{1,18}") && !text.contains("?")) {
+        if(BudgetPatterns.BO_QUY_TAC_1.matcher(f).matches() && !text.contains("?")) {
             long id=Long.parseLong(f.replaceAll("\\D",""));
             var selected=rules(uid).stream().filter(r->r.id()==id).findFirst();
-            if(selected.isEmpty()) return "Không tìm thấy quy tắc của bạn.";
+            if(selected.isEmpty()) return BudgetMessages.KHONG_TIM_THAY_QUY_TAC;
             s.ask("REMOVE_RULE",id,selected.get().revision(),0,"",now);
-            return "Bỏ quy tắc "+selected.get().phrase()+"? Nhắn “đồng ý” hoặc “hủy”.";
+            return BudgetMessages.BO_QUY_TAC_NHAN_DONG.formatted(selected.get().phrase());
         }
-        var rule=RULE.matcher(f);
+        var rule=BudgetPatterns.RULE.matcher(f);
         if(rule.matches() && !text.contains("?")) {
             String phrase=text.substring(rule.start(1),rule.end(1));
             String category=categoryName(rule.group(2));
-            if(category==null || ALL.equals(category) || !phrase.matches("[\\p{L}][\\p{L} ]{1,39}") ||
-                    ChatLanguage.fold(phrase).matches(".*\\b(tra|no|thu|chi|huy|nhac|luong|xoa|sua|xac nhan|dong y)\\b.*"))
-                return "Ví dụ “lần nào Grab cũng xếp Đi lại”. Không dùng từ khóa lệnh làm mẫu.";
+            if(category==null || BudgetPatterns.ALL.equals(category) || !BudgetPatterns.HANDLE_PATTERN_1_39.matcher(phrase).matches() ||
+                    BudgetPatterns.TRA_NO_THU_CHI.matcher(ChatLanguage.fold(phrase)).matches())
+                return BudgetMessages.VI_DU_LAN_NAO_GRAB;
             var existing=rule(uid,phrase);
-            if(existing==null && rules(uid).size()>=50) return "Đã đủ 50 quy tắc. Nhắn “quy tắc chi tiêu” để kiểm tra.";
+            if(existing==null && rules(uid).size()>=50) return BudgetMessages.DA_DU_50_QUY_TAC;
             s.ask("CATEGORY",existing==null?0:existing.id(),existing==null?0:existing.revision(),0,phrase+"|"+category,now);
-            return "Khoản chi mới có cụm “"+phrase+"” sẽ vào "+category+". Nhắn “đồng ý” hoặc “hủy” trong 5 phút.";
+            return BudgetMessages.KHOAN_CHI_MOI_CO_CUM.formatted(phrase, category);
         }
 
         long projected=0;
         String category=null;
         boolean previous=f.contains("thang truoc");
         LocalDate date=previous?today.minusMonths(1):today;
-        if(f.matches("bo (?:ngan sach|han muc)(?: .*)?") && !text.contains("?")) {
-            String key=categoryName(f.replaceFirst("^bo (?:ngan sach|han muc) *","").replaceFirst(" thang nay$",""));
+        if(BudgetPatterns.BO_NGAN_SACH_HAN.matcher(f).matches() && !text.contains("?")) {
+            String key=categoryName(BudgetPatterns.THANG_NAY.matcher(BudgetPatterns.BO_NGAN_SACH_HAN_2.matcher(f).replaceFirst("")).replaceFirst(""));
             var chosen=limits(uid,today).stream().filter(l->l.category().equals(key)).findFirst();
-            if(chosen.isEmpty()) return "Không thấy hạn mức cần bỏ trong tháng này.";
+            if(chosen.isEmpty()) return BudgetMessages.KHONG_THAY_HAN_MUC_CAN;
             s.ask("BUDGET",chosen.get().id(),today.withDayOfMonth(1).toEpochDay(),0,key,now);
-            return "Bỏ hạn mức "+key+" tháng "+MONTH.format(today)+"? Nhắn “đồng ý” hoặc “hủy”.";
+            return BudgetMessages.BO_HAN_MUC_THANG_NHAN.formatted(key, MONTH.format(today));
         }
-        var limit=LIMIT.matcher(f);
+        var limit=BudgetPatterns.LIMIT.matcher(f);
         if(limit.matches()) {
-            String rest=Objects.toString(limit.group(1),"").replaceAll("\\bthang (nay|truoc)\\b","").strip();
+            String rest=BudgetPatterns.THANG_NAY_TRUOC.matcher(Objects.toString(limit.group(1),"")).replaceAll("").strip();
             var value=MONEY.matcher(rest);
             if(value.find()) {
                 long n=amount(value.group());
-                category=categoryName((rest.substring(0,value.start())+" "+rest.substring(value.end())).strip().replaceFirst(" (la|thanh)$",""));
+                category=categoryName(BudgetPatterns.LA_THANH.matcher((rest.substring(0,value.start())+" "+rest.substring(value.end())).strip()).replaceFirst(""));
                 if(category==null || n==0 || previous || text.contains("?") || value.find())
-                    return "Chưa lưu. Ví dụ “đặt ngân sách ăn uống 3tr tháng này”.";
+                    return BudgetMessages.CHUA_LUU_VI_DU_DAT;
                 String key=category;
                 long last=limits(uid,today).stream().filter(l->l.category().equals(key)).mapToLong(Limit::id).findFirst().orElse(0);
                 s.ask("BUDGET",last,today.withDayOfMonth(1).toEpochDay(),n,category,now);
-                return "Đặt hạn mức "+category+" tháng "+MONTH.format(today)+" là "+money(n)+" cho cá nhân và mọi chuyến? Nhắn “đồng ý” hoặc “hủy”.";
+                return BudgetMessages.DAT_HAN_MUC_THANG_LA.formatted(category, MONTH.format(today), money(n));
             }
-            String query=rest.replaceFirst("(?:con )?(?:bao nhieu|bn)(?: tien)?$","").strip();
+            String query=BudgetPatterns.CON_BAO_NHIEU_BN.matcher(rest).replaceFirst("").strip();
             if(!query.isEmpty()) {
                 category=categoryName(query);
-                if(category==null) return "Danh mục hỗ trợ gồm "+String.join(", ",CATEGORIES)+".";
+                if(category==null) return BudgetMessages.DANH_MUC_HO_TRO_GOM.formatted(String.join(", ",CATEGORIES));
             }
-        } else if(s.budget!=null && f.matches("(?:the |con )?thang (truoc|nay)|con bao nhieu(?: tien)?")) {
+        } else if(s.budget!=null && BudgetPatterns.THE_CON_THANG_TRUOC.matcher(f).matches()) {
             category=s.budget;
-        } else if(s.budget!=null && f.matches("neu (?:mua|chi|tieu) .*")) {
+        } else if(s.budget!=null && BudgetPatterns.NEU_MUA_CHI_TIEU.matcher(f).matches()) {
             var price=MONEY.matcher(f);
-            if(!price.find() || (projected=amount(price.group()))==0 || price.find()) return "Gửi một số tiền muốn thử. Chưa ghi chi.";
+            if(!price.find() || (projected=amount(price.group()))==0 || price.find()) return BudgetMessages.GUI_MOT_SO_TIEN_MUON;
             category=s.budget;
         } else return null;
         var limits=limits(uid,date);
@@ -239,10 +236,10 @@ public class BudgetServiceImpl implements BudgetService {
         var selected=limits.stream().filter(l->filter==null || l.category().equals(filter)).toList();
         s.debt(0);
         s.budget=selected.size()==1?selected.getFirst().category():filter;
-        if(selected.isEmpty()) return "Chưa đặt hạn mức phù hợp tháng "+MONTH.format(date)+".";
-        StringBuilder out=new StringBuilder("Ngân sách "+MONTH.format(date)+" · mọi chuyến và cá nhân");
+        if(selected.isEmpty()) return BudgetMessages.CHUA_DAT_HAN_MUC_PHU.formatted(MONTH.format(date));
+        StringBuilder out=new StringBuilder(BudgetMessages.NGAN_SACH_MOI_CHUYEN_VA.formatted(MONTH.format(date)));
         for(var l:selected) out.append("\n").append(describe(l,projected));
-        if(projected>0) out.append("\nChỉ mô phỏng, chưa ghi chi.");
+        if(projected>0) out.append(BudgetMessages.CHI_MO_PHONG_CHUA_GHI);
         return out.toString();
     }
 

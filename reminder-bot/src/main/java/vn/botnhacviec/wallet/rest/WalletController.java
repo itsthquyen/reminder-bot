@@ -13,6 +13,7 @@ import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.expense.service.MoneyPlanService;
 import vn.botnhacviec.expense.service.TransactionInterpreterService;
 import vn.botnhacviec.user.service.UserService;
+import vn.botnhacviec.wallet.constants.WalletApiMessages;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.nio.charset.StandardCharsets;
@@ -53,7 +54,7 @@ public class WalletController {
     }
 
     private LocalDate today(long uid) {
-        return clock.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound("Không tìm thấy tài khoản")).zone()).toLocalDate();
+        return clock.nowIn(users.find(uid).orElseThrow(()->ApiException.notFound(WalletApiMessages.KHONG_TIM_THAY_TAI_KHOAN)).zone()).toLocalDate();
     }
 
     @GetMapping
@@ -65,15 +66,15 @@ public class WalletController {
     public Preview preview(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestHeader("Authorization") String auth,
                            @RequestBody Request body) {
         policy.check(uid);
-        if(body.text()==null || body.text().isBlank() || body.text().length()>1500) throw ApiException.badRequest("Nhập tối đa 1500 ký tự.");
+        if(body.text()==null || body.text().isBlank() || body.text().length()>1500) throw ApiException.badRequest(WalletApiMessages.NHAP_TOI_DA_KY_TU);
         String text=body.text().strip();
         var ai=interpreter.prepare(text);
         return tx.execute(status->{
             guard.lockRow(uid);
             MoneyPlanService.Decision d;
             try { d=plans.parse(uid,text,today(uid),ai,body.walletId()); }
-            catch(IllegalArgumentException | ArithmeticException e) {throw ApiException.badRequest("Chưa ghi. "+e.getMessage());}
-            if(d==null || d.plan()==null) throw ApiException.badRequest(d==null?"Cần tên từng người và số tiền.":d.answer());
+            catch(IllegalArgumentException | ArithmeticException e) {throw ApiException.badRequest(WalletApiMessages.CHUA_GHI.formatted(e.getMessage()));}
+            if(d==null || d.plan()==null) throw ApiException.badRequest(d==null?WalletApiMessages.CAN_TEN_TUNG_NGUOI_VA:d.answer());
             String token=UUID.randomUUID().toString();
             db.update("delete from finance_proposal where user_id=? and scope_key=? and applied=false",uid,scope(auth));
             db.update("insert into finance_proposal(token,user_id,scope_key,payload_enc,expires_at) values(?,?,?,?,?)",
@@ -90,13 +91,13 @@ public class WalletController {
         guard.lockRow(uid);
         var rows=db.queryForList("select payload_enc,applied from finance_proposal where user_id=? and scope_key=? and token=? and expires_at>?",
                 uid,scope(auth),token.toString(),clock.now().getEpochSecond());
-        if(rows.isEmpty()) throw new ApiException(409,"Bản xem trước không còn hiệu lực.");
+        if(rows.isEmpty()) throw new ApiException(409,WalletApiMessages.BAN_XEM_TRUOC_KHONG_CON);
         String data=crypto.decryptText((String)rows.getFirst().get("payload_enc"));
         if(Boolean.TRUE.equals(rows.getFirst().get("applied"))) return new Receipt(data);
         String result;
         try { result=plans.commit(uid,plans.decode(data),today(uid)); }
-        catch(IllegalArgumentException | ArithmeticException ex) {throw new ApiException(409,"Chưa ghi. "+ex.getMessage());}
-        if(!result.startsWith("Đã ")) throw new ApiException(409,result);
+        catch(IllegalArgumentException | ArithmeticException ex) {throw new ApiException(409,WalletApiMessages.CHUA_GHI.formatted(ex.getMessage()));}
+        if(!result.startsWith(WalletApiMessages.DA)) throw new ApiException(409,result);
         db.update("update finance_proposal set applied=true,payload_enc=? where token=? and user_id=?",crypto.encryptText(result),token.toString(),uid);
         return new Receipt(result);
     }

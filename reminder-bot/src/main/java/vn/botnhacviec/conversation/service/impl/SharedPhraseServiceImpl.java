@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.constants.SharedPhraseMessages;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.utils.PhraseMasker;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -32,22 +33,22 @@ public class SharedPhraseServiceImpl implements SharedPhraseService {
     @Override
     @Transactional
     public String send(long uid, String raw) {
-        if (ChatLanguage.password(raw)) return "Câu này có mật khẩu nên mình không gửi đi.";
+        if (ChatLanguage.password(raw)) return SharedPhraseMessages.CAU_NAY_CO_MAT_KHAU;
         String text = PhraseMasker.mask(raw);
-        if (text.length() < 2 || text.length() > 300) return "Câu này quá dài hoặc quá ngắn nên chưa gửi được.";
+        if (text.length() < 2 || text.length() > 300) return SharedPhraseMessages.CAU_NAY_QUA_DAI_HOAC;
         db.queryForObject("select id from app_user where id=? for update", Long.class, uid);
         var old = db.queryForList("select phrase_enc from shared_phrase where user_id=?", String.class, uid);
-        if (old.size() >= PER_USER) return "Bạn đã gửi đủ " + PER_USER + " câu. Nhắn “xóa câu đã gửi” để gửi thêm.";
+        if (old.size() >= PER_USER) return SharedPhraseMessages.BAN_DA_GUI_DU_CAU.formatted(PER_USER);
         if (old.stream().noneMatch(x -> crypto.decryptText(x).equals(text)))
             db.update("insert into shared_phrase(user_id,phrase_enc,created_at) values(?,?,?)", uid, crypto.encryptText(text), time.now().getEpochSecond());
-        return "📨 Đã gửi: “" + text + "”\nCảm ơn bạn, người quản lý bot sẽ dùng câu này để dạy bot. Số dài và tên riêng đã được che. Muốn rút lại, nhắn “xóa câu đã gửi”.";
+        return SharedPhraseMessages.DA_GUI_CAM_ON_BAN.formatted(text);
     }
 
     @Override
     @Transactional
     public String withdraw(long uid) {
         int n = db.update("delete from shared_phrase where user_id=?", uid);
-        return n == 0 ? "Bạn chưa gửi câu nào." : "Đã xóa " + n + " câu bạn từng gửi.";
+        return n == 0 ? SharedPhraseMessages.BAN_CHUA_GUI_CAU_NAO : SharedPhraseMessages.DA_XOA_CAU_BAN_TUNG.formatted(n);
     }
 
     @Override

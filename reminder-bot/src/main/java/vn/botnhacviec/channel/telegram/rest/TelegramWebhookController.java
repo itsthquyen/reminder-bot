@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import vn.botnhacviec.channel.telegram.TelegramConfig;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.TelegramUpdateHandler;
+import vn.botnhacviec.channel.telegram.constants.TelegramWebhookApiPatterns;
 import vn.botnhacviec.config.AppProperties;
 
 import java.nio.charset.StandardCharsets;
@@ -24,8 +25,6 @@ import java.util.concurrent.ExecutorService;
 @Conditional({TelegramConfig.OnTelegramActive.class, TelegramConfig.OnWebhook.class})
 public class TelegramWebhookController {
 
-    public static final String PATH = "/webhook/telegram";
-    private static final String SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token";
 
     private final TelegramUpdateHandler handler;
     private final ExecutorService executor;
@@ -39,8 +38,8 @@ public class TelegramWebhookController {
         this.secret = props.telegram().webhookSecret().getBytes(StandardCharsets.UTF_8);
     }
 
-    @PostMapping(PATH)
-    public ResponseEntity<Void> receive(@RequestHeader(value = SECRET_HEADER, required = false) String header,
+    @PostMapping(TelegramWebhookApiPatterns.PATH)
+    public ResponseEntity<Void> receive(@RequestHeader(value = TelegramWebhookApiPatterns.SECRET_HEADER, required = false) String header,
                                         @RequestBody Update update) {
         if (header == null || !MessageDigest.isEqual(secret, header.getBytes(StandardCharsets.UTF_8))) {
             return ResponseEntity.status(403).build();

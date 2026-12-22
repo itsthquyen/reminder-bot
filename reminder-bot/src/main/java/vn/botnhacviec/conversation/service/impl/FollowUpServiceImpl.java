@@ -1,6 +1,10 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.FollowUpCommands;
+import vn.botnhacviec.conversation.constants.FollowUpMessages;
+import vn.botnhacviec.conversation.constants.FollowUpPatterns;
+import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -60,26 +64,21 @@ public class FollowUpServiceImpl implements FollowUpService {
     }
 
 
-    private static final Pattern QUESTION_TAIL = Pattern.compile(FollowUpText.F + "[, ]+(?:được|đc|dc|duoc) (?:không|ko|k|khong|hông|chưa)$|[, ]+(?:là được|cũng được|la duoc)$");
-    private static final Pattern NOT_THIS = Pattern.compile(FollowUpText.F + "^(?:à |ừ |thôi )?(?:không|khong) phải (?!của|là của)([^,]+?)(?:,| mà là| mà| đâu,?) (.+)$");
-    private static final Pattern NOT_THAT = Pattern.compile(FollowUpText.F + "^(.+?),? (?:chứ |nha |nhé |cơ )?(?:không|khong) phải (?!của|chi|thu)[^,]+$");
-    private static final Pattern THEY_SAID = Pattern.compile(FollowUpText.F + "^(?:(?:họ|bên kia|khách|bên đó|đối tác) (?:báo|hẹn|đổi|dời|chuyển)(?: lại)?(?: lịch| giờ)?|nhìn lại (?:hóa đơn|bill)(?: thì)?|xem lại(?: thì)?|tính lại(?: thì| rồi)?) (?=.*\\d|thứ |mai|mốt|tuần|chủ nhật)");
-    private static final Pattern REASON = Pattern.compile(".*\\b(?:ban|(?:som|tre|muon)(?: qua| xiu| ti| chut)?|sai|nham|lon|quen|ho|ben kia|khach|bao lai|doi gio|doi y|khong kip|khong phai|keo|tinh lai|nhin lai|it qua|nhieu qua|thua|met|tu tu|khoan|chua|khong mua|tra lai|nguoi khac|tu nho|khong di|khong hop|ve roi|xong|trung|huy)\\b.*");
 
     /** Bỏ phần rào đón: "8h sớm quá, 9h đi" → "9h đi"; "không phải 50k, 60k" → "60k". */
     public static String core(String s) {
-        String t = QUESTION_TAIL.matcher(s.strip()).replaceFirst("").replaceFirst(FollowUpText.F + "^(?:à |ờ |ừ )?(?:không phải,|(?:không|nhầm|sai|lộn|quên)[, ]) *(?=\\d)", "").strip();
+        String t = FollowUpPatterns.KHONG_PHAI_NHAM_SAI.matcher(FollowUpPatterns.QUESTION_TAIL.matcher(s.strip()).replaceFirst("")).replaceFirst("").strip();
         for (int i = 0; i < 3; i++) {
             String before = t;
-            var not = NOT_THIS.matcher(t);
+            var not = FollowUpPatterns.NOT_THIS.matcher(t);
             if (not.matches()) t = not.group(2).strip();
-            not = NOT_THAT.matcher(t);
+            not = FollowUpPatterns.NOT_THAT.matcher(t);
             if (not.matches()) t = not.group(1).strip();
-            t = THEY_SAID.matcher(t).replaceFirst("").strip();
+            t = FollowUpPatterns.THEY_SAID.matcher(t).replaceFirst("").strip();
             int cut = t.lastIndexOf(", ");
             if (cut > 0) {
                 String first = t.substring(0, cut);
-                if (REASON.matcher(ChatLanguage.fold(first)).matches() || FollowUpText.left(first, FollowUpText.TIME_FILL, FollowUpText.plain(t)).isEmpty()) t = t.substring(cut + 2).strip();
+                if (FollowUpPatterns.REASON.matcher(ChatLanguage.fold(first)).matches() || FollowUpText.left(first, FollowUpText.TIME_FILL, FollowUpText.plain(t)).isEmpty()) t = t.substring(cut + 2).strip();
             }
             if (t.equals(before)) break;
         }
@@ -91,7 +90,7 @@ public class FollowUpServiceImpl implements FollowUpService {
     public static String onlyTime(String raw, LocalDate today) {
         String s = core(raw), n = TimeWords.normalize(s, today);
         var t = FollowUpText.timed(n);
-        return t != null && FollowUpText.left(t.rest(), FollowUpText.Words.of(FollowUpText.BASE, FollowUpText.CHANGE, "vào lúc giờ nhắc khoảng tầm chắc nhớ hẹn đặt ngày"), FollowUpText.plain(s)).isEmpty() ? t.phrase() : null;
+        return t != null && FollowUpText.left(t.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpMessages.VAO_LUC_GIO_NHAC_KHOANG), FollowUpText.plain(s)).isEmpty() ? t.phrase() : null;
     }
 
     // ------------------------------------------------------------------ cửa vào
@@ -107,7 +106,7 @@ public class FollowUpServiceImpl implements FollowUpService {
         if (s.isEmpty() || s.length() > 90 || plans.pending(account)) return null;
 
         // Lựa chọn khi nhiều lời nhắc tới cùng lúc: "lịch #12: xong rồi"
-        var about = Pattern.compile("(?s)^lịch #(\\d{1,18}): (.+)$").matcher(raw);
+        var about = FollowUpPatterns.LICH.matcher(raw);
         if (about.matches()) {
             String said = about.group(2);
             return reminderFollowUpResolver.fired(user, account, new RecentItem(Long.valueOf(about.group(1)), recent.entry(), recent.note(), "F", recent.at()), core(said), ChatLanguage.fold(core(said)), ChatLanguage.fold(said), now, true);
@@ -119,7 +118,7 @@ public class FollowUpServiceImpl implements FollowUpService {
         if (step == null && !talking && "F".equals(recent.last())) step = reminderFollowUpResolver.fired(user, account, recent, s, g, f, now, false);
         if (step == null) step = reminderFollowUpResolver.reminder(ctx, account, recent, s, g, raw, now, talking);
         if (step == null && !question) step = debtFollowUpResolver.debt(uid, account, recent, s, g, now);
-        if (step == null && !raw.matches("\\s*[+-].*")) step = moneyFollowUpResolver.money(uid, account, recent, s, g, raw, now.toLocalDate(), talking);
+        if (step == null && !FollowUpPatterns.APPLY_PATTERN.matcher(raw).matches()) step = moneyFollowUpResolver.money(uid, account, recent, s, g, raw, now.toLocalDate(), talking);
         if (step == null) step = noteFollowUpResolver.note(user, account, recent, s, g, f);
         return step;
     }
@@ -132,20 +131,20 @@ public class FollowUpServiceImpl implements FollowUpService {
         if (open.length < 2 || MoneyMention.has(g)) return null;
         if (open[0].equals("PROJECT")) {
             var tasks = organizer.taskTitles(uid, open[1]);
-            if (g.matches("(?:con |co )?(?:nhung )?(?:viec )?(?:gi|nao)(?: nua| chua xong| khong)*|(?:gom|co)(?: nhung)?(?: viec)? (?:gi|nao)|co nhung viec gi|(?:toi|den|lam toi|lam den) dau(?: roi)?|(?:xem )?danh sach viec|tien do(?: the nao| sao)?(?: roi)?")) return PhraseStep.as("còn việc nào");
-            var done = Pattern.compile("^(?:(?:da |vua |minh )*(?:lam )?(?:xong|hoan thanh) (.+?)|(.+?) (?:da )?(?:lam )?xong)(?: roi)?$").matcher(g);
+            if (FollowUpPatterns.CON_CO_NHUNG_VIEC.matcher(g).matches()) return PhraseStep.as(FollowUpCommands.CON_VIEC_NAO);
+            var done = FollowUpPatterns.DA_VUA_MINH_LAM.matcher(g);
             if (done.matches()) {
                 String key = done.group(1) != null ? done.group(1) : done.group(2);
-                for (int i = 0; i < tasks.size(); i++) if (ChatLanguage.fold(tasks.get(i)).equals(key)) return PhraseStep.as("việc " + (i + 1) + " xong");
+                for (int i = 0; i < tasks.size(); i++) if (ChatLanguage.fold(tasks.get(i)).equals(key)) return PhraseStep.as(FollowUpCommands.VIEC_XONG.formatted((i + 1)));
             }
             String whole = raw.strip(), wf = ChatLanguage.fold(whole);
-            var add = Pattern.compile("^(?:quen[, ]+|a )?(?:(?:them|bo sung)(?: ca| viec| cong viec| mot viec| viec la)*|con|them viec) (.+?)(?: nua| nhe| nha)*$").matcher(wf);
-            if (add.matches() && !wf.matches(".*\\b(?:gi|nao|dau|bao nhieu|nhac|\\d+h\\d*)\\b.*") && add.group(1).split(" ").length <= 8) return PhraseStep.as("thêm việc " + whole.substring(add.start(1), add.end(1)));
+            var add = FollowUpPatterns.QUEN_THEM_BO_SUNG.matcher(wf);
+            if (add.matches() && !FollowUpPatterns.GI_NAO_DAU_BAO.matcher(wf).matches() && add.group(1).split(" ").length <= 8) return PhraseStep.as(FollowUpCommands.THEM_VIEC.formatted(whole.substring(add.start(1), add.end(1))));
         }
         if (open[0].equals("HABIT")) {
             String title = ChatLanguage.fold(open[1]);
-            if (g.matches("(?:hom nay |nay )?(?:da )?(?:lam |tap |xong)(?:xong )?(?:roi)?|(?:hom nay|nay) (?:da )?(?:lam|xong|lam xong)(?: roi)?|danh dau(?: cho)?(?: hom nay| nay)?|(?:hom nay |nay |vua |da )*" + Pattern.quote(title) + "(?: xong)?(?: roi)?")) return PhraseStep.as("hôm nay đã " + open[1]);
-            if (g.matches("(?:chuoi |duoc )?(?:bao nhieu|may) ngay(?: lien tiep)?(?: roi)?|chuoi (?:bao nhieu|may)(?: ngay)?(?: roi)?|duoc (?:bao lau|may hom)(?: roi)?")) return PhraseStep.as("thống kê thói quen");
+            if (g.matches("(?:hom nay |nay )?(?:da )?(?:lam |tap |xong)(?:xong )?(?:roi)?|(?:hom nay|nay) (?:da )?(?:lam|xong|lam xong)(?: roi)?|danh dau(?: cho)?(?: hom nay| nay)?|(?:hom nay |nay |vua |da )*" + Pattern.quote(title) + "(?: xong)?(?: roi)?")) return PhraseStep.as(FollowUpCommands.HOM_NAY_DA.formatted(open[1]));
+            if (FollowUpPatterns.CHUOI_DUOC_BAO_NHIEU.matcher(g).matches()) return PhraseStep.as(FollowUpCommands.THONG_KE_THOI_QUEN);
         }
         return null;
     }

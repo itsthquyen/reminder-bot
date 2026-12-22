@@ -11,7 +11,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.web.client.RestClient;
-import vn.botnhacviec.channel.telegram.rest.TelegramWebhookController;
+import vn.botnhacviec.channel.telegram.constants.TelegramConfigMessages;
+import vn.botnhacviec.channel.telegram.constants.TelegramConfigPatterns;
+import vn.botnhacviec.channel.telegram.constants.TelegramWebhookApiPatterns;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.service.ConversationService;
 
@@ -28,31 +30,30 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class TelegramConfig {
 
     private static final Logger log = LoggerFactory.getLogger(TelegramConfig.class);
-    private static final String SECRET_CHARS = "[A-Za-z0-9_-]{16,256}";
 
     /** Menu lệnh hiện trong Telegram (tự đăng ký khi khởi động). */
     public static final List<Map<String, String>> COMMANDS = List.of(
-            Map.of("command", "menu", "description", "Bảng nút bấm nhanh"),
-            Map.of("command", "list", "description", "Xem việc sắp tới"),
-            Map.of("command", "xoa", "description", "Xóa nhắc, vd: /xoa 2"),
-            Map.of("command", "sua", "description", "Đổi giờ, vd: /sua 2 9h"),
-            Map.of("command", "ghichu", "description", "Xem ghi chú đã lưu"),
-            Map.of("command", "hoc", "description", "Dạy bot cách nói riêng"),
-            Map.of("command", "pin", "description", "Bảo mật tài khoản bằng PIN trên web"),
-            Map.of("command", "khoa", "description", "Khóa chat và phiên web"),
-            Map.of("command", "privacy", "description", "Chính sách riêng tư và hướng dẫn xóa dữ liệu"),
-            Map.of("command", "sotay", "description", "Bộ nhớ, dự án, hóa đơn, tiết kiệm và thói quen"),
-            Map.of("command", "chitieu", "description", "Ghi thu chi và xem tổng theo ngày, tháng hoặc chuyến"),
-            Map.of("command", "thu", "description", "Thử một câu mà không tạo dữ liệu"),
-            Map.of("command", "dahoc", "description", "Xem các mẫu đã học"),
-            Map.of("command", "quen", "description", "Quên một mẫu đã học"),
-            Map.of("command", "tim", "description", "Tìm ghi chú, vd: /tim wifi"),
-            Map.of("command", "hoi", "description", "Hỏi trợ lý, vd: /hoi pass wifi nhà Nam"),
-            Map.of("command", "dangnhap", "description", "Mở dashboard trên web"),
-            Map.of("command", "caidat", "description", "Xem cài đặt"),
-            Map.of("command", "tomtat", "description", "Giờ tóm tắt buổi sáng, vd: /tomtat 07:00"),
-            Map.of("command", "yenlang", "description", "Giờ không làm phiền, vd: /yenlang 23:00-06:00"),
-            Map.of("command", "help", "description", "Hướng dẫn cách nhắn"));
+            Map.of("command", "menu", "description", TelegramConfigMessages.BANG_NUT_BAM_NHANH),
+            Map.of("command", "list", "description", TelegramConfigMessages.XEM_VIEC_SAP_TOI),
+            Map.of("command", "xoa", "description", TelegramConfigMessages.XOA_NHAC_VD_2),
+            Map.of("command", "sua", "description", TelegramConfigMessages.DOI_GIO_VD_SUA_2),
+            Map.of("command", "ghichu", "description", TelegramConfigMessages.XEM_GHI_CHU_DA_LUU),
+            Map.of("command", "hoc", "description", TelegramConfigMessages.DAY_BOT_CACH_NOI_RIENG),
+            Map.of("command", "pin", "description", TelegramConfigMessages.BAO_MAT_TAI_KHOAN_BANG),
+            Map.of("command", "khoa", "description", TelegramConfigMessages.KHOA_CHAT_VA_PHIEN_WEB),
+            Map.of("command", "privacy", "description", TelegramConfigMessages.CHINH_SACH_RIENG_TU_VA),
+            Map.of("command", "sotay", "description", TelegramConfigMessages.BO_NHO_DU_AN_HOA),
+            Map.of("command", "chitieu", "description", TelegramConfigMessages.GHI_THU_CHI_VA_XEM),
+            Map.of("command", "thu", "description", TelegramConfigMessages.THU_MOT_CAU_MA_KHONG),
+            Map.of("command", "dahoc", "description", TelegramConfigMessages.XEM_CAC_MAU_DA_HOC),
+            Map.of("command", "quen", "description", TelegramConfigMessages.QUEN_MOT_MAU_DA_HOC),
+            Map.of("command", "tim", "description", TelegramConfigMessages.TIM_GHI_CHU_VD_WIFI),
+            Map.of("command", "hoi", "description", TelegramConfigMessages.HOI_TRO_LY_VD_PASS),
+            Map.of("command", "dangnhap", "description", TelegramConfigMessages.MO_DASHBOARD_TREN_WEB),
+            Map.of("command", "caidat", "description", TelegramConfigMessages.XEM_CAI_DAT),
+            Map.of("command", "tomtat", "description", TelegramConfigMessages.GIO_TOM_TAT_BUOI_SANG),
+            Map.of("command", "yenlang", "description", TelegramConfigMessages.GIO_KHONG_LAM_PHIEN_VD),
+            Map.of("command", "help", "description", TelegramConfigMessages.HUONG_DAN_CACH_NHAN));
 
     private final AppProperties props;
 
@@ -60,12 +61,11 @@ public class TelegramConfig {
         this.props = props;
         AppProperties.Telegram t = props.telegram();
         if (t.webhookMode()) {
-            if (t.webhookSecret() == null || !t.webhookSecret().matches(SECRET_CHARS)) {
-                throw new IllegalStateException("TELEGRAM_MODE=webhook cần TELEGRAM_WEBHOOK_SECRET dài 16-256 ký tự "
-                        + "(chỉ gồm A-Z, a-z, 0-9, _ và -)");
+            if (t.webhookSecret() == null || !TelegramConfigPatterns.SETUP_PATTERN.matcher(t.webhookSecret()).matches()) {
+                throw new IllegalStateException(TelegramConfigMessages.TELEGRAM_MODE_WEBHOOK_CAN_SECRET);
             }
             if (!props.baseUrl().startsWith("https://")) {
-                throw new IllegalStateException("TELEGRAM_MODE=webhook cần APP_BASE_URL bắt đầu bằng https://");
+                throw new IllegalStateException(TelegramConfigMessages.TELEGRAM_MODE_WEBHOOK_CAN_APP);
             }
         }
     }
@@ -101,11 +101,11 @@ public class TelegramConfig {
             api.setMyCommands(COMMANDS);
             if (props.baseUrl().startsWith("https://")) {
                 // Telegram chỉ cho Mini App chạy trên https
-                api.setMenuWebApp("📱 Mở app", props.baseUrl().replaceAll("/+$", "") + "/app/");
+                api.setMenuWebApp(TelegramConfigMessages.MO_APP, props.baseUrl().replaceAll("/+$", "") + "/app/");
                 log.info("✅ Telegram: nút menu mở dashboard (Mini App)");
             }
             if (props.telegram().webhookMode()) {
-                String url = props.baseUrl().replaceAll("/+$", "") + TelegramWebhookController.PATH;
+                String url = props.baseUrl().replaceAll("/+$", "") + TelegramWebhookApiPatterns.PATH;
                 api.setWebhook(url, props.telegram().webhookSecret());
                 log.info("✅ Telegram: đã đăng ký webhook {}", url);
             }
@@ -126,7 +126,7 @@ public class TelegramConfig {
             String token = env.getProperty("app.telegram.token", "");
             if (enabled && token.isBlank() && WARNED.compareAndSet(false, true)) {
                 LoggerFactory.getLogger(TelegramConfig.class)
-                        .warn("⚠️ Chưa có TELEGRAM_BOT_TOKEN → bot Telegram chưa chạy. Xem README mục 'Chạy trên máy'.");
+                        .warn(TelegramConfigMessages.CHUA_CO_TELEGRAM_BOT_TOKEN);
             }
             return enabled && !token.isBlank();
         }

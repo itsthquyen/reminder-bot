@@ -4,6 +4,8 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.account.constants.PasswordMessages;
+import vn.botnhacviec.account.constants.PasswordPatterns;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
@@ -73,25 +75,25 @@ public class PasswordServiceImpl implements PasswordService {
 
     private static String name(Credentials c) {
         String name = Objects.toString(c.username(), "").strip().toLowerCase(Locale.ROOT);
-        if (!name.matches("[a-z0-9][a-z0-9._-]{2,39}"))
-            throw ApiException.badRequest("Tên đăng nhập cần 3–40 ký tự, bắt đầu bằng chữ hoặc số, chỉ dùng a–z, 0–9, dấu chấm, gạch ngang và gạch dưới.");
+        if (!PasswordPatterns.NAME_PATTERN_2_39.matcher(name).matches())
+            throw ApiException.badRequest(PasswordMessages.TEN_DANG_NHAP_CAN_3);
         return name;
     }
 
     private void store(long uid, String name, String password, boolean existing) {
         if (password == null || password.length() < 12 || password.length() > 256 || password.isBlank()
                 || password.strip().equalsIgnoreCase(name))
-            throw ApiException.badRequest("Dùng mật khẩu 12–256 ký tự khác tên đăng nhập.");
+            throw ApiException.badRequest(PasswordMessages.DUNG_MAT_KHAU_12_KY);
         try {
             if (existing) db.update("update web_password set login_name=?,password_hash=? where user_id=?",name,hash(password),uid);
             else db.update("insert into web_password(login_name,password_hash,user_id) values (?,?,?)",name,hash(password),uid);
         } catch (DuplicateKeyException e) {
-            throw new ApiException(409,"Tên đăng nhập đã được dùng. Hãy chọn tên khác.");
+            throw new ApiException(409,PasswordMessages.TEN_DANG_NHAP_DA_DUOC);
         }
     }
 
     private void limit(String key, int max) {
-        if (guard.take(key,max)!=0) throw new ApiException(429,"Bạn thử quá nhiều lần. Vui lòng đợi một phút.");
+        if (guard.take(key,max)!=0) throw new ApiException(429,PasswordMessages.BAN_THU_QUA_NHIEU_LAN);
     }
 
     @Override
@@ -113,11 +115,11 @@ public class PasswordServiceImpl implements PasswordService {
         limit("password/"+name,8);
         var rows = db.queryForList("select user_id,password_hash from web_password where login_name=?",name);
         String stored = rows.isEmpty() ? null : (String) rows.getFirst().get("password_hash");
-        if (!matches(c.password(),stored)) throw new ApiException(401,"Tên đăng nhập hoặc mật khẩu không đúng.");
+        if (!matches(c.password(),stored)) throw new ApiException(401,PasswordMessages.TEN_DANG_NHAP_HOAC_MAT);
         long uid = ((Number)rows.getFirst().get("user_id")).longValue();
         guard.lockRow(uid);
         if (guard.suspended(uid) || db.queryForObject("select count(*) from web_password where user_id=? and password_hash=?",
-                Long.class,uid,stored)==0) throw ApiException.forbidden("Tài khoản không khả dụng.");
+                Long.class,uid,stored)==0) throw ApiException.forbidden(PasswordMessages.TAI_KHOAN_KHONG_KHA_DUNG);
         return auth.newSession(uid,clock.now(),c.trusted());
     }
 
@@ -134,7 +136,7 @@ public class PasswordServiceImpl implements PasswordService {
         guard.lockRow(uid);
         var passwords = db.queryForList("select password_hash from web_password where user_id=?",String.class,uid);
         if (!passwords.isEmpty() && !matches(c.currentPassword(),passwords.getFirst()))
-            throw ApiException.forbidden("Mật khẩu hiện tại không đúng.");
+            throw ApiException.forbidden(PasswordMessages.MAT_KHAU_HIEN_TAI_KHONG);
         if (guard.protectedByPin(uid)) {
             try { guard.verify(uid,c.pin(),true); }
             catch (ApiException e) { throw new PinFailure(e); }

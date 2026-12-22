@@ -2,6 +2,8 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.BriefingSettingMessages;
+import vn.botnhacviec.conversation.constants.BriefingSettingPatterns;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.BriefingSettingService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
@@ -13,12 +15,10 @@ import java.time.LocalTime;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Service
 public class BriefingSettingServiceImpl implements BriefingSettingService {
 
-    private static final Pattern RANGE = Pattern.compile("^(.+?)\\s*(?:-|–|đến|toi|tới)\\s*(.+)$");
 
     private final UserService users;
 
@@ -30,7 +30,7 @@ public class BriefingSettingServiceImpl implements BriefingSettingService {
     public void briefing(AppUser user, String arg, ChatReply reply) {
         if (isOff(arg)) {
             users.updateBriefing(user.getId(), null, null);
-            reply.send(ReplyBuilder.text("Đã tắt bản tin cá nhân. Áp dụng lại cài đặt /tomtat."));
+            reply.send(ReplyBuilder.text(BriefingSettingMessages.DA_TAT_BAN_TIN_CA));
             return;
         }
         String[] times = arg.strip().split("\\s+");
@@ -41,58 +41,55 @@ public class BriefingSettingServiceImpl implements BriefingSettingService {
             if (morning != null && morning.isBefore(LocalTime.NOON)
                     && evening != null && !evening.isBefore(LocalTime.NOON)) {
                 users.updateBriefing(user.getId(), morning, evening);
-                reply.send(ReplyBuilder.text("Đã bật bản tin cá nhân lúc " + morning + " và " + evening
-                        + " thay cho /tomtat. Tắt bằng /bantin tat."));
+                reply.send(ReplyBuilder.text(BriefingSettingMessages.DA_BAT_BAN_TIN_CA.formatted(morning, evening)));
                 return;
             }
         }
-        String state = user.getBriefingMorning() == null ? "đang tắt"
-                : user.getBriefingMorning() + " và " + user.getBriefingEvening();
-        reply.send(ReplyBuilder.text("Bản tin cá nhân " + state
-                + ". Dùng /bantin 07:00 21:00 (sáng trước 12h, tối từ 12h) hoặc /bantin tat."));
+        String state = user.getBriefingMorning() == null ? BriefingSettingMessages.DANG_TAT
+                : BriefingSettingMessages.VA.formatted(user.getBriefingMorning(), user.getBriefingEvening());
+        reply.send(ReplyBuilder.text(BriefingSettingMessages.BAN_TIN_CA_NHAN_DUNG.formatted(state)));
     }
 
     @Override
     public void digest(AppUser user, String arg, ChatReply reply) {
         if (user.getBriefingMorning() != null) {
-            reply.send(ReplyBuilder.text("Bạn đang dùng bản tin cá nhân. Gõ /bantin để xem giờ hoặc /bantin tat để dùng lại /tomtat."));
+            reply.send(ReplyBuilder.text(BriefingSettingMessages.BAN_DANG_DUNG_TIN_CA));
             return;
         }
         if (isOff(arg)) {
             users.updateDigest(user.getId(), null);
-            reply.send(ReplyBuilder.text("🔕 Đã tắt tóm tắt buổi sáng."));
+            reply.send(ReplyBuilder.text(BriefingSettingMessages.DA_TAT_TOM_BUOI_SANG));
             return;
         }
         Optional<LocalTime> t = ChatInputParser.clock(arg);
         if (t.isEmpty()) {
-            reply.send(ReplyBuilder.text("Gõ /tomtat kèm giờ, ví dụ: /tomtat 06:30 — hoặc /tomtat tat để tắt."));
+            reply.send(ReplyBuilder.text(BriefingSettingMessages.GO_TOMTAT_KEM_GIO_VI));
             return;
         }
         users.updateDigest(user.getId(), t.get());
-        reply.send(ReplyBuilder.text("☀️ Mỗi sáng lúc " + VnFormat.time(t.get()) + " mình sẽ gửi danh sách việc trong ngày."));
+        reply.send(ReplyBuilder.text(BriefingSettingMessages.MOI_SANG_LUC_MINH_SE.formatted(VnFormat.time(t.get()))));
     }
 
     @Override
     public void quiet(AppUser user, String arg, ChatReply reply) {
         if (isOff(arg)) {
             users.updateQuiet(user.getId(), null, null);
-            reply.send(ReplyBuilder.text("🔔 Đã tắt giờ yên lặng."));
+            reply.send(ReplyBuilder.text(BriefingSettingMessages.DA_TAT_GIO_YEN_LANG));
             return;
         }
-        Matcher m = RANGE.matcher(arg.toLowerCase(Locale.ROOT));
+        Matcher m = BriefingSettingPatterns.RANGE.matcher(arg.toLowerCase(Locale.ROOT));
         Optional<LocalTime> from = m.matches() ? ChatInputParser.clock(m.group(1)) : Optional.empty();
         Optional<LocalTime> to = m.matches() ? ChatInputParser.clock(m.group(2)) : Optional.empty();
         if (from.isEmpty() || to.isEmpty() || from.get().equals(to.get())) {
-            reply.send(ReplyBuilder.text("Gõ /yenlang <từ>-<đến>, ví dụ: /yenlang 23:00-06:00 — hoặc /yenlang tat để tắt."));
+            reply.send(ReplyBuilder.text(BriefingSettingMessages.GO_YENLANG_TU_DEN_VI));
             return;
         }
         users.updateQuiet(user.getId(), from.get(), to.get());
-        reply.send(ReplyBuilder.text("🌙 Từ " + VnFormat.time(from.get()) + " đến " + VnFormat.time(to.get())
-                + " mình sẽ không nhắc; nhắc rơi vào giờ này sẽ được dời tới " + VnFormat.time(to.get()) + "."));
+        reply.send(ReplyBuilder.text(BriefingSettingMessages.TU_DEN_MINH_SE_KHONG.formatted(VnFormat.time(from.get()), VnFormat.time(to.get()), VnFormat.time(to.get()))));
     }
 
     private static boolean isOff(String arg) {
         String a = arg.strip().toLowerCase(Locale.ROOT);
-        return a.equals("tat") || a.equals("tắt") || a.equals("off");
+        return a.equals("tat") || a.equals(BriefingSettingMessages.TAT) || a.equals("off");
     }
 }

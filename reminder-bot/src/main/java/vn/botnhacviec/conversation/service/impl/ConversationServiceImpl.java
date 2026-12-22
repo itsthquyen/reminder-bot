@@ -9,8 +9,12 @@ import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.constants.ItemActionsPatterns;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.exception.ApiException;
+import vn.botnhacviec.conversation.constants.ConversationMessages;
+import vn.botnhacviec.conversation.constants.ConversationPatterns;
+import vn.botnhacviec.conversation.constants.ItemEditTextPatterns;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.ChatCommandService;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
@@ -33,7 +37,6 @@ import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
 import vn.botnhacviec.conversation.utils.ClauseSplitter;
 import vn.botnhacviec.conversation.utils.EverydayText;
-import vn.botnhacviec.conversation.utils.ItemEditText;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.daily.service.DailyInfoService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
@@ -56,7 +59,6 @@ import vn.botnhacviec.user.service.UserService;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 @Service
 public class ConversationServiceImpl implements ConversationService {
@@ -144,15 +146,15 @@ public class ConversationServiceImpl implements ConversationService {
 
     private void route(IncomingMessage msg) {
         ChannelAdapter adapter = channels.get(msg.channel())
-                .orElseThrow(() -> new IllegalStateException("Chưa cấu hình kênh " + msg.channel()));
+                .orElseThrow(() -> new IllegalStateException(ConversationMessages.CHUA_CAU_HINH_KENH.formatted(msg.channel())));
 
         int gate = guard.inbound(msg);
         String command = msg.text() == null || msg.hasPhoto() || msg.isCallback() ? "" : msg.text().strip().toLowerCase(Locale.ROOT);
         if (gate != 0 && !(gate == 4 && List.of("/dangnhap","/login","/pin","/khoa","/privacy","/help","/start","/id").contains(command))) {
             String reason = switch(gate) {
-                case 3 -> "Tài khoản đang bị khóa.";
-                case 4 -> "🔒 Chat đã khóa. Vào Cài đặt trên web và chọn Mở chat " + msg.channel().name() + ".";
-                default -> "Bạn gửi quá nhanh. Vui lòng thử lại sau một phút.";
+                case 3 -> ConversationMessages.TAI_KHOAN_DANG_BI_KHOA;
+                case 4 -> ConversationMessages.CHAT_DA_KHOA_VAO_CAI.formatted(msg.channel().name());
+                default -> ConversationMessages.BAN_GUI_QUA_NHANH_VUI;
             };
             if (gate != 2 && msg.privateChat()) {
                 if (msg.isCallback()) adapter.acknowledge(msg,reason,null);
@@ -191,16 +193,16 @@ public class ConversationServiceImpl implements ConversationService {
             boolean voice=msg.photoRef().startsWith("voice:");
             boolean document=msg.photoRef().startsWith("file:");
             String caption = msg.text() == null ? "" : ChatLanguage.fold(msg.text());
-            boolean receipt=caption.matches("/ocr(?: thu| chi)?|doc hoa don|quet hoa don");
+            boolean receipt=ConversationPatterns.OCR_THU_CHI_DOC.matcher(caption).matches();
             if(voice || document || receipt) {
                 String[] parts=msg.photoRef().split(":",3);
                 var data=adapter.downloadPhoto(document?parts[2]:voice?parts[1]:msg.photoRef());
-                if(data.isEmpty()) {reply.send(ReplyBuilder.text("Không tải được tệp."));return;}
+                if(data.isEmpty()) {reply.send(ReplyBuilder.text(ConversationMessages.KHONG_TAI_DUOC_TEP));return;}
                 try {
                     if(document) {
                         String name=new String(java.util.Base64.getUrlDecoder().decode(parts[1]),java.nio.charset.StandardCharsets.UTF_8);
                         var saved=files.store(ctx.user().getId(),name,data.get());
-                        reply.send(ReplyBuilder.text("Đã lưu tài liệu #"+saved.id()+" · "+saved.title()+"\nNhắn “tìm tài liệu” kèm từ khóa."));
+                        reply.send(ReplyBuilder.text(ConversationMessages.DA_LUU_TAI_LIEU_NHAN.formatted(saved.id(), saved.title())));
                     } else {
                         var read=files.recognize(voice,data.get());
                         if(voice && !guard.chatLocked(ctx.account().getId()) && answerSpoken(msg,read.text())) return;
@@ -213,12 +215,12 @@ public class ConversationServiceImpl implements ConversationService {
                 return;
             }
             if (guard.usage(ctx.user().getId()) >= guard.quota()) {
-                reply.send(ReplyBuilder.text("Đã hết dung lượng ảnh. Xóa bớt ảnh trong /ghichu để tiếp tục."));
+                reply.send(ReplyBuilder.text(ConversationMessages.DA_HET_DUNG_LUONG_ANH));
                 return;
             }
             byte[] bytes = adapter.downloadPhoto(msg.photoRef()).orElse(null);
             if (bytes == null || bytes.length == 0) {
-                reply.send(ReplyBuilder.text("Không tải được ảnh. Vui lòng gửi lại ảnh tối đa 10 MiB."));
+                reply.send(ReplyBuilder.text(ConversationMessages.KHONG_TAI_DUOC_ANH_VUI));
                 return;
             }
             try {
@@ -232,20 +234,20 @@ public class ConversationServiceImpl implements ConversationService {
         String text = msg.text() == null ? "" : TextNormalizer.nfc(msg.text()).strip();
         if (text.isEmpty()) {
             shownItemMemoryService.clear(ctx.account().getId());
-            reply.send(ReplyBuilder.text("Bạn gửi tin nhắn chữ hoặc ảnh PNG, JPG, WebP, GIF nhé. Có thể gửi ảnh dưới dạng tệp."));
+            reply.send(ReplyBuilder.text(ConversationMessages.BAN_GUI_TIN_NHAN_CHU));
             return;
         }
         if (text.length() > MAX_INPUT) {
             shownItemMemoryService.clear(ctx.account().getId());
-            reply.send(ReplyBuilder.text("Tin nhắn dài quá 4000 ký tự. Bạn rút ngắn rồi gửi lại nhé."));
+            reply.send(ReplyBuilder.text(ConversationMessages.TIN_NHAN_DAI_QUA_KY));
             return;
         }
 
         // Nền tảng không có nút (Zalo): trả lời "1", "2"… = bấm nút tương ứng
         Optional<String> choice = adapter.supportsButtons() ? Optional.empty()
                 : sender.resolveChoice(ctx.account().getId(), text);
-        if(!adapter.supportsButtons() && text.matches("[1-9]") && choice.isEmpty()) {
-            reply.send(ReplyBuilder.text("Không có lựa chọn hợp lệ. Hãy mở lại danh sách hoặc gửi số tiền kèm đơn vị."));
+        if(!adapter.supportsButtons() && ConversationPatterns.ROUTE_PATTERN.matcher(text).matches() && choice.isEmpty()) {
+            reply.send(ReplyBuilder.text(ConversationMessages.KHONG_CO_LUA_CHON_HOP));
             return;
         }
         if (choice.isPresent()) {
@@ -287,21 +289,21 @@ public class ConversationServiceImpl implements ConversationService {
     private void route(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text, int depth) {
         long chatAccount = ctx.account().getId();
         String intent = ChatLanguage.fold(text);
-        if (intent.matches("xac nhan (?:ghi chu|lich)|huy|thoi|bo qua")) {
+        if (ConversationPatterns.XAC_NHAN_GHI_CHU.matcher(intent).matches()) {
             var draft = plans.take(ctx.user().getId(),chatAccount);
             if (draft != null) {
-                if (!intent.startsWith("xac nhan")) reply.send(ReplyBuilder.text("Đã hủy bản nháp, chưa lưu."));
+                if (!intent.startsWith("xac nhan")) reply.send(ReplyBuilder.text(ConversationMessages.DA_HUY_BAN_NHAP_CHUA));
                 else if ((draft.at() == null) != intent.equals("xac nhan ghi chu"))
-                    reply.send(ReplyBuilder.text("Không đúng loại bản nháp. Chưa lưu."));
+                    reply.send(ReplyBuilder.text(ConversationMessages.KHONG_DUNG_LOAI_BAN_NHAP));
                 else if (draft.at() == null) reply.send(assistant.saveText(ctx.user(), draft.content(), out));
                 else if (!draft.zone().equals(ctx.user().getTimezone()) || !draft.at().isAfter(time.nowIn(ctx.user().zone()))
                         || draft.automatic() && !plans.stillFree(ctx.user(),draft.at()))
-                    reply.send(ReplyBuilder.text("Giờ đã qua hoặc lịch đã thay đổi. Hãy chọn giờ lại. Chưa lưu."));
+                    reply.send(ReplyBuilder.text(ConversationMessages.GIO_DA_QUA_HOAC_LICH));
                 else reminderCommandService.saveReminder(ctx,new ParseResult(draft.at(),null,null,draft.content(),false,null),draft.content(),reply,null);
                 return;
             }
             if (intent.startsWith("xac nhan")) {
-                reply.send(ReplyBuilder.text("Không có bản nháp còn hiệu lực. Chưa lưu."));
+                reply.send(ReplyBuilder.text(ConversationMessages.KHONG_CO_BAN_NHAP_CON));
                 return;
             }
         } else plans.clear(chatAccount);
@@ -315,12 +317,12 @@ public class ConversationServiceImpl implements ConversationService {
             return;
         }
         var noteInput=ChatInputParser.notePrefix(text);
-        boolean memoryRequest=intent.matches("^(?:nho giup toi|hay nho|ghi nho rang) .+ la .+");
+        boolean memoryRequest=ConversationPatterns.NHO_GIUP_TOI_HAY.matcher(intent).matches();
         var personal=noteInput.isPresent() && !memoryRequest ? null :
                 organizer.handle(ctx.user().getId(),ctx.account().getId(),msg.messageId(),text);
-        if("Chưa có ngày sinh nhật này.".equals(personal)) {
+        if(ConversationMessages.CHUA_CO_NGAY_SINH_NHAT.equals(personal)) {
             // Ngày sinh có thể đang nằm trong ghi chú, ví dụ "vợ mình sinh ngày 8/3"
-            var who=Pattern.compile("^(?:.*\\b)?sinh nhat (?:cua )?(.+?)(?: la| khi| ngay| hom| con|$)").matcher(intent.replaceFirst("[?!.]+$",""));
+            var who=ConversationPatterns.SINH_NHAT_CUA_LA.matcher(ConversationPatterns.ROUTE_PATTERN_2.matcher(intent).replaceFirst(""));
             if(who.find() && assistant.search(ctx.user(),who.group(1)+" sinh",out)) return;
         }
         if(personal!=null) {
@@ -337,7 +339,7 @@ public class ConversationServiceImpl implements ConversationService {
             reply.send(ReplyBuilder.text(daily.get()));
             return;
         }
-        if(folded.matches("(?:xoa|rut lai|thu hoi)(?: het| tat ca| cac| nhung| may)* cau (?:(?:minh|toi) )?da gui(?: di)?")) {
+        if(ConversationPatterns.XOA_RUT_LAI_THU.matcher(folded).matches()) {
             reply.send(ReplyBuilder.text(shared.withdraw(ctx.user().getId())));
             return;
         }
@@ -348,20 +350,20 @@ public class ConversationServiceImpl implements ConversationService {
             assistant.clearMemory(ctx.user().getId());
             sender.clearChoices(ctx.account().getId());
             conversationMemoryService.forget(chatAccount);
-            reply.send(ReplyBuilder.text("Đã quên ngữ cảnh tạm. Sổ, ghi chú và lịch vẫn được giữ."));
+            reply.send(ReplyBuilder.text(ConversationMessages.DA_QUEN_NGU_CANH_TAM));
             return;
         }
-        if(folded.matches("(?:xem |gui lai )?anh thu (?:nhat|hai|ba|[1-9])")) {
+        if(ConversationPatterns.XEM_GUI_LAI_ANH.matcher(folded).matches()) {
             String ordinal=folded.substring(folded.lastIndexOf(' ')+1);
             int index=switch(ordinal) {case "nhat"->1; case "hai"->2; case "ba"->3; default->Integer.parseInt(ordinal);};
             shownItemMemoryService.photo(ctx.account().getId(),index).flatMap(id->notes.find(ctx.user().getId(),id))
                     .filter(NoteService.NoteView::isPhoto).ifPresentOrElse(n->{
                         out.focusNotes(List.of(n.id()));
-                        out.sendPhoto(n,"Ảnh #"+n.id());
-                    },()->reply.send(ReplyBuilder.text("Không có ảnh ở vị trí đó. Hãy tìm lại ảnh.")));
+                        out.sendPhoto(n,ConversationMessages.ANH.formatted(n.id()));
+                    },()->reply.send(ReplyBuilder.text(ConversationMessages.KHONG_CO_ANH_VI_TRI)));
             return;
         }
-        if(!channels.get(msg.channel()).orElseThrow().supportsButtons() && !text.matches("[1-9]")) sender.clearChoices(ctx.account().getId());
+        if(!channels.get(msg.channel()).orElseThrow().supportsButtons() && !ConversationPatterns.ROUTE_PATTERN.matcher(text).matches()) sender.clearChoices(ctx.account().getId());
         var training = coach.control(ctx.user(), ctx.account().getId(), text);
         if (training.isPresent()) {
             spending.clear(ctx.account().getId());
@@ -380,7 +382,7 @@ public class ConversationServiceImpl implements ConversationService {
         if(reference.isPresent()) {
             spending.clear(chatAccount);
             if(reference.get().isBlank() || !assistant.search(ctx.user(),reference.get(),out))
-                reply.send(ReplyBuilder.text("Không tìm thấy mục này trong các ghi chú của bạn."));
+                reply.send(ReplyBuilder.text(ConversationMessages.KHONG_TIM_THAY_MUC_NAY));
             return;
         }
         if (NoteLanguage.recall(text) || NoteLanguage.fieldQuestion(text)) {
@@ -388,7 +390,7 @@ public class ConversationServiceImpl implements ConversationService {
             if (kind!=ChatIntent.NOTES && kind!=ChatIntent.REMIND) {
                 spending.clear(chatAccount);
                 shownItemMemoryService.clear(chatAccount);
-                if (!assistant.answer(ctx.user(),text,out)) reply.send(ReplyBuilder.text("Mình không thấy bạn lưu thông tin này. Thử tìm bằng /tim kèm từ khóa nhé."));
+                if (!assistant.answer(ctx.user(),text,out)) reply.send(ReplyBuilder.text(ConversationMessages.MINH_KHONG_THAY_BAN_LUU));
                 return;
             }
         }
@@ -417,7 +419,7 @@ public class ConversationServiceImpl implements ConversationService {
         }
         text = coach.expand(ctx.user().getId(), text).orElse(text);
         if (text.length() > MAX_INPUT) {
-            reply.send(ReplyBuilder.text("Câu sau khi áp dụng mẫu quá dài. Bạn rút ngắn rồi thử lại nhé."));
+            reply.send(ReplyBuilder.text(ConversationMessages.CAU_SAU_KHI_AP_DUNG));
             return;
         }
         var linkedDebt=financeFocusService.debtForReminder(ctx.user().getId(),ctx.account().getId(),text);
@@ -436,27 +438,26 @@ public class ConversationServiceImpl implements ConversationService {
         Optional<String> note = ChatInputParser.notePrefix(text);
         if (note.isPresent()) {
             reply.send(assistant.saveText(ctx.user(), note.get(), out));
-        } else if (ChatLanguage.fold(text)
-                .matches("(?:(?:gui lai|xem lai|xem) )?anh (?:do|vua gui|gan nhat|moi nhat)[.!?]*")) {
+        } else if (ConversationPatterns.GUI_LAI_XEM_ANH.matcher(ChatLanguage.fold(text)).matches()) {
             notes.latestPhoto(ctx.user().getId()).ifPresentOrElse(
                     n -> {
                         out.focusNotes(List.of(n.id()));
-                        out.sendPhoto(n, "📸 Ảnh đã lưu gần nhất #" + n.id());
+                        out.sendPhoto(n, ConversationMessages.ANH_DA_LUU_GAN_NHAT.formatted(n.id()));
                     },
-                    () -> reply.send(ReplyBuilder.text("Mình chưa lưu ảnh nào của bạn. Bạn gửi lại ảnh nhé.")));
+                    () -> reply.send(ReplyBuilder.text(ConversationMessages.MINH_CHUA_LUU_ANH_NAO)));
         } else {
             AppUser user = ctx.user();
             switch (ChatIntent.detect(text)) {
                 case SAVE -> reply.send(assistant.saveText(user, text, out));
                 case NOTES -> assistant.list(user, out, 0);
                 case SCHEDULE -> reminderCommandService.listReminders(user, out, 0);
-                case IGNORE -> reply.send(ReplyBuilder.text("Mình không tạo hay thay đổi gì. Bạn có thể xem lại bằng /list hoặc /ghichu."));
+                case IGNORE -> reply.send(ReplyBuilder.text(ConversationMessages.MINH_KHONG_TAO_HAY_THAY));
                 case ASK -> {
                     if (!reminderCommandService.answerSchedule(ctx, text, reply) && !assistant.answer(user, text, out)
                             && !understoodLate(ctx, msg, reply, out, text, depth)) {
                         feedback.record(user.getId(),reminderCommandService.today(user),ConversationFeedbackService.Reason.UNCLEAR);
                         reply.send(coach.offer(user.getId(), ctx.account().getId(), text, choicePromptService.unsure(ctx.account().getId(), text, true,
-                                ReplyBuilder.text("🤔 Mình không thấy bạn lưu thông tin này. Bạn có thể nhắn “lưu lại …” kèm nội dung."))));
+                                ReplyBuilder.text(ConversationMessages.MINH_KHONG_THAY_BAN_LUU_2))));
                     }
                 }
                 case REMIND -> reminderCommandService.createReminder(ctx, text, reply,linkedDebt.orElse(null));
@@ -479,7 +480,7 @@ public class ConversationServiceImpl implements ConversationService {
         String data = msg.callbackData() == null ? "" : msg.callbackData();
         if (data.startsWith("spend:") || data.startsWith("batch:")) {
             String result = msg.privateChat() ? spending.confirm(ctx.user().getId(), account, data)
-                    : "Chỉ xác nhận trong chat riêng.";
+                    : ConversationMessages.CHI_XAC_NHAN_TRONG_CHAT;
             if (msg.privateChat()) conversationMemoryService.touchedBatch(ctx.user().getId(), account, result);
             adapter.acknowledge(msg, result, result);
             return;
@@ -487,7 +488,7 @@ public class ConversationServiceImpl implements ConversationService {
         if (data.startsWith("opt:")) {
             String chosen = msg.privateChat() ? choicePromptService.option(account, data) : null;
             if (chosen == null) {
-                adapter.acknowledge(msg, "Lựa chọn này đã hết hạn. Bạn nhắn lại nhé.", null);
+                adapter.acknowledge(msg, ConversationMessages.LUA_CHON_NAY_DA_HET, null);
                 return;
             }
             adapter.acknowledgeTap(msg);
@@ -499,19 +500,19 @@ public class ConversationServiceImpl implements ConversationService {
         spending.clear(account);
         if (data.startsWith("teach:")) {
             String result = msg.privateChat() ? coach.start(ctx.user().getId(), account, data)
-                    : "Chỉ dạy bot trong chat riêng.";
+                    : ConversationMessages.CHI_DAY_BOT_TRONG_CHAT;
             adapter.acknowledge(msg, result, result);
             return;
         }
         if (data.startsWith("share:")) {
-            String result = !msg.privateChat() ? "Chỉ gửi câu trong chat riêng."
-                    : coach.unclear(ctx.user().getId(), account, data).map(p -> shared.send(ctx.user().getId(), p)).orElse("Nút đã hết hạn. Nhắn lại câu đó rồi bấm gửi nhé.");
+            String result = !msg.privateChat() ? ConversationMessages.CHI_GUI_CAU_TRONG_CHAT
+                    : coach.unclear(ctx.user().getId(), account, data).map(p -> shared.send(ctx.user().getId(), p)).orElse(ConversationMessages.NUT_DA_HET_HAN_NHAN);
             adapter.acknowledge(msg, result, result);
             return;
         }
         if (data.startsWith("learn:")) {
             String result = msg.privateChat() ? coach.press(ctx.user().getId(), account, data)
-                    : "Chỉ dạy bot trong chat riêng.";
+                    : ConversationMessages.CHI_DAY_BOT_TRONG_CHAT;
             adapter.acknowledge(msg, result, result);
             return;
         }
@@ -523,8 +524,8 @@ public class ConversationServiceImpl implements ConversationService {
                     msg.displayName(), ReplyBuilder.MENU_COMMANDS.get(data.substring(5))));
             return;
         }
-        var item = ItemActions.ACTION.matcher(data);
-        var more = ItemActions.MORE.matcher(data);
+        var item = ItemActionsPatterns.ACTION.matcher(data);
+        var more = ItemActionsPatterns.MORE.matcher(data);
         if (msg.privateChat() && (item.matches() || more.matches())) {
             adapter.acknowledgeTap(msg);
             var out = out(adapter, msg.externalChatId(), account);
@@ -539,9 +540,9 @@ public class ConversationServiceImpl implements ConversationService {
             }
             return;
         }
-        if (msg.callbackData() != null && msg.callbackData().startsWith(ItemEditText.DELETE_BUTTON)) {
+        if (msg.callbackData() != null && msg.callbackData().startsWith(ItemEditTextPatterns.DELETE_BUTTON)) {
             String result = msg.privateChat() ? itemDeletionService.pressDelete(ctx.user(), account, msg.callbackData())
-                    : "Chỉ xác nhận xóa trong chat riêng.";
+                    : ConversationMessages.CHI_XAC_NHAN_XOA_TRONG;
             adapter.acknowledge(msg, result, result);
             return;
         }
@@ -553,11 +554,11 @@ public class ConversationServiceImpl implements ConversationService {
     @Override
     public boolean answerSpoken(IncomingMessage msg,String raw) {
         if (!EverydayText.readOnly(raw)) return false;
-        String text = raw.strip().replaceFirst("[.!?]+$","");
+        String text = ConversationPatterns.ANSWER_SPOKEN_PATTERN.matcher(raw.strip()).replaceFirst("");
         ChannelAdapter adapter = channels.get(msg.channel()).orElseThrow();
         UserContext ctx = users.resolve(msg);
         ChatReply reply = new ChatReply(sender,adapter,msg.externalChatId(),ctx.account().getId());
-        reply.send(ReplyBuilder.text("🎙️ " + text));
+        reply.send(ReplyBuilder.text(ConversationMessages.ANSWER_SPOKEN_TEXT.formatted(text)));
         var typed = IncomingMessage.text(msg.channel(),msg.externalUserId(),msg.externalChatId(),true,msg.displayName(),text + "?").withSourceId(msg.messageId());
         var step = everyday.early(ctx,text + "?");
         if (step.reply() != null) reply.send(step.reply());
@@ -569,27 +570,26 @@ public class ConversationServiceImpl implements ConversationService {
     public OutgoingMessage recognized(AppUser user,long account,boolean voice,String raw,String direction) {
         String text = raw.strip();
         if (text.isBlank() || text.length() >= 2500 || voice && ChatLanguage.sensitive(text))
-            return ReplyBuilder.text("Không thể tạo bản nháp từ nội dung trống, quá dài hoặc nhạy cảm. Chưa lưu.");
+            return ReplyBuilder.text(ConversationMessages.KHONG_THE_TAO_BAN_NHAP);
         String heard = voice ? moneyPhraseTranslator.heardAs(text,reminderCommandService.today(user)) : text;
-        if (voice && EverydayText.notMine(heard)) return ReplyBuilder.text("🎙️ " + text + "\nCâu này có vẻ không phải khoản bạn vừa thu hay chi nên chưa ghi.");
+        if (voice && EverydayText.notMine(heard)) return ReplyBuilder.text(ConversationMessages.CAU_NAY_CO_VE_KHONG.formatted(text));
         var money = spending.mediaPreview(user,account,heard,voice,direction);
         if (money.isPresent()) {
             var draft = money.get();
-            return new OutgoingMessage((voice ? "🎙️ " + text + "\n" : "🧾 ") + draft.text(),draft.buttons());
+            return new OutgoingMessage((voice ? ConversationMessages.RECOGNIZED_TEXT.formatted(text) : ConversationMessages.RECOGNIZED_TEXT_2) + draft.text(),draft.buttons());
         }
         if (voice) {
             // Lịch lặp, nhắc trước hoặc chưa nói giờ: đọc lại và chờ người dùng đồng ý
             var parsed = parser.parse(ChatLanguage.reminder(heard),time.nowIn(user.zone()));
-            boolean asked = ChatLanguage.fold(heard).matches("^(?:nhac|dat lich|hen gio) .*");
-            if (parsed.ok() && !ChatLanguage.fold(heard).matches(".*\\b(?:huy|xoa|dung nhac|khong nhac|chua nhac)\\b.*") && !heard.contains("?") && !heard.contains("\n")
+            boolean asked = ConversationPatterns.NHAC_DAT_LICH_HEN.matcher(ChatLanguage.fold(heard)).matches();
+            if (parsed.ok() && !ConversationPatterns.HUY_XOA_DUNG_NHAC.matcher(ChatLanguage.fold(heard)).matches() && !heard.contains("?") && !heard.contains("\n")
                     && ChatInputParser.notePrefix(heard).isEmpty() && (!asked || parsed.recurrence() != null || parsed.remindBefore() != null || parsed.timeDefaulted())) {
                 var offer = choicePromptService.propose(user,account,heard,parsed).text();
-                if (offer.contains("Nhắn “ừ”")) return ReplyBuilder.text("🎙️ " + text + "\n" + offer);
+                if (offer.contains(ConversationMessages.NHAN)) return ReplyBuilder.text(ConversationMessages.RECOGNIZED_TEXT_3.formatted(text, offer));
             }
-            return ReplyBuilder.text("🎙️ " + text + "\n" + plans.voice(user,account,heard));
+            return ReplyBuilder.text(ConversationMessages.RECOGNIZED_TEXT_3.formatted(text, plans.voice(user,account,heard)));
         }
-        return ReplyBuilder.text("Chưa ghi. Cần một tổng tiền rõ ràng. Với ảnh chuyển khoản, gửi lại kèm /ocr thu hoặc /ocr chi."
-                + (ChatLanguage.sensitive(text) ? "" : "\n" + text));
+        return ReplyBuilder.text(ConversationMessages.CHUA_GHI_CAN_MOT_TONG.formatted((ChatLanguage.sensitive(text) ? "" : "\n" + text)));
     }
 
 
@@ -624,7 +624,7 @@ public class ConversationServiceImpl implements ConversationService {
                             ItemActions.note(caption, n.id()));
                 } catch (RuntimeException e) {
                     log.warn("Gửi ảnh #{} thất bại: {}", n.id(), e.getMessage());
-                    send(OutgoingMessage.of("Không gửi lại được ảnh #" + n.id() + " lúc này."));
+                    send(OutgoingMessage.of(ConversationMessages.KHONG_GUI_LAI_DUOC_ANH.formatted(n.id())));
                 }
             }
         };

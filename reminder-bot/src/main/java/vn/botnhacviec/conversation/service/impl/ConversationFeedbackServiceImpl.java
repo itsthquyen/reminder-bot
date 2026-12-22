@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.conversation.constants.ConversationFeedbackMessages;
 import vn.botnhacviec.conversation.service.ConversationFeedbackService;
 
 import java.time.LocalDate;
@@ -30,10 +31,10 @@ public class ConversationFeedbackServiceImpl implements ConversationFeedbackServ
 
     @Override
     public String describe(long uid,LocalDate date) {
-        var out=new StringBuilder("Những lần bot cần hỏi lại · 7 ngày qua");
+        var out=new StringBuilder(ConversationFeedbackMessages.NHUNG_LAN_BOT_CAN_HOI);
         var counts=week(uid,date);
-        if(counts.isEmpty()) return out+"\nChưa có trường hợp nào được thống kê.";
+        if(counts.isEmpty()) return ConversationFeedbackMessages.CHUA_CO_TRUONG_HOP_NAO.formatted(out);
         for(var count:counts) out.append("\n• ").append(count.label()).append(" · ").append(count.total());
-        return out+"\nChỉ thống kê số lần. Dùng /hoc để dạy cách nói riêng hoặc /chitieu để xem ví dụ.";
+        return ConversationFeedbackMessages.CHI_THONG_KE_SO_LAN.formatted(out);
     }
 }

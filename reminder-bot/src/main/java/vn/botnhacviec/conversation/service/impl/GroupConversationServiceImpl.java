@@ -10,6 +10,8 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.conversation.constants.GroupConversationMessages;
+import vn.botnhacviec.conversation.constants.GroupConversationPatterns;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.GroupConversationService;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
@@ -34,7 +36,6 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 @Service
 public class GroupConversationServiceImpl implements GroupConversationService {
@@ -92,7 +93,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         Reply reply = new Reply(adapter, msg.externalChatId());
 
         if (msg.event() == IncomingMessage.Event.BOT_ADDED) {
-            reply.send(OutgoingMessage.of("👋 Chào cả nhóm " + ws.getName() + "!\n\n" + TeamReplyBuilder.groupHelp(botName())));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.CHAO_CA_NHOM.formatted(ws.getName(), TeamReplyBuilder.groupHelp(botName()))));
             return;
         }
         if (spoken != null) {
@@ -111,33 +112,27 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             case "huyviec" -> change(arg, actor.user(), ws, reply, false);
             case "web" -> {
                 ShareLink link = team.createShareLink(ws.getId(), actor.user().getId());
-                reply.send(OutgoingMessage.of("🔗 Xem tiến độ nhóm trên trình duyệt (hết hạn sau 7 ngày):\n"
-                        + team.shareUrl(link)));
+                reply.send(OutgoingMessage.of(GroupConversationMessages.XEM_TIEN_DO_NHOM_TREN.formatted(team.shareUrl(link))));
             }
-            default -> reply.send(OutgoingMessage.of("Lệnh /" + cmd + " dùng khi nhắn riêng với mình. "
-                    + "Trong nhóm gõ /help để xem các lệnh nhóm."));
+            default -> reply.send(OutgoingMessage.of(GroupConversationMessages.LENH_DUNG_KHI_NHAN_RIENG.formatted(cmd)));
         }
     }
 
     private void moveDeadline(UserContext actor,Workspace ws,Reply reply,AssignedTask task,String when) {
-        var parsed=parser.parse(when+" công việc",time.nowIn(ws.zone()));
+        var parsed=parser.parse(GroupConversationMessages.CONG_VIEC.formatted(when),time.nowIn(ws.zone()));
         if(task==null || !parsed.ok() || parsed.recurrence()!=null) {
-            reply.send(OutgoingMessage.of("Sau khi giao việc, dùng /doi_han mai 15h trong 15 phút."));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.SAU_KHI_GIAO_VIEC_DUNG));
             return;
         }
         var deadline=parsed.eventAt().atZone(ws.zone()).toInstant();
         var moved=team.reschedule(ws,actor.user(),task.id(),task.deadline(),deadline);
-        if(moved.isEmpty()) reply.send(OutgoingMessage.of("Việc đã đổi hoặc bạn không có quyền. Xem /tiendo."));
+        if(moved.isEmpty()) reply.send(OutgoingMessage.of(GroupConversationMessages.VIEC_DA_DOI_HOAC_BAN));
         else {
             focus.put(actor.account().getId(),ws.getId(),new AssignedTask(task.id(),deadline),time.now().getEpochSecond()+900);
-            reply.send(OutgoingMessage.of("Đã dời hạn #"+task.id()+" · "+moved.get().getTitle()+" đến "+
-                    parsed.eventAt().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy"))));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.DA_DOI_HAN_DEN.formatted(task.id(), moved.get().getTitle(), parsed.eventAt().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")))));
         }
     }
 
-    // ------------------------------------------------------------------ nói thường trong nhóm
-
-    private static final Pattern CALL = Pattern.compile("(?iuU)^\\s*(?:bot|ad) ?(?:ơi|oi|,|:) ?");
 
     private boolean isBot(Mention m) {
         String me = props.telegram().username();
@@ -155,7 +150,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             for (int i = m.offset(); i < m.offset() + m.length(); i++) plain.setCharAt(i, ' ');
             called = true;
         }
-        var call = CALL.matcher(plain);
+        var call = GroupConversationPatterns.CALL.matcher(plain);
         if (call.find()) {
             for (int i = 0; i < call.end(); i++) plain.setCharAt(i, ' ');
             called = true;
@@ -163,25 +158,22 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         return called ? plain.toString() : null;
     }
 
-    private static final Pattern ASSIGN = Pattern.compile("(?iuU)^[\\s,:]*(?:(?:nhờ|hãy|giúp mình) )?(?:giao việc|giao|phân công|phân việc|phân)(?: cho)?(?=\\s)");
-    private static final String TASK = "(?:viec |task |cong viec )?";
 
     private void speak(IncomingMessage msg, String plain, UserContext actor, Workspace ws, Reply reply) {
         var named = msg.mentions().stream().filter(m -> !isBot(m)).toList();
         var words = new StringBuilder(plain);
         for (Mention m : named) for (int i = m.offset(); i < m.offset() + m.length() && i < words.length(); i++) words.setCharAt(i, ' ');
         // Câu không còn @tên nào, dùng để hiểu ý. Giao việc thì dùng plain vì cần vị trí @tên.
-        String s = TextNormalizer.nfc(words.toString()).replaceAll("\\s+", " ").strip().replaceFirst("[.!?]+$", "")
-                .replaceAll("(?iuU)(?: (?:nhé|nha|nhe|ạ|vậy|thế|nhỉ|với|giúp mình|giùm mình|hộ mình|bot))+$", "").strip();
+        String s = GroupConversationPatterns.NHE_NHA_VAY_THE.matcher(GroupConversationPatterns.SPEAK_PATTERN.matcher(TextNormalizer.nfc(words.toString()).replaceAll("\\s+", " ").strip()).replaceFirst("")).replaceAll("").strip();
         String f = ChatLanguage.fold(s);
-        var assign = ASSIGN.matcher(plain);
+        var assign = GroupConversationPatterns.ASSIGN.matcher(plain);
         if (assign.find()) {
-            if (named.isEmpty() && !f.matches("^(?:nho |hay |giup minh )?(?:giao viec|giao|phan cong|phan viec|phan)(?: cho)? (?:minh|toi|tui|em)\\b.*")) {
-                reply.send(OutgoingMessage.of("Bạn nhắc tên người nhận bằng @ để mình giao đúng người, ví dụ “giao @Nam làm slide thứ 5 20h”. Tự nhận việc thì nhắn “giao cho mình …”. Chưa giao."));
+            if (named.isEmpty() && !GroupConversationPatterns.NHO_HAY_GIUP_MINH.matcher(f).matches()) {
+                reply.send(OutgoingMessage.of(GroupConversationMessages.BAN_NHAC_TEN_NGUOI_NHAN));
                 return;
             }
-            String text = plain.replaceAll("(?iuU)(?<=\\s)(?:nhé|nha|nhe|ạ|giúp mình|giùm mình)(?=[\\s.!]*$)", "").stripTrailing();
-            var self = Pattern.compile("(?iuU)\\G\\s+(?:mình|tôi|tui|em)(?=\\s)").matcher(text);
+            String text = GroupConversationPatterns.NHE_NHA_GIUP_MINH.matcher(plain).replaceAll("").stripTrailing();
+            var self = GroupConversationPatterns.MINH_TOI_TUI_EM.matcher(text);
             int from = assign.end();
             if (named.isEmpty() && self.find(from)) from = self.end();
             assign(text, from, msg, actor, ws, reply);
@@ -189,70 +181,70 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         }
         var open = team.progress(ws.getId()).open();
         Long who = named.isEmpty() ? null : person(msg, named.getFirst());
-        if (f.matches(".*\\b(?:lam duoc gi|giup (?:duoc )?gi|huong dan|help|cach dung|dung the nao)\\b.*|")) {
+        if (GroupConversationPatterns.LAM_DUOC_GI_GIUP.matcher(f).matches()) {
             reply.send(OutgoingMessage.of(TeamReplyBuilder.groupHelp(botName())));
             return;
         }
-        if (f.matches(".*\\b(?:link|web|trinh duyet)\\b.*")) {
-            reply.send(OutgoingMessage.of("🔗 Xem tiến độ nhóm trên trình duyệt (hết hạn sau 7 ngày):\n" + team.shareUrl(team.createShareLink(ws.getId(), actor.user().getId()))));
+        if (GroupConversationPatterns.LINK_WEB_TRINH_DUYET.matcher(f).matches()) {
+            reply.send(OutgoingMessage.of(GroupConversationMessages.XEM_TIEN_DO_NHOM_TREN.formatted(team.shareUrl(team.createShareLink(ws.getId(), actor.user().getId())))));
             return;
         }
         // Hỏi: "@Nam làm tới đâu rồi", "slide xong chưa"
-        var status = Pattern.compile("^" + TASK + "(.*?) ?(?:da )?(?:lam )?(?:xong chua|xong het chua|toi dau|den dau|the nao|sao roi|ra sao)(?: roi)?$").matcher(f);
-        if (status.matches() && !status.group(1).matches("(?:.*\\b)?(?:tien do|nhom|moi nguoi|ca nhom|cac viec|cong viec)?")
+        var status = GroupConversationPatterns.DA_LAM_XONG_CHUA.matcher(f);
+        if (status.matches() && !GroupConversationPatterns.TIEN_DO_NHOM_MOI.matcher(status.group(1)).matches()
                 || status.matches() && who != null) {
             var hits = matching(open, status.group(1), who);
-            if (hits.isEmpty()) reply.send(OutgoingMessage.of("Không thấy việc này trong các việc đang chờ. Xem tất cả bằng /tiendo."));
+            if (hits.isEmpty()) reply.send(OutgoingMessage.of(GroupConversationMessages.KHONG_THAY_VIEC_NAY_TRONG));
             else reply.send(OutgoingMessage.of(lines(hits, ws)));
             return;
         }
-        if (status.matches() || f.matches(".*\\b(?:tien do|ai (?:dang )?(?:lam|phu trach) (?:gi|viec gi|nhung gi)|danh sach viec|cac viec|viec cua nhom)\\b.*|.*\\b(?:con|co) (?:nhung )?viec (?:gi|nao)\\b.*|.*\\bviec nao\\b.*\\b(?:tre|chua xong|con)\\b.*")) {
+        if (status.matches() || GroupConversationPatterns.TIEN_DO_AI_DANG.matcher(f).matches()) {
             reply.send(TeamReplyBuilder.progress(team.progress(ws.getId()), team::nameOf, ws.zone(), today(ws)));
             return;
         }
-        var by = Pattern.compile("^ai (?:dang )?(?:lam|phu trach|nhan) (.+)$").matcher(f);
+        var by = GroupConversationPatterns.AI_DANG_LAM_PHU.matcher(f);
         if (by.matches()) {
             var hits = matching(open, by.group(1), null);
-            reply.send(OutgoingMessage.of(hits.isEmpty() ? "Không thấy việc này trong các việc đang chờ. Xem tất cả bằng /tiendo." : lines(hits, ws)));
+            reply.send(OutgoingMessage.of(hits.isEmpty() ? GroupConversationMessages.KHONG_THAY_VIEC_NAY_TRONG : lines(hits, ws)));
             return;
         }
-        if (f.matches(".*\\b(?:chua|khong|dung|khoan)\\b.*") || msg.text().strip().endsWith("?")) {
+        if (GroupConversationPatterns.CHUA_KHONG_DUNG_KHOAN.matcher(f).matches() || msg.text().strip().endsWith("?")) {
             reply.send(unclear());
             return;
         }
         // Dời hạn: "dời hạn sang mai 15h", "lùi việc 12 tới thứ 6", "dời slide sang thứ 6 9h"
-        var move = Pattern.compile("^(?:doi|lui|chuyen|gia han|hoan)(?: han| deadline)?(?: cua| cho)? ?" + TASK + "(?:#?(\\d{1,9})|(.*?)) ?\\b(?:sang|qua|toi|den|thanh|lai|them den) (.+)$").matcher(f);
+        var move = GroupConversationPatterns.DOI_LUI_CHUYEN_GIA.matcher(f);
         if (move.matches()) {
             var hits = move.group(1) != null ? open.stream().filter(t -> t.getId() == Long.parseLong(move.group(1))).toList()
-                    : move.group(2).matches("|viec|no|cai do|viec do|viec nay|han|deadline") ? null : matching(open, move.group(2), who);
+                    : GroupConversationPatterns.VIEC_NO_CAI_DO.matcher(move.group(2)).matches() ? null : matching(open, move.group(2), who);
             var recent = focus.get(actor.account().getId(), ws.getId(), AssignedTask.class);
-            if (hits == null && recent == null) reply.send(OutgoingMessage.of("Bạn muốn dời việc nào? Ví dụ “dời việc 12 sang mai 15h”. Chưa đổi gì."));
-            else if (hits != null && hits.size() != 1) reply.send(pick(hits, "dời việc %d sang " + s.substring(move.start(3)), ws));
+            if (hits == null && recent == null) reply.send(OutgoingMessage.of(GroupConversationMessages.BAN_MUON_DOI_VIEC_NAO));
+            else if (hits != null && hits.size() != 1) reply.send(pick(hits, GroupConversationMessages.DOI_VIEC_SANG.formatted(s.substring(move.start(3))), ws));
             else moveDeadline(actor, ws, reply, hits == null ? recent : new AssignedTask(hits.getFirst().getId(), hits.getFirst().getDeadline()), s.substring(move.start(3)));
             return;
         }
         // Xong việc: "xong việc 12", "mình làm xong slide rồi", "slide xong rồi"
-        var done = Pattern.compile("^(?:(?:minh|toi|tui|em) )?(?:da |vua )?(?:lam |hoan thanh )?(?:xong|hoan thanh) " + TASK + "(?:#?(\\d{1,9})|(.+?))(?: roi)?$|^" + TASK + "(?:#?(\\d{1,9})|(.+?)) (?:da )?(?:lam )?(?:xong|hoan thanh)(?: roi)?$").matcher(f);
+        var done = GroupConversationPatterns.MINH_TOI_TUI_EM_2.matcher(f);
         if (done.matches()) {
             String id = done.group(1) != null ? done.group(1) : done.group(3), label = done.group(2) != null ? done.group(2) : done.group(4);
-            var hits = id != null ? null : matching(open, label.replaceFirst("^(?:minh|toi|tui|em) ", ""), who);
-            if (hits != null && hits.size() != 1) reply.send(pick(hits, "xong việc %d", ws));
+            var hits = id != null ? null : matching(open, GroupConversationPatterns.MINH_TOI_TUI_EM_3.matcher(label).replaceFirst(""), who);
+            if (hits != null && hits.size() != 1) reply.send(pick(hits, GroupConversationMessages.XONG_VIEC, ws));
             else change(id != null ? id : String.valueOf(hits.getFirst().getId()), actor.user(), ws, reply, true);
             return;
         }
         // Hủy theo tên chỉ gợi ý đúng lệnh, vì hủy rồi thì không mở lại được
-        var cancel = Pattern.compile("^(?:huy|bo|xoa) " + TASK + "(?:#?(\\d{1,9})|(.+?))(?: di)?$").matcher(f);
+        var cancel = GroupConversationPatterns.HUY_BO_XOA_DI.matcher(f);
         if (cancel.matches()) {
             if (cancel.group(1) != null) change(cancel.group(1), actor.user(), ws, reply, false);
-            else reply.send(pick(matching(open, cancel.group(2), who), "hủy việc %d", ws));
+            else reply.send(pick(matching(open, cancel.group(2), who), GroupConversationMessages.HUY_VIEC, ws));
             return;
         }
         reply.send(unclear());
     }
 
     private OutgoingMessage unclear() {
-        String me = botName() == null || botName().isBlank() ? "bot ơi" : "@" + botName();
-        return OutgoingMessage.of("Mình chưa hiểu nên chưa đổi gì. Bạn thử:\n• " + me + " giao @Nam làm slide thứ 5 20h\n• " + me + " tiến độ\n• " + me + " xong việc 12\n• " + me + " dời việc 12 sang mai 15h\nXem đủ lệnh bằng /help");
+        String me = botName() == null || botName().isBlank() ? GroupConversationMessages.BOT_OI : "@" + botName();
+        return OutgoingMessage.of(GroupConversationMessages.MINH_CHUA_HIEU_NEN_DOI.formatted(me, me, me, me));
     }
 
     private Long person(IncomingMessage msg, Mention m) {
@@ -262,20 +254,20 @@ public class GroupConversationServiceImpl implements GroupConversationService {
 
     /** Việc đang chờ có tên chứa cụm này, và của đúng người nếu có nêu @tên. */
     private static List<Task> matching(List<Task> open, String label, Long who) {
-        String key = label == null ? "" : label.replaceFirst("^(?:cai|viec|task|phan) ", "").strip();
+        String key = label == null ? "" : GroupConversationPatterns.CAI_VIEC_TASK_PHAN.matcher(label).replaceFirst("").strip();
         return open.stream().filter(t -> who == null || who.equals(t.getAssigneeId()))
                 .filter(t -> key.isEmpty() || (" " + ChatLanguage.fold(t.getTitle()) + " ").contains(" " + key + " ")).toList();
     }
 
     private String lines(List<Task> tasks, Workspace ws) {
-        return String.join("\n", tasks.stream().limit(10).map(t -> (t.isOverdue(time.now()) ? "🔴 #" : "⏳ #") + t.getId() + " " + t.getTitle() + " — " + team.nameOf(t.getAssigneeId())
-                + (t.getDeadline() == null ? "" : " — hạn " + VnFormat.when(java.time.LocalDateTime.ofInstant(t.getDeadline(), ws.zone()), today(ws)))).toList());
+        return String.join("\n", tasks.stream().limit(10).map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.LINES_TEXT : "⏳ #") + t.getId() + " " + t.getTitle() + " — " + team.nameOf(t.getAssigneeId())
+                + (t.getDeadline() == null ? "" : GroupConversationMessages.HAN.formatted(VnFormat.when(java.time.LocalDateTime.ofInstant(t.getDeadline(), ws.zone()), today(ws))))).toList());
     }
 
     private OutgoingMessage pick(List<Task> hits, String example, Workspace ws) {
-        if (hits.isEmpty()) return OutgoingMessage.of("Không thấy việc này trong các việc đang chờ. Xem số việc bằng /tiendo. Chưa đổi gì.");
-        String me = botName() == null || botName().isBlank() ? "bot ơi" : "@" + botName();
-        return OutgoingMessage.of(lines(hits, ws) + "\nĐể chắc chắn đúng việc, nhắn “" + me + " " + example.formatted(hits.getFirst().getId()) + "”. Chưa đổi gì.");
+        if (hits.isEmpty()) return OutgoingMessage.of(GroupConversationMessages.KHONG_THAY_VIEC_NAY_TRONG_2);
+        String me = botName() == null || botName().isBlank() ? GroupConversationMessages.BOT_OI : "@" + botName();
+        return OutgoingMessage.of(GroupConversationMessages.DE_CHAC_CHAN_DUNG_VIEC.formatted(lines(hits, ws), me, example.formatted(hits.getFirst().getId())));
     }
 
     /** cmdEnd: vị trí bắt đầu nội dung, phần trước đó là lệnh. */
@@ -302,7 +294,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         }
         String rest = sb.toString().replaceAll("\\s+", " ").strip();
         if (rest.isEmpty()) {
-            reply.send(OutgoingMessage.of("Gõ: /giao @ten <việc> <hạn>, ví dụ: /giao @Nam làm slide thứ 5 20h"));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.GO_GIAO_TEN_VIEC_HAN));
             return;
         }
 
@@ -320,8 +312,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             Optional<ChannelAccount> acc = first.username() == null ? Optional.empty()
                     : users.findByUsername(msg.channel(), first.username());
             if (acc.isEmpty()) {
-                reply.send(OutgoingMessage.of("🤔 Mình chưa biết @" + first.username() + ". Nhờ bạn ấy gõ một lệnh "
-                        + "bất kỳ trong nhóm (vd /tiendo) hoặc nhắn /start riêng với mình, rồi giao lại nhé."));
+                reply.send(OutgoingMessage.of(GroupConversationMessages.MINH_CHUA_BIET_NHO_BAN.formatted(first.username())));
                 return;
             }
             assigneeAcc = acc.get();
@@ -341,7 +332,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             return;
         }
         if (title == null || title.isBlank()) {
-            reply.send(OutgoingMessage.of("Bạn chưa ghi nội dung việc. Ví dụ: /giao @Nam làm slide thứ 5 20h"));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.BAN_CHUA_GHI_NOI_DUNG));
             return;
         }
         title = Character.toUpperCase(title.charAt(0)) + title.substring(1);
@@ -355,21 +346,21 @@ public class GroupConversationServiceImpl implements GroupConversationService {
 
     private void change(String arg, AppUser actor, Workspace ws, Reply reply, boolean done) {
         String num = arg.replace("#", "").strip();
-        if (!num.matches("\\d{1,9}")) {
-            reply.send(OutgoingMessage.of(done ? "Gõ /xong <số việc>, vd /xong 12. Xem số bằng /tiendo"
-                    : "Gõ /huyviec <số việc>, vd /huyviec 12"));
+        if (!GroupConversationPatterns.CHANGE_PATTERN.matcher(num).matches()) {
+            reply.send(OutgoingMessage.of(done ? GroupConversationMessages.GO_XONG_SO_VIEC_VD
+                    : GroupConversationMessages.GO_HUYVIEC_SO_VIEC_VD));
             return;
         }
         long id = Long.parseLong(num);
         ChangeOutcome out = done ? team.complete(id, actor, ws.getId()) : team.cancel(id, actor, ws.getId());
         String text = switch (out) {
             case ChangeOutcome.Ok ok -> done ? TeamReplyBuilder.done(ok.task(), team.nameOf(actor.getId())).text()
-                    : "🗑️ Đã hủy #" + id + ": " + ok.task().getTitle();
-            case ChangeOutcome.NotFound n -> "Không có việc #" + id + " trong nhóm này. Xem bằng /tiendo";
+                    : GroupConversationMessages.DA_HUY.formatted(id, ok.task().getTitle());
+            case ChangeOutcome.NotFound n -> GroupConversationMessages.KHONG_CO_VIEC_TRONG_NHOM.formatted(id);
             case ChangeOutcome.Forbidden f -> done
-                    ? "Chỉ người được giao, người giao việc hoặc trưởng nhóm mới đánh dấu xong được."
-                    : "Chỉ người giao việc hoặc trưởng nhóm mới hủy được.";
-            case ChangeOutcome.AlreadyClosed c -> "Việc #" + id + " đã đóng rồi.";
+                    ? GroupConversationMessages.CHI_NGUOI_DUOC_GIAO_VIEC
+                    : GroupConversationMessages.CHI_NGUOI_GIAO_VIEC_HOAC;
+            case ChangeOutcome.AlreadyClosed c -> GroupConversationMessages.VIEC_DA_DONG_ROI.formatted(id);
         };
         reply.send(OutgoingMessage.of(text));
     }

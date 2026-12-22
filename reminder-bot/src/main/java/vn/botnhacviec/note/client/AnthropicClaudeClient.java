@@ -16,6 +16,8 @@ import com.anthropic.models.beta.messages.MessageCreateParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.note.constants.AnthropicClaudeClientMessages;
+import vn.botnhacviec.note.constants.AnthropicClaudeClientPatterns;
 
 import java.util.ArrayList;
 import java.util.Base64;
@@ -36,13 +38,6 @@ public class AnthropicClaudeClient implements ClaudeClient {
 
     private static final Logger log = LoggerFactory.getLogger(AnthropicClaudeClient.class);
 
-    private static final String IMAGE_PROMPT = """
-            Đây là ảnh người dùng lưu làm ghi chú cá nhân để sau này tìm lại.%s
-            Hãy viết bằng tiếng Việt, chữ thuần (không Markdown), tối đa khoảng 1200 ký tự:
-            - Dòng đầu: tiêu đề ngắn cho biết ảnh là gì (vd "Hóa đơn tiền điện tháng 11/2026", "Căn cước công dân").
-            - Sau đó: chép lại các chữ, số, ngày tháng, số tiền, tên, địa chỉ quan trọng đọc được trong ảnh.
-            - Cuối cùng: một câu mô tả nội dung ảnh nếu ảnh không có chữ.
-            Chỉ ghi những gì thấy trong ảnh, không đoán.""";
 
     private final AnthropicClient client;
     private final AppProperties.Ai cfg;
@@ -63,7 +58,7 @@ public class AnthropicClaudeClient implements ClaudeClient {
 
     @Override
     public Optional<String> describeImage(byte[] image, String mediaType, String caption) {
-        String cap = caption == null || caption.isBlank() ? "" : "\nNgười dùng ghi chú kèm ảnh: \"" + caption + "\"";
+        String cap = caption == null || caption.isBlank() ? "" : AnthropicClaudeClientMessages.NGUOI_DUNG_GHI_CHU_KEM.formatted(caption);
         BetaImageBlockParam img = BetaImageBlockParam.builder()
                 .source(BetaBase64ImageSource.builder()
                         .data(Base64.getEncoder().encodeToString(image))
@@ -73,7 +68,7 @@ public class AnthropicClaudeClient implements ClaudeClient {
         MessageCreateParams params = base()
                 .addUserMessageOfContentBlockParams(List.of(
                         BetaContentBlockParam.ofImage(img),
-                        BetaContentBlockParam.ofText(IMAGE_PROMPT.formatted(cap))))
+                        BetaContentBlockParam.ofText(AnthropicClaudeClientPatterns.IMAGE_PROMPT.formatted(cap))))
                 .build();
         return call(params);
     }
@@ -87,9 +82,9 @@ public class AnthropicClaudeClient implements ClaudeClient {
                 .cacheControl(BetaCacheControlEphemeral.builder().build())
                 .build()));
         if (conversation != null && !conversation.isBlank()) {
-            content.add(BetaContentBlockParam.ofText("Hội thoại gần đây:\n" + conversation));
+            content.add(BetaContentBlockParam.ofText(AnthropicClaudeClientMessages.HOI_THOAI_GAN_DAY.formatted(conversation)));
         }
-        content.add(BetaContentBlockParam.ofText("Câu hỏi: " + question));
+        content.add(BetaContentBlockParam.ofText(AnthropicClaudeClientMessages.CAU_HOI.formatted(question)));
         MessageCreateParams params = base()
                 .systemOfBetaTextBlockParams(List.of(BetaTextBlockParam.builder()
                         .text(system)

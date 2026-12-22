@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.debt.constants.DebtApiMessages;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.user.service.UserService;
 
@@ -31,8 +32,8 @@ public class DebtController {
     public DebtLedgerService.Debt create(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody Opening input) {
         if(input.amountVnd()==null || input.amountVnd().stripTrailingZeros().scale()>0
                 || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(999999999999L))>0 || input.amountVnd().signum()<=0)
-            throw new ApiException(422,"Nhập số tiền nguyên dương bằng đồng.");
-        var user=users.find(uid).orElseThrow(()->ApiException.notFound("Không tìm thấy tài khoản."));
+            throw new ApiException(422,DebtApiMessages.NHAP_SO_TIEN_NGUYEN_DUONG);
+        var user=users.find(uid).orElseThrow(()->ApiException.notFound(DebtApiMessages.KHONG_TIM_THAY_TAI_KHOAN));
         return ledger.create(uid,input.name(),input.amountVnd().longValueExact(),time.nowIn(user.zone()).toLocalDate(),Boolean.TRUE.equals(input.receivable()));
     }
 
@@ -44,7 +45,7 @@ public class DebtController {
     @GetMapping("/debts/{id}/events")
     public List<DebtLedgerService.Event> events(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
         var rows=ledger.history(uid,id);
-        if(rows.isEmpty()) throw ApiException.notFound("Không có khoản nợ này.");
+        if(rows.isEmpty()) throw ApiException.notFound(DebtApiMessages.KHONG_CO_KHOAN_NO_NAY);
         return rows;
     }
 
@@ -53,7 +54,7 @@ public class DebtController {
     @PostMapping("/debt-events/{id}/reverse")
     public DebtLedgerService.Event undo(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,
                                  @RequestHeader("Idempotency-Key") UUID key,@RequestBody Reversal input) {
-        if(input.expectedVersion()==null) throw new ApiException(422,"Thiếu phiên bản số dư.");
+        if(input.expectedVersion()==null) throw new ApiException(422,DebtApiMessages.THIEU_PHIEN_BAN_SO_DU);
         return ledger.reverse(uid,id,input.expectedVersion(),key);
     }
 
@@ -62,8 +63,8 @@ public class DebtController {
                                 @RequestHeader("Idempotency-Key") UUID key,@RequestBody Payment input) {
         if(input.expectedVersion()==null || input.amountVnd()==null || input.amountVnd().signum()<=0
                 || input.amountVnd().stripTrailingZeros().scale()>0 || input.amountVnd().compareTo(java.math.BigDecimal.valueOf(999999999999L))>0)
-            throw new ApiException(422,"Kiểm tra số tiền trả.");
-        var user=users.find(uid).orElseThrow(()->ApiException.notFound("Không tìm thấy tài khoản."));
+            throw new ApiException(422,DebtApiMessages.KIEM_TRA_SO_TIEN);
+        var user=users.find(uid).orElseThrow(()->ApiException.notFound(DebtApiMessages.KHONG_TIM_THAY_TAI_KHOAN));
         return ledger.change(uid,id,input.expectedVersion(),"PAY",input.amountVnd().longValueExact(),
                 time.nowIn(user.zone()).toLocalDate(),key,input.walletId());
     }

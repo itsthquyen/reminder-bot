@@ -5,6 +5,8 @@ import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ReminderButtonMessages;
+import vn.botnhacviec.conversation.constants.ReminderButtonPatterns;
 import vn.botnhacviec.conversation.service.ReminderButtonService;
 import vn.botnhacviec.conversation.utils.CallbackData;
 import vn.botnhacviec.reminder.domain.Reminder;
@@ -23,7 +25,6 @@ import java.util.Optional;
 @Service
 public class ReminderButtonServiceImpl implements ReminderButtonService {
 
-    public static final String TASK_DONE = "td:";
 
     private final ReminderService reminders;
     private final TeamService team;
@@ -40,33 +41,33 @@ public class ReminderButtonServiceImpl implements ReminderButtonService {
     @Override
     public void handle(IncomingMessage msg, ChannelAdapter adapter, AppUser user) {
         String data = msg.callbackData();
-        if (data != null && data.startsWith(TASK_DONE)) {
-            taskDone(msg, adapter, user, data.substring(TASK_DONE.length()));
+        if (data != null && data.startsWith(ReminderButtonPatterns.TASK_DONE)) {
+            taskDone(msg, adapter, user, data.substring(ReminderButtonPatterns.TASK_DONE.length()));
             return;
         }
         Optional<CallbackData.Parsed> parsed = CallbackData.decode(data);
         if (parsed.isEmpty()) {
-            adapter.acknowledge(msg, "Nút này không còn dùng được", null);
+            adapter.acknowledge(msg, ReminderButtonMessages.NUT_NAY_KHONG_CON_DUNG, null);
             return;
         }
         ActionOutcome outcome = reminders.act(user, parsed.get().reminderId(), parsed.get().action());
         if (!(outcome instanceof ActionOutcome.Ok ok)) {
-            adapter.acknowledge(msg, "Nhắc này không còn nữa", null);
+            adapter.acknowledge(msg, ReminderButtonMessages.NHAC_NAY_KHONG_CON_NUA, null);
             return;
         }
         switch (parsed.get().action()) {
             case DONE -> {
-                adapter.acknowledge(msg, "Tuyệt vời! 🎉", "✔️ Đã xong");
+                adapter.acknowledge(msg, ReminderButtonMessages.TUYET_VOI, ReminderButtonMessages.DA_XONG);
                 Reminder r = ok.reminder();
                 if (r.getGroupTaskId() != null) {
                     completeTask(r.getGroupTaskId(), user, msg);
                 }
             }
-            case CANCEL -> adapter.acknowledge(msg, "Đã hủy", "❌ Đã hủy nhắc này");
+            case CANCEL -> adapter.acknowledge(msg, ReminderButtonMessages.DA_HUY, ReminderButtonMessages.DA_HUY_NHAC_NAY);
             default -> {
                 String when = VnFormat.when(LocalDateTime.ofInstant(ok.newTime(), user.zone()),
                         time.nowIn(user.zone()).toLocalDate());
-                adapter.acknowledge(msg, "Sẽ nhắc lại lúc " + when, "⏰ Nhắc lại lúc " + when);
+                adapter.acknowledge(msg, ReminderButtonMessages.SE_NHAC_LAI_LUC.formatted(when), ReminderButtonMessages.NHAC_LAI_LUC.formatted(when));
             }
         }
     }
@@ -76,15 +77,15 @@ public class ReminderButtonServiceImpl implements ReminderButtonService {
         try {
             id = Long.parseLong(idText);
         } catch (NumberFormatException e) {
-            adapter.acknowledge(msg, "Nút này không còn dùng được", null);
+            adapter.acknowledge(msg, ReminderButtonMessages.NUT_NAY_KHONG_CON_DUNG, null);
             return;
         }
         ChangeOutcome out = completeTask(id, user, msg);
         switch (out) {
-            case ChangeOutcome.Ok ok -> adapter.acknowledge(msg, "Tuyệt vời! 🎉", "✔️ " + team.nameOf(user.getId()) + " đã xong");
-            case ChangeOutcome.Forbidden f -> adapter.acknowledge(msg, "Chỉ người được giao hoặc trưởng nhóm mới bấm được", null);
-            case ChangeOutcome.AlreadyClosed c -> adapter.acknowledge(msg, "Việc này đã đóng rồi", null);
-            case ChangeOutcome.NotFound n -> adapter.acknowledge(msg, "Việc này không còn nữa", null);
+            case ChangeOutcome.Ok ok -> adapter.acknowledge(msg, ReminderButtonMessages.TUYET_VOI, ReminderButtonMessages.DA_XONG_2.formatted(team.nameOf(user.getId())));
+            case ChangeOutcome.Forbidden f -> adapter.acknowledge(msg, ReminderButtonMessages.CHI_NGUOI_DUOC_GIAO_HOAC, null);
+            case ChangeOutcome.AlreadyClosed c -> adapter.acknowledge(msg, ReminderButtonMessages.VIEC_NAY_DA_DONG_ROI, null);
+            case ChangeOutcome.NotFound n -> adapter.acknowledge(msg, ReminderButtonMessages.VIEC_NAY_KHONG_CON_NUA, null);
         }
     }
 

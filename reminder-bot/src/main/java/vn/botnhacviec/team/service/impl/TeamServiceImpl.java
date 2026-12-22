@@ -7,6 +7,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
+import vn.botnhacviec.team.constants.TeamMessages;
 import vn.botnhacviec.team.domain.ShareLink;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.domain.WorkspaceChat;
@@ -82,7 +83,7 @@ public class TeamServiceImpl implements TeamService {
             ws.rename(title);
             ensureMember(ws.getId(), actor.getId(), WorkspaceMember.Role.MEMBER, now);
         } else {
-            ws = workspaces.save(new Workspace(Workspace.Type.GROUP, title == null ? "Nhóm" : title,
+            ws = workspaces.save(new Workspace(Workspace.Type.GROUP, title == null ? TeamMessages.NHOM : title,
                     actor.getId(), props.defaultTimezone(), now));
             chats.save(new WorkspaceChat(ws.getId(), channel, chatId, title, now));
             members.save(new WorkspaceMember(ws.getId(), actor.getId(), WorkspaceMember.Role.OWNER, now));
@@ -146,7 +147,7 @@ public class TeamServiceImpl implements TeamService {
         if (deadline != null) {
             Long target = accounts.findByUserIdOrderByPrimaryDescIdAsc(t.getAssigneeId()).stream()
                     .findFirst().map(ChannelAccount::getId).orElse(null);
-            String content = t.getTitle() + " (nhóm " + ws.getName() + ")";
+            String content = TeamMessages.NHOM_2.formatted(t.getTitle(), ws.getName());
             for (Duration before : REMIND_BEFORE) {
                 Instant fire = deadline.minus(before);
                 if (fire.isAfter(now)) {
@@ -227,13 +228,13 @@ public class TeamServiceImpl implements TeamService {
     @Transactional(readOnly = true)
     public String nameOf(Long userId) {
         if (userId == null) {
-            return "chưa giao";
+            return TeamMessages.CHUA_GIAO;
         }
         String display = users.findById(userId).map(AppUser::getDisplayName).orElse(null);
         return accounts.findByUserIdOrderByPrimaryDescIdAsc(userId).stream()
                 .filter(a -> a.getUsername() != null).findFirst()
                 .map(a -> a.mention(display))
-                .orElse(display == null || display.isBlank() ? "Người dùng #" + userId : display);
+                .orElse(display == null || display.isBlank() ? TeamMessages.NGUOI_DUNG.formatted(userId) : display);
     }
 
     @Override

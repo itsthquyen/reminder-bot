@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.daily.constants.DailyInfoMessages;
+import vn.botnhacviec.daily.constants.DailyInfoPatterns;
 import vn.botnhacviec.daily.service.DailyInfoService;
 import vn.botnhacviec.daily.utils.NewsFeedParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -24,39 +26,22 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.regex.Pattern;
 
 @Service
 public class DailyInfoServiceImpl implements DailyInfoService {
     private static final Logger log = LoggerFactory.getLogger(DailyInfoServiceImpl.class);
     private static final Duration CACHE = Duration.ofMinutes(20);
     private static final int MAX_FEED = 2_000_000;
-    private static final Pattern COMMAND = Pattern.compile("^/(thoitiet|tintuc)(?: (.+))?$");
-    private static final Pattern SET = Pattern.compile("^(?:doi|dat|chon) (?:noi xem )?thoi tiet (?:sang |thanh |o |tai |la )?(.+)$|^(?:doi|dat|chon) noi xem thoi tiet (?:sang |thanh |la )?(.+)$");
-    private static final Pattern NEWS = Pattern.compile("^(?:cho (?:minh |toi )?(?:xem )?|doc |xem |co |hom nay |nay )*(?:tin tuc|tin moi|tin hot|tin nong|tin gi|tin (?:the thao|bong da|kinh te|kinh doanh|tai chinh|chung khoan|the gioi|quoc te|phap luat|giai tri|showbiz|cong nghe|suc khoe|giao duc|thoi su|chinh tri|trong nuoc)|bao|diem tin)(?: moi nhat| moi| nhat| hom nay| sang nay| nay| hot| khong| ko| di| cho (?:minh|toi)(?: nghe)?| nghe)*$"
-            + "|^(?!.*\\b(?:nhac|ghi|luu|bat|tat|ban tin|gui|mai|luc|\\d+h\\d*)\\b).*\\b(?:tin tuc|tin nong|thoi su|tin moi nhat|diem bao)\\b.*$"
-            + "|^(?:hom nay |nay )?(?:co )?(?:gi|chuyen gi|tin gi) (?:hot|moi|dang chu y)(?: hom nay| nay| khong| ko| the)*$");
-    private static final Pattern TOPIC = Pattern.compile("\\b(the thao|bong da|kinh te|kinh doanh|tai chinh|chung khoan|the gioi|quoc te|phap luat|giai tri|showbiz|cong nghe|suc khoe|giao duc|thoi su|chinh tri|trong nuoc)\\b");
     /** Chủ đề → tên tệp RSS và tên hiện cho người dùng. */
-    private static final Map<String, String[]> FEEDS = Map.ofEntries(feed("the thao", "the-thao", "thể thao"), feed("bong da", "the-thao", "thể thao"),
+    private static final Map<String, String[]> FEEDS = Map.ofEntries(feed("the thao", "the-thao", DailyInfoMessages.THE_THAO), feed("bong da", "the-thao", DailyInfoMessages.THE_THAO),
             feed("kinh te", "kinh-doanh", "kinh doanh"), feed("kinh doanh", "kinh-doanh", "kinh doanh"), feed("tai chinh", "kinh-doanh", "kinh doanh"), feed("chung khoan", "kinh-doanh", "kinh doanh"),
-            feed("the gioi", "the-gioi", "thế giới"), feed("quoc te", "the-gioi", "thế giới"), feed("phap luat", "phap-luat", "pháp luật"), feed("giai tri", "giai-tri", "giải trí"), feed("showbiz", "giai-tri", "giải trí"),
-            feed("cong nghe", "cong-nghe", "công nghệ"), feed("suc khoe", "suc-khoe", "sức khỏe"), feed("giao duc", "giao-duc", "giáo dục"),
-            feed("thoi su", "thoi-su", "thời sự"), feed("chinh tri", "thoi-su", "thời sự"), feed("trong nuoc", "thoi-su", "thời sự"));
+            feed("the gioi", "the-gioi", DailyInfoMessages.THE_GIOI), feed("quoc te", "the-gioi", DailyInfoMessages.THE_GIOI), feed("phap luat", "phap-luat", DailyInfoMessages.PHAP_LUAT), feed("giai tri", "giai-tri", DailyInfoMessages.GIAI_TRI), feed("showbiz", "giai-tri", DailyInfoMessages.GIAI_TRI),
+            feed("cong nghe", "cong-nghe", DailyInfoMessages.CONG_NGHE), feed("suc khoe", "suc-khoe", DailyInfoMessages.SUC_KHOE), feed("giao duc", "giao-duc", DailyInfoMessages.GIAO_DUC),
+            feed("thoi su", "thoi-su", DailyInfoMessages.THOI_SU), feed("chinh tri", "thoi-su", DailyInfoMessages.THOI_SU), feed("trong nuoc", "thoi-su", DailyInfoMessages.THOI_SU));
 
     private static Map.Entry<String, String[]> feed(String word, String file, String name) { return Map.entry(word, new String[]{file, name}); }
-    /** Dấu hiệu hỏi thời tiết. "mua" không dấu có thể là mua hàng nên chỉ nhận chữ "mưa" có dấu hoặc cụm rất rõ. */
-    private static final Pattern WEATHER = Pattern.compile("(?iuU)thời tiết|thoi tiet|dự báo|\\b(?:có|sẽ|bị|lại) (?:mưa|nắng|bão)\\b|\\bmưa (?:không|ko|k|hông|to)\\b|(?:trời|troi) .*(?:sao|thế nào|the nao|lạnh|nóng|nắng|mưa|đẹp|độ)"
-            + "|\\b(?:lạnh|nóng|nắng) (?:không|ko|lắm không)|bao nhiêu độ|bao nhieu do|mấy độ|(?:mang|cầm|đem) (?:theo )?(?:ô|dù|áo mưa)\\b|^(?:mai|hom nay|nay|chieu nay|toi nay) co mua (?:khong|ko|k)$"
-            + "|nhiệt độ|khí hậu|khả năng mưa|\\bngoài trời\\b|\\b(?:có|sẽ) .*\\btuyết\\b");
-    /** "có cần mang áo khoác không": chỉ là hỏi thời tiết khi đây là câu hỏi. */
-    private static final Pattern GEAR = Pattern.compile("(?iuU)\\b(?:cần|nên|phải|khỏi)(?: có| phải)?(?: mang| mặc| đem| cầm| dùng| bôi| đeo)?(?: theo)?(?: cái)? (?:ô|dù|áo mưa|áo khoác|áo ấm|áo len|kem chống nắng|kính râm)\\b.*(?:\\b(?:không|ko|k|hông|chưa)|\\?)$");
-    /** Tên nơi có chữ trùng từ chỉ thời gian hoặc con số. */
-    private static final Pattern TRICKY_PLACE = Pattern.compile("(?iuU)\\b(Mai Châu|Ba Vì|Ba Bể|Ba Đình|Ba Tri|Bảy Núi|Hai Bà Trưng|Năm Căn)\\b");
-    private static final Pattern NOT_WEATHER = Pattern.compile("(?iuU)nhắc|nhac |\\bghi\\b|lưu|luu |note|bản tin|\\d ?(?:k|tr|đ|triệu|nghìn)\\b|nước|sốt|tủ lạnh|máy lạnh|điều hòa|cơ thể|\\blò\\b|(?:bật|mở|tắt|tăng|giảm|chỉnh|đặt) nhiệt độ");
-    private static final Pattern WORDS = Pattern.compile("(?iuU)\\b(?:thời tiết|thoi tiet|dự báo|trời|troi|hôm nay|hom nay|ngày mai|ngay mai|mai|mốt|ngày kia|ngay kia|cuối tuần|cuoi tuan|tuần này|tuan nay|tuần tới|sáng|chiều|tối|trưa|đêm|nay|này|sao|thế nào|the nao|ra sao|như nào|bao nhiêu độ|bao nhieu do|mấy độ|có|co|sẽ|bị|lại|cần|phải|nên|mưa|mua|nắng|lạnh|nóng|bão|đẹp|lắm|không|khong|ko|k|hông|mang|cầm|đem|theo|ô|dù|áo mưa|đi|ở|tại|o|tai|ngoài|xem|cho|mình|tôi|tui|biết|ta|nhỉ|nhé|là|gì|thì|thứ \\p{L}+|thứ \\d|chủ nhật|hai|ba|tư|năm|sáu|bảy|to|nhiều|như|hiện|hiện tại|hiện nay|bây giờ|giờ|lúc|vào|của|ngay|trong|tuần|tới|sau|nữa|lát|buổi|ngày|nhiệt độ|khí hậu|điều kiện|khả năng|phải không|hay|hơn|làm ơn|vui lòng|hãy|kiểm tra|báo cáo|nói|bên|mặc|dùng|bôi|đeo|áo khoác|áo ấm|áo len|kem chống nắng|kính râm|thấy|tuyết|nào|đang|rơi|nơi|đây|chi tiết|tóm tắt|hỏi|được|bạn|bot|nhé|ạ|vậy|thế|giúp|tháng|cả|mấy|những|các|ẩm|ướt|mát|ấm|rét|âm u|u ám)\\b");
 
-    private static final Place DEFAULT = new Place("Hà Nội", 21.0285, 105.8542);
+    private static final Place DEFAULT = new Place(DailyInfoMessages.HA_NOI, 21.0285, 105.8542);
     private record Cached<T>(T value, Instant until) {}
 
     private final RestClient http;
@@ -98,68 +83,67 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     @Override
     public Optional<String> reply(long userId, ZoneId zone, String text) {
         text = TextNormalizer.nfc(text);
-        String clean = text.strip().replaceFirst("[?!.]+$", "").strip();
+        String clean = DailyInfoPatterns.REPLY_PATTERN.matcher(text.strip()).replaceFirst("").strip();
         String f = ChatLanguage.fold(clean);
         if (f.length() > 90) return Optional.empty();
-        var command = COMMAND.matcher(f);
-        var set = SET.matcher(f);
+        var command = DailyInfoPatterns.COMMAND.matcher(f);
+        var set = DailyInfoPatterns.SET.matcher(f);
         // "bất kỳ", "tất cả" bỏ dấu trùng "bật", "tắt"
-        boolean news = NEWS.matcher(ChatLanguage.fold(clean.replaceAll("(?iuU)\\b(?:bất kỳ|bất cứ|tất cả)\\b", " ").replaceAll("\\s+", " "))).matches();
-        boolean asks = (WEATHER.matcher(clean).find() || GEAR.matcher(text.strip()).find()) && !NOT_WEATHER.matcher(clean).find();
+        boolean news = DailyInfoPatterns.NEWS.matcher(ChatLanguage.fold(DailyInfoPatterns.BAT_KY_CU_TAT.matcher(clean).replaceAll(" ").replaceAll("\\s+", " "))).matches();
+        boolean asks = (DailyInfoPatterns.WEATHER.matcher(clean).find() || DailyInfoPatterns.GEAR.matcher(text.strip()).find()) && !DailyInfoPatterns.NOT_WEATHER.matcher(clean).find();
         if (command.matches()) {
-            if (!enabled) return Optional.of("Phần thời tiết và tin tức đang tắt.");
+            if (!enabled) return Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN);
             if (command.group(1).equals("tintuc")) news = true;
             else if (command.group(2) != null) return Optional.of(choose(userId, zone, command.group(2)));
             else return Optional.of(today(userId, zone));
         }
         if (!news && !set.matches() && !asks) return Optional.empty();
-        if (!enabled) return Optional.of("Phần thời tiết và tin tức đang tắt.");
+        if (!enabled) return Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN);
         if (set.matches()) return Optional.of(choose(userId, zone, set.group(1) != null ? set.group(1) : set.group(2)));
         if (news) {
-            var topic = TOPIC.matcher(f);
+            var topic = DailyInfoPatterns.TOPIC.matcher(f);
             String[] feed = topic.find() ? FEEDS.get(topic.group(1)) : null;
             // Chỉ nguồn mặc định có tệp riêng cho từng chủ đề
             boolean byTopic = feed != null && newsUrl.endsWith("/home.rss");
-            String section = byTopic ? newsSection(5, newsUrl.replaceFirst("home\\.rss$", feed[0] + ".rss"), "Tin " + feed[1]) : newsSection(5);
-            return Optional.of(section.isEmpty() ? "Chưa lấy được tin lúc này. Bạn thử lại sau nhé."
-                    : section + (feed != null && !byTopic ? "\nMình chưa lọc được tin theo chủ đề này, đây là tin mới chung." : ""));
+            String section = byTopic ? newsSection(5, DailyInfoPatterns.HOME_RSS.matcher(newsUrl).replaceFirst(feed[0] + ".rss"), DailyInfoMessages.TIN.formatted(feed[1])) : newsSection(5);
+            return Optional.of(section.isEmpty() ? DailyInfoMessages.CHUA_LAY_DUOC_TIN_LUC
+                    : section + (feed != null && !byTopic ? DailyInfoMessages.MINH_CHUA_LOC_DUOC_TIN : ""));
         }
         // Phần còn lại sau khi bỏ các từ hỏi thời tiết là tên nơi, ví dụ "cuối tuần đi Đà Lạt thời tiết sao"
-        String where = WORDS.matcher(clean).replaceAll(" ").replaceAll("[^\\p{L} ]", " ").replaceAll("\\s+", " ").strip();
-        var tricky = TRICKY_PLACE.matcher(clean);
+        String where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(clean).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
+        var tricky = DailyInfoPatterns.TRICKY_PLACE.matcher(clean);
         if (tricky.find()) where = tricky.group(1);
         Place place = place(userId);
         if (where.length() >= 2) {
-            boolean named = tricky.reset().find() || where.chars().anyMatch(Character::isUpperCase) || f.matches(".*\\b(?:o|tai|di)\\b.*|.*thoi tiet .+");
+            boolean named = tricky.reset().find() || where.chars().anyMatch(Character::isUpperCase) || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(f).matches();
             if (!named || where.length() > 40) return Optional.empty();
             Place found = find(where);
-            if (found == null) return Optional.of("Mình không tìm thấy nơi “" + where + "”. Thử tên tỉnh hoặc thành phố, ví dụ “thời tiết Đà Lạt”.");
+            if (found == null) return Optional.of(DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI.formatted(where));
             place = found;
         }
         LocalDate today = time.nowIn(zone).toLocalDate();
         LocalDate from = today, to = today;
-        if (f.matches(".*\\b(?:ngay kia|ngay mot)\\b.*") || clean.matches("(?iuU).*\\bmốt\\b.*")) from = to = today.plusDays(2);
-        else if (f.matches(".*\\bmai\\b.*")) from = to = today.plusDays(1);
+        if (DailyInfoPatterns.NGAY_KIA_MOT.matcher(f).matches() || DailyInfoPatterns.MOT.matcher(clean).matches()) from = to = today.plusDays(2);
+        else if (DailyInfoPatterns.MAI.matcher(f).matches()) from = to = today.plusDays(1);
         else if (dated(f, today) != null) from = to = dated(f, today);
         else if (f.contains("cuoi tuan")) {
             from = today.getDayOfWeek() == DayOfWeek.SUNDAY ? today : today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
             to = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
         } else {
-            var wd = Pattern.compile("\\bthu ([2-7]|hai|ba|tu|nam|sau|bay)\\b|\\b(chu nhat|cn)\\b").matcher(f);
+            var wd = DailyInfoPatterns.THU_HAI_BA_TU.matcher(f);
             if (wd.find()) {
                 int d = wd.group(2) != null ? 7 : wd.group(1).matches("\\d") ? Integer.parseInt(wd.group(1)) - 1 : List.of("hai", "ba", "tu", "nam", "sau", "bay").indexOf(wd.group(1)) + 1;
-                from = to = f.matches(".*\\btuan (?:sau|toi)\\b.*") ? today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
+                from = to = DailyInfoPatterns.TUAN_SAU_TOI.matcher(f).matches() ? today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
                         : today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
-            } else if (f.matches(".*\\b(?:tuan|may ngay toi)\\b.*")) to = today.plusDays(6);
+            } else if (DailyInfoPatterns.TUAN_MAY_NGAY_TOI.matcher(f).matches()) to = today.plusDays(6);
         }
-        if (from.isBefore(today) || from.isAfter(today.plusDays(6))) return Optional.of("Mình chỉ xem được dự báo trong 7 ngày tới, từ hôm nay đến "
-                + today.plusDays(6).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM")) + ".");
+        if (from.isBefore(today) || from.isAfter(today.plusDays(6))) return Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(today.plusDays(6).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM"))));
         if (from.equals(today) && to.equals(today)) return Optional.of(where.length() < 2 ? today(userId, zone) : orSorry(now(place, zone)));
         return Optional.of(orSorry(days(place, zone, today, from, to)));
     }
 
     private static LocalDate dated(String f, LocalDate today) {
-        var m = Pattern.compile("\\b(?:ngay )?(\\d{1,2})(?:/| thang )(\\d{1,2})\\b").matcher(f);
+        var m = DailyInfoPatterns.NGAY_THANG.matcher(f);
         if (!m.find()) return null;
         try {
             var day = LocalDate.of(today.getYear(), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(1)));
@@ -168,12 +152,12 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     }
 
     private static String orSorry(String section) {
-        return section.isEmpty() ? "Chưa lấy được thời tiết lúc này. Bạn thử lại sau nhé." : section;
+        return section.isEmpty() ? DailyInfoMessages.CHUA_LAY_DUOC_THOI_TIET : section;
     }
 
     private String today(long userId, ZoneId zone) {
         String section = weatherSection(userId, zone);
-        return section.isEmpty() ? orSorry(section) : section + "\nĐổi nơi xem: /thoitiet Đà Nẵng";
+        return section.isEmpty() ? orSorry(section) : DailyInfoMessages.DOI_NOI_XEM_THOITIET_DA.formatted(section);
     }
 
     @Override
@@ -195,7 +179,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     private Place find(String typed) {
         String name = ChatLanguage.fold(typed);
-        String search = name.matches("(?:tp ?)?(?:hcm|ho chi minh)|sai ?gon|tphcm") ? "Ho Chi Minh" : typed.strip();
+        String search = DailyInfoPatterns.TP_HCM_HO_CHI.matcher(name).matches() ? DailyInfoMessages.HO_CHI_MINH : typed.strip();
         try {
             Map<String, Object> body = http.get().uri(geocodeUrl + "?name={n}&count=5&language=vi", search)
                     .retrieve().body(new ParameterizedTypeReference<Map<String, Object>>() {});
@@ -212,12 +196,12 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     }
 
     private String choose(long userId, ZoneId zone, String typed) {
-        if (typed.strip().length() > 60) return "Tên nơi dài quá. Ví dụ: /thoitiet Đà Nẵng";
+        if (typed.strip().length() > 60) return DailyInfoMessages.TEN_NOI_DAI_QUA_VI;
         Place p = find(typed);
-        if (p == null) return "Mình không tìm thấy nơi này. Thử tên tỉnh hoặc thành phố, ví dụ: /thoitiet Đà Nẵng";
+        if (p == null) return DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI_2;
         db.update("update app_user set place_name=?,place_lat=?,place_lon=? where id=?", p.name(), p.lat(), p.lon(), userId);
         String section = weatherSection(userId, zone);
-        return "Đã chọn " + p.name() + " để xem thời tiết." + (section.isEmpty() ? "" : "\n" + section);
+        return DailyInfoMessages.DA_CHON_DE_XEM_THOI.formatted(p.name(), (section.isEmpty() ? "" : "\n" + section));
     }
 
     private String weatherSection(long userId, ZoneId zone) { return now(place(userId), zone); }
@@ -247,13 +231,13 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         if (body == null) return "";
         try {
             var daily = (Map<?, ?>) body.get("daily");
-            var out = new StringBuilder("🌤 Thời tiết ").append(p.name()).append(": ").append(sky(((Number) first(daily, "weather_code")).intValue()))
-                    .append("\nBây giờ ").append(degrees(((Map<?, ?>) body.get("current")).get("temperature_2m")))
-                    .append(" · cả ngày ").append(degrees(first(daily, "temperature_2m_min")))
-                    .append(" đến ").append(degrees(first(daily, "temperature_2m_max")));
+            var out = new StringBuilder(DailyInfoMessages.THOI_TIET).append(p.name()).append(": ").append(sky(((Number) first(daily, "weather_code")).intValue()))
+                    .append(DailyInfoMessages.BAY_GIO).append(degrees(((Map<?, ?>) body.get("current")).get("temperature_2m")))
+                    .append(DailyInfoMessages.CA_NGAY).append(degrees(first(daily, "temperature_2m_min")))
+                    .append(DailyInfoMessages.DEN).append(degrees(first(daily, "temperature_2m_max")));
             if (first(daily, "precipitation_probability_max") instanceof Number rain) {
-                out.append("\nKhả năng mưa ").append(rain.intValue()).append('%');
-                if (rain.intValue() >= 50) out.append(" · nhớ mang áo mưa");
+                out.append(DailyInfoMessages.KHA_NANG_MUA).append(rain.intValue()).append('%');
+                if (rain.intValue() >= 50) out.append(DailyInfoMessages.NHO_MANG_AO_MUA);
             }
             return out.toString();
         } catch (RuntimeException e) {
@@ -268,7 +252,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         try {
             var daily = (Map<?, ?>) body.get("daily");
             var codes = (List<?>) daily.get("weather_code");
-            var out = new StringBuilder("🌤 Thời tiết ").append(p.name());
+            var out = new StringBuilder(DailyInfoMessages.THOI_TIET).append(p.name());
             int shown = 0;
             for (var d = from; !d.isAfter(to); d = d.plusDays(1)) {
                 int i = (int) java.time.temporal.ChronoUnit.DAYS.between(today, d);
@@ -276,8 +260,8 @@ public class DailyInfoServiceImpl implements DailyInfoService {
                 Object rain = ((List<?>) daily.get("precipitation_probability_max")).get(i);
                 out.append("\n").append(VnFormat.dayName(d.getDayOfWeek())).append(d.format(java.time.format.DateTimeFormatter.ofPattern(" dd/MM")))
                         .append(": ").append(sky(((Number) codes.get(i)).intValue()))
-                        .append(", ").append(degrees(((List<?>) daily.get("temperature_2m_min")).get(i))).append(" đến ").append(degrees(((List<?>) daily.get("temperature_2m_max")).get(i)));
-                if (rain instanceof Number n) out.append(", khả năng mưa ").append(n.intValue()).append('%');
+                        .append(", ").append(degrees(((List<?>) daily.get("temperature_2m_min")).get(i))).append(DailyInfoMessages.DEN).append(degrees(((List<?>) daily.get("temperature_2m_max")).get(i)));
+                if (rain instanceof Number n) out.append(DailyInfoMessages.KHA_NANG_MUA_2).append(n.intValue()).append('%');
                 shown++;
             }
             return shown == 0 ? "" : out.toString();
@@ -297,24 +281,24 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     /** Mã thời tiết WMO mà Open-Meteo trả về. */
     public static String sky(int code) {
-        if (code == 0) return "trời quang";
-        if (code <= 2) return "ít mây";
-        if (code == 3) return "nhiều mây";
-        if (code == 45 || code == 48) return "sương mù";
-        if (code >= 51 && code <= 57) return "mưa phùn";
-        if (code >= 61 && code <= 67) return "có mưa";
-        if (code >= 71 && code <= 77) return "có tuyết";
-        if (code >= 80 && code <= 82) return "mưa rào";
-        if (code >= 95) return "có dông";
-        return "thời tiết thay đổi";
+        if (code == 0) return DailyInfoMessages.TROI_QUANG;
+        if (code <= 2) return DailyInfoMessages.IT_MAY;
+        if (code == 3) return DailyInfoMessages.NHIEU_MAY;
+        if (code == 45 || code == 48) return DailyInfoMessages.SUONG_MU;
+        if (code >= 51 && code <= 57) return DailyInfoMessages.MUA_PHUN;
+        if (code >= 61 && code <= 67) return DailyInfoMessages.CO_MUA;
+        if (code >= 71 && code <= 77) return DailyInfoMessages.CO_TUYET;
+        if (code >= 80 && code <= 82) return DailyInfoMessages.MUA_RAO;
+        if (code >= 95) return DailyInfoMessages.CO_DONG;
+        return DailyInfoMessages.THOI_TIET_THAY_DOI;
     }
 
-    private String newsSection(int count) { return newsSection(count, newsUrl, "Tin mới"); }
+    private String newsSection(int count) { return newsSection(count, newsUrl, DailyInfoMessages.TIN_MOI); }
 
     private String newsSection(int count, String url, String title) {
         var headlines = headlines(url);
         if (headlines.isEmpty()) return "";
-        var out = new StringBuilder("📰 ").append(title).append(" (Dân trí)");
+        var out = new StringBuilder(DailyInfoMessages.NEWS_SECTION_TEXT).append(title).append(DailyInfoMessages.DAN_TRI);
         headlines.stream().limit(count).forEach(h -> out.append("\n• ").append(h.title()).append('\n').append(h.link()));
         return out.toString();
     }

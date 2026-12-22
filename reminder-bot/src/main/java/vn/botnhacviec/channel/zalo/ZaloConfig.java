@@ -10,8 +10,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.channel.zalo.constants.ZaloConfigMessages;
+import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
 import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
-import vn.botnhacviec.channel.zalo.rest.ZaloWebhookController;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import vn.botnhacviec.common.TimeProvider;
@@ -26,9 +27,9 @@ public class ZaloConfig {
 
     public ZaloConfig(AppProperties props) {
         if (props.zalo().oaSecretKey() == null || props.zalo().oaSecretKey().isBlank()) {
-            throw new IllegalStateException("ZALO_ENABLED=true cần ZALO_OA_SECRET_KEY để kiểm tra chữ ký webhook");
+            throw new IllegalStateException(ZaloConfigMessages.ZALO_ENABLED_TRUE_CAN_OA);
         }
-        log.info("Zalo OA: đã bật. Webhook: {}{}", props.baseUrl(), ZaloWebhookController.PATH);
+        log.info("Zalo OA: đã bật. Webhook: {}{}", props.baseUrl(), ZaloWebhookApiPatterns.PATH);
     }
 
     @Bean

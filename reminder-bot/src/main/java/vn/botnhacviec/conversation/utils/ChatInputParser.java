@@ -1,16 +1,15 @@
 package vn.botnhacviec.conversation.utils;
 
+import vn.botnhacviec.conversation.constants.ChatInputParserPatterns;
 import vn.botnhacviec.language.utils.NoteLanguage;
 
 import java.time.LocalTime;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public final class ChatInputParser {
 
-    public static final Pattern CLOCK = Pattern.compile("^(\\d{1,2})(?:\\s*(?::|h|g|giờ)\\s*(\\d{1,2})?)?$");
 
     /** "ghi: …", "ghi nhớ: …", "lưu: …", "note: …" → nội dung cần lưu. */
     public static Optional<String> notePrefix(String text) {
@@ -23,7 +22,7 @@ public final class ChatInputParser {
     }
 
     public static Optional<LocalTime> clock(String s) {
-        Matcher m = CLOCK.matcher(s.strip().toLowerCase(Locale.ROOT));
+        Matcher m = ChatInputParserPatterns.CLOCK.matcher(s.strip().toLowerCase(Locale.ROOT));
         if (!m.matches()) {
             return Optional.empty();
         }

@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.personalfile.constants.PersonalFileApiMessages;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 
@@ -32,7 +33,7 @@ public class PersonalFileController {
 
     @PostMapping("/read")
     public PersonalFileService.Reading read(@RequestParam MultipartFile file,@RequestParam String mode) throws IOException {
-        if(!mode.equals("voice") && !mode.equals("receipt")) throw ApiException.badRequest("Chọn loại nhận dạng.");
+        if(!mode.equals("voice") && !mode.equals("receipt")) throw ApiException.badRequest(PersonalFileApiMessages.CHON_LOAI_NHAN_DANG);
         return files.recognize(mode.equals("voice"),file.getBytes());
     }
 }

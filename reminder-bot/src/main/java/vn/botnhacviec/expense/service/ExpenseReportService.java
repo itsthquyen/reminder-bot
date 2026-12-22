@@ -7,6 +7,7 @@ import vn.botnhacviec.user.domain.AppUser;
 import java.time.LocalDate;
 import java.util.Optional;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface ExpenseReportService {

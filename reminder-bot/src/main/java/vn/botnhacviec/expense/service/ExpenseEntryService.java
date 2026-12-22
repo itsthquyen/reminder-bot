@@ -7,6 +7,7 @@ import vn.botnhacviec.expense.dto.TitleEdit;
 import java.time.LocalDate;
 import java.util.List;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface ExpenseEntryService {

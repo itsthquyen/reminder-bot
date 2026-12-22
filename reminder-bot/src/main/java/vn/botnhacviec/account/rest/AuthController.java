@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import vn.botnhacviec.account.constants.AuthApiMessages;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.config.AuthInterceptor;
@@ -48,7 +49,7 @@ public class AuthController {
         return auth.exchange(req.token())
                 .map(t -> ResponseEntity.ok(Map.of("token", t)))
                 .orElse(ResponseEntity.status(401).body(Map.of("error",
-                        "Link đăng nhập không đúng, đã dùng hoặc đã hết hạn. Nhắn /dangnhap cho bot để lấy link mới.")));
+                        AuthApiMessages.LINK_DANG_NHAP_KHONG_DUNG)));
     }
 
     /** Đăng nhập tự động khi mở trong Telegram (Mini App). */
@@ -56,7 +57,7 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> telegram(@RequestBody TelegramRequest req) {
         return auth.telegram(req.initData())
                 .map(t -> ResponseEntity.ok(Map.of("token", t)))
-                .orElse(ResponseEntity.status(401).body(Map.of("error", "Không xác thực được từ Telegram")));
+                .orElse(ResponseEntity.status(401).body(Map.of("error", AuthApiMessages.KHONG_XAC_THUC_DUOC_TU)));
     }
 
     @PostMapping("/logout")

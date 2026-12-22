@@ -6,6 +6,7 @@ import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.conversation.constants.ChatCommandMessages;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.BriefingSettingService;
 import vn.botnhacviec.conversation.service.ChatCommandService;
@@ -76,13 +77,13 @@ public class ChatCommandServiceImpl implements ChatCommandService {
             case "start" -> reply.send(ReplyBuilder.welcome(user.getDisplayName()));
             case "help", "huongdan", "trogiup" -> reply.send(ReplyBuilder.help());
             case "menu" -> reply.send(ReplyBuilder.menu());
-            case "id" -> reply.send(ReplyBuilder.text("Mã " + msg.channel() + " của bạn là " + msg.externalUserId()));
-            case "privacy" -> reply.send(ReplyBuilder.text("Quyền riêng tư, xuất và xóa dữ liệu: " + webAuth.dashboardUrl() + "privacy.html"));
-            case "pin" -> reply.send(ReplyBuilder.text("Không gửi PIN vào chat. Nhắn /dangnhap rồi vào Cài đặt → Bảo mật để đặt PIN hoặc mở chat."));
+            case "id" -> reply.send(ReplyBuilder.text(ChatCommandMessages.MA_CUA_BAN_LA.formatted(msg.channel(), msg.externalUserId())));
+            case "privacy" -> reply.send(ReplyBuilder.text(ChatCommandMessages.QUYEN_RIENG_TU_XUAT_VA.formatted(webAuth.dashboardUrl())));
+            case "pin" -> reply.send(ReplyBuilder.text(ChatCommandMessages.KHONG_GUI_PIN_VAO_CHAT));
             case "khoa" -> {
                 assistant.clearMemory(user.getId());
                 guard.lock(user.getId());
-                reply.send(ReplyBuilder.text(guard.protectedByPin(user.getId()) ? "Đã khóa các phiên và chat riêng." : "Bạn chưa có PIN. Xem /pin."));
+                reply.send(ReplyBuilder.text(guard.protectedByPin(user.getId()) ? ChatCommandMessages.DA_KHOA_CAC_PHIEN_VA : ChatCommandMessages.BAN_CHUA_CO_PIN_XEM));
             }
             case "list", "ds", "danhsach" -> reminderCommandService.listReminders(user, out, 0);
             case "xoa", "del", "delete" -> reminderCommandService.delete(ctx, arg, reply);
@@ -104,35 +105,33 @@ public class ChatCommandServiceImpl implements ChatCommandService {
             case "xoaghichu" -> reply.send(itemDeletionService.askNote(user, ctx.account().getId(), arg));
             case "tim", "timkiem", "search" -> {
                 if (arg.isBlank()) {
-                    reply.send(ReplyBuilder.text("Gõ /tim <từ khóa>, ví dụ: /tim wifi"));
+                    reply.send(ReplyBuilder.text(ChatCommandMessages.GO_TIM_TU_KHOA_VI));
                 } else if (!assistant.search(user, arg, out)) {
-                    reply.send(ReplyBuilder.text("🔎 Không tìm thấy ghi chú nào có \"" + arg + "\"."));
+                    reply.send(ReplyBuilder.text(ChatCommandMessages.KHONG_TIM_THAY_GHI_CHU.formatted(arg)));
                 }
             }
             case "hoi", "ask" -> {
                 if (arg.isBlank()) {
-                    reply.send(ReplyBuilder.text("Gõ /hoi <câu hỏi>, ví dụ: /hoi mật khẩu wifi nhà Nam là gì"));
+                    reply.send(ReplyBuilder.text(ChatCommandMessages.GO_HOI_CAU_VI_DU));
                 } else if (!assistant.answer(user, arg, out)) {
-                    reply.send(ReplyBuilder.text("🤔 Mình không thấy bạn lưu thông tin này."));
+                    reply.send(ReplyBuilder.text(ChatCommandMessages.MINH_KHONG_THAY_BAN_LUU));
                 }
             }
-            default -> reply.send(ReplyBuilder.text("Mình không biết lệnh /" + cmd + ". Gõ /help để xem các lệnh nhé."));
+            default -> reply.send(ReplyBuilder.text(ChatCommandMessages.MINH_KHONG_BIET_LENH_GO.formatted(cmd)));
         }
     }
 
     private void link(UserContext ctx, String arg, ChatReply reply) {
         if (arg.isBlank()) {
             String code = users.createLinkCode(ctx.user().getId());
-            reply.send(ReplyBuilder.text("🔗 Mã liên kết của bạn: " + code + " (hết hạn sau 10 phút)\n"
-                    + "Mở bot trên nền tảng còn lại (Zalo/Telegram) và nhắn: /lienket " + code));
+            reply.send(ReplyBuilder.text(ChatCommandMessages.MA_LIEN_KET_CUA_BAN.formatted(code, code)));
             return;
         }
         LinkOutcome out = users.redeemLinkCode(arg, ctx);
         reply.send(ReplyBuilder.text(switch (out) {
-            case LinkOutcome.Linked l -> "✅ Đã liên kết tài khoản! Nhắc việc và việc nhóm của bạn giờ dùng chung "
-                    + "trên các nền tảng. Gõ /list để xem.";
-            case LinkOutcome.AlreadyLinked a -> "Hai tài khoản này đã là một rồi 👍";
-            case LinkOutcome.Invalid i -> "❌ Mã không đúng hoặc đã hết hạn. Tạo mã mới bằng /lienket ở nền tảng kia.";
+            case LinkOutcome.Linked l -> ChatCommandMessages.DA_LIEN_KET_TAI_KHOAN;
+            case LinkOutcome.AlreadyLinked a -> ChatCommandMessages.HAI_TAI_KHOAN_NAY_DA;
+            case LinkOutcome.Invalid i -> ChatCommandMessages.MA_KHONG_DUNG_HOAC_DA;
         }));
     }
 }

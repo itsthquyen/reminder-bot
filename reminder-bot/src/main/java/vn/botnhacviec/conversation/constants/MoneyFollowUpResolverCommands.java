@@ -1,0 +1,26 @@
+package vn.botnhacviec.conversation.constants;
+
+/** Câu lệnh chuẩn mà MoneyFollowUpResolver chuyển câu đời thường thành. */
+public final class MoneyFollowUpResolverCommands {
+
+    // draft
+    public static final String HUY = "hủy";
+
+    // pendingMoney
+    public static final String XAC_NHAN_XOA_KHOAN = "xác nhận xóa khoản";
+
+    // money
+    public static final String SUA_KHOAN_THANH = "sửa khoản #%s thành %s";
+    public static final String KHOAN_NAY_LA = "khoản này là %s";
+    public static final String XOA_KHOAN = "xóa khoản #%s";
+    public static final String SUA_KHOAN_THANH_2 = "sửa khoản #%s thành %s (%s)";
+    public static final String CON_BAO_NHIEU_TIEN = "còn bao nhiêu tiền?";
+    public static final String TONG_CHI_HOM_NAY = "tổng chi hôm nay";
+
+    // fix
+    public static final String SUA_THANH = "sửa thành %s";
+    public static final String SUA_KHOAN = "sửa khoản #%s %s";
+
+    private MoneyFollowUpResolverCommands() {
+    }
+}

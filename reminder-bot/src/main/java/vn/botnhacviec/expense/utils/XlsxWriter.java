@@ -1,5 +1,7 @@
 package vn.botnhacviec.expense.utils;
 
+import vn.botnhacviec.expense.constants.XlsxWriterPatterns;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -34,7 +36,7 @@ public final class XlsxWriter {
                     </Relationships>""");
             part(zip, "xl/workbook.xml", workbook(sheets));
             part(zip, "xl/_rels/workbook.xml.rels", workbookRels(sheets.size()));
-            part(zip, "xl/styles.xml", STYLES);
+            part(zip, "xl/styles.xml", XlsxWriterPatterns.STYLES);
             for (int i = 0; i < sheets.size(); i++) part(zip, "xl/worksheets/sheet" + (i + 1) + ".xml", sheet(sheets.get(i)));
         }
     }
@@ -137,18 +139,4 @@ public final class XlsxWriter {
         return sb.toString();
     }
 
-    private static final String STYLES = """
-            <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-            <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">\
-            <numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0"/></numFmts>\
-            <fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>\
-            <fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>\
-            <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>\
-            <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>\
-            <cellXfs count="4">\
-            <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>\
-            <xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>\
-            <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>\
-            <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>\
-            </cellXfs></styleSheet>""";
 }

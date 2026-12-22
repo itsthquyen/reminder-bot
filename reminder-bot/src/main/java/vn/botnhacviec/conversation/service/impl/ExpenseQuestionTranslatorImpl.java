@@ -2,6 +2,10 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
+import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorCommands;
+import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorMessages;
+import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
@@ -41,41 +45,41 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
     @Override
     public PhraseStep questions(AppUser user, long account, String s, String f, String low, LocalDate today) {
         long uid = user.getId();
-        if (MoneyMention.has(f) || f.matches(".*\\b(?:nhac|ghi chu|luu)\\b.*")) return null;
+        if (MoneyMention.has(f) || ExpenseQuestionTranslatorPatterns.NHAC_GHI_CHU_LUU.matcher(f).matches()) return null;
         String when = EverydayText.period(f, today);
         // Ngân sách
         String category = spending.categoryIn(f);
-        if (f.matches(".*\\b(?:con duoc|duoc) (?:tieu|xai|chi)\\b.*") || f.matches(".*\\bcon(?: lai)? (?:bao nhieu|nhieu|bn)\\b.*\\bngan sach\\b.*|.*\\bngan sach\\b.*\\bcon\\b.*") && category != null)
-            return PhraseStep.as(category == null ? "ngân sách" : "ngân sách " + category + " còn bao nhiêu?");
-        if (f.matches(".*\\b(?:qua tay|vung tay|tieu nhieu qua|chi tieu (?:co )?on|tieu hoang)\\b.*") && f.matches(".*\\b(?:khong|chua|k|ko)$")) return PhraseStep.as("/taichinh");
+        if (ExpenseQuestionTranslatorPatterns.CON_DUOC_TIEU_XAI.matcher(f).matches() || ExpenseQuestionTranslatorPatterns.CON_LAI_BAO_NHIEU.matcher(f).matches() && category != null)
+            return PhraseStep.as(category == null ? ExpenseQuestionTranslatorCommands.NGAN_SACH : ExpenseQuestionTranslatorCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(category));
+        if (ExpenseQuestionTranslatorPatterns.QUA_TAY_VUNG_TIEU.matcher(f).matches() && ExpenseQuestionTranslatorPatterns.KHONG_CHUA_KO.matcher(f).matches()) return PhraseStep.as("/taichinh");
         // Chuyến đi
-        if (f.matches("tong(?: chi)?(?: ca)? chuyen(?: nay| di| di nay)?|(?:ca )?chuyen(?: di)? nay (?:het|ton|tieu)? ?" + EverydayText.HOW_MUCH)) return PhraseStep.as("tổng chi chuyến này");
-        if (f.matches("(?:cac |may |nhung )?chuyen (?:di )?(?:truoc|cu|da di|truoc day)(?: cua (?:minh|toi))?|(?:xem )?(?:cac|may) chuyen(?: di)?(?: cua (?:minh|toi))?")) return PhraseStep.as("danh sách chuyến");
+        if (ExpenseQuestionTranslatorPatterns.TONG_CHI_CA_CHUYEN.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI_CHUYEN_NAY);
+        if (ExpenseQuestionTranslatorPatterns.CAC_MAY_NHUNG_CHUYEN.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_CHUYEN);
         // Ví
-        if (f.matches("(?:vi nao|cai vi nao) (?:con )?(?:nhieu|it).*|(?:minh|toi) co (?:bao nhieu|may|nhung) vi(?: nao)?|(?:tong )?tien trong (?:cac |tat ca )?vi(?: .*)?")) return PhraseStep.as("danh sách ví");
+        if (ExpenseQuestionTranslatorPatterns.VI_NAO_CAI_CON.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_VI);
         for (String wallet : spending.walletNames(uid))
-            if (f.matches("(?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + " con(?: lai)? " + EverydayText.HOW_MUCH + "|(?:con|the|vay) (?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + "(?: thi sao| sao| the nao)?")) return PhraseStep.as("ví " + wallet + " còn bao nhiêu");
+            if (f.matches("(?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + " con(?: lai)? " + EverydayTextPatterns.HOW_MUCH + "|(?:con|the|vay) (?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + "(?: thi sao| sao| the nao)?")) return PhraseStep.as(ExpenseQuestionTranslatorCommands.VI_CON_BAO_NHIEU.formatted(wallet));
         // Nợ
-        if (f.matches("(?:nhung )?ai (?:van |con )?chua tra(?: tien| no)?(?: cho)? (?:minh|toi|tui)|(?:nhung )?ai (?:dang |con )?(?:thieu|no) (?:tien )?(?:minh|toi|tui)")) return PhraseStep.as("ai nợ tôi?");
-        if (f.matches("(?:no nan|cong no|tinh hinh no)(?: .*)?|(?:minh|toi) no hay (?:duoc|bi) no.*|(?:tong )?no hai chieu")) return PhraseStep.as("công nợ");
-        if (f.matches("(?:khoan|cai|mon) no (?:kia|do|ay|nay|hoi nay|luc nay|vua roi)(?: con)?(?: lai)? " + EverydayText.HOW_MUCH)) {
+        if (ExpenseQuestionTranslatorPatterns.NHUNG_AI_VAN_CON.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.AI_NO_TOI);
+        if (ExpenseQuestionTranslatorPatterns.NO_NAN_CONG_TINH.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO);
+        if (ExpenseQuestionTranslatorPatterns.KHOAN_CAI_MON_NO.matcher(f).matches()) {
             var all = financeFocusService.balances(uid);
-            if (all.size() == 1) return PhraseStep.as(all.getFirst().receivable() ? all.getFirst().name() + " còn nợ tôi bao nhiêu?" : "tôi còn nợ " + all.getFirst().name() + " bao nhiêu?");
-            return PhraseStep.as("công nợ");
+            if (all.size() == 1) return PhraseStep.as(all.getFirst().receivable() ? ExpenseQuestionTranslatorCommands.CON_NO_TOI_BAO_NHIEU.formatted(all.getFirst().name()) : ExpenseQuestionTranslatorCommands.TOI_CON_NO_BAO_NHIEU.formatted(all.getFirst().name()));
+            return PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO);
         }
         // Vừa nói chuyện chi tiêu thì "hôm nay bao nhiêu" là hỏi tổng chi
-        if (!when.isEmpty() && "S".equals(conversationMemoryService.recent(account).last()) && f.matches("(?:the |vay |con )?(?:hom nay|hom qua|hom kia|nay|tuan nay|tuan truoc|thang nay|thang truoc) (?:la |het |tong )?bao nhieu(?: tien| roi)*")) return PhraseStep.as("tổng chi " + when);
+        if (!when.isEmpty() && "S".equals(conversationMemoryService.recent(account).last()) && ExpenseQuestionTranslatorPatterns.THE_VAY_CON_HOM.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted(when));
         // Khoản lớn nhất, trung bình
-        if (f.matches(".*\\b(?:khoan|muc|cai|thu) (?:nao|gi|chi)?.*\\b(?:lon nhat|nhieu nhat|ngon nhat|ton nhat|dat nhat|cao nhat|nhieu tien nhat)\\b.*|.*\\b(?:tieu|chi|ton|xai) (?:nhieu nhat|nhieu tien nhat) (?:vao|cho|o)?.*"))
-            return biggest(uid, account, when.isEmpty() ? "tháng này" : when, today);
-        if (f.matches(".*\\b(?:trung binh|binh quan)\\b.*\\b(?:tieu|chi|xai|ngay)\\b.*")) return PhraseStep.say(expenseReportService.average(uid, today));
-        if (f.matches("(?:chi tieu |tieu |chi )?thang nay (?:chi |tieu |so |co )*(?:so )?voi thang truoc.*|so (?:sanh )?(?:chi tieu )?thang nay (?:voi|va) thang truoc.*"))
-            return PhraseStep.as("tháng này tôi tiêu nhiều hơn tháng trước bao nhiêu");
-        if (f.matches("(?:cho (?:minh |toi )?)?(?:xem )?(?:bao cao|tong ket|thong ke|tong hop)(?: chi tieu| thu chi)? (?:hom nay|hom qua|tuan nay|tuan truoc|thang nay|thang truoc|thang \\d{1,2})(?: di)?")) return PhraseStep.as("thu chi " + when);
-        if (f.matches("(?:cho (?:minh |toi )?)?(?:xem|liet ke|ke|cho xem) (?:lai )?(?:cac |nhung |tat ca |het )?(?:khoan|chi tieu|giao dich|mon)(?: chi| thu| tieu| chi tieu)? .*") && !when.isEmpty()
-                || f.matches("(?:hom nay|hom qua|hom kia|tuan nay|tuan truoc|nay) " + EverydayText.ME + "?(?:da )?(?:tieu|chi|mua|xai) (?:nhung )?gi(?: roi)?")) return PhraseStep.as("chi tiết thu chi " + when);
-        if (f.matches("^.*\\b(?:dot|xai|tieu|nuong|bay|chi)(?: het| mat| ton)* " + EverydayText.HOW_MUCH + "$") && category == null
-                && !f.matches(".*\\b(?:thu|kiem|luong|no|vi|an uong|xang|dien|nha|so voi|neu|gia su|moi ngay)\\b.*")) return PhraseStep.as("tổng chi " + (when.isEmpty() ? "hôm nay" : when));
+        if (ExpenseQuestionTranslatorPatterns.KHOAN_MUC_CAI_THU.matcher(f).matches())
+            return biggest(uid, account, when.isEmpty() ? ExpenseQuestionTranslatorMessages.THANG_NAY : when, today);
+        if (ExpenseQuestionTranslatorPatterns.TRUNG_BINH_QUAN_TIEU.matcher(f).matches()) return PhraseStep.say(expenseReportService.average(uid, today));
+        if (ExpenseQuestionTranslatorPatterns.CHI_TIEU_THANG_NAY.matcher(f).matches())
+            return PhraseStep.as(ExpenseQuestionTranslatorCommands.THANG_NAY_TOI_TIEU_NHIEU);
+        if (ExpenseQuestionTranslatorPatterns.CHO_MINH_TOI_XEM.matcher(f).matches()) return PhraseStep.as("thu chi " + when);
+        if (ExpenseQuestionTranslatorPatterns.CHO_MINH_TOI_XEM_2.matcher(f).matches() && !when.isEmpty()
+                || ExpenseQuestionTranslatorPatterns.HOM_NAY_QUA_KIA.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.CHI_TIET_THU.formatted(when));
+        if (ExpenseQuestionTranslatorPatterns.DOT_XAI_TIEU_NUONG.matcher(f).matches() && category == null
+                && !ExpenseQuestionTranslatorPatterns.THU_KIEM_LUONG_NO.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted((when.isEmpty() ? ExpenseQuestionTranslatorMessages.HOM_NAY : when)));
         return null;
     }
 

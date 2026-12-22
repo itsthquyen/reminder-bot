@@ -7,6 +7,8 @@ import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
+import vn.botnhacviec.expense.constants.MoneyPlanMessages;
+import vn.botnhacviec.expense.constants.MoneyPlanPatterns;
 import vn.botnhacviec.expense.service.MoneyPlanService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -14,17 +16,13 @@ import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.regex.Pattern;
 
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.service.TransactionInterpreterService.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
 public class MoneyPlanServiceImpl implements MoneyPlanService {
-    private static final Pattern CREATE=Pattern.compile("^(?:tao|mo|them) vi (.+)$");
-    private static final Pattern TRANSFER=Pattern.compile("^chuyen (.+?) tu (?:vi )?(.+?) (?:sang|den|vao) (?:vi )?(.+?)(?:,? phi (.+))?$");
-    private static final Pattern SPLIT=Pattern.compile("^(?:(?:toi|minh|tui) )?(?:da |vua )?(?:tra|chi|ung|thanh toan) (.+?)[, ]+chia(?: deu)? (?:cho )?(.+)$");
-    private static final Pattern FRONT=Pattern.compile("^(?:(?:toi|minh|tui) )?(?:da |vua )?(?:ung (?:ho|cho)|tra (?:ho|giup)) (.+)$");
     private final TimeProvider clock;
     private final JdbcTemplate db;
     private final WalletService wallets;
@@ -49,15 +47,15 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
 
     private long price(String input) {
         var match=MONEY.matcher(ChatLanguage.fold(input));
-        if(!match.matches() || match.group(2)==null && !match.group(1).matches("[1-9]\\d{3,7}|0"))
-            throw new IllegalArgumentException("Cần số tiền kèm đơn vị như 300k hoặc 2tr.");
+        if(!match.matches() || match.group(2)==null && !MoneyPlanPatterns.PRICE_PATTERN_0.matcher(match.group(1)).matches())
+            throw new IllegalArgumentException(MoneyPlanMessages.CAN_SO_TIEN_KEM_DON);
         long n=parseAmount(match.group(1),match.group(2));
-        if(n<0 || n>999999999999L) throw new IllegalArgumentException("Vượt giới hạn số tiền.");
+        if(n<0 || n>999999999999L) throw new IllegalArgumentException(MoneyPlanMessages.VUOT_GIOI_HAN_SO_TIEN);
         return n;
     }
 
     private Decision say(String s) {return new Decision(null,s);}
-    private String walletName(long uid,Long id) {return id==null?"Chưa gắn ví":wallets.require(uid,id).name();}
+    private String walletName(long uid,Long id) {return id==null?MoneyPlanMessages.CHUA_GAN_VI:wallets.require(uid,id).name();}
     private static String piece(String text,java.util.regex.Matcher m,int i) { return text.substring(m.start(i),m.end(i)).strip(); }
 
     private record Undo(long event,long debt,long before,long after,long version,String name) {}
@@ -72,7 +70,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             """,(r,i)->new Undo(r.getLong(1),r.getLong(2),r.getLong(3),r.getLong(4),r.getLong(5),
                 crypto.decryptText(r.getString(6))),uid,id);
         if(rows.isEmpty() || rows.stream().mapToLong(r->r.after()-r.before()).sum()!=expected)
-            throw new IllegalArgumentException("Đã có thay đổi công nợ sau hóa đơn. Không thể hoàn tác tự động.");
+            throw new IllegalArgumentException(MoneyPlanMessages.DA_CO_THAY_DOI_CONG);
         return rows;
     }
 
@@ -81,13 +79,12 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 (ref==null?"":"and id=? ")+"order by id desc limit 1",(r,i)->{
             long id=r.getLong(1),total=r.getLong(2),own=r.getLong(3);
             Long wid=r.getObject(4,Long.class);
-            var out=new StringBuilder("Hoàn tác hóa đơn #"+id+" · "+crypto.decryptText(r.getString(5))+
-                    "\nBỏ chi cá nhân "+money(own)+" · Hoàn sổ "+money(total)+" · "+walletName(uid,wid));
-            for(var u:reversible(uid,id,total-own)) out.append("\n").append(u.name()).append(" · Phải thu ")
+            var out=new StringBuilder(MoneyPlanMessages.HOAN_TAC_HOA_DON_BO.formatted(id, crypto.decryptText(r.getString(5)), money(own), money(total), walletName(uid,wid)));
+            for(var u:reversible(uid,id,total-own)) out.append("\n").append(u.name()).append(MoneyPlanMessages.PHAI_THU)
                     .append(money(u.after())).append(" → ").append(money(u.before()));
             return new Plan("REVERSE","",day,wid,id,null,total,own,List.of(),List.of(),out.toString());
         },ref==null?new Object[]{uid}:new Object[]{uid,Long.parseLong(ref)});
-        if(bills.isEmpty()) return say("Không tìm thấy hóa đơn ứng hộ còn hiệu lực.");
+        if(bills.isEmpty()) return say(MoneyPlanMessages.KHONG_TIM_THAY_HOA_DON);
         return new Decision(bills.getFirst(),null);
     }
 
@@ -96,35 +93,35 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         var rows=reversible(uid,id,plan.total()-plan.fee());
         long now=clock.now().getEpochSecond();
         if(db.update("update shared_bill set reversed_at=? where id=? and user_id=? and reversed_at is null",now,id,uid)!=1)
-            return "Hóa đơn đã được hoàn tác.";
+            return MoneyPlanMessages.HOA_DON_DA_DUOC_HOAN;
         int removed=db.update("delete from spending_entry where user_id=? and bill_id=? and amount=?",uid,id,plan.fee());
-        if(removed!=(plan.fee()==0?0:1)) throw new IllegalStateException("Inconsistent shared bill");
+        if(removed!=(plan.fee()==0?0:1)) throw new IllegalStateException(MoneyPlanMessages.INCONSISTENT_SHARED_BILL);
         for(var u:rows) {
             if(db.update("update personal_debt set amount=?,closed=?,revision=revision+1 where user_id=? and id=? and revision=?",
                     u.before()==0?u.after():u.before(),u.before()==0,uid,u.debt(),u.version())!=1)
-                throw new IllegalStateException("Debt changed during reversal");
+                throw new IllegalStateException(MoneyPlanMessages.DEBT_CHANGED_DURING_REVERSAL);
             db.update("insert into debt_event(user_id,debt_id,bill_id,kind,before_vnd,after_vnd,paid,occurred_on,created_at,reversal_of) values(?,?,?,'VOID_ADVANCE',?,?,0,?,?,?)",
                     uid,u.debt(),id,u.after(),u.before(),plan.day(),now,u.event());
         }
-        return "Đã hoàn tác hóa đơn #"+id+". Đã khôi phục số dư ví và các khoản phải thu. Lịch sử vẫn được giữ.";
+        return MoneyPlanMessages.DA_HOAN_TAC_HOA_DON.formatted(id);
     }
 
     @Override
     public Decision parse(long uid,String raw,LocalDate day,Result ai,Long chosen) {
-        String text=normalizeMoney(TextNormalizer.nfc(raw.strip())).replaceAll("\\s+"," ").replaceFirst("[.!?]+$","").strip();
+        String text=MoneyPlanPatterns.PARSE_PATTERN.matcher(normalizeMoney(TextNormalizer.nfc(raw.strip())).replaceAll("\\s+"," ")).replaceFirst("").strip();
         String f=ChatLanguage.fold(text);
-        var undo=Pattern.compile("^(?:hoan tac|huy) (?:hoa don chung|hoa don ung ho|ung ho)(?: #?([0-9]{1,18})| vua roi| gan nhat)?$").matcher(f);
+        var undo=MoneyPlanPatterns.HOAN_TAC_HUY_HOA.matcher(f);
         if(ai==null && undo.matches() && !raw.contains("?")) return reversal(uid,undo.group(1),day);
         if(ai!=null && ai.error()!=null) return say(ai.error());
-        if(ai==null && f.matches("danh sach vi|cac vi|so du vi|tong tien cac vi|toi co nhung vi nao|/vi")) return say(wallets.show(uid));
-        if(ai==null && f.matches("(?:so du vi|xem vi) .+|vi .+ (?:con|co) bao nhieu(?: tien)?")) {
-            String key=f.replaceFirst("^(?:so du vi|xem vi|vi) ","").replaceFirst(" (?:con|co) bao nhieu(?: tien)?$","");
+        if(ai==null && MoneyPlanPatterns.DANH_SACH_VI_CAC.matcher(f).matches()) return say(wallets.show(uid));
+        if(ai==null && MoneyPlanPatterns.SO_DU_VI_XEM.matcher(f).matches()) {
+            String key=MoneyPlanPatterns.CON_CO_BAO_NHIEU.matcher(MoneyPlanPatterns.SO_DU_VI_XEM_2.matcher(f).replaceFirst("")).replaceFirst("");
             var w=wallets.named(uid,key);
-            return say("Ví "+w.name()+" · "+money(w.balance())+(w.primary()?" · Mặc định":""));
+            return say(MoneyPlanMessages.VI.formatted(w.name(), money(w.balance()), (w.primary()?MoneyPlanMessages.MAC_DINH:"")));
         }
-        if(ai==null && (raw.startsWith("/")  || f.matches("(?s)^(?:ghi:|ghi chu |luu |tim |nhac |note:|dat lich ).*"))) return null;
-        if(ai==null && f.matches("^(?:tao vi|mo vi|them vi|chuyen |ung ho |tra ho |tra giup |tôi tra |toi tra |chi ).*") &&
-                f.matches(".*\\b(?:ngay mai|du dinh|du kien|tuan sau|se|dinh|sap|cho hoi|neu|gia su|huy|khong|ko|chua)\\b.*")) return say("Chưa ghi. Chỉ xác nhận khoản đã thực hiện.");
+        if(ai==null && (raw.startsWith("/")  || MoneyPlanPatterns.GHI_CHU_LUU_TIM.matcher(f).matches())) return null;
+        if(ai==null && MoneyPlanPatterns.TAO_VI_MO_THEM.matcher(f).matches() &&
+                MoneyPlanPatterns.NGAY_MAI_DU_DINH.matcher(f).matches()) return say(MoneyPlanMessages.CHUA_GHI_CHI_XAC_NHAN);
         String kind=null,label="";
         Long wallet=chosen==null?wallets.primary(uid):chosen,to=null,trip=null;
         if(chosen!=null && ai!=null) wallets.require(uid,chosen);
@@ -132,9 +129,9 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         List<Share> shares=List.of();
         List<Line> lines=List.of();
         StringBuilder out=new StringBuilder();
-        var creation=CREATE.matcher(f);
-        var transfer=TRANSFER.matcher(f);
-        var change=Pattern.compile("^(?:dung vi|chon vi|vi mac dinh|dat vi mac dinh|luu tru vi|doi ten vi) (.+?)(?: thanh (.+))?$").matcher(f);
+        var creation=MoneyPlanPatterns.CREATE.matcher(f);
+        var transfer=MoneyPlanPatterns.TRANSFER.matcher(f);
+        var change=MoneyPlanPatterns.DUNG_VI_CHON_MAC.matcher(f);
         if(ai!=null) {
             kind="BATCH";
             label=ai.source();
@@ -153,64 +150,64 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             var price=MONEY.matcher(ChatLanguage.fold(body));
             if(price.find() && price.end()==body.length() && price.start()>0 && body.charAt(price.start()-1)==' ') {
                 total=price(price.group());
-                body=body.substring(0,price.start()).strip().replaceFirst("(?iuU) (?:số dư|so du|ban đầu|ban dau|có|co)$","");
+                body=MoneyPlanPatterns.SO_DU_BAN_DAU.matcher(body.substring(0,price.start()).strip()).replaceFirst("");
             }
             label=wallets.cleanName(uid,body,null);
-            out.append("Tạo ví ").append(label).append(" · Số dư đầu ").append(money(total));
-            if(wallets.primary(uid)==null) out.append("\nVí đầu tiên sẽ là mặc định.");
+            out.append(MoneyPlanMessages.TAO_VI).append(label).append(MoneyPlanMessages.SO_DU_DAU).append(money(total));
+            if(wallets.primary(uid)==null) out.append(MoneyPlanMessages.VI_DAU_TIEN_SE_LA);
         } else if(change.matches()) {
             var w=wallets.named(uid,piece(text,change,1));
             wallet=w.id();
             kind=f.startsWith("luu tru")?"ARCHIVE":f.startsWith("doi ten")?"RENAME":"DEFAULT";
             if(kind.equals("RENAME")) {
-                if(change.group(2)==null) return say("Ví dụ “đổi tên ví Tiền mặt thành Tiền túi”.");
+                if(change.group(2)==null) return say(MoneyPlanMessages.VI_DU_DOI_TEN_TIEN);
                 label=wallets.cleanName(uid,piece(text,change,2),wallet);
-                out.append("Đổi tên ví ").append(w.name()).append(" → ").append(label);
-            } else out.append(kind.equals("DEFAULT")?"Đặt ví mặc định · ":"Lưu trữ ví · ").append(w.name());
+                out.append(MoneyPlanMessages.DOI_TEN_VI).append(w.name()).append(" → ").append(label);
+            } else out.append(kind.equals("DEFAULT")?MoneyPlanMessages.DAT_VI_MAC_DINH:MoneyPlanMessages.LUU_TRU_VI).append(w.name());
         } else if(transfer.matches()) {
             kind="MOVE";
             wallet=wallets.named(uid,piece(text,transfer,2)).id();
             to=wallets.named(uid,piece(text,transfer,3)).id();
             total=price(transfer.group(1));
             fee=transfer.group(4)==null?0:price(transfer.group(4));
-            if(wallet.equals(to) || total==0) return say("Chọn hai ví khác nhau và số tiền dương. Chưa ghi.");
+            if(wallet.equals(to) || total==0) return say(MoneyPlanMessages.CHON_HAI_VI_KHAC_NHAU);
             var src=wallets.require(uid,wallet);
             var dst=wallets.require(uid,to);
-            if(src.balance()<total+fee) return say("Ví "+src.name()+" không đủ tiền chuyển và phí. Chưa ghi.");
-            out.append("Chuyển nội bộ ").append(money(total)).append(" · Phí ").append(money(fee))
-                    .append("\n").append(src.name()).append(" → còn ").append(money(src.balance()-total-fee))
-                    .append("\n").append(dst.name()).append(" → có ").append(money(dst.balance()+total));
+            if(src.balance()<total+fee) return say(MoneyPlanMessages.VI_KHONG_DU_TIEN_CHUYEN.formatted(src.name()));
+            out.append(MoneyPlanMessages.CHUYEN_NOI_BO).append(money(total)).append(MoneyPlanMessages.PHI).append(money(fee))
+                    .append("\n").append(src.name()).append(MoneyPlanMessages.CON).append(money(src.balance()-total-fee))
+                    .append("\n").append(dst.name()).append(MoneyPlanMessages.CO).append(money(dst.balance()+total));
         } else {
-            if(!f.matches(".*\\b(?:chia deu|chia cho|ung ho|ung cho|tra ho|tra giup|chia toi|chia minh)\\b.*"))
-                return f.startsWith("chuyen ") && f.contains(" vi ")?say("Ví dụ “chuyển 500k từ ví A sang ví B phí 3k”. Chưa ghi."):null;
+            if(!MoneyPlanPatterns.CHIA_DEU_CHO_UNG.matcher(f).matches())
+                return f.startsWith("chuyen ") && f.contains(" vi ")?say(MoneyPlanMessages.VI_DU_CHUYEN_TU_SANG):null;
             var selection=wallets.select(uid,text,wallet);
             wallet=selection.wallet();
             String body=selection.text();
             String folded=ChatLanguage.fold(body);
-            var split=SPLIT.matcher(folded);
-            var front=FRONT.matcher(folded);
+            var split=MoneyPlanPatterns.SPLIT.matcher(folded);
+            var front=MoneyPlanPatterns.FRONT.matcher(folded);
             boolean equal=split.matches();
-            if(!equal && !front.matches()) return say("Ví dụ “tôi trả 900k tiền ăn chia đều tôi, Nam và Lan” hoặc “ứng hộ Nam 200k, Lan 100k”.");
-            if(folded.matches(".*chia deu [0-9]+ nguoi.*")) return null;
+            if(!equal && !front.matches()) return say(MoneyPlanMessages.VI_DU_TOI_TRA_TIEN);
+            if(MoneyPlanPatterns.CHIA_DEU_NGUOI.matcher(folded).matches()) return null;
             if(equal && !folded.contains("chia deu") && !folded.contains("chia cho")
-                    && !folded.contains("chia toi") && !folded.contains("chia minh")) return say("Ghi rõ “chia đều” và các tên.");
+                    && !folded.contains("chia toi") && !folded.contains("chia minh")) return say(MoneyPlanMessages.GHI_RO_CHIA_DEU_VA);
             String names;
             if(equal) {
                 var portion=piece(body,split,1);
                 var m=MONEY.matcher(ChatLanguage.fold(portion));
-                if(!m.find()) return say("Bạn đã thanh toán tổng bao nhiêu?");
+                if(!m.find()) return say(MoneyPlanMessages.BAN_DA_THANH_TOAN_TONG);
                 total=price(m.group());
                 label=(portion.substring(0,m.start())+" "+portion.substring(m.end())).strip();
-                if(m.find()) return say("Chỉ ghi một tổng tiền trước danh sách.");
+                if(m.find()) return say(MoneyPlanMessages.CHI_GHI_MOT_TONG_TIEN);
                 names=piece(body,split,2);
             } else {
                 names=piece(body,front,1);
-                label="Ứng hộ";
+                label=MoneyPlanMessages.UNG_HO;
             }
-            if(label.isBlank()) label="Hóa đơn chung";
-            if(label.length()>150 || total<0) return say("Hãy rút ngắn mô tả.");
-            String[] people=names.split("(?iuU)\\s*[,;]\\s*|\\s+(?:và|va|với|voi|&)\\s+",-1);
-            if(people.length>15 || people.length<1) return say("Mỗi lần tối đa 15 người.");
+            if(label.isBlank()) label=MoneyPlanMessages.HOA_DON_CHUNG;
+            if(label.length()>150 || total<0) return say(MoneyPlanMessages.HAY_RUT_NGAN_MO_TA);
+            String[] people=MoneyPlanPatterns.VA_VOI.split(names, -1);
+            if(people.length>15 || people.length<1) return say(MoneyPlanMessages.MOI_LAN_TOI_DA_15);
             Set<String> seen=new HashSet<>();
             var items=new ArrayList<Share>();
             long each=total/people.length;
@@ -221,54 +218,54 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 long n=each;
                 if(!equal) {
                     var m=MONEY.matcher(ChatLanguage.fold(name));
-                    if(!m.find()) return say("Mỗi người cần có số tiền, ví dụ “ứng hộ Nam 200k, Lan 100k”.");
+                    if(!m.find()) return say(MoneyPlanMessages.MOI_NGUOI_CAN_CO_SO);
                     n=price(m.group());
                     name=(name.substring(0,m.start())+" "+name.substring(m.end())).strip();
                     total+=n;
                 }
-                if(n<=0 || total>999999999999L) return say("Số tiền mỗi phần phải dương và tổng tối đa 12 chữ số.");
+                if(n<=0 || total>999999999999L) return say(MoneyPlanMessages.SO_TIEN_MOI_PHAN_PHAI);
                 String key=ChatLanguage.fold(name);
-                if(name.matches("(?iuU)^(tôi|toi|mình|tui|tớ|t)$")) {
-                    if(self || !equal) return say("Chỉ ghi bạn một lần trong danh sách chia đều.");
+                if(MoneyPlanPatterns.TOI_MINH_TUI_TO.matcher(name).matches()) {
+                    if(self || !equal) return say(MoneyPlanMessages.CHI_GHI_BAN_MOT_LAN);
                     self=true;
                     continue;
                 }
-                if(!name.matches("[\\p{L}]+(?:[ '-][\\p{L}]+)*") || name.length()>60 || !seen.add(key)
-                        || key.matches(".*\\b(?:nguoi|ca toi|tinh|khong|roi|het|them|cho|tra|vi|chua|ngay|nhac|mai nay|hom qua)\\b.*"))
-                    return say("Tên bị trùng hoặc chưa rõ. Hãy viết mỗi tên một lần, phân tách bằng dấu phẩy.");
+                if(!MoneyPlanPatterns.PARSE_PATTERN_2.matcher(name).matches() || name.length()>60 || !seen.add(key)
+                        || MoneyPlanPatterns.NGUOI_CA_TOI_TINH.matcher(key).matches())
+                    return say(MoneyPlanMessages.TEN_BI_TRUNG_HOAC_CHUA);
                 String who=name;
                 var matches=existing.stream().filter(d->ChatLanguage.fold(d.name()).equals(key)).toList();
                 if(matches.size()>1 || !matches.isEmpty() && !matches.getFirst().name().equalsIgnoreCase(who))
-                    return say("Tên "+name+" dễ nhầm với khoản phải thu có sẵn. Hãy kiểm tra tên và dấu.");
+                    return say(MoneyPlanMessages.TEN_DE_NHAM_VOI_KHOAN.formatted(name));
                 var d=matches.isEmpty()?null:matches.getFirst();
-                if(d!=null && d.amount()+n>999999999999L) return say("Số dư của "+name+" sẽ vượt giới hạn.");
+                if(d!=null && d.amount()+n>999999999999L) return say(MoneyPlanMessages.SO_DU_CUA_SE_VUOT.formatted(name));
                 items.add(new Share(name,n,d==null?0:d.id(),d==null?0:d.revision()));
             }
-            if(items.isEmpty()) return say("Cần ít nhất một người khác để ứng hộ.");
-            if(equal && !self && total%people.length!=0) return say("Chia không tròn đồng. Gửi số cụ thể, ví dụ “ứng hộ Nam 100k, Lan 101k”.");
+            if(items.isEmpty()) return say(MoneyPlanMessages.CAN_IT_NHAT_MOT_NGUOI);
+            if(equal && !self && total%people.length!=0) return say(MoneyPlanMessages.CHIA_KHONG_TRON_DONG_GUI);
             kind="SHARE"; trip=trip(uid); shares=List.copyOf(items);
             long fronted=items.stream().mapToLong(Share::amount).sum();
-            out.append(label).append(" · Tiền ra ").append(money(total))
-                    .append("\nChi của bạn ").append(money(total-fronted)).append(" · Ứng hộ ").append(money(fronted));
-            if(equal && self && total%people.length!=0) out.append(" (bạn nhận phần lẻ)");
-            for(var item:items) out.append("\n").append(item.name()).append(" nợ thêm ").append(money(item.amount()));
+            out.append(label).append(MoneyPlanMessages.TIEN_RA).append(money(total))
+                    .append(MoneyPlanMessages.CHI_CUA_BAN).append(money(total-fronted)).append(MoneyPlanMessages.UNG_HO_2).append(money(fronted));
+            if(equal && self && total%people.length!=0) out.append(MoneyPlanMessages.BAN_NHAN_PHAN_LE);
+            for(var item:items) out.append("\n").append(item.name()).append(MoneyPlanMessages.NO_THEM).append(money(item.amount()));
         }
         if(ai==null && (ChatLanguage.negative(text) || raw.contains("?") || ChatLanguage.sensitive(text)
-                || f.matches(".*\\b(?:nhac|du kien|du tinh|neu|chua|mai se|sap|hom qua|hom kia)\\b.*")))
-            return say("Câu này chưa xác định giao dịch đã thực hiện hôm nay. Chưa ghi.");
+                || MoneyPlanPatterns.NHAC_DU_KIEN_TINH.matcher(f).matches()))
+            return say(MoneyPlanMessages.CAU_NAY_CHUA_XAC_DINH);
         if(kind.equals("SHARE") || kind.equals("BATCH")) {
-            out.append("\n").append(walletName(uid,wallet)).append(" · ").append(trip==null?"Cá nhân":"Chuyến #"+trip);
+            out.append("\n").append(walletName(uid,wallet)).append(" · ").append(trip==null?MoneyPlanMessages.CA_NHAN:MoneyPlanMessages.CHUYEN.formatted(trip));
         }
-        out.append("\n").append(DAY.format(day)).append(" · Chỉ ghi sổ, không chuyển tiền thật.");
+        out.append("\n").append(DAY.format(day)).append(MoneyPlanMessages.CHI_GHI_SO_KHONG_CHUYEN);
         return new Decision(new Plan(kind,label,day,wallet,to,trip,total,fee,shares,lines,out.toString()),null);
     }
 
     @Override
     public String commit(long uid,Plan p,LocalDate today) {
-        if(!p.day().equals(today)) return "Đã sang ngày khác. Hãy xem lại. Chưa ghi.";
+        if(!p.day().equals(today)) return MoneyPlanMessages.DA_SANG_NGAY_KHAC_HAY;
         if(p.wallet()!=null) wallets.require(uid,p.wallet());
         if((p.kind().equals("SHARE") || p.kind().equals("BATCH")) && !Objects.equals(trip(uid),p.trip()))
-            return "Chuyến đang mở đã thay đổi. Chưa ghi.";
+            return MoneyPlanMessages.CHUYEN_DANG_MO_DA_THAY;
         switch(p.kind()) {
             case "REVERSE" -> {return reverse(uid,p);}
             case "CREATE" -> wallets.create(uid,p.label(),p.total());
@@ -278,17 +275,16 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             case "MOVE" -> {
                 var src=wallets.require(uid,p.wallet());
                 var dst=wallets.require(uid,p.destination());
-                if(src.balance()<p.total()+p.fee()) return "Số dư không đủ. Chưa ghi.";
+                if(src.balance()<p.total()+p.fee()) return MoneyPlanMessages.SO_DU_KHONG_CHUA_GHI;
                 long id=wallets.transfer(uid,p.wallet(),p.destination(),p.total(),p.fee(),today);
-                return "Đã ghi chuyển ví #"+id+" · "+src.name()+" → "+dst.name()+" · "+money(p.total())+
-                        "\nPhí "+money(p.fee())+" · Số dư nguồn "+money(src.balance()-p.total()-p.fee());
+                return MoneyPlanMessages.DA_GHI_CHUYEN_VI_PHI.formatted(id, src.name(), dst.name(), money(p.total()), money(p.fee()), money(src.balance()-p.total()-p.fee()));
             }
             case "SHARE" -> {
                 var current=debts.side(uid,true);
                 for(var share:p.shares()) {
                     var matches=current.stream().filter(d->ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(share.name()))).toList();
                     if(share.debtId()==0?!matches.isEmpty():matches.size()!=1 || matches.getFirst().id()!=share.debtId()
-                            || matches.getFirst().revision()!=share.revision()) return "Khoản phải thu đã thay đổi. Chưa ghi, hãy gửi lại.";
+                            || matches.getFirst().revision()!=share.revision()) return MoneyPlanMessages.KHOAN_PHAI_THU_DA_THAY;
                 }
                 long own=p.total()-p.shares().stream().mapToLong(Share::amount).sum();
                 db.update("insert into shared_bill(user_id,wallet_id,trip_id,label_enc,booked_on,total,own_share) values(?,?,?,?,?,?,?)",
@@ -302,15 +298,15 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                     db.update("update debt_event set bill_id=?,kind='ADVANCE' where id=(select max(id) from debt_event where user_id=? and debt_id=?)",
                             bill,uid,id);
                 }
-                return "Đã ghi hóa đơn chung #"+bill+"\n"+p.preview()+"\nHỏi “ai nợ tôi?” hoặc “lịch sử ứng hộ”.";
+                return MoneyPlanMessages.DA_GHI_HOA_DON_CHUNG.formatted(bill, p.preview());
             }
             case "BATCH" -> {
                 for(var line:p.lines()) addEntry(uid,p,line,null);
-                return "Đã ghi "+p.lines().size()+" khoản.\n"+p.preview();
+                return MoneyPlanMessages.DA_GHI_KHOAN.formatted(p.lines().size(), p.preview());
             }
-            default -> throw new IllegalStateException("Invalid plan");
+            default -> throw new IllegalStateException(MoneyPlanMessages.INVALID_PLAN);
         }
-        return "Đã cập nhật ví.\n"+wallets.show(uid);
+        return MoneyPlanMessages.DA_CAP_NHAT_VI.formatted(wallets.show(uid));
     }
 
     private void addEntry(long uid,Plan p,Line line,Long bill) {
@@ -326,12 +322,10 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 join finance_wallet a on a.id=t.source_id join finance_wallet b on b.id=t.destination_id
                 left join spending_entry e on e.transfer_id=t.id
                 where t.user_id=? order by t.id desc limit 15
-                """,(r,i)->DAY.format(r.getObject(1,LocalDate.class))+" · "+crypto.decryptText(r.getString(2))+
-                " → "+crypto.decryptText(r.getString(3))+" · "+money(r.getLong(4))+" · phí "+money(r.getLong(5)),uid)
+                """,(r,i)->MoneyPlanMessages.PHI_2.formatted(DAY.format(r.getObject(1,LocalDate.class)), crypto.decryptText(r.getString(2)), crypto.decryptText(r.getString(3)), money(r.getLong(4)), money(r.getLong(5))),uid)
                 :db.query("""
                 select b.id,b.booked_on,b.label_enc,b.total,b.own_share,b.reversed_at from shared_bill b where user_id=? order by id desc limit 10
-                """,(r,i)->(r.getObject(6)==null?"":"[Đã hoàn tác] ")+"#"+r.getLong(1)+" · "+DAY.format(r.getObject(2,LocalDate.class))+" · "+crypto.decryptText(r.getString(3))+
-                " · Tổng "+money(r.getLong(4))+" · Ứng "+money(r.getLong(4)-r.getLong(5)),uid);
-        return (transfers?"Chuyển giữa các ví":"Hóa đơn ứng hộ")+(results.isEmpty()?" · Chưa có dữ liệu.":"\n"+String.join("\n",results));
+                """,(r,i)->MoneyPlanMessages.TONG_UNG.formatted((r.getObject(6)==null?"":MoneyPlanMessages.HISTORY_TEXT), r.getLong(1), DAY.format(r.getObject(2,LocalDate.class)), crypto.decryptText(r.getString(3)), money(r.getLong(4)), money(r.getLong(4)-r.getLong(5))),uid);
+        return (transfers?MoneyPlanMessages.CHUYEN_GIUA_CAC_VI:MoneyPlanMessages.HOA_DON_UNG_HO)+(results.isEmpty()?MoneyPlanMessages.CHUA_CO_DU_LIEU:"\n"+String.join("\n",results));
     }
 }

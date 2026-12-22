@@ -3,6 +3,8 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.constants.FocusSlot;
+import vn.botnhacviec.conversation.constants.ShownItemMemoryMessages;
+import vn.botnhacviec.conversation.constants.ShownItemMemoryPatterns;
 import vn.botnhacviec.conversation.dto.ItemEditStep;
 import vn.botnhacviec.conversation.dto.ShownItems;
 import vn.botnhacviec.conversation.service.ConversationFocusService;
@@ -88,16 +90,16 @@ public class ShownItemMemoryServiceImpl implements ShownItemMemoryService {
 
     @Override
     public Optional<String> noteReference(AppUser user, long account, String raw) {
-        String input=TextNormalizer.nfc(raw.strip()).replaceFirst("[.!?]+$","").strip();
+        String input=ShownItemMemoryPatterns.NOTE_REFERENCE_PATTERN.matcher(TextNormalizer.nfc(raw.strip())).replaceFirst("").strip();
         String f=ChatLanguage.fold(input);
-        var item=Pattern.compile("^(?:(?:doc|xem|mo|gui)(?: lai)? )?(?:ghi chu|note|cai|muc) (?:thu |so )?(dau tien|dau|cuoi|cuoi cung|nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|[1-9]\\d?)$").matcher(f);
+        var item=ShownItemMemoryPatterns.DOC_XEM_MO_GUI.matcher(f);
         if(!item.matches() && !NoteLanguage.followUp(input)) return Optional.empty();
         ShownItems shown=focus.get(account, FocusSlot.SHOWN_ITEMS,ShownItems.class);
         if(shown==null || shown.reminder() || shown.step()!=ItemEditStep.VIEW || !time.now().isBefore(shown.until())) return Optional.empty();
         if(item.matches()) {
             int index=ItemEditText.position(item.group(1),shown.ids().size());
             if(index<1 || index>shown.ids().size()) return Optional.of("");
-            return Optional.of("ghi chú #"+shown.ids().get(index-1));
+            return Optional.of(ShownItemMemoryMessages.GHI_CHU.formatted(shown.ids().get(index-1)));
         }
         if(shown.ids().size()!=1) return Optional.empty();
         return notes.find(user.getId(),shown.ids().getFirst()).filter(n->!n.isPhoto())
