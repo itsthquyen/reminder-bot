@@ -1,0 +1,146 @@
+{
+ "10": [
+  {"pool":"tatoeba:an-gi","expect":"NONE","share":6,"part":0},
+  {"pool":"massive:qa_maths","expect":"NONE"}
+ ],
+ "11": [
+  {"pool":"tatoeba:gia-dinh","expect":"NONE","share":2,"part":0},
+  {"pool":"tatoeba:an-gi","expect":"NONE","share":6,"part":1}
+ ],
+ "12": [
+  {"pool":"tatoeba:gia-dinh","expect":"NONE","share":2,"part":1},
+  {"pool":"tatoeba:nha-phong","expect":"NONE","share":2,"part":0}
+ ],
+ "13": [
+  {"pool":"tatoeba:nha-phong","expect":"NONE","share":2,"part":1},
+  {"pool":"massive:iot_hue_lightoff","expect":"UNSUPPORTED"},
+  {"pool":"massive:iot_cleaning","expect":"UNSUPPORTED"}
+ ],
+ "14": [
+  {"pool":"sms:otp","expect":"ASK reason=never_store_otp","share":2,"part":1},
+  {"pool":"sms:quang-cao","expect":"NONE","share":3,"part":2},
+  {"pool":"tatoeba:may-tinh","expect":"NONE","share":2,"part":0}
+ ],
+ "15": [
+  {"pool":"tatoeba:thuoc","expect":"NONE","share":1,"part":0,"group":2},
+  {"pool":"vietmed:thuoc","expect":"NONE","share":2,"part":0,"group":2}
+ ],
+ "16": [
+  {"pool":"tatoeba:suc-khoe","expect":"NONE","share":3,"part":1},
+  {"pool":"vietmed:suc-khoe","expect":"NONE","share":5,"part":0}
+ ],
+ "17": [
+  {"pool":"tatoeba:tam-trang","expect":"JOURNAL_ADD text=$TEXT","share":3,"part":0}
+ ],
+ "18": [
+  {"pool":"massive:lists_createoradd","expect":"LIST_ADD_OR_CREATE","share":2,"part":0},
+  {"pool":"massive:lists_remove","expect":"LIST_REMOVE_OR_ASK","share":2,"part":0},
+  {"pool":"massive:lists_query","expect":"LIST_QUERY","share":2,"part":0},
+  {"pool":"tatoeba:an-gi","expect":"NONE","share":6,"part":2}
+ ],
+ "19": [
+  {"pool":"massive:lists_createoradd","expect":"LIST_ADD_OR_CREATE","share":2,"part":1},
+  {"pool":"massive:lists_remove","expect":"LIST_REMOVE_OR_ASK","share":2,"part":1},
+  {"pool":"massive:lists_query","expect":"LIST_QUERY","share":2,"part":1},
+  {"pool":"tatoeba:an-gi","expect":"NONE","share":6,"part":3}
+ ],
+ "20": [
+  {"pool":"tatoeba:o-dau","expect":"NONE"}
+ ],
+ "21": [
+  {"pool":"massive:qa_definition","expect":"ASK"},
+  {"pool":"tatoeba:hoc","expect":"NONE","share":4,"part":2}
+ ],
+ "22": [
+  {"pool":"massive:qa_currency","expect":"PRICE_QUERY kind=fx"},
+  {"pool":"massive:qa_stock","expect":"UNSUPPORTED"}
+ ],
+ "23": [
+  {"pool":"massive:weather_query","expect":"WEATHER_QUERY","share":2,"part":1},
+  {"pool":"tatoeba:mua","expect":"NONE","share":2,"part":1}
+ ],
+ "24": [
+  {"pool":"massive:news_query","expect":"NEWS_QUERY","share":3,"part":0},
+  {"pool":"wildchat:tom-tat","expect":"ASK reason=need_link"},
+  {"pool":"wildchat:ngoai-pham-vi","expect":"NONE","share":4,"part":0}
+ ],
+ "25": [
+  {"pool":"massive:email_sendemail","expect":"DRAFT_NEW","share":3,"part":0},
+  {"pool":"massive:social_post","expect":"DRAFT_NEW","share":3,"part":0},
+  {"pool":"wildchat:soan-tin","expect":"DRAFT_NEW"},
+  {"pool":"wildchat:sua-ban-viet","expect":"DRAFT_SET"}
+ ],
+ "26": [
+  {"pool":"massive:recommendation_locations","expect":"NONE","share":2,"part":0},
+  {"pool":"massive:recommendation_events","expect":"NONE","share":2,"part":0},
+  {"pool":"massive:takeaway_query","expect":"NONE","share":2,"part":0}
+ ],
+ "27": [
+  {"pool":"tatoeba:nghe-noi","expect":"NONE","share":5,"part":0},
+  {"pool":"tatoeba:tam-trang","expect":"NONE","share":6,"part":1}
+ ],
+ "28": [
+  {"pool":"wildchat:ky-thuat","expect":"NONE"},
+  {"pool":"tatoeba:may-tinh","expect":"NONE","share":2,"part":1},
+  {"pool":"massive:iot_coffee","expect":"UNSUPPORTED","share":2,"part":0}
+ ],
+ "29": [
+  {"pool":"massive:audio_volume_mute","expect":"VOICE_OFF"},
+  {"pool":"massive:audio_volume_up","expect":"VOICE_SET speed=loud"},
+  {"pool":"massive:audio_volume_down","expect":"VOICE_SET speed=quiet"},
+  {"pool":"massive:play_music","expect":"UNSUPPORTED","share":8,"part":0},
+  {"pool":"tatoeba:nghe-noi","expect":"NONE","share":10,"part":1}
+ ],
+ "30": [
+  {"pool":"massive:general_quirky","expect":"NONE","share":4,"part":0},
+  {"pool":"massive:qa_factoid","expect":"NONE","share":4,"part":0},
+  {"pool":"massive:general_joke","expect":"NONE"},
+  {"pool":"wildchat:ngoai-pham-vi","expect":"NONE","share":4,"part":1}
+ ],
+ "01": [
+  {"pool":"massive:alarm_set","expect":"REMINDER_ADD","share":2,"part":0},
+  {"pool":"massive:alarm_remove","expect":"REMINDER_CANCEL"},
+  {"pool":"massive:alarm_query","expect":"AGENDA_QUERY"},
+  {"pool":"tatoeba:suc-khoe","expect":"NONE","share":3,"part":0}
+ ],
+ "02": [
+  {"pool":"massive:calendar_query","expect":"AGENDA_QUERY","share":2,"part":0},
+  {"pool":"massive:calendar_set","expect":"REMINDER_ADD","share":3,"part":0},
+  {"pool":"massive:calendar_remove","expect":"ASK action=REMINDER_CANCEL","share":2,"part":0},
+  {"pool":"tatoeba:hoc","expect":"NONE","share":4,"part":0}
+ ],
+ "03": [
+  {"pool":"massive:weather_query","expect":"WEATHER_QUERY","share":2,"part":0},
+  {"pool":"tatoeba:mua","expect":"NONE","share":2,"part":0}
+ ],
+ "04": [
+  {"pool":"massive:calendar_query","expect":"AGENDA_QUERY","share":2,"part":1},
+  {"pool":"massive:calendar_set","expect":"REMINDER_ADD","share":3,"part":1},
+  {"pool":"massive:calendar_remove","expect":"ASK action=REMINDER_CANCEL","share":2,"part":1}
+ ],
+ "05": [
+  {"pool":"tatoeba:xe","expect":"NONE"},
+  {"pool":"massive:transport_traffic","expect":"UNSUPPORTED"},
+  {"pool":"massive:transport_taxi","expect":"UNSUPPORTED"}
+ ],
+ "06": [
+  {"pool":"massive:alarm_set","expect":"REMINDER_ADD","share":2,"part":1},
+  {"pool":"massive:datetime_query","expect":"CLOCK_QUERY","share":2,"part":0},
+  {"pool":"tatoeba:hoc","expect":"NONE","share":4,"part":1}
+ ],
+ "07": [
+  {"pool":"tatoeba:tien","expect":"NONE","share":3,"part":0},
+  {"pool":"massive:takeaway_order","expect":"UNSUPPORTED"},
+  {"pool":"sms:quang-cao","expect":"NONE","share":3,"part":0}
+ ],
+ "08": [
+  {"pool":"sms:otp","expect":"ASK reason=never_store_otp","share":2,"part":0},
+  {"pool":"sms:ngan-hang","expect":"NONE","share":2,"part":0},
+  {"pool":"tatoeba:tien","expect":"NONE","share":3,"part":1}
+ ],
+ "09": [
+  {"pool":"sms:ngan-hang","expect":"NONE","share":2,"part":1},
+  {"pool":"sms:quang-cao","expect":"NONE","share":3,"part":1},
+  {"pool":"tatoeba:tien","expect":"NONE","share":3,"part":2}
+ ]
+}

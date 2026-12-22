@@ -1,0 +1,1102 @@
+# 22 · Giá vàng, tỷ giá, giá xăng. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+22-0001|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỷ giá giữa các loại tiền tệ này|PRICE_QUERY kind=fx
+22-0002|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> hôm nay cổ phiếu hòa phát có tăng không|UNSUPPORTED
+22-0003|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> cho tôi xem tỷ giá hối đoái phổ biến|PRICE_QUERY kind=fx
+22-0004|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá won hôm nay >> dow giảm lên hay xuống|UNSUPPORTED
+22-0005|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỷ giá chuyển đổi từ đô la sang euro hiện tại là bao nhiêu|PRICE_QUERY kind=fx
+22-0006|Hỏi giá|massive:qa_stock|mở|câu thật|euro bao nhiêu tiền Việt >> cho tôi giá cổ phiếu của intel|UNSUPPORTED
+22-0007|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> vui lòng kiểm tra tỷ giá hối đoái của đô la mỹ so với đồng euro|PRICE_QUERY kind=fx
+22-0008|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá yên Nhật hôm nay >> giá cổ phiếu của bing có giảm không|UNSUPPORTED
+22-0009|Hỏi giá|massive:qa_currency|cất riêng|câu thật|vàng SJC bao nhiêu rồi >> một đô la mỹ là bao nhiêu đồng can na đa|PRICE_QUERY kind=fx
+22-0010|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá đô hôm nay >> cổ phiếu hòa phát|UNSUPPORTED
+22-0011|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> một đô la có giá trị bao nhiêu so với một đồng yên|PRICE_QUERY kind=fx
+22-0012|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> giá cổ phiếu thấp hơn|UNSUPPORTED
+22-0013|Hỏi giá|massive:qa_currency|mở|câu thật|won bao nhiêu tiền Việt >> đô la mỹ và đồng euro có tỷ giá hối đoái bao nhiêu|PRICE_QUERY kind=fx
+22-0014|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> giá cổ phiếu của vingroup hôm nay là bao nhiêu|UNSUPPORTED
+22-0015|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> bao nhiêu euro cho một đô la mỹ|PRICE_QUERY kind=fx
+22-0016|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> một vài cập nhật về thị chứng trường chứng khoán|UNSUPPORTED
+22-0017|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Sing hôm nay >> đổi s. d. qua rials|PRICE_QUERY kind=fx
+22-0018|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá dầu diesel giờ bao nhiêu >> the dow jones của hôm nay là gì|UNSUPPORTED
+22-0019|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá bảng Anh hôm nay >> đổi một đô la mỹ sang euro|PRICE_QUERY kind=fx
+22-0020|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> giá cổ phiếu của google tăng hay giảm|UNSUPPORTED
+22-0021|Hỏi giá|massive:qa_currency|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> tỷ giá ơ rô và đô mỹ|PRICE_QUERY kind=fx
+22-0022|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá nhân dân tệ hôm nay >> giá cổ phiếu hiện tại của vingroup|UNSUPPORTED
+22-0023|Hỏi giá|massive:qa_currency|cất riêng|câu thật|tỷ giá yên Nhật hôm nay >> tỷ giá quy đổi của u. s. d. với c. d. n. là gì|PRICE_QUERY kind=fx
+22-0024|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> tôi muốn biết cổ phiếu của amazon|UNSUPPORTED
+22-0025|Hỏi giá|massive:qa_currency|mở|câu thật|đô Sing bao nhiêu tiền Việt >> tỷ giá giữa bảng anh và đô la mỹ|PRICE_QUERY kind=fx
+22-0026|Hỏi giá|massive:qa_stock|mở|câu thật|đô Sing bao nhiêu tiền Việt >> cho tôi biết giá cổ phiếu của vingroup|UNSUPPORTED
+22-0027|Hỏi giá|massive:qa_currency|mở|câu thật|đô Úc bao nhiêu tiền Việt >> tỷ giá hối đoái giữa đô la mỹ và đô la canada là bao nhiêu|PRICE_QUERY kind=fx
+22-0028|Hỏi giá|massive:qa_stock|mở|câu thật|vàng 9999 bao nhiêu rồi >> cổ phiếu google là gì|UNSUPPORTED
+22-0029|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô la Mỹ hôm nay >> chuyển đổi đô la mỹ sang đồng euro|PRICE_QUERY kind=fx
+22-0030|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> cho tôi biết dự báo tóm tắt về dự báo cổ phiếu của microsoft cho ba mươi ngày tới|UNSUPPORTED
+22-0031|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> euro có phải là tiền tệ tốt nhất để giao dịch không|PRICE_QUERY kind=fx
+22-0032|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> motorola bao nhiêu hôm nay|UNSUPPORTED
+22-0033|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> cái nào có giá trị hơn đô la mỹ hay bảng anh|PRICE_QUERY kind=fx
+22-0034|Hỏi giá|massive:qa_stock|mở|câu thật|baht Thái bao nhiêu tiền Việt >> giá của hoà phát bây giờ là bao nhiêu|UNSUPPORTED
+22-0035|Hỏi giá|massive:qa_currency|cất riêng|câu thật|vàng miếng bao nhiêu rồi >> hai mươi đồng việt nam đổi ra bao nhiêu bảng anh|PRICE_QUERY kind=fx
+22-0036|Hỏi giá|massive:qa_stock|mở|câu thật|won bao nhiêu tiền Việt >> cập nhật thông tin về giá thị trường chứng khoán|UNSUPPORTED
+22-0037|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỷ giá hối đoái của bảng anh gần đây|PRICE_QUERY kind=fx
+22-0038|Hỏi giá|massive:qa_stock|mở|câu thật|vàng 9999 bao nhiêu rồi >> giá cổ phiếu để làm gì|UNSUPPORTED
+22-0039|Hỏi giá|massive:qa_currency|mở|câu thật|won bao nhiêu tiền Việt >> tỉ giá của đồng koruna séc so với euro là bao nhiêu|PRICE_QUERY kind=fx
+22-0040|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> bạn có thể niêm yết cổ phiếu sony không|UNSUPPORTED
+22-0041|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỉ giá của đồng euro ra đô la mỹ là bao nhiêu|PRICE_QUERY kind=fx
+22-0042|Hỏi giá|massive:qa_stock|mở|câu thật|vàng nhẫn bao nhiêu rồi >> giá hiện tại của google xin vui lòng|UNSUPPORTED
+22-0043|Hỏi giá|massive:qa_currency|mở|câu thật|vàng nhẫn bao nhiêu rồi >> tỷ giá hối đoái hiện tại của euro sang đô la là bao nhiêu|PRICE_QUERY kind=fx
+22-0044|Hỏi giá|massive:qa_stock|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> tôi có nên mua cổ phiếu của nike hôm nay|UNSUPPORTED
+22-0045|Hỏi giá|massive:qa_currency|mở|câu thật|đô bao nhiêu tiền Việt >> nếu tôi có năm đô la mỹ bằng bao nhiêu đô la úc|PRICE_QUERY kind=fx
+22-0046|Hỏi giá|massive:qa_stock|cất riêng|câu thật|tỷ giá yên Nhật hôm nay >> cho tôi giá cổ phiếu của sony|UNSUPPORTED
+22-0047|Hỏi giá|massive:qa_currency|mở|câu thật|bảng Anh bao nhiêu tiền Việt >> kiểm tra tiền tệ|PRICE_QUERY kind=fx
+22-0048|Hỏi giá|massive:qa_stock|mở|câu thật|đô bao nhiêu tiền Việt >> cổ phiếu hiện tại cho yahoo là bao nhiêu|UNSUPPORTED
+22-0049|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> bao nhiêu yên một đô la|PRICE_QUERY kind=fx
+22-0050|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> cho tôi giá cổ phiếu mở cửa của sony|UNSUPPORTED
+22-0051|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá xăng E5 giờ bao nhiêu >> một bảng anh bằng bao nhiêu đô la mỹ|PRICE_QUERY kind=fx
+22-0052|Hỏi giá|massive:qa_stock|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> cổ phiếu của microsoft thế nào rồi|UNSUPPORTED
+22-0053|Hỏi giá|massive:qa_currency|mở|câu thật|vàng DOJI bao nhiêu rồi >> tỷ giá hối đoái của tiền tệ ở anh là bao nhiêu|PRICE_QUERY kind=fx
+22-0054|Hỏi giá|massive:qa_stock|cất riêng|câu thật|đô bao nhiêu tiền Việt >> cổ phiếu của wells fargo|UNSUPPORTED
+22-0055|Hỏi giá|massive:qa_currency|mở|câu thật|nhân dân tệ bao nhiêu tiền Việt >> có phải một đồng peso có giá trị hơn một đồng đô la không|PRICE_QUERY kind=fx
+22-0056|Hỏi giá|massive:qa_stock|mở|câu thật|bảng Anh bao nhiêu tiền Việt >> giá trị cổ phiếu của hòa phát là bao nhiêu|UNSUPPORTED
+22-0057|Hỏi giá|massive:qa_currency|mở|câu thật|đô Úc bao nhiêu tiền Việt >> ở đất nước này tỷ giá hối đoái là bao nhiêu|PRICE_QUERY kind=fx
+22-0058|Hỏi giá|massive:qa_stock|mở|câu thật|vàng SJC bao nhiêu rồi >> cho tôi giá cổ phiếu mở cửa của vingroup hôm nay|UNSUPPORTED
+22-0059|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> alexa cho tôi biết tỷ giá hối đoái của mười đô la sang euro|PRICE_QUERY kind=fx
+22-0060|Hỏi giá|massive:qa_stock|mở|câu thật|nhân dân tệ bao nhiêu tiền Việt >> cổ phiếu mới nhất của hòa phát|UNSUPPORTED
+22-0061|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỷ giá hối đoái từ đô la canada sang đô la mỹ|PRICE_QUERY kind=fx
+22-0062|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> giá hiện tại của cổ phiếu mcdonalds là bao nhiêu|UNSUPPORTED
+22-0063|Hỏi giá|massive:qa_currency|cất riêng|câu thật|euro bao nhiêu tiền Việt >> tôi muốn tôi cho tôi biết xu hướng tỷ giá hối đoái|PRICE_QUERY kind=fx
+22-0064|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá nhân dân tệ hôm nay >> cập nhật cho tôi về giá cổ phiếu của cổ phiếu công ty này|UNSUPPORTED
+22-0065|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô la Mỹ hôm nay >> tỷ giá euro và đô la|PRICE_QUERY kind=fx
+22-0066|Hỏi giá|massive:qa_stock|mở|câu thật|euro bao nhiêu tiền Việt >> cho tôi xem giá cổ phiếu của facebook|UNSUPPORTED
+22-0067|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỉ giá hối đoái của đô la mỹ và đồng euro là bao nhiêu|PRICE_QUERY kind=fx
+22-0068|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá bảng Anh hôm nay >> giá cổ phiếu hiện tại của shopee là bao nhiêu|UNSUPPORTED
+22-0069|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng A95 giờ bao nhiêu >> tỷ giá hối đoái hiện nay|PRICE_QUERY kind=fx
+22-0070|Hỏi giá|massive:qa_stock|mở|câu thật|vàng DOJI bao nhiêu rồi >> vui lòng tìm giá cổ phiếu hôm nay của công ty samsung|UNSUPPORTED
+22-0071|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> và đồng bảng anh đang hoạt động tồi tệ như thế nào so với đồng euro|PRICE_QUERY kind=fx
+22-0072|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> giá cổ phiếu hiện tại của rolls royce là bao nhiêu|UNSUPPORTED
+22-0073|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỷ giá hôm nay giữa đô la mỹ và rupi|PRICE_QUERY kind=fx
+22-0074|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> cổ phiếu của vingroup giá bao nhiêu|UNSUPPORTED
+22-0075|Hỏi giá|massive:qa_currency|mở|câu thật|đô bao nhiêu tiền Việt >> tỷ giá giữa đô la mỹ và đô la canada|PRICE_QUERY kind=fx
+22-0076|Hỏi giá|massive:qa_stock|mở|câu thật|vàng miếng bao nhiêu rồi >> google có giá bao nhiêu|UNSUPPORTED
+22-0077|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Sing hôm nay >> tỷ giá của việt nam đồng và nhân dân tệ|PRICE_QUERY kind=fx
+22-0078|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> cho tôi biết giá cổ phiếu hiện tại của lexmark|UNSUPPORTED
+22-0079|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô hôm nay >> tỷ giá hối đoái để chuyển đổi mười đô la sang euro|PRICE_QUERY kind=fx
+22-0080|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> vũ có ổn không|UNSUPPORTED
+22-0081|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> một đô la mỹ là bao nhiêu đô la can na đa|PRICE_QUERY kind=fx
+22-0082|Hỏi giá|massive:qa_stock|mở|câu thật|vàng SJC bao nhiêu rồi >> tôi muốn tìm cổ phiếu của microsoft|UNSUPPORTED
+22-0083|Hỏi giá|massive:qa_currency|mở|câu thật|đô Sing bao nhiêu tiền Việt >> mười đô la mỹ bằng bao nhiêu rupee ấn độ|PRICE_QUERY kind=fx
+22-0084|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> giá chứng khoán vingroup|UNSUPPORTED
+22-0085|Hỏi giá|massive:qa_currency|mở|câu thật|vàng miếng bao nhiêu rồi >> sự khác biệt về giá trị của một đô la và một peso là gì|PRICE_QUERY kind=fx
+22-0086|Hỏi giá|massive:qa_stock|cất riêng|câu thật|tỷ giá đô Úc hôm nay >> giá cổ phiếu vingroup là bao nhiêu|UNSUPPORTED
+22-0087|Hỏi giá|massive:qa_currency|mở|câu thật|đô bao nhiêu tiền Việt >> một euro tương đương bao nhiêu đô la mỹ|PRICE_QUERY kind=fx
+22-0088|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> giá cổ phiếu của sensex hiện tại là bao nhiêu|UNSUPPORTED
+22-0089|Hỏi giá|massive:qa_currency|mở|câu thật|vàng nhẫn bao nhiêu rồi >> tỷ giá của đô la mỹ và euro|PRICE_QUERY kind=fx
+22-0090|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> sự khác biệt giữa giá cổ phiếu của hôm qua và của hôm nay cho vingroup là gì|UNSUPPORTED
+22-0091|Hỏi giá|massive:qa_currency|mở|câu thật|giá dầu diesel giờ bao nhiêu >> tỷ giá hối đoái cho bảng anh là bao nhiêu và đô la mỹ|PRICE_QUERY kind=fx
+22-0092|Hỏi giá|massive:qa_stock|mở|câu thật|đô bao nhiêu tiền Việt >> cổ phiếu của best buy thay đổi ra sao|UNSUPPORTED
+22-0093|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> đồng đô la mỹ so với đồng bảng anh là bao nhiêu|PRICE_QUERY kind=fx
+22-0094|Hỏi giá|massive:qa_stock|mở|câu thật|vàng 9999 bao nhiêu rồi >> tỷ lệ sẽ được tính là bao nhiêu|UNSUPPORTED
+22-0095|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> ỷ giá hối đoái dirham và rupees|PRICE_QUERY kind=fx
+22-0096|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> chi phí sẽ mất bao nhiêu để mua một phần mục tiêu|UNSUPPORTED
+22-0097|Hỏi giá|massive:qa_currency|cất riêng|câu thật|tỷ giá bảng Anh hôm nay >> đô la mỹ có mạnh hơn bảng anh không|PRICE_QUERY kind=fx
+22-0098|Hỏi giá|massive:qa_stock|mở|câu thật|yên Nhật bao nhiêu tiền Việt >> hôm nay chứng khoán vingroup tăng hay giảm|UNSUPPORTED
+22-0099|Hỏi giá|massive:qa_currency|mở|câu thật|vàng nhẫn bao nhiêu rồi >> tỷ giá hối đoái hiện tại giữa đồng đô la và đồng euro là bao nhiêu|PRICE_QUERY kind=fx
+22-0100|Hỏi giá|massive:qa_stock|mở|câu thật|vàng DOJI bao nhiêu rồi >> giá cổ phiếu cuối giờ của apple bao nhiêu|UNSUPPORTED
+22-0101|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> bao nhiêu euro cho mỗi đô la mỹ hôm nay|PRICE_QUERY kind=fx
+22-0102|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá yên Nhật hôm nay >> giá cổ phiếu của amazon là bao nhiêu|UNSUPPORTED
+22-0103|Hỏi giá|massive:qa_currency|mở|câu thật|giá dầu diesel giờ bao nhiêu >> tỷ giá đồng rupi và đô la|PRICE_QUERY kind=fx
+22-0104|Hỏi giá|massive:qa_stock|mở|câu thật|đô Úc bao nhiêu tiền Việt >> giá cổ phiếu gần đây|UNSUPPORTED
+22-0105|Hỏi giá|massive:qa_currency|mở|câu thật|vàng 9999 bao nhiêu rồi >> vị thế của đô la mỹ bây giờ|PRICE_QUERY kind=fx
+22-0106|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> vui lòng kiểm tra cổ phiếu của công ty này|UNSUPPORTED
+22-0107|Hỏi giá|massive:qa_currency|mở|câu thật|vàng 9999 bao nhiêu rồi >> tỷ giá hối đoái mới|PRICE_QUERY kind=fx
+22-0108|Hỏi giá|massive:qa_stock|mở|câu thật|won bao nhiêu tiền Việt >> cổ phiếu hiện tại của tôn hoa sen là bao nhiêu|UNSUPPORTED
+22-0109|Hỏi giá|massive:qa_currency|mở|câu thật|nhân dân tệ bao nhiêu tiền Việt >> tôi có thể lấy bao nhiêu đồng pê sô cho một đô la bây giờ|PRICE_QUERY kind=fx
+22-0110|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> cổ phiếu của hòa phát tăng hay giảm|UNSUPPORTED
+22-0111|Hỏi giá|massive:qa_currency|mở|câu thật|nhân dân tệ bao nhiêu tiền Việt >> một đô la mỹ bằng bao nhiêu euro|PRICE_QUERY kind=fx
+22-0112|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá đô la Mỹ hôm nay >> cổ phiếu cho google như thế nào|UNSUPPORTED
+22-0113|Hỏi giá|massive:qa_currency|mở|câu thật|vàng SJC bao nhiêu rồi >> cho tôi tỷ giá giữa đô la và euros|PRICE_QUERY kind=fx
+22-0114|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> cổ phiếu của hòa phát đang như thế nào|UNSUPPORTED
+22-0115|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng A95 giờ bao nhiêu >> tỷ giá giữa việt nam đồng và đô la mỹ|PRICE_QUERY kind=fx
+22-0116|Hỏi giá|massive:qa_stock|cất riêng|câu thật|đô Úc bao nhiêu tiền Việt >> giá cổ phiếu net netflix là bao nhiêu|UNSUPPORTED
+22-0117|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỉ giá giữa đô la và bảng anh là gì|PRICE_QUERY kind=fx
+22-0118|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> cổ phiếu mà tôi đã đầu tư có đang tăng không|UNSUPPORTED
+22-0119|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng A95 giờ bao nhiêu >> đổi tiền|PRICE_QUERY kind=fx
+22-0120|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá dầu diesel giờ bao nhiêu >> so sánh giá cổ phiếu giữa nintendo và sony và cho tôi biết cái nào tốt hơn|UNSUPPORTED
+22-0121|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> đơn vị tiền tệ nào lớn hơn việt nam đồng hay đồng yên|PRICE_QUERY kind=fx
+22-0122|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá vàng hôm nay >> tôi muốn biết giá cổ phiếu của mục này|UNSUPPORTED
+22-0123|Hỏi giá|massive:qa_currency|mở|câu thật|euro bao nhiêu tiền Việt >> bảng anh trị giá bao nhiêu khi so sánh với đô la mỹ|PRICE_QUERY kind=fx
+22-0124|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá vàng hôm nay >> cho tôi biết cổ phiếu nào tăng điểm nhiều nhất trên thị trường chứng khoán nasdaq hôm nay|UNSUPPORTED
+22-0125|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỉ giá là bao nhiêu|PRICE_QUERY kind=fx
+22-0126|Hỏi giá|massive:qa_stock|mở|câu thật|euro bao nhiêu tiền Việt >> cho tôi giá cổ phiếu mở cửa của máy tính acer|UNSUPPORTED
+22-0127|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Sing hôm nay >> tỷ giá hối đoái của yan với đô la|PRICE_QUERY kind=fx
+22-0128|Hỏi giá|massive:qa_stock|mở|câu thật|bảng Anh bao nhiêu tiền Việt >> cho tôi giá cổ phiếu trung bình trong năm năm của home depot|UNSUPPORTED
+22-0129|Hỏi giá|massive:qa_currency|mở|câu thật|giá dầu diesel giờ bao nhiêu >> cho tôi tỷ giá hối đoái giữa đồng đô la mỹ và đồng yên nhật|PRICE_QUERY kind=fx
+22-0130|Hỏi giá|massive:qa_stock|mở|câu thật|vàng SJC bao nhiêu rồi >> vui lòng tìm hiểu giá cổ phiếu của infy tại nasdaq|UNSUPPORTED
+22-0131|Hỏi giá|massive:qa_currency|mở|câu thật|won bao nhiêu tiền Việt >> tỷ giá hối đoái hiện tại là bao nhiêu với g. b. p.|PRICE_QUERY kind=fx
+22-0132|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> cho tôi biết cổ phiếu của audi|UNSUPPORTED
+22-0133|Hỏi giá|massive:qa_currency|mở|câu thật|yên Nhật bao nhiêu tiền Việt >> tỷ giá đồng rupi và đô la là bao nhiêu|PRICE_QUERY kind=fx
+22-0134|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> giá cổ phiếu hiện tại của vin group là bao nhiêu|UNSUPPORTED
+22-0135|Hỏi giá|massive:qa_currency|mở|câu thật|nhân dân tệ bao nhiêu tiền Việt >> tỷ giá hối đoái hiện tại từ yên sang euros là bao nhiêu|PRICE_QUERY kind=fx
+22-0136|Hỏi giá|massive:qa_stock|mở|câu thật|won bao nhiêu tiền Việt >> hỏi người môi giới của tôi|UNSUPPORTED
+22-0137|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô hôm nay >> cho tôi tỷ giá hối đoái giữa u. s. d. và việt nam đồng|PRICE_QUERY kind=fx
+22-0138|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá xăng A95 giờ bao nhiêu >> biến động cổ phiếu của tôi là gì|UNSUPPORTED
+22-0139|Hỏi giá|massive:qa_currency|cất riêng|câu thật|euro bao nhiêu tiền Việt >> tỷ lệ giá trị giữa rupee ấn độ và đô la mỹ là bao nhiêu|PRICE_QUERY kind=fx
+22-0140|Hỏi giá|massive:qa_stock|mở|câu thật|vàng nhẫn bao nhiêu rồi >> giá trị của đồng yên bây giờ là bao nhiêu|UNSUPPORTED
+22-0141|Hỏi giá|massive:qa_currency|cất riêng|câu thật|tỷ giá won hôm nay >> một đô la có bao nhiêu bot|PRICE_QUERY kind=fx
+22-0142|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> cổ phiếu của tôi đã tăng giá chưa|UNSUPPORTED
+22-0143|Hỏi giá|massive:qa_currency|mở|câu thật|vàng miếng bao nhiêu rồi >> cho tôi biết chi tiết một yên bằng bao nhiêu đô la|PRICE_QUERY kind=fx
+22-0144|Hỏi giá|massive:qa_stock|mở|câu thật|vàng 9999 bao nhiêu rồi >> cho tôi xem giá cổ phiếu của tata|UNSUPPORTED
+22-0145|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỷ giá hối đoái giữa bảng anh và đô la mỹ là bao nhiêu|PRICE_QUERY kind=fx
+22-0146|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> cho tôi biết giá cổ phiếu mở cửa của vingroup hôm nay|UNSUPPORTED
+22-0147|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỷ giá hối đoái có bất kỳ vấn đề nào|PRICE_QUERY kind=fx
+22-0148|Hỏi giá|massive:qa_stock|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> tỷ giá hối đoái chứng khoán|UNSUPPORTED
+22-0149|Hỏi giá|massive:qa_currency|mở|câu thật|vàng DOJI bao nhiêu rồi >> cho tôi tỷ giá hối đoái giữa đô la mỹ và đô la canada|PRICE_QUERY kind=fx
+22-0150|Hỏi giá|massive:qa_stock|cất riêng|câu thật|vàng miếng bao nhiêu rồi >> công ty nestle đáng giá bao nhiêu|UNSUPPORTED
+22-0151|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô la Mỹ hôm nay >> tìm tỷ giá hối đoái cho đô la mỹ sang đô la|PRICE_QUERY kind=fx
+22-0152|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá won hôm nay >> giá cố phiếu của hòa phát|UNSUPPORTED
+22-0153|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Sing hôm nay >> tỷ giá hối đoái của đô la là bao nhiêu|PRICE_QUERY kind=fx
+22-0154|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> tham khảo giá chứng khoán hdfc|UNSUPPORTED
+22-0155|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> đô la mỹ và đô la úc cái nào đắt hơn|PRICE_QUERY kind=fx
+22-0156|Hỏi giá|massive:qa_stock|cất riêng|câu thật|vàng SJC bao nhiêu rồi >> liệt kê giá cổ phiếu apple mới nhất|UNSUPPORTED
+22-0157|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> đồng đô la bằng bao nhiêu pound|PRICE_QUERY kind=fx
+22-0158|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> bạn có thể gửi cho tôi tỷ giá chính xác của dow nifty trong tương lai không|UNSUPPORTED
+22-0159|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá yên Nhật hôm nay >> cho tôi biết tỷ giá giữa đồng đô la mỹ và euro|PRICE_QUERY kind=fx
+22-0160|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> giá cổ phiếu công ty vinamilk|UNSUPPORTED
+22-0161|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá xăng E5 giờ bao nhiêu >> đơn vị tiền tệ việt nam sử dụng là gì|PRICE_QUERY kind=fx
+22-0162|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> cổ phiếu của starbucks tăng hay giảm so với quý trước|UNSUPPORTED
+22-0163|Hỏi giá|massive:qa_currency|mở|câu thật|vàng SJC bao nhiêu rồi >> vui lòng tra cứu trao đổi giữa chúng tôi và mexico|PRICE_QUERY kind=fx
+22-0164|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá đô hôm nay >> olly cho tôi biết cổ phiếu của google|UNSUPPORTED
+22-0165|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá xăng A95 giờ bao nhiêu >> tỷ giá giữa tiền ở nước mỹ và thụy sĩ|PRICE_QUERY kind=fx
+22-0166|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> thị trường chứng khoán có gì mới|UNSUPPORTED
+22-0167|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng A95 giờ bao nhiêu >> một đô la bằng bao nhiêu euro|PRICE_QUERY kind=fx
+22-0168|Hỏi giá|massive:qa_stock|mở|câu thật|yên Nhật bao nhiêu tiền Việt >> cổ phiếu của gss energy|UNSUPPORTED
+22-0169|Hỏi giá|massive:qa_currency|mở|câu thật|đô Sing bao nhiêu tiền Việt >> tỷ giá hối đoái đô la mỹ đồng euro là bao nhiêu|PRICE_QUERY kind=fx
+22-0170|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> giá của amd trên thị trường chứng khoán là bao nhiêu|UNSUPPORTED
+22-0171|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> giá trị bảng anh đã giảm đúng không|PRICE_QUERY kind=fx
+22-0172|Hỏi giá|massive:qa_stock|mở|câu thật|bảng Anh bao nhiêu tiền Việt >> mở chứng khoán|UNSUPPORTED
+22-0173|Hỏi giá|massive:qa_currency|mở|câu thật|vàng SJC bao nhiêu rồi >> bao nhiêu yên cho một đô la mỹ ngày hôm nay|PRICE_QUERY kind=fx
+22-0174|Hỏi giá|massive:qa_stock|mở|câu thật|vàng DOJI bao nhiêu rồi >> đi đến coop mart và kiểm tra giá|UNSUPPORTED
+22-0175|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá yên Nhật hôm nay >> tỷ giá hối đoái giữa đô la và đồng yên là bao nhiêu|PRICE_QUERY kind=fx
+22-0176|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> alexa giá cổ phiếu amd là gì|UNSUPPORTED
+22-0177|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Sing hôm nay >> đổi một đô la mỹ bằng bao nhiêu rupi ấn độ|PRICE_QUERY kind=fx
+22-0178|Hỏi giá|massive:qa_stock|mở|câu thật|vàng DOJI bao nhiêu rồi >> tìm giá cổ phiếu cho tên|UNSUPPORTED
+22-0179|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Úc hôm nay >> đổi tỉ giá|PRICE_QUERY kind=fx
+22-0180|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá dầu diesel giờ bao nhiêu >> bạn có thể tìm và cho tôi biết giá cổ phiếu của facebook được không|UNSUPPORTED
+22-0181|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá nhân dân tệ hôm nay >> alexa tôi muốn cho tôi biết xu hướng tỷ giá hối đoái|PRICE_QUERY kind=fx
+22-0182|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> giá cổ phiếu hiện tại của charmin như thế nào|UNSUPPORTED
+22-0183|Hỏi giá|massive:qa_currency|mở|câu thật|bảng Anh bao nhiêu tiền Việt >> tỷ giá hối đoái|PRICE_QUERY kind=fx
+22-0184|Hỏi giá|massive:qa_stock|cất riêng|câu thật|vàng 9999 bao nhiêu rồi >> cổ phiếu hàng ngày của thép hòa phát|UNSUPPORTED
+22-0185|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỷ giá hối đoái từ euro sang đô la là bao nhiêu|PRICE_QUERY kind=fx
+22-0186|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá đô Sing hôm nay >> cổ phiếu hòa phát giá bao nhiêu|UNSUPPORTED
+22-0187|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Úc hôm nay >> tỷ giá tiền tệ|PRICE_QUERY kind=fx
+22-0188|Hỏi giá|massive:qa_stock|mở|câu thật|vàng SJC bao nhiêu rồi >> giá đóng cửa của công ty axle là bao nhiêu|UNSUPPORTED
+22-0189|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá xăng A95 giờ bao nhiêu >> đô la trị giá bao nhiêu ở canada|PRICE_QUERY kind=fx
+22-0190|Hỏi giá|massive:qa_stock|mở|câu thật|giá dầu diesel giờ bao nhiêu >> giá cổ phiếu của microsoft thấp nhất hôm nay là gì|UNSUPPORTED
+22-0191|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá baht Thái hôm nay >> một euro trị giá bao nhiêu|PRICE_QUERY kind=fx
+22-0192|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> thế nào là mười cổ phiếu hàng đầu tại thời điểm này|UNSUPPORTED
+22-0193|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tôi sẽ cần bao nhiêu đô la mỹ để có một nghìn peso|PRICE_QUERY kind=fx
+22-0194|Hỏi giá|massive:qa_stock|mở|câu thật|euro bao nhiêu tiền Việt >> giá cổ phiếu của hòa phát tối qua tăng bao nhiêu|UNSUPPORTED
+22-0195|Hỏi giá|massive:qa_currency|mở|câu thật|bảng Anh bao nhiêu tiền Việt >> tỉ giá đô la của đồng peso thái lan|PRICE_QUERY kind=fx
+22-0196|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá bảng Anh hôm nay >> cho tôi biết về cổ phiếu cho shell|UNSUPPORTED
+22-0197|Hỏi giá|massive:qa_currency|mở|câu thật|vàng 9999 bao nhiêu rồi >> làm cách nào để kiểm tra tỷ giá hối đoái của tôi|PRICE_QUERY kind=fx
+22-0198|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> viettel đã được bán bao nhiêu cho một lúc nào đó trở lại|UNSUPPORTED
+22-0199|Hỏi giá|massive:qa_currency|mở|câu thật|vàng nhẫn bao nhiêu rồi >> đô la mỹ sang bảng anh|PRICE_QUERY kind=fx
+22-0200|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> đồng đô la mạnh như thế nào so sánh với đồng pê-sô|UNSUPPORTED
+22-0201|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> giá của euro so với đô la mỹ là gì|PRICE_QUERY kind=fx
+22-0202|Hỏi giá|massive:qa_stock|cất riêng|câu thật|giá vàng hôm nay >> đặt thông báo về tin tức thị trường chứng khoán|UNSUPPORTED
+22-0203|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Úc hôm nay >> một đồng ơ rô bằng bao nhiêu việt nam đồng|PRICE_QUERY kind=fx
+22-0204|Hỏi giá|massive:qa_stock|cất riêng|câu thật|won bao nhiêu tiền Việt >> giá trị của apple là gì|UNSUPPORTED
+22-0205|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỷ giá tiền tệ giữa đồng rupe ấn độ và đô la singapore|PRICE_QUERY kind=fx
+22-0206|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> một cổ phần của tôn hoa sen trị giá bao nhiêu|UNSUPPORTED
+22-0207|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỷ giá của tiền tệ ở nhật bản là gì|PRICE_QUERY kind=fx
+22-0208|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá baht Thái hôm nay >> nam n. p. gần gì|UNSUPPORTED
+22-0209|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> cho tôi xem tỷ giá hối đoái hiện tại giữa euros và các loại tiền tệ khác|PRICE_QUERY kind=fx
+22-0210|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> liệt kê giá cổ phiếu microsoft hiện tại|UNSUPPORTED
+22-0211|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> cho biết tỷ giá hối đoái của bảng anh|PRICE_QUERY kind=fx
+22-0212|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> cổ phiếu vingroup có giá trị bao nhiêu|UNSUPPORTED
+22-0213|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> một đô la có bao nhiêu rupi|PRICE_QUERY kind=fx
+22-0214|Hỏi giá|massive:qa_stock|mở|câu thật|vàng miếng bao nhiêu rồi >> cho tôi biết cổ phiếu của hòa phát|UNSUPPORTED
+22-0215|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá đô Úc hôm nay >> máy tính chuyển đổi tiền tệ|PRICE_QUERY kind=fx
+22-0216|Hỏi giá|massive:qa_stock|cất riêng|câu thật|vàng 9999 bao nhiêu rồi >> cho tôi xem giá cổ phiếu của vingroup|UNSUPPORTED
+22-0217|Hỏi giá|massive:qa_currency|mở|câu thật|tỷ giá nhân dân tệ hôm nay >> giải thích tỉ giá chuyển đổi của rupi sang đô la|PRICE_QUERY kind=fx
+22-0218|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> cơ hội để thị trường chứng khoán đóng cửa dưới mức trung bình động hai trăm trong mười bốn ngày tới là bao nhiêu|UNSUPPORTED
+22-0219|Hỏi giá|massive:qa_currency|cất riêng|câu thật|tỷ giá bảng Anh hôm nay >> một đô la bằng bao nhiêu euros|PRICE_QUERY kind=fx
+22-0220|Hỏi giá|massive:qa_stock|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> google giá cổ phiếu của i. b. m. là gì|UNSUPPORTED
+22-0221|Hỏi giá|massive:qa_currency|cất riêng|câu thật|tỷ giá euro hôm nay >> một đô la tương đương bao nhiêu pê sô|PRICE_QUERY kind=fx
+22-0222|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng A95 giờ bao nhiêu >> thông tin cổ phiếu của vingroup hôm nay|UNSUPPORTED
+22-0223|Hỏi giá|massive:qa_currency|cất riêng|câu thật|euro bao nhiêu tiền Việt >> bao nhiêu pesos so với đô la mỹ|PRICE_QUERY kind=fx
+22-0224|Hỏi giá|massive:qa_stock|cất riêng|câu thật|tỷ giá bảng Anh hôm nay >> giá cổ phiếu của google hôm qua là bao nhiêu|UNSUPPORTED
+22-0225|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> đô la mỹ so với bảng anh như thế nào|PRICE_QUERY kind=fx
+22-0226|Hỏi giá|massive:qa_stock|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> tôi có lỗ ở cổ phiếu nào chưa|UNSUPPORTED
+22-0227|Hỏi giá|massive:qa_currency|mở|câu thật|giá dầu diesel giờ bao nhiêu >> tỷ giá đô la mỹ sang euro|PRICE_QUERY kind=fx
+22-0228|Hỏi giá|massive:qa_stock|cất riêng|câu thật|tỷ giá đô Úc hôm nay >> giá cổ phiếu của apple là bao nhiêu|UNSUPPORTED
+22-0229|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> chúng ta có thể đổi đô la mỹ sang đồng rupi ấn độ với giá bao nhiêu|PRICE_QUERY kind=fx
+22-0230|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá yên Nhật hôm nay >> warren buffet có đang đầu tư vào cổ phiếu niêm yết của tôi không|UNSUPPORTED
+22-0231|Hỏi giá|massive:qa_currency|mở|câu thật|giá dầu diesel giờ bao nhiêu >> tỷ giá hối đoái với các loại tiền tệ này|PRICE_QUERY kind=fx
+22-0232|Hỏi giá|massive:qa_stock|mở|câu thật|vàng SJC bao nhiêu rồi >> vui lòng cho biết giá cổ phiếu lúc mở cửa của vingroup|UNSUPPORTED
+22-0233|Hỏi giá|massive:qa_currency|mở|câu thật|vàng 9999 bao nhiêu rồi >> làm ơn cho tôi biết tỷ giá từ yên sang đô la mỹ là bao nhiêu|PRICE_QUERY kind=fx
+22-0234|Hỏi giá|massive:qa_stock|mở|câu thật|giá vàng hôm nay >> cung cấp chi tiết giá cổ phiếu của vingroup|UNSUPPORTED
+22-0235|Hỏi giá|massive:qa_currency|cất riêng|câu thật|giá vàng hôm nay >> một đô la canada trị giá bao nhiêu ở mỹ|PRICE_QUERY kind=fx
+22-0236|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá euro hôm nay >> cổ phiếu của google giá bao nhiêu|UNSUPPORTED
+22-0237|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỷ giá từ tiền của anh sang yên là bao nhiêu|PRICE_QUERY kind=fx
+22-0238|Hỏi giá|massive:qa_stock|mở|câu thật|đô la Mỹ bao nhiêu tiền Việt >> cho tôi biết quỹ tương hỗ nào có lợi nhuận hàng năm tối đa|UNSUPPORTED
+22-0239|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> tỉ gái tiền hiện tại|PRICE_QUERY kind=fx
+22-0240|Hỏi giá|massive:qa_stock|cất riêng|câu thật|vàng miếng bao nhiêu rồi >> giá cổ phiếu của honda|UNSUPPORTED
+22-0241|Hỏi giá|massive:qa_currency|mở|câu thật|đô Úc bao nhiêu tiền Việt >> cho tôi xem tỷ giá hối đoái giữa czk và đô la|PRICE_QUERY kind=fx
+22-0242|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá won hôm nay >> giá cổ phiếu hôm nay của nike là gì|UNSUPPORTED
+22-0243|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> cho tôi biết tỷ giá hối đoái tốt nhất|PRICE_QUERY kind=fx
+22-0244|Hỏi giá|massive:qa_stock|mở|câu thật|tỷ giá đô hôm nay >> cho tôi xem giá cổ phiếu target hôm nay|UNSUPPORTED
+22-0245|Hỏi giá|massive:qa_currency|mở|câu thật|giá vàng hôm nay >> một đô la mỹ bằng bao nhiêu đô la úc|PRICE_QUERY kind=fx
+22-0246|Hỏi giá|massive:qa_stock|mở|câu thật|giá xăng E5 giờ bao nhiêu >> giá cổ phiếu của vingroup là bao nhiêu|UNSUPPORTED
+22-0247|Hỏi giá|massive:qa_currency|mở|câu thật|giá xăng E5 giờ bao nhiêu >> tỉ giá hối đoái giữa đô la mỹ và yên là gì|PRICE_QUERY kind=fx
+22-0248|Hỏi giá|massive:qa_stock|mở|câu thật|vàng 9999 bao nhiêu rồi >> giá cổ phiếu hiện tại của tata|UNSUPPORTED
+22-0249|Hỏi giá|massive:qa_currency|mở|câu thật|vàng 9999 bao nhiêu rồi >> tỉ giá hối đoái của đô la mỹ ra đô new zealand là bao nhiêu|PRICE_QUERY kind=fx
+22-0250|Hỏi giá|massive:qa_stock|mở|câu thật|vàng 9999 bao nhiêu rồi >> xu hướng thị trường của panasonic|UNSUPPORTED
+22-0251|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Nó sẽ tuyệt lắm. >> còn vàng nhẫn|PRICE_QUERY kind=gold name=vàng nhẫn
+22-0252|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tôi muốn đến thăm một người bạn thân. >> còn nhân dân tệ thì sao|PRICE_QUERY kind=fx code=CNY
+22-0253|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|giá vàng hôm nay >> Nó xa đấy nếu đi bộ. >> bot ơi dầu diesel nữa|PRICE_QUERY kind=fuel name=dầu diesel
+22-0254|Hỏi giá|tự soạn + wildchat|mở|thêm từ đệm|giá vàng hôm nay >> hãy cho tôi một ví dụ dễ hiểu hơn >> bot ơi hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0255|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|giá vàng hôm nay >> Tôi biết một anh chàng tên Tom. >> tang hay giam|PRICE_COMPARE
+22-0256|Hỏi giá|tự soạn + tatoeba|cất riêng|chuẩn|giá vàng hôm nay >> Tôi chưa từng gặp cô ấy. >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0257|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tôi chán tiếng Anh lắm rồi! >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0258|Hỏi giá|tự soạn + wildchat|mở|chuẩn|giá vàng hôm nay >> với input là 3 9 2 3 5 hãy in ra số cách và số lần xuất hiện của chúng >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0259|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Đó là một chiếc ghế thoải mái. >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0260|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|giá vàng hôm nay >> Chúng ta nên di chuyển. >> 1 luong la bao nhieu tien|PRICE_CALCULATE quantity=1 lượng
+22-0261|Hỏi giá|tự soạn + tatoeba|mở|viết tắt|giá vàng hôm nay >> Tôi cao bằng bố tôi. >> tuần này cao nhất bn|PRICE_COMPARE field=max range=week
+22-0262|Hỏi giá|tự soạn + wildchat|mở|chuẩn|giá vàng hôm nay >> giải thích cách dùng hàm glOrtho trong thư viện openGl >> có nên mua không|ASK reason=no_advice
+22-0263|Hỏi giá|tự soạn + tatoeba|cất riêng|viết tắt|giá vàng hôm nay >> Tom nhờ Maria giúp chúng tôi. >> mai có tăng ko|ASK reason=no_forecast
+22-0264|Hỏi giá|tự soạn + tatoeba|cất riêng|thêm từ đệm|giá vàng hôm nay >> Tôi muốn chơi bên ngoài. >> ê còn đô thì sao >> 2 nghìn đô là bn|PRICE_CONVERT code=USD amount=2000
+22-0265|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|giá vàng hôm nay >> Tôi thấy tiếng người ngoài rất thú vị >> này vẽ biểu đồ tháng này|ASK
+22-0266|Đổi tiền|tự soạn + wildchat|mở|chuẩn|500 đô bằng bao nhiêu tiền Việt >> 2.2. Các hội đồng tư vấn, ủy ban tư vấn là gì >> 2 nghìn thì sao|PRICE_CONVERT amount=2000 code=USD
+22-0267|Đổi tiền|tự soạn + tatoeba|mở|không dấu|100 won bằng bao nhiêu tiền Việt >> Tôi đánh đàn piano. >> con do|PRICE_CONVERT code=USD amount=100
+22-0268|Đổi tiền|tự soạn + tatoeba|cất riêng|không dấu|500 baht Thái bằng bao nhiêu tiền Việt >> Tom và Mary sống với bố ở Boston. >> nguoc lai, 75 ngan duoc bao nhieu|PRICE_CONVERT vnd=75000 code=THB
+22-0269|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|100 đô la Mỹ bằng bao nhiêu tiền Việt >> Tom đã chạy. >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0270|Đổi tiền|tự soạn + wildchat|mở|thêm từ đệm|50 đô Sing bằng bao nhiêu tiền Việt >> e trong toán học gọi là gì >> ghi chi khoản đó giúp mình|EXPENSE_ADD from=converted
+22-0271|Đổi tiền|tự soạn + tatoeba|mở|thêm từ đệm|500 euro bằng bao nhiêu tiền Việt >> Cô ấy đi rồi. >> ghi chi khoản đó nhé >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0272|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|2 nghìn yên Nhật bằng bao nhiêu tiền Việt >> Chúng ta trồng lúa. >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0273|Đổi tiền|tự soạn + tatoeba|cất riêng|chuẩn|1000 đô Sing bằng bao nhiêu tiền Việt >> Tom ghét tiếng Pháp. >> làm tròn thôi|PRICE_CONVERT round=true
+22-0274|Đổi tiền|tự soạn + wildchat|mở|chuẩn|2 nghìn euro bằng bao nhiêu tiền Việt >> vậy bạn có thể trả lời trong thời gian nào >> Lan mượn mình đúng 2 nghìn euro đó|DEBT_ADD person=Lan from=converted
+22-0275|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|100 đô bằng bao nhiêu tiền Việt >> Tôi cần thời gian. >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0276|Theo dõi giá|tự soạn + tatoeba|mở|không dấu|báo mình khi vàng DOJI giảm >> Họ là hàng xóm. >> xuong duoi 150 trieu thi bao|PRICE_ALERT_SET kind=gold below=150000000
+22-0277|Theo dõi giá|tự soạn + tatoeba|cất riêng|chuẩn|báo mình khi vàng 9999 giảm >> Tom hay giận dỗi. >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0278|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|báo mình khi vàng 9999 giảm >> Hãy lập bảng excel >> thêm won nữa|PRICE_WATCH_ADD code=KRW
+22-0279|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|báo mình khi vàng DOJI giảm >> Tom là người ngoài hành tinh. >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0280|Theo dõi giá|tự soạn + tatoeba|mở|không dấu|báo mình khi vàng 9999 giảm >> Tôi cầm đũa bằng tay trái. >> gui luc 8h toi|PRICE_WATCH_SET time=20:00
+22-0281|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|báo mình khi vàng DOJI giảm >> Tôi yêu vợ tôi. >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0282|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|báo mình khi vàng SJC giảm >> tôi muốn biết phản hồi của khách hàng sau khi sử dụng sản phẩm sữa milo của Nestle là gì? >> tắt đi|PRICE_WATCH_OFF
+22-0283|Theo dõi giá|tự soạn + tatoeba|mở|viết tắt|báo mình khi vàng DOJI giảm >> Tom cười khẩy. >> đang theo dõi nhg j|PRICE_WATCH_LIST
+22-0284|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|báo mình khi vàng miếng giảm >> Anh ấy đã cắt đứt mọi liên lạc với đám trẻ. >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0285|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|báo mình khi vàng SJC giảm >> Đó là một đất nước nghèo. >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0286|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|báo mình khi vàng DOJI giảm >> phép AND giữa 0 với 1 là gì >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0287|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tom thích cà rốt. >> mua 1 lượng vàng hết 50k|EXPENSE_ADD amount=50000
+22-0288|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Cái gì cũng có giới hạn của nó. >> đổ xăng 20k|EXPENSE_ADD label=đổ xăng amount=20000
+22-0289|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Chúng tôi là cha mẹ. >> mua áo vàng 500k|EXPENSE_ADD amount=500000
+22-0290|Dễ nhầm|tự soạn + wildchat|mở|không dấu|giá vàng hôm nay >> phân tích kỹ hơn nữa >> Linh deo nhan vang dep ghe|NONE
+22-0291|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|giá vàng hôm nay >> Tôi dạy địa lí. >> giá như hôm qua mình đi|NONE
+22-0292|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Cô ấy từng sống một mình. >> mèo vàng nhà mình đi lạc|NONE
+22-0293|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|giá vàng hôm nay >> Đó là chỗ ngồi của tôi. >> Hùng nợ mình 500 đô nhé|DEBT_ADD person=Hùng currency=USD
+22-0294|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|giá vàng hôm nay >> call và invoke trong javascrip là gì >> lá vàng rơi đầy sân|NONE
+22-0295|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|giá vàng hôm nay >> Chúng tôi đã mất hết hi vọng. >> giu gia qua troi|NONE
+22-0296|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> Tôi muốn biết chuyện gì đang xảy ra. >> còn vàng 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0297|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|vàng SJC bao nhiêu rồi >> Chúng tôi đến từ Boston. >> còn euro thì sao|PRICE_QUERY kind=fx code=EUR
+22-0298|Hỏi giá|tự soạn + wildchat|mở|không dấu|vàng 9999 bao nhiêu rồi >> Vậh bạn có cách nào để ghi nhớ tốt hơn không? >> dau diesel nua|PRICE_QUERY kind=fuel name=dầu diesel
+22-0299|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> Tôi mong rằng bạn sẽ thích nó. >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0300|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|vàng 9999 bao nhiêu rồi >> Mary bảo tôi đợi ở đây cho đén khi cô ấy quay lại >> tang hay giam|PRICE_COMPARE
+22-0301|Hỏi giá|tự soạn + tatoeba|cất riêng|thêm từ đệm|vàng miếng bao nhiêu rồi >> Tôi thường mặc quần jean vào thứ Bảy. >> này so với tuần trước|PRICE_COMPARE with=last_week
+22-0302|Hỏi giá|tự soạn + wildchat|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> kích thước hạt danh nghĩa lớn nhất của cốt liệu là gì >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0303|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> Chúng ta có khách đến thăm. >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0304|Hỏi giá|tự soạn + tatoeba|mở|không dấu|vàng 9999 bao nhiêu rồi >> Tôi chưa hề mường tượng bạn lại đi xa đến thế. >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-0305|Hỏi giá|tự soạn + tatoeba|cất riêng|chuẩn|vàng DOJI bao nhiêu rồi >> Anh ấy vẫn đang ngủ khi tôi gọi. >> 5 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=5 chỉ
+22-0306|Hỏi giá|tự soạn + wildchat|mở|thêm từ đệm|vàng DOJI bao nhiêu rồi >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước 1 khâu >> ê tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0307|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|vàng miếng bao nhiêu rồi >> Tom sủa như một con chó. >> có nên mua không|ASK reason=no_advice
+22-0308|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|vàng 9999 bao nhiêu rồi >> Tôi sống gần Opole. >> mai co tang khong|ASK reason=no_forecast
+22-0309|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|vàng nhẫn bao nhiêu rồi >> Tôi mơ đến bạn. >> con euro thi sao >> 1000 euro là bn|PRICE_CONVERT code=EUR amount=1000
+22-0310|Hỏi giá|tự soạn + wildchat|mở|chuẩn|vàng SJC bao nhiêu rồi >> Hãy cho tôi một vài gợi ý về các loại bao cao su >> vẽ biểu đồ tháng này|ASK
+22-0311|Đổi tiền|tự soạn + tatoeba|mở|không dấu|đổi 1000 nhân dân tệ ra tiền Việt >> Cái này rất ngon. >> 50 thi sao|PRICE_CONVERT amount=50 code=CNY
+22-0312|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|đổi 100 đô Sing ra tiền Việt >> Bố tôi là một người có tấm lòng vàng. >> còn đô la Mỹ|PRICE_CONVERT code=USD amount=100
+22-0313|Đổi tiền|tự soạn + tatoeba|cất riêng|chuẩn|đổi 100 baht Thái ra tiền Việt >> Chị ấy đang pha trà. >> ngược lại, 500k được bao nhiêu|PRICE_CONVERT vnd=500000 code=THB
+22-0314|Đổi tiền|tự soạn + wildchat|mở|không dấu|đổi 500 euro ra tiền Việt >> bạn có thể cho tôi biết nhiều hơn nữa về thuật toán không >> tinh theo gia ban|PRICE_CONVERT side=sell
+22-0315|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|đổi 500 nhân dân tệ ra tiền Việt >> Tôi đã đánh vỡ kính của tôi. >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0316|Đổi tiền|tự soạn + tatoeba|mở|không dấu|đổi 1000 nhân dân tệ ra tiền Việt >> Tôi ngủ quá lâu. >> ghi chi khoan do >> là tiền khách sạn nhe|EXPENSE_LABEL label=tiền khách sạn
+22-0317|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|đổi 500 đô la Mỹ ra tiền Việt >> Tôi muốn biết nhiều về anh ấy hơn nữa. >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0318|Đổi tiền|tự soạn + wildchat|cất riêng|chuẩn|đổi 50 nhân dân tệ ra tiền Việt >> vật chất quyết định nội dung của ý thức như thế nào >> làm tròn thôi|PRICE_CONVERT round=true
+22-0319|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|đổi 1000 won ra tiền Việt >> Chúng tôi ngạc nhiên vì cô ta đi một mình tới Brazin. >> Quân mượn mình đúng 1000 won đó|DEBT_ADD person=Quân from=converted
+22-0320|Đổi tiền|tự soạn + tatoeba|mở|thêm từ đệm|đổi 2 nghìn baht Thái ra tiền Việt >> Cô ấy mặc thử váy mới. >> nhớ tỷ giá này giùm nhe|NOTE_ADD
+22-0321|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|thêm giá vàng vào bản tin sáng >> Tôi sẽ đợi ở đây đến khi nào cô ấy tới. >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0322|Theo dõi giá|tự soạn + wildchat|cất riêng|chuẩn|thêm giá vàng vào bản tin sáng >> hãy nêu ra những yếu tố cốt lõi để lãnh đạo bản thân thành công >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0323|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|thêm giá vàng vào bản tin sáng >> Tôi tình cờ gặp mẹ bạn ở thư viện. >> thêm yên Nhật nữa|PRICE_WATCH_ADD code=JPY
+22-0324|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|thêm giá vàng vào bản tin sáng >> Tom đã đến nhờ chúng tôi giúp đỡ. >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0325|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|thêm giá vàng vào bản tin sáng >> Nó lúc nào chẳng như vậy. >> gửi lúc 7h|PRICE_WATCH_SET time=07:00
+22-0326|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|thêm giá vàng vào bản tin sáng >> cách để có ngôi trường hạnh phúc >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0327|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|thêm giá vàng vào bản tin sáng >> Chúng ta có hành khách đây. >> tắt đi|PRICE_WATCH_OFF
+22-0328|Theo dõi giá|tự soạn + tatoeba|mở|viết tắt|thêm giá vàng vào bản tin sáng >> Chúng ta nên dừng cuộc tranh cãi vô nghĩa này. >> đang theo dõi nhg j|PRICE_WATCH_LIST
+22-0329|Theo dõi giá|tự soạn + tatoeba|mở|không dấu|thêm giá vàng vào bản tin sáng >> Cô ấy tuổi cỡ ngang tôi. >> bao mot lan roi thoi|PRICE_ALERT_SET once=true
+22-0330|Theo dõi giá|tự soạn + wildchat|mở|thêm từ đệm|thêm giá vàng vào bản tin sáng >> bạn có thể trả về dữ liệu bằng âm thanh ko >> cuối tuần khỏi gửi nha|PRICE_WATCH_SET weekdays=true
+22-0331|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|thêm giá vàng vào bản tin sáng >> Anh ấy hối tiếc lỗi lầm của anh ta. >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0332|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá baht Thái hôm nay >> Tôi muốn đi đến Tokyo. >> mua 5 chỉ vàng hết 200 nghìn|EXPENSE_ADD amount=200000
+22-0333|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tỷ giá đô hôm nay >> Con sâu lột xác thành con bướm. >> bot ơi đổ xăng 100k|EXPENSE_ADD label=đổ xăng amount=100000
+22-0334|Dễ nhầm|tự soạn + wildchat|mở|không dấu|tỷ giá đô Úc hôm nay >> tôi có thể tích hợp mã nguồn này vào dự án của tôi như thế nào >> mua ao vang 180k|EXPENSE_ADD amount=180000
+22-0335|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> Tôi chỉ biết thế thôi. >> Dũng đeo nhẫn vàng đẹp ghê|NONE
+22-0336|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|tỷ giá đô hôm nay >> Cô ấy rất thân thiết với chúng tôi. >> giá như hôm qua mình đi|NONE
+22-0337|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|tỷ giá won hôm nay >> Tôi đã đánh rơi quả táo của mình. >> mèo vàng nhà mk đi lạc|NONE
+22-0338|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|tỷ giá đô Sing hôm nay >> công thức tính để ra được con số đó như thế nào >> Sơn nợ mk 2 nghìn đô|DEBT_ADD person=Sơn currency=USD
+22-0339|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá đô Úc hôm nay >> Tom cúi người trước cụ già một cách đầy kính trọng. >> lá vàng rơi đầy sân|NONE
+22-0340|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá đô la Mỹ hôm nay >> Cô ấy đã cố mời anh ấy dự sinh nhật của mình. >> giữ giá quá trời|NONE
+22-0341|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|tỷ giá đô la Mỹ hôm nay >> Tôi là phiên dịch viên >> này còn vàng nhẫn|PRICE_QUERY kind=gold name=vàng nhẫn
+22-0342|Hỏi giá|tự soạn + wildchat|mở|thêm từ đệm|tỷ giá đô Sing hôm nay >> nếu không thể truy cập trực tiếp vào ChatGPT-3.5 từ quốc gia của mình thì làm cách nào >> ừm còn euro thì sao|PRICE_QUERY kind=fx code=EUR
+22-0343|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|tỷ giá đô hôm nay >> Họ đổ lỗi cho George. >> dầu diesel nữa|PRICE_QUERY kind=fuel name=dầu diesel
+22-0344|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|tỷ giá euro hôm nay >> Cô ấy rất khoẻ mạnh. >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0345|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|tỷ giá đô Úc hôm nay >> Tôi vẫn đang bị sốc. >> tang hay giam|PRICE_COMPARE
+22-0346|Hỏi giá|tự soạn + wildchat|cất riêng|viết tắt|tỷ giá yên Nhật hôm nay >> thế nào là chuyển đổi hs code 4 số và 6 số >> so vs tuần trước|PRICE_COMPARE with=last_week
+22-0347|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|tỷ giá đô la Mỹ hôm nay >> Tom tới nhờ bọn mình giúp. >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0348|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> Tôi sẽ đến một lần. >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0349|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|tỷ giá won hôm nay >> Con gái tôi bị cảm. >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0350|Hỏi giá|tự soạn + wildchat|cất riêng|chuẩn|tỷ giá đô Úc hôm nay >> cách làm video ngắn trên canva >> 1 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=1 chỉ
+22-0351|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|tỷ giá euro hôm nay >> Cái này hợp với ngươi đấy. >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0352|Hỏi giá|tự soạn + tatoeba|mở|không dấu|tỷ giá đô la Mỹ hôm nay >> Tom và Mary đều cười. >> co nen mua khong|ASK reason=no_advice
+22-0353|Hỏi giá|tự soạn + tatoeba|cất riêng|viết tắt|tỷ giá đô Sing hôm nay >> Cô ấy trạc tuổi tôi. >> mai có tăng ko|ASK reason=no_forecast
+22-0354|Hỏi giá|tự soạn + wildchat|cất riêng|không dấu|tỷ giá đô la Mỹ hôm nay >> Cho số nguyên N, hãy đảo ngược bit của N rồi in ra số mới nhận được. >> còn baht Thái thì sao >> 1000 baht Thai la bao nhieu|PRICE_CONVERT code=THB amount=1000
+22-0355|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|tỷ giá đô la Mỹ hôm nay >> Cô ấy rất muốn biết kết quả. >> ờ vẽ biểu đồ tháng này|ASK
+22-0356|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|500 yên Nhật là mấy tiền >> Tôi dậy vào lúc sáu rưỡi. >> 1000 thì sao|PRICE_CONVERT amount=1000 code=JPY
+22-0357|Đổi tiền|tự soạn + tatoeba|mở|không dấu|50 yên Nhật là mấy tiền >> Cái này là thứ Tom muốn đấy. >> con do Sing|PRICE_CONVERT code=SGD amount=50
+22-0358|Đổi tiền|tự soạn + wildchat|cất riêng|chuẩn|100 đô Úc là mấy tiền >> phân tích thiết kế hệ thống trên >> ngược lại, 1tr2 được bao nhiêu|PRICE_CONVERT vnd=1200000 code=AUD
+22-0359|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|100 đô la Mỹ là mấy tiền >> Tom cho rằng Mary dành quá nhiều thời gian cho điện thoại. >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0360|Đổi tiền|tự soạn + tatoeba|mở|không dấu|1000 baht Thái là mấy tiền >> Tôi đi ngủ đây. >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0361|Đổi tiền|tự soạn + tatoeba|mở|không dấu|50 bảng Anh là mấy tiền >> Tôi nghĩ Tom và Mary đều bận. >> ghi chi khoan do >> là tiền khách sạn nghen|EXPENSE_LABEL label=tiền khách sạn
+22-0362|Đổi tiền|tự soạn + wildchat|mở|chuẩn|500 đô la Mỹ là mấy tiền >> Bạn đang dùng gpt 3.5 >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0363|Đổi tiền|tự soạn + tatoeba|cất riêng|không dấu|50 đô là mấy tiền >> Tôi đã phạt anh ấy. >> lam tron thoi|PRICE_CONVERT round=true
+22-0364|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|500 đô la Mỹ là mấy tiền >> Tom cực kỳ ghét từ đó. >> Lan mượn mình đúng 500 đô la Mỹ đó|DEBT_ADD person=Lan from=converted
+22-0365|Đổi tiền|tự soạn + tatoeba|mở|thêm từ đệm|1000 baht Thái là mấy tiền >> Tôi phải thay quần áo thôi. >> nhớ tỷ giá này giùm nha|NOTE_ADD
+22-0366|Theo dõi giá|tự soạn + wildchat|mở|thêm từ đệm|theo dõi bảng Anh giúp mình >> cách khác đâu? >> xuống dưới 150 triệu thì báo nghen|PRICE_ALERT_SET kind=gold below=150000000
+22-0367|Theo dõi giá|tự soạn + tatoeba|cất riêng|chuẩn|theo dõi nhân dân tệ giúp mình >> Tôi thất vọng về con trai tôi. >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0368|Theo dõi giá|tự soạn + tatoeba|mở|thêm từ đệm|theo dõi yên Nhật giúp mình >> Tôi hiểu ý bạn. >> thêm nhân dân tệ nữa nhá|PRICE_WATCH_ADD code=CNY
+22-0369|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> Tom thích câu cá. >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0370|Theo dõi giá|tự soạn + wildchat|mở|không dấu|theo dõi đô giúp mình >> Bạn hãy đền cho tôi thứ gì đó để chuộc lỗi lầm của bạn đi >> gui luc 9 gio toi|PRICE_WATCH_SET time=21:00
+22-0371|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|theo dõi nhân dân tệ giúp mình >> Cô ấy đã cảm thấy là chúng tôi quá khác biệt. >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0372|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|theo dõi yên Nhật giúp mình >> Anh ấy đã đánh tôi. >> tắt đi|PRICE_WATCH_OFF
+22-0373|Theo dõi giá|tự soạn + tatoeba|mở|thêm từ đệm|theo dõi yên Nhật giúp mình >> Tôi yêu cô ấy nhưng cô ấy lại đi yêu người khác. >> à đang theo dõi những gì|PRICE_WATCH_LIST
+22-0374|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> DOM API LÀ GÌ >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0375|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|theo dõi yên Nhật giúp mình >> Đây là cuốn sách duy nhất mà tôi có. >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0376|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|theo dõi baht Thái giúp mình >> Em trai tôi hay thức đêm. >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0377|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|giá vàng hôm nay >> Tôi thích tiếng Anh hơn. >> mua nua cay vang het 3tr5|EXPENSE_ADD amount=3500000
+22-0378|Dễ nhầm|tự soạn + wildchat|mở|không dấu|giá vàng hôm nay >> Phép toán 15 - 8 được thực hiện theo phương pháp biểu diễn bù 2 với 8 bit sẽ cho kết quả là gì? >> do xang 20k|EXPENSE_ADD label=đổ xăng amount=20000
+22-0379|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tom là một fan cuồng của nhạc sỹ Chopin. >> mua áo vàng 450k|EXPENSE_ADD amount=450000
+22-0380|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tôi muốn sống ở Boston hoặc là Chicago. >> Hùng đeo nhẫn vàng đẹp ghê|NONE
+22-0381|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|giá vàng hôm nay >> Cô ấy thừa nhận rằng yêu cầu của tôi là chính đáng. >> gia nhu hom qua minh di|NONE
+22-0382|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|giá vàng hôm nay >> Virus máy tính là gì? >> mèo vàng nhà mình đi lạc|NONE
+22-0383|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tom từng có một tuổi thơ lành mạnh. >> Hạnh nợ mình 500 đô|DEBT_ADD person=Hạnh currency=USD
+22-0384|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Cô ấy vui đến mức ngất xỉu đi. >> lá vàng rơi đầy sân|NONE
+22-0385|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giá vàng hôm nay >> Tôi nghĩ đó là mục đích của người đó. >> giữ giá quá trời|NONE
+22-0386|Hỏi giá|tự soạn + wildchat|mở|không dấu|đô Úc bao nhiêu tiền Việt >> Bạn là phiên bản nào của chat gpt? >> con vang mieng|PRICE_QUERY kind=gold name=vàng miếng
+22-0387|Hỏi giá|tự soạn + tatoeba|mở|không dấu|nhân dân tệ bao nhiêu tiền Việt >> Cô ấy sống cùng ba. >> con baht Thai thi sao|PRICE_QUERY kind=fx code=THB
+22-0388|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|bảng Anh bao nhiêu tiền Việt >> Tôi cần phải đi đến đó. >> dầu diesel nữa|PRICE_QUERY kind=fuel name=dầu diesel
+22-0389|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|nhân dân tệ bao nhiêu tiền Việt >> Chúng ta cần cố gắng hiểu rõ về nhau hơn. >> bot ơi hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0390|Hỏi giá|tự soạn + wildchat|cất riêng|chuẩn|baht Thái bao nhiêu tiền Việt >> Sau tên của một công ty thường có chữ "Inc", nó có nghĩa là gì vậy? >> tăng hay giảm|PRICE_COMPARE
+22-0391|Hỏi giá|tự soạn + tatoeba|cất riêng|viết tắt|đô bao nhiêu tiền Việt >> Tôi sẽ gặp cô ấy ở Boston. >> so vs tuần trước|PRICE_COMPARE with=last_week
+22-0392|Hỏi giá|tự soạn + tatoeba|mở|không dấu|đô Úc bao nhiêu tiền Việt >> Tôi sợ hãi khi đi ngang qua anh ấy. >> gia mua hay gia ban do|PRICE_EXPLAIN
+22-0393|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|euro bao nhiêu tiền Việt >> Cô ấy là người bạn duy nhất của tôi. >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0394|Hỏi giá|tự soạn + wildchat|mở|thêm từ đệm|won bao nhiêu tiền Việt >> xã hội học là gì >> ờ cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0395|Hỏi giá|tự soạn + tatoeba|cất riêng|chuẩn|đô bao nhiêu tiền Việt >> Tôi ghét các bộ phim câm. >> 2 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=2 chỉ
+22-0396|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|đô bao nhiêu tiền Việt >> Tôi sẽ gọi lại sau. >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0397|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|baht Thái bao nhiêu tiền Việt >> Tôi có ba người bạn thân, một trong số họ là luật sư. >> có nên mua không|ASK reason=no_advice
+22-0398|Hỏi giá|tự soạn + wildchat|cất riêng|chuẩn|đô Sing bao nhiêu tiền Việt >> cách để không kế thừa thuộc tính opacity từ cha >> mai có tăng không|ASK reason=no_forecast
+22-0399|Hỏi giá|tự soạn + tatoeba|cất riêng|thêm từ đệm|đô bao nhiêu tiền Việt >> Họ đã đợi khoảng một tiếng đồng hồ. >> còn nhân dân tệ thì sao >> này 1000 nhân dân tệ là bao nhiêu|PRICE_CONVERT code=CNY amount=1000
+22-0400|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|baht Thái bao nhiêu tiền Việt >> Tôi chưa quen với nó. >> vẽ biểu đồ tháng này|ASK
+22-0401|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|2 nghìn nhân dân tệ bằng bao nhiêu tiền Việt >> Tôi đã ngước nhìn lên và thấy một chiếc cầu vồng trên bầu trời. >> 100 thì sao|PRICE_CONVERT amount=100 code=CNY
+22-0402|Đổi tiền|tự soạn + wildchat|mở|chuẩn|500 bảng Anh bằng bao nhiêu tiền Việt >> Tôi muốn hổ bạn >> còn đô Úc|PRICE_CONVERT code=AUD amount=500
+22-0403|Đổi tiền|tự soạn + tatoeba|cất riêng|chuẩn|100 bảng Anh bằng bao nhiêu tiền Việt >> Cô ấy đã ngắm nhìn mình trong gương. >> ngược lại, 15k được bao nhiêu|PRICE_CONVERT vnd=15000 code=GBP
+22-0404|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|2 nghìn won bằng bao nhiêu tiền Việt >> Chúng tôi vẫn đang sống ở phố Park. >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0405|Đổi tiền|tự soạn + tatoeba|mở|không dấu|2 nghìn đô la Mỹ bằng bao nhiêu tiền Việt >> Tôi đã đóng rèm cửa lại vì mặt trời quá chói. >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0406|Đổi tiền|tự soạn + wildchat|mở|không dấu|1000 đô Sing bằng bao nhiêu tiền Việt >> tại sao lại gán được đối tượng member vào trường member của lớp borrow >> ghi chi khoan do >> la tien khach san|EXPENSE_LABEL label=tiền khách sạn
+22-0407|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|1000 nhân dân tệ bằng bao nhiêu tiền Việt >> Chúng tôi đều là vợ cũ của Tom. >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0408|Đổi tiền|tự soạn + tatoeba|cất riêng|thêm từ đệm|100 đô Úc bằng bao nhiêu tiền Việt >> Tom và Vladimir cần nhau. >> ừm làm tròn thôi|PRICE_CONVERT round=true
+22-0409|Đổi tiền|tự soạn + tatoeba|mở|không dấu|500 bảng Anh bằng bao nhiêu tiền Việt >> Tom lập tức dừng việc đang làm lại. >> Khoa muon minh dung 500 bang Anh do|DEBT_ADD person=Khoa from=converted
+22-0410|Đổi tiền|tự soạn + wildchat|mở|chuẩn|1000 đô bằng bao nhiêu tiền Việt >> giải thích mô hình mvc >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0411|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|mỗi sáng gửi giá vàng >> Tom là một thằng bị cắm sừng. >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0412|Theo dõi giá|tự soạn + tatoeba|cất riêng|chuẩn|mỗi sáng gửi giá vàng >> Đây là cơ hội cuối cùng của anh ấy. >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0413|Theo dõi giá|tự soạn + tatoeba|mở|không dấu|mỗi sáng gửi giá vàng >> Đây là những năm tuyệt vời nhất trong cuộc đời bạn. >> them do Sing nua|PRICE_WATCH_ADD code=SGD
+22-0414|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|mỗi sáng gửi giá vàng >> nêu những thực trạng đối với thị trường nhà ở chung cư mini tại việt nam hiện nay >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0415|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|mỗi sáng gửi giá vàng >> Cô ấy hét lên. >> gửi lúc 6 rưỡi sáng|PRICE_WATCH_SET time=06:30
+22-0416|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|mỗi sáng gửi giá vàng >> Chúng tôi chạy nhanh đến ga tàu. >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0417|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|mỗi sáng gửi giá vàng >> Tom đang đánh bài với Mary và John. >> tắt đi|PRICE_WATCH_OFF
+22-0418|Theo dõi giá|tự soạn + wildchat|mở|chuẩn|mỗi sáng gửi giá vàng >> Those are her pencils đặt câu hỏi là gì >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-0419|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|mỗi sáng gửi giá vàng >> Tom đã vỗ tay. >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0420|Theo dõi giá|tự soạn + tatoeba|mở|chuẩn|mỗi sáng gửi giá vàng >> Tôi bị ADHD. >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0421|Theo dõi giá|tự soạn + tatoeba|mở|thêm từ đệm|mỗi sáng gửi giá vàng >> Tôi ghét dâu tây. >> xuống dưới 150 triệu thì báo nhá >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0422|Dễ nhầm|tự soạn + wildchat|mở|không dấu|tỷ giá won hôm nay >> đối tượng sư phạm là gì >> mua nua cay vang het 500k|EXPENSE_ADD amount=500000
+22-0423|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tỷ giá đô hôm nay >> Tom bị thương. >> đổ xăng 80k nhé|EXPENSE_ADD label=đổ xăng amount=80000
+22-0424|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> Tôi bị hen suyễn. >> mua áo vàng 2 triệu|EXPENSE_ADD amount=2000000
+22-0425|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|tỷ giá đô la Mỹ hôm nay >> Tom là người Nhật. >> Hanh deo nhan vang dep ghe|NONE
+22-0426|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|tỷ giá nhân dân tệ hôm nay >> recipient bank account payoneer là gì >> giá như hôm qua mình đi|NONE
+22-0427|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tỷ giá yên Nhật hôm nay >> Họ là phụ nữ. >> ừm mèo vàng nhà mình đi lạc|NONE
+22-0428|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá đô la Mỹ hôm nay >> Tôi muốn tự làm việc này. >> Lan nợ mình 100 đô|DEBT_ADD person=Lan currency=USD
+22-0429|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tỷ giá baht Thái hôm nay >> Tom đang gây quá nhiều tiếng động. >> lá vàng rơi đầy sân|NONE
+22-0430|Dễ nhầm|tự soạn + wildchat|mở|không dấu|tỷ giá nhân dân tệ hôm nay >> cách sử dụng các thuộc tính của lớp khác >> giu gia qua troi|NONE
+22-0431|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|giá dầu diesel giờ bao nhiêu >> Tôi cố tình phá cửa sổ. >> ê còn vàng DOJI|PRICE_QUERY kind=gold name=vàng DOJI
+22-0432|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> Tôi khá giỏi trong việc lập trình JavaScript. >> còn yên Nhật thì sao|PRICE_QUERY kind=fx code=JPY
+22-0433|Hỏi giá|tự soạn + tatoeba|mở|chuẩn|giá dầu diesel giờ bao nhiêu >> Tôi hai mươi tuổi. >> xăng A95 nữa|PRICE_QUERY kind=fuel name=xăng A95
+22-0434|Hỏi giá|tự soạn + wildchat|mở|thêm từ đệm|giá xăng E5 giờ bao nhiêu >> blockchain là gì >> ờ hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0435|Hỏi giá|tự soạn + tatoeba|cất riêng|không dấu|giá dầu diesel giờ bao nhiêu >> Cái kia ướt. >> tang hay giam|PRICE_COMPARE
+22-0436|Hỏi giá|tự soạn + tatoeba|cất riêng|chuẩn|giá xăng E5 giờ bao nhiêu >> Tôi thích những thứ này. >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0437|Hỏi giá|tự soạn + tatoeba|mở|không dấu|giá xăng E5 giờ bao nhiêu >> Tom sống ở Úc. >> gia mua hay gia ban do|PRICE_EXPLAIN
+22-0438|Hỏi giá|tự soạn + wildchat|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> làm sao để tôi có thể bật máy tính pc của mình từ xa? >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0439|Hỏi giá|tự soạn + tatoeba|mở|không dấu|giá xăng A95 giờ bao nhiêu >> Tom ghét rau chân vịt. >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-0440|Hỏi giá|tự soạn + tatoeba|cất riêng|chuẩn|giá xăng A95 giờ bao nhiêu >> Tôi sẽ dừng lại. >> 1 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=1 chỉ
+22-0441|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|giá dầu diesel giờ bao nhiêu >> Nó sẽ giúp làm dịu cơn đau. >> ờ tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0442|Hỏi giá|tự soạn + wildchat|mở|thêm từ đệm|giá xăng A95 giờ bao nhiêu >> Và nó có tác động hai mắm tới xã hội như thế nào? >> ừm có nên mua không|ASK reason=no_advice
+22-0443|Hỏi giá|tự soạn + tatoeba|cất riêng|thêm từ đệm|giá xăng E5 giờ bao nhiêu >> Tôi đẹp hơn bạn. >> này mai có tăng không|ASK reason=no_forecast
+22-0444|Hỏi giá|tự soạn + tatoeba|cất riêng|viết tắt|giá xăng E5 giờ bao nhiêu >> Tôi có một con ếch. >> còn đô la Mỹ thì sao >> 500 đô la Mỹ là bn|PRICE_CONVERT code=USD amount=500
+22-0445|Hỏi giá|tự soạn + tatoeba|mở|thêm từ đệm|giá dầu diesel giờ bao nhiêu >> Tom đang hồi phục từ cuộc phẫu thuật. >> ờ vẽ biểu đồ tháng này|ASK
+22-0446|Đổi tiền|tự soạn + wildchat|mở|chuẩn|đổi 100 won ra tiền Việt >> tôi chưa hiểu lắm hãy lấy ví dụ >> 2 nghìn thì sao|PRICE_CONVERT amount=2000 code=KRW
+22-0447|Đổi tiền|tự soạn + tatoeba|mở|không dấu|đổi 1000 euro ra tiền Việt >> Mary muốn quay lại với Tom. >> con do Uc|PRICE_CONVERT code=AUD amount=1000
+22-0448|Đổi tiền|tự soạn + tatoeba|cất riêng|chuẩn|đổi 100 đô ra tiền Việt >> Tôi có một người bạn sống ở Sapporo. >> ngược lại, 50k được bao nhiêu|PRICE_CONVERT vnd=50000 code=USD
+22-0449|Đổi tiền|tự soạn + tatoeba|mở|chuẩn|đổi 500 won ra tiền Việt >> Tom cho mật ong vào trà của anh ấy thay vì đường >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0450|Đổi tiền|tự soạn + wildchat|mở|không dấu|đổi 500 yên Nhật ra tiền Việt >> Có bao nhiêu hàm đại số logic hai ngôi? >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0451|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> còn vàng SJC|PRICE_QUERY kind=gold name=vàng SJC
+22-0452|Hỏi giá|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> ờ còn yên Nhật thì sao|PRICE_QUERY kind=fx code=JPY
+22-0453|Hỏi giá|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> ê xăng A95 nữa|PRICE_QUERY kind=fuel name=xăng A95
+22-0454|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0455|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|giá vàng hôm nay >> ê tăng hay giảm|PRICE_COMPARE
+22-0456|Hỏi giá|tự soạn|cất riêng|không dấu|giá vàng hôm nay >> so voi tuan truoc|PRICE_COMPARE with=last_week
+22-0457|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0458|Hỏi giá|tự soạn|mở|không dấu|giá vàng hôm nay >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-0459|Hỏi giá|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> ừm cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0460|Hỏi giá|tự soạn|cất riêng|chuẩn|giá vàng hôm nay >> nửa cây là bao nhiêu tiền|PRICE_CALCULATE quantity=nửa cây
+22-0461|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0462|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> có nên mua không|ASK reason=no_advice
+22-0463|Hỏi giá|tự soạn|cất riêng|viết tắt|giá vàng hôm nay >> mai có tăng ko|ASK reason=no_forecast
+22-0464|Hỏi giá|tự soạn|cất riêng|chuẩn|giá vàng hôm nay >> còn đô thì sao >> 2 nghìn đô là bao nhiêu|PRICE_CONVERT code=USD amount=2000
+22-0465|Hỏi giá|tự soạn|mở|viết tắt|giá vàng hôm nay >> vẽ biểu đồ thg này|ASK
+22-0466|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn đô là mấy tiền >> 100 thì sao|PRICE_CONVERT amount=100 code=USD
+22-0467|Đổi tiền|tự soạn|mở|chuẩn|500 baht Thái là mấy tiền >> còn bảng Anh|PRICE_CONVERT code=GBP amount=500
+22-0468|Đổi tiền|tự soạn|cất riêng|chuẩn|1000 baht Thái là mấy tiền >> ngược lại, 2 triệu được bao nhiêu|PRICE_CONVERT vnd=2000000 code=THB
+22-0469|Đổi tiền|tự soạn|mở|chuẩn|500 bảng Anh là mấy tiền >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0470|Đổi tiền|tự soạn|mở|chuẩn|100 đô Sing là mấy tiền >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0471|Đổi tiền|tự soạn|mở|không dấu|đổi 2 nghìn yên Nhật ra tiền Việt >> ghi chi khoản đó >> la tien khach san|EXPENSE_LABEL label=tiền khách sạn
+22-0472|Đổi tiền|tự soạn|mở|chuẩn|đổi 100 đô Úc ra tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0473|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 1000 bảng Anh ra tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-0474|Đổi tiền|tự soạn|mở|chuẩn|đổi 500 won ra tiền Việt >> Hoa mượn mình đúng 500 won đó|DEBT_ADD person=Hoa from=converted
+22-0475|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 won ra tiền Việt >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0476|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng SJC giảm >> xuong duoi 150 trieu thi bao|PRICE_ALERT_SET kind=gold below=150000000
+22-0477|Theo dõi giá|tự soạn|cất riêng|thêm từ đệm|báo mình khi vàng SJC giảm >> này lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0478|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng SJC giảm >> thêm đô Sing nữa|PRICE_WATCH_ADD code=SGD
+22-0479|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng SJC giảm >> bo vang ra|PRICE_WATCH_REMOVE kind=gold
+22-0480|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng SJC giảm >> gửi lúc 19h45|PRICE_WATCH_SET time=19:45
+22-0481|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng SJC giảm >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0482|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng nhẫn giảm >> tắt đi|PRICE_WATCH_OFF
+22-0483|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng DOJI giảm >> à đang theo dõi những gì|PRICE_WATCH_LIST
+22-0484|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng miếng giảm >> bao mot lan roi thoi|PRICE_ALERT_SET once=true
+22-0485|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng 9999 giảm >> cuối tuần khỏi gửi nhá|PRICE_WATCH_SET weekdays=true
+22-0486|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng nhẫn giảm >> xuong duoi 150 trieu thi bao >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0487|Dễ nhầm|tự soạn|mở|không dấu|giá vàng hôm nay >> mua 1 chi vang het 120k|EXPENSE_ADD amount=120000
+22-0488|Dễ nhầm|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> đổ xăng 80k nghen|EXPENSE_ADD label=đổ xăng amount=80000
+22-0489|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 1 củ|EXPENSE_ADD amount=1000000
+22-0490|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Tuấn đeo nhẫn vàng đẹp ghê|NONE
+22-0491|Dễ nhầm|tự soạn|cất riêng|không dấu|giá vàng hôm nay >> gia nhu hom qua minh di|NONE
+22-0492|Dễ nhầm|tự soạn|mở|viết tắt|giá vàng hôm nay >> mèo vàng nhà mk đi lạc|NONE
+22-0493|Dễ nhầm|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> Vy nợ mình 2 nghìn đô nhe|DEBT_ADD person=Vy currency=USD
+22-0494|Dễ nhầm|tự soạn|mở|không dấu|giá vàng hôm nay >> la vang roi day san|NONE
+22-0495|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> giữ giá quá trời|NONE
+22-0496|Hỏi giá|tự soạn|mở|chuẩn|vàng SJC bao nhiêu rồi >> còn vàng 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0497|Hỏi giá|tự soạn|mở|thêm từ đệm|vàng SJC bao nhiêu rồi >> à còn đô thì sao|PRICE_QUERY kind=fx code=USD
+22-0498|Hỏi giá|tự soạn|mở|chuẩn|vàng miếng bao nhiêu rồi >> xăng A95 nữa|PRICE_QUERY kind=fuel name=xăng A95
+22-0499|Hỏi giá|tự soạn|mở|chuẩn|vàng DOJI bao nhiêu rồi >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0500|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng DOJI bao nhiêu rồi >> tăng hay giảm|PRICE_COMPARE
+22-0501|Hỏi giá|tự soạn|cất riêng|viết tắt|vàng nhẫn bao nhiêu rồi >> so vs tuần trước|PRICE_COMPARE with=last_week
+22-0502|Hỏi giá|tự soạn|mở|thêm từ đệm|vàng DOJI bao nhiêu rồi >> bot ơi giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0503|Hỏi giá|tự soạn|mở|chuẩn|vàng DOJI bao nhiêu rồi >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0504|Hỏi giá|tự soạn|mở|chuẩn|vàng 9999 bao nhiêu rồi >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0505|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng nhẫn bao nhiêu rồi >> 1 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=1 chỉ
+22-0506|Hỏi giá|tự soạn|mở|chuẩn|vàng 9999 bao nhiêu rồi >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0507|Hỏi giá|tự soạn|mở|chuẩn|vàng SJC bao nhiêu rồi >> có nên mua không|ASK reason=no_advice
+22-0508|Hỏi giá|tự soạn|cất riêng|không dấu|vàng miếng bao nhiêu rồi >> mai co tang khong|ASK reason=no_forecast
+22-0509|Hỏi giá|tự soạn|cất riêng|không dấu|vàng SJC bao nhiêu rồi >> còn won thì sao >> 2 nghin won la bao nhieu|PRICE_CONVERT code=KRW amount=2000
+22-0510|Hỏi giá|tự soạn|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> vẽ biểu đồ tháng này|ASK
+22-0511|Đổi tiền|tự soạn|mở|chuẩn|50 đô la Mỹ bằng bao nhiêu tiền Việt >> 100 thì sao|PRICE_CONVERT amount=100 code=USD
+22-0512|Đổi tiền|tự soạn|mở|không dấu|1000 won bằng bao nhiêu tiền Việt >> con bang Anh|PRICE_CONVERT code=GBP amount=1000
+22-0513|Đổi tiền|tự soạn|cất riêng|không dấu|50 đô Sing bằng bao nhiêu tiền Việt >> nguoc lai, 250.000d duoc bao nhieu|PRICE_CONVERT vnd=250000 code=SGD
+22-0514|Đổi tiền|tự soạn|mở|không dấu|100 baht Thái bằng bao nhiêu tiền Việt >> tinh theo gia ban|PRICE_CONVERT side=sell
+22-0515|Đổi tiền|tự soạn|mở|chuẩn|500 yên Nhật bằng bao nhiêu tiền Việt >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0516|Đổi tiền|tự soạn|mở|thêm từ đệm|500 đô Úc là mấy tiền >> ừm ghi chi khoản đó >> la tien khach san|EXPENSE_LABEL label=tiền khách sạn
+22-0517|Đổi tiền|tự soạn|mở|không dấu|50 đô la Mỹ là mấy tiền >> ghi vao vi du lich|EXPENSE_ADD wallet=ví du lịch
+22-0518|Đổi tiền|tự soạn|cất riêng|chuẩn|2 nghìn bảng Anh là mấy tiền >> làm tròn thôi|PRICE_CONVERT round=true
+22-0519|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn đô Sing là mấy tiền >> Phong mượn mình đúng 2 nghìn đô Sing đó|DEBT_ADD person=Phong from=converted
+22-0520|Đổi tiền|tự soạn|mở|thêm từ đệm|1000 đô là mấy tiền >> nhớ tỷ giá này giùm nha|NOTE_ADD
+22-0521|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0522|Theo dõi giá|tự soạn|cất riêng|thêm từ đệm|thêm giá vàng vào bản tin sáng >> lên trên 27 nghìn thì báo nhe|PRICE_ALERT_SET above=27000
+22-0523|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> thêm đô Sing nữa|PRICE_WATCH_ADD code=SGD
+22-0524|Theo dõi giá|tự soạn|mở|thêm từ đệm|thêm giá vàng vào bản tin sáng >> bot ơi bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0525|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> gửi lúc 5h chiều|PRICE_WATCH_SET time=17:00
+22-0526|Theo dõi giá|tự soạn|mở|thêm từ đệm|thêm giá vàng vào bản tin sáng >> chỉ báo khi chênh nhiều nghen|PRICE_WATCH_SET min_change=true
+22-0527|Theo dõi giá|tự soạn|mở|thêm từ đệm|thêm giá vàng vào bản tin sáng >> à tắt đi|PRICE_WATCH_OFF
+22-0528|Theo dõi giá|tự soạn|mở|không dấu|thêm giá vàng vào bản tin sáng >> dang theo doi nhung gi|PRICE_WATCH_LIST
+22-0529|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0530|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0531|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0532|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá bảng Anh hôm nay >> mua 1 chi vang het 1 cu|EXPENSE_ADD amount=1000000
+22-0533|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá đô la Mỹ hôm nay >> đổ xăng 30 ngàn nhé|EXPENSE_ADD label=đổ xăng amount=30000
+22-0534|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá đô Úc hôm nay >> mua ao vang 180k|EXPENSE_ADD amount=180000
+22-0535|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá won hôm nay >> Thảo đeo nhẫn vàng đẹp ghê|NONE
+22-0536|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tỷ giá đô Úc hôm nay >> à giá như hôm qua mình đi|NONE
+22-0537|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô hôm nay >> mèo vàng nhà mình đi lạc|NONE
+22-0538|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá won hôm nay >> Thảo nợ mình 50 đô|DEBT_ADD person=Thảo currency=USD
+22-0539|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> lá vàng rơi đầy sân|NONE
+22-0540|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô hôm nay >> giữ giá quá trời|NONE
+22-0541|Hỏi giá|tự soạn|mở|không dấu|tỷ giá đô la Mỹ hôm nay >> con vang 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0542|Hỏi giá|tự soạn|mở|không dấu|tỷ giá đô Úc hôm nay >> con won thi sao|PRICE_QUERY kind=fx code=KRW
+22-0543|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá đô Úc hôm nay >> bot ơi xăng E5 nữa|PRICE_QUERY kind=fuel name=xăng E5
+22-0544|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá bảng Anh hôm nay >> bot ơi hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0545|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá euro hôm nay >> tăng hay giảm|PRICE_COMPARE
+22-0546|Hỏi giá|tự soạn|cất riêng|viết tắt|tỷ giá yên Nhật hôm nay >> so vs tuần trước|PRICE_COMPARE with=last_week
+22-0547|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá won hôm nay >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0548|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0549|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0550|Hỏi giá|tự soạn|cất riêng|không dấu|tỷ giá nhân dân tệ hôm nay >> nua cay la bao nhieu tien|PRICE_CALCULATE quantity=nửa cây
+22-0551|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá đô Sing hôm nay >> ờ tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0552|Hỏi giá|tự soạn|mở|không dấu|tỷ giá won hôm nay >> co nen mua khong|ASK reason=no_advice
+22-0553|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá baht Thái hôm nay >> mai có tăng không|ASK reason=no_forecast
+22-0554|Hỏi giá|tự soạn|cất riêng|không dấu|tỷ giá đô Úc hôm nay >> còn nhân dân tệ thì sao >> 100 nhan dan te la bao nhieu|PRICE_CONVERT code=CNY amount=100
+22-0555|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá nhân dân tệ hôm nay >> ờ vẽ biểu đồ tháng này|ASK
+22-0556|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 won ra tiền Việt >> 100 thì sao|PRICE_CONVERT amount=100 code=KRW
+22-0557|Đổi tiền|tự soạn|mở|không dấu|đổi 1000 nhân dân tệ ra tiền Việt >> con do|PRICE_CONVERT code=USD amount=1000
+22-0558|Đổi tiền|tự soạn|cất riêng|viết tắt|đổi 2 nghìn đô la Mỹ ra tiền Việt >> ngược lại, 3tr5 dc bn|PRICE_CONVERT vnd=3500000 code=USD
+22-0559|Đổi tiền|tự soạn|mở|không dấu|đổi 1000 đô Úc ra tiền Việt >> tinh theo gia ban|PRICE_CONVERT side=sell
+22-0560|Đổi tiền|tự soạn|mở|không dấu|đổi 50 yên Nhật ra tiền Việt >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0561|Đổi tiền|tự soạn|mở|thêm từ đệm|2 nghìn đô la Mỹ bằng bao nhiêu tiền Việt >> ghi chi khoản đó >> ờ là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0562|Đổi tiền|tự soạn|mở|chuẩn|1000 đô Úc bằng bao nhiêu tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0563|Đổi tiền|tự soạn|cất riêng|chuẩn|2 nghìn euro bằng bao nhiêu tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-0564|Đổi tiền|tự soạn|mở|không dấu|50 won bằng bao nhiêu tiền Việt >> Binh muon minh dung 50 won do|DEBT_ADD person=Bình from=converted
+22-0565|Đổi tiền|tự soạn|mở|thêm từ đệm|100 đô la Mỹ bằng bao nhiêu tiền Việt >> nhớ tỷ giá này giùm nhá|NOTE_ADD
+22-0566|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi baht Thái giúp mình >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0567|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi euro giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0568|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi nhân dân tệ giúp mình >> thêm bảng Anh nữa|PRICE_WATCH_ADD code=GBP
+22-0569|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Úc giúp mình >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0570|Theo dõi giá|tự soạn|mở|không dấu|theo dõi bảng Anh giúp mình >> gui luc 8h sang|PRICE_WATCH_SET time=08:00
+22-0571|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi yên Nhật giúp mình >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0572|Theo dõi giá|tự soạn|mở|không dấu|theo dõi baht Thái giúp mình >> tat di|PRICE_WATCH_OFF
+22-0573|Theo dõi giá|tự soạn|mở|không dấu|theo dõi yên Nhật giúp mình >> dang theo doi nhung gi|PRICE_WATCH_LIST
+22-0574|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi won giúp mình >> bot ơi báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0575|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0576|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi bảng Anh giúp mình >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0577|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua 1 lượng vàng hết 15k|EXPENSE_ADD amount=15000
+22-0578|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> đổ xăng 50k|EXPENSE_ADD label=đổ xăng amount=50000
+22-0579|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 1tr2|EXPENSE_ADD amount=1200000
+22-0580|Dễ nhầm|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> bot ơi Sơn đeo nhẫn vàng đẹp ghê|NONE
+22-0581|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá đô la Mỹ hôm nay >> giá như hôm qua mình đi|NONE
+22-0582|Dễ nhầm|tự soạn|mở|viết tắt|tỷ giá yên Nhật hôm nay >> mèo vàng nhà mk đi lạc|NONE
+22-0583|Dễ nhầm|tự soạn|mở|không dấu|giá vàng hôm nay >> Trang no minh 500 do|DEBT_ADD person=Trang currency=USD
+22-0584|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá yên Nhật hôm nay >> lá vàng rơi đầy sân|NONE
+22-0585|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> giữ giá quá trời|NONE
+22-0586|Hỏi giá|tự soạn|mở|thêm từ đệm|won bao nhiêu tiền Việt >> ờ còn vàng miếng|PRICE_QUERY kind=gold name=vàng miếng
+22-0587|Hỏi giá|tự soạn|mở|thêm từ đệm|baht Thái bao nhiêu tiền Việt >> bot ơi còn yên Nhật thì sao|PRICE_QUERY kind=fx code=JPY
+22-0588|Hỏi giá|tự soạn|mở|chuẩn|won bao nhiêu tiền Việt >> xăng E5 nữa|PRICE_QUERY kind=fuel name=xăng E5
+22-0589|Hỏi giá|tự soạn|mở|thêm từ đệm|yên Nhật bao nhiêu tiền Việt >> ừm hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0590|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|euro bao nhiêu tiền Việt >> ê tăng hay giảm|PRICE_COMPARE
+22-0591|Hỏi giá|tự soạn|cất riêng|chuẩn|đô Úc bao nhiêu tiền Việt >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0592|Hỏi giá|tự soạn|mở|không dấu|euro bao nhiêu tiền Việt >> gia mua hay gia ban do|PRICE_EXPLAIN
+22-0593|Hỏi giá|tự soạn|mở|chuẩn|đô Sing bao nhiêu tiền Việt >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0594|Hỏi giá|tự soạn|mở|không dấu|đô Sing bao nhiêu tiền Việt >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-0595|Hỏi giá|tự soạn|cất riêng|chuẩn|nhân dân tệ bao nhiêu tiền Việt >> 2 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=2 chỉ
+22-0596|Hỏi giá|tự soạn|mở|chuẩn|won bao nhiêu tiền Việt >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0597|Hỏi giá|tự soạn|mở|chuẩn|bảng Anh bao nhiêu tiền Việt >> có nên mua không|ASK reason=no_advice
+22-0598|Hỏi giá|tự soạn|cất riêng|chuẩn|nhân dân tệ bao nhiêu tiền Việt >> mai có tăng không|ASK reason=no_forecast
+22-0599|Hỏi giá|tự soạn|cất riêng|viết tắt|đô bao nhiêu tiền Việt >> còn won thì sao >> 2 nghìn won là bn|PRICE_CONVERT code=KRW amount=2000
+22-0600|Hỏi giá|tự soạn|mở|chuẩn|bảng Anh bao nhiêu tiền Việt >> vẽ biểu đồ tháng này|ASK
+22-0601|Đổi tiền|tự soạn|mở|không dấu|1000 đô Úc là mấy tiền >> 50 thi sao|PRICE_CONVERT amount=50 code=AUD
+22-0602|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn đô là mấy tiền >> còn nhân dân tệ|PRICE_CONVERT code=CNY amount=2000
+22-0603|Đổi tiền|tự soạn|cất riêng|chuẩn|100 đô la Mỹ là mấy tiền >> ngược lại, 60 nghìn được bao nhiêu|PRICE_CONVERT vnd=60000 code=USD
+22-0604|Đổi tiền|tự soạn|mở|thêm từ đệm|2 nghìn euro là mấy tiền >> tính theo giá bán nghen|PRICE_CONVERT side=sell
+22-0605|Đổi tiền|tự soạn|mở|chuẩn|50 bảng Anh là mấy tiền >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0606|Đổi tiền|tự soạn|mở|chuẩn|đổi 50 baht Thái ra tiền Việt >> ghi chi khoản đó >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0607|Đổi tiền|tự soạn|mở|chuẩn|đổi 100 nhân dân tệ ra tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0608|Đổi tiền|tự soạn|cất riêng|không dấu|đổi 1000 yên Nhật ra tiền Việt >> lam tron thoi|PRICE_CONVERT round=true
+22-0609|Đổi tiền|tự soạn|mở|viết tắt|đổi 2 nghìn bảng Anh ra tiền Việt >> Hạnh mượn mk đúng 2 nghìn bảng Anh đó|DEBT_ADD person=Hạnh from=converted
+22-0610|Đổi tiền|tự soạn|mở|chuẩn|đổi 500 euro ra tiền Việt >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0611|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0612|Theo dõi giá|tự soạn|cất riêng|chuẩn|mỗi sáng gửi giá vàng >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0613|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> thêm yên Nhật nữa|PRICE_WATCH_ADD code=JPY
+22-0614|Theo dõi giá|tự soạn|mở|không dấu|mỗi sáng gửi giá vàng >> bo vang ra|PRICE_WATCH_REMOVE kind=gold
+22-0615|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> gửi lúc 8h sáng|PRICE_WATCH_SET time=08:00
+22-0616|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0617|Theo dõi giá|tự soạn|mở|thêm từ đệm|mỗi sáng gửi giá vàng >> bot ơi tắt đi|PRICE_WATCH_OFF
+22-0618|Theo dõi giá|tự soạn|mở|viết tắt|mỗi sáng gửi giá vàng >> đang theo dõi nhg j|PRICE_WATCH_LIST
+22-0619|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0620|Theo dõi giá|tự soạn|mở|không dấu|mỗi sáng gửi giá vàng >> cuoi tuan khoi gui|PRICE_WATCH_SET weekdays=true
+22-0621|Theo dõi giá|tự soạn|mở|không dấu|mỗi sáng gửi giá vàng >> xuong duoi 150 trieu thi bao >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0622|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> mua nửa cây vàng hết 500k|EXPENSE_ADD amount=500000
+22-0623|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> đổ xăng 35k|EXPENSE_ADD label=đổ xăng amount=35000
+22-0624|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> mua áo vàng 250.000đ|EXPENSE_ADD amount=250000
+22-0625|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá nhân dân tệ hôm nay >> Son deo nhan vang dep ghe|NONE
+22-0626|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá đô hôm nay >> giá như hôm qua mình đi|NONE
+22-0627|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá đô la Mỹ hôm nay >> bot ơi mèo vàng nhà mình đi lạc|NONE
+22-0628|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> Linh nợ mình 50 đô|DEBT_ADD person=Linh currency=USD
+22-0629|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá đô la Mỹ hôm nay >> la vang roi day san|NONE
+22-0630|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá yên Nhật hôm nay >> giữ giá quá trời|NONE
+22-0631|Hỏi giá|tự soạn|mở|chuẩn|giá xăng E5 giờ bao nhiêu >> còn vàng DOJI|PRICE_QUERY kind=gold name=vàng DOJI
+22-0632|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> còn đô thì sao|PRICE_QUERY kind=fx code=USD
+22-0633|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> dầu diesel nữa|PRICE_QUERY kind=fuel name=dầu diesel
+22-0634|Hỏi giá|tự soạn|mở|không dấu|giá xăng E5 giờ bao nhiêu >> hom qua bao nhieu|PRICE_QUERY date=yesterday
+22-0635|Hỏi giá|tự soạn|cất riêng|chuẩn|giá xăng E5 giờ bao nhiêu >> tăng hay giảm|PRICE_COMPARE
+22-0636|Hỏi giá|tự soạn|cất riêng|chuẩn|giá dầu diesel giờ bao nhiêu >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0637|Hỏi giá|tự soạn|mở|thêm từ đệm|giá dầu diesel giờ bao nhiêu >> ờ giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0638|Hỏi giá|tự soạn|mở|chuẩn|giá xăng E5 giờ bao nhiêu >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0639|Hỏi giá|tự soạn|mở|không dấu|giá xăng E5 giờ bao nhiêu >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-0640|Hỏi giá|tự soạn|cất riêng|viết tắt|giá dầu diesel giờ bao nhiêu >> nửa cây là bn tiền|PRICE_CALCULATE quantity=nửa cây
+22-0641|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0642|Hỏi giá|tự soạn|mở|chuẩn|giá xăng E5 giờ bao nhiêu >> có nên mua không|ASK reason=no_advice
+22-0643|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|giá xăng A95 giờ bao nhiêu >> này mai có tăng không|ASK reason=no_forecast
+22-0644|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|giá dầu diesel giờ bao nhiêu >> bot ơi còn nhân dân tệ thì sao >> 500 nhân dân tệ là bao nhiêu|PRICE_CONVERT code=CNY amount=500
+22-0645|Hỏi giá|tự soạn|mở|không dấu|giá dầu diesel giờ bao nhiêu >> ve bieu do thang nay|ASK
+22-0646|Đổi tiền|tự soạn|mở|không dấu|500 đô la Mỹ bằng bao nhiêu tiền Việt >> 1000 thi sao|PRICE_CONVERT amount=1000 code=USD
+22-0647|Đổi tiền|tự soạn|mở|không dấu|50 bảng Anh bằng bao nhiêu tiền Việt >> con do la My|PRICE_CONVERT code=USD amount=50
+22-0648|Đổi tiền|tự soạn|cất riêng|chuẩn|50 đô Úc bằng bao nhiêu tiền Việt >> ngược lại, 180k được bao nhiêu|PRICE_CONVERT vnd=180000 code=AUD
+22-0649|Đổi tiền|tự soạn|mở|chuẩn|1000 yên Nhật bằng bao nhiêu tiền Việt >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0650|Đổi tiền|tự soạn|mở|không dấu|50 nhân dân tệ bằng bao nhiêu tiền Việt >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0651|Đổi tiền|tự soạn|mở|không dấu|50 bảng Anh là mấy tiền >> ghi chi khoan do >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0652|Đổi tiền|tự soạn|mở|chuẩn|500 yên Nhật là mấy tiền >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0653|Đổi tiền|tự soạn|cất riêng|không dấu|1000 won là mấy tiền >> lam tron thoi|PRICE_CONVERT round=true
+22-0654|Đổi tiền|tự soạn|mở|không dấu|50 yên Nhật là mấy tiền >> Yen muon minh dung 50 yen Nhat do|DEBT_ADD person=Yến from=converted
+22-0655|Đổi tiền|tự soạn|mở|thêm từ đệm|1000 baht Thái là mấy tiền >> nhớ tỷ giá này giùm nghen|NOTE_ADD
+22-0656|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng nhẫn giảm >> xuống dưới 150 triệu thì báo nhé|PRICE_ALERT_SET kind=gold below=150000000
+22-0657|Theo dõi giá|tự soạn|cất riêng|không dấu|theo dõi đô la Mỹ giúp mình >> len tren 27 nghin thi bao|PRICE_ALERT_SET above=27000
+22-0658|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng nhẫn giảm >> thêm euro nữa|PRICE_WATCH_ADD code=EUR
+22-0659|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng nhẫn giảm >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0660|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng SJC giảm >> gửi lúc 8h sáng|PRICE_WATCH_SET time=08:00
+22-0661|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng miếng giảm >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0662|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng miếng giảm >> tắt đi|PRICE_WATCH_OFF
+22-0663|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng miếng giảm >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-0664|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng 9999 giảm >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0665|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng nhẫn giảm >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0666|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng miếng giảm >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0667|Dễ nhầm|tự soạn|mở|không dấu|giá vàng hôm nay >> mua 2 chi vang het 2 trieu|EXPENSE_ADD amount=2000000
+22-0668|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> đổ xăng 100k|EXPENSE_ADD label=đổ xăng amount=100000
+22-0669|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 15k|EXPENSE_ADD amount=15000
+22-0670|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Hạnh đeo nhẫn vàng đẹp ghê|NONE
+22-0671|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá bảng Anh hôm nay >> giá như hôm qua mình đi|NONE
+22-0672|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> mèo vàng nhà mình đi lạc|NONE
+22-0673|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Tuấn nợ mình 2 nghìn đô|DEBT_ADD person=Tuấn currency=USD
+22-0674|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá đô Sing hôm nay >> à lá vàng rơi đầy sân|NONE
+22-0675|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá nhân dân tệ hôm nay >> giu gia qua troi|NONE
+22-0676|Hỏi giá|tự soạn|mở|không dấu|giá vàng hôm nay >> con vang 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0677|Hỏi giá|tự soạn|mở|không dấu|giá vàng hôm nay >> con do la My thi sao|PRICE_QUERY kind=fx code=USD
+22-0678|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> dầu diesel nữa|PRICE_QUERY kind=fuel name=dầu diesel
+22-0679|Hỏi giá|tự soạn|mở|không dấu|vàng 9999 bao nhiêu rồi >> hom qua bao nhieu|PRICE_QUERY date=yesterday
+22-0680|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng 9999 bao nhiêu rồi >> tăng hay giảm|PRICE_COMPARE
+22-0681|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|tỷ giá won hôm nay >> à so với tuần trước|PRICE_COMPARE with=last_week
+22-0682|Hỏi giá|tự soạn|mở|chuẩn|vàng miếng bao nhiêu rồi >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0683|Hỏi giá|tự soạn|mở|không dấu|vàng miếng bao nhiêu rồi >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-0684|Hỏi giá|tự soạn|mở|chuẩn|vàng SJC bao nhiêu rồi >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0685|Hỏi giá|tự soạn|cất riêng|chuẩn|giá vàng hôm nay >> 5 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=5 chỉ
+22-0686|Hỏi giá|tự soạn|mở|thêm từ đệm|vàng miếng bao nhiêu rồi >> ừm tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0687|Hỏi giá|tự soạn|mở|chuẩn|vàng miếng bao nhiêu rồi >> có nên mua không|ASK reason=no_advice
+22-0688|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng SJC bao nhiêu rồi >> mai có tăng không|ASK reason=no_forecast
+22-0689|Hỏi giá|tự soạn|cất riêng|chuẩn|giá vàng hôm nay >> còn yên Nhật thì sao >> 500 yên Nhật là bao nhiêu|PRICE_CONVERT code=JPY amount=500
+22-0690|Hỏi giá|tự soạn|mở|chuẩn|vàng DOJI bao nhiêu rồi >> vẽ biểu đồ tháng này|ASK
+22-0691|Đổi tiền|tự soạn|mở|chuẩn|đổi 50 nhân dân tệ ra tiền Việt >> 500 thì sao|PRICE_CONVERT amount=500 code=CNY
+22-0692|Đổi tiền|tự soạn|mở|không dấu|đổi 1000 đô la Mỹ ra tiền Việt >> con nhan dan te|PRICE_CONVERT code=CNY amount=1000
+22-0693|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 1000 baht Thái ra tiền Việt >> ngược lại, 120k được bao nhiêu|PRICE_CONVERT vnd=120000 code=THB
+22-0694|Đổi tiền|tự soạn|mở|không dấu|đổi 2 nghìn euro ra tiền Việt >> tinh theo gia ban|PRICE_CONVERT side=sell
+22-0695|Đổi tiền|tự soạn|mở|không dấu|đổi 1000 đô Sing ra tiền Việt >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0696|Đổi tiền|tự soạn|mở|thêm từ đệm|1000 euro bằng bao nhiêu tiền Việt >> ghi chi khoản đó nha >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0697|Đổi tiền|tự soạn|mở|không dấu|2 nghìn won bằng bao nhiêu tiền Việt >> ghi vao vi du lich|EXPENSE_ADD wallet=ví du lịch
+22-0698|Đổi tiền|tự soạn|cất riêng|không dấu|1000 đô bằng bao nhiêu tiền Việt >> lam tron thoi|PRICE_CONVERT round=true
+22-0699|Đổi tiền|tự soạn|mở|chuẩn|50 đô bằng bao nhiêu tiền Việt >> Dũng mượn mình đúng 50 đô đó|DEBT_ADD person=Dũng from=converted
+22-0700|Đổi tiền|tự soạn|mở|chuẩn|100 euro bằng bao nhiêu tiền Việt >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0701|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi đô Sing giúp mình >> xuống dưới 150 triệu thì báo nhé|PRICE_ALERT_SET kind=gold below=150000000
+22-0702|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi đô Sing giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0703|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> thêm nhân dân tệ nữa|PRICE_WATCH_ADD code=CNY
+22-0704|Theo dõi giá|tự soạn|mở|không dấu|theo dõi won giúp mình >> bo vang ra|PRICE_WATCH_REMOVE kind=gold
+22-0705|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> gửi lúc 2h chiều|PRICE_WATCH_SET time=14:00
+22-0706|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô giúp mình >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0707|Theo dõi giá|tự soạn|mở|không dấu|theo dõi bảng Anh giúp mình >> tat di|PRICE_WATCH_OFF
+22-0708|Theo dõi giá|tự soạn|mở|viết tắt|theo dõi euro giúp mình >> đang theo dõi nhg j|PRICE_WATCH_LIST
+22-0709|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi nhân dân tệ giúp mình >> ờ báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0710|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi đô Úc giúp mình >> cuối tuần khỏi gửi nghen|PRICE_WATCH_SET weekdays=true
+22-0711|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi baht Thái giúp mình >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0712|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> mua 2 chỉ vàng hết 3tr5|EXPENSE_ADD amount=3500000
+22-0713|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> đổ xăng 65k|EXPENSE_ADD label=đổ xăng amount=65000
+22-0714|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá đô Úc hôm nay >> bot ơi mua áo vàng 450k|EXPENSE_ADD amount=450000
+22-0715|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá euro hôm nay >> Phong deo nhan vang dep ghe|NONE
+22-0716|Dễ nhầm|tự soạn|cất riêng|viết tắt|tỷ giá won hôm nay >> giá như hôm qua mk đi|NONE
+22-0717|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> mèo vàng nhà mình đi lạc|NONE
+22-0718|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> Bình nợ mình 1000 đô|DEBT_ADD person=Bình currency=USD
+22-0719|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá euro hôm nay >> ờ lá vàng rơi đầy sân|NONE
+22-0720|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá đô Sing hôm nay >> à giữ giá quá trời|NONE
+22-0721|Hỏi giá|tự soạn|mở|không dấu|tỷ giá euro hôm nay >> con vang 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0722|Hỏi giá|tự soạn|mở|không dấu|vàng miếng bao nhiêu rồi >> con do la My thi sao|PRICE_QUERY kind=fx code=USD
+22-0723|Hỏi giá|tự soạn|mở|không dấu|vàng SJC bao nhiêu rồi >> dau diesel nua|PRICE_QUERY kind=fuel name=dầu diesel
+22-0724|Hỏi giá|tự soạn|mở|thêm từ đệm|vàng SJC bao nhiêu rồi >> ờ hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0725|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá yên Nhật hôm nay >> tăng hay giảm|PRICE_COMPARE
+22-0726|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng SJC bao nhiêu rồi >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0727|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá đô Sing hôm nay >> này giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0728|Hỏi giá|tự soạn|mở|không dấu|vàng 9999 bao nhiêu rồi >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-0729|Hỏi giá|tự soạn|mở|không dấu|tỷ giá yên Nhật hôm nay >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-0730|Hỏi giá|tự soạn|cất riêng|viết tắt|vàng 9999 bao nhiêu rồi >> 1 lượng là bn tiền|PRICE_CALCULATE quantity=1 lượng
+22-0731|Hỏi giá|tự soạn|mở|không dấu|vàng SJC bao nhiêu rồi >> tuan nay cao nhat bao nhieu|PRICE_COMPARE field=max range=week
+22-0732|Hỏi giá|tự soạn|mở|chuẩn|vàng DOJI bao nhiêu rồi >> có nên mua không|ASK reason=no_advice
+22-0733|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng 9999 bao nhiêu rồi >> mai có tăng không|ASK reason=no_forecast
+22-0734|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng DOJI bao nhiêu rồi >> còn baht Thái thì sao >> 1000 baht Thái là bao nhiêu|PRICE_CONVERT code=THB amount=1000
+22-0735|Hỏi giá|tự soạn|mở|chuẩn|vàng SJC bao nhiêu rồi >> vẽ biểu đồ tháng này|ASK
+22-0736|Đổi tiền|tự soạn|mở|chuẩn|50 euro là mấy tiền >> 2 nghìn thì sao|PRICE_CONVERT amount=2000 code=EUR
+22-0737|Đổi tiền|tự soạn|mở|chuẩn|1000 đô Sing là mấy tiền >> còn đô|PRICE_CONVERT code=USD amount=1000
+22-0738|Đổi tiền|tự soạn|cất riêng|chuẩn|2 nghìn nhân dân tệ là mấy tiền >> ngược lại, 1tr2 được bao nhiêu|PRICE_CONVERT vnd=1200000 code=CNY
+22-0739|Đổi tiền|tự soạn|mở|chuẩn|1000 bảng Anh là mấy tiền >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0740|Đổi tiền|tự soạn|mở|chuẩn|100 bảng Anh là mấy tiền >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0741|Đổi tiền|tự soạn|mở|không dấu|đổi 2 nghìn đô Sing ra tiền Việt >> ghi chi khoan do >> la tien khach san|EXPENSE_LABEL label=tiền khách sạn
+22-0742|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 yên Nhật ra tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0743|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 2 nghìn baht Thái ra tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-0744|Đổi tiền|tự soạn|mở|không dấu|đổi 100 đô Sing ra tiền Việt >> Trang muon minh dung 100 do Sing do|DEBT_ADD person=Trang from=converted
+22-0745|Đổi tiền|tự soạn|mở|chuẩn|đổi 2 nghìn yên Nhật ra tiền Việt >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0746|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng 9999 giảm >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0747|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi baht Thái giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0748|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> thêm bảng Anh nữa|PRICE_WATCH_ADD code=GBP
+22-0749|Theo dõi giá|tự soạn|mở|không dấu|theo dõi bảng Anh giúp mình >> bo vang ra|PRICE_WATCH_REMOVE kind=gold
+22-0750|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi euro giúp mình >> gửi lúc 5h chiều nha|PRICE_WATCH_SET time=17:00
+22-0751|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi baht Thái giúp mình >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0752|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi euro giúp mình >> tắt đi|PRICE_WATCH_OFF
+22-0753|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi đô Úc giúp mình >> bot ơi đang theo dõi những gì|PRICE_WATCH_LIST
+22-0754|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi yên Nhật giúp mình >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0755|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Sing giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0756|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi đô Sing giúp mình >> xuống dưới 150 triệu thì báo nhá >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0757|Dễ nhầm|tự soạn|mở|không dấu|giá vàng hôm nay >> mua nua cay vang het 35k|EXPENSE_ADD amount=35000
+22-0758|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá đô la Mỹ hôm nay >> do xang 25k|EXPENSE_ADD label=đổ xăng amount=25000
+22-0759|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 90k|EXPENSE_ADD amount=90000
+22-0760|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Phong đeo nhẫn vàng đẹp ghê|NONE
+22-0761|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá đô Sing hôm nay >> giá như hôm qua mình đi|NONE
+22-0762|Dễ nhầm|tự soạn|mở|viết tắt|tỷ giá nhân dân tệ hôm nay >> mèo vàng nhà mk đi lạc|NONE
+22-0763|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Phong nợ mình 1000 đô|DEBT_ADD person=Phong currency=USD
+22-0764|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá baht Thái hôm nay >> ừm lá vàng rơi đầy sân|NONE
+22-0765|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> giữ giá quá trời|NONE
+22-0766|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá đô Sing hôm nay >> còn vàng DOJI|PRICE_QUERY kind=gold name=vàng DOJI
+22-0767|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá đô hôm nay >> còn đô Sing thì sao|PRICE_QUERY kind=fx code=SGD
+22-0768|Hỏi giá|tự soạn|mở|không dấu|tỷ giá đô la Mỹ hôm nay >> xang E5 nua|PRICE_QUERY kind=fuel name=xăng E5
+22-0769|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0770|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá baht Thái hôm nay >> tăng hay giảm|PRICE_COMPARE
+22-0771|Hỏi giá|tự soạn|cất riêng|không dấu|vàng miếng bao nhiêu rồi >> so voi tuan truoc|PRICE_COMPARE with=last_week
+22-0772|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0773|Hỏi giá|tự soạn|mở|không dấu|tỷ giá won hôm nay >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-0774|Hỏi giá|tự soạn|mở|chuẩn|euro bao nhiêu tiền Việt >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0775|Hỏi giá|tự soạn|cất riêng|viết tắt|tỷ giá đô hôm nay >> nửa cây là bn tiền|PRICE_CALCULATE quantity=nửa cây
+22-0776|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0777|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> có nên mua không|ASK reason=no_advice
+22-0778|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|tỷ giá nhân dân tệ hôm nay >> ừm mai có tăng không|ASK reason=no_forecast
+22-0779|Hỏi giá|tự soạn|cất riêng|viết tắt|tỷ giá nhân dân tệ hôm nay >> còn đô la Mỹ thì sao >> 500 đô la Mỹ là bn|PRICE_CONVERT code=USD amount=500
+22-0780|Hỏi giá|tự soạn|mở|không dấu|tỷ giá baht Thái hôm nay >> ve bieu do thang nay|ASK
+22-0781|Đổi tiền|tự soạn|mở|chuẩn|100 đô Sing bằng bao nhiêu tiền Việt >> 1000 thì sao|PRICE_CONVERT amount=1000 code=SGD
+22-0782|Đổi tiền|tự soạn|mở|chuẩn|1000 bảng Anh bằng bao nhiêu tiền Việt >> còn nhân dân tệ|PRICE_CONVERT code=CNY amount=1000
+22-0783|Đổi tiền|tự soạn|cất riêng|không dấu|2 nghìn won bằng bao nhiêu tiền Việt >> nguoc lai, 35k duoc bao nhieu|PRICE_CONVERT vnd=35000 code=KRW
+22-0784|Đổi tiền|tự soạn|mở|chuẩn|100 yên Nhật bằng bao nhiêu tiền Việt >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0785|Đổi tiền|tự soạn|mở|chuẩn|500 nhân dân tệ bằng bao nhiêu tiền Việt >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0786|Đổi tiền|tự soạn|mở|thêm từ đệm|50 won là mấy tiền >> ghi chi khoản đó >> này là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0787|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn đô Sing là mấy tiền >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0788|Đổi tiền|tự soạn|cất riêng|chuẩn|1000 đô la Mỹ là mấy tiền >> làm tròn thôi|PRICE_CONVERT round=true
+22-0789|Đổi tiền|tự soạn|mở|chuẩn|50 đô la Mỹ là mấy tiền >> Hùng mượn mình đúng 50 đô la Mỹ đó|DEBT_ADD person=Hùng from=converted
+22-0790|Đổi tiền|tự soạn|mở|chuẩn|500 bảng Anh là mấy tiền >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0791|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0792|Theo dõi giá|tự soạn|cất riêng|không dấu|báo mình khi vàng nhẫn giảm >> len tren 27 nghin thi bao|PRICE_ALERT_SET above=27000
+22-0793|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> thêm nhân dân tệ nữa|PRICE_WATCH_ADD code=CNY
+22-0794|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng miếng giảm >> bỏ vàng ra nghen|PRICE_WATCH_REMOVE kind=gold
+22-0795|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> gửi lúc 6 rưỡi sáng|PRICE_WATCH_SET time=06:30
+22-0796|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng 9999 giảm >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0797|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng DOJI giảm >> à tắt đi|PRICE_WATCH_OFF
+22-0798|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi bảng Anh giúp mình >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-0799|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng DOJI giảm >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0800|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng DOJI giảm >> cuoi tuan khoi gui|PRICE_WATCH_SET weekdays=true
+22-0801|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng DOJI giảm >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0802|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá yên Nhật hôm nay >> mua 5 chỉ vàng hết 1tr2|EXPENSE_ADD amount=1200000
+22-0803|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> đổ xăng 50k|EXPENSE_ADD label=đổ xăng amount=50000
+22-0804|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô hôm nay >> mua áo vàng 200 nghìn|EXPENSE_ADD amount=200000
+22-0805|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> Ngọc đeo nhẫn vàng đẹp ghê|NONE
+22-0806|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá euro hôm nay >> giá như hôm qua mình đi|NONE
+22-0807|Dễ nhầm|tự soạn|mở|viết tắt|tỷ giá won hôm nay >> mèo vàng nhà mk đi lạc|NONE
+22-0808|Dễ nhầm|tự soạn|mở|viết tắt|tỷ giá euro hôm nay >> Sơn nợ mk 500 đô|DEBT_ADD person=Sơn currency=USD
+22-0809|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá won hôm nay >> lá vàng rơi đầy sân|NONE
+22-0810|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> giữ giá quá trời|NONE
+22-0811|Hỏi giá|tự soạn|mở|chuẩn|đô la Mỹ bao nhiêu tiền Việt >> còn vàng 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0812|Hỏi giá|tự soạn|mở|chuẩn|euro bao nhiêu tiền Việt >> còn nhân dân tệ thì sao|PRICE_QUERY kind=fx code=CNY
+22-0813|Hỏi giá|tự soạn|mở|không dấu|nhân dân tệ bao nhiêu tiền Việt >> xang E5 nua|PRICE_QUERY kind=fuel name=xăng E5
+22-0814|Hỏi giá|tự soạn|mở|chuẩn|nhân dân tệ bao nhiêu tiền Việt >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0815|Hỏi giá|tự soạn|cất riêng|chuẩn|bảng Anh bao nhiêu tiền Việt >> tăng hay giảm|PRICE_COMPARE
+22-0816|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|đô la Mỹ bao nhiêu tiền Việt >> ừm so với tuần trước|PRICE_COMPARE with=last_week
+22-0817|Hỏi giá|tự soạn|mở|thêm từ đệm|đô bao nhiêu tiền Việt >> ờ giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0818|Hỏi giá|tự soạn|mở|không dấu|baht Thái bao nhiêu tiền Việt >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-0819|Hỏi giá|tự soạn|mở|không dấu|won bao nhiêu tiền Việt >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-0820|Hỏi giá|tự soạn|cất riêng|chuẩn|won bao nhiêu tiền Việt >> 1 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=1 chỉ
+22-0821|Hỏi giá|tự soạn|mở|chuẩn|baht Thái bao nhiêu tiền Việt >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0822|Hỏi giá|tự soạn|mở|viết tắt|đô la Mỹ bao nhiêu tiền Việt >> có nên mua ko|ASK reason=no_advice
+22-0823|Hỏi giá|tự soạn|cất riêng|chuẩn|euro bao nhiêu tiền Việt >> mai có tăng không|ASK reason=no_forecast
+22-0824|Hỏi giá|tự soạn|cất riêng|chuẩn|nhân dân tệ bao nhiêu tiền Việt >> còn đô la Mỹ thì sao >> 500 đô la Mỹ là bao nhiêu|PRICE_CONVERT code=USD amount=500
+22-0825|Hỏi giá|tự soạn|mở|chuẩn|euro bao nhiêu tiền Việt >> vẽ biểu đồ tháng này|ASK
+22-0826|Đổi tiền|tự soạn|mở|thêm từ đệm|đổi 2 nghìn đô Sing ra tiền Việt >> bot ơi 100 thì sao|PRICE_CONVERT amount=100 code=SGD
+22-0827|Đổi tiền|tự soạn|mở|không dấu|đổi 1000 đô ra tiền Việt >> con nhan dan te|PRICE_CONVERT code=CNY amount=1000
+22-0828|Đổi tiền|tự soạn|cất riêng|viết tắt|đổi 500 đô la Mỹ ra tiền Việt >> ngược lại, 3tr5 dc bn|PRICE_CONVERT vnd=3500000 code=USD
+22-0829|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 đô la Mỹ ra tiền Việt >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0830|Đổi tiền|tự soạn|mở|thêm từ đệm|đổi 2 nghìn đô Úc ra tiền Việt >> ghi chi khoản đó nhá|EXPENSE_ADD from=converted
+22-0831|Đổi tiền|tự soạn|mở|thêm từ đệm|100 baht Thái bằng bao nhiêu tiền Việt >> ghi chi khoản đó nghen >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0832|Đổi tiền|tự soạn|mở|chuẩn|100 baht Thái bằng bao nhiêu tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0833|Đổi tiền|tự soạn|cất riêng|chuẩn|2 nghìn baht Thái bằng bao nhiêu tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-0834|Đổi tiền|tự soạn|mở|không dấu|50 euro bằng bao nhiêu tiền Việt >> Son muon minh dung 50 euro do|DEBT_ADD person=Sơn from=converted
+22-0835|Đổi tiền|tự soạn|mở|chuẩn|đổi 100 yên Nhật ra tiền Việt >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0836|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng DOJI giảm >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0837|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi bảng Anh giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0838|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng miếng giảm >> thêm đô nữa|PRICE_WATCH_ADD code=USD
+22-0839|Theo dõi giá|tự soạn|mở|không dấu|theo dõi euro giúp mình >> bo vang ra|PRICE_WATCH_REMOVE kind=gold
+22-0840|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng 9999 giảm >> gửi lúc 9h30|PRICE_WATCH_SET time=09:30
+22-0841|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng DOJI giảm >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0842|Theo dõi giá|tự soạn|mở|không dấu|theo dõi yên Nhật giúp mình >> tat di|PRICE_WATCH_OFF
+22-0843|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng SJC giảm >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-0844|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng nhẫn giảm >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0845|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi bảng Anh giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0846|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi đô la Mỹ giúp mình >> ờ xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0847|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá bảng Anh hôm nay >> mua 1 chi vang het 60 nghin|EXPENSE_ADD amount=60000
+22-0848|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> đổ xăng 20k|EXPENSE_ADD label=đổ xăng amount=20000
+22-0849|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 120k|EXPENSE_ADD amount=120000
+22-0850|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá won hôm nay >> Minh deo nhan vang dep ghe|NONE
+22-0851|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá nhân dân tệ hôm nay >> giá như hôm qua mình đi|NONE
+22-0852|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Sing hôm nay >> mèo vàng nhà mình đi lạc|NONE
+22-0853|Dễ nhầm|tự soạn|mở|thêm từ đệm|giá vàng hôm nay >> Vy nợ mình 500 đô nhé|DEBT_ADD person=Vy currency=USD
+22-0854|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> lá vàng rơi đầy sân|NONE
+22-0855|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> giữ giá quá trời|NONE
+22-0856|Hỏi giá|tự soạn|mở|chuẩn|giá xăng E5 giờ bao nhiêu >> còn vàng 9999|PRICE_QUERY kind=gold name=vàng 9999
+22-0857|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> còn đô la Mỹ thì sao|PRICE_QUERY kind=fx code=USD
+22-0858|Hỏi giá|tự soạn|mở|chuẩn|giá dầu diesel giờ bao nhiêu >> xăng E5 nữa|PRICE_QUERY kind=fuel name=xăng E5
+22-0859|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0860|Hỏi giá|tự soạn|cất riêng|chuẩn|giá xăng A95 giờ bao nhiêu >> tăng hay giảm|PRICE_COMPARE
+22-0861|Hỏi giá|tự soạn|cất riêng|không dấu|tỷ giá đô Sing hôm nay >> so voi tuan truoc|PRICE_COMPARE with=last_week
+22-0862|Hỏi giá|tự soạn|mở|chuẩn|giá xăng E5 giờ bao nhiêu >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0863|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0864|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0865|Hỏi giá|tự soạn|cất riêng|không dấu|giá dầu diesel giờ bao nhiêu >> 1 luong la bao nhieu tien|PRICE_CALCULATE quantity=1 lượng
+22-0866|Hỏi giá|tự soạn|mở|thêm từ đệm|giá xăng E5 giờ bao nhiêu >> à tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0867|Hỏi giá|tự soạn|mở|chuẩn|giá dầu diesel giờ bao nhiêu >> có nên mua không|ASK reason=no_advice
+22-0868|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá bảng Anh hôm nay >> mai có tăng không|ASK reason=no_forecast
+22-0869|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|giá xăng A95 giờ bao nhiêu >> bot ơi còn euro thì sao >> 500 euro là bao nhiêu|PRICE_CONVERT code=EUR amount=500
+22-0870|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> vẽ biểu đồ tháng này|ASK
+22-0871|Đổi tiền|tự soạn|mở|chuẩn|1000 bảng Anh là mấy tiền >> 50 thì sao|PRICE_CONVERT amount=50 code=GBP
+22-0872|Đổi tiền|tự soạn|mở|chuẩn|50 bảng Anh là mấy tiền >> còn đô|PRICE_CONVERT code=USD amount=50
+22-0873|Đổi tiền|tự soạn|cất riêng|không dấu|500 baht Thái là mấy tiền >> nguoc lai, 2 trieu duoc bao nhieu|PRICE_CONVERT vnd=2000000 code=THB
+22-0874|Đổi tiền|tự soạn|mở|chuẩn|50 nhân dân tệ là mấy tiền >> tính theo giá bán|PRICE_CONVERT side=sell
+22-0875|Đổi tiền|tự soạn|mở|chuẩn|100 đô là mấy tiền >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0876|Đổi tiền|tự soạn|mở|chuẩn|đổi 500 baht Thái ra tiền Việt >> ghi chi khoản đó >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0877|Đổi tiền|tự soạn|mở|chuẩn|đổi 2 nghìn đô Úc ra tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0878|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 2 nghìn đô Sing ra tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-0879|Đổi tiền|tự soạn|mở|chuẩn|đổi 50 yên Nhật ra tiền Việt >> Bình mượn mình đúng 50 yên Nhật đó|DEBT_ADD person=Bình from=converted
+22-0880|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 bảng Anh ra tiền Việt >> nhớ tỷ giá này giùm|NOTE_ADD
+22-0881|Theo dõi giá|tự soạn|mở|không dấu|theo dõi won giúp mình >> xuong duoi 150 trieu thi bao|PRICE_ALERT_SET kind=gold below=150000000
+22-0882|Theo dõi giá|tự soạn|cất riêng|không dấu|theo dõi won giúp mình >> len tren 27 nghin thi bao|PRICE_ALERT_SET above=27000
+22-0883|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> thêm đô la Mỹ nữa|PRICE_WATCH_ADD code=USD
+22-0884|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô giúp mình >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0885|Theo dõi giá|tự soạn|mở|không dấu|thêm giá vàng vào bản tin sáng >> gui luc 7h|PRICE_WATCH_SET time=07:00
+22-0886|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Sing giúp mình >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-0887|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi won giúp mình >> bot ơi tắt đi|PRICE_WATCH_OFF
+22-0888|Theo dõi giá|tự soạn|mở|không dấu|theo dõi won giúp mình >> dang theo doi nhung gi|PRICE_WATCH_LIST
+22-0889|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Sing giúp mình >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0890|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi won giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0891|Theo dõi giá|tự soạn|mở|không dấu|theo dõi đô giúp mình >> xuong duoi 150 trieu thi bao >> à 148 triệu nghen|PRICE_ALERT_SET kind=gold below=148000000
+22-0892|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> mua 2 chỉ vàng hết 75 ngàn|EXPENSE_ADD amount=75000
+22-0893|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô hôm nay >> đổ xăng 70k|EXPENSE_ADD label=đổ xăng amount=70000
+22-0894|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> mua áo vàng 75 ngàn|EXPENSE_ADD amount=75000
+22-0895|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô la Mỹ hôm nay >> Linh đeo nhẫn vàng đẹp ghê|NONE
+22-0896|Dễ nhầm|tự soạn|cất riêng|chuẩn|tỷ giá baht Thái hôm nay >> giá như hôm qua mình đi|NONE
+22-0897|Dễ nhầm|tự soạn|mở|không dấu|tỷ giá đô Úc hôm nay >> meo vang nha minh di lac|NONE
+22-0898|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá yên Nhật hôm nay >> Ngọc nợ mình 50 đô|DEBT_ADD person=Ngọc currency=USD
+22-0899|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> lá vàng rơi đầy sân|NONE
+22-0900|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> còn vàng DOJI|PRICE_QUERY kind=gold name=vàng DOJI
+22-0901|Hỏi giá|tự soạn|mở|chuẩn|giá vàng hôm nay >> còn bảng Anh thì sao|PRICE_QUERY kind=fx code=GBP
+22-0902|Hỏi giá|tự soạn|mở|chuẩn|vàng miếng bao nhiêu rồi >> xăng E5 nữa|PRICE_QUERY kind=fuel name=xăng E5
+22-0903|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá euro hôm nay >> à hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0904|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|tỷ giá đô hôm nay >> ờ tăng hay giảm|PRICE_COMPARE
+22-0905|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng DOJI bao nhiêu rồi >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0906|Hỏi giá|tự soạn|mở|không dấu|vàng 9999 bao nhiêu rồi >> gia mua hay gia ban do|PRICE_EXPLAIN
+22-0907|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0908|Hỏi giá|tự soạn|mở|thêm từ đệm|vàng DOJI bao nhiêu rồi >> à cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0909|Hỏi giá|tự soạn|cất riêng|chuẩn|giá vàng hôm nay >> 1 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=1 chỉ
+22-0910|Hỏi giá|tự soạn|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0911|Hỏi giá|tự soạn|mở|viết tắt|vàng nhẫn bao nhiêu rồi >> có nên mua ko|ASK reason=no_advice
+22-0912|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá yên Nhật hôm nay >> mai có tăng không|ASK reason=no_forecast
+22-0913|Hỏi giá|tự soạn|cất riêng|chuẩn|giá vàng hôm nay >> còn baht Thái thì sao >> 500 baht Thái là bao nhiêu|PRICE_CONVERT code=THB amount=500
+22-0914|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> vẽ biểu đồ tháng này|ASK
+22-0915|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn euro bằng bao nhiêu tiền Việt >> 100 thì sao|PRICE_CONVERT amount=100 code=EUR
+22-0916|Đổi tiền|tự soạn|mở|không dấu|100 euro bằng bao nhiêu tiền Việt >> con bang Anh|PRICE_CONVERT code=GBP amount=100
+22-0917|Đổi tiền|tự soạn|cất riêng|chuẩn|1000 đô Úc bằng bao nhiêu tiền Việt >> ngược lại, 15k được bao nhiêu|PRICE_CONVERT vnd=15000 code=AUD
+22-0918|Đổi tiền|tự soạn|mở|thêm từ đệm|500 won bằng bao nhiêu tiền Việt >> tính theo giá bán nghen|PRICE_CONVERT side=sell
+22-0919|Đổi tiền|tự soạn|mở|không dấu|100 đô la Mỹ bằng bao nhiêu tiền Việt >> ghi chi khoan do|EXPENSE_ADD from=converted
+22-0920|Đổi tiền|tự soạn|mở|không dấu|100 đô Úc là mấy tiền >> ghi chi khoan do >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0921|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn nhân dân tệ là mấy tiền >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0922|Đổi tiền|tự soạn|cất riêng|không dấu|50 đô là mấy tiền >> lam tron thoi|PRICE_CONVERT round=true
+22-0923|Đổi tiền|tự soạn|mở|thêm từ đệm|50 yên Nhật là mấy tiền >> à Minh mượn mình đúng 50 yên Nhật đó|DEBT_ADD person=Minh from=converted
+22-0924|Đổi tiền|tự soạn|mở|thêm từ đệm|100 đô Úc là mấy tiền >> nhớ tỷ giá này giùm nhá|NOTE_ADD
+22-0925|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi euro giúp mình >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-0926|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi đô Úc giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0927|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi yên Nhật giúp mình >> ê thêm đô Sing nữa|PRICE_WATCH_ADD code=SGD
+22-0928|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng 9999 giảm >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0929|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi won giúp mình >> gửi lúc 2h chiều|PRICE_WATCH_SET time=14:00
+22-0930|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng nhẫn giảm >> chi bao khi chenh nhieu|PRICE_WATCH_SET min_change=true
+22-0931|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi đô giúp mình >> ừm tắt đi|PRICE_WATCH_OFF
+22-0932|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng 9999 giảm >> ờ đang theo dõi những gì|PRICE_WATCH_LIST
+22-0933|Theo dõi giá|tự soạn|mở|không dấu|theo dõi bảng Anh giúp mình >> bao mot lan roi thoi|PRICE_ALERT_SET once=true
+22-0934|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng miếng giảm >> cuối tuần khỏi gửi nhe|PRICE_WATCH_SET weekdays=true
+22-0935|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng SJC giảm >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-0936|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua 1 lượng vàng hết 3tr5|EXPENSE_ADD amount=3500000
+22-0937|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> đổ xăng 65k|EXPENSE_ADD label=đổ xăng amount=65000
+22-0938|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 60 nghìn|EXPENSE_ADD amount=60000
+22-0939|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Thảo đeo nhẫn vàng đẹp ghê|NONE
+22-0940|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tỷ giá yên Nhật hôm nay >> bot ơi giá như hôm qua mình đi|NONE
+22-0941|Dễ nhầm|tự soạn|mở|không dấu|giá vàng hôm nay >> Thao no minh 2 nghin do|DEBT_ADD person=Thảo currency=USD
+22-0942|Hỏi giá|tự soạn|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> còn vàng DOJI|PRICE_QUERY kind=gold name=vàng DOJI
+22-0943|Hỏi giá|tự soạn|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> còn đô thì sao|PRICE_QUERY kind=fx code=USD
+22-0944|Hỏi giá|tự soạn|mở|chuẩn|vàng DOJI bao nhiêu rồi >> xăng A95 nữa|PRICE_QUERY kind=fuel name=xăng A95
+22-0945|Hỏi giá|tự soạn|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0946|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá đô la Mỹ hôm nay >> tăng hay giảm|PRICE_COMPARE
+22-0947|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá đô la Mỹ hôm nay >> so với tuần trước|PRICE_COMPARE with=last_week
+22-0948|Hỏi giá|tự soạn|mở|không dấu|vàng SJC bao nhiêu rồi >> gia mua hay gia ban do|PRICE_EXPLAIN
+22-0949|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá đô hôm nay >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0950|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0951|Hỏi giá|tự soạn|cất riêng|không dấu|vàng nhẫn bao nhiêu rồi >> 5 chi la bao nhieu tien|PRICE_CALCULATE quantity=5 chỉ
+22-0952|Hỏi giá|tự soạn|mở|viết tắt|tỷ giá yên Nhật hôm nay >> tuần này cao nhất bn|PRICE_COMPARE field=max range=week
+22-0953|Hỏi giá|tự soạn|mở|không dấu|tỷ giá baht Thái hôm nay >> co nen mua khong|ASK reason=no_advice
+22-0954|Hỏi giá|tự soạn|cất riêng|chuẩn|tỷ giá euro hôm nay >> mai có tăng không|ASK reason=no_forecast
+22-0955|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|vàng miếng bao nhiêu rồi >> à còn euro thì sao >> 1000 euro là bao nhiêu nha|PRICE_CONVERT code=EUR amount=1000
+22-0956|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá yên Nhật hôm nay >> bot ơi vẽ biểu đồ tháng này|ASK
+22-0957|Đổi tiền|tự soạn|mở|không dấu|đổi 500 euro ra tiền Việt >> 100 thi sao|PRICE_CONVERT amount=100 code=EUR
+22-0958|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 yên Nhật ra tiền Việt >> còn baht Thái|PRICE_CONVERT code=THB amount=1000
+22-0959|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 2 nghìn đô Úc ra tiền Việt >> ngược lại, 90k được bao nhiêu|PRICE_CONVERT vnd=90000 code=AUD
+22-0960|Đổi tiền|tự soạn|mở|không dấu|đổi 2 nghìn baht Thái ra tiền Việt >> tinh theo gia ban|PRICE_CONVERT side=sell
+22-0961|Đổi tiền|tự soạn|mở|chuẩn|đổi 50 đô ra tiền Việt >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-0962|Đổi tiền|tự soạn|mở|chuẩn|50 bảng Anh bằng bao nhiêu tiền Việt >> ghi chi khoản đó >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-0963|Đổi tiền|tự soạn|mở|chuẩn|50 nhân dân tệ bằng bao nhiêu tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-0964|Đổi tiền|tự soạn|cất riêng|chuẩn|50 đô bằng bao nhiêu tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-0965|Đổi tiền|tự soạn|mở|chuẩn|1000 đô bằng bao nhiêu tiền Việt >> Mai mượn mình đúng 1000 đô đó|DEBT_ADD person=Mai from=converted
+22-0966|Đổi tiền|tự soạn|mở|thêm từ đệm|1000 bảng Anh bằng bao nhiêu tiền Việt >> ừm nhớ tỷ giá này giùm|NOTE_ADD
+22-0967|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi yên Nhật giúp mình >> xuống dưới 150 triệu thì báo nha|PRICE_ALERT_SET kind=gold below=150000000
+22-0968|Theo dõi giá|tự soạn|cất riêng|thêm từ đệm|theo dõi nhân dân tệ giúp mình >> ê lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-0969|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> thêm đô nữa|PRICE_WATCH_ADD code=USD
+22-0970|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng DOJI giảm >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-0971|Theo dõi giá|tự soạn|mở|chuẩn|mỗi sáng gửi giá vàng >> gửi lúc 8h tối|PRICE_WATCH_SET time=20:00
+22-0972|Theo dõi giá|tự soạn|mở|không dấu|theo dõi won giúp mình >> chi bao khi chenh nhieu|PRICE_WATCH_SET min_change=true
+22-0973|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng 9999 giảm >> tắt đi|PRICE_WATCH_OFF
+22-0974|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi baht Thái giúp mình >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-0975|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô giúp mình >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-0976|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi baht Thái giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-0977|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi won giúp mình >> xuống dưới 150 triệu thì báo >> à 148 triệu nghen|PRICE_ALERT_SET kind=gold below=148000000
+22-0978|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô la Mỹ hôm nay >> mua nửa cây vàng hết 90k|EXPENSE_ADD amount=90000
+22-0979|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô la Mỹ hôm nay >> đổ xăng 20k|EXPENSE_ADD label=đổ xăng amount=20000
+22-0980|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> mua áo vàng 500k|EXPENSE_ADD amount=500000
+22-0981|Dễ nhầm|tự soạn|mở|thêm từ đệm|tỷ giá yên Nhật hôm nay >> à Quân đeo nhẫn vàng đẹp ghê|NONE
+22-0982|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> Sơn nợ mình 100 đô|DEBT_ADD person=Sơn currency=USD
+22-0983|Hỏi giá|tự soạn|mở|không dấu|tỷ giá euro hôm nay >> con vang nhan|PRICE_QUERY kind=gold name=vàng nhẫn
+22-0984|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> còn yên Nhật thì sao|PRICE_QUERY kind=fx code=JPY
+22-0985|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> dầu diesel nữa|PRICE_QUERY kind=fuel name=dầu diesel
+22-0986|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá yên Nhật hôm nay >> hôm qua bao nhiêu|PRICE_QUERY date=yesterday
+22-0987|Hỏi giá|tự soạn|cất riêng|chuẩn|đô bao nhiêu tiền Việt >> tăng hay giảm|PRICE_COMPARE
+22-0988|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|tỷ giá đô hôm nay >> à so với tuần trước|PRICE_COMPARE with=last_week
+22-0989|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá euro hôm nay >> ờ giá mua hay giá bán đó|PRICE_EXPLAIN
+22-0990|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá đô Úc hôm nay >> lấy từ nguồn nào vậy|PRICE_EXPLAIN field=source
+22-0991|Hỏi giá|tự soạn|mở|chuẩn|nhân dân tệ bao nhiêu tiền Việt >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-0992|Hỏi giá|tự soạn|cất riêng|viết tắt|tỷ giá baht Thái hôm nay >> 5 chỉ là bn tiền|PRICE_CALCULATE quantity=5 chỉ
+22-0993|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-0994|Hỏi giá|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> có nên mua không|ASK reason=no_advice
+22-0995|Hỏi giá|tự soạn|cất riêng|không dấu|tỷ giá đô Sing hôm nay >> mai co tang khong|ASK reason=no_forecast
+22-0996|Hỏi giá|tự soạn|cất riêng|thêm từ đệm|tỷ giá won hôm nay >> còn euro thì sao >> 100 euro là bao nhiêu nhá|PRICE_CONVERT code=EUR amount=100
+22-0997|Hỏi giá|tự soạn|mở|không dấu|tỷ giá đô Sing hôm nay >> ve bieu do thang nay|ASK
+22-0998|Đổi tiền|tự soạn|mở|thêm từ đệm|1000 đô Úc là mấy tiền >> ê 500 thì sao|PRICE_CONVERT amount=500 code=AUD
+22-0999|Đổi tiền|tự soạn|mở|chuẩn|1000 yên Nhật là mấy tiền >> còn đô|PRICE_CONVERT code=USD amount=1000
+22-1000|Đổi tiền|tự soạn|cất riêng|chuẩn|500 đô Sing là mấy tiền >> ngược lại, 120k được bao nhiêu|PRICE_CONVERT vnd=120000 code=SGD
+22-1001|Đổi tiền|tự soạn|mở|chuẩn|1000 đô Sing là mấy tiền >> tính theo giá bán|PRICE_CONVERT side=sell
+22-1002|Đổi tiền|tự soạn|mở|thêm từ đệm|2 nghìn đô Sing là mấy tiền >> ghi chi khoản đó giúp mình|EXPENSE_ADD from=converted
+22-1003|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 đô ra tiền Việt >> ghi chi khoản đó >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-1004|Đổi tiền|tự soạn|mở|chuẩn|đổi 1000 baht Thái ra tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-1005|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 2 nghìn euro ra tiền Việt >> làm tròn thôi|PRICE_CONVERT round=true
+22-1006|Đổi tiền|tự soạn|mở|chuẩn|đổi 50 yên Nhật ra tiền Việt >> Vy mượn mình đúng 50 yên Nhật đó|DEBT_ADD person=Vy from=converted
+22-1007|Đổi tiền|tự soạn|mở|không dấu|1000 bảng Anh là mấy tiền >> nho ty gia nay gium|NOTE_ADD
+22-1008|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng miếng giảm >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-1009|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi đô giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-1010|Theo dõi giá|tự soạn|mở|không dấu|báo mình khi vàng DOJI giảm >> them baht Thai nua|PRICE_WATCH_ADD code=THB
+22-1011|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-1012|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng nhẫn giảm >> bot ơi gửi lúc 11h trưa|PRICE_WATCH_SET time=11:00
+22-1013|Theo dõi giá|tự soạn|mở|không dấu|theo dõi đô la Mỹ giúp mình >> chi bao khi chenh nhieu|PRICE_WATCH_SET min_change=true
+22-1014|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> tắt đi|PRICE_WATCH_OFF
+22-1015|Theo dõi giá|tự soạn|mở|chuẩn|báo mình khi vàng nhẫn giảm >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-1016|Theo dõi giá|tự soạn|mở|viết tắt|theo dõi euro giúp mình >> báo một lần r thôi|PRICE_ALERT_SET once=true
+22-1017|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi yên Nhật giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-1018|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi yên Nhật giúp mình >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000
+22-1019|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá yên Nhật hôm nay >> mua nửa cây vàng hết 75 ngàn|EXPENSE_ADD amount=75000
+22-1020|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> đổ xăng 30 ngàn|EXPENSE_ADD label=đổ xăng amount=30000
+22-1021|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Sing hôm nay >> mua áo vàng 35k|EXPENSE_ADD amount=35000
+22-1022|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> Hoa đeo nhẫn vàng đẹp ghê|NONE
+22-1023|Dễ nhầm|tự soạn|mở|chuẩn|giá vàng hôm nay >> Lan nợ mình 100 đô|DEBT_ADD person=Lan currency=USD
+22-1024|Hỏi giá|tự soạn|mở|thêm từ đệm|euro bao nhiêu tiền Việt >> à còn vàng nhẫn|PRICE_QUERY kind=gold name=vàng nhẫn
+22-1025|Hỏi giá|tự soạn|mở|chuẩn|euro bao nhiêu tiền Việt >> còn đô thì sao|PRICE_QUERY kind=fx code=USD
+22-1026|Hỏi giá|tự soạn|mở|chuẩn|euro bao nhiêu tiền Việt >> xăng E5 nữa|PRICE_QUERY kind=fuel name=xăng E5
+22-1027|Hỏi giá|tự soạn|mở|viết tắt|won bao nhiêu tiền Việt >> hôm qua bn|PRICE_QUERY date=yesterday
+22-1028|Hỏi giá|tự soạn|cất riêng|chuẩn|đô Úc bao nhiêu tiền Việt >> tăng hay giảm|PRICE_COMPARE
+22-1029|Hỏi giá|tự soạn|cất riêng|không dấu|yên Nhật bao nhiêu tiền Việt >> so voi tuan truoc|PRICE_COMPARE with=last_week
+22-1030|Hỏi giá|tự soạn|mở|chuẩn|yên Nhật bao nhiêu tiền Việt >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-1031|Hỏi giá|tự soạn|mở|không dấu|yên Nhật bao nhiêu tiền Việt >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-1032|Hỏi giá|tự soạn|mở|chuẩn|đô bao nhiêu tiền Việt >> cập nhật lúc mấy giờ|PRICE_EXPLAIN field=time
+22-1033|Hỏi giá|tự soạn|cất riêng|chuẩn|giá dầu diesel giờ bao nhiêu >> 1 chỉ là bao nhiêu tiền|PRICE_CALCULATE quantity=1 chỉ
+22-1034|Hỏi giá|tự soạn|mở|không dấu|bảng Anh bao nhiêu tiền Việt >> tuan nay cao nhat bao nhieu|PRICE_COMPARE field=max range=week
+22-1035|Hỏi giá|tự soạn|mở|chuẩn|đô Sing bao nhiêu tiền Việt >> có nên mua không|ASK reason=no_advice
+22-1036|Hỏi giá|tự soạn|cất riêng|chuẩn|giá dầu diesel giờ bao nhiêu >> mai có tăng không|ASK reason=no_forecast
+22-1037|Hỏi giá|tự soạn|cất riêng|không dấu|đô la Mỹ bao nhiêu tiền Việt >> con do Uc thi sao >> 2 nghìn đô Úc là bn|PRICE_CONVERT code=AUD amount=2000
+22-1038|Hỏi giá|tự soạn|mở|thêm từ đệm|baht Thái bao nhiêu tiền Việt >> ê vẽ biểu đồ tháng này|ASK
+22-1039|Đổi tiền|tự soạn|mở|không dấu|500 nhân dân tệ bằng bao nhiêu tiền Việt >> 100 thi sao|PRICE_CONVERT amount=100 code=CNY
+22-1040|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn đô bằng bao nhiêu tiền Việt >> còn euro|PRICE_CONVERT code=EUR amount=2000
+22-1041|Đổi tiền|tự soạn|cất riêng|chuẩn|1000 đô Úc bằng bao nhiêu tiền Việt >> ngược lại, 2 triệu được bao nhiêu|PRICE_CONVERT vnd=2000000 code=AUD
+22-1042|Đổi tiền|tự soạn|mở|chuẩn|500 đô Úc bằng bao nhiêu tiền Việt >> tính theo giá bán|PRICE_CONVERT side=sell
+22-1043|Đổi tiền|tự soạn|mở|chuẩn|1000 đô la Mỹ bằng bao nhiêu tiền Việt >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-1044|Đổi tiền|tự soạn|mở|không dấu|1000 đô Sing là mấy tiền >> ghi chi khoản đó >> la tien khach san|EXPENSE_LABEL label=tiền khách sạn
+22-1045|Đổi tiền|tự soạn|mở|chuẩn|100 đô la Mỹ là mấy tiền >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-1046|Đổi tiền|tự soạn|cất riêng|không dấu|2 nghìn won là mấy tiền >> lam tron thoi|PRICE_CONVERT round=true
+22-1047|Đổi tiền|tự soạn|mở|viết tắt|500 yên Nhật là mấy tiền >> Hùng mượn mk đúng 500 yên Nhật đó|DEBT_ADD person=Hùng from=converted
+22-1048|Đổi tiền|tự soạn|mở|chuẩn|500 đô Sing là mấy tiền >> nhớ tỷ giá này giùm|NOTE_ADD
+22-1049|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi bảng Anh giúp mình >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-1050|Theo dõi giá|tự soạn|cất riêng|chuẩn|báo mình khi vàng DOJI giảm >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-1051|Theo dõi giá|tự soạn|mở|chuẩn|thêm giá vàng vào bản tin sáng >> thêm baht Thái nữa|PRICE_WATCH_ADD code=THB
+22-1052|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Sing giúp mình >> bỏ vàng ra|PRICE_WATCH_REMOVE kind=gold
+22-1053|Theo dõi giá|tự soạn|mở|không dấu|thêm giá vàng vào bản tin sáng >> gui luc 8h sang|PRICE_WATCH_SET time=08:00
+22-1054|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi bảng Anh giúp mình >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-1055|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Sing giúp mình >> tắt đi|PRICE_WATCH_OFF
+22-1056|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Sing giúp mình >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-1057|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi baht Thái giúp mình >> báo một lần rồi thôi|PRICE_ALERT_SET once=true
+22-1058|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô la Mỹ giúp mình >> cuối tuần khỏi gửi|PRICE_WATCH_SET weekdays=true
+22-1059|Theo dõi giá|tự soạn|mở|không dấu|theo dõi đô Úc giúp mình >> xuống dưới 150 triệu thì báo >> a 148 trieu|PRICE_ALERT_SET kind=gold below=148000000
+22-1060|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá đô Sing hôm nay >> mua 5 chỉ vàng hết 15k|EXPENSE_ADD amount=15000
+22-1061|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá baht Thái hôm nay >> đổ xăng 50k|EXPENSE_ADD label=đổ xăng amount=50000
+22-1062|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá bảng Anh hôm nay >> mua áo vàng 200 nghìn|EXPENSE_ADD amount=200000
+22-1063|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá euro hôm nay >> Tuấn đeo nhẫn vàng đẹp ghê|NONE
+22-1064|Dễ nhầm|tự soạn|mở|chuẩn|tỷ giá nhân dân tệ hôm nay >> Thảo nợ mình 50 đô|DEBT_ADD person=Thảo currency=USD
+22-1065|Hỏi giá|tự soạn|mở|thêm từ đệm|giá dầu diesel giờ bao nhiêu >> ừm còn vàng nhẫn|PRICE_QUERY kind=gold name=vàng nhẫn
+22-1066|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> còn yên Nhật thì sao|PRICE_QUERY kind=fx code=JPY
+22-1067|Hỏi giá|tự soạn|mở|chuẩn|vàng DOJI bao nhiêu rồi >> xăng E5 nữa|PRICE_QUERY kind=fuel name=xăng E5
+22-1068|Hỏi giá|tự soạn|mở|không dấu|giá dầu diesel giờ bao nhiêu >> hom qua bao nhieu|PRICE_QUERY date=yesterday
+22-1069|Hỏi giá|tự soạn|cất riêng|chuẩn|vàng miếng bao nhiêu rồi >> tăng hay giảm|PRICE_COMPARE
+22-1070|Hỏi giá|tự soạn|cất riêng|viết tắt|tỷ giá đô Úc hôm nay >> so vs tuần trước|PRICE_COMPARE with=last_week
+22-1071|Hỏi giá|tự soạn|mở|chuẩn|vàng nhẫn bao nhiêu rồi >> giá mua hay giá bán đó|PRICE_EXPLAIN
+22-1072|Hỏi giá|tự soạn|mở|không dấu|giá dầu diesel giờ bao nhiêu >> lay tu nguon nao vay|PRICE_EXPLAIN field=source
+22-1073|Hỏi giá|tự soạn|mở|không dấu|giá dầu diesel giờ bao nhiêu >> cap nhat luc may gio|PRICE_EXPLAIN field=time
+22-1074|Hỏi giá|tự soạn|cất riêng|viết tắt|vàng 9999 bao nhiêu rồi >> nửa cây là bn tiền|PRICE_CALCULATE quantity=nửa cây
+22-1075|Hỏi giá|tự soạn|mở|chuẩn|giá dầu diesel giờ bao nhiêu >> tuần này cao nhất bao nhiêu|PRICE_COMPARE field=max range=week
+22-1076|Hỏi giá|tự soạn|mở|thêm từ đệm|tỷ giá đô hôm nay >> bot ơi có nên mua không|ASK reason=no_advice
+22-1077|Hỏi giá|tự soạn|cất riêng|chuẩn|bảng Anh bao nhiêu tiền Việt >> mai có tăng không|ASK reason=no_forecast
+22-1078|Hỏi giá|tự soạn|cất riêng|không dấu|giá dầu diesel giờ bao nhiêu >> con bang Anh thi sao >> 50 bang Anh la bao nhieu|PRICE_CONVERT code=GBP amount=50
+22-1079|Hỏi giá|tự soạn|mở|chuẩn|giá xăng A95 giờ bao nhiêu >> vẽ biểu đồ tháng này|ASK
+22-1080|Đổi tiền|tự soạn|mở|chuẩn|đổi 100 đô ra tiền Việt >> 500 thì sao|PRICE_CONVERT amount=500 code=USD
+22-1081|Đổi tiền|tự soạn|mở|chuẩn|đổi 50 euro ra tiền Việt >> còn đô|PRICE_CONVERT code=USD amount=50
+22-1082|Đổi tiền|tự soạn|cất riêng|chuẩn|đổi 500 đô Sing ra tiền Việt >> ngược lại, 50k được bao nhiêu|PRICE_CONVERT vnd=50000 code=SGD
+22-1083|Đổi tiền|tự soạn|mở|không dấu|đổi 50 đô ra tiền Việt >> tinh theo gia ban|PRICE_CONVERT side=sell
+22-1084|Đổi tiền|tự soạn|mở|chuẩn|đổi 2 nghìn yên Nhật ra tiền Việt >> ghi chi khoản đó|EXPENSE_ADD from=converted
+22-1085|Đổi tiền|tự soạn|mở|không dấu|1000 nhân dân tệ bằng bao nhiêu tiền Việt >> ghi chi khoan do >> là tiền khách sạn|EXPENSE_LABEL label=tiền khách sạn
+22-1086|Đổi tiền|tự soạn|mở|chuẩn|2 nghìn nhân dân tệ bằng bao nhiêu tiền Việt >> ghi vào ví du lịch|EXPENSE_ADD wallet=ví du lịch
+22-1087|Đổi tiền|tự soạn|cất riêng|không dấu|1000 đô la Mỹ bằng bao nhiêu tiền Việt >> lam tron thoi|PRICE_CONVERT round=true
+22-1088|Đổi tiền|tự soạn|mở|không dấu|1000 đô bằng bao nhiêu tiền Việt >> Nam muon minh dung 1000 do do|DEBT_ADD person=Nam from=converted
+22-1089|Đổi tiền|tự soạn|mở|thêm từ đệm|100 đô Úc bằng bao nhiêu tiền Việt >> nhớ tỷ giá này giùm nhe|NOTE_ADD
+22-1090|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi nhân dân tệ giúp mình >> xuống dưới 150 triệu thì báo|PRICE_ALERT_SET kind=gold below=150000000
+22-1091|Theo dõi giá|tự soạn|cất riêng|chuẩn|theo dõi yên Nhật giúp mình >> lên trên 27 nghìn thì báo|PRICE_ALERT_SET above=27000
+22-1092|Theo dõi giá|tự soạn|mở|không dấu|theo dõi yên Nhật giúp mình >> them baht Thai nua|PRICE_WATCH_ADD code=THB
+22-1093|Theo dõi giá|tự soạn|mở|thêm từ đệm|theo dõi yên Nhật giúp mình >> bỏ vàng ra giùm cái|PRICE_WATCH_REMOVE kind=gold
+22-1094|Theo dõi giá|tự soạn|mở|không dấu|theo dõi won giúp mình >> gui luc 8h sang|PRICE_WATCH_SET time=08:00
+22-1095|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô Úc giúp mình >> chỉ báo khi chênh nhiều|PRICE_WATCH_SET min_change=true
+22-1096|Theo dõi giá|tự soạn|mở|không dấu|theo dõi nhân dân tệ giúp mình >> tat di|PRICE_WATCH_OFF
+22-1097|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi đô giúp mình >> đang theo dõi những gì|PRICE_WATCH_LIST
+22-1098|Theo dõi giá|tự soạn|mở|viết tắt|theo dõi đô Úc giúp mình >> báo một lần r thôi|PRICE_ALERT_SET once=true
+22-1099|Theo dõi giá|tự soạn|mở|thêm từ đệm|báo mình khi vàng SJC giảm >> cuối tuần khỏi gửi nha|PRICE_WATCH_SET weekdays=true
+22-1100|Theo dõi giá|tự soạn|mở|chuẩn|theo dõi euro giúp mình >> xuống dưới 150 triệu thì báo >> à 148 triệu|PRICE_ALERT_SET kind=gold below=148000000

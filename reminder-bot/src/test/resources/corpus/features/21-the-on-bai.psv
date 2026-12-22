@@ -1,0 +1,1102 @@
+# 21 · Thẻ ôn bài. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+21-0001|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 1945 = năm độc lập >> bánh kếp là gì|ASK
+21-0002|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ deadline = hạn chót >> Anh ấy vẫn còn đang học bài ở lớp.|NONE
+21-0003|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: schedule = lịch trình >> làm ơn cho tôi biết định nghĩa của nhà|ASK
+21-0004|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: schedule = lịch trình >> Anh ấy là sinh viên của trường đại học này.|NONE
+21-0005|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Anh >> 1945 = năm độc lập >> trò đùa nghĩa là gì|ASK
+21-0006|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: 1945 = năm độc lập >> Nói tiếng Anh với tôi đi.|NONE
+21-0007|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 1945 = năm độc lập >> piramid là gì|ASK
+21-0008|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ apple = quả táo >> Chúng tôi bước vào lớp học.|NONE
+21-0009|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: although = mặc dù >> gửi cho tôi mô tả của iron fist trên netflix|ASK
+21-0010|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: deadline = hạn chót >> Tôi thường nghe thấy cậu ta nói tiếng Anh.|NONE
+21-0011|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Anh >> although = mặc dù >> định nghĩa xy|ASK
+21-0012|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: 1945 = năm độc lập >> Tôi hy vọng rằng hôm nay bạn đã học được điều gì đó mới mẻ.|NONE
+21-0013|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm thẻ quite = khá là >> tôi muốn biết mô tả về xe hơi|ASK
+21-0014|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: 水 = nước >> Tom chẳng bao giờ nghe giáo viên cả.|NONE
+21-0015|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: schedule = lịch trình >> nói tôi nghe|ASK
+21-0016|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Anh >> 水 = nước >> Tôi và Tom thường nói chuyện với nhau trên xe bus trên đường tới trường.|NONE
+21-0017|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Anh >> environment = môi trường >> định nghĩa schadenfraude|ASK
+21-0018|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ umbrella = cái ô >> Anh ta nghỉ học lúc học năm nhất đại học.|NONE
+21-0019|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: apple = quả táo >> vui lòng xác định văn bản|ASK
+21-0020|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm thẻ H2SO4 = axit sunfuric >> Cô ấy nghỉ học.|NONE
+21-0021|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ xin chào = 안녕하세요 >> định nghĩa của cạn lời là gì|ASK
+21-0022|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ apple = quả táo >> Tom nói với mẹ là cậu ta sẽ học sau bữa tối.|NONE
+21-0023|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: borrow = mượn >> iphone mới nhất|ASK
+21-0024|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> umbrella = cái ô >> Tom tới Paris để học tiếng Pháp.|NONE
+21-0025|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|học từ mới: 水 = nước >> uber là gì|ASK
+21-0026|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: although = mặc dù >> Tôi ghét làm bài tập về nhà.|NONE
+21-0027|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: apple = quả táo >> nghĩa của từ thánh thiện là gì|ASK
+21-0028|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ xin chào = 안녕하세요 >> Tôi ghét đi học.|NONE
+21-0029|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ environment = môi trường >> olly nói cho tôi biết về nó|ASK
+21-0030|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: umbrella = cái ô >> Cô ấy cũng học tiếng Trung Quốc.|NONE
+21-0031|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: xin chào = 안녕하세요 >> cho tôi thông số kỹ thuật về siêu xe bugatti|ASK
+21-0032|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> xin chào = 안녕하세요 >> Tom và Mary nói rằng họ mong John sẽ giúp họ làm bài tập về nhà.|NONE
+21-0033|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: borrow = mượn >> nghĩa của từ|ASK
+21-0034|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> umbrella = cái ô >> Tôi nghe thấy Tom ngáy trong giờ học.|NONE
+21-0035|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: schedule = lịch trình >> định nghĩa tình yêu|ASK
+21-0036|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 水 = nước >> Tom đã về thẳng nhà sau khi tan học.|NONE
+21-0037|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ borrow = mượn >> định nghĩa của problematic là gì|ASK
+21-0038|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ borrow = mượn >> Tôi không học trong hai ngày.|NONE
+21-0039|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Anh >> although = mặc dù >> mô tả cái ghế là gì|ASK
+21-0040|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ umbrella = cái ô >> Học chăm chỉ thì bạn mới có thể vượt qua kỳ thi.|NONE
+21-0041|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: schedule = lịch trình >> một thứ gì đó|ASK
+21-0042|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|học từ mới: schedule = lịch trình >> Đây là bạn tôi tên Rachel, chúng tôi học trường trung học với nhau.|NONE
+21-0043|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: schedule = lịch trình >> từ nghĩa là gì|ASK
+21-0044|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ Triết >> although = mặc dù >> Tôi ghét trường học.|NONE
+21-0045|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: umbrella = cái ô >> ý nghĩa từ ultra|ASK
+21-0046|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm thẻ schedule = lịch trình >> Nó học nhiều để vượt qua kỳ thi thành công.|NONE
+21-0047|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|học từ mới: umbrella = cái ô >> cho tôi biết định nghĩa cồng kềnh|ASK
+21-0048|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ deadline = hạn chót >> Tôi chẳng học được gì từ thầy giáo đó cả.|NONE
+21-0049|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 1945 = năm độc lập >> bạn có thể cho tôi một số ý tưởng về vũ trường được không|ASK
+21-0050|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: xin chào = 안녕하세요 >> Chúng tôi đã làm bài tập về nhà của chúng tôi.|NONE
+21-0051|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: environment = môi trường >> khuôn mặt đẹp trai của jon snow trông như thế nào|ASK
+21-0052|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 水 = nước >> Tom đã làm bài tập về nhà môn tiếng Pháp.|NONE
+21-0053|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 水 = nước >> định nghĩa của bàn tiệc buffet là gì|ASK
+21-0054|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: environment = môi trường >> Tôi cần đến cửa hàng và mua sách vở cho năm học mới.|NONE
+21-0055|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Hóa 12 >> deadline = hạn chót >> từ này nghĩa là gì|ASK
+21-0056|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 水 = nước >> Tôi phải học nhiều hơn.|NONE
+21-0057|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 水 = nước >> olly miêu tả vòng tròn cây trồng là gì|ASK
+21-0058|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: quite = khá là >> Tôi có thể đi bộ đến trường trong vòng nửa tiếng.|NONE
+21-0059|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ quite = khá là >> tôi sử dụng formidable trong một câu|ASK
+21-0060|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ 1945 = năm độc lập >> Tôi cứ nghĩ là bạn thích học những điều mới cơ.|NONE
+21-0061|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: quite = khá là >> xác định thất thường|ASK
+21-0062|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ H2SO4 = axit sunfuric >> Anh ấy biết nói tiếng Anh, cả tiễng Pháp nữa.|NONE
+21-0063|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: apple = quả táo >> problematic nghĩa là gì|ASK
+21-0064|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ lịch sử >> schedule = lịch trình >> Tôi có nhiều bài tập cần phải làm.|NONE
+21-0065|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ although = mặc dù >> miêu tả lăng bác|ASK
+21-0066|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> umbrella = cái ô >> Cô ấy đã hỏi tôi một câu hỏi về toán học.|NONE
+21-0067|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: borrow = mượn >> quả chuối là gì|ASK
+21-0068|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 水 = nước >> Anh ấy nói tiếng Anh trôi chảy.|NONE
+21-0069|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: environment = môi trường >> con voi trông như thế nào|ASK
+21-0070|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> H2SO4 = axit sunfuric >> Tôi chưa quyết định được là nên đi học đại học hay đi tìm việc.|NONE
+21-0071|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 1945 = năm độc lập >> bạn vui lòng miêu tả về iphone bảy|ASK
+21-0072|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|học từ mới: environment = môi trường >> Chị ấy đã học tiếng Việt lại học cả tiếng Anh nữa.|NONE
+21-0073|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: apple = quả táo >> đá là cái gì|ASK
+21-0074|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Hàn >> environment = môi trường >> Tôi rất bận vì tập luyện sau khi tan học.|NONE
+21-0075|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Triết >> deadline = hạn chót >> tôi có thể làm gì với laptop|ASK
+21-0076|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ 1945 = năm độc lập >> Tôi đã bắt đầu học tiếng Trung từ tuần trước|NONE
+21-0077|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 水 = nước >> này xúi giục có nghĩa là gì|ASK
+21-0078|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ borrow = mượn >> Mary đã bảo với Tom rằng cô ấy là một giáo viên.|NONE
+21-0079|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm thẻ 1945 = năm độc lập >> giải thích thu nhập bình quân đầu người|ASK
+21-0080|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ apple = quả táo >> Tôi đã đăng ký một khóa học tiếng Anh.|NONE
+21-0081|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ apple = quả táo >> ý nghĩa của từ nhà|ASK
+21-0082|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> 1945 = năm độc lập >> Tôi đã bắt đầu học tiếng Anh với mục đích là trở thành một giáo viên.|NONE
+21-0083|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: although = mặc dù >> mô tả tai nghe|ASK
+21-0084|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm thẻ 1945 = năm độc lập >> Tôi ghét những người hay trốn học rồi nhờ bạn điểm danh hộ.|NONE
+21-0085|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> điều gì khiến cái gì thành đầu đất|ASK
+21-0086|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> apple = quả táo >> Tôi đã phải học tập một cách chăm chỉ để có thể theo kịp các bạn sinh viên khác.|NONE
+21-0087|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ although = mặc dù >> định nghĩa của vật thể này|ASK
+21-0088|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: although = mặc dù >> Nó giỏi môn sinh vật học.|NONE
+21-0089|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ borrow = mượn >> bạn miêu tả quả bóng như thế noà|ASK
+21-0090|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> quite = khá là >> Chị ấy đi bộ đến trường.|NONE
+21-0091|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ lịch sử >> 水 = nước >> tôi muốn định nghĩa chính xác về trường học|ASK
+21-0092|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> umbrella = cái ô >> Họ thích học tiếng Anh.|NONE
+21-0093|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: environment = môi trường >> tôi cần định nghĩa của máy giặt l. g. mới|ASK
+21-0094|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Hóa 12 >> 水 = nước >> Em trai tôi học tiếng Anh.|NONE
+21-0095|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ environment = môi trường >> cho tôi biết sự thật về sân vận động cần thơ|ASK
+21-0096|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: umbrella = cái ô >> Mẹ tôi cũng là giáo viên.|NONE
+21-0097|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: quite = khá là >> bạn có thể mô tả cho tôi một quả dứa trông như thế nào không|ASK
+21-0098|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm thẻ 水 = nước >> Tôi ghét hóa học|NONE
+21-0099|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm từ: 1945 = năm độc lập >> định nghĩa từ tiểu thuyết|ASK
+21-0100|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm thẻ apple = quả táo >> Tôi được dạy tiếng Anh ở trường.|NONE
+21-0101|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 水 = nước >> nhìn lên chiếc đèn|ASK
+21-0102|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: environment = môi trường >> Học hay không thì tùy bạn.|NONE
+21-0103|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ umbrella = cái ô >> định nghĩa từ|ASK
+21-0104|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> H2SO4 = axit sunfuric >> Anh ta có thể bơi nhanh hơn bất kì nam sinh nào trong lớp.|NONE
+21-0105|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 1945 = năm độc lập >> tôi muốn biết nghĩa của từ word|ASK
+21-0106|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ deadline = hạn chót >> Tôi sẽ đợi bạn ở phía trước của trường.|NONE
+21-0107|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|tạo bộ thẻ tiếng Anh >> 1945 = năm độc lập >> xác định báo thức|ASK
+21-0108|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Anh >> deadline = hạn chót >> Tom có thể nói tiếng anh như người bản ngữ.|NONE
+21-0109|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> định nghĩa của phong phú là gì|ASK
+21-0110|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: deadline = hạn chót >> Chúng ta không có chỗ làm cho bất cứ ai có bằng đại học âm nhạc.|NONE
+21-0111|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Anh >> although = mặc dù >> bạn có thể đinh nghĩa một chiếc ghế không|ASK
+21-0112|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 水 = nước >> Tom đã chờ Mary ở phía trước cổng trường.|NONE
+21-0113|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ IELTS >> schedule = lịch trình >> sử dụng từ này trong một câu|ASK
+21-0114|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|học từ mới: deadline = hạn chót >> Họ đã làm bài tập về nhà của họ.|NONE
+21-0115|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm từ: environment = môi trường >> cái gì xác định một hình tam giác|ASK
+21-0116|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ tiếng Hàn >> apple = quả táo >> Tôi muốn mua một cuốn từ điển rẻ.|NONE
+21-0117|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm từ: borrow = mượn >> cho tôi mô tả về boeing bảy bốn bảy|ASK
+21-0118|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ tiếng Anh >> apple = quả táo >> Anh ấy nói tiếng Anh.|NONE
+21-0119|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: environment = môi trường >> siri khảo sát nghĩa là gì|ASK
+21-0120|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ tiếng Hàn >> deadline = hạn chót >> Chúng ta có trách nhiệm bảo vệ môi trường.|NONE
+21-0121|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: xin chào = 안녕하세요 >> cho tôi định nghĩa của arrow|ASK
+21-0122|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: schedule = lịch trình >> Tôi từng quen anh ta khi còn đi học.|NONE
+21-0123|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 1945 = năm độc lập >> định nghĩa của khôn trước tuổi là gì|ASK
+21-0124|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Triết >> H2SO4 = axit sunfuric >> Tôi đã học tiếng Pháp.|NONE
+21-0125|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: deadline = hạn chót >> định nghĩa sinh vật|ASK
+21-0126|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ quite = khá là >> Tom và tôi thường nói chuyện với nhau trên xe buýt trên đường đến trường.|NONE
+21-0127|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: although = mặc dù >> định nghĩa cái này|ASK
+21-0128|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Hóa 12 >> 水 = nước >> Cô ấy là một người nói tiếng Anh nhuần nhuyễn.|NONE
+21-0129|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: xin chào = 안녕하세요 >> lăng bác trông như thế nào|ASK
+21-0130|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ borrow = mượn >> Tôi cần phải học.|NONE
+21-0131|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ deadline = hạn chót >> googleplex là gì|ASK
+21-0132|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: borrow = mượn >> Chúng ta phải tìm thị trường mới cho những sản phẩm này.|NONE
+21-0133|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Triết >> environment = môi trường >> cho tôi mô tả về phần mềm điện thoại thông minh|ASK
+21-0134|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: schedule = lịch trình >> Tôi học nhầm môn nên bị điểm F.|NONE
+21-0135|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Hàn >> environment = môi trường >> máy tính|ASK
+21-0136|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Triết >> H2SO4 = axit sunfuric >> Tôi sẽ tiếp tục học tiếng Pháp.|NONE
+21-0137|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm thẻ environment = môi trường >> phía tây|ASK
+21-0138|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ deadline = hạn chót >> Tom đã bỏ học.|NONE
+21-0139|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> định nghĩa tình yêu mà không cần gọi thuật ngữ tình yêu|ASK
+21-0140|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: apple = quả táo >> Tôi không ưa việc học.|NONE
+21-0141|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Hàn >> 水 = nước >> thịt đông là gì|ASK
+21-0142|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: deadline = hạn chót >> Mọi người từng nghĩ rằng anh ta là một nhà khoa học thành công.|NONE
+21-0143|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|tạo bộ thẻ tiếng Anh >> 水 = nước >> tra cứu nghĩa của từ này|ASK
+21-0144|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: environment = môi trường >> Anh ấy là một nhà chức trách thực thi pháp luật về hình sự.|NONE
+21-0145|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm thẻ xin chào = 안녕하세요 >> xác định đối tượng này|ASK
+21-0146|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: umbrella = cái ô >> Tôi nói tiếng Anh cổ.|NONE
+21-0147|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 水 = nước >> cho tôi biết định nghĩa của từ áo giáp|ASK
+21-0148|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Anh >> apple = quả táo >> Tôi đã không thể đi đến trường trong vòng một tuần.|NONE
+21-0149|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ apple = quả táo >> mô tả một cái vỏ sò|ASK
+21-0150|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Triết >> H2SO4 = axit sunfuric >> Tôi dùng từ điển khi tôi không hiểu nghĩa của một từ nào đó.|NONE
+21-0151|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ xin chào = 안녕하세요 >> cây phong lữ trông như thế nào|ASK
+21-0152|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ 1945 = năm độc lập >> Tôi đang học đọc chữ Devanagari.|NONE
+21-0153|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ IELTS >> H2SO4 = axit sunfuric >> nghĩa của nhiệt tình|ASK
+21-0154|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Anh >> 水 = nước >> Đó là một bài học dành cho cô ấy.|NONE
+21-0155|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ umbrella = cái ô >> làm thế nào để bạn mô tả một con chuột lang nước|ASK
+21-0156|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ lịch sử >> 1945 = năm độc lập >> Anh ta học tiếng Trung.|NONE
+21-0157|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm từ: xin chào = 안녕하세요 >> định nghĩa của lẫn nhau là gì|ASK
+21-0158|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Hóa 12 >> apple = quả táo >> Tôi không nghĩ vật lý là một môn học thú vị.|NONE
+21-0159|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: borrow = mượn >> bạn có thể miêu tả một xe máy không|ASK
+21-0160|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ tiếng Anh >> 水 = nước >> Anh ta còn vã mồ hôi trên sách học vần.|NONE
+21-0161|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> từ đồng nghĩa|ASK
+21-0162|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: quite = khá là >> Chúng ta học tập chăm chỉ.|NONE
+21-0163|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|học từ mới: H2SO4 = axit sunfuric >> từ orange có nghĩa là gì|ASK
+21-0164|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 水 = nước >> Tôi không biết chút tiếng Anh nào.|NONE
+21-0165|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: although = mặc dù >> ok google ferrari là gì|ASK
+21-0166|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ 水 = nước >> Họ tố cáo anh ấy có mặt trong lớp để gấy náo động.|NONE
+21-0167|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ lịch sử >> 1945 = năm độc lập >> marketing là gì|ASK
+21-0168|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|học từ mới: H2SO4 = axit sunfuric >> Tôi đang học tiếng Việt.|NONE
+21-0169|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Hóa 12 >> 1945 = năm độc lập >> ám ảnh nghĩa là gì|ASK
+21-0170|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ IELTS >> xin chào = 안녕하세요 >> Anh ấy không chỉ biết nói tiếng Anh mà còn cả tiếng Pháp.|NONE
+21-0171|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ 1945 = năm độc lập >> mô tả thiên thần|ASK
+21-0172|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: deadline = hạn chót >> Tôi là một nhà sử học.|NONE
+21-0173|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ borrow = mượn >> hèn mọn|ASK
+21-0174|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: deadline = hạn chót >> Chúng tôi đã ra khỏi lớp nửa tiếng trước.|NONE
+21-0175|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ H2SO4 = axit sunfuric >> bóng rổ là gì|ASK
+21-0176|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Triết >> deadline = hạn chót >> Cô ấy là một sinh viên đại học.|NONE
+21-0177|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: 1945 = năm độc lập >> bắt buộc có nghĩa là gì|ASK
+21-0178|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: 1945 = năm độc lập >> Tôi muốn đi Áo để học âm nhạc.|NONE
+21-0179|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ environment = môi trường >> ý nghĩa của vĩnh viễn|ASK
+21-0180|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: borrow = mượn >> Mary đã làm bài tập về nhà của cô.|NONE
+21-0181|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: H2SO4 = axit sunfuric >> định nghĩa từ vĩnh viễn|ASK
+21-0182|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm từ: schedule = lịch trình >> Tôi phải chuẩn bị cho bài thi tiếng Anh.|NONE
+21-0183|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 水 = nước >> tôi có thể sử dụng từ này chỗ nào|ASK
+21-0184|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ apple = quả táo >> Chúng tôi phải học thuộc lòng cả bài thơ đó.|NONE
+21-0185|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: 1945 = năm độc lập >> định nghĩa máy vi tính|ASK
+21-0186|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Anh >> schedule = lịch trình >> Tôi đã học ở Anh trong vòng sáu tháng khi tôi còn là một học sinh.|NONE
+21-0187|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> mô tả vòng tròn cắt là gì|ASK
+21-0188|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ xin chào = 안녕하세요 >> Emily đang làm bài tập về nhà của cô.|NONE
+21-0189|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Hóa 12 >> deadline = hạn chót >> bạn sẽ mô tả một quả bóng như thế nào|ASK
+21-0190|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ deadline = hạn chót >> Tôi học tiếng Pháp.|NONE
+21-0191|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: deadline = hạn chót >> một đàn cá nghĩa là gì|ASK
+21-0192|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: quite = khá là >> Cha tôi khuyến khích tôi học đàn dương cầm.|NONE
+21-0193|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ xin chào = 안녕하세요 >> trò chơi máy tính là gì|ASK
+21-0194|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ borrow = mượn >> Tôi có nhiều bài tập phải làm.|NONE
+21-0195|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ umbrella = cái ô >> loa là cái gì|ASK
+21-0196|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ deadline = hạn chót >> Tôi muốn có thể giao tiếp tiếng Anh thành thạo.|NONE
+21-0197|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> 水 = nước >> bling có nghĩa là gì|ASK
+21-0198|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: although = mặc dù >> Mary cần phải làm bài tập đúng giờ.|NONE
+21-0199|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Hóa 12 >> quite = khá là >> laptop là gì|ASK
+21-0200|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm thẻ although = mặc dù >> Đây là từ điển của tôi.|NONE
+21-0201|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: umbrella = cái ô >> định nghĩa và sử dụng từ tuyệt đối trong câu|ASK
+21-0202|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ quite = khá là >> Tom với tôi học cùng lớp với nhau.|NONE
+21-0203|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: quite = khá là >> ghế mây là gì|ASK
+21-0204|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ umbrella = cái ô >> Tôi tự hỏi liệu Tom có chịu giúp tôi làm bài tập về nhà không.|NONE
+21-0205|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: environment = môi trường >> vui lòng cho biết định nghĩa của mũi tên|ASK
+21-0206|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ tiếng Anh >> environment = môi trường >> Tom là một giáo viên trung học.|NONE
+21-0207|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: borrow = mượn >> xin vui lòng tìm mô tả của máy ảnh canon rebel mới nhất|ASK
+21-0208|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: environment = môi trường >> Anh ấy đã bị thuyết phục về sự cần thiết phải học nó.|NONE
+21-0209|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm từ: umbrella = cái ô >> pda có nghĩa là gì|ASK
+21-0210|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ schedule = lịch trình >> Cô ấy từ chối làm bài tập về nhà của mình.|NONE
+21-0211|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Triết >> 水 = nước >> giải nghĩa thiết bị di động|ASK
+21-0212|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> umbrella = cái ô >> Nó có mười quyển sách tiếng Anh.|NONE
+21-0213|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: H2SO4 = axit sunfuric >> máy rửa cao áp là gì|ASK
+21-0214|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ 1945 = năm độc lập >> Tôi đọc báo mỗi ngày hồi tôi còn học cao đẳng.|NONE
+21-0215|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Hóa 12 >> umbrella = cái ô >> merriam webster định nghĩa ultra như thế nào|ASK
+21-0216|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ schedule = lịch trình >> Chúng ta là nhà thiên văn học.|NONE
+21-0217|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> deadline = hạn chót >> lấy cho tôi định nghĩa mới|ASK
+21-0218|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|học từ mới: borrow = mượn >> Học kỳ mới sẽ bắt đầu vào mùng năm tháng chín.|NONE
+21-0219|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|học từ mới: 1945 = năm độc lập >> bạn có thể cho tôi biết ghế dài là gì không|ASK
+21-0220|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm thẻ H2SO4 = axit sunfuric >> Cha tôi khuyến khích tôi học đàn piano.|NONE
+21-0221|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> do dự nghĩa là gì|ASK
+21-0222|Thêm thẻ|tatoeba:hoc|mở|câu thật|học từ mới: H2SO4 = axit sunfuric >> Học tiếng Việt không khó.|NONE
+21-0223|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: borrow = mượn >> mô tả|ASK
+21-0224|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm từ: apple = quả táo >> Anh ấy là một nhà hải dương học.|NONE
+21-0225|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ umbrella = cái ô >> hãy định nghĩa từ này|ASK
+21-0226|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ Hóa 12 >> schedule = lịch trình >> Tom không thích bài tập về nhà.|NONE
+21-0227|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> áo sơ mi tay dài trong như thế nào|ASK
+21-0228|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|học từ mới: H2SO4 = axit sunfuric >> Anh ấy giảng bằng tiếng Anh trong buổi họp.|NONE
+21-0229|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ tiếng Anh >> environment = môi trường >> định nghĩa từ tuyệt đối|ASK
+21-0230|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: although = mặc dù >> Tôi ăn trưa ở căng tin trường hôm nay.|NONE
+21-0231|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: quite = khá là >> định nghĩa plot|ASK
+21-0232|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm từ: environment = môi trường >> Cô ấy thường nghỉ học.|NONE
+21-0233|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: apple = quả táo >> mô tả về một kẻ phá hoại|ASK
+21-0234|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: environment = môi trường >> Nó đi bằng xe dạp đến trường học.|NONE
+21-0235|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: quite = khá là >> định nghĩa của pwd là gì|ASK
+21-0236|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|thêm từ: 1945 = năm độc lập >> Mẹ tôi không nói tiếng anh giỏi|NONE
+21-0237|Thêm thẻ|massive:qa_definition|mở|câu thật|học từ mới: although = mặc dù >> tình cờ nghĩa là gì|ASK
+21-0238|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: deadline = hạn chót >> Đây là một phòng thí nghiệm hoá học trong một ngôi trường cấp hai bình thường.|NONE
+21-0239|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ umbrella = cái ô >> định nghĩa của thất thường|ASK
+21-0240|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: deadline = hạn chót >> Cô ấy thích thi ca và âm nhạc.|NONE
+21-0241|Thêm thẻ|massive:qa_definition|mở|câu thật|tạo bộ thẻ Hóa 12 >> umbrella = cái ô >> đùa có nghĩa là gì|ASK
+21-0242|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: 水 = nước >> Tom bị đuổi học vì vi phạm nội quy nhà trường.|NONE
+21-0243|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ H2SO4 = axit sunfuric >> định nghĩa về gala|ASK
+21-0244|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: borrow = mượn >> Tom và Mary đã cố gắng nhờ John giúp họ làm bài tập về nhà.|NONE
+21-0245|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm từ: umbrella = cái ô >> làm ơn cho tôi biết từ nhà có nghĩa là gì|ASK
+21-0246|Thêm thẻ|tatoeba:hoc|cất riêng|câu thật|tạo bộ thẻ thuật ngữ kế toán >> quite = khá là >> Anh ấy quên sạch những gì đã học.|NONE
+21-0247|Thêm thẻ|massive:qa_definition|mở|câu thật|thêm thẻ 水 = nước >> quả chuối là cái gì|ASK
+21-0248|Thêm thẻ|tatoeba:hoc|mở|câu thật|thêm từ: environment = môi trường >> Tôi muốn trở thành một giáo viên môn Lịch sử.|NONE
+21-0249|Thêm thẻ|massive:qa_definition|cất riêng|câu thật|thêm từ: umbrella = cái ô >> một trebuchet là cái gì|ASK
+21-0250|Thêm thẻ|tatoeba:hoc|mở|câu thật|tạo bộ thẻ thuật ngữ kế toán >> umbrella = cái ô >> Chúng ta càng học, chúng ta càng tiến bộ.|NONE
+21-0251|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> Tom là người cầu toàn. >> borrow = mượn|CARD_ADD text=borrow = mượn
+21-0252|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: apple = quả táo >> Tôi muốn dịch câu này sang tiếng Việt. >> thêm umbrella = cái ô nữa|CARD_ADD text=umbrella = cái ô
+21-0253|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> Tôi ít khi khóc. >> 水 = nước; H2SO4 = axit sunfuric|CARD_ADD text=水 = nước,H2SO4 = axit sunfuric
+21-0254|Thêm thẻ|tự soạn + wildchat|cất riêng|chuẩn|thêm từ: 水 = nước >> việt am có bao nhiêu dân tộc >> sửa nghĩa thành cái khác: 1945 = năm độc lập|CARD_EDIT text=1945 = năm độc lập
+21-0255|Thêm thẻ|tự soạn + tatoeba|cất riêng|không dấu|thêm từ: schedule = lịch trình >> Tom tự làm bản thân bị thương. >> xoa the vua roi|CARD_DELETE
+21-0256|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: 水 = nước >> Tom và Mary hi vọng rằng đứa con tiếp theo của hai người sẽ là con trai. >> cho vào bộ IELTS|CARD_MOVE deck=IELTS
+21-0257|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|thêm từ: xin chào = 안녕하세요 >> Con chó đã chạy. >> thêm ví dụ: I like it a lot nhe|CARD_SET example=I like it a lot
+21-0258|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|thêm từ: umbrella = cái ô >> 10 câu nói hay về tình bạn >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0259|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: umbrella = cái ô >> Tom ngủ ở đây. >> bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0260|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|thêm từ: schedule = lịch trình >> Họ trò chuyện về tình yêu. >> đổi tên bộ thành Triết nghen|DECK_RENAME name=Triết
+21-0261|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: 1945 = năm độc lập >> Tôi vô tình đổ cà phê lên áo của mình. >> nhập từ file Excel|CARD_IMPORT
+21-0262|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|thêm từ: although = mặc dù >> cách bôi đỏ hàm có điều kiện trong excel >> quite = khá là >> although = mặc dù|CARD_DUPLICATE text=although = mặc dù
+21-0263|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|thêm từ: umbrella = cái ô >> Tom là thành viên mới của chúng ta. >> ê ôn luôn đi|REVIEW_START
+21-0264|Thêm thẻ|tự soạn + tatoeba|cất riêng|chuẩn|thêm từ: xin chào = 안녕하세요 >> Chúng tôi suýt cưới. >> từ này nghĩa là gì|CARD_QUERY
+21-0265|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Chúng ta là một đất nước yêu chuộng hoà bình. >> hôm nay ôn 15 thẻ thôi|REVIEW_START limit=15
+21-0266|Ôn bài|tự soạn + wildchat|mở|viết tắt|ôn bài >> hãy thiết kế cho tôi một trang wed đơn giản có những yêu cầu sau: >> còn bn thẻ|REVIEW_STATUS
+21-0267|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Tôi vẫn tin. >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0268|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Tom đang suy nghĩ. >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0269|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Anh ấy tạo dáng cho bức tượng từ đất sét. >> trộn cả bộ tiếng Hàn vào|REVIEW_START deck_add=tiếng Hàn
+21-0270|Nhắc và tiến độ|tự soạn + tatoeba|mở|không dấu|mỗi tối 8h tối nhắc mình ôn từ vựng >> Tôi có hứng thú với thơ Nga. >> tang len 10 tu mot ngay|DECK_SET new_per_day=10
+21-0271|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|thêm từ đệm|mỗi tối 2h chiều nhắc mình ôn từ vựng >> Tom là một cái tên. >> ê tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0272|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|mỗi tối 8h sáng nhắc mình ôn từ vựng >> Tôi hi vọng vận may sẽ gõ cửa. >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0273|Nhắc và tiến độ|tự soạn + wildchat|mở|không dấu|mỗi tối 9 giờ tối nhắc mình ôn từ vựng >> Làm thế nào để sáng tạo? >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0274|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|mỗi tối 8h tối nhắc mình ôn từ vựng >> Tôi chưa từng có bạn trai. >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0275|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|mỗi tối 9h30 nhắc mình ôn từ vựng >> Tom và Mary đổ lỗi cho nhau. >> ờ học lại đi|DECK_SET paused=false
+21-0276|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> Anh ấy đề xuất tôi đi với anh ấy đến bữa tiệc. >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0277|Nhắc và tiến độ|tự soạn + wildchat|mở|chuẩn|mỗi tối 5h chiều nhắc mình ôn từ vựng >> Vì sao bạn muốn trở thành Tình nguyện viên hỗ trợ sự kiện? >> gửi bộ này cho Linh|DECK_SHARE person=Linh
+21-0278|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|mỗi tối 19h45 nhắc mình ôn từ vựng >> Tôi nghĩ đó là một bản dịch hay. >> xóa bộ tiếng Hàn|ASK action=DECK_DELETE
+21-0279|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|mỗi tối 8h tối nhắc mình ôn từ vựng >> Tôi lười làm bài quá. >> dời giờ ôn sang 2h chiều|DECK_SET remind=14:00
+21-0280|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|mỗi tối 7h nhắc mình ôn từ vựng >> Con mèo ngồi ở trên bàn >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0281|Nhắc và tiến độ|tự soạn + wildchat|mở|chuẩn|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> hãy thử dùng với 1 số khác >> xuất ra file|EXPORT kind=flashcard
+21-0282|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ôn bài >> Chị ấy trách tôi một cách cay đắng. >> ê mua thẻ điện thoại 80k|EXPENSE_ADD amount=80000
+21-0283|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ôn bài >> Anh ta bám lấy tôi. >> ừm thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0284|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|ôn bài >> Anh ta là người đầu tiên tới. >> tu mai 6 ruoi sang nhac chay bo|REMINDER_ADD time=06:30
+21-0285|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ôn bài >> Xu thế đầu tư khởi nghiệp và quỹ đầu tư khởi nghiệp quốc gia có ý nghĩa như thế nào? >> nhớ Vy quá|NONE
+21-0286|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|ôn bài >> Anh ấy đánh quả bóng bằng chiếc vợt của mình. >> kho chiu ghe|NONE
+21-0287|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ôn bài >> Tôi yêu cầu món gà tơ. >> này quên mang ô rồi|NONE
+21-0288|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ôn bài >> Anh ta thích tiếng Pháp hơn tiếng Đức. >> ừm từ nhà đến trường mất 20 phút|NONE
+21-0289|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ôn bài >> một tô bún bò có bao nhiêu calo protein >> đóng tiền học thêm 500k|EXPENSE_ADD amount=500000
+21-0290|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ xin chào = 안녕하세요 >> Tôi nghĩ rằng điều đó là tốt. >> H2SO4 = axit sunfuric|CARD_ADD text=H2SO4 = axit sunfuric
+21-0291|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ deadline = hạn chót >> Con trai họ tên là John. >> thêm quite = khá là nữa|CARD_ADD text=quite = khá là
+21-0292|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ 1945 = năm độc lập >> Anh ta né tránh mọi nhiệm vụ vất vả. >> borrow = mượn; H2SO4 = axit sunfuric|CARD_ADD text=borrow = mượn,H2SO4 = axit sunfuric
+21-0293|Thêm thẻ|tự soạn + wildchat|cất riêng|chuẩn|thêm thẻ environment = môi trường >> Bạn có biết iphone 14 không? >> sửa nghĩa thành cái khác: quite = khá là|CARD_EDIT text=quite = khá là
+21-0294|Thêm thẻ|tự soạn + tatoeba|cất riêng|không dấu|thêm thẻ environment = môi trường >> Tôi độc thân. >> xoa the vua roi|CARD_DELETE
+21-0295|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ borrow = mượn >> Tôi hoàn toàn phản đối kế hoạch. >> cho vào bộ tiếng Anh|CARD_MOVE deck=tiếng Anh
+21-0296|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|thêm thẻ xin chào = 안녕하세요 >> Nó ra biển bơi. >> à thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0297|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|thêm thẻ although = mặc dù >> tôi gọi bạn là bạn nhé >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0298|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ schedule = lịch trình >> Tôi định sẽ ở qua đêm tại khách sạn này. >> bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0299|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|thêm thẻ although = mặc dù >> Cô ấy đang trong kỳ nghỉ. >> đổi tên bộ thành IELTS nha|DECK_RENAME name=IELTS
+21-0300|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ 1945 = năm độc lập >> Con chó bắt đầu chạy. >> nhập từ file Excel|CARD_IMPORT
+21-0301|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|thêm thẻ xin chào = 안녕하세요 >> cách kiểm tra hai số có phải nguyên tố cùng nhau không bằng ngôn ngữ C++ >> environment = môi trường >> xin chào = 안녕하세요|CARD_DUPLICATE text=xin chào = 안녕하세요
+21-0302|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ deadline = hạn chót >> Tôi đã chơi ở đây. >> ôn luôn đi|REVIEW_START
+21-0303|Thêm thẻ|tự soạn + tatoeba|cất riêng|viết tắt|thêm thẻ H2SO4 = axit sunfuric >> Tôi sẽ đi bơi. >> từ này nghĩa là j|CARD_QUERY
+21-0304|Ôn bài|tự soạn + tatoeba|mở|viết tắt|ôn bộ thuật ngữ kế toán >> Cô ấy có thái độ tiêu cực với cuộc sống. >> hnay ôn 20 thẻ thôi|REVIEW_START limit=20
+21-0305|Ôn bài|tự soạn + wildchat|mở|chuẩn|ôn bộ Hóa 12 >> pháp có phải cộng hoà đại nghị không >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0306|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bộ tiếng Anh >> Cô ấy đặt nó vào cái hộp. >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0307|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bộ thuật ngữ kế toán >> Anh ấy chần chừ một lúc. >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0308|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bộ tiếng Hàn >> Tôi bảo Tom làm rồi. >> trộn cả bộ lịch sử vào|REVIEW_START deck_add=lịch sử
+21-0309|Nhắc và tiến độ|tự soạn + tatoeba|mở|không dấu|học bộ Hóa 12 mỗi ngày 15 từ >> Cái tên phổ biến nhất trên thế giới là Mohammed. >> tang len 5 tu mot ngay|DECK_SET new_per_day=5
+21-0310|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|không dấu|học bộ thuật ngữ kế toán mỗi ngày 10 từ >> Cái đó là tại vì bạn là phụ nữ. >> tuan nay hoc duoc may tu|REVIEW_REPORT range=week
+21-0311|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ tiếng Hàn mỗi ngày 20 từ >> Tôi đã ngủ rất ngon. Sau đó tôi thấy thoải mái. >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0312|Nhắc và tiến độ|tự soạn + wildchat|mở|thêm từ đệm|học bộ tiếng Hàn mỗi ngày 20 từ >> làm sao để gửi file txt qua bạn >> bot ơi chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0313|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|học bộ lịch sử mỗi ngày 20 từ >> Chúng tôi bắt họ im lặng. >> mấy hôm nay bận, tạm dừng nha|DECK_SET paused=true
+21-0314|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|học bộ tiếng Hàn mỗi ngày 20 từ >> Mọi người chúng tôi ngân nga theo bài hát đó. >> học lại đi|DECK_SET paused=false
+21-0315|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|học bộ tiếng Hàn mỗi ngày 20 từ >> Con cô ấy bị ốm. >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0316|Nhắc và tiến độ|tự soạn + wildchat|mở|thêm từ đệm|học bộ tiếng Hàn mỗi ngày 15 từ >> Hãy giải thích về mô hình hoạt động của ChatGPT3-5 >> gửi bộ này cho Tuấn nhe|DECK_SHARE person=Tuấn
+21-0317|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ tiếng Anh mỗi ngày 5 từ >> Cô ấy hợp với quần áo Nhật Bản hơn nhiều. >> xóa bộ tiếng Anh|ASK action=DECK_DELETE
+21-0318|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|học bộ IELTS mỗi ngày 15 từ >> Anh ấy cho người đó một cuốn sách. >> dời giờ ôn sang 2h chiều giúp mình|DECK_SET remind=14:00
+21-0319|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ tiếng Anh mỗi ngày 5 từ >> Con gái chia sẻ với nhau mọi thứ. >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0320|Nhắc và tiến độ|tự soạn + wildchat|mở|chuẩn|học bộ Triết mỗi ngày 5 từ >> trần đức lương là ai >> xuất ra file|EXPORT kind=flashcard
+21-0321|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> Bố mẹ Tom bảo Tom đừng dính líu gì tới Mary. >> mua thẻ điện thoại 45 nghìn|EXPENSE_ADD amount=45000
+21-0322|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|thêm từ: environment = môi trường >> Tôi biết là chuyện như thế này sẽ xảy ra mà. >> thẻ ngân hàng của mk ở đâu|NOTE_QUERY
+21-0323|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|thêm từ: 水 = nước >> Tom là người duy nhất sống sót. >> từ mai 2h chiều nhắc chạy bộ|REMINDER_ADD time=14:00
+21-0324|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thêm từ: deadline = hạn chót >> Tại sao bảo tồn đa dạng sinh học phải dựa trên cơ sở cộng đồng >> nhớ Dũng quá|NONE
+21-0325|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> Tôi đã nghĩ là bạn chắc có lẽ sẽ tới. >> khó chịu ghê|NONE
+21-0326|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|thêm từ: deadline = hạn chót >> Tom là người duy nhất có máy ảnh. >> ê quên mang ô rồi|NONE
+21-0327|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thêm từ: although = mặc dù >> Tôi là người đầu tiên làm điều đó. >> tu nha den truong mat 20 phut|NONE
+21-0328|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> Khi một máy tính không hoạt động, nguyên nhân có thể là gì và cách khắc phục? >> đóng tiền học thêm 250.000đ|EXPENSE_ADD amount=250000
+21-0329|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: umbrella = cái ô >> Tôi có một dương vật to! >> xin chào = 안녕하세요|CARD_ADD text=xin chào = 안녕하세요
+21-0330|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: borrow = mượn >> Chúng tôi đã cãi nhau suốt. >> thêm 1945 = năm độc lập nữa|CARD_ADD text=1945 = năm độc lập
+21-0331|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: xin chào = 안녕하세요 >> Tom đã nhìn thấy bạn. >> umbrella = cái ô; borrow = mượn|CARD_ADD text=umbrella = cái ô,borrow = mượn
+21-0332|Thêm thẻ|tự soạn + wildchat|cất riêng|chuẩn|học từ mới: environment = môi trường >> từ khóa tập chạy chỗ không bóng trong bóng đá là gì >> sửa nghĩa thành cái khác: umbrella = cái ô|CARD_EDIT text=umbrella = cái ô
+21-0333|Thêm thẻ|tự soạn + tatoeba|cất riêng|chuẩn|học từ mới: schedule = lịch trình >> Chúng ta cần một bản hợp đồng. >> xóa thẻ vừa rồi|CARD_DELETE
+21-0334|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: borrow = mượn >> Tom đã ôm chặt Mary. >> cho vào bộ Hóa 12|CARD_MOVE deck=Hóa 12
+21-0335|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: borrow = mượn >> Tom đã tự vẫn. >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0336|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|học từ mới: xin chào = 안녕하세요 >> biểu diễn thập phân của 1 số là gì và ví dụ >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0337|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|học từ mới: apple = quả táo >> Họ sống hạnh phúc từ đó về sau. >> ờ bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0338|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|học từ mới: deadline = hạn chót >> Cái máy ảnh này rất đắt. >> đổi tên bộ thành tiếng Anh nghen|DECK_RENAME name=tiếng Anh
+21-0339|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: quite = khá là >> Tôi hy vọng là họ sẽ chứng minh tôi sai. >> nhập từ file Excel|CARD_IMPORT
+21-0340|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|học từ mới: H2SO4 = axit sunfuric >> bạn là gpt mấy? >> borrow = mượn >> H2SO4 = axit sunfuric|CARD_DUPLICATE text=H2SO4 = axit sunfuric
+21-0341|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|học từ mới: quite = khá là >> Tôi hay bị mất ngủ. >> ôn luôn đi|REVIEW_START
+21-0342|Thêm thẻ|tự soạn + tatoeba|cất riêng|viết tắt|học từ mới: deadline = hạn chót >> Anh ta chỉ còn cách là phải chạy trốn. >> từ này nghĩa là j|CARD_QUERY
+21-0343|Ôn bài|tự soạn + tatoeba|mở|không dấu|kiểm tra từ vựng đi >> Anh ấy hiền lắm. >> hom nay on 20 the thoi|REVIEW_START limit=20
+21-0344|Ôn bài|tự soạn + wildchat|mở|thêm từ đệm|kiểm tra từ vựng đi >> hãy gợi ý cho tui vài việc cụ thể có thể làm trong CLB >> ê còn bao nhiêu thẻ|REVIEW_STATUS
+21-0345|Ôn bài|tự soạn + tatoeba|mở|thêm từ đệm|kiểm tra từ vựng đi >> Con khủng long này có một cái cổ dài. >> nghỉ, mai ôn tiếp nghen|REVIEW_STOP
+21-0346|Ôn bài|tự soạn + tatoeba|mở|không dấu|kiểm tra từ vựng đi >> Anh ấy thích bơi lội. >> on may tu hay quen thoi|REVIEW_START filter=weak
+21-0347|Ôn bài|tự soạn + tatoeba|mở|thêm từ đệm|kiểm tra từ vựng đi >> Tôi bị đau họng. >> trộn cả bộ lịch sử vào nhá|REVIEW_START deck_add=lịch sử
+21-0348|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|ôn bài xong rồi >> Đó là tất cả những gì tôi đang làm ở đây >> tăng lên 15 từ một ngày|DECK_SET new_per_day=15
+21-0349|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|không dấu|ôn bài xong rồi >> Đây là cuốn sách mà tôi đã tìm thấy. >> tuan nay hoc duoc may tu|REVIEW_REPORT range=week
+21-0350|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|không dấu|ôn bài xong rồi >> Cái hộp rộng hơn một foot một chút. >> tu nao hay sai nhat|REVIEW_REPORT field=weak
+21-0351|Nhắc và tiến độ|tự soạn + wildchat|mở|thêm từ đệm|ôn bài xong rồi >> Tại sao người trung thực lại có được sự tôn trọng >> ê chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0352|Nhắc và tiến độ|tự soạn + tatoeba|mở|viết tắt|ôn bài xong rồi >> Tôi tự hào về anh/chị. >> mấy hnay bận, tạm dừng|DECK_SET paused=true
+21-0353|Nhắc và tiến độ|tự soạn + tatoeba|mở|không dấu|ôn bài xong rồi >> Chúng ta đang thiếu một người. >> hoc lai di|DECK_SET paused=false
+21-0354|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|ôn bài xong rồi >> Cô ấy sắp bay qua một thành phố. >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0355|Nhắc và tiến độ|tự soạn + wildchat|mở|chuẩn|ôn bài xong rồi >> nêu í chính để t làm slide thôi được không, này đai quá >> gửi bộ này cho Trang|DECK_SHARE person=Trang
+21-0356|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|ôn bài xong rồi >> Chúng tôi sống cách khoảng ba dặm phía trên cây cầu này. >> xóa bộ Hóa 12|ASK action=DECK_DELETE
+21-0357|Nhắc và tiến độ|tự soạn + tatoeba|mở|không dấu|ôn bài xong rồi >> Tôi biết là Tom chả có quan tâm gì mà. >> doi gio on sang 8h toi|DECK_SET remind=20:00
+21-0358|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|ôn bài xong rồi >> Tôi chỉ có một câu hỏi mà thôi. >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0359|Nhắc và tiến độ|tự soạn + wildchat|mở|chuẩn|ôn bài xong rồi >> Hãy cho tôi 1 bài phân tích về nhà văn kim lân >> xuất ra file|EXPORT kind=flashcard
+21-0360|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ôn bài >> Anh ấy yêu cô ấy. >> ờ mua thẻ điện thoại 50k|EXPENSE_ADD amount=50000
+21-0361|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Tôi biết rằng chúng tôi sẽ thắng. >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0362|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|ôn bài >> Tôi phải đi đây, muộn rồi! >> từ mai 19h45 nhắc chạy bộ nhá|REMINDER_ADD time=19:45
+21-0363|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ôn bài >> ‘cv::xfeatures2d::SURF::create’ còn cách nào khác không tôi sử dụng python 11 >> nhớ Sơn quá|NONE
+21-0364|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Chúng tôi khóc trong vòng tay nhau. >> khó chịu ghê|NONE
+21-0365|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|ôn bài >> Tôi đã tìm thấy một hòn đá có hình trái tim. >> quen mang o roi|NONE
+21-0366|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Đây là một câu chuyện buồn như vậy >> từ nhà đến trường mất 20 phút|NONE
+21-0367|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ôn bài >> Những thuận lợi và khó khăn của bạn để ứng dụng GIS và viễn thám >> đóng tiền học thêm 90k|EXPENSE_ADD amount=90000
+21-0368|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ lịch sử >> 水 = nước >> Anh ấy tò mò về mọi thứ. >> schedule = lịch trình|CARD_ADD text=schedule = lịch trình
+21-0369|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ Hóa 12 >> umbrella = cái ô >> Tom nhỏ tuổi hơn Mary nhiều. >> thêm H2SO4 = axit sunfuric nữa|CARD_ADD text=H2SO4 = axit sunfuric
+21-0370|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ lịch sử >> apple = quả táo >> Con khỉ trèo cao hơn. >> deadline = hạn chót; umbrella = cái ô|CARD_ADD text=deadline = hạn chót,umbrella = cái ô
+21-0371|Thêm thẻ|tự soạn + wildchat|cất riêng|chuẩn|tạo bộ thẻ tiếng Hàn >> apple = quả táo >> khu vườn zen là gì >> sửa nghĩa thành cái khác: xin chào = 안녕하세요|CARD_EDIT text=xin chào = 안녕하세요
+21-0372|Thêm thẻ|tự soạn + tatoeba|cất riêng|chuẩn|tạo bộ thẻ Hóa 12 >> schedule = lịch trình >> Tom đã đi đâu đó. >> xóa thẻ vừa rồi|CARD_DELETE
+21-0373|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ lịch sử >> environment = môi trường >> Trời đã tạnh. >> cho vào bộ tiếng Hàn|CARD_MOVE deck=tiếng Hàn
+21-0374|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ Hóa 12 >> although = mặc dù >> Con người tạo thành xã hội. >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0375|Thêm thẻ|tự soạn + wildchat|mở|thêm từ đệm|tạo bộ thẻ IELTS >> environment = môi trường >> cách để không bị kế thừa thuộc tính cha trong css >> bot ơi hỏi ngược lại luôn|CARD_SET reverse=true
+21-0376|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|tạo bộ thẻ lịch sử >> 水 = nước >> Tôi làm ra cái này. >> ờ bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0377|Thêm thẻ|tự soạn + tatoeba|mở|thêm từ đệm|tạo bộ thẻ lịch sử >> although = mặc dù >> Mọi người đều say xỉn. >> đổi tên bộ thành thuật ngữ kế toán giùm cái|DECK_RENAME name=thuật ngữ kế toán
+21-0378|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ tiếng Hàn >> deadline = hạn chót >> Tôi thích vẹt xám Úc. >> nhập từ file Excel|CARD_IMPORT
+21-0379|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|tạo bộ thẻ lịch sử >> xin chào = 안녕하세요 >> độ dài của xâu có thể lên đến 10 mũ 6,hãy làm sao cho giới hạn thời gian dưới 1 giây >> environment = môi trường >> xin chào = 안녕하세요|CARD_DUPLICATE text=xin chào = 안녕하세요
+21-0380|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|tạo bộ thẻ lịch sử >> H2SO4 = axit sunfuric >> Trời vừa mới tạnh. >> ôn luôn đi|REVIEW_START
+21-0381|Thêm thẻ|tự soạn + tatoeba|cất riêng|chuẩn|tạo bộ thẻ tiếng Hàn >> umbrella = cái ô >> Tom sẽ ngủ ở đây. >> từ này nghĩa là gì|CARD_QUERY
+21-0382|Ôn bài|tự soạn + tatoeba|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> ôn luôn >> Tom cắn Mary. >> hôm nay ôn 5 thẻ thôi|REVIEW_START limit=5
+21-0383|Ôn bài|tự soạn + wildchat|mở|chuẩn|thêm từ: umbrella = cái ô >> ôn luôn >> làm thế nào để học giỏi phần đệ quy >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0384|Ôn bài|tự soạn + tatoeba|mở|không dấu|thêm từ: 水 = nước >> ôn luôn >> Tom tin tưởng bạn. >> nghi, mai on tiep|REVIEW_STOP
+21-0385|Ôn bài|tự soạn + tatoeba|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> ôn luôn >> Tôi đã dừng lại. >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0386|Ôn bài|tự soạn + tatoeba|mở|không dấu|thêm từ: deadline = hạn chót >> ôn luôn >> Tôi đến bằng ô tô. >> tron ca bo thuat ngu ke toan vao|REVIEW_START deck_add=thuật ngữ kế toán
+21-0387|Nhắc và tiến độ|tự soạn + tatoeba|mở|không dấu|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> Tôi tên là Maria. >> tang len 20 tu mot ngay|DECK_SET new_per_day=20
+21-0388|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|không dấu|mỗi tối 9 giờ tối nhắc mình ôn từ vựng >> Tôi là người Đức. >> tuan nay hoc duoc may tu|REVIEW_REPORT range=week
+21-0389|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|thêm từ đệm|mỗi tối 2h chiều nhắc mình ôn từ vựng >> Tom dạy tôi tiếng Pháp. >> ờ từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0390|Nhắc và tiến độ|tự soạn + wildchat|mở|không dấu|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> tôi không biết tiếng anh bạn có thể sử dụng tiếng việt để giao tiếp với tôi ko >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0391|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> Chúng tôi nhập khẩu một lượng lớn thực phẩm. >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0392|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|mỗi tối 11h trưa nhắc mình ôn từ vựng >> Chúng tôi sẽ đi cùng bạn đến bệnh viện. >> bot ơi học lại đi|DECK_SET paused=false
+21-0393|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|mỗi tối 9 giờ tối nhắc mình ôn từ vựng >> Cha mẹ phải chăm sóc con cái. >> ờ bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0394|Nhắc và tiến độ|tự soạn + wildchat|mở|chuẩn|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> Thông số xe Vinfast lux SA 2.0 bản base như thế nào >> gửi bộ này cho Tuấn|DECK_SHARE person=Tuấn
+21-0395|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|mỗi tối 8h tối nhắc mình ôn từ vựng >> Tôi cũng nhận ra điều đấy. >> xóa bộ tiếng Anh|ASK action=DECK_DELETE
+21-0396|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> Tom bắt đầu ghé thăm chúng tôi thường xuyên. >> dời giờ ôn sang 6 rưỡi sáng|DECK_SET remind=06:30
+21-0397|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|thêm từ đệm|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> Tôi rời đi trước khi bọn trẻ tỉnh giấc. >> bị dồn nhiều quá, chia ra giùm nhá|DECK_SPREAD
+21-0398|Nhắc và tiến độ|tự soạn + wildchat|mở|thêm từ đệm|mỗi tối 7h nhắc mình ôn từ vựng >> giải thích thuộc tính phương thức trong java >> xuất ra file giúp mình|EXPORT kind=flashcard
+21-0399|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thêm từ: 1945 = năm độc lập >> Chúng tôi thích đi bộ. >> mua thẻ điện thoại 45 nghìn|EXPENSE_ADD amount=45000
+21-0400|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> Tôi đã tính toán lại rồi. >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0401|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|thêm từ: borrow = mượn >> Em trai tôi rất là tự tin. Ít nhất chính nó nghĩ như vậy. >> à từ mai 9h30 nhắc chạy bộ|REMINDER_ADD time=09:30
+21-0402|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thêm từ: umbrella = cái ô >> sparsity assumption là gì trong thống kê >> nhớ Tuấn quá|NONE
+21-0403|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thêm từ: 水 = nước >> Tôi sẽ cần hàng thế kỷ đỏ giải thích tất cả. >> kho chiu ghe|NONE
+21-0404|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thêm từ: quite = khá là >> Anh ấy đi ra cửa hàng. >> quên mang ô rồi|NONE
+21-0405|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thêm từ: deadline = hạn chót >> Tôi sống ở Kobe. >> từ nhà đến trường mất 20 phút|NONE
+21-0406|Dễ nhầm|tự soạn + wildchat|mở|không dấu|thêm từ: H2SO4 = axit sunfuric >> thông tin của bạn được cập nhật đến thời gian nào >> dong tien hoc them 15k|EXPENSE_ADD amount=15000
+21-0407|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> Tôi sẽ dẫn anh tham quan thành phố. >> xin chào = 안녕하세요|CARD_ADD text=xin chào = 안녕하세요
+21-0408|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: borrow = mượn >> Họ đổ tội cho George vì thất bại. >> thêm xin chào = 안녕하세요 nữa|CARD_ADD text=xin chào = 안녕하세요
+21-0409|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> Tôi đã nhìn thấy con chó chạy qua phố như thế nào. >> quite = khá là; borrow = mượn|CARD_ADD text=quite = khá là,borrow = mượn
+21-0410|Thêm thẻ|tự soạn + wildchat|cất riêng|chuẩn|thêm từ: apple = quả táo >> hình như bạn chưa quy đổi 0.028 sang số phần trăm >> sửa nghĩa thành cái khác: umbrella = cái ô|CARD_EDIT text=umbrella = cái ô
+21-0411|Thêm thẻ|tự soạn + tatoeba|cất riêng|chuẩn|thêm từ: umbrella = cái ô >> Tôi phải đến đồn cảnh sát. >> xóa thẻ vừa rồi|CARD_DELETE
+21-0412|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: quite = khá là >> Anh ta đã giao hồ sơ cho luật sư. >> cho vào bộ Triết|CARD_MOVE deck=Triết
+21-0413|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: although = mặc dù >> Tôi là thành viên hội đồng quản trị. >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0414|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|thêm từ: deadline = hạn chót >> bạn biết prompt stable diffusion >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0415|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> Bà ấy dạy tiếng Anh cho sinh viên các lớp cao. >> bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0416|Thêm thẻ|tự soạn + tatoeba|mở|không dấu|thêm từ: deadline = hạn chót >> Nó đã nhận tội trước tòa rằng nó đã liên lạc với nhóm chống chủng tộc. >> doi ten bo thanh IELTS|DECK_RENAME name=IELTS
+21-0417|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm từ: schedule = lịch trình >> Chúng tôi đã tìm thấy cánh cửa bí mật sau màn rèm. >> nhập từ file Excel|CARD_IMPORT
+21-0418|Thêm thẻ|tự soạn + wildchat|mở|chuẩn|thêm từ: umbrella = cái ô >> làm sao để giàu >> quite = khá là >> umbrella = cái ô|CARD_DUPLICATE text=umbrella = cái ô
+21-0419|Thêm thẻ|tự soạn + tatoeba|mở|không dấu|thêm từ: quite = khá là >> Đó là một trong những quy luật địa sinh vật đầu tiên của hòn đảo. >> on luon di|REVIEW_START
+21-0420|Thêm thẻ|tự soạn + tatoeba|cất riêng|chuẩn|thêm từ: quite = khá là >> Cô ta ngây thơ đến mức khó tin. >> từ này nghĩa là gì|CARD_QUERY
+21-0421|Ôn bài|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Họ có chung sở thích về âm nhạc. >> hôm nay ôn 15 thẻ thôi|REVIEW_START limit=15
+21-0422|Ôn bài|tự soạn + wildchat|mở|chuẩn|ôn bài >> hello bạn có thể nói tiếng việt được không >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0423|Ôn bài|tự soạn + tatoeba|mở|không dấu|ôn bài >> Tôi muốn bạn làm hơn. >> nghi, mai on tiep|REVIEW_STOP
+21-0424|Ôn bài|tự soạn + tatoeba|mở|không dấu|ôn bài >> Chúng tôi cần một bản hợp đồng. >> on may tu hay quen thoi|REVIEW_START filter=weak
+21-0425|Ôn bài|tự soạn + tatoeba|mở|không dấu|ôn bài >> Tôi chưa từng thấy Tom bận như thế. >> tron ca bo Hoa 12 vao|REVIEW_START deck_add=Hóa 12
+21-0426|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|học bộ Hóa 12 mỗi ngày 10 từ >> Nó vừa với tôi. >> tăng lên 5 từ một ngày|DECK_SET new_per_day=5
+21-0427|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ tiếng Hàn mỗi ngày 10 từ >> Tôi kể cho họ cái mà tôi đã nhìn thấy. >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0428|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ IELTS mỗi ngày 20 từ >> Anh ấy là một luật sư giỏi. >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0429|Nhắc và tiến độ|tự soạn + wildchat|mở|không dấu|học bộ lịch sử mỗi ngày 10 từ >> với xâu 10 mũ 6 thì mất bao nhiêu giây >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0430|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|học bộ lịch sử mỗi ngày 10 từ >> Cái dĩa bị cong rồi. >> mấy hôm nay bận, tạm dừng nhe|DECK_SET paused=true
+21-0431|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> Tôi tin rằng bạn sẽ sớm vượt qua nó. >> học lại đi|DECK_SET paused=false
+21-0432|Nhắc và tiến độ|tự soạn + tatoeba|mở|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> Tôi tự hào về con trai tôi. >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0433|Nhắc và tiến độ|tự soạn + wildchat|mở|không dấu|học bộ Triết mỗi ngày 10 từ >> TẠI SAO NÊN CHỌN ĐỀ TÀI LẬP TRÌNH GAME CỜ VUA >> gui bo nay cho Ngoc|DECK_SHARE person=Ngọc
+21-0434|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ Hóa 12 mỗi ngày 15 từ >> Anh ấy đang ngủ. >> xóa bộ Hóa 12|ASK action=DECK_DELETE
+21-0435|Nhắc và tiến độ|tự soạn + tatoeba|mở|thêm từ đệm|học bộ Triết mỗi ngày 5 từ >> Đây là của em trai tôi. >> dời giờ ôn sang 6 rưỡi sáng giùm cái|DECK_SET remind=06:30
+21-0436|Nhắc và tiến độ|tự soạn + tatoeba|cất riêng|chuẩn|học bộ lịch sử mỗi ngày 5 từ >> Họ đứng thành một hàng. >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0437|Nhắc và tiến độ|tự soạn + wildchat|mở|không dấu|học bộ lịch sử mỗi ngày 10 từ >> Giải thích cách dùng hàm glLightfv trong openGL >> xuat ra file|EXPORT kind=flashcard
+21-0438|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|ôn bài >> Chúng ta nên an ủi Tom. >> mua the dien thoai 25k|EXPENSE_ADD amount=25000
+21-0439|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|ôn bài >> Anh ấy đang giận bạn. >> thẻ ngân hàng của mk ở đâu|NOTE_QUERY
+21-0440|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|ôn bài >> Cô ấy muốn trở thành một designer. >> từ mai 8h sáng nhắc chạy bộ|REMINDER_ADD time=08:00
+21-0441|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ôn bài >> giải thích thuật toán backtracking >> nhớ Hoa quá|NONE
+21-0442|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Mẹ tôi đang ra ngoài. >> khó chịu ghê|NONE
+21-0443|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Tom và tôi tình cờ đi cùng chuyến tàu. >> quên mang ô rồi|NONE
+21-0444|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ôn bài >> Tom là người duy nhất ở đây với tôi. >> từ nhà đến trường mất 20 phút|NONE
+21-0445|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ôn bài >> Incidental endogeneity là gì trong thống kê >> đóng tiền học thêm 60 nghìn|EXPENSE_ADD amount=60000
+21-0446|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ xin chào = 안녕하세요 >> Tom đã phải đi ngủ. >> deadline = hạn chót|CARD_ADD text=deadline = hạn chót
+21-0447|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ umbrella = cái ô >> Tom sinh non. >> thêm environment = môi trường nữa|CARD_ADD text=environment = môi trường
+21-0448|Thêm thẻ|tự soạn + tatoeba|mở|chuẩn|thêm thẻ deadline = hạn chót >> Chúng tôi cực kỳ thích đi picnic. >> schedule = lịch trình; xin chào = 안녕하세요|CARD_ADD text=schedule = lịch trình,xin chào = 안녕하세요
+21-0449|Thêm thẻ|tự soạn + wildchat|cất riêng|chuẩn|thêm thẻ schedule = lịch trình >> tích cảu nhiều giai thừa vẫn được tính bạn có thể bổ sung thêm điều này ko >> sửa nghĩa thành cái khác: deadline = hạn chót|CARD_EDIT text=deadline = hạn chót
+21-0450|Thêm thẻ|tự soạn + tatoeba|cất riêng|thêm từ đệm|thêm thẻ although = mặc dù >> Anh ấy có tất cả mọi thứ mà anh ấy cần. >> ê xóa thẻ vừa rồi|CARD_DELETE
+21-0451|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: quite = khá là >> xin chào = 안녕하세요|CARD_ADD text=xin chào = 안녕하세요
+21-0452|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: deadline = hạn chót >> thêm H2SO4 = axit sunfuric nữa|CARD_ADD text=H2SO4 = axit sunfuric
+21-0453|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: schedule = lịch trình >> environment = môi trường; xin chào = 안녕하세요|CARD_ADD text=environment = môi trường,xin chào = 안녕하세요
+21-0454|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: borrow = mượn >> sửa nghĩa thành cái khác: quite = khá là|CARD_EDIT text=quite = khá là
+21-0455|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: although = mặc dù >> xóa thẻ vừa rồi|CARD_DELETE
+21-0456|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ although = mặc dù >> cho vào bộ Hóa 12|CARD_MOVE deck=Hóa 12
+21-0457|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ quite = khá là >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0458|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 水 = nước >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0459|Thêm thẻ|tự soạn|mở|không dấu|thêm thẻ umbrella = cái ô >> bo nay co bao nhieu the|DECK_QUERY field=count
+21-0460|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ although = mặc dù >> đổi tên bộ thành Triết|DECK_RENAME name=Triết
+21-0461|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ schedule = lịch trình >> nhập từ file Excel|CARD_IMPORT
+21-0462|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ H2SO4 = axit sunfuric >> 1945 = năm độc lập >> H2SO4 = axit sunfuric|CARD_DUPLICATE text=H2SO4 = axit sunfuric
+21-0463|Thêm thẻ|tự soạn|mở|không dấu|thêm thẻ schedule = lịch trình >> on luon di|REVIEW_START
+21-0464|Thêm thẻ|tự soạn|cất riêng|thêm từ đệm|thêm thẻ 水 = nước >> à từ này nghĩa là gì|CARD_QUERY
+21-0465|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bài >> ~hỏi: environment = môi trường >> bot ơi nhớ|REVIEW_GRADE grade=good
+21-0466|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bài >> ~hỏi: H2SO4 = axit sunfuric >> quên rồi|REVIEW_GRADE grade=again
+21-0467|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bài >> ~hỏi: although = mặc dù >> khó quá|REVIEW_GRADE grade=hard
+21-0468|Ôn bài|tự soạn|mở|không dấu|ôn bài >> ~hỏi: apple = quả táo >> de ot|REVIEW_GRADE grade=easy
+21-0469|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: H2SO4 = axit sunfuric >> cho xem đáp án|REVIEW_SHOW
+21-0470|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: schedule = lịch trình >> gợi ý đi|REVIEW_HINT
+21-0471|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: 水 = nước >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-0472|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: 水 = nước >> bỏ qua|REVIEW_SKIP
+21-0473|Ôn bài|tự soạn|mở|viết tắt|ôn bộ Triết >> hnay ôn 15 thẻ thôi|REVIEW_START limit=15
+21-0474|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Triết >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0475|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0476|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ thuật ngữ kế toán >> này ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0477|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Hóa 12 >> trộn cả bộ IELTS vào|REVIEW_START deck_add=IELTS
+21-0478|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: 水 = nước >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0479|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> tăng lên 5 từ một ngày|DECK_SET new_per_day=5
+21-0480|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|ôn bài xong rồi >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0481|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|ôn bài xong rồi >> bot ơi từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0482|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|ôn bài xong rồi >> ờ chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0483|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0484|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|ôn bài xong rồi >> này học lại đi|DECK_SET paused=false
+21-0485|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0486|Nhắc và tiến độ|tự soạn|mở|không dấu|ôn bài xong rồi >> gui bo nay cho Mai|DECK_SHARE person=Mai
+21-0487|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|ôn bài xong rồi >> xóa bộ IELTS|ASK action=DECK_DELETE
+21-0488|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> dời giờ ôn sang 9 giờ tối|DECK_SET remind=21:00
+21-0489|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|ôn bài xong rồi >> bị dồn nhiều quá, chia ra giùm nhé|DECK_SPREAD
+21-0490|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> xuất ra file|EXPORT kind=flashcard
+21-0491|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> mua thẻ điện thoại 20k|EXPENSE_ADD amount=20000
+21-0492|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0493|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|thêm từ: although = mặc dù >> từ mai 11h trưa nhắc chạy bộ nha|REMINDER_ADD time=11:00
+21-0494|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: H2SO4 = axit sunfuric >> nho Minh qua|NONE
+21-0495|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: deadline = hạn chót >> bot ơi khó chịu ghê|NONE
+21-0496|Dễ nhầm|tự soạn|mở|viết tắt|thêm từ: 1945 = năm độc lập >> quên mang ô r|NONE
+21-0497|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: borrow = mượn >> này từ nhà đến trường mất 20 phút|NONE
+21-0498|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> đóng tiền học thêm 180k|EXPENSE_ADD amount=180000
+21-0499|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Hàn >> H2SO4 = axit sunfuric >> 水 = nước|CARD_ADD text=水 = nước
+21-0500|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ Hóa 12 >> apple = quả táo >> thêm quite = khá là nữa|CARD_ADD text=quite = khá là
+21-0501|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> schedule = lịch trình >> borrow = mượn; umbrella = cái ô|CARD_ADD text=borrow = mượn,umbrella = cái ô
+21-0502|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ Triết >> although = mặc dù >> sửa nghĩa thành cái khác: schedule = lịch trình|CARD_EDIT text=schedule = lịch trình
+21-0503|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ tiếng Hàn >> quite = khá là >> xóa thẻ vừa rồi|CARD_DELETE
+21-0504|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: environment = môi trường >> cho vao bo Triet|CARD_MOVE deck=Triết
+21-0505|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: 水 = nước >> thêm ví dụ: I like it a lot nhe|CARD_SET example=I like it a lot
+21-0506|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: 水 = nước >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0507|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: borrow = mượn >> bo nay co bao nhieu the|DECK_QUERY field=count
+21-0508|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: umbrella = cái ô >> đổi tên bộ thành thuật ngữ kế toán|DECK_RENAME name=thuật ngữ kế toán
+21-0509|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: 1945 = năm độc lập >> nhap tu file Excel|CARD_IMPORT
+21-0510|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: 水 = nước >> schedule = lịch trình >> 水 = nước|CARD_DUPLICATE text=水 = nước
+21-0511|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: schedule = lịch trình >> ôn luôn đi|REVIEW_START
+21-0512|Thêm thẻ|tự soạn|cất riêng|không dấu|học từ mới: 1945 = năm độc lập >> tu nay nghia la gi|CARD_QUERY
+21-0513|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> ~hỏi: deadline = hạn chót >> nhớ|REVIEW_GRADE grade=good
+21-0514|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bộ Hóa 12 >> ~hỏi: although = mặc dù >> quên rồi|REVIEW_GRADE grade=again
+21-0515|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bộ Triết >> ~hỏi: 水 = nước >> khó quá|REVIEW_GRADE grade=hard
+21-0516|Ôn bài|tự soạn|mở|không dấu|ôn bộ Hóa 12 >> ~hỏi: 水 = nước >> de ot|REVIEW_GRADE grade=easy
+21-0517|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> ~hỏi: 1945 = năm độc lập >> cho xem đáp án|REVIEW_SHOW
+21-0518|Ôn bài|tự soạn|mở|chuẩn|ôn bộ thuật ngữ kế toán >> ~hỏi: borrow = mượn >> gợi ý đi|REVIEW_HINT
+21-0519|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ tiếng Hàn >> ~hỏi: H2SO4 = axit sunfuric >> ừm nhớ >> a nham, quen|REVIEW_REGRADE grade=again
+21-0520|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Triết >> ~hỏi: apple = quả táo >> bỏ qua|REVIEW_SKIP
+21-0521|Ôn bài|tự soạn|mở|viết tắt|kiểm tra từ vựng đi >> hnay ôn 20 thẻ thôi|REVIEW_START limit=20
+21-0522|Ôn bài|tự soạn|mở|thêm từ đệm|kiểm tra từ vựng đi >> bot ơi còn bao nhiêu thẻ|REVIEW_STATUS
+21-0523|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0524|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0525|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> trộn cả bộ thuật ngữ kế toán vào|REVIEW_START deck_add=thuật ngữ kế toán
+21-0526|Ôn bài|tự soạn|mở|chuẩn|ôn bộ thuật ngữ kế toán >> ~hỏi: deadline = hạn chót >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0527|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 9h30 nhắc mình ôn từ vựng >> tăng lên 15 từ một ngày|DECK_SET new_per_day=15
+21-0528|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0529|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 19h45 nhắc mình ôn từ vựng >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0530|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 2h chiều nhắc mình ôn từ vựng >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0531|Nhắc và tiến độ|tự soạn|mở|viết tắt|mỗi tối 8h tối nhắc mình ôn từ vựng >> mấy hnay bận, tạm dừng|DECK_SET paused=true
+21-0532|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> học lại đi|DECK_SET paused=false
+21-0533|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 11h trưa nhắc mình ôn từ vựng >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0534|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 11h trưa nhắc mình ôn từ vựng >> gửi bộ này cho Tuấn nghen|DECK_SHARE person=Tuấn
+21-0535|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 5h chiều nhắc mình ôn từ vựng >> xóa bộ lịch sử|ASK action=DECK_DELETE
+21-0536|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 8h sáng nhắc mình ôn từ vựng >> dời giờ ôn sang 11h trưa|DECK_SET remind=11:00
+21-0537|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 11h trưa nhắc mình ôn từ vựng >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0538|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 9h30 nhắc mình ôn từ vựng >> xuất ra file|EXPORT kind=flashcard
+21-0539|Dễ nhầm|tự soạn|mở|thêm từ đệm|ôn bài >> mua thẻ điện thoại 45 nghìn nhe|EXPENSE_ADD amount=45000
+21-0540|Dễ nhầm|tự soạn|mở|thêm từ đệm|ôn bài >> ờ thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0541|Dễ nhầm|tự soạn|cất riêng|chuẩn|ôn bài >> từ mai 2h chiều nhắc chạy bộ|REMINDER_ADD time=14:00
+21-0542|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> nhớ Dũng quá|NONE
+21-0543|Dễ nhầm|tự soạn|mở|không dấu|ôn bài >> kho chiu ghe|NONE
+21-0544|Dễ nhầm|tự soạn|mở|viết tắt|ôn bài >> quên mang ô r|NONE
+21-0545|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> từ nhà đến trường mất 20 phút|NONE
+21-0546|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> đóng tiền học thêm 500k|EXPENSE_ADD amount=500000
+21-0547|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> 水 = nước|CARD_ADD text=水 = nước
+21-0548|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> thêm schedule = lịch trình nữa|CARD_ADD text=schedule = lịch trình
+21-0549|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> deadline = hạn chót; quite = khá là|CARD_ADD text=deadline = hạn chót,quite = khá là
+21-0550|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: schedule = lịch trình >> sửa nghĩa thành cái khác: borrow = mượn|CARD_EDIT text=borrow = mượn
+21-0551|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: quite = khá là >> xóa thẻ vừa rồi|CARD_DELETE
+21-0552|Thêm thẻ|tự soạn|mở|thêm từ đệm|tạo bộ thẻ tiếng Hàn >> xin chào = 안녕하세요 >> cho vào bộ IELTS nghen|CARD_MOVE deck=IELTS
+21-0553|Thêm thẻ|tự soạn|mở|thêm từ đệm|tạo bộ thẻ tiếng Hàn >> schedule = lịch trình >> này thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0554|Thêm thẻ|tự soạn|mở|thêm từ đệm|tạo bộ thẻ lịch sử >> xin chào = 안녕하세요 >> à hỏi ngược lại luôn|CARD_SET reverse=true
+21-0555|Thêm thẻ|tự soạn|mở|không dấu|tạo bộ thẻ tiếng Hàn >> apple = quả táo >> bo nay co bao nhieu the|DECK_QUERY field=count
+21-0556|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ lịch sử >> deadline = hạn chót >> đổi tên bộ thành Hóa 12|DECK_RENAME name=Hóa 12
+21-0557|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> schedule = lịch trình >> nhập từ file Excel|CARD_IMPORT
+21-0558|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Anh >> deadline = hạn chót >> xin chào = 안녕하세요 >> deadline = hạn chót|CARD_DUPLICATE text=deadline = hạn chót
+21-0559|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> schedule = lịch trình >> ôn luôn đi|REVIEW_START
+21-0560|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ tiếng Hàn >> deadline = hạn chót >> từ này nghĩa là gì|CARD_QUERY
+21-0561|Ôn bài|tự soạn|mở|thêm từ đệm|kiểm tra từ vựng đi >> ~hỏi: 1945 = năm độc lập >> nhớ nhe|REVIEW_GRADE grade=good
+21-0562|Ôn bài|tự soạn|cất riêng|thêm từ đệm|kiểm tra từ vựng đi >> ~hỏi: borrow = mượn >> ờ quên rồi|REVIEW_GRADE grade=again
+21-0563|Ôn bài|tự soạn|cất riêng|chuẩn|kiểm tra từ vựng đi >> ~hỏi: schedule = lịch trình >> khó quá|REVIEW_GRADE grade=hard
+21-0564|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: umbrella = cái ô >> de ot|REVIEW_GRADE grade=easy
+21-0565|Ôn bài|tự soạn|mở|thêm từ đệm|kiểm tra từ vựng đi >> ~hỏi: although = mặc dù >> ờ cho xem đáp án|REVIEW_SHOW
+21-0566|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: environment = môi trường >> gợi ý đi|REVIEW_HINT
+21-0567|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: umbrella = cái ô >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-0568|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: umbrella = cái ô >> bỏ qua|REVIEW_SKIP
+21-0569|Ôn bài|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> ôn luôn >> hôm nay ôn 10 thẻ thôi|REVIEW_START limit=10
+21-0570|Ôn bài|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> ôn luôn >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0571|Ôn bài|tự soạn|mở|thêm từ đệm|thêm từ: apple = quả táo >> ôn luôn >> nghỉ, mai ôn tiếp nhé|REVIEW_STOP
+21-0572|Ôn bài|tự soạn|mở|chuẩn|thêm từ: 1945 = năm độc lập >> ôn luôn >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0573|Ôn bài|tự soạn|mở|không dấu|thêm từ: quite = khá là >> ôn luôn >> tron ca bo tieng Anh vao|REVIEW_START deck_add=tiếng Anh
+21-0574|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: environment = môi trường >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0575|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ tiếng Anh mỗi ngày 20 từ >> tang len 10 tu mot ngay|DECK_SET new_per_day=10
+21-0576|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0577|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Triết mỗi ngày 10 từ >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0578|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ Triết mỗi ngày 15 từ >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0579|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Anh mỗi ngày 10 từ >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0580|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ Triết mỗi ngày 15 từ >> bot ơi học lại đi|DECK_SET paused=false
+21-0581|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ Triết mỗi ngày 5 từ >> bao gio hoc het bo nay|REVIEW_REPORT field=finish_date
+21-0582|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ IELTS mỗi ngày 20 từ >> gui bo nay cho Dung|DECK_SHARE person=Dũng
+21-0583|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Triết mỗi ngày 10 từ >> xóa bộ Triết|ASK action=DECK_DELETE
+21-0584|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Hàn mỗi ngày 10 từ >> dời giờ ôn sang 19h45|DECK_SET remind=19:45
+21-0585|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Triết mỗi ngày 15 từ >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0586|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ Hóa 12 mỗi ngày 10 từ >> xuất ra file|EXPORT kind=flashcard
+21-0587|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: borrow = mượn >> mua the dien thoai 80k|EXPENSE_ADD amount=80000
+21-0588|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: quite = khá là >> ờ thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0589|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: quite = khá là >> từ mai 6 rưỡi sáng nhắc chạy bộ|REMINDER_ADD time=06:30
+21-0590|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> nhớ Hoa quá|NONE
+21-0591|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> khó chịu ghê|NONE
+21-0592|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> quên mang ô rồi|NONE
+21-0593|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: quite = khá là >> tu nha den truong mat 20 phut|NONE
+21-0594|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> đóng tiền học thêm 250.000đ|EXPENSE_ADD amount=250000
+21-0595|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ although = mặc dù >> borrow = mượn|CARD_ADD text=borrow = mượn
+21-0596|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ quite = khá là >> thêm schedule = lịch trình nữa|CARD_ADD text=schedule = lịch trình
+21-0597|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ xin chào = 안녕하세요 >> apple = quả táo; environment = môi trường|CARD_ADD text=apple = quả táo,environment = môi trường
+21-0598|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm thẻ environment = môi trường >> sửa nghĩa thành cái khác: although = mặc dù|CARD_EDIT text=although = mặc dù
+21-0599|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm thẻ environment = môi trường >> xóa thẻ vừa rồi|CARD_DELETE
+21-0600|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> cho vào bộ tiếng Hàn|CARD_MOVE deck=tiếng Hàn
+21-0601|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0602|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0603|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0604|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: schedule = lịch trình >> à đổi tên bộ thành Hóa 12|DECK_RENAME name=Hóa 12
+21-0605|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: deadline = hạn chót >> nhập từ file Excel nghen|CARD_IMPORT
+21-0606|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> environment = môi trường >> apple = quả táo|CARD_DUPLICATE text=apple = quả táo
+21-0607|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: quite = khá là >> ừm ôn luôn đi|REVIEW_START
+21-0608|Thêm thẻ|tự soạn|cất riêng|thêm từ đệm|thêm từ: apple = quả táo >> bot ơi từ này nghĩa là gì|CARD_QUERY
+21-0609|Ôn bài|tự soạn|mở|không dấu|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> ~hỏi: H2SO4 = axit sunfuric >> nho|REVIEW_GRADE grade=good
+21-0610|Ôn bài|tự soạn|cất riêng|viết tắt|thêm từ: environment = môi trường >> ôn luôn >> ~hỏi: environment = môi trường >> quên r|REVIEW_GRADE grade=again
+21-0611|Ôn bài|tự soạn|cất riêng|chuẩn|thêm từ: deadline = hạn chót >> ôn luôn >> ~hỏi: deadline = hạn chót >> khó quá|REVIEW_GRADE grade=hard
+21-0612|Ôn bài|tự soạn|mở|không dấu|thêm từ: borrow = mượn >> ôn luôn >> ~hỏi: borrow = mượn >> de ot|REVIEW_GRADE grade=easy
+21-0613|Ôn bài|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> ôn luôn >> ~hỏi: schedule = lịch trình >> cho xem đáp án|REVIEW_SHOW
+21-0614|Ôn bài|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> ~hỏi: H2SO4 = axit sunfuric >> gợi ý đi|REVIEW_HINT
+21-0615|Ôn bài|tự soạn|mở|thêm từ đệm|thêm từ: 1945 = năm độc lập >> ôn luôn >> ~hỏi: 1945 = năm độc lập >> nhớ nghen >> a nham, quen|REVIEW_REGRADE grade=again
+21-0616|Ôn bài|tự soạn|mở|không dấu|thêm từ: 水 = nước >> ôn luôn >> ~hỏi: 水 = nước >> bo qua|REVIEW_SKIP
+21-0617|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> hôm nay ôn 10 thẻ thôi|REVIEW_START limit=10
+21-0618|Ôn bài|tự soạn|mở|không dấu|ôn bài >> con bao nhieu the|REVIEW_STATUS
+21-0619|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0620|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0621|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> trộn cả bộ tiếng Anh vào|REVIEW_START deck_add=tiếng Anh
+21-0622|Ôn bài|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> ~hỏi: H2SO4 = axit sunfuric >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0623|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> tăng lên 15 từ một ngày|DECK_SET new_per_day=15
+21-0624|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 11h trưa nhắc mình ôn từ vựng >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0625|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0626|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0627|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 7h nhắc mình ôn từ vựng >> may hom nay ban, tam dung|DECK_SET paused=true
+21-0628|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 5h chiều nhắc mình ôn từ vựng >> ừm học lại đi|DECK_SET paused=false
+21-0629|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 7h nhắc mình ôn từ vựng >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0630|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> gửi bộ này cho Ngọc|DECK_SHARE person=Ngọc
+21-0631|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|ôn bài xong rồi >> xóa bộ tiếng Anh|ASK action=DECK_DELETE
+21-0632|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> dời giờ ôn sang 5h chiều|DECK_SET remind=17:00
+21-0633|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 9h30 nhắc mình ôn từ vựng >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0634|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 7h nhắc mình ôn từ vựng >> xuất ra file|EXPORT kind=flashcard
+21-0635|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> mua thẻ điện thoại 50k|EXPENSE_ADD amount=50000
+21-0636|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: umbrella = cái ô >> the ngan hang cua minh o dau|NOTE_QUERY
+21-0637|Dễ nhầm|tự soạn|cất riêng|chuẩn|ôn bài >> từ mai 15h nhắc chạy bộ|REMINDER_ADD time=15:00
+21-0638|Dễ nhầm|tự soạn|mở|không dấu|ôn bài >> nho Mai qua|NONE
+21-0639|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: borrow = mượn >> kho chiu ghe|NONE
+21-0640|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> quên mang ô rồi|NONE
+21-0641|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> từ nhà đến trường mất 20 phút|NONE
+21-0642|Dễ nhầm|tự soạn|mở|không dấu|ôn bài >> dong tien hoc them 2 trieu|EXPENSE_ADD amount=2000000
+21-0643|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: environment = môi trường >> 水 = nước|CARD_ADD text=水 = nước
+21-0644|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: deadline = hạn chót >> thêm borrow = mượn nữa|CARD_ADD text=borrow = mượn
+21-0645|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: deadline = hạn chót >> 1945 = năm độc lập; borrow = mượn|CARD_ADD text=1945 = năm độc lập,borrow = mượn
+21-0646|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: H2SO4 = axit sunfuric >> sửa nghĩa thành cái khác: borrow = mượn|CARD_EDIT text=borrow = mượn
+21-0647|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: 1945 = năm độc lập >> xóa thẻ vừa rồi|CARD_DELETE
+21-0648|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ schedule = lịch trình >> cho vào bộ Triết|CARD_MOVE deck=Triết
+21-0649|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ borrow = mượn >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0650|Thêm thẻ|tự soạn|mở|không dấu|thêm thẻ umbrella = cái ô >> hoi nguoc lai luon|CARD_SET reverse=true
+21-0651|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm thẻ although = mặc dù >> à bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0652|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 水 = nước >> đổi tên bộ thành tiếng Anh|DECK_RENAME name=tiếng Anh
+21-0653|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ environment = môi trường >> nhập từ file Excel|CARD_IMPORT
+21-0654|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ apple = quả táo >> schedule = lịch trình >> apple = quả táo|CARD_DUPLICATE text=apple = quả táo
+21-0655|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: environment = môi trường >> ờ ôn luôn đi|REVIEW_START
+21-0656|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm thẻ quite = khá là >> từ này nghĩa là gì|CARD_QUERY
+21-0657|Ôn bài|tự soạn|mở|không dấu|ôn bài >> ~hỏi: borrow = mượn >> nho|REVIEW_GRADE grade=good
+21-0658|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bài >> ~hỏi: environment = môi trường >> quên rồi|REVIEW_GRADE grade=again
+21-0659|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bộ IELTS >> ~hỏi: umbrella = cái ô >> khó quá|REVIEW_GRADE grade=hard
+21-0660|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: umbrella = cái ô >> dễ ợt|REVIEW_GRADE grade=easy
+21-0661|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: environment = môi trường >> cho xem đáp án|REVIEW_SHOW
+21-0662|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: apple = quả táo >> gợi ý đi|REVIEW_HINT
+21-0663|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bài >> ~hỏi: 1945 = năm độc lập >> nhớ >> à nhầm, quên nha|REVIEW_REGRADE grade=again
+21-0664|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: umbrella = cái ô >> bỏ qua|REVIEW_SKIP
+21-0665|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> hôm nay ôn 20 thẻ thôi|REVIEW_START limit=20
+21-0666|Ôn bài|tự soạn|mở|viết tắt|thêm từ: 1945 = năm độc lập >> ôn luôn >> còn bn thẻ|REVIEW_STATUS
+21-0667|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ IELTS >> ờ nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0668|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Triết >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0669|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Triết >> trộn cả bộ tiếng Anh vào|REVIEW_START deck_add=tiếng Anh
+21-0670|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: umbrella = cái ô >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0671|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> tăng lên 5 từ một ngày nhé|DECK_SET new_per_day=5
+21-0672|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0673|Nhắc và tiến độ|tự soạn|cất riêng|không dấu|mỗi tối 11h trưa nhắc mình ôn từ vựng >> tu nao hay sai nhat|REVIEW_REPORT field=weak
+21-0674|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0675|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 5h chiều nhắc mình ôn từ vựng >> may hom nay ban, tam dung|DECK_SET paused=true
+21-0676|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 11h trưa nhắc mình ôn từ vựng >> học lại đi|DECK_SET paused=false
+21-0677|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 8h sáng nhắc mình ôn từ vựng >> ừm bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0678|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> gửi bộ này cho Hùng|DECK_SHARE person=Hùng
+21-0679|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|mỗi tối 15h nhắc mình ôn từ vựng >> này xóa bộ lịch sử|ASK action=DECK_DELETE
+21-0680|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 15h nhắc mình ôn từ vựng >> dời giờ ôn sang 8h tối|DECK_SET remind=20:00
+21-0681|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0682|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 9 giờ tối nhắc mình ôn từ vựng >> xuất ra file|EXPORT kind=flashcard
+21-0683|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: H2SO4 = axit sunfuric >> mua thẻ điện thoại 50k nha|EXPENSE_ADD amount=50000
+21-0684|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0685|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: 1945 = năm độc lập >> từ mai 6 rưỡi sáng nhắc chạy bộ|REMINDER_ADD time=06:30
+21-0686|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: 1945 = năm độc lập >> nho Lan qua|NONE
+21-0687|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: environment = môi trường >> kho chiu ghe|NONE
+21-0688|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: quite = khá là >> quen mang o roi|NONE
+21-0689|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 1945 = năm độc lập >> từ nhà đến trường mất 20 phút|NONE
+21-0690|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> đóng tiền học thêm 35k|EXPENSE_ADD amount=35000
+21-0691|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Anh >> environment = môi trường >> schedule = lịch trình|CARD_ADD text=schedule = lịch trình
+21-0692|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Hàn >> borrow = mượn >> thêm 1945 = năm độc lập nữa|CARD_ADD text=1945 = năm độc lập
+21-0693|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> apple = quả táo >> environment = môi trường; schedule = lịch trình|CARD_ADD text=environment = môi trường,schedule = lịch trình
+21-0694|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> although = mặc dù >> sửa nghĩa thành cái khác: deadline = hạn chót|CARD_EDIT text=deadline = hạn chót
+21-0695|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ tiếng Anh >> umbrella = cái ô >> xóa thẻ vừa rồi|CARD_DELETE
+21-0696|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: schedule = lịch trình >> cho vào bộ thuật ngữ kế toán|CARD_MOVE deck=thuật ngữ kế toán
+21-0697|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: deadline = hạn chót >> thêm ví dụ: I like it a lot giùm cái|CARD_SET example=I like it a lot
+21-0698|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: apple = quả táo >> hỏi ngược lại luôn nhá|CARD_SET reverse=true
+21-0699|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: quite = khá là >> bo nay co bao nhieu the|DECK_QUERY field=count
+21-0700|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: apple = quả táo >> đổi tên bộ thành Hóa 12|DECK_RENAME name=Hóa 12
+21-0701|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: apple = quả táo >> nhập từ file Excel|CARD_IMPORT
+21-0702|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: 水 = nước >> xin chào = 안녕하세요 >> 水 = nước|CARD_DUPLICATE text=水 = nước
+21-0703|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: apple = quả táo >> ôn luôn đi|REVIEW_START
+21-0704|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: H2SO4 = axit sunfuric >> từ này nghĩa là gì|CARD_QUERY
+21-0705|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> ~hỏi: 水 = nước >> nhớ|REVIEW_GRADE grade=good
+21-0706|Ôn bài|tự soạn|cất riêng|không dấu|ôn bộ lịch sử >> ~hỏi: xin chào = 안녕하세요 >> quen roi|REVIEW_GRADE grade=again
+21-0707|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bộ tiếng Anh >> ~hỏi: quite = khá là >> khó quá|REVIEW_GRADE grade=hard
+21-0708|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ Hóa 12 >> ~hỏi: H2SO4 = axit sunfuric >> dễ ợt nghen|REVIEW_GRADE grade=easy
+21-0709|Ôn bài|tự soạn|mở|chuẩn|ôn bộ thuật ngữ kế toán >> ~hỏi: umbrella = cái ô >> cho xem đáp án|REVIEW_SHOW
+21-0710|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ Triết >> ~hỏi: quite = khá là >> à gợi ý đi|REVIEW_HINT
+21-0711|Ôn bài|tự soạn|mở|không dấu|ôn bộ tiếng Anh >> ~hỏi: 水 = nước >> nhớ >> a nham, quen|REVIEW_REGRADE grade=again
+21-0712|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ IELTS >> ~hỏi: 1945 = năm độc lập >> ừm bỏ qua|REVIEW_SKIP
+21-0713|Ôn bài|tự soạn|mở|thêm từ đệm|kiểm tra từ vựng đi >> này hôm nay ôn 10 thẻ thôi|REVIEW_START limit=10
+21-0714|Ôn bài|tự soạn|mở|viết tắt|thêm từ: quite = khá là >> ôn luôn >> còn bn thẻ|REVIEW_STATUS
+21-0715|Ôn bài|tự soạn|mở|thêm từ đệm|thêm từ: quite = khá là >> ôn luôn >> nghỉ, mai ôn tiếp nhá|REVIEW_STOP
+21-0716|Ôn bài|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> ôn luôn >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0717|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> trộn cả bộ IELTS vào|REVIEW_START deck_add=IELTS
+21-0718|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ tiếng Anh >> ~hỏi: xin chào = 안녕하세요 >> bot ơi thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0719|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 10 từ >> tăng lên 15 từ một ngày|DECK_SET new_per_day=15
+21-0720|Nhắc và tiến độ|tự soạn|cất riêng|không dấu|học bộ tiếng Anh mỗi ngày 10 từ >> tuan nay hoc duoc may tu|REVIEW_REPORT range=week
+21-0721|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Hóa 12 mỗi ngày 10 từ >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0722|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ tiếng Anh mỗi ngày 15 từ >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0723|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ lịch sử mỗi ngày 20 từ >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0724|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ thuật ngữ kế toán mỗi ngày 10 từ >> hoc lai di|DECK_SET paused=false
+21-0725|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Hàn mỗi ngày 10 từ >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0726|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ Triết mỗi ngày 5 từ >> gửi bộ này cho Lan|DECK_SHARE person=Lan
+21-0727|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ tiếng Hàn mỗi ngày 20 từ >> xóa bộ tiếng Hàn|ASK action=DECK_DELETE
+21-0728|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ tiếng Hàn mỗi ngày 15 từ >> doi gio on sang 11h trua|DECK_SET remind=11:00
+21-0729|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ IELTS mỗi ngày 15 từ >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0730|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Anh mỗi ngày 15 từ >> xuất ra file|EXPORT kind=flashcard
+21-0731|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> mua thẻ điện thoại 30 ngàn|EXPENSE_ADD amount=30000
+21-0732|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: although = mặc dù >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0733|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|ôn bài >> từ mai 7h nhắc chạy bộ nhe|REMINDER_ADD time=07:00
+21-0734|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> nhớ Linh quá|NONE
+21-0735|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> khó chịu ghê|NONE
+21-0736|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: although = mặc dù >> ê quên mang ô rồi|NONE
+21-0737|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> từ nhà đến trường mất 20 phút|NONE
+21-0738|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> đóng tiền học thêm 90k|EXPENSE_ADD amount=90000
+21-0739|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> borrow = mượn|CARD_ADD text=borrow = mượn
+21-0740|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> thêm 水 = nước nữa|CARD_ADD text=水 = nước
+21-0741|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> 1945 = năm độc lập; apple = quả táo|CARD_ADD text=1945 = năm độc lập,apple = quả táo
+21-0742|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: 1945 = năm độc lập >> sửa nghĩa thành cái khác: borrow = mượn|CARD_EDIT text=borrow = mượn
+21-0743|Thêm thẻ|tự soạn|cất riêng|thêm từ đệm|thêm từ: deadline = hạn chót >> ê xóa thẻ vừa rồi|CARD_DELETE
+21-0744|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ lịch sử >> xin chào = 안녕하세요 >> cho vào bộ Hóa 12|CARD_MOVE deck=Hóa 12
+21-0745|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> although = mặc dù >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0746|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Hàn >> apple = quả táo >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0747|Thêm thẻ|tự soạn|mở|không dấu|tạo bộ thẻ Hóa 12 >> xin chào = 안녕하세요 >> bo nay co bao nhieu the|DECK_QUERY field=count
+21-0748|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ Hóa 12 >> deadline = hạn chót >> đổi tên bộ thành tiếng Hàn|DECK_RENAME name=tiếng Hàn
+21-0749|Thêm thẻ|tự soạn|mở|thêm từ đệm|tạo bộ thẻ thuật ngữ kế toán >> 水 = nước >> ừm nhập từ file Excel|CARD_IMPORT
+21-0750|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ lịch sử >> quite = khá là >> 1945 = năm độc lập >> quite = khá là|CARD_DUPLICATE text=quite = khá là
+21-0751|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> 水 = nước >> ôn luôn đi|REVIEW_START
+21-0752|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> quite = khá là >> từ này nghĩa là gì|CARD_QUERY
+21-0753|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: xin chào = 안녕하세요 >> nhớ|REVIEW_GRADE grade=good
+21-0754|Ôn bài|tự soạn|cất riêng|chuẩn|thêm từ: umbrella = cái ô >> ôn luôn >> ~hỏi: umbrella = cái ô >> quên rồi|REVIEW_GRADE grade=again
+21-0755|Ôn bài|tự soạn|cất riêng|chuẩn|kiểm tra từ vựng đi >> ~hỏi: 1945 = năm độc lập >> khó quá|REVIEW_GRADE grade=hard
+21-0756|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: schedule = lịch trình >> de ot|REVIEW_GRADE grade=easy
+21-0757|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: deadline = hạn chót >> cho xem dap an|REVIEW_SHOW
+21-0758|Ôn bài|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> ôn luôn >> ~hỏi: apple = quả táo >> gợi ý đi|REVIEW_HINT
+21-0759|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: environment = môi trường >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-0760|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: deadline = hạn chót >> bỏ qua|REVIEW_SKIP
+21-0761|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> hôm nay ôn 20 thẻ thôi|REVIEW_START limit=20
+21-0762|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ Hóa 12 >> này còn bao nhiêu thẻ|REVIEW_STATUS
+21-0763|Ôn bài|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> ôn luôn >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0764|Ôn bài|tự soạn|mở|không dấu|thêm từ: although = mặc dù >> ôn luôn >> on may tu hay quen thoi|REVIEW_START filter=weak
+21-0765|Ôn bài|tự soạn|mở|thêm từ đệm|thêm từ: borrow = mượn >> ôn luôn >> trộn cả bộ lịch sử vào nhé|REVIEW_START deck_add=lịch sử
+21-0766|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: quite = khá là >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0767|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 11h trưa nhắc mình ôn từ vựng >> này tăng lên 5 từ một ngày|DECK_SET new_per_day=5
+21-0768|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|học bộ Triết mỗi ngày 20 từ >> bot ơi tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0769|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 15h nhắc mình ôn từ vựng >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0770|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 9h30 nhắc mình ôn từ vựng >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-0771|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 19h45 nhắc mình ôn từ vựng >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0772|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ tiếng Anh mỗi ngày 15 từ >> à học lại đi|DECK_SET paused=false
+21-0773|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ lịch sử mỗi ngày 15 từ >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0774|Nhắc và tiến độ|tự soạn|mở|không dấu|ôn bài xong rồi >> gui bo nay cho Binh|DECK_SHARE person=Bình
+21-0775|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|ôn bài xong rồi >> xóa bộ tiếng Hàn|ASK action=DECK_DELETE
+21-0776|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> dời giờ ôn sang 6 rưỡi sáng|DECK_SET remind=06:30
+21-0777|Nhắc và tiến độ|tự soạn|cất riêng|không dấu|mỗi tối 15h nhắc mình ôn từ vựng >> bi don nhieu qua, chia ra gium|DECK_SPREAD
+21-0778|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 8h sáng nhắc mình ôn từ vựng >> xuat ra file|EXPORT kind=flashcard
+21-0779|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> mua thẻ điện thoại 50k|EXPENSE_ADD amount=50000
+21-0780|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0781|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|thêm từ: schedule = lịch trình >> từ mai 2h chiều nhắc chạy bộ nhé|REMINDER_ADD time=14:00
+21-0782|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: umbrella = cái ô >> nhớ Khoa quá|NONE
+21-0783|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 1945 = năm độc lập >> khó chịu ghê|NONE
+21-0784|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: deadline = hạn chót >> ừm quên mang ô rồi|NONE
+21-0785|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: although = mặc dù >> từ nhà đến trường mất 20 phút|NONE
+21-0786|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> đóng tiền học thêm 1tr2|EXPENSE_ADD amount=1200000
+21-0787|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 水 = nước >> apple = quả táo|CARD_ADD text=apple = quả táo
+21-0788|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ deadline = hạn chót >> thêm H2SO4 = axit sunfuric nữa|CARD_ADD text=H2SO4 = axit sunfuric
+21-0789|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 水 = nước >> borrow = mượn; umbrella = cái ô|CARD_ADD text=borrow = mượn,umbrella = cái ô
+21-0790|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm thẻ environment = môi trường >> sửa nghĩa thành cái khác: quite = khá là|CARD_EDIT text=quite = khá là
+21-0791|Thêm thẻ|tự soạn|cất riêng|không dấu|thêm thẻ umbrella = cái ô >> xoa the vua roi|CARD_DELETE
+21-0792|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> cho vào bộ IELTS|CARD_MOVE deck=IELTS
+21-0793|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ apple = quả táo >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0794|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: quite = khá là >> hỏi ngược lại luôn nhe|CARD_SET reverse=true
+21-0795|Thêm thẻ|tự soạn|mở|viết tắt|thêm từ: environment = môi trường >> bộ này có bn thẻ|DECK_QUERY field=count
+21-0796|Thêm thẻ|tự soạn|mở|không dấu|thêm từ: apple = quả táo >> doi ten bo thanh IELTS|DECK_RENAME name=IELTS
+21-0797|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: umbrella = cái ô >> nhập từ file Excel nhá|CARD_IMPORT
+21-0798|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: although = mặc dù >> schedule = lịch trình >> although = mặc dù|CARD_DUPLICATE text=although = mặc dù
+21-0799|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: environment = môi trường >> này ôn luôn đi|REVIEW_START
+21-0800|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: 水 = nước >> từ này nghĩa là gì|CARD_QUERY
+21-0801|Ôn bài|tự soạn|mở|chuẩn|thêm từ: quite = khá là >> ôn luôn >> ~hỏi: quite = khá là >> nhớ|REVIEW_GRADE grade=good
+21-0802|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bài >> ~hỏi: 1945 = năm độc lập >> quên rồi|REVIEW_GRADE grade=again
+21-0803|Ôn bài|tự soạn|cất riêng|chuẩn|thêm từ: environment = môi trường >> ôn luôn >> ~hỏi: environment = môi trường >> khó quá|REVIEW_GRADE grade=hard
+21-0804|Ôn bài|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> ~hỏi: H2SO4 = axit sunfuric >> dễ ợt|REVIEW_GRADE grade=easy
+21-0805|Ôn bài|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> ôn luôn >> ~hỏi: 水 = nước >> cho xem đáp án|REVIEW_SHOW
+21-0806|Ôn bài|tự soạn|mở|không dấu|thêm từ: 水 = nước >> ôn luôn >> ~hỏi: 水 = nước >> goi y di|REVIEW_HINT
+21-0807|Ôn bài|tự soạn|mở|chuẩn|thêm từ: quite = khá là >> ôn luôn >> ~hỏi: quite = khá là >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-0808|Ôn bài|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> ôn luôn >> ~hỏi: xin chào = 안녕하세요 >> bỏ qua|REVIEW_SKIP
+21-0809|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> hôm nay ôn 5 thẻ thôi|REVIEW_START limit=5
+21-0810|Ôn bài|tự soạn|mở|chuẩn|ôn bộ IELTS >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0811|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ tiếng Anh >> ờ nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0812|Ôn bài|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> ôn luôn >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0813|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> trộn cả bộ IELTS vào|REVIEW_START deck_add=IELTS
+21-0814|Ôn bài|tự soạn|mở|không dấu|thêm từ: schedule = lịch trình >> ôn luôn >> ~hỏi: schedule = lịch trình >> the nay sai nghia|ASK action=CARD_EDIT
+21-0815|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 9h30 nhắc mình ôn từ vựng >> tăng lên 5 từ một ngày nhé|DECK_SET new_per_day=5
+21-0816|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 9h30 nhắc mình ôn từ vựng >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0817|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 7h nhắc mình ôn từ vựng >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0818|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Anh mỗi ngày 20 từ >> chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0819|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ Triết mỗi ngày 20 từ >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0820|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 5 từ >> học lại đi|DECK_SET paused=false
+21-0821|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> bao gio hoc het bo nay|REVIEW_REPORT field=finish_date
+21-0822|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 9h30 nhắc mình ôn từ vựng >> gui bo nay cho Lan|DECK_SHARE person=Lan
+21-0823|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> xóa bộ Triết|ASK action=DECK_DELETE
+21-0824|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 15h nhắc mình ôn từ vựng >> doi gio on sang 7h|DECK_SET remind=07:00
+21-0825|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0826|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 2h chiều nhắc mình ôn từ vựng >> xuất ra file|EXPORT kind=flashcard
+21-0827|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: 水 = nước >> à mua thẻ điện thoại 65k|EXPENSE_ADD amount=65000
+21-0828|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: 1945 = năm độc lập >> ờ thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0829|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: deadline = hạn chót >> từ mai 6 rưỡi sáng nhắc chạy bộ|REMINDER_ADD time=06:30
+21-0830|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> nhớ Lan quá|NONE
+21-0831|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: umbrella = cái ô >> khó chịu ghê|NONE
+21-0832|Dễ nhầm|tự soạn|mở|viết tắt|thêm từ: 水 = nước >> quên mang ô r|NONE
+21-0833|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> từ nhà đến trường mất 20 phút|NONE
+21-0834|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 1945 = năm độc lập >> đóng tiền học thêm 35k|EXPENSE_ADD amount=35000
+21-0835|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: schedule = lịch trình >> although = mặc dù|CARD_ADD text=although = mặc dù
+21-0836|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: 水 = nước >> thêm umbrella = cái ô nữa|CARD_ADD text=umbrella = cái ô
+21-0837|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: borrow = mượn >> schedule = lịch trình; apple = quả táo|CARD_ADD text=schedule = lịch trình,apple = quả táo
+21-0838|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: 水 = nước >> sửa nghĩa thành cái khác: although = mặc dù|CARD_EDIT text=although = mặc dù
+21-0839|Thêm thẻ|tự soạn|cất riêng|viết tắt|học từ mới: deadline = hạn chót >> xóa thẻ vừa r|CARD_DELETE
+21-0840|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm thẻ environment = môi trường >> cho vào bộ Triết nghen|CARD_MOVE deck=Triết
+21-0841|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: xin chào = 안녕하세요 >> thêm ví dụ: I like it a lot nhe|CARD_SET example=I like it a lot
+21-0842|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm thẻ environment = môi trường >> hỏi ngược lại luôn nha|CARD_SET reverse=true
+21-0843|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ deadline = hạn chót >> bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0844|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ quite = khá là >> đổi tên bộ thành tiếng Hàn|DECK_RENAME name=tiếng Hàn
+21-0845|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: H2SO4 = axit sunfuric >> nhap tu file Excel|CARD_IMPORT
+21-0846|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ although = mặc dù >> schedule = lịch trình >> although = mặc dù|CARD_DUPLICATE text=although = mặc dù
+21-0847|Thêm thẻ|tự soạn|mở|không dấu|thêm thẻ 1945 = năm độc lập >> on luon di|REVIEW_START
+21-0848|Thêm thẻ|tự soạn|cất riêng|thêm từ đệm|thêm thẻ schedule = lịch trình >> à từ này nghĩa là gì|CARD_QUERY
+21-0849|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: 1945 = năm độc lập >> nhớ|REVIEW_GRADE grade=good
+21-0850|Ôn bài|tự soạn|cất riêng|viết tắt|ôn bài >> ~hỏi: borrow = mượn >> quên r|REVIEW_GRADE grade=again
+21-0851|Ôn bài|tự soạn|cất riêng|không dấu|ôn bài >> ~hỏi: 1945 = năm độc lập >> kho qua|REVIEW_GRADE grade=hard
+21-0852|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: although = mặc dù >> dễ ợt|REVIEW_GRADE grade=easy
+21-0853|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bài >> ~hỏi: schedule = lịch trình >> này cho xem đáp án|REVIEW_SHOW
+21-0854|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bài >> ~hỏi: environment = môi trường >> à gợi ý đi|REVIEW_HINT
+21-0855|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: umbrella = cái ô >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-0856|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> ~hỏi: quite = khá là >> bỏ qua|REVIEW_SKIP
+21-0857|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> hôm nay ôn 15 thẻ thôi|REVIEW_START limit=15
+21-0858|Ôn bài|tự soạn|mở|viết tắt|thêm từ: apple = quả táo >> ôn luôn >> còn bn thẻ|REVIEW_STATUS
+21-0859|Ôn bài|tự soạn|mở|chuẩn|ôn bộ lịch sử >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-0860|Ôn bài|tự soạn|mở|chuẩn|ôn bộ lịch sử >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0861|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> trộn cả bộ IELTS vào|REVIEW_START deck_add=IELTS
+21-0862|Ôn bài|tự soạn|mở|không dấu|ôn bộ Triết >> ~hỏi: xin chào = 안녕하세요 >> the nay sai nghia|ASK action=CARD_EDIT
+21-0863|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ lịch sử mỗi ngày 5 từ >> tăng lên 15 từ một ngày|DECK_SET new_per_day=15
+21-0864|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|học bộ Hóa 12 mỗi ngày 20 từ >> ừm tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0865|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ tiếng Anh mỗi ngày 5 từ >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0866|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 11h trưa nhắc mình ôn từ vựng >> chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0867|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Anh mỗi ngày 15 từ >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0868|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> ê học lại đi|DECK_SET paused=false
+21-0869|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> bao gio hoc het bo nay|REVIEW_REPORT field=finish_date
+21-0870|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ Hóa 12 mỗi ngày 15 từ >> gửi bộ này cho Bình|DECK_SHARE person=Bình
+21-0871|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Hóa 12 mỗi ngày 15 từ >> xóa bộ Hóa 12|ASK action=DECK_DELETE
+21-0872|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Anh mỗi ngày 10 từ >> dời giờ ôn sang 11h trưa|DECK_SET remind=11:00
+21-0873|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ tiếng Hàn mỗi ngày 20 từ >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0874|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Hàn mỗi ngày 10 từ >> xuất ra file|EXPORT kind=flashcard
+21-0875|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: umbrella = cái ô >> mua thẻ điện thoại 50k|EXPENSE_ADD amount=50000
+21-0876|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0877|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: borrow = mượn >> từ mai 9h30 nhắc chạy bộ|REMINDER_ADD time=09:30
+21-0878|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> nhớ Linh quá|NONE
+21-0879|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> khó chịu ghê|NONE
+21-0880|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: H2SO4 = axit sunfuric >> này quên mang ô rồi|NONE
+21-0881|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> từ nhà đến trường mất 20 phút|NONE
+21-0882|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> đóng tiền học thêm 250.000đ|EXPENSE_ADD amount=250000
+21-0883|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> 水 = nước >> xin chào = 안녕하세요|CARD_ADD text=xin chào = 안녕하세요
+21-0884|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> although = mặc dù >> thêm H2SO4 = axit sunfuric nữa|CARD_ADD text=H2SO4 = axit sunfuric
+21-0885|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Hàn >> 1945 = năm độc lập >> although = mặc dù; borrow = mượn|CARD_ADD text=although = mặc dù,borrow = mượn
+21-0886|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ tiếng Anh >> 水 = nước >> sửa nghĩa thành cái khác: environment = môi trường|CARD_EDIT text=environment = môi trường
+21-0887|Thêm thẻ|tự soạn|cất riêng|viết tắt|tạo bộ thẻ tiếng Hàn >> xin chào = 안녕하세요 >> xóa thẻ vừa r|CARD_DELETE
+21-0888|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: although = mặc dù >> cho vao bo Hoa 12|CARD_MOVE deck=Hóa 12
+21-0889|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: environment = môi trường >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0890|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: quite = khá là >> hoi nguoc lai luon|CARD_SET reverse=true
+21-0891|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: H2SO4 = axit sunfuric >> ê bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0892|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: deadline = hạn chót >> doi ten bo thanh tieng Anh|DECK_RENAME name=tiếng Anh
+21-0893|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: deadline = hạn chót >> nhập từ file Excel|CARD_IMPORT
+21-0894|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: H2SO4 = axit sunfuric >> deadline = hạn chót >> H2SO4 = axit sunfuric|CARD_DUPLICATE text=H2SO4 = axit sunfuric
+21-0895|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ Hóa 12 >> schedule = lịch trình >> ôn luôn đi|REVIEW_START
+21-0896|Thêm thẻ|tự soạn|cất riêng|không dấu|học từ mới: apple = quả táo >> tu nay nghia la gi|CARD_QUERY
+21-0897|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Hóa 12 >> ~hỏi: 水 = nước >> nhớ|REVIEW_GRADE grade=good
+21-0898|Ôn bài|tự soạn|cất riêng|thêm từ đệm|ôn bộ thuật ngữ kế toán >> ~hỏi: schedule = lịch trình >> à quên rồi|REVIEW_GRADE grade=again
+21-0899|Ôn bài|tự soạn|cất riêng|thêm từ đệm|ôn bộ lịch sử >> ~hỏi: borrow = mượn >> khó quá nhe|REVIEW_GRADE grade=hard
+21-0900|Ôn bài|tự soạn|mở|không dấu|ôn bộ IELTS >> ~hỏi: deadline = hạn chót >> de ot|REVIEW_GRADE grade=easy
+21-0901|Ôn bài|tự soạn|mở|chuẩn|ôn bộ thuật ngữ kế toán >> ~hỏi: borrow = mượn >> cho xem đáp án|REVIEW_SHOW
+21-0902|Ôn bài|tự soạn|mở|không dấu|ôn bộ tiếng Anh >> ~hỏi: umbrella = cái ô >> goi y di|REVIEW_HINT
+21-0903|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> ~hỏi: quite = khá là >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-0904|Ôn bài|tự soạn|mở|chuẩn|ôn bộ lịch sử >> ~hỏi: although = mặc dù >> bỏ qua|REVIEW_SKIP
+21-0905|Ôn bài|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> ôn luôn >> hôm nay ôn 20 thẻ thôi|REVIEW_START limit=20
+21-0906|Ôn bài|tự soạn|mở|chuẩn|ôn bộ thuật ngữ kế toán >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-0907|Ôn bài|tự soạn|mở|thêm từ đệm|thêm từ: schedule = lịch trình >> ôn luôn >> nghỉ, mai ôn tiếp nhá|REVIEW_STOP
+21-0908|Ôn bài|tự soạn|mở|thêm từ đệm|thêm từ: umbrella = cái ô >> ôn luôn >> à ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0909|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> trộn cả bộ tiếng Hàn vào|REVIEW_START deck_add=tiếng Hàn
+21-0910|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ tiếng Anh >> ~hỏi: umbrella = cái ô >> ê thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-0911|Nhắc và tiến độ|tự soạn|mở|không dấu|ôn bài xong rồi >> tang len 20 tu mot ngay|DECK_SET new_per_day=20
+21-0912|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 20 từ >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0913|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Hóa 12 mỗi ngày 20 từ >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-0914|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ thuật ngữ kế toán mỗi ngày 10 từ >> này chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0915|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 9h30 nhắc mình ôn từ vựng >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-0916|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> học lại đi|DECK_SET paused=false
+21-0917|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 5h chiều nhắc mình ôn từ vựng >> ừm bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0918|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> gửi bộ này cho Minh|DECK_SHARE person=Minh
+21-0919|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|ôn bài xong rồi >> xóa bộ Triết|ASK action=DECK_DELETE
+21-0920|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> dời giờ ôn sang 11h trưa|DECK_SET remind=11:00
+21-0921|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 15 từ >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0922|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ Triết mỗi ngày 15 từ >> xuất ra file|EXPORT kind=flashcard
+21-0923|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: 1945 = năm độc lập >> mua thẻ điện thoại 25k nghen|EXPENSE_ADD amount=25000
+21-0924|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0925|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: environment = môi trường >> từ mai 19h45 nhắc chạy bộ|REMINDER_ADD time=19:45
+21-0926|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> nhớ Lan quá|NONE
+21-0927|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: although = mặc dù >> này khó chịu ghê|NONE
+21-0928|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: xin chào = 안녕하세요 >> quen mang o roi|NONE
+21-0929|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: umbrella = cái ô >> ờ từ nhà đến trường mất 20 phút|NONE
+21-0930|Dễ nhầm|tự soạn|mở|chuẩn|ôn bài >> đóng tiền học thêm 50k|EXPENSE_ADD amount=50000
+21-0931|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> deadline = hạn chót|CARD_ADD text=deadline = hạn chót
+21-0932|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> thêm xin chào = 안녕하세요 nữa|CARD_ADD text=xin chào = 안녕하세요
+21-0933|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> borrow = mượn; umbrella = cái ô|CARD_ADD text=borrow = mượn,umbrella = cái ô
+21-0934|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: 1945 = năm độc lập >> sửa nghĩa thành cái khác: environment = môi trường|CARD_EDIT text=environment = môi trường
+21-0935|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: umbrella = cái ô >> xóa thẻ vừa rồi|CARD_DELETE
+21-0936|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ thuật ngữ kế toán >> xin chào = 안녕하세요 >> cho vào bộ IELTS|CARD_MOVE deck=IELTS
+21-0937|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Anh >> 1945 = năm độc lập >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-0938|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ Triết >> umbrella = cái ô >> hỏi ngược lại luôn|CARD_SET reverse=true
+21-0939|Thêm thẻ|tự soạn|mở|thêm từ đệm|tạo bộ thẻ IELTS >> apple = quả táo >> bot ơi bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-0940|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Anh >> deadline = hạn chót >> đổi tên bộ thành lịch sử|DECK_RENAME name=lịch sử
+21-0941|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> deadline = hạn chót >> nhập từ file Excel|CARD_IMPORT
+21-0942|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Hàn >> 水 = nước >> borrow = mượn >> 水 = nước|CARD_DUPLICATE text=水 = nước
+21-0943|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Anh >> 水 = nước >> ôn luôn đi|REVIEW_START
+21-0944|Thêm thẻ|tự soạn|cất riêng|viết tắt|tạo bộ thẻ lịch sử >> 1945 = năm độc lập >> từ này nghĩa là j|CARD_QUERY
+21-0945|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: although = mặc dù >> nhớ|REVIEW_GRADE grade=good
+21-0946|Ôn bài|tự soạn|cất riêng|không dấu|kiểm tra từ vựng đi >> ~hỏi: although = mặc dù >> quen roi|REVIEW_GRADE grade=again
+21-0947|Ôn bài|tự soạn|cất riêng|chuẩn|kiểm tra từ vựng đi >> ~hỏi: although = mặc dù >> khó quá|REVIEW_GRADE grade=hard
+21-0948|Ôn bài|tự soạn|mở|chuẩn|kiểm tra từ vựng đi >> ~hỏi: H2SO4 = axit sunfuric >> dễ ợt|REVIEW_GRADE grade=easy
+21-0949|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: apple = quả táo >> cho xem dap an|REVIEW_SHOW
+21-0950|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: 水 = nước >> goi y di|REVIEW_HINT
+21-0951|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: 水 = nước >> nhớ >> a nham, quen|REVIEW_REGRADE grade=again
+21-0952|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: borrow = mượn >> bo qua|REVIEW_SKIP
+21-0953|Ôn bài|tự soạn|mở|viết tắt|thêm từ: deadline = hạn chót >> ôn luôn >> hnay ôn 20 thẻ thôi|REVIEW_START limit=20
+21-0954|Ôn bài|tự soạn|mở|không dấu|thêm từ: schedule = lịch trình >> ôn luôn >> con bao nhieu the|REVIEW_STATUS
+21-0955|Ôn bài|tự soạn|mở|không dấu|thêm từ: 水 = nước >> ôn luôn >> nghi, mai on tiep|REVIEW_STOP
+21-0956|Ôn bài|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> ôn luôn >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-0957|Ôn bài|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> trộn cả bộ Hóa 12 vào|REVIEW_START deck_add=Hóa 12
+21-0958|Ôn bài|tự soạn|mở|không dấu|kiểm tra từ vựng đi >> ~hỏi: borrow = mượn >> the nay sai nghia|ASK action=CARD_EDIT
+21-0959|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 15h nhắc mình ôn từ vựng >> tăng lên 10 từ một ngày|DECK_SET new_per_day=10
+21-0960|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ tiếng Anh mỗi ngày 5 từ >> tuần này học được mấy từ|REVIEW_REPORT range=week
+21-0961|Nhắc và tiến độ|tự soạn|cất riêng|không dấu|học bộ Triết mỗi ngày 5 từ >> tu nao hay sai nhat|REVIEW_REPORT field=weak
+21-0962|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 8h sáng nhắc mình ôn từ vựng >> ờ chuỗi mấy ngày rồi|REVIEW_REPORT field=streak
+21-0963|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 9 giờ tối nhắc mình ôn từ vựng >> may hom nay ban, tam dung|DECK_SET paused=true
+21-0964|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 7h nhắc mình ôn từ vựng >> học lại đi|DECK_SET paused=false
+21-0965|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-0966|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 19h45 nhắc mình ôn từ vựng >> gửi bộ này cho Dũng|DECK_SHARE person=Dũng
+21-0967|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 9h30 nhắc mình ôn từ vựng >> xóa bộ Hóa 12|ASK action=DECK_DELETE
+21-0968|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ IELTS mỗi ngày 5 từ >> dời giờ ôn sang 5h chiều|DECK_SET remind=17:00
+21-0969|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-0970|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 10 giờ kém 15 nhắc mình ôn từ vựng >> xuat ra file|EXPORT kind=flashcard
+21-0971|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> mua thẻ điện thoại 65k|EXPENSE_ADD amount=65000
+21-0972|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-0973|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: quite = khá là >> từ mai 15h nhắc chạy bộ|REMINDER_ADD time=15:00
+21-0974|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: quite = khá là >> nho Son qua|NONE
+21-0975|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: quite = khá là >> ừm khó chịu ghê|NONE
+21-0976|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: umbrella = cái ô >> quên mang ô rồi|NONE
+21-0977|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: schedule = lịch trình >> từ nhà đến trường mất 20 phút|NONE
+21-0978|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: umbrella = cái ô >> dong tien hoc them 450k|EXPENSE_ADD amount=450000
+21-0979|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 1945 = năm độc lập >> deadline = hạn chót|CARD_ADD text=deadline = hạn chót
+21-0980|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ xin chào = 안녕하세요 >> thêm 1945 = năm độc lập nữa|CARD_ADD text=1945 = năm độc lập
+21-0981|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 1945 = năm độc lập >> quite = khá là; apple = quả táo|CARD_ADD text=quite = khá là,apple = quả táo
+21-0982|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm thẻ H2SO4 = axit sunfuric >> sửa nghĩa thành cái khác: environment = môi trường|CARD_EDIT text=environment = môi trường
+21-0983|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: borrow = mượn >> xóa thẻ vừa rồi|CARD_DELETE
+21-0984|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> cho vào bộ tiếng Hàn|CARD_MOVE deck=tiếng Hàn
+21-0985|Thêm thẻ|tự soạn|mở|không dấu|thêm từ: 1945 = năm độc lập >> them vi du: I like it a lot|CARD_SET example=I like it a lot
+21-0986|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: borrow = mượn >> hoi nguoc lai luon|CARD_SET reverse=true
+21-0987|Thêm thẻ|tự soạn|mở|không dấu|thêm từ: quite = khá là >> bo nay co bao nhieu the|DECK_QUERY field=count
+21-0988|Thêm thẻ|tự soạn|mở|không dấu|thêm từ: xin chào = 안녕하세요 >> doi ten bo thanh thuat ngu ke toan|DECK_RENAME name=thuật ngữ kế toán
+21-0989|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 1945 = năm độc lập >> nhập từ file Excel|CARD_IMPORT
+21-0990|Thêm thẻ|tự soạn|mở|chuẩn|thêm từ: quite = khá là >> 1945 = năm độc lập >> quite = khá là|CARD_DUPLICATE text=quite = khá là
+21-0991|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm từ: schedule = lịch trình >> bot ơi ôn luôn đi|REVIEW_START
+21-0992|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm từ: environment = môi trường >> từ này nghĩa là gì|CARD_QUERY
+21-0993|Ôn bài|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> ôn luôn >> ~hỏi: xin chào = 안녕하세요 >> nhớ|REVIEW_GRADE grade=good
+21-0994|Ôn bài|tự soạn|cất riêng|thêm từ đệm|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> ~hỏi: H2SO4 = axit sunfuric >> bot ơi quên rồi|REVIEW_GRADE grade=again
+21-0995|Ôn bài|tự soạn|cất riêng|chuẩn|thêm từ: umbrella = cái ô >> ôn luôn >> ~hỏi: umbrella = cái ô >> khó quá|REVIEW_GRADE grade=hard
+21-0996|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: 1945 = năm độc lập >> dễ ợt|REVIEW_GRADE grade=easy
+21-0997|Ôn bài|tự soạn|mở|chuẩn|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> ~hỏi: H2SO4 = axit sunfuric >> cho xem đáp án|REVIEW_SHOW
+21-0998|Ôn bài|tự soạn|mở|không dấu|thêm từ: deadline = hạn chót >> ôn luôn >> ~hỏi: deadline = hạn chót >> goi y di|REVIEW_HINT
+21-0999|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: schedule = lịch trình >> nhớ >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-1000|Ôn bài|tự soạn|mở|không dấu|thêm từ: deadline = hạn chót >> ôn luôn >> ~hỏi: deadline = hạn chót >> bo qua|REVIEW_SKIP
+21-1001|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> hôm nay ôn 15 thẻ thôi|REVIEW_START limit=15
+21-1002|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ tiếng Hàn >> này còn bao nhiêu thẻ|REVIEW_STATUS
+21-1003|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ Triết >> nghỉ, mai ôn tiếp nghen|REVIEW_STOP
+21-1004|Ôn bài|tự soạn|mở|không dấu|ôn bộ tiếng Anh >> on may tu hay quen thoi|REVIEW_START filter=weak
+21-1005|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> trộn cả bộ Triết vào|REVIEW_START deck_add=Triết
+21-1006|Ôn bài|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> ôn luôn >> ~hỏi: deadline = hạn chót >> thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-1007|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ tiếng Anh mỗi ngày 15 từ >> tăng lên 20 từ một ngày|DECK_SET new_per_day=20
+21-1008|Nhắc và tiến độ|tự soạn|cất riêng|viết tắt|học bộ lịch sử mỗi ngày 5 từ >> tuần này học dc mấy từ|REVIEW_REPORT range=week
+21-1009|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ IELTS mỗi ngày 15 từ >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-1010|Nhắc và tiến độ|tự soạn|mở|viết tắt|học bộ thuật ngữ kế toán mỗi ngày 5 từ >> chuỗi mấy ngày r|REVIEW_REPORT field=streak
+21-1011|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> mấy hôm nay bận, tạm dừng|DECK_SET paused=true
+21-1012|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ Hóa 12 mỗi ngày 5 từ >> ê học lại đi|DECK_SET paused=false
+21-1013|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ IELTS mỗi ngày 5 từ >> bao giờ học hết bộ này|REVIEW_REPORT field=finish_date
+21-1014|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ thuật ngữ kế toán mỗi ngày 20 từ >> gửi bộ này cho Hoa|DECK_SHARE person=Hoa
+21-1015|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|mỗi tối 11h trưa nhắc mình ôn từ vựng >> xóa bộ lịch sử|ASK action=DECK_DELETE
+21-1016|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ lịch sử mỗi ngày 10 từ >> bot ơi dời giờ ôn sang 10 giờ kém 15|DECK_SET remind=09:45
+21-1017|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ Triết mỗi ngày 10 từ >> bị dồn nhiều quá, chia ra giùm|DECK_SPREAD
+21-1018|Nhắc và tiến độ|tự soạn|mở|chuẩn|học bộ lịch sử mỗi ngày 10 từ >> xuất ra file|EXPORT kind=flashcard
+21-1019|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: xin chào = 안녕하세요 >> mua thẻ điện thoại 70k|EXPENSE_ADD amount=70000
+21-1020|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: schedule = lịch trình >> ê thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-1021|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|ôn bài >> từ mai 10 giờ kém 15 nhắc chạy bộ nha|REMINDER_ADD time=09:45
+21-1022|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> nhớ Hùng quá|NONE
+21-1023|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> khó chịu ghê|NONE
+21-1024|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> quên mang ô rồi|NONE
+21-1025|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: 水 = nước >> từ nhà đến trường mất 20 phút|NONE
+21-1026|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> đóng tiền học thêm 35k|EXPENSE_ADD amount=35000
+21-1027|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: apple = quả táo >> H2SO4 = axit sunfuric|CARD_ADD text=H2SO4 = axit sunfuric
+21-1028|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: although = mặc dù >> thêm environment = môi trường nữa|CARD_ADD text=environment = môi trường
+21-1029|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: apple = quả táo >> H2SO4 = axit sunfuric; although = mặc dù|CARD_ADD text=H2SO4 = axit sunfuric,although = mặc dù
+21-1030|Thêm thẻ|tự soạn|cất riêng|chuẩn|học từ mới: deadline = hạn chót >> sửa nghĩa thành cái khác: quite = khá là|CARD_EDIT text=quite = khá là
+21-1031|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ lịch sử >> 水 = nước >> xóa thẻ vừa rồi|CARD_DELETE
+21-1032|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ xin chào = 안녕하세요 >> cho vào bộ lịch sử|CARD_MOVE deck=lịch sử
+21-1033|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ deadline = hạn chót >> thêm ví dụ: I like it a lot|CARD_SET example=I like it a lot
+21-1034|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: umbrella = cái ô >> hoi nguoc lai luon|CARD_SET reverse=true
+21-1035|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ 1945 = năm độc lập >> bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-1036|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm thẻ schedule = lịch trình >> đổi tên bộ thành tiếng Anh nghe bot|DECK_RENAME name=tiếng Anh
+21-1037|Thêm thẻ|tự soạn|mở|thêm từ đệm|thêm thẻ 水 = nước >> bot ơi nhập từ file Excel|CARD_IMPORT
+21-1038|Thêm thẻ|tự soạn|mở|chuẩn|thêm thẻ apple = quả táo >> 1945 = năm độc lập >> apple = quả táo|CARD_DUPLICATE text=apple = quả táo
+21-1039|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: although = mặc dù >> ôn luôn đi|REVIEW_START
+21-1040|Thêm thẻ|tự soạn|cất riêng|chuẩn|thêm thẻ deadline = hạn chót >> từ này nghĩa là gì|CARD_QUERY
+21-1041|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> ~hỏi: quite = khá là >> nhớ|REVIEW_GRADE grade=good
+21-1042|Ôn bài|tự soạn|cất riêng|viết tắt|ôn bộ tiếng Hàn >> ~hỏi: environment = môi trường >> quên r|REVIEW_GRADE grade=again
+21-1043|Ôn bài|tự soạn|cất riêng|thêm từ đệm|ôn bài >> ~hỏi: apple = quả táo >> khó quá nhé|REVIEW_GRADE grade=hard
+21-1044|Ôn bài|tự soạn|mở|không dấu|ôn bộ lịch sử >> ~hỏi: H2SO4 = axit sunfuric >> de ot|REVIEW_GRADE grade=easy
+21-1045|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: 水 = nước >> cho xem đáp án|REVIEW_SHOW
+21-1046|Ôn bài|tự soạn|mở|chuẩn|ôn bài >> ~hỏi: umbrella = cái ô >> gợi ý đi|REVIEW_HINT
+21-1047|Ôn bài|tự soạn|mở|không dấu|ôn bộ Hóa 12 >> ~hỏi: umbrella = cái ô >> nho >> à nhầm, quên|REVIEW_REGRADE grade=again
+21-1048|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bài >> ~hỏi: although = mặc dù >> ừm bỏ qua|REVIEW_SKIP
+21-1049|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Anh >> hôm nay ôn 10 thẻ thôi|REVIEW_START limit=10
+21-1050|Ôn bài|tự soạn|mở|không dấu|ôn bộ tiếng Anh >> con bao nhieu the|REVIEW_STATUS
+21-1051|Ôn bài|tự soạn|mở|chuẩn|thêm từ: deadline = hạn chót >> ôn luôn >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-1052|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> ôn mấy từ hay quên thôi|REVIEW_START filter=weak
+21-1053|Ôn bài|tự soạn|mở|chuẩn|ôn bộ IELTS >> trộn cả bộ Hóa 12 vào|REVIEW_START deck_add=Hóa 12
+21-1054|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bài >> ~hỏi: although = mặc dù >> à thẻ này sai nghĩa|ASK action=CARD_EDIT
+21-1055|Nhắc và tiến độ|tự soạn|mở|không dấu|mỗi tối 9h30 nhắc mình ôn từ vựng >> tang len 20 tu mot ngay|DECK_SET new_per_day=20
+21-1056|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|mỗi tối 9 giờ tối nhắc mình ôn từ vựng >> này tuần này học được mấy từ|REVIEW_REPORT range=week
+21-1057|Nhắc và tiến độ|tự soạn|cất riêng|chuẩn|học bộ IELTS mỗi ngày 5 từ >> từ nào hay sai nhất|REVIEW_REPORT field=weak
+21-1058|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ lịch sử mỗi ngày 10 từ >> chuoi may ngay roi|REVIEW_REPORT field=streak
+21-1059|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|học bộ tiếng Anh mỗi ngày 20 từ >> mấy hôm nay bận, tạm dừng nha|DECK_SET paused=true
+21-1060|Nhắc và tiến độ|tự soạn|mở|thêm từ đệm|mỗi tối 15h nhắc mình ôn từ vựng >> ờ học lại đi|DECK_SET paused=false
+21-1061|Nhắc và tiến độ|tự soạn|mở|không dấu|học bộ tiếng Anh mỗi ngày 20 từ >> bao gio hoc het bo nay|REVIEW_REPORT field=finish_date
+21-1062|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> gửi bộ này cho Nam|DECK_SHARE person=Nam
+21-1063|Nhắc và tiến độ|tự soạn|cất riêng|không dấu|mỗi tối 15h nhắc mình ôn từ vựng >> xoa bo Hoa 12|ASK action=DECK_DELETE
+21-1064|Nhắc và tiến độ|tự soạn|mở|chuẩn|ôn bài xong rồi >> dời giờ ôn sang 2h chiều|DECK_SET remind=14:00
+21-1065|Nhắc và tiến độ|tự soạn|cất riêng|thêm từ đệm|mỗi tối 8h sáng nhắc mình ôn từ vựng >> bị dồn nhiều quá, chia ra giùm nhe|DECK_SPREAD
+21-1066|Nhắc và tiến độ|tự soạn|mở|chuẩn|mỗi tối 6 rưỡi sáng nhắc mình ôn từ vựng >> xuất ra file|EXPORT kind=flashcard
+21-1067|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: schedule = lịch trình >> mua the dien thoai 30 ngan|EXPENSE_ADD amount=30000
+21-1068|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: xin chào = 안녕하세요 >> này thẻ ngân hàng của mình ở đâu|NOTE_QUERY
+21-1069|Dễ nhầm|tự soạn|cất riêng|chuẩn|thêm từ: borrow = mượn >> từ mai 10 giờ kém 15 nhắc chạy bộ|REMINDER_ADD time=09:45
+21-1070|Dễ nhầm|tự soạn|mở|thêm từ đệm|thêm từ: quite = khá là >> à nhớ Hạnh quá|NONE
+21-1071|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: apple = quả táo >> khó chịu ghê|NONE
+21-1072|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: borrow = mượn >> quên mang ô rồi|NONE
+21-1073|Dễ nhầm|tự soạn|mở|không dấu|thêm từ: environment = môi trường >> tu nha den truong mat 20 phut|NONE
+21-1074|Dễ nhầm|tự soạn|mở|chuẩn|thêm từ: quite = khá là >> đóng tiền học thêm 15k|EXPENSE_ADD amount=15000
+21-1075|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ tiếng Anh >> apple = quả táo >> borrow = mượn|CARD_ADD text=borrow = mượn
+21-1076|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> environment = môi trường >> thêm xin chào = 안녕하세요 nữa|CARD_ADD text=xin chào = 안녕하세요
+21-1077|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ IELTS >> 水 = nước >> apple = quả táo; 1945 = năm độc lập|CARD_ADD text=apple = quả táo,1945 = năm độc lập
+21-1078|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ tiếng Anh >> schedule = lịch trình >> sửa nghĩa thành cái khác: quite = khá là|CARD_EDIT text=quite = khá là
+21-1079|Thêm thẻ|tự soạn|cất riêng|chuẩn|tạo bộ thẻ IELTS >> xin chào = 안녕하세요 >> xóa thẻ vừa rồi|CARD_DELETE
+21-1080|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: umbrella = cái ô >> cho vao bo IELTS|CARD_MOVE deck=IELTS
+21-1081|Thêm thẻ|tự soạn|mở|thêm từ đệm|tạo bộ thẻ lịch sử >> 1945 = năm độc lập >> thêm ví dụ: I like it a lot nhe|CARD_SET example=I like it a lot
+21-1082|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: environment = môi trường >> bot ơi hỏi ngược lại luôn|CARD_SET reverse=true
+21-1083|Thêm thẻ|tự soạn|mở|thêm từ đệm|học từ mới: xin chào = 안녕하세요 >> ừm bộ này có bao nhiêu thẻ|DECK_QUERY field=count
+21-1084|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: xin chào = 안녕하세요 >> đổi tên bộ thành IELTS|DECK_RENAME name=IELTS
+21-1085|Thêm thẻ|tự soạn|mở|không dấu|học từ mới: 水 = nước >> nhap tu file Excel|CARD_IMPORT
+21-1086|Thêm thẻ|tự soạn|mở|chuẩn|học từ mới: although = mặc dù >> 水 = nước >> although = mặc dù|CARD_DUPLICATE text=although = mặc dù
+21-1087|Thêm thẻ|tự soạn|mở|chuẩn|tạo bộ thẻ Triết >> H2SO4 = axit sunfuric >> ôn luôn đi|REVIEW_START
+21-1088|Thêm thẻ|tự soạn|cất riêng|không dấu|học từ mới: borrow = mượn >> tu nay nghia la gi|CARD_QUERY
+21-1089|Ôn bài|tự soạn|mở|không dấu|ôn bộ Triết >> ~hỏi: apple = quả táo >> nho|REVIEW_GRADE grade=good
+21-1090|Ôn bài|tự soạn|cất riêng|chuẩn|ôn bộ lịch sử >> ~hỏi: 水 = nước >> quên rồi|REVIEW_GRADE grade=again
+21-1091|Ôn bài|tự soạn|cất riêng|thêm từ đệm|ôn bộ Hóa 12 >> ~hỏi: borrow = mượn >> khó quá nhá|REVIEW_GRADE grade=hard
+21-1092|Ôn bài|tự soạn|mở|thêm từ đệm|ôn bộ IELTS >> ~hỏi: umbrella = cái ô >> dễ ợt nghen|REVIEW_GRADE grade=easy
+21-1093|Ôn bài|tự soạn|mở|chuẩn|ôn bộ Triết >> ~hỏi: borrow = mượn >> cho xem đáp án|REVIEW_SHOW
+21-1094|Ôn bài|tự soạn|mở|chuẩn|ôn bộ tiếng Hàn >> ~hỏi: deadline = hạn chót >> gợi ý đi|REVIEW_HINT
+21-1095|Ôn bài|tự soạn|mở|không dấu|ôn bộ IELTS >> ~hỏi: deadline = hạn chót >> nhớ >> a nham, quen|REVIEW_REGRADE grade=again
+21-1096|Ôn bài|tự soạn|mở|không dấu|ôn bộ Hóa 12 >> ~hỏi: umbrella = cái ô >> bo qua|REVIEW_SKIP
+21-1097|Ôn bài|tự soạn|mở|không dấu|thêm từ: 1945 = năm độc lập >> ôn luôn >> hom nay on 15 the thoi|REVIEW_START limit=15
+21-1098|Ôn bài|tự soạn|mở|chuẩn|thêm từ: umbrella = cái ô >> ôn luôn >> còn bao nhiêu thẻ|REVIEW_STATUS
+21-1099|Ôn bài|tự soạn|mở|chuẩn|thêm từ: environment = môi trường >> ôn luôn >> nghỉ, mai ôn tiếp|REVIEW_STOP
+21-1100|Ôn bài|tự soạn|mở|không dấu|thêm từ: H2SO4 = axit sunfuric >> ôn luôn >> on may tu hay quen thoi|REVIEW_START filter=weak

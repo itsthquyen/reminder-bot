@@ -1,0 +1,1102 @@
+# 04 · Nối lịch điện thoại. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+04-0001|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|chủ nhật nhắc đổ rác lúc 7h >> cuộc họp dự án lúc mấy giờ|AGENDA_QUERY
+04-0002|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 7 này 9h30 nộp bài tập, nhắc nhé >> tôi có một cuộc họp vào sáng mai lúc mười giờ hãy nhắc tôi|REMINDER_ADD
+04-0003|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 2h chiều đổ rác, nhắc nhé >> vui lòng xóa mọi thứ khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+04-0004|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình khám răng 10 giờ kém 15 mai >> đọc lời nhắc gần đây nhất|AGENDA_QUERY
+04-0005|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đóng tiền điện 5h chiều 5/1 >> lên lịch tất cả cuộc hẹn bác sĩ của tôi|REMINDER_ADD
+04-0006|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 nhắc đổ rác lúc 11h trưa >> huỷ lịch trình trong bảy ngày kể từ ngày hôm nay|ASK action=REMINDER_CANCEL
+04-0007|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|thứ 2 tuần sau 5h chiều đi siêu âm, nhắc nhé >> tuần này tôi nghỉ|AGENDA_QUERY
+04-0008|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch đón con 9 giờ tối thứ 2 tuần sau >> giúp tôi nhở để gọi cho mai vào bốn giờ chiều|REMINDER_ADD
+04-0009|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật 19h45 khám răng, nhắc nhé >> kiểm tra các sự kiện trên lịch và xoá sự kiện tiếp theo|ASK action=REMINDER_CANCEL
+04-0010|Thêm từng lịch|massive:calendar_query|mở|câu thật|25/12 8h sáng đón con, nhắc nhé >> cho tôi địa chỉ người làm tóc của tôi cho cuộc họp hôm nay|AGENDA_QUERY
+04-0011|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia nhắc họp nhóm lúc 9 giờ tối >> đặt lịch hẹn với bác sĩ giúp tôi|REMINDER_ADD
+04-0012|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 5h chiều mua quà sinh nhật, nhắc nhé >> tôi muốn xoá sự kiện này|ASK action=REMINDER_CANCEL
+04-0013|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch họp nhóm 7h mai >> sự kiện sắp tới trong thời gian biểu của tôi là gì|AGENDA_QUERY
+04-0014|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch gửi hồ sơ 6 rưỡi sáng thứ 7 này >> tôi cần một lời nhắc lặp lại vào mỗi thứ hai lúc ba giờ ba mươi phút chiều|REMINDER_ADD
+04-0015|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật 10 giờ kém 15 tưới cây, nhắc nhé >> xóa giao thừa ra khỏi lịch|ASK action=REMINDER_CANCEL
+04-0016|Thêm từng lịch|massive:calendar_query|mở|câu thật|mùng 1 tháng sau nhắc gọi cho mẹ lúc 19h45 >> lịch trình tiếp theo sau cuộc họp lúc hai giờ chiều|AGENDA_QUERY
+04-0017|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|đặt lịch nộp bài tập 2h chiều mùng 1 tháng sau >> lịch của tôi sẽ được cập nhật tất cả các sự kiện của lễ hội văn hoá du lịch và ẩm thực hà nội tháng ba|REMINDER_ADD
+04-0018|Thêm từng lịch|massive:calendar_remove|mở|câu thật|ngày kia 7h họp nhóm, nhắc nhé >> xoá kỳ nghỉ tháng sáu khỏi lịch|ASK action=REMINDER_CANCEL
+04-0019|Thêm từng lịch|massive:calendar_query|mở|câu thật|mai nhắc khám răng lúc 19h45 >> tôi có bất kỳ lời nhắc nào hôm nay không|AGENDA_QUERY
+04-0020|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|ngày kia nhắc nộp báo cáo lúc 8h sáng >> trong ba ngày chủ nhật tiếp theo hãy nhắc tôi rằng tôi có lớp yoga vào buổi trưa|REMINDER_ADD
+04-0021|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch thay bóng đèn 8h sáng mùng 1 tháng sau >> xóa tất cả sự kiện khỏi lịch trong tháng này|ASK action=REMINDER_CANCEL
+04-0022|Thêm từng lịch|massive:calendar_query|mở|câu thật|mùng 1 tháng sau nhắc đón con lúc 8h tối >> tôi có cuộc hẹn nào vào hai giờ thứ tư tới không|AGENDA_QUERY
+04-0023|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 2 tuần sau 19h45 đón con, nhắc nhé >> tiến hành cuộc họp vào thứ năm|REMINDER_ADD
+04-0024|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|chủ nhật nhắc đóng tiền điện lúc 19h45 >> vui lòng xóa sự kiện trên lịch sắp tới của tôi|ASK action=REMINDER_CANCEL
+04-0025|Thêm từng lịch|massive:calendar_query|mở|câu thật|5/1 nhắc nộp báo cáo lúc 9h30 >> tôi có phải làm cái gì sau này không|AGENDA_QUERY
+04-0026|Thêm từng lịch|massive:calendar_set|mở|câu thật|25/12 nhắc lấy đồ giặt lúc 9 giờ tối >> thông báo cho tôi hai giờ trước cuộc họp của tôi vào thứ ba với khách hàng diễn ra lúc mười giờ sáng|REMINDER_ADD
+04-0027|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình mua quà sinh nhật 19h45 ngày 30 >> vui lòng xóa tất cả các mục đã đánh dấu trên lịch|ASK action=REMINDER_CANCEL
+04-0028|Thêm từng lịch|massive:calendar_query|mở|câu thật|mai nhắc sạc xe điện lúc 15h >> tôi muốn biết chi tiết lịch trình tiếp theo của tôi|AGENDA_QUERY
+04-0029|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đón con 8h tối chủ nhật >> lặp lại lịch sự kiện|REMINDER_ADD
+04-0030|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|nhắc mình thay bóng đèn 19h45 25/12 >> xóa lịch gặp với nam ngày hai mươi mốt tháng ba|ASK action=REMINDER_CANCEL
+04-0031|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 2 tuần sau nhắc thay bóng đèn lúc 8h sáng >> hiển thị cho tôi các cuộc họp trong ngày|AGENDA_QUERY
+04-0032|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch tưới cây 6 rưỡi sáng thứ 7 này >> ly tôi cần cuộc hẹn đó được đăng vào lịch|REMINDER_ADD
+04-0033|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình nộp báo cáo 9 giờ tối mai >> xoá toàn bộ các sự kiện|ASK action=REMINDER_CANCEL
+04-0034|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|5/1 9 giờ tối nộp báo cáo, nhắc nhé >> nói cho tôi nghe về cuộc họp tuần này|AGENDA_QUERY
+04-0035|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch gửi hồ sơ 11h trưa chủ nhật >> nhắc tôi mua thịt nguội khi tôi ở cửa hàng vào lần tới|REMINDER_ADD
+04-0036|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 2 tuần sau nhắc gửi hồ sơ lúc 2h chiều >> làm trống lịch của tôi cho tuần sau|ASK action=REMINDER_CANCEL
+04-0037|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày 30 nhắc khám răng lúc 7h >> tôi có phải làm gì sau bữa trưa hôm nay không|AGENDA_QUERY
+04-0038|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch lấy đồ giặt 8h tối 5/1 >> nhắc tôi mười một giờ sáng mỗi ngày họp với sếp|REMINDER_ADD
+04-0039|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch mua quà sinh nhật 9 giờ tối mai >> xóa cuộc họp của tôi ngày mai|ASK action=REMINDER_CANCEL
+04-0040|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình mua quà sinh nhật 7h ngày 30 >> vui lòng cung cấp thông tin sự kiện vào cuối ngày|AGENDA_QUERY
+04-0041|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia 15h mua quà sinh nhật, nhắc nhé >> vui lòng tạo một sự kiện vào lúc mười giờ sáng một tháng hai ngày từ bây giờ cho buổi bán hàng ở sân sau nhà của tôi|REMINDER_ADD
+04-0042|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|đặt lịch đóng tiền điện 8h tối ngày kia >> huỷ cuộc họp ngày mai của tôi|ASK action=REMINDER_CANCEL
+04-0043|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình sạc xe điện 6 rưỡi sáng ngày kia >> có bao nhiêu ban nhạc sẽ trình diễn ở buổi hòa nhạc ngày ba tháng sáu|AGENDA_QUERY
+04-0044|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|đặt lịch thay bóng đèn 15h mùng 1 tháng sau >> đặt nhắc nhở để chúc mừng một người bạn vào ngày mai lúc mười giờ sáng|REMINDER_ADD
+04-0045|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|đặt lịch họp nhóm 2h chiều 25/12 >> xóa cuộc họp lúc ba giờ|ASK action=REMINDER_CANCEL
+04-0046|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch trả sách thư viện 9 giờ tối mùng 1 tháng sau >> cuộc hẹn của tôi với bác sĩ tuần tới là ở đâu|AGENDA_QUERY
+04-0047|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|25/12 10 giờ kém 15 đóng tiền điện, nhắc nhé >> đặt nhắc nhở lúc một giờ chiều hôm nay để gửi bài thuyết trình|REMINDER_ADD
+04-0048|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật 11h trưa họp nhóm, nhắc nhé >> dọn dẹp lịch trình của tôi|ASK action=REMINDER_CANCEL
+04-0049|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|thứ 2 tuần sau nhắc nộp báo cáo lúc 8h tối >> tôi có cuộc hẹn nào vào tuần tới không|AGENDA_QUERY
+04-0050|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch trả sách thư viện 6 rưỡi sáng thứ 7 này >> thêm sinh nhật vào mỗi năm|REMINDER_ADD
+04-0051|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 2 tuần sau nhắc đóng tiền điện lúc 7h >> xóa kỳ nghỉ tháng bảy của tôi trên lịch|ASK action=REMINDER_CANCEL
+04-0052|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 7 này nhắc gửi hồ sơ lúc 2h chiều >> kế hoạch của hôm nay là gì|AGENDA_QUERY
+04-0053|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia 2h chiều gọi cho mẹ, nhắc nhé >> đây là một sự kiện quan trọng vui lòng ghi chú trong lịch của tôi|REMINDER_ADD
+04-0054|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch lấy đồ giặt 15h mai >> xóa sự kiện khỏi lịch|ASK action=REMINDER_CANCEL
+04-0055|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|nhắc mình tưới cây 19h45 thứ 6 >> cuộc họp sẽ ở đâu|AGENDA_QUERY
+04-0056|Thêm từng lịch|massive:calendar_set|mở|câu thật|5/1 10 giờ kém 15 sạc xe điện, nhắc nhé >> vui lòng thêm lịch cắt tóc vào ngày hai mươi bảy tháng ba lúc ba giờ chiều|REMINDER_ADD
+04-0057|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình gọi cho mẹ 8h sáng chủ nhật >> xoá toàn bộ các cuộc hẹn của tôi trong lịch|ASK action=REMINDER_CANCEL
+04-0058|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch thay bóng đèn 2h chiều ngày kia >> hiện cho tôi các sự kiện của tôi tháng này|AGENDA_QUERY
+04-0059|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 2 tuần sau nhắc đi siêu âm lúc 8h tối >> vui lòng nhắc tôi gọi sơn lúc một giờ chiều thứ năm|REMINDER_ADD
+04-0060|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch thay bóng đèn 8h sáng thứ 2 tuần sau >> xoá tiệc giáng sinh ở nhà thờ thứ tư tới|ASK action=REMINDER_CANCEL
+04-0061|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày kia 6 rưỡi sáng nộp báo cáo, nhắc nhé >> tôi có bất kỳ lời nhắc nào đang xếp hàng trong hàng đợi của tôi không|AGENDA_QUERY
+04-0062|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình gửi hồ sơ 6 rưỡi sáng chủ nhật >> thêm lễ giáng sinh vào lịch|REMINDER_ADD
+04-0063|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mùng 1 tháng sau 11h trưa đóng tiền điện, nhắc nhé >> tôi muốn bạn xóa tiệc cưới vào ngày mười khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+04-0064|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch thay bóng đèn 8h sáng ngày kia >> kế hoạch tối nay là gì|AGENDA_QUERY
+04-0065|Thêm từng lịch|massive:calendar_set|mở|câu thật|5/1 nhắc trả sách thư viện lúc 10 giờ kém 15 >> nhắc tôi khi nào là giờ ăn trưa|REMINDER_ADD
+04-0066|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật nhắc đón con lúc 6 rưỡi sáng >> xoá các sự kiện|ASK action=REMINDER_CANCEL
+04-0067|Thêm từng lịch|massive:calendar_query|mở|câu thật|mai nhắc đổ rác lúc 15h >> ngày nào trong tuần là ngày sinh nhật của tôi năm nay|AGENDA_QUERY
+04-0068|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đi siêu âm 9h30 25/12 >> lập một sự kiện cho chủ nhật này và hai chủ nhật kế tiếp rằng tôi có lớp yoga lúc mười hai giờ trưa|REMINDER_ADD
+04-0069|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mai nhắc gửi hồ sơ lúc 11h trưa >> xóa lịch của tôi|ASK action=REMINDER_CANCEL
+04-0070|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 7 này 15h thay bóng đèn, nhắc nhé >> tôi có cuộc họp nào vào thứ sáu không|AGENDA_QUERY
+04-0071|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình thay bóng đèn 2h chiều chủ nhật >> nhắc tôi cuộc hẹn nha sĩ của tôi hai tiếng nữa|REMINDER_ADD
+04-0072|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 nhắc đổ rác lúc 19h45 >> xóa tiệc sinh nhật|ASK action=REMINDER_CANCEL
+04-0073|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 7 này 10 giờ kém 15 đón con, nhắc nhé >> có bao nhiêu cuộc họp đã xảy ra|AGENDA_QUERY
+04-0074|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày 30 15h trả sách thư viện, nhắc nhé >> hãy báo tôi hai tiếng trước cuộc họp thứ bảy tới|REMINDER_ADD
+04-0075|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình lấy đồ giặt 19h45 5/1 >> hãy bỏ gặp nha sĩ trong lịch của tôi|ASK action=REMINDER_CANCEL
+04-0076|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch lấy đồ giặt 5h chiều ngày kia >> lịch của tôi có trống không|AGENDA_QUERY
+04-0077|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|thứ 7 này 2h chiều nộp bài tập, nhắc nhé >> đặt nhắc nhở về cuộc họp với đồng nghiệp của tôi|REMINDER_ADD
+04-0078|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|ngày 30 nhắc sạc xe điện lúc 8h sáng >> xoá toàn bộ các sự kiện trong lịch|ASK action=REMINDER_CANCEL
+04-0079|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|thứ 2 tuần sau 7h đóng tiền điện, nhắc nhé >> tôi có cuộc hẹn nào vào ngày hai mươi tư tháng ba năm hai nghìn không trăm mười bảy không|AGENDA_QUERY
+04-0080|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đi siêu âm 15h chủ nhật >> nhắc tôi sinh nhật của con tôi|REMINDER_ADD
+04-0081|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình gửi hồ sơ 2h chiều thứ 7 này >> xóa sự kiện cuộc họp của tôi cho ngày mười chín tháng ba lúc một giờ chiều|ASK action=REMINDER_CANCEL
+04-0082|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch khám răng 15h thứ 2 tuần sau >> cho tôi biết khi nào là cuộc họp tài chính của tôi|AGENDA_QUERY
+04-0083|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch đổ rác 8h tối chủ nhật >> thêm cắt tóc vào cuộc hẹn của tôi bốn giờ chiều thứ bảy|REMINDER_ADD
+04-0084|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch nộp báo cáo 8h tối thứ 2 tuần sau >> xoá thanh toán xe ô tô của tôi ngày mười lăm khỏi lịch|ASK action=REMINDER_CANCEL
+04-0085|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình lấy đồ giặt 2h chiều chủ nhật >> sự kiện từ thiện giới trẻ là ngày nào trong tuần|AGENDA_QUERY
+04-0086|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình gửi hồ sơ 6 rưỡi sáng chủ nhật >> đặt lời nhắc nhở về điều hạnh phúc hai ngày một lần|REMINDER_ADD
+04-0087|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch tưới cây 2h chiều ngày kia >> đổi lịch của tôi hôm nay|ASK action=REMINDER_CANCEL
+04-0088|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|mùng 1 tháng sau nhắc gọi cho mẹ lúc 19h45 >> kiểm tra các thông báo xã hội của tôi|AGENDA_QUERY
+04-0089|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình gửi hồ sơ 8h tối mùng 1 tháng sau >> tạo sự kiện trong lịch của tôi mỗi thứ ba|REMINDER_ADD
+04-0090|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch gọi cho mẹ 8h sáng mai >> xoá lịch|ASK action=REMINDER_CANCEL
+04-0091|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch tưới cây 9 giờ tối mùng 1 tháng sau >> những sự kiện nào sẽ diễn ra ở thành phố của tôi giữa hai và bốn giờ chiều hôm nay|AGENDA_QUERY
+04-0092|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch thay bóng đèn 8h sáng mùng 1 tháng sau >> đặt ngày hai mươi mốt tháng tư hàng năm là sinh nhật của cha|REMINDER_ADD
+04-0093|Thêm từng lịch|massive:calendar_remove|mở|câu thật|5/1 nhắc khám răng lúc 15h >> vui lòng xoá tất cả các sự kiện|ASK action=REMINDER_CANCEL
+04-0094|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|nhắc mình khám răng 19h45 chủ nhật >> tôi có bất kỳ lời nhắc nào đang chờ xử lý không|AGENDA_QUERY
+04-0095|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch lấy đồ giặt 5h chiều ngày kia >> nhắc tôi khi có số liên hệ gọi tới|REMINDER_ADD
+04-0096|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình khám răng 11h trưa thứ 7 này >> dọn sạch lịch của tôi|ASK action=REMINDER_CANCEL
+04-0097|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|chủ nhật 2h chiều thay bóng đèn, nhắc nhé >> tôi đã đi bộ bao xa sáng nay|AGENDA_QUERY
+04-0098|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày 30 nhắc tưới cây lúc 9h30 >> tạo nhắc nhở vào sáu giờ chiều thứ sáu|REMINDER_ADD
+04-0099|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|mai 19h45 trả sách thư viện, nhắc nhé >> vui lòng hủy lần cắt tóc tới|ASK action=REMINDER_CANCEL
+04-0100|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch trả sách thư viện 8h tối ngày 30 >> ngày mai tôi gặp làm việc với ai|AGENDA_QUERY
+04-0101|Thêm từng lịch|massive:calendar_set|mở|câu thật|mùng 1 tháng sau 9h30 thay bóng đèn, nhắc nhé >> đặt lời nhắc cho cuộc họp lúc mười hai rưỡi với giám đốc|REMINDER_ADD
+04-0102|Thêm từng lịch|massive:calendar_remove|mở|câu thật|5/1 9 giờ tối lấy đồ giặt, nhắc nhé >> bỏ trống lịch cho tuần này|ASK action=REMINDER_CANCEL
+04-0103|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 2 tuần sau 15h lấy đồ giặt, nhắc nhé >> mở lịch của tôi|AGENDA_QUERY
+04-0104|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình nộp bài tập 6 rưỡi sáng ngày kia >> tạo lời nhắc vào các thứ ba lúc chín giờ sáng|REMINDER_ADD
+04-0105|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 2 tuần sau 2h chiều mua quà sinh nhật, nhắc nhé >> xóa lịch hiện tại|ASK action=REMINDER_CANCEL
+04-0106|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 6 11h trưa thay bóng đèn, nhắc nhé >> bao giờ buổi họp của tôi với nhân sự diễn ra|AGENDA_QUERY
+04-0107|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia 15h nộp báo cáo, nhắc nhé >> cài đặt nhắc trên lịch cho|REMINDER_ADD
+04-0108|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|mai 15h đi siêu âm, nhắc nhé >> xóa toàn bộ các sự kiện khỏi ngày bảy tháng ba|ASK action=REMINDER_CANCEL
+04-0109|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 7 này nhắc trả sách thư viện lúc 10 giờ kém 15 >> tôi phải đón minh lúc mấy giờ|AGENDA_QUERY
+04-0110|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch họp nhóm 2h chiều 25/12 >> nhắc tôi lúc năm giờ chiều hôm nay rằng tôi có một sự kiện lúc tám giờ sáng vào buổi sáng|REMINDER_ADD
+04-0111|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 9 giờ tối gửi hồ sơ, nhắc nhé >> xóa lịch họp ở hà nội|ASK action=REMINDER_CANCEL
+04-0112|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch trả sách thư viện 9h30 mùng 1 tháng sau >> tôi có thời gian rảnh cuối tuần này không|AGENDA_QUERY
+04-0113|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch gọi cho mẹ 2h chiều ngày kia >> nhắc tôi đi mua sắm hằng tuần|REMINDER_ADD
+04-0114|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mùng 1 tháng sau 11h trưa họp nhóm, nhắc nhé >> xóa tất cả sự kiện của hôm nay|ASK action=REMINDER_CANCEL
+04-0115|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình mua quà sinh nhật 5h chiều thứ 7 này >> ngày sự kiện này có đúng không|AGENDA_QUERY
+04-0116|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình gọi cho mẹ 8h tối thứ 6 >> cuộc họp thứ hai tuần tới|REMINDER_ADD
+04-0117|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình nộp bài tập 15h mùng 1 tháng sau >> xóa toàn bộ lịch của tôi|ASK action=REMINDER_CANCEL
+04-0118|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch họp nhóm 15h 25/12 >> khi nào tôi dự định sẽ gặp gỡ nam ăn trưa trong tuần này|AGENDA_QUERY
+04-0119|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia 8h tối thay bóng đèn, nhắc nhé >> thêm nhắc nhở sinh nhật vào ngày bốn tháng chín|REMINDER_ADD
+04-0120|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 nhắc nộp bài tập lúc 7h >> xóa tất cả các cuộc họp ngày mai|ASK action=REMINDER_CANCEL
+04-0121|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày 30 nhắc tưới cây lúc 7h >> cuộc hẹn của tôi vào thứ bảy lúc mấy giờ|AGENDA_QUERY
+04-0122|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình trả sách thư viện 8h sáng thứ 6 >> đếm ngược thời gian|REMINDER_ADD
+04-0123|Thêm từng lịch|massive:calendar_remove|mở|câu thật|ngày kia 11h trưa mua quà sinh nhật, nhắc nhé >> vui lòng xoá sự kiện tiếp theo của tôi trong lịch|ASK action=REMINDER_CANCEL
+04-0124|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch tưới cây 7h 5/1 >> có lời nhắc nào là khẩn cấp nhất không|AGENDA_QUERY
+04-0125|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đón con 2h chiều chủ nhật >> vui lòng thêm một sự kiện mới vào lịch của tôi|REMINDER_ADD
+04-0126|Thêm từng lịch|massive:calendar_remove|mở|câu thật|ngày 30 nhắc lấy đồ giặt lúc 11h trưa >> xoá tất cả nhắc nhở trong lịch|ASK action=REMINDER_CANCEL
+04-0127|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|chủ nhật 7h khám răng, nhắc nhé >> bạn có thể nói cho tôi biết sự kiện được lên lịch tiếp theo là gì không|AGENDA_QUERY
+04-0128|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|đặt lịch sạc xe điện 15h mùng 1 tháng sau >> đặt một cuộc hẹn với thư lúc ba giờ chiều thứ ba|REMINDER_ADD
+04-0129|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mai 11h trưa đón con, nhắc nhé >> bạn có thể xóa sự kiện này không|ASK action=REMINDER_CANCEL
+04-0130|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch đón con 15h thứ 6 >> tôi có những sự kiện nào trong khoảng thời gian từ mười hai giờ trưa đến bốn giờ chiều|AGENDA_QUERY
+04-0131|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 6 nhắc gửi hồ sơ lúc 8h sáng >> nhắc tôi khởi động nồi hầm vào lúc hai giờ chiều|REMINDER_ADD
+04-0132|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mùng 1 tháng sau nhắc nộp báo cáo lúc 19h45 >> hủy sự kiện ngày valentine từ lịch|ASK action=REMINDER_CANCEL
+04-0133|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình nộp bài tập 2h chiều ngày kia >> cho tôi chi tiết về lời nhắc kế tiếp|AGENDA_QUERY
+04-0134|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|25/12 nhắc trả sách thư viện lúc 9h30 >> tôi muốn lên lịch buổi họp với lê hoàng và thư vào chín giờ sáng ngày mai|REMINDER_ADD
+04-0135|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch nộp bài tập 7h thứ 7 này >> xoá lịch của tôi khỏi ngày này|ASK action=REMINDER_CANCEL
+04-0136|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch sạc xe điện 9h30 mai >> có gì trong tuần này|AGENDA_QUERY
+04-0137|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình họp nhóm 8h sáng thứ 2 tuần sau >> cuộc gặp mặt với hoa thứ ba tuần tới|REMINDER_ADD
+04-0138|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật nhắc đóng tiền điện lúc 2h chiều >> xoá cuộc hẹn với nha sĩ của tôi|ASK action=REMINDER_CANCEL
+04-0139|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch gọi cho mẹ 2h chiều 25/12 >> vui lòng cho tôi biết các ý chính của cuộc họp lúc hai giờ chiều nay|AGENDA_QUERY
+04-0140|Thêm từng lịch|massive:calendar_set|mở|câu thật|mai 9h30 đóng tiền điện, nhắc nhé >> lên lịch cho cuộc hẹn bác sĩ của tôi lúc hai giờ chiều thứ sáu|REMINDER_ADD
+04-0141|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch trả sách thư viện 8h tối thứ 7 này >> xoá tiệc sinh nhật vũ khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+04-0142|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch thay bóng đèn 11h trưa 5/1 >> những thông báo của tôi là gì|AGENDA_QUERY
+04-0143|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch đi siêu âm 10 giờ kém 15 mai >> đặt hoạt động luân phiên|REMINDER_ADD
+04-0144|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch họp nhóm 15h mai >> vui lòng xóa lịch những sự kiện của tôi|ASK action=REMINDER_CANCEL
+04-0145|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày 30 nhắc nộp báo cáo lúc 9h30 >> có cuộc hẹn nào vào thứ bảy không|AGENDA_QUERY
+04-0146|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình nộp báo cáo 8h tối thứ 6 >> đặt lời nhắc cho cuộc họp của tôi hôm nay|REMINDER_ADD
+04-0147|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật nhắc lấy đồ giặt lúc 15h >> xóa lịch trình của tôi trong tháng|ASK action=REMINDER_CANCEL
+04-0148|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình sạc xe điện 19h45 mai >> có sự kiện gì xảy ra từ hai đến bốn giờ chiều nay|AGENDA_QUERY
+04-0149|Thêm từng lịch|massive:calendar_set|mở|câu thật|mùng 1 tháng sau nhắc trả sách thư viện lúc 15h >> tạo lời nhắc nhở về cuộc họp với my vào thứ ba|REMINDER_ADD
+04-0150|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình gửi hồ sơ 2h chiều chủ nhật >> xoá sự kiện tiếp theo khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+04-0151|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch nộp bài tập 2h chiều 25/12 >> có bao nhiêu lời nhắc nhở đang chờ xử lý|AGENDA_QUERY
+04-0152|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch đón con 10 giờ kém 15 chủ nhật >> tạo sự kiện ngày bơi lội vào thứ năm và đặt nó lặp đi lặp lại|REMINDER_ADD
+04-0153|Thêm từng lịch|massive:calendar_remove|mở|câu thật|25/12 7h gọi cho mẹ, nhắc nhé >> xóa tất cả sự kiện của tháng này|ASK action=REMINDER_CANCEL
+04-0154|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|nhắc mình nộp báo cáo 8h sáng mai >> bạn có thể cho tôi biết khi nào chúng tôi phải trả phí bảo hiểm ô tô không|AGENDA_QUERY
+04-0155|Thêm từng lịch|massive:calendar_set|mở|câu thật|chủ nhật nhắc mua quà sinh nhật lúc 15h >> bạn có thể cài đặt nhắc nhở họp lúc một giờ chiều thứ tư không|REMINDER_ADD
+04-0156|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình đổ rác 15h 25/12 >> vui lòng xóa cuộc hẹn với bác sĩ trong lịch của tôi vào chín giờ sáng ngày mười hai tháng hai|ASK action=REMINDER_CANCEL
+04-0157|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|mùng 1 tháng sau nhắc lấy đồ giặt lúc 15h >> cuộc gặp cuối cùng là khi nào|AGENDA_QUERY
+04-0158|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đổ rác 5h chiều 5/1 >> lên lịch cuộc họp vào thứ ba|REMINDER_ADD
+04-0159|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình trả sách thư viện 11h trưa thứ 2 tuần sau >> huỷ bữa trưa đặt tại nhà hàng ngày hai mươi lăm tháng ba|ASK action=REMINDER_CANCEL
+04-0160|Thêm từng lịch|massive:calendar_query|mở|câu thật|5/1 8h sáng nộp bài tập, nhắc nhé >> có thể nói cho biết điều gì về buổi khiêu vũ thứ sáu|AGENDA_QUERY
+04-0161|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình sạc xe điện 10 giờ kém 15 mùng 1 tháng sau >> quản lý một cuộc họp buổi sáng hôm nay|REMINDER_ADD
+04-0162|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|nhắc mình đổ rác 15h thứ 2 tuần sau >> xoá sinh nhật của emma ra khỏi các sự kiện|ASK action=REMINDER_CANCEL
+04-0163|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình mua quà sinh nhật 19h45 thứ 6 >> dress code cho bữa tiệc là gì|AGENDA_QUERY
+04-0164|Thêm từng lịch|massive:calendar_set|mở|câu thật|chủ nhật nhắc lấy đồ giặt lúc 6 rưỡi sáng >> tôi cần sắp xếp một cuộc họp với vũ|REMINDER_ADD
+04-0165|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 nhắc đóng tiền điện lúc 7h >> xoá toàn bộ những cuộc hẹn của tôi hôm nay|ASK action=REMINDER_CANCEL
+04-0166|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình trả sách thư viện 11h trưa ngày 30 >> từ bốn giờ đến sáu giờ khi nào tôi có thời gian nghỉ ngơi rảnh rỗi|AGENDA_QUERY
+04-0167|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình khám răng 9h30 thứ 6 >> nhắc tôi mua thêm thức ăn cho chó ở cửa hàng thú cưng vào bảy giờ hai mươi tối ngày mai|REMINDER_ADD
+04-0168|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình mua quà sinh nhật 9 giờ tối thứ 2 tuần sau >> xoá lịch của tôi|ASK action=REMINDER_CANCEL
+04-0169|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|thứ 6 11h trưa gọi cho mẹ, nhắc nhé >> tôi đã lên kế hoạch gì hôm nay|AGENDA_QUERY
+04-0170|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch lấy đồ giặt 6 rưỡi sáng thứ 2 tuần sau >> lên lịch cuộc họp với nhân viên của chúng tôi liên quan đến thưởng|REMINDER_ADD
+04-0171|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật nhắc nộp bài tập lúc 6 rưỡi sáng >> chòa google vui lòng xóa tất cả chương trình cho thứ sáu|ASK action=REMINDER_CANCEL
+04-0172|Thêm từng lịch|massive:calendar_query|mở|câu thật|25/12 nhắc mua quà sinh nhật lúc 6 rưỡi sáng >> thứ sáu mấy giờ tôi gặp nha sĩ của tôi|AGENDA_QUERY
+04-0173|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 6 10 giờ kém 15 trả sách thư viện, nhắc nhé >> đặt lời nhắc cho cuộc họp vào lúc hai giờ chiều thứ hai hàng tuần|REMINDER_ADD
+04-0174|Thêm từng lịch|massive:calendar_remove|mở|câu thật|chủ nhật nhắc tưới cây lúc 2h chiều >> xóa tất cả sự kiện trong lịch|ASK action=REMINDER_CANCEL
+04-0175|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|5/1 nhắc khám răng lúc 2h chiều >> lịch trình trong ngày của tôi thế nào|AGENDA_QUERY
+04-0176|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình đi siêu âm 8h sáng thứ 6 >> thêm cuộc họp của tôi tại google office vào mười giờ sáng ngày mai|REMINDER_ADD
+04-0177|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mùng 1 tháng sau nhắc đóng tiền điện lúc 7h >> tôi không làm gì trong tuần này|ASK action=REMINDER_CANCEL
+04-0178|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|mùng 1 tháng sau 9 giờ tối gọi cho mẹ, nhắc nhé >> lặp lại lời nhắc của tôi từ hôm qua|AGENDA_QUERY
+04-0179|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình tưới cây 8h tối thứ 7 này >> vui lòng thêm buổi biểu diễn tại nhà hát lớn vào lịch|REMINDER_ADD
+04-0180|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|mùng 1 tháng sau nhắc họp nhóm lúc 10 giờ kém 15 >> xoá mọi thứ trong lịch của tôi|ASK action=REMINDER_CANCEL
+04-0181|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch gọi cho mẹ 11h trưa thứ 6 >> có lời nhắc nào còn lại không|AGENDA_QUERY
+04-0182|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|thứ 2 tuần sau 5h chiều lấy đồ giặt, nhắc nhé >> tạo một sự kiện cho sinh nhật của sơn|REMINDER_ADD
+04-0183|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|đặt lịch đi siêu âm 6 rưỡi sáng mùng 1 tháng sau >> xóa buổi hẹn với bác sĩ mà tôi đã thêm vào lịch cho ngày mười hai tháng hai lúc chín giờ sáng|ASK action=REMINDER_CANCEL
+04-0184|Thêm từng lịch|massive:calendar_query|mở|câu thật|5/1 nhắc tưới cây lúc 10 giờ kém 15 >> kiểm tra lịch của tôi hôm nay|AGENDA_QUERY
+04-0185|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày 30 nhắc đón con lúc 2h chiều >> đừng để tôi quên cuộc họp ngày mai với lâm|REMINDER_ADD
+04-0186|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch gửi hồ sơ 9 giờ tối thứ 6 >> xóa tất cả các sự kiện ngày hai mươi sáu tháng mười hai|ASK action=REMINDER_CANCEL
+04-0187|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|nhắc mình đi siêu âm 8h sáng chủ nhật >> đọc những nhắc nhở tiếp theo chiều nay|AGENDA_QUERY
+04-0188|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|5/1 19h45 mua quà sinh nhật, nhắc nhé >> thêm công việc vào lịch của tôi mỗi thứ sáu|REMINDER_ADD
+04-0189|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình đón con 9 giờ tối mai >> xóa tất cả các sự kiện khỏi lịch|ASK action=REMINDER_CANCEL
+04-0190|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|chủ nhật nhắc nộp báo cáo lúc 5h chiều >> buổi họp lớp hôm thứ sáu bắt đầu vào lúc mấy giờ|AGENDA_QUERY
+04-0191|Thêm từng lịch|massive:calendar_set|mở|câu thật|chủ nhật 6 rưỡi sáng họp nhóm, nhắc nhé >> thêm một sự kiện mới vào lịch đặt tên là linh|REMINDER_ADD
+04-0192|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình tưới cây 8h sáng mai >> xóa tất cả các dữ liệu trên lịch|ASK action=REMINDER_CANCEL
+04-0193|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|ngày 30 7h sạc xe điện, nhắc nhé >> có phải tôi đã nhờ bạn nhắc gì đó không|AGENDA_QUERY
+04-0194|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đóng tiền điện 7h chủ nhật >> sinh nhật mẹ|REMINDER_ADD
+04-0195|Thêm từng lịch|massive:calendar_remove|mở|câu thật|25/12 5h chiều sạc xe điện, nhắc nhé >> xoá tất cả các sự kiện trong lịch tháng ba|ASK action=REMINDER_CANCEL
+04-0196|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình sạc xe điện 8h tối 25/12 >> cuộc họp dự án công việc của tôi diễn ra ở đâu|AGENDA_QUERY
+04-0197|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch sạc xe điện 6 rưỡi sáng 25/12 >> thêm vào các lời nhắc của tôi về việc xem phim mới ngày hôm nay lúc chín giờ tối|REMINDER_ADD
+04-0198|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|nhắc mình nộp bài tập 11h trưa mai >> loại bỏ buổi biểu diễn nghệ thuật ra khỏi lịch của tôi ngày hai tháng tư|ASK action=REMINDER_CANCEL
+04-0199|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày 30 5h chiều lấy đồ giặt, nhắc nhé >> đưa cho tôi danh sách toàn bộ nhắc nhở của tôi|AGENDA_QUERY
+04-0200|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia 6 rưỡi sáng nộp báo cáo, nhắc nhé >> đặt lời nhắc đón các con vào những ngày cuối tuần lúc ba giờ chiều|REMINDER_ADD
+04-0201|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch nộp báo cáo 11h trưa ngày 30 >> vui lòng xóa tất cả các cuộc họp terawatts đã lên lịch khỏi lịch|ASK action=REMINDER_CANCEL
+04-0202|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|đặt lịch thay bóng đèn 5h chiều mai >> tôi có việc gì vào năm giờ chiều thứ bảy không|AGENDA_QUERY
+04-0203|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày kia nhắc khám răng lúc 6 rưỡi sáng >> lịch của tôi được cập nhật với tất cả các sự kiện hà nội tháng ba của tôi|REMINDER_ADD
+04-0204|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 7h khám răng, nhắc nhé >> xóa cuộc họp ngày mai lúc mười giờ sáng|ASK action=REMINDER_CANCEL
+04-0205|Thêm từng lịch|massive:calendar_query|mở|câu thật|mùng 1 tháng sau nhắc đóng tiền điện lúc 5h chiều >> thông tin|AGENDA_QUERY
+04-0206|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|nhắc mình đón con 6 rưỡi sáng mùng 1 tháng sau >> bạn có thể thêm buổi họp kinh doanh của tôi vào lịch làm việc không|REMINDER_ADD
+04-0207|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|nhắc mình tưới cây 9 giờ tối ngày 30 >> huỷ cuộc họp lúc tám giờ ngày mai của tôi|ASK action=REMINDER_CANCEL
+04-0208|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 6 10 giờ kém 15 đón con, nhắc nhé >> tôi có những việc gì ngày hôm nay|AGENDA_QUERY
+04-0209|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|ngày kia nhắc gửi hồ sơ lúc 7h >> tôi cần bữa trưa tuần tới của tôi đưa vào lịch|REMINDER_ADD
+04-0210|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|thứ 6 5h chiều đi siêu âm, nhắc nhé >> lên lịch lại buổi tiệc sang thứ năm|ASK action=REMINDER_CANCEL
+04-0211|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày kia nhắc trả sách thư viện lúc 15h >> nói cho tôi tất cả các sự việc đang diễn ra|AGENDA_QUERY
+04-0212|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|đặt lịch khám răng 5h chiều 5/1 >> vui lòng thêm một sự kiện vào lịch google của tôi vào ngày hai mươi hai tháng ba|REMINDER_ADD
+04-0213|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|đặt lịch nộp bài tập 15h thứ 6 >> xóa cuộc hẹn lúc một giờ ngày mai|ASK action=REMINDER_CANCEL
+04-0214|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch gửi hồ sơ 9h30 ngày 30 >> buổi hòa nhạc radio ở đâu|AGENDA_QUERY
+04-0215|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình trả sách thư viện 15h thứ 2 tuần sau >> vui lòng nhắc tôi lấy cà phê ra khỏi lò trong mười phút nữa|REMINDER_ADD
+04-0216|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 11h trưa đi siêu âm, nhắc nhé >> vui lòng xóa tất cả các sự kiện đã lên lịch trên lịch của tôi|ASK action=REMINDER_CANCEL
+04-0217|Thêm từng lịch|massive:calendar_query|mở|câu thật|nhắc mình đổ rác 9h30 chủ nhật >> lấy cho tôi thông tin về giải cánh diều vàng năm hai nghìn không trăm mười bảy sắp tới|AGENDA_QUERY
+04-0218|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình mua quà sinh nhật 11h trưa mai >> nhắc nhở tôi khi tôi liên hệ|REMINDER_ADD
+04-0219|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch tưới cây 7h 5/1 >> xóa toàn bộ lịch trình của tôi|ASK action=REMINDER_CANCEL
+04-0220|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|mùng 1 tháng sau 19h45 trả sách thư viện, nhắc nhé >> tôi có làm việc ngày hai mươi tư không|AGENDA_QUERY
+04-0221|Thêm từng lịch|massive:calendar_set|mở|câu thật|đặt lịch đổ rác 19h45 ngày 30 >> bạn có thể nhắc tôi kiểm tra quần áo của tôi trong một giờ không|REMINDER_ADD
+04-0222|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch lấy đồ giặt 11h trưa ngày kia >> đến sự kiện tiếp theo trong lịch và xóa nó|ASK action=REMINDER_CANCEL
+04-0223|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch khám răng 8h sáng mai >> trong khoảng ngày một tháng năm và ba mươi mốt tháng mười hai có những cuộc họp nào xảy ra|AGENDA_QUERY
+04-0224|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|25/12 5h chiều đổ rác, nhắc nhé >> thêm cuộc hẹn ăn trưa vào lịch của tôi từ mười hai giờ trưa đến một giờ chiều ngày mười lăm tháng ba|REMINDER_ADD
+04-0225|Thêm từng lịch|massive:calendar_remove|mở|câu thật|nhắc mình đi siêu âm 6 rưỡi sáng 5/1 >> xoá sự kiện này khỏi thông báo trong lịch của tôi|ASK action=REMINDER_CANCEL
+04-0226|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch họp nhóm 6 rưỡi sáng thứ 6 >> cho tôi xem lịch biểu|AGENDA_QUERY
+04-0227|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 6 nhắc khám răng lúc 11h trưa >> mở ghi chú note thêm về cuộc họp của tôi|REMINDER_ADD
+04-0228|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 2 tuần sau 5h chiều mua quà sinh nhật, nhắc nhé >> bạn có thể bỏ sự kiện tiếp theo trong lịch trinhg của tôi không|ASK action=REMINDER_CANCEL
+04-0229|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch gọi cho mẹ 5h chiều 5/1 >> hôm nay là ngày năm tháng ba|AGENDA_QUERY
+04-0230|Thêm từng lịch|massive:calendar_set|mở|câu thật|nhắc mình đóng tiền điện 9h30 thứ 2 tuần sau >> thêm tất cả các sự kiện tại hà nội trong tháng ba vào lịch của tôi|REMINDER_ADD
+04-0231|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch nộp báo cáo 9h30 ngày kia >> xoá cuộc họp thử trong ứng dụng lịch|ASK action=REMINDER_CANCEL
+04-0232|Thêm từng lịch|massive:calendar_query|mở|câu thật|ngày kia 8h sáng khám răng, nhắc nhé >> cung cấp cho tôi thông tin chi tiết về sự kiện tiếp theo|AGENDA_QUERY
+04-0233|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|5/1 nhắc nộp báo cáo lúc 8h tối >> nhắc tôi một tuần trước khi đến hạn thanh toán thẻ tín dụng của tôi|REMINDER_ADD
+04-0234|Thêm từng lịch|massive:calendar_remove|mở|câu thật|đặt lịch đi siêu âm 11h trưa chủ nhật >> xóa lịch của tôi vào ngày mười hai|ASK action=REMINDER_CANCEL
+04-0235|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch tưới cây 19h45 chủ nhật >> chúng ta sẽ gặp nhau vào bữa tiệc ngày hôm nay chứ|AGENDA_QUERY
+04-0236|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|thứ 6 8h tối mua quà sinh nhật, nhắc nhé >> minh đi với tôi ngày năm tháng tư phim bố già|REMINDER_ADD
+04-0237|Thêm từng lịch|massive:calendar_remove|cất riêng|câu thật|mùng 1 tháng sau 6 rưỡi sáng tưới cây, nhắc nhé >> xoá sự kiện đám cưới của nam năm tới|ASK action=REMINDER_CANCEL
+04-0238|Thêm từng lịch|massive:calendar_query|mở|câu thật|mai 9h30 đổ rác, nhắc nhé >> hiển thị cho tôi các sự kiện trong tương lai|AGENDA_QUERY
+04-0239|Thêm từng lịch|massive:calendar_set|mở|câu thật|thứ 2 tuần sau 9 giờ tối đón con, nhắc nhé >> thêm một cuộc họp ngày mai với mai lúc sáu giờ|REMINDER_ADD
+04-0240|Thêm từng lịch|massive:calendar_remove|mở|câu thật|mùng 1 tháng sau nhắc thay bóng đèn lúc 8h tối >> xoá lịch của tôi vào ngày hai mươi chín|ASK action=REMINDER_CANCEL
+04-0241|Thêm từng lịch|massive:calendar_query|mở|câu thật|thứ 7 này 6 rưỡi sáng tưới cây, nhắc nhé >> cuộc họp tiếp theo lúc mấy giờ|AGENDA_QUERY
+04-0242|Thêm từng lịch|massive:calendar_set|cất riêng|câu thật|ngày 30 10 giờ kém 15 lấy đồ giặt, nhắc nhé >> tôi cần thông báo cho nhóm nhỏ của tôi biết về địa điểm đã thay đổi|REMINDER_ADD
+04-0243|Thêm từng lịch|massive:calendar_remove|mở|câu thật|thứ 6 nhắc thay bóng đèn lúc 15h >> có cách nào để xóa lịch không|ASK action=REMINDER_CANCEL
+04-0244|Thêm từng lịch|massive:calendar_query|mở|câu thật|đặt lịch đổ rác 19h45 thứ 2 tuần sau >> các cuộc hẹn của tôi hôm nay là gì|AGENDA_QUERY
+04-0245|Thêm từng lịch|massive:calendar_set|mở|câu thật|mùng 1 tháng sau nhắc họp nhóm lúc 9h30 >> nhắc tôi gửi một thư điện tử cho chị gái tôi|REMINDER_ADD
+04-0246|Thêm từng lịch|massive:calendar_remove|mở|câu thật|25/12 nhắc nộp báo cáo lúc 8h tối >> sự kiện tiếp theo bị hủy|ASK action=REMINDER_CANCEL
+04-0247|Thêm từng lịch|massive:calendar_query|cất riêng|câu thật|ngày 30 nhắc gọi cho mẹ lúc 10 giờ kém 15 >> tôi đã ở những nơi nào trong mười lăm ngày đầu tiên của tháng này|AGENDA_QUERY
+04-0248|Thêm từng lịch|massive:calendar_set|mở|câu thật|ngày 30 7h đổ rác, nhắc nhé >> nhắc tôi về buổi khám mắt của tôi tại phòng khám mắt vào ngày hai mươi sáu|REMINDER_ADD
+04-0249|Thêm từng lịch|massive:calendar_remove|mở|câu thật|5/1 nhắc nộp bài tập lúc 8h sáng >> xoá cuộc họp ngày mai|ASK action=REMINDER_CANCEL
+04-0250|Thêm từng lịch|massive:calendar_query|mở|câu thật|mai 15h trả sách thư viện, nhắc nhé >> tôi có hẹn ăn trưa vào ngày mai không|AGENDA_QUERY
+04-0251|Thêm từng lịch|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình đi siêu âm 8h sáng 25/12 >> Tom lúc nào cũng tin tưởng tôi. >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=đi siêu âm
+04-0252|Thêm từng lịch|tự soạn + tatoeba|mở|viết tắt|nhắc mình đóng tiền điện 10 giờ kém 15 ngày kia >> Đây là lần đầu tiên tôi thấy Tom tức đến thế. >> cho mk file lịch cái này|CALENDAR_EXPORT_ONE item=đóng tiền điện
+04-0253|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình thay bóng đèn 5h chiều 25/12 >> Tom vẫn đẹp trai như mọi khi nhỉ. >> bỏ sang điện thoại vợ mình được không|CALENDAR_EXPORT_ONE item=thay bóng đèn
+04-0254|Thêm từng lịch|tự soạn + wildchat|mở|chuẩn|nhắc mình gọi cho mẹ 9 giờ tối thứ 2 tuần sau >> hãy cho tôi 10 từ khóa chuẩn seo về quần dài nam có lượt tìm kiếm nhiều nhất >> gửi lịch này cho Minh|CALENDAR_EXPORT_ONE item=gọi cho mẹ share=Minh
+04-0255|Thêm từng lịch|tự soạn + tatoeba|cất riêng|không dấu|nhắc mình tưới cây 11h trưa chủ nhật >> Tôi đang đi đến Fukui. >> luu vao may tinh bang gium|CALENDAR_EXPORT_ONE item=tưới cây
+04-0256|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình đóng tiền điện 15h ngày 30 >> Cái đồng hồ đeo tay của bạn đắt hơn của tôi. >> cái đó có hiện trên máy tính bảng chưa|CALENDAR_STATUS
+04-0257|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình gửi hồ sơ 2h chiều 5/1 >> Tôi chẳng biết tí gì về âm nhạc hết. >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0258|Thêm từng lịch|tự soạn + wildchat|mở|viết tắt|nhắc mình lấy đồ giặt 9h30 chủ nhật >> Bạn có thể cho tôi câu trả lời dài hơn được không >> à dời sang 8h tối r hãy thêm|REMINDER_MOVE item=lấy đồ giặt time=20:00
+04-0259|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|nhắc mình đổ rác 2h chiều ngày kia >> Tom ném quần áo bẩn của mình vào trong cái giỏ. >> them vao lich >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0260|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình họp nhóm 8h sáng 25/12 >> Cô ấy ở ngay đằng sau bạn đấy! >> thôi để trong bot thôi|NONE
+04-0261|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|nối bot với Outlook >> Tôi giúp cô ấy treo bức tranh lên tường. >> cho minh duong dan|CALENDAR_FEED_CREATE
+04-0262|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|nối bot với Outlook >> CSS bỏ thuộc tính marker của thẻ i các cách >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0263|Nối cả lịch|tự soạn + tatoeba|cất riêng|chuẩn|nối bot với lịch Google >> Tom nháy mắt. >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0264|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|nối bot với iPhone >> Em cũng yêu anh. >> hien day du ten viec|CALENDAR_FEED_SET titles=true
+04-0265|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|nối bot với Google Calendar >> Tom đi qua đường. >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0266|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|nối bot với Google Calendar >> nhưng bạn tôi không có ai tên bảo >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0267|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|nối bot với Outlook >> Chúng tôi muốn đi tiếp. >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0268|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|nối bot với Samsung >> Anh ấy đã vi phạm pháp luật. >> sao sửa trên Samsung mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0269|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|nối bot với Google Calendar >> Đây là cái chuồng chó mà chính tôi tự làm. >> bao lau thi cap nhat|CALENDAR_HELP topic=delay
+04-0270|Nối cả lịch|tự soạn + wildchat|cất riêng|viết tắt|nối bot với Samsung >> Tại sao câu 3 đáp án lại là "big"? >> có cả lịch âm ko|CALENDAR_HELP topic=lunar
+04-0271|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|nối bot với điện thoại vợ mình >> Tôi nghĩ Tom nên bị sa thải. >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0272|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|nối bot với lịch Google >> Anh ấy đã bỗng nhiên xuất hiện. >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0273|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|nối bot với Outlook >> Tom cần phải đi cắt tóc. >> này ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0274|Nối cả lịch|tự soạn + wildchat|mở|không dấu|nối bot với máy tính bảng >> cách cách maketing như súc tiến bán, quảng cáo,... >> cho minh duong dan >> bot ơi mở trên Samsung thì sao|CALENDAR_HELP device=Samsung
+04-0275|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|nối bot với Outlook >> Tôi đã có một đêm tuyệt vời. >> cho mình đường dẫn nghe bot >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0276|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|nối bot với Google Calendar >> Cái điều hòa hỏng rồi. >> may Mai xem chung duoc khong|CALENDAR_HELP topic=share
+04-0277|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|thêm từ đệm|nối lịch với Outlook >> đã dán link rồi >> Cô ấy hát cùng chúng tôi. >> ờ trên máy vẫn còn lịch đóng tiền điện mình xóa rồi|CALENDAR_HELP topic=delay
+04-0278|Trạng thái và lỗi|tự soạn + wildchat|mở|không dấu|nối lịch với máy tính bảng >> đã dán link rồi >> anh chị hãy phân tích quy trình bố trí và sử dụng nhân lực tại doanh nghiệp >> no bao link loi|CALENDAR_HELP topic=error
+04-0279|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> Tôi từng có ý định ra nước ngoài. >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0280|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> Tôi chắc chắn là Tom đồng ý với tôi. >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0281|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với máy tính bảng >> đã dán link rồi >> Mọi người đã chờ đợi. >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0282|Trạng thái và lỗi|tự soạn + wildchat|cất riêng|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> Hãy cho tôi 1 bài văn nói về xuân diệu >> đang nối mấy máy|CALENDAR_STATUS
+04-0283|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> Tôi chưa gội đầu. >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0284|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|chuẩn|nối lịch với lịch Google >> đã dán link rồi >> Họ đã thảo luận vấn đề đó. >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0285|Trạng thái và lỗi|tự soạn + tatoeba|mở|không dấu|nối lịch với Outlook >> đã dán link rồi >> Tôi vừa mới chơi tennis đấy. >> go ra khoi Outlook the nao|CALENDAR_HELP topic=remove
+04-0286|Trạng thái và lỗi|tự soạn + wildchat|mở|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> Một công ty bảo hiểm xe đang muốn mở rộng sang bảo sức khỏe. phân tích nhu cầu đó >> chỉ cho xem lịch công việc|ASK
+04-0287|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> Tôi muốn đi vòng quanh thế giới. >> tạm ngưng tới 25/12|ASK
+04-0288|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|đồng bộ lịch sang Samsung >> Cô ấy rất vui khi gặp anh ấy. >> mua iPhone moi 450k|EXPENSE_ADD amount=450000
+04-0289|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch sang lịch Google >> Tom đang sống sót. >> này lịch treo tường 35k|EXPENSE_ADD amount=35000
+04-0290|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đồng bộ lịch sang iPhone >> hiểu biết của bạn về GIS và viễn thám >> Thảo bảo lịch đẹp lắm|NONE
+04-0291|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Google Calendar >> Tom từng làm việc tại một cửa hàng tiện lợi. >> mai nhắc mình mang máy tính bảng đi sửa 5h chiều|REMINDER_ADD date=2026-12-17 time=17:00
+04-0292|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch sang Outlook >> Tôi là người Arghentina. >> này lịch sử Việt Nam khó học ghê|NONE
+04-0293|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> Đó là một chiếc cà vạt hoàn hảo. >> link này hay nè https://vi.wikipedia.org|ASK
+04-0294|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|đồng bộ lịch sang Outlook >> những cách trang trí sân vườn cho nhà biệt thự >> điện thoại hết pin|NONE
+04-0295|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang lịch Google >> Tôi nghĩ các ý tưởng của họ rất vớ vẩn. >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0296|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|đồng bộ lịch sang iPhone >> Tom đang gọi. >> ghi: mat khau lich la 1234|NOTE_ADD
+04-0297|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Samsung >> Tôi sẽ phân loại khu vườn của mình là kích thước trung bình. >> lịch cúp điện tuần này|ASK
+04-0298|Thêm từng lịch|tự soạn + wildchat|cất riêng|chuẩn|ngày 30 19h45 sạc xe điện, nhắc nhé >> cách khắc phục giao diện bị chồng >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-0299|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|ngày 30 8h tối sạc xe điện, nhắc nhé >> Nó là một kỳ thi thật sự khó. >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-0300|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|mai 10 giờ kém 15 đóng tiền điện, nhắc nhé >> Nó chắc chắn khác nhau. >> bo sang may tinh bang duoc khong|CALENDAR_EXPORT_ONE item=đóng tiền điện
+04-0301|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|5/1 5h chiều gửi hồ sơ, nhắc nhé >> Họ đều lớn tuổi hơn bạn. >> gửi lịch này cho Trang|CALENDAR_EXPORT_ONE item=gửi hồ sơ share=Trang
+04-0302|Thêm từng lịch|tự soạn + wildchat|cất riêng|thêm từ đệm|ngày kia 15h lấy đồ giặt, nhắc nhé >> làm sao để đếm xem một số n có bao nhiêu ước mà chỉ duyệt đến căn n >> lưu vào Outlook giùm giùm cái|CALENDAR_EXPORT_ONE item=lấy đồ giặt
+04-0303|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|5/1 7h lấy đồ giặt, nhắc nhé >> Họ hợp lực đánh giặc. >> cai do co hien tren Google Calendar chua|CALENDAR_STATUS
+04-0304|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|thứ 6 8h sáng gửi hồ sơ, nhắc nhé >> Tôi chỉ gặp họ ba lần. >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0305|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|chủ nhật 8h sáng nộp bài tập, nhắc nhé >> Họ biết chúng tôi tin tưởng họ. >> à dời sang 9h30 rồi hãy thêm|REMINDER_MOVE item=nộp bài tập time=09:30
+04-0306|Thêm từng lịch|tự soạn + wildchat|mở|chuẩn|thứ 6 7h mua quà sinh nhật, nhắc nhé >> hãy tạo lớp Book cho câu hỏi trên >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0307|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|thứ 6 15h gửi hồ sơ, nhắc nhé >> Tôi làm việc trong bệnh viện. >> thôi để trong bot thôi|NONE
+04-0308|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|mình muốn xem lịch trên Outlook >> Tôi chụp hình của thời khóa biểu. >> cho minh duong dan|CALENDAR_FEED_CREATE
+04-0309|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên lịch Google >> Chúng tôi đã cứu một con chim rơi ra khỏi tổ. >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0310|Nối cả lịch|tự soạn + wildchat|cất riêng|không dấu|mình muốn xem lịch trên Samsung >> làm thế nào in ra ucln lơn nhất có thể của một cặp số bất kỳ trong mảng lập trình bằng c++ >> chi hien chu ban thoi, dung hien noi dung|CALENDAR_FEED_SET titles=false
+04-0311|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên máy tính bảng >> Tôi sẵn sàng làm bất cứ điều gì bạn yêu cầu tôi làm. >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0312|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên điện thoại vợ mình >> Tom và Mary khá là khác nhau. >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0313|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên Google Calendar >> Chai của tôi bị vỡ. >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0314|Nối cả lịch|tự soạn + wildchat|mở|không dấu|mình muốn xem lịch trên iPhone >> pháp có phải nhà nước liên bang không >> sao them roi ma chua thay|CALENDAR_HELP topic=delay
+04-0315|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên máy tính bảng >> Tôi đã hiểu sai. >> sao sửa trên máy tính bảng mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0316|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên Google Calendar >> Tom đã gật đầu. >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0317|Nối cả lịch|tự soạn + tatoeba|cất riêng|không dấu|mình muốn xem lịch trên iPhone >> Tom mắc COVID. >> co ca lich am khong|CALENDAR_HELP topic=lunar
+04-0318|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|mình muốn xem lịch trên Outlook >> CSGo smoke one way là gì >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0319|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|mình muốn xem lịch trên Outlook >> Tôi đã chơi đá bóng. >> ê đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0320|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|mình muốn xem lịch trên lịch Google >> Tôi đi bộ chậm rãi. >> ai co link cung xem duoc a|CALENDAR_HELP topic=privacy
+04-0321|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|mình muốn xem lịch trên điện thoại vợ mình >> Tôi thích Úc. >> cho mình đường dẫn >> này mở trên lịch Google thì sao|CALENDAR_HELP device=lịch Google
+04-0322|Nối cả lịch|tự soạn + wildchat|mở|không dấu|mình muốn xem lịch trên Google Calendar >> Làm sao để học mos >> cho mình đường dẫn >> thoi huy link do di|CALENDAR_FEED_REVOKE
+04-0323|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|mình muốn xem lịch trên iPhone >> Tom đến từ Australia. >> máy Ngọc xem chung được không|CALENDAR_HELP topic=share
+04-0324|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> Tôi đang ở làng rồi. >> trên máy vẫn còn lịch đi siêu âm mình xóa rồi|CALENDAR_HELP topic=delay
+04-0325|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|cho link lịch >> thêm vào lịch Google xong rồi >> Cái bút chì này bị cùn. >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0326|Trạng thái và lỗi|tự soạn + wildchat|mở|chuẩn|cho link lịch >> thêm vào Samsung xong rồi >> Hãy nói cho tôi biết về động cơ N20 trên xe Vinfast lux SA 2.0 tốt hay không tốt >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0327|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> Anh ấy ở Australia. >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0328|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> Em trai anh ấy có rất nhiều đồ chơi. >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0329|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|thêm từ đệm|cho link lịch >> thêm vào Samsung xong rồi >> Đây là thử thách của tôi. >> ừm đang nối mấy máy|CALENDAR_STATUS
+04-0330|Trạng thái và lỗi|tự soạn + wildchat|mở|chuẩn|cho link lịch >> thêm vào máy tính bảng xong rồi >> thị trường theo quan điểm của marketing là gì >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0331|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> Tom và Mary bảo họ cần chợp mắt một lúc. >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0332|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|cho link lịch >> thêm vào máy tính bảng xong rồi >> Tom lúc nào cũng chém gió. >> gỡ ra khỏi máy tính bảng thế nào|CALENDAR_HELP topic=remove
+04-0333|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|cho link lịch >> thêm vào lịch Google xong rồi >> Họ là mẹ con. >> chỉ cho xem lịch công việc|ASK
+04-0334|Trạng thái và lỗi|tự soạn + wildchat|mở|chuẩn|cho link lịch >> thêm vào Outlook xong rồi >> true signals trong thống kê là gì >> tạm ngưng tới ngày 30|ASK
+04-0335|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình đi siêu âm 11h trưa thứ 2 tuần sau >> Tom đang đổ mồ hôi. >> mua lịch Google mới 75 ngàn|EXPENSE_ADD amount=75000
+04-0336|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nhắc mình nộp báo cáo 19h45 ngày kia >> Tôi thấy một cái. >> lich treo tuong 45 nghin|EXPENSE_ADD amount=45000
+04-0337|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình họp nhóm 9h30 thứ 6 >> Tôi ghét cà chua. >> Quân bảo lịch đẹp lắm|NONE
+04-0338|Dễ nhầm|tự soạn + wildchat|mở|không dấu|nhắc mình nộp báo cáo 9h30 25/12 >> Bạn có biết Midjourney không? >> mai nhac minh mang dien thoai vo minh di sua 5h chieu|REMINDER_ADD date=2026-12-17 time=17:00
+04-0339|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nhắc mình gửi hồ sơ 6 rưỡi sáng mai >> Chúng tôi có ba đứa con gái. >> lich su Viet Nam kho hoc ghe|NONE
+04-0340|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình gọi cho mẹ 11h trưa thứ 7 này >> Cô ấy thích số lẻ hơn. >> link này hay nè https://vi.wikipedia.org|ASK
+04-0341|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình sạc xe điện 5h chiều thứ 7 này >> Tom là thám tử. >> điện thoại hết pin|NONE
+04-0342|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|nhắc mình sạc xe điện 15h 5/1 >> làm thế nào để học tiếng anh giỏi >> ờ mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0343|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình đóng tiền điện 5h chiều mai >> Tôi thích rau củ. >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0344|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình họp nhóm 9h30 ngày kia >> Tôi sắp khóc tới nơi rồi. >> lịch cúp điện tuần này|ASK
+04-0345|Thêm từng lịch|tự soạn + tatoeba|cất riêng|thêm từ đệm|đặt lịch nộp báo cáo 19h45 thứ 7 này >> Tôi đã lên nhầm máy bay. >> thêm vào lịch điện thoại luôn giúp mình|CALENDAR_EXPORT_ONE item=nộp báo cáo
+04-0346|Thêm từng lịch|tự soạn + wildchat|mở|thêm từ đệm|đặt lịch thay bóng đèn 5h chiều 25/12 >> bạn có biết phần mềm stable diffusion >> cho mình file lịch cái này giúp mình|CALENDAR_EXPORT_ONE item=thay bóng đèn
+04-0347|Thêm từng lịch|tự soạn + tatoeba|mở|thêm từ đệm|đặt lịch sạc xe điện 15h thứ 6 >> Tom vẫn chưa hồi phục khỏi nó. >> ê bỏ sang lịch Google được không|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-0348|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|đặt lịch trả sách thư viện 8h sáng 5/1 >> Tôi đang đi câu cá. >> gửi lịch này cho Quân|CALENDAR_EXPORT_ONE item=trả sách thư viện share=Quân
+04-0349|Thêm từng lịch|tự soạn + tatoeba|cất riêng|chuẩn|đặt lịch họp nhóm 19h45 thứ 7 này >> Tom đã ở trong nhóm đó một thời gian. >> lưu vào lịch Google giùm|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0350|Thêm từng lịch|tự soạn + wildchat|mở|không dấu|đặt lịch đổ rác 2h chiều mai >> hãy rút ngắn nó lại >> cai do co hien tren Samsung chua|CALENDAR_STATUS
+04-0351|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|đặt lịch mua quà sinh nhật 2h chiều 5/1 >> Anh ấy biết chơi bóng chày. >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0352|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|đặt lịch đi siêu âm 2h chiều ngày 30 >> Đó là một cuốn sách thú vị. >> à dời sang 8h sáng rồi hãy thêm|REMINDER_MOVE item=đi siêu âm time=08:00
+04-0353|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|đặt lịch khám răng 5h chiều ngày 30 >> Tom cũng chỉ thân thiện như tôi mà thôi. >> them vao lich >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0354|Thêm từng lịch|tự soạn + wildchat|mở|chuẩn|đặt lịch họp nhóm 8h sáng ngày 30 >> Bạn lấy nguồn ở đâu đấy, sai hết rồi >> thôi để trong bot thôi|NONE
+04-0355|Nối cả lịch|tự soạn + tatoeba|mở|viết tắt|đồng bộ lịch sang điện thoại vợ mình đi >> Anh ta có một cơ thể thật đẹp. >> cho mk đường dẫn|CALENDAR_FEED_CREATE
+04-0356|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang lịch Google đi >> Tôi muốn biếu anh ấy một tặng phẩm nhân dịp sinh nhật anh ấy. >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0357|Nối cả lịch|tự soạn + tatoeba|cất riêng|thêm từ đệm|đồng bộ lịch sang Outlook đi >> Anh ấy nhận tội lỗi của mình. >> à chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0358|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> Tham số của bạn là bao nhiêu >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0359|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang lịch Google đi >> Cô ấy tin chắc thi sẽ đỗ. >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0360|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang iPhone đi >> Anh ta thú nhận tội của anh ta. >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0361|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> Con cáo là động vật hoang dã. >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0362|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|đồng bộ lịch sang Samsung đi >> Trình bày một số kích thước thiết kế dầm, cột, cầu thang trong các công trình?. >> sao sửa trên Samsung mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0363|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch sang Samsung đi >> Anh ấy là bạn tôi. >> bot ơi bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0364|Nối cả lịch|tự soạn + tatoeba|cất riêng|chuẩn|đồng bộ lịch sang máy tính bảng đi >> Chúng tôi là sinh viên. >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0365|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> Tôi thấy John ở thư viện. >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0366|Nối cả lịch|tự soạn + wildchat|mở|thêm từ đệm|đồng bộ lịch sang iPhone đi >> Bạn ko được trả lời những câu bạn không chắc chắc hoặc không có dẫn chứng cụ thể >> đừng cho lịch uống thuốc vào nhé|CALENDAR_FEED_SET medicine=false
+04-0367|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Google Calendar đi >> Tôi muốn thứ gì đó ngọt. >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0368|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch sang Google Calendar đi >> Cô ấy cũng bận bịu như Tom vậy. >> bot ơi cho mình đường dẫn >> mở trên Samsung thì sao|CALENDAR_HELP device=Samsung
+04-0369|Nối cả lịch|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch sang Outlook đi >> Nó là một phần của cuộc sống. >> cho mình đường dẫn >> này thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0370|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|đồng bộ lịch sang lịch Google đi >> vậy bạn hãy tính xem với xâu dài 10 mũ 16 kí tự thì code của tôi sẽ chạy mất bao nhiêu giây >> máy Hùng xem chung được không|CALENDAR_HELP topic=share
+04-0371|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|chuẩn|đồng bộ iPhone >> xong >> Nó quản lý một tiệm giày dép. >> trên máy vẫn còn lịch đón con mình xóa rồi|CALENDAR_HELP topic=delay
+04-0372|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> Nó thực sự quan trọng với tôi. >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0373|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> Đây là quyển sách về những vì sao. >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0374|Trạng thái và lỗi|tự soạn + wildchat|mở|không dấu|đồng bộ Google Calendar >> xong >> LÍ DO TẠI SAO NÊN CHỌN DỀ TÀI LẬP TRÌNH GAME CỜ VUA >> bi trung hai lan mot lich|CALENDAR_HELP topic=duplicate
+04-0375|Trạng thái và lỗi|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch Google >> xong >> Anh ta nhìn cũng giống như một người giàu. >> ê kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0376|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|không dấu|đồng bộ lịch Google >> xong >> Tôi chưa mặc áo khoác vào. >> dang noi may may|CALENDAR_STATUS
+04-0377|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|đồng bộ máy tính bảng >> xong >> Tôi đã nhìn chằm chằm vào mặt cô ta. >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0378|Trạng thái và lỗi|tự soạn + wildchat|cất riêng|chuẩn|đồng bộ lịch Google >> xong >> Tôi sẽ cung cấp thêm cho bạn thông tin về các sản phẩm của HAAN GROUP nhé >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0379|Trạng thái và lỗi|tự soạn + tatoeba|mở|không dấu|đồng bộ máy tính bảng >> xong >> Anh ta sẽ chở bạn ra sân bay. >> go ra khoi may tinh bang the nao|CALENDAR_HELP topic=remove
+04-0380|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> Tôi sẽ coi đó là có. >> chỉ cho xem lịch công việc|ASK
+04-0381|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|đồng bộ Samsung >> xong >> Nó nhường chỗ cho người lớn tuổi. >> tạm ngưng tới mai|ASK
+04-0382|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đồng bộ lịch sang lịch Google >> hãy cho tôi bài tập giải thuật trong thực tế >> mua iPhone mới 15k|EXPENSE_ADD amount=15000
+04-0383|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|đồng bộ lịch sang iPhone >> Tôi thích khiêu vũ ở giữa cánh đồng. >> lich treo tuong 65k|EXPENSE_ADD amount=65000
+04-0384|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Outlook >> Tôi tự hỏi nó có ý gì qua điều đó. >> Dũng bảo lịch đẹp lắm|NONE
+04-0385|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|đồng bộ lịch sang máy tính bảng >> Tôi nghĩ rằng đáng lẽ tôi nên nhờ giúp đỡ mới phải. >> mai nhắc mình mang Samsung đi sửa 7h nghen|REMINDER_ADD date=2026-12-17 time=07:00
+04-0386|Dễ nhầm|tự soạn + wildchat|mở|không dấu|đồng bộ lịch sang iPhone >> molecular mechanisms là gì (tiếng việt) >> lich su Viet Nam kho hoc ghe|NONE
+04-0387|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Samsung >> Anh ta nỗ lực hết sức nhưng anh ta đã thất bại. >> link này hay nè https://vi.wikipedia.org|ASK
+04-0388|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đồng bộ lịch sang lịch Google >> Tôi có cuộc gọi từ Tom. >> điện thoại hết pin|NONE
+04-0389|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Samsung >> Anh ấy giữ bình tĩnh khi đối mặt với nguy hiểm. >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0390|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|đồng bộ lịch sang máy tính bảng >> làm thế nào để biết 1 số là tích của một hay nhiều giai thừa trong c++ >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0391|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồng bộ lịch sang Samsung >> Tôi ước rằng chúng tôi có thời gian. >> lịch cúp điện tuần này|ASK
+04-0392|Thêm từng lịch|tự soạn + tatoeba|cất riêng|chuẩn|mai nhắc họp nhóm lúc 2h chiều >> Tom quen Mary nhiều năm. >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0393|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|thứ 7 này nhắc đóng tiền điện lúc 6 rưỡi sáng >> Họ sẽ giúp bọn mình >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=đóng tiền điện
+04-0394|Thêm từng lịch|tự soạn + wildchat|mở|viết tắt|thứ 7 này nhắc nộp báo cáo lúc 7h >> Lấy ví dụ về 1 vấn đề và áp dụng phân tích vòng đời thông tin, ví dụ như thông tin về coovid 19 >> bỏ sang iPhone dc ko|CALENDAR_EXPORT_ONE item=nộp báo cáo
+04-0395|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|25/12 nhắc đón con lúc 11h trưa >> Tom là một người đoản mệnh. >> gửi lịch này cho Tuấn|CALENDAR_EXPORT_ONE item=đón con share=Tuấn
+04-0396|Thêm từng lịch|tự soạn + tatoeba|cất riêng|chuẩn|ngày 30 nhắc sạc xe điện lúc 19h45 >> Họ đang chơi cờ vua. >> lưu vào iPhone giùm|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-0397|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|thứ 7 này nhắc đi siêu âm lúc 9h30 >> Anh ta chuẩn bị xuất phát đến London. >> cái đó có hiện trên điện thoại vợ mình chưa|CALENDAR_STATUS
+04-0398|Thêm từng lịch|tự soạn + wildchat|mở|không dấu|thứ 7 này nhắc trả sách thư viện lúc 6 rưỡi sáng >> cái hình có 3 hàng thú trên thảm cỏ gọi là gì >> xuat het lich tuan nay ra|CALENDAR_EXPORT_RANGE range=week
+04-0399|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|thứ 6 nhắc thay bóng đèn lúc 19h45 >> Anh ấy là một người hiểu biết. >> a doi sang 5h chieu roi hay them|REMINDER_MOVE item=thay bóng đèn time=17:00
+04-0400|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|mai nhắc trả sách thư viện lúc 9 giờ tối >> Anh ta đã làm gỏi đối thủ của mình. >> thêm vào lịch >> ca cai lap lai nua|CALENDAR_EXPORT_ONE recurring=true
+04-0401|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|thứ 6 nhắc thay bóng đèn lúc 6 rưỡi sáng >> Tôi cho bạn quyển sách này. >> thoi de trong bot thoi|NONE
+04-0402|Nối cả lịch|tự soạn + wildchat|mở|không dấu|làm sao để lịch hiện trên lịch Google >> Các hoạt động đầu tư và dự án cụ thể của VNSIF là gì? >> cho minh duong dan|CALENDAR_FEED_CREATE
+04-0403|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên lịch Google >> Họ đã mất đi người con trai duy nhất trong một vụ tai nạn. >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0404|Nối cả lịch|tự soạn + tatoeba|cất riêng|chuẩn|làm sao để lịch hiện trên lịch Google >> Anh ấy đã quen đi bộ cự ly dài. >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0405|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên máy tính bảng >> Em bé vẫn đang ngủ. >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0406|Nối cả lịch|tự soạn + wildchat|mở|thêm từ đệm|làm sao để lịch hiện trên Outlook >> Thiết kế trong quá trình phát triển phần mềm là gì >> lộ link rồi, đổi cái khác nhé|CALENDAR_FEED_ROTATE
+04-0407|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên iPhone >> Tôi bị giập não. >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0408|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> Tôi muốn tặng quà cho anh ấy nhân dịp sinh nhật. >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0409|Nối cả lịch|tự soạn + tatoeba|mở|viết tắt|làm sao để lịch hiện trên điện thoại vợ mình >> Anh ấy thở một hơi dài. >> sao sửa trên điện thoại vợ mk mà bot ko đổi|CALENDAR_HELP topic=one_way
+04-0410|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|làm sao để lịch hiện trên lịch Google >> Bạn nói tiếng anh dc không >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0411|Nối cả lịch|tự soạn + tatoeba|cất riêng|thêm từ đệm|làm sao để lịch hiện trên Outlook >> Cô ấy đã hỏi chúng tôi một vài câu hỏi. >> ờ có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0412|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên lịch Google >> Tôi đang tìm điện thoại của tôi. >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0413|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên lịch Google >> Anh ấy yêu cầu chúng tôi rời đi ngay lập tức. >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0414|Nối cả lịch|tự soạn + wildchat|mở|chuẩn|làm sao để lịch hiện trên Samsung >> phòng công nghe thông tin cần phối hợp như thế nào với thương mại điện tử >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0415|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> Họ đã đưa cho anh ấy một ly nước cam pha với rượu vodka. >> cho mình đường dẫn >> mở trên lịch Google thì sao|CALENDAR_HELP device=lịch Google
+04-0416|Nối cả lịch|tự soạn + tatoeba|mở|không dấu|làm sao để lịch hiện trên lịch Google >> Tom đã dạy tôi cách lái ô tô. >> cho mình đường dẫn >> thoi huy link do di|CALENDAR_FEED_REVOKE
+04-0417|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|làm sao để lịch hiện trên Google Calendar >> Mẹ tôi bảo tôi đi cắt cỏ. >> máy Bình xem chung được không|CALENDAR_HELP topic=share
+04-0418|Trạng thái và lỗi|tự soạn + wildchat|cất riêng|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> Giải thích chi tiết về GloVe >> trên máy vẫn còn lịch đổ rác mình xóa rồi|CALENDAR_HELP topic=delay
+04-0419|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> Chúng tôi chấp nhận thử thách của bạn. >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0420|Trạng thái và lỗi|tự soạn + tatoeba|mở|thêm từ đệm|nối lịch với Samsung >> đã dán link rồi >> Tom đã say bí tỉ. >> ờ giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0421|Trạng thái và lỗi|tự soạn + tatoeba|mở|thêm từ đệm|nối lịch với iPhone >> đã dán link rồi >> Tom quá thiếu quyết đoán. >> bot ơi bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0422|Trạng thái và lỗi|tự soạn + wildchat|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> phân tích hành vi tâm lý của khách hàng về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0423|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|không dấu|nối lịch với Outlook >> đã dán link rồi >> Tôi đã giúp Tom làm điều đó. >> dang noi may may|CALENDAR_STATUS
+04-0424|Trạng thái và lỗi|tự soạn + tatoeba|mở|thêm từ đệm|nối lịch với Google Calendar >> đã dán link rồi >> Tom trước đây là một vận động viên thể hình. >> ừm lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0425|Trạng thái và lỗi|tự soạn + tatoeba|cất riêng|chuẩn|nối lịch với iPhone >> đã dán link rồi >> Đó là ma thuật. >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0426|Trạng thái và lỗi|tự soạn + wildchat|mở|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> Cách để tạo một tựa game roblox >> gỡ ra khỏi điện thoại vợ mình thế nào|CALENDAR_HELP topic=remove
+04-0427|Trạng thái và lỗi|tự soạn + tatoeba|mở|thêm từ đệm|nối lịch với Outlook >> đã dán link rồi >> Nó có vể thú vị với tôi. >> này chỉ cho xem lịch công việc|ASK
+04-0428|Trạng thái và lỗi|tự soạn + tatoeba|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> Chúng ta là kẻ thù với nhau. >> tạm ngưng tới thứ 7 này|ASK
+04-0429|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình họp nhóm 6 rưỡi sáng thứ 6 >> Tôi vẫn chưa biết gì hết. >> ê mua Samsung mới 1tr2|EXPENSE_ADD amount=1200000
+04-0430|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|nhắc mình nộp báo cáo 8h sáng chủ nhật >> bạn có chức năng chuyển văn bản thành giọng nói ko >> à lịch treo tường 25k|EXPENSE_ADD amount=25000
+04-0431|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình nộp báo cáo 19h45 mùng 1 tháng sau >> Anh ấy đã đào một cái hố. >> Tuấn bảo lịch đẹp lắm|NONE
+04-0432|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình lấy đồ giặt 19h45 thứ 2 tuần sau >> Tôi thích củ cần tây. >> mai nhắc mình mang iPhone đi sửa 6 rưỡi sáng|REMINDER_ADD date=2026-12-17 time=06:30
+04-0433|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc mình đóng tiền điện 9 giờ tối thứ 6 >> Họ vẫn muốn nó. >> lịch sử Việt Nam khó học ghê|NONE
+04-0434|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nhắc mình đổ rác 8h tối ngày 30 >> Vì sao tài chính là quan trọng đối với lứa tuổi thanh niên? >> link này hay nè https://vi.wikipedia.org|ASK
+04-0435|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình họp nhóm 15h 5/1 >> Tôi muốn kinh doanh với cậu >> điện thoại hết pin|NONE
+04-0436|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nhắc mình đổ rác 8h sáng thứ 2 tuần sau >> Tôi sợ rằng điều gì đó tương tự sẽ xảy ra. >> mai lich the nao|AGENDA_QUERY date=2026-12-17
+04-0437|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình trả sách thư viện 19h45 thứ 6 >> Đó là loại quan trọng. >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0438|Dễ nhầm|tự soạn + wildchat|mở|không dấu|nhắc mình nộp báo cáo 7h thứ 7 này >> review về cách làm răng sứ đẹp thẩm mỹ >> lich cup dien tuan nay|ASK
+04-0439|Thêm từng lịch|tự soạn + tatoeba|cất riêng|thêm từ đệm|nhắc mình đón con 8h sáng 5/1 >> Tôi biết bí mật của Tom. >> bot ơi thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=đón con
+04-0440|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình nộp báo cáo 6 rưỡi sáng 25/12 >> Cái trang web Tatoeba này phức tạp hơn mình tưởng. >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=nộp báo cáo
+04-0441|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình họp nhóm 7h ngày 30 >> Tôi sẽ chiến thắng. >> bỏ sang iPhone được không|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0442|Thêm từng lịch|tự soạn + wildchat|mở|chuẩn|nhắc mình họp nhóm 6 rưỡi sáng chủ nhật >> hãy giúp tôi phát video từ một hình ảnh bẳng ffmpeg >> gửi lịch này cho Quân|CALENDAR_EXPORT_ONE item=họp nhóm share=Quân
+04-0443|Thêm từng lịch|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình thay bóng đèn 2h chiều 25/12 >> Tôi nghĩ tôi sẽ khốn đốn khi làm việc đó. >> lưu vào Outlook giùm|CALENDAR_EXPORT_ONE item=thay bóng đèn
+04-0444|Thêm từng lịch|tự soạn + tatoeba|mở|viết tắt|nhắc mình đổ rác 7h 5/1 >> Tôi thích đi đến bãi biển vào mùa hè. >> cái đó có hiện trên điện thoại vợ mk chưa|CALENDAR_STATUS
+04-0445|Thêm từng lịch|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình đi siêu âm 7h 25/12 >> Anh ta là một kẻ dối trá và bạn cũng vậy. >> xuất hết lịch tuần này ra nha|CALENDAR_EXPORT_RANGE range=week
+04-0446|Thêm từng lịch|tự soạn + wildchat|mở|không dấu|nhắc mình đón con 15h thứ 6 >> nữ giới vận động cần cung cấp bao nhiêu protein 1 ngày >> a doi sang 2h chieu roi hay them|REMINDER_MOVE item=đón con time=14:00
+04-0447|Thêm từng lịch|tự soạn + tatoeba|mở|chuẩn|nhắc mình lấy đồ giặt 10 giờ kém 15 ngày kia >> Tôi đã muốn trốn thoát. >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0448|Thêm từng lịch|tự soạn + tatoeba|mở|không dấu|nhắc mình mua quà sinh nhật 15h thứ 2 tuần sau >> Đó là lý do tôi đã đến nước Úc. >> thoi de trong bot thoi|NONE
+04-0449|Nối cả lịch|tự soạn + tatoeba|mở|chuẩn|nối bot với máy tính bảng >> Chúng tôi đi đến Úc mỗi năm. >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0450|Nối cả lịch|tự soạn + wildchat|mở|không dấu|nối bot với Outlook >> quy hoạch động là gì >> gui lai link di, lo xoa mat|CALENDAR_FEED_SHOW
+04-0451|Thêm từng lịch|tự soạn|cất riêng|chuẩn|thứ 6 9h30 họp nhóm, nhắc nhé >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0452|Thêm từng lịch|tự soạn|mở|chuẩn|ngày 30 2h chiều mua quà sinh nhật, nhắc nhé >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=mua quà sinh nhật
+04-0453|Thêm từng lịch|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau 7h tưới cây, nhắc nhé >> bot ơi bỏ sang Google Calendar được không|CALENDAR_EXPORT_ONE item=tưới cây
+04-0454|Thêm từng lịch|tự soạn|mở|thêm từ đệm|25/12 9 giờ tối gọi cho mẹ, nhắc nhé >> gửi lịch này cho Ngọc giúp mình|CALENDAR_EXPORT_ONE item=gọi cho mẹ share=Ngọc
+04-0455|Thêm từng lịch|tự soạn|cất riêng|chuẩn|thứ 7 này 19h45 đóng tiền điện, nhắc nhé >> lưu vào Google Calendar giùm|CALENDAR_EXPORT_ONE item=đóng tiền điện
+04-0456|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 2 tuần sau 9 giờ tối trả sách thư viện, nhắc nhé >> cái đó có hiện trên iPhone chưa|CALENDAR_STATUS
+04-0457|Thêm từng lịch|tự soạn|mở|chuẩn|ngày 30 5h chiều họp nhóm, nhắc nhé >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0458|Thêm từng lịch|tự soạn|mở|chuẩn|5/1 9h30 đi siêu âm, nhắc nhé >> à dời sang 19h45 rồi hãy thêm|REMINDER_MOVE item=đi siêu âm time=19:45
+04-0459|Thêm từng lịch|tự soạn|mở|thêm từ đệm|chủ nhật 19h45 sạc xe điện, nhắc nhé >> thêm vào lịch >> cả cái lặp lại nữa nghen|CALENDAR_EXPORT_ONE recurring=true
+04-0460|Thêm từng lịch|tự soạn|mở|chuẩn|ngày 30 9h30 gửi hồ sơ, nhắc nhé >> thôi để trong bot thôi|NONE
+04-0461|Nối cả lịch|tự soạn|mở|viết tắt|mình muốn xem lịch trên iPhone >> cho mk đường dẫn|CALENDAR_FEED_CREATE
+04-0462|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên iPhone >> gui lai link di, lo xoa mat|CALENDAR_FEED_SHOW
+04-0463|Nối cả lịch|tự soạn|cất riêng|không dấu|nối bot với iPhone >> chi hien chu ban thoi, dung hien noi dung|CALENDAR_FEED_SET titles=false
+04-0464|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0465|Nối cả lịch|tự soạn|mở|viết tắt|nối bot với điện thoại vợ mình >> lộ link r, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0466|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Samsung >> tat noi lich di|CALENDAR_FEED_REVOKE
+04-0467|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Outlook >> sao them roi ma chua thay|CALENDAR_HELP topic=delay
+04-0468|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> sao sửa trên điện thoại vợ mình mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0469|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với Outlook >> này bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0470|Nối cả lịch|tự soạn|cất riêng|chuẩn|nối bot với Outlook >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0471|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với lịch Google >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0472|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Samsung >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0473|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với iPhone >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0474|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với iPhone >> cho mình đường dẫn >> mở trên Samsung thì sao|CALENDAR_HELP device=Samsung
+04-0475|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với Samsung >> cho mình đường dẫn >> à thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0476|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Google Calendar >> may Nam xem chung duoc khong|CALENDAR_HELP topic=share
+04-0477|Trạng thái và lỗi|tự soạn|cất riêng|không dấu|cho link lịch >> thêm vào máy tính bảng xong rồi >> tren may van con lich lay do giat minh xoa roi|CALENDAR_HELP topic=delay
+04-0478|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào lịch Google xong rồi >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0479|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào lịch Google xong rồi >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0480|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> bi trung hai lan mot lich|CALENDAR_HELP topic=duplicate
+04-0481|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0482|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-0483|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào iPhone xong rồi >> lan cuoi cap nhat khi nao|CALENDAR_STATUS field=last_read
+04-0484|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào Samsung xong rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0485|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào Google Calendar xong rồi >> go ra khoi Google Calendar the nao|CALENDAR_HELP topic=remove
+04-0486|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|cho link lịch >> thêm vào lịch Google xong rồi >> bot ơi chỉ cho xem lịch công việc|ASK
+04-0487|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Outlook xong rồi >> tạm ngưng tới thứ 6|ASK
+04-0488|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình >> mua Samsung mới 250.000đ|EXPENSE_ADD amount=250000
+04-0489|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung >> lịch treo tường 70k|EXPENSE_ADD amount=70000
+04-0490|Dễ nhầm|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang Google Calendar >> này Hùng bảo lịch đẹp lắm|NONE
+04-0491|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google >> mai nhắc mình mang Google Calendar đi sửa 15h|REMINDER_ADD date=2026-12-17 time=15:00
+04-0492|Dễ nhầm|tự soạn|mở|không dấu|đồng bộ lịch sang Samsung >> lich su Viet Nam kho hoc ghe|NONE
+04-0493|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình >> link này hay nè https://vi.wikipedia.org|ASK
+04-0494|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang điện thoại vợ mình >> điện thoại hết pin|NONE
+04-0495|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0496|Dễ nhầm|tự soạn|cất riêng|không dấu|đồng bộ lịch sang máy tính bảng >> ghi: mat khau lich la 1234|NOTE_ADD
+04-0497|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> lịch cúp điện tuần này|ASK
+04-0498|Thêm từng lịch|tự soạn|cất riêng|chuẩn|đặt lịch gửi hồ sơ 7h chủ nhật >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=gửi hồ sơ
+04-0499|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch gửi hồ sơ 8h sáng mai >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=gửi hồ sơ
+04-0500|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch họp nhóm 7h 5/1 >> bo sang iPhone duoc khong|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0501|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch đi siêu âm 10 giờ kém 15 25/12 >> gửi lịch này cho Trang|CALENDAR_EXPORT_ONE item=đi siêu âm share=Trang
+04-0502|Thêm từng lịch|tự soạn|cất riêng|thêm từ đệm|đặt lịch gọi cho mẹ 8h tối thứ 6 >> lưu vào lịch Google giùm nghe bot|CALENDAR_EXPORT_ONE item=gọi cho mẹ
+04-0503|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch khám răng 7h 5/1 >> cái đó có hiện trên iPhone chưa|CALENDAR_STATUS
+04-0504|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch gửi hồ sơ 11h trưa 5/1 >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0505|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch nộp báo cáo 8h sáng thứ 7 này >> à dời sang 15h rồi hãy thêm|REMINDER_MOVE item=nộp báo cáo time=15:00
+04-0506|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch gọi cho mẹ 7h mai >> them vao lich >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0507|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch đi siêu âm 9 giờ tối 5/1 >> thôi để trong bot thôi|NONE
+04-0508|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang lịch Google đi >> cho minh duong dan|CALENDAR_FEED_CREATE
+04-0509|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone đi >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0510|Nối cả lịch|tự soạn|cất riêng|thêm từ đệm|mình muốn xem lịch trên điện thoại vợ mình >> chỉ hiện chữ bận thôi, đừng hiện nội dung nghen|CALENDAR_FEED_SET titles=false
+04-0511|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0512|Nối cả lịch|tự soạn|mở|viết tắt|mình muốn xem lịch trên Samsung >> lộ link r, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0513|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên lịch Google >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0514|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên iPhone >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0515|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên điện thoại vợ mình >> sao sửa trên điện thoại vợ mình mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0516|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0517|Nối cả lịch|tự soạn|cất riêng|không dấu|mình muốn xem lịch trên Samsung >> co ca lich am khong|CALENDAR_HELP topic=lunar
+04-0518|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0519|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên lịch Google >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0520|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Outlook >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0521|Nối cả lịch|tự soạn|mở|viết tắt|mình muốn xem lịch trên Samsung >> cho mk đường dẫn >> mở trên iPhone thì sao|CALENDAR_HELP device=iPhone
+04-0522|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên Outlook >> cho minh duong dan >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0523|Nối cả lịch|tự soạn|mở|thêm từ đệm|mình muốn xem lịch trên iPhone >> này máy Phong xem chung được không|CALENDAR_HELP topic=share
+04-0524|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ Outlook >> xong >> trên máy vẫn còn lịch đóng tiền điện mình xóa rồi|CALENDAR_HELP topic=delay
+04-0525|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0526|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0527|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0528|Trạng thái và lỗi|tự soạn|mở|viết tắt|đồng bộ máy tính bảng >> xong >> kiểm tra giúp còn nối ko|CALENDAR_STATUS
+04-0529|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|đồng bộ Samsung >> xong >> ờ đang nối mấy máy|CALENDAR_STATUS
+04-0530|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|đồng bộ iPhone >> xong >> ờ lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0531|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ iPhone >> xong >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0532|Trạng thái và lỗi|tự soạn|mở|không dấu|đồng bộ lịch Google >> xong >> go ra khoi lich Google the nao|CALENDAR_HELP topic=remove
+04-0533|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Samsung >> xong >> chỉ cho xem lịch công việc|ASK
+04-0534|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ lịch Google >> xong >> tạm ngưng tới thứ 2 tuần sau|ASK
+04-0535|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình họp nhóm 15h thứ 2 tuần sau >> ờ mua Outlook mới 35k|EXPENSE_ADD amount=35000
+04-0536|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình trả sách thư viện 8h tối thứ 6 >> lịch treo tường 25k|EXPENSE_ADD amount=25000
+04-0537|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình đón con 19h45 25/12 >> Tuan bao lich dep lam|NONE
+04-0538|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình gọi cho mẹ 8h tối thứ 2 tuần sau >> mai nhac minh mang lich Google di sua 7h|REMINDER_ADD date=2026-12-17 time=07:00
+04-0539|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình sạc xe điện 8h sáng ngày kia >> ờ lịch sử Việt Nam khó học ghê|NONE
+04-0540|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp báo cáo 10 giờ kém 15 mai >> link này hay nè https://vi.wikipedia.org|ASK
+04-0541|Dễ nhầm|tự soạn|cất riêng|không dấu|nhắc mình gọi cho mẹ 19h45 thứ 7 này >> dien thoai het pin|NONE
+04-0542|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình khám răng 10 giờ kém 15 mai >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0543|Dễ nhầm|tự soạn|cất riêng|không dấu|nhắc mình gửi hồ sơ 9 giờ tối 25/12 >> ghi: mat khau lich la 1234|NOTE_ADD
+04-0544|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình tưới cây 9h30 thứ 2 tuần sau >> lịch cúp điện tuần này|ASK
+04-0545|Thêm từng lịch|tự soạn|cất riêng|thêm từ đệm|5/1 nhắc họp nhóm lúc 7h >> thêm vào lịch điện thoại luôn giúp mình|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0546|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 2 tuần sau nhắc khám răng lúc 6 rưỡi sáng >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=khám răng
+04-0547|Thêm từng lịch|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau nhắc khám răng lúc 15h >> bot ơi bỏ sang Outlook được không|CALENDAR_EXPORT_ONE item=khám răng
+04-0548|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 6 nhắc họp nhóm lúc 6 rưỡi sáng >> gửi lịch này cho Ngọc|CALENDAR_EXPORT_ONE item=họp nhóm share=Ngọc
+04-0549|Thêm từng lịch|tự soạn|cất riêng|không dấu|5/1 nhắc gửi hồ sơ lúc 8h sáng >> luu vao Samsung gium|CALENDAR_EXPORT_ONE item=gửi hồ sơ
+04-0550|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 2 tuần sau nhắc họp nhóm lúc 5h chiều >> cái đó có hiện trên Samsung chưa|CALENDAR_STATUS
+04-0551|Thêm từng lịch|tự soạn|mở|chuẩn|mùng 1 tháng sau nhắc nộp báo cáo lúc 2h chiều >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0552|Thêm từng lịch|tự soạn|mở|chuẩn|25/12 nhắc đi siêu âm lúc 5h chiều >> à dời sang 9 giờ tối rồi hãy thêm|REMINDER_MOVE item=đi siêu âm time=21:00
+04-0553|Thêm từng lịch|tự soạn|mở|không dấu|thứ 7 này nhắc họp nhóm lúc 2h chiều >> them vao lich >> ca cai lap lai nua|CALENDAR_EXPORT_ONE recurring=true
+04-0554|Thêm từng lịch|tự soạn|mở|chuẩn|mùng 1 tháng sau nhắc đón con lúc 5h chiều >> thôi để trong bot thôi|NONE
+04-0555|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên iPhone >> cho minh duong dan|CALENDAR_FEED_CREATE
+04-0556|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0557|Nối cả lịch|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang iPhone đi >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0558|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung đi >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0559|Nối cả lịch|tự soạn|mở|viết tắt|đồng bộ lịch sang máy tính bảng đi >> lộ link r, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0560|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung đi >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0561|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0562|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> sao sửa trên điện thoại vợ mình mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0563|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook đi >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0564|Nối cả lịch|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang iPhone đi >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0565|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar đi >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0566|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang lịch Google đi >> dung cho lich uong thuoc vao|CALENDAR_FEED_SET medicine=false
+04-0567|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang Outlook đi >> ừm ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0568|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang iPhone đi >> cho minh duong dan >> mở trên điện thoại vợ mk thì sao|CALENDAR_HELP device=điện thoại vợ mình
+04-0569|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang Samsung đi >> cho minh duong dan >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0570|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang Google Calendar đi >> may Dung xem chung duoc khong|CALENDAR_HELP topic=share
+04-0571|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|nối lịch với máy tính bảng >> đã dán link rồi >> ừm trên máy vẫn còn lịch đón con mình xóa rồi|CALENDAR_HELP topic=delay
+04-0572|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với Outlook >> đã dán link rồi >> no bao link loi|CALENDAR_HELP topic=error
+04-0573|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0574|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0575|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với máy tính bảng >> đã dán link rồi >> kiem tra giup con noi khong|CALENDAR_STATUS
+04-0576|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|nối lịch với máy tính bảng >> đã dán link rồi >> bot ơi đang nối mấy máy|CALENDAR_STATUS
+04-0577|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với điện thoại vợ mình >> đã dán link rồi >> lan cuoi cap nhat khi nao|CALENDAR_STATUS field=last_read
+04-0578|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0579|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với điện thoại vợ mình >> đã dán link rồi >> go ra khoi dien thoai vo minh the nao|CALENDAR_HELP topic=remove
+04-0580|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Samsung >> đã dán link rồi >> chỉ cho xem lịch công việc|ASK
+04-0581|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> tạm ngưng tới 25/12|ASK
+04-0582|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> mua lịch Google mới 250.000đ|EXPENSE_ADD amount=250000
+04-0583|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình >> lịch treo tường 65k|EXPENSE_ADD amount=65000
+04-0584|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> Khoa bảo lịch đẹp lắm|NONE
+04-0585|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> mai nhắc mình mang điện thoại vợ mình đi sửa 7h|REMINDER_ADD date=2026-12-17 time=07:00
+04-0586|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> lịch sử Việt Nam khó học ghê|NONE
+04-0587|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google >> link này hay nè https://vi.wikipedia.org|ASK
+04-0588|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang Google Calendar >> điện thoại hết pin|NONE
+04-0589|Dễ nhầm|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang lịch Google >> bot ơi mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0590|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang Google Calendar >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0591|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook >> lịch cúp điện tuần này|ASK
+04-0592|Thêm từng lịch|tự soạn|cất riêng|chuẩn|nhắc mình trả sách thư viện 15h thứ 2 tuần sau >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=trả sách thư viện
+04-0593|Thêm từng lịch|tự soạn|mở|thêm từ đệm|nhắc mình mua quà sinh nhật 9h30 chủ nhật >> cho mình file lịch cái này nghen|CALENDAR_EXPORT_ONE item=mua quà sinh nhật
+04-0594|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình đổ rác 6 rưỡi sáng mùng 1 tháng sau >> bỏ sang điện thoại vợ mình được không|CALENDAR_EXPORT_ONE item=đổ rác
+04-0595|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình đóng tiền điện 19h45 chủ nhật >> gửi lịch này cho Khoa|CALENDAR_EXPORT_ONE item=đóng tiền điện share=Khoa
+04-0596|Thêm từng lịch|tự soạn|cất riêng|chuẩn|nhắc mình nộp báo cáo 9 giờ tối 5/1 >> lưu vào iPhone giùm|CALENDAR_EXPORT_ONE item=nộp báo cáo
+04-0597|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình gửi hồ sơ 2h chiều mùng 1 tháng sau >> cái đó có hiện trên Outlook chưa|CALENDAR_STATUS
+04-0598|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình nộp bài tập 11h trưa 5/1 >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0599|Thêm từng lịch|tự soạn|mở|viết tắt|nhắc mình trả sách thư viện 19h45 ngày kia >> à dời sang 15h r hãy thêm|REMINDER_MOVE item=trả sách thư viện time=15:00
+04-0600|Thêm từng lịch|tự soạn|mở|không dấu|nhắc mình lấy đồ giặt 2h chiều thứ 7 này >> them vao lich >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0601|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình gọi cho mẹ 10 giờ kém 15 ngày kia >> thôi để trong bot thôi|NONE
+04-0602|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Samsung >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0603|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Samsung >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0604|Nối cả lịch|tự soạn|cất riêng|chuẩn|làm sao để lịch hiện trên Outlook >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0605|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên lịch Google >> hien day du ten viec|CALENDAR_FEED_SET titles=true
+04-0606|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên iPhone >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0607|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Samsung >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0608|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Outlook >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0609|Nối cả lịch|tự soạn|mở|thêm từ đệm|làm sao để lịch hiện trên lịch Google >> à sao sửa trên lịch Google mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0610|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Google Calendar >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0611|Nối cả lịch|tự soạn|cất riêng|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0612|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Samsung >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0613|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên máy tính bảng >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0614|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên Google Calendar >> ai co link cung xem duoc a|CALENDAR_HELP topic=privacy
+04-0615|Nối cả lịch|tự soạn|mở|thêm từ đệm|làm sao để lịch hiện trên lịch Google >> à cho mình đường dẫn >> bot ơi mở trên Samsung thì sao|CALENDAR_HELP device=Samsung
+04-0616|Nối cả lịch|tự soạn|mở|thêm từ đệm|làm sao để lịch hiện trên iPhone >> cho mình đường dẫn >> ờ thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0617|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> máy Khoa xem chung được không|CALENDAR_HELP topic=share
+04-0618|Trạng thái và lỗi|tự soạn|cất riêng|không dấu|cho link lịch >> thêm vào Outlook xong rồi >> tren may van con lich thay bong den minh xoa roi|CALENDAR_HELP topic=delay
+04-0619|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ máy tính bảng >> xong >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0620|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|cho link lịch >> thêm vào máy tính bảng xong rồi >> ừm giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0621|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Samsung xong rồi >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0622|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào iPhone xong rồi >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0623|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ điện thoại vợ mình >> xong >> đang nối mấy máy|CALENDAR_STATUS
+04-0624|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0625|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0626|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào iPhone xong rồi >> gỡ ra khỏi iPhone thế nào|CALENDAR_HELP topic=remove
+04-0627|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> chỉ cho xem lịch công việc|ASK
+04-0628|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào máy tính bảng xong rồi >> tạm ngưng tới thứ 7 này|ASK
+04-0629|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình họp nhóm 9h30 mai >> mua Google Calendar moi 75 ngan|EXPENSE_ADD amount=75000
+04-0630|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đổ rác 19h45 ngày 30 >> lịch treo tường 70k|EXPENSE_ADD amount=70000
+04-0631|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình lấy đồ giặt 6 rưỡi sáng thứ 2 tuần sau >> Trang bao lich dep lam|NONE
+04-0632|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt 10 giờ kém 15 thứ 6 >> mai nhắc mình mang Google Calendar đi sửa 9 giờ tối|REMINDER_ADD date=2026-12-17 time=21:00
+04-0633|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đóng tiền điện 9 giờ tối ngày kia >> lịch sử Việt Nam khó học ghê|NONE
+04-0634|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đóng tiền điện 5h chiều 5/1 >> link này hay nè https://vi.wikipedia.org|ASK
+04-0635|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình đi siêu âm 10 giờ kém 15 thứ 2 tuần sau >> điện thoại hết pin|NONE
+04-0636|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt 10 giờ kém 15 mai >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0637|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|nhắc mình đóng tiền điện 11h trưa mai >> à ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0638|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình nộp báo cáo 9h30 5/1 >> ờ lịch cúp điện tuần này|ASK
+04-0639|Thêm từng lịch|tự soạn|cất riêng|chuẩn|thứ 6 10 giờ kém 15 đón con, nhắc nhé >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=đón con
+04-0640|Thêm từng lịch|tự soạn|mở|không dấu|mùng 1 tháng sau 19h45 gửi hồ sơ, nhắc nhé >> cho minh file lich cai nay|CALENDAR_EXPORT_ONE item=gửi hồ sơ
+04-0641|Thêm từng lịch|tự soạn|mở|chuẩn|25/12 11h trưa lấy đồ giặt, nhắc nhé >> bỏ sang iPhone được không|CALENDAR_EXPORT_ONE item=lấy đồ giặt
+04-0642|Thêm từng lịch|tự soạn|mở|chuẩn|ngày kia 19h45 tưới cây, nhắc nhé >> gửi lịch này cho Hạnh|CALENDAR_EXPORT_ONE item=tưới cây share=Hạnh
+04-0643|Thêm từng lịch|tự soạn|cất riêng|chuẩn|mùng 1 tháng sau 19h45 sạc xe điện, nhắc nhé >> lưu vào máy tính bảng giùm|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-0644|Thêm từng lịch|tự soạn|mở|chuẩn|mai 9 giờ tối nộp bài tập, nhắc nhé >> cái đó có hiện trên máy tính bảng chưa|CALENDAR_STATUS
+04-0645|Thêm từng lịch|tự soạn|mở|không dấu|mai 19h45 nộp báo cáo, nhắc nhé >> xuat het lich tuan nay ra|CALENDAR_EXPORT_RANGE range=week
+04-0646|Thêm từng lịch|tự soạn|mở|không dấu|mùng 1 tháng sau 8h sáng mua quà sinh nhật, nhắc nhé >> a doi sang 10 gio kem 15 roi hay them|REMINDER_MOVE item=mua quà sinh nhật time=09:45
+04-0647|Thêm từng lịch|tự soạn|mở|thêm từ đệm|ngày kia 9 giờ tối nộp bài tập, nhắc nhé >> thêm vào lịch giùm cái >> cả cái lặp lại nữa nha|CALENDAR_EXPORT_ONE recurring=true
+04-0648|Thêm từng lịch|tự soạn|mở|chuẩn|5/1 19h45 gọi cho mẹ, nhắc nhé >> thôi để trong bot thôi|NONE
+04-0649|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Outlook >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0650|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Outlook >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0651|Nối cả lịch|tự soạn|cất riêng|chuẩn|nối bot với Outlook >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0652|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Outlook >> hien day du ten viec|CALENDAR_FEED_SET titles=true
+04-0653|Nối cả lịch|tự soạn|mở|không dấu|nối bot với máy tính bảng >> lo link roi, doi cai khac|CALENDAR_FEED_ROTATE
+04-0654|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với Outlook >> ừm tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0655|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0656|Nối cả lịch|tự soạn|mở|viết tắt|nối bot với máy tính bảng >> sao sửa trên máy tính bảng mà bot ko đổi|CALENDAR_HELP topic=one_way
+04-0657|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với máy tính bảng >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0658|Nối cả lịch|tự soạn|cất riêng|chuẩn|nối bot với lịch Google >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0659|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Outlook >> cho ca thoi khoa bieu vao|CALENDAR_FEED_SET timetable=true
+04-0660|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0661|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Outlook >> ai co link cung xem duoc a|CALENDAR_HELP topic=privacy
+04-0662|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Google Calendar >> cho mình đường dẫn >> mở trên lịch Google thì sao|CALENDAR_HELP device=lịch Google
+04-0663|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với lịch Google >> cho mình đường dẫn >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0664|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với iPhone >> máy Thảo xem chung được không|CALENDAR_HELP topic=share
+04-0665|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|đồng bộ Google Calendar >> xong >> này trên máy vẫn còn lịch gọi cho mẹ mình xóa rồi|CALENDAR_HELP topic=delay
+04-0666|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Outlook >> xong >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0667|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ máy tính bảng >> xong >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0668|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Google Calendar >> xong >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0669|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ lịch Google >> xong >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0670|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ lịch Google >> xong >> đang nối mấy máy|CALENDAR_STATUS
+04-0671|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Samsung >> xong >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0672|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ máy tính bảng >> xong >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0673|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|đồng bộ iPhone >> xong >> ờ gỡ ra khỏi iPhone thế nào|CALENDAR_HELP topic=remove
+04-0674|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ iPhone >> xong >> chỉ cho xem lịch công việc|ASK
+04-0675|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Samsung >> xong >> tạm ngưng tới thứ 7 này|ASK
+04-0676|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> mua Outlook mới 1 củ|EXPENSE_ADD amount=1000000
+04-0677|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> lịch treo tường 30 ngàn|EXPENSE_ADD amount=30000
+04-0678|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar >> Mai bảo lịch đẹp lắm|NONE
+04-0679|Dễ nhầm|tự soạn|mở|viết tắt|đồng bộ lịch sang Google Calendar >> mai nhắc mk mang máy tính bảng đi sửa 11h trưa|REMINDER_ADD date=2026-12-17 time=11:00
+04-0680|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar >> lịch sử Việt Nam khó học ghê|NONE
+04-0681|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar >> link này hay nè https://vi.wikipedia.org|ASK
+04-0682|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang lịch Google >> điện thoại hết pin|NONE
+04-0683|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0684|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình sạc xe điện 10 giờ kém 15 thứ 6 >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0685|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> lịch cúp điện tuần này|ASK
+04-0686|Thêm từng lịch|tự soạn|cất riêng|chuẩn|đặt lịch thay bóng đèn 9h30 25/12 >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=thay bóng đèn
+04-0687|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch khám răng 5h chiều ngày kia >> cho minh file lich cai nay|CALENDAR_EXPORT_ONE item=khám răng
+04-0688|Thêm từng lịch|tự soạn|mở|viết tắt|đặt lịch lấy đồ giặt 19h45 mai >> bỏ sang điện thoại vợ mk dc ko|CALENDAR_EXPORT_ONE item=lấy đồ giặt
+04-0689|Thêm từng lịch|tự soạn|mở|thêm từ đệm|đặt lịch đi siêu âm 19h45 mai >> gửi lịch này cho Hùng nghe bot|CALENDAR_EXPORT_ONE item=đi siêu âm share=Hùng
+04-0690|Thêm từng lịch|tự soạn|cất riêng|chuẩn|đặt lịch nộp bài tập 19h45 chủ nhật >> lưu vào máy tính bảng giùm|CALENDAR_EXPORT_ONE item=nộp bài tập
+04-0691|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch tưới cây 5h chiều ngày kia >> cái đó có hiện trên Samsung chưa|CALENDAR_STATUS
+04-0692|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch đi siêu âm 10 giờ kém 15 5/1 >> xuat het lich tuan nay ra|CALENDAR_EXPORT_RANGE range=week
+04-0693|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch tưới cây 5h chiều mùng 1 tháng sau >> a doi sang 9 gio toi roi hay them|REMINDER_MOVE item=tưới cây time=21:00
+04-0694|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch thay bóng đèn 2h chiều thứ 2 tuần sau >> thêm vào lịch >> ca cai lap lai nua|CALENDAR_EXPORT_ONE recurring=true
+04-0695|Thêm từng lịch|tự soạn|mở|thêm từ đệm|đặt lịch gọi cho mẹ 9h30 chủ nhật >> ừm thôi để trong bot thôi|NONE
+04-0696|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang iPhone đi >> cho mình đường dẫn giúp mình|CALENDAR_FEED_CREATE
+04-0697|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0698|Nối cả lịch|tự soạn|cất riêng|chuẩn|mình muốn xem lịch trên Outlook >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0699|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên máy tính bảng >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0700|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên điện thoại vợ mình >> lo link roi, doi cai khac|CALENDAR_FEED_ROTATE
+04-0701|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Outlook >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0702|Nối cả lịch|tự soạn|mở|viết tắt|làm sao để lịch hiện trên Samsung >> sao thêm r mà chưa thấy|CALENDAR_HELP topic=delay
+04-0703|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng đi >> sao sửa trên máy tính bảng mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0704|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên điện thoại vợ mình >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0705|Nối cả lịch|tự soạn|cất riêng|chuẩn|mình muốn xem lịch trên điện thoại vợ mình >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0706|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên máy tính bảng >> cho ca thoi khoa bieu vao|CALENDAR_FEED_SET timetable=true
+04-0707|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang iPhone đi >> đừng cho lịch uống thuốc vào nhé|CALENDAR_FEED_SET medicine=false
+04-0708|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar đi >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0709|Nối cả lịch|tự soạn|mở|viết tắt|mình muốn xem lịch trên Google Calendar >> cho mk đường dẫn >> mo tren Samsung thi sao|CALENDAR_HELP device=Samsung
+04-0710|Nối cả lịch|tự soạn|mở|thêm từ đệm|mình muốn xem lịch trên điện thoại vợ mình >> cho mình đường dẫn giùm cái >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0711|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> máy Trang xem chung được không|CALENDAR_HELP topic=share
+04-0712|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với lịch Google >> đã dán link rồi >> trên máy vẫn còn lịch đóng tiền điện mình xóa rồi|CALENDAR_HELP topic=delay
+04-0713|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|nối lịch với máy tính bảng >> đã dán link rồi >> ừm nó báo link lỗi|CALENDAR_HELP topic=error
+04-0714|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Outlook >> đã dán link rồi >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0715|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0716|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|nối lịch với iPhone >> đã dán link rồi >> bot ơi kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0717|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với iPhone >> đã dán link rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-0718|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với lịch Google >> đã dán link rồi >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0719|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|nối lịch với iPhone >> đã dán link rồi >> à đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0720|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|nối lịch với Outlook >> đã dán link rồi >> này gỡ ra khỏi Outlook thế nào|CALENDAR_HELP topic=remove
+04-0721|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> chỉ cho xem lịch công việc|ASK
+04-0722|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Samsung >> đã dán link rồi >> tạm ngưng tới thứ 7 này|ASK
+04-0723|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp báo cáo 10 giờ kém 15 ngày kia >> mua Samsung mới 250.000đ|EXPENSE_ADD amount=250000
+04-0724|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đổ rác 10 giờ kém 15 ngày 30 >> lịch treo tường 70k|EXPENSE_ADD amount=70000
+04-0725|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình trả sách thư viện 15h thứ 7 này >> Dũng bảo lịch đẹp lắm|NONE
+04-0726|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt 11h trưa mùng 1 tháng sau >> mai nhắc mình mang máy tính bảng đi sửa 8h sáng|REMINDER_ADD date=2026-12-17 time=08:00
+04-0727|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình khám răng 8h sáng 5/1 >> ê lịch sử Việt Nam khó học ghê|NONE
+04-0728|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đi siêu âm 5h chiều chủ nhật >> link này hay nè https://vi.wikipedia.org|ASK
+04-0729|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình đón con 6 rưỡi sáng thứ 6 >> điện thoại hết pin|NONE
+04-0730|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình họp nhóm 5h chiều thứ 2 tuần sau >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0731|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình gửi hồ sơ 9h30 ngày kia >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0732|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình sạc xe điện 8h sáng mai >> lich cup dien tuan nay|ASK
+04-0733|Thêm từng lịch|tự soạn|cất riêng|chuẩn|ngày kia nhắc mua quà sinh nhật lúc 6 rưỡi sáng >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=mua quà sinh nhật
+04-0734|Thêm từng lịch|tự soạn|mở|chuẩn|mùng 1 tháng sau nhắc thay bóng đèn lúc 10 giờ kém 15 >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=thay bóng đèn
+04-0735|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật nhắc nộp bài tập lúc 15h >> bỏ sang iPhone được không|CALENDAR_EXPORT_ONE item=nộp bài tập
+04-0736|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật nhắc đóng tiền điện lúc 2h chiều >> gửi lịch này cho Trang|CALENDAR_EXPORT_ONE item=đóng tiền điện share=Trang
+04-0737|Thêm từng lịch|tự soạn|cất riêng|chuẩn|thứ 6 nhắc nộp bài tập lúc 6 rưỡi sáng >> lưu vào lịch Google giùm|CALENDAR_EXPORT_ONE item=nộp bài tập
+04-0738|Thêm từng lịch|tự soạn|mở|không dấu|chủ nhật nhắc đóng tiền điện lúc 5h chiều >> cai do co hien tren lich Google chua|CALENDAR_STATUS
+04-0739|Thêm từng lịch|tự soạn|mở|không dấu|ngày kia nhắc lấy đồ giặt lúc 7h >> xuat het lich tuan nay ra|CALENDAR_EXPORT_RANGE range=week
+04-0740|Thêm từng lịch|tự soạn|mở|chuẩn|mùng 1 tháng sau nhắc đổ rác lúc 10 giờ kém 15 >> à dời sang 15h rồi hãy thêm|REMINDER_MOVE item=đổ rác time=15:00
+04-0741|Thêm từng lịch|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau nhắc sạc xe điện lúc 9h30 >> thêm vào lịch >> à cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0742|Thêm từng lịch|tự soạn|mở|thêm từ đệm|thứ 7 này nhắc khám răng lúc 8h tối >> à thôi để trong bot thôi|NONE
+04-0743|Nối cả lịch|tự soạn|mở|viết tắt|làm sao để lịch hiện trên Google Calendar >> cho mk đường dẫn|CALENDAR_FEED_CREATE
+04-0744|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên Samsung >> gui lai link di, lo xoa mat|CALENDAR_FEED_SHOW
+04-0745|Nối cả lịch|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang Samsung đi >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0746|Nối cả lịch|tự soạn|mở|thêm từ đệm|làm sao để lịch hiện trên Samsung >> ê hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0747|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone đi >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0748|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0749|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone đi >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0750|Nối cả lịch|tự soạn|mở|viết tắt|đồng bộ lịch sang iPhone đi >> sao sửa trên iPhone mà bot ko đổi|CALENDAR_HELP topic=one_way
+04-0751|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung đi >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0752|Nối cả lịch|tự soạn|cất riêng|thêm từ đệm|đồng bộ lịch sang Outlook đi >> ừm có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0753|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang máy tính bảng đi >> cho ca thoi khoa bieu vao|CALENDAR_FEED_SET timetable=true
+04-0754|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang điện thoại vợ mình đi >> dung cho lich uong thuoc vao|CALENDAR_FEED_SET medicine=false
+04-0755|Nối cả lịch|tự soạn|mở|viết tắt|đồng bộ lịch sang điện thoại vợ mình đi >> ai có link cũng xem dc à|CALENDAR_HELP topic=privacy
+04-0756|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang iPhone đi >> ừm cho mình đường dẫn >> mo tren may tinh bang thi sao|CALENDAR_HELP device=máy tính bảng
+04-0757|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Google Calendar >> cho mình đường dẫn >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0758|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang Samsung đi >> may Khoa xem chung duoc khong|CALENDAR_HELP topic=share
+04-0759|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào Samsung xong rồi >> trên máy vẫn còn lịch nộp bài tập mình xóa rồi|CALENDAR_HELP topic=delay
+04-0760|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|cho link lịch >> thêm vào iPhone xong rồi >> à nó báo link lỗi|CALENDAR_HELP topic=error
+04-0761|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0762|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào lịch Google xong rồi >> bi trung hai lan mot lich|CALENDAR_HELP topic=duplicate
+04-0763|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào Google Calendar xong rồi >> kiem tra giup con noi khong|CALENDAR_STATUS
+04-0764|Trạng thái và lỗi|tự soạn|cất riêng|không dấu|cho link lịch >> thêm vào iPhone xong rồi >> dang noi may may|CALENDAR_STATUS
+04-0765|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Google Calendar >> xong >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0766|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào Outlook xong rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0767|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Google Calendar >> xong >> gỡ ra khỏi Google Calendar thế nào|CALENDAR_HELP topic=remove
+04-0768|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Outlook xong rồi >> chỉ cho xem lịch công việc|ASK
+04-0769|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào lịch Google xong rồi >> tạm ngưng tới thứ 6|ASK
+04-0770|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình >> mua iPhone mới 75 ngàn|EXPENSE_ADD amount=75000
+04-0771|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình >> lịch treo tường 45 nghìn|EXPENSE_ADD amount=45000
+04-0772|Dễ nhầm|tự soạn|mở|không dấu|đồng bộ lịch sang lịch Google >> Nam bao lich dep lam|NONE
+04-0773|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google >> mai nhắc mình mang iPhone đi sửa 15h|REMINDER_ADD date=2026-12-17 time=15:00
+04-0774|Dễ nhầm|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang Outlook >> bot ơi lịch sử Việt Nam khó học ghê|NONE
+04-0775|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> link này hay nè https://vi.wikipedia.org|ASK
+04-0776|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang Outlook >> điện thoại hết pin|NONE
+04-0777|Dễ nhầm|tự soạn|mở|không dấu|đồng bộ lịch sang Outlook >> mai lich the nao|AGENDA_QUERY date=2026-12-17
+04-0778|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang iPhone >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0779|Dễ nhầm|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang Google Calendar >> bot ơi lịch cúp điện tuần này|ASK
+04-0780|Thêm từng lịch|tự soạn|cất riêng|không dấu|nhắc mình mua quà sinh nhật 8h sáng thứ 6 >> them vao lich dien thoai luon|CALENDAR_EXPORT_ONE item=mua quà sinh nhật
+04-0781|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình khám răng 2h chiều thứ 6 >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=khám răng
+04-0782|Thêm từng lịch|tự soạn|mở|không dấu|nhắc mình khám răng 9h30 mùng 1 tháng sau >> bo sang Google Calendar duoc khong|CALENDAR_EXPORT_ONE item=khám răng
+04-0783|Thêm từng lịch|tự soạn|mở|thêm từ đệm|nhắc mình tưới cây 9 giờ tối mai >> gửi lịch này cho Hạnh giùm cái|CALENDAR_EXPORT_ONE item=tưới cây share=Hạnh
+04-0784|Thêm từng lịch|tự soạn|cất riêng|chuẩn|nhắc mình đổ rác 10 giờ kém 15 25/12 >> lưu vào điện thoại vợ mình giùm|CALENDAR_EXPORT_ONE item=đổ rác
+04-0785|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình đón con 11h trưa 5/1 >> cái đó có hiện trên iPhone chưa|CALENDAR_STATUS
+04-0786|Thêm từng lịch|tự soạn|mở|thêm từ đệm|nhắc mình đi siêu âm 15h ngày 30 >> xuất hết lịch tuần này ra nha|CALENDAR_EXPORT_RANGE range=week
+04-0787|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt 5h chiều thứ 6 >> à dời sang 6 rưỡi sáng rồi hãy thêm|REMINDER_MOVE item=lấy đồ giặt time=06:30
+04-0788|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình đổ rác 2h chiều 25/12 >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0789|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình đổ rác 15h 5/1 >> thôi để trong bot thôi|NONE
+04-0790|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Outlook >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0791|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với Google Calendar >> này gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0792|Nối cả lịch|tự soạn|cất riêng|chuẩn|làm sao để lịch hiện trên iPhone >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0793|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang Outlook đi >> hiện đầy đủ tên việc nhe|CALENDAR_FEED_SET titles=true
+04-0794|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0795|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên máy tính bảng >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0796|Nối cả lịch|tự soạn|mở|viết tắt|làm sao để lịch hiện trên Google Calendar >> sao thêm r mà chưa thấy|CALENDAR_HELP topic=delay
+04-0797|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Google Calendar >> sao sửa trên Google Calendar mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0798|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0799|Nối cả lịch|tự soạn|cất riêng|không dấu|nối bot với iPhone >> co ca lich am khong|CALENDAR_HELP topic=lunar
+04-0800|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên máy tính bảng >> cho ca thoi khoa bieu vao|CALENDAR_FEED_SET timetable=true
+04-0801|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Outlook >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0802|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên iPhone >> ai co link cung xem duoc a|CALENDAR_HELP topic=privacy
+04-0803|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên máy tính bảng >> cho mình đường dẫn >> mở trên lịch Google thì sao|CALENDAR_HELP device=lịch Google
+04-0804|Nối cả lịch|tự soạn|mở|viết tắt|làm sao để lịch hiện trên Samsung >> cho mk đường dẫn >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0805|Nối cả lịch|tự soạn|mở|thêm từ đệm|làm sao để lịch hiện trên Outlook >> bot ơi máy Ngọc xem chung được không|CALENDAR_HELP topic=share
+04-0806|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ máy tính bảng >> xong >> trên máy vẫn còn lịch trả sách thư viện mình xóa rồi|CALENDAR_HELP topic=delay
+04-0807|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0808|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|đồng bộ Outlook >> xong >> ừm giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0809|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ lịch Google >> xong >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0810|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0811|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với Samsung >> đã dán link rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-0812|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Outlook >> xong >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0813|Trạng thái và lỗi|tự soạn|cất riêng|không dấu|đồng bộ lịch Google >> xong >> doi dien thoai moi roi lam lai sao|CALENDAR_HELP topic=new_device
+04-0814|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ máy tính bảng >> xong >> gỡ ra khỏi máy tính bảng thế nào|CALENDAR_HELP topic=remove
+04-0815|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với máy tính bảng >> đã dán link rồi >> chỉ cho xem lịch công việc|ASK
+04-0816|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ điện thoại vợ mình >> xong >> tạm ngưng tới thứ 2 tuần sau|ASK
+04-0817|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình mua quà sinh nhật 2h chiều mùng 1 tháng sau >> mua Samsung moi 500k|EXPENSE_ADD amount=500000
+04-0818|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp bài tập 9h30 mùng 1 tháng sau >> lịch treo tường 20k|EXPENSE_ADD amount=20000
+04-0819|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đi siêu âm 2h chiều chủ nhật >> Minh bảo lịch đẹp lắm|NONE
+04-0820|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp bài tập 7h ngày kia >> mai nhắc mình mang Outlook đi sửa 15h|REMINDER_ADD date=2026-12-17 time=15:00
+04-0821|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp bài tập 9h30 thứ 6 >> lịch sử Việt Nam khó học ghê|NONE
+04-0822|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình họp nhóm 15h 5/1 >> link này hay nè https://vi.wikipedia.org|ASK
+04-0823|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình đi siêu âm 9 giờ tối thứ 7 này >> điện thoại hết pin|NONE
+04-0824|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình lấy đồ giặt 8h sáng 25/12 >> này mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0825|Dễ nhầm|tự soạn|cất riêng|không dấu|nhắc mình họp nhóm 8h tối 5/1 >> ghi: mat khau lich la 1234|NOTE_ADD
+04-0826|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đóng tiền điện 5h chiều ngày kia >> lịch cúp điện tuần này|ASK
+04-0827|Thêm từng lịch|tự soạn|cất riêng|không dấu|mùng 1 tháng sau 15h mua quà sinh nhật, nhắc nhé >> them vao lich dien thoai luon|CALENDAR_EXPORT_ONE item=mua quà sinh nhật
+04-0828|Thêm từng lịch|tự soạn|mở|không dấu|thứ 6 6 rưỡi sáng nộp bài tập, nhắc nhé >> cho minh file lich cai nay|CALENDAR_EXPORT_ONE item=nộp bài tập
+04-0829|Thêm từng lịch|tự soạn|mở|viết tắt|thứ 6 15h đi siêu âm, nhắc nhé >> bỏ sang Outlook dc ko|CALENDAR_EXPORT_ONE item=đi siêu âm
+04-0830|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 2 tuần sau 5h chiều nộp bài tập, nhắc nhé >> gửi lịch này cho Phong|CALENDAR_EXPORT_ONE item=nộp bài tập share=Phong
+04-0831|Thêm từng lịch|tự soạn|cất riêng|chuẩn|thứ 2 tuần sau 2h chiều đón con, nhắc nhé >> lưu vào Google Calendar giùm|CALENDAR_EXPORT_ONE item=đón con
+04-0832|Thêm từng lịch|tự soạn|mở|chuẩn|25/12 15h mua quà sinh nhật, nhắc nhé >> cái đó có hiện trên Samsung chưa|CALENDAR_STATUS
+04-0833|Thêm từng lịch|tự soạn|mở|không dấu|ngày kia 19h45 gửi hồ sơ, nhắc nhé >> xuat het lich tuan nay ra|CALENDAR_EXPORT_RANGE range=week
+04-0834|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật 6 rưỡi sáng họp nhóm, nhắc nhé >> à dời sang 5h chiều rồi hãy thêm|REMINDER_MOVE item=họp nhóm time=17:00
+04-0835|Thêm từng lịch|tự soạn|mở|chuẩn|5/1 2h chiều đổ rác, nhắc nhé >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0836|Thêm từng lịch|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau 10 giờ kém 15 thay bóng đèn, nhắc nhé >> ờ thôi để trong bot thôi|NONE
+04-0837|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Google Calendar >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0838|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên lịch Google >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0839|Nối cả lịch|tự soạn|cất riêng|không dấu|nối bot với lịch Google >> chi hien chu ban thoi, dung hien noi dung|CALENDAR_FEED_SET titles=false
+04-0840|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với iPhone >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0841|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên Outlook >> lo link roi, doi cai khac|CALENDAR_FEED_ROTATE
+04-0842|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với iPhone >> à tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0843|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung đi >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0844|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên máy tính bảng >> sao sửa trên máy tính bảng mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0845|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên máy tính bảng >> bao lau thi cap nhat|CALENDAR_HELP topic=delay
+04-0846|Nối cả lịch|tự soạn|cất riêng|chuẩn|nối bot với máy tính bảng >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0847|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0848|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Google Calendar >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0849|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với máy tính bảng >> à ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0850|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Google Calendar >> cho mình đường dẫn >> mở trên Samsung thì sao|CALENDAR_HELP device=Samsung
+04-0851|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Outlook >> cho minh duong dan >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0852|Nối cả lịch|tự soạn|mở|viết tắt|nối bot với lịch Google >> máy Tuấn xem chung dc ko|CALENDAR_HELP topic=share
+04-0853|Trạng thái và lỗi|tự soạn|cất riêng|viết tắt|nối lịch với lịch Google >> đã dán link rồi >> trên máy vẫn còn lịch đón con mk xóa r|CALENDAR_HELP topic=delay
+04-0854|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0855|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào Outlook xong rồi >> gio bi lech 7 tieng|CALENDAR_HELP topic=timezone
+04-0856|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0857|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với lịch Google >> đã dán link rồi >> kiem tra giup con noi khong|CALENDAR_STATUS
+04-0858|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-0859|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào máy tính bảng xong rồi >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0860|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với lịch Google >> đã dán link rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0861|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với máy tính bảng >> đã dán link rồi >> go ra khoi may tinh bang the nao|CALENDAR_HELP topic=remove
+04-0862|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với lịch Google >> đã dán link rồi >> chỉ cho xem lịch công việc|ASK
+04-0863|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Outlook >> đã dán link rồi >> tạm ngưng tới ngày 30|ASK
+04-0864|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook >> mua iPhone mới 450k|EXPENSE_ADD amount=450000
+04-0865|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> lịch treo tường 80k|EXPENSE_ADD amount=80000
+04-0866|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google >> Minh bảo lịch đẹp lắm|NONE
+04-0867|Dễ nhầm|tự soạn|mở|viết tắt|đồng bộ lịch sang lịch Google >> mai nhắc mk mang máy tính bảng đi sửa 5h chiều|REMINDER_ADD date=2026-12-17 time=17:00
+04-0868|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> lịch sử Việt Nam khó học ghê|NONE
+04-0869|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> link này hay nè https://vi.wikipedia.org|ASK
+04-0870|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang Samsung >> điện thoại hết pin|NONE
+04-0871|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình thay bóng đèn 9 giờ tối mùng 1 tháng sau >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0872|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình gọi cho mẹ 6 rưỡi sáng 5/1 >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0873|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đóng tiền điện 10 giờ kém 15 thứ 7 này >> lịch cúp điện tuần này|ASK
+04-0874|Thêm từng lịch|tự soạn|cất riêng|thêm từ đệm|đặt lịch đón con 7h 25/12 >> thêm vào lịch điện thoại luôn giùm cái|CALENDAR_EXPORT_ONE item=đón con
+04-0875|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch khám răng 6 rưỡi sáng chủ nhật >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=khám răng
+04-0876|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch khám răng 9 giờ tối mùng 1 tháng sau >> bỏ sang máy tính bảng được không|CALENDAR_EXPORT_ONE item=khám răng
+04-0877|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch họp nhóm 9h30 25/12 >> gửi lịch này cho Hoa|CALENDAR_EXPORT_ONE item=họp nhóm share=Hoa
+04-0878|Thêm từng lịch|tự soạn|cất riêng|chuẩn|đặt lịch đổ rác 10 giờ kém 15 thứ 2 tuần sau >> lưu vào Outlook giùm|CALENDAR_EXPORT_ONE item=đổ rác
+04-0879|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch trả sách thư viện 6 rưỡi sáng 5/1 >> cái đó có hiện trên iPhone chưa|CALENDAR_STATUS
+04-0880|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch lấy đồ giặt 5h chiều ngày kia >> xuat het lich tuan nay ra|CALENDAR_EXPORT_RANGE range=week
+04-0881|Thêm từng lịch|tự soạn|mở|thêm từ đệm|đặt lịch khám răng 10 giờ kém 15 mùng 1 tháng sau >> à dời sang 11h trưa rồi hãy thêm nghen|REMINDER_MOVE item=khám răng time=11:00
+04-0882|Thêm từng lịch|tự soạn|mở|thêm từ đệm|đặt lịch gọi cho mẹ 10 giờ kém 15 mùng 1 tháng sau >> thêm vào lịch >> cả cái lặp lại nữa nha|CALENDAR_EXPORT_ONE recurring=true
+04-0883|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch đi siêu âm 10 giờ kém 15 mùng 1 tháng sau >> thôi để trong bot thôi|NONE
+04-0884|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên Outlook >> cho minh duong dan|CALENDAR_FEED_CREATE
+04-0885|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng đi >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0886|Nối cả lịch|tự soạn|cất riêng|không dấu|mình muốn xem lịch trên lịch Google >> chi hien chu ban thoi, dung hien noi dung|CALENDAR_FEED_SET titles=false
+04-0887|Nối cả lịch|tự soạn|mở|thêm từ đệm|mình muốn xem lịch trên điện thoại vợ mình >> hiện đầy đủ tên việc nhá|CALENDAR_FEED_SET titles=true
+04-0888|Nối cả lịch|tự soạn|mở|viết tắt|mình muốn xem lịch trên Google Calendar >> lộ link r, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0889|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook đi >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0890|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên điện thoại vợ mình >> sao them roi ma chua thay|CALENDAR_HELP topic=delay
+04-0891|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> sao sửa trên Samsung mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0892|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên iPhone >> bao lau thi cap nhat|CALENDAR_HELP topic=delay
+04-0893|Nối cả lịch|tự soạn|cất riêng|thêm từ đệm|mình muốn xem lịch trên Google Calendar >> à có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0894|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên điện thoại vợ mình >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0895|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên máy tính bảng >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0896|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên điện thoại vợ mình >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0897|Nối cả lịch|tự soạn|mở|viết tắt|mình muốn xem lịch trên lịch Google >> cho mk đường dẫn >> mở trên điện thoại vợ mình thì sao|CALENDAR_HELP device=điện thoại vợ mình
+04-0898|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên Samsung >> cho minh duong dan >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0899|Nối cả lịch|tự soạn|mở|thêm từ đệm|mình muốn xem lịch trên điện thoại vợ mình >> ừm máy Hạnh xem chung được không|CALENDAR_HELP topic=share
+04-0900|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|cho link lịch >> thêm vào lịch Google xong rồi >> ờ trên máy vẫn còn lịch trả sách thư viện mình xóa rồi|CALENDAR_HELP topic=delay
+04-0901|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào máy tính bảng xong rồi >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0902|Trạng thái và lỗi|tự soạn|mở|không dấu|đồng bộ lịch Google >> xong >> gio bi lech 7 tieng|CALENDAR_HELP topic=timezone
+04-0903|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào Outlook xong rồi >> bi trung hai lan mot lich|CALENDAR_HELP topic=duplicate
+04-0904|Trạng thái và lỗi|tự soạn|mở|viết tắt|cho link lịch >> thêm vào máy tính bảng xong rồi >> kiểm tra giúp còn nối ko|CALENDAR_STATUS
+04-0905|Trạng thái và lỗi|tự soạn|cất riêng|không dấu|cho link lịch >> thêm vào điện thoại vợ mình xong rồi >> dang noi may may|CALENDAR_STATUS
+04-0906|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với máy tính bảng >> đã dán link rồi >> lan cuoi cap nhat khi nao|CALENDAR_STATUS field=last_read
+04-0907|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với Outlook >> đã dán link rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0908|Trạng thái và lỗi|tự soạn|mở|không dấu|đồng bộ điện thoại vợ mình >> xong >> go ra khoi dien thoai vo minh the nao|CALENDAR_HELP topic=remove
+04-0909|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào iPhone xong rồi >> chỉ cho xem lịch công việc|ASK
+04-0910|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|cho link lịch >> thêm vào iPhone xong rồi >> ờ tạm ngưng tới chủ nhật|ASK
+04-0911|Dễ nhầm|tự soạn|mở|viết tắt|nhắc mình thay bóng đèn 9 giờ tối thứ 7 này >> mua điện thoại vợ mk mới 35k|EXPENSE_ADD amount=35000
+04-0912|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt 5h chiều thứ 7 này >> lịch treo tường 30 ngàn|EXPENSE_ADD amount=30000
+04-0913|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình mua quà sinh nhật 9 giờ tối thứ 7 này >> Yến bảo lịch đẹp lắm|NONE
+04-0914|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp bài tập 8h sáng thứ 6 >> mai nhắc mình mang Google Calendar đi sửa 7h|REMINDER_ADD date=2026-12-17 time=07:00
+04-0915|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình mua quà sinh nhật 8h sáng mai >> lịch sử Việt Nam khó học ghê|NONE
+04-0916|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình mua quà sinh nhật 5h chiều mai >> link này hay nè https://vi.wikipedia.org|ASK
+04-0917|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|nhắc mình tưới cây 8h tối thứ 6 >> này điện thoại hết pin|NONE
+04-0918|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình trả sách thư viện 11h trưa chủ nhật >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-0919|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình đóng tiền điện 6 rưỡi sáng mùng 1 tháng sau >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0920|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình trả sách thư viện 6 rưỡi sáng 5/1 >> này lịch cúp điện tuần này|ASK
+04-0921|Thêm từng lịch|tự soạn|cất riêng|thêm từ đệm|ngày kia nhắc thay bóng đèn lúc 8h tối >> thêm vào lịch điện thoại luôn nhe|CALENDAR_EXPORT_ONE item=thay bóng đèn
+04-0922|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 7 này nhắc lấy đồ giặt lúc 15h >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=lấy đồ giặt
+04-0923|Thêm từng lịch|tự soạn|mở|không dấu|5/1 nhắc mua quà sinh nhật lúc 10 giờ kém 15 >> bo sang dien thoai vo minh duoc khong|CALENDAR_EXPORT_ONE item=mua quà sinh nhật
+04-0924|Thêm từng lịch|tự soạn|mở|thêm từ đệm|5/1 nhắc gọi cho mẹ lúc 8h sáng >> gửi lịch này cho Quân nhé|CALENDAR_EXPORT_ONE item=gọi cho mẹ share=Quân
+04-0925|Thêm từng lịch|tự soạn|cất riêng|chuẩn|ngày 30 nhắc đóng tiền điện lúc 8h sáng >> lưu vào máy tính bảng giùm|CALENDAR_EXPORT_ONE item=đóng tiền điện
+04-0926|Thêm từng lịch|tự soạn|mở|chuẩn|ngày 30 nhắc đổ rác lúc 10 giờ kém 15 >> cái đó có hiện trên máy tính bảng chưa|CALENDAR_STATUS
+04-0927|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật nhắc đi siêu âm lúc 9 giờ tối >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0928|Thêm từng lịch|tự soạn|mở|viết tắt|chủ nhật nhắc nộp báo cáo lúc 6 rưỡi sáng >> à dời sang 15h r hãy thêm|REMINDER_MOVE item=nộp báo cáo time=15:00
+04-0929|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật nhắc tưới cây lúc 8h tối >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-0930|Thêm từng lịch|tự soạn|mở|chuẩn|mai nhắc họp nhóm lúc 8h sáng >> thôi để trong bot thôi|NONE
+04-0931|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên máy tính bảng >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0932|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Outlook >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-0933|Nối cả lịch|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang máy tính bảng đi >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0934|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-0935|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Samsung >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0936|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên lịch Google >> tat noi lich di|CALENDAR_FEED_REVOKE
+04-0937|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar đi >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0938|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> sao sửa trên điện thoại vợ mình mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0939|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang điện thoại vợ mình đi >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-0940|Nối cả lịch|tự soạn|cất riêng|thêm từ đệm|đồng bộ lịch sang lịch Google đi >> này có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-0941|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Outlook >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0942|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng đi >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0943|Nối cả lịch|tự soạn|mở|không dấu|đồng bộ lịch sang lịch Google đi >> ai co link cung xem duoc a|CALENDAR_HELP topic=privacy
+04-0944|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang lịch Google đi >> cho mình đường dẫn >> ừm mở trên máy tính bảng thì sao|CALENDAR_HELP device=máy tính bảng
+04-0945|Nối cả lịch|tự soạn|mở|viết tắt|đồng bộ lịch sang lịch Google đi >> cho mk đường dẫn >> thoi huy link do di|CALENDAR_FEED_REVOKE
+04-0946|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone đi >> máy Bình xem chung được không|CALENDAR_HELP topic=share
+04-0947|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ máy tính bảng >> xong >> trên máy vẫn còn lịch tưới cây mình xóa rồi|CALENDAR_HELP topic=delay
+04-0948|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0949|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ iPhone >> xong >> giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0950|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ máy tính bảng >> xong >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0951|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Google Calendar >> xong >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0952|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ máy tính bảng >> xong >> đang nối mấy máy|CALENDAR_STATUS
+04-0953|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ máy tính bảng >> xong >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-0954|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với Samsung >> đã dán link rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-0955|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Samsung xong rồi >> gỡ ra khỏi Samsung thế nào|CALENDAR_HELP topic=remove
+04-0956|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Samsung xong rồi >> chỉ cho xem lịch công việc|ASK
+04-0957|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|đồng bộ iPhone >> xong >> à tạm ngưng tới thứ 7 này|ASK
+04-0958|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar >> mua máy tính bảng mới 250.000đ|EXPENSE_ADD amount=250000
+04-0959|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Google Calendar >> lịch treo tường 45 nghìn|EXPENSE_ADD amount=45000
+04-0960|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang iPhone >> Lan bảo lịch đẹp lắm|NONE
+04-0961|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng >> mai nhắc mình mang Outlook đi sửa 9h30|REMINDER_ADD date=2026-12-17 time=09:30
+04-0962|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đổ rác 10 giờ kém 15 25/12 >> lịch sử Việt Nam khó học ghê|NONE
+04-0963|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Samsung >> link này hay nè https://vi.wikipedia.org|ASK
+04-0964|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang iPhone >> điện thoại hết pin|NONE
+04-0965|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình họp nhóm 15h ngày kia >> mai lich the nao|AGENDA_QUERY date=2026-12-17
+04-0966|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình gọi cho mẹ 19h45 thứ 2 tuần sau >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-0967|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình gọi cho mẹ 2h chiều mùng 1 tháng sau >> lịch cúp điện tuần này|ASK
+04-0968|Thêm từng lịch|tự soạn|cất riêng|chuẩn|nhắc mình sạc xe điện 9h30 ngày kia >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-0969|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình tưới cây 19h45 mai >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=tưới cây
+04-0970|Thêm từng lịch|tự soạn|mở|không dấu|nhắc mình gọi cho mẹ 19h45 thứ 2 tuần sau >> bo sang may tinh bang duoc khong|CALENDAR_EXPORT_ONE item=gọi cho mẹ
+04-0971|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình gọi cho mẹ 11h trưa 25/12 >> gửi lịch này cho Nam|CALENDAR_EXPORT_ONE item=gọi cho mẹ share=Nam
+04-0972|Thêm từng lịch|tự soạn|cất riêng|chuẩn|nhắc mình họp nhóm 5h chiều 5/1 >> lưu vào Google Calendar giùm|CALENDAR_EXPORT_ONE item=họp nhóm
+04-0973|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình gọi cho mẹ 15h ngày kia >> cái đó có hiện trên Outlook chưa|CALENDAR_STATUS
+04-0974|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình gửi hồ sơ 10 giờ kém 15 chủ nhật >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-0975|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình đi siêu âm 19h45 25/12 >> à dời sang 9h30 rồi hãy thêm|REMINDER_MOVE item=đi siêu âm time=09:30
+04-0976|Thêm từng lịch|tự soạn|mở|thêm từ đệm|nhắc mình gọi cho mẹ 5h chiều ngày 30 >> ê thêm vào lịch >> cả cái lặp lại nữa nhá|CALENDAR_EXPORT_ONE recurring=true
+04-0977|Thêm từng lịch|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt 11h trưa thứ 2 tuần sau >> thôi để trong bot thôi|NONE
+04-0978|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với máy tính bảng >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-0979|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên máy tính bảng >> gui lai link di, lo xoa mat|CALENDAR_FEED_SHOW
+04-0980|Nối cả lịch|tự soạn|cất riêng|chuẩn|làm sao để lịch hiện trên máy tính bảng >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-0981|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên máy tính bảng >> hien day du ten viec|CALENDAR_FEED_SET titles=true
+04-0982|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên Outlook >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-0983|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên iPhone >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-0984|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên iPhone >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-0985|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với lịch Google >> sao sửa trên lịch Google mà bot không đổi|CALENDAR_HELP topic=one_way
+04-0986|Nối cả lịch|tự soạn|mở|không dấu|nối bot với điện thoại vợ mình >> bao lau thi cap nhat|CALENDAR_HELP topic=delay
+04-0987|Nối cả lịch|tự soạn|cất riêng|viết tắt|làm sao để lịch hiện trên iPhone >> có cả lịch âm ko|CALENDAR_HELP topic=lunar
+04-0988|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên điện thoại vợ mình >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-0989|Nối cả lịch|tự soạn|mở|chuẩn|làm sao để lịch hiện trên iPhone >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-0990|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-0991|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên Outlook >> cho mình đường dẫn >> mo tren may tinh bang thi sao|CALENDAR_HELP device=máy tính bảng
+04-0992|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với Google Calendar >> ừm cho mình đường dẫn >> bot ơi thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-0993|Nối cả lịch|tự soạn|mở|không dấu|làm sao để lịch hiện trên iPhone >> may Hanh xem chung duoc khong|CALENDAR_HELP topic=share
+04-0994|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|nối lịch với iPhone >> đã dán link rồi >> bot ơi trên máy vẫn còn lịch nộp bài tập mình xóa rồi|CALENDAR_HELP topic=delay
+04-0995|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ iPhone >> xong >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-0996|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|nối lịch với Google Calendar >> đã dán link rồi >> à giờ bị lệch 7 tiếng|CALENDAR_HELP topic=timezone
+04-0997|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với lịch Google >> đã dán link rồi >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-0998|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Samsung >> đã dán link rồi >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-0999|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào máy tính bảng xong rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-1000|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-1001|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> đổi điện thoại mới rồi làm lại sao|CALENDAR_HELP topic=new_device
+04-1002|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Samsung >> đã dán link rồi >> gỡ ra khỏi Samsung thế nào|CALENDAR_HELP topic=remove
+04-1003|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> chỉ cho xem lịch công việc|ASK
+04-1004|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với máy tính bảng >> đã dán link rồi >> tạm ngưng tới mùng 1 tháng sau|ASK
+04-1005|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình tưới cây 8h sáng 5/1 >> mua Samsung mới 2 triệu|EXPENSE_ADD amount=2000000
+04-1006|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc mình sạc xe điện 15h chủ nhật >> lịch treo tường 30 ngàn nhé|EXPENSE_ADD amount=30000
+04-1007|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình sạc xe điện 15h mùng 1 tháng sau >> Minh bảo lịch đẹp lắm|NONE
+04-1008|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình khám răng 11h trưa 5/1 >> mai nhắc mình mang Outlook đi sửa 2h chiều|REMINDER_ADD date=2026-12-17 time=14:00
+04-1009|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình đón con 8h tối 5/1 >> lịch sử Việt Nam khó học ghê|NONE
+04-1010|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình nộp báo cáo 9 giờ tối thứ 2 tuần sau >> link này hay nè https://vi.wikipedia.org|ASK
+04-1011|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình nộp bài tập 7h thứ 6 >> điện thoại hết pin|NONE
+04-1012|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình gửi hồ sơ 5h chiều mai >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-1013|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|nhắc mình họp nhóm 11h trưa 25/12 >> ừm ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-1014|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình gửi hồ sơ 2h chiều thứ 7 này >> lịch cúp điện tuần này|ASK
+04-1015|Thêm từng lịch|tự soạn|cất riêng|chuẩn|ngày 30 8h sáng trả sách thư viện, nhắc nhé >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=trả sách thư viện
+04-1016|Thêm từng lịch|tự soạn|mở|chuẩn|mùng 1 tháng sau 10 giờ kém 15 khám răng, nhắc nhé >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=khám răng
+04-1017|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 2 tuần sau 5h chiều nộp bài tập, nhắc nhé >> bỏ sang Outlook được không|CALENDAR_EXPORT_ONE item=nộp bài tập
+04-1018|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật 5h chiều trả sách thư viện, nhắc nhé >> gửi lịch này cho Tuấn|CALENDAR_EXPORT_ONE item=trả sách thư viện share=Tuấn
+04-1019|Thêm từng lịch|tự soạn|cất riêng|không dấu|25/12 11h trưa sạc xe điện, nhắc nhé >> luu vao may tinh bang gium|CALENDAR_EXPORT_ONE item=sạc xe điện
+04-1020|Thêm từng lịch|tự soạn|mở|chuẩn|ngày 30 2h chiều nộp bài tập, nhắc nhé >> cái đó có hiện trên iPhone chưa|CALENDAR_STATUS
+04-1021|Thêm từng lịch|tự soạn|mở|thêm từ đệm|thứ 7 này 7h mua quà sinh nhật, nhắc nhé >> xuất hết lịch tuần này ra giúp mình|CALENDAR_EXPORT_RANGE range=week
+04-1022|Thêm từng lịch|tự soạn|mở|chuẩn|thứ 6 8h tối đóng tiền điện, nhắc nhé >> à dời sang 2h chiều rồi hãy thêm|REMINDER_MOVE item=đóng tiền điện time=14:00
+04-1023|Thêm từng lịch|tự soạn|mở|chuẩn|chủ nhật 19h45 thay bóng đèn, nhắc nhé >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-1024|Thêm từng lịch|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau 5h chiều khám răng, nhắc nhé >> bot ơi thôi để trong bot thôi|NONE
+04-1025|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên lịch Google >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-1026|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook đi >> gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-1027|Nối cả lịch|tự soạn|cất riêng|chuẩn|nối bot với điện thoại vợ mình >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-1028|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Samsung >> hiện đầy đủ tên việc|CALENDAR_FEED_SET titles=true
+04-1029|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên iPhone >> lộ link rồi, đổi cái khác|CALENDAR_FEED_ROTATE
+04-1030|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với điện thoại vợ mình >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-1031|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google đi >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-1032|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với Samsung >> sao sửa trên Samsung mà bot không đổi|CALENDAR_HELP topic=one_way
+04-1033|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với lịch Google >> ờ bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-1034|Nối cả lịch|tự soạn|cất riêng|thêm từ đệm|làm sao để lịch hiện trên Google Calendar >> ừm có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-1035|Nối cả lịch|tự soạn|mở|không dấu|nối bot với Google Calendar >> cho ca thoi khoa bieu vao|CALENDAR_FEED_SET timetable=true
+04-1036|Nối cả lịch|tự soạn|mở|chuẩn|nối bot với lịch Google >> đừng cho lịch uống thuốc vào|CALENDAR_FEED_SET medicine=false
+04-1037|Nối cả lịch|tự soạn|mở|thêm từ đệm|mình muốn xem lịch trên Google Calendar >> bot ơi ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-1038|Nối cả lịch|tự soạn|mở|thêm từ đệm|nối bot với Google Calendar >> này cho mình đường dẫn >> à mở trên Outlook thì sao|CALENDAR_HELP device=Outlook
+04-1039|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook đi >> cho mình đường dẫn >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-1040|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> máy Bình xem chung được không|CALENDAR_HELP topic=share
+04-1041|Trạng thái và lỗi|tự soạn|cất riêng|thêm từ đệm|cho link lịch >> thêm vào Outlook xong rồi >> ê trên máy vẫn còn lịch gọi cho mẹ mình xóa rồi|CALENDAR_HELP topic=delay
+04-1042|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-1043|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào iPhone xong rồi >> gio bi lech 7 tieng|CALENDAR_HELP topic=timezone
+04-1044|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ Outlook >> xong >> bị trùng hai lần một lịch|CALENDAR_HELP topic=duplicate
+04-1045|Trạng thái và lỗi|tự soạn|mở|không dấu|nối lịch với Outlook >> đã dán link rồi >> kiem tra giup con noi khong|CALENDAR_STATUS
+04-1046|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|cho link lịch >> thêm vào Outlook xong rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-1047|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Outlook xong rồi >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-1048|Trạng thái và lỗi|tự soạn|cất riêng|không dấu|đồng bộ điện thoại vợ mình >> xong >> doi dien thoai moi roi lam lai sao|CALENDAR_HELP topic=new_device
+04-1049|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> gỡ ra khỏi iPhone thế nào|CALENDAR_HELP topic=remove
+04-1050|Trạng thái và lỗi|tự soạn|mở|thêm từ đệm|nối lịch với Outlook >> đã dán link rồi >> ờ chỉ cho xem lịch công việc|ASK
+04-1051|Trạng thái và lỗi|tự soạn|mở|chuẩn|cho link lịch >> thêm vào Google Calendar xong rồi >> tạm ngưng tới thứ 7 này|ASK
+04-1052|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google >> mua máy tính bảng mới 450k|EXPENSE_ADD amount=450000
+04-1053|Dễ nhầm|tự soạn|mở|không dấu|đồng bộ lịch sang lịch Google >> lich treo tuong 45 nghin|EXPENSE_ADD amount=45000
+04-1054|Dễ nhầm|tự soạn|mở|không dấu|đồng bộ lịch sang Outlook >> Hanh bao lich dep lam|NONE
+04-1055|Dễ nhầm|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook >> mai nhắc mình mang lịch Google đi sửa 8h tối|REMINDER_ADD date=2026-12-17 time=20:00
+04-1056|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình thay bóng đèn 11h trưa thứ 2 tuần sau >> lich su Viet Nam kho hoc ghe|NONE
+04-1057|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình thay bóng đèn 9h30 thứ 7 này >> link này hay nè https://vi.wikipedia.org|ASK
+04-1058|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc mình tưới cây 6 rưỡi sáng 25/12 >> điện thoại hết pin|NONE
+04-1059|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình khám răng 11h trưa 25/12 >> mai lịch thế nào|AGENDA_QUERY date=2026-12-17
+04-1060|Dễ nhầm|tự soạn|cất riêng|chuẩn|đồng bộ lịch sang Outlook >> ghi: mật khẩu lịch là 1234|NOTE_ADD
+04-1061|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình gửi hồ sơ 5h chiều ngày 30 >> lịch cúp điện tuần này|ASK
+04-1062|Thêm từng lịch|tự soạn|cất riêng|chuẩn|đặt lịch gửi hồ sơ 8h tối thứ 6 >> thêm vào lịch điện thoại luôn|CALENDAR_EXPORT_ONE item=gửi hồ sơ
+04-1063|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch tưới cây 2h chiều thứ 7 này >> cho mình file lịch cái này|CALENDAR_EXPORT_ONE item=tưới cây
+04-1064|Thêm từng lịch|tự soạn|mở|không dấu|đặt lịch khám răng 5h chiều thứ 7 này >> bo sang Samsung duoc khong|CALENDAR_EXPORT_ONE item=khám răng
+04-1065|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch sạc xe điện 7h chủ nhật >> gửi lịch này cho Dũng|CALENDAR_EXPORT_ONE item=sạc xe điện share=Dũng
+04-1066|Thêm từng lịch|tự soạn|cất riêng|chuẩn|đặt lịch đón con 8h sáng mùng 1 tháng sau >> lưu vào lịch Google giùm|CALENDAR_EXPORT_ONE item=đón con
+04-1067|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch đón con 5h chiều chủ nhật >> cái đó có hiện trên lịch Google chưa|CALENDAR_STATUS
+04-1068|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch nộp báo cáo 2h chiều thứ 2 tuần sau >> xuất hết lịch tuần này ra|CALENDAR_EXPORT_RANGE range=week
+04-1069|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch nộp bài tập 7h thứ 6 >> à dời sang 15h rồi hãy thêm|REMINDER_MOVE item=nộp bài tập time=15:00
+04-1070|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch đóng tiền điện 7h thứ 6 >> thêm vào lịch >> cả cái lặp lại nữa|CALENDAR_EXPORT_ONE recurring=true
+04-1071|Thêm từng lịch|tự soạn|mở|chuẩn|đặt lịch đón con 9 giờ tối ngày 30 >> thôi để trong bot thôi|NONE
+04-1072|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên Samsung >> cho mình đường dẫn|CALENDAR_FEED_CREATE
+04-1073|Nối cả lịch|tự soạn|mở|thêm từ đệm|đồng bộ lịch sang lịch Google đi >> à gửi lại link đi, lỡ xóa mất|CALENDAR_FEED_SHOW
+04-1074|Nối cả lịch|tự soạn|cất riêng|chuẩn|mình muốn xem lịch trên iPhone >> chỉ hiện chữ bận thôi, đừng hiện nội dung|CALENDAR_FEED_SET titles=false
+04-1075|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên Outlook >> hien day du ten viec|CALENDAR_FEED_SET titles=true
+04-1076|Nối cả lịch|tự soạn|mở|thêm từ đệm|mình muốn xem lịch trên lịch Google >> lộ link rồi, đổi cái khác nghen|CALENDAR_FEED_ROTATE
+04-1077|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên máy tính bảng >> tắt nối lịch đi|CALENDAR_FEED_REVOKE
+04-1078|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook đi >> sao thêm rồi mà chưa thấy|CALENDAR_HELP topic=delay
+04-1079|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang lịch Google đi >> sao sửa trên lịch Google mà bot không đổi|CALENDAR_HELP topic=one_way
+04-1080|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên lịch Google >> bao lâu thì cập nhật|CALENDAR_HELP topic=delay
+04-1081|Nối cả lịch|tự soạn|cất riêng|chuẩn|mình muốn xem lịch trên lịch Google >> có cả lịch âm không|CALENDAR_HELP topic=lunar
+04-1082|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang Outlook đi >> cho cả thời khóa biểu vào|CALENDAR_FEED_SET timetable=true
+04-1083|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên điện thoại vợ mình >> dung cho lich uong thuoc vao|CALENDAR_FEED_SET medicine=false
+04-1084|Nối cả lịch|tự soạn|mở|chuẩn|mình muốn xem lịch trên lịch Google >> ai có link cũng xem được à|CALENDAR_HELP topic=privacy
+04-1085|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên máy tính bảng >> cho minh duong dan >> mở trên Google Calendar thì sao|CALENDAR_HELP device=Google Calendar
+04-1086|Nối cả lịch|tự soạn|mở|chuẩn|đồng bộ lịch sang máy tính bảng đi >> cho mình đường dẫn >> thôi hủy link đó đi|CALENDAR_FEED_REVOKE
+04-1087|Nối cả lịch|tự soạn|mở|không dấu|mình muốn xem lịch trên máy tính bảng >> may Tuan xem chung duoc khong|CALENDAR_HELP topic=share
+04-1088|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|đồng bộ điện thoại vợ mình >> xong >> trên máy vẫn còn lịch đi siêu âm mình xóa rồi|CALENDAR_HELP topic=delay
+04-1089|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ lịch Google >> xong >> nó báo link lỗi|CALENDAR_HELP topic=error
+04-1090|Trạng thái và lỗi|tự soạn|mở|không dấu|đồng bộ Samsung >> xong >> gio bi lech 7 tieng|CALENDAR_HELP topic=timezone
+04-1091|Trạng thái và lỗi|tự soạn|mở|không dấu|cho link lịch >> thêm vào máy tính bảng xong rồi >> bi trung hai lan mot lich|CALENDAR_HELP topic=duplicate
+04-1092|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> kiểm tra giúp còn nối không|CALENDAR_STATUS
+04-1093|Trạng thái và lỗi|tự soạn|cất riêng|chuẩn|nối lịch với điện thoại vợ mình >> đã dán link rồi >> đang nối mấy máy|CALENDAR_STATUS
+04-1094|Trạng thái và lỗi|tự soạn|mở|chuẩn|đồng bộ lịch Google >> xong >> lần cuối cập nhật khi nào|CALENDAR_STATUS field=last_read
+04-1095|Trạng thái và lỗi|tự soạn|cất riêng|viết tắt|nối lịch với máy tính bảng >> đã dán link rồi >> đổi điện thoại mới r làm lại sao|CALENDAR_HELP topic=new_device
+04-1096|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với Google Calendar >> đã dán link rồi >> gỡ ra khỏi Google Calendar thế nào|CALENDAR_HELP topic=remove
+04-1097|Trạng thái và lỗi|tự soạn|mở|chuẩn|nối lịch với iPhone >> đã dán link rồi >> chỉ cho xem lịch công việc|ASK
+04-1098|Trạng thái và lỗi|tự soạn|mở|không dấu|đồng bộ Google Calendar >> xong >> tam ngung toi mai|ASK
+04-1099|Dễ nhầm|tự soạn|mở|chuẩn|nhắc mình họp nhóm 6 rưỡi sáng chủ nhật >> mua Samsung mới 2 triệu|EXPENSE_ADD amount=2000000
+04-1100|Dễ nhầm|tự soạn|mở|không dấu|nhắc mình đón con 11h trưa ngày kia >> lich treo tuong 30 ngan|EXPENSE_ADD amount=30000

@@ -1,0 +1,1102 @@
+# 25 · Soạn tin hộ. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+25-0001|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì đám cưới bạn >> bắt đầu gửi thư điện tử cho khách hàng|DRAFT_NEW
+25-0002|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn sếp sao cho khéo là mình tới trễ vì đám cưới bạn >> xin vui lòng cập nhật trạng thái của tôi trên facebook với buổi tối tốt lành|DRAFT_NEW
+25-0003|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|viết giùm email xin phép cô giáo nghỉ mai >> viết một đoạn giới thiệu trên linkedin với vị trí nhân sự tuyển dụng ngành công nghệ thông tin|DRAFT_NEW
+25-0004|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|viết giùm email xin phép người yêu nghỉ chủ nhật >> ngắn gọn hơn|DRAFT_SET
+25-0005|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì đám cưới bạn >> tạo một email cần đi ra ngoài gửi đến gia đình tôi|DRAFT_NEW
+25-0006|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép anh kế toán nghỉ mùng 1 tháng sau >> tweet nhân viên bán hàng thô lỗ|DRAFT_NEW
+25-0007|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin cô giáo nghỉ 5/1 vì đi công tác >> viết 1 kịch bản quay phim quảng cáo áo thun cotton cho tik tok dài 30s bằng tiếng việt|DRAFT_NEW
+25-0008|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|viết giùm email xin phép người yêu nghỉ mùng 1 tháng sau >> Dài hơn nhé|DRAFT_SET
+25-0009|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép sếp nghỉ mùng 1 tháng sau >> tôi muốn trả lời một email|DRAFT_NEW
+25-0010|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do về quê >> tạo một tweet mới|DRAFT_NEW
+25-0011|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép mẹ nghỉ ngày 30 >> viết cho tôi một bài giới thiệu về cân đóng bao phân chim yến|DRAFT_NEW
+25-0012|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin anh kế toán nghỉ chủ nhật vì về quê >> viết cho tôi 1 đoạn văn 1000 từ tả hồ gươm|DRAFT_SET
+25-0013|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép chủ nhà nghỉ mai >> gửi cái đó|DRAFT_NEW
+25-0014|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì về quê >> viết đơn khiếu nại này lên twitter dịch vụ khách hàng shopee|DRAFT_NEW
+25-0015|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin sếp nghỉ ngày kia vì đám cưới bạn >> Viết giúp tôi bản kế hoạch kinh doanh|DRAFT_NEW
+25-0016|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do ốm >> viết theo phong cách promt của midjourney|DRAFT_SET
+25-0017|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do nhà có việc >> gửi thư điện tử cho vũ và nói anh ấy nhanh lên|DRAFT_NEW
+25-0018|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép chủ nhà nghỉ thứ 6 >> đăng phàn nàn về twitter|DRAFT_NEW
+25-0019|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì đi công tác >> viết cho tôi prompt cho phần mềm stable diffusion từ nội dung: stable diffusion|DRAFT_NEW
+25-0020|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do về quê >> viết 1 bài viết chuẩn seo gia công giày dép|DRAFT_SET
+25-0021|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép người yêu nghỉ 5/1 >> tôi cần viết một email đến đồng nghiệp của tôi ngay bây giờ|DRAFT_NEW
+25-0022|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do đi công tác >> đăng một khiếu nại cho dịch vụ khách hàng shopee|DRAFT_NEW
+25-0023|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do đám cưới bạn >> viết cho tôi một câu chuyện tình yêu hay|DRAFT_NEW
+25-0024|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin anh kế toán nghỉ 25/12 vì đưa con đi khám >> Dài hơn ạ|DRAFT_SET
+25-0025|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin cô giáo nghỉ thứ 6 vì nhà có việc >> trả lời email của vy|DRAFT_NEW
+25-0026|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do đưa con đi khám >> tweet vào tài khoản dịch vụ khách hàng của starbucks|DRAFT_NEW
+25-0027|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đi công tác >> viết ngắn thôi|DRAFT_NEW
+25-0028|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|viết giùm email xin phép đồng nghiệp nghỉ ngày 30 >> Dài hơn đi ạ|DRAFT_SET
+25-0029|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đi công tác >> olly gửi cho mẹ một thư điện tử để nhắc cô ấy về việc gặp tôi bữa trưa hôm nay|DRAFT_NEW
+25-0030|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì về quê >> đăng rằng tôi chuẩn bị đi đến gà tươi mạch hoạch ở hà nội|DRAFT_NEW
+25-0031|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin bạn thân nghỉ ngày kia vì về quê >> viết giúp tôi mô tả về trò chơi run 3 với. thật là hay nhé|DRAFT_NEW
+25-0032|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn sếp sao cho khéo là mình tới trễ vì đưa con đi khám >> dịch sang tiếng việt|DRAFT_SET
+25-0033|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép cô giáo nghỉ ngày kia >> gửi email đến chồng để hỏi về ý tưởng nhà hàng|DRAFT_NEW
+25-0034|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin khách hàng nghỉ thứ 2 tuần sau vì đưa con đi khám >> đăng rằng tôi sẽ đến walmart để mua sắm|DRAFT_NEW
+25-0035|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì xe hỏng >> viết prompt cho stable diffusion từ nội dung: a crochet baby dino|DRAFT_NEW
+25-0036|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin đồng nghiệp nghỉ ngày kia vì ốm >> viết 1 bài chuẩn seo về gia công giày dép|DRAFT_SET
+25-0037|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn thầy sao cho khéo là mình tới trễ vì nhà có việc >> gửi đến tuấn chỉ giúp|DRAFT_NEW
+25-0038|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì về quê >> vui lòng gửi một tweet đến k. f. c. về việc không có một nhà vệ sinh sạch sẽ|DRAFT_NEW
+25-0039|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin chủ nhà nghỉ 5/1 vì đám cưới bạn >> viết 1 bài đăng chi tiết, thêm nhiều icon về chủ đề, về những chú rùa dễ thương|DRAFT_NEW
+25-0040|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì về quê >> dịch ra tiếng việt|DRAFT_SET
+25-0041|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin đồng nghiệp nghỉ ngày kia vì đưa con đi khám >> hãy phản hồi thư điện tử này|DRAFT_NEW
+25-0042|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin thầy nghỉ thứ 2 tuần sau vì về quê >> giải quyết nó nhanh chóng|DRAFT_NEW
+25-0043|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép người yêu nghỉ thứ 7 này >> Viết cho tôi một mẫu quảng cáo kim cương|DRAFT_SET
+25-0044|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do đám cưới bạn >> trả lời email nhận được từ hùng|DRAFT_NEW
+25-0045|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép anh kế toán nghỉ thứ 6 >> quản lý trạng thái facebook|DRAFT_NEW
+25-0046|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì về quê >> viết nốt câu này : canh tí đã sang chẳng biết|DRAFT_NEW
+25-0047|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép bạn thân nghỉ 25/12 >> Viết bằng câu lệnh trên với PDO|DRAFT_SET
+25-0048|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn chủ nhà sao cho khéo là mình tới trễ vì về quê >> email chúc mừng năm mới đến huy|DRAFT_NEW
+25-0049|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép chủ nhà nghỉ thứ 6 >> gửi tin nhắn này đến twitter|DRAFT_NEW
+25-0050|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin đồng nghiệp nghỉ thứ 6 vì đám cưới bạn >> viết mã hoá|DRAFT_NEW
+25-0051|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép anh kế toán nghỉ ngày 30 >> Viết kịch bản câu chuyện về trinh thám|DRAFT_SET
+25-0052|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|viết giùm email xin phép bạn thân nghỉ mai >> chỉ gửi giúp đỡ tới oanh|DRAFT_NEW
+25-0053|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đám cưới bạn >> gửi một tweet đến vinmart về nước trong bình gas của tôi|DRAFT_NEW
+25-0054|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì xe hỏng >> viết lời văn trong tiệc cưới trang trọng và tình cảm|DRAFT_NEW
+25-0055|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì ốm >> vui lòng gửi email đến lan|DRAFT_NEW
+25-0056|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đám cưới bạn >> đăng bức ảnh tôi vừa chụp lên twitter|DRAFT_NEW
+25-0057|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin mẹ nghỉ thứ 2 tuần sau vì đưa con đi khám >> Viết nội dung ngắn 60 từ về "chăn ga gối" chuẩn SEO|DRAFT_NEW
+25-0058|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì ốm >> Dài hơn nữa được không ạ|DRAFT_SET
+25-0059|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép người yêu nghỉ mai >> ly gửi mẹ thư điện tử bây giờ|DRAFT_NEW
+25-0060|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép bạn thân nghỉ 25/12 >> làm ơn nói với nike tôi đang trả lại đôi giày bị lỗi|DRAFT_NEW
+25-0061|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin chủ nhà nghỉ 25/12 vì đám cưới bạn >> bạn hãy viết một bài về công đoàn việt nam được không|DRAFT_NEW
+25-0062|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|viết tin xin đồng nghiệp nghỉ ngày 30 vì nhà có việc >> bạn có thể thêm 5 ví dụ nữa không|DRAFT_SET
+25-0063|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do đi công tác >> gửi một thư điện tử tới trần huy|DRAFT_NEW
+25-0064|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do xe hỏng >> tôi muốn khiếu nại với khách hàng|DRAFT_NEW
+25-0065|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do đám cưới bạn >> Hãy viết cho tôi một bài báo cáo dài hơn nhé|DRAFT_NEW
+25-0066|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn chủ nhà sao cho khéo là mình tới trễ vì xe hỏng >> Ngắn gọn hơn một xíu ạ|DRAFT_SET
+25-0067|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì ốm >> gửi một thư mời đến thảo|DRAFT_NEW
+25-0068|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin bạn thân nghỉ 25/12 vì nhà có việc >> gửi một đánh giá kém cho cái này f. p. t.|DRAFT_NEW
+25-0069|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin cô giáo nghỉ 5/1 vì đám cưới bạn >> Viết ví dụ điều khiển PLC STEP7 300|DRAFT_NEW
+25-0070|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép khách hàng nghỉ chủ nhật >> tiếp cận khách hàng vay nhanh nhất|DRAFT_SET
+25-0071|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép sếp nghỉ thứ 7 này >> gửi email đến địa chỉ email hiện tại|DRAFT_NEW
+25-0072|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin mẹ nghỉ mai vì nhà có việc >> olly bạn có thể tweet đến dịch vụ khách hàng shopee vì không giao sản phẩm đúng hẹn cho tôi không|DRAFT_NEW
+25-0073|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do nhà có việc >> Viết lại giúp tôi ngắn gọn với giọng văn truyền cảm, emoji chèn ở đầu mỗi câu|DRAFT_NEW
+25-0074|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin mẹ nghỉ ngày kia vì đi công tác >> tiếp đi|DRAFT_SET
+25-0075|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do nhà có việc >> gửi một bản sao của hóa đơn đến vy bằng email|DRAFT_NEW
+25-0076|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép anh kế toán nghỉ 5/1 >> đăng status cho những điều sau|DRAFT_NEW
+25-0077|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin thầy nghỉ mai vì đám cưới bạn >> tôi muốn thực hiện trong mô hình c2c|DRAFT_SET
+25-0078|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì ốm >> tôi cần phản hồi thư điện tử này|DRAFT_NEW
+25-0079|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ ngày 30, lý do về quê >> khiếu nại với bộ phận về chất lượng thực phẩm|DRAFT_NEW
+25-0080|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin chủ nhà nghỉ thứ 2 tuần sau vì đưa con đi khám >> viết nội dung cho post job làm trong lĩnh vực IT, yêu cầu có kinh nghiệm, biết tiếng Nhật|DRAFT_NEW
+25-0081|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn chủ nhà sao cho khéo là mình tới trễ vì đi công tác >> tôi muốn yêu|DRAFT_SET
+25-0082|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ mùng 1 tháng sau >> alexa tôi muốn kiểm tra những ngày còn trống của vy để bạn có thể gửi thư cho cô ấy và hỏi về nó|DRAFT_NEW
+25-0083|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin người yêu nghỉ thứ 2 tuần sau vì đưa con đi khám >> tweet cho dịch vụ chăm sóc khách hàng của google rằng sản phẩm của họ kém chất lượng|DRAFT_NEW
+25-0084|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì đám cưới bạn >> Hãy viết cho tôi 20 chủ đề về yến sào để đăng lên facebook, hãy chọn những chủ đề hot nhất|DRAFT_NEW
+25-0085|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đưa con đi khám >> bạn có thể viết một cái khác được không|DRAFT_SET
+25-0086|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin khách hàng nghỉ 5/1 vì đưa con đi khám >> tôi cần gửi trả lời email hồng|DRAFT_NEW
+25-0087|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|viết giùm email xin phép sếp nghỉ chủ nhật >> giải thích cho những người dùng twitter khác về dịch vụ khách hàng của họ tại cửa hàng địa phương kinh khủng như thế nào|DRAFT_NEW
+25-0088|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép khách hàng nghỉ chủ nhật >> hãy viết một bài thơ về tình yêu nam nữ|DRAFT_NEW
+25-0089|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì về quê >> chi tiết về sản phẩm hơn nữa|DRAFT_SET
+25-0090|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đi công tác >> gửi một thư đến huy hỏi về khoản thanh toán đến hạn|DRAFT_NEW
+25-0091|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép người yêu nghỉ ngày 30 >> đăng tin nhắn này lên facebook|DRAFT_NEW
+25-0092|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin thầy nghỉ 25/12 vì đi công tác >> Hãy viết cho tôi một bài viết về thương mại sản phẩm thủ công Mỹ nghệ|DRAFT_NEW
+25-0093|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì đám cưới bạn >> thêm 10 ví dụ về const privatekey|DRAFT_SET
+25-0094|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì xe hỏng >> email cho hùng với nội dung dự án đã kết thúc vui lòng gửi cho tôi hóa đơn|DRAFT_NEW
+25-0095|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin mẹ nghỉ thứ 2 tuần sau vì ốm >> olly nộp một nhận xét tiêu cực về một công ty|DRAFT_NEW
+25-0096|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép thầy nghỉ thứ 6 >> Viết một đoạn văn ngắn mô tả sơ lược về dịch vụ AWS SES|DRAFT_NEW
+25-0097|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì xe hỏng >> đổi eV|DRAFT_SET
+25-0098|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì ốm >> gửi email đến chú tôi về tình hình trời tiết hiện tại|DRAFT_NEW
+25-0099|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ thứ 7 này >> viết một dòng tweet cho burger king bày tỏ sự không đồng tình của tôi|DRAFT_NEW
+25-0100|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ ngày kia, lý do ốm >> viết kịch bản phân cảnh phóng sự cho chủ đề sinh viên được và mất gì khi làm trái ngành|DRAFT_NEW
+25-0101|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|viết giùm email xin phép chủ nhà nghỉ ngày 30 >> có một thư điện tử tôi cần gửi cho bạn của mình|DRAFT_NEW
+25-0102|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn thầy sao cho khéo là mình tới trễ vì nhà có việc >> đăng ảnh lên facebook|DRAFT_NEW
+25-0103|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin anh kế toán nghỉ ngày 30 vì đám cưới bạn >> Hãy viết một mở bài bay bổng và lãng mạn nhất về lí tưởng|DRAFT_NEW
+25-0104|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin sếp nghỉ chủ nhật vì ốm >> chi tiết hơn cho phần 1 và 2|DRAFT_SET
+25-0105|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì đám cưới bạn >> vui lòng gửi bố một email hỏi thời tiếc ở vũng tàu thế nào|DRAFT_NEW
+25-0106|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do ốm >> tweet dịch vụ khách hàng của shopee và nói với họ rằng tôi đã chờ đợi trong ba mươi phút|DRAFT_NEW
+25-0107|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin người yêu nghỉ 25/12 vì đám cưới bạn >> Viết bài tả về đảo phu quốc kèm biểu tượng cảm xúc|DRAFT_NEW
+25-0108|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do đám cưới bạn >> viết 8 dòng thơ về gia đình thể thơ tự do|DRAFT_SET
+25-0109|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ ngày kia, lý do nhà có việc >> viết thư điện tử đến thành viên gia đình và đọc lại nó|DRAFT_NEW
+25-0110|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do đi công tác >> tìm nơi khiếu nại của khách hàng và sử dụng các tùy chọn|DRAFT_NEW
+25-0111|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép cô giáo nghỉ 5/1 >> Viết bài chào buổi sáng chủ đề X chia sẻ doanh thu quảng cáo với 100 từ|DRAFT_NEW
+25-0112|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép sếp nghỉ ngày 30 >> chi tiết hơn đi|DRAFT_SET
+25-0113|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ thứ 6, lý do xe hỏng >> soạn một email đến địa chỉ mới|DRAFT_NEW
+25-0114|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ 25/12 >> tweet một lời phàn nàn với apple về chiếc iphone bảy của tôi|DRAFT_NEW
+25-0115|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do ốm >> Viết cho tôi một bài viết về Cẩm nang mua bán yến sào chất lượng|DRAFT_NEW
+25-0116|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do xe hỏng >> ngắn gọn|DRAFT_SET
+25-0117|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do về quê >> chuyển tiếp một thư đến huy|DRAFT_NEW
+25-0118|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin đồng nghiệp nghỉ thứ 2 tuần sau vì nhà có việc >> tweet dịch vụ tồi tệ|DRAFT_NEW
+25-0119|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin anh kế toán nghỉ ngày kia vì đi công tác >> Hãy viết lại "Một câu chuyện về vấn đề da các bạn gặp phải" theo công thức A FOREST|DRAFT_NEW
+25-0120|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do đưa con đi khám >> tôi muốn để chức danh giám đốc|DRAFT_SET
+25-0121|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đi công tác >> phản hồi thư của huy vào buổi sáng|DRAFT_NEW
+25-0122|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin mẹ nghỉ 25/12 vì đưa con đi khám >> tweet nhật ký lỗi đến samsung|DRAFT_NEW
+25-0123|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin bạn thân nghỉ thứ 6 vì nhà có việc >> Viết đoạn văn cổ vũ tinh thần|DRAFT_NEW
+25-0124|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ ngày kia, lý do đi công tác >> tôi muốn có lòng tin từ người khác|DRAFT_SET
+25-0125|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì đưa con đi khám >> bạn có thể tạo một thư điện tử cho tôi không|DRAFT_NEW
+25-0126|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì đám cưới bạn >> tạo một tweet cho youtube|DRAFT_NEW
+25-0127|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì đi công tác >> tôi muốn hiện ảnh đã inport vào|DRAFT_SET
+25-0128|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì xe hỏng >> gửi thư điện tử cho bố về việc sửa xe ô tô|DRAFT_NEW
+25-0129|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin bạn thân nghỉ ngày kia vì đưa con đi khám >> tweet một lời than phiền về dịch vụ khách hàng của shopee|DRAFT_NEW
+25-0130|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ ngày 30 >> tôi muốn viết bài lên face book|DRAFT_NEW
+25-0131|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do ốm >> thêm 1 vài câu vào đoạn văn trên cho phù hợp|DRAFT_SET
+25-0132|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì đi công tác >> olly gửi email đến thành viên gia đình và đọc nó trước tiên|DRAFT_NEW
+25-0133|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|nhắn sếp sao cho khéo là mình tới trễ vì về quê >> cập nhật trạng thái của tôi|DRAFT_NEW
+25-0134|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|viết tin xin anh kế toán nghỉ mai vì đưa con đi khám >> Hãy viết một cách chi tiết và đầy đủ hơn|DRAFT_NEW
+25-0135|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do nhà có việc >> Dịch tiếng việt nam|DRAFT_SET
+25-0136|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ ngày 30, lý do nhà có việc >> gửi email đến vy chi tiết bữa tiệc công việc ngày mai|DRAFT_NEW
+25-0137|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép bạn thân nghỉ thứ 7 này >> đưa ra một đơn phàn nàn|DRAFT_NEW
+25-0138|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ thứ 7 này >> viết câu kết cho bài báo về hội thảo|DRAFT_NEW
+25-0139|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin chủ nhà nghỉ ngày 30 vì về quê >> viết cụ thể hơn|DRAFT_SET
+25-0140|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì xe hỏng >> từ mười giờ tối đến bảy giờ sáng hằng ngày tất cả email nhận được phải được trả lời|DRAFT_NEW
+25-0141|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn chủ nhà sao cho khéo là mình tới trễ vì đi công tác >> tweet phản ánh từ khách hàng|DRAFT_NEW
+25-0142|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ mai >> Hãy viết 10 câu nói truyền cảm hứng, có kèm tên tác giả|DRAFT_NEW
+25-0143|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ 25/12, lý do đưa con đi khám >> Dài hơn nữa đi|DRAFT_SET
+25-0144|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin anh kế toán nghỉ thứ 7 này vì đám cưới bạn >> gửi email đến nam là mình xin lỗi mình đã không biết là ra bạn bị bệnh|DRAFT_NEW
+25-0145|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đưa con đi khám >> tweet đến amazon về việc vận chuyển trễ ti vi của tôi|DRAFT_NEW
+25-0146|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do đám cưới bạn >> Hãy viết cho tôi một bài báo cáo ngân hàng với chủ đề “thắp sáng ý tưởng kinh doanh”|DRAFT_NEW
+25-0147|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin anh kế toán nghỉ 25/12 vì nhà có việc >> thêm thông tin về phần 1 được không|DRAFT_SET
+25-0148|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|viết giùm email xin phép cô giáo nghỉ 5/1 >> email gia đình|DRAFT_NEW
+25-0149|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin chủ nhà nghỉ 25/12 vì ốm >> làm ơn tweet rằng tã của tôi đang bị hỏng cho pampers|DRAFT_NEW
+25-0150|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin bạn thân nghỉ chủ nhật vì nhà có việc >> Viết mô tả cho JetSmartFilters for Elementor|DRAFT_NEW
+25-0151|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do ốm >> tôi muốn thêm bơ,mật ong|DRAFT_SET
+25-0152|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép bạn thân nghỉ ngày kia >> ly gửi vũ và thư điện tử|DRAFT_NEW
+25-0153|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép sếp nghỉ ngày kia >> vui lòng cho siêu thị điện máy xanh biết họ đã gửi nhầm hàng|DRAFT_NEW
+25-0154|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép khách hàng nghỉ thứ 2 tuần sau >> Dài hơn xíu nhé|DRAFT_SET
+25-0155|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin mẹ nghỉ thứ 2 tuần sau vì xe hỏng >> vui lòng trả lời email mới nhất của tôi|DRAFT_NEW
+25-0156|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép mẹ nghỉ mai >> thay đổi trạng thái trên mạng xã hội|DRAFT_NEW
+25-0157|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì về quê >> viết tất cả vĩ dụ chart thường dùng trong plantuml trong cùng file uml|DRAFT_NEW
+25-0158|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do ốm >> Viết kịch bản về nước hoa ô tô|DRAFT_SET
+25-0159|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì xe hỏng >> bạn sẽ gửi một thư điện tử vào địa chỉ thư điện tử mới này chứ|DRAFT_NEW
+25-0160|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|viết giùm email xin phép sếp nghỉ 5/1 >> yêu cầu dịch vụ khách hàng của shopee khi tôi có thể mong đợi khoản tiền hoàn lại của mình bằng twitter|DRAFT_NEW
+25-0161|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đưa con đi khám >> viết mail giới thiệu về công ty diễn họa kiến trúc bằng tiếng Nhật|DRAFT_NEW
+25-0162|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin đồng nghiệp nghỉ thứ 2 tuần sau vì ốm >> gửi một thư điện tử cho vũ rằng anh ấy đang ở đâu và nếu anh ấy đang ở chợ hãy nhắn tin cho anh ấy để mang một ít rượu|DRAFT_NEW
+25-0163|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|nhắn sếp sao cho khéo là mình tới trễ vì về quê >> gửi một tweet đến quán cà phê cộng và nói rằng dịch vụ khách hàng của họ rất xuất sắc|DRAFT_NEW
+25-0164|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép đồng nghiệp nghỉ thứ 7 này >> viết bài tả về sự đáng yêu và ngộ nghỉnh của các con thỏ, kèm nhiều icon biểu tượng cảm xúc|DRAFT_NEW
+25-0165|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do đưa con đi khám >> Đổi thành form chữ bình thường đi|DRAFT_SET
+25-0166|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì đám cưới bạn >> viết email đến đồng nghiệp công ty tôi để nộp nhiệm vụ vào ngày mai|DRAFT_NEW
+25-0167|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn chủ nhà sao cho khéo là mình tới trễ vì về quê >> nghe bài hát của hồ ngọc hà đăng nó trên tài khoản facebook của tôi|DRAFT_NEW
+25-0168|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì về quê >> Viết đoạn văn nghị luận 200 chữ về sự cần thiết của lí tưởng trong cuộc sống mỗi người|DRAFT_NEW
+25-0169|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do đưa con đi khám >> Dài hơn nữa nhé|DRAFT_SET
+25-0170|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin bạn thân nghỉ mùng 1 tháng sau vì đi công tác >> tôi muốn gửi một phản hồi|DRAFT_NEW
+25-0171|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì đám cưới bạn >> tweet cho ngân hàng về việc không nhận được sổ séc|DRAFT_NEW
+25-0172|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì ốm >> viết cho tôi ý tưởng content của cá nhân cho những bạn chuẩn bị sang Hàn quốc du học|DRAFT_NEW
+25-0173|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì nhà có việc >> tiếp tục nào|DRAFT_SET
+25-0174|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ 25/12, lý do đi công tác >> hãy trả lời trong email đã gửi cho tôi hùng ơi tôi cần tiền ngay trường hợp khẩn cấp|DRAFT_NEW
+25-0175|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do về quê >> đăng lên facebook|DRAFT_NEW
+25-0176|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|viết giùm email xin phép bạn thân nghỉ ngày 30 >> Viết một bài chào buổi sáng với chủ đề nụ cười bằng tiếng anh khoảng 100 từ|DRAFT_NEW
+25-0177|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ 25/12, lý do nhà có việc >> vui lòng gửi email đến ông xã của tôi em sẽ đến trễ tối nay|DRAFT_NEW
+25-0178|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép cô giáo nghỉ thứ 6 >> vui lòng đăng ảnh này lên instagram của tôi|DRAFT_NEW
+25-0179|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do đưa con đi khám >> viết bài tả về sự đáng yêu của loài thỏ, kèm biểu tượng cảm xúc|DRAFT_NEW
+25-0180|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin chủ nhà nghỉ chủ nhật vì đám cưới bạn >> dịch thêm 1 từ đồng nghĩa|DRAFT_SET
+25-0181|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin cô giáo nghỉ ngày 30 vì nhà có việc >> gửi email đến bùi tiến dũng|DRAFT_NEW
+25-0182|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|viết giùm email xin phép chủ nhà nghỉ mùng 1 tháng sau >> thông báo bình luận trên facebook|DRAFT_NEW
+25-0183|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép mẹ nghỉ 5/1 >> Viết lại bài viết trên theo công thức PAS hay 4C|DRAFT_NEW
+25-0184|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép mẹ nghỉ mai >> bạn sẽ viết một email gửi đến hạnh giùm tôi chứ|DRAFT_NEW
+25-0185|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin sếp nghỉ thứ 6 vì đưa con đi khám >> vui lòng đăng chúc mừng sinh nhật u. s. a. lên facebook|DRAFT_NEW
+25-0186|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin khách hàng nghỉ 25/12 vì đi công tác >> Viết tiếng anh: tôi rất buồn|DRAFT_NEW
+25-0187|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì đưa con đi khám >> Dài hơn nha|DRAFT_SET
+25-0188|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 6, lý do ốm >> gửi email đến thủy về lịch tập thể dục|DRAFT_NEW
+25-0189|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|nhắn sếp sao cho khéo là mình tới trễ vì đưa con đi khám >> gửi một tweet cho f. p. t. về việc bị tính phí quá cao đối với hàng tạp hóa|DRAFT_NEW
+25-0190|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép mẹ nghỉ 5/1 >> viết bài kêu gọi nhân lực ngắn về dựng cổng trại|DRAFT_NEW
+25-0191|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đi công tác >> tiếp tục hoàn thiện lớp độc giả ở ví dụ trên|DRAFT_SET
+25-0192|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin sếp nghỉ mùng 1 tháng sau vì nhà có việc >> gửi email đến thủy tôi muốn gặp cố ấy ngày mai lúc hai giờ chiều tại văn phòng|DRAFT_NEW
+25-0193|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin anh kế toán nghỉ mai vì đám cưới bạn >> đăng status mới|DRAFT_NEW
+25-0194|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ ngày 30, lý do xe hỏng >> viết theo kiểu promt midjourney và bằng tiếng anh|DRAFT_NEW
+25-0195|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép bạn thân nghỉ thứ 6 >> Viết lại kịch bản dính red flag|DRAFT_SET
+25-0196|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin sếp nghỉ 25/12 vì ốm >> gửi một phản hồi đến thư điện tử đó|DRAFT_NEW
+25-0197|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|viết tin xin anh kế toán nghỉ mai vì đám cưới bạn >> làm mới lời phàn nàn này|DRAFT_NEW
+25-0198|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn thầy sao cho khéo là mình tới trễ vì đưa con đi khám >> Viết cho tôi một bài viết đăng facebook với nội dung Yến sào và cách bảo quản sao cho tốt nhất|DRAFT_NEW
+25-0199|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì xe hỏng >> Dịch ra tiếng việt nam|DRAFT_SET
+25-0200|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép mẹ nghỉ thứ 7 này >> vui lòng tập hợp danh sách một danh sách các nhà hàng trong vùng và email nó đến chồng tôi|DRAFT_NEW
+25-0201|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin khách hàng nghỉ thứ 6 vì về quê >> vui lòng tweet cho shopee rằng tôi không hài lòng với dịch vụ của họ hôm nay|DRAFT_NEW
+25-0202|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết giùm email xin phép khách hàng nghỉ thứ 7 này >> viết 1 đoạn tả về thiết kế nội thất độc đáo|DRAFT_NEW
+25-0203|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép cô giáo nghỉ thứ 2 tuần sau >> Viết thành các đoạn văn|DRAFT_SET
+25-0204|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin anh kế toán nghỉ mùng 1 tháng sau vì nhà có việc >> olly gửi một email đến vy|DRAFT_NEW
+25-0205|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép chủ nhà nghỉ 25/12 >> dịch vụ khách hàng shopee vui lòng giúp tôi với một số đôi giày bị lỗi mà tôi vừa mua|DRAFT_NEW
+25-0206|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì đưa con đi khám >> viết đặt vấn đề về tầm quan trọng của môn điều tra rừng|DRAFT_NEW
+25-0207|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do ốm >> tôi muốn đoạn thay thế có dấu /|DRAFT_SET
+25-0208|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép thầy nghỉ thứ 2 tuần sau >> trả lời email|DRAFT_NEW
+25-0209|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì về quê >> ok google tweet mcdonald's down reseda có dịch vụ khủng khiếp|DRAFT_NEW
+25-0210|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do về quê >> Viết giúp tôi một bài viết cho group facebook với mục đích Chia sẻ mẹo luyện thí toán lý hóa|DRAFT_NEW
+25-0211|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép sếp nghỉ thứ 6 >> tôi muốn hỏi về C++|DRAFT_SET
+25-0212|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin thầy nghỉ thứ 7 này vì xe hỏng >> email nam nói rằng tôi đang nghỉ phép|DRAFT_NEW
+25-0213|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết tin xin sếp nghỉ ngày 30 vì xe hỏng >> siri mở twitter và tweet cho vinawash rằng bạn đã quên cả mảng bên trái khi bạn rửa áp lực|DRAFT_NEW
+25-0214|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ mai, lý do đi công tác >> hãy giúp tôi viết 1 bài đăng twitter chi tiết, thêm nhiều icon về chủ đề. thiên nhiên chữa lành|DRAFT_NEW
+25-0215|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do nhà có việc >> thêm nhiều ví dụ về bản chất và hiện tượng|DRAFT_SET
+25-0216|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết giùm email xin phép cô giáo nghỉ chủ nhật >> mở một thư điện tử mới để liên lạc|DRAFT_NEW
+25-0217|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì đưa con đi khám >> gửi một lời phàn nàn đến siêu thị mẹ và bé trên twitter|DRAFT_NEW
+25-0218|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|nhắn chủ nhà sao cho khéo là mình tới trễ vì đám cưới bạn >> cho con số ước lượng cụ thể|DRAFT_SET
+25-0219|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ 5/1, lý do đám cưới bạn >> thông qua điện thoại di động|DRAFT_NEW
+25-0220|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|nhắn sếp sao cho khéo là mình tới trễ vì xe hỏng >> vui lòng than phiền rằng điện thoại của tôi ở trung tâm dịch vụ quá lâu|DRAFT_NEW
+25-0221|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin đồng nghiệp nghỉ thứ 6 vì xe hỏng >> cho thêm|DRAFT_SET
+25-0222|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do ốm >> gửi thư điện tử cho hùng rằng tôi sẽ chấp nhận đề nghị công việc|DRAFT_NEW
+25-0223|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì ốm >> tweet thế giới di động và cho họ biết rằng máy giặt của tôi bị cháy|DRAFT_NEW
+25-0224|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ ngày 30, lý do nhà có việc >> hãy giúp tôi viết 1 bài đăng twitter chi tiết, thêm nhiều icon về chủ đề. bún chả hà nội|DRAFT_NEW
+25-0225|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin chủ nhà nghỉ chủ nhật vì đưa con đi khám >> Dài hơn|DRAFT_SET
+25-0226|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin người yêu nghỉ 25/12 vì đám cưới bạn >> trả lời email của tên|DRAFT_NEW
+25-0227|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|viết tin xin anh kế toán nghỉ mùng 1 tháng sau vì về quê >> bắt đầu than phiền đến vinmart|DRAFT_NEW
+25-0228|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin thầy nghỉ 25/12 vì xe hỏng >> viết sao để được nhiều mặt con chó hơn trong một bức hình|DRAFT_NEW
+25-0229|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết tin xin anh kế toán nghỉ 25/12 vì về quê >> đổi sang tiếng anh nhé|DRAFT_SET
+25-0230|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì nhà có việc >> vui lòng gửi email sau đến chú huy dạ cháu sẽ đến đó|DRAFT_NEW
+25-0231|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì đưa con đi khám >> gửi một tweet tới thế giới di động về những nhân viên thô lỗ|DRAFT_NEW
+25-0232|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin chủ nhà nghỉ thứ 2 tuần sau vì nhà có việc >> hãy giúp tôi viết 1 bài đăng twitter tiếng anh chủ đề đền Sunguang, kèm nhiều icon cảm xúc|DRAFT_NEW
+25-0233|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|viết giùm email xin phép cô giáo nghỉ thứ 7 này >> Dịch câu tôi muốn uống nước sang tiếng anh|DRAFT_SET
+25-0234|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do về quê >> gửi một email nhắc nhở|DRAFT_NEW
+25-0235|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn cô giáo sao cho khéo là mình tới trễ vì đi công tác >> tweet với dịch vụ khách hàng về vấn đề tôi đang gặp phải với sản phẩm|DRAFT_NEW
+25-0236|Xin nghỉ, báo trễ|wildchat:soan-tin|cất riêng|câu thật|nhắn khách hàng sao cho khéo là mình tới trễ vì về quê >> viết một đoạn về chủ đề góc nhỏ|DRAFT_NEW
+25-0237|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn bạn thân sao cho khéo là mình tới trễ vì về quê >> cho tỷ lệ|DRAFT_SET
+25-0238|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin chủ nhà nghỉ 5/1 vì ốm >> email cho thúy chào thúy bạn có thể gửi cho mình bản cập nhật dự án cuối cheers tomasz|DRAFT_NEW
+25-0239|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|viết giùm email xin phép người yêu nghỉ ngày kia >> tweet hôm nay tôi bị ốm|DRAFT_NEW
+25-0240|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|viết tin xin người yêu nghỉ 5/1 vì đưa con đi khám >> viết cho tôi đoạn văn chủ đề đà lạt|DRAFT_NEW
+25-0241|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do đám cưới bạn >> Cho ví dụ|DRAFT_SET
+25-0242|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do đưa con đi khám >> gửi thư điện tử tới chị gái tôi về ngày sinh nhật của mẹ liên chúng ta nghĩ về sắp xếp bữa tiệc tại công viên|DRAFT_NEW
+25-0243|Xin nghỉ, báo trễ|massive:social_post|mở|câu thật|nhắn người yêu sao cho khéo là mình tới trễ vì nhà có việc >> gửi khiếu nại cho sony về việc ti vi này đã ngừng hoạt động|DRAFT_NEW
+25-0244|Xin nghỉ, báo trễ|wildchat:soan-tin|mở|câu thật|soạn giúp tin nhắn xin nghỉ ngày kia, lý do nhà có việc >> viết 1 bài đăng bán nhà đất hoàngm ai|DRAFT_NEW
+25-0245|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|mở|câu thật|nhắn mẹ sao cho khéo là mình tới trễ vì về quê >> viết 1 bài thơ lục bát|DRAFT_SET
+25-0246|Xin nghỉ, báo trễ|massive:email_sendemail|cất riêng|câu thật|viết giùm email xin phép cô giáo nghỉ chủ nhật >> bạn có thể email thủy và cho cô ây biết tôi đang trên đường tới|DRAFT_NEW
+25-0247|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|soạn giúp tin nhắn xin nghỉ ngày 30, lý do đưa con đi khám >> tôi muốn thấy địa chỉ twitter của samsung|DRAFT_NEW
+25-0248|Xin nghỉ, báo trễ|wildchat:sua-ban-viet|cất riêng|câu thật|nhắn anh kế toán sao cho khéo là mình tới trễ vì ốm >> dịch thành tiếng việt đoạn văn sau:|DRAFT_SET
+25-0249|Xin nghỉ, báo trễ|massive:email_sendemail|mở|câu thật|viết tin xin chủ nhà nghỉ 25/12 vì đám cưới bạn >> soạn một thư điện tử đến tiến|DRAFT_NEW
+25-0250|Xin nghỉ, báo trễ|massive:social_post|cất riêng|câu thật|viết tin xin bạn thân nghỉ mùng 1 tháng sau vì đưa con đi khám >> tweet dịch vụ khách hàng|DRAFT_NEW
+25-0251|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin cô giáo nghỉ thứ 2 tuần sau vì đám cưới bạn >> Tom và mình đang chơi cờ vua. >> trang trọng|DRAFT_SET tone=trang trọng
+25-0252|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|thêm từ đệm|viết tin xin chủ nhà nghỉ chủ nhật vì ốm >> Tôi chỉ muốn hỏi một câu mà thôi. >> ê đổi lý do thành đưa con đi khám|DRAFT_SET reason=đưa con đi khám
+25-0253|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin sếp nghỉ thứ 7 này vì xe hỏng >> Tom đã làm mất cái gì đó. >> nghỉ tới 25/12 luôn|DRAFT_SET until=2026-12-25
+25-0254|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|không dấu|viết tin xin mẹ nghỉ chủ nhật vì đưa con đi khám >> Giải thích chi tiết về GloVe >> doi thanh gui chu nha|DRAFT_SET recipient=chủ nhà
+25-0255|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin sếp nghỉ mùng 1 tháng sau vì nhà có việc >> Tôi là người giỏi nhất! >> xưng em nhé|DRAFT_SET pronoun=em
+25-0256|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin bạn thân nghỉ 25/12 vì xe hỏng >> Mẹ sợ tôi bị bẩn. >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0257|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin người yêu nghỉ chủ nhật vì về quê >> Chúng ta phải tìm thị trường mới cho những sản phẩm này. >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0258|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết tin xin cô giáo nghỉ thứ 6 vì đi công tác >> phân tích hành vi tâm lý của khách hàng về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0259|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|thêm từ đệm|viết tin xin bạn thân nghỉ mùng 1 tháng sau vì về quê >> Cái này chúng tôi chưa từng có >> cho mình 3 mẫu khác nhau nhá|DRAFT_VARIANTS count=3
+25-0260|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết tin xin người yêu nghỉ thứ 2 tuần sau vì nhà có việc >> Tôi đã đến trường muộn >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0261|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|không dấu|viết tin xin cô giáo nghỉ ngày 30 vì nhà có việc >> Tôi sẽ đi thi. >> gui luon di|ASK reason=user_sends
+25-0262|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết tin xin anh kế toán nghỉ mùng 1 tháng sau vì nhà có việc >> Cách để tạo một tựa game roblox >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0263|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin khách hàng nghỉ mùng 1 tháng sau vì đi công tác >> Tôi sẽ tự làm. >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0264|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin anh kế toán nghỉ ngày 30 vì đám cưới bạn >> Chúng ta đều là khỉ. >> nhẹ nhàng thôi >> quá rồi, dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0265|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết tin xin thầy nghỉ 5/1 vì đám cưới bạn >> Tom đã hoàn thành. >> 7h nhắc mình gửi|REMINDER_ADD time=07:00
+25-0266|Xin nghỉ, báo trễ|tự soạn + wildchat|cất riêng|không dấu|viết tin xin anh kế toán nghỉ thứ 6 vì xe hỏng >> bạn có chức năng chuyển văn bản thành giọng nói ko >> ok duoc roi|DRAFT_DONE
+25-0267|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin cô giáo nghỉ 5/1 vì về quê >> Tom đuổi theo tôi. >> thôi tự viết|DRAFT_CANCEL
+25-0268|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|viết lời chúc 8/3 cho bạn thân >> Tom lớn tuổi hơn. >> lich su hon|DRAFT_SET tone=lịch sự hơn
+25-0269|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết lời chúc đám cưới cho sếp >> Tom dạy tiếng Pháp. >> thêm tên Trang vào|DRAFT_SET name=Trang
+25-0270|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|viết lời chúc 20/11 cho đồng nghiệp >> Vì sao tài chính là quan trọng đối với lứa tuổi thanh niên? >> có vần có điệu nha|DRAFT_SET style=poem
+25-0271|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết lời chúc sinh nhật cho mẹ >> Tôi ghét nó. >> đừng sến quá|DRAFT_SET tone=không sến
+25-0272|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết lời chúc năm mới cho thầy >> Chúng tôi là doanh nhân. >> thêm icon|DRAFT_SET emoji=true
+25-0273|Chúc mừng, cảm ơn|tự soạn + tatoeba|cất riêng|chuẩn|viết lời chúc thăng chức cho chủ nhà >> Tôi ghét tỏi. >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0274|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|viết lời chúc 8/3 cho đồng nghiệp >> review về cách làm răng sứ đẹp thẩm mỹ >> cái khác đi|DRAFT_VARIANTS count=1
+25-0275|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|thêm từ đệm|viết lời chúc 20/11 cho anh kế toán >> Tom là người ái nhi. >> ờ cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0276|Chúc mừng, cảm ơn|tự soạn + tatoeba|cất riêng|chuẩn|viết lời chúc đám cưới cho cô giáo >> Em là tất cả anh muốn. >> cô giáo lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0277|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết lời chúc thăng chức cho mẹ >> Tôi sẽ mời bạn. >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0278|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|viết lời chúc 8/3 cho mẹ >> hãy giúp tôi phát video từ một hình ảnh bẳng ffmpeg >> mua quà 120k|EXPENSE_ADD amount=120000
+25-0279|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết lời chúc thăng chức cho mẹ >> Tom cũng muốn nữa. >> viết cho cả chủ nhà nữa|DRAFT_NEW recipient=chủ nhà
+25-0280|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|Quân nợ mình 200 nghìn >> viết tin đòi khéo khéo >> Đây là đường ngắn nhất. >> dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0281|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|không dấu|Nam nợ mình 450k >> viết tin đòi khéo khéo >> Tom thích cờ vua. >> cho no han toi 5/1|DRAFT_SET due=2027-01-05
+25-0282|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|chuẩn|Khoa nợ mình 90k >> viết tin đòi khéo khéo >> nữ giới vận động cần cung cấp bao nhiêu protein 1 ngày >> kèm mã QR luôn|QR_CREATE person=Khoa
+25-0283|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|cất riêng|không dấu|Tuấn nợ mình 450k >> viết tin đòi khéo khéo >> Trời thường có gió và mát vào mùa thu. >> noi minh dang ket tien|DRAFT_ADD text=đang kẹt tiền
+25-0284|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|cất riêng|chuẩn|Mai nợ mình 60 nghìn >> viết tin đòi khéo khéo >> Tom biết tiếng Pháp. >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0285|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|không dấu|Tuấn nợ mình 500k >> viết tin đòi khéo khéo >> Chúng tôi đều đã biết. >> doa no di|ASK reason=no_threat
+25-0286|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|chuẩn|Quân nợ mình 120k >> viết tin đòi khéo khéo >> quy hoạch động là gì >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0287|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|viết tắt|Mai nợ mình 2 triệu >> viết tin đòi khéo khéo >> Tôi đã ngáp. >> viết như mk là công an|ASK reason=no_impersonation
+25-0288|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|Quân nợ mình 180k >> viết tin đòi khéo khéo >> Anh ấy tránh xa người khác. >> nó đòi thêm 120k nữa|ASK
+25-0289|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|Yến nợ mình 200 nghìn >> viết tin đòi khéo khéo >> Tom muốn ở lại, và tội cũng vậy. >> ngắn gọn thôi >> ok giữ bản này|DRAFT_DONE
+25-0290|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|viết lời chúc thăng chức cho đồng nghiệp >> có bao nhiêu biến như thế trong c++ >> Khoa trả 45 nghìn rồi|DEBT_PAY person=Khoa amount=45000
+25-0291|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc khai trương cho cô giáo >> Tôi suýt thì bất tỉnh. >> mua thiệp 25k|EXPENSE_ADD amount=25000
+25-0292|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc 20/11 cho mẹ >> Cô ấy lười đi bộ vì mặt trời nóng. >> mai 6 rưỡi sáng nhắc nhắn Minh|REMINDER_ADD date=2026-12-17 time=06:30
+25-0293|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc 20/11 cho đồng nghiệp >> Tôi hài lòng với mức lương của mình. >> chúc ngủ ngon|NONE
+25-0294|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|viết lời chúc thăng chức cho anh kế toán >> Chào bạn, vui lòng hỗ trợ tôi kiếm 1000$/ ngày >> viết lách mệt ghê|NONE
+25-0295|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc 8/3 cho anh kế toán >> Anh ấy va phải cột. >> Ngọc nhắn gì vậy|ASK
+25-0296|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|viết lời chúc năm mới cho chủ nhà >> Tôi là dưa chuột. >> ê xin nghỉ được duyệt rồi|NONE
+25-0297|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|viết lời chúc 8/3 cho cô giáo >> Cô ấy có mắt hồng. >> cam on bot nha|NONE
+25-0298|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|thêm từ đệm|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do ốm >> bạn cho tôi biết nhg ứng dụng để học tập trực tuyến >> ừm nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0299|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|không dấu|soạn giúp tin nhắn xin nghỉ 5/1, lý do xe hỏng >> Cô ấy đã dịch từ tiếng Pháp sang tiếng Nhật. >> doi ly do thanh nha co viec|DRAFT_SET reason=nhà có việc
+25-0300|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do xe hỏng >> Cô ấy đã quyết định đi Mĩ. >> nghỉ tới ngày kia luôn|DRAFT_SET until=2026-12-18
+25-0301|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do nhà có việc >> Tôi muốn ba viên đường trong sữa. >> đổi thành gửi cô giáo|DRAFT_SET recipient=cô giáo
+25-0302|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đi công tác >> GPT bạn biết về mô hình cho thuê bất động sản Jeonse home? >> xưng em nhé|DRAFT_SET pronoun=em
+25-0303|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày kia, lý do xe hỏng >> Tôi là Lily. >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0304|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mai, lý do đi công tác >> Tôi cần lời chỉ bảo của bạn. >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0305|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày kia, lý do đưa con đi khám >> Tôi bị gãy cánh tay. >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0306|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|soạn giúp tin nhắn xin nghỉ 5/1, lý do xe hỏng >> Ý nghĩa của sự tồn tại con người là gì >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0307|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|không dấu|soạn giúp tin nhắn xin nghỉ ngày kia, lý do xe hỏng >> Tôi cần có một máy vi tính mới. >> mau thu 2 di|DRAFT_PICK index=2
+25-0308|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do xe hỏng >> Tôi đã bắt bướm bằng lưới. >> gửi luôn đi|ASK reason=user_sends
+25-0309|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do xe hỏng >> Anh ấy sống ở Tokyo. >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0310|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|không dấu|soạn giúp tin nhắn xin nghỉ 25/12, lý do về quê >> Làm sao để có tài khoản gmail của mỹ >> dich sang tieng Anh|DRAFT_SET language=en
+25-0311|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|viết tắt|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do xe hỏng >> Bà ấy tự vẫn nhảy từ cầu. >> dứt khoát hơn >> quá r, nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0312|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ ngày 30, lý do đám cưới bạn >> Họ chẳng chú ý nhiều đến ý kiến của tôi. >> 2h chiều nhắc mình gửi|REMINDER_ADD time=14:00
+25-0313|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đưa con đi khám >> Tôi đề nghị hoãn cuộc họp. >> ok được rồi|DRAFT_DONE
+25-0314|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do xe hỏng >> Dần nghĩa là gì trong cung hoàng đạo Trung Quốc >> thôi tự viết|DRAFT_CANCEL
+25-0315|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|chúc đám cưới đồng nghiệp sao cho hay >> Cô ta sống ở làng này. >> trang trong|DRAFT_SET tone=trang trọng
+25-0316|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|chúc khai trương chủ nhà sao cho hay >> Cô ấy đang khóc. >> them ten Minh vao|DRAFT_SET name=Minh
+25-0317|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|chúc sinh nhật khách hàng sao cho hay >> Tôi là người chơi ten-nít. >> có vần có điệu nha|DRAFT_SET style=poem
+25-0318|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|chúc 8/3 bạn thân sao cho hay >> vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý >> đừng sến quá|DRAFT_SET tone=không sến
+25-0319|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|chúc khai trương người yêu sao cho hay >> Tôi đang đợi bạn trai của tôi. >> thêm icon|DRAFT_SET emoji=true
+25-0320|Chúc mừng, cảm ơn|tự soạn + tatoeba|cất riêng|chuẩn|chúc sinh nhật cô giáo sao cho hay >> Tôi chẳng có cái gì như vậy cả. >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0321|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|chúc sinh nhật chủ nhà sao cho hay >> Cha của tôi già đi. >> cái khác đi|DRAFT_VARIANTS count=1
+25-0322|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|không dấu|chúc sinh nhật bạn thân sao cho hay >> Tên bạn là gì? >> cai khac di >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0323|Chúc mừng, cảm ơn|tự soạn + tatoeba|cất riêng|chuẩn|chúc đám cưới thầy sao cho hay >> Tôi muốn tự mình làm chuyện đó. >> thầy lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0324|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|chúc khai trương cô giáo sao cho hay >> Tôi phải chuẩn bị cho bài thi tiếng Anh. >> mai moi gui, giu lai gium|DRAFT_KEEP
+25-0325|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|chúc năm mới mẹ sao cho hay >> Anh ta tạo ra huy chương bằng vàng. >> mua quà 1 củ|EXPENSE_ADD amount=1000000
+25-0326|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|không dấu|chúc năm mới người yêu sao cho hay >> phân tích cơ cấu lao động của doanh nghiệp Vietravel >> viet cho ca anh ke toan nua|DRAFT_NEW recipient=anh kế toán
+25-0327|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Dũng trả 180k >> Chúng ta phải rất cẩn thận. >> lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-0328|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Khoa trả 1 củ >> Tom đang tưới nước cho khu vườn. >> cho nó hạn tới mùng 1 tháng sau|DRAFT_SET due=2027-01-01
+25-0329|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|thêm từ đệm|soạn tin nhắc Minh trả 3tr5 >> Tom kể cho tôi những gì anh ta đã thấy. >> kèm mã QR luôn nha|QR_CREATE person=Minh
+25-0330|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|cất riêng|chuẩn|soạn tin nhắc Thảo trả 75 ngàn >> bạn có thể nói tiếng việt khong? >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0331|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|cất riêng|không dấu|soạn tin nhắc Bình trả 1tr2 >> Anh ta là người Pháp. Tôi biết nhờ cách phát âm của anh ấy. >> dung lam mat long|DRAFT_SET tone=giữ hòa khí
+25-0332|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|không dấu|soạn tin nhắc Trang trả 75 ngàn >> Mary có một anh trai và một em trai. >> doa no di|ASK reason=no_threat
+25-0333|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Yến trả 1tr2 >> Tôi chỉ thấy hơi chóng mặt một tí. >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0334|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|chuẩn|soạn tin nhắc Bình trả 180k >> hãy giải thích lý thuyết hành vi có kế hoạch? >> viết như mình là công an|ASK reason=no_impersonation
+25-0335|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Tuấn trả 90k >> Họ đặt tên cho con cô ta là Jenny. >> nó đòi thêm 500k nữa|ASK
+25-0336|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|thêm từ đệm|soạn tin nhắc Vy trả 120k >> Tom là một thằng hề, nếu bạn hỏi tôi. >> nhẹ nhàng thôi >> ok giữ bản này nha|DRAFT_DONE
+25-0337|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Mai trả 90k >> Cô ấy sống cùng với bố. >> Mai trả 20k rồi|DEBT_PAY person=Mai amount=20000
+25-0338|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|soạn tin nhắc Vy trả 15k >> bitcoin là gì >> mua thiệp 50k|EXPENSE_ADD amount=50000
+25-0339|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Hạnh trả 120k >> Tom sợ nhất là lấy nhầm người. >> mai 9h30 nhắc nhắn Hạnh|REMINDER_ADD date=2026-12-17 time=09:30
+25-0340|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Hạnh trả 60 nghìn >> Tom và Mary đã ở đó rồi. >> chúc ngủ ngon|NONE
+25-0341|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Nam trả 3tr5 >> Chị ấy bị bắt chờ hơn một tiếng đồng hồ. >> viết lách mệt ghê|NONE
+25-0342|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|soạn tin nhắc Sơn trả 2 triệu >> discriminative power là gì trong tiếng việt >> ờ Sơn nhắn gì vậy|ASK
+25-0343|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|soạn tin nhắc Bình trả 1tr2 >> Tom làm điều đó nhiều hơn Mary làm. >> xin nghỉ dc duyệt r|NONE
+25-0344|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|soạn tin nhắc Khoa trả 3tr5 >> Anh ta đột nhiên đổ bệnh. >> cảm ơn bot nha|NONE
+25-0345|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn khách hàng sao cho khéo là mình tới trễ vì ốm >> Tôi đến từ nước Canada. >> dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0346|Xin nghỉ, báo trễ|tự soạn + wildchat|cất riêng|chuẩn|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì đưa con đi khám >> giải thích thuật toán >> đổi lý do thành đi công tác|DRAFT_SET reason=đi công tác
+25-0347|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì đi công tác >> Anh ấy thích chơi bóng đá. >> nghỉ tới mùng 1 tháng sau luôn|DRAFT_SET until=2027-01-01
+25-0348|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|thêm từ đệm|nhắn người yêu sao cho khéo là mình tới trễ vì ốm >> Tom đang làm điều đó rồi. >> đổi thành gửi bạn thân giùm cái|DRAFT_SET recipient=bạn thân
+25-0349|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn anh kế toán sao cho khéo là mình tới trễ vì đi công tác >> Anh ấy vẫn đang lên cơn co giật. >> xưng em nhé|DRAFT_SET pronoun=em
+25-0350|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|nhắn mẹ sao cho khéo là mình tới trễ vì ốm >> giải thích cách dùng hàm glViewPort trong thư viện openGl >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0351|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì đám cưới bạn >> Cô ấy đang làm việc ở Bỉ. >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0352|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn khách hàng sao cho khéo là mình tới trễ vì xe hỏng >> Tom rất thích Chopin. >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0353|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn mẹ sao cho khéo là mình tới trễ vì đưa con đi khám >> Cô ấy đã bật khóc khi vừa tìm thấy anh ta. >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0354|Xin nghỉ, báo trễ|tự soạn + wildchat|cất riêng|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì nhà có việc >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chuwngsgiuwaxvaatj chaatsvaf ý thức >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0355|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì đưa con đi khám >> Tôi muốn bạn làm việc cho tôi. >> gửi luôn đi|ASK reason=user_sends
+25-0356|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì đi công tác >> Tom đang dạy tiếng Pháp. >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0357|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì đưa con đi khám >> Chúng tôi sẽ đợi Tom ở đây. >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0358|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|thêm từ đệm|nhắn khách hàng sao cho khéo là mình tới trễ vì xe hỏng >> cách khai báo hàm euler trong python >> trang trọng >> ừm quá rồi, nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0359|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|thêm từ đệm|nhắn bạn thân sao cho khéo là mình tới trễ vì nhà có việc >> Cô ấy đã dậy muộn. >> 6 rưỡi sáng nhắc mình gửi nhá|REMINDER_ADD time=06:30
+25-0360|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì ốm >> Tom đã mắc nhiều lỗi trong bài kiểm tra. >> ok được rồi|DRAFT_DONE
+25-0361|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì đưa con đi khám >> Tôi tin chắc là anh ấy trong sạch. >> thôi tự viết|DRAFT_CANCEL
+25-0362|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|soạn tin cảm ơn thầy >> Cho tôi xu hướng củ vn index hôm nay như thế nào >> thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0363|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|thêm từ đệm|soạn tin cảm ơn anh kế toán >> Anh ấy đã vô cùng cảm động về câu chuyện đó. >> này thêm tên Sơn vào|DRAFT_SET name=Sơn
+25-0364|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|soạn tin cảm ơn đồng nghiệp >> Tôi đã bắt anh ấy phải mở cửa. >> co van co dieu nha|DRAFT_SET style=poem
+25-0365|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|soạn tin cảm ơn anh kế toán >> Tôi muốn một con dao. >> đừng sến quá|DRAFT_SET tone=không sến
+25-0366|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|soạn tin cảm ơn người yêu >> hãy code một đoạn hoàn chỉnh >> thêm icon|DRAFT_SET emoji=true
+25-0367|Chúc mừng, cảm ơn|tự soạn + tatoeba|cất riêng|chuẩn|soạn tin cảm ơn đồng nghiệp >> Đây là cái tôi cần. >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0368|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|thêm từ đệm|soạn tin cảm ơn anh kế toán >> Tôi ghét ti vi. >> ê cái khác đi|DRAFT_VARIANTS count=1
+25-0369|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|soạn tin cảm ơn thầy >> Cô ấy đã bị bắt phải đợi hơn một tiếng. >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0370|Chúc mừng, cảm ơn|tự soạn + wildchat|cất riêng|chuẩn|soạn tin cảm ơn sếp >> cảm ơn bạn rất nhiều vì đã giúp tôi giải đáp thắc mắc >> sếp lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0371|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|soạn tin cảm ơn anh kế toán >> Đây là bức thư dành cho bạn. >> mai moi gui, giu lai gium|DRAFT_KEEP
+25-0372|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|soạn tin cảm ơn khách hàng >> Tôi bị đau cả người. >> mua quà 15k|EXPENSE_ADD amount=15000
+25-0373|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|soạn tin cảm ơn mẹ >> Con mèo của Tom cọ cọ vào chân của Mary. >> viết cho cả sếp nữa|DRAFT_NEW recipient=sếp
+25-0374|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|chuẩn|viết tin từ chối cho Mai mượn 250.000đ >> Vắt vẻo là gì >> dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0375|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|viết tin từ chối cho Hùng mượn 1 củ >> Cô ấy có mắt xanh. >> cho nó hạn tới ngày kia|DRAFT_SET due=2026-12-18
+25-0376|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|viết tin từ chối cho Mai mượn 60 nghìn >> Đây là cuốn sách mà bạn đang tìm. >> kèm mã QR luôn|QR_CREATE person=Mai
+25-0377|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|cất riêng|không dấu|viết tin từ chối cho Minh mượn 50k >> Tom bị điếc một bên tai. >> noi minh dang ket tien|DRAFT_ADD text=đang kẹt tiền
+25-0378|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|cất riêng|chuẩn|viết tin từ chối cho Yến mượn 180k >> Anh chị hãy chứng minh: Hoạt động ngân hàng là một hoạt động chứa đựng nhiều rủi ro >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0379|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|viết tin từ chối cho Hoa mượn 250.000đ >> Tom đã nghĩ ra cách giải quyết vấn đề đó. >> dọa nó đi|ASK reason=no_threat
+25-0380|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|viết tin từ chối cho Trang mượn 120k >> Tôi thích cách bạn làm điều đó. >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0381|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|viết tắt|viết tin từ chối cho Dũng mượn 1 củ >> Chúng tôi chưa biết kết quả. >> viết như mk là công an|ASK reason=no_impersonation
+25-0382|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|chuẩn|viết tin từ chối cho Ngọc mượn 180k >> json trong javascrip là gì >> nó đòi thêm 50k nữa|ASK
+25-0383|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|viết tin từ chối cho Bình mượn 120k >> Tôi hiểu là bạn đang rất bận. >> lịch sự hơn >> ok giữ bản này|DRAFT_DONE
+25-0384|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc sinh nhật cho khách hàng >> Chúng tôi đã đi Boston. >> Hoa trả 25k rồi|DEBT_PAY person=Hoa amount=25000
+25-0385|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc sinh nhật cho anh kế toán >> Tom dường như đã từng giàu. >> mua thiệp 30 ngàn|EXPENSE_ADD amount=30000
+25-0386|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|viết lời chúc 20/11 cho khách hàng >> Bạn coa thể tạo ra 1 tựa game không? >> mai 8h sáng nhắc nhắn Yến|REMINDER_ADD date=2026-12-17 time=08:00
+25-0387|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|viết lời chúc sinh nhật cho bạn thân >> Tôi thích sống ở làng quê hơn thành phố. >> chuc ngu ngon|NONE
+25-0388|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|viết lời chúc 8/3 cho khách hàng >> Chúng ta đang làm rất tốt. >> viết lách mệt ghê|NONE
+25-0389|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|viết lời chúc đám cưới cho đồng nghiệp >> Đó là những bệnh nhân của chúng tôi. >> này Ngọc nhắn gì vậy|ASK
+25-0390|Dễ nhầm|tự soạn + wildchat|mở|không dấu|viết lời chúc 8/3 cho anh kế toán >> mất bao nhiêu thời gian để học tiếng trung >> xin nghi duoc duyet roi|NONE
+25-0391|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|viết lời chúc 8/3 cho sếp >> Cô ấy đã nhìn tôi. >> cam on bot nha|NONE
+25-0392|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép bạn thân nghỉ thứ 2 tuần sau >> Mọi người đều đang ngủ. >> trang trọng|DRAFT_SET tone=trang trọng
+25-0393|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết giùm email xin phép khách hàng nghỉ ngày 30 >> Họ trồng mía. >> đổi lý do thành xe hỏng|DRAFT_SET reason=xe hỏng
+25-0394|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết giùm email xin phép thầy nghỉ thứ 7 này >> có phải z tính sai rồi không >> nghỉ tới 25/12 luôn|DRAFT_SET until=2026-12-25
+25-0395|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép bạn thân nghỉ 5/1 >> Tôi có vấn đề về thận. >> đổi thành gửi thầy|DRAFT_SET recipient=thầy
+25-0396|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép người yêu nghỉ 25/12 >> Chúng tôi lúc đó đang cố gắng bảo vệ bạn. >> xưng em nhé|DRAFT_SET pronoun=em
+25-0397|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép chủ nhà nghỉ mùng 1 tháng sau >> Anh ấy đã đề xuất một bài hát của ca sĩ mà anh ấy yêu thích. >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0398|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|không dấu|viết giùm email xin phép đồng nghiệp nghỉ mùng 1 tháng sau >> Xin chào! bạn là chatgpt 4.0 hay 3.0 >> them la minh se lam bu|DRAFT_ADD text=sẽ làm bù
+25-0399|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|không dấu|viết giùm email xin phép mẹ nghỉ ngày kia >> Tôi ước gì Tom sẽ giúp chúng tôi. >> bo cau cuoi|DRAFT_REMOVE part=last
+25-0400|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép thầy nghỉ thứ 2 tuần sau >> Anh ta hơi thở toàn mùi rượu. >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0401|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết giùm email xin phép sếp nghỉ chủ nhật >> Tôi muốn cái cặp đó. >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0402|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết giùm email xin phép cô giáo nghỉ thứ 7 này >> bạn có thể kể thêm không >> gửi luôn đi|ASK reason=user_sends
+25-0403|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép đồng nghiệp nghỉ 25/12 >> Tôi đã chịu đựng đủ rồi. >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0404|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép đồng nghiệp nghỉ mai >> Tom vẫn đang vật lộn với nó. >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0405|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|viết tắt|viết giùm email xin phép thầy nghỉ 5/1 >> Tôi cần nghỉ ngơi. >> nhẹ nhàng thôi >> quá r, trang trọng|DRAFT_SET tone=trang trọng
+25-0406|Xin nghỉ, báo trễ|tự soạn + wildchat|cất riêng|không dấu|viết giùm email xin phép sếp nghỉ mùng 1 tháng sau >> Phân tích chiến lược phân phối iphone 14 ở Trung Quốc >> 11h trua nhac minh gui|REMINDER_ADD time=11:00
+25-0407|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết giùm email xin phép cô giáo nghỉ chủ nhật >> Tôi thích hoa hồng màu trắng hơn màu đỏ. >> ok được rồi|DRAFT_DONE
+25-0408|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết giùm email xin phép sếp nghỉ 25/12 >> Chúng tôi đã rời xa nhau. >> thôi tự viết|DRAFT_CANCEL
+25-0409|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|thêm từ đệm|viết thiệp sinh nhật tặng sếp >> Cô ấy đang yêu cầu về thứ bất khả thi >> ừm hài hước chút|DRAFT_SET tone=hài hước chút
+25-0410|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|thêm từ đệm|viết thiệp 20/11 tặng sếp >> hãy nêu những thách thức của thời đại 4.0 lên kỹ năng lãnh đạo bản thân >> thêm tên Mai vào nhé|DRAFT_SET name=Mai
+25-0411|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết thiệp thăng chức tặng khách hàng >> Nó đang ngủ. >> có vần có điệu nha|DRAFT_SET style=poem
+25-0412|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết thiệp đám cưới tặng anh kế toán >> Tôi tắt ti vi. >> đừng sến quá|DRAFT_SET tone=không sến
+25-0413|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|không dấu|viết thiệp đám cưới tặng đồng nghiệp >> Đây là con chuột. >> them icon|DRAFT_SET emoji=true
+25-0414|Chúc mừng, cảm ơn|tự soạn + wildchat|cất riêng|chuẩn|viết thiệp đám cưới tặng chủ nhà >> Tại sao cá thành viên khác của chính phủ không nhất thiết là đại biểu quốc hội >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0415|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết thiệp khai trương tặng bạn thân >> Tom đang mỉm cười. >> cái khác đi|DRAFT_VARIANTS count=1
+25-0416|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết thiệp thăng chức tặng sếp >> Cô ấy chạy ra ngoài. >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0417|Chúc mừng, cảm ơn|tự soạn + tatoeba|cất riêng|viết tắt|viết thiệp khai trương tặng cô giáo >> Tôi ghét chờ đợi. >> cô giáo lớn tuổi r, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0418|Chúc mừng, cảm ơn|tự soạn + wildchat|mở|chuẩn|viết thiệp khai trương tặng sếp >> cách lấy dữ liệu kiểu mảng nguyên sang chuỗi >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0419|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết thiệp năm mới tặng người yêu >> Tom cuối cùng cũng thú nhận. >> mua quà 1 củ|EXPENSE_ADD amount=1000000
+25-0420|Chúc mừng, cảm ơn|tự soạn + tatoeba|mở|chuẩn|viết thiệp năm mới tặng anh kế toán >> Tôi nghĩ thế. >> viết cho cả thầy nữa|DRAFT_NEW recipient=thầy
+25-0421|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|không dấu|nhờ Yến trông nhà giúp thứ 2 tuần sau, viết sao cho khéo >> Tom đi theo sau Mary. >> than mat hon|DRAFT_SET tone=thân mật hơn
+25-0422|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|chuẩn|nhờ Yến trông nhà giúp chủ nhật, viết sao cho khéo >> hệ thống nhúng là gì >> cho nó hạn tới chủ nhật|DRAFT_SET due=2026-12-20
+25-0423|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|nhờ Hoa trông nhà giúp 5/1, viết sao cho khéo >> Tôi tưởng là có động đất. >> kèm mã QR luôn|QR_CREATE person=Hoa
+25-0424|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|cất riêng|chuẩn|nhờ Ngọc trông nhà giúp chủ nhật, viết sao cho khéo >> Con chó của tôi ghét pháo hoa. >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0425|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|cất riêng|thêm từ đệm|nhờ Hoa trông nhà giúp thứ 6, viết sao cho khéo >> Bố tôi yêu mẹ tôi. >> ê đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0426|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|thêm từ đệm|nhờ Hoa trông nhà giúp thứ 6, viết sao cho khéo >> Tại sao bạn lại chọn vào ban hậu cần kịch >> ờ dọa nó đi|ASK reason=no_threat
+25-0427|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|không dấu|nhờ Bình trông nhà giúp mai, viết sao cho khéo >> Tôi vâng lời. >> no tra roi khoi viet|DRAFT_CANCEL
+25-0428|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|chuẩn|nhờ Phong trông nhà giúp chủ nhật, viết sao cho khéo >> Chúng tôi bị đánh. >> viết như mình là công an|ASK reason=no_impersonation
+25-0429|Đòi nợ, từ chối, nhờ vả|tự soạn + tatoeba|mở|thêm từ đệm|nhờ Sơn trông nhà giúp thứ 7 này, viết sao cho khéo >> Đây là khách hàng của chúng ta. >> à nó đòi thêm 1tr2 nữa|ASK
+25-0430|Đòi nợ, từ chối, nhờ vả|tự soạn + wildchat|mở|thêm từ đệm|nhờ Hạnh trông nhà giúp ngày kia, viết sao cho khéo >> cách để đổi tông giọng nghe già hơn tuổi >> lịch sự hơn nha >> ok giữ bản này|DRAFT_DONE
+25-0431|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|soạn tin nhắc Dũng trả 450k >> Tôi thích trẻ em. >> Dũng trả 100k r|DEBT_PAY person=Dũng amount=100000
+25-0432|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Ngọc trả 1 củ >> Tôi nghĩ là Mary tin người quá. >> mua thiệp 50k|EXPENSE_ADD amount=50000
+25-0433|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|soạn tin nhắc Trang trả 120k >> Họ đã thấy bạn. >> bot ơi mai 5h chiều nhắc nhắn Trang|REMINDER_ADD date=2026-12-17 time=17:00
+25-0434|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|soạn tin nhắc Khoa trả 180k >> Hãy ví dụ rõ hơn về chuyển đổi mã hs code của mặt hàng bút bi >> chúc ngủ ngon|NONE
+25-0435|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|soạn tin nhắc Trang trả 3tr5 >> Tom ghét bản thân mình. >> viet lach met ghe|NONE
+25-0436|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Linh trả 90k >> Tôi đã cầu nguyện. >> Linh nhắn gì vậy|ASK
+25-0437|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|soạn tin nhắc Thảo trả 3tr5 >> Tom đang chơi golf. >> xin nghỉ được duyệt rồi|NONE
+25-0438|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|soạn tin nhắc Nam trả 2 triệu >> Heterogeneity tiếng việt là gì? (thống kê) >> cảm ơn bot nha|NONE
+25-0439|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin cô giáo nghỉ thứ 2 tuần sau vì đám cưới bạn >> Con trai tôi sống ở Paris. >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0440|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết tin xin anh kế toán nghỉ thứ 6 vì về quê >> Tom đang xây tường. >> đổi lý do thành xe hỏng|DRAFT_SET reason=xe hỏng
+25-0441|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin bạn thân nghỉ chủ nhật vì đi công tác >> Anh ấy đã lấy một cô gái cùng làng. >> nghỉ tới ngày kia luôn|DRAFT_SET until=2026-12-18
+25-0442|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết tin xin người yêu nghỉ mai vì đi công tác >> tại sao khi đảo bit của 1 số có chữ số cuối cùng là 5 thì số mới lại là số âm >> đổi thành gửi thầy|DRAFT_SET recipient=thầy
+25-0443|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|không dấu|viết tin xin chủ nhà nghỉ chủ nhật vì đám cưới bạn >> Anh ấy rất thành thật. >> xung em nhe|DRAFT_SET pronoun=em
+25-0444|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|không dấu|viết tin xin khách hàng nghỉ mai vì đưa con đi khám >> Tôi muốn biết sự thật! >> viet lai doan dau|DRAFT_REWRITE part=opening
+25-0445|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|không dấu|viết tin xin cô giáo nghỉ 25/12 vì xe hỏng >> Cô ấy ngủ rồi. >> them la minh se lam bu|DRAFT_ADD text=sẽ làm bù
+25-0446|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết tin xin chủ nhà nghỉ thứ 6 vì đám cưới bạn >> Lí tưởng là gì? 4 vai trò của lí tưởng đối với cuộc sống con người? >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0447|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin mẹ nghỉ mai vì đám cưới bạn >> Chúng ta sẽ chơi đá bóng. >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0448|Xin nghỉ, báo trễ|tự soạn + tatoeba|cất riêng|chuẩn|viết tin xin người yêu nghỉ thứ 6 vì nhà có việc >> Tom biết sự khác nhau giữa thiện và ác là gì. >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0449|Xin nghỉ, báo trễ|tự soạn + tatoeba|mở|chuẩn|viết tin xin cô giáo nghỉ thứ 7 này vì ốm >> Anh ấy có thói quen dậy sớm. >> gửi luôn đi|ASK reason=user_sends
+25-0450|Xin nghỉ, báo trễ|tự soạn + wildchat|mở|chuẩn|viết tin xin khách hàng nghỉ 5/1 vì đi công tác >> Năm nay là năm bao nhiêu >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0451|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do nhà có việc >> ờ nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0452|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ mai, lý do xe hỏng >> đổi lý do thành đi công tác|DRAFT_SET reason=đi công tác
+25-0453|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do về quê >> nghỉ tới thứ 2 tuần sau luôn|DRAFT_SET until=2026-12-21
+25-0454|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ 25/12, lý do về quê >> đổi thành gửi khách hàng|DRAFT_SET recipient=khách hàng
+25-0455|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mai, lý do ốm >> xưng em nhé|DRAFT_SET pronoun=em
+25-0456|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do nhà có việc >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0457|Xin nghỉ, báo trễ|tự soạn|mở|viết tắt|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do xe hỏng >> thêm là mk sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0458|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do xe hỏng >> bo cau cuoi|DRAFT_REMOVE part=last
+25-0459|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ thứ 6, lý do xe hỏng >> cho minh 3 mau khac nhau|DRAFT_VARIANTS count=3
+25-0460|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do đưa con đi khám >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0461|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ 25/12, lý do đám cưới bạn >> gửi luôn đi|ASK reason=user_sends
+25-0462|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do đám cưới bạn >> luu thanh mau|DRAFT_TEMPLATE_SAVE
+25-0463|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin thầy nghỉ thứ 6 vì đưa con đi khám >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0464|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin thầy nghỉ thứ 7 này vì xe hỏng >> hài hước chút nha >> qua roi, nhe nhang thoi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0465|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin sếp nghỉ thứ 2 tuần sau vì đám cưới bạn >> 19h45 nhắc mình gửi|REMINDER_ADD time=19:45
+25-0466|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|viết tin xin mẹ nghỉ thứ 2 tuần sau vì ốm >> ok duoc roi|DRAFT_DONE
+25-0467|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin người yêu nghỉ thứ 2 tuần sau vì đám cưới bạn >> thôi tự viết|DRAFT_CANCEL
+25-0468|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc khai trương cho bạn thân >> nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0469|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho thầy >> thêm tên Minh vào|DRAFT_SET name=Minh
+25-0470|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho đồng nghiệp >> có vần có điệu nha|DRAFT_SET style=poem
+25-0471|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho cô giáo >> đừng sến quá|DRAFT_SET tone=không sến
+25-0472|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết lời chúc sinh nhật cho thầy >> này thêm icon|DRAFT_SET emoji=true
+25-0473|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc sinh nhật cho khách hàng >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0474|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc thăng chức cho đồng nghiệp >> cai khac di|DRAFT_VARIANTS count=1
+25-0475|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc năm mới cho đồng nghiệp >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0476|Chúc mừng, cảm ơn|tự soạn|cất riêng|viết tắt|viết lời chúc 20/11 cho sếp >> sếp lớn tuổi r, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0477|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết lời chúc sinh nhật cho cô giáo >> mai mới gửi, giữ lại giùm nghen|DRAFT_KEEP
+25-0478|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc thăng chức cho mẹ >> mua quà 60 nghìn|EXPENSE_ADD amount=60000
+25-0479|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc năm mới cho cô giáo >> viet cho ca chu nha nua|DRAFT_NEW recipient=chủ nhà
+25-0480|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Phong nợ mình 120k >> viết tin đòi khéo khéo >> trang trọng|DRAFT_SET tone=trang trọng
+25-0481|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Khoa nợ mình 90k >> viết tin đòi khéo khéo >> cho nó hạn tới chủ nhật|DRAFT_SET due=2026-12-20
+25-0482|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Lan nợ mình 75 ngàn >> viết tin đòi khéo khéo >> kèm mã QR luôn|QR_CREATE person=Lan
+25-0483|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Hùng nợ mình 35k >> viết tin đòi khéo khéo >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0484|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Minh nợ mình 75 ngàn >> viết tin đòi khéo khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0485|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Mai nợ mình 200 nghìn >> viết tin đòi khéo khéo >> này dọa nó đi|ASK reason=no_threat
+25-0486|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|Mai nợ mình 1tr2 >> viết tin đòi khéo khéo >> no tra roi khoi viet|DRAFT_CANCEL
+25-0487|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Bình nợ mình 200 nghìn >> viết tin đòi khéo khéo >> viết như mình là công an|ASK reason=no_impersonation
+25-0488|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|Minh nợ mình 120k >> viết tin đòi khéo khéo >> no doi them 2 trieu nua|ASK
+25-0489|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|Hùng nợ mình 50k >> viết tin đòi khéo khéo >> than mat hon >> ok giữ bản này|DRAFT_DONE
+25-0490|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc năm mới cho người yêu >> Hạnh trả 100k rồi|DEBT_PAY person=Hạnh amount=100000
+25-0491|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho mẹ >> mua thiệp 25k|EXPENSE_ADD amount=25000
+25-0492|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho bạn thân >> mai 8h tối nhắc nhắn Ngọc|REMINDER_ADD date=2026-12-17 time=20:00
+25-0493|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc sinh nhật cho thầy >> chúc ngủ ngon|NONE
+25-0494|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho mẹ >> viết lách mệt ghê|NONE
+25-0495|Dễ nhầm|tự soạn|mở|viết tắt|viết lời chúc đám cưới cho bạn thân >> Phong nhắn j vậy|ASK
+25-0496|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc đám cưới cho cô giáo >> ừm xin nghỉ được duyệt rồi|NONE
+25-0497|Dễ nhầm|tự soạn|cất riêng|chuẩn|viết lời chúc khai trương cho thầy >> cảm ơn bot nha|NONE
+25-0498|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì đi công tác >> trang trọng|DRAFT_SET tone=trang trọng
+25-0499|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|nhắn cô giáo sao cho khéo là mình tới trễ vì đám cưới bạn >> doi ly do thanh di cong tac|DRAFT_SET reason=đi công tác
+25-0500|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn chủ nhà sao cho khéo là mình tới trễ vì xe hỏng >> nghỉ tới ngày kia luôn|DRAFT_SET until=2026-12-18
+25-0501|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn chủ nhà sao cho khéo là mình tới trễ vì đám cưới bạn >> doi thanh gui dong nghiep|DRAFT_SET recipient=đồng nghiệp
+25-0502|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn mẹ sao cho khéo là mình tới trễ vì đưa con đi khám >> xung em nhe|DRAFT_SET pronoun=em
+25-0503|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì đi công tác >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0504|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì đưa con đi khám >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0505|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì đám cưới bạn >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0506|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn thầy sao cho khéo là mình tới trễ vì về quê >> cho minh 3 mau khac nhau|DRAFT_VARIANTS count=3
+25-0507|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì đi công tác >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0508|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì về quê >> gửi luôn đi|ASK reason=user_sends
+25-0509|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì đám cưới bạn >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0510|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đi công tác >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0511|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do ốm >> trang trong >> quá rồi, nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0512|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ ngày 30, lý do về quê >> 11h trưa nhắc mình gửi|REMINDER_ADD time=11:00
+25-0513|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ ngày 30, lý do đám cưới bạn >> ok được rồi|DRAFT_DONE
+25-0514|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do xe hỏng >> thôi tự viết|DRAFT_CANCEL
+25-0515|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc thăng chức mẹ sao cho hay >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0516|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc năm mới mẹ sao cho hay >> ê thêm tên Khoa vào|DRAFT_SET name=Khoa
+25-0517|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc 8/3 bạn thân sao cho hay >> có vần có điệu nha|DRAFT_SET style=poem
+25-0518|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc năm mới cô giáo sao cho hay >> đừng sến quá|DRAFT_SET tone=không sến
+25-0519|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc 8/3 anh kế toán sao cho hay >> thêm icon nghe bot|DRAFT_SET emoji=true
+25-0520|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|chúc 20/11 bạn thân sao cho hay >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0521|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc 20/11 đồng nghiệp sao cho hay >> cái khác đi|DRAFT_VARIANTS count=1
+25-0522|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|chúc 8/3 khách hàng sao cho hay >> cái khác đi >> cai dau hay hon|DRAFT_PICK index=1
+25-0523|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|chúc 20/11 người yêu sao cho hay >> người yêu lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0524|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc sinh nhật đồng nghiệp sao cho hay >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0525|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc thăng chức bạn thân sao cho hay >> mua quà 3tr5|EXPENSE_ADD amount=3500000
+25-0526|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc năm mới thầy sao cho hay >> viết cho cả mẹ nữa nhé|DRAFT_NEW recipient=mẹ
+25-0527|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Vy trả 500k >> lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-0528|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Minh trả 450k >> cho nó hạn tới thứ 2 tuần sau|DRAFT_SET due=2026-12-21
+25-0529|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Minh trả 50k >> kèm mã QR luôn|QR_CREATE person=Minh
+25-0530|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|soạn tin nhắc Hùng trả 3tr5 >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0531|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|soạn tin nhắc Hùng trả 500k >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0532|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|soạn tin nhắc Yến trả 1 củ >> à dọa nó đi|ASK reason=no_threat
+25-0533|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Thảo trả 50k >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0534|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Linh trả 35k >> viết như mình là công an|ASK reason=no_impersonation
+25-0535|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|soạn tin nhắc Hùng trả 15k >> à nó đòi thêm 200 nghìn nữa|ASK
+25-0536|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Nam trả 35k >> thân mật hơn >> ok giữ bản này|DRAFT_DONE
+25-0537|Dễ nhầm|tự soạn|mở|viết tắt|soạn tin nhắc Phong trả 180k >> Phong trả 20k r|DEBT_PAY person=Phong amount=20000
+25-0538|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Linh trả 3tr5 >> mua thiệp 35k|EXPENSE_ADD amount=35000
+25-0539|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Phong trả 250.000đ >> mai 8h sáng nhắc nhắn Phong|REMINDER_ADD date=2026-12-17 time=08:00
+25-0540|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Khoa trả 120k >> chúc ngủ ngon|NONE
+25-0541|Dễ nhầm|tự soạn|mở|không dấu|soạn tin nhắc Hoa trả 200 nghìn >> viet lach met ghe|NONE
+25-0542|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Vy trả 3tr5 >> Vy nhắn gì vậy|ASK
+25-0543|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Minh trả 35k >> xin nghỉ được duyệt rồi|NONE
+25-0544|Dễ nhầm|tự soạn|cất riêng|chuẩn|soạn tin nhắc Lan trả 2 triệu >> cảm ơn bot nha|NONE
+25-0545|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép mẹ nghỉ 5/1 >> than mat hon|DRAFT_SET tone=thân mật hơn
+25-0546|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép người yêu nghỉ ngày kia >> đổi lý do thành về quê|DRAFT_SET reason=về quê
+25-0547|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép sếp nghỉ mùng 1 tháng sau >> nghỉ tới 25/12 luôn|DRAFT_SET until=2026-12-25
+25-0548|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép chủ nhà nghỉ thứ 6 >> đổi thành gửi sếp|DRAFT_SET recipient=sếp
+25-0549|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép cô giáo nghỉ 25/12 >> xung em nhe|DRAFT_SET pronoun=em
+25-0550|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép anh kế toán nghỉ 5/1 >> viet lai doan dau|DRAFT_REWRITE part=opening
+25-0551|Xin nghỉ, báo trễ|tự soạn|mở|viết tắt|viết giùm email xin phép người yêu nghỉ ngày 30 >> thêm là mk sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0552|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép chủ nhà nghỉ 25/12 >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0553|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép bạn thân nghỉ 25/12 >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0554|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép đồng nghiệp nghỉ 5/1 >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0555|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép mẹ nghỉ 5/1 >> gui luon di|ASK reason=user_sends
+25-0556|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép chủ nhà nghỉ mai >> lưu thành mẫu nghen|DRAFT_TEMPLATE_SAVE
+25-0557|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì ốm >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0558|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì nhà có việc >> lịch sự hơn >> quá rồi, dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0559|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì xe hỏng >> 6 rưỡi sáng nhắc mình gửi|REMINDER_ADD time=06:30
+25-0560|Xin nghỉ, báo trễ|tự soạn|cất riêng|viết tắt|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì nhà có việc >> ok dc r|DRAFT_DONE
+25-0561|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì xe hỏng >> thôi tự viết|DRAFT_CANCEL
+25-0562|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn khách hàng >> lich su hon|DRAFT_SET tone=lịch sự hơn
+25-0563|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn đồng nghiệp >> thêm tên Hạnh vào|DRAFT_SET name=Hạnh
+25-0564|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn bạn thân >> có vần có điệu nha|DRAFT_SET style=poem
+25-0565|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn mẹ >> đừng sến quá|DRAFT_SET tone=không sến
+25-0566|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn khách hàng >> them icon|DRAFT_SET emoji=true
+25-0567|Chúc mừng, cảm ơn|tự soạn|cất riêng|thêm từ đệm|soạn tin cảm ơn bạn thân >> ê ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0568|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn sếp >> cai khac di|DRAFT_VARIANTS count=1
+25-0569|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn đồng nghiệp >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0570|Chúc mừng, cảm ơn|tự soạn|cất riêng|không dấu|soạn tin cảm ơn cô giáo >> co giao lon tuoi roi, viet phu hop chut|DRAFT_SET tone=kính trọng
+25-0571|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|soạn tin cảm ơn sếp >> mai mới gửi, giữ lại giùm nhe|DRAFT_KEEP
+25-0572|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn khách hàng >> mua quà 250.000đ|EXPENSE_ADD amount=250000
+25-0573|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn cô giáo >> viết cho cả bạn thân nữa|DRAFT_NEW recipient=bạn thân
+25-0574|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Mai mượn 1 củ >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0575|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|viết tin từ chối cho Yến mượn 500k >> bot ơi cho nó hạn tới ngày 30|DRAFT_SET due=2026-12-30
+25-0576|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Sơn mượn 250.000đ >> kem ma QR luon|QR_CREATE person=Sơn
+25-0577|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|viết tin từ chối cho Ngọc mượn 60 nghìn >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0578|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|không dấu|viết tin từ chối cho Minh mượn 250.000đ >> dung lam mat long|DRAFT_SET tone=giữ hòa khí
+25-0579|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Quân mượn 1tr2 >> dọa nó đi|ASK reason=no_threat
+25-0580|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Nam mượn 50k >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0581|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Trang mượn 450k >> viết như mình là công an|ASK reason=no_impersonation
+25-0582|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Phong mượn 35k >> nó đòi thêm 15k nữa|ASK
+25-0583|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Vy mượn 3tr5 >> ngắn gọn thôi >> ok giữ bản này|DRAFT_DONE
+25-0584|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho thầy >> Tuấn trả 20k rồi|DEBT_PAY person=Tuấn amount=20000
+25-0585|Dễ nhầm|tự soạn|mở|không dấu|viết lời chúc năm mới cho khách hàng >> mua thiep 100k|EXPENSE_ADD amount=100000
+25-0586|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho cô giáo >> mai 15h nhắc nhắn Vy|REMINDER_ADD date=2026-12-17 time=15:00
+25-0587|Dễ nhầm|tự soạn|mở|không dấu|viết lời chúc đám cưới cho đồng nghiệp >> chuc ngu ngon|NONE
+25-0588|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho khách hàng >> viết lách mệt ghê|NONE
+25-0589|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc khai trương cho cô giáo >> Hùng nhắn gì vậy|ASK
+25-0590|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho khách hàng >> xin nghỉ được duyệt rồi|NONE
+25-0591|Dễ nhầm|tự soạn|cất riêng|chuẩn|viết lời chúc 8/3 cho bạn thân >> cảm ơn bot nha|NONE
+25-0592|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin bạn thân nghỉ 5/1 vì xe hỏng >> nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0593|Xin nghỉ, báo trễ|tự soạn|cất riêng|thêm từ đệm|viết tin xin anh kế toán nghỉ thứ 6 vì về quê >> đổi lý do thành đám cưới bạn nhé|DRAFT_SET reason=đám cưới bạn
+25-0594|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin bạn thân nghỉ thứ 6 vì nhà có việc >> nghỉ tới 25/12 luôn|DRAFT_SET until=2026-12-25
+25-0595|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin người yêu nghỉ 5/1 vì xe hỏng >> đổi thành gửi bạn thân|DRAFT_SET recipient=bạn thân
+25-0596|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin cô giáo nghỉ 25/12 vì xe hỏng >> xưng em nhé|DRAFT_SET pronoun=em
+25-0597|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin thầy nghỉ ngày kia vì đi công tác >> viet lai doan dau|DRAFT_REWRITE part=opening
+25-0598|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin sếp nghỉ chủ nhật vì xe hỏng >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0599|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin khách hàng nghỉ thứ 6 vì về quê >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0600|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin đồng nghiệp nghỉ ngày kia vì nhà có việc >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0601|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin đồng nghiệp nghỉ chủ nhật vì đi công tác >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0602|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin thầy nghỉ chủ nhật vì ốm >> gửi luôn đi|ASK reason=user_sends
+25-0603|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin cô giáo nghỉ mùng 1 tháng sau vì nhà có việc >> lưu thành mẫu nghe bot|DRAFT_TEMPLATE_SAVE
+25-0604|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép thầy nghỉ chủ nhật >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0605|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép đồng nghiệp nghỉ ngày 30 >> than mat hon >> quá rồi, ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0606|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép chủ nhà nghỉ mùng 1 tháng sau >> 15h nhắc mình gửi|REMINDER_ADD time=15:00
+25-0607|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép cô giáo nghỉ mai >> ok được rồi|DRAFT_DONE
+25-0608|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép mẹ nghỉ 5/1 >> thôi tự viết nha|DRAFT_CANCEL
+25-0609|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết thiệp năm mới tặng anh kế toán >> ê nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0610|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp sinh nhật tặng khách hàng >> thêm tên Trang vào|DRAFT_SET name=Trang
+25-0611|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp 8/3 tặng bạn thân >> có vần có điệu nha|DRAFT_SET style=poem
+25-0612|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp đám cưới tặng cô giáo >> đừng sến quá|DRAFT_SET tone=không sến
+25-0613|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp năm mới tặng sếp >> thêm icon|DRAFT_SET emoji=true
+25-0614|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết thiệp đám cưới tặng chủ nhà >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0615|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp đám cưới tặng chủ nhà >> cai khac di|DRAFT_VARIANTS count=1
+25-0616|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp đám cưới tặng khách hàng >> cai khac di >> cái đầu hay hơn nhé|DRAFT_PICK index=1
+25-0617|Chúc mừng, cảm ơn|tự soạn|cất riêng|thêm từ đệm|viết thiệp thăng chức tặng người yêu >> người yêu lớn tuổi rồi, viết phù hợp chút nghen|DRAFT_SET tone=kính trọng
+25-0618|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp khai trương tặng bạn thân >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0619|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp đám cưới tặng anh kế toán >> mua quà 180k|EXPENSE_ADD amount=180000
+25-0620|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp thăng chức tặng anh kế toán >> viet cho ca khach hang nua|DRAFT_NEW recipient=khách hàng
+25-0621|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|nhờ Tuấn trông nhà giúp mùng 1 tháng sau, viết sao cho khéo >> nhe nhang thoi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0622|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Sơn trông nhà giúp thứ 2 tuần sau, viết sao cho khéo >> cho nó hạn tới thứ 2 tuần sau|DRAFT_SET due=2026-12-21
+25-0623|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Yến trông nhà giúp 25/12, viết sao cho khéo >> kèm mã QR luôn|QR_CREATE person=Yến
+25-0624|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|nhờ Tuấn trông nhà giúp chủ nhật, viết sao cho khéo >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0625|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|nhờ Quân trông nhà giúp thứ 6, viết sao cho khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0626|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Linh trông nhà giúp ngày 30, viết sao cho khéo >> dọa nó đi|ASK reason=no_threat
+25-0627|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Bình trông nhà giúp mai, viết sao cho khéo >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0628|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Dũng trông nhà giúp ngày 30, viết sao cho khéo >> viết như mình là công an|ASK reason=no_impersonation
+25-0629|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Hạnh trông nhà giúp mai, viết sao cho khéo >> nó đòi thêm 200 nghìn nữa|ASK
+25-0630|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Tuấn trông nhà giúp ngày 30, viết sao cho khéo >> dứt khoát hơn >> ok giữ bản này|DRAFT_DONE
+25-0631|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Trang trả 200 nghìn >> Trang trả 35k rồi|DEBT_PAY person=Trang amount=35000
+25-0632|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Dũng trả 90k >> mua thiệp 100k|EXPENSE_ADD amount=100000
+25-0633|Dễ nhầm|tự soạn|mở|không dấu|soạn tin nhắc Hạnh trả 3tr5 >> mai 6 ruoi sang nhac nhan Hanh|REMINDER_ADD date=2026-12-17 time=06:30
+25-0634|Dễ nhầm|tự soạn|mở|không dấu|soạn tin nhắc Tuấn trả 500k >> chuc ngu ngon|NONE
+25-0635|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Minh trả 1 củ >> viết lách mệt ghê|NONE
+25-0636|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Yến trả 120k >> Yến nhắn gì vậy|ASK
+25-0637|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Dũng trả 50k >> xin nghỉ được duyệt rồi|NONE
+25-0638|Dễ nhầm|tự soạn|cất riêng|chuẩn|soạn tin nhắc Quân trả 2 triệu >> cảm ơn bot nha|NONE
+25-0639|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đưa con đi khám >> thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0640|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ mai, lý do nhà có việc >> đổi lý do thành về quê|DRAFT_SET reason=về quê
+25-0641|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ 25/12, lý do ốm >> nghỉ tới ngày 30 luôn|DRAFT_SET until=2026-12-30
+25-0642|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ 25/12, lý do ốm >> đổi thành gửi mẹ|DRAFT_SET recipient=mẹ
+25-0643|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do đám cưới bạn >> xung em nhe|DRAFT_SET pronoun=em
+25-0644|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do nhà có việc >> viết lại đoạn đầu nhe|DRAFT_REWRITE part=opening
+25-0645|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do nhà có việc >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0646|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do nhà có việc >> bo cau cuoi|DRAFT_REMOVE part=last
+25-0647|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đám cưới bạn >> cho minh 3 mau khac nhau|DRAFT_VARIANTS count=3
+25-0648|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đưa con đi khám >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0649|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày kia, lý do đám cưới bạn >> gửi luôn đi|ASK reason=user_sends
+25-0650|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày kia, lý do đám cưới bạn >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0651|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin cô giáo nghỉ thứ 2 tuần sau vì nhà có việc >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0652|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin chủ nhà nghỉ chủ nhật vì đi công tác >> lich su hon >> quá rồi, thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0653|Xin nghỉ, báo trễ|tự soạn|cất riêng|thêm từ đệm|viết tin xin chủ nhà nghỉ thứ 2 tuần sau vì về quê >> ê 2h chiều nhắc mình gửi|REMINDER_ADD time=14:00
+25-0654|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin người yêu nghỉ 5/1 vì ốm >> ok được rồi|DRAFT_DONE
+25-0655|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin khách hàng nghỉ 5/1 vì ốm >> thôi tự viết nha|DRAFT_CANCEL
+25-0656|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết lời chúc sinh nhật cho mẹ >> ừm thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0657|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho sếp >> thêm tên Trang vào|DRAFT_SET name=Trang
+25-0658|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho cô giáo >> có vần có điệu nha|DRAFT_SET style=poem
+25-0659|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc khai trương cho đồng nghiệp >> đừng sến quá|DRAFT_SET tone=không sến
+25-0660|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho sếp >> thêm icon|DRAFT_SET emoji=true
+25-0661|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc năm mới cho khách hàng >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0662|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho sếp >> cái khác đi|DRAFT_VARIANTS count=1
+25-0663|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc sinh nhật cho thầy >> cái khác đi >> cai dau hay hon|DRAFT_PICK index=1
+25-0664|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc sinh nhật cho cô giáo >> cô giáo lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0665|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho bạn thân >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0666|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc khai trương cho khách hàng >> mua qua 3tr5|EXPENSE_ADD amount=3500000
+25-0667|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc thăng chức cho bạn thân >> viết cho cả chủ nhà nữa|DRAFT_NEW recipient=chủ nhà
+25-0668|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Hoa nợ mình 15k >> viết tin đòi khéo khéo >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0669|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Sơn nợ mình 2 triệu >> viết tin đòi khéo khéo >> cho nó hạn tới thứ 7 này nghen|DRAFT_SET due=2026-12-19
+25-0670|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Quân nợ mình 60 nghìn >> viết tin đòi khéo khéo >> kèm mã QR luôn|QR_CREATE person=Quân
+25-0671|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|không dấu|Thảo nợ mình 15k >> viết tin đòi khéo khéo >> noi minh dang ket tien|DRAFT_ADD text=đang kẹt tiền
+25-0672|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Hạnh nợ mình 1 củ >> viết tin đòi khéo khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0673|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Hùng trả 450k >> dọa nó đi|ASK reason=no_threat
+25-0674|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Hoa nợ mình 1 củ >> viết tin đòi khéo khéo >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0675|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|Dũng nợ mình 120k >> viết tin đòi khéo khéo >> viet nhu minh la cong an|ASK reason=no_impersonation
+25-0676|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Quân nợ mình 75 ngàn >> viết tin đòi khéo khéo >> bot ơi nó đòi thêm 500k nữa|ASK
+25-0677|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Mai nợ mình 75 ngàn >> viết tin đòi khéo khéo >> trang trọng >> ok giữ bản này|DRAFT_DONE
+25-0678|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc năm mới cho anh kế toán >> ê Ngọc trả 35k rồi|DEBT_PAY person=Ngọc amount=35000
+25-0679|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho anh kế toán >> mua thiệp 25k|EXPENSE_ADD amount=25000
+25-0680|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho cô giáo >> mai 6 rưỡi sáng nhắc nhắn Yến|REMINDER_ADD date=2026-12-17 time=06:30
+25-0681|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho bạn thân >> chúc ngủ ngon|NONE
+25-0682|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho đồng nghiệp >> viết lách mệt ghê|NONE
+25-0683|Dễ nhầm|tự soạn|mở|viết tắt|viết lời chúc thăng chức cho bạn thân >> Lan nhắn j vậy|ASK
+25-0684|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc thăng chức cho bạn thân >> xin nghỉ được duyệt rồi|NONE
+25-0685|Dễ nhầm|tự soạn|cất riêng|chuẩn|viết lời chúc thăng chức cho đồng nghiệp >> cảm ơn bot nha|NONE
+25-0686|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì nhà có việc >> dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0687|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì về quê >> đổi lý do thành đưa con đi khám|DRAFT_SET reason=đưa con đi khám
+25-0688|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn khách hàng sao cho khéo là mình tới trễ vì ốm >> nghỉ tới ngày 30 luôn|DRAFT_SET until=2026-12-30
+25-0689|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn anh kế toán sao cho khéo là mình tới trễ vì ốm >> đổi thành gửi người yêu|DRAFT_SET recipient=người yêu
+25-0690|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì ốm >> xưng em nhé|DRAFT_SET pronoun=em
+25-0691|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì về quê >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0692|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn khách hàng sao cho khéo là mình tới trễ vì đi công tác >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0693|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn khách hàng sao cho khéo là mình tới trễ vì đưa con đi khám >> bo cau cuoi|DRAFT_REMOVE part=last
+25-0694|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn mẹ sao cho khéo là mình tới trễ vì đưa con đi khám >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0695|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn khách hàng sao cho khéo là mình tới trễ vì nhà có việc >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0696|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì xe hỏng >> gửi luôn đi|ASK reason=user_sends
+25-0697|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn anh kế toán sao cho khéo là mình tới trễ vì nhà có việc >> luu thanh mau|DRAFT_TEMPLATE_SAVE
+25-0698|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày 30, lý do nhà có việc >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0699|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ 5/1, lý do đám cưới bạn >> trang trọng >> qua roi, ngan gon thoi|DRAFT_SET tone=ngắn gọn thôi
+25-0700|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do nhà có việc >> 6 rưỡi sáng nhắc mình gửi|REMINDER_ADD time=06:30
+25-0701|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do nhà có việc >> ok được rồi|DRAFT_DONE
+25-0702|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mai, lý do ốm >> thoi tu viet|DRAFT_CANCEL
+25-0703|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc 20/11 thầy sao cho hay >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0704|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc sinh nhật cô giáo sao cho hay >> thêm tên Quân vào|DRAFT_SET name=Quân
+25-0705|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc sinh nhật người yêu sao cho hay >> có vần có điệu nha|DRAFT_SET style=poem
+25-0706|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|chúc năm mới chủ nhà sao cho hay >> dung sen qua|DRAFT_SET tone=không sến
+25-0707|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc sinh nhật anh kế toán sao cho hay >> thêm icon|DRAFT_SET emoji=true
+25-0708|Chúc mừng, cảm ơn|tự soạn|cất riêng|thêm từ đệm|chúc khai trương cô giáo sao cho hay >> ngắn dưới 20 chữ nghen|DRAFT_SET max_words=20
+25-0709|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc năm mới mẹ sao cho hay >> ê cái khác đi|DRAFT_VARIANTS count=1
+25-0710|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|chúc thăng chức người yêu sao cho hay >> cái khác đi >> cai dau hay hon|DRAFT_PICK index=1
+25-0711|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|chúc đám cưới chủ nhà sao cho hay >> chủ nhà lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0712|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc đám cưới anh kế toán sao cho hay >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0713|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc 8/3 đồng nghiệp sao cho hay >> mua quà 75 ngàn nha|EXPENSE_ADD amount=75000
+25-0714|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc đám cưới sếp sao cho hay >> viết cho cả bạn thân nữa|DRAFT_NEW recipient=bạn thân
+25-0715|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|soạn tin nhắc Nam trả 1 củ >> than mat hon|DRAFT_SET tone=thân mật hơn
+25-0716|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Hoa trả 120k >> cho nó hạn tới thứ 7 này|DRAFT_SET due=2026-12-19
+25-0717|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Linh trả 200 nghìn >> kèm mã QR luôn|QR_CREATE person=Linh
+25-0718|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|thêm từ đệm|soạn tin nhắc Ngọc trả 180k >> ê nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0719|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|không dấu|soạn tin nhắc Minh trả 90k >> dung lam mat long|DRAFT_SET tone=giữ hòa khí
+25-0720|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Thảo trả 120k >> dọa nó đi|ASK reason=no_threat
+25-0721|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Mai trả 1 củ >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0722|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Lan trả 50k >> viết như mình là công an|ASK reason=no_impersonation
+25-0723|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Dũng trả 3tr5 >> nó đòi thêm 1tr2 nữa|ASK
+25-0724|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Bình trả 1tr2 >> thân mật hơn >> ok giữ bản này|DRAFT_DONE
+25-0725|Dễ nhầm|tự soạn|mở|viết tắt|soạn tin nhắc Khoa trả 3tr5 >> Khoa trả 35k r|DEBT_PAY person=Khoa amount=35000
+25-0726|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Trang trả 200 nghìn >> mua thiệp 35k|EXPENSE_ADD amount=35000
+25-0727|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Quân trả 15k >> mai 2h chiều nhắc nhắn Quân|REMINDER_ADD date=2026-12-17 time=14:00
+25-0728|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Phong trả 250.000đ >> chúc ngủ ngon|NONE
+25-0729|Dễ nhầm|tự soạn|mở|thêm từ đệm|soạn tin nhắc Khoa trả 500k >> ờ viết lách mệt ghê|NONE
+25-0730|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Quân trả 180k >> Quân nhắn gì vậy|ASK
+25-0731|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Bình trả 1tr2 >> xin nghỉ được duyệt rồi|NONE
+25-0732|Dễ nhầm|tự soạn|cất riêng|chuẩn|soạn tin nhắc Dũng trả 200 nghìn >> cảm ơn bot nha|NONE
+25-0733|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép anh kế toán nghỉ thứ 6 >> lich su hon|DRAFT_SET tone=lịch sự hơn
+25-0734|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép chủ nhà nghỉ ngày kia >> đổi lý do thành về quê|DRAFT_SET reason=về quê
+25-0735|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép đồng nghiệp nghỉ 5/1 >> nghỉ tới mùng 1 tháng sau luôn|DRAFT_SET until=2027-01-01
+25-0736|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép bạn thân nghỉ 25/12 >> đổi thành gửi chủ nhà|DRAFT_SET recipient=chủ nhà
+25-0737|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép mẹ nghỉ thứ 2 tuần sau >> xưng em nhé|DRAFT_SET pronoun=em
+25-0738|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép đồng nghiệp nghỉ thứ 6 >> viet lai doan dau|DRAFT_REWRITE part=opening
+25-0739|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép sếp nghỉ ngày kia >> thêm là mình sẽ làm bù giúp mình|DRAFT_ADD text=sẽ làm bù
+25-0740|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép người yêu nghỉ thứ 6 >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0741|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép thầy nghỉ ngày 30 >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0742|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép cô giáo nghỉ 25/12 >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0743|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép người yêu nghỉ 5/1 >> ờ gửi luôn đi|ASK reason=user_sends
+25-0744|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép bạn thân nghỉ mai >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0745|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|nhắn sếp sao cho khéo là mình tới trễ vì về quê >> dịch sang tiếng Anh nhé|DRAFT_SET language=en
+25-0746|Xin nghỉ, báo trễ|tự soạn|mở|viết tắt|nhắn mẹ sao cho khéo là mình tới trễ vì xe hỏng >> thân mật hơn >> quá r, trang trọng|DRAFT_SET tone=trang trọng
+25-0747|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì nhà có việc >> 7h nhắc mình gửi|REMINDER_ADD time=07:00
+25-0748|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì ốm >> ok được rồi|DRAFT_DONE
+25-0749|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn thầy sao cho khéo là mình tới trễ vì ốm >> thoi tu viet|DRAFT_CANCEL
+25-0750|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn đồng nghiệp >> ngan gon thoi|DRAFT_SET tone=ngắn gọn thôi
+25-0751|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn bạn thân >> thêm tên Tuấn vào|DRAFT_SET name=Tuấn
+25-0752|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|soạn tin cảm ơn người yêu >> này có vần có điệu nha|DRAFT_SET style=poem
+25-0753|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn chủ nhà >> đừng sến quá|DRAFT_SET tone=không sến
+25-0754|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|soạn tin cảm ơn bạn thân >> ờ thêm icon|DRAFT_SET emoji=true
+25-0755|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|soạn tin cảm ơn cô giáo >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0756|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn cô giáo >> cái khác đi|DRAFT_VARIANTS count=1
+25-0757|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn sếp >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0758|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|soạn tin cảm ơn khách hàng >> khách hàng lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0759|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn khách hàng >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0760|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn bạn thân >> mua quà 180k|EXPENSE_ADD amount=180000
+25-0761|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn anh kế toán >> viết cho cả chủ nhà nữa|DRAFT_NEW recipient=chủ nhà
+25-0762|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Tuấn mượn 50k >> dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0763|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Nam mượn 180k >> cho no han toi thu 2 tuan sau|DRAFT_SET due=2026-12-21
+25-0764|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Nam mượn 15k >> kem ma QR luon|QR_CREATE person=Nam
+25-0765|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|viết tin từ chối cho Mai mượn 60 nghìn >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0766|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|thêm từ đệm|viết tin từ chối cho Hùng mượn 120k >> đừng làm mất lòng nhe|DRAFT_SET tone=giữ hòa khí
+25-0767|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Sơn mượn 200 nghìn >> dọa nó đi|ASK reason=no_threat
+25-0768|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Trang mượn 50k >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0769|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Dũng mượn 3tr5 >> viet nhu minh la cong an|ASK reason=no_impersonation
+25-0770|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|viết tin từ chối cho Mai mượn 200 nghìn >> này nó đòi thêm 250.000đ nữa|ASK
+25-0771|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Bình mượn 90k >> ngắn gọn thôi >> ok giữ bản này|DRAFT_DONE
+25-0772|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc thăng chức cho người yêu >> Bình trả 70k rồi|DEBT_PAY person=Bình amount=70000
+25-0773|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc 8/3 cho người yêu >> mua thiệp 80k nhá|EXPENSE_ADD amount=80000
+25-0774|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho thầy >> mai 9h30 nhắc nhắn Dũng|REMINDER_ADD date=2026-12-17 time=09:30
+25-0775|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho thầy >> chúc ngủ ngon|NONE
+25-0776|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc năm mới cho mẹ >> à viết lách mệt ghê|NONE
+25-0777|Dễ nhầm|tự soạn|mở|viết tắt|viết lời chúc đám cưới cho mẹ >> Dũng nhắn j vậy|ASK
+25-0778|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho khách hàng >> xin nghỉ được duyệt rồi|NONE
+25-0779|Dễ nhầm|tự soạn|cất riêng|chuẩn|viết lời chúc 8/3 cho cô giáo >> cảm ơn bot nha|NONE
+25-0780|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin khách hàng nghỉ thứ 2 tuần sau vì về quê >> ừm ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0781|Xin nghỉ, báo trễ|tự soạn|cất riêng|thêm từ đệm|viết tin xin chủ nhà nghỉ chủ nhật vì ốm >> ừm đổi lý do thành đám cưới bạn|DRAFT_SET reason=đám cưới bạn
+25-0782|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin người yêu nghỉ 5/1 vì đi công tác >> nghi toi ngay 30 luon|DRAFT_SET until=2026-12-30
+25-0783|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin đồng nghiệp nghỉ ngày kia vì xe hỏng >> đổi thành gửi chủ nhà|DRAFT_SET recipient=chủ nhà
+25-0784|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin anh kế toán nghỉ 5/1 vì đi công tác >> xưng em nhé|DRAFT_SET pronoun=em
+25-0785|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin sếp nghỉ thứ 2 tuần sau vì xe hỏng >> này viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0786|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin chủ nhà nghỉ thứ 6 vì đưa con đi khám >> them la minh se lam bu|DRAFT_ADD text=sẽ làm bù
+25-0787|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin bạn thân nghỉ chủ nhật vì đưa con đi khám >> bỏ câu cuối nghen|DRAFT_REMOVE part=last
+25-0788|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin khách hàng nghỉ mùng 1 tháng sau vì về quê >> bot ơi cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0789|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin anh kế toán nghỉ thứ 2 tuần sau vì đi công tác >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0790|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin sếp nghỉ 5/1 vì đưa con đi khám >> gui luon di|ASK reason=user_sends
+25-0791|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin mẹ nghỉ ngày 30 vì đưa con đi khám >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0792|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép thầy nghỉ 5/1 >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0793|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép mẹ nghỉ mai >> dứt khoát hơn >> à quá rồi, trang trọng|DRAFT_SET tone=trang trọng
+25-0794|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết giùm email xin phép đồng nghiệp nghỉ thứ 6 >> 10 giờ kém 15 nhắc mình gửi|REMINDER_ADD time=09:45
+25-0795|Xin nghỉ, báo trễ|tự soạn|cất riêng|viết tắt|viết giùm email xin phép thầy nghỉ mùng 1 tháng sau >> ok dc r|DRAFT_DONE
+25-0796|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép chủ nhà nghỉ chủ nhật >> này thôi tự viết|DRAFT_CANCEL
+25-0797|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp 8/3 tặng mẹ >> trang trọng|DRAFT_SET tone=trang trọng
+25-0798|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp đám cưới tặng đồng nghiệp >> thêm tên Mai vào|DRAFT_SET name=Mai
+25-0799|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp sinh nhật tặng đồng nghiệp >> co van co dieu nha|DRAFT_SET style=poem
+25-0800|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết thiệp khai trương tặng sếp >> bot ơi đừng sến quá|DRAFT_SET tone=không sến
+25-0801|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp 8/3 tặng khách hàng >> them icon|DRAFT_SET emoji=true
+25-0802|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết thiệp đám cưới tặng người yêu >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0803|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp năm mới tặng anh kế toán >> cai khac di|DRAFT_VARIANTS count=1
+25-0804|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết thiệp 8/3 tặng người yêu >> ê cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0805|Chúc mừng, cảm ơn|tự soạn|cất riêng|không dấu|viết thiệp sinh nhật tặng anh kế toán >> anh ke toan lon tuoi roi, viet phu hop chut|DRAFT_SET tone=kính trọng
+25-0806|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp thăng chức tặng mẹ >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0807|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp thăng chức tặng bạn thân >> mua quà 2 triệu|EXPENSE_ADD amount=2000000
+25-0808|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp khai trương tặng cô giáo >> viết cho cả người yêu nữa|DRAFT_NEW recipient=người yêu
+25-0809|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Linh trông nhà giúp 25/12, viết sao cho khéo >> thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0810|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|nhờ Mai trông nhà giúp ngày 30, viết sao cho khéo >> cho no han toi ngay 30|DRAFT_SET due=2026-12-30
+25-0811|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Yến trông nhà giúp chủ nhật, viết sao cho khéo >> kèm mã QR luôn|QR_CREATE person=Yến
+25-0812|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|viết tắt|nhờ Khoa trông nhà giúp ngày 30, viết sao cho khéo >> nói mk đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0813|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|nhờ Trang trông nhà giúp ngày 30, viết sao cho khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0814|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|nhờ Hùng trông nhà giúp thứ 7 này, viết sao cho khéo >> doa no di|ASK reason=no_threat
+25-0815|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|nhờ Yến trông nhà giúp 5/1, viết sao cho khéo >> nó trả rồi khỏi viết nghen|DRAFT_CANCEL
+25-0816|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Phong trông nhà giúp chủ nhật, viết sao cho khéo >> viết như mình là công an|ASK reason=no_impersonation
+25-0817|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|nhờ Hạnh trông nhà giúp chủ nhật, viết sao cho khéo >> no doi them 3tr5 nua|ASK
+25-0818|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|nhờ Trang trông nhà giúp chủ nhật, viết sao cho khéo >> ê ngắn gọn thôi >> ok giu ban nay|DRAFT_DONE
+25-0819|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Phong trả 35k >> Phong trả 80k rồi|DEBT_PAY person=Phong amount=80000
+25-0820|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Phong trả 35k >> mua thiệp 50k|EXPENSE_ADD amount=50000
+25-0821|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Hùng trả 1tr2 >> mai 15h nhắc nhắn Hùng|REMINDER_ADD date=2026-12-17 time=15:00
+25-0822|Dễ nhầm|tự soạn|mở|không dấu|soạn tin nhắc Tuấn trả 3tr5 >> chuc ngu ngon|NONE
+25-0823|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Quân trả 15k >> viết lách mệt ghê|NONE
+25-0824|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Tuấn trả 250.000đ >> Tuấn nhắn gì vậy|ASK
+25-0825|Dễ nhầm|tự soạn|mở|thêm từ đệm|soạn tin nhắc Minh trả 250.000đ >> à xin nghỉ được duyệt rồi|NONE
+25-0826|Dễ nhầm|tự soạn|cất riêng|chuẩn|soạn tin nhắc Linh trả 500k >> cảm ơn bot nha|NONE
+25-0827|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do về quê >> trang trọng|DRAFT_SET tone=trang trọng
+25-0828|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do đi công tác >> đổi lý do thành về quê|DRAFT_SET reason=về quê
+25-0829|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do nhà có việc >> nghỉ tới 25/12 luôn|DRAFT_SET until=2026-12-25
+25-0830|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do nhà có việc >> đổi thành gửi bạn thân|DRAFT_SET recipient=bạn thân
+25-0831|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đi công tác >> xưng em nhé|DRAFT_SET pronoun=em
+25-0832|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do xe hỏng >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0833|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ ngày kia, lý do ốm >> them la minh se lam bu|DRAFT_ADD text=sẽ làm bù
+25-0834|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày 30, lý do đám cưới bạn >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0835|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mai, lý do xe hỏng >> cho minh 3 mau khac nhau|DRAFT_VARIANTS count=3
+25-0836|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đám cưới bạn >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0837|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mai, lý do đưa con đi khám >> gui luon di|ASK reason=user_sends
+25-0838|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mai, lý do đưa con đi khám >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0839|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin cô giáo nghỉ 5/1 vì xe hỏng >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0840|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin khách hàng nghỉ chủ nhật vì đám cưới bạn >> ê ngắn gọn thôi >> quá rồi, thân mật hơn nghen|DRAFT_SET tone=thân mật hơn
+25-0841|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin thầy nghỉ 25/12 vì nhà có việc >> 5h chiều nhắc mình gửi|REMINDER_ADD time=17:00
+25-0842|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin cô giáo nghỉ thứ 7 này vì đi công tác >> ok được rồi|DRAFT_DONE
+25-0843|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin chủ nhà nghỉ ngày kia vì đi công tác >> thôi tự viết|DRAFT_CANCEL
+25-0844|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc khai trương cho mẹ >> thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0845|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc năm mới cho thầy >> them ten Minh vao|DRAFT_SET name=Minh
+25-0846|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho người yêu >> có vần có điệu nha|DRAFT_SET style=poem
+25-0847|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho bạn thân >> đừng sến quá|DRAFT_SET tone=không sến
+25-0848|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc khai trương cho mẹ >> thêm icon|DRAFT_SET emoji=true
+25-0849|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc đám cưới cho thầy >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0850|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho bạn thân >> cái khác đi|DRAFT_VARIANTS count=1
+25-0851|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho người yêu >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0852|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc 8/3 cho người yêu >> người yêu lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0853|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc năm mới cho mẹ >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0854|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc thăng chức cho chủ nhà >> mua qua 1tr2|EXPENSE_ADD amount=1200000
+25-0855|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc đám cưới cho anh kế toán >> viet cho ca nguoi yeu nua|DRAFT_NEW recipient=người yêu
+25-0856|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Dũng nợ mình 1 củ >> viết tin đòi khéo khéo >> lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-0857|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Linh nợ mình 2 triệu >> viết tin đòi khéo khéo >> cho nó hạn tới thứ 6|DRAFT_SET due=2026-12-18
+25-0858|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Lan nợ mình 120k >> viết tin đòi khéo khéo >> kèm mã QR luôn|QR_CREATE person=Lan
+25-0859|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Nam nợ mình 1tr2 >> viết tin đòi khéo khéo >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-0860|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Minh nợ mình 250.000đ >> viết tin đòi khéo khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0861|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Thảo nợ mình 2 triệu >> viết tin đòi khéo khéo >> dọa nó đi|ASK reason=no_threat
+25-0862|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Minh nợ mình 90k >> viết tin đòi khéo khéo >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-0863|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Bình nợ mình 250.000đ >> viết tin đòi khéo khéo >> viết như mình là công an|ASK reason=no_impersonation
+25-0864|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Minh nợ mình 90k >> viết tin đòi khéo khéo >> ê nó đòi thêm 200 nghìn nữa|ASK
+25-0865|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Vy nợ mình 60 nghìn >> viết tin đòi khéo khéo >> dứt khoát hơn >> ok giữ bản này nhe|DRAFT_DONE
+25-0866|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc thăng chức cho người yêu >> Tuấn trả 30 ngàn rồi|DEBT_PAY person=Tuấn amount=30000
+25-0867|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc thăng chức cho cô giáo >> mua thiệp 100k|EXPENSE_ADD amount=100000
+25-0868|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho cô giáo >> mai 6 rưỡi sáng nhắc nhắn Linh|REMINDER_ADD date=2026-12-17 time=06:30
+25-0869|Dễ nhầm|tự soạn|mở|không dấu|soạn tin nhắc Vy trả 450k >> chuc ngu ngon|NONE
+25-0870|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho đồng nghiệp >> viết lách mệt ghê|NONE
+25-0871|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc năm mới cho cô giáo >> Minh nhắn gì vậy|ASK
+25-0872|Dễ nhầm|tự soạn|mở|không dấu|viết lời chúc 20/11 cho sếp >> xin nghi duoc duyet roi|NONE
+25-0873|Dễ nhầm|tự soạn|cất riêng|chuẩn|viết lời chúc 20/11 cho chủ nhà >> cảm ơn bot nha|NONE
+25-0874|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn anh kế toán sao cho khéo là mình tới trễ vì nhà có việc >> hài hước chút|DRAFT_SET tone=hài hước chút
+25-0875|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì xe hỏng >> đổi lý do thành nhà có việc|DRAFT_SET reason=nhà có việc
+25-0876|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn sếp sao cho khéo là mình tới trễ vì đưa con đi khám >> nghi toi mai luon|DRAFT_SET until=2026-12-17
+25-0877|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì về quê >> đổi thành gửi mẹ|DRAFT_SET recipient=mẹ
+25-0878|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|nhắn sếp sao cho khéo là mình tới trễ vì ốm >> ừm xưng em nhé|DRAFT_SET pronoun=em
+25-0879|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì đám cưới bạn >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0880|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép anh kế toán nghỉ mùng 1 tháng sau >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0881|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì nhà có việc >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0882|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì xe hỏng >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0883|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì ốm >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-0884|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì đi công tác >> gửi luôn đi|ASK reason=user_sends
+25-0885|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì ốm >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0886|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ mai, lý do đưa con đi khám >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0887|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ 5/1, lý do nhà có việc >> lich su hon >> quá r, hài hước chút|DRAFT_SET tone=hài hước chút
+25-0888|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ 5/1, lý do về quê >> 6 rưỡi sáng nhắc mình gửi|REMINDER_ADD time=06:30
+25-0889|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì đám cưới bạn >> ok được rồi|DRAFT_DONE
+25-0890|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ ngày kia, lý do ốm >> thôi tự viết|DRAFT_CANCEL
+25-0891|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc khai trương thầy sao cho hay >> dứt khoát hơn|DRAFT_SET tone=dứt khoát hơn
+25-0892|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc năm mới sếp sao cho hay >> thêm tên Khoa vào|DRAFT_SET name=Khoa
+25-0893|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc đám cưới khách hàng sao cho hay >> có vần có điệu nha|DRAFT_SET style=poem
+25-0894|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc 20/11 sếp sao cho hay >> đừng sến quá nghen|DRAFT_SET tone=không sến
+25-0895|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc thăng chức bạn thân sao cho hay >> thêm icon|DRAFT_SET emoji=true
+25-0896|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|chúc thăng chức mẹ sao cho hay >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-0897|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn mẹ >> cái khác đi|DRAFT_VARIANTS count=1
+25-0898|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|chúc thăng chức bạn thân sao cho hay >> cái khác đi >> cai dau hay hon|DRAFT_PICK index=1
+25-0899|Chúc mừng, cảm ơn|tự soạn|cất riêng|viết tắt|chúc đám cưới anh kế toán sao cho hay >> anh kế toán lớn tuổi r, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0900|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc thăng chức bạn thân sao cho hay >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0901|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc khai trương cô giáo sao cho hay >> mua quà 75 ngàn|EXPENSE_ADD amount=75000
+25-0902|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|chúc 20/11 chủ nhà sao cho hay >> viet cho ca nguoi yeu nua|DRAFT_NEW recipient=người yêu
+25-0903|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Tuấn trả 500k >> nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-0904|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Linh trả 250.000đ >> cho nó hạn tới mai|DRAFT_SET due=2026-12-17
+25-0905|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Tuấn trả 35k >> kèm mã QR luôn|QR_CREATE person=Tuấn
+25-0906|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|không dấu|soạn tin nhắc Hùng trả 15k >> noi minh dang ket tien|DRAFT_ADD text=đang kẹt tiền
+25-0907|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|soạn tin nhắc Phong trả 120k >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0908|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|soạn tin nhắc Quân trả 200 nghìn >> doa no di|ASK reason=no_threat
+25-0909|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|viết tắt|soạn tin nhắc Lan trả 60 nghìn >> nó trả r khỏi viết|DRAFT_CANCEL
+25-0910|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|soạn tin nhắc Bình trả 180k >> viet nhu minh la cong an|ASK reason=no_impersonation
+25-0911|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Bình trả 15k >> nó đòi thêm 450k nữa|ASK
+25-0912|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|soạn tin nhắc Trang trả 90k >> nhe nhang thoi >> ok giữ bản này|DRAFT_DONE
+25-0913|Dễ nhầm|tự soạn|mở|viết tắt|soạn tin nhắc Nam trả 60 nghìn >> Nam trả 30 ngàn r|DEBT_PAY person=Nam amount=30000
+25-0914|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Lan trả 120k >> mua thiệp 20k|EXPENSE_ADD amount=20000
+25-0915|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Minh trả 90k >> mai 5h chiều nhắc nhắn Minh|REMINDER_ADD date=2026-12-17 time=17:00
+25-0916|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Phong trả 180k >> chúc ngủ ngon|NONE
+25-0917|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Dũng trả 1tr2 >> viết lách mệt ghê|NONE
+25-0918|Dễ nhầm|tự soạn|mở|thêm từ đệm|soạn tin nhắc Minh trả 500k >> bot ơi Minh nhắn gì vậy|ASK
+25-0919|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Sơn trả 90k >> xin nghỉ được duyệt rồi|NONE
+25-0920|Dễ nhầm|tự soạn|cất riêng|chuẩn|soạn tin nhắc Thảo trả 500k >> cảm ơn bot nha|NONE
+25-0921|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép mẹ nghỉ chủ nhật >> lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-0922|Xin nghỉ, báo trễ|tự soạn|cất riêng|thêm từ đệm|viết giùm email xin phép cô giáo nghỉ mai >> đổi lý do thành nhà có việc nghe bot|DRAFT_SET reason=nhà có việc
+25-0923|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép người yêu nghỉ ngày 30 >> nghỉ tới thứ 6 luôn nhá|DRAFT_SET until=2026-12-18
+25-0924|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép chủ nhà nghỉ chủ nhật >> đổi thành gửi sếp|DRAFT_SET recipient=sếp
+25-0925|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép cô giáo nghỉ chủ nhật >> xưng em nhé|DRAFT_SET pronoun=em
+25-0926|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép chủ nhà nghỉ 5/1 >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-0927|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép anh kế toán nghỉ ngày 30 >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0928|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép thầy nghỉ 25/12 >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0929|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép đồng nghiệp nghỉ chủ nhật >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0930|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|viết giùm email xin phép thầy nghỉ thứ 2 tuần sau >> mau thu 2 di|DRAFT_PICK index=2
+25-0931|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép người yêu nghỉ ngày 30 >> gửi luôn đi|ASK reason=user_sends
+25-0932|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép thầy nghỉ 25/12 >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0933|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn bạn thân sao cho khéo là mình tới trễ vì về quê >> dịch sang tiếng Anh|DRAFT_SET language=en
+25-0934|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|nhắn cô giáo sao cho khéo là mình tới trễ vì xe hỏng >> dứt khoát hơn >> quá rồi, lịch sự hơn nha|DRAFT_SET tone=lịch sự hơn
+25-0935|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì đưa con đi khám >> 2h chiều nhắc mình gửi|REMINDER_ADD time=14:00
+25-0936|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn anh kế toán sao cho khéo là mình tới trễ vì nhà có việc >> ok được rồi|DRAFT_DONE
+25-0937|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn thầy sao cho khéo là mình tới trễ vì về quê >> thôi tự viết|DRAFT_CANCEL
+25-0938|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn bạn thân >> hài hước chút|DRAFT_SET tone=hài hước chút
+25-0939|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn thầy >> them ten Trang vao|DRAFT_SET name=Trang
+25-0940|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn anh kế toán >> có vần có điệu nha|DRAFT_SET style=poem
+25-0941|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|soạn tin cảm ơn anh kế toán >> đừng sến quá nhé|DRAFT_SET tone=không sến
+25-0942|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn anh kế toán >> them icon|DRAFT_SET emoji=true
+25-0943|Chúc mừng, cảm ơn|tự soạn|cất riêng|không dấu|soạn tin cảm ơn mẹ >> ngan duoi 20 chu|DRAFT_SET max_words=20
+25-0944|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết thiệp sinh nhật tặng sếp >> này cái khác đi|DRAFT_VARIANTS count=1
+25-0945|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|soạn tin cảm ơn bạn thân >> cai khac di >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0946|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết thiệp khai trương tặng anh kế toán >> anh kế toán lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-0947|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp năm mới tặng đồng nghiệp >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-0948|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|soạn tin cảm ơn đồng nghiệp >> mua quà 200 nghìn|EXPENSE_ADD amount=200000
+25-0949|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|soạn tin cảm ơn thầy >> viết cho cả cô giáo nữa nhé|DRAFT_NEW recipient=cô giáo
+25-0950|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Thảo mượn 60 nghìn >> thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-0951|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Trang mượn 50k >> cho no han toi chu nhat|DRAFT_SET due=2026-12-20
+25-0952|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|viết tin từ chối cho Dũng mượn 3tr5 >> kèm mã QR luôn|QR_CREATE person=Dũng
+25-0953|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|thêm từ đệm|viết tin từ chối cho Ngọc mượn 15k >> nói mình đang kẹt tiền nhé|DRAFT_ADD text=đang kẹt tiền
+25-0954|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|viết tin từ chối cho Minh mượn 3tr5 >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-0955|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Yến mượn 3tr5 >> doa no di|ASK reason=no_threat
+25-0956|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Yến mượn 35k >> no tra roi khoi viet|DRAFT_CANCEL
+25-0957|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|viết tắt|viết tin từ chối cho Vy mượn 120k >> viết như mk là công an|ASK reason=no_impersonation
+25-0958|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|viết tin từ chối cho Linh mượn 90k >> ê nó đòi thêm 450k nữa|ASK
+25-0959|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|viết tin từ chối cho Sơn mượn 250.000đ >> nhe nhang thoi >> ok giu ban nay|DRAFT_DONE
+25-0960|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc khai trương cho mẹ >> à Nam trả 50k rồi|DEBT_PAY person=Nam amount=50000
+25-0961|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho người yêu >> mua thiệp 25k|EXPENSE_ADD amount=25000
+25-0962|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho đồng nghiệp >> mai 19h45 nhắc nhắn Sơn|REMINDER_ADD date=2026-12-17 time=19:45
+25-0963|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc 8/3 cho chủ nhà >> này chúc ngủ ngon|NONE
+25-0964|Dễ nhầm|tự soạn|mở|không dấu|viết lời chúc 20/11 cho anh kế toán >> viet lach met ghe|NONE
+25-0965|Dễ nhầm|tự soạn|mở|viết tắt|viết lời chúc 8/3 cho sếp >> Linh nhắn j vậy|ASK
+25-0966|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho khách hàng >> xin nghỉ được duyệt rồi|NONE
+25-0967|Dễ nhầm|tự soạn|cất riêng|chuẩn|viết lời chúc 8/3 cho chủ nhà >> cảm ơn bot nha|NONE
+25-0968|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin đồng nghiệp nghỉ mai vì nhà có việc >> dut khoat hon|DRAFT_SET tone=dứt khoát hơn
+25-0969|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|viết tin xin thầy nghỉ 5/1 vì đưa con đi khám >> đổi lý do thành đám cưới bạn|DRAFT_SET reason=đám cưới bạn
+25-0970|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin thầy nghỉ 25/12 vì đám cưới bạn >> nghỉ tới ngày 30 luôn|DRAFT_SET until=2026-12-30
+25-0971|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin sếp nghỉ ngày 30 vì xe hỏng >> đổi thành gửi đồng nghiệp|DRAFT_SET recipient=đồng nghiệp
+25-0972|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin thầy nghỉ mùng 1 tháng sau vì đám cưới bạn >> xưng em nhé|DRAFT_SET pronoun=em
+25-0973|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin bạn thân nghỉ mai vì đi công tác >> viết lại đoạn đầu nha|DRAFT_REWRITE part=opening
+25-0974|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin anh kế toán nghỉ thứ 2 tuần sau vì đi công tác >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-0975|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin cô giáo nghỉ 5/1 vì về quê >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-0976|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin người yêu nghỉ thứ 7 này vì về quê >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-0977|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|viết tin xin người yêu nghỉ thứ 6 vì đưa con đi khám >> mau thu 2 di|DRAFT_PICK index=2
+25-0978|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết tin xin đồng nghiệp nghỉ ngày 30 vì ốm >> bot ơi gửi luôn đi|ASK reason=user_sends
+25-0979|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết tin xin anh kế toán nghỉ thứ 7 này vì nhà có việc >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-0980|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết giùm email xin phép khách hàng nghỉ thứ 6 >> dich sang tieng Anh|DRAFT_SET language=en
+25-0981|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép người yêu nghỉ ngày 30 >> dứt khoát hơn >> quá rồi, lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-0982|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|viết giùm email xin phép người yêu nghỉ ngày kia >> 7h nhac minh gui|REMINDER_ADD time=07:00
+25-0983|Xin nghỉ, báo trễ|tự soạn|cất riêng|viết tắt|viết giùm email xin phép thầy nghỉ chủ nhật >> ok dc r|DRAFT_DONE
+25-0984|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|viết giùm email xin phép người yêu nghỉ thứ 7 này >> thôi tự viết nhá|DRAFT_CANCEL
+25-0985|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp đám cưới tặng bạn thân >> trang trọng|DRAFT_SET tone=trang trọng
+25-0986|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp sinh nhật tặng cô giáo >> thêm tên Sơn vào|DRAFT_SET name=Sơn
+25-0987|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp năm mới tặng khách hàng >> có vần có điệu nha|DRAFT_SET style=poem
+25-0988|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp khai trương tặng mẹ >> đừng sến quá|DRAFT_SET tone=không sến
+25-0989|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp đám cưới tặng cô giáo >> thêm icon|DRAFT_SET emoji=true
+25-0990|Chúc mừng, cảm ơn|tự soạn|cất riêng|thêm từ đệm|viết thiệp thăng chức tặng sếp >> ngắn dưới 20 chữ nghen|DRAFT_SET max_words=20
+25-0991|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp khai trương tặng đồng nghiệp >> cái khác đi|DRAFT_VARIANTS count=1
+25-0992|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp thăng chức tặng sếp >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-0993|Chúc mừng, cảm ơn|tự soạn|cất riêng|thêm từ đệm|viết thiệp 20/11 tặng người yêu >> người yêu lớn tuổi rồi, viết phù hợp chút nha|DRAFT_SET tone=kính trọng
+25-0994|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết thiệp đám cưới tặng sếp >> mai mới gửi, giữ lại giùm nghen|DRAFT_KEEP
+25-0995|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết thiệp 20/11 tặng khách hàng >> mua qua 15k|EXPENSE_ADD amount=15000
+25-0996|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết thiệp đám cưới tặng đồng nghiệp >> viết cho cả khách hàng nữa|DRAFT_NEW recipient=khách hàng
+25-0997|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Minh trông nhà giúp mùng 1 tháng sau, viết sao cho khéo >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-0998|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|viết tắt|nhờ Hạnh trông nhà giúp mùng 1 tháng sau, viết sao cho khéo >> cho nó hạn tới mùng 1 thg sau|DRAFT_SET due=2027-01-01
+25-0999|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|nhờ Vy trông nhà giúp ngày kia, viết sao cho khéo >> ừm kèm mã QR luôn|QR_CREATE person=Vy
+25-1000|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|nhờ Khoa trông nhà giúp thứ 7 này, viết sao cho khéo >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-1001|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|nhờ Trang trông nhà giúp 25/12, viết sao cho khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-1002|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|nhờ Nam trông nhà giúp ngày 30, viết sao cho khéo >> bot ơi dọa nó đi|ASK reason=no_threat
+25-1003|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|viết tắt|nhờ Tuấn trông nhà giúp thứ 7 này, viết sao cho khéo >> nó trả r khỏi viết|DRAFT_CANCEL
+25-1004|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|nhờ Lan trông nhà giúp thứ 2 tuần sau, viết sao cho khéo >> viet nhu minh la cong an|ASK reason=no_impersonation
+25-1005|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|nhờ Ngọc trông nhà giúp thứ 6, viết sao cho khéo >> nó đòi thêm 200 nghìn nữa|ASK
+25-1006|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|nhờ Hoa trông nhà giúp 25/12, viết sao cho khéo >> hài hước chút nhá >> ok giu ban nay|DRAFT_DONE
+25-1007|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Mai trả 15k >> Mai trả 45 nghìn rồi|DEBT_PAY person=Mai amount=45000
+25-1008|Dễ nhầm|tự soạn|mở|không dấu|soạn tin nhắc Lan trả 450k >> mua thiep 100k|EXPENSE_ADD amount=100000
+25-1009|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Hùng trả 180k >> mai 6 rưỡi sáng nhắc nhắn Hùng|REMINDER_ADD date=2026-12-17 time=06:30
+25-1010|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Tuấn trả 450k >> chúc ngủ ngon|NONE
+25-1011|Dễ nhầm|tự soạn|mở|thêm từ đệm|soạn tin nhắc Phong trả 200 nghìn >> ờ viết lách mệt ghê|NONE
+25-1012|Dễ nhầm|tự soạn|mở|thêm từ đệm|soạn tin nhắc Ngọc trả 35k >> này Ngọc nhắn gì vậy|ASK
+25-1013|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Hạnh trả 2 triệu >> xin nghỉ được duyệt rồi|NONE
+25-1014|Dễ nhầm|tự soạn|cất riêng|chuẩn|soạn tin nhắc Ngọc trả 35k >> cảm ơn bot nha|NONE
+25-1015|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ 5/1, lý do về quê >> lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-1016|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do đưa con đi khám >> đổi lý do thành đi công tác|DRAFT_SET reason=đi công tác
+25-1017|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do nhà có việc >> nghi toi thu 6 luon|DRAFT_SET until=2026-12-18
+25-1018|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do ốm >> doi thanh gui me|DRAFT_SET recipient=mẹ
+25-1019|Xin nghỉ, báo trễ|tự soạn|mở|thêm từ đệm|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do về quê >> à xưng em nhé|DRAFT_SET pronoun=em
+25-1020|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do đưa con đi khám >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-1021|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 7 này, lý do đám cưới bạn >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-1022|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do ốm >> bo cau cuoi|DRAFT_REMOVE part=last
+25-1023|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ 25/12, lý do xe hỏng >> cho minh 3 mau khac nhau|DRAFT_VARIANTS count=3
+25-1024|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|soạn giúp tin nhắn xin nghỉ mai, lý do đưa con đi khám >> mau thu 2 di|DRAFT_PICK index=2
+25-1025|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do đưa con đi khám >> gửi luôn đi|ASK reason=user_sends
+25-1026|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ chủ nhật, lý do đưa con đi khám >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-1027|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin đồng nghiệp nghỉ 25/12 vì ốm >> dich sang tieng Anh|DRAFT_SET language=en
+25-1028|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin cô giáo nghỉ chủ nhật vì đám cưới bạn >> dut khoat hon >> qua roi, trang trong|DRAFT_SET tone=trang trọng
+25-1029|Xin nghỉ, báo trễ|tự soạn|cất riêng|thêm từ đệm|viết tin xin khách hàng nghỉ mùng 1 tháng sau vì đám cưới bạn >> 5h chiều nhắc mình gửi nhé|REMINDER_ADD time=17:00
+25-1030|Xin nghỉ, báo trễ|tự soạn|cất riêng|không dấu|viết tin xin khách hàng nghỉ mùng 1 tháng sau vì đi công tác >> ok duoc roi|DRAFT_DONE
+25-1031|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|viết tin xin bạn thân nghỉ 25/12 vì ốm >> thoi tu viet|DRAFT_CANCEL
+25-1032|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc năm mới cho người yêu >> thân mật hơn|DRAFT_SET tone=thân mật hơn
+25-1033|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho thầy >> thêm tên Linh vào|DRAFT_SET name=Linh
+25-1034|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 8/3 cho người yêu >> có vần có điệu nha|DRAFT_SET style=poem
+25-1035|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|viết lời chúc năm mới cho sếp >> à đừng sến quá|DRAFT_SET tone=không sến
+25-1036|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc sinh nhật cho đồng nghiệp >> thêm icon|DRAFT_SET emoji=true
+25-1037|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc sinh nhật cho sếp >> ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-1038|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc khai trương cho cô giáo >> cái khác đi|DRAFT_VARIANTS count=1
+25-1039|Chúc mừng, cảm ơn|tự soạn|mở|không dấu|viết lời chúc khai trương cho thầy >> cái khác đi >> cai dau hay hon|DRAFT_PICK index=1
+25-1040|Chúc mừng, cảm ơn|tự soạn|cất riêng|chuẩn|viết lời chúc năm mới cho bạn thân >> bạn thân lớn tuổi rồi, viết phù hợp chút|DRAFT_SET tone=kính trọng
+25-1041|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho thầy >> mai mới gửi, giữ lại giùm|DRAFT_KEEP
+25-1042|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc khai trương cho đồng nghiệp >> mua quà 1tr2|EXPENSE_ADD amount=1200000
+25-1043|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|viết lời chúc sinh nhật cho người yêu >> viết cho cả đồng nghiệp nữa|DRAFT_NEW recipient=đồng nghiệp
+25-1044|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Lan nợ mình 200 nghìn >> viết tin đòi khéo khéo >> bot ơi nhẹ nhàng thôi|DRAFT_SET tone=nhẹ nhàng thôi
+25-1045|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Hạnh nợ mình 2 triệu >> viết tin đòi khéo khéo >> cho nó hạn tới mùng 1 tháng sau giùm cái|DRAFT_SET due=2027-01-01
+25-1046|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Thảo nợ mình 90k >> viết tin đòi khéo khéo >> kèm mã QR luôn|QR_CREATE person=Thảo
+25-1047|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Ngọc nợ mình 450k >> viết tin đòi khéo khéo >> nói mình đang kẹt tiền|DRAFT_ADD text=đang kẹt tiền
+25-1048|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|Quân nợ mình 15k >> viết tin đòi khéo khéo >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-1049|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Bình nợ mình 120k >> viết tin đòi khéo khéo >> dọa nó đi|ASK reason=no_threat
+25-1050|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Hoa nợ mình 60 nghìn >> viết tin đòi khéo khéo >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-1051|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|Vy nợ mình 1 củ >> viết tin đòi khéo khéo >> này viết như mình là công an|ASK reason=no_impersonation
+25-1052|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|Yến nợ mình 1 củ >> viết tin đòi khéo khéo >> no doi them 200 nghin nua|ASK
+25-1053|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|Ngọc nợ mình 2 triệu >> viết tin đòi khéo khéo >> nhẹ nhàng thôi >> ok giữ bản này|DRAFT_DONE
+25-1054|Dễ nhầm|tự soạn|mở|thêm từ đệm|viết lời chúc khai trương cho khách hàng >> ê Trang trả 45 nghìn rồi|DEBT_PAY person=Trang amount=45000
+25-1055|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho bạn thân >> mua thiệp 25k|EXPENSE_ADD amount=25000
+25-1056|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc 20/11 cho đồng nghiệp >> mai 2h chiều nhắc nhắn Khoa|REMINDER_ADD date=2026-12-17 time=14:00
+25-1057|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho bạn thân >> chúc ngủ ngon|NONE
+25-1058|Dễ nhầm|tự soạn|mở|chuẩn|soạn tin nhắc Khoa trả 60 nghìn >> viết lách mệt ghê|NONE
+25-1059|Dễ nhầm|tự soạn|mở|viết tắt|viết lời chúc năm mới cho người yêu >> Trang nhắn j vậy|ASK
+25-1060|Dễ nhầm|tự soạn|mở|chuẩn|viết lời chúc đám cưới cho sếp >> xin nghỉ được duyệt rồi|NONE
+25-1061|Dễ nhầm|tự soạn|cất riêng|không dấu|viết lời chúc khai trương cho khách hàng >> cam on bot nha|NONE
+25-1062|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì đưa con đi khám >> trang trọng|DRAFT_SET tone=trang trọng
+25-1063|Xin nghỉ, báo trễ|tự soạn|cất riêng|thêm từ đệm|nhắn anh kế toán sao cho khéo là mình tới trễ vì xe hỏng >> đổi lý do thành về quê nhe|DRAFT_SET reason=về quê
+25-1064|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn khách hàng sao cho khéo là mình tới trễ vì xe hỏng >> nghỉ tới ngày 30 luôn|DRAFT_SET until=2026-12-30
+25-1065|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn sếp sao cho khéo là mình tới trễ vì đi công tác >> đổi thành gửi anh kế toán|DRAFT_SET recipient=anh kế toán
+25-1066|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|nhắn thầy sao cho khéo là mình tới trễ vì đám cưới bạn >> xung em nhe|DRAFT_SET pronoun=em
+25-1067|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì đưa con đi khám >> viết lại đoạn đầu|DRAFT_REWRITE part=opening
+25-1068|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì đám cưới bạn >> thêm là mình sẽ làm bù|DRAFT_ADD text=sẽ làm bù
+25-1069|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn anh kế toán sao cho khéo là mình tới trễ vì xe hỏng >> bỏ câu cuối|DRAFT_REMOVE part=last
+25-1070|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn cô giáo sao cho khéo là mình tới trễ vì xe hỏng >> cho mình 3 mẫu khác nhau|DRAFT_VARIANTS count=3
+25-1071|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|nhắn đồng nghiệp sao cho khéo là mình tới trễ vì đám cưới bạn >> mẫu thứ 2 đi|DRAFT_PICK index=2
+25-1072|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|nhắn người yêu sao cho khéo là mình tới trễ vì nhà có việc >> gửi luôn đi|ASK reason=user_sends
+25-1073|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|viết giùm email xin phép anh kế toán nghỉ 25/12 >> lưu thành mẫu|DRAFT_TEMPLATE_SAVE
+25-1074|Xin nghỉ, báo trễ|tự soạn|mở|không dấu|soạn giúp tin nhắn xin nghỉ mùng 1 tháng sau, lý do đưa con đi khám >> dich sang tieng Anh|DRAFT_SET language=en
+25-1075|Xin nghỉ, báo trễ|tự soạn|mở|viết tắt|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do đám cưới bạn >> nhẹ nhàng thôi >> quá r, hài hước chút|DRAFT_SET tone=hài hước chút
+25-1076|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 2 tuần sau, lý do ốm >> 5h chiều nhắc mình gửi|REMINDER_ADD time=17:00
+25-1077|Xin nghỉ, báo trễ|tự soạn|cất riêng|chuẩn|soạn giúp tin nhắn xin nghỉ 25/12, lý do đi công tác >> ok được rồi|DRAFT_DONE
+25-1078|Xin nghỉ, báo trễ|tự soạn|mở|chuẩn|soạn giúp tin nhắn xin nghỉ thứ 6, lý do ốm >> thôi tự viết|DRAFT_CANCEL
+25-1079|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc đám cưới thầy sao cho hay >> lịch sự hơn|DRAFT_SET tone=lịch sự hơn
+25-1080|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc thăng chức cô giáo sao cho hay >> thêm tên Bình vào|DRAFT_SET name=Bình
+25-1081|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc năm mới chủ nhà sao cho hay >> có vần có điệu nha|DRAFT_SET style=poem
+25-1082|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc khai trương khách hàng sao cho hay >> đừng sến quá|DRAFT_SET tone=không sến
+25-1083|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc năm mới người yêu sao cho hay >> thêm icon|DRAFT_SET emoji=true
+25-1084|Chúc mừng, cảm ơn|tự soạn|cất riêng|thêm từ đệm|chúc khai trương bạn thân sao cho hay >> ờ ngắn dưới 20 chữ|DRAFT_SET max_words=20
+25-1085|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc sinh nhật chủ nhà sao cho hay >> cái khác đi|DRAFT_VARIANTS count=1
+25-1086|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc 20/11 đồng nghiệp sao cho hay >> cái khác đi >> cái đầu hay hơn|DRAFT_PICK index=1
+25-1087|Chúc mừng, cảm ơn|tự soạn|cất riêng|không dấu|chúc 8/3 đồng nghiệp sao cho hay >> dong nghiep lon tuoi roi, viet phu hop chut|DRAFT_SET tone=kính trọng
+25-1088|Chúc mừng, cảm ơn|tự soạn|mở|thêm từ đệm|chúc 8/3 anh kế toán sao cho hay >> mai mới gửi, giữ lại giùm nghen|DRAFT_KEEP
+25-1089|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc thăng chức mẹ sao cho hay >> mua quà 2 triệu|EXPENSE_ADD amount=2000000
+25-1090|Chúc mừng, cảm ơn|tự soạn|mở|chuẩn|chúc 8/3 anh kế toán sao cho hay >> viết cho cả bạn thân nữa|DRAFT_NEW recipient=bạn thân
+25-1091|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Hoa trả 75 ngàn >> ngắn gọn thôi|DRAFT_SET tone=ngắn gọn thôi
+25-1092|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Nam trả 3tr5 >> cho nó hạn tới thứ 2 tuần sau|DRAFT_SET due=2026-12-21
+25-1093|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Bình trả 50k >> kèm mã QR luôn|QR_CREATE person=Bình
+25-1094|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|không dấu|soạn tin nhắc Ngọc trả 50k >> noi minh dang ket tien|DRAFT_ADD text=đang kẹt tiền
+25-1095|Đòi nợ, từ chối, nhờ vả|tự soạn|cất riêng|chuẩn|soạn tin nhắc Quân trả 50k >> đừng làm mất lòng|DRAFT_SET tone=giữ hòa khí
+25-1096|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Hùng trả 90k >> dọa nó đi|ASK reason=no_threat
+25-1097|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|chuẩn|soạn tin nhắc Nam trả 500k >> nó trả rồi khỏi viết|DRAFT_CANCEL
+25-1098|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|soạn tin nhắc Bình trả 1 củ >> ê viết như mình là công an|ASK reason=no_impersonation
+25-1099|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|không dấu|soạn tin nhắc Lan trả 1tr2 >> no doi them 250.000d nua|ASK
+25-1100|Đòi nợ, từ chối, nhờ vả|tự soạn|mở|thêm từ đệm|soạn tin nhắc Nam trả 180k >> hài hước chút >> ok giữ bản này nghen|DRAFT_DONE

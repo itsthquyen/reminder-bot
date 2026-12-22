@@ -1,0 +1,1102 @@
+# 15 · Theo dõi thuốc. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+15-0001|Hỏi lại|tatoeba:thuoc|mở|câu thật|sắt 8h và 20h, còn 20 viên >> lưu >> Chúng tôi sửng sốt trước khả năng ăn nói của thằng bé.|NONE
+15-0002|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc dị ứng 6h, 14h và 22h >> thêm thuốc tiểu đường lúc 21h >> bên cạnh đó thì không chỉ có người bệnh mà cả người nhà nữa cũng cần phải động viên vừa hạt qua một chút những cái sở|NONE
+15-0003|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C 7h với 19h, còn 60 viên >> lưu >> Cô ấy làm y tá trong bệnh viện.|NONE
+15-0004|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống sắt 8h và 20h >> thêm thuốc dị ứng lúc 21h >> hầu hết chúng ta ở thế giới phát triển phương tây họ thường uống rượu vang và cà phê hàng ngày vẫn năng|NONE
+15-0005|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường sáng 7h tối 9h và thuốc dị ứng buổi tối >> lưu >> Anh ấy xin một điếu thuốc.|NONE
+15-0006|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc tiểu đường 8h và 20h, còn 30 viên >> lưu >> [...] thì những cái loại thuốc này nó có một cái ưu điểm là nó ít có tương tác hay là ảnh hưởng bởi các cái loại|NONE
+15-0007|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dị ứng 7h với 19h, còn 30 viên >> lưu >> Chúng tôi sẽ đi cùng bạn đến bệnh viện.|NONE
+15-0008|Hỏi lại|vietmed:thuoc|mở|câu thật|sắt 7h với 19h, còn 10 viên >> lưu >> loạn tâm thần khác bằng thuốc chẳng hạn nó cũng góp một phần làm cho cái tình trạng rối loạn ở tâm lý họ có khi là|NONE
+15-0009|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống canxi 8h và 20h >> thêm kháng sinh lúc 21h >> Tôi là một bác sĩ.|NONE
+15-0010|Hỏi lại|vietmed:thuoc|mở|câu thật|vitamin C 8h và 20h, còn 10 viên >> lưu >> viên bị kết án và họ đã được thả tự do hệ miễn dịch của họ đã cứu họ thoát khỏi|NONE
+15-0011|Hỏi lại|tatoeba:thuoc|mở|câu thật|kháng sinh sáng 7h tối 9h, còn 20 viên >> lưu >> Cô ta có bị đau bụng không?|NONE
+15-0012|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống men vi sinh 7h với 19h và thuốc dị ứng buổi tối >> lưu >> thuốc dù đó là thuốc tây y đông y hay là cây mà tự sử dụng một mình thì|NONE
+15-0013|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|thuốc huyết áp 7h với 19h, còn 10 viên >> lưu >> Tom không muốn trở thành bác sĩ thú y.|NONE
+15-0014|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh 6h, 14h và 22h >> thêm thuốc tiểu đường lúc 21h >> đột quỵ rồi là những cái thuốc tiêm phòng vắcxin thì đối với những các bệnh nhân mà bị các bệnh lý nền này thì chúng|NONE
+15-0015|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống sắt 7h với 19h và kháng sinh buổi tối >> lưu >> Anh ấy đã bỏ thuốc.|NONE
+15-0016|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống men vi sinh sáng 7h tối 9h >> thêm thuốc dị ứng lúc 21h >> như thế này cô không có nêu các bệnh nền nhưng mà cô lại nói là cái bệnh của cô là phải uống thuốc định kỳ hàng tháng|NONE
+15-0017|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc nhỏ mắt 7h với 19h, còn 14 viên >> lưu >> Tôi đã đến bệnh viện vì tôi bị ốm.|NONE
+15-0018|Hỏi lại|vietmed:thuoc|mở|câu thật|kháng sinh 7h với 19h, còn 10 viên >> lưu >> lúc đó chúng là có cần phải dùng thuốc kháng đông để phòng ngừa đột quỵ cho rung nhỉ|NONE
+15-0019|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dị ứng 6h, 14h và 22h, còn 60 viên >> lưu >> Anh ấy đã không đến được vì bị ốm.|NONE
+15-0020|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường 6h, 14h và 22h >> thêm canxi lúc 21h >> Google ra các bạn sẽ thấy là nhiều cái loại thức ăn mà có thể chứa nhiều vitamin K có một loại thuốc chúng ta kháng|NONE
+15-0021|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dị ứng 8h và 20h, còn 20 viên >> lưu >> Cô ấy đã tưởng tôi là một bác sĩ.|NONE
+15-0022|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống vitamin C 7h với 19h và thuốc huyết áp buổi tối >> lưu >> trị liệu về trầm cảm bằng thuốc này kia chẳng hạn hay là trị liệu các cái|NONE
+15-0023|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống kháng sinh sáng 7h tối 9h và siro ho buổi tối >> lưu >> Anh ta sẽ là một bác sĩ tốt.|NONE
+15-0024|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống kháng sinh sáng 7h tối 9h và men vi sinh buổi tối >> lưu >> là tốt và cũng có một cái năng lượng thế rồi chúng ta có thể uống nước trắng và một số cái một số cái quan niệm thì|NONE
+15-0025|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dị ứng 7h với 19h, còn 14 viên >> lưu >> Chúng tôi là bác sĩ.|NONE
+15-0026|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh 7h với 19h >> thêm canxi lúc 21h >> nhưng mà lại có thần có tá có xứ đấy là những cái vị thuốc mà nó làm gì nó làm hỗ trợ để|NONE
+15-0027|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|canxi 6h, 14h và 22h, còn 20 viên >> lưu >> Tôi rất buồn khi nghe nói mẹ bạn bị ốm.|NONE
+15-0028|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc dạ dày 8h và 20h và thuốc huyết áp buổi tối >> lưu >> người thân cũng như là người chăm sóc và khi đến khi đó thì các phương pháp điều trị dùng thuốc vật lý trị liệu nó vẫn|NONE
+15-0029|Hỏi lại|tatoeba:thuoc|mở|câu thật|canxi 7h với 19h, còn 14 viên >> lưu >> Cô ấy là bác sĩ.|NONE
+15-0030|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống vitamin C sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> ngưng thuốc được và theo thời gian vẫn có thể sẽ phải tăng thuốc lên trở lại kết hợp với tăng kích thích não sâu tăng|NONE
+15-0031|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống thuốc nhỏ mắt 7h với 19h và thuốc dạ dày buổi tối >> lưu >> Tôi ở nhà vì tôi bị ốm.|NONE
+15-0032|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống sắt 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> chuyên khoa và phải có sự theo dõi vì thế là chúng ta không có nên tự ý sử dụng những cái nhóm thuốc này bên|NONE
+15-0033|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|men vi sinh 8h và 20h, còn 10 viên >> lưu >> Bố tôi đã bỏ thuốc.|NONE
+15-0034|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc nhỏ mắt 8h và 20h và thuốc tiểu đường buổi tối >> lưu >> có một cái tinh thần thoải mái rồi ăn uống dinh dưỡng đầy đủ thì chúng ta sẽ có một cái sức đề kháng|NONE
+15-0035|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc huyết áp 8h và 20h và thuốc dạ dày buổi tối >> lưu >> Tôi uống thuốc để khỏi bị say xe.|NONE
+15-0036|Hỏi lại|vietmed:thuoc|mở|câu thật|men vi sinh 7h với 19h, còn 10 viên >> lưu >> trống ngực này tim đập nhanh này rồi những cái bác cũng đang sử dụng các cái thuốc để giảm nhịp tim của các|NONE
+15-0037|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống sắt 7h với 19h và kháng sinh buổi tối >> lưu >> Tom dùng xe máy của mình chở Mary phía sau đến bệnh viện.|NONE
+15-0038|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc nhỏ mắt 6h, 14h và 22h >> thêm thuốc dị ứng lúc 21h >> thì kết luận á là phải mang nịt rồi phải đi châm cứu rồi cho uống thuốc kết hợp đông tây luôn|NONE
+15-0039|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường 8h và 20h >> thêm canxi lúc 21h >> Tôi sửng sốt vì đột nhiên có tiếng sấm.|NONE
+15-0040|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc dạ dày 8h và 20h và canxi buổi tối >> lưu >> không giống penicillin hay các loại thuốc tương tự được sản xuất một cách tự nhiên|NONE
+15-0041|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc tiểu đường 8h và 20h, còn 20 viên >> lưu >> Tôi làm việc ở một hiệu thuốc.|NONE
+15-0042|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống men vi sinh 8h và 20h >> thêm sắt lúc 21h >> như prozac và zoloft nằm trong số những loại thuốc được kê đơn thường xuyên nhất trên toàn quốc xin lưu ý với bạn|NONE
+15-0043|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm thuốc dị ứng lúc 21h >> Tôi cần một ít thuốc vì tôi bị nhức đầu.|NONE
+15-0044|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp 7h với 19h >> thêm vitamin C lúc 21h >> đó thì chúng ta cũng chưa dám mà nhưng cái thuốc kháng đông chúng ta uống đâu|NONE
+15-0045|Hỏi lại|tatoeba:thuoc|mở|câu thật|sắt 8h và 20h, còn 60 viên >> lưu >> Tôi không còn sốt nữa.|NONE
+15-0046|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh 6h, 14h và 22h >> thêm vitamin C lúc 21h >> ta sử dụng bỏ cái dùng liều cao thì chúng ta sẽ dễ xảy ra những cái tác dụng phụ rất|NONE
+15-0047|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống thuốc huyết áp 8h và 20h và siro ho buổi tối >> lưu >> Ông ấy dường như luôn luôn ở trong bệnh viện.|NONE
+15-0048|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống canxi 8h và 20h >> thêm thuốc huyết áp lúc 21h >> khoa học này, tránh những cái lo lắng căng thẳng quá này rồi là ngủ nghỉ đúng giờ chế độ ăn uống thì ăn cân|NONE
+15-0049|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|siro ho 8h và 20h, còn 20 viên >> lưu >> Tôi phải đi bệnh viện.|NONE
+15-0050|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc dạ dày 8h và 20h, còn 10 viên >> lưu >> cho những cái bác sĩ về sau này đấy thế và đôi khi chúng ta hay nói rằng là gặp thầy gặp thuốc thì đôi khi chúng ta|NONE
+15-0051|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc dạ dày 6h, 14h và 22h >> thêm thuốc huyết áp lúc 21h >> Nói với họ cậu bị ốm.|NONE
+15-0052|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm sắt lúc 21h >> được tự ý giảm liều thuốc rất nhiều người cứ nghe mách bảo là có cây nọ có lá|NONE
+15-0053|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống canxi 6h, 14h và 22h >> thêm sắt lúc 21h >> Cô ấy đã cho rằng tôi là một bác sĩ.|NONE
+15-0054|Hỏi lại|vietmed:thuoc|mở|câu thật|vitamin C 8h và 20h, còn 20 viên >> lưu >> khi mà bị căng thẳng stress là tâm trạng bất ổn như vậy á thì cái hành vi của họ lại thường là đi kiếm tìm cái ăn uống|NONE
+15-0055|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống canxi 7h với 19h >> thêm thuốc dạ dày lúc 21h >> Tom không phải là bác sĩ.|NONE
+15-0056|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống kháng sinh 6h, 14h và 22h và canxi buổi tối >> lưu >> cái viên thuốc hạ huyết áp khẩn cấp từ đấy thì tôi mới lại càng thấy cái mức độ nguy|NONE
+15-0057|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường sáng 7h tối 9h và men vi sinh buổi tối >> lưu >> Tom là bác sĩ thú y.|NONE
+15-0058|Hỏi lại|vietmed:thuoc|mở|câu thật|sắt 7h với 19h, còn 14 viên >> lưu >> mái để nhân viên lấy mẫu và nhân viên y tế lúc đó thì đứng sang một bên là không|NONE
+15-0059|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống siro ho 8h và 20h và thuốc huyết áp buổi tối >> lưu >> Tom bị đau bụng và đi ngủ sớm.|NONE
+15-0060|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc tiểu đường 7h với 19h, còn 30 viên >> lưu >> và không có cách chữa trị nhanh chóng hay loại thuốc nào để thậm chí kìm hãm sự phát triển nhanh chóng của nó|NONE
+15-0061|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc dạ dày 8h và 20h và siro ho buổi tối >> lưu >> Tôi sốt ruột chờ cho màn đêm buông xuống.|NONE
+15-0062|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống thuốc tiểu đường sáng 7h tối 9h và thuốc nhỏ mắt buổi tối >> lưu >> nguyên khác nhau gây ra các biểu hiện trên phải tùy vào nguyên nhân cụ thể thì thầy thuốc mới có thể|NONE
+15-0063|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống men vi sinh 8h và 20h và canxi buổi tối >> lưu >> Cô ấy không phải là một bác sĩ, mà là một giáo viên.|NONE
+15-0064|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|kháng sinh sáng 7h tối 9h, còn 30 viên >> lưu >> là do chính bệnh parkinson hay là do thuốc gây ra tại vì một số trường hợp người bệnh parkinson mà có táo|NONE
+15-0065|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc dị ứng 7h với 19h và thuốc huyết áp buổi tối >> lưu >> Họ xem anh ấy là bác sĩ giỏi nhất thị trấn.|NONE
+15-0066|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường 7h với 19h >> thêm sắt lúc 21h >> ở giai đoạn ba mà chúng ta sử dụng các thuốc kiểm soát tốt cũng như là các phương tiện điều trị hỗ trợ tốt thì|NONE
+15-0067|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc huyết áp 8h và 20h và thuốc dị ứng buổi tối >> lưu >> Tôi muốn mua thuốc nhỏ mắt.|NONE
+15-0068|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống thuốc dị ứng 6h, 14h và 22h và canxi buổi tối >> lưu >> cho có những trường hợp ví dụ khi thuốc kháng sinh có thể cứu mạng và rất cần thiết|NONE
+15-0069|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống sắt sáng 7h tối 9h >> thêm thuốc tiểu đường lúc 21h >> Tôi đau răng.|NONE
+15-0070|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc tiểu đường sáng 7h tối 9h >> thêm thuốc huyết áp lúc 21h >> là điều trị đó khó khăn với thuốc uống thuốc thoa thôi thì đội ngũ bác sĩ của chúng tôi sẽ có thể kê những cái|NONE
+15-0071|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc nhỏ mắt 7h với 19h, còn 30 viên >> lưu >> Tôi bị đau đầu. Tôi đi ngủ.|NONE
+15-0072|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|canxi 8h và 20h, còn 10 viên >> lưu >> bình thường thì người ta có thể đổi thuốc khác người ta có thể tăng liều người ta có thể kết hợp các|NONE
+15-0073|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc dị ứng 6h, 14h và 22h và siro ho buổi tối >> lưu >> Anh ấy đã lựa chọn tiếp bước người cha và trở thành bác sĩ.|NONE
+15-0074|Hỏi lại|vietmed:thuoc|mở|câu thật|vitamin C sáng 7h tối 9h, còn 20 viên >> lưu >> thường xuyên và chúng ta tuân thủ những đơn thuốc cái thứ hai là trong vấn đề sinh hoạt thì chúng ta phải lưu ý thế|NONE
+15-0075|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc tiểu đường sáng 7h tối 9h, còn 20 viên >> lưu >> Anh ấy nói với tôi là cô ấy bị ốm.|NONE
+15-0076|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường 7h với 19h và men vi sinh buổi tối >> lưu >> ngày đối với các thuốc mà gọi là kháng vitamin K đó thì không còn thuốc trong người nữa nghĩa là không còn thuốc|NONE
+15-0077|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống vitamin C 7h với 19h >> thêm sắt lúc 21h >> Tôi không phải bác sĩ, mà là giáo viên.|NONE
+15-0078|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc dạ dày 7h với 19h >> thêm canxi lúc 21h >> và trong những cái loại nước đó thì bạn có thể cho ông uống sữa và uống sữa không quá ngọt thì sẽ không xót mà sữa|NONE
+15-0079|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc dị ứng 7h với 19h >> thêm canxi lúc 21h >> Tôi không thể đến trường ngày hôm nay. Tôi đang bị ốm.|NONE
+15-0080|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống siro ho 8h và 20h và kháng sinh buổi tối >> lưu >> à nhân viên mà thực hiện nhiệm vụ này sẽ yêu cầu cái người đi qua là khai báo y|NONE
+15-0081|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C 7h với 19h, còn 30 viên >> lưu >> Cô ấy hình như bị đau đầu.|NONE
+15-0082|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|thuốc tiểu đường 6h, 14h và 22h, còn 60 viên >> lưu >> rồi à cạo gió cắt lễ hay là thậm chí là vắt chanh hoặc là thậm chí uống những cái|NONE
+15-0083|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|canxi 7h với 19h, còn 10 viên >> lưu >> Tôi tưởng anh ấy bị ốm.|NONE
+15-0084|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc dạ dày sáng 7h tối 9h, còn 60 viên >> lưu >> có chỉ định sử dụng thuốc kháng đông để được phòng ngừa đột quỵ do rung nhĩ rồi cái tình trạng nhịp chậm|NONE
+15-0085|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống siro ho sáng 7h tối 9h >> thêm vitamin C lúc 21h >> Anh ta có bị đau bụng không?|NONE
+15-0086|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường 8h và 20h và thuốc dị ứng buổi tối >> lưu >> xem xét cẩn thận cái tình cái tình trạng của người bệnh xem xem là bệnh nhân này có chỉ định sử dụng thuốc kháng|NONE
+15-0087|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống men vi sinh 7h với 19h >> thêm thuốc dạ dày lúc 21h >> Tôi đang bỏ thuốc.|NONE
+15-0088|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống men vi sinh 8h và 20h và sắt buổi tối >> lưu >> hành trình hướng đến một cuộc sống khỏe mạnh hạnh phúc và viên mãn thưa quý vị và các bạn vào đến đây thì thời lượng|NONE
+15-0089|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C 6h, 14h và 22h, còn 10 viên >> lưu >> Tôi đã ở bệnh viện.|NONE
+15-0090|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|canxi 7h với 19h, còn 20 viên >> lưu >> tâm lý đó thì mình cũng lưu ý các cây thuốc mê thì mình sẽ phải dùng đối lại|NONE
+15-0091|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|thuốc dị ứng 8h và 20h, còn 20 viên >> lưu >> Tôi bị đau đầu|NONE
+15-0092|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống men vi sinh 6h, 14h và 22h và canxi buổi tối >> lưu >> à có nghĩa là bác bác uống cái thuốc đề kháng chống lại covid và xịt họng à xịt họng là bác dùng loại nào|NONE
+15-0093|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống vitamin C sáng 7h tối 9h và thuốc nhỏ mắt buổi tối >> lưu >> Tom ở trong bệnh viện trong ba tháng.|NONE
+15-0094|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thêm thuốc nhỏ mắt lúc 21h >> ta đun sắc thì hiện nay là đã tạo thành dạng viên rồi thì chúng ta kiên trì sử dụng sẽ mang lại được cái|NONE
+15-0095|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|siro ho sáng 7h tối 9h, còn 14 viên >> lưu >> Tôi phải uống những thuốc này. Bác sĩ đã nói vậy.|NONE
+15-0096|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc nhỏ mắt 7h với 19h >> thêm sắt lúc 21h >> thứ ba nữa là có dùng thuốc đột quỵ của hàn quốc được không thì xin bác sĩ cho một lời khuyên vâng|NONE
+15-0097|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc huyết áp 7h với 19h >> thêm thuốc dị ứng lúc 21h >> Ông ấy đã không đến được vì bị ốm.|NONE
+15-0098|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống canxi sáng 7h tối 9h và thuốc dạ dày buổi tối >> lưu >> tính chất trong cơ thể như vậy thì mình sẽ có thể dùng với liều đã cố định luôn là không có không có cần phải xét|NONE
+15-0099|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống canxi sáng 7h tối 9h >> thêm sắt lúc 21h >> Anh ta búng tàn thuốc xuống đất rồi làm điệu bộ lắc lắc đầu khó chịu.|NONE
+15-0100|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|siro ho 8h và 20h, còn 14 viên >> lưu >> hết ạ và đối với cái bệnh lý của bác thì bác đang phải dùng rất nhiều những các cái thuốc nền các cái thuốc để|NONE
+15-0101|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống men vi sinh 6h, 14h và 22h và canxi buổi tối >> lưu >> Tom có sự nghiệp sáng sủa là thầy thuốc.|NONE
+15-0102|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống vitamin C 7h với 19h >> thêm thuốc dạ dày lúc 21h >> thì gọi là nắm được rồi uống cái này là nó đau xong nó nó chuyển sang hai chân chuột nó rút kiểu|NONE
+15-0103|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống kháng sinh 7h với 19h và thuốc dị ứng buổi tối >> lưu >> Tom luôn uống cà phê khi anh ấy đau đầu.|NONE
+15-0104|Hỏi lại|vietmed:thuoc|mở|câu thật|vitamin C 6h, 14h và 22h, còn 60 viên >> lưu >> phương tức là những cái bài thuốc mà đã được tích lũy để chuyên điều trị cho các cái bệnh lý mà đau nhức|NONE
+15-0105|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống siro ho 6h, 14h và 22h >> thêm thuốc huyết áp lúc 21h >> Tom cai thuốc không thành công.|NONE
+15-0106|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống sắt 7h với 19h và thuốc dạ dày buổi tối >> lưu >> kháng đông ở đây chúng ta dùng trên trong cái ý nghĩa là phòng ngừa lâu dài thì đó là thuốc kháng đông uống|NONE
+15-0107|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường 7h với 19h và thuốc huyết áp buổi tối >> lưu >> Tôi đã đi thăm vợ ở bệnh viện.|NONE
+15-0108|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh 8h và 20h >> thêm vitamin C lúc 21h >> hệ hô hấp cũng như là các cái hệ cơ xương khớp và kể cả là ăn uống đi chăng nữa thì đặc biệt là đối với|NONE
+15-0109|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc huyết áp 7h với 19h và sắt buổi tối >> lưu >> Anh ấy làm việc thái quá và bị ốm.|NONE
+15-0110|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống canxi 6h, 14h và 22h và men vi sinh buổi tối >> lưu >> viên trong ngày chia được sáng chiều đấy là vấn đề thứ nhất vấn đề thứ hai là bác bị thoái hóa đương nhiên là chúng ta|NONE
+15-0111|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dị ứng sáng 7h tối 9h, còn 20 viên >> lưu >> Chúng ta là bác sĩ.|NONE
+15-0112|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống men vi sinh 6h, 14h và 22h và thuốc dị ứng buổi tối >> lưu >> nó có cái tác dụng gì không mong muốn không đúng không ạ bởi vì là sao bởi vì là chúng ta bây giờ mà lại lại uống nó|NONE
+15-0113|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường sáng 7h tối 9h >> thêm thuốc nhỏ mắt lúc 21h >> Cô ta đã tự sát bằng thuốc độc để tránh bị xử trảm.|NONE
+15-0114|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh 7h với 19h >> thêm canxi lúc 21h >> thì cái nhóm thuốc này á thì nó là rất là lâu đời và nó không có mất tiền rất là rẻ|NONE
+15-0115|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thêm thuốc dạ dày lúc 21h >> Anh ấy sẽ không đến dự bữa tiệc sinh nhật, vì anh ấy bị ốm.|NONE
+15-0116|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống siro ho 7h với 19h và kháng sinh buổi tối >> lưu >> kết hợp cùng các bài thuốc là độc hoạt tăng ký sinh giúp cho giảm đau an toàn hiệu quả mà nó rất an toàn trên đường tiêu|NONE
+15-0117|Hỏi lại|tatoeba:thuoc|mở|câu thật|kháng sinh 6h, 14h và 22h, còn 14 viên >> lưu >> Họ coi ông ấy là bác sĩ giỏi nhất trong thị trấn.|NONE
+15-0118|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống thuốc huyết áp 8h và 20h và thuốc dạ dày buổi tối >> lưu >> do các cái covid thì là chúng ta nên tăng cường các chế độ ăn uống khoa học nếu mà|NONE
+15-0119|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống men vi sinh 8h và 20h và thuốc dị ứng buổi tối >> lưu >> Con cô ấy bị ốm.|NONE
+15-0120|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc dạ dày 7h với 19h >> thêm siro ho lúc 21h >> người ta thấy là cái việc dùng thuốc đối với lại cái để cải thiện tâm lý của người bệnh đó|NONE
+15-0121|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|vitamin C 6h, 14h và 22h, còn 30 viên >> lưu >> Tôi bị đau răng.|NONE
+15-0122|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống sắt 7h với 19h và vitamin C buổi tối >> lưu >> để làm trắng sáng da thì nếu như mà bạn thấy rằng là cái thuốc uống mà|NONE
+15-0123|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống thuốc tiểu đường 8h và 20h và thuốc dạ dày buổi tối >> lưu >> Cha của anh ta có phải là bác sĩ không?|NONE
+15-0124|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh 6h, 14h và 22h >> thêm sắt lúc 21h >> người bệnh sẽ dùng rất nhiều thuốc để điều trị các triệu chứng của bệnh parkinson và các cái thuốc này nó sẽ gây ra các|NONE
+15-0125|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp 8h và 20h >> thêm kháng sinh lúc 21h >> Anh ta quyết định bỏ thuốc.|NONE
+15-0126|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống vitamin C 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> tốt cho mình không sử dụng rượu bia cà phê và có hút thuốc lá đặc biệt ở trong cái giai đoạn này thế và|NONE
+15-0127|Hỏi lại|tatoeba:thuoc|mở|câu thật|sắt 8h và 20h, còn 60 viên >> lưu >> Cô ấy đã ở trong bệnh viện một tháng nay.|NONE
+15-0128|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống siro ho 8h và 20h và thuốc huyết áp buổi tối >> lưu >> ta phải kiên trì phải có thời gian ví dụ như viên nang đông trùng hạ thảo thì ít nhất là chúng ta phải sử dụng từ ba|NONE
+15-0129|Hỏi lại|tatoeba:thuoc|mở|câu thật|sắt 6h, 14h và 22h, còn 20 viên >> lưu >> Cô ấy không phải là y tá mà là bác sĩ.|NONE
+15-0130|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống siro ho 6h, 14h và 22h và thuốc dạ dày buổi tối >> lưu >> nhưng mà nhiều khi nhiều khi bởi vì là có những người thì chúng ta cứ quan điểm một cái điều là thuốc chỉ thích dùng|NONE
+15-0131|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống kháng sinh 8h và 20h >> thêm thuốc dị ứng lúc 21h >> Tôi bị dị ứng thuốc kháng sinh.|NONE
+15-0132|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc dạ dày sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> viên chia hai lần sáng chiều còn từ tháng thứ ba trở đi chúng ta có thể uống hai viên chia lần sáng chiều cái điều đó|NONE
+15-0133|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống siro ho 6h, 14h và 22h >> thêm vitamin C lúc 21h >> Cha tôi chưa từng bao giờ bị ốm trong cả cuộc đời của ông.|NONE
+15-0134|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống sắt 8h và 20h và men vi sinh buổi tối >> lưu >> ở dép này là hay bị chuột rút hỏi bác sĩ là uống thuốc gì nó đỡ hay nó khỏi|NONE
+15-0135|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống canxi sáng 7h tối 9h >> thêm thuốc tiểu đường lúc 21h >> Tôi bị đau bụng.|NONE
+15-0136|Hỏi lại|vietmed:thuoc|mở|câu thật|sắt 6h, 14h và 22h, còn 20 viên >> lưu >> sao thì các thầy thuốc sẽ dặn à bác uống cái đơn này cái phác đồ này nó chưa làm hba1c nó trở về|NONE
+15-0137|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống siro ho 6h, 14h và 22h và thuốc tiểu đường buổi tối >> lưu >> Anh ấy đã nghỉ học vì bị ốm.|NONE
+15-0138|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thêm sắt lúc 21h >> suốt cuộc đời của người bệnh cũng giống như là quá trình điều trị thuốc vậy|NONE
+15-0139|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc dạ dày 7h với 19h và vitamin C buổi tối >> lưu >> Tôi nghĩ là bạn nên đưa Tom đến bệnh viện.|NONE
+15-0140|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc huyết áp 8h và 20h, còn 10 viên >> lưu >> có mà mình đã có những cái xét nghiệm mà đã thấy có thay đổi rồi và mình điều trị bằng chế độ ăn hoặc là bằng thuốc|NONE
+15-0141|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống sắt sáng 7h tối 9h và canxi buổi tối >> lưu >> Mary là một bác sĩ.|NONE
+15-0142|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống vitamin C sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> thì người ta có gây thuốc tê nhưng mà cũng sẽ hơi khó chịu và khi chụp ct thành một cái khối như vậy có thể mri|NONE
+15-0143|Hỏi lại|tatoeba:thuoc|mở|câu thật|sắt 8h và 20h, còn 60 viên >> lưu >> Cô ấy đã ở bệnh viện được một tháng.|NONE
+15-0144|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống kháng sinh sáng 7h tối 9h >> thêm thuốc tiểu đường lúc 21h >> cái điều trị mà những cái tình trạng tăng sắc tố chúng ta nên kết hợp vừa uống vừa thoa tại chỗ hoặc thậm chí kết hợp cả|NONE
+15-0145|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường sáng 7h tối 9h và thuốc nhỏ mắt buổi tối >> lưu >> Anh ấy bị ốm. Tuy nhiên, anh ấy muốn đi làm.|NONE
+15-0146|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường 6h, 14h và 22h >> thêm thuốc huyết áp lúc 21h >> cái vị thuốc mà có những cái tác dụng bồi bổ để mà mở rộng phạm vi điều trị|NONE
+15-0147|Hỏi lại|tatoeba:thuoc|mở|câu thật|kháng sinh sáng 7h tối 9h, còn 60 viên >> lưu >> Tôi là bác sĩ.|NONE
+15-0148|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống thuốc dị ứng sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> khi mà chúng ta đưa về hba1c về bình thường rồi á thì chúng ta có thể duy trì một liều|NONE
+15-0149|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc dạ dày 6h, 14h và 22h >> thêm thuốc dị ứng lúc 21h >> Tôi đã đến bệnh viện để hỏi thăm sức khỏe của ông ấy.|NONE
+15-0150|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường 8h và 20h và men vi sinh buổi tối >> lưu >> bạn có đặt câu hỏi là cho tôi hỏi đa số những thuốc cho người bệnh parkinson có phải dễ gây táo bón phải không ạ và|NONE
+15-0151|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống sắt 8h và 20h >> thêm thuốc dạ dày lúc 21h >> Tôi đau đầu gối quá.|NONE
+15-0152|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống siro ho sáng 7h tối 9h và thuốc nhỏ mắt buổi tối >> lưu >> có vấn đề gì liên quan đến việc dùng thuốc hoặc là có cái bệnh gì lý gì khác|NONE
+15-0153|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc huyết áp 8h và 20h, còn 60 viên >> lưu >> Bố anh ấy là thầy thuốc phải không?|NONE
+15-0154|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc dạ dày 8h và 20h, còn 10 viên >> lưu >> cũng không nên hút thuốc lá để mà chúng ta bảo vệ cái lá phổi chúng ta giúp cho|NONE
+15-0155|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống sắt 8h và 20h và thuốc dị ứng buổi tối >> lưu >> Tôi dự định trở thành bác sĩ.|NONE
+15-0156|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> thêm vitamin C lúc 21h >> tác dụng lên cái đường tiêu hóa như là orlistat thì đây là cái nhóm thuốc mà sẽ|NONE
+15-0157|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống canxi 6h, 14h và 22h >> thêm siro ho lúc 21h >> Bà ấy có con trai là thầy thuốc.|NONE
+15-0158|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc dạ dày 7h với 19h và canxi buổi tối >> lưu >> mọi người rung nhĩ đều phải uống thuốc kháng đông nhưng mà hầu như là đa số sẽ được sử dụng thuốc kháng đông để phòng|NONE
+15-0159|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|thuốc nhỏ mắt 8h và 20h, còn 60 viên >> lưu >> Tôi sẽ trở thành một bác sĩ khi tôi lớn lên.|NONE
+15-0160|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc dạ dày 6h, 14h và 22h >> thêm men vi sinh lúc 21h >> đoạn khác nhau và theo như lời chia sẻ của các bác sĩ thì khi thuốc không còn|NONE
+15-0161|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống vitamin C 7h với 19h >> thêm thuốc tiểu đường lúc 21h >> Tôi gặp rắc rối trong việc uống thuốc bột.|NONE
+15-0162|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc dị ứng sáng 7h tối 9h và men vi sinh buổi tối >> lưu >> cũng có dùng mà mấy cái thuốc rồi mà sao không cảm thấy đỡ bác sĩ thành ra là|NONE
+15-0163|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dạ dày 6h, 14h và 22h, còn 30 viên >> lưu >> Tôi đã hết đau đầu.|NONE
+15-0164|Hỏi lại|vietmed:thuoc|mở|câu thật|vitamin C 8h và 20h, còn 14 viên >> lưu >> trầm cảm táo bón với những triệu chứng này mà khi mà uống các thuốc điều trị|NONE
+15-0165|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống men vi sinh 6h, 14h và 22h và sắt buổi tối >> lưu >> Tôi bị ho và sốt nhẹ.|NONE
+15-0166|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường 6h, 14h và 22h và thuốc nhỏ mắt buổi tối >> lưu >> là ngựa cũ hãy để đồ ăn là thuốc và thuốc là đồ ăn của bạn bất kỳ ai cũng có|NONE
+15-0167|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống thuốc nhỏ mắt 7h với 19h >> thêm thuốc dạ dày lúc 21h >> Tôi làm việc trong bệnh viện.|NONE
+15-0168|Hỏi lại|vietmed:thuoc|mở|câu thật|siro ho 6h, 14h và 22h, còn 30 viên >> lưu >> loại thức ăn tại vì khi mà uống các loại thuốc này thì chúng ta không quan tâm lắm cái chuyện là chúng ta ăn nhiều|NONE
+15-0169|Hỏi lại|tatoeba:thuoc|mở|câu thật|kháng sinh 6h, 14h và 22h, còn 10 viên >> lưu >> Họ là bác sĩ.|NONE
+15-0170|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc huyết áp 6h, 14h và 22h, còn 10 viên >> lưu >> khi cho dừng rồi thì thôi mình cũng không cần uống nữa bên cạnh đó nữa thì là mình cũng có một cái chế độ|NONE
+15-0171|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống thuốc nhỏ mắt 6h, 14h và 22h và vitamin C buổi tối >> lưu >> Đó là bởi vì tôi muốn cứu giúp những người bị ốm đau.|NONE
+15-0172|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống vitamin C 7h với 19h và siro ho buổi tối >> lưu >> mất ngủ tê bì nhức mỏi chân tay nữa và khi mà sử dụng các cái loại thuốc giảm đau tuần hoàn não hoạt|NONE
+15-0173|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường 7h với 19h >> thêm thuốc dị ứng lúc 21h >> Anh ấy bảo tôi rằng cha của anh ấy là một bác sĩ.|NONE
+15-0174|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|kháng sinh sáng 7h tối 9h, còn 10 viên >> lưu >> từ mỗi thành viên trong cộng đồng chung của chúng ta và bây giờ đây thì xin mời tất cả quý vị chúng ta sẽ cùng đến với|NONE
+15-0175|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống sắt 8h và 20h và thuốc huyết áp buổi tối >> lưu >> Tom đã không đi đến bác sĩ.|NONE
+15-0176|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống men vi sinh sáng 7h tối 9h và thuốc dạ dày buổi tối >> lưu >> nhưng mà cái khó khăn là cái cái thuốc này không phải là tôi uống|NONE
+15-0177|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|mình đang uống sắt 8h và 20h và thuốc dạ dày buổi tối >> lưu >> Tom uống thuốc vitamin và khoáng chất mỗi ngày|NONE
+15-0178|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc huyết áp sáng 7h tối 9h, còn 30 viên >> lưu >> khi sử dụng trong những cái bài thuốc để điều trị những chứng như là kinh quý chính xung của y học cổ truyền|NONE
+15-0179|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc nhỏ mắt sáng 7h tối 9h, còn 10 viên >> lưu >> Tôi bị ho vì tôi bị cảm lạnh.|NONE
+15-0180|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc dạ dày 6h, 14h và 22h >> thêm canxi lúc 21h >> các trường hợp do đó chúng ta biết rằng là sau phẫu thuật kích thích não sâu thì thuốc vẫn phải tiếp tục chứ không thể|NONE
+15-0181|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống siro ho 7h với 19h >> thêm men vi sinh lúc 21h >> Mẹ bắt tôi uống thuốc.|NONE
+15-0182|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc dạ dày 6h, 14h và 22h, còn 30 viên >> lưu >> so với chống viêm này có cái nhóm chống viêm liên quan đến corticoid và có cái những cái thuốc chống viêm mà không|NONE
+15-0183|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|thuốc huyết áp 6h, 14h và 22h, còn 14 viên >> lưu >> Tôi đáng lẽ nên uống trà gừng để đỡ đau bụng.|NONE
+15-0184|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm sắt lúc 21h >> sản phẩm thuốc tân dược mà đang điều trị đây là một cái điều rất là an toàn quý vị và các bạn những ai mà|NONE
+15-0185|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C sáng 7h tối 9h, còn 30 viên >> lưu >> Anh ấy quyết định trở thành thầy thuốc.|NONE
+15-0186|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống sắt sáng 7h tối 9h >> thêm canxi lúc 21h >> phải tiếp tục uống các cái thuốc với cái lượng gần như gần bằng so với trước trước khi mà phẫu thuật và sau một tháng|NONE
+15-0187|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dạ dày 8h và 20h, còn 14 viên >> lưu >> Tôi cần phải đến bệnh viện vì tôi bị gãy chân.|NONE
+15-0188|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống canxi 7h với 19h và thuốc dạ dày buổi tối >> lưu >> lưu ý sử dụng thì cái thuốc tăng đông đặc biệt là thuốc tăng đông tăng đông thế|NONE
+15-0189|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống men vi sinh 7h với 19h và thuốc nhỏ mắt buổi tối >> lưu >> Mary không thực sự bị ốm; cô ấy chỉ đang giả vờ.|NONE
+15-0190|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc huyết áp 8h và 20h >> thêm canxi lúc 21h >> tháng trở lên đầu tiên là chúng ta dùng bốn viên như tôi vẫn nói chia lần sáng chiều nhưng mà sau đó rồi chúng ta có|NONE
+15-0191|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|kháng sinh sáng 7h tối 9h, còn 60 viên >> lưu >> Tôi đang ở trong bệnh viện.|NONE
+15-0192|Hỏi lại|vietmed:thuoc|mở|câu thật|men vi sinh 8h và 20h, còn 20 viên >> lưu >> quên liều thuốc chúng ta tuân thủ điều trị rất là tốt mà như vậy thì nó phát huy tối đa các tác dụng phòng ngừa đột quỵ|NONE
+15-0193|Hỏi lại|tatoeba:thuoc|mở|câu thật|siro ho 6h, 14h và 22h, còn 14 viên >> lưu >> Tôi phải đi thăm bạn tôi trong bệnh viện.|NONE
+15-0194|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|vitamin C sáng 7h tối 9h, còn 60 viên >> lưu >> khám và và và sẽ được bác sĩ kê đơn uống thuốc ngay bác nhé bác không chần chừ không chờ đến một hai ngày|NONE
+15-0195|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc nhỏ mắt 7h với 19h và kháng sinh buổi tối >> lưu >> Họ chở những người bị thương đến bệnh viện.|NONE
+15-0196|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc nhỏ mắt 8h và 20h và sắt buổi tối >> lưu >> thì những cái nhóm thuốc này nó đều có những cái tác dụng phụ lên đường tiêu hóa như là bệnh nhân có thể đầy bụng|NONE
+15-0197|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C 7h với 19h, còn 10 viên >> lưu >> Cô ấy xứng đáng trở thành một bác sĩ.|NONE
+15-0198|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống vitamin C 8h và 20h >> thêm men vi sinh lúc 21h >> không ảnh hưởng cái gì cả chúng ta cứ tuân thủ theo đúng giờ đủ liều của các cái thuốc kê đơn theo đơn|NONE
+15-0199|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống men vi sinh 7h với 19h >> thêm siro ho lúc 21h >> Anh ấy không bao giờ uống thuốc chống chứng cảm lạnh của mình|NONE
+15-0200|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp 7h với 19h >> thêm kháng sinh lúc 21h >> được thuốc kháng sinh khi sinh con theo phương pháp sinh mổ và điều đó có nghĩa là tất cả trẻ sơ sinh ra đời bằng|NONE
+15-0201|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc tiểu đường 6h, 14h và 22h, còn 60 viên >> lưu >> Tôi đang ở trong bệnh viện. Tôi bị đánh bởi sấm sét|NONE
+15-0202|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống siro ho 8h và 20h >> thêm kháng sinh lúc 21h >> cái tình trạng dùng thuốc đấy và cái huyết áp thì liệu có như thế nào bác ơi cũng muốn hỏi bác|NONE
+15-0203|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống kháng sinh 8h và 20h >> thêm men vi sinh lúc 21h >> Tôi cần một ít thuốc vì tôi bị đau đầu.|NONE
+15-0204|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống thuốc dị ứng 8h và 20h và canxi buổi tối >> lưu >> họ dùng một số những cái thuốc nghe người này mách người kia bảo thì họ sẽ dùng những|NONE
+15-0205|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|men vi sinh 8h và 20h, còn 10 viên >> lưu >> Cô ấy làm y tá trong bệnh viện địa phương.|NONE
+15-0206|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc dị ứng 7h với 19h >> thêm thuốc dạ dày lúc 21h >> cảm thấy rất là phiền đối với thành viên trong gia đình thì họ có thể chủ động hơn lấy cái gói đó bóc ra và|NONE
+15-0207|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống vitamin C 6h, 14h và 22h và thuốc dạ dày buổi tối >> lưu >> Tôi đã bỏ thuốc.|NONE
+15-0208|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường 7h với 19h >> thêm vitamin C lúc 21h >> cái quan trọng là bác nên đi thăm khám luôn để sử dụng các thuốc huyết áp ngay bây giờ bác nhé không chần chờ còn nếu|NONE
+15-0209|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống kháng sinh 6h, 14h và 22h và vitamin C buổi tối >> lưu >> Anh ấy bị đau đầu.|NONE
+15-0210|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống vitamin C 8h và 20h và siro ho buổi tối >> lưu >> thì ờ bịp có nhu cầu cần phải khám bị đột quỵ tim mạch và một người thì đang uống|NONE
+15-0211|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|canxi 7h với 19h, còn 10 viên >> lưu >> Tom do dùng thuốc quá liều nên phải nhập viện để điều trị.|NONE
+15-0212|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thêm men vi sinh lúc 21h >> bác cũng nên giảm không rượu bia không cà phê và không hút thuốc lá có một chế độ vận động tập thể dục phù|NONE
+15-0213|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C 6h, 14h và 22h, còn 30 viên >> lưu >> Bà ấy đã cho rằng tôi là thầy thuốc.|NONE
+15-0214|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống men vi sinh sáng 7h tối 9h >> thêm vitamin C lúc 21h >> cho phép vi khuẩn tránh được tác dụng của penicillin trên thực tế vi khuẩn có thể kháng thuốc|NONE
+15-0215|Hỏi lại|tatoeba:thuoc|mở|câu thật|thuốc dạ dày sáng 7h tối 9h, còn 10 viên >> lưu >> Họ đã phê thuốc tại bữa tiệc.|NONE
+15-0216|Hỏi lại|vietmed:thuoc|mở|câu thật|men vi sinh 6h, 14h và 22h, còn 14 viên >> lưu >> và việc liệu em bé ấy bú sữa mẹ hay uống sữa công thức họ gọi một cách chính đáng hay vi sinh đường ruột là một siêu|NONE
+15-0217|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống thuốc nhỏ mắt 6h, 14h và 22h >> thêm siro ho lúc 21h >> Anh ấy quyết tâm trở thành bác sĩ rồi đi đến những ngôi làng thiếu vắng bác sĩ.|NONE
+15-0218|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống sắt 7h với 19h và kháng sinh buổi tối >> lưu >> con nít đi học cho đến khi lớn lên vào trong học đường lớn ở trong sinh viên|NONE
+15-0219|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc dạ dày 6h, 14h và 22h và men vi sinh buổi tối >> lưu >> Tôi đã thuyết phục anh ấy để được bác sĩ khám bệnh.|NONE
+15-0220|Hỏi lại|vietmed:thuoc|mở|câu thật|canxi sáng 7h tối 9h, còn 20 viên >> lưu >> như chị dùng đấy chị thấy là nó cũng đã cải thiện như vậy rất tốt và nếu mà bác sĩ vẫn kê thì mình vẫn uống còn bác|NONE
+15-0221|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống men vi sinh sáng 7h tối 9h >> thêm thuốc nhỏ mắt lúc 21h >> Tôi bị sốt rất cao.|NONE
+15-0222|Hỏi lại|vietmed:thuoc|mở|câu thật|sắt 8h và 20h, còn 60 viên >> lưu >> thuật kích thích não sâu thì khi mà chúng ta phẫu thuật kích thích não sâu khi đó chúng ta sẽ giảm được cái thuốc thì rõ|NONE
+15-0223|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|nhắc uống siro ho 8h và 20h >> thêm thuốc tiểu đường lúc 21h >> Tôi đã đi bệnh viện.|NONE
+15-0224|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|thuốc huyết áp sáng 7h tối 9h, còn 30 viên >> lưu >> vấn đề là bệnh nền và hàng tháng phải đến bệnh viện để mà lấy thuốc thì chúng tôi liên tưởng đến chuyện là nhiều bệnh|NONE
+15-0225|Hỏi lại|tatoeba:thuoc|mở|câu thật|vitamin C 7h với 19h, còn 60 viên >> lưu >> Tôi cho ông thuốc gây tê tại chỗ.|NONE
+15-0226|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc nhỏ mắt 7h với 19h >> thêm men vi sinh lúc 21h >> những cái phương pháp trị liệu này nè hứa này rất là tốt nè uống thuốc này giảm đó cân rất là nhiều là cái cách này|NONE
+15-0227|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống siro ho 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> Tôi đã đến bệnh viện để hỏi thăm sức khỏe của anh ấy.|NONE
+15-0228|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc huyết áp 8h và 20h, còn 30 viên >> lưu >> chúng ta là rất rất ít khi uống nước và bị uống thuốc nó chỉ là rất đơn giản thôi là nó giúp cơ thể chúng ta|NONE
+15-0229|Hỏi lại|tatoeba:thuoc|mở|câu thật|siro ho 8h và 20h, còn 20 viên >> lưu >> Tôi cần phải đi đến nha sĩ vì tôi bị đau răng.|NONE
+15-0230|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống siro ho 8h và 20h >> thêm thuốc dạ dày lúc 21h >> lưu ý rằng là một số những cái thuốc dùng nó cũng có thể làm cho tăng cân|NONE
+15-0231|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|thuốc tiểu đường 7h với 19h, còn 60 viên >> lưu >> Tôi không phải là bác sĩ.|NONE
+15-0232|Hỏi lại|vietmed:thuoc|mở|câu thật|thuốc tiểu đường 6h, 14h và 22h, còn 30 viên >> lưu >> cha ông ta rất hay sử dụng trong những các cái bài thuốc để điều trị những các cái bệnh lý về trinh kinh quý|NONE
+15-0233|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|vitamin C 6h, 14h và 22h, còn 30 viên >> lưu >> Anh ấy bị ốm mấy ngày vừa qua.|NONE
+15-0234|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|mình đang uống men vi sinh 7h với 19h và thuốc dị ứng buổi tối >> lưu >> và bệnh nhân cũng an tâm để mà có thể sử dụng cái thuốc chống đông để mà phòng ngừa đột quỵ|NONE
+15-0235|Hỏi lại|tatoeba:thuoc|mở|câu thật|sắt 6h, 14h và 22h, còn 10 viên >> lưu >> Cô ấy đã ở (/nằm) bệnh viện được một tháng.|NONE
+15-0236|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống men vi sinh 8h và 20h và thuốc dị ứng buổi tối >> lưu >> nữa nhỡ đâu nó tai biến ra bác ạ bác nhé vì huyết áp của bác đang tăng lên rất cao đấy thế và tất cả những cái thuốc mà|NONE
+15-0237|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống men vi sinh sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> Anh ấy làm việc dữ quá khiến rốt cuộc anh ấy bị ốm.|NONE
+15-0238|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống thuốc dạ dày 6h, 14h và 22h >> thêm thuốc tiểu đường lúc 21h >> sau khi mổ đặt điện cực thì tôi có phải dùng thuốc nữa hay không|NONE
+15-0239|Hỏi lại|tatoeba:thuoc|cất riêng|câu thật|thuốc dạ dày 8h và 20h, còn 14 viên >> lưu >> Anh ta có bệnh đau đầu.|NONE
+15-0240|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống vitamin C 7h với 19h >> thêm thuốc dạ dày lúc 21h >> thuốc điều trị về tim mạch nhưng mà giờ hết thuốc rồi thì có nên tiếp tục|NONE
+15-0241|Hỏi lại|tatoeba:thuoc|mở|câu thật|nhắc uống thuốc tiểu đường sáng 7h tối 9h >> thêm thuốc huyết áp lúc 21h >> Tôi đã đến bệnh viện thăm vợ.|NONE
+15-0242|Hỏi lại|vietmed:thuoc|mở|câu thật|mình đang uống thuốc nhỏ mắt 7h với 19h và sắt buổi tối >> lưu >> thuốc lá thì hút thuốc lá thì là làm mất đi nhiều cái chất dinh dưỡng của cơ thể chúng ta đã sinh ra nhiều|NONE
+15-0243|Hỏi lại|tatoeba:thuoc|mở|câu thật|kháng sinh 6h, 14h và 22h, còn 60 viên >> lưu >> Tôi nghĩ là tôi sẽ trở thành bác sĩ.|NONE
+15-0244|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|thuốc tiểu đường 8h và 20h, còn 10 viên >> lưu >> chúng ta sẽ phải sử dụng thuốc và đến cái giai đoạn mà xuất hiện các cái biến chứng thì vấn đề phẫu thuật|NONE
+15-0245|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc tiểu đường 8h và 20h và thuốc dạ dày buổi tối >> lưu >> Tom đau bụng và anh ấy đi ngủ sớm.|NONE
+15-0246|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thêm men vi sinh lúc 21h >> hóa chất trong miệng nên là ăn uống rất là khó khăn mỗi bữa ăn thì chỉ ăn được một chút ít thôi và qua mấy ngày thì bố|NONE
+15-0247|Hỏi lại|tatoeba:thuoc|mở|câu thật|mình đang uống thuốc dị ứng 8h và 20h và vitamin C buổi tối >> lưu >> Tôi sẽ đi cùng với bạn đến gặp bác sĩ.|NONE
+15-0248|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống sắt 8h và 20h >> thêm thuốc huyết áp lúc 21h >> giá bảo hiểm cho cái chi phí phẫu thuật và chi phí thuốc chi phí tiền giường|NONE
+15-0249|Hỏi lại|vietmed:thuoc|mở|câu thật|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> thêm canxi lúc 21h >> thì cần những cái thuốc mà ức chế được cái quá trình viêm đó khi mà nó chống được quá trình viêm thì nó vừa hạn|NONE
+15-0250|Hỏi lại|vietmed:thuoc|cất riêng|câu thật|nhắc uống vitamin C 8h và 20h >> thêm thuốc dạ dày lúc 21h >> thường kém hiệu quả trong điều trị trầm cảm hơn so với thay đổi về chế độ ăn uống trên thực tế nghiên cứu gần đây đang|NONE
+15-0251|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|kháng sinh ngày 2 lần 7h với 19h >> Tôi sống ở Boston năm ngoái. >> mỗi lần nửa viên|MEDICINE_SET name=kháng sinh dose=0.5
+15-0252|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|vitamin C ngày 2 lần 6h, 14h và 22h >> Cô ấy thích động vật. >> còn 30 viên|MEDICINE_SET name=vitamin C stock=30
+15-0253|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|canxi ngày 2 lần sáng 7h tối 9h >> Anh ấy đã rơi nước mắt vì cảm động trước màn biểu diễn của cô ấy. >> uống trong 7 ngày thôi|MEDICINE_SET name=canxi days=7
+15-0254|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần 8h và 20h >> trí tuệ nhân tạo đang thay đổi trong công nghiệp như thế nào >> uống tới hết hộp|MEDICINE_SET name=thuốc nhỏ mắt until=stock_out
+15-0255|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|thuốc dạ dày ngày 2 lần 8h và 20h >> Tôi đang thầm yêu cô ấy. >> uống sau ăn nhé|MEDICINE_SET name=thuốc dạ dày note=sau ăn
+15-0256|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|sắt ngày 2 lần 7h với 19h >> Tôi có việc cần làm. >> thêm men vi sinh buổi tối nữa|MEDICINE_ADD name=men vi sinh
+15-0257|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|siro ho ngày 2 lần 8h và 20h >> Tom là một thành viên của dàn hợp xướng. >> cái này của bà|MEDICINE_SET name=siro ho person=bà
+15-0258|Khai báo thuốc|tự soạn + wildchat|mở|thêm từ đệm|men vi sinh ngày 2 lần 6h, 14h và 22h >> chat gpt có biết về Hiệp hội khởi nghiệp quốc gia? và Hiệp hội đang hoạt đông như thế nào? >> à cách ngày uống một lần nghen|MEDICINE_SET name=men vi sinh every=2d
+15-0259|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|thuốc dạ dày ngày 2 lần 7h với 19h >> Đóng cửa đi. >> mỗi lần 5 ml, còn 10 viên|MEDICINE_SET name=thuốc dạ dày dose=5 stock=10
+15-0260|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|men vi sinh ngày 2 lần 8h và 20h >> Tôi ghét đến trường. >> mỗi lần 5 ml >> nhầm, 2 viên|MEDICINE_SET name=men vi sinh dose=2
+15-0261|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|siro ho ngày 2 lần 7h với 19h >> Cô ấy xì mũi. >> nhắc tới khi mình bấm đã uống|NAG_ON item=siro ho
+15-0262|Khai báo thuốc|tự soạn + wildchat|mở|thêm từ đệm|vitamin C ngày 2 lần 8h và 20h >> a gọi b là chị, b gọi c là anh c gọi a là anh a gọi d là em hỏi d là gì >> này mua hết 450k|EXPENSE_ADD label=vitamin C amount=450000
+15-0263|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|vitamin C ngày 2 lần 8h và 20h >> Chúng tôi đang bay từ Boston đến Chicago. >> bo cu trua di|MEDICINE_SET name=vitamin C remove=noon
+15-0264|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|thuốc nhỏ mắt ngày 2 lần 7h với 19h >> Anh ấy hy sinh như một anh hùng. >> à khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0265|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|siro ho 6h, 14h và 22h, còn 14 viên >> lưu >> Tôi ngất đi. >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0266|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|kháng sinh 6h, 14h và 22h, còn 60 viên >> lưu >> Tôi e rằng thời gian chưa chín muồi cho việc đó. >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0267|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|canxi 7h với 19h, còn 20 viên >> lưu >> Đó là bệnh, bệnh tật, chứng bệnh >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0268|Hỏi lại|tự soạn + wildchat|mở|không dấu|sắt 6h, 14h và 22h, còn 10 viên >> lưu >> phiên bản mới nhất cảu bạn là phiên bản nào >> hom nay uong du chua|DOSE_REPORT range=today
+15-0269|Hỏi lại|tự soạn + tatoeba|mở|không dấu|siro ho 8h và 20h, còn 14 viên >> lưu >> Tôi trở lại! >> hom qua co uong khong|DOSE_REPORT range=yesterday
+15-0270|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|kháng sinh 6h, 14h và 22h, còn 10 viên >> lưu >> Tôi có một người chị/em gái. >> mua thêm 20 viên|MEDICINE_STOCK_ADD count=20
+15-0271|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|kháng sinh 8h và 20h, còn 14 viên >> lưu >> Tôi muốn đi tới nước Úc. >> mua thêm một hộp|ASK reason=count
+15-0272|Hỏi lại|tự soạn + wildchat|mở|thêm từ đệm|sắt 6h, 14h và 22h, còn 20 viên >> lưu >> bạn có biết troạn là gì không >> ê tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0273|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|thuốc dạ dày 6h, 14h và 22h, còn 10 viên >> lưu >> Tôi đã ở trên núi >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0274|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|siro ho 6h, 14h và 22h, còn 20 viên >> lưu >> Tôi là một linh mục. >> còn cái kia|MEDICINE_QUERY name=other
+15-0275|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|men vi sinh sáng 7h tối 9h, còn 30 viên >> lưu >> Tôi thấy hơi cô đơn. >> đổi giờ sang 8h tối|MEDICINE_SET time=20:00
+15-0276|Hỏi lại|tự soạn + wildchat|mở|chuẩn|siro ho 8h và 20h, còn 14 viên >> lưu >> second order được áp dụng vào bài này như thế nào? >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0277|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|siro ho sáng 7h tối 9h, còn 10 viên >> lưu >> Tôi thấy an toàn hơn ở đây. >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0278|Hỏi lại|tự soạn + tatoeba|mở|không dấu|thuốc nhỏ mắt sáng 7h tối 9h, còn 60 viên >> lưu >> Mọi người cười. >> xoa lich su uong thuoc|ASK action=DOSE_LOG_CLEAR
+15-0279|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|canxi 8h và 20h, còn 30 viên >> lưu >> Chúng ta đã đợi. >> mua thuốc lá 50k|EXPENSE_ADD amount=50000
+15-0280|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thuốc dạ dày 8h và 20h, còn 20 viên >> lưu >> gọi biến a thế nào >> uống cà phê 70k|EXPENSE_ADD amount=70000
+15-0281|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|siro ho 6h, 14h và 22h, còn 30 viên >> lưu >> Mary cấy lúa. >> à thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0282|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|men vi sinh 6h, 14h và 22h, còn 20 viên >> lưu >> Tôi thích lựu. >> uống bia rồi|NONE
+15-0283|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|thuốc huyết áp sáng 7h tối 9h, còn 20 viên >> lưu >> Tôi ghét tuyết. >> mai 5h chiều tái khám nhắc mình|REMINDER_ADD date=2026-12-17 time=17:00
+15-0284|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thuốc huyết áp 7h với 19h, còn 14 viên >> lưu >> vì sao nhân t >> Trang hút thuốc nhiều quá|NONE
+15-0285|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|thuốc dị ứng 6h, 14h và 22h, còn 60 viên >> lưu >> Tom, dậy đi! >> mệt quá trời|NONE
+15-0286|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống thuốc nhỏ mắt sáng 7h tối 9h >> Tôi đã kịp đến đó. >> mỗi lần 2 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=2
+15-0287|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình uống thuốc dạ dày 6h, 14h và 22h >> Đó là Tom, em trai tôi. >> còn 30 viên nghen|MEDICINE_SET name=thuốc dạ dày stock=30
+15-0288|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|nhắc mình uống vitamin C sáng 7h tối 9h >> cách bôi đen dòng đã được xác định đủ điều kiện >> uống trong 7 ngày thôi|MEDICINE_SET name=vitamin C days=7
+15-0289|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống siro ho 7h với 19h >> Tôi cần sữa. >> uống tới hết hộp|MEDICINE_SET name=siro ho until=stock_out
+15-0290|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình uống kháng sinh sáng 7h tối 9h >> Tom là hàng xóm của tôi. >> này uống sau ăn nhé|MEDICINE_SET name=kháng sinh note=sau ăn
+15-0291|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình uống thuốc huyết áp 8h và 20h >> Tom đã mất hết sự tín nhiệm. >> thêm vitamin C buổi tối nữa|MEDICINE_ADD name=vitamin C
+15-0292|Khai báo thuốc|tự soạn + wildchat|cất riêng|chuẩn|nhắc mình uống canxi 8h và 20h >> Giải thích cách dùng hàm glutPassiveMotionFunc trong thư viện đồ hoạ OpenGl >> cái này của ông|MEDICINE_SET name=canxi person=ông
+15-0293|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống vitamin C sáng 7h tối 9h >> Tôi chỉ cần sống bình dị và hạnh phúc >> à cách ngày uống một lần|MEDICINE_SET name=vitamin C every=2d
+15-0294|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống thuốc dạ dày 7h với 19h >> Đây là một trong số những chiếc ô tô của Tom. >> mỗi lần nửa viên, còn 30 viên|MEDICINE_SET name=thuốc dạ dày dose=0.5 stock=30
+15-0295|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình uống men vi sinh 7h với 19h >> Tôi thích đen hơn. >> mỗi lần 2 viên >> ê nhầm, 5 ml|MEDICINE_SET name=men vi sinh dose=5
+15-0296|Khai báo thuốc|tự soạn + wildchat|cất riêng|chuẩn|nhắc mình uống thuốc dị ứng 7h với 19h >> cách khắc phục khi bấm vào thẻ a nhảy quá mức khung hình >> nhắc tới khi mình bấm đã uống|NAG_ON item=thuốc dị ứng
+15-0297|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống canxi 6h, 14h và 22h >> Tôi đang hút bụi. >> mua hết 75 ngàn|EXPENSE_ADD label=canxi amount=75000
+15-0298|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|nhắc mình uống thuốc nhỏ mắt 8h và 20h >> Tom đi chân đất. >> bo cu trua di|MEDICINE_SET name=thuốc nhỏ mắt remove=noon
+15-0299|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|nhắc mình uống siro ho 6h, 14h và 22h >> Cô ấy bị ngất. >> khoi benh roi, dung luon|ASK action=MEDICINE_STOP
+15-0300|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống thuốc dị ứng 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> Cô ấy đang buồn.Cô ấy cần một cái ôm. >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0301|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống thuốc dạ dày 7h với 19h và thuốc nhỏ mắt buổi tối >> lưu >> Chúng ta đã thấy mọi thứ. >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0302|Hỏi lại|tự soạn + wildchat|cất riêng|không dấu|mình đang uống men vi sinh sáng 7h tối 9h và vitamin C buổi tối >> lưu >> hãy cho tôi xem một ví dụ >> tuan nay quen may lan|DOSE_REPORT range=week
+15-0303|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|mình đang uống canxi 7h với 19h và thuốc dạ dày buổi tối >> lưu >> Cái đó nhìn hấp dẫn. >> ừm hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0304|Hỏi lại|tự soạn + tatoeba|mở|viết tắt|mình đang uống vitamin C 7h với 19h và thuốc nhỏ mắt buổi tối >> lưu >> Cô ấy đã hết kiên nhẫn rồi. >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-0305|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống canxi 7h với 19h và siro ho buổi tối >> lưu >> Tôi muốn ba cái loại này. >> mua thêm 10 viên|MEDICINE_STOCK_ADD count=10
+15-0306|Hỏi lại|tự soạn + wildchat|mở|chuẩn|mình đang uống canxi 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> đầu tư vào quỹ đầu tư khởi nghiệp quốc gia vnsif an toàn và hiệu quả như thế nào? >> mua thêm một hộp|ASK reason=count
+15-0307|Hỏi lại|tự soạn + tatoeba|mở|viết tắt|mình đang uống siro ho 7h với 19h và sắt buổi tối >> lưu >> Cái đó ổn đối với tôi. >> tối nay uống nhg j|MEDICINE_QUERY part=evening
+15-0308|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|mình đang uống sắt 8h và 20h và canxi buổi tối >> lưu >> Con người là một cây sậy có tư duy. >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0309|Hỏi lại|tự soạn + tatoeba|mở|không dấu|mình đang uống thuốc huyết áp 8h và 20h và thuốc dạ dày buổi tối >> lưu >> Tôi sắp chơi quần vợt. >> con cai kia|MEDICINE_QUERY name=other
+15-0310|Hỏi lại|tự soạn + wildchat|mở|chuẩn|mình đang uống thuốc tiểu đường 6h, 14h và 22h và thuốc dị ứng buổi tối >> lưu >> nhiều hàm trong hàm nó sẽ hoạt động như thế nào trong javascrip >> đổi giờ sang 15h|MEDICINE_SET time=15:00
+15-0311|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống siro ho 7h với 19h và thuốc dị ứng buổi tối >> lưu >> Tôi chẳng nhìn thấy gì cả. >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0312|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống thuốc tiểu đường 6h, 14h và 22h và vitamin C buổi tối >> lưu >> Tôi bị vết sứt trong lúc tự cạo mặt. >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0313|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống thuốc dị ứng 6h, 14h và 22h và canxi buổi tối >> lưu >> Tôi đói quá. >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0314|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|nhắc uống kháng sinh 8h và 20h >> Bạn có biết iphone 13 không? >> mua thuốc lá 20k nhé|EXPENSE_ADD amount=20000
+15-0315|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nhắc uống thuốc dạ dày 8h và 20h >> Cô ấy nở một nụ cười ý nhị. >> uống cà phê 70k nhe|EXPENSE_ADD amount=70000
+15-0316|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc uống canxi 8h và 20h >> Tôi muốn bạn giữ lời hứa. >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0317|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nhắc uống sắt 7h với 19h >> Tom làm những gì anh ta phải làm. >> ê uống bia rồi|NONE
+15-0318|Dễ nhầm|tự soạn + wildchat|cất riêng|viết tắt|nhắc uống thuốc dị ứng 7h với 19h >> Kích thước hạt danh nghĩa là gì >> thứ 2 tuần sau 9h30 tái khám nhắc mk|REMINDER_ADD date=2026-12-21 time=09:30
+15-0319|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc uống siro ho 8h và 20h >> Cô ấy phạt mấy đứa con của cô ta. >> Bình hút thuốc nhiều quá|NONE
+15-0320|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|nhắc uống thuốc tiểu đường 6h, 14h và 22h >> Tôi chán sống cuộc sống này rồi. >> met qua troi|NONE
+15-0321|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống sắt lúc 7h với 19h >> Đó là trái dứa. >> mỗi lần 1 viên|MEDICINE_SET name=sắt dose=1
+15-0322|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|mỗi ngày uống sắt lúc 8h và 20h >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước khâu >> còn 60 viên|MEDICINE_SET name=sắt stock=60
+15-0323|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống kháng sinh lúc 8h và 20h >> Cô ta giới thiệu tôi với anh của cô. >> uống trong 7 ngày thôi|MEDICINE_SET name=kháng sinh days=7
+15-0324|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống siro ho lúc 7h với 19h >> Con chó sẽ sủa. >> uống tới hết hộp|MEDICINE_SET name=siro ho until=stock_out
+15-0325|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|mỗi ngày uống thuốc tiểu đường lúc 8h và 20h >> Cô ấy mời chúng tôi đến dự buổi tiệc sinh nhật của cô ấy. >> uong sau an nhe|MEDICINE_SET name=thuốc tiểu đường note=sau ăn
+15-0326|Khai báo thuốc|tự soạn + wildchat|cất riêng|chuẩn|mỗi ngày uống canxi lúc 8h và 20h >> tại sao trọng âm từ provide là âm tiết thứ 2? >> thêm sắt buổi tối nữa|MEDICINE_ADD name=sắt
+15-0327|Khai báo thuốc|tự soạn + tatoeba|cất riêng|không dấu|mỗi ngày uống kháng sinh lúc 7h với 19h >> Mọi người xung quanh trầm trồ khen ngợi. >> cai nay cua me|MEDICINE_SET name=kháng sinh person=mẹ
+15-0328|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống thuốc huyết áp lúc 7h với 19h >> Tom đến từ một gia đình có truyền thống âm nhạc. >> à cách ngày uống một lần|MEDICINE_SET name=thuốc huyết áp every=2d
+15-0329|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống sắt lúc 7h với 19h >> Tôi thấy điều đó thật hấp dẫn. >> mỗi lần 2 viên, còn 60 viên|MEDICINE_SET name=sắt dose=2 stock=60
+15-0330|Khai báo thuốc|tự soạn + wildchat|mở|thêm từ đệm|mỗi ngày uống canxi lúc 8h và 20h >> các cách trình bày thuật toán là gì >> mỗi lần 5 ml >> nhầm, 1 viên nhé|MEDICINE_SET name=canxi dose=1
+15-0331|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|mỗi ngày uống siro ho lúc 6h, 14h và 22h >> Đây là bạn của tôi, Tom. >> nhắc tới khi mình bấm đã uống|NAG_ON item=siro ho
+15-0332|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống vitamin C lúc 7h với 19h >> Tôi phải làm bài tập. >> mua hết 75 ngàn|EXPENSE_ADD label=vitamin C amount=75000
+15-0333|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|mỗi ngày uống thuốc dạ dày lúc 8h và 20h >> Chúng ta chuyển qua cái bàn đó nha. >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc dạ dày remove=noon
+15-0334|Khai báo thuốc|tự soạn + wildchat|mở|viết tắt|mỗi ngày uống thuốc huyết áp lúc 6h, 14h và 22h >> vật chất quyết định nguồn gốc của ý thức như thế nào >> khỏi bệnh r, dừng luôn|ASK action=MEDICINE_STOP
+15-0335|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc dị ứng 8h và 20h >> thêm sắt lúc 21h >> Anh ấy cười cho qua chuyện đó. >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0336|Hỏi lại|tự soạn + wildchat|mở|chuẩn|nhắc uống canxi 7h với 19h >> thêm sắt lúc 21h >> bạn là ai >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0337|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|nhắc uống kháng sinh sáng 7h tối 9h >> thêm sắt lúc 21h >> Tom cao hơn tôi. >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0338|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống men vi sinh 8h và 20h >> thêm thuốc dạ dày lúc 21h >> Tôi muốn đóng góp. >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0339|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc huyết áp 7h với 19h >> thêm thuốc dạ dày lúc 21h >> Tom là một người sống theo chủ nghĩa độc thân. >> hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0340|Hỏi lại|tự soạn + wildchat|mở|chuẩn|nhắc uống sắt sáng 7h tối 9h >> thêm vitamin C lúc 21h >> nêu cách tính năng suất lao động quý I >> mua thêm 10 viên|MEDICINE_STOCK_ADD count=10
+15-0341|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm thuốc dạ dày lúc 21h >> Tôi đang đợi tàu. >> mua thêm một hộp|ASK reason=count
+15-0342|Hỏi lại|tự soạn + tatoeba|mở|viết tắt|nhắc uống vitamin C 6h, 14h và 22h >> thêm kháng sinh lúc 21h >> Tôi đã cố cứu anh ta. >> tối nay uống nhg j|MEDICINE_QUERY part=evening
+15-0343|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|nhắc uống kháng sinh 6h, 14h và 22h >> thêm thuốc huyết áp lúc 21h >> Cô ấy đang gặp nguy hiểm. >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0344|Hỏi lại|tự soạn + wildchat|mở|chuẩn|nhắc uống canxi 6h, 14h và 22h >> thêm kháng sinh lúc 21h >> vậy làm cách nào để có thể truy cập Chatgpt3.5 >> còn cái kia|MEDICINE_QUERY name=other
+15-0345|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống vitamin C 7h với 19h >> thêm thuốc dạ dày lúc 21h >> Tom gập ô lại. >> đổi giờ sang 7h|MEDICINE_SET time=07:00
+15-0346|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống siro ho sáng 7h tối 9h >> thêm kháng sinh lúc 21h >> Tôi chỉ còn cách chờ đợi. >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0347|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|nhắc uống sắt 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> Tôi sẽ đến đó, mặc dù có lẽ là tôi sẽ đến muộn. >> sắp hết thì báo trước 5 ngày nhe|MEDICINE_SET low_stock_days=5
+15-0348|Hỏi lại|tự soạn + wildchat|mở|không dấu|nhắc uống kháng sinh 7h với 19h >> thêm thuốc nhỏ mắt lúc 21h >> từ khóa tập chạy chỗ không bóng trong tiếng anh là gì >> xoa lich su uong thuoc|ASK action=DOSE_LOG_CLEAR
+15-0349|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|siro ho sáng 7h tối 9h, còn 10 viên >> lưu >> Tom và tôi đã rất hay cãi cọ với nhau. >> mua thuoc la 20k|EXPENSE_ADD amount=20000
+15-0350|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 20 viên >> lưu >> Họ đã đi câu cá. >> uống cà phê 25k|EXPENSE_ADD amount=25000
+15-0351|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|sắt 7h với 19h, còn 14 viên >> lưu >> Đó là một vũ khí. >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0352|Dễ nhầm|tự soạn + wildchat|mở|không dấu|canxi 7h với 19h, còn 14 viên >> lưu >> làm thế nào để in ra ước của 1 số >> uong bia roi|NONE
+15-0353|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|canxi 6h, 14h và 22h, còn 30 viên >> lưu >> Tôi thích đi câu cá với bố. >> 25/12 5h chiều tái khám nhắc mình|REMINDER_ADD date=2026-12-25 time=17:00
+15-0354|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|vitamin C 8h và 20h, còn 60 viên >> lưu >> Tom có ba người con trai. >> Tuấn hút thuốc nhiều quá|NONE
+15-0355|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|sắt 8h và 20h, còn 10 viên >> lưu >> Mary đã muốn phủ nhận điều đó. >> mệt quá trời|NONE
+15-0356|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|bác sĩ kê kháng sinh, uống 8h và 20h >> bạn là model nào? >> mỗi lần 1 viên|MEDICINE_SET name=kháng sinh dose=1
+15-0357|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|bác sĩ kê thuốc dị ứng, uống 8h và 20h >> Tôi nghĩ là Tom bị dị ứng mèo. >> còn 60 viên|MEDICINE_SET name=thuốc dị ứng stock=60
+15-0358|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|bác sĩ kê canxi, uống sáng 7h tối 9h >> Tôi tự hỏi vì sao cô ấy lại lo lắng đến vậy. >> uong trong 7 ngay thoi|MEDICINE_SET name=canxi days=7
+15-0359|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|bác sĩ kê thuốc nhỏ mắt, uống 8h và 20h >> Tôi muốn đến chỗ nào đó yên tĩnh. >> uống tới hết hộp nghen|MEDICINE_SET name=thuốc nhỏ mắt until=stock_out
+15-0360|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|bác sĩ kê thuốc nhỏ mắt, uống 7h với 19h >> hãy in ra code đã được sửa >> uống sau ăn nhé|MEDICINE_SET name=thuốc nhỏ mắt note=sau ăn
+15-0361|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|bác sĩ kê thuốc tiểu đường, uống sáng 7h tối 9h >> Tom đã mắc phải cái bẫy của Mary. >> thêm thuốc huyết áp buổi tối nữa|MEDICINE_ADD name=thuốc huyết áp
+15-0362|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|bác sĩ kê siro ho, uống 8h và 20h >> Tôi sẽ đi bộ tới trường. >> cái này của con|MEDICINE_SET name=siro ho person=con
+15-0363|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|bác sĩ kê thuốc tiểu đường, uống 8h và 20h >> Anh ấy hít một hơi thật sâu. >> à cách ngày uống một lần|MEDICINE_SET name=thuốc tiểu đường every=2d
+15-0364|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|bác sĩ kê thuốc dạ dày, uống 6h, 14h và 22h >> Hãy phân thích cho tôi về anh linh merlin prototype của tựa game fate/grand order >> mỗi lần 2 viên, còn 20 viên|MEDICINE_SET name=thuốc dạ dày dose=2 stock=20
+15-0365|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|bác sĩ kê vitamin C, uống 8h và 20h >> Tom đang đợi Mary ở sảnh đấy. >> moi lan nua vien >> nhầm, 1 viên|MEDICINE_SET name=vitamin C dose=1
+15-0366|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|bác sĩ kê kháng sinh, uống 8h và 20h >> Mẹ chồng tôi tốt bụng lắm đấy. >> nhắc tới khi mình bấm đã uống|NAG_ON item=kháng sinh
+15-0367|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|bác sĩ kê thuốc huyết áp, uống 7h với 19h >> Tom đang ở phía sau bạn. >> mua hết 90k|EXPENSE_ADD label=thuốc huyết áp amount=90000
+15-0368|Khai báo thuốc|tự soạn + wildchat|mở|không dấu|bác sĩ kê thuốc dạ dày, uống 6h, 14h và 22h >> hãy in kết quả trên >> bo cu trua di|MEDICINE_SET name=thuốc dạ dày remove=noon
+15-0369|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|bác sĩ kê thuốc huyết áp, uống 7h với 19h >> Tôi là nhất. >> khoi benh roi, dung luon|ASK action=MEDICINE_STOP
+15-0370|Hỏi lại|tự soạn + wildchat|mở|chuẩn|canxi 7h với 19h, còn 60 viên >> lưu >> Bạn có thể vẽ tranh không? >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0371|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|siro ho 7h với 19h, còn 30 viên >> lưu >> Tom tuyên bố rằng anh ấy đã nhìn thấy vụ tai nạn. >> ừm còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0372|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|siro ho 6h, 14h và 22h, còn 20 viên >> lưu >> Anh ấy đã biết điều đó từ lâu. >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0373|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|vitamin C 6h, 14h và 22h, còn 10 viên >> lưu >> Cô ấy đã lợi dụng sự thiếu hiểu biết của tôi. >> à hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0374|Hỏi lại|tự soạn + wildchat|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 14 viên >> lưu >> hãy khắc phục tất cả các lỗi liên quan à đưa ra đoạn mã đầy đủ >> hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0375|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|canxi 7h với 19h, còn 14 viên >> lưu >> Anh ấy phải đến đó. >> mua thêm 10 viên|MEDICINE_STOCK_ADD count=10
+15-0376|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|thuốc nhỏ mắt 8h và 20h, còn 14 viên >> lưu >> Tôi vẫn ở đây. >> ê mua thêm một hộp|ASK reason=count
+15-0377|Hỏi lại|tự soạn + tatoeba|mở|viết tắt|thuốc dị ứng sáng 7h tối 9h, còn 30 viên >> lưu >> Đây là bố mẹ tôi. >> tối nay uống nhg j|MEDICINE_QUERY part=evening
+15-0378|Hỏi lại|tự soạn + wildchat|cất riêng|chuẩn|thuốc huyết áp 8h và 20h, còn 30 viên >> lưu >> diễn tả cách ra đòn tấn công spell Thunderclap dnd >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0379|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|vitamin C sáng 7h tối 9h, còn 30 viên >> lưu >> Tôi đã bị bay ra khỏi trường. >> còn cái kia|MEDICINE_QUERY name=other
+15-0380|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|thuốc nhỏ mắt sáng 7h tối 9h, còn 30 viên >> lưu >> Nó phụ thuộc vào ngữ cảnh >> đổi giờ sang 9h30|MEDICINE_SET time=09:30
+15-0381|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|vitamin C sáng 7h tối 9h, còn 20 viên >> lưu >> Đây là phong cách làm việc của Sami >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0382|Hỏi lại|tự soạn + wildchat|mở|chuẩn|kháng sinh 8h và 20h, còn 10 viên >> lưu >> Đợi là gì >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0383|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|thuốc dạ dày sáng 7h tối 9h, còn 10 viên >> lưu >> Tôi bắt đầu mất kiểm soát. >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0384|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc dạ dày 6h, 14h và 22h >> Tom mỉm cười. >> mua thuốc lá 80k|EXPENSE_ADD amount=80000
+15-0385|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc uống kháng sinh sáng 7h tối 9h >> Tôi đã thổ lộ. >> uống cà phê 25k|EXPENSE_ADD amount=25000
+15-0386|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nhắc uống sắt 6h, 14h và 22h >> cách dùng unset css >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0387|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nhắc uống thuốc dạ dày sáng 7h tối 9h >> Tôi cảm thấy trống rỗng. >> à uống bia rồi|NONE
+15-0388|Dễ nhầm|tự soạn + tatoeba|cất riêng|viết tắt|nhắc uống thuốc nhỏ mắt 7h với 19h >> Tom bị trúng gió. >> ngày kia 2h chiều tái khám nhắc mk|REMINDER_ADD date=2026-12-18 time=14:00
+15-0389|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> Chúng ta là con trai. >> Mai hút thuốc nhiều quá|NONE
+15-0390|Dễ nhầm|tự soạn + wildchat|cất riêng|thêm từ đệm|nhắc uống vitamin C 6h, 14h và 22h >> làm thế nào để in ra số lượng ký tự có trong 1 sâu >> bot ơi mệt quá trời|NONE
+15-0391|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|thuốc dị ứng ngày 2 lần 7h với 19h >> Đóng cửa sổ lại. >> mỗi lần 2 viên|MEDICINE_SET name=thuốc dị ứng dose=2
+15-0392|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|thuốc huyết áp ngày 2 lần 7h với 19h >> Chúng ta là vua. >> còn 20 viên|MEDICINE_SET name=thuốc huyết áp stock=20
+15-0393|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> Con dao này rất sắc. >> uong trong 7 ngay thoi|MEDICINE_SET name=thuốc dị ứng days=7
+15-0394|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|canxi ngày 2 lần 8h và 20h >> hãy tạo lớp librarymanagement >> uống tới hết hộp|MEDICINE_SET name=canxi until=stock_out
+15-0395|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|thuốc tiểu đường ngày 2 lần 8h và 20h >> Tôi rời đi lúc nửa đêm. >> uống sau ăn nhé|MEDICINE_SET name=thuốc tiểu đường note=sau ăn
+15-0396|Khai báo thuốc|tự soạn + tatoeba|cất riêng|không dấu|sắt ngày 2 lần 8h và 20h >> Chúng tôi thích sữa. >> them thuoc tieu duong buoi toi nua|MEDICINE_ADD name=thuốc tiểu đường
+15-0397|Khai báo thuốc|tự soạn + tatoeba|cất riêng|không dấu|siro ho ngày 2 lần sáng 7h tối 9h >> Tom muốn tất cả những gì mà Mary muốn. >> cai nay cua con|MEDICINE_SET name=siro ho person=con
+15-0398|Khai báo thuốc|tự soạn + wildchat|mở|thêm từ đệm|siro ho ngày 2 lần 6h, 14h và 22h >> rest api là gì >> à cách ngày uống một lần nhé|MEDICINE_SET name=siro ho every=2d
+15-0399|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần 6h, 14h và 22h >> Chúng tôi đã chấp nhận thử thách. >> mỗi lần 2 viên, còn 10 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=2 stock=10
+15-0400|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|kháng sinh ngày 2 lần 7h với 19h >> Chúng tôi hát quốc ca. >> moi lan 5 ml >> nhầm, 1 viên|MEDICINE_SET name=kháng sinh dose=1
+15-0401|Khai báo thuốc|tự soạn + tatoeba|cất riêng|chuẩn|thuốc nhỏ mắt ngày 2 lần 6h, 14h và 22h >> Anh ấy đang tìm mèo của mình. >> nhắc tới khi mình bấm đã uống|NAG_ON item=thuốc nhỏ mắt
+15-0402|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|kháng sinh ngày 2 lần 8h và 20h >> tôi muốn biết cách mà khách hàng tìm kiếm và tiếp cận sản phẩm sữa milo của Nestle là gì? >> mua hết 3tr5|EXPENSE_ADD label=kháng sinh amount=3500000
+15-0403|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|sắt ngày 2 lần sáng 7h tối 9h >> Tôi đã đến Italy. >> ờ bỏ cữ trưa đi|MEDICINE_SET name=sắt remove=noon
+15-0404|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|kháng sinh ngày 2 lần sáng 7h tối 9h >> Tom chỉ đang ghen tị thôi. >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0405|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống men vi sinh 8h và 20h và vitamin C buổi tối >> lưu >> Tôi thích chó. >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0406|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống thuốc nhỏ mắt 6h, 14h và 22h và thuốc dị ứng buổi tối >> lưu >> Em gái Tom đã sinh con trên tàu. >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0407|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|mình đang uống thuốc huyết áp sáng 7h tối 9h và men vi sinh buổi tối >> lưu >> Chúng ta hi vọng tự do và hòa bình sẽ kéo dài. >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0408|Hỏi lại|tự soạn + wildchat|mở|viết tắt|mình đang uống canxi 6h, 14h và 22h và thuốc dạ dày buổi tối >> lưu >> shopify là gì >> hnay uống đủ chưa|DOSE_REPORT range=today
+15-0409|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|mình đang uống thuốc tiểu đường sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> Cô ấy làm phức tạp cuộc sống của tôi. >> à hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0410|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|mình đang uống canxi 7h với 19h và vitamin C buổi tối >> lưu >> Cái này rất là hấp dẫn! >> ờ mua thêm 20 viên|MEDICINE_STOCK_ADD count=20
+15-0411|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống men vi sinh 8h và 20h và thuốc dị ứng buổi tối >> lưu >> Tôi yêu em rất nhiều >> mua thêm một hộp|ASK reason=count
+15-0412|Hỏi lại|tự soạn + wildchat|mở|chuẩn|mình đang uống thuốc dị ứng 7h với 19h và kháng sinh buổi tối >> lưu >> data base của bạn được cập nhật vào lúc nào >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0413|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|mình đang uống canxi 6h, 14h và 22h và sắt buổi tối >> lưu >> Tôi là người thứ ba rùi, vậy phải đi thôi. >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0414|Hỏi lại|tự soạn + tatoeba|mở|không dấu|mình đang uống men vi sinh 6h, 14h và 22h và sắt buổi tối >> lưu >> Họ tập hợp quanh đống lửa. >> con cai kia|MEDICINE_QUERY name=other
+15-0415|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|mình đang uống thuốc huyết áp 6h, 14h và 22h và thuốc tiểu đường buổi tối >> lưu >> Anh ấy sang Nhật hai năm trước. >> ờ đổi giờ sang 19h45|MEDICINE_SET time=19:45
+15-0416|Hỏi lại|tự soạn + wildchat|mở|chuẩn|mình đang uống thuốc nhỏ mắt 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> Phép biện chứng duy vật trong triết học là gì >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0417|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|mình đang uống sắt 7h với 19h và thuốc huyết áp buổi tối >> lưu >> Cô ấy có rất nhiều bạn. >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0418|Hỏi lại|tự soạn + tatoeba|mở|không dấu|mình đang uống siro ho 6h, 14h và 22h và thuốc tiểu đường buổi tối >> lưu >> Cô ta mở cửa sổ. >> xoa lich su uong thuoc|ASK action=DOSE_LOG_CLEAR
+15-0419|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|canxi 6h, 14h và 22h, còn 30 viên >> lưu >> Anh ta có bệnh đau đầu. >> mua thuốc lá 20k|EXPENSE_ADD amount=20000
+15-0420|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 10 viên >> lưu >> nêu ví dụ về phương pháp lý thuyết của vật lý >> uống cà phê 50k|EXPENSE_ADD amount=50000
+15-0421|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|siro ho sáng 7h tối 9h, còn 30 viên >> lưu >> Trời như muốn sập. >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0422|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thuốc dị ứng 7h với 19h, còn 20 viên >> lưu >> Em đeo cái dải yếm đào. >> uống bia rồi|NONE
+15-0423|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|thuốc tiểu đường 6h, 14h và 22h, còn 14 viên >> lưu >> Chúng tôi đã rất mệt mõi. >> 25/12 10 giờ kém 15 tái khám nhắc mình nghen|REMINDER_ADD date=2026-12-25 time=09:45
+15-0424|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thuốc tiểu đường 7h với 19h, còn 60 viên >> lưu >> cách kiếm 5 tỷ một ngày >> Thảo hút thuốc nhiều quá|NONE
+15-0425|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|siro ho 8h và 20h, còn 20 viên >> lưu >> Tôi thật sự muốn biết. >> mệt quá trời|NONE
+15-0426|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống sắt 7h với 19h >> Anh ấy ngáy to khi đang ngủ. >> mỗi lần nửa viên|MEDICINE_SET name=sắt dose=0.5
+15-0427|Khai báo thuốc|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình uống vitamin C 8h và 20h >> Tom bẻ cổ con gà. >> còn 10 viên nhe|MEDICINE_SET name=vitamin C stock=10
+15-0428|Khai báo thuốc|tự soạn + wildchat|mở|chuẩn|nhắc mình uống thuốc nhỏ mắt 8h và 20h >> ý bạn nói là tôi sai >> uống trong 7 ngày thôi|MEDICINE_SET name=thuốc nhỏ mắt days=7
+15-0429|Khai báo thuốc|tự soạn + tatoeba|mở|không dấu|nhắc mình uống thuốc huyết áp 8h và 20h >> Tôi sẽ đánh lạc hướng. >> uong toi het hop|MEDICINE_SET name=thuốc huyết áp until=stock_out
+15-0430|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống siro ho 7h với 19h >> Tôi muốn cái hộp lớn ba lần so với cái này. >> uống sau ăn nhé|MEDICINE_SET name=siro ho note=sau ăn
+15-0431|Khai báo thuốc|tự soạn + tatoeba|cất riêng|thêm từ đệm|nhắc mình uống sắt 7h với 19h >> Cái bàn này là cái tốt nhất trong tất cả bàn. >> thêm thuốc dạ dày buổi tối nữa nha|MEDICINE_ADD name=thuốc dạ dày
+15-0432|Khai báo thuốc|tự soạn + wildchat|cất riêng|thêm từ đệm|nhắc mình uống siro ho 8h và 20h >> trong bài này nhận tín hiệu ON OFF bằng cách nào >> ờ cái này của mẹ|MEDICINE_SET name=siro ho person=mẹ
+15-0433|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống thuốc huyết áp sáng 7h tối 9h >> Tom đã gọi nhầm số điện thoại. >> à cách ngày uống một lần|MEDICINE_SET name=thuốc huyết áp every=2d
+15-0434|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống thuốc nhỏ mắt 8h và 20h >> Tôi sẽ vắng mặt ở khách sạn trong nửa tiếng đồng hồ. >> mỗi lần 1 viên, còn 60 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=1 stock=60
+15-0435|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống vitamin C 6h, 14h và 22h >> Tôi cần bạn rời khỏi đây. >> mỗi lần 2 viên >> nhầm, 1 viên|MEDICINE_SET name=vitamin C dose=1
+15-0436|Khai báo thuốc|tự soạn + wildchat|cất riêng|không dấu|nhắc mình uống thuốc dị ứng 7h với 19h >> sao bạn trả lời tôi lâu thế >> nhac toi khi minh bam da uong|NAG_ON item=thuốc dị ứng
+15-0437|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống thuốc nhỏ mắt sáng 7h tối 9h >> Đó là lý do tại sao bọn tao ở đây. >> mua hết 1 củ|EXPENSE_ADD label=thuốc nhỏ mắt amount=1000000
+15-0438|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống canxi sáng 7h tối 9h >> Cái người này là kinh tởm nhất, khạc nhổ bừa bãi. >> bỏ cữ trưa đi|MEDICINE_SET name=canxi remove=noon
+15-0439|Khai báo thuốc|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống thuốc nhỏ mắt sáng 7h tối 9h >> Chúng tôi có cầm tay một lần. >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0440|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm sắt lúc 21h >> Tom là một người mang tư tưởng cực đoan. >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0441|Hỏi lại|tự soạn + tatoeba|mở|không dấu|nhắc uống thuốc huyết áp 8h và 20h >> thêm sắt lúc 21h >> Tôi bị ngạt khói. >> con du may ngay|MEDICINE_STOCK field=days
+15-0442|Hỏi lại|tự soạn + wildchat|cất riêng|chuẩn|nhắc uống men vi sinh sáng 7h tối 9h >> thêm thuốc nhỏ mắt lúc 21h >> tôi muốn học cách đặt câu hỏi để phỏng vấn ứng viên, hướng dẫn tôi các nguồn học >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0443|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc huyết áp 7h với 19h >> thêm canxi lúc 21h >> Anh ấy tốt với tôi. >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0444|Hỏi lại|tự soạn + tatoeba|mở|thêm từ đệm|nhắc uống thuốc tiểu đường 6h, 14h và 22h >> thêm thuốc dạ dày lúc 21h >> Con gái tôi mặc một chiếc kimono xanh nhạt. >> à hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0445|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống kháng sinh sáng 7h tối 9h >> thêm vitamin C lúc 21h >> Nó vô cùng cao. >> mua thêm 14 viên|MEDICINE_STOCK_ADD count=14
+15-0446|Hỏi lại|tự soạn + wildchat|mở|thêm từ đệm|nhắc uống sắt sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> heavytail behaviors là gì >> à mua thêm một hộp|ASK reason=count
+15-0447|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống thuốc dị ứng 7h với 19h >> thêm thuốc tiểu đường lúc 21h >> Tom và Mary đều đến từ Australia. >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0448|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|nhắc uống sắt 6h, 14h và 22h >> thêm thuốc dị ứng lúc 21h >> Tôi sẽ giữ bí mật điều đó. >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0449|Hỏi lại|tự soạn + tatoeba|mở|chuẩn|nhắc uống men vi sinh 7h với 19h >> thêm thuốc dạ dày lúc 21h >> Tom và Mary đã giận nhau. >> còn cái kia|MEDICINE_QUERY name=other
+15-0450|Hỏi lại|tự soạn + wildchat|mở|chuẩn|nhắc uống siro ho 8h và 20h >> thêm thuốc dị ứng lúc 21h >> làm thế nào để biết 1 số là tích của nhiều giai thừa trong c++ ko tính giai thừa là 1 giai thừa >> đổi giờ sang 2h chiều|MEDICINE_SET time=14:00
+15-0451|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống canxi lúc sáng 7h tối 9h >> mỗi lần nửa viên|MEDICINE_SET name=canxi dose=0.5
+15-0452|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc tiểu đường lúc sáng 7h tối 9h >> còn 30 viên|MEDICINE_SET name=thuốc tiểu đường stock=30
+15-0453|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống thuốc tiểu đường lúc sáng 7h tối 9h >> uong trong 7 ngay thoi|MEDICINE_SET name=thuốc tiểu đường days=7
+15-0454|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc dạ dày lúc sáng 7h tối 9h >> ê uống tới hết hộp|MEDICINE_SET name=thuốc dạ dày until=stock_out
+15-0455|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống men vi sinh lúc 6h, 14h và 22h >> uong sau an nhe|MEDICINE_SET name=men vi sinh note=sau ăn
+15-0456|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|mỗi ngày uống men vi sinh lúc 6h, 14h và 22h >> ê thêm thuốc dị ứng buổi tối nữa|MEDICINE_ADD name=thuốc dị ứng
+15-0457|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|mỗi ngày uống sắt lúc 8h và 20h >> cái này của ông nhé|MEDICINE_SET name=sắt person=ông
+15-0458|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống sắt lúc 6h, 14h và 22h >> à cách ngày uống một lần|MEDICINE_SET name=sắt every=2d
+15-0459|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc nhỏ mắt lúc sáng 7h tối 9h >> mỗi lần 2 viên, còn 30 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=2 stock=30
+15-0460|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống sắt lúc 7h với 19h >> mỗi lần 1 viên >> nhầm, 5 ml|MEDICINE_SET name=sắt dose=5
+15-0461|Khai báo thuốc|tự soạn|cất riêng|chuẩn|mỗi ngày uống thuốc nhỏ mắt lúc 7h với 19h >> nhắc tới khi mình bấm đã uống|NAG_ON item=thuốc nhỏ mắt
+15-0462|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc nhỏ mắt lúc sáng 7h tối 9h >> mua hết 75 ngàn nhé|EXPENSE_ADD label=thuốc nhỏ mắt amount=75000
+15-0463|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc nhỏ mắt lúc sáng 7h tối 9h >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc nhỏ mắt remove=noon
+15-0464|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống men vi sinh lúc 7h với 19h >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0465|Tới giờ uống|tự soạn|mở|viết tắt|canxi 7h với 19h, còn 14 viên >> ~tới giờ uống canxi >> uống r|DOSE_TAKEN name=canxi
+15-0466|Tới giờ uống|tự soạn|mở|chuẩn|thuốc tiểu đường sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống thuốc tiểu đường >> ok uống xong|DOSE_TAKEN name=thuốc tiểu đường
+15-0467|Tới giờ uống|tự soạn|cất riêng|chuẩn|siro ho sáng 7h tối 9h, còn 14 viên >> ~tới giờ uống siro ho >> mới uống lúc nãy|DOSE_TAKEN name=siro ho
+15-0468|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dạ dày sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống thuốc dạ dày >> chưa ăn, 20 phút nữa nhắc|DOSE_SNOOZE name=thuốc dạ dày minutes=20
+15-0469|Tới giờ uống|tự soạn|mở|chuẩn|men vi sinh 6h, 14h và 22h, còn 20 viên >> ~tới giờ uống men vi sinh >> bỏ liều này|DOSE_SKIP name=men vi sinh
+15-0470|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng 8h và 20h, còn 60 viên >> ~tới giờ uống thuốc dị ứng >> hết thuốc rồi|MEDICINE_SET name=thuốc dị ứng stock=0
+15-0471|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|thuốc dạ dày 8h và 20h, còn 14 viên >> ~tới giờ uống thuốc dạ dày >> à quên mang theo rồi|DOSE_SKIP name=thuốc dạ dày
+15-0472|Tới giờ uống|tự soạn|cất riêng|không dấu|sắt 8h và 20h, còn 10 viên >> ~tới giờ uống sắt >> uong bu duoc khong|ASK reason=ask_doctor
+15-0473|Tới giờ uống|tự soạn|mở|chuẩn|sắt 8h và 20h, còn 10 viên >> ~tới giờ uống sắt >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0474|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng 7h với 19h, còn 10 viên >> ~tới giờ uống thuốc dị ứng >> uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=thuốc dị ứng
+15-0475|Tới giờ uống|tự soạn|mở|không dấu|thuốc tiểu đường 6h, 14h và 22h, còn 60 viên >> ~tới giờ uống thuốc tiểu đường >> uống rồi >> con may vien|MEDICINE_STOCK name=thuốc tiểu đường
+15-0476|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C sáng 7h tối 9h, còn 30 viên >> ~tới giờ uống vitamin C >> mẹ uống rồi|DOSE_TAKEN name=vitamin C
+15-0477|Tới giờ uống|tự soạn|mở|không dấu|thuốc nhỏ mắt 8h và 20h, còn 30 viên >> ~tới giờ uống thuốc nhỏ mắt >> uong xong thay chong mat|ASK reason=ask_doctor
+15-0478|Tới giờ uống|tự soạn|mở|không dấu|vitamin C 7h với 19h, còn 20 viên >> ~tới giờ uống vitamin C >> cu sang quen uong|DOSE_MISSED name=vitamin C
+15-0479|Hỏi lại|tự soạn|mở|chuẩn|thuốc dị ứng 6h, 14h và 22h, còn 20 viên >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0480|Hỏi lại|tự soạn|mở|không dấu|thuốc dạ dày 6h, 14h và 22h, còn 30 viên >> lưu >> con du may ngay|MEDICINE_STOCK field=days
+15-0481|Hỏi lại|tự soạn|cất riêng|không dấu|thuốc huyết áp sáng 7h tối 9h, còn 20 viên >> lưu >> tuan nay quen may lan|DOSE_REPORT range=week
+15-0482|Hỏi lại|tự soạn|mở|chuẩn|siro ho 7h với 19h, còn 20 viên >> lưu >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0483|Hỏi lại|tự soạn|mở|thêm từ đệm|thuốc tiểu đường 7h với 19h, còn 14 viên >> lưu >> bot ơi hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0484|Hỏi lại|tự soạn|mở|chuẩn|canxi sáng 7h tối 9h, còn 30 viên >> lưu >> mua thêm 14 viên|MEDICINE_STOCK_ADD count=14
+15-0485|Hỏi lại|tự soạn|mở|chuẩn|vitamin C 6h, 14h và 22h, còn 60 viên >> lưu >> mua thêm một hộp|ASK reason=count
+15-0486|Hỏi lại|tự soạn|mở|chuẩn|thuốc dạ dày 7h với 19h, còn 60 viên >> lưu >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0487|Hỏi lại|tự soạn|cất riêng|chuẩn|thuốc huyết áp 7h với 19h, còn 14 viên >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0488|Hỏi lại|tự soạn|mở|không dấu|sắt 6h, 14h và 22h, còn 10 viên >> lưu >> con cai kia|MEDICINE_QUERY name=other
+15-0489|Hỏi lại|tự soạn|mở|chuẩn|thuốc tiểu đường sáng 7h tối 9h, còn 30 viên >> lưu >> đổi giờ sang 2h chiều|MEDICINE_SET time=14:00
+15-0490|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống siro ho sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> in danh sách thuốc cho bác sĩ nhá|EXPORT kind=medicine
+15-0491|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dạ dày 8h và 20h >> thêm vitamin C lúc 21h >> sắp hết thì báo trước 5 ngày nhé|MEDICINE_SET low_stock_days=5
+15-0492|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống thuốc tiểu đường 8h và 20h >> thêm vitamin C lúc 21h >> ờ xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0493|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống sắt 6h, 14h và 22h >> mua thuoc la 30 ngan|EXPENSE_ADD amount=30000
+15-0494|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống kháng sinh sáng 7h tối 9h >> uống cà phê 20k|EXPENSE_ADD amount=20000
+15-0495|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống canxi 6h, 14h và 22h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0496|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống sắt 7h với 19h >> uong bia roi|NONE
+15-0497|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống thuốc huyết áp 7h với 19h >> chủ nhật 6 rưỡi sáng tái khám nhắc mình|REMINDER_ADD date=2026-12-20 time=06:30
+15-0498|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dị ứng 7h với 19h >> ừm Linh hút thuốc nhiều quá|NONE
+15-0499|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống siro ho 8h và 20h >> mệt quá trời|NONE
+15-0500|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê canxi, uống sáng 7h tối 9h >> mỗi lần 1 viên nhe|MEDICINE_SET name=canxi dose=1
+15-0501|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê men vi sinh, uống sáng 7h tối 9h >> còn 20 viên|MEDICINE_SET name=men vi sinh stock=20
+15-0502|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê men vi sinh, uống sáng 7h tối 9h >> uống trong 7 ngày thôi|MEDICINE_SET name=men vi sinh days=7
+15-0503|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc tiểu đường, uống 7h với 19h >> uống tới hết hộp|MEDICINE_SET name=thuốc tiểu đường until=stock_out
+15-0504|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê canxi, uống 6h, 14h và 22h >> uống sau ăn nhé|MEDICINE_SET name=canxi note=sau ăn
+15-0505|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê thuốc nhỏ mắt, uống 7h với 19h >> thêm siro ho buổi tối nữa|MEDICINE_ADD name=siro ho
+15-0506|Khai báo thuốc|tự soạn|cất riêng|không dấu|bác sĩ kê siro ho, uống sáng 7h tối 9h >> cai nay cua bo|MEDICINE_SET name=siro ho person=bố
+15-0507|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê sắt, uống 6h, 14h và 22h >> à cách ngày uống một lần|MEDICINE_SET name=sắt every=2d
+15-0508|Khai báo thuốc|tự soạn|mở|không dấu|bác sĩ kê thuốc dị ứng, uống 6h, 14h và 22h >> moi lan 2 vien, con 20 vien|MEDICINE_SET name=thuốc dị ứng dose=2 stock=20
+15-0509|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê siro ho, uống sáng 7h tối 9h >> mỗi lần 5 ml >> nhầm, nửa viên nhé|MEDICINE_SET name=siro ho dose=0.5
+15-0510|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê thuốc tiểu đường, uống sáng 7h tối 9h >> nhắc tới khi mình bấm đã uống|NAG_ON item=thuốc tiểu đường
+15-0511|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc nhỏ mắt, uống 6h, 14h và 22h >> mua hết 180k|EXPENSE_ADD label=thuốc nhỏ mắt amount=180000
+15-0512|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc tiểu đường, uống sáng 7h tối 9h >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc tiểu đường remove=noon
+15-0513|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc dạ dày, uống 8h và 20h >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0514|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống sắt 7h với 19h >> ~tới giờ uống sắt >> uống rồi|DOSE_TAKEN name=sắt
+15-0515|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng 7h với 19h >> ~tới giờ uống thuốc dị ứng >> ok uống xong|DOSE_TAKEN name=thuốc dị ứng
+15-0516|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống thuốc nhỏ mắt 6h, 14h và 22h >> ~tới giờ uống thuốc nhỏ mắt >> mới uống lúc nãy|DOSE_TAKEN name=thuốc nhỏ mắt
+15-0517|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống sắt 8h và 20h >> ~tới giờ uống sắt >> chưa ăn, 15 phút nữa nhắc nhe|DOSE_SNOOZE name=sắt minutes=15
+15-0518|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày 8h và 20h >> ~tới giờ uống thuốc dạ dày >> bỏ liều này|DOSE_SKIP name=thuốc dạ dày
+15-0519|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng sáng 7h tối 9h >> ~tới giờ uống thuốc dị ứng >> hết thuốc rồi|MEDICINE_SET name=thuốc dị ứng stock=0
+15-0520|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống siro ho 8h và 20h >> ~tới giờ uống siro ho >> quên mang theo rồi|DOSE_SKIP name=siro ho
+15-0521|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống vitamin C 8h và 20h >> ~tới giờ uống vitamin C >> uống bù được không|ASK reason=ask_doctor
+15-0522|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng sáng 7h tối 9h >> ~tới giờ uống thuốc dị ứng >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0523|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống vitamin C sáng 7h tối 9h >> ~tới giờ uống vitamin C >> ê uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=vitamin C
+15-0524|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dị ứng 8h và 20h >> ~tới giờ uống thuốc dị ứng >> bot ơi uống rồi >> còn mấy viên|MEDICINE_STOCK name=thuốc dị ứng
+15-0525|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dạ dày sáng 7h tối 9h >> ~tới giờ uống thuốc dạ dày >> bot ơi con uống rồi|DOSE_TAKEN name=thuốc dạ dày
+15-0526|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống kháng sinh 7h với 19h >> ~tới giờ uống kháng sinh >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0527|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống sắt 6h, 14h và 22h >> ~tới giờ uống sắt >> cữ sáng quên uống|DOSE_MISSED name=sắt
+15-0528|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống vitamin C 6h, 14h và 22h và men vi sinh buổi tối >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0529|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng 8h và 20h và sắt buổi tối >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0530|Hỏi lại|tự soạn|cất riêng|chuẩn|mình đang uống sắt sáng 7h tối 9h và men vi sinh buổi tối >> lưu >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0531|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng 8h và 20h và men vi sinh buổi tối >> lưu >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0532|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống kháng sinh 7h với 19h và thuốc nhỏ mắt buổi tối >> lưu >> hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0533|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc huyết áp sáng 7h tối 9h và thuốc dị ứng buổi tối >> lưu >> mua thêm 20 viên|MEDICINE_STOCK_ADD count=20
+15-0534|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc huyết áp 8h và 20h và kháng sinh buổi tối >> lưu >> mua thêm một hộp|ASK reason=count
+15-0535|Hỏi lại|tự soạn|mở|không dấu|mình đang uống thuốc dị ứng 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> toi nay uong nhung gi|MEDICINE_QUERY part=evening
+15-0536|Hỏi lại|tự soạn|cất riêng|chuẩn|mình đang uống siro ho sáng 7h tối 9h và sắt buổi tối >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0537|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống kháng sinh 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> còn cái kia|MEDICINE_QUERY name=other
+15-0538|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống canxi 8h và 20h và thuốc nhỏ mắt buổi tối >> lưu >> đổi giờ sang 8h sáng|MEDICINE_SET time=08:00
+15-0539|Hỏi lại|tự soạn|mở|chuẩn|thuốc dạ dày 8h và 20h, còn 14 viên >> lưu >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0540|Hỏi lại|tự soạn|mở|chuẩn|men vi sinh 7h với 19h, còn 30 viên >> lưu >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0541|Hỏi lại|tự soạn|mở|chuẩn|thuốc dạ dày 8h và 20h, còn 14 viên >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0542|Dễ nhầm|tự soạn|mở|thêm từ đệm|men vi sinh 8h và 20h, còn 30 viên >> lưu >> này mua thuốc lá 35k|EXPENSE_ADD amount=35000
+15-0543|Dễ nhầm|tự soạn|mở|chuẩn|siro ho sáng 7h tối 9h, còn 60 viên >> lưu >> uống cà phê 65k|EXPENSE_ADD amount=65000
+15-0544|Dễ nhầm|tự soạn|mở|chuẩn|thuốc tiểu đường 6h, 14h và 22h, còn 60 viên >> lưu >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0545|Dễ nhầm|tự soạn|mở|viết tắt|kháng sinh 8h và 20h, còn 60 viên >> lưu >> uống bia r|NONE
+15-0546|Dễ nhầm|tự soạn|cất riêng|chuẩn|thuốc dạ dày sáng 7h tối 9h, còn 60 viên >> lưu >> mùng 1 tháng sau 11h trưa tái khám nhắc mình|REMINDER_ADD date=2027-01-01 time=11:00
+15-0547|Dễ nhầm|tự soạn|mở|không dấu|kháng sinh 7h với 19h, còn 20 viên >> lưu >> Thao hut thuoc nhieu qua|NONE
+15-0548|Dễ nhầm|tự soạn|cất riêng|chuẩn|sắt sáng 7h tối 9h, còn 60 viên >> lưu >> mệt quá trời|NONE
+15-0549|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc dạ dày ngày 2 lần sáng 7h tối 9h >> mỗi lần 1 viên|MEDICINE_SET name=thuốc dạ dày dose=1
+15-0550|Khai báo thuốc|tự soạn|mở|chuẩn|canxi ngày 2 lần sáng 7h tối 9h >> còn 14 viên|MEDICINE_SET name=canxi stock=14
+15-0551|Khai báo thuốc|tự soạn|mở|chuẩn|canxi ngày 2 lần sáng 7h tối 9h >> uống trong 7 ngày thôi|MEDICINE_SET name=canxi days=7
+15-0552|Khai báo thuốc|tự soạn|mở|thêm từ đệm|thuốc huyết áp ngày 2 lần 7h với 19h >> uống tới hết hộp nhe|MEDICINE_SET name=thuốc huyết áp until=stock_out
+15-0553|Khai báo thuốc|tự soạn|mở|thêm từ đệm|siro ho ngày 2 lần 6h, 14h và 22h >> bot ơi uống sau ăn nhé|MEDICINE_SET name=siro ho note=sau ăn
+15-0554|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|kháng sinh ngày 2 lần 7h với 19h >> thêm thuốc dạ dày buổi tối nữa nghen|MEDICINE_ADD name=thuốc dạ dày
+15-0555|Khai báo thuốc|tự soạn|cất riêng|không dấu|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> cai nay cua ba|MEDICINE_SET name=thuốc dị ứng person=bà
+15-0556|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc dị ứng ngày 2 lần 7h với 19h >> à cách ngày uống một lần|MEDICINE_SET name=thuốc dị ứng every=2d
+15-0557|Khai báo thuốc|tự soạn|mở|không dấu|thuốc huyết áp ngày 2 lần 6h, 14h và 22h >> moi lan 5 ml, con 20 vien|MEDICINE_SET name=thuốc huyết áp dose=5 stock=20
+15-0558|Khai báo thuốc|tự soạn|mở|thêm từ đệm|thuốc nhỏ mắt ngày 2 lần sáng 7h tối 9h >> mỗi lần 5 ml nhé >> nhầm, 2 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=2
+15-0559|Khai báo thuốc|tự soạn|cất riêng|viết tắt|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> nhắc tới khi mk bấm đã uống|NAG_ON item=thuốc dị ứng
+15-0560|Khai báo thuốc|tự soạn|mở|không dấu|men vi sinh ngày 2 lần 6h, 14h và 22h >> mua het 3tr5|EXPENSE_ADD label=men vi sinh amount=3500000
+15-0561|Khai báo thuốc|tự soạn|mở|chuẩn|sắt ngày 2 lần 7h với 19h >> bỏ cữ trưa đi|MEDICINE_SET name=sắt remove=noon
+15-0562|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc tiểu đường ngày 2 lần 7h với 19h >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0563|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C ngày 2 lần 8h và 20h >> ~tới giờ uống vitamin C >> uống rồi|DOSE_TAKEN name=vitamin C
+15-0564|Tới giờ uống|tự soạn|mở|chuẩn|canxi ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống canxi >> ok uống xong|DOSE_TAKEN name=canxi
+15-0565|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc dạ dày ngày 2 lần 7h với 19h >> ~tới giờ uống thuốc dạ dày >> mới uống lúc nãy|DOSE_TAKEN name=thuốc dạ dày
+15-0566|Tới giờ uống|tự soạn|mở|chuẩn|siro ho ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống siro ho >> chưa ăn, 5 phút nữa nhắc|DOSE_SNOOZE name=siro ho minutes=5
+15-0567|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống thuốc nhỏ mắt >> bỏ liều này|DOSE_SKIP name=thuốc nhỏ mắt
+15-0568|Tới giờ uống|tự soạn|mở|không dấu|thuốc dạ dày ngày 2 lần 8h và 20h >> ~tới giờ uống thuốc dạ dày >> het thuoc roi|MEDICINE_SET name=thuốc dạ dày stock=0
+15-0569|Tới giờ uống|tự soạn|cất riêng|chuẩn|kháng sinh ngày 2 lần 7h với 19h >> ~tới giờ uống kháng sinh >> quên mang theo rồi|DOSE_SKIP name=kháng sinh
+15-0570|Tới giờ uống|tự soạn|cất riêng|chuẩn|siro ho ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống siro ho >> uống bù được không|ASK reason=ask_doctor
+15-0571|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống sắt >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0572|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần 7h với 19h >> ~tới giờ uống sắt >> uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=sắt
+15-0573|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống sắt >> uống rồi >> còn mấy viên|MEDICINE_STOCK name=sắt
+15-0574|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc huyết áp ngày 2 lần 7h với 19h >> ~tới giờ uống thuốc huyết áp >> à con uống rồi|DOSE_TAKEN name=thuốc huyết áp
+15-0575|Tới giờ uống|tự soạn|mở|chuẩn|men vi sinh ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống men vi sinh >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0576|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống vitamin C >> cữ sáng quên uống|DOSE_MISSED name=vitamin C
+15-0577|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc tiểu đường 8h và 20h >> thêm vitamin C lúc 21h >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0578|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống sắt 7h với 19h >> thêm siro ho lúc 21h >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0579|Hỏi lại|tự soạn|cất riêng|không dấu|nhắc uống vitamin C 6h, 14h và 22h >> thêm siro ho lúc 21h >> tuan nay quen may lan|DOSE_REPORT range=week
+15-0580|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0581|Hỏi lại|tự soạn|mở|viết tắt|nhắc uống thuốc tiểu đường sáng 7h tối 9h >> thêm canxi lúc 21h >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-0582|Hỏi lại|tự soạn|mở|không dấu|nhắc uống thuốc dị ứng 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> mua them 10 vien|MEDICINE_STOCK_ADD count=10
+15-0583|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống vitamin C 8h và 20h >> thêm siro ho lúc 21h >> mua thêm một hộp|ASK reason=count
+15-0584|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống siro ho 8h và 20h >> thêm thuốc dạ dày lúc 21h >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0585|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống thuốc tiểu đường 6h, 14h và 22h >> thêm thuốc huyết áp lúc 21h >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0586|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống vitamin C sáng 7h tối 9h >> thêm thuốc tiểu đường lúc 21h >> còn cái kia|MEDICINE_QUERY name=other
+15-0587|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> đổi giờ sang 6 rưỡi sáng|MEDICINE_SET time=06:30
+15-0588|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống kháng sinh sáng 7h tối 9h và siro ho buổi tối >> lưu >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0589|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống canxi 8h và 20h và kháng sinh buổi tối >> lưu >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0590|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống vitamin C 7h với 19h và canxi buổi tối >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0591|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc tiểu đường 7h với 19h >> mua thuốc lá 20k|EXPENSE_ADD amount=20000
+15-0592|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc uống men vi sinh 8h và 20h >> uống cà phê 20k nghen|EXPENSE_ADD amount=20000
+15-0593|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày 8h và 20h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0594|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống kháng sinh 8h và 20h >> uống bia rồi|NONE
+15-0595|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống siro ho 6h, 14h và 22h >> thứ 7 này 10 giờ kém 15 tái khám nhắc mình|REMINDER_ADD date=2026-12-19 time=09:45
+15-0596|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống vitamin C sáng 7h tối 9h >> Minh hút thuốc nhiều quá|NONE
+15-0597|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống kháng sinh sáng 7h tối 9h >> mệt quá trời|NONE
+15-0598|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống thuốc nhỏ mắt 7h với 19h >> moi lan 5 ml|MEDICINE_SET name=thuốc nhỏ mắt dose=5
+15-0599|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống vitamin C sáng 7h tối 9h >> con 14 vien|MEDICINE_SET name=vitamin C stock=14
+15-0600|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống sắt 7h với 19h >> uong trong 7 ngay thoi|MEDICINE_SET name=sắt days=7
+15-0601|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống kháng sinh 6h, 14h và 22h >> uống tới hết hộp|MEDICINE_SET name=kháng sinh until=stock_out
+15-0602|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống sắt 6h, 14h và 22h >> uống sau ăn nhé|MEDICINE_SET name=sắt note=sau ăn
+15-0603|Khai báo thuốc|tự soạn|cất riêng|không dấu|nhắc mình uống canxi 7h với 19h >> them khang sinh buoi toi nua|MEDICINE_ADD name=kháng sinh
+15-0604|Khai báo thuốc|tự soạn|cất riêng|chuẩn|nhắc mình uống thuốc tiểu đường sáng 7h tối 9h >> cái này của bà|MEDICINE_SET name=thuốc tiểu đường person=bà
+15-0605|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống sắt sáng 7h tối 9h >> à cách ngày uống một lần|MEDICINE_SET name=sắt every=2d
+15-0606|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống siro ho 7h với 19h >> mỗi lần 1 viên, còn 30 viên|MEDICINE_SET name=siro ho dose=1 stock=30
+15-0607|Khai báo thuốc|tự soạn|mở|thêm từ đệm|nhắc mình uống kháng sinh sáng 7h tối 9h >> mỗi lần nửa viên >> nhầm, 2 viên nghen|MEDICINE_SET name=kháng sinh dose=2
+15-0608|Khai báo thuốc|tự soạn|cất riêng|không dấu|nhắc mình uống canxi 8h và 20h >> nhac toi khi minh bam da uong|NAG_ON item=canxi
+15-0609|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống canxi sáng 7h tối 9h >> mua het 180k|EXPENSE_ADD label=canxi amount=180000
+15-0610|Khai báo thuốc|tự soạn|mở|thêm từ đệm|nhắc mình uống kháng sinh sáng 7h tối 9h >> ừm bỏ cữ trưa đi|MEDICINE_SET name=kháng sinh remove=noon
+15-0611|Khai báo thuốc|tự soạn|mở|thêm từ đệm|nhắc mình uống siro ho 6h, 14h và 22h >> này khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0612|Tới giờ uống|tự soạn|mở|viết tắt|thuốc nhỏ mắt sáng 7h tối 9h, còn 10 viên >> ~tới giờ uống thuốc nhỏ mắt >> uống r|DOSE_TAKEN name=thuốc nhỏ mắt
+15-0613|Tới giờ uống|tự soạn|mở|chuẩn|thuốc huyết áp sáng 7h tối 9h, còn 10 viên >> ~tới giờ uống thuốc huyết áp >> ok uống xong|DOSE_TAKEN name=thuốc huyết áp
+15-0614|Tới giờ uống|tự soạn|cất riêng|không dấu|men vi sinh 7h với 19h, còn 60 viên >> ~tới giờ uống men vi sinh >> moi uong luc nay|DOSE_TAKEN name=men vi sinh
+15-0615|Tới giờ uống|tự soạn|mở|chuẩn|siro ho sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống siro ho >> chưa ăn, 30 phút nữa nhắc|DOSE_SNOOZE name=siro ho minutes=30
+15-0616|Tới giờ uống|tự soạn|mở|chuẩn|sắt 7h với 19h, còn 30 viên >> ~tới giờ uống sắt >> bỏ liều này|DOSE_SKIP name=sắt
+15-0617|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc dị ứng 7h với 19h, còn 60 viên >> ~tới giờ uống thuốc dị ứng >> này hết thuốc rồi|MEDICINE_SET name=thuốc dị ứng stock=0
+15-0618|Tới giờ uống|tự soạn|cất riêng|không dấu|siro ho 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống siro ho >> quen mang theo roi|DOSE_SKIP name=siro ho
+15-0619|Tới giờ uống|tự soạn|cất riêng|không dấu|siro ho 6h, 14h và 22h, còn 20 viên >> ~tới giờ uống siro ho >> uong bu duoc khong|ASK reason=ask_doctor
+15-0620|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt 8h và 20h, còn 20 viên >> ~tới giờ uống thuốc nhỏ mắt >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0621|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc huyết áp 8h và 20h, còn 30 viên >> ~tới giờ uống thuốc huyết áp >> này uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=thuốc huyết áp
+15-0622|Tới giờ uống|tự soạn|mở|chuẩn|men vi sinh 6h, 14h và 22h, còn 10 viên >> ~tới giờ uống men vi sinh >> uống rồi >> còn mấy viên|MEDICINE_STOCK name=men vi sinh
+15-0623|Tới giờ uống|tự soạn|mở|thêm từ đệm|men vi sinh sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống men vi sinh >> ê bà uống rồi|DOSE_TAKEN name=men vi sinh
+15-0624|Tới giờ uống|tự soạn|mở|chuẩn|canxi sáng 7h tối 9h, còn 20 viên >> ~tới giờ uống canxi >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0625|Tới giờ uống|tự soạn|mở|chuẩn|kháng sinh 8h và 20h, còn 10 viên >> ~tới giờ uống kháng sinh >> cữ sáng quên uống|DOSE_MISSED name=kháng sinh
+15-0626|Hỏi lại|tự soạn|mở|chuẩn|vitamin C 8h và 20h, còn 10 viên >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0627|Hỏi lại|tự soạn|mở|chuẩn|sắt 6h, 14h và 22h, còn 14 viên >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0628|Hỏi lại|tự soạn|cất riêng|chuẩn|thuốc huyết áp 8h và 20h, còn 30 viên >> lưu >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0629|Hỏi lại|tự soạn|mở|viết tắt|canxi sáng 7h tối 9h, còn 10 viên >> lưu >> hnay uống đủ chưa|DOSE_REPORT range=today
+15-0630|Hỏi lại|tự soạn|mở|viết tắt|thuốc nhỏ mắt sáng 7h tối 9h, còn 30 viên >> lưu >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-0631|Hỏi lại|tự soạn|mở|chuẩn|thuốc tiểu đường 7h với 19h, còn 14 viên >> lưu >> mua thêm 20 viên|MEDICINE_STOCK_ADD count=20
+15-0632|Hỏi lại|tự soạn|mở|chuẩn|thuốc tiểu đường 8h và 20h, còn 10 viên >> lưu >> mua thêm một hộp|ASK reason=count
+15-0633|Hỏi lại|tự soạn|mở|không dấu|kháng sinh 7h với 19h, còn 30 viên >> lưu >> toi nay uong nhung gi|MEDICINE_QUERY part=evening
+15-0634|Hỏi lại|tự soạn|cất riêng|chuẩn|vitamin C 8h và 20h, còn 14 viên >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0635|Hỏi lại|tự soạn|mở|thêm từ đệm|siro ho sáng 7h tối 9h, còn 30 viên >> lưu >> này còn cái kia|MEDICINE_QUERY name=other
+15-0636|Hỏi lại|tự soạn|mở|chuẩn|siro ho 8h và 20h, còn 60 viên >> lưu >> đổi giờ sang 11h trưa|MEDICINE_SET time=11:00
+15-0637|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày 6h, 14h và 22h >> thêm canxi lúc 21h >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0638|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống vitamin C 7h với 19h >> thêm thuốc dị ứng lúc 21h >> sắp hết thì báo trước 5 ngày nhé|MEDICINE_SET low_stock_days=5
+15-0639|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp 7h với 19h >> thêm thuốc dạ dày lúc 21h >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0640|Dễ nhầm|tự soạn|mở|không dấu|canxi sáng 7h tối 9h, còn 10 viên >> lưu >> mua thuoc la 45 nghin|EXPENSE_ADD amount=45000
+15-0641|Dễ nhầm|tự soạn|mở|không dấu|men vi sinh 7h với 19h, còn 14 viên >> lưu >> uong ca phe 50k|EXPENSE_ADD amount=50000
+15-0642|Dễ nhầm|tự soạn|mở|thêm từ đệm|men vi sinh 7h với 19h, còn 30 viên >> lưu >> ừm thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0643|Dễ nhầm|tự soạn|mở|chuẩn|thuốc huyết áp 7h với 19h, còn 30 viên >> lưu >> uống bia rồi|NONE
+15-0644|Dễ nhầm|tự soạn|cất riêng|chuẩn|vitamin C 6h, 14h và 22h, còn 20 viên >> lưu >> mai 7h tái khám nhắc mình|REMINDER_ADD date=2026-12-17 time=07:00
+15-0645|Dễ nhầm|tự soạn|mở|chuẩn|thuốc dạ dày 7h với 19h, còn 30 viên >> lưu >> Trang hút thuốc nhiều quá|NONE
+15-0646|Dễ nhầm|tự soạn|cất riêng|không dấu|siro ho sáng 7h tối 9h, còn 10 viên >> lưu >> met qua troi|NONE
+15-0647|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống vitamin C lúc sáng 7h tối 9h >> mỗi lần nửa viên|MEDICINE_SET name=vitamin C dose=0.5
+15-0648|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc dị ứng lúc sáng 7h tối 9h >> còn 30 viên|MEDICINE_SET name=thuốc dị ứng stock=30
+15-0649|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống sắt lúc sáng 7h tối 9h >> ừm uống trong 7 ngày thôi|MEDICINE_SET name=sắt days=7
+15-0650|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống vitamin C lúc sáng 7h tối 9h >> uống tới hết hộp nhé|MEDICINE_SET name=vitamin C until=stock_out
+15-0651|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc nhỏ mắt lúc sáng 7h tối 9h >> uống sau ăn nhé|MEDICINE_SET name=thuốc nhỏ mắt note=sau ăn
+15-0652|Khai báo thuốc|tự soạn|cất riêng|không dấu|mỗi ngày uống siro ho lúc 7h với 19h >> them sat buoi toi nua|MEDICINE_ADD name=sắt
+15-0653|Khai báo thuốc|tự soạn|cất riêng|chuẩn|mỗi ngày uống thuốc huyết áp lúc 8h và 20h >> cái này của bố|MEDICINE_SET name=thuốc huyết áp person=bố
+15-0654|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống thuốc tiểu đường lúc 8h và 20h >> a cach ngay uong mot lan|MEDICINE_SET name=thuốc tiểu đường every=2d
+15-0655|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc nhỏ mắt lúc 7h với 19h >> ừm mỗi lần 1 viên, còn 30 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=1 stock=30
+15-0656|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống siro ho lúc 8h và 20h >> mỗi lần 2 viên >> nhầm, 1 viên nhe|MEDICINE_SET name=siro ho dose=1
+15-0657|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|mỗi ngày uống vitamin C lúc sáng 7h tối 9h >> nhắc tới khi mình bấm đã uống nghe bot|NAG_ON item=vitamin C
+15-0658|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống siro ho lúc 8h và 20h >> mua hết 120k nhe|EXPENSE_ADD label=siro ho amount=120000
+15-0659|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc huyết áp lúc sáng 7h tối 9h >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc huyết áp remove=noon
+15-0660|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc tiểu đường lúc 6h, 14h và 22h >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0661|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống siro ho 7h với 19h >> ~tới giờ uống siro ho >> uống rồi|DOSE_TAKEN name=siro ho
+15-0662|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống sắt 7h với 19h >> ~tới giờ uống sắt >> ok uống xong|DOSE_TAKEN name=sắt
+15-0663|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống men vi sinh sáng 7h tối 9h >> ~tới giờ uống men vi sinh >> mới uống lúc nãy|DOSE_TAKEN name=men vi sinh
+15-0664|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống canxi sáng 7h tối 9h >> ~tới giờ uống canxi >> chưa ăn, 30 phút nữa nhắc|DOSE_SNOOZE name=canxi minutes=30
+15-0665|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống vitamin C 8h và 20h >> ~tới giờ uống vitamin C >> bỏ liều này|DOSE_SKIP name=vitamin C
+15-0666|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống thuốc tiểu đường 8h và 20h >> ~tới giờ uống thuốc tiểu đường >> à hết thuốc rồi|MEDICINE_SET name=thuốc tiểu đường stock=0
+15-0667|Tới giờ uống|tự soạn|cất riêng|không dấu|nhắc uống thuốc dạ dày 7h với 19h >> ~tới giờ uống thuốc dạ dày >> quen mang theo roi|DOSE_SKIP name=thuốc dạ dày
+15-0668|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|nhắc uống kháng sinh sáng 7h tối 9h >> ~tới giờ uống kháng sinh >> ờ uống bù được không|ASK reason=ask_doctor
+15-0669|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống siro ho sáng 7h tối 9h >> ~tới giờ uống siro ho >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0670|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống men vi sinh sáng 7h tối 9h >> ~tới giờ uống men vi sinh >> uống rồi >> à chưa, bấm nhầm nha|DOSE_UNDO name=men vi sinh
+15-0671|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống siro ho 6h, 14h và 22h >> ~tới giờ uống siro ho >> uống rồi >> còn mấy viên|MEDICINE_STOCK name=siro ho
+15-0672|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống thuốc huyết áp 8h và 20h >> ~tới giờ uống thuốc huyết áp >> ờ bố uống rồi|DOSE_TAKEN name=thuốc huyết áp
+15-0673|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống canxi 8h và 20h >> ~tới giờ uống canxi >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0674|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống thuốc nhỏ mắt 6h, 14h và 22h >> ~tới giờ uống thuốc nhỏ mắt >> cu sang quen uong|DOSE_MISSED name=thuốc nhỏ mắt
+15-0675|Hỏi lại|tự soạn|mở|viết tắt|mình đang uống thuốc nhỏ mắt 7h với 19h và thuốc dị ứng buổi tối >> lưu >> còn bn viên|MEDICINE_STOCK
+15-0676|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống sắt 7h với 19h và canxi buổi tối >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0677|Hỏi lại|tự soạn|cất riêng|chuẩn|mình đang uống thuốc dị ứng 6h, 14h và 22h và sắt buổi tối >> lưu >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0678|Hỏi lại|tự soạn|mở|không dấu|mình đang uống men vi sinh 6h, 14h và 22h và canxi buổi tối >> lưu >> hom nay uong du chua|DOSE_REPORT range=today
+15-0679|Hỏi lại|tự soạn|mở|viết tắt|mình đang uống thuốc nhỏ mắt 8h và 20h và kháng sinh buổi tối >> lưu >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-0680|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dạ dày sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> mua thêm 30 viên|MEDICINE_STOCK_ADD count=30
+15-0681|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc nhỏ mắt 6h, 14h và 22h và vitamin C buổi tối >> lưu >> mua thêm một hộp|ASK reason=count
+15-0682|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống kháng sinh 6h, 14h và 22h và thuốc tiểu đường buổi tối >> lưu >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0683|Hỏi lại|tự soạn|cất riêng|chuẩn|mình đang uống sắt 7h với 19h và vitamin C buổi tối >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0684|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống siro ho 6h, 14h và 22h và vitamin C buổi tối >> lưu >> còn cái kia|MEDICINE_QUERY name=other
+15-0685|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng sáng 7h tối 9h và canxi buổi tối >> lưu >> đổi giờ sang 8h sáng|MEDICINE_SET time=08:00
+15-0686|Hỏi lại|tự soạn|mở|chuẩn|canxi 6h, 14h và 22h, còn 10 viên >> lưu >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0687|Hỏi lại|tự soạn|mở|chuẩn|vitamin C sáng 7h tối 9h, còn 30 viên >> lưu >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0688|Hỏi lại|tự soạn|mở|chuẩn|thuốc tiểu đường 6h, 14h và 22h, còn 14 viên >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0689|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng sáng 7h tối 9h >> mua thuốc lá 25k|EXPENSE_ADD amount=25000
+15-0690|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống thuốc dị ứng 6h, 14h và 22h >> uong ca phe 20k|EXPENSE_ADD amount=20000
+15-0691|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0692|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày sáng 7h tối 9h >> uống bia rồi|NONE
+15-0693|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống canxi sáng 7h tối 9h >> ngày kia 10 giờ kém 15 tái khám nhắc mình|REMINDER_ADD date=2026-12-18 time=09:45
+15-0694|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống thuốc nhỏ mắt 7h với 19h >> Lan hut thuoc nhieu qua|NONE
+15-0695|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống thuốc dị ứng 8h và 20h >> mệt quá trời|NONE
+15-0696|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc dị ứng, uống sáng 7h tối 9h >> mỗi lần 5 ml|MEDICINE_SET name=thuốc dị ứng dose=5
+15-0697|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc dị ứng, uống sáng 7h tối 9h >> còn 20 viên|MEDICINE_SET name=thuốc dị ứng stock=20
+15-0698|Khai báo thuốc|tự soạn|mở|không dấu|bác sĩ kê thuốc tiểu đường, uống 8h và 20h >> uong trong 7 ngay thoi|MEDICINE_SET name=thuốc tiểu đường days=7
+15-0699|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc huyết áp, uống sáng 7h tối 9h >> uống tới hết hộp|MEDICINE_SET name=thuốc huyết áp until=stock_out
+15-0700|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc dạ dày, uống 7h với 19h >> uống sau ăn nhé|MEDICINE_SET name=thuốc dạ dày note=sau ăn
+15-0701|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê siro ho, uống sáng 7h tối 9h >> thêm thuốc nhỏ mắt buổi tối nữa|MEDICINE_ADD name=thuốc nhỏ mắt
+15-0702|Khai báo thuốc|tự soạn|cất riêng|không dấu|bác sĩ kê men vi sinh, uống 8h và 20h >> cai nay cua ong|MEDICINE_SET name=men vi sinh person=ông
+15-0703|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê vitamin C, uống 8h và 20h >> à cách ngày uống một lần|MEDICINE_SET name=vitamin C every=2d
+15-0704|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê thuốc dị ứng, uống 8h và 20h >> à mỗi lần 5 ml, còn 60 viên|MEDICINE_SET name=thuốc dị ứng dose=5 stock=60
+15-0705|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê thuốc nhỏ mắt, uống 8h và 20h >> ê mỗi lần 5 ml >> nhầm, nửa viên|MEDICINE_SET name=thuốc nhỏ mắt dose=0.5
+15-0706|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê men vi sinh, uống 6h, 14h và 22h >> nhắc tới khi mình bấm đã uống|NAG_ON item=men vi sinh
+15-0707|Khai báo thuốc|tự soạn|mở|không dấu|bác sĩ kê thuốc huyết áp, uống 6h, 14h và 22h >> mua het 250.000d|EXPENSE_ADD label=thuốc huyết áp amount=250000
+15-0708|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê men vi sinh, uống 8h và 20h >> bỏ cữ trưa đi|MEDICINE_SET name=men vi sinh remove=noon
+15-0709|Khai báo thuốc|tự soạn|mở|viết tắt|bác sĩ kê sắt, uống 6h, 14h và 22h >> khỏi bệnh r, dừng luôn|ASK action=MEDICINE_STOP
+15-0710|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống vitamin C >> uống rồi|DOSE_TAKEN name=vitamin C
+15-0711|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dạ dày ngày 2 lần 8h và 20h >> ~tới giờ uống thuốc dạ dày >> ok uống xong|DOSE_TAKEN name=thuốc dạ dày
+15-0712|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|vitamin C ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống vitamin C >> mới uống lúc nãy nhá|DOSE_TAKEN name=vitamin C
+15-0713|Tới giờ uống|tự soạn|mở|chuẩn|kháng sinh ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống kháng sinh >> chưa ăn, 20 phút nữa nhắc|DOSE_SNOOZE name=kháng sinh minutes=20
+15-0714|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần 7h với 19h >> ~tới giờ uống thuốc nhỏ mắt >> bỏ liều này|DOSE_SKIP name=thuốc nhỏ mắt
+15-0715|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc dị ứng >> hết thuốc rồi|MEDICINE_SET name=thuốc dị ứng stock=0
+15-0716|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 20 viên >> ~tới giờ uống thuốc nhỏ mắt >> quên mang theo rồi|DOSE_SKIP name=thuốc nhỏ mắt
+15-0717|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|thuốc dạ dày ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống thuốc dạ dày >> à uống bù được không|ASK reason=ask_doctor
+15-0718|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần 8h và 20h >> ~tới giờ uống sắt >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0719|Tới giờ uống|tự soạn|mở|viết tắt|canxi ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống canxi >> uống r >> à chưa, bấm nhầm|DOSE_UNDO name=canxi
+15-0720|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc huyết áp ngày 2 lần 7h với 19h >> ~tới giờ uống thuốc huyết áp >> ờ uống rồi >> còn mấy viên|MEDICINE_STOCK name=thuốc huyết áp
+15-0721|Tới giờ uống|tự soạn|mở|chuẩn|kháng sinh ngày 2 lần 7h với 19h >> ~tới giờ uống kháng sinh >> bà uống rồi|DOSE_TAKEN name=kháng sinh
+15-0722|Tới giờ uống|tự soạn|mở|chuẩn|canxi ngày 2 lần 8h và 20h >> ~tới giờ uống canxi >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0723|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc nhỏ mắt >> cữ sáng quên uống|DOSE_MISSED name=thuốc nhỏ mắt
+15-0724|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống canxi sáng 7h tối 9h >> thêm siro ho lúc 21h >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0725|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng 7h với 19h >> thêm kháng sinh lúc 21h >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0726|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống sắt sáng 7h tối 9h >> thêm vitamin C lúc 21h >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0727|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dị ứng 8h và 20h >> thêm thuốc huyết áp lúc 21h >> ê hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0728|Hỏi lại|tự soạn|mở|không dấu|nhắc uống sắt sáng 7h tối 9h >> thêm canxi lúc 21h >> hom qua co uong khong|DOSE_REPORT range=yesterday
+15-0729|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống canxi 8h và 20h >> thêm thuốc dạ dày lúc 21h >> mua thêm 60 viên|MEDICINE_STOCK_ADD count=60
+15-0730|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống vitamin C 7h với 19h >> thêm siro ho lúc 21h >> mua thêm một hộp|ASK reason=count
+15-0731|Hỏi lại|tự soạn|mở|không dấu|nhắc uống vitamin C 7h với 19h >> thêm sắt lúc 21h >> toi nay uong nhung gi|MEDICINE_QUERY part=evening
+15-0732|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống sắt sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0733|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm men vi sinh lúc 21h >> còn cái kia|MEDICINE_QUERY name=other
+15-0734|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày 7h với 19h >> thêm vitamin C lúc 21h >> đổi giờ sang 5h chiều|MEDICINE_SET time=17:00
+15-0735|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc nhỏ mắt sáng 7h tối 9h và siro ho buổi tối >> lưu >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0736|Hỏi lại|tự soạn|mở|thêm từ đệm|mình đang uống men vi sinh sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> sắp hết thì báo trước 5 ngày nhé|MEDICINE_SET low_stock_days=5
+15-0737|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc tiểu đường 6h, 14h và 22h và thuốc dạ dày buổi tối >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0738|Dễ nhầm|tự soạn|mở|chuẩn|sắt sáng 7h tối 9h, còn 14 viên >> lưu >> mua thuốc lá 25k|EXPENSE_ADD amount=25000
+15-0739|Dễ nhầm|tự soạn|mở|chuẩn|thuốc dị ứng 6h, 14h và 22h, còn 30 viên >> lưu >> uống cà phê 35k|EXPENSE_ADD amount=35000
+15-0740|Dễ nhầm|tự soạn|mở|chuẩn|thuốc tiểu đường 8h và 20h, còn 14 viên >> lưu >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0741|Dễ nhầm|tự soạn|mở|chuẩn|thuốc tiểu đường sáng 7h tối 9h, còn 10 viên >> lưu >> uống bia rồi|NONE
+15-0742|Dễ nhầm|tự soạn|cất riêng|viết tắt|thuốc tiểu đường 7h với 19h, còn 10 viên >> lưu >> ngày kia 7h tái khám nhắc mk|REMINDER_ADD date=2026-12-18 time=07:00
+15-0743|Dễ nhầm|tự soạn|mở|thêm từ đệm|canxi 6h, 14h và 22h, còn 30 viên >> lưu >> này Phong hút thuốc nhiều quá|NONE
+15-0744|Dễ nhầm|tự soạn|cất riêng|chuẩn|men vi sinh 8h và 20h, còn 20 viên >> lưu >> mệt quá trời|NONE
+15-0745|Khai báo thuốc|tự soạn|mở|chuẩn|men vi sinh ngày 2 lần 6h, 14h và 22h >> mỗi lần 1 viên|MEDICINE_SET name=men vi sinh dose=1
+15-0746|Khai báo thuốc|tự soạn|mở|thêm từ đệm|kháng sinh ngày 2 lần sáng 7h tối 9h >> còn 60 viên nha|MEDICINE_SET name=kháng sinh stock=60
+15-0747|Khai báo thuốc|tự soạn|mở|chuẩn|sắt ngày 2 lần sáng 7h tối 9h >> uống trong 7 ngày thôi|MEDICINE_SET name=sắt days=7
+15-0748|Khai báo thuốc|tự soạn|mở|thêm từ đệm|thuốc huyết áp ngày 2 lần sáng 7h tối 9h >> uống tới hết hộp nha|MEDICINE_SET name=thuốc huyết áp until=stock_out
+15-0749|Khai báo thuốc|tự soạn|mở|thêm từ đệm|thuốc dạ dày ngày 2 lần 8h và 20h >> à uống sau ăn nhé|MEDICINE_SET name=thuốc dạ dày note=sau ăn
+15-0750|Khai báo thuốc|tự soạn|cất riêng|chuẩn|men vi sinh ngày 2 lần 8h và 20h >> thêm canxi buổi tối nữa|MEDICINE_ADD name=canxi
+15-0751|Khai báo thuốc|tự soạn|cất riêng|chuẩn|men vi sinh ngày 2 lần 8h và 20h >> cái này của ông|MEDICINE_SET name=men vi sinh person=ông
+15-0752|Khai báo thuốc|tự soạn|mở|không dấu|kháng sinh ngày 2 lần 8h và 20h >> a cach ngay uong mot lan|MEDICINE_SET name=kháng sinh every=2d
+15-0753|Khai báo thuốc|tự soạn|mở|chuẩn|kháng sinh ngày 2 lần 8h và 20h >> mỗi lần nửa viên, còn 30 viên|MEDICINE_SET name=kháng sinh dose=0.5 stock=30
+15-0754|Khai báo thuốc|tự soạn|mở|thêm từ đệm|canxi ngày 2 lần 7h với 19h >> mỗi lần nửa viên nha >> nhầm, 5 ml|MEDICINE_SET name=canxi dose=5
+15-0755|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|siro ho ngày 2 lần sáng 7h tối 9h >> bot ơi nhắc tới khi mình bấm đã uống|NAG_ON item=siro ho
+15-0756|Khai báo thuốc|tự soạn|mở|không dấu|thuốc dạ dày ngày 2 lần sáng 7h tối 9h >> mua het 250.000d|EXPENSE_ADD label=thuốc dạ dày amount=250000
+15-0757|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc dạ dày ngày 2 lần 6h, 14h và 22h >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc dạ dày remove=noon
+15-0758|Khai báo thuốc|tự soạn|mở|không dấu|siro ho ngày 2 lần 6h, 14h và 22h >> khoi benh roi, dung luon|ASK action=MEDICINE_STOP
+15-0759|Tới giờ uống|tự soạn|mở|chuẩn|siro ho 8h và 20h, còn 60 viên >> ~tới giờ uống siro ho >> uống rồi|DOSE_TAKEN name=siro ho
+15-0760|Tới giờ uống|tự soạn|mở|không dấu|thuốc nhỏ mắt 7h với 19h, còn 10 viên >> ~tới giờ uống thuốc nhỏ mắt >> ok uong xong|DOSE_TAKEN name=thuốc nhỏ mắt
+15-0761|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc dị ứng sáng 7h tối 9h, còn 20 viên >> ~tới giờ uống thuốc dị ứng >> mới uống lúc nãy|DOSE_TAKEN name=thuốc dị ứng
+15-0762|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C 8h và 20h, còn 10 viên >> ~tới giờ uống vitamin C >> chưa ăn, 45 phút nữa nhắc|DOSE_SNOOZE name=vitamin C minutes=45
+15-0763|Tới giờ uống|tự soạn|mở|không dấu|vitamin C 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống vitamin C >> bo lieu nay|DOSE_SKIP name=vitamin C
+15-0764|Tới giờ uống|tự soạn|mở|không dấu|thuốc nhỏ mắt sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống thuốc nhỏ mắt >> het thuoc roi|MEDICINE_SET name=thuốc nhỏ mắt stock=0
+15-0765|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc huyết áp 6h, 14h và 22h, còn 20 viên >> ~tới giờ uống thuốc huyết áp >> quên mang theo rồi|DOSE_SKIP name=thuốc huyết áp
+15-0766|Tới giờ uống|tự soạn|cất riêng|không dấu|thuốc dị ứng 8h và 20h, còn 20 viên >> ~tới giờ uống thuốc dị ứng >> uong bu duoc khong|ASK reason=ask_doctor
+15-0767|Tới giờ uống|tự soạn|mở|chuẩn|sắt sáng 7h tối 9h, còn 30 viên >> ~tới giờ uống sắt >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0768|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống vitamin C >> uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=vitamin C
+15-0769|Tới giờ uống|tự soạn|mở|chuẩn|thuốc huyết áp sáng 7h tối 9h, còn 14 viên >> ~tới giờ uống thuốc huyết áp >> uống rồi >> còn mấy viên|MEDICINE_STOCK name=thuốc huyết áp
+15-0770|Tới giờ uống|tự soạn|mở|chuẩn|sắt 6h, 14h và 22h, còn 20 viên >> ~tới giờ uống sắt >> vợ uống rồi|DOSE_TAKEN name=sắt
+15-0771|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 10 viên >> ~tới giờ uống thuốc nhỏ mắt >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0772|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 60 viên >> ~tới giờ uống thuốc nhỏ mắt >> cữ sáng quên uống|DOSE_MISSED name=thuốc nhỏ mắt
+15-0773|Hỏi lại|tự soạn|mở|chuẩn|thuốc nhỏ mắt sáng 7h tối 9h, còn 10 viên >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0774|Hỏi lại|tự soạn|mở|không dấu|vitamin C 6h, 14h và 22h, còn 14 viên >> lưu >> con du may ngay|MEDICINE_STOCK field=days
+15-0775|Hỏi lại|tự soạn|cất riêng|không dấu|thuốc dị ứng 8h và 20h, còn 14 viên >> lưu >> tuan nay quen may lan|DOSE_REPORT range=week
+15-0776|Hỏi lại|tự soạn|mở|chuẩn|thuốc dị ứng 7h với 19h, còn 10 viên >> lưu >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-0777|Hỏi lại|tự soạn|mở|thêm từ đệm|vitamin C sáng 7h tối 9h, còn 10 viên >> lưu >> ừm hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0778|Hỏi lại|tự soạn|mở|chuẩn|thuốc tiểu đường 7h với 19h, còn 14 viên >> lưu >> mua thêm 60 viên|MEDICINE_STOCK_ADD count=60
+15-0779|Hỏi lại|tự soạn|mở|không dấu|thuốc huyết áp sáng 7h tối 9h, còn 30 viên >> lưu >> mua them mot hop|ASK reason=count
+15-0780|Hỏi lại|tự soạn|mở|viết tắt|vitamin C sáng 7h tối 9h, còn 10 viên >> lưu >> tối nay uống nhg j|MEDICINE_QUERY part=evening
+15-0781|Hỏi lại|tự soạn|cất riêng|chuẩn|kháng sinh 7h với 19h, còn 14 viên >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0782|Hỏi lại|tự soạn|mở|không dấu|thuốc dạ dày 6h, 14h và 22h, còn 10 viên >> lưu >> con cai kia|MEDICINE_QUERY name=other
+15-0783|Hỏi lại|tự soạn|mở|chuẩn|thuốc dạ dày 6h, 14h và 22h, còn 30 viên >> lưu >> đổi giờ sang 10 giờ kém 15|MEDICINE_SET time=09:45
+15-0784|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp sáng 7h tối 9h >> thêm thuốc nhỏ mắt lúc 21h >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0785|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống men vi sinh 8h và 20h >> thêm thuốc dạ dày lúc 21h >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0786|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống men vi sinh 6h, 14h và 22h >> thêm vitamin C lúc 21h >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0787|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống canxi sáng 7h tối 9h >> mua thuốc lá 80k|EXPENSE_ADD amount=80000
+15-0788|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp 6h, 14h và 22h >> uống cà phê 65k|EXPENSE_ADD amount=65000
+15-0789|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0790|Dễ nhầm|tự soạn|mở|viết tắt|nhắc uống thuốc dị ứng 7h với 19h >> uống bia r|NONE
+15-0791|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống men vi sinh 8h và 20h >> ngày 30 9h30 tái khám nhắc mình|REMINDER_ADD date=2026-12-30 time=09:30
+15-0792|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống kháng sinh 6h, 14h và 22h >> Phong hút thuốc nhiều quá|NONE
+15-0793|Dễ nhầm|tự soạn|cất riêng|không dấu|nhắc uống thuốc huyết áp sáng 7h tối 9h >> met qua troi|NONE
+15-0794|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc huyết áp 8h và 20h >> mỗi lần 1 viên|MEDICINE_SET name=thuốc huyết áp dose=1
+15-0795|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống siro ho sáng 7h tối 9h >> con 10 vien|MEDICINE_SET name=siro ho stock=10
+15-0796|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc tiểu đường 7h với 19h >> uống trong 7 ngày thôi|MEDICINE_SET name=thuốc tiểu đường days=7
+15-0797|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc tiểu đường 7h với 19h >> uống tới hết hộp|MEDICINE_SET name=thuốc tiểu đường until=stock_out
+15-0798|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống siro ho 6h, 14h và 22h >> uống sau ăn nhé|MEDICINE_SET name=siro ho note=sau ăn
+15-0799|Khai báo thuốc|tự soạn|cất riêng|chuẩn|nhắc mình uống thuốc dị ứng 6h, 14h và 22h >> thêm thuốc dạ dày buổi tối nữa|MEDICINE_ADD name=thuốc dạ dày
+15-0800|Khai báo thuốc|tự soạn|cất riêng|không dấu|nhắc mình uống thuốc dị ứng 8h và 20h >> cai nay cua con|MEDICINE_SET name=thuốc dị ứng person=con
+15-0801|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc dạ dày 6h, 14h và 22h >> à cách ngày uống một lần|MEDICINE_SET name=thuốc dạ dày every=2d
+15-0802|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc tiểu đường 7h với 19h >> mỗi lần 1 viên, còn 10 viên|MEDICINE_SET name=thuốc tiểu đường dose=1 stock=10
+15-0803|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống thuốc dạ dày sáng 7h tối 9h >> moi lan 1 vien >> nham, nua vien|MEDICINE_SET name=thuốc dạ dày dose=0.5
+15-0804|Khai báo thuốc|tự soạn|cất riêng|chuẩn|nhắc mình uống thuốc huyết áp 7h với 19h >> nhắc tới khi mình bấm đã uống|NAG_ON item=thuốc huyết áp
+15-0805|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống sắt sáng 7h tối 9h >> mua hết 15k|EXPENSE_ADD label=sắt amount=15000
+15-0806|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống thuốc nhỏ mắt sáng 7h tối 9h >> bo cu trua di|MEDICINE_SET name=thuốc nhỏ mắt remove=noon
+15-0807|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc nhỏ mắt 7h với 19h >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0808|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống kháng sinh 7h với 19h >> ~tới giờ uống kháng sinh >> uong roi|DOSE_TAKEN name=kháng sinh
+15-0809|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp 6h, 14h và 22h >> ~tới giờ uống thuốc huyết áp >> ok uống xong|DOSE_TAKEN name=thuốc huyết áp
+15-0810|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống thuốc dạ dày 8h và 20h >> ~tới giờ uống thuốc dạ dày >> mới uống lúc nãy|DOSE_TAKEN name=thuốc dạ dày
+15-0811|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống canxi sáng 7h tối 9h >> ~tới giờ uống canxi >> chưa ăn, 15 phút nữa nhắc nghen|DOSE_SNOOZE name=canxi minutes=15
+15-0812|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần 8h và 20h >> ~tới giờ uống sắt >> bỏ liều này|DOSE_SKIP name=sắt
+15-0813|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống siro ho sáng 7h tối 9h >> ~tới giờ uống siro ho >> ê hết thuốc rồi|MEDICINE_SET name=siro ho stock=0
+15-0814|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống men vi sinh 7h với 19h >> ~tới giờ uống men vi sinh >> quên mang theo rồi|DOSE_SKIP name=men vi sinh
+15-0815|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống thuốc huyết áp 8h và 20h >> ~tới giờ uống thuốc huyết áp >> uống bù được không|ASK reason=ask_doctor
+15-0816|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống siro ho 8h và 20h >> ~tới giờ uống siro ho >> uong gap doi nha|ASK reason=ask_doctor
+15-0817|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống thuốc huyết áp sáng 7h tối 9h >> ~tới giờ uống thuốc huyết áp >> uong roi >> à chưa, bấm nhầm|DOSE_UNDO name=thuốc huyết áp
+15-0818|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống kháng sinh 7h với 19h >> ~tới giờ uống kháng sinh >> uống rồi >> con may vien|MEDICINE_STOCK name=kháng sinh
+15-0819|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống sắt 8h và 20h >> ~tới giờ uống sắt >> ông uống rồi|DOSE_TAKEN name=sắt
+15-0820|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc tiểu đường 6h, 14h và 22h >> ~tới giờ uống thuốc tiểu đường >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0821|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống canxi sáng 7h tối 9h >> ~tới giờ uống canxi >> cữ sáng quên uống|DOSE_MISSED name=canxi
+15-0822|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng 6h, 14h và 22h và thuốc dạ dày buổi tối >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0823|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống kháng sinh 8h và 20h và thuốc dị ứng buổi tối >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0824|Hỏi lại|tự soạn|cất riêng|thêm từ đệm|mình đang uống thuốc huyết áp 7h với 19h và thuốc dạ dày buổi tối >> lưu >> này tuần này quên mấy lần|DOSE_REPORT range=week
+15-0825|Hỏi lại|tự soạn|mở|không dấu|mình đang uống men vi sinh 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> hom nay uong du chua|DOSE_REPORT range=today
+15-0826|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống sắt 6h, 14h và 22h và siro ho buổi tối >> lưu >> hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0827|Hỏi lại|tự soạn|mở|không dấu|mình đang uống men vi sinh sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> mua them 60 vien|MEDICINE_STOCK_ADD count=60
+15-0828|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc nhỏ mắt 7h với 19h và thuốc dị ứng buổi tối >> lưu >> mua thêm một hộp|ASK reason=count
+15-0829|Hỏi lại|tự soạn|mở|viết tắt|mình đang uống sắt 8h và 20h và kháng sinh buổi tối >> lưu >> tối nay uống nhg j|MEDICINE_QUERY part=evening
+15-0830|Hỏi lại|tự soạn|cất riêng|chuẩn|mình đang uống thuốc nhỏ mắt 6h, 14h và 22h và sắt buổi tối >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0831|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống men vi sinh 6h, 14h và 22h và sắt buổi tối >> lưu >> còn cái kia|MEDICINE_QUERY name=other
+15-0832|Hỏi lại|tự soạn|mở|thêm từ đệm|mình đang uống thuốc nhỏ mắt 7h với 19h và vitamin C buổi tối >> lưu >> đổi giờ sang 7h giùm cái|MEDICINE_SET time=07:00
+15-0833|Hỏi lại|tự soạn|mở|chuẩn|thuốc dị ứng 8h và 20h, còn 10 viên >> lưu >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0834|Hỏi lại|tự soạn|mở|không dấu|men vi sinh 7h với 19h, còn 20 viên >> lưu >> sap het thi bao truoc 5 ngay|MEDICINE_SET low_stock_days=5
+15-0835|Hỏi lại|tự soạn|mở|chuẩn|thuốc dị ứng 7h với 19h, còn 10 viên >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0836|Dễ nhầm|tự soạn|mở|thêm từ đệm|canxi 6h, 14h và 22h, còn 30 viên >> lưu >> mua thuốc lá 50k nghen|EXPENSE_ADD amount=50000
+15-0837|Dễ nhầm|tự soạn|mở|thêm từ đệm|sắt sáng 7h tối 9h, còn 30 viên >> lưu >> uống cà phê 70k nhá|EXPENSE_ADD amount=70000
+15-0838|Dễ nhầm|tự soạn|mở|chuẩn|sắt 6h, 14h và 22h, còn 10 viên >> lưu >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0839|Dễ nhầm|tự soạn|mở|thêm từ đệm|men vi sinh 6h, 14h và 22h, còn 30 viên >> lưu >> ờ uống bia rồi|NONE
+15-0840|Dễ nhầm|tự soạn|cất riêng|chuẩn|thuốc dạ dày sáng 7h tối 9h, còn 30 viên >> lưu >> chủ nhật 10 giờ kém 15 tái khám nhắc mình|REMINDER_ADD date=2026-12-20 time=09:45
+15-0841|Dễ nhầm|tự soạn|mở|chuẩn|kháng sinh sáng 7h tối 9h, còn 20 viên >> lưu >> Nam hút thuốc nhiều quá|NONE
+15-0842|Dễ nhầm|tự soạn|cất riêng|chuẩn|canxi 8h và 20h, còn 60 viên >> lưu >> mệt quá trời|NONE
+15-0843|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống thuốc tiểu đường lúc 6h, 14h và 22h >> moi lan nua vien|MEDICINE_SET name=thuốc tiểu đường dose=0.5
+15-0844|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống sắt lúc 8h và 20h >> còn 10 viên|MEDICINE_SET name=sắt stock=10
+15-0845|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống canxi lúc 7h với 19h >> uong trong 7 ngay thoi|MEDICINE_SET name=canxi days=7
+15-0846|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống siro ho lúc 7h với 19h >> uống tới hết hộp|MEDICINE_SET name=siro ho until=stock_out
+15-0847|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc dạ dày lúc 6h, 14h và 22h >> uống sau ăn nhé|MEDICINE_SET name=thuốc dạ dày note=sau ăn
+15-0848|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|mỗi ngày uống siro ho lúc 8h và 20h >> thêm men vi sinh buổi tối nữa nghen|MEDICINE_ADD name=men vi sinh
+15-0849|Khai báo thuốc|tự soạn|cất riêng|chuẩn|mỗi ngày uống sắt lúc sáng 7h tối 9h >> cái này của con|MEDICINE_SET name=sắt person=con
+15-0850|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc dị ứng lúc 6h, 14h và 22h >> à cách ngày uống một lần nhá|MEDICINE_SET name=thuốc dị ứng every=2d
+15-0851|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống siro ho lúc sáng 7h tối 9h >> mỗi lần 2 viên, còn 20 viên|MEDICINE_SET name=siro ho dose=2 stock=20
+15-0852|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống canxi lúc 8h và 20h >> mỗi lần nửa viên >> nhầm, 1 viên|MEDICINE_SET name=canxi dose=1
+15-0853|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|mỗi ngày uống thuốc tiểu đường lúc 7h với 19h >> ờ nhắc tới khi mình bấm đã uống|NAG_ON item=thuốc tiểu đường
+15-0854|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống thuốc dị ứng lúc 8h và 20h >> mua het 120k|EXPENSE_ADD label=thuốc dị ứng amount=120000
+15-0855|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc tiểu đường lúc 8h và 20h >> bot ơi bỏ cữ trưa đi|MEDICINE_SET name=thuốc tiểu đường remove=noon
+15-0856|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc dị ứng lúc 6h, 14h và 22h >> ê khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0857|Tới giờ uống|tự soạn|mở|thêm từ đệm|men vi sinh sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống men vi sinh >> bot ơi uống rồi|DOSE_TAKEN name=men vi sinh
+15-0858|Tới giờ uống|tự soạn|mở|không dấu|men vi sinh ngày 2 lần 7h với 19h >> ~tới giờ uống men vi sinh >> ok uong xong|DOSE_TAKEN name=men vi sinh
+15-0859|Tới giờ uống|tự soạn|cất riêng|không dấu|kháng sinh ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống kháng sinh >> moi uong luc nay|DOSE_TAKEN name=kháng sinh
+15-0860|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần 8h và 20h >> ~tới giờ uống sắt >> chưa ăn, 45 phút nữa nhắc|DOSE_SNOOZE name=sắt minutes=45
+15-0861|Tới giờ uống|tự soạn|mở|chuẩn|men vi sinh ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống men vi sinh >> bỏ liều này|DOSE_SKIP name=men vi sinh
+15-0862|Tới giờ uống|tự soạn|mở|chuẩn|canxi ngày 2 lần 8h và 20h >> ~tới giờ uống canxi >> hết thuốc rồi|MEDICINE_SET name=canxi stock=0
+15-0863|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|men vi sinh ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống men vi sinh >> bot ơi quên mang theo rồi|DOSE_SKIP name=men vi sinh
+15-0864|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|canxi 8h và 20h, còn 20 viên >> ~tới giờ uống canxi >> bot ơi uống bù được không|ASK reason=ask_doctor
+15-0865|Tới giờ uống|tự soạn|mở|chuẩn|thuốc tiểu đường ngày 2 lần 8h và 20h >> ~tới giờ uống thuốc tiểu đường >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0866|Tới giờ uống|tự soạn|mở|không dấu|thuốc dị ứng ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống thuốc dị ứng >> uong roi >> à chưa, bấm nhầm|DOSE_UNDO name=thuốc dị ứng
+15-0867|Tới giờ uống|tự soạn|mở|viết tắt|kháng sinh ngày 2 lần 7h với 19h >> ~tới giờ uống kháng sinh >> uống r >> còn mấy viên|MEDICINE_STOCK name=kháng sinh
+15-0868|Tới giờ uống|tự soạn|mở|chuẩn|canxi ngày 2 lần 7h với 19h >> ~tới giờ uống canxi >> mẹ uống rồi|DOSE_TAKEN name=canxi
+15-0869|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc dạ dày ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống thuốc dạ dày >> à uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0870|Tới giờ uống|tự soạn|mở|không dấu|thuốc tiểu đường ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc tiểu đường >> cu sang quen uong|DOSE_MISSED name=thuốc tiểu đường
+15-0871|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống men vi sinh 6h, 14h và 22h >> thêm thuốc dạ dày lúc 21h >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0872|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dạ dày 8h và 20h >> thêm kháng sinh lúc 21h >> bot ơi còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0873|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống siro ho 8h và 20h >> thêm thuốc dị ứng lúc 21h >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-0874|Hỏi lại|tự soạn|mở|viết tắt|nhắc uống thuốc huyết áp 6h, 14h và 22h >> thêm sắt lúc 21h >> hnay uống đủ chưa|DOSE_REPORT range=today
+15-0875|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống men vi sinh 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> ờ hôm qua có uống không|DOSE_REPORT range=yesterday
+15-0876|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> thêm thuốc huyết áp lúc 21h >> mua thêm 20 viên|MEDICINE_STOCK_ADD count=20
+15-0877|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống kháng sinh 7h với 19h >> thêm men vi sinh lúc 21h >> mua thêm một hộp|ASK reason=count
+15-0878|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống canxi sáng 7h tối 9h >> thêm sắt lúc 21h >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0879|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống thuốc dạ dày sáng 7h tối 9h >> thêm thuốc huyết áp lúc 21h >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0880|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống vitamin C 7h với 19h >> thêm siro ho lúc 21h >> còn cái kia|MEDICINE_QUERY name=other
+15-0881|Hỏi lại|tự soạn|mở|không dấu|nhắc uống siro ho 7h với 19h >> thêm men vi sinh lúc 21h >> doi gio sang 2h chieu|MEDICINE_SET time=14:00
+15-0882|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng 6h, 14h và 22h và thuốc dạ dày buổi tối >> lưu >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0883|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc nhỏ mắt 8h và 20h và thuốc dạ dày buổi tối >> lưu >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0884|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống canxi sáng 7h tối 9h và kháng sinh buổi tối >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0885|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống kháng sinh 8h và 20h >> mua thuốc lá 100k|EXPENSE_ADD amount=100000
+15-0886|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống sắt 8h và 20h >> uong ca phe 20k|EXPENSE_ADD amount=20000
+15-0887|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống sắt sáng 7h tối 9h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0888|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc uống thuốc tiểu đường 7h với 19h >> bot ơi uống bia rồi|NONE
+15-0889|Dễ nhầm|tự soạn|cất riêng|viết tắt|nhắc uống kháng sinh 7h với 19h >> ngày kia 6 rưỡi sáng tái khám nhắc mk|REMINDER_ADD date=2026-12-18 time=06:30
+15-0890|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống sắt 8h và 20h >> Hạnh hút thuốc nhiều quá|NONE
+15-0891|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|canxi 8h và 20h, còn 10 viên >> lưu >> à mệt quá trời|NONE
+15-0892|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê kháng sinh, uống sáng 7h tối 9h >> mỗi lần 2 viên|MEDICINE_SET name=kháng sinh dose=2
+15-0893|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê siro ho, uống sáng 7h tối 9h >> còn 20 viên|MEDICINE_SET name=siro ho stock=20
+15-0894|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê sắt, uống sáng 7h tối 9h >> uống trong 7 ngày thôi|MEDICINE_SET name=sắt days=7
+15-0895|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê sắt, uống 7h với 19h >> uống tới hết hộp|MEDICINE_SET name=sắt until=stock_out
+15-0896|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc dị ứng, uống 8h và 20h >> uống sau ăn nhé|MEDICINE_SET name=thuốc dị ứng note=sau ăn
+15-0897|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê canxi, uống 6h, 14h và 22h >> thêm thuốc dị ứng buổi tối nữa|MEDICINE_ADD name=thuốc dị ứng
+15-0898|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê sắt, uống 7h với 19h >> cái này của bà|MEDICINE_SET name=sắt person=bà
+15-0899|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc dạ dày, uống 7h với 19h >> à cách ngày uống một lần|MEDICINE_SET name=thuốc dạ dày every=2d
+15-0900|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê men vi sinh, uống sáng 7h tối 9h >> mỗi lần 2 viên, còn 10 viên|MEDICINE_SET name=men vi sinh dose=2 stock=10
+15-0901|Khai báo thuốc|tự soạn|mở|không dấu|bác sĩ kê siro ho, uống 6h, 14h và 22h >> mỗi lần nửa viên >> nham, 1 vien|MEDICINE_SET name=siro ho dose=1
+15-0902|Khai báo thuốc|tự soạn|cất riêng|chuẩn|nhắc mình uống men vi sinh 7h với 19h >> nhắc tới khi mình bấm đã uống|NAG_ON item=men vi sinh
+15-0903|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê kháng sinh, uống 8h và 20h >> mua hết 250.000đ nha|EXPENSE_ADD label=kháng sinh amount=250000
+15-0904|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc tiểu đường, uống 8h và 20h >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc tiểu đường remove=noon
+15-0905|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê thuốc nhỏ mắt, uống 7h với 19h >> khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-0906|Tới giờ uống|tự soạn|mở|không dấu|thuốc dạ dày 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống thuốc dạ dày >> uong roi|DOSE_TAKEN name=thuốc dạ dày
+15-0907|Tới giờ uống|tự soạn|mở|không dấu|sắt 6h, 14h và 22h, còn 20 viên >> ~tới giờ uống sắt >> ok uong xong|DOSE_TAKEN name=sắt
+15-0908|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc huyết áp 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống thuốc huyết áp >> mới uống lúc nãy|DOSE_TAKEN name=thuốc huyết áp
+15-0909|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc dạ dày 7h với 19h, còn 30 viên >> ~tới giờ uống thuốc dạ dày >> chưa ăn, 20 phút nữa nhắc nhe|DOSE_SNOOZE name=thuốc dạ dày minutes=20
+15-0910|Tới giờ uống|tự soạn|mở|chuẩn|canxi 7h với 19h, còn 20 viên >> ~tới giờ uống canxi >> bỏ liều này|DOSE_SKIP name=canxi
+15-0911|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C 8h và 20h, còn 14 viên >> ~tới giờ uống vitamin C >> hết thuốc rồi|MEDICINE_SET name=vitamin C stock=0
+15-0912|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc dạ dày 7h với 19h, còn 10 viên >> ~tới giờ uống thuốc dạ dày >> quên mang theo rồi|DOSE_SKIP name=thuốc dạ dày
+15-0913|Tới giờ uống|tự soạn|cất riêng|chuẩn|canxi 8h và 20h, còn 60 viên >> ~tới giờ uống canxi >> uống bù được không|ASK reason=ask_doctor
+15-0914|Tới giờ uống|tự soạn|mở|chuẩn|siro ho sáng 7h tối 9h, còn 14 viên >> ~tới giờ uống siro ho >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0915|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt sáng 7h tối 9h, còn 10 viên >> ~tới giờ uống thuốc nhỏ mắt >> uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=thuốc nhỏ mắt
+15-0916|Tới giờ uống|tự soạn|mở|không dấu|thuốc dị ứng 8h và 20h, còn 10 viên >> ~tới giờ uống thuốc dị ứng >> uống rồi >> con may vien|MEDICINE_STOCK name=thuốc dị ứng
+15-0917|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc tiểu đường 7h với 19h, còn 14 viên >> ~tới giờ uống thuốc tiểu đường >> à ông uống rồi|DOSE_TAKEN name=thuốc tiểu đường
+15-0918|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống vitamin C 8h và 20h >> ~tới giờ uống vitamin C >> uong xong thay chong mat|ASK reason=ask_doctor
+15-0919|Tới giờ uống|tự soạn|mở|thêm từ đệm|canxi 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống canxi >> cữ sáng quên uống nhe|DOSE_MISSED name=canxi
+15-0920|Hỏi lại|tự soạn|mở|chuẩn|sắt 7h với 19h, còn 60 viên >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0921|Hỏi lại|tự soạn|mở|chuẩn|kháng sinh 8h và 20h, còn 30 viên >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0922|Hỏi lại|tự soạn|cất riêng|thêm từ đệm|canxi 7h với 19h, còn 30 viên >> lưu >> à tuần này quên mấy lần|DOSE_REPORT range=week
+15-0923|Hỏi lại|tự soạn|mở|không dấu|vitamin C sáng 7h tối 9h, còn 10 viên >> lưu >> hom nay uong du chua|DOSE_REPORT range=today
+15-0924|Hỏi lại|tự soạn|mở|viết tắt|thuốc dị ứng sáng 7h tối 9h, còn 14 viên >> lưu >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-0925|Hỏi lại|tự soạn|mở|chuẩn|sắt 8h và 20h, còn 60 viên >> lưu >> mua thêm 30 viên|MEDICINE_STOCK_ADD count=30
+15-0926|Hỏi lại|tự soạn|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 30 viên >> lưu >> mua thêm một hộp|ASK reason=count
+15-0927|Hỏi lại|tự soạn|mở|chuẩn|thuốc dạ dày sáng 7h tối 9h, còn 20 viên >> lưu >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-0928|Hỏi lại|tự soạn|cất riêng|chuẩn|thuốc nhỏ mắt 6h, 14h và 22h, còn 14 viên >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0929|Hỏi lại|tự soạn|mở|chuẩn|siro ho 6h, 14h và 22h, còn 60 viên >> lưu >> còn cái kia|MEDICINE_QUERY name=other
+15-0930|Hỏi lại|tự soạn|mở|không dấu|sắt 7h với 19h, còn 14 viên >> lưu >> doi gio sang 11h trua|MEDICINE_SET time=11:00
+15-0931|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống men vi sinh 7h với 19h >> thêm thuốc nhỏ mắt lúc 21h >> in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0932|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống sắt 7h với 19h >> thêm canxi lúc 21h >> này sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0933|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0934|Dễ nhầm|tự soạn|mở|không dấu|thuốc dạ dày 8h và 20h, còn 10 viên >> lưu >> mua thuoc la 65k|EXPENSE_ADD amount=65000
+15-0935|Dễ nhầm|tự soạn|mở|thêm từ đệm|siro ho 7h với 19h, còn 30 viên >> lưu >> uống cà phê 80k nhe|EXPENSE_ADD amount=80000
+15-0936|Dễ nhầm|tự soạn|mở|chuẩn|kháng sinh 7h với 19h, còn 60 viên >> lưu >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0937|Dễ nhầm|tự soạn|mở|chuẩn|thuốc dạ dày sáng 7h tối 9h, còn 10 viên >> lưu >> uống bia rồi|NONE
+15-0938|Dễ nhầm|tự soạn|cất riêng|không dấu|sắt 6h, 14h và 22h, còn 30 viên >> lưu >> thu 7 nay 7h tai kham nhac minh|REMINDER_ADD date=2026-12-19 time=07:00
+15-0939|Dễ nhầm|tự soạn|mở|chuẩn|thuốc huyết áp 6h, 14h và 22h, còn 14 viên >> lưu >> Trang hút thuốc nhiều quá|NONE
+15-0940|Dễ nhầm|tự soạn|cất riêng|không dấu|vitamin C sáng 7h tối 9h, còn 60 viên >> lưu >> met qua troi|NONE
+15-0941|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc tiểu đường ngày 2 lần 6h, 14h và 22h >> mỗi lần nửa viên|MEDICINE_SET name=thuốc tiểu đường dose=0.5
+15-0942|Khai báo thuốc|tự soạn|mở|chuẩn|siro ho ngày 2 lần sáng 7h tối 9h >> còn 30 viên|MEDICINE_SET name=siro ho stock=30
+15-0943|Khai báo thuốc|tự soạn|mở|thêm từ đệm|thuốc dị ứng ngày 2 lần 7h với 19h >> bot ơi uống trong 7 ngày thôi|MEDICINE_SET name=thuốc dị ứng days=7
+15-0944|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần sáng 7h tối 9h >> uống tới hết hộp|MEDICINE_SET name=thuốc nhỏ mắt until=stock_out
+15-0945|Khai báo thuốc|tự soạn|mở|chuẩn|sắt ngày 2 lần 7h với 19h >> uống sau ăn nhé|MEDICINE_SET name=sắt note=sau ăn
+15-0946|Khai báo thuốc|tự soạn|cất riêng|chuẩn|siro ho ngày 2 lần 7h với 19h >> thêm sắt buổi tối nữa|MEDICINE_ADD name=sắt
+15-0947|Khai báo thuốc|tự soạn|cất riêng|chuẩn|canxi ngày 2 lần 7h với 19h >> cái này của con|MEDICINE_SET name=canxi person=con
+15-0948|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc nhỏ mắt ngày 2 lần 6h, 14h và 22h >> à cách ngày uống một lần|MEDICINE_SET name=thuốc nhỏ mắt every=2d
+15-0949|Khai báo thuốc|tự soạn|mở|chuẩn|kháng sinh ngày 2 lần 6h, 14h và 22h >> mỗi lần 1 viên, còn 14 viên|MEDICINE_SET name=kháng sinh dose=1 stock=14
+15-0950|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> mỗi lần 1 viên >> nhầm, 2 viên|MEDICINE_SET name=thuốc dị ứng dose=2
+15-0951|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|thuốc nhỏ mắt ngày 2 lần 6h, 14h và 22h >> nhắc tới khi mình bấm đã uống giúp mình|NAG_ON item=thuốc nhỏ mắt
+15-0952|Khai báo thuốc|tự soạn|mở|không dấu|vitamin C ngày 2 lần 8h và 20h >> mua het 1tr2|EXPENSE_ADD label=vitamin C amount=1200000
+15-0953|Khai báo thuốc|tự soạn|mở|chuẩn|thuốc huyết áp ngày 2 lần sáng 7h tối 9h >> bỏ cữ trưa đi|MEDICINE_SET name=thuốc huyết áp remove=noon
+15-0954|Khai báo thuốc|tự soạn|mở|không dấu|sắt ngày 2 lần 6h, 14h và 22h >> khoi benh roi, dung luon|ASK action=MEDICINE_STOP
+15-0955|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống canxi sáng 7h tối 9h >> ~tới giờ uống canxi >> uống rồi|DOSE_TAKEN name=canxi
+15-0956|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc tiểu đường sáng 7h tối 9h >> ~tới giờ uống thuốc tiểu đường >> ok uống xong|DOSE_TAKEN name=thuốc tiểu đường
+15-0957|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống thuốc nhỏ mắt sáng 7h tối 9h >> ~tới giờ uống thuốc nhỏ mắt >> mới uống lúc nãy|DOSE_TAKEN name=thuốc nhỏ mắt
+15-0958|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng sáng 7h tối 9h >> ~tới giờ uống thuốc dị ứng >> chưa ăn, 15 phút nữa nhắc|DOSE_SNOOZE name=thuốc dị ứng minutes=15
+15-0959|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống sắt 8h và 20h >> ~tới giờ uống sắt >> bo lieu nay|DOSE_SKIP name=sắt
+15-0960|Tới giờ uống|tự soạn|mở|viết tắt|nhắc uống men vi sinh 6h, 14h và 22h >> ~tới giờ uống men vi sinh >> hết thuốc r|MEDICINE_SET name=men vi sinh stock=0
+15-0961|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|nhắc uống kháng sinh 8h và 20h >> ~tới giờ uống kháng sinh >> bot ơi quên mang theo rồi|DOSE_SKIP name=kháng sinh
+15-0962|Tới giờ uống|tự soạn|cất riêng|chuẩn|nhắc uống thuốc dị ứng 6h, 14h và 22h >> ~tới giờ uống thuốc dị ứng >> uống bù được không|ASK reason=ask_doctor
+15-0963|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp 6h, 14h và 22h >> ~tới giờ uống thuốc huyết áp >> uống gấp đôi nha|ASK reason=ask_doctor
+15-0964|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống thuốc huyết áp 8h và 20h >> ~tới giờ uống thuốc huyết áp >> uống rồi >> à chưa, bấm nhầm|DOSE_UNDO name=thuốc huyết áp
+15-0965|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống thuốc nhỏ mắt 6h, 14h và 22h >> ~tới giờ uống thuốc nhỏ mắt >> uống rồi >> này còn mấy viên|MEDICINE_STOCK name=thuốc nhỏ mắt
+15-0966|Tới giờ uống|tự soạn|mở|chuẩn|nhắc uống men vi sinh sáng 7h tối 9h >> ~tới giờ uống men vi sinh >> bà uống rồi|DOSE_TAKEN name=men vi sinh
+15-0967|Tới giờ uống|tự soạn|mở|thêm từ đệm|nhắc uống kháng sinh sáng 7h tối 9h >> ~tới giờ uống kháng sinh >> à uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-0968|Tới giờ uống|tự soạn|mở|không dấu|nhắc uống thuốc dị ứng 6h, 14h và 22h >> ~tới giờ uống thuốc dị ứng >> cu sang quen uong|DOSE_MISSED name=thuốc dị ứng
+15-0969|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống sắt 8h và 20h và siro ho buổi tối >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-0970|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống sắt sáng 7h tối 9h và thuốc nhỏ mắt buổi tối >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-0971|Hỏi lại|tự soạn|cất riêng|không dấu|mình đang uống siro ho 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> tuan nay quen may lan|DOSE_REPORT range=week
+15-0972|Hỏi lại|tự soạn|mở|viết tắt|mình đang uống thuốc nhỏ mắt 6h, 14h và 22h và thuốc huyết áp buổi tối >> lưu >> hnay uống đủ chưa|DOSE_REPORT range=today
+15-0973|Hỏi lại|tự soạn|mở|viết tắt|mình đang uống thuốc tiểu đường 7h với 19h và thuốc dị ứng buổi tối >> lưu >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-0974|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng sáng 7h tối 9h và thuốc nhỏ mắt buổi tối >> lưu >> mua thêm 10 viên|MEDICINE_STOCK_ADD count=10
+15-0975|Hỏi lại|tự soạn|mở|không dấu|mình đang uống thuốc huyết áp 7h với 19h và thuốc nhỏ mắt buổi tối >> lưu >> mua them mot hop|ASK reason=count
+15-0976|Hỏi lại|tự soạn|mở|viết tắt|mình đang uống siro ho 7h với 19h và vitamin C buổi tối >> lưu >> tối nay uống nhg j|MEDICINE_QUERY part=evening
+15-0977|Hỏi lại|tự soạn|cất riêng|thêm từ đệm|mình đang uống siro ho sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> ê cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-0978|Hỏi lại|tự soạn|mở|không dấu|mình đang uống vitamin C sáng 7h tối 9h và thuốc huyết áp buổi tối >> lưu >> con cai kia|MEDICINE_QUERY name=other
+15-0979|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống thuốc dị ứng 7h với 19h và men vi sinh buổi tối >> lưu >> đổi giờ sang 6 rưỡi sáng|MEDICINE_SET time=06:30
+15-0980|Hỏi lại|tự soạn|mở|thêm từ đệm|thuốc huyết áp sáng 7h tối 9h, còn 14 viên >> lưu >> à in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-0981|Hỏi lại|tự soạn|mở|chuẩn|siro ho 7h với 19h, còn 10 viên >> lưu >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-0982|Hỏi lại|tự soạn|mở|chuẩn|thuốc dị ứng 6h, 14h và 22h, còn 60 viên >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-0983|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc tiểu đường 7h với 19h >> mua thuốc lá 80k|EXPENSE_ADD amount=80000
+15-0984|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dạ dày 6h, 14h và 22h >> uống cà phê 80k nhé|EXPENSE_ADD amount=80000
+15-0985|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống canxi 8h và 20h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-0986|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống thuốc tiểu đường sáng 7h tối 9h >> uong bia roi|NONE
+15-0987|Dễ nhầm|tự soạn|cất riêng|viết tắt|nhắc uống thuốc dạ dày 8h và 20h >> mùng 1 thg sau 8h sáng tái khám nhắc mk|REMINDER_ADD date=2027-01-01 time=08:00
+15-0988|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống canxi 7h với 19h >> Khoa hút thuốc nhiều quá|NONE
+15-0989|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống thuốc tiểu đường 7h với 19h >> mệt quá trời|NONE
+15-0990|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống siro ho 6h, 14h và 22h >> mỗi lần 5 ml|MEDICINE_SET name=siro ho dose=5
+15-0991|Khai báo thuốc|tự soạn|mở|không dấu|nhắc mình uống vitamin C 7h với 19h >> con 30 vien|MEDICINE_SET name=vitamin C stock=30
+15-0992|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc huyết áp sáng 7h tối 9h >> uống trong 7 ngày thôi|MEDICINE_SET name=thuốc huyết áp days=7
+15-0993|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc dạ dày 6h, 14h và 22h >> uống tới hết hộp|MEDICINE_SET name=thuốc dạ dày until=stock_out
+15-0994|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc tiểu đường sáng 7h tối 9h >> uống sau ăn nhé|MEDICINE_SET name=thuốc tiểu đường note=sau ăn
+15-0995|Khai báo thuốc|tự soạn|cất riêng|chuẩn|nhắc mình uống sắt 7h với 19h >> thêm kháng sinh buổi tối nữa|MEDICINE_ADD name=kháng sinh
+15-0996|Khai báo thuốc|tự soạn|cất riêng|chuẩn|nhắc mình uống kháng sinh sáng 7h tối 9h >> cái này của vợ|MEDICINE_SET name=kháng sinh person=vợ
+15-0997|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống kháng sinh lúc 8h và 20h >> a cach ngay uong mot lan|MEDICINE_SET name=kháng sinh every=2d
+15-0998|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống canxi sáng 7h tối 9h >> mỗi lần nửa viên, còn 30 viên|MEDICINE_SET name=canxi dose=0.5 stock=30
+15-0999|Khai báo thuốc|tự soạn|mở|thêm từ đệm|nhắc mình uống vitamin C 7h với 19h >> mỗi lần 1 viên >> nhầm, 2 viên nhé|MEDICINE_SET name=vitamin C dose=2
+15-1000|Khai báo thuốc|tự soạn|cất riêng|viết tắt|nhắc mình uống thuốc dị ứng sáng 7h tối 9h >> nhắc tới khi mk bấm đã uống|NAG_ON item=thuốc dị ứng
+15-1001|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống thuốc dạ dày 8h và 20h >> mua hết 250.000đ|EXPENSE_ADD label=thuốc dạ dày amount=250000
+15-1002|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống canxi 7h với 19h >> bỏ cữ trưa đi|MEDICINE_SET name=canxi remove=noon
+15-1003|Khai báo thuốc|tự soạn|mở|thêm từ đệm|nhắc mình uống sắt sáng 7h tối 9h >> này khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-1004|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc dị ứng >> uống rồi|DOSE_TAKEN name=thuốc dị ứng
+15-1005|Tới giờ uống|tự soạn|mở|chuẩn|thuốc huyết áp ngày 2 lần 8h và 20h >> ~tới giờ uống thuốc huyết áp >> ok uống xong|DOSE_TAKEN name=thuốc huyết áp
+15-1006|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc dị ứng ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc dị ứng >> mới uống lúc nãy|DOSE_TAKEN name=thuốc dị ứng
+15-1007|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C ngày 2 lần 7h với 19h >> ~tới giờ uống vitamin C >> chưa ăn, 10 phút nữa nhắc|DOSE_SNOOZE name=vitamin C minutes=10
+15-1008|Tới giờ uống|tự soạn|mở|chuẩn|canxi ngày 2 lần sáng 7h tối 9h >> ~tới giờ uống canxi >> bỏ liều này|DOSE_SKIP name=canxi
+15-1009|Tới giờ uống|tự soạn|mở|chuẩn|men vi sinh ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống men vi sinh >> hết thuốc rồi|MEDICINE_SET name=men vi sinh stock=0
+15-1010|Tới giờ uống|tự soạn|cất riêng|không dấu|thuốc dị ứng ngày 2 lần 8h và 20h >> ~tới giờ uống thuốc dị ứng >> quen mang theo roi|DOSE_SKIP name=thuốc dị ứng
+15-1011|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc tiểu đường ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc tiểu đường >> uống bù được không|ASK reason=ask_doctor
+15-1012|Tới giờ uống|tự soạn|mở|chuẩn|sắt ngày 2 lần 7h với 19h >> ~tới giờ uống sắt >> uống gấp đôi nha|ASK reason=ask_doctor
+15-1013|Tới giờ uống|tự soạn|mở|thêm từ đệm|thuốc tiểu đường ngày 2 lần 6h, 14h và 22h >> ~tới giờ uống thuốc tiểu đường >> uống rồi >> à chưa, bấm nhầm nhe|DOSE_UNDO name=thuốc tiểu đường
+15-1014|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng ngày 2 lần 7h với 19h >> ~tới giờ uống thuốc dị ứng >> uống rồi >> còn mấy viên|MEDICINE_STOCK name=thuốc dị ứng
+15-1015|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C ngày 2 lần 8h và 20h >> ~tới giờ uống vitamin C >> bố uống rồi|DOSE_TAKEN name=vitamin C
+15-1016|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng ngày 2 lần 7h với 19h >> ~tới giờ uống thuốc dị ứng >> uống xong thấy chóng mặt|ASK reason=ask_doctor
+15-1017|Tới giờ uống|tự soạn|mở|chuẩn|siro ho ngày 2 lần 7h với 19h >> ~tới giờ uống siro ho >> cữ sáng quên uống|DOSE_MISSED name=siro ho
+15-1018|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống men vi sinh 6h, 14h và 22h >> thêm thuốc nhỏ mắt lúc 21h >> còn bao nhiêu viên|MEDICINE_STOCK
+15-1019|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống kháng sinh 6h, 14h và 22h >> thêm men vi sinh lúc 21h >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-1020|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống canxi 6h, 14h và 22h >> thêm kháng sinh lúc 21h >> tuần này quên mấy lần|DOSE_REPORT range=week
+15-1021|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc dị ứng sáng 7h tối 9h >> thêm siro ho lúc 21h >> hôm nay uống đủ chưa|DOSE_REPORT range=today
+15-1022|Hỏi lại|tự soạn|mở|viết tắt|nhắc uống kháng sinh 6h, 14h và 22h >> thêm vitamin C lúc 21h >> hôm qua có uống ko|DOSE_REPORT range=yesterday
+15-1023|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống canxi 8h và 20h >> thêm vitamin C lúc 21h >> này mua thêm 30 viên|MEDICINE_STOCK_ADD count=30
+15-1024|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống siro ho 7h với 19h >> thêm thuốc dị ứng lúc 21h >> ê mua thêm một hộp|ASK reason=count
+15-1025|Hỏi lại|tự soạn|mở|không dấu|nhắc uống sắt sáng 7h tối 9h >> thêm thuốc dị ứng lúc 21h >> toi nay uong nhung gi|MEDICINE_QUERY part=evening
+15-1026|Hỏi lại|tự soạn|cất riêng|chuẩn|nhắc uống thuốc nhỏ mắt 6h, 14h và 22h >> thêm thuốc dị ứng lúc 21h >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-1027|Hỏi lại|tự soạn|mở|chuẩn|nhắc uống thuốc dạ dày 7h với 19h >> thêm thuốc tiểu đường lúc 21h >> còn cái kia|MEDICINE_QUERY name=other
+15-1028|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dạ dày 7h với 19h >> thêm thuốc dị ứng lúc 21h >> đổi giờ sang 8h sáng nhe|MEDICINE_SET time=08:00
+15-1029|Hỏi lại|tự soạn|mở|thêm từ đệm|mình đang uống kháng sinh 6h, 14h và 22h và thuốc tiểu đường buổi tối >> lưu >> ờ in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-1030|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống kháng sinh sáng 7h tối 9h và thuốc dị ứng buổi tối >> lưu >> sắp hết thì báo trước 5 ngày|MEDICINE_SET low_stock_days=5
+15-1031|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống sắt sáng 7h tối 9h và canxi buổi tối >> lưu >> xóa lịch sử uống thuốc|ASK action=DOSE_LOG_CLEAR
+15-1032|Dễ nhầm|tự soạn|mở|thêm từ đệm|siro ho sáng 7h tối 9h, còn 10 viên >> lưu >> mua thuốc lá 20k nha|EXPENSE_ADD amount=20000
+15-1033|Dễ nhầm|tự soạn|mở|chuẩn|sắt 7h với 19h, còn 10 viên >> lưu >> uống cà phê 65k|EXPENSE_ADD amount=65000
+15-1034|Dễ nhầm|tự soạn|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 10 viên >> lưu >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-1035|Dễ nhầm|tự soạn|mở|thêm từ đệm|sắt 8h và 20h, còn 60 viên >> lưu >> ừm uống bia rồi|NONE
+15-1036|Dễ nhầm|tự soạn|cất riêng|không dấu|men vi sinh sáng 7h tối 9h, còn 20 viên >> lưu >> mai 9 gio toi tai kham nhac minh|REMINDER_ADD date=2026-12-17 time=21:00
+15-1037|Dễ nhầm|tự soạn|mở|chuẩn|thuốc huyết áp 8h và 20h, còn 20 viên >> lưu >> Hùng hút thuốc nhiều quá|NONE
+15-1038|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|thuốc huyết áp 7h với 19h, còn 10 viên >> lưu >> ừm mệt quá trời|NONE
+15-1039|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống kháng sinh lúc 7h với 19h >> moi lan nua vien|MEDICINE_SET name=kháng sinh dose=0.5
+15-1040|Khai báo thuốc|tự soạn|mở|không dấu|mỗi ngày uống sắt lúc sáng 7h tối 9h >> con 14 vien|MEDICINE_SET name=sắt stock=14
+15-1041|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống canxi lúc 8h và 20h >> uống trong 7 ngày thôi|MEDICINE_SET name=canxi days=7
+15-1042|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc tiểu đường lúc sáng 7h tối 9h >> uống tới hết hộp nhé|MEDICINE_SET name=thuốc tiểu đường until=stock_out
+15-1043|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc nhỏ mắt lúc 8h và 20h >> uống sau ăn nhé|MEDICINE_SET name=thuốc nhỏ mắt note=sau ăn
+15-1044|Khai báo thuốc|tự soạn|cất riêng|chuẩn|mỗi ngày uống vitamin C lúc sáng 7h tối 9h >> thêm siro ho buổi tối nữa|MEDICINE_ADD name=siro ho
+15-1045|Khai báo thuốc|tự soạn|cất riêng|chuẩn|mỗi ngày uống thuốc tiểu đường lúc 6h, 14h và 22h >> cái này của bà|MEDICINE_SET name=thuốc tiểu đường person=bà
+15-1046|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống thuốc dị ứng lúc 7h với 19h >> à cách ngày uống một lần|MEDICINE_SET name=thuốc dị ứng every=2d
+15-1047|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống vitamin C lúc 6h, 14h và 22h >> mỗi lần 2 viên, còn 10 viên|MEDICINE_SET name=vitamin C dose=2 stock=10
+15-1048|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống siro ho lúc 7h với 19h >> mỗi lần 5 ml >> nhầm, 2 viên|MEDICINE_SET name=siro ho dose=2
+15-1049|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|mỗi ngày uống men vi sinh lúc 8h và 20h >> ờ nhắc tới khi mình bấm đã uống|NAG_ON item=men vi sinh
+15-1050|Khai báo thuốc|tự soạn|mở|chuẩn|mỗi ngày uống sắt lúc sáng 7h tối 9h >> mua hết 90k|EXPENSE_ADD label=sắt amount=90000
+15-1051|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống thuốc dạ dày lúc sáng 7h tối 9h >> ờ bỏ cữ trưa đi|MEDICINE_SET name=thuốc dạ dày remove=noon
+15-1052|Khai báo thuốc|tự soạn|mở|thêm từ đệm|mỗi ngày uống vitamin C lúc 8h và 20h >> à khỏi bệnh rồi, dừng luôn|ASK action=MEDICINE_STOP
+15-1053|Tới giờ uống|tự soạn|mở|không dấu|thuốc dị ứng sáng 7h tối 9h, còn 14 viên >> ~tới giờ uống thuốc dị ứng >> uong roi|DOSE_TAKEN name=thuốc dị ứng
+15-1054|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng 6h, 14h và 22h, còn 60 viên >> ~tới giờ uống thuốc dị ứng >> ok uống xong|DOSE_TAKEN name=thuốc dị ứng
+15-1055|Tới giờ uống|tự soạn|cất riêng|thêm từ đệm|thuốc tiểu đường 7h với 19h, còn 10 viên >> ~tới giờ uống thuốc tiểu đường >> mới uống lúc nãy nha|DOSE_TAKEN name=thuốc tiểu đường
+15-1056|Tới giờ uống|tự soạn|mở|chuẩn|thuốc tiểu đường 8h và 20h, còn 14 viên >> ~tới giờ uống thuốc tiểu đường >> chưa ăn, 5 phút nữa nhắc|DOSE_SNOOZE name=thuốc tiểu đường minutes=5
+15-1057|Tới giờ uống|tự soạn|mở|chuẩn|thuốc nhỏ mắt 6h, 14h và 22h, còn 14 viên >> ~tới giờ uống thuốc nhỏ mắt >> bỏ liều này|DOSE_SKIP name=thuốc nhỏ mắt
+15-1058|Tới giờ uống|tự soạn|mở|chuẩn|thuốc dị ứng 6h, 14h và 22h, còn 10 viên >> ~tới giờ uống thuốc dị ứng >> hết thuốc rồi|MEDICINE_SET name=thuốc dị ứng stock=0
+15-1059|Tới giờ uống|tự soạn|cất riêng|chuẩn|men vi sinh 7h với 19h, còn 14 viên >> ~tới giờ uống men vi sinh >> quên mang theo rồi|DOSE_SKIP name=men vi sinh
+15-1060|Tới giờ uống|tự soạn|cất riêng|chuẩn|thuốc dạ dày 7h với 19h, còn 60 viên >> ~tới giờ uống thuốc dạ dày >> uống bù được không|ASK reason=ask_doctor
+15-1061|Tới giờ uống|tự soạn|mở|chuẩn|vitamin C sáng 7h tối 9h, còn 20 viên >> ~tới giờ uống vitamin C >> uống gấp đôi nha|ASK reason=ask_doctor
+15-1062|Tới giờ uống|tự soạn|mở|không dấu|thuốc dạ dày 7h với 19h, còn 10 viên >> ~tới giờ uống thuốc dạ dày >> uong roi >> a chua, bam nham|DOSE_UNDO name=thuốc dạ dày
+15-1063|Tới giờ uống|tự soạn|mở|thêm từ đệm|canxi 6h, 14h và 22h, còn 20 viên >> ~tới giờ uống canxi >> ê uống rồi >> ừm còn mấy viên|MEDICINE_STOCK name=canxi
+15-1064|Tới giờ uống|tự soạn|mở|viết tắt|thuốc tiểu đường sáng 7h tối 9h, còn 14 viên >> ~tới giờ uống thuốc tiểu đường >> bố uống r|DOSE_TAKEN name=thuốc tiểu đường
+15-1065|Tới giờ uống|tự soạn|mở|không dấu|thuốc nhỏ mắt sáng 7h tối 9h, còn 30 viên >> ~tới giờ uống thuốc nhỏ mắt >> uong xong thay chong mat|ASK reason=ask_doctor
+15-1066|Tới giờ uống|tự soạn|mở|thêm từ đệm|kháng sinh sáng 7h tối 9h, còn 60 viên >> ~tới giờ uống kháng sinh >> cữ sáng quên uống nhé|DOSE_MISSED name=kháng sinh
+15-1067|Hỏi lại|tự soạn|mở|chuẩn|vitamin C 7h với 19h, còn 60 viên >> lưu >> còn bao nhiêu viên|MEDICINE_STOCK
+15-1068|Hỏi lại|tự soạn|mở|chuẩn|siro ho sáng 7h tối 9h, còn 10 viên >> lưu >> còn đủ mấy ngày|MEDICINE_STOCK field=days
+15-1069|Hỏi lại|tự soạn|cất riêng|không dấu|sắt 7h với 19h, còn 14 viên >> lưu >> tuan nay quen may lan|DOSE_REPORT range=week
+15-1070|Hỏi lại|tự soạn|mở|không dấu|sắt 6h, 14h và 22h, còn 30 viên >> lưu >> hom nay uong du chua|DOSE_REPORT range=today
+15-1071|Hỏi lại|tự soạn|mở|chuẩn|thuốc huyết áp 6h, 14h và 22h, còn 10 viên >> lưu >> hôm qua có uống không|DOSE_REPORT range=yesterday
+15-1072|Hỏi lại|tự soạn|mở|chuẩn|canxi 7h với 19h, còn 60 viên >> lưu >> mua thêm 20 viên|MEDICINE_STOCK_ADD count=20
+15-1073|Hỏi lại|tự soạn|mở|chuẩn|men vi sinh 6h, 14h và 22h, còn 10 viên >> lưu >> mua thêm một hộp|ASK reason=count
+15-1074|Hỏi lại|tự soạn|mở|chuẩn|mình đang uống siro ho 7h với 19h và thuốc dạ dày buổi tối >> lưu >> tối nay uống những gì|MEDICINE_QUERY part=evening
+15-1075|Hỏi lại|tự soạn|cất riêng|chuẩn|canxi 6h, 14h và 22h, còn 10 viên >> lưu >> cữ tiếp theo mấy giờ|MEDICINE_QUERY field=next
+15-1076|Hỏi lại|tự soạn|mở|chuẩn|thuốc nhỏ mắt 7h với 19h, còn 14 viên >> lưu >> còn cái kia|MEDICINE_QUERY name=other
+15-1077|Hỏi lại|tự soạn|mở|chuẩn|canxi sáng 7h tối 9h, còn 14 viên >> lưu >> đổi giờ sang 5h chiều|MEDICINE_SET time=17:00
+15-1078|Hỏi lại|tự soạn|mở|thêm từ đệm|nhắc uống sắt 7h với 19h >> thêm siro ho lúc 21h >> ê in danh sách thuốc cho bác sĩ|EXPORT kind=medicine
+15-1079|Hỏi lại|tự soạn|mở|không dấu|nhắc uống sắt 8h và 20h >> thêm kháng sinh lúc 21h >> sap het thi bao truoc 5 ngay|MEDICINE_SET low_stock_days=5
+15-1080|Hỏi lại|tự soạn|mở|không dấu|nhắc uống kháng sinh 8h và 20h >> thêm thuốc nhỏ mắt lúc 21h >> xoa lich su uong thuoc|ASK action=DOSE_LOG_CLEAR
+15-1081|Dễ nhầm|tự soạn|mở|thêm từ đệm|nhắc uống thuốc dạ dày 8h và 20h >> này mua thuốc lá 65k|EXPENSE_ADD amount=65000
+15-1082|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống thuốc nhỏ mắt 8h và 20h >> uống cà phê 20k|EXPENSE_ADD amount=20000
+15-1083|Dễ nhầm|tự soạn|mở|chuẩn|nhắc uống men vi sinh sáng 7h tối 9h >> thuốc nào trị ho tốt|ASK reason=ask_doctor
+15-1084|Dễ nhầm|tự soạn|mở|viết tắt|nhắc uống thuốc dị ứng 8h và 20h >> uống bia r|NONE
+15-1085|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|nhắc uống thuốc dị ứng 8h và 20h >> bot ơi chủ nhật 10 giờ kém 15 tái khám nhắc mình|REMINDER_ADD date=2026-12-20 time=09:45
+15-1086|Dễ nhầm|tự soạn|mở|không dấu|nhắc uống siro ho sáng 7h tối 9h >> Phong hut thuoc nhieu qua|NONE
+15-1087|Dễ nhầm|tự soạn|cất riêng|chuẩn|nhắc uống thuốc huyết áp 8h và 20h >> mệt quá trời|NONE
+15-1088|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê canxi, uống 7h với 19h >> mỗi lần 2 viên|MEDICINE_SET name=canxi dose=2
+15-1089|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê men vi sinh, uống 8h và 20h >> còn 14 viên|MEDICINE_SET name=men vi sinh stock=14
+15-1090|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê sắt, uống 7h với 19h >> uống trong 7 ngày thôi|MEDICINE_SET name=sắt days=7
+15-1091|Khai báo thuốc|tự soạn|mở|không dấu|thuốc dạ dày ngày 2 lần 8h và 20h >> uong toi het hop|MEDICINE_SET name=thuốc dạ dày until=stock_out
+15-1092|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê kháng sinh, uống 6h, 14h và 22h >> à uống sau ăn nhé|MEDICINE_SET name=kháng sinh note=sau ăn
+15-1093|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê men vi sinh, uống sáng 7h tối 9h >> thêm vitamin C buổi tối nữa|MEDICINE_ADD name=vitamin C
+15-1094|Khai báo thuốc|tự soạn|cất riêng|thêm từ đệm|bác sĩ kê thuốc tiểu đường, uống 8h và 20h >> cái này của mẹ nha|MEDICINE_SET name=thuốc tiểu đường person=mẹ
+15-1095|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê men vi sinh, uống 8h và 20h >> à cách ngày uống một lần|MEDICINE_SET name=men vi sinh every=2d
+15-1096|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê thuốc nhỏ mắt, uống sáng 7h tối 9h >> bot ơi mỗi lần 1 viên, còn 10 viên|MEDICINE_SET name=thuốc nhỏ mắt dose=1 stock=10
+15-1097|Khai báo thuốc|tự soạn|mở|thêm từ đệm|bác sĩ kê thuốc huyết áp, uống sáng 7h tối 9h >> mỗi lần 2 viên nhe >> nhầm, 5 ml nghen|MEDICINE_SET name=thuốc huyết áp dose=5
+15-1098|Khai báo thuốc|tự soạn|cất riêng|chuẩn|bác sĩ kê vitamin C, uống sáng 7h tối 9h >> nhắc tới khi mình bấm đã uống|NAG_ON item=vitamin C
+15-1099|Khai báo thuốc|tự soạn|mở|chuẩn|bác sĩ kê siro ho, uống 8h và 20h >> mua hết 500k|EXPENSE_ADD label=siro ho amount=500000
+15-1100|Khai báo thuốc|tự soạn|mở|chuẩn|nhắc mình uống canxi 6h, 14h và 22h >> bỏ cữ trưa đi|MEDICINE_SET name=canxi remove=noon

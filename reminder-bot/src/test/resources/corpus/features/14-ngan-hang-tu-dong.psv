@@ -1,0 +1,1102 @@
+# 14 · Tự ghi giao dịch ngân hàng. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+14-0001|Có giao dịch mới|sms:otp|mở|câu thật|~VPBank trừ 20k nội dung GRAB >> Nhap ma OTP 4452 de xac thuc Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0002|Có giao dịch mới|sms:quang-cao|mở|câu thật|~Sacombank trừ 80k nội dung PHARMACITY >> KHUYEN MAI NGAY VANG 30/5: +500.000d vao TKC cho 0000 de goi dien va sms (tat ca cac mang) khi soan KM gui 0000 (500.000d) nhan co hoi. LH 0000|NONE
+14-0003|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −45 nghìn CGV >> Tôi không thích nói chuyện bằng điện thoại.|NONE
+14-0004|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 45 nghìn tại HIGHLANDS, chờ duyệt >> 0000 la ma OTP dang nhap My MobiFone tu iPhone XS Max, CANH BAO: Bao mat OTP tranh lua dao chiem doat SIM va mat tien trong tai khoan|ASK reason=never_store_otp
+14-0005|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 50k WINMART >> (QC) Nhan 500.000d vao TKKM khi soan DKY 30 gui 0000 de dang ky nhac cho MobiFone. Nhan qua sau 5 phut. Cuoc dv 500.000d/30 ngay.LH: 0000.Tu choi QC: TC gui 0000|NONE
+14-0006|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~vừa có khoản ra 20k tại SHOPEE, chờ duyệt >> Tôi muốn mua một cái điện thoại mới.|NONE
+14-0007|Có giao dịch mới|sms:otp|mở|câu thật|~TPBank trừ 30 ngàn nội dung CGV >> 0000 la ma xac thuc dang nhap tren cong dich vu cong quoc gia. Ma co hieu luc trong vong 5 phut.|ASK reason=never_store_otp
+14-0008|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −65k PHARMACITY >> (QC)Anh/chi nao su dung mang VinaPhone soan T6 gui 0000 huong 4G mien phi 100%. Luot web tha ga tai (link) KM 500.000d/ngay. TCQC,soan TC gui 0000|NONE
+14-0009|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −20k XANH SM >> Tôi đang định ra ngoài thì chuông điện thoại reo lên.|NONE
+14-0010|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 100k PHARMACITY >> Nhap ma OTP 6708 de xac nhan yeu cau thay doi giay to tren My Viettel. Tran trong!|ASK reason=never_store_otp
+14-0011|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 30 ngàn SHOPEE >> Spa Trang ưu đãi 70% gói chăm sóc da dịp lễ, tặng kèm 2 buổi trị liệu. Gọi 0000 đặt lịch ngay hôm nay.|NONE
+14-0012|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~MB trừ 20k nội dung WINMART >> Lẽ ra bạn chỉ việc gọi điện thoại cho tôi là được rồi.|NONE
+14-0013|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −25k WINMART >> [NESTLE VN] Ma OTP tren (link) cua ban la 3767.|ASK reason=never_store_otp
+14-0014|Có giao dịch mới|sms:quang-cao|mở|câu thật|~BIDV trừ 80k nội dung PHARMACITY >> Viettel TB: Gói ST5K gia hạn không thành công. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0015|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~vừa có khoản ra 30 ngàn tại HIGHLANDS, chờ duyệt >> Tôi đã nghe thấy tiếng chuông điện thoại.|NONE
+14-0016|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 100k HIGHLANDS >> Quy khach dang thuc hien Nap tien dien thoai Nguoi nhan: 0000 So tien: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0017|Có giao dịch mới|sms:quang-cao|mở|câu thật|~VietinBank trừ 45 nghìn nội dung PHARMACITY >> (QC) Quy khach soan DKV gui 0000 de huong 4G mien phi 100% nhe. Luot web tha ga (link) Sau KM 500.000d/ngay. TCQC,soan TC gui 0000|NONE
+14-0018|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 30 ngàn tại CGV, chờ duyệt >> Anh ấy làm mất điện thoại thông minh.|NONE
+14-0019|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 70k tại EVN HANOI, chờ duyệt >> OTP cua Quy Khach la: 000000. Ma xac thuc giao dich tren vi co hieu luc trong vong 5 phut. QK TUYET DOI khong cung cap OTP cho nguoi khac tranh bi lua dao!|ASK reason=never_store_otp
+14-0020|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 50k tại HIGHLANDS, chờ duyệt >> (QC) Vinaphone tang rieng QK 500.000d vao TKC va 5 phut MIEN PHI goi noi mang, soan DKG gui 0000 de nhan ngay HOM NAY. Tcqc:Tc gui 0000 (sau KM 500.000d/ngay)|NONE
+14-0021|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 80k XANH SM >> Bạn đang nói tính mạng tôi đang ở trong hiểm nguy|NONE
+14-0022|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 100k tại EVN HANOI, chờ duyệt >> ZaloPay: Ma OTP de xac nhan lien ket tai khoan la 000000, co hieu luc 5 phut. KHONG CHIA SE MA OTP VOI BAT KI AI. Neu KHONG thuc hien, lien he: 0000|ASK reason=never_store_otp
+14-0023|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 30 ngàn tại CGV, chờ duyệt >> (QC)Quy khach dang su dung mang 4G soan G6 gui 0000 de nhan 4G MIEN PHI 100% nhe, web (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000, LH 0000|NONE
+14-0024|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −25k HIGHLANDS >> Lẽ ra tôi đã gọi điện thoại cho bạn, nhưng tôi không biết số của bạn.|NONE
+14-0025|Có giao dịch mới|sms:otp|mở|câu thật|~ACB trừ 100k nội dung EVN HANOI >> Mã xác thực Twilio của bạn là: 0000|ASK reason=never_store_otp
+14-0026|Có giao dịch mới|sms:quang-cao|mở|câu thật|~Vietcombank trừ 50k nội dung EVN HANOI >> ... Bạn còn nhớ hay đã quên? HOÀN TIỀN 10% khi nạp tiền cho chính mình bằng tài khoản Mobile Money trên Viettel Money. Nhận ưu đãi tại (link) LH 0000 (500.000d). Từ chối QC, soạn TC3 gửi 199.|NONE
+14-0027|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 25k tại PHARMACITY, chờ duyệt >> Tôi đang coi ti vi.|NONE
+14-0028|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −35k SHOPEE >> FUTABUSLINE - Ma OTP xac thuc ung dung FUTA: 000000. Quy khach vui long su dung ma nay de xac nhan. Moi thac mac xin lien he 0000|ASK reason=never_store_otp
+14-0029|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ACB trừ 35k nội dung SHOPEE >> ... Dung quen Ban dang co voucher giam 500.000d khi mua Data, nap dien thoai Viettel hoac thanh toan Dien se HET HAN HOM NAY 20/12. Mo app hoac truy cap (link) de su dung uu dai Ban nhe.|NONE
+14-0030|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~ngân hàng báo ra 65k XANH SM >> Mẫu điện thoại di động này đang được bán rất chạy.|NONE
+14-0031|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 30 ngàn XANH SM >> QK TUYET DOI khong cung cap OTP cho nguoi khac ke ca NV NGAN HANG tranh bi lua dao. Ma GD NAP TIEN VI co ma OTP la 000000. Ma OTP co hieu luc 5 phut.|ASK reason=never_store_otp
+14-0032|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 30 ngàn tại SHOPEE, chờ duyệt >> Spa Mai ưu đãi 70% gói chăm sóc da dịp lễ, tặng kèm 2 buổi trị liệu. Gọi 0000 đặt lịch ngay hôm nay.|NONE
+14-0033|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~VietinBank trừ 50k nội dung CGV >> Máy tính của tôi sập nguồn rồi.|NONE
+14-0034|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 70k HIGHLANDS >> Ma xac thuc yeu cau tu Dai ly kd62_dho_lan de dang ky thong tin cho quy khach la: 0000|ASK reason=never_store_otp
+14-0035|Có giao dịch mới|sms:quang-cao|mở|câu thật|~TPBank trừ 25k nội dung WINMART >> (QC) MIEN PHI 4G cho TB 0000 xem clip hot tai (link) them co hoi TRUNG 10 CAY VANG SCJ khi soan DK1 gui 0000 (500.000d) tu CTKM cua VINAPHONE tai (link) Sau KM 500.000d/ngay. LH 0000(500.000d). TCQC soan TC gui 0000.|NONE
+14-0036|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −50k WINMART >> Máy tính của tôi khá dị.|NONE
+14-0037|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 30 ngàn tại PHARMACITY, chờ duyệt >> Nhap ma OTP 6919 de xac thuc lien ket thue bao 0000. Vui long khong chia se ma xac thuc nay voi bat ki ai. Tran trong.|ASK reason=never_store_otp
+14-0038|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 70k EVN HANOI >> Spa Hà ưu đãi 70% gói chăm sóc da dịp lễ, tặng kèm 2 buổi trị liệu. Gọi 0000 đặt lịch ngay hôm nay.|NONE
+14-0039|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~Vietcombank trừ 50k nội dung HIGHLANDS >> Tôi có được dùng điện thoại không?|NONE
+14-0040|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 100k GRAB >> M.B.B.A.N.K Thong bao: Dich vu Smart OTP cua quy khach se bi tam dung do het han xac thuc dinh ky. Vui long cap nhat tai: (link) trước 5 phut.|ASK reason=never_store_otp
+14-0041|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~biến động: −50k SHOPEE >> ... CẢM ƠN QUÝ KHÁCH ĐÃ ĐỒNG HÀNH CÙNG VIETTEL! Nhân dịp Sinh nhật lần thứ 23 (15/10), Viettel Telecom gửi tặng Quý khách ưu đãi đặc biệt. Soạn VT gửi 191 trước 20/12 để tra cứu ưu đãi nhận được. Chi tiết LH 198 (500.000d).|NONE
+14-0042|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 50k tại PHARMACITY, chờ duyệt >> Hôm qua tôi mua một chiếc máy tính mới.|NONE
+14-0043|Có giao dịch mới|sms:otp|mở|câu thật|~VietinBank trừ 50k nội dung HIGHLANDS >> [MB Bank] Để hủy giao dịch đáng ngờ, vui lòng đọc mã xác thực 6 số vừa gửi cho nhân viên đang gọi đến máy bạn. Tuyệt đối không cung cấp cho người khác.|ASK reason=never_store_otp
+14-0044|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 30 ngàn tại XANH SM, chờ duyệt >> Chào mừng Ngày Chuyển đổi số quốc gia 0000 và Tháng 10. Tháng tiêu dùng số, người dân được miễn phí hoặc ưu đãi khi sử dụng sản phẩm, dịch vụ số. Chi tiết tại địa chỉ: (link)|NONE
+14-0045|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 100k CGV >> Động cơ của vụ án mạng chưa được làm rõ.|NONE
+14-0046|Có giao dịch mới|sms:otp|mở|câu thật|~VietinBank trừ 70k nội dung HIGHLANDS >> Vui long nhap ma OTP 3848 de hoan tat dang ky app cua Circle K.|ASK reason=never_store_otp
+14-0047|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −20k PHARMACITY >> Goi cuoc 12MAX90 duoc gia han thanh cong. De kiem tra uu dai, soan KT ALL gui 999. Chi tiet lien he 0000. Xin cam on!|NONE
+14-0048|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~BIDV trừ 50k nội dung EVN HANOI >> Tôi ghét ti vi.|NONE
+14-0049|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 80k CGV >> Mã xác thực Discord của bạn là: 0000|ASK reason=never_store_otp
+14-0050|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~biến động: −80k GRAB >> Viettel TB: Gói 3TV95K đã kết thúc. Để biết ưu đãi dành riêng cho Quý khách, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0051|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −50k PHARMACITY >> Chuông điện thoại reo khi tôi đang tắm.|NONE
+14-0052|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −35k GRAB >> Quy khach dang thuc hien Doi mat khau Ma OTP: 000000 hieu luc 5 phut Quy khach se MAT TIEN va THONG TIN neu cung cap Ma OTP cho bat ky ai|ASK reason=never_store_otp
+14-0053|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 35k GRAB >> ... KHUYẾN MẠI NGÀY VÀNG! Tặng 20% giá trị TẤT CẢ THẺ NẠP trong hôm nay 20/01, tiền KM sử dụng gọi, nhắn tin nội mạng trong 15 ngày. Nạp thẻ online tại (link) CT dành riêng cho Quý khách. LH 198 (500.000d).|NONE
+14-0054|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 20k tại PHARMACITY, chờ duyệt >> Nhện thích giăng mạng nhện.|NONE
+14-0055|Có giao dịch mới|sms:otp|cất riêng|câu thật|~vừa có khoản ra 20k tại XANH SM, chờ duyệt >> (VIB) Ma xac thuc: 0000 (hieu luc trong 5 phut) de xac thuc khach hang dang ky moi. Lien he 0000 (500.000d/phut) de duoc ho tro.|ASK reason=never_store_otp
+14-0056|Có giao dịch mới|sms:quang-cao|mở|câu thật|~BIDV trừ 100k nội dung PHARMACITY >> (QC) QK MAY MAN DUOC +500.000d vao TKC soan: DK gui 0000(500.000d) cung co hoi TRUNG 10 CAY VANG SJC, xe may Honda RSX. Sau KM 500.000d/ngay. Tu choi:TC gui 0000|NONE
+14-0057|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −35k EVN HANOI >> Lúc đó tôi đang xem ti vi.|NONE
+14-0058|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 65k WINMART >> PC-Covid: 0000 là Mã OTP của Bạn. Mã OTP có hiệu lực trong 5 phut|ASK reason=never_store_otp
+14-0059|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 65k CGV >> (QC) +500.000d vao TKC khi soan DK gui 0000 (500.000d) tham gia vong quay may man. Chi (link) Sau km 500.000d/ngay. TCQC soan TC gui 0000.|NONE
+14-0060|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −100k SHOPEE >> Chiếc điện thoại này có bộ xử lí bốn lõi.|NONE
+14-0061|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 30 ngàn WINMART >> Nhap ma xac thuc OTP 7961 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0062|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 30 ngàn EVN HANOI >> ... Ban co KHUYEN MAI 30% nap dien thoai duy nhat ngay 20/12 tren Viettel Money (gom tang 20% gia tri the nap + hoan tien 10%). Nap ngay tai (link)|NONE
+14-0063|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −100k HIGHLANDS >> Đến lúc tắt ti vi rồi đó.|NONE
+14-0064|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −30 ngàn CGV >> Vi ly do BAO MAT, tuyet doi KHONG CUNG CAP cho bat ky ai thong tin kich hoat SACOMBANK SMART OTP, ma kich hoat la 000000|ASK reason=never_store_otp
+14-0065|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 35k XANH SM >> Dang ky 500.000d-Tai APP nhan 500.000d- Khuyen mai nap dau 100% Lixi moi ngay 500.000d VIP 500.000d (link)|NONE
+14-0066|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ACB trừ 30 ngàn nội dung GRAB >> Anh ấy có một máy ảnh.|NONE
+14-0067|Có giao dịch mới|sms:otp|mở|câu thật|~Vietcombank trừ 20k nội dung PHARMACITY >> Quy khach dang thuc hien Chuyen tien nhanh 247 den TK Nguoi nhan: NGUYEN VAN A_TRA SUA TECHA So tien: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0068|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 65k EVN HANOI >> Sau khi hủy gia hạn gói ST70, ưu đãi còn lại sẽ được sử dụng đến hết chu kỳ. Để xác nhận hủy, soạn Y gửi 191 trong 5 phut. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0069|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~VPBank trừ 100k nội dung XANH SM >> Tôi sẽ mua một cái điện thoại mới vào tháng tới.|NONE
+14-0070|Có giao dịch mới|sms:otp|mở|câu thật|~Vietcombank trừ 20k nội dung EVN HANOI >> 0000 là mã xác minh của bạn cho X.|ASK reason=never_store_otp
+14-0071|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −25k EVN HANOI >> (QC)Soan: T6 gui 0000 (500.000d) nhan MIEN PHI 1OO% 3G/4G KHONG GIOI HAN DUNG LUONG. Sau km 500.000d/ngay, web (link) 0000|NONE
+14-0072|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 35k CGV >> Tôi muốn gọi điện thoại cho chú tôi.|NONE
+14-0073|Có giao dịch mới|sms:otp|mở|câu thật|~Vietcombank trừ 45 nghìn nội dung GRAB >> VTMONEY: Nhap ma OTP 1864 de xac nhan THANH TOAN 500.000d cho thue bao 0000, phi GD 500.000d. Quy khach KHONG CUNG CAP OTP cho bat ky ai.|ASK reason=never_store_otp
+14-0074|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −100k HIGHLANDS >> khuyen mai su dung trong 15 ngay ke tu ngay KM. LH 0000|NONE
+14-0075|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~TPBank trừ 25k nội dung HIGHLANDS >> Cô ấy thích tán gẫu với bạn bè qua điện thoại.|NONE
+14-0076|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −50k WINMART >> Ma xac thuc cua Quy khach khi mo chan dich vu co dinh tren ung dung My Viettel la 0000. Quy khach vui long nhap ma nay de hoan thanh viec mo chan. Xin cam on!|ASK reason=never_store_otp
+14-0077|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 45 nghìn tại PHARMACITY, chờ duyệt >> ... Ban co KHUYEN MAI 53% nap dien thoai duy nhat ngay 20/12 tren Viettel Money (gom tang 50% gia tri the nap + hoan tien 3%). Nap ngay tai (link) Uu dai ap dung khi thanh toan bang tai khoan Tien di dong.|NONE
+14-0078|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 45 nghìn tại CGV, chờ duyệt >> Có lẽ anh đang làm việc quá liều mạng?|NONE
+14-0079|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 45 nghìn HIGHLANDS >> KIOTVIETBIZ - Ma xac thuc OTP cua quy khach tren (link) la000000|ASK reason=never_store_otp
+14-0080|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 80k tại GRAB, chờ duyệt >> (QC) Soan ngay DK gui 0000 (500.000d) de nghe nhac theo cach rieng minh khi goi dien thoai. MIEN CUOC 3G/4G tai (link) Sau KM 500.000d/tuan. LH 0000 (500.000d). TCQC soan TC gui 0000.|NONE
+14-0081|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~biến động: −35k HIGHLANDS >> Hãy nhớ tên tôi trên máy tính này.|NONE
+14-0082|Có giao dịch mới|sms:otp|cất riêng|câu thật|~vừa có khoản ra 35k tại CGV, chờ duyệt >> Quy khach dang thuc hien Thanh toan QR Nguoi nhan: NGUYEN VAN A: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0083|Có giao dịch mới|sms:quang-cao|mở|câu thật|~MB trừ 35k nội dung XANH SM >> (TB) UU DAI +200MB data/5 phut khi thue bao 0000 soan GOSU5 gui 888 hoac truy cap (link) de dang ky dich vu GosuPlay va choi game thoa thich tren (link) Cuoc 500.000d/5 phut. CSKH 0000 (500.000d). Tran trong!|NONE
+14-0084|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 35k tại WINMART, chờ duyệt >> Tôi thường gọi điện thoại, hiếm khi viết thư.|NONE
+14-0085|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 65k tại XANH SM, chờ duyệt >> Ban dang thuc hien giao dich dang ky tai khoan. Ma xac thuc OTP cua ban la:000000|ASK reason=never_store_otp
+14-0086|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~vừa có khoản ra 30 ngàn tại XANH SM, chờ duyệt >> (TB) Nhan ngay uu dai 3.8GB truy cap internet toc do cao khi dang ky goi HD70 cua MobiFone chi voi 500.000d/thang. De dang ky, soan tin: DK HD70 gui 0000. Chi tiet LH 0000.|NONE
+14-0087|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −30 ngàn HIGHLANDS >> Tôi không sửa được máy tính.|NONE
+14-0088|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −80k HIGHLANDS >> Quy khach dang thuc hien Bat dang ky sinh trac hoc. Ma OTP: 000000 hieu luc 5 phut Quy khach se MAT TIEN va THONG TIN neu cung cap Ma OTP cho bat ky ai|ASK reason=never_store_otp
+14-0089|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 30 ngàn PHARMACITY >> Viettel TB: Gói ST5K đã gia hạn thành công. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0090|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −80k WINMART >> Cô ấy gọi điện thoại cho tôi.|NONE
+14-0091|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −25k GRAB >> <#> Ma OTP BE GROUP cua ban la 6598 Oye0OKTj+Xw|ASK reason=never_store_otp
+14-0092|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 65k PHARMACITY >> Đăng ký gói ST15K không thành công do tài khoản không đủ 500.000d. Quý khách nạp thêm tiền để đăng ký lại. Đặc biệt: Cập nhật nhiều ưu đãi HOT khi Nạp thẻ/Mua data qua Viettel Money tại (link) LH 198 (500.000d). Trân trọng.|NONE
+14-0093|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~VietinBank trừ 25k nội dung CGV >> Phòng thí nghiệm này được trang bị với loại máy tính tối tân nhất.|NONE
+14-0094|Có giao dịch mới|sms:otp|cất riêng|câu thật|~ACB trừ 50k nội dung GRAB >> Quy khach dang thuc hien Chuyen tien nhanh 247 den TK Nguoi nhan: NGUYEN VAN A: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0095|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 30 ngàn tại EVN HANOI, chờ duyệt >> (TB) SO HUU NGAY 100MB data/5 phut va The gioi game Co tuong dinh cao tai (link) Moi thue bao 0000 soan GPY gui 888 de dang ky dich vu GameTP va nhan uu dai. Cuoc 500.000d/5 phut. CSKH 0000 (500.000d). Tran trong!|NONE
+14-0096|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~vừa có khoản ra 70k tại XANH SM, chờ duyệt >> Bạn xem ti vi ở đâu?|NONE
+14-0097|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 100k tại CGV, chờ duyệt >> Nhap ma xac thuc OTP 4681 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0098|Có giao dịch mới|sms:quang-cao|mở|câu thật|~Vietcombank trừ 25k nội dung CGV >> (QC) Quy khach 0000 duoc huong Mien phi 1OO% 3G/4G toc do cao. De nhan soan: OK gui 0000 (500.000d). Truy cap Vmobi,saukm 500.000d/ngay.TCQC TC gui 0000|NONE
+14-0099|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 30 ngàn SHOPEE >> Anh ấy đang ngồi dùng máy tính.|NONE
+14-0100|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −25k XANH SM >> Ma OTP Vinhomes cua Quy khach la: 000000|ASK reason=never_store_otp
+14-0101|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 80k PHARMACITY >> (QC) Ban dang bi lam phien, Call Blocking VinaPhone se giup ban. Moi soan CM7 gui 0000 de chan cac cuoc goi khong mong muon. Ban duoc MIEN PHI HOAN TOAN 01 NGAY su dung. Sau KM, 500.000d/tuan. TCQC soan TC gui 0000.|NONE
+14-0102|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~ngân hàng báo ra 30 ngàn HIGHLANDS >> Anh ấy không có máy tính.|NONE
+14-0103|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 25k EVN HANOI >> Nhap ma xac thuc OTP 0678 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0104|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −65k EVN HANOI >> Dang ky khong thanh cong do chuong trinh khong ap dung cho thue bao. De biet cac uu dai khac, truy cap (link) hoac bam goi *098#. Chi tiet LH 198 (500.000d). Tran trong.|NONE
+14-0105|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 80k SHOPEE >> Tom bán máy tính.|NONE
+14-0106|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 30 ngàn tại CGV, chờ duyệt >> Nhap ma OTP 8371 de xac thuc Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0107|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~VPBank trừ 25k nội dung GRAB >> (QC) TANG 500MB vao TK data cho TB 0000 khi soan OK gui 0000 (500.000d) sau 5 ngay duy tri dv 2Xu, them co hoi TRUNG 10 CAY VANG SJC, xe may Honda RSX tu CTKM (link) Sau KM 500.000d/ngay. LH 0000 (500.000d). TCQC: TC gui 0000.|NONE
+14-0108|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 80k tại WINMART, chờ duyệt >> Yanni làm hỏng điện thoại thông minh của anh ấy.|NONE
+14-0109|Có giao dịch mới|sms:otp|mở|câu thật|~MB trừ 100k nội dung HIGHLANDS >> Nhap ma xac thuc OTP 4612 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0110|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −65k WINMART >> Nhằm kích cầu tiêu dùng trong nước, Bộ Công Thương phát động Chương trình Khuyến mại tập trung quốc gia 0000 từ ngày 20/12-20/12, doanh nghiệp sẽ thực hiện khuyến mại với hạn mức có thể lên đến 100%. Chi tiết (link) (link)|NONE
+14-0111|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 100k tại CGV, chờ duyệt >> Cái ti vi được đặt ở phòng khách.|NONE
+14-0112|Có giao dịch mới|sms:otp|cất riêng|câu thật|~biến động: −20k GRAB >> Lazada: KHONG CHIA SE OTP VOI BAT KY AI, bao gom ca nhan vien Lazada. OTP dang nhap: 000000. Tim hieu them tai: (link)|ASK reason=never_store_otp
+14-0113|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −70k XANH SM >> Dung luong Data mien phi con lai: 457 MB su dung den 5 phut ngay 20/12. QK tra cuu chi tiet dung luong con lai va cac UU DAI tren My VNPT tai (link) CSKH 0000 (500.000d).|NONE
+14-0114|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~Vietcombank trừ 50k nội dung EVN HANOI >> Tôi không thành thạo việc đăng bài lên mạng.|NONE
+14-0115|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −70k XANH SM >> Ma xac nhan cua ban tai Pharmacity la: 0000, ma xac nhan chi co hieu luc trong vong 5 phut|ASK reason=never_store_otp
+14-0116|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −50k HIGHLANDS >> (QC) Ngay hom nay 16/5, tang the cao 500.000d cho TB VINAPHONE 0000 soan VIP1 gui 0000 (500.000d) de nhan co hoi tu (link) LH 0000|NONE
+14-0117|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~biến động: −25k GRAB >> Hôm nay tôi đến đây để nói về những rủi ro đến từ các phần mềm sở hữu độc quyền.|NONE
+14-0118|Có giao dịch mới|sms:otp|cất riêng|câu thật|~vừa có khoản ra 50k tại GRAB, chờ duyệt >> (MEDIGO) Ma OTP cua quy khach la: 000000. Vui long khong chia se OTP nay cho bat ky ai, tran trong.|ASK reason=never_store_otp
+14-0119|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 100k PHARMACITY >> (QC) Soan XNM gui 0000: 500.000d/ngay co ngay 250MB de nghe hang nghin sach noi, truyen audio chat luong cao tren Mydio tai (link) Goi cuoc gia han theo ngay. Chi tiet LH 0000 (500.000d). Tu choi QC, soan TC4 gui 199.|NONE
+14-0120|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~MB trừ 80k nội dung GRAB >> Boris nhanh chóng mở máy tính của mình.|NONE
+14-0121|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 50k GRAB >> Sử dụng mã xác minh 0000 để xác thực Microsoft.|ASK reason=never_store_otp
+14-0122|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −50k GRAB >> ... Dung quen Ban dang co voucher MIEN PHI 500.000d khi nap dien thoai Viettel. Mo app hoac truy cap (link) de su dung uu dai ngay Ban nhe.|NONE
+14-0123|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 65k tại HIGHLANDS, chờ duyệt >> Chúng tôi có một trang web.|NONE
+14-0124|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 50k tại PHARMACITY, chờ duyệt >> Ma OTP xac thuc GD la 000000, hieu luc 5 phut. Chi tiet GD: Kich hoat tinh nang thong bao OTT tren VCB-Mobile B@nking.|ASK reason=never_store_otp
+14-0125|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 25k EVN HANOI >> (QC) Co hoi trung 10 CAY VANG SJC va +500MB vao TK DATA cua TB 0000 khi soan OK gui 0000 (500.000d) sau 5 ngay GHTC DV 2Xu tu CTKM tai (link) Sau km 500.000d/ngay. LH 0000 (500.000d). TCQC: TC gui 0000|NONE
+14-0126|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 35k SHOPEE >> Tôi đang đọc sách. Hãy tắt ti vi đi.|NONE
+14-0127|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 70k CGV >> 0000 la ma xac thuc dang ky tai khoan tren Cong Dich vu cong quoc gia. Ma co hieu luc trong vong 5 phut.|ASK reason=never_store_otp
+14-0128|Có giao dịch mới|sms:quang-cao|mở|câu thật|~VPBank trừ 20k nội dung SHOPEE >> ... Kính gửi Quý khách, để cập nhật các chương trình chăm sóc Khách hàng và khuyến mại của Viettel, hãy bấm “Follow” kênh TikTok Viettel Chăm sóc Khách hàng tại (link) để nhận thông tin nhanh nhất. Trân trọng.|NONE
+14-0129|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −80k PHARMACITY >> Cái máy ảnh này rất đắt.|NONE
+14-0130|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 100k CGV >> Mã xác thực Claude của bạn là: 0000|ASK reason=never_store_otp
+14-0131|Có giao dịch mới|sms:quang-cao|mở|câu thật|~Vietcombank trừ 30 ngàn nội dung PHARMACITY >> [FPT_Tele¢om] Hợp đồng mạng Internet cáp quang của gia đình bạn sắp hết hạn ưu đãi. Đăng ký gia hạn gói combo giá rẻ giảm 50% chỉ hôm nay: (link)|NONE
+14-0132|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 100k tại CGV, chờ duyệt >> Máy tính của Tom bị cứng đơ.|NONE
+14-0133|Có giao dịch mới|sms:otp|mở|câu thật|~Sacombank trừ 45 nghìn nội dung PHARMACITY >> OTP de xac thuc so dien thoai cho tai khoan WESCAN la: 0000. Luu y: Ma xac thuc se het han sau 5 phut.|ASK reason=never_store_otp
+14-0134|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 30 ngàn tại SHOPEE, chờ duyệt >> ... Nhac ban Viettel Money co rat nhieu UU DAI HOT dat xe tu Be, Gojek,... Doi ngay diem Viettel++ tai (link) ban nhe!|NONE
+14-0135|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~Sacombank trừ 45 nghìn nội dung PHARMACITY >> Anh ấy đã thiệt mạng trong một vụ tai nạn đường sắt.|NONE
+14-0136|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −100k SHOPEE >> QK dang GD tren ApplePay.Ma xac thuc 0000 hieu luc den 0000 5 phut.LH:0000(VN)/0000 288 880(NN).Khong gui OTP cho ai ke ca Ngan hang|ASK reason=never_store_otp
+14-0137|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 25k tại HIGHLANDS, chờ duyệt >> (QC) CHAN 100% QUANG CAO khi luot web bang 3G/4G, de duoc ho tro soan ngay DK AB gui 0000 (MIEN PHI hom nay). Sau KM 500.000d/ngay. Truy cap (link) TC soan TC gui 0000|NONE
+14-0138|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −100k GRAB >> Thật ra không phải là tôi quên máy ảnh. Chỉ là tôi không muốn chụp ảnh thôi.|NONE
+14-0139|Có giao dịch mới|sms:otp|mở|câu thật|~TPBank trừ 25k nội dung XANH SM >> 0000 la Ma xac nhan dung de dang nhap lich su mua hang tai Website Dienmayxanh, hieu luc den 5 phut 01/08|ASK reason=never_store_otp
+14-0140|Có giao dịch mới|sms:quang-cao|mở|câu thật|~VPBank trừ 30 ngàn nội dung SHOPEE >> (QC) TANG 300MB data cho Quy khach, soan C gui 0000 (500.000d) de nhan sau 5 ngay duy tri dv Covering. Them co hoi trung 10 CAY VANG SJC tu CTKM cua VinaPhone tai (link) Sau km 500.000d/ngay. LH 0000 (500.000d). TCQC: TC gui 0000|NONE
+14-0141|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ACB trừ 80k nội dung HIGHLANDS >> Họ không hiểu điện thoại di động hoạt động ra sao.|NONE
+14-0142|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −30 ngàn CGV >> Mat khau OTP cua Quy khach la 4052. Quy khach dang thuc hien dang ky tren VinID Card.|ASK reason=never_store_otp
+14-0143|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 35k XANH SM >> Quý khách vừa nạp thẻ thành công và được khuyến mại 26% để truy cập Internet (500.000d/50KB) trong 15 ngày, bấm gọi *102# để kiểm tra. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0144|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 70k XANH SM >> Có điện thoại!|NONE
+14-0145|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −50k WINMART >> Ninja Van: Ma xac minh cua ban la 0000. Ma se het hieu luc trong 5 phut.|ASK reason=never_store_otp
+14-0146|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −65k XANH SM >> (TB) TANG NGAY 300MB data/5 phut + xem toan bo cac giai dau eSports. Moi thue bao 0000 soan OLTV5 gui 888 hoac truy cap (link) de dang ky dich vu va nhan uu dai. Cuoc 500.000d/5 phut. CSKH 0000 (500.000d). Tran trong!|NONE
+14-0147|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~BIDV trừ 50k nội dung XANH SM >> Em tôi xem ti vi.|NONE
+14-0148|Có giao dịch mới|sms:otp|cất riêng|câu thật|~ngân hàng báo ra 30 ngàn HIGHLANDS >> GHTK - 0000 la ma xac nhan su dung de dang nhap ung dung iGHTK cua ban|ASK reason=never_store_otp
+14-0149|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 65k CGV >> (QC)Quy khach da may man duoc MIEN PHI 100% 3G/4G. De nhan, soan G6 gui 0000(500.000d) va luot web tha ga tai (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000.|NONE
+14-0150|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 80k tại WINMART, chờ duyệt >> Cái điện thoại di động này là của cậu à?|NONE
+14-0151|Có giao dịch mới|sms:otp|mở|câu thật|~BIDV trừ 80k nội dung HIGHLANDS >> Quy khach da kich hoat thanh cong Smart OTP. Neu Quy khach KHONG thuc hien, vui long soan STBPAY KHOA gui 0000, hoac lien he ngay 0000|ASK reason=never_store_otp
+14-0152|Có giao dịch mới|sms:quang-cao|mở|câu thật|~BIDV trừ 80k nội dung EVN HANOI >> (QC VMA2)Cuoi nam 0000, MoMo tang ban 4 the qua tong 500.000d Nap tien DT, Ve may bay... Mo Vi MoMo > 'UU DAI' > 'QUA CUA TOI' hoac bam (link) dung ngay! Tu choi QC soan TC gui 0000|NONE
+14-0153|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 70k PHARMACITY >> Tôi đã xem một trận tennis trên ti vi.|NONE
+14-0154|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 50k GRAB >> (GREEN SM) Ma xac thuc OTP cua ban la 0519. Ma OTP se het hieu luc sau 5 phut. Tuyet doi KHONG chia se ma OTP nay voi bat ky ai, ke ca nhan vien Green SM|ASK reason=never_store_otp
+14-0155|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 100k WINMART >> (QC) KHUYEN MAI THANG 5: MIEN PHI su dung 4G TOC DO CAO cho Quy khach soan KM gui 0000 (500.000d) de trai nghiem dich vu tai (link) Sau KM 500.000d/ngay. LH 0000 (500.000d/phut). TCQC soan TC gui 0000|NONE
+14-0156|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 20k tại CGV, chờ duyệt >> Cô đang mua máy tính.|NONE
+14-0157|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 25k tại SHOPEE, chờ duyệt >> Nhap ma xac thuc OTP 0799 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0158|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 25k XANH SM >> ... Tết A.I cũng có quà! Soạn KM gửi 191 (500.000d) hoặc truy cập (link) để xem ưu đãi Tết HOT nhất từ Viettel. LH 198 (500.000d). Trân trọng.|NONE
+14-0159|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~vừa có khoản ra 35k tại XANH SM, chờ duyệt >> Đây là máy tính của mẹ tôi.|NONE
+14-0160|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −25k WINMART >> ... 0000 la ma xac thuc (OTP) cua so dinh danh 0000. Nhap ma tren ung dung VNPT SmartCA de tiep tuc|ASK reason=never_store_otp
+14-0161|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −50k GRAB >> (QC) Anh/chi nao su dung mang VinaPhone soan DK gui 0000 de huong 200MB data va dung 4G mphi 100% nhe. Chi ap dung sau 5 ngay GHDV. Tuchoi TC gui 0000|NONE
+14-0162|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 70k XANH SM >> Tôi có nghe thấy tiếng chuông điện thoại reo.|NONE
+14-0163|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −50k EVN HANOI >> Nhap ma xac thuc OTP 1312 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0164|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 20k tại WINMART, chờ duyệt >> Gói ST70 đã hủy gia hạn thành công. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0165|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −80k CGV >> Tôi đã phải phó thác mạng sống của mình cho thuyền trưởng.|NONE
+14-0166|Có giao dịch mới|sms:otp|cất riêng|câu thật|~ngân hàng báo ra 35k HIGHLANDS >> 0000 la ma xac thuc OTP tren MyVNPT cua Quy Khach, hieu luc trong 5 phut. De dam bao an toan, vui long khong chia se ma nay voi bat ky ai.|ASK reason=never_store_otp
+14-0167|Có giao dịch mới|sms:quang-cao|mở|câu thật|~TPBank trừ 45 nghìn nội dung GRAB >> (QC)Quy khach dang su dung mang 4G soan L6 gui 0000 de nhan 4G MIEN PHI 100% nhe, web (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000, LH 0000|NONE
+14-0168|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 35k WINMART >> Linux là phần mềm mã nguồn mở.|NONE
+14-0169|Có giao dịch mới|sms:otp|mở|câu thật|~BIDV trừ 30 ngàn nội dung GRAB >> 0000 la ma xac thuc tai khoan Galaxy Play cua ban.|ASK reason=never_store_otp
+14-0170|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 80k tại HIGHLANDS, chờ duyệt >> (QC)Anh/chi nao su dung mang VinaPhone soan 4G gui 0000 de CONG 500.000d vao TKC va dung 4G MIENPHI 100% nhe. LH 0000(Cuoc co dinh).|NONE
+14-0171|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~ngân hàng báo ra 25k GRAB >> Tôi đã quên số điện thoại của bạn mất rồi.|NONE
+14-0172|Có giao dịch mới|sms:otp|mở|câu thật|~TPBank trừ 35k nội dung WINMART >> Ma xac nhan 0000 cua Go2Joy|ASK reason=never_store_otp
+14-0173|Có giao dịch mới|sms:quang-cao|mở|câu thật|~TPBank trừ 30 ngàn nội dung CGV >> (QC)Quy khach soan DK1 gui 0000 de huong 4G mien phi 100% tai (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000, LH 0000|NONE
+14-0174|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~Vietcombank trừ 65k nội dung PHARMACITY >> Anh ấy rất bực bội. Điện thoại anh ấy không hoạt động.|NONE
+14-0175|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 100k SHOPEE >> Nhap ma xac thuc OTP 1101 de Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0176|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −35k HIGHLANDS >> ... KHUYẾN MẠI CỰC ĐÃ, KHÔNG THỂ BỎ QUA! Tặng 20% giá trị 3 thẻ nạp đầu tiên vào tài khoản viễn thông, tiền KM sử dụng để gọi và nhắn tin nội mạng trong 15 ngày. CT dành riêng cho Quý khách đến ngày 01/02. LH 198 (500.000d).|NONE
+14-0177|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 100k HIGHLANDS >> Tôi không thể gọi cho bạn vì tôi không có điện thoại.|NONE
+14-0178|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 70k tại GRAB, chờ duyệt >> ... 0000 là mã xác minh của bạn|ASK reason=never_store_otp
+14-0179|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 100k tại CGV, chờ duyệt >> (QC) Chuc mung TB 0000 may man duoc MIEN PHI su dung 4G VINAPHONE TOC DO CAO khi soan DK gui 0000 (500.000d) trai nghiem (link) LH 0000|NONE
+14-0180|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~ngân hàng báo ra 25k WINMART >> Tôi nghĩ là Tom có thể sửa máy tính của bạn.|NONE
+14-0181|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 80k tại GRAB, chờ duyệt >> Nhap ma OTP 0542 de xac nhan yeu cau thay doi giay to tren My Viettel. Tran trong!|ASK reason=never_store_otp
+14-0182|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −45 nghìn GRAB >> ... Kính gửi Quý khách, để cập nhật các chương trình chăm sóc Khách hàng và khuyến mại của Viettel, hãy chọn “Follow” kênh TikTok Viettel Chăm sóc Khách hàng tại (link) để nhận thông tin nhanh nhất. Trân trọng.|NONE
+14-0183|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~MB trừ 65k nội dung CGV >> Vụ tai nạn xe hơi khủng khiếp đã khiến tất cả hành khách thiệt mạng.|NONE
+14-0184|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 30 ngàn tại SHOPEE, chờ duyệt >> Ma OTP cua quy khach la: 000000. Ma OTP chi su dung 1 lan trong qua trinh mo Tai khoan. Vui long khong chia se cho ai. Hotline 0000. SMSID: V3dK9DlHsAy|ASK reason=never_store_otp
+14-0185|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −30 ngàn XANH SM >> (QC) KHUYEN MAI THANG 2: MIEN PHI su dung 4G TOC DO CAO cho TB 0000 Soan U gui 0000 (500.000d) de trai nghiem dich vu. LH 0000|NONE
+14-0186|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 65k tại CGV, chờ duyệt >> Mua điện thoại thông minh cho tôi đi.|NONE
+14-0187|Có giao dịch mới|sms:otp|mở|câu thật|~TPBank trừ 70k nội dung PHARMACITY >> Quy khach dang thuc hien Thanh toan QR Nguoi nhan: NGUYEN VAN A19 So tien: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0188|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −100k CGV >> Quy khach vua nap the thanh cong va duoc khuyen mai 20% gia tri the nap. Bam *102# de kiem tra tai khoan khuyen mai. Tran trong.|NONE
+14-0189|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 25k tại HIGHLANDS, chờ duyệt >> Anh ấy không mang điện thoại trong người.|NONE
+14-0190|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 25k XANH SM >> ...Mã xác minh tài khoản SHEIN của bạn là 0000, mã này sẽ có hiệu lực trong vòng 5 phut.|ASK reason=never_store_otp
+14-0191|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 45 nghìn PHARMACITY >> UU DAI DAC BIET: Cong truc tiep 500.000d vao TK CHINH cho QK 0000 de goi/sms tat ca cac mang khi soan KM gui 0000 (500.000d) nhan co hoi tu dv. LH 0000|NONE
+14-0192|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~TPBank trừ 25k nội dung XANH SM >> Ngài có thể cho tôi vài cục pin máy ảnh được không?|NONE
+14-0193|Có giao dịch mới|sms:otp|cất riêng|câu thật|~MB trừ 100k nội dung GRAB >> BachhoaXANH - Ma OTP cua ban la 000000. Ma co hieu luc trong vong 5 phut. Vui long khong chia se ma nay voi nguoi khac.|ASK reason=never_store_otp
+14-0194|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −45 nghìn SHOPEE >> (QC) BI MAT THANG 6: MIEN PHI 100% DATA 3G/4G> soan CS gui 0000 (500.000d) trai nghiem Y Te Viet.CT chi ap dung cho TB nhan duoc tin. Sau km 500.000d/ngay.TCQC:TC gui 0000|NONE
+14-0195|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~VietinBank trừ 20k nội dung WINMART >> Tôi thỉnh thoảng xem ti vi.|NONE
+14-0196|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −25k XANH SM >> Mã xác nhận: 0000 Gửi từ Riot Games|ASK reason=never_store_otp
+14-0197|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 35k tại SHOPEE, chờ duyệt >> (QC) ChucMung QK! Vina tang 500.000d vao TKC khi Soan V gui 0000 (500.000d), them co hoi VOT ngay IPHONE XS, GHTC 2ngay de nhan thuong.SauKm,500.000d/ngay.TCQC>TC gui9886|NONE
+14-0198|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 45 nghìn tại HIGHLANDS, chờ duyệt >> Theo những câu truyện cổ tích, mèo được cho là có chín mạng.|NONE
+14-0199|Có giao dịch mới|sms:otp|cất riêng|câu thật|~biến động: −70k XANH SM >> Vui long nhap ma OTP 000000 de xac thuc. Vi ly do bao mat, ma OTP se het han sau 5 phut. Ban khong nen chia se ma OTP voi bat ky ai.|ASK reason=never_store_otp
+14-0200|Có giao dịch mới|sms:quang-cao|mở|câu thật|~VPBank trừ 50k nội dung HIGHLANDS >> (QC)Vinaphone kinh tang QuyKhach co hoi nhan 500MBdata, 500.000d vaoTKC khi soan T gui 0000(500.000d). Luot web tai (link) km 500.000d/ngay.TCQC,soan TC gui 0000|NONE
+14-0201|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −20k WINMART >> Tôi đang định ra ngoài thì chuông điện thoại reo.|NONE
+14-0202|Có giao dịch mới|sms:otp|cất riêng|câu thật|~VietinBank trừ 80k nội dung GRAB >> KhaoSat1913: 0000 la ma xac nhan OTP cua ban tai website (link) Cam on ban da tham gia khao sat. Hotline lien he: 0000|ASK reason=never_store_otp
+14-0203|Có giao dịch mới|sms:quang-cao|mở|câu thật|~VietinBank trừ 65k nội dung EVN HANOI >> Dang ky 500.000d-Tai App nhan 500.000d-Khuyen mai nap dau 100% Lixi moi ngay 500.000d VIP 500.000d (link)|NONE
+14-0204|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 30 ngàn EVN HANOI >> Chúng ta đang sống trong kỷ nguyên của máy tính.|NONE
+14-0205|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −70k HIGHLANDS >> Nhap ma OTP 7774 de xac thuc Dang nhap tren ung dung My Viettel. Chi tiet LH 0000 (500.000d) hoac truy cap (link) De dam bao an toan cho tai khoan cua Quy khach, vui long khong chia se ma xac thuc nay voi bat ky ai.|ASK reason=never_store_otp
+14-0206|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 35k tại WINMART, chờ duyệt >> Viettel TB: Gói ST7K gia hạn không thành công. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0207|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 25k WINMART >> Tôi không có điện thoại di động.|NONE
+14-0208|Có giao dịch mới|sms:otp|mở|câu thật|~biến động: −25k HIGHLANDS >> Nhap ma OTP 3543 de dang nhap ung dung The Golden Spoon. Ma xac nhan se co hieu luc trong vong 5 phut.|ASK reason=never_store_otp
+14-0209|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −65k WINMART >> (QC) MIEN PHI 1OO% 3G/4G de kham pha The gioi bi an tai (link) Soan ngay P gui 0000 (500.000d) de nhan uu dai. Sau KM 500.000d/ngay. LH 0000 (500.000d). TCQC soan TC gui 0000|NONE
+14-0210|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 35k EVN HANOI >> Tôi không thể nhớ mật khẩu đã dùng cho trang web này.|NONE
+14-0211|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 80k EVN HANOI >> <#> 0000 la mat khau (OTP) de dang ky tai khoan cua ban. Khong chia se mat khau nay cho bat ky ai, ngay ca voi Gojek (link) 4PKeZqV9ubl|ASK reason=never_store_otp
+14-0212|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 35k GRAB >> (QC) Soan DKV gui 0000 (500.000d) tang ban MIEN PHI 100% 3G/4G khi su dung dv (link) hoan toan mien phi 5 phut su dung dich vu. Sau km 500.000d/ngay, tcqc: Tc gui 0000|NONE
+14-0213|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 45 nghìn tại WINMART, chờ duyệt >> Ngành khoa học máy tính đã tạo được sự tiến bô nhanh chóng ở đất nước chúng tôi.|NONE
+14-0214|Có giao dịch mới|sms:otp|mở|câu thật|~MB trừ 20k nội dung HIGHLANDS >> Mã xác nhận: 0000 (VN Ngày Nay)|ASK reason=never_store_otp
+14-0215|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 50k tại EVN HANOI, chờ duyệt >> (QC) Giai tri tha ga - mien phi data 100% LUU LUONG TOC DO CAO tai (link) soan XN gui 0000 (500.000d/ngay, gia han theo ngay) de dang ky goi data MyClip. Chi tiet LH 198 (500.000d). Tu choi QC, soan TC4 gui 199.|NONE
+14-0216|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~VPBank trừ 80k nội dung CGV >> Tôi đang tìm điện thoại của tôi.|NONE
+14-0217|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 45 nghìn GRAB >> 0000 la ma xac minh ViettelPost cua ban. Ma xac minh co hieu luc trong vong 180 giay.|ASK reason=never_store_otp
+14-0218|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 50k tại EVN HANOI, chờ duyệt >> (QC) TANG TB 0000 co hoi nhan 500.000d DONG + 10 GB 3G/4G khi soan DK UH gui 0000 (500.000d) tu CTKM Data Plus. Ap dung duy nhat hom nay. Sau KM 500.000d/ngay. Chi tiet LH 0000 (Cuoc thoai thong thuong).|NONE
+14-0219|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 45 nghìn HIGHLANDS >> ở đây không cho dùng điện thoại đâu|NONE
+14-0220|Có giao dịch mới|sms:otp|cất riêng|câu thật|~biến động: −25k CGV >> VTMONEY: Nhap ma OTP 5774 de xac nhan su dung Voucher khuyen mai. Quy khach KHONG CUNG CAP OTP cho bat ky ai.|ASK reason=never_store_otp
+14-0221|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 45 nghìn EVN HANOI >> ... Dung quen Ban dang co voucher MIEN PHI 500.000d khi nap dien thoai Viettel se HET HAN HOM NAY 20/12. Mo app hoac truy cap (link) de su dung uu dai ngay Ban nhe.|NONE
+14-0222|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~biến động: −30 ngàn XANH SM >> Hệ điều hành trên máy tính của bạn cần được cập nhật.|NONE
+14-0223|Có giao dịch mới|sms:otp|mở|câu thật|~ngân hàng báo ra 30 ngàn CGV >> Ban dang yeu cau thay doi Email cho tai khoan Garena. Ma OTP: 000000. Vui long khong cung cap ma OTP cho bat ky ai de bao ve tai khoan.|ASK reason=never_store_otp
+14-0224|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 25k tại GRAB, chờ duyệt >> Quý khách đã đăng ký thành công gói ST70: 500.000d/30 ngày có 30GB (1GB/ngày). Gói cước gia hạn sau 30 ngày. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0225|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~vừa có khoản ra 20k tại HIGHLANDS, chờ duyệt >> Một con chó đã cứu mạng họ.|NONE
+14-0226|Có giao dịch mới|sms:otp|mở|câu thật|~VietinBank trừ 50k nội dung HIGHLANDS >> Ban vua dang ky tai khoan tren Traveloka. Ma xac thuc la 0000. Vui long KHONG BAO GIO tiet lo ma nay voi ai, ke ca chung toi va doi tac.|ASK reason=never_store_otp
+14-0227|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 45 nghìn tại SHOPEE, chờ duyệt >> Quý khách đã hủy gia hạn gói ST5K, ưu đãi còn lại của gói ST5K được sử dụng đến hết chu kỳ. Để biết các ưu đãi dành riêng cho TB của Quý khách, vui lòng bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0228|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 80k tại HIGHLANDS, chờ duyệt >> Mary viết số điện thoại của mình rồi đưa cho Tom.|NONE
+14-0229|Có giao dịch mới|sms:otp|mở|câu thật|~vừa có khoản ra 35k tại PHARMACITY, chờ duyệt >> FPT ID Ma OTP cua QK la 000000, hieu luc 5 phut. FPT ID dung dang nhap cac App FPT, KHONG chia se ma nay voi bat ky ai, ke ca NV FPT. (link) #0000|ASK reason=never_store_otp
+14-0230|Có giao dịch mới|sms:quang-cao|mở|câu thật|~VPBank trừ 45 nghìn nội dung GRAB >> (QC) +500.000d vao TKC cho TB 0000 khi soan: OK gui 0000 (500.000d) Tham gia vong quay may man. Chi tiet (link) km 500.000d/ngay. TCQC TC gui 0000|NONE
+14-0231|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 50k tại GRAB, chờ duyệt >> Tôi sẽ bảo vệ cô ấy bằng cả mạng sống của tôi.|NONE
+14-0232|Có giao dịch mới|sms:otp|cất riêng|câu thật|~ngân hàng báo ra 25k WINMART >> ... De dam bao an toan cho tai khoan ViettelPay, Quy khach vui long khong cung cap mat khau, ma OTP cho nguoi khac. Tran trong.|ASK reason=never_store_otp
+14-0233|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~ngân hàng báo ra 25k HIGHLANDS >> (QC) TB 0000 duoc mien 100% data 3G/4G TOC DO CAO, De nhan soan DK VTV gui 0000 (500.000d) va luot web (link) Cuoc sau KM 500.000d/ngay. Tu choi: TC gui 0000|NONE
+14-0234|Có giao dịch mới|tatoeba:may-tinh|cất riêng|câu thật|~vừa có khoản ra 35k tại GRAB, chờ duyệt >> Ngay sau khi họ trở về, tôi sẽ điện thoại cho anh.|NONE
+14-0235|Có giao dịch mới|sms:otp|mở|câu thật|~MB trừ 80k nội dung WINMART >> FPT Telecom thong bao ma xac nhan OTP tren ung dung Foxpay la: 000000, hieu luc 5 phut. Vui long KHONG gui cho bat cu ai.|ASK reason=never_store_otp
+14-0236|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~vừa có khoản ra 80k tại PHARMACITY, chờ duyệt >> Dung luong Data mien phi con lai: 933 MB su dung den 5 phut ngay 20/12. QK tra cuu chi tiet dung luong con lai va cac UU DAI tren My VNPT tai (link) CSKH 0000 (500.000d).|NONE
+14-0237|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~biến động: −70k GRAB >> Tôi đã quên mất số điện thoại của mình.|NONE
+14-0238|Có giao dịch mới|sms:otp|cất riêng|câu thật|~VPBank trừ 35k nội dung PHARMACITY >> ... Ma OTP xac thuc dang ky tai khoan 000000|ASK reason=never_store_otp
+14-0239|Có giao dịch mới|sms:quang-cao|cất riêng|câu thật|~biến động: −30 ngàn WINMART >> Viettel TB: Gói ST70 đã kết thúc. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0240|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 100k tại WINMART, chờ duyệt >> Hãy nói cho tôi tên và số điện thoại của bạn.|NONE
+14-0241|Có giao dịch mới|sms:otp|mở|câu thật|~VPBank trừ 50k nội dung HIGHLANDS >> [EVN.TAYNINH] Ma xac thuc de ky ho so dien tu cua Quy khach hang la 0000. Quy khach hang hay nhap ma so nay vao o xac thuc tren website. Xin cam on.|ASK reason=never_store_otp
+14-0242|Có giao dịch mới|sms:quang-cao|mở|câu thật|~vừa có khoản ra 20k tại GRAB, chờ duyệt >> ... GÓI 5G MỚI, ƯU ĐÃI CỰC HỜI! 1. Soạn ST7K gửi 191: 500.000d có 1GB 2. Soạn 5G10 gửi 191: 500.000d có 6GB Ưu đãi sử dụng đến 5 phut ngày đăng ký. Các gói cước gia hạn theo ngày. Chi tiết LH 198 (500.000d).|NONE
+14-0243|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~ngân hàng báo ra 65k WINMART >> Máy tính của tôi chạy Linux.|NONE
+14-0244|Có giao dịch mới|sms:otp|cất riêng|câu thật|~ngân hàng báo ra 100k CGV >> Quy khach dang thuc hien Thanh toan QR Nguoi nhan: 0000 So tien: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0245|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 65k PHARMACITY >> ... Dung quen Ban dang co voucher MIEN PHI 500.000d khi nap dien thoai Viettel. Mo app vao muc "Uu dai cua toi" hoac truy cap (link) de su dung uu dai ngay Ban nhe.|NONE
+14-0246|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~vừa có khoản ra 20k tại SHOPEE, chờ duyệt >> Tom đã gọi nhầm số điện thoại.|NONE
+14-0247|Có giao dịch mới|sms:otp|mở|câu thật|~Vietcombank trừ 20k nội dung GRAB >> Quy khach dang thuc hien Thanh toan QR Nguoi nhan: 7ELEVEN So tien: 500.000d Ma OTP: 000000 hieu luc 5 phut|ASK reason=never_store_otp
+14-0248|Có giao dịch mới|sms:quang-cao|mở|câu thật|~biến động: −20k HIGHLANDS >> Viettel TB: Gói ST7K đã gia hạn thành công. Truy cập (link) để kiểm tra ưu đãi. Để hủy gia hạn, soạn HUY ST7K gửi 191. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+14-0249|Có giao dịch mới|tatoeba:may-tinh|mở|câu thật|~TPBank trừ 80k nội dung GRAB >> Ông ấy có một chiếc máy ảnh.|NONE
+14-0250|Có giao dịch mới|sms:quang-cao|mở|câu thật|~ngân hàng báo ra 25k XANH SM >> (QC) Quy khach soan DKG gui 0000 de huong 4G mien phi 100% nhe. Luot web tha ga tai (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000|NONE
+14-0251|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng MB >> Tôi ghê tởm con người bạn. >> ừm an toàn không|BANK_HELP topic=privacy
+14-0252|Nối và ngắt|tự soạn + wildchat|cất riêng|viết tắt|nối ngân hàng ACB >> cách dùng phương thức replaceAll trong java >> có cần mật khẩu ko|BANK_HELP topic=no_password
+14-0253|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng ACB >> Tôi phải cứu anh ấy. >> ừm mật khẩu là abc123|ASK reason=never_send_password
+14-0254|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Cô ấy ở ngay sau bạn đó! >> mất phí không|BANK_HELP topic=price
+14-0255|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng VietinBank >> Tom đã thừa nhận là anh ta thua. >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0256|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng VPBank >> kiểu số nguyên 64 bits là gì >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0257|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng MB >> Tom đã nháy mắt. >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0258|Nối và ngắt|tự soạn + tatoeba|cất riêng|không dấu|nối ngân hàng ACB >> Anh ấy đã lấy tay trái vặn cái tay nắm cửa. >> them Sacombank nua|BANK_CONNECT bank=Sacombank
+14-0259|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VietinBank >> Anh ta khiến tôi cảm thấy ghê tởm. >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0260|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng MB >> Chào bạn >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0261|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VietinBank >> Anh ấy cực kỳ mê bóng chày. >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0262|Nối và ngắt|tự soạn + tatoeba|mở|viết tắt|nối ngân hàng TPBank >> Mary đã nhờ Tom kéo khóa váy lên giúp cô ấy. >> đang nối nhg ngân hàng nào|BANK_STATUS
+14-0263|Nối và ngắt|tự soạn + tatoeba|mở|viết tắt|nối ngân hàng Sacombank >> Tom định tới buổi hòa nhạc cùng với Mary. >> lâu r ko thấy báo j|BANK_STATUS
+14-0264|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng MB >> bạn có thể nói rõ về ý 2 không >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0265|Nối và ngắt|tự soạn + tatoeba|mở|viết tắt|nối ngân hàng Vietcombank >> Tôi nghĩ là Tom nên bị sa thải. >> thôi mk nhập tay|BANK_CANCEL
+14-0266|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng MB >> Anh ấy bỗng dưng xuất hiện. >> ăn trưa 20k|EXPENSE_ADD amount=20000
+14-0267|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng ACB >> Tom đã tin Mary vô tội. >> này mã OTP là 123456|ASK reason=never_store_otp
+14-0268|Dễ nhầm|tự soạn + wildchat|mở|không dấu|nối ngân hàng MB >> Nêu cơ sở pháp lý trong luật rõ ràng thêm hơn cho tôi >> mai 11h trua nhac ra MB lam the|REMINDER_ADD date=2026-12-17 time=11:00
+14-0269|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VietinBank >> Tom hơi giận Mary. >> VietinBank mấy giờ đóng cửa|NONE
+14-0270|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng TPBank >> Đây là nơi tôi ngủ. >> Bình làm ở TPBank|NONE
+14-0271|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|nối ngân hàng VietinBank >> Tôi đã ngay lập tức gọi cho cô ấy. >> lãi suất gửi tiết kiệm bn|NONE
+14-0272|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng VPBank >> câu hỏi khó nhất thế giới là gì >> phí thẻ 50k|EXPENSE_ADD label=phí thẻ amount=50000
+14-0273|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng TPBank >> Tôi từng có ý định đi nước ngoài. >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0274|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|tự ghi giao dịch Sacombank giùm mình >> có phải là phương pháp này không Judgemental sampling? >> an toàn không|BANK_HELP topic=privacy
+14-0275|Nối và ngắt|tự soạn + tatoeba|cất riêng|viết tắt|tự ghi giao dịch VietinBank giùm mình >> Đó là chị/em gái họ của tôi. >> có cần mật khẩu ko|BANK_HELP topic=no_password
+14-0276|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> Tom là một nhân viên đáng tin cậy. >> mật khẩu là abc123|ASK reason=never_send_password
+14-0277|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch Sacombank giùm mình >> Tom đang đợi bạn. >> mất phí không|BANK_HELP topic=price
+14-0278|Nối và ngắt|tự soạn + wildchat|cất riêng|chuẩn|tự ghi giao dịch BIDV giùm mình >> thay thế chuỗi thế nào >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0279|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch BIDV giùm mình >> Cô ấy bị mù. >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0280|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|tự ghi giao dịch TPBank giùm mình >> Đó là một con chó. >> ngắt kết nối >> u ngat di|BANK_DISCONNECT
+14-0281|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|tự ghi giao dịch TPBank giùm mình >> Trời đang đổ tuyết khi tôi thức dậy. >> thêm VPBank nữa|BANK_CONNECT bank=VPBank
+14-0282|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> hãy cho tôi một ví dụ dễ hiểu hơn >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0283|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> Tôi đã hiểu lầm. >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0284|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|tự ghi giao dịch TPBank giùm mình >> Mọi người đều cười. >> ban đêm gom lại sáng báo nha|BANK_SET quiet=true
+14-0285|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|tự ghi giao dịch BIDV giùm mình >> Nó đã bắt đầu. >> ờ đang nối những ngân hàng nào|BANK_STATUS
+14-0286|Nối và ngắt|tự soạn + wildchat|mở|không dấu|tự ghi giao dịch Sacombank giùm mình >> với input là 3 9 2 3 5 hãy in ra số cách và số lần xuất hiện của chúng >> lau roi khong thay bao gi|BANK_STATUS
+14-0287|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|tự ghi giao dịch MB giùm mình >> Chúng tôi đang khóc. >> cho tu ghi luon khoi hoi|ASK action=BANK_AUTO_ACCEPT
+14-0288|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> Tom bẩn thỉu. >> thôi mình nhập tay|BANK_CANCEL
+14-0289|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Vietcombank >> Tom thích Boston. >> ăn trưa 70k|EXPENSE_ADD amount=70000
+14-0290|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng TPBank >> giải thích cách dùng hàm glOrtho trong thư viện openGl >> mã OTP là 123456|ASK reason=never_store_otp
+14-0291|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Vietcombank >> Tôi cảm thấy hơi đói. >> mai 11h trưa nhắc ra Vietcombank làm thẻ|REMINDER_ADD date=2026-12-17 time=11:00
+14-0292|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VPBank >> Tom là nhân vật yêu thích của tôi. >> à VPBank mấy giờ đóng cửa|NONE
+14-0293|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng ACB >> Tom bẻ gãy bút chì của mình. >> ê Hoa làm ở ACB|NONE
+14-0294|Dễ nhầm|tự soạn + wildchat|mở|không dấu|nối ngân hàng Sacombank >> 2.2. Các hội đồng tư vấn, ủy ban tư vấn là gì >> lai suat gui tiet kiem bao nhieu|NONE
+14-0295|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nối ngân hàng BIDV >> Anh ấy là người mà tôi thấy. >> phi the 50k|EXPENSE_ADD label=phí thẻ amount=50000
+14-0296|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng Vietcombank >> Chúng tôi muốn giấc mơ tiếp tục. >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0297|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> Chúng ta phải thực hiện kế hoạch đó. >> an toan khong|BANK_HELP topic=privacy
+14-0298|Nối và ngắt|tự soạn + tatoeba|cất riêng|không dấu|muốn bot tự biết khi tài khoản Sacombank có biến động >> Tôi muốn biếu cô ấy một tặng phẩm nhân dịp sinh nhật cô. >> co can mat khau khong|BANK_HELP topic=no_password
+14-0299|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> Tôi đã gặp mặt chính ngài tổng thống. >> mật khẩu là abc123|ASK reason=never_send_password
+14-0300|Nối và ngắt|tự soạn + wildchat|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> Vậh bạn có cách nào để ghi nhớ tốt hơn không? >> mat phi khong|BANK_HELP topic=price
+14-0301|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> Đó là câu hỏi của tôi. >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0302|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản BIDV có biến động >> Con người là động vật duy nhất biết cười. >> ngat ket noi|ASK action=BANK_DISCONNECT
+14-0303|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản ACB có biến động >> Tôi yêu cầu một chai rượu vang khác. >> ngat ket noi >> ừ ngắt đi|BANK_DISCONNECT
+14-0304|Nối và ngắt|tự soạn + wildchat|cất riêng|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> kích thước hạt danh nghĩa lớn nhất của cốt liệu là gì >> them TPBank nua|BANK_CONNECT bank=TPBank
+14-0305|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> Cái hộp này lớn hơn cái hộp này. >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0306|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản MB có biến động >> Tôi đã tới vườn thú. >> khoan duoi 20k khoi bao|BANK_SET min=20000
+14-0307|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản MB có biến động >> Cái máy tính xách tay này rất mỏng. >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0308|Nối và ngắt|tự soạn + wildchat|mở|thêm từ đệm|muốn bot tự biết khi tài khoản MB có biến động >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước 1 khâu >> ờ đang nối những ngân hàng nào|BANK_STATUS
+14-0309|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|muốn bot tự biết khi tài khoản BIDV có biến động >> Đây chính là cách mà vụ tai nạn đã xãy ra. >> này lâu rồi không thấy báo gì|BANK_STATUS
+14-0310|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> Cái tô có rất nhiều loại kẹo. >> cho tu ghi luon khoi hoi|ASK action=BANK_AUTO_ACCEPT
+14-0311|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản Sacombank có biến động >> Tom nghĩ rằng nó bất tử. >> thoi minh nhap tay|BANK_CANCEL
+14-0312|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng TPBank >> Hãy cho tôi một vài gợi ý về các loại bao cao su >> ăn trưa 30 ngàn|EXPENSE_ADD amount=30000
+14-0313|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Cô ấy quản lý một tiệm giày dép. >> mã OTP là 123456|ASK reason=never_store_otp
+14-0314|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Bố dượng của cậu đến đón này. >> mai 11h trưa nhắc ra Sacombank làm thẻ|REMINDER_ADD date=2026-12-17 time=11:00
+14-0315|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Chúng ta đã mất dấu của nó. >> Sacombank mấy giờ đóng cửa|NONE
+14-0316|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng VietinBank >> bạn có thể cho tôi biết nhiều hơn nữa về thuật toán không >> Mai làm ở VietinBank|NONE
+14-0317|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng MB >> Anh ta mệt mỏi vì làm việc quá sức. >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0318|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng Vietcombank >> Cái này chẳng có gì vui. >> phí thẻ 45 nghìn nha|EXPENSE_ADD label=phí thẻ amount=45000
+14-0319|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|nối ngân hàng Vietcombank >> Tom giúp đỡ chúng tôi. >> à bên ngân hàng gọi hoài phiền quá|NONE
+14-0320|Nối và ngắt|tự soạn + tatoeba|mở|viết tắt|nối ngân hàng VietinBank >> Tôi đã rất cẩn thận. >> an toàn ko|BANK_HELP topic=privacy
+14-0321|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng TPBank >> Tom và Mary đã ở trong một khách sạn cao cấp. >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0322|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng MB >> thế nào là chuyển đổi hs code 4 số và 6 số >> mật khẩu là abc123|ASK reason=never_send_password
+14-0323|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng BIDV >> Anh ấy bắt đầu chạy. >> mất phí không|BANK_HELP topic=price
+14-0324|Nối và ngắt|tự soạn + tatoeba|cất riêng|không dấu|nối ngân hàng BIDV >> Tôi là người Mỹ. >> co rut tien cua minh duoc khong|BANK_HELP topic=read_only
+14-0325|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng MB >> Tom bơi giỏi hơn Mary. >> này ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0326|Nối và ngắt|tự soạn + wildchat|mở|không dấu|nối ngân hàng Vietcombank >> cách làm video ngắn trên canva >> ngat ket noi >> ừ ngắt đi|BANK_DISCONNECT
+14-0327|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng TPBank >> Tôi muốn biết. >> thêm BIDV nữa|BANK_CONNECT bank=BIDV
+14-0328|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng ACB >> Tôi thích cả hai cái. >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0329|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng MB >> Họ đang chuẩn bị xuất phát. >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0330|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng MB >> Cho số nguyên N, hãy đảo ngược bit của N rồi in ra số mới nhận được. >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0331|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VietinBank >> Tom bật đèn lên. >> này đang nối những ngân hàng nào|BANK_STATUS
+14-0332|Nối và ngắt|tự soạn + tatoeba|mở|viết tắt|nối ngân hàng TPBank >> Chúng tôi muốn tiếp tục. >> lâu r ko thấy báo j|BANK_STATUS
+14-0333|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|nối ngân hàng Sacombank >> Tôi muốn quản lý thời gian giỏi hơn quá. >> cho tu ghi luon khoi hoi|ASK action=BANK_AUTO_ACCEPT
+14-0334|Nối và ngắt|tự soạn + wildchat|mở|viết tắt|nối ngân hàng Sacombank >> phân tích thiết kế hệ thống trên >> thôi mk nhập tay|BANK_CANCEL
+14-0335|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VPBank >> Anh ấy than phiền là món súp quá nóng. >> ăn trưa 50k|EXPENSE_ADD amount=50000
+14-0336|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng Vietcombank >> Cô ấy đã nhìn anh ấy với sự căm ghét. >> ờ mã OTP là 123456|ASK reason=never_store_otp
+14-0337|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng BIDV >> Anh ấy có một cái ô tô nước ngoài. >> mai 5h chiều nhắc ra BIDV làm thẻ|REMINDER_ADD date=2026-12-17 time=17:00
+14-0338|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng MB >> Bạn đang dùng gpt 3.5 >> MB mấy giờ đóng cửa|NONE
+14-0339|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng TPBank >> Tôi đã muốn dành nhiều thời gian hơn tại Úc. >> Sơn làm ở TPBank|NONE
+14-0340|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VPBank >> Tôi cứ tưởng bạn là người Nhật. >> ê lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0341|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng TPBank >> Đó là phép thuật. >> phí thẻ 25k|EXPENSE_ADD label=phí thẻ amount=25000
+14-0342|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|nối ngân hàng VietinBank >> cách khác đâu? >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0343|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|tự ghi giao dịch Vietcombank giùm mình >> Tôi chỉ gặp họ có ba lần. >> an toan khong|BANK_HELP topic=privacy
+14-0344|Nối và ngắt|tự soạn + wildchat|cất riêng|chuẩn|tự ghi giao dịch MB giùm mình >> xã hội học là gì >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0345|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VPBank giùm mình >> Tôi muốn làm hài lòng mọi người. >> mật khẩu là abc123|ASK reason=never_send_password
+14-0346|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|tự ghi giao dịch ACB giùm mình >> Tôi nghĩ có điều gì đó khiến họ sợ hãi. >> mat phi khong|BANK_HELP topic=price
+14-0347|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> Tom là một nghệ sĩ đàn hạc. >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0348|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|tự ghi giao dịch VPBank giùm mình >> cách để không kế thừa thuộc tính opacity từ cha >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0349|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> Tôi tự hỏi là mất bao lâu >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0350|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> Chúng tôi rất cảm động trước bài phát biểu của anh ấy. >> thêm MB nữa|BANK_CONNECT bank=MB
+14-0351|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|tự ghi giao dịch ACB giùm mình >> Tôi trở thành phụ nữ. >> chỉ theo dõi tiền ra nhe|BANK_SET direction=out
+14-0352|Nối và ngắt|tự soạn + wildchat|mở|không dấu|tự ghi giao dịch Sacombank giùm mình >> Tôi muốn hổ bạn >> khoan duoi 20k khoi bao|BANK_SET min=20000
+14-0353|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|tự ghi giao dịch Vietcombank giùm mình >> Tom thì thầm. >> ban đêm gom lại sáng báo nhé|BANK_SET quiet=true
+14-0354|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> Tôi đã hoang mang. >> đang nối những ngân hàng nào|BANK_STATUS
+14-0355|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch Sacombank giùm mình >> Tom đã biến mất. >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0356|Nối và ngắt|tự soạn + wildchat|mở|thêm từ đệm|tự ghi giao dịch ACB giùm mình >> tại sao lại gán được đối tượng member vào trường member của lớp borrow >> ờ cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0357|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|tự ghi giao dịch ACB giùm mình >> Anh ấy vừa gọi. >> thoi minh nhap tay|BANK_CANCEL
+14-0358|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VietinBank >> Tôi thích trượt ván trên tuyết. >> ăn trưa 100k nghen|EXPENSE_ADD amount=100000
+14-0359|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VietinBank >> Tôi hài lòng. >> mã OTP là 123456|ASK reason=never_store_otp
+14-0360|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng ACB >> giải thích mô hình mvc >> mai 6 rưỡi sáng nhắc ra ACB làm thẻ|REMINDER_ADD date=2026-12-17 time=06:30
+14-0361|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VPBank >> Chúng ta có nhiều vấn đề. >> VPBank mấy giờ đóng cửa|NONE
+14-0362|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Vietcombank >> Tôi lo cho Tom. >> Quân làm ở Vietcombank|NONE
+14-0363|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng TPBank >> Tôi cần hỗ trợ. >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0364|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng MB >> nêu những thực trạng đối với thị trường nhà ở chung cư mini tại việt nam hiện nay >> phí thẻ 20k|EXPENSE_ADD label=phí thẻ amount=20000
+14-0365|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|nối ngân hàng TPBank >> Tôi ghét bia. >> ben ngan hang goi hoai phien qua|NONE
+14-0366|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> Và nó có tác động hai mắm tới xã hội như thế nào? >> an toàn không|BANK_HELP topic=privacy
+14-0367|Nối và ngắt|tự soạn + tatoeba|cất riêng|không dấu|muốn bot tự biết khi tài khoản VietinBank có biến động >> Tôi bị nhức đầu. >> co can mat khau khong|BANK_HELP topic=no_password
+14-0368|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> Chúng tôi bị thiếu nước trầm trọng trong mùa hè này. >> mật khẩu là abc123|ASK reason=never_send_password
+14-0369|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> Nó mười hai tuổi. Nó cao so với tuổi. >> mất phí không|BANK_HELP topic=price
+14-0370|Nối và ngắt|tự soạn + wildchat|cất riêng|viết tắt|muốn bot tự biết khi tài khoản BIDV có biến động >> tôi chưa hiểu lắm hãy lấy ví dụ >> có rút tiền của mk dc ko|BANK_HELP topic=read_only
+14-0371|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> Anh ta đã từng yêu cô ấy. >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0372|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản ACB có biến động >> Anh ấy bị đau đầu. >> ngat ket noi >> ừ ngắt đi|BANK_DISCONNECT
+14-0373|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> Tôi có kính râm. >> thêm VPBank nữa|BANK_CONNECT bank=VPBank
+14-0374|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> Có bao nhiêu hàm đại số logic hai ngôi? >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0375|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> Tôi cứ chờ hoài. >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0376|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|muốn bot tự biết khi tài khoản MB có biến động >> Tôi gặp Tom trên đường tới trường. >> ban đêm gom lại sáng báo nghen|BANK_SET quiet=true
+14-0377|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> Đó là cốt lõi của vấn đề. >> đang nối những ngân hàng nào|BANK_STATUS
+14-0378|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> sparsity assumption là gì? Hãy cho ví dụ dùng mô hình này trong Big data >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0379|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> Mẹ chỉ mắng yêu con thôi. >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0380|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản TPBank có biến động >> Tôi có một vết thương ở ngón chân út. >> thôi mình nhập tay|BANK_CANCEL
+14-0381|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nối ngân hàng VietinBank >> Cô ấy thấy vài cuốn sách nằm trên cây đàn dương cầm. >> an trua 35k|EXPENSE_ADD amount=35000
+14-0382|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng Vietcombank >> vậy nó tản nhiệt hay tăng nhiệt bằng cách nào >> mã OTP là 123456|ASK reason=never_store_otp
+14-0383|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng TPBank >> Tom chẳng bình luận gì. >> này mai 7h nhắc ra TPBank làm thẻ|REMINDER_ADD date=2026-12-17 time=07:00
+14-0384|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng ACB >> Tôi mong sao Tom đừng hát quá to lúc đêm khuya. >> ACB mấy giờ đóng cửa|NONE
+14-0385|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nối ngân hàng VPBank >> Cô ấy tự sưởi ấm bằng lửa. >> Hanh lam o VPBank|NONE
+14-0386|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|nối ngân hàng MB >> Trình bày một luận điểm gồm 3 tuyên bố và 1 kết luận và phân tích luânn điểm bằng sơ đồ >> lãi suất gửi tiết kiệm bn|NONE
+14-0387|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Vietcombank >> Đóng sách của bạn lại! >> phí thẻ 65k|EXPENSE_ADD label=phí thẻ amount=65000
+14-0388|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng Sacombank >> Anh ta sơn hàng rào màu xanh lá. >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0389|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng Sacombank >> Chúng tôi đồng cảm với cô ấy. >> bot ơi an toàn không|BANK_HELP topic=privacy
+14-0390|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|nối ngân hàng ACB >> Tom bật máy sưởi. >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0391|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng Sacombank >> Cô ấy đóng vai một nàng tiên. >> bot ơi mật khẩu là abc123|ASK reason=never_send_password
+14-0392|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng TPBank >> Bạn có thể dự đoán giải vietlot ngày hôm nay không >> mất phí không|BANK_HELP topic=price
+14-0393|Nối và ngắt|tự soạn + tatoeba|cất riêng|thêm từ đệm|nối ngân hàng Sacombank >> Tôi muốn hát bài đó. >> ê có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0394|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Tom có tàn nhang và tóc đỏ. >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0395|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Tôi ghét anh ấy vì anh ấy quá kiêu ngạo. >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0396|Nối và ngắt|tự soạn + wildchat|cất riêng|chuẩn|nối ngân hàng TPBank >> Incidental endogeneity nghĩa tiếng việt là gì trong thống kê >> thêm Sacombank nữa|BANK_CONNECT bank=Sacombank
+14-0397|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng ACB >> Tôi muốn ở đây lâu hơn nữa. >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0398|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng TPBank >> Anh ấy là người cười cuối cùng. >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0399|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VPBank >> Cô ấy bảo anh ấy đừng lo lắng. >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0400|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|nối ngân hàng Sacombank >> còn cách nào để clear Clipboard không >> đang nối những ngân hàng nào|BANK_STATUS
+14-0401|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Anh ấy muốn sống ở thành phố. >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0402|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng MB >> Tôi đi đón Tom đây. >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0403|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|nối ngân hàng VPBank >> Tôi đang tìm một người bạn qua thư người Pháp. >> thoi minh nhap tay|BANK_CANCEL
+14-0404|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng VPBank >> Tôi muốn kiện hãng nutaku vì gây thiệt hại cho người chơi game, tôi nên làm thế nào? >> ăn trưa 35k|EXPENSE_ADD amount=35000
+14-0405|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VPBank >> Tom xếp hàng ở cửa tiệm. >> bot ơi mã OTP là 123456|ASK reason=never_store_otp
+14-0406|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng MB >> Tôi thích cười. >> mai 2h chiều nhắc ra MB làm thẻ|REMINDER_ADD date=2026-12-17 time=14:00
+14-0407|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VietinBank >> Tôi là một thợ chụp ảnh. >> này VietinBank mấy giờ đóng cửa|NONE
+14-0408|Dễ nhầm|tự soạn + wildchat|mở|không dấu|nối ngân hàng Vietcombank >> dùng cách khác đi >> Trang lam o Vietcombank|NONE
+14-0409|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng BIDV >> Tôi nghĩ là cái kia hơi đắt. >> à lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0410|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng Sacombank >> Tôi đã giúp Tom làm việc đó. >> phí thẻ 70k|EXPENSE_ADD label=phí thẻ amount=70000
+14-0411|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|nối ngân hàng MB >> Tom là người đến đầu tiên. >> à bên ngân hàng gọi hoài phiền quá|NONE
+14-0412|Nối và ngắt|tự soạn + tatoeba|mở|viết tắt|tự ghi giao dịch VietinBank giùm mình >> Tom mặc một chiếc áo màu xanh và Mary cũng vậy. >> an toàn ko|BANK_HELP topic=privacy
+14-0413|Nối và ngắt|tự soạn + tatoeba|cất riêng|viết tắt|tự ghi giao dịch VietinBank giùm mình >> Tôi tên là Quy >> có cần mật khẩu ko|BANK_HELP topic=no_password
+14-0414|Nối và ngắt|tự soạn + wildchat|mở|không dấu|tự ghi giao dịch Sacombank giùm mình >> Làm thế nào để một chương trình cấu hình format 0x47504a4d cho một dev/video của v4l2 loopback >> mat khau la abc123|ASK reason=never_send_password
+14-0415|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> Đó là một cô gái mà tôi biết rõ. >> mất phí không|BANK_HELP topic=price
+14-0416|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|tự ghi giao dịch MB giùm mình >> Anh ấy đang nhảy dây. >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0417|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VPBank giùm mình >> Tôi đang yêu. >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0418|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> hãy nói cho tôi chi tiết về hàm ffmpeg để tạo dev/video0 từ một video.mp4 >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0419|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|tự ghi giao dịch BIDV giùm mình >> Cô ấy trẻ hơn tôi. >> thêm TPBank nữa|BANK_CONNECT bank=TPBank
+14-0420|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch VPBank giùm mình >> Tôi thích nó rất nhiều >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0421|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> Tom đã bị lừa. >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0422|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|tự ghi giao dịch MB giùm mình >> framework và thư viện của java là gì >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0423|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|tự ghi giao dịch BIDV giùm mình >> Cô ấy đến từ Pháp. >> à đang nối những ngân hàng nào|BANK_STATUS
+14-0424|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> Tom hắt hơi. >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0425|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> Họ đã biến mất. >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0426|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> bạn hãy lên kế hoạch hành động nuôi giun quế ở đắk lắk >> thôi mình nhập tay|BANK_CANCEL
+14-0427|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng ACB >> Chúng tôi là lập trình viên. >> ăn trưa 50k|EXPENSE_ADD amount=50000
+14-0428|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VietinBank >> Tom thích mùi dầu gió. >> mã OTP là 123456|ASK reason=never_store_otp
+14-0429|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng VietinBank >> Tom cù lét Mary. >> bot ơi mai 6 rưỡi sáng nhắc ra VietinBank làm thẻ|REMINDER_ADD date=2026-12-17 time=06:30
+14-0430|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|nối ngân hàng ACB >> Có tất cả bao nhiêu người ở Việt Nam >> ACB mấy giờ đóng cửa|NONE
+14-0431|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|nối ngân hàng VietinBank >> Tôi cảm thấy thoải mái. >> Hạnh làm ở VietinBank|NONE
+14-0432|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nối ngân hàng BIDV >> Chúng tôi là những người có sức ảnh hưởng. >> lai suat gui tiet kiem bao nhieu|NONE
+14-0433|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|nối ngân hàng TPBank >> Tom là người gây ra tai nạn. >> phi the 20k|EXPENSE_ADD label=phí thẻ amount=20000
+14-0434|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|nối ngân hàng VietinBank >> bàn tay vô hình là gì? >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0435|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> Tôi chỉ sở hữu một mảnh đất nhỏ trong làng. >> an toàn không|BANK_HELP topic=privacy
+14-0436|Nối và ngắt|tự soạn + wildchat|cất riêng|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> tại sao lại chọn R&D nghiên cứu và phát triển sản phẩm làm vị trí việc làm mong muốn >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0437|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> Chúng tôi đang chờ mặt trời mọc. >> mật khẩu là abc123|ASK reason=never_send_password
+14-0438|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|muốn bot tự biết khi tài khoản VietinBank có biến động >> Tôi đói quá rồi! >> ê mất phí không|BANK_HELP topic=price
+14-0439|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> Anh ta sống một mình. >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0440|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> kiểm tra số nguyên n có phải tổng của 2 số chính phương không ngôn ngữ C >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0441|Nối và ngắt|tự soạn + tatoeba|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> Tôi muốn là Picasso. >> ngắt kết nối >> u ngat di|BANK_DISCONNECT
+14-0442|Nối và ngắt|tự soạn + tatoeba|cất riêng|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> Em gái tôi hay khóc. >> thêm VPBank nữa|BANK_CONNECT bank=VPBank
+14-0443|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> Mọi người đều hài lòng. >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0444|Nối và ngắt|tự soạn + wildchat|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> Theory of reasoned action là gì trong marketing? >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0445|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản Sacombank có biến động >> Chúng tôi biết anh ấy. >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0446|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> Tôi dùng cái đó. >> đang nối những ngân hàng nào|BANK_STATUS
+14-0447|Nối và ngắt|tự soạn + tatoeba|mở|thêm từ đệm|muốn bot tự biết khi tài khoản VPBank có biến động >> Họ đã lấy nhau, khi họ còn rất trẻ. >> bot ơi lâu rồi không thấy báo gì|BANK_STATUS
+14-0448|Nối và ngắt|tự soạn + wildchat|mở|không dấu|muốn bot tự biết khi tài khoản MB có biến động >> Động cơ diện có bao nhiêu loại? >> cho tu ghi luon khoi hoi|ASK action=BANK_AUTO_ACCEPT
+14-0449|Nối và ngắt|tự soạn + tatoeba|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> Họ nên biết nó chứ. >> thôi mình nhập tay|BANK_CANCEL
+14-0450|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|nối ngân hàng Vietcombank >> Cô ta giả bộ yểu điệu thục nữ. >> ăn trưa 45 nghìn nha|EXPENSE_ADD amount=45000
+14-0451|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 25k CGV >> mua sắm|BANK_EVENT_ACCEPT category=mua sắm amount=25000
+14-0452|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 35k SHOPEE >> ghi di|BANK_EVENT_ACCEPT amount=35000
+14-0453|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 50k XANH SM >> ghi vào đi lại|BANK_EVENT_ACCEPT category=đi lại amount=50000
+14-0454|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 25k SHOPEE >> bỏ qua|BANK_EVENT_SKIP
+14-0455|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 100k EVN HANOI >> bot ơi cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0456|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 80k EVN HANOI >> ê mua giùm Yến|BANK_EVENT_AS_DEBT person=Yến amount=80000
+14-0457|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 50k HIGHLANDS >> trả nợ Quân đó|BANK_EVENT_AS_DEBT_PAYMENT person=Quân amount=50000
+14-0458|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 30 ngàn PHARMACITY >> minh chuyen qua vi kia thoi|BANK_EVENT_AS_TRANSFER
+14-0459|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 65k CGV >> khoan gi day|BANK_EVENT_EXPLAIN
+14-0460|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 100k CGV >> minh dau co mua|BANK_HELP topic=unknown_transaction
+14-0461|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 80k SHOPEE >> từ giờ SHOPEE cứ ghi sức khỏe|BANK_RULE merchant=SHOPEE category=sức khỏe
+14-0462|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 35k PHARMACITY >> để tối xem|BANK_EVENT_LATER
+14-0463|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn CGV >> chia đôi với Phong|BANK_EVENT_SPLIT person=Phong
+14-0464|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 35k CGV >> đi lại >> a an uong moi dung|EXPENSE_CATEGORY category=ăn uống
+14-0465|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 50k XANH SM >> ghi đi >> xoa khoan do|EXPENSE_DELETE
+14-0466|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 100k XANH SM >> con may khoan chua duyet|BANK_EVENT_PENDING
+14-0467|Tiền vào|tự soạn|mở|chuẩn|~Vietcombank cộng 90k từ Minh >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Minh amount=90000
+14-0468|Tiền vào|tự soạn|cất riêng|không dấu|~TPBank cộng 15k từ Hoa >> tien luong|BANK_EVENT_ACCEPT income=true source=lương amount=15000
+14-0469|Tiền vào|tự soạn|mở|chuẩn|~Sacombank cộng 90k từ Yến >> Yến gửi nhờ giữ hộ|ASK
+14-0470|Tiền vào|tự soạn|mở|không dấu|~TPBank cộng 120k từ Hùng >> tien gop tiec|BANK_EVENT_ACCEPT income=true amount=120000
+14-0471|Tiền vào|tự soạn|cất riêng|chuẩn|~BIDV cộng 120k từ Hạnh >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Hạnh amount=120000
+14-0472|Tiền vào|tự soạn|mở|chuẩn|~BIDV cộng 250.000đ từ Phong >> bỏ qua đi|BANK_EVENT_SKIP
+14-0473|Tiền vào|tự soạn|mở|chuẩn|~Sacombank cộng 3tr5 từ Linh >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0474|Tiền vào|tự soạn|mở|chuẩn|~VPBank cộng 3tr5 từ Mai >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0475|Tiền vào|tự soạn|mở|viết tắt|~TPBank cộng 1tr2 từ Hoa >> Hoa còn nợ bn|DEBT_QUERY person=Hoa
+14-0476|Tiền vào|tự soạn|mở|không dấu|~Sacombank cộng 250.000đ từ Hoa >> no tra no do >> còn thiếu bao nhiêu|DEBT_QUERY person=Hoa
+14-0477|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> an toàn không|BANK_HELP topic=privacy
+14-0478|Nối và ngắt|tự soạn|cất riêng|không dấu|nối ngân hàng VPBank >> co can mat khau khong|BANK_HELP topic=no_password
+14-0479|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> mật khẩu là abc123|ASK reason=never_send_password
+14-0480|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng TPBank >> ừm mất phí không|BANK_HELP topic=price
+14-0481|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng Vietcombank >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0482|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0483|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng VPBank >> ngắt kết nối nhe >> ừ ngắt đi|BANK_DISCONNECT
+14-0484|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng MB >> thêm TPBank nữa|BANK_CONNECT bank=TPBank
+14-0485|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng MB >> chi theo doi tien ra|BANK_SET direction=out
+14-0486|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng VPBank >> khoản dưới 20k khỏi báo nhe|BANK_SET min=20000
+14-0487|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VPBank >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0488|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VPBank >> đang nối những ngân hàng nào|BANK_STATUS
+14-0489|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0490|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0491|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng ACB >> thôi mình nhập tay|BANK_CANCEL
+14-0492|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng MB >> an trua 25k|EXPENSE_ADD amount=25000
+14-0493|Dễ nhầm|tự soạn|mở|thêm từ đệm|~Vietcombank trừ 80k nội dung HIGHLANDS >> ê mã OTP là 123456|ASK reason=never_store_otp
+14-0494|Dễ nhầm|tự soạn|mở|không dấu|~Vietcombank trừ 50k nội dung XANH SM >> mai 8h sang nhac ra Vietcombank lam the|REMINDER_ADD date=2026-12-17 time=08:00
+14-0495|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 65k nội dung EVN HANOI >> VPBank mấy giờ đóng cửa|NONE
+14-0496|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 100k nội dung GRAB >> Phong làm ở VPBank|NONE
+14-0497|Dễ nhầm|tự soạn|mở|không dấu|~Sacombank trừ 70k nội dung WINMART >> lai suat gui tiet kiem bao nhieu|NONE
+14-0498|Dễ nhầm|tự soạn|mở|chuẩn|~Sacombank trừ 70k nội dung SHOPEE >> phí thẻ 80k|EXPENSE_ADD label=phí thẻ amount=80000
+14-0499|Dễ nhầm|tự soạn|cất riêng|chuẩn|~VPBank trừ 30 ngàn nội dung SHOPEE >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0500|Có giao dịch mới|tự soạn|mở|chuẩn|~Sacombank trừ 45 nghìn nội dung SHOPEE >> ăn uống|BANK_EVENT_ACCEPT category=ăn uống amount=45000
+14-0501|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~BIDV trừ 35k nội dung XANH SM >> ghi đi|BANK_EVENT_ACCEPT amount=35000
+14-0502|Có giao dịch mới|tự soạn|mở|chuẩn|~VietinBank trừ 80k nội dung EVN HANOI >> ghi vào sức khỏe|BANK_EVENT_ACCEPT category=sức khỏe amount=80000
+14-0503|Có giao dịch mới|tự soạn|mở|không dấu|~MB trừ 50k nội dung XANH SM >> bo qua|BANK_EVENT_SKIP
+14-0504|Có giao dịch mới|tự soạn|mở|chuẩn|~VPBank trừ 45 nghìn nội dung HIGHLANDS >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0505|Có giao dịch mới|tự soạn|mở|chuẩn|~TPBank trừ 25k nội dung CGV >> mua giùm Quân|BANK_EVENT_AS_DEBT person=Quân amount=25000
+14-0506|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~MB trừ 65k nội dung PHARMACITY >> trả nợ Linh đó|BANK_EVENT_AS_DEBT_PAYMENT person=Linh amount=65000
+14-0507|Có giao dịch mới|tự soạn|mở|chuẩn|~ACB trừ 50k nội dung PHARMACITY >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0508|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~Sacombank trừ 80k nội dung CGV >> ê khoản gì đây|BANK_EVENT_EXPLAIN
+14-0509|Có giao dịch mới|tự soạn|mở|chuẩn|~Sacombank trừ 100k nội dung HIGHLANDS >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-0510|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~TPBank trừ 70k nội dung HIGHLANDS >> từ giờ HIGHLANDS cứ ghi ăn uống|BANK_RULE merchant=HIGHLANDS category=ăn uống
+14-0511|Có giao dịch mới|tự soạn|mở|chuẩn|~VietinBank trừ 20k nội dung XANH SM >> để tối xem|BANK_EVENT_LATER
+14-0512|Có giao dịch mới|tự soạn|mở|không dấu|~BIDV trừ 25k nội dung WINMART >> chia doi voi Dung|BANK_EVENT_SPLIT person=Dũng
+14-0513|Có giao dịch mới|tự soạn|mở|không dấu|~MB trừ 25k nội dung WINMART >> sức khỏe >> a di lai moi dung|EXPENSE_CATEGORY category=đi lại
+14-0514|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~VietinBank trừ 80k nội dung HIGHLANDS >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-0515|Có giao dịch mới|tự soạn|mở|chuẩn|~BIDV trừ 80k nội dung SHOPEE >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0516|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 120k nội dung Bình chuyển tiền >> no tra no do|BANK_EVENT_AS_DEBT_PAYMENT person=Bình amount=120000
+14-0517|Tiền vào|tự soạn|cất riêng|không dấu|~tài khoản nhận 500k nội dung Dũng chuyển tiền >> tien luong|BANK_EVENT_ACCEPT income=true source=lương amount=500000
+14-0518|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 180k nội dung Hoa chuyển tiền >> ê Hoa gửi nhờ giữ hộ|ASK
+14-0519|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 250.000đ nội dung Tuấn chuyển tiền >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=250000
+14-0520|Tiền vào|tự soạn|cất riêng|không dấu|~tài khoản nhận 180k nội dung Bình chuyển tiền >> chuyen nham, minh phai tra lai|BANK_EVENT_AS_OWE person=Bình amount=180000
+14-0521|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 2 triệu nội dung Mai chuyển tiền >> ừm bỏ qua đi|BANK_EVENT_SKIP
+14-0522|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 180k nội dung Hạnh chuyển tiền >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0523|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 75 ngàn nội dung Dũng chuyển tiền >> cua ai vay|BANK_EVENT_EXPLAIN
+14-0524|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 50k nội dung Lan chuyển tiền >> ê Lan còn nợ bao nhiêu|DEBT_QUERY person=Lan
+14-0525|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 75 ngàn nội dung Thảo chuyển tiền >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Thảo
+14-0526|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch MB giùm mình >> an toàn không|BANK_HELP topic=privacy
+14-0527|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|tự ghi giao dịch Sacombank giùm mình >> à có cần mật khẩu không|BANK_HELP topic=no_password
+14-0528|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch MB giùm mình >> mật khẩu là abc123|ASK reason=never_send_password
+14-0529|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch MB giùm mình >> mat phi khong|BANK_HELP topic=price
+14-0530|Nối và ngắt|tự soạn|cất riêng|không dấu|tự ghi giao dịch VietinBank giùm mình >> co rut tien cua minh duoc khong|BANK_HELP topic=read_only
+14-0531|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch VietinBank giùm mình >> này ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0532|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0533|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch VietinBank giùm mình >> thêm Sacombank nữa|BANK_CONNECT bank=Sacombank
+14-0534|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0535|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VPBank giùm mình >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0536|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch ACB giùm mình >> ban dem gom lai sang bao|BANK_SET quiet=true
+14-0537|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> đang nối những ngân hàng nào|BANK_STATUS
+14-0538|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0539|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch Vietcombank giùm mình >> bot ơi cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0540|Nối và ngắt|tự soạn|mở|viết tắt|tự ghi giao dịch MB giùm mình >> thôi mk nhập tay|BANK_CANCEL
+14-0541|Dễ nhầm|tự soạn|mở|chuẩn|~TPBank trừ 50k nội dung XANH SM >> ăn trưa 100k|EXPENSE_ADD amount=100000
+14-0542|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> mã OTP là 123456|ASK reason=never_store_otp
+14-0543|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng ACB >> mai 2h chieu nhac ra ACB lam the|REMINDER_ADD date=2026-12-17 time=14:00
+14-0544|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> TPBank mấy giờ đóng cửa|NONE
+14-0545|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng ACB >> Linh lam o ACB|NONE
+14-0546|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng BIDV >> lai suat gui tiet kiem bao nhieu|NONE
+14-0547|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng MB >> phí thẻ 20k|EXPENSE_ADD label=phí thẻ amount=20000
+14-0548|Dễ nhầm|tự soạn|cất riêng|chuẩn|nối ngân hàng BIDV >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0549|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −30 ngàn WINMART >> sức khỏe|BANK_EVENT_ACCEPT category=sức khỏe amount=30000
+14-0550|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~biến động: −25k PHARMACITY >> này ghi đi|BANK_EVENT_ACCEPT amount=25000
+14-0551|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −25k XANH SM >> ghi vào giải trí|BANK_EVENT_ACCEPT category=giải trí amount=25000
+14-0552|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −80k EVN HANOI >> bỏ qua|BANK_EVENT_SKIP
+14-0553|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~biến động: −65k PHARMACITY >> ê cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0554|Có giao dịch mới|tự soạn|mở|không dấu|~biến động: −45 nghìn XANH SM >> mua gium Hoa|BANK_EVENT_AS_DEBT person=Hoa amount=45000
+14-0555|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −65k WINMART >> trả nợ Hùng đó|BANK_EVENT_AS_DEBT_PAYMENT person=Hùng amount=65000
+14-0556|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −20k GRAB >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0557|Có giao dịch mới|tự soạn|mở|viết tắt|~biến động: −30 ngàn WINMART >> khoản j đây|BANK_EVENT_EXPLAIN
+14-0558|Có giao dịch mới|tự soạn|mở|không dấu|~biến động: −20k PHARMACITY >> minh dau co mua|BANK_HELP topic=unknown_transaction
+14-0559|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~biến động: −20k CGV >> từ giờ CGV cứ ghi hóa đơn nhe|BANK_RULE merchant=CGV category=hóa đơn
+14-0560|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −30 ngàn EVN HANOI >> để tối xem|BANK_EVENT_LATER
+14-0561|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −80k EVN HANOI >> chia đôi với Trang|BANK_EVENT_SPLIT person=Trang
+14-0562|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −35k HIGHLANDS >> đi lại >> à hóa đơn mới đúng|EXPENSE_CATEGORY category=hóa đơn
+14-0563|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −25k SHOPEE >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-0564|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −65k HIGHLANDS >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0565|Tiền vào|tự soạn|mở|không dấu|~vừa nhận 75 ngàn, người gửi Bình >> no tra no do|BANK_EVENT_AS_DEBT_PAYMENT person=Bình amount=75000
+14-0566|Tiền vào|tự soạn|cất riêng|chuẩn|~vừa nhận 15k, người gửi Trang >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=15000
+14-0567|Tiền vào|tự soạn|mở|thêm từ đệm|~vừa nhận 1 củ, người gửi Minh >> ừm Minh gửi nhờ giữ hộ|ASK
+14-0568|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 90k, người gửi Minh >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=90000
+14-0569|Tiền vào|tự soạn|cất riêng|thêm từ đệm|~vừa nhận 75 ngàn, người gửi Minh >> ê chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Minh amount=75000
+14-0570|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 2 triệu, người gửi Lan >> bỏ qua đi|BANK_EVENT_SKIP
+14-0571|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 200 nghìn, người gửi Thảo >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0572|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 60 nghìn, người gửi Minh >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0573|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 180k, người gửi Bình >> Bình còn nợ bao nhiêu|DEBT_QUERY person=Bình
+14-0574|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 2 triệu, người gửi Sơn >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Sơn
+14-0575|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Sacombank có biến động >> an toàn không|BANK_HELP topic=privacy
+14-0576|Nối và ngắt|tự soạn|cất riêng|chuẩn|muốn bot tự biết khi tài khoản TPBank có biến động >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0577|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> mật khẩu là abc123|ASK reason=never_send_password
+14-0578|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> mất phí không|BANK_HELP topic=price
+14-0579|Nối và ngắt|tự soạn|cất riêng|không dấu|muốn bot tự biết khi tài khoản Sacombank có biến động >> co rut tien cua minh duoc khong|BANK_HELP topic=read_only
+14-0580|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0581|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0582|Nối và ngắt|tự soạn|cất riêng|chuẩn|muốn bot tự biết khi tài khoản MB có biến động >> thêm BIDV nữa|BANK_CONNECT bank=BIDV
+14-0583|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản Sacombank có biến động >> chi theo doi tien ra|BANK_SET direction=out
+14-0584|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản TPBank có biến động >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0585|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản BIDV có biến động >> ban dem gom lai sang bao|BANK_SET quiet=true
+14-0586|Nối và ngắt|tự soạn|mở|viết tắt|muốn bot tự biết khi tài khoản VietinBank có biến động >> đang nối nhg ngân hàng nào|BANK_STATUS
+14-0587|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0588|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0589|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> thôi mình nhập tay|BANK_CANCEL
+14-0590|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng VPBank >> ăn trưa 80k|EXPENSE_ADD amount=80000
+14-0591|Dễ nhầm|tự soạn|mở|chuẩn|~Vietcombank trừ 35k nội dung EVN HANOI >> mã OTP là 123456|ASK reason=never_store_otp
+14-0592|Dễ nhầm|tự soạn|mở|thêm từ đệm|~VPBank trừ 30 ngàn nội dung WINMART >> mai 15h nhắc ra VPBank làm thẻ nhe|REMINDER_ADD date=2026-12-17 time=15:00
+14-0593|Dễ nhầm|tự soạn|mở|chuẩn|~BIDV trừ 45 nghìn nội dung SHOPEE >> BIDV mấy giờ đóng cửa|NONE
+14-0594|Dễ nhầm|tự soạn|mở|chuẩn|~MB trừ 80k nội dung PHARMACITY >> Quân làm ở MB|NONE
+14-0595|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 45 nghìn nội dung XANH SM >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0596|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 45 nghìn nội dung CGV >> phí thẻ 100k|EXPENSE_ADD label=phí thẻ amount=100000
+14-0597|Dễ nhầm|tự soạn|cất riêng|chuẩn|~VPBank trừ 30 ngàn nội dung EVN HANOI >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0598|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 20k tại CGV, chờ duyệt >> di lai|BANK_EVENT_ACCEPT category=đi lại amount=20000
+14-0599|Có giao dịch mới|tự soạn|cất riêng|không dấu|~vừa có khoản ra 25k tại SHOPEE, chờ duyệt >> ghi di|BANK_EVENT_ACCEPT amount=25000
+14-0600|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~vừa có khoản ra 25k tại XANH SM, chờ duyệt >> ghi vào mua sắm nhá|BANK_EVENT_ACCEPT category=mua sắm amount=25000
+14-0601|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~vừa có khoản ra 30 ngàn tại HIGHLANDS, chờ duyệt >> à bỏ qua|BANK_EVENT_SKIP
+14-0602|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 25k tại GRAB, chờ duyệt >> cai nay ghi roi|BANK_EVENT_SKIP reason=duplicate
+14-0603|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 45 nghìn tại HIGHLANDS, chờ duyệt >> mua giùm Bình|BANK_EVENT_AS_DEBT person=Bình amount=45000
+14-0604|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~vừa có khoản ra 25k tại GRAB, chờ duyệt >> trả nợ Hùng đó nhé|BANK_EVENT_AS_DEBT_PAYMENT person=Hùng amount=25000
+14-0605|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 45 nghìn tại SHOPEE, chờ duyệt >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0606|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 30 ngàn tại HIGHLANDS, chờ duyệt >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-0607|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 80k tại CGV, chờ duyệt >> minh dau co mua|BANK_HELP topic=unknown_transaction
+14-0608|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 65k tại EVN HANOI, chờ duyệt >> từ giờ EVN HANOI cứ ghi hóa đơn|BANK_RULE merchant=EVN HANOI category=hóa đơn
+14-0609|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 100k tại SHOPEE, chờ duyệt >> để tối xem|BANK_EVENT_LATER
+14-0610|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 35k tại CGV, chờ duyệt >> chia đôi với Hoa|BANK_EVENT_SPLIT person=Hoa
+14-0611|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 20k tại HIGHLANDS, chờ duyệt >> ăn uống >> a suc khoe moi dung|EXPENSE_CATEGORY category=sức khỏe
+14-0612|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 25k tại XANH SM, chờ duyệt >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-0613|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 100k tại HIGHLANDS, chờ duyệt >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0614|Tiền vào|tự soạn|mở|chuẩn|~VietinBank cộng 2 triệu từ Hoa >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Hoa amount=2000000
+14-0615|Tiền vào|tự soạn|cất riêng|không dấu|~BIDV cộng 2 triệu từ Hùng >> tien luong|BANK_EVENT_ACCEPT income=true source=lương amount=2000000
+14-0616|Tiền vào|tự soạn|mở|chuẩn|~Sacombank cộng 35k từ Hùng >> Hùng gửi nhờ giữ hộ|ASK
+14-0617|Tiền vào|tự soạn|mở|chuẩn|~Sacombank cộng 120k từ Phong >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=120000
+14-0618|Tiền vào|tự soạn|cất riêng|chuẩn|~ACB cộng 2 triệu từ Khoa >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Khoa amount=2000000
+14-0619|Tiền vào|tự soạn|mở|chuẩn|~Vietcombank cộng 120k từ Trang >> bỏ qua đi|BANK_EVENT_SKIP
+14-0620|Tiền vào|tự soạn|mở|chuẩn|~TPBank cộng 250.000đ từ Sơn >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0621|Tiền vào|tự soạn|mở|chuẩn|~TPBank cộng 75 ngàn từ Sơn >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0622|Tiền vào|tự soạn|mở|chuẩn|~ACB cộng 1tr2 từ Vy >> Vy còn nợ bao nhiêu|DEBT_QUERY person=Vy
+14-0623|Tiền vào|tự soạn|mở|chuẩn|~MB cộng 2 triệu từ Ngọc >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Ngọc
+14-0624|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> an toàn không|BANK_HELP topic=privacy
+14-0625|Nối và ngắt|tự soạn|cất riêng|không dấu|nối ngân hàng VietinBank >> co can mat khau khong|BANK_HELP topic=no_password
+14-0626|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Sacombank >> mật khẩu là abc123|ASK reason=never_send_password
+14-0627|Nối và ngắt|tự soạn|mở|viết tắt|nối ngân hàng BIDV >> mất phí ko|BANK_HELP topic=price
+14-0628|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch VPBank giùm mình >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0629|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng TPBank >> ngat ket noi|ASK action=BANK_DISCONNECT
+14-0630|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng MB >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0631|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|nối ngân hàng ACB >> thêm BIDV nữa nghen|BANK_CONNECT bank=BIDV
+14-0632|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch ACB giùm mình >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0633|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng MB >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0634|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng ACB >> ban đêm gom lại sáng báo nha|BANK_SET quiet=true
+14-0635|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> đang nối những ngân hàng nào|BANK_STATUS
+14-0636|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0637|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0638|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng TPBank >> thoi minh nhap tay|BANK_CANCEL
+14-0639|Dễ nhầm|tự soạn|mở|không dấu|~BIDV trừ 80k nội dung XANH SM >> an trua 65k|EXPENSE_ADD amount=65000
+14-0640|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng VietinBank >> ma OTP la 123456|ASK reason=never_store_otp
+14-0641|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> mai 6 rưỡi sáng nhắc ra BIDV làm thẻ|REMINDER_ADD date=2026-12-17 time=06:30
+14-0642|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> VietinBank mấy giờ đóng cửa|NONE
+14-0643|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> Sơn làm ở Vietcombank|NONE
+14-0644|Dễ nhầm|tự soạn|mở|viết tắt|nối ngân hàng VietinBank >> lãi suất gửi tiết kiệm bn|NONE
+14-0645|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng ACB >> phí thẻ 25k|EXPENSE_ADD label=phí thẻ amount=25000
+14-0646|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|nối ngân hàng ACB >> bot ơi bên ngân hàng gọi hoài phiền quá|NONE
+14-0647|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 45 nghìn PHARMACITY >> mua sam|BANK_EVENT_ACCEPT category=mua sắm amount=45000
+14-0648|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 70k GRAB >> ghi đi|BANK_EVENT_ACCEPT amount=70000
+14-0649|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 20k XANH SM >> ghi vao an uong|BANK_EVENT_ACCEPT category=ăn uống amount=20000
+14-0650|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 45 nghìn SHOPEE >> bỏ qua nhé|BANK_EVENT_SKIP
+14-0651|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 45 nghìn HIGHLANDS >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0652|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 30 ngàn SHOPEE >> mua gium Hoa|BANK_EVENT_AS_DEBT person=Hoa amount=30000
+14-0653|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~ngân hàng báo ra 20k SHOPEE >> trả nợ Quân đó nhé|BANK_EVENT_AS_DEBT_PAYMENT person=Quân amount=20000
+14-0654|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 20k EVN HANOI >> này mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0655|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 30 ngàn WINMART >> khoan gi day|BANK_EVENT_EXPLAIN
+14-0656|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 50k XANH SM >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-0657|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 65k CGV >> tu gio CGV cu ghi an uong|BANK_RULE merchant=CGV category=ăn uống
+14-0658|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 25k WINMART >> de toi xem|BANK_EVENT_LATER
+14-0659|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 20k SHOPEE >> chia đôi với Mai|BANK_EVENT_SPLIT person=Mai
+14-0660|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 100k WINMART >> ăn uống nhé >> à sức khỏe mới đúng|EXPENSE_CATEGORY category=sức khỏe
+14-0661|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 70k PHARMACITY >> ghi đi >> xoa khoan do|EXPENSE_DELETE
+14-0662|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 80k WINMART >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0663|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 75 ngàn nội dung Hùng chuyển tiền >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Hùng amount=75000
+14-0664|Tiền vào|tự soạn|cất riêng|chuẩn|~tài khoản nhận 15k nội dung Lan chuyển tiền >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=15000
+14-0665|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 50k nội dung Hạnh chuyển tiền >> Hạnh gửi nhờ giữ hộ|ASK
+14-0666|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 120k nội dung Nam chuyển tiền >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=120000
+14-0667|Tiền vào|tự soạn|cất riêng|viết tắt|~tài khoản nhận 120k nội dung Thảo chuyển tiền >> chuyển nhầm, mk phải trả lại|BANK_EVENT_AS_OWE person=Thảo amount=120000
+14-0668|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 2 triệu nội dung Tuấn chuyển tiền >> bo qua di|BANK_EVENT_SKIP
+14-0669|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 500k nội dung Quân chuyển tiền >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0670|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 50k nội dung Vy chuyển tiền >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0671|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 500k nội dung Linh chuyển tiền >> ừm Linh còn nợ bao nhiêu|DEBT_QUERY person=Linh
+14-0672|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 90k nội dung Linh chuyển tiền >> ê nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Linh
+14-0673|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch Vietcombank giùm mình >> an toan khong|BANK_HELP topic=privacy
+14-0674|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|tự ghi giao dịch ACB giùm mình >> bot ơi có cần mật khẩu không|BANK_HELP topic=no_password
+14-0675|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> mật khẩu là abc123|ASK reason=never_send_password
+14-0676|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch ACB giùm mình >> bot ơi mất phí không|BANK_HELP topic=price
+14-0677|Nối và ngắt|tự soạn|cất riêng|không dấu|tự ghi giao dịch ACB giùm mình >> co rut tien cua minh duoc khong|BANK_HELP topic=read_only
+14-0678|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản TPBank có biến động >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0679|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0680|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch Sacombank giùm mình >> thêm BIDV nữa|BANK_CONNECT bank=BIDV
+14-0681|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch VPBank giùm mình >> chi theo doi tien ra|BANK_SET direction=out
+14-0682|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch BIDV giùm mình >> khoan duoi 20k khoi bao|BANK_SET min=20000
+14-0683|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch BIDV giùm mình >> ban dem gom lai sang bao|BANK_SET quiet=true
+14-0684|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch VPBank giùm mình >> dang noi nhung ngan hang nao|BANK_STATUS
+14-0685|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch Sacombank giùm mình >> bot ơi lâu rồi không thấy báo gì|BANK_STATUS
+14-0686|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch MB giùm mình >> ừm cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0687|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch ACB giùm mình >> thôi mình nhập tay|BANK_CANCEL
+14-0688|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Sacombank >> ăn trưa 20k|EXPENSE_ADD amount=20000
+14-0689|Dễ nhầm|tự soạn|mở|thêm từ đệm|~VietinBank trừ 100k nội dung WINMART >> ờ mã OTP là 123456|ASK reason=never_store_otp
+14-0690|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 25k nội dung EVN HANOI >> mai 15h nhắc ra VPBank làm thẻ|REMINDER_ADD date=2026-12-17 time=15:00
+14-0691|Dễ nhầm|tự soạn|mở|thêm từ đệm|~Vietcombank trừ 65k nội dung EVN HANOI >> này Vietcombank mấy giờ đóng cửa|NONE
+14-0692|Dễ nhầm|tự soạn|mở|chuẩn|~BIDV trừ 100k nội dung CGV >> Dũng làm ở BIDV|NONE
+14-0693|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 65k nội dung HIGHLANDS >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0694|Dễ nhầm|tự soạn|mở|không dấu|~VietinBank trừ 30 ngàn nội dung GRAB >> phi the 80k|EXPENSE_ADD label=phí thẻ amount=80000
+14-0695|Dễ nhầm|tự soạn|cất riêng|chuẩn|~TPBank trừ 25k nội dung EVN HANOI >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0696|Có giao dịch mới|tự soạn|mở|không dấu|~MB trừ 30 ngàn nội dung HIGHLANDS >> an uong|BANK_EVENT_ACCEPT category=ăn uống amount=30000
+14-0697|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~Vietcombank trừ 45 nghìn nội dung PHARMACITY >> ghi đi|BANK_EVENT_ACCEPT amount=45000
+14-0698|Có giao dịch mới|tự soạn|mở|chuẩn|~Sacombank trừ 25k nội dung WINMART >> ghi vào hóa đơn|BANK_EVENT_ACCEPT category=hóa đơn amount=25000
+14-0699|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~VPBank trừ 20k nội dung HIGHLANDS >> bỏ qua giúp mình|BANK_EVENT_SKIP
+14-0700|Có giao dịch mới|tự soạn|mở|không dấu|~ACB trừ 20k nội dung SHOPEE >> cai nay ghi roi|BANK_EVENT_SKIP reason=duplicate
+14-0701|Có giao dịch mới|tự soạn|mở|chuẩn|~TPBank trừ 45 nghìn nội dung SHOPEE >> mua giùm Sơn|BANK_EVENT_AS_DEBT person=Sơn amount=45000
+14-0702|Có giao dịch mới|tự soạn|cất riêng|không dấu|~TPBank trừ 25k nội dung HIGHLANDS >> tra no Vy do|BANK_EVENT_AS_DEBT_PAYMENT person=Vy amount=25000
+14-0703|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~Sacombank trừ 50k nội dung CGV >> à mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0704|Có giao dịch mới|tự soạn|mở|chuẩn|~MB trừ 100k nội dung GRAB >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-0705|Có giao dịch mới|tự soạn|mở|chuẩn|~Sacombank trừ 25k nội dung SHOPEE >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-0706|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~VPBank trừ 80k nội dung WINMART >> từ giờ WINMART cứ ghi mua sắm|BANK_RULE merchant=WINMART category=mua sắm
+14-0707|Có giao dịch mới|tự soạn|mở|không dấu|~MB trừ 100k nội dung HIGHLANDS >> de toi xem|BANK_EVENT_LATER
+14-0708|Có giao dịch mới|tự soạn|mở|chuẩn|~TPBank trừ 70k nội dung EVN HANOI >> chia đôi với Bình|BANK_EVENT_SPLIT person=Bình
+14-0709|Có giao dịch mới|tự soạn|mở|chuẩn|~ACB trừ 65k nội dung SHOPEE >> ăn uống >> à hóa đơn mới đúng|EXPENSE_CATEGORY category=hóa đơn
+14-0710|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ACB trừ 35k nội dung XANH SM >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-0711|Có giao dịch mới|tự soạn|mở|chuẩn|~MB trừ 65k nội dung GRAB >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0712|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 60 nghìn, người gửi Bình >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Bình amount=60000
+14-0713|Tiền vào|tự soạn|cất riêng|thêm từ đệm|~vừa nhận 180k, người gửi Hùng >> ờ tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=180000
+14-0714|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 120k, người gửi Minh >> Minh gửi nhờ giữ hộ|ASK
+14-0715|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 450k, người gửi Tuấn >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=450000
+14-0716|Tiền vào|tự soạn|cất riêng|chuẩn|~vừa nhận 90k, người gửi Minh >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Minh amount=90000
+14-0717|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 15k, người gửi Linh >> bỏ qua đi|BANK_EVENT_SKIP
+14-0718|Tiền vào|tự soạn|mở|thêm từ đệm|~vừa nhận 450k, người gửi Vy >> hoàn tiền đơn hàng nhé|BANK_EVENT_AS_REFUND
+14-0719|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 35k, người gửi Linh >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0720|Tiền vào|tự soạn|mở|thêm từ đệm|~vừa nhận 3tr5, người gửi Hoa >> ừm Hoa còn nợ bao nhiêu|DEBT_QUERY person=Hoa
+14-0721|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 50k, người gửi Tuấn >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Tuấn
+14-0722|Nối và ngắt|tự soạn|mở|thêm từ đệm|muốn bot tự biết khi tài khoản VietinBank có biến động >> ừm an toàn không|BANK_HELP topic=privacy
+14-0723|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|muốn bot tự biết khi tài khoản VietinBank có biến động >> ê có cần mật khẩu không|BANK_HELP topic=no_password
+14-0724|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> mật khẩu là abc123|ASK reason=never_send_password
+14-0725|Nối và ngắt|tự soạn|mở|viết tắt|muốn bot tự biết khi tài khoản TPBank có biến động >> mất phí ko|BANK_HELP topic=price
+14-0726|Nối và ngắt|tự soạn|cất riêng|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0727|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản MB có biến động >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0728|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản TPBank có biến động >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0729|Nối và ngắt|tự soạn|cất riêng|chuẩn|muốn bot tự biết khi tài khoản MB có biến động >> thêm Sacombank nữa|BANK_CONNECT bank=Sacombank
+14-0730|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản VietinBank có biến động >> chi theo doi tien ra|BANK_SET direction=out
+14-0731|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Sacombank có biến động >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0732|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản TPBank có biến động >> ban dem gom lai sang bao|BANK_SET quiet=true
+14-0733|Nối và ngắt|tự soạn|mở|thêm từ đệm|muốn bot tự biết khi tài khoản Vietcombank có biến động >> bot ơi đang nối những ngân hàng nào|BANK_STATUS
+14-0734|Nối và ngắt|tự soạn|mở|thêm từ đệm|muốn bot tự biết khi tài khoản VietinBank có biến động >> bot ơi lâu rồi không thấy báo gì|BANK_STATUS
+14-0735|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0736|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Sacombank có biến động >> thôi mình nhập tay|BANK_CANCEL
+14-0737|Dễ nhầm|tự soạn|mở|chuẩn|~MB trừ 80k nội dung WINMART >> ăn trưa 100k|EXPENSE_ADD amount=100000
+14-0738|Dễ nhầm|tự soạn|mở|không dấu|~Sacombank trừ 25k nội dung WINMART >> ma OTP la 123456|ASK reason=never_store_otp
+14-0739|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng Sacombank >> mai 8h toi nhac ra Sacombank lam the|REMINDER_ADD date=2026-12-17 time=20:00
+14-0740|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng Vietcombank >> Vietcombank may gio dong cua|NONE
+14-0741|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng Vietcombank >> Khoa lam o Vietcombank|NONE
+14-0742|Dễ nhầm|tự soạn|mở|chuẩn|~ACB trừ 35k nội dung SHOPEE >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0743|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> phí thẻ 30 ngàn|EXPENSE_ADD label=phí thẻ amount=30000
+14-0744|Dễ nhầm|tự soạn|cất riêng|không dấu|nối ngân hàng VPBank >> ben ngan hang goi hoai phien qua|NONE
+14-0745|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −50k PHARMACITY >> giải trí|BANK_EVENT_ACCEPT category=giải trí amount=50000
+14-0746|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −35k PHARMACITY >> ghi đi|BANK_EVENT_ACCEPT amount=35000
+14-0747|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −65k GRAB >> ghi vào hóa đơn|BANK_EVENT_ACCEPT category=hóa đơn amount=65000
+14-0748|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −70k HIGHLANDS >> bỏ qua|BANK_EVENT_SKIP
+14-0749|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −20k GRAB >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0750|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −20k GRAB >> mua giùm Quân|BANK_EVENT_AS_DEBT person=Quân amount=20000
+14-0751|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −20k SHOPEE >> trả nợ Phong đó|BANK_EVENT_AS_DEBT_PAYMENT person=Phong amount=20000
+14-0752|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −20k EVN HANOI >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0753|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −65k PHARMACITY >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-0754|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −100k CGV >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-0755|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −20k GRAB >> từ giờ GRAB cứ ghi mua sắm|BANK_RULE merchant=GRAB category=mua sắm
+14-0756|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −45 nghìn HIGHLANDS >> để tối xem|BANK_EVENT_LATER
+14-0757|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~biến động: −25k GRAB >> à chia đôi với Dũng|BANK_EVENT_SPLIT person=Dũng
+14-0758|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −50k EVN HANOI >> mua sắm >> à giải trí mới đúng|EXPENSE_CATEGORY category=giải trí
+14-0759|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −50k WINMART >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-0760|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −30 ngàn XANH SM >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0761|Tiền vào|tự soạn|mở|thêm từ đệm|~VietinBank cộng 2 triệu từ Yến >> ừm nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Yến amount=2000000
+14-0762|Tiền vào|tự soạn|cất riêng|chuẩn|~ACB cộng 450k từ Khoa >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=450000
+14-0763|Tiền vào|tự soạn|mở|chuẩn|~BIDV cộng 35k từ Bình >> Bình gửi nhờ giữ hộ|ASK
+14-0764|Tiền vào|tự soạn|mở|chuẩn|~VPBank cộng 450k từ Hạnh >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=450000
+14-0765|Tiền vào|tự soạn|cất riêng|viết tắt|~ACB cộng 180k từ Hoa >> chuyển nhầm, mk phải trả lại|BANK_EVENT_AS_OWE person=Hoa amount=180000
+14-0766|Tiền vào|tự soạn|mở|thêm từ đệm|~Vietcombank cộng 60 nghìn từ Ngọc >> bot ơi bỏ qua đi|BANK_EVENT_SKIP
+14-0767|Tiền vào|tự soạn|mở|chuẩn|~VietinBank cộng 50k từ Hạnh >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0768|Tiền vào|tự soạn|mở|không dấu|~VietinBank cộng 450k từ Hoa >> cua ai vay|BANK_EVENT_EXPLAIN
+14-0769|Tiền vào|tự soạn|mở|viết tắt|~VietinBank cộng 75 ngàn từ Dũng >> Dũng còn nợ bn|DEBT_QUERY person=Dũng
+14-0770|Tiền vào|tự soạn|mở|chuẩn|~ACB cộng 1 củ từ Trang >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Trang
+14-0771|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> an toàn không|BANK_HELP topic=privacy
+14-0772|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng BIDV >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0773|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> mật khẩu là abc123|ASK reason=never_send_password
+14-0774|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng ACB >> bot ơi mất phí không|BANK_HELP topic=price
+14-0775|Nối và ngắt|tự soạn|cất riêng|không dấu|nối ngân hàng VPBank >> co rut tien cua minh duoc khong|BANK_HELP topic=read_only
+14-0776|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng MB >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0777|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng Vietcombank >> ngắt kết nối nhé >> ừ ngắt đi|BANK_DISCONNECT
+14-0778|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|nối ngân hàng MB >> này thêm Vietcombank nữa|BANK_CONNECT bank=Vietcombank
+14-0779|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch MB giùm mình >> chi theo doi tien ra|BANK_SET direction=out
+14-0780|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng ACB >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0781|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0782|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> đang nối những ngân hàng nào|BANK_STATUS
+14-0783|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng BIDV >> à lâu rồi không thấy báo gì|BANK_STATUS
+14-0784|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Sacombank >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0785|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch VietinBank giùm mình >> ê thôi mình nhập tay|BANK_CANCEL
+14-0786|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> ăn trưa 100k|EXPENSE_ADD amount=100000
+14-0787|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 35k nội dung GRAB >> mã OTP là 123456|ASK reason=never_store_otp
+14-0788|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 65k nội dung XANH SM >> mai 10 giờ kém 15 nhắc ra VietinBank làm thẻ|REMINDER_ADD date=2026-12-17 time=09:45
+14-0789|Dễ nhầm|tự soạn|mở|chuẩn|~Vietcombank trừ 65k nội dung PHARMACITY >> Vietcombank mấy giờ đóng cửa|NONE
+14-0790|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 80k nội dung SHOPEE >> Quân làm ở VPBank|NONE
+14-0791|Dễ nhầm|tự soạn|mở|không dấu|~VietinBank trừ 65k nội dung CGV >> lai suat gui tiet kiem bao nhieu|NONE
+14-0792|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 45 nghìn nội dung CGV >> phí thẻ 100k|EXPENSE_ADD label=phí thẻ amount=100000
+14-0793|Dễ nhầm|tự soạn|cất riêng|chuẩn|~BIDV trừ 25k nội dung GRAB >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0794|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 25k tại SHOPEE, chờ duyệt >> hoa don|BANK_EVENT_ACCEPT category=hóa đơn amount=25000
+14-0795|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 100k tại CGV, chờ duyệt >> ghi đi|BANK_EVENT_ACCEPT amount=100000
+14-0796|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 25k tại EVN HANOI, chờ duyệt >> ghi vao di lai|BANK_EVENT_ACCEPT category=đi lại amount=25000
+14-0797|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 25k tại XANH SM, chờ duyệt >> bo qua|BANK_EVENT_SKIP
+14-0798|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 100k tại EVN HANOI, chờ duyệt >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0799|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 30 ngàn tại XANH SM, chờ duyệt >> mua giùm Phong|BANK_EVENT_AS_DEBT person=Phong amount=30000
+14-0800|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 65k tại PHARMACITY, chờ duyệt >> trả nợ Vy đó|BANK_EVENT_AS_DEBT_PAYMENT person=Vy amount=65000
+14-0801|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 65k tại EVN HANOI, chờ duyệt >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0802|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 35k tại CGV, chờ duyệt >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-0803|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 100k tại WINMART, chờ duyệt >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-0804|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 30 ngàn tại GRAB, chờ duyệt >> từ giờ GRAB cứ ghi ăn uống|BANK_RULE merchant=GRAB category=ăn uống
+14-0805|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 50k tại SHOPEE, chờ duyệt >> để tối xem|BANK_EVENT_LATER
+14-0806|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 65k tại PHARMACITY, chờ duyệt >> chia đôi với Dũng|BANK_EVENT_SPLIT person=Dũng
+14-0807|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~vừa có khoản ra 50k tại XANH SM, chờ duyệt >> ờ ăn uống >> a hoa don moi dung|EXPENSE_CATEGORY category=hóa đơn
+14-0808|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~vừa có khoản ra 80k tại HIGHLANDS, chờ duyệt >> ghi đi >> xóa khoản đó nhe|EXPENSE_DELETE
+14-0809|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 80k tại PHARMACITY, chờ duyệt >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0810|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 90k nội dung Tuấn chuyển tiền >> no tra no do|BANK_EVENT_AS_DEBT_PAYMENT person=Tuấn amount=90000
+14-0811|Tiền vào|tự soạn|cất riêng|chuẩn|~tài khoản nhận 2 triệu nội dung Minh chuyển tiền >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=2000000
+14-0812|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 60 nghìn nội dung Ngọc chuyển tiền >> Ngọc gửi nhờ giữ hộ|ASK
+14-0813|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 60 nghìn nội dung Vy chuyển tiền >> tien gop tiec|BANK_EVENT_ACCEPT income=true amount=60000
+14-0814|Tiền vào|tự soạn|cất riêng|không dấu|~tài khoản nhận 120k nội dung Quân chuyển tiền >> chuyen nham, minh phai tra lai|BANK_EVENT_AS_OWE person=Quân amount=120000
+14-0815|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 120k nội dung Thảo chuyển tiền >> bỏ qua đi|BANK_EVENT_SKIP
+14-0816|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 60 nghìn nội dung Phong chuyển tiền >> ê hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0817|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 250.000đ nội dung Ngọc chuyển tiền >> cua ai vay|BANK_EVENT_EXPLAIN
+14-0818|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 60 nghìn nội dung Hùng chuyển tiền >> ê Hùng còn nợ bao nhiêu|DEBT_QUERY person=Hùng
+14-0819|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 2 triệu nội dung Khoa chuyển tiền >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Khoa
+14-0820|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> an toàn không|BANK_HELP topic=privacy
+14-0821|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0822|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch ACB giùm mình >> mật khẩu là abc123|ASK reason=never_send_password
+14-0823|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch Sacombank giùm mình >> mất phí không|BANK_HELP topic=price
+14-0824|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0825|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch Vietcombank giùm mình >> ngat ket noi|ASK action=BANK_DISCONNECT
+14-0826|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch VPBank giùm mình >> ngat ket noi >> ừ ngắt đi|BANK_DISCONNECT
+14-0827|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch ACB giùm mình >> thêm VPBank nữa|BANK_CONNECT bank=VPBank
+14-0828|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch Sacombank giùm mình >> chi theo doi tien ra|BANK_SET direction=out
+14-0829|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0830|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch VPBank giùm mình >> ban dem gom lai sang bao|BANK_SET quiet=true
+14-0831|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> đang nối những ngân hàng nào|BANK_STATUS
+14-0832|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản VPBank có biến động >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0833|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch Sacombank giùm mình >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0834|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản MB có biến động >> thôi mình nhập tay|BANK_CANCEL
+14-0835|Dễ nhầm|tự soạn|mở|chuẩn|~Sacombank trừ 35k nội dung CGV >> ăn trưa 45 nghìn|EXPENSE_ADD amount=45000
+14-0836|Dễ nhầm|tự soạn|mở|chuẩn|~ACB trừ 20k nội dung XANH SM >> mã OTP là 123456|ASK reason=never_store_otp
+14-0837|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> mai 8h tối nhắc ra Vietcombank làm thẻ|REMINDER_ADD date=2026-12-17 time=20:00
+14-0838|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> BIDV mấy giờ đóng cửa|NONE
+14-0839|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> Thảo làm ở BIDV|NONE
+14-0840|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0841|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Sacombank >> phí thẻ 25k|EXPENSE_ADD label=phí thẻ amount=25000
+14-0842|Dễ nhầm|tự soạn|cất riêng|chuẩn|nối ngân hàng MB >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0843|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn WINMART >> sức khỏe|BANK_EVENT_ACCEPT category=sức khỏe amount=30000
+14-0844|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 20k EVN HANOI >> ghi di|BANK_EVENT_ACCEPT amount=20000
+14-0845|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 65k EVN HANOI >> ghi vào ăn uống|BANK_EVENT_ACCEPT category=ăn uống amount=65000
+14-0846|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn HIGHLANDS >> bỏ qua|BANK_EVENT_SKIP
+14-0847|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 50k GRAB >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0848|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn CGV >> mua giùm Mai|BANK_EVENT_AS_DEBT person=Mai amount=30000
+14-0849|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~ngân hàng báo ra 30 ngàn EVN HANOI >> ê trả nợ Hạnh đó|BANK_EVENT_AS_DEBT_PAYMENT person=Hạnh amount=30000
+14-0850|Có giao dịch mới|tự soạn|mở|viết tắt|~ngân hàng báo ra 65k CGV >> mk chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0851|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 45 nghìn HIGHLANDS >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-0852|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 50k EVN HANOI >> minh dau co mua|BANK_HELP topic=unknown_transaction
+14-0853|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 30 ngàn EVN HANOI >> tu gio EVN HANOI cu ghi mua sam|BANK_RULE merchant=EVN HANOI category=mua sắm
+14-0854|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 25k HIGHLANDS >> de toi xem|BANK_EVENT_LATER
+14-0855|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 70k WINMART >> chia doi voi Son|BANK_EVENT_SPLIT person=Sơn
+14-0856|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 20k CGV >> giải trí >> à sức khỏe mới đúng|EXPENSE_CATEGORY category=sức khỏe
+14-0857|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 100k WINMART >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-0858|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn SHOPEE >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0859|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 450k, người gửi Sơn >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Sơn amount=450000
+14-0860|Tiền vào|tự soạn|cất riêng|chuẩn|~vừa nhận 180k, người gửi Bình >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=180000
+14-0861|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 2 triệu, người gửi Khoa >> Khoa gửi nhờ giữ hộ|ASK
+14-0862|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 180k, người gửi Lan >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=180000
+14-0863|Tiền vào|tự soạn|cất riêng|chuẩn|~vừa nhận 50k, người gửi Vy >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Vy amount=50000
+14-0864|Tiền vào|tự soạn|mở|thêm từ đệm|~vừa nhận 500k, người gửi Minh >> ừm bỏ qua đi|BANK_EVENT_SKIP
+14-0865|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 2 triệu, người gửi Minh >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0866|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 2 triệu, người gửi Khoa >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0867|Tiền vào|tự soạn|mở|viết tắt|~vừa nhận 1tr2, người gửi Hùng >> Hùng còn nợ bn|DEBT_QUERY person=Hùng
+14-0868|Tiền vào|tự soạn|mở|không dấu|~vừa nhận 3tr5, người gửi Hoa >> nó trả nợ đó >> con thieu bao nhieu|DEBT_QUERY person=Hoa
+14-0869|Nối và ngắt|tự soạn|mở|viết tắt|muốn bot tự biết khi tài khoản ACB có biến động >> an toàn ko|BANK_HELP topic=privacy
+14-0870|Nối và ngắt|tự soạn|cất riêng|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0871|Nối và ngắt|tự soạn|mở|thêm từ đệm|muốn bot tự biết khi tài khoản TPBank có biến động >> bot ơi mật khẩu là abc123|ASK reason=never_send_password
+14-0872|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản VietinBank có biến động >> mat phi khong|BANK_HELP topic=price
+14-0873|Nối và ngắt|tự soạn|cất riêng|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0874|Nối và ngắt|tự soạn|mở|thêm từ đệm|muốn bot tự biết khi tài khoản VPBank có biến động >> ê ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0875|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0876|Nối và ngắt|tự soạn|cất riêng|không dấu|muốn bot tự biết khi tài khoản Sacombank có biến động >> them Vietcombank nua|BANK_CONNECT bank=Vietcombank
+14-0877|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> chi theo doi tien ra|BANK_SET direction=out
+14-0878|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> khoan duoi 20k khoi bao|BANK_SET min=20000
+14-0879|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-0880|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản ACB có biến động >> dang noi nhung ngan hang nao|BANK_STATUS
+14-0881|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0882|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản MB có biến động >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0883|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng VPBank >> bot ơi thôi mình nhập tay|BANK_CANCEL
+14-0884|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng TPBank >> ăn trưa 20k|EXPENSE_ADD amount=20000
+14-0885|Dễ nhầm|tự soạn|mở|không dấu|~VPBank trừ 25k nội dung SHOPEE >> ma OTP la 123456|ASK reason=never_store_otp
+14-0886|Dễ nhầm|tự soạn|mở|chuẩn|~Vietcombank trừ 80k nội dung XANH SM >> mai 2h chiều nhắc ra Vietcombank làm thẻ|REMINDER_ADD date=2026-12-17 time=14:00
+14-0887|Dễ nhầm|tự soạn|mở|chuẩn|~VPBank trừ 25k nội dung XANH SM >> VPBank mấy giờ đóng cửa|NONE
+14-0888|Dễ nhầm|tự soạn|mở|thêm từ đệm|~BIDV trừ 70k nội dung GRAB >> ừm Thảo làm ở BIDV|NONE
+14-0889|Dễ nhầm|tự soạn|mở|chuẩn|~MB trừ 65k nội dung XANH SM >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0890|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 50k nội dung XANH SM >> phí thẻ 65k|EXPENSE_ADD label=phí thẻ amount=65000
+14-0891|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|~TPBank trừ 30 ngàn nội dung SHOPEE >> à bên ngân hàng gọi hoài phiền quá|NONE
+14-0892|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~Sacombank trừ 30 ngàn nội dung WINMART >> ăn uống nha|BANK_EVENT_ACCEPT category=ăn uống amount=30000
+14-0893|Có giao dịch mới|tự soạn|cất riêng|không dấu|~VietinBank trừ 25k nội dung PHARMACITY >> ghi di|BANK_EVENT_ACCEPT amount=25000
+14-0894|Có giao dịch mới|tự soạn|mở|không dấu|~ACB trừ 65k nội dung XANH SM >> ghi vao hoa don|BANK_EVENT_ACCEPT category=hóa đơn amount=65000
+14-0895|Có giao dịch mới|tự soạn|mở|chuẩn|~VietinBank trừ 70k nội dung CGV >> bỏ qua|BANK_EVENT_SKIP
+14-0896|Có giao dịch mới|tự soạn|mở|chuẩn|~VietinBank trừ 45 nghìn nội dung WINMART >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0897|Có giao dịch mới|tự soạn|mở|chuẩn|~TPBank trừ 80k nội dung EVN HANOI >> mua giùm Trang|BANK_EVENT_AS_DEBT person=Trang amount=80000
+14-0898|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~TPBank trừ 30 ngàn nội dung SHOPEE >> trả nợ Trang đó|BANK_EVENT_AS_DEBT_PAYMENT person=Trang amount=30000
+14-0899|Có giao dịch mới|tự soạn|mở|chuẩn|~Vietcombank trừ 80k nội dung CGV >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0900|Có giao dịch mới|tự soạn|mở|không dấu|~VPBank trừ 25k nội dung CGV >> khoan gi day|BANK_EVENT_EXPLAIN
+14-0901|Có giao dịch mới|tự soạn|mở|chuẩn|~Sacombank trừ 25k nội dung PHARMACITY >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-0902|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~TPBank trừ 30 ngàn nội dung HIGHLANDS >> từ giờ HIGHLANDS cứ ghi giải trí|BANK_RULE merchant=HIGHLANDS category=giải trí
+14-0903|Có giao dịch mới|tự soạn|mở|không dấu|~Sacombank trừ 35k nội dung EVN HANOI >> de toi xem|BANK_EVENT_LATER
+14-0904|Có giao dịch mới|tự soạn|mở|viết tắt|~Sacombank trừ 45 nghìn nội dung XANH SM >> chia đôi vs Phong|BANK_EVENT_SPLIT person=Phong
+14-0905|Có giao dịch mới|tự soạn|mở|chuẩn|~TPBank trừ 50k nội dung CGV >> sức khỏe >> à hóa đơn mới đúng|EXPENSE_CATEGORY category=hóa đơn
+14-0906|Có giao dịch mới|tự soạn|cất riêng|không dấu|~Vietcombank trừ 50k nội dung PHARMACITY >> ghi di >> xóa khoản đó|EXPENSE_DELETE
+14-0907|Có giao dịch mới|tự soạn|mở|chuẩn|~TPBank trừ 25k nội dung GRAB >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0908|Tiền vào|tự soạn|mở|chuẩn|~ACB cộng 15k từ Bình >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Bình amount=15000
+14-0909|Tiền vào|tự soạn|cất riêng|chuẩn|~VietinBank cộng 15k từ Lan >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=15000
+14-0910|Tiền vào|tự soạn|mở|thêm từ đệm|~MB cộng 250.000đ từ Sơn >> này Sơn gửi nhờ giữ hộ|ASK
+14-0911|Tiền vào|tự soạn|mở|chuẩn|~Vietcombank cộng 200 nghìn từ Dũng >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=200000
+14-0912|Tiền vào|tự soạn|cất riêng|chuẩn|~Vietcombank cộng 200 nghìn từ Trang >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Trang amount=200000
+14-0913|Tiền vào|tự soạn|mở|không dấu|~TPBank cộng 15k từ Hoa >> bo qua di|BANK_EVENT_SKIP
+14-0914|Tiền vào|tự soạn|mở|chuẩn|~Vietcombank cộng 75 ngàn từ Lan >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0915|Tiền vào|tự soạn|mở|chuẩn|~BIDV cộng 2 triệu từ Phong >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0916|Tiền vào|tự soạn|mở|viết tắt|~ACB cộng 50k từ Bình >> Bình còn nợ bn|DEBT_QUERY person=Bình
+14-0917|Tiền vào|tự soạn|mở|thêm từ đệm|~Sacombank cộng 15k từ Phong >> nó trả nợ đó >> à còn thiếu bao nhiêu|DEBT_QUERY person=Phong
+14-0918|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng ACB >> an toàn không|BANK_HELP topic=privacy
+14-0919|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng Sacombank >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-0920|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng VPBank >> mat khau la abc123|ASK reason=never_send_password
+14-0921|Nối và ngắt|tự soạn|mở|viết tắt|nối ngân hàng Sacombank >> mất phí ko|BANK_HELP topic=price
+14-0922|Nối và ngắt|tự soạn|cất riêng|viết tắt|nối ngân hàng TPBank >> có rút tiền của mk dc ko|BANK_HELP topic=read_only
+14-0923|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch BIDV giùm mình >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0924|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-0925|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng MB >> thêm ACB nữa|BANK_CONNECT bank=ACB
+14-0926|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0927|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0928|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng TPBank >> ban đêm gom lại sáng báo nhe|BANK_SET quiet=true
+14-0929|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản BIDV có biến động >> dang noi nhung ngan hang nao|BANK_STATUS
+14-0930|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> lâu rồi không thấy báo gì|BANK_STATUS
+14-0931|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng VPBank >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0932|Nối và ngắt|tự soạn|mở|thêm từ đệm|muốn bot tự biết khi tài khoản TPBank có biến động >> ê thôi mình nhập tay|BANK_CANCEL
+14-0933|Dễ nhầm|tự soạn|mở|thêm từ đệm|~MB trừ 30 ngàn nội dung EVN HANOI >> ăn trưa 100k nhe|EXPENSE_ADD amount=100000
+14-0934|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Sacombank >> mã OTP là 123456|ASK reason=never_store_otp
+14-0935|Dễ nhầm|tự soạn|mở|không dấu|nối ngân hàng Sacombank >> mai 11h trua nhac ra Sacombank lam the|REMINDER_ADD date=2026-12-17 time=11:00
+14-0936|Dễ nhầm|tự soạn|mở|chuẩn|~ACB trừ 35k nội dung SHOPEE >> ACB mấy giờ đóng cửa|NONE
+14-0937|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng ACB >> Thảo làm ở ACB|NONE
+14-0938|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng ACB >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0939|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> phí thẻ 50k|EXPENSE_ADD label=phí thẻ amount=50000
+14-0940|Dễ nhầm|tự soạn|cất riêng|chuẩn|nối ngân hàng Sacombank >> bên ngân hàng gọi hoài phiền quá|NONE
+14-0941|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −35k HIGHLANDS >> giải trí|BANK_EVENT_ACCEPT category=giải trí amount=35000
+14-0942|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~biến động: −80k PHARMACITY >> ghi đi|BANK_EVENT_ACCEPT amount=80000
+14-0943|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −20k XANH SM >> ghi vào đi lại|BANK_EVENT_ACCEPT category=đi lại amount=20000
+14-0944|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −50k SHOPEE >> bỏ qua|BANK_EVENT_SKIP
+14-0945|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −25k SHOPEE >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0946|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −45 nghìn HIGHLANDS >> mua giùm Linh|BANK_EVENT_AS_DEBT person=Linh amount=45000
+14-0947|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~biến động: −30 ngàn WINMART >> trả nợ Hoa đó nha|BANK_EVENT_AS_DEBT_PAYMENT person=Hoa amount=30000
+14-0948|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~biến động: −20k WINMART >> này mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0949|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~biến động: −45 nghìn XANH SM >> này khoản gì đây|BANK_EVENT_EXPLAIN
+14-0950|Có giao dịch mới|tự soạn|mở|không dấu|~biến động: −35k PHARMACITY >> minh dau co mua|BANK_HELP topic=unknown_transaction
+14-0951|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~biến động: −50k GRAB >> ừm từ giờ GRAB cứ ghi đi lại|BANK_RULE merchant=GRAB category=đi lại
+14-0952|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −100k GRAB >> để tối xem|BANK_EVENT_LATER
+14-0953|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −50k EVN HANOI >> chia đôi với Phong|BANK_EVENT_SPLIT person=Phong
+14-0954|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −80k EVN HANOI >> ăn uống >> à sức khỏe mới đúng|EXPENSE_CATEGORY category=sức khỏe
+14-0955|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~biến động: −80k PHARMACITY >> ghi đi >> xóa khoản đó nhé|EXPENSE_DELETE
+14-0956|Có giao dịch mới|tự soạn|mở|chuẩn|~biến động: −70k WINMART >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-0957|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 250.000đ nội dung Vy chuyển tiền >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Vy amount=250000
+14-0958|Tiền vào|tự soạn|cất riêng|chuẩn|~tài khoản nhận 500k nội dung Nam chuyển tiền >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=500000
+14-0959|Tiền vào|tự soạn|mở|thêm từ đệm|~tài khoản nhận 450k nội dung Linh chuyển tiền >> ừm Linh gửi nhờ giữ hộ|ASK
+14-0960|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 15k nội dung Thảo chuyển tiền >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=15000
+14-0961|Tiền vào|tự soạn|cất riêng|chuẩn|~tài khoản nhận 200 nghìn nội dung Sơn chuyển tiền >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Sơn amount=200000
+14-0962|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 35k nội dung Dũng chuyển tiền >> bỏ qua đi|BANK_EVENT_SKIP
+14-0963|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 3tr5 nội dung Khoa chuyển tiền >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-0964|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 180k nội dung Tuấn chuyển tiền >> của ai vậy|BANK_EVENT_EXPLAIN
+14-0965|Tiền vào|tự soạn|mở|không dấu|~tài khoản nhận 15k nội dung Bình chuyển tiền >> Binh con no bao nhieu|DEBT_QUERY person=Bình
+14-0966|Tiền vào|tự soạn|mở|chuẩn|~tài khoản nhận 35k nội dung Vy chuyển tiền >> nó trả nợ đó >> còn thiếu bao nhiêu|DEBT_QUERY person=Vy
+14-0967|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch BIDV giùm mình >> an toàn không|BANK_HELP topic=privacy
+14-0968|Nối và ngắt|tự soạn|cất riêng|không dấu|tự ghi giao dịch VPBank giùm mình >> co can mat khau khong|BANK_HELP topic=no_password
+14-0969|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch Sacombank giùm mình >> mật khẩu là abc123|ASK reason=never_send_password
+14-0970|Nối và ngắt|tự soạn|mở|viết tắt|tự ghi giao dịch Vietcombank giùm mình >> mất phí ko|BANK_HELP topic=price
+14-0971|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch BIDV giùm mình >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-0972|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VPBank giùm mình >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-0973|Nối và ngắt|tự soạn|mở|không dấu|tự ghi giao dịch Vietcombank giùm mình >> ngat ket noi >> ừ ngắt đi|BANK_DISCONNECT
+14-0974|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|tự ghi giao dịch TPBank giùm mình >> thêm Vietcombank nữa giúp mình|BANK_CONNECT bank=Vietcombank
+14-0975|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch TPBank giùm mình >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-0976|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản BIDV có biến động >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-0977|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> ban dem gom lai sang bao|BANK_SET quiet=true
+14-0978|Nối và ngắt|tự soạn|mở|viết tắt|tự ghi giao dịch MB giùm mình >> đang nối nhg ngân hàng nào|BANK_STATUS
+14-0979|Nối và ngắt|tự soạn|mở|viết tắt|muốn bot tự biết khi tài khoản TPBank có biến động >> lâu r ko thấy báo j|BANK_STATUS
+14-0980|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-0981|Nối và ngắt|tự soạn|mở|thêm từ đệm|tự ghi giao dịch TPBank giùm mình >> thôi mình nhập tay nghen|BANK_CANCEL
+14-0982|Dễ nhầm|tự soạn|mở|thêm từ đệm|nối ngân hàng TPBank >> ăn trưa 100k nhe|EXPENSE_ADD amount=100000
+14-0983|Dễ nhầm|tự soạn|mở|chuẩn|~BIDV trừ 65k nội dung PHARMACITY >> mã OTP là 123456|ASK reason=never_store_otp
+14-0984|Dễ nhầm|tự soạn|mở|chuẩn|~MB trừ 25k nội dung CGV >> mai 19h45 nhắc ra MB làm thẻ|REMINDER_ADD date=2026-12-17 time=19:45
+14-0985|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 50k nội dung CGV >> VietinBank mấy giờ đóng cửa|NONE
+14-0986|Dễ nhầm|tự soạn|mở|chuẩn|~TPBank trừ 20k nội dung CGV >> Quân làm ở TPBank|NONE
+14-0987|Dễ nhầm|tự soạn|mở|chuẩn|~Sacombank trừ 80k nội dung PHARMACITY >> lãi suất gửi tiết kiệm bao nhiêu|NONE
+14-0988|Dễ nhầm|tự soạn|mở|chuẩn|~ACB trừ 100k nội dung HIGHLANDS >> phí thẻ 25k|EXPENSE_ADD label=phí thẻ amount=25000
+14-0989|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|~VPBank trừ 70k nội dung XANH SM >> bot ơi bên ngân hàng gọi hoài phiền quá|NONE
+14-0990|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~vừa có khoản ra 35k tại PHARMACITY, chờ duyệt >> ê giải trí|BANK_EVENT_ACCEPT category=giải trí amount=35000
+14-0991|Có giao dịch mới|tự soạn|cất riêng|thêm từ đệm|~vừa có khoản ra 25k tại PHARMACITY, chờ duyệt >> ừm ghi đi|BANK_EVENT_ACCEPT amount=25000
+14-0992|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 35k tại SHOPEE, chờ duyệt >> ghi vào ăn uống|BANK_EVENT_ACCEPT category=ăn uống amount=35000
+14-0993|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 100k tại CGV, chờ duyệt >> bỏ qua|BANK_EVENT_SKIP
+14-0994|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 80k tại HIGHLANDS, chờ duyệt >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-0995|Có giao dịch mới|tự soạn|mở|không dấu|~vừa có khoản ra 50k tại CGV, chờ duyệt >> mua gium Phong|BANK_EVENT_AS_DEBT person=Phong amount=50000
+14-0996|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 30 ngàn tại EVN HANOI, chờ duyệt >> trả nợ Sơn đó|BANK_EVENT_AS_DEBT_PAYMENT person=Sơn amount=30000
+14-0997|Có giao dịch mới|tự soạn|mở|viết tắt|~vừa có khoản ra 65k tại SHOPEE, chờ duyệt >> mk chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-0998|Có giao dịch mới|tự soạn|mở|viết tắt|~vừa có khoản ra 65k tại PHARMACITY, chờ duyệt >> khoản j đây|BANK_EVENT_EXPLAIN
+14-0999|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 35k tại SHOPEE, chờ duyệt >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-1000|Có giao dịch mới|tự soạn|cất riêng|không dấu|~vừa có khoản ra 35k tại CGV, chờ duyệt >> tu gio CGV cu ghi mua sam|BANK_RULE merchant=CGV category=mua sắm
+14-1001|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 80k tại SHOPEE, chờ duyệt >> để tối xem|BANK_EVENT_LATER
+14-1002|Có giao dịch mới|tự soạn|mở|viết tắt|~vừa có khoản ra 45 nghìn tại EVN HANOI, chờ duyệt >> chia đôi vs Quân|BANK_EVENT_SPLIT person=Quân
+14-1003|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 50k tại HIGHLANDS, chờ duyệt >> giải trí >> à ăn uống mới đúng|EXPENSE_CATEGORY category=ăn uống
+14-1004|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~vừa có khoản ra 20k tại HIGHLANDS, chờ duyệt >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-1005|Có giao dịch mới|tự soạn|mở|chuẩn|~vừa có khoản ra 20k tại GRAB, chờ duyệt >> còn mấy khoản chưa duyệt|BANK_EVENT_PENDING
+14-1006|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 250.000đ, người gửi Lan >> nó trả nợ đó|BANK_EVENT_AS_DEBT_PAYMENT person=Lan amount=250000
+14-1007|Tiền vào|tự soạn|cất riêng|chuẩn|~vừa nhận 15k, người gửi Khoa >> tiền lương|BANK_EVENT_ACCEPT income=true source=lương amount=15000
+14-1008|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 1 củ, người gửi Dũng >> Dũng gửi nhờ giữ hộ|ASK
+14-1009|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 180k, người gửi Linh >> tiền góp tiệc|BANK_EVENT_ACCEPT income=true amount=180000
+14-1010|Tiền vào|tự soạn|cất riêng|viết tắt|~vừa nhận 2 triệu, người gửi Yến >> chuyển nhầm, mk phải trả lại|BANK_EVENT_AS_OWE person=Yến amount=2000000
+14-1011|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 1 củ, người gửi Minh >> bỏ qua đi|BANK_EVENT_SKIP
+14-1012|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 250.000đ, người gửi Hạnh >> hoàn tiền đơn hàng|BANK_EVENT_AS_REFUND
+14-1013|Tiền vào|tự soạn|mở|không dấu|~vừa nhận 200 nghìn, người gửi Quân >> cua ai vay|BANK_EVENT_EXPLAIN
+14-1014|Tiền vào|tự soạn|mở|chuẩn|~vừa nhận 50k, người gửi Sơn >> Sơn còn nợ bao nhiêu|DEBT_QUERY person=Sơn
+14-1015|Tiền vào|tự soạn|mở|thêm từ đệm|~vừa nhận 35k, người gửi Quân >> nó trả nợ đó >> bot ơi còn thiếu bao nhiêu|DEBT_QUERY person=Quân
+14-1016|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng MB >> an toàn không|BANK_HELP topic=privacy
+14-1017|Nối và ngắt|tự soạn|cất riêng|không dấu|muốn bot tự biết khi tài khoản ACB có biến động >> co can mat khau khong|BANK_HELP topic=no_password
+14-1018|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch Vietcombank giùm mình >> mật khẩu là abc123|ASK reason=never_send_password
+14-1019|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản ACB có biến động >> mat phi khong|BANK_HELP topic=price
+14-1020|Nối và ngắt|tự soạn|cất riêng|không dấu|muốn bot tự biết khi tài khoản TPBank có biến động >> co rut tien cua minh duoc khong|BANK_HELP topic=read_only
+14-1021|Nối và ngắt|tự soạn|mở|thêm từ đệm|nối ngân hàng VietinBank >> ê ngắt kết nối|ASK action=BANK_DISCONNECT
+14-1022|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch BIDV giùm mình >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-1023|Nối và ngắt|tự soạn|cất riêng|thêm từ đệm|muốn bot tự biết khi tài khoản VPBank có biến động >> thêm TPBank nữa nghe bot|BANK_CONNECT bank=TPBank
+14-1024|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản ACB có biến động >> chỉ theo dõi tiền ra|BANK_SET direction=out
+14-1025|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-1026|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-1027|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> đang nối những ngân hàng nào|BANK_STATUS
+14-1028|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng MB >> lâu rồi không thấy báo gì|BANK_STATUS
+14-1029|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> cho tự ghi luôn khỏi hỏi|ASK action=BANK_AUTO_ACCEPT
+14-1030|Nối và ngắt|tự soạn|mở|không dấu|muốn bot tự biết khi tài khoản VPBank có biến động >> thoi minh nhap tay|BANK_CANCEL
+14-1031|Dễ nhầm|tự soạn|mở|thêm từ đệm|~Vietcombank trừ 30 ngàn nội dung XANH SM >> ăn trưa 100k nhá|EXPENSE_ADD amount=100000
+14-1032|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> mã OTP là 123456|ASK reason=never_store_otp
+14-1033|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng VietinBank >> mai 15h nhắc ra VietinBank làm thẻ|REMINDER_ADD date=2026-12-17 time=15:00
+14-1034|Dễ nhầm|tự soạn|mở|chuẩn|~VietinBank trừ 20k nội dung XANH SM >> VietinBank mấy giờ đóng cửa|NONE
+14-1035|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng BIDV >> Dũng làm ở BIDV|NONE
+14-1036|Dễ nhầm|tự soạn|mở|không dấu|~VPBank trừ 100k nội dung PHARMACITY >> lai suat gui tiet kiem bao nhieu|NONE
+14-1037|Dễ nhầm|tự soạn|mở|thêm từ đệm|nối ngân hàng Sacombank >> phí thẻ 20k nhé|EXPENSE_ADD label=phí thẻ amount=20000
+14-1038|Dễ nhầm|tự soạn|cất riêng|chuẩn|nối ngân hàng TPBank >> bên ngân hàng gọi hoài phiền quá|NONE
+14-1039|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn PHARMACITY >> ăn uống|BANK_EVENT_ACCEPT category=ăn uống amount=30000
+14-1040|Có giao dịch mới|tự soạn|cất riêng|không dấu|~ngân hàng báo ra 65k WINMART >> ghi di|BANK_EVENT_ACCEPT amount=65000
+14-1041|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 100k PHARMACITY >> ghi vào sức khỏe|BANK_EVENT_ACCEPT category=sức khỏe amount=100000
+14-1042|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 30 ngàn EVN HANOI >> bo qua|BANK_EVENT_SKIP
+14-1043|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 50k EVN HANOI >> cai nay ghi roi|BANK_EVENT_SKIP reason=duplicate
+14-1044|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 80k HIGHLANDS >> mua giùm Lan|BANK_EVENT_AS_DEBT person=Lan amount=80000
+14-1045|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 45 nghìn XANH SM >> trả nợ Ngọc đó|BANK_EVENT_AS_DEBT_PAYMENT person=Ngọc amount=45000
+14-1046|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 20k PHARMACITY >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-1047|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 45 nghìn SHOPEE >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-1048|Có giao dịch mới|tự soạn|mở|chuẩn|~ngân hàng báo ra 30 ngàn CGV >> mình đâu có mua|BANK_HELP topic=unknown_transaction
+14-1049|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 35k HIGHLANDS >> từ giờ HIGHLANDS cứ ghi ăn uống|BANK_RULE merchant=HIGHLANDS category=ăn uống
+14-1050|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 100k XANH SM >> để tối xem nhá|BANK_EVENT_LATER
+14-1051|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 20k GRAB >> chia đôi với Quân nha|BANK_EVENT_SPLIT person=Quân
+14-1052|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~ngân hàng báo ra 35k SHOPEE >> ăn uống >> à mua sắm mới đúng nghen|EXPENSE_CATEGORY category=mua sắm
+14-1053|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~ngân hàng báo ra 45 nghìn SHOPEE >> ghi đi >> xóa khoản đó|EXPENSE_DELETE
+14-1054|Có giao dịch mới|tự soạn|mở|không dấu|~ngân hàng báo ra 35k EVN HANOI >> con may khoan chua duyet|BANK_EVENT_PENDING
+14-1055|Tiền vào|tự soạn|mở|thêm từ đệm|~VietinBank cộng 50k từ Nam >> nó trả nợ đó nhe|BANK_EVENT_AS_DEBT_PAYMENT person=Nam amount=50000
+14-1056|Tiền vào|tự soạn|cất riêng|không dấu|~MB cộng 450k từ Dũng >> tien luong|BANK_EVENT_ACCEPT income=true source=lương amount=450000
+14-1057|Tiền vào|tự soạn|mở|chuẩn|~VPBank cộng 500k từ Quân >> Quân gửi nhờ giữ hộ|ASK
+14-1058|Tiền vào|tự soạn|mở|không dấu|~MB cộng 1tr2 từ Hạnh >> tien gop tiec|BANK_EVENT_ACCEPT income=true amount=1200000
+14-1059|Tiền vào|tự soạn|cất riêng|chuẩn|~Sacombank cộng 15k từ Trang >> chuyển nhầm, mình phải trả lại|BANK_EVENT_AS_OWE person=Trang amount=15000
+14-1060|Tiền vào|tự soạn|mở|chuẩn|~MB cộng 180k từ Nam >> bỏ qua đi|BANK_EVENT_SKIP
+14-1061|Tiền vào|tự soạn|mở|thêm từ đệm|~VietinBank cộng 1tr2 từ Thảo >> hoàn tiền đơn hàng nhá|BANK_EVENT_AS_REFUND
+14-1062|Tiền vào|tự soạn|mở|thêm từ đệm|~Vietcombank cộng 50k từ Ngọc >> ê của ai vậy|BANK_EVENT_EXPLAIN
+14-1063|Tiền vào|tự soạn|mở|chuẩn|~TPBank cộng 90k từ Mai >> Mai còn nợ bao nhiêu|DEBT_QUERY person=Mai
+14-1064|Tiền vào|tự soạn|mở|không dấu|~Sacombank cộng 1tr2 từ Yến >> nó trả nợ đó >> con thieu bao nhieu|DEBT_QUERY person=Yến
+14-1065|Nối và ngắt|tự soạn|mở|chuẩn|tự ghi giao dịch VietinBank giùm mình >> an toàn không|BANK_HELP topic=privacy
+14-1066|Nối và ngắt|tự soạn|cất riêng|chuẩn|tự ghi giao dịch BIDV giùm mình >> có cần mật khẩu không|BANK_HELP topic=no_password
+14-1067|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> mật khẩu là abc123|ASK reason=never_send_password
+14-1068|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng VietinBank >> mat phi khong|BANK_HELP topic=price
+14-1069|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng VietinBank >> có rút tiền của mình được không|BANK_HELP topic=read_only
+14-1070|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> ngắt kết nối|ASK action=BANK_DISCONNECT
+14-1071|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản Vietcombank có biến động >> ngắt kết nối >> ừ ngắt đi|BANK_DISCONNECT
+14-1072|Nối và ngắt|tự soạn|cất riêng|chuẩn|nối ngân hàng MB >> thêm VPBank nữa|BANK_CONNECT bank=VPBank
+14-1073|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng Sacombank >> chi theo doi tien ra|BANK_SET direction=out
+14-1074|Nối và ngắt|tự soạn|mở|chuẩn|muốn bot tự biết khi tài khoản VietinBank có biến động >> khoản dưới 20k khỏi báo|BANK_SET min=20000
+14-1075|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng MB >> ban đêm gom lại sáng báo|BANK_SET quiet=true
+14-1076|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng ACB >> đang nối những ngân hàng nào|BANK_STATUS
+14-1077|Nối và ngắt|tự soạn|mở|viết tắt|tự ghi giao dịch Vietcombank giùm mình >> lâu r ko thấy báo j|BANK_STATUS
+14-1078|Nối và ngắt|tự soạn|mở|không dấu|nối ngân hàng MB >> cho tu ghi luon khoi hoi|ASK action=BANK_AUTO_ACCEPT
+14-1079|Nối và ngắt|tự soạn|mở|chuẩn|nối ngân hàng Vietcombank >> thôi mình nhập tay|BANK_CANCEL
+14-1080|Dễ nhầm|tự soạn|mở|chuẩn|nối ngân hàng Sacombank >> ăn trưa 25k|EXPENSE_ADD amount=25000
+14-1081|Dễ nhầm|tự soạn|mở|chuẩn|~Vietcombank trừ 80k nội dung CGV >> mã OTP là 123456|ASK reason=never_store_otp
+14-1082|Dễ nhầm|tự soạn|mở|chuẩn|~MB trừ 25k nội dung GRAB >> mai 19h45 nhắc ra MB làm thẻ|REMINDER_ADD date=2026-12-17 time=19:45
+14-1083|Dễ nhầm|tự soạn|mở|chuẩn|~TPBank trừ 70k nội dung EVN HANOI >> TPBank mấy giờ đóng cửa|NONE
+14-1084|Dễ nhầm|tự soạn|mở|chuẩn|~MB trừ 100k nội dung PHARMACITY >> Dũng làm ở MB|NONE
+14-1085|Dễ nhầm|tự soạn|mở|viết tắt|~ACB trừ 65k nội dung SHOPEE >> lãi suất gửi tiết kiệm bn|NONE
+14-1086|Dễ nhầm|tự soạn|mở|thêm từ đệm|~MB trừ 65k nội dung GRAB >> phí thẻ 70k nhá|EXPENSE_ADD label=phí thẻ amount=70000
+14-1087|Dễ nhầm|tự soạn|cất riêng|chuẩn|~MB trừ 65k nội dung EVN HANOI >> bên ngân hàng gọi hoài phiền quá|NONE
+14-1088|Có giao dịch mới|tự soạn|mở|thêm từ đệm|~Sacombank trừ 20k nội dung SHOPEE >> ờ đi lại|BANK_EVENT_ACCEPT category=đi lại amount=20000
+14-1089|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~BIDV trừ 50k nội dung CGV >> ghi đi|BANK_EVENT_ACCEPT amount=50000
+14-1090|Có giao dịch mới|tự soạn|mở|chuẩn|~MB trừ 50k nội dung GRAB >> ghi vào ăn uống|BANK_EVENT_ACCEPT category=ăn uống amount=50000
+14-1091|Có giao dịch mới|tự soạn|mở|chuẩn|~VietinBank trừ 100k nội dung WINMART >> bỏ qua|BANK_EVENT_SKIP
+14-1092|Có giao dịch mới|tự soạn|mở|chuẩn|~Vietcombank trừ 35k nội dung XANH SM >> cái này ghi rồi|BANK_EVENT_SKIP reason=duplicate
+14-1093|Có giao dịch mới|tự soạn|mở|chuẩn|~MB trừ 25k nội dung SHOPEE >> mua giùm Ngọc|BANK_EVENT_AS_DEBT person=Ngọc amount=25000
+14-1094|Có giao dịch mới|tự soạn|cất riêng|không dấu|~VPBank trừ 25k nội dung GRAB >> tra no Trang do|BANK_EVENT_AS_DEBT_PAYMENT person=Trang amount=25000
+14-1095|Có giao dịch mới|tự soạn|mở|chuẩn|~ACB trừ 50k nội dung CGV >> mình chuyển qua ví kia thôi|BANK_EVENT_AS_TRANSFER
+14-1096|Có giao dịch mới|tự soạn|mở|chuẩn|~VietinBank trừ 35k nội dung SHOPEE >> khoản gì đây|BANK_EVENT_EXPLAIN
+14-1097|Có giao dịch mới|tự soạn|mở|viết tắt|~BIDV trừ 100k nội dung SHOPEE >> mk đâu có mua|BANK_HELP topic=unknown_transaction
+14-1098|Có giao dịch mới|tự soạn|cất riêng|chuẩn|~VPBank trừ 50k nội dung CGV >> từ giờ CGV cứ ghi ăn uống|BANK_RULE merchant=CGV category=ăn uống
+14-1099|Có giao dịch mới|tự soạn|mở|chuẩn|~Vietcombank trừ 45 nghìn nội dung HIGHLANDS >> để tối xem|BANK_EVENT_LATER
+14-1100|Có giao dịch mới|tự soạn|mở|không dấu|~VietinBank trừ 30 ngàn nội dung PHARMACITY >> chia doi voi Ngoc|BANK_EVENT_SPLIT person=Ngọc

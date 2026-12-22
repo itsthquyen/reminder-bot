@@ -1,0 +1,411 @@
+#01 nhac-dai | Nhắc dai
+$gap=con khóc|nồi canh trên bếp|thuốc huyết áp|đơn xin học|hạn nộp thuế|vé tàu
+## Bật nhắc dai cho lịch vừa đặt
+@ nhắc mình {gio1} {ngay1} {viec1}
+@ {ngay1} {gio1} nhớ nhắc tôi {viec1} nhé
+@ đặt lịch {viec1} {gio1} {ngay1}
+@ {viec1} lúc {gio1} {ngay1}, nhắc mình với
+@ {gio1} {ngay1} báo mình {viec1}
+- nhắc tới khi mình làm xong thì thôi => NAG_ON item={viec1}
+- cái này quan trọng, nhắc dai vào => NAG_ON item={viec1}
+- mình hay quên lắm, cứ nhắc hoài cho tới khi mình bấm xong => NAG_ON item={viec1}
+- chưa thấy mình trả lời thì nhắc tiếp nha => NAG_ON item={viec1}
+- cứ {phut1} phút nhắc lại một lần => NAG_ON item={viec1} every={phut1#}
+- nhắc liên tục mỗi {phut1} phút đến khi xong => NAG_ON item={viec1} every={phut1#}
+- nhắc dai nhưng tối đa 3 lần thôi => NAG_ON item={viec1} max=3
+- gọi tới tấp giùm, vụ này không quên được => NAG_ON item={viec1}
+- lỡ mình không để ý thì réo tiếp => NAG_ON item={viec1}
+- đừng cho mình lờ đi cái này => NAG_ON item={viec1}
+- bám mình tới cùng vụ này => NAG_ON item={viec1}
+- nhắc dai >> à mà thôi nhắc một lần đủ rồi => NAG_OFF item={viec1}
+- nhắc dai cái đó >> {phut1} phút một lần thôi => NAG_ON item={viec1} every={phut1#}
+## Đang bị nhắc
+@ nhắc dai {viec1} {gio1} >> ~{gio1#}
+@ {gio1} nhắc mình {viec1}, nhắc tới khi xong >> ~{gio1#}
+@ {viec1} {gio1} nhắc hoài tới khi mình xong nhé >> ~{gio1#}
+@ nhắc mình {viec1} lúc {gio1}, nhắc dai mỗi {phut2} phút >> ~{gio1#}
+- xong rồi => NAG_DONE item={viec1}
+- rồi rồi, làm rồi => NAG_DONE item={viec1}
+- đã {viec1} => NAG_DONE item={viec1}
+- ok xong xuôi => NAG_DONE item={viec1}
+- biết rồi, khổ lắm nói mãi => ASK item={viec1}
+- đang làm dở, {phut1} phút nữa hỏi lại => NAG_SNOOZE item={viec1} minutes={phut1#}
+- chưa, đợi {phut1} phút => NAG_SNOOZE item={viec1} minutes={phut1#}
+- khoan đã, tí nữa => NAG_SNOOZE item={viec1}
+- im đi, đang họp => ASK item={viec1}
+- thôi đừng nhắc nữa => NAG_OFF item={viec1}
+- nhắc ít thôi, ồn quá => ASK item={viec1}
+- dừng nhắc cái này => NAG_OFF item={viec1}
+- hôm nay không {viec1} nữa, bỏ đi => REMINDER_CANCEL item={viec1}
+- để mai làm => REMINDER_MOVE item={viec1} date=2026-12-17
+- chưa xong >> 30 phút nữa đi => NAG_SNOOZE item={viec1} minutes=30
+- chưa xong >> thôi xong rồi => NAG_DONE item={viec1}
+## Hỏi và chỉnh
+@ nhắc dai {viec1} {gio1} {ngay1} >> nhắc mình {viec2} {gio2} {ngay2}
+@ {viec1} {gio1} {ngay1} nhắc tới khi xong >> {ngay2} {gio2} nhắc {viec2}
+@ đặt nhắc dai: {viec1} {gio1} {ngay1} >> thêm {viec2} lúc {gio2} {ngay2}
+- cái nào đang bật nhắc dai => NAG_STATUS item={viec1}
+- cái {viec2} cũng nhắc dai luôn => NAG_ON item={viec2}
+- tắt nhắc dai cái {viec1} => NAG_OFF item={viec1}
+- cả hai đều nhắc dai nha => NAG_ON item={viec1},{viec2}
+- cái đầu nhắc {phut1} phút một lần => NAG_ON item={viec1} every={phut1#}
+- đổi qua cái {viec2} mới cần nhắc dai => NAG_ON item={viec2}
+- từ giờ việc nào cũng nhắc dai => NAG_DEFAULT on=true
+- mặc định nhắc lại sau {phut1} phút => NAG_DEFAULT every={phut1#}
+- ban đêm thì đừng nhắc dai => NAG_DEFAULT quiet=true
+- mấy lần rồi mà mình chưa làm => NAG_STATUS
+## Dễ nhầm
+@ nhắc dai {viec1} {gio1} {ngay1}
+@ {viec1} {gio1} {ngay1}, nhắc tới khi xong
+@ nhắc mình {viec1} {gio1} {ngay1}
+- sếp nhắc hoài vụ {viec2} mệt ghê => NONE
+- mẹ mình nói dai lắm => NONE
+- mua dây dai {nho1} => EXPENSE_ADD label=mua dây dai amount={nho1#}
+- xong bữa trưa {nho1} => EXPENSE_ADD amount={nho1#}
+- thằng {ten1} nhắc dai như đỉa => NONE
+- mỗi {phut1} phút có một chuyến xe => NONE
+- bao giờ thì xong {gap1} nhỉ => ASK
+- ghi lại: nhắc dai không hiệu quả với {ten1} => NOTE_ADD
+
+#02 thoi-khoa-bieu | Thời khóa biểu, ca làm
+$monhoc=Toán|Lý|Hóa|Tiếng Anh|Triết|Cơ sở dữ liệu|Kế toán|Marketing|Giải tích|Lập trình Java|Thể dục|Văn
+$phong=A2|B305|C1.2|phòng máy 3|hội trường lớn|D401|sân sau
+$cap=2-4-6~MO,WE,FR|3-5-7~TU,TH,SA|thứ 2 và thứ 5~MO,TH|thứ 3 với thứ 6~TU,FR
+$ca=ca sáng|ca chiều|ca đêm|ca gãy|ca hành chính
+## Thêm buổi
+@ thời khóa biểu của mình: {monhoc1} {cap1} {gio1} {phong1}
+@ {cap1} học {monhoc1} {gio1} phòng {phong1}
+@ lịch học kỳ này: {monhoc1} {gio1} {cap1}
+@ mình có lớp {monhoc1} {cap1} lúc {gio1} ở {phong1}
+@ thêm vào thời khóa biểu môn {monhoc1}, {cap1}, {gio1}
+- thêm {monhoc2} {thu1} {gio2} nữa => SLOT_ADD subject={monhoc2} day={thu1#} time={gio2#}
+- nhắc trước {phut1} phút nhé => SLOT_SET subject={monhoc1} before={phut1#}
+- học tới hết 30/5 => SLOT_SET subject={monhoc1} until=2027-05-30
+- kỳ này kết thúc giữa tháng 1 => ASK subject={monhoc1}
+- phòng đổi sang {phong2} rồi => SLOT_SET subject={monhoc1} place={phong2}
+- à {gio2} mới đúng => SLOT_SET subject={monhoc1} time={gio2#}
+- cô {ten1} dạy môn này => SLOT_SET subject={monhoc1} note={ten1}
+- hai tuần mới học một lần => SLOT_SET subject={monhoc1} every=2w
+- tuần chẵn thôi => SLOT_SET subject={monhoc1} week=even
+- thêm luôn môn {monhoc2} cùng giờ đó hôm {thu1} => SLOT_ADD subject={monhoc2} day={thu1#} time={gio1#}
+- {monhoc2} thì {thu1}, {monhoc3} thì {thu2}, đều {gio2} => SLOT_ADD subject={monhoc2},{monhoc3} time={gio2#}
+- lưu đi => SLOT_SAVE subject={monhoc1}
+- khoan, chưa chắc, đừng lưu => NONE
+- học online nên khỏi cần phòng => SLOT_SET subject={monhoc1} place=online
+## Hỏi lịch học
+@ {cap1} học {monhoc1} {gio1} >> lưu >> {thu1} học {monhoc2} {gio2} >> lưu
+@ thời khóa biểu: {monhoc1} {cap1} {gio1}; {monhoc2} {thu1} {gio2} >> đúng rồi
+@ lịch học: {monhoc1} {gio1} {cap1}, {monhoc2} {gio2} {thu1} >> ok lưu hết
+- mai học gì => SLOT_QUERY date=2026-12-17
+- mai có tiết không => SLOT_QUERY date=2026-12-17
+- {thu2} mấy giờ vào học => SLOT_QUERY day={thu2#}
+- tuần này còn mấy buổi {monhoc1} => SLOT_QUERY subject={monhoc1}
+- hôm nào học {monhoc2} => SLOT_QUERY subject={monhoc2}
+- cho xem cả thời khóa biểu => SLOT_LIST
+- hôm nay được nghỉ à => SLOT_QUERY date=2026-12-16
+- mai học gì >> thế còn ngày kia => SLOT_QUERY date=2026-12-18
+- mai học gì >> phòng nào => SLOT_QUERY field=place
+- buổi {monhoc1} gần nhất là khi nào => SLOT_QUERY subject={monhoc1}
+- tuần sau học những môn gì => SLOT_QUERY week=next
+- {thu1} rảnh lúc nào => SLOT_QUERY free=true day={thu1#}
+## Nghỉ, học bù, đổi
+@ {cap1} học {monhoc1} {gio1} >> lưu
+@ môn {monhoc1} {gio1} {cap1} >> ừ lưu đi
+@ thời khóa biểu có {monhoc1} {cap1} {gio1} >> chuẩn rồi
+- mai thầy cho nghỉ => SLOT_SKIP date=2026-12-17
+- nghỉ buổi {monhoc1} tuần này => SLOT_SKIP subject={monhoc1}
+- nghỉ tết từ 10/2 tới 21/2 => SLOT_SKIP from=2027-02-10 to=2027-02-21
+- học bù {monhoc1} {ngay1} {gio2} => SLOT_ONCE subject={monhoc1} date={ngay1#} time={gio2#}
+- tuần này dời {monhoc1} sang {gio2} => SLOT_ONCE subject={monhoc1} time={gio2#}
+- từ tuần sau đổi hẳn sang {gio2} => SLOT_SET subject={monhoc1} time={gio2#} from=next
+- bỏ môn {monhoc1} khỏi lịch => SLOT_REMOVE subject={monhoc1}
+- hết kỳ rồi, xóa hết thời khóa biểu => ASK action=SLOT_CLEAR
+- thôi buổi đó vẫn học => SLOT_UNSKIP
+- mai nghỉ >> à nhầm, ngày kia mới nghỉ => SLOT_SKIP date=2026-12-18
+## Ca làm
+@ tuần này mình làm {ca1} từ {thu1}
+@ lịch làm: {ca1} {gio1}, nghỉ {thu2}
+@ mình trực {ca1} bắt đầu {gio1}
+- mai đổi sang {ca2} với {ten1} => SHIFT_ONCE date=2026-12-17 shift={ca2} with={ten1}
+- hai tuần đảo ca một lần => SHIFT_SET every=2w
+- mai mình ca gì => SHIFT_QUERY date=2026-12-17
+- cuối tuần có phải trực không => SHIFT_QUERY week=weekend
+- nhắc mình dậy trước ca {phut1} phút => SHIFT_SET before={phut1#}
+- {ten1} trực thay mình {ngay1} => SHIFT_SKIP date={ngay1#}
+## Dễ nhầm
+@ {cap1} học {monhoc1} {gio1} >> lưu
+@ thời khóa biểu: {monhoc1} {cap1} {gio1} >> ok
+- đóng học phí {monhoc1} {tien1} => EXPENSE_ADD amount={tien1#}
+- mua sách {monhoc1} {nho1} => EXPENSE_ADD amount={nho1#}
+- {monhoc1} khó quá trời => NONE
+- mai {gio2} nhắc nộp bài {monhoc1} => REMINDER_ADD date=2026-12-17 time={gio2#}
+- 2-4-6 là số nhà của {ten1} => NONE
+- điểm {monhoc1} được 8 rưỡi => NONE
+
+#03 nhac-theo-thoi-tiet | Nhắc theo thời tiết
+$do=áo mưa|ô|áo khoác|nón|kem chống nắng|khăn len|bình nước
+$noi=Hà Nội|Đà Nẵng|Sài Gòn|Đà Lạt|Hải Phòng|Huế|Cần Thơ|Nha Trang
+$do2=35~35|37~37|38~38|39~39
+$ret=10~10|12~12|15~15|18~18
+$lam=rút quần áo|đóng cửa sổ|tưới cây|dắt chó đi dạo|rửa xe|phơi chăn|chạy bộ
+## Điều kiện mưa
+@ mai mưa thì nhắc mình mang {do1}
+@ hôm nào mưa nhớ nhắc mang {do1}
+@ nếu mai trời mưa thì báo mình đem {do1}
+@ sáng nào có mưa thì nhắc {do1} giùm
+- nhắc lúc {gio1} => WEATHER_RULE_SET when=rain time={gio1#}
+- không mưa thì khỏi nhắc => WEATHER_RULE_SET when=rain
+- mưa to mới nhắc thôi, lất phất thì kệ => WEATHER_RULE_SET when=heavy_rain
+- ngày nào cũng xem giúp mình => WEATHER_RULE_SET when=rain repeat=daily
+- chỉ ngày đi làm thôi => WEATHER_RULE_SET repeat=weekdays
+- mình ở {noi1} nha => WEATHER_PLACE_SET place={noi1}
+- à mình đang ở {noi1} chứ không phải {noi2} => WEATHER_PLACE_SET place={noi1}
+- thêm {do2} nữa => WEATHER_RULE_SET item={do1},{do2}
+- khả năng mưa trên 50% là nhắc => WEATHER_RULE_SET percent=50
+- không mưa cũng báo một câu cho mình yên tâm => WEATHER_RULE_SET tell_when_dry=true
+- thôi khỏi => WEATHER_RULE_REMOVE when=rain
+- ngày kia cũng vậy => WEATHER_RULE_ADD when=rain date=2026-12-18
+- thế mai có mưa không => WEATHER_QUERY date=2026-12-17
+- nhắc luôn đi, mưa hay không cũng nhắc => REMINDER_ADD date=2026-12-17
+## Nóng, lạnh, gió
+@ ngày nào trên {do21} độ thì nhắc mình uống nước
+@ nóng quá {do21} độ thì báo mình mang {do1}
+@ dưới {ret1} độ thì nhắc mặc {do1}
+@ trời trở lạnh thì nhắc mình mang {do1}
+- tăng lên {do22} độ đi => WEATHER_RULE_SET above={do22#}
+- dưới {ret2} độ cũng nhắc nha => WEATHER_RULE_ADD below={ret2#}
+- báo từ tối hôm trước => WEATHER_RULE_SET time=evening_before
+- nhắc {gio1} mỗi ngày => WEATHER_RULE_SET time={gio1#} repeat=daily
+- chỉ mùa này thôi, hết tháng 2 thì ngưng => WEATHER_RULE_SET until=2027-02-28
+- gió to cũng báo => WEATHER_RULE_ADD when=wind
+- không khí ô nhiễm có báo được không => ASK
+- bỏ cái nóng, giữ cái lạnh => WEATHER_RULE_REMOVE when=heat
+- hôm nay bao nhiêu độ => WEATHER_QUERY date=2026-12-16
+- đang bật những cái nào => WEATHER_RULE_LIST
+- tắt hết nhắc thời tiết => WEATHER_RULE_REMOVE when=all
+## Việc phụ thuộc trời
+@ chiều nay không mưa thì nhắc mình {lam1}
+@ {ngay1} nắng thì nhắc {lam1}
+@ nếu {ngay1} trời đẹp thì {gio1} nhắc mình {lam1}
+- mưa thì dời sang hôm sau => WEATHER_RULE_SET else=next_day
+- mưa thì thôi => WEATHER_RULE_SET else=skip
+- đổi thành {lam2} => WEATHER_RULE_SET item={lam2}
+- {gio2} hãy xem lại rồi báo => WEATHER_RULE_SET time={gio2#}
+- hôm đó dự báo sao => WEATHER_QUERY date=same
+- rủ {ten1} đi cùng nữa => WEATHER_RULE_SET note={ten1}
+- hôm đó dự báo sao >> thế thì thôi khỏi nhắc => WEATHER_RULE_REMOVE
+- nhầm, {ngay2} mới đúng => WEATHER_RULE_SET date={ngay2#}
+## Dễ nhầm
+@ mai mưa thì nhắc mình mang {do1}
+@ hôm nào mưa nhớ nhắc mang {do1}
+- mưa to quá => NONE
+- mua {do1} {nho1} => EXPENSE_ADD amount={nho1#}
+- mưa này chắc {ten1} không tới => NONE
+- nắng mưa là bệnh của trời => NONE
+- mai {gio1} nhắc mua {do1} => REMINDER_ADD date=2026-12-17 time={gio1#}
+- {do21} độ C bằng bao nhiêu độ F => NONE
+- nếu {ten1} gọi thì bảo mình bận => NONE
+- giá mà trời đừng mưa => NONE
+
+#04 lich-dien-thoai | Nối lịch điện thoại
+$may=iPhone|Samsung|Google Calendar|lịch Google|Outlook|máy tính bảng|điện thoại vợ mình
+## Thêm từng lịch
+@ nhắc mình {viec1} {gio1} {ngay1}
+@ {ngay1} {gio1} {viec1}, nhắc nhé
+@ đặt lịch {viec1} {gio1} {ngay1}
+@ {ngay1} nhắc {viec1} lúc {gio1}
+- thêm vào lịch điện thoại luôn => CALENDAR_EXPORT_ONE item={viec1}
+- cho mình file lịch cái này => CALENDAR_EXPORT_ONE item={viec1}
+- bỏ sang {may1} được không => CALENDAR_EXPORT_ONE item={viec1}
+- gửi lịch này cho {ten1} => CALENDAR_EXPORT_ONE item={viec1} share={ten1}
+- lưu vào {may1} giùm => CALENDAR_EXPORT_ONE item={viec1}
+- cái đó có hiện trên {may1} chưa => CALENDAR_STATUS
+- xuất hết lịch tuần này ra => CALENDAR_EXPORT_RANGE range=week
+- à dời sang {gio2} rồi hãy thêm => REMINDER_MOVE item={viec1} time={gio2#}
+- thêm vào lịch >> cả cái lặp lại nữa => CALENDAR_EXPORT_ONE recurring=true
+- thôi để trong bot thôi => NONE
+## Nối cả lịch
+@ nối bot với {may1}
+@ mình muốn xem lịch trên {may1}
+@ đồng bộ lịch sang {may1} đi
+@ làm sao để lịch hiện trên {may1}
+- cho mình đường dẫn => CALENDAR_FEED_CREATE
+- gửi lại link đi, lỡ xóa mất => CALENDAR_FEED_SHOW
+- chỉ hiện chữ bận thôi, đừng hiện nội dung => CALENDAR_FEED_SET titles=false
+- hiện đầy đủ tên việc => CALENDAR_FEED_SET titles=true
+- lộ link rồi, đổi cái khác => CALENDAR_FEED_ROTATE
+- tắt nối lịch đi => CALENDAR_FEED_REVOKE
+- sao thêm rồi mà chưa thấy => CALENDAR_HELP topic=delay
+- sao sửa trên {may1} mà bot không đổi => CALENDAR_HELP topic=one_way
+- bao lâu thì cập nhật => CALENDAR_HELP topic=delay
+- có cả lịch âm không => CALENDAR_HELP topic=lunar
+- cho cả thời khóa biểu vào => CALENDAR_FEED_SET timetable=true
+- đừng cho lịch uống thuốc vào => CALENDAR_FEED_SET medicine=false
+- ai có link cũng xem được à => CALENDAR_HELP topic=privacy
+- cho mình đường dẫn >> mở trên {may2} thì sao => CALENDAR_HELP device={may2}
+- cho mình đường dẫn >> thôi hủy link đó đi => CALENDAR_FEED_REVOKE
+- máy {ten1} xem chung được không => CALENDAR_HELP topic=share
+## Trạng thái và lỗi
+@ nối lịch với {may1} >> đã dán link rồi
+@ cho link lịch >> thêm vào {may1} xong rồi
+@ đồng bộ {may1} >> xong
+- trên máy vẫn còn lịch {viec1} mình xóa rồi => CALENDAR_HELP topic=delay
+- nó báo link lỗi => CALENDAR_HELP topic=error
+- giờ bị lệch 7 tiếng => CALENDAR_HELP topic=timezone
+- bị trùng hai lần một lịch => CALENDAR_HELP topic=duplicate
+- kiểm tra giúp còn nối không => CALENDAR_STATUS
+- đang nối mấy máy => CALENDAR_STATUS
+- lần cuối cập nhật khi nào => CALENDAR_STATUS field=last_read
+- đổi điện thoại mới rồi làm lại sao => CALENDAR_HELP topic=new_device
+- gỡ ra khỏi {may1} thế nào => CALENDAR_HELP topic=remove
+- chỉ cho xem lịch công việc => ASK
+- tạm ngưng tới {ngay1} => ASK
+## Dễ nhầm
+@ đồng bộ lịch sang {may1}
+@ nhắc mình {viec1} {gio1} {ngay1}
+- mua {may2} mới {tien1} => EXPENSE_ADD amount={tien1#}
+- lịch treo tường {nho1} => EXPENSE_ADD amount={nho1#}
+- {ten1} bảo lịch đẹp lắm => NONE
+- mai nhắc mình mang {may2} đi sửa {gio2} => REMINDER_ADD date=2026-12-17 time={gio2#}
+- lịch sử Việt Nam khó học ghê => NONE
+- link này hay nè https://vi.wikipedia.org => ASK
+- điện thoại hết pin => NONE
+- mai lịch thế nào => AGENDA_QUERY date=2026-12-17
+- ghi: mật khẩu lịch là 1234 => NOTE_ADD
+- lịch cúp điện tuần này => ASK
+
+#05 xe-co | Xe cộ
+$xe=xe máy|ô tô|con Wave|xe Vision|con SH|xe tải nhỏ|chiếc Vios|xe của vợ
+$dv=thay nhớt|thay lốp|bảo dưỡng|thay lọc gió|thay má phanh|thay bugi|thay nước làm mát|rửa kim phun
+$km=12.000~12000|13.500~13500|8.200~8200|21k~21000|30 nghìn~30000|45.300~45300|5.800~5800
+$ky=2.000~2000|1.500~1500|3.000~3000|5.000~5000|10.000~10000
+$giay=đăng kiểm|bảo hiểm|phí đường bộ|bằng lái|đăng ký xe
+## Mốc theo km
+@ {dv1} {xe1} ở {km1} km
+@ {xe1} vừa {dv1}, đang {km1} km
+@ hôm nay {dv1} lúc {km1} km
+@ {xe1} chạy được {km1} km, mới {dv1} xong
+- {ky1} km nữa thay tiếp => VEHICLE_PLAN_SET kind={dv1} every_km={ky1#}
+- cứ {ky1} cây thì nhắc => VEHICLE_PLAN_SET kind={dv1} every_km={ky1#}
+- hoặc 6 tháng, cái nào tới trước thì nhắc => VEHICLE_PLAN_SET kind={dv1} every_months=6
+- hết {tien1} => EXPENSE_ADD label={dv1} amount={tien1#}
+- giờ nó {km2} rồi => VEHICLE_ODOMETER km={km2#}
+- nhầm, {km2} km mới đúng => VEHICLE_ODOMETER km={km2#}
+- khi nào phải {dv1} lại => VEHICLE_QUERY kind={dv1}
+- còn bao nhiêu km nữa => VEHICLE_QUERY kind={dv1}
+- còn {dv2} thì sao => VEHICLE_QUERY kind={dv2}
+- tháng mình chạy tầm 800 km => VEHICLE_SET monthly_km=800
+- mỗi tháng hỏi mình số km một lần nha => VEHICLE_SET ask_odometer=monthly
+- đừng hỏi số km nữa => VEHICLE_SET ask_odometer=off
+- làm ở tiệm anh {ten1} => VEHICLE_LOG_NOTE note={ten1}
+- hết {tien1} >> {ky1} km nữa nhắc => VEHICLE_PLAN_SET kind={dv1} every_km={ky1#}
+## Giấy tờ theo ngày
+@ {giay1} {xe1} hết hạn 20/3/2027
+@ {giay1} của {xe1} tới 20/3 năm sau là hết
+@ {xe1} {giay1} hạn 20/3/2027
+@ nhớ giúp {giay1} {xe1} 20/3/2027 hết hạn
+- nhắc trước 2 tuần => VEHICLE_PLAN_SET kind={giay1} before_days=14
+- nhắc trước một tháng với một tuần => VEHICLE_PLAN_SET kind={giay1} before_days=30,7
+- gia hạn rồi, thêm một năm => VEHICLE_PLAN_SET kind={giay1} due=2028-03-20
+- hết hạn chưa => VEHICLE_QUERY kind={giay1}
+- còn {giay2} thì 5/1 => VEHICLE_PLAN_SET kind={giay2} due=2027-01-05
+- đóng {giay1} hết {tien1} => EXPENSE_ADD label={giay1} amount={tien1#}
+- à 30/3 chứ không phải 20/3 => VEHICLE_PLAN_SET kind={giay1} due=2027-03-30
+- xe có những giấy tờ gì sắp hết hạn => VEHICLE_QUERY group=papers
+- lưu ảnh giấy đó được không => ASK
+- nhắc trước 2 tuần >> thôi 1 tháng cho chắc => VEHICLE_PLAN_SET kind={giay1} before_days=30
+- xong vụ {giay1} rồi => ASK kind={giay1}
+## Hai xe trở lên
+@ nhà mình có {xe1} với {xe2}
+@ thêm {xe1} và {xe2} vào sổ xe
+@ quản lý giúp hai xe: {xe1}, {xe2}
+- {dv1} {xe2} hôm nay ở {km1} km => VEHICLE_SERVICE_LOG vehicle={xe2} kind={dv1} km={km1#}
+- mới {dv1} xong => ASK reason=which_vehicle
+- {xe1} ấy => VEHICLE_SELECT vehicle={xe1}
+- mới {dv1} >> {xe2} => VEHICLE_SERVICE_LOG vehicle={xe2} kind={dv1}
+- xe nào sắp tới hạn {dv1} => VEHICLE_QUERY kind={dv1}
+- bán {xe1} rồi, bỏ ra đi => ASK action=VEHICLE_REMOVE
+- tốn cho {xe2} bao nhiêu rồi => VEHICLE_COST vehicle={xe2}
+- cái kia thì sao => VEHICLE_QUERY vehicle=other
+- {xe2} biển số đuôi 88 => VEHICLE_SET vehicle={xe2} plate=88
+- {xe1} {km1} km, {xe2} {km2} km => VEHICLE_ODOMETER km={km1#},{km2#}
+## Dễ nhầm
+@ {xe1} vừa {dv1}, đang {km1} km
+@ {dv1} {xe1} ở {km1} km
+- đổ xăng {nho1} => EXPENSE_ADD label=đổ xăng amount={nho1#}
+- gửi xe {nho1} => EXPENSE_ADD label=gửi xe amount={nho1#}
+- từ nhà tới công ty 12 km => NONE
+- chạy bộ được 5 km => NONE
+- {ten1} mới mua {xe2} đẹp lắm => NONE
+- mai {gio1} nhắc đem xe đi rửa => REMINDER_ADD date=2026-12-17 time={gio1#}
+- {ten1} mượn {xe1} rồi => ASK
+- xe bus số 32 chạy tới mấy giờ => NONE
+- tốc độ tối đa 80 km một giờ => NONE
+
+#06 dem-gio-tap-trung | Đếm giờ tập trung
+$hoc=học Anh|viết báo cáo|ôn thi|làm slide|đọc sách|code bài tập|dịch tài liệu|soạn giáo án|luyện đề|học từ vựng
+$len=25~25|30~30|45~45|50~50|60~60|90~90
+$nghi=5~5|10~10|15~15
+$hiep=2~2|3~3|4~4|5~5
+## Bắt đầu
+@ tập trung {len1} phút {hoc1}
+@ bấm giờ {len1} phút {hoc1}
+@ bật pomodoro {len1} phút để {hoc1}
+@ mình {hoc1} {len1} phút, canh giờ giúp
+@ đếm {len1} phút cho mình {hoc1}
+- nghỉ {nghi1} phút nhé => FOCUS_SET rest={nghi1#}
+- làm {hiep1} hiệp => FOCUS_SET rounds={hiep1#}
+- {hiep1} hiệp, nghỉ giữa {nghi1} phút => FOCUS_SET rounds={hiep1#} rest={nghi1#}
+- à {len2} phút đi => FOCUS_SET minutes={len2#}
+- còn bao lâu nữa => FOCUS_STATUS
+- còn mấy phút => FOCUS_STATUS
+- dừng => FOCUS_STOP
+- tạm dừng, có khách => FOCUS_PAUSE
+- tạm dừng >> chạy tiếp => FOCUS_RESUME
+- tạm dừng >> thôi nghỉ luôn => FOCUS_STOP
+- thêm {nghi1} phút => FOCUS_EXTEND minutes={nghi1#}
+- đổi sang {hoc2} => FOCUS_SET item={hoc2}
+- đừng nhắn gì trong lúc này => FOCUS_SET mute=true
+- bắt đầu lại từ đầu => FOCUS_RESTART
+- hiệp mấy rồi => FOCUS_STATUS field=round
+- xong sớm rồi => FOCUS_FINISH
+## Hết giờ
+@ tập trung {len1} phút {hoc1} >> ~hết giờ
+@ bấm giờ {len1} phút {hoc1} >> ~hết giờ
+@ pomodoro {len1} phút {hoc1}, {hiep1} hiệp >> ~hết giờ
+- làm hiệp nữa => FOCUS_START minutes={len1#}
+- tiếp đi => FOCUS_START
+- nghỉ {nghi1} phút rồi tiếp => FOCUS_REST minutes={nghi1#}
+- thôi hôm nay đủ rồi => FOCUS_END_DAY
+- chưa xong, thêm {nghi1} phút => FOCUS_EXTEND minutes={nghi1#}
+- lần này {len2} phút => FOCUS_START minutes={len2#}
+- xong {hoc1} rồi, chuyển sang {hoc2} => FOCUS_START item={hoc2}
+- nãy giờ lướt điện thoại không à => ASK
+- đừng tính hiệp vừa rồi => FOCUS_DISCARD
+- nghỉ {nghi1} phút >> thôi nghỉ {nghi2} phút => FOCUS_REST minutes={nghi2#}
+## Thống kê
+@ tập trung {len1} phút {hoc1} >> ~hết giờ >> xong
+@ {hoc1} {len1} phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ
+- hôm nay tập trung được bao lâu => FOCUS_REPORT range=today
+- tuần này thế nào => FOCUS_REPORT range=week
+- riêng {hoc1} được mấy tiếng => FOCUS_REPORT item={hoc1}
+- hôm nay tập trung được bao lâu >> còn hôm qua => FOCUS_REPORT range=yesterday
+- đặt mục tiêu mỗi ngày 2 tiếng => FOCUS_GOAL minutes=120
+- đạt mục tiêu chưa => FOCUS_REPORT field=goal
+- xóa phiên vừa rồi => FOCUS_DISCARD
+- mấy giờ mình tập trung tốt nhất => FOCUS_REPORT field=best_hour
+- hôm qua có làm gì không => FOCUS_REPORT range=yesterday
+- tắt mục tiêu đi => FOCUS_GOAL off=true
+## Dễ nhầm
+@ tập trung {len1} phút {hoc1}
+@ bấm giờ {len1} phút {hoc1}
+- {len2} phút nữa nhắc mình {viec1} => REMINDER_ADD item={viec1} minutes={len2#}
+- ăn trưa {nho1} => EXPENSE_ADD amount={nho1#}
+- tập trung ở cổng trường lúc {gio1} => ASK
+- mai {gio1} họp tập trung toàn công ty nhắc mình => REMINDER_ADD date=2026-12-17 time={gio1#}
+- {ten1} không tập trung gì cả => NONE
+- luộc trứng mất 10 phút => NONE
+- nghỉ phép 2 ngày => NONE
+- mua đồng hồ bấm giờ {tien1} => EXPENSE_ADD amount={tien1#}
+- xem phim 90 phút => ASK
+- hiệp hai đá hay hơn => NONE

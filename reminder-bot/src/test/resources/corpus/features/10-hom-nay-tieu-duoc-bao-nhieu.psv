@@ -1,0 +1,1102 @@
+# 10 · Hôm nay tiêu được bao nhiêu. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+10-0001|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Tôi không nghĩ Tom sẽ thích món súp mà tôi làm.|NONE
+10-0002|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 7tr >> đồng ý >> mười hai nhân tám là bao nhiêu|NONE
+10-0003|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> đi siêu thị 30 ngàn >> Cừu đang ăn cỏ.|NONE
+10-0004|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> tôi có đô la trong tháng tôi có thể chi tiêu bao nhiêu mỗi ngày trong tháng này|NONE
+10-0005|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> Chúng tôi vẫn chưa đói lắm.|NONE
+10-0006|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> đổ xăng 80k >> tìm ra phần trăm ba mươi là bao nhiêu của một trăm sáu mươi ba|NONE
+10-0007|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 7tr >> đồng ý >> cắt tóc 65k >> Cô ấy thích ăn cơm chiên cho bữa tối.|NONE
+10-0008|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> ăn lẩu 45 nghìn >> tổng của năm và hai|NONE
+10-0009|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 6 củ >> đồng ý >> Ông bố vừa đọc báo vừa ăn sáng.|NONE
+10-0010|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> chia một nghìn năm trăm cho một trăm sáu mươi|NONE
+10-0011|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> đổ xăng 70k >> Tôi tình cờ gặp thầy giáo của tôi tại nhà hàng đêm qua.|NONE
+10-0012|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 2tr5 >> đồng ý >> tính toán|NONE
+10-0013|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 7tr >> đồng ý >> Chúng tôi tặng họ thức ăn.|NONE
+10-0014|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 2tr5 >> đồng ý >> phần còn lại là bao nhiêu khi năm trăm hai mốt chia hết cho ba|NONE
+10-0015|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> xem phim 25k >> Đừng ăn thịt!|NONE
+10-0016|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 2tr5 >> đồng ý >> làm thế nào để tính toán lượng ba|NONE
+10-0017|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> Tôi thích ăn các loại hạt.|NONE
+10-0018|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 7tr cho tháng này >> đồng ý >> làm thế nào để bạn giải quyết ba hai|NONE
+10-0019|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Chúng ta ăn thịt.|NONE
+10-0020|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> căn bậc hai của bốn là gì|NONE
+10-0021|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Tại sao bạn không ăn rau củ|NONE
+10-0022|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 6 củ >> đồng ý >> đổ xăng 80k >> mười phần trăm của trăm|NONE
+10-0023|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Thông thường tôi ăn điểm tâm ở đây.|NONE
+10-0024|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mười ba cộng mười bốn bằng mấy|NONE
+10-0025|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> cắt tóc 70k >> Tôi muốn ăn một que kem.|NONE
+10-0026|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> cắt tóc 20k >> cho tôi biết câu trả lời của hai cộng hai|NONE
+10-0027|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 10 triệu >> đồng ý >> Tôi cảm thấy muốn ăn gì đó.|NONE
+10-0028|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 2tr5 >> đồng ý >> làm ơn thêm năm cộng với mười tám trừ bốn|NONE
+10-0029|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Tom đang ở trong bếp, hâm nóng đồ ăn thừa.|NONE
+10-0030|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|tháng này tiêu tối đa 6 củ >> đồng ý >> tìm và tổng của mười ba và mười bốn|NONE
+10-0031|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> Tôi muốn ăn.|NONE
+10-0032|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 6 củ >> đồng ý >> hai nhân bốn ra bao nhiêu|NONE
+10-0033|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> cắt tóc 65k >> Khi nào chúng tôi ăn? tôi đang đói|NONE
+10-0034|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 6 củ cho tháng này >> đồng ý >> trả lời phương trình tám lần bảy|NONE
+10-0035|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 7tr >> đồng ý >> Không chó bắt mèo ăn dơ.|NONE
+10-0036|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> ba cộng bốn bằng mấy|NONE
+10-0037|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 5tr cho tháng này >> đồng ý >> Bố tôi thường xuyên nấu ăn.|NONE
+10-0038|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> tôi cần tính toán tỷ lệ phần trăm này|NONE
+10-0039|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> Một giấc ngủ ngon đã làm cho anh ấy tỉnh táo lại.|NONE
+10-0040|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> năm chia ba ra bao nhiêu|NONE
+10-0041|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> Bạn là người ăn chay nhỉ.|NONE
+10-0042|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 6 củ >> đồng ý >> căn bậc hai của chín mươi bảy là gì|NONE
+10-0043|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 6 củ >> đồng ý >> trà sữa 70k >> Con chuột đang ăn con mèo.|NONE
+10-0044|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> xem phim 20k >> tôi muốn biết kết quả của hai mươi là đến hai|NONE
+10-0045|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 7tr >> đồng ý >> Câu chuyện của bạn không ăn nhập với thực tế.|NONE
+10-0046|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> xem phim 70k >> căn bậc hai của một trăm bốn mươi tám nghìn năm trăm tám mươi bảy là gì|NONE
+10-0047|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> xem phim 30 ngàn >> Cháy nhà hàng xóm bình chân như vại.|NONE
+10-0048|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 7tr >> đồng ý >> cho tôi biết lãi suất của bảy với lãi suất trong hai năm|NONE
+10-0049|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Chúng tôi cho họ đồ ăn.|NONE
+10-0050|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> bạn có thể giúp tôi tìm câu trả lời cho câu hỏi này không|NONE
+10-0051|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Tôi đã ăn một quả chuối.|NONE
+10-0052|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> ăn lẩu 35k >> nếu tôi có năm mươi đô la và chi tiêu hai mươi tư thì tôi sẽ còn lại bao nhiêu đô la|NONE
+10-0053|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Thịt này rất ngon.|NONE
+10-0054|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> cái gì bằng bốn cộng bốn|NONE
+10-0055|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 7tr >> đồng ý >> Cái này rất ngon.|NONE
+10-0056|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> cắt tóc 50k >> mười bốn chia hai ra bao nhiêu|NONE
+10-0057|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 10 triệu >> đồng ý >> Họ từng ăn sáng.|NONE
+10-0058|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> mười chia cho năm là gì|NONE
+10-0059|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Bạn không cần phải ăn nó.|NONE
+10-0060|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> ăn lẩu 65k >> chuyển đổi mười inch sang cm|NONE
+10-0061|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> Cô ấy tự hào về kỹ năng nấu ăn của mình.|NONE
+10-0062|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> một trăm ba mươi sáu cộng ba trăm tám mươi bảy bằng bao nhiêu|NONE
+10-0063|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Anh ta ăn rất nhanh.|NONE
+10-0064|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> làm thế nào để bạn trừ các số|NONE
+10-0065|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Vào rừng phải cẩn thận coi chừng quỷ ăn thịt trẻ em!|NONE
+10-0066|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng này 2tr5 >> đồng ý >> đi siêu thị 20k >> giải pháp|NONE
+10-0067|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> Trên bàn có nhiều đồ ăn đến nỗi cái bàn kêu lên cót két.|NONE
+10-0068|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 5tr cho tháng này >> đồng ý >> olly tổng của hai số bốn và sáu là gì|NONE
+10-0069|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> Tom lại đói.|NONE
+10-0070|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> phương trình tuyến tính là gì|NONE
+10-0071|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Ai không làm thì đừng có ăn.|NONE
+10-0072|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> kết quả cho tám mươi mốt chia chín|NONE
+10-0073|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> Tôi đã ăn trưa với bánh sandwich.|NONE
+10-0074|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng này 2tr5 >> đồng ý >> đổ xăng 35k >> một chia hết cho ba không|NONE
+10-0075|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> cắt tóc 50k >> Tôi chán đồ ăn nhanh rồi|NONE
+10-0076|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> đổ xăng 20k >> giải bài toán này|NONE
+10-0077|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 7tr >> đồng ý >> mua áo 20k >> Chúng tôi ăn thịt.|NONE
+10-0078|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 6 củ >> đồng ý >> giải quyết vấn đề này ba mươi mười hai|NONE
+10-0079|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Tôi sẽ ăn ngoài tối nay.|NONE
+10-0080|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng này 6 củ >> đồng ý >> đi siêu thị 80k >> cho biết giá trị của sin ba mươi là gì|NONE
+10-0081|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> ăn phở 30 ngàn >> Tom không thể ăn bằng đũa.|NONE
+10-0082|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> đi siêu thị 20k >> sáu lần sáu mươi tám là bao nhiêu|NONE
+10-0083|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> đi grab 80k >> Con sóc đang ăn thức ăn bên ngoài tay|NONE
+10-0084|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> xem phim 50k >> trả lời câu hỏi toán học này|NONE
+10-0085|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 2tr5 >> đồng ý >> Tôi không quá đói.|NONE
+10-0086|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> bạn có thể tính năm cộng năm không|NONE
+10-0087|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 2tr5 >> đồng ý >> Tom ăn cơm mỗi ngày.|NONE
+10-0088|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 6 củ >> đồng ý >> bảy lần bảy|NONE
+10-0089|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 10 triệu cho tháng này >> đồng ý >> George thấy tầu bắt đâu chuyển bánh.|NONE
+10-0090|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 7tr >> đồng ý >> một trăm trừ năm mươi là bao nhiêu|NONE
+10-0091|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> mua áo 100k >> Tôi chưa ăn hoa quả đâu.|NONE
+10-0092|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> tám mươi bảy trừ mười bốn là bao nhiêu|NONE
+10-0093|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Họ chỉ ăn cơm.|NONE
+10-0094|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> hai cộng hai bằng gì|NONE
+10-0095|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> ăn phở 45 nghìn >> Họ ăn giăm bông.|NONE
+10-0096|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> cho tôi biết công thức tính diện tích hình tròn|NONE
+10-0097|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Anh hãy mời chúng tôi ăn bữa chiều tại nhà hàng.|NONE
+10-0098|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> hai trăm chia cho năm là bao nhiêu|NONE
+10-0099|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> Sau khi ăn sáng, cô ấy đã mặc áo khoác rồi đi ra ngoài.|NONE
+10-0100|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng 10 triệu >> đồng ý >> năm hơn ba là bao nhiêu|NONE
+10-0101|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Hãy đeo tạp dề trước khi nấu ăn nha con.|NONE
+10-0102|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> căn bậc hai của mười là bao nhiê|NONE
+10-0103|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Trà chanh ngon hơn trà tắc.|NONE
+10-0104|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng này 7tr >> đồng ý >> trà sữa 25k >> câu trả lời cho mười là gì|NONE
+10-0105|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 7tr >> đồng ý >> Bạn đã bao giờ ăn côn trùng chưa?|NONE
+10-0106|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> căn bậc hai của ba mươi bốn là gì|NONE
+10-0107|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> trà sữa 30 ngàn >> Cơm mẹ nấu ngon lắm đấy!|NONE
+10-0108|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> bao nhiêu cm tạo nên một foot|NONE
+10-0109|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 3 triệu >> đồng ý >> Tôi thích ăn quả hạch|NONE
+10-0110|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|mình chỉ có 5tr cho tháng này >> đồng ý >> hai mươi ba lần năm mươi hai là gì|NONE
+10-0111|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 6 củ >> đồng ý >> trà sữa 65k >> Nếu bạn muốn giảm cân, bạn phải ngừng ăn vặt giữa các bữa ăn.|NONE
+10-0112|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 7tr cho tháng này >> đồng ý >> ba lần hai bằng sáu|NONE
+10-0113|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> Tớ không nhớ nổi hôm qua tớ phải ăn những gì|NONE
+10-0114|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> xem phim 35k >> mười cộng với y.|NONE
+10-0115|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 3 triệu >> đồng ý >> Tôi đang tìm một món quà cho một người bạn của tôi.|NONE
+10-0116|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng 6 củ >> đồng ý >> bốn cộng năm bằng chín|NONE
+10-0117|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> Tôi nghĩ là Zac đã ăn một quả táo.|NONE
+10-0118|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> ba cộng với ba trăm năm mươi lăm là bao nhiêu|NONE
+10-0119|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 2tr5 >> đồng ý >> Tôi thích ăn sandwich với giăm bông và phô mai.|NONE
+10-0120|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng này 5tr >> đồng ý >> đi siêu thị 30 ngàn >> có bao nhiêu ba có sẵn trong hai mươi bảy|NONE
+10-0121|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Bạn có biết ai nấu món này không?|NONE
+10-0122|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> cắt tóc 35k >> cộng với y là gì|NONE
+10-0123|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> cắt tóc 45 nghìn >> Mẹ tôi đang ăn kiêng theo chế độ banana diet.|NONE
+10-0124|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 3 triệu >> đồng ý >> một trăm hai mươi ba lần một trăm hai mươi ba là gì|NONE
+10-0125|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Mary nói cô ấy nấu ăn giỏi.|NONE
+10-0126|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> năm chia cho một là bao nhiêu|NONE
+10-0127|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 10 triệu cho tháng này >> đồng ý >> Loại cây này có thể ăn được.|NONE
+10-0128|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> kết quả của hai nhân hai là gì|NONE
+10-0129|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 3 triệu >> đồng ý >> Tôi vẫn chưa đói.|NONE
+10-0130|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> làm cách nào để trừ bốn cho hai|NONE
+10-0131|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|mình chỉ có 6 củ cho tháng này >> đồng ý >> Ai đã làm ra chiếc bánh này?|NONE
+10-0132|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 2tr5 >> đồng ý >> hai lần hai là gì|NONE
+10-0133|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Loại bia mà chúng tôi đã uống rất ngon.|NONE
+10-0134|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 6 củ >> đồng ý >> giải phương trình này một cộng một|NONE
+10-0135|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Rắc muối lên đồ ăn của bạn là một thói quen không tốt cho sức khỏe.|NONE
+10-0136|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 7tr >> đồng ý >> khóa học toán|NONE
+10-0137|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 6 củ >> đồng ý >> Nhà hàng này rất ngon.|NONE
+10-0138|Hỏi mức mỗi ngày|massive:qa_maths|cất riêng|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> nhân một nghìn với mười hai|NONE
+10-0139|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Ở Việt Nam, chúng tôi thường ăn bằng đũa.|NONE
+10-0140|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 2tr5 >> đồng ý >> một cộng với cái gì|NONE
+10-0141|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Tôi đã bắt đầu ngày mới với một bữa sáng ngon lành.|NONE
+10-0142|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 7tr >> đồng ý >> đổ xăng 35k >> hai mươi phần trăm của một trăm năm mươi là bao nhiêu|NONE
+10-0143|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Tôi không ăn đồ cay.|NONE
+10-0144|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 7tr cho tháng này >> đồng ý >> bốn chia hai bằng hai|NONE
+10-0145|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 5tr >> đồng ý >> đổ xăng 80k >> Ai không làm thì không được ăn.|NONE
+10-0146|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> ăn phở 80k >> bạn có thể cộng mười ba cộng năm cộng chín cho tôi được không|NONE
+10-0147|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Nhà hàng búp phê ở đâu?|NONE
+10-0148|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> mở máy tính|NONE
+10-0149|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> Bạn hãy ăn xong bữa trưa đi nào!|NONE
+10-0150|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> hai mươi phần trăm của một trăm hai mươi là bao nhiêu|NONE
+10-0151|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Nhà hàng buffet ở đâu?|NONE
+10-0152|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> hai trăm chia cho mười ba là gì|NONE
+10-0153|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Chúng tôi đang nấu ăn.|NONE
+10-0154|Hỏi mức mỗi ngày|massive:qa_maths|mở|câu thật|ngân sách tháng này 7tr >> đồng ý >> đi siêu thị 20k >> còn lại bao nhiêu sau khi lấy tám trừ bốn|NONE
+10-0155|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 5tr >> đồng ý >> Mẹ đang bận nấu bữa ăn tối.|NONE
+10-0156|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Cô ấy bị hóc thức ăn.|NONE
+10-0157|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Tối nay tôi không có hứng ăn đồ ăn Trung Quốc.|NONE
+10-0158|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> Tôi đang ăn.|NONE
+10-0159|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 10 triệu >> đồng ý >> Tôi biết một nhà hàng rất ngon.|NONE
+10-0160|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> mua áo 45 nghìn >> Bạn ăn gì cho bữa sáng?|NONE
+10-0161|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 2tr5 >> đồng ý >> Nhờ có bạn mà tôi đã hết thèm ăn|NONE
+10-0162|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Tôi đang ăn bánh mì.|NONE
+10-0163|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Rắc muối vào thức ăn của bạn là một thói quen không lành mạnh.|NONE
+10-0164|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Bò thích ăn cỏ.|NONE
+10-0165|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 7tr >> đồng ý >> đổ xăng 50k >> Nó chính là con gấu đói mà dân làng sợ hãi.|NONE
+10-0166|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> Bạn không nên nằm xuống ngay sau khi ăn.|NONE
+10-0167|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> Ăn ốc nói mò.|NONE
+10-0168|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 3 triệu >> đồng ý >> Tôi ăn điểm tâm mỗi sáng.|NONE
+10-0169|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Thôi đi nấu cơm đây, chiều gặp lại nha.|NONE
+10-0170|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Anh ấy rửa đôi tay bẩn của con bé trước khi ăn.|NONE
+10-0171|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|đặt hạn mức cả tháng 6 củ >> đồng ý >> Tôi đã ăn hai quả táo xanh và một bát nho xanh vào tối qua.|NONE
+10-0172|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 7tr >> đồng ý >> đi siêu thị 45 nghìn >> Mọi người đói chưa ạ?|NONE
+10-0173|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 6 củ >> đồng ý >> Tôi đáng lẽ phải ăn cơm.|NONE
+10-0174|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 7tr >> đồng ý >> Tom không ăn mừng gì cả.|NONE
+10-0175|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Tom đã ăn sáng trong nhà vệ sinh.|NONE
+10-0176|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 7tr >> đồng ý >> trà sữa 30 ngàn >> Họ ăn bột cây nhúc và săn bắt tôm cá, thú nhỏ trong rừng.|NONE
+10-0177|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 6 củ >> đồng ý >> cắt tóc 80k >> Bạn muốn ăn khi nào?|NONE
+10-0178|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> đổ xăng 25k >> Chúng ta tối nay đi ăn nhé.|NONE
+10-0179|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> Bạn có định ăn cái bánh cupcake đó không?|NONE
+10-0180|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> Thức ăn tại nhà hàng đó không được ngon cho lắm.|NONE
+10-0181|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 7tr >> đồng ý >> cắt tóc 45 nghìn >> Tôi chẳng bao giờ ăn tối ở trường.|NONE
+10-0182|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 10 triệu cho tháng này >> đồng ý >> Cậu bé đó đã bị khó tiêu sau khi ăn quá nhiều.|NONE
+10-0183|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> mua áo 70k >> Tôi thích các món ăn đường phố.|NONE
+10-0184|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> đổ xăng 35k >> Tôi biết ai đã ăn cái bánh đấy.|NONE
+10-0185|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> Sự ngon miệng đến trong khi ăn.|NONE
+10-0186|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> đi siêu thị 50k >> Bỏng ngô này rất ngon.|NONE
+10-0187|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Bạn không cảm thấy đói sao?|NONE
+10-0188|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 2tr5 >> đồng ý >> cắt tóc 70k >> Ở Thái người ta dùng quả dừa để làm đồ ăn, thức uống và đồ chơi.|NONE
+10-0189|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 7tr >> đồng ý >> Cuối tuần này bạn có muốn ăn tối ở nhà tôi không?|NONE
+10-0190|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> Tôi không thích ăn tối một mình.|NONE
+10-0191|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Thằng bé phủ nhận việc bản thân đã ăn cắp chiếc xe đạp.|NONE
+10-0192|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Quý ông ăn vận toàn màu đen kia là ai vậy?|NONE
+10-0193|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 2tr5 >> đồng ý >> Đây là những món đồ vô dụng.|NONE
+10-0194|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 3 triệu >> đồng ý >> Tôi ăn trưa với Tom gần như hằng ngày.|NONE
+10-0195|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Mẹ làm bánh mỳ kẹp phô mai cho bọn tôi ăn trưa.|NONE
+10-0196|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> Đó là một thời đại khó khăn, khi hàng ngàn người Mỹ phải chịu đựng nạn đói.|NONE
+10-0197|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 3 triệu cho tháng này >> đồng ý >> Anh ta là một nhân viên bồi bàn cho một nhà hàng ven biển.|NONE
+10-0198|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 6 củ cho tháng này >> đồng ý >> Bạn có đói bụng không?|NONE
+10-0199|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 2tr5 >> đồng ý >> tôi muốn ăn sushi|NONE
+10-0200|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 10 triệu >> đồng ý >> Mẹ tôi đang làm cho bố tôi một cái bánh.|NONE
+10-0201|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 7tr cho tháng này >> đồng ý >> Món đồ chơi đã hết pin rồi.|NONE
+10-0202|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 7tr >> đồng ý >> Họ đã cảm thấy ăn năn về những gì mà họ đã làm.|NONE
+10-0203|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Tôi vừa ăn xong bữa sáng.|NONE
+10-0204|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 10 triệu cho tháng này >> đồng ý >> Chú tôi đã tặng cho bạn một món quà.|NONE
+10-0205|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Tôi cũng thích bánh ngọt.|NONE
+10-0206|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> mua áo 65k >> Bạn đã đến nhà hàng Việt Nam mới mở kia chưa?|NONE
+10-0207|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 7tr >> đồng ý >> Có nhiều khách đến ăn tại nhà hang.|NONE
+10-0208|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|mình chỉ có 10 triệu cho tháng này >> đồng ý >> Tôi thích ăn dưa hấu.|NONE
+10-0209|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 10 triệu >> đồng ý >> Thu nhập của anh ấy không đủ chi trả cho bữa ăn đắt đỏ như thế.|NONE
+10-0210|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 6 củ >> đồng ý >> Thức ăn họ ăn hôm qua là đồ từ Paris.|NONE
+10-0211|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> Ông ta tố cáo người này tội ăn cắp.|NONE
+10-0212|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 7tr >> đồng ý >> Oa trữ cũng là ăn cắp.|NONE
+10-0213|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 5tr >> đồng ý >> Bạn đã bao giờ giúp vợ nấu cơm chưa?|NONE
+10-0214|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 10 triệu >> đồng ý >> mua áo 20k >> Hắn phạm tôi ăn cắp.|NONE
+10-0215|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|đặt hạn mức cả tháng 7tr >> đồng ý >> Tom ăn bún bò Huế.|NONE
+10-0216|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 7tr >> đồng ý >> Tom thích ăn cơm cháy.|NONE
+10-0217|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng 6 củ >> đồng ý >> Bạn muốn ăn trưa với tôi, hay là đi về nhà?|NONE
+10-0218|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Tom và Mary đã không nói với John là họ không thể ăn lạc.|NONE
+10-0219|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 7tr cho tháng này >> đồng ý >> Tôi cực kỳ đói.|NONE
+10-0220|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Anh ấy ăn nhiều.|NONE
+10-0221|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|tháng này tiêu tối đa 6 củ >> đồng ý >> Con chó đang ăn thịt.|NONE
+10-0222|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> Cảm ơn bạn vì một bữa ăn tuyệt vời.|NONE
+10-0223|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|tháng này tiêu tối đa 2tr5 >> đồng ý >> Tôi không có hứng ăn đồ Tàu tối nay.|NONE
+10-0224|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> Bạn có thể giới thiệu một nhà hàng dễ chịu gần đây không?|NONE
+10-0225|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Dì đã gửi cho tôi một món quà sinh nhật.|NONE
+10-0226|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|mình chỉ có 10 triệu cho tháng này >> đồng ý >> Bạn ăn không được nhanh cho lắm, phải không?|NONE
+10-0227|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 3 triệu >> đồng ý >> xem phim 70k >> Nói trong lúc mồm đầy thức ăn là một việc không lịch sự.|NONE
+10-0228|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|tháng này tiêu tối đa 5tr >> đồng ý >> Bạn có nghĩ rằng ăn cơm cùng gia đình là một việc quan trọng không?|NONE
+10-0229|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 5tr >> đồng ý >> Chúc ngủ ngon Tatoeba. Mai gặp lại nhé!|NONE
+10-0230|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Hôm nay tôi muốn ăn thứ gì đó nhẹ nhàng quá.|NONE
+10-0231|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng này 5tr >> đồng ý >> trà sữa 65k >> Tao luôn cảm thấy đói bụng.|NONE
+10-0232|Hỏi mức mỗi ngày|tatoeba:an-gi|mở|câu thật|ngân sách tháng 2tr5 >> đồng ý >> Cô ấy bán đồ ăn|NONE
+10-0233|Hỏi mức mỗi ngày|tatoeba:an-gi|cất riêng|câu thật|ngân sách tháng này 7tr >> đồng ý >> đi grab 35k >> Tom không ăn đủ trái cây.|NONE
+10-0234|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|thêm từ đệm|tháng này tiêu tối đa 3 triệu >> đồng ý >> Tôi thích hát karaoke. >> hôm nay tiêu được bao nhiêu nhá|BUDGET_DAILY date=today
+10-0235|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|tháng này tiêu tối đa 10 triệu >> đồng ý >> Tôi thích ngô. >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0236|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Tom lớn tuổi hơn nhiều so với em gái của anh ấy. >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0237|Hỏi mức mỗi ngày|tự soạn + wildchat|cất riêng|chuẩn|tháng này tiêu tối đa 6 củ >> đồng ý >> tên của bạn là gì? >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0238|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> Chúng tôi đến sau nửa đêm. >> hnay con dc tieu nhiu|BUDGET_DAILY date=today
+10-0239|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|tháng này tiêu tối đa 6 củ >> đồng ý >> Mọi người đang dậy. >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0240|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Tôi thấy hoa vàng trên cỏ xanh. >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0241|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> Bạn biết anh độ mixi không >> mua cái 90k được không|BUDGET_CHECK amount=90000
+10-0242|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> Mọi người đều nhất trí. >> neu tieu 75 ngan hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=75000
+10-0243|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|thêm từ đệm|tháng này tiêu tối đa 10 triệu >> đồng ý >> Tom đang nấu khoai tây. >> ê trừ tiền nhà 60 nghìn ra thì sao|BUDGET_WHAT_IF amount=60000
+10-0244|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|chuẩn|tháng này tiêu tối đa 10 triệu >> đồng ý >> Chúng ta đều mười tám tuổi. >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0245|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|không dấu|tháng này tiêu tối đa 6 củ >> đồng ý >> hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> rieng di lai thi sao|BUDGET_DAILY category=đi lại
+10-0246|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|chuẩn|tháng này tiêu tối đa 10 triệu >> đồng ý >> Chúng ta bị lạc trong hang. >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0247|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|tháng này tiêu tối đa 7tr >> đồng ý >> Chúng ta cần anh ấy cho kế hoạch này. >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0248|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|tháng này tiêu tối đa 5tr >> đồng ý >> Tôi thức dậy. >> hôm nay tiêu được bao nhiêu >> đi siêu thị 35k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0249|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|tháng này tiêu tối đa 3 triệu >> đồng ý >> Bạn nghĩ sao về giọng hát của Chipu, hãy nói thật >> hôm nay tiêu được bao nhiêu >> tính lại từ 5/1|BUDGET_DAILY from=2027-01-05
+10-0250|Chưa có hạn mức|tự soạn + tatoeba|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> Tôi ghét cá. >> 4 triệu rưỡi một tháng nhá|BUDGET_SET category=all amount=4500000
+10-0251|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Tom rùng mình. >> 4 trieu ruoi >> đồng ý|BUDGET_SAVE category=all amount=4500000
+10-0252|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Tom đội tóc giả. >> 5tr >> à 2tr5|BUDGET_SET category=all amount=2500000
+10-0253|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|hôm nay tiêu được bao nhiêu >> validator.isrequired() có phải là gọi hàm trong javascrip >> lấy theo tháng trước|BUDGET_SET from=last_month
+10-0254|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi giúp anh ấy. >> lương 7tr, để dành một nửa|ASK
+10-0255|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|thêm từ đệm|hôm nay tiêu được bao nhiêu >> Tôi có từ điển. >> bot ơi không muốn đặt|NONE
+10-0256|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Nó chỉ là đứa trẻ bảy tuổi. >> bot thấy bao nhiêu là hợp lý|BUDGET_SUGGEST
+10-0257|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Sai, tôi đang chát với bạn bằng tiếng việt, và tôi yêu cầu nội dung trả về bằng tiếng việt >> chia theo tuần đi|BUDGET_SET period=week
+10-0258|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Cô ấy thích Hiroshima hơn những thành phố khác. >> để lúc khác|NONE
+10-0259|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi nghỉ hưu vì lí do sức khoẻ. >> lương về ngày 5|BUDGET_SET start_day=5
+10-0260|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi rất thích quốc kì. >> mình lương tuần|BUDGET_SET period=week
+10-0261|Chưa có hạn mức|tự soạn + wildchat|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> Birus zeus là gì? >> ờ chỉ tính ăn uống thôi|ASK category=ăn uống
+10-0262|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Cô ấy rất trẻ. >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0263|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Đây là một con mèo con. >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0264|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tôi chỉ muốn thử phản ứng của Tom thôi mà. >> nâng lên 10 triệu|BUDGET_SET category=all amount=10000000
+10-0265|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> cách chọn công cụ social media marketing >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0266|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Họ đã trở nên giàu có. >> bot ơi vậy giờ nhịn à|NONE
+10-0267|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Đó là một con thỏ hung ác. >> này khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0268|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Em bé khóc rồi. >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0269|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Bạn có biết cách thoát khỏi flyio ssh console không? >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0270|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tôi chẳng muốn làm hại anh. >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0271|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Anh ta sống tách rời khỏi gia đình. >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0272|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> Cô ấy làm duyên với mọi người. >> hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0273|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> Cách sử dụng yến sào trong chế độ ăn uống hàng ngày >> ờ hôm nay tiêu hết 500k|EXPENSE_ADD amount=500000
+10-0274|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> Tôi cần sự giúp đỡ của anh. >> còn bao nhiêu ngày nữa tới tết|DATE_COUNT
+10-0275|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> Bà ấy dường như cô đơn. >> Quân còn nợ bao nhiêu|DEBT_QUERY person=Quân
+10-0276|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> Cô ấy đã lớn nhiều! Chẳng bao lâu cô ấy sẽ cao bằng mẹ. >> hôm nay đi được bao nhiêu bước|NONE
+10-0277|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|ngân sách tháng 2tr5 >> đồng ý >> các cách làm khi con mang absolute không bị opacity khi hover vào phần tử cha >> cho Mai mượn 15k nghen|DEBT_ADD person=Mai amount=15000
+10-0278|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> Nó bắt đầu khóc. >> à còn bao nhiêu thuốc|MEDICINE_STOCK
+10-0279|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Chúng ta thật tâm đầu ý hợp. >> hồ tiêu bao nhiêu một ký|NONE
+10-0280|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> Tôi buồn ngủ. >> ví còn bao nhiêu|WALLET_BALANCE
+10-0281|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|ngân sách tháng 5tr >> đồng ý >> bạn biết seagame 23 >> tiêu chảy uống gì|NONE
+10-0282|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> Tôi có mang theo đây một bảng tóm tắt thành tích. >> hom nay tieu duoc bao nhieu|BUDGET_DAILY date=today
+10-0283|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> Nó sống một mình. >> con tieu duoc bao nhieu nua|BUDGET_DAILY date=today
+10-0284|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> Tôi đang điều tra vụ án khác. >> ừm hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0285|Hỏi mức mỗi ngày|tự soạn + wildchat|cất riêng|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> cách để luyện tư duy phản biện >> mỗi ngày được bao nhiêu nghen|BUDGET_DAILY
+10-0286|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> Chúng ta đang đứng trên thành phố bị mất tích Atlantis. >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0287|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> Chúng ta nên nỗ lực duy trì hòa bình thế giới. >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0288|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|viết tắt|ngân sách tháng 2tr5 >> đồng ý >> Đây là áo của ba tôi. >> cuối tuần này xài bn là vừa|BUDGET_DAILY range=weekend
+10-0289|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> wordpress là gì >> mua cái 15k được không|BUDGET_CHECK amount=15000
+10-0290|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> Tôi đã chuyển tin nhắn cho cô ta. >> neu tieu 180k hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=180000
+10-0291|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 3 triệu >> đồng ý >> Tôi đi qua đó một mình. >> tru tien nha 180k ra thi sao|BUDGET_WHAT_IF amount=180000
+10-0292|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> Chúng ta hết bơ rồi. >> bot ơi có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0293|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Hãy rút ngắn gọn lại >> riêng giải trí thì sao|BUDGET_DAILY category=giải trí
+10-0294|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|viết tắt|ngân sách tháng 5tr >> đồng ý >> Anh ấy từng làm việc ở Hà Nội. >> hnay tiêu dc bn >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0295|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> Đó là một điều mâu thuẫn. >> hom nay tieu duoc bao nhieu >> sao ít vậy|BUDGET_EXPLAIN
+10-0296|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> Anh ta quá già đối với cô ta. >> hôm nay tiêu được bao nhiêu >> an lau 35k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0297|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> descending là gì >> hôm nay tiêu được bao nhiêu >> tính lại từ ngày 30|BUDGET_DAILY from=2026-12-30
+10-0298|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> Tom đã mở cổng. >> 2tr5 một tháng|BUDGET_SET category=all amount=2500000
+10-0299|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> Tôi đã nghĩ là Tom sẽ trồng những cây hóa đó gần cây sồi. >> 2tr5 >> đồng ý|BUDGET_SAVE category=all amount=2500000
+10-0300|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> Anh ta chịu trách nhiệm cho việc đó. >> 7tr >> à 10 triệu|BUDGET_SET category=all amount=10000000
+10-0301|Chưa có hạn mức|tự soạn + wildchat|mở|viết tắt|mỗi ngày mình nên tiêu bao nhiêu >> chatgpt là gì? >> lấy theo thg trước|BUDGET_SET from=last_month
+10-0302|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> Cái đèn pin này cần hai cục pin. >> luong 4 trieu ruoi, de danh mot nua|ASK
+10-0303|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> Chúng tôi chỉ muốn nhanh chóng thoát ra khỏi đây. >> không muốn đặt|NONE
+10-0304|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> Chúng tôi bị mắc kẹt vì cơn bão. >> bot thấy bao nhiêu là hợp lý|BUDGET_SUGGEST
+10-0305|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> bank account for withdrawer payoneer là gì >> chia theo tuần đi|BUDGET_SET period=week
+10-0306|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> Tom cảm thấy bất lực và sợ hãi. >> de luc khac|NONE
+10-0307|Chưa có hạn mức|tự soạn + tatoeba|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> Tôi bị đau bụng. >> ờ lương về ngày 5|BUDGET_SET start_day=5
+10-0308|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> Anh ấy đứng hạng bét trong lớp. >> mình lương tuần|BUDGET_SET period=week
+10-0309|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> Ngoại giao là gì? Lãnh sự là gì? Chi ví dụ >> chỉ tính ăn uống thôi|ASK category=ăn uống
+10-0310|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tôi biết là bạn sẽ thích nó mà. >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0311|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tôi thấy hạnh phúc khi ở bên em. >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0312|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Cái này tôi đãi. >> nâng lên 3 triệu|BUDGET_SET category=all amount=3000000
+10-0313|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Hãy giải thích cho tôi về word embedding >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0314|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tôi thích tập thể hình. >> vậy giờ nhịn à|NONE
+10-0315|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tôi có nhiều việc phải làm. >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0316|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tôi đã quyết định đi Mỹ thay vì đi châu Âu. >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0317|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|thêm từ đệm|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> cách 1 như thế nào, tôi phải làm gì >> à hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0318|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|không dấu|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Cô ấy đã hòa giải với người bạn của mình. >> ghi nham, co 1tr2 thoi|EXPENSE_EDIT amount=1200000
+10-0319|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tom là em trai tôi. >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0320|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Anh ấy là một chuyên gia câu cá. >> hom nay chi bao nhieu|REPORT_TOTAL range=today
+10-0321|Dễ nhầm|tự soạn + wildchat|mở|không dấu|hôm nay tiêu được bao nhiêu >> trong quá trình đặt xe bạn có điều gì chưa hài lòng cần cải thiện thêm không? >> hom nay tieu het 1tr2|EXPENSE_ADD amount=1200000
+10-0322|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Mary tựa đầu lên vai Tom. >> còn bao nhiêu ngày nữa tới tết|DATE_COUNT
+10-0323|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Chúng ta đã từng là người yêu của nhau. >> Nam còn nợ bao nhiêu|DEBT_QUERY person=Nam
+10-0324|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi đã mất hứng thú. >> hôm nay đi được bao nhiêu bước|NONE
+10-0325|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|hôm nay tiêu được bao nhiêu >> làm thế nào để sắp xếp tất cả các phần tử của 1 vector theo thứ tự từ điển >> cho Ngọc mượn 50k|DEBT_ADD person=Ngọc amount=50000
+10-0326|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|hôm nay tiêu được bao nhiêu >> Mẹ tôi là một người tuyệt vời. >> còn bn thuốc|MEDICINE_STOCK
+10-0327|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Tom đang đứng ngay bên cạnh Mary. >> ho tieu bao nhieu mot ky|NONE
+10-0328|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|hôm nay tiêu được bao nhiêu >> Tôi đã hứa với Tom là tôi sẽ chờ đợi. >> ví còn bn|WALLET_BALANCE
+10-0329|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> oop, ctdl&gt là gì ví dụ >> tiêu chảy uống gì|NONE
+10-0330|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Tôi ghét cuộc đời mình. >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0331|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Cô ấy chưa từng tới Hokkaido. >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0332|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Anh ấy đã ngồi cạnh tôi. >> hom nay xai them duoc nhieu|BUDGET_DAILY date=today
+10-0333|Hỏi mức mỗi ngày|tự soạn + wildchat|cất riêng|chuẩn|đặt hạn mức cả tháng 10 triệu >> đồng ý >> hãy cho ví dụ khác cụ thể hơn >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0334|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> Tôi đã chán làm việc ở đây rồi. >> hnay con dc tieu nhiu|BUDGET_DAILY date=today
+10-0335|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Cô ấy đã lên Tokyo khi cô ấy mười tám tuổi. >> bot ơi mai thì sao|BUDGET_DAILY date=tomorrow
+10-0336|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|viết tắt|đặt hạn mức cả tháng 3 triệu >> đồng ý >> Anh ấy là người tốt. >> cuối tuần này xài bn là vừa|BUDGET_DAILY range=weekend
+10-0337|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|thêm từ đệm|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Một số Câu hỏi về phân tích thời kì ảnh hưởng đến các yếu tố cấu thành năng suất của đậu tương? >> ừm mua cái 200 nghìn được không|BUDGET_CHECK amount=200000
+10-0338|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức cả tháng 6 củ >> đồng ý >> Tôi cần thìa, dĩa và dao. Cảm ơn bạn rất nhiều. >> nếu tiêu 180k hôm nay thì mỗi ngày còn bao nhiêu nghen|BUDGET_WHAT_IF amount=180000
+10-0339|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> Tom là một đứa trẻ cực kỳ hướng nội. >> trừ tiền nhà 35k ra thì sao|BUDGET_WHAT_IF amount=35000
+10-0340|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức cả tháng 10 triệu >> đồng ý >> Anh ấy đã đến kịp chuyến tàu cuối cùng. >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0341|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> Việt nam có bao nhiêu người dân >> riêng đi lại thì sao|BUDGET_DAILY category=đi lại
+10-0342|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Đó có lẽ là lỗi của tôi. >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0343|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|viết tắt|đặt hạn mức cả tháng 2tr5 >> đồng ý >> Bố tôi bơi rất giỏi. >> hnay tiêu dc bn >> sao it vay|BUDGET_EXPLAIN
+10-0344|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức cả tháng 7tr >> đồng ý >> Tôi nghĩ có một người đang thầm yêu Tom. >> hôm nay tiêu được bao nhiêu >> mua áo 30 ngàn >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0345|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|viết tắt|đặt hạn mức cả tháng 7tr >> đồng ý >> Tôi không hiểu ở bước 4 bạn có thể làm cho nó dễ hiểu hơn không? >> hnay tiêu dc bn >> tính lại từ 5/1|BUDGET_DAILY from=2027-01-05
+10-0346|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|còn xài được nhiêu tiền nữa >> Anh ta xì mũi. >> 10 triệu một tháng|BUDGET_SET category=all amount=10000000
+10-0347|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|còn xài được nhiêu tiền nữa >> Tôi đã đến bệnh viện thăm vợ. >> 2tr5 >> đồng ý|BUDGET_SAVE category=all amount=2500000
+10-0348|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|còn xài được nhiêu tiền nữa >> Tôi có quyển từ điển giống y hệt. >> 7tr >> à 3 triệu|BUDGET_SET category=all amount=3000000
+10-0349|Chưa có hạn mức|tự soạn + wildchat|mở|viết tắt|còn xài được nhiêu tiền nữa >> quá trình ép khuôn vỏ xúc xích từ collagen như thế nào và nêu chi tiết cụ thể về phương pháp ấy >> lấy theo thg trước|BUDGET_SET from=last_month
+10-0350|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> Tôi đã gặp mọi người rồi. >> lương 3 triệu, để dành một nửa|ASK
+10-0351|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> Tom dường như bị say sóng. >> không muốn đặt|NONE
+10-0352|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|còn xài được nhiêu tiền nữa >> Bà ấy đã hạ sinh một em bé khỏe mạnh. >> bot thấy bao nhiêu là hợp lý|BUDGET_SUGGEST
+10-0353|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|còn xài được nhiêu tiền nữa >> Elsa speak và ChatGPT của OPENAI có thể kết hợp công nghệ như thế nào? >> chia theo tuần đi|BUDGET_SET period=week
+10-0354|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|còn xài được nhiêu tiền nữa >> Tôi bị nấc cụt. >> de luc khac|NONE
+10-0355|Chưa có hạn mức|tự soạn + tatoeba|mở|thêm từ đệm|còn xài được nhiêu tiền nữa >> Tôi hoàn toàn kiệt sức. >> à lương về ngày 5|BUDGET_SET start_day=5
+10-0356|Chưa có hạn mức|tự soạn + tatoeba|mở|thêm từ đệm|còn xài được nhiêu tiền nữa >> Tôi tưởng bạn sẽ khóc. >> ừm mình lương tuần|BUDGET_SET period=week
+10-0357|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|còn xài được nhiêu tiền nữa >> Leibniz's notation đọc bằng tiếng việt như thế nào / >> chỉ tính ăn uống thôi|ASK category=ăn uống
+10-0358|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|thêm từ đệm|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tom đã rất mệt mỏi. >> ờ vượt vì khoản nào|REPORT_LARGEST range=month
+10-0359|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|không dấu|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tôi vẫn còn của tôi. >> bo khoan do ra khoi han muc|EXPENSE_EXCLUDE
+10-0360|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Chúng tôi có chỗ cho hai giường. >> nâng lên 3 triệu|BUDGET_SET category=all amount=3000000
+10-0361|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> giải bài toán trên nhưng hãy sử dụng cách giải hệ phương trình và dùng phương pháp thế >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0362|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Cô ấy thích tán gẫu với bạn bè qua điện thoại. >> vậy giờ nhịn à|NONE
+10-0363|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tôi đã hát với Tom. >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0364|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Mary ngất đi ngay khi thấy kim tiêm. >> từ giờ đến cuối tháng mỗi ngày bao nhiêu nhá|BUDGET_DAILY
+10-0365|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bạn có biết về quyển sách cẩm nang lãnh đạo không >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0366|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|không dấu|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tôi có một giấc mơ kỳ lạ. >> ghi nham, co 1tr2 thoi|EXPENSE_EDIT amount=1200000
+10-0367|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> Tôi đã bị gãy mắt cá chân. >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0368|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> Tom tin Mary. >> ờ hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0369|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> làm sao để học giỏi quy hoạch động >> hôm nay tiêu hết 60 nghìn|EXPENSE_ADD amount=60000
+10-0370|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> Tôi ước gì mình trẻ lại. >> còn bao nhiêu ngày nữa tới tết|DATE_COUNT
+10-0371|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> Anh ấy còn trẻ và chưa trưởng thành. >> Ngoc con no bao nhieu|DEBT_QUERY person=Ngọc
+10-0372|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|ngân sách tháng 7tr >> đồng ý >> Tôi rất mệt khi phải đuổi theo bạn >> hom nay di duoc bao nhieu buoc|NONE
+10-0373|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> số lượng từ bạn có thể trả lời trong 1 lần là >> cho Thảo mượn 2 triệu|DEBT_ADD person=Thảo amount=2000000
+10-0374|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> Cái này dễ dùng. >> con bao nhieu thuoc|MEDICINE_STOCK
+10-0375|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|ngân sách tháng 10 triệu >> đồng ý >> Tôi phát hiện ra Tom là người yêu cũ của Mary. >> hồ tiêu bn một ký|NONE
+10-0376|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|ngân sách tháng 7tr >> đồng ý >> Tôi thấy Tom hắt hơi. >> ví còn bn|WALLET_BALANCE
+10-0377|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> cách hack spin coin master >> tiêu chảy uống gì|NONE
+10-0378|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> Chúng tôi đã đợi. >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0379|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> Tom ghét sữa chua. >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0380|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|mình chỉ có 7tr cho tháng này >> đồng ý >> Tom gieo mạ. >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0381|Hỏi mức mỗi ngày|tự soạn + wildchat|cất riêng|không dấu|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> còn cách nào để clear hình ảnh trong Clipboard không >> moi ngay duoc bao nhieu|BUDGET_DAILY
+10-0382|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|mình chỉ có 5tr cho tháng này >> đồng ý >> Tôi hiểu tiếng Pháp. >> hnay con dc tieu nhiu|BUDGET_DAILY date=today
+10-0383|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Tom say quắc cần câu. >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0384|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Tôi tàng hình. >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0385|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|viết tắt|mình chỉ có 10 triệu cho tháng này >> đồng ý >> bạn khác dì phiên bản trước >> mua cái 75 ngàn dc ko|BUDGET_CHECK amount=75000
+10-0386|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|viết tắt|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Đó là Tom, anh trai tôi. >> nếu tiêu 1 củ hnay thì mỗi ngày còn bn|BUDGET_WHAT_IF amount=1000000
+10-0387|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Chúng tôi đóng cửa lúc nửa đêm. >> tru tien nha 120k ra thi sao|BUDGET_WHAT_IF amount=120000
+10-0388|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> Tôi muốn sữa. >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0389|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|mình chỉ có 7tr cho tháng này >> đồng ý >> hãy làm cách tôiis ưu hơn >> riêng cà phê thì sao|BUDGET_DAILY category=cà phê
+10-0390|Hỏi mức mỗi ngày|tự soạn + tatoeba|cất riêng|không dấu|mình chỉ có 3 triệu cho tháng này >> đồng ý >> Tom có rất nhiều bạn gái. >> hom nay tieu duoc bao nhieu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0391|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|thêm từ đệm|mình chỉ có 2tr5 cho tháng này >> đồng ý >> Tom đi theo. >> ừm hôm nay tiêu được bao nhiêu >> ê sao ít vậy|BUDGET_EXPLAIN
+10-0392|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> Tôi đến từ Transylvania. >> hom nay tieu duoc bao nhieu >> ăn phở 65k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0393|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|không dấu|mình chỉ có 5tr cho tháng này >> đồng ý >> tại sao bài này lại áp dụng biến bậc hai >> hom nay tieu duoc bao nhieu >> tính lại từ thứ 6|BUDGET_DAILY from=2026-12-18
+10-0394|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi ghét câu đố. >> 10 triệu một tháng|BUDGET_SET category=all amount=10000000
+10-0395|Chưa có hạn mức|tự soạn + tatoeba|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> Tôi sẽ đi đường này. >> 7tr >> ê đồng ý|BUDGET_SAVE category=all amount=7000000
+10-0396|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Chúng tôi biết chuyện đó. >> 6 củ >> a 5tr|BUDGET_SET category=all amount=5000000
+10-0397|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|hôm nay tiêu được bao nhiêu >> việt am có bao nhiêu dân tộc >> lấy theo tháng trước|BUDGET_SET from=last_month
+10-0398|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|không dấu|hôm nay tiêu được bao nhiêu >> Tôi gào hét. >> luong 6 cu, de danh mot nua|ASK
+10-0399|Chưa có hạn mức|tự soạn + tatoeba|cất riêng|không dấu|hôm nay tiêu được bao nhiêu >> Tôi đi vào trong. >> khong muon dat|NONE
+10-0400|Chưa có hạn mức|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Tom đi loạng choạng. >> bot thay bao nhieu la hop ly|BUDGET_SUGGEST
+10-0401|Chưa có hạn mức|tự soạn + wildchat|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 10 câu nói hay về tình bạn >> chia theo tuần đi|BUDGET_SET period=week
+10-0402|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Cô ấy là Betty. >> để lúc khác|NONE
+10-0403|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi thích nước khoáng hơn. >> lương về ngày 5|BUDGET_SET start_day=5
+10-0404|Chưa có hạn mức|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Tom đến từ Boston. >> mình lương tuần|BUDGET_SET period=week
+10-0405|Chưa có hạn mức|tự soạn + wildchat|mở|không dấu|hôm nay tiêu được bao nhiêu >> cách bôi đỏ hàm có điều kiện trong excel >> chi tinh an uong thoi|ASK category=ăn uống
+10-0406|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tom đã làm nhiều hơn những gì chúng tôi yêu cầu. >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0407|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Bố bạn đã dạy tôi mọi điều tôi biết. >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0408|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Con chim ở trên thiên đường. >> nâng lên 5tr|BUDGET_SET category=all amount=5000000
+10-0409|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Giải thích cách dùng hàm glutMotionFunc trong thư viện đồ hoạ OpenGl >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0410|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|thêm từ đệm|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Trời nhiều gió. >> ờ vậy giờ nhịn à|NONE
+10-0411|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Em ấy rất nhỏ tuổi. >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0412|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Tom muốn sống lâu trăm tuổi. >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0413|Đã vượt hoặc sắp hết tháng|tự soạn + wildchat|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> phiên bản của bạn là bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0414|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|cất riêng|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Chúng tôi đã thấy mọi thứ. >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0415|Đã vượt hoặc sắp hết tháng|tự soạn + tatoeba|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> Chúng tôi/ta đã già đi. >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0416|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Cái đó tại vì bạn là đàn bà. >> hom nay chi bao nhieu|REPORT_TOTAL range=today
+10-0417|Dễ nhầm|tự soạn + wildchat|mở|không dấu|hôm nay tiêu được bao nhiêu >> hãy thiết kế cho tôi một trang wed đơn giản có những yêu cầu sau: >> hom nay tieu het 50k|EXPENSE_ADD amount=50000
+10-0418|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Anh ấy đặt tay lên vai tôi. >> con bao nhieu ngay nua toi tet|DATE_COUNT
+10-0419|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Tôi e rằng bạn kết nối với số sai. >> Trang còn nợ bao nhiêu|DEBT_QUERY person=Trang
+10-0420|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> Đó là một sự cố nhỏ. >> hôm nay đi được bao nhiêu bước|NONE
+10-0421|Dễ nhầm|tự soạn + wildchat|mở|không dấu|hôm nay tiêu được bao nhiêu >> Phân tích thị trường chứng khoán việt nam ngày 2/6/2023 >> cho Thao muon 60 nghin|DEBT_ADD person=Thảo amount=60000
+10-0422|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Chúng tôi sợ lỡ chuyến tầu. >> con bao nhieu thuoc|MEDICINE_STOCK
+10-0423|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Anh ấy là người chơi quần vợt giỏi. >> hồ tiêu bao nhiêu một ký|NONE
+10-0424|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hôm nay tiêu được bao nhiêu >> Anh ấy quen lao động. >> vi con bao nhieu|WALLET_BALANCE
+10-0425|Dễ nhầm|tự soạn + wildchat|cất riêng|thêm từ đệm|hôm nay tiêu được bao nhiêu >> Làm thế nào để sáng tạo? >> ờ tiêu chảy uống gì|NONE
+10-0426|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng này 7tr >> đồng ý >> xem phim 45 nghìn >> Cô ta quay ngoắt đi. >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0427|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> đi siêu thị 30 ngàn >> Tôi quen người họa sỹ vẽ bức tranh này. >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0428|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|viết tắt|ngân sách tháng này 3 triệu >> đồng ý >> đi grab 45 nghìn >> Tôi muốn thực hiện ý nguyện cuối cùng của cha trước khi cha mất. >> hnay xài thêm dc nhiêu|BUDGET_DAILY date=today
+10-0429|Hỏi mức mỗi ngày|tự soạn + wildchat|cất riêng|thêm từ đệm|ngân sách tháng này 2tr5 >> đồng ý >> ăn phở 100k >> Vì sao bạn muốn trở thành Tình nguyện viên hỗ trợ sự kiện? >> mỗi ngày được bao nhiêu nhé|BUDGET_DAILY
+10-0430|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> ăn lẩu 100k >> Tom là tài xế xa tải. >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0431|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|không dấu|ngân sách tháng này 7tr >> đồng ý >> đi siêu thị 35k >> Tôi muốn nhận cậu trở thành thành viên của câu lạc bộ của chúng tôi. >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-0432|Hỏi mức mỗi ngày|tự soạn + tatoeba|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> đi grab 80k >> Nó trừng phạt con của nó. >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0433|Hỏi mức mỗi ngày|tự soạn + wildchat|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> đi grab 80k >> hãy thử dùng với 1 số khác >> mua cái 75 ngàn được không|BUDGET_CHECK amount=75000
+10-0434|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 3 triệu >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0435|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 2tr5 >> đồng ý >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0436|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 2tr5 >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0437|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|tháng này tiêu tối đa 7tr >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0438|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 2tr5 >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0439|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 3 triệu >> đồng ý >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-0440|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0441|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> mua cai 1tr2 duoc khong|BUDGET_CHECK amount=1200000
+10-0442|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 10 triệu >> đồng ý >> mua áo 25k >> neu tieu 2 trieu hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=2000000
+10-0443|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> đi siêu thị 70k >> trừ tiền nhà 180k ra thì sao|BUDGET_WHAT_IF amount=180000
+10-0444|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> ăn phở 100k >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0445|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> đi siêu thị 100k >> riêng cà phê thì sao|BUDGET_DAILY category=cà phê
+10-0446|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> đi siêu thị 30 ngàn >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0447|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 7tr >> đồng ý >> mua áo 45 nghìn >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0448|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> đi grab 30 ngàn >> hôm nay tiêu được bao nhiêu >> cắt tóc 50k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0449|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 2tr5 >> đồng ý >> mua áo 70k >> hôm nay tiêu được bao nhiêu >> tinh lai tu ngay kia|BUDGET_DAILY from=2026-12-18
+10-0450|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 7tr một tháng|BUDGET_SET category=all amount=7000000
+10-0451|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> 5tr nhe >> đồng ý nhe|BUDGET_SAVE category=all amount=5000000
+10-0452|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> 7tr >> à 4 triệu rưỡi|BUDGET_SET category=all amount=4500000
+10-0453|Chưa có hạn mức|tự soạn|mở|viết tắt|mỗi ngày mình nên tiêu bao nhiêu >> lấy theo thg trước|BUDGET_SET from=last_month
+10-0454|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> lương 5tr, để dành một nửa|ASK
+10-0455|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> không muốn đặt|NONE
+10-0456|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> bot thấy bao nhiêu là hợp lý nha|BUDGET_SUGGEST
+10-0457|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> chia theo tuần đi|BUDGET_SET period=week
+10-0458|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> de luc khac|NONE
+10-0459|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> lương về ngày 5|BUDGET_SET start_day=5
+10-0460|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> minh luong tuan|BUDGET_SET period=week
+10-0461|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> chỉ tính ăn uống thôi|ASK category=ăn uống
+10-0462|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vuot vi khoan nao|REPORT_LARGEST range=month
+10-0463|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0464|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 2tr5|BUDGET_SET category=all amount=2500000
+10-0465|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> này tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0466|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0467|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0468|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0469|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0470|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0471|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0472|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0473|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> hôm nay tiêu hết 500k|EXPENSE_ADD amount=500000
+10-0474|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> còn bao nhiêu ngày nữa tới tết|DATE_COUNT
+10-0475|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> Lan còn nợ bao nhiêu|DEBT_QUERY person=Lan
+10-0476|Dễ nhầm|tự soạn|cất riêng|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hôm nay đi được bao nhiêu bước|NONE
+10-0477|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> cho Khoa muon 1tr2|DEBT_ADD person=Khoa amount=1200000
+10-0478|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 2tr5 >> đồng ý >> còn bn thuốc|MEDICINE_STOCK
+10-0479|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hồ tiêu bao nhiêu một ký|NONE
+10-0480|Dễ nhầm|tự soạn|mở|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> à ví còn bao nhiêu|WALLET_BALANCE
+10-0481|Dễ nhầm|tự soạn|cất riêng|không dấu|ngân sách tháng 7tr >> đồng ý >> tieu chay uong gi|NONE
+10-0482|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> này hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0483|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 2tr5 >> đồng ý >> con tieu duoc bao nhieu nua|BUDGET_DAILY date=today
+10-0484|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 3 triệu >> đồng ý >> hnay xài thêm dc nhiêu|BUDGET_DAILY date=today
+10-0485|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng 10 triệu >> đồng ý >> mỗi ngày được bao nhiêu nha|BUDGET_DAILY
+10-0486|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hnay còn dc tiêu nhiu nhá|BUDGET_DAILY date=today
+10-0487|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> à mai thì sao|BUDGET_DAILY date=tomorrow
+10-0488|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0489|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> mua cai 1 cu duoc khong|BUDGET_CHECK amount=1000000
+10-0490|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 2tr5 >> đồng ý >> nếu tiêu 75 ngàn hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=75000
+10-0491|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 6 củ >> đồng ý >> trừ tiền nhà 90k ra thì sao|BUDGET_WHAT_IF amount=90000
+10-0492|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|tháng này tiêu tối đa 7tr >> đồng ý >> ừm có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0493|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 3 triệu >> đồng ý >> riêng đi lại thì sao|BUDGET_DAILY category=đi lại
+10-0494|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> the con mai|BUDGET_DAILY date=tomorrow
+10-0495|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> hom nay tieu duoc bao nhieu >> sao ít vậy|BUDGET_EXPLAIN
+10-0496|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 5tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> mua ao 65k >> giờ còn bn|BUDGET_DAILY date=today
+10-0497|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> hôm nay tiêu được bao nhiêu nhá >> tính lại từ 5/1|BUDGET_DAILY from=2027-01-05
+10-0498|Chưa có hạn mức|tự soạn|mở|viết tắt|còn xài được nhiêu tiền nữa >> 6 củ một thg|BUDGET_SET category=all amount=6000000
+10-0499|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 2tr5 >> đồng ý|BUDGET_SAVE category=all amount=2500000
+10-0500|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 5tr >> à 6 củ|BUDGET_SET category=all amount=6000000
+10-0501|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> lấy theo tháng trước|BUDGET_SET from=last_month
+10-0502|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> lương 7tr, để dành một nửa|ASK
+10-0503|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> không muốn đặt|NONE
+10-0504|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|còn xài được nhiêu tiền nữa >> bot thấy bao nhiêu là hợp lý nha|BUDGET_SUGGEST
+10-0505|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> chia theo tuần đi|BUDGET_SET period=week
+10-0506|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> để lúc khác|NONE
+10-0507|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> lương về ngày 5|BUDGET_SET start_day=5
+10-0508|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> mình lương tuần|BUDGET_SET period=week
+10-0509|Chưa có hạn mức|tự soạn|mở|không dấu|còn xài được nhiêu tiền nữa >> chi tinh an uong thoi|ASK category=ăn uống
+10-0510|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0511|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0512|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nang len 7tr|BUDGET_SET category=all amount=7000000
+10-0513|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> thang sau tinh bu duoc khong|BUDGET_HELP topic=carry
+10-0514|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0515|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0516|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tu gio den cuoi thang moi ngay bao nhieu|BUDGET_DAILY
+10-0517|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0518|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|thêm từ đệm|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ờ ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0519|Đã vượt hoặc sắp hết tháng|tự soạn|mở|viết tắt|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> thg trước mk vượt ko|REPORT_BUDGET month=previous
+10-0520|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0521|Dễ nhầm|tự soạn|mở|viết tắt|hôm nay tiêu được bao nhiêu >> hnay tiêu hết 60 nghìn|EXPENSE_ADD amount=60000
+10-0522|Dễ nhầm|tự soạn|mở|viết tắt|hôm nay tiêu được bao nhiêu >> còn bn ngày nữa tới tết|DATE_COUNT
+10-0523|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Minh còn nợ bao nhiêu|DEBT_QUERY person=Minh
+10-0524|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay đi được bao nhiêu bước|NONE
+10-0525|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> cho Yến mượn 1 củ|DEBT_ADD person=Yến amount=1000000
+10-0526|Dễ nhầm|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> con bao nhieu thuoc|MEDICINE_STOCK
+10-0527|Dễ nhầm|tự soạn|mở|viết tắt|hôm nay tiêu được bao nhiêu >> hồ tiêu bn một ký|NONE
+10-0528|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> ví còn bao nhiêu|WALLET_BALANCE
+10-0529|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> tiêu chảy uống gì|NONE
+10-0530|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|đặt hạn mức cả tháng 10 triệu >> đồng ý >> hnay tiêu dc bn|BUDGET_DAILY date=today
+10-0531|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0532|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|đặt hạn mức cả tháng 5tr >> đồng ý >> hnay xài thêm dc nhiêu|BUDGET_DAILY date=today
+10-0533|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0534|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 10 triệu >> đồng ý >> ừm hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0535|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 10 triệu >> đồng ý >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0536|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 3 triệu >> đồng ý >> cuối tuần này xài bao nhiêu là vừa nhe|BUDGET_DAILY range=weekend
+10-0537|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 5tr >> đồng ý >> mua cái 500k được không|BUDGET_CHECK amount=500000
+10-0538|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> neu tieu 500k hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=500000
+10-0539|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> trừ tiền nhà 180k ra thì sao|BUDGET_WHAT_IF amount=180000
+10-0540|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|ngân sách tháng 4 triệu rưỡi >> đồng ý >> co tinh hoa don chua dong khong|BUDGET_HELP topic=bills
+10-0541|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> rieng ca phe thi sao|BUDGET_DAILY category=cà phê
+10-0542|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> hôm nay tiêu được bao nhiêu nhá >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0543|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hom nay tieu duoc bao nhieu >> sao ít vậy|BUDGET_EXPLAIN
+10-0544|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> mua áo 20k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0545|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> hom nay tieu duoc bao nhieu >> tính lại từ mai nha|BUDGET_DAILY from=2026-12-17
+10-0546|Chưa có hạn mức|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> 2tr5 mot thang|BUDGET_SET category=all amount=2500000
+10-0547|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> ừm 10 triệu >> đồng ý|BUDGET_SAVE category=all amount=10000000
+10-0548|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 10 triệu >> à 3 triệu|BUDGET_SET category=all amount=3000000
+10-0549|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> lấy theo tháng trước|BUDGET_SET from=last_month
+10-0550|Chưa có hạn mức|tự soạn|cất riêng|không dấu|hôm nay tiêu được bao nhiêu >> luong 2tr5, de danh mot nua|ASK
+10-0551|Chưa có hạn mức|tự soạn|cất riêng|không dấu|hôm nay tiêu được bao nhiêu >> khong muon dat|NONE
+10-0552|Chưa có hạn mức|tự soạn|mở|viết tắt|hôm nay tiêu được bao nhiêu >> bot thấy bn là hợp lý|BUDGET_SUGGEST
+10-0553|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> chia theo tuần đi|BUDGET_SET period=week
+10-0554|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> để lúc khác|NONE
+10-0555|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> lương về ngày 5|BUDGET_SET start_day=5
+10-0556|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> mình lương tuần nhé|BUDGET_SET period=week
+10-0557|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> chỉ tính ăn uống thôi|ASK category=ăn uống
+10-0558|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vuot vi khoan nao|REPORT_LARGEST range=month
+10-0559|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0560|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 2tr5|BUDGET_SET category=all amount=2500000
+10-0561|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0562|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0563|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0564|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0565|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0566|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0567|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> à tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0568|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0569|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> hôm nay tiêu hết 180k|EXPENSE_ADD amount=180000
+10-0570|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> còn bao nhiêu ngày nữa tới tết|DATE_COUNT
+10-0571|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> Nam còn nợ bao nhiêu|DEBT_QUERY person=Nam
+10-0572|Dễ nhầm|tự soạn|cất riêng|không dấu|ngân sách tháng 5tr >> đồng ý >> hom nay di duoc bao nhieu buoc|NONE
+10-0573|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> cho Sơn mượn 60 nghìn|DEBT_ADD person=Sơn amount=60000
+10-0574|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 3 triệu >> đồng ý >> con bao nhieu thuoc|MEDICINE_STOCK
+10-0575|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> hồ tiêu bao nhiêu một ký|NONE
+10-0576|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> ví còn bao nhiêu|WALLET_BALANCE
+10-0577|Dễ nhầm|tự soạn|cất riêng|không dấu|ngân sách tháng 4 triệu rưỡi >> đồng ý >> tieu chay uong gi|NONE
+10-0578|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 10 triệu cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0579|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> còn tiêu được bao nhiêu nữa nhé|BUDGET_DAILY date=today
+10-0580|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0581|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|mình chỉ có 5tr cho tháng này >> đồng ý >> moi ngay duoc bao nhieu|BUDGET_DAILY
+10-0582|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0583|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0584|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0585|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|mình chỉ có 6 củ cho tháng này >> đồng ý >> à mua cái 180k được không|BUDGET_CHECK amount=180000
+10-0586|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 5tr >> đồng ý >> nếu tiêu 200 nghìn hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=200000
+10-0587|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 2tr5 >> đồng ý >> ê trừ tiền nhà 90k ra thì sao|BUDGET_WHAT_IF amount=90000
+10-0588|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0589|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> riêng ăn uống thì sao|BUDGET_DAILY category=ăn uống
+10-0590|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0591|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 10 triệu >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0592|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu >> đi siêu thị 100k >> gio con bao nhieu|BUDGET_DAILY date=today
+10-0593|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu >> tính lại từ thứ 2 tuần sau|BUDGET_DAILY from=2026-12-21
+10-0594|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 5tr một tháng|BUDGET_SET category=all amount=5000000
+10-0595|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> 7tr >> đồng ý|BUDGET_SAVE category=all amount=7000000
+10-0596|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> 10 triệu >> à 3 triệu nha|BUDGET_SET category=all amount=3000000
+10-0597|Chưa có hạn mức|tự soạn|cất riêng|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> à lương 3 triệu, để dành một nửa|ASK
+10-0598|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0599|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0600|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 3 triệu|BUDGET_SET category=all amount=3000000
+10-0601|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0602|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0603|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ờ khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0604|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0605|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> huy han muc di|ASK action=BUDGET_REMOVE
+10-0606|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0607|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0608|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0609|Dễ nhầm|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> hom nay tieu het 120k|EXPENSE_ADD amount=120000
+10-0610|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> còn bao nhiêu ngày nữa tới tết|DATE_COUNT
+10-0611|Dễ nhầm|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> Trang con no bao nhieu|DEBT_QUERY person=Trang
+10-0612|Dễ nhầm|tự soạn|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> hôm nay đi được bao nhiêu bước|NONE
+10-0613|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> cho Vy mượn 120k|DEBT_ADD person=Vy amount=120000
+10-0614|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> còn bao nhiêu thuốc|MEDICINE_STOCK
+10-0615|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hồ tiêu bao nhiêu một ký|NONE
+10-0616|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 4 triệu rưỡi >> đồng ý >> ví còn bn|WALLET_BALANCE
+10-0617|Dễ nhầm|tự soạn|cất riêng|viết tắt|ngân sách tháng 10 triệu >> đồng ý >> tiêu chảy uống j|NONE
+10-0618|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> ăn lẩu 30 ngàn >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0619|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 2tr5 >> đồng ý >> cắt tóc 50k >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0620|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 6 củ >> đồng ý >> xem phim 35k >> hôm nay xài thêm được nhiêu nhé|BUDGET_DAILY date=today
+10-0621|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> xem phim 50k >> moi ngay duoc bao nhieu|BUDGET_DAILY
+10-0622|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 7tr >> đồng ý >> mua áo 80k >> ờ hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0623|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> mua áo 70k >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0624|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> mua áo 50k >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0625|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> cắt tóc 30 ngàn >> mua cái 180k được không|BUDGET_CHECK amount=180000
+10-0626|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> nếu tiêu 450k hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=450000
+10-0627|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> trừ tiền nhà 1tr2 ra thì sao|BUDGET_WHAT_IF amount=1200000
+10-0628|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|mình chỉ có 5tr cho tháng này >> đồng ý >> ừm có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0629|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 7tr cho tháng này >> đồng ý >> rieng di lai thi sao|BUDGET_DAILY category=đi lại
+10-0630|Hỏi mức mỗi ngày|tự soạn|cất riêng|viết tắt|mình chỉ có 2tr5 cho tháng này >> đồng ý >> hnay tiêu dc bn >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0631|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0632|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|mình chỉ có 7tr cho tháng này >> đồng ý >> à hôm nay tiêu được bao nhiêu >> ờ ăn lẩu 45 nghìn >> gio con bao nhieu|BUDGET_DAILY date=today
+10-0633|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 5tr cho tháng này >> đồng ý >> hom nay tieu duoc bao nhieu >> tính lại từ 25/12|BUDGET_DAILY from=2026-12-25
+10-0634|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 4 triệu rưỡi một tháng|BUDGET_SET category=all amount=4500000
+10-0635|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 4 triệu rưỡi >> đồng ý|BUDGET_SAVE category=all amount=4500000
+10-0636|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 4 triệu rưỡi >> à 2tr5|BUDGET_SET category=all amount=2500000
+10-0637|Chưa có hạn mức|tự soạn|cất riêng|thêm từ đệm|còn xài được nhiêu tiền nữa >> ừm lương 3 triệu, để dành một nửa|ASK
+10-0638|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0639|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0640|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 5tr|BUDGET_SET category=all amount=5000000
+10-0641|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0642|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0643|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ừm khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0644|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0645|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0646|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ghi nham, co 1tr2 thoi|EXPENSE_EDIT amount=1200000
+10-0647|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0648|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 10 triệu >> đồng ý >> hnay chi bn|REPORT_TOTAL range=today
+10-0649|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hôm nay tiêu hết 2 triệu|EXPENSE_ADD amount=2000000
+10-0650|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 4 triệu rưỡi >> đồng ý >> còn bn ngày nữa tới tết|DATE_COUNT
+10-0651|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> Linh con no bao nhieu|DEBT_QUERY person=Linh
+10-0652|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> ê hôm nay đi được bao nhiêu bước|NONE
+10-0653|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> cho Hùng mượn 180k|DEBT_ADD person=Hùng amount=180000
+10-0654|Dễ nhầm|tự soạn|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> ờ còn bao nhiêu thuốc|MEDICINE_STOCK
+10-0655|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> ho tieu bao nhieu mot ky|NONE
+10-0656|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 2tr5 >> đồng ý >> vi con bao nhieu|WALLET_BALANCE
+10-0657|Dễ nhầm|tự soạn|cất riêng|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> tiêu chảy uống gì|NONE
+10-0658|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 2tr5 >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0659|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 3 triệu >> đồng ý >> con tieu duoc bao nhieu nua|BUDGET_DAILY date=today
+10-0660|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0661|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0662|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 3 triệu >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0663|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 2tr5 >> đồng ý >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0664|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 5tr >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0665|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 7tr >> đồng ý >> mua cái 75 ngàn được không|BUDGET_CHECK amount=75000
+10-0666|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 5tr >> đồng ý >> cắt tóc 65k >> ê nếu tiêu 180k hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=180000
+10-0667|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 2tr5 >> đồng ý >> ăn phở 20k >> trừ tiền nhà 180k ra thì sao|BUDGET_WHAT_IF amount=180000
+10-0668|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng này 10 triệu >> đồng ý >> đi grab 20k >> bot ơi có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0669|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 3 triệu >> đồng ý >> cắt tóc 20k >> rieng di lai thi sao|BUDGET_DAILY category=đi lại
+10-0670|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|ngân sách tháng này 2tr5 >> đồng ý >> ăn phở 45 nghìn >> hom nay tieu duoc bao nhieu >> the con mai|BUDGET_DAILY date=tomorrow
+10-0671|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 6 củ >> đồng ý >> cắt tóc 80k >> hôm nay tiêu được bao nhiêu >> à sao ít vậy|BUDGET_EXPLAIN
+10-0672|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng này 7tr >> đồng ý >> đổ xăng 20k >> hnay tiêu dc bn >> trà sữa 100k >> giờ còn bn|BUDGET_DAILY date=today
+10-0673|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 5tr >> đồng ý >> đi grab 100k >> hôm nay tiêu được bao nhiêu >> tính lại từ chủ nhật nhe|BUDGET_DAILY from=2026-12-20
+10-0674|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 4 triệu rưỡi một tháng|BUDGET_SET category=all amount=4500000
+10-0675|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 3 triệu >> đồng ý|BUDGET_SAVE category=all amount=3000000
+10-0676|Chưa có hạn mức|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> 4 trieu ruoi >> a 7tr|BUDGET_SET category=all amount=7000000
+10-0677|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> lương 5tr, để dành một nửa|ASK
+10-0678|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0679|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0680|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 6 củ|BUDGET_SET category=all amount=6000000
+10-0681|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0682|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ờ vậy giờ nhịn à|NONE
+10-0683|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0684|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu nghen|BUDGET_DAILY
+10-0685|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0686|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0687|Đã vượt hoặc sắp hết tháng|tự soạn|mở|viết tắt|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> thg trước mk vượt ko|REPORT_BUDGET month=previous
+10-0688|Dễ nhầm|tự soạn|mở|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> bot ơi hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0689|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 10 triệu >> đồng ý >> hnay tiêu hết 500k|EXPENSE_ADD amount=500000
+10-0690|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> con bao nhieu ngay nua toi tet|DATE_COUNT
+10-0691|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> Tuấn còn nợ bao nhiêu|DEBT_QUERY person=Tuấn
+10-0692|Dễ nhầm|tự soạn|cất riêng|viết tắt|ngân sách tháng 6 củ >> đồng ý >> hnay đi dc bn bước|NONE
+10-0693|Dễ nhầm|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> cho Lan muon 180k|DEBT_ADD person=Lan amount=180000
+10-0694|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 4 triệu rưỡi >> đồng ý >> con bao nhieu thuoc|MEDICINE_STOCK
+10-0695|Dễ nhầm|tự soạn|mở|thêm từ đệm|ngân sách tháng 10 triệu >> đồng ý >> này hồ tiêu bao nhiêu một ký|NONE
+10-0696|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> vi con bao nhieu|WALLET_BALANCE
+10-0697|Dễ nhầm|tự soạn|cất riêng|chuẩn|ngân sách tháng 5tr >> đồng ý >> tiêu chảy uống gì|NONE
+10-0698|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu nha|BUDGET_DAILY date=today
+10-0699|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0700|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 5tr >> đồng ý >> hnay xài thêm dc nhiêu|BUDGET_DAILY date=today
+10-0701|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> mỗi ngày được bao nhiêu nha|BUDGET_DAILY
+10-0702|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0703|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-0704|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 2tr5 >> đồng ý >> cuối tuần này xài bn là vừa|BUDGET_DAILY range=weekend
+10-0705|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> mua cai 120k duoc khong|BUDGET_CHECK amount=120000
+10-0706|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 2tr5 >> đồng ý >> neu tieu 1tr2 hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=1200000
+10-0707|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> tru tien nha 60 nghin ra thi sao|BUDGET_WHAT_IF amount=60000
+10-0708|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|tháng này tiêu tối đa 6 củ >> đồng ý >> co tinh hoa don chua dong khong|BUDGET_HELP topic=bills
+10-0709|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> rieng giai tri thi sao|BUDGET_DAILY category=giải trí
+10-0710|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> hôm nay tiêu được bao nhiêu nha >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0711|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 6 củ >> đồng ý >> hom nay tieu duoc bao nhieu >> sao ít vậy|BUDGET_EXPLAIN
+10-0712|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|tháng này tiêu tối đa 5tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> xem phim 35k nhá >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0713|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 3 triệu >> đồng ý >> hom nay tieu duoc bao nhieu >> tinh lai tu 25/12|BUDGET_DAILY from=2026-12-25
+10-0714|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> 3 trieu mot thang|BUDGET_SET category=all amount=3000000
+10-0715|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> 2tr5 >> dong y|BUDGET_SAVE category=all amount=2500000
+10-0716|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 2tr5 >> à 5tr|BUDGET_SET category=all amount=5000000
+10-0717|Chưa có hạn mức|tự soạn|cất riêng|thêm từ đệm|còn xài được nhiêu tiền nữa >> ừm lương 6 củ, để dành một nửa|ASK
+10-0718|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0719|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0720|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 10 triệu|BUDGET_SET category=all amount=10000000
+10-0721|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0722|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vay gio nhin a|NONE
+10-0723|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> khoan do la mot lan thoi|EXPENSE_EXCLUDE
+10-0724|Đã vượt hoặc sắp hết tháng|tự soạn|mở|viết tắt|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối thg mỗi ngày bn|BUDGET_DAILY
+10-0725|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0726|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0727|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ê tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0728|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> hôm nay chi bao nhiêu|REPORT_TOTAL range=today
+10-0729|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hôm nay tiêu hết 90k|EXPENSE_ADD amount=90000
+10-0730|Dễ nhầm|tự soạn|mở|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> còn bao nhiêu ngày nữa tới tết nhé|DATE_COUNT
+10-0731|Dễ nhầm|tự soạn|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> bot ơi Minh còn nợ bao nhiêu|DEBT_QUERY person=Minh
+10-0732|Dễ nhầm|tự soạn|cất riêng|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> hôm nay đi được bao nhiêu bước|NONE
+10-0733|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> cho Dũng mượn 15k|DEBT_ADD person=Dũng amount=15000
+10-0734|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> còn bao nhiêu thuốc|MEDICINE_STOCK
+10-0735|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 3 triệu >> đồng ý >> hồ tiêu bn một ký|NONE
+10-0736|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> ví còn bao nhiêu|WALLET_BALANCE
+10-0737|Dễ nhầm|tự soạn|cất riêng|viết tắt|ngân sách tháng 6 củ >> đồng ý >> tiêu chảy uống j|NONE
+10-0738|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 6 củ >> đồng ý >> hom nay tieu duoc bao nhieu|BUDGET_DAILY date=today
+10-0739|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 6 củ >> đồng ý >> còn tiêu được bao nhiêu nữa nhe|BUDGET_DAILY date=today
+10-0740|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0741|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|mình chỉ có 2tr5 cho tháng này >> đồng ý >> mỗi ngày được bao nhiêu nhá|BUDGET_DAILY
+10-0742|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0743|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0744|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 2tr5 cho tháng này >> đồng ý >> cuoi tuan nay xai bao nhieu la vua|BUDGET_DAILY range=weekend
+10-0745|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 7tr >> đồng ý >> mua cai 120k duoc khong|BUDGET_CHECK amount=120000
+10-0746|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 4 triệu rưỡi >> đồng ý >> nếu tiêu 15k hôm nay thì mỗi ngày còn bao nhiêu nha|BUDGET_WHAT_IF amount=15000
+10-0747|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> trừ tiền nhà 50k ra thì sao|BUDGET_WHAT_IF amount=50000
+10-0748|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|ngân sách tháng 7tr >> đồng ý >> co tinh hoa don chua dong khong|BUDGET_HELP topic=bills
+10-0749|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> riêng giải trí thì sao|BUDGET_DAILY category=giải trí
+10-0750|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|mình chỉ có 10 triệu cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> the con mai|BUDGET_DAILY date=tomorrow
+10-0751|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0752|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 3 triệu >> đồng ý >> hôm nay tiêu được bao nhiêu >> xem phim 35k >> bot ơi giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0753|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 3 triệu >> đồng ý >> hnay tiêu dc bn >> tinh lai tu thu 2 tuan sau|BUDGET_DAILY from=2026-12-21
+10-0754|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 3 triệu một tháng|BUDGET_SET category=all amount=3000000
+10-0755|Chưa có hạn mức|tự soạn|mở|không dấu|còn xài được nhiêu tiền nữa >> 7tr >> dong y|BUDGET_SAVE category=all amount=7000000
+10-0756|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 6 củ >> à 2tr5|BUDGET_SET category=all amount=2500000
+10-0757|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> lương 10 triệu, để dành một nửa|ASK
+10-0758|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vuot vi khoan nao|REPORT_LARGEST range=month
+10-0759|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0760|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 3 triệu|BUDGET_SET category=all amount=3000000
+10-0761|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0762|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vay gio nhin a|NONE
+10-0763|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ờ khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0764|Đã vượt hoặc sắp hết tháng|tự soạn|mở|viết tắt|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> từ giờ đến cuối thg mỗi ngày bn|BUDGET_DAILY
+10-0765|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> huy han muc di|ASK action=BUDGET_REMOVE
+10-0766|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0767|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0768|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay tiêu hết 75 ngàn|EXPENSE_ADD amount=75000
+10-0769|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> con bao nhieu ngay nua toi tet|DATE_COUNT
+10-0770|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Mai còn nợ bao nhiêu|DEBT_QUERY person=Mai
+10-0771|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> ờ cho Tuấn mượn 3tr5|DEBT_ADD person=Tuấn amount=3500000
+10-0772|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> con bao nhieu thuoc|MEDICINE_STOCK
+10-0773|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> hồ tiêu bao nhiêu một ký|NONE
+10-0774|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> ví còn bao nhiêu|WALLET_BALANCE
+10-0775|Dễ nhầm|tự soạn|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> tiêu chảy uống gì|NONE
+10-0776|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0777|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|mình chỉ có 10 triệu cho tháng này >> đồng ý >> à còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0778|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 3 triệu >> đồng ý >> cắt tóc 100k >> hôm nay xài thêm được nhiêu nhe|BUDGET_DAILY date=today
+10-0779|Hỏi mức mỗi ngày|tự soạn|cất riêng|viết tắt|mình chỉ có 7tr cho tháng này >> đồng ý >> mỗi ngày dc bn|BUDGET_DAILY
+10-0780|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0781|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0782|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0783|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> mua cái 500k được không|BUDGET_CHECK amount=500000
+10-0784|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 10 triệu >> đồng ý >> neu tieu 450k hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=450000
+10-0785|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 3 triệu >> đồng ý >> à trừ tiền nhà 1tr2 ra thì sao|BUDGET_WHAT_IF amount=1200000
+10-0786|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 3 triệu >> đồng ý >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0787|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 5tr >> đồng ý >> này riêng mua sắm thì sao|BUDGET_DAILY category=mua sắm
+10-0788|Hỏi mức mỗi ngày|tự soạn|cất riêng|viết tắt|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> hnay tiêu dc bn >> thế còn mai nhé|BUDGET_DAILY date=tomorrow
+10-0789|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 5tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0790|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 7tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> xem phim 35k >> gio con bao nhieu|BUDGET_DAILY date=today
+10-0791|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> hôm nay tiêu được bao nhiêu >> ừm tính lại từ 5/1|BUDGET_DAILY from=2027-01-05
+10-0792|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 6 củ một tháng|BUDGET_SET category=all amount=6000000
+10-0793|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|còn xài được nhiêu tiền nữa >> bot ơi 3 triệu >> đồng ý|BUDGET_SAVE category=all amount=3000000
+10-0794|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> 6 củ nhe >> à 5tr nghen|BUDGET_SET category=all amount=5000000
+10-0795|Chưa có hạn mức|tự soạn|cất riêng|không dấu|hôm nay tiêu được bao nhiêu >> luong 7tr, de danh mot nua|ASK
+10-0796|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0797|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0798|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 5tr|BUDGET_SET category=all amount=5000000
+10-0799|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0800|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0801|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 7tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> này khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0802|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu nhá|BUDGET_DAILY
+10-0803|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0804|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|hạn mức tháng này 4 triệu rưỡi >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ghi nham, co 1tr2 thoi|EXPENSE_EDIT amount=1200000
+10-0805|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0806|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> hom nay tieu het 180k|EXPENSE_ADD amount=180000
+10-0807|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> Phong còn nợ bao nhiêu|DEBT_QUERY person=Phong
+10-0808|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> cho Trang mượn 200 nghìn|DEBT_ADD person=Trang amount=200000
+10-0809|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> ăn lẩu 45 nghìn >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0810|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> xem phim 45 nghìn >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0811|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng này 7tr >> đồng ý >> trà sữa 100k >> hnay xài thêm dc nhiêu|BUDGET_DAILY date=today
+10-0812|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 7tr >> đồng ý >> xem phim 25k >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0813|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> đi grab 35k >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0814|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> cắt tóc 30 ngàn >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0815|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng này 3 triệu >> đồng ý >> mua áo 35k >> cuối tuần này xài bn là vừa|BUDGET_DAILY range=weekend
+10-0816|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> cắt tóc 25k >> mua cái 500k được không|BUDGET_CHECK amount=500000
+10-0817|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> nếu tiêu 90k hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=90000
+10-0818|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> trừ tiền nhà 200 nghìn ra thì sao|BUDGET_WHAT_IF amount=200000
+10-0819|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|mình chỉ có 7tr cho tháng này >> đồng ý >> à có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0820|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> riêng giải trí thì sao|BUDGET_DAILY category=giải trí
+10-0821|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|mình chỉ có 3 triệu cho tháng này >> đồng ý >> hom nay tieu duoc bao nhieu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0822|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|mình chỉ có 5tr cho tháng này >> đồng ý >> hnay tiêu dc bn >> sao ít vậy|BUDGET_EXPLAIN
+10-0823|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> đổ xăng 70k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0824|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> tính lại từ mùng 1 tháng sau|BUDGET_DAILY from=2027-01-01
+10-0825|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> này 6 củ một tháng|BUDGET_SET category=all amount=6000000
+10-0826|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 3 triệu >> đồng ý|BUDGET_SAVE category=all amount=3000000
+10-0827|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 7tr >> à 2tr5|BUDGET_SET category=all amount=2500000
+10-0828|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> lương 2tr5, để dành một nửa|ASK
+10-0829|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0830|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bo khoan do ra khoi han muc|EXPENSE_EXCLUDE
+10-0831|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 10 triệu|BUDGET_SET category=all amount=10000000
+10-0832|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0833|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0834|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0835|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu nhá|BUDGET_DAILY
+10-0836|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ờ hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0837|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0838|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> thang truoc minh vuot khong|REPORT_BUDGET month=previous
+10-0839|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> ê hôm nay tiêu hết 3tr5|EXPENSE_ADD amount=3500000
+10-0840|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Dũng còn nợ bao nhiêu|DEBT_QUERY person=Dũng
+10-0841|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> cho Minh mượn 250.000đ giùm cái|DEBT_ADD person=Minh amount=250000
+10-0842|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0843|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 10 triệu >> đồng ý >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0844|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 6 củ >> đồng ý >> hom nay xai them duoc nhieu|BUDGET_DAILY date=today
+10-0845|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|tháng này tiêu tối đa 2tr5 >> đồng ý >> moi ngay duoc bao nhieu|BUDGET_DAILY
+10-0846|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 6 củ >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0847|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-0848|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 7tr >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0849|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 3 triệu >> đồng ý >> mua cai 15k duoc khong|BUDGET_CHECK amount=15000
+10-0850|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 7tr >> đồng ý >> xem phim 100k >> nếu tiêu 1 củ hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=1000000
+10-0851|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 2tr5 >> đồng ý >> cắt tóc 20k >> trừ tiền nhà 1 củ ra thì sao|BUDGET_WHAT_IF amount=1000000
+10-0852|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|ngân sách tháng này 2tr5 >> đồng ý >> ăn phở 35k >> co tinh hoa don chua dong khong|BUDGET_HELP topic=bills
+10-0853|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 10 triệu >> đồng ý >> đi siêu thị 80k >> riêng ăn uống thì sao|BUDGET_DAILY category=ăn uống
+10-0854|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng này 7tr >> đồng ý >> đổ xăng 45 nghìn >> hôm nay tiêu được bao nhiêu >> thế còn mai nhá|BUDGET_DAILY date=tomorrow
+10-0855|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 7tr >> đồng ý >> cắt tóc 65k >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0856|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 6 củ >> đồng ý >> cắt tóc 45 nghìn >> hôm nay tiêu được bao nhiêu >> do xang 25k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-0857|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 3 triệu >> đồng ý >> đi grab 100k >> hom nay tieu duoc bao nhieu >> tinh lai tu ngay kia|BUDGET_DAILY from=2026-12-18
+10-0858|Chưa có hạn mức|tự soạn|mở|không dấu|còn xài được nhiêu tiền nữa >> 10 trieu mot thang|BUDGET_SET category=all amount=10000000
+10-0859|Chưa có hạn mức|tự soạn|mở|không dấu|còn xài được nhiêu tiền nữa >> 6 củ >> dong y|BUDGET_SAVE category=all amount=6000000
+10-0860|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 3 triệu >> à 10 triệu|BUDGET_SET category=all amount=10000000
+10-0861|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> lương 3 triệu, để dành một nửa|ASK
+10-0862|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0863|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0864|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 2tr5|BUDGET_SET category=all amount=2500000
+10-0865|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> thang sau tinh bu duoc khong|BUDGET_HELP topic=carry
+10-0866|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vậy giờ nhịn à|NONE
+10-0867|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0868|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0869|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0870|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0871|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0872|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> hôm nay tiêu hết 2 triệu|EXPENSE_ADD amount=2000000
+10-0873|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> Khoa còn nợ bao nhiêu|DEBT_QUERY person=Khoa
+10-0874|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> cho Phong muon 180k|DEBT_ADD person=Phong amount=180000
+10-0875|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 5tr >> đồng ý >> bot ơi hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0876|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 5tr >> đồng ý >> còn tiêu dc bn nữa|BUDGET_DAILY date=today
+10-0877|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 2tr5 >> đồng ý >> hôm nay xài thêm được nhiêu nhe|BUDGET_DAILY date=today
+10-0878|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0879|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 2tr5 >> đồng ý >> ăn phở 100k >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0880|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-0881|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 7tr >> đồng ý >> cuoi tuan nay xai bao nhieu la vua|BUDGET_DAILY range=weekend
+10-0882|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 4 triệu rưỡi >> đồng ý >> à mua cái 60 nghìn được không|BUDGET_CHECK amount=60000
+10-0883|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 5tr >> đồng ý >> neu tieu 60 nghin hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=60000
+10-0884|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 7tr >> đồng ý >> trừ tiền nhà 250.000đ ra thì sao|BUDGET_WHAT_IF amount=250000
+10-0885|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|tháng này tiêu tối đa 2tr5 >> đồng ý >> ờ có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0886|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|tháng này tiêu tối đa 6 củ >> đồng ý >> ê riêng ăn uống thì sao|BUDGET_DAILY category=ăn uống
+10-0887|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|tháng này tiêu tối đa 6 củ >> đồng ý >> ê hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0888|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 10 triệu >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0889|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> hom nay tieu duoc bao nhieu >> đi siêu thị 35k >> giờ còn bao nhiêu nhé|BUDGET_DAILY date=today
+10-0890|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|tháng này tiêu tối đa 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu nhe >> tính lại từ 5/1|BUDGET_DAILY from=2027-01-05
+10-0891|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> này 5tr một tháng|BUDGET_SET category=all amount=5000000
+10-0892|Chưa có hạn mức|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> 7tr >> dong y|BUDGET_SAVE category=all amount=7000000
+10-0893|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 2tr5 >> à 6 củ|BUDGET_SET category=all amount=6000000
+10-0894|Chưa có hạn mức|tự soạn|cất riêng|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> luong 10 trieu, de danh mot nua|ASK
+10-0895|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0896|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0897|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 6 củ|BUDGET_SET category=all amount=6000000
+10-0898|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0899|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bot ơi vậy giờ nhịn à|NONE
+10-0900|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0901|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0902|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> hủy hạn mức đi|ASK action=BUDGET_REMOVE
+10-0903|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0904|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng trước mình vượt không|REPORT_BUDGET month=previous
+10-0905|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay tiêu hết 1tr2|EXPENSE_ADD amount=1200000
+10-0906|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Phong còn nợ bao nhiêu|DEBT_QUERY person=Phong
+10-0907|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> cho Linh mượn 75 ngàn|DEBT_ADD person=Linh amount=75000
+10-0908|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0909|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 5tr cho tháng này >> đồng ý >> con tieu duoc bao nhieu nua|BUDGET_DAILY date=today
+10-0910|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0911|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 5tr >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0912|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 7tr cho tháng này >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0913|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 2tr5 >> đồng ý >> này mai thì sao|BUDGET_DAILY date=tomorrow
+10-0914|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 10 triệu cho tháng này >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0915|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> mua cái 120k được không|BUDGET_CHECK amount=120000
+10-0916|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> nếu tiêu 3tr5 hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=3500000
+10-0917|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> trừ tiền nhà 450k ra thì sao|BUDGET_WHAT_IF amount=450000
+10-0918|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0919|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> riêng cà phê thì sao|BUDGET_DAILY category=cà phê
+10-0920|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0921|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0922|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu >> trà sữa 65k >> giờ còn bn|BUDGET_DAILY date=today
+10-0923|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> hom nay tieu duoc bao nhieu >> tính lại từ ngày 30|BUDGET_DAILY from=2026-12-30
+10-0924|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> 10 triệu một tháng nghen|BUDGET_SET category=all amount=10000000
+10-0925|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> 10 triệu >> dong y|BUDGET_SAVE category=all amount=10000000
+10-0926|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 5tr >> à 3 triệu|BUDGET_SET category=all amount=3000000
+10-0927|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|hôm nay tiêu được bao nhiêu >> lương 6 củ, để dành một nửa|ASK
+10-0928|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 3 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vượt vì khoản nào|REPORT_LARGEST range=month
+10-0929|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0930|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 6 củ|BUDGET_SET category=all amount=6000000
+10-0931|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 6 củ >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0932|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bot ơi vậy giờ nhịn à|NONE
+10-0933|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0934|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> từ giờ đến cuối tháng mỗi ngày bao nhiêu nhe|BUDGET_DAILY
+10-0935|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> huy han muc di|ASK action=BUDGET_REMOVE
+10-0936|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> ghi nham, co 1tr2 thoi|EXPENSE_EDIT amount=1200000
+10-0937|Đã vượt hoặc sắp hết tháng|tự soạn|mở|viết tắt|hạn mức tháng này 7tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> thg trước mk vượt ko|REPORT_BUDGET month=previous
+10-0938|Dễ nhầm|tự soạn|mở|viết tắt|ngân sách tháng 3 triệu >> đồng ý >> hnay tiêu hết 1 củ|EXPENSE_ADD amount=1000000
+10-0939|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> Hạnh còn nợ bao nhiêu|DEBT_QUERY person=Hạnh
+10-0940|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 3 triệu >> đồng ý >> cho Hung muon 180k|DEBT_ADD person=Hùng amount=180000
+10-0941|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 2tr5 >> đồng ý >> đi siêu thị 45 nghìn >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0942|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|mình chỉ có 2tr5 cho tháng này >> đồng ý >> còn tiêu dc bn nữa|BUDGET_DAILY date=today
+10-0943|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-0944|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 10 triệu >> đồng ý >> cắt tóc 35k >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0945|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 10 triệu >> đồng ý >> xem phim 65k >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0946|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 7tr cho tháng này >> đồng ý >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-0947|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|mình chỉ có 3 triệu cho tháng này >> đồng ý >> cuối tuần này xài bn là vừa|BUDGET_DAILY range=weekend
+10-0948|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|mình chỉ có 7tr cho tháng này >> đồng ý >> à mua cái 75 ngàn được không|BUDGET_CHECK amount=75000
+10-0949|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> nếu tiêu 200 nghìn hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=200000
+10-0950|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 4 triệu rưỡi >> đồng ý >> trừ tiền nhà 3tr5 ra thì sao|BUDGET_WHAT_IF amount=3500000
+10-0951|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức cả tháng 10 triệu >> đồng ý >> ê có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0952|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 3 triệu >> đồng ý >> rieng ca phe thi sao|BUDGET_DAILY category=cà phê
+10-0953|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức cả tháng 5tr >> đồng ý >> hôm nay tiêu được bao nhiêu nha >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0954|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 2tr5 >> đồng ý >> hom nay tieu duoc bao nhieu >> sao ít vậy|BUDGET_EXPLAIN
+10-0955|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 2tr5 >> đồng ý >> hôm nay tiêu được bao nhiêu >> di sieu thi 50k >> giờ còn bao nhiêu nha|BUDGET_DAILY date=today
+10-0956|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|đặt hạn mức cả tháng 5tr >> đồng ý >> hnay tiêu dc bn >> tính lại từ mùng 1 tháng sau|BUDGET_DAILY from=2027-01-01
+10-0957|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 7tr một tháng|BUDGET_SET category=all amount=7000000
+10-0958|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 5tr >> đồng ý|BUDGET_SAVE category=all amount=5000000
+10-0959|Chưa có hạn mức|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> 2tr5 >> a 5tr|BUDGET_SET category=all amount=5000000
+10-0960|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> lương 4 triệu rưỡi, để dành một nửa|ASK
+10-0961|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|không dấu|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> vuot vi khoan nao|REPORT_LARGEST range=month
+10-0962|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> bỏ khoản đó ra khỏi hạn mức|EXPENSE_EXCLUDE
+10-0963|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 2tr5 >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 3 triệu|BUDGET_SET category=all amount=3000000
+10-0964|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> bot ơi tháng sau tính bù được không|BUDGET_HELP topic=carry
+10-0965|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> khoản đó là một lần thôi|EXPENSE_EXCLUDE
+10-0966|Đã vượt hoặc sắp hết tháng|tự soạn|mở|thêm từ đệm|hạn mức tháng này 5tr >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> này từ giờ đến cuối tháng mỗi ngày bao nhiêu|BUDGET_DAILY
+10-0967|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> huy han muc di|ASK action=BUDGET_REMOVE
+10-0968|Đã vượt hoặc sắp hết tháng|tự soạn|cất riêng|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> ghi nhầm, có 1tr2 thôi|EXPENSE_EDIT amount=1200000
+10-0969|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 6 củ >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> thang truoc minh vuot khong|REPORT_BUDGET month=previous
+10-0970|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> hôm nay tiêu hết 180k nhé|EXPENSE_ADD amount=180000
+10-0971|Dễ nhầm|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> Ngoc con no bao nhieu|DEBT_QUERY person=Ngọc
+10-0972|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 3 triệu >> đồng ý >> cho Ngọc mượn 3tr5|DEBT_ADD person=Ngọc amount=3500000
+10-0973|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> đổ xăng 80k >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0974|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 5tr >> đồng ý >> ăn lẩu 30 ngàn >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-0975|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> ăn phở 100k >> hôm nay xài thêm được nhiêu nhé|BUDGET_DAILY date=today
+10-0976|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 7tr >> đồng ý >> ăn phở 80k >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-0977|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> đi siêu thị 80k >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-0978|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> xem phim 80k >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-0979|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> đi grab 80k >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-0980|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> ăn phở 50k >> mua cái 1tr2 được không|BUDGET_CHECK amount=1200000
+10-0981|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|mình chỉ có 6 củ cho tháng này >> đồng ý >> nếu tiêu 2 triệu hnay thì mỗi ngày còn bn|BUDGET_WHAT_IF amount=2000000
+10-0982|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 10 triệu cho tháng này >> đồng ý >> trừ tiền nhà 15k ra thì sao|BUDGET_WHAT_IF amount=15000
+10-0983|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|mình chỉ có 2tr5 cho tháng này >> đồng ý >> à có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-0984|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> riêng mua sắm thì sao|BUDGET_DAILY category=mua sắm
+10-0985|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-0986|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-0987|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 3 triệu cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> ăn lẩu 70k >> gio con bao nhieu|BUDGET_DAILY date=today
+10-0988|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 5tr cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu >> tính lại từ thứ 2 tuần sau|BUDGET_DAILY from=2026-12-21
+10-0989|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 7tr một tháng|BUDGET_SET category=all amount=7000000
+10-0990|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 6 củ >> đồng ý|BUDGET_SAVE category=all amount=6000000
+10-0991|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 4 triệu rưỡi >> à 6 củ|BUDGET_SET category=all amount=6000000
+10-0992|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> lương 4 triệu rưỡi, để dành một nửa|ASK
+10-0993|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 4 triệu rưỡi|BUDGET_SET category=all amount=4500000
+10-0994|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> hôm nay tiêu hết 75 ngàn|EXPENSE_ADD amount=75000
+10-0995|Dễ nhầm|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> Mai con no bao nhieu|DEBT_QUERY person=Mai
+10-0996|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> cho Thảo mượn 60 nghìn|DEBT_ADD person=Thảo amount=60000
+10-0997|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-0998|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|tháng này tiêu tối đa 5tr >> đồng ý >> còn tiêu được bao nhiêu nữa nhe|BUDGET_DAILY date=today
+10-0999|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 2tr5 cho tháng này >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-1000|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|tháng này tiêu tối đa 5tr >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-1001|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 5tr >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-1002|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> mai thi sao|BUDGET_DAILY date=tomorrow
+10-1003|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 7tr >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-1004|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> mua cai 35k duoc khong|BUDGET_CHECK amount=35000
+10-1005|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng này 5tr >> đồng ý >> ăn phở 25k >> nếu tiêu 1 củ hnay thì mỗi ngày còn bn|BUDGET_WHAT_IF amount=1000000
+10-1006|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 10 triệu >> đồng ý >> ăn phở 50k >> trừ tiền nhà 250.000đ ra thì sao|BUDGET_WHAT_IF amount=250000
+10-1007|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> cắt tóc 70k >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-1008|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 3 triệu >> đồng ý >> đi grab 30 ngàn >> rieng an uong thi sao|BUDGET_DAILY category=ăn uống
+10-1009|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 10 triệu >> đồng ý >> đổ xăng 70k >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-1010|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> mua áo 45 nghìn >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-1011|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng này 7tr >> đồng ý >> mua áo 30 ngàn >> hnay tiêu dc bn >> trà sữa 35k nghen >> gio con bao nhieu|BUDGET_DAILY date=today
+10-1012|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 2tr5 >> đồng ý >> xem phim 35k >> hom nay tieu duoc bao nhieu >> tính lại từ chủ nhật|BUDGET_DAILY from=2026-12-20
+10-1013|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 3 triệu một tháng|BUDGET_SET category=all amount=3000000
+10-1014|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|hôm nay tiêu được bao nhiêu >> 4 triệu rưỡi nghen >> đồng ý|BUDGET_SAVE category=all amount=4500000
+10-1015|Chưa có hạn mức|tự soạn|mở|thêm từ đệm|mỗi ngày mình nên tiêu bao nhiêu >> 5tr nhé >> à 10 triệu|BUDGET_SET category=all amount=10000000
+10-1016|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> lương 7tr, để dành một nửa|ASK
+10-1017|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nâng lên 2tr5|BUDGET_SET category=all amount=2500000
+10-1018|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay tiêu hết 500k|EXPENSE_ADD amount=500000
+10-1019|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Yến còn nợ bao nhiêu|DEBT_QUERY person=Yến
+10-1020|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> cho Hoa mượn 75 ngàn|DEBT_ADD person=Hoa amount=75000
+10-1021|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-1022|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-1023|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 10 triệu cho tháng này >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-1024|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 7tr >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-1025|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 6 củ >> đồng ý >> hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-1026|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> đi grab 20k >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-1027|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 10 triệu >> đồng ý >> cuoi tuan nay xai bao nhieu la vua|BUDGET_DAILY range=weekend
+10-1028|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> mua cái 15k được không|BUDGET_CHECK amount=15000
+10-1029|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 7tr >> đồng ý >> neu tieu 90k hom nay thi moi ngay con bao nhieu|BUDGET_WHAT_IF amount=90000
+10-1030|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> trừ tiền nhà 1 củ ra thì sao|BUDGET_WHAT_IF amount=1000000
+10-1031|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|tháng này tiêu tối đa 5tr >> đồng ý >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-1032|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> riêng ăn uống thì sao|BUDGET_DAILY category=ăn uống
+10-1033|Hỏi mức mỗi ngày|tự soạn|cất riêng|không dấu|tháng này tiêu tối đa 2tr5 >> đồng ý >> hom nay tieu duoc bao nhieu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-1034|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|tháng này tiêu tối đa 5tr >> đồng ý >> hnay tiêu dc bn >> sao ít vậy|BUDGET_EXPLAIN
+10-1035|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|tháng này tiêu tối đa 4 triệu rưỡi >> đồng ý >> hôm nay tiêu được bao nhiêu nha >> đổ xăng 20k >> giờ còn bn|BUDGET_DAILY date=today
+10-1036|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|tháng này tiêu tối đa 5tr >> đồng ý >> hom nay tieu duoc bao nhieu >> tính lại từ 5/1|BUDGET_DAILY from=2027-01-05
+10-1037|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 5tr một tháng|BUDGET_SET category=all amount=5000000
+10-1038|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 6 củ >> đồng ý|BUDGET_SAVE category=all amount=6000000
+10-1039|Chưa có hạn mức|tự soạn|mở|chuẩn|còn xài được nhiêu tiền nữa >> 6 củ >> à 5tr|BUDGET_SET category=all amount=5000000
+10-1040|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> lương 5tr, để dành một nửa|ASK
+10-1041|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|ngân sách tháng 10 triệu >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nang len 5tr|BUDGET_SET category=all amount=5000000
+10-1042|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay tiêu hết 450k|EXPENSE_ADD amount=450000
+10-1043|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> Hoa còn nợ bao nhiêu|DEBT_QUERY person=Hoa
+10-1044|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> cho Sơn mượn 60 nghìn|DEBT_ADD person=Sơn amount=60000
+10-1045|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-1046|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> ăn phở 100k >> còn tiêu được bao nhiêu nữa nhá|BUDGET_DAILY date=today
+10-1047|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 3 triệu cho tháng này >> đồng ý >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-1048|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 2tr5 >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-1049|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 5tr >> đồng ý >> ê hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-1050|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 7tr >> đồng ý >> ê mai thì sao|BUDGET_DAILY date=tomorrow
+10-1051|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 3 triệu >> đồng ý >> đổ xăng 80k >> cuối tuần này xài bao nhiêu là vừa nghen|BUDGET_DAILY range=weekend
+10-1052|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|đặt hạn mức cả tháng 6 củ >> đồng ý >> mua cái 90k dc ko|BUDGET_CHECK amount=90000
+10-1053|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> nếu tiêu 15k hôm nay thì mỗi ngày còn bao nhiêu|BUDGET_WHAT_IF amount=15000
+10-1054|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 10 triệu >> đồng ý >> bot ơi trừ tiền nhà 180k ra thì sao|BUDGET_WHAT_IF amount=180000
+10-1055|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|ngân sách tháng 5tr >> đồng ý >> à có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-1056|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng 5tr >> đồng ý >> rieng giai tri thi sao|BUDGET_DAILY category=giải trí
+10-1057|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng 10 triệu >> đồng ý >> hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-1058|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|ngân sách tháng 2tr5 >> đồng ý >> hnay tiêu dc bn >> sao ít vậy|BUDGET_EXPLAIN
+10-1059|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 2tr5 >> đồng ý >> hôm nay tiêu được bao nhiêu nhe >> cat toc 25k >> giờ còn bao nhiêu|BUDGET_DAILY date=today
+10-1060|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng 4 triệu rưỡi >> đồng ý >> hôm nay tiêu được bao nhiêu >> tính lại từ thứ 2 tuần sau nghen|BUDGET_DAILY from=2026-12-21
+10-1061|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 10 triệu một tháng|BUDGET_SET category=all amount=10000000
+10-1062|Chưa có hạn mức|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> 5tr >> dong y|BUDGET_SAVE category=all amount=5000000
+10-1063|Chưa có hạn mức|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> 4 triệu rưỡi >> à 2tr5|BUDGET_SET category=all amount=2500000
+10-1064|Chưa có hạn mức|tự soạn|cất riêng|thêm từ đệm|hôm nay tiêu được bao nhiêu >> ừm lương 4 triệu rưỡi, để dành một nửa|ASK
+10-1065|Đã vượt hoặc sắp hết tháng|tự soạn|mở|không dấu|hạn mức tháng này 10 triệu >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu >> nang len 6 cu|BUDGET_SET category=all amount=6000000
+10-1066|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> hôm nay tiêu hết 50k|EXPENSE_ADD amount=50000
+10-1067|Dễ nhầm|tự soạn|mở|chuẩn|hôm nay tiêu được bao nhiêu >> Bình còn nợ bao nhiêu|DEBT_QUERY person=Bình
+10-1068|Dễ nhầm|tự soạn|mở|không dấu|hôm nay tiêu được bao nhiêu >> cho Son muon 2 trieu|DEBT_ADD person=Sơn amount=2000000
+10-1069|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 7tr >> đồng ý >> xem phim 80k >> à hôm nay tiêu được bao nhiêu|BUDGET_DAILY date=today
+10-1070|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> trà sữa 65k >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-1071|Hỏi mức mỗi ngày|tự soạn|mở|viết tắt|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> hnay xài thêm dc nhiêu|BUDGET_DAILY date=today
+10-1072|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|mình chỉ có 6 củ cho tháng này >> đồng ý >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-1073|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|mình chỉ có 6 củ cho tháng này >> đồng ý >> hnay con dc tieu nhiu|BUDGET_DAILY date=today
+10-1074|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 10 triệu >> đồng ý >> đi grab 80k >> này mai thì sao|BUDGET_DAILY date=tomorrow
+10-1075|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 4 triệu rưỡi cho tháng này >> đồng ý >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-1076|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|mình chỉ có 7tr cho tháng này >> đồng ý >> mua cái 2 triệu được không|BUDGET_CHECK amount=2000000
+10-1077|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|đặt hạn mức cả tháng 5tr >> đồng ý >> nếu tiêu 1tr2 hôm nay thì mỗi ngày còn bao nhiêu nha|BUDGET_WHAT_IF amount=1200000
+10-1078|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 10 triệu >> đồng ý >> trừ tiền nhà 250.000đ ra thì sao|BUDGET_WHAT_IF amount=250000
+10-1079|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|đặt hạn mức cả tháng 7tr >> đồng ý >> có tính hóa đơn chưa đóng không|BUDGET_HELP topic=bills
+10-1080|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 5tr >> đồng ý >> rieng an uong thi sao|BUDGET_DAILY category=ăn uống
+10-1081|Hỏi mức mỗi ngày|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức cả tháng 3 triệu >> đồng ý >> ờ hôm nay tiêu được bao nhiêu >> thế còn mai|BUDGET_DAILY date=tomorrow
+10-1082|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 6 củ >> đồng ý >> hôm nay tiêu được bao nhiêu >> sao ít vậy|BUDGET_EXPLAIN
+10-1083|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|đặt hạn mức cả tháng 10 triệu >> đồng ý >> hom nay tieu duoc bao nhieu >> đi siêu thị 35k >> gio con bao nhieu|BUDGET_DAILY date=today
+10-1084|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|đặt hạn mức cả tháng 7tr >> đồng ý >> hôm nay tiêu được bao nhiêu >> tính lại từ mùng 1 tháng sau|BUDGET_DAILY from=2027-01-01
+10-1085|Chưa có hạn mức|tự soạn|mở|chuẩn|mỗi ngày mình nên tiêu bao nhiêu >> 4 triệu rưỡi một tháng|BUDGET_SET category=all amount=4500000
+10-1086|Chưa có hạn mức|tự soạn|mở|không dấu|còn xài được nhiêu tiền nữa >> 10 triệu >> dong y|BUDGET_SAVE category=all amount=10000000
+10-1087|Chưa có hạn mức|tự soạn|mở|không dấu|mỗi ngày mình nên tiêu bao nhiêu >> 2tr5 >> a 4 trieu ruoi|BUDGET_SET category=all amount=4500000
+10-1088|Chưa có hạn mức|tự soạn|cất riêng|chuẩn|còn xài được nhiêu tiền nữa >> lương 2tr5, để dành một nửa|ASK
+10-1089|Đã vượt hoặc sắp hết tháng|tự soạn|mở|chuẩn|ngân sách tháng 2tr5 >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu >> nâng lên 7tr|BUDGET_SET category=all amount=7000000
+10-1090|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> hôm nay tiêu hết 60 nghìn|EXPENSE_ADD amount=60000
+10-1091|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 7tr >> đồng ý >> Vy còn nợ bao nhiêu|DEBT_QUERY person=Vy
+10-1092|Dễ nhầm|tự soạn|mở|chuẩn|ngân sách tháng 5tr >> đồng ý >> cho Nam mượn 50k|DEBT_ADD person=Nam amount=50000
+10-1093|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 6 củ >> đồng ý >> trà sữa 45 nghìn >> hom nay tieu duoc bao nhieu|BUDGET_DAILY date=today
+10-1094|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 6 củ >> đồng ý >> cắt tóc 65k >> còn tiêu được bao nhiêu nữa|BUDGET_DAILY date=today
+10-1095|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 7tr >> đồng ý >> trà sữa 70k >> hôm nay xài thêm được nhiêu|BUDGET_DAILY date=today
+10-1096|Hỏi mức mỗi ngày|tự soạn|cất riêng|chuẩn|ngân sách tháng này 7tr >> đồng ý >> mua áo 25k >> mỗi ngày được bao nhiêu|BUDGET_DAILY
+10-1097|Hỏi mức mỗi ngày|tự soạn|mở|thêm từ đệm|ngân sách tháng này 7tr >> đồng ý >> trà sữa 35k >> này hnay còn dc tiêu nhiu|BUDGET_DAILY date=today
+10-1098|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 7tr >> đồng ý >> cắt tóc 25k >> mai thì sao|BUDGET_DAILY date=tomorrow
+10-1099|Hỏi mức mỗi ngày|tự soạn|mở|chuẩn|ngân sách tháng này 3 triệu >> đồng ý >> trà sữa 50k >> cuối tuần này xài bao nhiêu là vừa|BUDGET_DAILY range=weekend
+10-1100|Hỏi mức mỗi ngày|tự soạn|mở|không dấu|ngân sách tháng này 4 triệu rưỡi >> đồng ý >> đi grab 70k >> mua cai 250.000d duoc khong|BUDGET_CHECK amount=250000

@@ -1,0 +1,1102 @@
+# 12 · Ví chung. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+12-0001|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Mai >> Cô ấy gọi cho con gái mình.|NONE
+12-0002|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví phòng trọ >> Trời đang mưa như trút nước vậy.|NONE
+12-0003|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Nam >> Tôi có nhiều bạn bè đã lập gia đình.|NONE
+12-0004|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tom đã dội nước vào người để tỉnh ngủ.|NONE
+12-0005|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví chung để hai người cùng ghi >> Tôi chưa hề gặp ai trong số những người con trai của anh ta.|NONE
+12-0006|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo ví phòng trọ >> Tôi bị đuổi ra khỏi căn hộ.|NONE
+12-0007|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví chung >> Mẹ vợ tôi tốt bụng lắm đấy.|NONE
+12-0008|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Tuấn >> Con chó nhà hàng xóm cứ suốt ngày sủa.|NONE
+12-0009|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví du lịch >> Tom và John đã cùng thích một người con gái.|NONE
+12-0010|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo ví phòng trọ >> Tôi hoàn toàn không biết gì về nước Úc hết.|NONE
+12-0011|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Thảo >> Tôi dành tặng cuốn sách này cho con gái tôi.|NONE
+12-0012|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Tôi không muốn đánh thức hàng xóm.|NONE
+12-0013|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tôi tin vợ tôi. Cô ấy luôn đúng.|NONE
+12-0014|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hạnh >> Mary nhờ Tom giúp cô làm sạch văn phòng của cô ấy.|NONE
+12-0015|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví chung để hai người cùng ghi >> Anh ấy gửi một chiếc váy cho con gái anh ấy.|NONE
+12-0016|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Anh ấy không thích nước đến chân mới nhảy.|NONE
+12-0017|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Ngọc >> Anh ấy phụ thuộc vợ về mặt tài chính.|NONE
+12-0018|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Con chim đang uống nước.|NONE
+12-0019|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví gia đình >> Tôi có một đứa con trai.|NONE
+12-0020|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Nam >> Chúng ta hãy thử nước tiểu.|NONE
+12-0021|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Con gái chia sẻ với nhau mọi thứ.|NONE
+12-0022|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập quỹ nhà cho mình và Linh >> Chúng tôi không phải là người nước ngoài đâu.|NONE
+12-0023|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví chung >> Anh ta có ba đứa con trai.|NONE
+12-0024|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập quỹ nhà cho mình và Dũng >> Chúng ta nên uống thêm nước.|NONE
+12-0025|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví phòng trọ >> Tôi đã ngạc nhiên khi nghe con gái anh ấy nói năng một cách tục tĩu như vậy.|NONE
+12-0026|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Khoa >> Tôi muốn đi tới nước Úc.|NONE
+12-0027|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo quỹ nhà >> Đó có phải là người đã mất vợ trong vụ tai nạn ô tô đó không?|NONE
+12-0028|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Anh ấy đi ra chỗ cái giếng rồi lấy nước.|NONE
+12-0029|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví gia đình cho mình và Phong >> Tom đến từ một gia đình lớn.|NONE
+12-0030|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hùng >> Tôi thực sự nhớ nước Úc.|NONE
+12-0031|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Mai >> Tôi tặng em gái tôi dây chuyền châu vào ngày sinh nhật của nó.|NONE
+12-0032|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Minh >> Chúng tôi phải mượn phòng cho bữa tiệc.|NONE
+12-0033|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Khoa >> Tom có ba người con trai.|NONE
+12-0034|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví phòng trọ >> Tôi muốn một ngày nào đó ra nước ngoài.|NONE
+12-0035|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo quỹ nhà >> Con trai tôi chưa đến tuổi đi học.|NONE
+12-0036|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Tuấn >> Họ là người nước ngoài.|NONE
+12-0037|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví phòng trọ để hai người cùng ghi >> Tom không phải con trai cả của chúng tôi.|NONE
+12-0038|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Tom đang uống nước ép táo.|NONE
+12-0039|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Tuấn >> Tôi thậm chí còn chưa nói với vợ tôi.|NONE
+12-0040|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hùng >> Bố tôi định đi nước ngoài vào tuần sau.|NONE
+12-0041|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Phong >> Anh ta gửi cho con gái anh ta một chiếc váy.|NONE
+12-0042|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Tom đã không cho phép Mary vào phòng anh ấy.|NONE
+12-0043|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví gia đình >> Em gái của cô ấy trông còn trẻ.|NONE
+12-0044|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví phòng trọ để hai người cùng ghi >> Anh ấy uống nước cam ép thay vì nước chanh đường.|NONE
+12-0045|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Trang >> Ông ấy đã gả con gái mình cho một luật sư.|NONE
+12-0046|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Vy >> Anh ấy có một cái ô tô nước ngoài.|NONE
+12-0047|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví du lịch >> Chúng tôi dự định đặt tên con trai của chúng tôi là Tom.|NONE
+12-0048|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Tôi có thể đến văn phòng gặp chị vào sáng mai có được không?|NONE
+12-0049|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|lập ví phòng trọ cho mình và Vy >> Mary có một anh trai và một em trai.|NONE
+12-0050|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Nam >> Tôi chẳng biết gì về nước Úc cả.|NONE
+12-0051|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví chung cho mình và Vy >> Tôi và chồng đã đảo ngược vai trò, giờ anh ấy ở nhà còn tôi đi làm.|NONE
+12-0052|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví chung cho mình và Phong >> Tôi muốn nước ép.|NONE
+12-0053|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví gia đình >> Đó có phải là người đàn ông đã mất vợ trong vụ tai nạn đó không?|NONE
+12-0054|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Ngọc >> Tôi đã dành cả sáng để dọn phòng tôi.|NONE
+12-0055|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Tôi xuất thân từ một gia đình y khoa.|NONE
+12-0056|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Phong >> Chúng ta không thể tồn tại nếu không có nước.|NONE
+12-0057|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Linh >> Tom không hay nói về gia đình mình.|NONE
+12-0058|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Tom vẫn đang ở trong văn phòng.|NONE
+12-0059|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Nam >> Anh ta làm việc cực khổ để gia đình của anh ta có thể sống thoải mái.|NONE
+12-0060|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Cô ấy nhìn quanh khắp phòng.|NONE
+12-0061|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Phong >> Em gái Tom đã sinh con trên tàu.|NONE
+12-0062|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Vy >> Tom mở cửa phòng họp.|NONE
+12-0063|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mở quỹ nhà để hai người cùng ghi >> Con trai phải biết nghe lời cha.|NONE
+12-0064|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Bình >> Anh ta đã bị trục xuất ra khỏi đất nước của mình.|NONE
+12-0065|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Tôi không biết vì sao tôi lại nói dối với em gái.|NONE
+12-0066|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở ví gia đình để hai người cùng ghi >> Tôi muốn uống một ít nước vì tôi khát.|NONE
+12-0067|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Hoa >> Đó là chị/em gái họ của tôi.|NONE
+12-0068|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví gia đình cho mình và Hoa >> Chúng ta không có nước.|NONE
+12-0069|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|lập ví chung cho mình và Trang >> Tôi thất vọng về con trai tôi.|NONE
+12-0070|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Nó đã trở thành một kỷ niệm đẹp về chuyến du lịch vòng quanh nước Mỹ của tôi.|NONE
+12-0071|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Thảo >> Con là con gái của mẹ.|NONE
+12-0072|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Tom nổi cáu với Mary vì không gọi điện nói là sẽ đến muộn.|NONE
+12-0073|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví hai vợ chồng >> Em gái của mẹ tôi là dì tôi.|NONE
+12-0074|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví gia đình cho mình và Tuấn >> Tom đã không phản hồi thư điện tử của Mary.|NONE
+12-0075|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví gia đình cho mình và Ngọc >> Chúng tôi đều là vợ cũ của Tom.|NONE
+12-0076|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Dũng >> Con chó nhà hàng xóm sủa suốt ngày.|NONE
+12-0077|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Khoa >> Tôi muốn có vợ và con cho nên tôi cần một căn nhà.|NONE
+12-0078|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Phong >> Tôi chưa từng gặp ai biết nhiều về lịch sử nước Úc nhiều như Tom.|NONE
+12-0079|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví du lịch cho mình và Phong >> Tôi sắp lấy chồng.|NONE
+12-0080|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|lập quỹ nhà cho mình và Linh >> Tom đưa cho Mary nước gì đó mát để uống.|NONE
+12-0081|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Thảo >> Tôi được em gái tôi cắt tóc cho.|NONE
+12-0082|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Tôi không được phép rời khỏi căn hộ của tôi.|NONE
+12-0083|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mở ví gia đình để hai người cùng ghi >> Tôi đã chọn cô ấy làm vợ.|NONE
+12-0084|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví hai vợ chồng >> Tôi đã lên nhầm tàu điện.|NONE
+12-0085|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví phòng trọ >> Con gái tôi bị cảm.|NONE
+12-0086|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tom bước vào phòng một cách ngại ngùng.|NONE
+12-0087|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví chung >> Tôi không có em gái.|NONE
+12-0088|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví chung cho mình và Phong >> Tôi đã nhờ người mang vali của tôi về phòng mình.|NONE
+12-0089|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví hai vợ chồng >> Tôi không thích vợ tôi gọi điện thoại cho tôi trong lúc tôi đang làm việc.|NONE
+12-0090|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Tôi không chắc Tom biết bưu điện ở đâu đâu.|NONE
+12-0091|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Khoa >> Đó là các con gái tôi.|NONE
+12-0092|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|lập ví chung cho mình và Quân >> Nó có bốn phòng.|NONE
+12-0093|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mở ví gia đình để hai người cùng ghi >> Anh ấy sống với vợ như chó ở với mèo.|NONE
+12-0094|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví du lịch cho mình và Thảo >> Tôi không biết là ở Mỹ thì toa lét và bồn tắm ở trong cùng một phòng.|NONE
+12-0095|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví du lịch >> Con trai ông ấy muốn trở thành luật sư.|NONE
+12-0096|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Đó là lý do tôi đã đến nước Úc.|NONE
+12-0097|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|lập ví chung cho mình và Hùng >> Anh ấy chụp ảnh gia đình.|NONE
+12-0098|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập quỹ nhà cho mình và Nam >> Tôi đi làm mỗi ngày bằng tàu điện.|NONE
+12-0099|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Phong >> Tom không hề yêu vợ.|NONE
+12-0100|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Đây là hồ sâu nhất nước.|NONE
+12-0101|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Tom có anh trai không?|NONE
+12-0102|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Khoa >> Tôi sống một mình trong một căn hộ nhỏ.|NONE
+12-0103|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Mai >> Họ không cho phép tôi gặp con gái của họ.|NONE
+12-0104|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Lan >> Tôi thích nước Đức.|NONE
+12-0105|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví chung >> Cô ấy là em gái bạn à?|NONE
+12-0106|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví chung để hai người cùng ghi >> Tom là hàng xóm của tôi.|NONE
+12-0107|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|lập ví phòng trọ cho mình và Minh >> Con trai bà ấy là thiên tài.|NONE
+12-0108|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Chúng tôi rời nước này hẳn.|NONE
+12-0109|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví du lịch >> Tôi muốn một người bạn chịch hơn là một người vợ.|NONE
+12-0110|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví chung cho mình và Lan >> Nó có vị như nước ép táo.|NONE
+12-0111|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Phong >> Anh ấy sẽ là một người chồng tốt.|NONE
+12-0112|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hạnh >> Tom biết rất nhiều về lịch sử nước Mỹ.|NONE
+12-0113|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Tom đã tự hỏi vì sao vợ anh ta rời bỏ anh ta.|NONE
+12-0114|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Sơn >> Tom chầm chậm ra khỏi phòng.|NONE
+12-0115|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví chung để hai người cùng ghi >> Tôi có một người chị/em gái.|NONE
+12-0116|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Quân >> Tôi đã mua một ít sinh tố protein trong phòng gym.|NONE
+12-0117|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|lập ví gia đình cho mình và Minh >> Anh ta được vợ vá cái áo.|NONE
+12-0118|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Anh ấy bước vào căn phòng.|NONE
+12-0119|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Lan >> Anh ấy giới thiệu vợ sắp cưới của mình với gia đình.|NONE
+12-0120|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví phòng trọ cho mình và Lan >> Chúng tôi bị nhồi nhét trong một căn phòng chật hẹp.|NONE
+12-0121|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Anh ta sống tách rời khỏi gia đình.|NONE
+12-0122|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví phòng trọ >> Mary là người cao nhất trong phòng.|NONE
+12-0123|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Dũng >> Mọi người thích chị ấy và gia đình chị ấy.|NONE
+12-0124|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Em thân yêu, rất tiếc, anh lại bị kẹt ở văn phòng.|NONE
+12-0125|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví chung cho mình và Linh >> Tôi đã đi thăm vợ ở bệnh viện.|NONE
+12-0126|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví gia đình cho mình và Nam >> Anh ta hít một hơi thật sâu trước khi bước vào phòng của sếp.|NONE
+12-0127|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví du lịch cho mình và Hoa >> Mary là con gái út của Tom đấy.|NONE
+12-0128|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tôi dùng internet trong phòng tắm.|NONE
+12-0129|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví gia đình >> Tôi đã muốn đặt tên con gái là Mary.|NONE
+12-0130|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví chung >> Anh ấy tự nhốt mình trong phòng.|NONE
+12-0131|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví du lịch cho mình và Quân >> Tôi không có chồng.|NONE
+12-0132|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Trang >> Tôi chưa bao giờ nhìn thấy chiếc ca nô dưới nước màu vàng.|NONE
+12-0133|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tom lấy vợ giàu.|NONE
+12-0134|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví du lịch >> Anh ấy đã rơi nước mắt vì cảm động trước màn biểu diễn của cô ấy.|NONE
+12-0135|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Em gái của bạn làm nghề gì?|NONE
+12-0136|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Dũng >> Tom dội nước vào người để tỉnh ngủ.|NONE
+12-0137|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví chung để hai người cùng ghi >> Tôi và vợ kể cho nhau nghe mọi thứ.|NONE
+12-0138|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví phòng trọ cho mình và Bình >> Nó đã trở thành một kỷ niệm đẹp về chuyến du lịch nước Mỹ của tôi.|NONE
+12-0139|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mình muốn dùng chung ví với Sơn >> Cô ấy ngưỡng mộ anh trai mình.|NONE
+12-0140|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hoa >> Ông ấy không bao giờ có mặt ở văn phòng buổi sáng.|NONE
+12-0141|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví du lịch >> Tôi để em gái tôi cắt tóc cho tôi.|NONE
+12-0142|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Lan >> Tôi từng có ý định đi nước ngoài.|NONE
+12-0143|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mở ví gia đình để hai người cùng ghi >> Con trai tôi bây giờ cao lớn bằng tôi.|NONE
+12-0144|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Yến >> Đây là lần đầu nói chuyện với một người nước ngoài của anh ấy.|NONE
+12-0145|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví chung cho mình và Ngọc >> Tôi gọi điện cho con trai tôi trước khi lên máy bay, bảo nó đến sân bay đón tôi.|NONE
+12-0146|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở ví du lịch để hai người cùng ghi >> Tom đang ở phòng giặt đấy.|NONE
+12-0147|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví du lịch >> Cô ta không đúng giờ bằng em gái của mình.|NONE
+12-0148|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Bình >> Mary nhờ Tom giúp cô dọn dẹp văn phòng của cô ấy.|NONE
+12-0149|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví chung >> Con gái tôi mặc một chiếc kimono màu xanh nhạt.|NONE
+12-0150|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví gia đình cho mình và Hoa >> Chúng tôi bị thiếu nước trầm trọng trong mùa hè này.|NONE
+12-0151|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Nam >> Con gái phải giữ gìn ý tứ nghe chưa?|NONE
+12-0152|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví chung >> Chúng tôi không đi lướt ván nước nữa.|NONE
+12-0153|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Trang >> Tôi có ý định lấy chồng vào năm tới.|NONE
+12-0154|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Mai >> Tôi đã trông thấy người đàn ông đó vào phòng.|NONE
+12-0155|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví gia đình cho mình và Tuấn >> Anh ấy đã lựa chọn một người vợ tốt.|NONE
+12-0156|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Bình >> Chúng tôi thích ngâm mình trong dòng nước biển mát mẻ.|NONE
+12-0157|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Linh >> Tôi muốn chúng ta trở thành một gia đình.|NONE
+12-0158|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Tôi thường hay uống nước lạnh.|NONE
+12-0159|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Con gái tôi đang ngủ say.|NONE
+12-0160|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở quỹ nhà để hai người cùng ghi >> Anh ấy đang đọc một cuốn sách trong phòng mình.|NONE
+12-0161|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Khoa >> Anh ấy rất vui vì vợ anh đang mang thai.|NONE
+12-0162|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Cô ấy sống trong một căn hộ.|NONE
+12-0163|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Khoa >> Con trai của Maria đã chào đời ngày hôm qua.|NONE
+12-0164|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hạnh >> Chúng ta phải tiết kiệm nước.|NONE
+12-0165|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Dũng >> Cô ấy không phải vợ tôi. Cô ấy là em dâu tôi.|NONE
+12-0166|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví gia đình cho mình và Dũng >> Tôi đang học thì có một con trâu chui vào phòng tôi.|NONE
+12-0167|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mình muốn dùng chung ví với Bình >> Tôi có một người anh trai cùng tuổi với bạn.|NONE
+12-0168|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví hai vợ chồng >> Tôi muốn uống nước.|NONE
+12-0169|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mình muốn dùng chung ví với Quân >> Mẹ chồng tôi tốt bụng lắm đấy.|NONE
+12-0170|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Minh >> Chúng tôi không tiếp cận được với nước sạch.|NONE
+12-0171|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví gia đình cho mình và Hùng >> Tôi muốn dành thêm thời gian cho gia đình của mình.|NONE
+12-0172|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo quỹ nhà >> Ông ấy có một chiếc xe hơi nước ngoài.|NONE
+12-0173|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Linh >> Tôi có ba đứa em gái.|NONE
+12-0174|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví du lịch cho mình và Sơn >> Đó là khoảnh khắc lịch sử của nước ta.|NONE
+12-0175|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví du lịch cho mình và Phong >> Chúng ta là một gia đình lớn và hạnh phúc.|NONE
+12-0176|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Tuấn >> Tom nổi giận với Mary vì không gọi điện nói là sẽ đến muộn.|NONE
+12-0177|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví gia đình cho mình và Yến >> Con trai tôi sống ở Paris.|NONE
+12-0178|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví chung cho mình và Hùng >> Tom đang xem ti-vi ở phòng khách.|NONE
+12-0179|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|lập ví chung cho mình và Minh >> Con gái tôi mặc một chiếc kimono xanh nhạt.|NONE
+12-0180|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Cái ti vi được đặt ở phòng khách.|NONE
+12-0181|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Linh >> Tôi đang ăn tối với chồng.|NONE
+12-0182|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví phòng trọ để hai người cùng ghi >> Tôi sống trong một căn hộ.|NONE
+12-0183|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Phong >> Em gái tôi rất thích âm nhạc.|NONE
+12-0184|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví du lịch cho mình và Minh >> Cô ấy dành nhiều tiếng ở phòng gym để giảm cân.|NONE
+12-0185|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví phòng trọ để hai người cùng ghi >> Tôi không biết vợ Tom là ai.|NONE
+12-0186|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo ví hai vợ chồng >> Tom đã đồ đầy nước vào cả hai cái xô.|NONE
+12-0187|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|mình muốn dùng chung ví với Quân >> Anh ấy đã chọn một người vợ tốt.|NONE
+12-0188|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví gia đình >> Cô ấy đã gọi điện cho tôi rất nhiều lần.|NONE
+12-0189|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví hai vợ chồng cho mình và Dũng >> Em gái Tom đã sinh con trên tàu hoả.|NONE
+12-0190|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví chung >> Tôi thích trang trí phòng bằng hoa.|NONE
+12-0191|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví hai vợ chồng >> Nó là bạn của vợ tao.|NONE
+12-0192|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Bình >> Bố tôi thường đến văn phòng bằng xe buýt.|NONE
+12-0193|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Anh ấy có bảy người con trai.|NONE
+12-0194|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Hùng >> Tôi muốn đến nước Anh.|NONE
+12-0195|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví phòng trọ cho mình và Hùng >> Con trai họ tên là John.|NONE
+12-0196|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Quân >> Chúng tôi không có nước.|NONE
+12-0197|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví gia đình >> Tom tuyên bố hai người là vợ chồng.|NONE
+12-0198|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví chung để hai người cùng ghi >> Tôi đã mời hàng xóm.|NONE
+12-0199|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví hai vợ chồng >> Đó là vợ bạn à?|NONE
+12-0200|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví du lịch cho mình và Ngọc >> Đây là một phòng thí nghiệm hoá học trong một ngôi trường cấp hai bình thường.|NONE
+12-0201|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví du lịch >> Chúng tôi có ba đứa con gái.|NONE
+12-0202|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví phòng trọ để hai người cùng ghi >> Tôi rất thích cho người nước ngoài ăn thử ô mai mơ.|NONE
+12-0203|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Khoa >> Tom không phải là con trai cả của chúng tôi.|NONE
+12-0204|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Trang >> Tom thích uống nước vối.|NONE
+12-0205|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Khoa >> Tom và Mary muốn có hai con trai.|NONE
+12-0206|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví chung để hai người cùng ghi >> Cô ấy trông như thể đang nén nước mắt.|NONE
+12-0207|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví gia đình cho mình và Yến >> Con trai bạn làm gì?|NONE
+12-0208|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|lập ví gia đình cho mình và Khoa >> Tom sống ở nước ngoài.|NONE
+12-0209|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví chung >> Tôi là anh trai Tom.|NONE
+12-0210|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Tôi bảo anh ấy đi ra khỏi căn phòng.|NONE
+12-0211|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo ví du lịch >> Tom có hai người anh trai.|NONE
+12-0212|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Thảo >> Chúng tôi thuê một căn hộ.|NONE
+12-0213|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví hai vợ chồng >> Anh ấy đã đến bữa tiệc, nhưng anh trai của anh ấy thì không.|NONE
+12-0214|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví phòng trọ >> Anh ấy giỏi chơi trò chơi điện tử.|NONE
+12-0215|Tạo và mời|tatoeba:gia-dinh|cất riêng|câu thật|tạo quỹ nhà >> Anh ta gửi một chiếc váy cho con gái anh ta.|NONE
+12-0216|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở ví chung để hai người cùng ghi >> Cô ta đến từ nước Đức.|NONE
+12-0217|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|mình muốn dùng chung ví với Linh >> Con gái thì lớn nhanh hơn con trai.|NONE
+12-0218|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo ví hai vợ chồng >> Chúng tôi luôn đi bộ ngang qua bưu điện trên đường đi làm|NONE
+12-0219|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|tạo ví gia đình >> Con trai tôi luôn luôn bị say xe khi nó đi xe buýt.|NONE
+12-0220|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở quỹ nhà để hai người cùng ghi >> Tôi đã dọn phòng xong từ nửa tiếng trước.|NONE
+12-0221|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập quỹ nhà cho mình và Dũng >> Tôi có thể hỏi về gia đình bạn được không?|NONE
+12-0222|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví hai vợ chồng cho mình và Sơn >> Cô ấy sống một mình trong một căn hộ lớn ở Paris.|NONE
+12-0223|Tạo và mời|tatoeba:gia-dinh|mở|câu thật|lập ví chung cho mình và Mai >> Cô ấy không phải vợ tôi. Cô ấy là chị dâu tôi.|NONE
+12-0224|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo quỹ nhà >> Tôi cho chú chó uống nước.|NONE
+12-0225|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Trang >> Tôi sẽ không đến căn hộ của Tom.|NONE
+12-0226|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập quỹ nhà cho mình và Sơn >> Tom đã gọi điện cho Mary.|NONE
+12-0227|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví chung cho mình và Khoa >> Anh ta sống một mình trong căn phòng đó.|NONE
+12-0228|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví hai vợ chồng để hai người cùng ghi >> Tôi chỉ muốn kiểm tra hòm thư điện tử thôi.|NONE
+12-0229|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Linh >> Tôi tốn mười phút đi đến văn phòng.|NONE
+12-0230|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo quỹ nhà >> Đó là một đất nước nghèo.|NONE
+12-0231|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|lập ví chung cho mình và Sơn >> Con chó không được phép vào phòng ăn.|NONE
+12-0232|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Cô ấy đã đóng hết cửa sổ trong phòng.|NONE
+12-0233|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Dũng >> Đây là nước.|NONE
+12-0234|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo ví hai vợ chồng >> Cha tôi sẽ đi du lịch nước ngoài vào năm sau.|NONE
+12-0235|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Sơn >> Tôi đến từ nước Pháp|NONE
+12-0236|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví gia đình >> Tôi mơ ước một ngày nào đó được đến thăm nước Úc cùng gia đình.|NONE
+12-0237|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví gia đình cho mình và Phong >> Cô ấy đã trông như thể đang kìm nén nước mắt.|NONE
+12-0238|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo quỹ nhà >> Anh ta là người đầu tiên bước vào trong phòng.|NONE
+12-0239|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Tôi hay uống nước lạnh.|NONE
+12-0240|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mình muốn dùng chung ví với Tuấn >> Tôi sống trong một căn phòng có bốn cái giường.|NONE
+12-0241|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tom uống rất nhiều nước.|NONE
+12-0242|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví chung để hai người cùng ghi >> Tôi không thể nhìn thấy bạn vì căn phòng quá tối.|NONE
+12-0243|Tạo và mời|tatoeba:nha-phong|mở|câu thật|lập ví phòng trọ cho mình và Trang >> Chúng tôi không phải người nước ngoài đâu.|NONE
+12-0244|Tạo và mời|tatoeba:nha-phong|mở|câu thật|tạo ví phòng trọ >> Tôi có một cây ghita điện.|NONE
+12-0245|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|tạo quỹ nhà >> Tôi phải thay nước cho hoa.|NONE
+12-0246|Tạo và mời|tatoeba:nha-phong|cất riêng|câu thật|mở ví phòng trọ để hai người cùng ghi >> Anh ấy đã tắt đèn trong văn phòng.|NONE
+12-0247|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví gia đình để hai người cùng ghi >> Đây là một loài cá nước ngọt.|NONE
+12-0248|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mình muốn dùng chung ví với Vy >> Tom không biết có ai trong phòng|NONE
+12-0249|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở ví du lịch để hai người cùng ghi >> Tôi đã tải sách điện tử về.|NONE
+12-0250|Tạo và mời|tatoeba:nha-phong|mở|câu thật|mở quỹ nhà để hai người cùng ghi >> Anh ấy đã phải dọn phòng.|NONE
+12-0251|Tạo và mời|tự soạn + tatoeba|cất riêng|chuẩn|tạo ví gia đình >> Con chuột này dễ thương. >> mời Ngọc vào|HOUSEHOLD_INVITE person=Ngọc
+12-0252|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví gia đình >> Tom đã ngần ngại. >> cho mình mã mời nghe bot|HOUSEHOLD_INVITE
+12-0253|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|tạo quỹ nhà >> Tom thường xuyên tập thể dục. >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0254|Tạo và mời|tự soạn + wildchat|mở|chuẩn|tạo ví du lịch >> phân tích cặp phạm trù nội dung và hình thức trong triết học >> Hùng chỉ được xem thôi|HOUSEHOLD_ROLE person=Hùng role=viewer
+12-0255|Tạo và mời|tự soạn + tatoeba|mở|viết tắt|tạo ví gia đình >> Tom nên chờ đợi. >> cho Hoa ghi dc luôn|HOUSEHOLD_ROLE person=Hoa role=member
+12-0256|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|tạo ví du lịch >> Tom nấu mì Ý. >> đổi tên thành ví hai vợ chồng|HOUSEHOLD_RENAME name=ví hai vợ chồng
+12-0257|Tạo và mời|tự soạn + tatoeba|mở|không dấu|tạo quỹ nhà >> Tom mắng Mary. >> ban dau co 90k|WALLET_SET opening=90000
+12-0258|Tạo và mời|tự soạn + wildchat|cất riêng|không dấu|tạo ví gia đình >> kiến thức của bạn được cập nhật từ năm mấy >> Tuan co thay vi rieng cua minh khong|HOUSEHOLD_HELP topic=privacy
+12-0259|Tạo và mời|tự soạn + tatoeba|cất riêng|chuẩn|tạo quỹ nhà >> Tôi đã đợi bạn hẳn ba tiếng đồng hồ. >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0260|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|tạo ví du lịch >> Tôi ghét mọi thứ. >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0261|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví du lịch >> Con quỷ đã gây ra động đất ở khắp nơi trong thành phố. >> bot ơi Sơn không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0262|Tạo và mời|tự soạn + wildchat|mở|không dấu|tạo ví phòng trọ >> Hãy giải thích Theory of planned behavior trong ngành marketing >> mời Phong vào >> a nham, moi Khoa|HOUSEHOLD_INVITE person=Khoa
+12-0263|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví gia đình >> Anh ấy thấy cô ấy và đỏ mặt. >> cho mình mã mời nhe >> huy ma do di|HOUSEHOLD_INVITE_REVOKE
+12-0264|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|tạo ví chung >> Trang đã vào >> Tôi cho họ hi vọng. >> học phí của con 180k|EXPENSE_ADD wallet=ví chung label=học phí của con amount=180000
+12-0265|Ghi vào ví chung|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví gia đình >> Hoa đã vào >> Tôi gật đầu. >> tiền điện 50k ví chung nhe|EXPENSE_ADD wallet=ví gia đình amount=50000
+12-0266|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|tạo ví hai vợ chồng >> Vy đã vào >> Động cơ điện là gì? >> tiền chợ 35k ví riêng|EXPENSE_ADD wallet=personal amount=35000
+12-0267|Ghi vào ví chung|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví chung >> Vy đã vào >> Đây là khách hàng của chúng tôi. >> cái này ghi vào ví của mình nghen|EXPENSE_MOVE_WALLET to=personal
+12-0268|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|tạo ví du lịch >> Phong đã vào >> Tom thích ngựa. >> tiền mạng 250.000đ >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0269|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|chuẩn|tạo ví phòng trọ >> Lan đã vào >> Tôi sẽ cẩn thận hơn nếu tôi là bạn. >> tiền điện 50k >> Lan trả khoản đó|EXPENSE_PAYER person=Lan
+12-0270|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|tạo ví gia đình >> Hạnh đã vào >> hãy vẽ cho nhà 3 tầng 1 sân thượng >> Hạnh bỏ vào 75 ngàn|WALLET_CONTRIBUTE person=Hạnh amount=75000
+12-0271|Ghi vào ví chung|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví gia đình >> Hạnh đã vào >> Tôi miễn cưỡng đồng ý. >> mình góp 1 củ nhá|WALLET_CONTRIBUTE person=me amount=1000000
+12-0272|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|tạo ví gia đình >> Hoa đã vào >> Tom bị điếc. >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví gia đình
+12-0273|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|không dấu|tạo ví chung >> Nam đã vào >> Tom an ủi Mary. >> quay lai vi rieng|WALLET_SELECT wallet=personal
+12-0274|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|tạo quỹ nhà >> Hoa đã vào >> hãy trò chuyện với tôi bằng tiếng việt >> xóa khoản Hoa vừa ghi|ASK reason=other_member
+12-0275|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|tạo quỹ nhà >> Hoa đã vào >> Tôi cần một cái thang. >> sửa khoản đó thành 1tr2|EXPENSE_EDIT amount=1200000
+12-0276|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|tạo ví chung >> Hùng đã vào >> Cái kết nào cũng đều là khởi đầu mới đang chờ phía trước. >> đang ở ví nào|WALLET_STATUS
+12-0277|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví du lịch của mình với Hạnh >> Hạnh ghi tiền chợ 120k >> Tôi đang thử. >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví du lịch
+12-0278|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|quỹ nhà của mình với Minh >> Minh ghi tiền chợ 120k >> Hello bạn hiểu tiếng việt không? >> tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0279|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|ví gia đình của mình với Khoa >> Khoa ghi tiền nước 1tr2 >> Chúng tôi cùng lớp với anh ấy. >> này Khoa chi những gì|HOUSEHOLD_REPORT person=Khoa
+12-0280|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví hai vợ chồng của mình với Nam >> Nam ghi mua gạo 3tr5 >> Cô ấy đã sơn trắng bức tường. >> mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0281|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví phòng trọ của mình với Phong >> Phong ghi học phí của con 180k >> Anh ấy lúc đó đang mài dao. >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0282|Hỏi trong ví chung|tự soạn + wildchat|mở|không dấu|quỹ nhà của mình với Minh >> Minh ghi tiền mạng 50k >> hãy nói cho tôi biết cách bạn nhận xét một bài thuyết trình >> khoan nao moi nhat|HOUSEHOLD_REPORT field=latest
+12-0283|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví hai vợ chồng của mình với Hùng >> Hùng ghi sửa ống nước 450k >> Anh ấy cạo râu. >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0284|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví phòng trọ của mình với Ngọc >> Ngọc ghi sửa ống nước 450k >> Chúng ta nên làm cho con người tuyệt chủng. >> Ngọc vừa ghi gì thế|HOUSEHOLD_REPORT person=Ngọc field=latest
+12-0285|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví chung của mình với Tuấn >> Tuấn ghi học phí của con 15k >> Đây là quả ô liu. >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0286|Hỏi trong ví chung|tự soạn + wildchat|mở|không dấu|ví du lịch của mình với Phong >> Phong ghi sửa ống nước 1 củ >> hãy cho tôi 1 chủ đề về bán quần dài nam chuẩn seo được tìm kiếm nhiều nhất >> ví chung còn bao nhiêu >> con vi rieng|WALLET_BALANCE wallet=personal
+12-0287|Hỏi trong ví chung|tự soạn + tatoeba|cất riêng|chuẩn|ví gia đình của mình với Hoa >> Hoa ghi tiền điện 35k >> Tôi thích cả ba bức ảnh. >> báo mình khi Hoa ghi khoản trên 2 triệu|HOUSEHOLD_ALERT amount=2000000
+12-0288|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví du lịch của mình với Bình >> Bình ghi tiền mạng 15k >> Tom và tôi đều biết Mary. >> xuất Excel ví chung|EXPORT wallet=ví du lịch
+12-0289|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|ví hai vợ chồng của mình với Ngọc >> Mọi người sợ Tom. >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0290|Rời và xóa|tự soạn + wildchat|mở|thêm từ đệm|ví du lịch của mình với Thảo >> bạn có biết genlogin? >> ừm cho Thảo ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Thảo
+12-0291|Rời và xóa|tự soạn + tatoeba|mở|không dấu|ví du lịch của mình với Hùng >> Họ đã có một cuộc sống hạnh phúc. >> cho Hung ra khoi vi >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Hùng
+12-0292|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|quỹ nhà của mình với Mai >> Tôi thích toán. >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0293|Rời và xóa|tự soạn + tatoeba|cất riêng|viết tắt|quỹ nhà của mình với Lan >> Anh ta từ Mỹ về. >> rời r thì khoản mk ghi có mất ko|HOUSEHOLD_HELP topic=leave
+12-0294|Rời và xóa|tự soạn + wildchat|mở|không dấu|ví phòng trọ của mình với Hạnh >> đối tác của tiệm hoa thì đối tác nhà hàng khách sạn là ai >> giao quyen chu vi cho Hanh|ASK action=HOUSEHOLD_OWNER
+12-0295|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|ví chung của mình với Tuấn >> Cái đó sẽ tốn ba mươi nghìn yen theo ước tính thấp nhất. >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0296|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|quỹ nhà của mình với Ngọc >> Tôi bắt tay Jane. >> cho Ngọc ra khỏi ví >> thôi để đó|NONE
+12-0297|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đang dùng chung ví hai vợ chồng với Nam >> Đó là một con búp bê. >> mua ví da 60 nghìn|EXPENSE_ADD label=mua ví da amount=60000
+12-0298|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|mình đang dùng chung ví hai vợ chồng với Khoa >> nêu rõ quy trình chiết xuất collagen >> Khoa làm rơi ví r|NONE
+12-0299|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đang dùng chung quỹ nhà với Phong >> Chúng tôi đã bơi ở biển. >> ví dụ như thế này|NONE
+12-0300|Dễ nhầm|tự soạn + tatoeba|cất riêng|viết tắt|mình đang dùng chung ví hai vợ chồng với Sơn >> Cô ấy rất thích âm nhạc. >> Sơn mượn mk 3tr5|DEBT_ADD person=Sơn amount=3500000
+12-0301|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mình đang dùng chung ví gia đình với Trang >> Anh ấy sống ở đây sớm hơn. >> phong nay o chung vui ghe|NONE
+12-0302|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đang dùng chung ví chung với Bình >> hãy cho tôi 1 bài kiểm tra về 5 từ vựng này >> chi 25k ăn trưa|EXPENSE_ADD amount=25000
+12-0303|Tạo và mời|tự soạn + tatoeba|cất riêng|chuẩn|mình muốn dùng chung ví với Tuấn >> Tôi dạy Hoa ngữ. >> mời Tuấn vào|HOUSEHOLD_INVITE person=Tuấn
+12-0304|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mình muốn dùng chung ví với Vy >> Anh ta sống trong nhung lụa. >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0305|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|mình muốn dùng chung ví với Vy >> Cô ấy đã khóc >> mã hết hạn rồi, lấy mã khác nghen|HOUSEHOLD_INVITE renew=true
+12-0306|Tạo và mời|tự soạn + wildchat|mở|chuẩn|mình muốn dùng chung ví với Mai >> giải thích >> Mai chỉ được xem thôi|HOUSEHOLD_ROLE person=Mai role=viewer
+12-0307|Tạo và mời|tự soạn + tatoeba|mở|không dấu|mình muốn dùng chung ví với Thảo >> Anh ấy là một ngôi sao nhạc pop nổi tiếng người Nhật. >> cho Thao ghi duoc luon|HOUSEHOLD_ROLE person=Thảo role=member
+12-0308|Tạo và mời|tự soạn + tatoeba|mở|không dấu|mình muốn dùng chung ví với Yến >> Chúng tôi đi máy bay từ Tokyo đến Sapporo. >> doi ten thanh vi chung|HOUSEHOLD_RENAME name=ví chung
+12-0309|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mình muốn dùng chung ví với Tuấn >> Chúng ta phải đi thật nhanh và cẩn thận. >> ban đầu có 90k|WALLET_SET opening=90000
+12-0310|Tạo và mời|tự soạn + wildchat|cất riêng|chuẩn|mình muốn dùng chung ví với Nam >> thông tin riêng tư đó là gì >> Nam có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0311|Tạo và mời|tự soạn + tatoeba|cất riêng|không dấu|mình muốn dùng chung ví với Minh >> Tôi đã mơ về anh ấy. >> toi da may nguoi|HOUSEHOLD_HELP topic=limit
+12-0312|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mình muốn dùng chung ví với Dũng >> Cô ta nhất định phải làm theo ý mình. >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0313|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mình muốn dùng chung ví với Nam >> Cha của tôi vẫn đang bị bệnh nằm trên giường. >> Nam không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0314|Tạo và mời|tự soạn + wildchat|mở|thêm từ đệm|mình muốn dùng chung ví với Hùng >> Bạn có thể giải toán không? >> này mời Hùng vào >> à nhầm, mời Phong|HOUSEHOLD_INVITE person=Phong
+12-0315|Tạo và mời|tự soạn + tatoeba|mở|không dấu|mình muốn dùng chung ví với Mai >> Tôi nghĩ là chúng ta đã giải quyết vấn đề này rồi. >> cho minh ma moi >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0316|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|mình với Sơn đang dùng ví chung >> Chúng tôi gọi ngọn núi này là Tsurugidake. >> đổ xăng 120k|EXPENSE_ADD wallet=ví chung label=đổ xăng amount=120000
+12-0317|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|mình với Vy đang dùng quỹ nhà >> Đó là lý do tại sao tôi cần gặp Tom. >> tiền nước 15k ví chung|EXPENSE_ADD wallet=quỹ nhà amount=15000
+12-0318|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|mình với Hạnh đang dùng ví hai vợ chồng >> câu D có phải đáp án đúng không? >> tiền nước 3tr5 ví riêng|EXPENSE_ADD wallet=personal amount=3500000
+12-0319|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|mình với Dũng đang dùng ví gia đình >> Em trai tôi vẫn đang ngủ. >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0320|Ghi vào ví chung|tự soạn + tatoeba|mở|không dấu|mình với Ngọc đang dùng ví phòng trọ >> Chúng tôi nghĩ bạn đang làm việc rất tốt ở đây. >> học phí của con 35k >> chuyen sang vi rieng|EXPENSE_MOVE_WALLET to=personal
+12-0321|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|chuẩn|mình với Trang đang dùng ví hai vợ chồng >> Tôi thích bận rộn. >> mua gạo 90k >> Trang trả khoản đó|EXPENSE_PAYER person=Trang
+12-0322|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|mình với Linh đang dùng ví chung >> Tôi đặt câu hỏi làm sao để không phải bị vướng vào lỗi này >> Linh bỏ vào 500k|WALLET_CONTRIBUTE person=Linh amount=500000
+12-0323|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|mình với Sơn đang dùng ví du lịch >> Nó khá nóng đấy. >> mình góp 1 củ|WALLET_CONTRIBUTE person=me amount=1000000
+12-0324|Ghi vào ví chung|tự soạn + tatoeba|mở|thêm từ đệm|mình với Hạnh đang dùng ví hai vợ chồng >> Tôi biết chính xác cái mà tôi sẽ muốn làm nếu tôi là Tom. >> từ giờ mặc định ghi ví chung nhé|WALLET_DEFAULT wallet=ví hai vợ chồng
+12-0325|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|chuẩn|mình với Hoa đang dùng ví du lịch >> Đó là một câu hỏi phức tạp. >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0326|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|mình với Tuấn đang dùng ví gia đình >> Bạn có thể trả lời các câu hỏi liên quan tới năm 2023 không >> xóa khoản Tuấn vừa ghi|ASK reason=other_member
+12-0327|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|mình với Vy đang dùng ví gia đình >> Tom còn trẻ và ngây thơ. >> sửa khoản đó thành 3tr5|EXPENSE_EDIT amount=3500000
+12-0328|Ghi vào ví chung|tự soạn + tatoeba|mở|không dấu|mình với Tuấn đang dùng ví hai vợ chồng >> Tôi phải rời khỏi đây. >> dang o vi nao|WALLET_STATUS
+12-0329|Hỏi trong ví chung|tự soạn + tatoeba|mở|không dấu|đang dùng ví chung với Yến >> mua sữa cho con 1 củ >> Anh ta chả là gì cả. >> con bao nhieu trong vi|WALLET_BALANCE wallet=ví chung
+12-0330|Hỏi trong ví chung|tự soạn + wildchat|mở|viết tắt|đang dùng ví du lịch với Hoa >> sửa ống nước 75 ngàn >> bạn hiểu được tiếng việt không? >> thg này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0331|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|đang dùng ví du lịch với Thảo >> học phí của con 75 ngàn >> Anh ta chắc chắn sẽ giữ lời hứa. >> ê Thảo chi những gì|HOUSEHOLD_REPORT person=Thảo
+12-0332|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|đang dùng ví chung với Minh >> đổ xăng 1 củ >> Tom rất thích động vật. >> mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0333|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|đang dùng ví hai vợ chồng với Minh >> sửa ống nước 15k >> Cô ấy bận chuẩn bị đi Mỹ. >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0334|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|đang dùng ví du lịch với Phong >> đổ xăng 2 triệu >> Phân tích nguyên lý về sự phát triển và rút ra ý nghĩa phương pháp luận? >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0335|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|đang dùng ví phòng trọ với Trang >> học phí của con 2 triệu >> Tôi rất thích cái váy đó. >> ờ khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0336|Hỏi trong ví chung|tự soạn + tatoeba|mở|viết tắt|đang dùng quỹ nhà với Trang >> sửa ống nước 200 nghìn >> Tôi nghĩ Tom hầu như là điếc. >> Trang vừa ghi j thế|HOUSEHOLD_REPORT person=Trang field=latest
+12-0337|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|đang dùng ví du lịch với Thảo >> sửa ống nước 35k >> Tôi muốn tham gia. >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0338|Hỏi trong ví chung|tự soạn + wildchat|mở|thêm từ đệm|đang dùng ví gia đình với Vy >> mua gạo 120k >> cách tìm ra 6, 23, 32 >> ừm ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0339|Hỏi trong ví chung|tự soạn + tatoeba|cất riêng|chuẩn|đang dùng ví hai vợ chồng với Linh >> mua sữa cho con 35k >> Mary là một người vô cùng tốt bụng. >> báo mình khi Linh ghi khoản trên 2 triệu|HOUSEHOLD_ALERT amount=2000000
+12-0340|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|đang dùng ví phòng trọ với Yến >> tiền nước 250.000đ >> Anh ấy đã bận suốt. >> xuất Excel ví chung|EXPORT wallet=ví phòng trọ
+12-0341|Rời và xóa|tự soạn + tatoeba|mở|viết tắt|mình đang dùng chung ví du lịch với Minh >> Tôi có sở thích sưu tập chai cũ. >> mk muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0342|Rời và xóa|tự soạn + wildchat|mở|không dấu|mình đang dùng chung ví du lịch với Phong >> làm sao để học tốt tiếng nhật? >> cho Phong ra khoi vi|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Phong
+12-0343|Rời và xóa|tự soạn + tatoeba|mở|không dấu|mình đang dùng chung ví phòng trọ với Khoa >> Đây là cái hồ đẹp nhất mà tôi từng thấy. >> cho Khoa ra khoi vi >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Khoa
+12-0344|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|mình đang dùng chung quỹ nhà với Linh >> Tom và Mary đã cùng nhau bàn về kế hoạch tương lai của họ. >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0345|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|mình đang dùng chung ví phòng trọ với Sơn >> Cha mẹ thường quan tâm đến tương lai con cái mình. >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0346|Rời và xóa|tự soạn + wildchat|mở|chuẩn|mình đang dùng chung quỹ nhà với Minh >> nga có phải nhà nước chính thể cộng hòa không >> giao quyền chủ ví cho Minh|ASK action=HOUSEHOLD_OWNER
+12-0347|Rời và xóa|tự soạn + tatoeba|mở|thêm từ đệm|mình đang dùng chung ví phòng trọ với Thảo >> Tôi e là bạn đã nhầm số rồi. >> ờ tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0348|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|mình đang dùng chung ví chung với Lan >> Tôi đã bảo anh đừng có gọi tôi mà Tom. >> cho Lan ra khỏi ví >> thôi để đó|NONE
+12-0349|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tạo ví phòng trọ >> Mọi người đều muốn gặp bạn. Bạn nổi tiếng lắm đấy! >> mua ví da 450k nha|EXPENSE_ADD label=mua ví da amount=450000
+12-0350|Dễ nhầm|tự soạn + wildchat|mở|không dấu|tạo ví hai vợ chồng >> quang lộ L vật lý là gì >> Yen lam roi vi roi|NONE
+12-0351|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tạo quỹ nhà >> Tôi cũng nghĩ như vậy. >> ừm ví dụ như thế này|NONE
+12-0352|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|tạo ví gia đình >> Tom đã hơi ngạc nhiên về câu hỏi đó. >> Thao muon minh 2 trieu|DEBT_ADD person=Thảo amount=2000000
+12-0353|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|tạo ví gia đình >> Họ đã nhìn tôi một cách kỳ lạ. >> phong nay o chung vui ghe|NONE
+12-0354|Dễ nhầm|tự soạn + wildchat|mở|không dấu|tạo ví hai vợ chồng >> Đố bạn biết tôi đang làm gì >> chi 50k an trua|EXPENSE_ADD amount=50000
+12-0355|Tạo và mời|tự soạn + tatoeba|cất riêng|chuẩn|lập ví hai vợ chồng cho mình và Phong >> Trời bắt đầu có tuyết rồi đấy. >> mời Phong vào|HOUSEHOLD_INVITE person=Phong
+12-0356|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|lập ví phòng trọ cho mình và Tuấn >> Cô ấy gãi đầu. >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0357|Tạo và mời|tự soạn + tatoeba|mở|không dấu|lập ví chung cho mình và Nam >> Con búp bê bị hỏng đó là của tôi. >> ma het han roi, lay ma khac|HOUSEHOLD_INVITE renew=true
+12-0358|Tạo và mời|tự soạn + wildchat|mở|thêm từ đệm|lập ví hai vợ chồng cho mình và Trang >> phiên bản cả bạn >> ừm Trang chỉ được xem thôi|HOUSEHOLD_ROLE person=Trang role=viewer
+12-0359|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|lập ví chung cho mình và Hoa >> Tom với tôi có mối quan hệ trên tình bạn dưới tình yêu. >> cho Hoa ghi được luôn|HOUSEHOLD_ROLE person=Hoa role=member
+12-0360|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|lập quỹ nhà cho mình và Linh >> Cô ấy cần một phiên dịch. >> đổi tên thành ví gia đình|HOUSEHOLD_RENAME name=ví gia đình
+12-0361|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|lập ví hai vợ chồng cho mình và Tuấn >> Chúng tôi đã lại phải làm việc đó một lần nữa. >> ban đầu có 2 triệu|WALLET_SET opening=2000000
+12-0362|Tạo và mời|tự soạn + wildchat|cất riêng|chuẩn|lập ví gia đình cho mình và Hùng >> làm thế nào để biết khi nào phân loại CTH và CTSH >> Hùng có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0363|Tạo và mời|tự soạn + tatoeba|cất riêng|chuẩn|lập quỹ nhà cho mình và Khoa >> Tôi nghĩ Tom và Mary biết cách làm việc đó rồi. >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0364|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|lập ví chung cho mình và Tuấn >> Tom đã nhận ra Mary. >> thôi không tạo nữa nhe|HOUSEHOLD_CANCEL
+12-0365|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|lập ví chung cho mình và Lan >> Cô ấy cần sự trợ giúp của anh ấy. >> Lan không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0366|Tạo và mời|tự soạn + wildchat|mở|chuẩn|lập ví phòng trọ cho mình và Yến >> High dimension trong thống kê là gì? >> mời Yến vào >> à nhầm, mời Linh|HOUSEHOLD_INVITE person=Linh
+12-0367|Tạo và mời|tự soạn + tatoeba|mở|không dấu|lập quỹ nhà cho mình và Linh >> Tôi đã chơi cờ vua từ nhỏ. >> cho minh ma moi >> à hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0368|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chọn ví phòng trọ >> Đây là một cây chanh. >> mua gạo 35k|EXPENSE_ADD wallet=ví phòng trọ label=mua gạo amount=35000
+12-0369|Ghi vào ví chung|tự soạn + tatoeba|mở|thêm từ đệm|chọn ví phòng trọ >> Tôi sẽ đi gọi giúp đỡ. >> tiền mạng 120k ví chung nhá|EXPENSE_ADD wallet=ví phòng trọ amount=120000
+12-0370|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|chọn ví chung >> cặp bit liền kề trong c++ là gì >> mua sữa cho con 500k ví riêng|EXPENSE_ADD wallet=personal amount=500000
+12-0371|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chọn ví gia đình >> Tom bị bắt buộc phải thôi việc. >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0372|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chọn ví hai vợ chồng >> Tom và Mary đã có mọi thứ họ cần. >> mua sữa cho con 60 nghìn >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0373|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|không dấu|chọn quỹ nhà >> Tom quay lại và trừng mắt vào tôi. >> đổ xăng 500k >> Khoa tra khoan do|EXPENSE_PAYER person=Khoa
+12-0374|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|chọn quỹ nhà >> làm sao để tìm hiểu được công việc phù hợp với tôi? >> Hùng bỏ vào 1 củ|WALLET_CONTRIBUTE person=Hùng amount=1000000
+12-0375|Ghi vào ví chung|tự soạn + tatoeba|mở|thêm từ đệm|chọn quỹ nhà >> Tom cảm thấy khó tin rằng Mary thực sự thích anh ấy. >> mình góp 50k nha|WALLET_CONTRIBUTE person=me amount=50000
+12-0376|Ghi vào ví chung|tự soạn + tatoeba|mở|không dấu|chọn quỹ nhà >> Tôi đang phụ trách >> tu gio mac dinh ghi vi chung|WALLET_DEFAULT wallet=quỹ nhà
+12-0377|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|chuẩn|chọn quỹ nhà >> Đây là một cuộc họp quan trọng. >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0378|Ghi vào ví chung|tự soạn + wildchat|mở|thêm từ đệm|chọn ví gia đình >> Câu đầu tiên tôi hỏi bạn là gì >> ừm xóa khoản Hoa vừa ghi|ASK reason=other_member
+12-0379|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chọn ví chung >> Tôi biết chơi quần vợt. >> sửa khoản đó thành 15k|EXPENSE_EDIT amount=15000
+12-0380|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chọn quỹ nhà >> Chúng ta sẽ phải làm những chiếc quần tây dài và áo sơ mi mới. >> đang ở ví nào|WALLET_STATUS
+12-0381|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|mở ví hai vợ chồng >> tiền điện 200 nghìn >> mua sữa cho con 450k >> Tôi có xu hướng mặc quần áo thoải mái và tiện dụng hơn là thời trang. >> à còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví hai vợ chồng
+12-0382|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|mở ví hai vợ chồng >> tiền chợ 450k >> đổ xăng 1 củ >> bạn đang nhầm “” với "" trong code >> tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0383|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|mở ví chung >> mua sữa cho con 15k >> tiền chợ 35k >> Tôi thích loại táo này. >> bot ơi Hùng chi những gì|HOUSEHOLD_REPORT person=Hùng
+12-0384|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|mở ví hai vợ chồng >> đổ xăng 60 nghìn >> học phí của con 200 nghìn >> Tôi đã đề xuất đi bơi vào mùa hè. >> mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0385|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|mở ví gia đình >> tiền điện 1 củ >> học phí của con 450k >> Con đường đầy những ổ gà. >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0386|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|mở ví gia đình >> tiền điện 3tr5 >> sửa ống nước 1tr2 >> bạn hãy nói thật đi, giọng hát live của Chipu như thế nào >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0387|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|mở ví chung >> mua gạo 1 củ >> tiền mạng 2 triệu >> Tôi thấy cậu làm việc đấy. >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0388|Hỏi trong ví chung|tự soạn + tatoeba|mở|không dấu|mở ví hai vợ chồng >> mua sữa cho con 50k >> học phí của con 500k >> Cô ấy thích đánh đàn koto lắm. >> Nam vua ghi gi the|HOUSEHOLD_REPORT person=Nam field=latest
+12-0389|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|mở ví gia đình >> mua sữa cho con 500k >> tiền điện 50k >> Tôi có những quả bóng ướt. >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0390|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|mở quỹ nhà >> tiền mạng 450k >> mua gạo 35k >> đối tượng RegExp là gì >> ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0391|Hỏi trong ví chung|tự soạn + tatoeba|cất riêng|không dấu|mở ví chung >> đổ xăng 120k >> sửa ống nước 250.000đ >> Chúng ta nên giúp đỡ lẫn nhau. >> bao minh khi Hung ghi khoan tren 250.000d|HOUSEHOLD_ALERT amount=250000
+12-0392|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|mở ví hai vợ chồng >> học phí của con 180k >> đổ xăng 75 ngàn >> Tôi biết anh ấy. >> xuất Excel ví chung|EXPORT wallet=ví hai vợ chồng
+12-0393|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|ví gia đình của mình với Linh >> Tôi sinh ra và lớn lên ở Tokyo. >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0394|Rời và xóa|tự soạn + wildchat|mở|chuẩn|ví hai vợ chồng của mình với Ngọc >> cách đo tốc độ phản hồi của server >> cho Ngọc ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Ngọc
+12-0395|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|ví gia đình của mình với Hạnh >> Mọi người đang sợ hãi. >> cho Hạnh ra khỏi ví >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Hạnh
+12-0396|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|ví phòng trọ của mình với Lan >> Tôi đang hết ý tưởng >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0397|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|ví hai vợ chồng của mình với Vy >> Tom chắc hẳn là có lí do của riêng mình. >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0398|Rời và xóa|tự soạn + wildchat|mở|chuẩn|ví phòng trọ của mình với Nam >> Bạn có biết chơi cờ không? >> giao quyền chủ ví cho Nam|ASK action=HOUSEHOLD_OWNER
+12-0399|Rời và xóa|tự soạn + tatoeba|mở|thêm từ đệm|ví gia đình của mình với Mai >> Tôi thích tên của mình. >> tạm khóa không cho ghi nữa nhá|HOUSEHOLD_LOCK
+12-0400|Rời và xóa|tự soạn + tatoeba|mở|thêm từ đệm|quỹ nhà của mình với Sơn >> Tôi là một con chuột. >> ừm cho Sơn ra khỏi ví >> thôi để đó|NONE
+12-0401|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|mình đang dùng chung ví du lịch với Vy >> Tom đã nhìn. >> mua ví da 75 ngàn nhá|EXPENSE_ADD label=mua ví da amount=75000
+12-0402|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|mình đang dùng chung ví gia đình với Nam >> Kết quả của phép toán sau trong hệ nhị phân là gì? 1010 + 0110 >> Nam làm rơi ví r|NONE
+12-0403|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|mình đang dùng chung quỹ nhà với Lan >> Mary mặc áo dài. >> à ví dụ như thế này|NONE
+12-0404|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|mình đang dùng chung quỹ nhà với Hùng >> Tom là trẻ vị thành niên. >> Hùng mượn mình 50k nhe|DEBT_ADD person=Hùng amount=50000
+12-0405|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mình đang dùng chung ví chung với Vy >> Tom ít khi đi lại. >> phong nay o chung vui ghe|NONE
+12-0406|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đang dùng chung ví phòng trọ với Khoa >> Ý nghĩa của lệnh flyctl ips release trên nền tảng cloud fly.io là gì? >> chi 65k ăn trưa|EXPENSE_ADD amount=65000
+12-0407|Tạo và mời|tự soạn + tatoeba|cất riêng|chuẩn|mở ví du lịch để hai người cùng ghi >> Cô ấy mang thai. >> mời Thảo vào|HOUSEHOLD_INVITE person=Thảo
+12-0408|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mở quỹ nhà để hai người cùng ghi >> Tôi ghét trẻ con. >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0409|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|mở ví hai vợ chồng để hai người cùng ghi >> Tôi nhận nuôi Tom. >> mã hết hạn rồi, lấy mã khác nghen|HOUSEHOLD_INVITE renew=true
+12-0410|Tạo và mời|tự soạn + wildchat|mở|chuẩn|mở ví gia đình để hai người cùng ghi >> Bạn có biết về HAAN GROUP? >> Tuấn chỉ được xem thôi|HOUSEHOLD_ROLE person=Tuấn role=viewer
+12-0411|Tạo và mời|tự soạn + tatoeba|mở|viết tắt|mở ví chung để hai người cùng ghi >> Cô ấy đang đánh đàn piano. >> cho Hạnh ghi dc luôn|HOUSEHOLD_ROLE person=Hạnh role=member
+12-0412|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|mở ví du lịch để hai người cùng ghi >> Đó là tình yêu sét đánh. >> đổi tên thành ví chung giúp mình|HOUSEHOLD_RENAME name=ví chung
+12-0413|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mở ví phòng trọ để hai người cùng ghi >> Mary mặc một chiếc váy dài. >> ban đầu có 90k|WALLET_SET opening=90000
+12-0414|Tạo và mời|tự soạn + wildchat|cất riêng|thêm từ đệm|mở ví hai vợ chồng để hai người cùng ghi >> cách không cho thuộc tính con kế thừa thuộc tính cha >> bot ơi Trang có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0415|Tạo và mời|tự soạn + tatoeba|cất riêng|không dấu|mở ví chung để hai người cùng ghi >> Anh ấy sống với vợ như chó ở với mèo. >> toi da may nguoi|HOUSEHOLD_HELP topic=limit
+12-0416|Tạo và mời|tự soạn + tatoeba|mở|viết tắt|mở ví du lịch để hai người cùng ghi >> Tôi đã thấy bóng của anh ta! >> thôi ko tạo nữa|HOUSEHOLD_CANCEL
+12-0417|Tạo và mời|tự soạn + tatoeba|mở|thêm từ đệm|mở ví du lịch để hai người cùng ghi >> Tôi ghét tất cả mọi thứ. >> ờ Thảo không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0418|Tạo và mời|tự soạn + wildchat|mở|thêm từ đệm|mở quỹ nhà để hai người cùng ghi >> nêu 5 điều cần quan tâm về chính sách áp dụng đến 17/5/2023 >> mời Tuấn vào nghe bot >> a nham, moi Hanh|HOUSEHOLD_INVITE person=Hạnh
+12-0419|Tạo và mời|tự soạn + tatoeba|mở|chuẩn|mở ví du lịch để hai người cùng ghi >> Cô ấy lớn tuổi hơn tôi. >> cho mình mã mời >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0420|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chuyển sang quỹ nhà >> Chúng tôi bình tĩnh. >> tiền chợ 35k|EXPENSE_ADD wallet=quỹ nhà label=tiền chợ amount=35000
+12-0421|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chuyển sang ví gia đình >> Tom chạy nhanh. >> học phí của con 50k ví chung|EXPENSE_ADD wallet=ví gia đình amount=50000
+12-0422|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|chuyển sang ví phòng trọ >> cách đăng kí up work >> tiền nước 35k ví riêng|EXPENSE_ADD wallet=personal amount=35000
+12-0423|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chuyển sang ví chung >> Tôi đã vẫy tay. >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0424|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chuyển sang ví gia đình >> Tom là bộ trưởng. >> mua gạo 3tr5 >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0425|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|không dấu|chuyển sang ví gia đình >> Con vịt kìa! >> mua gạo 60 nghìn >> Binh tra khoan do|EXPENSE_PAYER person=Bình
+12-0426|Ghi vào ví chung|tự soạn + wildchat|mở|thêm từ đệm|chuyển sang ví gia đình >> angular.js là gì >> Thảo bỏ vào 500k nhe|WALLET_CONTRIBUTE person=Thảo amount=500000
+12-0427|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chuyển sang ví gia đình >> Tôi vừa đến ga. >> mình góp 1tr2|WALLET_CONTRIBUTE person=me amount=1200000
+12-0428|Ghi vào ví chung|tự soạn + tatoeba|mở|không dấu|chuyển sang quỹ nhà >> Chúng ta cùng lớp với anh ấy. >> tu gio mac dinh ghi vi chung|WALLET_DEFAULT wallet=quỹ nhà
+12-0429|Ghi vào ví chung|tự soạn + tatoeba|cất riêng|chuẩn|chuyển sang ví gia đình >> Tôi tràn đầy niềm vui. >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0430|Ghi vào ví chung|tự soạn + wildchat|mở|chuẩn|chuyển sang quỹ nhà >> kể tên các hương liệu có thể sử dụng >> xóa khoản Thảo vừa ghi|ASK reason=other_member
+12-0431|Ghi vào ví chung|tự soạn + tatoeba|mở|chuẩn|chuyển sang quỹ nhà >> Chúng tôi đã làm một bộ phim về cờ vua. >> sửa khoản đó thành 3tr5|EXPENSE_EDIT amount=3500000
+12-0432|Ghi vào ví chung|tự soạn + tatoeba|mở|không dấu|chuyển sang quỹ nhà >> Cô ấy say rồi. >> dang o vi nao|WALLET_STATUS
+12-0433|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví du lịch của mình với Trang >> Trang ghi tiền mạng 90k >> Tom thích phụ nữ. >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví du lịch
+12-0434|Hỏi trong ví chung|tự soạn + wildchat|mở|viết tắt|ví chung của mình với Sơn >> Sơn ghi sửa ống nước 75 ngàn >> Hãy đóng vai là một thư ký ISO lên kế hoạch làm việc một năm của bạn >> thg này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0435|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|ví hai vợ chồng của mình với Phong >> Phong ghi tiền nước 180k >> Anh ấy thích toán. >> bot ơi Phong chi những gì|HOUSEHOLD_REPORT person=Phong
+12-0436|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|ví chung của mình với Nam >> Nam ghi đổ xăng 2 triệu >> Tôi đã lập trình dự án này tuỳ hứng. >> bot ơi mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0437|Hỏi trong ví chung|tự soạn + tatoeba|mở|thêm từ đệm|quỹ nhà của mình với Vy >> Vy ghi tiền chợ 3tr5 >> Tom hiếm khi đội mũ. >> chia đều thì ai phải bù ai nhá|HOUSEHOLD_SETTLE
+12-0438|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|ví chung của mình với Dũng >> Dũng ghi tiền điện 60 nghìn >> làm sao để tạo khối trong unity >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0439|Hỏi trong ví chung|tự soạn + tatoeba|mở|chuẩn|ví chung của mình với Quân >> Quân ghi tiền điện 180k >> Tôi ủng hộ sự tự lập của mọi người. >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0440|Hỏi trong ví chung|tự soạn + tatoeba|mở|không dấu|ví gia đình của mình với Hạnh >> Hạnh ghi mua sữa cho con 1tr2 >> Anh ta bị thương trong khi làm việc >> Hanh vua ghi gi the|HOUSEHOLD_REPORT person=Hạnh field=latest
+12-0441|Hỏi trong ví chung|tự soạn + tatoeba|mở|không dấu|ví chung của mình với Yến >> Yến ghi sửa ống nước 120k >> Tôi bơi giỏi khi còn là một cậu bé.. >> minh chi rieng bao nhieu|REPORT_TOTAL wallet=personal
+12-0442|Hỏi trong ví chung|tự soạn + wildchat|mở|chuẩn|ví gia đình của mình với Minh >> Minh ghi mua gạo 3tr5 >> quan đệ ngũ tuần tranh là ai >> ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0443|Hỏi trong ví chung|tự soạn + tatoeba|cất riêng|không dấu|ví chung của mình với Dũng >> Dũng ghi tiền mạng 35k >> Tôi phản đối dự án này. >> bao minh khi Dung ghi khoan tren 200 nghin|HOUSEHOLD_ALERT amount=200000
+12-0444|Hỏi trong ví chung|tự soạn + tatoeba|mở|không dấu|quỹ nhà của mình với Thảo >> Thảo ghi mua sữa cho con 450k >> Chúng ta có nghĩa vụ tuân thủ pháp luật. >> xuat Excel vi chung|EXPORT wallet=quỹ nhà
+12-0445|Rời và xóa|tự soạn + tatoeba|mở|chuẩn|mình đang dùng chung ví chung với Khoa >> Tôi bị bụi vào mắt. >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0446|Rời và xóa|tự soạn + wildchat|mở|chuẩn|mình đang dùng chung ví gia đình với Phong >> Tại sao có điểm khác biệt đó? >> cho Phong ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Phong
+12-0447|Rời và xóa|tự soạn + tatoeba|mở|không dấu|mình đang dùng chung ví phòng trọ với Quân >> Anh ấy ở Nhật Bản từ ba năm nay. >> cho Quan ra khoi vi >> chac chan|HOUSEHOLD_REMOVE_MEMBER person=Quân
+12-0448|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|mình đang dùng chung quỹ nhà với Hoa >> Chúng tôi mặc đồng phục trong trường chúng tôi. >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0449|Rời và xóa|tự soạn + tatoeba|cất riêng|chuẩn|mình đang dùng chung quỹ nhà với Ngọc >> Tom gặp Mary trên đường tới trường. >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0450|Rời và xóa|tự soạn + wildchat|mở|không dấu|mình đang dùng chung ví phòng trọ với Dũng >> Không gian vector là gì >> giao quyen chu vi cho Dung|ASK action=HOUSEHOLD_OWNER
+12-0451|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo quỹ nhà >> mời Thảo vào|HOUSEHOLD_INVITE person=Thảo
+12-0452|Tạo và mời|tự soạn|mở|viết tắt|tạo ví hai vợ chồng >> cho mk mã mời|HOUSEHOLD_INVITE
+12-0453|Tạo và mời|tự soạn|mở|chuẩn|tạo ví gia đình >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0454|Tạo và mời|tự soạn|mở|chuẩn|tạo ví phòng trọ >> Lan chỉ được xem thôi|HOUSEHOLD_ROLE person=Lan role=viewer
+12-0455|Tạo và mời|tự soạn|mở|chuẩn|tạo quỹ nhà >> cho Minh ghi được luôn|HOUSEHOLD_ROLE person=Minh role=member
+12-0456|Tạo và mời|tự soạn|mở|chuẩn|tạo ví chung >> đổi tên thành ví hai vợ chồng|HOUSEHOLD_RENAME name=ví hai vợ chồng
+12-0457|Tạo và mời|tự soạn|mở|chuẩn|tạo ví chung >> ban đầu có 450k|WALLET_SET opening=450000
+12-0458|Tạo và mời|tự soạn|cất riêng|không dấu|tạo quỹ nhà >> Vy co thay vi rieng cua minh khong|HOUSEHOLD_HELP topic=privacy
+12-0459|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo ví gia đình >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0460|Tạo và mời|tự soạn|mở|chuẩn|tạo quỹ nhà >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0461|Tạo và mời|tự soạn|mở|thêm từ đệm|tạo ví phòng trọ >> bot ơi Nam không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0462|Tạo và mời|tự soạn|mở|chuẩn|tạo ví phòng trọ >> mời Bình vào >> à nhầm, mời Minh|HOUSEHOLD_INVITE person=Minh
+12-0463|Tạo và mời|tự soạn|mở|không dấu|tạo ví phòng trọ >> cho mình mã mời >> huy ma do di|HOUSEHOLD_INVITE_REVOKE
+12-0464|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo quỹ nhà >> Ngọc đã vào >> tiền mạng 250.000đ|EXPENSE_ADD wallet=quỹ nhà label=tiền mạng amount=250000
+12-0465|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|tạo ví phòng trọ >> Hùng đã vào >> ừm học phí của con 200 nghìn ví chung|EXPENSE_ADD wallet=ví phòng trọ amount=200000
+12-0466|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví chung >> Khoa đã vào >> tiền mạng 75 ngàn ví riêng|EXPENSE_ADD wallet=personal amount=75000
+12-0467|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví phòng trọ >> Mai đã vào >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0468|Ghi vào ví chung|tự soạn|mở|không dấu|tạo quỹ nhà >> Mai đã vào >> sua ong nuoc 90k >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0469|Ghi vào ví chung|tự soạn|cất riêng|không dấu|tạo ví hai vợ chồng >> Hoa đã vào >> tien mang 180k >> Hoa trả khoản đó|EXPENSE_PAYER person=Hoa
+12-0470|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|tạo ví phòng trọ >> Khoa đã vào >> ờ Khoa bỏ vào 1tr2|WALLET_CONTRIBUTE person=Khoa amount=1200000
+12-0471|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> Linh đã vào >> minh gop 250.000d|WALLET_CONTRIBUTE person=me amount=250000
+12-0472|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví gia đình >> Yến đã vào >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví gia đình
+12-0473|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|tạo quỹ nhà >> Nam đã vào >> quay lại ví riêng nhá|WALLET_SELECT wallet=personal
+12-0474|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví chung >> Bình đã vào >> xóa khoản Bình vừa ghi|ASK reason=other_member
+12-0475|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví chung >> Phong đã vào >> sửa khoản đó thành 15k|EXPENSE_EDIT amount=15000
+12-0476|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Linh đã vào >> đang ở ví nào|WALLET_STATUS
+12-0477|Hỏi trong ví chung|tự soạn|mở|không dấu|đang dùng quỹ nhà với Ngọc >> mua sữa cho con 60 nghìn >> con bao nhieu trong vi|WALLET_BALANCE wallet=quỹ nhà
+12-0478|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví hai vợ chồng với Linh >> tiền nước 50k >> tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0479|Hỏi trong ví chung|tự soạn|mở|không dấu|đang dùng ví hai vợ chồng với Thảo >> học phí của con 120k >> Thao chi nhung gi|HOUSEHOLD_REPORT person=Thảo
+12-0480|Hỏi trong ví chung|tự soạn|mở|viết tắt|đang dùng ví chung với Minh >> mua gạo 35k >> mỗi ng góp bn r|HOUSEHOLD_REPORT field=contribution
+12-0481|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví phòng trọ với Sơn >> mua sữa cho con 1 củ >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0482|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví hai vợ chồng với Thảo >> tiền mạng 200 nghìn >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0483|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng quỹ nhà với Hoa >> tiền điện 2 triệu >> này khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0484|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví du lịch với Nam >> mua sữa cho con 75 ngàn >> Nam vừa ghi gì thế|HOUSEHOLD_REPORT person=Nam field=latest
+12-0485|Hỏi trong ví chung|tự soạn|mở|viết tắt|đang dùng ví du lịch với Bình >> tiền điện 2 triệu >> mk chi riêng bn|REPORT_TOTAL wallet=personal
+12-0486|Hỏi trong ví chung|tự soạn|mở|không dấu|đang dùng quỹ nhà với Lan >> đổ xăng 120k >> ví chung còn bao nhiêu >> con vi rieng|WALLET_BALANCE wallet=personal
+12-0487|Hỏi trong ví chung|tự soạn|cất riêng|viết tắt|đang dùng ví hai vợ chồng với Trang >> tiền điện 180k >> báo mk khi Trang ghi khoản trên 90k|HOUSEHOLD_ALERT amount=90000
+12-0488|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng quỹ nhà với Hùng >> tiền nước 2 triệu >> xuất Excel ví chung nghe bot|EXPORT wallet=quỹ nhà
+12-0489|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Phong >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0490|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Dũng >> cho Dũng ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Dũng
+12-0491|Rời và xóa|tự soạn|mở|chuẩn|quỹ nhà của mình với Yến >> cho Yến ra khỏi ví >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Yến
+12-0492|Rời và xóa|tự soạn|cất riêng|chuẩn|ví du lịch của mình với Mai >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0493|Rời và xóa|tự soạn|cất riêng|viết tắt|ví chung của mình với Hoa >> rời r thì khoản mk ghi có mất ko|HOUSEHOLD_HELP topic=leave
+12-0494|Rời và xóa|tự soạn|mở|không dấu|ví du lịch của mình với Yến >> giao quyen chu vi cho Yen|ASK action=HOUSEHOLD_OWNER
+12-0495|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví gia đình với Thảo >> tạm khóa không cho ghi nữa nhé|HOUSEHOLD_LOCK
+12-0496|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung ví chung với Bình >> cho Binh ra khoi vi >> thôi để đó|NONE
+12-0497|Dễ nhầm|tự soạn|mở|chuẩn|tạo quỹ nhà >> mua ví da 1 củ|EXPENSE_ADD label=mua ví da amount=1000000
+12-0498|Dễ nhầm|tự soạn|mở|không dấu|tạo ví chung >> Quan lam roi vi roi|NONE
+12-0499|Dễ nhầm|tự soạn|mở|thêm từ đệm|tạo quỹ nhà >> này ví dụ như thế này|NONE
+12-0500|Dễ nhầm|tự soạn|cất riêng|viết tắt|tạo ví phòng trọ >> Linh mượn mk 1tr2|DEBT_ADD person=Linh amount=1200000
+12-0501|Dễ nhầm|tự soạn|cất riêng|chuẩn|tạo ví chung >> phòng này ở chung vui ghê|NONE
+12-0502|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví du lịch >> chi 70k ăn trưa|EXPENSE_ADD amount=70000
+12-0503|Tạo và mời|tự soạn|cất riêng|chuẩn|mình muốn dùng chung ví với Linh >> mời Linh vào|HOUSEHOLD_INVITE person=Linh
+12-0504|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Mai >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0505|Tạo và mời|tự soạn|mở|viết tắt|mình muốn dùng chung ví với Thảo >> mã hết hạn r, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0506|Tạo và mời|tự soạn|mở|viết tắt|mình muốn dùng chung ví với Sơn >> Sơn chỉ dc xem thôi|HOUSEHOLD_ROLE person=Sơn role=viewer
+12-0507|Tạo và mời|tự soạn|mở|viết tắt|mình muốn dùng chung ví với Linh >> cho Linh ghi dc luôn|HOUSEHOLD_ROLE person=Linh role=member
+12-0508|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Quân >> đổi tên thành ví gia đình|HOUSEHOLD_RENAME name=ví gia đình
+12-0509|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Minh >> ban đầu có 3tr5|WALLET_SET opening=3500000
+12-0510|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|mình muốn dùng chung ví với Trang >> bot ơi Trang có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0511|Tạo và mời|tự soạn|cất riêng|chuẩn|mình muốn dùng chung ví với Trang >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0512|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Vy >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0513|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Vy >> Vy không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0514|Tạo và mời|tự soạn|mở|không dấu|mình muốn dùng chung ví với Mai >> mời Mai vào >> a nham, moi Tuan|HOUSEHOLD_INVITE person=Tuấn
+12-0515|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Hoa >> cho mình mã mời nhá >> huy ma do di|HOUSEHOLD_INVITE_REVOKE
+12-0516|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Bình đang dùng ví hai vợ chồng >> tiền nước 180k|EXPENSE_ADD wallet=ví hai vợ chồng label=tiền nước amount=180000
+12-0517|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Yến đang dùng ví chung >> sửa ống nước 1tr2 ví chung|EXPENSE_ADD wallet=ví chung amount=1200000
+12-0518|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Phong đang dùng ví du lịch >> học phí của con 1 củ ví riêng|EXPENSE_ADD wallet=personal amount=1000000
+12-0519|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Linh đang dùng ví phòng trọ >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0520|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Dũng đang dùng ví gia đình >> tien cho 200 nghin >> chuyển sang ví riêng nhá|EXPENSE_MOVE_WALLET to=personal
+12-0521|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|mình với Tuấn đang dùng quỹ nhà >> tiền nước 200 nghìn >> Tuấn trả khoản đó|EXPENSE_PAYER person=Tuấn
+12-0522|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Phong đang dùng ví gia đình >> Phong bo vao 15k|WALLET_CONTRIBUTE person=Phong amount=15000
+12-0523|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Dũng đang dùng ví hai vợ chồng >> mình góp 90k|WALLET_CONTRIBUTE person=me amount=90000
+12-0524|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|mình với Dũng đang dùng quỹ nhà >> từ giờ mặc định ghi ví chung nha|WALLET_DEFAULT wallet=quỹ nhà
+12-0525|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|mình với Lan đang dùng ví chung >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0526|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Sơn đang dùng ví phòng trọ >> xóa khoản Sơn vừa ghi|ASK reason=other_member
+12-0527|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Minh đang dùng ví phòng trọ >> sửa khoản đó thành 35k|EXPENSE_EDIT amount=35000
+12-0528|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Sơn đang dùng ví du lịch >> đang ở ví nào|WALLET_STATUS
+12-0529|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> tiền chợ 500k >> tiền điện 200 nghìn >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví chung
+12-0530|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví gia đình >> mua sữa cho con 15k >> đổ xăng 120k >> thang nay ai chi nhieu hon|HOUSEHOLD_REPORT by=member
+12-0531|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> học phí của con 2 triệu >> tiền điện 120k >> Bình chi những gì|HOUSEHOLD_REPORT person=Bình
+12-0532|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> đổ xăng 3tr5 >> tiền nước 450k >> mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0533|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví hai vợ chồng >> sửa ống nước 75 ngàn >> tiền điện 250.000đ >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0534|Hỏi trong ví chung|tự soạn|mở|không dấu|mở quỹ nhà >> mua sữa cho con 50k >> tiền nước 75 ngàn >> khoan nao moi nhat|HOUSEHOLD_REPORT field=latest
+12-0535|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví phòng trọ >> tiền nước 75 ngàn >> học phí của con 60 nghìn >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0536|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví phòng trọ >> tiền mạng 90k >> tiền chợ 60 nghìn >> Thao vua ghi gi the|HOUSEHOLD_REPORT person=Thảo field=latest
+12-0537|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|mở ví hai vợ chồng >> đổ xăng 2 triệu >> sửa ống nước 180k >> ê mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0538|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví gia đình >> tiền chợ 60 nghìn >> mua gạo 180k >> vi chung con bao nhieu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0539|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|mở ví phòng trọ >> tiền điện 200 nghìn >> sửa ống nước 3tr5 >> báo mình khi Dũng ghi khoản trên 3tr5|HOUSEHOLD_ALERT amount=3500000
+12-0540|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> đổ xăng 35k >> tiền điện 450k >> xuất Excel ví chung|EXPORT wallet=ví gia đình
+12-0541|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví chung với Trang >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0542|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Quân >> cho Quân ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Quân
+12-0543|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví gia đình với Hùng >> cho Hùng ra khỏi ví >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Hùng
+12-0544|Rời và xóa|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví phòng trọ với Minh >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0545|Rời và xóa|tự soạn|cất riêng|thêm từ đệm|mình đang dùng chung ví gia đình với Hoa >> ê rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0546|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung quỹ nhà với Thảo >> giao quyền chủ ví cho Thảo|ASK action=HOUSEHOLD_OWNER
+12-0547|Rời và xóa|tự soạn|mở|chuẩn|ví du lịch của mình với Sơn >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0548|Rời và xóa|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Nam >> cho Nam ra khỏi ví >> thôi để đó|NONE
+12-0549|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví hai vợ chồng với Ngọc >> ờ mua ví da 1tr2|EXPENSE_ADD label=mua ví da amount=1200000
+12-0550|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví chung với Bình >> Bình làm rơi ví rồi|NONE
+12-0551|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví chung với Hạnh >> ê ví dụ như thế này|NONE
+12-0552|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đang dùng chung ví chung với Minh >> Minh muon minh 75 ngan|DEBT_ADD person=Minh amount=75000
+12-0553|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đang dùng chung quỹ nhà với Minh >> bot ơi phòng này ở chung vui ghê|NONE
+12-0554|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví du lịch với Hùng >> chi 20k ăn trưa nhé|EXPENSE_ADD amount=20000
+12-0555|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|lập quỹ nhà cho mình và Khoa >> mời Khoa vào giúp mình|HOUSEHOLD_INVITE person=Khoa
+12-0556|Tạo và mời|tự soạn|mở|thêm từ đệm|lập ví hai vợ chồng cho mình và Sơn >> cho mình mã mời giùm cái|HOUSEHOLD_INVITE
+12-0557|Tạo và mời|tự soạn|mở|viết tắt|lập ví gia đình cho mình và Vy >> mã hết hạn r, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0558|Tạo và mời|tự soạn|mở|chuẩn|lập ví hai vợ chồng cho mình và Linh >> Linh chỉ được xem thôi|HOUSEHOLD_ROLE person=Linh role=viewer
+12-0559|Tạo và mời|tự soạn|mở|chuẩn|lập ví chung cho mình và Thảo >> cho Thảo ghi được luôn|HOUSEHOLD_ROLE person=Thảo role=member
+12-0560|Tạo và mời|tự soạn|mở|thêm từ đệm|lập ví hai vợ chồng cho mình và Nam >> đổi tên thành ví du lịch giúp mình|HOUSEHOLD_RENAME name=ví du lịch
+12-0561|Tạo và mời|tự soạn|mở|chuẩn|lập ví hai vợ chồng cho mình và Dũng >> ban đầu có 75 ngàn|WALLET_SET opening=75000
+12-0562|Tạo và mời|tự soạn|cất riêng|viết tắt|lập ví gia đình cho mình và Yến >> Yến có thấy ví riêng của mk ko|HOUSEHOLD_HELP topic=privacy
+12-0563|Tạo và mời|tự soạn|cất riêng|chuẩn|lập ví chung cho mình và Minh >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0564|Tạo và mời|tự soạn|mở|chuẩn|lập ví phòng trọ cho mình và Bình >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0565|Tạo và mời|tự soạn|mở|thêm từ đệm|lập quỹ nhà cho mình và Thảo >> này Thảo không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0566|Tạo và mời|tự soạn|mở|không dấu|lập quỹ nhà cho mình và Mai >> moi Mai vao >> à nhầm, mời Khoa|HOUSEHOLD_INVITE person=Khoa
+12-0567|Tạo và mời|tự soạn|mở|chuẩn|lập ví phòng trọ cho mình và Bình >> cho mình mã mời >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0568|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn ví hai vợ chồng >> ừm tiền nước 60 nghìn|EXPENSE_ADD wallet=ví hai vợ chồng label=tiền nước amount=60000
+12-0569|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví chung >> tiền mạng 3tr5 ví chung|EXPENSE_ADD wallet=ví chung amount=3500000
+12-0570|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví hai vợ chồng >> tiền mạng 75 ngàn ví riêng|EXPENSE_ADD wallet=personal amount=75000
+12-0571|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn ví gia đình >> cái này ghi vào ví của mình nha|EXPENSE_MOVE_WALLET to=personal
+12-0572|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn ví hai vợ chồng >> ê tiền chợ 2 triệu >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0573|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chọn ví chung >> tiền điện 450k >> Khoa trả khoản đó|EXPENSE_PAYER person=Khoa
+12-0574|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví phòng trọ >> Quân bỏ vào 3tr5|WALLET_CONTRIBUTE person=Quân amount=3500000
+12-0575|Ghi vào ví chung|tự soạn|mở|không dấu|chọn quỹ nhà >> minh gop 250.000d|WALLET_CONTRIBUTE person=me amount=250000
+12-0576|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn quỹ nhà >> từ giờ mặc định ghi ví chung nghen|WALLET_DEFAULT wallet=quỹ nhà
+12-0577|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chọn ví du lịch >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0578|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví phòng trọ >> xóa khoản Hoa vừa ghi|ASK reason=other_member
+12-0579|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví phòng trọ >> sửa khoản đó thành 35k|EXPENSE_EDIT amount=35000
+12-0580|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví hai vợ chồng >> đang ở ví nào|WALLET_STATUS
+12-0581|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví gia đình của mình với Bình >> Bình ghi sửa ống nước 90k >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví gia đình
+12-0582|Hỏi trong ví chung|tự soạn|mở|không dấu|ví gia đình của mình với Khoa >> Khoa ghi tiền mạng 1tr2 >> thang nay ai chi nhieu hon|HOUSEHOLD_REPORT by=member
+12-0583|Hỏi trong ví chung|tự soạn|mở|viết tắt|ví gia đình của mình với Minh >> Minh ghi tiền điện 250.000đ >> Minh chi nhg j|HOUSEHOLD_REPORT person=Minh
+12-0584|Hỏi trong ví chung|tự soạn|mở|không dấu|ví hai vợ chồng của mình với Thảo >> Thảo ghi tiền chợ 15k >> moi nguoi gop bao nhieu roi|HOUSEHOLD_REPORT field=contribution
+12-0585|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Dũng >> Dũng ghi mua sữa cho con 450k >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0586|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Thảo >> Thảo ghi tiền mạng 2 triệu >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0587|Hỏi trong ví chung|tự soạn|mở|chuẩn|quỹ nhà của mình với Phong >> Phong ghi sửa ống nước 60 nghìn >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0588|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví phòng trọ của mình với Trang >> Trang ghi tiền nước 450k >> Trang vừa ghi gì thế|HOUSEHOLD_REPORT person=Trang field=latest
+12-0589|Hỏi trong ví chung|tự soạn|mở|viết tắt|ví chung của mình với Hùng >> Hùng ghi tiền chợ 1tr2 >> mk chi riêng bn|REPORT_TOTAL wallet=personal
+12-0590|Hỏi trong ví chung|tự soạn|mở|không dấu|ví hai vợ chồng của mình với Hùng >> Hùng ghi học phí của con 60 nghìn >> vi chung con bao nhieu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0591|Hỏi trong ví chung|tự soạn|cất riêng|thêm từ đệm|ví gia đình của mình với Vy >> Vy ghi sửa ống nước 120k >> báo mình khi Vy ghi khoản trên 60 nghìn nhá|HOUSEHOLD_ALERT amount=60000
+12-0592|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví phòng trọ của mình với Thảo >> Thảo ghi mua sữa cho con 75 ngàn >> xuất Excel ví chung|EXPORT wallet=ví phòng trọ
+12-0593|Rời và xóa|tự soạn|mở|chuẩn|ví phòng trọ của mình với Tuấn >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0594|Rời và xóa|tự soạn|mở|không dấu|ví du lịch của mình với Dũng >> cho Dung ra khoi vi|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Dũng
+12-0595|Rời và xóa|tự soạn|mở|chuẩn|ví phòng trọ của mình với Ngọc >> cho Ngọc ra khỏi ví >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Ngọc
+12-0596|Rời và xóa|tự soạn|cất riêng|chuẩn|quỹ nhà của mình với Ngọc >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0597|Rời và xóa|tự soạn|cất riêng|không dấu|ví chung của mình với Tuấn >> roi roi thi khoan minh ghi co mat khong|HOUSEHOLD_HELP topic=leave
+12-0598|Rời và xóa|tự soạn|mở|chuẩn|ví du lịch của mình với Hùng >> giao quyền chủ ví cho Hùng|ASK action=HOUSEHOLD_OWNER
+12-0599|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví hai vợ chồng với Dũng >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0600|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví gia đình với Tuấn >> cho Tuấn ra khỏi ví >> thôi để đó|NONE
+12-0601|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví gia đình >> mua ví da 2 triệu|EXPENSE_ADD label=mua ví da amount=2000000
+12-0602|Dễ nhầm|tự soạn|mở|không dấu|tạo ví phòng trọ >> Ngoc lam roi vi roi|NONE
+12-0603|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví chung >> ví dụ như thế này|NONE
+12-0604|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tạo ví du lịch >> Tuấn mượn mình 450k nha|DEBT_ADD person=Tuấn amount=450000
+12-0605|Dễ nhầm|tự soạn|cất riêng|chuẩn|tạo quỹ nhà >> phòng này ở chung vui ghê|NONE
+12-0606|Dễ nhầm|tự soạn|mở|không dấu|tạo ví gia đình >> chi 30 ngan an trua|EXPENSE_ADD amount=30000
+12-0607|Tạo và mời|tự soạn|cất riêng|chuẩn|mở ví hai vợ chồng để hai người cùng ghi >> mời Khoa vào|HOUSEHOLD_INVITE person=Khoa
+12-0608|Tạo và mời|tự soạn|mở|viết tắt|mở ví phòng trọ để hai người cùng ghi >> cho mk mã mời|HOUSEHOLD_INVITE
+12-0609|Tạo và mời|tự soạn|mở|chuẩn|mở ví du lịch để hai người cùng ghi >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0610|Tạo và mời|tự soạn|mở|chuẩn|mở ví du lịch để hai người cùng ghi >> Thảo chỉ được xem thôi|HOUSEHOLD_ROLE person=Thảo role=viewer
+12-0611|Tạo và mời|tự soạn|mở|chuẩn|mở ví phòng trọ để hai người cùng ghi >> cho Minh ghi được luôn|HOUSEHOLD_ROLE person=Minh role=member
+12-0612|Tạo và mời|tự soạn|mở|chuẩn|mở quỹ nhà để hai người cùng ghi >> đổi tên thành ví chung|HOUSEHOLD_RENAME name=ví chung
+12-0613|Tạo và mời|tự soạn|mở|thêm từ đệm|mở ví phòng trọ để hai người cùng ghi >> ban đầu có 180k nghen|WALLET_SET opening=180000
+12-0614|Tạo và mời|tự soạn|cất riêng|không dấu|mở quỹ nhà để hai người cùng ghi >> Son co thay vi rieng cua minh khong|HOUSEHOLD_HELP topic=privacy
+12-0615|Tạo và mời|tự soạn|cất riêng|chuẩn|mở quỹ nhà để hai người cùng ghi >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0616|Tạo và mời|tự soạn|mở|không dấu|mở quỹ nhà để hai người cùng ghi >> thoi khong tao nua|HOUSEHOLD_CANCEL
+12-0617|Tạo và mời|tự soạn|mở|thêm từ đệm|mở ví gia đình để hai người cùng ghi >> ờ Sơn không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0618|Tạo và mời|tự soạn|mở|chuẩn|mở ví du lịch để hai người cùng ghi >> mời Dũng vào >> à nhầm, mời Linh|HOUSEHOLD_INVITE person=Linh
+12-0619|Tạo và mời|tự soạn|mở|viết tắt|mở ví gia đình để hai người cùng ghi >> cho mk mã mời >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0620|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chuyển sang ví gia đình >> mua gạo 120k nhe|EXPENSE_ADD wallet=ví gia đình label=mua gạo amount=120000
+12-0621|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví gia đình >> mua sữa cho con 75 ngàn ví chung|EXPENSE_ADD wallet=ví gia đình amount=75000
+12-0622|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví phòng trọ >> tiền nước 2 triệu ví riêng|EXPENSE_ADD wallet=personal amount=2000000
+12-0623|Ghi vào ví chung|tự soạn|mở|viết tắt|chuyển sang ví phòng trọ >> cái này ghi vào ví của mk|EXPENSE_MOVE_WALLET to=personal
+12-0624|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví du lịch >> mua sữa cho con 15k >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0625|Ghi vào ví chung|tự soạn|cất riêng|không dấu|chuyển sang ví gia đình >> tiền chợ 250.000đ >> Quan tra khoan do|EXPENSE_PAYER person=Quân
+12-0626|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví gia đình >> Dũng bỏ vào 250.000đ|WALLET_CONTRIBUTE person=Dũng amount=250000
+12-0627|Ghi vào ví chung|tự soạn|mở|viết tắt|chuyển sang ví phòng trọ >> mk góp 35k|WALLET_CONTRIBUTE person=me amount=35000
+12-0628|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví du lịch >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví du lịch
+12-0629|Ghi vào ví chung|tự soạn|cất riêng|không dấu|chuyển sang ví du lịch >> quay lai vi rieng|WALLET_SELECT wallet=personal
+12-0630|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví hai vợ chồng >> xóa khoản Khoa vừa ghi|ASK reason=other_member
+12-0631|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví gia đình >> sửa khoản đó thành 250.000đ|EXPENSE_EDIT amount=250000
+12-0632|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví du lịch >> đang ở ví nào|WALLET_STATUS
+12-0633|Hỏi trong ví chung|tự soạn|mở|không dấu|đang dùng ví chung với Quân >> tiền nước 500k >> con bao nhieu trong vi|WALLET_BALANCE wallet=ví chung
+12-0634|Hỏi trong ví chung|tự soạn|mở|viết tắt|đang dùng ví chung với Trang >> đổ xăng 1 củ >> thg này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0635|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng quỹ nhà với Trang >> mua sữa cho con 75 ngàn >> Trang chi những gì|HOUSEHOLD_REPORT person=Trang
+12-0636|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng ví phòng trọ với Nam >> mua sữa cho con 250.000đ >> ừm mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0637|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví du lịch với Hùng >> học phí của con 50k >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0638|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví du lịch với Khoa >> tiền chợ 500k >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0639|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng quỹ nhà với Bình >> mua sữa cho con 450k >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0640|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng quỹ nhà với Hạnh >> tiền nước 180k >> Hạnh vừa ghi gì thế|HOUSEHOLD_REPORT person=Hạnh field=latest
+12-0641|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng quỹ nhà với Hùng >> học phí của con 90k >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0642|Hỏi trong ví chung|tự soạn|mở|viết tắt|đang dùng ví du lịch với Bình >> sửa ống nước 500k >> ví chung còn bn >> con vi rieng|WALLET_BALANCE wallet=personal
+12-0643|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|đang dùng ví hai vợ chồng với Ngọc >> mua gạo 2 triệu >> báo mình khi Ngọc ghi khoản trên 250.000đ|HOUSEHOLD_ALERT amount=250000
+12-0644|Hỏi trong ví chung|tự soạn|mở|không dấu|đang dùng ví du lịch với Hạnh >> tiền nước 500k >> xuat Excel vi chung|EXPORT wallet=ví du lịch
+12-0645|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung quỹ nhà với Trang >> minh muon roi vi|ASK action=HOUSEHOLD_LEAVE
+12-0646|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung quỹ nhà với Trang >> bot ơi cho Trang ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Trang
+12-0647|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung quỹ nhà với Yến >> cho Yến ra khỏi ví >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Yến
+12-0648|Rời và xóa|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví gia đình với Thảo >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0649|Rời và xóa|tự soạn|cất riêng|không dấu|mình đang dùng chung ví gia đình với Hạnh >> roi roi thi khoan minh ghi co mat khong|HOUSEHOLD_HELP topic=leave
+12-0650|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Nam >> giao quyền chủ ví cho Nam|ASK action=HOUSEHOLD_OWNER
+12-0651|Rời và xóa|tự soạn|mở|không dấu|ví phòng trọ của mình với Mai >> tam khoa khong cho ghi nua|HOUSEHOLD_LOCK
+12-0652|Rời và xóa|tự soạn|mở|không dấu|ví du lịch của mình với Bình >> cho Binh ra khoi vi >> ừm thôi để đó|NONE
+12-0653|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví phòng trọ với Linh >> mua ví da 200 nghìn nghen|EXPENSE_ADD label=mua ví da amount=200000
+12-0654|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví hai vợ chồng với Ngọc >> Ngọc làm rơi ví rồi|NONE
+12-0655|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Sơn >> ví dụ như thế này|NONE
+12-0656|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví phòng trọ với Thảo >> Thảo mượn mình 3tr5|DEBT_ADD person=Thảo amount=3500000
+12-0657|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví du lịch với Sơn >> phòng này ở chung vui ghê|NONE
+12-0658|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung quỹ nhà với Bình >> chi 25k ăn trưa|EXPENSE_ADD amount=25000
+12-0659|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|tạo ví phòng trọ >> mời Phong vào nha|HOUSEHOLD_INVITE person=Phong
+12-0660|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Vy >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0661|Tạo và mời|tự soạn|mở|viết tắt|tạo ví du lịch >> mã hết hạn r, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0662|Tạo và mời|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Lan chỉ được xem thôi|HOUSEHOLD_ROLE person=Lan role=viewer
+12-0663|Tạo và mời|tự soạn|mở|chuẩn|tạo ví phòng trọ >> cho Phong ghi được luôn|HOUSEHOLD_ROLE person=Phong role=member
+12-0664|Tạo và mời|tự soạn|mở|chuẩn|tạo ví du lịch >> đổi tên thành ví chung|HOUSEHOLD_RENAME name=ví chung
+12-0665|Tạo và mời|tự soạn|mở|chuẩn|tạo quỹ nhà >> ban đầu có 1 củ|WALLET_SET opening=1000000
+12-0666|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo ví gia đình >> Nam có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0667|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo quỹ nhà >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0668|Tạo và mời|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0669|Tạo và mời|tự soạn|mở|chuẩn|tạo ví phòng trọ >> Tuấn không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0670|Tạo và mời|tự soạn|mở|không dấu|tạo ví du lịch >> moi Lan vao >> à nhầm, mời Hùng|HOUSEHOLD_INVITE person=Hùng
+12-0671|Tạo và mời|tự soạn|mở|không dấu|mình muốn dùng chung ví với Quân >> cho minh ma moi >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0672|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví du lịch >> Khoa đã vào >> đổ xăng 180k|EXPENSE_ADD wallet=ví du lịch label=đổ xăng amount=180000
+12-0673|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví phòng trọ >> Lan đã vào >> tiền chợ 35k ví chung|EXPENSE_ADD wallet=ví phòng trọ amount=35000
+12-0674|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> Bình đã vào >> hoc phi cua con 15k vi rieng|EXPENSE_ADD wallet=personal amount=15000
+12-0675|Ghi vào ví chung|tự soạn|mở|viết tắt|tạo ví gia đình >> Dũng đã vào >> cái này ghi vào ví của mk|EXPENSE_MOVE_WALLET to=personal
+12-0676|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|tạo ví du lịch >> Ngọc đã vào >> tiền nước 1tr2 >> chuyển sang ví riêng nhá|EXPENSE_MOVE_WALLET to=personal
+12-0677|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|tạo ví du lịch >> Quân đã vào >> ê mua sữa cho con 50k >> Quân trả khoản đó|EXPENSE_PAYER person=Quân
+12-0678|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví gia đình >> Dũng đã vào >> Dũng bỏ vào 50k|WALLET_CONTRIBUTE person=Dũng amount=50000
+12-0679|Ghi vào ví chung|tự soạn|mở|viết tắt|tạo ví hai vợ chồng >> Phong đã vào >> mk góp 2 triệu|WALLET_CONTRIBUTE person=me amount=2000000
+12-0680|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví du lịch >> Minh đã vào >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví du lịch
+12-0681|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|tạo ví chung >> Hùng đã vào >> quay lại ví riêng nhá|WALLET_SELECT wallet=personal
+12-0682|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví du lịch >> Ngọc đã vào >> xoa khoan Ngoc vua ghi|ASK reason=other_member
+12-0683|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví du lịch >> Vy đã vào >> sua khoan do thanh 15k|EXPENSE_EDIT amount=15000
+12-0684|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Thảo đã vào >> đang ở ví nào|WALLET_STATUS
+12-0685|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví gia đình >> học phí của con 120k >> mua sữa cho con 50k >> con bao nhieu trong vi|WALLET_BALANCE wallet=ví gia đình
+12-0686|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở quỹ nhà >> sửa ống nước 500k >> tiền nước 3tr5 >> tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0687|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> đổ xăng 1tr2 >> mua sữa cho con 2 triệu >> Linh chi những gì|HOUSEHOLD_REPORT person=Linh
+12-0688|Hỏi trong ví chung|tự soạn|mở|không dấu|mở quỹ nhà >> tiền điện 2 triệu >> học phí của con 3tr5 >> moi nguoi gop bao nhieu roi|HOUSEHOLD_REPORT field=contribution
+12-0689|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> mua gạo 1 củ >> tiền điện 180k >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0690|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> học phí của con 15k >> mua gạo 1tr2 >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0691|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|mở quỹ nhà >> sửa ống nước 1tr2 >> mua gạo 450k >> này khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0692|Hỏi trong ví chung|tự soạn|mở|viết tắt|mở ví gia đình >> tiền nước 1 củ >> mua sữa cho con 90k >> Minh vừa ghi j thế|HOUSEHOLD_REPORT person=Minh field=latest
+12-0693|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví hai vợ chồng >> mua gạo 50k >> sửa ống nước 1tr2 >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0694|Hỏi trong ví chung|tự soạn|mở|viết tắt|mở ví hai vợ chồng >> tiền nước 180k >> mua gạo 2 triệu >> ví chung còn bn >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0695|Hỏi trong ví chung|tự soạn|cất riêng|không dấu|mở quỹ nhà >> tiền chợ 200 nghìn >> mua sữa cho con 120k >> bao minh khi Phong ghi khoan tren 120k|HOUSEHOLD_ALERT amount=120000
+12-0696|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví phòng trọ >> đổ xăng 3tr5 >> mua sữa cho con 35k >> xuất Excel ví chung|EXPORT wallet=ví phòng trọ
+12-0697|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Yến >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0698|Rời và xóa|tự soạn|mở|chuẩn|ví du lịch của mình với Mai >> cho Mai ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Mai
+12-0699|Rời và xóa|tự soạn|mở|chuẩn|ví du lịch của mình với Hoa >> cho Hoa ra khỏi ví >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Hoa
+12-0700|Rời và xóa|tự soạn|cất riêng|chuẩn|ví du lịch của mình với Ngọc >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0701|Rời và xóa|tự soạn|cất riêng|chuẩn|ví hai vợ chồng của mình với Trang >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0702|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Nam >> giao quyền chủ ví cho Nam|ASK action=HOUSEHOLD_OWNER
+12-0703|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Bình >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0704|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Ngọc >> cho Ngọc ra khỏi ví >> thôi để đó|NONE
+12-0705|Dễ nhầm|tự soạn|mở|không dấu|tạo ví phòng trọ >> mua vi da 90k|EXPENSE_ADD label=mua ví da amount=90000
+12-0706|Dễ nhầm|tự soạn|mở|viết tắt|tạo ví gia đình >> Thảo làm rơi ví r|NONE
+12-0707|Dễ nhầm|tự soạn|mở|không dấu|tạo ví gia đình >> vi du nhu the nay|NONE
+12-0708|Dễ nhầm|tự soạn|cất riêng|không dấu|tạo quỹ nhà >> Phong muon minh 50k|DEBT_ADD person=Phong amount=50000
+12-0709|Dễ nhầm|tự soạn|cất riêng|không dấu|tạo ví du lịch >> phong nay o chung vui ghe|NONE
+12-0710|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví chung >> chi 25k ăn trưa|EXPENSE_ADD amount=25000
+12-0711|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|mình muốn dùng chung ví với Hùng >> mời Hùng vào giùm cái|HOUSEHOLD_INVITE person=Hùng
+12-0712|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Khoa >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0713|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Khoa >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0714|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Quân >> Quân chỉ được xem thôi|HOUSEHOLD_ROLE person=Quân role=viewer
+12-0715|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Lan >> cho Lan ghi được luôn|HOUSEHOLD_ROLE person=Lan role=member
+12-0716|Tạo và mời|tự soạn|mở|không dấu|mình muốn dùng chung ví với Phong >> doi ten thanh vi chung|HOUSEHOLD_RENAME name=ví chung
+12-0717|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Nam >> ban đầu có 15k|WALLET_SET opening=15000
+12-0718|Tạo và mời|tự soạn|cất riêng|viết tắt|mình muốn dùng chung ví với Sơn >> Sơn có thấy ví riêng của mk ko|HOUSEHOLD_HELP topic=privacy
+12-0719|Tạo và mời|tự soạn|cất riêng|không dấu|mình muốn dùng chung ví với Thảo >> toi da may nguoi|HOUSEHOLD_HELP topic=limit
+12-0720|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Dũng >> thôi không tạo nữa nhé|HOUSEHOLD_CANCEL
+12-0721|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Sơn >> Sơn không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0722|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Khoa >> mời Khoa vào nhe >> à nhầm, mời Dũng|HOUSEHOLD_INVITE person=Dũng
+12-0723|Tạo và mời|tự soạn|mở|không dấu|mình muốn dùng chung ví với Ngọc >> cho mình mã mời >> huy ma do di|HOUSEHOLD_INVITE_REVOKE
+12-0724|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Phong đang dùng ví du lịch >> do xang 1tr2|EXPENSE_ADD wallet=ví du lịch label=đổ xăng amount=1200000
+12-0725|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Phong đang dùng ví chung >> mua sữa cho con 1tr2 ví chung|EXPENSE_ADD wallet=ví chung amount=1200000
+12-0726|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Mai đang dùng ví du lịch >> mua gạo 60 nghìn ví riêng|EXPENSE_ADD wallet=personal amount=60000
+12-0727|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Phong đang dùng ví hai vợ chồng >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0728|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Minh đang dùng quỹ nhà >> tiền chợ 75 ngàn >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0729|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|mình với Hoa đang dùng ví du lịch >> ê tiền nước 60 nghìn >> Hoa tra khoan do|EXPENSE_PAYER person=Hoa
+12-0730|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Thảo đang dùng ví gia đình >> Thao bo vao 500k|WALLET_CONTRIBUTE person=Thảo amount=500000
+12-0731|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Mai đang dùng ví du lịch >> minh gop 1tr2|WALLET_CONTRIBUTE person=me amount=1200000
+12-0732|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Yến đang dùng ví phòng trọ >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví phòng trọ
+12-0733|Ghi vào ví chung|tự soạn|cất riêng|không dấu|mình với Hoa đang dùng quỹ nhà >> quay lai vi rieng|WALLET_SELECT wallet=personal
+12-0734|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Minh đang dùng ví du lịch >> xoa khoan Minh vua ghi|ASK reason=other_member
+12-0735|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Phong đang dùng ví phòng trọ >> sửa khoản đó thành 1tr2|EXPENSE_EDIT amount=1200000
+12-0736|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Phong đang dùng ví chung >> đang ở ví nào|WALLET_STATUS
+12-0737|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví phòng trọ của mình với Quân >> Quân ghi mua gạo 500k >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví phòng trọ
+12-0738|Hỏi trong ví chung|tự soạn|mở|không dấu|ví phòng trọ của mình với Trang >> Trang ghi đổ xăng 50k >> thang nay ai chi nhieu hon|HOUSEHOLD_REPORT by=member
+12-0739|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Tuấn >> Tuấn ghi tiền nước 3tr5 >> Tuấn chi những gì|HOUSEHOLD_REPORT person=Tuấn
+12-0740|Hỏi trong ví chung|tự soạn|mở|viết tắt|quỹ nhà của mình với Vy >> Vy ghi học phí của con 180k >> mỗi ng góp bn r|HOUSEHOLD_REPORT field=contribution
+12-0741|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví chung của mình với Mai >> Mai ghi tiền điện 250.000đ >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0742|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví phòng trọ của mình với Minh >> Minh ghi tiền nước 60 nghìn >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0743|Hỏi trong ví chung|tự soạn|mở|không dấu|ví gia đình của mình với Bình >> Bình ghi sửa ống nước 1 củ >> khoan do ai ghi|HOUSEHOLD_REPORT field=author
+12-0744|Hỏi trong ví chung|tự soạn|mở|không dấu|ví du lịch của mình với Vy >> Vy ghi tiền nước 1tr2 >> Vy vua ghi gi the|HOUSEHOLD_REPORT person=Vy field=latest
+12-0745|Hỏi trong ví chung|tự soạn|mở|không dấu|ví chung của mình với Yến >> Yến ghi mua gạo 90k >> minh chi rieng bao nhieu|REPORT_TOTAL wallet=personal
+12-0746|Hỏi trong ví chung|tự soạn|mở|không dấu|ví hai vợ chồng của mình với Lan >> Lan ghi mua sữa cho con 450k >> ví chung còn bao nhiêu >> con vi rieng|WALLET_BALANCE wallet=personal
+12-0747|Hỏi trong ví chung|tự soạn|cất riêng|viết tắt|ví chung của mình với Yến >> Yến ghi tiền chợ 2 triệu >> báo mk khi Yến ghi khoản trên 15k|HOUSEHOLD_ALERT amount=15000
+12-0748|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví gia đình của mình với Quân >> Quân ghi tiền mạng 500k >> xuất Excel ví chung|EXPORT wallet=ví gia đình
+12-0749|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung ví phòng trọ với Thảo >> minh muon roi vi|ASK action=HOUSEHOLD_LEAVE
+12-0750|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví chung với Dũng >> cho Dũng ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Dũng
+12-0751|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví phòng trọ với Nam >> cho Nam ra khỏi ví >> chắc chắn nhé|HOUSEHOLD_REMOVE_MEMBER person=Nam
+12-0752|Rời và xóa|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví du lịch với Yến >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0753|Rời và xóa|tự soạn|cất riêng|không dấu|mình đang dùng chung ví gia đình với Mai >> roi roi thi khoan minh ghi co mat khong|HOUSEHOLD_HELP topic=leave
+12-0754|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví du lịch với Hạnh >> ờ giao quyền chủ ví cho Hạnh|ASK action=HOUSEHOLD_OWNER
+12-0755|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Tuấn >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0756|Rời và xóa|tự soạn|mở|thêm từ đệm|ví hai vợ chồng của mình với Ngọc >> cho Ngọc ra khỏi ví >> ờ thôi để đó|NONE
+12-0757|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví chung với Vy >> mua ví da 250.000đ|EXPENSE_ADD label=mua ví da amount=250000
+12-0758|Dễ nhầm|tự soạn|mở|không dấu|mình đang dùng chung ví chung với Hoa >> Hoa lam roi vi roi|NONE
+12-0759|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví hai vợ chồng với Phong >> này ví dụ như thế này|NONE
+12-0760|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đang dùng chung ví chung với Linh >> bot ơi Linh mượn mình 500k|DEBT_ADD person=Linh amount=500000
+12-0761|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đang dùng chung ví hai vợ chồng với Vy >> ừm phòng này ở chung vui ghê|NONE
+12-0762|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví chung với Linh >> chi 65k ăn trưa|EXPENSE_ADD amount=65000
+12-0763|Tạo và mời|tự soạn|cất riêng|chuẩn|lập ví chung cho mình và Mai >> mời Mai vào|HOUSEHOLD_INVITE person=Mai
+12-0764|Tạo và mời|tự soạn|mở|chuẩn|lập ví gia đình cho mình và Sơn >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0765|Tạo và mời|tự soạn|mở|chuẩn|lập ví chung cho mình và Bình >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0766|Tạo và mời|tự soạn|mở|thêm từ đệm|lập ví chung cho mình và Mai >> ê Mai chỉ được xem thôi|HOUSEHOLD_ROLE person=Mai role=viewer
+12-0767|Tạo và mời|tự soạn|mở|chuẩn|mở ví du lịch để hai người cùng ghi >> cho Vy ghi được luôn|HOUSEHOLD_ROLE person=Vy role=member
+12-0768|Tạo và mời|tự soạn|mở|chuẩn|lập ví chung cho mình và Nam >> đổi tên thành ví phòng trọ|HOUSEHOLD_RENAME name=ví phòng trọ
+12-0769|Tạo và mời|tự soạn|mở|chuẩn|lập ví gia đình cho mình và Nam >> ban đầu có 60 nghìn|WALLET_SET opening=60000
+12-0770|Tạo và mời|tự soạn|cất riêng|chuẩn|lập ví gia đình cho mình và Dũng >> Dũng có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0771|Tạo và mời|tự soạn|cất riêng|chuẩn|lập ví chung cho mình và Hùng >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0772|Tạo và mời|tự soạn|mở|không dấu|lập quỹ nhà cho mình và Hoa >> thoi khong tao nua|HOUSEHOLD_CANCEL
+12-0773|Tạo và mời|tự soạn|mở|chuẩn|lập ví gia đình cho mình và Linh >> Linh không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0774|Tạo và mời|tự soạn|mở|không dấu|lập ví du lịch cho mình và Hùng >> mời Hùng vào >> a nham, moi Trang|HOUSEHOLD_INVITE person=Trang
+12-0775|Tạo và mời|tự soạn|mở|không dấu|lập ví gia đình cho mình và Hùng >> cho mình mã mời >> huy ma do di|HOUSEHOLD_INVITE_REVOKE
+12-0776|Ghi vào ví chung|tự soạn|mở|không dấu|chọn ví gia đình >> do xang 3tr5|EXPENSE_ADD wallet=ví gia đình label=đổ xăng amount=3500000
+12-0777|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví phòng trọ >> đổ xăng 2 triệu ví chung|EXPENSE_ADD wallet=ví phòng trọ amount=2000000
+12-0778|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn quỹ nhà >> tiền nước 1 củ ví riêng|EXPENSE_ADD wallet=personal amount=1000000
+12-0779|Ghi vào ví chung|tự soạn|mở|không dấu|chọn ví phòng trọ >> cai nay ghi vao vi cua minh|EXPENSE_MOVE_WALLET to=personal
+12-0780|Ghi vào ví chung|tự soạn|mở|không dấu|chọn ví du lịch >> tiền mạng 2 triệu >> chuyen sang vi rieng|EXPENSE_MOVE_WALLET to=personal
+12-0781|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chọn ví phòng trọ >> học phí của con 120k >> Lan trả khoản đó|EXPENSE_PAYER person=Lan
+12-0782|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví du lịch >> Ngọc bỏ vào 120k|WALLET_CONTRIBUTE person=Ngọc amount=120000
+12-0783|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn ví du lịch >> mình góp 50k nhé|WALLET_CONTRIBUTE person=me amount=50000
+12-0784|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn ví gia đình >> từ giờ mặc định ghi ví chung nhá|WALLET_DEFAULT wallet=ví gia đình
+12-0785|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chọn ví phòng trọ >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0786|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví gia đình >> xóa khoản Yến vừa ghi|ASK reason=other_member
+12-0787|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chọn ví du lịch >> sửa khoản đó thành 250.000đ nghe bot|EXPENSE_EDIT amount=250000
+12-0788|Ghi vào ví chung|tự soạn|mở|không dấu|chọn ví gia đình >> dang o vi nao|WALLET_STATUS
+12-0789|Hỏi trong ví chung|tự soạn|mở|viết tắt|đang dùng ví chung với Tuấn >> tiền điện 1tr2 >> còn bn trong ví|WALLET_BALANCE wallet=ví chung
+12-0790|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng ví chung với Minh >> tiền chợ 120k >> này tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0791|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví hai vợ chồng với Hùng >> mua gạo 180k >> Hùng chi những gì|HOUSEHOLD_REPORT person=Hùng
+12-0792|Hỏi trong ví chung|tự soạn|mở|không dấu|đang dùng ví hai vợ chồng với Vy >> mua sữa cho con 200 nghìn >> moi nguoi gop bao nhieu roi|HOUSEHOLD_REPORT field=contribution
+12-0793|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví du lịch với Tuấn >> tiền điện 250.000đ >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0794|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví gia đình với Linh >> tiền chợ 250.000đ >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0795|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng quỹ nhà với Linh >> mua gạo 75 ngàn >> ừm khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0796|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng ví phòng trọ với Hạnh >> mua gạo 250.000đ >> này Hạnh vừa ghi gì thế|HOUSEHOLD_REPORT person=Hạnh field=latest
+12-0797|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng quỹ nhà với Ngọc >> sửa ống nước 120k >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0798|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng ví gia đình với Mai >> tiền mạng 50k >> ờ ví chung còn bao nhiêu >> con vi rieng|WALLET_BALANCE wallet=personal
+12-0799|Hỏi trong ví chung|tự soạn|cất riêng|viết tắt|đang dùng ví du lịch với Nam >> học phí của con 200 nghìn >> báo mk khi Nam ghi khoản trên 1tr2|HOUSEHOLD_ALERT amount=1200000
+12-0800|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví gia đình với Nam >> tiền nước 200 nghìn >> xuất Excel ví chung|EXPORT wallet=ví gia đình
+12-0801|Rời và xóa|tự soạn|mở|thêm từ đệm|quỹ nhà của mình với Hùng >> ừm mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0802|Rời và xóa|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Tuấn >> cho Tuấn ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Tuấn
+12-0803|Rời và xóa|tự soạn|mở|thêm từ đệm|ví phòng trọ của mình với Hoa >> cho Hoa ra khỏi ví >> chắc chắn nha|HOUSEHOLD_REMOVE_MEMBER person=Hoa
+12-0804|Rời và xóa|tự soạn|cất riêng|không dấu|ví gia đình của mình với Hạnh >> giai tan vi nay|ASK action=HOUSEHOLD_DELETE
+12-0805|Rời và xóa|tự soạn|cất riêng|chuẩn|quỹ nhà của mình với Thảo >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0806|Rời và xóa|tự soạn|mở|thêm từ đệm|quỹ nhà của mình với Trang >> ờ giao quyền chủ ví cho Trang|ASK action=HOUSEHOLD_OWNER
+12-0807|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Bình >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0808|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung quỹ nhà với Vy >> cho Vy ra khoi vi >> thôi để đó|NONE
+12-0809|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> mua ví da 500k|EXPENSE_ADD label=mua ví da amount=500000
+12-0810|Dễ nhầm|tự soạn|mở|thêm từ đệm|tạo ví du lịch >> à Yến làm rơi ví rồi|NONE
+12-0811|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Lan >> ví dụ như thế này|NONE
+12-0812|Dễ nhầm|tự soạn|cất riêng|chuẩn|tạo ví phòng trọ >> Minh mượn mình 90k|DEBT_ADD person=Minh amount=90000
+12-0813|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đang dùng chung ví du lịch với Bình >> phong nay o chung vui ghe|NONE
+12-0814|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví phòng trọ >> chi 45 nghìn ăn trưa|EXPENSE_ADD amount=45000
+12-0815|Tạo và mời|tự soạn|cất riêng|chuẩn|mở ví du lịch để hai người cùng ghi >> mời Quân vào|HOUSEHOLD_INVITE person=Quân
+12-0816|Tạo và mời|tự soạn|mở|chuẩn|mở ví gia đình để hai người cùng ghi >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0817|Tạo và mời|tự soạn|mở|viết tắt|mở ví phòng trọ để hai người cùng ghi >> mã hết hạn r, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0818|Tạo và mời|tự soạn|mở|chuẩn|mở ví gia đình để hai người cùng ghi >> Thảo chỉ được xem thôi|HOUSEHOLD_ROLE person=Thảo role=viewer
+12-0819|Tạo và mời|tự soạn|mở|thêm từ đệm|mở ví chung để hai người cùng ghi >> cho Quân ghi được luôn giúp mình|HOUSEHOLD_ROLE person=Quân role=member
+12-0820|Tạo và mời|tự soạn|mở|chuẩn|mở ví chung để hai người cùng ghi >> đổi tên thành ví hai vợ chồng|HOUSEHOLD_RENAME name=ví hai vợ chồng
+12-0821|Tạo và mời|tự soạn|mở|chuẩn|mở ví gia đình để hai người cùng ghi >> ban đầu có 1 củ|WALLET_SET opening=1000000
+12-0822|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|mở ví hai vợ chồng để hai người cùng ghi >> bot ơi Phong có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0823|Tạo và mời|tự soạn|cất riêng|viết tắt|tạo ví chung >> tối đa mấy ng|HOUSEHOLD_HELP topic=limit
+12-0824|Tạo và mời|tự soạn|mở|chuẩn|tạo ví du lịch >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-0825|Tạo và mời|tự soạn|mở|không dấu|mở ví phòng trọ để hai người cùng ghi >> Trang khong dung Telegram thi sao|HOUSEHOLD_HELP topic=zalo
+12-0826|Tạo và mời|tự soạn|mở|chuẩn|mở ví phòng trọ để hai người cùng ghi >> mời Trang vào >> à nhầm, mời Minh|HOUSEHOLD_INVITE person=Minh
+12-0827|Tạo và mời|tự soạn|mở|không dấu|mở ví du lịch để hai người cùng ghi >> cho minh ma moi >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0828|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví gia đình >> tiền mạng 250.000đ|EXPENSE_ADD wallet=ví gia đình label=tiền mạng amount=250000
+12-0829|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang quỹ nhà >> đổ xăng 450k ví chung|EXPENSE_ADD wallet=quỹ nhà amount=450000
+12-0830|Ghi vào ví chung|tự soạn|mở|không dấu|chuyển sang quỹ nhà >> do xang 200 nghin vi rieng|EXPENSE_ADD wallet=personal amount=200000
+12-0831|Ghi vào ví chung|tự soạn|mở|viết tắt|chuyển sang ví chung >> cái này ghi vào ví của mk|EXPENSE_MOVE_WALLET to=personal
+12-0832|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví phòng trọ >> sửa ống nước 120k >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0833|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|chuyển sang ví chung >> sửa ống nước 15k >> Phong trả khoản đó nhá|EXPENSE_PAYER person=Phong
+12-0834|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví du lịch >> Hùng bỏ vào 75 ngàn|WALLET_CONTRIBUTE person=Hùng amount=75000
+12-0835|Ghi vào ví chung|tự soạn|mở|viết tắt|chuyển sang ví phòng trọ >> mk góp 2 triệu|WALLET_CONTRIBUTE person=me amount=2000000
+12-0836|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví phòng trọ >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví phòng trọ
+12-0837|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chuyển sang ví gia đình >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0838|Ghi vào ví chung|tự soạn|mở|không dấu|chuyển sang ví chung >> xoa khoan Tuan vua ghi|ASK reason=other_member
+12-0839|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví phòng trọ >> sửa khoản đó thành 60 nghìn|EXPENSE_EDIT amount=60000
+12-0840|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo quỹ nhà >> Mai đã vào >> đang ở ví nào|WALLET_STATUS
+12-0841|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví chung >> tiền chợ 450k >> tiền mạng 1tr2 >> con bao nhieu trong vi|WALLET_BALANCE wallet=ví chung
+12-0842|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> học phí của con 250.000đ >> mua sữa cho con 3tr5 >> tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0843|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở quỹ nhà >> tiền điện 1tr2 >> học phí của con 90k >> Yến chi những gì|HOUSEHOLD_REPORT person=Yến
+12-0844|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví phòng trọ >> đổ xăng 180k >> mua sữa cho con 3tr5 >> mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0845|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví phòng trọ >> đổ xăng 60 nghìn >> mua sữa cho con 3tr5 >> chia deu thi ai phai bu ai|HOUSEHOLD_SETTLE
+12-0846|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở quỹ nhà >> mua gạo 50k >> đổ xăng 200 nghìn >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0847|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví phòng trọ >> tiền chợ 90k >> học phí của con 3tr5 >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0848|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví phòng trọ >> mua sữa cho con 120k >> tiền chợ 1 củ >> Vy vừa ghi gì thế|HOUSEHOLD_REPORT person=Vy field=latest
+12-0849|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví phòng trọ >> học phí của con 90k >> tiền nước 450k >> minh chi rieng bao nhieu|REPORT_TOTAL wallet=personal
+12-0850|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> sửa ống nước 1tr2 >> mua sữa cho con 450k >> ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0851|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|mở ví phòng trọ >> mua sữa cho con 500k >> tiền điện 450k >> báo mình khi Linh ghi khoản trên 450k|HOUSEHOLD_ALERT amount=450000
+12-0852|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở quỹ nhà >> học phí của con 250.000đ >> mua gạo 450k >> xuất Excel ví chung|EXPORT wallet=quỹ nhà
+12-0853|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung quỹ nhà với Hoa >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0854|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung quỹ nhà với Nam >> ê cho Nam ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Nam
+12-0855|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung ví du lịch với Mai >> cho Mai ra khỏi ví >> chac chan|HOUSEHOLD_REMOVE_MEMBER person=Mai
+12-0856|Rời và xóa|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví phòng trọ với Vy >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0857|Rời và xóa|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví phòng trọ với Nam >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0858|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Quân >> giao quyền chủ ví cho Quân|ASK action=HOUSEHOLD_OWNER
+12-0859|Rời và xóa|tự soạn|mở|chuẩn|ví gia đình của mình với Hoa >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0860|Rời và xóa|tự soạn|mở|không dấu|ví gia đình của mình với Ngọc >> cho Ngọc ra khỏi ví >> thoi de do|NONE
+12-0861|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví chung với Phong >> mua ví da 35k|EXPENSE_ADD label=mua ví da amount=35000
+12-0862|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví gia đình với Nam >> ừm Nam làm rơi ví rồi|NONE
+12-0863|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Trang >> ví dụ như thế này|NONE
+12-0864|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví gia đình với Hoa >> Hoa mượn mình 3tr5|DEBT_ADD person=Hoa amount=3500000
+12-0865|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví gia đình với Linh >> phòng này ở chung vui ghê|NONE
+12-0866|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví phòng trọ với Vy >> ờ chi 35k ăn trưa|EXPENSE_ADD amount=35000
+12-0867|Tạo và mời|tự soạn|cất riêng|chuẩn|mình muốn dùng chung ví với Nam >> mời Nam vào|HOUSEHOLD_INVITE person=Nam
+12-0868|Tạo và mời|tự soạn|mở|chuẩn|tạo ví du lịch >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0869|Tạo và mời|tự soạn|mở|chuẩn|tạo ví chung >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0870|Tạo và mời|tự soạn|mở|chuẩn|tạo ví chung >> Sơn chỉ được xem thôi|HOUSEHOLD_ROLE person=Sơn role=viewer
+12-0871|Tạo và mời|tự soạn|mở|chuẩn|tạo ví chung >> cho Lan ghi được luôn|HOUSEHOLD_ROLE person=Lan role=member
+12-0872|Tạo và mời|tự soạn|mở|chuẩn|tạo quỹ nhà >> đổi tên thành ví hai vợ chồng|HOUSEHOLD_RENAME name=ví hai vợ chồng
+12-0873|Tạo và mời|tự soạn|mở|chuẩn|tạo ví du lịch >> ban đầu có 90k|WALLET_SET opening=90000
+12-0874|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo ví hai vợ chồng >> Thảo có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0875|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo ví du lịch >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0876|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Nam >> thôi không tạo nữa nghen|HOUSEHOLD_CANCEL
+12-0877|Tạo và mời|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Yến không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0878|Tạo và mời|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> mời Phong vào >> à nhầm, mời Bình|HOUSEHOLD_INVITE person=Bình
+12-0879|Tạo và mời|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> cho minh ma moi >> huy ma do di|HOUSEHOLD_INVITE_REVOKE
+12-0880|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví gia đình >> Hoa đã vào >> tiền mạng 200 nghìn|EXPENSE_ADD wallet=ví gia đình label=tiền mạng amount=200000
+12-0881|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví chung >> Vy đã vào >> mua sữa cho con 250.000đ ví chung|EXPENSE_ADD wallet=ví chung amount=250000
+12-0882|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví du lịch >> Nam đã vào >> tien nuoc 1tr2 vi rieng|EXPENSE_ADD wallet=personal amount=1200000
+12-0883|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> Tuấn đã vào >> cai nay ghi vao vi cua minh|EXPENSE_MOVE_WALLET to=personal
+12-0884|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví gia đình >> Khoa đã vào >> tiền chợ 50k >> chuyen sang vi rieng|EXPENSE_MOVE_WALLET to=personal
+12-0885|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|tạo ví chung >> Hạnh đã vào >> tiền nước 450k >> Hạnh trả khoản đó nha|EXPENSE_PAYER person=Hạnh
+12-0886|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Tuấn đã vào >> Tuấn bỏ vào 1 củ|WALLET_CONTRIBUTE person=Tuấn amount=1000000
+12-0887|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> Sơn đã vào >> minh gop 15k|WALLET_CONTRIBUTE person=me amount=15000
+12-0888|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví du lịch >> Yến đã vào >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví du lịch
+12-0889|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|tạo ví hai vợ chồng >> Hạnh đã vào >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0890|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo quỹ nhà >> Quân đã vào >> xóa khoản Quân vừa ghi|ASK reason=other_member
+12-0891|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo quỹ nhà >> Lan đã vào >> sửa khoản đó thành 75 ngàn|EXPENSE_EDIT amount=75000
+12-0892|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|tạo ví chung >> Hùng đã vào >> ừm đang ở ví nào|WALLET_STATUS
+12-0893|Hỏi trong ví chung|tự soạn|mở|viết tắt|ví hai vợ chồng của mình với Hạnh >> Hạnh ghi tiền nước 15k >> còn bn trong ví|WALLET_BALANCE wallet=ví hai vợ chồng
+12-0894|Hỏi trong ví chung|tự soạn|mở|không dấu|quỹ nhà của mình với Trang >> Trang ghi sửa ống nước 50k >> thang nay ai chi nhieu hon|HOUSEHOLD_REPORT by=member
+12-0895|Hỏi trong ví chung|tự soạn|mở|chuẩn|quỹ nhà của mình với Yến >> Yến ghi mua sữa cho con 3tr5 >> Yến chi những gì|HOUSEHOLD_REPORT person=Yến
+12-0896|Hỏi trong ví chung|tự soạn|mở|viết tắt|ví du lịch của mình với Hùng >> Hùng ghi mua sữa cho con 60 nghìn >> mỗi ng góp bn r|HOUSEHOLD_REPORT field=contribution
+12-0897|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví phòng trọ của mình với Phong >> Phong ghi tiền mạng 180k >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0898|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Yến >> Yến ghi mua sữa cho con 60 nghìn >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0899|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Bình >> Bình ghi tiền điện 3tr5 >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0900|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví du lịch của mình với Ngọc >> Ngọc ghi học phí của con 60 nghìn >> Ngọc vừa ghi gì thế|HOUSEHOLD_REPORT person=Ngọc field=latest
+12-0901|Hỏi trong ví chung|tự soạn|mở|viết tắt|ví du lịch của mình với Linh >> Linh ghi tiền nước 60 nghìn >> mk chi riêng bn|REPORT_TOTAL wallet=personal
+12-0902|Hỏi trong ví chung|tự soạn|mở|chuẩn|quỹ nhà của mình với Bình >> Bình ghi tiền điện 75 ngàn >> ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0903|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|ví gia đình của mình với Dũng >> Dũng ghi học phí của con 450k >> báo mình khi Dũng ghi khoản trên 35k|HOUSEHOLD_ALERT amount=35000
+12-0904|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví gia đình của mình với Mai >> Mai ghi tiền nước 180k >> xuất Excel ví chung|EXPORT wallet=ví gia đình
+12-0905|Rời và xóa|tự soạn|mở|không dấu|ví du lịch của mình với Ngọc >> minh muon roi vi|ASK action=HOUSEHOLD_LEAVE
+12-0906|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Hạnh >> cho Hạnh ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Hạnh
+12-0907|Rời và xóa|tự soạn|mở|không dấu|quỹ nhà của mình với Lan >> cho Lan ra khoi vi >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Lan
+12-0908|Rời và xóa|tự soạn|cất riêng|chuẩn|ví hai vợ chồng của mình với Trang >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0909|Rời và xóa|tự soạn|cất riêng|chuẩn|ví chung của mình với Quân >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-0910|Rời và xóa|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Hạnh >> giao quyền chủ ví cho Hạnh|ASK action=HOUSEHOLD_OWNER
+12-0911|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Linh >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-0912|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví gia đình với Linh >> cho Linh ra khỏi ví >> thôi để đó|NONE
+12-0913|Dễ nhầm|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> mua vi da 450k|EXPENSE_ADD label=mua ví da amount=450000
+12-0914|Dễ nhầm|tự soạn|mở|không dấu|tạo quỹ nhà >> Tuan lam roi vi roi|NONE
+12-0915|Dễ nhầm|tự soạn|mở|thêm từ đệm|tạo ví hai vợ chồng >> ừm ví dụ như thế này|NONE
+12-0916|Dễ nhầm|tự soạn|cất riêng|viết tắt|tạo ví hai vợ chồng >> Hoa mượn mk 450k|DEBT_ADD person=Hoa amount=450000
+12-0917|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tạo ví gia đình >> ừm phòng này ở chung vui ghê|NONE
+12-0918|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví gia đình >> chi 20k ăn trưa|EXPENSE_ADD amount=20000
+12-0919|Tạo và mời|tự soạn|cất riêng|chuẩn|lập ví phòng trọ cho mình và Minh >> mời Minh vào|HOUSEHOLD_INVITE person=Minh
+12-0920|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Phong >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0921|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Quân >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0922|Tạo và mời|tự soạn|mở|viết tắt|lập ví hai vợ chồng cho mình và Yến >> Yến chỉ dc xem thôi|HOUSEHOLD_ROLE person=Yến role=viewer
+12-0923|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Mai >> cho Mai ghi được luôn|HOUSEHOLD_ROLE person=Mai role=member
+12-0924|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Quân >> đổi tên thành ví chung|HOUSEHOLD_RENAME name=ví chung
+12-0925|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Quân >> ban đầu có 450k|WALLET_SET opening=450000
+12-0926|Tạo và mời|tự soạn|cất riêng|không dấu|mình muốn dùng chung ví với Hoa >> Hoa co thay vi rieng cua minh khong|HOUSEHOLD_HELP topic=privacy
+12-0927|Tạo và mời|tự soạn|cất riêng|viết tắt|mình muốn dùng chung ví với Khoa >> tối đa mấy ng|HOUSEHOLD_HELP topic=limit
+12-0928|Tạo và mời|tự soạn|mở|viết tắt|mình muốn dùng chung ví với Lan >> thôi ko tạo nữa|HOUSEHOLD_CANCEL
+12-0929|Tạo và mời|tự soạn|mở|chuẩn|mình muốn dùng chung ví với Bình >> Bình không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-0930|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Lan >> mời Lan vào nha >> à nhầm, mời Phong|HOUSEHOLD_INVITE person=Phong
+12-0931|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Nam >> cho mình mã mời >> này hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0932|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|mình với Thảo đang dùng quỹ nhà >> tiền điện 60 nghìn nghen|EXPENSE_ADD wallet=quỹ nhà label=tiền điện amount=60000
+12-0933|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Yến đang dùng ví gia đình >> tiền mạng 3tr5 ví chung|EXPENSE_ADD wallet=ví gia đình amount=3500000
+12-0934|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Mai đang dùng ví du lịch >> đổ xăng 75 ngàn ví riêng|EXPENSE_ADD wallet=personal amount=75000
+12-0935|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Vy đang dùng ví hai vợ chồng >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0936|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|mình với Sơn đang dùng ví gia đình >> mua gạo 3tr5 >> chuyển sang ví riêng nha|EXPENSE_MOVE_WALLET to=personal
+12-0937|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|mình với Sơn đang dùng ví chung >> mua gạo 1tr2 >> Sơn trả khoản đó|EXPENSE_PAYER person=Sơn
+12-0938|Ghi vào ví chung|tự soạn|mở|không dấu|mình với Khoa đang dùng ví hai vợ chồng >> Khoa bo vao 75 ngan|WALLET_CONTRIBUTE person=Khoa amount=75000
+12-0939|Ghi vào ví chung|tự soạn|mở|viết tắt|mình với Mai đang dùng ví chung >> mk góp 1 củ|WALLET_CONTRIBUTE person=me amount=1000000
+12-0940|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví hai vợ chồng >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví hai vợ chồng
+12-0941|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|mình với Hạnh đang dùng ví chung >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0942|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Mai đang dùng ví phòng trọ >> xóa khoản Mai vừa ghi|ASK reason=other_member
+12-0943|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Ngọc đang dùng quỹ nhà >> sửa khoản đó thành 180k|EXPENSE_EDIT amount=180000
+12-0944|Ghi vào ví chung|tự soạn|mở|chuẩn|mình với Thảo đang dùng ví hai vợ chồng >> đang ở ví nào|WALLET_STATUS
+12-0945|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví du lịch với Bình >> tiền điện 2 triệu >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví du lịch
+12-0946|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng ví phòng trọ với Hạnh >> mua gạo 180k >> ừm tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0947|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng quỹ nhà với Phong >> tiền nước 200 nghìn >> Phong chi những gì|HOUSEHOLD_REPORT person=Phong
+12-0948|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví hai vợ chồng với Nam >> tiền mạng 15k >> mỗi người góp bao nhiêu rồi|HOUSEHOLD_REPORT field=contribution
+12-0949|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví gia đình với Dũng >> tiền mạng 180k >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-0950|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví chung với Mai >> học phí của con 120k >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-0951|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví du lịch với Hùng >> tiền điện 120k >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-0952|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|đang dùng quỹ nhà với Nam >> sửa ống nước 75 ngàn >> ờ Nam vừa ghi gì thế|HOUSEHOLD_REPORT person=Nam field=latest
+12-0953|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví chung với Linh >> tiền mạng 200 nghìn >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-0954|Hỏi trong ví chung|tự soạn|mở|viết tắt|đang dùng ví hai vợ chồng với Hạnh >> mua sữa cho con 1tr2 >> ví chung còn bn >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-0955|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|đang dùng quỹ nhà với Yến >> đổ xăng 200 nghìn >> báo mình khi Yến ghi khoản trên 1tr2|HOUSEHOLD_ALERT amount=1200000
+12-0956|Hỏi trong ví chung|tự soạn|mở|chuẩn|đang dùng ví phòng trọ với Ngọc >> học phí của con 50k >> xuất Excel ví chung|EXPORT wallet=ví phòng trọ
+12-0957|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví gia đình với Trang >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-0958|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Bình >> cho Bình ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Bình
+12-0959|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung ví gia đình với Linh >> cho Linh ra khoi vi >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Linh
+12-0960|Rời và xóa|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví chung với Hạnh >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-0961|Rời và xóa|tự soạn|cất riêng|viết tắt|mình đang dùng chung ví chung với Vy >> rời r thì khoản mk ghi có mất ko|HOUSEHOLD_HELP topic=leave
+12-0962|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví chung với Trang >> ờ giao quyền chủ ví cho Trang|ASK action=HOUSEHOLD_OWNER
+12-0963|Rời và xóa|tự soạn|mở|thêm từ đệm|ví hai vợ chồng của mình với Nam >> tạm khóa không cho ghi nữa nhé|HOUSEHOLD_LOCK
+12-0964|Rời và xóa|tự soạn|mở|chuẩn|quỹ nhà của mình với Mai >> cho Mai ra khỏi ví >> thôi để đó|NONE
+12-0965|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Trang >> mua ví da 120k|EXPENSE_ADD label=mua ví da amount=120000
+12-0966|Dễ nhầm|tự soạn|mở|viết tắt|mình đang dùng chung ví gia đình với Linh >> Linh làm rơi ví r|NONE
+12-0967|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung quỹ nhà với Nam >> ví dụ như thế này|NONE
+12-0968|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đang dùng chung quỹ nhà với Hạnh >> Hạnh mượn mình 500k nha|DEBT_ADD person=Hạnh amount=500000
+12-0969|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví phòng trọ với Thảo >> phòng này ở chung vui ghê|NONE
+12-0970|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví gia đình với Linh >> chi 45 nghìn ăn trưa|EXPENSE_ADD amount=45000
+12-0971|Tạo và mời|tự soạn|cất riêng|chuẩn|lập ví chung cho mình và Thảo >> mời Thảo vào|HOUSEHOLD_INVITE person=Thảo
+12-0972|Tạo và mời|tự soạn|mở|chuẩn|lập ví hai vợ chồng cho mình và Hạnh >> cho mình mã mời|HOUSEHOLD_INVITE
+12-0973|Tạo và mời|tự soạn|mở|chuẩn|lập ví phòng trọ cho mình và Mai >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-0974|Tạo và mời|tự soạn|mở|chuẩn|lập ví gia đình cho mình và Lan >> Lan chỉ được xem thôi|HOUSEHOLD_ROLE person=Lan role=viewer
+12-0975|Tạo và mời|tự soạn|mở|viết tắt|lập ví chung cho mình và Khoa >> cho Khoa ghi dc luôn|HOUSEHOLD_ROLE person=Khoa role=member
+12-0976|Tạo và mời|tự soạn|mở|chuẩn|lập ví phòng trọ cho mình và Dũng >> đổi tên thành ví hai vợ chồng|HOUSEHOLD_RENAME name=ví hai vợ chồng
+12-0977|Tạo và mời|tự soạn|mở|chuẩn|lập ví phòng trọ cho mình và Khoa >> ban đầu có 15k|WALLET_SET opening=15000
+12-0978|Tạo và mời|tự soạn|cất riêng|chuẩn|lập quỹ nhà cho mình và Lan >> Lan có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-0979|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|lập ví du lịch cho mình và Khoa >> ừm tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-0980|Tạo và mời|tự soạn|mở|không dấu|lập ví hai vợ chồng cho mình và Phong >> thoi khong tao nua|HOUSEHOLD_CANCEL
+12-0981|Tạo và mời|tự soạn|mở|không dấu|lập ví hai vợ chồng cho mình và Khoa >> Khoa khong dung Telegram thi sao|HOUSEHOLD_HELP topic=zalo
+12-0982|Tạo và mời|tự soạn|mở|chuẩn|lập ví hai vợ chồng cho mình và Sơn >> mời Sơn vào >> à nhầm, mời Bình|HOUSEHOLD_INVITE person=Bình
+12-0983|Tạo và mời|tự soạn|mở|thêm từ đệm|lập ví hai vợ chồng cho mình và Bình >> cho mình mã mời >> ê hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-0984|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví chung >> đổ xăng 15k|EXPENSE_ADD wallet=ví chung label=đổ xăng amount=15000
+12-0985|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví phòng trọ >> sửa ống nước 200 nghìn ví chung|EXPENSE_ADD wallet=ví phòng trọ amount=200000
+12-0986|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví gia đình >> tiền nước 90k ví riêng|EXPENSE_ADD wallet=personal amount=90000
+12-0987|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví du lịch >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-0988|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví chung >> mua sữa cho con 500k >> chuyển sang ví riêng|EXPENSE_MOVE_WALLET to=personal
+12-0989|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|chọn ví phòng trọ >> học phí của con 250.000đ >> Quân trả khoản đó nha|EXPENSE_PAYER person=Quân
+12-0990|Ghi vào ví chung|tự soạn|mở|không dấu|chọn ví du lịch >> Son bo vao 60 nghin|WALLET_CONTRIBUTE person=Sơn amount=60000
+12-0991|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví du lịch >> mình góp 2 triệu|WALLET_CONTRIBUTE person=me amount=2000000
+12-0992|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví chung >> từ giờ mặc định ghi ví chung|WALLET_DEFAULT wallet=ví chung
+12-0993|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chọn ví hai vợ chồng >> quay lại ví riêng|WALLET_SELECT wallet=personal
+12-0994|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví gia đình >> xóa khoản Hoa vừa ghi|ASK reason=other_member
+12-0995|Ghi vào ví chung|tự soạn|mở|không dấu|chọn ví du lịch >> sua khoan do thanh 1 cu|EXPENSE_EDIT amount=1000000
+12-0996|Ghi vào ví chung|tự soạn|mở|chuẩn|chọn ví du lịch >> đang ở ví nào|WALLET_STATUS
+12-0997|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|mở quỹ nhà >> mua sữa cho con 90k >> sửa ống nước 180k >> bot ơi còn bao nhiêu trong ví|WALLET_BALANCE wallet=quỹ nhà
+12-0998|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> sửa ống nước 500k >> mua gạo 450k >> tháng này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-0999|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> đổ xăng 120k >> tiền chợ 35k >> Tuấn chi những gì|HOUSEHOLD_REPORT person=Tuấn
+12-1000|Hỏi trong ví chung|tự soạn|mở|không dấu|mở ví phòng trọ >> sửa ống nước 500k >> tiền nước 3tr5 >> moi nguoi gop bao nhieu roi|HOUSEHOLD_REPORT field=contribution
+12-1001|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> tiền điện 120k >> tiền chợ 200 nghìn >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-1002|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở quỹ nhà >> mua sữa cho con 50k >> tiền mạng 3tr5 >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-1003|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> mua gạo 180k >> tiền mạng 450k >> khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-1004|Hỏi trong ví chung|tự soạn|mở|viết tắt|mở ví du lịch >> học phí của con 200 nghìn >> tiền nước 15k >> Trang vừa ghi j thế|HOUSEHOLD_REPORT person=Trang field=latest
+12-1005|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> sửa ống nước 1 củ >> đổ xăng 15k >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-1006|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví chung >> sửa ống nước 2 triệu >> mua gạo 200 nghìn >> ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-1007|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|mở ví du lịch >> tiền nước 200 nghìn >> đổ xăng 1tr2 >> báo mình khi Mai ghi khoản trên 1tr2|HOUSEHOLD_ALERT amount=1200000
+12-1008|Hỏi trong ví chung|tự soạn|mở|chuẩn|mở ví gia đình >> tiền nước 200 nghìn >> đổ xăng 3tr5 >> xuất Excel ví chung|EXPORT wallet=ví gia đình
+12-1009|Rời và xóa|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Hoa >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-1010|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví gia đình với Linh >> cho Linh ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Linh
+12-1011|Rời và xóa|tự soạn|mở|không dấu|ví hai vợ chồng của mình với Yến >> cho Yến ra khỏi ví >> chac chan|HOUSEHOLD_REMOVE_MEMBER person=Yến
+12-1012|Rời và xóa|tự soạn|cất riêng|chuẩn|ví phòng trọ của mình với Khoa >> giải tán ví này|ASK action=HOUSEHOLD_DELETE
+12-1013|Rời và xóa|tự soạn|cất riêng|chuẩn|ví gia đình của mình với Hạnh >> rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-1014|Rời và xóa|tự soạn|mở|không dấu|ví chung của mình với Dũng >> giao quyen chu vi cho Dung|ASK action=HOUSEHOLD_OWNER
+12-1015|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Linh >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-1016|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví hai vợ chồng với Nam >> cho Nam ra khỏi ví >> thôi để đó|NONE
+12-1017|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví phòng trọ với Thảo >> mua ví da 250.000đ|EXPENSE_ADD label=mua ví da amount=250000
+12-1018|Dễ nhầm|tự soạn|mở|không dấu|tạo quỹ nhà >> Ngoc lam roi vi roi|NONE
+12-1019|Dễ nhầm|tự soạn|mở|không dấu|mình đang dùng chung ví chung với Trang >> vi du nhu the nay|NONE
+12-1020|Dễ nhầm|tự soạn|cất riêng|không dấu|tạo ví phòng trọ >> Binh muon minh 35k|DEBT_ADD person=Bình amount=35000
+12-1021|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví gia đình với Phong >> phòng này ở chung vui ghê|NONE
+12-1022|Dễ nhầm|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> chi 100k ăn trưa|EXPENSE_ADD amount=100000
+12-1023|Tạo và mời|tự soạn|cất riêng|chuẩn|mở ví phòng trọ để hai người cùng ghi >> mời Ngọc vào|HOUSEHOLD_INVITE person=Ngọc
+12-1024|Tạo và mời|tự soạn|mở|thêm từ đệm|mở ví chung để hai người cùng ghi >> à cho mình mã mời|HOUSEHOLD_INVITE
+12-1025|Tạo và mời|tự soạn|mở|chuẩn|mở ví chung để hai người cùng ghi >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-1026|Tạo và mời|tự soạn|mở|không dấu|mở ví gia đình để hai người cùng ghi >> Minh chi duoc xem thoi|HOUSEHOLD_ROLE person=Minh role=viewer
+12-1027|Tạo và mời|tự soạn|mở|chuẩn|mở ví du lịch để hai người cùng ghi >> cho Thảo ghi được luôn|HOUSEHOLD_ROLE person=Thảo role=member
+12-1028|Tạo và mời|tự soạn|mở|không dấu|mở ví phòng trọ để hai người cùng ghi >> doi ten thanh vi chung|HOUSEHOLD_RENAME name=ví chung
+12-1029|Tạo và mời|tự soạn|mở|không dấu|mở ví du lịch để hai người cùng ghi >> ban dau co 3tr5|WALLET_SET opening=3500000
+12-1030|Tạo và mời|tự soạn|cất riêng|chuẩn|mở ví phòng trọ để hai người cùng ghi >> Vy có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-1031|Tạo và mời|tự soạn|cất riêng|chuẩn|mở ví gia đình để hai người cùng ghi >> tối đa mấy người|HOUSEHOLD_HELP topic=limit
+12-1032|Tạo và mời|tự soạn|mở|chuẩn|mở ví gia đình để hai người cùng ghi >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-1033|Tạo và mời|tự soạn|mở|thêm từ đệm|mở quỹ nhà để hai người cùng ghi >> ừm Thảo không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-1034|Tạo và mời|tự soạn|mở|thêm từ đệm|mở quỹ nhà để hai người cùng ghi >> mời Linh vào >> à nhầm, mời Ngọc nhé|HOUSEHOLD_INVITE person=Ngọc
+12-1035|Tạo và mời|tự soạn|mở|viết tắt|tạo quỹ nhà >> cho mk mã mời >> hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-1036|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví chung >> tiền mạng 75 ngàn|EXPENSE_ADD wallet=ví chung label=tiền mạng amount=75000
+12-1037|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chuyển sang quỹ nhà >> mua sữa cho con 1tr2 ví chung nhá|EXPENSE_ADD wallet=quỹ nhà amount=1200000
+12-1038|Ghi vào ví chung|tự soạn|mở|không dấu|chuyển sang ví phòng trọ >> mua gao 1 cu vi rieng|EXPENSE_ADD wallet=personal amount=1000000
+12-1039|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|tạo quỹ nhà >> Thảo đã vào >> cái này ghi vào ví của mình nha|EXPENSE_MOVE_WALLET to=personal
+12-1040|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chuyển sang ví chung >> đổ xăng 15k nghen >> chuyen sang vi rieng|EXPENSE_MOVE_WALLET to=personal
+12-1041|Ghi vào ví chung|tự soạn|cất riêng|chuẩn|chuyển sang ví hai vợ chồng >> đổ xăng 35k >> Quân trả khoản đó|EXPENSE_PAYER person=Quân
+12-1042|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chuyển sang ví hai vợ chồng >> Yến bỏ vào 120k nhé|WALLET_CONTRIBUTE person=Yến amount=120000
+12-1043|Ghi vào ví chung|tự soạn|mở|không dấu|chuyển sang ví du lịch >> minh gop 1 cu|WALLET_CONTRIBUTE person=me amount=1000000
+12-1044|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|chuyển sang ví gia đình >> từ giờ mặc định ghi ví chung nhe|WALLET_DEFAULT wallet=ví gia đình
+12-1045|Ghi vào ví chung|tự soạn|cất riêng|không dấu|chuyển sang ví chung >> quay lai vi rieng|WALLET_SELECT wallet=personal
+12-1046|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví phòng trọ >> xóa khoản Hạnh vừa ghi|ASK reason=other_member
+12-1047|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví chung >> sửa khoản đó thành 450k|EXPENSE_EDIT amount=450000
+12-1048|Ghi vào ví chung|tự soạn|mở|chuẩn|chuyển sang ví hai vợ chồng >> đang ở ví nào|WALLET_STATUS
+12-1049|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Thảo >> Thảo ghi tiền nước 35k >> còn bao nhiêu trong ví|WALLET_BALANCE wallet=ví hai vợ chồng
+12-1050|Hỏi trong ví chung|tự soạn|mở|viết tắt|ví hai vợ chồng của mình với Dũng >> Dũng ghi tiền nước 250.000đ >> thg này ai chi nhiều hơn|HOUSEHOLD_REPORT by=member
+12-1051|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví chung của mình với Hùng >> Hùng ghi tiền chợ 1tr2 >> Hùng chi những gì|HOUSEHOLD_REPORT person=Hùng
+12-1052|Hỏi trong ví chung|tự soạn|mở|không dấu|ví chung của mình với Lan >> Lan ghi tiền chợ 50k >> moi nguoi gop bao nhieu roi|HOUSEHOLD_REPORT field=contribution
+12-1053|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Khoa >> Khoa ghi tiền nước 60 nghìn >> chia đều thì ai phải bù ai|HOUSEHOLD_SETTLE
+12-1054|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví phòng trọ của mình với Yến >> Yến ghi học phí của con 450k >> khoản nào mới nhất|HOUSEHOLD_REPORT field=latest
+12-1055|Hỏi trong ví chung|tự soạn|mở|thêm từ đệm|ví chung của mình với Ngọc >> Ngọc ghi đổ xăng 3tr5 >> bot ơi khoản đó ai ghi|HOUSEHOLD_REPORT field=author
+12-1056|Hỏi trong ví chung|tự soạn|mở|viết tắt|quỹ nhà của mình với Dũng >> Dũng ghi đổ xăng 60 nghìn >> Dũng vừa ghi j thế|HOUSEHOLD_REPORT person=Dũng field=latest
+12-1057|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Hoa >> Hoa ghi tiền chợ 1 củ >> mình chi riêng bao nhiêu|REPORT_TOTAL wallet=personal
+12-1058|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Bình >> Bình ghi sửa ống nước 1tr2 >> ví chung còn bao nhiêu >> còn ví riêng|WALLET_BALANCE wallet=personal
+12-1059|Hỏi trong ví chung|tự soạn|cất riêng|chuẩn|ví phòng trọ của mình với Hoa >> Hoa ghi tiền mạng 200 nghìn >> báo mình khi Hoa ghi khoản trên 75 ngàn|HOUSEHOLD_ALERT amount=75000
+12-1060|Hỏi trong ví chung|tự soạn|mở|chuẩn|ví hai vợ chồng của mình với Hoa >> Hoa ghi mua gạo 3tr5 >> xuất Excel ví chung|EXPORT wallet=ví hai vợ chồng
+12-1061|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung ví hai vợ chồng với Yến >> mình muốn rời ví|ASK action=HOUSEHOLD_LEAVE
+12-1062|Rời và xóa|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví du lịch với Minh >> à cho Minh ra khỏi ví|ASK action=HOUSEHOLD_REMOVE_MEMBER person=Minh
+12-1063|Rời và xóa|tự soạn|mở|không dấu|mình đang dùng chung ví hai vợ chồng với Hoa >> cho Hoa ra khoi vi >> chắc chắn|HOUSEHOLD_REMOVE_MEMBER person=Hoa
+12-1064|Rời và xóa|tự soạn|cất riêng|không dấu|mình đang dùng chung ví phòng trọ với Bình >> giai tan vi nay|ASK action=HOUSEHOLD_DELETE
+12-1065|Rời và xóa|tự soạn|cất riêng|thêm từ đệm|mình đang dùng chung ví phòng trọ với Bình >> à rời rồi thì khoản mình ghi có mất không|HOUSEHOLD_HELP topic=leave
+12-1066|Rời và xóa|tự soạn|mở|chuẩn|mình đang dùng chung quỹ nhà với Hùng >> giao quyền chủ ví cho Hùng|ASK action=HOUSEHOLD_OWNER
+12-1067|Rời và xóa|tự soạn|mở|chuẩn|ví chung của mình với Sơn >> tạm khóa không cho ghi nữa|HOUSEHOLD_LOCK
+12-1068|Rời và xóa|tự soạn|mở|không dấu|ví chung của mình với Nam >> cho Nam ra khỏi ví >> thoi de do|NONE
+12-1069|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví du lịch với Bình >> mua ví da 75 ngàn|EXPENSE_ADD label=mua ví da amount=75000
+12-1070|Dễ nhầm|tự soạn|mở|viết tắt|mình đang dùng chung quỹ nhà với Khoa >> Khoa làm rơi ví r|NONE
+12-1071|Dễ nhầm|tự soạn|mở|chuẩn|mình đang dùng chung ví hai vợ chồng với Dũng >> ví dụ như thế này|NONE
+12-1072|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đang dùng chung ví hai vợ chồng với Nam >> Nam mượn mình 60 nghìn|DEBT_ADD person=Nam amount=60000
+12-1073|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đang dùng chung quỹ nhà với Bình >> phong nay o chung vui ghe|NONE
+12-1074|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đang dùng chung ví chung với Phong >> chi 80k ăn trưa nhé|EXPENSE_ADD amount=80000
+12-1075|Tạo và mời|tự soạn|cất riêng|thêm từ đệm|tạo ví phòng trọ >> mời Thảo vào nhé|HOUSEHOLD_INVITE person=Thảo
+12-1076|Tạo và mời|tự soạn|mở|chuẩn|tạo ví gia đình >> cho mình mã mời|HOUSEHOLD_INVITE
+12-1077|Tạo và mời|tự soạn|mở|chuẩn|lập ví hai vợ chồng cho mình và Bình >> mã hết hạn rồi, lấy mã khác|HOUSEHOLD_INVITE renew=true
+12-1078|Tạo và mời|tự soạn|mở|viết tắt|mình muốn dùng chung ví với Mai >> Mai chỉ dc xem thôi|HOUSEHOLD_ROLE person=Mai role=viewer
+12-1079|Tạo và mời|tự soạn|mở|viết tắt|tạo ví hai vợ chồng >> cho Dũng ghi dc luôn|HOUSEHOLD_ROLE person=Dũng role=member
+12-1080|Tạo và mời|tự soạn|mở|chuẩn|tạo ví du lịch >> đổi tên thành quỹ nhà|HOUSEHOLD_RENAME name=quỹ nhà
+12-1081|Tạo và mời|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> ban dau co 3tr5|WALLET_SET opening=3500000
+12-1082|Tạo và mời|tự soạn|cất riêng|chuẩn|tạo ví du lịch >> Nam có thấy ví riêng của mình không|HOUSEHOLD_HELP topic=privacy
+12-1083|Tạo và mời|tự soạn|cất riêng|không dấu|lập ví phòng trọ cho mình và Trang >> toi da may nguoi|HOUSEHOLD_HELP topic=limit
+12-1084|Tạo và mời|tự soạn|mở|chuẩn|lập ví chung cho mình và Dũng >> thôi không tạo nữa|HOUSEHOLD_CANCEL
+12-1085|Tạo và mời|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Linh không dùng Telegram thì sao|HOUSEHOLD_HELP topic=zalo
+12-1086|Tạo và mời|tự soạn|mở|không dấu|tạo ví chung >> moi Hoa vao >> a nham, moi Vy|HOUSEHOLD_INVITE person=Vy
+12-1087|Tạo và mời|tự soạn|mở|thêm từ đệm|mình muốn dùng chung ví với Dũng >> cho mình mã mời >> ừm hủy mã đó đi|HOUSEHOLD_INVITE_REVOKE
+12-1088|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví du lịch >> Ngọc đã vào >> mua gạo 1tr2|EXPENSE_ADD wallet=ví du lịch label=mua gạo amount=1200000
+12-1089|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví chung >> Ngọc đã vào >> tien mang 35k vi chung|EXPENSE_ADD wallet=ví chung amount=35000
+12-1090|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo quỹ nhà >> Hùng đã vào >> tiền chợ 120k ví riêng|EXPENSE_ADD wallet=personal amount=120000
+12-1091|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví phòng trọ >> Vy đã vào >> cái này ghi vào ví của mình|EXPENSE_MOVE_WALLET to=personal
+12-1092|Ghi vào ví chung|tự soạn|mở|thêm từ đệm|tạo quỹ nhà >> Thảo đã vào >> ờ đổ xăng 2 triệu >> chuyển sang ví riêng nha|EXPENSE_MOVE_WALLET to=personal
+12-1093|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|tạo ví chung >> Quân đã vào >> tiền điện 120k nhé >> Quân trả khoản đó|EXPENSE_PAYER person=Quân
+12-1094|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví du lịch >> Trang đã vào >> Trang bỏ vào 75 ngàn|WALLET_CONTRIBUTE person=Trang amount=75000
+12-1095|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Phong đã vào >> mình góp 180k|WALLET_CONTRIBUTE person=me amount=180000
+12-1096|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví phòng trọ >> Mai đã vào >> tu gio mac dinh ghi vi chung|WALLET_DEFAULT wallet=ví phòng trọ
+12-1097|Ghi vào ví chung|tự soạn|cất riêng|thêm từ đệm|tạo ví gia đình >> Bình đã vào >> này quay lại ví riêng|WALLET_SELECT wallet=personal
+12-1098|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví gia đình >> Tuấn đã vào >> xóa khoản Tuấn vừa ghi|ASK reason=other_member
+12-1099|Ghi vào ví chung|tự soạn|mở|không dấu|tạo ví hai vợ chồng >> Hạnh đã vào >> sua khoan do thanh 35k|EXPENSE_EDIT amount=35000
+12-1100|Ghi vào ví chung|tự soạn|mở|chuẩn|tạo ví hai vợ chồng >> Dũng đã vào >> đang ở ví nào|WALLET_STATUS

@@ -1,0 +1,1102 @@
+# 23 · Cảnh báo sắp mưa. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+23-0001|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> thời tiết ở atlanta|WEATHER_QUERY
+23-0002|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> cơn gió đã giảm xuống|NONE
+23-0003|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> cho tôi biết thời tiết hôm nay|WEATHER_QUERY
+23-0004|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|8h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Hôm nay rất nóng.|NONE
+23-0005|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> bạn có thể đưa tôi báo cáo thời tiết hay không|WEATHER_QUERY
+23-0006|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Anh ta bỏ áo khoác ra vì trời nóng.|NONE
+23-0007|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> tôi có cần mang theo dù hôm nay không|WEATHER_QUERY
+23-0008|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> Việc để em bé tiếp xúc với nắng gắt là vô cùng nguy hiểm.|NONE
+23-0009|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> thời tiết ở nhà hôm nay thế nào|WEATHER_QUERY
+23-0010|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 18h >> Tôi hi vọng trời mưa.|NONE
+23-0011|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 18h >> thời tiết sẽ như thế nào vào thứ bảy|WEATHER_QUERY
+23-0012|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> Thực phẩm nhanh ôi thiu trong thời tiết nóng.|NONE
+23-0013|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> trời có vẻ lạnh|WEATHER_QUERY
+23-0014|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> Anh ấy uống trà hoa cúc nóng và ăn bánh mật ong ngon.|NONE
+23-0015|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 8h về 19h, sắp mưa thì báo >> tôi có cần mang áo khoác khi đi ra ngoài hay không|WEATHER_QUERY
+23-0016|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> Năm ngoái chúng tôi có nhiều mưa.|NONE
+23-0017|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> thời tiết sẽ ấm áp vào tối thứ sáu chứ|WEATHER_QUERY
+23-0018|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Hôm nay trời lạnh|NONE
+23-0019|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> nhiệt độ bao nhiêu|WEATHER_QUERY
+23-0020|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Tôi không thể ăn hay uống những thức ăn rất nóng.|NONE
+23-0021|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 18h >> làm ơn tìm dự báo của ngày hôm nay|WEATHER_QUERY
+23-0022|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 19h >> Tôi không muốn ra ngoài vào ngày trời lạnh thế này mà không có áo choàng.|NONE
+23-0023|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> nhiệt độ của hôm nay như thế nào|WEATHER_QUERY
+23-0024|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> Cứ để trời mưa.|NONE
+23-0025|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> sự nóng lên toàn cầu|WEATHER_QUERY
+23-0026|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> Tôi nghĩ là tôi còn một chút pizza thừa trong tủ lạnh|NONE
+23-0027|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> nói cho tôi biết dự báo thời tiết của tuần này|WEATHER_QUERY
+23-0028|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> Trời bắt đầu mưa.|NONE
+23-0029|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> nói với mẹ về muộn tối nay|WEATHER_QUERY
+23-0030|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 18h >> Hôm qua trời mưa nhưng không có sấm sét.|NONE
+23-0031|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h, về 18h >> trời sẽ có nắng phải không|WEATHER_QUERY
+23-0032|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 18h >> Ken không phải là một người dễ nổi nóng.|NONE
+23-0033|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 19h, sắp mưa thì báo >> olly trời sẽ đẹp vào thứ bảy phải không|WEATHER_QUERY
+23-0034|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Không gian thì lạnh.|NONE
+23-0035|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> thời tiết ở phố cổ như thế nào|WEATHER_QUERY
+23-0036|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 6h45 về 19h, sắp mưa thì báo >> Tôi không nghĩ mai trời sẽ mưa đâu.|NONE
+23-0037|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 17h30 >> thời tiết sẽ ra sao vào ngày mai|WEATHER_QUERY
+23-0038|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Cả người Tom ướt như chuột lột vì trời mưa.|NONE
+23-0039|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h, về 19h >> thời tiết hôm nay như thế nào ở nơi tôi ở|WEATHER_QUERY
+23-0040|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Tay tôi bị lạnh vào mùa đông nên tôi thích đeo găng tay.|NONE
+23-0041|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> tôi có cần áo khoác buổi trưa này không|WEATHER_QUERY
+23-0042|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Hình như chiều nay trời sẽ mưa.|NONE
+23-0043|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> nhiệt độ|WEATHER_QUERY
+23-0044|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> Cà phê này không đủ nóng.|NONE
+23-0045|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> tôi có nên bôi kem chống nắng|WEATHER_QUERY
+23-0046|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> Vì trời mưa cho nên tôi đã ở nhà.|NONE
+23-0047|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 19h >> nhiệt độ nóng nhất ở delhi là bao nhiêu|WEATHER_QUERY
+23-0048|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h về 18h, sắp mưa thì báo >> Cho dù trời mưa tôi vẫn sẽ đạp xe.|NONE
+23-0049|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> chỉ cho tôi xem một dự báo|WEATHER_QUERY
+23-0050|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> Vào buổi tối, gió ngừng thổi.|NONE
+23-0051|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> trời có lạnh quá để bơi hay không|WEATHER_QUERY
+23-0052|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> Sẽ có một ngày tôi sẽ chạy nhanh như gió.|NONE
+23-0053|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> buổi trưa có mưa không|WEATHER_QUERY
+23-0054|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> Nếu bạn nứng thì hãy tắm nước lạnh.|NONE
+23-0055|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> chỉ số uv sẽ trên tám ngày hôm nay phải không|WEATHER_QUERY
+23-0056|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> Trời mưa tuần trước.|NONE
+23-0057|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> thời tiết|WEATHER_QUERY
+23-0058|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h về 18h, sắp mưa thì báo >> Tôi không nghĩ trời sẽ mưa, nhưng tôi sẽ mang theo một cái ô để đề phòng.|NONE
+23-0059|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> thời tiết như thế nào ở toronto|WEATHER_QUERY
+23-0060|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 18h >> Vì trời nóng gay gắt, nên chúng tôi không thể chơi ở ngoài.|NONE
+23-0061|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> ngày mai có tuyết không|WEATHER_QUERY
+23-0062|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> Dự báo thời tiết đã nói rằng chiều nay trời sẽ mưa, nhưng nó không xảy ra.|NONE
+23-0063|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> cho tôi biết thời tiết địa phương|WEATHER_QUERY
+23-0064|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> Bão xoáy được phân loại dựa trên tốc độ gió.|NONE
+23-0065|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> nhiệt độ bây giờ thế nào|WEATHER_QUERY
+23-0066|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> Sau cơn mưa trời lại sáng.|NONE
+23-0067|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h30 về 18h, sắp mưa thì báo >> tôi có nên mặc áo khoác ở ngoài không|WEATHER_QUERY
+23-0068|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> Vì trời rất nóng nên chúng tôi đã đi bơi.|NONE
+23-0069|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> thông tin thời tiết ra sao|WEATHER_QUERY
+23-0070|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 19h, sắp mưa thì báo >> Trời vẫn đang mưa.|NONE
+23-0071|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> tôi muốn biết thời tiết ở cầu giấy|WEATHER_QUERY
+23-0072|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Nóng đến nỗi mà có thể luộc trứng trên nóc xe.|NONE
+23-0073|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 19h >> tôi có nên để cửa sổ mở tối nay không|WEATHER_QUERY
+23-0074|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Hồi nhỏ tôi rất thích dạo chơi dưới trời mưa.|NONE
+23-0075|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> báo cáo thời tiết hôm nay|WEATHER_QUERY
+23-0076|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> Bên ngoài trời đang mưa nên tôi đã vào nhà.|NONE
+23-0077|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> tôi sẽ cần kem chống nắng buổi trưa này phải không|WEATHER_QUERY
+23-0078|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Tom bảo Mary hâm nóng chút đồ ăn dư.|NONE
+23-0079|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> trời đã được dự báo sẽ mưa trong hai ngày tới phải không|WEATHER_QUERY
+23-0080|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Trời mưa cả đêm.|NONE
+23-0081|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> thời tiết ở sài gòn tuần tới|WEATHER_QUERY
+23-0082|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Cơn mưa này tuyệt vời.|NONE
+23-0083|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 19h >> khi nào tuyết sẽ rơi nữa|WEATHER_QUERY
+23-0084|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> Mưa rơi tí tách trên cửa sổ.|NONE
+23-0085|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 19h >> có bất kỳ ngày nào bốn mươi độ tuần tiếp theo không|WEATHER_QUERY
+23-0086|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Gió chiều nào che chiều ấy.|NONE
+23-0087|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> tuần này có tuyết không|WEATHER_QUERY
+23-0088|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Trời mưa cả sáng lẫn đêm.|NONE
+23-0089|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> thời tiết tuần tới thế nào|WEATHER_QUERY
+23-0090|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Trời mưa hôm thứ Hai tuần trước.|NONE
+23-0091|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> nhiệt độ lúc tôi ở công viên là bao nhiêu|WEATHER_QUERY
+23-0092|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 19h >> Phải, tôi đã ở bên ngoài và trời đang mưa như trút nước.|NONE
+23-0093|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> thời tiết ở việt nam có lạnh không|WEATHER_QUERY
+23-0094|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Lúc đó trong tủ lạnh không còn một thứ gì cả.|NONE
+23-0095|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> vài ngày tới sẽ lạnh phải không|WEATHER_QUERY
+23-0096|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> Tom đã về nhà ngay khi trời bắt đầu mưa.|NONE
+23-0097|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> thời tiết có mây không|WEATHER_QUERY
+23-0098|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 19h, sắp mưa thì báo >> Tôi không biết mai có mưa không.|NONE
+23-0099|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> olly sẽ có mưa vào thứ bảy hay không|WEATHER_QUERY
+23-0100|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Trời mưa to suốt cả ngày.|NONE
+23-0101|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> tôi có cần áo khoác cho ngoài trời bây giờ không|WEATHER_QUERY
+23-0102|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> Vì cơn mưa rào nên tôi đã bị ướt như chuột lột.|NONE
+23-0103|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 18h >> nói cho tôi biết mức độ ẩm hôm nay trong thành phố|WEATHER_QUERY
+23-0104|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Trời đã mưa suốt mấy ngày liền.|NONE
+23-0105|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> olly thời tiết như thế nào|WEATHER_QUERY
+23-0106|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 19h >> Vào mùa đông, tôi từng rất hay đi trượt tuyết.|NONE
+23-0107|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> trời sẽ lộng gió hôm nay phải không|WEATHER_QUERY
+23-0108|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> Những hoa này mọc ở xứ nóng.|NONE
+23-0109|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> cho tôi xem cập nhật thời tiết của ngày mai|WEATHER_QUERY
+23-0110|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Trời mưa như trút nước.|NONE
+23-0111|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 19h, sắp mưa thì báo >> bạn có nghĩ là trời sẽ mưa hôm nay không|WEATHER_QUERY
+23-0112|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> Từ sáng tới giờ, trời cứ mưa lại tạnh.|NONE
+23-0113|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> tôi cần biết thời tiết hiện tại ở thành phố new york|WEATHER_QUERY
+23-0114|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|báo mưa trước giờ đi làm 7h và giờ về 17h30 >> Chúng tôi đã quen với cái lạnh rồi.|NONE
+23-0115|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> nhiệt độ bây giờ tại houston là bao nhiêu độ|WEATHER_QUERY
+23-0116|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> Tôi có một chiếc ô che mưa, nhưng bạn tôi thì không.|NONE
+23-0117|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> tôi có cần kem chống nắng hôm nay không|WEATHER_QUERY
+23-0118|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Chắc có lẽ trời sắp mưa rồi.|NONE
+23-0119|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 19h, sắp mưa thì báo >> trời sẽ ấm vào ngày mai phải không|WEATHER_QUERY
+23-0120|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> Ngày mai tuyết sẽ rơi.|NONE
+23-0121|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 19h, sắp mưa thì báo >> ngoài trời sẽ nóng hay lạnh|WEATHER_QUERY
+23-0122|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Hôm nay có thể có mưa.|NONE
+23-0123|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> nhiệt độ bây giờ|WEATHER_QUERY
+23-0124|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Trung thu năm nay, trời mưa to.|NONE
+23-0125|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|mình đi làm 7h30 về 19h, sắp mưa thì báo >> alexa thời tiết sẽ như thế nào vào ngày hai mươi tháng ba năm hai ngàn không trăm mười bảy|WEATHER_QUERY
+23-0126|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h, về 19h >> Tôi thích cà phê nóng.|NONE
+23-0127|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> tôi có thể mặc quần ngắn hôm nay được không|WEATHER_QUERY
+23-0128|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Ánh nắng tràn ngập căn phòng.|NONE
+23-0129|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> làm ơn cho tôi biết sẽ có tuyết rơi vào tuần này|WEATHER_QUERY
+23-0130|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 8h về 17h30, sắp mưa thì báo >> Tom đang cầu mưa.|NONE
+23-0131|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 18h >> thời tiết vào ngày mai|WEATHER_QUERY
+23-0132|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 19h >> Tiểu bang Wyoming nổi tiếng với bộ môn trượt tuyết.|NONE
+23-0133|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> hiện tại trời nóng như thế nào ở ninh bình|WEATHER_QUERY
+23-0134|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> Trời nóng quá nên tôi đã bỏ áo khoác ra.|NONE
+23-0135|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> thời tiết bây giờ như thế nào|WEATHER_QUERY
+23-0136|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> Đã là tháng chín, tuy nhiên, trời vẫn rất nóng.|NONE
+23-0137|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> tôi ở hawaii ngoài trời bây giờ nóng phải không|WEATHER_QUERY
+23-0138|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> Từ sáng đến giờ, trời cứ mưa rồi tạnh.|NONE
+23-0139|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> thời tiết như thế nào bên ngoài trời nhiều mây|WEATHER_QUERY
+23-0140|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 18h >> Bạn có thể ăn bất cứ thứ gì trong tủ lạnh.|NONE
+23-0141|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> thời tiết của san antonio texas|WEATHER_QUERY
+23-0142|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tôi ghét tuyết.|NONE
+23-0143|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 5 rưỡi chiều >> khi nào được cho là trên năm mươi một lần nữa|WEATHER_QUERY
+23-0144|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|mình đi làm 7h về 19h, sắp mưa thì báo >> Xúp nóng làm bỏng lưỡi tôi.|NONE
+23-0145|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> tìm báo cáo thời tiết|WEATHER_QUERY
+23-0146|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 6h45 về 18h, sắp mưa thì báo >> Đun nóng sữa.|NONE
+23-0147|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> trời sẽ mưa vào lúc nào ngày mai|WEATHER_QUERY
+23-0148|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 18h >> Bây giờ ngoài đường không còn tuyết nữa.|NONE
+23-0149|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> hiện tại ngoài trời ấm áp không|WEATHER_QUERY
+23-0150|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 19h >> Tôi đến muộn vì trời mưa.|NONE
+23-0151|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> thời tiết ở paris như thế nào|WEATHER_QUERY
+23-0152|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> Con mèo đang nằm phơi mình trong nắng.|NONE
+23-0153|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> trời đang mưa hôm nay phải không|WEATHER_QUERY
+23-0154|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> Trời đang mưa bên ngoài.|NONE
+23-0155|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> hôm nay liệu có mưa không|WEATHER_QUERY
+23-0156|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> Dòng sông dâng nhanh vì mưa lớn.|NONE
+23-0157|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> cho biết xem thời tiết ở đà nẵng|WEATHER_QUERY
+23-0158|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tôi vừa về đến nhà thì trời đổ mưa.|NONE
+23-0159|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> tôi sẽ không đi làm nếu trời mưa|WEATHER_QUERY
+23-0160|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> Bà ấy đã yên giấc ngàn thu dưới ngôi mộ đá lạnh lẽo.|NONE
+23-0161|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h, về 18h >> thời tiết hiện tại ở nha trang thế nào|WEATHER_QUERY
+23-0162|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> Chiều nay hình như trời sẽ mưa.|NONE
+23-0163|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> thời tiết tại dĩ an sẽ như thế nào vào ngày mười sáu tháng ba|WEATHER_QUERY
+23-0164|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Chiều nay có thể tuyết sẽ rơi.|NONE
+23-0165|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 17h30 >> có phải sài gòn đang mưa không|WEATHER_QUERY
+23-0166|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> Trời lạnh làm sao!|NONE
+23-0167|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 18h >> sẽ có tuyết rơi vào thứ ba phải không|WEATHER_QUERY
+23-0168|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> Mặc dù không có gió, cánh cửa tự mở ra.|NONE
+23-0169|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> tôi có nên đóng cửa sổ trước khi tôi dời đi vào chiều hôm nay không|WEATHER_QUERY
+23-0170|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 18h >> Cô ấy muốn đi ra ngoài. Nhưng nếu trời mưa, cô ấy sẽ không đi.|NONE
+23-0171|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 19h, sắp mưa thì báo >> thời tiết ở đà nẵng thế nào|WEATHER_QUERY
+23-0172|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 18h >> Có lẽ ngày mai trời sẽ mưa.|NONE
+23-0173|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> tôi mang theo dù ngày hôm nay|WEATHER_QUERY
+23-0174|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 19h >> Dã ngoại vào một ngày nắng là một ý kiến hay.|NONE
+23-0175|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 19h >> olly tôi có cần đi bốt không|WEATHER_QUERY
+23-0176|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 19h >> Trời không mưa.|NONE
+23-0177|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 7h về 19h, sắp mưa thì báo >> thời tiết một tuần tới thế nào|WEATHER_QUERY
+23-0178|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Mặt đất đang phủ đầy tuyết.|NONE
+23-0179|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 8h về 18h, sắp mưa thì báo >> hạnh phúc|WEATHER_QUERY
+23-0180|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Gió thổi từ hướng Bắc.|NONE
+23-0181|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 8h về 17h30, sắp mưa thì báo >> khí hậu của ngày hôm nay thế nào|WEATHER_QUERY
+23-0182|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> Nếu mai trời mưa thì họ sẽ không đi.|NONE
+23-0183|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> hey ngoài trời quá nóng nhiệt độ chiều nay là bao nhiêu|WEATHER_QUERY
+23-0184|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> Tôi từng rất hay đi trượt tuyết vào mùa đông.|NONE
+23-0185|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 8h về 17h30, sắp mưa thì báo >> nhiệt độ bình thường|WEATHER_QUERY
+23-0186|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|mình đi làm 6h45 về 18h, sắp mưa thì báo >> Thành phố phủ đầy tuyết.|NONE
+23-0187|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 19h >> thời tiết trong tám ngày tới ở san antonio texas|WEATHER_QUERY
+23-0188|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Nhìn trời như kiểu sắp mưa rào rồi nhỉ.|NONE
+23-0189|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> trời sẽ có tuyết vào đêm nay phải không|WEATHER_QUERY
+23-0190|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 19h >> Họ nói là họ không cảm thấy lạnh lắm.|NONE
+23-0191|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> tôi có cần mang dù hôm nay|WEATHER_QUERY
+23-0192|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 8h và giờ về 18h >> Dù trời có mưa thì tôi vẫn sẽ đi đạp xe.|NONE
+23-0193|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> thời tiết đêm nay sẽ như thế nào|WEATHER_QUERY
+23-0194|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 19h >> Họ sẽ không đi nếu ngày mai trời mưa.|NONE
+23-0195|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 19h >> tôi có nên mặc áo ngắn tay không|WEATHER_QUERY
+23-0196|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Bọn họ nói rằng tụi mình sẽ gặp mưa to.|NONE
+23-0197|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> có phải đang mưa ở ngoài vũng tàu|WEATHER_QUERY
+23-0198|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> Trời cứ mưa rồi tạnh từ sáng tới giờ.|NONE
+23-0199|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 18h >> thời tiết hiện tại ở thủ dầu một thế nào|WEATHER_QUERY
+23-0200|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> Chúng tôi cần thêm mưa.|NONE
+23-0201|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> làm ơn tóm tắt thời tiết của tuần này cho tôi|WEATHER_QUERY
+23-0202|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h về 17h30, sắp mưa thì báo >> Trời hiện không mưa.|NONE
+23-0203|Khai báo giờ đi về|massive:weather_query|mở|câu thật|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> thời tiết lặng gió hôm nay phải không|WEATHER_QUERY
+23-0204|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 19h >> Lưng anh ấy bị cháy nắng vì ánh nắng mặt trời gay gắt.|NONE
+23-0205|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> thời tiết như thế nào|WEATHER_QUERY
+23-0206|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> Cơn mưa đã phá hỏng kế hoạch của chúng ta.|NONE
+23-0207|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 19h >> thời tiết như thế nào ở new york|WEATHER_QUERY
+23-0208|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> Hôm nay trời hơi lạnh.|NONE
+23-0209|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> ngoài trời ấm áp phải không|WEATHER_QUERY
+23-0210|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> Tuyết rơi trên những ngọn núi.|NONE
+23-0211|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> làm ơn bạn có thể kiểm tra thời tiết tại kansas hay không|WEATHER_QUERY
+23-0212|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|mình đi làm 7h về 19h, sắp mưa thì báo >> Dự kiến có mưa rào vào thứ Ba.|NONE
+23-0213|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 18h >> ngoài trời đang mưa phải không|WEATHER_QUERY
+23-0214|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 19h >> Trời mưa hằng ngày.|NONE
+23-0215|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|mình đi làm 8h về 18h, sắp mưa thì báo >> nhiệt độ ước tính buổi chiều nay là bao nhiêu|WEATHER_QUERY
+23-0216|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> Giống như mưa vậy.|NONE
+23-0217|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> thời tiết quê hương|WEATHER_QUERY
+23-0218|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> Trời rất nóng nên chúng ta không thể đi bộ lâu được.|NONE
+23-0219|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 18h >> chi tiết thời tiết hiện nay|WEATHER_QUERY
+23-0220|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> Mà này phòng này không có thiết bị làm lạnh nào cả, có mỗi quạt giấy à.|NONE
+23-0221|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> vui lòng cho tôi biết dự báo bảy ngày khu nhà tôi|WEATHER_QUERY
+23-0222|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h và giờ về 18h >> Khí hậu của đất nước này lạnh và khô.|NONE
+23-0223|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> olly thời tiết hiện tại như thế nào|WEATHER_QUERY
+23-0224|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> Ở đây vào mùa đông rất lạnh.|NONE
+23-0225|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> trời sẽ lạnh cóng cả đêm phải không|WEATHER_QUERY
+23-0226|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> Tuyết vào mùa hè thực sự là một điều bất ngờ.|NONE
+23-0227|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> hey google ngoài trời quá nóng nhiệt độ buổi chiều nay là bao nhiêu|WEATHER_QUERY
+23-0228|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Hôm nay mưa to thế này thì đất bở lắm đấy.|NONE
+23-0229|Khai báo giờ đi về|massive:weather_query|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> nhiệt độ buổi sáng ở new york như thế nào|WEATHER_QUERY
+23-0230|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Tối nay lạnh kinh khủng khiếp!|NONE
+23-0231|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|báo mưa trước giờ đi làm 7h và giờ về 18h >> tôi muốn biết thời tiết ở vũng tàu|WEATHER_QUERY
+23-0232|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> Vì gặp cơn mưa rào nên tôi đã bị ướt như chuột lột.|NONE
+23-0233|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 18h >> alexa tôi có cần dù hôm nay không|WEATHER_QUERY
+23-0234|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tôi nghĩ chiều hôm nay trời sẽ không mưa.|NONE
+23-0235|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> ngày mai trời có gió không|WEATHER_QUERY
+23-0236|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> Trời ở đây ít khi mưa.|NONE
+23-0237|Khai báo giờ đi về|massive:weather_query|mở|câu thật|mình đi làm 6h45 về 18h, sắp mưa thì báo >> cho tôi biết thời tiết ở đó|WEATHER_QUERY
+23-0238|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> Khí hậu ở Việt Nam là khí hậu nhiệt đới ẩm gió mùa, có mùa đông lạnh.|NONE
+23-0239|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 5 rưỡi chiều >> cho tôi biết nhiệt độ trong thành phố của chúng ta lúc mười hai giờ trưa là bao nhiêu|WEATHER_QUERY
+23-0240|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Tom hâm nóng một chút đồ thừa cho bữa tối.|NONE
+23-0241|Khai báo giờ đi về|massive:weather_query|mở|câu thật|6h45 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> trời sẽ không mưa đúng không|WEATHER_QUERY
+23-0242|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 18h >> Tôi ở lại trong nhà vì mưa.|NONE
+23-0243|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> cho tôi biết bản thời tiết của ngày mai|WEATHER_QUERY
+23-0244|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 19h >> Trời cũng đang mưa.|NONE
+23-0245|Khai báo giờ đi về|massive:weather_query|cất riêng|câu thật|mình đi làm 7h30 về 19h, sắp mưa thì báo >> báo cáo thời tiết hôm nay ở bangalore như thế nào|WEATHER_QUERY
+23-0246|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Trời mưa cả chiều.|NONE
+23-0247|Khai báo giờ đi về|massive:weather_query|mở|câu thật|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> trời quá nóng để mặc quần dài phải không|WEATHER_QUERY
+23-0248|Khai báo giờ đi về|tatoeba:mua|mở|câu thật|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> Bởi vì hôm qua trời rất lạnh, tôi ở trong nhà.|NONE
+23-0249|Khai báo giờ đi về|massive:weather_query|mở|câu thật|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> tôi nên mặc một cái váy hay một cái áo len hôm nay|WEATHER_QUERY
+23-0250|Khai báo giờ đi về|tatoeba:mua|cất riêng|câu thật|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Tháng hai là tháng lạnh nhất trong năm.|NONE
+23-0251|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> Em gái tôi bảo quản rất tốt mọi thứ mà cô có. >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-0252|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Tôi ra thành phố. >> bot ơi chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0253|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> Tôi là thành viên của câu lạc bộ Glee. >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0254|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|mình đi làm 6h45 về 18h, sắp mưa thì báo >> cách bôi đen dòng đã được xác định đủ điều kiện >> nhà ở Cầu Giấy, chỗ làm ở Đống Đa|RAIN_ALERT_SET home=Cầu Giấy work=Đống Đa
+23-0255|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Tôi mới chỉ đi bộ một kilomet rưỡi thì bắt đầu có sấm. >> mình đi xe buýt|RAIN_ALERT_SET vehicle=xe buýt
+23-0256|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|mình đi làm 8h về 19h, sắp mưa thì báo >> Chúng tôi chỉ có vừa đủ sống. >> ờ mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0257|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|không dấu|mình đi làm 8h về 19h, sắp mưa thì báo >> Tôi nhất thiết phải gặp anh ấy. >> mai nghi, khoi bao|RAIN_ALERT_SKIP date=2026-12-17
+23-0258|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> Giải thích cách dùng hàm glutPassiveMotionFunc trong thư viện đồ hoạ OpenGl >> thứ 2 tuần sau mình về trễ, 15h|RAIN_ALERT_ONCE date=2026-12-21 return=15:00
+23-0259|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> Tôi đang dạy tiếng Trung. >> à 7h mới đi|RAIN_ALERT_SET leave=07:00
+23-0260|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|viết tắt|mình đi làm 8h về 17h30, sắp mưa thì báo >> Bà ấy giận dữ vì tôi. >> chiều nay có mưa ko|WEATHER_QUERY part=afternoon
+23-0261|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> Anh ta đẩy qua tôi. >> báo cả nắng nóng luôn|ASK
+23-0262|Khai báo giờ đi về|tự soạn + wildchat|mở|không dấu|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> cách khắc phục khi bấm vào thẻ a nhảy quá mức khung hình >> tat cai nay di|RAIN_ALERT_OFF
+23-0263|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> Tom chẳng hiểu việc gì đang xảy ra cả. >> báo qua Zalo nhé|ASK reason=channel
+23-0264|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Anh ấy bị bắt buộc phải quay về Washington. >> don con luc 8h sang nua|RAIN_ALERT_ADD time=08:00
+23-0265|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> Tôi đi bơi sau khi thức dậy. >> báo trước 30 phút >> thôi 10 phút|RAIN_ALERT_SET before=10
+23-0266|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> np.cos trong python là gì >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0267|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau mình đi Đà Lạt, có mưa thì báo >> Tôi sẽ trở lại sớm >> đi đi bộ|RAIN_ALERT_SET vehicle=đi bộ
+23-0268|Đi xa|tự soạn + tatoeba|mở|không dấu|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> Tom phải ở chỗ nào đó gần đây. >> hoan sang ngay kia roi|RAIN_ALERT_SET date=2026-12-18
+23-0269|Đi xa|tự soạn + wildchat|mở|thêm từ đệm|ngày 30 mình đi Đà Lạt, có mưa thì báo >> hãy cho tôi xem một ví dụ >> à hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0270|Đi xa|tự soạn + tatoeba|mở|không dấu|thứ 7 này mình đi Đà Lạt, có mưa thì báo >> Tôi từng có vấn đề giống như vậy. >> doc duong thi sao|ASK
+23-0271|Đi xa|tự soạn + tatoeba|mở|không dấu|5/1 mình đi Đà Lạt, có mưa thì báo >> Anh ấy đang ở khách sạn. >> can mang gi|WEATHER_QUERY field=advice
+23-0272|Đi xa|tự soạn + tatoeba|mở|không dấu|ngày kia mình đi Đà Lạt, có mưa thì báo >> Cái đó thuộc về cô ấy. >> o do may do|WEATHER_QUERY field=temperature
+23-0273|Đi xa|tự soạn + wildchat|cất riêng|chuẩn|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> đầu tư vào quỹ đầu tư khởi nghiệp quốc gia vnsif an toàn và hiệu quả như thế nào? >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0274|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau mình đi Đà Lạt, có mưa thì báo >> Chị ấy quyết định thôi việc. >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0275|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau mình đi Đà Lạt, có mưa thì báo >> Tom đoán là Mary sẽ tới muộn. >> đi cùng Thảo|RAIN_ALERT_SET note=Thảo
+23-0276|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau mình đi Đà Lạt, có mưa thì báo >> Tôi là người duy nhất thực sự hiểu Tom. >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0277|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> nhiều hàm trong hàm nó sẽ hoạt động như thế nào trong javascrip >> mưa làm mình nhớ Sơn|NONE
+23-0278|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Tom bị hói đầu. >> mua ô 30 ngàn nha|EXPENSE_ADD amount=30000
+23-0279|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 6h45 về 18h, sắp mưa thì báo >> Cô ấy là cô dâu. >> đi taxi vì mưa hết 50k|EXPENSE_ADD amount=50000
+23-0280|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> Cô ấy chạy nhanh nhất lớp. >> mai 19h45 nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=19:45
+23-0281|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|mình đi làm 8h về 17h30, sắp mưa thì báo >> Bạn có biết iphone 13 không? >> uot het roi|NONE
+23-0282|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> Anh ấy khuyến khích tôi thử lại lần nữa. >> đi làm chán ghê|NONE
+23-0283|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> Cô ấy có một con búp bê đẹp. >> về tới nhà rồi|NONE
+23-0284|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> Tom chưa tới. >> trận mưa bàn thắng|NONE
+23-0285|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Kích thước hạt danh nghĩa là gì >> báo trước 20 phút|RAIN_ALERT_SET before=20
+23-0286|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Tôi biết ít nhiều về thư pháp. >> chi tu thu 2 toi thu 6|RAIN_ALERT_SET days=weekdays
+23-0287|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|8h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tom bảo tôi là anh ấy sẽ đến muộn. >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0288|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Anh ấy sợ bố mình. >> nhà ở Quận 7, chỗ làm ở Hải Châu|RAIN_ALERT_SET home=Quận 7 work=Hải Châu
+23-0289|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước khâu >> mình đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0290|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|6h45 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Tom biết là mọi người đang nhìn anh ta. >> mua nho thi thoi|RAIN_ALERT_SET min=moderate
+23-0291|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|không dấu|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Tom ngồi trên chiếc ghế bành rồi vắt chéo chân. >> mai nghi, khoi bao|RAIN_ALERT_SKIP date=2026-12-17
+23-0292|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Tom đang nuôi nhện. >> ngày 30 mình về trễ, 7h|RAIN_ALERT_ONCE date=2026-12-30 return=07:00
+23-0293|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> tại sao trọng âm từ provide là âm tiết thứ 2? >> à 8h mới đi|RAIN_ALERT_SET leave=08:00
+23-0294|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tôi biết cưỡi ngựa. >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0295|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Cô ấy cho rằng cô ấy đã bị cảm cúm. >> báo cả nắng nóng luôn|ASK
+23-0296|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tom đã khóc. >> tat cai nay di|RAIN_ALERT_OFF
+23-0297|Khai báo giờ đi về|tự soạn + wildchat|cất riêng|chuẩn|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> các cách trình bày thuật toán là gì >> báo qua Zalo nhé|ASK reason=channel
+23-0298|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Cái máy ảnh đó là cái nhỏ nhất. >> đón con lúc 8h sáng nữa nha|RAIN_ALERT_ADD time=08:00
+23-0299|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tôi có biết Boston. >> báo trước 5 phút >> thôi 15 phút|RAIN_ALERT_SET before=15
+23-0300|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tôi có nhiều bài tập phải làm. >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0301|Đi xa|tự soạn + tatoeba|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Tom bóp chặt miếng bọt biển. >> đi xe buýt|RAIN_ALERT_SET vehicle=xe buýt
+23-0302|Đi xa|tự soạn + tatoeba|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> Cái giường đó rất thoải mái. >> hoan sang ngay 30 roi|RAIN_ALERT_SET date=2026-12-30
+23-0303|Đi xa|tự soạn + tatoeba|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> Anh ấy đã làm theo ý kiến của cô ấy. >> huy chuyen roi|RAIN_ALERT_REMOVE
+23-0304|Đi xa|tự soạn + wildchat|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> bạn là ai >> doc duong thi sao|ASK
+23-0305|Đi xa|tự soạn + tatoeba|mở|thêm từ đệm|cuối tuần mình về quê, theo dõi mưa giúp >> Tôi có một câu hỏi dành cho bạn. >> này cần mang gì|WEATHER_QUERY field=advice
+23-0306|Đi xa|tự soạn + tatoeba|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> Anh ấy đã từng sống ở đây. >> o do may do|WEATHER_QUERY field=temperature
+23-0307|Đi xa|tự soạn + tatoeba|cất riêng|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Chúng tôi đã nhầm anh ấy với một người Mỹ. >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0308|Đi xa|tự soạn + wildchat|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> nêu cách tính năng suất lao động quý I >> bao tu toi hom truoc|RAIN_ALERT_SET before=evening
+23-0309|Đi xa|tự soạn + tatoeba|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> Cô ấy đã yêu tôi. >> di cung Thao|RAIN_ALERT_SET note=Thảo
+23-0310|Đi xa|tự soạn + tatoeba|mở|viết tắt|cuối tuần mình về quê, theo dõi mưa giúp >> Tôi phải đi vệ sinh. >> hôm đó dự báo sao r|WEATHER_QUERY date=same
+23-0311|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|mình đi làm 8h về 19h, sắp mưa thì báo >> Đó là tất cả! >> mua lam minh nho Tuan|NONE
+23-0312|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> vậy làm cách nào để có thể truy cập Chatgpt3.5 >> mua ô 100k|EXPENSE_ADD amount=100000
+23-0313|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> Tom thừa nhận rằng anh ấy hay khóc. >> đi taxi vì mưa hết 20k|EXPENSE_ADD amount=20000
+23-0314|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Cô ấy đến từ một vùng đất xa xôi. >> mai 9h30 nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=09:30
+23-0315|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mình đi làm 8h về 17h30, sắp mưa thì báo >> Tom nên ở đây. >> uot het roi|NONE
+23-0316|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> từ khóa tập chạy chỗ không bóng trong tiếng anh là gì >> đi làm chán ghê|NONE
+23-0317|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Nó là một chặng đường khá dài. >> ve toi nha roi|NONE
+23-0318|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> Tôi đã rất ngạc nhiên khi thấy một con sư tử trên đường phố. >> trận mưa bàn thắng|NONE
+23-0319|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> Tôi thấy rằng bạn cũng bướng bỉnh như tôi. >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-0320|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 18h >> làm thế nào để in ra ước của 1 số >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0321|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> Chúng ta cần phải nhanh lên. >> thứ 7 về lúc 12h nha|RAIN_ALERT_SET day=SA return=12:00
+23-0322|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> Đón nó/anh ấy! >> nhà ở Hà Đông, chỗ làm ở Hải Châu|RAIN_ALERT_SET home=Hà Đông work=Hải Châu
+23-0323|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> Tôi nghĩ tôi ổn. >> mình đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0324|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> bạn là model nào? >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0325|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> Họ biết họ đang bị theo dõi. >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0326|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> Cô ấy thích hát. >> thứ 6 mình về trễ, 15h|RAIN_ALERT_ONCE date=2026-12-18 return=15:00
+23-0327|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 19h >> Tôi giả vờ ngủ. >> à 8h mới đi|RAIN_ALERT_SET leave=08:00
+23-0328|Khai báo giờ đi về|tự soạn + wildchat|cất riêng|không dấu|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> hãy in ra code đã được sửa >> chieu nay co mua khong|WEATHER_QUERY part=afternoon
+23-0329|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 19h >> Tôi hứa với bạn >> báo cả nắng nóng luôn|ASK
+23-0330|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> Cô ấy đã thất bại. >> tat cai nay di|RAIN_ALERT_OFF
+23-0331|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> Tôi muốn đi Kyoto. >> báo qua Zalo nhé|ASK reason=channel
+23-0332|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 18h >> Hãy phân thích cho tôi về anh linh merlin prototype của tựa game fate/grand order >> đón con lúc 9 giờ tối nữa|RAIN_ALERT_ADD time=21:00
+23-0333|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|báo mưa trước giờ đi làm 7h30 và giờ về 19h >> Tom từ chối. >> báo trước 20 phút nhé >> thôi 30 phút|RAIN_ALERT_SET before=30
+23-0334|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> Họ đã đi bộ. >> dang cai the nao roi|RAIN_ALERT_STATUS
+23-0335|Đi xa|tự soạn + wildchat|mở|thêm từ đệm|mùng 1 tháng sau 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> iot là gì >> đi đi bộ nhá|RAIN_ALERT_SET vehicle=đi bộ
+23-0336|Đi xa|tự soạn + tatoeba|mở|chuẩn|ngày kia 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> Cô ấy đẹp như tranh ảnh. >> hoãn sang thứ 2 tuần sau rồi|RAIN_ALERT_SET date=2026-12-21
+23-0337|Đi xa|tự soạn + tatoeba|mở|chuẩn|5/1 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> Cái này đơn giản. >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0338|Đi xa|tự soạn + tatoeba|mở|thêm từ đệm|chủ nhật 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> Tom chơi đá bóng. >> ờ dọc đường thì sao|ASK
+23-0339|Đi xa|tự soạn + wildchat|mở|chuẩn|5/1 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> Bạn có thể vẽ tranh không? >> cần mang gì|WEATHER_QUERY field=advice
+23-0340|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> Chúng tôi sẽ chiến đấu. >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0341|Đi xa|tự soạn + tatoeba|cất riêng|chuẩn|ngày 30 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> Tom ghét chạy. >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0342|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 6 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> Mary có mái tóc vàng. >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0343|Đi xa|tự soạn + wildchat|mở|chuẩn|thứ 7 này 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> hãy khắc phục tất cả các lỗi liên quan à đưa ra đoạn mã đầy đủ >> đi cùng Hùng|RAIN_ALERT_SET note=Hùng
+23-0344|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 6 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> Tôi rất tò mò. >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0345|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> Tôi có laptop. >> mưa làm mình nhớ Lan|NONE
+23-0346|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> Tôi tin anh ấy. >> mua ô 45 nghìn|EXPENSE_ADD amount=45000
+23-0347|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> diễn tả cách ra đòn tấn công spell Thunderclap dnd >> đi taxi vì mưa hết 65k|EXPENSE_ADD amount=65000
+23-0348|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> Tôi thích cà phê nóng. >> mai 7h nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=07:00
+23-0349|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Tôi là hiệu trưởng. >> ướt hết rồi|NONE
+23-0350|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> Chúng tôi đã quen với cái lạnh rồi. >> đi làm chán ghê|NONE
+23-0351|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Đợi là gì >> ve toi nha roi|NONE
+23-0352|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> Tom là một chàng trai đa tài. >> trận mưa bàn thắng|NONE
+23-0353|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> Cô ấy đã trở thành trẻ mồ côi. >> báo trước 20 phút|RAIN_ALERT_SET before=20
+23-0354|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> Anh ấy đang tìm bút chì của mình. >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0355|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> cách dùng unset css >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0356|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|cảnh báo mưa giúp mình, đi 8h, về 19h >> Họ rời đi rồi. >> nha o Quan 7, cho lam o Binh Thanh|RAIN_ALERT_SET home=Quận 7 work=Bình Thạnh
+23-0357|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|cảnh báo mưa giúp mình, đi 6h45, về 19h >> Tom từng rất hào phóng. >> minh di xe buyt|RAIN_ALERT_SET vehicle=xe buýt
+23-0358|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 19h >> Tôi có một con chó nhỏ. >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0359|Khai báo giờ đi về|tự soạn + wildchat|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 18h >> làm thế nào để in ra số lượng ký tự có trong 1 sâu >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0360|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> Tôi muốn lấy lại lời tuyên bố của tôi. >> chủ nhật mình về trễ, 11h trưa|RAIN_ALERT_ONCE date=2026-12-20 return=11:00
+23-0361|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 18h >> Cô ấy đang thưởng ngoạn chuyến đi chơi. >> à 8h mới đi|RAIN_ALERT_SET leave=08:00
+23-0362|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 19h >> Tôi đã quen chị ấy ở Pháp. >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0363|Khai báo giờ đi về|tự soạn + wildchat|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> hãy tạo lớp librarymanagement >> à báo cả nắng nóng luôn|ASK
+23-0364|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|cảnh báo mưa giúp mình, đi 6h45, về 5 rưỡi chiều >> Nó đi về phía trường. >> tat cai nay di|RAIN_ALERT_OFF
+23-0365|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 6h45, về 18h >> Anh ấy chụp ảnh gia đình. >> báo qua Zalo nhé|ASK reason=channel
+23-0366|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> Anh ấy ở trên thuyền. >> đón con lúc 8h tối nữa|RAIN_ALERT_ADD time=20:00
+23-0367|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> rest api là gì >> báo trước 10 phút >> thôi 45 phút|RAIN_ALERT_SET before=45
+23-0368|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> Tom cho rất nhiều đường vào trà của mình. >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0369|Đi xa|tự soạn + tatoeba|mở|chuẩn|ngày kia mình đi Đà Lạt, có mưa thì báo >> Nó hối tiếc lỗi lầm của nó. >> đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-0370|Đi xa|tự soạn + wildchat|mở|chuẩn|thứ 6 mình đi Đà Lạt, có mưa thì báo >> kindleインディーズマンガ khác kindle印税 thế nào >> hoãn sang thứ 7 này rồi|RAIN_ALERT_SET date=2026-12-19
+23-0371|Đi xa|tự soạn + tatoeba|mở|chuẩn|ngày kia mình đi Đà Lạt, có mưa thì báo >> Tom còn chưa đáp ứng với thực tế. >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0372|Đi xa|tự soạn + tatoeba|mở|chuẩn|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> Tom là một người can đảm. >> dọc đường thì sao|ASK
+23-0373|Đi xa|tự soạn + tatoeba|mở|không dấu|mai mình đi Đà Lạt, có mưa thì báo >> Chúng tôi đã chờ đợi bấy lâu. >> can mang gi|WEATHER_QUERY field=advice
+23-0374|Đi xa|tự soạn + wildchat|mở|chuẩn|mai mình đi Đà Lạt, có mưa thì báo >> thuộc tính trong lớp java là gì >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0375|Đi xa|tự soạn + tatoeba|cất riêng|chuẩn|25/12 mình đi Đà Lạt, có mưa thì báo >> Tôi giả vờ rằng điều đó chẳng ảnh hưởng gì đến mình. >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0376|Đi xa|tự soạn + tatoeba|mở|không dấu|ngày 30 mình đi Đà Lạt, có mưa thì báo >> Tôi sắp lấy chồng. >> bao tu toi hom truoc|RAIN_ALERT_SET before=evening
+23-0377|Đi xa|tự soạn + tatoeba|mở|không dấu|chủ nhật mình đi Đà Lạt, có mưa thì báo >> Tôi sẽ gọi bạn ngay khi đến sân bay. >> di cung Nam|RAIN_ALERT_SET note=Nam
+23-0378|Đi xa|tự soạn + wildchat|mở|không dấu|thứ 6 mình đi Đà Lạt, có mưa thì báo >> shopify là gì >> hom do du bao sao roi|WEATHER_QUERY date=same
+23-0379|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Tôi lo lắng. >> mưa làm mk nhớ Tuấn|NONE
+23-0380|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> Tôi đồng ý với cậu là chúng ta nên thử lại lần nữa. >> mua ô 25k|EXPENSE_ADD amount=25000
+23-0381|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> Tôi thích chơi tennis. >> đi taxi vì mưa hết 70k|EXPENSE_ADD amount=70000
+23-0382|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|mình đi làm 6h45 về 18h, sắp mưa thì báo >> data base của bạn được cập nhật vào lúc nào >> mai 2h chiều nhắc đi làm sớm nhé|REMINDER_ADD date=2026-12-17 time=14:00
+23-0383|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Tôi đã nghĩ là bạn muốn tôi đưa cái đó cho bạn. >> ướt hết rồi|NONE
+23-0384|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Cái đó dùng tốt lắm. >> đi làm chán ghê|NONE
+23-0385|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|mình đi làm 6h45 về 18h, sắp mưa thì báo >> Cái tượng này là của bọn họ. >> này về tới nhà rồi|NONE
+23-0386|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đi làm 6h45 về 18h, sắp mưa thì báo >> Phép biện chứng duy vật trong triết học là gì >> trận mưa bàn thắng|NONE
+23-0387|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> Chúng ta phải sống cùng nhau. >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-0388|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> Tôi là người Hungary. >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0389|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> Tom nhìn đám sóc chơi đùa. >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0390|Khai báo giờ đi về|tự soạn + wildchat|mở|thêm từ đệm|mình đi làm 8h về 18h, sắp mưa thì báo >> nêu ví dụ về phương pháp lý thuyết của vật lý >> này nhà ở Quận 7, chỗ làm ở Hải Châu|RAIN_ALERT_SET home=Quận 7 work=Hải Châu
+23-0391|Khai báo giờ đi về|tự soạn + tatoeba|mở|viết tắt|mình đi làm 6h45 về 19h, sắp mưa thì báo >> Tôi ghét những cô gái mạnh mẽ. >> mk đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0392|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> Anh ấy buộc một bó củi. >> mua nho thi thoi|RAIN_ALERT_SET min=moderate
+23-0393|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> Tôi biết là Tom đến từ Boston rồi. >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0394|Khai báo giờ đi về|tự soạn + wildchat|mở|không dấu|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> cách kiếm 5 tỷ một ngày >> mai minh ve tre, 5h chieu|RAIN_ALERT_ONCE date=2026-12-17 return=17:00
+23-0395|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> Anh ấy đang bị cảm cúm. >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0396|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|viết tắt|mình đi làm 8h về 19h, sắp mưa thì báo >> Anh ấy và tôi đều là thành viên của câu lạc bộ đó. >> chiều nay có mưa ko|WEATHER_QUERY part=afternoon
+23-0397|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> Anh ấy dành rất nhiều thời gian với cô ấy. >> báo cả nắng nóng luôn|ASK
+23-0398|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> ý bạn nói là tôi sai >> tắt cái này đi|RAIN_ALERT_OFF
+23-0399|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> Tôi nghĩ là cả Tom lẫn Mary đều bận. >> báo qua Zalo nhé|ASK reason=channel
+23-0400|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> Tom đã ở trên thiên đường. >> đón con lúc 10 giờ kém 15 nữa|RAIN_ALERT_ADD time=09:45
+23-0401|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> Tôi đã trừng phạt Tom. >> báo trước 30 phút >> thoi 15 phut|RAIN_ALERT_SET before=15
+23-0402|Khai báo giờ đi về|tự soạn + wildchat|mở|viết tắt|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> trong bài này nhận tín hiệu ON OFF bằng cách nào >> đang cài thế nào r|RAIN_ALERT_STATUS
+23-0403|Đi xa|tự soạn + tatoeba|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Tôi muốn trở thành bạn của Tom. >> đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0404|Đi xa|tự soạn + tatoeba|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Tôi muốn mặc thử chiếc váy này. >> hoãn sang mai rồi|RAIN_ALERT_SET date=2026-12-17
+23-0405|Đi xa|tự soạn + wildchat|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> BẠN CÓ PHẢI CHAT GPT-4 KHÔNG? >> huy chuyen roi|RAIN_ALERT_REMOVE
+23-0406|Đi xa|tự soạn + tatoeba|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> Cô ấy đã thổ lộ bí mật cho anh ấy. >> doc duong thi sao|ASK
+23-0407|Đi xa|tự soạn + tatoeba|mở|viết tắt|cuối tuần mình về quê, theo dõi mưa giúp >> Đó là bài hát yêu thích của tôi. >> cần mang j|WEATHER_QUERY field=advice
+23-0408|Đi xa|tự soạn + tatoeba|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> Tom có một tuổi thơ lành mạnh. >> o do may do|WEATHER_QUERY field=temperature
+23-0409|Đi xa|tự soạn + wildchat|cất riêng|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> hi bạn hiểu tiếng việt chứ >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0410|Đi xa|tự soạn + tatoeba|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Chúng tôi gọi ngọn núi đó là Tsurugidake. >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0411|Đi xa|tự soạn + tatoeba|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Anh ấy là chủ quán rượu đó. >> đi cùng Hạnh|RAIN_ALERT_SET note=Hạnh
+23-0412|Đi xa|tự soạn + tatoeba|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> Cô ấy sống cùng với cha. >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0413|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> tôi muốn học cách đặt câu hỏi để phỏng vấn ứng viên, hướng dẫn tôi các nguồn học >> ờ mưa làm mình nhớ Hạnh|NONE
+23-0414|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> Anh ấy thích thạch rau câu. >> mua ô 25k|EXPENSE_ADD amount=25000
+23-0415|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 18h, sắp mưa thì báo >> Tom đã ở trong một khách sạn tốt. >> đi taxi vì mưa hết 35k|EXPENSE_ADD amount=35000
+23-0416|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> Anh ấy rất vui. >> mai 9 giờ tối nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=21:00
+23-0417|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> heavytail behaviors là gì >> ướt hết rồi|NONE
+23-0418|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> Tôi đã đi một mình vào trong khu rừng. >> đi làm chán ghê|NONE
+23-0419|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> Tom và Mary đã sớm nhận ra rằng họ chỉ có một mình. >> bot ơi về tới nhà rồi|NONE
+23-0420|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> Nó quá phức tạp đối với tôi. >> trận mưa bàn thắng|NONE
+23-0421|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> làm thế nào để biết 1 số là tích của nhiều giai thừa trong c++ ko tính giai thừa là 1 giai thừa >> báo trước 30 phút|RAIN_ALERT_SET before=30
+23-0422|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Đó đã là một bước lùi lớn. >> ừm chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0423|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Đó là khẩu hiệu của tôi. >> thu 7 ve luc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0424|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tôi đã cố gắng tóm lấy nó nhưng thằng bé quá nhanh. >> nha o Thu Duc, cho lam o Quan 7|RAIN_ALERT_SET home=Thủ Đức work=Quận 7
+23-0425|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Bạn có sợ vợ không >> mình đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0426|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tôi cần phải đến bệnh viện vì tôi bị gãy chân. >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0427|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tôi nghĩ chúng ta nên đến rạp chiếu phim CGV. >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0428|Khai báo giờ đi về|tự soạn + tatoeba|mở|viết tắt|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Đó quả là một bộ phim hay. >> ngày 30 mk về trễ, 6 rưỡi sáng|RAIN_ALERT_ONCE date=2026-12-30 return=06:30
+23-0429|Khai báo giờ đi về|tự soạn + wildchat|mở|chuẩn|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> Noise accumulation là gì trong thống kê? >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0430|Khai báo giờ đi về|tự soạn + tatoeba|cất riêng|chuẩn|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Tôi hiếm khi đi bộ đến nơi làm việc. >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0431|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> Mary là con gái út của Tom đấy. >> bao ca nang nong luon|ASK
+23-0432|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tôi lau cửa sổ. >> tắt cái này đi|RAIN_ALERT_OFF
+23-0433|Khai báo giờ đi về|tự soạn + wildchat|cất riêng|chuẩn|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> hãy giúp tôi đăng bài twitter tiếng việt chi tiết, kèm nhiều icon với chủ đề về con voi >> báo qua Zalo nhé|ASK reason=channel
+23-0434|Khai báo giờ đi về|tự soạn + tatoeba|mở|không dấu|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Tom cần đi khỏi sớm. >> don con luc 5h chieu nua|RAIN_ALERT_ADD time=17:00
+23-0435|Khai báo giờ đi về|tự soạn + tatoeba|mở|thêm từ đệm|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> Anh ấy đã đi theo chúng tôi. >> báo trước 20 phút nhe >> thôi 15 phút|RAIN_ALERT_SET before=15
+23-0436|Khai báo giờ đi về|tự soạn + tatoeba|mở|chuẩn|8h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> Chúng tôi có hai bụi cây mọc trong vườn của chúng tôi. >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0437|Đi xa|tự soạn + tatoeba|mở|chuẩn|mùng 1 tháng sau 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> Tom lúng túng. >> đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0438|Đi xa|tự soạn + tatoeba|mở|chuẩn|thứ 6 15h chạy xe đi Vũng Tàu, mưa thì báo >> Tôi đã tìm ra tại sao Tom lại muộn. >> hoãn sang ngày kia rồi|RAIN_ALERT_SET date=2026-12-18
+23-0439|Đi xa|tự soạn + tatoeba|mở|chuẩn|chủ nhật 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> Con đường bị ngập. >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0440|Đi xa|tự soạn + wildchat|mở|không dấu|thứ 2 tuần sau 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> phân tích insight của khách hàng về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> doc duong thi sao|ASK
+23-0441|Đi xa|tự soạn + tatoeba|mở|viết tắt|ngày kia 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> Họ phải đến đây ngay lập tức. >> cần mang j|WEATHER_QUERY field=advice
+23-0442|Đi xa|tự soạn + tatoeba|mở|chuẩn|5/1 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> Anh ấy rất lãng mạn. >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0443|Đi xa|tự soạn + tatoeba|cất riêng|chuẩn|thứ 6 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> Tôi đã thấy bạn vượt qua thử thách bằng quyết tâm cao độ. >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0444|Đi xa|tự soạn + wildchat|mở|chuẩn|thứ 7 này 15h chạy xe đi Vũng Tàu, mưa thì báo >> Giải thích câu lệnh credentials.NewStaticCredentials trong package sdk-for-go của AWS >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0445|Đi xa|tự soạn + tatoeba|mở|không dấu|mai 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> Họ đã hỗ trợ tôi. >> di cung Linh|RAIN_ALERT_SET note=Linh
+23-0446|Đi xa|tự soạn + tatoeba|mở|không dấu|mùng 1 tháng sau 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> Đó là một quốc gia nghèo. >> hom do du bao sao roi|WEATHER_QUERY date=same
+23-0447|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> Tom bị tiểu đường. >> mưa làm mình nhớ Sơn|NONE
+23-0448|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> tôi cần làm website để bán hàng, hãy hưỡng dẫn tôi >> mua ô 35k|EXPENSE_ADD amount=35000
+23-0449|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> Tom sống ở Australia. >> đi taxi vì mưa hết 70k|EXPENSE_ADD amount=70000
+23-0450|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> Nó cần thời gian. >> mai 9 giờ tối nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=21:00
+23-0451|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> báo trước 5 phút|RAIN_ALERT_SET before=5
+23-0452|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0453|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0454|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> nhà ở Ninh Kiều, chỗ làm ở Hà Đông|RAIN_ALERT_SET home=Ninh Kiều work=Hà Đông
+23-0455|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> mình đi xe máy nhe|RAIN_ALERT_SET vehicle=xe máy
+23-0456|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 17h30 >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0457|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0458|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 19h >> thứ 6 mình về trễ, 6 rưỡi sáng|RAIN_ALERT_ONCE date=2026-12-18 return=06:30
+23-0459|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> à 7h mới đi|RAIN_ALERT_SET leave=07:00
+23-0460|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> chieu nay co mua khong|WEATHER_QUERY part=afternoon
+23-0461|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> bao ca nang nong luon|ASK
+23-0462|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> tắt cái này đi|RAIN_ALERT_OFF
+23-0463|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 19h >> báo qua Zalo nhé|ASK reason=channel
+23-0464|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> đón con lúc 10 giờ kém 15 nữa|RAIN_ALERT_ADD time=09:45
+23-0465|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 7h và giờ về 19h >> báo trước 45 phút >> thoi 10 phut|RAIN_ALERT_SET before=10
+23-0466|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 7h30 và giờ về 19h >> ờ đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0467|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0468|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 19h >> ~bot báo: 30 phút nữa có mưa >> mưa to không|WEATHER_QUERY field=intensity
+23-0469|Vừa được báo|tự soạn|mở|viết tắt|báo mưa giúp mình, đi 7h30 về 19h >> ~bot báo: 30 phút nữa có mưa >> đi sớm hơn dc ko|WEATHER_QUERY field=dry_window
+23-0470|Vừa được báo|tự soạn|mở|viết tắt|báo mưa giúp mình, đi 6h45 về 19h >> ~bot báo: 30 phút nữa có mưa >> ở Hải Châu có mưa ko|WEATHER_QUERY place=Hải Châu
+23-0471|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 19h >> ~bot báo: 30 phút nữa có mưa >> cảm ơn|ACK
+23-0472|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu nhá|RAIN_ALERT_FEEDBACK wrong=true
+23-0473|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0474|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 18h >> ~bot báo: 30 phút nữa có mưa >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0475|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> nhắn cho Dũng giùm|ASK reason=send_message
+23-0476|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0477|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> 15 phút nữa nhắc mình lấy áo mưa nhá|REMINDER_ADD minutes=15
+23-0478|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> bao som hon chut|RAIN_ALERT_SET before=more
+23-0479|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 7h về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0480|Đi xa|tự soạn|mở|chuẩn|chủ nhật mình đi Đà Lạt, có mưa thì báo >> đi đi bộ|RAIN_ALERT_SET vehicle=đi bộ
+23-0481|Đi xa|tự soạn|mở|chuẩn|thứ 7 này mình đi Đà Lạt, có mưa thì báo >> hoãn sang mùng 1 tháng sau rồi|RAIN_ALERT_SET date=2027-01-01
+23-0482|Đi xa|tự soạn|mở|chuẩn|25/12 mình đi Đà Lạt, có mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0483|Đi xa|tự soạn|mở|thêm từ đệm|ngày 30 mình đi Đà Lạt, có mưa thì báo >> ừm dọc đường thì sao|ASK
+23-0484|Đi xa|tự soạn|mở|thêm từ đệm|5/1 mình đi Đà Lạt, có mưa thì báo >> bot ơi cần mang gì|WEATHER_QUERY field=advice
+23-0485|Đi xa|tự soạn|mở|thêm từ đệm|mai mình đi Đà Lạt, có mưa thì báo >> ờ ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0486|Đi xa|tự soạn|cất riêng|không dấu|thứ 7 này mình đi Đà Lạt, có mưa thì báo >> ve ngay hom sau|RAIN_ALERT_SET return_date=next_day
+23-0487|Đi xa|tự soạn|mở|chuẩn|thứ 6 mình đi Đà Lạt, có mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0488|Đi xa|tự soạn|mở|chuẩn|ngày 30 mình đi Đà Lạt, có mưa thì báo >> đi cùng Quân|RAIN_ALERT_SET note=Quân
+23-0489|Đi xa|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> ừm hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0490|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> mưa làm mình nhớ Thảo|NONE
+23-0491|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> mua ô 25k|EXPENSE_ADD amount=25000
+23-0492|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> đi taxi vì mưa hết 70k|EXPENSE_ADD amount=70000
+23-0493|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> mai 8h tối nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=20:00
+23-0494|Dễ nhầm|tự soạn|cất riêng|chuẩn|~bot báo: 30 phút nữa có mưa >> ướt hết rồi|NONE
+23-0495|Dễ nhầm|tự soạn|cất riêng|chuẩn|~bot báo: 30 phút nữa có mưa >> đi làm chán ghê|NONE
+23-0496|Dễ nhầm|tự soạn|cất riêng|chuẩn|~bot báo: 30 phút nữa có mưa >> về tới nhà rồi|NONE
+23-0497|Dễ nhầm|tự soạn|mở|không dấu|~bot báo: 30 phút nữa có mưa >> tran mua ban thang|NONE
+23-0498|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> bao truoc 30 phut|RAIN_ALERT_SET before=30
+23-0499|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 6h45, về 19h >> chi tu thu 2 toi thu 6|RAIN_ALERT_SET days=weekdays
+23-0500|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 18h >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0501|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 19h >> nhà ở Bình Thạnh, chỗ làm ở Ninh Kiều|RAIN_ALERT_SET home=Bình Thạnh work=Ninh Kiều
+23-0502|Khai báo giờ đi về|tự soạn|mở|viết tắt|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> mk đi xe buýt|RAIN_ALERT_SET vehicle=xe buýt
+23-0503|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0504|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 18h >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0505|Khai báo giờ đi về|tự soạn|mở|viết tắt|cảnh báo mưa giúp mình, đi 7h, về 19h >> thứ 6 mk về trễ, 11h trưa|RAIN_ALERT_ONCE date=2026-12-18 return=11:00
+23-0506|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 19h >> à 7h30 mới đi|RAIN_ALERT_SET leave=07:30
+23-0507|Khai báo giờ đi về|tự soạn|cất riêng|viết tắt|cảnh báo mưa giúp mình, đi 6h45, về 19h >> chiều nay có mưa ko|WEATHER_QUERY part=afternoon
+23-0508|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 6h45, về 19h >> ê báo cả nắng nóng luôn|ASK
+23-0509|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> tắt cái này đi|RAIN_ALERT_OFF
+23-0510|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> bao qua Zalo nhe|ASK reason=channel
+23-0511|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> don con luc 9h30 nua|RAIN_ALERT_ADD time=09:30
+23-0512|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> báo trước 20 phút >> thôi 5 phút|RAIN_ALERT_SET before=5
+23-0513|Khai báo giờ đi về|tự soạn|mở|viết tắt|cảnh báo mưa giúp mình, đi 7h, về 18h >> đang cài thế nào r|RAIN_ALERT_STATUS
+23-0514|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 18h có mưa ở Hải Châu >> à mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0515|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Cầu Giấy >> mưa to không|WEATHER_QUERY field=intensity
+23-0516|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Đống Đa >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0517|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Ninh Kiều >> ở Hà Đông có mưa không|WEATHER_QUERY place=Hà Đông
+23-0518|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Hà Đông >> cảm ơn|ACK
+23-0519|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Hà Đông >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0520|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Hải Châu >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0521|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Bình Thạnh >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0522|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Hải Châu >> nhắn cho Sơn giùm|ASK reason=send_message
+23-0523|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 18h có mưa ở Ninh Kiều >> mưa tới mấy giờ >> ừm mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0524|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Bình Thạnh >> 30 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=30
+23-0525|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 17h30 có mưa ở Hải Châu >> báo sớm hơn chút nghen|RAIN_ALERT_SET before=more
+23-0526|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Quận 7 >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0527|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi xe buýt|RAIN_ALERT_SET vehicle=xe buýt
+23-0528|Đi xa|tự soạn|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> hoan sang mung 1 thang sau roi|RAIN_ALERT_SET date=2027-01-01
+23-0529|Đi xa|tự soạn|mở|thêm từ đệm|cuối tuần mình về quê, theo dõi mưa giúp >> à hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0530|Đi xa|tự soạn|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> doc duong thi sao|ASK
+23-0531|Đi xa|tự soạn|mở|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> can mang gi|WEATHER_QUERY field=advice
+23-0532|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0533|Đi xa|tự soạn|cất riêng|không dấu|cuối tuần mình về quê, theo dõi mưa giúp >> ve ngay hom sau|RAIN_ALERT_SET return_date=next_day
+23-0534|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0535|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi cùng Khoa|RAIN_ALERT_SET note=Khoa
+23-0536|Đi xa|tự soạn|mở|viết tắt|cuối tuần mình về quê, theo dõi mưa giúp >> hôm đó dự báo sao r|WEATHER_QUERY date=same
+23-0537|Dễ nhầm|tự soạn|mở|viết tắt|~bot báo: 30 phút nữa có mưa >> mưa làm mk nhớ Bình|NONE
+23-0538|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mua ô 70k|EXPENSE_ADD amount=70000
+23-0539|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> đi taxi vì mưa hết 20k|EXPENSE_ADD amount=20000
+23-0540|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mai 5h chiều nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=17:00
+23-0541|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0542|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0543|Dễ nhầm|tự soạn|cất riêng|viết tắt|mình đi làm 6h45 về 19h, sắp mưa thì báo >> về tới nhà r|NONE
+23-0544|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0545|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> báo trước 20 phút|RAIN_ALERT_SET before=20
+23-0546|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0547|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0548|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> nhà ở Cầu Giấy, chỗ làm ở Bình Thạnh|RAIN_ALERT_SET home=Cầu Giấy work=Bình Thạnh
+23-0549|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h về 18h, sắp mưa thì báo >> mình đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0550|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0551|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0552|Khai báo giờ đi về|tự soạn|mở|không dấu|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> 5/1 minh ve tre, 2h chieu|RAIN_ALERT_ONCE date=2027-01-05 return=14:00
+23-0553|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> à 7h mới đi|RAIN_ALERT_SET leave=07:00
+23-0554|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0555|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> báo cả nắng nóng luôn|ASK
+23-0556|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> tắt cái này đi|RAIN_ALERT_OFF
+23-0557|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|mình đi làm 8h về 17h30, sắp mưa thì báo >> bao qua Zalo nhe|ASK reason=channel
+23-0558|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> đón con lúc 5h chiều nữa|RAIN_ALERT_ADD time=17:00
+23-0559|Khai báo giờ đi về|tự soạn|mở|không dấu|mình đi làm 7h30 về 18h, sắp mưa thì báo >> báo trước 45 phút >> thoi 30 phut|RAIN_ALERT_SET before=30
+23-0560|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0561|Vừa được báo|tự soạn|mở|không dấu|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> mua toi may gio|WEATHER_QUERY field=rain_end
+23-0562|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> mưa to không|WEATHER_QUERY field=intensity
+23-0563|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0564|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> ở Đống Đa có mưa không|WEATHER_QUERY place=Đống Đa
+23-0565|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> cảm ơn nha|ACK
+23-0566|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0567|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0568|Vừa được báo|tự soạn|mở|không dấu|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> hom nay dung bao nua|RAIN_ALERT_SKIP date=2026-12-16
+23-0569|Vừa được báo|tự soạn|mở|không dấu|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> nhan cho Dung gium|ASK reason=send_message
+23-0570|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> mưa tới mấy giờ >> ừm mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0571|Vừa được báo|tự soạn|mở|viết tắt|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> 45 phút nữa nhắc mk lấy áo mưa|REMINDER_ADD minutes=45
+23-0572|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0573|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0574|Đi xa|tự soạn|mở|chuẩn|25/12 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0575|Đi xa|tự soạn|mở|không dấu|ngày kia 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> hoan sang thu 7 nay roi|RAIN_ALERT_SET date=2026-12-19
+23-0576|Đi xa|tự soạn|mở|chuẩn|25/12 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0577|Đi xa|tự soạn|mở|thêm từ đệm|ngày 30 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> à dọc đường thì sao|ASK
+23-0578|Đi xa|tự soạn|mở|viết tắt|thứ 6 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> cần mang j|WEATHER_QUERY field=advice
+23-0579|Đi xa|tự soạn|mở|chuẩn|thứ 6 5h chiều chạy xe đi Vũng Tàu, mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0580|Đi xa|tự soạn|cất riêng|chuẩn|thứ 7 này 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0581|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0582|Đi xa|tự soạn|mở|chuẩn|ngày 30 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> đi cùng Khoa|RAIN_ALERT_SET note=Khoa
+23-0583|Đi xa|tự soạn|mở|thêm từ đệm|ngày 30 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> bot ơi hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0584|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đi làm 8h về 18h, sắp mưa thì báo >> ê mưa làm mình nhớ Vy|NONE
+23-0585|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> mua ô 80k|EXPENSE_ADD amount=80000
+23-0586|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> đi taxi vì mưa hết 65k|EXPENSE_ADD amount=65000
+23-0587|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> mai 15h nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=15:00
+23-0588|Dễ nhầm|tự soạn|cất riêng|viết tắt|mình đi làm 6h45 về 19h, sắp mưa thì báo >> ướt hết r|NONE
+23-0589|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> ê đi làm chán ghê|NONE
+23-0590|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> về tới nhà rồi|NONE
+23-0591|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0592|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> báo trước 20 phút|RAIN_ALERT_SET before=20
+23-0593|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0594|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0595|Khai báo giờ đi về|tự soạn|mở|chuẩn|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> nhà ở Đống Đa, chỗ làm ở Cầu Giấy|RAIN_ALERT_SET home=Đống Đa work=Cầu Giấy
+23-0596|Khai báo giờ đi về|tự soạn|mở|không dấu|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> minh di xe buyt|RAIN_ALERT_SET vehicle=xe buýt
+23-0597|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0598|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> mai nghi, khoi bao|RAIN_ALERT_SKIP date=2026-12-17
+23-0599|Khai báo giờ đi về|tự soạn|mở|không dấu|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> mai minh ve tre, 9 gio toi|RAIN_ALERT_ONCE date=2026-12-17 return=21:00
+23-0600|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0601|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|6h45 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0602|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> báo cả nắng nóng luôn|ASK
+23-0603|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> tắt cái này đi|RAIN_ALERT_OFF
+23-0604|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|6h45 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> bao qua Zalo nhe|ASK reason=channel
+23-0605|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> đón con lúc 10 giờ kém 15 nữa|RAIN_ALERT_ADD time=09:45
+23-0606|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> báo trước 45 phút >> thôi 15 phút nhá|RAIN_ALERT_SET before=15
+23-0607|Khai báo giờ đi về|tự soạn|mở|không dấu|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> dang cai the nao roi|RAIN_ALERT_STATUS
+23-0608|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> bot ơi mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0609|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> bot ơi mưa to không|WEATHER_QUERY field=intensity
+23-0610|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0611|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 19h >> ~bot báo: 30 phút nữa có mưa >> ở Bình Thạnh có mưa không|WEATHER_QUERY place=Bình Thạnh
+23-0612|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h về 18h >> ~bot báo: 30 phút nữa có mưa >> cam on|ACK
+23-0613|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 7h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0614|Vừa được báo|tự soạn|mở|viết tắt|báo mưa giúp mình, đi 6h45 về 18h >> ~bot báo: 30 phút nữa có mưa >> mưa r, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0615|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 18h có mưa ở Quận 7 >> hom nay dung bao nua|RAIN_ALERT_SKIP date=2026-12-16
+23-0616|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> nhắn cho Vy giùm|ASK reason=send_message
+23-0617|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 7h30 về 18h >> ~bot báo: 30 phút nữa có mưa >> này mưa tới mấy giờ >> mai thi sao|WEATHER_QUERY date=2026-12-17
+23-0618|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> 10 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=10
+23-0619|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0620|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0621|Đi xa|tự soạn|mở|chuẩn|ngày kia mình đi Đà Lạt, có mưa thì báo >> đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0622|Đi xa|tự soạn|mở|chuẩn|ngày 30 mình đi Đà Lạt, có mưa thì báo >> hoãn sang thứ 6 rồi|RAIN_ALERT_SET date=2026-12-18
+23-0623|Đi xa|tự soạn|mở|không dấu|chủ nhật mình đi Đà Lạt, có mưa thì báo >> huy chuyen roi|RAIN_ALERT_REMOVE
+23-0624|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> dọc đường thì sao|ASK
+23-0625|Đi xa|tự soạn|mở|viết tắt|thứ 2 tuần sau mình đi Đà Lạt, có mưa thì báo >> cần mang j|WEATHER_QUERY field=advice
+23-0626|Đi xa|tự soạn|mở|không dấu|25/12 mình đi Đà Lạt, có mưa thì báo >> o do may do|WEATHER_QUERY field=temperature
+23-0627|Đi xa|tự soạn|cất riêng|chuẩn|thứ 7 này 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0628|Đi xa|tự soạn|mở|không dấu|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> bao tu toi hom truoc|RAIN_ALERT_SET before=evening
+23-0629|Đi xa|tự soạn|mở|chuẩn|ngày kia mình đi Đà Lạt, có mưa thì báo >> đi cùng Dũng|RAIN_ALERT_SET note=Dũng
+23-0630|Đi xa|tự soạn|mở|thêm từ đệm|mai mình đi Đà Lạt, có mưa thì báo >> ờ hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0631|Dễ nhầm|tự soạn|mở|viết tắt|~bot báo: 30 phút nữa có mưa >> mưa làm mk nhớ Nam|NONE
+23-0632|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mua ô 45 nghìn|EXPENSE_ADD amount=45000
+23-0633|Dễ nhầm|tự soạn|mở|thêm từ đệm|~bot báo: 30 phút nữa có mưa >> đi taxi vì mưa hết 70k nhé|EXPENSE_ADD amount=70000
+23-0634|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mai 7h nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=07:00
+23-0635|Dễ nhầm|tự soạn|cất riêng|viết tắt|mình đi làm 7h30 về 19h, sắp mưa thì báo >> ướt hết r|NONE
+23-0636|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0637|Dễ nhầm|tự soạn|cất riêng|viết tắt|mình đi làm 7h về 19h, sắp mưa thì báo >> về tới nhà r|NONE
+23-0638|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đi làm 8h về 19h, sắp mưa thì báo >> này trận mưa bàn thắng|NONE
+23-0639|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 8h và giờ về 18h >> báo trước 10 phút nhé|RAIN_ALERT_SET before=10
+23-0640|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 17h30 >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0641|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 7h và giờ về 5 rưỡi chiều >> thứ 7 về lúc 12h nhé|RAIN_ALERT_SET day=SA return=12:00
+23-0642|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> nha o Ninh Kieu, cho lam o Dong Da|RAIN_ALERT_SET home=Ninh Kiều work=Đống Đa
+23-0643|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 18h >> mình đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0644|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0645|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 18h >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0646|Khai báo giờ đi về|tự soạn|mở|viết tắt|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> mai mk về trễ, 8h sáng|RAIN_ALERT_ONCE date=2026-12-17 return=08:00
+23-0647|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> à 7h mới đi|RAIN_ALERT_SET leave=07:00
+23-0648|Khai báo giờ đi về|tự soạn|cất riêng|thêm từ đệm|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> bot ơi chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0649|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> báo cả nắng nóng luôn|ASK
+23-0650|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> tắt cái này đi|RAIN_ALERT_OFF
+23-0651|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> báo qua Zalo nhé|ASK reason=channel
+23-0652|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 19h >> đón con lúc 8h sáng nữa|RAIN_ALERT_ADD time=08:00
+23-0653|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> báo trước 20 phút >> thôi 45 phút nha|RAIN_ALERT_SET before=45
+23-0654|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> dang cai the nao roi|RAIN_ALERT_STATUS
+23-0655|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 18h có mưa ở Quận 7 >> bot ơi mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0656|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Cầu Giấy >> mưa to không|WEATHER_QUERY field=intensity
+23-0657|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Thủ Đức >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0658|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Hà Đông >> ở Đống Đa có mưa không|WEATHER_QUERY place=Đống Đa
+23-0659|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 17h30 có mưa ở Ninh Kiều >> cảm ơn nhé|ACK
+23-0660|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Hải Châu >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0661|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Quận 7 >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0662|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Cầu Giấy >> hôm nay đừng báo nữa nhá|RAIN_ALERT_SKIP date=2026-12-16
+23-0663|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Cầu Giấy >> nhắn cho Vy giùm|ASK reason=send_message
+23-0664|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Hà Đông >> mưa tới mấy giờ >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0665|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Cầu Giấy >> 10 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=10
+23-0666|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Ninh Kiều >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0667|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Bình Thạnh >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0668|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi đi bộ|RAIN_ALERT_SET vehicle=đi bộ
+23-0669|Đi xa|tự soạn|mở|chuẩn|ngày 30 15h chạy xe đi Vũng Tàu, mưa thì báo >> hoãn sang 25/12 rồi|RAIN_ALERT_SET date=2026-12-25
+23-0670|Đi xa|tự soạn|mở|viết tắt|thứ 6 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> hủy chuyến r|RAIN_ALERT_REMOVE
+23-0671|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> dọc đường thì sao|ASK
+23-0672|Đi xa|tự soạn|mở|không dấu|thứ 6 7h chạy xe đi Vũng Tàu, mưa thì báo >> can mang gi|WEATHER_QUERY field=advice
+23-0673|Đi xa|tự soạn|mở|không dấu|5/1 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> o do may do|WEATHER_QUERY field=temperature
+23-0674|Đi xa|tự soạn|cất riêng|chuẩn|ngày 30 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0675|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0676|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi cùng Sơn|RAIN_ALERT_SET note=Sơn
+23-0677|Đi xa|tự soạn|mở|không dấu|ngày 30 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> hom do du bao sao roi|WEATHER_QUERY date=same
+23-0678|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 6h45 về 18h, sắp mưa thì báo >> mua lam minh nho Vy|NONE
+23-0679|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> mua ô 80k|EXPENSE_ADD amount=80000
+23-0680|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> đi taxi vì mưa hết 20k|EXPENSE_ADD amount=20000
+23-0681|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> mai 2h chiều nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=14:00
+23-0682|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0683|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0684|Dễ nhầm|tự soạn|cất riêng|viết tắt|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> về tới nhà r|NONE
+23-0685|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 6h45 về 19h, sắp mưa thì báo >> tran mua ban thang|NONE
+23-0686|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 7h, về 18h >> ờ báo trước 5 phút|RAIN_ALERT_SET before=5
+23-0687|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> chi tu thu 2 toi thu 6|RAIN_ALERT_SET days=weekdays
+23-0688|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> thu 7 ve luc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0689|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> nhà ở Thủ Đức, chỗ làm ở Hà Đông|RAIN_ALERT_SET home=Thủ Đức work=Hà Đông
+23-0690|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> mình đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-0691|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 18h >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0692|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0693|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> ngày 30 mình về trễ, 7h|RAIN_ALERT_ONCE date=2026-12-30 return=07:00
+23-0694|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0695|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0696|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> báo cả nắng nóng luôn|ASK
+23-0697|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 18h >> tắt cái này đi|RAIN_ALERT_OFF
+23-0698|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> báo qua Zalo nhé|ASK reason=channel
+23-0699|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> đón con lúc 9h30 nữa nha|RAIN_ALERT_ADD time=09:30
+23-0700|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> báo trước 5 phút >> thôi 15 phút|RAIN_ALERT_SET before=15
+23-0701|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> này đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0702|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0703|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 6h45 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> ê mưa to không|WEATHER_QUERY field=intensity
+23-0704|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 18h >> ~bot báo: 30 phút nữa có mưa >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0705|Vừa được báo|tự soạn|mở|không dấu|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> o Quan 7 co mua khong|WEATHER_QUERY place=Quận 7
+23-0706|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> cảm ơn|ACK
+23-0707|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 6h45 về 18h >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0708|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 6h45 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> ờ mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0709|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> hom nay dung bao nua|RAIN_ALERT_SKIP date=2026-12-16
+23-0710|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> nhắn cho Phong giùm|ASK reason=send_message
+23-0711|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h30 về 19h >> ~bot báo: 30 phút nữa có mưa >> mua toi may gio >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0712|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> 20 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=20
+23-0713|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> bao som hon chut|RAIN_ALERT_SET before=more
+23-0714|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Cầu Giấy >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0715|Đi xa|tự soạn|mở|không dấu|5/1 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> di xe may|RAIN_ALERT_SET vehicle=xe máy
+23-0716|Đi xa|tự soạn|mở|chuẩn|5/1 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> hoãn sang thứ 6 rồi|RAIN_ALERT_SET date=2026-12-18
+23-0717|Đi xa|tự soạn|mở|chuẩn|thứ 6 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0718|Đi xa|tự soạn|mở|thêm từ đệm|thứ 2 tuần sau 5h chiều chạy xe đi Vũng Tàu, mưa thì báo >> à dọc đường thì sao|ASK
+23-0719|Đi xa|tự soạn|mở|chuẩn|5/1 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> cần mang gì|WEATHER_QUERY field=advice
+23-0720|Đi xa|tự soạn|mở|chuẩn|thứ 7 này 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0721|Đi xa|tự soạn|cất riêng|thêm từ đệm|5/1 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau nha|RAIN_ALERT_SET return_date=next_day
+23-0722|Đi xa|tự soạn|mở|không dấu|ngày kia 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> bao tu toi hom truoc|RAIN_ALERT_SET before=evening
+23-0723|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> đi cùng Trang|RAIN_ALERT_SET note=Trang
+23-0724|Đi xa|tự soạn|mở|chuẩn|ngày 30 7h chạy xe đi Vũng Tàu, mưa thì báo >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0725|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mưa làm mình nhớ Lan|NONE
+23-0726|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 7h về 17h30, sắp mưa thì báo >> mua o 70k|EXPENSE_ADD amount=70000
+23-0727|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> đi taxi vì mưa hết 80k|EXPENSE_ADD amount=80000
+23-0728|Dễ nhầm|tự soạn|mở|thêm từ đệm|~bot báo: 30 phút nữa có mưa >> mai 9 giờ tối nhắc đi làm sớm nha|REMINDER_ADD date=2026-12-17 time=21:00
+23-0729|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0730|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0731|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> về tới nhà rồi|NONE
+23-0732|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0733|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> báo trước 20 phút|RAIN_ALERT_SET before=20
+23-0734|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0735|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0736|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> nhà ở Bình Thạnh, chỗ làm ở Thủ Đức|RAIN_ALERT_SET home=Bình Thạnh work=Thủ Đức
+23-0737|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> mình đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-0738|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0739|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0740|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|mình đi làm 6h45 về 18h, sắp mưa thì báo >> ngày kia mình về trễ, 6 rưỡi sáng nhe|RAIN_ALERT_ONCE date=2026-12-18 return=06:30
+23-0741|Khai báo giờ đi về|tự soạn|mở|không dấu|mình đi làm 8h về 18h, sắp mưa thì báo >> a 7h30 moi di|RAIN_ALERT_SET leave=07:30
+23-0742|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0743|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> báo cả nắng nóng luôn|ASK
+23-0744|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> tắt cái này đi|RAIN_ALERT_OFF
+23-0745|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 7h về 18h, sắp mưa thì báo >> báo qua Zalo nhé|ASK reason=channel
+23-0746|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> đón con lúc 15h nữa|RAIN_ALERT_ADD time=15:00
+23-0747|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> báo trước 45 phút >> thôi 20 phút|RAIN_ALERT_SET before=20
+23-0748|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0749|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0750|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> mưa to không|WEATHER_QUERY field=intensity
+23-0751|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0752|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> ở Bình Thạnh có mưa không|WEATHER_QUERY place=Bình Thạnh
+23-0753|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Cầu Giấy >> cảm ơn|ACK
+23-0754|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Thủ Đức >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0755|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0756|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0757|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 18h >> ~bot báo: 30 phút nữa có mưa >> nhắn cho Ngọc giùm|ASK reason=send_message
+23-0758|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> à mưa tới mấy giờ >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0759|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> này 15 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=15
+23-0760|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 19h >> ~bot báo: 30 phút nữa có mưa >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0761|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 7h về 18h >> ~bot báo: 30 phút nữa có mưa >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0762|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0763|Đi xa|tự soạn|mở|thêm từ đệm|ngày kia mình đi Đà Lạt, có mưa thì báo >> bot ơi hoãn sang thứ 7 này rồi|RAIN_ALERT_SET date=2026-12-19
+23-0764|Đi xa|tự soạn|mở|chuẩn|ngày 30 mình đi Đà Lạt, có mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0765|Đi xa|tự soạn|mở|chuẩn|thứ 6 mình đi Đà Lạt, có mưa thì báo >> dọc đường thì sao|ASK
+23-0766|Đi xa|tự soạn|mở|chuẩn|ngày 30 mình đi Đà Lạt, có mưa thì báo >> cần mang gì|WEATHER_QUERY field=advice
+23-0767|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau mình đi Đà Lạt, có mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0768|Đi xa|tự soạn|cất riêng|chuẩn|ngày 30 mình đi Đà Lạt, có mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0769|Đi xa|tự soạn|mở|chuẩn|thứ 7 này 5h chiều chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0770|Đi xa|tự soạn|mở|chuẩn|5/1 mình đi Đà Lạt, có mưa thì báo >> đi cùng Thảo|RAIN_ALERT_SET note=Thảo
+23-0771|Đi xa|tự soạn|mở|chuẩn|chủ nhật mình đi Đà Lạt, có mưa thì báo >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0772|Dễ nhầm|tự soạn|mở|viết tắt|mình đi làm 8h về 18h, sắp mưa thì báo >> mưa làm mk nhớ Mai|NONE
+23-0773|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> mua ô 70k|EXPENSE_ADD amount=70000
+23-0774|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> đi taxi vì mưa hết 80k|EXPENSE_ADD amount=80000
+23-0775|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> mai 8h sáng nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=08:00
+23-0776|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0777|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0778|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> về tới nhà rồi|NONE
+23-0779|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0780|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-0781|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0782|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> à thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0783|Khai báo giờ đi về|tự soạn|mở|chuẩn|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> nhà ở Hải Châu, chỗ làm ở Cầu Giấy|RAIN_ALERT_SET home=Hải Châu work=Cầu Giấy
+23-0784|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> mình đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-0785|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0786|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|7h30 ra khỏi nhà, 18h về, mưa thì báo trước nhé >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0787|Khai báo giờ đi về|tự soạn|mở|chuẩn|6h45 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> thứ 6 mình về trễ, 2h chiều|RAIN_ALERT_ONCE date=2026-12-18 return=14:00
+23-0788|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> à 7h mới đi|RAIN_ALERT_SET leave=07:00
+23-0789|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0790|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> báo cả nắng nóng luôn|ASK
+23-0791|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> tắt cái này đi|RAIN_ALERT_OFF
+23-0792|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|7h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> báo qua Zalo nhé|ASK reason=channel
+23-0793|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> đón con lúc 9h30 nữa|RAIN_ALERT_ADD time=09:30
+23-0794|Khai báo giờ đi về|tự soạn|mở|chuẩn|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> báo trước 15 phút >> thôi 30 phút|RAIN_ALERT_SET before=30
+23-0795|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0796|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Bình Thạnh >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0797|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Bình Thạnh >> mưa to không|WEATHER_QUERY field=intensity
+23-0798|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Hà Đông >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0799|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Hải Châu >> ở Quận 7 có mưa không|WEATHER_QUERY place=Quận 7
+23-0800|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> cảm ơn|ACK
+23-0801|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|~bot báo: chiều nay khoảng 17h30 có mưa ở Quận 7 >> có thấy mưa đâu nhé|RAIN_ALERT_FEEDBACK wrong=true
+23-0802|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Hà Đông >> mua roi, bao tre qua|RAIN_ALERT_FEEDBACK late=true
+23-0803|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Thủ Đức >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0804|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 19h có mưa ở Bình Thạnh >> bot ơi nhắn cho Thảo giùm|ASK reason=send_message
+23-0805|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Ninh Kiều >> mua toi may gio >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0806|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 17h30 có mưa ở Đống Đa >> 45 phut nua nhac minh lay ao mua|REMINDER_ADD minutes=45
+23-0807|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Bình Thạnh >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0808|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Bình Thạnh >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0809|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0810|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> hoãn sang chủ nhật rồi|RAIN_ALERT_SET date=2026-12-20
+23-0811|Đi xa|tự soạn|mở|chuẩn|thứ 7 này 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0812|Đi xa|tự soạn|mở|chuẩn|thứ 7 này 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> dọc đường thì sao|ASK
+23-0813|Đi xa|tự soạn|mở|chuẩn|thứ 7 này 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> cần mang gì|WEATHER_QUERY field=advice
+23-0814|Đi xa|tự soạn|mở|thêm từ đệm|ngày kia 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> ừm ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0815|Đi xa|tự soạn|cất riêng|chuẩn|5/1 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0816|Đi xa|tự soạn|mở|không dấu|thứ 7 này 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> bao tu toi hom truoc|RAIN_ALERT_SET before=evening
+23-0817|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi cùng Lan|RAIN_ALERT_SET note=Lan
+23-0818|Đi xa|tự soạn|mở|thêm từ đệm|ngày kia 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> ừm hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0819|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mưa làm mình nhớ Hạnh|NONE
+23-0820|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mua ô 65k|EXPENSE_ADD amount=65000
+23-0821|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> đi taxi vì mưa hết 30 ngàn|EXPENSE_ADD amount=30000
+23-0822|Dễ nhầm|tự soạn|mở|không dấu|~bot báo: 30 phút nữa có mưa >> mai 15h nhac di lam som|REMINDER_ADD date=2026-12-17 time=15:00
+23-0823|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> uot het roi|NONE
+23-0824|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0825|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> về tới nhà rồi|NONE
+23-0826|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0827|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 18h >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-0828|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 19h >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0829|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0830|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> nhà ở Đống Đa, chỗ làm ở Hải Châu|RAIN_ALERT_SET home=Đống Đa work=Hải Châu
+23-0831|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 18h >> mình đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0832|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0833|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> mai nghi, khoi bao|RAIN_ALERT_SKIP date=2026-12-17
+23-0834|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> ngày kia mình về trễ, 8h tối|RAIN_ALERT_ONCE date=2026-12-18 return=20:00
+23-0835|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0836|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0837|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> báo cả nắng nóng luôn|ASK
+23-0838|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> ừm tắt cái này đi|RAIN_ALERT_OFF
+23-0839|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|báo mưa trước giờ đi làm 7h30 và giờ về 5 rưỡi chiều >> bao qua Zalo nhe|ASK reason=channel
+23-0840|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 5 rưỡi chiều >> đón con lúc 15h nữa|RAIN_ALERT_ADD time=15:00
+23-0841|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 7h và giờ về 18h >> báo trước 15 phút >> thoi 10 phut|RAIN_ALERT_SET before=10
+23-0842|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h30 và giờ về 17h30 >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0843|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0844|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Đống Đa >> mưa to không|WEATHER_QUERY field=intensity
+23-0845|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0846|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 6h45 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> o Thu Duc co mua khong|WEATHER_QUERY place=Thủ Đức
+23-0847|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> cảm ơn|ACK
+23-0848|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Thủ Đức >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0849|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Ninh Kiều >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0850|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0851|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> nhắn cho Tuấn giùm|ASK reason=send_message
+23-0852|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ >> mai thi sao|WEATHER_QUERY date=2026-12-17
+23-0853|Vừa được báo|tự soạn|mở|viết tắt|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> 10 phút nữa nhắc mk lấy áo mưa|REMINDER_ADD minutes=10
+23-0854|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Hà Đông >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0855|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Quận 7 >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0856|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> đi xe đạp|RAIN_ALERT_SET vehicle=xe đạp
+23-0857|Đi xa|tự soạn|mở|thêm từ đệm|thứ 6 5h chiều chạy xe đi Vũng Tàu, mưa thì báo >> bot ơi hoãn sang mùng 1 tháng sau rồi|RAIN_ALERT_SET date=2027-01-01
+23-0858|Đi xa|tự soạn|mở|thêm từ đệm|ngày 30 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> à hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0859|Đi xa|tự soạn|mở|không dấu|5/1 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> doc duong thi sao|ASK
+23-0860|Đi xa|tự soạn|mở|viết tắt|5/1 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> cần mang j|WEATHER_QUERY field=advice
+23-0861|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0862|Đi xa|tự soạn|cất riêng|chuẩn|ngày kia 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-0863|Đi xa|tự soạn|mở|chuẩn|25/12 7h chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0864|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau 7h chạy xe đi Vũng Tàu, mưa thì báo >> đi cùng Linh|RAIN_ALERT_SET note=Linh
+23-0865|Đi xa|tự soạn|mở|không dấu|5/1 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> hom do du bao sao roi|WEATHER_QUERY date=same
+23-0866|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> mưa làm mình nhớ Khoa|NONE
+23-0867|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 7h về 19h, sắp mưa thì báo >> mua o 45 nghin|EXPENSE_ADD amount=45000
+23-0868|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> di taxi vi mua het 25k|EXPENSE_ADD amount=25000
+23-0869|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 6h45 về 19h, sắp mưa thì báo >> mai 5h chieu nhac di lam som|REMINDER_ADD date=2026-12-17 time=17:00
+23-0870|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0871|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> di lam chan ghe|NONE
+23-0872|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đi làm 7h30 về 18h, sắp mưa thì báo >> ve toi nha roi|NONE
+23-0873|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0874|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 6h45, về 19h >> báo trước 5 phút|RAIN_ALERT_SET before=5
+23-0875|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0876|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 19h >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0877|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> nhà ở Hà Đông, chỗ làm ở Cầu Giấy|RAIN_ALERT_SET home=Hà Đông work=Cầu Giấy
+23-0878|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 6h45, về 5 rưỡi chiều >> ê mình đi đi bộ|RAIN_ALERT_SET vehicle=đi bộ
+23-0879|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> mua nho thi thoi|RAIN_ALERT_SET min=moderate
+23-0880|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|mình đi làm 6h45 về 18h, sắp mưa thì báo >> mai nghi, khoi bao|RAIN_ALERT_SKIP date=2026-12-17
+23-0881|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 19h >> 25/12 mình về trễ, 10 giờ kém 15|RAIN_ALERT_ONCE date=2026-12-25 return=09:45
+23-0882|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 19h >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0883|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0884|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> báo cả nắng nóng luôn|ASK
+23-0885|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 8h, về 19h >> à tắt cái này đi|RAIN_ALERT_OFF
+23-0886|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 18h >> báo qua Zalo nhé|ASK reason=channel
+23-0887|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> đón con lúc 8h sáng nữa nhe|RAIN_ALERT_ADD time=08:00
+23-0888|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> bao truoc 20 phut >> thôi 30 phút|RAIN_ALERT_SET before=30
+23-0889|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 18h >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0890|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Ninh Kiều >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0891|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 18h có mưa ở Quận 7 >> bot ơi mưa to không|WEATHER_QUERY field=intensity
+23-0892|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> di som hon duoc khong|WEATHER_QUERY field=dry_window
+23-0893|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> ở Đống Đa có mưa không|WEATHER_QUERY place=Đống Đa
+23-0894|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Bình Thạnh >> cảm ơn|ACK
+23-0895|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0896|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0897|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Quận 7 >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0898|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> ờ nhắn cho Vy giùm|ASK reason=send_message
+23-0899|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h về 18h >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ >> mai thi sao|WEATHER_QUERY date=2026-12-17
+23-0900|Vừa được báo|tự soạn|mở|viết tắt|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> 5 phút nữa nhắc mk lấy áo mưa|REMINDER_ADD minutes=5
+23-0901|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Hải Châu >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-0902|Vừa được báo|tự soạn|cất riêng|không dấu|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> tanh thi bao nhe|RAIN_ALERT_ADD when=stop
+23-0903|Đi xa|tự soạn|mở|chuẩn|ngày kia mình đi Đà Lạt, có mưa thì báo >> đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0904|Đi xa|tự soạn|mở|chuẩn|5/1 mình đi Đà Lạt, có mưa thì báo >> hoãn sang thứ 2 tuần sau rồi|RAIN_ALERT_SET date=2026-12-21
+23-0905|Đi xa|tự soạn|mở|chuẩn|25/12 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0906|Đi xa|tự soạn|mở|chuẩn|5/1 mình đi Đà Lạt, có mưa thì báo >> dọc đường thì sao|ASK
+23-0907|Đi xa|tự soạn|mở|không dấu|ngày kia mình đi Đà Lạt, có mưa thì báo >> can mang gi|WEATHER_QUERY field=advice
+23-0908|Đi xa|tự soạn|mở|thêm từ đệm|chủ nhật mình đi Đà Lạt, có mưa thì báo >> bot ơi ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0909|Đi xa|tự soạn|cất riêng|không dấu|5/1 mình đi Đà Lạt, có mưa thì báo >> ve ngay hom sau|RAIN_ALERT_SET return_date=next_day
+23-0910|Đi xa|tự soạn|mở|chuẩn|5/1 mình đi Đà Lạt, có mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0911|Đi xa|tự soạn|mở|chuẩn|thứ 7 này mình đi Đà Lạt, có mưa thì báo >> đi cùng Khoa|RAIN_ALERT_SET note=Khoa
+23-0912|Đi xa|tự soạn|mở|viết tắt|ngày 30 mình đi Đà Lạt, có mưa thì báo >> hôm đó dự báo sao r|WEATHER_QUERY date=same
+23-0913|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mưa làm mình nhớ Quân|NONE
+23-0914|Dễ nhầm|tự soạn|mở|không dấu|~bot báo: 30 phút nữa có mưa >> mua o 25k|EXPENSE_ADD amount=25000
+23-0915|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> đi taxi vì mưa hết 50k|EXPENSE_ADD amount=50000
+23-0916|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mai 11h trưa nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=11:00
+23-0917|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0918|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đi làm 7h30 về 18h, sắp mưa thì báo >> à đi làm chán ghê|NONE
+23-0919|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> về tới nhà rồi|NONE
+23-0920|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0921|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> báo trước 5 phút|RAIN_ALERT_SET before=5
+23-0922|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|mình đi làm 7h về 17h30, sắp mưa thì báo >> ừm chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0923|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0924|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> nhà ở Ninh Kiều, chỗ làm ở Cầu Giấy|RAIN_ALERT_SET home=Ninh Kiều work=Cầu Giấy
+23-0925|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 6h45 về 18h, sắp mưa thì báo >> mình đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-0926|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|mình đi làm 6h45 về 19h, sắp mưa thì báo >> ê mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0927|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0928|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 6h45 về 17h30, sắp mưa thì báo >> ngày kia mình về trễ, 19h45|RAIN_ALERT_ONCE date=2026-12-18 return=19:45
+23-0929|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h30 về 18h, sắp mưa thì báo >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-0930|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0931|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> báo cả nắng nóng luôn|ASK
+23-0932|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|mình đi làm 7h về 17h30, sắp mưa thì báo >> ừm tắt cái này đi|RAIN_ALERT_OFF
+23-0933|Khai báo giờ đi về|tự soạn|cất riêng|thêm từ đệm|7h30 ra khỏi nhà, 19h về, mưa thì báo trước nhé >> ờ báo qua Zalo nhé|ASK reason=channel
+23-0934|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|mình đi làm 8h về 19h, sắp mưa thì báo >> đón con lúc 9 giờ tối nữa nhá|RAIN_ALERT_ADD time=21:00
+23-0935|Khai báo giờ đi về|tự soạn|mở|chuẩn|mình đi làm 7h về 18h, sắp mưa thì báo >> báo trước 45 phút >> thôi 10 phút|RAIN_ALERT_SET before=10
+23-0936|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0937|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-0938|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 19h có mưa ở Ninh Kiều >> mua to khong|WEATHER_QUERY field=intensity
+23-0939|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 17h30 có mưa ở Hà Đông >> di som hon duoc khong|WEATHER_QUERY field=dry_window
+23-0940|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 18h có mưa ở Ninh Kiều >> o Thu Duc co mua khong|WEATHER_QUERY place=Thủ Đức
+23-0941|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Bình Thạnh >> cảm ơn|ACK
+23-0942|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 6h45 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-0943|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 18h >> ~bot báo: 30 phút nữa có mưa >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-0944|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Thủ Đức >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0945|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Đống Đa >> nhắn cho Linh giùm|ASK reason=send_message
+23-0946|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Thủ Đức >> mưa tới mấy giờ >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-0947|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 17h30 có mưa ở Quận 7 >> 45 phut nua nhac minh lay ao mua|REMINDER_ADD minutes=45
+23-0948|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 19h có mưa ở Bình Thạnh >> bao som hon chut|RAIN_ALERT_SET before=more
+23-0949|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 19h có mưa ở Hải Châu >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0950|Đi xa|tự soạn|mở|chuẩn|thứ 6 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> đi đi bộ|RAIN_ALERT_SET vehicle=đi bộ
+23-0951|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> hoãn sang 5/1 rồi|RAIN_ALERT_SET date=2027-01-05
+23-0952|Đi xa|tự soạn|mở|chuẩn|5/1 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-0953|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 7h chạy xe đi Vũng Tàu, mưa thì báo >> dọc đường thì sao|ASK
+23-0954|Đi xa|tự soạn|mở|viết tắt|thứ 7 này 7h chạy xe đi Vũng Tàu, mưa thì báo >> cần mang j|WEATHER_QUERY field=advice
+23-0955|Đi xa|tự soạn|mở|thêm từ đệm|25/12 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> ê ở đó mấy độ|WEATHER_QUERY field=temperature
+23-0956|Đi xa|tự soạn|cất riêng|không dấu|5/1 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> ve ngay hom sau|RAIN_ALERT_SET return_date=next_day
+23-0957|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-0958|Đi xa|tự soạn|mở|thêm từ đệm|cuối tuần mình về quê, theo dõi mưa giúp >> đi cùng Hùng nhe|RAIN_ALERT_SET note=Hùng
+23-0959|Đi xa|tự soạn|mở|chuẩn|25/12 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-0960|Dễ nhầm|tự soạn|mở|không dấu|mình đi làm 7h30 về 19h, sắp mưa thì báo >> mua lam minh nho Son|NONE
+23-0961|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> mua ô 35k|EXPENSE_ADD amount=35000
+23-0962|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> đi taxi vì mưa hết 45 nghìn|EXPENSE_ADD amount=45000
+23-0963|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 5 rưỡi chiều, sắp mưa thì báo >> mai 7h nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=07:00
+23-0964|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 18h, sắp mưa thì báo >> ướt hết rồi|NONE
+23-0965|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 17h30, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-0966|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> bot ơi về tới nhà rồi|NONE
+23-0967|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 17h30, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-0968|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-0969|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 7h30 và giờ về 18h >> bot ơi chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-0970|Khai báo giờ đi về|tự soạn|mở|không dấu|8h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> thu 7 ve luc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-0971|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> nhà ở Hà Đông, chỗ làm ở Cầu Giấy|RAIN_ALERT_SET home=Hà Đông work=Cầu Giấy
+23-0972|Khai báo giờ đi về|tự soạn|mở|không dấu|6h45 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> minh di xe may|RAIN_ALERT_SET vehicle=xe máy
+23-0973|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-0974|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-0975|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> thứ 6 mình về trễ, 15h|RAIN_ALERT_ONCE date=2026-12-18 return=15:00
+23-0976|Khai báo giờ đi về|tự soạn|mở|chuẩn|6h45 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> à 8h mới đi|RAIN_ALERT_SET leave=08:00
+23-0977|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|8h ra khỏi nhà, 18h về, mưa thì báo trước nhé >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-0978|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> báo cả nắng nóng luôn|ASK
+23-0979|Khai báo giờ đi về|tự soạn|mở|chuẩn|8h ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> tắt cái này đi|RAIN_ALERT_OFF
+23-0980|Khai báo giờ đi về|tự soạn|cất riêng|thêm từ đệm|8h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> à báo qua Zalo nhé|ASK reason=channel
+23-0981|Khai báo giờ đi về|tự soạn|mở|không dấu|7h30 ra khỏi nhà, 5 rưỡi chiều về, mưa thì báo trước nhé >> don con luc 7h nua|RAIN_ALERT_ADD time=07:00
+23-0982|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|7h ra khỏi nhà, 19h về, mưa thì báo trước nhé >> à báo trước 20 phút >> thôi 30 phút nha|RAIN_ALERT_SET before=30
+23-0983|Khai báo giờ đi về|tự soạn|mở|chuẩn|7h30 ra khỏi nhà, 17h30 về, mưa thì báo trước nhé >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-0984|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 19h có mưa ở Quận 7 >> mua toi may gio|WEATHER_QUERY field=rain_end
+23-0985|Vừa được báo|tự soạn|mở|thêm từ đệm|báo mưa giúp mình, đi 7h về 18h >> ~bot báo: 30 phút nữa có mưa >> bot ơi mưa to không|WEATHER_QUERY field=intensity
+23-0986|Vừa được báo|tự soạn|mở|thêm từ đệm|~bot báo: chiều nay khoảng 17h30 có mưa ở Bình Thạnh >> ê đi sớm hơn được không|WEATHER_QUERY field=dry_window
+23-0987|Vừa được báo|tự soạn|mở|viết tắt|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> ở Hà Đông có mưa ko|WEATHER_QUERY place=Hà Đông
+23-0988|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> cảm ơn|ACK
+23-0989|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu nha|RAIN_ALERT_FEEDBACK wrong=true
+23-0990|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> mua roi, bao tre qua|RAIN_ALERT_FEEDBACK late=true
+23-0991|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Ninh Kiều >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-0992|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> nhắn cho Hoa giùm|ASK reason=send_message
+23-0993|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 6h45 về 17h30 >> ~bot báo: 30 phút nữa có mưa >> mua toi may gio >> mai thi sao|WEATHER_QUERY date=2026-12-17
+23-0994|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: sắp mưa to, bạn sắp ra khỏi nhà >> 5 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=5
+23-0995|Vừa được báo|tự soạn|mở|không dấu|báo mưa giúp mình, đi 8h về 18h >> ~bot báo: 30 phút nữa có mưa >> bao som hon chut|RAIN_ALERT_SET before=more
+23-0996|Vừa được báo|tự soạn|cất riêng|chuẩn|báo mưa giúp mình, đi 7h về 19h >> ~bot báo: 30 phút nữa có mưa >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-0997|Đi xa|tự soạn|mở|chuẩn|ngày 30 5h chiều chạy xe đi Vũng Tàu, mưa thì báo >> đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-0998|Đi xa|tự soạn|mở|chuẩn|chủ nhật 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> hoãn sang mai rồi|RAIN_ALERT_SET date=2026-12-17
+23-0999|Đi xa|tự soạn|mở|không dấu|25/12 9 giờ tối chạy xe đi Vũng Tàu, mưa thì báo >> huy chuyen roi|RAIN_ALERT_REMOVE
+23-1000|Đi xa|tự soạn|mở|chuẩn|mùng 1 tháng sau 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> dọc đường thì sao|ASK
+23-1001|Đi xa|tự soạn|mở|chuẩn|mai 7h chạy xe đi Vũng Tàu, mưa thì báo >> cần mang gì|WEATHER_QUERY field=advice
+23-1002|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 15h chạy xe đi Vũng Tàu, mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-1003|Đi xa|tự soạn|cất riêng|chuẩn|thứ 2 tuần sau 19h45 chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-1004|Đi xa|tự soạn|mở|chuẩn|5/1 7h chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-1005|Đi xa|tự soạn|mở|không dấu|ngày 30 8h tối chạy xe đi Vũng Tàu, mưa thì báo >> di cung Phong|RAIN_ALERT_SET note=Phong
+23-1006|Đi xa|tự soạn|mở|chuẩn|chủ nhật 9h30 chạy xe đi Vũng Tàu, mưa thì báo >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same
+23-1007|Dễ nhầm|tự soạn|mở|không dấu|~bot báo: 30 phút nữa có mưa >> mua lam minh nho Hoa|NONE
+23-1008|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> mua ô 65k|EXPENSE_ADD amount=65000
+23-1009|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 8h về 5 rưỡi chiều, sắp mưa thì báo >> đi taxi vì mưa hết 70k|EXPENSE_ADD amount=70000
+23-1010|Dễ nhầm|tự soạn|mở|chuẩn|~bot báo: 30 phút nữa có mưa >> mai 6 rưỡi sáng nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=06:30
+23-1011|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 8h về 19h, sắp mưa thì báo >> ướt hết rồi|NONE
+23-1012|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 7h30 về 19h, sắp mưa thì báo >> đi làm chán ghê|NONE
+23-1013|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình đi làm 6h45 về 18h, sắp mưa thì báo >> về tới nhà rồi|NONE
+23-1014|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 18h, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-1015|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 19h >> báo trước 10 phút|RAIN_ALERT_SET before=10
+23-1016|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> chi tu thu 2 toi thu 6|RAIN_ALERT_SET days=weekdays
+23-1017|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-1018|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> nha o Binh Thanh, cho lam o Quan 7|RAIN_ALERT_SET home=Bình Thạnh work=Quận 7
+23-1019|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 19h >> mình đi ô tô|RAIN_ALERT_SET vehicle=ô tô
+23-1020|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 8h và giờ về 17h30 >> mua nho thi thoi|RAIN_ALERT_SET min=moderate
+23-1021|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|báo mưa trước giờ đi làm 7h và giờ về 18h >> mai nghi, khoi bao|RAIN_ALERT_SKIP date=2026-12-17
+23-1022|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> thứ 2 tuần sau mình về trễ, 9 giờ tối|RAIN_ALERT_ONCE date=2026-12-21 return=21:00
+23-1023|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> à 7h30 mới đi|RAIN_ALERT_SET leave=07:30
+23-1024|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|báo mưa trước giờ đi làm 6h45 và giờ về 18h >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-1025|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 8h và giờ về 18h >> báo cả nắng nóng luôn|ASK
+23-1026|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 7h và giờ về 18h >> tat cai nay di|RAIN_ALERT_OFF
+23-1027|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|báo mưa trước giờ đi làm 6h45 và giờ về 17h30 >> bao qua Zalo nhe|ASK reason=channel
+23-1028|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|báo mưa trước giờ đi làm 8h và giờ về 5 rưỡi chiều >> đón con lúc 8h sáng nữa nhé|RAIN_ALERT_ADD time=08:00
+23-1029|Khai báo giờ đi về|tự soạn|mở|không dấu|báo mưa trước giờ đi làm 6h45 và giờ về 19h >> báo trước 30 phút >> thoi 5 phut|RAIN_ALERT_SET before=5
+23-1030|Khai báo giờ đi về|tự soạn|mở|chuẩn|báo mưa trước giờ đi làm 7h và giờ về 17h30 >> đang cài thế nào rồi|RAIN_ALERT_STATUS
+23-1031|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Bình Thạnh >> mua toi may gio|WEATHER_QUERY field=rain_end
+23-1032|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 18h >> ~bot báo: 30 phút nữa có mưa >> mưa to không|WEATHER_QUERY field=intensity
+23-1033|Vừa được báo|tự soạn|mở|viết tắt|báo mưa giúp mình, đi 6h45 về 19h >> ~bot báo: 30 phút nữa có mưa >> đi sớm hơn dc ko|WEATHER_QUERY field=dry_window
+23-1034|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 19h >> ~bot báo: 30 phút nữa có mưa >> ở Đống Đa có mưa không|WEATHER_QUERY place=Đống Đa
+23-1035|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 6h45 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> cảm ơn|ACK
+23-1036|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> có thấy mưa đâu nhe|RAIN_ALERT_FEEDBACK wrong=true
+23-1037|Vừa được báo|tự soạn|mở|viết tắt|báo mưa giúp mình, đi 8h về 19h >> ~bot báo: 30 phút nữa có mưa >> mưa r, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-1038|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Đống Đa >> hôm nay đừng báo nữa|RAIN_ALERT_SKIP date=2026-12-16
+23-1039|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 17h30 >> ~bot báo: 30 phút nữa có mưa >> nhắn cho Lan giùm|ASK reason=send_message
+23-1040|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 8h về 18h >> ~bot báo: 30 phút nữa có mưa >> mưa tới mấy giờ >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-1041|Vừa được báo|tự soạn|mở|chuẩn|báo mưa giúp mình, đi 7h30 về 5 rưỡi chiều >> ~bot báo: 30 phút nữa có mưa >> 45 phút nữa nhắc mình lấy áo mưa|REMINDER_ADD minutes=45
+23-1042|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Ninh Kiều >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-1043|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|~bot báo: chiều nay khoảng 19h có mưa ở Ninh Kiều >> ừm tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-1044|Đi xa|tự soạn|mở|chuẩn|ngày 30 mình đi Đà Lạt, có mưa thì báo >> đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-1045|Đi xa|tự soạn|mở|viết tắt|ngày 30 mình đi Đà Lạt, có mưa thì báo >> hoãn sang ngày kia r|RAIN_ALERT_SET date=2026-12-18
+23-1046|Đi xa|tự soạn|mở|thêm từ đệm|ngày kia 2h chiều chạy xe đi Vũng Tàu, mưa thì báo >> bot ơi hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-1047|Đi xa|tự soạn|mở|chuẩn|thứ 7 này mình đi Đà Lạt, có mưa thì báo >> dọc đường thì sao|ASK
+23-1048|Đi xa|tự soạn|mở|chuẩn|thứ 6 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> cần mang gì|WEATHER_QUERY field=advice
+23-1049|Đi xa|tự soạn|mở|chuẩn|ngày kia 15h chạy xe đi Vũng Tàu, mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-1050|Đi xa|tự soạn|cất riêng|chuẩn|mai mình đi Đà Lạt, có mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-1051|Đi xa|tự soạn|mở|thêm từ đệm|thứ 2 tuần sau mình đi Đà Lạt, có mưa thì báo >> báo từ tối hôm trước nghen|RAIN_ALERT_SET before=evening
+23-1052|Đi xa|tự soạn|mở|chuẩn|25/12 mình đi Đà Lạt, có mưa thì báo >> đi cùng Trang|RAIN_ALERT_SET note=Trang
+23-1053|Đi xa|tự soạn|mở|viết tắt|thứ 6 mình đi Đà Lạt, có mưa thì báo >> hôm đó dự báo sao r|WEATHER_QUERY date=same
+23-1054|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h về 19h, sắp mưa thì báo >> mưa làm mình nhớ Hùng|NONE
+23-1055|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 5 rưỡi chiều, sắp mưa thì báo >> mua ô 70k|EXPENSE_ADD amount=70000
+23-1056|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> đi taxi vì mưa hết 30 ngàn nhé|EXPENSE_ADD amount=30000
+23-1057|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 6h45 về 19h, sắp mưa thì báo >> mai 11h trưa nhắc đi làm sớm|REMINDER_ADD date=2026-12-17 time=11:00
+23-1058|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đi làm 7h về 5 rưỡi chiều, sắp mưa thì báo >> uot het roi|NONE
+23-1059|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình đi làm 8h về 18h, sắp mưa thì báo >> ờ đi làm chán ghê|NONE
+23-1060|Dễ nhầm|tự soạn|cất riêng|không dấu|mình đi làm 8h về 17h30, sắp mưa thì báo >> ve toi nha roi|NONE
+23-1061|Dễ nhầm|tự soạn|mở|chuẩn|mình đi làm 7h30 về 17h30, sắp mưa thì báo >> trận mưa bàn thắng|NONE
+23-1062|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 18h >> báo trước 45 phút|RAIN_ALERT_SET before=45
+23-1063|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 5 rưỡi chiều >> chỉ từ thứ 2 tới thứ 6|RAIN_ALERT_SET days=weekdays
+23-1064|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 6h45, về 17h30 >> thứ 7 về lúc 12h|RAIN_ALERT_SET day=SA return=12:00
+23-1065|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 6h45, về 18h >> nhà ở Quận 7, chỗ làm ở Thủ Đức|RAIN_ALERT_SET home=Quận 7 work=Thủ Đức
+23-1066|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> minh di xe may|RAIN_ALERT_SET vehicle=xe máy
+23-1067|Khai báo giờ đi về|tự soạn|mở|thêm từ đệm|cảnh báo mưa giúp mình, đi 6h45, về 19h >> ờ mưa nhỏ thì thôi|RAIN_ALERT_SET min=moderate
+23-1068|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> mai nghỉ, khỏi báo|RAIN_ALERT_SKIP date=2026-12-17
+23-1069|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 17h30 >> mùng 1 tháng sau mình về trễ, 8h sáng|RAIN_ALERT_ONCE date=2027-01-01 return=08:00
+23-1070|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 5 rưỡi chiều >> à 6h45 mới đi|RAIN_ALERT_SET leave=06:45
+23-1071|Khai báo giờ đi về|tự soạn|cất riêng|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 17h30 >> chiều nay có mưa không|WEATHER_QUERY part=afternoon
+23-1072|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> báo cả nắng nóng luôn|ASK
+23-1073|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 7h, về 17h30 >> tắt cái này đi|RAIN_ALERT_OFF
+23-1074|Khai báo giờ đi về|tự soạn|cất riêng|không dấu|cảnh báo mưa giúp mình, đi 7h30, về 5 rưỡi chiều >> bao qua Zalo nhe|ASK reason=channel
+23-1075|Khai báo giờ đi về|tự soạn|mở|không dấu|cảnh báo mưa giúp mình, đi 7h, về 19h >> don con luc 15h nua|RAIN_ALERT_ADD time=15:00
+23-1076|Khai báo giờ đi về|tự soạn|mở|chuẩn|cảnh báo mưa giúp mình, đi 8h, về 19h >> báo trước 30 phút >> thôi 20 phút|RAIN_ALERT_SET before=20
+23-1077|Khai báo giờ đi về|tự soạn|mở|viết tắt|cảnh báo mưa giúp mình, đi 7h, về 19h >> đang cài thế nào r|RAIN_ALERT_STATUS
+23-1078|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Thủ Đức >> mưa tới mấy giờ|WEATHER_QUERY field=rain_end
+23-1079|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Thủ Đức >> mưa to không|WEATHER_QUERY field=intensity
+23-1080|Vừa được báo|tự soạn|mở|viết tắt|~bot báo: chiều nay khoảng 19h có mưa ở Cầu Giấy >> đi sớm hơn dc ko|WEATHER_QUERY field=dry_window
+23-1081|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Hà Đông >> ở Ninh Kiều có mưa không|WEATHER_QUERY place=Ninh Kiều
+23-1082|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Cầu Giấy >> cảm ơn|ACK
+23-1083|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Cầu Giấy >> có thấy mưa đâu|RAIN_ALERT_FEEDBACK wrong=true
+23-1084|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 18h có mưa ở Ninh Kiều >> mưa rồi, báo trễ quá|RAIN_ALERT_FEEDBACK late=true
+23-1085|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 18h có mưa ở Thủ Đức >> hom nay dung bao nua|RAIN_ALERT_SKIP date=2026-12-16
+23-1086|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 17h30 có mưa ở Quận 7 >> nhắn cho Tuấn giùm|ASK reason=send_message
+23-1087|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 17h30 có mưa ở Đống Đa >> mua toi may gio >> mai thì sao|WEATHER_QUERY date=2026-12-17
+23-1088|Vừa được báo|tự soạn|mở|không dấu|~bot báo: chiều nay khoảng 18h có mưa ở Bình Thạnh >> 30 phut nua nhac minh lay ao mua|REMINDER_ADD minutes=30
+23-1089|Vừa được báo|tự soạn|mở|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Quận 7 >> báo sớm hơn chút|RAIN_ALERT_SET before=more
+23-1090|Vừa được báo|tự soạn|cất riêng|chuẩn|~bot báo: chiều nay khoảng 5 rưỡi chiều có mưa ở Thủ Đức >> tạnh thì báo nhé|RAIN_ALERT_ADD when=stop
+23-1091|Đi xa|tự soạn|mở|chuẩn|thứ 6 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> đi xe máy|RAIN_ALERT_SET vehicle=xe máy
+23-1092|Đi xa|tự soạn|mở|không dấu|thứ 6 8h sáng chạy xe đi Vũng Tàu, mưa thì báo >> hoan sang ngay 30 roi|RAIN_ALERT_SET date=2026-12-30
+23-1093|Đi xa|tự soạn|mở|thêm từ đệm|mùng 1 tháng sau 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> ờ hủy chuyến rồi|RAIN_ALERT_REMOVE
+23-1094|Đi xa|tự soạn|mở|không dấu|chủ nhật 5h chiều chạy xe đi Vũng Tàu, mưa thì báo >> doc duong thi sao|ASK
+23-1095|Đi xa|tự soạn|mở|chuẩn|mai 10 giờ kém 15 chạy xe đi Vũng Tàu, mưa thì báo >> cần mang gì|WEATHER_QUERY field=advice
+23-1096|Đi xa|tự soạn|mở|chuẩn|thứ 6 15h chạy xe đi Vũng Tàu, mưa thì báo >> ở đó mấy độ|WEATHER_QUERY field=temperature
+23-1097|Đi xa|tự soạn|cất riêng|chuẩn|thứ 6 6 rưỡi sáng chạy xe đi Vũng Tàu, mưa thì báo >> về ngày hôm sau|RAIN_ALERT_SET return_date=next_day
+23-1098|Đi xa|tự soạn|mở|chuẩn|thứ 2 tuần sau 11h trưa chạy xe đi Vũng Tàu, mưa thì báo >> báo từ tối hôm trước|RAIN_ALERT_SET before=evening
+23-1099|Đi xa|tự soạn|mở|chuẩn|cuối tuần mình về quê, theo dõi mưa giúp >> đi cùng Vy|RAIN_ALERT_SET note=Vy
+23-1100|Đi xa|tự soạn|mở|chuẩn|mai 15h chạy xe đi Vũng Tàu, mưa thì báo >> hôm đó dự báo sao rồi|WEATHER_QUERY date=same

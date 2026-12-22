@@ -1,0 +1,1102 @@
+# 03 · Nhắc theo thời tiết. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+03-0001|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> tôi có nên mang dù tối nay không|WEATHER_QUERY
+03-0002|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Hôm nay cái thời tiết này, thật là, sao lại cứ nhè cái lúc này mà mưa chứ.|NONE
+03-0003|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> bạn có thể cho tôi biết nhiệt độ của tối thứ bảy hay không|WEATHER_QUERY
+03-0004|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Nếu ngày mai trời nắng thì tốt biết mấy.|NONE
+03-0005|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang áo mưa >> cho tôi xem thời tiết của tuần này|WEATHER_QUERY
+03-0006|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> Cả người Tom bị ướt như chuột lột vì trời mưa.|NONE
+03-0007|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> dự báo thời tiết của chicago là gì|WEATHER_QUERY
+03-0008|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Mái dột mỗi khi trời mưa.|NONE
+03-0009|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang ô >> trời sẽ nắng chói chang vào cuối tuần này ở devon phải không|WEATHER_QUERY
+03-0010|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> Trời mưa nặng hạt.|NONE
+03-0011|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> tôi có cần áo mưa hay không|WEATHER_QUERY
+03-0012|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang bình nước >> Có rất nhiều gió.|NONE
+03-0013|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem nón >> tôi có nên mang áo khoác tới birmingham buổi chiều nay hay không|WEATHER_QUERY
+03-0014|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> Tom bị trúng gió.|NONE
+03-0015|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang ô >> ô sau đó|WEATHER_QUERY
+03-0016|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang nón >> Khi trời mưa, Tom đi xe buýt.|NONE
+03-0017|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> hôm nay là ngày cần kem chống nắng phải không|WEATHER_QUERY
+03-0018|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> Khu rừng bị tuyết che phủ.|NONE
+03-0019|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> ngoài trời có nắng vào thời điểm này phải không|WEATHER_QUERY
+03-0020|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> A, tuyết rơi kìa!|NONE
+03-0021|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> tôi có nên mang dù vào ngày mai không|WEATHER_QUERY
+03-0022|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> Họ thích thời tiết cực lạnh ở Alaska.|NONE
+03-0023|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc nón giùm >> thời tiết hiện tại của new jersey như thế nào|WEATHER_QUERY
+03-0024|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> Hôm nay trời lại mưa.|NONE
+03-0025|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang kem chống nắng >> tôi có cần mũ không|WEATHER_QUERY
+03-0026|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> Trong tủ lạnh có sữa.|NONE
+03-0027|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> dự báo của hôm nay|WEATHER_QUERY
+03-0028|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> Hôm nay chẳng có gió.|NONE
+03-0029|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> thời tiết hiện tại của denver như thế nào|WEATHER_QUERY
+03-0030|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang bình nước >> Tôi tính đi ra biển chơi nhưng trời lại bắt đầu mưa.|NONE
+03-0031|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> thời tiết ở bến tre thế nào|WEATHER_QUERY
+03-0032|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang kem chống nắng >> Nó khá nóng.|NONE
+03-0033|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc ô giùm >> cho biết thời tiết ngày mai ở đà nẵng|WEATHER_QUERY
+03-0034|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> Hôm nay trời không mưa.|NONE
+03-0035|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem nón >> có phải trời sẽ ấm lên sớm không|WEATHER_QUERY
+03-0036|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang bình nước >> Tôi đã để ý thấy một loạt dấu chân mới trên tuyết.|NONE
+03-0037|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem ô >> nhiệt độ hôm nay là bao nhiêu|WEATHER_QUERY
+03-0038|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang bình nước >> Mỗi khi trời mưa, cô ấy lại trở nên buồn rầu.|NONE
+03-0039|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc ô giùm >> thời tiết hôm nay|WEATHER_QUERY
+03-0040|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> Mary nói với tôi rằng cô ấy cảm thấy lạnh.|NONE
+03-0041|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem nón >> tôi có nên mặc áo khoác tới bể bơi hay không|WEATHER_QUERY
+03-0042|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> Hôm nay thời tiết nắng đẹp.|NONE
+03-0043|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang áo khoác >> trời sẽ có tuyết rơi phải không|WEATHER_QUERY
+03-0044|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem nón >> Tuyết đang rơi ở đây.|NONE
+03-0045|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> nhiệt độ trung bình vào tháng ba ở đà nẵng và so sánh với nhiệt độ mười năm trước|WEATHER_QUERY
+03-0046|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> Ngày bỏ phiếu là một ngày mưa lạnh.|NONE
+03-0047|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> nhiệt độ ngoài trời như thế nào|WEATHER_QUERY
+03-0048|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|mai mưa thì nhắc mình mang khăn len >> Trong nhà nóng quá.|NONE
+03-0049|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> tôi có nên đi giày sandal|WEATHER_QUERY
+03-0050|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> Thực phẩm nhanh bị ôi thiu trong thời tiết nóng.|NONE
+03-0051|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc ô giùm >> tôi hy vọng ở đó thời tiết nắng ấm|WEATHER_QUERY
+03-0052|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang nón >> Lúc mở tủ lạnh ra, tôi để ý thấy thịt trong tủ lạnh đã thiu rồi.|NONE
+03-0053|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> dự báo hiện tại ở cầu giấy là bao nhiêu|WEATHER_QUERY
+03-0054|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo mưa >> Chúng tôi đã không thể chơi ở bên ngoài do trời nóng gay gắt.|NONE
+03-0055|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|mai mưa thì nhắc mình mang khăn len >> thứ ba tới vũng tàu có mưa không|WEATHER_QUERY
+03-0056|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo khoác >> hôm qua gió thổi mạnh (một cơn gió thổi mạnh hồi hôm qua)|NONE
+03-0057|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> tôi có cần mặc áo khoác khi đi làm vào ngày mai không|WEATHER_QUERY
+03-0058|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> Anh là ánh nắng của em.|NONE
+03-0059|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang nón >> trời sẽ lạnh vào ngày mai phải không|WEATHER_QUERY
+03-0060|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> Hôm nay, trời nóng quá!|NONE
+03-0061|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang nón >> cho tôi biết bao nhiêu inch tuyết rơi mà thành phố new york nhận lấy hôm nay|WEATHER_QUERY
+03-0062|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang ô >> Tôi thường hay uống nước lạnh.|NONE
+03-0063|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang nón >> hôm nay có nắng hay là không|WEATHER_QUERY
+03-0064|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|mai mưa thì nhắc mình mang áo khoác >> Trời vừa bắt đầu mưa nhỏ.|NONE
+03-0065|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang ô >> thời tiết tuần này như thế nào|WEATHER_QUERY
+03-0066|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> Ở ngoài vừa lạnh vừa ướt.|NONE
+03-0067|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang nón >> tôi cần nón của tôi ngày hôm nay|WEATHER_QUERY
+03-0068|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> Tôi hay uống nước lạnh.|NONE
+03-0069|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> bạn có mong đợi trời nắng vào ngày chủ nhật không|WEATHER_QUERY
+03-0070|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> Vì trời mưa cho nên tôi đã ở nhà đấy.|NONE
+03-0071|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> hôm nay tôi có nên mang dù đi làm không|WEATHER_QUERY
+03-0072|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> Hôm nay đẹp trời nhưng gió thổi rất lạnh.|NONE
+03-0073|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> thời tiết của ngày mai sẽ như thế nào ở địa điểm này|WEATHER_QUERY
+03-0074|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang nón >> Tôi hay trượt tuyết.|NONE
+03-0075|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> có phải bây giờ thời tiết ở phan thiết đang mưa|WEATHER_QUERY
+03-0076|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang bình nước >> Trời bắt đầu mưa to.|NONE
+03-0077|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> có thể cho tôi biết thời tiết ở vũng tàu mai không|WEATHER_QUERY
+03-0078|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> Mặt trời cho chúng ta ánh sáng và hơi nóng.|NONE
+03-0079|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> tối hôm nay sẽ có mưa phải không|WEATHER_QUERY
+03-0080|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Tối nay quá lạnh!|NONE
+03-0081|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc ô giùm >> thời tiết cả tuần này thế nào|WEATHER_QUERY
+03-0082|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> Vì trời mưa to nên chúng tôi không thể ra ngoài.|NONE
+03-0083|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> thời tiết ở hà nội thế nào|WEATHER_QUERY
+03-0084|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang bình nước >> Chỉ tại cơn mưa!|NONE
+03-0085|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> hôm nay có quá nóng để mặc cái áo len của tôi không|WEATHER_QUERY
+03-0086|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> Hình như, mùa hè này lần nữa lại trở lạnh.|NONE
+03-0087|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> tôi có nên mặc áo len hay không|WEATHER_QUERY
+03-0088|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> Mặc dù trời mưa nhưng cô ấy vẫn đi ra ngoài.|NONE
+03-0089|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> tôi sẽ cần áo khoác vào buổi sáng này phải không|WEATHER_QUERY
+03-0090|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> Thậm chí dù trời lúc đó đang mưa, cô ấy vẫn đi ra ngoài.|NONE
+03-0091|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang bình nước >> dự báo hôm nay là gì|WEATHER_QUERY
+03-0092|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Lá cờ đỏ trắng đang bay trong gió.|NONE
+03-0093|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem ô >> trời sẽ có nắng vào thứ sáu phải không|WEATHER_QUERY
+03-0094|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> Tôi muốn ăn kem lạnh.|NONE
+03-0095|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc nón giùm >> olly có cần kem chống nắng hôm nay không|WEATHER_QUERY
+03-0096|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> Mưa chuyển thành tuyết.|NONE
+03-0097|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> thời tiết ở bình chánh|WEATHER_QUERY
+03-0098|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo mưa >> Chúng tôi không thể ra ngoài vì trời mưa to.|NONE
+03-0099|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> khi nào là ngày thời tiết ấm tiếp theo|WEATHER_QUERY
+03-0100|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem ô >> Các bạn thích mưa nhỉ.|NONE
+03-0101|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> hôm nay khả năng trời sẽ mưa là bao nhiêu|WEATHER_QUERY
+03-0102|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> Đột nhiên, trời bắt đầu mưa nặng hạt.|NONE
+03-0103|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang bình nước >> thời tiết hôm nay thế nào|WEATHER_QUERY
+03-0104|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> Tớ mang ô đề phòng trời mưa.|NONE
+03-0105|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|mai mưa thì nhắc mình mang ô >> nhiệt độ sẽ trên năm mươi vào ngày mai phải không|WEATHER_QUERY
+03-0106|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> Hôm nay trời không nóng. Thực ra trời lại lạnh.|NONE
+03-0107|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> hiển thị dự báo thời tiết ba ngày tới|WEATHER_QUERY
+03-0108|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang bình nước >> Trông như là sắp có mưa.|NONE
+03-0109|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang nón >> tôi có nên mang giày đi mưa hay không|WEATHER_QUERY
+03-0110|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Tuyết trắng bao phủ khắp mọi nơi vào mùa đông.|NONE
+03-0111|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> có phải sắp có tuyết không|WEATHER_QUERY
+03-0112|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang nón >> Hôm nay lạnh thật đấy!|NONE
+03-0113|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> làm ơn cho tôi biết báo cáo thời tiết tuần này|WEATHER_QUERY
+03-0114|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> Anh ta đi ra ngoài bất chấp cơn mưa.|NONE
+03-0115|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> thời tiết ngoài trời như thế nào|WEATHER_QUERY
+03-0116|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|mai mưa thì nhắc mình mang áo khoác >> Không nên tưới cây khi trời đang nắng.|NONE
+03-0117|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> tôi cần một chiếc quần dài không|WEATHER_QUERY
+03-0118|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> Thực phẩm nhanh hỏng trong thời tiết nóng.|NONE
+03-0119|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> tôi có cần ủng đi mưa không|WEATHER_QUERY
+03-0120|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem nón >> Không, dự báo thời tiết nói rằng ngày mai trời sẽ mưa!|NONE
+03-0121|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> cho tôi xem dự báo thời tiết của bắc kinh|WEATHER_QUERY
+03-0122|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> Cuối cùng mưa cũng tạnh.|NONE
+03-0123|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> thời tiết ở hà nội như thế nào|WEATHER_QUERY
+03-0124|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc nón giùm >> Các ngón chân tớ lạnh cóng.|NONE
+03-0125|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> xem báo cáo thời tiết của hôm nay|WEATHER_QUERY
+03-0126|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem nón >> Có lẽ trời sẽ mưa.|NONE
+03-0127|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang áo khoác >> thời tiết hôm nay sẽ có mây phải không|WEATHER_QUERY
+03-0128|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> Mưa năm nay đến muộn.|NONE
+03-0129|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> thời tiết ở long an sẽ như thế nào vào ngày mùng chín tháng hai năm hai không mười bảy|WEATHER_QUERY
+03-0130|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> Tôi phải giặt đồ trong khi trời còn nắng.|NONE
+03-0131|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> tôi có nên đeo găng tay đêm nay không|WEATHER_QUERY
+03-0132|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> Tôi cảm thấy lạnh và khó chịu suốt đêm.|NONE
+03-0133|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang kem chống nắng >> trời sẽ mưa hôm nay phải không|WEATHER_QUERY
+03-0134|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> Trời quá nóng và tôi thấy rất mệt.|NONE
+03-0135|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> thời tiết sẽ như thế nào vào buổi tối hôm nay|WEATHER_QUERY
+03-0136|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang ô >> Rừng mưa nhiệt đới cần được bảo tồn.|NONE
+03-0137|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> báo cáo thời tiết hằng tháng|WEATHER_QUERY
+03-0138|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> Cơn mưa trở thành mưa đá.|NONE
+03-0139|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> thời tiết tuần này thế nào|WEATHER_QUERY
+03-0140|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Một cơn gió lớn đã thổi suốt cả ngày.|NONE
+03-0141|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|mai mưa thì nhắc mình mang áo khoác >> trời nóng hôm nay|WEATHER_QUERY
+03-0142|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Tom đã đến muộn vì tuyết rơi dày.|NONE
+03-0143|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> hôm nay nóng như thế nào|WEATHER_QUERY
+03-0144|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> Tôi thích mưa.|NONE
+03-0145|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> kiểm tra thời tiết của thành phố trong danh sách bắt đầu với một|WEATHER_QUERY
+03-0146|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> Nếu ngày mai trời mưa, buổi hành quyết sẽ bị hủy.|NONE
+03-0147|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> ngoài trời như thế nào|WEATHER_QUERY
+03-0148|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> A, tuyết kìa!|NONE
+03-0149|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> cần mang dù cho buổi tối nay|WEATHER_QUERY
+03-0150|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem nón >> Tình yêu của tôi với anh ấy đã trở thành nguội lạnh.|NONE
+03-0151|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> trời lạnh đến mức nào|WEATHER_QUERY
+03-0152|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Hôm đó thời tiết nóng.|NONE
+03-0153|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> trời sẽ tốt hơn trong tuần này phải không|WEATHER_QUERY
+03-0154|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> Tôi đã đội mũ vì trời quá nắng.|NONE
+03-0155|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> trời có đang bão bây giờ không|WEATHER_QUERY
+03-0156|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> Trời vừa ngừng mưa.|NONE
+03-0157|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> thời tiết như thế nào ở thành phố new york|WEATHER_QUERY
+03-0158|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang nón >> Đường tan trong nước nóng.|NONE
+03-0159|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> thời tiết ngay bây giờ như thế nào ở grand rapids mi|WEATHER_QUERY
+03-0160|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> Cơn mưa này nằm ngoài dự báo.|NONE
+03-0161|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> nhiệt độ ngày mai sẽ nóng hay là không|WEATHER_QUERY
+03-0162|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Mặt đất phủ đầy tuyết.|NONE
+03-0163|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang nón >> thời tiết nóng và oi bức hoặc ấm và ẩm ướt ở đà nẵng hôm nay|WEATHER_QUERY
+03-0164|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> Tủ lạnh của tôi bị hỏng.|NONE
+03-0165|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> trời hôm nay có mưa phải không|WEATHER_QUERY
+03-0166|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc ô giùm >> Tao sẽ đi tới đó ngay cả khi trời mưa.|NONE
+03-0167|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> thời tiết ở thành phố đà nẵng thế nào vào thứ hai|WEATHER_QUERY
+03-0168|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> Tuyết đã biến mất trong khoảnh khắc.|NONE
+03-0169|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang ô >> bạn có thể cho tôi biết thời tiết của thứ hai hay không|WEATHER_QUERY
+03-0170|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo khoác >> Mái nhà của chúng tôi bị gió tốc.|NONE
+03-0171|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> thời tiết hiện tại ở thành phố sài gòn thế nào|WEATHER_QUERY
+03-0172|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> Trời cực kì nóng, nên tôi đã cởi áo khoác ra.|NONE
+03-0173|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> kiểm tra ứng dụng thời tiết để xem nếu|WEATHER_QUERY
+03-0174|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Nước này nóng.|NONE
+03-0175|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> dự báo thời tiết|WEATHER_QUERY
+03-0176|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc nón giùm >> Nếu trời không mưa, bạn có thể đi xe đạp.|NONE
+03-0177|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> thời tiết ở pasadena ca vào tuần tới như thế nào|WEATHER_QUERY
+03-0178|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem ô >> Máy lạnh của tôi bị hỏng.|NONE
+03-0179|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> tôi có cần mặc áo khoác hôm nay|WEATHER_QUERY
+03-0180|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> Trời đang đổ mưa.|NONE
+03-0181|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang áo khoác >> trời đang mưa|WEATHER_QUERY
+03-0182|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|mai mưa thì nhắc mình mang áo mưa >> Đêm nay trời đã mưa.|NONE
+03-0183|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> hey olly thời tiết ở los angeles california sẽ như thế nào hôm nay|WEATHER_QUERY
+03-0184|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> Tủ lạnh của tôi bị hư.|NONE
+03-0185|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem nón >> có phải ở vũng tàu đang mưa|WEATHER_QUERY
+03-0186|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> Trời quá nắng để có thể ở lại trong nhà.|NONE
+03-0187|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc ô giùm >> báo cáo thời tiết của boston|WEATHER_QUERY
+03-0188|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> Hôm nay khá nóng.|NONE
+03-0189|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> đêm nay có gió không|WEATHER_QUERY
+03-0190|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem áo mưa >> Tôi muốn uống đồ lạnh quá không chịu được.|NONE
+03-0191|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang bình nước >> có cần kính mát hôm nay không|WEATHER_QUERY
+03-0192|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> Đó chính là chiếc ô che mưa mà tôi tìm thấy trong xe buýt.|NONE
+03-0193|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> thời tiết ngoài trời bây giờ như thế nào|WEATHER_QUERY
+03-0194|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Trời không mưa đâu. Nó chỉ âm u cả hôm nay thôi.|NONE
+03-0195|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang nón >> dự báo thời tiếc cuối tuần là gì|WEATHER_QUERY
+03-0196|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|mai mưa thì nhắc mình mang nón >> Trời lúc đó đang mưa to, và còn tệ hơn là gió bắt đầu nổi lên.|NONE
+03-0197|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> hôm nay mang dù|WEATHER_QUERY
+03-0198|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem bình nước >> Tớ mang ô nhỡ trời mưa.|NONE
+03-0199|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> trời đang mưa phải không|WEATHER_QUERY
+03-0200|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> Lạnh như băng vậy.|NONE
+03-0201|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem nón >> cho tôi biết thời tiết|WEATHER_QUERY
+03-0202|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> Chúng tôi nhận được rất nhiều tuyết ở đây vào mùa đông.|NONE
+03-0203|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc ô giùm >> thời tiết lạnh phải không|WEATHER_QUERY
+03-0204|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> Trời sắp mưa to rồi.|NONE
+03-0205|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang kem chống nắng >> olly dự báo thời tiết của tuần này như thế nào|WEATHER_QUERY
+03-0206|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem ô >> Tôi rất thích tiếng chuông gió.|NONE
+03-0207|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> thời tiết cuối tuần này như thế nào|WEATHER_QUERY
+03-0208|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> Tôi chưa thấy tuyết rơi ở Florida bao giờ.|NONE
+03-0209|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|nếu mai trời mưa thì báo mình đem kem chống nắng >> cho tôi biết dự báo thời tiết của ngày hôm nay ở thành phố alabama|WEATHER_QUERY
+03-0210|Điều kiện mưa|tatoeba:mua|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> Sáng nay trời mưa.|NONE
+03-0211|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> nhiệt độ cao nhất tuần này sẽ là bao nhiêu|WEATHER_QUERY
+03-0212|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> Trời lúc đó đang mưa, nhưng chúng tôi vẫn đi dạo.|NONE
+03-0213|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc nón giùm >> trời sẽ mưa vào thứ bảy tuần này phải không|WEATHER_QUERY
+03-0214|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> Tôi đang bị nóng.|NONE
+03-0215|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> cho tôi xem thời tiết cao nhất của tuần này|WEATHER_QUERY
+03-0216|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo mưa >> Tuyết là không bình thường vào mùa hè.|NONE
+03-0217|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc nón giùm >> thời tiết ở đà nẵng hôm nay thế nào|WEATHER_QUERY
+03-0218|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang kem chống nắng >> Hãy nghe tiếng mưa.|NONE
+03-0219|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> có phải tuần này sẽ có tuyết ở đây|WEATHER_QUERY
+03-0220|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang kem chống nắng >> Cục khí tượng đã ban bố cảnh báo mưa bão đỏ.|NONE
+03-0221|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo khoác giùm >> tôi có cần áo khoác vào buổi tối không|WEATHER_QUERY
+03-0222|Điều kiện mưa|tatoeba:mua|mở|câu thật|hôm nào mưa nhớ nhắc mang áo khoác >> Trời ở đây không lạnh như tôi nghĩ.|NONE
+03-0223|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> dự đoán có tuyết ở ninh bình|WEATHER_QUERY
+03-0224|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> Tớ mang ô phòng trời mưa|NONE
+03-0225|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc nón giùm >> trời sẽ lạnh không|WEATHER_QUERY
+03-0226|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc ô giùm >> An-giê-ri cần phải xây dựng các trang trại gió.|NONE
+03-0227|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang ô >> thời tiết ngày mai như thế nào|WEATHER_QUERY
+03-0228|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang nón >> Sàn nhà có cảm giác mát lạnh.|NONE
+03-0229|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> trời sẽ nhiều mây ở hà nội trong suốt cuối tuần phải không|WEATHER_QUERY
+03-0230|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Anh ta bước ra ngoài, mặc kệ trời mưa.|NONE
+03-0231|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> tôi có cần áo khoác|WEATHER_QUERY
+03-0232|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang áo mưa >> Ăn gió nằm mưa.|NONE
+03-0233|Điều kiện mưa|massive:weather_query|mở|câu thật|mai mưa thì nhắc mình mang khăn len >> tôi có cần mặc áo choàng buổi chiều hôm nay không|WEATHER_QUERY
+03-0234|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> Anh ấy đã bị ướt vì mưa.|NONE
+03-0235|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang ô >> bất kỳ dấu hiệu của mưa|WEATHER_QUERY
+03-0236|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo mưa >> Ngày mai thời tiết sẽ nóng.|NONE
+03-0237|Điều kiện mưa|massive:weather_query|mở|câu thật|hôm nào mưa nhớ nhắc mang khăn len >> trời sẽ có nhiều mây phải không|WEATHER_QUERY
+03-0238|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang áo khoác >> Do mưa to, chúng tôi đến trường quá muộn.|NONE
+03-0239|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc khăn len giùm >> olly điều kiện thời tiết ngày tới|WEATHER_QUERY
+03-0240|Điều kiện mưa|tatoeba:mua|mở|câu thật|mai mưa thì nhắc mình mang bình nước >> Tủ lạnh giúp bảo quản thực phẩm.|NONE
+03-0241|Điều kiện mưa|massive:weather_query|cất riêng|câu thật|sáng nào có mưa thì nhắc ô giùm >> thời tiết sẽ nóng hay lạnh vào ngày mai|WEATHER_QUERY
+03-0242|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Tôi nghĩ chiều nay trời không mưa đâu.|NONE
+03-0243|Điều kiện mưa|massive:weather_query|mở|câu thật|sáng nào có mưa thì nhắc áo mưa giùm >> thời tiết bây giờ lạnh đến mức nào|WEATHER_QUERY
+03-0244|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|hôm nào mưa nhớ nhắc mang ô >> Mưa tạnh ngay lập tức.|NONE
+03-0245|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem áo khoác >> nhiệt độ hiện tại ở austin như thế nào|WEATHER_QUERY
+03-0246|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|mai mưa thì nhắc mình mang nón >> Trời đột nhiên đổ mưa.|NONE
+03-0247|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem khăn len >> tôi có thể không mặc áo khoác không|WEATHER_QUERY
+03-0248|Điều kiện mưa|tatoeba:mua|cất riêng|câu thật|sáng nào có mưa thì nhắc kem chống nắng giùm >> Nếu trời mưa, chuyến đi sẽ bị hủy.|NONE
+03-0249|Điều kiện mưa|massive:weather_query|mở|câu thật|nếu mai trời mưa thì báo mình đem ô >> nó ấm thế nào|WEATHER_QUERY
+03-0250|Điều kiện mưa|tatoeba:mua|mở|câu thật|sáng nào có mưa thì nhắc bình nước giùm >> Mặt đất bị tuyết bao phủ.|NONE
+03-0251|Điều kiện mưa|tự soạn + tatoeba|cất riêng|thêm từ đệm|mai mưa thì nhắc mình mang ô >> Tôi chỉ biết đợi. >> nhắc lúc 2h chiều nghe bot|WEATHER_RULE_SET when=rain time=14:00
+03-0252|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> Tôi vừa mới đi siêu thị. >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0253|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang ô >> Tôi tin cô ấy là một người lương thiện. >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0254|Điều kiện mưa|tự soạn + wildchat|cất riêng|không dấu|mai mưa thì nhắc mình mang áo khoác >> molecular mechanisms là gì (tiếng việt) >> ngay nao cung xem giup minh|WEATHER_RULE_SET when=rain repeat=daily
+03-0255|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> Tôi sẽ tự rửa. >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0256|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> Tôi có việc cần nhờ bạn. >> mình ở Đà Nẵng nha|WEATHER_PLACE_SET place=Đà Nẵng
+03-0257|Điều kiện mưa|tự soạn + tatoeba|mở|thêm từ đệm|mai mưa thì nhắc mình mang nón >> Tôi nhất định sẽ quay lại. Tôi hứa đấy. >> à mình đang ở Hà Nội chứ không phải Hải Phòng nghen|WEATHER_PLACE_SET place=Hà Nội
+03-0258|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> làm thế nào để biết 1 số là tích của một hay nhiều giai thừa trong c++ >> thêm áo khoác nữa|WEATHER_RULE_SET item=kem chống nắng,áo khoác
+03-0259|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Anh ấy bận rộn tham gia các hoạt động từ thiện. >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0260|Điều kiện mưa|tự soạn + tatoeba|mở|viết tắt|mai mưa thì nhắc mình mang nón >> Đây là bức chân dung người cha quá cố của tôi. >> ko mưa cũng báo một câu cho mk yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0261|Điều kiện mưa|tự soạn + tatoeba|mở|thêm từ đệm|mai mưa thì nhắc mình mang kem chống nắng >> Tôi đã gội đầu. >> thôi khỏi nghen|WEATHER_RULE_REMOVE when=rain
+03-0262|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> Lấy ví dụ về 1 vấn đề và áp dụng phân tích vòng đời thông tin, ví dụ như thông tin về coovid 19 >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0263|Điều kiện mưa|tự soạn + tatoeba|cất riêng|chuẩn|mai mưa thì nhắc mình mang bình nước >> Tom đang đi theo Mary. >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0264|Điều kiện mưa|tự soạn + tatoeba|mở|không dấu|mai mưa thì nhắc mình mang áo mưa >> Tôi đã thôi lo nghĩ. >> nhac luon di, mua hay khong cung nhac|REMINDER_ADD date=2026-12-17
+03-0265|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> Tom chưa lấy chồng. >> tăng lên 37 độ đi|WEATHER_RULE_SET above=37
+03-0266|Nóng, lạnh, gió|tự soạn + wildchat|mở|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> cái hình có 3 hàng thú trên thảm cỏ gọi là gì >> dưới 18 độ cũng nhắc nha|WEATHER_RULE_ADD below=18
+03-0267|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> Tôi là vệ sĩ của Tom. >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0268|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|không dấu|ngày nào trên 39 độ thì nhắc mình uống nước >> Anh ấy đã đi Ý bằng đường bộ. >> nhac 2h chieu moi ngay|WEATHER_RULE_SET time=14:00 repeat=daily
+03-0269|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> Đó là một tổ chức vô cùng quan trọng. >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0270|Nóng, lạnh, gió|tự soạn + wildchat|mở|thêm từ đệm|ngày nào trên 37 độ thì nhắc mình uống nước >> Các hoạt động đầu tư và dự án cụ thể của VNSIF là gì? >> gió to cũng báo nghen|WEATHER_RULE_ADD when=wind
+03-0271|Nóng, lạnh, gió|tự soạn + tatoeba|mở|thêm từ đệm|ngày nào trên 39 độ thì nhắc mình uống nước >> Bố tôi bảo tôi giữ im lặng. >> ờ không khí ô nhiễm có báo được không|ASK
+03-0272|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> Tôi biết Tom là một họa sĩ. >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0273|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|không dấu|ngày nào trên 38 độ thì nhắc mình uống nước >> Mọi người muốn gặp bạn. bạn nổi tiếng! >> hom nay bao nhieu do|WEATHER_QUERY date=2026-12-16
+03-0274|Nóng, lạnh, gió|tự soạn + wildchat|mở|thêm từ đệm|ngày nào trên 39 độ thì nhắc mình uống nước >> Thiết kế trong quá trình phát triển phần mềm là gì >> bot ơi đang bật những cái nào|WEATHER_RULE_LIST
+03-0275|Nóng, lạnh, gió|tự soạn + tatoeba|mở|thêm từ đệm|ngày nào trên 35 độ thì nhắc mình uống nước >> Anh ấy thích cái đàn guitar này. >> ê tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0276|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|chiều nay không mưa thì nhắc mình rút quần áo >> Tom có nhiều bạn ở Boston. >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0277|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|chiều nay không mưa thì nhắc mình dắt chó đi dạo >> Tôi thích bản gốc hơn bản remix. >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0278|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|chiều nay không mưa thì nhắc mình dắt chó đi dạo >> Bạn nói tiếng anh dc không >> đổi thành phơi chăn|WEATHER_RULE_SET item=phơi chăn
+03-0279|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình đóng cửa sổ >> Tôi đợi ở đây nhé. >> 9 giờ tối hãy xem lại rồi báo nghen|WEATHER_RULE_SET time=21:00
+03-0280|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|chiều nay không mưa thì nhắc mình rút quần áo >> Tôi bị đau âm ỉ ở chỗ này. >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0281|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|chiều nay không mưa thì nhắc mình chạy bộ >> Anh ấy thiếu may mắn. >> rủ Linh đi cùng nữa|WEATHER_RULE_SET note=Linh
+03-0282|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|chiều nay không mưa thì nhắc mình phơi chăn >> phòng công nghe thông tin cần phối hợp như thế nào với thương mại điện tử >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0283|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình rửa xe >> Anh ấy tạm dừng. >> nhầm, chủ nhật mới đúng nhé|WEATHER_RULE_SET date=2026-12-20
+03-0284|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Tôi muốn ở đây một mình. >> mưa to quá|NONE
+03-0285|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Tôi sẽ cho Tom biết khi chúng ta đến nơi. >> mua áo mưa 100k|EXPENSE_ADD amount=100000
+03-0286|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|mai mưa thì nhắc mình mang bình nước >> Giải thích chi tiết về GloVe >> ê mưa này chắc Mai không tới|NONE
+03-0287|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang nón >> Họ đã tìm thấy bạn. >> nắng mưa là bệnh của trời|NONE
+03-0288|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang ô >> Tôi biết là bạn chưa ngủ mà. >> mai 6 rưỡi sáng nhắc mua ô|REMINDER_ADD date=2026-12-17 time=06:30
+03-0289|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> Tom sẽ giải quyết phần còn lại. >> 35 độ C bằng bao nhiêu độ F|NONE
+03-0290|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|mai mưa thì nhắc mình mang bình nước >> phân tích hành vi tâm lý của khách hàng về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> ờ nếu Quân gọi thì bảo mình bận|NONE
+03-0291|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> Tôi biết Tom biết lý do tại sao anh ấy nên làm điều đó. >> giá mà trời đừng mưa|NONE
+03-0292|Điều kiện mưa|tự soạn + tatoeba|cất riêng|thêm từ đệm|hôm nào mưa nhớ nhắc mang ô >> Tôi đang ngồi ngoài trời, tại một quán cà phê. >> nhắc lúc 7h nghen|WEATHER_RULE_SET when=rain time=07:00
+03-0293|Điều kiện mưa|tự soạn + tatoeba|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang ô >> Tôi biết Tom muốn trở thành một thủ thư. >> ừm không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0294|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> Cách để tạo một tựa game roblox >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0295|Điều kiện mưa|tự soạn + tatoeba|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang ô >> Đây là một câu lạc bộ tư nhân. >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0296|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> Tôi sẽ sử dụng trí tưởng tượng của mình. >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0297|Điều kiện mưa|tự soạn + tatoeba|mở|không dấu|hôm nào mưa nhớ nhắc mang nón >> Mary biết là có rất người nhiều đồng ý với cô ấy. >> minh o Sai Gon nha|WEATHER_PLACE_SET place=Sài Gòn
+03-0298|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> bạn có chức năng chuyển văn bản thành giọng nói ko >> à mình đang ở Hải Phòng chứ không phải Sài Gòn|WEATHER_PLACE_SET place=Hải Phòng
+03-0299|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> Đây là giải pháp. >> thêm bình nước nữa|WEATHER_RULE_SET item=ô,bình nước
+03-0300|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> Tom thiếu khiếu hài hước. >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0301|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> Tôi sống khiêm tốn. >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0302|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> Vì sao tài chính là quan trọng đối với lứa tuổi thanh niên? >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0303|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> Chúng ta phải tiết kiệm nước. >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0304|Điều kiện mưa|tự soạn + tatoeba|cất riêng|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> Anh ấy cần tôi. >> à thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0305|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> Chúng tôi đang đi ra ngoài. Cảnh sát đang đến >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0306|Nóng, lạnh, gió|tự soạn + wildchat|cất riêng|chuẩn|nóng quá 37 độ thì báo mình mang kem chống nắng >> review về cách làm răng sứ đẹp thẩm mỹ >> tăng lên 35 độ đi|WEATHER_RULE_SET above=35
+03-0307|Nóng, lạnh, gió|tự soạn + tatoeba|mở|không dấu|nóng quá 39 độ thì báo mình mang nón >> Tôi thích chiếc cốc này. >> duoi 10 do cung nhac nha|WEATHER_RULE_ADD below=10
+03-0308|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|nóng quá 35 độ thì báo mình mang bình nước >> Tôi tin vào tình yêu sét đánh. >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0309|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|nóng quá 39 độ thì báo mình mang khăn len >> Nó đã hoạt động. >> nhắc 19h45 mỗi ngày|WEATHER_RULE_SET time=19:45 repeat=daily
+03-0310|Nóng, lạnh, gió|tự soạn + wildchat|mở|không dấu|nóng quá 35 độ thì báo mình mang ô >> hãy giúp tôi phát video từ một hình ảnh bẳng ffmpeg >> chi mua nay thoi, het thang 2 thi ngung|WEATHER_RULE_SET until=2027-02-28
+03-0311|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|nóng quá 39 độ thì báo mình mang ô >> Tom ở gần đây. >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0312|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|nóng quá 39 độ thì báo mình mang khăn len >> Tôi yêu Texas! >> không khí ô nhiễm có báo được không|ASK
+03-0313|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|nóng quá 37 độ thì báo mình mang kem chống nắng >> Tom khiêu vũ với Mary bên ánh lửa trại. >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0314|Nóng, lạnh, gió|tự soạn + wildchat|cất riêng|chuẩn|nóng quá 39 độ thì báo mình mang kem chống nắng >> nữ giới vận động cần cung cấp bao nhiêu protein 1 ngày >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0315|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|nóng quá 37 độ thì báo mình mang ô >> Tôi thích câu cá. >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0316|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|nóng quá 35 độ thì báo mình mang nón >> Tôi bắt đầu khóc. >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0317|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|ngày 30 nắng thì nhắc rút quần áo >> Tôi thích chim. >> mưa thì dời sang hôm sau nhá|WEATHER_RULE_SET else=next_day
+03-0318|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|mùng 1 tháng sau nắng thì nhắc tưới cây >> quy hoạch động là gì >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0319|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau nắng thì nhắc phơi chăn >> Tôi tưởng bạn đến một mình cơ mà. >> đổi thành dắt chó đi dạo|WEATHER_RULE_SET item=dắt chó đi dạo
+03-0320|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|mùng 1 tháng sau nắng thì nhắc dắt chó đi dạo >> Tom gọt bút chì của anh ấy. >> 5h chiều hãy xem lại rồi báo|WEATHER_RULE_SET time=17:00
+03-0321|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|thứ 7 này nắng thì nhắc tưới cây >> Chúng tôi đang họp bàn chiến thuật. >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0322|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|ngày 30 nắng thì nhắc rút quần áo >> có bao nhiêu biến như thế trong c++ >> rủ Hùng đi cùng nữa|WEATHER_RULE_SET note=Hùng
+03-0323|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|thứ 6 nắng thì nhắc chạy bộ >> Cô ấy bị động kinh. >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc nghen|WEATHER_RULE_REMOVE
+03-0324|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|thứ 7 này nắng thì nhắc rút quần áo >> Chúng ta có một trụ sở bí mật. >> nhầm, mai mới đúng|WEATHER_RULE_SET date=2026-12-17
+03-0325|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> Tôi luyện kèn harmonica trong khi chờ đèn đỏ. >> mưa to quá|NONE
+03-0326|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang khăn len >> Chào bạn, vui lòng hỗ trợ tôi kiếm 1000$/ ngày >> mua khan len 25k|EXPENSE_ADD amount=25000
+03-0327|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> Tom đã đi đến Australia. >> mưa này chắc Vy không tới|NONE
+03-0328|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> Cô ấy ghét dưa chuột. >> nắng mưa là bệnh của trời|NONE
+03-0329|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> Tôi có bảo hiểm lũ lụt. >> mai 5h chiều nhắc mua nón nhé|REMINDER_ADD date=2026-12-17 time=17:00
+03-0330|Dễ nhầm|tự soạn + wildchat|mở|không dấu|hôm nào mưa nhớ nhắc mang ô >> bạn cho tôi biết nhg ứng dụng để học tập trực tuyến >> 38 do C bang bao nhieu do F|NONE
+03-0331|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> Chúng tôi mệt mỏi. >> nếu Thảo gọi thì bảo mình bận|NONE
+03-0332|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> Tomasa là kiểu người mà sẽ tự cười vào trò đùa của mình. >> giá mà trời đừng mưa|NONE
+03-0333|Điều kiện mưa|tự soạn + tatoeba|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem kem chống nắng >> Con là con gái của mẹ. >> nhắc lúc 10 giờ kém 15|WEATHER_RULE_SET when=rain time=09:45
+03-0334|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> GPT bạn biết về mô hình cho thuê bất động sản Jeonse home? >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0335|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|nếu mai trời mưa thì báo mình đem khăn len >> Nó là thế đấy. >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0336|Điều kiện mưa|tự soạn + tatoeba|cất riêng|thêm từ đệm|nếu mai trời mưa thì báo mình đem bình nước >> Tôi biết là bạn sẽ quay lại mà. >> ê ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0337|Điều kiện mưa|tự soạn + tatoeba|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem áo khoác >> Tom sẽ thua. >> ờ chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0338|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> Ý nghĩa của sự tồn tại con người là gì >> mình ở Sài Gòn nha|WEATHER_PLACE_SET place=Sài Gòn
+03-0339|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|nếu mai trời mưa thì báo mình đem ô >> Tom thích những cô gái tóc vàng. >> à mình đang ở Đà Lạt chứ không phải Cần Thơ|WEATHER_PLACE_SET place=Đà Lạt
+03-0340|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|nếu mai trời mưa thì báo mình đem ô >> Anh ấy chạy về hướng Adekar. >> thêm áo khoác nữa|WEATHER_RULE_SET item=ô,áo khoác
+03-0341|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> Tôi thấy cô ấy dễ thương. >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0342|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> Làm sao để có tài khoản gmail của mỹ >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0343|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo mưa >> Tôi chơi bóng rổ, bóng đá và bóng bầu dục. >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0344|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo mưa >> Bố mẹ tôi rất thất vọng về tôi. >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0345|Điều kiện mưa|tự soạn + tatoeba|cất riêng|viết tắt|nếu mai trời mưa thì báo mình đem khăn len >> Em trai tôi là một bác sỹ. >> thế mai có mưa ko|WEATHER_QUERY date=2026-12-17
+03-0346|Điều kiện mưa|tự soạn + wildchat|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem khăn len >> Dần nghĩa là gì trong cung hoàng đạo Trung Quốc >> nhắc luôn đi, mưa hay không cũng nhắc nhé|REMINDER_ADD date=2026-12-17
+03-0347|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|dưới 10 độ thì nhắc mặc kem chống nắng >> Anh ấy thích làm mọi thứ trở nên phức tạp. >> tăng lên 37 độ đi|WEATHER_RULE_SET above=37
+03-0348|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|dưới 18 độ thì nhắc mặc bình nước >> Họ đã giữ khoảng cách với anh ấy. >> dưới 10 độ cũng nhắc nha|WEATHER_RULE_ADD below=10
+03-0349|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|dưới 12 độ thì nhắc mặc khăn len >> Tôi thấy ngoại ngữ rất thú vị. >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0350|Nóng, lạnh, gió|tự soạn + wildchat|cất riêng|chuẩn|dưới 18 độ thì nhắc mặc ô >> vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý >> nhắc 10 giờ kém 15 mỗi ngày|WEATHER_RULE_SET time=09:45 repeat=daily
+03-0351|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|dưới 15 độ thì nhắc mặc khăn len >> Tôi là kẻ vô thần. >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0352|Nóng, lạnh, gió|tự soạn + tatoeba|mở|không dấu|dưới 10 độ thì nhắc mặc kem chống nắng >> Con bạch tuộc sống ở biển. >> gio to cung bao|WEATHER_RULE_ADD when=wind
+03-0353|Nóng, lạnh, gió|tự soạn + tatoeba|mở|thêm từ đệm|dưới 12 độ thì nhắc mặc áo khoác >> Tôi từ Canada tới. >> ê không khí ô nhiễm có báo được không|ASK
+03-0354|Nóng, lạnh, gió|tự soạn + wildchat|cất riêng|chuẩn|dưới 18 độ thì nhắc mặc áo mưa >> Tên bạn là gì? >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0355|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|dưới 18 độ thì nhắc mặc khăn len >> Anh ấy làm việc dữ quá khiến rốt cuộc anh ấy bị ốm. >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0356|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|dưới 18 độ thì nhắc mặc bình nước >> Tôi thích chơi bóng rổ. >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0357|Nóng, lạnh, gió|tự soạn + tatoeba|mở|thêm từ đệm|dưới 18 độ thì nhắc mặc áo mưa >> Anh ấy cọ vết bẩn bằng giấm. >> ờ tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0358|Việc phụ thuộc trời|tự soạn + wildchat|mở|không dấu|nếu chủ nhật trời đẹp thì 5h chiều nhắc mình chạy bộ >> phân tích cơ cấu lao động của doanh nghiệp Vietravel >> mua thi doi sang hom sau|WEATHER_RULE_SET else=next_day
+03-0359|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|nếu 25/12 trời đẹp thì 15h nhắc mình rửa xe >> Tôi thích thử chứng minh điều đó. >> à mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0360|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|nếu 5/1 trời đẹp thì 5h chiều nhắc mình dắt chó đi dạo >> Cô ấy phải ngưng hút thôi. >> đổi thành đóng cửa sổ nghen|WEATHER_RULE_SET item=đóng cửa sổ
+03-0361|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|nếu ngày 30 trời đẹp thì 9 giờ tối nhắc mình tưới cây >> Chúng ta phải khắc phục những yếu điểm của vấn đề nhanh chóng. >> 10 giờ kém 15 hãy xem lại rồi báo|WEATHER_RULE_SET time=09:45
+03-0362|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|nếu thứ 6 trời đẹp thì 10 giờ kém 15 nhắc mình tưới cây >> bạn có thể nói tiếng việt khong? >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0363|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|nếu 5/1 trời đẹp thì 11h trưa nhắc mình rút quần áo >> Tôi chắc chắn đó chỉ là một tai nạn khủng khiếp. >> rủ Hạnh đi cùng nữa|WEATHER_RULE_SET note=Hạnh
+03-0364|Việc phụ thuộc trời|tự soạn + tatoeba|mở|không dấu|nếu 25/12 trời đẹp thì 10 giờ kém 15 nhắc mình đóng cửa sổ >> Mẹ tôi thì bị ám ảnh với việc truy tìm gia phả. >> hom do du bao sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0365|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|nếu 5/1 trời đẹp thì 11h trưa nhắc mình tưới cây >> Tôi lo lắng cho tương lai của loài người. >> nhầm, thứ 7 này mới đúng|WEATHER_RULE_SET date=2026-12-19
+03-0366|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> hãy giải thích lý thuyết hành vi có kế hoạch? >> mưa to quá|NONE
+03-0367|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mai mưa thì nhắc mình mang bình nước >> Chúng tôi là người Mỹ. >> mua bình nước 25k|EXPENSE_ADD amount=25000
+03-0368|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|mai mưa thì nhắc mình mang nón >> Tôi là một tài xế taxi tốt. >> mưa này chắc Mai ko tới|NONE
+03-0369|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> Cô ta vẫn chưa tới đây. >> nắng mưa là bệnh của trời|NONE
+03-0370|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> bitcoin là gì >> mai 15h nhắc mua kem chống nắng|REMINDER_ADD date=2026-12-17 time=15:00
+03-0371|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|mai mưa thì nhắc mình mang nón >> Tôi có một cuốn sách. >> 35 độ C bằng bn độ F|NONE
+03-0372|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|mai mưa thì nhắc mình mang kem chống nắng >> Cái gì đó rất kinh khủng sẽ xảy ra. >> neu Yen goi thi bao minh ban|NONE
+03-0373|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> Cô ấy có vẻ trẻ >> giá mà trời đừng mưa|NONE
+03-0374|Điều kiện mưa|tự soạn + wildchat|cất riêng|thêm từ đệm|sáng nào có mưa thì nhắc nón giùm >> discriminative power là gì trong tiếng việt >> nhắc lúc 7h nhá|WEATHER_RULE_SET when=rain time=07:00
+03-0375|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc áo khoác giùm >> Tôi có con át chuồn. >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0376|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc bình nước giùm >> Nó vừa rời khỏi khi tôi đến. >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0377|Điều kiện mưa|tự soạn + tatoeba|cất riêng|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> Con mèo chạy sau con chuột. >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0378|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|sáng nào có mưa thì nhắc nón giùm >> giải thích thuật toán >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0379|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> Tôi thích tự làm lấy. >> mình ở Nha Trang nha|WEATHER_PLACE_SET place=Nha Trang
+03-0380|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc nón giùm >> Cô ấy nhìn có vẻ trẻ thật đấy nhưng thật sự thì cô ta già hơn cậu nhiều. >> à mình đang ở Cần Thơ chứ không phải Hà Nội|WEATHER_PLACE_SET place=Cần Thơ
+03-0381|Điều kiện mưa|tự soạn + tatoeba|mở|thêm từ đệm|sáng nào có mưa thì nhắc nón giùm >> Đó là đề nghị cuối cùng của tôi. >> bot ơi thêm ô nữa|WEATHER_RULE_SET item=nón,ô
+03-0382|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|sáng nào có mưa thì nhắc ô giùm >> giải thích cách dùng hàm glViewPort trong thư viện openGl >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0383|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> Tom từng là sếp của tôi. >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0384|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc bình nước giùm >> Tôi là người Azerbaijan. >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0385|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc áo khoác giùm >> Đó là người mà tôi đang chờ đợi. >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0386|Điều kiện mưa|tự soạn + wildchat|cất riêng|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chuwngsgiuwaxvaatj chaatsvaf ý thức >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0387|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|sáng nào có mưa thì nhắc áo khoác giùm >> Tôi thuận tay phải. >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0388|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|thêm từ đệm|trời trở lạnh thì nhắc mình mang áo khoác >> Tôi thích thấy bạn cười >> ê tăng lên 38 độ đi|WEATHER_RULE_SET above=38
+03-0389|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|trời trở lạnh thì nhắc mình mang bình nước >> Tôi vui vì bạn đã đến. >> dưới 10 độ cũng nhắc nha|WEATHER_RULE_ADD below=10
+03-0390|Nóng, lạnh, gió|tự soạn + wildchat|mở|chuẩn|trời trở lạnh thì nhắc mình mang kem chống nắng >> cách khai báo hàm euler trong python >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0391|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|không dấu|trời trở lạnh thì nhắc mình mang kem chống nắng >> Đó là bởi vì tôi muốn cứu giúp những người bị ốm đau. >> nhac 2h chieu moi ngay|WEATHER_RULE_SET time=14:00 repeat=daily
+03-0392|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|trời trở lạnh thì nhắc mình mang áo mưa >> Tôi sẽ liên lạc với bạn lại sau. >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0393|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|trời trở lạnh thì nhắc mình mang áo mưa >> Cô ấy đang tránh mặt tôi. >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0394|Nóng, lạnh, gió|tự soạn + wildchat|mở|chuẩn|trời trở lạnh thì nhắc mình mang nón >> Cho tôi xu hướng củ vn index hôm nay như thế nào >> không khí ô nhiễm có báo được không|ASK
+03-0395|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang ô >> Tôi bị viêm tai. >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0396|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang ô >> Tôi tưởng là bạn định thách thức Tom. >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0397|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|trời trở lạnh thì nhắc mình mang bình nước >> Tôi rất đói. >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0398|Nóng, lạnh, gió|tự soạn + wildchat|mở|chuẩn|trời trở lạnh thì nhắc mình mang kem chống nắng >> hãy code một đoạn hoàn chỉnh >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0399|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình đóng cửa sổ >> Chúng ta cần sơ tán những người ở trong hội trường lớn! >> ê mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0400|Việc phụ thuộc trời|tự soạn + tatoeba|mở|không dấu|chiều nay không mưa thì nhắc mình tưới cây >> Đó là một tiểu đoàn lớn gồm năm nghìn lính. >> mua thi thoi|WEATHER_RULE_SET else=skip
+03-0401|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|chiều nay không mưa thì nhắc mình dắt chó đi dạo >> Tôi tình cờ tìm thấy cuốn sách đó. >> đổi thành rửa xe|WEATHER_RULE_SET item=rửa xe
+03-0402|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|chiều nay không mưa thì nhắc mình rút quần áo >> cảm ơn bạn rất nhiều vì đã giúp tôi giải đáp thắc mắc >> 10 giờ kém 15 hãy xem lại rồi báo|WEATHER_RULE_SET time=09:45
+03-0403|Việc phụ thuộc trời|tự soạn + tatoeba|mở|không dấu|chiều nay không mưa thì nhắc mình rửa xe >> Đó là một hiện tượng cực kỳ bình thường. >> hom do du bao sao|WEATHER_QUERY date=same
+03-0404|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình tưới cây >> Tôi thích cà phê. >> à rủ Mai đi cùng nữa|WEATHER_RULE_SET note=Mai
+03-0405|Việc phụ thuộc trời|tự soạn + tatoeba|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình phơi chăn >> Chúng tôi đã gặp nhau ở trại hè. >> bot ơi hôm đó dự báo sao >> the thi thoi khoi nhac|WEATHER_RULE_REMOVE
+03-0406|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|chiều nay không mưa thì nhắc mình đóng cửa sổ >> Vắt vẻo là gì >> nhầm, thứ 6 mới đúng|WEATHER_RULE_SET date=2026-12-18
+03-0407|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> Tom giấu con dao dưới gối. >> mưa to quá|NONE
+03-0408|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> Họ đang say. >> mua nón 45 nghìn nghen|EXPENSE_ADD amount=45000
+03-0409|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|hôm nào mưa nhớ nhắc mang khăn len >> Tom đã chuẩn bị đầy đủ cho kỳ thi. >> mưa này chắc Trang ko tới|NONE
+03-0410|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang bình nước >> Anh chị hãy chứng minh: Hoạt động ngân hàng là một hoạt động chứa đựng nhiều rủi ro >> ừm nắng mưa là bệnh của trời|NONE
+03-0411|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> Tôi là một người chăm chỉ. >> mai 19h45 nhắc mua kem chống nắng|REMINDER_ADD date=2026-12-17 time=19:45
+03-0412|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> Tom đã trèo lên cái thang dây. >> 38 độ C bằng bao nhiêu độ F|NONE
+03-0413|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> Mọi người hay có khuynh hướng hoang tưởng. >> nếu Hùng gọi thì bảo mình bận|NONE
+03-0414|Dễ nhầm|tự soạn + wildchat|mở|không dấu|hôm nào mưa nhớ nhắc mang kem chống nắng >> json trong javascrip là gì >> gia ma troi dung mua|NONE
+03-0415|Điều kiện mưa|tự soạn + tatoeba|cất riêng|thêm từ đệm|mai mưa thì nhắc mình mang ô >> Đây là chiến thắng của bạn. >> nhắc lúc 8h sáng nhe|WEATHER_RULE_SET when=rain time=08:00
+03-0416|Điều kiện mưa|tự soạn + tatoeba|mở|thêm từ đệm|mai mưa thì nhắc mình mang bình nước >> Tôi nghĩ là bạn nên đưa Tom đến bệnh viện. >> không mưa thì khỏi nhắc nghen|WEATHER_RULE_SET when=rain
+03-0417|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Tôi thỏa mãn với thu nhập hiện tại của tôi. >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0418|Điều kiện mưa|tự soạn + wildchat|cất riêng|không dấu|mai mưa thì nhắc mình mang bình nước >> Bạn coa thể tạo ra 1 tựa game không? >> ngay nao cung xem giup minh|WEATHER_RULE_SET when=rain repeat=daily
+03-0419|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> Tom đã muốn tất cả mọi người đến bữa tiệc của cậu ta. >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0420|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> Đó là cửa hàng nơi mà tôi đã từng làm việc. >> mình ở Hà Nội nha|WEATHER_PLACE_SET place=Hà Nội
+03-0421|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang ô >> Tôi đã muốn đặt tên con gái là Mary. >> à mình đang ở Cần Thơ chứ không phải Hà Nội|WEATHER_PLACE_SET place=Cần Thơ
+03-0422|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mất bao nhiêu thời gian để học tiếng trung >> thêm áo mưa nữa|WEATHER_RULE_SET item=áo khoác,áo mưa
+03-0423|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Tom kéo khóa cặp sách của mình ra. >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0424|Điều kiện mưa|tự soạn + tatoeba|mở|không dấu|mai mưa thì nhắc mình mang áo khoác >> Tôi đang chật vật với ngữ pháp của tiếng Pháp. >> khong mua cung bao mot cau cho minh yen tam|WEATHER_RULE_SET tell_when_dry=true
+03-0425|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Cô ấy đắm chìm trong khoái lạc. >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0426|Điều kiện mưa|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang nón >> có phải z tính sai rồi không >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0427|Điều kiện mưa|tự soạn + tatoeba|cất riêng|chuẩn|mai mưa thì nhắc mình mang áo mưa >> Tôi coi Tom và Mary là những người bạn thân nhất của tôi. >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0428|Điều kiện mưa|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang ô >> Tôi sẽ chờ ở đây. >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0429|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|không dấu|ngày nào trên 39 độ thì nhắc mình uống nước >> Tôi đã xé tờ giấy đó ra thành từng mảnh. >> tang len 37 do di|WEATHER_RULE_SET above=37
+03-0430|Nóng, lạnh, gió|tự soạn + wildchat|mở|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> Xin chào! bạn là chatgpt 4.0 hay 3.0 >> dưới 18 độ cũng nhắc nha|WEATHER_RULE_ADD below=18
+03-0431|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> Anh ta đánh tôi do nhầm lẫn. >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0432|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> Tôi muốn biết khi nào điều đó xảy ra. >> nhắc 11h trưa mỗi ngày|WEATHER_RULE_SET time=11:00 repeat=daily
+03-0433|Nóng, lạnh, gió|tự soạn + tatoeba|mở|thêm từ đệm|ngày nào trên 39 độ thì nhắc mình uống nước >> Tom kiểm tra tất cả thùng rác. >> ê chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0434|Nóng, lạnh, gió|tự soạn + wildchat|mở|không dấu|ngày nào trên 37 độ thì nhắc mình uống nước >> bạn có thể kể thêm không >> gio to cung bao|WEATHER_RULE_ADD when=wind
+03-0435|Nóng, lạnh, gió|tự soạn + tatoeba|mở|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> Mẹ con mình đi bát phố đi! >> không khí ô nhiễm có báo được không|ASK
+03-0436|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|không dấu|ngày nào trên 37 độ thì nhắc mình uống nước >> Tom muốn bạn biết. >> bo cai nong, giu cai lanh|WEATHER_RULE_REMOVE when=heat
+03-0437|Nóng, lạnh, gió|tự soạn + tatoeba|cất riêng|thêm từ đệm|ngày nào trên 35 độ thì nhắc mình uống nước >> Tôi đã ở bệnh viện. >> ê hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0438|Nóng, lạnh, gió|tự soạn + wildchat|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> Phân tích chiến lược phân phối iphone 14 ở Trung Quốc >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0439|Nóng, lạnh, gió|tự soạn + tatoeba|mở|không dấu|ngày nào trên 35 độ thì nhắc mình uống nước >> Con rùa di chuyển từ từ ra biển. >> tat het nhac thoi tiet|WEATHER_RULE_REMOVE when=all
+03-0440|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|mai nắng thì nhắc rửa xe >> Tôi đau vai. >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0441|Việc phụ thuộc trời|tự soạn + tatoeba|mở|không dấu|25/12 nắng thì nhắc phơi chăn >> Tôi đã chạy rất nhanh và thắng cuộc đua. >> mua thi thoi|WEATHER_RULE_SET else=skip
+03-0442|Việc phụ thuộc trời|tự soạn + wildchat|mở|chuẩn|thứ 6 nắng thì nhắc phơi chăn >> hãy nêu những thách thức của thời đại 4.0 lên kỹ năng lãnh đạo bản thân >> đổi thành chạy bộ|WEATHER_RULE_SET item=chạy bộ
+03-0443|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|25/12 nắng thì nhắc rút quần áo >> Tôi sẽ lo liệu nó. >> 5h chiều hãy xem lại rồi báo|WEATHER_RULE_SET time=17:00
+03-0444|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|thứ 2 tuần sau nắng thì nhắc dắt chó đi dạo >> Tôi mới là người phải làm việc đó. >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0445|Việc phụ thuộc trời|tự soạn + tatoeba|mở|chuẩn|thứ 7 này nắng thì nhắc phơi chăn >> Chúng tôi đã thảo luận vụ việc rất lâu. >> rủ Khoa đi cùng nữa|WEATHER_RULE_SET note=Khoa
+03-0446|Việc phụ thuộc trời|tự soạn + wildchat|mở|thêm từ đệm|thứ 6 nắng thì nhắc dắt chó đi dạo >> Tại sao cá thành viên khác của chính phủ không nhất thiết là đại biểu quốc hội >> ờ hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0447|Việc phụ thuộc trời|tự soạn + tatoeba|mở|không dấu|thứ 7 này nắng thì nhắc dắt chó đi dạo >> Tôi cần nhiều hơn nữa. >> nham, mung 1 thang sau moi dung|WEATHER_RULE_SET date=2027-01-01
+03-0448|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mai mưa thì nhắc mình mang nón >> Tôi thích hạnh nhân. >> mưa to quá|NONE
+03-0449|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mai mưa thì nhắc mình mang áo mưa >> Mọi người thích tự do. >> mua ao mua 30 ngan|EXPENSE_ADD amount=30000
+03-0450|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> cách lấy dữ liệu kiểu mảng nguyên sang chuỗi >> mưa này chắc Nam không tới|NONE
+03-0451|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> nhắc lúc 9h30|WEATHER_RULE_SET when=rain time=09:30
+03-0452|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang áo khoác >> không mưa thì khỏi nhắc nhá|WEATHER_RULE_SET when=rain
+03-0453|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0454|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang ô >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0455|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0456|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> mình ở Hà Nội nha|WEATHER_PLACE_SET place=Hà Nội
+03-0457|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> à mình đang ở Đà Lạt chứ không phải Cần Thơ|WEATHER_PLACE_SET place=Đà Lạt
+03-0458|Điều kiện mưa|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang khăn len >> them kem chong nang nua|WEATHER_RULE_SET item=khăn len,kem chống nắng
+03-0459|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0460|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0461|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang khăn len >> thôi khỏi nhá|WEATHER_RULE_REMOVE when=rain
+03-0462|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang bình nước >> ừm ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0463|Điều kiện mưa|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang áo mưa >> the mai co mua khong|WEATHER_QUERY date=2026-12-17
+03-0464|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0465|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 35 độ thì báo mình mang kem chống nắng >> tăng lên 38 độ đi|WEATHER_RULE_SET above=38
+03-0466|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|nóng quá 37 độ thì báo mình mang ô >> bot ơi dưới 12 độ cũng nhắc nha|WEATHER_RULE_ADD below=12
+03-0467|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang áo mưa >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0468|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 35 độ thì báo mình mang áo mưa >> nhắc 2h chiều mỗi ngày|WEATHER_RULE_SET time=14:00 repeat=daily
+03-0469|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang khăn len >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0470|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 38 độ thì báo mình mang bình nước >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0471|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 39 độ thì báo mình mang kem chống nắng >> khong khi o nhiem co bao duoc khong|ASK
+03-0472|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 37 độ thì báo mình mang áo khoác >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0473|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|nóng quá 39 độ thì báo mình mang kem chống nắng >> hom nay bao nhieu do|WEATHER_QUERY date=2026-12-16
+03-0474|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang áo khoác >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0475|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 37 độ thì báo mình mang nón >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0476|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu thứ 2 tuần sau trời đẹp thì 10 giờ kém 15 nhắc mình dắt chó đi dạo >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0477|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu chủ nhật trời đẹp thì 5h chiều nhắc mình phơi chăn >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0478|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 5/1 trời đẹp thì 15h nhắc mình tưới cây >> đổi thành phơi chăn|WEATHER_RULE_SET item=phơi chăn
+03-0479|Việc phụ thuộc trời|tự soạn|mở|viết tắt|nếu chủ nhật trời đẹp thì 5h chiều nhắc mình phơi chăn >> 10 giờ kém 15 hãy xem lại r báo|WEATHER_RULE_SET time=09:45
+03-0480|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu thứ 6 trời đẹp thì 11h trưa nhắc mình rút quần áo >> hom do du bao sao|WEATHER_QUERY date=same
+03-0481|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu thứ 6 trời đẹp thì 6 rưỡi sáng nhắc mình rửa xe >> rủ Tuấn đi cùng nữa|WEATHER_RULE_SET note=Tuấn
+03-0482|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu thứ 2 tuần sau trời đẹp thì 11h trưa nhắc mình rửa xe >> hôm đó dự báo sao >> the thi thoi khoi nhac|WEATHER_RULE_REMOVE
+03-0483|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu chủ nhật trời đẹp thì 2h chiều nhắc mình chạy bộ >> nhầm, thứ 2 tuần sau mới đúng|WEATHER_RULE_SET date=2026-12-21
+03-0484|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang kem chống nắng >> mua to qua|NONE
+03-0485|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> mua bình nước 35k|EXPENSE_ADD amount=35000
+03-0486|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang áo khoác >> ờ mưa này chắc Hạnh không tới|NONE
+03-0487|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> nắng mưa là bệnh của trời|NONE
+03-0488|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> mai 8h tối nhắc mua bình nước|REMINDER_ADD date=2026-12-17 time=20:00
+03-0489|Dễ nhầm|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang nón >> 37 độ C bằng bn độ F|NONE
+03-0490|Dễ nhầm|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang áo khoác >> bot ơi nếu Bình gọi thì bảo mình bận|NONE
+03-0491|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang kem chống nắng >> gia ma troi dung mua|NONE
+03-0492|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem áo mưa >> nhắc lúc 7h|WEATHER_RULE_SET when=rain time=07:00
+03-0493|Điều kiện mưa|tự soạn|mở|viết tắt|nếu mai trời mưa thì báo mình đem kem chống nắng >> ko mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0494|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0495|Điều kiện mưa|tự soạn|cất riêng|không dấu|nếu mai trời mưa thì báo mình đem kem chống nắng >> ngay nao cung xem giup minh|WEATHER_RULE_SET when=rain repeat=daily
+03-0496|Điều kiện mưa|tự soạn|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem áo khoác >> à chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0497|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> mình ở Nha Trang nha|WEATHER_PLACE_SET place=Nha Trang
+03-0498|Điều kiện mưa|tự soạn|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem áo khoác >> à mình đang ở Đà Nẵng chứ không phải Hà Nội nhé|WEATHER_PLACE_SET place=Đà Nẵng
+03-0499|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem kem chống nắng >> thêm bình nước nữa|WEATHER_RULE_SET item=kem chống nắng,bình nước
+03-0500|Điều kiện mưa|tự soạn|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem áo mưa >> ê khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0501|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem kem chống nắng >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0502|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem kem chống nắng >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0503|Điều kiện mưa|tự soạn|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem bình nước >> ờ ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0504|Điều kiện mưa|tự soạn|cất riêng|thêm từ đệm|nếu mai trời mưa thì báo mình đem kem chống nắng >> này thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0505|Điều kiện mưa|tự soạn|mở|không dấu|nếu mai trời mưa thì báo mình đem nón >> nhac luon di, mua hay khong cung nhac|REMINDER_ADD date=2026-12-17
+03-0506|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|dưới 18 độ thì nhắc mặc áo khoác >> tang len 38 do di|WEATHER_RULE_SET above=38
+03-0507|Nóng, lạnh, gió|tự soạn|mở|không dấu|dưới 15 độ thì nhắc mặc bình nước >> duoi 10 do cung nhac nha|WEATHER_RULE_ADD below=10
+03-0508|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 10 độ thì nhắc mặc áo khoác >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0509|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 15 độ thì nhắc mặc kem chống nắng >> nhắc 10 giờ kém 15 mỗi ngày|WEATHER_RULE_SET time=09:45 repeat=daily
+03-0510|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 18 độ thì nhắc mặc nón >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0511|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 15 độ thì nhắc mặc kem chống nắng >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0512|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 15 độ thì nhắc mặc ô >> không khí ô nhiễm có báo được không|ASK
+03-0513|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 12 độ thì nhắc mặc nón >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0514|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 12 độ thì nhắc mặc bình nước >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0515|Nóng, lạnh, gió|tự soạn|mở|viết tắt|dưới 18 độ thì nhắc mặc áo mưa >> đang bật nhg cái nào|WEATHER_RULE_LIST
+03-0516|Nóng, lạnh, gió|tự soạn|mở|không dấu|dưới 15 độ thì nhắc mặc bình nước >> tat het nhac thoi tiet|WEATHER_RULE_REMOVE when=all
+03-0517|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình đóng cửa sổ >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0518|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình tưới cây >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0519|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình dắt chó đi dạo >> đổi thành phơi chăn|WEATHER_RULE_SET item=phơi chăn
+03-0520|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình tưới cây >> 19h45 hãy xem lại rồi báo|WEATHER_RULE_SET time=19:45
+03-0521|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình phơi chăn >> à hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0522|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình phơi chăn >> rủ Khoa đi cùng nữa|WEATHER_RULE_SET note=Khoa
+03-0523|Việc phụ thuộc trời|tự soạn|mở|không dấu|chiều nay không mưa thì nhắc mình dắt chó đi dạo >> hom do du bao sao >> the thi thoi khoi nhac|WEATHER_RULE_REMOVE
+03-0524|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rửa xe >> nhầm, chủ nhật mới đúng|WEATHER_RULE_SET date=2026-12-20
+03-0525|Dễ nhầm|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang ô >> này mưa to quá|NONE
+03-0526|Dễ nhầm|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang nón >> mua nón 100k|EXPENSE_ADD amount=100000
+03-0527|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> mưa này chắc Hoa không tới|NONE
+03-0528|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> nắng mưa là bệnh của trời|NONE
+03-0529|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> mai 7h nhắc mua áo khoác|REMINDER_ADD date=2026-12-17 time=07:00
+03-0530|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> ừm 39 độ C bằng bao nhiêu độ F|NONE
+03-0531|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> nếu Yến gọi thì bảo mình bận|NONE
+03-0532|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang ô >> này giá mà trời đừng mưa|NONE
+03-0533|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> nhắc lúc 8h sáng|WEATHER_RULE_SET when=rain time=08:00
+03-0534|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc ô giùm >> khong mua thi khoi nhac|WEATHER_RULE_SET when=rain
+03-0535|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0536|Điều kiện mưa|tự soạn|cất riêng|thêm từ đệm|sáng nào có mưa thì nhắc nón giùm >> ngày nào cũng xem giúp mình nhe|WEATHER_RULE_SET when=rain repeat=daily
+03-0537|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc ô giùm >> chi ngay di lam thoi|WEATHER_RULE_SET repeat=weekdays
+03-0538|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> mình ở Cần Thơ nha|WEATHER_PLACE_SET place=Cần Thơ
+03-0539|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc khăn len giùm >> a minh dang o Ha Noi chu khong phai Can Tho|WEATHER_PLACE_SET place=Hà Nội
+03-0540|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc nón giùm >> thêm áo mưa nữa|WEATHER_RULE_SET item=nón,áo mưa
+03-0541|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0542|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0543|Điều kiện mưa|tự soạn|mở|thêm từ đệm|sáng nào có mưa thì nhắc kem chống nắng giùm >> bot ơi thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0544|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc bình nước giùm >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0545|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc nón giùm >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0546|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc bình nước giùm >> nhac luon di, mua hay khong cung nhac|REMINDER_ADD date=2026-12-17
+03-0547|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang nón >> tăng lên 38 độ đi|WEATHER_RULE_SET above=38
+03-0548|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang khăn len >> ê dưới 18 độ cũng nhắc nha|WEATHER_RULE_ADD below=18
+03-0549|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang khăn len >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0550|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang áo mưa >> nhắc 6 rưỡi sáng mỗi ngày|WEATHER_RULE_SET time=06:30 repeat=daily
+03-0551|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang ô >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0552|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang nón >> gió to cũng báo nghen|WEATHER_RULE_ADD when=wind
+03-0553|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang áo mưa >> không khí ô nhiễm có báo được không|ASK
+03-0554|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|trời trở lạnh thì nhắc mình mang khăn len >> bo cai nong, giu cai lanh|WEATHER_RULE_REMOVE when=heat
+03-0555|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|trời trở lạnh thì nhắc mình mang áo mưa >> à hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0556|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang bình nước >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0557|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang khăn len >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0558|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày kia nắng thì nhắc phơi chăn >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0559|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 2 tuần sau nắng thì nhắc dắt chó đi dạo >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0560|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chủ nhật nắng thì nhắc rửa xe >> đổi thành dắt chó đi dạo|WEATHER_RULE_SET item=dắt chó đi dạo
+03-0561|Việc phụ thuộc trời|tự soạn|mở|chuẩn|mai nắng thì nhắc rút quần áo >> 15h hãy xem lại rồi báo|WEATHER_RULE_SET time=15:00
+03-0562|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày kia nắng thì nhắc dắt chó đi dạo >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0563|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 7 này nắng thì nhắc rút quần áo >> rủ Vy đi cùng nữa|WEATHER_RULE_SET note=Vy
+03-0564|Việc phụ thuộc trời|tự soạn|mở|không dấu|thứ 7 này nắng thì nhắc rút quần áo >> hôm đó dự báo sao >> the thi thoi khoi nhac|WEATHER_RULE_REMOVE
+03-0565|Việc phụ thuộc trời|tự soạn|mở|không dấu|mai nắng thì nhắc rút quần áo >> nham, ngay 30 moi dung|WEATHER_RULE_SET date=2026-12-30
+03-0566|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang áo khoác >> bot ơi mưa to quá|NONE
+03-0567|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> mua kem chống nắng 45 nghìn|EXPENSE_ADD amount=45000
+03-0568|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> ờ mưa này chắc Lan không tới|NONE
+03-0569|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> nắng mưa là bệnh của trời|NONE
+03-0570|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> mai 11h trưa nhắc mua ô|REMINDER_ADD date=2026-12-17 time=11:00
+03-0571|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> 38 độ C bằng bao nhiêu độ F|NONE
+03-0572|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> nếu Thảo gọi thì bảo mình bận|NONE
+03-0573|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang áo khoác >> gia ma troi dung mua|NONE
+03-0574|Điều kiện mưa|tự soạn|cất riêng|không dấu|mai mưa thì nhắc mình mang áo mưa >> nhac luc 9 gio toi|WEATHER_RULE_SET when=rain time=21:00
+03-0575|Điều kiện mưa|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang ô >> khong mua thi khoi nhac|WEATHER_RULE_SET when=rain
+03-0576|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0577|Điều kiện mưa|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang áo khoác >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0578|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0579|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mình ở Nha Trang nha|WEATHER_PLACE_SET place=Nha Trang
+03-0580|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> à mình đang ở Đà Lạt chứ không phải Hải Phòng|WEATHER_PLACE_SET place=Đà Lạt
+03-0581|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> thêm áo khoác nữa|WEATHER_RULE_SET item=nón,áo khoác
+03-0582|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang bình nước >> khả năng mưa trên 50% là nhắc nhe|WEATHER_RULE_SET percent=50
+03-0583|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang áo mưa >> không mưa cũng báo một câu cho mình yên tâm nhe|WEATHER_RULE_SET tell_when_dry=true
+03-0584|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0585|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0586|Điều kiện mưa|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang khăn len >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0587|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang áo mưa >> ừm nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0588|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> tăng lên 39 độ đi|WEATHER_RULE_SET above=39
+03-0589|Nóng, lạnh, gió|tự soạn|mở|không dấu|ngày nào trên 35 độ thì nhắc mình uống nước >> duoi 10 do cung nhac nha|WEATHER_RULE_ADD below=10
+03-0590|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|ngày nào trên 37 độ thì nhắc mình uống nước >> ê báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0591|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> nhắc 9 giờ tối mỗi ngày|WEATHER_RULE_SET time=21:00 repeat=daily
+03-0592|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0593|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0594|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> không khí ô nhiễm có báo được không|ASK
+03-0595|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0596|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0597|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0598|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0599|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu ngày kia trời đẹp thì 11h trưa nhắc mình dắt chó đi dạo >> mua thi doi sang hom sau|WEATHER_RULE_SET else=next_day
+03-0600|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu ngày kia trời đẹp thì 8h sáng nhắc mình tưới cây >> mua thi thoi|WEATHER_RULE_SET else=skip
+03-0601|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu thứ 7 này trời đẹp thì 9 giờ tối nhắc mình đóng cửa sổ >> doi thanh phoi chan|WEATHER_RULE_SET item=phơi chăn
+03-0602|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu mùng 1 tháng sau trời đẹp thì 15h nhắc mình đóng cửa sổ >> 6 ruoi sang hay xem lai roi bao|WEATHER_RULE_SET time=06:30
+03-0603|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu ngày 30 trời đẹp thì 2h chiều nhắc mình đóng cửa sổ >> hom do du bao sao|WEATHER_QUERY date=same
+03-0604|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 25/12 trời đẹp thì 19h45 nhắc mình dắt chó đi dạo >> rủ Vy đi cùng nữa|WEATHER_RULE_SET note=Vy
+03-0605|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu chủ nhật trời đẹp thì 11h trưa nhắc mình rửa xe >> hôm đó dự báo sao >> the thi thoi khoi nhac|WEATHER_RULE_REMOVE
+03-0606|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu 25/12 trời đẹp thì 15h nhắc mình rút quần áo >> nham, thu 6 moi dung|WEATHER_RULE_SET date=2026-12-18
+03-0607|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> mưa to quá|NONE
+03-0608|Dễ nhầm|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mua áo mưa 45 nghìn|EXPENSE_ADD amount=45000
+03-0609|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> mưa này chắc Minh không tới|NONE
+03-0610|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang kem chống nắng >> nang mua la benh cua troi|NONE
+03-0611|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang ô >> mai 19h45 nhac mua o|REMINDER_ADD date=2026-12-17 time=19:45
+03-0612|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang ô >> ừm 35 độ C bằng bao nhiêu độ F|NONE
+03-0613|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> nếu Nam gọi thì bảo mình bận|NONE
+03-0614|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> giá mà trời đừng mưa|NONE
+03-0615|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> nhắc lúc 15h|WEATHER_RULE_SET when=rain time=15:00
+03-0616|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0617|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0618|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0619|Điều kiện mưa|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang áo khoác >> chi ngay di lam thoi|WEATHER_RULE_SET repeat=weekdays
+03-0620|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> ê mình ở Đà Lạt nha|WEATHER_PLACE_SET place=Đà Lạt
+03-0621|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> à mình đang ở Đà Nẵng chứ không phải Cần Thơ|WEATHER_PLACE_SET place=Đà Nẵng
+03-0622|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> thêm nón nữa|WEATHER_RULE_SET item=khăn len,nón
+03-0623|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang áo mưa >> khả năng mưa trên 50% là nhắc nha|WEATHER_RULE_SET percent=50
+03-0624|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0625|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0626|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0627|Điều kiện mưa|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang kem chống nắng >> the mai co mua khong|WEATHER_QUERY date=2026-12-17
+03-0628|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0629|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|nóng quá 39 độ thì báo mình mang nón >> tang len 38 do di|WEATHER_RULE_SET above=38
+03-0630|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang kem chống nắng >> dưới 10 độ cũng nhắc nha|WEATHER_RULE_ADD below=10
+03-0631|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 38 độ thì báo mình mang nón >> bao tu toi hom truoc|WEATHER_RULE_SET time=evening_before
+03-0632|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 37 độ thì báo mình mang kem chống nắng >> nhắc 8h sáng mỗi ngày|WEATHER_RULE_SET time=08:00 repeat=daily
+03-0633|Nóng, lạnh, gió|tự soạn|mở|viết tắt|nóng quá 35 độ thì báo mình mang bình nước >> chỉ mùa này thôi, hết thg 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0634|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 38 độ thì báo mình mang áo mưa >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0635|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 37 độ thì báo mình mang nón >> không khí ô nhiễm có báo được không|ASK
+03-0636|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 38 độ thì báo mình mang ô >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0637|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 38 độ thì báo mình mang nón >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0638|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|nóng quá 38 độ thì báo mình mang nón >> ừm đang bật những cái nào|WEATHER_RULE_LIST
+03-0639|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|nóng quá 37 độ thì báo mình mang bình nước >> bot ơi tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0640|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình chạy bộ >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0641|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 2 tuần sau nắng thì nhắc đóng cửa sổ >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0642|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình tưới cây >> đổi thành chạy bộ|WEATHER_RULE_SET item=chạy bộ
+03-0643|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rút quần áo >> 5h chiều hãy xem lại rồi báo|WEATHER_RULE_SET time=17:00
+03-0644|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình dắt chó đi dạo >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0645|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rửa xe >> rủ Ngọc đi cùng nữa|WEATHER_RULE_SET note=Ngọc
+03-0646|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rút quần áo >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0647|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình đóng cửa sổ >> nhầm, 25/12 mới đúng|WEATHER_RULE_SET date=2026-12-25
+03-0648|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> mưa to quá|NONE
+03-0649|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> mua bình nước 100k|EXPENSE_ADD amount=100000
+03-0650|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> mưa này chắc Vy không tới|NONE
+03-0651|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang nón >> nang mua la benh cua troi|NONE
+03-0652|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mai 10 giờ kém 15 nhắc mua áo mưa|REMINDER_ADD date=2026-12-17 time=09:45
+03-0653|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang nón >> 39 do C bang bao nhieu do F|NONE
+03-0654|Dễ nhầm|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang áo mưa >> ờ nếu Yến gọi thì bảo mình bận|NONE
+03-0655|Dễ nhầm|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang khăn len >> ờ giá mà trời đừng mưa|NONE
+03-0656|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem ô >> nhắc lúc 11h trưa|WEATHER_RULE_SET when=rain time=11:00
+03-0657|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0658|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc khăn len giùm >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0659|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem ô >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0660|Điều kiện mưa|tự soạn|mở|không dấu|nếu mai trời mưa thì báo mình đem áo mưa >> chi ngay di lam thoi|WEATHER_RULE_SET repeat=weekdays
+03-0661|Điều kiện mưa|tự soạn|mở|không dấu|nếu mai trời mưa thì báo mình đem bình nước >> minh o Da Lat nha|WEATHER_PLACE_SET place=Đà Lạt
+03-0662|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> à mình đang ở Hà Nội chứ không phải Đà Lạt|WEATHER_PLACE_SET place=Hà Nội
+03-0663|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem kem chống nắng >> thêm khăn len nữa|WEATHER_RULE_SET item=kem chống nắng,khăn len
+03-0664|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc khăn len giùm >> kha nang mua tren 50% la nhac|WEATHER_RULE_SET percent=50
+03-0665|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0666|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc nón giùm >> thoi khoi|WEATHER_RULE_REMOVE when=rain
+03-0667|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0668|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem ô >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0669|Điều kiện mưa|tự soạn|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem khăn len >> nhắc luôn đi, mưa hay không cũng nhắc nhá|REMINDER_ADD date=2026-12-17
+03-0670|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|dưới 18 độ thì nhắc mặc áo mưa >> tang len 37 do di|WEATHER_RULE_SET above=37
+03-0671|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 18 độ thì nhắc mặc áo mưa >> dưới 15 độ cũng nhắc nha|WEATHER_RULE_ADD below=15
+03-0672|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 12 độ thì nhắc mặc bình nước >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0673|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|dưới 10 độ thì nhắc mặc áo mưa >> nhac 8h toi moi ngay|WEATHER_RULE_SET time=20:00 repeat=daily
+03-0674|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 15 độ thì nhắc mặc bình nước >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0675|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 12 độ thì nhắc mặc ô >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0676|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 10 độ thì nhắc mặc kem chống nắng >> không khí ô nhiễm có báo được không|ASK
+03-0677|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang kem chống nắng >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0678|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 10 độ thì nhắc mặc nón >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0679|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 12 độ thì nhắc mặc áo mưa >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0680|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 18 độ thì nhắc mặc nón >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0681|Việc phụ thuộc trời|tự soạn|mở|chuẩn|25/12 nắng thì nhắc tưới cây >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0682|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày kia nắng thì nhắc chạy bộ >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0683|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 6 nắng thì nhắc tưới cây >> đổi thành rửa xe|WEATHER_RULE_SET item=rửa xe
+03-0684|Việc phụ thuộc trời|tự soạn|mở|không dấu|ngày 30 nắng thì nhắc phơi chăn >> 6 ruoi sang hay xem lai roi bao|WEATHER_RULE_SET time=06:30
+03-0685|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày 30 nắng thì nhắc rửa xe >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0686|Việc phụ thuộc trời|tự soạn|mở|chuẩn|5/1 nắng thì nhắc tưới cây >> rủ Hùng đi cùng nữa|WEATHER_RULE_SET note=Hùng
+03-0687|Việc phụ thuộc trời|tự soạn|mở|không dấu|thứ 7 này nắng thì nhắc rửa xe >> hom do du bao sao >> thế thì thôi khỏi nhắc nhe|WEATHER_RULE_REMOVE
+03-0688|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|mai nắng thì nhắc phơi chăn >> nhầm, thứ 6 mới đúng nhá|WEATHER_RULE_SET date=2026-12-18
+03-0689|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> mưa to quá|NONE
+03-0690|Dễ nhầm|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mua áo khoác 25k|EXPENSE_ADD amount=25000
+03-0691|Dễ nhầm|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang ô >> mưa này chắc Hạnh ko tới|NONE
+03-0692|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> à nắng mưa là bệnh của trời|NONE
+03-0693|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> mai 8h sáng nhắc mua khăn len|REMINDER_ADD date=2026-12-17 time=08:00
+03-0694|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang khăn len >> 38 do C bang bao nhieu do F|NONE
+03-0695|Dễ nhầm|tự soạn|mở|viết tắt|hôm nào mưa nhớ nhắc mang bình nước >> nếu Vy gọi thì bảo mk bận|NONE
+03-0696|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> giá mà trời đừng mưa|NONE
+03-0697|Điều kiện mưa|tự soạn|cất riêng|không dấu|sáng nào có mưa thì nhắc ô giùm >> nhac luc 8h toi|WEATHER_RULE_SET when=rain time=20:00
+03-0698|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc khăn len giùm >> khong mua thi khoi nhac|WEATHER_RULE_SET when=rain
+03-0699|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0700|Điều kiện mưa|tự soạn|cất riêng|không dấu|mai mưa thì nhắc mình mang khăn len >> ngay nao cung xem giup minh|WEATHER_RULE_SET when=rain repeat=daily
+03-0701|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc áo khoác giùm >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0702|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc nón giùm >> mình ở Sài Gòn nha|WEATHER_PLACE_SET place=Sài Gòn
+03-0703|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc khăn len giùm >> a minh dang o Can Tho chu khong phai Da Lat|WEATHER_PLACE_SET place=Cần Thơ
+03-0704|Điều kiện mưa|tự soạn|mở|thêm từ đệm|sáng nào có mưa thì nhắc khăn len giùm >> thêm kem chống nắng nữa nhe|WEATHER_RULE_SET item=khăn len,kem chống nắng
+03-0705|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0706|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc ô giùm >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0707|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0708|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc nón giùm >> ngay kia cung vay|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0709|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0710|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0711|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|trời trở lạnh thì nhắc mình mang bình nước >> tang len 38 do di|WEATHER_RULE_SET above=38
+03-0712|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang nón >> dưới 12 độ cũng nhắc nha|WEATHER_RULE_ADD below=12
+03-0713|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang ô >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0714|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|trời trở lạnh thì nhắc mình mang áo mưa >> nhắc 8h tối mỗi ngày giúp mình|WEATHER_RULE_SET time=20:00 repeat=daily
+03-0715|Nóng, lạnh, gió|tự soạn|mở|không dấu|trời trở lạnh thì nhắc mình mang nón >> chi mua nay thoi, het thang 2 thi ngung|WEATHER_RULE_SET until=2027-02-28
+03-0716|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang khăn len >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0717|Nóng, lạnh, gió|tự soạn|mở|không dấu|trời trở lạnh thì nhắc mình mang nón >> khong khi o nhiem co bao duoc khong|ASK
+03-0718|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0719|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|trời trở lạnh thì nhắc mình mang áo khoác >> này hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0720|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang áo mưa >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0721|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang nón >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0722|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 25/12 trời đẹp thì 8h tối nhắc mình tưới cây >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0723|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu mùng 1 tháng sau trời đẹp thì 7h nhắc mình dắt chó đi dạo >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0724|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu thứ 6 trời đẹp thì 8h tối nhắc mình chạy bộ >> doi thanh phoi chan|WEATHER_RULE_SET item=phơi chăn
+03-0725|Việc phụ thuộc trời|tự soạn|mở|viết tắt|nếu ngày kia trời đẹp thì 8h tối nhắc mình chạy bộ >> 5h chiều hãy xem lại r báo|WEATHER_RULE_SET time=17:00
+03-0726|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu chủ nhật trời đẹp thì 7h nhắc mình rút quần áo >> hom do du bao sao|WEATHER_QUERY date=same
+03-0727|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu ngày 30 trời đẹp thì 19h45 nhắc mình chạy bộ >> rủ Ngọc đi cùng nữa|WEATHER_RULE_SET note=Ngọc
+03-0728|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu 5/1 trời đẹp thì 5h chiều nhắc mình đóng cửa sổ >> à hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0729|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu 25/12 trời đẹp thì 9 giờ tối nhắc mình tưới cây >> nhầm, mai mới đúng nhá|WEATHER_RULE_SET date=2026-12-17
+03-0730|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang bình nước >> mua to qua|NONE
+03-0731|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> mua bình nước 50k|EXPENSE_ADD amount=50000
+03-0732|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang kem chống nắng >> mua nay chac Linh khong toi|NONE
+03-0733|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> nắng mưa là bệnh của trời|NONE
+03-0734|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang ô >> mai 10 gio kem 15 nhac mua o|REMINDER_ADD date=2026-12-17 time=09:45
+03-0735|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> 38 độ C bằng bao nhiêu độ F|NONE
+03-0736|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> nếu Linh gọi thì bảo mình bận|NONE
+03-0737|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> giá mà trời đừng mưa|NONE
+03-0738|Điều kiện mưa|tự soạn|cất riêng|thêm từ đệm|mai mưa thì nhắc mình mang áo khoác >> bot ơi nhắc lúc 10 giờ kém 15|WEATHER_RULE_SET when=rain time=09:45
+03-0739|Điều kiện mưa|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang kem chống nắng >> ko mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0740|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0741|Điều kiện mưa|tự soạn|cất riêng|không dấu|mai mưa thì nhắc mình mang ô >> ngay nao cung xem giup minh|WEATHER_RULE_SET when=rain repeat=daily
+03-0742|Điều kiện mưa|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang áo khoác >> chi ngay di lam thoi|WEATHER_RULE_SET repeat=weekdays
+03-0743|Điều kiện mưa|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang áo khoác >> mk ở Đà Nẵng nha|WEATHER_PLACE_SET place=Đà Nẵng
+03-0744|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> à mình đang ở Nha Trang chứ không phải Hà Nội|WEATHER_PLACE_SET place=Nha Trang
+03-0745|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> thêm nón nữa|WEATHER_RULE_SET item=áo mưa,nón
+03-0746|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0747|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang ô >> không mưa cũng báo một câu cho mình yên tâm nha|WEATHER_RULE_SET tell_when_dry=true
+03-0748|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0749|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0750|Điều kiện mưa|tự soạn|cất riêng|thêm từ đệm|mai mưa thì nhắc mình mang ô >> ờ thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0751|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0752|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> tăng lên 38 độ đi|WEATHER_RULE_SET above=38
+03-0753|Nóng, lạnh, gió|tự soạn|mở|không dấu|ngày nào trên 37 độ thì nhắc mình uống nước >> duoi 18 do cung nhac nha|WEATHER_RULE_ADD below=18
+03-0754|Nóng, lạnh, gió|tự soạn|mở|không dấu|ngày nào trên 39 độ thì nhắc mình uống nước >> bao tu toi hom truoc|WEATHER_RULE_SET time=evening_before
+03-0755|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> nhắc 8h tối mỗi ngày|WEATHER_RULE_SET time=20:00 repeat=daily
+03-0756|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0757|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang nón >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0758|Nóng, lạnh, gió|tự soạn|mở|không dấu|ngày nào trên 35 độ thì nhắc mình uống nước >> khong khi o nhiem co bao duoc khong|ASK
+03-0759|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|ngày nào trên 38 độ thì nhắc mình uống nước >> bỏ cái nóng, giữ cái lạnh giùm cái|WEATHER_RULE_REMOVE when=heat
+03-0760|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0761|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0762|Nóng, lạnh, gió|tự soạn|mở|không dấu|ngày nào trên 38 độ thì nhắc mình uống nước >> tat het nhac thoi tiet|WEATHER_RULE_REMOVE when=all
+03-0763|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình tưới cây >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0764|Việc phụ thuộc trời|tự soạn|mở|không dấu|chiều nay không mưa thì nhắc mình rửa xe >> mua thi thoi|WEATHER_RULE_SET else=skip
+03-0765|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình tưới cây >> đổi thành rửa xe|WEATHER_RULE_SET item=rửa xe
+03-0766|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình tưới cây >> 8h tối hãy xem lại rồi báo|WEATHER_RULE_SET time=20:00
+03-0767|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rửa xe >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0768|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình đóng cửa sổ >> rủ Khoa đi cùng nữa nhá|WEATHER_RULE_SET note=Khoa
+03-0769|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rửa xe >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0770|Việc phụ thuộc trời|tự soạn|mở|không dấu|chiều nay không mưa thì nhắc mình phơi chăn >> nham, ngay kia moi dung|WEATHER_RULE_SET date=2026-12-18
+03-0771|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> mưa to quá|NONE
+03-0772|Dễ nhầm|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang áo mưa >> mua ao mua 50k|EXPENSE_ADD amount=50000
+03-0773|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mưa này chắc Tuấn không tới|NONE
+03-0774|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> nắng mưa là bệnh của trời|NONE
+03-0775|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> mai 9 giờ tối nhắc mua ô|REMINDER_ADD date=2026-12-17 time=21:00
+03-0776|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> 39 độ C bằng bao nhiêu độ F|NONE
+03-0777|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> nếu Trang gọi thì bảo mình bận|NONE
+03-0778|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> giá mà trời đừng mưa|NONE
+03-0779|Điều kiện mưa|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang nón >> nhac luc 9h30|WEATHER_RULE_SET when=rain time=09:30
+03-0780|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem ô >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0781|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0782|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0783|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0784|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> mình ở Đà Lạt nha|WEATHER_PLACE_SET place=Đà Lạt
+03-0785|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> à mình đang ở Sài Gòn chứ không phải Đà Lạt|WEATHER_PLACE_SET place=Sài Gòn
+03-0786|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> thêm nón nữa|WEATHER_RULE_SET item=ô,nón
+03-0787|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0788|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0789|Điều kiện mưa|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang áo mưa >> thoi khoi|WEATHER_RULE_REMOVE when=rain
+03-0790|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0791|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang ô >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0792|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem kem chống nắng >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0793|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|nóng quá 35 độ thì báo mình mang áo mưa >> à tăng lên 37 độ đi|WEATHER_RULE_SET above=37
+03-0794|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang ô >> dưới 12 độ cũng nhắc nha|WEATHER_RULE_ADD below=12
+03-0795|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang kem chống nắng >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0796|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|nóng quá 37 độ thì báo mình mang khăn len >> nhắc 7h mỗi ngày nhá|WEATHER_RULE_SET time=07:00 repeat=daily
+03-0797|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 38 độ thì báo mình mang bình nước >> chi mua nay thoi, het thang 2 thi ngung|WEATHER_RULE_SET until=2027-02-28
+03-0798|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 38 độ thì báo mình mang kem chống nắng >> gio to cung bao|WEATHER_RULE_ADD when=wind
+03-0799|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|nóng quá 38 độ thì báo mình mang áo mưa >> bot ơi không khí ô nhiễm có báo được không|ASK
+03-0800|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 39 độ thì báo mình mang bình nước >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0801|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 37 độ thì báo mình mang áo mưa >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0802|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang bình nước >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0803|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang bình nước >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0804|Việc phụ thuộc trời|tự soạn|mở|chuẩn|mùng 1 tháng sau nắng thì nhắc phơi chăn >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0805|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu 5/1 trời đẹp thì 9 giờ tối nhắc mình chạy bộ >> mua thi thoi|WEATHER_RULE_SET else=skip
+03-0806|Việc phụ thuộc trời|tự soạn|mở|chuẩn|25/12 nắng thì nhắc phơi chăn >> đổi thành chạy bộ|WEATHER_RULE_SET item=chạy bộ
+03-0807|Việc phụ thuộc trời|tự soạn|mở|chuẩn|25/12 nắng thì nhắc rút quần áo >> 8h sáng hãy xem lại rồi báo|WEATHER_RULE_SET time=08:00
+03-0808|Việc phụ thuộc trời|tự soạn|mở|chuẩn|25/12 nắng thì nhắc rửa xe >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0809|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|25/12 nắng thì nhắc rửa xe >> à rủ Mai đi cùng nữa|WEATHER_RULE_SET note=Mai
+03-0810|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chủ nhật nắng thì nhắc rửa xe >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0811|Việc phụ thuộc trời|tự soạn|mở|chuẩn|mai nắng thì nhắc tưới cây >> nhầm, 25/12 mới đúng|WEATHER_RULE_SET date=2026-12-25
+03-0812|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang áo mưa >> ừm mưa to quá|NONE
+03-0813|Dễ nhầm|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang kem chống nắng >> mua kem chong nang 50k|EXPENSE_ADD amount=50000
+03-0814|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> mưa này chắc Khoa không tới|NONE
+03-0815|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> nắng mưa là bệnh của trời|NONE
+03-0816|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang ô >> mai 8h sang nhac mua o|REMINDER_ADD date=2026-12-17 time=08:00
+03-0817|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> 39 độ C bằng bao nhiêu độ F|NONE
+03-0818|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> nếu Ngọc gọi thì bảo mình bận|NONE
+03-0819|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> giá mà trời đừng mưa|NONE
+03-0820|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem khăn len >> nhắc lúc 19h45|WEATHER_RULE_SET when=rain time=19:45
+03-0821|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc bình nước giùm >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0822|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0823|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem nón >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0824|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem khăn len >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0825|Điều kiện mưa|tự soạn|mở|viết tắt|nếu mai trời mưa thì báo mình đem bình nước >> mk ở Nha Trang nha|WEATHER_PLACE_SET place=Nha Trang
+03-0826|Điều kiện mưa|tự soạn|mở|không dấu|nếu mai trời mưa thì báo mình đem nón >> a minh dang o Da Lat chu khong phai Nha Trang|WEATHER_PLACE_SET place=Đà Lạt
+03-0827|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> thêm áo mưa nữa|WEATHER_RULE_SET item=nón,áo mưa
+03-0828|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0829|Điều kiện mưa|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang nón >> khong mua cung bao mot cau cho minh yen tam|WEATHER_RULE_SET tell_when_dry=true
+03-0830|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0831|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0832|Điều kiện mưa|tự soạn|cất riêng|viết tắt|nếu mai trời mưa thì báo mình đem khăn len >> thế mai có mưa ko|WEATHER_QUERY date=2026-12-17
+03-0833|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc ô giùm >> nhac luon di, mua hay khong cung nhac|REMINDER_ADD date=2026-12-17
+03-0834|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 10 độ thì nhắc mặc nón >> tăng lên 38 độ đi|WEATHER_RULE_SET above=38
+03-0835|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 18 độ thì nhắc mặc bình nước >> dưới 10 độ cũng nhắc nha|WEATHER_RULE_ADD below=10
+03-0836|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 18 độ thì nhắc mặc áo khoác >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0837|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 15 độ thì nhắc mặc áo mưa >> nhắc 15h mỗi ngày|WEATHER_RULE_SET time=15:00 repeat=daily
+03-0838|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 10 độ thì nhắc mặc áo khoác >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0839|Nóng, lạnh, gió|tự soạn|mở|không dấu|dưới 18 độ thì nhắc mặc khăn len >> gio to cung bao|WEATHER_RULE_ADD when=wind
+03-0840|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> không khí ô nhiễm có báo được không|ASK
+03-0841|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|dưới 18 độ thì nhắc mặc bình nước >> bỏ cái nóng, giữ cái lạnh nghen|WEATHER_RULE_REMOVE when=heat
+03-0842|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 15 độ thì nhắc mặc nón >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0843|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 10 độ thì nhắc mặc bình nước >> đang bật những cái nào|WEATHER_RULE_LIST
+03-0844|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 12 độ thì nhắc mặc ô >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-0845|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu mai trời đẹp thì 11h trưa nhắc mình chạy bộ >> mưa thì dời sang hôm sau nha|WEATHER_RULE_SET else=next_day
+03-0846|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 5/1 trời đẹp thì 6 rưỡi sáng nhắc mình phơi chăn >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0847|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu mai trời đẹp thì 11h trưa nhắc mình rửa xe >> đổi thành dắt chó đi dạo|WEATHER_RULE_SET item=dắt chó đi dạo
+03-0848|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 25/12 trời đẹp thì 2h chiều nhắc mình chạy bộ >> 8h sáng hãy xem lại rồi báo|WEATHER_RULE_SET time=08:00
+03-0849|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu mùng 1 tháng sau trời đẹp thì 8h tối nhắc mình rút quần áo >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0850|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu thứ 2 tuần sau trời đẹp thì 9h30 nhắc mình phơi chăn >> rủ Nam đi cùng nữa|WEATHER_RULE_SET note=Nam
+03-0851|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 25/12 trời đẹp thì 19h45 nhắc mình dắt chó đi dạo >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0852|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu ngày kia trời đẹp thì 9h30 nhắc mình rửa xe >> nhầm, mai mới đúng|WEATHER_RULE_SET date=2026-12-17
+03-0853|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mưa to quá|NONE
+03-0854|Dễ nhầm|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang nón >> mua nón 30 ngàn|EXPENSE_ADD amount=30000
+03-0855|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang nón >> mua nay chac Tuan khong toi|NONE
+03-0856|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> nắng mưa là bệnh của trời|NONE
+03-0857|Dễ nhầm|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang ô >> mai 5h chiều nhắc mua ô nghen|REMINDER_ADD date=2026-12-17 time=17:00
+03-0858|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang ô >> 39 do C bang bao nhieu do F|NONE
+03-0859|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang ô >> neu Son goi thi bao minh ban|NONE
+03-0860|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> giá mà trời đừng mưa|NONE
+03-0861|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> nhắc lúc 19h45|WEATHER_RULE_SET when=rain time=19:45
+03-0862|Điều kiện mưa|tự soạn|mở|viết tắt|nếu mai trời mưa thì báo mình đem khăn len >> ko mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0863|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc ô giùm >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0864|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc ô giùm >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0865|Điều kiện mưa|tự soạn|mở|thêm từ đệm|sáng nào có mưa thì nhắc áo mưa giùm >> ờ chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0866|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc khăn len giùm >> mình ở Cần Thơ nha|WEATHER_PLACE_SET place=Cần Thơ
+03-0867|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc áo mưa giùm >> a minh dang o Da Lat chu khong phai Sai Gon|WEATHER_PLACE_SET place=Đà Lạt
+03-0868|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc ô giùm >> thêm áo khoác nữa|WEATHER_RULE_SET item=ô,áo khoác
+03-0869|Điều kiện mưa|tự soạn|mở|không dấu|sáng nào có mưa thì nhắc ô giùm >> kha nang mua tren 50% la nhac|WEATHER_RULE_SET percent=50
+03-0870|Điều kiện mưa|tự soạn|mở|thêm từ đệm|nếu mai trời mưa thì báo mình đem ô >> không mưa cũng báo một câu cho mình yên tâm nhé|WEATHER_RULE_SET tell_when_dry=true
+03-0871|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc bình nước giùm >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0872|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0873|Điều kiện mưa|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang bình nước >> thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0874|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0875|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang ô >> tăng lên 39 độ đi|WEATHER_RULE_SET above=39
+03-0876|Nóng, lạnh, gió|tự soạn|mở|không dấu|trời trở lạnh thì nhắc mình mang kem chống nắng >> duoi 12 do cung nhac nha|WEATHER_RULE_ADD below=12
+03-0877|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|nóng quá 38 độ thì báo mình mang áo khoác >> báo từ tối hôm trước nghen|WEATHER_RULE_SET time=evening_before
+03-0878|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang áo khoác >> nhắc 11h trưa mỗi ngày|WEATHER_RULE_SET time=11:00 repeat=daily
+03-0879|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0880|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang ô >> gió to cũng báo nghen|WEATHER_RULE_ADD when=wind
+03-0881|Nóng, lạnh, gió|tự soạn|mở|viết tắt|trời trở lạnh thì nhắc mình mang khăn len >> ko khí ô nhiễm có báo dc ko|ASK
+03-0882|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang áo mưa >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0883|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|nóng quá 39 độ thì báo mình mang áo mưa >> hom nay bao nhieu do|WEATHER_QUERY date=2026-12-16
+03-0884|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang áo khoác >> ê đang bật những cái nào|WEATHER_RULE_LIST
+03-0885|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|ngày nào trên 39 độ thì nhắc mình uống nước >> tắt hết nhắc thời tiết nhe|WEATHER_RULE_REMOVE when=all
+03-0886|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 6 nắng thì nhắc phơi chăn >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0887|Việc phụ thuộc trời|tự soạn|mở|không dấu|ngày 30 nắng thì nhắc tưới cây >> mua thi thoi|WEATHER_RULE_SET else=skip
+03-0888|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình rửa xe >> đổi thành rút quần áo|WEATHER_RULE_SET item=rút quần áo
+03-0889|Việc phụ thuộc trời|tự soạn|mở|viết tắt|chiều nay không mưa thì nhắc mình rửa xe >> 7h hãy xem lại r báo|WEATHER_RULE_SET time=07:00
+03-0890|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình đóng cửa sổ >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0891|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|chiều nay không mưa thì nhắc mình đóng cửa sổ >> rủ Nam đi cùng nữa nghen|WEATHER_RULE_SET note=Nam
+03-0892|Việc phụ thuộc trời|tự soạn|mở|chuẩn|mùng 1 tháng sau nắng thì nhắc đóng cửa sổ >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0893|Việc phụ thuộc trời|tự soạn|mở|không dấu|chiều nay không mưa thì nhắc mình rút quần áo >> nham, thu 2 tuan sau moi dung|WEATHER_RULE_SET date=2026-12-21
+03-0894|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> mưa to quá|NONE
+03-0895|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> mua kem chống nắng 20k|EXPENSE_ADD amount=20000
+03-0896|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> mưa này chắc Sơn không tới|NONE
+03-0897|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang áo mưa >> nang mua la benh cua troi|NONE
+03-0898|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> mai 9h30 nhắc mua nón|REMINDER_ADD date=2026-12-17 time=09:30
+03-0899|Dễ nhầm|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang áo mưa >> 39 độ C bằng bn độ F|NONE
+03-0900|Dễ nhầm|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang nón >> ờ nếu Thảo gọi thì bảo mình bận|NONE
+03-0901|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> giá mà trời đừng mưa|NONE
+03-0902|Điều kiện mưa|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang ô >> nhắc lúc 5h chiều|WEATHER_RULE_SET when=rain time=17:00
+03-0903|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0904|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0905|Điều kiện mưa|tự soạn|cất riêng|viết tắt|hôm nào mưa nhớ nhắc mang nón >> ngày nào cũng xem giúp mk|WEATHER_RULE_SET when=rain repeat=daily
+03-0906|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0907|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang bình nước >> à mình ở Nha Trang nha|WEATHER_PLACE_SET place=Nha Trang
+03-0908|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> à mình đang ở Hải Phòng chứ không phải Huế|WEATHER_PLACE_SET place=Hải Phòng
+03-0909|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> thêm kem chống nắng nữa|WEATHER_RULE_SET item=bình nước,kem chống nắng
+03-0910|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0911|Điều kiện mưa|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang áo khoác >> khong mua cung bao mot cau cho minh yen tam|WEATHER_RULE_SET tell_when_dry=true
+03-0912|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang nón >> thôi khỏi nhe|WEATHER_RULE_REMOVE when=rain
+03-0913|Điều kiện mưa|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang kem chống nắng >> ngay kia cung vay|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0914|Điều kiện mưa|tự soạn|cất riêng|viết tắt|mai mưa thì nhắc mình mang áo khoác >> thế mai có mưa ko|WEATHER_QUERY date=2026-12-17
+03-0915|Điều kiện mưa|tự soạn|mở|viết tắt|hôm nào mưa nhớ nhắc mang kem chống nắng >> nhắc luôn đi, mưa hay ko cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0916|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> tăng lên 37 độ đi|WEATHER_RULE_SET above=37
+03-0917|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> dưới 18 độ cũng nhắc nha|WEATHER_RULE_ADD below=18
+03-0918|Nóng, lạnh, gió|tự soạn|mở|không dấu|ngày nào trên 35 độ thì nhắc mình uống nước >> bao tu toi hom truoc|WEATHER_RULE_SET time=evening_before
+03-0919|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> nhắc 9h30 mỗi ngày|WEATHER_RULE_SET time=09:30 repeat=daily
+03-0920|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0921|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 37 độ thì nhắc mình uống nước >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-0922|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> không khí ô nhiễm có báo được không|ASK
+03-0923|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 37 độ thì báo mình mang bình nước >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0924|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 39 độ thì nhắc mình uống nước >> hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0925|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|ngày nào trên 35 độ thì nhắc mình uống nước >> bot ơi đang bật những cái nào|WEATHER_RULE_LIST
+03-0926|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 35 độ thì báo mình mang khăn len >> tat het nhac thoi tiet|WEATHER_RULE_REMOVE when=all
+03-0927|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 7 này nắng thì nhắc đóng cửa sổ >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-0928|Việc phụ thuộc trời|tự soạn|mở|chuẩn|25/12 nắng thì nhắc dắt chó đi dạo >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0929|Việc phụ thuộc trời|tự soạn|mở|chuẩn|5/1 nắng thì nhắc tưới cây >> đổi thành dắt chó đi dạo|WEATHER_RULE_SET item=dắt chó đi dạo
+03-0930|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày kia nắng thì nhắc dắt chó đi dạo >> 9 giờ tối hãy xem lại rồi báo|WEATHER_RULE_SET time=21:00
+03-0931|Việc phụ thuộc trời|tự soạn|mở|chuẩn|mai nắng thì nhắc phơi chăn >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0932|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày 30 nắng thì nhắc phơi chăn >> rủ Tuấn đi cùng nữa|WEATHER_RULE_SET note=Tuấn
+03-0933|Việc phụ thuộc trời|tự soạn|mở|không dấu|thứ 2 tuần sau nắng thì nhắc dắt chó đi dạo >> hom do du bao sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-0934|Việc phụ thuộc trời|tự soạn|mở|không dấu|thứ 7 này nắng thì nhắc dắt chó đi dạo >> nham, thu 2 tuan sau moi dung|WEATHER_RULE_SET date=2026-12-21
+03-0935|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> mưa to quá|NONE
+03-0936|Dễ nhầm|tự soạn|cất riêng|không dấu|mai mưa thì nhắc mình mang áo khoác >> mua ao khoac 100k|EXPENSE_ADD amount=100000
+03-0937|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mưa này chắc Hoa không tới|NONE
+03-0938|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> nắng mưa là bệnh của trời|NONE
+03-0939|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mai 6 rưỡi sáng nhắc mua áo khoác|REMINDER_ADD date=2026-12-17 time=06:30
+03-0940|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> 39 độ C bằng bao nhiêu độ F|NONE
+03-0941|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> nếu Hùng gọi thì bảo mình bận|NONE
+03-0942|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> giá mà trời đừng mưa|NONE
+03-0943|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> nhắc lúc 5h chiều|WEATHER_RULE_SET when=rain time=17:00
+03-0944|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang bình nước >> không mưa thì khỏi nhắc nhá|WEATHER_RULE_SET when=rain
+03-0945|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo mưa >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0946|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0947|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc kem chống nắng giùm >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0948|Điều kiện mưa|tự soạn|mở|viết tắt|hôm nào mưa nhớ nhắc mang áo mưa >> mk ở Huế nha|WEATHER_PLACE_SET place=Huế
+03-0949|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> à mình đang ở Hải Phòng chứ không phải Sài Gòn|WEATHER_PLACE_SET place=Hải Phòng
+03-0950|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> thêm áo khoác nữa|WEATHER_RULE_SET item=ô,áo khoác
+03-0951|Điều kiện mưa|tự soạn|mở|không dấu|nếu mai trời mưa thì báo mình đem kem chống nắng >> kha nang mua tren 50% la nhac|WEATHER_RULE_SET percent=50
+03-0952|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0953|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem ô >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0954|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang khăn len >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0955|Điều kiện mưa|tự soạn|cất riêng|thêm từ đệm|hôm nào mưa nhớ nhắc mang bình nước >> này thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0956|Điều kiện mưa|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang áo khoác >> nhac luon di, mua hay khong cung nhac|REMINDER_ADD date=2026-12-17
+03-0957|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|nóng quá 39 độ thì báo mình mang bình nước >> tang len 35 do di|WEATHER_RULE_SET above=35
+03-0958|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang khăn len >> dưới 15 độ cũng nhắc nha|WEATHER_RULE_ADD below=15
+03-0959|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 35 độ thì báo mình mang ô >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-0960|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 39 độ thì báo mình mang ô >> nhắc 8h tối mỗi ngày|WEATHER_RULE_SET time=20:00 repeat=daily
+03-0961|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 37 độ thì báo mình mang ô >> chỉ mùa này thôi, hết tháng 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-0962|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 39 độ thì báo mình mang áo khoác >> gio to cung bao|WEATHER_RULE_ADD when=wind
+03-0963|Nóng, lạnh, gió|tự soạn|mở|viết tắt|nóng quá 39 độ thì báo mình mang áo khoác >> ko khí ô nhiễm có báo dc ko|ASK
+03-0964|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|dưới 10 độ thì nhắc mặc áo khoác >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-0965|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|nóng quá 35 độ thì báo mình mang ô >> bot ơi hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-0966|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 37 độ thì báo mình mang áo mưa >> dang bat nhung cai nao|WEATHER_RULE_LIST
+03-0967|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 35 độ thì báo mình mang ô >> tat het nhac thoi tiet|WEATHER_RULE_REMOVE when=all
+03-0968|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu thứ 6 trời đẹp thì 15h nhắc mình rửa xe >> mua thi doi sang hom sau|WEATHER_RULE_SET else=next_day
+03-0969|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 5/1 trời đẹp thì 7h nhắc mình tưới cây >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-0970|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu chủ nhật trời đẹp thì 8h tối nhắc mình dắt chó đi dạo >> ê đổi thành phơi chăn|WEATHER_RULE_SET item=phơi chăn
+03-0971|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu 5/1 trời đẹp thì 19h45 nhắc mình chạy bộ >> 2h chieu hay xem lai roi bao|WEATHER_RULE_SET time=14:00
+03-0972|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu mùng 1 tháng sau trời đẹp thì 2h chiều nhắc mình chạy bộ >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-0973|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu ngày kia trời đẹp thì 15h nhắc mình rửa xe >> ru Thao di cung nua|WEATHER_RULE_SET note=Thảo
+03-0974|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu thứ 7 này trời đẹp thì 15h nhắc mình rút quần áo >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc nhe|WEATHER_RULE_REMOVE
+03-0975|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu ngày kia trời đẹp thì 5h chiều nhắc mình tưới cây >> nhầm, 25/12 mới đúng nghen|WEATHER_RULE_SET date=2026-12-25
+03-0976|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> mưa to quá|NONE
+03-0977|Dễ nhầm|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang nón >> mua nón 100k|EXPENSE_ADD amount=100000
+03-0978|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang nón >> mua nay chac Yen khong toi|NONE
+03-0979|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang khăn len >> nắng mưa là bệnh của trời|NONE
+03-0980|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> mai 2h chiều nhắc mua ô|REMINDER_ADD date=2026-12-17 time=14:00
+03-0981|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> 38 độ C bằng bao nhiêu độ F|NONE
+03-0982|Dễ nhầm|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang nón >> nếu Phong gọi thì bảo mk bận|NONE
+03-0983|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> giá mà trời đừng mưa|NONE
+03-0984|Điều kiện mưa|tự soạn|cất riêng|chuẩn|nếu mai trời mưa thì báo mình đem áo khoác >> nhắc lúc 11h trưa|WEATHER_RULE_SET when=rain time=11:00
+03-0985|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo mưa >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-0986|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem bình nước >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-0987|Điều kiện mưa|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang nón >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-0988|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-0989|Điều kiện mưa|tự soạn|mở|viết tắt|nếu mai trời mưa thì báo mình đem áo mưa >> mk ở Đà Nẵng nha|WEATHER_PLACE_SET place=Đà Nẵng
+03-0990|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem nón >> à mình đang ở Cần Thơ chứ không phải Huế|WEATHER_PLACE_SET place=Cần Thơ
+03-0991|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem khăn len >> thêm áo khoác nữa|WEATHER_RULE_SET item=khăn len,áo khoác
+03-0992|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem bình nước >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-0993|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc bình nước giùm >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-0994|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem khăn len >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-0995|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang kem chống nắng >> này ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-0996|Điều kiện mưa|tự soạn|cất riêng|thêm từ đệm|sáng nào có mưa thì nhắc áo khoác giùm >> ờ thế mai có mưa không|WEATHER_QUERY date=2026-12-17
+03-0997|Điều kiện mưa|tự soạn|mở|viết tắt|nếu mai trời mưa thì báo mình đem áo khoác >> nhắc luôn đi, mưa hay ko cũng nhắc|REMINDER_ADD date=2026-12-17
+03-0998|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|dưới 10 độ thì nhắc mặc ô >> tang len 35 do di|WEATHER_RULE_SET above=35
+03-0999|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 18 độ thì nhắc mặc áo khoác >> dưới 10 độ cũng nhắc nha|WEATHER_RULE_ADD below=10
+03-1000|Nóng, lạnh, gió|tự soạn|mở|không dấu|dưới 12 độ thì nhắc mặc nón >> bao tu toi hom truoc|WEATHER_RULE_SET time=evening_before
+03-1001|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|dưới 15 độ thì nhắc mặc ô >> nhắc 10 giờ kém 15 mỗi ngày nhé|WEATHER_RULE_SET time=09:45 repeat=daily
+03-1002|Nóng, lạnh, gió|tự soạn|mở|viết tắt|dưới 12 độ thì nhắc mặc áo mưa >> chỉ mùa này thôi, hết thg 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-1003|Nóng, lạnh, gió|tự soạn|mở|không dấu|dưới 18 độ thì nhắc mặc nón >> gio to cung bao|WEATHER_RULE_ADD when=wind
+03-1004|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|dưới 18 độ thì nhắc mặc khăn len >> bot ơi không khí ô nhiễm có báo được không|ASK
+03-1005|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|dưới 15 độ thì nhắc mặc nón >> bỏ cái nóng, giữ cái lạnh nha|WEATHER_RULE_REMOVE when=heat
+03-1006|Nóng, lạnh, gió|tự soạn|cất riêng|viết tắt|dưới 10 độ thì nhắc mặc bình nước >> hnay bn độ|WEATHER_QUERY date=2026-12-16
+03-1007|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 15 độ thì nhắc mặc áo mưa >> đang bật những cái nào|WEATHER_RULE_LIST
+03-1008|Nóng, lạnh, gió|tự soạn|mở|chuẩn|dưới 12 độ thì nhắc mặc kem chống nắng >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-1009|Việc phụ thuộc trời|tự soạn|mở|không dấu|chiều nay không mưa thì nhắc mình rửa xe >> mua thi doi sang hom sau|WEATHER_RULE_SET else=next_day
+03-1010|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chủ nhật nắng thì nhắc tưới cây >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-1011|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình phơi chăn >> đổi thành chạy bộ|WEATHER_RULE_SET item=chạy bộ
+03-1012|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|ngày 30 nắng thì nhắc phơi chăn >> ê 8h tối hãy xem lại rồi báo|WEATHER_RULE_SET time=20:00
+03-1013|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 2 tuần sau nắng thì nhắc phơi chăn >> hôm đó dự báo sao|WEATHER_QUERY date=same
+03-1014|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình chạy bộ >> rủ Minh đi cùng nữa|WEATHER_RULE_SET note=Minh
+03-1015|Việc phụ thuộc trời|tự soạn|mở|chuẩn|chiều nay không mưa thì nhắc mình phơi chăn >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-1016|Việc phụ thuộc trời|tự soạn|mở|không dấu|chiều nay không mưa thì nhắc mình chạy bộ >> nham, thu 2 tuan sau moi dung|WEATHER_RULE_SET date=2026-12-21
+03-1017|Dễ nhầm|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mua áo khoác 20k|EXPENSE_ADD amount=20000
+03-1018|Dễ nhầm|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang khăn len >> mua nay chac Son khong toi|NONE
+03-1019|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang kem chống nắng >> nắng mưa là bệnh của trời|NONE
+03-1020|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang ô >> mai 11h trua nhac mua o|REMINDER_ADD date=2026-12-17 time=11:00
+03-1021|Dễ nhầm|tự soạn|mở|viết tắt|hôm nào mưa nhớ nhắc mang áo khoác >> 39 độ C bằng bn độ F|NONE
+03-1022|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang kem chống nắng >> nếu Mai gọi thì bảo mình bận|NONE
+03-1023|Dễ nhầm|tự soạn|mở|không dấu|hôm nào mưa nhớ nhắc mang nón >> gia ma troi dung mua|NONE
+03-1024|Điều kiện mưa|tự soạn|cất riêng|chuẩn|sáng nào có mưa thì nhắc nón giùm >> nhắc lúc 9h30|WEATHER_RULE_SET when=rain time=09:30
+03-1025|Điều kiện mưa|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang khăn len >> ko mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-1026|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem áo mưa >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-1027|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> ngày nào cũng xem giúp mình|WEATHER_RULE_SET when=rain repeat=daily
+03-1028|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang nón >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-1029|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc nón giùm >> mình ở Hà Nội nha|WEATHER_PLACE_SET place=Hà Nội
+03-1030|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc ô giùm >> à mình đang ở Đà Lạt chứ không phải Huế|WEATHER_PLACE_SET place=Đà Lạt
+03-1031|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc ô giùm >> thêm bình nước nữa|WEATHER_RULE_SET item=ô,bình nước
+03-1032|Điều kiện mưa|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang áo khoác >> khả năng mưa trên 50% là nhắc|WEATHER_RULE_SET percent=50
+03-1033|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-1034|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc khăn len giùm >> thôi khỏi|WEATHER_RULE_REMOVE when=rain
+03-1035|Điều kiện mưa|tự soạn|mở|chuẩn|sáng nào có mưa thì nhắc áo mưa giùm >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-1036|Điều kiện mưa|tự soạn|cất riêng|viết tắt|hôm nào mưa nhớ nhắc mang nón >> thế mai có mưa ko|WEATHER_QUERY date=2026-12-17
+03-1037|Điều kiện mưa|tự soạn|mở|thêm từ đệm|sáng nào có mưa thì nhắc áo mưa giùm >> ờ nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-1038|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|trời trở lạnh thì nhắc mình mang nón >> ừm tăng lên 35 độ đi|WEATHER_RULE_SET above=35
+03-1039|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang áo mưa >> ê dưới 12 độ cũng nhắc nha|WEATHER_RULE_ADD below=12
+03-1040|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang bình nước >> báo từ tối hôm trước nhe|WEATHER_RULE_SET time=evening_before
+03-1041|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|trời trở lạnh thì nhắc mình mang khăn len >> nhắc 8h sáng mỗi ngày|WEATHER_RULE_SET time=08:00 repeat=daily
+03-1042|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 39 độ thì báo mình mang kem chống nắng >> chi mua nay thoi, het thang 2 thi ngung|WEATHER_RULE_SET until=2027-02-28
+03-1043|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-1044|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang kem chống nắng >> không khí ô nhiễm có báo được không|ASK
+03-1045|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|nóng quá 37 độ thì báo mình mang kem chống nắng >> bo cai nong, giu cai lanh|WEATHER_RULE_REMOVE when=heat
+03-1046|Nóng, lạnh, gió|tự soạn|cất riêng|không dấu|trời trở lạnh thì nhắc mình mang bình nước >> hom nay bao nhieu do|WEATHER_QUERY date=2026-12-16
+03-1047|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang áo mưa >> đang bật những cái nào|WEATHER_RULE_LIST
+03-1048|Nóng, lạnh, gió|tự soạn|mở|chuẩn|trời trở lạnh thì nhắc mình mang bình nước >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-1049|Việc phụ thuộc trời|tự soạn|mở|chuẩn|thứ 2 tuần sau nắng thì nhắc phơi chăn >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-1050|Việc phụ thuộc trời|tự soạn|mở|chuẩn|5/1 nắng thì nhắc rửa xe >> mưa thì thôi|WEATHER_RULE_SET else=skip
+03-1051|Việc phụ thuộc trời|tự soạn|mở|chuẩn|ngày kia nắng thì nhắc đóng cửa sổ >> đổi thành rửa xe|WEATHER_RULE_SET item=rửa xe
+03-1052|Việc phụ thuộc trời|tự soạn|mở|không dấu|thứ 2 tuần sau nắng thì nhắc đóng cửa sổ >> 7h hay xem lai roi bao|WEATHER_RULE_SET time=07:00
+03-1053|Việc phụ thuộc trời|tự soạn|mở|không dấu|5/1 nắng thì nhắc phơi chăn >> hom do du bao sao|WEATHER_QUERY date=same
+03-1054|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|ngày kia nắng thì nhắc đóng cửa sổ >> rủ Bình đi cùng nữa nhé|WEATHER_RULE_SET note=Bình
+03-1055|Việc phụ thuộc trời|tự soạn|mở|không dấu|mai nắng thì nhắc rút quần áo >> hom do du bao sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-1056|Việc phụ thuộc trời|tự soạn|mở|chuẩn|mùng 1 tháng sau nắng thì nhắc tưới cây >> nhầm, thứ 2 tuần sau mới đúng|WEATHER_RULE_SET date=2026-12-21
+03-1057|Dễ nhầm|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang ô >> mua o 35k|EXPENSE_ADD amount=35000
+03-1058|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang nón >> mưa này chắc Bình không tới|NONE
+03-1059|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mai 11h trưa nhắc mua áo mưa|REMINDER_ADD date=2026-12-17 time=11:00
+03-1060|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> 38 độ C bằng bao nhiêu độ F|NONE
+03-1061|Dễ nhầm|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang áo khoác >> ờ nếu Nam gọi thì bảo mình bận|NONE
+03-1062|Điều kiện mưa|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang bình nước >> nhắc lúc 15h|WEATHER_RULE_SET when=rain time=15:00
+03-1063|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> không mưa thì khỏi nhắc|WEATHER_RULE_SET when=rain
+03-1064|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo khoác >> mưa to mới nhắc thôi, lất phất thì kệ|WEATHER_RULE_SET when=heavy_rain
+03-1065|Điều kiện mưa|tự soạn|cất riêng|không dấu|hôm nào mưa nhớ nhắc mang áo mưa >> ngay nao cung xem giup minh|WEATHER_RULE_SET when=rain repeat=daily
+03-1066|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang ô >> chỉ ngày đi làm thôi|WEATHER_RULE_SET repeat=weekdays
+03-1067|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> mình ở Sài Gòn nha|WEATHER_PLACE_SET place=Sài Gòn
+03-1068|Điều kiện mưa|tự soạn|mở|viết tắt|mai mưa thì nhắc mình mang áo khoác >> à mk đang ở Huế chứ ko phải Đà Nẵng|WEATHER_PLACE_SET place=Huế
+03-1069|Điều kiện mưa|tự soạn|mở|không dấu|mai mưa thì nhắc mình mang ô >> them ao mua nua|WEATHER_RULE_SET item=ô,áo mưa
+03-1070|Điều kiện mưa|tự soạn|mở|không dấu|nếu mai trời mưa thì báo mình đem nón >> kha nang mua tren 50% la nhac|WEATHER_RULE_SET percent=50
+03-1071|Điều kiện mưa|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang bình nước >> không mưa cũng báo một câu cho mình yên tâm|WEATHER_RULE_SET tell_when_dry=true
+03-1072|Điều kiện mưa|tự soạn|mở|thêm từ đệm|mai mưa thì nhắc mình mang khăn len >> thôi khỏi nhá|WEATHER_RULE_REMOVE when=rain
+03-1073|Điều kiện mưa|tự soạn|mở|chuẩn|nếu mai trời mưa thì báo mình đem ô >> ngày kia cũng vậy|WEATHER_RULE_ADD when=rain date=2026-12-18
+03-1074|Điều kiện mưa|tự soạn|cất riêng|viết tắt|mai mưa thì nhắc mình mang kem chống nắng >> thế mai có mưa ko|WEATHER_QUERY date=2026-12-17
+03-1075|Điều kiện mưa|tự soạn|mở|thêm từ đệm|hôm nào mưa nhớ nhắc mang áo mưa >> này nhắc luôn đi, mưa hay không cũng nhắc|REMINDER_ADD date=2026-12-17
+03-1076|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|ngày nào trên 38 độ thì nhắc mình uống nước >> à tăng lên 35 độ đi|WEATHER_RULE_SET above=35
+03-1077|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> dưới 12 độ cũng nhắc nha|WEATHER_RULE_ADD below=12
+03-1078|Nóng, lạnh, gió|tự soạn|mở|chuẩn|ngày nào trên 38 độ thì nhắc mình uống nước >> báo từ tối hôm trước|WEATHER_RULE_SET time=evening_before
+03-1079|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|ngày nào trên 35 độ thì nhắc mình uống nước >> nhắc 11h trưa mỗi ngày|WEATHER_RULE_SET time=11:00 repeat=daily
+03-1080|Nóng, lạnh, gió|tự soạn|mở|viết tắt|nóng quá 38 độ thì báo mình mang nón >> chỉ mùa này thôi, hết thg 2 thì ngưng|WEATHER_RULE_SET until=2027-02-28
+03-1081|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang kem chống nắng >> gió to cũng báo|WEATHER_RULE_ADD when=wind
+03-1082|Nóng, lạnh, gió|tự soạn|mở|không dấu|nóng quá 37 độ thì báo mình mang áo mưa >> khong khi o nhiem co bao duoc khong|ASK
+03-1083|Nóng, lạnh, gió|tự soạn|cất riêng|chuẩn|nóng quá 38 độ thì báo mình mang kem chống nắng >> bỏ cái nóng, giữ cái lạnh|WEATHER_RULE_REMOVE when=heat
+03-1084|Nóng, lạnh, gió|tự soạn|cất riêng|thêm từ đệm|nóng quá 38 độ thì báo mình mang bình nước >> bot ơi hôm nay bao nhiêu độ|WEATHER_QUERY date=2026-12-16
+03-1085|Nóng, lạnh, gió|tự soạn|mở|thêm từ đệm|trời trở lạnh thì nhắc mình mang khăn len >> này đang bật những cái nào|WEATHER_RULE_LIST
+03-1086|Nóng, lạnh, gió|tự soạn|mở|chuẩn|nóng quá 39 độ thì báo mình mang ô >> tắt hết nhắc thời tiết|WEATHER_RULE_REMOVE when=all
+03-1087|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu thứ 7 này trời đẹp thì 8h tối nhắc mình tưới cây >> mưa thì dời sang hôm sau|WEATHER_RULE_SET else=next_day
+03-1088|Việc phụ thuộc trời|tự soạn|mở|thêm từ đệm|nếu thứ 7 này trời đẹp thì 15h nhắc mình chạy bộ >> ừm mưa thì thôi|WEATHER_RULE_SET else=skip
+03-1089|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu mùng 1 tháng sau trời đẹp thì 19h45 nhắc mình chạy bộ >> doi thanh rua xe|WEATHER_RULE_SET item=rửa xe
+03-1090|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu 5/1 trời đẹp thì 2h chiều nhắc mình rút quần áo >> 11h trua hay xem lai roi bao|WEATHER_RULE_SET time=11:00
+03-1091|Việc phụ thuộc trời|tự soạn|mở|không dấu|nếu ngày 30 trời đẹp thì 19h45 nhắc mình rửa xe >> hom do du bao sao|WEATHER_QUERY date=same
+03-1092|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu thứ 6 trời đẹp thì 15h nhắc mình đóng cửa sổ >> rủ Mai đi cùng nữa|WEATHER_RULE_SET note=Mai
+03-1093|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu ngày 30 trời đẹp thì 8h tối nhắc mình rút quần áo >> hôm đó dự báo sao >> thế thì thôi khỏi nhắc|WEATHER_RULE_REMOVE
+03-1094|Việc phụ thuộc trời|tự soạn|mở|chuẩn|nếu 25/12 trời đẹp thì 6 rưỡi sáng nhắc mình tưới cây >> nhầm, thứ 6 mới đúng|WEATHER_RULE_SET date=2026-12-18
+03-1095|Dễ nhầm|tự soạn|cất riêng|chuẩn|mai mưa thì nhắc mình mang ô >> mua ô 100k|EXPENSE_ADD amount=100000
+03-1096|Dễ nhầm|tự soạn|mở|chuẩn|mai mưa thì nhắc mình mang áo mưa >> mưa này chắc Yến không tới|NONE
+03-1097|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> mai 15h nhắc mua ô|REMINDER_ADD date=2026-12-17 time=15:00
+03-1098|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang ô >> 37 độ C bằng bao nhiêu độ F|NONE
+03-1099|Dễ nhầm|tự soạn|mở|chuẩn|hôm nào mưa nhớ nhắc mang bình nước >> nếu Hoa gọi thì bảo mình bận|NONE
+03-1100|Điều kiện mưa|tự soạn|cất riêng|chuẩn|hôm nào mưa nhớ nhắc mang nón >> nhắc lúc 6 rưỡi sáng|WEATHER_RULE_SET when=rain time=06:30
