@@ -46,10 +46,12 @@ public class DailyDigestJob {
     private final TransactionTemplate tx;
     private final Organizer organizer;
     private final vn.botnhacviec.web.AccountGuard guard;
+    private final vn.botnhacviec.daily.DailyInfo dailyInfo;
 
     public DailyDigestJob(AppUserRepository users, ChannelAccountRepository accounts, ReminderService reminders,
                           ChannelRegistry channels, TimeProvider time, TransactionTemplate tx, vn.botnhacviec.web.AccountGuard guard,
-                          Organizer organizer) {
+                          Organizer organizer, vn.botnhacviec.daily.DailyInfo dailyInfo) {
+        this.dailyInfo = dailyInfo;
         this.organizer = organizer;
         this.guard=guard;
         this.users = users;
@@ -85,7 +87,7 @@ public class DailyDigestJob {
         List<Reminder> items = reminders.today(u);
         if (!personal && items.isEmpty()) return false;
         OutgoingMessage message = personal
-                ? briefing(organizer.view(u.getId()), items, u, evening)
+                ? withDailyInfo(briefing(organizer.view(u.getId()), items, u, evening), u, evening)
                 : Replies.digest(items, u.zone(), today);
         // Kiểm tra lại dưới khóa để hai tiến trình không cùng gửi một khung giờ.
         boolean claimed = Boolean.TRUE.equals(tx.execute(s -> users.findLockedById(u.getId()).map(current -> {
@@ -121,6 +123,15 @@ public class DailyDigestJob {
         if (at == null || local.toLocalDate().equals(evening ? u.getLastEveningOn() : u.getLastDigestOn())) return false;
         long late = Duration.between(at, now.withSecond(0).withNano(0)).toMinutes();
         return late >= 0 && late < WINDOW_MINUTES;
+    }
+
+    /** Bản sáng kèm thời tiết và tin. Lấy trước khi vào giao dịch; nguồn lỗi thì gửi bản tin như cũ. */
+    private OutgoingMessage withDailyInfo(OutgoingMessage base, AppUser user, boolean evening) {
+        if (evening) return base;
+        String extra = dailyInfo.morning(user.getId(), user.zone());
+        if (extra.isEmpty()) return base;
+        String text = base.text() + "\n\n" + extra;
+        return OutgoingMessage.of(text.length() > 4000 ? text.substring(0, 3999) + "…" : text);
     }
 
     private OutgoingMessage briefing(Organizer.View view, List<Reminder> reminders, AppUser user, boolean evening) {

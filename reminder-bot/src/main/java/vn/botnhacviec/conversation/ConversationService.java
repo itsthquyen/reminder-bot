@@ -64,6 +64,8 @@ public class ConversationService {
     private final vn.botnhacviec.web.AccountGuard guard;
     private final vn.botnhacviec.spending.SpendingService spending;
     private final vn.botnhacviec.web.WebAuthService webAuth;
+    @org.springframework.beans.factory.annotation.Autowired
+    private vn.botnhacviec.daily.DailyInfo dailyInfo;
     private final UserService users;
     private final ReminderService reminders;
     private final TeamService team;
@@ -261,6 +263,11 @@ public class ConversationService {
             return;
         }
         String folded=ChatLanguage.fold(text);
+        var daily = dailyInfo.reply(ctx.user().getId(), ctx.user().zone(), text);
+        if (daily.isPresent()) {
+            reply.send(Replies.text(daily.get()));
+            return;
+        }
         if(folded.equals("quen ngu canh")) {
             spending.forget(ctx.account().getId());
             edits.clear(ctx.account().getId());

@@ -66,7 +66,8 @@ public final class Replies {
             /sua 2 9h – đổi giờ việc số 2
             /caidat – xem cài đặt
             /tomtat 07:00 – giờ tóm tắt buổi sáng (/tomtat tat để tắt)
-            /bantin 07:00 21:00 – lịch, hóa đơn, thói quen và sinh nhật (/bantin tat để tắt)
+            /bantin 07:00 21:00 – lịch, hóa đơn, thói quen, sinh nhật; bản sáng kèm thời tiết và tin (/bantin tat để tắt)
+            /thoitiet Đà Nẵng – xem thời tiết, chọn nơi · /tintuc – tin mới
             /taichinh – phân tích chi tiêu, dự báo và cảnh báo ngân sách
             Xếp lịch mai đọc sách · Tìm giờ trống mai
             Ảnh kèm /ocr hoặc /ocr thu, /ocr chi · Gửi thoại để xem trước lệnh
