@@ -7,6 +7,7 @@ import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.VnFormat;
 import vn.botnhacviec.parser.ChatLanguage;
+import vn.botnhacviec.parser.NoteLanguage;
 import vn.botnhacviec.parser.ParseResult;
 import vn.botnhacviec.parser.TextNormalizer;
 import vn.botnhacviec.parser.VietnameseTimeParser;
@@ -83,8 +84,7 @@ class ChatEdits {
         String input=TextNormalizer.nfc(raw.strip()).replaceFirst("[.!?]+$","").strip();
         String f=ChatLanguage.fold(input);
         var item=Pattern.compile("^(?:(?:doc|xem|mo|gui)(?: lai)? )?(?:ghi chu|note|cai|muc) (?:thu |so )?(dau tien|dau|cuoi|cuoi cung|nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|[1-9]\\d?)$").matcher(f);
-        var other=Pattern.compile("^(?:the |vay )?con (.{1,55}?) thi sao$").matcher(f);
-        if(!item.matches() && !other.matches()) return Optional.empty();
+        if(!item.matches() && !NoteLanguage.followUp(input)) return Optional.empty();
         Focus shown=focus.get(account,0,Focus.class);
         if(shown==null || shown.reminder() || shown.step()!=Step.VIEW || !time.now().isBefore(shown.until())) return Optional.empty();
         if(item.matches()) {
@@ -93,12 +93,8 @@ class ChatEdits {
             return Optional.of("ghi chú #"+shown.ids().get(index-1));
         }
         if(shown.ids().size()!=1) return Optional.empty();
-        String subject=input.substring(other.start(1),other.end(1));
-        if(!subject.matches("[\\p{L} '-]{1,55}")) return Optional.empty();
         return notes.find(user.getId(),shown.ids().getFirst()).filter(n->!n.isPhoto())
-                .map(n->ChatLanguage.terms(n.content()).split(" ",2)[0])
-                .filter(field->field.matches("email|sdt|diachi|sinhnhat|bienso|mssv|mst"))
-                .map(field->"tìm ghi chú "+field+" "+subject);
+                .flatMap(n->NoteLanguage.continueFrom(input,n.content()));
     }
 
     private static final Pattern EDIT = Pattern.compile(

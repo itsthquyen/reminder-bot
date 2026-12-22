@@ -187,10 +187,12 @@ public class NoteService {
         String topic=NoteLanguage.topic(query);
         String period=NoteLanguage.period(query);
         LocalDate today=time.nowIn(zone).toLocalDate();
-        boolean photos=query.matches("(?isuU).*\\b(?:ảnh|hình|hình ảnh|photo)\\b.*")
-                || topic.matches("(?i)^hinh .*");
+        boolean photos=query.matches("(?isuU).*\\b(?:ảnh|hình|photo)\\b.*") &&
+                (ChatLanguage.fold(topic).matches("^(?:anh|hinh|photo)\\b.*") ||
+                        query.matches("(?iuU)^(?:gửi|xem|tìm|mở)(?: lại)? (?:ảnh|hình|photo)\\b.*"));
         if (photos) topic=topic.replaceFirst("(?iuU)^(?:hình ảnh|hinh anh|ảnh|anh|hình|hinh|photo)\\s*","").strip();
-        if (NoteLanguage.newest(query) || query.strip().endsWith("?") && !NoteLanguage.recall(query)
+        limit=NoteLanguage.resultLimit(query,limit);
+        if (query.strip().endsWith("?") && !NoteLanguage.recall(query)
                 && hasField(query) && !ChatLanguage.fold(query).matches("^(?:tim|xem|liet ke|gui).*")) limit=1;
         if (topic.matches("(?:#|so )\\d{1,18}")) {
             long id=Long.parseLong(topic.replaceFirst("^(?:#|so )",""));
@@ -240,11 +242,19 @@ public class NoteService {
         List<Hit> hits = new ArrayList<>();
         boolean specific = words.stream().anyMatch(w -> !LABELS.contains(w));
         boolean typed = words.stream().anyMatch(LABELS::contains);
+        String person=typed ? contactQuery(query) : "";
         var tags=tags(query);
         for (NoteView n : all) {
             if (!tags.isEmpty() && !tags(n.fullText()).containsAll(tags)) continue;
             String hay = " " + fold(n.fullText()) + " ";
             if (words.stream().anyMatch(w->LABELS.contains(w) && !hay.contains(" "+w+" "))) continue;
+            if (!person.isBlank() && !n.isPhoto()) {
+                var contact=NoteLanguage.contact(n.content());
+                if(contact.isPresent() && words.contains(contact.get().field())) {
+                    String stored=personKey(fold(contact.get().person()).strip());
+                    if (!stored.equals(person) && (stored.startsWith(person+" ") || person.startsWith(stored+" "))) continue;
+                }
+            }
             if (hay.contains(" pass ")) {
                 if (!words.contains("pass") && !words.contains("wifi") && !words.contains("mang")) continue;
                 if (words.stream().anyMatch(w -> !w.equals("mang") && !hay.contains(" " + w + " "))) continue;
@@ -286,6 +296,17 @@ public class NoteService {
         return keywords(question).stream().anyMatch(LABELS::contains);
     }
 
+    private static String personKey(String s) {
+        return s.replaceFirst("^(?:anh|chi|ban|co|chu|bac|em) ","");
+    }
+
+    private static String contactQuery(String query) {
+        String f=fold(query).strip().replaceFirst("^(?:tim lai|tim|cho minh xin|cho toi xin) ","");
+        if(!f.matches("^(?:sdt|email|sinhnhat|mssv) .+")) return "";
+        return personKey(f.replaceFirst("^\\w+ (?:cua )?","")
+                .replaceFirst(" (?:la gi|la j|la bao nhieu|bao nhieu|ngay nao|so may|la so may|khi nao|hom nao|la ngay nao)(?: nhi| vay)?$",""));
+    }
+
     static Set<String> keywords(String q) {
         Set<String> out = new LinkedHashSet<>();
         // “vé” và từ nối “về” cùng thành “ve” sau khi bỏ dấu.
@@ -301,8 +322,8 @@ public class NoteService {
     }
 
     static String fold(String s) {
-        String original=s==null?"":s.replaceAll("(?U)\\bMinh\\b","tenminh").replaceAll("(?iuU)\\bHồng\\b","tenhong");
-        return ChatLanguage.terms(original)
+        String original=s==null?"":NoteLanguage.protectNames(s);
+        return NoteVocabulary.normalize(ChatLanguage.terms(original)
                 .replaceAll("\\b(?:so lien lac|so lien he|so di dong|hotline|phone|tel)\\b","sdt")
                 .replaceAll("\\b(?:diachi email|hop thu dien tu|thu dien tu|e mail)\\b","email")
                 .replaceAll("\\b(?:noi o|nha rieng|dia diem|dia chi nha)\\b","diachi")
@@ -325,7 +346,7 @@ public class NoteService {
                 .replaceAll("\\b(?:vi tien|bop tien|cai vi|cai bop)\\b","vi")
                 .replaceAll("\\b(?:mat kinh|kinh mat|kinh can)\\b","kinh")
                 .replaceAll("\\b(?:sac pin du phong|pin du phong)\\b","sac du phong")
-                .replaceAll("[^\\p{L}\\p{N}]+", " ");
+                .replaceAll("[^\\p{L}\\p{N}]+", " "));
     }
 
     private NoteView view(Note n) {
