@@ -25,8 +25,8 @@ class DailyInfoTest {
     private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final String WEATHER = "{\"current\":{\"temperature_2m\":15.5},\"daily\":{\"weather_code\":[61],"
             + "\"temperature_2m_min\":[10.7],\"temperature_2m_max\":[18.9],\"precipitation_probability_max\":[80]}}";
-    private static final String NEWS = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss><channel><item><title>Tin một</title>"
-            + "<link>https://vnexpress.net/a.html</link></item><item><title>Link lạ</title><link>javascript:alert(1)</link></item></channel></rss>";
+    private static final String NEWS = "\uFEFF<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss><channel><item><title>Tin một</title>"
+            + "<link>https://dantri.com.vn/a.htm</link></item><item><title>Link lạ</title><link>javascript:alert(1)</link></item></channel></rss>";
 
     private final JdbcTemplate db;
     private final MockRestServiceServer server;
@@ -50,7 +50,7 @@ class DailyInfoTest {
                 .andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
         String text = info.morning(1, ZONE);
         assertThat(text).contains("Hà Nội", "có mưa", "Bây giờ 16°C", "11°C đến 19°C", "Khả năng mưa 80%", "áo mưa",
-                "Tin một", "https://vnexpress.net/a.html").doesNotContain("javascript:");
+                "Tin một", "https://dantri.com.vn/a.htm").doesNotContain("javascript:");
         // Lần sau trong 20 phút lấy từ bộ nhớ đệm, không gọi lại
         assertThat(info.morning(1, ZONE)).isEqualTo(text);
         server.verify();

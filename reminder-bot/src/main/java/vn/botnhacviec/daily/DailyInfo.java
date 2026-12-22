@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 /**
- * Thời tiết (Open-Meteo) và tiêu đề tin mới (RSS VnExpress). Không cần khóa API.
+ * Thời tiết (Open-Meteo) và tiêu đề tin mới (RSS công khai của Dân trí). Không cần khóa API.
  * Chỉ gửi ra ngoài tọa độ hoặc tên nơi người dùng chọn. Nguồn lỗi thì bỏ qua phần đó.
  */
 @Component
@@ -55,7 +55,7 @@ public class DailyInfo {
               @Value("${app.daily.enabled:true}") boolean enabled,
               @Value("${app.daily.weather-url:https://api.open-meteo.com/v1/forecast}") String weatherUrl,
               @Value("${app.daily.geocode-url:https://geocoding-api.open-meteo.com/v1/search}") String geocodeUrl,
-              @Value("${app.daily.news-url:https://vnexpress.net/rss/tin-moi-nhat.rss}") String newsUrl) {
+              @Value("${app.daily.news-url:https://dantri.com.vn/rss/home.rss}") String newsUrl) {
         this(withTimeouts(builder).build(), db, time, enabled, weatherUrl, geocodeUrl, newsUrl);
     }
 
@@ -193,7 +193,7 @@ public class DailyInfo {
     private String newsSection(int count) {
         var headlines = headlines();
         if (headlines.isEmpty()) return "";
-        var out = new StringBuilder("📰 Tin mới (VnExpress)");
+        var out = new StringBuilder("📰 Tin mới (Dân trí)");
         headlines.stream().limit(count).forEach(h -> out.append("\n• ").append(h.title()).append('\n').append(h.link()));
         return out.toString();
     }
