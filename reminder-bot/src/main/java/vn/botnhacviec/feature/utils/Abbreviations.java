@@ -14,7 +14,8 @@ public final class Abbreviations {
         return TOKEN.matcher(text).replaceAll(match -> {
             String word = match.group().toLowerCase();
             boolean thousand = word.equals("k") && match.start() > 1 && AFTER_NUMBER.matcher(text.substring(0, match.start())).matches();
-            return thousand ? match.group() : WORDS.get(word);
+            boolean name = match.group().equals("K") && IN_CAPITAL_NAME.matcher(text.substring(0, match.start())).matches();
+            return thousand || name ? match.group() : WORDS.get(word);
         });
     }
 }

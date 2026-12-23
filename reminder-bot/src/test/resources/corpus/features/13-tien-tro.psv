@@ -263,22 +263,22 @@
 13-0261|Khai báo phòng|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê giá 2tr8 một tháng >> Cái ao rất sâu. >> điện 3.000 >> à 4 nghìn nhe|RENT_SET electric_price=4000
 13-0262|Khai báo phòng|tự soạn + wildchat|mở|chuẩn|phòng 302 giá 5 triệu một tháng >> liên hệ phần phân tích trên với công ty vinamilk >> tháng sau tăng lên 3tr2|RENT_SET rent=3200000 from=next_month
 13-0263|Khai báo phòng|tự soạn + tatoeba|mở|chuẩn|căn hộ giá 5 triệu một tháng >> Tôi sẽ coi đó là có. >> chủ trọ tên Dũng|RENT_SET landlord=Dũng
-13-0264|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|căn hộ 3tr2, điện 3.500, số cũ 1.180 >> lưu >> Nó nhường chỗ cho người lớn tuổi. >> số điện tháng này 2.045|RENT_READING kind=electric value=2045
-13-0265|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|nhà thuê 3 triệu, điện 3k8, số cũ 1.180 >> lưu >> Emily làm hư điện thoại của cô ấy. >> điện 1.310, nước 45|RENT_READING electric=1310 water=45
-13-0266|Tính tháng này|tự soạn + wildchat|mở|chuẩn|phòng mình 4tr5, điện 4 nghìn, số cũ 1.180 >> lưu >> Kế hoạch phát hành trái phiếu doanh nghiệp nên như thế nào để phát hành thành công? >> tháng này bao nhiêu tiền|RENT_CALCULATE
-13-0267|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 5 triệu, điện 3.500, số cũ 1.180 >> lưu >> Tôi tự hỏi nó có ý gì qua điều đó. >> mỗi người bao nhiêu|RENT_SPLIT
-13-0268|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|căn hộ 3tr2, điện 4 nghìn, số cũ 1.180 >> lưu >> Tôi nghĩ rằng đáng lẽ tôi nên nhờ giúp đỡ mới phải. >> số điện 1.310 >> mỗi người bao nhiêu nhá|RENT_SPLIT
-13-0269|Tính tháng này|tự soạn + tatoeba|cất riêng|thêm từ đệm|căn hộ 5 triệu, điện 3.000, số cũ 1.180 >> lưu >> Tom chối là đã gian lận. >> này số điện 1.310 >> nhầm 1.250|RENT_READING kind=electric value=1250
-13-0270|Tính tháng này|tự soạn + wildchat|cất riêng|chuẩn|phòng mình 3tr2, điện 3.500, số cũ 1.180 >> lưu >> Có bao nhiêu tướng trong liên minh huyền thoại >> dùng hết 70 số|RENT_USAGE kind=electric value=70
-13-0271|Tính tháng này|tự soạn + tatoeba|mở|không dấu|phòng trọ 2tr8, điện 4 nghìn, số cũ 1.180 >> lưu >> Tôi có cuộc gọi từ Tom. >> Yen ve que nua thang, tinh nua thoi|RENT_SPLIT person=Yến ratio=half
-13-0272|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng 302 4tr5, điện 3.000, số cũ 1.180 >> lưu >> Anh ấy giữ bình tĩnh khi đối mặt với nguy hiểm. >> Bình mới vào ở từ ngày 15|RENT_SPLIT person=Bình from=15
-13-0273|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 5 triệu, điện 3.500, số cũ 1.180 >> lưu >> Anh ấy là tình yêu của cuộc đời tôi. >> máy lạnh phòng Hạnh xài riêng, thêm 20k|RENT_SPLIT person=Hạnh extra=20000
-13-0274|Tính tháng này|tự soạn + wildchat|mở|không dấu|nhà thuê 3 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> tôi muốn hỏi bạn bạn có biết vi điều khiển efr32mg210 không >> ghi no tung nguoi di|RENT_CREATE_DEBTS
-13-0275|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3k8, số cũ 1.180 >> lưu >> Tom quen Mary nhiều năm. >> tạo mã QR cho Phong nghen|QR_CREATE person=Phong
-13-0276|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng trọ 3 triệu, điện 3.500, số cũ 1.180 >> lưu >> Họ sẽ giúp bọn mình >> Hoa đưa rồi|RENT_PAID person=Hoa
-13-0277|Tính tháng này|tự soạn + tatoeba|mở|không dấu|căn hộ 3tr2, điện 4 nghìn, số cũ 1.180 >> lưu >> Tôi biết Tom đang làm gì ở đây! >> minh dong cho chu roi|RENT_PAID person=landlord
-13-0278|Tính tháng này|tự soạn + wildchat|mở|viết tắt|phòng trọ 3 triệu, điện 3.500, số cũ 1.180 >> lưu >> lị môn giai nghĩa là gì >> sao thg này cao thế|RENT_COMPARE
-13-0279|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3.000, số cũ 1.180 >> lưu >> Họ đang chơi cờ vua. >> gửi bảng tính cho cả phòng nhe|RENT_SHARE
+13-0264|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|căn hộ 3tr2, điện 3.500, số cũ 790 >> lưu >> Nó nhường chỗ cho người lớn tuổi. >> số điện tháng này 2.045|RENT_READING kind=electric value=2045
+13-0265|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|nhà thuê 3 triệu, điện 3k8, số cũ 790 >> lưu >> Emily làm hư điện thoại của cô ấy. >> điện 1.310, nước 45|RENT_READING electric=1310 water=45
+13-0266|Tính tháng này|tự soạn + wildchat|mở|chuẩn|phòng mình 4tr5, điện 4 nghìn, số cũ 790 >> lưu >> Kế hoạch phát hành trái phiếu doanh nghiệp nên như thế nào để phát hành thành công? >> tháng này bao nhiêu tiền|RENT_CALCULATE
+13-0267|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 5 triệu, điện 3.500, số cũ 790 >> lưu >> Tôi tự hỏi nó có ý gì qua điều đó. >> mỗi người bao nhiêu|RENT_SPLIT
+13-0268|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|căn hộ 3tr2, điện 4 nghìn, số cũ 790 >> lưu >> Tôi nghĩ rằng đáng lẽ tôi nên nhờ giúp đỡ mới phải. >> số điện 1.310 >> mỗi người bao nhiêu nhá|RENT_SPLIT
+13-0269|Tính tháng này|tự soạn + tatoeba|cất riêng|thêm từ đệm|căn hộ 5 triệu, điện 3.000, số cũ 790 >> lưu >> Tom chối là đã gian lận. >> này số điện 1.310 >> nhầm 1.250|RENT_READING kind=electric value=1250
+13-0270|Tính tháng này|tự soạn + wildchat|cất riêng|chuẩn|phòng mình 3tr2, điện 3.500, số cũ 790 >> lưu >> Có bao nhiêu tướng trong liên minh huyền thoại >> dùng hết 70 số|RENT_USAGE kind=electric value=70
+13-0271|Tính tháng này|tự soạn + tatoeba|mở|không dấu|phòng trọ 2tr8, điện 4 nghìn, số cũ 790 >> lưu >> Tôi có cuộc gọi từ Tom. >> Yen ve que nua thang, tinh nua thoi|RENT_SPLIT person=Yến ratio=half
+13-0272|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng 302 4tr5, điện 3.000, số cũ 790 >> lưu >> Anh ấy giữ bình tĩnh khi đối mặt với nguy hiểm. >> Bình mới vào ở từ ngày 15|RENT_SPLIT person=Bình from=15
+13-0273|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 5 triệu, điện 3.500, số cũ 790 >> lưu >> Anh ấy là tình yêu của cuộc đời tôi. >> máy lạnh phòng Hạnh xài riêng, thêm 20k|RENT_SPLIT person=Hạnh extra=20000
+13-0274|Tính tháng này|tự soạn + wildchat|mở|không dấu|nhà thuê 3 triệu, điện 4 nghìn, số cũ 790 >> lưu >> tôi muốn hỏi bạn bạn có biết vi điều khiển efr32mg210 không >> ghi no tung nguoi di|RENT_CREATE_DEBTS
+13-0275|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3k8, số cũ 790 >> lưu >> Tom quen Mary nhiều năm. >> tạo mã QR cho Phong nghen|QR_CREATE person=Phong
+13-0276|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng trọ 3 triệu, điện 3.500, số cũ 790 >> lưu >> Họ sẽ giúp bọn mình >> Hoa đưa rồi|RENT_PAID person=Hoa
+13-0277|Tính tháng này|tự soạn + tatoeba|mở|không dấu|căn hộ 3tr2, điện 4 nghìn, số cũ 790 >> lưu >> Tôi biết Tom đang làm gì ở đây! >> minh dong cho chu roi|RENT_PAID person=landlord
+13-0278|Tính tháng này|tự soạn + wildchat|mở|viết tắt|phòng trọ 3 triệu, điện 3.500, số cũ 790 >> lưu >> lị môn giai nghĩa là gì >> sao thg này cao thế|RENT_COMPARE
+13-0279|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3.000, số cũ 790 >> lưu >> Họ đang chơi cờ vua. >> gửi bảng tính cho cả phòng nhe|RENT_SHARE
 13-0280|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|phòng 302 4tr5, điện 3.000 >> lưu >> số điện 2.045 >> Anh ta chuẩn bị xuất phát đến London. >> ai chưa đưa tiền|RENT_QUERY field=unpaid
 13-0281|Hỏi lại|tự soạn + tatoeba|cất riêng|viết tắt|phòng trọ 4tr5, điện 3.000 >> lưu >> số điện 842 >> Cô ấy từ chối đề xuất của chúng tôi. >> thg trước hết bn|RENT_QUERY month=previous
 13-0282|Hỏi lại|tự soạn + wildchat|mở|viết tắt|căn hộ 4tr5, điện 3.500 >> lưu >> số điện 1.310 >> Giải thích vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý và ngược lại. >> thg trước xài mấy số điện|RENT_QUERY field=electric month=previous
@@ -404,22 +404,22 @@
 13-0402|Khai báo phòng|tự soạn + wildchat|mở|chuẩn|nhà thuê 3 triệu, 2 người ở >> commonality trong thống kê là gì? >> điện 4 nghìn >> à 3.000|RENT_SET electric_price=3000
 13-0403|Khai báo phòng|tự soạn + tatoeba|mở|thêm từ đệm|phòng mình 3tr2, 3 người ở >> Tôi đã làm vỡ đồ gạt tàn của bạn rồi. >> tháng sau tăng lên 3 triệu nhé|RENT_SET rent=3000000 from=next_month
 13-0404|Khai báo phòng|tự soạn + tatoeba|mở|chuẩn|nhà thuê 3 triệu, 4 người ở >> Nó tự sưởi ấm bằng lửa. >> chủ trọ tên Khoa|RENT_SET landlord=Khoa
-13-0405|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|phòng trọ 4tr5, điện 4 nghìn, số cũ 1.180 >> lưu >> Anh ấy có tham vọng đạt giải Nobel. >> ờ số điện tháng này 2.045|RENT_READING kind=electric value=2045
-13-0406|Tính tháng này|tự soạn + wildchat|mở|thêm từ đệm|phòng mình 2tr8, điện 3k8, số cũ 1.180 >> lưu >> làm thế nào để sửa lỗi này lập trình bằng c++ >> này điện 842, nước 45|RENT_READING electric=842 water=45
-13-0407|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> Tôi đang chơi guitar. >> tháng này bao nhiêu tiền|RENT_CALCULATE
-13-0408|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng 302 3tr2, điện 3.000, số cũ 1.180 >> lưu >> Tôi ghét anh. >> mỗi người bao nhiêu|RENT_SPLIT
-13-0409|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|nhà thuê 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> Nó ghét cà rốt. >> số điện 2.045 >> mỗi người bao nhiêu|RENT_SPLIT
-13-0410|Tính tháng này|tự soạn + wildchat|cất riêng|thêm từ đệm|căn hộ 2tr8, điện 3.000, số cũ 1.180 >> lưu >> tên của bạn là gì? >> ờ số điện 842 >> nhầm 967|RENT_READING kind=electric value=967
-13-0411|Tính tháng này|tự soạn + tatoeba|cất riêng|chuẩn|phòng 302 2tr8, điện 3k8, số cũ 1.180 >> lưu >> Tôi thật đã nghĩ về bạn! >> dùng hết 70 số|RENT_USAGE kind=electric value=70
-13-0412|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|phòng mình 2tr8, điện 3.000, số cũ 1.180 >> lưu >> Tôi rời Osaka đi Tokyo, tin rằng anh trai sẽ giúp mình. >> ê Ngọc về quê nửa tháng, tính nửa thôi|RENT_SPLIT person=Ngọc ratio=half
-13-0413|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng trọ 2tr8, điện 3.000, số cũ 1.180 >> lưu >> Tom đã trở nên nổi tiếng rất nhanh. >> Quân mới vào ở từ ngày 15|RENT_SPLIT person=Quân from=15
-13-0414|Tính tháng này|tự soạn + wildchat|mở|thêm từ đệm|căn hộ 4tr5, điện 4 nghìn, số cũ 1.180 >> lưu >> Bạn biết anh độ mixi không >> máy lạnh phòng Thảo xài riêng, thêm 35k nha|RENT_SPLIT person=Thảo extra=35000
-13-0415|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|căn hộ 3 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> Tôi sẽ làm điều đó, với điều kiện anh ủng hộ tôi. >> à ghi nợ từng người đi|RENT_CREATE_DEBTS
-13-0416|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 3tr2, điện 3k8, số cũ 1.180 >> lưu >> Mary sợ hãi. >> tạo mã QR cho Bình|QR_CREATE person=Bình
-13-0417|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|phòng mình 4tr5, điện 3.500, số cũ 1.180 >> lưu >> Chúng ta sẽ là một nhóm hoàn hảo. >> ê Lan đưa rồi|RENT_PAID person=Lan
-13-0418|Tính tháng này|tự soạn + wildchat|mở|không dấu|phòng trọ 2tr8, điện 3k8, số cũ 1.180 >> lưu >> hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> minh dong cho chu roi|RENT_PAID person=landlord
-13-0419|Tính tháng này|tự soạn + tatoeba|mở|viết tắt|phòng 302 2tr8, điện 3.500, số cũ 1.180 >> lưu >> Tôi nghĩ là tôi thấy cái gì đó. >> sao thg này cao thế|RENT_COMPARE
-13-0420|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê 4tr5, điện 4 nghìn, số cũ 1.180 >> lưu >> Tom phải nhận cuộc gọi này. >> này gửi bảng tính cho cả phòng|RENT_SHARE
+13-0405|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|phòng trọ 4tr5, điện 4 nghìn, số cũ 790 >> lưu >> Anh ấy có tham vọng đạt giải Nobel. >> ờ số điện tháng này 2.045|RENT_READING kind=electric value=2045
+13-0406|Tính tháng này|tự soạn + wildchat|mở|thêm từ đệm|phòng mình 2tr8, điện 3k8, số cũ 790 >> lưu >> làm thế nào để sửa lỗi này lập trình bằng c++ >> này điện 842, nước 45|RENT_READING electric=842 water=45
+13-0407|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> Tôi đang chơi guitar. >> tháng này bao nhiêu tiền|RENT_CALCULATE
+13-0408|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng 302 3tr2, điện 3.000, số cũ 790 >> lưu >> Tôi ghét anh. >> mỗi người bao nhiêu|RENT_SPLIT
+13-0409|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|nhà thuê 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> Nó ghét cà rốt. >> số điện 2.045 >> mỗi người bao nhiêu|RENT_SPLIT
+13-0410|Tính tháng này|tự soạn + wildchat|cất riêng|thêm từ đệm|căn hộ 2tr8, điện 3.000, số cũ 790 >> lưu >> tên của bạn là gì? >> ờ số điện 842 >> nhầm 967|RENT_READING kind=electric value=967
+13-0411|Tính tháng này|tự soạn + tatoeba|cất riêng|chuẩn|phòng 302 2tr8, điện 3k8, số cũ 790 >> lưu >> Tôi thật đã nghĩ về bạn! >> dùng hết 70 số|RENT_USAGE kind=electric value=70
+13-0412|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|phòng mình 2tr8, điện 3.000, số cũ 790 >> lưu >> Tôi rời Osaka đi Tokyo, tin rằng anh trai sẽ giúp mình. >> ê Ngọc về quê nửa tháng, tính nửa thôi|RENT_SPLIT person=Ngọc ratio=half
+13-0413|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng trọ 2tr8, điện 3.000, số cũ 790 >> lưu >> Tom đã trở nên nổi tiếng rất nhanh. >> Quân mới vào ở từ ngày 15|RENT_SPLIT person=Quân from=15
+13-0414|Tính tháng này|tự soạn + wildchat|mở|thêm từ đệm|căn hộ 4tr5, điện 4 nghìn, số cũ 790 >> lưu >> Bạn biết anh độ mixi không >> máy lạnh phòng Thảo xài riêng, thêm 35k nha|RENT_SPLIT person=Thảo extra=35000
+13-0415|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|căn hộ 3 triệu, điện 4 nghìn, số cũ 790 >> lưu >> Tôi sẽ làm điều đó, với điều kiện anh ủng hộ tôi. >> à ghi nợ từng người đi|RENT_CREATE_DEBTS
+13-0416|Tính tháng này|tự soạn + tatoeba|mở|chuẩn|phòng mình 3tr2, điện 3k8, số cũ 790 >> lưu >> Mary sợ hãi. >> tạo mã QR cho Bình|QR_CREATE person=Bình
+13-0417|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|phòng mình 4tr5, điện 3.500, số cũ 790 >> lưu >> Chúng ta sẽ là một nhóm hoàn hảo. >> ê Lan đưa rồi|RENT_PAID person=Lan
+13-0418|Tính tháng này|tự soạn + wildchat|mở|không dấu|phòng trọ 2tr8, điện 3k8, số cũ 790 >> lưu >> hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> minh dong cho chu roi|RENT_PAID person=landlord
+13-0419|Tính tháng này|tự soạn + tatoeba|mở|viết tắt|phòng 302 2tr8, điện 3.500, số cũ 790 >> lưu >> Tôi nghĩ là tôi thấy cái gì đó. >> sao thg này cao thế|RENT_COMPARE
+13-0420|Tính tháng này|tự soạn + tatoeba|mở|thêm từ đệm|nhà thuê 4tr5, điện 4 nghìn, số cũ 790 >> lưu >> Tom phải nhận cuộc gọi này. >> này gửi bảng tính cho cả phòng|RENT_SHARE
 13-0421|Hỏi lại|tự soạn + tatoeba|cất riêng|chuẩn|tiền trọ 4tr5, 4 người >> chia đi >> Tom cần tìm kiếm sự giúp đỡ. >> ai chưa đưa tiền|RENT_QUERY field=unpaid
 13-0422|Hỏi lại|tự soạn + wildchat|cất riêng|chuẩn|tiền trọ 4tr5, 2 người >> chia đi >> Bạn nghĩ sao về giọng hát của Chipu, hãy nói thật >> tháng trước hết bao nhiêu|RENT_QUERY month=previous
 13-0423|Hỏi lại|tự soạn + tatoeba|mở|không dấu|tiền trọ 5 triệu, 3 người >> chia đi >> Cô ấy rất yêu thích âm nhạc. >> thang truoc xai may so dien|RENT_QUERY field=electric month=previous
@@ -557,22 +557,22 @@
 13-0555|Khai báo phòng|tự soạn|mở|thêm từ đệm|căn hộ 3 triệu, 4 người ở >> này điện 3.000 >> a 3.500|RENT_SET electric_price=3500
 13-0556|Khai báo phòng|tự soạn|mở|thêm từ đệm|căn hộ 5 triệu, 4 người ở >> à tháng sau tăng lên 3tr2|RENT_SET rent=3200000 from=next_month
 13-0557|Khai báo phòng|tự soạn|mở|chuẩn|tính tiền trọ giúp mình, phòng 302 2tr8 >> chủ trọ tên Ngọc|RENT_SET landlord=Ngọc
-13-0558|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 5 triệu, điện 3.000, số cũ 1.180 >> lưu >> số điện tháng này 842|RENT_READING kind=electric value=842
-13-0559|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 4tr5, điện 3.000, số cũ 1.180 >> lưu >> điện 1.310, nước 45|RENT_READING electric=1310 water=45
-13-0560|Tính tháng này|tự soạn|mở|viết tắt|căn hộ 3tr2, điện 3.000, số cũ 1.180 >> lưu >> thg này bn tiền|RENT_CALCULATE
-13-0561|Tính tháng này|tự soạn|mở|viết tắt|nhà thuê 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> mỗi ng bn|RENT_SPLIT
-13-0562|Tính tháng này|tự soạn|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3.000, số cũ 1.180 >> lưu >> à số điện 1.310 >> mỗi ng bn|RENT_SPLIT
-13-0563|Tính tháng này|tự soạn|cất riêng|thêm từ đệm|căn hộ 3tr2, điện 3.000, số cũ 1.180 >> lưu >> số điện 842 >> này nhầm 1.250|RENT_READING kind=electric value=1250
-13-0564|Tính tháng này|tự soạn|cất riêng|chuẩn|phòng 302 5 triệu, điện 3.000, số cũ 1.180 >> lưu >> dùng hết 70 số|RENT_USAGE kind=electric value=70
-13-0565|Tính tháng này|tự soạn|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3k8, số cũ 1.180 >> lưu >> ờ Bình về quê nửa tháng, tính nửa thôi|RENT_SPLIT person=Bình ratio=half
-13-0566|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 3tr2, điện 4 nghìn, số cũ 1.180 >> lưu >> Hạnh mới vào ở từ ngày 15|RENT_SPLIT person=Hạnh from=15
-13-0567|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 4tr5, điện 3k8, số cũ 1.180 >> lưu >> máy lạnh phòng Phong xài riêng, thêm 100k|RENT_SPLIT person=Phong extra=100000
-13-0568|Tính tháng này|tự soạn|mở|không dấu|căn hộ 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> ghi no tung nguoi di|RENT_CREATE_DEBTS
-13-0569|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 3 triệu, điện 3k8, số cũ 1.180 >> lưu >> tạo mã QR cho Nam|QR_CREATE person=Nam
-13-0570|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 5 triệu, điện 3.000, số cũ 1.180 >> lưu >> Hoa đưa rồi|RENT_PAID person=Hoa
-13-0571|Tính tháng này|tự soạn|mở|thêm từ đệm|phòng trọ 3 triệu, điện 3.000, số cũ 1.180 >> lưu >> ê mình đóng cho chủ rồi|RENT_PAID person=landlord
-13-0572|Tính tháng này|tự soạn|mở|viết tắt|phòng trọ 4tr5, điện 3k8, số cũ 1.180 >> lưu >> sao thg này cao thế|RENT_COMPARE
-13-0573|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3 triệu, điện 3.000, số cũ 1.180 >> lưu >> gửi bảng tính cho cả phòng|RENT_SHARE
+13-0558|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 5 triệu, điện 3.000, số cũ 790 >> lưu >> số điện tháng này 842|RENT_READING kind=electric value=842
+13-0559|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 4tr5, điện 3.000, số cũ 790 >> lưu >> điện 1.310, nước 45|RENT_READING electric=1310 water=45
+13-0560|Tính tháng này|tự soạn|mở|viết tắt|căn hộ 3tr2, điện 3.000, số cũ 790 >> lưu >> thg này bn tiền|RENT_CALCULATE
+13-0561|Tính tháng này|tự soạn|mở|viết tắt|nhà thuê 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> mỗi ng bn|RENT_SPLIT
+13-0562|Tính tháng này|tự soạn|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3.000, số cũ 790 >> lưu >> à số điện 1.310 >> mỗi ng bn|RENT_SPLIT
+13-0563|Tính tháng này|tự soạn|cất riêng|thêm từ đệm|căn hộ 3tr2, điện 3.000, số cũ 790 >> lưu >> số điện 842 >> này nhầm 1.250|RENT_READING kind=electric value=1250
+13-0564|Tính tháng này|tự soạn|cất riêng|chuẩn|phòng 302 5 triệu, điện 3.000, số cũ 790 >> lưu >> dùng hết 70 số|RENT_USAGE kind=electric value=70
+13-0565|Tính tháng này|tự soạn|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3k8, số cũ 790 >> lưu >> ờ Bình về quê nửa tháng, tính nửa thôi|RENT_SPLIT person=Bình ratio=half
+13-0566|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 3tr2, điện 4 nghìn, số cũ 790 >> lưu >> Hạnh mới vào ở từ ngày 15|RENT_SPLIT person=Hạnh from=15
+13-0567|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 4tr5, điện 3k8, số cũ 790 >> lưu >> máy lạnh phòng Phong xài riêng, thêm 100k|RENT_SPLIT person=Phong extra=100000
+13-0568|Tính tháng này|tự soạn|mở|không dấu|căn hộ 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> ghi no tung nguoi di|RENT_CREATE_DEBTS
+13-0569|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 3 triệu, điện 3k8, số cũ 790 >> lưu >> tạo mã QR cho Nam|QR_CREATE person=Nam
+13-0570|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 5 triệu, điện 3.000, số cũ 790 >> lưu >> Hoa đưa rồi|RENT_PAID person=Hoa
+13-0571|Tính tháng này|tự soạn|mở|thêm từ đệm|phòng trọ 3 triệu, điện 3.000, số cũ 790 >> lưu >> ê mình đóng cho chủ rồi|RENT_PAID person=landlord
+13-0572|Tính tháng này|tự soạn|mở|viết tắt|phòng trọ 4tr5, điện 3k8, số cũ 790 >> lưu >> sao thg này cao thế|RENT_COMPARE
+13-0573|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3 triệu, điện 3.000, số cũ 790 >> lưu >> gửi bảng tính cho cả phòng|RENT_SHARE
 13-0574|Hỏi lại|tự soạn|cất riêng|chuẩn|phòng trọ 5 triệu, điện 3.000 >> lưu >> số điện 1.250 >> ai chưa đưa tiền|RENT_QUERY field=unpaid
 13-0575|Hỏi lại|tự soạn|cất riêng|chuẩn|phòng 302 2tr8, điện 3k8 >> lưu >> số điện 2.045 >> tháng trước hết bao nhiêu|RENT_QUERY month=previous
 13-0576|Hỏi lại|tự soạn|mở|chuẩn|phòng trọ 2tr8, điện 4 nghìn >> lưu >> số điện 1.310 >> tháng trước xài mấy số điện|RENT_QUERY field=electric month=previous
@@ -698,22 +698,22 @@
 13-0696|Khai báo phòng|tự soạn|mở|chuẩn|tính tiền trọ giúp mình, nhà thuê 3 triệu >> điện 3.000 >> à 4 nghìn|RENT_SET electric_price=4000
 13-0697|Khai báo phòng|tự soạn|mở|chuẩn|tính tiền trọ giúp mình, phòng 302 4tr5 >> tháng sau tăng lên 3 triệu|RENT_SET rent=3000000 from=next_month
 13-0698|Khai báo phòng|tự soạn|mở|chuẩn|mình thuê căn hộ 5 triệu >> chủ trọ tên Quân|RENT_SET landlord=Quân
-13-0699|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 2tr8, điện 3.500, số cũ 1.180 >> lưu >> số điện tháng này 1.310|RENT_READING kind=electric value=1310
-13-0700|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 5 triệu, điện 3k8, số cũ 1.180 >> lưu >> điện 1.250, nước 45|RENT_READING electric=1250 water=45
-13-0701|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 3 triệu, điện 3.500, số cũ 1.180 >> lưu >> tháng này bao nhiêu tiền|RENT_CALCULATE
-13-0702|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3tr2, điện 3.000, số cũ 1.180 >> lưu >> mỗi người bao nhiêu|RENT_SPLIT
-13-0703|Tính tháng này|tự soạn|mở|thêm từ đệm|phòng trọ 3tr2, điện 3.000, số cũ 1.180 >> lưu >> bot ơi số điện 1.250 >> moi nguoi bao nhieu|RENT_SPLIT
-13-0704|Tính tháng này|tự soạn|cất riêng|chuẩn|phòng mình 3tr2, điện 3.000, số cũ 1.180 >> lưu >> số điện 967 >> nhầm 1.250|RENT_READING kind=electric value=1250
-13-0705|Tính tháng này|tự soạn|cất riêng|không dấu|căn hộ 3tr2, điện 3.500, số cũ 1.180 >> lưu >> dung het 70 so|RENT_USAGE kind=electric value=70
-13-0706|Tính tháng này|tự soạn|mở|viết tắt|phòng 302 5 triệu, điện 3.500, số cũ 1.180 >> lưu >> Hùng về quê nửa thg, tính nửa thôi|RENT_SPLIT person=Hùng ratio=half
-13-0707|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 3 triệu, điện 3.000, số cũ 1.180 >> lưu >> Yến mới vào ở từ ngày 15|RENT_SPLIT person=Yến from=15
-13-0708|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 3tr2, điện 4 nghìn, số cũ 1.180 >> lưu >> máy lạnh phòng Hạnh xài riêng, thêm 25k|RENT_SPLIT person=Hạnh extra=25000
-13-0709|Tính tháng này|tự soạn|mở|viết tắt|nhà thuê 3 triệu, điện 3k8, số cũ 1.180 >> lưu >> ghi nợ từng ng đi|RENT_CREATE_DEBTS
-13-0710|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 2tr8, điện 3.000, số cũ 1.180 >> lưu >> tạo mã QR cho Thảo|QR_CREATE person=Thảo
-13-0711|Tính tháng này|tự soạn|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3.500, số cũ 1.180 >> lưu >> ờ Quân đưa rồi|RENT_PAID person=Quân
+13-0699|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 2tr8, điện 3.500, số cũ 790 >> lưu >> số điện tháng này 1.310|RENT_READING kind=electric value=1310
+13-0700|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 5 triệu, điện 3k8, số cũ 790 >> lưu >> điện 1.250, nước 45|RENT_READING electric=1250 water=45
+13-0701|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 3 triệu, điện 3.500, số cũ 790 >> lưu >> tháng này bao nhiêu tiền|RENT_CALCULATE
+13-0702|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3tr2, điện 3.000, số cũ 790 >> lưu >> mỗi người bao nhiêu|RENT_SPLIT
+13-0703|Tính tháng này|tự soạn|mở|thêm từ đệm|phòng trọ 3tr2, điện 3.000, số cũ 790 >> lưu >> bot ơi số điện 1.250 >> moi nguoi bao nhieu|RENT_SPLIT
+13-0704|Tính tháng này|tự soạn|cất riêng|chuẩn|phòng mình 3tr2, điện 3.000, số cũ 790 >> lưu >> số điện 967 >> nhầm 1.250|RENT_READING kind=electric value=1250
+13-0705|Tính tháng này|tự soạn|cất riêng|không dấu|căn hộ 3tr2, điện 3.500, số cũ 790 >> lưu >> dung het 70 so|RENT_USAGE kind=electric value=70
+13-0706|Tính tháng này|tự soạn|mở|viết tắt|phòng 302 5 triệu, điện 3.500, số cũ 790 >> lưu >> Hùng về quê nửa thg, tính nửa thôi|RENT_SPLIT person=Hùng ratio=half
+13-0707|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 3 triệu, điện 3.000, số cũ 790 >> lưu >> Yến mới vào ở từ ngày 15|RENT_SPLIT person=Yến from=15
+13-0708|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 3tr2, điện 4 nghìn, số cũ 790 >> lưu >> máy lạnh phòng Hạnh xài riêng, thêm 25k|RENT_SPLIT person=Hạnh extra=25000
+13-0709|Tính tháng này|tự soạn|mở|viết tắt|nhà thuê 3 triệu, điện 3k8, số cũ 790 >> lưu >> ghi nợ từng ng đi|RENT_CREATE_DEBTS
+13-0710|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 2tr8, điện 3.000, số cũ 790 >> lưu >> tạo mã QR cho Thảo|QR_CREATE person=Thảo
+13-0711|Tính tháng này|tự soạn|mở|thêm từ đệm|nhà thuê 5 triệu, điện 3.500, số cũ 790 >> lưu >> ờ Quân đưa rồi|RENT_PAID person=Quân
 13-0712|Tính tháng này|tự soạn|mở|không dấu|tiền phòng 302 2tr8 điện 3.000 một số >> tháng trước số điện 800 >> ok >> minh dong cho chu roi|RENT_PAID person=landlord
-13-0713|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 4tr5, điện 3k8, số cũ 1.180 >> lưu >> sao tháng này cao thế|RENT_COMPARE
-13-0714|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> gửi bảng tính cho cả phòng|RENT_SHARE
+13-0713|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 4tr5, điện 3k8, số cũ 790 >> lưu >> sao tháng này cao thế|RENT_COMPARE
+13-0714|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> gửi bảng tính cho cả phòng|RENT_SHARE
 13-0715|Hỏi lại|tự soạn|cất riêng|chuẩn|tiền trọ 3 triệu, 4 người >> chia đi >> ai chưa đưa tiền|RENT_QUERY field=unpaid
 13-0716|Hỏi lại|tự soạn|cất riêng|không dấu|tiền trọ 4tr5, 2 người >> chia đi >> thang truoc het bao nhieu|RENT_QUERY month=previous
 13-0717|Hỏi lại|tự soạn|mở|chuẩn|tiền trọ 5 triệu, 2 người >> chia đi >> tháng trước xài mấy số điện|RENT_QUERY field=electric month=previous
@@ -839,22 +839,22 @@
 13-0837|Khai báo phòng|tự soạn|mở|không dấu|mình thuê phòng trọ 3tr2 >> dien 3k8 >> à 3.000|RENT_SET electric_price=3000
 13-0838|Khai báo phòng|tự soạn|mở|thêm từ đệm|mình thuê phòng 302 3tr2 >> ờ tháng sau tăng lên 2tr8|RENT_SET rent=2800000 from=next_month
 13-0839|Khai báo phòng|tự soạn|mở|chuẩn|phòng mình giá 3 triệu một tháng >> chủ trọ tên Khoa|RENT_SET landlord=Khoa
-13-0840|Tính tháng này|tự soạn|mở|không dấu|phòng mình 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> so dien thang nay 967|RENT_READING kind=electric value=967
-13-0841|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 5 triệu, điện 3k8, số cũ 1.180 >> lưu >> điện 2.045, nước 45|RENT_READING electric=2045 water=45
-13-0842|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 3tr2, điện 3k8, số cũ 1.180 >> lưu >> tháng này bao nhiêu tiền|RENT_CALCULATE
-13-0843|Tính tháng này|tự soạn|mở|không dấu|nhà thuê 4tr5, điện 3.000, số cũ 1.180 >> lưu >> moi nguoi bao nhieu|RENT_SPLIT
-13-0844|Tính tháng này|tự soạn|mở|không dấu|căn hộ 3tr2, điện 3.000, số cũ 1.180 >> lưu >> số điện 1.250 >> moi nguoi bao nhieu|RENT_SPLIT
-13-0845|Tính tháng này|tự soạn|cất riêng|thêm từ đệm|nhà thuê 4tr5, điện 3k8, số cũ 1.180 >> lưu >> số điện 2.045 >> ừm nhầm 1.310|RENT_READING kind=electric value=1310
-13-0846|Tính tháng này|tự soạn|cất riêng|chuẩn|căn hộ 3tr2, điện 3.000, số cũ 1.180 >> lưu >> dùng hết 70 số|RENT_USAGE kind=electric value=70
-13-0847|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 5 triệu, điện 3.500, số cũ 1.180 >> lưu >> Quân về quê nửa tháng, tính nửa thôi|RENT_SPLIT person=Quân ratio=half
-13-0848|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> Mai mới vào ở từ ngày 15|RENT_SPLIT person=Mai from=15
-13-0849|Tính tháng này|tự soạn|mở|chuẩn|phòng trọ 3 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> máy lạnh phòng Trang xài riêng, thêm 80k|RENT_SPLIT person=Trang extra=80000
-13-0850|Tính tháng này|tự soạn|mở|không dấu|phòng mình 4tr5, điện 4 nghìn, số cũ 1.180 >> lưu >> ghi no tung nguoi di|RENT_CREATE_DEBTS
-13-0851|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 2tr8, điện 3.500, số cũ 1.180 >> lưu >> tạo mã QR cho Minh|QR_CREATE person=Minh
-13-0852|Tính tháng này|tự soạn|mở|viết tắt|căn hộ 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> Dũng đưa r|RENT_PAID person=Dũng
-13-0853|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 2tr8, điện 3k8, số cũ 1.180 >> lưu >> mình đóng cho chủ rồi|RENT_PAID person=landlord
-13-0854|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 3 triệu, điện 3.000, số cũ 1.180 >> lưu >> sao tháng này cao thế|RENT_COMPARE
-13-0855|Tính tháng này|tự soạn|mở|không dấu|phòng 302 3tr2, điện 3.500, số cũ 1.180 >> lưu >> gui bang tinh cho ca phong|RENT_SHARE
+13-0840|Tính tháng này|tự soạn|mở|không dấu|phòng mình 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> so dien thang nay 967|RENT_READING kind=electric value=967
+13-0841|Tính tháng này|tự soạn|mở|chuẩn|phòng 302 5 triệu, điện 3k8, số cũ 790 >> lưu >> điện 2.045, nước 45|RENT_READING electric=2045 water=45
+13-0842|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 3tr2, điện 3k8, số cũ 790 >> lưu >> tháng này bao nhiêu tiền|RENT_CALCULATE
+13-0843|Tính tháng này|tự soạn|mở|không dấu|nhà thuê 4tr5, điện 3.000, số cũ 790 >> lưu >> moi nguoi bao nhieu|RENT_SPLIT
+13-0844|Tính tháng này|tự soạn|mở|không dấu|căn hộ 3tr2, điện 3.000, số cũ 790 >> lưu >> số điện 1.250 >> moi nguoi bao nhieu|RENT_SPLIT
+13-0845|Tính tháng này|tự soạn|cất riêng|thêm từ đệm|nhà thuê 4tr5, điện 3k8, số cũ 790 >> lưu >> số điện 2.045 >> ừm nhầm 1.310|RENT_READING kind=electric value=1310
+13-0846|Tính tháng này|tự soạn|cất riêng|chuẩn|căn hộ 3tr2, điện 3.000, số cũ 790 >> lưu >> dùng hết 70 số|RENT_USAGE kind=electric value=70
+13-0847|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 5 triệu, điện 3.500, số cũ 790 >> lưu >> Quân về quê nửa tháng, tính nửa thôi|RENT_SPLIT person=Quân ratio=half
+13-0848|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3 triệu, điện 4 nghìn, số cũ 790 >> lưu >> Mai mới vào ở từ ngày 15|RENT_SPLIT person=Mai from=15
+13-0849|Tính tháng này|tự soạn|mở|chuẩn|phòng trọ 3 triệu, điện 4 nghìn, số cũ 790 >> lưu >> máy lạnh phòng Trang xài riêng, thêm 80k|RENT_SPLIT person=Trang extra=80000
+13-0850|Tính tháng này|tự soạn|mở|không dấu|phòng mình 4tr5, điện 4 nghìn, số cũ 790 >> lưu >> ghi no tung nguoi di|RENT_CREATE_DEBTS
+13-0851|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 2tr8, điện 3.500, số cũ 790 >> lưu >> tạo mã QR cho Minh|QR_CREATE person=Minh
+13-0852|Tính tháng này|tự soạn|mở|viết tắt|căn hộ 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> Dũng đưa r|RENT_PAID person=Dũng
+13-0853|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 2tr8, điện 3k8, số cũ 790 >> lưu >> mình đóng cho chủ rồi|RENT_PAID person=landlord
+13-0854|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 3 triệu, điện 3.000, số cũ 790 >> lưu >> sao tháng này cao thế|RENT_COMPARE
+13-0855|Tính tháng này|tự soạn|mở|không dấu|phòng 302 3tr2, điện 3.500, số cũ 790 >> lưu >> gui bang tinh cho ca phong|RENT_SHARE
 13-0856|Hỏi lại|tự soạn|cất riêng|thêm từ đệm|căn hộ 2tr8, điện 3k8 >> lưu >> số điện 2.045 >> à ai chưa đưa tiền|RENT_QUERY field=unpaid
 13-0857|Hỏi lại|tự soạn|cất riêng|chuẩn|nhà thuê 4tr5, điện 3.000 >> lưu >> số điện 1.250 >> tháng trước hết bao nhiêu|RENT_QUERY month=previous
 13-0858|Hỏi lại|tự soạn|mở|chuẩn|phòng trọ 3tr2, điện 3k8 >> lưu >> số điện 1.250 >> tháng trước xài mấy số điện|RENT_QUERY field=electric month=previous
@@ -980,22 +980,22 @@
 13-0978|Khai báo phòng|tự soạn|mở|chuẩn|phòng trọ giá 3tr2 một tháng >> điện 3.000 >> à 3k8|RENT_SET electric_price=3800
 13-0979|Khai báo phòng|tự soạn|mở|thêm từ đệm|phòng mình giá 4tr5 một tháng >> ừm tháng sau tăng lên 2tr8|RENT_SET rent=2800000 from=next_month
 13-0980|Khai báo phòng|tự soạn|mở|chuẩn|phòng 302 3 triệu, 2 người ở >> chủ trọ tên Vy|RENT_SET landlord=Vy
-13-0981|Tính tháng này|tự soạn|mở|không dấu|căn hộ 3tr2, điện 3.500, số cũ 1.180 >> lưu >> so dien thang nay 1.250|RENT_READING kind=electric value=1250
-13-0982|Tính tháng này|tự soạn|mở|không dấu|phòng trọ 3 triệu, điện 3k8, số cũ 1.180 >> lưu >> dien 1.310, nuoc 45|RENT_READING electric=1310 water=45
-13-0983|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 4tr5, điện 3k8, số cũ 1.180 >> lưu >> tháng này bao nhiêu tiền|RENT_CALCULATE
+13-0981|Tính tháng này|tự soạn|mở|không dấu|căn hộ 3tr2, điện 3.500, số cũ 790 >> lưu >> so dien thang nay 1.250|RENT_READING kind=electric value=1250
+13-0982|Tính tháng này|tự soạn|mở|không dấu|phòng trọ 3 triệu, điện 3k8, số cũ 790 >> lưu >> dien 1.310, nuoc 45|RENT_READING electric=1310 water=45
+13-0983|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 4tr5, điện 3k8, số cũ 790 >> lưu >> tháng này bao nhiêu tiền|RENT_CALCULATE
 13-0984|Tính tháng này|tự soạn|mở|viết tắt|tiền phòng mình 3 triệu điện 3.000 một số >> tháng trước số điện 800 >> ok >> mỗi ng bn|RENT_SPLIT
-13-0985|Tính tháng này|tự soạn|mở|thêm từ đệm|phòng trọ 4tr5, điện 3.500, số cũ 1.180 >> lưu >> số điện 1.310 >> mỗi người bao nhiêu nhé|RENT_SPLIT
-13-0986|Tính tháng này|tự soạn|cất riêng|chuẩn|phòng trọ 4tr5, điện 3k8, số cũ 1.180 >> lưu >> số điện 842 >> nhầm 967|RENT_READING kind=electric value=967
-13-0987|Tính tháng này|tự soạn|cất riêng|không dấu|phòng 302 4tr5, điện 3.000, số cũ 1.180 >> lưu >> dung het 70 so|RENT_USAGE kind=electric value=70
-13-0988|Tính tháng này|tự soạn|mở|viết tắt|nhà thuê 4tr5, điện 3k8, số cũ 1.180 >> lưu >> Trang về quê nửa thg, tính nửa thôi|RENT_SPLIT person=Trang ratio=half
-13-0989|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3tr2, điện 3k8, số cũ 1.180 >> lưu >> Linh mới vào ở từ ngày 15|RENT_SPLIT person=Linh from=15
-13-0990|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 3 triệu, điện 3.000, số cũ 1.180 >> lưu >> máy lạnh phòng Nam xài riêng, thêm 100k|RENT_SPLIT person=Nam extra=100000
-13-0991|Tính tháng này|tự soạn|mở|không dấu|phòng 302 2tr8, điện 3k8, số cũ 1.180 >> lưu >> ghi no tung nguoi di|RENT_CREATE_DEBTS
-13-0992|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 4tr5, điện 3.500, số cũ 1.180 >> lưu >> tạo mã QR cho Khoa|QR_CREATE person=Khoa
-13-0993|Tính tháng này|tự soạn|mở|viết tắt|phòng 302 3 triệu, điện 3.500, số cũ 1.180 >> lưu >> Hùng đưa r|RENT_PAID person=Hùng
-13-0994|Tính tháng này|tự soạn|mở|thêm từ đệm|căn hộ 2tr8, điện 3.000, số cũ 1.180 >> lưu >> này mình đóng cho chủ rồi|RENT_PAID person=landlord
-13-0995|Tính tháng này|tự soạn|mở|không dấu|phòng 302 3tr2, điện 4 nghìn, số cũ 1.180 >> lưu >> sao thang nay cao the|RENT_COMPARE
-13-0996|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 5 triệu, điện 4 nghìn, số cũ 1.180 >> lưu >> gửi bảng tính cho cả phòng|RENT_SHARE
+13-0985|Tính tháng này|tự soạn|mở|thêm từ đệm|phòng trọ 4tr5, điện 3.500, số cũ 790 >> lưu >> số điện 1.310 >> mỗi người bao nhiêu nhé|RENT_SPLIT
+13-0986|Tính tháng này|tự soạn|cất riêng|chuẩn|phòng trọ 4tr5, điện 3k8, số cũ 790 >> lưu >> số điện 842 >> nhầm 967|RENT_READING kind=electric value=967
+13-0987|Tính tháng này|tự soạn|cất riêng|không dấu|phòng 302 4tr5, điện 3.000, số cũ 790 >> lưu >> dung het 70 so|RENT_USAGE kind=electric value=70
+13-0988|Tính tháng này|tự soạn|mở|viết tắt|nhà thuê 4tr5, điện 3k8, số cũ 790 >> lưu >> Trang về quê nửa thg, tính nửa thôi|RENT_SPLIT person=Trang ratio=half
+13-0989|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 3tr2, điện 3k8, số cũ 790 >> lưu >> Linh mới vào ở từ ngày 15|RENT_SPLIT person=Linh from=15
+13-0990|Tính tháng này|tự soạn|mở|chuẩn|phòng mình 3 triệu, điện 3.000, số cũ 790 >> lưu >> máy lạnh phòng Nam xài riêng, thêm 100k|RENT_SPLIT person=Nam extra=100000
+13-0991|Tính tháng này|tự soạn|mở|không dấu|phòng 302 2tr8, điện 3k8, số cũ 790 >> lưu >> ghi no tung nguoi di|RENT_CREATE_DEBTS
+13-0992|Tính tháng này|tự soạn|mở|chuẩn|căn hộ 4tr5, điện 3.500, số cũ 790 >> lưu >> tạo mã QR cho Khoa|QR_CREATE person=Khoa
+13-0993|Tính tháng này|tự soạn|mở|viết tắt|phòng 302 3 triệu, điện 3.500, số cũ 790 >> lưu >> Hùng đưa r|RENT_PAID person=Hùng
+13-0994|Tính tháng này|tự soạn|mở|thêm từ đệm|căn hộ 2tr8, điện 3.000, số cũ 790 >> lưu >> này mình đóng cho chủ rồi|RENT_PAID person=landlord
+13-0995|Tính tháng này|tự soạn|mở|không dấu|phòng 302 3tr2, điện 4 nghìn, số cũ 790 >> lưu >> sao thang nay cao the|RENT_COMPARE
+13-0996|Tính tháng này|tự soạn|mở|chuẩn|nhà thuê 5 triệu, điện 4 nghìn, số cũ 790 >> lưu >> gửi bảng tính cho cả phòng|RENT_SHARE
 13-0997|Hỏi lại|tự soạn|cất riêng|chuẩn|tiền trọ 3tr2, 4 người >> chia đi >> ai chưa đưa tiền|RENT_QUERY field=unpaid
 13-0998|Hỏi lại|tự soạn|cất riêng|chuẩn|tiền trọ 3tr2, 2 người >> chia đi >> tháng trước hết bao nhiêu|RENT_QUERY month=previous
 13-0999|Hỏi lại|tự soạn|mở|viết tắt|tiền trọ 2tr8, 4 người >> chia đi >> thg trước xài mấy số điện|RENT_QUERY field=electric month=previous

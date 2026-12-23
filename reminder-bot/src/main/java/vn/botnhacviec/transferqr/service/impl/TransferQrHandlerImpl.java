@@ -21,6 +21,7 @@ import vn.botnhacviec.transferqr.constants.TransferQrMessages;
 import vn.botnhacviec.transferqr.domain.BankProfile;
 import vn.botnhacviec.transferqr.dto.QrRequest;
 import vn.botnhacviec.transferqr.service.BankProfileDialogue;
+import vn.botnhacviec.transferqr.service.QrPresenter;
 import vn.botnhacviec.transferqr.service.TransferQrService;
 
 import java.util.List;
@@ -36,13 +37,15 @@ import static vn.botnhacviec.transferqr.constants.TransferQrPatterns.*;
 public class TransferQrHandlerImpl implements FeatureHandler {
 
     private final TransferQrService codes;
+    private final QrPresenter presenter;
     private final BankProfileDialogue profiles;
     private final DebtLedgerService debts;
     private final FinanceFocusService finance;
     private final FeatureContextService contexts;
 
-    public TransferQrHandlerImpl(TransferQrService codes, BankProfileDialogue profiles, DebtLedgerService debts, FinanceFocusService finance, FeatureContextService contexts) {
+    public TransferQrHandlerImpl(TransferQrService codes, QrPresenter presenter, BankProfileDialogue profiles, DebtLedgerService debts, FinanceFocusService finance, FeatureContextService contexts) {
         this.codes = codes;
+        this.presenter = presenter;
         this.profiles = profiles;
         this.debts = debts;
         this.finance = finance;
@@ -123,30 +126,8 @@ public class TransferQrHandlerImpl implements FeatureHandler {
         return FeatureResult.of("QR_CREATE").with("person", "all").say(TransferQrMessages.ALL_DEBTS.formatted(lines), buttons);
     }
 
-    /** Gửi mã; chưa có tài khoản nhận tiền thì hỏi, mã đang làm vẫn được nhớ. */
     private FeatureResult show(FeatureMessage message, QrRequest request, String action) {
-        contexts.open(message.accountId(), kind(), TransferQrConstants.QR_STEP, request.encode());
-        var result = FeatureResult.of(action).with("amount", request.amount() == 0 ? "none" : request.amount()).with("note", request.note().isEmpty() ? null : request.note())
-                .with("person", request.person().isEmpty() ? null : request.person());
-        var profile = codes.profile(message.userId()).filter(p -> request.bank() == null || p.getBankBin().equals(request.bank().bin()));
-        if (profile.isEmpty()) return result.say(TransferQrMessages.DRAFT.formatted(amount(request), note(request)) + "\n"
-                + (request.bank() == null ? TransferQrMessages.ASK_PROFILE : TransferQrMessages.ASK_ACCOUNT.formatted(request.bank().label())));
-        return result.say(caption(profile.get(), request)).picture(codes.image(profile.get(), request));
-    }
-
-    private static String amount(QrRequest request) {
-        return request.amount() == 0 ? "" : TransferQrMessages.CAPTION_AMOUNT.formatted(money(request.amount()));
-    }
-
-    private static String note(QrRequest request) {
-        return request.note().isEmpty() ? "" : TransferQrMessages.CAPTION_NOTE.formatted(request.note());
-    }
-
-    private static String caption(BankProfile profile, QrRequest request) {
-        String bank = Bank.ofBin(profile.getBankBin()).map(Bank::label).orElse(profile.getBankBin());
-        String text = TransferQrMessages.CAPTION.formatted(amount(request) + (request.person().isEmpty() ? "" : TransferQrMessages.CAPTION_FROM.formatted(request.person())), note(request),
-                bank, profile.getAccount(), profile.getHolder() == null ? "" : TransferQrMessages.NAME_PART.formatted(profile.getHolder())) + TransferQrMessages.CAPTION_CHECK;
-        return !request.polite() ? text : text + TransferQrMessages.POLITE.formatted(request.person().isEmpty() ? TransferQrMessages.POLITE_YOU : request.person(), amount(request));
+        return presenter.show(message, request, action);
     }
 
     // ------------------------------------------------------------------ chỉnh mã vừa tạo

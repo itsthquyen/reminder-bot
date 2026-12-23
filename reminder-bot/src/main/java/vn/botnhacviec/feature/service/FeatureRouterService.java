@@ -13,6 +13,9 @@ public interface FeatureRouterService {
 
     Optional<FeatureResult> route(UserContext context, String text);
 
+    /** Tệp hoặc ảnh vừa gửi. Rỗng khi không tính năng nào cần, để cất như tài liệu thường. */
+    Optional<FeatureResult> receive(UserContext context, String caption, String fileName, byte[] data);
+
     /** data có dạng f:tên-tính-năng:nội-dung. */
     Optional<FeatureResult> press(UserContext context, String data);
 }

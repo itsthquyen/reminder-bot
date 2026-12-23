@@ -60,6 +60,16 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
     }
 
     @Override
+    public Optional<FeatureResult> receive(UserContext context, String caption, String fileName, byte[] data) {
+        var message = FeatureMessage.of(context, caption == null ? "" : caption, time.nowIn(context.user().zone()));
+        for (var handler : handlers) {
+            var result = attempt(handler, () -> handler.receive(message, fileName, data));
+            if (result.isPresent()) return announce(message, result.get());
+        }
+        return Optional.empty();
+    }
+
+    @Override
     public Optional<FeatureResult> press(UserContext context, String data) {
         String[] parts = data.split(":", 3);
         if (parts.length < 3) return Optional.empty();

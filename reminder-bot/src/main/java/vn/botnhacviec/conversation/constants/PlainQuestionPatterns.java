@@ -19,6 +19,8 @@ public final class PlainQuestionPatterns {
     public static final Pattern ALARM_QUERY = Pattern.compile(".*\\b(?:may gio|khi nao|nhung .* nao|bao nhieu|cho (?:toi|minh) (?:biet|xem)|co .* nao|liet ke|xem|kiem tra|danh sach|hien)\\b.*|.*\\b(?:khong|chua|gi|nao)$");
     public static final Pattern ALARM_WHEN = Pattern.compile("\\b(?:(?:sang|trua|chieu|toi) )?(?:(?:ngay )?mai|hom nay|cuoi tuan|chu nhat|thu (?:hai|ba|tu|nam|sau|bay|[2-7]))\\b|\\b(?:sang|trua|chieu|toi) nay\\b");
     /** “hủy lịch chủ nhật”, “xóa hết việc ngày mai”. */
+    /** “In sao kê mất 25k”: việc làm có tốn tiền, không phải đánh mất tiền. */
+    public static final Pattern COST_ME = Pattern.compile("^((?:in|photo|scan|cong chung|dich|cap lai|doi) .{2,60}?) mat (\\d\\S*(?: ?(?:k|nghin|ngan|tr|trieu|cu|dong|d))?)$");
     public static final Pattern CANCEL_DAY = Pattern.compile("^(?:huy|xoa|bo)(?: het| tat ca| cac)* (?:lich|viec|hen|lich hen|lich nhac)(?: cua| vao| trong)? ((?:(?:sang|trua|chieu|toi) )?(?:(?:ngay )?mai|hom nay|cuoi tuan(?: nay)?|chu nhat|thu (?:hai|ba|tu|nam|sau|bay|[2-7])|(?:ngay )?\\d{1,2}/\\d{1,2}))$");
     public static final Pattern ALARM_SET = Pattern.compile("^(?:hay |vui long |lam on |ban |toi muon )*(?:dat|cai|them|tao|bat|sua|doi|hen|chinh|thiet lap)\\b.*");
     /** “tạo một sự kiện”, “sắp xếp cuộc họp với Hoàng”: muốn đặt lịch mà chưa nói lúc nào. */

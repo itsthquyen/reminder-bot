@@ -267,7 +267,7 @@
 17-0265|Xem lại|tự soạn + tatoeba|cất riêng|chuẩn|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> Tôi thích bạn. >> tìm hôm nào nhắc tới Khoa|JOURNAL_SEARCH text=Khoa
 17-0266|Xem lại|tự soạn + tatoeba|mở|không dấu|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: trời mưa nên ở nhà cả ngày >> Tôi là anh trai Tom. >> viet duoc may ngay roi|JOURNAL_REPORT field=count
 17-0267|Xem lại|tự soạn + wildchat|mở|không dấu|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> xã hội học là gì >> tat nhat ky|JOURNAL_OFF
-17-0268|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> Anh ấy đã khoe cái ô tô mới của mình. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0268|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> Anh ấy đã khoe cái ô tô mới của mình. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0269|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: được sếp khen >> ~hôm sau >> nhật ký: nấu ăn cho cả nhà >> Anh ấy làm rượu vang từ nho. >> xuất hết ra file|EXPORT kind=journal
 17-0270|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> Tôi e là anh ta sẽ thất bại. >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0271|Xem lại|tự soạn + wildchat|mở|viết tắt|nhật ký: chạy được 3 vòng hồ >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> cách để không kế thừa thuộc tính opacity từ cha >> ai đọc dc nhật ký của mk|JOURNAL_HELP topic=privacy
@@ -298,7 +298,7 @@
 17-0296|Xem lại|tự soạn + wildchat|cất riêng|không dấu|bật nhật ký 7h >> nhớ nhà quá >> làm sao để tôi có thể bật máy tính pc của mình từ xa? >> tim hom nao nhac toi Binh|JOURNAL_SEARCH text=Bình
 17-0297|Xem lại|tự soạn + tatoeba|mở|không dấu|bật nhật ký 15h >> nay mệt mà xong việc >> Tôi đánh rơi bút chì của mình. >> viet duoc may ngay roi|JOURNAL_REPORT field=count
 17-0298|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 6 rưỡi sáng >> cãi nhau với anh trai, hơi buồn >> Tom nấu bia. >> tắt nhật ký|JOURNAL_OFF
-17-0299|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 6 rưỡi sáng >> trời mưa nên ở nhà cả ngày >> Anh ấy đang cải thiện từng chút một. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0299|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 6 rưỡi sáng >> trời mưa nên ở nhà cả ngày >> Anh ấy đang cải thiện từng chút một. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0300|Xem lại|tự soạn + wildchat|mở|chuẩn|bật nhật ký 10 giờ kém 15 >> cãi nhau với anh trai, hơi buồn >> Và nó có tác động hai mắm tới xã hội như thế nào? >> xuất hết ra file|EXPORT kind=journal
 17-0301|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 15h >> nấu ăn cho cả nhà >> Tôi yêu mẹ tôi và bố tôi. >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0302|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 2h chiều >> nhớ nhà quá >> Tôi là vợ tôi. >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -329,7 +329,7 @@
 17-0327|Xem lại|tự soạn + tatoeba|cất riêng|chuẩn|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> Anh ấy có một máy ảnh. >> tìm hôm nào nhắc tới Vy|JOURNAL_SEARCH text=Vy
 17-0328|Xem lại|tự soạn + tatoeba|mở|thêm từ đệm|nhật ký: hôm nay vui vì được đi chơi với Lan >> ~hôm sau >> nhật ký: nấu ăn cho cả nhà >> Tôi đặt số lượng sau chất lượng. >> ừm viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0329|Xem lại|tự soạn + wildchat|mở|không dấu|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> they sometime exhibit heavytail behaviors with nontrivial tail dependence là gì >> tat nhat ky|JOURNAL_OFF
-17-0330|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: mất ngủ mấy hôm nay >> Tôi giặt áo sơ mi của tôi. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0330|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: mất ngủ mấy hôm nay >> Tôi giặt áo sơ mi của tôi. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0331|Xem lại|tự soạn + tatoeba|mở|thêm từ đệm|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: mất ngủ mấy hôm nay >> Chúng tôi muốn những câu đầy đủ. >> xuất hết ra file giúp mình|EXPORT kind=journal
 17-0332|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: chạy được 3 vòng hồ >> ~hôm sau >> nhật ký: nhớ nhà quá >> Tôi đang làm việc. >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0333|Xem lại|tự soạn + wildchat|mở|thêm từ đệm|nhật ký: hôm nay vui vì được đi chơi với Lan >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> làm thế nào để biết 1 số là tích của nhiều giai thừa trong c++ >> ờ ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -360,7 +360,7 @@
 17-0358|Xem lại|tự soạn + wildchat|cất riêng|chuẩn|bật nhật ký 8h tối >> nhớ nhà quá >> Có bao nhiêu loại thư tín dụng >> tìm hôm nào nhắc tới Hoa|JOURNAL_SEARCH text=Hoa
 17-0359|Xem lại|tự soạn + tatoeba|mở|viết tắt|bật nhật ký 8h sáng >> được sếp khen >> Tom đang đi theo Mary. >> viết dc mấy ngày r|JOURNAL_REPORT field=count
 17-0360|Xem lại|tự soạn + tatoeba|mở|thêm từ đệm|bật nhật ký 8h tối >> nay mệt mà xong việc >> Tôi đã thôi lo nghĩ. >> ê tắt nhật ký|JOURNAL_OFF
-17-0361|Xem lại|tự soạn + tatoeba|mở|không dấu|bật nhật ký 15h >> trời mưa nên ở nhà cả ngày >> Tom chưa lấy chồng. >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0361|Xem lại|tự soạn + tatoeba|mở|không dấu|bật nhật ký 15h >> trời mưa nên ở nhà cả ngày >> Tom chưa lấy chồng. >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0362|Xem lại|tự soạn + wildchat|mở|không dấu|bật nhật ký 10 giờ kém 15 >> mất ngủ mấy hôm nay >> bạn có thể thêm 5 ví dụ nữa không >> xuat het ra file|EXPORT kind=journal
 17-0363|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 9 giờ tối >> hôm nay vui vì được đi chơi với Lan >> Tôi là vệ sĩ của Tom. >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0364|Xem lại|tự soạn + tatoeba|mở|viết tắt|bật nhật ký 5h chiều >> được sếp khen >> Anh ấy đã đi Ý bằng đường bộ. >> ai đọc dc nhật ký của mk|JOURNAL_HELP topic=privacy
@@ -391,7 +391,7 @@
 17-0389|Xem lại|tự soạn + tatoeba|cất riêng|chuẩn|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: nhớ nhà quá >> Tôi tin vào tình yêu sét đánh. >> tìm hôm nào nhắc tới Vy|JOURNAL_SEARCH text=Vy
 17-0390|Xem lại|tự soạn + tatoeba|mở|không dấu|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> Nó đã hoạt động. >> viet duoc may ngay roi|JOURNAL_REPORT field=count
 17-0391|Xem lại|tự soạn + wildchat|mở|thêm từ đệm|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> Hãy cho tôi vài Ý tưởng thu hút khách hàng ở ngân hàng >> bot ơi tắt nhật ký|JOURNAL_OFF
-17-0392|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> Tom ở gần đây. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0392|Xem lại|tự soạn + tatoeba|mở|chuẩn|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> Tom ở gần đây. >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0393|Xem lại|tự soạn + tatoeba|mở|không dấu|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> Tôi yêu Texas! >> xuat het ra file|EXPORT kind=journal
 17-0394|Xem lại|tự soạn + tatoeba|mở|không dấu|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: đọc xong một cuốn sách hay >> Tom khiêu vũ với Mary bên ánh lửa trại. >> tuan nay vui hay buon nhieu|JOURNAL_REPORT field=mood
 17-0395|Xem lại|tự soạn + wildchat|mở|thêm từ đệm|nhật ký: cãi nhau với anh trai, hơi buồn >> ~hôm sau >> nhật ký: nấu ăn cho cả nhà >> lập trình go là gì >> ừm ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -422,7 +422,7 @@
 17-0420|Xem lại|tự soạn + wildchat|cất riêng|chuẩn|bật nhật ký 15h >> nay mệt mà xong việc >> hãy cho tôi 10 từ khóa chuẩn seo về quần dài nam để bán hàng hiệu quả >> tìm hôm nào nhắc tới Vy|JOURNAL_SEARCH text=Vy
 17-0421|Xem lại|tự soạn + tatoeba|mở|thêm từ đệm|bật nhật ký 7h >> nấu ăn cho cả nhà >> Anh ấy làm việc dữ quá khiến rốt cuộc anh ấy bị ốm. >> ừm viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0422|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 9h30 >> nhớ nhà quá >> Tôi thích chơi bóng rổ. >> tắt nhật ký|JOURNAL_OFF
-17-0423|Xem lại|tự soạn + tatoeba|mở|thêm từ đệm|bật nhật ký 8h sáng >> hôm nay vui vì được đi chơi với Lan >> Anh ấy cọ vết bẩn bằng giấm. >> ê hôm qua mình viết gì >> ê hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0423|Xem lại|tự soạn + tatoeba|mở|thêm từ đệm|bật nhật ký 8h sáng >> hôm nay vui vì được đi chơi với Lan >> Anh ấy cọ vết bẩn bằng giấm. >> ê hôm qua mình viết gì >> ê hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0424|Xem lại|tự soạn + wildchat|mở|chuẩn|bật nhật ký 9h30 >> trời mưa nên ở nhà cả ngày >> bạn có thể cho tôi biết quan hệ pháp luật dân sự là gì không? >> xuất hết ra file|EXPORT kind=journal
 17-0425|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 2h chiều >> mất ngủ mấy hôm nay >> Tôi thích thử chứng minh điều đó. >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0426|Xem lại|tự soạn + tatoeba|mở|chuẩn|bật nhật ký 11h trưa >> chạy được 3 vòng hồ >> Cô ấy phải ngưng hút thôi. >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -482,7 +482,7 @@
 17-0480|Xem lại|tự soạn|cất riêng|thêm từ đệm|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> tìm hôm nào nhắc tới Khoa nhá|JOURNAL_SEARCH text=Khoa
 17-0481|Xem lại|tự soạn|mở|chuẩn|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0482|Xem lại|tự soạn|mở|chuẩn|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> tắt nhật ký|JOURNAL_OFF
-17-0483|Xem lại|tự soạn|mở|không dấu|nhật ký: được sếp khen >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0483|Xem lại|tự soạn|mở|không dấu|nhật ký: được sếp khen >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0484|Xem lại|tự soạn|mở|không dấu|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> xuat het ra file|EXPORT kind=journal
 17-0485|Xem lại|tự soạn|mở|không dấu|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: đọc xong một cuốn sách hay >> tuan nay vui hay buon nhieu|JOURNAL_REPORT field=mood
 17-0486|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> ê ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -528,7 +528,7 @@
 17-0526|Xem lại|tự soạn|cất riêng|chuẩn|bật nhật ký 7h >> được sếp khen >> tìm hôm nào nhắc tới Lan|JOURNAL_SEARCH text=Lan
 17-0527|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 11h trưa >> hôm nay vui vì được đi chơi với Lan >> ừm viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0528|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 11h trưa >> chạy được 3 vòng hồ >> tắt nhật ký|JOURNAL_OFF
-17-0529|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 7h >> nay mệt mà xong việc >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0529|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 7h >> nay mệt mà xong việc >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0530|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 2h chiều >> được sếp khen >> xuất hết ra file|EXPORT kind=journal
 17-0531|Xem lại|tự soạn|mở|không dấu|bật nhật ký 15h >> mất ngủ mấy hôm nay >> tuan nay vui hay buon nhieu|JOURNAL_REPORT field=mood
 17-0532|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 9h30 >> mất ngủ mấy hôm nay >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -574,7 +574,7 @@
 17-0572|Xem lại|tự soạn|cất riêng|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: nấu ăn cho cả nhà >> tìm hôm nào nhắc tới Trang|JOURNAL_SEARCH text=Trang
 17-0573|Xem lại|tự soạn|mở|chuẩn|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: được sếp khen >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0574|Xem lại|tự soạn|mở|chuẩn|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: được sếp khen >> tắt nhật ký|JOURNAL_OFF
-17-0575|Xem lại|tự soạn|mở|không dấu|nhật ký: được sếp khen >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0575|Xem lại|tự soạn|mở|không dấu|nhật ký: được sếp khen >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0576|Xem lại|tự soạn|mở|chuẩn|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> xuất hết ra file|EXPORT kind=journal
 17-0577|Xem lại|tự soạn|mở|không dấu|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> tuan nay vui hay buon nhieu|JOURNAL_REPORT field=mood
 17-0578|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: nấu ăn cho cả nhà >> à ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -620,7 +620,7 @@
 17-0618|Xem lại|tự soạn|cất riêng|không dấu|bật nhật ký 19h45 >> được sếp khen >> tim hom nao nhac toi Nam|JOURNAL_SEARCH text=Nam
 17-0619|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 19h45 >> mất ngủ mấy hôm nay >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0620|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 7h >> chạy được 3 vòng hồ >> tắt nhật ký|JOURNAL_OFF
-17-0621|Xem lại|tự soạn|mở|không dấu|bật nhật ký 9h30 >> trời mưa nên ở nhà cả ngày >> hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=2026-12-14
+17-0621|Xem lại|tự soạn|mở|không dấu|bật nhật ký 9h30 >> trời mưa nên ở nhà cả ngày >> hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=two_days_ago
 17-0622|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 11h trưa >> nhớ nhà quá >> xuất hết ra file|EXPORT kind=journal
 17-0623|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 9 giờ tối >> hôm nay vui vì được đi chơi với Lan >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0624|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 15h >> nay mệt mà xong việc >> ờ ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -666,7 +666,7 @@
 17-0664|Xem lại|tự soạn|cất riêng|thêm từ đệm|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: đọc xong một cuốn sách hay >> bot ơi tìm hôm nào nhắc tới Dũng|JOURNAL_SEARCH text=Dũng
 17-0665|Xem lại|tự soạn|mở|chuẩn|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: trời mưa nên ở nhà cả ngày >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0666|Xem lại|tự soạn|mở|chuẩn|nhật ký: hôm nay vui vì được đi chơi với Lan >> ~hôm sau >> nhật ký: đọc xong một cuốn sách hay >> tắt nhật ký|JOURNAL_OFF
-17-0667|Xem lại|tự soạn|mở|chuẩn|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: nhớ nhà quá >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0667|Xem lại|tự soạn|mở|chuẩn|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: nhớ nhà quá >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0668|Xem lại|tự soạn|mở|chuẩn|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> xuất hết ra file|EXPORT kind=journal
 17-0669|Xem lại|tự soạn|mở|không dấu|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> tuan nay vui hay buon nhieu|JOURNAL_REPORT field=mood
 17-0670|Xem lại|tự soạn|mở|viết tắt|nhật ký: mất ngủ mấy hôm nay >> ~hôm sau >> nhật ký: đọc xong một cuốn sách hay >> ai đọc dc nhật ký của mk|JOURNAL_HELP topic=privacy
@@ -712,7 +712,7 @@
 17-0710|Xem lại|tự soạn|cất riêng|chuẩn|bật nhật ký 19h45 >> nay mệt mà xong việc >> tìm hôm nào nhắc tới Yến|JOURNAL_SEARCH text=Yến
 17-0711|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 6 rưỡi sáng >> cãi nhau với anh trai, hơi buồn >> à viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0712|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 6 rưỡi sáng >> nấu ăn cho cả nhà >> tắt nhật ký|JOURNAL_OFF
-17-0713|Xem lại|tự soạn|mở|không dấu|bật nhật ký 7h >> trời mưa nên ở nhà cả ngày >> hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=2026-12-14
+17-0713|Xem lại|tự soạn|mở|không dấu|bật nhật ký 7h >> trời mưa nên ở nhà cả ngày >> hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=two_days_ago
 17-0714|Xem lại|tự soạn|mở|không dấu|bật nhật ký 6 rưỡi sáng >> trời mưa nên ở nhà cả ngày >> xuat het ra file|EXPORT kind=journal
 17-0715|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 19h45 >> hôm nay vui vì được đi chơi với Lan >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0716|Xem lại|tự soạn|mở|viết tắt|bật nhật ký 10 giờ kém 15 >> nay mệt mà xong việc >> ai đọc dc nhật ký của mk|JOURNAL_HELP topic=privacy
@@ -758,7 +758,7 @@
 17-0756|Xem lại|tự soạn|cất riêng|chuẩn|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: nhớ nhà quá >> tìm hôm nào nhắc tới Quân|JOURNAL_SEARCH text=Quân
 17-0757|Xem lại|tự soạn|mở|không dấu|nhật ký: chạy được 3 vòng hồ >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> viet duoc may ngay roi|JOURNAL_REPORT field=count
 17-0758|Xem lại|tự soạn|mở|không dấu|nhật ký: được sếp khen >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> tat nhat ky|JOURNAL_OFF
-17-0759|Xem lại|tự soạn|mở|không dấu|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: trời mưa nên ở nhà cả ngày >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0759|Xem lại|tự soạn|mở|không dấu|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: trời mưa nên ở nhà cả ngày >> hom qua minh viet gi >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0760|Xem lại|tự soạn|mở|chuẩn|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: mất ngủ mấy hôm nay >> xuất hết ra file|EXPORT kind=journal
 17-0761|Xem lại|tự soạn|mở|chuẩn|nhật ký: cãi nhau với anh trai, hơi buồn >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0762|Xem lại|tự soạn|mở|chuẩn|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: được sếp khen >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -804,7 +804,7 @@
 17-0802|Xem lại|tự soạn|cất riêng|chuẩn|bật nhật ký 2h chiều >> nhớ nhà quá >> tìm hôm nào nhắc tới Hùng|JOURNAL_SEARCH text=Hùng
 17-0803|Xem lại|tự soạn|mở|không dấu|bật nhật ký 7h >> hôm nay vui vì được đi chơi với Lan >> viet duoc may ngay roi|JOURNAL_REPORT field=count
 17-0804|Xem lại|tự soạn|mở|không dấu|bật nhật ký 19h45 >> nay mệt mà xong việc >> tat nhat ky|JOURNAL_OFF
-17-0805|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 8h tối >> chạy được 3 vòng hồ >> bot ơi hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0805|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 8h tối >> chạy được 3 vòng hồ >> bot ơi hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0806|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 19h45 >> trời mưa nên ở nhà cả ngày >> xuất hết ra file|EXPORT kind=journal
 17-0807|Xem lại|tự soạn|mở|không dấu|bật nhật ký 19h45 >> được sếp khen >> tuan nay vui hay buon nhieu|JOURNAL_REPORT field=mood
 17-0808|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 8h tối >> hôm nay vui vì được đi chơi với Lan >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -850,7 +850,7 @@
 17-0848|Xem lại|tự soạn|cất riêng|không dấu|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> tim hom nao nhac toi Quan|JOURNAL_SEARCH text=Quân
 17-0849|Xem lại|tự soạn|mở|chuẩn|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0850|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: được sếp khen >> ờ tắt nhật ký|JOURNAL_OFF
-17-0851|Xem lại|tự soạn|mở|viết tắt|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> hôm qua mk viết j >> này hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0851|Xem lại|tự soạn|mở|viết tắt|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> hôm qua mk viết j >> này hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0852|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: cãi nhau với anh trai, hơi buồn >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> xuất hết ra file nhé|EXPORT kind=journal
 17-0853|Xem lại|tự soạn|mở|chuẩn|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0854|Xem lại|tự soạn|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: được sếp khen >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -896,7 +896,7 @@
 17-0894|Xem lại|tự soạn|cất riêng|chuẩn|bật nhật ký 2h chiều >> cãi nhau với anh trai, hơi buồn >> tìm hôm nào nhắc tới Mai|JOURNAL_SEARCH text=Mai
 17-0895|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: trời mưa nên ở nhà cả ngày >> ~hôm sau >> nhật ký: nhớ nhà quá >> ê viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0896|Xem lại|tự soạn|mở|không dấu|bật nhật ký 10 giờ kém 15 >> đọc xong một cuốn sách hay >> tat nhat ky|JOURNAL_OFF
-17-0897|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 19h45 >> mất ngủ mấy hôm nay >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0897|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 19h45 >> mất ngủ mấy hôm nay >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0898|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 8h sáng >> mất ngủ mấy hôm nay >> xuất hết ra file nhe|EXPORT kind=journal
 17-0899|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 11h trưa >> chạy được 3 vòng hồ >> ừm tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0900|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 7h >> nấu ăn cho cả nhà >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -942,7 +942,7 @@
 17-0940|Xem lại|tự soạn|cất riêng|chuẩn|nhật ký: hôm nay vui vì được đi chơi với Lan >> ~hôm sau >> nhật ký: được sếp khen >> tìm hôm nào nhắc tới Phong|JOURNAL_SEARCH text=Phong
 17-0941|Xem lại|tự soạn|mở|viết tắt|nhật ký: nấu ăn cho cả nhà >> ~hôm sau >> nhật ký: hôm nay vui vì được đi chơi với Lan >> viết dc mấy ngày r|JOURNAL_REPORT field=count
 17-0942|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 9h30 >> nấu ăn cho cả nhà >> tắt nhật ký|JOURNAL_OFF
-17-0943|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: cãi nhau với anh trai, hơi buồn >> ~hôm sau >> nhật ký: mất ngủ mấy hôm nay >> ờ hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0943|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: cãi nhau với anh trai, hơi buồn >> ~hôm sau >> nhật ký: mất ngủ mấy hôm nay >> ờ hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0944|Xem lại|tự soạn|mở|không dấu|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: trời mưa nên ở nhà cả ngày >> xuat het ra file|EXPORT kind=journal
 17-0945|Xem lại|tự soạn|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: nay mệt mà xong việc >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0946|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> à ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -987,7 +987,7 @@
 17-0985|Xem lại|tự soạn|cất riêng|chuẩn|bật nhật ký 2h chiều >> nấu ăn cho cả nhà >> tìm hôm nào nhắc tới Khoa|JOURNAL_SEARCH text=Khoa
 17-0986|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 5h chiều >> nay mệt mà xong việc >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-0987|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 10 giờ kém 15 >> nay mệt mà xong việc >> tắt nhật ký|JOURNAL_OFF
-17-0988|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 11h trưa >> nhớ nhà quá >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=2026-12-14
+17-0988|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 11h trưa >> nhớ nhà quá >> hôm qua mình viết gì >> hôm kia nữa|JOURNAL_SHOW date=two_days_ago
 17-0989|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 9 giờ tối >> đọc xong một cuốn sách hay >> xuất hết ra file|EXPORT kind=journal
 17-0990|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 8h sáng >> được sếp khen >> này tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-0991|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 9 giờ tối >> mất ngủ mấy hôm nay >> à ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -1031,7 +1031,7 @@
 17-1029|Xem lại|tự soạn|cất riêng|chuẩn|nhật ký: đọc xong một cuốn sách hay >> ~hôm sau >> nhật ký: chạy được 3 vòng hồ >> tìm hôm nào nhắc tới Bình|JOURNAL_SEARCH text=Bình
 17-1030|Xem lại|tự soạn|mở|chuẩn|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: nấu ăn cho cả nhà >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-1031|Xem lại|tự soạn|mở|thêm từ đệm|nhật ký: nay mệt mà xong việc >> ~hôm sau >> nhật ký: trời mưa nên ở nhà cả ngày >> tắt nhật ký nghe bot|JOURNAL_OFF
-17-1032|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 19h45 >> cãi nhau với anh trai, hơi buồn >> ừm hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=2026-12-14
+17-1032|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 19h45 >> cãi nhau với anh trai, hơi buồn >> ừm hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=two_days_ago
 17-1033|Xem lại|tự soạn|mở|chuẩn|nhật ký: nhớ nhà quá >> ~hôm sau >> nhật ký: được sếp khen >> xuất hết ra file|EXPORT kind=journal
 17-1034|Xem lại|tự soạn|mở|chuẩn|nhật ký: chạy được 3 vòng hồ >> ~hôm sau >> nhật ký: cãi nhau với anh trai, hơi buồn >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-1035|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 2h chiều >> chạy được 3 vòng hồ >> ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy
@@ -1070,7 +1070,7 @@
 17-1068|Xem lại|tự soạn|cất riêng|chuẩn|bật nhật ký 8h tối >> trời mưa nên ở nhà cả ngày >> tìm hôm nào nhắc tới Phong|JOURNAL_SEARCH text=Phong
 17-1069|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 15h >> mất ngủ mấy hôm nay >> viết được mấy ngày rồi|JOURNAL_REPORT field=count
 17-1070|Xem lại|tự soạn|mở|không dấu|bật nhật ký 15h >> trời mưa nên ở nhà cả ngày >> tat nhat ky|JOURNAL_OFF
-17-1071|Xem lại|tự soạn|mở|không dấu|bật nhật ký 9h30 >> được sếp khen >> hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=2026-12-14
+17-1071|Xem lại|tự soạn|mở|không dấu|bật nhật ký 9h30 >> được sếp khen >> hôm qua mình viết gì >> hom kia nua|JOURNAL_SHOW date=two_days_ago
 17-1072|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 6 rưỡi sáng >> đọc xong một cuốn sách hay >> xuất hết ra file|EXPORT kind=journal
 17-1073|Xem lại|tự soạn|mở|chuẩn|bật nhật ký 9 giờ tối >> chạy được 3 vòng hồ >> tuần này vui hay buồn nhiều|JOURNAL_REPORT field=mood
 17-1074|Xem lại|tự soạn|mở|thêm từ đệm|bật nhật ký 9h30 >> nay mệt mà xong việc >> ừm ai đọc được nhật ký của mình|JOURNAL_HELP topic=privacy

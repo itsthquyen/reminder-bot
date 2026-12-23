@@ -10,12 +10,17 @@ import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.job.FeatureTickJob;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.insight.constants.InsightConstants;
+import vn.botnhacviec.journal.constants.JournalConstants;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 import vn.botnhacviec.weatheralert.constants.WeatherAlertConstants;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Base64;
 import java.util.Map;
 import java.util.UUID;
 
@@ -36,15 +41,27 @@ public class TalkEvents {
     private final FeatureTickJob features;
     private final FeatureContextService contexts;
     private final JdbcTemplate db;
+    private final FakeChannelAdapter telegram;
 
-    public TalkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db,
+    public TalkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram,
                       ObjectProvider<ConversationService> bot) {
         this.clock = clock;
         this.reminders = reminders;
         this.features = features;
         this.contexts = contexts;
         this.db = db;
+        this.telegram = telegram;
         this.bot = bot;
+    }
+
+    /** “[gửi file saoke.xlsx] nhập giúp mình”: gửi một tệp sao kê mẫu kèm chú thích. */
+    public void sendFile(String chat, String turn) {
+        String name = turn.substring("[gửi file ".length(), turn.indexOf(']'));
+        String caption = turn.substring(turn.indexOf(']') + 1).strip();
+        boolean picture = name.endsWith(".jpg");
+        String ref = picture ? "anh-" + name : "file:" + Base64.getUrlEncoder().encodeToString(name.getBytes(StandardCharsets.UTF_8)) + ":" + name;
+        telegram.photoStore.put(picture ? ref : name, name.endsWith(".xlsx") ? SampleStatement.workbook() : name.getBytes(StandardCharsets.UTF_8));
+        bot.getObject().handle(IncomingMessage.text(Channel.TELEGRAM, chat, chat, true, "An", caption).withPhoto(ref).withSourceId(UUID.randomUUID().toString()));
     }
 
     /** false nếu chưa dựng được sự kiện này, đoạn đó sẽ được bỏ qua. */
@@ -59,6 +76,19 @@ public class TalkEvents {
             if (ends.isEmpty()) return false;
             clock.set(Instant.ofEpochSecond(ends.getFirst() + 5));
             features.tick();
+            return true;
+        }
+        if (event.startsWith("bot hỏi:")) {
+            contexts.open(account(chat), FeatureKind.JOURNAL, JournalConstants.ASKED_STEP, LocalDate.ofInstant(clock.instant(), ZoneId.of("Asia/Ho_Chi_Minh")).toString());
+            return true;
+        }
+        if (event.startsWith("hỏi:")) {
+            tell(chat, "thêm từ:" + event.substring(event.indexOf(':') + 1));
+            tell(chat, "ôn bài");
+            return true;
+        }
+        if (event.equals("hôm sau")) {
+            clock.advance(Duration.ofDays(1));
             return true;
         }
         if (event.startsWith("tới giờ")) return nextReminder(chat);
@@ -100,7 +130,11 @@ public class TalkEvents {
     }
 
     private void spend(String chat, String category, long thousands) {
-        bot.getObject().handle(IncomingMessage.text(Channel.TELEGRAM, chat, chat, true, "An", "chi " + SAMPLES.getOrDefault(category, "mua đồ") + " " + thousands + "k").withSourceId(UUID.randomUUID().toString()));
+        tell(chat, "chi " + SAMPLES.getOrDefault(category, "mua đồ") + " " + thousands + "k");
+    }
+
+    private void tell(String chat, String text) {
+        bot.getObject().handle(IncomingMessage.text(Channel.TELEGRAM, chat, chat, true, "An", text).withSourceId(UUID.randomUUID().toString()));
     }
 
     private long account(String chat) {

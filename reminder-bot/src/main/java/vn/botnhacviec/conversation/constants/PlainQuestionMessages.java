@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.constants;
 public final class PlainQuestionMessages {
 
     public static final String NO_DEBT_WITH = "Sổ nợ đang mở không có ai tên %s. Nhắn “sổ nợ” để xem tất cả.";
+    public static final String SPENT_COMMAND = "chi %s %s";
     public static final String WALLETS_COMMAND = "danh sách ví";
 
     public static final String CANCEL_ALARM_COMMAND = "hủy lịch";

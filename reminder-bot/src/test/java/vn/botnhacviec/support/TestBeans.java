@@ -33,9 +33,9 @@ public class TestBeans {
     }
 
     @Bean
-    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db,
+    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram,
                                  ObjectProvider<ConversationService> bot) {
-        return new TalkEvents(clock, reminders, features, contexts, db, bot);
+        return new TalkEvents(clock, reminders, features, contexts, db, telegram, bot);
     }
 
     @Bean

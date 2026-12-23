@@ -447,7 +447,7 @@ $nguoi=2~2|3~3|4~4
 - tháng sau tăng lên {gia2} => RENT_SET rent={gia2#} from=next_month
 - chủ trọ tên {ten1} => RENT_SET landlord={ten1}
 ## Tính tháng này
-@ {phong1} {gia1}, điện {dien1}, số cũ 1.180 >> lưu
+@ {phong1} {gia1}, điện {dien1}, số cũ 790 >> lưu
 @ tiền {phong1} {gia1} điện {dien1} một số >> tháng trước số điện 800 >> ok
 @ {phong1}: {gia1}, {nguoi1} người, điện {dien1}, nước {nuoc1} >> đúng rồi
 - số điện tháng này {so1} => RENT_READING kind=electric value={so1#}

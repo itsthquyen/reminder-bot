@@ -57,6 +57,8 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         // “k” có thể là nghìn đồng nên chỉ bỏ từ đệm, không mở viết tắt
         if (SHORT_ANSWER.matcher(said).matches() && ChatLanguage.fold(text).contains(said)) return PhraseStep.as(message.text());
         if (WALLET_LEFT.matcher(said).matches()) return PhraseStep.as(PlainQuestionMessages.WALLETS_COMMAND);
+        var cost = COST_ME.matcher(said);
+        if (cost.matches()) return PhraseStep.as(PlainQuestionMessages.SPENT_COMMAND.formatted(message.original(cost, 1), message.original(cost, 2)));
         var dayOff = CANCEL_DAY.matcher(said);
         if (dayOff.matches()) return cancel(context, message, message.original(dayOff, 1));
         if (ALARM_WORD.matcher(said).matches()) {

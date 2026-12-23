@@ -10,7 +10,6 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.constants.ItemActionsPatterns;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.constants.FeedbackReason;
@@ -24,6 +23,7 @@ import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.conversation.service.EverydayPhraseService;
 import vn.botnhacviec.conversation.service.GroupConversationService;
+import vn.botnhacviec.conversation.service.IncomingFileService;
 import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.MediaDraftService;
@@ -57,7 +57,6 @@ import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
-import vn.botnhacviec.personalfile.service.PersonalFileService;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
@@ -83,7 +82,6 @@ public class ConversationServiceImpl implements ConversationService {
     private final PhraseTeachingService coach;
     private final ConversationFeedbackService feedback;
     private final PersonalItemConversationService organizer;
-    private final PersonalFileService files;
     private final TransactionInterpreterService interpreter;
     private final AccountGuardService guard;
     private final ExpenseConversationService spending;
@@ -92,6 +90,7 @@ public class ConversationServiceImpl implements ConversationService {
     private final EverydayPhraseService everyday;
     private final PlainQuestionTranslator plainQuestions;
     private final MediaDraftService mediaDrafts;
+    private final IncomingFileService incomingFiles;
     private final FeatureContextService featureContexts;
     private final AssistantOutputService outputs;
     private final MoneyPhraseTranslator moneyPhraseTranslator;
@@ -111,11 +110,11 @@ public class ConversationServiceImpl implements ConversationService {
 
     public ConversationServiceImpl(ChannelRegistry channels, UserService users, GroupConversationService group, ReminderButtonService callbacks,
                                MessageSendingService sender, VietnameseTimeParser parser, TimeProvider time,
-                               AssistantService assistant, NoteService notes, ItemEditService edits, ShownItemMemoryService shownItemMemoryService, ItemDeletionService itemDeletionService, PhraseTeachingService coach, ConversationFeedbackService feedback, PersonalItemConversationService organizer, PersonalFileService files, TransactionInterpreterService interpreter,
+                               AssistantService assistant, NoteService notes, ItemEditService edits, ShownItemMemoryService shownItemMemoryService, ItemDeletionService itemDeletionService, PhraseTeachingService coach, ConversationFeedbackService feedback, PersonalItemConversationService organizer, TransactionInterpreterService interpreter,
                                ExpenseConversationService spending, FinanceFocusService financeFocusService, ReminderDraftService plans,
                                AccountGuardService guard,
                                DailyInfoService dailyInfo,
-                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, FeatureContextService featureContexts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
+                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, FeatureContextService featureContexts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
                                SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
                                FeatureRouterService features) {
         this.features = features;
@@ -125,6 +124,7 @@ public class ConversationServiceImpl implements ConversationService {
         this.everyday = everyday;
         this.plainQuestions = plainQuestions;
         this.mediaDrafts = mediaDrafts;
+        this.incomingFiles = incomingFiles;
         this.featureContexts = featureContexts;
         this.outputs = outputs;
         this.moneyPhraseTranslator = moneyPhraseTranslator;
@@ -139,7 +139,6 @@ public class ConversationServiceImpl implements ConversationService {
         this.itemDeletionService = itemDeletionService;
         this.plans = plans;
         this.coach = coach;
-        this.files=files;
         this.organizer=organizer;
         this.feedback=feedback;
         this.interpreter=interpreter;
@@ -208,44 +207,9 @@ public class ConversationServiceImpl implements ConversationService {
             spending.clear(ctx.account().getId());
             coach.clear(ctx.account().getId());
             shownItemMemoryService.clear(ctx.account().getId());
-            boolean voice=msg.photoRef().startsWith("voice:");
-            boolean document=msg.photoRef().startsWith("file:");
-            String caption = msg.text() == null ? "" : ChatLanguage.fold(msg.text());
-            boolean receipt=ConversationPatterns.OCR_THU_CHI_DOC.matcher(caption).matches();
-            if(voice || document || receipt) {
-                String[] parts=msg.photoRef().split(":",3);
-                var data=adapter.downloadPhoto(document?parts[2]:voice?parts[1]:msg.photoRef());
-                if(data.isEmpty()) {reply.send(ReplyBuilder.text(ConversationMessages.KHONG_TAI_DUOC_TEP));return;}
-                try {
-                    if(document) {
-                        String name=new String(java.util.Base64.getUrlDecoder().decode(parts[1]),java.nio.charset.StandardCharsets.UTF_8);
-                        var saved=files.store(ctx.user().getId(),name,data.get());
-                        reply.send(ReplyBuilder.text(ConversationMessages.DA_LUU_TAI_LIEU_NHAN.formatted(saved.id(), saved.title())));
-                    } else {
-                        var read=files.recognize(voice,data.get());
-                        if(voice && !guard.chatLocked(ctx.account().getId()) && answerSpoken(msg,read.text())) return;
-                        if(!guard.chatLocked(ctx.account().getId())) {
-                            String direction = caption.startsWith("/ocr ") ? caption.substring(5) : "";
-                            reply.send(recognized(ctx.user(),ctx.account().getId(),voice,read.text(),direction));
-                        }
-                    }
-                } catch(ApiException e) {reply.send(ReplyBuilder.text(e.getMessage()));}
-                return;
-            }
-            if (guard.usage(ctx.user().getId()) >= guard.quota()) {
-                reply.send(ReplyBuilder.text(ConversationMessages.DA_HET_DUNG_LUONG_ANH));
-                return;
-            }
-            byte[] bytes = adapter.downloadPhoto(msg.photoRef()).orElse(null);
-            if (bytes == null || bytes.length == 0) {
-                reply.send(ReplyBuilder.text(ConversationMessages.KHONG_TAI_DUOC_ANH_VUI));
-                return;
-            }
-            try {
-                assistant.savePhoto(ctx.user(), msg.channel().name(), msg.photoRef(), bytes, msg.text(), out);
-            } catch (ApiException e) {
-                reply.send(ReplyBuilder.text(e.getMessage()));
-            }
+            var received = incomingFiles.receive(ctx, msg, reply, adapter, out);
+            if (received.feature() != null) answerFeature(ctx, msg, reply, out, received.feature());
+            if (received.spoken() != null && !answerSpoken(msg, received.spoken())) reply.send(recognized(ctx.user(), ctx.account().getId(), true, received.spoken(), ""));
             return;
         }
         // Có máy gõ dấu tách rời khỏi chữ (NFD): ghép lại trước, nếu không các mẫu có dấu đều trượt

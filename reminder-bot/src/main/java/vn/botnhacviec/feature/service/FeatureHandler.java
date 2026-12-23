@@ -20,6 +20,11 @@ public interface FeatureHandler {
         return Optional.empty();
     }
 
+    /** Người dùng gửi một tệp hoặc ảnh. message là chú thích, có thể rỗng. */
+    default Optional<FeatureResult> receive(FeatureMessage message, String fileName, byte[] data) {
+        return Optional.empty();
+    }
+
     /** Người dùng bấm nút của tính năng. data là phần sau tên tính năng. */
     default Optional<FeatureResult> press(FeatureMessage message, String data) {
         return Optional.empty();

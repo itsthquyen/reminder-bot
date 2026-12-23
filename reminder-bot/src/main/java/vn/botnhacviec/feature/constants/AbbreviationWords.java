@@ -15,6 +15,9 @@ public final class AbbreviationWords {
     /** Có số đứng ngay trước. */
     public static final Pattern AFTER_NUMBER = Pattern.compile("(?s).*\\d ?$");
 
+    /** Chữ K viết hoa trong tên viết hoa, ví dụ CIRCLE K, không phải “không”. */
+    public static final Pattern IN_CAPITAL_NAME = Pattern.compile("(?s).*\\p{Lu}{3,} $");
+
     private AbbreviationWords() {
     }
 }

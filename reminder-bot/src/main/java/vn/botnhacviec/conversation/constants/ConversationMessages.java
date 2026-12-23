@@ -3,6 +3,9 @@ package vn.botnhacviec.conversation.constants;
 /** Câu trả lời của ConversationService. Chỗ %s được điền bằng formatted(). */
 public final class ConversationMessages {
 
+    /** Tên đặt cho ảnh gửi thẳng, nền tảng không cho biết tên tệp. */
+    public static final String ANH_GUI = "anh.jpg";
+
     // route
     public static final String CHUA_CAU_HINH_KENH = "Chưa cấu hình kênh %s";
     public static final String TAI_KHOAN_DANG_BI_KHOA = "Tài khoản đang bị khóa.";

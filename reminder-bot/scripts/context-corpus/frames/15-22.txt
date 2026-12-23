@@ -187,7 +187,7 @@ $them=tối còn xem phim nữa|mai chắc sẽ khá hơn|à còn gặp lại c�
 - tìm hôm nào nhắc tới {ten1} => JOURNAL_SEARCH text={ten1}
 - viết được mấy ngày rồi => JOURNAL_REPORT field=count
 - tắt nhật ký => JOURNAL_OFF
-- hôm qua mình viết gì >> hôm kia nữa => JOURNAL_SHOW date=2026-12-14
+- hôm qua mình viết gì >> hôm kia nữa => JOURNAL_SHOW date=two_days_ago
 - xuất hết ra file => EXPORT kind=journal
 - tuần này vui hay buồn nhiều => JOURNAL_REPORT field=mood
 - ai đọc được nhật ký của mình => JOURNAL_HELP topic=privacy

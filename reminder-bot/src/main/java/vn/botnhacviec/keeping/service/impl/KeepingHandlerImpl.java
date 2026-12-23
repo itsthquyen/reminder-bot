@@ -73,7 +73,7 @@ public class KeepingHandlerImpl implements FeatureHandler {
         String place = message.original(found, 2);
         boolean spot = SPOT_FIRST.matcher(found.group(2)).matches();
         boolean known = keeping.all(message.userId()).stream().anyMatch(k -> ChatLanguage.fold(k.getPlace()).equals(found.group(2)) || ChatLanguage.fold(k.getItem()).equals(found.group(1)));
-        if (!spot && !known || NOT_AN_ITEM.matcher(found.group(1)).matches() || found.group(1).split(" ").length > 6) return Optional.empty();
+        if (!spot && !known || NOT_AN_ITEM.matcher(found.group(1)).matches() || found.group(1).split(" ").length > 6 || found.group(2).split(" ").length > 8) return Optional.empty();
         return Optional.of(save(message, item, place));
     }
 

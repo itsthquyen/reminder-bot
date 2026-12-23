@@ -10,7 +10,7 @@ public final class ChatLanguagePatterns {
     public static final Pattern PRIVATE=Pattern.compile("\\b(?:ma pin|pin|ma otp|otp|stk|so tai khoan|cccd|can cuoc|ma xac nhan|ma xac thuc)\\b|(?<!\\d)(?:\\d[ .-]?){9,19}(?!\\d)");
     // Tên hàng có chữ trông như phủ định ("chân không") hoặc bỏ dấu thì trùng lệnh ("sữa" → "sua").
     public static final Pattern PRODUCT=Pattern.compile(
-            "(?iuU)\\b(?:máy khoan|cà chua|nhỏ mắt|chân không|hut chan khong|không (?:dây|đường|cồn|độ|khí)|sữa|lựu|tím|nhạc|váy)\\b");
+            "(?iuU)\\b(?:cái cân|máy khoan|cà chua|nhỏ mắt|chân không|hut chan khong|không (?:dây|đường|cồn|độ|khí)|sữa|lựu|tím|nhạc|váy)\\b");
 
     // terms
     public static final Pattern MST_MA_SO_THUE = Pattern.compile("\\b(?:mst|ma so thue)\\b");

@@ -157,7 +157,8 @@ class FeatureTalkTest extends FlowTestBase {
             }
             if (turns[i].startsWith("~")) {
                 if (!events.happen(chat, turns[i].substring(1))) return Verdict.SKIPPED;
-            } else if (turns[i].startsWith("[")) return Verdict.SKIPPED;
+            } else if (turns[i].startsWith("[gửi file ")) events.sendFile(chat, turns[i]);
+            else if (turns[i].startsWith("[")) return Verdict.SKIPPED;
             else send(chat, turns[i]);
         }
         // Chuyển cho bộ xử lý có sẵn thì chấm theo việc bộ đó làm được
