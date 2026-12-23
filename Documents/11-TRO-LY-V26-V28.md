@@ -15,6 +15,16 @@ Bot liên kết quan hệ, sở thích và ngày sinh theo tên. Khi hỏi sau n
 
 Sở thích là một mục bộ nhớ độc lập. Dùng “cập nhật bộ nhớ Sở thích của Linh thành hoa hồng” để sửa, “quên thông tin Sở thích của Linh” để yêu cầu xóa. Đổi tên hoặc xóa liên hệ không tự đổi hay xóa mục này.
 
+## Bản tin sáng mặc định (từ 23/12/2026)
+
+Không cần bật gì. 7:00 mỗi sáng bot gửi việc trong ngày, thời tiết, 5 tin nóng, giá vàng, đô la và chứng khoán, kể cả hôm không có việc.
+
+- Đổi giờ: `/tomtat 06:30`. Tắt: `/tomtat tat`. Đổi nơi xem thời tiết: `/thoitiet Đà Nẵng`.
+- Nguồn: Open-Meteo, Dân trí mục Sự kiện, bảng giá PNJ, Vietcombank, VNDirect. Nguồn nào lỗi thì bỏ phần đó.
+- PNJ và VNDirect là dữ liệu trên trang của họ, không phải dịch vụ có cam kết, nên có thể đổi hoặc ngưng.
+- 7:00 sàn chưa mở, PNJ chưa có giá mới, nên số liệu là của phiên và bảng giá gần nhất, có ghi rõ ngày giờ.
+- Hỏi lúc nào cũng được: "chứng khoán hôm nay", "giá vàng".
+
 ## V27 · Bản tin tự chọn
 
 | Lệnh | Kết quả |

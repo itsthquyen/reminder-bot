@@ -12,6 +12,8 @@ public final class PricePatterns {
     // ---- hỏi giá
     public static final Pattern ASK = Pattern.compile("^(?:xem |cho (?:minh |toi )?(?:hoi|xem) )?(?:gia|ty gia) (.+?)" + NOW + "(?: (?:la |gio )?" + HOW_MUCH + ")?$|^(.+?) (?:hom nay |gio |hien tai )?(?:gia )?" + HOW_MUCH + "$");
     public static final Pattern ANY_GOLD = Pattern.compile("(?:.*\\b)?(?:gia )?vang(?: hom nay| the gioi)?$");
+    /** “Chứng khoán hôm nay”, “vnindex bao nhiêu”. Có chữ “tin” thì để phần tin tức trả lời. */
+    public static final Pattern STOCKS = Pattern.compile("^(?:xem |cho (?:minh |toi )?(?:xem |biet )?)?(?:gia |chi so |thi truong |bang gia )?(?:chung khoan|co phieu|vn ?-?index|vn ?30|hnx(?:-?index)?|upcom)(?: (?:hom nay|hom qua|sang nay|chieu nay|phien nay|bay gio))?(?: (?:the nao|ra sao|sao roi|bao nhieu(?: diem)?|may diem|tang hay giam|len hay xuong|len xuong sao))?$");
     public static final Pattern ALL_RATES = Pattern.compile("^(?!nho|luu|ghi).*\\b(?:ty gia|ti gia|ti gai|hoi doai|ngoai te|tien te)\\b.*$");
     /** Hỏi giữa hai ngoại tệ: “một đô la bằng bao nhiêu euro”. */
     public static final Pattern CROSS = Pattern.compile(".*\\b(?:ty gia|ti gia|hoi doai|bang bao nhieu|la bao nhieu|bao nhieu|tuong duong|chuyen doi|doi|so voi|so sanh|gia tri|tri gia)\\b.*");

@@ -13,6 +13,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.daily.service.DailyInfoService;
+import vn.botnhacviec.marketprice.service.MarketNewsService;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
@@ -32,6 +33,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 public class BriefingServiceImpl implements BriefingService {
@@ -39,6 +42,7 @@ public class BriefingServiceImpl implements BriefingService {
     private static final Logger log = LoggerFactory.getLogger(BriefingServiceImpl.class);
     /** Nếu server tắt đúng giờ tóm tắt, vẫn gửi bù trong vòng 30 phút. */
     private static final int WINDOW_MINUTES = 30;
+    private static final int MAX_LENGTH = 4000;
 
     private final AppUserRepository users;
     private final ChannelAccountRepository accounts;
@@ -49,10 +53,12 @@ public class BriefingServiceImpl implements BriefingService {
     private final PersonalItemService organizer;
     private final AccountGuardService guard;
     private final DailyInfoService dailyInfo;
+    private final MarketNewsService market;
 
     public BriefingServiceImpl(AppUserRepository users, ChannelAccountRepository accounts, ReminderService reminders,
                           ChannelRegistry channels, TimeProvider time, TransactionTemplate tx, AccountGuardService guard,
-                          PersonalItemService organizer, DailyInfoService dailyInfo) {
+                          PersonalItemService organizer, DailyInfoService dailyInfo, MarketNewsService market) {
+        this.market = market;
         this.dailyInfo = dailyInfo;
         this.organizer = organizer;
         this.guard=guard;
@@ -88,10 +94,11 @@ public class BriefingServiceImpl implements BriefingService {
         boolean personal = u.getBriefingMorning() != null;
         boolean evening = personal && !local.toLocalTime().isBefore(LocalTime.NOON);
         List<Reminder> items = reminders.today(u);
-        if (!personal && items.isEmpty()) return false;
-        OutgoingMessage message = personal
-                ? withDailyInfo(briefing(organizer.view(u.getId()), items, u, evening), u, evening)
-                : ReplyBuilder.digest(items, u.zone(), today);
+        // Lấy thời tiết, tin, giá trước khi vào giao dịch; nguồn lỗi thì gửi phần còn lại
+        String extra = evening ? "" : morningNews(u);
+        if (!personal && items.isEmpty() && extra.isEmpty()) return false;
+        OutgoingMessage message = join(personal ? briefing(organizer.view(u.getId()), items, u, evening) : ReplyBuilder.digest(items, u.zone(), today), extra);
+        OutgoingMessage locked = items.isEmpty() && !extra.isEmpty() ? OutgoingMessage.of(extra) : join(OutgoingMessage.of(BriefingMessages.BAN_CO_VIEC_HOM_NAY), extra);
         // Kiểm tra lại dưới khóa để hai tiến trình không cùng gửi một khung giờ.
         boolean claimed = Boolean.TRUE.equals(tx.execute(s -> users.findLockedById(u.getId()).map(current -> {
             if (!due(current, local) || personal != (current.getBriefingMorning() != null)
@@ -105,9 +112,7 @@ public class BriefingServiceImpl implements BriefingService {
             Optional<ChannelAdapter> adapter = channels.get(acc.getChannel());
             if (adapter.isPresent() && adapter.get().canSendNow(acc, now)) {
                 try {
-                    adapter.get().send(acc.getExternalChatId(), guard.chatLocked(acc.getId())
-                            ? OutgoingMessage.of(BriefingMessages.BAN_CO_VIEC_HOM_NAY)
-                            : message);
+                    adapter.get().send(acc.getExternalChatId(), guard.chatLocked(acc.getId()) ? locked : message);
                     return true;
                 } catch (RuntimeException e) {
                     log.warn("Gửi tóm tắt qua {} lỗi: {}", acc.getChannel(), e.getMessage());
@@ -128,13 +133,15 @@ public class BriefingServiceImpl implements BriefingService {
         return late >= 0 && late < WINDOW_MINUTES;
     }
 
-    /** Bản sáng kèm thời tiết và tin. Lấy trước khi vào giao dịch; nguồn lỗi thì gửi bản tin như cũ. */
-    private OutgoingMessage withDailyInfo(OutgoingMessage base, AppUser user, boolean evening) {
-        if (evening) return base;
-        String extra = dailyInfo.morning(user.getId(), user.zone());
+    /** Thời tiết, tin nóng, giá vàng, chứng khoán: ai bật tóm tắt sáng cũng có, kể cả hôm không có việc. */
+    private String morningNews(AppUser user) {
+        return Stream.of(dailyInfo.morning(user.getId(), user.zone()), market.morning(user.zone())).filter(s -> !s.isEmpty()).collect(Collectors.joining("\n\n"));
+    }
+
+    private static OutgoingMessage join(OutgoingMessage base, String extra) {
         if (extra.isEmpty()) return base;
         String text = base.text() + "\n\n" + extra;
-        return OutgoingMessage.of(text.length() > 4000 ? text.substring(0, 3999) + "…" : text);
+        return OutgoingMessage.of(text.length() > MAX_LENGTH ? text.substring(0, MAX_LENGTH - 1) + "…" : text);
     }
 
     private OutgoingMessage briefing(PersonalItemOverview view, List<Reminder> reminders, AppUser user, boolean evening) {

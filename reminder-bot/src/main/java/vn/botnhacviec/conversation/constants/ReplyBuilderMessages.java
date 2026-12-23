@@ -67,6 +67,7 @@ public final class ReplyBuilderMessages {
 
     // digest
     public static final String CHAO_BUOI_SANG_HOM_NAY = "☀️ Chào buổi sáng! Hôm nay ";
+    public static final String CHUA_CO_VIEC_NAO = " bạn chưa có việc nào.";
     public static final String BAN_CO = " bạn có ";
     public static final String VIEC = " việc:\n";
     public static final String XEM_TAT_CA_LIST = "\n\nXem tất cả: /list";

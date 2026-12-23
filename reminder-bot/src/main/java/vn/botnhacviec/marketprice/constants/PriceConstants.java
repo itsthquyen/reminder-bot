@@ -2,6 +2,8 @@ package vn.botnhacviec.marketprice.constants;
 
 import java.time.Duration;
 import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 public final class PriceConstants {
 
@@ -22,6 +24,12 @@ public final class PriceConstants {
     /** Giá từ mức này trở lên là giá vàng mỗi lượng. */
     public static final long GOLD_FROM = 1_000_000;
     public static final int MAX_WATCHES = 10;
+
+    public static final ZoneId VIETNAM = ZoneId.of("Asia/Ho_Chi_Minh");
+    public static final long THOUSAND = 1000;
+    public static final int BILLION_DIGITS = 9;
+    public static final int LONGEST_MARKET_BREAK_DAYS = 14;
+    public static final DateTimeFormatter PNJ_TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     // bước ngữ cảnh
     public static final String PRICE_STEP = "PRICE";

@@ -58,6 +58,19 @@ public final class PriceMessages {
     public static final String FIRED_ABOVE = "🔔 %s đã lên %s, trên mức %s bạn đặt.";
     public static final String VIETCOMBANK = "Vietcombank";
     public static final String VNAPPMOB = "VNAppMob";
+    public static final String PNJ = "PNJ";
+
+    // ---- bản tin sáng và chứng khoán
+    public static final String MORNING_GOLD = "💰 Giá vàng (%s, cập nhật %s, tính mỗi lượng)";
+    public static final String MORNING_DOLLAR = "💵 Đô la Mỹ (Vietcombank): mua %s, bán %s%s";
+    public static final String MORNING_LINE = "\n• %s: mua %s, bán %s%s";
+    public static final String MORNING_CHANGE = " (%s so với hôm qua)";
+    public static final String STOCKS = "📈 Chứng khoán, phiên %s (VNDirect)";
+    public static final String STOCK_LINE = "\n• %s: %s %s %s (%s%%) · %d mã tăng, %d mã giảm · %s tỷ đ";
+    public static final String RISING = "tăng";
+    public static final String FALLING = "giảm";
+    public static final String FLAT = "đứng giá";
+    public static final String STOCKS_DOWN = "Chưa lấy được chỉ số chứng khoán lúc này. Bạn thử lại sau ít phút nhé.";
 
     public static final String BAD_GOLD_DATA = "Giá vàng đọc được không đúng dạng";
     public static final String BAD_RATE_DATA = "Bảng tỷ giá đọc được không đúng dạng";

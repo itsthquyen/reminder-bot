@@ -14,7 +14,7 @@ public final class BriefingSettingMessages {
     public static final String BAN_DANG_DUNG_TIN_CA = "Bạn đang dùng bản tin cá nhân. Gõ /bantin để xem giờ hoặc /bantin tat để dùng lại /tomtat.";
     public static final String DA_TAT_TOM_BUOI_SANG = "🔕 Đã tắt tóm tắt buổi sáng.";
     public static final String GO_TOMTAT_KEM_GIO_VI = "Gõ /tomtat kèm giờ, ví dụ: /tomtat 06:30 — hoặc /tomtat tat để tắt.";
-    public static final String MOI_SANG_LUC_MINH_SE = "☀️ Mỗi sáng lúc %s mình sẽ gửi danh sách việc trong ngày.";
+    public static final String MOI_SANG_LUC_MINH_SE = "☀️ Mỗi sáng lúc %s mình sẽ gửi việc trong ngày, thời tiết, tin nóng, giá vàng và chứng khoán.";
 
     // quiet
     public static final String DA_TAT_GIO_YEN_LANG = "🔔 Đã tắt giờ yên lặng.";

@@ -13,6 +13,7 @@ import vn.botnhacviec.marketprice.constants.PriceMessages;
 import vn.botnhacviec.marketprice.dto.DayPrice;
 import vn.botnhacviec.marketprice.dto.PriceTalk;
 import vn.botnhacviec.marketprice.dto.Quote;
+import vn.botnhacviec.marketprice.service.MarketNewsService;
 import vn.botnhacviec.marketprice.service.MarketPriceService;
 import vn.botnhacviec.marketprice.service.PriceDialogue;
 import vn.botnhacviec.marketprice.utils.PriceView;
@@ -30,10 +31,14 @@ import static vn.botnhacviec.marketprice.constants.PricePatterns.*;
 @Service
 public class PriceQuestionDialogueImpl implements PriceDialogue {
 
+    private static final String STOCK = "stock";
+
     private final MarketPriceService prices;
     private final FeatureContextService contexts;
+    private final MarketNewsService market;
 
-    public PriceQuestionDialogueImpl(MarketPriceService prices, FeatureContextService contexts) {
+    public PriceQuestionDialogueImpl(MarketPriceService prices, FeatureContextService contexts, MarketNewsService market) {
+        this.market = market;
         this.prices = prices;
         this.contexts = contexts;
     }
@@ -44,6 +49,7 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
             var more = more(message, talk);
             if (more.isPresent()) return more;
         }
+        if (STOCKS.matcher(message.folded()).matches()) return Optional.of(stocks());
         var pair = PriceItem.currencies(message.text());
         if (pair.size() > 1 && CROSS.matcher(message.folded()).matches()) return Optional.of(cross(message, pair.get(0), pair.get(1)));
         if (pair.size() == 1 && ALL_RATES.matcher(message.folded()).matches()) return Optional.of(quote(message, pair.getFirst()));
@@ -54,6 +60,11 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
         var item = PriceItem.in(what).or(() -> ANY_GOLD.matcher(ChatLanguage.fold(what)).matches() ? Optional.of(PriceItem.SJC) : Optional.empty());
         // “phở bao nhiêu” không phải hỏi giá thị trường; tên phải ngắn và đúng là vàng, ngoại tệ, xăng
         return item.filter(i -> what.split(" ").length <= 5).map(i -> quote(message, i).with("name", i.kind() == PriceKind.FX ? null : what));
+    }
+
+    private FeatureResult stocks() {
+        String text = market.stocks();
+        return FeatureResult.of("PRICE_QUERY").with("kind", STOCK).say(text.isEmpty() ? PriceMessages.STOCKS_DOWN : text);
     }
 
     private FeatureResult query(PriceItem item) {

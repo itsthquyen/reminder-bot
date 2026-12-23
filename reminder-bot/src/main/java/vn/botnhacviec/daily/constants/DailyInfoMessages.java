@@ -61,6 +61,7 @@ public final class DailyInfoMessages {
 
     // newsSection
     public static final String TIN_MOI = "Tin mới";
+    public static final String TIN_NONG = "Tin nóng hôm nay";
     public static final String NEWS_SECTION_TEXT = "📰 ";
     public static final String DAN_TRI = " (Dân trí)";
 

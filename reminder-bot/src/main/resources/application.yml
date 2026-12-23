@@ -69,9 +69,12 @@ app:
   phrase-guess:
     enabled: ${PHRASE_GUESS_ENABLED:true}
 
-  # Giá vàng cần khóa miễn phí của VNAppMob; để trống thì bot chỉ trả lời tỷ giá.
+  # Giá vàng lấy từ bảng giá PNJ, không cần khóa. Có khóa miễn phí của VNAppMob thì ưu tiên nguồn đó.
+  # Chứng khoán lấy từ VNDirect. Đặt PNJ_GOLD_URL hoặc STOCK_URL rỗng để tắt.
   prices:
     gold-key: ${GOLD_PRICE_KEY:}
+    pnj-url: ${PNJ_GOLD_URL:https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=00}
+    stock-url: ${STOCK_URL:https://api-finfo.vndirect.com.vn/v4/vnmarket_prices}
 
   # Tự nhận giao dịch ngân hàng qua SePay. Tắt cho tới khi chủ bot đăng ký và bật.
   bank-feed:

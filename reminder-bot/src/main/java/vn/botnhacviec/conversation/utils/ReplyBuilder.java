@@ -133,6 +133,7 @@ public final class ReplyBuilder {
     }
 
     public static OutgoingMessage digest(List<Reminder> items, ZoneId zone, LocalDate today) {
+        if (items.isEmpty()) return OutgoingMessage.of(ReplyBuilderMessages.CHAO_BUOI_SANG_HOM_NAY + VnFormat.dayName(today.getDayOfWeek()) + ReplyBuilderMessages.CHUA_CO_VIEC_NAO);
         StringBuilder sb = new StringBuilder(ReplyBuilderMessages.CHAO_BUOI_SANG_HOM_NAY)
                 .append(VnFormat.dayName(today.getDayOfWeek())).append(ReplyBuilderMessages.BAN_CO).append(items.size())
                 .append(ReplyBuilderMessages.VIEC);

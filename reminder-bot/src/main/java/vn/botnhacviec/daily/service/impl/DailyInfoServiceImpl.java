@@ -34,6 +34,9 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     private static final Logger log = LoggerFactory.getLogger(DailyInfoServiceImpl.class);
     private static final Duration CACHE = Duration.ofMinutes(20);
     private static final int MAX_FEED = 2_000_000;
+    private static final int MORNING_HEADLINES = 5;
+    private static final String HOME_FEED = "/home.rss";
+    private static final String HOT_FEED = "/su-kien.rss";
     /** Chủ đề → tên tệp RSS và tên hiện cho người dùng. */
     private static final Map<String, String[]> FEEDS = Map.ofEntries(feed("the thao", "the-thao", DailyInfoMessages.THE_THAO), feed("bong da", "the-thao", DailyInfoMessages.THE_THAO),
             feed("kinh te", "kinh-doanh", "kinh doanh"), feed("kinh doanh", "kinh-doanh", "kinh doanh"), feed("tai chinh", "kinh-doanh", "kinh doanh"), feed("chung khoan", "kinh-doanh", "kinh doanh"),
@@ -168,9 +171,15 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         var parts = new ArrayList<String>();
         String w = weatherSection(userId, zone);
         if (!w.isEmpty()) parts.add(w);
-        String n = newsSection(5);
+        String n = hotNews();
         if (!n.isEmpty()) parts.add(n);
         return String.join("\n\n", parts);
+    }
+
+    /** Mục Sự kiện của Dân trí gom tin nóng; không lấy được thì dùng tin mới chung. */
+    private String hotNews() {
+        String hot = newsUrl.endsWith(HOME_FEED) ? newsSection(MORNING_HEADLINES, newsUrl.replace(HOME_FEED, HOT_FEED), DailyInfoMessages.TIN_NONG) : "";
+        return hot.isEmpty() ? newsSection(MORNING_HEADLINES) : hot;
     }
 
     private UserPlace place(long userId) {
