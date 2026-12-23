@@ -15,13 +15,13 @@ public interface LearnedPhraseService {
     boolean hasNoTime(UserContext context, String text);
 
     /** Phần thu chi định trả lời {@code reply}, nhưng câu trả lời đó lửng lơ hoặc lạc đề nên nên hỏi bộ đoán trước. */
-    boolean betterThan(String reply, String text);
+    boolean betterThan(UserContext context, String reply, String text);
 
     /** Quy tắc định đọc lịch, nhưng câu này gần như chắc chắn muốn sửa hay hủy lịch. */
     boolean doubtsAgenda(String text);
 
     /** Quy tắc định lưu thành ghi chú, nhưng câu này gần như chắc chắn là việc khác. */
-    boolean doubtsNote(String text);
+    boolean doubtsNote(UserContext context, String text);
 
     /** Quy tắc định đặt nhắc, nhưng câu này gần như chắc chắn là việc khác. */
     boolean doubtsReminder(String text);

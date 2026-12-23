@@ -1,0 +1,683 @@
+nag	NAG_ON	nhắc tới khi mình làm xong thì thôi
+nag	NAG_ON	cái này quan trọng, nhắc dai vào
+nag	NAG_ON	mình hay quên lắm, cứ nhắc hoài cho tới khi mình bấm xong
+nag	NAG_ON	chưa thấy mình trả lời thì nhắc tiếp nha
+nag	NAG_ON	nhắc liên tục mỗi {AMOUNT} phút đến khi xong
+nag	NAG_ON	nhắc dai nhưng tối đa 3 lần thôi
+nag	NAG_ON	gọi tới tấp giùm, vụ này không quên được
+nag	NAG_ON	lỡ mình không để ý thì réo tiếp
+nag	NAG_ON	đừng cho mình lờ đi cái này
+nag	NAG_ON	bám mình tới cùng vụ này
+nag	NAG_ON	{AMOUNT} phút một lần thôi
+nag	NAG_DONE	xong rồi
+nag	NAG_DONE	rồi rồi, làm rồi
+nag	NAG_DONE	đã {WHAT}
+nag	NAG_SNOOZE	chưa, đợi {AMOUNT} phút
+nag	NAG_SNOOZE	khoan đã, tí nữa
+nag	NAG_OFF	thôi đừng nhắc nữa
+nag	NAG_OFF	dừng nhắc cái này
+nag	REMINDER_CANCEL	hôm nay không {WHAT} nữa, bỏ đi
+nag	REMINDER_MOVE	để mai làm
+nag	NAG_SNOOZE	30 phút nữa đi
+nag	NAG_STATUS	cái nào đang bật nhắc dai
+nag	NAG_ON	cái {WHAT} cũng nhắc dai luôn
+nag	NAG_ON	cả hai đều nhắc dai nha
+nag	NAG_ON	đổi qua cái {WHAT} mới cần nhắc dai
+nag	NAG_DEFAULT	từ giờ việc nào cũng nhắc dai
+nag	NAG_DEFAULT	mặc định nhắc lại sau {AMOUNT} phút
+nag	NAG_DEFAULT	ban đêm thì đừng nhắc dai
+timetable	SLOT_ADD	thêm {WHAT} {WHEN} {WHEN2} nữa
+timetable	SLOT_SET	nhắc trước {AMOUNT} phút nhé
+timetable	SLOT_SET	phòng đổi sang {WHERE} rồi
+timetable	SLOT_SET	à {WHEN} mới đúng
+timetable	SLOT_SET	cô {WHO} dạy môn này
+timetable	SLOT_ADD	thêm luôn môn {WHAT} cùng giờ đó hôm {WHEN}
+timetable	SLOT_ADD	{WHAT} thì {WHEN}, {WHAT2} thì {WHEN2}, đều {WHEN3}
+timetable	SLOT_QUERY	mai học gì
+timetable	SLOT_QUERY	mai có tiết không
+timetable	SLOT_QUERY	{WHEN} mấy giờ vào học
+timetable	SLOT_QUERY	tuần này còn mấy buổi {WHAT}
+timetable	SLOT_QUERY	hôm nào học {WHAT}
+timetable	SLOT_LIST	cho xem cả thời khóa biểu
+timetable	SLOT_QUERY	hôm nay được nghỉ à
+timetable	SLOT_QUERY	thế còn ngày kia
+timetable	SLOT_QUERY	tuần sau học những môn gì
+timetable	SLOT_SKIP	nghỉ buổi {WHAT} tuần này
+timetable	SLOT_ONCE	học bù {WHAT} {WHEN} {WHEN2}
+timetable	SLOT_ONCE	tuần này dời {WHAT} sang {WHEN}
+timetable	SLOT_SET	từ tuần sau đổi hẳn sang {WHEN}
+timetable	SLOT_REMOVE	bỏ môn {WHAT} khỏi lịch
+timetable	SLOT_UNSKIP	thôi buổi đó vẫn học
+timetable	SHIFT_ONCE	mai đổi sang {WHAT} với {WHO}
+timetable	SHIFT_SET	hai tuần đảo ca một lần
+timetable	SHIFT_QUERY	mai mình ca gì
+timetable	SHIFT_QUERY	cuối tuần có phải trực không
+timetable	SHIFT_SET	nhắc mình dậy trước ca {AMOUNT} phút
+timetable	SHIFT_SKIP	{WHO} trực thay mình {WHEN}
+weather-rule	WEATHER_RULE_SET	không mưa thì khỏi nhắc
+weather-rule	WEATHER_RULE_SET	mưa to mới nhắc thôi, lất phất thì kệ
+weather-rule	WEATHER_RULE_SET	chỉ ngày đi làm thôi
+weather-rule	WEATHER_PLACE_SET	mình ở {WHERE} nha
+weather-rule	WEATHER_PLACE_SET	à mình đang ở {WHERE} chứ không phải {WHERE2}
+weather-rule	WEATHER_RULE_SET	thêm {WHAT} nữa
+weather-rule	WEATHER_RULE_SET	khả năng mưa trên 50% là nhắc
+weather-rule	WEATHER_RULE_SET	không mưa cũng báo một câu cho mình yên tâm
+weather-rule	WEATHER_RULE_REMOVE	thôi khỏi
+weather-rule	WEATHER_RULE_ADD	ngày kia cũng vậy
+weather-rule	WEATHER_RULE_ADD	dưới {AMOUNT} độ cũng nhắc nha
+weather-rule	WEATHER_RULE_SET	báo từ tối hôm trước
+weather-rule	WEATHER_RULE_SET	chỉ mùa này thôi, hết tháng 2 thì ngưng
+weather-rule	WEATHER_RULE_ADD	gió to cũng báo
+weather-rule	WEATHER_RULE_LIST	đang bật những cái nào
+weather-rule	WEATHER_RULE_REMOVE	tắt hết nhắc thời tiết
+weather-rule	WEATHER_RULE_SET	mưa thì dời sang hôm sau
+weather-rule	WEATHER_RULE_SET	mưa thì thôi
+weather-rule	WEATHER_RULE_SET	đổi thành {WHAT}
+weather-rule	WEATHER_RULE_SET	{WHEN} hãy xem lại rồi báo
+weather-rule	WEATHER_RULE_SET	rủ {WHO} đi cùng nữa
+weather-rule	WEATHER_RULE_REMOVE	thế thì thôi khỏi nhắc
+weather-rule	WEATHER_RULE_SET	nhầm, {WHEN} mới đúng
+calendar-feed	CALENDAR_EXPORT_ONE	cho mình file lịch cái này
+calendar-feed	CALENDAR_EXPORT_ONE	bỏ sang {WHAT} được không
+calendar-feed	CALENDAR_EXPORT_ONE	gửi lịch này cho {WHO}
+calendar-feed	CALENDAR_STATUS	cái đó có hiện trên {WHAT} chưa
+calendar-feed	CALENDAR_EXPORT_RANGE	xuất hết lịch tuần này ra
+calendar-feed	REMINDER_MOVE	à dời sang {WHEN} rồi hãy thêm
+calendar-feed	CALENDAR_EXPORT_ONE	cả cái lặp lại nữa
+calendar-feed	CALENDAR_FEED_CREATE	cho mình đường dẫn
+calendar-feed	CALENDAR_FEED_SHOW	gửi lại link đi, lỡ xóa mất
+calendar-feed	CALENDAR_FEED_SET	hiện đầy đủ tên việc
+calendar-feed	CALENDAR_FEED_ROTATE	lộ link rồi, đổi cái khác
+calendar-feed	CALENDAR_FEED_REVOKE	tắt nối lịch đi
+calendar-feed	CALENDAR_HELP	sao thêm rồi mà chưa thấy
+calendar-feed	CALENDAR_HELP	sao sửa trên {WHAT} mà bot không đổi
+calendar-feed	CALENDAR_HELP	bao lâu thì cập nhật
+calendar-feed	CALENDAR_FEED_SET	cho cả thời khóa biểu vào
+calendar-feed	CALENDAR_FEED_SET	đừng cho lịch uống thuốc vào
+calendar-feed	CALENDAR_HELP	ai có link cũng xem được à
+calendar-feed	CALENDAR_HELP	mở trên {WHAT} thì sao
+calendar-feed	CALENDAR_FEED_REVOKE	thôi hủy link đó đi
+calendar-feed	CALENDAR_HELP	máy {WHO} xem chung được không
+calendar-feed	CALENDAR_HELP	nó báo link lỗi
+calendar-feed	CALENDAR_HELP	giờ bị lệch 7 tiếng
+calendar-feed	CALENDAR_HELP	bị trùng hai lần một lịch
+calendar-feed	CALENDAR_STATUS	kiểm tra giúp còn nối không
+calendar-feed	CALENDAR_STATUS	lần cuối cập nhật khi nào
+calendar-feed	CALENDAR_HELP	gỡ ra khỏi {WHAT} thế nào
+vehicle	VEHICLE_PLAN_SET	{AMOUNT} km nữa thay tiếp
+vehicle	VEHICLE_ODOMETER	giờ nó {AMOUNT} rồi
+vehicle	VEHICLE_ODOMETER	nhầm, {AMOUNT} km mới đúng
+vehicle	VEHICLE_QUERY	khi nào phải {WHAT} lại
+vehicle	VEHICLE_QUERY	còn bao nhiêu km nữa
+vehicle	VEHICLE_QUERY	còn {WHAT} thì sao
+vehicle	VEHICLE_SET	tháng mình chạy tầm 800 km
+vehicle	VEHICLE_SET	mỗi tháng hỏi mình số km một lần nha
+vehicle	VEHICLE_SET	đừng hỏi số km nữa
+vehicle	VEHICLE_LOG_NOTE	làm ở tiệm anh {WHO}
+vehicle	VEHICLE_PLAN_SET	{AMOUNT} km nữa nhắc
+vehicle	VEHICLE_PLAN_SET	nhắc trước một tháng với một tuần
+vehicle	VEHICLE_PLAN_SET	gia hạn rồi, thêm một năm
+vehicle	VEHICLE_QUERY	hết hạn chưa
+vehicle	VEHICLE_PLAN_SET	còn {WHAT} thì 5/1
+vehicle	VEHICLE_QUERY	xe có những giấy tờ gì sắp hết hạn
+vehicle	VEHICLE_SERVICE_LOG	{WHAT} {WHAT2} hôm nay ở {AMOUNT} km
+vehicle	VEHICLE_SELECT	{WHAT} ấy
+vehicle	VEHICLE_COST	tốn cho {WHAT} bao nhiêu rồi
+vehicle	VEHICLE_QUERY	cái kia thì sao
+vehicle	VEHICLE_SET	{WHAT} biển số đuôi 88
+pomodoro	FOCUS_SET	nghỉ {AMOUNT} phút nhé
+pomodoro	FOCUS_SET	làm {AMOUNT} hiệp
+pomodoro	FOCUS_STATUS	còn bao lâu nữa
+pomodoro	FOCUS_STATUS	còn mấy phút
+pomodoro	FOCUS_STOP	dừng
+pomodoro	FOCUS_PAUSE	tạm dừng, có khách
+pomodoro	FOCUS_RESUME	chạy tiếp
+pomodoro	FOCUS_STOP	thôi nghỉ luôn
+pomodoro	FOCUS_SET	đổi sang {WHAT}
+pomodoro	FOCUS_SET	đừng nhắn gì trong lúc này
+pomodoro	FOCUS_RESTART	bắt đầu lại từ đầu
+pomodoro	FOCUS_STATUS	hiệp mấy rồi
+pomodoro	FOCUS_START	làm hiệp nữa
+pomodoro	FOCUS_START	tiếp đi
+pomodoro	FOCUS_REST	nghỉ {AMOUNT} phút rồi tiếp
+pomodoro	FOCUS_END_DAY	thôi hôm nay đủ rồi
+pomodoro	FOCUS_EXTEND	chưa xong, thêm {AMOUNT} phút
+pomodoro	FOCUS_START	xong {WHAT} rồi, chuyển sang {WHAT2}
+pomodoro	FOCUS_DISCARD	đừng tính hiệp vừa rồi
+pomodoro	FOCUS_REST	thôi nghỉ {AMOUNT} phút
+pomodoro	FOCUS_REPORT	tuần này thế nào
+pomodoro	FOCUS_REPORT	riêng {WHAT} được mấy tiếng
+pomodoro	FOCUS_REPORT	còn hôm qua
+pomodoro	FOCUS_GOAL	đặt mục tiêu mỗi ngày 2 tiếng
+pomodoro	FOCUS_DISCARD	xóa phiên vừa rồi
+pomodoro	FOCUS_REPORT	mấy giờ mình tập trung tốt nhất
+pomodoro	FOCUS_REPORT	hôm qua có làm gì không
+pomodoro	FOCUS_GOAL	tắt mục tiêu đi
+money-report	BUDGET_ALERT_SET	70% thì báo mình
+money-report	BUDGET_ALERT_SET	gần hết hãy báo
+money-report	BUDGET_ALERT_SET	vượt mới báo thôi
+money-report	BUDGET_ALERT_OFF	đừng báo cái này nữa
+money-report	BUDGET_SET	nâng lên {MONEY}
+money-report	BUDGET_SET	{WHAT} cũng {MONEY} nhé
+money-report	BUDGET_QUERY	còn lại bao nhiêu
+money-report	BUDGET_REPEAT	tháng sau vẫn vậy nha
+money-report	BUDGET_ALERT_STATUS	sao chưa thấy báo gì
+money-report	BUDGET_LIST	đang đặt những hạn mức nào
+money-report	WEEKLY_REPORT_SET	gửi lúc {WHEN}
+money-report	WEEKLY_REPORT_SET	đổi qua sáng thứ 2 đi
+money-report	WEEKLY_REPORT_OFF	tắt đi
+money-report	WEEKLY_REPORT_SET	ngắn gọn thôi
+money-report	WEEKLY_REPORT_SET	so với tuần trước nữa
+money-report	REPORT_LARGEST	khoản nào lớn nhất
+money-report	REPORT_CATEGORY	riêng {WHAT} thì sao
+money-report	WEEKLY_REPORT_SHOW	tuần trước nữa thì sao
+money-report	WEEKLY_REPORT_SKIP	tuần này đừng gửi
+money-report	WEEKLY_REPORT_SET	à gửi thứ 7 lúc {WHEN}
+money-report	REPORT_CATEGORY	tiêu gì mà lắm thế
+money-report	BUDGET_QUERY	còn được tiêu bao nhiêu
+money-report	REPORT_LARGEST	khoản nào nhiều nhất
+money-report	BUDGET_ALERT_OFF	tháng này kệ, đừng báo nữa
+money-report	BUDGET_ADD	nâng thêm {MONEY}
+money-report	BUDGET_DAILY	từ giờ tới cuối tháng mỗi ngày được bao nhiêu
+money-report	REPORT_CATEGORY	có bao nhiêu khoản
+transfer-qr	BANK_PROFILE_DRAFT	{AMOUNT} {WHAT} tên {WHO}
+transfer-qr	BANK_HELP	có tự chuyển tiền được không
+transfer-qr	BANK_HELP	hai tài khoản được không
+transfer-qr	BANK_PROFILE_SHOW	đang lưu tài khoản nào
+transfer-qr	QR_SET	ghi nội dung {WHAT}
+transfer-qr	QR_SET	à {MONEY} mới đúng
+transfer-qr	QR_SET	không cần số tiền, để người ta tự nhập
+transfer-qr	QR_SET	bớt {MONEY}
+transfer-qr	QR_SHOW	gửi lại mã
+transfer-qr	QR_SET	thêm tên {WHO} vào nội dung
+transfer-qr	QR_HELP	in ra được không
+transfer-qr	QR_HELP	quét không được
+transfer-qr	QR_CREATE	tạo mã QR đòi nó
+transfer-qr	QR_CREATE	QR cho {WHO} trước một nửa
+transfer-qr	QR_SHOW	lấy mã cũ của {WHO}
+bank-statement	STATEMENT_EXCLUDE	bỏ mấy dòng chuyển khoản nội bộ
+bank-statement	STATEMENT_FILTER	chỉ lấy tiền ra
+bank-statement	STATEMENT_FILTER	bỏ những khoản dưới 10k
+bank-statement	STATEMENT_RULE	{WHAT} là {WHAT2}
+bank-statement	STATEMENT_ROW_SET	dòng 3 là {WHAT}
+bank-statement	STATEMENT_HELP	file có mật khẩu
+bank-statement	STATEMENT_HELP	có lộ thông tin không
+bank-statement	STATEMENT_FILTER	từ {WHEN} trở đi thôi
+bank-statement	STATEMENT_MARK_DUPLICATE	khoản {WHAT} {MONEY} mình ghi tay rồi
+bank-statement	STATEMENT_QUERY	có bao nhiêu dòng bị trùng
+bank-statement	STATEMENT_QUERY	tổng tiền ra bao nhiêu
+bank-statement	STATEMENT_RULE	tất cả {WHAT} cho vào {WHAT2}
+bank-statement	STATEMENT_RULE	từ giờ {WHAT} luôn là {WHAT2}
+bank-statement	STATEMENT_RULE	còn {WHAT} là {WHAT2}
+bank-statement	STATEMENT_COMMIT	ghi những dòng chắc chắn trước
+bank-statement	STATEMENT_ROW_SET	cái CK {WHO} là trả nợ
+bank-statement	STATEMENT_ROW_SET	khoản hoàn tiền thì trừ đi
+bank-statement	STATEMENT_KEEP_DRAFT	để tối mình duyệt tiếp
+bank-statement	STATEMENT_HELP	cột nào là tiền ra vậy
+bank-statement	STATEMENT_HELP	xem trên web được không
+bank-statement	REPORT_LARGEST	khoản nào lớn nhất
+bank-statement	STATEMENT_RULE	sửa {WHAT} thành {WHAT2}
+bank-statement	STATEMENT_FILE_DELETE	xóa file gốc đi
+bank-statement	STATEMENT_START	gửi thêm tháng trước nữa
+bank-statement	STATEMENT_HELP	sao kê là gì vậy
+daily-allowance	BUDGET_DAILY	hôm nay tiêu được bao nhiêu
+daily-allowance	BUDGET_DAILY	còn tiêu được bao nhiêu nữa
+daily-allowance	BUDGET_DAILY	hôm nay xài thêm được nhiêu
+daily-allowance	BUDGET_DAILY	hnay còn dc tiêu nhiu
+daily-allowance	BUDGET_DAILY	mai thì sao
+daily-allowance	BUDGET_DAILY	cuối tuần này xài bao nhiêu là vừa
+daily-allowance	BUDGET_CHECK	mua cái {MONEY} được không
+daily-allowance	BUDGET_WHAT_IF	nếu tiêu {MONEY} hôm nay thì mỗi ngày còn bao nhiêu
+daily-allowance	BUDGET_WHAT_IF	trừ tiền nhà {MONEY} ra thì sao
+daily-allowance	BUDGET_DAILY	riêng {WHAT} thì sao
+daily-allowance	BUDGET_EXPLAIN	sao ít vậy
+daily-allowance	BUDGET_DAILY	giờ còn bao nhiêu
+daily-allowance	BUDGET_DAILY	tính lại từ {WHEN}
+daily-allowance	BUDGET_SET	{MONEY} một tháng
+daily-allowance	BUDGET_SET	lấy theo tháng trước
+daily-allowance	BUDGET_SUGGEST	bot thấy bao nhiêu là hợp lý
+daily-allowance	BUDGET_SET	chia theo tuần đi
+daily-allowance	BUDGET_SET	lương về ngày 5
+daily-allowance	BUDGET_SET	mình lương tuần
+daily-allowance	BUDGET_SET	nâng lên {MONEY}
+daily-allowance	BUDGET_HELP	tháng sau tính bù được không
+daily-allowance	EXPENSE_EXCLUDE	khoản đó là một lần thôi
+daily-allowance	BUDGET_DAILY	từ giờ đến cuối tháng mỗi ngày bao nhiêu
+daily-allowance	REPORT_BUDGET	tháng trước mình vượt không
+unusual-spending	UNUSUAL_EXPLAIN	khoản nào vậy
+unusual-spending	REPORT_CATEGORY	cho xem từng khoản
+unusual-spending	UNUSUAL_NOTE	à có đám cưới {WHO}
+unusual-spending	UNUSUAL_IGNORE	bình thường mà, bỏ qua
+unusual-spending	UNUSUAL_OFF	đừng báo nhóm này nữa
+unusual-spending	REPORT_COMPARE	so với tháng trước thế nào
+unusual-spending	REPORT_COMPARE	so với cùng kỳ năm ngoái
+unusual-spending	REPORT_COMPARE	còn {WHAT} thì sao
+unusual-spending	EXPENSE_EXCLUDE	cái đó là tiền chung
+unusual-spending	REPORT_CATEGORY	tuần này đã đỡ chưa
+unusual-spending	UNUSUAL_SET	{AMOUNT} mới báo
+unusual-spending	UNUSUAL_SET	so với 6 tháng gần nhất
+unusual-spending	UNUSUAL_SET	trừ tiền nhà với học phí ra
+unusual-spending	UNUSUAL_SET	chỉ theo dõi {WHAT} thôi
+unusual-spending	UNUSUAL_SET	thêm cả {WHAT}
+unusual-spending	UNUSUAL_SET	báo ngay chứ đừng đợi cuối tuần
+unusual-spending	UNUSUAL_SET	gộp vào tổng kết tuần
+unusual-spending	UNUSUAL_OFF	tắt đi
+unusual-spending	UNUSUAL_HELP	mới dùng bot có một tháng thì sao
+unusual-spending	UNUSUAL_SET	mỗi tháng báo một lần thôi
+unusual-spending	UNUSUAL_SET	thôi {AMOUNT} đi
+unusual-spending	REPORT_COMPARE	nhóm nào giảm
+unusual-spending	REPORT_AVERAGE	trung bình mỗi tháng bao nhiêu
+unusual-spending	REPORT_LARGEST	tháng nào tốn nhất năm nay
+unusual-spending	REPORT_CATEGORY	còn {WHAT}
+unusual-spending	REPORT_CHART	vẽ biểu đồ xem
+unusual-spending	UNUSUAL_QUERY	có gì bất thường không
+unusual-spending	REPORT_COMPARE	tính theo tuần đi
+unusual-spending	REPORT_COMPARE	bỏ khoản mua xe ra rồi so lại
+unusual-spending	REPORT_COMPARE	vậy là nhiều hay ít
+household	HOUSEHOLD_INVITE	cho mình mã mời
+household	HOUSEHOLD_INVITE	mã hết hạn rồi, lấy mã khác
+household	HOUSEHOLD_ROLE	{WHO} chỉ được xem thôi
+household	HOUSEHOLD_ROLE	cho {WHO} ghi được luôn
+household	HOUSEHOLD_RENAME	đổi tên thành {WHAT}
+household	WALLET_SET	ban đầu có {MONEY}
+household	HOUSEHOLD_CANCEL	thôi không tạo nữa
+household	HOUSEHOLD_HELP	{WHO} không dùng Telegram thì sao
+household	HOUSEHOLD_INVITE_REVOKE	hủy mã đó đi
+household	EXPENSE_MOVE_WALLET	cái này ghi vào ví của mình
+household	EXPENSE_MOVE_WALLET	chuyển sang ví riêng
+household	WALLET_CONTRIBUTE	{WHO} bỏ vào {MONEY}
+household	WALLET_CONTRIBUTE	mình góp {MONEY}
+household	WALLET_DEFAULT	từ giờ mặc định ghi ví chung
+household	WALLET_STATUS	đang ở ví nào
+household	WALLET_BALANCE	còn bao nhiêu trong ví
+household	HOUSEHOLD_REPORT	tháng này ai chi nhiều hơn
+household	HOUSEHOLD_REPORT	{WHO} chi những gì
+household	HOUSEHOLD_REPORT	mỗi người góp bao nhiêu rồi
+household	HOUSEHOLD_SETTLE	chia đều thì ai phải bù ai
+household	HOUSEHOLD_REPORT	khoản nào mới nhất
+household	HOUSEHOLD_REPORT	khoản đó ai ghi
+household	HOUSEHOLD_REPORT	{WHO} vừa ghi gì thế
+household	WALLET_BALANCE	còn ví riêng
+household	HOUSEHOLD_LOCK	tạm khóa không cho ghi nữa
+rent	RENT_SET	điện {MONEY} một số
+rent	RENT_SET	nước {MONEY} một người
+rent	RENT_SET	phí dịch vụ {MONEY}
+rent	RENT_SET	mạng {MONEY}, rác {MONEY2}
+rent	RENT_SET	có {WHO} người: mình, {WHO2}, {WHO3}
+rent	RENT_SET	đóng ngày 5 hàng tháng
+rent	RENT_SET	cọc {MONEY} rồi
+rent	RENT_READING	số điện đầu là {AMOUNT}
+rent	RENT_SET	điện {MONEY}, nước {MONEY2}
+rent	RENT_SET	tháng sau tăng lên {MONEY}
+rent	RENT_SET	chủ trọ tên {WHO}
+rent	RENT_READING	số điện tháng này {AMOUNT}
+rent	RENT_READING	điện {AMOUNT}, nước 45
+rent	RENT_CALCULATE	tháng này bao nhiêu tiền
+rent	RENT_SPLIT	mỗi người bao nhiêu
+rent	RENT_SPLIT	{WHO} về quê nửa tháng, tính nửa thôi
+rent	RENT_SPLIT	{WHO} mới vào ở từ ngày 15
+rent	RENT_SPLIT	máy lạnh phòng {WHO} xài riêng, thêm {MONEY}
+rent	RENT_CREATE_DEBTS	ghi nợ từng người đi
+rent	RENT_PAID	{WHO} đưa rồi
+rent	RENT_PAID	mình đóng cho chủ rồi
+rent	RENT_COMPARE	sao tháng này cao thế
+rent	RENT_SHARE	gửi bảng tính cho cả phòng
+rent	RENT_QUERY	tháng trước xài mấy số điện
+rent	RENT_SET	nhắc mình trước 2 ngày
+rent	RENT_QUERY	từ đầu năm hết bao nhiêu tiền nhà
+rent	RENT_READING	sửa số tháng trước thành {AMOUNT}
+bank-feed	BANK_EVENT_ACCEPT	ghi vào {WHAT}
+bank-feed	BANK_EVENT_SKIP	bỏ qua
+bank-feed	BANK_EVENT_SKIP	cái này ghi rồi
+bank-feed	BANK_EVENT_AS_DEBT	mua giùm {WHO}
+bank-feed	BANK_EVENT_AS_TRANSFER	mình chuyển qua ví kia thôi
+bank-feed	BANK_EVENT_EXPLAIN	khoản gì đây
+bank-feed	BANK_HELP	mình đâu có mua
+bank-feed	BANK_EVENT_LATER	để tối xem
+bank-feed	BANK_EVENT_SPLIT	chia đôi với {WHO}
+bank-feed	BANK_EVENT_PENDING	còn mấy khoản chưa duyệt
+bank-feed	BANK_EVENT_AS_DEBT_PAYMENT	nó trả nợ đó
+bank-feed	BANK_EVENT_ACCEPT	tiền góp tiệc
+bank-feed	BANK_EVENT_SKIP	bỏ qua đi
+bank-feed	BANK_EVENT_AS_REFUND	hoàn tiền đơn hàng
+bank-feed	BANK_EVENT_EXPLAIN	của ai vậy
+bank-feed	BANK_HELP	an toàn không
+bank-feed	BANK_HELP	mất phí không
+bank-feed	BANK_SET	chỉ theo dõi tiền ra
+bank-feed	BANK_SET	khoản dưới 20k khỏi báo
+bank-feed	BANK_SET	ban đêm gom lại sáng báo
+bank-feed	BANK_STATUS	đang nối những ngân hàng nào
+bank-feed	BANK_STATUS	lâu rồi không thấy báo gì
+bank-feed	BANK_CANCEL	thôi mình nhập tay
+medicine	MEDICINE_SET	mỗi lần {AMOUNT}
+medicine	MEDICINE_SET	còn {AMOUNT} viên
+medicine	MEDICINE_SET	uống trong 7 ngày thôi
+medicine	MEDICINE_SET	uống tới hết hộp
+medicine	MEDICINE_SET	uống sau ăn nhé
+medicine	MEDICINE_SET	à cách ngày uống một lần
+medicine	MEDICINE_SET	mỗi lần {AMOUNT}, còn {AMOUNT2} viên
+medicine	MEDICINE_SET	bỏ cữ trưa đi
+medicine	DOSE_TAKEN	uống rồi
+medicine	DOSE_TAKEN	ok uống xong
+medicine	DOSE_SNOOZE	chưa ăn, {AMOUNT} phút nữa nhắc
+medicine	DOSE_SKIP	bỏ liều này
+medicine	MEDICINE_SET	hết thuốc rồi
+medicine	MEDICINE_STOCK	còn mấy viên
+medicine	DOSE_TAKEN	{WHO} uống rồi
+medicine	DOSE_MISSED	cữ sáng quên uống
+medicine	MEDICINE_STOCK	còn bao nhiêu viên
+medicine	MEDICINE_STOCK	còn đủ mấy ngày
+medicine	DOSE_REPORT	hôm nay uống đủ chưa
+medicine	DOSE_REPORT	hôm qua có uống không
+medicine	MEDICINE_STOCK_ADD	mua thêm {AMOUNT} viên
+medicine	MEDICINE_QUERY	tối nay uống những gì
+medicine	MEDICINE_QUERY	còn cái kia
+medicine	MEDICINE_SET	đổi giờ sang {WHEN}
+medicine	MEDICINE_SET	sắp hết thì báo trước 5 ngày
+health-metric	METRIC_ADD	nhịp tim {AMOUNT}
+health-metric	METRIC_ADD	huyết áp {AMOUNT}
+health-metric	METRIC_ADD	đo lại được {AMOUNT}
+health-metric	METRIC_ADD	cân nặng {AMOUNT} kí
+health-metric	METRIC_ADD	uống thêm {AMOUNT} nữa
+health-metric	METRIC_EDIT	nhầm, {AMOUNT} kg mới đúng
+health-metric	METRIC_SET	cái đó là của {WHO}
+health-metric	METRIC_ADD	hôm qua là {AMOUNT}kg
+health-metric	METRIC_DELETE	xóa số vừa ghi
+health-metric	METRIC_QUERY	hồi tuần trước bao nhiêu
+health-metric	METRIC_REPORT	tháng này thế nào
+health-metric	METRIC_REPORT	tăng hay giảm
+health-metric	METRIC_REPORT	cao nhất là bao nhiêu
+health-metric	METRIC_CHART	vẽ biểu đồ
+health-metric	METRIC_QUERY	lần gần nhất đo khi nào
+health-metric	METRIC_REPORT	hôm nay uống đủ nước chưa
+health-metric	METRIC_GOAL	mục tiêu xuống 60kg
+health-metric	METRIC_REPORT	còn tháng trước
+health-metric	METRIC_REPORT	của {WHO} thì sao
+health-metric	METRIC_ADD	vừa uống {AMOUNT}
+health-metric	METRIC_ADD	uống rồi
+health-metric	METRIC_REPORT	còn thiếu bao nhiêu
+health-metric	METRIC_SET	tối đừng nhắc
+health-metric	METRIC_REPORT	hôm nay được mấy ly
+health-metric	METRIC_SET	tắt nhắc uống nước
+health-metric	METRIC_GOAL	nâng lên 2 lít rưỡi
+journal	JOURNAL_SKIP	không có gì
+journal	JOURNAL_SKIP	hôm nay bỏ qua
+journal	JOURNAL_SKIP	mệt, mai kể
+journal	JOURNAL_NEW_PROMPT	câu khác đi
+journal	JOURNAL_ADD	7 điểm
+journal	JOURNAL_SET	từ mai hỏi lúc {WHEN}
+journal	JOURNAL_EDIT	sửa lại: {WHAT}
+journal	JOURNAL_APPEND	thêm: {WHAT}
+journal	JOURNAL_SHOW	đọc lại mình nghe
+journal	JOURNAL_LOCK	khóa lại bằng PIN
+journal	JOURNAL_EDIT	đổi thành {WHAT}
+journal	JOURNAL_ADD	ghi thêm hôm qua: {WHAT}
+journal	NOTE_ADD	cất vào ghi chú luôn
+journal	JOURNAL_LIST	tháng này mình viết gì
+journal	JOURNAL_SHOW	hôm qua mình viết gì
+journal	JOURNAL_REPORT	viết được mấy ngày rồi
+journal	JOURNAL_OFF	tắt nhật ký
+journal	JOURNAL_SHOW	hôm kia nữa
+journal	JOURNAL_REPORT	tuần này vui hay buồn nhiều
+journal	JOURNAL_HELP	ai đọc được nhật ký của mình
+journal	JOURNAL_SET	hỏi mình cuối tuần thôi
+journal	NOTE_ADD	wifi nhà là 88888888
+shopping	SHOPPING_ADD	thêm {WHAT} nữa
+shopping	SHOPPING_ADD	à cả {WHAT}
+shopping	SHOPPING_ADD	{WHAT}, {WHAT2} luôn
+shopping	SHOPPING_REMOVE	thôi khỏi {WHAT}
+shopping	SHOPPING_REMOVE	bỏ {WHAT} ra, nhà còn
+shopping	SHOPPING_REPLACE	{WHAT} đổi thành {WHAT2}
+shopping	SHOPPING_LIST	còn quên gì không ta
+shopping	SHOPPING_SET	cái đầu lấy {AMOUNT}
+shopping	SHOPPING_REMOVE	cái cuối bỏ đi
+shopping	SHOPPING_SET	lấy {AMOUNT}
+shopping	SHOPPING_SET	{WHAT} loại nào rẻ thôi
+shopping	SHOPPING_CHECK	mua {WHAT} rồi
+shopping	SHOPPING_CHECK	có {WHAT} rồi
+shopping	SHOPPING_NOTE	hết hàng {WHAT}
+shopping	SHOPPING_LIST	còn gì nữa
+shopping	SHOPPING_LIST	còn mấy món
+shopping	SHOPPING_CHECK	mua hết rồi
+shopping	SHOPPING_CHECK	cái đầu xong
+shopping	SHOPPING_CHECK	hai cái đầu xong rồi
+shopping	SHOPPING_LIST	cho xem danh sách
+shopping	SHOPPING_TEMPLATE_SAVE	lưu thành danh sách hàng tuần
+shopping	SHOPPING_LIST_CREATE	tạo danh sách riêng cho tiệc sinh nhật
+shopping	SHOPPING_SHARE	gửi cho {WHO}
+shopping	SHOPPING_HISTORY	hôm qua mình mua gì
+shared-list	SHARED_ASSIGN	giao {WHO} mua {WHAT}
+shared-list	SHARED_SET	hạn mua xong là {WHEN}
+shared-list	SHARED_LIST	còn thiếu gì
+shared-list	SHARED_QUERY	ai đang giữ {WHAT}
+shared-list	SHARED_REMIND	nhắc ai chưa mua đi
+shared-list	SHARED_CLOSE	xong hết rồi, đóng danh sách
+shared-list	EXPENSE_SPLIT	tổng hết bao nhiêu, chia đi
+shared-list	SHARED_LIST	còn gì nữa
+shared-list	SHARED_ADD	thêm {WHAT}
+shared-list	SHARED_CHECK	mua {WHAT} rồi
+shared-list	SHOPPING_MOVE	cái này để danh sách riêng của mình thôi
+shared-list	SHARED_QUERY	{WHO} mua gì rồi
+shared-list	SHARED_SET	tắt thông báo
+shared-list	SHARED_INVITE	mời thêm {WHO}
+shared-list	SHOPPING_MOVE	cho vào danh sách chung chứ không phải riêng
+shared-list	SHARED_RESTORE	khôi phục món vừa xóa
+keeping-place	PLACE_MOVE	giờ chuyển sang {WHERE} rồi
+keeping-place	PLACE_MOVE	{WHAT} giờ để ở {WHERE}
+keeping-place	PLACE_ADD	{WHAT} cũng để đó
+keeping-place	PLACE_SET	cho {WHO} mượn rồi
+keeping-place	PLACE_SET	nó trả lại rồi
+keeping-place	PLACE_ADD	{WHAT} thì ở {WHERE}
+keeping-place	PLACE_LIST	trong {WHERE} có những gì
+keeping-place	PLACE_MOVE	nhầm, {WHERE} mới đúng
+keeping-place	PLACE_HISTORY	trước đây để ở đâu
+keeping-place	PLACE_QUERY	{WHAT} ở đâu nhỉ
+keeping-place	PLACE_QUERY	passport của mình đâu rồi
+keeping-place	PLACE_QUERY	chìa xe để đâu ta
+keeping-place	PLACE_QUERY	giấy tờ của con để chỗ nào
+keeping-place	PLACE_QUERY	cái khoan tường cất đâu nhỉ
+keeping-place	PLACE_QUERY	cục sạc đâu mất tiêu
+keeping-place	PLACE_LIST	liệt kê hết đồ đã cất
+keeping-place	PLACE_QUERY	còn cái kia
+flashcard	CARD_ADD	thêm {WHAT} nữa
+flashcard	CARD_MOVE	cho vào bộ {WHAT}
+flashcard	CARD_SET	thêm ví dụ: I like it a lot
+flashcard	CARD_SET	hỏi ngược lại luôn
+flashcard	DECK_QUERY	bộ này có bao nhiêu thẻ
+flashcard	DECK_RENAME	đổi tên bộ thành {WHAT}
+flashcard	CARD_IMPORT	nhập từ file Excel
+flashcard	REVIEW_START	ôn luôn đi
+flashcard	REVIEW_GRADE	nhớ
+flashcard	REVIEW_GRADE	dễ ợt
+flashcard	REVIEW_SHOW	cho xem đáp án
+flashcard	REVIEW_HINT	gợi ý đi
+flashcard	REVIEW_SKIP	bỏ qua
+flashcard	REVIEW_START	hôm nay ôn {AMOUNT} thẻ thôi
+flashcard	REVIEW_STATUS	còn bao nhiêu thẻ
+flashcard	REVIEW_STOP	nghỉ, mai ôn tiếp
+flashcard	REVIEW_START	ôn mấy từ hay quên thôi
+flashcard	REVIEW_START	trộn cả bộ {WHAT} vào
+flashcard	DECK_SET	tăng lên {AMOUNT} từ một ngày
+flashcard	REVIEW_REPORT	chuỗi mấy ngày rồi
+flashcard	DECK_SET	mấy hôm nay bận, tạm dừng
+flashcard	DECK_SET	học lại đi
+flashcard	REVIEW_REPORT	bao giờ học hết bộ này
+flashcard	DECK_SHARE	gửi bộ này cho {WHO}
+flashcard	DECK_SET	dời giờ ôn sang {WHEN}
+market-price	PRICE_QUERY	còn {WHAT}
+market-price	PRICE_QUERY	còn {WHAT} thì sao
+market-price	PRICE_QUERY	{WHAT} nữa
+market-price	PRICE_QUERY	hôm qua bao nhiêu
+market-price	PRICE_EXPLAIN	giá mua hay giá bán đó
+market-price	PRICE_EXPLAIN	lấy từ nguồn nào vậy
+market-price	PRICE_EXPLAIN	cập nhật lúc mấy giờ
+market-price	PRICE_COMPARE	tuần này cao nhất bao nhiêu
+market-price	PRICE_CONVERT	{AMOUNT} thì sao
+market-price	PRICE_CONVERT	còn {WHAT}
+market-price	PRICE_CONVERT	tính theo giá bán
+market-price	PRICE_ALERT_SET	xuống dưới 150 triệu thì báo
+market-price	PRICE_WATCH_ADD	thêm {WHAT} nữa
+market-price	PRICE_WATCH_REMOVE	bỏ vàng ra
+market-price	PRICE_WATCH_SET	gửi lúc {WHEN}
+market-price	PRICE_WATCH_SET	chỉ báo khi chênh nhiều
+market-price	PRICE_WATCH_OFF	tắt đi
+market-price	PRICE_WATCH_LIST	đang theo dõi những gì
+market-price	PRICE_ALERT_SET	báo một lần rồi thôi
+market-price	PRICE_WATCH_SET	cuối tuần khỏi gửi
+rain-alert	RAIN_ALERT_SET	báo trước {AMOUNT} phút
+rain-alert	RAIN_ALERT_SET	chỉ từ thứ 2 tới thứ 6
+rain-alert	RAIN_ALERT_SET	thứ 7 về lúc 12h
+rain-alert	RAIN_ALERT_SET	nhà ở {WHERE}, chỗ làm ở {WHERE2}
+rain-alert	RAIN_ALERT_SET	mình đi {WHAT}
+rain-alert	RAIN_ALERT_SET	mưa nhỏ thì thôi
+rain-alert	RAIN_ALERT_ONCE	{WHEN} mình về trễ, {WHEN2}
+rain-alert	RAIN_ALERT_SET	à {WHEN} mới đi
+rain-alert	RAIN_ALERT_OFF	tắt cái này đi
+rain-alert	RAIN_ALERT_ADD	đón con lúc {WHEN} nữa
+rain-alert	RAIN_ALERT_SET	thôi {AMOUNT} phút
+rain-alert	RAIN_ALERT_STATUS	đang cài thế nào rồi
+rain-alert	WEATHER_QUERY	mưa tới mấy giờ
+rain-alert	WEATHER_QUERY	mưa to không
+rain-alert	WEATHER_QUERY	đi sớm hơn được không
+rain-alert	WEATHER_QUERY	ở {WHERE} có mưa không
+rain-alert	RAIN_ALERT_FEEDBACK	mưa rồi, báo trễ quá
+rain-alert	RAIN_ALERT_SKIP	hôm nay đừng báo nữa
+rain-alert	WEATHER_QUERY	mai thì sao
+rain-alert	RAIN_ALERT_SET	báo sớm hơn chút
+rain-alert	RAIN_ALERT_SET	đi {WHAT}
+rain-alert	RAIN_ALERT_SET	hoãn sang {WHEN} rồi
+rain-alert	RAIN_ALERT_REMOVE	hủy chuyến rồi
+rain-alert	WEATHER_QUERY	cần mang gì
+rain-alert	WEATHER_QUERY	ở đó mấy độ
+rain-alert	RAIN_ALERT_SET	báo từ tối hôm trước
+rain-alert	RAIN_ALERT_SET	đi cùng {WHO}
+rain-alert	WEATHER_QUERY	hôm đó dự báo sao rồi
+link-digest	LINK_DIGEST_SET	ngắn hơn nữa
+link-digest	LINK_DIGEST_SET	chỉ lấy phần {WHAT}
+link-digest	LINK_DIGEST_SET	3 ý thôi
+link-digest	LINK_QUERY	ai viết bài này
+link-digest	LINK_QUERY	bài đăng khi nào
+link-digest	LINK_DIGEST_SET	tiếng Anh hả, dịch luôn
+link-digest	LINK_DIGEST_SET	thôi để như cũ
+link-digest	LINK_DIGEST	còn bài này {WHAT}
+link-digest	LINK_COMPARE	so với bài này {WHAT}
+link-digest	LINK_HELP	sao không đọc được
+link-digest	LINK_DIGEST_RETRY	thử lại đi
+link-digest	LINK_DIGEST_PASTE	mình dán nội dung vào đây nhé
+link-digest	LINK_QUERY	trang đó nói gì
+link-digest	LINK_HELP	có gì nguy hiểm không
+link-digest	LINK_QUERY	nó bảo xóa ghi chú hả
+message-draft	DRAFT_SET	nghỉ tới {WHEN} luôn
+message-draft	DRAFT_SET	đổi thành gửi {WHO}
+message-draft	DRAFT_SET	xưng em nhé
+message-draft	DRAFT_REWRITE	viết lại đoạn đầu
+message-draft	DRAFT_ADD	thêm là mình sẽ làm bù
+message-draft	DRAFT_REMOVE	bỏ câu cuối
+message-draft	DRAFT_VARIANTS	cho mình 3 mẫu khác nhau
+message-draft	DRAFT_TEMPLATE_SAVE	lưu thành mẫu
+message-draft	DRAFT_SET	dịch sang tiếng Anh
+message-draft	DRAFT_SET	quá rồi, {WHAT}
+message-draft	DRAFT_CANCEL	thôi tự viết
+message-draft	DRAFT_SET	thêm tên {WHO} vào
+message-draft	DRAFT_SET	có vần có điệu nha
+message-draft	DRAFT_SET	đừng sến quá
+message-draft	DRAFT_SET	thêm icon
+message-draft	DRAFT_VARIANTS	cái khác đi
+message-draft	DRAFT_PICK	cái đầu hay hơn
+message-draft	DRAFT_KEEP	mai mới gửi, giữ lại giùm
+message-draft	DRAFT_NEW	viết cho cả {WHO} nữa
+message-draft	DRAFT_SET	cho nó hạn tới {WHEN}
+message-draft	DRAFT_CANCEL	nó trả rồi khỏi viết
+team-poll	POLL_ADD	thêm {WHAT} nữa
+team-poll	POLL_SET	chọn nhiều cái được
+team-poll	POLL_SET	{WHEN} chốt
+team-poll	POLL_CANCEL	hủy bình chọn
+team-poll	POLL_REMIND	nhắc ai chưa chọn
+team-poll	POLL_CLOSE	chốt đi
+team-poll	POLL_RESULT	ai chưa chọn
+team-poll	POLL_TIE	ủa hòa mà
+team-poll	POLL_HELP	hòa thì sao
+team-poll	POLL_REOPEN	mở lại bình chọn
+team-poll	EXPENSE_SPLIT	hết {MONEY} chia đều
+team-poll	POLL_HISTORY	lần trước chốt món gì
+team-fund	FUND_SET	hạn {WHEN}
+team-fund	FUND_SET	{WHO} giữ tiền
+team-fund	FUND_SET	à {MONEY} thôi
+team-fund	FUND_SET	{WHO} đóng nửa thôi
+team-fund	FUND_SET	thu hàng tháng
+team-fund	FUND_SET	nhắc trước hạn 1 ngày
+team-fund	FUND_SET	đổi tên thành {WHAT}
+team-fund	FUND_PAID	{WHO} đóng rồi
+team-fund	FUND_PAID	{WHO}, {WHO2} đóng rồi
+team-fund	FUND_PAID	{WHO} đưa {MONEY}
+team-fund	FUND_CLAIM_REJECT	chưa thấy
+team-fund	FUND_REMIND	nhắc mấy người chưa đóng
+team-fund	FUND_REFUND	{WHO} đóng dư, trả lại {MONEY}
+team-fund	FUND_QUERY	được bao nhiêu rồi
+team-fund	FUND_PAID	mọi người đóng đủ rồi
+team-fund	FUND_EXPENSE	chi {MONEY} {WHAT}
+team-fund	FUND_EXPENSE	lấy quỹ {MONEY} {WHAT}
+team-fund	FUND_QUERY	còn bao nhiêu
+team-fund	FUND_QUERY	chi những gì rồi
+team-fund	FUND_REFUND	hoàn cho {WHO} đi
+team-fund	FUND_SET	thiếu tiền rồi, thu thêm {MONEY}
+team-fund	FUND_SPLIT_REST	chia lại phần dư
+team-fund	FUND_CLOSE	đóng quỹ, xong rồi
+web-app	APP_HELP	{WHAT} thì sao
+web-app	APP_HELP	có trên App Store không
+web-app	APP_HELP	có mất tiền không
+web-app	APP_HELP	nặng bao nhiêu
+web-app	APP_LINK	gửi link đi
+web-app	APP_HELP	gỡ ra thế nào
+web-app	APP_HELP	cài cho máy {WHO} được không
+web-app	APP_HELP	có cần mở Telegram nữa không
+web-app	APP_HELP	vẫn không được
+web-app	APP_HELP	máy cũ có chạy được không
+web-app	LOGIN_LINK	quên mật khẩu rồi
+web-app	LOGIN_LINK	mã đăng nhập đâu
+web-app	APP_OPEN	mở thẳng trang {WHAT}
+web-app	APP_HELP	mất mạng có xem được không
+web-app	APP_HELP	sao dữ liệu cũ vậy
+web-app	APP_HELP	có báo thông báo không
+web-app	APP_HELP	cho người khác mượn máy có sợ lộ không
+web-app	SESSION_LIST	đang đăng nhập ở những máy nào
+web-app	APP_HELP	có chế độ tối không
+web-app	APP_HELP	màn hình trắng xóa
+web-app	APP_HELP	cập nhật bản mới sao
+web-app	APP_HELP	xem {WHAT} trên app khác với trong chat
+web-app	APP_OPEN	còn {WHAT}
+web-app	LOGIN_LINK	link hết hạn rồi
+web-app	APP_HELP	sửa trên web thì bot có biết không
+web-app	APP_HELP	link này xài được mấy lần
+voice-reply	VOICE_SET	đổi {WHAT}
+voice-reply	VOICE_SET	lúc nào cũng đọc
+voice-reply	VOICE_OFF	tắt đi, đang trong phòng họp
+voice-reply	VOICE_REPEAT	đọc lại
+voice-reply	VOICE_REPEAT	không nghe rõ
+voice-reply	VOICE_SET	sáng thì đọc, tối thì nhắn chữ
+voice-reply	VOICE_SET	thôi lại {WHAT}
+voice-reply	VOICE_HELP	giọng nghe như máy quá
+voice-reply	VOICE_HELP	có gửi ra ngoài không
+voice-reply	VOICE_STATUS	đang bật hay tắt
+voice-reply	VOICE_SET	trong nhóm thì đừng đọc
+voice-reply	VOICE_SET	mỗi lần đọc ngắn thôi
+voice-reply	VOICE_READ	còn {WHAT}
+voice-reply	VOICE_STOP	dừng
+voice-reply	VOICE_CONTINUE	đọc tiếp
+voice-reply	VOICE_REPEAT	đọc lại câu cuối
+voice-reply	VOICE_SKIP	bỏ qua phần đó
+voice-reply	VOICE_SCHEDULE	mỗi sáng {WHEN} đọc như vậy
+voice-reply	REMINDER_DONE	việc đầu tiên xong rồi
+voice-reply	VOICE_READ	đọc hết từ đầu
+voice-reply	VOICE_AS_TEXT	gửi chữ cái đó thôi
+voice-reply	VOICE_SET	đừng đọc số tiền
+voice-reply	VOICE_HELP	có ai nghe được không
+voice-reply	VOICE_SET	đọc nhỏ thôi
+ai-help	AI_HELP	có gửi tin của mình ra ngoài không
+ai-help	AI_HELP	tốn tiền không
+ai-help	AI_OFF	tắt AI
+ai-help	AI_SET	đừng dùng AI cho chuyện tiền
+ai-help	AI_HISTORY	câu nào đã gửi đi
+ai-help	AI_STATUS	đang bật không
+ai-help	AI_ON	bật lại
+ai-help	CONTEXT_FORGET	quên mấy lời mình vừa nói đi

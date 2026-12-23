@@ -7,6 +7,8 @@ import {heldFrames, readFrames} from '../context-corpus/frames.mjs'
 import {expand, readShapes} from './shapes.mjs'
 import {fold, hash, pick, plain, random, shuffle, spell, tidy, words} from '../phrase-corpus/text.mjs'
 import {STYLES, Wrapper} from '../phrase-corpus/styles.mjs'
+import {marked, unmark} from '../phrase-corpus/slots.mjs'
+import {kindOf} from './slot-kinds.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(HERE, '../../src/test/resources/corpus/feature-phrases')
@@ -51,10 +53,10 @@ function fill(feature, core, body, style, rng) {
             const used = Object.entries(chosen).filter(([k]) => k.slice(0, -1) === name).map(([, v]) => v.show), free = values.filter(v => !used.includes(v.show))
             chosen[key] = pick(rng, free.length ? free : values)
         }
-        return raw ? chosen[key].value : chosen[key].show
+        return raw ? chosen[key].value : marked(kindOf(name, feature.id), chosen[key].show)
     })
-    const opener = put(pick(rng, core.home.openers)), lead = put(core.lead), last = put(body)
-    return {turns: `${opener} >> ${lead}${style === VOICE ? spoken(last) : last}`, expect: put(core.expect)}
+    const opener = put(pick(rng, core.home.openers)), lead = put(core.lead), last = style === VOICE ? spoken(put(body)) : put(body)
+    return {turns: unmark(`${opener} >> ${lead}${last}`), marks: last, expect: unmark(put(core.expect))}
 }
 
 const different = (a, b) => { const n = new Map(); for (const w of a) n.set(w, (n.get(w) ?? 0) + 1); for (const w of b) n.set(w, (n.get(w) ?? 0) - 1); return [...n.values()].reduce((x, c) => x + Math.abs(c), 0) }
@@ -72,11 +74,11 @@ function build(feature, written) {
                 if (!body) continue
                 const key = plain(core.lead + body), own = siblings.get(core.written) ?? [], tokens = words(body)
                 if (taken.has(key) || own.some(o => different(o, tokens) < MIN_DIFFERENT_WORDS)) continue
-                const {turns, expect} = fill(feature, core, body, style, rng)
+                const {turns, marks, expect} = fill(feature, core, body, style, rng)
                 taken.add(key)
                 siblings.set(core.written, [...own, tokens])
                 used.set(core.core, (used.get(core.core) ?? 0) + 1)
-                rows.push({feature: feature.id, action: core.action, set: core.measured ? 'đo' : 'dạy', style, role: wrapper.role(style, core, rng), turns, expect, written: `${feature.id}${core.written}`, old: core.old})
+                rows.push({feature: feature.id, action: core.action, set: core.measured ? 'đo' : 'dạy', style, role: wrapper.role(style, core, rng), turns, marks, expect, written: `${feature.id}${core.written}`, old: core.old})
                 made++
             }
             dry = made === before ? dry + 1 : 0
@@ -99,7 +101,9 @@ console.log(`${all.length} dòng từ ${new Set(all.filter(r => !r.old).map(r =>
 console.log(count(r => r.style))
 if (process.argv[2] === '--mau') for (const r of shuffle(random(hash(process.argv[3] ?? '1')), all).slice(0, 60)) console.log(`${r.feature} ${r.action} · ${r.style} · ${r.turns}`)
 if (problems.length) { console.error(`${problems.length} lỗi:\n- ${[...new Set(problems)].slice(0, 50).join('\n- ')}`); process.exit(1) }
-if (process.argv[2] !== '--mau') {
+// Bản có đánh dấu chi tiết, chỉ dùng lúc dạy nên không lưu vào kho
+if (process.argv[2] === '--danh-dau') fs.writeFileSync(process.argv[3], all.map(r => [r.feature, r.action, r.set, r.marks, r.turns].join('\t')).join('\n'))
+else if (process.argv[2] !== '--mau') {
     fs.rmSync(OUT, {recursive: true, force: true})
     fs.mkdirSync(OUT, {recursive: true})
     let n = 0

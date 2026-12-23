@@ -66,6 +66,11 @@ public final class CommandWriter {
         return value.isEmpty() ? Optional.empty() : Optional.of(money(value.getAsLong()));
     }
 
+    /** Một chi tiết đã bỏ từ đệm, ngày giờ vùng miền đổi về dạng chung. */
+    public static String clean(Span span) {
+        return span.kind() == SpanKind.WHEN ? time(span.text()) : trim(span.text());
+    }
+
     private static String trim(String text) {
         String trimmed = LOOSE_ENDS.matcher(text).replaceAll("").strip();
         return PRONOUN.matcher(trimmed).matches() ? "" : trimmed;

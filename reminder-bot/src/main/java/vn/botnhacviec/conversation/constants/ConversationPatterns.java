@@ -9,6 +9,8 @@ public final class ConversationPatterns {
     public static final Pattern FACT = Pattern.compile(".* la .*|.*[:=].*");
     /** Phần thu chi không rõ là giao dịch gì. */
     public static final Pattern VAGUE_MONEY = Pattern.compile("Câu này chưa xác định giao dịch đã xảy ra|Chưa thay đổi sổ nợ\\. Ví dụ|Chưa ghi\\. (?:Hãy gửi số tiền đã nhận|Chỉ gửi tiền gốc)");
+    /** Phần thu chi hiểu sang chuyện tiền trong khi người dùng đang nói về một tính năng. */
+    public static final Pattern OFF_TOPIC_MONEY = Pattern.compile("Đây là tiền vào hay tiền ra|Đây là câu phủ định|Ví dụ “|Con số này có vẻ không phải tiền|Bạn muốn sửa khoản nào|Câu này có vẻ không phải khoản tiền|Mình chưa ghi giao dịch|Chưa xác định được một giao dịch|Bạn chưa có chuyến nào|📊[^\\n]*toàn kỳ");
     /** Phần thu chi trả bảng tổng kết hoặc hỏi chiều tiền: có khi câu đó chẳng nói chuyện tiền. */
     public static final Pattern MONEY_GUESS = Pattern.compile("📊|Đây là tiền vào hay tiền ra|Đây là câu phủ định");
 

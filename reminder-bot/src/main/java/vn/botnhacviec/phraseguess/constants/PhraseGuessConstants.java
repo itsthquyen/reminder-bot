@@ -6,6 +6,16 @@ public final class PhraseGuessConstants {
     public static final String INTENT_MODEL = "/model/intents.bin.gz";
     public static final String SPAN_MODEL = "/model/spans.bin.gz";
 
+    public static final String FEATURE_MODELS = "/model/feature-actions.bin.gz";
+    /** Mỗi dòng: tính năng, việc, câu chuẩn. */
+    public static final String FEATURE_COMMANDS = "/model/feature-commands.tsv";
+    /** Câu của việc khác, tính năng đang nói dở không nên nhận. */
+    public static final String OTHER = "other";
+    /** Đang nói dở một món mà bộ đoán của món đó đạt mức này thì hỏi lại trong món đó. */
+    public static final double IN_FEATURE = 0.3;
+    /** Bộ đoán chung chắc từ mức này là việc khác thì để việc khác lo. */
+    public static final double CLEARLY_ELSEWHERE = 0.8;
+
     /** Từ đây trở lên thì câu chỉ xem được trả lời luôn. */
     public static final double SURE = 0.9;
     /** Từ đây trở lên mà trái ý quy tắc thì quy tắc không được tự ghi. */

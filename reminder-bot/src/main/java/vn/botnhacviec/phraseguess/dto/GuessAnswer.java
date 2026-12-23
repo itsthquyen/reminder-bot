@@ -11,8 +11,12 @@ import java.util.List;
  */
 public record GuessAnswer(String command, String say, String ask, List<Option> options) {
 
-    /** Chữ trên nút và câu lệnh sẽ chạy khi bấm. */
-    public record Option(String label, String command) {
+    /** Chữ trên nút, câu lệnh sẽ chạy khi bấm, và tên việc để đo. */
+    public record Option(String label, String command, String intent) {
+
+        public Option(String label, String command) {
+            this(label, command, "");
+        }
     }
 
     public static GuessAnswer run(String command) {

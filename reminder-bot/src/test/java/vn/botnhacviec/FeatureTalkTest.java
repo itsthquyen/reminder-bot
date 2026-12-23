@@ -44,7 +44,7 @@ class FeatureTalkTest extends FlowTestBase {
     private static final Path REPORT = Path.of("target/feature-report.tsv");
     private static final Instant START = Instant.parse("2026-12-16T03:00:00Z");
     private static final Pattern FIELD = Pattern.compile("(?:^| )(\\w+)=");
-    private static final Pattern READ_ONLY = Pattern.compile(".*(?:QUERY|LIST|REPORT|STATUS|HELP|SHOW|STOCK|HISTORY|COMPARE|EXPLAIN|BALANCE|LINK)$|ASK|NONE|ACK|COMMAND|UNSUPPORTED");
+    private static final Pattern READ_ONLY = Pattern.compile(".*(?:QUERY|LIST|REPORT|STATUS|HELP|SHOW|STOCK|HISTORY|COMPARE|EXPLAIN|BALANCE|LINK)$|ASK|GUESS_ASK|NONE|ACK|COMMAND|UNSUPPORTED");
     private static final Map<String, String> CORE = Map.of("EXPENSE_ADD", "S", "INCOME_ADD", "S", "REMINDER_ADD", "R",
             "NOTE_ADD", "N", "DEBT_ADD", "D", "DEBT_PAY", "D");
     /** Câu thật chỉ có nhãn chung: chấp nhận mọi việc hợp lý. */

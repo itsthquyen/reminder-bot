@@ -1364,7 +1364,7 @@ K-31361|dạy|nói bằng giọng|người đang lái xe|sáng nay đo huyết �
 K-31362|dạy|nói bằng giọng|người đang lái xe|huyết áp 145/95 >> ừm tim đập ấy sáu mươi lăm bot ơi|METRIC_ADD
 K-31363|dạy|nói bằng giọng|người đang lái xe|huyết áp 110/70 >> mua nước ờ thì 70k bot ơi|EXPENSE_ADD amount=70000
 K-31364|dạy|nói bằng giọng|người lớn tuổi|cân nặng 65kg >> tuần sau cân 59.8kg >> alo ừm muốn xuống 58kg|METRIC_GOAL
-K-31365|dạy|nói bằng giọng|người đang lái xe|hôm nay cân được 48 kg >> bot ơi hôm qua là là 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+K-31365|dạy|nói bằng giọng|người đang lái xe|hôm nay cân được 48 kg >> bot ơi hôm qua là là tám mươi mốtkg|METRIC_ADD kind=weight value=81 date=yesterday
 K-31366|đo|nói bằng giọng|người đang lái xe|huyết áp 145/95 >> gõ lộn ừ bảy mươi đó nha|METRIC_EDIT
 K-31367|dạy|nói bằng giọng|người lớn tuổi|nhắc mình uống nước mỗi 2 tiếng >> alo ờ uống rồi|METRIC_ADD kind=water
 K-31368|dạy|nói bằng giọng|người lớn tuổi|hôm qua 59.8kg, nay 81kg >> muốn còn à thì 58kg nhé|METRIC_GOAL

@@ -271,7 +271,6 @@ public class ConversationServiceImpl implements ConversationService {
     }
 
     private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text) { understand(ctx, msg, reply, out, text, 0); }
-
     private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text, int depth) {
         boolean choosing = choicePromptService.waiting(ctx.account().getId(), text);
         var feature = choosing || msg.replyTo() != null ? Optional.<FeatureResult>empty() : features.route(ctx, text);
@@ -435,7 +434,7 @@ public class ConversationServiceImpl implements ConversationService {
         }
         var expense = spending.handle(ctx.user(), ctx.account().getId(), text, msg,null);
         if (expense.isPresent()) {
-            if (learned.betterThan(expense.get().text(), text) && understoodLate(ctx, msg, reply, out, text, depth)) return;
+            if (learned.betterThan(ctx, expense.get().text(), text) && understoodLate(ctx, msg, reply, out, text, depth)) return;
             conversationMemoryService.touchedMoney(chatAccount,expense.get().text(),text,reminderCommandService.today(ctx.user()));
             if(reply.send(choicePromptService.choices(ctx.user().getId(),chatAccount,text,expense.get()))) spending.delivered(ctx.account().getId(),msg.messageId());
             return;
@@ -448,7 +447,7 @@ public class ConversationServiceImpl implements ConversationService {
         } else {
             AppUser user = ctx.user();
             switch (ChatIntent.detect(text)) {
-                case SAVE -> { if (!learned.doubtsNote(text)) reply.send(assistant.saveText(user, text, out)); else if (!understoodLate(ctx, msg, reply, out, text, depth)) reply.send(choicePromptService.unsure(chatAccount, text, false, ReplyBuilder.noTime())); }
+                case SAVE -> { if (!learned.doubtsNote(ctx, text)) reply.send(assistant.saveText(user, text, out)); else if (!understoodLate(ctx, msg, reply, out, text, depth)) reply.send(choicePromptService.unsure(chatAccount, text, false, ReplyBuilder.noTime())); }
                 case NOTES -> assistant.list(user, out, 0);
                 case SCHEDULE -> reminderCommandService.listReminders(user, out, 0);
                 case IGNORE -> { if (!understoodLate(ctx, msg, reply, out, text, depth)) reply.send(ReplyBuilder.text(ConversationMessages.MINH_KHONG_TAO_HAY_THAY)); }

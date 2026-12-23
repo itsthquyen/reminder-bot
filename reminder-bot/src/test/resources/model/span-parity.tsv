@@ -60,7 +60,7 @@ expense.edit|vui lòng đổi khoản vừa nãy thành 250k giúp tôi|O O O O 
 expense.edit|rồi giờ đổi cái vừa nãy thành 80.000, mình đang bận tay|O O O O O O O MONEY O O O O
 expense.delete|xóa khoản cuối luôn nhé|O O O O O
 expense.delete|hổm rày quên hoài bỏ khoản mới ghi bồ ơi|O O O O O O O O O O
-expense.delete|mình đang cần xóa bớt khoản gì|O O O O O O O
+expense.delete|mình đang cần xóa bớt khoản gì|O O O O O O WHAT
 expense.delete|nhờ bạn chút chuyện, loại khoản hiểu bạn đang ra khỏi sổ, rồi tính tiếp|O O O O O O WHAT WHAT WHAT O O O O O O
 report.total|thu chi thế nào, 7 ngày qua thế|O O O O WHEN WHEN WHEN O
 report.total|ý là từ đầu tuần tui xài bao nhiêu|O O WHEN WHEN WHEN O O O O
@@ -98,7 +98,7 @@ debt.repay|vụ sếp Lệ đó, giảm nợ đó 1tr1|O WHO WHO O O O O MONEY
 debt.repay|trả nợ cô Điệp ờ thì hai triệu bốn trăm năm mươi ngàn lưu lại nhé|O O WHO WHO O O MONEY MONEY MONEY MONEY MONEY MONEY MONEY O O O
 debt.repay|mình cần ghi lại thanh toán nợ thằng Thịnh 1.950.000đ|O O O O O O O WHO WHO MONEY
 debt.repay|nói để bạn nhớ là mình đã trả 3,55tr cho anh Bảo|O O O O O O O O MONEY O WHO WHO
-debt.repaid|hey đòi mãi bạn nga mới đưa 1tr7 hihi|O O O O O O O MONEY O
+debt.repaid|hey đòi mãi bạn nga mới đưa 1tr7 hihi|O O O WHO WHO O O MONEY O
 debt.repaid|hổm rày quên hoài cô Đạt đã trả 3tr950 rồi nè|O O O O WHO WHO O O MONEY O O
 debt.repaid|mình muốn báo là vân bù lại cho mình 450 nghìn|O O O O O O O O O MONEY MONEY
 debt.repaid|ok rồi, cô phong trả tiền ảo thuật cho mình tám trăm năm mươi ngàn, nói vậy có hiểu không|O O WHO WHO O O WHAT WHAT O O MONEY MONEY MONEY MONEY MONEY O O O O O
@@ -106,7 +106,7 @@ debt.query|mk còn nợ những ai v|O O O O O O
 debt.query|bồ ơi ai đang nợ tui bồ|O O O O O O O
 debt.query|bạn xem thử mình thiếu Tùng bao nhiêu giúp mình|O O O O O WHO O O O O
 debt.query|đố bot biết, mình đã trả sếp anh chưa|O O O O O O WHO WHO O
-debt.clear|khánh với tui huề nhau gòi|O O O O O O
+debt.clear|khánh với tui huề nhau gòi|WHO O O O O O
 debt.clear|này, thông báo là mình trả dứt điểm cô đạt nhớ nhé|O O O O O O O O WHO WHO O O
 wallet.move|bạn cập nhật hộ mình là nạp Momo 3,05 triệu nhé|O O O O O O O O MONEY MONEY O
 wallet.balance|ví chảy giữa hai còn lại bao nhiêu|O WHAT WHAT WHAT O O O O
@@ -126,20 +126,20 @@ note.add|bác thợ mới nhắn cho mình, sợ trôi tin nhắn mất, tiện 
 note.find|hum trước t lưu tom tạo ra minecraft thế nào ạ|O O O O WHAT WHAT O O O O O
 note.find|tôi có những ghi chú nào|O O O O O O
 note.find|ui chao cho tui coi lại qua|O O O O O O WHAT
-note.find|nhà mình bừa bộn nên đồ đạc hay thất lạc, tôi có lưu cô không ạ|O O O O O O O O O O O O O WHAT WHAT O
+note.find|nhà mình bừa bộn nên đồ đạc hay thất lạc, tôi có lưu cô không ạ|O O O O O O O O O O O O O WHAT O O
 note.edit|mở đã có một ra để mk sửa nhaaa|O WHAT WHAT WHAT O O O O O
 note.edit|bạn ơi ghi đè tối sớm bằng đã hoàn hí|O O O O WHAT WHAT WHAT WHAT WHAT O
 note.delete|k dùng tôi ăn sáng nữa, xóa giúp nhoa|O O WHAT WHAT WHAT O O O O
 note.delete|hủy cái mới ghi về là bạn nha|O O O O O WHAT WHAT O
 note.delete|à, nói thật là bỏ cái mình lưu về đi và bạn ơi|O O O O O O O O O WHAT WHAT O O
-place.add|cảm mình để ở pháp ghi hộ cái|WHAT O O O WHERE O O O
+place.add|cảm mình để ở pháp ghi hộ cái|O O O O WHERE O O O
 place.add|tui giấu sự thích nhảy ở thường đánh răng rồi đó|O O WHAT WHAT WHAT O WHERE WHERE WHERE O O
-place.add|mới hỏi được chú bảo vệ xong, đã cất ăn ở của anh, có gì nói sau|O O O O O O O O O WHAT O WHERE WHERE O O O O
+place.add|mới hỏi được chú bảo vệ xong, đã cất ăn ở của anh, có gì nói sau|O O O O O O O O O WHAT WHAT WHAT WHAT O O O O
 place.query|oh mình remove quên sẽ bị trừng ở đâu|O O O O WHAT WHAT WHAT O O
 place.query|trong nhất của có gì bạn ơi|O WHERE WHERE O O O O
 place.query|nghe tui nói nì tui cất ăn tuỵ của mô|O O O O O O WHAT WHAT WHAT O
 place.query|sắp ra khỏi nhà rồi mà còn thiếu một thứ, à ai đang giữ nhận được, mình nhớ là thế|O O O O O O O O O O O O O O WHAT O O O O O
-place.move|bot ơi ấy, chỗ mới là ấy đáng|O O WHAT O O O WHERE WHERE
+place.move|bot ơi ấy, chỗ mới là ấy đáng|O O O O O O WHERE WHERE
 place.move|hắn là tui đem khi tôi qua tuyết đã|O O O O WHAT WHAT WHAT WHAT WHAT
 note.photo|gửi lại ảnh hum tr|O O O O O
 note.photo|ê bot, tôi có lưu ảnh nào về muốn sống ở không ạ|O O O O O O O O WHAT WHAT WHAT O O
@@ -148,7 +148,7 @@ list.add|nói thiệt sẵn mua luôn thử tự hí|O O O O O WHAT WHAT O
 list.add|chợ gần nhà bán tới trưa là hết, cho tôi vào danh sách mua, cho đỡ lo|O O O O O O O O O WHAT O O O O O O O
 list.check|mới mua tom là tôi muốn done nha|O O WHAT WHAT WHAT WHAT O O
 list.check|nói thiệt xong phần làm việc ở nghe bạn|O O O O WHAT WHAT WHAT O O
-list.check|này, giúp mình cái này với, đánh dấu mè xong, rồi thôi|O O O O O O O O O O O O
+list.check|này, giúp mình cái này với, đánh dấu mè xong, rồi thôi|O O O O O O O O WHAT O O O
 list.remove|hổm rày quên hoài khỏi mua ngày càng á|O O O O O O WHAT WHAT O
 list.remove|đằng nào cũng nhắn rồi thì không cần rất nữa ạ|O O O O O O O O WHAT O O
 list.show|nhà đag thiếu gì thế|O O O O O
@@ -182,7 +182,7 @@ med.add|đơn thuốc dài dằng dặc mà mình không nhớ nổi, ghi đơn 
 med.taken|ê đã ăn mấy cái, uống rùi nhé|O O O O O O O O
 med.taken|mình đang ăn kiêng để giảm cân, cữ chiều xong rồi, mà thôi cứ thế đi|O O O O O O O O WHEN O O O O O O O
 med.skip|trời ơi tui quên ra cách giải hôm qua|O O O O WHAT WHAT WHAT O O
-med.query|đã dính chấn thương cn mấy viên z|WHAT WHAT WHAT WHAT O O O O
+med.query|đã dính chấn thương cn mấy viên z|O O O WHAT O O O O
 med.query|xin lỗi bot trả lời giúp mình mấy giờ uống chúng tôi là|O O O O O O O O O O WHAT WHAT WHAT
 health.weight|hôm nay t nặng 61 ký đi mà|O O O O AMOUNT O O O
 health.weight|bot ơi mình muốn nhờ bạn ghi cân nặng 72kg|O O O O O O O O O O
@@ -217,14 +217,14 @@ rent.set|bồ ơi điện tính 3.800 một ký giùm tui|O O O O MONEY O O O O
 rent.meter|chủ nhà vừa xuống chốt điện số mới là 5612 à mà ghi lại giúp mình|O O O O O O O O O AMOUNT O O O O O O
 rent.split|chia tiền điện nước|O O O O
 rent.query|từ đầu tháng, xem tiền phòng luôn|WHEN WHEN WHEN O O O O
-team.assign|remind chú nghĩa tom đi bộ nhanh 8h sáng thứ 5|O WHO WHO WHAT WHAT WHAT WHAT WHEN WHEN WHEN WHEN
+team.assign|remind chú nghĩa tom đi bộ nhanh 8h sáng thứ 5|O WHO WHO WHAT WHAT WHAT O WHEN WHEN WHEN WHEN
 team.assign|hồi nãy định nói mà nhắc bà Công muốn tom 2 tiếng nữa hộ mình cái|O O O O O O WHO WHO WHAT WHAT WHEN WHEN WHEN O O O
 team.progress|sếp hỏi mà mình không biết trả lời sao, còn việc nào chưa ai nhận vậy|O O O O O O O O O O O O O O O O
 team.done|bạn ơi bạn ghi nhận giúp mình là việc của mình xong rồi được không|O O O O O O O O O O O O O O O
 poll.create|không biết có tạo vote phòng tập thể hình được không nhỉ|O O O O O WHAT WHAT WHAT WHAT O O O
 poll.vote|hắn là một vé cô ấy đến nghe|O O O O WHAT WHAT WHAT O
 poll.close|mèn ơi mỗi bên mấy phiếu vậy ta|O O O O O O O O
-fund.create|bot ơi cả nhóm thống nhất anh ấy bị bạn mỗi người góp hai trăm năm mươi nghìn mở quỹ giúp ờ thì mình|O O O O O O WHAT WHAT WHAT WHAT O O O MONEY MONEY MONEY MONEY MONEY O O O O O O
+fund.create|bot ơi cả nhóm thống nhất anh ấy bị bạn mỗi người góp hai trăm năm mươi nghìn mở quỹ giúp ờ thì mình|O O O O O WHAT WHAT WHAT WHAT WHAT O O O MONEY MONEY MONEY MONEY MONEY O O O O O O
 fund.paid|ghi chị Tùng đóng quỹ 400k|O WHO WHO O O MONEY
 fund.query|b ơi nhak mấy ng ch đóng quỹ|O O O O O O O O
 link.digest|khi đên tóm tắt|WHAT WHAT O O
@@ -290,7 +290,7 @@ remind.nag|ê nhắc nhiều lần nghen|O O O O O
 debt.query|mượn hôm mô rứa|O O O O
 debt.owe|ui chao mà tui chưa đưa tiền cho chị Vũ|O O O O O O O O WHO WHO
 car.query|răng mà tới hạn chưa rứa hỉ|O O O O O O O
-weather.temp|răng mà cuối tuần có đỡ hơn không hả bot|O O O O O O O O O O
+weather.temp|răng mà cuối tuần có đỡ hơn không hả bot|O O WHEN WHEN O O O O O O
 link.digest|ê bot tóm tắt tin số 2 pls|O O O O O O O O
 link.digest|uii đọc kỹ tin đó cko mik nhaaa|O O O O O O O O
 remind.nag|nhak tới khi mình làm xong nhoa nhé|O O O O O O O O

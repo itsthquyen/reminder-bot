@@ -7,6 +7,7 @@ import vn.botnhacviec.feature.constants.ItemWordPatterns;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.AbsorbGuardService;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
@@ -35,8 +36,10 @@ public class JournalHandlerImpl implements FeatureHandler {
     private final JournalReader reader;
     private final FeatureContextService contexts;
     private final WhenReader when;
+    private final AbsorbGuardService guard;
 
-    public JournalHandlerImpl(JournalService journal, JournalReader reader, FeatureContextService contexts, WhenReader when) {
+    public JournalHandlerImpl(JournalService journal, JournalReader reader, FeatureContextService contexts, WhenReader when, AbsorbGuardService guard) {
+        this.guard = guard;
         this.journal = journal;
         this.reader = reader;
         this.contexts = contexts;
@@ -151,7 +154,7 @@ public class JournalHandlerImpl implements FeatureHandler {
             open(message, JournalConstants.WROTE_STEP, day);
             return Optional.of(FeatureResult.of("JOURNAL_ADD").with("mood", SCORE.matcher(said).matches() ? mood.get() : null).say(JournalMessages.MOOD_ONLY.formatted(JournalReaderImpl.name(day), mood.get())));
         }
-        boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches() || MoneyWordsReader.first(message.text()).isPresent();
+        boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches() || MoneyWordsReader.first(message.text()).isPresent() || guard.isOrder(kind(), message.text());
         return business ? Optional.empty() : Optional.of(add(message, day, message.raw().strip()));
     }
 

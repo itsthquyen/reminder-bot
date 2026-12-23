@@ -11,6 +11,7 @@ import vn.botnhacviec.feature.dto.FeatureActed;
 import vn.botnhacviec.feature.dto.FeatureFailed;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.AbsorbGuardService;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
 import vn.botnhacviec.feature.service.FeatureRouterService;
@@ -31,14 +32,16 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
     private final FeatureContextService contexts;
     private final TimeProvider time;
     private final ApplicationEventPublisher events;
+    private final AbsorbGuardService guard;
 
     public FeatureRouterServiceImpl(List<FeatureHandler> handlers, FeatureContextService contexts, TimeProvider time,
-                                    ApplicationEventPublisher events, @Value("${app.features.disabled:}") Set<String> disabled) {
+                                    ApplicationEventPublisher events, AbsorbGuardService guard, @Value("${app.features.disabled:}") Set<String> disabled) {
         this.handlers = handlers.stream().filter(h -> !disabled.contains(h.kind().key()))
                 .sorted(Comparator.comparing(FeatureHandler::kind)).toList();
         this.contexts = contexts;
         this.time = time;
         this.events = events;
+        this.guard = guard;
     }
 
     @Override
@@ -56,7 +59,7 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
             var result = attempt(handler, () -> handler.handle(message));
             if (result.isPresent()) return announce(message, result.get());
         }
-        if (talking.isPresent()) for (var handler : handlers) {
+        if (talking.isPresent() && !guard.isOrder(talking.get().kind(), text)) for (var handler : handlers) {
             if (handler.kind() != talking.get().kind()) continue;
             var result = attempt(handler, () -> handler.absorb(message, talking.get()));
             if (result.isPresent()) return announce(message, result.get());

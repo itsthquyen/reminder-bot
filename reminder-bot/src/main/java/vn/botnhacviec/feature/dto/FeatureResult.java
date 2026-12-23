@@ -16,6 +16,9 @@ import java.util.Map;
  */
 public record FeatureResult(String action, Map<String, String> fields, OutgoingMessage reply, String command, byte[] image) {
 
+    /** Bộ đoán đã đổi câu của người dùng thành câu chuẩn: đọc lại từ đầu như người dùng vừa nhắn câu đó. */
+    public static final String GUESS_RUN = "GUESS_RUN";
+
     public static FeatureResult of(String action) {
         return new FeatureResult(action, new LinkedHashMap<>(), null, null, null);
     }

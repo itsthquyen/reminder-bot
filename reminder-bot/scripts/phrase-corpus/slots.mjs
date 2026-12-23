@@ -25,7 +25,9 @@ const KIND = {nguoi: 'WHO', khi: 'WHEN', ngay: 'WHEN', ky: 'WHEN', tuan: 'WHEN',
     truoc: 'AMOUNT', phut: 'AMOUNT', kg: 'AMOUNT', ha: 'AMOUNT', km: 'AMOUNT', coc: 'AMOUNT', lieu: 'AMOUNT', stk: 'AMOUNT', sodien: 'AMOUNT', sonuoc: 'AMOUNT', sotinh: 'AMOUNT', nhietdo: 'AMOUNT', ca: 'AMOUNT'}
 const FIRST_MARK = 0xE001, CLOSE = '\uE000'
 const mark = name => String.fromCharCode(FIRST_MARK + PARTS_OF_SPEECH.indexOf(KIND[name] ?? 'WHAT'))
-const unmark = s => s.replace(/[\uE000-\uE00F]/g, '')
+/** Đánh dấu theo loại, cho bộ câu của 30 tính năng. */
+export const marked = (kind, text) => text && String.fromCharCode(FIRST_MARK + PARTS_OF_SPEECH.indexOf(kind)) + text + CLOSE
+export const unmark = s => s.replace(/[\uE000-\uE00F]/g, '')
 
 export class Slots {
     constructor(lines, problems) {

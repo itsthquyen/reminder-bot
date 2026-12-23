@@ -5,6 +5,16 @@ import java.util.regex.Pattern;
 
 public final class PhraseGuessPatterns {
 
+    /** Việc chỉ để xem, chắc thì làm luôn không cần bấm. */
+    public static final Pattern VIEW_ACTION = Pattern.compile(".*(?:QUERY|LIST|REPORT|STATUS|HELP|SHOW|STOCK|HISTORY|COMPARE|EXPLAIN|BALANCE|DAILY|LARGEST|CHART|COST)");
+    /** Câu là nội dung để ghi, không phải ra lệnh. */
+    public static final Pattern CONTENT_ACTION = Pattern.compile("other|(?!NOTE_).*_(?:ADD|APPEND)");
+
+    /** Con số viết sẵn trong câu chuẩn, ví dụ “70% thì báo mình”. */
+    public static final Pattern LITERAL_NUMBER = Pattern.compile("[0-9]+(?:[.,][0-9]+)*");
+    /** Chỗ trống trong câu chuẩn của tính năng: {WHO}, {WHAT2}. */
+    public static final Pattern FEATURE_PLACE = Pattern.compile("\\{([A-Z]+)(\\d?)}");
+
     /** Con số thay bằng # để không học thuộc số. Bốn mẫu đầu phải giống hệt scripts/intent-model/model.mjs. */
     public static final Pattern NUMBER = Pattern.compile("[0-9]+[0-9.,:/hk%]*");
     public static final Pattern NOT_LETTER = Pattern.compile("[^\\p{L}#\\s]");
