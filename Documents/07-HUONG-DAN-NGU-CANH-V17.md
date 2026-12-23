@@ -61,14 +61,14 @@ Với giao dịch chưa liên kết có thể nói “khoản này là hôm qua�
 
 ## 5. Phạm vi đã kiểm chứng và giới hạn
 
-- [Bộ câu tiếng Việt](reminder-bot/src/test/resources/corpus/) gồm 480 hội thoại phát triển và 120 hội thoại đánh giá tách theo mẫu. Đây là câu tự tạo theo khuôn. Bộ kiểm thử so sánh các trường đã gắn nhãn và dữ liệu lưu, chưa đo độ chính xác trên người dùng thật.
-- [Bộ kiểm thử luồng](reminder-bot/src/test/java/vn/botnhacviec/) có thêm ma trận 300 hội thoại. Hai bộ được chạy bên trong JUnit nên không cộng số hội thoại vào tổng số bài JUnit.
+- [Bộ câu tiếng Việt](../reminder-bot/src/test/resources/corpus/) gồm 480 hội thoại phát triển và 120 hội thoại đánh giá tách theo mẫu. Đây là câu tự tạo theo khuôn. Bộ kiểm thử so sánh các trường đã gắn nhãn và dữ liệu lưu, chưa đo độ chính xác trên người dùng thật.
+- [Bộ kiểm thử luồng](../reminder-bot/src/test/java/vn/botnhacviec/) có thêm ma trận 300 hội thoại. Hai bộ được chạy bên trong JUnit nên không cộng số hội thoại vào tổng số bài JUnit.
 - Đã kiểm tra H2, PostgreSQL 17, web trên màn hình rộng và hẹp, gửi lại tin, sửa lệch phiên bản, trả nợ đồng thời, hoàn tác, phân quyền và khôi phục sau khởi động. Telegram và Zalo dùng adapter giả trong kiểm thử. Không nhắn thử thay người dùng.
 - Hạn chế còn lại gồm hoàn tiền cho từng phần của hóa đơn đã tách, sổ ví nhiều tài khoản, phân bổ tự động phần ứng hộ theo từng người, ngoại lệ cho một lần lặp ở xa và suy luận AI cho giao dịch. AI vẫn là tùy chọn cho hỏi đáp và ảnh. Không huấn luyện mô hình mới hay lấy tin nhắn thật làm dữ liệu.
 - Bot không tự hiểu mọi cách viết mơ hồ. Với thông tin tài chính, kiểm tra người, chiều, số tiền và ngày trên biên nhận. Không gửi mã OTP, PIN, mật khẩu hoặc ảnh giấy tờ nhạy cảm vào dịch vụ AI.
 
 ## 6. Vận hành
 
-- Đọc [hướng dẫn dự án](reminder-bot/README.md) để chạy lại từ mã nguồn bằng JDK 25. Kiểm tra /actuator/health và /actuator/health/readiness sau khi khởi động. Chỉ nên chạy một tiến trình polling cho cùng bot.
+- Đọc [hướng dẫn dự án](../reminder-bot/README.md) để chạy lại từ mã nguồn bằng JDK 25. Kiểm tra /actuator/health và /actuator/health/readiness sau khi khởi động. Chỉ nên chạy một tiến trình polling cho cùng bot.
 - Nếu phát hiện sai số dư, dùng APP_FINANCE_READ_ONLY=true để dừng ghi tài chính khi khởi động lại. Để thử theo nhóm nhỏ, APP_FINANCE_WRITERS nhận danh sách ID người dùng nội bộ cách nhau bằng dấu phẩy. Khi cả hai cùng cấu hình, chế độ chỉ đọc ưu tiên.
 - Khi bảo trì H2, dừng đúng quy trình, đợi Hikari đóng kết nối rồi sao lưu cả cơ sở dữ liệu và khóa mã hóa. Không chạy phiên bản xử lý nợ cũ trên schema mới. Đối soát phát sinh sau thời điểm sao lưu trước mọi quyết định khôi phục.

@@ -60,36 +60,36 @@ Phần dưới là kế hoạch lúc ban đầu, trước khi viết code. Kết
 
 | # | Tính năng | Đoạn | Tình huống tự soạn | Câu nối là câu thật | Chen câu thật vào giữa | Cất riêng |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | [Nhắc dai](reminder-bot/src/test/resources/corpus/features/01-nhac-dai.psv) | 1.100 | 47 | 250 | 200 | 210 |
-| 2 | [Thời khóa biểu, ca làm](reminder-bot/src/test/resources/corpus/features/02-thoi-khoa-bieu.psv) | 1.100 | 48 | 250 | 200 | 236 |
-| 3 | [Nhắc theo thời tiết](reminder-bot/src/test/resources/corpus/features/03-nhac-theo-thoi-tiet.psv) | 1.100 | 41 | 250 | 200 | 228 |
-| 4 | [Nối lịch điện thoại](reminder-bot/src/test/resources/corpus/features/04-lich-dien-thoai.psv) | 1.100 | 47 | 250 | 200 | 226 |
-| 5 | [Xe cộ](reminder-bot/src/test/resources/corpus/features/05-xe-co.psv) | 1.100 | 44 | 250 | 200 | 214 |
-| 6 | [Đếm giờ tập trung](reminder-bot/src/test/resources/corpus/features/06-dem-gio-tap-trung.psv) | 1.100 | 46 | 250 | 200 | 217 |
-| 7 | [Báo hạn mức và tổng kết tuần](reminder-bot/src/test/resources/corpus/features/07-bao-han-muc.psv) | 1.100 | 46 | 250 | 200 | 195 |
-| 8 | [Mã QR chuyển khoản](reminder-bot/src/test/resources/corpus/features/08-ma-qr.psv) | 1.100 | 46 | 191 | 200 | 215 |
-| 9 | [Nhập sao kê ngân hàng](reminder-bot/src/test/resources/corpus/features/09-nhap-sao-ke.psv) | 1.100 | 48 | 238 | 200 | 183 |
-| 10 | [Hôm nay tiêu được bao nhiêu](reminder-bot/src/test/resources/corpus/features/10-hom-nay-tieu-duoc-bao-nhieu.psv) | 1.100 | 48 | 233 | 200 | 226 |
-| 11 | [Báo chi bất thường](reminder-bot/src/test/resources/corpus/features/11-chi-bat-thuong.psv) | 1.100 | 50 | 250 | 200 | 244 |
-| 12 | [Ví chung](reminder-bot/src/test/resources/corpus/features/12-vi-chung.psv) | 1.100 | 52 | 250 | 200 | 213 |
-| 13 | [Tiền trọ](reminder-bot/src/test/resources/corpus/features/13-tien-tro.psv) | 1.100 | 47 | 250 | 200 | 215 |
-| 14 | [Tự ghi giao dịch ngân hàng](reminder-bot/src/test/resources/corpus/features/14-ngan-hang-tu-dong.psv) | 1.100 | 49 | 250 | 200 | 214 |
-| 15 | [Theo dõi thuốc](reminder-bot/src/test/resources/corpus/features/15-theo-doi-thuoc.psv) | 1.100 | 49 | 250 | 200 | 240 |
-| 16 | [Cân nặng, huyết áp, nước uống](reminder-bot/src/test/resources/corpus/features/16-chi-so-suc-khoe.psv) | 1.100 | 46 | 250 | 200 | 221 |
-| 17 | [Nhật ký tối](reminder-bot/src/test/resources/corpus/features/17-nhat-ky.psv) | 1.100 | 46 | 250 | 200 | 215 |
-| 18 | [Danh sách đi chợ](reminder-bot/src/test/resources/corpus/features/18-di-cho.psv) | 1.100 | 51 | 250 | 200 | 216 |
-| 19 | [Danh sách chung](reminder-bot/src/test/resources/corpus/features/19-danh-sach-chung.psv) | 1.100 | 44 | 250 | 200 | 212 |
-| 20 | [Nhớ chỗ để đồ](reminder-bot/src/test/resources/corpus/features/20-nho-cho-de-do.psv) | 1.100 | 39 | 203 | 200 | 222 |
-| 21 | [Thẻ ôn bài](reminder-bot/src/test/resources/corpus/features/21-the-on-bai.psv) | 1.100 | 48 | 250 | 200 | 216 |
-| 22 | [Giá vàng, tỷ giá, giá xăng](reminder-bot/src/test/resources/corpus/features/22-gia-vang-ty-gia.psv) | 1.100 | 45 | 250 | 200 | 213 |
-| 23 | [Cảnh báo sắp mưa](reminder-bot/src/test/resources/corpus/features/23-canh-bao-mua.psv) | 1.100 | 47 | 250 | 200 | 206 |
-| 24 | [Tóm tắt đường link](reminder-bot/src/test/resources/corpus/features/24-tom-tat-link.psv) | 1.100 | 44 | 250 | 200 | 237 |
-| 25 | [Soạn tin hộ](reminder-bot/src/test/resources/corpus/features/25-soan-tin.psv) | 1.100 | 47 | 250 | 200 | 211 |
-| 26 | [Bình chọn trong nhóm](reminder-bot/src/test/resources/corpus/features/26-binh-chon.psv) | 1.100 | 43 | 239 | 200 | 250 |
-| 27 | [Quỹ nhóm](reminder-bot/src/test/resources/corpus/features/27-quy-nhom.psv) | 1.100 | 48 | 250 | 200 | 208 |
-| 28 | [Cài web như ứng dụng](reminder-bot/src/test/resources/corpus/features/28-cai-web.psv) | 1.100 | 49 | 250 | 200 | 226 |
-| 29 | [Bot trả lời bằng giọng nói](reminder-bot/src/test/resources/corpus/features/29-tra-loi-bang-giong-noi.psv) | 1.100 | 47 | 250 | 200 | 214 |
-| 30 | [AI cho câu khó](reminder-bot/src/test/resources/corpus/features/30-ai-cau-kho.psv) | 1.100 | 50 | 250 | 200 | 218 |
+| 1 | [Nhắc dai](../reminder-bot/src/test/resources/corpus/features/01-nhac-dai.psv) | 1.100 | 47 | 250 | 200 | 210 |
+| 2 | [Thời khóa biểu, ca làm](../reminder-bot/src/test/resources/corpus/features/02-thoi-khoa-bieu.psv) | 1.100 | 48 | 250 | 200 | 236 |
+| 3 | [Nhắc theo thời tiết](../reminder-bot/src/test/resources/corpus/features/03-nhac-theo-thoi-tiet.psv) | 1.100 | 41 | 250 | 200 | 228 |
+| 4 | [Nối lịch điện thoại](../reminder-bot/src/test/resources/corpus/features/04-lich-dien-thoai.psv) | 1.100 | 47 | 250 | 200 | 226 |
+| 5 | [Xe cộ](../reminder-bot/src/test/resources/corpus/features/05-xe-co.psv) | 1.100 | 44 | 250 | 200 | 214 |
+| 6 | [Đếm giờ tập trung](../reminder-bot/src/test/resources/corpus/features/06-dem-gio-tap-trung.psv) | 1.100 | 46 | 250 | 200 | 217 |
+| 7 | [Báo hạn mức và tổng kết tuần](../reminder-bot/src/test/resources/corpus/features/07-bao-han-muc.psv) | 1.100 | 46 | 250 | 200 | 195 |
+| 8 | [Mã QR chuyển khoản](../reminder-bot/src/test/resources/corpus/features/08-ma-qr.psv) | 1.100 | 46 | 191 | 200 | 215 |
+| 9 | [Nhập sao kê ngân hàng](../reminder-bot/src/test/resources/corpus/features/09-nhap-sao-ke.psv) | 1.100 | 48 | 238 | 200 | 183 |
+| 10 | [Hôm nay tiêu được bao nhiêu](../reminder-bot/src/test/resources/corpus/features/10-hom-nay-tieu-duoc-bao-nhieu.psv) | 1.100 | 48 | 233 | 200 | 226 |
+| 11 | [Báo chi bất thường](../reminder-bot/src/test/resources/corpus/features/11-chi-bat-thuong.psv) | 1.100 | 50 | 250 | 200 | 244 |
+| 12 | [Ví chung](../reminder-bot/src/test/resources/corpus/features/12-vi-chung.psv) | 1.100 | 52 | 250 | 200 | 213 |
+| 13 | [Tiền trọ](../reminder-bot/src/test/resources/corpus/features/13-tien-tro.psv) | 1.100 | 47 | 250 | 200 | 215 |
+| 14 | [Tự ghi giao dịch ngân hàng](../reminder-bot/src/test/resources/corpus/features/14-ngan-hang-tu-dong.psv) | 1.100 | 49 | 250 | 200 | 214 |
+| 15 | [Theo dõi thuốc](../reminder-bot/src/test/resources/corpus/features/15-theo-doi-thuoc.psv) | 1.100 | 49 | 250 | 200 | 240 |
+| 16 | [Cân nặng, huyết áp, nước uống](../reminder-bot/src/test/resources/corpus/features/16-chi-so-suc-khoe.psv) | 1.100 | 46 | 250 | 200 | 221 |
+| 17 | [Nhật ký tối](../reminder-bot/src/test/resources/corpus/features/17-nhat-ky.psv) | 1.100 | 46 | 250 | 200 | 215 |
+| 18 | [Danh sách đi chợ](../reminder-bot/src/test/resources/corpus/features/18-di-cho.psv) | 1.100 | 51 | 250 | 200 | 216 |
+| 19 | [Danh sách chung](../reminder-bot/src/test/resources/corpus/features/19-danh-sach-chung.psv) | 1.100 | 44 | 250 | 200 | 212 |
+| 20 | [Nhớ chỗ để đồ](../reminder-bot/src/test/resources/corpus/features/20-nho-cho-de-do.psv) | 1.100 | 39 | 203 | 200 | 222 |
+| 21 | [Thẻ ôn bài](../reminder-bot/src/test/resources/corpus/features/21-the-on-bai.psv) | 1.100 | 48 | 250 | 200 | 216 |
+| 22 | [Giá vàng, tỷ giá, giá xăng](../reminder-bot/src/test/resources/corpus/features/22-gia-vang-ty-gia.psv) | 1.100 | 45 | 250 | 200 | 213 |
+| 23 | [Cảnh báo sắp mưa](../reminder-bot/src/test/resources/corpus/features/23-canh-bao-mua.psv) | 1.100 | 47 | 250 | 200 | 206 |
+| 24 | [Tóm tắt đường link](../reminder-bot/src/test/resources/corpus/features/24-tom-tat-link.psv) | 1.100 | 44 | 250 | 200 | 237 |
+| 25 | [Soạn tin hộ](../reminder-bot/src/test/resources/corpus/features/25-soan-tin.psv) | 1.100 | 47 | 250 | 200 | 211 |
+| 26 | [Bình chọn trong nhóm](../reminder-bot/src/test/resources/corpus/features/26-binh-chon.psv) | 1.100 | 43 | 239 | 200 | 250 |
+| 27 | [Quỹ nhóm](../reminder-bot/src/test/resources/corpus/features/27-quy-nhom.psv) | 1.100 | 48 | 250 | 200 | 208 |
+| 28 | [Cài web như ứng dụng](../reminder-bot/src/test/resources/corpus/features/28-cai-web.psv) | 1.100 | 49 | 250 | 200 | 226 |
+| 29 | [Bot trả lời bằng giọng nói](../reminder-bot/src/test/resources/corpus/features/29-tra-loi-bang-giong-noi.psv) | 1.100 | 47 | 250 | 200 | 214 |
+| 30 | [AI cho câu khó](../reminder-bot/src/test/resources/corpus/features/30-ai-cau-kho.psv) | 1.100 | 50 | 250 | 200 | 218 |
 | | **Tổng** | **33.000** | **1.402** | **7.354** | **6.000** | **6.561** |
 
 **Ba loại đoạn**
@@ -122,7 +122,7 @@ Dấu `~` ở đầu lượt là bot hoặc hệ thống báo, ví dụ tới gi
 | [SMS tiếng Việt](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset) | Tin OTP, ngân hàng, quảng cáo | CC BY 4.0 | Mã QR, sao kê, ngân hàng |
 | [VietMed](https://huggingface.co/datasets/leduckhai/VietMed) | Lời nói thật trong y tế | MIT | Thuốc, chỉ số sức khỏe |
 
-Ghi công đầy đủ ở [NGUON.md](reminder-bot/src/test/resources/corpus/features/NGUON.md).
+Ghi công đầy đủ ở [NGUON.md](../reminder-bot/src/test/resources/corpus/features/NGUON.md).
 
 **Đã xem nhưng không dùng**
 

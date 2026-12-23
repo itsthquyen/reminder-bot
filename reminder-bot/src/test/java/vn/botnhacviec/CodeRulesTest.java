@@ -49,7 +49,7 @@ class CodeRulesTest {
             int limit = allowed.getOrDefault(key, 0);
             if (count > limit) worse.add(key + ": " + count + " chỗ, chỉ được " + limit);
         });
-        assertThat(worse).as("Mã mới phạm quy tắc trong 16-KE-HOACH-REFACTOR.md, mục 5").isEmpty();
+        assertThat(worse).as("Mã mới phạm quy tắc trong Documents/16-KE-HOACH-REFACTOR.md, mục 5").isEmpty();
     }
 
     private void check(Path file) throws IOException {

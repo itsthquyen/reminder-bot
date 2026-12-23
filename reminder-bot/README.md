@@ -10,7 +10,7 @@
 **Trước khi mở cho nhiều người dùng**, xem [hướng dẫn triển khai và khôi phục](DEPLOY.md). Trang quản trị mặc định tắt. Nhắn `/id`, cấu hình `APP_ADMIN_TELEGRAM_IDS` và đặt PIN trong Cài đặt. Trang chính sách đặt ở `/privacy.html`.
 
 Trong chat riêng, hãy yêu cầu rõ khi muốn đặt lịch, ví dụ *“nhắc tôi mai 8h nộp bài”*. Chỉ nêu ngày hoặc giờ sẽ không tạo lịch.
-Chạy trên **Telegram** (chat riêng + nhóm) và **Zalo OA**; kiến trúc sẵn sàng thêm Messenger (xem `../01-KE-HOACH-CHI-TIET.md`).
+Chạy trên **Telegram** (chat riêng + nhóm) và **Zalo OA**; kiến trúc sẵn sàng thêm Messenger (xem `../Documents/01-KE-HOACH-CHI-TIET.md`).
 
 **Công nghệ:** Java 25 · Spring Boot 4.2 · Spring Data JPA · Flyway · PostgreSQL (server) / H2 (máy cá nhân) · Docker
 
@@ -390,7 +390,7 @@ $env:TEST_DB_URL="jdbc:postgresql://localhost:55432/botnhacviec"; $env:TEST_DB_U
 
 ## 4. Đưa lên server (VPS + domain)
 
-Cần: VPS Ubuntu (2GB RAM), domain trỏ về IP VPS (vd `bot.tenmien.com`), Docker. Chi tiết: `../02-HUONG-DAN-CAU-HINH.md` mục 4–5.
+Cần: VPS Ubuntu (2GB RAM), domain trỏ về IP VPS (vd `bot.tenmien.com`), Docker. Chi tiết: `../Documents/02-HUONG-DAN-CAU-HINH.md` mục 4–5.
 
 1. Copy thư mục `reminder-bot` lên VPS, tạo `.env`:
    ```dotenv
@@ -418,7 +418,7 @@ Cần: VPS Ubuntu (2GB RAM), domain trỏ về IP VPS (vd `bot.tenmien.com`), Do
 Không có domain? Dùng `TELEGRAM_MODE=polling` và chỉ chạy `docker compose up -d --build db app`.
 
 ### Bật Zalo OA (cần domain HTTPS)
-1. Làm theo `../02-HUONG-DAN-CAU-HINH.md` mục 3.B: tạo OA, tạo App, liên kết OA, xác minh domain.
+1. Làm theo `../Documents/02-HUONG-DAN-CAU-HINH.md` mục 3.B: tạo OA, tạo App, liên kết OA, xác minh domain.
 2. Trong cấu hình App Zalo:
    - Callback URL (OAuth): `https://bot.tenmien.com/zalo/oauth/callback`
    - Webhook URL: `https://bot.tenmien.com/webhook/zalo`, bật sự kiện *người dùng gửi tin nhắn văn bản* và *quan tâm OA*

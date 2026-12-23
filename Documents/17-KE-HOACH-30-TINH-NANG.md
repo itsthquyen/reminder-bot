@@ -5,7 +5,7 @@
 
 ## 0. Tiến độ, 23/12/2026
 
-Cả 30 tính năng đã có code và test, nằm trên nhánh `develop` ở máy. **Chưa đưa lên GitHub và VPS.** Điểm hiểu câu của từng món ở [file 18, mục 0](18-KE-HOACH-TRAIN-30-TINH-NANG.md).
+Cả 30 tính năng đã có code và test. **Đã lên GitHub (nhánh `develop`) và đang chạy trên VPS từ 14:01 ngày 23/12/2026.** Điểm hiểu câu của từng món ở [file 18, mục 0](18-KE-HOACH-TRAIN-30-TINH-NANG.md).
 
 **Đang tắt, chờ bạn quyết**
 
@@ -27,7 +27,7 @@ Cả 30 tính năng đã có code và test, nằm trên nhánh `develop` ở má
 **Chưa kiểm được trên máy này**
 
 - Telegram, Zalo và điện thoại thật; ứng dụng ngân hàng quét mã QR; file sao kê thật; SePay, AI và giọng đọc thật.
-- Cơ sở dữ liệu PostgreSQL. Máy này chỉ có H2, mà VPS dùng PostgreSQL. **Phải chạy thử các file V29 đến V36 trên một bản sao trước khi đưa lên VPS.**
+- Cơ sở dữ liệu PostgreSQL, vì máy này chỉ có H2. Các file V28 đến V36 đã chạy xong trên PostgreSQL ở VPS ngày 23/12/2026. **Lần sau có file mới thì chạy thử trên một bản sao trước khi đưa lên.**
 
 **Dữ liệu cá nhân:** mọi bảng mới đều tải về được, xóa sạch khi xóa tài khoản và đi theo khi gộp Telegram với Zalo. `PersonalDataCoverageTest` báo lỗi nếu sau này có bảng mới bị quên. Trong ví chung và quỹ nhóm, số tiền được giữ cho người còn lại, tên người đã xóa được thay đi.
 
