@@ -1,0 +1,144 @@
+#13
+@0
+RENT_SET: [tiền|giá] điện {dien1} [một số|một ký] / nước [tính|] {nuoc1} mỗi người / [mạng|wifi] {nho1} một tháng / rác {nho1} / gửi xe {nho1} / phòng có [3|4] người / dịch vụ {nho1} mỗi tháng / điện nhà nước, {dien1} / đóng tiền ngày 5 hàng tháng / thêm phí thang máy {nho1} / nước khoán {nuoc1}
+RENT_READING: số [điện|công tơ] ban đầu {so1} / lúc dọn vào điện {so1} / chỉ số cũ {so1}
+@1
+RENT_READING: [công tơ|đồng hồ điện] [chỉ|đang] {so1} / điện mới {so1} / tháng này {so1} số / chủ nhà ghi {so1} / nước 52 / vừa chốt điện {so1} / số nước 48
+RENT_CALCULATE: [tính|cộng] tiền phòng [đi|giúp] / hết bao nhiêu vậy / tháng này phải đóng mấy / tổng cộng bao nhiêu / tính ra coi
+RENT_SPLIT: [chia|tính] [đều|theo đầu người] / một đứa mấy tiền / chia cho 4 người / {ten1} ở có 10 ngày thôi / {ten1} đi vắng cả tháng, khỏi tính / {ten1} dọn vào giữa tháng / {ten1} dùng máy lạnh nên trả thêm / chia ra mỗi đứa bao nhiêu / ai trả bao nhiêu
+RENT_CREATE_DEBTS: [ghi|lưu] nợ cho [mấy đứa|từng đứa] / đưa vào sổ nợ luôn / ghi mỗi người nợ mình
+QR_CREATE: làm mã cho {ten1} quét / gửi QR cho {ten1} trả
+RENT_PAID: {ten1} [đóng|trả|gửi] rồi / mình trả chủ nhà rồi / {ten1} mới chuyển tiền phòng / đóng tiền nhà xong rồi / {ten1} với {ten2} đưa đủ rồi
+RENT_COMPARE: [hơn|tăng] tháng trước bao nhiêu / sao mắc thế / tháng này nhiều hơn à / điện tăng mấy số
+RENT_SHARE: [gửi|chia sẻ] cho mấy đứa xem / cho cái bảng để dán nhóm / đưa bảng tính cho {ten1}
+@2
+RENT_QUERY: tháng [trước|này] [điện|nước] bao nhiêu / tiền nhà tháng rồi mấy / ai chưa đưa tiền / điện dùng mấy số / ba tháng gần đây hết bao nhiêu / hôm nào đóng tiền nhà / {ten1} đưa chưa / năm nay tiền trọ tổng bao nhiêu
+RENT_SET: [báo|nhắc] trước ngày đóng tiền / mùng 5 nhắc đóng tiền nhà / tăng giá phòng lên {gia1} / đổi giá điện {dien1} / tới ngày nhắc mình ghi số điện
+RENT_READING: số tháng trước ghi sai, {so2} / sửa điện thành {so2} / nhập nhầm, {so2} mới đúng
+@3
+NONE: phòng tập đông quá / hàng xóm hát karaoke cả đêm / nước mắt chảy hoài / điện ảnh Việt dạo này hay
+EXPENSE_ADD: mua bóng đèn {nho1} / thay vòi nước {nho1} / đặt phòng Đà Lạt {tien1}
+#14
+@0
+BANK_EVENT_ACCEPT: [cho|xếp] vào {nhom1} / tiền {nhom1} đó / là {nhom1} / ghi {nhom1} đi / đúng rồi, {nhom1} / ừ ghi đi
+BANK_EVENT_SKIP: [khỏi|đừng] ghi / không cần ghi / ghi tay rồi / trùng rồi, bỏ / kệ khoản này
+BANK_EVENT_AS_DEBT: [mua|trả] hộ {ten1} đó / {ten1} nhờ mua, ghi nợ nó / tiền này {ten1} phải trả lại / cho {ten1} mượn đó
+BANK_EVENT_AS_TRANSFER: [chuyển|đẩy] sang tài khoản khác của mình / tiền mình chuyển qua lại thôi / nạp Momo thôi / rút tiền mặt đó
+BANK_EVENT_EXPLAIN: [cái|khoản] này là gì / mua ở đâu vậy / lúc mấy giờ / sao mình không nhớ / nội dung ghi gì
+BANK_HELP: không phải mình mua / có người xài thẻ mình / bị trừ oan / thẻ bị quẹt trộm rồi
+BANK_EVENT_LATER: [lát|chút] mình xem / đang bận, để sau / giữ đó đã / tối duyệt
+BANK_EVENT_SPLIT: [chia ba|chia đôi] [với|cùng] {ten1} / {ten1} chịu một nửa / {ten1} với mình mỗi người một nửa
+EXPENSE_CATEGORY: {nhom1} >> [đổi|sửa] thành {nhom2} / {nhom1} >> nhầm, {nhom2}
+BANK_EVENT_PENDING: [còn|có] khoản nào chờ không / mấy cái chưa ghi đâu / xem khoản đang chờ / duyệt mấy khoản còn lại
+@1
+BANK_EVENT_AS_DEBT_PAYMENT: [tiền|cái đó] nó trả mình / {ten1} trả nợ đấy / trừ vào nợ của {ten1} / nó trả lại tiền mượn
+BANK_EVENT_ACCEPT: [tiền lương|tiền bán hàng|tiền thưởng] đó / ghi thu đi / tiền làm thêm
+BANK_EVENT_SKIP: không cần ghi khoản này / bỏ đi, tiền của người khác
+BANK_EVENT_AS_REFUND: [shop|họ] hoàn tiền / trả hàng nên họ gửi lại / tiền hoàn đơn / hoàn vé máy bay
+BANK_EVENT_EXPLAIN: ai chuyển vậy / tiền gì đây / nội dung là gì
+DEBT_QUERY: {ten1} còn thiếu mình không / vậy {ten1} còn nợ mấy
+@2
+BANK_HELP: [có|liệu có] lộ thông tin không / nối kiểu gì / phải trả tiền không / bot thấy được gì trong tài khoản / cần đưa mật khẩu không / ngân hàng nào nối được / mất bao lâu
+BANK_DISCONNECT: [ngắt|gỡ] kết nối >> [đồng ý|ừ] / ngưng theo dõi ngân hàng >> ừ ngắt đi
+BANK_SET: [chỉ|] báo khoản trên 100k [thôi|] / tiền vào khỏi báo / đêm đừng báo / gom báo một lần buổi tối / dưới 50k tự bỏ qua / chỉ báo tiền ra / 10 giờ đêm tới sáng im lặng
+BANK_STATUS: [nối|kết nối] được chưa / còn hoạt động không / sao không thấy tin mới / lần cuối nhận giao dịch khi nào / đang theo dõi tài khoản nào
+BANK_CANCEL: khỏi nối / để mình tự ghi / thôi không nối nữa / hủy nối
+@3
+NONE: ngân hàng đông nghẹt người / {bank1} gọi mời mở thẻ hoài / chi nhánh {bank1} ở đâu / ngân hàng máu cần người hiến
+EXPENSE_ADD: phí chuyển tiền {nho1} / rút tiền mất phí {nho1}
+#15
+@0
+MEDICINE_SET: [uống|dùng] {lieu1} [mỗi lần|một lần] / hộp còn {con1} viên / uống [5|10|14] ngày / sau ăn nhé / trước khi ngủ / bác sĩ cho uống một tuần / có {con1} viên cả thảy / uống lúc no / đổi thành {lieu1} / đơn này cho 10 ngày
+EXPENSE_ADD: tiền thuốc {tien1} / hết {tien1} tiền thuốc
+ASK: hết bệnh rồi khỏi uống
+@1
+DOSE_TAKEN: [vừa|mới|đã] uống [rồi|xong] / {nguoi1} uống rồi nhé / nuốt rồi / uống nãy rồi / xong cữ này / ok rồi, đã uống / uống lúc nãy mà quên bấm
+DOSE_SNOOZE: [đang ăn|chưa ăn cơm], {phut1} phút nữa / lát uống, {phut1} phút nữa gọi / {phut1} phút nữa nhắc lại / đang ngoài đường, tí nhắc
+DOSE_SKIP: [cữ này|lần này] [bỏ|không uống] / hôm nay thôi khỏi uống / quá giờ rồi, bỏ cữ này
+MEDICINE_SET: hết sạch thuốc rồi / vỉ này hết rồi
+ASK: uống bù hai viên được không / uống vô buồn nôn quá / quên thì uống bù sao
+DOSE_UNDO: uống rồi >> [nhầm|khoan], chưa uống / uống rồi >> bấm lộn, chưa đâu
+MEDICINE_STOCK: uống rồi >> còn đủ không / uống rồi >> trong hộp còn mấy
+DOSE_MISSED: [sáng|trưa|hôm qua] mình quên uống / lỡ cữ hồi sáng / bỏ sót cữ trưa
+@2
+MEDICINE_STOCK: [thuốc|{thuoc1}] còn [mấy viên|nhiều không] / bao giờ hết thuốc / đủ uống tới khi nào / cần mua thêm chưa / sắp hết chưa
+DOSE_REPORT: [tuần này|hôm nay|hôm qua] [quên|uống thiếu] cữ nào không / mình uống đều không / sáng nay uống chưa / bỏ mấy cữ rồi / uống được mấy ngày rồi / {nguoi1} uống chưa
+MEDICINE_STOCK_ADD: [mới|vừa] mua {con2} viên / thêm {con2} viên vào hộp / nhập thêm {con2} viên / có thêm hộp {con2} viên
+MEDICINE_QUERY: [đang|phải] uống những thuốc gì / cữ tới uống gì / mấy giờ uống {thuoc1} / lịch thuốc hôm nay / {thuoc1} uống mấy lần một ngày / xem đơn thuốc
+MEDICINE_SET: [dời|chuyển] giờ uống sang {gio1} / còn 5 viên thì báo / gần hết nhắc mình mua / uống lúc {gio1} / đổi giờ {gio1} / thêm cữ {gio1}
+EXPORT: xuất đơn thuốc ra / cho danh sách thuốc để đi khám
+@3
+NONE: thuốc lá hại lắm / {ten1} nghiện thuốc / uống trà đá vỉa hè
+EXPENSE_ADD: uống bia {nho1} / mua khẩu trang {nho1}
+#16
+@0
+METRIC_ADD: [đo được|vừa đo] {ha2} / tim đập {tim1} / nặng {can2} kg / hôm nay {can2} ký / {ha2} nữa / nhịp {tim1} / huyết áp tối nay {ha2} / đo lần hai {ha2} / cân lại {can2}
+METRIC_EDIT: [sửa|đổi] thành {can2} / {can2} chứ không phải {can1} / gõ lộn, {can2} / ghi sai rồi, {can2} kg
+METRIC_SET: [số đó|cái này] của {ng1} / cân này là {ng1} / ghi cho {ng1} chứ không phải mình / của {ng1} mà
+METRIC_DELETE: [bỏ|xóa] số đó / ghi nhầm, xóa giùm / đừng lưu số vừa rồi
+ASK: vậy có béo không / số này ổn chứ / nên đi khám không / thế là cao hay thấp
+REMINDER_ADD: mỗi sáng nhắc mình cân / {gio1} hàng ngày nhắc đo huyết áp
+METRIC_QUERY: lần trước [bao nhiêu|mấy ký] / tuần trước nặng mấy / hôm bữa đo được bao nhiêu
+@1
+METRIC_REPORT: [tháng này|tuần này] [lên|xuống] mấy ký / giảm được bao nhiêu / thay đổi sao rồi / thấp nhất là mấy / trung bình bao nhiêu / uống được bao nhiêu nước / có tiến bộ không / từ đầu tháng tới giờ sao
+METRIC_CHART: [cho|xem] biểu đồ [cân nặng|] / vẽ đường cân nặng / cho cái hình xem / có đồ thị không
+METRIC_QUERY: đo lần cuối bao giờ / số mới nhất là mấy / lâu chưa cân nhỉ / kết quả gần đây nhất
+METRIC_GOAL: [muốn|đặt mục tiêu] [xuống|còn] 58kg / mục tiêu tăng lên 65 ký / tháng này giảm 2 ký / còn bao nhiêu nữa tới mục tiêu
+@2
+METRIC_ADD: [mới|đã] uống {nuoc1} / thêm {nuoc1} / uống thêm {nuoc1} nữa / làm {nuoc1} rồi / nốc {nuoc1} / vừa uống xong
+METRIC_REPORT: [uống|được] bao nhiêu rồi / đủ chưa / còn mấy ly nữa / hôm nay uống ít quá hả / hôm qua uống mấy lít / tới đâu rồi
+METRIC_SET: [khuya|sau 9 giờ tối] khỏi nhắc / thôi nhắc uống nước / 3 tiếng nhắc một lần / nhắc thưa ra / chỉ nhắc giờ hành chính / ly của mình 300ml
+METRIC_GOAL: [mỗi ngày|đặt] 3 lít / giảm còn 1,5 lít / mục tiêu 8 ly
+@3
+NONE: cân đo đong đếm mệt ghê / {ten1} cao mét tám / tỉ số 2/0 / nước sông đục ngầu
+EXPENSE_ADD: mua máy đo huyết áp {tien1} / nước suối {nho1}
+#17
+@0
+JOURNAL_ADD: [hôm nay|nay] {vui1} / vui vì {vui1} / {vui1}, thế thôi / điểm 8 / nay được 6 điểm / chuyện vui là {vui1} / cũng bình thường, {vui1} / {vui2}, vui ghê
+JOURNAL_SKIP: [nay|hôm nay] [khỏi|không kể] / không muốn viết / buồn ngủ quá, thôi / chẳng có gì đáng kể / bỏ qua đi / mai viết bù
+JOURNAL_NEW_PROMPT: [hỏi|đổi] câu khác / câu này chán, câu khác / không thích câu này / đổi câu hỏi đi
+JOURNAL_UNDO: {vui1} >> [xóa|bỏ] câu mới viết / {vui1} >> đừng lưu câu đó
+JOURNAL_SET: [tối nào|từ mai] cũng hỏi lúc {gio2} / hỏi mình lúc {gio2} nhé / đổi giờ hỏi thành {gio2} / hỏi muộn hơn, {gio2}
+JOURNAL_EDIT: {vui1} >> viết lại thành {vui2} / {vui1} >> à không, {vui2}
+@1
+JOURNAL_APPEND: [viết|ghi] thêm {them1} / à với lại {them1} / {them1} nữa / bổ sung {them1} / còn chuyện này, {them1}
+JOURNAL_DELETE: [bỏ|xóa] nhật ký hôm nay >> ừ xóa / đừng lưu bài này >> ừ xóa
+JOURNAL_SHOW: [xem|đọc] lại [bài vừa viết|hôm nay] / cho đọc lại coi / nãy mình viết gì
+JOURNAL_LOCK: [đặt|cài] mật khẩu cho nhật ký / khóa nhật ký lại / đừng để ai đọc được / thêm mã pin
+JOURNAL_EDIT: [sửa|đổi] lại là {vui2} / viết lại: {vui2} / thay bằng {vui2}
+JOURNAL_ADD: hôm qua thì {vui2} / viết bù hôm qua: {vui2} / bài mới: {vui2}
+NOTE_ADD: lưu thành ghi chú nữa / chép qua ghi chú
+@2
+JOURNAL_LIST: [xem|liệt kê] nhật ký tháng này / những ngày nào có viết / tuần này viết gì rồi / mở hết nhật ký ra / các bài đã viết
+JOURNAL_SHOW: [hôm qua|hôm kia|chủ nhật] mình [viết|kể] gì / đọc bài hôm qua / ngày này tháng trước viết gì / bài gần nhất đâu
+JOURNAL_REPORT: [viết|kể] đều không / chuỗi mấy ngày rồi / tháng này tâm trạng sao / vui nhiều hơn không / điểm trung bình tuần này / ngày nào vui nhất
+JOURNAL_OFF: [thôi|ngưng] hỏi nhật ký / tối đừng hỏi nữa / dừng nhật ký lại / không viết nữa
+EXPORT: [tải|xuất] nhật ký về / in nhật ký thành file
+JOURNAL_HELP: [chủ bot|người khác] có xem được không / viết ở đây có riêng tư không / lưu ở đâu vậy / có mất không
+JOURNAL_SET: [chỉ|] hỏi cuối tuần [thôi|] / hai ngày hỏi một lần / đừng hỏi thứ 7 / hỏi buổi sáng đi
+@3
+NONE: nhật thực hôm nào / nhật ký chung thủy là phim gì
+AGENDA_QUERY: mai có gì không / tối nay còn việc gì
+#18
+@0
+SHOPPING_ADD: [lấy|mua] thêm {mon3} / với {mon3} nữa / {mon3} nữa nhé / quên {mon3} / cho {mon3} vào luôn / nhà cũng hết {mon3} / {mon3} với {mon4} / tiện thể {mon3} / hai cái {mon3}
+SHOPPING_REMOVE: [khỏi|đừng] mua {mon2} / {mon1} còn, bỏ ra / gạch {mon2} đi, không cần / trừ {mon2} / nhà còn {mon1} nhiều lắm / bỏ món cuối / không lấy {mon1} nữa
+SHOPPING_REPLACE: [thay|đổi] {mon1} bằng {mon3} / lấy {mon3} thay {mon1} / không phải {mon1}, {mon3} cơ / {mon3} thay cho {mon2}
+SHOPPING_LIST: [đọc|xem] lại coi / đủ chưa ta / giờ có những gì / tổng mấy món rồi / thiếu gì không
+SHOPPING_SET: {mon1} [lấy|mua] {sl1} / {mon2} {sl1} nhé / {mon1} loại ngon / món đầu {sl1} / {mon1} mua hàng Việt Nam / {mon2} lấy loại nhỏ / chỉ {sl1} {mon1} thôi
+@1
+SHOPPING_CHECK: [lấy|có] {mon1} rồi / {mon1} xong / đã mua {mon1} với {mon2} / {mon3} trong giỏ rồi / đủ hết rồi / mua xong hết / gạch {mon1} / tick {mon2} / món thứ hai xong / lấy được {mon3}
+SHOPPING_NOTE: {mon2} [hết hàng|không có] / không thấy {mon2} / chỗ này không bán {mon2} / {mon2} mắc quá chưa mua
+SHOPPING_LIST: còn [thiếu|sót] gì / còn món nào / mấy món nữa / đọc món còn lại / tiếp theo mua gì
+SHOPPING_UNCHECK: mua {mon1} rồi >> [nhầm|khoan], chưa mua / mua {mon1} rồi >> bỏ gạch đi / mua {mon1} rồi >> chưa có {mon1} đâu
+EXPENSE_ADD: mua hết rồi >> tổng {tien1} / mua hết rồi >> tính tiền {tien1} / {mon1} hết {nho1}
+@2
+SHOPPING_LIST: [mở|cho coi] danh sách / cần mua những gì / đi chợ mua gì đây / danh sách có gì
+SHOPPING_TEMPLATE_SAVE: [lưu|để] làm mẫu mỗi tuần / tuần nào cũng mua mấy món này / nhớ danh sách này cho lần sau
+SHOPPING_LIST_CREATE: [mở|lập] danh sách [khác|mới] cho [tiệc|đám giỗ] / làm một danh sách riêng đi siêu thị
+SHOPPING_SHARE: [chia sẻ|đưa] danh sách cho {ten1} / cho {ten1} xem danh sách / nhắn {ten1} danh sách này
+SHOPPING_HISTORY: [lần trước|tuần trước] mua những gì / hôm bữa đi chợ mua gì / mấy món hay mua là gì
+ASK: dọn sạch danh sách / xóa trắng / chia theo quầy đi
+@3
+NONE: {mon3} hôm nay tươi quá / {ten1} nấu {mon3} ngon lắm / chợ này đông ghê
+EXPENSE_ADD: [ăn|uống] ngoài chợ {nho1} / mua {mon3} mất {nho1}

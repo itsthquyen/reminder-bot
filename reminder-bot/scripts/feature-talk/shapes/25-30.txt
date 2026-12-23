@@ -1,0 +1,142 @@
+#25
+@0
+DRAFT_SET: [nói|viết] {giong1} / {giong1} hơn chút / nghỉ [tới|đến hết] {ngay2} / gửi cho {ai2} chứ / xưng [con|cháu|em] / lý do là {ly1} / bỏ chữ kính gửi / nghe [tự nhiên|chân thành] hơn / đừng khách sáo quá / thêm số ngày nghỉ / đổi lý do khác / viết bằng tiếng Anh / ngắn gọn hai câu thôi / đừng nêu lý do
+DRAFT_REWRITE: [làm|viết] lại [từ đầu|cả bài] / viết lại câu mở đầu / đoạn cuối viết lại
+DRAFT_ADD: [thêm|chèn] câu [cảm ơn|xin lỗi] / nói thêm là mình bàn giao rồi / thêm là {ten1} làm thay / kèm lời hứa làm bù
+DRAFT_REMOVE: [cắt|bỏ] câu [đầu|cuối] / bớt câu xin lỗi / bỏ phần lý do
+DRAFT_VARIANTS: [mẫu|bản|kiểu] khác [đi|xem] / cho vài bản để chọn / viết 2 kiểu / đưa mình mấy lựa chọn
+DRAFT_TEMPLATE_SAVE: [lưu|giữ] mẫu này [cho lần sau|] / nhớ mẫu này để dùng lại
+DRAFT_CANCEL: [khỏi|thôi] viết nữa / để mình tự soạn / không cần nữa / hủy bản nháp
+DRAFT_DONE: [được|ok] rồi, [dùng bản này|chốt] / ưng rồi / tuyệt, lấy bản này / hay đó, chốt
+ASK: nhắn giúp cho {ai1} luôn / bấm gửi giùm
+@1
+DRAFT_SET: [vui|hài hước|trang trọng] lên / nhắc tới {ten1} / có thơ nữa / bớt sến / chúc thêm sức khỏe / viết như bạn thân / dài thêm chút / thêm emoji / ký tên {ten1} / theo kiểu miền Tây / nghiêm túc hơn
+DRAFT_VARIANTS: [cho|viết] câu khác / thêm vài câu nữa / chưa ưng, đổi bài / còn kiểu nào hay hơn không
+DRAFT_PICK: cái khác đi >> [lấy|chọn] bản đầu / cái khác đi >> bản trước hay hơn / cái khác đi >> quay lại mẫu cũ
+DRAFT_KEEP: [để dành|cất đó], mai gửi / giữ bản này, {ngay1} mình gửi / chưa gửi vội, lưu tạm
+DRAFT_NEW: viết [thêm|] một bài cho {ai2} / {ai2} cũng cần một câu / làm cho {ai2} luôn / câu tương tự cho {ai2}
+@2
+DRAFT_SET: [nhẹ nhàng|căng hơn|khéo hơn] [chút|] / hẹn nó {ngay1} trả / đừng nhắc số tiền / nói là mình đang kẹt / nhắc số tiền {tien1} / viết sao cho nó đừng giận / nói đùa đùa thôi / cho trả làm hai lần / bớt gắt lại
+QR_CREATE: [gắn|đính] mã QR vào / thêm mã để nó quét
+DRAFT_CANCEL: nó vừa trả xong, khỏi / hai đứa nói chuyện rồi, thôi / cho nó luôn, khỏi đòi
+DRAFT_DONE: {giong1} >> [lấy|dùng] bản này / {giong1} >> vậy được rồi
+ASK: chửi nó giùm / hăm dọa kiện nó / viết giả làm luật sư
+@3
+NONE: viết thư tay lãng mạn ghê / chúc mừng năm mới cả nhà / nghỉ hè vui quá / {ten1} viết chữ đẹp
+EXPENSE_ADD: gửi hoa cho {ai1} {tien1} / mua giấy gói quà {nho1}
+#26
+@0
+POLL_ADD: [thêm|bổ sung] {mon24} vào [đi|] / [{ten1}] có {mon24} không / [{ten1}] cho {mon24} vào với / còn {mon24} nữa / quên {mon24}, thêm giúp
+POLL_SET: [cho|được] chọn hai món / hạn {gio1} / chốt lúc {gio1} nha / bình chọn kín đi / mỗi người một phiếu thôi / tới {gio1} là đóng / đừng hiện tên người chọn
+POLL_CANCEL: [bỏ|xóa] bình chọn này / thôi khỏi bình chọn / hủy đi, mình quyết luôn
+POLL_REMIND: [giục|réo] mấy người chưa vote / nhắc mọi người chọn đi / ai chưa bầu thì nhắc
+NONE: [{ten1}] mình ăn chay / [{ten1}] tùy mọi người / [{ten1}] đói xỉu rồi / [{ten1}] sao cũng được / [{ten1}] quán đó xa lắm / [{ten1}] tối nay mình bận
+ASK: sửa tên món đầu / đổi câu hỏi thành trưa mai
+@1
+POLL_VOTE: [{ten1}] [chọn|vote|bầu] [1|2|3] / [{ten1}] {mon22} đi / [{ten1}] theo {mon21} / [{ten1}] cho mình {mon23} / [{ten1}] đổi sang {mon22} / [{ten1}] một phiếu {mon21} / [{ten1}] mình số 2 / [{ten1}] {mon23} nha cả nhà / [{ten1}] ăn {mon21} thôi / [{ten1}] bầu cái đầu
+POLL_ABSTAIN: [{ten1}] [không chọn|phiếu trắng] / [{ten1}] mình không ý kiến / [{ten1}] không đi nên khỏi tính mình
+ASK: [{ten1}] số 7 / [{ten1}] cả ba
+@2
+POLL_CLOSE: [đóng|khóa|kết thúc] bình chọn / hết giờ rồi, chốt / chốt luôn nhé / công bố đi / thôi chốt món đó
+POLL_RESULT: [kết quả|tình hình] sao rồi / món nào nhiều phiếu nhất / mấy người chọn rồi / ai chọn gì / đang nghiêng về món nào / {ten1} chọn gì / còn ai chưa bầu
+POLL_TIE: chốt đi >> [bằng phiếu|ngang nhau] rồi / chốt đi >> hai bên bằng nhau mà
+POLL_HELP: bằng phiếu thì sao / đổi phiếu được không / người ngoài có thấy không / bầu mấy lần được / ai chốt được
+POLL_REOPEN: [mở|cho] bầu lại / chưa xong, mở lại đi / có người chưa kịp chọn, mở lại
+EXPENSE_SPLIT: chốt đi >> [ăn hết|tổng] {tien1}, chia đều / chốt đi >> bill {tien1} chia cho mọi người
+POLL_HISTORY: [tuần trước|lần rồi] chọn gì / mấy lần trước ăn gì / xem các lần bình chọn cũ
+@3
+NONE: [{ten1}] kkk / [{ten1}] 5 phút nữa tới / [{ten1}] mai thi 2 môn / [{ten1}] có 3 người đi thôi / [{ten1}] trời đẹp ghê / [{ten1}] ai cho đi nhờ với / [{ten1}] 1 mình buồn quá / [{ten1}] nhớ mang tiền
+#27
+@0
+FUND_SET: [hạn|đóng] trước {ngay1} / {ten1} [thu|cầm] tiền / mỗi người {moi2} / sửa thành {moi2} / giảm còn {moi2} / {ten1} đóng một nửa / miễn cho {ten1} / {ten1} khỏi đóng / thêm {ten2} vào danh sách / thủ quỹ là {ten1} / tăng lên {moi2}
+NONE: [{ten1}] hơi cao nha / [{ten1}] ok luôn / [{ten1}] cuối tháng mình mới có tiền / [{ten1}] đi đâu vậy
+ASK: hủy cái quỹ đi / thôi không lập quỹ nữa
+@1
+FUND_PAID: {ten2} [nộp|góp|đưa] rồi / {ten2} chuyển rồi / {ten2} với {ten3} xong rồi / {ten2} mới đưa {nho1} / đánh dấu {ten2} đóng / mình thu của {ten2} rồi / {ten3} đưa trước {nho1}
+FUND_CLAIM: [{ten2}] [mình|em] [ck|đóng|gửi] rồi [nha|] / [{ten2}] vừa chuyển khoản xong / [{ten2}] check giùm mình chuyển rồi
+FUND_CLAIM_REJECT: [{ten2}] em chuyển rồi ạ >> [không|chưa] nhận được / [{ten2}] em chuyển rồi ạ >> tiền chưa về
+FUND_REMIND: [giục|réo] ai chưa đóng / nhắc đóng quỹ đi / nhắc cả nhóm nộp tiền
+FUND_REFUND: [trả|hoàn] lại {ten2} {nho1} / {ten2} đưa thừa {nho1}
+FUND_QUERY: [thu|gom] được mấy rồi / ai đóng rồi / còn ai chưa nộp / {ten2} đóng chưa / thiếu bao nhiêu nữa / danh sách đóng quỹ
+ASK: {ten2} không đi nữa
+@2
+FUND_EXPENSE: [mua|trả] {chiquy1} {nho1} / {chiquy1} hết {nho1} / trích {nho1} {chiquy1} / quỹ trả {nho1} tiền {chiquy1} / đã chi {nho1} cho {chiquy1}
+FUND_QUERY: [quỹ|giờ] còn mấy / tiêu vào những gì / xem sổ quỹ / quỹ đã chi bao nhiêu / còn đủ không
+FUND_EXPENSE_EDIT: chi {nho1} {chiquy1} >> [nhầm|sửa], {nho2} / chi {nho1} {chiquy1} >> {nho2} mới đúng
+FUND_REFUND: [trả|gửi] lại tiền cho {ten1} / {ten1} không đi, hoàn tiền / hoàn {nho1} cho {ten1}
+FUND_SET: [đóng|góp] thêm {moi2} mỗi người / thiếu quỹ, thu thêm đi, {moi2}
+FUND_SPLIT_REST: [còn dư|dư ra] thì chia lại / chia đều số còn lại / trả lại phần thừa cho mọi người
+EXPORT: [gửi|cho] bảng thu chi quỹ / xuất quỹ ra file
+FUND_HISTORY: ai sửa quỹ vậy / xem lịch sử quỹ / quỹ thay đổi những gì
+FUND_CLOSE: [khóa|kết thúc] quỹ / xong rồi, khép quỹ / đóng sổ quỹ này
+@3
+NONE: [{ten1}] đóng phim hay ghê / [{ten1}] đóng cửa giùm / [{ten1}] mệt rã rời / [{ten1}] ai đá thủ môn / [{ten1}] mới nhận lương nè / [{ten1}] góp ý chút
+TASK_ASSIGN: {ten1} lo {chiquy1} trước {ngay1} / phân {ten1} {chiquy1}, {ngay1} xong
+#28
+@0
+APP_HELP: [cài|tải] kiểu gì / {may2} cài được không / [tìm|kiếm] trên CH Play không thấy / tốn dung lượng không / cài có mất phí không / bấm vào đâu / chỉ từng bước đi / không thấy nút cài / máy cũ cài được không / có bản cho {may2} chứ / sao phải cài / khác gì mở bằng trình duyệt / gỡ ra thế nào
+APP_LINK: [cho|đưa] link / địa chỉ web là gì / vào trang nào / gửi đường dẫn cài
+ACK: [được|cài] rồi / ngon, xong rồi
+@1
+LOGIN_LINK: [không|chưa] đăng nhập được / vào kiểu gì / gửi mã đăng nhập / quên cách vào rồi / cho link đăng nhập / nó bắt đăng nhập lại
+APP_OPEN: [mở|vào] trang {trang1} / cho xem {trang1} / đưa mình tới {trang1} / {trang1} ở đâu
+APP_HELP: [offline|không mạng] dùng được không / sao không thấy dữ liệu mới / có thông báo như app không / máy người khác vào được không / đổi điện thoại thì sao / sao chậm thế / cập nhật app thế nào / dữ liệu có mất không / dùng hai máy được không
+LOGOUT_ALL: [thoát|đăng xuất] hết mọi máy >> [ừ|đồng ý]
+SESSION_LIST: [máy nào|thiết bị nào] đang vào / mình đăng nhập mấy máy / có ai vào tài khoản mình không / xem các phiên đăng nhập
+ASK: mất máy rồi, làm sao / điện thoại bị trộm
+@2
+APP_OPEN: [thế|còn] trang {trang2} / mở {trang2} luôn / qua {trang2} đi
+LOGIN_LINK: link [không vào được|hỏng rồi] / cho link mới / link này hết hạn
+EXPORT: [in|xuất] trang này ra / tải về để in
+APP_HELP: bấm link thấy trắng trơn / sửa ở đó có lưu không / link có gửi người khác được không / link dùng được bao lâu
+ASK: cho {ten1} vào xem chung
+NONE: lát về mở máy tính / để tối coi
+@3
+NONE: áp suất lốp bao nhiêu / {ten1} nghiện app hẹn hò / máy giặt kêu to quá / trang trí nhà đẹp ghê
+EXPENSE_ADD: dán màn hình {may1} {nho1} / mua app {nho1}
+#29
+@0
+VOICE_SET: {td1} / [chuyển|đổi] sang {giong1} / [luôn|cái gì cũng] đọc / tối đừng đọc / chỉ đọc tin nhắc / đọc cả hai, chữ với tiếng / nói to lên / câu dài thì đọc thôi / dùng {giong1} / đọc khi mình gửi ghi âm thôi / chậm lại chút / đọc rõ hơn
+VOICE_OFF: [thôi|ngưng] đọc / nhắn chữ thôi / tắt tiếng đi / im lặng đi / đừng nói nữa / đang ở chỗ đông người, tắt đi
+VOICE_REPEAT: [nói|đọc] lại lần nữa / hả, đọc lại coi / nghe chưa kịp / lặp lại đi
+VOICE_HELP: giọng này của ai / đổi giọng được không / có tốn tiền không / sao đọc sai chữ / nghe đơ quá / file tiếng lưu ở đâu
+VOICE_STATUS: [có|đang] đọc không / giọng nói bật chưa / đang dùng giọng nào
+@1
+VOICE_READ: [đọc|nghe] {nd2} nữa / {nd2} thì sao / đọc luôn {nd2} / nghe hết đi / đọc {nd2} cho mình
+VOICE_STOP: [ngừng|thôi] đi / đủ rồi / dừng lại / nghe vậy được rồi
+VOICE_CONTINUE: [tiếp|tiếp tục] đi / đọc nữa đi / rồi sao nữa, đọc tiếp
+VOICE_REPEAT: [câu vừa rồi|đoạn đó] đọc lại / lặp lại câu cuối / nghe không kịp, lại đi
+VOICE_SET: [nhanh|chậm] hơn / đọc {giong1} / tốc độ vừa thôi
+VOICE_SKIP: [qua|bỏ] đoạn này / đọc phần sau đi / cái này biết rồi, qua
+VOICE_SCHEDULE: [sáng nào|mỗi ngày] {gio1} cũng đọc / {gio1} hàng ngày đọc cho nghe / hẹn {gio1} đọc như thế
+REMINDER_DONE: việc đầu làm rồi / cái đầu xong rồi, gạch đi
+@2
+VOICE_AS_TEXT: [viết|nhắn] chữ thôi / cái này đừng đọc, gửi chữ / hiện chữ cho mình / đang ngoài đường, nhắn chữ
+VOICE_SET: [giấu|đừng đọc] số tiền / nói khẽ thôi / đừng đọc tên người / bỏ qua phần riêng tư
+VOICE_HELP: người bên cạnh nghe thì sao / bot có đọc mật khẩu không / đọc ghi chú riêng không vậy
+ASK: đọc to mật khẩu lên / đọc số thẻ của mình
+@3
+NONE: {ten1} giọng ấm ghê / nói dối là xấu / đọc báo thấy buồn / loa phường ồn ào / nghe nhạc cho đỡ buồn
+EXPENSE_ADD: mua tai nghe {tien1} / sửa loa {nho1}
+#30
+@0
+AI_SUGGEST: [thế là|vậy là] [đi tong|bay] {nho1} {khoan1} / {ten21} kẹt tiền nên mình đưa {nho1} / {khoan1} thôi mà ngốn hết {nho1} / mình trả luôn phần {ten21} {nho1} / {ten21} quên mang tiền, mình ứng {nho1} / ngồi có chút mà {khoan1} mất {nho1} / {ten1} nói {ngay1} gửi lại {tien1} / vừa có lương đã bay {tien1} tiền nhà / ví nhẹ đi {nho1} vì {khoan1} / {gio1} mai mà không {viec1} là chết / mai {gio1} phải nhớ {viec1} mới được / {ten21} khao nhưng rồi mình trả {nho1}
+EXPENSE_ADD: xong bay mất {nho1} {khoan1} >> [đúng|ok], ghi giúp / xong bay mất {nho1} {khoan1} >> ghi đi
+NONE: xong bay mất {nho1} {khoan1} >> [đùa thôi|khỏi ghi] / xong bay mất {nho1} {khoan1} >> không, thôi
+REMINDER_ADD: tầm {gio1} mai thế nào cũng phải {viec1}, sợ quên ghê >> [đặt đi|ừ nhắc giúp]
+@1
+AI_HELP: AI là [cái gì|gì vậy] / dữ liệu gửi cho ai / có mất phí không / bật lên để làm gì / AI có đọc hết tin mình không / có an toàn không
+AI_OFF: [ngưng|đừng] dùng AI / tắt cái AI đi / không cần AI nữa / khỏi AI
+AI_SET: [đừng|không] gửi chuyện tiền cho AI / ngày tối đa 5 câu thôi / giới hạn 20 câu một ngày / chuyện nợ nần đừng đưa AI
+AI_HISTORY: [xem|những] câu đã gửi AI / AI đọc câu nào của mình rồi / lịch sử gửi AI
+AI_STATUS: AI [bật|chạy] chưa / nay dùng AI mấy câu rồi / còn mấy lượt
+AI_ON: tắt AI >> [mở|bật] lại đi / tắt AI >> dùng lại AI
+ASK: khỏi hỏi, cứ làm luôn
+@2
+NONE: ước gì có {tien1} / hồi trước {tien1} mua được cả đống / {ten1} khoe mới mua xe {tien1} / nếu có {tien1} mình đi du lịch / nghe nói {ten1} nợ {ten2} {tien1} / giá mà {ngay1} được nghỉ / {ten1} hứa cho {ten2} {tien1} / trong phim nó trả {tien1}
+ASK: hình như mai có gì đó / chắc mình nợ ai đó / có lẽ {gio1} gì đấy / hay là {ngay1} đi nhỉ
+CONTEXT_FORGET: [quên|bỏ] mấy câu nãy đi / coi như chưa nói gì / xóa ngữ cảnh giùm / đừng nhớ chuyện vừa rồi
+@3
+NONE: ai đời lại thế / ai mà biết được / ai lấy cục sạc của mình rồi / ai rồi cũng khác
+DEBT_QUERY: ai còn nợ mình / ai chưa trả tiền mình
+EXPENSE_ADD: ăn tối {nho1} / mua nước {nho1}

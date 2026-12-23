@@ -37,6 +37,9 @@ const FILLERS = ['à', 'ờ', 'ừm', 'ờ thì', 'à mà', 'thì', 'kiểu', '�
 const VOICE_OPEN = ['alo', 'bot ơi', 'à bot ơi', 'này bot', 'ờ', 'ừm', 'à ừm', 'nghe này', 'ê bot ơi', 'alo alo', 'này']
 const MOVES = /\{(?:khi|ngay|ky|tuan|gio|lap)\d?\}/
 const TOPIC = /\{(?:viec|tim|vat|mon1|nhom|nguoi|monhoc|thuoc|noi|dip|tenquy|mua)\}/
+/** Bộ 30 tính năng đánh số chỗ trống ({viec1}) và có thêm vài loại riêng. */
+const FEATURE_TOPIC = /\{(?:viec|ten|nguoi|mon|monhoc|do|dv|xe|giay|hoc|nhom|shop|bank|thuoc|tu|bo|vang|ngte|quy|nd|trang|may|cho|noi)\d?\d?\}/
+const topicOf = core => core.group ? FEATURE_TOPIC : TOPIC
 const LONG = 15
 /** Đuôi câu chỉ hợp khi đang nhờ làm, không hợp với câu hỏi hay câu báo tin. */
 const FOR_ORDERS = /nếu|được thì|cảm ơn|lẹ|nhanh|sớm|rảnh|gấp|chờ|bận|làm được|không thì|không là|để đó/u
@@ -68,9 +71,9 @@ export class Wrapper {
         switch (style) {
             case 'chuẩn': return part === 'chính'
             case 'rào đón': return part === 'chính' || part === 'vong'
-            case 'nhờ gián tiếp': return part === 'chính' && type && !NO_REQUEST.test(core.intent)
+            case 'nhờ gián tiếp': return !(core.group && type === '=') && part === 'chính' && type && !NO_REQUEST.test(core.intent)
             case 'dài, kể chuyện': return part === 'chính' && !/^(?:bot\.(?:hello|yes)|pick)/.test(core.intent) || part === 'dai'
-            case 'đảo trật tự': return part === 'dao' || part === 'chính' && (MOVES.test(core.text) || TOPIC.test(core.text))
+            case 'đảo trật tự': return part === 'dao' || part === 'chính' && (MOVES.test(core.text) || topicOf(core).test(core.text))
             case 'nói bằng giọng': return part !== 'dao' && !/https?:|\{link\}|\{tiennh/.test(core.text)
             default: return part !== 'dai'
         }
@@ -125,7 +128,7 @@ export class Wrapper {
 
     long(core, rng) {
         if (core.part === 'dai') return chance(rng, .4) ? core.text : `${core.text}, ${this.tail(core, rng)}`
-        const story = pick(rng, this.stories.get(groupOf(core.intent)).filter(s => !s.type || s.type === core.type || !core.type))
+        const story = pick(rng, this.stories.get(core.group ?? groupOf(core.intent)).filter(s => !s.type || s.type === core.type || !core.type))
         const text = `${story.text}, ${chance(rng, .35) ? pick(rng, ['nên', 'giờ', 'thôi thì', 'tiện đây', 'à']) + ' ' : ''}${core.text}`
         const full = plain(text).split(' ').length < LONG || chance(rng, .4) ? `${text}, ${this.tail(core, rng)}` : this.end(text, this.close(core, rng))
         return plain(full).split(' ').length < LONG ? null : full
@@ -173,8 +176,8 @@ export class Wrapper {
     turned(core, rng) {
         let text = core.text
         if (core.part !== 'dao') {
-            const first = text.match(/^(\{(?:khi|ngay|ky|tuan|gio|lap)\})(?: (?:thì|là|mà))?,? (.+)$/), last = text.match(/^(.+?)(?<! (?:sang|qua|thành|tới|đến|là|bằng|lại|lên|về|từ|của|hơn|sau|trước|nợ|khoản|với))(?: (?:lúc|vào|vào lúc))? (\{(?:khi|ngay|ky|tuan|gio|lap)\})$/)
-            const topic = text.match(TOPIC)
+            const first = text.match(/^(\{(?:khi|ngay|ky|tuan|gio|lap)\d?\})(?: (?:thì|là|mà))?,? (.+)$/), last = text.match(/^(.+?)(?<! (?:sang|qua|thành|tới|đến|là|bằng|lại|lên|về|từ|của|hơn|sau|trước|nợ|khoản|với))(?: (?:lúc|vào|vào lúc))? (\{(?:khi|ngay|ky|tuan|gio|lap)\d?\})$/)
+            const topic = text.match(topicOf(core))
             if (first) text = `${first[2]}${chance(rng, .5) ? ',' : ''} ${first[1]}`
             else if (last) text = `${last[2]}${chance(rng, .4) ? ',' : ''} ${last[1].replace(/ (?:lúc|vào|vào lúc)$/u, '')}`
             else if (topic && core.type !== '=' && !text.startsWith(topic[0])) text = `${pick(rng, ['cái', 'vụ', 'cái vụ', 'về', 'chuyện'])} ${topic[0]} ${pick(rng, ['ấy', 'đó', 'này', 'kia'])}, ${text.replace(topic[0], pick(rng, ['đó', 'cái đó']))}`

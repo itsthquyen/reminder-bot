@@ -1,0 +1,148 @@
+#07
+@0
+BUDGET_ALERT_SET: [tới|đạt|xài hết] [50%|80%|90%] thì [báo|nhắc] / sắp hết thì hú mình / còn 200k thì báo / lố rồi hãy nói / nhắc sớm lúc được một nửa / báo hai lần, 50% với 90% / khi nào gần cạn thì lên tiếng / mỗi lần tiêu báo còn lại bao nhiêu / đổi mốc báo thành 80%
+BUDGET_ALERT_OFF: [tắt|bỏ] báo hạn mức / khỏi báo nữa / đừng cảnh báo nhóm này / vượt cũng kệ, đừng báo
+BUDGET_SET: [tăng|sửa|đổi] thành {han2} / cho {nhom2} {han2} / hạ xuống {han2} / {han1} ít quá, để {han2} / {nhom2} thì {han2} / đặt thêm {nhom2} {han2}
+BUDGET_QUERY: còn [mấy|bao nhiêu nữa] / xài hết bao nhiêu rồi / {nhom1} dùng tới đâu rồi / còn được xài mấy đồng / tiêu mấy phần rồi
+BUDGET_REPEAT: tháng [nào cũng|sau cũng] vậy / áp dụng cho mọi tháng / giữ nguyên cho tháng sau / lặp lại hàng tháng nhé
+BUDGET_ALERT_STATUS: [sao|vì sao] im ru vậy / khi nào thì báo mình / đang đặt mốc báo mấy phần trăm / có đang bật báo không / tới mức nào thì báo
+BUDGET_LIST: [xem|có] các hạn mức / mình đặt mức cho những nhóm nào / liệt kê hạn mức / danh sách ngân sách từng nhóm
+@1
+WEEKLY_REPORT_SET: [gửi|báo] vào [tối chủ nhật|sáng thứ 2|thứ 7] / {gio1} hãy gửi / gọn thôi, vài dòng / thêm phần so sánh / có cả thu nhập nữa / chi tiết hơn chút / đừng gửi giờ đó, {gio1} đi / kèm khoản lớn nhất / cuối tuần gửi thôi
+WEEKLY_REPORT_OFF: [thôi|ngưng] gửi tổng kết / không cần báo cáo tuần nữa / tắt tổng kết tuần / đừng gửi hàng tuần nữa
+WEEKLY_REPORT_SHOW: [cho xem|xem ngay] tổng kết tuần này / tuần trước tổng kết sao / gửi luôn bây giờ đi / tuần rồi thế nào / xem bản tuần này coi
+WEEKLY_REPORT_SKIP: tuần này [nghỉ|bỏ qua], khỏi gửi / bỏ một tuần / tuần này mình đi chơi, đừng gửi
+@2
+ACK: ok [biết rồi|nhé] / ừ thấy rồi / cảm ơn đã báo
+REPORT_CATEGORY: [xem|gồm] những khoản nào / mua gì mà hết từng đó / {nhom1} có mấy khoản / liệt kê khoản {nhom1} / sao nhanh hết thế, xem coi
+BUDGET_QUERY: còn đồng nào không / giờ còn lại mấy / còn được bao nhiêu nữa thì hết
+REPORT_LARGEST: khoản [to|nặng] nhất là gì / cái gì tốn nhất
+EXPENSE_CATEGORY: khoản đó [thuộc|là] {nhom2} chứ / chuyển sang {nhom2} đi / không phải {nhom1}, {nhom2} mà
+BUDGET_ALERT_OFF: kệ đi tháng này / tháng này thôi báo / lố cũng được, đừng nhắc
+BUDGET_ADD: cho thêm {nho1} [nữa|] / cộng {nho1} vào hạn mức / tăng {nho1}
+BUDGET_DAILY: vậy mỗi ngày còn mấy / chia ra mỗi ngày được bao nhiêu / ngày xài mấy thì đủ
+@3
+NONE: hết hạn visa rồi / điện thoại hết dung lượng / đông quá, tối đa 10 người thôi
+EXPENSE_ADD: đóng phạt {tien1} / cà phê {nho1}
+#08
+@0
+BANK_PROFILE_DRAFT: [tài khoản|stk] {stk1} {bank1} / mình xài {bank1}, số {stk1} / {bank1} số {stk1} / chủ tài khoản {ten1}, {stk1} {bank1} / không phải {bank1}, {bank2} cơ / số đúng là {stk1} {bank2}
+BANK_PROFILE_SAVE: [đúng|chuẩn] rồi, lưu [đi|lại] / ok lưu / chính xác, lưu giúp
+BANK_HELP: [có|liệu có] an toàn không / bot có rút tiền được không / lưu số này để làm gì / thêm tài khoản nữa được không / ngân hàng nào cũng được hả / có cần mật khẩu không
+BANK_PROFILE_SHOW: [xem|đọc lại] số tài khoản đang lưu / mình lưu ngân hàng gì rồi / tài khoản nhận tiền là gì / số tài khoản của mình đâu
+ASK: để mình tìm số đã / quên số tài khoản rồi
+@1
+QR_SET: [thêm|ghi] lời nhắn là {ly2} / nội dung {ly2} / đổi thành {tien2} / sửa số tiền {tien2} / bỏ số tiền ra / để trống số tiền / {tien2} cơ / nội dung chuyển khoản để {ly2} / giảm {nho1} / cộng thêm {nho1} / đổi nội dung đi
+QR_SHOW: [cho|xem] lại mã [đó|vừa rồi] / mã đâu rồi / gửi mã lần nữa / hiện mã lên
+QR_HELP: [khách|nó] quét [không ra|báo lỗi] / in thành ảnh được không / dùng được mấy lần / mã có hết hạn không / lưu mã về máy kiểu gì / dán ở quán được không / ngân hàng khác quét được không
+INCOME_ADD: khách trả rồi, ghi thu / nhận tiền rồi, vào sổ giúp
+ASK: người ta chuyển chưa vậy / tiền vào chưa
+NONE: khỏi mã nữa / thôi trả tiền mặt rồi
+@2
+QR_CREATE: [làm|cho] mã [đòi|để] {ten1} [trả|quét] / QR đòi {ten1} đi / tạo mã đúng số nó nợ / gửi {ten1} mã trả nợ / tạo QR một nửa số nợ / lấy mã đòi tiền {ten1}
+DEBT_PAY: {ten1} [chuyển|quét] rồi / nó quét mã rồi / tiền về rồi, trừ nợ đi / {ten1} trả {nho1} qua mã rồi
+REMINDER_ADD: {ngay1} nhắc mình đòi {ten1} / {ngay1} hỏi lại nó giúp mình
+QR_SHOW: mã đòi {ten1} đâu / lấy lại mã hôm trước của {ten1}
+@3
+NONE: chuyển mùa rồi, lạnh ghê / mã vạch bị mờ / {ten1} làm ngân hàng / quét nhà mệt nghỉ
+EXPENSE_ADD: quét mã trả tiền phở {nho1} / chuyển khoản tiền nước {nho1}
+NOTE_ADD: ghi: mã két là 9911
+#09
+@0
+STATEMENT_COMMIT: [gửi file saoke.xlsx] >> [ghi hết đi|chuẩn, ghi vào sổ|lưu hết] / [gửi file saoke.xlsx] >> đúng cả rồi, nhập đi
+STATEMENT_EXCLUDE: [gửi file saoke.xlsx] >> [bỏ|trừ] khoản chuyển nội bộ ra / [gửi file saoke.xlsx] >> đừng tính tiền chuyển qua lại giữa các tài khoản
+STATEMENT_FILTER: [gửi file saoke.xlsx] >> chỉ [khoản chi|tiền ra] thôi / [gửi file saoke.xlsx] >> lấy từ {ngay1} thôi / [gửi file saoke.xlsx] >> khoản nhỏ dưới 20k thì bỏ / [gửi file saoke.xlsx] >> bỏ tiền vào ra
+STATEMENT_ROW_SET: [gửi file saoke.xlsx] >> dòng [2|4|5] [là|thuộc] {nhom1} / [gửi file saoke.xlsx] >> sửa dòng 1 thành {nhom1}
+STATEMENT_HELP: [xuất|lấy] file sao kê ở đâu / file pdf được không / đặt mật khẩu rồi thì sao / có ai xem được file không / file phải có cột gì / dung lượng tối đa bao nhiêu / {bank1} tải sao kê kiểu gì / gửi ảnh chụp được không
+NONE: để tối mình tải file
+@1
+STATEMENT_MARK_DUPLICATE: khoản {shop1} [ghi rồi|trùng rồi] / {shop1} {nho1} có trong sổ rồi / dòng {shop1} mình nhập tay hôm trước / đừng ghi lại {shop1}, có rồi
+STATEMENT_QUERY: [có|được] mấy dòng / tổng chi bao nhiêu / tổng tiền vào là mấy / bao nhiêu khoản chưa rõ nhóm / trùng mấy dòng / dòng nào chưa phân nhóm / khoản lớn nhất trong file
+STATEMENT_RULE: {shop1} [thuộc|tính vào|là tiền] {nhom1} / mọi khoản {shop1} là {nhom1} / sau này gặp {shop1} thì ghi {nhom1} / nhớ {shop1} là {nhom1} nhé / {shop2} thì để {nhom2} / {shop1} xếp vào {nhom1}
+STATEMENT_COMMIT: [ghi|lưu] mấy dòng rõ rồi trước / dòng nào chắc thì ghi luôn
+STATEMENT_ROW_SET: khoản chuyển cho {ten1} là [trả nợ|cho mượn] / dòng hoàn tiền trừ ra
+STATEMENT_KEEP_DRAFT: [mai|tối] duyệt tiếp / giữ nháp đó đã / đang bận, để đó lát xem / chưa ghi vội, giữ lại
+STATEMENT_HELP: sao có dòng màu khác / nhóm này ở đâu ra / xem bản đầy đủ ở đâu / chỉnh trên web được không
+@2
+STATEMENT_UNDO: [hủy|bỏ] lần nhập vừa rồi >> chắc chắn / nhập nhầm file, hoàn tác >> ừ chắc chắn
+STATEMENT_RULE: {shop1} phải là {nhom1} / đổi {shop1} sang {nhom1}
+STATEMENT_FILE_DELETE: [xóa|bỏ] file [sao kê|đó] [đi|giúp] / đừng giữ file của mình / dọn file gốc
+STATEMENT_START: nhập [thêm|tiếp] [một file nữa|tháng khác] / còn file {bank1} nữa / mình gửi file khác nhé
+@3
+NONE: sao kê khai thuế khó thế / kê cái tủ sát tường / sao trên trời đẹp quá
+STATEMENT_HELP: sao kê dùng để làm gì / sao kê khác gì lịch sử giao dịch
+#10
+@0
+BUDGET_DAILY: [nay|bữa nay] [xài|tiêu] được [mấy|bao nhiêu] / hôm nay còn được bao nhiêu / mỗi ngày được mấy đồng / còn dư bao nhiêu cho hôm nay / nay mua thêm được không / tới tối còn tiêu được mấy / mai tiêu được bao nhiêu / ngân sách hôm nay còn không / hôm nay hết suất tiêu chưa / tính giùm mỗi ngày còn mấy / cuối tuần này tiêu được bao nhiêu / hôm nay lỡ tiêu rồi, còn được nữa không
+BUDGET_CHECK: [mua|sắm] món {tien1} [có ổn|có lố|được] không / tối nay đi nhậu {tien1} nổi không / tiêu {tien1} có sao không / đôi giày {tien1} có nên mua không / {tien1} thì có vượt không / liệu mua {tien1} được chưa
+BUDGET_WHAT_IF: [giả sử|nếu] [mua|tiêu] {tien1} thì còn mấy / tiêu {tien1} rồi thì mỗi ngày còn bao nhiêu / lỡ mua {tien1} thì sao / bớt ra {tien1} thì mỗi ngày mấy / để riêng {tien1} thì còn được bao nhiêu
+BUDGET_EXPLAIN: hôm nay tiêu được bao nhiêu >> [tính sao ra vậy|ở đâu ra số đó] / hôm nay tiêu được bao nhiêu >> sao hôm qua nhiều hơn / hôm nay tiêu được bao nhiêu >> [giải thích coi|vì sao có nhiêu đó]
+@1
+BUDGET_SET: [khoảng|tầm] {han1} [mỗi tháng|] / cho mình {han1} / tháng này {han1} / {han1} thôi / dùng mức tháng rồi / đặt theo tuần / bằng tháng trước / một tháng xài {han1}
+BUDGET_SAVE: {han1} >> [ok|ừ|được] lưu đi / {han1} >> chốt
+BUDGET_SUGGEST: [nên để|gợi ý] bao nhiêu / bạn tính giúp mình một mức / bao nhiêu là vừa với mình / mình chẳng biết đặt mấy, gợi ý đi
+NONE: chưa biết nữa, để sau / thôi khỏi đặt
+@2
+BUDGET_SET: [tăng|đổi] thành {han2} / tháng này cho {han2} / nới ra {han2}
+BUDGET_HELP: vượt rồi thì sao / tháng sau có bị trừ không / phần dư có cộng qua tháng sau không / âm thì tính thế nào
+EXPENSE_EXCLUDE: [đừng|không] tính cái điện thoại / khoản đó hiếm khi có, bỏ ra / cái đó mua một lần, đừng cộng vào / trừ khoản lớn đó ra
+BUDGET_DAILY: còn mấy ngày nữa, ngày được mấy / vậy giờ mỗi ngày mấy đồng
+REPORT_BUDGET: tháng rồi có lố không / mấy tháng trước vượt mấy lần / tháng trước giữ được hạn mức không
+@3
+NONE: tiêu xay để đâu / đời còn lại được bao nhiêu / tiêu tan mộng đẹp
+EXPENSE_ADD: tiêu mất {tien1} rồi / nay xài {tien1}
+#11
+@0
+UNUSUAL_EXPLAIN: [tại|do] [khoản|cái] nào / sao cao vậy / cái gì làm tăng thế / vì sao gấp đôi / khoản nào gây ra / chỗ nào lạ
+REPORT_CATEGORY: [xem|liệt kê] các khoản đó / có những khoản gì trong đó / tuần này còn cao không / mở chi tiết {nhom1}
+UNUSUAL_NOTE: [tháng này|đợt này] [có đám cưới|nhà có việc|đi du lịch] nên vậy / tại mua đồ Tết đó / do con nhập học / ghi chú là tháng này sửa nhà
+UNUSUAL_IGNORE: [vậy là|cái đó] bình thường / không sao đâu, bỏ qua / kệ đi / tháng này vậy là đúng rồi / không có gì lạ đâu
+UNUSUAL_OFF: [khỏi|ngưng] báo {nhom1} / nhóm này đừng để ý nữa / {nhom1} tăng cũng kệ, đừng báo
+REPORT_COMPARE: tháng trước thì [bao nhiêu|sao] / {nhom2} có tăng không / so với mấy tháng gần đây / năm ngoái giờ này bao nhiêu / hơn tháng trước mấy phần
+BUDGET_SET: chặn ở {tien1} đi / tháng sau cho {tien1} thôi / nhóm này tối đa {tien1}
+EXPENSE_CATEGORY: khoản đó phải là {nhom2} / xếp nhầm rồi, {nhom2} mới đúng
+ACK: ừ biết mà / ok cảm ơn
+EXPENSE_EXCLUDE: khoản nào vậy >> đó là tiền ứng cho công ty, bỏ ra / khoản nào vậy >> cái đó trả hộ người khác
+@1
+UNUSUAL_SET: [tăng|hơn] {ty1} [thì báo|hãy nói] / tính theo 3 tháng gần nhất / [bỏ|trừ] tiền nhà ra / chỉ canh {nhom1} [với|và] {nhom2} / mỗi tuần báo một lần / trên 500k mới báo / đừng tính học phí / theo dõi mọi nhóm / nhạy hơn chút / khoản nào trên 1 triệu thì báo / bớt nhạy đi, báo nhiều quá
+UNUSUAL_OFF: [thôi|ngưng] báo bất thường / không cần báo nữa / tắt cái cảnh báo này
+UNUSUAL_HELP: [bao nhiêu|thế nào] thì gọi là bất thường / dựa vào đâu mà báo / chưa đủ dữ liệu thì sao / lấy tháng nào làm chuẩn
+@2
+REPORT_COMPARE: [nhóm nào|cái gì] tăng nhiều nhất / bớt được nhóm nào / so theo tuần xem / thế là đỡ hơn chưa / hơn hay kém tháng rồi / nhóm nào giảm mạnh / không tính khoản lớn thì sao / tháng này khá hơn không
+REPORT_AVERAGE: [bình quân|trung bình] một tháng / mỗi tháng thường hết mấy / tính trung bình 3 tháng
+REPORT_LARGEST: tháng nào xài nhiều nhất / tháng nào đỉnh nhất / năm nay tháng nào nặng nhất
+REPORT_CATEGORY: {nhom2} nữa / xem {nhom2} / thế {nhom2} thì sao
+REPORT_CHART: [cho|xem] biểu đồ / vẽ ra cho dễ nhìn / có hình không / làm cái đồ thị
+UNUSUAL_QUERY: có khoản nào lạ không / chi tiêu có gì khác thường không / tháng này ổn chứ / dò xem có gì sai sai không
+@3
+NONE: thời tiết bất thường ghê / {ten1} cư xử lạ lùng / đọc báo mỏi mắt / giá cả leo thang
+#12
+@0
+HOUSEHOLD_INVITE: [mời|thêm|rủ] {ten1} vào [ví|] / lấy mã mời / làm sao để {ten1} vào chung / gửi mã cho {ten1} / mã cũ hết hạn, cho mã mới / cho link mời đi / thêm {ten2} nữa
+HOUSEHOLD_ROLE: {ten1} [được|có quyền] ghi [luôn|nhé] / đừng cho {ten1} sửa / {ten1} xem thôi nhé / cho {ten1} toàn quyền ghi / đổi quyền {ten1} thành chỉ xem
+HOUSEHOLD_RENAME: [đặt|đổi] tên ví là {vi2} / gọi là {vi2} đi / tên mới {vi2}
+WALLET_SET: [trong ví|bắt đầu] có sẵn {tien1} / bỏ vào trước {tien1} / số dư đầu {tien1}
+HOUSEHOLD_CANCEL: khỏi tạo / hủy tạo ví / thôi đừng tạo nữa
+HOUSEHOLD_HELP: mấy người dùng được / {ten1} thấy ví riêng của mình không / {ten1} dùng Zalo có vào được không / vào chung kiểu gì / có mất phí không
+HOUSEHOLD_INVITE_REVOKE: cho mình mã mời >> [bỏ|thu hồi] mã đó / cho mình mã mời >> lỡ gửi nhầm người, hủy mã
+@1
+EXPENSE_ADD: {mon21} hết {tien1} / [vừa|mới] mua {mon21} {tien1} / {tien1} {mon21} tính ví chung / {mon21} {tien1} cho cả nhà
+EXPENSE_MOVE_WALLET: {mon21} {tien1} >> [khoản đó|cái này] là của riêng mình / {mon21} {tien1} >> cái này tiền riêng / {mon21} {tien1} >> nhầm ví rồi, ví riêng cơ / {mon21} {tien1} >> chuyển qua ví mình
+WALLET_CONTRIBUTE: {ten1} góp {tien1} / mình bỏ vào {tien1} / {ten1} nạp {tien1} / hai đứa mỗi người góp {tien1} / vợ mới bỏ thêm {tien1}
+WALLET_DEFAULT: [sau này|từ nay] ghi vào ví chung [hết|] / để ví chung làm mặc định / mặc định ví riêng nhé / khỏi hỏi, cứ ghi ví chung
+EXPENSE_EDIT: {mon21} {tien1} >> {tien2} mới đúng / {mon21} {tien1} >> nhầm, {tien2}
+WALLET_STATUS: đang ghi vào ví nào vậy / khoản vừa rồi vào ví nào / giờ là ví chung hay riêng
+@2
+WALLET_BALANCE: ví [còn|có] mấy tiền / tiền chung còn không / trong ví chung còn bao nhiêu / số dư ví
+HOUSEHOLD_REPORT: [ai|người nào] xài nhiều hơn / {ten1} tiêu bao nhiêu / tháng này nhà mình hết mấy / {ten1} ghi gì mới / mỗi người chi bao nhiêu / ai góp ít hơn / xem khoản {ten1} ghi / tháng này ví chung chi gì / khoản gần nhất là gì
+HOUSEHOLD_SETTLE: [ai|người nào] phải đưa thêm / chia đôi ra xem / tính xem ai nợ ai / cân đối hai bên đi / mình phải bù bao nhiêu
+REPORT_TOTAL: riêng mình chi mấy / phần riêng của mình bao nhiêu
+EXPORT: [xuất|tải] file ví chung / cho file excel ví chung
+@3
+HOUSEHOLD_REMOVE_MEMBER: [xóa|loại] {ten1} khỏi ví >> [chắc chắn|ừ chắc chắn]
+HOUSEHOLD_LOCK: khóa ví lại / không cho ai ghi nữa / đóng băng ví chung / ngưng ghi ví này
+NONE: cho {ten1} ra khỏi ví >> à thôi giữ lại / {ten1} là vợ mình
+ASK: mình rút khỏi ví chung / {ten1} làm chủ ví thay mình
+@4
+NONE: ví cầm tay đẹp ghê / {ten1} để quên ví ở quán / ví von thế thôi
+EXPENSE_ADD: mua bóp mới {tien1} / ăn riêng {nho1}

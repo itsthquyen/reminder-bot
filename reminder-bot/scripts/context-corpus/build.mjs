@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {hash, heldFrames, problems, readFrames, SLOT, slotsOf} from './frames.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(HERE, '../../src/test/resources/corpus/features')
@@ -13,38 +14,9 @@ const INTERRUPTED = 200
 const HELD_OUT_PERCENT = 20
 
 // ── Ngẫu nhiên có hạt giống: chạy lại luôn ra đúng bộ cũ ──────────────────────────
-const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
 const random = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
 const pick = (rng, list) => list[Math.floor(rng() * list.length)]
 const shuffle = (rng, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
-
-// ── Đọc tình huống ────────────────────────────────────────────────────────────────
-const SLOT = /\{([a-z]+\d?)(\d)(#?)\}/g
-const slotsOf = text => new Set([...text.matchAll(SLOT)].map(m => m[1] + m[2]))
-const problems = []
-
-function readFrames() {
-    const shared = {}, features = []
-    let feature, group
-    for (const file of fs.readdirSync(path.join(HERE, 'frames')).sort()) {
-        for (const line of fs.readFileSync(path.join(HERE, 'frames', file), 'utf8').split(/\r?\n/)) {
-            const head = line.match(/^#(\d\d) ([a-z0-9-]+) \| (.+)$/)
-            if (head) { features.push(feature = {id: head[1], slug: head[2], title: head[3], slots: {}, groups: []}); continue }
-            if (line.startsWith('$')) {
-                const [name, values] = [line.slice(1, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]
-                ;(feature ? feature.slots : shared)[name] = values.split('|').map(v => { const [show, value] = v.split('~'); return {show, value: value ?? show} })
-            } else if (line.startsWith('## ')) feature.groups.push(group = {name: line.slice(3), openers: [], frames: []})
-            else if (line.startsWith('@ ')) group.openers.push(line.slice(2))
-            else if (line.startsWith('- ')) {
-                const at = line.lastIndexOf(' => ')
-                if (at < 0) { problems.push(`${feature.id}: thiếu đáp án: ${line}`); continue }
-                group.frames.push({text: line.slice(2, at), expect: line.slice(at + 4)})
-            }
-        }
-    }
-    for (const f of features) f.slots = {...shared, ...f.slots}
-    return features
-}
 
 function fill(feature, rng, ...texts) {
     const chosen = {}
@@ -124,8 +96,8 @@ function build(feature) {
         if (!openers.length) problems.push(`${feature.id}: đáp án dùng ${need} nhưng không câu mở đầu nào có: ${f.text}`)
         return {...f, group: g.name, openers, held: false, key: g.name + f.text, made: 0}
     })).filter(f => f.openers.length)
-    // Cất riêng theo CẢ tình huống, để câu cất đi không phải là bản chép của câu mở
-    ;[...frames].sort((a, b) => hash(a.key) - hash(b.key)).slice(0, Math.round(frames.length * HELD_OUT_PERCENT / 100)).forEach(f => f.held = true)
+    const kept = heldFrames(feature)
+    frames.forEach(f => f.held = kept.has(f.key))
     const chat = shuffle(rng, real['tatoeba:chuyen-phiem']).concat(shuffle(rng, real['wildchat:ngoai-pham-vi']))
     const add = (frame, interruption) => {
         for (let attempt = 0; attempt < 25; attempt++) {
