@@ -5,6 +5,9 @@ import java.util.regex.Pattern;
 /** Mẫu câu ClauseSplitter dùng để nhận ý. Biên dịch sẵn một lần. */
 public final class ClauseSplitterPatterns {
 
+    /** “…, không biết có nhớ không” là lời than kèm theo, không phải câu hỏi riêng. */
+    public static final Pattern MUSING = Pattern.compile("^khong (?:biet|nho|chac|hieu)\\b.*");
+
     public static final String F = "(?iuU)";
     public static final Pattern CUT = Pattern.compile(F + ",\\s+(?:(?:và|còn|rồi|với|thì) )?|[.;]\\s+|\\s+(?:và|còn|với|rồi|thì)\\s+");
     public static final Pattern REMIND = Pattern.compile(F + "(?:^|.*\\s)(?:nhắc|nhac)(?=\\s).*");

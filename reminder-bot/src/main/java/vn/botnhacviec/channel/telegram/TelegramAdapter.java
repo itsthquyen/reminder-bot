@@ -88,6 +88,11 @@ public class TelegramAdapter implements ChannelAdapter {
     }
 
     @Override
+    public void sendVoice(String chatId, byte[] ogg) {
+        api.uploadVoice(chatId, ogg);
+    }
+
+    @Override
     public void acknowledgeTap(IncomingMessage cb) {
         try {
             api.answerCallbackQuery(cb.callbackId(), null);

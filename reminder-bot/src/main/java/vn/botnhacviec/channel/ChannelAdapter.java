@@ -45,6 +45,10 @@ public interface ChannelAdapter {
         return true;
     }
 
+    /** Gửi một đoạn tiếng OGG. Nền tảng không hỗ trợ thì bỏ qua, vì phần chữ luôn được gửi trước. */
+    default void sendVoice(String chatId, byte[] ogg) {
+    }
+
     /** Tải ảnh người dùng gửi (theo mã ảnh của nền tảng). Empty nếu nền tảng không hỗ trợ / lỗi. */
     default Optional<byte[]> downloadPhoto(String photoRef) {
         return Optional.empty();

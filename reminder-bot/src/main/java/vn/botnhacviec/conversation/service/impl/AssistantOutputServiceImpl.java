@@ -8,9 +8,9 @@ import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
+import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.AssistantOutputService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
-import vn.botnhacviec.conversation.service.MessageSendingService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
@@ -26,20 +26,21 @@ public class AssistantOutputServiceImpl implements AssistantOutputService {
     private final ConversationMemoryService conversationMemoryService;
     private final ShownItemMemoryService shownItemMemoryService;
     private final AccountGuardService guard;
-    private final MessageSendingService sender;
     private final NoteService notes;
 
     public AssistantOutputServiceImpl(ConversationMemoryService conversationMemoryService, ShownItemMemoryService shownItemMemoryService, AccountGuardService guard,
-                                      MessageSendingService sender, NoteService notes) {
+                                      NoteService notes) {
         this.conversationMemoryService = conversationMemoryService;
         this.shownItemMemoryService = shownItemMemoryService;
         this.guard = guard;
-        this.sender = sender;
         this.notes = notes;
     }
 
     @Override
-    public AssistantService.Out open(ChannelAdapter adapter, String chatId, Long accountId) {
+    public AssistantService.Out open(ChatReply reply) {
+        ChannelAdapter adapter = reply.adapter();
+        String chatId = reply.chatId();
+        Long accountId = reply.accountId();
         return new AssistantService.Out() {
             @Override
             public String scope() { return "chat-"+accountId; }
@@ -51,12 +52,7 @@ public class AssistantOutputServiceImpl implements AssistantOutputService {
 
             @Override
             public void send(OutgoingMessage m) {
-                try {
-                    if (guard.chatLocked(accountId)) return;
-                    sender.send(adapter, chatId, accountId, m);
-                } catch (RuntimeException e) {
-                    log.warn("Gửi trả lời thất bại tới {} chat {}: {}", adapter.channel(), chatId, e.getMessage());
-                }
+                if (!guard.chatLocked(accountId)) reply.send(m);
             }
 
             @Override

@@ -111,10 +111,19 @@ public class StatementImportServiceImpl implements StatementImportService {
         return statement;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public String suggest(long userId, String description) {
+        return suggest(description, rules.findByUserId(userId));
+    }
+
     private static String category(StatementRow row, List<StatementRule> known) {
-        if (!row.isOutgoing()) return null;
-        String text = ChatLanguage.fold(row.getDescription());
-        return known.stream().filter(r -> text.contains(ChatLanguage.fold(r.getMerchant()))).map(StatementRule::getCategory).reduce((a, b) -> b).orElseGet(() -> MerchantReader.category(row.getDescription()));
+        return row.isOutgoing() ? suggest(row.getDescription(), known) : null;
+    }
+
+    private static String suggest(String description, List<StatementRule> known) {
+        String text = ChatLanguage.fold(description);
+        return known.stream().filter(r -> text.contains(ChatLanguage.fold(r.getMerchant()))).map(StatementRule::getCategory).reduce((a, b) -> b).orElseGet(() -> MerchantReader.category(description));
     }
 
     private boolean duplicate(long userId, StatementRow row) {

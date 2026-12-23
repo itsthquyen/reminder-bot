@@ -1,0 +1,166 @@
+package vn.botnhacviec.aihelp.service.impl;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+import vn.botnhacviec.aihelp.constants.AiHelpConstants;
+import vn.botnhacviec.aihelp.constants.AiHelpMessages;
+import vn.botnhacviec.aihelp.domain.AiRequest;
+import vn.botnhacviec.aihelp.dto.Suggestion;
+import vn.botnhacviec.aihelp.service.AiHelpService;
+import vn.botnhacviec.aihelp.service.HardPhraseService;
+import vn.botnhacviec.aihelp.service.PhraseGuesser;
+import vn.botnhacviec.channel.OutgoingMessage.Button;
+import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.dto.FeatureContext;
+import vn.botnhacviec.feature.dto.FeatureMessage;
+import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.feature.service.FeatureRouterService;
+import vn.botnhacviec.user.dto.UserContext;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.stream.Collectors;
+
+import static vn.botnhacviec.aihelp.constants.HardPhrasePatterns.*;
+
+/** Đoán câu vòng vo rồi hỏi lại, và phần bật tắt AI. */
+@Service
+public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
+
+    private static final String BUTTON = FeatureRouterService.BUTTON_PREFIX + FeatureKind.AI_HELP.key() + ":";
+    private static final String YES = "yes";
+    private static final String NO = "no";
+
+    private final AiHelpService help;
+    private final PhraseGuesser rules;
+    private final PhraseGuesser ai;
+    private final FeatureContextService contexts;
+    private final TimeProvider time;
+
+    public AiHelpHandlerImpl(AiHelpService help, @Qualifier("ruleGuesser") PhraseGuesser rules, @Qualifier("aiGuesser") PhraseGuesser ai, FeatureContextService contexts, TimeProvider time) {
+        this.help = help;
+        this.rules = rules;
+        this.ai = ai;
+        this.contexts = contexts;
+        this.time = time;
+    }
+
+    @Override
+    public FeatureKind kind() {
+        return FeatureKind.AI_HELP;
+    }
+
+    // ------------------------------------------------------------------ đoán rồi hỏi lại
+
+    private FeatureResult propose(FeatureMessage message, Suggestion guess) {
+        contexts.open(message.accountId(), kind(), AiHelpConstants.CONFIRM_STEP, guess.command());
+        var result = FeatureResult.of("AI_SUGGEST").with("command", guess.action());
+        for (var field : guess.fields().entrySet()) result = result.with(field.getKey(), field.getValue());
+        return result.say(AiHelpMessages.GUESS.formatted(guess.command()), List.of(List.of(new Button(AiHelpMessages.YES, BUTTON + YES), new Button(AiHelpMessages.NO, BUTTON + NO))));
+    }
+
+    @Override
+    public Optional<FeatureResult> lastTry(UserContext context, String text) {
+        var message = FeatureMessage.of(context, text, time.nowIn(context.user().zone()));
+        return ai.guess(message).map(g -> propose(message, g));
+    }
+
+    @Override
+    public Optional<FeatureResult> press(FeatureMessage message, String data) {
+        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(AiHelpConstants.CONFIRM_STEP)).map(c -> decide(message, c, data.equals(YES)));
+    }
+
+    private FeatureResult decide(FeatureMessage message, FeatureContext context, boolean yes) {
+        contexts.close(message.accountId());
+        return yes ? FeatureResult.command(context.value()) : FeatureResult.of("NONE").say(AiHelpMessages.DROPPED);
+    }
+
+    @Override
+    public Optional<FeatureResult> handle(FeatureMessage message) {
+        String said = message.folded();
+        if (ON.matcher(said).matches()) return Optional.of(on(message));
+        if (OFF.matcher(said).matches()) return Optional.of(off(message));
+        if (WHY.matcher(said).matches()) {
+            open(message, AiHelpConstants.TALK_STEP);
+            return Optional.of(FeatureResult.of("AI_HELP").with("topic", "why").say(AiHelpMessages.HELP_WHY));
+        }
+        if (FORGET.matcher(said).matches()) return Optional.of(FeatureResult.of("CONTEXT_FORGET").run(AiHelpMessages.FORGET));
+        if (SECRET.matcher(said).matches()) return Optional.empty();
+        return rules.guess(message).map(g -> propose(message, g));
+    }
+
+    @Override
+    public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
+        if (context.at(AiHelpConstants.CONFIRM_STEP) || context.at(AiHelpConstants.CLEAR_STEP)) {
+            boolean yes = AGREE.matcher(message.folded()).matches();
+            if (yes || ItemWordPatterns.NO.matcher(message.folded()).matches() || REFUSE.matcher(message.folded()).matches()) return Optional.of(context.at(AiHelpConstants.CLEAR_STEP) ? clear(message, yes) : decide(message, context, yes));
+        }
+        if (SECRET.matcher(message.folded()).matches()) return Optional.of(FeatureResult.ask(AiHelpMessages.SECRET));
+        return handle(message).or(() -> settings(message)).or(() -> ask(message));
+    }
+
+    // ------------------------------------------------------------------ bật tắt
+
+    private void open(FeatureMessage message, String step) {
+        contexts.open(message.accountId(), kind(), step, "");
+    }
+
+    private FeatureResult on(FeatureMessage message) {
+        help.change(message.userId(), s -> s.setEnabled(true));
+        open(message, AiHelpConstants.TALK_STEP);
+        return FeatureResult.of("AI_ON").say(help.available() ? AiHelpMessages.ON : AiHelpMessages.NOT_AVAILABLE);
+    }
+
+    private FeatureResult off(FeatureMessage message) {
+        help.change(message.userId(), s -> s.setEnabled(false));
+        open(message, AiHelpConstants.TALK_STEP);
+        return FeatureResult.of("AI_OFF").say(AiHelpMessages.OFF);
+    }
+
+    private Optional<FeatureResult> settings(FeatureMessage message) {
+        String said = message.folded();
+        if (ON_SHORT.matcher(said).matches()) return Optional.of(on(message));
+        Matcher limit = LIMIT.matcher(said);
+        if (limit.matches()) {
+            int count = Math.clamp(Integer.parseInt(limit.group(1)), 0, AiHelpConstants.MAX_DAILY_LIMIT);
+            help.change(message.userId(), s -> s.setDailyLimit(count));
+            return Optional.of(FeatureResult.of("AI_SET").with("daily_limit", limit.group(1)).say(AiHelpMessages.LIMIT.formatted(count)));
+        }
+        if (NOT_MONEY.matcher(said).matches()) {
+            help.change(message.userId(), s -> s.setExcludeMoney(true));
+            return Optional.of(FeatureResult.of("AI_SET").with("exclude", "money").say(AiHelpMessages.NOT_MONEY));
+        }
+        if (AUTO.matcher(said).matches()) return Optional.of(FeatureResult.ask(AiHelpMessages.ALWAYS_ASKS));
+        if (!CLEAR.matcher(said).matches()) return Optional.empty();
+        open(message, AiHelpConstants.CLEAR_STEP);
+        return Optional.of(FeatureResult.ask(AiHelpMessages.ASK_CLEAR.formatted(help.history(message.userId()).size())));
+    }
+
+    private FeatureResult clear(FeatureMessage message, boolean yes) {
+        open(message, AiHelpConstants.TALK_STEP);
+        if (!yes) return FeatureResult.of("NONE").say(AiHelpMessages.KEPT);
+        help.clearHistory(message.userId());
+        return FeatureResult.of("AI_HISTORY_CLEAR").say(AiHelpMessages.CLEARED);
+    }
+
+    private Optional<FeatureResult> ask(FeatureMessage message) {
+        String said = message.folded();
+        var info = FeatureResult.of("AI_HELP");
+        if (PRIVACY.matcher(said).matches()) return Optional.of(info.with("topic", "privacy").say(AiHelpMessages.HELP_PRIVACY));
+        if (MASKING.matcher(said).matches()) return Optional.of(info.with("topic", "masking").say(AiHelpMessages.HELP_MASKING));
+        if (PRICE.matcher(said).matches()) return Optional.of(info.with("topic", "price").say(AiHelpMessages.HELP_PRICE));
+        if (STATUS.matcher(said).matches()) {
+            var setting = help.setting(message.userId());
+            boolean on = setting.isEnabled() && help.available();
+            return Optional.of(FeatureResult.of("AI_STATUS").say(AiHelpMessages.STATUS.formatted(on ? AiHelpMessages.STATUS_ON : AiHelpMessages.STATUS_OFF, help.usedToday(message.userId(), message.today()), setting.getDailyLimit())));
+        }
+        if (!HISTORY.matcher(said).matches()) return Optional.empty();
+        var sent = help.history(message.userId());
+        return Optional.of(FeatureResult.of("AI_HISTORY").say(sent.isEmpty() ? AiHelpMessages.HISTORY_NONE : AiHelpMessages.HISTORY.formatted(sent.stream().limit(AiHelpConstants.HISTORY_SHOWN).map(AiRequest::getMasked).map(AiHelpMessages.HISTORY_LINE::formatted).collect(Collectors.joining()))));
+    }
+}

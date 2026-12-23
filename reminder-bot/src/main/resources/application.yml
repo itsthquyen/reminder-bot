@@ -61,6 +61,15 @@ app:
     oa-secret-key: ${ZALO_OA_SECRET_KEY:}
     messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
 
+  # Tự nhận giao dịch ngân hàng qua SePay. Tắt cho tới khi chủ bot đăng ký và bật.
+  bank-feed:
+    enabled: ${BANK_FEED_ENABLED:false}
+
+  # Trả lời bằng giọng nói, chạy trên máy này. Cần đặt giọng vi_VN-vais1000-medium vào
+  # media-runtime/models/vais1000 trước (khoảng 63 MB, giấy phép CC BY 4.0, phải ghi nguồn).
+  voice-reply:
+    enabled: ${VOICE_REPLY_ENABLED:false}
+
   ai:
     enabled: ${AI_ENABLED:false}
     api-key: ${ANTHROPIC_API_KEY:}

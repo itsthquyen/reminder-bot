@@ -117,21 +117,37 @@ public class TelegramApiClient {
 
     /** Tải ảnh lên từ bộ nhớ (dùng khi file_id không còn dùng được). */
     public void uploadPhoto(String chatId, byte[] image, String caption, Map<String, Object> keyboard) {
-        org.springframework.util.LinkedMultiValueMap<String, Object> form = new org.springframework.util.LinkedMultiValueMap<>();
+        var form = new org.springframework.util.LinkedMultiValueMap<String, Object>();
         form.add("chat_id", chatId);
         if (keyboard != null) form.add("reply_markup", JSON.writeValueAsString(keyboard));
         if (caption != null) {
             form.add("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
         }
-        form.add("photo", new org.springframework.core.io.ByteArrayResource(image) {
+        form.add("photo", file(image, "photo.jpg"));
+        upload("/sendPhoto", form);
+    }
+
+    /** Gửi tin thoại, dữ liệu là OGG mã hóa Opus. */
+    public void uploadVoice(String chatId, byte[] ogg) {
+        var form = new org.springframework.util.LinkedMultiValueMap<String, Object>();
+        form.add("chat_id", chatId);
+        form.add("voice", file(ogg, "voice.ogg"));
+        upload("/sendVoice", form);
+    }
+
+    private static org.springframework.core.io.Resource file(byte[] data, String name) {
+        return new org.springframework.core.io.ByteArrayResource(data) {
             @Override
             public String getFilename() {
-                return "photo.jpg";
+                return name;
             }
-        });
+        };
+    }
+
+    private void upload(String method, org.springframework.util.MultiValueMap<String, Object> form) {
         TgResponse<Object> r;
         try {
-            r = rest.post().uri("/sendPhoto").contentType(MediaType.MULTIPART_FORM_DATA).body(form)
+            r = rest.post().uri(method).contentType(MediaType.MULTIPART_FORM_DATA).body(form)
                     .exchange((req, res) -> res.bodyTo(new ParameterizedTypeReference<TgResponse<Object>>() {
                     }));
         } catch (RestClientException e) {

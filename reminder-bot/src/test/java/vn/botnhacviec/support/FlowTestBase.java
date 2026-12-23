@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Import;
         "app.zalo.enabled=false",
         "app.base-url=https://bot.example.com",
         "app.ai.enabled=false",
+        "app.bank-feed.enabled=true",
         "app.daily.enabled=false",
         "app.notes.data-dir=target/test-data"
 })

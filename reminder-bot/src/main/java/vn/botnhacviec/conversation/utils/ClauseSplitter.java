@@ -36,6 +36,7 @@ public final class ClauseSplitter {
     private static Optional<List<String>> pair(String a, String b, LocalDateTime now, VietnameseTimeParser parser) {
         boolean moneyA = money(a), moneyB = money(b), remindA = ClauseSplitterPatterns.REMIND.matcher(a).matches(), remindB = ClauseSplitterPatterns.REMIND.matcher(b).matches();
         boolean asksA = ClauseSplitterPatterns.ASKS.matcher(ChatLanguage.fold(a)).matches(), asksB = ClauseSplitterPatterns.ASKS.matcher(ChatLanguage.fold(b)).matches();
+        if (ClauseSplitterPatterns.MUSING.matcher(ChatLanguage.fold(b)).matches()) return Optional.empty();
         boolean noteA = ChatInputParser.notePrefix(a).isPresent();
         if (remindB && !remindA && !moneyB && (moneyA && !asksA || noteA) && complete(b, now, parser)) return Optional.of(List.of(a, b));
         if (remindA && !remindB && !moneyA && moneyB && !asksB && ClauseSplitterPatterns.SPENT.matcher(ChatLanguage.fold(b)).matches() && complete(a, now, parser)) return Optional.of(List.of(a, b));

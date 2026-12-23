@@ -34,6 +34,9 @@ public interface StatementImportService {
     /** Xếp nhóm cho mọi dòng của người bán; đã ghi rồi thì sửa cả khoản đã ghi. */
     int categorize(StatementImport statement, long userId, String merchant, String category);
 
+    /** Nhóm chi gợi ý theo lời dặn của người dùng, rồi tới danh sách người bán hay gặp; null nếu không rõ. */
+    String suggest(long userId, String description);
+
     void remember(long userId, String merchant, String category);
 
     CommitSummary commit(long userId, StatementImport statement, boolean onlySure, LocalDate today);

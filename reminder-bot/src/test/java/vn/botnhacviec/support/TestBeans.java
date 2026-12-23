@@ -7,10 +7,12 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
+import vn.botnhacviec.bankfeed.service.BankFeedService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.feature.job.FeatureTickJob;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.linkdigest.service.PageMemory;
 import vn.botnhacviec.marketprice.constants.PriceKind;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 
@@ -33,9 +35,15 @@ public class TestBeans {
     }
 
     @Bean
-    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram,
+    @Primary
+    public FakePages fakePages() {
+        return new FakePages();
+    }
+
+    @Bean
+    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram, FakePages pages, PageMemory pageMemory, BankFeedService bankFeed,
                                  ObjectProvider<ConversationService> bot) {
-        return new TalkEvents(clock, reminders, features, contexts, db, telegram, bot);
+        return new TalkEvents(clock, reminders, features, contexts, db, telegram, pages, pageMemory, bankFeed, bot);
     }
 
     @Bean

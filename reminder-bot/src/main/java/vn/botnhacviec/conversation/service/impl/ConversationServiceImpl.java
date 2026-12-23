@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.account.service.AccountGuardService;
+import vn.botnhacviec.aihelp.service.HardPhraseService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -29,7 +30,7 @@ import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.MediaDraftService;
 import vn.botnhacviec.conversation.service.MessageSendingService;
-import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
+import vn.botnhacviec.conversation.service.PhotoRecallService;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.PlainQuestionTranslator;
 import vn.botnhacviec.conversation.service.ReminderButtonService;
@@ -37,6 +38,7 @@ import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
+import vn.botnhacviec.conversation.service.TalkResetService;
 import vn.botnhacviec.conversation.service.TeachingButtonService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
@@ -57,13 +59,12 @@ import vn.botnhacviec.language.utils.NaturalVietnamese;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
-import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
-import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.service.UserService;
+import vn.botnhacviec.voicereply.service.VoiceReplyService;
 
 import java.util.List;
 import java.util.Locale;
@@ -77,7 +78,6 @@ public class ConversationServiceImpl implements ConversationService {
 
     private final ChannelRegistry channels;
     private final AssistantService assistant;
-    private final NoteService notes;
     private final ItemEditService edits;
     private final ShownItemMemoryService shownItemMemoryService;
     private final ItemDeletionService itemDeletionService;
@@ -95,11 +95,14 @@ public class ConversationServiceImpl implements ConversationService {
     private final MediaDraftService mediaDrafts;
     private final IncomingFileService incomingFiles;
     private final TeachingButtonService teachingButtons;
+    private final VoiceReplyService voiceReplies;
+    private final TalkResetService talkReset;
+    private final PhotoRecallService photoRecall;
+    private final HardPhraseService hardPhrases;
     private final GroupFeatureReplyService groupFeatures;
     private final SharedPhraseService shared;
     private final FeatureContextService featureContexts;
     private final AssistantOutputService outputs;
-    private final MoneyPhraseTranslator moneyPhraseTranslator;
     private final ConversationMemoryService conversationMemoryService;
     private final ChoicePromptService choicePromptService;
     private final FeatureRouterService features;
@@ -115,11 +118,11 @@ public class ConversationServiceImpl implements ConversationService {
 
     public ConversationServiceImpl(ChannelRegistry channels, UserService users, GroupConversationService group, ReminderButtonService callbacks,
                                MessageSendingService sender, VietnameseTimeParser parser, TimeProvider time,
-                               AssistantService assistant, NoteService notes, ItemEditService edits, ShownItemMemoryService shownItemMemoryService, ItemDeletionService itemDeletionService, PhraseTeachingService coach, ConversationFeedbackService feedback, PersonalItemConversationService organizer, TransactionInterpreterService interpreter,
+                               AssistantService assistant, ItemEditService edits, ShownItemMemoryService shownItemMemoryService, ItemDeletionService itemDeletionService, PhraseTeachingService coach, ConversationFeedbackService feedback, PersonalItemConversationService organizer, TransactionInterpreterService interpreter,
                                ExpenseConversationService spending, FinanceFocusService financeFocusService, ReminderDraftService plans,
                                AccountGuardService guard,
                                DailyInfoService dailyInfo,
-                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, TeachingButtonService teachingButtons, GroupFeatureReplyService groupFeatures, FeatureContextService featureContexts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
+                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, TeachingButtonService teachingButtons, VoiceReplyService voiceReplies, TalkResetService talkReset, PhotoRecallService photoRecall, HardPhraseService hardPhrases, GroupFeatureReplyService groupFeatures, FeatureContextService featureContexts, AssistantOutputService outputs, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
                                SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
                                FeatureRouterService features) {
         this.features = features;
@@ -131,16 +134,18 @@ public class ConversationServiceImpl implements ConversationService {
         this.mediaDrafts = mediaDrafts;
         this.incomingFiles = incomingFiles;
         this.teachingButtons = teachingButtons;
+        this.voiceReplies = voiceReplies;
+        this.talkReset = talkReset;
+        this.photoRecall = photoRecall;
+        this.hardPhrases = hardPhrases;
         this.groupFeatures = groupFeatures;
         this.shared = shared;
         this.featureContexts = featureContexts;
         this.outputs = outputs;
-        this.moneyPhraseTranslator = moneyPhraseTranslator;
         this.conversationMemoryService = conversationMemoryService;
         this.choicePromptService = choicePromptService;
         this.channels = channels;
         this.assistant = assistant;
-        this.notes = notes;
         this.edits = edits;
         this.shownItemMemoryService = shownItemMemoryService;
         this.itemDeletionService = itemDeletionService;
@@ -207,16 +212,13 @@ public class ConversationServiceImpl implements ConversationService {
             reply.send(ReplyBuilder.welcome(msg.displayName()));
             return;
         }
-        AssistantService.Out out = outputs.open(adapter, msg.externalChatId(), ctx.account().getId());
+        AssistantService.Out out = outputs.open(reply);
         if (msg.hasPhoto()) {
-            plans.clear(ctx.account().getId());
-            organizer.clear(ctx.account().getId());
-            spending.clear(ctx.account().getId());
-            coach.clear(ctx.account().getId());
-            shownItemMemoryService.clear(ctx.account().getId());
+            talkReset.interrupted(ctx.account().getId());
             var received = incomingFiles.receive(ctx, msg, reply, adapter, out);
             if (received.feature() != null) answerFeature(ctx, msg, reply, out, received.feature());
             if (received.spoken() != null && !answerSpoken(msg, received.spoken())) reply.send(recognized(ctx.user(), ctx.account().getId(), true, received.spoken(), ""));
+            voiceReplies.afterReply(ctx, adapter, msg.externalChatId(), reply.said(), received.spoken() != null);
             return;
         }
         // Có máy gõ dấu tách rời khỏi chữ (NFD): ghép lại trước, nếu không các mẫu có dấu đều trượt
@@ -256,6 +258,7 @@ public class ConversationServiceImpl implements ConversationService {
             if (i == 0 && parts.size() > 1 && ctx.isNew()) reply.send(ReplyBuilder.welcome(msg.displayName()));
             understand(ctx, parts.size() == 1 ? msg : msg.withSourceId(msg.messageId() + "#" + i), reply, out, parts.size() == 1 ? text : parts.get(i));
         }
+        voiceReplies.afterReply(ctx, adapter, msg.externalChatId(), reply.said(), false);
     }
 
     /** Tính năng trả lời xong, hoặc nhờ bộ có sẵn chạy một câu lệnh chuẩn. */
@@ -294,7 +297,11 @@ public class ConversationServiceImpl implements ConversationService {
         var step = everyday.late(ctx, text);
         if (step.reply() != null) reply.send(step.reply());
         else if (step.text() != null) route(ctx, msg, reply, out, step.text(), depth + 1);
-        else return false;
+        else {
+            var guess = hardPhrases.lastTry(ctx, text);
+            guess.ifPresent(g -> answerFeature(ctx, msg, reply, out, g));
+            return guess.isPresent();
+        }
         return true;
     }
 
@@ -356,25 +363,11 @@ public class ConversationServiceImpl implements ConversationService {
             return;
         }
         if(folded.equals("quen ngu canh")) {
-            spending.forget(ctx.account().getId());
-            shownItemMemoryService.clear(ctx.account().getId());
-            coach.clear(ctx.account().getId());
-            assistant.clearMemory(ctx.user().getId());
-            sender.clearChoices(ctx.account().getId());
-            conversationMemoryService.forget(chatAccount);
+            talkReset.forget(ctx);
             reply.send(ReplyBuilder.text(ConversationMessages.DA_QUEN_NGU_CANH_TAM));
             return;
         }
-        if(ConversationPatterns.XEM_GUI_LAI_ANH.matcher(folded).matches()) {
-            String ordinal=folded.substring(folded.lastIndexOf(' ')+1);
-            int index=switch(ordinal) {case "nhat"->1; case "hai"->2; case "ba"->3; default->Integer.parseInt(ordinal);};
-            shownItemMemoryService.photo(ctx.account().getId(),index).flatMap(id->notes.find(ctx.user().getId(),id))
-                    .filter(NoteView::isPhoto).ifPresentOrElse(n->{
-                        out.focusNotes(List.of(n.id()));
-                        out.sendPhoto(n,ConversationMessages.ANH.formatted(n.id()));
-                    },()->reply.send(ReplyBuilder.text(ConversationMessages.KHONG_CO_ANH_VI_TRI)));
-            return;
-        }
+        if (photoRecall.byOrder(ctx, folded, out, reply)) return;
         if(!channels.get(msg.channel()).orElseThrow().supportsButtons() && !ConversationPatterns.ROUTE_PATTERN.matcher(text).matches()) sender.clearChoices(ctx.account().getId());
         var training = coach.control(ctx.user(), ctx.account().getId(), text);
         if (training.isPresent()) {
@@ -451,12 +444,7 @@ public class ConversationServiceImpl implements ConversationService {
         if (note.isPresent()) {
             reply.send(assistant.saveText(ctx.user(), note.get(), out));
         } else if (ConversationPatterns.GUI_LAI_XEM_ANH.matcher(ChatLanguage.fold(text)).matches()) {
-            notes.latestPhoto(ctx.user().getId()).ifPresentOrElse(
-                    n -> {
-                        out.focusNotes(List.of(n.id()));
-                        out.sendPhoto(n, ConversationMessages.ANH_DA_LUU_GAN_NHAT.formatted(n.id()));
-                    },
-                    () -> reply.send(ReplyBuilder.text(ConversationMessages.MINH_CHUA_LUU_ANH_NAO)));
+            photoRecall.latest(ctx, out, reply);
         } else {
             AppUser user = ctx.user();
             switch (ChatIntent.detect(text)) {
@@ -502,7 +490,8 @@ public class ConversationServiceImpl implements ConversationService {
         Long account = ctx.account().getId();
         var typed = IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true, msg.displayName(), result.get().command())
                 .withSourceId(msg.callbackId() == null ? data : msg.callbackId());
-        understand(ctx, typed, new ChatReply(sender, adapter, msg.externalChatId(), account), outputs.open(adapter, msg.externalChatId(), account), result.get().command());
+        var again = new ChatReply(sender, adapter, msg.externalChatId(), account);
+        understand(ctx, typed, again, outputs.open(again), result.get().command());
     }
 
     private void handleButton(UserContext ctx, IncomingMessage msg, ChannelAdapter adapter) {
@@ -524,7 +513,8 @@ public class ConversationServiceImpl implements ConversationService {
             adapter.acknowledgeTap(msg);
             var typed = IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true, msg.displayName(), chosen)
                     .withSourceId(msg.callbackId() == null ? data : msg.callbackId());
-            understand(ctx, typed, new ChatReply(sender, adapter, msg.externalChatId(), account), outputs.open(adapter, msg.externalChatId(), account), chosen);
+            var again = new ChatReply(sender, adapter, msg.externalChatId(), account);
+            understand(ctx, typed, again, outputs.open(again), chosen);
             return;
         }
         if (data.startsWith(GroupFeatureRouter.BUTTON_PREFIX) && !msg.privateChat()) {
@@ -553,7 +543,7 @@ public class ConversationServiceImpl implements ConversationService {
         var more = ItemActionsPatterns.MORE.matcher(data);
         if (msg.privateChat() && (item.matches() || more.matches())) {
             adapter.acknowledgeTap(msg);
-            var out = outputs.open(adapter, msg.externalChatId(), account);
+            var out = outputs.open(new ChatReply(sender, adapter, msg.externalChatId(), account));
             if (item.matches()) {
                 out.send(edits.selectItem(ctx.user(), account, item.group(1).equals("reminder"),
                         Long.parseLong(item.group(3)), item.group(2).equals("delete")));
@@ -586,7 +576,8 @@ public class ConversationServiceImpl implements ConversationService {
         var typed = IncomingMessage.text(msg.channel(),msg.externalUserId(),msg.externalChatId(),true,msg.displayName(),text + "?").withSourceId(msg.messageId());
         var step = everyday.early(ctx,text + "?");
         if (step.reply() != null) reply.send(step.reply());
-        else route(ctx,typed,reply,outputs.open(adapter, msg.externalChatId(),ctx.account().getId()),step.text() == null ? text + "?" : step.text(),0);
+        else route(ctx,typed,reply,outputs.open(reply),step.text() == null ? text + "?" : step.text(),0);
+        voiceReplies.afterReply(ctx, adapter, msg.externalChatId(), reply.said(), true);
         return true;
     }
 

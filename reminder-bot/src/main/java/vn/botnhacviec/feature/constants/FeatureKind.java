@@ -16,6 +16,8 @@ public enum FeatureKind {
     TIMETABLE("timetable"),
     RAIN_ALERT("rain-alert"),
     WEATHER_RULE("weather-rule"),
+    /** Đứng trước các món có danh sách, vì “đọc danh sách đi chợ” là nhờ đọc thành tiếng. */
+    VOICE_REPLY("voice-reply"),
     MARKET_PRICE("market-price"),
     HEALTH_METRIC("health-metric"),
     FLASHCARD("flashcard"),
@@ -30,7 +32,6 @@ public enum FeatureKind {
     WEB_APP("web-app"),
     LINK_DIGEST("link-digest"),
     MESSAGE_DRAFT("message-draft"),
-    VOICE_REPLY("voice-reply"),
     AI_HELP("ai-help"),
     JOURNAL("journal");
 

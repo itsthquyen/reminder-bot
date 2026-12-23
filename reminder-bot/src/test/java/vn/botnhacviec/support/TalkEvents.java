@@ -2,6 +2,7 @@ package vn.botnhacviec.support;
 
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
+import vn.botnhacviec.bankfeed.service.BankFeedService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.conversation.service.ConversationService;
@@ -9,9 +10,11 @@ import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.job.FeatureTickJob;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.journal.constants.JournalConstants;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.linkdigest.service.PageMemory;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 import vn.botnhacviec.weatheralert.constants.WeatherAlertConstants;
 
@@ -23,6 +26,8 @@ import java.time.ZoneId;
 import java.util.Base64;
 import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Dựng lại các sự kiện không phải tin nhắn trong bộ hội thoại: tới giờ nhắc, hết giờ, bot hỏi trước. */
 public class TalkEvents {
@@ -35,6 +40,9 @@ public class TalkEvents {
             Map.entry("Giải trí", "xem phim"), Map.entry("Chăm sóc cá nhân", "làm tóc"), Map.entry("Gia đình", "mua bỉm"), Map.entry("Quà tặng và hiếu hỉ", "mua quà sinh nhật"),
             Map.entry("Sức khỏe", "khám răng"), Map.entry("Sinh hoạt", "mua nồi cơm điện"), Map.entry("Cà phê", "uống cà phê"), Map.entry("Quần áo", "mua áo khoác"));
 
+    /** “Vietcombank trừ 50k nội dung GRAB”, “vừa nhận 2tr, người gửi Lan”. */
+    private static final Pattern BANK_EVENT = Pattern.compile("(?iu)^(ngân hàng báo ra|\\S+ trừ|biến động: −|vừa có khoản ra|\\S+ cộng|tài khoản nhận|vừa nhận) ?(\\d\\S*(?: (?:nghìn|ngàn|triệu|củ|k|tr|rưỡi|triệu rưỡi|củ rưỡi))*),? (?:nội dung |tại |từ |người gửi )?(.+?)(?:, chờ duyệt)?$");
+
     private final MutableClock clock;
     private final ObjectProvider<ConversationService> bot;
     private final ReminderDispatchJob reminders;
@@ -42,8 +50,11 @@ public class TalkEvents {
     private final FeatureContextService contexts;
     private final JdbcTemplate db;
     private final FakeChannelAdapter telegram;
+    private final FakePages pages;
+    private final PageMemory pageMemory;
+    private final BankFeedService bankFeed;
 
-    public TalkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram,
+    public TalkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram, FakePages pages, PageMemory pageMemory, BankFeedService bankFeed,
                       ObjectProvider<ConversationService> bot) {
         this.clock = clock;
         this.reminders = reminders;
@@ -51,6 +62,9 @@ public class TalkEvents {
         this.contexts = contexts;
         this.db = db;
         this.telegram = telegram;
+        this.pages = pages;
+        this.pageMemory = pageMemory;
+        this.bankFeed = bankFeed;
         this.bot = bot;
     }
 
@@ -82,6 +96,18 @@ public class TalkEvents {
             contexts.open(account(chat), FeatureKind.JOURNAL, JournalConstants.ASKED_STEP, LocalDate.ofInstant(clock.instant(), ZoneId.of("Asia/Ho_Chi_Minh")).toString());
             return true;
         }
+        var transaction = BANK_EVENT.matcher(event);
+        if (transaction.matches()) return banked(chat, transaction);
+        if (event.startsWith("trang có chữ:")) {
+            // Trang vừa đọc có chèn một câu giống mệnh lệnh
+            var talk = contexts.current(account(chat));
+            if (talk.isEmpty()) return false;
+            String url = talk.get().value().substring(talk.get().value().indexOf('|') + 1);
+            pages.injected = event.substring(event.indexOf(':') + 1).strip() + " ngay bây giờ.";
+            pageMemory.remember(account(chat), pages.read(url).page());
+            pages.injected = "";
+            return true;
+        }
         if (event.startsWith("hỏi:")) {
             tell(chat, "thêm từ:" + event.substring(event.indexOf(':') + 1));
             tell(chat, "ôn bài");
@@ -99,6 +125,15 @@ public class TalkEvents {
         clock.set(at.isBefore(clock.instant()) ? at.plus(Duration.ofDays(1)) : at);
         reminders.tick();
         features.tick();
+        return true;
+    }
+
+    /** Ngân hàng báo một giao dịch: chiều tiền, số tiền, nội dung. */
+    private boolean banked(String chat, Matcher event) {
+        long user = db.queryForObject("select user_id from channel_account where external_user_id=?", Long.class, chat);
+        if (bankFeed.connections(user).isEmpty()) bankFeed.connect(user, "Vietcombank");
+        boolean outgoing = !event.group(1).matches(".*(?:cộng|nhận).*");
+        bankFeed.receive(bankFeed.connections(user).getFirst(), UUID.randomUUID().toString(), MoneyWordsReader.first(event.group(2)).orElseThrow(), outgoing, event.group(3), LocalDate.ofInstant(clock.instant(), ZoneId.of("Asia/Ho_Chi_Minh")));
         return true;
     }
 

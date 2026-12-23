@@ -1,0 +1,142 @@
+# Mẫu tin nhắn soạn sẵn. Mỗi mục: [loại|giọng], mỗi dòng dưới là một mẫu; dấu gạch chéo có cách hai bên là xuống dòng.
+# Chỗ điền: {to} người nhận, {To} viết hoa, {me} xưng, {Me} viết hoa, {when} ngày, {reason} lý do, {name} tên, {amount} số tiền, {due} hạn, {occasion} dịp, {task} việc nhờ.
+# Phần trong [[...]] bị bỏ cả cụm khi thiếu thông tin.
+
+[leave|polite]
+Dạ {me} chào {to}, {me} xin phép nghỉ {when}[[ vì {reason}]]. {Me} sẽ sắp xếp công việc trước khi nghỉ và vẫn nghe máy khi cần gấp. {Me} cảm ơn {to} ạ.
+Dạ thưa {to}, {me} có việc cần xin nghỉ {when}[[, lý do là {reason}]]. Mong {to} thông cảm và duyệt giúp {me}. {Me} cảm ơn {to} nhiều ạ.
+Dạ {to} ơi, {when} {me} xin nghỉ[[ do {reason}]] ạ. Việc đang làm {me} đã ghi lại để mọi người theo dõi. {Me} cảm ơn {to}.
+[leave|close]
+{To} ơi, {when} {me} xin nghỉ nhé[[, {reason}]]. Có gì gấp cứ gọi {me}.
+{To} ơi cho {me} nghỉ {when} với[[, {reason}]]. Cảm ơn {to} nha!
+[leave|short]
+Dạ {to}, {me} xin nghỉ {when}[[ vì {reason}]]. {Me} cảm ơn ạ.
+{Me} xin phép nghỉ {when}[[, {reason}]] ạ.
+[leave|formal]
+Kính gửi {to}, {me} viết tin này để xin phép nghỉ {when}[[ với lý do {reason}]]. {Me} cam kết bàn giao công việc đầy đủ trước khi nghỉ. Kính mong {to} xem xét. {Me} xin trân trọng cảm ơn.
+[leave|funny]
+Dạ {to} ơi, {when} {me} xin vắng mặt[[ vì {reason}]], bàn làm việc sẽ nhớ {me} lắm nhưng {me} hứa sẽ quay lại đúng hẹn ạ.
+[leave|gentle]
+Dạ {to} ơi, {me} ngại quá nhưng {when} {me} có chút việc nên xin phép nghỉ[[, {reason}]]. {To} thông cảm giúp {me} ạ.
+[leave|firm]
+Chào {to}, {when} {me} nghỉ[[ vì {reason}]]. Công việc đã được bàn giao. {Me} thông báo để {to} nắm.
+
+[late|polite]
+Dạ {me} chào {to}, {me} xin lỗi vì sẽ tới trễ một chút[[ do {reason}]]. {Me} đang cố gắng tới sớm nhất có thể ạ.
+Dạ {to} ơi, {me} bị trễ[[ vì {reason}]]. {Me} xin lỗi và sẽ tới ngay khi được ạ.
+[late|close]
+{To} ơi {me} tới trễ xíu nha[[, {reason}]]. Đợi {me} chút nhé!
+[late|short]
+{Me} tới trễ một chút[[ vì {reason}]], xin lỗi {to} ạ.
+[late|formal]
+Kính gửi {to}, {me} xin phép tới muộn[[ vì {reason}]]. {Me} rất xin lỗi vì sự bất tiện này.
+[late|funny]
+{To} ơi, {me} đang chạy đua với kim đồng hồ mà nó thắng rồi[[, {reason}]]. {Me} xin tới trễ một chút nhé!
+
+[wish|polite]
+Nhân dịp {occasion}, {me} chúc {to} thật nhiều sức khỏe, niềm vui và may mắn. Cảm ơn {to} đã luôn giúp đỡ {me}.
+Chúc mừng {occasion} {to}! Chúc {to} luôn mạnh khỏe, bình an và mọi việc như ý.
+{Me} gửi tới {to} lời chúc {occasion} tốt đẹp nhất. Chúc {to} và gia đình luôn vui vẻ, đầm ấm.
+[wish|close]
+Chúc mừng {occasion} {to} nha! Chúc {to} lúc nào cũng vui, ăn ngon ngủ kỹ, tiền về đầy túi.
+{Occasion} vui vẻ nhé {to}! Cười nhiều lên và nhớ để dành phần cho {me} đó.
+[wish|short]
+Chúc mừng {occasion} {to}! Chúc {to} luôn vui khỏe.
+{Occasion} vui vẻ nhé {to}!
+[wish|formal]
+Kính gửi {to}, nhân dịp {occasion}, {me} xin kính chúc {to} dồi dào sức khỏe, hạnh phúc và thành công. Trân trọng.
+[wish|funny]
+Chúc mừng {occasion} {to}! Chúc {to} thêm một mùa rực rỡ, riêng cân nặng với nếp nhăn thì đứng yên một chỗ.
+[wish|gentle]
+{To} ơi, chúc {to} một {occasion} thật nhẹ nhàng và ấm áp. Mong mọi điều tốt lành luôn ở bên {to}.
+[wish|respect]
+Kính chúc {to} {occasion} vui vẻ, luôn mạnh khỏe, sống lâu và an vui bên con cháu ạ.
+[wish|poem]
+{Occasion} vừa ghé sân nhà, / Chúc cho {to} khỏe, chúc xa ưu phiền. / Việc làm thuận, ý thành tiên, / Tiếng cười đầy ngõ, bình yên đầy nhà.
+
+[thanks|polite]
+Dạ {me} cảm ơn {to} nhiều vì đã giúp đỡ. Nhờ có {to} mà mọi việc suôn sẻ hơn hẳn ạ.
+{Me} chân thành cảm ơn {to}. {Me} rất trân trọng sự giúp đỡ của {to}.
+[thanks|close]
+Cảm ơn {to} nhiều nha! Có {to} thật tốt.
+[thanks|short]
+{Me} cảm ơn {to} nhiều ạ!
+[thanks|formal]
+Kính gửi {to}, {me} xin gửi lời cảm ơn chân thành tới {to} vì sự hỗ trợ trong thời gian qua. Trân trọng.
+[thanks|funny]
+Cảm ơn {to} nhé, {me} nợ {to} một chầu, nhớ nhắc {me} chứ {me} hay quên lắm!
+
+[debt|polite]
+{To} ơi, dạo này {to} khỏe không? {Me} nhắc nhẹ khoản {amount} hôm trước, khi nào tiện {to} chuyển giúp {me}[[ trước {due}]] nhé. {Me} cảm ơn {to}.
+Chào {to}, {me} đang tổng kết lại sổ sách nên nhắn {to} khoản {amount}. {To} xem sắp xếp giúp {me}[[ trước {due}]] nhé.
+[debt|close]
+{To} ơi, khoản {amount} hôm bữa {to} chuyển lại {me}[[ trước {due}]] giúp nha. Cảm ơn {to}!
+[debt|short]
+{To} ơi, nhớ khoản {amount} giúp {me}[[ trước {due}]] nhé.
+[debt|formal]
+Chào {to}, {me} xin nhắc về khoản {amount} hiện chưa thanh toán. Mong {to} sắp xếp hoàn trả[[ trước {due}]]. Cảm ơn {to}.
+[debt|funny]
+{To} ơi, khoản {amount} của {me} đi chơi ở nhà {to} lâu quá rồi, {to} cho nó về nhà[[ trước {due}]] giúp {me} nhé!
+[debt|gentle]
+{To} ơi, {me} biết {to} cũng bận, chỉ là {me} đang cần nên nhắc nhẹ khoản {amount}. {To} thu xếp được lúc nào[[ trước {due}]] thì nhắn {me} nhé.
+[debt|firm]
+Chào {to}, khoản {amount} đã quá lâu. {To} chuyển lại cho {me}[[ trước {due}]] nhé. Nếu chưa đủ, {to} cho {me} biết ngày cụ thể.
+
+[refuse|polite]
+{To} ơi, {me} rất muốn giúp nhưng lúc này {me} không thu xếp được[[ {amount}]]. Mong {to} thông cảm cho {me} nhé.
+Cảm ơn {to} đã tin {me}, nhưng dạo này {me} cũng kẹt nên chưa giúp được khoản[[ {amount}]] này. {To} thông cảm nhé.
+[refuse|close]
+{To} ơi {me} kẹt quá, chưa giúp được[[ khoản {amount}]]. Đừng giận {me} nha!
+[refuse|short]
+{To} thông cảm, lúc này {me} chưa giúp được[[ khoản {amount}]].
+[refuse|gentle]
+{To} ơi, {me} nghĩ mãi mà vẫn không xoay được[[ {amount}]], {me} áy náy lắm. Nếu cần giúp việc khác thì {to} cứ nói {me} nhé.
+[refuse|firm]
+Chào {to}, {me} không cho mượn[[ {amount}]] được. Mong {to} hiểu cho {me}.
+[refuse|funny]
+{To} ơi, ví của {me} vừa xin nghỉ phép nên chưa giúp được[[ khoản {amount}]]. Thông cảm cho {me} nha!
+
+[favor|polite]
+{To} ơi, {me} có việc muốn nhờ {to}: {task}[[ {when}]]. Nếu tiện {to} giúp {me} với, {me} cảm ơn nhiều ạ.
+{To} ơi, không biết {to} có rảnh để {task}[[ {when}]] giúp {me} không? Nếu bận thì {to} cứ nói, {me} hoàn toàn hiểu ạ.
+[favor|close]
+{To} ơi giúp {me} {task}[[ {when}]] với nha. Bữa nào {me} mời {to} ăn!
+[favor|short]
+{To} giúp {me} {task}[[ {when}]] được không? {Me} cảm ơn!
+[favor|gentle]
+{To} ơi, {me} hơi ngại nhưng đang cần người {task}[[ {when}]]. {To} giúp được thì tốt quá, còn không sao đâu nhé.
+[favor|formal]
+Chào {to}, {me} mong {to} hỗ trợ {me} việc {task}[[ {when}]]. {Me} xin cảm ơn {to} trước.
+[favor|funny]
+{To} ơi, {me} xin trân trọng bổ nhiệm {to} làm nhiệm vụ đặc biệt: {task}[[ {when}]]. Thưởng nóng một ly trà sữa!
+
+# Tiếng Anh, chỉ có mẫu cơ bản
+[leave|english]
+Dear {to_en}, I would like to take leave {when_en}[[ because {reason_en}]]. I will hand over my work beforehand. Thank you for your understanding.
+[late|english]
+Hi {to_en}, I am running a little late[[ because {reason_en}]]. Sorry for the inconvenience.
+[wish|english]
+Dear {to_en}, best wishes on this special occasion! I wish you good health, happiness and success.
+[thanks|english]
+Dear {to_en}, thank you so much for your help. I really appreciate it.
+[debt|english]
+Hi {to_en}, just a gentle reminder about the {amount} from last time. Could you send it back[[ by {due}]]? Thank you!
+[refuse|english]
+Hi {to_en}, I am sorry, but I am not able to help with this right now. I hope you understand.
+[favor|english]
+Hi {to_en}, could you do me a favour? I would really appreciate your help. Thank you!
+
+# Tin tự do: {task} là nội dung người dùng nói, để trống thì thành khung cho người dùng điền
+[note|polite]
+Chào {to}, [[{task}. ]]{Me} cảm ơn {to}.
+Dạ {me} chào {to}. [[{task}. ]]Có gì {to} nhắn lại cho {me} nhé.
+[note|close]
+{To} ơi, [[{task} ]]nhé!
+[note|short]
+{To} ơi, [[{task}]].
+[note|formal]
+Kính gửi {to}, [[{task}. ]]{Me} xin trân trọng cảm ơn.
+[note|gentle]
+{To} ơi, {me} nhắn {to} chút xíu: [[{task}. ]]Khi nào tiện {to} trả lời {me} nhé.
+[note|english]
+Hi {to_en}, [[{task}. ]]Thank you!
