@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 /** Mẫu câu về thuốc, viết trên câu đã bỏ dấu. */
 public final class MedicinePatterns {
 
-    private static final String KIND = "(?:thuoc(?! la\\b| lao\\b| nao\\b| gi\\b)|vitamin|khang sinh|canxi|calci|siro|si ro|men vi sinh|vien sat|sat|omega|dau ca|insulin|paracetamol|panadol|kem)";
+    private static final String KIND = "(?:thuoc(?! la\\b| lao\\b| nao\\b| gi\\b)|vitamin|khang sinh|canxi|calci|siro|si ro|men vi sinh|vien sat|sat|omega|dau ca|insulin|paracetamol|panadol|kem boi)";
     private static final String STOP = "(?:ngay|moi|hang|luc|vao|buoi|sang|trua|chieu|toi|dem|khuya|va|voi|con|uong|nua|sau|truoc|cach|roi|het|ngung|dung|thi|la|cu|lieu|xong|khong|nay|do|di(?! ung)|thoi)";
     private static final String UNIT = "(?:vien|ml|goi|giot|muong|ong|nhat|lieu|cai)";
     private static final String NUMBER = "(\\d+(?:[.,]\\d+)?|nua|mot|hai|ba|bon)";

@@ -35,6 +35,12 @@ public class TestBeans {
         return new TalkEvents(clock, reminders, features, contexts, db, bot);
     }
 
+    @Bean
+    @Primary
+    public FakeForecast fakeForecast(MutableClock clock) {
+        return new FakeForecast(clock);
+    }
+
     /** AI giả (mặc định tắt). */
     @Bean
     public FakeClaude fakeClaude() {

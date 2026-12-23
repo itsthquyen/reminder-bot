@@ -20,6 +20,23 @@ public final class PlainQuestionPatterns {
     /** “hủy lịch chủ nhật”, “xóa hết việc ngày mai”. */
     public static final Pattern CANCEL_DAY = Pattern.compile("^(?:huy|xoa|bo)(?: het| tat ca| cac)* (?:lich|viec|hen|lich hen|lich nhac)(?: cua| vao| trong)? ((?:(?:sang|trua|chieu|toi) )?(?:(?:ngay )?mai|hom nay|cuoi tuan(?: nay)?|chu nhat|thu (?:hai|ba|tu|nam|sau|bay|[2-7])|(?:ngay )?\\d{1,2}/\\d{1,2}))$");
     public static final Pattern ALARM_SET = Pattern.compile("^(?:hay |vui long |lam on |ban |toi muon )*(?:dat|cai|them|tao|bat|sua|doi|hen|chinh|thiet lap)\\b.*");
+    /** “tạo một sự kiện”, “sắp xếp cuộc họp với Hoàng”: muốn đặt lịch mà chưa nói lúc nào. */
+    public static final Pattern NEW_EVENT = Pattern.compile("^(?:\\p{L}+ )?(?:hay |vui long |lam on )?(?:tao|them|dat|sap xep|len lich|lap|xep)(?: cho)?(?: (?:toi|minh))?(?: (?:mot|1))? ((?:su kien|cuoc hop|cuoc hen|buoi hop|buoi hen|lich hop|lich hen)\\b.*)$");
+    /** “tôi có những gì cần xử lý”, “hôm nay có cuộc họp nào không”. */
+    public static final Pattern ANY_EVENTS = Pattern.compile("^(?:(?:hom nay|ngay mai|mai|tuan nay) )?(?:toi|minh) (?:dang )?(?:co|can) (?:nhung |phai )?(?:gi|viec gi|su kien (?:gi|nao)|cuoc (?:hop|hen) (?:gi|nao))\\b.*|^(?:co )?(?:su kien|cuoc hop|cuoc hen|lich hen) (?:nao|gi)\\b.*\\b(?:toi|minh|hom nay|ngay mai|tuan nay|sap toi)\\b.*");
+    // ---- giờ, ngày
+    private static final String PLEASE = "^(?:(?:hey|olly|google|bot|vui long|lam on|co the|toi muon|toi co the|hay|noi)[, ]+)*(?:cho (?:toi |minh )?(?:biet|xem) )?(?:biet )?";
+    public static final Pattern NOT_A_CLOCK_QUESTION = Pattern.compile(".*\\b(?:nhac|bao thuc|hop|hen|lich|sinh nhat|hoc|lam|ve|mo cua|dong cua|xe|tau|phim|an|ngu|day|uong|di)\\b.*");
+    /** Phải có “bây giờ”, “hiện tại”; “mấy giờ nhỉ” trơ trọi thường là hỏi giờ của lịch vừa nói. */
+    public static final Pattern ASK_TIME = Pattern.compile(PLEASE + "(?:o \\S.* )?(?:.{0,20} )?(?:bay gio|hien tai|hien|luc nay|gio)(?: (?:o|ben|tai) .+?)? (?:la |dang la )?may gio\\b.*$|.*\\bmay gio\\b.*\\b(?:bay gio|hien tai|luc nay)\\b.*|" + PLEASE + "(?:gio|thoi gian)(?: chinh xac)? (?:hien tai|ngay bay gio)\\b.*$|" + PLEASE + "(?:gio|thoi gian)(?: hien tai| chinh xac)? (?:o|ben|tai|theo|new york|ha noi|sai gon)\\b.*$|" + PLEASE + "may gio (?:o|ben|tai) .+$|^vui long kiem tra thoi gian$");
+    public static final Pattern SOMEWHERE_ELSE = Pattern.compile(".*\\b(?:o|ben|tai) (?!day\\b)\\S.*");
+    public static final Pattern PLACE_PREFIX = Pattern.compile("(?iuU)^(?:ở|o|bên|ben|nước|nuoc) ");
+    public static final Pattern TODAY_DATE = Pattern.compile(PLEASE + "(?:ngay hom nay|ngay hien tai|hom nay(?: la)? ngay (?:may|bao nhieu|gi|nao)|ngay)(?: la (?:ngay )?(?:may|bao nhieu|gi))?$|^hom nay(?: la)? ngay .+ phai khong$|^ngay hom nay la ngay .+ phai khong$");
+    // ---- thời tiết hỏi vòng
+    public static final Pattern WEATHER_TALK = Pattern.compile(".*\\b(?:nhiet do|do am|muc do am|du bao thoi tiet|chi so uv|troi (?:se |co |dang )?(?:am|nong|lanh|ret|nang|mua|bao|gio|long gio|nhieu may|tot hon|quang)|(?:mac|mang|can|dem) (?:theo )?(?:cai |mot cai |mot chiec )?(?:ao khoac|ao len|ao choang|ao mua|kinh mat|giay di mua|kem chong nang|non|mu)|boi kem chong nang|co gio khong|nong nhu the nao|am the nao|bao nhieu do)\\b.*");
+    public static final Pattern WEATHER_QUESTION = Pattern.compile(".*\\b(?:khong|chua|bao nhieu|the nao|nhu the nao|may|sao|phai khong|hay khong|cho (?:toi|minh) biet|nong nhat|lanh nhat)\\b.*");
+    public static final Pattern WEATHER_WHEN = Pattern.compile("\\b(?:hom nay|ngay mai|mai|ngay kia|cuoi tuan|tuan nay|(?:sang|trua|chieu|toi|dem) (?:nay|mai)|(?:toi |chieu |sang )?(?:thu (?:hai|ba|tu|nam|sau|bay|[2-7])|chu nhat))\\b");
+    public static final Pattern NAMES_A_PLACE = Pattern.compile(".*\\bo \\S+.*");
     /** Câu trả lời ngắn kèm từ đệm: “ê đồng ý”, “đồng ý nhé”. */
     public static final Pattern SHORT_ANSWER = Pattern.compile("^(?:dong y|xac nhan|ok|co|dung|dung roi|khong|huy|thoi|luu|luu di)$");
     public static final int MAX_EXPANDED_LENGTH = 60;

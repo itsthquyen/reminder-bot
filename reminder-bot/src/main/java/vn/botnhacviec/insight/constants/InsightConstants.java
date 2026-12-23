@@ -33,6 +33,8 @@ public final class InsightConstants {
 
     /** Bước ngữ cảnh: đang nói về một hạn mức, giá trị kèm theo là tên nhóm. */
     public static final String LIMIT_STEP = "LIMIT";
+    /** Bước ngữ cảnh: đang nói về tổng kết tuần. */
+    public static final String WEEKLY_STEP = "WEEKLY";
     /** Vừa báo hạn mức trong bấy nhiêu giây thì câu sau vẫn nói về nó. */
     public static final long WARNED_SECONDS = 900;
     public static final int MAX_LISTED_ENTRIES = 10;

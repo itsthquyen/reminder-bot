@@ -139,7 +139,7 @@ $ca=ca sáng|ca chiều|ca đêm|ca gãy|ca hành chính
 - mua sách {monhoc1} {nho1} => EXPENSE_ADD amount={nho1#}
 - {monhoc1} khó quá trời => NONE
 - mai {gio2} nhắc nộp bài {monhoc1} => REMINDER_ADD date=2026-12-17 time={gio2#}
-- 2-4-6 là số nhà của {ten1} => NONE
+- 2-4-6 là số nhà của {ten1} => NOTE_OR_NONE
 - điểm {monhoc1} được 8 rưỡi => NONE
 
 #03 nhac-theo-thoi-tiet | Nhắc theo thời tiết

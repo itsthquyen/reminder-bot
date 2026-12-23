@@ -46,6 +46,7 @@ import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.expense.service.TransactionInterpreterService;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureRouterService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -91,6 +92,7 @@ public class ConversationServiceImpl implements ConversationService {
     private final EverydayPhraseService everyday;
     private final PlainQuestionTranslator plainQuestions;
     private final MediaDraftService mediaDrafts;
+    private final FeatureContextService featureContexts;
     private final AssistantOutputService outputs;
     private final MoneyPhraseTranslator moneyPhraseTranslator;
     private final ConversationMemoryService conversationMemoryService;
@@ -113,7 +115,7 @@ public class ConversationServiceImpl implements ConversationService {
                                ExpenseConversationService spending, FinanceFocusService financeFocusService, ReminderDraftService plans,
                                AccountGuardService guard,
                                DailyInfoService dailyInfo,
-                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
+                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, FeatureContextService featureContexts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
                                SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
                                FeatureRouterService features) {
         this.features = features;
@@ -123,6 +125,7 @@ public class ConversationServiceImpl implements ConversationService {
         this.everyday = everyday;
         this.plainQuestions = plainQuestions;
         this.mediaDrafts = mediaDrafts;
+        this.featureContexts = featureContexts;
         this.outputs = outputs;
         this.moneyPhraseTranslator = moneyPhraseTranslator;
         this.conversationMemoryService = conversationMemoryService;
@@ -284,15 +287,17 @@ public class ConversationServiceImpl implements ConversationService {
         }
     }
 
-    /** Dịch câu đời thường sang lệnh quen thuộc trước khi chuyển cho các bộ xử lý. */
     /** Tính năng trả lời xong, hoặc nhờ bộ có sẵn chạy một câu lệnh chuẩn. */
     private void answerFeature(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, FeatureResult result) {
         if (result.image() != null) reply.sendImage(result.image(), result.reply());
         else if (result.reply() != null) reply.send(result.reply());
         if (result.command() == null) return;
+        var talking = featureContexts.current(ctx.account().getId());
         var step = everyday.early(ctx, result.command(), false);
         if (step.reply() != null) reply.send(step.reply());
         else route(ctx, msg, reply, out, step.text() == null ? result.command() : step.text(), 0);
+        // Ghi hộ một khoản chi xong vẫn đang nói về việc cũ
+        talking.ifPresent(t -> featureContexts.open(ctx.account().getId(), t.kind(), t.step(), t.value()));
     }
 
     private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text) {
@@ -607,7 +612,6 @@ public class ConversationServiceImpl implements ConversationService {
         shownItemMemoryService.clear(account);
         callbacks.handle(msg, adapter, ctx.user());
     }
-
 
     @Override
     public boolean answerSpoken(IncomingMessage msg,String raw) {

@@ -12,6 +12,7 @@ import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
+import vn.botnhacviec.weatheralert.constants.WeatherAlertConstants;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -49,6 +50,17 @@ public class TalkEvents {
     /** false nếu chưa dựng được sự kiện này, đoạn đó sẽ được bỏ qua. */
     public boolean happen(String chat, String event) {
         if (event.startsWith("báo ")) return warned(chat, event);
+        if (event.startsWith("bot báo") && event.contains("mưa")) {
+            contexts.open(account(chat), FeatureKind.RAIN_ALERT, WeatherAlertConstants.WARNED_STEP, "");
+            return true;
+        }
+        if (event.equals("hết giờ")) {
+            var ends = db.queryForList("select ends_at from focus_session where ends_at is not null and user_id=(select user_id from channel_account where external_user_id=?)", Long.class, chat);
+            if (ends.isEmpty()) return false;
+            clock.set(Instant.ofEpochSecond(ends.getFirst() + 5));
+            features.tick();
+            return true;
+        }
         if (event.startsWith("tới giờ")) return nextReminder(chat);
         if (!event.matches("\\d\\d:\\d\\d")) return false;
         String[] hm = event.split(":");

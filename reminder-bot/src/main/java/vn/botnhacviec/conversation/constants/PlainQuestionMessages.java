@@ -11,6 +11,14 @@ public final class PlainQuestionMessages {
     public static final String NO_REMINDER = "Bạn chưa có lịch nào sắp tới nên không có gì để hủy.";
     public static final String NO_REMINDER_ON = "Bạn không có lịch nào vào %s nên không có gì để hủy.";
     public static final String WEEKEND = "cuối tuần";
+    public static final String ASK_EVENT_TIME = "“%s” lúc mấy giờ, ngày nào? Nhắn thời gian, ví dụ “9h sáng mai”.";
+    public static final String TODAY = "📅 Hôm nay là %s, ngày %s.";
+    public static final String TIME_HERE = "🕐 Bây giờ là %s, %s %s.";
+    public static final String TIME_THERE = "🕐 Ở %s bây giờ là %s, %s %s%s.";
+    public static final String AHEAD = " (sớm hơn bạn %s)";
+    public static final String BEHIND = " (chậm hơn bạn %s)";
+    public static final String UNKNOWN_PLACE = "🕐 Mình chưa biết múi giờ của nơi này. Bạn thử tên thành phố lớn, ví dụ “bây giờ ở Tokyo mấy giờ”.";
+    public static final String WEATHER_COMMAND = "thời tiết %s";
     public static final String ALARM = "Báo thức";
 
     private PlainQuestionMessages() {

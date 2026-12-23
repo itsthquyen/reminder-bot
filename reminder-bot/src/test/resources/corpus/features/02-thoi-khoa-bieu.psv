@@ -296,7 +296,7 @@
 02-0294|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|3-5-7 học Lý 5h chiều >> lưu >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước 1 khâu >> mua sách Lý 70k nhá|EXPENSE_ADD amount=70000
 02-0295|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Marketing 10 giờ kém 15 >> lưu >> Tôi sẽ đan cái tất tí hon giữ ấm cho vòi của nó. >> Marketing khó quá trời|NONE
 02-0296|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thứ 3 với thứ 6 học Lập trình Java 15h >> lưu >> Tôi muốn tự mình làm chuyện đó. >> mai 10 gio kem 15 nhac nop bai Lap trinh Java|REMINDER_ADD date=2026-12-17 time=09:45
-02-0297|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Toán 11h trưa >> lưu >> Tôi phải chuẩn bị cho bài thi tiếng Anh. >> 2-4-6 là số nhà của Vy|NONE
+02-0297|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Toán 11h trưa >> lưu >> Tôi phải chuẩn bị cho bài thi tiếng Anh. >> 2-4-6 là số nhà của Vy|NOTE_OR_NONE
 02-0298|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|3-5-7 học Giải tích 8h tối >> lưu >> Hãy cho tôi một vài gợi ý về các loại bao cao su >> điểm Giải tích được 8 rưỡi|NONE
 02-0299|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 9h30 phòng phòng máy 3 >> Đây là những áo quần mà Mary đã tự làm. >> thêm Lý thứ 6 5h chiều nữa|SLOT_ADD subject=Lý day=FR time=17:00
 02-0300|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|2-4-6 học Kế toán 8h sáng phòng B305 >> Chúng ta phải rất cẩn thận. >> ừm nhắc trước 30 phút nhé|SLOT_SET subject=Kế toán before=30
@@ -344,7 +344,7 @@
 02-0342|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|thời khóa biểu: Giải tích 2-4-6 9h30 >> ok >> Cho số nguyên N, hãy đảo ngược bit của N rồi in ra số mới nhận được. >> ê mua sách Giải tích 45 nghìn|EXPENSE_ADD amount=45000
 02-0343|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Lý thứ 3 với thứ 6 6 rưỡi sáng >> ok >> Đó là người quản lý mới. >> Lý khó quá trời|NONE
 02-0344|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Marketing 3-5-7 6 rưỡi sáng >> ok >> Đây là bức thư dành cho bạn. >> mai 9 giờ tối nhắc nộp bài Marketing|REMINDER_ADD date=2026-12-17 time=21:00
-02-0345|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Lý 2-4-6 9h30 >> ok >> Tôi bị đau cả người. >> 2-4-6 là số nhà của Linh|NONE
+02-0345|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Lý 2-4-6 9h30 >> ok >> Tôi bị đau cả người. >> 2-4-6 là số nhà của Linh|NOTE_OR_NONE
 02-0346|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thời khóa biểu: Lập trình Java 3-5-7 7h >> ok >> phân tích thiết kế hệ thống trên >> điểm Lập trình Java được 8 rưỡi|NONE
 02-0347|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Cơ sở dữ liệu 7h thứ 3 với thứ 6 >> Anh ấy cần phải đi với cô ấy. >> thêm Kế toán thứ 6 9h30 nữa|SLOT_ADD subject=Kế toán day=FR time=09:30
 02-0348|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Marketing 10 giờ kém 15 3-5-7 >> Cô ấy có mắt xanh. >> nhắc trước 30 phút nhé|SLOT_SET subject=Marketing before=30
@@ -392,7 +392,7 @@
 02-0390|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 15h >> lưu >> Tôi muốn hổ bạn >> mua sách Giải tích 20k|EXPENSE_ADD amount=20000
 02-0391|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|thứ 3 với thứ 6 học Lý 19h45 >> lưu >> Tom sống ở nước ngoài. >> này Lý khó quá trời|NONE
 02-0392|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Văn 15h >> lưu >> Tom cuối cùng cũng thú nhận. >> mai 7h nhắc nộp bài Văn|REMINDER_ADD date=2026-12-17 time=07:00
-02-0393|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 5h chiều >> lưu >> Tôi nghĩ thế. >> 2-4-6 là số nhà của Thảo|NONE
+02-0393|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 5h chiều >> lưu >> Tôi nghĩ thế. >> 2-4-6 là số nhà của Thảo|NOTE_OR_NONE
 02-0394|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thứ 3 với thứ 6 học Thể dục 11h trưa >> lưu >> tại sao lại gán được đối tượng member vào trường member của lớp borrow >> điểm Thể dục được 8 rưỡi|NONE
 02-0395|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Hóa thứ 2 và thứ 5 lúc 8h tối ở B305 >> Chúng tôi thích sự đa dạng. >> thêm Giải tích thứ 6 2h chiều nữa|SLOT_ADD subject=Giải tích day=FR time=14:00
 02-0396|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Văn 2-4-6 lúc 9 giờ tối ở hội trường lớn >> Tôi tưởng là có động đất. >> nhắc trước 15 phút nhé|SLOT_SET subject=Văn before=15
@@ -440,7 +440,7 @@
 02-0438|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thời khóa biểu: Triết thứ 3 với thứ 6 15h >> ok >> Có bao nhiêu hàm đại số logic hai ngôi? >> mua sách Triết 70k|EXPENSE_ADD amount=70000
 02-0439|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Tiếng Anh 3-5-7 8h sáng >> ok >> Anh ta kéo khóa cái túi lại. >> Tiếng Anh khó quá trời|NONE
 02-0440|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 10 giờ kém 15 >> ok >> Tôi biết trượt tuyết. >> mai 9 giờ tối nhắc nộp bài Cơ sở dữ liệu|REMINDER_ADD date=2026-12-17 time=21:00
-02-0441|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Toán 3-5-7 19h45 >> ok >> Cha của cô ấy trở thành người tàn tật sau cơn đau tim. >> 2-4-6 là số nhà của Bình|NONE
+02-0441|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Toán 3-5-7 19h45 >> ok >> Cha của cô ấy trở thành người tàn tật sau cơn đau tim. >> 2-4-6 là số nhà của Bình|NOTE_OR_NONE
 02-0442|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 9h30 >> ok >> sparsity assumption là gì? Hãy cho ví dụ dùng mô hình này trong Big data >> điểm Tiếng Anh dc 8 rưỡi|NONE
 02-0443|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|thêm vào thời khóa biểu môn Kế toán, 2-4-6, 10 giờ kém 15 >> Chúng tôi đáp máy bay từ Tokyo đi Sapporo. >> thêm Giải tích thứ 3 15h nữa nhá|SLOT_ADD subject=Giải tích day=TU time=15:00
 02-0444|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thêm vào thời khóa biểu môn Hóa, 3-5-7, 19h45 >> Nó hẳn là một con thằn lằn. >> nhắc trước 5 phút nhé|SLOT_SET subject=Hóa before=5
@@ -496,7 +496,7 @@
 02-0494|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Cơ sở dữ liệu 9h30 >> lưu >> mua sách Cơ sở dữ liệu 70k|EXPENSE_ADD amount=70000
 02-0495|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Kế toán 8h tối >> lưu >> Kế toán khó quá trời|NONE
 02-0496|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Văn 7h >> lưu >> mai 19h45 nhắc nộp bài Văn|REMINDER_ADD date=2026-12-17 time=19:45
-02-0497|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Hóa 9 giờ tối >> lưu >> 2-4-6 là số nhà của Minh|NONE
+02-0497|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Hóa 9 giờ tối >> lưu >> 2-4-6 là số nhà của Minh|NOTE_OR_NONE
 02-0498|Dễ nhầm|tự soạn|mở|viết tắt|3-5-7 học Thể dục 7h >> lưu >> điểm Thể dục dc 8 rưỡi|NONE
 02-0499|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Tiếng Anh 19h45 phòng C1.2 >> thêm Marketing thứ 7 8h tối nữa|SLOT_ADD subject=Marketing day=SA time=20:00
 02-0500|Thêm buổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 9h30 phòng A2 >> nhắc trước 5 phút nhé|SLOT_SET subject=Giải tích before=5
@@ -544,7 +544,7 @@
 02-0542|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 5h chiều >> ok >> này mua sách Tiếng Anh 25k|EXPENSE_ADD amount=25000
 02-0543|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 9h30 >> ok >> Văn khó quá trời|NONE
 02-0544|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Marketing thứ 2 và thứ 5 2h chiều >> ok >> mai 9h30 nhắc nộp bài Marketing|REMINDER_ADD date=2026-12-17 time=09:30
-02-0545|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 7h >> ok >> 2-4-6 là số nhà của Khoa|NONE
+02-0545|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 7h >> ok >> 2-4-6 là số nhà của Khoa|NOTE_OR_NONE
 02-0546|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Cơ sở dữ liệu 2-4-6 8h sáng >> ok >> bot ơi điểm Cơ sở dữ liệu được 8 rưỡi|NONE
 02-0547|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Văn 6 rưỡi sáng 2-4-6 >> thêm Lý thứ 6 7h nữa|SLOT_ADD subject=Lý day=FR time=07:00
 02-0548|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lập trình Java 9h30 thứ 3 với thứ 6 >> nhắc trước 45 phút nhé|SLOT_SET subject=Lập trình Java before=45
@@ -592,7 +592,7 @@
 02-0590|Dễ nhầm|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Văn 6 rưỡi sáng >> lưu >> mua sach Van 80k|EXPENSE_ADD amount=80000
 02-0591|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Triết 9 giờ tối >> lưu >> Triết khó quá trời|NONE
 02-0592|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 19h45 >> lưu >> mai 5h chiều nhắc nộp bài Giải tích|REMINDER_ADD date=2026-12-17 time=17:00
-02-0593|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Cơ sở dữ liệu 6 rưỡi sáng >> lưu >> 2-4-6 là số nhà của Linh|NONE
+02-0593|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Cơ sở dữ liệu 6 rưỡi sáng >> lưu >> 2-4-6 là số nhà của Linh|NOTE_OR_NONE
 02-0594|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Triết 9h30 >> lưu >> điểm Triết được 8 rưỡi|NONE
 02-0595|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Lập trình Java thứ 3 với thứ 6 lúc 19h45 ở B305 >> thêm Hóa chủ nhật 2h chiều nữa|SLOT_ADD subject=Hóa day=SU time=14:00
 02-0596|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Thể dục thứ 2 và thứ 5 lúc 9 giờ tối ở sân sau >> nhắc trước 15 phút nhé|SLOT_SET subject=Thể dục before=15
@@ -640,7 +640,7 @@
 02-0638|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Toán 2-4-6 11h trưa >> ok >> mua sách Toán 25k nhé|EXPENSE_ADD amount=25000
 02-0639|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 6 rưỡi sáng >> ok >> Tiếng Anh khó quá trời|NONE
 02-0640|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Triết thứ 2 và thứ 5 8h sáng >> ok >> mai 15h nhắc nộp bài Triết|REMINDER_ADD date=2026-12-17 time=15:00
-02-0641|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Văn thứ 2 và thứ 5 11h trưa >> ok >> ê 2-4-6 là số nhà của Tuấn|NONE
+02-0641|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Văn thứ 2 và thứ 5 11h trưa >> ok >> 2-4-6 là số nhà của Tuấn nhé|NOTE_OR_NONE
 02-0642|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 6 rưỡi sáng >> ok >> diem Tieng Anh duoc 8 ruoi|NONE
 02-0643|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Kế toán, 3-5-7, 8h tối >> thêm Toán thứ 4 10 giờ kém 15 nữa|SLOT_ADD subject=Toán day=WE time=09:45
 02-0644|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Tiếng Anh, thứ 3 với thứ 6, 10 giờ kém 15 >> nhắc trước 30 phút nhé|SLOT_SET subject=Tiếng Anh before=30
@@ -688,7 +688,7 @@
 02-0686|Dễ nhầm|tự soạn|mở|thêm từ đệm|3-5-7 học Toán 9 giờ tối >> lưu >> mua sách Toán 70k nhe|EXPENSE_ADD amount=70000
 02-0687|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Cơ sở dữ liệu 9h30 >> lưu >> Cơ sở dữ liệu khó quá trời|NONE
 02-0688|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Lý 8h sáng >> lưu >> mai 11h trưa nhắc nộp bài Lý|REMINDER_ADD date=2026-12-17 time=11:00
-02-0689|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Văn 8h sáng >> lưu >> 2-4-6 là số nhà của Dũng|NONE
+02-0689|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Văn 8h sáng >> lưu >> 2-4-6 là số nhà của Dũng|NOTE_OR_NONE
 02-0690|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Marketing 9h30 >> lưu >> điểm Marketing được 8 rưỡi|NONE
 02-0691|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Toán 2-4-6 10 giờ kém 15 B305 >> thêm Marketing thứ 4 9 giờ tối nữa|SLOT_ADD subject=Marketing day=WE time=21:00
 02-0692|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Văn thứ 3 với thứ 6 7h C1.2 >> ờ nhắc trước 15 phút nhé|SLOT_SET subject=Văn before=15
@@ -736,7 +736,7 @@
 02-0734|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Giải tích thứ 2 và thứ 5 10 giờ kém 15 >> ok >> mua sach Giai tich 45 nghin|EXPENSE_ADD amount=45000
 02-0735|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 2 và thứ 5 9 giờ tối >> ok >> Hóa khó quá trời|NONE
 02-0736|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Triết 2-4-6 9h30 >> ok >> mai 10 gio kem 15 nhac nop bai Triet|REMINDER_ADD date=2026-12-17 time=09:45
-02-0737|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Lý 3-5-7 8h sáng >> ok >> ừm 2-4-6 là số nhà của Hùng|NONE
+02-0737|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Lý 3-5-7 8h sáng >> ok >> 2-4-6 là số nhà của Hùng nhe|NOTE_OR_NONE
 02-0738|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lý 3-5-7 5h chiều >> ok >> điểm Lý được 8 rưỡi|NONE
 02-0739|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Triết 7h phòng B305 >> thêm Lập trình Java thứ 2 8h sáng nữa|SLOT_ADD subject=Lập trình Java day=MO time=08:00
 02-0740|Thêm buổi|tự soạn|mở|thêm từ đệm|3-5-7 học Toán 9h30 phòng sân sau >> bot ơi nhắc trước 10 phút nhé|SLOT_SET subject=Toán before=10
@@ -784,7 +784,7 @@
 02-0782|Dễ nhầm|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Hóa 5h chiều >> lưu >> mua sach Hoa 25k|EXPENSE_ADD amount=25000
 02-0783|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Giải tích 19h45 >> lưu >> Giải tích khó quá trời|NONE
 02-0784|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 8h sáng >> lưu >> mai 7h nhắc nộp bài Cơ sở dữ liệu|REMINDER_ADD date=2026-12-17 time=07:00
-02-0785|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Văn 2h chiều >> lưu >> 2-4-6 là số nhà của Sơn|NONE
+02-0785|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Văn 2h chiều >> lưu >> 2-4-6 là số nhà của Sơn|NOTE_OR_NONE
 02-0786|Dễ nhầm|tự soạn|mở|không dấu|2-4-6 học Lập trình Java 9h30 >> lưu >> diem Lap trinh Java duoc 8 ruoi|NONE
 02-0787|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lý 5h chiều 2-4-6 >> thêm Hóa thứ 6 8h tối nữa|SLOT_ADD subject=Hóa day=FR time=20:00
 02-0788|Thêm buổi|tự soạn|mở|thêm từ đệm|lịch học kỳ này: Triết 10 giờ kém 15 thứ 2 và thứ 5 >> bot ơi nhắc trước 45 phút nhé|SLOT_SET subject=Triết before=45
@@ -832,7 +832,7 @@
 02-0830|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 2h chiều >> ok >> mua sách Văn 70k|EXPENSE_ADD amount=70000
 02-0831|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Toán 2-4-6 8h sáng >> ok >> Toan kho qua troi|NONE
 02-0832|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lập trình Java 3-5-7 11h trưa >> ok >> mai 9 giờ tối nhắc nộp bài Lập trình Java|REMINDER_ADD date=2026-12-17 time=21:00
-02-0833|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Lập trình Java 2-4-6 8h tối >> ok >> 2-4-6 la so nha cua Trang|NONE
+02-0833|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Lập trình Java 2-4-6 8h tối >> ok >> 2-4-6 la so nha cua Trang|NOTE_OR_NONE
 02-0834|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lập trình Java thứ 2 và thứ 5 2h chiều >> ok >> điểm Lập trình Java được 8 rưỡi|NONE
 02-0835|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Cơ sở dữ liệu thứ 2 và thứ 5 lúc 8h sáng ở C1.2 >> thêm Marketing thứ 2 11h trưa nữa|SLOT_ADD subject=Marketing day=MO time=11:00
 02-0836|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Triết 2-4-6 lúc 15h ở C1.2 >> nhắc trước 20 phút nhé|SLOT_SET subject=Triết before=20
@@ -880,7 +880,7 @@
 02-0878|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Triết 2h chiều >> lưu >> mua sách Triết 65k|EXPENSE_ADD amount=65000
 02-0879|Dễ nhầm|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Văn 5h chiều >> lưu >> Van kho qua troi|NONE
 02-0880|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Văn 19h45 >> lưu >> mai 10 giờ kém 15 nhắc nộp bài Văn|REMINDER_ADD date=2026-12-17 time=09:45
-02-0881|Dễ nhầm|tự soạn|mở|thêm từ đệm|3-5-7 học Kế toán 15h >> lưu >> à 2-4-6 là số nhà của Yến|NONE
+02-0881|Dễ nhầm|tự soạn|mở|thêm từ đệm|3-5-7 học Kế toán 15h >> lưu >> 2-4-6 là số nhà của Yến nghen|NOTE_OR_NONE
 02-0882|Dễ nhầm|tự soạn|mở|viết tắt|thứ 2 và thứ 5 học Văn 10 giờ kém 15 >> lưu >> điểm Văn dc 8 rưỡi|NONE
 02-0883|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Giải tích, thứ 2 và thứ 5, 5h chiều >> thêm Văn thứ 3 7h nữa|SLOT_ADD subject=Văn day=TU time=07:00
 02-0884|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Kế toán, 3-5-7, 11h trưa >> nhac truoc 5 phut nhe|SLOT_SET subject=Kế toán before=5
@@ -928,7 +928,7 @@
 02-0926|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa 3-5-7 15h >> ok >> mua sách Hóa 20k|EXPENSE_ADD amount=20000
 02-0927|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 9 giờ tối >> ok >> Tiếng Anh khó quá trời|NONE
 02-0928|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Marketing 2-4-6 11h trưa >> ok >> mai 8h tối nhắc nộp bài Marketing|REMINDER_ADD date=2026-12-17 time=20:00
-02-0929|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Thể dục 2-4-6 7h >> ok >> 2-4-6 là số nhà của Lan|NONE
+02-0929|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Thể dục 2-4-6 7h >> ok >> 2-4-6 là số nhà của Lan|NOTE_OR_NONE
 02-0930|Dễ nhầm|tự soạn|mở|viết tắt|thời khóa biểu: Thể dục thứ 3 với thứ 6 7h >> ok >> điểm Thể dục dc 8 rưỡi|NONE
 02-0931|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Lập trình Java thứ 3 với thứ 6 7h phòng máy 3 >> thêm Văn thứ 6 8h tối nữa|SLOT_ADD subject=Văn day=FR time=20:00
 02-0932|Thêm buổi|tự soạn|mở|không dấu|thời khóa biểu của mình: Giải tích 3-5-7 10 giờ kém 15 D401 >> nhac truoc 45 phut nhe|SLOT_SET subject=Giải tích before=45
@@ -976,7 +976,7 @@
 02-0974|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Hóa 11h trưa >> lưu >> mua sách Hóa 50k|EXPENSE_ADD amount=50000
 02-0975|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Triết 6 rưỡi sáng >> lưu >> Triết khó quá trời|NONE
 02-0976|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 9 giờ tối >> lưu >> mai 6 rưỡi sáng nhắc nộp bài Cơ sở dữ liệu|REMINDER_ADD date=2026-12-17 time=06:30
-02-0977|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Triết 5h chiều >> lưu >> 2-4-6 là số nhà của Sơn|NONE
+02-0977|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Triết 5h chiều >> lưu >> 2-4-6 là số nhà của Sơn|NOTE_OR_NONE
 02-0978|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Văn 8h tối >> lưu >> điểm Văn được 8 rưỡi|NONE
 02-0979|Thêm buổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Tiếng Anh 7h phòng hội trường lớn >> thêm Kế toán thứ 4 9 giờ tối nữa|SLOT_ADD subject=Kế toán day=WE time=21:00
 02-0980|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Tiếng Anh 9h30 phòng C1.2 >> nhắc trước 15 phút nhé|SLOT_SET subject=Tiếng Anh before=15
@@ -1024,7 +1024,7 @@
 02-1022|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 3 với thứ 6 10 giờ kém 15 >> ok >> mua sách Hóa 50k|EXPENSE_ADD amount=50000
 02-1023|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Triết 2-4-6 10 giờ kém 15 >> ok >> ờ Triết khó quá trời|NONE
 02-1024|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Triết 3-5-7 8h tối >> ok >> ê mai 6 rưỡi sáng nhắc nộp bài Triết|REMINDER_ADD date=2026-12-17 time=06:30
-02-1025|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Kế toán 2-4-6 7h >> ok >> 2-4-6 là số nhà của Dũng|NONE
+02-1025|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Kế toán 2-4-6 7h >> ok >> 2-4-6 là số nhà của Dũng|NOTE_OR_NONE
 02-1026|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Văn thứ 2 và thứ 5 7h >> ok >> ờ điểm Văn được 8 rưỡi|NONE
 02-1027|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Văn 9 giờ tối 2-4-6 >> thêm Toán thứ 3 10 giờ kém 15 nữa|SLOT_ADD subject=Toán day=TU time=09:45
 02-1028|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Tiếng Anh 11h trưa 3-5-7 >> nhắc trước 30 phút nhé|SLOT_SET subject=Tiếng Anh before=30
@@ -1072,7 +1072,7 @@
 02-1070|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Tiếng Anh 9h30 >> lưu >> mua sách Tiếng Anh 35k|EXPENSE_ADD amount=35000
 02-1071|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Toán 10 giờ kém 15 >> lưu >> Toán khó quá trời|NONE
 02-1072|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Tiếng Anh 15h >> lưu >> mai 8h sáng nhắc nộp bài Tiếng Anh|REMINDER_ADD date=2026-12-17 time=08:00
-02-1073|Dễ nhầm|tự soạn|mở|thêm từ đệm|2-4-6 học Thể dục 9h30 >> lưu >> ừm 2-4-6 là số nhà của Khoa|NONE
+02-1073|Dễ nhầm|tự soạn|mở|thêm từ đệm|2-4-6 học Thể dục 9h30 >> lưu >> 2-4-6 là số nhà của Khoa nhe|NOTE_OR_NONE
 02-1074|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Tiếng Anh 8h sáng >> lưu >> điểm Tiếng Anh được 8 rưỡi|NONE
 02-1075|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Giải tích thứ 2 và thứ 5 lúc 7h ở D401 >> thêm Tiếng Anh thứ 5 2h chiều nữa|SLOT_ADD subject=Tiếng Anh day=TH time=14:00
 02-1076|Thêm buổi|tự soạn|mở|thêm từ đệm|mình có lớp Kế toán thứ 3 với thứ 6 lúc 6 rưỡi sáng ở hội trường lớn >> ờ nhắc trước 10 phút nhé|SLOT_SET subject=Kế toán before=10

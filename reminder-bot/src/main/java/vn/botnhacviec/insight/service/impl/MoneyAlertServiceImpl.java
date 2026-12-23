@@ -10,6 +10,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.expense.utils.SpendingText;
+import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.insight.constants.InsightMessages;
 import vn.botnhacviec.insight.domain.MoneyAlertSetting;
@@ -106,7 +107,7 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
             if (now.isBefore(due) || now.isAfter(due.plusMinutes(InsightConstants.WEEKLY_WINDOW_MINUTES))) continue;
             Integer claimed = transactions.execute(tx -> settings.claimWeekly(setting.getUserId(), now.toLocalDate()));
             if (claimed == null || claimed == 0) continue;
-            notifications.send(setting.getUserId(), OutgoingMessage.of(insights.weeklyReport(setting.getUserId(), now.toLocalDate(), setting.isWeeklyShort())));
+            notifications.send(setting.getUserId(), OutgoingMessage.of(insights.weeklyReport(setting.getUserId(), now.toLocalDate(), setting.isWeeklyShort())), FeatureKind.MONEY_REPORT, InsightConstants.WEEKLY_STEP, "");
             sent++;
         }
         return sent;
@@ -133,7 +134,7 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
             if (reported.contains(found.category())) continue;
             transactions.executeWithoutResult(tx -> alerts.saveUnusual(userId, month, found.category(), false));
             notifications.send(userId, OutgoingMessage.of(InsightMessages.UNUSUAL_ALERT.formatted(found.category(),
-                    SpendingText.money(found.amount()), SpendingText.money(found.usual()))));
+                    SpendingText.money(found.amount()), SpendingText.money(found.usual()))), FeatureKind.UNUSUAL_SPENDING, InsightConstants.ALERTED_STEP, found.category());
             sent++;
         }
         return sent;

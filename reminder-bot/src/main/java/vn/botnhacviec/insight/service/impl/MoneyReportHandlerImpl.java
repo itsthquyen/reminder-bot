@@ -37,7 +37,6 @@ import static vn.botnhacviec.insight.constants.InsightPatterns.*;
 @Service
 public class MoneyReportHandlerImpl implements FeatureHandler {
 
-    private static final String WEEKLY = "WEEKLY";
     private static final List<String> DAY_CODES = List.of("MO", "TU", "WE", "TH", "FR", "SA", "SU");
 
     private final MoneyAlertService alerts;
@@ -79,7 +78,7 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
-        return context.at(WEEKLY) ? weekly(message) : Optional.empty();
+        return context.at(InsightConstants.WEEKLY_STEP) ? weekly(message) : Optional.empty();
     }
 
     /** “khoản vừa rồi tính sai nhóm, là đi lại”. */
@@ -205,13 +204,13 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> weeklyDetail(FeatureMessage message) {
         LocalDate monday = message.today().with(DayOfWeek.MONDAY);
         if (LARGEST.matcher(message.folded()).matches()) {
-            contexts.open(message.accountId(), kind(), WEEKLY, "");
+            contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
             return Optional.of(FeatureResult.of("REPORT_LARGEST").with("range", "week").say(insights.describeLargest(message.userId(), null, monday, message.today())));
         }
         var asked = DAILY_CATEGORY.matcher(message.folded());
         var category = asked.matches() ? ExpenseCategory.find(asked.group(1)) : null;
         if (category == null) return Optional.empty();
-        contexts.open(message.accountId(), kind(), WEEKLY, "");
+        contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
         return Optional.of(FeatureResult.of("REPORT_CATEGORY").with("category", message.original(asked, 1)).with("range", "week")
                 .say(insights.entriesSince(message.userId(), category.name(), monday, message.today())));
     }
@@ -222,7 +221,7 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
             if (s.getWeeklyDay() == null || at.isPresent()) s.setWeeklyDay(at.orElseGet(() -> message.today().with(InsightConstants.WEEKLY_DAY).atTime(InsightConstants.WEEKLY_AT)).getDayOfWeek().getValue());
             if (at.isPresent() && CLOCK.matcher(message.folded()).find()) s.setWeeklyAt(at.get().toLocalTime());
         });
-        contexts.open(message.accountId(), kind(), WEEKLY, "");
+        contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
         return FeatureResult.of("WEEKLY_REPORT_ON").say(describe(setting));
     }
 
@@ -240,14 +239,14 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
             if (day || s.getWeeklyDay() == null) s.setWeeklyDay(day ? at.getDayOfWeek().getValue() : InsightConstants.WEEKLY_DAY.getValue());
             if (clock || day && !at.toLocalTime().equals(java.time.LocalTime.MIDNIGHT)) s.setWeeklyAt(at.toLocalTime());
         });
-        contexts.open(message.accountId(), kind(), WEEKLY, "");
+        contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
         return Optional.of(FeatureResult.of("WEEKLY_REPORT_SET").with("day", day ? DAY_CODES.get(at.getDayOfWeek().getValue() - 1) : null)
                 .with("time", clock ? at.toLocalTime() : null).say(describe(setting)));
     }
 
     private FeatureResult change(FeatureMessage message, Consumer<MoneyAlertSetting> change, String text) {
         alerts.change(message.userId(), change);
-        contexts.open(message.accountId(), kind(), WEEKLY, "");
+        contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
         return FeatureResult.of("WEEKLY_REPORT_SET").say(text);
     }
 
@@ -265,7 +264,7 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
     }
 
     private FeatureResult show(FeatureMessage message, LocalDate day, String week) {
-        contexts.open(message.accountId(), kind(), WEEKLY, "");
+        contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
         return FeatureResult.of("WEEKLY_REPORT_SHOW").with("week", week).say(insights.weeklyReport(message.userId(), day, false));
     }
 

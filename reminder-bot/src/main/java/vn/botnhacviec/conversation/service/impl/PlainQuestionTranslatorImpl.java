@@ -5,6 +5,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.constants.PlainQuestionMessages;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
+import vn.botnhacviec.conversation.service.ClockAnswerService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.PlainQuestionTranslator;
@@ -31,9 +32,10 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
     private final ConversationMemoryService memory;
     private final ReminderService reminders;
     private final ItemDeletionService deletions;
+    private final ClockAnswerService clocks;
 
     public PlainQuestionTranslatorImpl(DebtLedgerService debts, ChoicePromptService choices, VietnameseTimeParser parser, TimeProvider time, ConversationMemoryService memory,
-                                       ReminderService reminders, ItemDeletionService deletions) {
+                                       ReminderService reminders, ItemDeletionService deletions, ClockAnswerService clocks) {
         this.debts = debts;
         this.choices = choices;
         this.parser = parser;
@@ -41,6 +43,7 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         this.memory = memory;
         this.reminders = reminders;
         this.deletions = deletions;
+        this.clocks = clocks;
     }
 
     @Override
@@ -55,6 +58,21 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         if (ALARM_WORD.matcher(said).matches()) {
             var alarm = alarm(context, message);
             if (!alarm.equals(PhraseStep.NONE)) return alarm;
+        }
+        var clock = clocks.answer(message);
+        if (clock.isPresent()) return PhraseStep.say(clock.get());
+        if (WEATHER_TALK.matcher(said).matches() && WEATHER_QUESTION.matcher(said).matches() && !NAMES_A_PLACE.matcher(said).matches() && !ALARM_WORD.matcher(said).matches()) {
+            var when = WEATHER_WHEN.matcher(said);
+            return PhraseStep.as(PlainQuestionMessages.WEATHER_COMMAND.formatted(when.find() ? message.text().substring(when.start(), when.end()) : "").strip());
+        }
+        var event = NEW_EVENT.matcher(said);
+        if (event.matches() && !parser.parse(ChatLanguage.reminder(message.text()), message.now()).ok()) {
+            memory.waitForTime(context.account().getId(), message.original(event, 1));
+            return PhraseStep.say(PlainQuestionMessages.ASK_EVENT_TIME.formatted(message.original(event, 1)));
+        }
+        if (ANY_EVENTS.matcher(said).matches()) {
+            var when = ALARM_WHEN.matcher(said);
+            return PhraseStep.as(PlainQuestionMessages.AGENDA_COMMAND.formatted(when.find() ? " " + message.text().substring(when.start(), when.end()) : ""));
         }
         var owes = OWES_HOW_MUCH.matcher(said);
         if (owes.matches() && !NOT_A_PERSON.matcher(said).matches() && debts.all(context.user().getId()).stream().noneMatch(d -> named(d, owes.group(1))))
