@@ -2,6 +2,7 @@ package vn.botnhacviec.aihelp.service.impl;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.aihelp.constants.AiHelpConstants;
 import vn.botnhacviec.aihelp.constants.AiHelpMessages;
@@ -30,10 +31,10 @@ public class AiGuesserImpl implements PhraseGuesser {
     private static final Logger log = LoggerFactory.getLogger(AiGuesserImpl.class);
 
     private final AiHelpService help;
-    private final ClaudeClient claude;
+    private final ObjectProvider<ClaudeClient> claude;
     private final DebtLedgerService debts;
 
-    public AiGuesserImpl(AiHelpService help, ClaudeClient claude, DebtLedgerService debts) {
+    public AiGuesserImpl(AiHelpService help, ObjectProvider<ClaudeClient> claude, DebtLedgerService debts) {
         this.help = help;
         this.claude = claude;
         this.debts = debts;
@@ -54,7 +55,7 @@ public class AiGuesserImpl implements PhraseGuesser {
 
     private Optional<String> ask(OutboundMasker.Masked masked) {
         try {
-            return claude.answer(AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(masked.text()), "", AiHelpMessages.NOTHING).map(String::strip)
+            return claude.getObject().answer(AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(masked.text()), "", AiHelpMessages.NOTHING).map(String::strip)
                     .filter(a -> !a.contains("\n") && a.length() <= AiHelpConstants.MAX_COMMAND && !ChatLanguage.fold(a).startsWith(ChatLanguage.fold(AiHelpMessages.NOTHING)))
                     .map(masked::restore).filter(c -> ALLOWED.matcher(ChatLanguage.fold(c)).matches());
         } catch (RuntimeException e) {

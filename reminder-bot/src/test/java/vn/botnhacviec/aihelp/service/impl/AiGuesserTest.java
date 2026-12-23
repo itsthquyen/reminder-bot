@@ -3,6 +3,7 @@ package vn.botnhacviec.aihelp.service.impl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.beans.factory.ObjectProvider;
 import vn.botnhacviec.aihelp.domain.AiSetting;
 import vn.botnhacviec.aihelp.service.AiHelpService;
 import vn.botnhacviec.aihelp.utils.OutboundMasker;
@@ -32,13 +33,16 @@ class AiGuesserTest {
 
     private final AiHelpService help = mock(AiHelpService.class);
     private final ClaudeClient claude = mock(ClaudeClient.class);
+    @SuppressWarnings("unchecked")
+    private final ObjectProvider<ClaudeClient> provider = mock(ObjectProvider.class);
     private final DebtLedgerService debts = mock(DebtLedgerService.class);
-    private final AiGuesserImpl guesser = new AiGuesserImpl(help, claude, debts);
+    private final AiGuesserImpl guesser = new AiGuesserImpl(help, provider, debts);
     private final AiSetting setting = new AiSetting(7L);
 
     @BeforeEach
     void ready() {
         setting.setEnabled(true);
+        when(provider.getObject()).thenReturn(claude);
         when(help.available()).thenReturn(true);
         when(help.setting(7L)).thenReturn(setting);
         when(help.allowed(anyLong(), any())).thenReturn(true);

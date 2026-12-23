@@ -1,5 +1,6 @@
 package vn.botnhacviec.aihelp.service.impl;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.aihelp.constants.AiHelpConstants;
@@ -20,9 +21,9 @@ public class AiHelpServiceImpl implements AiHelpService {
 
     private final AiSettingRepository settings;
     private final AiRequestRepository requests;
-    private final ClaudeClient claude;
+    private final ObjectProvider<ClaudeClient> claude;
 
-    public AiHelpServiceImpl(AiSettingRepository settings, AiRequestRepository requests, ClaudeClient claude) {
+    public AiHelpServiceImpl(AiSettingRepository settings, AiRequestRepository requests, ObjectProvider<ClaudeClient> claude) {
         this.settings = settings;
         this.requests = requests;
         this.claude = claude;
@@ -30,7 +31,9 @@ public class AiHelpServiceImpl implements AiHelpService {
 
     @Override
     public boolean available() {
-        return claude.available();
+        // Chủ bot tắt AI thì không có ClaudeClient nào
+        var client = claude.getIfAvailable();
+        return client != null && client.available();
     }
 
     @Override
