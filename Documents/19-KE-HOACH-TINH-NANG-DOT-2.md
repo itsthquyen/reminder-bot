@@ -532,7 +532,7 @@ Càng nhiều món càng nhiều từ dùng chung. Đây là những từ phải
 
 ## 6. Train
 
-Giữ cách làm của [kế hoạch 18](18-KE-HOACH-TRAIN-30-TINH-NANG.md): mỗi món ít nhất 1.000 đoạn, soạn 1.100, cất riêng khoảng 20% để chấm. Tổng cộng **40.700 đoạn**. Mỗi đợt soạn hội thoại trước, đo điểm xuất phát, rồi mới viết code.
+Giữ cách làm của [kế hoạch 18](18-KE-HOACH-TRAIN-30-TINH-NANG.md): mỗi món ít nhất 1.000 đoạn, soạn 1.100, cất riêng khoảng 20% để chấm. Tổng cộng **40.700 đoạn**. Mỗi đợt soạn hội thoại trước, đo điểm xuất phát, rồi mới viết code. Cách soạn theo [kế hoạch 20](20-KE-HOACH-TRAIN-30000-DONG.md): đếm theo cách nói khác nhau, không ghép mẫu cho đủ dòng.
 
 **Câu của người thật đã có sẵn trong dự án**
 
