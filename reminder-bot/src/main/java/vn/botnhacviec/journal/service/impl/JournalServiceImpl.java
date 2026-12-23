@@ -1,5 +1,7 @@
 package vn.botnhacviec.journal.service.impl;
 
+import org.springframework.context.event.EventListener;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +17,7 @@ import vn.botnhacviec.journal.domain.JournalSetting;
 import vn.botnhacviec.journal.repository.JournalEntryRepository;
 import vn.botnhacviec.journal.repository.JournalSettingRepository;
 import vn.botnhacviec.journal.service.JournalService;
+import vn.botnhacviec.user.dto.AccountsMerged;
 import vn.botnhacviec.user.repository.AppUserRepository;
 
 import java.io.IOException;
@@ -129,6 +132,18 @@ public class JournalServiceImpl implements JournalService {
     public String nextPrompt(long userId) {
         var setting = changeSetting(userId, s -> s.setPromptNo((s.getPromptNo() + 1) % prompts.size()));
         return prompts.get(Math.floorMod(setting.getPromptNo() - 1, prompts.size()));
+    }
+
+    /** Gộp hai tài khoản mà cùng viết một ngày thì nối hai trang lại, không bỏ trang nào. */
+    @EventListener
+    @Order(1)
+    public void merged(AccountsMerged accounts) {
+        for (var entry : all(accounts.from())) {
+            if (on(accounts.to(), entry.getDay()).isEmpty() || entry.getContent().isBlank()) continue;
+            write(accounts.to(), entry.getDay(), entry.getContent());
+            entries.delete(entry);
+        }
+        entries.flush();
     }
 
     @Override

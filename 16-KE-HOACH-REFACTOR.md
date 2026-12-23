@@ -3,6 +3,21 @@
 > Lập ngày 23/12/2026. Mẫu tham khảo: `D:\HR-V5`, gói `com.globits.dailytask` và mục "Quy tắc đặt tên & kiến trúc hàm" trong `CLAUDE.md` của dự án đó.
 > Kế hoạch 30 tính năng nằm ở [file 17](17-KE-HOACH-30-TINH-NANG.md). Refactor làm trước, tính năng làm sau.
 
+## 0. Tiến độ, 23/12/2026
+
+| Mục tiêu | Kết quả |
+|---|---|
+| Service chỉ là interface, code ở `service/impl` | ✅ Xong toàn bộ |
+| SQL chỉ ở `repository/impl` | ✅ Xong toàn bộ |
+| Câu chữ, mẫu nhận dạng ở `constants` | ✅ Gần hết. Còn 4 file có câu chữ và 9 file có mẫu nhận dạng ngoài `constants` |
+| Tin nhắn chạy qua chuỗi tính năng riêng | ✅ Mỗi tính năng mới là một gói tách biệt, có thể tắt riêng |
+| Hàm không quá 60 dòng | 🟡 Còn 23 file có hàm dài hơn |
+| Lớp không quá 400 dòng | 🟡 Còn 6 lớp, lớn nhất là `VietnameseTimeParser` (844) và `ExpenseConversationServiceImpl` (736) |
+| `ConversationServiceImpl` dưới 250 dòng (R6) | 🟡 Đang là 588 dòng |
+| Không còn gói gọi vòng (R9) | 🟡 Còn 24 cặp |
+
+Danh sách nợ chưa về 0 như R9 đặt ra. Phần còn lại nằm trong `reminder-bot/src/test/resources/code-debt.txt`. `CodeRulesTest` chặn không cho nợ tăng, và 30 tính năng mới không thêm dòng nào vào đó.
+
 ## 1. Tóm tắt
 
 - **Service chỉ là interface.** Toàn bộ code nằm trong `service/impl/...ServiceImpl.java`, giống HR-V5.

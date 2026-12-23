@@ -40,6 +40,8 @@ public interface PersonalDataRepository {
 
     Long countTaskByCreatedBy(long uid);
 
+    String findDisplayName(long uid);
+
     int deleteAppUserById(long uid);
 
     /** Mọi bảng có dữ liệu của người dùng, theo tên mục trong file xuất. */

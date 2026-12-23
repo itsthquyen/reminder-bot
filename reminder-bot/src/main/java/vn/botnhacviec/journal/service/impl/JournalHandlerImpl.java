@@ -178,8 +178,15 @@ public class JournalHandlerImpl implements FeatureHandler {
             open(message, JournalConstants.WROTE_STEP, day);
             return Optional.of(FeatureResult.of("JOURNAL_EDIT").with("text", text).say(JournalMessages.EDITED.formatted(JournalReaderImpl.name(day))));
         }
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<FeatureResult> absorb(FeatureMessage message, FeatureContext context) {
+        if (!context.at(JournalConstants.WROTE_STEP)) return Optional.empty();
+        String said = message.folded();
         boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches() || MoneyWordsReader.first(message.text()).isPresent() || said.split(" ").length < 3;
-        return business ? Optional.empty() : Optional.of(append(message, day, message.raw().strip()));
+        return business ? Optional.empty() : Optional.of(append(message, LocalDate.parse(context.value()), message.raw().strip()));
     }
 
     /** Thay đoạn viết sau cùng bằng text; text rỗng là bỏ hẳn đoạn đó. */

@@ -5,9 +5,11 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.account.constants.PersonalDataMessages;
 import vn.botnhacviec.account.constants.PersonalDataPatterns;
+import vn.botnhacviec.account.constants.PersonalTables;
 import vn.botnhacviec.account.repository.PersonalDataRepository;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PersonalDataService;
+import vn.botnhacviec.account.service.PersonalTableService;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
@@ -25,9 +27,11 @@ public class PersonalDataServiceImpl implements PersonalDataService {
     private final NoteService notes;
     private final AssistantService assistant;
     private final ObjectMapper json;
+    private final PersonalTableService personalTables;
 
     public PersonalDataServiceImpl(DataSource source, PersonalDataRepository repository, AccountGuardService guard, CryptoService crypto, NoteService notes,
-                        AssistantService assistant, ObjectMapper json) {
+                        AssistantService assistant, ObjectMapper json, PersonalTableService personalTables) {
+        this.personalTables = personalTables;
         this.repository = repository;
         this.guard = guard;
         this.crypto = crypto;
@@ -43,7 +47,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
                 Object value = row.get(key);
                 if(key.endsWith("_enc")) {
                     row.remove(key);
-                    row.put(key.substring(0,key.length()-4),crypto.decryptText((String)value));
+                    row.put(key.substring(0,key.length()-4),value==null?null:crypto.decryptText((String)value));
                 } else if (value != null && !(value instanceof String || value instanceof Number || value instanceof Boolean))
                     row.put(key,value.toString());
             }
@@ -57,6 +61,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         guard.lockRow(uid);
         Map<String,Object> data = new LinkedHashMap<>();
         repository.exportRows(uid).forEach((section, rows) -> data.put(section, readable(rows)));
+        personalTables.export(uid).forEach((section, rows) -> data.put(section, readable(rows)));
         var entries = new ArrayList<Map<String,Object>>();
         try (ZipOutputStream zip = new ZipOutputStream(output)) {
             for(var doc:repository.findPersonalDocumentByUserId(uid)) {
@@ -102,11 +107,11 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         guard.lockRow(uid);
         for(String path:repository.findMediaPathOfNoteByUserIdAndMediaPath(uid))
             guard.queueDeletion(path);
+        personalTables.erase(uid, repository.findDisplayName(uid), PersonalDataMessages.DELETED_USER_NAME);
         repository.deleteDeliveryLogByUserId(uid);
         repository.deletePendingChoiceByUserId(uid);
         repository.deleteShareLinkByCreatedBy(uid);
-        for(String table:List.of("web_password","web_session","web_login","link_code","payment","reminder","conversation_feedback","finance_budget","finance_rule","finance_session","finance_receipt","debt_event","spending_part","spending_entry",
-                "personal_context","personal_item","finance_proposal","shared_bill","wallet_transfer","finance_wallet","spending_trip","personal_debt","chat_lesson","shared_phrase","note","channel_account","workspace_member"))
+        for(String table:PersonalTables.CORE)
             repository.deleteWhereByUserId(table, uid);
         repository.updateTaskAssigneeIdByAssigneeId(uid);
         // Không xóa dữ liệu của thành viên khác, không gán tác giả cũ cho người mới.
@@ -123,7 +128,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
                 repository.deleteWorkspaceById(ws);
             }
         }
-        if(repository.countTaskByCreatedBy(uid)>0)
+        if(personalTables.stillShared(uid) || repository.countTaskByCreatedBy(uid)>0)
             repository.anonymizeUser(uid, PersonalDataMessages.DELETED_USER_NAME);
         else repository.deleteAppUserById(uid);
         assistant.clearMemory(uid);

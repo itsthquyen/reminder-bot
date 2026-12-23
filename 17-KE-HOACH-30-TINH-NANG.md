@@ -3,6 +3,34 @@
 > Lập ngày 23/12/2026. Làm sau khi xong [kế hoạch refactor](16-KE-HOACH-REFACTOR.md), để tính năng mới nằm đúng cấu trúc `service` + `impl` + `constants` ngay từ đầu.
 > Cột "Hiện có" là kết quả hỏi thử bot thật và đọc code ngày 23/12/2026.
 
+## 0. Tiến độ, 23/12/2026
+
+Cả 30 tính năng đã có code và test, nằm trên nhánh `develop` ở máy. **Chưa đưa lên GitHub và VPS.** Điểm hiểu câu của từng món ở [file 18, mục 0](18-KE-HOACH-TRAIN-30-TINH-NANG.md).
+
+**Đang tắt, chờ bạn quyết**
+
+| Món | Đang chạy được gì | Cần gì để bật đủ |
+|---|---|---|
+| 14 Ngân hàng | Nhận tin SePay giả lập, kiểm chữ ký, hỏi rồi mới ghi | Bạn đăng ký SePay, đặt `BANK_FEED_ENABLED=true` |
+| 22 Giá vàng | Tỷ giá Vietcombank | Khóa miễn phí của VNAppMob ở `GOLD_PRICE_KEY` |
+| 24, 25, 30 AI | Trích câu chính, soạn tin theo mẫu, đoán câu vòng vo rồi hỏi lại | Quyết định dùng AI trả phí và mức chi mỗi tháng |
+| 29 Giọng nói | Toàn bộ phần đọc số, cài đặt, chọn lúc nào thì nói | Tải giọng đọc khoảng 63 MB, đặt `VOICE_REPLY_ENABLED=true` |
+
+**Làm khác kế hoạch**
+
+- **Bình chọn dùng nút bấm**, không dùng bình chọn sẵn có của Telegram, để Zalo cũng chạy được.
+- **Ví chung dùng bảng riêng**, tách hẳn khỏi thu chi cá nhân, để không lộ khoản riêng. Chưa xuất Excel được cho ví chung.
+- **Sao kê duyệt trong khung chat**, chưa có trang duyệt trên web.
+- **Giá xăng chưa có**, vì chưa tìm được nguồn cho phép lấy tự động.
+- **Lịch điện thoại chỉ một chiều:** điện thoại đọc lịch từ bot.
+
+**Chưa kiểm được trên máy này**
+
+- Telegram, Zalo và điện thoại thật; ứng dụng ngân hàng quét mã QR; file sao kê thật; SePay, AI và giọng đọc thật.
+- Cơ sở dữ liệu PostgreSQL. Máy này chỉ có H2, mà VPS dùng PostgreSQL. **Phải chạy thử các file V29 đến V36 trên một bản sao trước khi đưa lên VPS.**
+
+**Dữ liệu cá nhân:** mọi bảng mới đều tải về được, xóa sạch khi xóa tài khoản và đi theo khi gộp Telegram với Zalo. `PersonalDataCoverageTest` báo lỗi nếu sau này có bảng mới bị quên. Trong ví chung và quỹ nhóm, số tiền được giữ cho người còn lại, tên người đã xóa được thay đi.
+
 ## 1. Thứ tự làm
 
 | Đợt | Tính năng | Vì sao xếp ở đây |

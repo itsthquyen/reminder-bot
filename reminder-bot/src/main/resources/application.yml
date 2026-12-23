@@ -61,6 +61,14 @@ app:
     oa-secret-key: ${ZALO_OA_SECRET_KEY:}
     messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
 
+  # Tắt riêng từng tính năng khi có lỗi, cách nhau bằng dấu phẩy. Tên tính năng xem trong FeatureKind.
+  features:
+    disabled: ${FEATURES_DISABLED:}
+
+  # Giá vàng cần khóa miễn phí của VNAppMob; để trống thì bot chỉ trả lời tỷ giá.
+  prices:
+    gold-key: ${GOLD_PRICE_KEY:}
+
   # Tự nhận giao dịch ngân hàng qua SePay. Tắt cho tới khi chủ bot đăng ký và bật.
   bank-feed:
     enabled: ${BANK_FEED_ENABLED:false}

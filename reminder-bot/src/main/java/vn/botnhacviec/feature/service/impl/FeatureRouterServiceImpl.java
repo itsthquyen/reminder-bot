@@ -56,6 +56,11 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
             var result = attempt(handler, () -> handler.handle(message));
             if (result.isPresent()) return announce(message, result.get());
         }
+        if (talking.isPresent()) for (var handler : handlers) {
+            if (handler.kind() != talking.get().kind()) continue;
+            var result = attempt(handler, () -> handler.absorb(message, talking.get()));
+            if (result.isPresent()) return announce(message, result.get());
+        }
         return Optional.empty();
     }
 

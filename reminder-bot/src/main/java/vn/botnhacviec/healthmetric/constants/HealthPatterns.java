@@ -30,7 +30,7 @@ public final class HealthPatterns {
     public static final Pattern DOCTOR = Pattern.compile("^(?:vay |the )?(?:co )?(?:cao|thap|sao|binh thuong|nguy hiem|on)(?: qua)? (?:khong|ko)$|^(?:vay |the )co sao khong$");
 
     // ---- hỏi
-    public static final Pattern MONTH = Pattern.compile("^thang nay (?:the nao|sao|ra sao)$|^(?:can nang|huyet ap|nhip tim) thang nay (?:the nao|sao)$");
+    public static final Pattern MONTH = Pattern.compile("^thang nay (?:the nao|sao|ra sao)$|^(?:can nang|huyet ap|nhip tim) (?:cua (?:minh|toi) )?(?:thang nay|gan day|dao nay|may hom nay)(?: (?:the nao|sao|ra sao))?$");
     public static final Pattern PREVIOUS_MONTH = Pattern.compile("^(?:the |con )*thang truoc(?: thi sao)?$");
     public static final Pattern TREND = Pattern.compile("^(?:dang )?(?:tang hay giam|len hay xuong)$");
     public static final Pattern HIGHEST = Pattern.compile("^(?:cao|thap) nhat (?:la )?bao nhieu$");

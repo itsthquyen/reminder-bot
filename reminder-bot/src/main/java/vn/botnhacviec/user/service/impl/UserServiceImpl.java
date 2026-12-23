@@ -1,5 +1,6 @@
 package vn.botnhacviec.user.service.impl;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,7 @@ import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.LinkCode;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.domain.WorkspaceMember;
+import vn.botnhacviec.user.dto.AccountsMerged;
 import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.user.repository.ChannelAccountRepository;
@@ -59,12 +61,14 @@ public class UserServiceImpl implements UserService {
     private final TimeProvider time;
     private final AppProperties props;
     private final TransactionTemplate tx;
+    private final ApplicationEventPublisher events;
 
     public UserServiceImpl(AppUserRepository users, WorkspaceRepository workspaces, WorkspaceMemberRepository members,
                        ChannelAccountRepository accounts, LinkCodeRepository linkCodes, ReminderRepository reminders,
                        TaskRepository tasks, NoteRepository notes, TimeProvider time, AppProperties props,
                        TransactionTemplate tx, ChatLessonRepository lessons, ExpenseConversationService spending, ExpenseEntryService expenseEntryService,
-                       AccountGuardService guard) {
+                       AccountGuardService guard, ApplicationEventPublisher events) {
+        this.events = events;
         this.guard = guard;
         this.spending = spending;
         this.expenseEntryService = expenseEntryService;
@@ -253,6 +257,7 @@ public class UserServiceImpl implements UserService {
         notes.moveUser(fromId, targetId);
         lessons.moveUser(fromId, targetId);
         expenseEntryService.moveUser(fromId, targetId);
+        events.publishEvent(new AccountsMerged(fromId, targetId));
         for (WorkspaceMember m : members.findByUserId(fromId)) {
             if (m.getWorkspaceId().equals(current.personal().getId())) {
                 continue;

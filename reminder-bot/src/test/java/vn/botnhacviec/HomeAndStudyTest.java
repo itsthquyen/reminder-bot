@@ -268,14 +268,15 @@ class HomeAndStudyTest extends FlowTestBase {
         String chat = chat();
         say(chat, "hôm qua ăn phở 70k");
         db.update("update spending_entry set spent_on=? where user_id=?", java.sql.Date.valueOf(LocalDate.of(2026, 12, 5)), user(chat));
-        String preview = send(chat, "saoke.xlsx", SampleStatement.workbook(), "");
+        byte[] file = SampleStatement.workbook();
+        String preview = send(chat, "saoke.xlsx", file, "");
         assertThat(preview).contains("01/12/2026 → 13/12/2026", "1 dòng có thể đã ghi rồi", "2 dòng chuyển nội bộ", "ghi đi");
         assertThat(spending(chat)).as("chưa đồng ý thì chưa ghi").isEqualTo(1L);
         say(chat, "từ giờ CIRCLE K luôn là mua sắm");
         assertThat(say(chat, "ghi đi")).contains("Đã ghi 14 khoản", "thu 15.000.000");
         assertThat(spending(chat)).isEqualTo(15L);
         assertThat(db.queryForObject("select count(*) from spending_entry where user_id=? and refund_of is not null", Long.class, user(chat))).as("Shopee hoàn tiền trừ vào khoản đã mua").isEqualTo(1L);
-        assertThat(send(chat, "saoke.xlsx", SampleStatement.workbook(), "")).contains("đã nhập ngày");
+        assertThat(send(chat, "saoke.xlsx", file, "")).contains("đã nhập ngày");
         assertThat(spending(chat)).isEqualTo(15L);
         say(chat, "hoàn tác");
         assertThat(spending(chat)).as("phải đồng ý mới bỏ").isEqualTo(15L);

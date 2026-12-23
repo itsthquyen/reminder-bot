@@ -12,7 +12,7 @@ import java.util.zip.*;
 @Repository
 public class PersonalDataRepositoryImpl implements PersonalDataRepository {
 
-    /** Tên mục trong file xuất → câu truy vấn. Thêm bảng mới có dữ liệu người dùng thì thêm vào đây. */
+    /** Tên mục trong file xuất → câu truy vấn. Bảng của các tính năng mới nằm ở PersonalTables. */
     private static final Map<String, String> EXPORT_SQL = new LinkedHashMap<>();
 
     static {
@@ -73,6 +73,8 @@ public class PersonalDataRepositoryImpl implements PersonalDataRepository {
             "delete from workspace where id=?";
     private static final String COUNT_TASK_BY_CREATED_BY =
             "select count(*) from task where created_by=?";
+    private static final String FIND_DISPLAY_NAME =
+            "select display_name from app_user where id=?";
     private static final String DELETE_APP_USER_BY_ID =
             "delete from app_user where id=?";
 
@@ -160,6 +162,11 @@ public class PersonalDataRepositoryImpl implements PersonalDataRepository {
     @Override
     public Long countTaskByCreatedBy(long uid) {
         return db.queryForObject(COUNT_TASK_BY_CREATED_BY, Long.class, uid);
+    }
+
+    @Override
+    public String findDisplayName(long uid) {
+        return db.queryForObject(FIND_DISPLAY_NAME, String.class, uid);
     }
 
     @Override

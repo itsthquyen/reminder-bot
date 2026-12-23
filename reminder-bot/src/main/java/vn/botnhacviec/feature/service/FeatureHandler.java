@@ -20,6 +20,11 @@ public interface FeatureHandler {
         return Optional.empty();
     }
 
+    /** Câu kể tiếp không có dấu hiệu gì, ví dụ viết thêm vào nhật ký. Chỉ hỏi tới khi không tính năng nào nhận ra câu đó. */
+    default Optional<FeatureResult> absorb(FeatureMessage message, FeatureContext context) {
+        return Optional.empty();
+    }
+
     /** Người dùng gửi một tệp hoặc ảnh. message là chú thích, có thể rỗng. */
     default Optional<FeatureResult> receive(FeatureMessage message, String fileName, byte[] data) {
         return Optional.empty();

@@ -3,6 +3,50 @@
 > Lập ngày 23/12/2026, đi kèm [kế hoạch 30 tính năng](17-KE-HOACH-30-TINH-NANG.md) và [kế hoạch refactor](16-KE-HOACH-REFACTOR.md).
 > Bộ hội thoại nằm trong `reminder-bot/src/test/resources/corpus/features/`, mỗi tính năng một file.
 
+## 0. Kết quả sau khi train, 23/12/2026
+
+Phần mở là phần được xem khi sửa bot. Phần cất riêng chỉ dùng để chấm: mình chỉ đọc tổng điểm, không đọc câu sai. Mục tiêu ở [mục 7](#7-khi-nào-coi-là-đạt) là 95% và 85%.
+
+| # | Tính năng | Phần mở | Cất riêng | Đạt cả hai |
+|---:|---|---:|---:|:---:|
+| 1 | Nhắc dai | 95,5% | 84% | 🟡 |
+| 2 | Thời khóa biểu, ca làm | 94,8% | 94,5% | 🟡 |
+| 3 | Nhắc theo thời tiết | 97,8% | 89,5% | ✅ |
+| 4 | Nối lịch điện thoại | 87% | 88% | 🟡 |
+| 5 | Xe cộ | 99% | 100% | ✅ |
+| 6 | Đếm giờ tập trung | 96% | 95% | ✅ |
+| 7 | Báo hạn mức, tổng kết tuần | 98,8% | 91% | ✅ |
+| 8 | Mã QR chuyển khoản | 95,1% | 72% | 🟡 |
+| 9 | Nhập sao kê | 99,7% | 100% | ✅ |
+| 10 | Hôm nay tiêu được bao nhiêu | 98,3% | 74% | 🟡 |
+| 11 | Báo chi bất thường | 98,2% | 88% | ✅ |
+| 12 | Ví chung | 99,2% | 89,7% | ✅ |
+| 13 | Tiền trọ | 99,5% | 99,5% | ✅ |
+| 14 | Giao dịch ngân hàng | 97,3% | 98,6% | ✅ |
+| 15 | Theo dõi thuốc | 98,1% | 99% | ✅ |
+| 16 | Chỉ số sức khỏe | 99,3% | 94,6% | ✅ |
+| 17 | Nhật ký tối | 99,2% | 98,1% | ✅ |
+| 18 | Danh sách đi chợ | 94% | 94% | 🟡 |
+| 19 | Danh sách chung | 96,6% | 87,7% | ✅ |
+| 20 | Nhớ chỗ để đồ | 99,7% | 89% | ✅ |
+| 21 | Thẻ ôn bài | 99,5% | 98% | ✅ |
+| 22 | Giá vàng, tỷ giá | 96,2% | 87% | ✅ |
+| 23 | Cảnh báo sắp mưa | 96,6% | 99% | ✅ |
+| 24 | Tóm tắt link | 93,2% | 93,7% | 🟡 |
+| 25 | Soạn tin hộ | 77,6% | 80,1% | 🟡 |
+| 26 | Bình chọn | 100% | 98,8% | ✅ |
+| 27 | Quỹ nhóm | 100% | 100% | ✅ |
+| 28 | Cài web như ứng dụng | 99% | 98,7% | ✅ |
+| 29 | Giọng nói | 94,2% | 79% | 🟡 |
+| 30 | AI cho câu khó | 98% | 99,5% | ✅ |
+
+- **21/30 tính năng đạt cả hai mốc.** Mục tiêu "ghi sai 0" chưa đạt: phần lớn tính năng còn vài đoạn làm khác nhãn.
+- **Soạn tin hộ thấp nhất**, vì nhiều đoạn đòi viết bài dài. Mẫu có sẵn không làm được, phải có AI trả phí.
+- **Mã QR và "tiêu được bao nhiêu" lệch nhiều giữa hai phần**, tức là bot đang thuộc câu đã thấy hơn là hiểu cách nói mới. Hai món này nên được train tiếp trước.
+- **Bộ cũ không giảm:** 1.200/1.200 đoạn mở, 288/300 đoạn cất riêng, không ghi sai đoạn nào.
+- Điểm từng tính năng được đo riêng ngay sau khi sửa tính năng đó. Lần chạy đủ cuối cùng chỉ lấy một trên 11 đoạn để chắc rằng không món nào tụt xuống dưới mức đã chốt trong `feature-scores.txt`.
+- **Điểm khi dùng thật sẽ thấp hơn**, vì người soạn tình huống cũng là người viết quy tắc.
+
 ## 1. Tóm tắt
 
 - **33.000 đoạn hội thoại**, mỗi tính năng 1.100 đoạn, không đoạn nào trùng nhau. Mỗi đoạn có từ 2 lượt nói và ghi rõ bot phải làm gì.
@@ -10,7 +54,7 @@
 - **6.561 đoạn cất riêng** để chấm điểm, không dùng khi sửa bot.
 - **Bot hiện nay ghi nhầm 9%** số câu lẽ ra không được ghi gì. Đây là thứ phải sửa trước khi thêm tính năng.
 
-Đây mới là dữ liệu và kế hoạch. Bot **chưa được dạy** 30 tính năng này, vì chưa tính năng nào được viết code.
+Phần dưới là kế hoạch lúc ban đầu, trước khi viết code. Kết quả nằm ở mục 0.
 
 ## 2. Bộ hội thoại
 
