@@ -19,6 +19,7 @@ public final class PlainQuestionMessages {
     public static final String BEHIND = " (chậm hơn bạn %s)";
     public static final String UNKNOWN_PLACE = "🕐 Mình chưa biết múi giờ của nơi này. Bạn thử tên thành phố lớn, ví dụ “bây giờ ở Tokyo mấy giờ”.";
     public static final String WEATHER_COMMAND = "thời tiết %s";
+    public static final String RENAME_COMMAND = "sửa khoản #%d thành %s";
     public static final String ALARM = "Báo thức";
 
     private PlainQuestionMessages() {

@@ -365,9 +365,9 @@ $cho=ngăn kéo thứ hai|két sắt|tủ đầu giường|gầm cầu thang|h�
 - khóa thông tin này lại => PLACE_LOCK item={do1}
 - mất rồi => ASK item={do1}
 ## Hỏi bằng từ khác
-@ hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2}
-@ giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2}
-@ máy khoan để {cho1} >> dây sạc điện thoại ở {cho2}
+@ hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2} >> giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2} >> máy khoan để {cho1} >> dây sạc điện thoại ở {cho2}
+@ giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2} >> máy khoan để {cho1} >> dây sạc điện thoại ở {cho2} >> hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2}
+@ máy khoan để {cho1} >> dây sạc điện thoại ở {cho2} >> hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2} >> giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2}
 - passport của mình đâu rồi => PLACE_QUERY item=hộ chiếu
 - chìa xe để đâu ta => PLACE_QUERY item=chìa khóa xe
 - giấy tờ của con để chỗ nào => PLACE_QUERY item=giấy khai sinh

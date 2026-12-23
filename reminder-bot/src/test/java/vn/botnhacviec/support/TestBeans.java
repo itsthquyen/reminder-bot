@@ -4,11 +4,14 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.feature.job.FeatureTickJob;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.marketprice.constants.PriceKind;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 
 import java.time.Instant;
@@ -39,6 +42,18 @@ public class TestBeans {
     @Primary
     public FakeForecast fakeForecast(MutableClock clock) {
         return new FakeForecast(clock);
+    }
+
+    @Bean
+    @Order(Ordered.HIGHEST_PRECEDENCE)
+    public FakePrices fakeRates(MutableClock clock) {
+        return new FakePrices(PriceKind.FX, clock);
+    }
+
+    @Bean
+    @Order(Ordered.HIGHEST_PRECEDENCE)
+    public FakePrices fakeGold(MutableClock clock) {
+        return new FakePrices(PriceKind.GOLD, clock);
     }
 
     /** AI giả (mặc định tắt). */

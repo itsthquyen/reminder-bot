@@ -20,6 +20,7 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -131,4 +132,17 @@ public class WebAuthServiceImpl implements WebAuthService {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(b);
     }
 
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<WebSession> sessions(long userId) {
+        return sessions.findByUserIdAndExpiresAtAfterOrderByLastSeenAtDesc(userId, time.now());
+    }
+
+    @Override
+    @Transactional
+    public void logoutAll(long userId) {
+        sessions.deleteForUser(userId);
+        logins.revoke(userId);
+    }
 }

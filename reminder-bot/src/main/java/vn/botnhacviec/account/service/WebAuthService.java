@@ -1,6 +1,9 @@
 package vn.botnhacviec.account.service;
 
+import vn.botnhacviec.account.domain.WebSession;
+
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -29,6 +32,11 @@ public interface WebAuthService {
     Optional<Long> authenticate(String sessionToken);
 
     void logout(String sessionToken);
+
+    /** Các phiên còn hạn, mới dùng nhất trước. */
+    List<WebSession> sessions(long userId);
+
+    void logoutAll(long userId);
 
     String newSession(Long userId, Instant now, boolean remember);
 }

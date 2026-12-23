@@ -11,6 +11,8 @@ import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.PlainQuestionTranslator;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
+import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
@@ -33,9 +35,10 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
     private final ReminderService reminders;
     private final ItemDeletionService deletions;
     private final ClockAnswerService clocks;
+    private final ExpenseEntryService book;
 
     public PlainQuestionTranslatorImpl(DebtLedgerService debts, ChoicePromptService choices, VietnameseTimeParser parser, TimeProvider time, ConversationMemoryService memory,
-                                       ReminderService reminders, ItemDeletionService deletions, ClockAnswerService clocks) {
+                                       ReminderService reminders, ItemDeletionService deletions, ClockAnswerService clocks, ExpenseEntryService book) {
         this.debts = debts;
         this.choices = choices;
         this.parser = parser;
@@ -44,6 +47,7 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         this.reminders = reminders;
         this.deletions = deletions;
         this.clocks = clocks;
+        this.book = book;
     }
 
     @Override
@@ -59,6 +63,9 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
             var alarm = alarm(context, message);
             if (!alarm.equals(PhraseStep.NONE)) return alarm;
         }
+        var rename = RENAME_LAST.matcher(said);
+        var latest = rename.matches() ? book.latest(context.user().getId(), 1) : java.util.List.<EntryView>of();
+        if (!latest.isEmpty()) return PhraseStep.as(PlainQuestionMessages.RENAME_COMMAND.formatted(latest.getFirst().id(), message.original(rename, 1)));
         var clock = clocks.answer(message);
         if (clock.isPresent()) return PhraseStep.say(clock.get());
         if (WEATHER_TALK.matcher(said).matches() && WEATHER_QUESTION.matcher(said).matches() && !NAMES_A_PLACE.matcher(said).matches() && !ALARM_WORD.matcher(said).matches()) {

@@ -51,6 +51,10 @@ public class WebSession {
         return expiresAt;
     }
 
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
     public Instant getLastSeenAt() {
         return lastSeenAt;
     }

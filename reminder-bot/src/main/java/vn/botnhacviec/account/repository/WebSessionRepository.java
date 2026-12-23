@@ -7,8 +7,11 @@ import org.springframework.data.repository.query.Param;
 import vn.botnhacviec.account.domain.WebSession;
 
 import java.time.Instant;
+import java.util.List;
 
 public interface WebSessionRepository extends JpaRepository<WebSession, String> {
+
+    List<WebSession> findByUserIdAndExpiresAtAfterOrderByLastSeenAtDesc(Long userId, Instant now);
 
     @Modifying
     @Query("delete from WebSession s where s.expiresAt < :now")

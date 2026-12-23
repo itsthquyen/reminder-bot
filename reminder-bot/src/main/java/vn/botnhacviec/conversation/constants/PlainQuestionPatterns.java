@@ -9,6 +9,7 @@ public final class PlainQuestionPatterns {
     public static final Pattern DEADLINE = Pattern.compile("^(?:han(?: chot| cuoi)?|deadline) (?:(nop|dong|gui|tra|lam|dang ky) )?(.+?) la (.+)$");
     /** “mã giảm giá SALE50 hết hạn thứ 2 tuần sau”. */
     public static final Pattern EXPIRES = Pattern.compile("^((?:ma|voucher|khuyen mai|uu dai|phieu|ve|the|goi)\\b.*?) (?:het han|dao han|den han)(?: vao| ngay)? (.+)$");
+    public static final Pattern RENAME_LAST = Pattern.compile("^(?:doi|sua) (?:ten|noi dung|tieu de) (?:khoan|cai) (?:chi |thu )?(?:vua roi|vua ghi|nay|do) (?:thanh|la) (.+)$");
     public static final Pattern OWES_HOW_MUCH = Pattern.compile("^(\\p{L}+(?: \\p{L}+){0,3}) con no(?: minh| toi| tui)? bao nhieu(?: tien)?$");
     public static final Pattern NOT_A_PERSON = Pattern.compile("(?:toi|minh|tui|the|vay|gio|thang nay|tong|ai|con|no|ho|moi nguoi|tat ca|ca lop|nguoi ta|(?:anh|chi|ong|ba|co|ban|em) (?:ay|ta)|bon no)\\b.*");
     public static final Pattern WALLET_LEFT = Pattern.compile("^(?:cac |trong )?vi(?: cua minh| cua toi| minh)?(?: dang)? con (?:lai )?bao nhieu(?: tien)?$");
