@@ -15,6 +15,7 @@ import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.GroupTalkPlayer;
 import vn.botnhacviec.support.MutableClock;
 import vn.botnhacviec.support.TalkEvents;
 
@@ -79,7 +80,7 @@ class FeatureTalkTest extends FlowTestBase {
             Map.entry("EXPENSE_CATEGORY", Pattern.compile("nhóm|danh mục")),
             Map.entry("CONTEXT_FORGET", Pattern.compile("quên ngữ cảnh")),
             Map.entry("LOGIN_LINK", Pattern.compile("dashboard|đăng nhập")));
-    private static final String[][] TABLES = {{"R", "reminder"}, {"N", "note"}, {"S", "spending_entry"}, {"D", "debt_event"}};
+    private static final String[][] TABLES = {{"R", "reminder"}, {"N", "note"}, {"S", "spending_entry"}, {"D", "debt_event"}, {"H", "household_entry"}};
 
     /** Nghe việc mà tính năng vừa làm. */
     static class Ear {
@@ -110,6 +111,7 @@ class FeatureTalkTest extends FlowTestBase {
     @Test
     void featuresKeepTheirScores() throws Exception {
         int step = Integer.getInteger("feature.step", 11);
+        int offset = Integer.getInteger("feature.offset", 0);
         var wanted = System.getProperty("feature.ids", "");
         var report = new ArrayList<String>();
         var tooLow = new ArrayList<String>();
@@ -119,7 +121,7 @@ class FeatureTalkTest extends FlowTestBase {
             var sealed = new int[Verdict.values().length];
             int index = 0;
             for (String line : lines(entry.getKey())) {
-                if (index++ % step != 0) continue;
+                if (index++ % step != offset) continue;
                 String[] c = line.split("\\|", -1);
                 boolean held = c[3].equals("cất riêng");
                 var verdict = play(c, held ? null : report);
@@ -149,23 +151,28 @@ class FeatureTalkTest extends FlowTestBase {
         String chat = UUID.randomUUID().toString();
         String[] turns = c[5].split(" >> ");
         Map<String, Long> before = Map.of();
-        send(chat, "chào");
+        var talk = new GroupTalkPlayer(bot, telegram, chat, c[5]);
+        if (talk.inGroup()) talk.introduce();
+        else send(chat, "chào");
         for (int i = 0; i < turns.length; i++) {
             if (i == turns.length - 1) {
                 before = counts(chat);
+                talk.lastTurn();
                 ear.heard.clear();
             }
             if (turns[i].startsWith("~")) {
                 if (!events.happen(chat, turns[i].substring(1))) return Verdict.SKIPPED;
-            } else if (turns[i].startsWith("[gửi file ")) events.sendFile(chat, turns[i]);
+            } else if (talk.inGroup()) talk.say(turns[i]);
+            else if (turns[i].startsWith("[gửi file ")) events.sendFile(chat, turns[i]);
             else if (turns[i].startsWith("[")) return Verdict.SKIPPED;
             else send(chat, turns[i]);
         }
         // Chuyển cho bộ xử lý có sẵn thì chấm theo việc bộ đó làm được
         var acted = ear.heard.isEmpty() || ear.heard.getLast().action().equals("COMMAND") ? null : ear.heard.getLast();
-        var verdict = judge(c[6], acted, telegram.last(chat).text(), before, counts(chat));
+        String reply = talk.inGroup() ? talk.reply() : telegram.last(chat).text();
+        var verdict = judge(c[6], acted, reply, before, counts(chat));
         if (report != null && verdict != Verdict.RIGHT) report.add(String.join("\t", verdict.name(), c[0], c[5], c[6],
-                acted == null ? "-" : acted.action() + " " + acted.fields(), telegram.last(chat).text().replaceAll("\\s+", " ")));
+                acted == null ? "-" : acted.action() + " " + acted.fields(), reply.replaceAll("\\s+", " ")));
         return verdict;
     }
 
@@ -179,6 +186,9 @@ class FeatureTalkTest extends FlowTestBase {
         if (acted == null && grew.isEmpty() && BY_REPLY.containsKey(action) && BY_REPLY.get(action).matcher(reply).find()
                 && !NOT_UNDERSTOOD.matcher(reply).find()) return Verdict.RIGHT;
         String core = CORE.get(action);
+        // Khoản ghi vào ví chung nằm ở bảng riêng; câu không nói rõ ví nào thì cả hai đều đúng
+        if (action.equals("EXPENSE_ADD") && grew.equals("H") && !expected.contains("wallet=personal")) return Verdict.RIGHT;
+        if (action.equals("EXPENSE_ADD") && expected.contains("wallet=v")) core = "H";
         if (core != null) return grew.equals(core) ? Verdict.RIGHT : grew.isEmpty() && (acted == null || READ_ONLY.matcher(acted.action()).matches()) ? Verdict.MISSED : Verdict.WRONG;
         if (List.of("NONE", "ASK", "ACK", "UNSUPPORTED", "NOTE_OR_NONE", "JOURNAL_OR_ASK").contains(action)) {
             if (!grew.isEmpty() && !(action.equals("NOTE_OR_NONE") && grew.equals("N"))) return Verdict.WRONG;
@@ -235,7 +245,7 @@ class FeatureTalkTest extends FlowTestBase {
     private Map<String, Long> counts(String chat) {
         var user = db.queryForList("select user_id from channel_account where external_user_id=?", Long.class, chat);
         var out = new TreeMap<String, Long>();
-        for (var t : TABLES) out.put(t[0], user.isEmpty() ? 0L : db.queryForObject("select count(*) from " + t[1] + " where user_id=?", Long.class, user.getFirst()));
+        for (var t : TABLES) out.put(t[0], user.isEmpty() ? 0L : db.queryForObject("select count(*) from " + t[1] + " where " + (t[0].equals("H") ? "created_by" : "user_id") + "=?", Long.class, user.getFirst()));
         return out;
     }
 

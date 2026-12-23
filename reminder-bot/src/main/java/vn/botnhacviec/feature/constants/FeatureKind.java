@@ -2,6 +2,7 @@ package vn.botnhacviec.feature.constants;
 
 /** Các tính năng trong kế hoạch 17. Thứ tự khai báo là thứ tự được đọc câu trước. */
 public enum FeatureKind {
+    TEAM_TASK("team-task"),
     TEAM_POLL("team-poll"),
     TEAM_FUND("team-fund"),
     NAG("nag"),
@@ -18,6 +19,7 @@ public enum FeatureKind {
     MARKET_PRICE("market-price"),
     HEALTH_METRIC("health-metric"),
     FLASHCARD("flashcard"),
+    SHARED_LIST("shared-list"),
     SHOPPING("shopping"),
     KEEPING_PLACE("keeping-place"),
     HOUSEHOLD("household"),

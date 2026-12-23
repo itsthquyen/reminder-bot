@@ -23,6 +23,7 @@ import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.conversation.service.EverydayPhraseService;
 import vn.botnhacviec.conversation.service.GroupConversationService;
+import vn.botnhacviec.conversation.service.GroupFeatureReplyService;
 import vn.botnhacviec.conversation.service.IncomingFileService;
 import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ItemEditService;
@@ -36,6 +37,7 @@ import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
+import vn.botnhacviec.conversation.service.TeachingButtonService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
 import vn.botnhacviec.conversation.utils.ClauseSplitter;
@@ -48,6 +50,7 @@ import vn.botnhacviec.expense.service.TransactionInterpreterService;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureRouterService;
+import vn.botnhacviec.feature.service.GroupFeatureRouter;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
@@ -91,12 +94,14 @@ public class ConversationServiceImpl implements ConversationService {
     private final PlainQuestionTranslator plainQuestions;
     private final MediaDraftService mediaDrafts;
     private final IncomingFileService incomingFiles;
+    private final TeachingButtonService teachingButtons;
+    private final GroupFeatureReplyService groupFeatures;
+    private final SharedPhraseService shared;
     private final FeatureContextService featureContexts;
     private final AssistantOutputService outputs;
     private final MoneyPhraseTranslator moneyPhraseTranslator;
     private final ConversationMemoryService conversationMemoryService;
     private final ChoicePromptService choicePromptService;
-    private final SharedPhraseService shared;
     private final FeatureRouterService features;
     private final UserService users;
     private final GroupConversationService group;
@@ -114,7 +119,7 @@ public class ConversationServiceImpl implements ConversationService {
                                ExpenseConversationService spending, FinanceFocusService financeFocusService, ReminderDraftService plans,
                                AccountGuardService guard,
                                DailyInfoService dailyInfo,
-                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, FeatureContextService featureContexts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
+                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, TeachingButtonService teachingButtons, GroupFeatureReplyService groupFeatures, FeatureContextService featureContexts, AssistantOutputService outputs, MoneyPhraseTranslator moneyPhraseTranslator, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
                                SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
                                FeatureRouterService features) {
         this.features = features;
@@ -125,12 +130,14 @@ public class ConversationServiceImpl implements ConversationService {
         this.plainQuestions = plainQuestions;
         this.mediaDrafts = mediaDrafts;
         this.incomingFiles = incomingFiles;
+        this.teachingButtons = teachingButtons;
+        this.groupFeatures = groupFeatures;
+        this.shared = shared;
         this.featureContexts = featureContexts;
         this.outputs = outputs;
         this.moneyPhraseTranslator = moneyPhraseTranslator;
         this.conversationMemoryService = conversationMemoryService;
         this.choicePromptService = choicePromptService;
-        this.shared = shared;
         this.channels = channels;
         this.assistant = assistant;
         this.notes = notes;
@@ -520,27 +527,18 @@ public class ConversationServiceImpl implements ConversationService {
             understand(ctx, typed, new ChatReply(sender, adapter, msg.externalChatId(), account), outputs.open(adapter, msg.externalChatId(), account), chosen);
             return;
         }
+        if (data.startsWith(GroupFeatureRouter.BUTTON_PREFIX) && !msg.privateChat()) {
+            groupFeatures.press(msg, adapter);
+            return;
+        }
         if (data.startsWith(FeatureRouterService.BUTTON_PREFIX) && msg.privateChat()) {
             pressFeature(ctx, msg, adapter, data);
             return;
         }
         spending.clear(account);
-        if (data.startsWith("teach:")) {
-            String result = msg.privateChat() ? coach.start(ctx.user().getId(), account, data)
-                    : ConversationMessages.CHI_DAY_BOT_TRONG_CHAT;
-            adapter.acknowledge(msg, result, result);
-            return;
-        }
-        if (data.startsWith("share:")) {
-            String result = !msg.privateChat() ? ConversationMessages.CHI_GUI_CAU_TRONG_CHAT
-                    : coach.unclear(ctx.user().getId(), account, data).map(p -> shared.send(ctx.user().getId(), p)).orElse(ConversationMessages.NUT_DA_HET_HAN_NHAN);
-            adapter.acknowledge(msg, result, result);
-            return;
-        }
-        if (data.startsWith("learn:")) {
-            String result = msg.privateChat() ? coach.press(ctx.user().getId(), account, data)
-                    : ConversationMessages.CHI_DAY_BOT_TRONG_CHAT;
-            adapter.acknowledge(msg, result, result);
+        var taught = teachingButtons.press(ctx, msg.privateChat(), data);
+        if (taught.isPresent()) {
+            adapter.acknowledge(msg, taught.get(), taught.get());
             return;
         }
         coach.clear(account);

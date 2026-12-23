@@ -102,7 +102,8 @@ class GroupTalkTest extends FlowTestBase {
 
     @Test
     void asksWhenUnclear() {
-        assertThat(say(minh, "bot ơi giao Nam làm slide mai 9h")).contains("nhac ten nguoi nhan bang @", "chua giao");
+        // Tên lạ thì vẫn đòi @; người bot đã biết tên thì giao được bằng tên thường (kế hoạch 18, mục 26 và 27)
+        assertThat(say(minh, "bot ơi giao Tèo làm slide mai 9h")).contains("nhac ten nguoi nhan bang @", "chua giao");
         say(minh, "bot ơi giao cho mình làm slide mở đầu mai 9h");
         say(minh, "bot ơi giao cho mình làm slide kết luận mai 10h");
         assertThat(say(minh, "bot ơi xong slide rồi")).contains("mo dau", "ket luan", "chua doi gi");

@@ -1,5 +1,7 @@
 package vn.botnhacviec.rent.constants;
 
+import vn.botnhacviec.feature.constants.MoneyWordPatterns;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -7,8 +9,7 @@ import java.util.regex.Pattern;
 /** Mẫu câu tiền trọ, viết trên câu đã bỏ dấu. */
 public final class RentPatterns {
 
-    /** Số tiền hoặc con số: 3.500 · 3tr2 · 4 nghìn · 100k. */
-    private static final String AMOUNT = "(\\d[\\d.]*(?:,\\d+)?(?: ?(?:trieu|tr|nghin|ngan|cu|k|dong|d)(?![a-z])| ?(?:trieu|tr|k)(?=\\d))?(?:\\d{1,3}(?![\\d.])| ruoi)?)";
+    private static final String AMOUNT = MoneyWordPatterns.AMOUNT;
     private static final String NUMBER = "(\\d{1,3}(?:\\.\\d{3})+|\\d{1,6})(?![\\d.]*\\d| ?(?:k|tr|trieu|nghin|ngan)\\b)";
     private static final String UNIT = "(?: ?(?:mot|moi|1|/) ?";
 

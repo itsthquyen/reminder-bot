@@ -51,7 +51,7 @@ hàm quá 60 dòng | personalfile/utils/DocumentTextExtractor.java | 1
 hàm quá 60 dòng | personalitem/service/impl/PersonalItemConversationServiceImpl.java | 1
 hàm quá 60 dòng | reminder/service/impl/ReminderDeliveryServiceImpl.java | 1
 không gọi thẳng lớp Impl | channel/zalo/ZaloConfig.java | 1
-lớp quá 400 dòng | conversation/service/impl/ConversationServiceImpl.java | 599
+lớp quá 400 dòng | conversation/service/impl/ConversationServiceImpl.java | 597
 lớp quá 400 dòng | dashboard/service/impl/DashboardServiceImpl.java | 453
 lớp quá 400 dòng | debt/service/impl/DebtConversationServiceImpl.java | 468
 lớp quá 400 dòng | expense/service/impl/ExpenseConversationServiceImpl.java | 736

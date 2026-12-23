@@ -3,6 +3,8 @@ package vn.botnhacviec.conversation.constants;
 /** Câu trả lời của GroupConversationService. Chỗ %s được điền bằng formatted(). */
 public final class GroupConversationMessages {
 
+    public static final String NUT_HET_HAN = "Nút này hết dùng được rồi.";
+
     // handle
     public static final String CHAO_CA_NHOM = "👋 Chào cả nhóm %s!\n\n%s";
     public static final String XEM_TIEN_DO_NHOM_TREN = "🔗 Xem tiến độ nhóm trên trình duyệt (hết hạn sau 7 ngày):\n%s";

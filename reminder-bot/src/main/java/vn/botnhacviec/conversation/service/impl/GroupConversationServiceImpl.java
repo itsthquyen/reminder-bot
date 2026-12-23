@@ -14,6 +14,7 @@ import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.constants.GroupConversationMessages;
 import vn.botnhacviec.conversation.constants.GroupConversationPatterns;
 import vn.botnhacviec.conversation.service.GroupConversationService;
+import vn.botnhacviec.conversation.service.GroupFeatureReplyService;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.dto.ParseResult;
@@ -50,10 +51,12 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     private final TimeProvider time;
     private final AppProperties props;
     private final ConversationFocusService focus;
+    private final GroupFeatureReplyService features;
     private record AssignedTask(long id,Instant deadline) {}
 
     public GroupConversationServiceImpl(UserService users, TeamService team, VietnameseTimeParser parser, TimeProvider time,
-                             AppProperties props,ConversationFocusService focus) {
+                             AppProperties props,ConversationFocusService focus,GroupFeatureReplyService features) {
+        this.features = features;
         this.focus=focus;
         this.users = users;
         this.team = team;
@@ -70,9 +73,9 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         }
         boolean command = msg.text() != null && msg.text().startsWith("/");
         String spoken = command || msg.event() == IncomingMessage.Event.BOT_ADDED ? null : addressed(msg);
-        if (msg.event() != IncomingMessage.Event.BOT_ADDED && !command && spoken == null) {
-            return; // trong nhóm chỉ phản hồi lệnh hoặc câu gọi đích danh bot
-        }
+        boolean talk = msg.event() != IncomingMessage.Event.BOT_ADDED && !command;
+        // Ngoài các tính năng nhóm, chỉ phản hồi lệnh hoặc câu gọi đích danh bot
+        if (talk && (features.answer(msg, spoken, adapter) || spoken == null)) return;
         String cmd = "";
         String arg = "";
         if (command) {
