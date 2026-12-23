@@ -1,6 +1,6 @@
 package vn.botnhacviec.channel;
 
-import vn.botnhacviec.user.ChannelAccount;
+import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -34,9 +34,19 @@ public interface ChannelAdapter {
         return !account.isBlocked() && account.isDmOpen();
     }
 
+    /** Thay nội dung và nút của tin vừa được bấm. Nền tảng không sửa được tin cũ thì gửi tin mới. */
+    default void refresh(IncomingMessage callback, OutgoingMessage message) {
+        acknowledgeTap(callback);
+        send(callback.externalChatId(), message);
+    }
+
     /** Nền tảng có nút bấm không. Không có → bot gửi "1 = …, 2 = …" và hiểu khi người dùng trả lời số. */
     default boolean supportsButtons() {
         return true;
+    }
+
+    /** Gửi một đoạn tiếng OGG. Nền tảng không hỗ trợ thì bỏ qua, vì phần chữ luôn được gửi trước. */
+    default void sendVoice(String chatId, byte[] ogg) {
     }
 
     /** Tải ảnh người dùng gửi (theo mã ảnh của nền tảng). Empty nếu nền tảng không hỗ trợ / lỗi. */

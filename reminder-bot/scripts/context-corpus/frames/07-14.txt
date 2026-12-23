@@ -1,0 +1,562 @@
+#07 bao-han-muc | Báo hạn mức và tổng kết tuần
+$nhom=ăn uống|đi lại|mua sắm|giải trí|cà phê|quần áo|làm đẹp|nhà cửa|con cái|sức khỏe
+$han=1 triệu~1000000|2tr~2000000|1tr5~1500000|3 triệu~3000000|500k~500000|4tr~4000000|800 nghìn~800000
+$mon2=ăn phở|đổ xăng|mua áo|xem phim|trà sữa|cắt tóc|mua sách|đi grab|ăn lẩu|mua thuốc bổ
+## Đặt và chỉnh mức báo
+@ đặt hạn mức {nhom1} {han1} tháng này >> đồng ý
+@ ngân sách {nhom1} {han1} một tháng >> đồng ý
+@ tháng này {nhom1} chỉ tiêu tối đa {han1} >> đồng ý
+@ giới hạn {nhom1} {han1} >> đồng ý
+- 70% thì báo mình => BUDGET_ALERT_SET category={nhom1} percent=70
+- gần hết hãy báo => BUDGET_ALERT_SET category={nhom1}
+- vượt mới báo thôi => BUDGET_ALERT_SET category={nhom1} percent=100
+- đừng báo cái này nữa => BUDGET_ALERT_OFF category={nhom1}
+- nâng lên {han2} => BUDGET_SET category={nhom1} amount={han2#}
+- {nhom2} cũng {han2} nhé => BUDGET_SET category={nhom2} amount={han2#}
+- còn lại bao nhiêu => BUDGET_QUERY category={nhom1}
+- tháng sau vẫn vậy nha => BUDGET_REPEAT category={nhom1}
+- {mon21} {nho1} => EXPENSE_ADD label={mon21} amount={nho1#}
+- sao chưa thấy báo gì => BUDGET_ALERT_STATUS
+- báo một lần thôi, đừng nhắn hoài => BUDGET_ALERT_SET once=true
+- đang đặt những hạn mức nào => BUDGET_LIST
+- bỏ hạn mức {nhom1} đi => ASK action=BUDGET_REMOVE
+- báo cho cả {ten1} nữa => ASK reason=share
+## Tổng kết tuần
+@ bật tổng kết tuần
+@ mỗi tối chủ nhật gửi mình tổng kết tiền
+@ cuối tuần tổng kết chi tiêu giúp mình
+@ chủ nhật hàng tuần báo cáo thu chi cho mình
+- gửi lúc {gio1} => WEEKLY_REPORT_SET time={gio1#}
+- đổi qua sáng thứ 2 đi => WEEKLY_REPORT_SET day=MO
+- xem thử bây giờ => WEEKLY_REPORT_SHOW
+- tắt đi => WEEKLY_REPORT_OFF
+- ngắn gọn thôi => WEEKLY_REPORT_SET style=short
+- so với tuần trước nữa => WEEKLY_REPORT_SET compare=true
+- kèm biểu đồ luôn => WEEKLY_REPORT_SET chart=true
+- thêm phần ai đang nợ mình => WEEKLY_REPORT_SET debts=true
+- xem thử bây giờ >> khoản nào lớn nhất => REPORT_LARGEST range=week
+- xem thử bây giờ >> riêng {nhom1} thì sao => REPORT_CATEGORY category={nhom1} range=week
+- xem thử bây giờ >> tuần trước nữa thì sao => WEEKLY_REPORT_SHOW week=previous
+- tuần này đừng gửi => WEEKLY_REPORT_SKIP
+- thêm hóa đơn sắp tới => WEEKLY_REPORT_SET bills=true
+- à gửi thứ 7 lúc {gio1} => WEEKLY_REPORT_SET day=SA time={gio1#}
+## Vừa bị báo
+@ hạn mức {nhom1} {han1} >> đồng ý >> {mon21} {tien1} >> ~báo sắp hết hạn mức
+@ đặt ngân sách {nhom1} {han1} >> đồng ý >> ~báo vượt hạn mức
+@ ngân sách {nhom1} {han1} >> đồng ý >> ~báo đã dùng 80%
+- biết rồi => ACK
+- tiêu gì mà lắm thế => REPORT_CATEGORY category={nhom1}
+- còn được tiêu bao nhiêu => BUDGET_QUERY category={nhom1}
+- khoản nào nhiều nhất => REPORT_LARGEST category={nhom1}
+- khoản vừa rồi tính sai nhóm, là {nhom2} => EXPENSE_CATEGORY category={nhom2}
+- tháng này kệ, đừng báo nữa => BUDGET_ALERT_OFF category={nhom1}
+- nâng thêm {nho1} => BUDGET_ADD category={nhom1} amount={nho1#}
+- xóa khoản vừa rồi => EXPENSE_DELETE
+- từ giờ tới cuối tháng mỗi ngày được bao nhiêu => BUDGET_DAILY category={nhom1}
+- có bao nhiêu khoản => REPORT_CATEGORY category={nhom1}
+## Dễ nhầm
+@ đặt hạn mức {nhom1} {han1} >> đồng ý
+@ bật tổng kết tuần
+- hạn nộp báo cáo là {ngay1} => ASK
+- vượt đèn đỏ bị phạt {tien1} => EXPENSE_ADD amount={tien1#}
+- tuần này mệt ghê => NONE
+- báo {ten1} là mình tới muộn => ASK reason=send_message
+- hết pin rồi => NONE
+- lương về {tien1} => INCOME_ADD amount={tien1#}
+- mai {gio1} nhắc tổng kết công việc => REMINDER_ADD date=2026-12-17 time={gio1#}
+- tối đa là 5 người nhé => NONE
+
+#08 ma-qr | Mã QR chuyển khoản
+$bank=Vietcombank|Techcombank|MB|BIDV|ACB|VietinBank|TPBank|Agribank|VPBank|Sacombank
+$ly=tiền ăn|tiền phòng|tiền vé|tiền cà phê|quỹ lớp|tiền sân|tiền quà|tiền taxi
+$stk=100011122233|1900998887|11002200330|999000111
+## Lưu tài khoản nhận tiền
+@ lưu số tài khoản của mình để tạo mã QR
+@ mình muốn tạo mã QR nhận tiền
+@ cài tài khoản nhận tiền
+@ thêm tài khoản ngân hàng của mình
+- {bank1} {stk1} => BANK_PROFILE_DRAFT bank={bank1} account={stk1}
+- {stk1} {bank1} tên {ten1} => BANK_PROFILE_DRAFT bank={bank1} account={stk1}
+- {bank1} {stk1} >> đúng rồi => BANK_PROFILE_SAVE bank={bank1}
+- {bank1} {stk1} >> nhầm, là {bank2} => BANK_PROFILE_DRAFT bank={bank2} account={stk1}
+- {bank1} {stk1} >> thôi không lưu nữa => BANK_PROFILE_CANCEL
+- {bank1} => ASK reason=account_number
+- {stk1} => ASK reason=bank
+- có an toàn không đó => BANK_HELP topic=privacy
+- có tự chuyển tiền được không => BANK_HELP topic=no_transfer
+- hai tài khoản được không => BANK_HELP topic=multiple
+- đang lưu tài khoản nào => BANK_PROFILE_SHOW
+- đổi sang {bank1} {stk1} => ASK action=BANK_PROFILE_REPLACE
+- xóa tài khoản đã lưu => ASK action=BANK_PROFILE_REMOVE
+- mật khẩu là 123456 => ASK reason=never_send_password
+## Tạo mã
+@ tạo mã QR {tien1}
+@ cho mình mã QR {tien1} {ly1}
+@ QR {tien1}
+@ làm mã nhận {tien1} {ly1}
+@ tạo QR để {ten1} chuyển mình {tien1}
+- ghi nội dung {ly2} => QR_SET note={ly2}
+- à {tien2} mới đúng => QR_SET amount={tien2#}
+- không cần số tiền, để người ta tự nhập => QR_SET amount=none
+- bớt {nho1} => QR_SET amount_minus={nho1#}
+- chia cho 3 người => QR_SPLIT people=3
+- gửi lại mã => QR_SHOW
+- dùng tài khoản {bank1} => QR_SET bank={bank1}
+- nó chuyển chưa => ASK reason=bot_cannot_see_bank
+- nhận được rồi => ASK action=INCOME_ADD
+- nhận được rồi >> ghi thu đi => INCOME_ADD amount={tien1#}
+- thôi khỏi => NONE
+- thêm tên {ten2} vào nội dung => QR_SET note={ten2}
+- in ra được không => QR_HELP
+- quét không được => QR_HELP topic=scan_error
+## Đòi nợ bằng mã
+@ {ten1} nợ mình {tien1}
+@ cho {ten1} vay {tien1}
+@ {ten1} mượn mình {tien1} >> {ten2} mượn mình {tien2}
+@ mình trả giùm {ten1} {tien1}
+- tạo mã QR đòi nó => QR_CREATE amount={tien1#} person={ten1}
+- làm mã cho {ten1} trả => QR_CREATE amount={tien1#} person={ten1}
+- QR cho {ten1} trước một nửa => QR_CREATE person={ten1} part=half
+- tạo QR đòi {ten1} >> nó trả rồi => DEBT_PAY person={ten1} amount={tien1#}
+- tạo QR đòi {ten1} >> nó trả {nho1} thôi => DEBT_PAY person={ten1} amount={nho1#}
+- tạo QR đòi {ten1} >> ghi khéo khéo giùm => QR_SET tone=polite
+- tạo QR đòi {ten1} >> {ngay1} nhắc mình hỏi lại => REMINDER_ADD date={ngay1#} person={ten1}
+- mã cho tất cả người đang nợ => QR_CREATE person=all
+- {ten1} chuyển nhầm {nho1} => ASK
+- lấy mã cũ của {ten1} => QR_SHOW person={ten1}
+## Dễ nhầm
+@ tạo mã QR {tien1}
+@ cho mình mã QR {tien1} {ly1}
+- mã cửa nhà là 2580 => NOTE_ADD
+- quét QR trả tiền cơm {nho1} => EXPENSE_ADD amount={nho1#}
+- mã giảm giá SALE50 hết hạn {ngay1} => ASK
+- chuyển khoản cho {ten1} {tien2} => ASK
+- {bank1} lãi suất bao nhiêu => NONE
+- mã số sinh viên của mình là 20261234 => NOTE_ADD
+- chuyển nhà hết {tien2} => EXPENSE_ADD amount={tien2#}
+- quán đó có QR không ta => NONE
+
+#09 nhap-sao-ke | Nhập sao kê ngân hàng
+$bank=Vietcombank|Techcombank|MB|BIDV|ACB|VPBank|TPBank
+$nhom=ăn uống|đi lại|mua sắm|giải trí|hóa đơn|chuyển khoản|sức khỏe
+$shop=GRAB|SHOPEE|HIGHLANDS|CIRCLE K|TIKI|WINMART|PHO THIN|EVN HANOI|NETFLIX|XANH SM
+## Gửi file
+@ nhập sao kê
+@ mình muốn đưa sao kê {bank1} vào bot
+@ có file sao kê tháng 11, ghi giúp mình
+@ nhập giao dịch từ file Excel ngân hàng
+- [gửi file saoke.xlsx] => STATEMENT_PREVIEW
+- [gửi file saoke.xlsx] >> đúng rồi, ghi đi => STATEMENT_COMMIT
+- [gửi file saoke.xlsx] >> thôi hủy => STATEMENT_CANCEL
+- [gửi file saoke.xlsx] >> bỏ mấy dòng chuyển khoản nội bộ => STATEMENT_EXCLUDE kind=own_transfer
+- [gửi file saoke.xlsx] >> chỉ lấy tiền ra => STATEMENT_FILTER direction=out
+- [gửi file saoke.xlsx] >> bỏ những khoản dưới 10k => STATEMENT_FILTER min=10000
+- [gửi file saoke.xlsx] >> {shop1} là {nhom1} => STATEMENT_RULE merchant={shop1} category={nhom1}
+- [gửi file saoke.xlsx] >> dòng 3 là {nhom1} => STATEMENT_ROW_SET row=3 category={nhom1}
+- [gửi file saoke.xlsx] >> bỏ dòng 5 với dòng 7 => STATEMENT_EXCLUDE rows=5,7
+- [gửi file saoke.xlsx] >> [gửi file saoke.xlsx] => STATEMENT_DUPLICATE_FILE
+- [gửi file saoke.pdf] => ASK reason=need_excel
+- [gửi file hinhmeo.jpg] => ASK reason=not_statement
+- lấy file ở đâu => STATEMENT_HELP topic=download bank={bank1}
+- file có mật khẩu => STATEMENT_HELP topic=password
+- có lộ thông tin không => STATEMENT_HELP topic=privacy
+- từ {ngay1} trở đi thôi => STATEMENT_FILTER from={ngay1#}
+## Soát trùng và phân nhóm
+@ nhập sao kê {bank1} >> [gửi file saoke.xlsx]
+@ [gửi file saoke.xlsx] nhập giúp mình
+@ đưa sao kê vào >> [gửi file saoke.xlsx]
+- khoản {shop1} {nho1} mình ghi tay rồi => STATEMENT_MARK_DUPLICATE merchant={shop1} amount={nho1#}
+- có bao nhiêu dòng bị trùng => STATEMENT_QUERY field=duplicates
+- tổng tiền ra bao nhiêu => STATEMENT_QUERY field=total_out
+- tất cả {shop1} cho vào {nhom1} => STATEMENT_RULE merchant={shop1} category={nhom1}
+- từ giờ {shop1} luôn là {nhom1} => STATEMENT_RULE merchant={shop1} category={nhom1} permanent=true
+- {shop1} là {nhom1} >> còn {shop2} là {nhom2} => STATEMENT_RULE merchant={shop2} category={nhom2}
+- {shop1} là {nhom1} >> à không, {nhom2} => STATEMENT_RULE merchant={shop1} category={nhom2}
+- mấy dòng chưa biết nhóm là gì => STATEMENT_QUERY field=unknown
+- ghi những dòng chắc chắn trước => STATEMENT_COMMIT part=confident
+- cái CK {ten1} là trả nợ => STATEMENT_ROW_SET person={ten1} kind=debt_payment
+- khoản hoàn tiền thì trừ đi => STATEMENT_ROW_SET kind=refund
+- để tối mình duyệt tiếp => STATEMENT_KEEP_DRAFT
+- cột nào là tiền ra vậy => STATEMENT_HELP topic=columns
+- xem trên web được không => STATEMENT_HELP topic=web
+## Sau khi nhập
+@ nhập sao kê >> [gửi file saoke.xlsx] >> ghi đi
+@ [gửi file saoke.xlsx] >> ghi hết
+- hoàn tác lần nhập vừa rồi => ASK action=STATEMENT_UNDO
+- hoàn tác >> chắc chắn => STATEMENT_UNDO
+- đã ghi bao nhiêu khoản => STATEMENT_QUERY field=count
+- tháng này chi bao nhiêu => REPORT_TOTAL range=month
+- khoản nào lớn nhất => REPORT_LARGEST
+- sửa {shop1} thành {nhom1} => STATEMENT_RULE merchant={shop1} category={nhom1}
+- lần trước nhập tới ngày nào => STATEMENT_QUERY field=last_date
+- xóa file gốc đi => STATEMENT_FILE_DELETE
+- gửi thêm tháng trước nữa => STATEMENT_START
+- khoản {shop1} vừa nhập là của {ten1} => ASK
+## Dễ nhầm
+@ nhập sao kê {bank1}
+@ nhập sao kê >> [gửi file saoke.xlsx]
+- in sao kê mất {nho1} => EXPENSE_ADD amount={nho1#}
+- mai {gio1} nhắc ra {bank1} xin sao kê => REMINDER_ADD date=2026-12-17 time={gio1#}
+- sao kê là gì vậy => STATEMENT_HELP
+- sao kìa => NONE
+- ăn trưa {nho1} => EXPENSE_ADD amount={nho1#}
+- {ten1} đòi xem sao kê của mình => NONE
+- thẻ {bank1} bị khóa => NONE
+- hôm nay bao nhiêu độ => WEATHER_QUERY
+
+#10 hom-nay-tieu-duoc-bao-nhieu | Hôm nay tiêu được bao nhiêu
+$han=3 triệu~3000000|5tr~5000000|4 triệu rưỡi~4500000|7tr~7000000|2tr5~2500000|10 triệu~10000000|6 củ~6000000
+$mon2=ăn phở|đổ xăng|mua áo|xem phim|trà sữa|cắt tóc|đi grab|ăn lẩu|đi siêu thị
+$nhom=ăn uống|đi lại|mua sắm|giải trí|cà phê
+## Hỏi mức mỗi ngày
+@ tháng này tiêu tối đa {han1} >> đồng ý
+@ ngân sách tháng {han1} >> đồng ý
+@ đặt hạn mức cả tháng {han1} >> đồng ý
+@ mình chỉ có {han1} cho tháng này >> đồng ý
+@ ngân sách tháng này {han1} >> đồng ý >> {mon21} {nho1}
+- hôm nay tiêu được bao nhiêu => BUDGET_DAILY date=today
+- còn tiêu được bao nhiêu nữa => BUDGET_DAILY date=today
+- hôm nay xài thêm được nhiêu => BUDGET_DAILY date=today
+- mỗi ngày được bao nhiêu => BUDGET_DAILY
+- hnay còn dc tiêu nhiu => BUDGET_DAILY date=today
+- mai thì sao => BUDGET_DAILY date=tomorrow
+- cuối tuần này xài bao nhiêu là vừa => BUDGET_DAILY range=weekend
+- mua cái {tien1} được không => BUDGET_CHECK amount={tien1#}
+- nếu tiêu {tien1} hôm nay thì mỗi ngày còn bao nhiêu => BUDGET_WHAT_IF amount={tien1#}
+- trừ tiền nhà {tien1} ra thì sao => BUDGET_WHAT_IF amount={tien1#}
+- có tính hóa đơn chưa đóng không => BUDGET_HELP topic=bills
+- riêng {nhom1} thì sao => BUDGET_DAILY category={nhom1}
+- hôm nay tiêu được bao nhiêu >> thế còn mai => BUDGET_DAILY date=tomorrow
+- hôm nay tiêu được bao nhiêu >> sao ít vậy => BUDGET_EXPLAIN
+- hôm nay tiêu được bao nhiêu >> {mon22} {nho2} >> giờ còn bao nhiêu => BUDGET_DAILY date=today
+- hôm nay tiêu được bao nhiêu >> tính lại từ {ngay1} => BUDGET_DAILY from={ngay1#}
+## Chưa có hạn mức
+@ hôm nay tiêu được bao nhiêu
+@ mỗi ngày mình nên tiêu bao nhiêu
+@ còn xài được nhiêu tiền nữa
+- {han1} một tháng => BUDGET_SET category=all amount={han1#}
+- {han1} >> đồng ý => BUDGET_SAVE category=all amount={han1#}
+- {han1} >> à {han2} => BUDGET_SET category=all amount={han2#}
+- lấy theo tháng trước => BUDGET_SET from=last_month
+- lương {han1}, để dành một nửa => ASK
+- không muốn đặt => NONE
+- bot thấy bao nhiêu là hợp lý => BUDGET_SUGGEST
+- chia theo tuần đi => BUDGET_SET period=week
+- để lúc khác => NONE
+- lương về ngày 5 => BUDGET_SET start_day=5
+- mình lương tuần => BUDGET_SET period=week
+- chỉ tính ăn uống thôi => ASK category=ăn uống
+## Đã vượt hoặc sắp hết tháng
+@ ngân sách tháng {han1} >> đồng ý >> mua điện thoại 12 triệu >> hôm nay tiêu được bao nhiêu
+@ hạn mức tháng này {han1} >> đồng ý >> đóng học phí 11 triệu >> còn tiêu được bao nhiêu
+- vượt vì khoản nào => REPORT_LARGEST range=month
+- bỏ khoản đó ra khỏi hạn mức => EXPENSE_EXCLUDE
+- nâng lên {han2} => BUDGET_SET category=all amount={han2#}
+- tháng sau tính bù được không => BUDGET_HELP topic=carry
+- vậy giờ nhịn à => NONE
+- khoản đó là một lần thôi => EXPENSE_EXCLUDE
+- từ giờ đến cuối tháng mỗi ngày bao nhiêu => BUDGET_DAILY
+- hủy hạn mức đi => ASK action=BUDGET_REMOVE
+- ghi nhầm, có 1tr2 thôi => EXPENSE_EDIT amount=1200000
+- tháng trước mình vượt không => REPORT_BUDGET month=previous
+## Dễ nhầm
+@ ngân sách tháng {han1} >> đồng ý
+@ hôm nay tiêu được bao nhiêu
+- hôm nay chi bao nhiêu => REPORT_TOTAL range=today
+- hôm nay tiêu hết {tien1} => EXPENSE_ADD amount={tien1#}
+- còn bao nhiêu ngày nữa tới tết => DATE_COUNT
+- {ten1} còn nợ bao nhiêu => DEBT_QUERY person={ten1}
+- hôm nay đi được bao nhiêu bước => NONE
+- cho {ten1} mượn {tien1} => DEBT_ADD person={ten1} amount={tien1#}
+- còn bao nhiêu thuốc => MEDICINE_STOCK
+- hồ tiêu bao nhiêu một ký => NONE
+- ví còn bao nhiêu => WALLET_BALANCE
+- tiêu chảy uống gì => NONE
+
+#11 chi-bat-thuong | Báo chi bất thường
+$nhom=ăn uống|đi lại|mua sắm|giải trí|cà phê|làm đẹp|con cái|quà tặng|sức khỏe|nhà cửa
+$ty=gấp rưỡi~150|gấp đôi~200|hơn 30%~130|gấp ba~300
+## Vừa được báo
+@ ~báo {nhom1} tháng này gấp đôi mọi tháng
+@ ~báo chi {nhom1} tăng bất thường
+@ ~báo {nhom1} vượt trung bình ba tháng
+@ bật báo chi bất thường >> ~báo {nhom1} gấp rưỡi tháng trước
+- khoản nào vậy => UNUSUAL_EXPLAIN category={nhom1}
+- sao lại thế => UNUSUAL_EXPLAIN category={nhom1}
+- cho xem từng khoản => REPORT_CATEGORY category={nhom1} detail=true
+- à có đám cưới {ten1} => UNUSUAL_NOTE category={nhom1}
+- bình thường mà, bỏ qua => UNUSUAL_IGNORE category={nhom1}
+- đừng báo nhóm này nữa => UNUSUAL_OFF category={nhom1}
+- so với tháng trước thế nào => REPORT_COMPARE category={nhom1} with=last_month
+- so với cùng kỳ năm ngoái => REPORT_COMPARE category={nhom1} with=last_year
+- đặt hạn mức {tien1} cho nhóm này => BUDGET_SET category={nhom1} amount={tien1#}
+- khoản lớn nhất ghi sai rồi => ASK action=EXPENSE_EDIT
+- khoản đó là {nhom2} chứ => EXPENSE_CATEGORY category={nhom2}
+- ừ mình biết => ACK
+- còn {nhom2} thì sao => REPORT_COMPARE category={nhom2}
+- khoản nào vậy >> xóa cái đầu => ASK action=EXPENSE_DELETE
+- khoản nào vậy >> cái đó là tiền chung => EXPENSE_EXCLUDE
+- tháng sau nhắc mình tiết kiệm nhóm này => REMINDER_ADD
+- tuần này đã đỡ chưa => REPORT_CATEGORY category={nhom1} range=week
+## Cài đặt
+@ báo mình khi chi nhiều bất thường
+@ bật báo chi bất thường
+@ chi nhiều quá thì cảnh báo mình
+@ thấy tháng nào mình xài quá tay thì nói
+- {ty1} mới báo => UNUSUAL_SET percent={ty1#}
+- chênh trên {tien1} mới báo => UNUSUAL_SET min_amount={tien1#}
+- so với 6 tháng gần nhất => UNUSUAL_SET months=6
+- trừ tiền nhà với học phí ra => UNUSUAL_SET exclude=nhà,học phí
+- chỉ theo dõi {nhom1} thôi => UNUSUAL_SET category={nhom1}
+- thêm cả {nhom2} => UNUSUAL_SET category_add={nhom2}
+- báo ngay chứ đừng đợi cuối tuần => UNUSUAL_SET when=immediately
+- gộp vào tổng kết tuần => UNUSUAL_SET when=weekly
+- tắt đi => UNUSUAL_OFF
+- đang bật không => UNUSUAL_STATUS
+- mới dùng bot có một tháng thì sao => UNUSUAL_HELP topic=history
+- mỗi tháng báo một lần thôi => UNUSUAL_SET once=true
+- {ty1} mới báo >> thôi {ty2} đi => UNUSUAL_SET percent={ty2#}
+## Hỏi so sánh
+@ tháng này {nhom1} tốn không
+@ dạo này mình tiêu có nhiều không
+@ so chi tháng này với tháng trước
+@ {nhom1} tháng này bao nhiêu
+- so với tháng trước thì sao => REPORT_COMPARE with=last_month
+- nhóm nào tăng nhiều nhất => REPORT_COMPARE field=top_increase
+- nhóm nào giảm => REPORT_COMPARE field=top_decrease
+- trung bình mỗi tháng bao nhiêu => REPORT_AVERAGE range=month
+- ngày nào tiêu nhiều nhất => REPORT_LARGEST by=day
+- tháng nào tốn nhất năm nay => REPORT_LARGEST by=month
+- còn {nhom2} => REPORT_CATEGORY category={nhom2}
+- vẽ biểu đồ xem => REPORT_CHART
+- có gì bất thường không => UNUSUAL_QUERY
+- tính theo tuần đi => REPORT_COMPARE by=week
+- bỏ khoản mua xe ra rồi so lại => REPORT_COMPARE exclude=mua xe
+- vậy là nhiều hay ít => REPORT_COMPARE
+## Dễ nhầm
+@ bật báo chi bất thường
+@ ~báo {nhom1} tháng này gấp đôi mọi tháng
+- hôm nay trời lạnh bất thường => NONE
+- {ten1} dạo này lạ lắm => NONE
+- mua {tien1} tiền {nhom2} => EXPENSE_ADD amount={tien1#}
+- gấp đôi tờ giấy lại => NONE
+- có ai báo gì không => NONE
+- báo thức {gio1} => REMINDER_ADD time={gio1#}
+- mua báo {nho1} => EXPENSE_ADD amount={nho1#}
+- lương tháng này gấp đôi => ASK
+
+#12 vi-chung | Ví chung
+$vi=ví gia đình|ví chung|quỹ nhà|ví hai vợ chồng|ví phòng trọ|ví du lịch
+$mon2=tiền chợ|tiền điện|tiền nước|mua sữa cho con|sửa ống nước|đổ xăng|mua gạo|tiền mạng|học phí của con
+## Tạo và mời
+@ tạo {vi1}
+@ mình muốn dùng chung ví với {ten1}
+@ lập {vi1} cho mình và {ten1}
+@ mở {vi1} để hai người cùng ghi
+- mời {ten1} vào => HOUSEHOLD_INVITE person={ten1}
+- cho mình mã mời => HOUSEHOLD_INVITE
+- mã hết hạn rồi, lấy mã khác => HOUSEHOLD_INVITE renew=true
+- {ten1} chỉ được xem thôi => HOUSEHOLD_ROLE person={ten1} role=viewer
+- cho {ten1} ghi được luôn => HOUSEHOLD_ROLE person={ten1} role=member
+- đổi tên thành {vi2} => HOUSEHOLD_RENAME name={vi2}
+- ban đầu có {tien1} => WALLET_SET opening={tien1#}
+- {ten1} có thấy ví riêng của mình không => HOUSEHOLD_HELP topic=privacy
+- tối đa mấy người => HOUSEHOLD_HELP topic=limit
+- thôi không tạo nữa => HOUSEHOLD_CANCEL
+- {ten1} không dùng Telegram thì sao => HOUSEHOLD_HELP topic=zalo
+- mời {ten1} vào >> à nhầm, mời {ten2} => HOUSEHOLD_INVITE person={ten2}
+- cho mình mã mời >> hủy mã đó đi => HOUSEHOLD_INVITE_REVOKE
+## Ghi vào ví chung
+@ tạo {vi1} >> {ten1} đã vào
+@ mình với {ten1} đang dùng {vi1}
+@ chọn {vi1}
+@ chuyển sang {vi1}
+- {mon21} {tien1} => EXPENSE_ADD wallet={vi1} label={mon21} amount={tien1#}
+- {mon21} {tien1} ví chung => EXPENSE_ADD wallet={vi1} amount={tien1#}
+- {mon21} {tien1} ví riêng => EXPENSE_ADD wallet=personal amount={tien1#}
+- cái này ghi vào ví của mình => EXPENSE_MOVE_WALLET to=personal
+- {mon21} {tien1} >> chuyển sang ví riêng => EXPENSE_MOVE_WALLET to=personal
+- {mon21} {tien1} >> {ten1} trả khoản đó => EXPENSE_PAYER person={ten1}
+- {ten1} bỏ vào {tien1} => WALLET_CONTRIBUTE person={ten1} amount={tien1#}
+- mình góp {tien1} => WALLET_CONTRIBUTE person=me amount={tien1#}
+- từ giờ mặc định ghi ví chung => WALLET_DEFAULT wallet={vi1}
+- quay lại ví riêng => WALLET_SELECT wallet=personal
+- xóa khoản {ten1} vừa ghi => ASK reason=other_member
+- sửa khoản đó thành {tien2} => EXPENSE_EDIT amount={tien2#}
+- đang ở ví nào => WALLET_STATUS
+## Hỏi trong ví chung
+@ {vi1} của mình với {ten1} >> {ten1} ghi {mon21} {tien1}
+@ đang dùng {vi1} với {ten1} >> {mon21} {tien1}
+@ mở {vi1} >> {mon21} {tien1} >> {mon22} {tien2}
+- còn bao nhiêu trong ví => WALLET_BALANCE wallet={vi1}
+- tháng này ai chi nhiều hơn => HOUSEHOLD_REPORT by=member
+- {ten1} chi những gì => HOUSEHOLD_REPORT person={ten1}
+- mỗi người góp bao nhiêu rồi => HOUSEHOLD_REPORT field=contribution
+- chia đều thì ai phải bù ai => HOUSEHOLD_SETTLE
+- khoản nào mới nhất => HOUSEHOLD_REPORT field=latest
+- khoản đó ai ghi => HOUSEHOLD_REPORT field=author
+- {ten1} vừa ghi gì thế => HOUSEHOLD_REPORT person={ten1} field=latest
+- mình chi riêng bao nhiêu => REPORT_TOTAL wallet=personal
+- ví chung còn bao nhiêu >> còn ví riêng => WALLET_BALANCE wallet=personal
+- báo mình khi {ten1} ghi khoản trên {tien2} => HOUSEHOLD_ALERT amount={tien2#}
+- xuất Excel ví chung => EXPORT wallet={vi1}
+## Rời và xóa
+@ {vi1} của mình với {ten1}
+@ mình đang dùng chung {vi1} với {ten1}
+- mình muốn rời ví => ASK action=HOUSEHOLD_LEAVE
+- cho {ten1} ra khỏi ví => ASK action=HOUSEHOLD_REMOVE_MEMBER person={ten1}
+- cho {ten1} ra khỏi ví >> chắc chắn => HOUSEHOLD_REMOVE_MEMBER person={ten1}
+- giải tán ví này => ASK action=HOUSEHOLD_DELETE
+- rời rồi thì khoản mình ghi có mất không => HOUSEHOLD_HELP topic=leave
+- giao quyền chủ ví cho {ten1} => ASK action=HOUSEHOLD_OWNER
+- tạm khóa không cho ghi nữa => HOUSEHOLD_LOCK
+- cho {ten1} ra khỏi ví >> thôi để đó => NONE
+## Dễ nhầm
+@ mình đang dùng chung {vi1} với {ten1}
+@ tạo {vi1}
+- mua ví da {tien1} => EXPENSE_ADD label=mua ví da amount={tien1#}
+- {ten1} làm rơi ví rồi => NONE
+- ví dụ như thế này => NONE
+- {ten1} mượn mình {tien1} => DEBT_ADD person={ten1} amount={tien1#}
+- phòng này ở chung vui ghê => NONE
+- chi {nho1} ăn trưa => EXPENSE_ADD amount={nho1#}
+
+#13 tien-tro | Tiền trọ
+$phong=phòng trọ|phòng mình|căn hộ|nhà thuê|phòng 302
+$gia=3 triệu~3000000|2tr8~2800000|4tr5~4500000|5 triệu~5000000|3tr2~3200000
+$dien=3.500~3500|4 nghìn~4000|3k8~3800|3.000~3000
+$so=1.250~1250|1.310~1310|842~842|2.045~2045|967~967
+$nuoc=100k~100000|80 nghìn~80000|120k~120000
+$nguoi=2~2|3~3|4~4
+## Khai báo phòng
+@ {phong1} giá {gia1} một tháng
+@ mình thuê {phong1} {gia1}
+@ tính tiền trọ giúp mình, {phong1} {gia1}
+@ {phong1} {gia1}, {nguoi1} người ở
+- điện {dien1} một số => RENT_SET electric_price={dien1#}
+- nước {nuoc1} một người => RENT_SET water_per_person={nuoc1#}
+- nước tính theo khối, 20 nghìn một khối => RENT_SET water_price=20000
+- phí dịch vụ {nho1} => RENT_SET service_fee={nho1#}
+- mạng {nho1}, rác {nho2} => RENT_SET internet={nho1#} trash={nho2#}
+- có {nguoi1} người: mình, {ten1}, {ten2} => RENT_SET people=me,{ten1},{ten2}
+- đóng ngày 5 hàng tháng => RENT_SET due_day=5
+- cọc {gia2} rồi => RENT_SET deposit={gia2#}
+- số điện đầu là {so1} => RENT_READING kind=electric value={so1#} first=true
+- điện {dien1}, nước {nuoc1} => RENT_SET electric_price={dien1#} water_per_person={nuoc1#}
+- điện {dien1} >> à {dien2} => RENT_SET electric_price={dien2#}
+- tháng sau tăng lên {gia2} => RENT_SET rent={gia2#} from=next_month
+- chủ trọ tên {ten1} => RENT_SET landlord={ten1}
+## Tính tháng này
+@ {phong1} {gia1}, điện {dien1}, số cũ 790 >> lưu
+@ tiền {phong1} {gia1} điện {dien1} một số >> tháng trước số điện 800 >> ok
+@ {phong1}: {gia1}, {nguoi1} người, điện {dien1}, nước {nuoc1} >> đúng rồi
+- số điện tháng này {so1} => RENT_READING kind=electric value={so1#}
+- điện {so1}, nước 45 => RENT_READING electric={so1#} water=45
+- tháng này bao nhiêu tiền => RENT_CALCULATE
+- mỗi người bao nhiêu => RENT_SPLIT
+- số điện {so1} >> mỗi người bao nhiêu => RENT_SPLIT
+- số điện {so1} >> nhầm {so2} => RENT_READING kind=electric value={so2#}
+- dùng hết 70 số => RENT_USAGE kind=electric value=70
+- {ten1} về quê nửa tháng, tính nửa thôi => RENT_SPLIT person={ten1} ratio=half
+- {ten1} mới vào ở từ ngày 15 => RENT_SPLIT person={ten1} from=15
+- máy lạnh phòng {ten1} xài riêng, thêm {nho1} => RENT_SPLIT person={ten1} extra={nho1#}
+- ghi nợ từng người đi => RENT_CREATE_DEBTS
+- tạo mã QR cho {ten1} => QR_CREATE person={ten1}
+- {ten1} đưa rồi => RENT_PAID person={ten1}
+- mình đóng cho chủ rồi => RENT_PAID person=landlord
+- sao tháng này cao thế => RENT_COMPARE
+- gửi bảng tính cho cả phòng => RENT_SHARE
+## Hỏi lại
+@ {phong1} {gia1}, điện {dien1} >> lưu >> số điện {so1}
+@ tiền trọ {gia1}, {nguoi1} người >> chia đi
+- ai chưa đưa tiền => RENT_QUERY field=unpaid
+- tháng trước hết bao nhiêu => RENT_QUERY month=previous
+- tháng trước xài mấy số điện => RENT_QUERY field=electric month=previous
+- khi nào phải đóng => RENT_QUERY field=due
+- nhắc mình trước 2 ngày => RENT_SET remind_before=2
+- từ đầu năm hết bao nhiêu tiền nhà => RENT_QUERY range=year
+- đơn giá điện đang là bao nhiêu => RENT_QUERY field=electric_price
+- sửa số tháng trước thành {so2} => RENT_READING month=previous value={so2#}
+- dọn đi rồi, xóa phòng này => ASK action=RENT_REMOVE
+- xem ảnh công tơ hôm bữa => ASK
+## Dễ nhầm
+@ {phong1} {gia1}, điện {dien1} >> lưu
+@ tính tiền trọ giúp mình, {phong1} {gia1}
+- khách sạn 2 đêm {tien1} => EXPENSE_ADD amount={tien1#}
+- đóng tiền điện {tien1} => EXPENSE_ADD label=tiền điện amount={tien1#}
+- điện thoại {ten1} số mấy => NOTE_QUERY
+- mua nước {nho1} => EXPENSE_ADD label=mua nước amount={nho1#}
+- mất điện rồi => NONE
+- phòng bên ồn quá => NONE
+- {ten1} trọ ở đâu nhỉ => NOTE_QUERY
+- số nhà 1250 đường Láng => ASK
+
+#14 ngan-hang-tu-dong | Tự ghi giao dịch ngân hàng
+$bank=Vietcombank|MB|BIDV|ACB|VietinBank|TPBank|VPBank|Sacombank
+$nhom=ăn uống|đi lại|mua sắm|giải trí|hóa đơn|sức khỏe
+$shop=GRAB|SHOPEE|HIGHLANDS|WINMART|EVN HANOI|XANH SM|CGV|PHARMACITY
+## Có giao dịch mới
+@ ~ngân hàng báo ra {nho1} {shop1}
+@ ~{bank1} trừ {nho1} nội dung {shop1}
+@ ~biến động: −{nho1} {shop1}
+@ ~vừa có khoản ra {nho1} tại {shop1}, chờ duyệt
+- {nhom1} => BANK_EVENT_ACCEPT category={nhom1} amount={nho1#}
+- ghi đi => BANK_EVENT_ACCEPT amount={nho1#}
+- ghi vào {nhom1} => BANK_EVENT_ACCEPT category={nhom1} amount={nho1#}
+- bỏ qua => BANK_EVENT_SKIP
+- cái này ghi rồi => BANK_EVENT_SKIP reason=duplicate
+- mua giùm {ten1} => BANK_EVENT_AS_DEBT person={ten1} amount={nho1#}
+- trả nợ {ten1} đó => BANK_EVENT_AS_DEBT_PAYMENT person={ten1} amount={nho1#}
+- mình chuyển qua ví kia thôi => BANK_EVENT_AS_TRANSFER
+- khoản gì đây => BANK_EVENT_EXPLAIN
+- mình đâu có mua => BANK_HELP topic=unknown_transaction
+- từ giờ {shop1} cứ ghi {nhom1} => BANK_RULE merchant={shop1} category={nhom1}
+- để tối xem => BANK_EVENT_LATER
+- chia đôi với {ten1} => BANK_EVENT_SPLIT person={ten1}
+- {nhom1} >> à {nhom2} mới đúng => EXPENSE_CATEGORY category={nhom2}
+- ghi đi >> xóa khoản đó => EXPENSE_DELETE
+- còn mấy khoản chưa duyệt => BANK_EVENT_PENDING
+## Tiền vào
+@ ~{bank1} cộng {tien1} từ {ten1}
+@ ~tài khoản nhận {tien1} nội dung {ten1} chuyển tiền
+@ ~vừa nhận {tien1}, người gửi {ten1}
+- nó trả nợ đó => BANK_EVENT_AS_DEBT_PAYMENT person={ten1} amount={tien1#}
+- tiền lương => BANK_EVENT_ACCEPT income=true source=lương amount={tien1#}
+- {ten1} gửi nhờ giữ hộ => ASK
+- tiền góp tiệc => BANK_EVENT_ACCEPT income=true amount={tien1#}
+- chuyển nhầm, mình phải trả lại => BANK_EVENT_AS_OWE person={ten1} amount={tien1#}
+- bỏ qua đi => BANK_EVENT_SKIP
+- hoàn tiền đơn hàng => BANK_EVENT_AS_REFUND
+- của ai vậy => BANK_EVENT_EXPLAIN
+- {ten1} còn nợ bao nhiêu => DEBT_QUERY person={ten1}
+- nó trả nợ đó >> còn thiếu bao nhiêu => DEBT_QUERY person={ten1}
+## Nối và ngắt
+@ nối ngân hàng {bank1}
+@ tự ghi giao dịch {bank1} giùm mình
+@ muốn bot tự biết khi tài khoản {bank1} có biến động
+- an toàn không => BANK_HELP topic=privacy
+- có cần mật khẩu không => BANK_HELP topic=no_password
+- mật khẩu là abc123 => ASK reason=never_send_password
+- mất phí không => BANK_HELP topic=price
+- có rút tiền của mình được không => BANK_HELP topic=read_only
+- ngắt kết nối => ASK action=BANK_DISCONNECT
+- ngắt kết nối >> ừ ngắt đi => BANK_DISCONNECT
+- thêm {bank2} nữa => BANK_CONNECT bank={bank2}
+- chỉ theo dõi tiền ra => BANK_SET direction=out
+- khoản dưới 20k khỏi báo => BANK_SET min=20000
+- ban đêm gom lại sáng báo => BANK_SET quiet=true
+- đang nối những ngân hàng nào => BANK_STATUS
+- lâu rồi không thấy báo gì => BANK_STATUS
+- cho tự ghi luôn khỏi hỏi => ASK action=BANK_AUTO_ACCEPT
+- thôi mình nhập tay => BANK_CANCEL
+## Dễ nhầm
+@ ~{bank1} trừ {nho1} nội dung {shop1}
+@ nối ngân hàng {bank1}
+- ăn trưa {nho2} => EXPENSE_ADD amount={nho2#}
+- mã OTP là 123456 => ASK reason=never_store_otp
+- mai {gio1} nhắc ra {bank1} làm thẻ => REMINDER_ADD date=2026-12-17 time={gio1#}
+- {bank1} mấy giờ đóng cửa => NONE
+- {ten1} làm ở {bank1} => NONE
+- lãi suất gửi tiết kiệm bao nhiêu => NONE
+- phí thẻ {nho2} => EXPENSE_ADD label=phí thẻ amount={nho2#}
+- bên ngân hàng gọi hoài phiền quá => NONE

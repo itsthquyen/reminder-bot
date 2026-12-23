@@ -8,19 +8,19 @@ import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.IncomingMessage.Mention;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.reminder.Reminder;
-import vn.botnhacviec.reminder.ReminderRepository;
-import vn.botnhacviec.scheduler.ReminderScheduler;
-import vn.botnhacviec.scheduler.TeamJobs;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.reminder.domain.Reminder;
+import vn.botnhacviec.reminder.job.ReminderDispatchJob;
+import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
 import vn.botnhacviec.support.MutableClock;
-import vn.botnhacviec.team.ShareController;
-import vn.botnhacviec.team.Task;
-import vn.botnhacviec.team.TaskRepository;
-import vn.botnhacviec.user.ChannelAccount;
-import vn.botnhacviec.user.ChannelAccountRepository;
+import vn.botnhacviec.team.domain.Task;
+import vn.botnhacviec.team.repository.TaskRepository;
+import vn.botnhacviec.team.rest.ShareController;
+import vn.botnhacviec.team.service.TeamSummaryService;
+import vn.botnhacviec.user.domain.ChannelAccount;
+import vn.botnhacviec.user.repository.ChannelAccountRepository;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -37,8 +37,8 @@ class TeamFlowTest extends FlowTestBase {
     private static final Instant START = Instant.parse("2026-12-15T03:00:00Z"); // 10:00 Thứ Ba 15/12 giờ VN
 
     @Autowired ConversationService conversation;
-    @Autowired ReminderScheduler scheduler;
-    @Autowired TeamJobs teamJobs;
+    @Autowired ReminderDispatchJob scheduler;
+    @Autowired TeamSummaryService teamJobs;
     @Autowired TaskRepository tasks;
     @Autowired ReminderRepository reminders;
     @Autowired ChannelAccountRepository accounts;

@@ -1,0 +1,38 @@
+package vn.botnhacviec.transferqr.utils;
+
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.WriterException;
+import com.google.zxing.qrcode.QRCodeWriter;
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.Map;
+import javax.imageio.ImageIO;
+
+/** Vẽ mã QR thành ảnh PNG đen trắng. */
+public final class QrImage {
+
+    private static final int WHITE = 0xFFFFFF;
+
+    private QrImage() {
+    }
+
+    public static byte[] png(String content, int size) {
+        try {
+            var matrix = new QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size, Map.of(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M));
+            var image = new BufferedImage(size, size, BufferedImage.TYPE_BYTE_BINARY);
+            for (int x = 0; x < size; x++) for (int y = 0; y < size; y++) image.setRGB(x, y, matrix.get(x, y) ? 0 : WHITE);
+            var out = new ByteArrayOutputStream();
+            ImageIO.write(image, "png", out);
+            return out.toByteArray();
+        } catch (WriterException e) {
+            throw new IllegalArgumentException(e);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+}

@@ -1,0 +1,178 @@
+@slot.add
+!thêm lịch học {monhoc} {hocthu} [lúc|] {gio}
+!thêm môn {monhoc} {hocthu} {gio}
+=[mình|tôi] học {monhoc} {hocthu} [lúc|] {gio}
+={hocthu} [mình|tôi] có tiết {monhoc} [lúc|] {gio}
+!lưu thời khóa biểu {monhoc} {hocthu} {gio}
+!thêm ca {ca} {hocthu}
+=[mình|tôi] làm ca {ca} {hocthu}
+=tuần này [mình|tôi] trực ca {ca}
+!ghi lịch dạy {monhoc} {hocthu} {gio}
+!xếp {monhoc} vào {hocthu} {gio}
+=lớp {monhoc} chuyển sang {hocthu} {gio}
+=môn {monhoc} học phòng B203 {hocthu}
+!nhập thời khóa biểu
+!thêm lịch học thêm {monhoc} {hocthu}
+=từ {gio} {hocthu} hàng tuần [mình|tôi] học {monhoc}
+=con mình học {monhoc} {hocthu} {gio}
+~dao
+={hocthu}, {gio}, {monhoc}
+={monhoc} {hocthu} {gio}
+=ca {ca}, {hocthu}
+~vong
+kỳ này trường xếp {monhoc} vào {hocthu} {gio}, sớm muốn xỉu
+{hocthu} hàng tuần kẹt {monhoc} lúc {gio} rồi
+~dai
+vừa đăng ký tín chỉ xong, {monhoc} rơi vào {hocthu} lúc {gio}, cho vào thời khóa biểu giúp mình
+quản lý mới xếp lại lịch, {hocthu} mình đi ca {ca}, lưu lại nhé
+@slot.query
+?{ngay} [mình|tôi] học [gì|môn gì|mấy tiết]
+?{ngay} [mình|tôi] có [tiết|lớp|ca] nào không
+?{ngay} [mình|tôi] [đi làm|trực] ca nào
+?lịch học {ngay} [thế nào|có gì]
+!xem thời khóa biểu
+!xem lịch học {ngay}
+?môn {monhoc} học hôm nào
+?{monhoc} học mấy giờ
+?{monhoc} học phòng nào
+?tiết đầu {ngay} là mấy giờ
+?tuần này [mình|tôi] học mấy buổi
+?{ngay} mấy giờ tan học
+?{ngay} được nghỉ không
+~dao
+?thời khóa biểu {ngay}
+?{ngay}, học gì
+~vong
+{ngay} có phải dậy sớm đi học không
+không biết {ngay} có trống tiết nào để ngủ bù không
+~dai
+soạn cặp cho con mà không nhớ {ngay} học môn gì, xem giúp mình
+bạn rủ đi chơi {ngay} mà không biết có trùng ca không, xem lịch làm giúp mình
+@slot.skip
+!nghỉ buổi {monhoc} {ngay}
+!bỏ tiết {monhoc} {ngay}
+={ngay} [mình|tôi] nghỉ {monhoc}
+={ngay} thầy cho nghỉ {monhoc}
+=lớp {monhoc} {ngay} hủy
+!hủy buổi học {monhoc} {ngay}
+!{ngay} khỏi nhắc đi học
+=đổi ca {ngay} cho bạn rồi
+!báo nghỉ ca {ngay}
+!xóa môn {monhoc} khỏi lịch
+~dao
+!{monhoc} {ngay} nghỉ nhé
+~vong
+{ngay} được thoát {monhoc} rồi
+~dai
+cô giáo vừa nhắn {ngay} cô bận nên lớp {monhoc} nghỉ, khỏi nhắc mình nhé
+@focus.start
+!tập trung {phut}
+!bắt đầu tập trung {phut}
+!bật [chế độ tập trung|pomodoro] {phut}
+!đếm giờ tập trung {phut}
+!hẹn giờ học {phut}
+!cho [mình|tôi] tập trung {phut}
+!đặt đồng hồ {phut} để học {monhoc}
+!bấm giờ {phut} cho [mình|tôi] học
+!bắt đầu phiên {phut}
+!đếm ngược {phut}
+!dừng tập trung
+!kết thúc phiên tập trung
+=[mình|tôi] học {monhoc} {phut}, đừng làm phiền
+~dao
+!{phut} tập trung
+!{phut}, bắt đầu
+~vong
+[mình phải cày|cày cuốc thôi], {phut} tới đừng ai gọi mình
+khóa mình lại {phut} để làm cho xong
+~dai
+mai thi rồi mà chưa ôn gì hết, bấm giờ {phut} cho mình học {monhoc}
+cứ cầm điện thoại là lướt mạng, cho mình {phut} không đụng tới máy
+@focus.report
+?hôm nay [mình|tôi] tập trung [được|] bao lâu
+?hôm nay [mình|tôi] học được mấy tiếng
+?tuần này [mình|tôi] tập trung bao nhiêu phút
+?[mình|tôi] đã làm mấy phiên tập trung
+?phiên này còn bao lâu
+?còn mấy phút nữa thì hết phiên
+!xem thống kê tập trung
+!cho xem giờ học tuần này
+?{ky} [mình|tôi] học {monhoc} bao nhiêu
+?ngày nào [mình|tôi] tập trung nhiều nhất
+~dao
+?tập trung {ky}
+?bao lâu rồi, phiên này
+~vong
+không biết hôm nay mình có chăm hơn hôm qua không
+ngồi nãy giờ chắc sắp hết giờ rồi nhỉ
+~dai
+tự hứa mỗi ngày học hai tiếng, xem thử hôm nay được bao nhiêu rồi
+@card.add
+!thêm từ {tu}
+!thêm [từ mới|từ vựng] {tu}
+!lưu từ {tu} vào bộ thẻ
+!tạo thẻ {tu}
+!thêm thẻ {tu}
+!ghi từ mới {tu}
+!cho {tu} vào thẻ ôn
+~dao
+!{tu}, thêm vào thẻ
+!từ mới: {tu}
+~vong
+mới học được chữ {tu}, để dành ôn sau
+~dai
+đọc sách gặp từ lạ, tra ra là {tu}, cho vào bộ thẻ giúp mình
+@card.review
+!ôn [bài|từ vựng|thẻ]
+!cho [mình|tôi] ôn [từ|bài|từ vựng]
+!kiểm tra từ vựng [mình|tôi] đi
+!đố từ vựng [mình|tôi] đi
+!bắt đầu ôn tập
+!ôn lại các từ [hay quên|đã học|hôm qua]
+?hôm nay cần ôn bao nhiêu từ
+?còn mấy thẻ phải ôn
+?[mình|tôi] đã học được bao nhiêu từ
+!hỏi bài [mình|tôi]
+!test từ vựng
+~dao
+!từ vựng, ôn nào
+!ôn đi
+~vong
+chữ nghĩa rơi rụng hết rồi, dò lại cho mình với
+rảnh mười phút, học được gì không
+~dai
+tuần sau thi tiếng Anh mà quên hết chữ, đố mình vài từ đi
+đang chờ xe buýt không biết làm gì, cho mình ôn mấy thẻ
+@journal.add
+!nhật ký [hôm nay|]: {nhatky}
+!viết nhật ký [hôm nay|]
+!ghi nhật ký {nhatky}
+!lưu nhật ký {nhatky}
+!thêm vào nhật ký {nhatky}
+!mở nhật ký để [mình|tôi] viết
+!viết vào nhật ký là {nhatky}
+=nhật ký tối nay, {nhatky}
+!cho [mình|tôi] ghi vài dòng nhật ký
+~dao
+!{nhatky}, ghi vào nhật ký
+!{nhatky}, lưu nhật ký nhé
+~vong
+muốn trút bầu tâm sự một chút trước khi ngủ
+hôm nay đáng nhớ lắm, {nhatky}, giữ lại làm kỷ niệm
+~dai
+sau này già đọc lại chắc vui, {nhatky}, cho vào nhật ký nhé
+một ngày dài quá, {nhatky}, viết lại vào nhật ký giúp mình
+@journal.show
+!đọc nhật ký {ngaycu}
+!xem nhật ký {ngaycu}
+!mở nhật ký {ngaycu}
+!cho xem lại nhật ký [tháng trước|năm ngoái]
+?{ngaycu} [mình|tôi] viết gì trong nhật ký
+?nhật ký {ngaycu} có gì
+!tìm nhật ký có nhắc tới {nguoi}
+~dao
+?nhật ký {ngaycu}
+~vong
+tò mò không biết {ngaycu} mình nghĩ gì
+~dai
+đang nhớ chuyện cũ, mở nhật ký {ngaycu} ra cho mình đọc

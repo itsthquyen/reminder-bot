@@ -5,11 +5,15 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import vn.botnhacviec.channel.*;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.support.*;
-import vn.botnhacviec.user.ChannelAccountRepository;
-import vn.botnhacviec.spending.DebtLedger;
+import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.channel.ChannelException;
+import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.debt.service.DebtLedgerService;
+import vn.botnhacviec.support.FakeChannelAdapter;
+import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.MutableClock;
+import vn.botnhacviec.user.repository.ChannelAccountRepository;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -23,7 +27,7 @@ class ConversationMatrixTest extends FlowTestBase {
     @Autowired @Qualifier("fakeZalo") FakeChannelAdapter zalo;
     @Autowired MutableClock clock;
     @Autowired ChannelAccountRepository accounts;
-    @Autowired DebtLedger ledger;
+    @Autowired DebtLedgerService ledger;
     String chat;
 
     @BeforeEach void start() {

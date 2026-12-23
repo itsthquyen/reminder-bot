@@ -1,0 +1,1874 @@
+# 1.500 đoạn hội thoại nối tiếp, tự viết, tên và số đều giả. Giờ giả định: thứ Tư 16/12/2026 10:00.
+# ## nhóm
+# @ lượt mở đầu (ngăn bằng >>, ~11:00 là tới giờ đó và bot gửi lời nhắc)|biến 1|biến 2…  Các dòng @ được dùng xoay vòng.
+# = dữ liệu cuối|câu trả lời   Cách viết giống field-500.psv, {1} {2} lấy từ dòng @.
+# - câu nối. Mỗi câu nối là một đoạn, ghép với một dòng @.
+# + cả đoạn|dữ liệu cuối|câu trả lời: đoạn viết trọn.
+
+## Dời giờ
+@ nhắc mình mai 8h họp nhóm|12-17|hop nhom
+@ nhắc tôi thứ 6 8h đi khám răng|12-18|kham rang
+@ mai 8h nhắc tui nộp hồ sơ nha|12-17|nop ho so
+@ thứ 7 8h sáng nhắc mình sửa xe|12-19|sua xe
+@ đặt lịch ngày 20 8h gặp khách|12-20|gap khach
+= R {1} 09:00 ~{2}|
+- dời sang 9h
+- đổi thành 9h nhé
+- cho sang 9h đi
+- à 9h cơ
+- nhầm, 9h mới đúng
+- 9h nha không phải 8h
+- sửa lại là 9h
+- chuyển qua 9h giúp mình
+- lùi tới 9h
+- để 9h đi
+- 9h thì hơn
+- thôi 9h đi
+- à mà 9h nhé
+- đẩy sang 9h
+- hoãn đến 9h
+- cho 9h luôn
+- đổi giờ thành 9 giờ
+- dời lịch đó qua 9h
+- chỉnh lại 9h
+- set lại 9h
+- cái đó đổi sang 9h
+- lịch vừa rồi 9h nhé
+- lấy 9h đi
+- tính lại rồi, 9h nhé
+- chốt 9h
+- 9h sáng nhé
+- dời cái vừa đặt sang 9h
+- đổi lại chín giờ
+- chín giờ nha
+- ừm 9h đi
+- ý mình là 9h
+- 8h sớm quá, 9h đi
+- sớm quá, để 9h
+- họ đổi giờ rồi, 9h
+- bên kia báo lại 9h
+- bận 8h rồi, chuyển 9h nhé
+- đổi sang 9h giùm
+- cho mình đổi lại 9h với
+- 9h được không
+- không phải 8h, 9h
+## Lùi nửa tiếng
+= R {1} 08:30 ~{2}|
+- lùi nửa tiếng
+- trễ hơn 30 phút
+- lùi 30p
+- dời trễ nửa tiếng nhé
+- muộn hơn nửa tiếng
+- cho trễ 30 phút đi
+- thêm 30 phút nữa
+- lui lại 30 phút
+- hoãn nửa tiếng
+- đẩy lùi 30 phút
+- để trễ nửa giờ
+- chậm lại 30 phút
+- dời xuống 30 phút
+- trễ xíu, 8 rưỡi nhé
+- nới thêm nửa tiếng
+- muộn 30p giúp mình
+- cho muộn thêm 30 phút
+- cộng thêm 30 phút
+- lùi cái đó nửa tiếng
+- 8 rưỡi đi
+## Sớm nửa tiếng
+= R {1} 07:30 ~{2}|
+- sớm hơn 30 phút
+- cho sớm lên nửa tiếng
+- đẩy lên 30p
+- sớm nửa tiếng nhé
+- kéo sớm 30 phút
+- lên sớm nửa giờ
+- sớm hơn nửa tiếng được không
+- cho nó sớm 30p
+- dời sớm lại nửa tiếng
+- 7 rưỡi thôi
+- sớm xíu, 7h30 nhé
+- đổi sớm hơn nửa tiếng
+## Đổi ngày
+= R 12-21 08:00 ~{2}|
+- chuyển sang thứ 2
+- thứ 2 đi
+- dời qua thứ hai nhé
+- để thứ 2
+- à thứ 2 cơ
+- nhầm, thứ 2
+- không phải hôm đó, thứ 2
+- đổi ngày thành thứ 2
+- hoãn tới thứ 2
+- cho sang thứ hai cùng giờ
+- thứ 2 tuần sau nhé
+- dời cái đó sang ngày 21
+- ngày 21 đi
+- đổi sang 21/12
+- 21/12 mới đúng
+- lùi đến 21 tháng 12
+- thứ 2 mới đúng
+- đổi qua t2
+- bận rồi, để thứ 2
+- họ hẹn lại thứ 2
+- sang đầu tuần sau
+- chuyển ngày sang thứ hai giờ cũ
+- hôm đó bận, thứ 2 nhé
+- thứ 2 vẫn giờ đó
+## Đổi cả ngày và giờ
+= R 12-21 15:00 ~{2}|
+- chuyển sang 3h chiều thứ 2
+- chiều thứ 2 3h nhé
+- dời qua thứ 2 lúc 15h
+- đổi thành 15h thứ hai
+- à 3h chiều thứ 2 cơ
+- để 15h ngày 21
+- hoãn tới 3 giờ chiều thứ hai
+- 15h thứ 2 đi
+- nhầm, 15h thứ 2
+- cho sang 3h chiều ngày 21/12
+- 21/12 15h nha
+- thứ 2 3 giờ chiều mới đúng
+## Hủy lịch vừa đặt
+= =|xac nhan xoa|muon huy
+- hủy đi
+- thôi hủy nhé
+- xóa lịch này
+- bỏ đi
+- thôi khỏi nhắc
+- không cần nữa
+- khỏi đi
+- hủy cái vừa đặt
+- xóa cái đó
+- bỏ lịch đó giúp mình
+- thôi không đi nữa
+- hủy giúp mình với
+- xóa dùm cái lịch
+- đừng nhắc nữa
+- khỏi nhắc nha
+- bỏ cái này
+- hủy lịch vừa rồi
+- thôi bỏ
+- huỷ nha
+- gỡ lịch đó đi
+- dẹp đi
+- hủy kèo rồi, xóa lịch nhé
+- họ hủy rồi, bỏ lịch đi
+- xóa nhắc nhở này
+- tắt nhắc này đi
+- lịch này bỏ nhé
+- cái đó khỏi nhắc
+- mình tự nhớ được, xóa đi
+- hủy lời nhắc đó
+- không cần nhắc nữa đâu
+## Đổi việc cần nhắc
+= R {1} 08:00 ~mua banh sinh nhat|
+- đổi nội dung thành mua bánh sinh nhật
+- sửa thành mua bánh sinh nhật
+- đổi tên thành mua bánh sinh nhật
+- à là mua bánh sinh nhật
+- nhầm, mua bánh sinh nhật
+- nội dung là mua bánh sinh nhật
+- đổi việc thành mua bánh sinh nhật
+- sửa nội dung lại thành mua bánh sinh nhật
+- ghi lại là mua bánh sinh nhật
+- không phải việc đó, mua bánh sinh nhật
+- thay bằng mua bánh sinh nhật
+- đổi lại thành mua bánh sinh nhật nhé
+## Thêm vào việc cần nhắc
+= R {1} 08:00 ~{2}|mang theo may tinh
+- nhớ mang theo máy tính
+- thêm là mang theo máy tính
+- ghi thêm mang theo máy tính
+- bổ sung mang theo máy tính
+- nhắc cả mang theo máy tính nữa
+- và mang theo máy tính nhé
+- thêm ghi chú mang theo máy tính
+- nhắc luôn mang theo máy tính
+- ghi chú thêm: mang theo máy tính
+- note thêm mang theo máy tính
+- kèm theo là mang theo máy tính
+## Nhắc trước
+= R {1} 08:00 ~{2} ^15 // R {1} 07:45 ~{2}|
+- nhắc trước 15 phút
+- báo trước 15 phút nhé
+- nhắc sớm 15p
+- nhớ báo sớm 15 phút
+- nhắc trước mình 15 phút
+- cho nhắc trước 15p
+- trước 15 phút nhắc mình
+- nhắc trước giờ đó 15 phút
+- báo mình trước 15 phút với
+- nhắc trước khoảng 15 phút
+- thêm nhắc trước 15 phút
+## Cho lặp lại
+= R * 08:00 ~{2} /DAILY 08:00|
+- lặp lại hàng ngày
+- ngày nào cũng vậy
+- ngày nào cũng nhắc nhé
+- cho lặp mỗi ngày
+- nhắc mỗi ngày luôn
+- lặp hằng ngày đi
+- hôm nào cũng nhắc
+- mỗi ngày đều nhắc
+- cho nó chạy hàng ngày
+- lặp mỗi ngày nha
+= R * 08:00 ~{2} /WEEKLY|
+- lặp lại hàng tuần
+- tuần nào cũng vậy
+- tuần nào cũng nhắc nha
+- mỗi tuần một lần
+- cho lặp mỗi tuần
+- cái này hàng tuần nhé
+- lịch cố định hàng tuần đó
+- lặp theo tuần
+## Hỏi lại lịch vừa đặt
+= =|{2}.*08:00|08:00.*{2}
+- mấy giờ nhỉ
+- là mấy giờ ấy
+- hôm nào nhỉ
+- cái đó mấy giờ
+- vừa đặt gì đấy
+- mình vừa đặt lịch gì
+- đặt lúc mấy giờ rồi
+- xem lại cái vừa đặt
+- lịch đó ngày nào
+- nhắc lại lịch vừa rồi xem
+- đọc lại cho mình
+- đặt đúng chưa
+- đã đặt chưa
+- được chưa
+- lưu chưa
+- bạn nhắc lúc nào
+- khi nào thì nhắc
+- vậy là mấy giờ
+- giờ nào cơ
+- ngày mấy vậy
+## Thêm một lịch nữa
+= R {1} 08:00 ~{2};R 12-21 14:00 ~don con|?don con.*14:00
+- thứ 2 14h nhắc đón con nữa
+- thêm lịch thứ 2 14h đón con
+- thứ 2 14h đón con nữa nhé
+- và thứ 2 14h nhắc đón con
+- tiện thể 14h thứ 2 nhắc đón con
+- đặt thêm 14h thứ 2 đón con
+- nhắc thêm thứ 2 14h đón con
+- còn thứ 2 14h nhắc đón con
+- thêm cái nữa: thứ 2 14h đón con
+- à còn 14h thứ 2 đón con nữa
+- cả thứ 2 14h đón con nữa
+- thêm nhắc 14h thứ 2 đón con
+= R {1} 08:00 ~{2};R 12-21 08:00 ~{2}|?{2}.*21/12
+- thứ 2 cũng vậy
+- thứ 2 cũng nhắc thế nhé
+- đặt thêm thứ 2 y như vậy
+- thứ 2 cũng thế
+- thêm thứ 2 giờ đó nữa
+- cả thứ 2 nữa
+- thứ 2 nhắc y vậy nữa
+## Hai lịch, chọn một
+@ nhắc mình mai 8h họp >> nhắc mình mai 14h đá bóng
+= R 12-17 09:00 ~hop;R 12-17 14:00 ~da bong|
+- cái đầu dời sang 9h
+- cái đầu tiên chuyển 9h
+- cái thứ nhất sang 9h
+- họp dời sang 9h
+- cái lúc 8h dời sang 9h
+- cái buổi sáng dời sang 9h
+- cái kia dời sang 9h
+- còn cái họp thì 9h
+- lịch 8h đổi thành 9h
+- cái họp 9h nhé
+- lịch họp chuyển 9h giúp mình
+= R 12-17 08:00 ~hop;R 12-17 16:00 ~da bong|
+- cái thứ hai dời sang 16h
+- cái sau dời sang 16h
+- cái cuối chuyển 16h
+- đá bóng dời 16h
+- cái 14h chuyển sang 16h
+- cái buổi chiều dời 16h
+- cái đá bóng 4h chiều nhé
+- lịch thứ 2 đổi sang 16h
+= =|da bong.*(?:xac nhan|muon huy)
+- hủy cái đá bóng
+- xóa cái 14h
+- bỏ cái thứ hai
+- khỏi đá bóng nữa, xóa đi
+= =|hop.*(?:xac nhan|muon huy)
+- cái họp bỏ đi
+- xóa cái đầu
+- hủy cái 8h
+- cái kia hủy đi
+= =|hop.*da bong
+- mai có những gì
+- mai có gì nữa không
+- có mấy cái rồi
+= =|14:00
+- đá bóng lúc mấy giờ
+- mấy giờ đá bóng nhỉ
+= =|0?8:00
+- mấy giờ họp nhỉ
+- họp mấy giờ
+## Bot hỏi giờ
+@ nhắc mình đi khám mắt|kham mat
+@ nhớ nhắc tôi nộp báo cáo|bao cao
+@ nhắc tui gọi cho Hùng|goi cho hung
+@ nhắc mình họp phụ huynh|hop phu huynh
+= R 12-17 09:00 ~{1}|
+- mai 9h
+- 9h mai
+- 9h sáng mai nhé
+- mai lúc 9 giờ
+- sáng mai 9h
+- ngày mai 9h đi
+- 9 giờ sáng ngày mai
+- tầm 9h mai
+- khoảng 9h sáng mai
+- mai nhé, 9h
+- chắc 9h mai
+- để 9h mai
+- 17/12 9h
+- mai 9:00
+- chín giờ sáng mai
+- lúc 9h mai
+- mai, 9h sáng
+- à mai 9h
+- ừ mai 9h
+- nhắc mai 9h
+= R 12-16 10:30 ~{1}|
+- 30 phút nữa
+- nửa tiếng nữa
+- 30p nữa nhé
+- sau 30 phút
+= R 12-16 20:00 ~{1}|
+- tối nay
+- tối nay 8h
+- 8h tối
+= R 12-17 09:00 ~{1} /DAILY 09:00|
+- mỗi ngày 9h sáng
+- 9h sáng hàng ngày
+= -|
+- thôi
+- thôi khỏi
+- không cần nữa
+- bỏ đi
+- để sau
+- lát nói sau
+- chưa biết nữa
+- để xem đã
+- hủy
+- thôi bỏ qua đi
+## Bot đề nghị đặt lịch
+@ mai 9h ăn sáng với Lan|12-17|an sang voi lan|09:00
+@ tối nay 7h đá bóng|12-16|da bong|19:00
+@ 15/1 8h cưới Hùng|2027-01-15|cuoi hung|08:00
+@ thứ 6 14h gặp khách ở quận 1|12-18|gap khach|14:00
+= R {1} {3} ~{2}|
+- ừ
+- ok
+- ừ nhắc đi
+- có
+- có nhé
+- đặt đi
+- ok đặt giúp
+- được
+- nhắc giúp mình
+- ừ đặt đi
+- đồng ý
+- yes
+- oke bạn
+- vâng
+- dạ
+- nhờ bạn
+- đặt luôn
+- nhắc mình nhé
+- ừ nhắc nhé
+- cho nhắc luôn
+= -|
+- không
+- thôi
+- khỏi
+- không cần
+- thôi khỏi
+- không đâu
+- ko
+- để mình tự nhớ
+- không cần đâu
+- chưa cần
+@ mai 9h ăn sáng với Lan|12-17|an sang voi lan
+@ 15/1 9h cưới Hùng|2027-01-15|cuoi hung
+@ thứ 6 9h gặp khách ở quận 1|12-18|gap khach
+= R {1} 10:00 ~{2}|
+- 10h đi
+- ừ nhưng 10h nhé
+- 10h thì đúng hơn
+- ok mà 10h
+- đổi thành 10h
+- à 10h cơ
+- đặt 10h nhé
+- nhắc lúc 10h
+## Lịch lặp sẵn
+@ mỗi ngày 6h sáng nhắc tập thể dục|tap the duc
+@ hàng ngày 6h sáng nhắc tôi uống nước ấm|uong nuoc am
+@ sáng nào cũng 6h nhắc mình tưới cây|tuoi cay
+= R 12-17 06:30 ~{1} /DAILY 06:30|
+- đổi sang 6h30
+- 6 rưỡi nhé
+- sớm quá, 6 rưỡi đi
+- lùi nửa tiếng
+- dời 6h30
+- chuyển thành 6 rưỡi sáng
+= R 12-18 06:00 ~{1} /DAILY 06:00|
+- mai nghỉ
+- mai khỏi nhắc
+- bỏ ngày mai nhé
+- mai thôi nhé
+- mai mình nghỉ một hôm
+- trừ ngày mai ra
+- mai không cần nhắc
+- mai tạm nghỉ
+- mai cho nghỉ
+= R 12-17 06:00 ~{1} /WEEKLY MO,TU,WE,TH,FR 06:00|
+- chỉ thứ 2 tới thứ 6 thôi
+- trừ cuối tuần ra
+- bỏ thứ 7 chủ nhật đi
+- ngày thường thôi
+- cuối tuần khỏi nhắc
+= R 12-17 06:00 ~{1} /WEEKLY MO,TU,WE,TH,FR,SA 06:00|
+- trừ chủ nhật nhé
+- chủ nhật khỏi nhắc
+- chủ nhật nghỉ
+= R 12-17 06:00 ~{1} /WEEKLY MO,TU,WE,TH,FR,SA 06:00;R 12-20 08:00 ~{1} /WEEKLY SU 08:00|
+- riêng chủ nhật 8h nhé
+- chủ nhật thì 8h
+- riêng chủ nhật thì 8 giờ sáng
+= =|xac nhan xoa|muon huy
+- thôi không nhắc nữa
+- dừng lại đi
+- tắt cái này đi
+- ngưng nhắc
+- hủy luôn đi
+- bỏ lịch lặp này
+## Bot vừa nhắc: xong
+@ nhắc tôi 11h uống thuốc >> ~11:00|uong thuoc
+@ nhắc mình 11h gọi cho mẹ >> ~11:00|goi cho me
+@ 11h nhắc tui tắt bếp >> ~11:00|tat bep
+= -|xong|tot|gioi|tuyet
+- xong
+- xong rồi
+- ok xong
+- làm rồi
+- rồi
+- rồi nhé
+- đã xong
+- done
+- xong nha
+- mình làm xong rồi
+- ok rồi
+- vừa làm xong
+- đã làm
+- xong xuôi
+- hoàn thành
+- xong lâu rồi
+- ok đã làm
+- rồi đó
+- vâng xong rồi
+- đánh dấu xong
+= -|
+- ừ biết rồi
+- cảm ơn nhé
+- nhớ rồi
+- ok
+= -|bao lau|luc nao|phut nua|may gio
+- chưa
+- chưa xong
+- chưa làm
+## Bot vừa nhắc: hoãn
+= R 12-16 11:15 ~{1}|
+- 15 phút nữa nhắc lại
+- 15p nữa
+- lát 15 phút nữa nhắc tiếp
+- đợi 15 phút nữa
+- hoãn 15 phút
+- nhắc lại sau 15 phút
+- cho mình 15 phút nữa
+- 15 phút nữa nhé
+- để 15p nữa
+- khoan, 15 phút nữa
+- chưa, 15 phút nữa nhắc lại
+- từ từ 15 phút nữa
+- snooze 15 phút
+- nhắc lại lúc 11h15
+- lùi 15 phút
+= R 12-16 * ~{1}|
+- lát nữa nhắc lại
+- tí nữa nhắc lại nhé
+- chút nữa nhắc
+- lát nữa đi
+- đang bận, lát nhắc lại
+- chưa làm, nhắc lại sau
+- tẹo nữa nhắc tiếp
+= R 12-16 12:00 ~{1}|
+- 1 tiếng nữa nhắc lại
+- một tiếng nữa nhé
+- hoãn 1 tiếng
+- tiếng nữa nhắc lại
+= R 12-17 11:00 ~{1}|
+- để mai
+- mai nhắc lại
+- mai làm
+- chuyển sang mai
+- thôi để mai đi
+- mai nhắc tiếp nhé
+- nay bận, để mai
+- dời sang mai cùng giờ
+= R 12-16 15:00 ~{1}|
+- để 3h chiều
+- chiều 3h nhắc lại
+- 3h chiều nhắc tiếp
+- dời sang 3h chiều
+- 15h nhắc lại nhé
+## Sửa số tiền
+@ ăn trưa 50k|an trua
+@ đổ xăng 50k|xang
+@ mua rau 50k|rau
+@ taxi 50k|taxi
+@ cà phê với Lan 50k|ca phe
+= S -60000 ~{1}|?60\.000
+- 60k mới đúng
+- nhầm 60k
+- à 60k
+- 60k chứ
+- sửa thành 60k
+- đổi thành 60k
+- là 60k
+- không phải 50k, 60k
+- không phải 50 mà là 60k
+- ghi nhầm, 60k
+- sai rồi, 60k
+- sai số tiền, 60k
+- 60 nghìn mới đúng
+- à quên 60k
+- à không 60k
+- 60k cơ
+- thực ra 60k
+- chính xác là 60k
+- sửa lại 60k nhé
+- chỉnh thành 60k
+- hết 60k mới đúng
+- tính lại là 60k
+- ý mình là 60k
+- gõ nhầm 60k
+- lộn, 60k
+- update 60k
+- đúng ra là 60k
+- cái đó 60k
+- khoản đó 60k
+- khoản vừa rồi là 60k
+- tăng lên 60k
+- cộng thêm 10k vào đó
+- 60k nha bạn
+- cho mình sửa lại thành 60k
+- nhìn lại hóa đơn thì 60k
+- sáu chục mới đúng
+- 60 thôi
+- 60 mới đúng
+- hóa ra 60k
+- sửa giúp thành 60 nghìn
+## Sửa ngày chi
+= S -50000 12-15 ~{1}|?15/12
+- hôm qua cơ
+- khoản này hôm qua
+- cái đó của hôm qua
+- là hôm qua nhé
+- à hôm qua
+- nhầm ngày, hôm qua
+- ghi vào hôm qua đi
+- chuyển sang hôm qua
+- đổi ngày thành hôm qua
+- hôm qua mới đúng
+- tối qua cơ
+- không phải hôm nay, hôm qua
+- của ngày 15
+- ngày 15 mới đúng
+- sửa ngày 15/12
+- 15/12 nhé
+- mua từ hôm qua
+- chi hôm qua đó
+- tính cho hôm qua
+- lùi về hôm qua
+## Xóa khoản vừa ghi
+= =|xac nhan|dong y
+- xóa đi
+- xóa khoản này
+- xóa cái vừa rồi
+- bỏ khoản đó
+- nhầm, xóa đi
+- ghi nhầm xóa giúp
+- hủy khoản vừa ghi
+- khoản này không tính
+- thôi không mua nữa, xóa đi
+- hoàn tác
+- undo
+- bỏ cái vừa ghi
+- xoá dùm mình
+- xóa hộ khoản đó
+- bỏ ra khỏi sổ
+- gỡ khoản này
+- khoản đó sai rồi, xóa đi
+- ghi thừa rồi
+- bị trùng, bỏ đi
+- cái này người khác trả, xóa đi
+- không phải của mình, xóa
+- trả lại hàng rồi, xóa khoản đó
+- xóa giúp mình
+- hủy khoản này nhé
+## Sửa tên, nhóm, chiều tiền
+= S -50000 ~an voi khach|?an voi khach
+- đổi tên thành ăn với khách
+- sửa tên thành ăn với khách
+- ghi là ăn với khách
+- nội dung là ăn với khách
+- đặt lại tên là ăn với khách
+- sửa nội dung thành ăn với khách
+- đổi nội dung là ăn với khách
+= S -50000 ~{1}|?qua tang
+- xếp vào nhóm quà tặng
+- chuyển sang nhóm quà tặng
+- cho vào quà tặng
+- phân loại quà tặng
+- tính vào quà tặng
+- gắn nhóm quà tặng
+- nhóm quà tặng nhé
+= S +50000|?thu
+- cái này là thu
+- khoản này là thu nhập mà
+- ghi thu chứ không phải chi
+- nhận được chứ không phải chi
+## Thêm món
+= S -50000 ~{1};S -5000 ~tra da|?tra da.*5\.000
+- thêm trà đá 5k
+- trà đá 5k nữa
+- và trà đá 5k
+- với trà đá 5k
+- cả trà đá 5k nữa
+- quên, trà đá 5k
+- còn trà đá 5k
+- à còn trà đá 5k nữa
+- cộng trà đá 5k
+- thêm cả trà đá 5k
+- trà đá nữa 5k
+- ghi thêm trà đá 5k
+- tiện thể trà đá 5k
+- trà đá 5 nghìn nữa
+- mua thêm trà đá 5k
+## Thêm một lần y hệt
+@ cà phê 25k|ca phe|25000
+@ vé xe buýt 7k|xe buyt|7000
+@ trà sữa 40k|tra sua|40000
+= S -{2} ~{1};S -{2} ~{1}|?{1}
+- thêm một cái nữa
+- thêm 1 cái nữa
+- lại thêm một lần nữa
+- mua thêm cái nữa
+- thêm cái y vậy
+- ghi thêm lần nữa
+- thêm lần nữa y chang
+- thêm một phần nữa
+- thêm ly nữa
+- vừa mua thêm cái nữa
+## Hỏi tổng sau khi ghi
+@ ăn sáng 30k >> ăn trưa 50k
+@ gửi xe 10k >> mua sách 70k
+= =|80\.000
+- nãy giờ hết bao nhiêu
+- hôm nay hết bao nhiêu
+- tổng cộng bao nhiêu
+- tổng hôm nay
+- nay xài nhiêu rồi
+- hôm nay bao nhiêu rồi
+- vậy là bao nhiêu
+- tính tổng giúp
+- cộng lại bao nhiêu
+- từ sáng tới giờ hết bao nhiêu
+- hôm nay tiêu hết mấy
+- nay chi mấy rồi
+- tổng chi
+- cả ngày hết bao nhiêu
+- hết nhiêu rồi
+- hôm nay tốn bao nhiêu
+- xem tổng
+- nay đốt nhiêu
+- hôm nay mình tiêu bao nhiêu vậy
+- đến giờ là bao nhiêu
+## Hỏi nối kỳ khác
+@ hôm qua ăn tối 120k >> ăn trưa 50k >> hôm nay chi bao nhiêu
+= =|120\.000
+- còn hôm qua
+- hôm qua thì sao
+- thế hôm qua
+- hôm qua nữa
+- hôm qua bao nhiêu
+- vậy hôm qua
+- còn hôm qua thì sao
+- thế còn hôm qua
+- hôm qua sao
+- hôm qua thì bao nhiêu
+- và hôm qua
+- hôm qua nhiêu
+= =|170\.000
+- còn tuần này
+- tuần này thì sao
+- cả tuần thì sao
+- thế tuần này
+- tính cả tuần
+- tuần này nhiêu
+- còn cả tuần
+- còn tháng này
+- cả tháng thì sao
+- thế tháng này
+- tháng này nhiêu
+- tháng này tổng bao nhiêu
+= =|0 d|chua co
+- còn tháng trước
+- thế tháng trước
+## Hỏi nối theo nhóm
+@ đổ xăng 80k >> ăn trưa 50k >> hôm nay chi bao nhiêu
+= =|50\.000
+- riêng ăn uống
+- ăn uống thôi
+- chỉ ăn uống
+- ăn uống bao nhiêu
+- trong đó ăn uống bao nhiêu
+- ăn uống hết mấy
+- còn ăn uống
+= =|80\.000
+- xăng xe bao nhiêu
+- riêng xăng
+- đổ xăng hết bao nhiêu
+- đi lại thì sao
+- khoản nào lớn nhất
+- cái nào tốn nhất
+- lớn nhất là gì
+- khoản nào to nhất
+- nhiều nhất là khoản nào
+= =|xang.*trua|trua.*xang
+- liệt kê ra
+- chi tiết đi
+- gồm những gì
+- gồm khoản nào
+- cụ thể xem
+- xem từng khoản
+- kể ra xem
+## Duyệt bản nháp
+@ rau 15k, thịt 80k
+= S -15000 ~rau;S -80000 ~thit|
+- lưu đi
+- ok lưu
+- đúng rồi
+- chuẩn
+- ừ
+- ok
+- oke
+- lưu hết
+- lưu cả hai
+- ghi đi
+- ghi vào sổ đi
+- được rồi lưu đi
+- chốt
+- chốt luôn
+- đúng rồi lưu đi
+- xác nhận
+- đồng ý
+- yes
+- ừ đúng rồi
+- chuẩn rồi lưu nhé
+- ok ghi đi
+- lưu giúp mình
+- ghi hết đi
+- duyệt
+- vâng lưu đi
+= -|
+- thôi
+- hủy
+- không
+- bỏ đi
+- khỏi lưu
+- đừng lưu
+- thôi không ghi
+- hủy đi
+- sai rồi bỏ đi
+- không lưu
+## Bot hỏi thêm về tiền
+@ ăn trưa 50|an trua
+@ mua rau 50|rau
+= S -50000 ~{1}|
+- k
+- nghìn
+- ngàn
+- 50k
+- 50 nghìn
+- k nhé
+- nghìn đồng
+- là 50k
+- 50 ngàn
+@ Nam 200k|nam
+@ Hoa 200k|hoa
+= S -200000 ~{1}|
+- chi
+- tiền ra
+- mình chi
+- chi nhé
+- chi đó
+= S +200000 ~{1}|
+- thu
+- tiền vào
+- nhận được
+- thu nhé
+- tiền vào nhé
+## Đổi chủ đề rồi quay lại
+@ ăn trưa 50k >> nhắc mình mai 8h họp
+= S -55000 ~an trua;R 12-17 08:00 ~hop|?55\.000
+- ăn trưa 55k mới đúng
+- bữa trưa là 55k
+- khoản ăn trưa là 55k
+- sửa ăn trưa thành 55k
+- ăn trưa 55 nghìn cơ
+- tiền ăn trưa 55k chứ
+- cái ăn trưa sửa thành 55k
+- khoản 50k sửa thành 55k
+- khoản chi lúc nãy là 55k
+- ăn trưa hồi nãy 55k chứ
+= S -50000 ~an trua;R 12-17 09:00 ~hop|
+- dời họp sang 9h
+- họp 9h nhé
+- cái họp 9h
+- lịch họp đổi 9h
+- dời sang 9h
+- 9h nhé
+= =|50\.000
+- hôm nay chi bao nhiêu
+- ăn trưa hết bao nhiêu nhỉ
+@ nhắc mình mai 8h họp >> ăn trưa 50k
+= R 12-17 09:00 ~hop;S -50000 ~an trua|
+- dời họp sang 9h
+- họp 9h cơ
+- lịch mai đổi 9h
+- cái họp mai dời 9h
+- dời lịch sang 9h
+= R 12-17 08:00 ~hop;S -55000 ~an trua|?55\.000
+- 55k mới đúng
+- nhầm, 55k
+@ nhắc mình mai 8h họp >> cảm ơn nhé
+@ nhắc mình mai 8h họp >> ok
+@ nhắc mình mai 8h họp >> hôm nay thứ mấy
+= R 12-17 09:00 ~hop|
+- à 9h nhé
+- dời sang 9h
+- mà thôi đổi 9h đi
+- nhầm, 9h
+- cho lịch lúc nãy sang 9h
+- cái họp 9h mới đúng
+## Người vay trả bớt
+@ cho Nam vay 500k|nam
+@ Lan mượn mình 500k|lan
+@ Tú nợ tôi 500k|tu
+= D +300000 {1}|?300\.000|200\.000
+- nó trả 200k rồi
+- trả 200k rồi
+- nó vừa trả 200k
+- mới trả 200k
+- bạn ấy trả 200k
+- trả trước 200k
+- nó đưa lại 200k
+- vừa nhận lại 200k
+- nó chuyển 200k rồi
+- đã nhận 200k
+- nó ck 200k
+- nó gửi lại 200k
+- trả mình 200k rồi
+- thu lại được 200k
+- ổng trả 200k
+- cổ trả 200k rồi
+= - // =|?500\.000
+- nó trả hết rồi
+- trả đủ rồi
+- trả xong rồi
+- nó trả rồi
+- hết nợ rồi
+- trả hết rồi nhé
+- xong nợ rồi
+- nó thanh toán hết rồi
+- đã nhận đủ
+- trả lại hết rồi
+## Hỏi và sửa khoản nợ
+= =|500\.000
+- còn bao nhiêu
+- nó còn nợ bao nhiêu
+- còn thiếu bao nhiêu
+- còn nợ mấy
+- nó nợ mình bao nhiêu
+- nợ bao nhiêu nhỉ
+- còn nhiêu
+- tổng nó nợ bao nhiêu
+= D +700000 {1}|?700\.000
+- nó vay thêm 200k
+- mượn thêm 200k
+- vay thêm 200k nữa
+- thêm 200k nữa
+- nó mượn tiếp 200k
+- cho nó vay thêm 200k
+- lấy thêm 200k
+= D +400000 {1}|?400\.000
+- 400k mới đúng
+- nhầm 400k
+- sửa thành 400k
+- à 400k thôi
+- là 400k chứ
+= D +500000 {1};R 12-18 08:00 ~{1}|
+- thứ 6 nhắc mình đòi nó
+- thứ 6 nhắc đòi nhé
+- nhắc mình thứ 6 đòi tiền
+- thứ 6 nhắc mình hỏi nó
+= D +500000 {1};D +300000 hoa|
+- Hoa cũng vay 300k
+- Hoa nữa, 300k
+- còn Hoa 300k
+- Hoa thì 300k
+- Hoa mượn 300k
+- cả Hoa 300k nữa
+## Mình trả nợ
+@ tôi nợ Huy 500k|huy
+@ mình vay chị Mai 500k|mai
+= D -300000 {1}|?300\.000|200\.000
+- trả 200k rồi
+- mình trả 200k rồi
+- vừa trả 200k
+- đã trả 200k
+- trả bớt 200k
+- mới ck trả 200k
+- gửi trả 200k rồi
+= - // =|?500\.000
+- trả hết rồi
+- trả xong rồi
+- mình trả đủ rồi
+- hết nợ rồi
+= =|500\.000
+- còn nợ bao nhiêu
+- còn phải trả bao nhiêu
+- mình còn thiếu nhiêu
+## Ghi chú vừa lưu
+@ lưu mã cửa nhà là 4321|4321
+@ lưu biển số xe 29A 12345|29a 12345
+@ ghi: chìa khóa để ngăn kéo bàn làm việc|ngan keo
+= =|{1}
+- cái đó là gì nhỉ
+- vừa lưu gì đấy
+- đọc lại cái vừa lưu
+- mình vừa ghi gì
+- xem lại ghi chú vừa rồi
+- gửi lại cái vừa lưu
+- ghi chú mới nhất
+- xem cái vừa lưu
+- cái vừa ghi là gì
+- vừa rồi lưu gì nhỉ
+= =|xac nhan|muon xoa
+- xóa ghi chú đó
+- xóa cái vừa lưu
+- xóa ghi chú vừa rồi
+- bỏ ghi chú này đi
+- xóa note đó
+- không cần lưu nữa
+- xóa cái đó đi
+- hủy ghi chú vừa lưu
+- thôi xóa đi
+- gỡ ghi chú này
+@ lưu mã cửa nhà là 4321
+@ ghi: mã két sắt 4321
+= N ~8765|
+- sửa thành 8765
+- đổi lại 8765
+- nhầm, 8765 mới đúng
+- sửa cái đó thành 8765
+- là 8765 chứ
+- cập nhật thành 8765
+- đổi thành 8765
+- à 8765
+- không phải, 8765
+- sửa lại là 8765
+= N ~het han thang 6|
+- thêm là hết hạn tháng 6
+- ghi thêm hết hạn tháng 6
+- bổ sung hết hạn tháng 6
+- thêm vào đó hết hạn tháng 6
+- note thêm hết hạn tháng 6
+## Thời tiết, tin tức nối tiếp
+@ mai thời tiết thế nào
+= =|18/12
+- còn ngày kia
+- ngày kia thì sao
+- thế ngày kia
+- ngày mốt thì sao
+- mốt thì sao
+- thế còn ngày kia
+- ngày kia sao
+= =|19/12
+- còn cuối tuần
+- cuối tuần thì sao
+- thế cuối tuần
+- cuối tuần sao nhỉ
+= =|bay gio 16
+- còn hôm nay
+- hôm nay thì sao
+- thế nay
+= =|21/12
+- còn thứ 2
+- thứ 2 thì sao
+- cả tuần thì sao
+= =|da lat.*17/12
+- Đà Lạt thì sao
+- còn Đà Lạt
+- ở Đà Lạt thì sao
+- thế Đà Lạt
+- Đà Lạt sao
+- trong Đà Lạt thế nào
+- còn ở Đà Lạt
+@ mai Đà Lạt có mưa không
+= =|da lat.*18/12
+- ở đó ngày kia thì sao
+- còn ngày kia
+- ngày kia ở đấy thế nào
+@ có tin gì mới
+= =|tin
+- còn tin thể thao
+- tin thể thao thì sao
+- thể thao có gì
+## Ngân sách, chuyến đi
+@ đặt ngân sách ăn uống 3tr >> đồng ý
+= B an uong 4000000|?4\.000\.000
+- tăng lên 4tr
+- cho lên 4tr
+- 4tr đi
+- nâng 4tr
+- đổi thành 4tr
+- sửa thành 4tr
+- à 4tr
+- 4 triệu mới đúng
+- ít quá, 4tr nhé
+= =|3\.000\.000
+- còn bao nhiêu
+- còn được tiêu bao nhiêu
+- xài hết mấy rồi
+- còn lại nhiêu
+= B an uong 3000000;B mua sam 1000000|?mua sam.*1\.000\.000
+- mua sắm 1tr nữa
+- còn mua sắm 1tr
+- mua sắm thì 1tr
+@ bắt đầu chuyến Đà Lạt >> vé xe 300k >> khách sạn 800k
+= =|1\.100\.000
+- tổng bao nhiêu
+- hết bao nhiêu rồi
+- tổng chuyến này
+- chuyến này hết nhiêu
+- nãy giờ hết bao nhiêu
+= S -300000 ~ve xe;S -800000 ~khach san|da ket thuc
+- về rồi, kết thúc nhé
+- xong chuyến rồi
+- kết thúc chuyến
+- đóng chuyến này
+- hết chuyến rồi
+## Hai việc trong một câu
++ ăn sáng 35k, nhắc mình 5h chiều đón con|S -35000 ~an sang;R 12-16 17:00 ~don con|
++ nhắc mình 5h chiều đón con, ăn sáng 35k|S -35000 ~an sang;R 12-16 17:00 ~don con|
++ ăn trưa 50k và nhắc mình 3h họp|S -50000 ~an trua;R 12-16 15:00 ~hop|
++ đổ xăng 80k rồi, mai 8h nhắc mình nộp hồ sơ|S -80000 ~xang;R 12-17 08:00 ~nop ho so|
++ mua thuốc 120k, tối 9h nhắc uống thuốc|S -120000 ~thuoc;R 12-16 21:00 ~uong thuoc|
++ nhắc mình mai 8h họp và 10h đi khám|R 12-17 08:00 ~hop;R 12-17 10:00 ~kham|
++ nhắc tôi thứ 6 9h họp, 14h gặp khách|R 12-18 09:00 ~hop;R 12-18 14:00 ~gap khach|
++ mai 7h nhắc uống thuốc với 8h nhắc đi làm|R 12-17 07:00 ~uong thuoc;R 12-17 08:00 ~di lam|
++ nhắc mình 3h chiều gọi khách và 5h chiều đón con|R 12-16 15:00 ~goi khach;R 12-16 17:00 ~don con|
++ nhắc mình mai 8h họp, thứ 6 9h đi khám|R 12-17 08:00 ~hop;R 12-18 09:00 ~kham|
++ lưu mã cửa 4321, mai 9h nhắc mình đổi mã|N ~4321;R 12-17 09:00 ~doi ma|
++ ghi: xe để hầm B2, nhắc mình 5h chiều lấy xe|N ~ham b2;R 12-16 17:00 ~lay xe|
++ cho Nam vay 200k, thứ 6 nhắc mình đòi|D +200000 nam;R 12-18 08:00 ~doi|
++ Lan trả lương 5tr rồi, mai 9h nhắc mình gửi hóa đơn|S +5000000;R 12-17 09:00 ~gui hoa don|?5\.000\.000
++ ăn phở 45k, chiều nhắc mình mua sữa lúc 5h|S -45000 ~pho;R 12-16 17:00 ~mua sua|
++ trưa ăn cơm 40k nhé, còn 2h nhắc mình họp|S -40000 ~com;R 12-16 14:00 ~hop|
++ cà phê 30k. nhắc mình 11h gọi mẹ|S -30000 ~ca phe;R 12-16 11:00 ~goi me|
++ nhắc mình 11h gọi mẹ. cà phê 30k|S -30000 ~ca phe;R 12-16 11:00 ~goi me|
++ nay chi bao nhiêu rồi, mai có lịch gì không|=|chi 0 d.*17/12|17/12.*chi 0 d
++ mai có mưa không, mai có lịch gì không|=|mua.*lich|lich.*mua
++ ăn sáng 30k, hôm nay chi bao nhiêu rồi|S -30000 ~an sang|30\.000.*tong chi 30\.000
++ mua áo 300k, tháng này tiêu bao nhiêu rồi|S -300000 ~ao|300\.000.*tong chi 300\.000
++ nhắc mình 20h tối nay học bài, sáng mai 6h dậy|R 12-16 20:00 ~hoc bai;R 12-17 06:00 ~day|
++ nhắc mình 11h họp xong thì 12h ăn trưa với khách|R 12-16 11:00 ~hop;R 12-16 12:00 ~an trua|?moi gio mot cau
++ grab 45k, nhắc 6h tối tập gym|S -45000 ~grab;R 12-16 18:00 ~tap gym|
++ đóng tiền điện 500k rồi, ngày 20 nhắc đóng tiền nước|S -500000 ~tien dien;R 12-20 08:00 ~tien nuoc|
++ tôi nợ Huy 300k, thứ 7 nhắc mình trả|D -300000 huy;R 12-19 08:00 ~tra|
++ lưu số thợ điện 0900000001, nhắc mình 4h chiều gọi thợ|N ~0900000001;R 12-16 16:00 ~goi tho|
+## Câu nói thêm, không được đổi lịch
+@ nhắc mình mai 8h họp nhóm
+@ nhắc tôi thứ 6 9h đi khám răng
+@ mỗi ngày 6h sáng nhắc tập thể dục
+= =|
+- sớm thế nhỉ
+- trời mưa to quá
+- chán ghê
+- mấy giờ rồi
+- hôm nay thứ mấy
+- đói quá
+- đang ăn cơm
+- mai trời lạnh không
+- kể chuyện cười đi
+- bạn giỏi quá
+- ừ biết rồi
+- thế à
+- hihi
+- để xem
+- chắc đi được
+- không biết có kịp không
+- dậy nổi không ta
+- hồi hộp ghê
+- ok bạn
+- mọi người đi hết chưa
+- hôm qua mình dậy 9h
+- hôm qua họp tới 9h tối
+- bình thường 9h mới tới chỗ làm
+- sếp hay đến trễ 30 phút
+- hôm trước đợi nửa tiếng
+- 10h rồi mà chưa ăn sáng
+- tối qua thức tới 2h
+- quán đó mở cửa lúc 9h
+- phim dài 2 tiếng
+- xe chạy mất 30 phút
+## Câu nói thêm, không được đổi khoản chi
+@ ăn trưa 50k
+@ đổ xăng 50k
+@ mua rau 50k
+= =|
+- đắt thế nhỉ
+- 50k là rẻ rồi
+- quán đó ngon
+- lần sau khỏi đi
+- xong buồn ngủ quá
+- trước đây có 40k
+- hàng xóm bảo 60k cơ
+- chỗ khác 60k
+- hồi trước 45k thôi
+- nghe nói sắp lên 60k
+- ở kia bán 60k
+- bạn mình mua có 40k
+- người ta lấy 60k
+- giá niêm yết 60k
+- 60k thì mình không mua
+- nếu 60k thì đắt
+- mai chắc lên 60k
+- ai lại lấy 60k
+- vẫn rẻ hơn hôm qua
+- đáng tiền mà
+## Câu nói thêm, không được đổi khoản nợ
+@ cho Nam vay 500k
+@ Lan mượn mình 500k
+= =|
+- nó hứa mai trả
+- chưa trả đâu
+- nó bảo tuần sau trả 200k
+- không biết bao giờ trả
+- khất hoài
+- mai nó trả 200k
+- nó định trả 200k
+- nó chưa trả 200k đâu
+- chắc cuối tháng mới trả
+- nó nói sẽ trả hết
+- hy vọng nó trả
+- không đòi được 200k
+## Chưa rõ thì đưa lựa chọn
++ Nam 200k >> 1|S -200000 ~nam|
++ Nam 200k >> 2|S +200000 ~nam|
++ Hoa 200k >> 3|D +200000 hoa|
++ Hoa 200k >> 4|D -200000 hoa|
++ Nam 200k >> cái đầu|S -200000 ~nam|
++ Nam 200k >> số 2|S +200000 ~nam|
++ Hoa 200k >> cái thứ ba|D +200000 hoa|
++ Nam 200k >> không phải cái nào|-|
++ Nam 200k >> 9|=|1.*4|khong co lua chon
++ nhắc mình đi khám mắt >> 1|R 12-16 10:30 ~kham mat|
++ nhắc mình đi khám mắt >> 2|R 12-16 20:00 ~kham mat|
++ nhắc mình đi khám mắt >> 3|R 12-17 08:00 ~kham mat|
++ nhắc mình đi khám mắt >> cái cuối|R 12-17 08:00 ~kham mat|
++ ăn trưa 50 >> 1|S -50000 ~an trua|
++ hôm trước mua áo 300k >> 1|S -300000 12-15 ~ao|
++ hôm trước mua áo 300k >> 2|S -300000 12-14 ~ao|
++ cuối tuần trước đi chơi hết 500k >> 1|S -500000 12-12 ~di choi|
++ cuối tuần trước đi chơi hết 500k >> 2|S -500000 12-13 ~di choi|
++ nhắc mình mai 8h họp nhóm >> nhắc mình mai 14h họp khách >> dời họp sang 16h >> 2|R 12-17 08:00 ~hop nhom;R 12-17 16:00 ~hop khach|
++ nhắc mình mai 8h họp nhóm >> nhắc mình mai 14h họp khách >> dời họp sang 16h >> 1|R 12-17 16:00 ~hop nhom;R 12-17 14:00 ~hop khach|
++ nhắc mình mai 8h họp nhóm >> nhắc mình mai 14h họp khách >> hủy họp >> 2|=|hop khach.*(?:xac nhan|muon huy)
++ gặp anh Tuấn >> 1|=|luc nao
++ gặp anh Tuấn >> 1 >> mai 9h|R 12-17 09:00 ~gap anh tuan|
++ gặp anh Tuấn >> 1 >> 3|R 12-17 08:00 ~gap anh tuan|
++ gặp anh Tuấn >> 2|N ~gap anh tuan|
++ chìa khóa tủ ở nhà nội >> 2|N ~chia khoa tu|
++ nhắc tôi 11h uống thuốc >> ~11:00 >> chưa xong >> 1|R 12-16 11:10 ~uong thuoc|
++ nhắc tôi 11h uống thuốc >> ~11:00 >> chưa xong >> 2|R 12-16 12:00 ~uong thuoc|
++ nhắc tôi 11h uống thuốc >> ~11:00 >> chưa xong >> 3|R 12-17 11:00 ~uong thuoc|
++ rau củ linh tinh >> thôi|-|
+## Dời giờ buổi tối
+@ tối nay 8h nhắc mình gọi cho mẹ|12-16|goi cho me
+@ 8h tối mai nhắc tôi xem phim|12-17|xem phim
+@ nhắc mình 20h thứ 6 học bài|12-18|hoc bai
+= R {1} 21:00 ~{2}|
+- 9h đi
+- dời sang 9h
+- à 9h tối
+- lùi 1 tiếng
+- trễ hơn 1 tiếng
+- 21h nhé
+- đổi thành 9 giờ tối
+- muộn hơn một tiếng
+- cho sang 21h
+- 9h tối mới đúng
+- lùi một tiếng giúp mình
+- 8h bận, 9h nha
+= R {1} 19:00 ~{2}|
+- sớm hơn 1 tiếng
+- 7h thôi
+- đẩy lên 1 tiếng
+- 7h tối nhé
+- 19h đi
+- đổi lại 7 giờ
+- cho sớm một tiếng
+- 7h mới đúng
+= R {1} 20:15 ~{2}|
+- lùi 15 phút
+- 8h15 nhé
+- trễ 15p
+- thêm 15 phút
+- 8 giờ 15 đi
+- dời 15 phút
+= R {1} 22:00 ~{2}|
+- lùi 2 tiếng
+- trễ 2 tiếng
+- 10h tối đi
+- lùi hẳn 2 tiếng nhé
+## Dời sang hôm khác
+@ nhắc mình mai 8h họp nhóm|hop nhom
+@ mai 8h nhắc tui nộp hồ sơ nha|nop ho so
+= R 12-18 08:00 ~{1}|
+- để mốt đi
+- dời sang ngày kia
+- sang mốt nhé
+- lùi 1 ngày
+- trễ một ngày
+- chuyển qua thứ 6
+- mốt mới đúng
+- hoãn 1 ngày
+- không phải mai, mốt cơ
+- lùi thêm một ngày
+- mai bận, để mốt
+= R 12-24 08:00 ~{1}|
+- tuần sau đi
+- dời sang tuần sau
+- lùi 1 tuần
+- hoãn một tuần
+- để tuần sau cùng giờ
+- chuyển sang tuần tới
+= R 12-16 20:00 ~{1}|
+- đổi sang 8h tối nay
+- tối nay 8h luôn đi
+- chuyển sang tối nay 8h
+- 8h tối nay nhé
+= R 12-19 08:00 ~{1}|
+- cuối tuần đi
+- để thứ 7
+- dời sang thứ bảy
+- lùi 2 ngày
+- thứ 7 cơ
+## Sửa tiền triệu
+@ mua điện thoại 5tr|dien thoai
+@ đóng học phí 5 triệu|hoc phi
+@ sửa xe hết 5 củ|sua xe
+= S -5500000 ~{1}|?5\.500\.000
+- 5tr5 mới đúng
+- à 5tr5
+- 5 triệu rưỡi cơ
+- nhầm, 5tr5
+- 5 củ rưỡi
+- sửa thành 5tr5
+- 5,5 triệu mới đúng
+- thêm 500k nữa
+- cộng thêm 500k
+- 5 triệu 5 nhé
+- không phải 5tr, 5tr5
+- đúng ra là 5 triệu 500
+- chính xác là 5.500.000
+- hết 5tr5 mới đúng
+- năm triệu rưỡi mới đúng
+= S -500000 ~{1}|?500\.000
+- 500k thôi
+- nhầm, 500k
+- thừa số 0 rồi, 500k
+- à 500 nghìn
+- 500k chứ không phải 5tr
+## Sửa khoản thu
+@ lương về 15tr|luong
+@ được thưởng 15tr|thuong
+@ bán xe được 15tr|xe
+= S +16000000 ~{1}|?16\.000\.000
+- 16tr mới đúng
+- à 16tr
+- nhầm, 16tr
+- 16 triệu cơ
+- sửa thành 16tr
+- 16 củ
+- thêm 1tr nữa
+- là 16tr nhé
+= S +15000000 12-15 ~{1}|?15/12
+- hôm qua cơ
+- nhận hôm qua
+- từ hôm qua rồi
+= =|xac nhan|dong y
+- xóa đi
+- ghi nhầm, bỏ đi
+- khoản này không phải của mình, xóa đi
+## Sửa một món vừa lưu
+@ rau 15k, thịt 80k >> lưu đi
+= S -15000 ~rau;S -85000 ~thit|?85\.000
+- thịt 85k
+- thịt 85 mới đúng
+- à thịt 85k
+- sửa thịt thành 85k
+- thịt là 85k
+- món thịt 85k chứ
+- cái thịt 85k nhé
+- quên, thịt 85k
+- nhầm thịt 85k
+- tiền thịt 85 nghìn
+= S -20000 ~rau;S -80000 ~thit|?20\.000
+- rau 20k
+- rau 20 chứ
+- khoản rau 20k mới đúng
+- sửa rau lại 20k
+= =|80\.000.*(?:xac nhan|dong y)
+- xóa thịt đi
+- bỏ khoản thịt
+- xóa món thịt
+- thịt không mua nữa, xóa đi
+= S -15000 ~rau;S -80000 ~thit;S -35000 ~trung|?35\.000
+- thêm trứng 35k
+- trứng 35k nữa
+- quên trứng 35k
+- còn trứng 35k
+= S -15000 12-15 ~rau;S -80000 12-15 ~thit|?ca 2 khoan
+- cả hai là hôm qua
+- cái này là hôm qua
+- cả 2 khoản hôm qua nhé
+## Sửa bản nháp trước khi lưu
+@ rau 15k, thịt 80k
+= -|85\.000
+- thịt 85k
+- thịt 85 thôi
+- à thịt 85k
+- sửa thịt thành 85k
+- thịt là 85k mới đúng
+- dòng 2 là 85k
+- sửa dòng 2 thành 85k
+- cái thứ hai 85k
+= -|35\.000
+- thêm trứng 35k
+- trứng 35k nữa
+- quên trứng 35k
+= -|15\.000
+- bỏ thịt ra
+- xóa dòng 2
+- không có thịt
+## Hỏi lịch nối tiếp
+@ nhắc mình mai 8h họp >> nhắc mình thứ 6 14h đi khám >> nhắc mình thứ 2 9h gặp khách >> mai có lịch gì
+= =|kham
+- còn thứ 6
+- thứ 6 thì sao
+- thế thứ 6
+- ngày kia thì sao
+- còn mốt
+- thứ 6 có gì không
+- vậy thứ 6
+- thứ sáu sao
+- còn ngày kia
+- mốt thì sao
+= =|gap khach
+- còn thứ 2
+- thứ 2 thì sao
+- tuần sau thì sao
+- còn tuần sau
+- thế tuần sau
+- tuần sau có gì
+= =|hop.*kham
+- tuần này thì sao
+- còn tuần này
+- cả tuần thì sao
+- cả tuần này có gì
+= =|chua co
+- còn thứ 7
+- thứ 7 thì sao
+- cuối tuần thì sao
+- còn hôm nay
+- hôm nay thì sao
+- tối mai thì sao
+- chiều mai thì sao
+- còn chiều
+## Chia tiền rồi đòi
+@ mình trả 600k ăn lẩu chia đều với Nam, Lan >> đồng ý
+= =|?200\.000.*nam|nam.*200\.000
+- Nam trả rồi
+- Nam đưa rồi nhé
+- Nam trả đủ rồi
+- Nam chuyển khoản rồi
+- Nam thanh toán rồi
+= S -200000;D +200000 nam;D +100000 lan|?100\.000
+- Lan trả 100k
+- Lan mới trả 100k
+- Lan đưa trước 100k
+- Lan ck 100k rồi
+= =|nam.*lan|lan.*nam
+- ai chưa trả
+- còn ai chưa trả
+- ai nợ mình
+- còn những ai
+- mọi người còn nợ bao nhiêu
+= =|400\.000
+- tổng nợ bao nhiêu
+- còn phải thu bao nhiêu
+- tổng cộng họ nợ mình bao nhiêu
+## Hai ghi chú, hỏi lại
+@ lưu mã cửa nhà là 4321 >> lưu mã két là 8765
+= =|4321
+- mã cửa nhà là gì
+- mã cửa nhà nhỉ
+- cho xin mã cửa nhà
+- mã cửa nhà bao nhiêu
+- còn mã cửa nhà
+= =|8765
+- mã két là gì
+- mã két nhỉ
+- cái vừa lưu là gì
+- còn mã két
+- mã két bao nhiêu
+= N ~4321;N ~9999|
+- sửa mã két thành 9999
+- mã két đổi thành 9999 rồi
+- mã két giờ là 9999
+- cập nhật mã két 9999
+- cái vừa lưu sửa thành 9999
+## Người thân
+@ vợ mình sinh ngày 8/3
+= =|8/3|08/03|82 ngay
+- sinh nhật vợ ngày nào
+- vợ mình sinh nhật khi nào
+- bao lâu nữa tới sinh nhật vợ
+- sinh nhật vợ là hôm nào nhỉ
+- ngày sinh của vợ
+@ con gái tên Bống, thích màu hồng
+= =|hong|bong
+- con gái thích màu gì
+- Bống thích gì
+- con gái tên gì
+- con gái mình tên là gì nhỉ
+- bé Bống thích màu gì
+## Dự án nối tiếp
+@ tạo dự án website gồm thiết kế, lập trình, kiểm thử
+= =|thiet ke.*(?:xac nhan|dong y|xong)
+- xong thiết kế rồi
+- thiết kế xong rồi
+- làm xong thiết kế
+- việc đầu tiên xong rồi
+- việc 1 xong
+- hoàn thành thiết kế
+= =|thiet ke.*lap trinh.*kiem thu
+- còn việc gì
+- còn gì nữa
+- có những việc gì
+- xem danh sách việc
+- tới đâu rồi
+- tiến độ sao rồi
+- dự án website tới đâu rồi
+- gồm những việc gì
+= P PROJECT ~website;P TASK ~thiet ke;P TASK ~lap trinh;P TASK ~kiem thu;P TASK ~viet noi dung|
+- thêm việc viết nội dung
+- thêm viết nội dung
+- còn viết nội dung nữa
+- thêm cả viết nội dung
+- bổ sung việc viết nội dung
+- quên, thêm viết nội dung
+## Thói quen nối tiếp
+@ tạo thói quen tập plank
+@ theo dõi thói quen tập plank
+= P HABIT ~tap plank|chuoi 1 ngay|hom nay da xong
+- nay tập plank rồi
+- hôm nay tập plank rồi
+- tập plank xong rồi
+- nay đã tập plank
+- vừa tập plank xong
+- hôm nay làm rồi
+- nay xong rồi
+- đánh dấu hôm nay
+= =|0 ngay
+- tập plank được mấy ngày rồi
+- được mấy ngày rồi
+- chuỗi bao nhiêu ngày
+- mấy ngày liên tiếp rồi
+## Đang chờ xác nhận xóa
+@ ăn trưa 50k >> xóa khoản vừa rồi
+= -|
+- ừ
+- ừ xóa đi
+- xóa đi
+- đồng ý
+- ok xóa
+- đúng rồi xóa đi
+- xác nhận
+- chắc chắn
+- ok
+- xóa luôn
+= S -50000 ~an trua|
+- thôi
+- không
+- thôi giữ lại
+- đừng xóa
+- khoan đã
+- hủy
+- thôi để đó
+- nhầm, đừng xóa
+@ nhắc mình mai 8h họp >> hủy lịch họp
+= -|
+- ừ hủy đi
+- ok hủy
+- xác nhận xóa
+- hủy luôn đi
+= =|xac nhan xoa
+- ừ
+- đồng ý
+- đúng rồi
+- chắc chắn
+= R 12-17 08:00 ~hop|
+- thôi
+- không
+- thôi giữ lại
+- đừng hủy
+- để đó đi
+- khoan, để đó
+## Gõ không dấu
+@ nhac minh mai 8h hop nhom|hop nhom
+@ nhac toi mai 8h di kham rang|di kham rang
+= R 12-17 09:00 ~{1}|
+- doi sang 9h
+- 9h nhe
+- nham, 9h
+- chuyen qua 9h di
+- lui 1 tieng
+- a 9h moi dung
+- doi thanh 9h giup minh
+= R 12-17 08:30 ~{1}|
+- lui nua tieng
+- 8 ruoi nhe
+- tre hon 30 phut
+= R 12-18 08:00 ~{1}|
+- doi sang thu 6
+- thu 6 co
+- lui 1 ngay
+- de thu 6 di
+= =|xac nhan xoa|muon huy
+- huy di
+- xoa lich nay
+- thoi khoi nhac
+- bo lich do di
+- khong can nua
+= R 12-17 08:00 ~{1} ^15|
+- nhac truoc 15 phut
+- bao truoc 15p nhe
+@ an trua 50k|an trua
+@ do xang 50k|xang
+= S -60000 ~{1}|?60\.000
+- 60k moi dung
+- nham 60k
+- sua thanh 60k
+- a 60k
+- khong phai 50k, 60k
+- 60k co
+- ghi nham, 60k
+= S -50000 12-15 ~{1}|?15/12
+- hom qua co
+- cai nay hom qua
+- la hom qua nhe
+= =|xac nhan|dong y
+- xoa di
+- xoa khoan nay
+- ghi nham xoa di
+- huy khoan vua ghi
+= =|50\.000
+- hom nay het bao nhieu
+- tong cong bao nhieu
+- nay xai nhieu roi
+@ cho Nam vay 500k|nam
+= D +300000 {1}|?300\.000|200\.000
+- no tra 200k roi
+- moi tra 200k
+- tra 200k roi
+= =|500\.000
+- con bao nhieu
+- no con no bao nhieu
+@ rau 15k, thit 80k
+= S -15000 ~rau;S -80000 ~thit|
+- luu di
+- ok luu
+- dung roi
+- ghi di
+- chot
+## Viết tắt, teencode
+@ nhắc mình mai 8h họp nhóm|hop nhom
+@ nhắc t mai 8h nộp bài|nop bai
+= R 12-17 09:00 ~{1}|
+- dời qa 9h nha
+- 9h ik
+- 9h nka
+- đổi 9h dùm vs
+- chuyển 9h nhá
+- 9h nhoa
+- cho 9h ik b
+- nhầm 9h ms đúng
+= =|xac nhan xoa|muon huy
+- hủy ik
+- k cần nx
+- xóa dùm t vs
+- thôi bỏ ik
+- hủy nka
+- ko cần nhắc nữa
+@ ăn trưa 50k|an trua
+@ trà sữa 50k|tra sua
+= S -60000 ~{1}|?60\.000
+- 60k ms đúng
+- nhầm 60k nha
+- 60k cơ mà
+- sửa 60k dùm t
+- 60k ạ
+= S -50000 12-15 ~{1}|?15/12
+- hqua cơ
+- hôm wa nha
+- h.qua ms đúng
+= =|50\.000
+- nay hết bn r
+- hnay bn
+- nay xài bn rồi
+- tổng bn
+- hết bnh rồi
+@ rau 15k, thịt 80k
+= S -15000 ~rau;S -80000 ~thit|
+- oki lưu nha
+- okla
+- okie bạn
+- uh lưu ik
+- đr
+- chuẩn lun
+- ok nha
+- lưu lun đi
+## Tiếng địa phương
+@ nhắc tui mai 8h họp tổ|hop to
+@ mai 8h nhớ nhắc tui đi chợ nghen|di cho
+= R 12-17 09:00 ~{1}|
+- dời qua 9h nghen
+- 9h nha má
+- cho qua 9h hen
+- 9h hỉ
+- để 9h đi hè
+- dời dùm tui qua 9h nghen
+- 9h mới trúng
+= =|xac nhan xoa|muon huy
+- thôi khỏi nghen
+- bỏ đi nghen
+- hông cần nữa đâu
+- khỏi nhắc nghen
+- thôi dẹp đi nghen
+@ ăn sáng 50k|an sang
+@ đi chợ 50k|cho
+= S -60000 ~{1}|?60\.000
+- 60 ngàn mới trúng
+- lộn, 60 ngàn
+- 60 ngàn lận
+- 60k lận
+- ghi lộn rồi, 60 ngàn nghen
+= =|50\.000
+- bữa ni hết mấy rồi
+- nay xài hết nhiêu rồi hen
+- bữa nay hết nhiêu rồi
+- hết mấy rồi hè
+- chừ hết bao nhiêu rồi
+@ cho thằng Nam mượn 500 ngàn|nam
+= D +300000 {1}|?300\.000|200\.000
+- nó trả 200 ngàn rồi nghen
+- hắn trả 200 ngàn rồi
+- nó mới đưa 200 ngàn
+= =|500\.000
+- nó còn thiếu nhiêu hen
+- còn thiếu mấy hè
+## Kiểu nói miệng
+@ nhắc tôi tám giờ sáng mai họp nhóm|hop nhom
+@ nhắc mình mai tám giờ đi khám|di kham
+= R 12-17 09:00 ~{1}|
+- ờ dời sang chín giờ
+- à ừm chín giờ nhé
+- chín giờ sáng đi
+- thôi để chín giờ
+- đổi lại thành chín giờ giúp mình
+- à quên chín giờ mới đúng
+= R 12-17 08:30 ~{1}|
+- tám giờ rưỡi đi
+- lùi ba mươi phút
+- tám rưỡi nhé
+= R 12-17 10:15 ~{1}|
+- mười giờ mười lăm nhé
+- đổi thành mười giờ mười lăm phút
+@ ăn trưa năm mươi nghìn|an trua
+@ đổ xăng năm chục nghìn|xang
+= S -65000 ~{1}|?65\.000
+- à sáu mươi lăm nghìn
+- sáu lăm nghìn mới đúng
+- nhầm, sáu mươi lăm nghìn
+- sửa thành sáu lăm nghìn
+- không phải, sáu mươi lăm nghìn cơ
+@ cho Nam vay năm trăm nghìn|nam
+= D +300000 {1}|?300\.000|200\.000
+- nó trả hai trăm nghìn rồi
+- vừa trả hai trăm nghìn
+- trả hai trăm rồi
+## Nói thêm mà không đổi gì
+@ nhắc mình mai 8h họp nhóm
+@ ăn trưa 50k
+@ lưu mã cửa nhà là 4321
+@ cho Nam vay 500k
+= =|
+- tuyệt vời
+- hay quá
+- ghê ha
+- nhanh thế
+- bạn thông minh đấy
+- haha
+- ờ
+- à ừ
+- hmm
+- mình đang đi đường
+- chờ mình tí
+- lát nói tiếp
+- sao cũng được
+- không sao
+- đợi chút
+- mình hỏi chút
+- bạn khỏe không
+- chúc ngủ ngon
+- hôm nay vui ghê
+- tối qua mưa to
+- con mình bị sốt
+- nhà hết gạo rồi
+- máy sắp hết pin
+- đang kẹt xe
+- ai gọi mình thế
+- sao lại thế
+- thật không
+- vậy hả
+- ừm để nghĩ đã
+- mệt quá đi mất
+- hôm qua mất ngủ
+- nắng gắt thật
+- cà phê ở đây ngon
+- mai chắc mưa
+- xe hỏng rồi
+- đang họp
+- gọi lại sau nhé
+- chưa ăn gì
+- phim hay lắm
+- mới dậy
+## Chưa rõ, chọn lại
++ Lan 300k >> 1|S -300000 ~lan|
++ Lan 300k >> 2|S +300000 ~lan|
++ Lan 300k >> 3|D +300000 lan|
++ Lan 300k >> 4|D -300000 lan|
++ Tú 1tr >> một|S -1000000 ~tu|
++ Tú 1tr >> chọn 2|S +1000000 ~tu|
++ Tú 1tr >> cái số 3|D +1000000 tu|
++ Tú 1tr >> số bốn|D -1000000 tu|
++ Tú 1tr >> lựa chọn 1|S -1000000 ~tu|
++ Tú 1tr >> thôi|-|
++ Tú 1tr >> ăn trưa 50k|S -50000 ~an trua|
++ nhắc mình gửi xe >> cái giữa|R 12-16 20:00 ~gui xe|
++ nhắc mình gửi xe >> cái đầu tiên|R 12-16 10:30 ~gui xe|
++ nhắc mình gửi xe >> mai 9h|R 12-17 09:00 ~gui xe|
++ mua rau 30 >> 1|S -30000 ~rau|
++ bữa trước ăn lẩu 400k >> 1|S -400000 12-15 ~lau|
++ bữa trước ăn lẩu 400k >> 10/12|S -400000 12-10 ~lau|
++ bữa trước ăn lẩu 400k >> 2|S -400000 12-14 ~lau|
++ bữa trước ăn lẩu 400k >> hôm qua|S -400000 12-15 ~lau|
++ nhắc mình mai 8h họp nhóm >> nhắc mình mai 14h họp khách >> dời họp sang 16h >> cái thứ hai|R 12-17 08:00 ~hop nhom;R 12-17 16:00 ~hop khach|
++ nhắc mình mai 8h họp nhóm >> nhắc mình mai 14h họp khách >> dời họp sang 16h >> họp khách|R 12-17 08:00 ~hop nhom;R 12-17 16:00 ~hop khach|
++ nhắc mình mai 8h họp nhóm >> nhắc mình mai 14h họp khách >> dời họp sang 16h >> thôi|R 12-17 08:00 ~hop nhom;R 12-17 14:00 ~hop khach|
++ sửa ống nước nhà tắm >> 1 >> chiều mai 3h|R 12-17 15:00 ~sua ong nuoc|
++ sửa ống nước nhà tắm >> 2|N ~ong nuoc|
++ gia hạn thẻ thư viện >> 1 >> 2|R 12-16 20:00 ~gia han the|
++ gia hạn thẻ thư viện >> cái thứ hai|N ~gia han the|
++ gia hạn thẻ thư viện >> thứ 6 9h|R 12-18 09:00 ~gia han the|
++ gia hạn thẻ thư viện >> kệ đi|-|
++ nhắc tôi 11h uống thuốc >> ~11:00 >> chưa >> cái đầu|R 12-16 11:10 ~uong thuoc|
++ nhắc tôi 11h uống thuốc >> ~11:00 >> chưa làm được >> 1 tiếng nữa|R 12-16 12:00 ~uong thuoc|
+## Lịch theo thứ, âm lịch, bản tin, ví
+@ nhắc rằm hàng tháng 7h sáng thắp hương|thap huong
+= R 12-23 06:00 ~{1} /LUNAR 15 0 06:00|
+- đổi sang 6h
+- 6h sáng đi
+- sớm hơn 1 tiếng
+@ nhắc mình thứ 2 4 6 18h tập gym|tap gym
+= R 12-16 19:00 ~{1} /WEEKLY MO,WE,FR 19:00|
+- đổi sang 19h
+- lùi 1 tiếng
+- 7h tối nhé
+- trễ hơn 1 tiếng
+= R 12-16 18:00 ~{1} /WEEKLY MO,WE 18:00;R 12-18 17:00 ~{1} /WEEKLY FR 17:00|
+- riêng thứ 6 17h
+- thứ 6 thì 5h chiều
+- riêng thứ 6 đổi 17h nhé
+= R 12-16 18:00 ~{1} /WEEKLY MO,WE,FR,SU 18:00|
+- thêm chủ nhật nữa
+- cả chủ nhật nữa
+- thêm ngày chủ nhật
+= R 12-16 18:00 ~{1} /WEEKLY MO,WE 18:00|
+- bỏ thứ 6 ra
+- thứ 6 khỏi nhé
+- trừ thứ 6
+@ bật bản tin sáng 7h
+= G 06:30-21:00|
+- đổi sang 6h30
+- 6 rưỡi nhé
+- sớm hơn 30 phút
+= -|
+- thôi tắt đi
+@ tạo ví MoMo 500k >> đồng ý >> tạo ví tiền mặt 200k >> đồng ý
+= W momo 400000;W tien mat 300000|?100\.000
+- chuyển 100k từ MoMo sang tiền mặt
+- rút 100k từ momo ra tiền mặt
+- MoMo chuyển 100k qua tiền mặt
+= =|500\.000
+- MoMo còn bao nhiêu
+- ví momo còn nhiêu
+- còn MoMo thì sao
+@ lưu mã cửa nhà là 4321 >> mã cửa nhà là gì
+= N ~8765|
+- đổi thành 8765 rồi
+- giờ là 8765
+- sửa lại 8765
+= =|xac nhan|muon xoa
+- xóa đi
+- xóa cái này
+@ lương về 15tr >> đóng tiền nhà 4tr
+= =|11\.000\.000
+- còn lại bao nhiêu
+- còn bao nhiêu tiền
+- thu trừ chi còn bao nhiêu
+- dư bao nhiêu
+- chênh lệch bao nhiêu
+- còn dư nhiêu
+- tháng này còn lại bao nhiêu

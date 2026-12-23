@@ -1,0 +1,339 @@
+@debt.owe
+=mình [nợ|đang nợ|còn nợ|thiếu] {nguoi} {tien}
+=mình [mượn|vay] {nguoi} {tien}
+=mình [mượn|vay] {tien} [của|từ] {nguoi}
+={nguoi} cho mình [mượn|vay] {tien}
+=[vừa|mới] [mượn|vay] {nguoi} {tien}
+={nguoi} trả [giúp|hộ|giùm] mình {tien} tiền {mua}
+={nguoi} ứng [trước|giúp] cho mình {tien}
+=mình chưa trả {nguoi} {tien}
+=mình phải trả {nguoi} {tien}
+=mình thiếu lại {nguoi} {tien} tiền {mua}
+=cầm tạm của {nguoi} {tien}
+={nguoi} chuyển nhầm cho mình {tien}, phải trả lại
+=mượn đỡ {nguoi} {tien}
+=mượn tạm {nguoi} {tien} {mua}
+!ghi nợ {nguoi} {tien}
+!ghi là mình nợ {nguoi} {tien}
+!thêm nợ {nguoi} {tien}
+!cộng thêm {tien} vào khoản mình nợ {nguoi}
+=mình vay thêm {nguoi} {tien} nữa
+=nợ {nguoi} {tien} tiền {mua}
+~dao
+={tien} mình nợ {nguoi}
+=nợ {nguoi} {tien}
+={nguoi}, mình nợ {tien}
+={tien} mượn của {nguoi}
+~vong
+bữa nay kẹt quá nên phải ngửa tay xin {nguoi} {tien}
+[cháy túi|hết tiền] nên {nguoi} đưa tạm cho mình {tien}
+{nguoi} tốt bụng cho mình xoay {tien}
+quên mang ví nên {nguoi} trả trước cho {tien}
+giờ mang nợ {nguoi} {tien} rồi
+còn vướng của {nguoi} {tien} chưa trả
+đưa trước cho mình {tien} là {nguoi} đấy
+~dai
+đi ăn mà quên ví ở nhà, {nguoi} trả hộ mình {tien}, ghi lại để mai trả
+cuối tháng kẹt tiền nhà nên phải mượn {nguoi} {tien}, hẹn lương về trả
+xe hư giữa đường không đủ tiền sửa, may có {nguoi} cho mượn {tien}
+mua chung vé với {nguoi} mà mình chưa gửi, còn thiếu {tien}
+@debt.lend
+={nguoi} [nợ|đang nợ|còn nợ|thiếu] mình {tien}
+={nguoi} [mượn|vay] mình {tien}
+={nguoi} [mượn|vay] {tien} [của mình|]
+={nguoi} [vừa|mới] [mượn|vay] {tien}
+=cho {nguoi} [mượn|vay] {tien}
+=mình cho {nguoi} [mượn|vay] {tien}
+=mình trả [giúp|hộ|giùm] {nguoi} {tien} tiền {mua}
+=mình ứng cho {nguoi} {tien}
+={nguoi} chưa trả mình {tien}
+=đưa {nguoi} {tien}, hẹn tuần sau trả
+={nguoi} hỏi mượn {tien}, mình đưa rồi
+=mình đóng hộ {nguoi} {tien}
+={nguoi} mượn thêm {tien} nữa
+!ghi {nguoi} nợ {tien}
+!ghi lại {nguoi} thiếu mình {tien}
+!thêm {nguoi} vào sổ nợ {tien}
+!cộng thêm cho {nguoi} {tien}
+={nguoi} thiếu {tien} tiền {mua}
+=mua giùm {nguoi} hết {tien}, chưa lấy tiền
+=chuyển cho {nguoi} mượn {tien}
+~dao
+={tien} cho {nguoi} mượn
+={tien} {nguoi} nợ
+={nguoi}, nợ mình {tien}
+={tien}, {nguoi} mượn
+~vong
+{nguoi} kể khổ quá nên mình [mềm lòng|cầm lòng không đậu] đưa {tien}
+{nguoi} cầm của mình {tien} mà chưa thấy nói gì
+đưa cho {nguoi} xoay tạm {tien}
+{nguoi} kẹt tiền nên mình cho lấy {tien}
+{nguoi} quên ví, mình trả luôn {tien}, khi nào gặp thì đòi
+{nguoi} còn vướng mình {tien}
+~dai
+sáng nay gặp {nguoi} than thở chuyện nhà, mình cho mượn {tien}, khi nào có thì trả
+đi ăn cả nhóm mình trả hết, phần {nguoi} là {tien}, ghi lại giùm
+{nguoi} nhờ mua hộ món đồ trên mạng, mình trả trước {tien}, chưa thấy gửi lại
+hôm bữa {nguoi} hỏi vay gấp, mình chuyển {tien} rồi, hẹn cuối tháng trả
+@debt.repay
+=mình [trả|đã trả|vừa trả|gửi trả] {nguoi} {tien}
+=mình [trả|đã trả|vừa trả] {tien} cho {nguoi}
+=[đã|vừa|mới] trả {nguoi} {tien}
+=trả nợ {nguoi} {tien}
+=trả bớt {nguoi} {tien}
+=trả trước {nguoi} {tien}
+=chuyển trả {nguoi} {tien}
+=mình chuyển khoản trả {nguoi} {tien}
+=gửi lại {nguoi} {tien}
+=hoàn lại {nguoi} {tien}
+=mình thanh toán cho {nguoi} {tien} tiền nợ
+=trả {nguoi} được {tien} rồi
+!ghi mình trả {nguoi} {tien}
+!trừ {tien} vào khoản nợ {nguoi}
+!giảm nợ {nguoi} {tien}
+=mình mới gửi {nguoi} {tien} tiền mượn hôm trước
+=trả lại tiền {nguoi} {tien}
+=đưa lại {nguoi} {tien}
+=hôm qua trả {nguoi} {tien}
+~dao
+={tien} trả {nguoi} rồi
+={nguoi} mình trả {tien} rồi
+={tien}, trả nợ {nguoi}
+~vong
+nợ {nguoi} vơi được {tien} rồi
+bớt nợ {nguoi} {tien}, nhẹ người ghê
+cũng gom được {tien} đưa lại cho {nguoi}
+{nguoi} nhận lại của mình {tien} rồi
+~dai
+lương vừa về là mình chuyển ngay cho {nguoi} {tien} trả nợ
+gặp {nguoi} ở quán nên sẵn trả luôn {tien} tiền mượn hôm trước
+gom góp mãi mới đủ, vừa gửi {nguoi} {tien}, trừ vào sổ giúp mình
+@debt.repaid
+={nguoi} [trả|đã trả|vừa trả|mới trả] mình {tien}
+={nguoi} [trả|đã trả|vừa trả] {tien} rồi
+={nguoi} trả nợ {tien}
+={nguoi} trả bớt {tien}
+={nguoi} chuyển trả {tien}
+={nguoi} chuyển khoản trả mình {tien}
+={nguoi} gửi lại mình {tien}
+={nguoi} hoàn mình {tien}
+={nguoi} đưa lại {tien}
+=đòi được {nguoi} {tien}
+=thu nợ {nguoi} được {tien}
+=lấy lại được {tien} của {nguoi}
+=nhận {tien} {nguoi} trả nợ
+=mình nhận lại {tien} từ {nguoi}
+!ghi {nguoi} trả {tien}
+!trừ {tien} vào nợ của {nguoi}
+!giảm nợ cho {nguoi} {tien}
+={nguoi} trả trước một phần {tien}
+={nguoi} mới ck lại {tien}
+~dao
+={tien} {nguoi} trả rồi
+={tien} từ {nguoi}, trả nợ
+={nguoi}, trả {tien}
+~vong
+cuối cùng {nguoi} cũng chịu nhả {tien}
+{nguoi} biết điều phết, gửi lại {tien} rồi
+đòi mãi {nguoi} mới đưa {tien}
+{nguoi} đưa trước {tien}, còn lại hẹn sau
+~dai
+tưởng {nguoi} xù luôn ai ngờ hôm nay chuyển lại mình {tien}
+{nguoi} vừa có lương nên gửi mình {tien}, phần còn lại tháng sau
+nhắn tin nhắc khéo mãi, nay {nguoi} trả được {tien}, trừ sổ giúp mình
+@debt.query
+?[ai|những ai] [đang nợ|còn nợ|nợ] mình
+?mình [đang nợ|còn nợ|nợ] [ai|những ai]
+?{nguoi} [còn nợ|nợ|thiếu] mình bao nhiêu
+?mình [còn nợ|nợ|thiếu] {nguoi} bao nhiêu
+?{nguoi} [trả chưa|trả hết chưa|còn thiếu bao nhiêu]
+!xem [sổ nợ|công nợ|danh sách nợ]
+!mở sổ nợ
+!liệt kê các khoản nợ
+?tổng [nợ|tiền nợ] là bao nhiêu
+?người ta nợ mình tổng cộng bao nhiêu
+?mình đang nợ tổng cộng bao nhiêu
+?ai mượn tiền mình chưa trả
+?còn khoản nợ nào không
+?ai nợ nhiều nhất
+!cho xem lịch sử nợ {nguoi}
+?mình đã trả {nguoi} chưa
+?{nguoi} trả được bao nhiêu rồi
+?mình còn phải trả ai không
+?nợ nần thế nào rồi
+!kiểm tra nợ của {nguoi}
+~dao
+?nợ {nguoi} còn mấy
+?công nợ hiện tại
+?sổ nợ, xem nào
+~vong
+không nhớ {nguoi} còn vướng mình đồng nào không
+hình như còn ai đó chưa trả tiền mình
+mình có nợ nần ai không ta
+lâu quá quên mất đã cho ai mượn tiền
+{nguoi} hình như chưa sòng phẳng với mình thì phải
+~dai
+sắp gặp {nguoi} rồi, xem giúp mình nó còn nợ bao nhiêu để mình nhắc
+cuối năm rồi, tính sổ xem ai còn nợ mình với mình còn nợ ai
+đang kẹt tiền nên muốn đòi nợ, liệt kê giúp mình ai chưa trả
+@debt.clear
+=[đã|vừa] trả hết nợ {nguoi}
+=mình trả hết cho {nguoi} rồi
+={nguoi} trả hết [nợ|tiền] rồi
+={nguoi} trả đủ rồi
+=hết nợ {nguoi} rồi
+=mình với {nguoi} hết nợ rồi
+=xong nợ với {nguoi}
+!tất toán nợ {nguoi}
+!xóa nợ cho {nguoi}
+!đóng khoản nợ {nguoi}
+=mình thanh toán hết cho {nguoi} rồi
+=khoản của {nguoi} xong rồi
+!cho {nguoi} khỏi trả
+~dao
+={nguoi} hết nợ
+={nguoi}, trả hết rồi
+~vong
+[từ nay|giờ thì] mình với {nguoi} sòng phẳng
+hết dây dưa tiền nong với {nguoi} rồi
+thôi coi như cho {nguoi}, khỏi đòi
+~dai
+{nguoi} gửi nốt số còn lại rồi, khép khoản đó lại giúp mình
+trả góp mãi cũng hết, từ nay không nợ {nguoi} đồng nào
+@wallet.move
+!chuyển {tien} từ ví {vi} sang ví {vi2}
+!chuyển {tien} sang ví {vi2}
+!rút {tien} từ ví {vi} bỏ vào ví {vi2}
+=mình rút {tien} tiền mặt từ {vi2}
+=nạp {tien} vào ví {vi}
+!chuyển ví {vi} qua {vi2} {tien}
+=mình mới chuyển {tien} giữa hai ví
+~dao
+!{tien} từ {vi} qua {vi2}
+!ví {vi} sang {vi2} {tien}
+~vong
+ra cây rút {tien} nhét ví rồi
+~dai
+sợ đi chợ người ta không nhận chuyển khoản nên rút {tien} từ {vi2} bỏ ví {vi}
+@wallet.balance
+?ví [mình|tôi] còn bao nhiêu
+?ví {vi} còn [bao nhiêu|lại bao nhiêu]
+?trong ví {vi} có bao nhiêu tiền
+?[mình|tôi] còn bao nhiêu tiền
+?các ví còn bao nhiêu
+?tổng tiền trong các ví là bao nhiêu
+!xem số dư ví
+!xem số dư ví {vi}
+!kiểm tra ví {vi}
+!liệt kê các ví
+?[mình|tôi] có những ví nào
+?số dư hiện tại là bao nhiêu
+~dao
+?ví {vi} mấy tiền
+?số dư ví {vi}
+~vong
+không biết trong ví {vi} còn đồng nào không
+ví {vi} chắc sắp cạn rồi nhỉ
+đang tính mua đồ mà không biết còn đủ tiền không
+~dai
+đứng ở quầy tính tiền rồi, ví {vi} của mình còn bao nhiêu vậy
+@qr.create
+!tạo mã QR [nhận|đòi|thu] {tien}
+!tạo mã QR {tien}
+!cho [mình|tôi] mã QR [nhận tiền|chuyển khoản]
+!tạo QR đòi {nguoi} {tien}
+!làm mã QR để {nguoi} trả tiền
+!gửi mã QR để [người ta|khách] chuyển khoản
+!xuất mã chuyển khoản {tien}
+!tạo mã quét {tien} tiền {mua}
+!lấy mã QR của [mình|tôi]
+?làm sao để người khác quét chuyển tiền cho mình
+~dao
+!mã QR {tien}
+!QR {tien} tiền {mua}
+!mã nhận tiền, {tien}
+~vong
+{nguoi} bảo gửi mã để trả tiền
+khách đòi quét mã mà mình chưa có
+lười đọc số tài khoản quá, có mã quét không
+~dai
+{nguoi} chịu trả nợ rồi nhưng bảo phải có mã quét, tạo giúp mình {tien}
+bán hàng mà khách nào cũng hỏi mã QR, làm giúp mình cái mã {tien}
+@bank.save
+!lưu [số tài khoản|stk] của [mình|tôi]
+!lưu số tài khoản {bank} của [mình|tôi]
+=số tài khoản của mình là {stk} {bank}
+=stk {stk} {bank}
+!đổi số tài khoản nhận tiền
+!thêm tài khoản {bank} {stk}
+!cập nhật stk mới {stk} {bank}
+!dùng tài khoản {bank} để nhận tiền
+=mình dùng {bank}, số {stk}
+!nhớ số tài khoản {bank} {stk}
+~dao
+={bank} {stk}
+={stk} ngân hàng {bank}
+~vong
+từ giờ ai chuyển tiền thì vào {bank} {stk}
+mình đổi ngân hàng rồi, giờ xài {bank}
+~dai
+hay phải đọc số tài khoản cho người ta nên lưu lại luôn, {bank} {stk}
+@statement.start
+!nhập sao kê [ngân hàng|]
+!nhập file sao kê
+!đọc file sao kê giúp
+!nhập giao dịch từ file excel
+=mình có file sao kê {bank}
+!lấy chi tiêu từ sao kê ngân hàng
+?làm sao để nhập sao kê
+?file sao kê gửi thế nào
+~dao
+!sao kê {bank}, nhập giúp
+~vong
+lười ghi từng khoản quá, có sao kê thì đọc được không
+~dai
+mình tải được file sao kê cả tháng từ ngân hàng, ghi hết vào sổ giúp mình được không
+@bank.pending
+?còn [mấy|bao nhiêu] [khoản|giao dịch] chưa duyệt
+!xem các giao dịch [chờ duyệt|chưa duyệt]
+?giao dịch ngân hàng nào chưa ghi
+!cho [mình|tôi] duyệt mấy khoản còn lại
+!duyệt tiếp các khoản ngân hàng
+?có giao dịch mới nào không
+~dao
+?khoản chờ duyệt
+~vong
+hình như còn vài khoản ngân hàng mình chưa đụng tới
+~dai
+mấy hôm bận quá chưa duyệt giao dịch nào, còn lại những gì vậy
+@household.add
+!ghi ví chung {mua} {tien}
+!ghi vào ví chung {mua} {tien}
+!cho {mua} {tien} vào ví gia đình
+=ví chung {mua} {tien}
+=chi ví chung {tien} {mua}
+=tiền chung, {mua} {tien}
+!khoản {mua} {tien} tính vào ví hai vợ chồng
+=mình góp {tien} vào ví chung
+!nạp ví chung {tien}
+~dao
+={mua} {tien}, ví chung
+~vong
+{mua} {tien} này của cả nhà chứ không phải riêng mình
+~dai
+đi siêu thị mua đồ cho cả nhà hết {tien}, tính vào ví chung nhé
+@household.query
+?ví chung còn bao nhiêu
+?ví chung {ky} chi bao nhiêu
+?{ky} [cả nhà|hai vợ chồng] tiêu bao nhiêu
+?ai chi nhiều hơn trong ví chung
+!xem ví chung
+!xem ví gia đình
+!cho xem chi tiêu chung {ky}
+?ví chung {ky} ai ghi gì
+~dao
+?ví nhà {ky}
+~vong
+tiền chung của hai đứa còn không ta
+~dai
+vợ hỏi ví chung còn bao nhiêu để đi chợ, xem giúp mình

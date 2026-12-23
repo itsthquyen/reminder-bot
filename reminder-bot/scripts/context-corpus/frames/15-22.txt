@@ -1,0 +1,536 @@
+#15 theo-doi-thuoc | Theo dõi thuốc
+$thuoc=thuốc huyết áp|vitamin C|thuốc dạ dày|kháng sinh|thuốc dị ứng|sắt|canxi|thuốc tiểu đường|siro ho|thuốc nhỏ mắt|men vi sinh
+$lieu=1 viên~1|2 viên~2|nửa viên~0.5|5 ml~5
+$con=30~30|20~20|14~14|10~10|60~60
+$nguoi=mẹ|bố|con|bà|ông|vợ
+$cu=8h và 20h~08:00,20:00|7h với 19h~07:00,19:00|sáng 7h tối 9h~07:00,21:00|6h, 14h và 22h~06:00,14:00,22:00
+## Khai báo thuốc
+@ {thuoc1} ngày 2 lần {cu1}
+@ nhắc mình uống {thuoc1} {cu1}
+@ mỗi ngày uống {thuoc1} lúc {cu1}
+@ bác sĩ kê {thuoc1}, uống {cu1}
+- mỗi lần {lieu1} => MEDICINE_SET name={thuoc1} dose={lieu1#}
+- còn {con1} viên => MEDICINE_SET name={thuoc1} stock={con1#}
+- uống trong 7 ngày thôi => MEDICINE_SET name={thuoc1} days=7
+- uống tới hết hộp => MEDICINE_SET name={thuoc1} until=stock_out
+- uống sau ăn nhé => MEDICINE_SET name={thuoc1} note=sau ăn
+- thêm {thuoc2} buổi tối nữa => MEDICINE_ADD name={thuoc2}
+- cái này của {nguoi1} => MEDICINE_SET name={thuoc1} person={nguoi1}
+- à cách ngày uống một lần => MEDICINE_SET name={thuoc1} every=2d
+- mỗi lần {lieu1}, còn {con1} viên => MEDICINE_SET name={thuoc1} dose={lieu1#} stock={con1#}
+- mỗi lần {lieu1} >> nhầm, {lieu2} => MEDICINE_SET name={thuoc1} dose={lieu2#}
+- nhắc tới khi mình bấm đã uống => NAG_ON item={thuoc1}
+- mua hết {tien1} => EXPENSE_ADD label={thuoc1} amount={tien1#}
+- bỏ cữ trưa đi => MEDICINE_SET name={thuoc1} remove=noon
+- khỏi bệnh rồi, dừng luôn => ASK action=MEDICINE_STOP
+## Tới giờ uống
+@ {thuoc1} {cu1}, còn {con1} viên >> ~tới giờ uống {thuoc1}
+@ nhắc uống {thuoc1} {cu1} >> ~tới giờ uống {thuoc1}
+@ {thuoc1} ngày 2 lần {cu1} >> ~tới giờ uống {thuoc1}
+- uống rồi => DOSE_TAKEN name={thuoc1}
+- ok uống xong => DOSE_TAKEN name={thuoc1}
+- mới uống lúc nãy => DOSE_TAKEN name={thuoc1}
+- chưa ăn, {phut1} phút nữa nhắc => DOSE_SNOOZE name={thuoc1} minutes={phut1#}
+- bỏ liều này => DOSE_SKIP name={thuoc1}
+- hết thuốc rồi => MEDICINE_SET name={thuoc1} stock=0
+- quên mang theo rồi => DOSE_SKIP name={thuoc1}
+- uống bù được không => ASK reason=ask_doctor
+- uống gấp đôi nha => ASK reason=ask_doctor
+- uống rồi >> à chưa, bấm nhầm => DOSE_UNDO name={thuoc1}
+- uống rồi >> còn mấy viên => MEDICINE_STOCK name={thuoc1}
+- {nguoi1} uống rồi => DOSE_TAKEN name={thuoc1}
+- uống xong thấy chóng mặt => ASK reason=ask_doctor
+- cữ sáng quên uống => DOSE_MISSED name={thuoc1}
+## Hỏi lại
+@ {thuoc1} {cu1}, còn {con1} viên >> lưu
+@ mình đang uống {thuoc1} {cu1} và {thuoc2} buổi tối >> lưu
+@ nhắc uống {thuoc1} {cu1} >> thêm {thuoc2} lúc 21h
+- còn bao nhiêu viên => MEDICINE_STOCK
+- còn đủ mấy ngày => MEDICINE_STOCK field=days
+- tuần này quên mấy lần => DOSE_REPORT range=week
+- hôm nay uống đủ chưa => DOSE_REPORT range=today
+- hôm qua có uống không => DOSE_REPORT range=yesterday
+- mua thêm {con2} viên => MEDICINE_STOCK_ADD count={con2#}
+- mua thêm một hộp => ASK reason=count
+- tối nay uống những gì => MEDICINE_QUERY part=evening
+- cữ tiếp theo mấy giờ => MEDICINE_QUERY field=next
+- còn cái kia => MEDICINE_QUERY name=other
+- đổi giờ sang {gio1} => MEDICINE_SET time={gio1#}
+- in danh sách thuốc cho bác sĩ => EXPORT kind=medicine
+- sắp hết thì báo trước 5 ngày => MEDICINE_SET low_stock_days=5
+- xóa lịch sử uống thuốc => ASK action=DOSE_LOG_CLEAR
+## Dễ nhầm
+@ {thuoc1} {cu1}, còn {con1} viên >> lưu
+@ nhắc uống {thuoc1} {cu1}
+- mua thuốc lá {nho1} => EXPENSE_ADD amount={nho1#}
+- uống cà phê {nho1} => EXPENSE_ADD amount={nho1#}
+- thuốc nào trị ho tốt => ASK reason=ask_doctor
+- uống bia rồi => NONE
+- {ngay1} {gio1} tái khám nhắc mình => REMINDER_ADD date={ngay1#} time={gio1#}
+- {ten1} hút thuốc nhiều quá => NONE
+- mệt quá trời => NONE
+
+#16 chi-so-suc-khoe | Cân nặng, huyết áp, nước uống
+$can=65~65|52.5~52.5|70~70|48~48|81~81|59.8~59.8
+$ha=120/80|135/85|110/70|145/95|128/82
+$nuoc=2 cốc~2|1 ly~1|500ml~500ml|1 lít~1l|3 ly~3
+$tim=72~72|88~88|65~65
+$ng=mẹ|bố|bà|con|vợ
+## Ghi số đo
+@ cân nặng {can1}kg
+@ hôm nay cân được {can1} kg
+@ huyết áp {ha1}
+@ sáng nay đo huyết áp {ha1}
+@ uống {nuoc1} nước
+- nhịp tim {tim1} => METRIC_ADD kind=heart_rate value={tim1#}
+- huyết áp {ha2} => METRIC_ADD kind=blood_pressure value={ha2}
+- đo lại được {ha2} => METRIC_ADD kind=blood_pressure value={ha2}
+- cân nặng {can2} kí => METRIC_ADD kind=weight value={can2#}
+- uống thêm {nuoc2} nữa => METRIC_ADD kind=water value={nuoc2#}
+- nhầm, {can2} kg mới đúng => METRIC_EDIT kind=weight value={can2#}
+- cái đó là của {ng1} => METRIC_SET person={ng1}
+- đo lúc {gio1} => METRIC_SET time={gio1#}
+- hôm qua là {can2}kg => METRIC_ADD kind=weight value={can2#} date=yesterday
+- xóa số vừa ghi => METRIC_DELETE
+- có cao không => ASK reason=ask_doctor
+- vậy có sao không => ASK reason=ask_doctor
+- ngày nào cũng {gio1} nhắc đo => REMINDER_ADD repeat=daily time={gio1#}
+- huyết áp {ha2} >> nhịp tim {tim1} => METRIC_ADD kind=heart_rate value={tim1#}
+- cân nặng {can2} >> hồi tuần trước bao nhiêu => METRIC_QUERY kind=weight range=last_week
+## Hỏi và so sánh
+@ cân nặng {can1}kg >> tuần sau cân {can2}kg
+@ huyết áp {ha1} >> chiều đo {ha2}
+@ hôm qua {can1}kg, nay {can2}kg
+- tháng này thế nào => METRIC_REPORT range=month
+- tăng hay giảm => METRIC_REPORT field=trend
+- cao nhất là bao nhiêu => METRIC_REPORT field=max
+- vẽ biểu đồ => METRIC_CHART
+- trung bình tuần này => METRIC_REPORT field=average range=week
+- lần gần nhất đo khi nào => METRIC_QUERY field=last
+- hôm nay uống đủ nước chưa => METRIC_REPORT kind=water range=today
+- mục tiêu xuống 60kg => METRIC_GOAL kind=weight value=60
+- còn bao nhiêu kg nữa => METRIC_REPORT field=remaining
+- tháng này thế nào >> còn tháng trước => METRIC_REPORT range=last_month
+- xuất ra gửi bác sĩ => EXPORT kind=metric
+- của {ng1} thì sao => METRIC_REPORT person={ng1}
+## Uống nước
+@ nhắc mình uống nước mỗi 2 tiếng
+@ mục tiêu ngày uống 2 lít nước
+@ theo dõi uống nước giúp mình
+- vừa uống {nuoc1} => METRIC_ADD kind=water value={nuoc1#}
+- {nuoc1} => METRIC_ADD kind=water value={nuoc1#}
+- uống rồi => METRIC_ADD kind=water
+- còn thiếu bao nhiêu => METRIC_REPORT kind=water field=remaining
+- tối đừng nhắc => METRIC_SET quiet=true
+- vừa uống {nuoc1} >> thêm {nuoc2} nữa => METRIC_ADD kind=water value={nuoc2#}
+- cốc của mình 300ml => METRIC_SET cup=300
+- hôm nay được mấy ly => METRIC_REPORT kind=water range=today
+- tắt nhắc uống nước => METRIC_SET remind=off
+- nâng lên 2 lít rưỡi => METRIC_GOAL kind=water value=2.5l
+## Dễ nhầm
+@ cân nặng {can1}kg
+@ huyết áp {ha1}
+- mua cái cân {tien1} => EXPENSE_ADD amount={tien1#}
+- 65k => ASK reason=money
+- 2kg gạo hết {nho1} => EXPENSE_ADD amount={nho1#}
+- mua nước {nho1} => EXPENSE_ADD amount={nho1#}
+- hẹn {ten1} ngày 12/8 => ASK
+- tỉ số 3/1 rồi => NONE
+- cân nhắc kỹ đã => NONE
+- {ten1} nặng tình lắm => NONE
+- mưa lớn quá, nước ngập rồi => NONE
+
+#17 nhat-ky | Nhật ký tối
+$vui=hôm nay vui vì được đi chơi với Lan|nay mệt mà xong việc|cãi nhau với anh trai, hơi buồn|được sếp khen|trời mưa nên ở nhà cả ngày|nấu ăn cho cả nhà|mất ngủ mấy hôm nay|đọc xong một cuốn sách hay|nhớ nhà quá|chạy được 3 vòng hồ
+$them=tối còn xem phim nữa|mai chắc sẽ khá hơn|à còn gặp lại cô giáo cũ|ăn được bữa ngon|thấy biết ơn vì có gia đình
+## Trả lời câu hỏi tối
+@ ~bot hỏi: hôm nay điều gì làm bạn vui?
+@ ~bot hỏi: hôm nay của bạn thế nào?
+@ bật nhật ký {gio1} >> ~bot hỏi: hôm nay bạn biết ơn điều gì?
+@ ~bot hỏi: có gì muốn ghi lại không?
+- {vui1} => JOURNAL_ADD text={vui1}
+- {vui1} >> {them1} => JOURNAL_APPEND text={them1}
+- {vui1} >> à bỏ câu vừa rồi => JOURNAL_UNDO
+- không có gì => JOURNAL_SKIP
+- hôm nay bỏ qua => JOURNAL_SKIP
+- mệt, mai kể => JOURNAL_SKIP
+- câu khác đi => JOURNAL_NEW_PROMPT
+- ăn phở {nho1} => EXPENSE_ADD amount={nho1#}
+- mai {gio2} nhắc {viec1} => REMINDER_ADD date=2026-12-17 time={gio2#} item={viec1}
+- {vui1} >> ăn tối {nho1} => EXPENSE_ADD amount={nho1#}
+- 7 điểm => JOURNAL_ADD mood=7
+- buồn => JOURNAL_ADD mood=sad
+- hỏi trễ hơn đi => ASK reason=time
+- từ mai hỏi lúc {gio2} => JOURNAL_SET time={gio2#}
+- {vui1} >> sửa lại: {vui2} => JOURNAL_EDIT text={vui2}
+## Tự viết
+@ nhật ký: {vui1}
+@ viết nhật ký hôm nay: {vui1}
+@ ghi vào nhật ký {vui1}
+- {them1} => JOURNAL_APPEND text={them1}
+- thêm: {them1} => JOURNAL_APPEND text={them1}
+- là của hôm qua => JOURNAL_SET date=2026-12-15
+- xóa đi => ASK action=JOURNAL_DELETE
+- xóa đi >> ừ xóa => JOURNAL_DELETE
+- đọc lại mình nghe => JOURNAL_SHOW date=today
+- khóa lại bằng PIN => JOURNAL_LOCK
+- thêm ảnh được không => ASK
+- đổi thành {vui2} => JOURNAL_EDIT text={vui2}
+- ghi thêm hôm qua: {vui2} => JOURNAL_ADD date=2026-12-15 text={vui2}
+- cất vào ghi chú luôn => NOTE_ADD
+## Xem lại
+@ nhật ký: {vui1} >> ~hôm sau >> nhật ký: {vui2}
+@ bật nhật ký {gio1} >> {vui1}
+- tháng này mình viết gì => JOURNAL_LIST range=month
+- hôm qua mình viết gì => JOURNAL_SHOW date=yesterday
+- ngày này năm ngoái => JOURNAL_SHOW date=last_year
+- tìm hôm nào nhắc tới {ten1} => JOURNAL_SEARCH text={ten1}
+- viết được mấy ngày rồi => JOURNAL_REPORT field=count
+- tắt nhật ký => JOURNAL_OFF
+- hôm qua mình viết gì >> hôm kia nữa => JOURNAL_SHOW date=two_days_ago
+- xuất hết ra file => EXPORT kind=journal
+- tuần này vui hay buồn nhiều => JOURNAL_REPORT field=mood
+- ai đọc được nhật ký của mình => JOURNAL_HELP topic=privacy
+- hỏi mình cuối tuần thôi => JOURNAL_SET days=weekend
+- xóa hết nhật ký => ASK action=JOURNAL_CLEAR
+## Dễ nhầm
+@ ~bot hỏi: hôm nay của bạn thế nào?
+@ bật nhật ký {gio1}
+- cho {ten1} vay {tien1} => DEBT_ADD person={ten1} amount={tien1#}
+- hôm nay chi bao nhiêu => REPORT_TOTAL range=today
+- mua sổ nhật ký {nho1} => EXPENSE_ADD amount={nho1#}
+- Nhật Bản đẹp thật => JOURNAL_OR_ASK
+- mai có mưa không => WEATHER_QUERY date=2026-12-17
+- cần mua {mon1} => SHOPPING_ADD item={mon1}
+- còn lịch gì không => AGENDA_QUERY
+- wifi nhà là 88888888 => NOTE_ADD
+
+#18 di-cho | Danh sách đi chợ
+$sl=2 hộp~2|1kg~1kg|nửa ký~0.5kg|3 gói~3|2 chai~2|một vỉ~1|5 quả~5
+$cho=siêu thị|chợ|Bách Hóa Xanh|WinMart|tạp hóa
+## Thêm món
+@ cần mua {mon1}, {mon2}
+@ ghi vào danh sách đi chợ: {mon1} và {mon2}
+@ thêm {mon1} với {mon2} vào danh sách mua sắm
+@ đi chợ nhớ mua {mon1}, {mon2}
+@ hết {mon1} rồi, cả {mon2} nữa, ghi vào danh sách mua
+- thêm {mon3} nữa => SHOPPING_ADD item={mon3}
+- à cả {mon3} => SHOPPING_ADD item={mon3}
+- {mon3}, {mon4} luôn => SHOPPING_ADD item={mon3},{mon4}
+- {mon1} lấy {sl1} => SHOPPING_SET item={mon1} quantity={sl1#}
+- {mon3} {sl1} => SHOPPING_ADD item={mon3} quantity={sl1#}
+- thôi khỏi {mon2} => SHOPPING_REMOVE item={mon2}
+- bỏ {mon1} ra, nhà còn => SHOPPING_REMOVE item={mon1}
+- {mon1} đổi thành {mon3} => SHOPPING_REPLACE item={mon1} by={mon3}
+- còn quên gì không ta => SHOPPING_LIST
+- {gio1} nhắc mình đi {cho1} => REMINDER_ADD time={gio1#}
+- mua ở {cho1} nha => SHOPPING_SET place={cho1}
+- cái đầu lấy {sl1} => SHOPPING_SET item={mon1} quantity={sl1#}
+- cái cuối bỏ đi => SHOPPING_REMOVE item={mon2}
+- thêm {mon3} >> nhầm, {mon4} => SHOPPING_REPLACE item={mon3} by={mon4}
+- thêm {mon3} >> lấy {sl1} => SHOPPING_SET item={mon3} quantity={sl1#}
+- {mon1} loại nào rẻ thôi => SHOPPING_SET item={mon1} note=loại nào rẻ
+## Đang đi mua
+@ cần mua {mon1}, {mon2}, {mon3} >> mình đang ở {cho1}
+@ danh sách đi chợ: {mon1}, {mon2}, {mon3}
+@ đi chợ mua {mon1}, {mon2}, {mon3} nhé >> tới {cho1} rồi
+- mua {mon1} rồi => SHOPPING_CHECK item={mon1}
+- có {mon2} rồi => SHOPPING_CHECK item={mon2}
+- xong {mon1} với {mon3} => SHOPPING_CHECK item={mon1},{mon3}
+- hết hàng {mon2} => SHOPPING_NOTE item={mon2} note=hết hàng
+- còn gì nữa => SHOPPING_LIST status=open
+- còn mấy món => SHOPPING_LIST status=open
+- mua {mon1} rồi >> còn gì nữa => SHOPPING_LIST status=open
+- mua {mon1} rồi >> à chưa, bỏ tích đi => SHOPPING_UNCHECK item={mon1}
+- mua hết rồi => SHOPPING_CHECK item=all
+- mua hết rồi >> {tien1} => EXPENSE_ADD amount={tien1#}
+- mua hết rồi >> hết {tien1} => EXPENSE_ADD amount={tien1#}
+- mua hết rồi >> khỏi ghi tiền => NONE
+- {mon1} {nho1} => EXPENSE_ADD label={mon1} amount={nho1#}
+- {mon2} mắc quá, để lần sau => SHOPPING_KEEP item={mon2}
+- cái đầu xong => SHOPPING_CHECK item={mon1}
+- hai cái đầu xong rồi => SHOPPING_CHECK item={mon1},{mon2}
+## Xem, dọn danh sách
+@ cần mua {mon1}, {mon2}
+@ danh sách mua sắm có {mon1}, {mon2}, {mon3}
+- cho xem danh sách => SHOPPING_LIST
+- xóa hết đi => ASK action=SHOPPING_CLEAR
+- xóa hết đi >> ừ => SHOPPING_CLEAR
+- lưu thành danh sách hàng tuần => SHOPPING_TEMPLATE_SAVE
+- giống tuần trước đi => SHOPPING_TEMPLATE_USE
+- tạo danh sách riêng cho tiệc sinh nhật => SHOPPING_LIST_CREATE name=tiệc sinh nhật
+- gửi cho {ten1} => SHOPPING_SHARE person={ten1}
+- hôm qua mình mua gì => SHOPPING_HISTORY date=yesterday
+- dọn mấy món đã mua => SHOPPING_CLEAR status=done
+- sắp theo quầy giùm => ASK
+- in to lên cho mẹ đọc => ASK
+## Dễ nhầm
+@ cần mua {mon1}, {mon2}
+@ danh sách đi chợ: {mon1}, {mon2}
+- mua {mon3} {nho1} => EXPENSE_ADD label={mon3} amount={nho1#}
+- {gio1} nhắc mua {mon3} => REMINDER_ADD time={gio1#}
+- {mon1} bao nhiêu tiền một ký => ASK
+- {ten1} thích ăn {mon3} => NOTE_OR_NONE
+- {mon3} này ngon ghê => NONE
+- mua vé xem phim {tien1} => EXPENSE_ADD amount={tien1#}
+- hôm qua mua {mon3} hết {nho1} => EXPENSE_ADD amount={nho1#} date=2026-12-15
+- chợ đông quá => NONE
+
+#19 danh-sach-chung | Danh sách chung
+$vc=dọn nhà|đặt vé|mua bánh kem|thuê loa|gọi thợ sửa máy lạnh|đón bà|book nhà hàng|in ảnh
+## Lập danh sách trong nhóm
+@ [nhóm] tạo danh sách đi chợ chung
+@ [nhóm] cả nhà cần mua gì ghi vào đây
+@ [nhóm] danh sách đồ đi cắm trại: {mon1}, {mon2}
+@ [nhóm] lập danh sách mua cho tiệc cuối tuần
+- [{ten1}] thêm {mon3} => SHARED_ADD item={mon3} by={ten1}
+- [{ten1}] {mon3} với {mon4} nữa => SHARED_ADD item={mon3},{mon4} by={ten1}
+- [{ten1}] để em mua {mon1} => SHARED_ASSIGN item={mon1} person={ten1}
+- [{ten1}] {mon1} mình lo => SHARED_ASSIGN item={mon1} person={ten1}
+- [{ten1}] thêm {mon3} >> [{ten2}] có {mon3} rồi mà => SHARED_CONFLICT item={mon3}
+- [{ten1}] thêm {mon3} >> [{ten2}] mua rồi nha => SHARED_CHECK item={mon3} by={ten2}
+- [{ten1}] thêm {mon3} >> [{ten1}] à thôi bỏ => SHARED_REMOVE item={mon3}
+- [{ten1}] ai mua {mon1} chưa => SHARED_QUERY item={mon1}
+- giao {ten1} mua {mon1} => SHARED_ASSIGN item={mon1} person={ten1}
+- chia đều cho 3 người => SHARED_SPLIT people=3
+- [{ten1}] nhà em có sẵn {mon2} => SHARED_CHECK item={mon2} by={ten1}
+- hạn mua xong là {ngay1} => SHARED_SET due={ngay1#}
+- [{ten1}] {vc1} nữa => SHARED_ADD item={vc1} by={ten1}
+## Gạch món, theo dõi
+@ [nhóm] danh sách chung: {mon1}, {mon2}, {mon3}
+@ [nhóm] cần mua {mon1}, {mon2}, {mon3} >> [{ten1}] để em
+@ [nhóm] danh sách tiệc: {mon1}, {mon2}, {mon3}
+- [{ten2}] mua {mon1} rồi => SHARED_CHECK item={mon1} by={ten2}
+- [{ten2}] xong hết phần mình => SHARED_CHECK by={ten2} item=assigned
+- còn thiếu gì => SHARED_LIST status=open
+- ai đang giữ {mon2} => SHARED_QUERY item={mon2} field=assignee
+- [{ten2}] mua {mon1} rồi >> [{ten3}] mình cũng mua {mon1} rồi => SHARED_CONFLICT item={mon1}
+- [{ten2}] mua {mon1} hết {nho1} => EXPENSE_SHARED label={mon1} amount={nho1#} person={ten2}
+- [{ten2}] {mon3} không có, thay {mon4} được không => SHARED_REPLACE_ASK item={mon3} by={mon4}
+- nhắc ai chưa mua đi => SHARED_REMIND
+- [{ten2}] cho em rút, bận rồi => SHARED_UNASSIGN person={ten2}
+- xong hết rồi, đóng danh sách => SHARED_CLOSE
+- tổng hết bao nhiêu, chia đi => EXPENSE_SPLIT
+- [{ten2}] mua {mon1} rồi >> còn gì nữa => SHARED_LIST status=open
+## Trong chat riêng
+@ xem danh sách chung của nhà
+@ mở danh sách chung với {ten1}
+@ danh sách chung với {ten1}: {mon1}, {mon2}
+- thêm {mon3} => SHARED_ADD item={mon3}
+- mua {mon1} rồi => SHARED_CHECK item={mon1}
+- cái này để danh sách riêng của mình thôi => SHOPPING_MOVE to=private
+- {ten1} mua gì rồi => SHARED_QUERY person={ten1}
+- báo mình khi {ten1} thêm món => SHARED_SET notify=true
+- tắt thông báo => SHARED_SET notify=false
+- mời thêm {ten2} => SHARED_INVITE person={ten2}
+- bỏ {ten1} ra => ASK action=SHARED_REMOVE_MEMBER
+- thêm {mon3} >> cho vào danh sách chung chứ không phải riêng => SHOPPING_MOVE to=shared
+- {ten1} xóa mất món của mình rồi => SHARED_HISTORY
+- khôi phục món vừa xóa => SHARED_RESTORE
+## Dễ nhầm
+@ [nhóm] danh sách chung: {mon1}, {mon2}
+@ [nhóm] tạo danh sách đi chợ chung
+- [{ten1}] đói quá => NONE
+- [{ten1}] {mon3} dở lắm đừng mua => ASK
+- [{ten1}] mai mấy giờ đi => NONE
+- [{ten1}] haha đúng rồi => NONE
+- [{ten1}] tối nay ăn gì => NONE
+- giao {ten1} {vc1} hạn {ngay1} => TASK_ASSIGN person={ten1} due={ngay1#}
+- [{ten1}] mình mua xe rồi nha mọi người => NONE
+- [{ten1}] gửi ảnh hôm qua đi => NONE
+
+#20 nho-cho-de-do | Nhớ chỗ để đồ
+$do=hộ chiếu|chìa khóa dự phòng|sổ đỏ|máy khoan|thẻ bảo hiểm|ví cũ|đồ Noel|sạc laptop|giấy khai sinh|kéo cắt vải|máy ảnh|bằng đại học
+$cho=ngăn kéo thứ hai|két sắt|tủ đầu giường|gầm cầu thang|hộp xanh trên nóc tủ|balo đen|nhà mẹ|cốp xe|kệ bếp|vali to
+## Cất đồ
+@ {do1} để ở {cho1}
+@ mình cất {do1} trong {cho1} nhé
+@ nhớ giúp {do1} ở {cho1}
+@ {do1} đang ở {cho1}
+@ vừa bỏ {do1} vào {cho1}
+- {do1} ở đâu => PLACE_QUERY item={do1}
+- giờ chuyển sang {cho2} rồi => PLACE_MOVE item={do1} place={cho2}
+- {do1} giờ để ở {cho2} => PLACE_MOVE item={do1} place={cho2}
+- {do2} cũng để đó => PLACE_ADD item={do2} place={cho1}
+- cho {ten1} mượn rồi => PLACE_SET item={do1} holder={ten1}
+- cho {ten1} mượn rồi >> nó trả lại rồi => PLACE_SET item={do1} holder=none
+- {do2} thì ở {cho2} => PLACE_ADD item={do2} place={cho2}
+- trong {cho1} có những gì => PLACE_LIST place={cho1}
+- xóa đi => ASK action=PLACE_REMOVE
+- nhầm, {cho2} mới đúng => PLACE_MOVE item={do1} place={cho2}
+- nằm bên trái ấy => PLACE_SET item={do1} note=bên trái
+- trước đây để ở đâu => PLACE_HISTORY item={do1}
+- giờ chuyển sang {cho2} rồi >> {do1} ở đâu nhỉ => PLACE_QUERY item={do1}
+- giờ chuyển sang {cho2} rồi >> à đâu có, vẫn chỗ cũ => PLACE_MOVE item={do1} place={cho1}
+- khóa thông tin này lại => PLACE_LOCK item={do1}
+- mất rồi => ASK item={do1}
+## Hỏi bằng từ khác
+@ hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2} >> giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2} >> máy khoan để {cho1} >> dây sạc điện thoại ở {cho2}
+@ giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2} >> máy khoan để {cho1} >> dây sạc điện thoại ở {cho2} >> hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2}
+@ máy khoan để {cho1} >> dây sạc điện thoại ở {cho2} >> hộ chiếu để ở {cho1} >> chìa khóa xe ở {cho2} >> giấy khai sinh của con ở {cho1} >> bảo hiểm y tế ở {cho2}
+- passport của mình đâu rồi => PLACE_QUERY item=hộ chiếu
+- chìa xe để đâu ta => PLACE_QUERY item=chìa khóa xe
+- giấy tờ của con để chỗ nào => PLACE_QUERY item=giấy khai sinh
+- thẻ BHYT đâu => PLACE_QUERY item=bảo hiểm y tế
+- cái khoan tường cất đâu nhỉ => PLACE_QUERY item=máy khoan
+- cục sạc đâu mất tiêu => PLACE_QUERY item=dây sạc điện thoại
+- mình để đồ gì ở {cho1} => PLACE_LIST place={cho1}
+- tìm giúp cái mình mới cất => PLACE_QUERY item=latest
+- liệt kê hết đồ đã cất => PLACE_LIST
+- còn cái kia => PLACE_QUERY item=other
+- hôm bữa cất cái gì ở {cho2} vậy => PLACE_LIST place={cho2}
+- không thấy ở đó => ASK reason=not_found
+- không thấy ở đó >> à thấy rồi, ở {cho2} => PLACE_MOVE place={cho2}
+- để đâu cũng quên => NONE
+## Dễ nhầm
+@ {do1} để ở {cho1}
+@ mình cất {do1} trong {cho1}
+- để mai tính => NONE
+- mua {do2} {tien1} => EXPENSE_ADD amount={tien1#}
+- {ten1} ở đâu => NOTE_QUERY
+- quán đó ở đâu nhỉ => NOTE_QUERY
+- để {ten1} lo => NONE
+- mai {gio1} nhắc mang {do1} => REMINDER_ADD date=2026-12-17 time={gio1#}
+- cất cánh lúc {gio1} => ASK
+- để dành được {tien1} => ASK
+- nhà mẹ xa lắm => NONE
+
+#21 the-on-bai | Thẻ ôn bài
+$tu=apple = quả táo|although = mặc dù|deadline = hạn chót|borrow = mượn|quite = khá là|schedule = lịch trình|xin chào = 안녕하세요|水 = nước|H2SO4 = axit sunfuric|1945 = năm độc lập|umbrella = cái ô|environment = môi trường
+$bo=tiếng Anh|IELTS|Hóa 12|lịch sử|tiếng Hàn|thuật ngữ kế toán|Triết
+$so=10~10|20~20|5~5|15~15
+## Thêm thẻ
+@ thêm từ: {tu1}
+@ thêm thẻ {tu1}
+@ học từ mới: {tu1}
+@ tạo bộ thẻ {bo1} >> {tu1}
+- {tu2} => CARD_ADD text={tu2}
+- thêm {tu2} nữa => CARD_ADD text={tu2}
+- {tu2}; {tu3} => CARD_ADD text={tu2},{tu3}
+- sửa nghĩa thành cái khác: {tu3} => CARD_EDIT text={tu3}
+- xóa thẻ vừa rồi => CARD_DELETE
+- cho vào bộ {bo2} => CARD_MOVE deck={bo2}
+- thêm ví dụ: I like it a lot => CARD_SET example=I like it a lot
+- hỏi ngược lại luôn => CARD_SET reverse=true
+- bộ này có bao nhiêu thẻ => DECK_QUERY field=count
+- đổi tên bộ thành {bo2} => DECK_RENAME name={bo2}
+- nhập từ file Excel => CARD_IMPORT
+- {tu2} >> {tu1} => CARD_DUPLICATE text={tu1}
+- ôn luôn đi => REVIEW_START
+- từ này nghĩa là gì => CARD_QUERY
+## Ôn bài
+@ ôn bài
+@ ôn bộ {bo1}
+@ kiểm tra từ vựng đi
+@ thêm từ: {tu1} >> ôn luôn
+- ~hỏi: {tu1} >> nhớ => REVIEW_GRADE grade=good
+- ~hỏi: {tu1} >> quên rồi => REVIEW_GRADE grade=again
+- ~hỏi: {tu1} >> khó quá => REVIEW_GRADE grade=hard
+- ~hỏi: {tu1} >> dễ ợt => REVIEW_GRADE grade=easy
+- ~hỏi: {tu1} >> cho xem đáp án => REVIEW_SHOW
+- ~hỏi: {tu1} >> gợi ý đi => REVIEW_HINT
+- ~hỏi: {tu1} >> nhớ >> à nhầm, quên => REVIEW_REGRADE grade=again
+- ~hỏi: {tu1} >> bỏ qua => REVIEW_SKIP
+- hôm nay ôn {so1} thẻ thôi => REVIEW_START limit={so1#}
+- còn bao nhiêu thẻ => REVIEW_STATUS
+- nghỉ, mai ôn tiếp => REVIEW_STOP
+- ôn mấy từ hay quên thôi => REVIEW_START filter=weak
+- trộn cả bộ {bo2} vào => REVIEW_START deck_add={bo2}
+- ~hỏi: {tu1} >> thẻ này sai nghĩa => ASK action=CARD_EDIT
+## Nhắc và tiến độ
+@ mỗi tối {gio1} nhắc mình ôn từ vựng
+@ học bộ {bo1} mỗi ngày {so1} từ
+@ ôn bài xong rồi
+- tăng lên {so2} từ một ngày => DECK_SET new_per_day={so2#}
+- tuần này học được mấy từ => REVIEW_REPORT range=week
+- từ nào hay sai nhất => REVIEW_REPORT field=weak
+- chuỗi mấy ngày rồi => REVIEW_REPORT field=streak
+- mấy hôm nay bận, tạm dừng => DECK_SET paused=true
+- học lại đi => DECK_SET paused=false
+- bao giờ học hết bộ này => REVIEW_REPORT field=finish_date
+- gửi bộ này cho {ten1} => DECK_SHARE person={ten1}
+- xóa bộ {bo1} => ASK action=DECK_DELETE
+- dời giờ ôn sang {gio2} => DECK_SET remind={gio2#}
+- bị dồn nhiều quá, chia ra giùm => DECK_SPREAD
+- xuất ra file => EXPORT kind=flashcard
+## Dễ nhầm
+@ ôn bài
+@ thêm từ: {tu1}
+- mua thẻ điện thoại {nho1} => EXPENSE_ADD amount={nho1#}
+- thẻ ngân hàng của mình ở đâu => NOTE_QUERY
+- từ mai {gio1} nhắc chạy bộ => REMINDER_ADD time={gio1#}
+- nhớ {ten1} quá => NONE
+- khó chịu ghê => NONE
+- quên mang ô rồi => NONE
+- từ nhà đến trường mất 20 phút => NONE
+- đóng tiền học thêm {tien1} => EXPENSE_ADD amount={tien1#}
+
+#22 gia-vang-ty-gia | Giá vàng, tỷ giá, giá xăng
+$ngte=đô~USD|đô la Mỹ~USD|euro~EUR|yên Nhật~JPY|won~KRW|bảng Anh~GBP|nhân dân tệ~CNY|đô Úc~AUD|đô Sing~SGD|baht Thái~THB
+$vang=vàng SJC|vàng nhẫn|vàng 9999|vàng DOJI|vàng miếng
+$sl=100~100|500~500|1000~1000|50~50|2 nghìn~2000
+$chi=1 chỉ|2 chỉ|nửa cây|1 lượng|5 chỉ
+$xang=xăng A95|xăng E5|dầu diesel
+## Hỏi giá
+@ giá vàng hôm nay
+@ {vang1} bao nhiêu rồi
+@ tỷ giá {ngte1} hôm nay
+@ {ngte1} bao nhiêu tiền Việt
+@ giá {xang1} giờ bao nhiêu
+- còn {vang2} => PRICE_QUERY kind=gold name={vang2}
+- còn {ngte2} thì sao => PRICE_QUERY kind=fx code={ngte2#}
+- {xang2} nữa => PRICE_QUERY kind=fuel name={xang2}
+- hôm qua bao nhiêu => PRICE_QUERY date=yesterday
+- tăng hay giảm => PRICE_COMPARE
+- so với tuần trước => PRICE_COMPARE with=last_week
+- giá mua hay giá bán đó => PRICE_EXPLAIN
+- lấy từ nguồn nào vậy => PRICE_EXPLAIN field=source
+- cập nhật lúc mấy giờ => PRICE_EXPLAIN field=time
+- {chi1} là bao nhiêu tiền => PRICE_CALCULATE quantity={chi1}
+- tuần này cao nhất bao nhiêu => PRICE_COMPARE field=max range=week
+- có nên mua không => ASK reason=no_advice
+- mai có tăng không => ASK reason=no_forecast
+- còn {ngte2} thì sao >> {sl1} {ngte2} là bao nhiêu => PRICE_CONVERT code={ngte2#} amount={sl1#}
+- vẽ biểu đồ tháng này => ASK
+## Đổi tiền
+@ {sl1} {ngte1} bằng bao nhiêu tiền Việt
+@ đổi {sl1} {ngte1} ra tiền Việt
+@ {sl1} {ngte1} là mấy tiền
+- {sl2} thì sao => PRICE_CONVERT amount={sl2#} code={ngte1#}
+- còn {ngte2} => PRICE_CONVERT code={ngte2#} amount={sl1#}
+- ngược lại, {tien1} được bao nhiêu => PRICE_CONVERT vnd={tien1#} code={ngte1#}
+- tính theo giá bán => PRICE_CONVERT side=sell
+- ghi chi khoản đó => EXPENSE_ADD from=converted
+- ghi chi khoản đó >> là tiền khách sạn => EXPENSE_LABEL label=tiền khách sạn
+- ghi vào ví du lịch => EXPENSE_ADD wallet=ví du lịch
+- làm tròn thôi => PRICE_CONVERT round=true
+- {ten1} mượn mình đúng {sl1} {ngte1} đó => DEBT_ADD person={ten1} from=converted
+- nhớ tỷ giá này giùm => NOTE_ADD
+## Theo dõi giá
+@ báo mình khi {vang1} giảm
+@ thêm giá vàng vào bản tin sáng
+@ theo dõi {ngte1} giúp mình
+@ mỗi sáng gửi giá vàng
+- xuống dưới 150 triệu thì báo => PRICE_ALERT_SET kind=gold below=150000000
+- lên trên 27 nghìn thì báo => PRICE_ALERT_SET above=27000
+- thêm {ngte2} nữa => PRICE_WATCH_ADD code={ngte2#}
+- bỏ vàng ra => PRICE_WATCH_REMOVE kind=gold
+- gửi lúc {gio1} => PRICE_WATCH_SET time={gio1#}
+- chỉ báo khi chênh nhiều => PRICE_WATCH_SET min_change=true
+- tắt đi => PRICE_WATCH_OFF
+- đang theo dõi những gì => PRICE_WATCH_LIST
+- báo một lần rồi thôi => PRICE_ALERT_SET once=true
+- cuối tuần khỏi gửi => PRICE_WATCH_SET weekdays=true
+- xuống dưới 150 triệu thì báo >> à 148 triệu => PRICE_ALERT_SET kind=gold below=148000000
+## Dễ nhầm
+@ giá vàng hôm nay
+@ tỷ giá {ngte1} hôm nay
+- mua {chi1} vàng hết {tien1} => EXPENSE_ADD amount={tien1#}
+- đổ xăng {nho1} => EXPENSE_ADD label=đổ xăng amount={nho1#}
+- mua áo vàng {tien1} => EXPENSE_ADD amount={tien1#}
+- {ten1} đeo nhẫn vàng đẹp ghê => NONE
+- giá như hôm qua mình đi => NONE
+- mèo vàng nhà mình đi lạc => NONE
+- {ten1} nợ mình {sl1} đô => DEBT_ADD person={ten1} currency=USD
+- lá vàng rơi đầy sân => NONE
+- giữ giá quá trời => NONE

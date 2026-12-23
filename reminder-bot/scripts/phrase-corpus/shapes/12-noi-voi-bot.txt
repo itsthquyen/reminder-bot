@@ -1,0 +1,124 @@
+@bot.about
+?[bạn|bot] làm được [gì|những gì]
+?[bạn|bot] [giúp|hỗ trợ] được gì
+?[bạn|bot] là ai
+?[bạn|bot] biết làm gì
+?[bạn|bot] có những [tính năng|chức năng] gì
+!giới thiệu [về bạn|bản thân] đi
+?bot này dùng để làm gì
+?ai tạo ra bạn
+?bạn có phải người thật không
+?bạn tên gì
+?có thể nhờ bạn những việc gì
+!liệt kê chức năng
+?ngoài nhắc việc ra bạn làm được gì nữa
+~dao
+?chức năng của bot
+?làm được những gì, bot
+~vong
+nghe nói bạn giỏi lắm, thử kể xem nào
+mới dùng nên chưa biết nhờ bạn được chuyện gì
+~dai
+bạn mình giới thiệu con bot này mà không nói rõ để làm gì, kể mình nghe với
+@bot.how
+?[dùng|sử dụng] [thế nào|ra sao]
+?hướng dẫn [mình|tôi] cách dùng
+?[làm sao|làm thế nào] để [đặt nhắc|ghi chi tiêu|xem báo cáo|thêm ghi chú]
+?muốn {hoicach} thì [làm sao|nhắn gì|gõ gì]
+!chỉ [mình|tôi] cách {hoicach}
+!cho [mình|tôi] ví dụ
+?phải gõ câu lệnh gì để {hoicach}
+!xem hướng dẫn
+!trợ giúp
+?cách {hoicach} thế nào
+~dao
+?{hoicach} kiểu gì
+?cách {hoicach}
+~vong
+loay hoay nãy giờ mà không biết {hoicach} ra sao
+mù công nghệ nên không biết bấm vào đâu
+~dai
+bố mình lớn tuổi muốn dùng thử, chỉ từng bước cách {hoicach} cho dễ hiểu
+@bot.hello
+=[chào|xin chào] [bạn|bot|]
+=chào buổi [sáng|trưa|chiều|tối]
+=[cảm ơn|cám ơn] [bạn|bot|nhé|nhiều]
+=hello [bot|bạn|]
+=ê bot [khỏe không|dậy chưa]
+=bạn [giỏi|dễ thương|tuyệt] quá
+=tuyệt vời
+=chúc [ngủ ngon|buổi tối vui vẻ|cuối tuần vui]
+=tạm biệt [nhé|bot]
+=[hihi|haha|hehe]
+=bot ơi có đó không
+=yêu bot
+~dao
+=bot ơi, chào nhé
+~vong
+đỡ phải nhớ bao nhiêu thứ, thật là nhờ bạn cả
+hôm nay lại gặp nhau rồi
+~dai
+không có bạn chắc mình quên hết mọi thứ mất, biết ơn lắm
+@bot.wrong
+=[bạn|bot] [hiểu sai|hiểu nhầm|nhầm] rồi
+=không phải [ý mình|ý đó|vậy]
+=[sai|nhầm] rồi
+=ý mình không phải vậy
+=[bạn|bot] [ngu|dở|chán] quá
+=trả lời gì kỳ vậy
+=đâu phải cái đó
+=mình hỏi cái khác mà
+=mình đâu có bảo [vậy|ghi cái này]
+=trật lất rồi
+=bot trả lời sai rồi
+=nói một đằng hiểu một nẻo
+~dao
+=sai rồi, không phải thế
+=ý khác cơ
+~vong
+[ủa|ơ] mình nói gì mà bạn làm cái gì thế
+nói chuyện với bạn mệt ghê
+hình như bạn chưa bắt được ý mình
+~dai
+mình nói rõ ràng thế mà bạn hiểu ra chuyện khác, đọc kỹ lại giúp
+@bot.stop
+!thôi [khỏi|không cần|bỏ đi|dừng lại|]
+!bỏ qua [đi|]
+!dừng [lại|]
+!hủy [bỏ|]
+!không [làm|cần] nữa
+!thôi không ghi nữa
+!để sau [đi|]
+!khỏi cần
+=mình đổi ý rồi
+!quay lại từ đầu
+!đừng làm gì hết
+!ngưng
+~dao
+!khỏi đi, thôi
+~vong
+[à|ờ] mà thôi, không có gì đâu
+coi như mình chưa nói gì
+để suy nghĩ thêm đã
+~dai
+vợ mình vừa bảo khỏi rồi, thôi đừng làm nữa nhé
+@bot.yes
+=[đúng|phải|chuẩn] [rồi|]
+=[ok|okie|oke] [bạn|luôn|nhé|]
+=[đồng ý|nhất trí]
+=ừ [đúng rồi|làm đi|]
+=vâng [ạ|đúng rồi|]
+=làm đi
+=ghi đi
+=chính xác
+=cứ thế mà làm
+=được [đấy|rồi]
+=duyệt
+=xác nhận
+~dao
+=rồi, làm luôn
+~vong
+còn chờ gì nữa
+hợp ý mình đó
+~dai
+đọc lại thấy đúng hết rồi, bạn cứ thế mà ghi giúp mình

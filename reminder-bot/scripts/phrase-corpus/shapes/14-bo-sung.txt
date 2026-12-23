@@ -1,0 +1,823 @@
+# Viết thêm cho những ý còn ít câu gốc
+@settings.show
+!vào phần cài đặt
+!mở chỗ tùy chỉnh ra
+!cho đổi [vài thứ|mấy cái cấu hình]
+?mấy cái tùy chọn nằm đâu
+?thay đổi thiết lập kiểu gì
+?bot đang đặt múi giờ nào
+?mình đang để thành phố nào
+!đổi tên mình lại
+!đổi cách xưng hô
+!đừng nhắn sau 10 giờ đêm
+!khóa sổ bằng mã pin
+!chỉnh giờ làm việc của mình
+!xem mình đã bật những gì
+!tắt bớt thông báo đi
+!về mặc định hết
+?bật tắt mấy thứ này ở đâu
+!thiết lập lại từ đầu
+~vong
+bot nhắn nhiều quá, bớt lại được không
+giờ hiện ra bị lệch một tiếng
+~dao
+!múi giờ, đổi giúp
+!thông báo thì tắt bớt đi
+@debt.repaid
+={nguoi} thanh toán cho mình {tien}
+=mình lấy lại {tien} từ {nguoi}
+={nguoi} vừa đưa {tien} tiền mượn hôm trước
+={nguoi} góp trả {tien}
+=nhận được {tien} {nguoi} trả
+=thằng {nguoi} trả {tien} rồi nhé
+={nguoi} bù lại cho mình {tien}
+={nguoi} trả phần của nó {tien}
+={nguoi} trả tiền {mua} cho mình {tien}
+=hôm qua {nguoi} trả {tien}
+={nguoi} trả nốt {tien}
+={nguoi} đã gửi tiền nợ, {tien}
+!cập nhật {nguoi} đã trả {tien}
+={nguoi} trả tiền mặt {tien}
+={nguoi} trả góp đợt này {tien}
+=tiền {nguoi} mượn trả được {tien}
+={nguoi} ck trả nợ {tien}
+~vong
+{nguoi} giữ lời ghê, đúng hẹn đưa {tien}
+{tien} của mình ở chỗ {nguoi} về rồi
+khỏi lo {nguoi} quỵt nữa, {tien} về tay
+~dai
+{nguoi} mới bán được xe nên gọi mình ra đưa lại {tien}
+@debt.repay
+=mình đưa lại cho {nguoi} {tien} rồi
+=trả {nguoi} tiền {mua} {tien}
+=mình trả nốt cho {nguoi} {tien}
+=trả góp cho {nguoi} đợt này {tien}
+=mình bù lại cho {nguoi} {tien}
+=mình trả phần mình cho {nguoi} {tien}
+=thanh toán nợ {nguoi} {tien}
+=trả {tien} cho {nguoi} bằng tiền mặt
+=mình ck trả {nguoi} {tien}
+=gửi tiền nợ cho {nguoi} {tien}
+!cập nhật mình đã trả {nguoi} {tien}
+=trả được {nguoi} {tien} trong số nợ
+=hôm nay trả {nguoi} {tien}
+~vong
+khỏi mang tiếng với {nguoi}, đưa lại {tien} rồi
+{tien} mượn của {nguoi} mình gửi về chủ rồi
+~dai
+đi ngang nhà {nguoi} nên ghé vào đưa luôn {tien} tiền mượn
+@debt.lend
+={nguoi} lấy của mình {tien}
+={nguoi} cầm {tien} hẹn mai trả
+=mình đưa trước cho {nguoi} {tien}
+={nguoi} vay nóng {tien}
+=mình chuyển cho {nguoi} {tien}, cho mượn
+={nguoi} thiếu tiền nên mình cho mượn {tien}
+={nguoi} xin ứng {tien}
+=mình trả tiền {mua} cho {nguoi} {tien}, nó chưa đưa
+={nguoi} còn chưa đưa mình {tien} tiền {mua}
+={nguoi} mượn {tien} đóng tiền nhà
+@debt.owe
+=mình lấy của {nguoi} {tien}
+=mình xin ứng của {nguoi} {tien}
+={nguoi} đưa mình {tien}, tháng sau trả
+={nguoi} trả tiền {mua} trước, mình thiếu {tien}
+=mình vay nóng {nguoi} {tien}
+=mình cầm của {nguoi} {tien}
+=mua chịu ở chỗ {nguoi} {tien}
+={nguoi} cho mình thiếu {tien}
+=còn phải đưa {nguoi} {tien}
+=mình mượn {nguoi} {tien} đóng tiền nhà
+@debt.query
+?ai mượn mình mà chưa trả
+?{nguoi} trả mình chưa
+?mình mượn {nguoi} mấy
+?{nguoi} mượn mình tất cả bao nhiêu lần
+?hai bên cấn trừ thì ai còn nợ ai
+?khoản của {nguoi} tới đâu rồi
+!tính giùm nợ nần với {nguoi}
+?mình còn vay ai không
+!xem {nguoi} trả tới đâu
+@debt.clear
+={nguoi} thanh toán xong hết
+=mình trả dứt điểm {nguoi}
+=hết nợ nần với {nguoi} rồi nhé
+!khép sổ nợ {nguoi}
+!coi như {nguoi} trả hết
+!bỏ {nguoi} khỏi sổ nợ
+=mình đã trả đủ {nguoi}
+={nguoi} không còn nợ gì nữa
+=xóa sổ {nguoi}
+={nguoi} trả đợt cuối rồi
+~vong
+{nguoi} với mình huề nhau rồi
+@bank.save
+!lưu giùm số tk {stk}
+!nhận tiền qua {bank} số {stk}
+!để mặc định tài khoản {bank}
+=tài khoản mình ở {bank}
+!bỏ tài khoản {bank} đi
+?mình đang để tài khoản nào nhận tiền
+!sửa số tài khoản thành {stk}
+=số tk mới {stk}
+!ghi nhớ tài khoản ngân hàng của mình
+=tên chủ tài khoản là NGUYEN VAN A, số {stk}
+!thêm một tài khoản ngân hàng nữa
+!cài ngân hàng {bank} để tạo mã
+=chuyển cho mình thì {bank} {stk}
+~vong
+người ta hay hỏi số tài khoản, bạn giữ hộ {stk} {bank}
+@journal.add
+!hôm nay viết: {nhatky}
+!cho mình trải lòng tí
+!lưu lại một ngày: {nhatky}
+!ghi cảm xúc hôm nay {nhatky}
+!viết tiếp nhật ký
+=chuyện hôm nay: {nhatky}
+!note nhật ký {nhatky}
+!mình muốn viết vài dòng cho hôm nay
+=ngày hôm nay của mình: {nhatky}
+!chép vào nhật ký giúp, {nhatky}
+!để dành kỷ niệm này: {nhatky}
+!viết nhật ký cho ngày hôm qua
+=tâm trạng hôm nay: {nhatky}
+~vong
+muốn nhớ mãi ngày này, {nhatky}
+trong lòng nhiều chuyện quá, cho mình viết ra
+@fund.create
+!mở quỹ mới tên {tenquy}
+!góp tiền {tenquy} {tien} mỗi đứa
+!mỗi người nộp {tien} làm {tenquy}
+!cả nhóm đóng {tien} đi {tenquy}
+!tạo khoản thu {tenquy} {tien}
+!thu mỗi người {tien} cho {tenquy}
+!kêu cả nhóm góp {tien} cho {tenquy}
+=quỹ {tenquy} mỗi người {tien} nhé
+!lập quỹ chung cho nhóm
+@fund.query
+?quỹ thu tới đâu rồi
+?mấy người đóng rồi
+?còn thiếu tiền của ai
+?quỹ {tenquy} đủ chưa
+!kiểm tra quỹ
+!liệt kê ai đóng quỹ rồi
+?quỹ đã chi những gì
+?tiền quỹ còn đủ không
+@find.all
+!kiếm giúp mình cái gì có chữ {timall}
+!tìm khắp nơi xem {timall}
+!search {timall}
+?hồi trước mình có nói gì về {timall}
+?{timall} từng xuất hiện ở đâu
+!lọc hết những thứ có {timall}
+!gom giấy tờ, tiền nong, lịch của {timall}
+?chuyện {timall} mình có ghi lại không
+!lật lại mọi thứ về {timall}
+!xem lại toàn bộ {timall}
+?cái gì dính tới {timall} thì đưa ra đây
+?tiền với lịch của {timall} đâu
+~vong
+{timall} mình ghi tùm lum chỗ, gom lại coi
+@note.edit
+!viết lại ghi chú {tim} cho đúng
+!bổ sung {ghi} vào {tim}
+!ghi thêm vào {tim}
+=chỗ {tim} ghi sai rồi, sửa giúp
+!đổi nội dung {tim}
+!thay {tim} bằng cái mới: {ghi}
+!sửa chữ trong ghi chú {tim}
+=thông tin {tim} thay đổi rồi
+={tim} không phải vậy, {ghi} mới đúng
+!chỉnh {tim} lại giúp
+!cập nhật thông tin {tim} mới
+!mở {tim} ra để mình sửa
+!nối thêm vào ghi chú {tim}
+!sửa ghi chú mới nhất
+@note.delete
+!dọn ghi chú {tim}
+!loại bỏ ghi chú {tim}
+!khỏi giữ {tim} nữa
+!xóa dòng ghi {tim}
+!bỏ cái mình lưu về {tim}
+!xóa sạch ghi chú cũ
+!hủy cái vừa ghi về {tim}
+!quăng ghi chú {tim} đi
+=không dùng {tim} nữa, xóa giúp
+=mình không cần {tim} nữa
+!xóa cái ghi nhớ {tim}
+!xóa ghi chú số 2
+=lưu nhầm {tim}, bỏ ra
+~vong
+{tim} giờ hết xài rồi
+@note.add
+!giữ hộ mình cái này: {ghi}
+!lưu để sau này xem: {ghi}
+=thông tin cần nhớ: {ghi}
+!ghi vô sổ {ghi}
+!note {ghi}
+=mình đọc cho ghi nhé, {ghi}
+!lưu lại kẻo mất {ghi}
+!ghi nhanh {ghi}
+!đánh dấu lại {ghi}
+@note.find
+!bới lại {tim} giúp mình
+!mình cần {tim}
+!lấy {tim} ra cho mình
+?ghi chú nào nói về {tim}
+?bạn còn giữ {tim} không
+?mình từng dặn {tim} sao ấy nhỉ
+!coi lại giùm {tim}
+?hôm bữa mình nhờ nhớ {tim}, là gì vậy
+@list.remove
+!cắt {mon1} khỏi danh sách
+!bỏ bớt {mon1}
+=nhà còn {mon1} rồi, bỏ ra
+!đừng mua {mon1}
+!rút {mon1} ra khỏi list
+!gạch bỏ {mon1}, không mua nữa
+!tuần này khỏi {mon1}
+=mẹ mua {mon1} rồi, xóa đi
+!bỏ {mon} đi
+=ghi nhầm {mon1}, bỏ ra
+!để {mon1} lần sau mua
+!dẹp {mon1}
+!hủy món {mon1} trong danh sách
+@list.check
+=mua {mon1} xong rồi nhé
+={mon} có đủ rồi
+=bỏ {mon1} vào giỏ rồi
+=xong món {mon1}
+=chồng mua {mon1} rồi
+!đánh dấu {mon} xong
+!check {mon1}
+=mua được mỗi {mon1}
+=đã lấy {mon1}
+=xong phần {mon}
+!gạch món đầu
+!gạch hết đi, mua đủ rồi
+@list.clear
+!bỏ trống danh sách
+!danh sách mới đi, bỏ cái cũ
+!xóa sổ danh sách mua đồ
+!dẹp cái danh sách đi chợ này
+!cho danh sách về không
+!quét sạch danh sách
+=khỏi đi chợ nữa, xóa hết đồ cần mua
+!xóa toàn bộ món
+!bắt đầu danh sách mới
+~vong
+đi chợ về rồi, không cần danh sách này nữa
+@list.shared
+!cho {nguoi} xem danh sách với
+!hai người dùng chung một danh sách
+!gửi danh sách này cho {nguoi} cùng sửa
+?{nguoi} có thấy đồ mình ghi không
+!mở danh sách của cả nhà
+!ghi {mon1} vào danh sách cả nhà
+?ai mua {mon1} trong danh sách chung rồi
+!bỏ {nguoi} khỏi danh sách chung
+@list.add
+!lần sau nhớ lấy {mon}
+=thiếu {mon} rồi
+!sẵn mua luôn {mon}
+!cho mình {mon} vào danh sách nha
+!lấy thêm {mon1}
+=nhà cần {mon}
+=phải mua {mon} thôi
+!để {mon} vô danh sách
+@list.show
+?hôm nay phải khiêng gì về
+?đi siêu thị lấy những gì
+?nhà đang thiếu gì
+?những món nào chưa gạch
+!coi lại đồ phải mua
+@briefing.set
+!mỗi sáng tóm tắt cho mình một lượt
+!chuyển bản tin sang {gio}
+!ngưng gửi bản tin
+!dậy là gửi thời tiết cho mình
+!sáng gửi mình lịch trong ngày lúc {gio}
+!bản tin nhớ kèm tin tức
+!bản tin khỏi cần thời tiết
+!gửi bản tin sớm hơn
+!gửi bản tin muộn hơn
+!cuối tuần đừng gửi bản tin
+!đăng ký nhận tin buổi sáng
+!hẹn {gio} sáng nào cũng báo thời tiết
+!chỉ gửi bản tin ngày đi làm
+~vong
+mở mắt ra là muốn biết hôm nay có gì
+@wallet.move
+!bỏ {tien} vào ví {vi2}
+!lấy {tien} trong ví {vi} qua {vi2}
+=rút ATM {tien}
+!đổi {tien} tiền mặt thành {vi2}
+=gửi {tien} vào tài khoản tiết kiệm
+=nạp Momo {tien}
+!san {tien} từ {vi} qua {vi2}
+!chuyển bớt {tien} sang {vi2}
+@wallet.balance
+?trong {vi} còn mấy
+?tiền trong {vi} còn không
+?cộng hết các ví được bao nhiêu
+?mình có tổng cộng bao nhiêu tiền
+!cho xem tiền trong ví
+!báo số dư {vi}
+?ví nào nhiều tiền nhất
+?tiền mặt còn bao nhiêu
+?tài khoản còn bao nhiêu
+!xem tình hình các ví
+?còn đủ {tien} trong ví không
+@rent.set
+!mình thuê phòng {tien} một tháng
+!nhập tiền trọ {tien}
+=giá điện {giadien}, giá nước {gianuoc}
+!điện tính {giadien} một ký
+!nước tính {gianuoc} mỗi đầu người
+!cập nhật tiền phòng {tien}
+=phòng này {tien} chưa điện nước
+!thêm tiền rác 30k vào phòng trọ
+!cài phòng trọ của mình
+@rent.meter
+=điện tháng này lên {sodien}
+=chốt điện {sodien}
+=chốt nước {sonuoc}
+!lưu số điện {sodien}
+=công tơ nhảy tới {sodien}
+!cập nhật số điện nước {sodien} với {sonuoc}
+=chỉ số nước mới {sonuoc}
+=điện {sodien}, nước {sonuoc}
+@rent.split
+!tính phòng mỗi người mấy đồng
+!chia tiền điện tháng này
+!chia tiền phòng, bạn Vy ở nửa tháng
+?bốn đứa thì mỗi đứa bao nhiêu tiền trọ
+!tính hộ tiền phòng cho cả bọn
+@rent.query
+?tháng này phải đóng trọ mấy
+?phòng còn ai thiếu tiền
+?tháng này điện nước hết bao nhiêu
+?tiền nhà đóng chưa
+!coi lại tiền phòng
+?tiền trọ {ky} so với trước thế nào
+?mình phải góp bao nhiêu tiền phòng
+@poll.create
+!hỏi cả nhóm {bau}
+!cho nhóm vote {bau}
+!làm cái bình chọn {bau}
+!lập bảng chọn {bau}
+!mọi người bỏ phiếu {bau}
+!tạo thăm dò {bau}
+!mở vote ẩn danh {bau}
+!biểu quyết {bau}
+@poll.close
+!ngừng nhận phiếu
+!khóa bình chọn
+?cái nào thắng
+!tổng kết phiếu
+!đếm phiếu đi
+?mỗi bên mấy phiếu
+!hết hạn vote rồi, đóng lại
+!dừng bình chọn
+@gift.lucky
+=phát lì xì {tien}
+=lì xì mẹ {tien}
+=con được lì xì {tien}
+=mừng tuổi mấy cháu {tien}
+=lì xì hàng xóm {tien}
+!cộng tiền lì xì {tien}
+=bỏ bao lì xì {tien} cho {nguoi}
+=nhận lì xì của {nguoi} {tien}
+=lì xì nhân viên {tien}
+?ai lì xì mình nhiều nhất
+?tổng tiền lì xì của con là bao nhiêu
+=đầu năm lì xì {nguoi} {tien}
+@gift.give
+=gửi thiệp cưới {nguoi} {tien}
+=đi tiệc cưới {nguoi} {tien}
+=thắp hương nhà {nguoi} {tien}
+=mừng sinh con cho {nguoi} {tien}
+=mừng thọ {nguoi} {tien}
+=nhờ gửi phong bì cho {nguoi} {tien}
+=viếng đám tang {nguoi} {tien}
+=mừng đầy tháng con {nguoi} {tien}
+!lưu tiền đi đám {nguoi} {tien}
+?lần trước mình đi {nguoi} mấy
+@expense.many
+={mua} với {mua2} hết {tien} và {tien2}
+={mua} {tien}, sau đó {mua2} {tien2}
+={mua} {tien} xong tiện {mua2} {tien2}
+=tiền {mua} {tien}, tiền {mua2} {tien2}
+=trả {tien} {mua}, trả {tien2} {mua2}
+=hai khoản: {mua} {tien}, {mua2} {tien2}
+=nãy {mua} {tien}, giờ {mua2} {tien2}
+={mua} {tien}, {mua2} {tien2}, hết
+=đi {mua} {tien} rồi ghé {mua2} {tien2}
+!cộng {mua} {tien} và {mua2} {tien2} vào sổ
+!thêm mấy món: {mua} {tien}, {mua2} {tien2}
+={mua} {tien}. {mua2} {tien2}
+=ngoài {mua} {tien} còn {mua2} {tien2}
+~dai
+đi một vòng khu chợ, {mua} {tien}, {mua2} {tien2}, về tới nhà hết sạch tiền
+@remind.done
+=việc hôm nay xong hết rồi
+=mình làm xong cái đó rồi
+={viec} rồi khỏi nhắc
+=vừa {viec} về
+={viec} đâu vào đấy rồi
+=đã lo xong vụ {viec}
+=ok đã {viec}
+!bỏ dấu tick vào {viec}
+!cho qua {viec}, làm rồi
+=mới xong việc {viec} nè
+=mình hoàn thành {viec} sớm
+={viec} ổn thỏa rồi
+=cái nhắc lúc nãy mình làm rồi
+=done vụ {viec}
+={viec} đã xong, cảm ơn
+=xử xong {viec}
+~vong
+{viec} thoát nợ rồi
+~dao
+=xong {viec} nhé
+=việc {viec} đó, mình làm rồi
+@statement.start
+!mình muốn nhập sao kê {bank}
+!lấy sao kê bỏ vào sổ
+!đọc bảng sao kê này
+?đưa file sao kê vào kiểu gì
+!thêm giao dịch từ sao kê {bank}
+!quét sao kê giúp
+!đổ dữ liệu ngân hàng vào sổ
+!chuyển sao kê thành khoản chi
+@household.add
+=mua {mua2} cho cả nhà {tien}
+!tính {mua} {tien} vào tiền chung
+={mua} {tien}, tiền của hai vợ chồng
+!ghi sổ gia đình {mua} {tien}
+=lấy ví chung trả {mua} {tien}
+!trừ ví chung {tien} {mua}
+=chi chung {mua} {tien}
+!bỏ vào quỹ gia đình {tien}
+@household.query
+?tiền nhà mình còn mấy
+?vợ mình chi gì trong ví chung
+!cho xem sổ gia đình
+?{ky} nhà mình xài hết bao nhiêu
+?ai góp nhiều hơn vào ví chung
+!tổng kết ví chung {ky}
+?ví gia đình còn đủ không
+@price.rate
+?đổi {ngoaite} lúc này được không
+?một {ngoaite} mấy nghìn
+!quy ra tiền Việt 300 {ngoaite}
+?bán {ngoaite} được bao nhiêu
+?{ngoaite} hôm qua với hôm nay chênh mấy
+!tra tỷ giá {ngoaite}
+?ngân hàng bán {ngoaite} bao nhiêu
+!cập nhật giá {ngoaite}
+?1000 {ngoaite} là mấy triệu
+?mua {ngoaite} hết bao nhiêu
+@price.gold
+?vàng miếng giá sao rồi
+?bán một chỉ được bao nhiêu
+?vàng 9999 bao nhiêu
+?hai chỉ vàng hết mấy tiền
+!tra giá vàng
+!cập nhật giá vàng
+?giá vàng sáng nay ra sao
+?vàng có hạ chút nào không
+?mua một cây vàng hết bao nhiêu
+?vàng đang ở mức nào
+@med.add
+!thêm một loại thuốc mới {thuoc}
+!lên lịch thuốc cho mẹ: {thuoc}, {lieu}
+=mình mới được kê {thuoc}
+!canh giờ uống {thuoc} giúp mình
+!mỗi {gio} nhắc uống {thuoc}
+!đặt giờ uống {thuoc} {gio}
+=con uống {thuoc} {lieu}
+=phải uống {thuoc} {lieu} trong một tuần
+!nhớ giúp đơn thuốc: {thuoc}, {lieu}
+!sắp hết {thuoc} thì báo mình
+@med.taken
+=cữ {buoithuoc} xong rồi
+=đã uống {thuoc} lúc {gio}
+=mình nuốt {thuoc} rồi
+=con uống {thuoc} rồi
+=bố uống thuốc huyết áp rồi
+!tick cữ {buoithuoc}
+=uống đủ hai cữ rồi
+=mới uống viên {buoithuoc}
+=mình vừa tiêm thuốc xong
+=uống hết thuốc hôm nay rồi
+@med.query
+?hôm nay còn cữ nào
+?mấy giờ uống {thuoc}
+?mẹ uống thuốc chưa
+?{thuoc} uống tới khi nào
+?còn đủ {thuoc} tới cuối tuần không
+?{buoithuoc} nay mình uống {thuoc} chưa
+!cho xem đơn thuốc của mình
+?hôm qua mình có uống đủ không
+?tối nay phải uống viên nào
+@med.skip
+!cho qua cữ này
+!tạm dừng {thuoc} hai ngày
+=hôm qua quên cữ {buoithuoc}
+=hết đợt {thuoc} rồi
+!khỏi nhắc {thuoc}
+=lỡ mất cữ {buoithuoc}
+@focus.report
+?mình ngồi học được bao lâu rồi
+?hôm nay làm được mấy phiên
+?tổng giờ học {ky} là bao nhiêu
+?còn bao nhiêu phút nữa được nghỉ
+!báo cáo giờ tập trung
+?{ky} có chăm không
+!thống kê giờ học {ky}
+?đồng hồ còn chạy không
+?mấy giờ thì phiên này xong
+?hôm qua mình tập trung bao lâu
+@focus.start
+!canh {phut} cho mình làm việc
+!hẹn {phut} rồi báo mình nghỉ
+!bắt đầu học {monhoc} {phut}
+!bấm đồng hồ {phut}
+!vào phiên tập trung
+!làm việc {phut} rồi nghỉ 5 phút
+!im lặng {phut} cho mình làm
+!tạm dừng đồng hồ
+!nghỉ giải lao
+~vong
+giờ mình cần yên tĩnh {phut}
+@card.add
+!học từ này: {tu}
+!thêm vào bộ từ vựng {tu}
+!nhớ từ {tu}
+!lưu từ vựng mới {tu}
+=từ hôm nay học: {tu}
+!làm thẻ học {tu}
+!bỏ {tu} vào sổ từ
+@card.review
+!dò bài mình
+!hỏi mình mấy từ
+!học từ vựng thôi
+!lật thẻ đi
+?hôm nay có bài ôn không
+!ôn mười từ
+@journal.show
+!lật lại nhật ký {ngaycu}
+?{ngaycu} mình đã làm gì, trong nhật ký ấy
+!cho đọc mấy trang nhật ký cũ
+!xem hồi đó mình viết gì {ngaycu}
+!nhật ký ngày này năm trước
+?mình có viết nhật ký {ngaycu} không
+!gửi lại nhật ký {ngaycu}
+@link.digest
+!coi giùm {link}
+!đọc hộ rồi tóm lại {link}
+?bài {link} có gì hay
+!tóm lại {link} trong vài câu
+?link này là gì vậy {link}
+!bài này dài, rút gọn giúp {link}
+!cho mình nội dung chính {link}
+?{link} có đáng đọc không
+!giải thích bài này {link}
+!điểm qua {link}
+@report.largest
+?món đắt nhất {ky} là gì
+?{ky} vung tiền nhiều nhất vào đâu
+!liệt kê mấy khoản to {ky}
+?khoản nào nặng ký nhất {ky}
+?{ky} có khoản nào trên một triệu
+?{ky} chi đậm nhất hôm nào
+!top khoản chi {ky}
+?lần tiêu nhiều nhất {ky} là bao nhiêu
+@place.move
+=mình đem {vat} qua {cho}
+={vat} đổi chỗ, để {cho}
+=cất lại {vat} vào {cho}
+!sửa giúp, {vat} ở {cho} chứ không phải chỗ cũ
+={vat} mới dời qua {cho}
+=bỏ {vat} sang {cho} rồi nhé
+={vat} vợ mình cất lại ở {cho}
+=thay chỗ để {vat}, giờ là {cho}
+@place.add
+=lấy {vat} thì ra {cho}
+={vat} thì mình để ngay {cho}
+=hồi nãy mình để {vat} ở {cho}
+!nhớ dùm {vat} trong {cho}
+@place.query
+?mình bỏ quên {vat} ở đâu
+?hồi nãy mình để {vat} đâu
+?cất {vat} chỗ nào rồi nhỉ
+@draft.new
+!viết cho mình đoạn {soan}
+!nhờ viết tin để {soan}
+!làm giúp mấy dòng {soan}
+!cho mẫu tin {soan}
+!viết thư {soan}
+!soạn sẵn tin {soan} để mình gửi
+!nghĩ hộ lời {soan}
+?{soan} thì nhắn sao cho hay
+!cho mình câu {soan} thật ngắn
+@qr.create
+!làm cái QR {tien}
+!tạo mã cho khách trả {tien}
+!cho mã để {nguoi} chuyển {tien}
+!tạo mã thu tiền {mua} {tien}
+!in mã nhận tiền của mình
+!gửi {nguoi} mã trả {tien}
+?có mã QR của mình không
+!mã quét {tien} giúp
+@bank.pending
+!xử lý mấy giao dịch đang chờ
+?ngân hàng báo gì chưa ghi
+?còn khoản nào đợi mình xác nhận
+!cho xem khoản ngân hàng mới về
+!duyệt nốt đi
+?hôm nay có mấy giao dịch chưa vào sổ
+@weather.rain
+?{ngay} trời ráo không
+?{ngay} có bị dính mưa không
+?chừng nào hết mưa
+?có cơn mưa nào sắp tới không
+?{ngay} có mưa ở {noi} hay không
+?{ngay} ra đường có cần áo mưa
+?mưa còn kéo dài không
+@weather.temp
+?{ngay} ở {noi} lạnh cỡ nào
+?ngoài trời đang nóng cỡ nào
+?{ngay} trời thế nào
+?{ngay} nóng nhất mấy độ
+?trời {noi} sao rồi
+@report.category
+?mình đổ bao nhiêu tiền vào {nhom} {ky}
+?{ky} khoản {nhom} thế nào
+?{ky} hết bao nhiêu vì {nhom}
+!gom tiền {nhom} {ky}
+?{ky} {nhom} có vượt triệu không
+!xem riêng {nhom} {ky}
+?tỷ lệ {nhom} {ky} ra sao
+?bao nhiêu phần trăm là {nhom} {ky}
+@budget.daily
+?nay xài thêm được không
+?một ngày xài mấy là vừa
+?hôm nay còn quỹ để tiêu không
+?bữa nay được xài mấy
+?hôm nay còn {tien} để tiêu không
+?tiêu mỗi ngày {tien} có đủ tới cuối tháng
+?còn mấy ngày nữa hết tháng, tiêu sao cho đủ
+?giờ mua món {tien} thì có âm không
+@report.total
+?tính ra {ky} đi bao nhiêu
+?{ky} bay mất bao nhiêu
+!chốt sổ {ky}
+?tổng tiền ra {ky}
+@slot.skip
+={ngay} cho nghỉ học
+={ngay} không có ca
+!gỡ buổi {monhoc} {ngay}
+=xin nghỉ {monhoc} {ngay} rồi
+!{ngay} mình off, bỏ ca
+@guide.new
+?bot giờ làm thêm được gì
+?có nâng cấp gì không
+!liệt kê cái mới
+?phiên bản mới có gì
+?thêm chức năng gì rồi
+!nói mình nghe có gì khác trước
+@car.inspect
+=hạn bảo hiểm xe là {ngaythang}
+=xe tới hạn kiểm định {ngaythang}
+!canh hạn đăng kiểm {ngaythang}
+=đăng kiểm lần tới {ngaythang}
+!nhớ ngày hết hạn bảo hiểm xe {ngaythang}
+@fund.paid
+={nguoi} góp {tien} rồi
+={nguoi} đưa tiền quỹ {tien}
+=mình góp quỹ {tien}
+=thu quỹ của {nguoi} {tien}
+!tick quỹ cho {nguoi}
+={nguoi} với {nguoi2} đóng quỹ rồi
+@bot.stop
+!ngừng ở đây
+!không làm nữa đâu
+!dẹp đi
+!khỏi luôn
+!stop
+!cancel đi
+=thôi không cần đâu
+=thôi để mình tự làm
+!bỏ hết đi, không cần nữa
+!hủy yêu cầu này
+@expense.delete
+!xóa bớt khoản {mua}
+=khoản {tien} đó không có thật
+!lấy khoản {mua} ra khỏi sổ
+=khoản {mua} {tien} trả hàng rồi
+@health.report
+?mình có sút ký không
+!vẽ biểu đồ huyết áp
+?chỉ số {ky} có ổn không
+?mấy lần đo gần đây thế nào
+?mình uống được mấy cốc rồi
+@clock.now
+?bây giờ mấy giờ vậy
+?nay mấy tây
+?hôm nay âm lịch ngày mấy
+?giờ này là mấy giờ sáng
+?{nuoc} đang là ngày hay đêm
+@health.water
+=nãy giờ uống {coc} ly
+=thêm {coc} cốc nước nữa
+=mới nốc {coc} ly nước
+!ghi mình uống nước
+@remind.repeat
+!cứ tới {lap} là hú mình {viec}
+!đặt giùm lịch {viec} chạy {lap}
+!nhớ nhắc {viec} {lap} nhé
+@remind.move
+!cho {viec} trễ lại, {khi}
+!thay đổi lịch {viec}, để {khi}
+!bữa đó bận, dời {viec} qua {khi}
+@remind.snooze
+!từ từ, {truoc} nữa
+!chờ {truoc}
+!để tối nhắc
+!im một lát, {truoc} nữa hãy gọi
+@team.assign
+!phân {viec} cho {nguoi}
+={nguoi} nhận việc {viec}
+!để {nguoi} làm {viec} trước {khi}
+!chia việc: {nguoi} {viec}
+@team.progress
+?mấy việc xong rồi
+?mọi người làm sao rồi
+?còn ai chưa làm
+!nhắc cả nhóm báo tiến độ
+@unusual.query
+?{ky} mình tiêu có bình thường không
+!dò khoản lạ {ky}
+?sao {ky} chi nhiều đột ngột vậy
+@trip.start
+!mở sổ riêng cho chuyến {noi}
+!đi {noi} rồi, tính tiền riêng nhé
+!hết chuyến {noi}, khép lại
+?đi {noi} mỗi người bao nhiêu
+@voice.set
+!nói chuyện bằng tiếng đi
+!đọc cho mình nghe thay vì nhắn chữ
+!thôi đừng nói nữa, nhắn chữ thôi
+!đổi giọng đọc
+@bot.about
+?bạn được việc gì
+?bot biết những gì
+?mình hỏi bạn được gì
+@bot.how
+?chưa biết dùng, bày mình với
+!cho xin vài câu mẫu
+?nói sao cho bạn hiểu
+?bắt đầu từ đâu
+@undo.last
+!rút lại
+!bỏ thao tác mới rồi
+!lấy lại thứ mình lỡ xóa
+!trở lại lúc trước
+@health.bp
+=huyết áp bố {ha}
+=tối nay đo được {ha}
+=chỉ số huyết áp {ha}
+@news.query
+!kể mình nghe tin trong ngày
+?ngoài kia có gì hot
+?tình hình {tinve} ra sao
+@debt.lend
+=mình có [đưa|cho] {nguoi} [vay|mượn] {tien}
+=mình [đưa|gửi|chuyển] cho {nguoi} [vay|mượn] tạm {tien}
+=mình đưa tiền cho {nguoi} mượn, {tien}
+={nguoi} được mình cho vay {tien}
+=mình ứng giúp {nguoi} {tien}, chưa thấy trả
+=mình đang cho {nguoi} mượn {tien}
+~vong
+{nguoi} cần tiền gấp nên mình đưa {tien}
+hôm qua có đưa cho {nguoi} mượn đỡ {tien}
+@debt.owe
+=mình được {nguoi} cho [vay|mượn] {tien}
+={nguoi} có [đưa|cho] mình [vay|mượn] {tien}
+={nguoi} [đưa|gửi|chuyển] cho mình [vay|mượn] tạm {tien}
+={nguoi} đưa tiền cho mình mượn, {tien}
+={nguoi} ứng giúp mình {tien}, chưa trả lại
+~vong
+mình cần tiền gấp nên {nguoi} đưa {tien}
+hôm qua {nguoi} có đưa cho mình mượn đỡ {tien}
+@list.add
+!mua {mon}
+!đi mua {mon}
+!mua {mon1} cho [bé|con|mẹ|cả nhà]
+!mua giùm {mon}
+!còn phải mua {mon}
+!tiện đường mua {mon}
+!nhắn vợ mua {mon}
+!ghé chợ mua {mon}

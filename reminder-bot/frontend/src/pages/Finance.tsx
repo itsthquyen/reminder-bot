@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react'
 import {api} from '../api'
 import {Empty, Loading, PageHead, useAction, useLoad, useToast} from '../ui'
 import Wallets,{WalletSelect,type Wallet} from './Wallets'
+import {DailyChart,TrendCard,dailyExpense} from './Charts'
 import './finance.css'
 
 type Part={label:string;amount:number;category:string;subcategory:string}
@@ -243,7 +244,9 @@ export default function Finance(){
   }
   return <div className="finance">
     <PageHead title="Thu chi" sub="Sổ giao dịch cá nhân và các chuyến đi">
-      <button className="btn primary" disabled={!data} onClick={()=>{
+      <button className="btn no-print" disabled={!data||busy} onClick={()=>run(()=>api.download(endpoint+'/export.xlsx?'+query,'thu-chi.xlsx'),'Đã tải tệp Excel')}>⬇ Xuất Excel</button>
+      <button className="btn no-print" disabled={!data} onClick={()=>window.print()}>🖨 In / lưu PDF</button>
+      <button className="btn primary no-print" disabled={!data} onClick={()=>{
         if(!data) return
         const trip=filter.trip==='0'?'':filter.trip||String(data.trips.find(t=>t.active)?.id||'')
         setDraft({walletId:data.wallets.find(w=>w.primary)?.id,label:'',amount:'',income:false,day:data.today,trip})
@@ -283,6 +286,14 @@ export default function Finance(){
           <p>Thu hồi nợ {money(r.collections)} · Trả nợ gốc {money(r.repayments)} · Ứng hộ {money(r.advanced)} · Tiền ra sau hoàn {money(r.expense+r.repayments+r.advanced)}</p>
           <div className="hint">Chênh lệch là tổng thu trừ tổng chi trong kỳ, chưa tính số dư đầu kỳ.</div>
         </section>
+        {(()=>{
+          const days=dailyExpense(r.entries,r.from,r.to)
+          return days.length>1&&days.length<=62&&<section className="card">
+            <h2>Chi theo ngày<span className="hint">{date(r.from)} – {date(r.to)}</span></h2>
+            <DailyChart days={days}/>
+          </section>
+        })()}
+        <TrendCard/>
         <section className="card">
           <div className="inline"><h2>Ngân sách tháng {r.today.slice(5,7)}/{r.today.slice(0,4)}</h2><BudgetEditor r={r} refresh={state.reload}/></div>
           <div className="hint">Gồm cá nhân và mọi chuyến. Để đặt hạn mức, nhắn “đặt ngân sách ăn uống 3tr”.</div>

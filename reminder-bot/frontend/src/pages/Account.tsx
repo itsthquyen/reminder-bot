@@ -6,6 +6,7 @@ import {Loading, PageHead, useLoad, useToast, go} from '../ui'
 const base = '/api/app/account'
 export interface Access { pin:boolean; locked:boolean; admin:boolean; username?:string; canSetup?:boolean; used:number; quota:number; limit:number; channels:string[] }
 type Row = {id:number; name:string|null; created:string; last:string|null; used:number; suspended:boolean}
+type Phrase = {id:number; text:string; sentOn:string}
 type Stats = {total:number; active:number; blocked:number; matched:number; users:Row[]}
 const size = (b:number) => b < 1024 ? b+' B' : b<1048576 ? (b/1024).toFixed(1)+' KiB' : (b/1048576).toFixed(1)+' MiB'
 const date = (s:string|null) => s ? new Date(s).toLocaleDateString('vi-VN') : 'Chưa có'
@@ -117,6 +118,22 @@ export function Security() {
   </section>}</Loading>
 }
 
+function Phrases() {
+  const state=useLoad(()=>api.get<Phrase[]>(base+'/admin/phrases'),[])
+  const toast=useToast()
+  async function remove(id:number) {
+    try{await api.del(base+'/admin/phrases/'+id);state.reload()}
+    catch(e){toast((e as Error).message,true)}
+  }
+  return <section className="card protected"><h3>Câu người dùng gửi để dạy bot</h3>
+    <div className="hint">Chỉ gồm câu người dùng tự bấm gửi. Số dài và tên riêng đã được che.</div>
+    <Loading state={state}>{list=>list.length===0?<p className="sub">Chưa có câu nào.</p>:<>
+      {list.map(p=><div key={p.id} className="accountRow">
+        <div>{p.text}<div className="sub">{date(p.sentOn)}</div></div><span/>
+        <button className="btn small" onClick={()=>remove(p.id)}>Đã xử lý</button></div>)}
+    </>}</Loading></section>
+}
+
 export function Admin({self}:{self:number}) {
   const [q,setQ]=useState('')
   const [query,setQuery]=useState('')
@@ -153,6 +170,7 @@ export function Admin({self}:{self:number}) {
         <div className="inline"><button className="btn" disabled={!page} onClick={()=>setPage(page-1)}>‹ Trước</button>
           <span>Trang {page+1}</span><button className="btn" disabled={(page+1)*20>=s.matched} onClick={()=>setPage(page+1)}>Sau ›</button></div>
       </section>
+      <Phrases/>
     </div>}</Loading></>
 }
 

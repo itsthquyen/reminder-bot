@@ -5,14 +5,16 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.conversation.ConversationService;
+import vn.botnhacviec.common.exception.ApiException;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FlowTestBase;
 import vn.botnhacviec.support.MutableClock;
 
 import java.time.Instant;
-import java.util.UUID;
 import java.util.List;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -676,7 +678,7 @@ class SpendingFlowTest extends FlowTestBase {
     }
 
     @Autowired org.springframework.jdbc.core.JdbcTemplate database;
-    @Autowired vn.botnhacviec.spending.DebtLedger ledger;
+    @Autowired DebtLedgerService ledger;
 
     @Test
     void simultaneousRepaymentsUseOneRevision() throws Exception {
@@ -689,7 +691,7 @@ class SpendingFlowTest extends FlowTestBase {
             try {
                 ledger.change(uid,id,0,"PAY",1500000,java.time.LocalDate.of(2026,12,31),UUID.randomUUID());
                 return 200;
-            } catch(vn.botnhacviec.web.ApiException ex) {return ex.status();}
+            } catch(ApiException ex) {return ex.status();}
         };
         try(var pool=java.util.concurrent.Executors.newFixedThreadPool(2)) {
             var a=pool.submit(pay);

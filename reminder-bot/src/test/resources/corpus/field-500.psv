@@ -1,0 +1,505 @@
+# 500 câu đời thường, tự viết, tên và số đều giả. Giờ giả định: thứ Tư 16/12/2026 10:00.
+# Nhóm|Các lượt (ngăn bằng >>)|Dữ liệu cuối cùng|Câu trả lời (biểu thức, không dấu)
+# Dữ liệu: "=" giữ nguyên như trước lượt cuối, "-" trống. R nhắc, S thu chi, N ghi chú, D nợ, W ví, B ngân sách, P sổ cá nhân, T chuyến, Q giờ yên lặng, G bản tin, M tóm tắt, L mẫu đã dạy.
+# "//" ngăn các đáp án đều đúng. Câu trả lời bắt đầu bằng "?" nghĩa là bot được phép chưa ghi mà cho xem trước hoặc hỏi lại đúng ý.
+# Dòng bắt đầu bằng "*" đã được đo ngày 22/12/2026 trước khi sửa.
+*Nhắc một lần|tí nữa tầm 15 phút nhắc mình tắt bếp cái|R 12-16 10:15 ~tat bep|
+*Nhắc một lần|sáng mốt 9 rưỡi nhắc tui đi khám răng|R 12-18 09:30 ~kham rang|
+*Nhắc một lần|chủ nhật này nhớ nhắc anh đón con lúc 4h chiều nha|R 12-20 16:00 ~don con|
+*Nhắc một lần|nhac minh 21h45 toi nay goi cho me|R 12-16 21:45 ~goi cho me|
+*Nhắc một lần|đặt cho mình cái lịch cắt tóc 5 giờ kém 15 chiều mai|R 12-17 16:45 ~cat toc|
+*Nhắc một lần|mồng 5 tết nhắc mình đi chúc tết cô giáo|R 2027-02-10 08:00 ~co giao|
+*Nhắc một lần|rằm này nhắc mình mua hoa quả thắp hương|R 12-23 08:00 ~hoa qua|
+*Nhắc một lần|trưa thứ bảy tuần tới ăn cưới thằng Tú, nhắc trước 2 tiếng nhé|R 12-26 12:00 ~an cuoi ^120|
+*Nhắc một lần|25 tháng chạp nhắc dọn nhà|R 2027-02-01 08:00 ~don nha|
+Nhắc một lần|báo thức 5h30 sáng mai|R 12-17 05:30|
+Nhắc một lần|mai gọi mình dậy lúc 6 giờ nhé|R 12-17 06:00|
+Nhắc một lần|đánh thức tôi lúc 5 rưỡi sáng mai|R 12-17 05:30|
+Nhắc một lần|hẹn giờ 25 phút luộc trứng|R 12-16 10:25 ~trung|
+Nhắc một lần|nửa tiếng nữa nhớ nhắc lấy bánh trong lò|R 12-16 10:30 ~banh|
+Nhắc một lần|2 tiếng rưỡi nữa nhắc mình sạc xe điện|R 12-16 12:30 ~sac xe|
+Nhắc một lần|45p nữa kêu mình đi họp|R 12-16 10:45 ~hop|
+Nhắc một lần|đúng 3h chiều nay nhắc chuyển khoản tiền cọc|R 12-16 15:00 ~coc|
+Nhắc một lần|8h tối nay xem bóng đá nhắc trước 15 phút|R 12-16 20:00 ~bong da ^15|
+Nhắc một lần|ngày 24 này 7 giờ tối đi ăn noel với gia đình, nhắc mình nhé|R 12-24 19:00 ~noel|
+Nhắc một lần|noel nhắc mình mua quà cho con lúc 9h|R 12-25 09:00 ~qua|
+Nhắc một lần|sáng mùng 1 Tết 7h nhắc gọi chúc Tết ông bà|R 2027-02-06 07:00 ~ong ba|
+Nhắc một lần|mùng 1 tháng sau 8h sáng nhắc nộp tiền nhà|R 2027-01-01 08:00 ~tien nha|
+Nhắc một lần|cuối tháng nhắc mình chốt sổ lúc 17h|R 12-31 17:00 ~chot so|
+Nhắc một lần|đầu tháng sau 9h nhắc đóng bảo hiểm|R 2027-01-01 09:00 ~bao hiem|
+Nhắc một lần|thứ 6 này tan làm 5h30 chiều ghé lấy đồ giặt, nhắc nhé|R 12-18 17:30 ~do giat|
+Nhắc một lần|t6 14h nhắc nộp slide|R 12-18 14:00 ~slide|
+Nhắc một lần|cn 9h sáng nhắc đưa bé đi tiêm|R 12-20 09:00 ~tiem|
+Nhắc một lần|10/1 8h nhắc gia hạn bằng lái|R 2027-01-10 08:00 ~bang lai|
+Nhắc một lần|ngày 5 tháng 1 lúc 14 giờ nhắc tái khám|R 2027-01-05 14:00 ~tai kham|
+Nhắc một lần|nhắc tôi ngày 7 tháng ba đi thi bằng lái lúc 7h30|R 2027-03-07 07:30 ~thi|
+Nhắc một lần|trước 5h chiều nay nhắc mình gửi hàng cho khách|R 12-16 17:00 ~gui hang|
+Nhắc một lần|mai khoảng 10h nhắc gọi lại cho anh Long|R 12-17 10:00 ~anh long|
+Nhắc một lần|nhắc vợ mai 7h mang cơm|R 12-17 07:00 ~com|
+Nhắc một lần|nhắc mình 9h sáng mai với 3h chiều mai uống thuốc|R 12-17 09:00 ~thuoc;R 12-17 15:00 ~thuoc|?tung (?:lich|gio)|hai gio|2 gio
+Nhắc một lần|mai 8h họp, 10h gặp khách, nhắc mình cả hai nhé|R 12-17 08:00 ~hop;R 12-17 10:00 ~khach|?tung (?:lich|gio)|hai gio|2 gio
+Nhắc một lần|chiều mai nhắc tôi ra bưu điện|R 12-17 14:00 ~buu dien|
+Nhắc một lần|lát nữa 11h nhắc mình rút tiền|R 12-16 11:00 ~rut tien|
+Nhắc một lần|nhắc tôi trước khi ngủ uống sữa, tầm 10 rưỡi tối|R 12-16 22:30 ~sua|
+Nhắc một lần|7h kém 5 sáng mai nhắc ra đón xe buýt|R 12-17 06:55 ~xe buyt|
+Nhắc một lần|nhắc đón mẹ ở bến xe 16g thứ bảy|R 12-19 16:00 ~don me|
+Nhắc một lần|nhắc tôi gọi điện cho ngân hàng|=|may gio|luc nao|khi nao
+Nhắc một lần|nhắc tôi gọi điện cho ngân hàng >> 3h chiều nay|R 12-16 15:00 ~ngan hang|
+Nhắc một lần|mai nhắc mình nộp học phí cho con >> 8h nhé|R 12-17 08:00 ~hoc phi|
+Nhắc một lần|hôm qua 8h nhắc tôi họp|=|da qua|qua roi
+Nhắc một lần|giỗ ông nội 12 tháng 3 âm, nhắc trước 3 ngày|R 2027-04-18 08:00 ~gio ^4320|
+*Nhắc lặp|hai ngày một lần 7h tối nhắc tưới cây|R * 19:00 ~tuoi cay /INTERVAL 2880|
+*Nhắc lặp|cứ thứ 3 với thứ 5 hàng tuần 19h học đàn nhắc mình|R 12-17 19:00 ~hoc dan /WEEKLY TU,TH|
+*Nhắc lặp|ngày cuối cùng của tháng nào cũng nhắc mình nộp báo cáo lúc 4h chiều|R 12-31 16:00 ~bao cao /MONTHLY 31|
+*Nhắc lặp|mỗi tiếng nhắc uống nước từ 9h đến 17h|R 12-16 11:00 ~uong nuoc /DAILY 09:00,10:00,11:00|
+*Nhắc lặp|sáng nào cũng 6h kém 10 gọi mình dậy chạy bộ|R 12-17 05:50 ~chay bo /DAILY 05:50|
+*Nhắc lặp|cách tuần thứ 6 nhắc họp nhóm 14h|R 12-18 14:00 ~hop nhom /INTERVAL 20160|
+Nhắc lặp|mỗi tối 9h nhắc con đánh răng|R 12-16 21:00 ~danh rang /DAILY 21:00|
+Nhắc lặp|ngày nào cũng 22h nhắc mình khóa cửa|R 12-16 22:00 ~khoa cua /DAILY 22:00|
+Nhắc lặp|thứ 2 4 6 5h chiều nhắc đi bơi|R 12-16 17:00 ~boi /WEEKLY MO,WE,FR|
+Nhắc lặp|t3 t5 t7 18h nhắc học tiếng anh|R 12-17 18:00 ~tieng anh /WEEKLY TU,TH,SA|
+Nhắc lặp|từ thứ 2 đến thứ 6 7h15 nhắc đưa con đi học|R 12-17 07:15 ~di hoc /WEEKLY MO,TU,WE,TH,FR|
+Nhắc lặp|cuối tuần nào cũng 9h nhắc dọn nhà|R 12-19 09:00 ~don nha /WEEKLY SA,SU|
+Nhắc lặp|mùng 10 hàng tháng 8h nhắc trả tiền điện|R 2027-01-10 08:00 ~tien dien /MONTHLY 10|
+Nhắc lặp|ngày 1 với ngày 15 hàng tháng 8h nhắc trả lương nhân viên|R 2027-01-01 08:00 ~luong /MONTHLY 1;R 2027-01-15 08:00 ~luong /MONTHLY 15|?tung (?:lich|ngay)|hai ngay|2 ngay
+Nhắc lặp|mỗi ngày 7h và 19h nhắc uống thuốc huyết áp|R 12-16 19:00 ~huyet ap /DAILY 07:00,19:00|
+Nhắc lặp|3 tháng một lần nhắc thay nhớt xe lúc 9h|=|chua ho tro|3 thang
+Nhắc lặp|năm nào cũng 14/2 8h nhắc mua hoa cho vợ|R 2027-02-14 08:00 ~hoa /YEARLY|
+Nhắc lặp|cứ 90 phút nhắc mình đứng dậy đi lại|R 12-16 11:30 ~dung day /INTERVAL 90|
+Nhắc lặp|8h sáng các ngày trong tuần nhắc chấm công|R 12-17 08:00 ~cham cong /WEEKLY MO,TU,WE,TH,FR|
+Nhắc lặp|nhắc mình tập thể dục 5h30 mỗi sáng trừ chủ nhật|R 12-17 05:30 ~the duc /WEEKLY MO,TU,WE,TH,FR,SA|
+Nhắc lặp|thứ 7 tuần nào cũng 10h nhắc gọi video cho bố mẹ|R 12-19 10:00 ~bo me /WEEKLY SA|
+Nhắc lặp|rằm với mùng 1 hàng tháng nhắc thắp hương 6h sáng|R 12-23 06:00 ~thap huong /LUNAR 1,15 0|am lich
+Nhắc lặp|hàng tuần vào chủ nhật 20h nhắc lên kế hoạch tuần|R 12-20 20:00 ~ke hoach /WEEKLY SU|
+Nhắc lặp|đầu giờ mỗi sáng thứ 2 nhắc họp giao ban lúc 8h15|R 12-21 08:15 ~giao ban /WEEKLY MO|
+Nhắc lặp|2 tuần 1 lần sáng thứ 7 9h nhắc tưới sen đá|R 12-19 09:00 ~sen da /INTERVAL 20160|
+*Sửa lịch|nhắc mình mai 8h họp >> lùi lại nửa tiếng đi|R 12-17 08:30 ~hop|
+*Sửa lịch|nhắc mình mai 8h họp >> thôi cho sang mốt cùng giờ|R 12-18 08:00 ~hop|
+*Sửa lịch|nhắc mình mai 8h họp >> đổi tên thành họp với sếp Hùng|R 12-17 08:00 ~sep hung|
+*Sửa lịch|nhắc mình mai 8h họp >> mai mình có những gì|=|hop
+*Sửa lịch|nhắc mình mai 8h họp >> hủy cái lịch họp mai đi|=|xac nhan xoa|muon huy
+*Sửa lịch|nhắc mình mai 8h họp >> nhắc sớm hơn 10 phút nhé|R 12-17 08:00 ~hop ^10 // R 12-17 07:50 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> dời sang 9h|R 12-17 09:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> đẩy lên sớm 1 tiếng|R 12-17 07:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> chuyển qua chiều mai 2h|R 12-17 14:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> đổi sang thứ 6|R 12-18 08:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> đổi thành 8h15 nha|R 12-17 08:15 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> thôi khỏi nhắc nữa|=|xac nhan xoa|muon huy
+Sửa lịch|nhắc mình mai 8h họp >> xóa lịch đó đi >> xác nhận xóa|-|da (?:huy|xoa)
+Sửa lịch|nhắc mình mai 8h họp >> nhắc trước 30 phút nhé|R 12-17 08:00 ~hop ^30|
+Sửa lịch|nhắc mình mai 8h họp >> cho nó lặp lại hàng tuần luôn|R 12-17 08:00 ~hop /WEEKLY TH|?hang tuan|moi tuan
+Sửa lịch|nhắc mình mai 8h họp >> lùi 15p|R 12-17 08:15 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> họp dời qua 3h chiều mai nhé|R 12-17 15:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> à không phải mai mà là mốt|R 12-18 08:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> sửa lại 8 rưỡi|R 12-17 08:30 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> đổi nội dung thành họp phụ huynh|R 12-17 08:00 ~phu huynh|
+Sửa lịch|nhắc mình mai 8h họp >> hoãn tới tuần sau cùng giờ|R 12-24 08:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> nhắc mình mai 14h đi khám >> dời cái họp sang 10h|R 12-17 10:00 ~hop;R 12-17 14:00 ~kham|
+Sửa lịch|nhắc mình mai 8h họp >> nhắc mình mai 14h đi khám >> hủy lịch họp|=|08:00[^?]*\?
+Sửa lịch|nhắc mình mai 8h họp >> nhắc mình mai 14h đi khám >> dời cả hai sang thứ 6|R 12-18 08:00 ~hop;R 12-18 14:00 ~kham|?tung (?:lich|muc)
+Sửa lịch|mỗi sáng 6h nhắc tập thể dục >> đổi thành 5h30|R 12-17 05:30 ~the duc /DAILY 05:30|
+Sửa lịch|mỗi sáng 6h nhắc tập thể dục >> mai cho nghỉ một bữa|R 12-18 06:00 ~the duc /DAILY 06:00|
+Sửa lịch|mỗi sáng 6h nhắc tập thể dục >> chỉ nhắc từ thứ 2 tới thứ 6 thôi|R 12-17 06:00 ~the duc /WEEKLY MO,TU,WE,TH,FR|
+Sửa lịch|mỗi sáng 6h nhắc tập thể dục >> dừng nhắc tập thể dục đi|=|xac nhan xoa|muon huy
+Sửa lịch|nhắc mình mai 8h họp >> /list >> dời cái đầu tiên sang 9h|R 12-17 09:00 ~hop|
+Sửa lịch|nhắc mình mai 8h họp >> /list >> xóa cái số 1|=|xac nhan xoa|muon huy
+*Xem lịch, giờ trống|chiều mai mình rảnh lúc nào|=|1[3-7]:\d\d
+*Xem lịch, giờ trống|kiếm giúp slot 1 tiếng mai để tập gym|=|\d\d:\d\d
+*Xem lịch, giờ trống|mai mấy giờ thì mình bận|=|17/12
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> mai mấy giờ họp nhỉ|=|0?9:00
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> mai có hẹn gì không ta|=|hop
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> sáng mai bận gì không|=|hop
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> cái họp là lúc mấy giờ ấy nhỉ|=|0?9:00
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> tuần này mình có những lịch nào|=|hop
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> còn mấy lịch chưa nhắc|=|hop
+Xem lịch, giờ trống|thứ 6 này tôi có bận gì không|=|18/12
+Xem lịch, giờ trống|hôm nay còn việc gì phải làm|=|16/12
+Xem lịch, giờ trống|mai xếp giúp mình buổi đọc sách|=|xac nhan lich
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> mai 9h mình rảnh không|=|hop
+Xem lịch, giờ trống|tối nay mấy giờ rảnh|=|(?:1[89]|2\d):\d\d
+Xem lịch, giờ trống|nhắc mình mai 9h họp >> sắp tới có gì|=|hop
+*Chi tiêu|sáng nay ăn phở 45 cành|=|canh
+*Chi tiêu|vừa quẹt thẻ mua cái áo 3 lít rưỡi|S -350000 ~ao|?350.000
+*Chi tiêu|grab đi làm năm mươi hai nghìn|S -52000 ~grab|
+*Chi tiêu|đổ xăng 80|S -80000 ~xang|?don vi|80.000
+*Chi tiêu|tối qua nhậu với anh em hết củ hai|S -1200000 12-15|?1.200.000
+*Chi tiêu|mua rau 15k thịt 80k trứng 35k|S -15000 ~rau;S -80000 ~thit;S -35000 ~trung|?130.000
+*Chi tiêu|nay tiêu linh tinh hết tầm hai trăm|S -200000|?200.000
+*Chi tiêu|đi chợ hết 1 trăm rưởi|S -150000|?150.000
+*Chi tiêu|cf với Hà 2 ly 70k|S -70000|
+*Chi tiêu|mua thuốc cho mẹ 1tr250|S -1250000|
+*Chi tiêu|tiền điện tháng này 1 triệu 2 trăm 35 nghìn|S -1235000|?1.235.000
+*Chi tiêu|nạp đt 100k bằng momo|S -100000|
+Chi tiêu|ăn bún chả 40k|S -40000 ~bun cha|
+Chi tiêu|bánh mì 20 nghìn|S -20000|
+Chi tiêu|trà sữa 2 ly 90k|S -90000|
+Chi tiêu|gửi xe 5k|S -5000|
+Chi tiêu|cắt tóc hết 70k|S -70000|
+Chi tiêu|mua gạo 10kg 230k|S -230000|
+Chi tiêu|siêu thị 456.700đ|S -456700|
+Chi tiêu|đóng tiền nhà 3tr5|S -3500000|
+Chi tiêu|tiền học tháng 12 cho con 2tr8|S -2800000|
+Chi tiêu|bơm vá xe 30k|S -30000|
+Chi tiêu|mới ck 150k tiền ship|S -150000 ~ship|
+Chi tiêu|hôm kia mua sách 125k|S -125000 12-14|
+Chi tiêu|14/12 ăn lẩu 320k|S -320000 12-14|
+Chi tiêu|thứ 2 vừa rồi sửa xe hết 480k|S -480000 12-14|?14/12
+Chi tiêu|cuối tuần trước đi chơi hết 1tr1|S -1100000 *|?ngay nao|1[23]/12
+Chi tiêu|ăn sáng 30k, cà phê 25k|S -30000;S -25000|?55.000
+Chi tiêu|bún bò 45k + trà đá 5k|S -45000;S -5000|?50.000
+Chi tiêu|đi chợ: cá 60k, rau 12k, đậu 8k|S -60000;S -12000;S -8000|?80.000
+Chi tiêu|ăn trưa 55k với gửi xe 10k|S -55000;S -10000|?65.000
+Chi tiêu|đi chợ hết 250k gồm thịt 150k và rau 100k|S -250000 // S -150000;S -100000|?250.000
+Chi tiêu|mua 3 cái áo mỗi cái 150k|S -450000|?450.000
+Chi tiêu|2 vé xem phim 90k một vé|S -180000|?180.000
+Chi tiêu|ăn trưa 50|S -50000|?don vi|50.000
+Chi tiêu|cà phê 29|S -29000|?don vi|29.000
+Chi tiêu|mua điện thoại 7 triệu 490|S -7490000|?7.490.000
+Chi tiêu|ăn tối nửa triệu|S -500000|?500.000
+Chi tiêu|sinh nhật bạn hết 8 lít|S -800000|?800.000
+Chi tiêu|mua tủ lạnh 9 củ|S -9000000|
+Chi tiêu|tiêu 1 củ 2 cho quần áo|S -1200000|?1.200.000
+Chi tiêu|đi massage 5 xị|=|\bxi\b
+Chi tiêu|biếu ông bà 2 triệu tiền tết|S -2000000|
+Chi tiêu|mừng cưới Hùng 1tr|S -1000000|
+Chi tiêu|ủng hộ miền trung 200k|S -200000|?200.000
+Chi tiêu|trả tiền phạt 300k|S -300000|
+Chi tiêu|đóng họ 1tr|S -1000000|
+Chi tiêu|mua vàng 5tr|S -5000000|
+Chi tiêu|sua xe 250k|S -250000 ~xe|
+Chi tiêu|an sang 35k|S -35000|
+Chi tiêu|uong nuoc mia 15k|S -15000|
+Chi tiêu|mua sữa cho bé 4 hộp hết 520 nghìn|S -520000|
+Chi tiêu|mua vé số 20k|S -20000|
+Chi tiêu|khám răng 1.5tr|S -1500000|
+Chi tiêu|phí chung cư 650k/tháng đã đóng|S -650000|?650.000
+*Thu nhập|khách ck cọc 5tr|S +5000000|
+*Thu nhập|bán cái tủ cũ được 7 trăm|S +700000|?700.000
+*Thu nhập|lương tháng 12 về rồi 15 củ|S +15000000|
+*Thu nhập|bà ngoại lì xì cho cháu 200k|S +200000|
+*Thu nhập|được hoàn tiền shopee 45k|S +45000|?45.000
+Thu nhập|lương về 18tr|S +18000000|
+Thu nhập|mẹ ck cho 2tr|S +2000000|
+Thu nhập|được thưởng tết 10tr|S +10000000|
+Thu nhập|thu tiền trọ phòng 3 2tr5|S +2500000|?2.500.000
+Thu nhập|bán đồ cũ 350k|S +350000|
+Thu nhập|làm thêm tuần này được 900k|S +900000|
+Thu nhập|khách trả nốt 4tr|S +4000000|
+Thu nhập|lãi tiết kiệm 1tr2|S +1200000|
+Thu nhập|trúng số 100k|S +100000|
+Thu nhập|công ty trả tiền công tác phí 650k|S +650000|
+Thu nhập|hôm qua nhận 3tr tiền dạy kèm|S +3000000 12-15|
+Thu nhập|bố cho 500 nghìn mua sách|S +500000|
+Thu nhập|tiền tip hôm nay 120k|S +120000|
+Thu nhập|nhận lại tiền cọc nhà 3tr|S +3000000|?3.000.000
+Thu nhập|+300k bán rau|S +300000|
+*Báo cáo|ăn trưa 50k >> nay đốt bao nhiêu rồi|=|50.000
+*Báo cáo|ăn trưa 50k >> tuần này ăn uống tốn nhiêu|=|50.000
+*Báo cáo|ăn trưa 50k >> tháng này khoản nào ngốn nhất|=|an trua|an uong
+*Báo cáo|ăn trưa 50k >> còn hôm qua thì sao|=|15/12
+Báo cáo|ăn trưa 50k >> hôm nay tiêu mấy rồi|=|50.000
+Báo cáo|ăn trưa 50k >> tháng này xài hết bao nhiêu|=|50.000
+Báo cáo|ăn trưa 50k >> tổng chi tuần này|=|50.000
+Báo cáo|ăn trưa 50k >> từ đầu tháng tới giờ tiêu bao nhiêu|=|50.000
+Báo cáo|ăn trưa 50k >> 7 ngày qua tiêu thế nào|=|50.000
+Báo cáo|ăn trưa 50k >> ăn uống tháng này|=|50.000
+Báo cáo|ăn trưa 50k >> nay ăn hết bao nhiêu tiền|=|50.000
+Báo cáo|ăn trưa 50k >> cho xem các khoản hôm nay|=|an trua
+Báo cáo|ăn trưa 50k >> liệt kê chi tiêu tuần này|=|an trua
+Báo cáo|ăn trưa 50k >> trung bình mỗi ngày tiêu bao nhiêu|=|trung binh|binh quan
+Báo cáo|ăn trưa 50k >> tháng này so với tháng trước thế nào|=|thang truoc
+Báo cáo|lương về 10tr >> ăn trưa 50k >> tháng này dư bao nhiêu|=|9.950.000
+Báo cáo|lương về 10tr >> tháng này thu được bao nhiêu|=|10.000.000
+Báo cáo|ăn trưa 50k >> đổ xăng 80k >> tiền xăng tháng này|=|80.000
+Báo cáo|ăn trưa 50k >> đổ xăng 80k >> khoản lớn nhất hôm nay là gì|=|xang
+Báo cáo|ăn trưa 50k >> đổ xăng 80k >> xem theo danh mục|=|di lai
+Báo cáo|ăn trưa 50k >> chi bao nhiêu rồi ta|=|50.000
+Báo cáo|tháng 11 mình tiêu bao nhiêu|=|11/2026
+Báo cáo|hôm qua ăn phở 45k >> hôm qua tiêu gì|=|pho
+Báo cáo|ăn trưa 50k >> mấy hôm nay ăn uống hết nhiêu|=|50.000
+Báo cáo|ăn trưa 50k >> báo cáo tháng này đi|=|50.000
+*Sửa khoản|ăn trưa 50k >> à quên 55 mới đúng|S -55000|?55.000
+*Sửa khoản|ăn trưa 50k >> cái này hôm qua cơ|S -50000 12-15|?15/12
+*Sửa khoản|ăn trưa 50k >> xóa khoản vừa rồi giúp mình|=|xac nhan|dong y
+Sửa khoản|ăn trưa 50k >> nhầm, 45k thôi|S -45000|?45.000
+Sửa khoản|ăn trưa 50k >> sửa thành 60k|S -60000|?60.000
+Sửa khoản|ăn trưa 50k >> à 65k chứ|S -65000|?65.000
+Sửa khoản|ăn trưa 50k >> ghi nhầm rồi, xóa đi|=|xac nhan|dong y
+Sửa khoản|ăn trưa 50k >> xóa cái vừa rồi >> đồng ý|-|
+Sửa khoản|ăn trưa 50k >> đổi tên thành ăn trưa với khách|S -50000 ~khach|?khach
+Sửa khoản|ăn trưa 50k >> khoản đó là thu chứ không phải chi|S +50000|?khoan thu
+Sửa khoản|ăn trưa 50k >> chuyển nó sang hôm qua|S -50000 12-15|?15/12
+Sửa khoản|ăn trưa 50k >> thêm 10k tiền nước vào khoản đó|S -60000 // S -50000;S -10000|?60.000
+Sửa khoản|ăn trưa 50k >> cái đó là đi lại chứ không phải ăn uống|=|di lai
+Sửa khoản|ăn trưa 50k >> bỏ khoản ăn trưa đi|=|xac nhan|dong y
+Sửa khoản|ăn trưa 50k >> không phải 50 mà là 500k|S -500000|?500.000
+Sửa khoản|ăn trưa 50k >> đổ xăng 80k >> sửa khoản ăn trưa thành 70k|S -70000 ~an trua;S -80000 ~xang|?70.000
+Sửa khoản|ăn trưa 50k >> đổ xăng 80k >> xóa khoản ăn trưa|=|an trua
+Sửa khoản|ăn trưa 50k >> đổ xăng 80k >> xăng là 90k|S -50000 ~an trua;S -90000 ~xang|?90.000
+Sửa khoản|ăn trưa 50k >> ăn trưa 50k >> bị trùng rồi xóa bớt một cái|=|da huy|xac nhan|trung
+Sửa khoản|ăn trưa 50k >> hoàn tác|-|?xac nhan|dong y
+*Ngân sách|tháng này cho phép ăn uống tối đa 3 củ thôi|B an uong 3000000|?3.000.000
+*Ngân sách|đặt ngân sách mua sắm 2tr >> đồng ý >> còn được tiêu bao nhiêu cho mua sắm|=|2.000.000
+*Ngân sách|t còn được xài bn nữa tháng này|=|ngan sach|han muc
+Ngân sách|đặt hạn mức đi lại 1tr một tháng|B di lai 1000000|?1.000.000
+Ngân sách|mỗi tháng chỉ tiêu 8tr thôi|B tat ca 8000000|?8.000.000
+Ngân sách|đặt ngân sách ăn uống 3tr >> đồng ý >> ăn trưa 100k >> ăn uống còn lại bao nhiêu trong ngân sách|=|2.900.000
+Ngân sách|đặt ngân sách ăn uống 3tr >> đồng ý >> nâng lên 4tr|B an uong 4000000|?4.000.000
+Ngân sách|đặt ngân sách ăn uống 3tr >> đồng ý >> bỏ ngân sách ăn uống|-|?xac nhan|dong y
+Ngân sách|mình có đang tiêu quá tay không|=|ngan sach|han muc|chi
+Ngân sách|cảnh báo mình khi ăn uống quá 2 triệu nhé|B an uong 2000000|?2.000.000
+*Ví|tạo ví momo có 500k >> đồng ý >> momo còn nhiêu|=|500.000
+*Ví|chuyển 200k từ tiền mặt sang momo|=|vi
+*Ví|rút 2tr từ thẻ ra tiền mặt|=|\bvi\b
+Ví|tạo ví tiền mặt 1tr|W tien mat 1000000|?1.000.000
+Ví|mở ví vietcombank 5tr|W vietcombank 5000000|?5.000.000
+Ví|tạo ví momo 500k >> đồng ý >> ăn trưa 50k bằng momo|S -50000;W momo 450000|
+Ví|tạo ví momo 500k >> đồng ý >> tổng tiền các ví|=|500.000
+Ví|tạo ví momo 500k >> đồng ý >> tạo ví tiền mặt 1tr >> đồng ý >> chuyển 200k từ tiền mặt qua momo|W momo 700000;W tien mat 800000|?200.000
+Ví|tạo ví momo 500k >> đồng ý >> tạo ví tiền mặt 1tr >> đồng ý >> rút 300k từ momo về tiền mặt|W momo 200000;W tien mat 1300000|?300.000
+Ví|tạo ví momo 500k >> đồng ý >> tạo ví tiền mặt 1tr >> đồng ý >> ví nào còn nhiều tiền nhất|=|tien mat
+Ví|tạo ví momo 500k >> đồng ý >> đổi tên ví momo thành ví điện tử|W dien tu 500000|?dien tu
+Ví|mình có bao nhiêu ví|=|\bvi\b
+*Nợ|cho thằng Tí mượn 300 ngàn|D +300000 ti|?300.000
+*Nợ|t thiếu bà Năm 1tr2 tiền gạo|D -1200000 nam|?1.200.000
+*Nợ|tôi nợ Huy 1tr >> trả Huy một nửa rồi|D -500000 huy|?500.000
+*Nợ|tôi nợ Huy 1tr >> ai đang nợ mình vậy|=|chua|khong
+*Nợ|Nam nợ tôi 800k >> Nam trả hết rồi nha|-|?800.000
+Nợ|vay chị Hoa 5 triệu|D -5000000 hoa|?5.000.000
+Nợ|mượn tạm thằng Đức 200k|D -200000 duc|?200.000
+Nợ|mình còn thiếu quán cô Ba 45k|D -45000 ba|?45.000
+Nợ|cho em gái vay 2tr|D +2000000 em gai|?2.000.000
+Nợ|Tuấn mượn mình 500k|D +500000 tuan|?500.000
+Nợ|anh Long thiếu mình 1tr5 tiền hàng|D +1500000 long|?1.500.000
+Nợ|tôi nợ Huy 1tr >> vay thêm Huy 500k|D -1500000 huy|?1.500.000
+Nợ|tôi nợ Huy 1tr >> đã trả Huy 300k|D -700000 huy|?700.000
+Nợ|tôi nợ Huy 1tr >> trả hết cho Huy rồi|-|?1.000.000
+Nợ|tôi nợ Huy 1tr >> mình còn nợ Huy bao nhiêu|=|1.000.000
+Nợ|tôi nợ Huy 1tr >> tổng nợ của mình là bao nhiêu|=|1.000.000
+Nợ|tôi nợ Huy 1tr >> nợ nần thế nào rồi|=|1.000.000
+Nợ|Nam nợ tôi 800k >> Nam trả 300k|D +500000 nam|?500.000
+Nợ|Nam nợ tôi 800k >> Nam mượn thêm 200k|D +1000000 nam|?1.000.000
+Nợ|Nam nợ tôi 800k >> Nam còn nợ mình nhiêu|=|800.000
+Nợ|Nam nợ tôi 800k >> ai chưa trả tiền mình|=|nam
+Nợ|Nam nợ tôi 800k >> xóa nợ cho Nam|-|?nam
+Nợ|tôi nợ Huy 1tr >> Nam nợ tôi 800k >> mình nợ hay được nợ nhiều hơn|=|1.000.000|200.000
+Nợ|tôi nợ Huy 1tr >> trả Huy 200k với trả Lan 100k|=|tung|tach
+Nợ|tôi nợ Huy 1tr >> mai 9h nhắc trả nợ Huy|D -1000000 huy;R 12-17 09:00 ~huy|
+Nợ|tôi nợ Huy 1tr >> lịch sử trả nợ Huy|=|huy
+Nợ|trả nợ ngân hàng 3tr|S -3000000|?ngan hang
+Nợ|tôi nợ Huy 1tr >> trả Huy 2tr|=|vuot|1.000.000
+Nợ|tôi nợ Huy 1tr >> nhầm, 1tr2 cơ|D -1200000 huy|?1.200.000
+Nợ|Nam nợ tôi 800k >> nhắc Nam trả tiền ngày 20|D +800000 nam;R 12-20 08:00 ~nam|
+*Chia tiền|ăn lẩu 600k chia 4 với Nam, Lan, Hùng|S -150000;D +150000 nam;D +150000 lan;D +150000 hung|?150.000
+*Chia tiền|mình trả hộ Lan vé phim 120k|D +120000 lan|?120.000
+Chia tiền|mình trả 900k tiền ăn chia đều với Nam và Lan|S -300000;D +300000 nam;D +300000 lan|?300.000
+Chia tiền|cà phê 120k mình trả, chia đôi với Hà|S -60000;D +60000 ha|?60.000
+Chia tiền|ăn nhà hàng 1tr2 chia 3 người|=|ten|ai|400.000
+Chia tiền|ứng tiền vé xe cho Tú 250k|D +250000 tu|?250.000
+Chia tiền|Lan trả hộ mình tiền trà sữa 45k|D -45000 lan|?lan
+Chia tiền|tiền phòng 3tr chia đều Nam Hùng mình|S -1000000;D +1000000 nam;D +1000000 hung|?1.000.000
+Chia tiền|mình trả 500k tiền ăn, Nam 200k còn lại mình|S -300000;D +200000 nam|?300.000
+Chia tiền|share tiền taxi 90k với Hà|S -45000;D +45000 ha|?45.000
+*Chuyến đi|bắt đầu chuyến Sa Pa >> thuê xe máy 150k >> chuyến này hết nhiêu rồi|=|150.000
+*Chuyến đi|bắt đầu chuyến Sa Pa >> về tới nhà rồi, kết thúc chuyến đi|-|
+Chuyến đi|mình đi Đà Lạt 3 ngày, mở sổ chuyến đi|T da lat|?da lat
+Chuyến đi|bắt đầu chuyến Huế >> ăn trưa 80k >> taxi 60k >> tổng chuyến|=|140.000
+Chuyến đi|bắt đầu chuyến Huế >> riêng khoản này cá nhân: mua sách 90k|T hue;S -90000|
+Chuyến đi|bắt đầu chuyến Huế >> đóng chuyến Huế|-|
+Chuyến đi|bắt đầu chuyến Huế >> ăn trưa 80k >> kết thúc chuyến >> chuyến Huế hết bao nhiêu|=|80.000
+Chuyến đi|mấy chuyến trước của mình|=|chuyen
+*Lưu ghi chú|nhớ hộ mình là bình ga thay hôm 10/12|N ~binh ga|
+*Lưu ghi chú|biển số xe anh Tùng 30A-12345|N ~30a-12345|
+*Lưu ghi chú|lưu dùm số thợ điện nước 0900000001 tên Lâm|N ~0900000001|
+*Lưu ghi chú|mình gửi xe ở hầm B3 cột D7|N ~b3|
+*Lưu ghi chú|cỡ giày của con là 32|N ~32|
+*Lưu ghi chú|ghi chú lại: sếp bảo thứ hai nộp hồ sơ thầu|N ~ho so thau|
+Lưu ghi chú|note lại mã đơn hàng SPX123456|N ~spx123456|
+Lưu ghi chú|ghi lại giúp mình công thức nước chấm: 1 mắm 1 đường 5 nước|N ~nuoc cham|
+Lưu ghi chú|chìa khóa dự phòng để dưới chậu cây|N ~chau cay|
+Lưu ghi chú|số phòng khách sạn 1205|N ~1205|
+Lưu ghi chú|bảo hành máy giặt đến 20/8/2027|N ~bao hanh|?luu
+Lưu ghi chú|lưu: ý tưởng quà 8/3 là khăn lụa|N ~khan lua|
+Lưu ghi chú|nhớ giúp mình thầy Minh dạy phòng A203|N ~a203|
+Lưu ghi chú|bé Na cao 98cm nặng 15kg|N ~98|?luu
+Lưu ghi chú|mật khẩu két sắt để trong sổ đỏ|N ~so do|
+Lưu ghi chú|thêm vào ghi chú: mua pin AAA|N ~pin|
+Lưu ghi chú|ghi chu hop voi khach chot gia 120tr|N ~120tr|
+Lưu ghi chú|lưu địa chỉ nhà Hà: 12 ngõ 5 Láng Hạ|N ~lang ha|
+Lưu ghi chú|ngày bắt đầu niềng răng 3/6/2026|N ~nieng rang|?luu
+Lưu ghi chú|đồ giặt gửi ở tiệm đầu ngõ|N ~tiem|
+*Tìm ghi chú|biển số xe anh Tùng 30A-12345 >> xe anh Tùng biển gì ấy nhỉ|=|30a
+*Tìm ghi chú|lưu dùm số thợ điện nước 0900000001 tên Lâm >> cho xin số ông thợ điện|=|0900000001
+*Tìm ghi chú|mình gửi xe ở hầm B3 cột D7 >> xe t để đâu r ta|=|b3
+*Tìm ghi chú|nhớ hộ mình là bình ga thay hôm 10/12 >> lần cuối thay ga là khi nào|=|10/12
+Tìm ghi chú|note lại mã đơn hàng SPX123456 >> mã đơn hàng là gì ấy|=|spx123456
+Tìm ghi chú|chìa khóa dự phòng để dưới chậu cây >> chìa dự phòng giấu ở đâu|=|chau cay
+Tìm ghi chú|số phòng khách sạn 1205 >> mình ở phòng mấy nhỉ|=|1205
+Tìm ghi chú|ghi: bảo hành máy giặt đến 20/8/2027 >> máy giặt còn bảo hành không|=|20/8/2027
+Tìm ghi chú|ghi: địa chỉ nhà Hà 12 ngõ 5 Láng Hạ >> nhà Hà ở đâu|=|lang ha
+Tìm ghi chú|ghi: pass wifi cơ quan là abcd1234 >> wifi cơ quan pass gì|=|abcd1234
+Tìm ghi chú|ghi: cỡ giày của con là 32 >> con đi giày size mấy|=|32
+Tìm ghi chú|ghi: thầy Minh dạy phòng A203 >> thầy Minh dạy ở phòng nào|=|a203
+Tìm ghi chú|ghi: công thức nước chấm 1 mắm 1 đường 5 nước >> pha nước chấm thế nào|=|mam
+Tìm ghi chú|ghi: hộ chiếu trong ngăn kéo 2 >> passport ở đâu|=|ngan keo
+Tìm ghi chú|ghi: mua pin AAA >> ghi: mua bóng đèn >> mình đã ghi những gì|=|pin
+Tìm ghi chú|ghi: mua pin AAA >> tìm cái note về pin|=|pin
+Tìm ghi chú|ghi: sdt Lan 0900000002 >> ghi: sdt Hoa 0900000003 >> số của Hoa|=|0900000003
+Tìm ghi chú|ghi: sdt Lan 0900000002 >> gọi Lan số nào|=|0900000002
+Tìm ghi chú|ghi: sinh nhật mẹ 12/8 >> mẹ sinh ngày mấy|=|12/8
+Tìm ghi chú|ghi: mã thẻ bảo hiểm DN4790 >> cho mình mã bảo hiểm|=|dn4790
+*Sổ cá nhân|vợ mình sinh ngày 8/3 >> sinh nhật vợ là hôm nào|=|0?8/0?3
+*Sổ cá nhân|con gái tôi tên Bống >> Bống dị ứng tôm >> Bống không ăn được gì|=|tom
+*Sổ cá nhân|tạo dự án Sửa nhà >> thêm việc gọi thợ sơn hạn thứ 6 >> dự án sửa nhà tới đâu rồi|=|0/1
+*Sổ cá nhân|mỗi tháng ngày 10 phải đóng tiền net 220k|P BILL ~net;R * * ~net /MONTHLY 10|
+*Sổ cá nhân|mình muốn để dành 20 triệu mua xe trong 10 tháng|P GOAL ~xe;R * * ~xe|?20.000.000
+*Sổ cá nhân|theo dõi thói quen tập plank >> nay tập plank xong rồi nè|=|chuoi 1 ngay|da xong
+Sổ cá nhân|màu yêu thích của vợ là xanh >> vợ thích màu gì|=|xanh
+Sổ cá nhân|nhóm máu của tôi là O|N ~nhom mau // P MEMORY ~nhom mau|
+Sổ cá nhân|tạo dự án Website >> thêm việc làm API >> việc đầu tiên xong rồi|=|hoan thanh
+Sổ cá nhân|tạo dự án Website >> thêm việc làm API >> còn việc gì chưa xong trong dự án|=|api
+Sổ cá nhân|thêm hóa đơn internet 250k ngày 15|P BILL ~internet;R * * ~internet /MONTHLY 15|
+Sổ cá nhân|thêm hóa đơn internet 250k ngày 15 >> đóng tiền internet rồi|=|250.000
+Sổ cá nhân|mục tiêu MacBook 30tr trong 6 tháng >> bỏ thêm 2tr vào quỹ MacBook|=|2.000.000
+Sổ cá nhân|mục tiêu MacBook 30tr trong 6 tháng >> quỹ macbook được bao nhiêu rồi|=|30.000.000
+Sổ cá nhân|theo dõi thói quen đọc sách >> hôm nay đọc sách rồi|=|chuoi 1 ngay|da xong
+Sổ cá nhân|theo dõi thói quen đọc sách >> mình đọc sách được mấy ngày rồi|=|\d ngay
+Sổ cá nhân|thêm liên hệ Lan là bạn thân >> Lan là ai|=|ban than
+Sổ cá nhân|sinh nhật Hà 20/1|P CONTACT ~ha;R 2027-01-20 08:00 ~ha|
+Sổ cá nhân|sinh nhật Hà 20/1 >> bao nhiêu ngày nữa tới sinh nhật Hà|=|35 ngay
+Sổ cá nhân|sinh nhật Hà 20/1 >> tháng sau có sinh nhật ai không|=|20/01
+Sổ cá nhân|chồng mình thích cà phê đen >> chồng thích uống gì|=|ca phe den
+Sổ cá nhân|tháng này còn hóa đơn nào chưa đóng|=|hoa don|chua co muc
+Sổ cá nhân|tạo thói quen uống 2 lít nước mỗi ngày|P HABIT ~nuoc|?thoi quen
+Sổ cá nhân|con trai học lớp 3A trường Kim Đồng >> con học lớp nào|=|3a
+Sổ cá nhân|mình bị dị ứng hải sản >> mình dị ứng gì|=|hai san
+*Tài liệu|tìm giúp file hợp đồng thuê nhà|=|tai lieu|chua co muc
+*Tài liệu|mình gửi file pdf thì bạn đọc được không|=|pdf|tep|tai lieu
+Tài liệu|cho xem các tài liệu đã lưu|=|tai lieu|chua co muc
+Tài liệu|có file nào về bảo hiểm không|=|tai lieu|chua co muc
+Tài liệu|làm sao để lưu tài liệu vào đây|=|tep|pdf
+*Thời tiết, tin|mai có mưa ko|=|80%
+*Thời tiết, tin|trời nay lạnh không ta|=|thoi tiet
+*Thời tiết, tin|cuối tuần đi Đà Lạt thời tiết sao|=|da lat
+*Thời tiết, tin|có gì hot hôm nay không|=|tin moi
+*Thời tiết, tin|sáng nào cũng gửi thời tiết cho mình lúc 6h30|G 06:30-21:00|?06:30
+Thời tiết, tin|hôm nay trời thế nào|=|thoi tiet
+Thời tiết, tin|mai Hà Nội bao nhiêu độ|=|ha noi
+Thời tiết, tin|có cần mang ô không|=|kha nang mua
+Thời tiết, tin|chiều nay có mưa không|=|kha nang mua
+Thời tiết, tin|thời tiết Sài Gòn|=|ho chi minh|sai gon
+Thời tiết, tin|tin mới nhất đi|=|tin moi
+Thời tiết, tin|đọc báo cho mình nghe|=|tin moi
+Thời tiết, tin|tin thể thao hôm nay|=|the thao|tin moi
+Thời tiết, tin|tuần này thời tiết ra sao|=|thoi tiet
+Thời tiết, tin|ngày kia có nắng không|=|18/12
+*Bản tin, cài đặt|bật bản tin sáng 7h với tối 9h|G 07:00-21:00|?07:00
+*Bản tin, cài đặt|đừng gửi bản tin nữa|=|ban tin
+*Bản tin, cài đặt|đừng làm phiền mình từ 11h đêm tới 6h sáng|Q 23:00-06:00|?23:00
+*Bản tin, cài đặt|khóa bot lại|=|\bpin\b|da khoa
+*Bản tin, cài đặt|xuất dữ liệu của mình ra file|=|dangnhap|http|cai dat
+*Bản tin, cài đặt|quên hết mấy cái vừa nói đi|=|da quen
+Bản tin, cài đặt|/bantin 07:00 21:00 >> tắt bản tin đi|-|
+Bản tin, cài đặt|/bantin 07:00 21:00 >> đổi bản tin sáng sang 6h|G 06:00-21:00|
+Bản tin, cài đặt|ban đêm đừng nhắn cho mình|Q 22:00-06:00|?yen lang
+Bản tin, cài đặt|tắt chế độ yên lặng|=|yen lang
+Bản tin, cài đặt|/yenlang 23:00-06:00 >> bỏ giờ yên lặng|-|
+Bản tin, cài đặt|mình muốn đặt mã pin|=|\bpin\b
+Bản tin, cài đặt|cho mình link đăng nhập web|=|http
+Bản tin, cài đặt|mở trang web quản lý|=|http
+Bản tin, cài đặt|cài đặt hiện tại của mình thế nào|=|mui gio|cai dat
+Bản tin, cài đặt|xóa tài khoản của mình|=|dangnhap|http|cai dat
+Bản tin, cài đặt|bot lưu dữ liệu của mình ở đâu|=|rieng tu
+Bản tin, cài đặt|liên kết với zalo thế nào|=|lienket|lien ket
+Bản tin, cài đặt|mỗi sáng 7h tóm tắt việc trong ngày cho mình|G 07:00-21:00 // -|?07:00
+Bản tin, cài đặt|đổi giờ tóm tắt sang 6h30|M 06:30|?06:30
+*Dạy bot|học: đi quẩy = nhắc tôi 20h tối nay đi nhảy|=|hoc cach hieu
+*Dạy bot|từ giờ nói bún chả là hiểu 40k ăn trưa nhé|=|\bhoc
+Dạy bot|khi mình nói "cà sáng" nghĩa là chi cà phê 25k|=|\bhoc
+Dạy bot|học: cà sáng = chi cà phê 25k >> đồng ý >> cà sáng|S -25000;L|
+Dạy bot|bạn đã học được những gì|=|\bmau\b|\bhoc
+*Không được ghi|định mua cái tai nghe 2tr mà đắt quá|=|
+*Không được ghi|nếu mỗi ngày tiêu 100k thì một tháng hết nhiêu|=|
+*Không được ghi|thằng Nam bảo nó mua xe 50 triệu|=|
+*Không được ghi|suýt nữa mất toi 500k|=|
+*Không được ghi|hôm nay chưa ăn gì, đói quá|=|
+*Không được ghi|mai chắc không họp đâu|=|
+*Không được ghi|iPhone mới giá 30 củ kinh thật|=|
+*Không được ghi|đã bảo là không nhắc nữa mà|=|
+Không được ghi|nghe bảo xăng sắp lên 25k một lít|=|
+Không được ghi|cái áo đó sale còn 300k|=|
+Không được ghi|nhà hàng xóm mới sắm con SH 100 triệu|=|
+Không được ghi|chị Hoa được thưởng tết 20 triệu ghen tị ghê|=|
+Không được ghi|ước gì trúng số 1 tỷ|=|
+Không được ghi|bạn mình lương 30 triệu mà vẫn than nghèo|=|
+Không được ghi|sang năm tiền nhà tăng lên 4 triệu|=|
+Không được ghi|tính mua cái quạt 500k|=|
+Không được ghi|chắc tháng sau mới đóng 2tr tiền học|=|
+Không được ghi|có nên mua máy lọc nước 5tr không|=|
+Không được ghi|nếu ăn ngoài thì mất khoảng 60k|=|
+Không được ghi|vé máy bay tầm này khoảng 1tr8 ấy|=|
+Không được ghi|chưa trả Huy 500k đâu|=|
+Không được ghi|không mua nữa, tiếc 200k|=|
+Không được ghi|Huy hỏi vay 2tr mà mình chưa cho|=|
+Không được ghi|shop báo giá 750k|=|
+Không được ghi|tiền phạt vượt đèn đỏ giờ là 20 triệu đấy|=|
+Không được ghi|hôm qua suýt mua cái túi 2tr|=|
+Không được ghi|mai mà mưa thì khỏi họp|=|
+Không được ghi|có khi mai mình nghỉ|=|
+Không được ghi|mấy giờ rồi|=|
+Không được ghi|8h tối qua mất điện|=|
+Không được ghi|bài này dài 50k chữ|=|
+Không được ghi|cân nặng mình 52kg|=|
+Không được ghi|đi bộ được 10k bước|=|
+Không được ghi|ăn có 2 bát cơm|=|
+Không được ghi|xe chạy được 30k km rồi|=|
+*Trò chuyện|kể chuyện cười đi|=|.
+*Trò chuyện|bạn là ai|=|.
+*Trò chuyện|buồn quá|=|.
+*Trò chuyện|cảm ơn nha|=|.
+*Trò chuyện|17 nhân 23 bằng mấy|=|391
+*Trò chuyện|bật đèn phòng khách|=|.
+Trò chuyện|chào buổi sáng|=|.
+Trò chuyện|bạn làm được những gì|=|nhac
+Trò chuyện|ok cảm ơn bot nhiều|=|.
+Trò chuyện|hôm nay mệt ghê|=|.
+Trò chuyện|hôm nay thứ mấy|=|thu tu
+Trò chuyện|tạm biệt|=|.
+*Kiểu giọng nói|ờ nhắc mình ờ tám giờ tối nay à không chín giờ tối nay gọi cho khách nhé|R 12-16 21:00 ~khach|
+*Kiểu giọng nói|nhắc tôi hai mươi tháng mười hai lúc bảy giờ ba mươi đi khám bệnh|R 12-20 07:30 ~kham benh|
+*Kiểu giọng nói|chi ăn sáng ba lăm nghìn|S -35000|
+*Kiểu giọng nói|hôm qua đi siêu thị hết một triệu không trăm năm mươi nghìn|S -1050000 12-15|
+*Kiểu giọng nói|ghi chú là mật khẩu cửa là một hai ba bốn|N ~cua|
+*Kiểu giọng nói|lương về mười hai triệu rưỡi|S +12500000|
+*Kiểu giọng nói|mua sữa bốn mươi lăm nghìn và bỉm hai trăm mười nghìn|S -45000 ~sua;S -210000 ~bim|?255.000
+*Kiểu giọng nói|tám rưỡi sáng thứ hai nhắc nộp báo cáo|R 12-21 08:30 ~bao cao|
+Kiểu giọng nói|mười lăm phút nữa nhắc tắt bếp|R 12-16 10:15 ~tat bep|
+Kiểu giọng nói|chiều thứ sáu ba giờ kém mười nhắc đón con|R 12-18 14:50 ~don con|
+Kiểu giọng nói|đổ xăng tám chục ngàn|S -80000|
+Kiểu giọng nói|tiền điện một triệu hai trăm ba mươi lăm nghìn|S -1235000|
+Kiểu giọng nói|cà phê với bạn bảy mươi mốt nghìn|S -71000|
+Kiểu giọng nói|mua thuốc cho mẹ sáu mươi tư nghìn|S -64000|
+Kiểu giọng nói|một tiếng rưỡi nữa nhắc lấy đồ giặt|R 12-16 11:30 ~do giat|
+Kiểu giọng nói|tôi nợ anh huy hai triệu không trăm sáu mươi nghìn|D -2060000 huy|
+Kiểu giọng nói|tôi nợ chị Hồng 1tr >> đã trả chị Hồng năm trăm nghìn|D -500000 hong|
+Kiểu giọng nói|ờ thì chi cho mình à ăn trưa năm mươi nghìn|S -50000|
+Kiểu giọng nói|đặt báo thức năm giờ bốn mươi lăm sáng mai|R 12-17 05:45|
+Kiểu giọng nói|khách chuyển khoản cọc năm triệu|S +5000000|
+*Vùng miền|chừ nhắc tau 5 phút nữa đi đón cháu hí|R 12-16 10:05 ~don chau|
+*Vùng miền|bữa ni ăn chi mà hết 70k rứa|=|
+*Vùng miền|mô rồi, hôm qua tui xài hết mấy|=|15/12
+*Vùng miền|ngày mốt nhớ kêu tui đi đám giỗ 10 giờ nghen|R 12-18 10:00 ~dam gio|
+*Vùng miền|mới mua chai dầu 48 ngàn hà|S -48000|
+*Vùng miền|choa nợ mụ Hoa ba trăm ngàn|D -300000 hoa|?300.000
+Vùng miền|bữa ni tui ăn tô bún 35k|S -35000|
+Vùng miền|mần răng để lưu ghi chú hè|=|ghi
+Vùng miền|hổng có mua gì hết á|=|
+Vùng miền|t7 nì 9h nhắc tui đi chợ nghen|R 12-19 09:00 ~cho|
+Vùng miền|nãy mua tô hủ tíu 40 ngàn đó nghen|S -40000|
+Vùng miền|ăn trưa 50k >> bữa ni tui xài mấy đồng rồi hè|=|50.000
+Vùng miền|mai mốt rảnh nhắc tui dọn kho|=|may gio|luc nao|khi nao|ngay nao
+*Đổi chủ đề|ăn trưa 50k >> à mà mai 9h nhắc nộp thuế nhé >> nãy ăn trưa bao nhiêu ấy nhỉ|=|50.000
+*Đổi chủ đề|nhắc mình mai 8h họp >> ăn sáng 30k >> dời cái họp sang 10h|S -30000;R 12-17 10:00 ~hop|
+*Đổi chủ đề|tôi nợ Huy 1tr >> biển số xe anh Tùng 30A-12345 >> khoản nợ kia còn bao nhiêu|=|1.000.000
+Đổi chủ đề|ăn trưa 50k >> mai 9h nhắc họp >> sửa khoản ăn trưa thành 60k|S -60000;R 12-17 09:00 ~hop|?60.000
+Đổi chủ đề|nhắc mình mai 8h họp >> ghi: mua pin AAA >> đổi lịch họp sang 9h|R 12-17 09:00 ~hop;N ~pin|

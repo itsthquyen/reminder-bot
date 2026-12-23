@@ -1,0 +1,138 @@
+@link.digest
+!tóm tắt {link}
+!tóm tắt [bài này|link này|bài viết này] {link}
+!đọc giúp [mình|tôi] {link}
+!đọc link {link} rồi [kể|nói] lại
+?{link} [nói gì|viết gì|nói về gì]
+?bài này nói gì {link}
+!rút gọn bài {link}
+!cho [mình|tôi] ý chính của {link}
+!lưu link {link} để đọc sau
+!kể lại nội dung {link}
+~dao
+!{link} tóm tắt
+!{link}, đọc giúp
+~vong
+{link} dài quá đọc không nổi
+bạn gửi {link} mà mình lười mở
+~dai
+sếp gửi cái này bảo đọc trước khi họp mà mình không có thời gian, {link}, nói ý chính thôi
+thấy ai cũng chia sẻ {link}, đọc rồi kể mình nghe với
+@draft.new
+!viết [tin nhắn|tin|email] {soan}
+!soạn [tin nhắn|tin|email] {soan}
+!viết giúp [mình|tôi] [tin|câu] {soan}
+!soạn giùm tin {soan}
+!nghĩ giúp câu {soan}
+!gợi ý tin nhắn {soan}
+!nhắn thế nào để {soan}
+?[mình|tôi] nên viết gì để {soan}
+!viết lời {soan}
+!viết hộ mấy câu {soan}
+~dao
+!tin nhắn {soan}, viết giúp
+!{soan}, soạn giùm
+~vong
+bí từ quá, không biết {soan} sao cho khéo
+vụng ăn nói lắm, giúp mình {soan} với
+~dai
+mai có việc nhà đột xuất mà ngại nói với sếp, giúp mình {soan}
+giận nhau mấy hôm rồi mà không biết mở lời, giúp mình {soan}
+@draft.edit
+!viết [ngắn hơn|dài hơn|lịch sự hơn|thân mật hơn|vui hơn]
+!viết lại [đi|cho hay hơn|khác đi]
+!sửa bản nháp
+!bỏ câu cuối
+!thêm lời cảm ơn vào cuối
+!đổi giọng trang trọng hơn
+!cho bản khác
+!dịch tin này sang tiếng Anh
+~dao
+!ngắn hơn nữa
+!lịch sự hơn chút
+~vong
+nghe sến quá
+cứng nhắc quá, mềm lại chút
+~dai
+sếp mình khó tính lắm, câu này nghe suồng sã quá, chỉnh lại đi
+@calendar.feed
+!nối lịch với [điện thoại|google calendar|iphone]
+!đồng bộ lịch [với|sang] [điện thoại|google|outlook]
+!cho [mình|tôi] link lịch
+?làm sao xem lịch này trên điện thoại
+!thêm lịch vào google calendar
+!xuất lịch ra file ics
+!tắt đồng bộ lịch
+~dao
+!lịch điện thoại, nối giúp
+~vong
+muốn mở app lịch trên máy là thấy hết việc ở đây
+~dai
+mình hay xem lịch trên điện thoại hơn, làm sao để việc đặt ở đây hiện bên đó
+@web.install
+!cài [web|app|ứng dụng] lên [điện thoại|máy|iphone]
+?có app không
+?tải app ở đâu
+?làm sao để đưa web ra màn hình chính
+!bật thông báo trên web
+?trang web của bot là gì
+!cho [mình|tôi] link web
+~dao
+!app đâu, cài sao
+~vong
+vào web cứ phải gõ địa chỉ, có biểu tượng bấm vào luôn không
+~dai
+mẹ mình lớn tuổi không rành gõ địa chỉ, chỉ cách đưa trang này ra màn hình điện thoại với
+@voice.set
+!bật [giọng nói|trả lời bằng giọng nói]
+!tắt [giọng nói|trả lời bằng giọng nói]
+!trả lời bằng giọng nói đi
+!đọc to lên giúp
+!nói bằng giọng [nam|nữ|miền Nam|miền Bắc]
+!nhắc [mình|tôi] bằng giọng nói
+!đừng gửi ghi âm nữa
+~dao
+!giọng nói, tắt đi
+~vong
+mắt kém nhìn chữ không rõ, nói cho mình nghe được không
+~dai
+mình hay chạy xe nên không nhìn màn hình được, từ giờ đọc thành tiếng cho mình nhé
+@briefing.set
+!đặt bản tin sáng lúc {gio}
+!gửi [bản tin|thời tiết và tin tức] mỗi sáng lúc {gio}
+!sáng nào cũng gửi [mình|tôi] [bản tin|thời tiết]
+!đổi giờ bản tin sáng sang {gio}
+!tắt bản tin sáng
+!bật bản tin sáng
+!cài bản tin {gio}
+!mỗi sáng {gio} báo thời tiết và lịch trong ngày
+!đổi thành phố bản tin sang {noi}
+?bản tin sáng gửi lúc mấy giờ
+~dao
+!bản tin sáng {gio}
+!{gio} mỗi sáng gửi bản tin
+~vong
+sáng dậy là muốn biết ngay trời đất với lịch lọt thế nào
+sáng nào cũng ồn quá, thôi đừng gửi nữa
+~dai
+sáng mình dậy lúc {gio}, vừa uống cà phê vừa muốn nghe thời tiết với việc trong ngày
+mình đổi ca nên dậy muộn hơn, dời bản tin sáng sang {gio} giúp nhé
+@settings.show
+!xem cài đặt
+!mở cài đặt
+!cho [mình|tôi] xem cài đặt hiện tại
+?[mình|tôi] đang cài những gì
+!đổi múi giờ
+!đổi thành phố sang {noi}
+!chỉnh cài đặt
+!tắt thông báo ban đêm
+!đặt giờ yên lặng từ 22h đến 6h
+?chỉnh ở đâu
+~dao
+!cài đặt
+!phần cài đặt đâu
+~vong
+muốn đổi vài thứ cho hợp ý mình
+nửa đêm cứ kêu hoài ngủ không được
+~dai
+mình chuyển vào {noi} sống rồi nên mấy cái thời tiết sai hết, đổi lại chỗ giúp mình

@@ -85,6 +85,20 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Vẽ mã QR nhận tiền -->
+        <!-- Mở link để tóm tắt. Cần tự chọn cách phân giải tên miền để chặn địa chỉ nội bộ;
+             cùng phiên bản với thư viện Claude đang kéo theo nên không thêm tệp mới. -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+            <version>4.12.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+
         <!-- Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

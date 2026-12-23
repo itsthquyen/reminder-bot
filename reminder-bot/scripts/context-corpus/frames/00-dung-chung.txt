@@ -1,0 +1,11 @@
+# Từ thay thế dùng chung. "hiển thị~giá trị": {tien1} in ra "50k", {tien1#} là 50000. Tên và số đều giả.
+# Giờ giả định: thứ Tư 16/12/2026 10:00.
+$ten=Nam|Lan|Hùng|Mai|Tuấn|Hoa|Minh|Trang|Dũng|Thảo|Phong|Ngọc|Quân|Vy|Khoa|Hạnh|Bình|Yến|Sơn|Linh
+$tien=50k~50000|35k~35000|120k~120000|200 nghìn~200000|1tr2~1200000|75 ngàn~75000|500k~500000|2 triệu~2000000|15k~15000|250.000đ~250000|1 củ~1000000|90k~90000|3tr5~3500000|60 nghìn~60000|180k~180000|450k~450000
+$nho=20k~20000|35k~35000|50k~50000|80k~80000|100k~100000|45 nghìn~45000|65k~65000|30 ngàn~30000|25k~25000|70k~70000
+$gio=7h~07:00|8h sáng~08:00|9h30~09:30|5h chiều~17:00|8h tối~20:00|11h trưa~11:00|6 rưỡi sáng~06:30|15h~15:00|19h45~19:45|9 giờ tối~21:00|2h chiều~14:00|10 giờ kém 15~09:45
+$ngay=mai~2026-12-17|ngày kia~2026-12-18|thứ 6~2026-12-18|thứ 7 này~2026-12-19|chủ nhật~2026-12-20|25/12~2026-12-25|thứ 2 tuần sau~2026-12-21|ngày 30~2026-12-30|mùng 1 tháng sau~2027-01-01|5/1~2027-01-05
+$viec=họp nhóm|nộp báo cáo|đón con|gọi cho mẹ|đóng tiền điện|tưới cây|khám răng|gửi hồ sơ|trả sách thư viện|lấy đồ giặt|nộp bài tập|đi siêu âm|sạc xe điện|thay bóng đèn|đổ rác|mua quà sinh nhật
+$thu=thứ 2~MO|thứ 3~TU|thứ 4~WE|thứ 5~TH|thứ 6~FR|thứ 7~SA|chủ nhật~SU
+$phut=5~5|10~10|15~15|20~20|30~30|45~45
+$mon=trứng|sữa|gạo|thịt ba chỉ|rau muống|nước mắm|dầu ăn|bánh mì|cà chua|hành tây|bột giặt|giấy vệ sinh|trái cây|cá hồi|mì gói|bỉm cho bé|kem đánh răng|đậu phụ|nước rửa chén|cà phê gói

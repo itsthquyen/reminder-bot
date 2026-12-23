@@ -1,0 +1,525 @@
+@expense.add
+={mua} {tien}
+={mua} hết {tien}
+={mua} mất {tien}
+=[vừa|mới|đã] {mua} {tien}
+={buoi} {mua} [hết|mất|tốn] {tien}
+={mua} tốn {tien}
+=mình [mua|chi|trả|tiêu] {tien} [tiền|cho] {mua}
+=chi {tien} [cho|tiền] {mua}
+=tiêu {tien} vào {mua}
+=trả {tien} tiền {mua}
+={tien} [tiền|cho] {mua}
+=tiền {mua} [là|hết] {tien}
+={mua} [giá|có giá] {tien}, mua rồi
+=bỏ ra {tien} {mua}
+=[tốn|mất|bay] {tien} vì {mua}
+=thanh toán {tien} {mua}
+=quẹt thẻ {tien} {mua}
+=chuyển khoản {tien} tiền {mua}
+={buoi} [tiêu|chi] {tien} {mua}
+=đi {mua} hết {tien}
+=mình vừa trả tiền {mua}, {tien}
+!ghi [chi|khoản chi] {mua} {tien}
+!thêm khoản chi {tien} {mua}
+!cộng vào sổ {mua} {tien}
+!note chi tiêu {mua} {tien}
+!nhập chi {tien} {mua}
+!ghi sổ {mua} {tien}
+!lưu khoản {tien} {mua}
+~dao
+={tien} {mua}
+={mua}, {tien}
+={tien}, {mua}
+={mua}: {tien}
+={mua} {buoi} {tien}
+=hết {tien} {mua}
+=hết {tien} cho {mua}
+={buoi}, {mua}, {tien}
+~vong
+[ví lại vơi mất|ví lại xẹp đi] {tien} vì {mua}
+[đau ví|xót tiền] quá, {mua} mà {tien}
+{mua} thôi mà cũng đi tong {tien}
+lại {mua}, lại {tien}
+hôm nay lỡ tay {mua} hết {tien}
+{mua} đắt dã man, {tien} lận
+không cưỡng lại được nên {mua} mất {tien}
+tưởng rẻ ai dè {mua} tới {tien}
+{mua} có {tien} chứ mấy
+hình như {mua} hết {tien} thì phải
+{buoi} mình có {mua}, chắc {tien}
+bay mất {tien} cho vụ {mua}
+~dai
+{buoi} đi với mấy đứa bạn, quán đông nghẹt, phần mình {mua} hết {tien}
+đi ngang thấy hay hay nên ghé vào, {mua} mất {tien}
+trời nóng quá chịu không nổi, {mua} hết {tien}
+đang đói mà gặp quán quen, {mua} hết {tien} nhé
+xe hỏng giữa đường, loay hoay cả buổi, cuối cùng {mua} tốn {tien}
+{buoi} chạy việc cho sếp, tiện thể {mua} hết {tien}
+con đòi mãi không được nên đành chiều, {mua} hết {tien}
+quên mang cơm nên phải {mua}, mất {tien}
+hôm nay lãnh lương nên tự thưởng cho mình, {mua} {tien}
+đợi mãi mới tới lượt, {mua} xong hết {tien}
+@income.add
+=[nhận|được nhận|mới nhận] {tien} [tiền|] {thu}
+={thu} [về|được] {tien}
+={thu} {tien}
+=[vừa|mới|đã] [nhận|có] {thu} {tien}
+={thu} vào tài khoản {tien}
+=tiền {thu} về rồi, {tien}
+={buoi} {thu} được {tien}
+=kiếm được {tien} từ {thu}
+=thu {tien} [tiền|từ] {thu}
+=[cộng|vào] {tien} tiền {thu}
+={nguoi} [cho|biếu|gửi cho|chuyển cho] mình {tien}
+=được {nguoi} cho {tien}
+={thu} tháng này {tien}
+=công ty trả {thu} {tien}
+=bán {bando} được {tien}
+=[lãi|lời] {tien} từ {thu}
+=tài khoản cộng {tien} tiền {thu}
+=[ting ting|tinh tinh] {tien} {thu}
+!ghi thu {thu} {tien}
+!thêm khoản thu {tien} {thu}
+!nhập thu nhập {tien} {thu}
+!ghi vào sổ thu {thu} {tien}
+=được thưởng {tien}
+=trúng thưởng {tien}
+~dao
+={tien} {thu}
+={tien} tiền {thu} về rồi
+={thu}, {tien}, nhận rồi
+=thu: {thu} {tien}
+={thu}: {tien}
+~vong
+[cuối cùng|đợi mãi] {thu} cũng về, {tien}
+có đồng ra đồng vào rồi, {thu} {tien}
+ví dày lên được {tien} nhờ {thu}
+hôm nay hên, {thu} được {tien}
+khách sộp, {thu} được {tien}
+[hết đói rồi|sống lại rồi], {thu} về {tien}
+{thu} tháng này nhỉnh hơn, {tien}
+bỏ túi được {tien} từ {thu}
+~dai
+ngóng cả tuần nay, sáng nay mở máy ra thấy {thu} về {tien}
+làm quần quật cả tháng trời, cuối cùng cũng nhận {thu} {tien}
+hôm nay đắt khách, trừ hết chi phí còn {thu} được {tien}
+tự nhiên {nguoi} gọi lại bảo cho mình {tien} tiêu vặt
+dọn nhà lôi mấy món cũ ra bán, được {tien}
+sếp khen làm tốt nên thưởng nóng {tien}
+@expense.many
+={mua} {tien}, {mua2} {tien2}
+={mua} {tien}, {mua2} {tien2}, {mua3} {tien3}
+={mua} {tien} và {mua2} {tien2}
+={mua} hết {tien}, {mua2} hết {tien2}
+={mua} {tien} với {mua2} {tien2}
+={mua} {tien} cộng {mua2} {tien2}
+=hôm nay {mua} {tien}, {mua2} {tien2}
+=sáng {mua} {tien}, chiều {mua2} {tien2}
+=trưa {mua} {tien}, tối {mua2} {tien2}
+={mua} {tien} rồi {mua2} {tien2}
+={mua} mất {tien}, xong {mua2} mất {tien2}
+={mua} {tien}, thêm {mua2} {tien2} nữa
+={mua} {tien}; {mua2} {tien2}; {mua3} {tien3}
+=chi {mua} {tien}, {mua2} {tien2}
+=mua hai thứ, {mua} {tien} và {mua2} {tien2}
+={buoi} [tiêu|chi] {mua} {tien}, {mua2} {tien2}
+!ghi [mấy khoản|các khoản|hai khoản]: {mua} {tien}, {mua2} {tien2}
+!nhập một lượt {mua} {tien}, {mua2} {tien2}, {mua3} {tien3}
+=gồm {mua} {tien}, {mua2} {tien2}
+={mua} {tien}, còn {mua2} thì {tien2}
+={mua} và {mua2} lần lượt {tien} với {tien2}
+=hôm qua {mua} {tien}, hôm nay {mua2} {tien2}
+~dao
+={tien} {mua}, {tien2} {mua2}
+={mua}: {tien}, {mua2}: {tien2}
+={tien} cho {mua}, {tien2} cho {mua2}
+={mua} {tien} / {mua2} {tien2}
+=hết {tien} {mua}, hết {tien2} {mua2}
+~vong
+hôm nay tiêu hơi quá tay, {mua} {tien} rồi lại {mua2} {tien2}
+nào là {mua} {tien}, nào là {mua2} {tien2}
+{mua} đã {tien} rồi mà {mua2} còn {tien2} nữa chứ
+hết {mua} {tien} lại tới {mua2} {tien2}
+chưa kịp hoàn hồn vụ {mua} {tien} thì {mua2} thêm {tien2}
+~dai
+cả ngày chạy ngoài đường, sáng {mua} {tien}, chiều ghé {mua2} {tien2}
+dẫn bạn đi chơi nên tốn, {mua} {tien}, {mua2} {tien2}, thêm {mua3} {tien3}
+đầu tháng bao nhiêu thứ phải trả, {mua} {tien}, {mua2} {tien2}
+quên ghi từ hôm qua tới giờ, {mua} {tien}, {mua2} {tien2}, bạn ghi hết giùm
+gom hóa đơn lại thì có {mua} {tien} với {mua2} {tien2}
+@expense.edit
+!sửa [khoản|cái] [vừa rồi|vừa nãy|vừa ghi|đó|kia] thành {tien}
+!đổi [khoản|cái] [vừa rồi|vừa nãy|vừa ghi|đó] [thành|sang] {tien}
+!sửa lại {tien}
+!sửa số tiền thành {tien}
+!sửa tiền {mua} thành {tien}
+!chỉnh lại khoản {mua} là {tien}
+!cập nhật {mua} thành {tien}
+=[nhầm|ghi nhầm|lộn] rồi, {tien} mới đúng
+=[nhầm|lộn], {tien} chứ không phải {tien2}
+={mua} là {tien} chứ không phải {tien2}
+=không phải {tien2}, {tien} cơ
+={tien} mới đúng
+=mới nãy là {tien} chứ
+=ghi thiếu, {tien} cơ
+=ghi dư một số không, {tien} thôi
+!sửa khoản {mua} {ky}
+!sửa ngày khoản vừa rồi thành {ky}
+!đổi {mua} thành {mua2}
+=khoản đó là {mua} chứ không phải {mua2}
+=khoản đó là hôm qua, không phải hôm nay
+!chuyển khoản vừa rồi sang nhóm {nhom}
+!xếp khoản đó vào {nhom}
+!sửa khoản số 2 thành {tien}
+!sửa lại khoản chi cuối cùng giúp mình, {tien}
+~dao
+={mua} thành {tien} nhé
+={tien}, sửa lại giúp
+=khoản {mua}, {tien} mới đúng
+!khoản vừa rồi sửa thành {tien}
+~vong
+[ơ|ủa] sao lại ghi {tien2}, mình bảo {tien} mà
+hồi nãy tính nhầm, {tien} cơ
+nhìn lại hóa đơn thì {tien} mới phải
+gõ thừa số rồi, {tien} thôi
+khoản kia sai sai, đúng ra là {tien}
+{mua} đâu có mắc vậy, {tien} à
+[viết vội|gõ vội] nên sai, {tien} nhé
+~dai
+lúc nãy vội quá bấm nhầm, {mua} có {tien} thôi, sửa giúp mình
+vừa xem lại tin nhắn ngân hàng thì {mua} hết {tien} chứ không phải {tien2}
+người ta giảm giá cho nên {mua} chỉ còn {tien}, chỉnh lại nhé
+tính tiền xong mới thấy họ tính sai, {mua} đúng ra {tien}
+@expense.delete
+!xóa khoản [vừa rồi|vừa nãy|vừa ghi|đó|cuối|mới nhất]
+!xóa [cái|khoản] chi [vừa rồi|vừa ghi|đó]
+!bỏ khoản [vừa rồi|vừa nãy|vừa ghi|đó|kia]
+!hủy khoản [vừa rồi|vừa ghi|đó]
+!xóa khoản {mua}
+!xóa khoản {mua} {tien}
+!xóa khoản {tien}
+!bỏ khoản {mua} đi
+!gỡ khoản {mua} {tien} ra khỏi sổ
+!đừng tính khoản {mua}
+!xóa giúp khoản số 3
+!xóa khoản chi {mua} {ky}
+!bỏ dòng {mua} đi
+!xóa khoản ghi trùng
+=khoản đó ghi trùng rồi, xóa đi
+=khoản {mua} ghi hai lần, bỏ một cái
+!loại khoản {mua} ra khỏi sổ
+!cho khoản {mua} bay màu
+=khoản vừa rồi ghi nhầm, bỏ đi
+=mình không có {mua}, xóa đi
+!xóa khoản thu vừa ghi
+!xóa khoản cuối cùng trong sổ
+~dao
+!khoản {mua} xóa đi
+!khoản vừa rồi bỏ giúp
+!{mua} {tien} xóa nhé
+!cái vừa ghi, xóa đi
+~vong
+ghi nhầm rồi, coi như chưa có gì
+khoản {mua} đâu phải của mình
+cái đó người ta trả lại tiền rồi, khỏi tính
+khoản kia mình chỉ thử thôi, đừng ghi
+sao tự nhiên có khoản {mua}, bỏ giùm
+[thôi|à thôi] đừng ghi khoản {mua} nữa
+~dai
+hóa ra {nguoi} trả tiền {mua} rồi, xóa khoản đó giúp mình
+đơn {mua} bị hủy, người ta hoàn đủ tiền rồi, bỏ khoản đó đi
+vợ mình ghi khoản {mua} rồi nên bị trùng, xóa của mình đi nhé
+mình bấm gửi hai lần nên khoản {mua} bị ghi trùng, bỏ bớt một cái giúp
+@report.total
+?{ky} [mình|tôi] [tiêu|chi|xài] [bao nhiêu|hết bao nhiêu]
+?{ky} [tiêu|chi] [bao nhiêu|hết bao nhiêu|mất bao nhiêu] rồi
+?{ky} [mình|tôi] đã [tiêu|chi] tổng cộng bao nhiêu
+?tổng chi {ky} [là bao nhiêu|bao nhiêu|thế nào]
+?tổng chi tiêu {ky} là bao nhiêu
+?{ky} [mình|tôi] tốn bao nhiêu tiền
+?{ky} hết bao nhiêu tiền rồi
+!xem [chi tiêu|tổng chi|thu chi] {ky}
+!cho [mình|tôi] xem chi tiêu {ky}
+!báo cáo [chi tiêu|thu chi] {ky}
+!thống kê [chi tiêu|thu chi] {ky}
+!tổng kết [chi tiêu|thu chi|tiền nong] {ky}
+!cộng [hết|tổng] chi tiêu {ky}
+!tính tổng tiền đã tiêu {ky}
+?{ky} thu chi [thế nào|ra sao]
+?{ky} [thu|kiếm] được bao nhiêu
+?{ky} [mình|tôi] có bao nhiêu thu nhập
+?{ky} còn dư bao nhiêu
+?{ky} [lãi|lỗ|âm|dư] bao nhiêu
+?chi tiêu {ky} sao rồi
+?{ky} tiền ra bao nhiêu tiền vào bao nhiêu
+?{ky} xài hết mấy rồi
+?tiền tiêu {ky} là mấy
+?[mình|tôi] đã tiêu tới đâu rồi {ky}
+~dao
+?chi tiêu {ky}
+?{ky} tổng chi
+?tổng {ky}
+?thu chi {ky}
+?bao nhiêu tiền đã đi {ky}
+~vong
+{ky} tiền [đi đâu hết|bay đâu hết] rồi không biết
+không biết {ky} mình tiêu pha kiểu gì mà [hết nhanh|cháy túi] thế
+{ky} hình như mình xài hơi nhiều
+{ky} có tiêu lố không ta
+mới đó mà ví đã xẹp lép, {ky} hết bao nhiêu rồi nhỉ
+thấy tiền cứ vơi dần, {ky} tổng cộng mấy rồi
+{ky} mình có hoang phí quá không
+ngó thử xem {ky} tiêu tới đâu rồi
+~dai
+lương mới về được hai tuần mà đã cạn, cộng giùm mình xem {ky} tiêu hết bao nhiêu
+vợ hỏi {ky} tiêu gì mà hết tiền, cho mình con số để còn trả lời
+đang tính mua cái điện thoại mới mà không biết {ky} đã tiêu bao nhiêu rồi
+cuối tháng rồi, ngồi tính sổ thôi, {ky} mình chi hết bao nhiêu
+mình đang tập tiết kiệm nên muốn biết {ky} đã tiêu bao nhiêu
+mở ví ra không còn đồng nào, {ky} mình đã làm gì với tiền vậy
+@report.category
+?{ky} [tiền|chi cho|tiêu cho] {nhom} [hết bao nhiêu|bao nhiêu|mất bao nhiêu]
+?{ky} {nhom} hết bao nhiêu
+?tiền {nhom} {ky} [là bao nhiêu|bao nhiêu|hết mấy]
+?{ky} [mình|tôi] [tiêu|chi] bao nhiêu cho {nhom}
+?{ky} {nhom} tốn bao nhiêu
+?chi cho {nhom} {ky} thế nào
+!xem chi tiêu {nhom} {ky}
+!cho [mình|tôi] xem khoản {nhom} {ky}
+!tính tiền {nhom} {ky}
+!lọc các khoản {nhom} {ky}
+!cộng tiền {nhom} {ky} lại
+?{ky} [mình|tôi] {nhom} mấy lần
+?{nhom} chiếm bao nhiêu trong tổng chi {ky}
+?{ky} nhóm nào chi nhiều nhất
+!chia chi tiêu {ky} theo [nhóm|danh mục]
+!thống kê {ky} theo danh mục
+?{ky} tiêu vào những gì
+?{ky} tiền đi vào đâu nhiều nhất
+?riêng {nhom} {ky} thì bao nhiêu
+?mỗi tháng {nhom} hết bao nhiêu
+~dao
+?{nhom} {ky} hết mấy
+?{nhom}, {ky}, bao nhiêu
+?khoản {nhom} {ky}
+~vong
+{ky} mình {nhom} có nhiều quá không
+hình như {ky} tiền {nhom} hơi lố
+không hiểu sao {nhom} {ky} tốn thế
+{nhom} {ky} chắc phải tiền triệu rồi
+muốn cắt bớt {nhom} mà không biết {ky} đang tốn bao nhiêu
+~dai
+vợ bảo {ky} mình phung phí tiền {nhom}, xem thử hết bao nhiêu để mình cãi lại
+đang tính cách tiết kiệm, cho mình biết {ky} riêng {nhom} hết bao nhiêu
+{ky} thấy ví nhẹ hẳn, chắc do {nhom}, tính giùm mình xem
+@report.day
+!xem chi tiết [thu chi|chi tiêu|các khoản] {ky}
+!liệt kê [từng khoản|các khoản|hết khoản chi] {ky}
+!cho xem từng khoản {ky}
+?{ky} [mình|tôi] mua những gì
+?{ky} [mình|tôi] tiêu những khoản nào
+?{ky} tiền tiêu vào những khoản nào
+!mở sổ thu chi {ky}
+!đọc lại các khoản {ky}
+!in ra từng khoản {ky}
+~dao
+?chi tiết {ky}
+?từng khoản một {ky}
+?các khoản {ky} gồm gì
+~vong
+{ky} mình mua cái gì mà không nhớ nổi
+nhìn tổng thì to mà không biết {ky} gồm những khoản gì
+~dai
+con số {ky} nhìn ghê quá, bày từng khoản ra cho mình xem
+đối chiếu với vợ, cho mình xem từng khoản {ky} với
+@report.compare
+?so với [tháng trước|tuần trước|kỳ trước] [thì sao|thế nào|ra sao]
+!so sánh {ky} với [tháng trước|tuần trước|năm ngoái]
+?{ky} tiêu [nhiều|ít] hơn [tháng trước|tuần trước] không
+?{ky} [tăng|giảm] bao nhiêu so với [tháng trước|tuần trước]
+?{ky} [tốn|chi] hơn hay kém [tháng trước|tuần trước]
+?chi tiêu {ky} có tăng không
+?{nhom} {ky} so với tháng trước thế nào
+?tháng nào [mình|tôi] tiêu nhiều nhất
+!đặt {ky} cạnh tháng trước xem
+?chênh lệch giữa {ky} và tháng trước là bao nhiêu
+?{ky} có tiết kiệm hơn không
+~dao
+?so tháng trước thì sao
+?hơn hay kém kỳ trước
+~vong
+{ky} mình có khá hơn tháng trước không
+sao thấy {ky} tốn hơn hẳn tháng rồi
+cảm giác {ky} tiêu ít đi, không biết có đúng không
+{ky} mình có tiến bộ trong khoản tiết kiệm không
+~dai
+tháng trước hứa sẽ tiết kiệm hơn, xem thử {ky} có giảm được đồng nào không
+vợ chồng cãi nhau xem tháng nào tốn hơn, so sánh giúp mình {ky} với tháng trước
+@report.largest
+?khoản [chi|tiêu] [lớn nhất|nhiều nhất|to nhất] {ky} là gì
+?{ky} [mình|tôi] tiêu khoản nào [lớn nhất|nhiều nhất]
+?{ky} tốn nhất là khoản nào
+?ngày nào {ky} tiêu nhiều nhất
+!tìm khoản chi lớn nhất {ky}
+!cho xem 5 khoản lớn nhất {ky}
+?{ky} mua món gì đắt nhất
+?khoản nào ngốn tiền nhất {ky}
+?thứ gì {ky} tốn tiền nhất
+!xếp các khoản {ky} từ lớn xuống nhỏ
+~dao
+?lớn nhất {ky} là khoản nào
+?khoản to nhất {ky}
+~vong
+{ky} cái gì làm mình cháy túi thế
+thủ phạm {ky} là khoản nào đây
+{ky} mình vung tay nhất vào cái gì
+~dai
+nhìn tổng chi {ky} mà giật mình, chắc có khoản nào to lắm, chỉ ra giúp mình
+@budget.set
+!đặt [hạn mức|ngân sách] {nhom} {tien} [một tháng|mỗi tháng|tháng này]
+!đặt [hạn mức|ngân sách] tháng này {tien}
+!đặt giới hạn {nhom} là {tien}
+!giới hạn [chi|tiêu] {nhom} tối đa {tien}
+!cho phép [mình|tôi] tiêu {tien} [cho|tiền] {nhom}
+!sửa hạn mức {nhom} thành {tien}
+!tăng hạn mức {nhom} lên {tien}
+!giảm hạn mức {nhom} còn {tien}
+!mỗi tháng {nhom} không quá {tien}
+!tháng này chỉ được tiêu {tien}
+!cài hạn mức chi tiêu {tien}
+!bỏ hạn mức {nhom}
+!xóa ngân sách {nhom}
+!chốt {nhom} tháng này {tien} thôi
+!để ra {tien} cho {nhom} tháng này
+=ngân sách {nhom} là {tien}
+~dao
+!{nhom} tối đa {tien} một tháng
+!{nhom} hạn mức {tien}
+!{tien} cho {nhom} mỗi tháng thôi
+~vong
+tháng này mình phải thắt lưng buộc bụng, {nhom} chỉ {tien} thôi
+[quyết tâm|hạ quyết tâm] tháng này {nhom} không vượt {tien}
+{nhom} mà quá {tien} thì la mình nhé
+tiêu quá {tien} là mình dừng, canh giùm
+~dai
+vợ giao cho {tien} tiêu cả tháng, đặt hạn mức giúp mình để khỏi lố
+tháng trước {nhom} tốn kinh khủng, tháng này khống chế ở {tien} giúp mình
+@budget.query
+?[hạn mức|ngân sách] {nhom} còn [bao nhiêu|lại bao nhiêu]
+?[hạn mức|ngân sách] tháng này [còn bao nhiêu|thế nào|sao rồi]
+?{nhom} đã dùng bao nhiêu phần trăm hạn mức
+?[mình|tôi] có vượt [hạn mức|ngân sách] không
+?[mình|tôi] đặt hạn mức {nhom} là bao nhiêu
+!xem [hạn mức|ngân sách]
+!kiểm tra ngân sách tháng này
+!cho xem các hạn mức đang đặt
+?còn bao nhiêu nữa thì hết [hạn mức|ngân sách]
+?sắp [vượt|chạm] hạn mức chưa
+?nhóm nào sắp vượt hạn mức
+?{nhom} còn tiêu được bao nhiêu nữa
+~dao
+?hạn mức {nhom}
+?ngân sách còn lại
+?còn lại bao nhiêu trong ngân sách
+~vong
+{nhom} tháng này sắp lố chưa ta
+không biết mình đã xài gần hết ngân sách chưa
+đang muốn mua thêm mà sợ quá hạn mức {nhom}
+tháng này mình ngoan hay hư trong khoản {nhom}
+~dai
+đứng trước cửa hàng mà phân vân, xem hạn mức {nhom} của mình còn bao nhiêu
+mới giữa tháng mà sợ lố rồi, ngân sách còn lại bao nhiêu nhỉ
+@budget.daily
+?hôm nay [mình|tôi] [còn tiêu|còn xài|được tiêu|tiêu] được bao nhiêu
+?hôm nay còn được tiêu bao nhiêu nữa
+?mỗi ngày [mình|tôi] được tiêu bao nhiêu
+?mỗi ngày nên tiêu bao nhiêu [thì đủ|để đủ tới cuối tháng]
+?từ giờ tới cuối tháng mỗi ngày tiêu bao nhiêu
+?hôm nay [mình|tôi] có được phép tiêu {tien} không
+?hôm nay tiêu {tien} có [sao|ổn|lố] không
+?tiêu {tien} hôm nay được không
+?còn bao nhiêu để tiêu hôm nay
+?hôm nay tiêu tối đa bao nhiêu
+?hôm nay nên dừng ở mức nào
+!tính giúp mỗi ngày còn tiêu được bao nhiêu
+?chia đều ra mỗi ngày còn được mấy
+?tới cuối tháng còn đủ tiền không
+?với đà này thì tới cuối tháng có đủ không
+?hôm nay còn dư địa bao nhiêu
+?hôm nay mua thêm món {tien} được không
+?mỗi ngày còn bao nhiêu tiền chợ
+?tiền tiêu hôm nay còn mấy
+?hôm nay còn bao nhiêu quota tiêu tiền
+~dao
+?còn được tiêu bao nhiêu hôm nay
+?mức tiêu hôm nay
+?bao nhiêu một ngày thì đủ
+~vong
+hôm nay mua ly trà sữa nữa được không ta
+hôm nay mình có được phép xõa không
+muốn ăn sang bữa nay mà sợ lạm vào tiền cuối tháng
+hôm nay [tém tém lại|thắt chặt] hay vẫn thoải mái được
+không biết hôm nay có nên tiêu thêm không
+liệu có trụ nổi tới cuối tháng không
+còn nửa tháng nữa mà ví thế này thì ngày tiêu mấy đồng
+bữa nay lỡ tiêu nhiều rồi, còn được tiêu nữa không
+~dai
+bạn rủ đi ăn lẩu tối nay chắc cỡ {tien}, mình có kham nổi không
+lương tuần sau mới có, từ giờ tới đó mỗi ngày mình tiêu được bao nhiêu
+đứng giữa siêu thị mà phân vân quá, hôm nay còn tiêu được bao nhiêu nhỉ
+tháng trước cháy túi từ ngày 20, tháng này mỗi ngày nên tiêu mấy thì đủ
+@unusual.query
+?{ky} có [gì|khoản nào] bất thường không
+?{ky} có khoản nào lạ không
+?chi tiêu {ky} có gì khác thường
+?nhóm nào {ky} tăng [đột biến|bất thường]
+!báo cho [mình|tôi] khi chi tiêu bất thường
+!cảnh báo khi [mình|tôi] tiêu quá tay
+!kiểm tra xem {ky} có khoản nào đáng ngờ
+!bật báo chi bất thường
+~dao
+?bất thường {ky}
+~vong
+{ky} sao tiền ra kỳ kỳ, có gì lạ không
+linh tính {ky} có khoản nào đó sai sai
+~dai
+{ky} đi làm bình thường mà tiền hết nhanh lạ, dò xem có khoản nào bất thường giúp mình
+@export.money
+!xuất [thu chi|chi tiêu|báo cáo] {ky} ra [excel|file|pdf]
+!tải [thu chi|sổ chi tiêu] {ky} về
+!cho [mình|tôi] file excel chi tiêu {ky}
+!gửi file thu chi {ky}
+!in báo cáo thu chi {ky}
+!lưu chi tiêu {ky} thành file
+!xuất dữ liệu ra bảng tính
+?có tải về máy được không
+~dao
+!excel chi tiêu {ky}
+!file thu chi {ky}, gửi mình
+~vong
+muốn mở chi tiêu {ky} trên máy tính để soi kỹ
+kế toán đòi bảng kê {ky}
+~dai
+vợ muốn xem sổ {ky} trên máy tính, xuất ra excel giúp mình
+cuối năm phải nộp bảng kê, cho mình cái file thu chi {ky} nhé
+@trip.start
+!bắt đầu chuyến {noi}
+!mở chuyến đi {noi}
+!tạo chuyến {noi}
+!ghi riêng chi tiêu chuyến {noi}
+!tách tiền đi {noi} ra riêng
+=mình đang đi {noi}, ghi riêng nhé
+=từ giờ chi tiêu tính vào chuyến {noi}
+!kết thúc chuyến {noi}
+!đóng chuyến đi
+?chuyến {noi} hết bao nhiêu
+?tổng tiền đi {noi} là bao nhiêu
+~dao
+!chuyến {noi}, bắt đầu
+?đi {noi} hết mấy
+~vong
+lên đường đi {noi} rồi, mấy khoản sau đây là của chuyến này
+đi {noi} về rồi, khép sổ thôi
+~dai
+cả nhà vừa ra sân bay đi {noi}, tiền từ giờ ghi riêng cho chuyến này giúp mình

@@ -1,0 +1,83 @@
+package vn.botnhacviec.expense.utils;
+
+import vn.botnhacviec.expense.constants.MediaMoneyMessages;
+import vn.botnhacviec.expense.constants.MediaMoneyPatterns;
+import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.NaturalVietnamese;
+
+import java.time.*;
+import java.util.*;
+
+import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.expense.utils.SpendingText.*;
+
+/** Dữ liệu nhận dạng chỉ tạo dòng nháp, không đi qua bộ xử lý lệnh. */
+public final class MediaMoney {
+    public record Row(String label, long amount, boolean income, LocalDate day) {}
+
+    public static List<Row> receipt(String text, LocalDate today, String direction) {
+        var totals = new HashSet<Long>();
+        var items = new ArrayList<Row>();
+        boolean transfer = false;
+        for (String raw : text.split("\\R")) {
+            String line = raw.strip().replaceAll("\\s+", " ");
+            String f = ChatLanguage.fold(line);
+            var total = MediaMoneyPatterns.TOTAL.matcher(f);
+            if (f.contains("chuyen khoan") || f.contains("chuyen tien")) transfer = true;
+            if (total.matches()) {
+                transfer |= total.group(1).startsWith("so tien") || total.group(1).startsWith("gia tri");
+                totals.add(digits(total.group(2)));
+                continue;
+            }
+            var item = MediaMoneyPatterns.PRODUCT.matcher(f);
+            if (!item.matches() || items.size() > 20) continue;
+            String label = line.substring(0,item.end(1));
+            if (!MediaMoneyPatterns.RECEIPT_PATTERN.matcher(label).matches() || ChatLanguage.sensitive(label)
+                    || MediaMoneyPatterns.VAT_THUE_TONG_GIAM.matcher(item.group(1)).matches()) continue;
+            long price = digits(item.group(2));
+            if (price > 0) items.add(new Row(label,price,false,today));
+        }
+        if (totals.size() != 1 || totals.contains(0L)) return List.of();
+        long total = totals.iterator().next();
+        if (transfer && direction.isEmpty()) return List.of();
+        if (!transfer && !direction.equals("thu") && !items.isEmpty() && items.size() <= 20
+                && items.stream().mapToLong(Row::amount).sum() == total) return List.copyOf(items);
+        return List.of(new Row(transfer ? MediaMoneyMessages.CHUYEN_KHOAN : MediaMoneyMessages.HOA_DON,total,direction.equals("thu"),today));
+    }
+
+    private static long digits(String text) {
+        String n = text.replaceAll("\\D","");
+        return n.length() > 12 ? 0 : Long.parseLong(n);
+    }
+
+    public static List<Row> voice(String text, LocalDateTime now) {
+        if (!text.contains("\n")) return line(text,now);
+        // Nhiều khoản trong một câu nói: khoản nào không chắc thì bỏ cả câu, không ghi thiếu
+        var rows = new ArrayList<Row>();
+        for (String part : text.split("\\n")) {
+            var row = line(part,now);
+            if (row.size() != 1 || rows.size() == 20) return List.of();
+            rows.add(row.getFirst());
+        }
+        return List.copyOf(rows);
+    }
+
+    private static List<Row> line(String text, LocalDateTime now) {
+        if (text.contains("?") || ChatLanguage.sensitive(text)) return List.of();
+        String input = NaturalVietnamese.expand(MediaMoneyPatterns.LINE_PATTERN.matcher(text).replaceFirst("")).strip();
+        String f = ChatLanguage.fold(ChatLanguage.maskProducts(input));
+        if (!MediaMoneyPatterns.MINH_TOI_TUI_EM.matcher(f).matches()
+                || MediaMoneyPatterns.SUA_LAI_XOA_HUY.matcher(f).matches()
+                || NaturalVietnamese.hypothetical(input)) return List.of();
+        try {
+            var intent = MoneyIntent.detect(input,now.toLocalDate(),now.toLocalTime(),false);
+            if (intent != MoneyIntent.EXPENSE && intent != MoneyIntent.INCOME) return List.of();
+            var entry = parse(MoneyIntent.prepare(input),now.toLocalDate());
+            if (entry == null || entry.day().isAfter(now.toLocalDate())) return List.of();
+            return List.of(new Row(entry.label().isBlank() ? MediaMoneyMessages.GHI_BANG_GIONG_NOI : entry.label(),
+                    entry.amount(),intent == MoneyIntent.INCOME,entry.day()));
+        } catch (IllegalArgumentException | DateTimeException | ArithmeticException ex) {
+            return List.of();
+        }
+    }
+}

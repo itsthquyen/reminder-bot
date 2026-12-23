@@ -4,24 +4,24 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import vn.botnhacviec.assistant.Note;
-import vn.botnhacviec.assistant.NoteRepository;
-import vn.botnhacviec.assistant.NoteService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.conversation.ConversationService;
-import vn.botnhacviec.reminder.ReminderRepository;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.note.domain.Note;
+import vn.botnhacviec.note.dto.NoteView;
+import vn.botnhacviec.note.repository.NoteRepository;
+import vn.botnhacviec.note.service.NoteService;
+import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.support.FakeChannelAdapter;
 import vn.botnhacviec.support.FakeClaude;
 import vn.botnhacviec.support.FlowTestBase;
 import vn.botnhacviec.support.MutableClock;
-import vn.botnhacviec.user.ChannelAccountRepository;
+import vn.botnhacviec.user.repository.ChannelAccountRepository;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
-import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -93,6 +93,62 @@ class AssistantFlowTest extends FlowTestBase {
     }
 
     // ------------------------------------------------------------------ không có AI
+
+    @Test
+    void canSwitchBetweenPersonAndFieldWithoutMixingSimilarNames() {
+        say("ghi vào sổ tay Email Lan là lan@example.org");
+        say("thêm vào mục ghi chú SĐT Lan 0900000001");
+        say("tạo một bản note Email Lan Anh là lananh@example.org");
+        say("note nhanh SĐT Lan Anh 0900000002");
+        say("ghi: Email Nam là nam@example.org");
+        say("ghi: SĐT Nam 0900000003");
+        say("Email Lan là gì?");
+        assertThat(last()).contains("lan@example.org").doesNotContain("lananh@example.org");
+        say("Còn số điện thoại?");
+        assertThat(last()).contains("0900000001").doesNotContain("0900000002");
+        say("Còn Nam?");
+        assertThat(last()).contains("0900000003");
+        say("Email của bạn ấy là gì?");
+        assertThat(last()).contains("nam@example.org");
+        say("Còn Lan Anh thì sao?");
+        assertThat(last()).contains("lananh@example.org").doesNotContain("lan@example.org");
+        assertThat(notes.count(userId())).isEqualTo(6);
+    }
+
+    @Test
+    void newSearchPhrasingsAndNewestNotesDoNotCreateExtraRows() {
+        say("chép lại vào ghi chú Deadline dự án Vừng là 17h thứ Sáu");
+        say("lưu giúp mình vào sổ tay Mã chuyến bay đi Huế là DEMO-713");
+        say("thêm vào ghi chú Ý tưởng cuối tuần đi cắm trại");
+        say("ghi chú nào có nhắc đến hạn chót project Vừng?");
+        assertThat(last()).contains("17h thứ Sáu");
+        say("trước đây mình đã lưu gì về số hiệu chuyến bay Huế?");
+        assertThat(last()).contains("DEMO-713");
+        say("bot ơi, cho mình coi lại note về idea cuối tuần nhé");
+        assertThat(last()).contains("cắm trại");
+        say("xem 2 ghi chú gần nhất");
+        assertThat(last()).contains("DEMO-713");
+        say("đọc lại ghi chú thứ nhất");
+        assertThat(last()).contains("cắm trại");
+        assertThat(notes.count(userId())).isEqualTo(3);
+        assertThat(reminders.findAll()).noneMatch(r->r.getUserId().equals(userId()));
+    }
+
+    @Test
+    void namesAndPhotosInsideTextArePreserved() {
+        say("Ghi: email Nhi là nhi@example.org");
+        say("Ghi: email Như là nhu@example.org");
+        say("tìm trong ghi chú mail Nhi");
+        assertThat(last()).contains("nhi@example.org").doesNotContain("nhu@example.org");
+        say("ghi: Link album ảnh cưới https://example.org/Album?event=ABC");
+        say("tìm ghi chú về link album ảnh cưới");
+        assertThat(last()).contains("https://example.org/Album?event=ABC");
+        say("ghi: Tiền nhà tháng 12 đã thanh toán");
+        say("tìm ghi chú về tiền nhà");
+        assertThat(last()).contains("đã thanh toán");
+        say("tổng chi hôm nay");
+        assertThat(last()).contains("Tổng chi 0 đ");
+    }
 
     @Test
     void tagsAreExactAndPrivateFieldsAreNotSentToAi() {
@@ -222,8 +278,10 @@ class AssistantFlowTest extends FlowTestBase {
 
         say("số điện thoại bác sĩ Lan?");
         assertThat(last()).contains("không thấy bạn lưu");
-        say("xin chào");
+        say("lung tung beng");
         assertThat(last()).contains("chưa thấy thời gian");
+        say("xin chào");
+        assertThat(last()).contains("Chào bạn");
     }
 
     @Test
@@ -285,7 +343,7 @@ class AssistantFlowTest extends FlowTestBase {
         long id = idFrom(last(), "Đã lưu ảnh #");
         byte[] onDisk = Files.readAllBytes(Path.of(noteRepo.findById(id).orElseThrow().getMediaPath()));
         assertThat(onDisk).isNotEqualTo(original);
-        NoteService.NoteView v = notes.find(userId(), id).orElseThrow();
+        NoteView v = notes.find(userId(), id).orElseThrow();
         assertThat(notes.readBackup(v)).hasValue(original);
     }
 
@@ -313,7 +371,7 @@ class AssistantFlowTest extends FlowTestBase {
         say("nhắc tôi mai 9h họp nhóm");
         say("ghi: sinh nhật mẹ ngày 20/3");
         say("ghi: mã cửa nhà 4321");
-        say("tuần này mình có việc gì?");
+        say("bạn biết gì về việc của mình?");
         String k = ai.knowledgeSeen.getLast();
         assertThat(k).contains("Họp nhóm").contains("sinh nhật mẹ ngày 20/3").contains("mã cửa nhà 4321");
 
@@ -446,8 +504,7 @@ class AssistantFlowTest extends FlowTestBase {
     @Test
     void teachUnrecognizedMessageWithButton() {
         say("chạy deadline");
-        var teach = tg.last(chat).buttons().getFirst().getFirst();
-        assertThat(teach.label()).contains("Dạy câu này");
+        var teach = tg.last(chat).buttons().stream().flatMap(java.util.List::stream).filter(b -> b.label().contains("Dạy câu này")).findFirst().orElseThrow();
         pressDelete(chat, teach.data());
         say("nhắc tôi mai 9h làm báo cáo");
         assertThat(last()).contains("Chỉ lưu mẫu", "chạy deadline");

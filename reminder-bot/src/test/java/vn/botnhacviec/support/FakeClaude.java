@@ -1,6 +1,6 @@
 package vn.botnhacviec.support;
 
-import vn.botnhacviec.assistant.ClaudeClient;
+import vn.botnhacviec.note.client.ClaudeClient;
 
 import java.util.List;
 import java.util.Optional;

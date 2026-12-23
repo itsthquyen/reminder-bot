@@ -10,6 +10,7 @@ import vn.botnhacviec.channel.telegram.TelegramDtos.Chat;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Message;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.TelegramDtos.User;
+import vn.botnhacviec.channel.telegram.rest.TelegramWebhookController;
 import vn.botnhacviec.config.AppProperties;
 
 import java.util.List;

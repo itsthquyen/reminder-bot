@@ -1,0 +1,1102 @@
+# 27 · Quỹ nhóm. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+27-0001|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ công ty 50k/người hạn thứ 6 >> [Sơn] Tom nói với tôi là anh ta không nhiều tuổi hơn Mary mấy.|NONE
+27-0002|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ phòng, đóng 200k một người >> [Quân] Tôi lo cho Tom.|NONE
+27-0003|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ công ty 50k/người hạn ngày 30 >> [Minh] Tom nói rằng ba người các anh là anh em trai của anh ấy.|NONE
+27-0004|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ công ty, đóng 50k một người >> [Ngọc] Tôi khiếp sợ.|NONE
+27-0005|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 100k một người >> [Phong] Tom và Mary nói là họ thấy khát nước.|NONE
+27-0006|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đá bóng 50k >> [Ngọc] Tôi không nhớ tôi để cái dù của mình ở đâu.|NONE
+27-0007|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ công ty 50k >> [Linh] Tom nói chuyện với cha bằng tiếng Pháp và nói với mẹ bằng tiếng Anh.|NONE
+27-0008|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ lớp 500k >> [Tuấn] Tôi sẽ giúp anh ta bất kể bạn nói gì.|NONE
+27-0009|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> [Hoa] Tôi nói tiếng Anh cổ.|NONE
+27-0010|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ công ty 200k >> [Bình] Hôm nay thật là một ngày tuyệt vời!|NONE
+27-0011|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ lớp, đóng 50k một người >> [Hùng] Tôi không biết nói gì để an ủi bạn nữa.|NONE
+27-0012|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ phòng, đóng 50k một người >> [Dũng] Tôi thích nghiên cứu lịch sử.|NONE
+27-0013|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ phòng mỗi người 100k >> [Tuấn] Họ nói là họ biết viết nhạc.|NONE
+27-0014|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 500k >> [Lan] Tôi không thích những cuốn sách có hơn năm trăm trang.|NONE
+27-0015|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 100k một người >> [Minh] Cô ấy chưa nói với tôi là ai đã giúp đỡ anh ấy.|NONE
+27-0016|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 150 nghìn một người >> [Hoa] Tôi không cảm thấy.|NONE
+27-0017|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 100k một người >> [Nam] Mary không nghe thấy tôi vì khi đó cô ấy đang nghe nhạc bằng tai nghe.|NONE
+27-0018|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ lớp 50k >> [Hùng] Tôi hiểu lý do vì sao bạn không thích Tom.|NONE
+27-0019|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ lớp mỗi người 100k >> [Hoa] Tôi hoàn toàn tán thành điều bạn nói.|NONE
+27-0020|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ đi chơi 50k >> [Quân] Tôi luôn cảm thấy đói bụng.|NONE
+27-0021|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] lập quỹ công ty, đóng 200k một người >> [Vy] Tôi muốn nói là tôi "không thích", nhưng thi thoảng tôi lại nói "được thôi".|NONE
+27-0022|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ đá bóng, đóng 100k một người >> [Mai] Tôi thích cà phê nóng.|NONE
+27-0023|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ lớp 50k/người hạn mai >> [Hùng] Tôi vừa nói chuyện với anh ấy.|NONE
+27-0024|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 50k >> [Vy] Tôi không nghĩ cô ấy hạnh phúc.|NONE
+27-0025|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ đi chơi 200k/người hạn 5/1 >> [Sơn] Tôi chưa tin là Tom đang nói thật.|NONE
+27-0026|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 500k một người >> [Minh] Tôi rất buồn là bạn đã bị thương nặng.|NONE
+27-0027|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ phòng, đóng 200k một người >> [Bình] Tôi đã nói chuyện với học sinh này rồi đó.|NONE
+27-0028|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 50k một người >> [Thảo] Tôi lo lắng.|NONE
+27-0029|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ lớp 50k/người hạn chủ nhật >> [Minh] Tôi hoàn toàn đồng ý với những điều bạn nói.|NONE
+27-0030|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ lớp 500k >> [Minh] Tôi không thích việc cậu ta đến nhà tôi quá thường xuyên.|NONE
+27-0031|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 150 nghìn một người >> [Mai] Tôi vừa dành một giờ đồng hồ nói chuyện với Tom.|NONE
+27-0032|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đi chơi 150 nghìn >> [Bình] Tôi phát hiện ra Tom là người yêu cũ của Mary.|NONE
+27-0033|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 50k một người >> [Khoa] Nó không bao giờ nói xạo.|NONE
+27-0034|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đá bóng 500k >> [Quân] Tôi thích nấu ăn.|NONE
+27-0035|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đá bóng 100k >> [Quân] Họ nói rằng chú của họ đã làm việc cho họ.|NONE
+27-0036|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 500k một người >> [Khoa] Tôi yêu cầu một chai rượu vang khác.|NONE
+27-0037|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ lớp mỗi người 500k >> [Quân] Nói lại lần nữa đi!|NONE
+27-0038|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ công ty 100k >> [Lan] Tôi thích nhím gai.|NONE
+27-0039|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ phòng mỗi người 150 nghìn >> [Vy] Tom và Mary nói là họ sẽ không giúp đỡ tôi.|NONE
+27-0040|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ sinh nhật, đóng 200k một người >> [Tuấn] Tôi cảm thấy mình rất già rồi.|NONE
+27-0041|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ đi chơi 500k/người hạn thứ 7 này >> [Vy] Tôi có thể nói tiếng Pháp.|NONE
+27-0042|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] quỹ đá bóng mỗi người 100k >> [Dũng] Tôi có thể không hạnh phúc, nhưng tôi không có ý định tự sát.|NONE
+27-0043|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đi chơi 100k >> [Yến] Tôi vừa dành một tiếng nói chuyện với Tom.|NONE
+27-0044|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 100k một người >> [Phong] Tôi đã yêu cô ấy bằng cả trái tim.|NONE
+27-0045|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ lớp, đóng 150 nghìn một người >> [Bình] Tôi và vợ kể cho nhau nghe mọi thứ.|NONE
+27-0046|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ đi chơi 500k/người hạn ngày 30 >> [Trang] Tôi rất mệt mỏi với việc đọc sách.|NONE
+27-0047|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đi chơi mỗi người 50k >> [Dũng] Cô ấy hát cùng chúng tôi.|NONE
+27-0048|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ đi chơi, đóng 100k một người >> [Hạnh] Tôi thích ngắm nhìn đại dương xanh.|NONE
+27-0049|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ từ thiện 100k/người hạn 25/12 >> [Phong] Tôi đã nói là nó có thật mà.|NONE
+27-0050|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ phòng 500k/người hạn mai >> [Phong] Tôi thực sự yêu cô ấy.|NONE
+27-0051|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 100k >> [Hạnh] Tôi xin lỗi nếu lời nói của tôi có làm tổn thương bạn.|NONE
+27-0052|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> [Yến] Tôi nghỉ tôi sẽ đi ngủ|NONE
+27-0053|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ phòng 150 nghìn >> [Tuấn] Tôi định sẽ nói với anh sự thật|NONE
+27-0054|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ lớp mỗi người 500k >> [Bình] Tôi cảm thấy mình rất tự do.|NONE
+27-0055|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 200k >> [Trang] Tôi nói được một ít tiếng Nhật, nhưng chưa giỏi lắm.|NONE
+27-0056|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 50k >> [Ngọc] Tôi đang trong một mối quan hệ trên tình bạn, dưới tình yêu với Tom.|NONE
+27-0057|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ lớp, đóng 100k một người >> [Nam] Tom sợ nói chuyện với Mary.|NONE
+27-0058|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ công ty 150 nghìn >> [Dũng] Tôi thích củ cần tây.|NONE
+27-0059|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 50k một người >> [Bình] Nói đúng ra thì cà chua là một loại quả.|NONE
+27-0060|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đi chơi 200k >> [Bình] Tôi nhớ mãi việc ấy.|NONE
+27-0061|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ công ty 200k >> [Sơn] Tom đã nói rằng bạn đang sống ở Boston.|NONE
+27-0062|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 500k một người >> [Trang] Tôi thực sự rất thích học sinh của mình.|NONE
+27-0063|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ công ty, đóng 50k một người >> [Quân] Tom hạ giọng xuống rồi nói với Mary rằng "Anh yêu em".|NONE
+27-0064|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] thu quỹ từ thiện 500k/người hạn ngày kia >> [Dũng] Tôi sẽ làm như bạn yêu cầu.|NONE
+27-0065|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ phòng mỗi người 50k >> [Yến] Tôi đã hy vọng bạn sẽ nói với tôi.|NONE
+27-0066|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ đá bóng 150 nghìn/người hạn thứ 2 tuần sau >> [Nam] Tôi đã gặp cô ta tại bữa tiệc.|NONE
+27-0067|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ lớp 150 nghìn >> [Sơn] Tom nói rằng anh ta đã mệt.|NONE
+27-0068|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ lớp 50k >> [Thảo] Hôm nay tôi buồn.|NONE
+27-0069|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 50k một người >> [Lan] Tom chưa bao giờ nói trước cho Mary biết điều gì có thể xảy ra.|NONE
+27-0070|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đi chơi 150 nghìn >> [Minh] Tôi thích cái nhịp điệu chậm của bài hát này.|NONE
+27-0071|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ công ty mỗi người 100k >> [Sơn] Mary đã nói dối Tom là cô ấy sẽ không làm điều đó.|NONE
+27-0072|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ đá bóng 50k >> [Bình] Tôi cảm thấy sảng khoái sau khi đi dạo.|NONE
+27-0073|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ từ thiện 200k/người hạn ngày 30 >> [Thảo] Tôi nói được một chút tiếng Pháp.|NONE
+27-0074|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ từ thiện 50k/người hạn thứ 6 >> [Trang] Tôi sẽ cẩn thận chú ý để không bị rơi vào cảnh "tránh vỏ dưa gặp vỏ dừa".|NONE
+27-0075|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] tạo quỹ công ty 150 nghìn >> [Thảo] Tôi tưởng là Tom đang nói đùa.|NONE
+27-0076|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ từ thiện 50k >> [Mai] Tôi sẵn sàng làm bất cứ điều gì bạn yêu cầu tôi làm.|NONE
+27-0077|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ công ty, đóng 200k một người >> [Phong] Tôi có thể nghe và thích mọi thể loại.|NONE
+27-0078|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đi chơi 100k >> [Minh] Tôi sẽ cố gắng hết mình để đáp ứng yêu cầu của ngài.|NONE
+27-0079|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ lớp mỗi người 150 nghìn >> [Thảo] Mẹ luôn khóc khi nghe những bài hát buồn.|NONE
+27-0080|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ công ty 200k >> [Lan] Tôi không thích vợ tôi gọi điện thoại cho tôi trong lúc tôi đang làm việc.|NONE
+27-0081|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ đá bóng 500k/người hạn thứ 7 này >> [Bình] Tôi không tin Naomi. Tôi nghĩ cô ấy đang nói dối.|NONE
+27-0082|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ sinh nhật 50k >> [Dũng] Tôi sẽ gặp cô ấy ở Boston.|NONE
+27-0083|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ công ty 50k/người hạn thứ 7 này >> [Yến] Tôi vừa nghe xong bài hát đó.|NONE
+27-0084|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ công ty mỗi người 500k >> [Sơn] Tôi nghĩ là cô ấy không hạnh phúc.|NONE
+27-0085|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đá bóng 50k >> [Hạnh] Tom nói rằng anh ấy lên kế hoạch ở lại Boston miễn là anh ấy có thể.|NONE
+27-0086|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 50k một người >> [Thảo] Tôi cực kỳ thích tiếng Pháp.|NONE
+27-0087|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ lớp 50k >> [Hùng] Tom trở nên lo lắng khi nó phải nói chuyện ở nơi công cộng.|NONE
+27-0088|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ lớp 200k >> [Tuấn] Tôi cảm thấy thoải mái.|NONE
+27-0089|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 100k >> [Khoa] Tôi không nhớ có nói rằng tôi muốn làm như thế.|NONE
+27-0090|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ lớp 150 nghìn/người hạn 5/1 >> [Hoa] Tôi thực sự lo lắng về chuyện này.|NONE
+27-0091|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ lớp mỗi người 500k >> [Ngọc] Cô ấy nói cô ấy sẽ quay trở lại ngay.|NONE
+27-0092|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 100k một người >> [Minh] Tôi thích âm nhạc.|NONE
+27-0093|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ sinh nhật mỗi người 100k >> [Minh] Tôi nghe thấy tiếng cái gì đó rơi xuống đất.|NONE
+27-0094|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ lớp 500k >> [Hoa] Tôi không thích gương mặt của cô ấy.|NONE
+27-0095|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đá bóng 200k >> [Bình] Tôi nghĩ rằng tôi vừa nghe thấy một cái gì đó.|NONE
+27-0096|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 500k một người >> [Nam] Tôi không thích thăm các thành phố lớn.|NONE
+27-0097|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ phòng 100k >> [Quân] Tôi vừa mới nói mà.|NONE
+27-0098|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ lớp mỗi người 100k >> [Hoa] Tôi nhớ làng tôi.|NONE
+27-0099|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> [Phong] Tôi cần nói chuyện với Tom.|NONE
+27-0100|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đá bóng 100k >> [Sơn] Tôi lẽ ra nên đi ngủ sớm.|NONE
+27-0101|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ phòng 50k >> [Vy] Tom biết hát một vài bài nhạc Pháp.|NONE
+27-0102|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 50k một người >> [Mai] Tôi cảm thấy thiếu động lực.|NONE
+27-0103|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ công ty, đóng 100k một người >> [Thảo] Nói thật, tôi không hiểu câu này.|NONE
+27-0104|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 500k >> [Mai] Tôi thích mùa đông.|NONE
+27-0105|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ phòng mỗi người 200k >> [Hạnh] Tôi còn không có một xu, nói gì đến một Đô-la.|NONE
+27-0106|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 150 nghìn một người >> [Thảo] Tôi thích trở thành nhà giáo.|NONE
+27-0107|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 100k một người >> [Nam] Tôi cần nói chuyện với Tom một chút.|NONE
+27-0108|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] thu quỹ phòng 100k/người hạn ngày kia >> [Tuấn] Tôi muốn gặp bạn ngày mai.|NONE
+27-0109|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ lớp mỗi người 200k >> [Ngọc] Tôi nói tiếng Trung Quốc.|NONE
+27-0110|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 500k một người >> [Khoa] Tôi yêu cầu hóa đơn.|NONE
+27-0111|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ đá bóng mỗi người 200k >> [Trang] Tôi nói tiếng Nga.|NONE
+27-0112|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] quỹ lớp mỗi người 50k >> [Linh] Tôi yêu Mary.|NONE
+27-0113|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ lớp 150 nghìn >> [Mai] Anh ấy không có bạn để nói chuyện cùng|NONE
+27-0114|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ công ty mỗi người 150 nghìn >> [Khoa] Tôi có những điều khác để lo lắng, như là công việc.|NONE
+27-0115|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đi chơi mỗi người 100k >> [Sơn] Tôi chưa bao giờ nói vậy với anh ta.|NONE
+27-0116|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ đi chơi mỗi người 200k >> [Hoa] Tôi thích đi bộ.|NONE
+27-0117|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ phòng 100k/người hạn 25/12 >> [Quân] Tom nói là anh ta không còn lựa chọn nào khác.|NONE
+27-0118|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ phòng 50k/người hạn 5/1 >> [Lan] Tôi có người yêu rồi.|NONE
+27-0119|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] tạo quỹ từ thiện 500k >> [Bình] Họ đã nói về việc liệu anh ấy có nên đi ra ngoài hôm nay hay không.|NONE
+27-0120|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 200k >> [Linh] Tôi thích rượu vang đỏ hơn rượu vang trắng.|NONE
+27-0121|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 200k >> [Thảo] Tôi nghe bảo là Tom nhờ cậu rửa giùm chiếc xe của anh ấy.|NONE
+27-0122|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 100k >> [Hoa] Tôi không thích cửa hàng kia lắm.|NONE
+27-0123|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 200k >> [Yến] Mọi người thường nói rằng tôi có đôi mắt đẹp.|NONE
+27-0124|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> [Tuấn] Tôi sẽ ngủ ở đây tối nay.|NONE
+27-0125|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ phòng, đóng 150 nghìn một người >> [Trang] Tôi nói thế để làm anh ấy vui.|NONE
+27-0126|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ lớp mỗi người 150 nghìn >> [Quân] Tôi sợ rằng điều gì đó tương tự sẽ xảy ra.|NONE
+27-0127|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 500k >> [Nam] Tôi nghe thấy tiếng gào thét.|NONE
+27-0128|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ sinh nhật, đóng 50k một người >> [Lan] Tôi chỉ gặp họ ba lần.|NONE
+27-0129|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ đá bóng mỗi người 100k >> [Hoa] Tom nghe thấy tiếng ai đó huýt sáo ở bên ngoài.|NONE
+27-0130|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ lớp 100k/người hạn mai >> [Thảo] Tôi thích màu vàng.|NONE
+27-0131|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ công ty mỗi người 50k >> [Thảo] Tôi đã nói, nhưng không ai nghe tôi hết.|NONE
+27-0132|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ lớp mỗi người 150 nghìn >> [Yến] Tôi yêu anh ấy. Tôi đánh giá cao anh ấy.|NONE
+27-0133|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 100k một người >> [Bình] Nói thẳng là tôi không thích kiểu tóc của bạn.|NONE
+27-0134|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 150 nghìn một người >> [Minh] Tôi dành quá nhiều thời gian để lo lắng về những thứ không quan trọng.|NONE
+27-0135|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ công ty 500k >> [Sơn] Tom chưa bao giờ nói gì về điều đó cả.|NONE
+27-0136|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ phòng 500k >> [Linh] Tôi muốn chơi cờ đam.|NONE
+27-0137|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ phòng, đóng 50k một người >> [Hạnh] Họ nói rằng họ chưa bao giờ đồng ý chuyện đó.|NONE
+27-0138|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ phòng 150 nghìn/người hạn ngày 30 >> [Nam] Tôi tự hào về anh/chị.|NONE
+27-0139|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ lớp 200k/người hạn thứ 2 tuần sau >> [Vy] Chúng ta hãy hát và nhảy.|NONE
+27-0140|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đá bóng 100k >> [Minh] Hôm nay Tom không cần phải giúp chúng tôi.|NONE
+27-0141|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 500k >> [Ngọc] Tom không bao giờ nói dối.|NONE
+27-0142|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 500k một người >> [Khoa] Tôi thường đi ngủ vào lúc chín giờ.|NONE
+27-0143|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 100k >> [Bình] Tôi muốn đi Áo để học âm nhạc.|NONE
+27-0144|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ lớp mỗi người 50k >> [Hoa] Tôi cần bạn giúp|NONE
+27-0145|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ lớp 200k/người hạn mai >> [Nam] Tom ghét những kẻ nói dối.|NONE
+27-0146|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 500k >> [Khoa] Tôi lo là tôi đã ăn quá nhiều.|NONE
+27-0147|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ sinh nhật 200k/người hạn thứ 2 tuần sau >> [Thảo] Tôi sẽ nói với Tom rằng anh ấy không có gì phải lo lắng cả.|NONE
+27-0148|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ phòng 500k >> [Minh] Tôi thực sự thích tranh của em đấy.|NONE
+27-0149|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ sinh nhật 200k >> [Quân] Chúng tôi đã có bài kiểm tra nói.|NONE
+27-0150|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ đi chơi 150 nghìn/người hạn 25/12 >> [Linh] Tôi đang giúp bạn mà.|NONE
+27-0151|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ lớp 500k >> [Khoa] Anh ấy nói chưa chắc đã đúng.|NONE
+27-0152|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 100k một người >> [Ngọc] Tôi đã từng giàu sụ, đấy là cho đến khi tôi gặp cô ta.|NONE
+27-0153|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ đi chơi 500k/người hạn thứ 6 >> [Dũng] Tôi ước gì Tom không hát quá to lúc đêm khuya.|NONE
+27-0154|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> [Nam] Tôi thích lòng đỏ trứng.|NONE
+27-0155|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ lớp, đóng 500k một người >> [Dũng] Anh ta là người điểu khiển máy chiếu trong rạp hát.|NONE
+27-0156|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] thu quỹ từ thiện 100k/người hạn thứ 6 >> [Phong] Tôi mệt rã rời.|NONE
+27-0157|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ phòng, đóng 100k một người >> [Hoa] Anh ấy nói với tôi: "Nguy hiểm!"|NONE
+27-0158|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ lớp 500k/người hạn mùng 1 tháng sau >> [Minh] Tôi thích bạn.|NONE
+27-0159|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 150 nghìn một người >> [Nam] Nói năng cho rõ ràng mạch lạc vào!|NONE
+27-0160|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> [Tuấn] Tôi gặp cô ấy ở Úc.|NONE
+27-0161|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ đá bóng 150 nghìn/người hạn mùng 1 tháng sau >> [Trang] Cha tôi nói tiếng Anh giỏi.|NONE
+27-0162|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ sinh nhật 200k/người hạn 25/12 >> [Vy] Tôi luôn cảm thấy cần phải đi vệ sinh.|NONE
+27-0163|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ phòng 200k >> [Khoa] Nói chuyện là phải có chủ ngữ, vị ngữ đàng hoàng.|NONE
+27-0164|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ lớp mỗi người 100k >> [Lan] Tôi thích thú khi cho chim bồ câu ăn.|NONE
+27-0165|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đá bóng 150 nghìn >> [Ngọc] Tôi không thích nói chuyện bằng điện thoại.|NONE
+27-0166|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 200k một người >> [Quân] Tôi rất vui vì gặp được bạn.|NONE
+27-0167|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ đi chơi 150 nghìn/người hạn ngày 30 >> [Thảo] Bố tôi bảo tôi giữ im lặng.|NONE
+27-0168|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 200k >> [Hạnh] Tôi thích cách mà bạn đã làm việc đó.|NONE
+27-0169|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 200k >> [Lan] Tom nói rằng Mary biết rằng cô ấy sẽ phải làm điều đó một mình.|NONE
+27-0170|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ phòng 500k >> [Quân] Tôi giúp gì.|NONE
+27-0171|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đá bóng 100k >> [Minh] Tom và Mary nói là họ sẽ không giúp tôi.|NONE
+27-0172|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ công ty 200k >> [Tuấn] Tôi thích bỏng ngô.|NONE
+27-0173|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] tạo quỹ đá bóng 500k >> [Hạnh] Mary biết nói tiếng Nhật.|NONE
+27-0174|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ sinh nhật 200k >> [Mai] Tôi đang gặp rất nhiều khó khăn.|NONE
+27-0175|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 150 nghìn một người >> [Minh] Mọi người đều hát.|NONE
+27-0176|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ đi chơi 500k/người hạn ngày kia >> [Bình] Tôi không thích ăn đồ ăn nhanh, vì nó có nhiều thứ không tốt cho sức khỏe.|NONE
+27-0177|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ phòng, đóng 50k một người >> [Trang] Tom và Mary nói vơi John rằng họ không có nhiều bạn bè ở Boston.|NONE
+27-0178|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] thu quỹ đi chơi 150 nghìn/người hạn 5/1 >> [Mai] Tôi thích ăn cà chua.|NONE
+27-0179|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ từ thiện 200k/người hạn 5/1 >> [Minh] Tôi nghĩ quần áo mà mọi người mặc có thể nói lên điều gì đó về con người họ.|NONE
+27-0180|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 150 nghìn một người >> [Hùng] Tôi chơi quần vợt giỏi.|NONE
+27-0181|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ đá bóng 150 nghìn >> [Hạnh] Anh ấy không sợ mọi người nói gì cả.|NONE
+27-0182|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ phòng 150 nghìn/người hạn ngày 30 >> [Hùng] Tôi sẽ không bao giờ gặp Tom nữa.|NONE
+27-0183|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ phòng 200k/người hạn mùng 1 tháng sau >> [Lan] Nói chậm thôi.|NONE
+27-0184|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ phòng 50k >> [Hạnh] Tôi không thích bất kì môn thể thao nào.|NONE
+27-0185|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 200k >> [Sơn] Nói chung, đàn ông khoẻ hơn phụ nữ.|NONE
+27-0186|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ phòng, đóng 50k một người >> [Hạnh] Tôi đếm tia sáng những chòm sao như một lời tiên đoán cho tình yêu của mình.|NONE
+27-0187|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ công ty mỗi người 150 nghìn >> [Linh] Tôi nghe nói là Carol và Will bỏ nhau rồi.|NONE
+27-0188|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 50k một người >> [Sơn] Tôi không thích giao diện của hệ điều hành này.|NONE
+27-0189|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đi chơi mỗi người 100k >> [Lan] Tôi không muốn nghe thêm một từ nào nữa về nó.|NONE
+27-0190|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ sinh nhật 200k/người hạn 5/1 >> [Lan] Tôi rất vui khi đến thăm quý tr­ường.|NONE
+27-0191|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ từ thiện 200k/người hạn 5/1 >> [Hùng] Tôi có thể nói với Mary mọi thứ.|NONE
+27-0192|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ công ty 50k/người hạn chủ nhật >> [Vy] Tôi thích Feijoada.|NONE
+27-0193|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ công ty mỗi người 500k >> [Nam] Tôi muốn nói với anh về chủ đề đó.|NONE
+27-0194|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ phòng, đóng 500k một người >> [Quân] Tôi đã giúp Tom sơn cái hàng rào đó.|NONE
+27-0195|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ công ty 100k/người hạn ngày 30 >> [Phong] Tôi nghe nói mẹ của Brush làm gái.|NONE
+27-0196|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ lớp 200k >> [Minh] Tôi thật sự không muốn đi chơi bô-linh với Tom.|NONE
+27-0197|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ lớp 200k >> [Mai] Mary có thể nói tiếng Nhật.|NONE
+27-0198|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ từ thiện 150 nghìn >> [Hạnh] Tôi là một đứa trẻ rất thích xem TV.|NONE
+27-0199|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ công ty mỗi người 200k >> [Ngọc] Bố tôi là một người ít nói.|NONE
+27-0200|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ công ty mỗi người 50k >> [Yến] Tôi rất thích tiểu thuyết của bạn.|NONE
+27-0201|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 200k >> [Minh] Mary nói cô ấy nấu ăn giỏi.|NONE
+27-0202|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ công ty mỗi người 500k >> [Hạnh] Tôi nghĩ rằng đáng lẽ tôi nên nhờ giúp đỡ mới phải.|NONE
+27-0203|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> [Quân] Tôi nghe thấy bạn hét lên.|NONE
+27-0204|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ từ thiện, đóng 150 nghìn một người >> [Linh] Tôi đã tự hỏi liệu Anna có yêu tôi không.|NONE
+27-0205|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 200k một người >> [Khoa] Tôi không còn gì để nói cả.|NONE
+27-0206|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> [Lan] Tôi thích hạnh nhân.|NONE
+27-0207|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 50k >> [Minh] Họ nói họ thực sự thích nhảy.|NONE
+27-0208|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] thu quỹ lớp 500k/người hạn chủ nhật >> [Sơn] Tôi rất thích tháng ăn chay.|NONE
+27-0209|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ sinh nhật 50k/người hạn thứ 6 >> [Sơn] Tom nổi giận với Mary vì không gọi điện nói là sẽ đến muộn.|NONE
+27-0210|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ đá bóng 50k >> [Minh] Tôi thích làm một giáo viên dạy môn Lịch sử.|NONE
+27-0211|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ sinh nhật 50k >> [Sơn] Họ nói hôm qua họ đã đi bơi.|NONE
+27-0212|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ công ty mỗi người 50k >> [Trang] Tôi thích mặc quần đùi vào mùa hè.|NONE
+27-0213|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ đá bóng 100k/người hạn thứ 6 >> [Hùng] Đó là bài hát yêu thích của tôi.|NONE
+27-0214|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 500k một người >> [Linh] Tôi từng chơi cầu lông rất nhiều, nhưng giờ tôi không chơi nữa.|NONE
+27-0215|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> [Lan] Tôi đã nói tất cả.|NONE
+27-0216|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ đi chơi 150 nghìn >> [Nam] Tôi đã bảo Tom giúp Mary.|NONE
+27-0217|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ từ thiện 150 nghìn >> [Bình] Tom nói với Mary rằng mọi người đều đã đến ngoại trừ John.|NONE
+27-0218|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ phòng, đóng 500k một người >> [Yến] Tôi không thích cà phê.|NONE
+27-0219|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ đá bóng, đóng 200k một người >> [Trang] Mẹ tôi vừa ngân nga một bài hát vừa cần mẫn nấu ăn trong bếp.|NONE
+27-0220|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ sinh nhật 500k >> [Tuấn] Tôi sẽ nhận công việc, với điều kiện bạn sẽ giúp tôi.|NONE
+27-0221|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 100k >> [Thảo] Anh ấy nói anh ấy cần làm điều đó sớm.|NONE
+27-0222|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] quỹ đá bóng mỗi người 500k >> [Thảo] Tôi có lẽ đã ngủ ngon hơn vào ban đêm nếu các cánh cửa có khóa.|NONE
+27-0223|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] lập quỹ từ thiện, đóng 500k một người >> [Vy] Tom đã nói cảm ơn.|NONE
+27-0224|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ lớp 500k/người hạn thứ 2 tuần sau >> [Khoa] Tôi sẵn sàng giúp bạn.|NONE
+27-0225|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đá bóng mỗi người 100k >> [Sơn] Tôi biết nói tiếng Pháp.|NONE
+27-0226|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ đá bóng, đóng 150 nghìn một người >> [Linh] Tôi nghĩ tôi là một người may mắn.|NONE
+27-0227|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 50k một người >> [Yến] Tôi chỉ nói tiếng Pháp với ông bà của tôi|NONE
+27-0228|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ sinh nhật, đóng 100k một người >> [Tuấn] Tôi cực kỳ thích ẩm thực Hàn Quốc.|NONE
+27-0229|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ sinh nhật 100k >> [Thảo] Đây là lý do vì sao anh ấy nói đồng ý với bạn.|NONE
+27-0230|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ đá bóng 50k/người hạn ngày 30 >> [Khoa] Tôi thực sự thích anh ấy.|NONE
+27-0231|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> [Linh] Nói tóm lại, bộ phim này từ kịch bản đến cách trình chiếu đều thành công.|NONE
+27-0232|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ công ty, đóng 50k một người >> [Phong] Tôi vô tình gặp giáo viên cũ tại nhà ga.|NONE
+27-0233|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ đi chơi mỗi người 50k >> [Khoa] Tom nói là không có ai ở đó cả.|NONE
+27-0234|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ phòng 200k/người hạn thứ 6 >> [Quân] Tôi có thể không hạnh phúc, nhưng tôi không có ý định nghĩ quẩn.|NONE
+27-0235|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] lập quỹ từ thiện, đóng 500k một người >> [Minh] Anh ấy nói là anh ấy cần thêm thời gian.|NONE
+27-0236|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] quỹ sinh nhật mỗi người 200k >> [Minh] Tôi thích chơi tennis và gôn.|NONE
+27-0237|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ công ty mỗi người 150 nghìn >> [Lan] Mary nói cô ấy muốn sống một mình.|NONE
+27-0238|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] thu quỹ từ thiện 50k/người hạn 25/12 >> [Hoa] Tôi rất vui khi lại được thấy Tom vui vẻ.|NONE
+27-0239|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] tạo quỹ phòng 150 nghìn >> [Quân] Tom nói với tôi rằng tôi cần phải tham gia cuộc họp ngày hôm nay.|NONE
+27-0240|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] thu quỹ đá bóng 100k/người hạn ngày 30 >> [Phong] Tôi lấy làm tiếc tôi không thể giúp được.|NONE
+27-0241|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] tạo quỹ công ty 500k >> [Yến] Anh ấy không bao giờ nói dối.|NONE
+27-0242|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ phòng, đóng 100k một người >> [Hoa] Tôi thích ở trong một motel hơn.|NONE
+27-0243|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] thu quỹ công ty 100k/người hạn 5/1 >> [Bình] Đó là lý do chúng tôi đã không nói với bạn.|NONE
+27-0244|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] lập quỹ đi chơi, đóng 200k một người >> [Mai] Tôi thích cuốn sách này.|NONE
+27-0245|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] quỹ phòng mỗi người 150 nghìn >> [Quân] Tom có lẽ nên nói với Mary điều mà cô ấy cần phải làm.|NONE
+27-0246|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] lập quỹ lớp, đóng 100k một người >> [Minh] Tôi lo lắng vì Tom có thể bị thương.|NONE
+27-0247|Lập quỹ|tatoeba:nghe-noi|cất riêng|câu thật|[nhóm] quỹ lớp mỗi người 200k >> [Thảo] Tôi đã hát một bài hát rất hay.|NONE
+27-0248|Lập quỹ|tatoeba:tam-trang|cất riêng|câu thật|[nhóm] tạo quỹ lớp 100k >> [Quân] Tôi thích đi phượt bằng xe máy.|NONE
+27-0249|Lập quỹ|tatoeba:nghe-noi|mở|câu thật|[nhóm] thu quỹ công ty 150 nghìn/người hạn thứ 2 tuần sau >> [Vy] Tom nói là anh ấy có cảm giác mình đã quên một điều gì đó.|NONE
+27-0250|Lập quỹ|tatoeba:tam-trang|mở|câu thật|[nhóm] tạo quỹ từ thiện 100k >> [Minh] Tôi nhớ trước đây đã có lần gặp anh ấy.|NONE
+27-0251|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> [Vy] Tom rất thích Chopin. >> hạn ngày kia|FUND_SET due=2026-12-18
+27-0252|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 50k >> [Lan] Cô ấy đã bật khóc khi vừa tìm thấy anh ta. >> Sơn giữ tiền|FUND_SET treasurer=Sơn
+27-0253|Lập quỹ|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 100k >> [Bình] Con tàu đi qua kênh đào Panama. >> Sơn với Dũng miễn đóng nhá|FUND_EXEMPT person=Sơn,Dũng
+27-0254|Lập quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> [Yến] Bạn có biết command frompt không? >> a 200k thoi|FUND_SET amount=200000
+27-0255|Lập quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 200k >> [Khoa] Tom đang dạy tiếng Pháp. >> ê Hạnh đóng nửa thôi|FUND_SET person=Hạnh ratio=half
+27-0256|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 50k >> [Ngọc] Chúng tôi sẽ đợi Tom ở đây. >> thu hàng tháng|FUND_SET repeat=monthly
+27-0257|Lập quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> [Minh] Tom đã thái mỏng quả táo. >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0258|Lập quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] quỹ lớp mỗi người 100k >> [Yến] Trình bày về SCM? >> nhac truoc han 1 ngay|FUND_SET remind_before=1
+27-0259|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 200k >> [Thảo] Tôi tin chắc là anh ấy trong sạch. >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0260|Lập quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 200k >> [Hùng] Tôi thích chơi cờ vua. >> đổi tên thành quỹ đá bóng giùm cái|FUND_SET name=quỹ đá bóng
+27-0261|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> Sơn đóng rồi >> [Mai] Tôi đã bắt anh ấy phải mở cửa. >> Bình đóng rồi|FUND_PAID person=Bình amount=50000
+27-0262|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> Thảo đóng rồi >> [Khoa] Tôi muốn một con dao. >> Yến, Ngọc đóng rồi|FUND_PAID person=Yến,Ngọc amount=200000
+27-0263|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 200k >> Yến đóng rồi >> [Nam] Tôi bị đau đầu >> Nam đưa 80k nghen|FUND_PAID person=Nam amount=80000
+27-0264|Đóng tiền|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ sinh nhật mỗi người 100k >> Hạnh đóng rồi >> [Phong] Đó là người quản lý mới. >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0265|Đóng tiền|tự soạn + wildchat|mở|không dấu|[nhóm] quỹ từ thiện mỗi người 50k >> Vy đóng rồi >> [Trang] phần mềm là gì >> nhac may nguoi chua dong|FUND_REMIND
+27-0266|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 100k >> Dũng đóng rồi >> [Mai] Tôi bị đau cả người. >> Yến đóng rồi >> nhầm, Hạnh|FUND_PAID person=Hạnh amount=100000
+27-0267|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 200k >> Linh đóng rồi >> [Minh] Con mèo của Tom cọ cọ vào chân của Mary. >> Phong đóng dư, trả lại 25k|FUND_REFUND person=Phong amount=25000
+27-0268|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> Khoa đóng rồi >> [Tuấn] Anh ấy cần phải đi với cô ấy. >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0269|Đóng tiền|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 50k >> Hùng đóng rồi >> [Quân] nêu minh chứng để thể hiện tính cần thiết của sản phẩm túi được tái chế từ bao nilon >> ừm mọi người đóng đủ rồi|FUND_PAID person=all
+27-0270|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ phòng mỗi người 200k >> Ngọc đóng rồi >> [Vy] Tom bị điếc một bên tai. >> Phong rời nhóm rồi|ASK person=Phong
+27-0271|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> [Thảo] Tôi đã ra đầu thú. >> chi 50k mua nước|FUND_EXPENSE label=mua nước amount=50000
+27-0272|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ công ty mỗi người 500k >> mọi người đóng đủ rồi >> [Phong] bạn có thể trình bày bằng các ký hiệu toán học không >> lấy quỹ 25k thuê sân|FUND_EXPENSE label=thuê sân amount=25000
+27-0273|Chi quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] quỹ từ thiện mỗi người 200k >> mọi người đóng đủ rồi >> [Phong] Tôi thích cách bạn làm điều đó. >> còn bn|FUND_QUERY field=balance
+27-0274|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 100k >> mọi người đóng đủ rồi >> [Phong] Chúng tôi chưa biết kết quả. >> chi những gì rồi|FUND_QUERY field=expenses
+27-0275|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 50k >> mọi người đóng đủ rồi >> [Vy] Tôi có một cái máy vi tính. >> chi 100k in áo >> à 20k|FUND_EXPENSE_EDIT amount=20000
+27-0276|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> mọi người đóng đủ rồi >> [Hạnh] vt là gì? >> chi 30 ngàn đặt bánh >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0277|Chi quỹ|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] quỹ phòng mỗi người 500k >> mọi người đóng đủ rồi >> [Phong] Chúng tôi đã đi Boston. >> Mai ung truoc 65k mua qua|FUND_ADVANCE person=Mai amount=65000
+27-0278|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> mọi người đóng đủ rồi >> [Hùng] Tom dường như đã từng giàu. >> hoàn cho Mai đi|FUND_REFUND person=Mai
+27-0279|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> [Quân] Tôi thích phụ nữ mũm mĩm. >> thieu tien roi, thu them 100k|FUND_SET extra=100000
+27-0280|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 50k >> mọi người đóng đủ rồi >> [Hạnh] campuchia có phải chính thể cộng hòa không >> chia lại phần dư nhé|FUND_SPLIT_REST
+27-0281|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ phòng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Hạnh] Chúng ta đang làm rất tốt. >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0282|Chi quỹ|tự soạn + wildchat|mở|viết tắt|[nhóm] quỹ sinh nhật mỗi người 50k >> mọi người đóng đủ rồi >> [Nam] quang lộ là gì >> đóng quỹ, xong r|FUND_CLOSE
+27-0283|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 200k >> [Sơn] Chúng tôi lúc đó đang cố gắng bảo vệ bạn. >> giao Hạnh đặt cọc phòng hạn thứ 6|TASK_ASSIGN person=Hạnh due=2026-12-18
+27-0284|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ đi chơi, đóng 50k một người >> [Hoa] Anh ta hơi thở toàn mùi rượu. >> hạn 25/12|FUND_SET due=2026-12-25
+27-0285|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> [Hoa] Tôi muốn cái cặp đó. >> Lan giữ tiền|FUND_SET treasurer=Lan
+27-0286|Lập quỹ|tự soạn + tatoeba|cất riêng|viết tắt|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> [Trang] Anh ấy đang ở trên đó đợi bạn. >> Quân vs Hạnh miễn đóng|FUND_EXEMPT person=Quân,Hạnh
+27-0287|Lập quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] lập quỹ công ty, đóng 100k một người >> [Ngọc] vậy tiêu chí CTH và CTSH được ứng dụng trong trường hợp này như thế nào? >> a 150 nghin thoi|FUND_SET amount=150000
+27-0288|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ đá bóng, đóng 100k một người >> [Hoa] Tom vẫn đang vật lộn với nó. >> Bình đóng nửa thôi|FUND_SET person=Bình ratio=half
+27-0289|Lập quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] lập quỹ từ thiện, đóng 100k một người >> [Nam] Tôi cần nghỉ ngơi. >> thu hàng thg|FUND_SET repeat=monthly
+27-0290|Lập quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] lập quỹ sinh nhật, đóng 100k một người >> [Tuấn] Anh ấy là một thợ mỏ. >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0291|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] lập quỹ đi chơi, đóng 500k một người >> [Linh] commonality trong thống kê là gì? >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0292|Lập quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] lập quỹ lớp, đóng 150 nghìn một người >> [Nam] Cô ấy đang yêu cầu về thứ bất khả thi >> ừm hủy quỹ này|ASK action=FUND_CANCEL
+27-0293|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ lớp, đóng 150 nghìn một người >> [Minh] Tôi phải thay nước cho hoa. >> đổi tên thành quỹ sinh nhật|FUND_SET name=quỹ sinh nhật
+27-0294|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ từ thiện 50k/người >> [Sơn] Tôi tắt ti vi. >> Hùng đóng rồi|FUND_PAID person=Hùng amount=50000
+27-0295|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ sinh nhật 50k/người >> [Hùng] Đây là con chuột. >> Tuấn, Vy đóng rồi|FUND_PAID person=Tuấn,Vy amount=50000
+27-0296|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ từ thiện 100k/người >> [Dũng] Tom đã giúp đỡ. >> Sơn đưa 50k|FUND_PAID person=Sơn amount=50000
+27-0297|Đóng tiền|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] thu quỹ phòng 150 nghìn/người >> [Sơn] Tom sống ở nước ngoài. >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0298|Đóng tiền|tự soạn + wildchat|mở|chuẩn|[nhóm] thu quỹ công ty 200k/người >> [Dũng] Bạn biết anh độ mixi không >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0299|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ sinh nhật 200k/người >> [Tuấn] Tôi nghĩ thế. >> Yến đóng rồi >> nham, Mai|FUND_PAID person=Mai amount=200000
+27-0300|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] thu quỹ công ty 500k/người >> [Nam] Tom đi theo sau Mary. >> Vy đóng dư, trả lại 45 nghìn nhe|FUND_REFUND person=Vy amount=45000
+27-0301|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] thu quỹ đá bóng 50k/người >> [Hoa] Chúng tôi thích sự đa dạng. >> này được bao nhiêu rồi|FUND_QUERY field=collected
+27-0302|Đóng tiền|tự soạn + wildchat|mở|chuẩn|[nhóm] thu quỹ đá bóng 100k/người >> [Bình] hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0303|Đóng tiền|tự soạn + tatoeba|mở|viết tắt|[nhóm] thu quỹ đi chơi 500k/người >> [Khoa] Bố tôi yêu mẹ tôi. >> Bình rời nhóm r|ASK person=Bình
+27-0304|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện đang có 75 ngàn >> [Bình] Tôi có rất ít thời gian rảnh. >> chi 45 nghìn thuê xe|FUND_EXPENSE label=thuê xe amount=45000
+27-0305|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ đi chơi đang có 450k >> [Quân] Bạn nghĩ sao về giọng hát của Chipu, hãy nói thật >> ừm lấy quỹ 70k mua quà|FUND_EXPENSE label=mua quà amount=70000
+27-0306|Chi quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] quỹ từ thiện đang có 60 nghìn >> [Hoa] Chúng tôi bị đánh. >> còn bn|FUND_QUERY field=balance
+27-0307|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ công ty đang có 1tr2 >> [Hạnh] Đây là khách hàng của chúng ta. >> chi những gì rồi|FUND_QUERY field=expenses
+27-0308|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp đang có 250.000đ >> [Lan] Đóng tủ lạnh lại. >> chi 100k mua nước >> à 20k|FUND_EXPENSE_EDIT amount=20000
+27-0309|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ lớp đang có 250.000đ >> [Hoa] validator.isrequired() có phải là gọi hàm trong javascrip >> ừm chi 100k thuê sân >> xoa khoan do|ASK action=FUND_EXPENSE_DELETE
+27-0310|Chi quỹ|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] quỹ lớp đang có 500k >> [Sơn] Tôi nghĩ là Mary tin người quá. >> ê Thảo ứng trước 100k đặt cọc phòng|FUND_ADVANCE person=Thảo amount=100000
+27-0311|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện đang có 15k >> [Yến] Họ đã thấy bạn. >> hoàn cho Bình đi|FUND_REFUND person=Bình
+27-0312|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ từ thiện đang có 450k >> [Yến] Tom ở nước ngoài. >> thieu tien roi, thu them 100k|FUND_SET extra=100000
+27-0313|Chi quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] quỹ công ty đang có 60 nghìn >> [Minh] Sai, tôi đang chát với bạn bằng tiếng việt, và tôi yêu cầu nội dung trả về bằng tiếng việt >> chia lai phan du|FUND_SPLIT_REST
+27-0314|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ phòng đang có 50k >> [Dũng] Tôi đã cầu nguyện. >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0315|Chi quỹ|tự soạn + wildchat|mở|viết tắt|[nhóm] quỹ lớp đang có 1 củ >> [Quân] Birus zeus là gì? >> đóng quỹ, xong r|FUND_CLOSE
+27-0316|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ lớp 100k/người >> [Bình] Tôi muốn biết sự thật! >> giao Tuấn mua nước hạn thứ 6|TASK_ASSIGN person=Tuấn due=2026-12-18
+27-0317|Lập quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ đi chơi 200k/người hạn 25/12 >> [Bình] Tom biết sự khác nhau giữa thiện và ác là gì. >> han 25/12|FUND_SET due=2026-12-25
+27-0318|Lập quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ công ty 50k/người hạn 25/12 >> [Khoa] Anh ấy có thói quen dậy sớm. >> Dung giu tien|FUND_SET treasurer=Dũng
+27-0319|Lập quỹ|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] thu quỹ công ty 200k/người hạn mùng 1 tháng sau >> [Bình] Tom đã cười và Mary cũng cười theo. >> Yen voi Ngoc mien dong|FUND_EXEMPT person=Yến,Ngọc
+27-0320|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] thu quỹ phòng 100k/người hạn thứ 2 tuần sau >> [Lan] Cách sử dụng yến sào trong chế độ ăn uống hàng ngày >> à 50k thôi|FUND_SET amount=50000
+27-0321|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ lớp 500k/người hạn thứ 6 >> [Hoa] Tôi cần đi đâu đó. >> Thảo đóng nửa thôi|FUND_SET person=Thảo ratio=half
+27-0322|Lập quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] thu quỹ từ thiện 50k/người hạn thứ 2 tuần sau >> [Hùng] Tôi đã có cơ hội gặp anh ấy. >> thu hàng thg|FUND_SET repeat=monthly
+27-0323|Lập quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] thu quỹ công ty 100k/người hạn thứ 2 tuần sau >> [Lan] Bà ấy ghét cậu bé. >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0324|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] thu quỹ đá bóng 50k/người hạn thứ 2 tuần sau >> [Dũng] các cách làm khi con mang absolute không bị opacity khi hover vào phần tử cha >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0325|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ đá bóng 150 nghìn/người hạn chủ nhật >> [Hạnh] Cái đó sẽ tốn ba mươi nghì yen theo ước tính thấp nhất. >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0326|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ sinh nhật 200k/người hạn ngày kia >> [Thảo] Tôi tin ở tình bạn. >> đổi tên thành quỹ đi chơi|FUND_SET name=quỹ đi chơi
+27-0327|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ công ty 50k một người hạn thứ 2 tuần sau >> [Vy] Tôi muốn sống một cách sa hoa. >> Trang đóng rồi|FUND_PAID person=Trang amount=50000
+27-0328|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đá bóng 100k một người hạn thứ 2 tuần sau >> [Thảo] Tôi thấy cậu sinh viên tốt. >> bot ơi Tuấn, Lan đóng rồi|FUND_PAID person=Tuấn,Lan amount=100000
+27-0329|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp 150 nghìn một người hạn 25/12 >> [Quân] Tôi đã nghĩ về điều đó. >> Minh đưa 45 nghìn|FUND_PAID person=Minh amount=45000
+27-0330|Đóng tiền|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] quỹ lớp 50k một người hạn 5/1 >> [Trang] Anh ta kéo khóa cái túi lại. >> ai chua dong|FUND_QUERY field=unpaid
+27-0331|Đóng tiền|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ công ty 100k một người hạn 25/12 >> [Lan] wordpress là gì >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0332|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ phòng 100k một người hạn mai >> [Thảo] Cha của cô ấy trở thành người tàn tật sau cơn đau tim. >> Quan dong roi >> nhầm, Dũng|FUND_PAID person=Dũng amount=100000
+27-0333|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp 100k một người hạn thứ 6 >> [Dũng] Nó tuy lùn nhưng chơi bóng rổ rất giỏi. >> Linh đóng dư, trả lại 80k|FUND_REFUND person=Linh amount=80000
+27-0334|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi 200k một người hạn thứ 6 >> [Thảo] Chúng tôi đáp máy bay từ Tokyo đi Sapporo. >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0335|Đóng tiền|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ từ thiện 200k một người hạn mai >> [Hoa] Hãy rút ngắn gọn lại >> ê mọi người đóng đủ rồi|FUND_PAID person=all
+27-0336|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ phòng 150 nghìn một người hạn ngày kia >> [Hạnh] Tôi đến từ thành phố. >> này Mai rời nhóm rồi|ASK person=Mai
+27-0337|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 50k >> mọi người đóng đủ rồi >> [Yến] Anh ta hoàn toàn vô cảm. >> chi 20k mua quà|FUND_EXPENSE label=mua quà amount=20000
+27-0338|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Lan] descending là gì >> à lấy quỹ 25k thuê xe|FUND_EXPENSE label=thuê xe amount=25000
+27-0339|Chi quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] quỹ từ thiện mỗi người 50k >> mọi người đóng đủ rồi >> [Phong] Tôi muốn gọi điện thoại cho chú tôi. >> còn bn|FUND_QUERY field=balance
+27-0340|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> mọi người đóng đủ rồi >> [Vy] Tom làm việc tốt. >> chi những gì rồi|FUND_QUERY field=expenses
+27-0341|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 200k >> mọi người đóng đủ rồi >> [Quân] Chúng tôi gọi ngọn núi là Tsurugidake. >> chi 50k đặt cọc phòng >> à 100k|FUND_EXPENSE_EDIT amount=100000
+27-0342|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Tuấn] chatgpt là gì? >> chi 80k thuê xe >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0343|Chi quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> mọi người đóng đủ rồi >> [Ngọc] Tom bắt đầu đóng gói đồ đạc. >> Vy ứng trước 45 nghìn đặt bánh|FUND_ADVANCE person=Vy amount=45000
+27-0344|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 200k >> mọi người đóng đủ rồi >> [Nam] Tôi có ba em trai. >> hoan cho Yen di|FUND_REFUND person=Yến
+27-0345|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> mọi người đóng đủ rồi >> [Hùng] Tôi đang cố gắng tìm một bức ảnh của Tom. >> thiếu tiền rồi, thu thêm 100k|FUND_SET extra=100000
+27-0346|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Hạnh] bank account for withdrawer payoneer là gì >> chia lại phần dư nghen|FUND_SPLIT_REST
+27-0347|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Phong] Cô ta đến từ nước Đức. >> xuat bang cho moi nguoi xem|EXPORT kind=fund
+27-0348|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> mọi người đóng đủ rồi >> [Phong] Ngoại giao là gì? Lãnh sự là gì? Chi ví dụ >> đóng quỹ, xong rồi|FUND_CLOSE
+27-0349|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 100k >> [Trang] Chúng ta có chung hội bạn. >> à giao Hùng in áo hạn 5/1|TASK_ASSIGN person=Hùng due=2027-01-05
+27-0350|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo quỹ phòng 100k >> [Ngọc] Anh ta thả chó ra vườn. >> hạn mùng 1 tháng sau|FUND_SET due=2027-01-01
+27-0351|Lập quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo quỹ đá bóng 100k >> [Hoa] Chúng tôi sống ở một thành phố lớn. >> Tuan giu tien|FUND_SET treasurer=Tuấn
+27-0352|Lập quỹ|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] tạo quỹ đá bóng 50k >> [Trang] Tôi ở đây là vì em đó. >> Tuan voi Hung mien dong|FUND_EXEMPT person=Tuấn,Hùng
+27-0353|Lập quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] tạo quỹ sinh nhật 500k >> [Quân] trong quá trình đặt xe bạn có điều gì chưa hài lòng cần cải thiện thêm không? >> a 200k thoi|FUND_SET amount=200000
+27-0354|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo quỹ công ty 100k >> [Ngọc] Con mực này đã bắt đầu mất tươi. >> Lan đóng nửa thôi|FUND_SET person=Lan ratio=half
+27-0355|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo quỹ sinh nhật 200k >> [Yến] Mary là một người rất tốt bụng. >> thu hàng tháng|FUND_SET repeat=monthly
+27-0356|Lập quỹ|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] tạo quỹ đi chơi 200k >> [Hùng] Tôi đã nghĩ rằng bạn có lẽ sẽ biết là Tom đã đi đâu. >> gửi mã QR cho mọi người giùm cái|QR_CREATE target=fund
+27-0357|Lập quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] tạo quỹ phòng 150 nghìn >> [Yến] làm thế nào để sắp xếp tất cả các phần tử của 1 vector theo thứ tự từ điển >> nhac truoc han 1 ngay|FUND_SET remind_before=1
+27-0358|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo quỹ đá bóng 200k >> [Hùng] Đây là cái hồ đẹp nhất trong những cái hồ mà tôi từng thấy. >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0359|Lập quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo quỹ công ty 150 nghìn >> [Phong] Tom biết là tôi phải làm điều đó. >> doi ten thanh quy lop|FUND_SET name=quỹ lớp
+27-0360|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> Nam đóng rồi >> [Hoa] Tom là một con mọt sách. >> Phong đóng rồi|FUND_PAID person=Phong amount=100000
+27-0361|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 50k >> Quân đóng rồi >> [Hạnh] Tôi đã gọi cảnh sát rồi đấy. >> à Linh, Hùng đóng rồi|FUND_PAID person=Linh,Hùng amount=50000
+27-0362|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> Minh đóng rồi >> [Vy] Tôi đã bảo bạn là đừng có gọi tôi mà Tom. >> Hoa đưa 45 nghìn|FUND_PAID person=Hoa amount=45000
+27-0363|Đóng tiền|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ công ty mỗi người 500k >> Nam đóng rồi >> [Trang] Họ sẽ đưa tôi đi. >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0364|Đóng tiền|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> Hạnh đóng rồi >> [Mai] Một số Câu hỏi về phân tích thời kì ảnh hưởng đến các yếu tố cấu thành năng suất của đậu tương? >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0365|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ phòng mỗi người 50k >> Ngọc đóng rồi >> [Sơn] Bố tôi đã bị cho nghỉ việc. >> Lan dong roi >> bot ơi nhầm, Nam|FUND_PAID person=Nam amount=50000
+27-0366|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 100k >> Bình đóng rồi >> [Dũng] Tôi phải ngừng trì hoãn lại thôi. >> Lan đóng dư, trả lại 20k nghen|FUND_REFUND person=Lan amount=20000
+27-0367|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 50k >> Hạnh đóng rồi >> [Hùng] Anh ta đã bị trục xuất ra khỏi đất nước của mình. >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0368|Đóng tiền|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> Tuấn đóng rồi >> [Linh] Việt nam có bao nhiêu người dân >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0369|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 200k >> Mai đóng rồi >> [Vy] Mẹ tôi đã thất vọng về thất bại của tôi. >> Minh rời nhóm rồi|ASK person=Minh
+27-0370|Chi quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đi chơi đang có 3tr5 >> [Hạnh] Tom cũng già hơn tôi. >> ừm chi 65k đặt cọc phòng|FUND_EXPENSE label=đặt cọc phòng amount=65000
+27-0371|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ đi chơi đang có 1tr2 >> [Thảo] Tôi không hiểu ở bước 4 bạn có thể làm cho nó dễ hiểu hơn không? >> lấy quỹ 30 ngàn thuê sân|FUND_EXPENSE label=thuê sân amount=30000
+27-0372|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng đang có 120k >> [Phong] Anh ấy đang sở hữu những ưu đãi dành cho hội viên. >> còn bao nhiêu|FUND_QUERY field=balance
+27-0373|Chi quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ từ thiện đang có 15k >> [Bình] Anh ấy đột nhiên bắt chuyện với tôi, nên tôi cảm thấy khó xử. >> à chi những gì rồi|FUND_QUERY field=expenses
+27-0374|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng đang có 200 nghìn >> [Quân] Tom nhận ra Mary. >> chi 70k thuê xe >> à 50k|FUND_EXPENSE_EDIT amount=50000
+27-0375|Chi quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] quỹ sinh nhật đang có 450k >> [Hoa] quá trình ép khuôn vỏ xúc xích từ collagen như thế nào và nêu chi tiết cụ thể về phương pháp ấy >> chi 70k đặt cọc phòng >> xoa khoan do|ASK action=FUND_EXPENSE_DELETE
+27-0376|Chi quỹ|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] quỹ sinh nhật đang có 35k >> [Hùng] Tôi thề là tôi đã thấy người ngoài hành tinh! >> bot ơi Hùng ứng trước 70k mua quà|FUND_ADVANCE person=Hùng amount=70000
+27-0377|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện đang có 1 củ >> [Mai] Tôi thích cái cách bạn làm điều đó. >> hoàn cho Hoa đi|FUND_REFUND person=Hoa
+27-0378|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ công ty đang có 50k >> [Ngọc] Cái cửa này bị khóa bên trong. >> thiếu tiền rồi, thu thêm 150 nghìn|FUND_SET extra=150000
+27-0379|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ từ thiện đang có 50k >> [Lan] Elsa speak và ChatGPT của OPENAI có thể kết hợp công nghệ như thế nào? >> chia lại phần dư|FUND_SPLIT_REST
+27-0380|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ từ thiện đang có 35k >> [Trang] Tôi sợ mất bạn lắm. >> xuat bang cho moi nguoi xem|EXPORT kind=fund
+27-0381|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ phòng đang có 500k >> [Quân] Leibniz's notation đọc bằng tiếng việt như thế nào / >> đóng quỹ, xong rồi|FUND_CLOSE
+27-0382|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ đá bóng 150 nghìn/người >> [Tuấn] Tôi ghét tất cả mọi người. >> giao Hùng thuê xe hạn thứ 2 tuần sau|TASK_ASSIGN person=Hùng due=2026-12-21
+27-0383|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> [Vy] Tôi đã đến bệnh viện vì tôi bị ốm. >> hạn 5/1|FUND_SET due=2027-01-05
+27-0384|Lập quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 500k >> [Hạnh] Tôi cá là bạn đang thắc mắc tại sao Tom lại rời đi sớm như vậy. >> Vy giữ tiền nghen|FUND_SET treasurer=Vy
+27-0385|Lập quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> [Ngọc] Anh ấy đã gợi ý mọi người đi cắm trại vào mùa hè tới. >> Vy với Thảo miễn đóng|FUND_EXEMPT person=Vy,Thảo
+27-0386|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> [Minh] làm sao để học giỏi quy hoạch động >> à 100k thôi|FUND_SET amount=100000
+27-0387|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> [Quân] Chúng tôi hy vọng là mình đã sai. >> Ngọc đóng nửa thôi|FUND_SET person=Ngọc ratio=half
+27-0388|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> [Tuấn] Tom biết mình khá rõ. >> thu hàng tháng|FUND_SET repeat=monthly
+27-0389|Lập quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> [Ngọc] Bà ấy rất thích chơi đàn tranh koto. >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0390|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> [Phong] số lượng từ bạn có thể trả lời trong 1 lần là >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0391|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ phòng mỗi người 200k >> [Mai] Tom đã ra đi vì một vụ tai nạn máy bay. >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0392|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 200k >> [Ngọc] Cô ấy cho phép tôi rời đi. >> đổi tên thành quỹ đá bóng|FUND_SET name=quỹ đá bóng
+27-0393|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ từ thiện 200k/người >> [Nam] Tôi muốn nhảy. >> Trang dong roi|FUND_PAID person=Trang amount=200000
+27-0394|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] thu quỹ công ty 50k/người >> [Khoa] Mọi người đang rất sợ hãi. >> ê Vy, Ngọc đóng rồi|FUND_PAID person=Vy,Ngọc amount=50000
+27-0395|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ sinh nhật 500k/người >> [Nam] Tôi muốn độc lập hơn nữa >> Mai dua 45 nghin|FUND_PAID person=Mai amount=45000
+27-0396|Đóng tiền|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] thu quỹ công ty 50k/người >> [Hùng] Con chuột này màu xám. >> ai chua dong|FUND_QUERY field=unpaid
+27-0397|Đóng tiền|tự soạn + wildchat|mở|chuẩn|[nhóm] thu quỹ phòng 50k/người >> [Lan] bạn khác dì phiên bản trước >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0398|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ đá bóng 150 nghìn/người >> [Tuấn] Tôi thích nấm. >> Hùng đóng rồi >> nhầm, Nam|FUND_PAID person=Nam amount=150000
+27-0399|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ sinh nhật 50k/người >> [Phong] Tôi yêu Ramadan. >> Tuấn đóng dư, trả lại 65k|FUND_REFUND person=Tuấn amount=65000
+27-0400|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ đi chơi 150 nghìn/người >> [Hoa] Tom vẫn khóc. >> duoc bao nhieu roi|FUND_QUERY field=collected
+27-0401|Đóng tiền|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] thu quỹ phòng 150 nghìn/người >> [Bình] hãy làm cách tôiis ưu hơn >> ê mọi người đóng đủ rồi|FUND_PAID person=all
+27-0402|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ công ty 500k/người >> [Tuấn] Tom thở dài thật sâu. >> Lan roi nhom roi|ASK person=Lan
+27-0403|Chi quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 200k >> mọi người đóng đủ rồi >> [Hùng] Tom ở trong lớp. >> chi 45 nghìn đặt cọc phòng nhá|FUND_EXPENSE label=đặt cọc phòng amount=45000
+27-0404|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Mai] tại sao bài này lại áp dụng biến bậc hai >> lấy quỹ 80k in áo|FUND_EXPENSE label=in áo amount=80000
+27-0405|Chi quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Phong] Tôi đang ở trên giường khi có động đất. >> này còn bao nhiêu|FUND_QUERY field=balance
+27-0406|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> mọi người đóng đủ rồi >> [Yến] Tom lấy vợ giàu. >> chi những gì rồi|FUND_QUERY field=expenses
+27-0407|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Vy] Cô ấy có quá nhiều bạn trai. >> chi 100k mua nước >> à 30 ngàn|FUND_EXPENSE_EDIT amount=30000
+27-0408|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> mọi người đóng đủ rồi >> [Khoa] việt am có bao nhiêu dân tộc >> chi 70k mua nước >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0409|Chi quỹ|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] quỹ lớp mỗi người 50k >> mọi người đóng đủ rồi >> [Sơn] Tôi đã nhảy. >> Vy ung truoc 65k in ao|FUND_ADVANCE person=Vy amount=65000
+27-0410|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> mọi người đóng đủ rồi >> [Dũng] Đó thật sự là một từ rất đẹp. >> hoàn cho Tuấn đi|FUND_REFUND person=Tuấn
+27-0411|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Thảo] Cô ấy dậy sớm. >> thieu tien roi, thu them 200k|FUND_SET extra=200000
+27-0412|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ phòng mỗi người 200k >> mọi người đóng đủ rồi >> [Hùng] 10 câu nói hay về tình bạn >> chia lại phần dư|FUND_SPLIT_REST
+27-0413|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> mọi người đóng đủ rồi >> [Phong] Đó là vấn đề khó. >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0414|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 50k >> mọi người đóng đủ rồi >> [Ngọc] cách bôi đỏ hàm có điều kiện trong excel >> à đóng quỹ, xong rồi|FUND_CLOSE
+27-0415|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> [Hạnh] Tôi đang già đi, và mọi thứ đều khác trước. >> giao Sơn thuê sân hạn thứ 2 tuần sau|TASK_ASSIGN person=Sơn due=2026-12-21
+27-0416|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ công ty, đóng 150 nghìn một người >> [Ngọc] Cô ấy cho mật ong vào vết thương của anh ấy. >> hạn ngày kia|FUND_SET due=2026-12-18
+27-0417|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ phòng, đóng 200k một người >> [Ngọc] Tôi trốn đằng sau tảng đá. >> Hùng giữ tiền|FUND_SET treasurer=Hùng
+27-0418|Lập quỹ|tự soạn + tatoeba|cất riêng|viết tắt|[nhóm] lập quỹ lớp, đóng 50k một người >> [Khoa] Họ đã đóng tài khoản Facebook của tôi. >> Khoa vs Sơn miễn đóng|FUND_EXEMPT person=Khoa,Sơn
+27-0419|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] lập quỹ từ thiện, đóng 100k một người >> [Tuấn] hãy thiết kế cho tôi một trang wed đơn giản có những yêu cầu sau: >> à 150 nghìn thôi|FUND_SET amount=150000
+27-0420|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập quỹ phòng, đóng 100k một người >> [Sơn] Cô ấy có làn da màu ô liu. >> Nam đóng nửa thôi|FUND_SET person=Nam ratio=half
+27-0421|Lập quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] lập quỹ đá bóng, đóng 100k một người >> [Tuấn] Chúng tôi đang ngâm thơ. >> thu hàng thg|FUND_SET repeat=monthly
+27-0422|Lập quỹ|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] lập quỹ phòng, đóng 50k một người >> [Phong] Tôi đã vibecode dự án này. >> gui ma QR cho moi nguoi|QR_CREATE target=fund
+27-0423|Lập quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> [Minh] Phân tích thị trường chứng khoán việt nam ngày 2/6/2023 >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0424|Lập quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> [Yến] Tôi cần một cái màn ngủ. >> ờ hủy quỹ này|ASK action=FUND_CANCEL
+27-0425|Lập quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] lập quỹ lớp, đóng 200k một người >> [Ngọc] Tôi ghét những thứ đó. >> doi ten thanh quy da bong|FUND_SET name=quỹ đá bóng
+27-0426|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi 500k một người hạn 5/1 >> [Hoa] Anh ấy là một người bạn rất gần gũi. >> Quân đóng rồi|FUND_PAID person=Quân amount=500000
+27-0427|Đóng tiền|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ công ty 100k một người hạn chủ nhật >> [Minh] Tôi cảm thấy lanh và khó chịu suốt đếm. >> Nam, Mai dong roi|FUND_PAID person=Nam,Mai amount=100000
+27-0428|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đi chơi 100k một người hạn mùng 1 tháng sau >> [Phong] Anh ấy phụ thuộc vợ về mặt tài chính. >> Bình đưa 30 ngàn|FUND_PAID person=Bình amount=30000
+27-0429|Đóng tiền|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] quỹ đi chơi 500k một người hạn thứ 2 tuần sau >> [Linh] Tôi chỉ có một mảnh vườn nhỏ. >> ai chua dong|FUND_QUERY field=unpaid
+27-0430|Đóng tiền|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ từ thiện 500k một người hạn chủ nhật >> [Tuấn] hãy thử dùng với 1 số khác >> nhắc mấy người chưa đóng nha|FUND_REMIND
+27-0431|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng 150 nghìn một người hạn thứ 6 >> [Hoa] Tôi tập judo. >> Thảo đóng rồi >> nhầm, Ngọc|FUND_PAID person=Ngọc amount=150000
+27-0432|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ sinh nhật 150 nghìn một người hạn ngày 30 >> [Linh] Cô ta từ từ tiến về phía trước. >> Sơn đóng dư, trả lại 35k nhé|FUND_REFUND person=Sơn amount=35000
+27-0433|Đóng tiền|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ đi chơi 50k một người hạn thứ 7 này >> [Bình] Mẹ đã may cho tôi một chiếc đầm màu trắng tinh >> à được bao nhiêu rồi|FUND_QUERY field=collected
+27-0434|Đóng tiền|tự soạn + wildchat|mở|viết tắt|[nhóm] quỹ đá bóng 50k một người hạn thứ 2 tuần sau >> [Lan] Xu thế đầu tư khởi nghiệp và quỹ đầu tư khởi nghiệp quốc gia có ý nghĩa như thế nào? >> mọi ng đóng đủ r|FUND_PAID person=all
+27-0435|Đóng tiền|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ từ thiện 200k một người hạn mai >> [Lan] Bà ấy mở cửa sổ. >> Hoa rời nhóm rồi|ASK person=Hoa
+27-0436|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ công ty đang có 3tr5 >> [Khoa] Họ yêu nhau ngay từ cái nhìn đầu tiên. >> chi 80k mua nước|FUND_EXPENSE label=mua nước amount=80000
+27-0437|Chi quỹ|tự soạn + wildchat|mở|không dấu|[nhóm] quỹ phòng đang có 35k >> [Ngọc] một tô bún bò có bao nhiêu calo protein >> lay quy 65k in ao|FUND_EXPENSE label=in áo amount=65000
+27-0438|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ sinh nhật đang có 2 triệu >> [Thảo] Tôi nghĩ tốt nhất ta nên ra khỏi đây. >> còn bao nhiêu|FUND_QUERY field=balance
+27-0439|Chi quỹ|tự soạn + tatoeba|mở|viết tắt|[nhóm] quỹ lớp đang có 500k >> [Quân] Mọi người đều có mặt trừ anh ta. >> chi nhg j r|FUND_QUERY field=expenses
+27-0440|Chi quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] quỹ đi chơi đang có 120k >> [Bình] Con chó sủa. >> chi 35k dat banh >> à 25k|FUND_EXPENSE_EDIT amount=25000
+27-0441|Chi quỹ|tự soạn + wildchat|mở|chuẩn|[nhóm] quỹ từ thiện đang có 15k >> [Quân] Bạn có biết iphone 14 không? >> chi 100k đặt bánh >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0442|Chi quỹ|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] quỹ sinh nhật đang có 1tr2 >> [Linh] Cha của tôi vẫn đang bị bệnh ở trên giường. >> Quân ứng trước 25k mua quà|FUND_ADVANCE person=Quân amount=25000
+27-0443|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ đá bóng đang có 450k >> [Dũng] Tôi đang mang trang sức bạc của tôi. >> hoàn cho Bình đi|FUND_REFUND person=Bình
+27-0444|Chi quỹ|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] quỹ công ty đang có 1tr2 >> [Bình] Tôi cảm thấy bình thường. >> thiếu tiền rồi, thu thêm 50k nghen|FUND_SET extra=50000
+27-0445|Chi quỹ|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] quỹ công ty đang có 180k >> [Dũng] tôi gọi bạn là bạn nhé >> chia lại phần dư nha|FUND_SPLIT_REST
+27-0446|Chi quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] quỹ phòng đang có 120k >> [Hùng] Chúng tôi cũng đồng ý. >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0447|Chi quỹ|tự soạn + wildchat|mở|viết tắt|[nhóm] quỹ đi chơi đang có 450k >> [Khoa] cách kiểm tra hai số có phải nguyên tố cùng nhau không bằng ngôn ngữ C++ >> đóng quỹ, xong r|FUND_CLOSE
+27-0448|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ phòng 500k/người >> [Dũng] Tom cần một cái ô. >> giao Minh thuê xe hạn thứ 2 tuần sau|TASK_ASSIGN person=Minh due=2026-12-21
+27-0449|Lập quỹ|tự soạn + tatoeba|mở|chuẩn|[nhóm] thu quỹ lớp 150 nghìn/người hạn 5/1 >> [Dũng] Tom mặc một chiếc áo khoác trắng. >> hạn 5/1|FUND_SET due=2027-01-05
+27-0450|Lập quỹ|tự soạn + tatoeba|mở|không dấu|[nhóm] thu quỹ từ thiện 200k/người hạn mai >> [Khoa] Tôi cũng muốn nhìn thấy đại dương. >> Tuan giu tien|FUND_SET treasurer=Tuấn
+27-0451|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ từ thiện 100k >> hạn 25/12|FUND_SET due=2026-12-25
+27-0452|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 500k >> Vy giữ tiền|FUND_SET treasurer=Vy
+27-0453|Lập quỹ|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ phòng 50k/người hạn mai >> Nam voi Trang mien dong|FUND_EXEMPT person=Nam,Trang
+27-0454|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 500k/người hạn chủ nhật >> à 50k thôi|FUND_SET amount=50000
+27-0455|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 100k/người hạn chủ nhật >> Yến đóng nửa thôi|FUND_SET person=Yến ratio=half
+27-0456|Lập quỹ|tự soạn|mở|viết tắt|[nhóm] thu quỹ lớp 150 nghìn/người hạn ngày kia >> thu hàng thg|FUND_SET repeat=monthly
+27-0457|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ công ty 100k/người hạn thứ 2 tuần sau >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0458|Lập quỹ|tự soạn|mở|không dấu|[nhóm] thu quỹ từ thiện 100k/người hạn mùng 1 tháng sau >> nhac truoc han 1 ngay|FUND_SET remind_before=1
+27-0459|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 100k >> [Phong] ủa nhiều vậy|NONE
+27-0460|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 50k/người hạn thứ 2 tuần sau >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0461|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ đi chơi 50k/người hạn 5/1 >> đổi tên thành quỹ phòng nghe bot|FUND_SET name=quỹ phòng
+27-0462|Lập quỹ|tự soạn|cất riêng|không dấu|[nhóm] quỹ sinh nhật mỗi người 100k >> [Hùng] em dong sau duoc khong|NONE
+27-0463|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ công ty mỗi người 150 nghìn >> Vy đóng rồi >> Thảo đóng r|FUND_PAID person=Thảo amount=150000
+27-0464|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> Hoa đóng rồi >> Hạnh, Vy đóng rồi|FUND_PAID person=Hạnh,Vy amount=500000
+27-0465|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 200k >> Khoa đóng rồi >> Phong dua 20k|FUND_PAID person=Phong amount=20000
+27-0466|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 200k >> Vy đóng rồi >> [Minh] em chuyen roi a|FUND_CLAIM person=Minh
+27-0467|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đá bóng mỗi người 200k >> Minh đóng rồi >> [Mai] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Mai amount=200000
+27-0468|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 200k >> Mai đóng rồi >> [Trang] em chuyển rồi ạ >> chua thay|FUND_CLAIM_REJECT person=Trang
+27-0469|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> Bình đóng rồi >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0470|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> Vy đóng rồi >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0471|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ công ty mỗi người 500k >> Phong đóng rồi >> Yen dong roi >> nhầm, Mai|FUND_PAID person=Mai amount=500000
+27-0472|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 500k >> Bình đóng rồi >> Ngoc dong du, tra lai 25k|FUND_REFUND person=Ngọc amount=25000
+27-0473|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 150 nghìn >> Lan đóng rồi >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0474|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ từ thiện mỗi người 500k >> Lan đóng rồi >> moi nguoi dong du roi|FUND_PAID person=all
+27-0475|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ lớp mỗi người 500k >> Dũng đóng rồi >> [Hoa] minh dong cho ca Khoa|FUND_CLAIM person=Hoa,Khoa
+27-0476|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> Vy đóng rồi >> Bình rời nhóm rồi|ASK person=Bình
+27-0477|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> chi 35k thuê sân|FUND_EXPENSE label=thuê sân amount=35000
+27-0478|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 50k >> mọi người đóng đủ rồi >> lấy quỹ 35k in áo|FUND_EXPENSE label=in áo amount=35000
+27-0479|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ từ thiện mỗi người 50k >> mọi người đóng đủ rồi >> còn bn|FUND_QUERY field=balance
+27-0480|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> ờ chi những gì rồi|FUND_QUERY field=expenses
+27-0481|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 100k >> mọi người đóng đủ rồi >> chi 65k mua quà >> à 45 nghìn nghen|FUND_EXPENSE_EDIT amount=45000
+27-0482|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ công ty mỗi người 200k >> mọi người đóng đủ rồi >> chi 80k mua nuoc >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0483|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đá bóng mỗi người 100k >> mọi người đóng đủ rồi >> Vy ứng trước 35k mua nước|FUND_ADVANCE person=Vy amount=35000
+27-0484|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> mọi người đóng đủ rồi >> hoàn cho Hạnh đi|FUND_REFUND person=Hạnh
+27-0485|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 100k >> mọi người đóng đủ rồi >> thiếu tiền rồi, thu thêm 500k nhé|FUND_SET extra=500000
+27-0486|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 200k >> mọi người đóng đủ rồi >> chia lại phần dư nhá|FUND_SPLIT_REST
+27-0487|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 100k >> mọi người đóng đủ rồi >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0488|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 50k >> mọi người đóng đủ rồi >> [Hạnh] cho em xem lịch sử sửa|FUND_HISTORY
+27-0489|Chi quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 100k >> mọi người đóng đủ rồi >> [Trang] ờ chi 80k đặt bánh|ASK reason=treasurer_only
+27-0490|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 500k >> mọi người đóng đủ rồi >> này đóng quỹ, xong rồi|FUND_CLOSE
+27-0491|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 500k >> [Sơn] dong cua chua do|NONE
+27-0492|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> [Dũng] quỹ thời gian ít quá|NONE
+27-0493|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 100k >> [Bình] mai mấy giờ đá|NONE
+27-0494|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 100k >> [Bình] ừm mới mua giày 75 ngàn|NONE
+27-0495|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 200k >> giao Lan thue xe han chu nhat|TASK_ASSIGN person=Lan due=2026-12-20
+27-0496|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> [Sơn] thu qua đông tới|NONE
+27-0497|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 150 nghìn >> [Vy] bot ơi đóng phim hay ghê|NONE
+27-0498|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty mỗi người 100k >> [Dũng] ai rảnh qua chở em với|NONE
+27-0499|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> hạn ngày kia|FUND_SET due=2026-12-18
+27-0500|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 100k >> ê Yến giữ tiền|FUND_SET treasurer=Yến
+27-0501|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ đi chơi 150 nghìn >> Lan với Yến miễn đóng|FUND_EXEMPT person=Lan,Yến
+27-0502|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ sinh nhật 100k >> à 150 nghìn thôi|FUND_SET amount=150000
+27-0503|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 150 nghìn >> Trang đóng nửa thôi|FUND_SET person=Trang ratio=half
+27-0504|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đi chơi 500k >> thu hàng tháng|FUND_SET repeat=monthly
+27-0505|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ đá bóng 200k >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0506|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ công ty 100k >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0507|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ đá bóng, đóng 500k một người >> [Lan] ủa nhiều vậy|NONE
+27-0508|Lập quỹ|tự soạn|mở|không dấu|[nhóm] tạo quỹ công ty 100k >> huy quy nay|ASK action=FUND_CANCEL
+27-0509|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 150 nghìn >> đổi tên thành quỹ phòng|FUND_SET name=quỹ phòng
+27-0510|Lập quỹ|tự soạn|cất riêng|không dấu|[nhóm] lập quỹ đi chơi, đóng 200k một người >> [Linh] em dong sau duoc khong|NONE
+27-0511|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 100k/người >> Dũng đóng rồi|FUND_PAID person=Dũng amount=100000
+27-0512|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ đá bóng 150 nghìn/người >> Dũng, Bình đóng r|FUND_PAID person=Dũng,Bình amount=150000
+27-0513|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ sinh nhật 200k/người >> Minh dua 35k|FUND_PAID person=Minh amount=35000
+27-0514|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 100k/người >> [Hoa] em chuyển rồi ạ|FUND_CLAIM person=Hoa
+27-0515|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ công ty 100k/người >> [Lan] em chuyển rồi ạ >> ok nhan duoc|FUND_PAID person=Lan amount=100000
+27-0516|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ đi chơi 200k/người >> [Linh] em chuyển r ạ >> chưa thấy|FUND_CLAIM_REJECT person=Linh
+27-0517|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ từ thiện 200k/người >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0518|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ đi chơi 50k/người >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0519|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 50k/người >> Quan dong roi >> nhầm, Dũng|FUND_PAID person=Dũng amount=50000
+27-0520|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 50k/người >> Linh đóng dư, trả lại 70k|FUND_REFUND person=Linh amount=70000
+27-0521|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ phòng 100k/người >> dc bn r|FUND_QUERY field=collected
+27-0522|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 200k/người >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0523|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ đá bóng 100k/người >> [Hạnh] minh dong cho ca Hoa|FUND_CLAIM person=Hạnh,Hoa
+27-0524|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ đá bóng 200k/người >> Dung roi nhom roi|ASK person=Dũng
+27-0525|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật đang có 90k >> chi 30 ngàn mua quà|FUND_EXPENSE label=mua quà amount=30000
+27-0526|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật đang có 120k >> lấy quỹ 20k mua quà|FUND_EXPENSE label=mua quà amount=20000
+27-0527|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ công ty đang có 500k >> con bao nhieu|FUND_QUERY field=balance
+27-0528|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng đang có 75 ngàn >> ờ chi những gì rồi|FUND_QUERY field=expenses
+27-0529|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đá bóng đang có 50k >> chi 80k mua quà nhe >> à 45 nghìn|FUND_EXPENSE_EDIT amount=45000
+27-0530|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 200 nghìn >> chi 30 ngàn thuê sân >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0531|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ sinh nhật đang có 2 triệu >> Ngọc ứng trước 80k in áo|FUND_ADVANCE person=Ngọc amount=80000
+27-0532|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 90k >> hoàn cho Phong đi|FUND_REFUND person=Phong
+27-0533|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ đi chơi đang có 250.000đ >> thiếu tiền r, thu thêm 200k|FUND_SET extra=200000
+27-0534|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật đang có 450k >> chia lại phần dư|FUND_SPLIT_REST
+27-0535|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp đang có 200 nghìn >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0536|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện đang có 90k >> [Mai] cho em xem lịch sử sửa|FUND_HISTORY
+27-0537|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp đang có 35k >> [Dũng] chi 65k đặt bánh|ASK reason=treasurer_only
+27-0538|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ lớp đang có 2 triệu >> dong quy, xong roi|FUND_CLOSE
+27-0539|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 150 nghìn/người >> [Vy] đóng cửa chưa đó|NONE
+27-0540|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 100k/người >> [Vy] quỹ thời gian ít quá|NONE
+27-0541|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 50k/người >> [Bình] mai mấy giờ đá|NONE
+27-0542|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 50k/người >> [Bình] moi mua giay 60 nghin|NONE
+27-0543|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 50k/người >> giao Binh dat banh han thu 7 nay|TASK_ASSIGN person=Bình due=2026-12-19
+27-0544|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ sinh nhật 200k/người >> [Sơn] thu qua dong toi|NONE
+27-0545|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 200k/người >> [Yến] đóng phim hay ghê|NONE
+27-0546|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] thu quỹ lớp 50k/người >> [Tuấn] ai rảnh qua chở em vs|NONE
+27-0547|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> han ngay 30|FUND_SET due=2026-12-30
+27-0548|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ từ thiện, đóng 150 nghìn một người >> Linh giữ tiền|FUND_SET treasurer=Linh
+27-0549|Lập quỹ|tự soạn|cất riêng|không dấu|[nhóm] quỹ đá bóng mỗi người 500k >> Ngoc voi Nam mien dong|FUND_EXEMPT person=Ngọc,Nam
+27-0550|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 50k >> à 100k thôi|FUND_SET amount=100000
+27-0551|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> Yến đóng nửa thôi|FUND_SET person=Yến ratio=half
+27-0552|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> thu hàng tháng|FUND_SET repeat=monthly
+27-0553|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 100k >> gửi mã QR cho mọi người nghen|QR_CREATE target=fund
+27-0554|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 200k >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0555|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 50k/người hạn 5/1 >> [Ngọc] này ủa nhiều vậy|NONE
+27-0556|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 500k >> ừm hủy quỹ này|ASK action=FUND_CANCEL
+27-0557|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 50k >> đổi tên thành quỹ từ thiện|FUND_SET name=quỹ từ thiện
+27-0558|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ đi chơi 500k/người hạn ngày 30 >> [Yến] em đóng sau được không|NONE
+27-0559|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng 150 nghìn một người hạn mùng 1 tháng sau >> Vy dong roi|FUND_PAID person=Vy amount=150000
+27-0560|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi 200k một người hạn thứ 7 này >> Linh, Hùng đóng rồi|FUND_PAID person=Linh,Hùng amount=200000
+27-0561|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật 150 nghìn một người hạn 5/1 >> Trang dua 70k|FUND_PAID person=Trang amount=70000
+27-0562|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật 100k một người hạn thứ 2 tuần sau >> [Tuấn] em chuyển rồi ạ|FUND_CLAIM person=Tuấn
+27-0563|Đóng tiền|tự soạn|cất riêng|viết tắt|[nhóm] quỹ đi chơi 200k một người hạn chủ nhật >> [Lan] em chuyển r ạ >> ok nhận được|FUND_PAID person=Lan amount=200000
+27-0564|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện 50k một người hạn 25/12 >> [Sơn] em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Sơn
+27-0565|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ công ty 500k một người hạn thứ 2 tuần sau >> ai chua dong|FUND_QUERY field=unpaid
+27-0566|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ lớp 500k một người hạn thứ 6 >> nhac may nguoi chua dong|FUND_REMIND
+27-0567|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi 50k một người hạn mai >> Minh đóng rồi >> nhầm, Linh|FUND_PAID person=Linh amount=50000
+27-0568|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng 500k một người hạn thứ 2 tuần sau >> Binh dong du, tra lai 70k|FUND_REFUND person=Bình amount=70000
+27-0569|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ từ thiện 500k một người hạn ngày kia >> duoc bao nhieu roi|FUND_QUERY field=collected
+27-0570|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật 50k một người hạn thứ 7 này >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0571|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ công ty 50k một người hạn ngày kia >> [Thảo] minh dong cho ca Hung|FUND_CLAIM person=Thảo,Hùng
+27-0572|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi 200k một người hạn 25/12 >> Bình rời nhóm rồi|ASK person=Bình
+27-0573|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 50k >> mọi người đóng đủ rồi >> chi 65k in áo|FUND_EXPENSE label=in áo amount=65000
+27-0574|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ phòng mỗi người 50k >> mọi người đóng đủ rồi >> lay quy 25k mua qua|FUND_EXPENSE label=mua quà amount=25000
+27-0575|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> còn bao nhiêu|FUND_QUERY field=balance
+27-0576|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ phòng mỗi người 500k >> mọi người đóng đủ rồi >> chi nhg j r|FUND_QUERY field=expenses
+27-0577|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 200k >> mọi người đóng đủ rồi >> chi 45 nghin thue xe >> à 100k|FUND_EXPENSE_EDIT amount=100000
+27-0578|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> chi 30 ngàn in áo >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0579|Chi quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 200k >> mọi người đóng đủ rồi >> ê Sơn ứng trước 50k mua quà|FUND_ADVANCE person=Sơn amount=50000
+27-0580|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> mọi người đóng đủ rồi >> hoàn cho Linh đi|FUND_REFUND person=Linh
+27-0581|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 50k >> mọi người đóng đủ rồi >> thiếu tiền rồi, thu thêm 500k nghen|FUND_SET extra=500000
+27-0582|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 50k >> mọi người đóng đủ rồi >> chia lại phần dư|FUND_SPLIT_REST
+27-0583|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 200k >> mọi người đóng đủ rồi >> ờ xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0584|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 200k >> mọi người đóng đủ rồi >> [Quân] cho em xem lich su sua|FUND_HISTORY
+27-0585|Chi quỹ|tự soạn|cất riêng|không dấu|[nhóm] quỹ đi chơi mỗi người 200k >> mọi người đóng đủ rồi >> [Vy] chi 70k thue xe|ASK reason=treasurer_only
+27-0586|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> mọi người đóng đủ rồi >> đóng quỹ, xong rồi|FUND_CLOSE
+27-0587|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ phòng mỗi người 200k >> [Ngọc] dong cua chua do|NONE
+27-0588|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 500k >> [Mai] quỹ thời gian ít quá|NONE
+27-0589|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 200k >> [Linh] mai mấy giờ đá|NONE
+27-0590|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 100k >> [Hạnh] ê mới mua giày 180k|NONE
+27-0591|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> giao Hanh in ao han 25/12|TASK_ASSIGN person=Hạnh due=2026-12-25
+27-0592|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đi chơi mỗi người 500k >> [Lan] thu qua đông tới|NONE
+27-0593|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> [Quân] ừm đóng phim hay ghê|NONE
+27-0594|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> [Hùng] ai rảnh qua chở em với|NONE
+27-0595|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 50k/người hạn 5/1 >> hạn 5/1|FUND_SET due=2027-01-05
+27-0596|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 200k/người hạn 5/1 >> Thảo giữ tiền|FUND_SET treasurer=Thảo
+27-0597|Lập quỹ|tự soạn|cất riêng|viết tắt|[nhóm] lập quỹ phòng, đóng 100k một người >> Quân vs Phong miễn đóng|FUND_EXEMPT person=Quân,Phong
+27-0598|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> à 100k thôi|FUND_SET amount=100000
+27-0599|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ đá bóng, đóng 150 nghìn một người >> Quân đóng nửa thôi|FUND_SET person=Quân ratio=half
+27-0600|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ công ty, đóng 100k một người >> thu hàng tháng|FUND_SET repeat=monthly
+27-0601|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] lập quỹ công ty, đóng 100k một người >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0602|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ đá bóng, đóng 200k một người >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0603|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 150 nghìn >> [Dũng] ủa nhiều vậy|NONE
+27-0604|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ từ thiện, đóng 50k một người >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0605|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ sinh nhật, đóng 200k một người >> doi ten thanh quy da bong|FUND_SET name=quỹ đá bóng
+27-0606|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ lớp 150 nghìn >> [Tuấn] em đóng sau được không|NONE
+27-0607|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ công ty mỗi người 150 nghìn >> Nam đóng rồi >> Phong dong roi|FUND_PAID person=Phong amount=150000
+27-0608|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 100k >> Ngọc đóng rồi >> Binh, Thao dong roi|FUND_PAID person=Bình,Thảo amount=100000
+27-0609|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> Bình đóng rồi >> Lan đưa 35k|FUND_PAID person=Lan amount=35000
+27-0610|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 100k >> Linh đóng rồi >> [Hùng] em chuyển rồi ạ|FUND_CLAIM person=Hùng
+27-0611|Đóng tiền|tự soạn|cất riêng|viết tắt|[nhóm] quỹ sinh nhật mỗi người 50k >> Yến đóng rồi >> [Nam] em chuyển rồi ạ >> ok nhận dc|FUND_PAID person=Nam amount=50000
+27-0612|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ công ty mỗi người 100k >> Yến đóng rồi >> [Sơn] em chuyển rồi ạ >> chua thay|FUND_CLAIM_REJECT person=Sơn
+27-0613|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> Hùng đóng rồi >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0614|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 50k >> Mai đóng rồi >> nhac may nguoi chua dong|FUND_REMIND
+27-0615|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ phòng mỗi người 500k >> Khoa đóng rồi >> Hạnh đóng r >> nhầm, Nam|FUND_PAID person=Nam amount=500000
+27-0616|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> Thảo đóng rồi >> Mai đóng dư, trả lại 100k|FUND_REFUND person=Mai amount=100000
+27-0617|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ sinh nhật mỗi người 200k >> Nam đóng rồi >> dc bn r|FUND_QUERY field=collected
+27-0618|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> Vy đóng rồi >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0619|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ phòng mỗi người 200k >> Nam đóng rồi >> [Sơn] minh dong cho ca Tuan|FUND_CLAIM person=Sơn,Tuấn
+27-0620|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> Nam đóng rồi >> Minh rời nhóm rồi|ASK person=Minh
+27-0621|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp đang có 15k >> bot ơi chi 65k đặt cọc phòng|FUND_EXPENSE label=đặt cọc phòng amount=65000
+27-0622|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi đang có 1 củ >> lấy quỹ 35k thuê sân nhe|FUND_EXPENSE label=thuê sân amount=35000
+27-0623|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng đang có 75 ngàn >> ờ còn bao nhiêu|FUND_QUERY field=balance
+27-0624|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 90k >> chi những gì rồi|FUND_QUERY field=expenses
+27-0625|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 500k >> chi 50k đặt bánh >> à 45 nghìn|FUND_EXPENSE_EDIT amount=45000
+27-0626|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty đang có 35k >> ừm chi 70k mua quà >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0627|Chi quỹ|tự soạn|cất riêng|không dấu|[nhóm] quỹ sinh nhật đang có 3tr5 >> Lan ung truoc 50k dat banh|FUND_ADVANCE person=Lan amount=50000
+27-0628|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đá bóng đang có 2 triệu >> à hoàn cho Thảo đi|FUND_REFUND person=Thảo
+27-0629|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ phòng đang có 15k >> thiếu tiền r, thu thêm 100k|FUND_SET extra=100000
+27-0630|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện đang có 2 triệu >> chia lại phần dư|FUND_SPLIT_REST
+27-0631|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp đang có 500k >> xuất bảng cho mọi người xem giúp mình|EXPORT kind=fund
+27-0632|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty đang có 450k >> [Nam] cho em xem lịch sử sửa|FUND_HISTORY
+27-0633|Chi quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ công ty đang có 180k >> [Nam] bot ơi chi 70k in áo|ASK reason=treasurer_only
+27-0634|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ công ty đang có 50k >> đóng quỹ, xong r|FUND_CLOSE
+27-0635|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 100k/người >> [Ngọc] đóng cửa chưa đó|NONE
+27-0636|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 500k/người >> [Ngọc] quỹ thời gian ít quá|NONE
+27-0637|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 50k/người >> [Ngọc] mai may gio da|NONE
+27-0638|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 50k/người >> [Yến] mới mua giày 450k|NONE
+27-0639|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 100k/người >> giao Vy đặt cọc phòng hạn ngày 30|TASK_ASSIGN person=Vy due=2026-12-30
+27-0640|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ công ty 100k/người >> [Ngọc] thu qua dong toi|NONE
+27-0641|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ lớp 100k/người >> [Hùng] dong phim hay ghe|NONE
+27-0642|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ công ty 500k/người >> [Ngọc] ai rảnh qua chở em với|NONE
+27-0643|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] tạo quỹ sinh nhật 200k >> hạn chủ nhật nhá|FUND_SET due=2026-12-20
+27-0644|Lập quỹ|tự soạn|mở|không dấu|[nhóm] tạo quỹ phòng 50k >> Khoa giu tien|FUND_SET treasurer=Khoa
+27-0645|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] thu quỹ lớp 150 nghìn/người hạn mai >> ừm Mai với Ngọc miễn đóng|FUND_EXEMPT person=Mai,Ngọc
+27-0646|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 200k/người hạn thứ 2 tuần sau >> à 50k thôi|FUND_SET amount=50000
+27-0647|Lập quỹ|tự soạn|mở|không dấu|[nhóm] thu quỹ đá bóng 200k/người hạn thứ 7 này >> Lan dong nua thoi|FUND_SET person=Lan ratio=half
+27-0648|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 100k/người hạn 5/1 >> thu hàng tháng|FUND_SET repeat=monthly
+27-0649|Lập quỹ|tự soạn|cất riêng|viết tắt|[nhóm] thu quỹ từ thiện 150 nghìn/người hạn chủ nhật >> gửi mã QR cho mọi ng|QR_CREATE target=fund
+27-0650|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] lập quỹ đá bóng, đóng 100k một người >> bot ơi nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0651|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> [Tuấn] ủa nhiều vậy|NONE
+27-0652|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 150 nghìn/người hạn 5/1 >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0653|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 50k/người hạn mùng 1 tháng sau >> đổi tên thành quỹ lớp|FUND_SET name=quỹ lớp
+27-0654|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> [Vy] ờ em đóng sau được không|NONE
+27-0655|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 500k/người >> Minh dong roi|FUND_PAID person=Minh amount=500000
+27-0656|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 100k/người >> Minh, Ngọc đóng rồi|FUND_PAID person=Minh,Ngọc amount=100000
+27-0657|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 100k/người >> Khoa đưa 70k|FUND_PAID person=Khoa amount=70000
+27-0658|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 500k/người >> [Hùng] em chuyển rồi ạ|FUND_CLAIM person=Hùng
+27-0659|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ phòng 100k/người >> [Hạnh] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Hạnh amount=100000
+27-0660|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 100k/người >> [Minh] em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Minh
+27-0661|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ công ty 200k/người >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0662|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ từ thiện 500k/người >> này nhắc mấy người chưa đóng|FUND_REMIND
+27-0663|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ từ thiện 500k/người >> Hoa đóng r >> nhầm, Minh|FUND_PAID person=Minh amount=500000
+27-0664|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 500k/người >> Sơn đóng dư, trả lại 45 nghìn|FUND_REFUND person=Sơn amount=45000
+27-0665|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 50k/người >> duoc bao nhieu roi|FUND_QUERY field=collected
+27-0666|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 500k/người >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0667|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] thu quỹ đá bóng 50k/người >> [Dũng] mình đóng cho cả Hoa nhe|FUND_CLAIM person=Dũng,Hoa
+27-0668|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ đi chơi 150 nghìn/người >> Ngọc rời nhóm r|ASK person=Ngọc
+27-0669|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 500k >> mọi người đóng đủ rồi >> chi 65k đặt cọc phòng|FUND_EXPENSE label=đặt cọc phòng amount=65000
+27-0670|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> mọi người đóng đủ rồi >> lấy quỹ 70k mua nước|FUND_EXPENSE label=mua nước amount=70000
+27-0671|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> còn bao nhiêu|FUND_QUERY field=balance
+27-0672|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> này chi những gì rồi|FUND_QUERY field=expenses
+27-0673|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ phòng mỗi người 500k >> mọi người đóng đủ rồi >> chi 70k dat coc phong >> à 35k|FUND_EXPENSE_EDIT amount=35000
+27-0674|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 100k >> mọi người đóng đủ rồi >> chi 100k thue san >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0675|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> Hùng ứng trước 20k đặt cọc phòng|FUND_ADVANCE person=Hùng amount=20000
+27-0676|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 100k >> mọi người đóng đủ rồi >> hoàn cho Mai đi|FUND_REFUND person=Mai
+27-0677|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ phòng mỗi người 200k >> mọi người đóng đủ rồi >> thieu tien roi, thu them 50k|FUND_SET extra=50000
+27-0678|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 50k >> mọi người đóng đủ rồi >> chia lại phần dư|FUND_SPLIT_REST
+27-0679|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 100k >> mọi người đóng đủ rồi >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0680|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Trang] ờ cho em xem lịch sử sửa|FUND_HISTORY
+27-0681|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ sinh nhật mỗi người 100k >> mọi người đóng đủ rồi >> [Ngọc] chi 30 ngàn thuê xe|ASK reason=treasurer_only
+27-0682|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> à đóng quỹ, xong rồi|FUND_CLOSE
+27-0683|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 100k >> [Sơn] dong cua chua do|NONE
+27-0684|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ từ thiện mỗi người 100k >> [Hạnh] quy thoi gian it qua|NONE
+27-0685|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 100k >> [Thảo] mai mấy giờ đá|NONE
+27-0686|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 100k >> [Vy] mới mua giày 1 củ|NONE
+27-0687|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> giao Lan in áo hạn chủ nhật|TASK_ASSIGN person=Lan due=2026-12-20
+27-0688|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] quỹ công ty mỗi người 150 nghìn >> [Phong] thu qua dong toi|NONE
+27-0689|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi mỗi người 50k >> [Trang] bot ơi đóng phim hay ghê|NONE
+27-0690|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> [Hùng] ai rảnh qua chở em với|NONE
+27-0691|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> hạn mai nha|FUND_SET due=2026-12-17
+27-0692|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> Phong giữ tiền|FUND_SET treasurer=Phong
+27-0693|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ từ thiện 500k >> Mai với Quân miễn đóng|FUND_EXEMPT person=Mai,Quân
+27-0694|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ phòng 150 nghìn >> à 500k thôi|FUND_SET amount=500000
+27-0695|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ công ty 500k >> Trang đóng nửa thôi|FUND_SET person=Trang ratio=half
+27-0696|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] tạo quỹ từ thiện 150 nghìn >> thu hàng tháng nhe|FUND_SET repeat=monthly
+27-0697|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] tạo quỹ đá bóng 50k >> gửi mã QR cho mọi người nhé|QR_CREATE target=fund
+27-0698|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đá bóng 100k >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0699|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ sinh nhật, đóng 100k một người >> [Tuấn] ủa nhiều vậy|NONE
+27-0700|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ sinh nhật 150 nghìn >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0701|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đi chơi 500k >> đổi tên thành quỹ công ty|FUND_SET name=quỹ công ty
+27-0702|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] lập quỹ đá bóng, đóng 500k một người >> [Hùng] ờ em đóng sau được không|NONE
+27-0703|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ lớp 50k một người hạn 25/12 >> Bình đóng rồi|FUND_PAID person=Bình amount=50000
+27-0704|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ đá bóng 200k một người hạn chủ nhật >> Dũng, Trang đóng r|FUND_PAID person=Dũng,Trang amount=200000
+27-0705|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật 200k một người hạn ngày 30 >> Quân đưa 20k nha|FUND_PAID person=Quân amount=20000
+27-0706|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ công ty 100k một người hạn thứ 7 này >> [Trang] em chuyển rồi ạ|FUND_CLAIM person=Trang
+27-0707|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ phòng 150 nghìn một người hạn 5/1 >> [Bình] ê em chuyển rồi ạ >> ok nhận dc|FUND_PAID person=Bình amount=150000
+27-0708|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ công ty 50k một người hạn ngày kia >> [Nam] em chuyển r ạ >> chưa thấy nhe|FUND_CLAIM_REJECT person=Nam
+27-0709|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ công ty 200k một người hạn mai >> ừm ai chưa đóng|FUND_QUERY field=unpaid
+27-0710|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện 500k một người hạn thứ 6 >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0711|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng 150 nghìn một người hạn thứ 7 này >> à Khoa đóng rồi >> nhầm, Tuấn|FUND_PAID person=Tuấn amount=150000
+27-0712|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ từ thiện 100k một người hạn thứ 7 này >> Tuan dong du, tra lai 45 nghin|FUND_REFUND person=Tuấn amount=45000
+27-0713|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng 50k một người hạn mùng 1 tháng sau >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0714|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ lớp 500k một người hạn 25/12 >> mọi ng đóng đủ r|FUND_PAID person=all
+27-0715|Đóng tiền|tự soạn|cất riêng|viết tắt|[nhóm] quỹ sinh nhật 200k một người hạn 5/1 >> [Linh] mk đóng cho cả Hùng|FUND_CLAIM person=Linh,Hùng
+27-0716|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng 100k một người hạn mai >> Hoa rời nhóm rồi|ASK person=Hoa
+27-0717|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp đang có 250.000đ >> chi 100k mua quà|FUND_EXPENSE label=mua quà amount=100000
+27-0718|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ công ty đang có 120k >> lay quy 70k dat coc phong|FUND_EXPENSE label=đặt cọc phòng amount=70000
+27-0719|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 200k >> mọi người đóng đủ rồi >> còn bao nhiêu|FUND_QUERY field=balance
+27-0720|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ sinh nhật đang có 90k >> chi nhg j r|FUND_QUERY field=expenses
+27-0721|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp đang có 120k >> chi 35k mua quà nhé >> a 50k|FUND_EXPENSE_EDIT amount=50000
+27-0722|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ phòng đang có 180k >> chi 70k in ao >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0723|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty đang có 1 củ >> Ngọc ứng trước 30 ngàn in áo|FUND_ADVANCE person=Ngọc amount=30000
+27-0724|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 1 củ >> hoàn cho Lan đi|FUND_REFUND person=Lan
+27-0725|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 200 nghìn >> thiếu tiền rồi, thu thêm 200k|FUND_SET extra=200000
+27-0726|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật đang có 15k >> chia lai phan du|FUND_SPLIT_REST
+27-0727|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng đang có 450k >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0728|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 50k >> [Hạnh] cho em xem lịch sử sửa|FUND_HISTORY
+27-0729|Chi quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ phòng đang có 35k >> [Tuấn] ê chi 65k in áo|ASK reason=treasurer_only
+27-0730|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ công ty đang có 500k >> đóng quỹ, xong r|FUND_CLOSE
+27-0731|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ lớp 500k/người >> [Hạnh] bot ơi đóng cửa chưa đó|NONE
+27-0732|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 500k/người >> [Linh] quỹ thời gian ít quá|NONE
+27-0733|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ đi chơi 100k/người >> [Nam] này mai mấy giờ đá|NONE
+27-0734|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 500k/người >> [Nam] mới mua giày 180k|NONE
+27-0735|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ lớp 500k/người >> giao Trang dat banh han 5/1|TASK_ASSIGN person=Trang due=2027-01-05
+27-0736|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ từ thiện 150 nghìn/người >> [Dũng] thu qua đông tới|NONE
+27-0737|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ công ty 500k/người >> [Yến] dong phim hay ghe|NONE
+27-0738|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ phòng 50k/người >> [Vy] ai rảnh qua chở em với|NONE
+27-0739|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ từ thiện, đóng 50k một người >> han mung 1 thang sau|FUND_SET due=2027-01-01
+27-0740|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ lớp, đóng 500k một người >> Mai giữ tiền|FUND_SET treasurer=Mai
+27-0741|Lập quỹ|tự soạn|cất riêng|viết tắt|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> Sơn vs Quân miễn đóng|FUND_EXEMPT person=Sơn,Quân
+27-0742|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> à 100k thôi|FUND_SET amount=100000
+27-0743|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 200k >> Vy đóng nửa thôi|FUND_SET person=Vy ratio=half
+27-0744|Lập quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ sinh nhật mỗi người 200k >> thu hàng thg|FUND_SET repeat=monthly
+27-0745|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ lớp mỗi người 150 nghìn >> gửi mã QR cho mọi người nghen|QR_CREATE target=fund
+27-0746|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0747|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 500k/người hạn ngày 30 >> [Vy] ủa nhiều vậy|NONE
+27-0748|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0749|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> đổi tên thành quỹ sinh nhật|FUND_SET name=quỹ sinh nhật
+27-0750|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ sinh nhật 200k/người hạn ngày 30 >> [Yến] em đóng sau được không|NONE
+27-0751|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> Dũng đóng rồi >> Hùng đóng rồi|FUND_PAID person=Hùng amount=50000
+27-0752|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 200k >> Yến đóng rồi >> Phong, Khoa dong roi|FUND_PAID person=Phong,Khoa amount=200000
+27-0753|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> Minh đóng rồi >> Hạnh đưa 65k|FUND_PAID person=Hạnh amount=65000
+27-0754|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> Yến đóng rồi >> [Nam] em chuyển rồi ạ|FUND_CLAIM person=Nam
+27-0755|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> Phong đóng rồi >> [Quân] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Quân amount=50000
+27-0756|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 200k >> Thảo đóng rồi >> [Quân] em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Quân
+27-0757|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ đi chơi mỗi người 500k >> Nam đóng rồi >> ai chua dong|FUND_QUERY field=unpaid
+27-0758|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> Hoa đóng rồi >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0759|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> Phong đóng rồi >> Linh dong roi >> nhầm, Hùng|FUND_PAID person=Hùng amount=150000
+27-0760|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty mỗi người 50k >> Minh đóng rồi >> Hùng đóng dư, trả lại 100k nhé|FUND_REFUND person=Hùng amount=100000
+27-0761|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> Thảo đóng rồi >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0762|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> Phong đóng rồi >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0763|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ phòng mỗi người 500k >> Hoa đóng rồi >> [Phong] minh dong cho ca Vy|FUND_CLAIM person=Phong,Vy
+27-0764|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> Nam đóng rồi >> Tuấn rời nhóm rồi|ASK person=Tuấn
+27-0765|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> chi 45 nghìn mua nước|FUND_EXPENSE label=mua nước amount=45000
+27-0766|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> lấy quỹ 20k mua quà|FUND_EXPENSE label=mua quà amount=20000
+27-0767|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ công ty mỗi người 150 nghìn >> mọi người đóng đủ rồi >> còn bn|FUND_QUERY field=balance
+27-0768|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 500k >> mọi người đóng đủ rồi >> chi những gì rồi|FUND_QUERY field=expenses
+27-0769|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 50k >> mọi người đóng đủ rồi >> chi 20k thuê xe nha >> à 100k|FUND_EXPENSE_EDIT amount=100000
+27-0770|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> ừm chi 65k mua nước >> xoa khoan do|ASK action=FUND_EXPENSE_DELETE
+27-0771|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> Trang ứng trước 70k thuê sân|FUND_ADVANCE person=Trang amount=70000
+27-0772|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 100k >> mọi người đóng đủ rồi >> hoan cho Quan di|FUND_REFUND person=Quân
+27-0773|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty mỗi người 150 nghìn >> mọi người đóng đủ rồi >> thiếu tiền rồi, thu thêm 100k nhá|FUND_SET extra=100000
+27-0774|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> chia lại phần dư|FUND_SPLIT_REST
+27-0775|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ sinh nhật mỗi người 100k >> mọi người đóng đủ rồi >> xuất bảng cho mọi ng xem|EXPORT kind=fund
+27-0776|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 200k >> mọi người đóng đủ rồi >> [Minh] cho em xem lịch sử sửa|FUND_HISTORY
+27-0777|Chi quỹ|tự soạn|cất riêng|không dấu|[nhóm] quỹ sinh nhật mỗi người 200k >> mọi người đóng đủ rồi >> [Mai] chi 70k dat banh|ASK reason=treasurer_only
+27-0778|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> dong quy, xong roi|FUND_CLOSE
+27-0779|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 200k >> [Hạnh] dong cua chua do|NONE
+27-0780|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 50k >> [Tuấn] ờ quỹ thời gian ít quá|NONE
+27-0781|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> [Trang] mai mấy giờ đá|NONE
+27-0782|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 500k >> [Hoa] moi mua giay 35k|NONE
+27-0783|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ từ thiện mỗi người 50k >> giao Thao dat banh han chu nhat|TASK_ASSIGN person=Thảo due=2026-12-20
+27-0784|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ lớp mỗi người 50k >> [Lan] này thu qua đông tới|NONE
+27-0785|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ công ty mỗi người 500k >> [Mai] dong phim hay ghe|NONE
+27-0786|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đá bóng mỗi người 50k >> [Ngọc] ai rảnh qua chở em với|NONE
+27-0787|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 50k/người hạn 25/12 >> hạn 25/12|FUND_SET due=2026-12-25
+27-0788|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 100k/người hạn mai >> Hạnh giữ tiền|FUND_SET treasurer=Hạnh
+27-0789|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] lập quỹ từ thiện, đóng 200k một người >> Dũng với Trang miễn đóng|FUND_EXEMPT person=Dũng,Trang
+27-0790|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ đi chơi, đóng 200k một người >> a 100k thoi|FUND_SET amount=100000
+27-0791|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ lớp, đóng 500k một người >> Lan dong nua thoi|FUND_SET person=Lan ratio=half
+27-0792|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ từ thiện, đóng 500k một người >> thu hàng tháng|FUND_SET repeat=monthly
+27-0793|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] lập quỹ đi chơi, đóng 100k một người >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0794|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ từ thiện, đóng 150 nghìn một người >> nhac truoc han 1 ngay|FUND_SET remind_before=1
+27-0795|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] tạo quỹ đá bóng 500k >> [Nam] bot ơi ủa nhiều vậy|NONE
+27-0796|Lập quỹ|tự soạn|mở|không dấu|[nhóm] lập quỹ sinh nhật, đóng 200k một người >> huy quy nay|ASK action=FUND_CANCEL
+27-0797|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] lập quỹ phòng, đóng 150 nghìn một người >> đổi tên thành quỹ đi chơi nghe bot|FUND_SET name=quỹ đi chơi
+27-0798|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ phòng 500k >> [Ngọc] em đóng sau được không|NONE
+27-0799|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 200k/người >> Nam đóng rồi|FUND_PAID person=Nam amount=200000
+27-0800|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ đi chơi 500k/người >> Phong, Thao dong roi|FUND_PAID person=Phong,Thảo amount=500000
+27-0801|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ lớp 200k/người >> Dung dua 35k|FUND_PAID person=Dũng amount=35000
+27-0802|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 150 nghìn/người >> [Lan] bot ơi em chuyển rồi ạ|FUND_CLAIM person=Lan
+27-0803|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ lớp 100k/người >> [Dũng] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Dũng amount=100000
+27-0804|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ công ty 500k/người >> [Yến] à em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Yến
+27-0805|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ từ thiện 500k/người >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0806|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ sinh nhật 150 nghìn/người >> nhắc mấy ng chưa đóng|FUND_REMIND
+27-0807|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ đá bóng 150 nghìn/người >> Khoa dong roi >> nhầm, Mai nghen|FUND_PAID person=Mai amount=150000
+27-0808|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 50k/người >> Tuấn đóng dư, trả lại 80k|FUND_REFUND person=Tuấn amount=80000
+27-0809|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ đá bóng 500k/người >> ừm được bao nhiêu rồi|FUND_QUERY field=collected
+27-0810|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ từ thiện 500k/người >> ê mọi người đóng đủ rồi|FUND_PAID person=all
+27-0811|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ đi chơi 50k/người >> [Vy] mình đóng cho cả Bình|FUND_CLAIM person=Vy,Bình
+27-0812|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ từ thiện 100k/người >> Trang roi nhom roi|ASK person=Trang
+27-0813|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật đang có 35k >> chi 35k thuê sân nghen|FUND_EXPENSE label=thuê sân amount=35000
+27-0814|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ phòng đang có 15k >> lay quy 70k mua nuoc|FUND_EXPENSE label=mua nước amount=70000
+27-0815|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật đang có 1 củ >> còn bao nhiêu|FUND_QUERY field=balance
+27-0816|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ sinh nhật đang có 1tr2 >> chi nhg j r|FUND_QUERY field=expenses
+27-0817|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ công ty đang có 90k >> chi 80k thuê xe >> a 25k|FUND_EXPENSE_EDIT amount=25000
+27-0818|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng đang có 90k >> chi 30 ngàn đặt cọc phòng >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0819|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty đang có 75 ngàn >> Tuấn ứng trước 65k đặt bánh|FUND_ADVANCE person=Tuấn amount=65000
+27-0820|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện đang có 250.000đ >> hoàn cho Hùng đi|FUND_REFUND person=Hùng
+27-0821|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty đang có 2 triệu >> thiếu tiền rồi, thu thêm 50k|FUND_SET extra=50000
+27-0822|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 35k >> chia lại phần dư|FUND_SPLIT_REST
+27-0823|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 35k >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0824|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 75 ngàn >> [Trang] cho em xem lịch sử sửa|FUND_HISTORY
+27-0825|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty đang có 35k >> [Hoa] chi 80k mua quà|ASK reason=treasurer_only
+27-0826|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật đang có 50k >> đóng quỹ, xong rồi|FUND_CLOSE
+27-0827|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 200k/người >> [Phong] đóng cửa chưa đó|NONE
+27-0828|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ đi chơi 100k/người >> [Dũng] quỹ thời gian ít quá|NONE
+27-0829|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] thu quỹ từ thiện 200k/người >> [Bình] mai may gio da|NONE
+27-0830|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 150 nghìn/người >> [Minh] mới mua giày 75 ngàn|NONE
+27-0831|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 500k/người >> giao Phong mua quà hạn thứ 2 tuần sau|TASK_ASSIGN person=Phong due=2026-12-21
+27-0832|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ sinh nhật 200k/người >> [Hùng] thu qua đông tới|NONE
+27-0833|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 500k/người >> [Lan] đóng phim hay ghê|NONE
+27-0834|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] thu quỹ đi chơi 100k/người >> [Lan] à ai rảnh qua chở em với|NONE
+27-0835|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] tạo quỹ đi chơi 50k >> ờ hạn 25/12|FUND_SET due=2026-12-25
+27-0836|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 100k >> Khoa giữ tiền|FUND_SET treasurer=Khoa
+27-0837|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ từ thiện 150 nghìn/người hạn 25/12 >> Linh với Bình miễn đóng|FUND_EXEMPT person=Linh,Bình
+27-0838|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 500k/người hạn ngày kia >> à 100k thôi|FUND_SET amount=100000
+27-0839|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 200k/người hạn chủ nhật >> bot ơi Yến đóng nửa thôi|FUND_SET person=Yến ratio=half
+27-0840|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 500k/người hạn 5/1 >> thu hàng tháng|FUND_SET repeat=monthly
+27-0841|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ đi chơi 50k/người hạn mai >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0842|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ đá bóng 50k/người hạn ngày 30 >> nhắc trước hạn 1 ngày nha|FUND_SET remind_before=1
+27-0843|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> [Hoa] ủa nhiều vậy|NONE
+27-0844|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ từ thiện 100k/người hạn chủ nhật >> bot ơi hủy quỹ này|ASK action=FUND_CANCEL
+27-0845|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 100k/người hạn 5/1 >> đổi tên thành quỹ từ thiện|FUND_SET name=quỹ từ thiện
+27-0846|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> [Hoa] em đóng sau được không|NONE
+27-0847|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật 500k một người hạn 25/12 >> này Vy đóng rồi|FUND_PAID person=Vy amount=500000
+27-0848|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ đi chơi 100k một người hạn mùng 1 tháng sau >> Hạnh, Linh đóng r|FUND_PAID person=Hạnh,Linh amount=100000
+27-0849|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng 50k một người hạn mai >> Quan dua 80k|FUND_PAID person=Quân amount=80000
+27-0850|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện 200k một người hạn mùng 1 tháng sau >> [Vy] em chuyển rồi ạ|FUND_CLAIM person=Vy
+27-0851|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] quỹ lớp 100k một người hạn thứ 2 tuần sau >> [Mai] em chuyen roi a >> ok nhận dc|FUND_PAID person=Mai amount=100000
+27-0852|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi 200k một người hạn thứ 2 tuần sau >> [Minh] ê em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Minh
+27-0853|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng 150 nghìn một người hạn thứ 7 này >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0854|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ sinh nhật 100k một người hạn thứ 2 tuần sau >> nhắc mấy ng chưa đóng|FUND_REMIND
+27-0855|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ phòng 100k một người hạn thứ 6 >> Thảo đóng rồi >> nham, Nam|FUND_PAID person=Nam amount=100000
+27-0856|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng 200k một người hạn thứ 7 này >> Minh đóng dư, trả lại 65k nghen|FUND_REFUND person=Minh amount=65000
+27-0857|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ lớp 50k một người hạn 5/1 >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-0858|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi 500k một người hạn chủ nhật >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0859|Đóng tiền|tự soạn|cất riêng|viết tắt|[nhóm] quỹ công ty 150 nghìn một người hạn 25/12 >> [Ngọc] mk đóng cho cả Hạnh|FUND_CLAIM person=Ngọc,Hạnh
+27-0860|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ từ thiện 500k một người hạn thứ 7 này >> Ngoc roi nhom roi|ASK person=Ngọc
+27-0861|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 50k >> mọi người đóng đủ rồi >> chi 20k mua nuoc|FUND_EXPENSE label=mua nước amount=20000
+27-0862|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> mọi người đóng đủ rồi >> lấy quỹ 65k đặt cọc phòng|FUND_EXPENSE label=đặt cọc phòng amount=65000
+27-0863|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> mọi người đóng đủ rồi >> còn bao nhiêu|FUND_QUERY field=balance
+27-0864|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> mọi người đóng đủ rồi >> chi những gì rồi|FUND_QUERY field=expenses
+27-0865|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> mọi người đóng đủ rồi >> chi 45 nghìn đặt bánh >> à 25k|FUND_EXPENSE_EDIT amount=25000
+27-0866|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 200k >> mọi người đóng đủ rồi >> chi 30 ngàn in áo >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0867|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> mọi người đóng đủ rồi >> Linh ứng trước 25k mua quà|FUND_ADVANCE person=Linh amount=25000
+27-0868|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 200k >> mọi người đóng đủ rồi >> ờ hoàn cho Minh đi|FUND_REFUND person=Minh
+27-0869|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> thiếu tiền r, thu thêm 500k|FUND_SET extra=500000
+27-0870|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty mỗi người 150 nghìn >> mọi người đóng đủ rồi >> chia lại phần dư nhe|FUND_SPLIT_REST
+27-0871|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> xuat bang cho moi nguoi xem|EXPORT kind=fund
+27-0872|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Ngọc] cho em xem lịch sử sửa|FUND_HISTORY
+27-0873|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp mỗi người 150 nghìn >> mọi người đóng đủ rồi >> [Tuấn] chi 100k đặt cọc phòng|ASK reason=treasurer_only
+27-0874|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty mỗi người 100k >> mọi người đóng đủ rồi >> ừm đóng quỹ, xong rồi|FUND_CLOSE
+27-0875|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> [Ngọc] đóng cửa chưa đó|NONE
+27-0876|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 500k >> [Minh] này quỹ thời gian ít quá|NONE
+27-0877|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 500k >> [Nam] mai mấy giờ đá|NONE
+27-0878|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> [Khoa] moi mua giay 75 ngan|NONE
+27-0879|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 100k >> giao Son mua nuoc han ngay 30|TASK_ASSIGN person=Sơn due=2026-12-30
+27-0880|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] quỹ lớp mỗi người 50k >> [Nam] thu qua dong toi|NONE
+27-0881|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> [Phong] đóng phim hay ghê|NONE
+27-0882|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp mỗi người 200k >> [Minh] ai rảnh qua chở em với|NONE
+27-0883|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 200k >> hạn mùng 1 tháng sau|FUND_SET due=2027-01-01
+27-0884|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 50k >> Phong giữ tiền|FUND_SET treasurer=Phong
+27-0885|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] tạo quỹ phòng 50k >> bot ơi Thảo với Hạnh miễn đóng|FUND_EXEMPT person=Thảo,Hạnh
+27-0886|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 100k >> à 500k thôi|FUND_SET amount=500000
+27-0887|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ phòng 500k >> Hạnh đóng nửa thôi|FUND_SET person=Hạnh ratio=half
+27-0888|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] tạo quỹ sinh nhật 100k >> thu hàng tháng nhé|FUND_SET repeat=monthly
+27-0889|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] tạo quỹ lớp 500k >> gửi mã QR cho mọi người giùm cái|QR_CREATE target=fund
+27-0890|Lập quỹ|tự soạn|mở|không dấu|[nhóm] tạo quỹ đá bóng 150 nghìn >> nhac truoc han 1 ngay|FUND_SET remind_before=1
+27-0891|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ đá bóng, đóng 150 nghìn một người >> [Vy] ủa nhiều vậy|NONE
+27-0892|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đi chơi 200k >> hủy quỹ này|ASK action=FUND_CANCEL
+27-0893|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đi chơi 50k >> đổi tên thành quỹ phòng|FUND_SET name=quỹ phòng
+27-0894|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] lập quỹ đi chơi, đóng 150 nghìn một người >> [Linh] em đóng sau được không|NONE
+27-0895|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ công ty mỗi người 200k >> Phong đóng rồi >> Yến đóng r|FUND_PAID person=Yến amount=200000
+27-0896|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 150 nghìn >> Minh đóng rồi >> Khoa, Nam đóng rồi|FUND_PAID person=Khoa,Nam amount=150000
+27-0897|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 200k >> Thảo đóng rồi >> Lan đưa 100k|FUND_PAID person=Lan amount=100000
+27-0898|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> Yến đóng rồi >> [Mai] em chuyển rồi ạ|FUND_CLAIM person=Mai
+27-0899|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 200k >> Hoa đóng rồi >> [Sơn] à em chuyển rồi ạ >> ok nhận dc|FUND_PAID person=Sơn amount=200000
+27-0900|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 50k >> Nam đóng rồi >> [Lan] em chuyển rồi ạ >> chua thay|FUND_CLAIM_REJECT person=Lan
+27-0901|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> Linh đóng rồi >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0902|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> Vy đóng rồi >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0903|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ phòng mỗi người 500k >> Quân đóng rồi >> Trang dong roi >> nhầm, Linh|FUND_PAID person=Linh amount=500000
+27-0904|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 500k >> Ngọc đóng rồi >> Thảo đóng dư, trả lại 35k|FUND_REFUND person=Thảo amount=35000
+27-0905|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 200k >> Phong đóng rồi >> à được bao nhiêu rồi|FUND_QUERY field=collected
+27-0906|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 200k >> Mai đóng rồi >> moi nguoi dong du roi|FUND_PAID person=all
+27-0907|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đá bóng mỗi người 200k >> Dũng đóng rồi >> [Tuấn] mình đóng cho cả Phong|FUND_CLAIM person=Tuấn,Phong
+27-0908|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> Thảo đóng rồi >> Lan rời nhóm rồi|ASK person=Lan
+27-0909|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện đang có 60 nghìn >> chi 65k thuê xe|FUND_EXPENSE label=thuê xe amount=65000
+27-0910|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 180k >> lấy quỹ 50k thuê xe|FUND_EXPENSE label=thuê xe amount=50000
+27-0911|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp đang có 2 triệu >> còn bao nhiêu|FUND_QUERY field=balance
+27-0912|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện đang có 2 triệu >> ê chi những gì rồi|FUND_QUERY field=expenses
+27-0913|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng đang có 1tr2 >> chi 65k mua quà >> à 70k|FUND_EXPENSE_EDIT amount=70000
+27-0914|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện đang có 60 nghìn >> chi 65k mua quà >> bot ơi xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0915|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đá bóng đang có 35k >> Linh ứng trước 100k thuê xe|FUND_ADVANCE person=Linh amount=100000
+27-0916|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện đang có 2 triệu >> hoàn cho Hạnh đi|FUND_REFUND person=Hạnh
+27-0917|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty đang có 120k >> thiếu tiền rồi, thu thêm 200k|FUND_SET extra=200000
+27-0918|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 90k >> chia lại phần dư|FUND_SPLIT_REST
+27-0919|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty đang có 50k >> xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0920|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật đang có 15k >> [Nam] bot ơi cho em xem lịch sử sửa|FUND_HISTORY
+27-0921|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ sinh nhật đang có 1tr2 >> [Yến] chi 35k thuê xe|ASK reason=treasurer_only
+27-0922|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đi chơi đang có 180k >> bot ơi đóng quỹ, xong rồi|FUND_CLOSE
+27-0923|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 100k/người >> [Yến] đóng cửa chưa đó|NONE
+27-0924|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 150 nghìn/người >> [Dũng] ờ quỹ thời gian ít quá|NONE
+27-0925|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 150 nghìn/người >> [Hùng] mai mấy giờ đá|NONE
+27-0926|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ sinh nhật 200k/người >> [Khoa] mới mua giày 60 nghìn|NONE
+27-0927|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 50k/người >> giao Vy mua quà hạn thứ 7 này|TASK_ASSIGN person=Vy due=2026-12-19
+27-0928|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ lớp 50k/người >> [Bình] thu qua đông tới|NONE
+27-0929|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 200k/người >> [Nam] ê đóng phim hay ghê|NONE
+27-0930|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ đi chơi 50k/người >> [Khoa] ai rảnh qua chở em với|NONE
+27-0931|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] lập quỹ phòng, đóng 100k một người >> ê hạn thứ 6|FUND_SET due=2026-12-18
+27-0932|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ từ thiện, đóng 50k một người >> Lan giữ tiền|FUND_SET treasurer=Lan
+27-0933|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> Minh với Hạnh miễn đóng|FUND_EXEMPT person=Minh,Hạnh
+27-0934|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> à 150 nghìn thôi|FUND_SET amount=150000
+27-0935|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 50k >> Vy đóng nửa thôi|FUND_SET person=Vy ratio=half
+27-0936|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 150 nghìn >> thu hàng tháng|FUND_SET repeat=monthly
+27-0937|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ lớp mỗi người 50k >> gửi mã QR cho mọi người giùm cái|QR_CREATE target=fund
+27-0938|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 100k >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0939|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 50k/người hạn thứ 6 >> [Minh] ủa nhiều vậy|NONE
+27-0940|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> ê hủy quỹ này|ASK action=FUND_CANCEL
+27-0941|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 50k >> đổi tên thành quỹ từ thiện|FUND_SET name=quỹ từ thiện
+27-0942|Lập quỹ|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ phòng 150 nghìn/người hạn ngày kia >> [Nam] em dong sau duoc khong|NONE
+27-0943|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 50k/người >> Dũng đóng rồi|FUND_PAID person=Dũng amount=50000
+27-0944|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ lớp 200k/người >> Lan, Yến đóng r|FUND_PAID person=Lan,Yến amount=200000
+27-0945|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 500k/người >> Bình đưa 80k|FUND_PAID person=Bình amount=80000
+27-0946|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 50k/người >> [Nam] em chuyển rồi ạ|FUND_CLAIM person=Nam
+27-0947|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ lớp 100k/người >> [Bình] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Bình amount=100000
+27-0948|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ công ty 100k/người >> [Sơn] à em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Sơn
+27-0949|Đóng tiền|tự soạn|cất riêng|không dấu|[nhóm] thu quỹ sinh nhật 100k/người >> ai chua dong|FUND_QUERY field=unpaid
+27-0950|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ lớp 50k/người >> nhac may nguoi chua dong|FUND_REMIND
+27-0951|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] thu quỹ sinh nhật 500k/người >> Trang đóng r >> nhầm, Ngọc|FUND_PAID person=Ngọc amount=500000
+27-0952|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 500k/người >> Thảo đóng dư, trả lại 35k|FUND_REFUND person=Thảo amount=35000
+27-0953|Đóng tiền|tự soạn|mở|không dấu|[nhóm] thu quỹ lớp 200k/người >> duoc bao nhieu roi|FUND_QUERY field=collected
+27-0954|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 50k/người >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-0955|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] thu quỹ công ty 150 nghìn/người >> [Tuấn] mình đóng cho cả Trang nhe|FUND_CLAIM person=Tuấn,Trang
+27-0956|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 100k/người >> Nam rời nhóm rồi|ASK person=Nam
+27-0957|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> mọi người đóng đủ rồi >> chi 30 ngàn đặt cọc phòng|FUND_EXPENSE label=đặt cọc phòng amount=30000
+27-0958|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 150 nghìn >> mọi người đóng đủ rồi >> lay quy 100k dat coc phong|FUND_EXPENSE label=đặt cọc phòng amount=100000
+27-0959|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 100k >> mọi người đóng đủ rồi >> con bao nhieu|FUND_QUERY field=balance
+27-0960|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 50k >> mọi người đóng đủ rồi >> này chi những gì rồi|FUND_QUERY field=expenses
+27-0961|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ đá bóng mỗi người 500k >> mọi người đóng đủ rồi >> chi 70k mua nước nhé >> à 65k|FUND_EXPENSE_EDIT amount=65000
+27-0962|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> mọi người đóng đủ rồi >> chi 65k thuê sân >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-0963|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp mỗi người 50k >> mọi người đóng đủ rồi >> Dũng ứng trước 30 ngàn mua nước|FUND_ADVANCE person=Dũng amount=30000
+27-0964|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 500k >> mọi người đóng đủ rồi >> hoàn cho Mai đi|FUND_REFUND person=Mai
+27-0965|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 200k >> mọi người đóng đủ rồi >> thiếu tiền rồi, thu thêm 150 nghìn|FUND_SET extra=150000
+27-0966|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> mọi người đóng đủ rồi >> chia lại phần dư|FUND_SPLIT_REST
+27-0967|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 50k >> mọi người đóng đủ rồi >> ừm xuất bảng cho mọi người xem|EXPORT kind=fund
+27-0968|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 200k >> mọi người đóng đủ rồi >> [Thảo] cho em xem lịch sử sửa|FUND_HISTORY
+27-0969|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> mọi người đóng đủ rồi >> [Hùng] chi 70k đặt cọc phòng|ASK reason=treasurer_only
+27-0970|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 150 nghìn >> mọi người đóng đủ rồi >> ê đóng quỹ, xong rồi|FUND_CLOSE
+27-0971|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 150 nghìn >> [Lan] ê đóng cửa chưa đó|NONE
+27-0972|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ lớp mỗi người 100k >> [Nam] quy thoi gian it qua|NONE
+27-0973|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> [Mai] mai mấy giờ đá|NONE
+27-0974|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] quỹ đi chơi mỗi người 50k >> [Khoa] moi mua giay 35k|NONE
+27-0975|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> giao Minh thuê xe hạn thứ 7 này|TASK_ASSIGN person=Minh due=2026-12-19
+27-0976|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] quỹ phòng mỗi người 100k >> [Hoa] thu qua dong toi|NONE
+27-0977|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 150 nghìn >> [Ngọc] đóng phim hay ghê|NONE
+27-0978|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> [Thảo] ai rảnh qua chở em với|NONE
+27-0979|Lập quỹ|tự soạn|mở|không dấu|[nhóm] thu quỹ đá bóng 150 nghìn/người hạn ngày 30 >> han ngay 30|FUND_SET due=2026-12-30
+27-0980|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 50k/người hạn thứ 7 này >> Ngọc giữ tiền|FUND_SET treasurer=Ngọc
+27-0981|Lập quỹ|tự soạn|cất riêng|thêm từ đệm|[nhóm] lập quỹ sinh nhật, đóng 500k một người >> Khoa với Mai miễn đóng nhé|FUND_EXEMPT person=Khoa,Mai
+27-0982|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 500k/người hạn ngày kia >> à 50k thôi|FUND_SET amount=50000
+27-0983|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ đi chơi, đóng 50k một người >> Phong đóng nửa thôi|FUND_SET person=Phong ratio=half
+27-0984|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ công ty, đóng 500k một người >> thu hàng tháng|FUND_SET repeat=monthly
+27-0985|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] lập quỹ đá bóng, đóng 500k một người >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-0986|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đi chơi 500k/người hạn ngày 30 >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-0987|Lập quỹ|tự soạn|mở|không dấu|[nhóm] tạo quỹ từ thiện 150 nghìn >> [Trang] ua nhieu vay|NONE
+27-0988|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] lập quỹ lớp, đóng 50k một người >> bot ơi hủy quỹ này|ASK action=FUND_CANCEL
+27-0989|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ lớp, đóng 200k một người >> đổi tên thành quỹ sinh nhật|FUND_SET name=quỹ sinh nhật
+27-0990|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ lớp 50k >> [Nam] em đóng sau được không|NONE
+27-0991|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện 150 nghìn một người hạn 25/12 >> ờ Khoa đóng rồi|FUND_PAID person=Khoa amount=150000
+27-0992|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng 50k một người hạn 25/12 >> Thảo, Dũng đóng rồi|FUND_PAID person=Thảo,Dũng amount=50000
+27-0993|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện 50k một người hạn 5/1 >> Ngọc đưa 100k|FUND_PAID person=Ngọc amount=100000
+27-0994|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng 200k một người hạn 5/1 >> [Minh] em chuyen roi a|FUND_CLAIM person=Minh
+27-0995|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty 500k một người hạn ngày kia >> [Trang] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Trang amount=500000
+27-0996|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ công ty 200k một người hạn mai >> [Khoa] em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Khoa
+27-0997|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng 150 nghìn một người hạn mai >> ai chưa đóng|FUND_QUERY field=unpaid
+27-0998|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện 500k một người hạn ngày kia >> nhắc mấy người chưa đóng|FUND_REMIND
+27-0999|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng 50k một người hạn thứ 7 này >> Bình đóng rồi >> nhầm, Dũng|FUND_PAID person=Dũng amount=50000
+27-1000|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ phòng 150 nghìn một người hạn 5/1 >> Mai dong du, tra lai 20k|FUND_REFUND person=Mai amount=20000
+27-1001|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi 200k một người hạn chủ nhật >> được bao nhiêu rồi|FUND_QUERY field=collected
+27-1002|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ công ty 150 nghìn một người hạn mai >> mọi người đóng đủ rồi|FUND_PAID person=all
+27-1003|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ công ty 200k một người hạn ngày kia >> [Quân] mình đóng cho cả Phong|FUND_CLAIM person=Quân,Phong
+27-1004|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng 50k một người hạn 5/1 >> Hạnh rời nhóm rồi|ASK person=Hạnh
+27-1005|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp đang có 15k >> chi 80k mua quà|FUND_EXPENSE label=mua quà amount=80000
+27-1006|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp đang có 450k >> lấy quỹ 30 ngàn thuê sân|FUND_EXPENSE label=thuê sân amount=30000
+27-1007|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi đang có 90k >> còn bao nhiêu|FUND_QUERY field=balance
+27-1008|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ công ty đang có 200 nghìn >> chi nhg j r|FUND_QUERY field=expenses
+27-1009|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng đang có 90k >> chi 65k in áo >> à 25k|FUND_EXPENSE_EDIT amount=25000
+27-1010|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng đang có 60 nghìn >> chi 70k in áo >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-1011|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ từ thiện đang có 35k >> Hạnh ứng trước 45 nghìn in áo|FUND_ADVANCE person=Hạnh amount=45000
+27-1012|Chi quỹ|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật đang có 15k >> ê hoàn cho Bình đi|FUND_REFUND person=Bình
+27-1013|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ lớp đang có 250.000đ >> thiếu tiền r, thu thêm 150 nghìn|FUND_SET extra=150000
+27-1014|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ công ty đang có 120k >> chia lai phan du|FUND_SPLIT_REST
+27-1015|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ công ty đang có 180k >> xuat bang cho moi nguoi xem|EXPORT kind=fund
+27-1016|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ phòng đang có 1tr2 >> [Hoa] cho em xem lịch sử sửa|FUND_HISTORY
+27-1017|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đi chơi đang có 35k >> [Bình] chi 70k đặt bánh|ASK reason=treasurer_only
+27-1018|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ đá bóng đang có 180k >> đóng quỹ, xong r|FUND_CLOSE
+27-1019|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 50k/người >> [Yến] đóng cửa chưa đó|NONE
+27-1020|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 50k/người >> [Bình] quỹ thời gian ít quá|NONE
+27-1021|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 200k/người >> [Khoa] mai mấy giờ đá|NONE
+27-1022|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 150 nghìn/người >> [Nam] mới mua giày 120k|NONE
+27-1023|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 100k/người >> giao Vy mua quà hạn thứ 7 này|TASK_ASSIGN person=Vy due=2026-12-19
+27-1024|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ sinh nhật 150 nghìn/người >> [Minh] thu qua đông tới|NONE
+27-1025|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 200k/người >> [Thảo] ê đóng phim hay ghê|NONE
+27-1026|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ từ thiện 100k/người >> [Ngọc] ai rảnh qua chở em với|NONE
+27-1027|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đi chơi 100k >> hạn mùng 1 tháng sau|FUND_SET due=2027-01-01
+27-1028|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ phòng 500k >> Tuấn giữ tiền|FUND_SET treasurer=Tuấn
+27-1029|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ đi chơi 50k/người hạn mùng 1 tháng sau >> Phong với Vy miễn đóng|FUND_EXEMPT person=Phong,Vy
+27-1030|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 100k/người hạn ngày kia >> à 50k thôi|FUND_SET amount=50000
+27-1031|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ đá bóng 100k/người hạn ngày kia >> Thảo đóng nửa thôi|FUND_SET person=Thảo ratio=half
+27-1032|Lập quỹ|tự soạn|mở|không dấu|[nhóm] thu quỹ công ty 100k/người hạn 25/12 >> thu hang thang|FUND_SET repeat=monthly
+27-1033|Lập quỹ|tự soạn|cất riêng|viết tắt|[nhóm] thu quỹ từ thiện 150 nghìn/người hạn thứ 2 tuần sau >> gửi mã QR cho mọi ng|QR_CREATE target=fund
+27-1034|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ công ty 150 nghìn/người hạn thứ 7 này >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-1035|Lập quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 100k >> [Linh] ua nhieu vay|NONE
+27-1036|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 150 nghìn/người hạn chủ nhật >> hủy quỹ này|ASK action=FUND_CANCEL
+27-1037|Lập quỹ|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ công ty 150 nghìn/người hạn mai >> bot ơi đổi tên thành quỹ đi chơi|FUND_SET name=quỹ đi chơi
+27-1038|Lập quỹ|tự soạn|cất riêng|không dấu|[nhóm] quỹ công ty mỗi người 100k >> [Hạnh] em dong sau duoc khong|NONE
+27-1039|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 100k >> Lan đóng rồi >> Hạnh đóng rồi|FUND_PAID person=Hạnh amount=100000
+27-1040|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> Quân đóng rồi >> Nam, Linh đóng rồi|FUND_PAID person=Nam,Linh amount=150000
+27-1041|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 200k >> Linh đóng rồi >> Vy đưa 30 ngàn nha|FUND_PAID person=Vy amount=30000
+27-1042|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty mỗi người 100k >> Yến đóng rồi >> [Trang] ờ em chuyển rồi ạ|FUND_CLAIM person=Trang
+27-1043|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ sinh nhật mỗi người 100k >> Sơn đóng rồi >> [Mai] em chuyển rồi ạ >> ok nhận được nhé|FUND_PAID person=Mai amount=100000
+27-1044|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ công ty mỗi người 100k >> Hùng đóng rồi >> [Thảo] ừm em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Thảo
+27-1045|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng mỗi người 200k >> Hoa đóng rồi >> ai chưa đóng|FUND_QUERY field=unpaid
+27-1046|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] quỹ phòng mỗi người 50k >> Mai đóng rồi >> nhắc mấy người chưa đóng|FUND_REMIND
+27-1047|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ từ thiện mỗi người 50k >> Lan đóng rồi >> à Ngọc đóng rồi >> nhầm, Hạnh|FUND_PAID person=Hạnh amount=50000
+27-1048|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ phòng mỗi người 200k >> Phong đóng rồi >> Sơn đóng dư, trả lại 50k nhá|FUND_REFUND person=Sơn amount=50000
+27-1049|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] quỹ lớp mỗi người 100k >> Bình đóng rồi >> ê được bao nhiêu rồi|FUND_QUERY field=collected
+27-1050|Đóng tiền|tự soạn|mở|viết tắt|[nhóm] quỹ công ty mỗi người 500k >> Minh đóng rồi >> mọi ng đóng đủ r|FUND_PAID person=all
+27-1051|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] quỹ phòng mỗi người 200k >> Hùng đóng rồi >> [Lan] mình đóng cho cả Hạnh nha|FUND_CLAIM person=Lan,Hạnh
+27-1052|Đóng tiền|tự soạn|mở|không dấu|[nhóm] quỹ phòng mỗi người 50k >> Tuấn đóng rồi >> Mai roi nhom roi|ASK person=Mai
+27-1053|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ sinh nhật mỗi người 150 nghìn >> mọi người đóng đủ rồi >> chi 100k thue san|FUND_EXPENSE label=thuê sân amount=100000
+27-1054|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ lớp mỗi người 100k >> mọi người đóng đủ rồi >> lay quy 35k thue xe|FUND_EXPENSE label=thuê xe amount=35000
+27-1055|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 100k >> mọi người đóng đủ rồi >> còn bao nhiêu|FUND_QUERY field=balance
+27-1056|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ lớp mỗi người 200k >> mọi người đóng đủ rồi >> chi nhg j r|FUND_QUERY field=expenses
+27-1057|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> mọi người đóng đủ rồi >> chi 70k thuê xe >> à 100k|FUND_EXPENSE_EDIT amount=100000
+27-1058|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> chi 25k in áo >> xóa khoản đó|ASK action=FUND_EXPENSE_DELETE
+27-1059|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ phòng mỗi người 500k >> mọi người đóng đủ rồi >> Sơn ứng trước 70k đặt bánh|FUND_ADVANCE person=Sơn amount=70000
+27-1060|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> hoan cho Yen di|FUND_REFUND person=Yến
+27-1061|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 200k >> mọi người đóng đủ rồi >> thiếu tiền rồi, thu thêm 100k|FUND_SET extra=100000
+27-1062|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> mọi người đóng đủ rồi >> chia lại phần dư|FUND_SPLIT_REST
+27-1063|Chi quỹ|tự soạn|mở|viết tắt|[nhóm] quỹ lớp mỗi người 200k >> mọi người đóng đủ rồi >> xuất bảng cho mọi ng xem|EXPORT kind=fund
+27-1064|Chi quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ lớp mỗi người 500k >> mọi người đóng đủ rồi >> [Minh] cho em xem lịch sử sửa|FUND_HISTORY
+27-1065|Chi quỹ|tự soạn|cất riêng|chuẩn|[nhóm] quỹ lớp mỗi người 200k >> mọi người đóng đủ rồi >> [Sơn] chi 100k thuê sân|ASK reason=treasurer_only
+27-1066|Chi quỹ|tự soạn|mở|không dấu|[nhóm] quỹ đá bóng mỗi người 150 nghìn >> mọi người đóng đủ rồi >> dong quy, xong roi|FUND_CLOSE
+27-1067|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 200k >> [Hoa] đóng cửa chưa đó|NONE
+27-1068|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> [Trang] quỹ thời gian ít quá|NONE
+27-1069|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đi chơi mỗi người 200k >> [Sơn] mai mấy giờ đá|NONE
+27-1070|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 50k >> [Nam] mới mua giày 50k|NONE
+27-1071|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ đá bóng mỗi người 500k >> giao Quân in áo hạn 5/1|TASK_ASSIGN person=Quân due=2027-01-05
+27-1072|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] quỹ sinh nhật mỗi người 200k >> [Ngọc] thu qua dong toi|NONE
+27-1073|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] quỹ công ty mỗi người 200k >> [Sơn] đóng phim hay ghê|NONE
+27-1074|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] quỹ phòng mỗi người 200k >> [Dũng] ai ranh qua cho em voi|NONE
+27-1075|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ sinh nhật mỗi người 500k >> hạn thứ 6|FUND_SET due=2026-12-18
+27-1076|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] quỹ từ thiện mỗi người 50k >> Ngọc giữ tiền|FUND_SET treasurer=Ngọc
+27-1077|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ công ty 500k >> Sơn với Hạnh miễn đóng|FUND_EXEMPT person=Sơn,Hạnh
+27-1078|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ phòng 50k >> à 100k thôi|FUND_SET amount=100000
+27-1079|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ công ty 50k >> Khoa đóng nửa thôi|FUND_SET person=Khoa ratio=half
+27-1080|Lập quỹ|tự soạn|mở|viết tắt|[nhóm] tạo quỹ công ty 100k >> thu hàng thg|FUND_SET repeat=monthly
+27-1081|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] tạo quỹ phòng 500k >> gửi mã QR cho mọi người|QR_CREATE target=fund
+27-1082|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ đi chơi 200k >> nhắc trước hạn 1 ngày|FUND_SET remind_before=1
+27-1083|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] lập quỹ đá bóng, đóng 150 nghìn một người >> [Yến] ủa nhiều vậy|NONE
+27-1084|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ lớp 200k >> hủy quỹ này|ASK action=FUND_CANCEL
+27-1085|Lập quỹ|tự soạn|mở|chuẩn|[nhóm] tạo quỹ sinh nhật 200k >> đổi tên thành quỹ phòng|FUND_SET name=quỹ phòng
+27-1086|Lập quỹ|tự soạn|cất riêng|chuẩn|[nhóm] lập quỹ đi chơi, đóng 50k một người >> [Khoa] em đóng sau được không|NONE
+27-1087|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ đi chơi 100k/người >> ê Sơn đóng rồi|FUND_PAID person=Sơn amount=100000
+27-1088|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 200k/người >> Minh, Bình đóng rồi|FUND_PAID person=Minh,Bình amount=200000
+27-1089|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 50k/người >> Phong đưa 30 ngàn nghen|FUND_PAID person=Phong amount=30000
+27-1090|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ đi chơi 150 nghìn/người >> [Minh] em chuyển rồi ạ|FUND_CLAIM person=Minh
+27-1091|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] thu quỹ lớp 100k/người >> [Yến] em chuyển rồi ạ >> ok nhận được|FUND_PAID person=Yến amount=100000
+27-1092|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ đi chơi 50k/người >> [Mai] bot ơi em chuyển rồi ạ >> chưa thấy|FUND_CLAIM_REJECT person=Mai
+27-1093|Đóng tiền|tự soạn|cất riêng|chuẩn|[nhóm] quỹ đá bóng 50k một người hạn thứ 6 >> ai chưa đóng|FUND_QUERY field=unpaid
+27-1094|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ từ thiện 200k/người >> nhắc mấy người chưa đóng|FUND_REMIND
+27-1095|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ lớp 100k/người >> Quân đóng rồi >> nhầm, Thảo|FUND_PAID person=Thảo amount=100000
+27-1096|Đóng tiền|tự soạn|mở|chuẩn|[nhóm] thu quỹ phòng 200k/người >> Linh đóng dư, trả lại 50k|FUND_REFUND person=Linh amount=50000
+27-1097|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ từ thiện 200k/người >> ừm được bao nhiêu rồi|FUND_QUERY field=collected
+27-1098|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ sinh nhật 150 nghìn/người >> ê mọi người đóng đủ rồi|FUND_PAID person=all
+27-1099|Đóng tiền|tự soạn|cất riêng|thêm từ đệm|[nhóm] thu quỹ đi chơi 500k/người >> [Lan] ê mình đóng cho cả Vy|FUND_CLAIM person=Lan,Vy
+27-1100|Đóng tiền|tự soạn|mở|thêm từ đệm|[nhóm] thu quỹ lớp 50k/người >> ờ Trang rời nhóm rồi|ASK person=Trang

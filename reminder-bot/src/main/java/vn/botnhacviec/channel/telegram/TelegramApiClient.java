@@ -8,6 +8,8 @@ import org.springframework.web.client.RestClientException;
 import vn.botnhacviec.channel.telegram.TelegramDtos.TgResponse;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.TelegramDtos.User;
+import vn.botnhacviec.channel.telegram.constants.TelegramApiClientMessages;
+import vn.botnhacviec.channel.telegram.constants.TelegramApiClientPatterns;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -71,19 +73,17 @@ public class TelegramApiClient {
         });
     }
 
-    // Giữ loại tệp cùng file_id để gửi lại bằng đúng phương thức Telegram.
-    static final String DOCUMENT = "document:";
 
     /** Tải file người dùng gửi (bot tải được tối đa 20 MB). */
     public byte[] downloadFile(String fileId) {
-        if (fileId.startsWith(DOCUMENT)) fileId = fileId.substring(DOCUMENT.length());
+        if (fileId.startsWith(TelegramApiClientPatterns.DOCUMENT)) fileId = fileId.substring(TelegramApiClientPatterns.DOCUMENT.length());
         TelegramDtos.TgFile f = call("getFile", Map.of("file_id", fileId),
                 new ParameterizedTypeReference<TgResponse<TelegramDtos.TgFile>>() {
                 });
         if (f != null && f.fileSize() != null && f.fileSize() > 10_485_760L)
-            throw new TelegramApiException(413,"Ảnh vượt 10 MiB",null,false);
+            throw new TelegramApiException(413,TelegramApiClientMessages.ANH_VUOT_10_MIB,null,false);
         if (f == null || f.filePath() == null) {
-            throw new TelegramApiException(0, "Telegram không trả đường dẫn file", null, false);
+            throw new TelegramApiException(0, TelegramApiClientMessages.TELEGRAM_KHONG_TRA_DUONG_DAN, null, false);
         }
         try {
             byte[] data = files.get().uri("/" + f.filePath()).exchange((request,response) -> {
@@ -92,7 +92,7 @@ public class TelegramApiClient {
                 return body.length > 10_485_760 ? null : body;
             });
             if (data == null) {
-                throw new TelegramApiException(0, "File rỗng", null, true);
+                throw new TelegramApiException(0, TelegramApiClientMessages.FILE_RONG, null, true);
             }
             return data;
         } catch (RestClientException e) {
@@ -105,8 +105,8 @@ public class TelegramApiClient {
         Map<String, Object> body = new LinkedHashMap<>();
         if (keyboard != null) body.put("reply_markup", keyboard);
         body.put("chat_id", chatId(chatId));
-        boolean document = fileId.startsWith(DOCUMENT);
-        if (document) body.put("document", fileId.substring(DOCUMENT.length()));
+        boolean document = fileId.startsWith(TelegramApiClientPatterns.DOCUMENT);
+        if (document) body.put("document", fileId.substring(TelegramApiClientPatterns.DOCUMENT.length()));
         else body.put("photo", fileId);
         if (caption != null) {
             body.put("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
@@ -117,21 +117,37 @@ public class TelegramApiClient {
 
     /** Tải ảnh lên từ bộ nhớ (dùng khi file_id không còn dùng được). */
     public void uploadPhoto(String chatId, byte[] image, String caption, Map<String, Object> keyboard) {
-        org.springframework.util.LinkedMultiValueMap<String, Object> form = new org.springframework.util.LinkedMultiValueMap<>();
+        var form = new org.springframework.util.LinkedMultiValueMap<String, Object>();
         form.add("chat_id", chatId);
         if (keyboard != null) form.add("reply_markup", JSON.writeValueAsString(keyboard));
         if (caption != null) {
             form.add("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
         }
-        form.add("photo", new org.springframework.core.io.ByteArrayResource(image) {
+        form.add("photo", file(image, "photo.jpg"));
+        upload("/sendPhoto", form);
+    }
+
+    /** Gửi tin thoại, dữ liệu là OGG mã hóa Opus. */
+    public void uploadVoice(String chatId, byte[] ogg) {
+        var form = new org.springframework.util.LinkedMultiValueMap<String, Object>();
+        form.add("chat_id", chatId);
+        form.add("voice", file(ogg, "voice.ogg"));
+        upload("/sendVoice", form);
+    }
+
+    private static org.springframework.core.io.Resource file(byte[] data, String name) {
+        return new org.springframework.core.io.ByteArrayResource(data) {
             @Override
             public String getFilename() {
-                return "photo.jpg";
+                return name;
             }
-        });
+        };
+    }
+
+    private void upload(String method, org.springframework.util.MultiValueMap<String, Object> form) {
         TgResponse<Object> r;
         try {
-            r = rest.post().uri("/sendPhoto").contentType(MediaType.MULTIPART_FORM_DATA).body(form)
+            r = rest.post().uri(method).contentType(MediaType.MULTIPART_FORM_DATA).body(form)
                     .exchange((req, res) -> res.bodyTo(new ParameterizedTypeReference<TgResponse<Object>>() {
                     }));
         } catch (RestClientException e) {
@@ -139,7 +155,7 @@ public class TelegramApiClient {
         }
         if (r == null || !r.ok()) {
             throw new TelegramApiException(r == null || r.errorCode() == null ? 0 : r.errorCode(),
-                    r == null ? "phản hồi rỗng" : hideToken(String.valueOf(r.description())), null, r == null);
+                    r == null ? TelegramApiClientMessages.PHAN_HOI_RONG : hideToken(String.valueOf(r.description())), null, r == null);
         }
     }
 
@@ -156,6 +172,17 @@ public class TelegramApiClient {
     }
 
     /** Sửa nội dung tin; không gửi reply_markup nghĩa là gỡ hết nút. */
+    /** Thay cả nội dung và hàng nút của một tin đã gửi. */
+    public void editMessage(String chatId, String messageId, String text, Map<String, Object> keyboard) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("chat_id", chatId(chatId));
+        body.put("message_id", Long.parseLong(messageId));
+        body.put("text", text);
+        if (keyboard != null) body.put("reply_markup", keyboard);
+        call("editMessageText", body, new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
     public void editMessageText(String chatId, String messageId, String text) {
         call("editMessageText", Map.of("chat_id", chatId(chatId), "message_id", Long.parseLong(messageId), "text", text),
                 new ParameterizedTypeReference<TgResponse<Object>>() {
@@ -204,7 +231,7 @@ public class TelegramApiClient {
             throw new TelegramApiException(0, hideToken(String.valueOf(e.getMessage())), null, true);
         }
         if (r == null) {
-            throw new TelegramApiException(0, "Phản hồi rỗng từ " + method, null, true);
+            throw new TelegramApiException(0, TelegramApiClientMessages.PHAN_HOI_RONG_TU.formatted(method), null, true);
         }
         if (!r.ok()) {
             Integer retry = r.parameters() == null ? null : r.parameters().retryAfter();

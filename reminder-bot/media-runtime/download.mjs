@@ -1,40 +1,41 @@
-import {execFile} from 'node:child_process'
-import {promisify} from 'node:util'
-import {readFile,writeFile,mkdir,rename,unlink} from 'node:fs/promises'
+// Tải mô hình nhận giọng nói viet-asr (Apache-2.0) đúng một phiên bản đã kiểm mã. Chạy khi cài đặt, không chạy lúc nhận tin.
+import {writeFile,readFile,mkdir} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const root='models/whisper-tiny/'
-const base='https://huggingface.co/onnx-community/whisper-tiny/resolve/ff4177021cc41f7db950912b73ea4fdf7d01d8e7/'
-const run=promisify(execFile)
-const curl=async(args)=>run('curl',['-fsSL','--retry','2','--max-time','180',...args],{windowsHide:true})
-await mkdir(root+'onnx',{recursive:true})
-for(const file of ['config.json','generation_config.json','preprocessor_config.json','tokenizer_config.json','tokenizer.json']){
- await curl([base+file,'-o',root+file+'.tmp'])
- JSON.parse(await readFile(root+file+'.tmp','utf8'))
- await rename(root+file+'.tmp',root+file)
-}
-const parts=[
- ['encoder_model',10124990,'2af4a414ca47aa30f61246017e5fe82b0a8d229281d1255ba666a2a7f6b84d19'],
- ['decoder_model_merged',30719241,'25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3']
+const root='models/viet-asr/'
+const base='https://huggingface.co/dangvansam/viet-asr/resolve/fe418359e096585707032c023cb4c0b0ff67f43e/int8/'
+const files=[
+ ['tokens.txt',106912,'bcf511255ff5a63c6572885accac84265203fba0be304b7243cb912c3975d1e4'],
+ ['decoder.int8.onnx',4478997,'7158b5a057fc56a03df5a95ebc5307d5a58bd67c3180b80c4068056104a9d41c'],
+ ['joiner.int8.onnx',4228494,'857ed7495ac0d7b109fe881a45ed56e0b54de279adc35c9364bfc721358f599a'],
+ ['encoder.int8.onnx',72828389,'571b7801b887b1ec65630ef3adcf6c3fed610ccdaf4b8c4f8af9d2bbe558331d']
 ]
-for(const [name,size,hash] of parts){
- const filename='onnx/'+name+'_quantized.onnx'
- const block=1024*1024, data=Buffer.alloc(size)
- let offset=0
- async function worker(){
-   while(offset<size){
-     const start=offset;offset+=block
-     const end=Math.min(start+block,size)-1
-     const tmp=root+filename+'.part'+start
-     await curl(['--range',start+'-'+end,base+filename,'-o',tmp])
-     const chunk=await readFile(tmp)
-     if(chunk.length!==end-start+1)throw Error('Invalid range '+start+' '+chunk.length)
-     chunk.copy(data,start);await unlink(tmp)
-   }
+const sha=data=>createHash('sha256').update(data).digest('hex')
+async function part(url,start,end){
+ for(let attempt=1;;attempt++){
+  try{
+   const res=await fetch(url,{headers:{range:'bytes='+start+'-'+end},signal:AbortSignal.timeout(60000)})
+   if(!res.ok)throw Error('HTTP '+res.status)
+   const chunk=Buffer.from(await res.arrayBuffer())
+   if(chunk.length!==end-start+1)throw Error('Invalid range '+start+' '+chunk.length)
+   return chunk
+  }catch(e){if(attempt===6)throw e}
  }
- await Promise.all(Array.from({length:6},worker))
- if(createHash('sha256').update(data).digest('hex')!==hash) throw Error('Checksum mismatch')
- await writeFile(root+filename,data)
- console.log('Verified '+filename)
+}
+await mkdir(root,{recursive:true})
+for(const [name,size,hash] of files){
+ const had=await readFile(root+name).catch(()=>null)
+ if(had&&sha(had)===hash){console.log('Ready '+name);continue}
+ const block=1024*1024,data=Buffer.alloc(size)
+ let offset=0
+ await Promise.all(Array.from({length:6},async()=>{
+  while(offset<size){
+   const start=offset;offset+=block
+   ;(await part(base+name,start,Math.min(start+block,size)-1)).copy(data,start)
+  }
+ }))
+ if(sha(data)!==hash)throw Error('Checksum mismatch '+name)
+ await writeFile(root+name,data)
+ console.log('Verified '+name)
 }

@@ -7,6 +7,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import vn.botnhacviec.channel.zalo.constants.ZaloApiClientMessages;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -25,6 +26,7 @@ public class ZaloApiClient {
 
     private final RestClient api;
     private final RestClient oauth;
+    private final RestClient files;
     private final String appId;
     private final String appSecret;
 
@@ -33,10 +35,11 @@ public class ZaloApiClient {
     }
 
     /** Dùng trong test: giữ nguyên request factory của builder (vd MockRestServiceServer). */
-    ZaloApiClient(RestClient.Builder builder, String apiUrl, String oauthUrl, String appId, String appSecret,
+    public ZaloApiClient(RestClient.Builder builder, String apiUrl, String oauthUrl, String appId, String appSecret,
                   boolean ignored) {
         this.api = builder.clone().baseUrl(apiUrl).build();
         this.oauth = builder.clone().baseUrl(oauthUrl).build();
+        this.files = builder.clone().build();
         this.appId = appId;
         this.appSecret = appSecret;
     }
@@ -46,6 +49,35 @@ public class ZaloApiClient {
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
         factory.setReadTimeout(Duration.ofSeconds(20));
         return builder.clone().requestFactory(factory);
+    }
+
+    public static final int MAX_IMAGE = 10_485_760;
+
+    /** Chỉ tải từ máy chủ ảnh của Zalo, để địa chỉ lạ không khiến máy chủ gọi ra ngoài. */
+    public static boolean trustedImageUrl(String url) {
+        try {
+            var uri = java.net.URI.create(url);
+            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(java.util.Locale.ROOT);
+            boolean scheme = "https".equals(uri.getScheme()) || "http".equals(uri.getScheme());
+            return scheme && uri.getUserInfo() == null && (host.equals("zdn.vn") || host.endsWith(".zdn.vn")
+                    || host.equals("zalo.me") || host.endsWith(".zalo.me"));
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    /** Tải ảnh người dùng gửi. Trả về null nếu địa chỉ lạ, lỗi mạng hoặc ảnh lớn hơn 10 MiB. */
+    public byte[] downloadImage(String url) {
+        if (url == null || !trustedImageUrl(url)) return null;
+        try {
+            return files.get().uri(java.net.URI.create(url)).exchange((req, res) -> {
+                if (!res.getStatusCode().is2xxSuccessful()) return null;
+                byte[] body = res.getBody().readNBytes(MAX_IMAGE + 1);
+                return body.length > MAX_IMAGE ? null : body;
+            });
+        } catch (RestClientException e) {
+            return null;
+        }
     }
 
     public record TokenResponse(String accessToken, String refreshToken, long expiresInSeconds) {
@@ -65,11 +97,11 @@ public class ZaloApiClient {
                     .body(body)
                     .exchange((req, res) -> res.bodyTo(MAP));
         } catch (RestClientException e) {
-            throw new ZaloApiException(0, "Lỗi mạng: " + e.getMessage(), true);
+            throw new ZaloApiException(0, ZaloApiClientMessages.LOI_MANG.formatted(e.getMessage()), true);
         }
         int code = errorCode(r);
         if (code != 0) {
-            throw new ZaloApiException(code, String.valueOf(r == null ? "phản hồi rỗng" : r.get("message")), false);
+            throw new ZaloApiException(code, String.valueOf(r == null ? ZaloApiClientMessages.PHAN_HOI_RONG : r.get("message")), false);
         }
     }
 
@@ -100,11 +132,11 @@ public class ZaloApiClient {
                     .body(form)
                     .exchange((req, res) -> res.bodyTo(MAP));
         } catch (RestClientException e) {
-            throw new ZaloApiException(0, "Lỗi mạng khi lấy token: " + e.getMessage(), true);
+            throw new ZaloApiException(0, ZaloApiClientMessages.LOI_MANG_KHI_LAY_TOKEN.formatted(e.getMessage()), true);
         }
         if (r == null || r.get("access_token") == null) {
-            Object desc = r == null ? "phản hồi rỗng" : r.getOrDefault("error_description", r.get("error_name"));
-            throw new ZaloApiException(errorCode(r), "Không lấy được token: " + desc, false);
+            Object desc = r == null ? ZaloApiClientMessages.PHAN_HOI_RONG : r.getOrDefault("error_description", r.get("error_name"));
+            throw new ZaloApiException(errorCode(r), ZaloApiClientMessages.KHONG_LAY_DUOC_TOKEN.formatted(desc), false);
         }
         long expires = Long.parseLong(String.valueOf(r.getOrDefault("expires_in", "3600")));
         Object refresh = r.get("refresh_token");

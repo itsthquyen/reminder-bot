@@ -1,0 +1,1102 @@
+# 16 · Cân nặng, huyết áp, nước uống. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+16-0001|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 70 kg >> Tôi hay uống nước lạnh.|NONE
+16-0002|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 lít nước >> phải điều trị tiếp tục ví dụ như là về những cái bài tập ví dụ như những cái hỗ trợ về điều trị|NONE
+16-0003|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Tom nói là anh ấy không buồn ngủ.|NONE
+16-0004|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 2 cốc nước >> bệnh là ở cái vùng cột sống cổ tuy nhiên nếu là cái bệnh lý của hội chứng ống cổ tay thì cái việc điều trị của chúng|NONE
+16-0005|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 500ml nước >> Tôi nghỉ tôi sẽ đi ngủ|NONE
+16-0006|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 3 ly nước >> thường được do đó thì dù không không chữa lành bệnh nhưng mà phẫu thuật kích thích|NONE
+16-0007|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> Tôi đã đến bệnh viện để hỏi thăm sức khỏe của ông ấy.|NONE
+16-0008|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 70 kg >> và cái căn nguyên cơ chế bệnh sinh của mình đó chính là những cái mảng xơ vữa bác ạ và rất tốt ở|NONE
+16-0009|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 500ml nước >> Tom thích bơi.|NONE
+16-0010|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 52.5kg >> bây giờ bác sĩ cũng cho lời khuyên giùm là nên dùng sản phẩm là nó hợp với cái cái bệnh của tôi bác sĩ dạ vâng|NONE
+16-0011|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 3 ly nước >> Tom đã ném điện thoại của Mary vào bể bơi.|NONE
+16-0012|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 59.8 kg >> nhận thấy rằng là có một cái hoạt chất nó có cái tác dụng mà chống viêm giảm đau chính là để để phát huy|NONE
+16-0013|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 120/80 >> Tom nói với Mary là cô ấy không nên bơi.|NONE
+16-0014|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 ly nước >> não sâu hay không thì đòi hỏi bác sĩ về bệnh parkinson phải đánh giá đầy đủ để mà|NONE
+16-0015|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Anh ấy có lẽ đã ngủ quên.|NONE
+16-0016|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> tim thì là nó dẫn đến tình trạng như là hồi hộp trống ngực này nhịp tim nhanh này hoặc là đau tức ngực này ở chân tay|NONE
+16-0017|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|cân nặng 65kg >> Em bé đang ngủ|NONE
+16-0018|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> sau một thời gian theo dõi và điều trị thì cái diễn tiến nó thay đổi và nó lại là một cái bệnh khác giống như là|NONE
+16-0019|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Anh ấy ngáy to khi đang ngủ.|NONE
+16-0020|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 59.8 kg >> não sâu và để giúp cho tất cả chúng ta có thể hiểu rõ hơn về những lưu ý cho người bệnh khi áp dụng các phương|NONE
+16-0021|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 59.8 kg >> Ông ấy tăng cân rồi.|NONE
+16-0022|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> cho người bệnh đấy là gì ạ chúng ta phải làm sao để làm giảm thiểu tối đa những cái tác động của cái|NONE
+16-0023|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 145/95 >> Cô ấy ngủ rồi.|NONE
+16-0024|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 lít nước >> này chúng ta sẽ tập trung cụ thể vào vi khuẩn chúng chiếm phần lớn lượng vi sinh trong ruột của bạn cùng với nấm men|NONE
+16-0025|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 2 cốc nước >> Mọi người đều đang ngủ.|NONE
+16-0026|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 135/85 >> trong chế độ ăn để giúp cho bệnh nhân có thể là bù lại cái lượng năng lượng|NONE
+16-0027|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Tôi đã đề nghị rằng anh ấy nên tập thể dục nhiều hơn.|NONE
+16-0028|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 52.5 kg >> một cái giải pháp một cái thứ sản phẩm nào đó mà nó hỗ trợ cho hai căn bệnh của mình|NONE
+16-0029|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> Tom đã quá mệt mỏi với công việc.|NONE
+16-0030|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 59.8 kg >> cơ thể chống lại bệnh tật và những gì cơ thể cần để nó được khỏe mạnh điều|NONE
+16-0031|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 128/82 >> Tôi dạo này lên cân.|NONE
+16-0032|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 145/95 >> trạng của người bệnh đó là nó sẽ dễ dàng xấu đi kể cả thể chất kể cả tinh thần|NONE
+16-0033|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 59.8 kg >> Tôi không thích ăn đồ ăn nhanh, vì nó có nhiều thứ không tốt cho sức khỏe.|NONE
+16-0034|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> đến tim mạch giải pháp giảm xơ vữa động mạch ổn định được huyết áp giảm đau đầu chóng mặt mất ngủ tê bì chân tay ở những|NONE
+16-0035|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|cân nặng 70kg >> Em bé vẫn đang ngủ.|NONE
+16-0036|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 135/85 >> thi thì mình phải tập trung giữ mình thôi mình coi những lời mà người ta nói giống như gió thoảng qua bay đi mình|NONE
+16-0037|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 1 lít nước >> Anh ấy trả lời rằng anh ấy có thể bơi tốt.|NONE
+16-0038|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 59.8 kg >> đặc biệt là nội thần kinh nội về bệnh parkinson và rối loạn vận động cũng sẽ hỗ trợ rất nhiều trong khi việc mà làm|NONE
+16-0039|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 1 lít nước >> Tôi đang bơi trong đại dương.|NONE
+16-0040|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> có fanpage của bệnh viện y dược thành phố hồ chí minh và cả fanpage của cetaphil việt nam à bởi vì|NONE
+16-0041|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Tom đã thấm mệt vì đi bộ.|NONE
+16-0042|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 135/85 >> phòng cũng là hỗ trợ các bệnh lý của chúng ta như thế nào đấy là điều mà tôi|NONE
+16-0043|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> Tom đã rất mệt mỏi.|NONE
+16-0044|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 500ml nước >> kể một số các cái bệnh lý đi kèm ví dụ cái viêm da tiết bã nhờn trên da tăng tiết|NONE
+16-0045|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 3 ly nước >> Tôi cần một ít thuốc vì tôi bị đau đầu.|NONE
+16-0046|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 65kg >> nó có lành mạnh và chiếm đa số là cái gọi là vi khuẩn có lợi thân thiện không hay nó bị bệnh mà bị áp đảo|NONE
+16-0047|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Anh ấy có cánh tay rất khỏe.|NONE
+16-0048|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> không biết là bác còn có cái bệnh gì khác không ạ tiểu đường huyết áp|NONE
+16-0049|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> Tôi đau chân phải.|NONE
+16-0050|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 2 cốc nước >> cái cổ tay cổ tay cổ tay bên trái cũng khi mình giơ lên thì nó đau ngay cổ tay mà|NONE
+16-0051|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> Họ chắc chắn đã ngủ trên sàn nhà.|NONE
+16-0052|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 128/82 >> các cái bác sĩ mà chuyên khoa về bệnh xương khớp để theo dõi sát này điều trị sát này điều chỉnh sát và tư vấn sát sao|NONE
+16-0053|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> Tôi bị đau ở chỗ này.|NONE
+16-0054|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 52.5kg >> à một số những lời khuyên tâm lý giúp cho bệnh nhân trong cái đối mặt với sự|NONE
+16-0055|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> Tôi cần một cái màn ngủ.|NONE
+16-0056|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> như thế nào ạ như tôi đã nói thì chúng ta biết bệnh parkinson là bệnh thoái hóa|NONE
+16-0057|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 65 kg >> Tôi muốn tập thể dục một chút.|NONE
+16-0058|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 135/85 >> luôn bên cạnh đó thì cái việc mà điều trị bệnh lý đái tháo đường ở ở bệnh nhân|NONE
+16-0059|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 500ml nước >> Tôi không mệt nhiều lắm.|NONE
+16-0060|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 59.8 kg >> sau thì chúng ta phải hiểu được thứ nhất là không thể chữa lành bệnh được thứ hai là phẫu thuật|NONE
+16-0061|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Anh ấy đặt chuông đồng hồ báo thức trước khi đi ngủ.|NONE
+16-0062|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> bác sĩ có thể là điều trị rất nhiều các bệnh nhân cúm a mà nặng ở ở khu vực phía bắc|NONE
+16-0063|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 81kg >> Bố tôi bơi rất giỏi.|NONE
+16-0064|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 52.5kg >> nhất là cân bằng cân bằng và cân bằng giúp cho bệnh nhân kiểm soát những tác|NONE
+16-0065|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 120/80 >> Tôi có thể bơi ngang ngửa với anh tôi.|NONE
+16-0066|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 135/85 >> nguyên nhân cơ chế bệnh sinh của bệnh đó chính là nó tác động vào cái mảng xơ vữa nên là chính vì vậy mà nó|NONE
+16-0067|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 65 kg >> Chúng ta mệt mỏi.|NONE
+16-0068|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 145/95 >> ức chế các cái kết tập tiểu cầu này nó giúp cho tăng cường cái lưu lượng các cái chức năng tâm trương ở trên bệnh nhân|NONE
+16-0069|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|sáng nay đo huyết áp 145/95 >> Tôi không quá mệt.|NONE
+16-0070|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 59.8kg >> bệnh từ đó giúp cho người bệnh parkinson có chất lượng sống tốt hơn trong đó có phương pháp điều trị kích thích|NONE
+16-0071|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 128/82 >> Tom có thể bơi nhanh hơn bất cứ ai mà tôi biết.|NONE
+16-0072|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|huyết áp 120/80 >> người phát hiện ra bệnh tật hệ thống hoặc hệ thống con được phát hiện ở đây|NONE
+16-0073|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> Anh ta đã ra biển để bơi.|NONE
+16-0074|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 145/95 >> tiến triển bệnh xuất hiện các dây ở đến giai đoạn ba và có các biến chứng như vận|NONE
+16-0075|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 500ml nước >> Bà ấy đã hạ sinh một em bé khỏe mạnh.|NONE
+16-0076|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 48 kg >> tập luyện gì là chúng ta không nên đi bộ nhiều không nên giày nhiều mà chúng ta nên tập ví dụ như là tập những cái biện|NONE
+16-0077|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 3 ly nước >> Nó ra biển để bơi.|NONE
+16-0078|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 145/95 >> tích che phủ lỗ chân lông trên bề mặt da của bạn do đó nên bạn sẽ thấy là da của bạn ngủ dậy rất là nặng mặt đổ dầu|NONE
+16-0079|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Mẹ tôi đang giảm cân bằng chuối.|NONE
+16-0080|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 128/82 >> mắt chóng mặt rồi tim đau tức ngực tê bì chân tay và khi mình sử dụng lâu dài thì sẽ giúp cho hỗ trợ trong|NONE
+16-0081|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 65kg >> Tôi gần đây đang lên cân.|NONE
+16-0082|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> cái máy xong bệnh nhân sẽ quay trở lại giống như là đại khái là giai đoạn quá độ vậy đó|NONE
+16-0083|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 135/85 >> Chúng tôi thích đi bơi.|NONE
+16-0084|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> tim có nghĩa là sẽ có đau ngực dữ dội kéo dài kèm nên những triệu chứng|NONE
+16-0085|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 1 lít nước >> Anh ấy đang cảm thấy mệt mỏi sau giờ học tiếng Đức.|NONE
+16-0086|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 145/95 >> cả bạn mặc dù có lẽ bạn quen với thực tế là một số vi khuẩn có thể gây bệnh và|NONE
+16-0087|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 135/85 >> Tôi rất mệt mỏi với việc đọc sách.|NONE
+16-0088|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 120/80 >> tháng nó mới ổn định được gì là thành ra là tôi muốn hỏi bác sĩ là cái kết luận đó có đúng hay không và như cái bệnh|NONE
+16-0089|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 3 ly nước >> Họ không bơi ở sông.|NONE
+16-0090|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> nhiều đôi khi có một số bạn cũng như biết không chia sẻ là em ngủ dậy là coi như mặt em như một chảo dầu|NONE
+16-0091|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 128/82 >> Con mèo trong hộp đang ngủ.|NONE
+16-0092|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> từ nhỏ đi học nhiều khi cứ bị nhà hàng xóm bạn bè chê cười vì cái cân nặng của mình thì thành ra|NONE
+16-0093|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Tôi bị đau dạ dầy sau bữa ăn.|NONE
+16-0094|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 59.8 kg >> điều trị ngoại khoa của bệnh parkinson đó là cái đặt điện cực kích thích não sâu|NONE
+16-0095|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> Tom thường ngủ một ít sau bữa trưa.|NONE
+16-0096|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|cân nặng 81kg >> nó cũng cùng với tân dược hỗ trợ làm cho là gì huyết áp ổn định tốt hơn ngăn ngừa được vữa xơ động mạch cải thiện tuần|NONE
+16-0097|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|sáng nay đo huyết áp 120/80 >> Tom ngủ đến trưa.|NONE
+16-0098|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 lít nước >> thông qua phần hai của chương trình điều trị kích thích não sâu ở người bệnh parkinson|NONE
+16-0099|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Tom không muốn đi ngủ.|NONE
+16-0100|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 120/80 >> khoa học mới cũng tiết lộ rằng vi khuẩn xấu có thể thay đổi cách chúng ta cảm nhận cơn đau thật sự là những|NONE
+16-0101|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 48kg >> Cô ấy thơm vào má tôi và nói chúc ngủ ngon.|NONE
+16-0102|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 70 kg >> chúng ta côn trùng cũng đang bị mầm bệnh đe dọa chẳng hạn như vi khuẩn và nấm|NONE
+16-0103|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 52.5kg >> Tom sẽ ngủ ở đây.|NONE
+16-0104|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> không những là bệnh nhân càng hỗ trợ về tâm lý thì mình còn cần thiết phải được điều trị tốt hơn ngay cả khi mà tiến|NONE
+16-0105|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 81kg >> Tom có đọc ở đâu đó là người thấp cần phải ngủ nhiều hơn người cao.|NONE
+16-0106|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|sáng nay đo huyết áp 145/95 >> nhất là các biến chứng đi kèm thì cái việc điều trị phẫu thuật tỏ ra rất là có hiệu quả đối với những cái bệnh|NONE
+16-0107|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 135/85 >> Tôi đánh răng trước khi đi ngủ.|NONE
+16-0108|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|uống 1 lít nước >> thành phần đối với người huyết áp áp cao không nên ăn mặn không nên ăn những cái thức ăn nó có nhiều dầu mỡ này đặc biệt|NONE
+16-0109|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 70kg >> Tôi đã hết đau đầu.|NONE
+16-0110|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|cân nặng 81kg >> liệu pháp chuyên sâu nhưng hệ vi sinh bị rối loạn chức năng có thể là căn nguyên của chứng đau đầu khó chịu lo lắng|NONE
+16-0111|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Tom đang uống nước ép táo.|NONE
+16-0112|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 59.8kg >> này được cấy ghép ở dưới cùng da vùng ngực của bệnh nhân và sau đó mình sẽ điều|NONE
+16-0113|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> Tôi khỏe hơn rồi.|NONE
+16-0114|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|uống 500ml nước >> sự khác biệt trong vệ sinh có thể giải thích một phần các mô hình toàn cầu về tỷ lệ bệnh alzheimer sự phơi nhiễm với|NONE
+16-0115|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 1 lít nước >> Cô ấy chạy bộ mỗi ngày, sức khoẻ rất tốt.|NONE
+16-0116|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 2 cốc nước >> những người rất là trẻ cũng đã có thể là mắc cái bệnh cơ xương khớp rồi|NONE
+16-0117|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> Tom nói ấy tự làm đau lưng mình.|NONE
+16-0118|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> nếu mà sâu chúng ta không nhìn thấy nhưng mà chúng ta thấy là tức chân đau chân lạnh chân thậm chí là nề bàn chân à|NONE
+16-0119|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 81kg >> Tôi cũng đang cân nhắc việc đi Hàn Quốc.|NONE
+16-0120|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 2 cốc nước >> tỷ lệ tử vong chung giảm được ba mươi phần trăm đối với lại những các bệnh lý đái tháo đường đi kèm|NONE
+16-0121|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|cân nặng 65kg >> Tom có thể muốn cân nhắc về việc mua một cái máy trả lời tự động mới.|NONE
+16-0122|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 70kg >> lại không phải chỉ có mỗi thời tiết thì nó mới đau thì rõ ràng là trong cơ thể của chúng ta đã có vấn đề rồi|NONE
+16-0123|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 2 cốc nước >> Cô ấy ôm con vào lòng, sau đó để nó ngủ trên giường.|NONE
+16-0124|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> rào chắn vật lý chống lại những kẻ xâm nhập như các vi khuẩn có hại vi sinh vật gây bệnh các virus xấu và các ký|NONE
+16-0125|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 135/85 >> Con người uống nước.|NONE
+16-0126|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|cân nặng 65kg >> nói là bổ nhưng uống xong rồi thì cùng là bệnh nó nặng lên thế thì nó chỉ làm gì thế cho nên những cái tâm tư của bác ấy|NONE
+16-0127|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|huyết áp 145/95 >> Cái bể bơi mà chúng tôi bơi hôm qua có hình tròn.|NONE
+16-0128|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 lít nước >> như vậy thì cái quá trình lập chương trình kích thích não sâu sau mổ ở bệnh nhân|NONE
+16-0129|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 70 kg >> Tôi cho phép anh ta ngủ lại nhà tôi.|NONE
+16-0130|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 52.5kg >> người ta thích ăn đi thì có khi là nó sẽ ảnh hưởng lại tốt hơn làm cho cái cân nặng nó có thể giảm hơn là thì cái đó là|NONE
+16-0131|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> Anh ấy trông có vẻ khỏe mạnh.|NONE
+16-0132|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 70kg >> cho bác trong cái câu chuyện mà điều trị các cái bệnh gút vì sao bệnh gút nó sẽ gây ra phá hủy rất là|NONE
+16-0133|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|cân nặng 59.8kg >> Tôi mệt, nhưng tôi vẫn còn rất nhiều việc phải làm.|NONE
+16-0134|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 135/85 >> điều suy giảm bình thường chúng ta có thể đau đầu hoa mắt chóng mặt mất ngủ hay|NONE
+16-0135|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Con chim đang uống nước.|NONE
+16-0136|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> lợi ích của phẫu thuật kích thích não sâu ở người bệnh parkinson chúng ta|NONE
+16-0137|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|huyết áp 145/95 >> Họ đều đã mệt mỏi.|NONE
+16-0138|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|huyết áp 120/80 >> thứ hai là nó có thể có sẽ nhầm với một số bệnh lý khác vấn đề thứ ba là chúng|NONE
+16-0139|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 3 ly nước >> Em trai tôi vẫn đang ngủ.|NONE
+16-0140|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> thì cũng phải hỏi với bệnh nhân là là là là bản thân bác sĩ nhiều khi trong cái lúc mà chúng tôi hướng dẫn|NONE
+16-0141|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 59.8 kg >> Tom trông có vẻ mệt mỏi nhưng vui vẻ.|NONE
+16-0142|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 500ml nước >> ký sinh trùng thấp hơn cũng như ít đa dạng hơn về sinh vật đường ruột tỷ lệ lưu hành bệnh alzheimer đã tăng vọt ở|NONE
+16-0143|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 128/82 >> Anh ta có thể bơi nhanh hơn bất kì nam sinh nào trong lớp.|NONE
+16-0144|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 70kg >> triệu chứng về ngoài vận động như là người bệnh sa sút trí tuệ người bệnh trầm|NONE
+16-0145|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 70kg >> Tom đã ngủ dưới sàn.|NONE
+16-0146|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> có bệnh lý về hen những người bệnh lý về bệnh phổi tắc nghẽn mãn tính này những bệnh xơ gan này tiểu đường này|NONE
+16-0147|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 81kg >> Cô ấy đã sinh ra một em bé khỏe mạnh.|NONE
+16-0148|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> giúp giảm bớt các triệu chứng và cải thiện được chất lượng cuộc sống hàng ngày của người bệnh vậy cụ thể thì|NONE
+16-0149|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|huyết áp 110/70 >> Mary tựa đầu vào vai Tom rồi ngay lập tức ngủ thiếp đi.|NONE
+16-0150|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 52.5kg >> một cái điều cần quan tâm lưu ý trong cái việc mà xử trí các bệnh nhân người thân của anh|NONE
+16-0151|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|cân nặng 59.8kg >> Nói về y học tôi khuyên bạn giảm cân.|NONE
+16-0152|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 81 kg >> bản thân chúng tôi khi mà khám bệnh thì cũng có nhận được những khách hàng những bệnh nhân|NONE
+16-0153|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 81kg >> Cô ấy chuẩn bị đi ngủ khi thì có ai đó gõ cửa.|NONE
+16-0154|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> một cái phẫu thuật người ta gọi là ít xâm lấn tức là có thể là bệnh nhân đa số là bệnh nhân sẽ được mổ tỉnh bằng|NONE
+16-0155|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 3 ly nước >> Anh ấy thích bơi lội.|NONE
+16-0156|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 70 kg >> à xin chào tất cả mọi người mình là bác sĩ phạm văn phúc là phó trưởng khoa hồi sức tích cực bệnh viện bệnh nhiệt|NONE
+16-0157|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> Tôi mệt nên tôi đi ngủ sớm.|NONE
+16-0158|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 59.8kg >> bệnh đậu mùa làm cho hoàng gia anh lo lắng đặc biệt cho sự an toàn của con cháu họ những người trong hoàng tộc đã|NONE
+16-0159|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 70kg >> Tôi sẽ ngủ ở đây tối nay.|NONE
+16-0160|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> hóa trị xạ trị thì sẽ khiến cho bệnh nhân gặp phải cái tình trạng là giảm cân|NONE
+16-0161|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 135/85 >> Cô ấy nhắm mắt lại và ngủ.|NONE
+16-0162|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 120/80 >> do những nguyên nhân khác và thứ tư người bệnh phải có phải vẫn còn|NONE
+16-0163|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 52.5 kg >> Tôi muốn trở thành vận động viên bơi lội.|NONE
+16-0164|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> có thể là hệ vi sinh vật phương tây bị rối loạn sinh học và là điều kiện khiến các cá thể dễ mắc nhiều loại bệnh|NONE
+16-0165|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 65 kg >> Tôi có lẽ đã ngủ ngon hơn vào ban đêm nếu các cánh cửa có khóa.|NONE
+16-0166|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 120/80 >> đoạn mà người ta ghi nhận trên cái nhóm người bệnh kích thích não sâu đó là những thay đổi về mặt cảm xúc là|NONE
+16-0167|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> Bố tôi biết bơi, nhưng mẹ tôi thì không.|NONE
+16-0168|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 ly nước >> ngày xưa cái đôi tay của mình và cái vai của mình nó đau đớn thế nào thì bây giờ nó|NONE
+16-0169|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 59.8kg >> Tôi đã học được rằng ta không nên phớt lờ cơn đau của chính mình.|NONE
+16-0170|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 128/82 >> thứ nhất là chúng ta cần phải khám các cái bệnh lý về cơ xương khớp xem là cái bệnh lý cột sống gì hoặc là bệnh lý|NONE
+16-0171|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 1 ly nước >> Tôi nghĩ là hôm nay Tom không bơi đâu.|NONE
+16-0172|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 48kg >> hòe hoa hoàng liên rồi lại l-carnitine fumarate cũng đã giúp cho mình cải thiện được cái cái tình trạng bệnh của mình|NONE
+16-0173|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> Mary gặp vấn đề về cân nặng.|NONE
+16-0174|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 65 kg >> nhiều vấn đề về hành vi mà thường xuyên vật lộn với việc học tập do thiếu khả năng tập trung khi trưởng thành cô bé sẽ|NONE
+16-0175|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> Con chó ngủ.|NONE
+16-0176|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> thì người bệnh sẽ được trở về giai đoạn hai giai đoạn một và như vậy nếu mà chúng|NONE
+16-0177|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 70kg >> Tôi bị đau mắt.|NONE
+16-0178|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 59.8kg >> sau đó một thời gian thì nó cũng có những các cái biểu hiện như là đau đầu chóng mặt|NONE
+16-0179|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 120/80 >> Tôi cần phải đi đến nha sĩ vì tôi bị đau răng.|NONE
+16-0180|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 48kg >> tác dụng của nó cụ thể như thế nào thứ nhất là nó ức chế cái sự ngưng tập tiểu cầu và từ đó nó dự phòng vấn|NONE
+16-0181|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 65 kg >> Tôi cần một ít thời gian cân nhắc để có quyết định.|NONE
+16-0182|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 70 kg >> những cái xơ vữa xơ vữa động mạch chi thì có thể bệnh nhân có cảm nhận như là các cái tê bì kiến bò châm chích bằng tay|NONE
+16-0183|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|sáng nay đo huyết áp 135/85 >> Tôi đáng lẽ nên uống trà gừng để đỡ đau bụng.|NONE
+16-0184|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 59.8kg >> không hề đau đớn một tí nào cho đến bây giờ thì mình coi rất là là sung|NONE
+16-0185|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> Tôi mệt lắm rồi, nên tối nay tôi không có động lực học đâu.|NONE
+16-0186|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 2 cốc nước >> lo lắng và trầm cảm tăng cường hệ miễn dịch và giảm bệnh tự miễn cải thiện các chứng|NONE
+16-0187|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|huyết áp 128/82 >> Tôi ngủ quá lâu.|NONE
+16-0188|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 lít nước >> mình tới và và đó là những cái việc mà những cái thông tin mà người bệnh nên|NONE
+16-0189|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|sáng nay đo huyết áp 110/70 >> Tôi hoàn toàn không mệt.|NONE
+16-0190|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 52.5 kg >> hai căn bệnh đó bác cả chỉ có điều thứ nhất là bác phải nên tái khá thường xuyên và|NONE
+16-0191|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 70 kg >> Tôi thấy mệt mỏi.|NONE
+16-0192|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> cho tất cả quý vị khán giả biết thêm về lợi ích mà người bệnh nhận được khi thực hiện giảm cân một cách hiệu quả|NONE
+16-0193|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> Tôi thường đi ngủ vào lúc chín giờ.|NONE
+16-0194|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 ly nước >> rằng là sau mười năm bắt đầu cái bệnh parkinson nó đã xuất hiện nhiều các cái tách biến chứng cũng như là các triệu|NONE
+16-0195|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|uống 1 ly nước >> Tôi mệt rã rời.|NONE
+16-0196|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 128/82 >> nhiên mà trong một thời gian dài nó sẽ dẫn đến những cái tình trạng xơ vữa mạch vì chúng ta biết là khi mà huyết áp tăng|NONE
+16-0197|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 2 cốc nước >> Tôi uống nước soda sau khi tắm.|NONE
+16-0198|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 70 kg >> dụ của bác là não thì nó sẽ gây ra rất nhiều triệu chứng khác nhau trong đó có người thì ví dụ như bác là mất ngủ là|NONE
+16-0199|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 1 ly nước >> Họ nói là hôm qua họ đã đi bơi.|NONE
+16-0200|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|uống 500ml nước >> vì khi mà đã xảy ra đột quỵ rồi thì cái việc điều chỉnh huyết áp phải thực hiện ở trong bệnh viện và tại vì nếu chúng ta|NONE
+16-0201|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|cân nặng 59.8kg >> Anh ấy đang ngủ.|NONE
+16-0202|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 52.5 kg >> khá nhiều vấn đề đúng không ạ cái thứ nhất ấy cũng là một cái tốt rằng là bác đã từng đi khám ở bệnh viện rồi các bác sĩ|NONE
+16-0203|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|huyết áp 145/95 >> Tom ném điện thoại của Mary vào hồ bơi.|NONE
+16-0204|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|uống 3 ly nước >> vậy lập chương trình sau phẫu thuật kích thích nào sâu là gì và người bệnh cần phải chuẩn bị những gì ạ chúng tôi|NONE
+16-0205|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> Em tốt hơn là ngủ sớm đi.|NONE
+16-0206|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 81kg >> các biến chứng của huyết áp ở tiểu đường là ức chế sự hình thành phát triển của mảng vữa|NONE
+16-0207|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 135/85 >> Tôi mừng khi thấy gần đây sếp rất khỏe mạnh.|NONE
+16-0208|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> có nhiều người rung nhĩ và khi mà chúng ta lớn tuổi như vậy thì những cái bệnh nền bệnh đồng mắc của rung nhĩ có thể là|NONE
+16-0209|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 135/85 >> Tôi cần một ít thời gian cân nhắc trước khi tôi quyết định.|NONE
+16-0210|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 59.8 kg >> một cách khác để quan sát mối liên hệ giữa lối sống phương tây sạch sẽ ít chất xơ và tỷ lệ mắc bệnh mãn tính là xem|NONE
+16-0211|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 48kg >> Chúng ta nên ngủ một chút.|NONE
+16-0212|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> cân nặng và những cái con số này cũng là những cái ngưỡng có ý nghĩa trong lâm sàng cũng như đây là những cái ngưỡng mà|NONE
+16-0213|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> Tom trông có vẻ hơi mệt.|NONE
+16-0214|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> về tư vấn dinh dưỡng về tập luyện thể lực về nội khoa cũng như là về phẫu thuật|NONE
+16-0215|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> Tôi đã không ngủ.|NONE
+16-0216|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|hôm nay cân được 59.8 kg >> là nó lại còn tốt cho sức khỏe của chúng ta nữa cho nên là nếu những ai bị huyết áp những ai bị đái tháo đường những ai|NONE
+16-0217|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 48kg >> Tom chả bao giờ đi ngủ trước nửa đêm.|NONE
+16-0218|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 81kg >> pin sạc đó thì người bệnh cũng như là gia đình người bệnh sẽ được hướng dẫn cũng|NONE
+16-0219|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|huyết áp 145/95 >> Tôi không bơi giỏi.|NONE
+16-0220|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 110/70 >> nhắc lại là ngày hôm nay chúng tôi sẽ tư vấn giúp cho quý vị và các bạn những ai đang gặp phải bệnh lý về tim mạch nè|NONE
+16-0221|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 135/85 >> Tôi tự hỏi, khi nào thì Tom mới định ngủ nhỉ.|NONE
+16-0222|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 81kg >> như là những cái dấu hiệu như là hồi hộp trống ngực hoặc là đau đầu hoa mắt chóng mặt ngủ kém của mình nữa đây có|NONE
+16-0223|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 2 cốc nước >> Tôi bị đau ngực.|NONE
+16-0224|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 81kg >> nó tác động vào cái căn nguyên của cái căn nguyên cơ chế bệnh sinh của bệnh|NONE
+16-0225|Ghi số đo|tatoeba:suc-khoe|cất riêng|câu thật|hôm nay cân được 52.5 kg >> Nó ngưng quét dọn, dựa vào cây chổi để nghỉ mệt.|NONE
+16-0226|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 110/70 >> chứng đau nửa đầu là một trong dẫn chứng rối loạn phổ biến nhất của hệ thần kinh gần một|NONE
+16-0227|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|uống 3 ly nước >> Tôi hơi bị đau ở đây.|NONE
+16-0228|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> khoa học này, tránh những cái lo lắng căng thẳng quá này rồi là ngủ nghỉ đúng giờ chế độ ăn uống thì ăn cân|NONE
+16-0229|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> Chúng tôi đã rất mệt mõi.|NONE
+16-0230|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 48 kg >> như là triệu chứng ngoài vận động người bệnh sẽ có biểu hiện của sa sút trí tuệ người bệnh sẽ có những biểu hiện của táo|NONE
+16-0231|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|cân nặng 48kg >> Tôi lẽ ra nên đi ngủ sớm.|NONE
+16-0232|Ghi số đo|vietmed:suc-khoe|cất riêng|câu thật|cân nặng 81kg >> họ có giữ được cái cân nặng được hay không và cái thứ năm đó thì mình là đánh giá những cái|NONE
+16-0233|Ghi số đo|tatoeba:suc-khoe|mở|câu thật|huyết áp 110/70 >> Tom nói rằng anh ta đã mệt.|NONE
+16-0234|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 1 lít nước >> rối loạn lo âu mất ngủ vân vân thì ngoài các điều trị các triệu chứng vận động theo từng giai đoạn thì chúng ta|NONE
+16-0235|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 3 ly nước >> cơ quan với vai trò đa dạng đối với sức khỏe và bệnh tật trong bài|NONE
+16-0236|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> mái mà tất cả những ai là bệnh nhân những ai là người tiêu dùng chúng ta phải|NONE
+16-0237|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 70 kg >> kiểm soát đường huyết cũng là thể trở nên rất là khó khăn và hơn so với lại những cái bệnh nhân mà|NONE
+16-0238|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 120/80 >> cố định khớp đặc hiệu với mầm bệnh hoặc tế bào nhiễm bệnh hay đúng hơn|NONE
+16-0239|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 81kg >> thường được nhận được từ người bệnh khi mà đến khám tại khoa bởi vì chúng ta thấy rằng|NONE
+16-0240|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 48kg >> như một tập hợp các gen trong đó mỗi gen mã hóa cho một protein thụ thể|NONE
+16-0241|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 65kg >> nếu mình có nguy cơ thì mình có cái máy đo huyết áp tại nhà là mình có thể theo dõi rất là thường xuyên còn đối với|NONE
+16-0242|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> chúng ta tăng lên một cách rõ rệt và khi mà tuổi thọ tăng lên như vậy đó thì những cái bệnh mà|NONE
+16-0243|Ghi số đo|vietmed:suc-khoe|mở|câu thật|huyết áp 135/85 >> đương nhiên là bệnh nhân sẽ phải nhịn ăn từ sáng hôm đó và bệnh nhân sẽ được|NONE
+16-0244|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 135/85 >> ngó hầu có thể giúp được các quý vị chúng ta bệnh lý về tim mạch bệnh lý thần kinh chúng ta có thêm một thứ vũ khí|NONE
+16-0245|Ghi số đo|vietmed:suc-khoe|mở|câu thật|cân nặng 59.8kg >> muốn đi mua sắm một cách quá mức ham muốn những cái hoạt động khác mà trước đây bệnh nhân đang bị ức chế bệnh nhân không|NONE
+16-0246|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 145/95 >> rõ ràng không phải là một sớm một chiều rồi bác có thể kết được nhiều bài tập này rồi là kết hợp trong cái thói quen|NONE
+16-0247|Ghi số đo|vietmed:suc-khoe|mở|câu thật|uống 500ml nước >> là giống cái thiểu năng vành chúng ta thấy sẽ có các cái triệu chứng như là bệnh nhân có thể như là các cái hồi|NONE
+16-0248|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> cũng như là các hoạt động trị liệu phối hợp thêm vào và khi mà bệnh|NONE
+16-0249|Ghi số đo|vietmed:suc-khoe|mở|câu thật|hôm nay cân được 65 kg >> cái bệnh tuy nhiên thì cái phẫu thuật nào nó cũng có những cái rủi ro nhất định cho|NONE
+16-0250|Ghi số đo|vietmed:suc-khoe|mở|câu thật|sáng nay đo huyết áp 128/82 >> muốn hỗ trợ giảm đau xương khớp thoái hóa nói chung thì phải đáp ứng được ba|NONE
+16-0251|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 70kg >> Chúng tôi là cha mẹ. >> ừm nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0252|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|cân nặng 48kg >> Tom thích hát. >> huyết áp 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0253|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|cân nặng 48kg >> Tôi dạy địa lí. >> đo lại được 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0254|Ghi số đo|tự soạn + wildchat|mở|không dấu|cân nặng 70kg >> Bạn ko được trả lời những câu bạn không chắc chắc hoặc không có dẫn chứng cụ thể >> can nang 52.5 ki|METRIC_ADD kind=weight value=52.5
+16-0255|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|cân nặng 48kg >> Đó là chỗ ngồi của tôi. >> uống thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-0256|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|cân nặng 65kg >> Tôi có máy tính xách tay. >> nhầm, 59.8 kg mới đúng|METRIC_EDIT kind=weight value=59.8
+16-0257|Ghi số đo|tự soạn + tatoeba|mở|không dấu|cân nặng 81kg >> Chúng tôi đã mất hết hi vọng. >> cai do la cua con|METRIC_SET person=con
+16-0258|Ghi số đo|tự soạn + wildchat|cất riêng|chuẩn|cân nặng 48kg >> vậy bạn hãy tính xem với xâu dài 10 mũ 16 kí tự thì code của tôi sẽ chạy mất bao nhiêu giây >> đo lúc 15h|METRIC_SET time=15:00
+16-0259|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|cân nặng 48kg >> Chúng tôi đến từ Boston. >> hôm qua là 59.8kg|METRIC_ADD kind=weight value=59.8 date=yesterday
+16-0260|Ghi số đo|tự soạn + tatoeba|mở|không dấu|cân nặng 81kg >> Tôi là thầy hiệu trưởng. >> xoa so vua ghi|METRIC_DELETE
+16-0261|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 70kg >> Tôi mong rằng bạn sẽ thích nó. >> à có cao không|ASK reason=ask_doctor
+16-0262|Ghi số đo|tự soạn + wildchat|mở|viết tắt|cân nặng 65kg >> LÍ DO TẠI SAO NÊN CHỌN DỀ TÀI LẬP TRÌNH GAME CỜ VUA >> vậy có sao ko|ASK reason=ask_doctor
+16-0263|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|cân nặng 70kg >> Tôi thường mặc quần jean vào thứ Bảy. >> ngày nào cũng 15h nhắc đo|REMINDER_ADD repeat=daily time=15:00
+16-0264|Ghi số đo|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 70kg >> Tôi nhìn chằm chằm lên trời. >> huyết áp 128/82 >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0265|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 48kg >> Chúng ta có khách đến thăm. >> cân nặng 65 >> ê hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0266|Hỏi và so sánh|tự soạn + wildchat|mở|chuẩn|cân nặng 48kg >> tuần sau cân 65kg >> Tôi sẽ cung cấp thêm cho bạn thông tin về các sản phẩm của HAAN GROUP nhé >> tháng này thế nào|METRIC_REPORT range=month
+16-0267|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|cân nặng 81kg >> tuần sau cân 70kg >> Anh ấy vẫn đang ngủ khi tôi gọi. >> tang hay giam|METRIC_REPORT field=trend
+16-0268|Hỏi và so sánh|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 52.5kg >> tuần sau cân 81kg >> Anh ấy đã đặt những viên pin sai cách. >> bot ơi cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0269|Hỏi và so sánh|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 81kg >> tuần sau cân 52.5kg >> Tom sủa như một con chó. >> vẽ biểu đồ nghen|METRIC_CHART
+16-0270|Hỏi và so sánh|tự soạn + wildchat|cất riêng|chuẩn|cân nặng 59.8kg >> tuần sau cân 48kg >> hãy cho tôi bài tập giải thuật trong thực tế >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0271|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 81kg >> tuần sau cân 59.8kg >> Tôi mơ đến bạn. >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0272|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 48kg >> tuần sau cân 59.8kg >> Tôi muốn đi bơi. >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0273|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|cân nặng 70kg >> tuần sau cân 48kg >> Cái này rất ngon. >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0274|Hỏi và so sánh|tự soạn + wildchat|cất riêng|chuẩn|cân nặng 59.8kg >> tuần sau cân 81kg >> molecular mechanisms là gì (tiếng việt) >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0275|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|cân nặng 52.5kg >> tuần sau cân 65kg >> Chị ấy đang pha trà. >> thang nay the nao >> còn thg trước|METRIC_REPORT range=last_month
+16-0276|Hỏi và so sánh|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 65kg >> tuần sau cân 70kg >> Tôi biết người Đức có râu dài này. >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0277|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 70kg >> tuần sau cân 59.8kg >> Tôi đã đánh vỡ kính của tôi. >> của bố thì sao|METRIC_REPORT person=bố
+16-0278|Uống nước|tự soạn + wildchat|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> làm thế nào để biết 1 số là tích của một hay nhiều giai thừa trong c++ >> vừa uống 500ml|METRIC_ADD kind=water value=500ml
+16-0279|Uống nước|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình uống nước mỗi 2 tiếng >> Tôi muốn biết nhiều về anh ấy hơn nữa. >> ừm 500ml|METRIC_ADD kind=water value=500ml
+16-0280|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Tôi đã đến Australio ba lần. >> uống rồi|METRIC_ADD kind=water
+16-0281|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Chúng tôi ngạc nhiên vì cô ta đi một mình tới Brazin. >> còn thiếu bao nhiêu|METRIC_REPORT kind=water field=remaining
+16-0282|Uống nước|tự soạn + wildchat|mở|không dấu|nhắc mình uống nước mỗi 2 tiếng >> Lấy ví dụ về 1 vấn đề và áp dụng phân tích vòng đời thông tin, ví dụ như thông tin về coovid 19 >> toi dung nhac|METRIC_SET quiet=true
+16-0283|Uống nước|tự soạn + tatoeba|cất riêng|không dấu|nhắc mình uống nước mỗi 2 tiếng >> Tôi sẽ đợi ở đây đến khi nào cô ấy tới. >> vua uong 1 lit >> them 1 ly nua|METRIC_ADD kind=water value=1
+16-0284|Uống nước|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Anh ta vội rã rời đi. >> cốc của mình 300ml|METRIC_SET cup=300
+16-0285|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Tôi tình cờ gặp mẹ bạn ở thư viện. >> hôm nay được mấy ly|METRIC_REPORT kind=water range=today
+16-0286|Uống nước|tự soạn + wildchat|mở|thêm từ đệm|nhắc mình uống nước mỗi 2 tiếng >> cái hình có 3 hàng thú trên thảm cỏ gọi là gì >> tắt nhắc uống nước nghe bot|METRIC_SET remind=off
+16-0287|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Nó lúc nào chẳng như vậy. >> nâng lên 2 lít rưỡi|METRIC_GOAL kind=water value=2.5l
+16-0288|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cân nặng 70kg >> Cô ấy đã từng sống với anh ấy. >> mua cai can 90k|EXPENSE_ADD amount=90000
+16-0289|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 59.8kg >> Chúng ta có hành khách đây. >> 65k|ASK reason=money
+16-0290|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|cân nặng 52.5kg >> Các hoạt động đầu tư và dự án cụ thể của VNSIF là gì? >> 2kg gạo hết 35k|EXPENSE_ADD amount=35000
+16-0291|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cân nặng 70kg >> Cô ấy tuổi cỡ ngang tôi. >> mua nước 35k|EXPENSE_ADD amount=35000
+16-0292|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cân nặng 59.8kg >> Chúng tôi ở tại London mùa thua năm ngoái. >> hen Quan ngay 12/8|ASK
+16-0293|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cân nặng 52.5kg >> Anh ấy hối tiếc lỗi lầm của anh ta. >> tỉ số 3/1 rồi|NONE
+16-0294|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|cân nặng 65kg >> Thiết kế trong quá trình phát triển phần mềm là gì >> cân nhắc kỹ đã|NONE
+16-0295|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 81kg >> Con sâu lột xác thành con bướm. >> Sơn nặng tình lắm|NONE
+16-0296|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|cân nặng 70kg >> Tom là một người dũng cảm. >> mưa lớn quá, nước ngập r|NONE
+16-0297|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 52.5 kg >> Tôi chỉ biết thế thôi. >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0298|Ghi số đo|tự soạn + wildchat|mở|chuẩn|hôm nay cân được 59.8 kg >> Bạn nói tiếng anh dc không >> huyết áp 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0299|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 81 kg >> Tôi đã đánh rơi quả táo của mình. >> đo lại được 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0300|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 52.5 kg >> Tôi đã mang đến một quyển sách. >> cân nặng 48 kí|METRIC_ADD kind=weight value=48
+16-0301|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 59.8 kg >> Tom cúi người trước cụ già một cách đầy kính trọng. >> uống thêm 2 cốc nữa|METRIC_ADD kind=water value=2
+16-0302|Ghi số đo|tự soạn + wildchat|mở|chuẩn|hôm nay cân được 48 kg >> phòng công nghe thông tin cần phối hợp như thế nào với thương mại điện tử >> nhầm, 59.8 kg mới đúng|METRIC_EDIT kind=weight value=59.8
+16-0303|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 65 kg >> Tôi là phiên dịch viên >> cái đó là của bà|METRIC_SET person=bà
+16-0304|Ghi số đo|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay cân được 52.5 kg >> Chúng ta là một gia đình lớn và hạnh phúc. >> đo lúc 6 rưỡi sáng|METRIC_SET time=06:30
+16-0305|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 70 kg >> Họ đổ lỗi cho George. >> hôm qua là 65kg|METRIC_ADD kind=weight value=65 date=yesterday
+16-0306|Ghi số đo|tự soạn + wildchat|mở|chuẩn|hôm nay cân được 48 kg >> Giải thích chi tiết về GloVe >> xóa số vừa ghi|METRIC_DELETE
+16-0307|Ghi số đo|tự soạn + tatoeba|mở|không dấu|hôm nay cân được 81 kg >> Tôi vẫn đang bị sốc. >> co cao khong|ASK reason=ask_doctor
+16-0308|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 59.8 kg >> Cô ấy phủ nhận việc đã gặp anh ta. >> vậy có sao không|ASK reason=ask_doctor
+16-0309|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 59.8 kg >> Tom tới nhờ bọn mình giúp. >> ngày nào cũng 8h tối nhắc đo|REMINDER_ADD repeat=daily time=20:00
+16-0310|Ghi số đo|tự soạn + wildchat|cất riêng|chuẩn|hôm nay cân được 65 kg >> phân tích hành vi tâm lý của khách hàng về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> huyết áp 120/80 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0311|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|hôm nay cân được 59.8 kg >> Con gái tôi bị cảm. >> cân nặng 52.5 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0312|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|huyết áp 145/95 >> chiều đo 135/85 >> Tôi dạy tiếng Pháp. >> tháng này thế nào|METRIC_REPORT range=month
+16-0313|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|huyết áp 120/80 >> chiều đo 135/85 >> Cái này hợp với ngươi đấy. >> tang hay giam|METRIC_REPORT field=trend
+16-0314|Hỏi và so sánh|tự soạn + wildchat|mở|không dấu|huyết áp 110/70 >> chiều đo 145/95 >> Cách để tạo một tựa game roblox >> cao nhat la bao nhieu|METRIC_REPORT field=max
+16-0315|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|huyết áp 135/85 >> chiều đo 145/95 >> Cô ấy trạc tuổi tôi. >> vẽ biểu đồ|METRIC_CHART
+16-0316|Hỏi và so sánh|tự soạn + tatoeba|cất riêng|chuẩn|huyết áp 128/82 >> chiều đo 145/95 >> Tôi bị lên cơn hen. >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0317|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|huyết áp 135/85 >> chiều đo 120/80 >> Cô ấy rất muốn biết kết quả. >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0318|Hỏi và so sánh|tự soạn + wildchat|mở|viết tắt|huyết áp 120/80 >> chiều đo 110/70 >> bạn có chức năng chuyển văn bản thành giọng nói ko >> hnay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0319|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|huyết áp 145/95 >> chiều đo 135/85 >> Cái này là thứ Tom muốn đấy. >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0320|Hỏi và so sánh|tự soạn + tatoeba|cất riêng|viết tắt|huyết áp 145/95 >> chiều đo 135/85 >> Tôi đã gọi điện thoại cho Tom. >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0321|Hỏi và so sánh|tự soạn + tatoeba|mở|viết tắt|huyết áp 110/70 >> chiều đo 128/82 >> Tom cho rằng Mary dành quá nhiều thời gian cho điện thoại. >> thg này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0322|Hỏi và so sánh|tự soạn + wildchat|cất riêng|chuẩn|huyết áp 110/70 >> chiều đo 120/80 >> Vì sao tài chính là quan trọng đối với lứa tuổi thanh niên? >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0323|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|huyết áp 135/85 >> chiều đo 110/70 >> Tôi nghĩ Tom và Mary đều bận. >> của vợ thì sao|METRIC_REPORT person=vợ
+16-0324|Uống nước|tự soạn + tatoeba|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> Tôi muốn cải thiện phát âm tiếng Pháp của tôi. >> vừa uống 3 ly|METRIC_ADD kind=water value=3
+16-0325|Uống nước|tự soạn + tatoeba|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> Tôi đã phạt anh ấy. >> 3 ly|METRIC_ADD kind=water value=3
+16-0326|Uống nước|tự soạn + wildchat|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> review về cách làm răng sứ đẹp thẩm mỹ >> uống rồi|METRIC_ADD kind=water
+16-0327|Uống nước|tự soạn + tatoeba|mở|không dấu|mục tiêu ngày uống 2 lít nước >> Tôi phải thay quần áo thôi. >> con thieu bao nhieu|METRIC_REPORT kind=water field=remaining
+16-0328|Uống nước|tự soạn + tatoeba|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> Anh ấy gọi tôi là Pete. >> tối đừng nhắc|METRIC_SET quiet=true
+16-0329|Uống nước|tự soạn + tatoeba|cất riêng|chuẩn|mục tiêu ngày uống 2 lít nước >> Tôi thất vọng về con trai tôi. >> vừa uống 1 lít >> thêm 2 cốc nữa|METRIC_ADD kind=water value=2
+16-0330|Uống nước|tự soạn + wildchat|cất riêng|chuẩn|mục tiêu ngày uống 2 lít nước >> hãy giúp tôi phát video từ một hình ảnh bẳng ffmpeg >> cốc của mình 300ml|METRIC_SET cup=300
+16-0331|Uống nước|tự soạn + tatoeba|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> Tom thích câu cá. >> hôm nay được mấy ly|METRIC_REPORT kind=water range=today
+16-0332|Uống nước|tự soạn + tatoeba|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> Tom có hai người em trai. >> tắt nhắc uống nước|METRIC_SET remind=off
+16-0333|Uống nước|tự soạn + tatoeba|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> Cô ấy đã cảm thấy là chúng tôi quá khác biệt. >> nâng lên 2 lít rưỡi|METRIC_GOAL kind=water value=2.5l
+16-0334|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|huyết áp 145/95 >> nữ giới vận động cần cung cấp bao nhiêu protein 1 ngày >> mua cái cân 75 ngàn|EXPENSE_ADD amount=75000
+16-0335|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|huyết áp 110/70 >> Tôi yêu cô ấy nhưng cô ấy lại đi yêu người khác. >> 65k|ASK reason=money
+16-0336|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|huyết áp 135/85 >> Anh ấy giúp đỡ một bà lão từ chỗ ngồi đứng dậy. >> 2kg gạo hết 80k|EXPENSE_ADD amount=80000
+16-0337|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|huyết áp 135/85 >> Đây là cuốn sách duy nhất mà tôi có. >> mua nước 80k nghen|EXPENSE_ADD amount=80000
+16-0338|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|huyết áp 120/80 >> quy hoạch động là gì >> hẹn Thảo ngày 12/8|ASK
+16-0339|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|huyết áp 110/70 >> Tôi thích tiếng Anh hơn. >> tỉ số 3/1 rồi|NONE
+16-0340|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|huyết áp 135/85 >> Tôi mong là kinh tế sẽ sớm phục hồi. >> cân nhắc kỹ đã|NONE
+16-0341|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|huyết áp 135/85 >> Tom là một fan cuồng của nhạc sỹ Chopin. >> này Linh nặng tình lắm|NONE
+16-0342|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|huyết áp 120/80 >> có bao nhiêu biến như thế trong c++ >> mưa lớn quá, nước ngập r|NONE
+16-0343|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 110/70 >> Cô ấy thừa nhận rằng yêu cầu của tôi là chính đáng. >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0344|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 128/82 >> Tôi thích thơ trữ tình hơn là thơ sử thi. >> huyết áp 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0345|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|huyết áp 110/70 >> Tom từng có một tuổi thơ lành mạnh. >> à đo lại được 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0346|Ghi số đo|tự soạn + wildchat|mở|chuẩn|huyết áp 135/85 >> Chào bạn, vui lòng hỗ trợ tôi kiếm 1000$/ ngày >> cân nặng 59.8 kí|METRIC_ADD kind=weight value=59.8
+16-0347|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 128/82 >> Tôi nghĩ đó là mục đích của người đó. >> uống thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0348|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 128/82 >> Tom bị điếc tai phải. >> nhầm, 81 kg mới đúng|METRIC_EDIT kind=weight value=81
+16-0349|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 145/95 >> Cô ấy sống cùng ba. >> cái đó là của bố|METRIC_SET person=bố
+16-0350|Ghi số đo|tự soạn + wildchat|cất riêng|chuẩn|huyết áp 128/82 >> bạn cho tôi biết nhg ứng dụng để học tập trực tuyến >> đo lúc 5h chiều|METRIC_SET time=17:00
+16-0351|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 145/95 >> Chúng ta cần cố gắng hiểu rõ về nhau hơn. >> hôm qua là 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+16-0352|Ghi số đo|tự soạn + tatoeba|mở|không dấu|huyết áp 135/85 >> Chúng ta phải giải quyết vấn đề này. >> xoa so vua ghi|METRIC_DELETE
+16-0353|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 120/80 >> Tôi sẽ gặp cô ấy ở Boston. >> có cao không|ASK reason=ask_doctor
+16-0354|Ghi số đo|tự soạn + wildchat|mở|chuẩn|huyết áp 135/85 >> GPT bạn biết về mô hình cho thuê bất động sản Jeonse home? >> vậy có sao không|ASK reason=ask_doctor
+16-0355|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|huyết áp 145/95 >> Cô ấy là người bạn duy nhất của tôi. >> ngày nào cũng 9 giờ tối nhắc đo|REMINDER_ADD repeat=daily time=21:00
+16-0356|Ghi số đo|tự soạn + tatoeba|cất riêng|thêm từ đệm|huyết áp 120/80 >> Tom đã phấn khích. >> huyết áp 135/85 >> ờ nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0357|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|huyết áp 135/85 >> Tôi ghét các bộ phim câm. >> cân nặng 70 >> ờ hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0358|Hỏi và so sánh|tự soạn + wildchat|mở|chuẩn|hôm qua 52.5kg, nay 48kg >> Ý nghĩa của sự tồn tại con người là gì >> tháng này thế nào|METRIC_REPORT range=month
+16-0359|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|hôm qua 48kg, nay 59.8kg >> Tôi có ba người bạn thân, một trong số họ là luật sư. >> tăng hay giảm|METRIC_REPORT field=trend
+16-0360|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|hôm qua 65kg, nay 52.5kg >> Cô ấy đã hài lòng khi nhìn thấy những kết quả. >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0361|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|hôm qua 48kg, nay 59.8kg >> Họ đã đợi khoảng một tiếng đồng hồ. >> vẽ biểu đồ|METRIC_CHART
+16-0362|Hỏi và so sánh|tự soạn + wildchat|cất riêng|chuẩn|hôm qua 48kg, nay 59.8kg >> Làm sao để có tài khoản gmail của mỹ >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0363|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|hôm qua 48kg, nay 52.5kg >> Tôi đã ngước nhìn lên và thấy một chiếc cầu vồng trên bầu trời. >> lan gan nhat do khi nao|METRIC_QUERY field=last
+16-0364|Hỏi và so sánh|tự soạn + tatoeba|mở|viết tắt|hôm qua 59.8kg, nay 70kg >> Nó là quán cà phê Lyly. >> hnay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0365|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|hôm qua 81kg, nay 59.8kg >> Cô ấy đã ngắm nhìn mình trong gương. >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0366|Hỏi và so sánh|tự soạn + wildchat|cất riêng|thêm từ đệm|hôm qua 52.5kg, nay 81kg >> Dần nghĩa là gì trong cung hoàng đạo Trung Quốc >> à còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0367|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|hôm qua 65kg, nay 70kg >> Tôi đã đóng rèm cửa lại vì mặt trời quá chói. >> thang nay the nao >> con thang truoc|METRIC_REPORT range=last_month
+16-0368|Hỏi và so sánh|tự soạn + tatoeba|cất riêng|không dấu|hôm qua 48kg, nay 81kg >> Mary là con gái út của Tom. >> xuat ra gui bac si|EXPORT kind=metric
+16-0369|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|hôm qua 81kg, nay 70kg >> Chúng tôi đều là vợ cũ của Tom. >> của con thì sao|METRIC_REPORT person=con
+16-0370|Uống nước|tự soạn + wildchat|mở|chuẩn|theo dõi uống nước giúp mình >> vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý >> vừa uống 2 cốc|METRIC_ADD kind=water value=2
+16-0371|Uống nước|tự soạn + tatoeba|mở|chuẩn|theo dõi uống nước giúp mình >> Tom lập tức dừng việc đang làm lại. >> 1 lít|METRIC_ADD kind=water value=1l
+16-0372|Uống nước|tự soạn + tatoeba|mở|không dấu|theo dõi uống nước giúp mình >> Cô ấy đã đi theo chúng tôi. >> uong roi|METRIC_ADD kind=water
+16-0373|Uống nước|tự soạn + tatoeba|mở|chuẩn|theo dõi uống nước giúp mình >> Tom là một thằng bị cắm sừng. >> còn thiếu bao nhiêu|METRIC_REPORT kind=water field=remaining
+16-0374|Uống nước|tự soạn + wildchat|mở|chuẩn|theo dõi uống nước giúp mình >> Tên bạn là gì? >> tối đừng nhắc|METRIC_SET quiet=true
+16-0375|Uống nước|tự soạn + tatoeba|cất riêng|chuẩn|theo dõi uống nước giúp mình >> Đây là những năm tuyệt vời nhất trong cuộc đời bạn. >> vừa uống 1 ly >> thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-0376|Uống nước|tự soạn + tatoeba|cất riêng|chuẩn|theo dõi uống nước giúp mình >> Tôi yêu mì nướng kiểu Ý >> cốc của mình 300ml|METRIC_SET cup=300
+16-0377|Uống nước|tự soạn + tatoeba|mở|không dấu|theo dõi uống nước giúp mình >> Cô ấy hét lên. >> hom nay duoc may ly|METRIC_REPORT kind=water range=today
+16-0378|Uống nước|tự soạn + wildchat|mở|chuẩn|theo dõi uống nước giúp mình >> phân tích cơ cấu lao động của doanh nghiệp Vietravel >> tắt nhắc uống nước|METRIC_SET remind=off
+16-0379|Uống nước|tự soạn + tatoeba|mở|không dấu|theo dõi uống nước giúp mình >> Tom đang đánh bài với Mary và John. >> nang len 2 lit ruoi|METRIC_GOAL kind=water value=2.5l
+16-0380|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cân nặng 59.8kg >> Con đường hẹp lại. >> mua cái cân 75 ngàn|EXPENSE_ADD amount=75000
+16-0381|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 81kg >> Tom đã vỗ tay. >> 65k|ASK reason=money
+16-0382|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|cân nặng 48kg >> bạn có thể nói tiếng việt khong? >> 2kg gạo hết 30 ngàn|EXPENSE_ADD amount=30000
+16-0383|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cân nặng 52.5kg >> Tôi ghét dâu tây. >> mua nước 35k|EXPENSE_ADD amount=35000
+16-0384|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cân nặng 59.8kg >> Tôi vả vào mặt Tom. >> hen Hanh ngay 12/8|ASK
+16-0385|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cân nặng 70kg >> Tom bị thương. >> ti so 3/1 roi|NONE
+16-0386|Dễ nhầm|tự soạn + wildchat|mở|không dấu|cân nặng 81kg >> hãy giải thích lý thuyết hành vi có kế hoạch? >> can nhac ky da|NONE
+16-0387|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|cân nặng 48kg >> Tom là người Nhật. >> ừm Thảo nặng tình lắm|NONE
+16-0388|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 52.5kg >> Tom quá già nên khó sống một mình. >> ừm mưa lớn quá, nước ngập rồi|NONE
+16-0389|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 145/95 >> Họ là phụ nữ. >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0390|Ghi số đo|tự soạn + wildchat|mở|chuẩn|sáng nay đo huyết áp 135/85 >> bitcoin là gì >> huyết áp 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-0391|Ghi số đo|tự soạn + tatoeba|mở|viết tắt|sáng nay đo huyết áp 145/95 >> Tom đang gây quá nhiều tiếng động. >> đo lại dc 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0392|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 128/82 >> Cô ấy vẫn yêu anh ta. >> cân nặng 59.8 kí|METRIC_ADD kind=weight value=59.8
+16-0393|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 135/85 >> Tôi cố tình phá cửa sổ. >> uống thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0394|Ghi số đo|tự soạn + wildchat|mở|chuẩn|sáng nay đo huyết áp 128/82 >> discriminative power là gì trong tiếng việt >> nhầm, 65 kg mới đúng|METRIC_EDIT kind=weight value=65
+16-0395|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 145/95 >> Tôi hai mươi tuổi. >> cái đó là của con|METRIC_SET person=con
+16-0396|Ghi số đo|tự soạn + tatoeba|cất riêng|không dấu|sáng nay đo huyết áp 120/80 >> Cô ấy tưởng mọi thứ vẫn tiến triển tốt. >> do luc 7h|METRIC_SET time=07:00
+16-0397|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 120/80 >> Cái kia ướt. >> hôm qua là 52.5kg|METRIC_ADD kind=weight value=52.5 date=yesterday
+16-0398|Ghi số đo|tự soạn + wildchat|mở|không dấu|sáng nay đo huyết áp 135/85 >> giải thích thuật toán >> xoa so vua ghi|METRIC_DELETE
+16-0399|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 110/70 >> Tom sống ở Úc. >> có cao không|ASK reason=ask_doctor
+16-0400|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 145/95 >> Chúng tôi ngưỡng mộ bạn. >> vậy có sao không|ASK reason=ask_doctor
+16-0401|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|sáng nay đo huyết áp 128/82 >> Tom ghét rau chân vịt. >> ngày nào cũng 9h30 nhắc đo|REMINDER_ADD repeat=daily time=09:30
+16-0402|Ghi số đo|tự soạn + wildchat|cất riêng|chuẩn|sáng nay đo huyết áp 145/95 >> giải thích cách dùng hàm glViewPort trong thư viện openGl >> huyết áp 135/85 >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0403|Ghi số đo|tự soạn + tatoeba|mở|không dấu|sáng nay đo huyết áp 145/95 >> Nó sẽ giúp làm dịu cơn đau. >> cân nặng 70 >> hoi tuan truoc bao nhieu|METRIC_QUERY kind=weight range=last_week
+16-0404|Hỏi và so sánh|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 70kg >> tuần sau cân 59.8kg >> Tôi có nhiều kẻ thù. >> bot ơi tháng này thế nào|METRIC_REPORT range=month
+16-0405|Hỏi và so sánh|tự soạn + tatoeba|mở|không dấu|cân nặng 48kg >> tuần sau cân 81kg >> Tôi đẹp hơn bạn. >> tang hay giam|METRIC_REPORT field=trend
+16-0406|Hỏi và so sánh|tự soạn + wildchat|mở|thêm từ đệm|cân nặng 48kg >> tuần sau cân 81kg >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chuwngsgiuwaxvaatj chaatsvaf ý thức >> ờ cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0407|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 65kg >> tuần sau cân 70kg >> Tom đang hồi phục từ cuộc phẫu thuật. >> vẽ biểu đồ|METRIC_CHART
+16-0408|Hỏi và so sánh|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 52.5kg >> tuần sau cân 48kg >> Tôi sẽ ngủ ở đây. >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0409|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 48kg >> tuần sau cân 70kg >> Mary muốn quay lại với Tom. >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0410|Hỏi và so sánh|tự soạn + wildchat|mở|viết tắt|cân nặng 65kg >> tuần sau cân 81kg >> cách khai báo hàm euler trong python >> hnay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0411|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 52.5kg >> tuần sau cân 70kg >> Tom cho mật ong vào trà của anh ấy thay vì đường >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0412|Hỏi và so sánh|tự soạn + tatoeba|cất riêng|chuẩn|cân nặng 52.5kg >> tuần sau cân 48kg >> Tôi đến từ thung lũng Ottawa. >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0413|Hỏi và so sánh|tự soạn + tatoeba|mở|thêm từ đệm|cân nặng 81kg >> tuần sau cân 59.8kg >> Tôi thực sự quan tâm đến tình bạn của chúng ta. >> ừm tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0414|Hỏi và so sánh|tự soạn + wildchat|cất riêng|chuẩn|cân nặng 65kg >> tuần sau cân 59.8kg >> Cho tôi xu hướng củ vn index hôm nay như thế nào >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0415|Hỏi và so sánh|tự soạn + tatoeba|mở|chuẩn|cân nặng 52.5kg >> tuần sau cân 65kg >> Tom bóp nát quả cà chua. >> của con thì sao|METRIC_REPORT person=con
+16-0416|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Đóng cửa lại. >> vừa uống 1 ly|METRIC_ADD kind=water value=1
+16-0417|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Tôi muốn đi khỏi đây càng sớm càng tốt. >> 500ml|METRIC_ADD kind=water value=500ml
+16-0418|Uống nước|tự soạn + wildchat|mở|viết tắt|nhắc mình uống nước mỗi 2 tiếng >> hãy code một đoạn hoàn chỉnh >> uống r|METRIC_ADD kind=water
+16-0419|Uống nước|tự soạn + tatoeba|mở|thêm từ đệm|nhắc mình uống nước mỗi 2 tiếng >> Cô ấy giỏi lách luật. >> ê còn thiếu bao nhiêu|METRIC_REPORT kind=water field=remaining
+16-0420|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Chúng tôi đã đi bộ rất nhiều >> tối đừng nhắc|METRIC_SET quiet=true
+16-0421|Uống nước|tự soạn + tatoeba|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Em bé đang ngủ >> vừa uống 500ml >> thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0422|Uống nước|tự soạn + wildchat|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> cảm ơn bạn rất nhiều vì đã giúp tôi giải đáp thắc mắc >> cốc của mình 300ml|METRIC_SET cup=300
+16-0423|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Trời quang mây tạnh. >> hôm nay được mấy ly|METRIC_REPORT kind=water range=today
+16-0424|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Tôi sắp yêu cầu anh ấy mang va li của tôi lên tầng. >> tắt nhắc uống nước|METRIC_SET remind=off
+16-0425|Uống nước|tự soạn + tatoeba|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> Anh ấy tìm thấy một chiếc ghế cũ bị gãy, và ngồi trước đàn pianô. >> nâng lên 2 lít rưỡi|METRIC_GOAL kind=water value=2.5l
+16-0426|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|huyết áp 128/82 >> Vắt vẻo là gì >> mua cái cân 500k|EXPENSE_ADD amount=500000
+16-0427|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|huyết áp 145/95 >> Chị ấy có vẻ cô đơn. >> 65k|ASK reason=money
+16-0428|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|huyết áp 120/80 >> Tôi sẽ làm một mô hình máy bay cho bạn. >> 2kg gao het 80k|EXPENSE_ADD amount=80000
+16-0429|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|huyết áp 135/85 >> Anh ấy trách tôi vì sơ ý. >> mua nước 45 nghìn|EXPENSE_ADD amount=45000
+16-0430|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|huyết áp 110/70 >> Anh chị hãy chứng minh: Hoạt động ngân hàng là một hoạt động chứa đựng nhiều rủi ro >> hẹn Hoa ngày 12/8|ASK
+16-0431|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|huyết áp 128/82 >> Cô ta là một đứa con gái tinh tế với đạo đức đáng ngờ. >> ti so 3/1 roi|NONE
+16-0432|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|huyết áp 145/95 >> Cô ấy cưới một anh người Mỹ. >> cân nhắc kỹ đã|NONE
+16-0433|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|huyết áp 128/82 >> Tôi nghĩ rằng bạn nên biết. >> Khoa nặng tình lắm|NONE
+16-0434|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|huyết áp 145/95 >> json trong javascrip là gì >> mưa lớn quá, nước ngập rồi|NONE
+16-0435|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 1 ly nước >> Cô ấy quá yếu. >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0436|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 500ml nước >> Tôi đã thăm nuwows Mỹ rồi. >> huyết áp 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0437|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|uống 1 ly nước >> Tom có quyền bầu cử. >> này đo lại được 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0438|Ghi số đo|tự soạn + wildchat|mở|chuẩn|uống 500ml nước >> Bạn coa thể tạo ra 1 tựa game không? >> cân nặng 48 kí|METRIC_ADD kind=weight value=48
+16-0439|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 500ml nước >> Nó có ý chí mạnh mẽ giống như con vậy. >> uống thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0440|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 500ml nước >> Anh ta biết cách kết bạn. >> nhầm, 81 kg mới đúng|METRIC_EDIT kind=weight value=81
+16-0441|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|uống 1 ly nước >> Tôi rất biết ơn lòng tốt của bạn. >> này cái đó là của bà|METRIC_SET person=bà
+16-0442|Ghi số đo|tự soạn + wildchat|cất riêng|chuẩn|uống 2 cốc nước >> mất bao nhiêu thời gian để học tiếng trung >> đo lúc 11h trưa|METRIC_SET time=11:00
+16-0443|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 3 ly nước >> Con nít rất hiếu động. >> hôm qua là 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+16-0444|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 500ml nước >> Tôi đã ở đây khi Tom đến. >> xóa số vừa ghi|METRIC_DELETE
+16-0445|Ghi số đo|tự soạn + tatoeba|mở|viết tắt|uống 500ml nước >> Anh ta nhìn bằng kính hiển vi. >> có cao ko|ASK reason=ask_doctor
+16-0446|Ghi số đo|tự soạn + wildchat|mở|thêm từ đệm|uống 3 ly nước >> có phải z tính sai rồi không >> ờ vậy có sao không|ASK reason=ask_doctor
+16-0447|Ghi số đo|tự soạn + tatoeba|mở|thêm từ đệm|uống 2 cốc nước >> Nó mở rộng hai cánh tay như muốn ôm trọn cả thế giới này. >> ngày nào cũng 10 giờ kém 15 nhắc đo nhá|REMINDER_ADD repeat=daily time=09:45
+16-0448|Ghi số đo|tự soạn + tatoeba|cất riêng|thêm từ đệm|uống 2 cốc nước >> Tôi đợi mãi, cuối cùng, John đã tới. >> huyết áp 128/82 >> ờ nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0449|Ghi số đo|tự soạn + tatoeba|mở|chuẩn|uống 500ml nước >> Mọi người khiển trách sai lầm của tôi. >> cân nặng 70 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0450|Hỏi và so sánh|tự soạn + wildchat|mở|chuẩn|huyết áp 128/82 >> chiều đo 120/80 >> Xin chào! bạn là chatgpt 4.0 hay 3.0 >> tháng này thế nào|METRIC_REPORT range=month
+16-0451|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 52.5kg >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0452|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 65kg >> huyết áp 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0453|Ghi số đo|tự soạn|mở|không dấu|cân nặng 52.5kg >> do lai duoc 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0454|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 81kg >> cân nặng 65 kí nha|METRIC_ADD kind=weight value=65
+16-0455|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> uống thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0456|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 81kg >> nhầm, 70 kg mới đúng|METRIC_EDIT kind=weight value=70
+16-0457|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 48kg >> cái đó là của bố|METRIC_SET person=bố
+16-0458|Ghi số đo|tự soạn|cất riêng|chuẩn|cân nặng 70kg >> đo lúc 9 giờ tối|METRIC_SET time=21:00
+16-0459|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 70kg >> hôm qua là 52.5kg|METRIC_ADD kind=weight value=52.5 date=yesterday
+16-0460|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 81kg >> xóa số vừa ghi giùm cái|METRIC_DELETE
+16-0461|Ghi số đo|tự soạn|mở|không dấu|cân nặng 65kg >> co cao khong|ASK reason=ask_doctor
+16-0462|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 59.8kg >> bot ơi vậy có sao không|ASK reason=ask_doctor
+16-0463|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 81kg >> ngày nào cũng 11h trưa nhắc đo|REMINDER_ADD repeat=daily time=11:00
+16-0464|Ghi số đo|tự soạn|cất riêng|thêm từ đệm|cân nặng 59.8kg >> ê huyết áp 128/82 >> nhip tim 72|METRIC_ADD kind=heart_rate value=72
+16-0465|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 81kg >> ờ cân nặng 48 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0466|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 81kg, nay 52.5kg >> tháng này thế nào|METRIC_REPORT range=month
+16-0467|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 128/82 >> chiều đo 120/80 >> tăng hay giảm|METRIC_REPORT field=trend
+16-0468|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> chiều đo 120/80 >> này cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0469|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 110/70 >> chiều đo 128/82 >> ve bieu do|METRIC_CHART
+16-0470|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|huyết áp 120/80 >> chiều đo 135/85 >> ừm trung bình tuần này|METRIC_REPORT field=average range=week
+16-0471|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 120/80 >> chiều đo 128/82 >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0472|Hỏi và so sánh|tự soạn|mở|viết tắt|huyết áp 128/82 >> chiều đo 110/70 >> hnay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0473|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 135/85 >> chiều đo 128/82 >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0474|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 110/70 >> chiều đo 128/82 >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0475|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 110/70 >> chiều đo 135/85 >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0476|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 135/85 >> chiều đo 128/82 >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0477|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 110/70 >> chiều đo 120/80 >> của mẹ thì sao|METRIC_REPORT person=mẹ
+16-0478|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> vừa uống 500ml|METRIC_ADD kind=water value=500ml
+16-0479|Uống nước|tự soạn|mở|không dấu|mục tiêu ngày uống 2 lít nước >> 1 lit|METRIC_ADD kind=water value=1l
+16-0480|Uống nước|tự soạn|mở|thêm từ đệm|mục tiêu ngày uống 2 lít nước >> ừm uống rồi|METRIC_ADD kind=water
+16-0481|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> còn thiếu bao nhiêu|METRIC_REPORT kind=water field=remaining
+16-0482|Uống nước|tự soạn|mở|thêm từ đệm|mục tiêu ngày uống 2 lít nước >> tối đừng nhắc nha|METRIC_SET quiet=true
+16-0483|Uống nước|tự soạn|cất riêng|chuẩn|mục tiêu ngày uống 2 lít nước >> vừa uống 500ml >> thêm 2 cốc nữa|METRIC_ADD kind=water value=2
+16-0484|Uống nước|tự soạn|cất riêng|chuẩn|mục tiêu ngày uống 2 lít nước >> cốc của mình 300ml|METRIC_SET cup=300
+16-0485|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> hôm nay được mấy ly|METRIC_REPORT kind=water range=today
+16-0486|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> tắt nhắc uống nước|METRIC_SET remind=off
+16-0487|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> nâng lên 2 lít rưỡi|METRIC_GOAL kind=water value=2.5l
+16-0488|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 48kg >> mua cái cân 200 nghìn|EXPENSE_ADD amount=200000
+16-0489|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 52.5kg >> 65k|ASK reason=money
+16-0490|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> 2kg gạo hết 65k|EXPENSE_ADD amount=65000
+16-0491|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 65kg >> mua nước 80k|EXPENSE_ADD amount=80000
+16-0492|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 52.5kg >> hẹn Ngọc ngày 12/8|ASK
+16-0493|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> tỉ số 3/1 rồi|NONE
+16-0494|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 52.5kg >> cân nhắc kỹ đã|NONE
+16-0495|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> Mai nặng tình lắm|NONE
+16-0496|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 81kg >> mưa lớn quá, nước ngập rồi|NONE
+16-0497|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 70 kg >> nhip tim 88|METRIC_ADD kind=heart_rate value=88
+16-0498|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 48 kg >> huyet ap 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-0499|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 70 kg >> đo lại được 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0500|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 65 kg >> cân nặng 81 kí|METRIC_ADD kind=weight value=81
+16-0501|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 59.8 kg >> uống thêm 500ml nữa|METRIC_ADD kind=water value=500ml
+16-0502|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 52.5 kg >> nham, 81 kg moi dung|METRIC_EDIT kind=weight value=81
+16-0503|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 70 kg >> cái đó là của bà|METRIC_SET person=bà
+16-0504|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 48 kg >> đo lúc 19h45|METRIC_SET time=19:45
+16-0505|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 65 kg >> hôm qua là 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+16-0506|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 59.8 kg >> xóa số vừa ghi|METRIC_DELETE
+16-0507|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 59.8 kg >> có cao không|ASK reason=ask_doctor
+16-0508|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 81 kg >> vay co sao khong|ASK reason=ask_doctor
+16-0509|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 81 kg >> ngày nào cũng 8h sáng nhắc đo|REMINDER_ADD repeat=daily time=08:00
+16-0510|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 65 kg >> huyết áp 128/82 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0511|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 59.8 kg >> cân nặng 52.5 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0512|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 81kg >> tuần sau cân 65kg >> thang nay the nao|METRIC_REPORT range=month
+16-0513|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 70kg >> tăng hay giảm|METRIC_REPORT field=trend
+16-0514|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 52.5kg >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0515|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 52.5kg, nay 70kg >> ừm vẽ biểu đồ|METRIC_CHART
+16-0516|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 52.5kg, nay 70kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0517|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 70kg, nay 48kg >> ờ lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0518|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 48kg, nay 70kg >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-0519|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 70kg, nay 59.8kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0520|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|hôm qua 48kg, nay 70kg >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0521|Hỏi và so sánh|tự soạn|mở|viết tắt|hôm qua 48kg, nay 65kg >> thg này thế nào >> còn thg trước|METRIC_REPORT range=last_month
+16-0522|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 65kg, nay 59.8kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0523|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 52.5kg, nay 48kg >> cua me thi sao|METRIC_REPORT person=mẹ
+16-0524|Uống nước|tự soạn|mở|không dấu|theo dõi uống nước giúp mình >> vua uong 1 ly|METRIC_ADD kind=water value=1
+16-0525|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> 3 ly|METRIC_ADD kind=water value=3
+16-0526|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> uống rồi|METRIC_ADD kind=water
+16-0527|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> còn thiếu bao nhiêu|METRIC_REPORT kind=water field=remaining
+16-0528|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> tối đừng nhắc|METRIC_SET quiet=true
+16-0529|Uống nước|tự soạn|cất riêng|thêm từ đệm|theo dõi uống nước giúp mình >> vừa uống 2 cốc >> thêm 1 ly nữa giúp mình|METRIC_ADD kind=water value=1
+16-0530|Uống nước|tự soạn|cất riêng|chuẩn|theo dõi uống nước giúp mình >> cốc của mình 300ml|METRIC_SET cup=300
+16-0531|Uống nước|tự soạn|mở|không dấu|theo dõi uống nước giúp mình >> hom nay duoc may ly|METRIC_REPORT kind=water range=today
+16-0532|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> tắt nhắc uống nước|METRIC_SET remind=off
+16-0533|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> nâng lên 2 lít rưỡi|METRIC_GOAL kind=water value=2.5l
+16-0534|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> mua cái cân 15k nha|EXPENSE_ADD amount=15000
+16-0535|Dễ nhầm|tự soạn|cất riêng|không dấu|huyết áp 128/82 >> 65k|ASK reason=money
+16-0536|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 135/85 >> 2kg gao het 30 ngan|EXPENSE_ADD amount=30000
+16-0537|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 145/95 >> mua nuoc 20k|EXPENSE_ADD amount=20000
+16-0538|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 120/80 >> hen Tuan ngay 12/8|ASK
+16-0539|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 110/70 >> tỉ số 3/1 rồi|NONE
+16-0540|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 145/95 >> can nhac ky da|NONE
+16-0541|Dễ nhầm|tự soạn|cất riêng|không dấu|huyết áp 128/82 >> Thao nang tinh lam|NONE
+16-0542|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> ừm mưa lớn quá, nước ngập rồi|NONE
+16-0543|Ghi số đo|tự soạn|mở|không dấu|huyết áp 110/70 >> nhip tim 65|METRIC_ADD kind=heart_rate value=65
+16-0544|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 110/70 >> huyết áp 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-0545|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 135/85 >> đo lại được 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0546|Ghi số đo|tự soạn|mở|không dấu|huyết áp 110/70 >> can nang 59.8 ki|METRIC_ADD kind=weight value=59.8
+16-0547|Ghi số đo|tự soạn|mở|không dấu|huyết áp 145/95 >> uong them 500ml nua|METRIC_ADD kind=water value=500ml
+16-0548|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 135/85 >> nhầm, 65 kg mới đúng|METRIC_EDIT kind=weight value=65
+16-0549|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> cái đó là của vợ|METRIC_SET person=vợ
+16-0550|Ghi số đo|tự soạn|cất riêng|chuẩn|huyết áp 110/70 >> đo lúc 8h sáng|METRIC_SET time=08:00
+16-0551|Ghi số đo|tự soạn|mở|không dấu|huyết áp 145/95 >> hom qua la 65kg|METRIC_ADD kind=weight value=65 date=yesterday
+16-0552|Ghi số đo|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> xóa số vừa ghi nhá|METRIC_DELETE
+16-0553|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> có cao không|ASK reason=ask_doctor
+16-0554|Ghi số đo|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> bot ơi vậy có sao không|ASK reason=ask_doctor
+16-0555|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 135/85 >> ngày nào cũng 2h chiều nhắc đo|REMINDER_ADD repeat=daily time=14:00
+16-0556|Ghi số đo|tự soạn|cất riêng|thêm từ đệm|huyết áp 145/95 >> ừm huyết áp 135/85 >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0557|Ghi số đo|tự soạn|mở|không dấu|huyết áp 128/82 >> can nang 59.8 >> ừm hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0558|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 135/85 >> chiều đo 110/70 >> ừm tháng này thế nào|METRIC_REPORT range=month
+16-0559|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 59.8kg >> tuần sau cân 48kg >> à tăng hay giảm|METRIC_REPORT field=trend
+16-0560|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 65kg >> tuần sau cân 59.8kg >> cao nhat la bao nhieu|METRIC_REPORT field=max
+16-0561|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 52.5kg >> tuần sau cân 59.8kg >> ê vẽ biểu đồ|METRIC_CHART
+16-0562|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|cân nặng 59.8kg >> tuần sau cân 52.5kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0563|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 59.8kg >> tuần sau cân 65kg >> bot ơi lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0564|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 52.5kg >> tuần sau cân 70kg >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0565|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 52.5kg >> tuần sau cân 48kg >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0566|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|cân nặng 48kg >> tuần sau cân 65kg >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0567|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 70kg >> tuần sau cân 81kg >> thang nay the nao >> còn tháng trước|METRIC_REPORT range=last_month
+16-0568|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|cân nặng 65kg >> tuần sau cân 81kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0569|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 65kg >> tuần sau cân 81kg >> của bố thì sao|METRIC_REPORT person=bố
+16-0570|Uống nước|tự soạn|mở|không dấu|nhắc mình uống nước mỗi 2 tiếng >> vua uong 2 coc|METRIC_ADD kind=water value=2
+16-0571|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> 500ml|METRIC_ADD kind=water value=500ml
+16-0572|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> uống rồi|METRIC_ADD kind=water
+16-0573|Uống nước|tự soạn|mở|viết tắt|nhắc mình uống nước mỗi 2 tiếng >> còn thiếu bn|METRIC_REPORT kind=water field=remaining
+16-0574|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> tối đừng nhắc|METRIC_SET quiet=true
+16-0575|Uống nước|tự soạn|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 1 ly >> thêm 500ml nữa|METRIC_ADD kind=water value=500ml
+16-0576|Uống nước|tự soạn|cất riêng|viết tắt|nhắc mình uống nước mỗi 2 tiếng >> cốc của mk 300ml|METRIC_SET cup=300
+16-0577|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> hôm nay được mấy ly|METRIC_REPORT kind=water range=today
+16-0578|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> tắt nhắc uống nước|METRIC_SET remind=off
+16-0579|Uống nước|tự soạn|mở|thêm từ đệm|nhắc mình uống nước mỗi 2 tiếng >> nâng lên 2 lít rưỡi nhá|METRIC_GOAL kind=water value=2.5l
+16-0580|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 48kg >> mua cái cân 3tr5|EXPENSE_ADD amount=3500000
+16-0581|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 65kg >> 65k|ASK reason=money
+16-0582|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> 2kg gạo hết 45 nghìn|EXPENSE_ADD amount=45000
+16-0583|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> mua nước 70k|EXPENSE_ADD amount=70000
+16-0584|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 48kg >> hẹn Hoa ngày 12/8|ASK
+16-0585|Dễ nhầm|tự soạn|mở|thêm từ đệm|cân nặng 59.8kg >> ừm tỉ số 3/1 rồi|NONE
+16-0586|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> cân nhắc kỹ đã|NONE
+16-0587|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 52.5kg >> Sơn nặng tình lắm|NONE
+16-0588|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 52.5kg >> mưa lớn quá, nước ngập rồi|NONE
+16-0589|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0590|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 145/95 >> huyết áp 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0591|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 145/95 >> bot ơi đo lại được 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-0592|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> cân nặng 81 kí|METRIC_ADD kind=weight value=81
+16-0593|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 120/80 >> ờ uống thêm 2 cốc nữa|METRIC_ADD kind=water value=2
+16-0594|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 120/80 >> nhầm, 70 kg mới đúng|METRIC_EDIT kind=weight value=70
+16-0595|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> cái đó là của con|METRIC_SET person=con
+16-0596|Ghi số đo|tự soạn|cất riêng|chuẩn|sáng nay đo huyết áp 110/70 >> đo lúc 15h|METRIC_SET time=15:00
+16-0597|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 110/70 >> hom qua la 70kg|METRIC_ADD kind=weight value=70 date=yesterday
+16-0598|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 135/85 >> xóa số vừa ghi|METRIC_DELETE
+16-0599|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 135/85 >> co cao khong|ASK reason=ask_doctor
+16-0600|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 110/70 >> vay co sao khong|ASK reason=ask_doctor
+16-0601|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 128/82 >> ngay nao cung 11h trua nhac do|REMINDER_ADD repeat=daily time=11:00
+16-0602|Ghi số đo|tự soạn|cất riêng|không dấu|sáng nay đo huyết áp 128/82 >> huyet ap 110/70 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0603|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 128/82 >> cân nặng 70 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0604|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 59.8kg >> tháng này thế nào|METRIC_REPORT range=month
+16-0605|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 128/82 >> tăng hay giảm|METRIC_REPORT field=trend
+16-0606|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 135/85 >> chiều đo 110/70 >> cao nhat la bao nhieu|METRIC_REPORT field=max
+16-0607|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 128/82 >> vẽ biểu đồ|METRIC_CHART
+16-0608|Hỏi và so sánh|tự soạn|cất riêng|không dấu|huyết áp 110/70 >> chiều đo 128/82 >> trung binh tuan nay|METRIC_REPORT field=average range=week
+16-0609|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 110/70 >> chiều đo 120/80 >> lan gan nhat do khi nao|METRIC_QUERY field=last
+16-0610|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 120/80 >> chiều đo 110/70 >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0611|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> chiều đo 110/70 >> mục tiêu xuống 60kg nghen|METRIC_GOAL kind=weight value=60
+16-0612|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|huyết áp 120/80 >> chiều đo 110/70 >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0613|Hỏi và so sánh|tự soạn|mở|viết tắt|huyết áp 135/85 >> chiều đo 120/80 >> thg này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0614|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 128/82 >> chiều đo 135/85 >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0615|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 110/70 >> chiều đo 145/95 >> cua con thi sao|METRIC_REPORT person=con
+16-0616|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> vừa uống 3 ly|METRIC_ADD kind=water value=3
+16-0617|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> 3 ly|METRIC_ADD kind=water value=3
+16-0618|Uống nước|tự soạn|cất riêng|chuẩn|mục tiêu ngày uống 2 lít nước >> vừa uống 1 lít >> thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0619|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 145/95 >> mua cai can 35k|EXPENSE_ADD amount=35000
+16-0620|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 48kg >> 65k|ASK reason=money
+16-0621|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> 2kg gạo hết 50k|EXPENSE_ADD amount=50000
+16-0622|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 120/80 >> mua nuoc 70k|EXPENSE_ADD amount=70000
+16-0623|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> hẹn Hùng ngày 12/8|ASK
+16-0624|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> tỉ số 3/1 rồi|NONE
+16-0625|Dễ nhầm|tự soạn|mở|không dấu|cân nặng 81kg >> can nhac ky da|NONE
+16-0626|Dễ nhầm|tự soạn|cất riêng|không dấu|huyết áp 120/80 >> Nam nang tinh lam|NONE
+16-0627|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 135/85 >> mưa lớn quá, nước ngập rồi|NONE
+16-0628|Ghi số đo|tự soạn|mở|chuẩn|uống 2 cốc nước >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0629|Ghi số đo|tự soạn|mở|chuẩn|uống 3 ly nước >> huyết áp 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0630|Ghi số đo|tự soạn|mở|thêm từ đệm|uống 3 ly nước >> này đo lại được 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0631|Ghi số đo|tự soạn|mở|không dấu|uống 500ml nước >> can nang 70 ki|METRIC_ADD kind=weight value=70
+16-0632|Ghi số đo|tự soạn|mở|chuẩn|uống 3 ly nước >> uống thêm 500ml nữa|METRIC_ADD kind=water value=500ml
+16-0633|Ghi số đo|tự soạn|mở|không dấu|uống 1 lít nước >> nham, 48 kg moi dung|METRIC_EDIT kind=weight value=48
+16-0634|Ghi số đo|tự soạn|mở|chuẩn|uống 500ml nước >> cái đó là của con|METRIC_SET person=con
+16-0635|Ghi số đo|tự soạn|cất riêng|chuẩn|uống 500ml nước >> đo lúc 19h45|METRIC_SET time=19:45
+16-0636|Ghi số đo|tự soạn|mở|chuẩn|uống 500ml nước >> hôm qua là 48kg|METRIC_ADD kind=weight value=48 date=yesterday
+16-0637|Ghi số đo|tự soạn|mở|chuẩn|uống 2 cốc nước >> xóa số vừa ghi|METRIC_DELETE
+16-0638|Ghi số đo|tự soạn|mở|không dấu|uống 1 ly nước >> co cao khong|ASK reason=ask_doctor
+16-0639|Ghi số đo|tự soạn|mở|chuẩn|uống 1 lít nước >> vậy có sao không|ASK reason=ask_doctor
+16-0640|Ghi số đo|tự soạn|mở|thêm từ đệm|uống 3 ly nước >> ờ ngày nào cũng 19h45 nhắc đo|REMINDER_ADD repeat=daily time=19:45
+16-0641|Ghi số đo|tự soạn|cất riêng|không dấu|uống 2 cốc nước >> huyet ap 145/95 >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0642|Ghi số đo|tự soạn|mở|không dấu|uống 500ml nước >> can nang 52.5 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0643|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 48kg >> tuần sau cân 70kg >> tháng này thế nào|METRIC_REPORT range=month
+16-0644|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 70kg, nay 52.5kg >> tăng hay giảm|METRIC_REPORT field=trend
+16-0645|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 65kg, nay 81kg >> cao nhat la bao nhieu|METRIC_REPORT field=max
+16-0646|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 70kg, nay 52.5kg >> ve bieu do|METRIC_CHART
+16-0647|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 59.8kg, nay 48kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0648|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 59.8kg, nay 81kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0649|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 52.5kg, nay 70kg >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-0650|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 59.8kg, nay 52.5kg >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0651|Hỏi và so sánh|tự soạn|cất riêng|không dấu|hôm qua 70kg, nay 81kg >> con bao nhieu kg nua|METRIC_REPORT field=remaining
+16-0652|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 59.8kg, nay 48kg >> thang nay the nao >> ờ còn tháng trước|METRIC_REPORT range=last_month
+16-0653|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 81kg, nay 59.8kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0654|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 70kg, nay 52.5kg >> của vợ thì sao|METRIC_REPORT person=vợ
+16-0655|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 1 lít|METRIC_ADD kind=water value=1l
+16-0656|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> 1 lít|METRIC_ADD kind=water value=1l
+16-0657|Uống nước|tự soạn|cất riêng|thêm từ đệm|theo dõi uống nước giúp mình >> vừa uống 2 cốc >> thêm 500ml nữa nha|METRIC_ADD kind=water value=500ml
+16-0658|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> mua cái cân 35k|EXPENSE_ADD amount=35000
+16-0659|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 70kg >> 65k|ASK reason=money
+16-0660|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> 2kg gạo hết 65k|EXPENSE_ADD amount=65000
+16-0661|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 145/95 >> mua nước 35k|EXPENSE_ADD amount=35000
+16-0662|Dễ nhầm|tự soạn|mở|không dấu|cân nặng 52.5kg >> hen Minh ngay 12/8|ASK
+16-0663|Dễ nhầm|tự soạn|mở|viết tắt|cân nặng 81kg >> tỉ số 3/1 r|NONE
+16-0664|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 135/85 >> ừm cân nhắc kỹ đã|NONE
+16-0665|Dễ nhầm|tự soạn|cất riêng|không dấu|cân nặng 59.8kg >> Ngoc nang tinh lam|NONE
+16-0666|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 65kg >> mưa lớn quá, nước ngập rồi|NONE
+16-0667|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 52.5kg >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0668|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 48kg >> huyết áp 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-0669|Ghi số đo|tự soạn|mở|không dấu|cân nặng 52.5kg >> do lai duoc 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0670|Ghi số đo|tự soạn|mở|không dấu|cân nặng 48kg >> can nang 81 ki|METRIC_ADD kind=weight value=81
+16-0671|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 48kg >> uống thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-0672|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 81kg >> nhầm, 59.8 kg mới đúng|METRIC_EDIT kind=weight value=59.8
+16-0673|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> cái đó là của bà|METRIC_SET person=bà
+16-0674|Ghi số đo|tự soạn|cất riêng|chuẩn|cân nặng 65kg >> đo lúc 11h trưa|METRIC_SET time=11:00
+16-0675|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 70kg >> ừm hôm qua là 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+16-0676|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> xóa số vừa ghi|METRIC_DELETE
+16-0677|Ghi số đo|tự soạn|mở|viết tắt|huyết áp 135/85 >> có cao ko|ASK reason=ask_doctor
+16-0678|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 70kg >> vậy có sao không|ASK reason=ask_doctor
+16-0679|Ghi số đo|tự soạn|mở|không dấu|cân nặng 48kg >> ngay nao cung 10 gio kem 15 nhac do|REMINDER_ADD repeat=daily time=09:45
+16-0680|Ghi số đo|tự soạn|cất riêng|thêm từ đệm|cân nặng 59.8kg >> huyết áp 128/82 >> ê nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0681|Ghi số đo|tự soạn|mở|không dấu|cân nặng 48kg >> can nang 65 >> hồi tuần trước bn|METRIC_QUERY kind=weight range=last_week
+16-0682|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 110/70 >> chiều đo 135/85 >> tháng này thế nào|METRIC_REPORT range=month
+16-0683|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 81kg >> tuần sau cân 59.8kg >> tang hay giam|METRIC_REPORT field=trend
+16-0684|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 52.5kg >> tuần sau cân 70kg >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0685|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 70kg >> vẽ biểu đồ|METRIC_CHART
+16-0686|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> tuần sau cân 52.5kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0687|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 48kg >> tuần sau cân 81kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0688|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 52.5kg >> tuần sau cân 59.8kg >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-0689|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 70kg >> tuần sau cân 59.8kg >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0690|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|cân nặng 81kg >> tuần sau cân 65kg >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0691|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 48kg >> tuần sau cân 65kg >> ê tháng này thế nào >> còn thg trước|METRIC_REPORT range=last_month
+16-0692|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> tuần sau cân 65kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0693|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 81kg >> tuần sau cân 52.5kg >> cua vo thi sao|METRIC_REPORT person=vợ
+16-0694|Uống nước|tự soạn|mở|không dấu|nhắc mình uống nước mỗi 2 tiếng >> vua uong 500ml|METRIC_ADD kind=water value=500ml
+16-0695|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> 3 ly|METRIC_ADD kind=water value=3
+16-0696|Uống nước|tự soạn|cất riêng|không dấu|nhắc mình uống nước mỗi 2 tiếng >> vua uong 3 ly >> thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-0697|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 128/82 >> mua cai can 3tr5|EXPENSE_ADD amount=3500000
+16-0698|Dễ nhầm|tự soạn|cất riêng|chuẩn|huyết áp 145/95 >> 65k|ASK reason=money
+16-0699|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 110/70 >> 2kg gạo hết 50k|EXPENSE_ADD amount=50000
+16-0700|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 145/95 >> mua nước 45 nghìn|EXPENSE_ADD amount=45000
+16-0701|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 110/70 >> này hẹn Minh ngày 12/8|ASK
+16-0702|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 145/95 >> ti so 3/1 roi|NONE
+16-0703|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 65kg >> cân nhắc kỹ đã|NONE
+16-0704|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|cân nặng 59.8kg >> ừm Sơn nặng tình lắm|NONE
+16-0705|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 110/70 >> mua lon qua, nuoc ngap roi|NONE
+16-0706|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 81 kg >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0707|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 81 kg >> huyết áp 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-0708|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 52.5 kg >> do lai duoc 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0709|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 48 kg >> cân nặng 52.5 kí|METRIC_ADD kind=weight value=52.5
+16-0710|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 52.5 kg >> uống thêm 3 ly nữa|METRIC_ADD kind=water value=3
+16-0711|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 48 kg >> nhầm, 59.8 kg mới đúng|METRIC_EDIT kind=weight value=59.8
+16-0712|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 70 kg >> cái đó là của bố|METRIC_SET person=bố
+16-0713|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 48 kg >> đo lúc 8h tối|METRIC_SET time=20:00
+16-0714|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 81 kg >> hom qua la 52.5kg|METRIC_ADD kind=weight value=52.5 date=yesterday
+16-0715|Ghi số đo|tự soạn|mở|thêm từ đệm|hôm nay cân được 65 kg >> xóa số vừa ghi nhé|METRIC_DELETE
+16-0716|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 52.5 kg >> co cao khong|ASK reason=ask_doctor
+16-0717|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 59.8 kg >> vay co sao khong|ASK reason=ask_doctor
+16-0718|Ghi số đo|tự soạn|mở|thêm từ đệm|hôm nay cân được 81 kg >> à ngày nào cũng 10 giờ kém 15 nhắc đo|REMINDER_ADD repeat=daily time=09:45
+16-0719|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 65 kg >> huyết áp 120/80 >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0720|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 70 kg >> cân nặng 81 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0721|Hỏi và so sánh|tự soạn|mở|viết tắt|hôm qua 81kg, nay 59.8kg >> thg này thế nào|METRIC_REPORT range=month
+16-0722|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 120/80 >> tăng hay giảm|METRIC_REPORT field=trend
+16-0723|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 120/80 >> chiều đo 128/82 >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0724|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 145/95 >> chiều đo 110/70 >> ve bieu do|METRIC_CHART
+16-0725|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|huyết áp 120/80 >> chiều đo 128/82 >> à trung bình tuần này|METRIC_REPORT field=average range=week
+16-0726|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 128/82 >> chiều đo 135/85 >> bot ơi lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0727|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 48kg >> tuần sau cân 70kg >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0728|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 110/70 >> chiều đo 145/95 >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0729|Hỏi và so sánh|tự soạn|cất riêng|không dấu|huyết áp 110/70 >> chiều đo 135/85 >> con bao nhieu kg nua|METRIC_REPORT field=remaining
+16-0730|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 120/80 >> chiều đo 135/85 >> ờ tháng này thế nào >> này còn tháng trước|METRIC_REPORT range=last_month
+16-0731|Hỏi và so sánh|tự soạn|cất riêng|không dấu|huyết áp 120/80 >> chiều đo 110/70 >> xuat ra gui bac si|EXPORT kind=metric
+16-0732|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 135/85 >> chiều đo 145/95 >> bot ơi của vợ thì sao|METRIC_REPORT person=vợ
+16-0733|Uống nước|tự soạn|mở|không dấu|mục tiêu ngày uống 2 lít nước >> vua uong 1 ly|METRIC_ADD kind=water value=1
+16-0734|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> 1 ly|METRIC_ADD kind=water value=1
+16-0735|Uống nước|tự soạn|cất riêng|thêm từ đệm|mục tiêu ngày uống 2 lít nước >> vừa uống 2 cốc >> thêm 500ml nữa nha|METRIC_ADD kind=water value=500ml
+16-0736|Dễ nhầm|tự soạn|mở|thêm từ đệm|cân nặng 52.5kg >> này mua cái cân 450k|EXPENSE_ADD amount=450000
+16-0737|Dễ nhầm|tự soạn|cất riêng|chuẩn|huyết áp 135/85 >> 65k|ASK reason=money
+16-0738|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> 2kg gạo hết 80k|EXPENSE_ADD amount=80000
+16-0739|Dễ nhầm|tự soạn|mở|thêm từ đệm|cân nặng 52.5kg >> mua nước 70k nhe|EXPENSE_ADD amount=70000
+16-0740|Dễ nhầm|tự soạn|mở|thêm từ đệm|cân nặng 70kg >> này hẹn Bình ngày 12/8|ASK
+16-0741|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 135/85 >> tỉ số 3/1 rồi|NONE
+16-0742|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 110/70 >> ờ cân nhắc kỹ đã|NONE
+16-0743|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|huyết áp 145/95 >> ê Lan nặng tình lắm|NONE
+16-0744|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> mưa lớn quá, nước ngập rồi|NONE
+16-0745|Ghi số đo|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> này nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0746|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> huyết áp 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0747|Ghi số đo|tự soạn|mở|không dấu|huyết áp 145/95 >> do lai duoc 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-0748|Ghi số đo|tự soạn|mở|không dấu|huyết áp 145/95 >> can nang 48 ki|METRIC_ADD kind=weight value=48
+16-0749|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> uống thêm 2 cốc nữa|METRIC_ADD kind=water value=2
+16-0750|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 128/82 >> nhầm, 81 kg mới đúng|METRIC_EDIT kind=weight value=81
+16-0751|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 110/70 >> cái đó là của bà|METRIC_SET person=bà
+16-0752|Ghi số đo|tự soạn|cất riêng|chuẩn|huyết áp 135/85 >> đo lúc 9 giờ tối|METRIC_SET time=21:00
+16-0753|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> hôm qua là 70kg|METRIC_ADD kind=weight value=70 date=yesterday
+16-0754|Ghi số đo|tự soạn|mở|thêm từ đệm|huyết áp 110/70 >> ừm xóa số vừa ghi|METRIC_DELETE
+16-0755|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 120/80 >> có cao không|ASK reason=ask_doctor
+16-0756|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 145/95 >> vay co sao khong|ASK reason=ask_doctor
+16-0757|Ghi số đo|tự soạn|mở|không dấu|huyết áp 128/82 >> ngay nao cung 11h trua nhac do|REMINDER_ADD repeat=daily time=11:00
+16-0758|Ghi số đo|tự soạn|cất riêng|không dấu|huyết áp 128/82 >> huyet ap 145/95 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0759|Ghi số đo|tự soạn|mở|không dấu|huyết áp 145/95 >> can nang 52.5 >> hồi tuần trước bn|METRIC_QUERY kind=weight range=last_week
+16-0760|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 81kg >> tuần sau cân 52.5kg >> bot ơi tháng này thế nào|METRIC_REPORT range=month
+16-0761|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 48kg, nay 70kg >> tang hay giam|METRIC_REPORT field=trend
+16-0762|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 81kg >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0763|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 59.8kg, nay 81kg >> vẽ biểu đồ|METRIC_CHART
+16-0764|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 81kg, nay 48kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0765|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 81kg, nay 70kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0766|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 81kg >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0767|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 81kg, nay 70kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0768|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|cân nặng 65kg >> tuần sau cân 48kg >> ờ còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0769|Hỏi và so sánh|tự soạn|mở|viết tắt|cân nặng 81kg >> tuần sau cân 52.5kg >> thg này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0770|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 65kg, nay 81kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0771|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 81kg >> của bà thì sao|METRIC_REPORT person=bà
+16-0772|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> vừa uống 500ml|METRIC_ADD kind=water value=500ml
+16-0773|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> 1 ly|METRIC_ADD kind=water value=1
+16-0774|Uống nước|tự soạn|cất riêng|không dấu|theo dõi uống nước giúp mình >> vừa uống 3 ly >> them 2 coc nua|METRIC_ADD kind=water value=2
+16-0775|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> mua cái cân 1 củ|EXPENSE_ADD amount=1000000
+16-0776|Dễ nhầm|tự soạn|cất riêng|chuẩn|huyết áp 120/80 >> 65k|ASK reason=money
+16-0777|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 135/85 >> 2kg gạo hết 70k|EXPENSE_ADD amount=70000
+16-0778|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> mua nước 20k|EXPENSE_ADD amount=20000
+16-0779|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 135/85 >> hẹn Minh ngày 12/8|ASK
+16-0780|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> tỉ số 3/1 rồi|NONE
+16-0781|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> cân nhắc kỹ đã|NONE
+16-0782|Dễ nhầm|tự soạn|cất riêng|không dấu|huyết áp 145/95 >> Thao nang tinh lam|NONE
+16-0783|Dễ nhầm|tự soạn|mở|không dấu|cân nặng 59.8kg >> mua lon qua, nuoc ngap roi|NONE
+16-0784|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 120/80 >> ờ nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0785|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 110/70 >> huyet ap 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-0786|Ghi số đo|tự soạn|mở|viết tắt|sáng nay đo huyết áp 128/82 >> đo lại dc 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0787|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 120/80 >> can nang 65 ki|METRIC_ADD kind=weight value=65
+16-0788|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 145/95 >> uống thêm 3 ly nữa nhá|METRIC_ADD kind=water value=3
+16-0789|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> nhầm, 48 kg mới đúng|METRIC_EDIT kind=weight value=48
+16-0790|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 120/80 >> cái đó là của vợ|METRIC_SET person=vợ
+16-0791|Ghi số đo|tự soạn|cất riêng|chuẩn|sáng nay đo huyết áp 135/85 >> đo lúc 8h tối|METRIC_SET time=20:00
+16-0792|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> hôm qua là 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+16-0793|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 145/95 >> xóa số vừa ghi|METRIC_DELETE
+16-0794|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 128/82 >> à có cao không|ASK reason=ask_doctor
+16-0795|Ghi số đo|tự soạn|mở|chuẩn|uống 500ml nước >> vậy có sao không|ASK reason=ask_doctor
+16-0796|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 135/85 >> ngày nào cũng 6 rưỡi sáng nhắc đo|REMINDER_ADD repeat=daily time=06:30
+16-0797|Ghi số đo|tự soạn|cất riêng|không dấu|sáng nay đo huyết áp 135/85 >> huyết áp 120/80 >> nhip tim 88|METRIC_ADD kind=heart_rate value=88
+16-0798|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 120/80 >> cân nặng 48 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0799|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 128/82 >> chiều đo 110/70 >> thang nay the nao|METRIC_REPORT range=month
+16-0800|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 65kg >> tuần sau cân 81kg >> tăng hay giảm|METRIC_REPORT field=trend
+16-0801|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 65kg >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0802|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 52.5kg >> tuần sau cân 48kg >> vẽ biểu đồ|METRIC_CHART
+16-0803|Hỏi và so sánh|tự soạn|cất riêng|không dấu|cân nặng 59.8kg >> tuần sau cân 81kg >> trung binh tuan nay|METRIC_REPORT field=average range=week
+16-0804|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 81kg >> tuần sau cân 48kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0805|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 59.8kg >> tuần sau cân 65kg >> ê hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0806|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 70kg >> tuần sau cân 65kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0807|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|cân nặng 48kg >> tuần sau cân 52.5kg >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0808|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 52.5kg >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0809|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|cân nặng 65kg >> tuần sau cân 70kg >> xuất ra gửi bác sĩ nhé|EXPORT kind=metric
+16-0810|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 81kg >> tuần sau cân 65kg >> của bà thì sao|METRIC_REPORT person=bà
+16-0811|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> vừa uống 2 cốc|METRIC_ADD kind=water value=2
+16-0812|Uống nước|tự soạn|mở|không dấu|nhắc mình uống nước mỗi 2 tiếng >> 1 lit|METRIC_ADD kind=water value=1l
+16-0813|Uống nước|tự soạn|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 500ml >> thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0814|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 81kg >> mua cái cân 250.000đ|EXPENSE_ADD amount=250000
+16-0815|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> 65k|ASK reason=money
+16-0816|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> 2kg gạo hết 25k|EXPENSE_ADD amount=25000
+16-0817|Dễ nhầm|tự soạn|mở|thêm từ đệm|cân nặng 48kg >> bot ơi mua nước 100k|EXPENSE_ADD amount=100000
+16-0818|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 65kg >> hẹn Vy ngày 12/8|ASK
+16-0819|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 52.5kg >> tỉ số 3/1 rồi|NONE
+16-0820|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> cân nhắc kỹ đã|NONE
+16-0821|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> Bình nặng tình lắm|NONE
+16-0822|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 70kg >> mưa lớn quá, nước ngập rồi|NONE
+16-0823|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0824|Ghi số đo|tự soạn|mở|chuẩn|uống 3 ly nước >> huyết áp 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-0825|Ghi số đo|tự soạn|mở|thêm từ đệm|uống 1 lít nước >> à đo lại được 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0826|Ghi số đo|tự soạn|mở|chuẩn|uống 1 lít nước >> cân nặng 59.8 kí|METRIC_ADD kind=weight value=59.8
+16-0827|Ghi số đo|tự soạn|mở|chuẩn|uống 2 cốc nước >> uống thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-0828|Ghi số đo|tự soạn|mở|không dấu|uống 2 cốc nước >> nham, 70 kg moi dung|METRIC_EDIT kind=weight value=70
+16-0829|Ghi số đo|tự soạn|mở|không dấu|uống 500ml nước >> cai do la cua bo|METRIC_SET person=bố
+16-0830|Ghi số đo|tự soạn|cất riêng|không dấu|uống 1 ly nước >> do luc 11h trua|METRIC_SET time=11:00
+16-0831|Ghi số đo|tự soạn|mở|chuẩn|uống 500ml nước >> hôm qua là 59.8kg|METRIC_ADD kind=weight value=59.8 date=yesterday
+16-0832|Ghi số đo|tự soạn|mở|chuẩn|uống 1 ly nước >> xóa số vừa ghi|METRIC_DELETE
+16-0833|Ghi số đo|tự soạn|mở|chuẩn|uống 3 ly nước >> có cao không|ASK reason=ask_doctor
+16-0834|Ghi số đo|tự soạn|mở|chuẩn|uống 2 cốc nước >> vậy có sao không|ASK reason=ask_doctor
+16-0835|Ghi số đo|tự soạn|mở|chuẩn|uống 1 lít nước >> ngày nào cũng 7h nhắc đo|REMINDER_ADD repeat=daily time=07:00
+16-0836|Ghi số đo|tự soạn|cất riêng|thêm từ đệm|uống 2 cốc nước >> ừm huyết áp 120/80 >> nhip tim 88|METRIC_ADD kind=heart_rate value=88
+16-0837|Ghi số đo|tự soạn|mở|không dấu|uống 2 cốc nước >> can nang 52.5 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0838|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 65kg, nay 70kg >> ờ tháng này thế nào|METRIC_REPORT range=month
+16-0839|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 135/85 >> chiều đo 110/70 >> ừm tăng hay giảm|METRIC_REPORT field=trend
+16-0840|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 135/85 >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0841|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 81kg >> vẽ biểu đồ|METRIC_CHART
+16-0842|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 145/95 >> chiều đo 110/70 >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0843|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 135/85 >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0844|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 135/85 >> chiều đo 120/80 >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-0845|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 48kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0846|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 110/70 >> chiều đo 120/80 >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0847|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 110/70 >> chiều đo 120/80 >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0848|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 120/80 >> chiều đo 145/95 >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0849|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 145/95 >> chiều đo 120/80 >> ờ của bố thì sao|METRIC_REPORT person=bố
+16-0850|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> vừa uống 1 lít|METRIC_ADD kind=water value=1l
+16-0851|Uống nước|tự soạn|mở|không dấu|mục tiêu ngày uống 2 lít nước >> 500ml|METRIC_ADD kind=water value=500ml
+16-0852|Uống nước|tự soạn|cất riêng|không dấu|mục tiêu ngày uống 2 lít nước >> vua uong 1 lit >> them 2 coc nua|METRIC_ADD kind=water value=2
+16-0853|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> mua cái cân 90k|EXPENSE_ADD amount=90000
+16-0854|Dễ nhầm|tự soạn|cất riêng|chuẩn|cân nặng 59.8kg >> 65k|ASK reason=money
+16-0855|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 145/95 >> 2kg gạo hết 45 nghìn|EXPENSE_ADD amount=45000
+16-0856|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> mua nước 25k|EXPENSE_ADD amount=25000
+16-0857|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 135/85 >> này hẹn Ngọc ngày 12/8|ASK
+16-0858|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 65kg >> tỉ số 3/1 rồi|NONE
+16-0859|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 120/80 >> cân nhắc kỹ đã|NONE
+16-0860|Dễ nhầm|tự soạn|cất riêng|không dấu|huyết áp 145/95 >> Quan nang tinh lam|NONE
+16-0861|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 128/82 >> mua lon qua, nuoc ngap roi|NONE
+16-0862|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 65kg >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0863|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 70kg >> huyết áp 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0864|Ghi số đo|tự soạn|mở|không dấu|cân nặng 52.5kg >> do lai duoc 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-0865|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 48kg >> cân nặng 70 kí|METRIC_ADD kind=weight value=70
+16-0866|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 52.5kg >> uống thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0867|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 65kg >> ừm nhầm, 81 kg mới đúng|METRIC_EDIT kind=weight value=81
+16-0868|Ghi số đo|tự soạn|mở|không dấu|cân nặng 81kg >> cai do la cua me|METRIC_SET person=mẹ
+16-0869|Ghi số đo|tự soạn|cất riêng|chuẩn|cân nặng 52.5kg >> đo lúc 7h|METRIC_SET time=07:00
+16-0870|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 48kg >> hôm qua là 65kg|METRIC_ADD kind=weight value=65 date=yesterday
+16-0871|Ghi số đo|tự soạn|mở|không dấu|cân nặng 65kg >> xoa so vua ghi|METRIC_DELETE
+16-0872|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> có cao không|ASK reason=ask_doctor
+16-0873|Ghi số đo|tự soạn|mở|thêm từ đệm|huyết áp 120/80 >> à vậy có sao không|ASK reason=ask_doctor
+16-0874|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 81kg >> ngày nào cũng 8h sáng nhắc đo|REMINDER_ADD repeat=daily time=08:00
+16-0875|Ghi số đo|tự soạn|cất riêng|không dấu|hôm nay cân được 48 kg >> huyet ap 110/70 >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0876|Ghi số đo|tự soạn|mở|không dấu|cân nặng 52.5kg >> cân nặng 59.8 >> hoi tuan truoc bao nhieu|METRIC_QUERY kind=weight range=last_week
+16-0877|Hỏi và so sánh|tự soạn|mở|viết tắt|cân nặng 70kg >> tuần sau cân 81kg >> thg này thế nào|METRIC_REPORT range=month
+16-0878|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 59.8kg, nay 48kg >> tăng hay giảm|METRIC_REPORT field=trend
+16-0879|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 65kg >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0880|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 65kg >> vẽ biểu đồ|METRIC_CHART
+16-0881|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 70kg, nay 52.5kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0882|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 70kg, nay 59.8kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0883|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 52.5kg, nay 59.8kg >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-0884|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 48kg, nay 52.5kg >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0885|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|hôm qua 65kg, nay 81kg >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-0886|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 52.5kg >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0887|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 52.5kg, nay 65kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0888|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 52.5kg, nay 81kg >> à của mẹ thì sao|METRIC_REPORT person=mẹ
+16-0889|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 1 ly|METRIC_ADD kind=water value=1
+16-0890|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> 1 ly|METRIC_ADD kind=water value=1
+16-0891|Uống nước|tự soạn|cất riêng|chuẩn|theo dõi uống nước giúp mình >> vừa uống 3 ly >> thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-0892|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 65kg >> mua cái cân 35k|EXPENSE_ADD amount=35000
+16-0893|Dễ nhầm|tự soạn|cất riêng|chuẩn|huyết áp 110/70 >> 65k|ASK reason=money
+16-0894|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> 2kg gạo hết 35k|EXPENSE_ADD amount=35000
+16-0895|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 48kg >> mua nước 25k|EXPENSE_ADD amount=25000
+16-0896|Dễ nhầm|tự soạn|mở|thêm từ đệm|cân nặng 48kg >> ừm hẹn Yến ngày 12/8|ASK
+16-0897|Dễ nhầm|tự soạn|cất riêng|không dấu|cân nặng 52.5kg >> Vy nang tinh lam|NONE
+16-0898|Dễ nhầm|tự soạn|mở|viết tắt|cân nặng 48kg >> mưa lớn quá, nước ngập r|NONE
+16-0899|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 52.5 kg >> nhip tim 88|METRIC_ADD kind=heart_rate value=88
+16-0900|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 59.8 kg >> huyết áp 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0901|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 52.5 kg >> đo lại được 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-0902|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 48 kg >> cân nặng 81 kí|METRIC_ADD kind=weight value=81
+16-0903|Ghi số đo|tự soạn|mở|thêm từ đệm|hôm nay cân được 70 kg >> uống thêm 1 ly nữa nhá|METRIC_ADD kind=water value=1
+16-0904|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 65 kg >> nham, 52.5 kg moi dung|METRIC_EDIT kind=weight value=52.5
+16-0905|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 70 kg >> cai do la cua vo|METRIC_SET person=vợ
+16-0906|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 70 kg >> đo lúc 9 giờ tối|METRIC_SET time=21:00
+16-0907|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 48 kg >> hôm qua là 65kg|METRIC_ADD kind=weight value=65 date=yesterday
+16-0908|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 70 kg >> xóa số vừa ghi|METRIC_DELETE
+16-0909|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 81 kg >> có cao không|ASK reason=ask_doctor
+16-0910|Ghi số đo|tự soạn|mở|thêm từ đệm|hôm nay cân được 48 kg >> ê vậy có sao không|ASK reason=ask_doctor
+16-0911|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 65 kg >> ngày nào cũng 11h trưa nhắc đo|REMINDER_ADD repeat=daily time=11:00
+16-0912|Ghi số đo|tự soạn|cất riêng|không dấu|hôm nay cân được 65 kg >> huyết áp 110/70 >> nhip tim 72|METRIC_ADD kind=heart_rate value=72
+16-0913|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 59.8 kg >> can nang 65 >> hoi tuan truoc bao nhieu|METRIC_QUERY kind=weight range=last_week
+16-0914|Hỏi và so sánh|tự soạn|mở|viết tắt|huyết áp 110/70 >> chiều đo 120/80 >> thg này thế nào|METRIC_REPORT range=month
+16-0915|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 59.8kg >> tuần sau cân 65kg >> tang hay giam|METRIC_REPORT field=trend
+16-0916|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 70kg >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0917|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 59.8kg >> tuần sau cân 48kg >> vẽ biểu đồ nhá|METRIC_CHART
+16-0918|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> tuần sau cân 70kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-0919|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 52.5kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0920|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 110/70 >> chiều đo 128/82 >> ừm hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0921|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 65kg >> tuần sau cân 70kg >> muc tieu xuong 60kg|METRIC_GOAL kind=weight value=60
+16-0922|Hỏi và so sánh|tự soạn|cất riêng|không dấu|cân nặng 70kg >> tuần sau cân 52.5kg >> con bao nhieu kg nua|METRIC_REPORT field=remaining
+16-0923|Hỏi và so sánh|tự soạn|mở|viết tắt|cân nặng 52.5kg >> tuần sau cân 70kg >> tháng này thế nào >> còn thg trước|METRIC_REPORT range=last_month
+16-0924|Hỏi và so sánh|tự soạn|cất riêng|không dấu|cân nặng 52.5kg >> tuần sau cân 70kg >> xuat ra gui bac si|EXPORT kind=metric
+16-0925|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 48kg >> của con thì sao|METRIC_REPORT person=con
+16-0926|Uống nước|tự soạn|mở|không dấu|theo dõi uống nước giúp mình >> vua uong 1 lit|METRIC_ADD kind=water value=1l
+16-0927|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> 2 cốc|METRIC_ADD kind=water value=2
+16-0928|Uống nước|tự soạn|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 1 lít >> thêm 3 ly nữa|METRIC_ADD kind=water value=3
+16-0929|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> mua cái cân 35k|EXPENSE_ADD amount=35000
+16-0930|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 120/80 >> 2kg gạo hết 100k nhá|EXPENSE_ADD amount=100000
+16-0931|Dễ nhầm|tự soạn|mở|thêm từ đệm|huyết áp 128/82 >> mua nước 45 nghìn nhe|EXPENSE_ADD amount=45000
+16-0932|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 135/85 >> hẹn Dũng ngày 12/8|ASK
+16-0933|Dễ nhầm|tự soạn|cất riêng|chuẩn|huyết áp 145/95 >> Dũng nặng tình lắm|NONE
+16-0934|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-0935|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 110/70 >> huyết áp 128/82|METRIC_ADD kind=blood_pressure value=128/82
+16-0936|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 128/82 >> đo lại được 145/95|METRIC_ADD kind=blood_pressure value=145/95
+16-0937|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> cân nặng 65 kí|METRIC_ADD kind=weight value=65
+16-0938|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 128/82 >> uống thêm 500ml nữa|METRIC_ADD kind=water value=500ml
+16-0939|Ghi số đo|tự soạn|mở|không dấu|huyết áp 145/95 >> nham, 52.5 kg moi dung|METRIC_EDIT kind=weight value=52.5
+16-0940|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 145/95 >> cái đó là của mẹ|METRIC_SET person=mẹ
+16-0941|Ghi số đo|tự soạn|cất riêng|thêm từ đệm|huyết áp 120/80 >> đo lúc 8h tối nha|METRIC_SET time=20:00
+16-0942|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 120/80 >> hôm qua là 59.8kg|METRIC_ADD kind=weight value=59.8 date=yesterday
+16-0943|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 135/85 >> xóa số vừa ghi|METRIC_DELETE
+16-0944|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> có cao không|ASK reason=ask_doctor
+16-0945|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 120/80 >> vay co sao khong|ASK reason=ask_doctor
+16-0946|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 128/82 >> ngày nào cũng 19h45 nhắc đo|REMINDER_ADD repeat=daily time=19:45
+16-0947|Ghi số đo|tự soạn|cất riêng|chuẩn|huyết áp 110/70 >> huyết áp 120/80 >> nhịp tim 72|METRIC_ADD kind=heart_rate value=72
+16-0948|Ghi số đo|tự soạn|mở|thêm từ đệm|huyết áp 128/82 >> ờ cân nặng 81 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-0949|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 52.5kg, nay 59.8kg >> à tháng này thế nào|METRIC_REPORT range=month
+16-0950|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 110/70 >> tăng hay giảm|METRIC_REPORT field=trend
+16-0951|Hỏi và so sánh|tự soạn|mở|viết tắt|huyết áp 120/80 >> chiều đo 110/70 >> cao nhất là bn|METRIC_REPORT field=max
+16-0952|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 120/80 >> vẽ biểu đồ|METRIC_CHART
+16-0953|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|huyết áp 135/85 >> chiều đo 145/95 >> này trung bình tuần này|METRIC_REPORT field=average range=week
+16-0954|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 110/70 >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0955|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 110/70 >> chiều đo 120/80 >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-0956|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|huyết áp 120/80 >> chiều đo 128/82 >> mục tiêu xuống 60kg nhé|METRIC_GOAL kind=weight value=60
+16-0957|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|huyết áp 135/85 >> chiều đo 128/82 >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0958|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 110/70 >> chiều đo 145/95 >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0959|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|hôm qua 65kg, nay 48kg >> xuất ra gửi bác sĩ nhe|EXPORT kind=metric
+16-0960|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 135/85 >> chiều đo 128/82 >> của con thì sao|METRIC_REPORT person=con
+16-0961|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> vừa uống 3 ly|METRIC_ADD kind=water value=3
+16-0962|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> 500ml|METRIC_ADD kind=water value=500ml
+16-0963|Uống nước|tự soạn|cất riêng|không dấu|mục tiêu ngày uống 2 lít nước >> vua uong 1 ly >> thêm 2 cốc nữa|METRIC_ADD kind=water value=2
+16-0964|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> mua cái cân 60 nghìn|EXPENSE_ADD amount=60000
+16-0965|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 81kg >> 2kg gạo hết 50k|EXPENSE_ADD amount=50000
+16-0966|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 81kg >> mua nước 50k|EXPENSE_ADD amount=50000
+16-0967|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 48kg >> hẹn Thảo ngày 12/8|ASK
+16-0968|Dễ nhầm|tự soạn|cất riêng|không dấu|cân nặng 65kg >> Mai nang tinh lam|NONE
+16-0969|Ghi số đo|tự soạn|mở|thêm từ đệm|uống 1 lít nước >> ê nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0970|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 135/85 >> huyet ap 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-0971|Ghi số đo|tự soạn|mở|chuẩn|uống 1 ly nước >> đo lại được 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-0972|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 128/82 >> cân nặng 70 kí|METRIC_ADD kind=weight value=70
+16-0973|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> uống thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-0974|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> nhầm, 65 kg mới đúng|METRIC_EDIT kind=weight value=65
+16-0975|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 145/95 >> cái đó là của vợ nhé|METRIC_SET person=vợ
+16-0976|Ghi số đo|tự soạn|cất riêng|thêm từ đệm|sáng nay đo huyết áp 120/80 >> đo lúc 15h nhé|METRIC_SET time=15:00
+16-0977|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 110/70 >> hôm qua là 59.8kg|METRIC_ADD kind=weight value=59.8 date=yesterday
+16-0978|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 128/82 >> xóa số vừa ghi|METRIC_DELETE
+16-0979|Ghi số đo|tự soạn|mở|không dấu|uống 1 lít nước >> co cao khong|ASK reason=ask_doctor
+16-0980|Ghi số đo|tự soạn|mở|thêm từ đệm|sáng nay đo huyết áp 128/82 >> bot ơi vậy có sao không|ASK reason=ask_doctor
+16-0981|Ghi số đo|tự soạn|mở|không dấu|sáng nay đo huyết áp 135/85 >> ngay nao cung 8h sang nhac do|REMINDER_ADD repeat=daily time=08:00
+16-0982|Ghi số đo|tự soạn|cất riêng|không dấu|sáng nay đo huyết áp 135/85 >> huyet ap 128/82 >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-0983|Ghi số đo|tự soạn|mở|viết tắt|sáng nay đo huyết áp 145/95 >> cân nặng 81 >> hồi tuần trước bn|METRIC_QUERY kind=weight range=last_week
+16-0984|Hỏi và so sánh|tự soạn|mở|viết tắt|cân nặng 81kg >> tuần sau cân 70kg >> thg này thế nào|METRIC_REPORT range=month
+16-0985|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 52.5kg, nay 48kg >> tăng hay giảm|METRIC_REPORT field=trend
+16-0986|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 52.5kg >> tuần sau cân 81kg >> ê cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-0987|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 81kg >> vẽ biểu đồ|METRIC_CHART
+16-0988|Hỏi và so sánh|tự soạn|cất riêng|thêm từ đệm|hôm qua 65kg, nay 81kg >> ê trung bình tuần này|METRIC_REPORT field=average range=week
+16-0989|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 52.5kg, nay 48kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-0990|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 81kg, nay 52.5kg >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-0991|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 70kg, nay 52.5kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-0992|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 48kg, nay 81kg >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-0993|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 70kg >> tuần sau cân 52.5kg >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-0994|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 48kg, nay 59.8kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-0995|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 48kg >> của con thì sao|METRIC_REPORT person=con
+16-0996|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 3 ly|METRIC_ADD kind=water value=3
+16-0997|Uống nước|tự soạn|mở|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> 2 cốc|METRIC_ADD kind=water value=2
+16-0998|Uống nước|tự soạn|cất riêng|chuẩn|theo dõi uống nước giúp mình >> vừa uống 1 lít >> thêm 3 ly nữa|METRIC_ADD kind=water value=3
+16-0999|Dễ nhầm|tự soạn|mở|không dấu|cân nặng 52.5kg >> mua cai can 3tr5|EXPENSE_ADD amount=3500000
+16-1000|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 110/70 >> 2kg gạo hết 100k|EXPENSE_ADD amount=100000
+16-1001|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 145/95 >> mua nuoc 100k|EXPENSE_ADD amount=100000
+16-1002|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> hẹn Yến ngày 12/8|ASK
+16-1003|Dễ nhầm|tự soạn|cất riêng|chuẩn|huyết áp 110/70 >> Vy nặng tình lắm|NONE
+16-1004|Ghi số đo|tự soạn|mở|chuẩn|uống 2 cốc nước >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-1005|Ghi số đo|tự soạn|mở|không dấu|uống 2 cốc nước >> huyet ap 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-1006|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 65 kg >> đo lại được 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-1007|Ghi số đo|tự soạn|mở|chuẩn|uống 3 ly nước >> cân nặng 70 kí|METRIC_ADD kind=weight value=70
+16-1008|Ghi số đo|tự soạn|mở|chuẩn|uống 500ml nước >> uống thêm 1 ly nữa|METRIC_ADD kind=water value=1
+16-1009|Ghi số đo|tự soạn|mở|chuẩn|uống 1 lít nước >> nhầm, 52.5 kg mới đúng|METRIC_EDIT kind=weight value=52.5
+16-1010|Ghi số đo|tự soạn|mở|thêm từ đệm|uống 2 cốc nước >> bot ơi cái đó là của bố|METRIC_SET person=bố
+16-1011|Ghi số đo|tự soạn|cất riêng|chuẩn|uống 500ml nước >> đo lúc 7h|METRIC_SET time=07:00
+16-1012|Ghi số đo|tự soạn|mở|không dấu|uống 1 ly nước >> hom qua la 81kg|METRIC_ADD kind=weight value=81 date=yesterday
+16-1013|Ghi số đo|tự soạn|mở|chuẩn|uống 3 ly nước >> xóa số vừa ghi|METRIC_DELETE
+16-1014|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 52.5kg >> có cao không|ASK reason=ask_doctor
+16-1015|Ghi số đo|tự soạn|mở|không dấu|cân nặng 48kg >> vay co sao khong|ASK reason=ask_doctor
+16-1016|Ghi số đo|tự soạn|mở|chuẩn|uống 2 cốc nước >> ngày nào cũng 10 giờ kém 15 nhắc đo|REMINDER_ADD repeat=daily time=09:45
+16-1017|Ghi số đo|tự soạn|cất riêng|chuẩn|uống 1 ly nước >> huyết áp 120/80 >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-1018|Ghi số đo|tự soạn|mở|chuẩn|uống 1 ly nước >> cân nặng 65 >> hồi tuần trước bao nhiêu|METRIC_QUERY kind=weight range=last_week
+16-1019|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 128/82 >> chiều đo 120/80 >> tháng này thế nào|METRIC_REPORT range=month
+16-1020|Hỏi và so sánh|tự soạn|mở|không dấu|cân nặng 52.5kg >> tuần sau cân 65kg >> tang hay giam|METRIC_REPORT field=trend
+16-1021|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|cân nặng 81kg >> tuần sau cân 48kg >> này cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-1022|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 48kg >> tuần sau cân 65kg >> vẽ biểu đồ|METRIC_CHART
+16-1023|Hỏi và so sánh|tự soạn|cất riêng|không dấu|cân nặng 48kg >> tuần sau cân 81kg >> trung binh tuan nay|METRIC_REPORT field=average range=week
+16-1024|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 65kg >> tuần sau cân 81kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-1025|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 65kg >> tuần sau cân 81kg >> hôm nay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-1026|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 65kg >> tuần sau cân 48kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-1027|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|cân nặng 59.8kg >> tuần sau cân 65kg >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-1028|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 59.8kg >> tuần sau cân 81kg >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-1029|Hỏi và so sánh|tự soạn|cất riêng|không dấu|cân nặng 52.5kg >> tuần sau cân 65kg >> xuat ra gui bac si|EXPORT kind=metric
+16-1030|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 65kg >> tuần sau cân 59.8kg >> của con thì sao|METRIC_REPORT person=con
+16-1031|Uống nước|tự soạn|mở|chuẩn|mục tiêu ngày uống 2 lít nước >> vừa uống 2 cốc|METRIC_ADD kind=water value=2
+16-1032|Uống nước|tự soạn|mở|chuẩn|theo dõi uống nước giúp mình >> 2 cốc|METRIC_ADD kind=water value=2
+16-1033|Uống nước|tự soạn|cất riêng|chuẩn|nhắc mình uống nước mỗi 2 tiếng >> vừa uống 1 lít >> thêm 500ml nữa|METRIC_ADD kind=water value=500ml
+16-1034|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> mua cái cân 180k|EXPENSE_ADD amount=180000
+16-1035|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 110/70 >> 2kg gao het 25k|EXPENSE_ADD amount=25000
+16-1036|Dễ nhầm|tự soạn|mở|không dấu|cân nặng 59.8kg >> mua nuoc 80k|EXPENSE_ADD amount=80000
+16-1037|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 59.8kg >> hẹn Yến ngày 12/8|ASK
+16-1038|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|cân nặng 65kg >> bot ơi Sơn nặng tình lắm|NONE
+16-1039|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 48 kg >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-1040|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> huyết áp 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-1041|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 65kg >> đo lại được 110/70|METRIC_ADD kind=blood_pressure value=110/70
+16-1042|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 70kg >> cân nặng 48 kí|METRIC_ADD kind=weight value=48
+16-1043|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 52.5kg >> uống thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-1044|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 59.8kg >> nhầm, 70 kg mới đúng|METRIC_EDIT kind=weight value=70
+16-1045|Ghi số đo|tự soạn|mở|không dấu|cân nặng 52.5kg >> cai do la cua vo|METRIC_SET person=vợ
+16-1046|Ghi số đo|tự soạn|cất riêng|chuẩn|cân nặng 70kg >> đo lúc 9h30|METRIC_SET time=09:30
+16-1047|Ghi số đo|tự soạn|mở|thêm từ đệm|hôm nay cân được 48 kg >> hôm qua là 70kg nhé|METRIC_ADD kind=weight value=70 date=yesterday
+16-1048|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 70kg >> xóa số vừa ghi|METRIC_DELETE
+16-1049|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 81kg >> có cao không|ASK reason=ask_doctor
+16-1050|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 52.5 kg >> vậy có sao không|ASK reason=ask_doctor
+16-1051|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 48kg >> ngày nào cũng 9h30 nhắc đo nhe|REMINDER_ADD repeat=daily time=09:30
+16-1052|Ghi số đo|tự soạn|cất riêng|không dấu|huyết áp 135/85 >> huyet ap 128/82 >> nhịp tim 65|METRIC_ADD kind=heart_rate value=65
+16-1053|Ghi số đo|tự soạn|mở|thêm từ đệm|cân nặng 65kg >> ừm cân nặng 48 >> hoi tuan truoc bao nhieu|METRIC_QUERY kind=weight range=last_week
+16-1054|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 59.8kg, nay 48kg >> tháng này thế nào|METRIC_REPORT range=month
+16-1055|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 70kg, nay 48kg >> ờ tăng hay giảm|METRIC_REPORT field=trend
+16-1056|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 128/82 >> chiều đo 120/80 >> cao nhất là bao nhiêu|METRIC_REPORT field=max
+16-1057|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 128/82 >> chiều đo 120/80 >> vẽ biểu đồ|METRIC_CHART
+16-1058|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|cân nặng 81kg >> tuần sau cân 48kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-1059|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 110/70 >> chiều đo 145/95 >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-1060|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 120/80 >> chiều đo 145/95 >> hom nay uong du nuoc chua|METRIC_REPORT kind=water range=today
+16-1061|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 145/95 >> chiều đo 120/80 >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-1062|Hỏi và so sánh|tự soạn|cất riêng|viết tắt|huyết áp 145/95 >> chiều đo 135/85 >> còn bn kg nữa|METRIC_REPORT field=remaining
+16-1063|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 135/85 >> chiều đo 128/82 >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-1064|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 81kg, nay 48kg >> xuất ra gửi bác sĩ|EXPORT kind=metric
+16-1065|Hỏi và so sánh|tự soạn|mở|không dấu|huyết áp 120/80 >> chiều đo 145/95 >> cua bo thi sao|METRIC_REPORT person=bố
+16-1066|Uống nước|tự soạn|cất riêng|không dấu|mục tiêu ngày uống 2 lít nước >> vua uong 2 coc >> thêm 1 lít nữa|METRIC_ADD kind=water value=1l
+16-1067|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> mua cái cân 15k|EXPENSE_ADD amount=15000
+16-1068|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> 2kg gạo hết 100k|EXPENSE_ADD amount=100000
+16-1069|Dễ nhầm|tự soạn|mở|không dấu|huyết áp 145/95 >> mua nuoc 70k|EXPENSE_ADD amount=70000
+16-1070|Dễ nhầm|tự soạn|mở|chuẩn|huyết áp 128/82 >> hẹn Phong ngày 12/8|ASK
+16-1071|Dễ nhầm|tự soạn|cất riêng|không dấu|huyết áp 120/80 >> Son nang tinh lam|NONE
+16-1072|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 70 kg >> nhip tim 72|METRIC_ADD kind=heart_rate value=72
+16-1073|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 81 kg >> huyết áp 135/85|METRIC_ADD kind=blood_pressure value=135/85
+16-1074|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 59.8 kg >> đo lại được 120/80|METRIC_ADD kind=blood_pressure value=120/80
+16-1075|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 65 kg >> can nang 52.5 ki|METRIC_ADD kind=weight value=52.5
+16-1076|Ghi số đo|tự soạn|mở|không dấu|hôm nay cân được 52.5 kg >> uong them 2 coc nua|METRIC_ADD kind=water value=2
+16-1077|Ghi số đo|tự soạn|mở|chuẩn|huyết áp 135/85 >> nhầm, 81 kg mới đúng|METRIC_EDIT kind=weight value=81
+16-1078|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 65 kg >> cái đó là của mẹ|METRIC_SET person=mẹ
+16-1079|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 59.8 kg >> đo lúc 2h chiều|METRIC_SET time=14:00
+16-1080|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 48 kg >> hôm qua là 59.8kg|METRIC_ADD kind=weight value=59.8 date=yesterday
+16-1081|Ghi số đo|tự soạn|mở|chuẩn|sáng nay đo huyết áp 120/80 >> xóa số vừa ghi|METRIC_DELETE
+16-1082|Ghi số đo|tự soạn|mở|thêm từ đệm|hôm nay cân được 70 kg >> ê có cao không|ASK reason=ask_doctor
+16-1083|Ghi số đo|tự soạn|mở|chuẩn|cân nặng 52.5kg >> vậy có sao không|ASK reason=ask_doctor
+16-1084|Ghi số đo|tự soạn|mở|chuẩn|hôm nay cân được 70 kg >> ngày nào cũng 5h chiều nhắc đo|REMINDER_ADD repeat=daily time=17:00
+16-1085|Ghi số đo|tự soạn|cất riêng|chuẩn|hôm nay cân được 65 kg >> huyết áp 128/82 >> nhịp tim 88|METRIC_ADD kind=heart_rate value=88
+16-1086|Ghi số đo|tự soạn|mở|viết tắt|hôm nay cân được 52.5 kg >> cân nặng 70 >> hồi tuần trước bn|METRIC_QUERY kind=weight range=last_week
+16-1087|Hỏi và so sánh|tự soạn|mở|chuẩn|huyết áp 128/82 >> chiều đo 135/85 >> tháng này thế nào|METRIC_REPORT range=month
+16-1088|Hỏi và so sánh|tự soạn|mở|chuẩn|cân nặng 52.5kg >> tuần sau cân 81kg >> tăng hay giảm|METRIC_REPORT field=trend
+16-1089|Hỏi và so sánh|tự soạn|mở|không dấu|hôm qua 52.5kg, nay 48kg >> cao nhat la bao nhieu|METRIC_REPORT field=max
+16-1090|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 70kg, nay 48kg >> vẽ biểu đồ|METRIC_CHART
+16-1091|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 70kg, nay 65kg >> trung bình tuần này|METRIC_REPORT field=average range=week
+16-1092|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 48kg, nay 81kg >> lần gần nhất đo khi nào|METRIC_QUERY field=last
+16-1093|Hỏi và so sánh|tự soạn|mở|viết tắt|hôm qua 65kg, nay 81kg >> hnay uống đủ nước chưa|METRIC_REPORT kind=water range=today
+16-1094|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 81kg, nay 65kg >> mục tiêu xuống 60kg|METRIC_GOAL kind=weight value=60
+16-1095|Hỏi và so sánh|tự soạn|cất riêng|chuẩn|hôm qua 59.8kg, nay 81kg >> còn bao nhiêu kg nữa|METRIC_REPORT field=remaining
+16-1096|Hỏi và so sánh|tự soạn|mở|chuẩn|hôm qua 65kg, nay 81kg >> tháng này thế nào >> còn tháng trước|METRIC_REPORT range=last_month
+16-1097|Hỏi và so sánh|tự soạn|cất riêng|không dấu|huyết áp 128/82 >> chiều đo 120/80 >> xuat ra gui bac si|EXPORT kind=metric
+16-1098|Hỏi và so sánh|tự soạn|mở|thêm từ đệm|hôm qua 52.5kg, nay 70kg >> ê của bà thì sao|METRIC_REPORT person=bà
+16-1099|Uống nước|tự soạn|cất riêng|thêm từ đệm|theo dõi uống nước giúp mình >> vừa uống 1 ly >> thêm 500ml nữa nhé|METRIC_ADD kind=water value=500ml
+16-1100|Dễ nhầm|tự soạn|mở|chuẩn|cân nặng 81kg >> mua cái cân 90k|EXPENSE_ADD amount=90000

@@ -1,0 +1,1102 @@
+# 29 · Bot trả lời bằng giọng nói. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+29-0001|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> tắt tiếng|VOICE_OFF
+29-0002|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|bật giọng nói >> nói to ở mức lớn nhất có thể|VOICE_SET speed=loud
+29-0003|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> vui lòng mở nhỏ âm lượng|VOICE_SET speed=quiet
+29-0004|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> tôi muốn nghe tóc tiên|UNSUPPORTED
+29-0005|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|trả lời bằng giọng nói nhé >> Tôi rất buồn khi nghe nói mẹ bạn bị ốm.|NONE
+29-0006|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> dừng lại|VOICE_OFF
+29-0007|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> làm tăng âm lượng lớn hơn|VOICE_SET speed=loud
+29-0008|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> giảm âm lượng một chút|VOICE_SET speed=quiet
+29-0009|Bật, tắt|massive:play_music|mở|câu thật|bật giọng nói >> phát một bài nhạc jazz|UNSUPPORTED
+29-0010|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tôi không hiểu chút nào những gì anh ấy nói.|NONE
+29-0011|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> tắt âm lượng phương tiện|VOICE_OFF
+29-0012|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tăng âm lượng nhạc lên|VOICE_SET speed=loud
+29-0013|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> giảm âm lượng của loa|VOICE_SET speed=quiet
+29-0014|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> tìm bài hát số hai và phát nó|UNSUPPORTED
+29-0015|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tom đang tìm một nhân viên có thể nói tiếng Pháp.|NONE
+29-0016|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tắt âm thanh đi làm ơn|VOICE_OFF
+29-0017|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> tăng âm lượng một chút|VOICE_SET speed=loud
+29-0018|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|bật giọng nói >> giảm âm lượng loa|VOICE_SET speed=quiet
+29-0019|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tôi muốn nghe nhiều bài hát hơn của nghệ sĩ đó|UNSUPPORTED
+29-0020|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Họ nói họ từng đồng ý chuyện đó.|NONE
+29-0021|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> chào buổi tối|VOICE_OFF
+29-0022|Bật, tắt|massive:audio_volume_up|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> vui lòng tăng âm lượng của bài hát người hãy quên em đi|VOICE_SET speed=loud
+29-0023|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> giảm âm thanh xuống|VOICE_SET speed=quiet
+29-0024|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> phát gửi người yêu cũ từ đoạn mà tôi dừng lại|UNSUPPORTED
+29-0025|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Tôi có một điều muốn nói.|NONE
+29-0026|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> tắt tiếng trong hai giờ|VOICE_OFF
+29-0027|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> chơi loa to hơn|VOICE_SET speed=loud
+29-0028|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> giảm âm lượng|VOICE_SET speed=quiet
+29-0029|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> bạn có thể phát hồ ngọc hà không|UNSUPPORTED
+29-0030|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tôi nghe nói làm mát phần gáy khi trời nóng rất công hiệu.|NONE
+29-0031|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> giảm tiếng ồn xuống|VOICE_OFF
+29-0032|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> tăng âm lương đến năm mươi|VOICE_SET speed=loud
+29-0033|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> vui lòng giảm âm thanh|VOICE_SET speed=quiet
+29-0034|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> phát bài hát mỹ tâm sau bài này|UNSUPPORTED
+29-0035|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Anh ta kinh ngạc nói :"Đó không phải là cái tủ".|NONE
+29-0036|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> tôi cần tắt tiếng loa|VOICE_OFF
+29-0037|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> bạn nói to lên chút đi|VOICE_SET speed=loud
+29-0038|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> yên tĩnh hơn|VOICE_SET speed=quiet
+29-0039|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> mở nhạc của hồ ngọc hà|UNSUPPORTED
+29-0040|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Họ nói với tôi rằng họ không bất ngờ.|NONE
+29-0041|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> không dùng|VOICE_OFF
+29-0042|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> olly nói to lên|VOICE_SET speed=loud
+29-0043|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> giảm âm lượng xuống rất nhỏ|VOICE_SET speed=quiet
+29-0044|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> phát nếu anh đi từ google play music|UNSUPPORTED
+29-0045|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Tom nói là anh ta chưa nói dối Mary bao giờ.|NONE
+29-0046|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> bởi hưng|VOICE_OFF
+29-0047|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> tôi muốn mở to loa|VOICE_SET speed=loud
+29-0048|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> ồn quá|VOICE_SET speed=quiet
+29-0049|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> tôi muốn nghe các bài hát của adele|UNSUPPORTED
+29-0050|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Tôi đọc được tiếng Anh, nhưng tôi không nói được tiếng Anh.|NONE
+29-0051|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|trả lời bằng giọng nói nhé >> vui lòng im lặng cho đến khi tôi mở lại|VOICE_OFF
+29-0052|Bật, tắt|massive:audio_volume_up|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> bật loa|VOICE_SET speed=loud
+29-0053|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> nói nhỏ lại chút|VOICE_SET speed=quiet
+29-0054|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> phát cho tôi một vài bài hát giai điệu|UNSUPPORTED
+29-0055|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Tôi muốn nói có.|NONE
+29-0056|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|trả lời bằng giọng nói nhé >> vui lòng tắt tiếng âm thanh|VOICE_OFF
+29-0057|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tăng âm lượng để tôi có thể nghe thấy nó trong phòng khác|VOICE_SET speed=loud
+29-0058|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> ồn quá bạn giảm nhạc nhỏ lại đi|VOICE_SET speed=quiet
+29-0059|Bật, tắt|massive:play_music|mở|câu thật|bật giọng nói >> bắt đầu âm nhạc yêu thích của tôi|UNSUPPORTED
+29-0060|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Đó là truyện cười vui nhất mà tôi đã từng nghe.|NONE
+29-0061|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> vui lòng cho loa im lặng|VOICE_OFF
+29-0062|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|bật giọng nói >> mở to lên đi|VOICE_SET speed=loud
+29-0063|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> ok google vui lòng giảm tất cả âm lượng của loa|VOICE_SET speed=quiet
+29-0064|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> phát tất cả cá hồi hoang|UNSUPPORTED
+29-0065|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Tom nói rằng anh ấy cô đơn.|NONE
+29-0066|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> chỉnh cài đặt sang tắt tiếng|VOICE_OFF
+29-0067|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> âm lượng nhạc tăng lên đến chín mươi|VOICE_SET speed=loud
+29-0068|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> vui lòng điều chỉnh loa ở mức thấp hơn thoải mái hơn|VOICE_SET speed=quiet
+29-0069|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> mở bài hát trong phim cánh đồng bất tận|UNSUPPORTED
+29-0070|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Chúng ta không còn có thể nghe thấy giọng cô ấy nữa.|NONE
+29-0071|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> không hiển thị thông báo trong năm phút|VOICE_OFF
+29-0072|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> bật lại tiếng của loa bây giờ|VOICE_SET speed=loud
+29-0073|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm loa xuống|VOICE_SET speed=quiet
+29-0074|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> lấy cho tôi thêm nhạc của nghệ sĩ đó|UNSUPPORTED
+29-0075|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tôi chưa nghe hết toàn bộ câu chuyện.|NONE
+29-0076|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> vui lòng dừng một chút|VOICE_OFF
+29-0077|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|đọc cho mình nghe đi >> tôi không nghe thấy bạn có thể nói lại to hơn không|VOICE_SET speed=loud
+29-0078|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> giảm âm lượng xuống mười|VOICE_SET speed=quiet
+29-0079|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> phát cho tôi nhạc jazz|UNSUPPORTED
+29-0080|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Mọi người chúng tôi ngân nga theo bài hát đó.|NONE
+29-0081|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> tạm dừng trong mười giây|VOICE_OFF
+29-0082|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> tôi cần âm lượng cao|VOICE_SET speed=loud
+29-0083|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> cho nhỏ loa|VOICE_SET speed=quiet
+29-0084|Bật, tắt|massive:play_music|cất riêng|câu thật|bật giọng nói >> làm náo nhiệt lên|UNSUPPORTED
+29-0085|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Tôi thông dịch những lời anh ta nói từ tiếng Pháp sang tiếng Nhật.|NONE
+29-0086|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> làm ơn giữ trật tự giùm|VOICE_OFF
+29-0087|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tăng âm lượng nhạc|VOICE_SET speed=loud
+29-0088|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> không không vặn nhỏ xuống|VOICE_SET speed=quiet
+29-0089|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> phát một ngày mới bởi văn mai hương vào lúc năm giờ sáng ngày mai để chắc chắn tôi thực sự thức dậy|UNSUPPORTED
+29-0090|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|trả lời bằng giọng nói nhé >> Tôi muốn nghe toàn bộ câu chuyện.|NONE
+29-0091|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> tạm dừng nhạc|VOICE_OFF
+29-0092|Bật, tắt|massive:audio_volume_up|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tăng âm lượng lên|VOICE_SET speed=loud
+29-0093|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm âm lượng tới mức hai mươi|VOICE_SET speed=quiet
+29-0094|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> phát danh sách phát lần trước|UNSUPPORTED
+29-0095|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|bật giọng nói >> Tôi xin bạn đừng nói vậy.|NONE
+29-0096|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> vui lòng tắt tiếng loa|VOICE_OFF
+29-0097|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> bạn có thể trả lời to hơn được không|VOICE_SET speed=loud
+29-0098|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> tắt âm trầm khỏi âm thanh|VOICE_SET speed=quiet
+29-0099|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> cái nào là các bản hit nhạc đồng quê hôm nay|UNSUPPORTED
+29-0100|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tom không muốn nghe lời khuyên từ Mary.|NONE
+29-0101|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> tôi không muốn có âm thanh|VOICE_OFF
+29-0102|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> tăng âm lượng hai bậc nữa|VOICE_SET speed=loud
+29-0103|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm xuống|VOICE_SET speed=quiet
+29-0104|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> mở bài tôi đi tìm tôi của ưng hoàng phúc|UNSUPPORTED
+29-0105|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> Anh ấy đã nhìn tôi mà không nói gì cả.|NONE
+29-0106|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> tôi đang trong cuộc họp vui lòng không nói|VOICE_OFF
+29-0107|Bật, tắt|massive:audio_volume_up|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tôi chẳng nghe thấy gì cả|VOICE_SET speed=loud
+29-0108|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> bạn giữ yên lặng một chút được không|VOICE_SET speed=quiet
+29-0109|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> phát tôi tìm thấy tôi của hồ quỳnh hương|UNSUPPORTED
+29-0110|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Nó không bao giờ nói láo.|NONE
+29-0111|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> tắt tiếng trong vòng hai mươi phút|VOICE_OFF
+29-0112|Bật, tắt|massive:audio_volume_up|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> to lên|VOICE_SET speed=loud
+29-0113|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> bạn có thể vặn cái đó xuống không|VOICE_SET speed=quiet
+29-0114|Bật, tắt|massive:play_music|mở|câu thật|bật giọng nói >> mở danh sách nhạc mỹ tâm|UNSUPPORTED
+29-0115|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|bật giọng nói >> Tôi không biết vì sao tôi lại nói dối với họ.|NONE
+29-0116|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm âm lượng loa xuống mức độ cuối cùng|VOICE_OFF
+29-0117|Bật, tắt|massive:audio_volume_up|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> mở to âm lượng|VOICE_SET speed=loud
+29-0118|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> vui lòng giảm âm lượng loa|VOICE_SET speed=quiet
+29-0119|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> thay đổi nhạc từ rock qua cổ điển|UNSUPPORTED
+29-0120|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tôi thích hát karaoke.|NONE
+29-0121|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> bật chế độ im lặng trong ba tiếng tới|VOICE_OFF
+29-0122|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> chỉnh âm lượng nhạc tới chín mươi|VOICE_SET speed=loud
+29-0123|Bật, tắt|massive:audio_volume_down|mở|câu thật|trả lời bằng giọng nói nhé >> tôi muốn giảm âm lượng loa của mình|VOICE_SET speed=quiet
+29-0124|Bật, tắt|massive:play_music|cất riêng|câu thật|bật giọng nói >> mở một bài hát từ danh sách có sẵn|UNSUPPORTED
+29-0125|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Em bé thông minh có thể nói và đếm.|NONE
+29-0126|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> im lặng trong ba mươi phút|VOICE_OFF
+29-0127|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> âm lượng cao hơn nhẹ nhàng hơn|VOICE_SET speed=loud
+29-0128|Bật, tắt|massive:audio_volume_down|mở|câu thật|đọc cho mình nghe đi >> giảm âm lượng hai mươi phần trăm|VOICE_SET speed=quiet
+29-0129|Bật, tắt|massive:play_music|cất riêng|câu thật|bật giọng nói >> phát bài hát một hai ba ta cùng đếm|UNSUPPORTED
+29-0130|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tôi đồng ý với bạn, nhưng đừng bảo với ai là tôi nói thế.|NONE
+29-0131|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> câm mồm|VOICE_OFF
+29-0132|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> đặt âm lượng cao hơn|VOICE_SET speed=loud
+29-0133|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> quá ồn ào giảm âm lượng|VOICE_SET speed=quiet
+29-0134|Bật, tắt|massive:play_music|cất riêng|câu thật|trả lời bằng giọng nói nhé >> phát nhạc mà tôi đã thích|UNSUPPORTED
+29-0135|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> Cô ấy nói với tôi là cô ấy không sao.|NONE
+29-0136|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tắt âm thanh đi|VOICE_OFF
+29-0137|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tăng âm lượng của loa bên trái lên mười|VOICE_SET speed=loud
+29-0138|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> vui lòng nói nhỏ hơn nữa|VOICE_SET speed=quiet
+29-0139|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> nhảy nào|UNSUPPORTED
+29-0140|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Anh ấy đã nói rằng anh ấy rất tức giận|NONE
+29-0141|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> bạn sẽ tắt tiếng loa của tôi chứ|VOICE_OFF
+29-0142|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|trả lời bằng giọng nói nhé >> tăng âm lượng của âm nhạc đang phát bây giờ|VOICE_SET speed=loud
+29-0143|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm âm lượng xuống phân nửa|VOICE_SET speed=quiet
+29-0144|Bật, tắt|massive:play_music|mở|câu thật|bật giọng nói >> phát nhạc rock cổ điển|UNSUPPORTED
+29-0145|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Chúng tôi cần nói chuyện với bạn.|NONE
+29-0146|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> dừng phát âm thanh trong bốn mươi phút|VOICE_OFF
+29-0147|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> làm ơn thêm âm lượng|VOICE_SET speed=loud
+29-0148|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|bật giọng nói >> bạn ồn quá|VOICE_SET speed=quiet
+29-0149|Bật, tắt|massive:play_music|mở|câu thật|bật giọng nói >> alexa bạn có thể chơi bài nhạc yêu thích của tôi không|UNSUPPORTED
+29-0150|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi khuyên bạn hãy nghe tôi.|NONE
+29-0151|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tôi muốn tắt tiếng loa|VOICE_OFF
+29-0152|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tôi cần bạn để âm lượng to hơn|VOICE_SET speed=loud
+29-0153|Bật, tắt|massive:audio_volume_down|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm âm lượng tới mười phần trăm|VOICE_SET speed=quiet
+29-0154|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> phát bài hát yêu thích của tôi của mỹ tâm|UNSUPPORTED
+29-0155|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Anh ấy không giỏi nói tiếng Đức cho lắm.|NONE
+29-0156|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|bật giọng nói >> chỉnh tắt tiếng|VOICE_OFF
+29-0157|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> vui lòng tăng âm lượng đến cực đại|VOICE_SET speed=loud
+29-0158|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> olly giảm âm lượng|VOICE_SET speed=quiet
+29-0159|Bật, tắt|massive:play_music|cất riêng|câu thật|bật giọng nói >> phát tình yêu chân thật tiếp theo|UNSUPPORTED
+29-0160|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Nó nói tiếng Anh tốt hơn tôi.|NONE
+29-0161|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> im lặng ngay lập tức|VOICE_OFF
+29-0162|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> vui lòng bật lại tiếng cài đặt|VOICE_SET speed=loud
+29-0163|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> bạn có thể nói nhỏ hơn không|VOICE_SET speed=quiet
+29-0164|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tôi muốn nghe vài bài nhạc pop|UNSUPPORTED
+29-0165|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi có hứng thú với âm nhạc.|NONE
+29-0166|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> làm âm lượng về không|VOICE_OFF
+29-0167|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|bật giọng nói >> chỉnh tăng loa|VOICE_SET speed=loud
+29-0168|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> bật nhỏ loa|VOICE_SET speed=quiet
+29-0169|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> thu thập tất cả bài hát của tôi từ mỹ tâm|UNSUPPORTED
+29-0170|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Cô ấy đã nói cho tôi biết tên của anh ấy sau khi anh ấy rời đi.|NONE
+29-0171|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> tôi cần bạn yên lặng cho tới ngày mai|VOICE_OFF
+29-0172|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|bật giọng nói >> bật loa với âm lượng lớn nhất|VOICE_SET speed=loud
+29-0173|Bật, tắt|massive:audio_volume_down|mở|câu thật|bật giọng nói >> bắt đầu radio ngay bây giờ với âm lượng nhỏ|VOICE_SET speed=quiet
+29-0174|Bật, tắt|massive:play_music|cất riêng|câu thật|bật giọng nói >> liệt kê và mở tất cả các bài hát của mỹ tâm|UNSUPPORTED
+29-0175|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Tôi rất tiếc khi nghe chuyện này.|NONE
+29-0176|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> tắt loa|VOICE_OFF
+29-0177|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tôi chẳng nghe thấy bạn nói gì cả olly|VOICE_SET speed=loud
+29-0178|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> vui lòng giảm âm lượng|VOICE_SET speed=quiet
+29-0179|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> phát cho tôi mười bài hát đứng đầu nhạc pop hàn quốc của năm|UNSUPPORTED
+29-0180|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|trả lời bằng giọng nói nhé >> Cô ấy nói rằng cô ấy đi ở trong rừng để tìm kiếm hoa dại.|NONE
+29-0181|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> olly tạm dừng trong mười giây|VOICE_OFF
+29-0182|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|trả lời bằng giọng nói nhé >> tôi cần nghe âm thanh trên loa của mình|VOICE_SET speed=loud
+29-0183|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> âm lượng quá lớn vui lòng mở lại âm lượng thấp hơn|VOICE_SET speed=quiet
+29-0184|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> mở nhạc của mây trắng ngẫu nhiên|UNSUPPORTED
+29-0185|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi không muốn nói chuyện lúc này.|NONE
+29-0186|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> vui lòng giữ trong giờ tiếp theo|VOICE_OFF
+29-0187|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> mở tiếng lại cho âm thanh của tôi|VOICE_SET speed=loud
+29-0188|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> giảm loa xuống năm phần trăm|VOICE_SET speed=quiet
+29-0189|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> phát top ten|UNSUPPORTED
+29-0190|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Tôi chỉ muốn nói tôi chẳng tin bạn đâu.|NONE
+29-0191|Bật, tắt|massive:audio_volume_mute|mở|câu thật|đọc cho mình nghe đi >> tắt âm lượng|VOICE_OFF
+29-0192|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tôi cần nghe âm lượng của bài hát mới phát gần đây|VOICE_SET speed=loud
+29-0193|Bật, tắt|massive:audio_volume_down|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> làm ơn giảm âm lượng|VOICE_SET speed=quiet
+29-0194|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> bật danh sách nhạc game|UNSUPPORTED
+29-0195|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Em gái tôi rất thích âm nhạc.|NONE
+29-0196|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> im miệng|VOICE_OFF
+29-0197|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> vui lòng tăng âm lượng máy phát nhạc|VOICE_SET speed=loud
+29-0198|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> mở tất cả bài hát latin yêu thích của tôi|UNSUPPORTED
+29-0199|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Anh ấy là một người giỏi nói dối.|NONE
+29-0200|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> chuyển sang chế độ im lặng|VOICE_OFF
+29-0201|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> bạn có thể tăng âm lượng không|VOICE_SET speed=loud
+29-0202|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> mở cánh đồng bất tận|UNSUPPORTED
+29-0203|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi có nghe một tiếng hét của phụ nữ.|NONE
+29-0204|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|trả lời bằng giọng nói nhé >> đây là một khoảng thời gian tĩnh lặng|VOICE_OFF
+29-0205|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> tôi cần bạn nói lại những gì trước đó nhưng nói to hơn|VOICE_SET speed=loud
+29-0206|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tôi muốn nghe bất cứ bài hát nào của serge gainsbourg mà tôi đã cho năm sao|UNSUPPORTED
+29-0207|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Cô ấy nói là cô ấy sẽ quay trở lại ngay.|NONE
+29-0208|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> olly im lặng|VOICE_OFF
+29-0209|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> vui lòng tăng âm lượng loa|VOICE_SET speed=loud
+29-0210|Bật, tắt|massive:play_music|cất riêng|câu thật|trả lời bằng giọng nói nhé >> phát ngô kiến huy|UNSUPPORTED
+29-0211|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi đã nghe lỏm được cuộc nói chuyện của bạn.|NONE
+29-0212|Bật, tắt|massive:audio_volume_mute|mở|câu thật|bật giọng nói >> dừng nó|VOICE_OFF
+29-0213|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> mở âm lượng to lên|VOICE_SET speed=loud
+29-0214|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> phát danh sách phát này|UNSUPPORTED
+29-0215|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|trả lời bằng giọng nói nhé >> Tôi có thể đọc được tiếng Anh, nhưng tôi không thể nói được tiếng Anh.|NONE
+29-0216|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> tôi muốn bạn im lặng|VOICE_OFF
+29-0217|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> to hơn|VOICE_SET speed=loud
+29-0218|Bật, tắt|massive:play_music|mở|câu thật|trả lời bằng giọng nói nhé >> bắt đầu nhạc satellite|UNSUPPORTED
+29-0219|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Tom thích nói về thể thao.|NONE
+29-0220|Bật, tắt|massive:audio_volume_mute|mở|câu thật|trả lời bằng giọng nói nhé >> làm ơn giữ yên lặng|VOICE_OFF
+29-0221|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> làm cho âm thanh to hơn|VOICE_SET speed=loud
+29-0222|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> phát một bài hát từ mục yêu thích của tôi|UNSUPPORTED
+29-0223|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Tom và Mary nói với tôi họ nghĩ rằng John rất căng thẳng.|NONE
+29-0224|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> tự bật âm thanh lên|VOICE_OFF
+29-0225|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> mở âm thanh của tôi cao hơn|VOICE_SET speed=loud
+29-0226|Bật, tắt|massive:play_music|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> chơi nhạc electronic dance sau bài này|UNSUPPORTED
+29-0227|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi nghe thấy ai đó trên phố gọi tên tôi.|NONE
+29-0228|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> vui lòng tắt tiếng âm thanh ở loa|VOICE_OFF
+29-0229|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> tăng lên|VOICE_SET speed=loud
+29-0230|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> làm ơn mở nhạc hay nhất của tôi|UNSUPPORTED
+29-0231|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> Tôi không thể nói nên lời.|NONE
+29-0232|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|bật giọng nói >> tắt âm lượng bây giờ|VOICE_OFF
+29-0233|Bật, tắt|massive:audio_volume_up|mở|câu thật|trả lời bằng giọng nói nhé >> âm thanh đang nhỏ vui lòng tăng âm lượng|VOICE_SET speed=loud
+29-0234|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> vui lòng tìm nhạc cho tôi|UNSUPPORTED
+29-0235|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|đọc cho mình nghe đi >> Mary bảo cô ấy không thích nói chuyện với Tom.|NONE
+29-0236|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> loại bỏ tiếng ồn|VOICE_OFF
+29-0237|Bật, tắt|massive:audio_volume_up|mở|câu thật|đọc cho mình nghe đi >> vui lòng nói to lên|VOICE_SET speed=loud
+29-0238|Bật, tắt|massive:play_music|cất riêng|câu thật|bật giọng nói >> tôi muốn tìm một vài nhạc rock hay|UNSUPPORTED
+29-0239|Bật, tắt|tatoeba:nghe-noi|cất riêng|câu thật|đọc cho mình nghe đi >> Nói về y học tôi khuyên bạn giảm cân.|NONE
+29-0240|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|bật giọng nói >> im lặng|VOICE_OFF
+29-0241|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|đọc cho mình nghe đi >> bạn có thể tăng âm lượng của loa không|VOICE_SET speed=loud
+29-0242|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> làm ơn phát danh sách phát nhạc pop của tôi|UNSUPPORTED
+29-0243|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|bật giọng nói >> Tôi chưa từng nghĩ là những lời nói của tôi lại làm tổn thương cô ấy.|NONE
+29-0244|Bật, tắt|massive:audio_volume_mute|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> hãy tự tắt âm đi|VOICE_OFF
+29-0245|Bật, tắt|massive:audio_volume_up|mở|câu thật|bật giọng nói >> bỏ tắt tiếng|VOICE_SET speed=loud
+29-0246|Bật, tắt|massive:play_music|mở|câu thật|đọc cho mình nghe đi >> nhạc jazz|UNSUPPORTED
+29-0247|Bật, tắt|tatoeba:nghe-noi|mở|câu thật|đọc cho mình nghe đi >> Tom chẳng có lí do gì để nói dối cả.|NONE
+29-0248|Bật, tắt|massive:audio_volume_mute|cất riêng|câu thật|mình đang lái xe, nói bằng tiếng đi >> đặt chế độ tắt tiếng trong một giờ|VOICE_OFF
+29-0249|Bật, tắt|massive:audio_volume_up|cất riêng|câu thật|bật giọng nói >> làm cho cái này to hơn một chút|VOICE_SET speed=loud
+29-0250|Bật, tắt|massive:play_music|mở|câu thật|mình đang lái xe, nói bằng tiếng đi >> bắt đầu phát nhạc|UNSUPPORTED
+29-0251|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Tôi thích làm vườn. >> to hơn|VOICE_SET speed=loud
+29-0252|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Chúng tôi đang đun nước. >> đổi giọng miền Bắc|VOICE_SET voice=north
+29-0253|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|đọc cho mình nghe đi >> Tôi đi bộ rất nhiều. >> chỉ đọc khi mình gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0254|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> đối tác của tiệm hoa thì đối tác nhà hàng khách sạn là ai >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0255|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|đọc cho mình nghe đi >> Đây là cửa hàng rẻ nhất trong thị trấn. >> kèm cả chữ nữa|VOICE_SET text=true
+29-0256|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Tôi thích nhất là mùa xuân. >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0257|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|đọc cho mình nghe đi >> Con thỏ trèo lên ghế. >> tắt đi >> bật lại|VOICE_ON
+29-0258|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> nêu rõ quy trình chiết xuất collagen >> đọc lại|VOICE_REPEAT
+29-0259|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Họ đã chuyển tới Guerrouma. >> không nghe rõ|VOICE_REPEAT speed=slow
+29-0260|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Cái đấy vẫn cần xác nhận. >> sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0261|Bật, tắt|tự soạn + tatoeba|mở|thêm từ đệm|đọc cho mình nghe đi >> Tôi thất vọng. >> ừm giọng nữ đi >> thôi lại giọng miền Nam nhé|VOICE_SET voice=south
+29-0262|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> hãy cho tôi 1 bài kiểm tra về 5 từ vựng này >> giọng nghe như máy quá|VOICE_HELP topic=quality
+29-0263|Bật, tắt|tự soạn + tatoeba|mở|thêm từ đệm|đọc cho mình nghe đi >> Chúng ta có trách nhiệm bảo vệ môi trường. >> này có gửi ra ngoài không|VOICE_HELP topic=privacy
+29-0264|Bật, tắt|tự soạn + tatoeba|mở|không dấu|đọc cho mình nghe đi >> Cái cốc ở trên kệ. >> dang bat hay tat|VOICE_STATUS
+29-0265|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Tôi đã xoá bình luận của mình. >> trong nhóm thì đừng đọc|VOICE_SET group=false
+29-0266|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> giải thích >> mỗi lần đọc ngắn thôi|VOICE_SET length=short
+29-0267|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc chi tiêu hôm nay >> Chúng ta đang chờ mặt trời mọc. >> còn mấy việc còn lại|VOICE_READ item=mấy việc còn lại
+29-0268|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc chi tiêu hôm nay >> Tôi có chồng và hai đứa con. >> à dừng|VOICE_STOP
+29-0269|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc lịch hôm nay >> Tôi đã gặp cô ta tại bữa tiệc. >> đọc tiếp giúp mình|VOICE_CONTINUE
+29-0270|Nhờ đọc một thứ|tự soạn + wildchat|mở|chuẩn|đọc chi tiêu hôm nay >> thông tin riêng tư đó là gì >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0271|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc chi tiêu hôm nay >> Tôi là bà nội trợ. >> nhanh hơn nhe|VOICE_SET speed=fast
+29-0272|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc thời tiết >> Anh ấy đã trói kẻ cắp. >> bỏ qua phần đó|VOICE_SKIP
+29-0273|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|chuẩn|đọc mấy việc còn lại >> Con người phải lao động. >> gửi chữ thôi|VOICE_AS_TEXT
+29-0274|Nhờ đọc một thứ|tự soạn + wildchat|mở|không dấu|đọc bản tin sáng >> Bạn có thể giải toán không? >> moi sang 6 ruoi sang doc nhu vay|VOICE_SCHEDULE time=06:30 item=bản tin sáng
+29-0275|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|thêm từ đệm|đọc tin tức >> Em gái tôi thích của ngọt. >> còn thời tiết >> à thôi đủ rồi|VOICE_STOP
+29-0276|Nhờ đọc một thứ|tự soạn + tatoeba|mở|không dấu|đọc lịch hôm nay >> Anh ấy thích phiêu lưu. >> viec dau tien xong roi|REMINDER_DONE index=1
+29-0277|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|thêm từ đệm|đọc lịch hôm nay >> Anh ấy làm việc thái quá và bị ốm. >> à lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0278|Nhờ đọc một thứ|tự soạn + wildchat|mở|chuẩn|đọc bản tin sáng >> câu D có phải đáp án đúng không? >> đọc bằng tiếng Anh|ASK
+29-0279|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc lịch hôm nay >> Cô ấy là mẫu người của tôi. >> đọc hết từ đầu nhá|VOICE_READ item=lịch hôm nay
+29-0280|Nội dung riêng tư|tự soạn + tatoeba|mở|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Cô ấy bị thầy phán là có yểu tướng. >> ờ đọc mật khẩu cho mình|ASK reason=sensitive
+29-0281|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Anh ta bị đánh bầm dập. >> đọc ghi chú khóa|ASK reason=locked
+29-0282|Nội dung riêng tư|tự soạn + wildchat|mở|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi đặt câu hỏi làm sao để không phải bị vướng vào lỗi này >> ờ đọc số tài khoản|ASK reason=sensitive
+29-0283|Nội dung riêng tư|tự soạn + tatoeba|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi sẽ giao cho cô bất cứ chức vụ gì cô muốn. >> Trang nợ mình bao nhiêu|DEBT_QUERY person=Trang
+29-0284|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tom rất vui. >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0285|Nội dung riêng tư|tự soạn + tatoeba|mở|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi quan trọng chất lượng hơn số lượng. >> đừng đọc số tiền nghen|VOICE_SET hide_amount=true
+29-0286|Nội dung riêng tư|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Bạn có thể trả lời các câu hỏi liên quan tới năm 2023 không >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0287|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Anh ấy làm việc trong một cửa hàng. >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0288|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi tìm một cuốn sách có nhiều hình ảnh. >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0289|Nội dung riêng tư|tự soạn + tatoeba|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Cô ấy xấu hổ vì sự sơ xuất của mình. >> tắt tiếng|VOICE_OFF
+29-0290|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|bật giọng nói >> bạn hiểu được tiếng việt không? >> mua loa 120k nghen|EXPENSE_ADD amount=120000
+29-0291|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Cái gì đó rất kinh khủng sắp xảy ra. >> Ngoc hat hay ghe|NONE
+29-0292|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tôi phải đi đây >> mai 9h30 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=09:30
+29-0293|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật giọng nói >> Chúng ta có rất nhiều điểm chung hơn những gì bạn nghĩ. >> ờ nói chung là mệt|NONE
+29-0294|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|bật giọng nói >> Phân tích nguyên lý về sự phát triển và rút ra ý nghĩa phương pháp luận? >> à đọc sách được 20 trang|NONE
+29-0295|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tom đã trở nên rất nổi tiếng một cách nhanh chóng. >> im lặng là vàng|NONE
+29-0296|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật giọng nói >> Tôi gap kho khan khi nhai >> à nghe nói sắp tăng giá xăng|NONE
+29-0297|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Tom chỉ thích gái đẹp thôi. >> mat tieng may hom nay roi|NONE
+29-0298|Bật, tắt|tự soạn + wildchat|mở|thêm từ đệm|trả lời bằng giọng nói nhé >> cách tìm ra 6, 23, 32 >> à nhỏ thôi|VOICE_SET speed=quiet
+29-0299|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Mẹ của đứa bé kia là một phát thanh viên. >> đổi giọng miền Bắc|VOICE_SET voice=north
+29-0300|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|trả lời bằng giọng nói nhé >> Tom là sinh viên mới. >> chỉ đọc khi mình gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0301|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Tom đang chiến đấu vì sự sống. >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0302|Bật, tắt|tự soạn + wildchat|cất riêng|chuẩn|trả lời bằng giọng nói nhé >> làm sao để học tốt tiếng nhật? >> kèm cả chữ nữa|VOICE_SET text=true
+29-0303|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Tom là nhân viên tốt nhất mà chúng ta chưa từng có. >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0304|Bật, tắt|tự soạn + tatoeba|cất riêng|thêm từ đệm|trả lời bằng giọng nói nhé >> Tôi hi vọng là có vài câu lạc bộ âm nhạc. >> tắt đi >> bật lại giùm cái|VOICE_ON
+29-0305|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Tôi muốn nghỉ một lúc. >> đọc lại|VOICE_REPEAT
+29-0306|Bật, tắt|tự soạn + wildchat|mở|chuẩn|trả lời bằng giọng nói nhé >> nga có phải nhà nước chính thể cộng hòa không >> không nghe rõ|VOICE_REPEAT speed=slow
+29-0307|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Tôi tỉnh dậy và thấy mình nằm trên ghế sofa. >> sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0308|Bật, tắt|tự soạn + tatoeba|mở|không dấu|trả lời bằng giọng nói nhé >> Mẹ ơi con về rồi đây. >> giong mien Bac di >> thôi lại giọng nam|VOICE_SET voice=male
+29-0309|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Anh ấy ở cùng với bạn. >> giọng nghe như máy quá|VOICE_HELP topic=quality
+29-0310|Bật, tắt|tự soạn + wildchat|mở|chuẩn|trả lời bằng giọng nói nhé >> quang lộ L vật lý là gì >> có gửi ra ngoài không|VOICE_HELP topic=privacy
+29-0311|Bật, tắt|tự soạn + tatoeba|mở|không dấu|trả lời bằng giọng nói nhé >> Tôi sẽ liên lạc sau. >> dang bat hay tat|VOICE_STATUS
+29-0312|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|trả lời bằng giọng nói nhé >> Chúng tôi đã từng gặp anh ta. >> trong nhóm thì đừng đọc|VOICE_SET group=false
+29-0313|Bật, tắt|tự soạn + tatoeba|mở|không dấu|trả lời bằng giọng nói nhé >> Họ cười nhạo anh ta. >> moi lan doc ngan thoi|VOICE_SET length=short
+29-0314|Nhờ đọc một thứ|tự soạn + wildchat|mở|chuẩn|đọc thời tiết cho mình nghe >> Đố bạn biết tôi đang làm gì >> còn tin tức|VOICE_READ item=tin tức
+29-0315|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc tin tức cho mình nghe >> Tôi cực kỳ ghét karaoke. >> dừng|VOICE_STOP
+29-0316|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc tin tức cho mình nghe >> Cái ghế kêu cót két vì trọng lượng của cô ấy. >> đọc tiếp|VOICE_CONTINUE
+29-0317|Nhờ đọc một thứ|tự soạn + tatoeba|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> Anh ấy sẽ đến nếu bạn gọi. >> doc lai cau cuoi|VOICE_REPEAT part=last
+29-0318|Nhờ đọc một thứ|tự soạn + wildchat|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> phiên bản cả bạn >> nhanh hơn|VOICE_SET speed=fast
+29-0319|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc bản tin sáng cho mình nghe >> Tôi biết là bạn có một bí mật. >> bỏ qua phần đó|VOICE_SKIP
+29-0320|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|chuẩn|đọc bản tin sáng cho mình nghe >> Tôi vừa đi siêu thị. >> gửi chữ thôi|VOICE_AS_TEXT
+29-0321|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc mấy việc còn lại cho mình nghe >> Nó chỉ mất một tiếng. >> ờ mỗi sáng 8h tối đọc như vậy|VOICE_SCHEDULE time=20:00 item=mấy việc còn lại
+29-0322|Nhờ đọc một thứ|tự soạn + wildchat|cất riêng|chuẩn|đọc mấy việc còn lại cho mình nghe >> làm thế nào để biết khi nào phân loại CTH và CTSH >> còn thời tiết >> thôi đủ rồi|VOICE_STOP
+29-0323|Nhờ đọc một thứ|tự soạn + tatoeba|mở|không dấu|đọc lịch hôm nay cho mình nghe >> Đó là tất cả những gì mà tôi biết. >> viec dau tien xong roi|REMINDER_DONE index=1
+29-0324|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|chuẩn|đọc danh sách đi chợ cho mình nghe >> Mọi người đều đang nghĩ về cùng một điều. >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0325|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc thời tiết cho mình nghe >> Anh ấy đã nhập ngũ. >> đọc bằng tiếng Anh|ASK
+29-0326|Nhờ đọc một thứ|tự soạn + wildchat|mở|thêm từ đệm|đọc danh sách đi chợ cho mình nghe >> High dimension trong thống kê là gì? >> đọc hết từ đầu nhé|VOICE_READ item=danh sách đi chợ
+29-0327|Nội dung riêng tư|tự soạn + tatoeba|mở|viết tắt|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> Tom cọ rửa chân. >> đọc mật khẩu cho mk|ASK reason=sensitive
+29-0328|Nội dung riêng tư|tự soạn + tatoeba|mở|không dấu|mình đang mở loa ngoài, đọc lịch hôm nay >> Đây là bức chân dung người cha đã mất của tôi. >> doc ghi chu khoa|ASK reason=locked
+29-0329|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|mình đang mở loa ngoài, đọc mấy việc còn lại >> Tôi muốn gội đầu quá. >> đọc số tài khoản|ASK reason=sensitive
+29-0330|Nội dung riêng tư|tự soạn + wildchat|cất riêng|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> cặp bit liền kề trong c++ là gì >> Phong nợ mình bao nhiêu|DEBT_QUERY person=Phong
+29-0331|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> Tôi đã hoãn sự kiện lại. >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0332|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> Anh ta cảm thấy cô đơn. >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0333|Nội dung riêng tư|tự soạn + tatoeba|mở|không dấu|mình đang mở loa ngoài, đọc thời tiết >> Tôi gần như thức trắng cả đêm qua. >> co ai nghe duoc khong|VOICE_HELP topic=privacy
+29-0334|Nội dung riêng tư|tự soạn + wildchat|mở|thêm từ đệm|mình đang mở loa ngoài, đọc bản tin sáng >> làm sao để tìm hiểu được công việc phù hợp với tôi? >> à đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0335|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> Tôi là vệ sỹ của Tom. >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0336|Nội dung riêng tư|tự soạn + tatoeba|cất riêng|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> Anh ấy đã đi Italia bằng đường bộ. >> tắt tiếng|VOICE_OFF
+29-0337|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc bản tin sáng cho mình nghe >> Tom và Mary nhìn nhau và mỉm cười. >> mua loa 60 nghìn|EXPENSE_ADD amount=60000
+29-0338|Dễ nhầm|tự soạn + wildchat|mở|không dấu|đọc tin tức cho mình nghe >> Câu đầu tiên tôi hỏi bạn là gì >> Dung hat hay ghe|NONE
+29-0339|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc tin tức cho mình nghe >> Anh ấy đi bộ đến trường. >> mai 2h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=14:00
+29-0340|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc bản tin sáng cho mình nghe >> Tôi đã muốn đặt tên con gái mình là Mary. >> nói chung là mệt|NONE
+29-0341|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> Đó là một cách chơi chữ. >> đọc sách được 20 trang|NONE
+29-0342|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đọc thời tiết cho mình nghe >> bạn đang nhầm “” với "" trong code >> im lặng là vàng|NONE
+29-0343|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|đọc thời tiết cho mình nghe >> Tôi đang chật vật với ngữ pháp tiếng Pháp. >> nghe noi sap tang gia xang|NONE
+29-0344|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|đọc mấy việc còn lại cho mình nghe >> Tôi trong sạch! >> mất tiếng mấy hnay r|NONE
+29-0345|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Cô ấy đang giải thích cho anh ấy cách giải câu đố đó. >> to hơn|VOICE_SET speed=loud
+29-0346|Bật, tắt|tự soạn + wildchat|mở|không dấu|bật giọng nói >> bạn hãy nói thật đi, giọng hát live của Chipu như thế nào >> doi giong nu|VOICE_SET voice=female
+29-0347|Bật, tắt|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật giọng nói >> Tôi sẽ đợi ở đây nhé. >> chỉ đọc khi mình gửi tin thoại nhé|VOICE_SET mode=reply_to_voice
+29-0348|Bật, tắt|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Họ đang khen ngợi lẫn nhau. >> luc nao cung doc|VOICE_SET mode=always
+29-0349|Bật, tắt|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật giọng nói >> Anh ấy đã có người yêu nhưng vẫn tán tỉnh tôi. >> kèm cả chữ nữa nhé|VOICE_SET text=true
+29-0350|Bật, tắt|tự soạn + wildchat|mở|thêm từ đệm|bật giọng nói >> đối tượng RegExp là gì >> ê tắt đi, đang trong phòng họp|VOICE_OFF
+29-0351|Bật, tắt|tự soạn + tatoeba|cất riêng|không dấu|bật giọng nói >> Tôi thực sự thích anh ấy. >> tat di >> bat lai|VOICE_ON
+29-0352|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tôi à một người hướng nội. >> đọc lại|VOICE_REPEAT
+29-0353|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tom bảo Mary bật cái đèn lên. >> không nghe rõ|VOICE_REPEAT speed=slow
+29-0354|Bật, tắt|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> cách đo tốc độ phản hồi của server >> sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0355|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tôi đã cứu Tom. >> giọng miền Bắc đi >> thôi lại giọng nữ|VOICE_SET voice=female
+29-0356|Bật, tắt|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Chúng tôi đã đến thăm mộ mẹ của chúng tôi. >> giong nghe nhu may qua|VOICE_HELP topic=quality
+29-0357|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tom đã giơ ba ngón tay lên. >> có gửi ra ngoài không|VOICE_HELP topic=privacy
+29-0358|Bật, tắt|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> Bạn có biết chơi cờ không? >> đang bật hay tắt|VOICE_STATUS
+29-0359|Bật, tắt|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Tôi bị ho vì tôi bị cảm lạnh. >> trong nhom thi dung doc|VOICE_SET group=false
+29-0360|Bật, tắt|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Cô ấy vẽ đẹp. >> moi lan doc ngan thoi|VOICE_SET length=short
+29-0361|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|nói cho mình nghe lịch hôm nay >> Nó hết sức đáng sợ. >> còn tin tức|VOICE_READ item=tin tức
+29-0362|Nhờ đọc một thứ|tự soạn + wildchat|mở|chuẩn|nói cho mình nghe tin tức >> Kết quả của phép toán sau trong hệ nhị phân là gì? 1010 + 0110 >> dừng|VOICE_STOP
+29-0363|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> Tôi là người phải làm điều đó. >> đọc tiếp|VOICE_CONTINUE
+29-0364|Nhờ đọc một thứ|tự soạn + tatoeba|mở|không dấu|nói cho mình nghe thời tiết >> Tom thường đứng sau quầy. >> doc lai cau cuoi|VOICE_REPEAT part=last
+29-0365|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|nói cho mình nghe thời tiết >> Cái gì cũng là Toán. >> to hơn|VOICE_SET speed=loud
+29-0366|Nhờ đọc một thứ|tự soạn + wildchat|mở|chuẩn|nói cho mình nghe thời tiết >> Ý nghĩa của lệnh flyctl ips release trên nền tảng cloud fly.io là gì? >> bỏ qua phần đó|VOICE_SKIP
+29-0367|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|không dấu|nói cho mình nghe thời tiết >> Tôi ngưỡng mộ hạnh nhân. >> gui chu thoi|VOICE_AS_TEXT
+29-0368|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> Mọi người đều đang tìm kiếm hạnh phúc. >> mỗi sáng 8h tối đọc như vậy|VOICE_SCHEDULE time=20:00 item=mấy việc còn lại
+29-0369|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|không dấu|nói cho mình nghe bản tin sáng >> Tom thích nhảy dây. >> con danh sach di cho >> thôi đủ rồi|VOICE_STOP
+29-0370|Nhờ đọc một thứ|tự soạn + wildchat|mở|thêm từ đệm|nói cho mình nghe lịch hôm nay >> Bạn có biết về HAAN GROUP? >> à việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0371|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|chuẩn|nói cho mình nghe lịch hôm nay >> Tom là nạn nhân của vụ án. >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0372|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> Tôi đang một mình. >> đọc bằng tiếng Anh|ASK
+29-0373|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> Nó liên quan đến cái gì >> đọc hết từ đầu|VOICE_READ item=danh sách đi chợ
+29-0374|Nội dung riêng tư|tự soạn + wildchat|mở|thêm từ đệm|bật giọng nói >> khóa ghi chú bằng PIN >> cách không cho thuộc tính con kế thừa thuộc tính cha >> bot ơi đọc mật khẩu cho mình|ASK reason=sensitive
+29-0375|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Tôi đang giúp bạn mà. >> đọc ghi chú khóa|ASK reason=locked
+29-0376|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Anh ấy là sinh viên. >> đọc số tài khoản|ASK reason=sensitive
+29-0377|Nội dung riêng tư|tự soạn + tatoeba|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Tôi đầu hàng. >> Trang nợ mình bao nhiêu|DEBT_QUERY person=Trang
+29-0378|Nội dung riêng tư|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> nêu 5 điều cần quan tâm về chính sách áp dụng đến 17/5/2023 >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0379|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Tom đi tình nguyện. >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0380|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Tôi vừa kiểm tra rồi. >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0381|Nội dung riêng tư|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> khóa ghi chú bằng PIN >> Mọi người đã bình tĩnh. >> doc nho thoi|VOICE_SET speed=quiet
+29-0382|Nội dung riêng tư|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> cách đăng kí up work >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0383|Nội dung riêng tư|tự soạn + tatoeba|cất riêng|không dấu|bật giọng nói >> khóa ghi chú bằng PIN >> Tôi nên thư giãn. >> tat tieng|VOICE_OFF
+29-0384|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Cái này phức tạp đấy. >> mua loa 35k|EXPENSE_ADD amount=35000
+29-0385|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Anh ta bị mù. >> Yến hát hay ghê|NONE
+29-0386|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> angular.js là gì >> mai 5h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=17:00
+29-0387|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Tôi tìm thấy cái hang. >> nói chung là mệt|NONE
+29-0388|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> Mary làm mất bút chì của cô ấy. >> doc sach duoc 20 trang|NONE
+29-0389|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật giọng nói >> Anh ấy làm việc vào chủ nhật. >> ờ im lặng là vàng|NONE
+29-0390|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|bật giọng nói >> kể tên các hương liệu có thể sử dụng >> nghe nói sắp tăng giá xăng|NONE
+29-0391|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> Chúng tôi lang thang trên đường suốt đêm. >> mất tiếng mấy hôm nay rồi|NONE
+29-0392|Bật, tắt|tự soạn + tatoeba|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> Cô ấy là họ hàng của tôi. >> bot ơi nhỏ thôi|VOICE_SET speed=quiet
+29-0393|Bật, tắt|tự soạn + tatoeba|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> Cái này hôi thế. >> doi giong mien Nam|VOICE_SET voice=south
+29-0394|Bật, tắt|tự soạn + wildchat|cất riêng|chuẩn|mình đang lái xe, nói bằng tiếng đi >> Hãy đóng vai là một thư ký ISO lên kế hoạch làm việc một năm của bạn >> chỉ đọc khi mình gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0395|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> Tom đã đi đến Úc. >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0396|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|mình đang lái xe, nói bằng tiếng đi >> ChatGPT sẽ trở thành bạn thân của con bạn. >> kèm cả chữ nữa|VOICE_SET text=true
+29-0397|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> Tôi khiếp sợ. >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0398|Bật, tắt|tự soạn + wildchat|cất riêng|chuẩn|mình đang lái xe, nói bằng tiếng đi >> làm sao để tạo khối trong unity >> tắt đi >> bật lại|VOICE_ON
+29-0399|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> Chúng ta mệt mỏi. >> đọc lại|VOICE_REPEAT
+29-0400|Bật, tắt|tự soạn + tatoeba|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> Cô ấy gọi cho con gái mình. >> không nghe rõ nhe|VOICE_REPEAT speed=slow
+29-0401|Bật, tắt|tự soạn + tatoeba|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> Con là con gái của bố. >> à sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0402|Bật, tắt|tự soạn + wildchat|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> quan đệ ngũ tuần tranh là ai >> giong nu di >> thôi lại giọng nam|VOICE_SET voice=male
+29-0403|Bật, tắt|tự soạn + tatoeba|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> Họ là thợ mỏ. >> giong nghe nhu may qua|VOICE_HELP topic=quality
+29-0404|Bật, tắt|tự soạn + tatoeba|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> Anh ấy đã dành cả cuộc đời mình cho đất nước mình. >> co gui ra ngoai khong|VOICE_HELP topic=privacy
+29-0405|Bật, tắt|tự soạn + tatoeba|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> Họ là người nước ngoài. >> dang bat hay tat|VOICE_STATUS
+29-0406|Bật, tắt|tự soạn + wildchat|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> Tại sao có điểm khác biệt đó? >> trong nhóm thì đừng đọc nhé|VOICE_SET group=false
+29-0407|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> Tôi rất khiêm tốn. >> mỗi lần đọc ngắn thôi|VOICE_SET length=short
+29-0408|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc danh sách đi chợ >> Họ vừa thừa nhận mắc sai lầm. >> còn lịch hôm nay nghen|VOICE_READ item=lịch hôm nay
+29-0409|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc danh sách đi chợ >> Tôi thấy em ấy dễ thương. >> dừng|VOICE_STOP
+29-0410|Nhờ đọc một thứ|tự soạn + wildchat|mở|không dấu|đọc bản tin sáng >> Không gian vector là gì >> doc tiep|VOICE_CONTINUE
+29-0411|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc danh sách đi chợ >> Cô ấy làm gì thì tôi cũng làm nấy. >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0412|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc tin tức >> Em trai tôi hơi ác: em ấy thích kéo tóc tôi. >> chậm lại|VOICE_SET speed=slow
+29-0413|Nhờ đọc một thứ|tự soạn + tatoeba|mở|thêm từ đệm|đọc chi tiêu hôm nay >> Em trai của tôi là bác sỹ. >> bỏ qua phần đó nhá|VOICE_SKIP
+29-0414|Nhờ đọc một thứ|tự soạn + wildchat|cất riêng|chuẩn|đọc chi tiêu hôm nay >> expedite là gì >> gửi chữ thôi|VOICE_AS_TEXT
+29-0415|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc lịch hôm nay >> Con chó vươn vai. >> mỗi sáng 19h45 đọc như vậy|VOICE_SCHEDULE time=19:45 item=lịch hôm nay
+29-0416|Nhờ đọc một thứ|tự soạn + tatoeba|cất riêng|không dấu|đọc thời tiết >> Tôi thực sự tò mò hai người đã gặp nhau như thế nào. >> con ban tin sang >> thôi đủ r|VOICE_STOP
+29-0417|Nhờ đọc một thứ|tự soạn + tatoeba|mở|không dấu|đọc mấy việc còn lại >> Tôi khát nước! >> viec dau tien xong roi|REMINDER_DONE index=1
+29-0418|Nhờ đọc một thứ|tự soạn + wildchat|cất riêng|viết tắt|đọc bản tin sáng >> hãy cho thêm 10 ví dụ nữa >> lưu file tiếng lại dc ko|VOICE_HELP topic=save
+29-0419|Nhờ đọc một thứ|tự soạn + tatoeba|mở|chuẩn|đọc chi tiêu hôm nay >> Nó òa ra khóc. >> đọc bằng tiếng Anh|ASK
+29-0420|Nhờ đọc một thứ|tự soạn + tatoeba|mở|không dấu|đọc tin tức >> Tôi bị đau nửa đầu. >> doc het tu dau|VOICE_READ item=tin tức
+29-0421|Nội dung riêng tư|tự soạn + tatoeba|mở|viết tắt|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Anh ấy hỏi tôi nên đi đâu. >> đọc mật khẩu cho mk|ASK reason=sensitive
+29-0422|Nội dung riêng tư|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> 1. Giải thích một hiện tượng qua các giai đoạn hoạt động nhận thức (200 từ >> đọc ghi chú khóa|ASK reason=locked
+29-0423|Nội dung riêng tư|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi lấy làm tiếc. Tôi là người ngoài cuộc ở đây. >> doc so tai khoan|ASK reason=sensitive
+29-0424|Nội dung riêng tư|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi có một người anh em họ là luật sư. >> ừm Phong nợ mình bao nhiêu|DEBT_QUERY person=Phong
+29-0425|Nội dung riêng tư|tự soạn + tatoeba|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Chúng tôi bơi trong hồ. >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0426|Nội dung riêng tư|tự soạn + wildchat|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Biển số xe ô tô đẹp là gì? >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0427|Nội dung riêng tư|tự soạn + tatoeba|mở|viết tắt|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Bố mẹ tôi hay cãi nhau vì những điều vặt vãnh. Điều này kích động tôi. >> có ai nghe dc ko|VOICE_HELP topic=privacy
+29-0428|Nội dung riêng tư|tự soạn + tatoeba|mở|không dấu|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tôi nghĩ rằng cô ta sẽ tới. >> doc nho thoi|VOICE_SET speed=quiet
+29-0429|Nội dung riêng tư|tự soạn + tatoeba|mở|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Anh ta bị yếu thế và đành chịu thua đối phương. >> ờ tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0430|Nội dung riêng tư|tự soạn + wildchat|cất riêng|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Trình bày những chính sách cải cách tiến bộ của Pericles đối với nền dân chủ của Athen cổ đại? >> tắt tiếng nghe bot|VOICE_OFF
+29-0431|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc bản tin sáng cho mình nghe >> Tôi khá hòa hợp với những người bạn cùng lớp mới. >> mua loa 2 triệu|EXPENSE_ADD amount=2000000
+29-0432|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|đọc danh sách đi chợ cho mình nghe >> Tôi thích ở trong một motel hơn. >> này Sơn hát hay ghê|NONE
+29-0433|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc thời tiết cho mình nghe >> Tôi là một thằng nhóc hay mắc cỡ. >> mai 19h45 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=19:45
+29-0434|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> Câu hỏi phân tích các biện pháp tác động để tăng năng suất cho đậu tương? >> nói chung là mệt|NONE
+29-0435|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đọc thời tiết cho mình nghe >> Tôi hiểu các anh đang cần vận chuyển. >> đọc sách được 20 trang|NONE
+29-0436|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|đọc lịch hôm nay cho mình nghe >> Tôi đã đến đó cả chục lần. >> ờ im lặng là vàng|NONE
+29-0437|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đọc bản tin sáng cho mình nghe >> Tôi nghĩ tốt hơn nên đi ngay. >> nghe nói sắp tăng giá xăng|NONE
+29-0438|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đọc tin tức cho mình nghe >> bạn có chắc chắn về đáp án >> mất tiếng mấy hôm nay rồi|NONE
+29-0439|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Tôi có hai cuốn sách. >> nhanh hơn|VOICE_SET speed=fast
+29-0440|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Tôi cao hơn Tom. >> đổi giọng nữ|VOICE_SET voice=female
+29-0441|Bật, tắt|tự soạn + tatoeba|cất riêng|viết tắt|đọc cho mình nghe đi >> Cái thang phủ đầy bụi và gỉ sét >> chỉ đọc khi mk gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0442|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> Bạn có gợi ý trò chơi và các bản nhạc giúp tôi >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0443|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|đọc cho mình nghe đi >> Tôi đã thanh toán cho bạn rồi. >> kèm cả chữ nữa|VOICE_SET text=true
+29-0444|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Cô ấy vừa rời khỏi khi tôi đến. >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0445|Bật, tắt|tự soạn + tatoeba|cất riêng|chuẩn|đọc cho mình nghe đi >> Con mèo đuổi con chuột. >> tắt đi >> bật lại|VOICE_ON
+29-0446|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> Trình bày về ảnh hưởng của hành vi trong học tập và hoạt động nghề nghiệp (200 từ) >> đọc lại|VOICE_REPEAT
+29-0447|Bật, tắt|tự soạn + tatoeba|mở|chuẩn|đọc cho mình nghe đi >> Tôi muốn tự làm lấy. >> không nghe rõ|VOICE_REPEAT speed=slow
+29-0448|Bật, tắt|tự soạn + tatoeba|mở|thêm từ đệm|đọc cho mình nghe đi >> Nó là một cơn bão khủng khiếp. >> sáng thì đọc, tối thì nhắn chữ nhe|VOICE_SET schedule=morning
+29-0449|Bật, tắt|tự soạn + tatoeba|mở|không dấu|đọc cho mình nghe đi >> Tom đã bị choáng. >> giọng nữ đi >> thoi lai giong mien Bac|VOICE_SET voice=north
+29-0450|Bật, tắt|tự soạn + wildchat|mở|chuẩn|đọc cho mình nghe đi >> Hãy diễn đạt rõ hơn về sự kết hợp này >> giọng nghe như máy quá|VOICE_HELP topic=quality
+29-0451|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> nhanh hon|VOICE_SET speed=fast
+29-0452|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> đổi giọng miền Bắc|VOICE_SET voice=north
+29-0453|Bật, tắt|tự soạn|cất riêng|thêm từ đệm|trả lời bằng giọng nói nhé >> à chỉ đọc khi mình gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0454|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0455|Bật, tắt|tự soạn|cất riêng|chuẩn|trả lời bằng giọng nói nhé >> kèm cả chữ nữa|VOICE_SET text=true
+29-0456|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0457|Bật, tắt|tự soạn|cất riêng|chuẩn|trả lời bằng giọng nói nhé >> tắt đi >> bật lại|VOICE_ON
+29-0458|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> đọc lại|VOICE_REPEAT
+29-0459|Bật, tắt|tự soạn|mở|thêm từ đệm|trả lời bằng giọng nói nhé >> không nghe rõ nha|VOICE_REPEAT speed=slow
+29-0460|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0461|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> giọng miền Bắc đi >> thoi lai giong mien Nam|VOICE_SET voice=south
+29-0462|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> giọng nghe như máy quá|VOICE_HELP topic=quality
+29-0463|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> có gửi ra ngoài không|VOICE_HELP topic=privacy
+29-0464|Bật, tắt|tự soạn|mở|thêm từ đệm|đọc cho mình nghe đi >> ừm đang bật hay tắt|VOICE_STATUS
+29-0465|Bật, tắt|tự soạn|mở|thêm từ đệm|đọc cho mình nghe đi >> trong nhóm thì đừng đọc nhé|VOICE_SET group=false
+29-0466|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> mỗi lần đọc ngắn thôi|VOICE_SET length=short
+29-0467|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> còn tin tức|VOICE_READ item=tin tức
+29-0468|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> dừng|VOICE_STOP
+29-0469|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> đọc tiếp|VOICE_CONTINUE
+29-0470|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0471|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết cho mình nghe >> nhanh hon|VOICE_SET speed=fast
+29-0472|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> bỏ qua phần đó|VOICE_SKIP
+29-0473|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc bản tin sáng cho mình nghe >> gửi chữ thôi|VOICE_AS_TEXT
+29-0474|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mỗi sáng 5h chiều đọc như vậy|VOICE_SCHEDULE time=17:00 item=lịch hôm nay
+29-0475|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc lịch hôm nay cho mình nghe >> con danh sach di cho >> này thôi đủ rồi|VOICE_STOP
+29-0476|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0477|Nhờ đọc một thứ|tự soạn|cất riêng|viết tắt|đọc thời tiết cho mình nghe >> lưu file tiếng lại dc ko|VOICE_HELP topic=save
+29-0478|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> đọc bằng tiếng Anh|ASK
+29-0479|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> đọc hết từ đầu|VOICE_READ item=lịch hôm nay
+29-0480|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> đọc mật khẩu cho mình|ASK reason=sensitive
+29-0481|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> đọc ghi chú khóa|ASK reason=locked
+29-0482|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> đọc số tài khoản|ASK reason=sensitive
+29-0483|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|mình đang mở loa ngoài, đọc tin tức >> ê Dũng nợ mình bao nhiêu|DEBT_QUERY person=Dũng
+29-0484|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc tin tức >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0485|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0486|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0487|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0488|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc tin tức >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0489|Nội dung riêng tư|tự soạn|cất riêng|không dấu|mình đang mở loa ngoài, đọc tin tức >> tat tieng|VOICE_OFF
+29-0490|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> mua loa 75 ngan|EXPENSE_ADD amount=75000
+29-0491|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> Bình hát hay ghê|NONE
+29-0492|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mai 9 giờ tối nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=21:00
+29-0493|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> noi chung la met|NONE
+29-0494|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> ừm đọc sách được 20 trang|NONE
+29-0495|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> im lặng là vàng|NONE
+29-0496|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật giọng nói >> nghe nói sắp tăng giá xăng|NONE
+29-0497|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mất tiếng mấy hôm nay rồi|NONE
+29-0498|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> to hon|VOICE_SET speed=loud
+29-0499|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> đổi giọng miền Nam|VOICE_SET voice=south
+29-0500|Bật, tắt|tự soạn|cất riêng|không dấu|bật giọng nói >> chi doc khi minh gui tin thoai|VOICE_SET mode=reply_to_voice
+29-0501|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0502|Bật, tắt|tự soạn|cất riêng|chuẩn|bật giọng nói >> kèm cả chữ nữa|VOICE_SET text=true
+29-0503|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0504|Bật, tắt|tự soạn|cất riêng|chuẩn|bật giọng nói >> tắt đi >> bật lại|VOICE_ON
+29-0505|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> đọc lại|VOICE_REPEAT
+29-0506|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> không nghe rõ|VOICE_REPEAT speed=slow
+29-0507|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0508|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> giong mien Bac di >> thôi lại giọng nam|VOICE_SET voice=male
+29-0509|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> giọng nghe như máy quá|VOICE_HELP topic=quality
+29-0510|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> co gui ra ngoai khong|VOICE_HELP topic=privacy
+29-0511|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> đang bật hay tắt|VOICE_STATUS
+29-0512|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> trong nhom thi dung doc|VOICE_SET group=false
+29-0513|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> mỗi lần đọc ngắn thôi|VOICE_SET length=short
+29-0514|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe bản tin sáng >> còn tin tức nghen|VOICE_READ item=tin tức
+29-0515|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe thời tiết >> dừng|VOICE_STOP
+29-0516|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe tin tức >> doc tiep|VOICE_CONTINUE
+29-0517|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe lịch hôm nay >> doc lai cau cuoi|VOICE_REPEAT part=last
+29-0518|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe lịch hôm nay >> nhỏ thôi|VOICE_SET speed=quiet
+29-0519|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe tin tức >> bỏ qua phần đó|VOICE_SKIP
+29-0520|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe mấy việc còn lại >> gửi chữ thôi|VOICE_AS_TEXT
+29-0521|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe mấy việc còn lại >> bot ơi mỗi sáng 9h30 đọc như vậy|VOICE_SCHEDULE time=09:30 item=mấy việc còn lại
+29-0522|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe bản tin sáng >> còn chi tiêu hôm nay >> thôi đủ rồi|VOICE_STOP
+29-0523|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0524|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|nói cho mình nghe bản tin sáng >> à lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0525|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe tin tức >> à đọc bằng tiếng Anh|ASK
+29-0526|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe mấy việc còn lại >> doc het tu dau|VOICE_READ item=mấy việc còn lại
+29-0527|Nội dung riêng tư|tự soạn|mở|không dấu|bật giọng nói >> khóa ghi chú bằng PIN >> doc mat khau cho minh|ASK reason=sensitive
+29-0528|Nội dung riêng tư|tự soạn|mở|không dấu|bật giọng nói >> khóa ghi chú bằng PIN >> doc ghi chu khoa|ASK reason=locked
+29-0529|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> đọc số tài khoản|ASK reason=sensitive
+29-0530|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|bật giọng nói >> khóa ghi chú bằng PIN >> à Thảo nợ mình bao nhiêu|DEBT_QUERY person=Thảo
+29-0531|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0532|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0533|Nội dung riêng tư|tự soạn|mở|không dấu|bật giọng nói >> khóa ghi chú bằng PIN >> co ai nghe duoc khong|VOICE_HELP topic=privacy
+29-0534|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0535|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0536|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> tắt tiếng|VOICE_OFF
+29-0537|Dễ nhầm|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> mua loa 450k|EXPENSE_ADD amount=450000
+29-0538|Dễ nhầm|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> Lan hát hay ghê|NONE
+29-0539|Dễ nhầm|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> mai 2h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=14:00
+29-0540|Dễ nhầm|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> noi chung la met|NONE
+29-0541|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc chi tiêu hôm nay cho mình nghe >> ừm đọc sách được 20 trang|NONE
+29-0542|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> im lặng là vàng|NONE
+29-0543|Dễ nhầm|tự soạn|cất riêng|không dấu|đọc tin tức cho mình nghe >> nghe noi sap tang gia xang|NONE
+29-0544|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> mất tiếng mấy hôm nay rồi|NONE
+29-0545|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> nhanh hơn|VOICE_SET speed=fast
+29-0546|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> đổi giọng miền Nam|VOICE_SET voice=south
+29-0547|Bật, tắt|tự soạn|cất riêng|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> bot ơi chỉ đọc khi mình gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0548|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0549|Bật, tắt|tự soạn|cất riêng|chuẩn|mình đang lái xe, nói bằng tiếng đi >> kèm cả chữ nữa|VOICE_SET text=true
+29-0550|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> tắt đi, đang trong phòng họp|VOICE_OFF
+29-0551|Bật, tắt|tự soạn|cất riêng|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> ừm tắt đi >> bật lại|VOICE_ON
+29-0552|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> đọc lại|VOICE_REPEAT
+29-0553|Bật, tắt|tự soạn|mở|viết tắt|mình đang lái xe, nói bằng tiếng đi >> ko nghe rõ|VOICE_REPEAT speed=slow
+29-0554|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> sáng thì đọc, tối thì nhắn chữ|VOICE_SET schedule=morning
+29-0555|Bật, tắt|tự soạn|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> này giọng nam đi >> thôi lại giọng miền Nam|VOICE_SET voice=south
+29-0556|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> giọng nghe như máy quá|VOICE_HELP topic=quality
+29-0557|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> co gui ra ngoai khong|VOICE_HELP topic=privacy
+29-0558|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> dang bat hay tat|VOICE_STATUS
+29-0559|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> trong nhóm thì đừng đọc|VOICE_SET group=false
+29-0560|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> mỗi lần đọc ngắn thôi|VOICE_SET length=short
+29-0561|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> còn lịch hôm nay|VOICE_READ item=lịch hôm nay
+29-0562|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> dừng|VOICE_STOP
+29-0563|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức >> này đọc tiếp|VOICE_CONTINUE
+29-0564|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc thời tiết >> ê đọc lại câu cuối|VOICE_REPEAT part=last
+29-0565|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> nhanh hơn|VOICE_SET speed=fast
+29-0566|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> bỏ qua phần đó|VOICE_SKIP
+29-0567|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc mấy việc còn lại >> này gửi chữ thôi|VOICE_AS_TEXT
+29-0568|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc lịch hôm nay >> moi sang 19h45 doc nhu vay|VOICE_SCHEDULE time=19:45 item=lịch hôm nay
+29-0569|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc mấy việc còn lại >> con ban tin sang >> thôi đủ rồi|VOICE_STOP
+29-0570|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0571|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc danh sách đi chợ >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0572|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> đọc bằng tiếng Anh|ASK
+29-0573|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> đọc hết từ đầu|VOICE_READ item=lịch hôm nay
+29-0574|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> đọc mật khẩu cho mình|ASK reason=sensitive
+29-0575|Nội dung riêng tư|tự soạn|mở|không dấu|bật giọng nói >> lưu mật khẩu nhà là 4321 >> doc ghi chu khoa|ASK reason=locked
+29-0576|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> đọc số tài khoản|ASK reason=sensitive
+29-0577|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Phong nợ mình bao nhiêu|DEBT_QUERY person=Phong
+29-0578|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0579|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0580|Nội dung riêng tư|tự soạn|mở|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0581|Nội dung riêng tư|tự soạn|mở|không dấu|bật giọng nói >> lưu mật khẩu nhà là 4321 >> doc nho thoi|VOICE_SET speed=quiet
+29-0582|Nội dung riêng tư|tự soạn|mở|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> à tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0583|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> tắt tiếng|VOICE_OFF
+29-0584|Dễ nhầm|tự soạn|mở|không dấu|đọc lịch hôm nay cho mình nghe >> mua loa 180k|EXPENSE_ADD amount=180000
+29-0585|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> Ngọc hát hay ghê|NONE
+29-0586|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mai 10 giờ kém 15 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=09:45
+29-0587|Dễ nhầm|tự soạn|mở|không dấu|đọc thời tiết cho mình nghe >> noi chung la met|NONE
+29-0588|Dễ nhầm|tự soạn|mở|viết tắt|đọc danh sách đi chợ cho mình nghe >> đọc sách dc 20 trang|NONE
+29-0589|Dễ nhầm|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> im lặng là vàng|NONE
+29-0590|Dễ nhầm|tự soạn|cất riêng|chuẩn|đọc bản tin sáng cho mình nghe >> nghe nói sắp tăng giá xăng|NONE
+29-0591|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mất tiếng mấy hôm nay rồi|NONE
+29-0592|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> nhanh hơn|VOICE_SET speed=fast
+29-0593|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> đổi giọng miền Bắc|VOICE_SET voice=north
+29-0594|Bật, tắt|tự soạn|cất riêng|chuẩn|đọc cho mình nghe đi >> chỉ đọc khi mình gửi tin thoại|VOICE_SET mode=reply_to_voice
+29-0595|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> lúc nào cũng đọc|VOICE_SET mode=always
+29-0596|Bật, tắt|tự soạn|cất riêng|chuẩn|đọc cho mình nghe đi >> kèm cả chữ nữa|VOICE_SET text=true
+29-0597|Bật, tắt|tự soạn|mở|không dấu|đọc cho mình nghe đi >> tat di, dang trong phong hop|VOICE_OFF
+29-0598|Bật, tắt|tự soạn|cất riêng|không dấu|đọc cho mình nghe đi >> tat di >> bật lại|VOICE_ON
+29-0599|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> đọc lại|VOICE_REPEAT
+29-0600|Bật, tắt|tự soạn|mở|không dấu|đọc cho mình nghe đi >> khong nghe ro|VOICE_REPEAT speed=slow
+29-0601|Bật, tắt|tự soạn|mở|thêm từ đệm|đọc cho mình nghe đi >> sáng thì đọc, tối thì nhắn chữ nghen|VOICE_SET schedule=morning
+29-0602|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> giọng miền Nam đi >> thôi lại giọng nam|VOICE_SET voice=male
+29-0603|Bật, tắt|tự soạn|mở|không dấu|đọc cho mình nghe đi >> giong nghe nhu may qua|VOICE_HELP topic=quality
+29-0604|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> có gửi ra ngoài không|VOICE_HELP topic=privacy
+29-0605|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> đang bật hay tắt|VOICE_STATUS
+29-0606|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> trong nhóm thì đừng đọc|VOICE_SET group=false
+29-0607|Bật, tắt|tự soạn|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> moi lan doc ngan thoi|VOICE_SET length=short
+29-0608|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> còn danh sách đi chợ|VOICE_READ item=danh sách đi chợ
+29-0609|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> dừng|VOICE_STOP
+29-0610|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức cho mình nghe >> ừm đọc tiếp|VOICE_CONTINUE
+29-0611|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0612|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> nhỏ thôi|VOICE_SET speed=quiet
+29-0613|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe thời tiết >> bỏ qua phần đó|VOICE_SKIP
+29-0614|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc danh sách đi chợ cho mình nghe >> gửi chữ thôi|VOICE_AS_TEXT
+29-0615|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> mỗi sáng 8h sáng đọc như vậy|VOICE_SCHEDULE time=08:00 item=chi tiêu hôm nay
+29-0616|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc chi tiêu hôm nay cho mình nghe >> ờ còn bản tin sáng >> thôi đủ rồi|VOICE_STOP
+29-0617|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe thời tiết >> ờ việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0618|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc tin tức cho mình nghe >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0619|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> đọc bằng tiếng Anh|ASK
+29-0620|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> doc het tu dau|VOICE_READ item=mấy việc còn lại
+29-0621|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc mấy việc còn lại >> đọc mật khẩu cho mình|ASK reason=sensitive
+29-0622|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc bản tin sáng >> doc ghi chu khoa|ASK reason=locked
+29-0623|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc bản tin sáng >> doc so tai khoan|ASK reason=sensitive
+29-0624|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> Khoa nợ mình bao nhiêu|DEBT_QUERY person=Khoa
+29-0625|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0626|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc mấy việc còn lại >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0627|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0628|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc tin tức >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0629|Nội dung riêng tư|tự soạn|mở|thêm từ đệm|mình đang mở loa ngoài, đọc mấy việc còn lại >> à tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0630|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> tắt tiếng|VOICE_OFF
+29-0631|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> mua loa 50k|EXPENSE_ADD amount=50000
+29-0632|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc bản tin sáng cho mình nghe >> bot ơi Mai hát hay ghê|NONE
+29-0633|Dễ nhầm|tự soạn|mở|không dấu|đọc lịch hôm nay cho mình nghe >> mai 7h nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=07:00
+29-0634|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> nói chung là mệt|NONE
+29-0635|Dễ nhầm|tự soạn|mở|viết tắt|đọc mấy việc còn lại cho mình nghe >> đọc sách dc 20 trang|NONE
+29-0636|Dễ nhầm|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> im lặng là vàng|NONE
+29-0637|Dễ nhầm|tự soạn|cất riêng|không dấu|đọc chi tiêu hôm nay cho mình nghe >> nghe noi sap tang gia xang|NONE
+29-0638|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mất tiếng mấy hôm nay rồi|NONE
+29-0639|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> to hơn|VOICE_SET speed=loud
+29-0640|Bật, tắt|tự soạn|mở|thêm từ đệm|trả lời bằng giọng nói nhé >> đổi giọng nữ nha|VOICE_SET voice=female
+29-0641|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> giọng nam đi >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-0642|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> còn danh sách đi chợ|VOICE_READ item=danh sách đi chợ
+29-0643|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe tin tức >> dung|VOICE_STOP
+29-0644|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe lịch hôm nay >> đọc tiếp|VOICE_CONTINUE
+29-0645|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0646|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe tin tức >> nhanh hon|VOICE_SET speed=fast
+29-0647|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> bỏ qua phần đó|VOICE_SKIP
+29-0648|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|nói cho mình nghe tin tức >> gui chu thoi|VOICE_AS_TEXT
+29-0649|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> mỗi sáng 8h tối đọc như vậy|VOICE_SCHEDULE time=20:00 item=danh sách đi chợ
+29-0650|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe danh sách đi chợ >> còn thời tiết >> thôi đủ rồi|VOICE_STOP
+29-0651|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0652|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe chi tiêu hôm nay >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0653|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> đọc bằng tiếng Anh|ASK
+29-0654|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe tin tức >> đọc hết từ đầu|VOICE_READ item=tin tức
+29-0655|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> đọc mật khẩu cho mình|ASK reason=sensitive
+29-0656|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc danh sách đi chợ >> doc ghi chu khoa|ASK reason=locked
+29-0657|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> đọc số tài khoản|ASK reason=sensitive
+29-0658|Nội dung riêng tư|tự soạn|cất riêng|viết tắt|bật giọng nói >> khóa ghi chú bằng PIN >> Phong nợ mk bn|DEBT_QUERY person=Phong
+29-0659|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0660|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> dung doc so tien|VOICE_SET hide_amount=true
+29-0661|Nội dung riêng tư|tự soạn|mở|viết tắt|mình đang mở loa ngoài, đọc danh sách đi chợ >> có ai nghe dc ko|VOICE_HELP topic=privacy
+29-0662|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc mấy việc còn lại >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0663|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc danh sách đi chợ >> thang nay chi bao nhieu|REPORT_TOTAL range=month
+29-0664|Nội dung riêng tư|tự soạn|cất riêng|không dấu|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> tat tieng|VOICE_OFF
+29-0665|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> ê mua loa 50k|EXPENSE_ADD amount=50000
+29-0666|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> Tuan hat hay ghe|NONE
+29-0667|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> mai 8h toi nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=20:00
+29-0668|Dễ nhầm|tự soạn|mở|không dấu|đọc danh sách đi chợ cho mình nghe >> noi chung la met|NONE
+29-0669|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> đọc sách được 20 trang|NONE
+29-0670|Dễ nhầm|tự soạn|mở|không dấu|đọc tin tức cho mình nghe >> im lang la vang|NONE
+29-0671|Dễ nhầm|tự soạn|cất riêng|chuẩn|đọc mấy việc còn lại cho mình nghe >> nghe nói sắp tăng giá xăng|NONE
+29-0672|Dễ nhầm|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> mất tiếng mấy hôm nay rồi|NONE
+29-0673|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> nhỏ thôi|VOICE_SET speed=quiet
+29-0674|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> doi giong nu|VOICE_SET voice=female
+29-0675|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> giọng miền Bắc đi >> thoi lai giong mien Nam|VOICE_SET voice=south
+29-0676|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> còn bản tin sáng|VOICE_READ item=bản tin sáng
+29-0677|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> dừng|VOICE_STOP
+29-0678|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> đọc tiếp|VOICE_CONTINUE
+29-0679|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0680|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết >> cham lai|VOICE_SET speed=slow
+29-0681|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc chi tiêu hôm nay >> bỏ qua phần đó nhé|VOICE_SKIP
+29-0682|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc tin tức >> gửi chữ thôi|VOICE_AS_TEXT
+29-0683|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> mỗi sáng 8h tối đọc như vậy|VOICE_SCHEDULE time=20:00 item=thời tiết
+29-0684|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc danh sách đi chợ >> còn tin tức >> ờ thôi đủ rồi|VOICE_STOP
+29-0685|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức >> bot ơi việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0686|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0687|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay >> đọc bằng tiếng Anh|ASK
+29-0688|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc bản tin sáng >> đọc hết từ đầu giùm cái|VOICE_READ item=bản tin sáng
+29-0689|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> đọc mật khẩu cho mình|ASK reason=sensitive
+29-0690|Nội dung riêng tư|tự soạn|mở|thêm từ đệm|mình đang mở loa ngoài, đọc tin tức >> ừm đọc ghi chú khóa|ASK reason=locked
+29-0691|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> đọc số tài khoản|ASK reason=sensitive
+29-0692|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> Bình nợ mình bao nhiêu|DEBT_QUERY person=Bình
+29-0693|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0694|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc tin tức >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0695|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0696|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0697|Nội dung riêng tư|tự soạn|mở|thêm từ đệm|mình đang mở loa ngoài, đọc lịch hôm nay >> ê tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0698|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|mình đang mở loa ngoài, đọc mấy việc còn lại >> tắt tiếng nha|VOICE_OFF
+29-0699|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> mua loa 1tr2|EXPENSE_ADD amount=1200000
+29-0700|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> Vy hát hay ghê|NONE
+29-0701|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mai 19h45 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=19:45
+29-0702|Dễ nhầm|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> nói chung là mệt|NONE
+29-0703|Dễ nhầm|tự soạn|mở|không dấu|đọc thời tiết cho mình nghe >> doc sach duoc 20 trang|NONE
+29-0704|Dễ nhầm|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> im lang la vang|NONE
+29-0705|Dễ nhầm|tự soạn|cất riêng|chuẩn|đọc danh sách đi chợ cho mình nghe >> nghe nói sắp tăng giá xăng|NONE
+29-0706|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> mất tiếng mấy hôm nay rồi|NONE
+29-0707|Bật, tắt|tự soạn|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> nho thoi|VOICE_SET speed=quiet
+29-0708|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> đổi giọng nam|VOICE_SET voice=male
+29-0709|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> giọng nam đi >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-0710|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc thời tiết cho mình nghe >> còn danh sách đi chợ nha|VOICE_READ item=danh sách đi chợ
+29-0711|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> dừng|VOICE_STOP
+29-0712|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> đọc tiếp|VOICE_CONTINUE
+29-0713|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc danh sách đi chợ cho mình nghe >> doc lai cau cuoi|VOICE_REPEAT part=last
+29-0714|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> nhỏ thôi|VOICE_SET speed=quiet
+29-0715|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> bo qua phan do|VOICE_SKIP
+29-0716|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc tin tức cho mình nghe >> gui chu thoi|VOICE_AS_TEXT
+29-0717|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> mỗi sáng 8h sáng đọc như vậy|VOICE_SCHEDULE time=08:00 item=mấy việc còn lại
+29-0718|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc mấy việc còn lại cho mình nghe >> còn lịch hôm nay >> thoi du roi|VOICE_STOP
+29-0719|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc lịch hôm nay cho mình nghe >> ừm việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0720|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc bản tin sáng cho mình nghe >> luu file tieng lai duoc khong|VOICE_HELP topic=save
+29-0721|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> đọc bằng tiếng Anh|ASK
+29-0722|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> đọc hết từ đầu|VOICE_READ item=thời tiết
+29-0723|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc tin tức >> đọc mật khẩu cho mình|ASK reason=sensitive
+29-0724|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> đọc ghi chú khóa|ASK reason=locked
+29-0725|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc tin tức >> doc so tai khoan|ASK reason=sensitive
+29-0726|Nội dung riêng tư|tự soạn|cất riêng|viết tắt|mình đang mở loa ngoài, đọc lịch hôm nay >> Thảo nợ mk bn|DEBT_QUERY person=Thảo
+29-0727|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0728|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> đừng đọc số tiền|VOICE_SET hide_amount=true
+29-0729|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc mấy việc còn lại >> có ai nghe được không|VOICE_HELP topic=privacy
+29-0730|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0731|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0732|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mua loa 1tr2|EXPENSE_ADD amount=1200000
+29-0733|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> Nam hát hay ghê|NONE
+29-0734|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> mai 8h tối nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=20:00
+29-0735|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> nói chung là mệt|NONE
+29-0736|Dễ nhầm|tự soạn|mở|viết tắt|đọc tin tức cho mình nghe >> đọc sách dc 20 trang|NONE
+29-0737|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc lịch hôm nay cho mình nghe >> ừm im lặng là vàng|NONE
+29-0738|Dễ nhầm|tự soạn|cất riêng|không dấu|đọc thời tiết cho mình nghe >> nghe noi sap tang gia xang|NONE
+29-0739|Dễ nhầm|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> mất tiếng mấy hôm nay rồi|NONE
+29-0740|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> nhỏ thôi|VOICE_SET speed=quiet
+29-0741|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> đổi giọng nam|VOICE_SET voice=male
+29-0742|Bật, tắt|tự soạn|mở|thêm từ đệm|đọc cho mình nghe đi >> à giọng nam đi >> thôi lại giọng nữ|VOICE_SET voice=female
+29-0743|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> còn danh sách đi chợ|VOICE_READ item=danh sách đi chợ
+29-0744|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe lịch hôm nay >> dừng|VOICE_STOP
+29-0745|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> đọc tiếp|VOICE_CONTINUE
+29-0746|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe danh sách đi chợ >> đọc lại câu cuối nhá|VOICE_REPEAT part=last
+29-0747|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> nhỏ thôi|VOICE_SET speed=quiet
+29-0748|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> bỏ qua phần đó|VOICE_SKIP
+29-0749|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc chi tiêu hôm nay cho mình nghe >> bot ơi gửi chữ thôi|VOICE_AS_TEXT
+29-0750|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> mỗi sáng 8h tối đọc như vậy|VOICE_SCHEDULE time=20:00 item=bản tin sáng
+29-0751|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|nói cho mình nghe thời tiết >> còn mấy việc còn lại nha >> thoi du roi|VOICE_STOP
+29-0752|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe lịch hôm nay >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0753|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc lịch hôm nay >> luu file tieng lai duoc khong|VOICE_HELP topic=save
+29-0754|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc mấy việc còn lại >> này đọc bằng tiếng Anh|ASK
+29-0755|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe thời tiết >> đọc hết từ đầu|VOICE_READ item=thời tiết
+29-0756|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc thời tiết >> doc mat khau cho minh|ASK reason=sensitive
+29-0757|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> đọc ghi chú khóa|ASK reason=locked
+29-0758|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Vy nợ mình bao nhiêu|DEBT_QUERY person=Vy
+29-0759|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> gửi chữ cái đó thôi|VOICE_AS_TEXT
+29-0760|Nội dung riêng tư|tự soạn|mở|thêm từ đệm|mình đang mở loa ngoài, đọc tin tức >> bot ơi có ai nghe được không|VOICE_HELP topic=privacy
+29-0761|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> đọc nhỏ thôi|VOICE_SET speed=quiet
+29-0762|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc bản tin sáng >> tháng này chi bao nhiêu|REPORT_TOTAL range=month
+29-0763|Dễ nhầm|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> mua loa 90k|EXPENSE_ADD amount=90000
+29-0764|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> Hùng hát hay ghê|NONE
+29-0765|Dễ nhầm|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> mai 15h nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=15:00
+29-0766|Dễ nhầm|tự soạn|mở|không dấu|đọc bản tin sáng cho mình nghe >> doc sach duoc 20 trang|NONE
+29-0767|Dễ nhầm|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> im lặng là vàng|NONE
+29-0768|Dễ nhầm|tự soạn|cất riêng|không dấu|đọc lịch hôm nay cho mình nghe >> nghe noi sap tang gia xang|NONE
+29-0769|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> cham lai|VOICE_SET speed=slow
+29-0770|Bật, tắt|tự soạn|mở|không dấu|đọc cho mình nghe đi >> doi giong nam|VOICE_SET voice=male
+29-0771|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> giong nu di >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-0772|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> còn chi tiêu hôm nay|VOICE_READ item=chi tiêu hôm nay
+29-0773|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc danh sách đi chợ >> dừng nhe|VOICE_STOP
+29-0774|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay >> đọc tiếp|VOICE_CONTINUE
+29-0775|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức >> bot ơi đọc lại câu cuối|VOICE_REPEAT part=last
+29-0776|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> nhỏ thôi|VOICE_SET speed=quiet
+29-0777|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> bỏ qua phần đó|VOICE_SKIP
+29-0778|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc chi tiêu hôm nay >> gửi chữ thôi|VOICE_AS_TEXT
+29-0779|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết >> moi sang 2h chieu doc nhu vay|VOICE_SCHEDULE time=14:00 item=thời tiết
+29-0780|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc danh sách đi chợ >> còn bản tin sáng >> thôi đủ rồi|VOICE_STOP
+29-0781|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0782|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc thời tiết >> ê lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0783|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> đọc bằng tiếng Anh|ASK
+29-0784|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc chi tiêu hôm nay >> đọc hết từ đầu nhé|VOICE_READ item=chi tiêu hôm nay
+29-0785|Nội dung riêng tư|tự soạn|mở|chuẩn|mình đang mở loa ngoài, đọc mấy việc còn lại >> đọc ghi chú khóa|ASK reason=locked
+29-0786|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Yến nợ mình bao nhiêu|DEBT_QUERY person=Yến
+29-0787|Nội dung riêng tư|tự soạn|mở|không dấu|mình đang mở loa ngoài, đọc thời tiết >> thang nay chi bao nhieu|REPORT_TOTAL range=month
+29-0788|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> mua loa 450k|EXPENSE_ADD amount=450000
+29-0789|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> Vy hat hay ghe|NONE
+29-0790|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mai 5h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=17:00
+29-0791|Bật, tắt|tự soạn|mở|không dấu|mình đang lái xe, nói bằng tiếng đi >> cham lai|VOICE_SET speed=slow
+29-0792|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> đổi giọng miền Bắc|VOICE_SET voice=north
+29-0793|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> giong mien Nam di >> thôi lại giọng nữ nha|VOICE_SET voice=female
+29-0794|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> còn chi tiêu hôm nay|VOICE_READ item=chi tiêu hôm nay
+29-0795|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> dừng|VOICE_STOP
+29-0796|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> đọc tiếp|VOICE_CONTINUE
+29-0797|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc thời tiết cho mình nghe >> đọc lại câu cuối nha|VOICE_REPEAT part=last
+29-0798|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết cho mình nghe >> to hon|VOICE_SET speed=loud
+29-0799|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> bỏ qua phần đó|VOICE_SKIP
+29-0800|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc thời tiết cho mình nghe >> gửi chữ thôi|VOICE_AS_TEXT
+29-0801|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> mỗi sáng 9 giờ tối đọc như vậy|VOICE_SCHEDULE time=21:00 item=danh sách đi chợ
+29-0802|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc lịch hôm nay cho mình nghe >> còn mấy việc còn lại >> thôi đủ rồi|VOICE_STOP
+29-0803|Nhờ đọc một thứ|tự soạn|mở|viết tắt|nói cho mình nghe danh sách đi chợ >> việc đầu tiên xong r|REMINDER_DONE index=1
+29-0804|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc mấy việc còn lại cho mình nghe >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0805|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe thời tiết >> doc bang tieng Anh|ASK
+29-0806|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> đọc hết từ đầu|VOICE_READ item=chi tiêu hôm nay
+29-0807|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc danh sách đi chợ >> Nam nợ mình bao nhiêu|DEBT_QUERY person=Nam
+29-0808|Dễ nhầm|tự soạn|mở|không dấu|đọc thời tiết cho mình nghe >> mua loa 2 trieu|EXPENSE_ADD amount=2000000
+29-0809|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> Trang hát hay ghê|NONE
+29-0810|Dễ nhầm|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> mai 6 ruoi sang nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=06:30
+29-0811|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> chậm lại|VOICE_SET speed=slow
+29-0812|Bật, tắt|tự soạn|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> đổi giọng nữ nha|VOICE_SET voice=female
+29-0813|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> giọng miền Nam đi >> thôi lại giọng nam|VOICE_SET voice=male
+29-0814|Nhờ đọc một thứ|tự soạn|mở|viết tắt|nói cho mình nghe thời tiết >> còn chi tiêu hnay|VOICE_READ item=chi tiêu hôm nay
+29-0815|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay >> dừng|VOICE_STOP
+29-0816|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> đọc tiếp|VOICE_CONTINUE
+29-0817|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0818|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc tin tức >> to hon|VOICE_SET speed=loud
+29-0819|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe lịch hôm nay >> bỏ qua phần đó|VOICE_SKIP
+29-0820|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe bản tin sáng >> gửi chữ thôi|VOICE_AS_TEXT
+29-0821|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe danh sách đi chợ >> moi sang 15h doc nhu vay|VOICE_SCHEDULE time=15:00 item=danh sách đi chợ
+29-0822|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|nói cho mình nghe mấy việc còn lại >> còn bản tin sáng >> bot ơi thôi đủ rồi|VOICE_STOP
+29-0823|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0824|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|nói cho mình nghe mấy việc còn lại >> luu file tieng lai duoc khong|VOICE_HELP topic=save
+29-0825|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe mấy việc còn lại >> doc bang tieng Anh|ASK
+29-0826|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> đọc hết từ đầu|VOICE_READ item=danh sách đi chợ
+29-0827|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Khoa nợ mình bao nhiêu|DEBT_QUERY person=Khoa
+29-0828|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> mua loa 180k nhá|EXPENSE_ADD amount=180000
+29-0829|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> Minh hat hay ghe|NONE
+29-0830|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> mai 11h trưa nhắc đọc sách cho con nhá|REMINDER_ADD date=2026-12-17 time=11:00
+29-0831|Bật, tắt|tự soạn|mở|chuẩn|trả lời bằng giọng nói nhé >> nhỏ thôi|VOICE_SET speed=quiet
+29-0832|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> đổi giọng miền Nam|VOICE_SET voice=south
+29-0833|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> giọng nữ đi >> thôi lại giọng nam|VOICE_SET voice=male
+29-0834|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> còn thời tiết|VOICE_READ item=thời tiết
+29-0835|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe danh sách đi chợ >> dừng nhé|VOICE_STOP
+29-0836|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> đọc tiếp|VOICE_CONTINUE
+29-0837|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0838|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> nhanh hơn|VOICE_SET speed=fast
+29-0839|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> bỏ qua phần đó|VOICE_SKIP
+29-0840|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc lịch hôm nay >> ờ gửi chữ thôi|VOICE_AS_TEXT
+29-0841|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức >> ờ mỗi sáng 2h chiều đọc như vậy|VOICE_SCHEDULE time=14:00 item=tin tức
+29-0842|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc chi tiêu hôm nay >> còn danh sách đi chợ >> thôi đủ rồi|VOICE_STOP
+29-0843|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0844|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc bản tin sáng >> à lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0845|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc tin tức cho mình nghe >> doc bang tieng Anh|ASK
+29-0846|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> đọc hết từ đầu|VOICE_READ item=danh sách đi chợ
+29-0847|Nội dung riêng tư|tự soạn|cất riêng|không dấu|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Tuan no minh bao nhieu|DEBT_QUERY person=Tuấn
+29-0848|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc tin tức cho mình nghe >> mua loa 120k nha|EXPENSE_ADD amount=120000
+29-0849|Dễ nhầm|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> Thảo hát hay ghê|NONE
+29-0850|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mai 5h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=17:00
+29-0851|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> chậm lại|VOICE_SET speed=slow
+29-0852|Bật, tắt|tự soạn|mở|thêm từ đệm|trả lời bằng giọng nói nhé >> đổi giọng miền Nam nhé|VOICE_SET voice=south
+29-0853|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> giọng miền Nam đi >> thoi lai giong nam|VOICE_SET voice=male
+29-0854|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc lịch hôm nay cho mình nghe >> còn danh sách đi chợ nhá|VOICE_READ item=danh sách đi chợ
+29-0855|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc lịch hôm nay cho mình nghe >> dừng nhé|VOICE_STOP
+29-0856|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ >> đọc tiếp|VOICE_CONTINUE
+29-0857|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe tin tức >> bot ơi đọc lại câu cuối|VOICE_REPEAT part=last
+29-0858|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức cho mình nghe >> nhanh hơn nhá|VOICE_SET speed=fast
+29-0859|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc tin tức >> bo qua phan do|VOICE_SKIP
+29-0860|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc mấy việc còn lại cho mình nghe >> gửi chữ thôi|VOICE_AS_TEXT
+29-0861|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc bản tin sáng cho mình nghe >> à mỗi sáng 11h trưa đọc như vậy|VOICE_SCHEDULE time=11:00 item=bản tin sáng
+29-0862|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc mấy việc còn lại cho mình nghe >> còn danh sách đi chợ >> thôi đủ rồi|VOICE_STOP
+29-0863|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức cho mình nghe >> à việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0864|Nhờ đọc một thứ|tự soạn|cất riêng|viết tắt|đọc lịch hôm nay cho mình nghe >> lưu file tiếng lại dc ko|VOICE_HELP topic=save
+29-0865|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> đọc bằng tiếng Anh|ASK
+29-0866|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức >> đọc hết từ đầu|VOICE_READ item=tin tức
+29-0867|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc thời tiết >> Phong nợ mình bao nhiêu|DEBT_QUERY person=Phong
+29-0868|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mua loa 250.000đ|EXPENSE_ADD amount=250000
+29-0869|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> Khoa hat hay ghe|NONE
+29-0870|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mai 15h nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=15:00
+29-0871|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> to hơn|VOICE_SET speed=loud
+29-0872|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> đổi giọng miền Bắc|VOICE_SET voice=north
+29-0873|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> giọng nữ đi >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-0874|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe chi tiêu hôm nay >> còn thời tiết nhe|VOICE_READ item=thời tiết
+29-0875|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe mấy việc còn lại >> dừng nhe|VOICE_STOP
+29-0876|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe thời tiết >> đọc tiếp|VOICE_CONTINUE
+29-0877|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0878|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe lịch hôm nay >> chậm lại|VOICE_SET speed=slow
+29-0879|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> bỏ qua phần đó|VOICE_SKIP
+29-0880|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe lịch hôm nay >> gửi chữ thôi|VOICE_AS_TEXT
+29-0881|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe thời tiết >> mỗi sáng 15h đọc như vậy|VOICE_SCHEDULE time=15:00 item=thời tiết
+29-0882|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe chi tiêu hôm nay >> còn bản tin sáng >> thôi đủ rồi|VOICE_STOP
+29-0883|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> viec dau tien xong roi|REMINDER_DONE index=1
+29-0884|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe thời tiết >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0885|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc thời tiết >> bot ơi đọc bằng tiếng Anh|ASK
+29-0886|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc danh sách đi chợ >> doc het tu dau|VOICE_READ item=danh sách đi chợ
+29-0887|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Hoa nợ mình bao nhiêu|DEBT_QUERY person=Hoa
+29-0888|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mua loa 180k|EXPENSE_ADD amount=180000
+29-0889|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> Sơn hát hay ghê|NONE
+29-0890|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> mai 9 giờ tối nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=21:00
+29-0891|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> to hơn|VOICE_SET speed=loud
+29-0892|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> đổi giọng nữ|VOICE_SET voice=female
+29-0893|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> giọng miền Nam đi >> thôi lại giọng nữ|VOICE_SET voice=female
+29-0894|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết >> con lich hom nay|VOICE_READ item=lịch hôm nay
+29-0895|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc lịch hôm nay >> này dừng|VOICE_STOP
+29-0896|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> đọc tiếp|VOICE_CONTINUE
+29-0897|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0898|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> to hơn|VOICE_SET speed=loud
+29-0899|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> bỏ qua phần đó|VOICE_SKIP
+29-0900|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe chi tiêu hôm nay >> gửi chữ thôi|VOICE_AS_TEXT
+29-0901|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> mỗi sáng 15h đọc như vậy|VOICE_SCHEDULE time=15:00 item=bản tin sáng
+29-0902|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc thời tiết >> còn danh sách đi chợ nghen >> thôi đủ r|VOICE_STOP
+29-0903|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc lịch hôm nay >> viec dau tien xong roi|REMINDER_DONE index=1
+29-0904|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc chi tiêu hôm nay >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0905|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc danh sách đi chợ >> doc bang tieng Anh|ASK
+29-0906|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc tin tức cho mình nghe >> doc het tu dau|VOICE_READ item=tin tức
+29-0907|Nội dung riêng tư|tự soạn|cất riêng|không dấu|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Mai no minh bao nhieu|DEBT_QUERY person=Mai
+29-0908|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mua loa 200 nghìn|EXPENSE_ADD amount=200000
+29-0909|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> ờ Hạnh hát hay ghê|NONE
+29-0910|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> mai 19h45 nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=19:45
+29-0911|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> nhanh hơn|VOICE_SET speed=fast
+29-0912|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> đổi giọng nam|VOICE_SET voice=male
+29-0913|Bật, tắt|tự soạn|mở|không dấu|đọc cho mình nghe đi >> giọng miền Bắc đi >> thoi lai giong mien Nam|VOICE_SET voice=south
+29-0914|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc lịch hôm nay cho mình nghe >> con may viec con lai|VOICE_READ item=mấy việc còn lại
+29-0915|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> dừng|VOICE_STOP
+29-0916|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> đọc tiếp|VOICE_CONTINUE
+29-0917|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc chi tiêu hôm nay >> đọc lại câu cuối nha|VOICE_REPEAT part=last
+29-0918|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> nhanh hon|VOICE_SET speed=fast
+29-0919|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> bỏ qua phần đó|VOICE_SKIP
+29-0920|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|nói cho mình nghe thời tiết >> gui chu thoi|VOICE_AS_TEXT
+29-0921|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc mấy việc còn lại cho mình nghe >> à mỗi sáng 11h trưa đọc như vậy|VOICE_SCHEDULE time=11:00 item=mấy việc còn lại
+29-0922|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc bản tin sáng cho mình nghe >> còn mấy việc còn lại >> thôi đủ rồi|VOICE_STOP
+29-0923|Nhờ đọc một thứ|tự soạn|mở|viết tắt|đọc danh sách đi chợ cho mình nghe >> việc đầu tiên xong r|REMINDER_DONE index=1
+29-0924|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc mấy việc còn lại >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0925|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> doc bang tieng Anh|ASK
+29-0926|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> đọc hết từ đầu|VOICE_READ item=thời tiết
+29-0927|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> Linh nợ mình bao nhiêu|DEBT_QUERY person=Linh
+29-0928|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mua loa 450k|EXPENSE_ADD amount=450000
+29-0929|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> Tuấn hát hay ghê|NONE
+29-0930|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mai 10 giờ kém 15 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=09:45
+29-0931|Bật, tắt|tự soạn|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> à giọng nữ đi >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-0932|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe chi tiêu hôm nay >> con lich hom nay|VOICE_READ item=lịch hôm nay
+29-0933|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> dừng|VOICE_STOP
+29-0934|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe mấy việc còn lại >> đọc tiếp nhé|VOICE_CONTINUE
+29-0935|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0936|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe tin tức >> ê nhỏ thôi|VOICE_SET speed=quiet
+29-0937|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc thời tiết >> bỏ qua phần đó nghen|VOICE_SKIP
+29-0938|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc lịch hôm nay cho mình nghe >> gửi chữ thôi|VOICE_AS_TEXT
+29-0939|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> mỗi sáng 9 giờ tối đọc như vậy|VOICE_SCHEDULE time=21:00 item=danh sách đi chợ
+29-0940|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|nói cho mình nghe chi tiêu hôm nay >> con danh sach di cho >> thôi đủ rồi|VOICE_STOP
+29-0941|Nhờ đọc một thứ|tự soạn|mở|viết tắt|đọc danh sách đi chợ >> việc đầu tiên xong r|REMINDER_DONE index=1
+29-0942|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|nói cho mình nghe lịch hôm nay >> à lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0943|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc bản tin sáng >> này đọc bằng tiếng Anh|ASK
+29-0944|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> đọc hết từ đầu|VOICE_READ item=mấy việc còn lại
+29-0945|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Sơn nợ mình bao nhiêu|DEBT_QUERY person=Sơn
+29-0946|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> này mua loa 3tr5|EXPENSE_ADD amount=3500000
+29-0947|Dễ nhầm|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> Hoa hát hay ghê|NONE
+29-0948|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mai 8h sáng nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=08:00
+29-0949|Bật, tắt|tự soạn|mở|chuẩn|bật giọng nói >> giọng miền Bắc đi >> thôi lại giọng nữ|VOICE_SET voice=female
+29-0950|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết >> con may viec con lai|VOICE_READ item=mấy việc còn lại
+29-0951|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức >> dừng|VOICE_STOP
+29-0952|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> đọc tiếp|VOICE_CONTINUE
+29-0953|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe thời tiết >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0954|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe bản tin sáng >> nhanh hơn nghen|VOICE_SET speed=fast
+29-0955|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> bo qua phan do|VOICE_SKIP
+29-0956|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc bản tin sáng >> gửi chữ thôi|VOICE_AS_TEXT
+29-0957|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc danh sách đi chợ >> moi sang 8h sang doc nhu vay|VOICE_SCHEDULE time=08:00 item=danh sách đi chợ
+29-0958|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc tin tức >> còn thời tiết >> thôi đủ rồi|VOICE_STOP
+29-0959|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe tin tức >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0960|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc danh sách đi chợ cho mình nghe >> luu file tieng lai duoc khong|VOICE_HELP topic=save
+29-0961|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> đọc bằng tiếng Anh|ASK
+29-0962|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> đọc hết từ đầu|VOICE_READ item=chi tiêu hôm nay
+29-0963|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc lịch hôm nay >> Vy nợ mình bao nhiêu|DEBT_QUERY person=Vy
+29-0964|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc mấy việc còn lại cho mình nghe >> mua loa 50k nhé|EXPENSE_ADD amount=50000
+29-0965|Dễ nhầm|tự soạn|mở|không dấu|đọc thời tiết cho mình nghe >> Tuan hat hay ghe|NONE
+29-0966|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> mai 15h nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=15:00
+29-0967|Bật, tắt|tự soạn|mở|không dấu|đọc cho mình nghe đi >> giọng nam đi >> thoi lai giong mien Bac|VOICE_SET voice=north
+29-0968|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> con danh sach di cho|VOICE_READ item=danh sách đi chợ
+29-0969|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> dừng|VOICE_STOP
+29-0970|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc thời tiết >> doc tiep|VOICE_CONTINUE
+29-0971|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0972|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc lịch hôm nay cho mình nghe >> nhanh hon|VOICE_SET speed=fast
+29-0973|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc bản tin sáng >> bỏ qua phần đó nghe bot|VOICE_SKIP
+29-0974|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc thời tiết >> bot ơi gửi chữ thôi|VOICE_AS_TEXT
+29-0975|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> mỗi sáng 6 rưỡi sáng đọc như vậy|VOICE_SCHEDULE time=06:30 item=mấy việc còn lại
+29-0976|Nhờ đọc một thứ|tự soạn|cất riêng|thêm từ đệm|đọc tin tức cho mình nghe >> còn lịch hôm nay nhá >> thôi đủ rồi|VOICE_STOP
+29-0977|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc bản tin sáng cho mình nghe >> viec dau tien xong roi|REMINDER_DONE index=1
+29-0978|Nhờ đọc một thứ|tự soạn|cất riêng|viết tắt|nói cho mình nghe tin tức >> lưu file tiếng lại dc ko|VOICE_HELP topic=save
+29-0979|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe lịch hôm nay >> doc bang tieng Anh|ASK
+29-0980|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe lịch hôm nay >> đọc hết từ đầu nhé|VOICE_READ item=lịch hôm nay
+29-0981|Nội dung riêng tư|tự soạn|cất riêng|không dấu|mình đang mở loa ngoài, đọc mấy việc còn lại >> Son no minh bao nhieu|DEBT_QUERY person=Sơn
+29-0982|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mua loa 90k|EXPENSE_ADD amount=90000
+29-0983|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> Yến hát hay ghê|NONE
+29-0984|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mai 2h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=14:00
+29-0985|Bật, tắt|tự soạn|mở|chuẩn|đọc cho mình nghe đi >> giọng miền Nam đi >> thôi lại giọng nữ|VOICE_SET voice=female
+29-0986|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> còn thời tiết|VOICE_READ item=thời tiết
+29-0987|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> dừng|VOICE_STOP
+29-0988|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> đọc tiếp|VOICE_CONTINUE
+29-0989|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> đọc lại câu cuối|VOICE_REPEAT part=last
+29-0990|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe mấy việc còn lại >> to hon|VOICE_SET speed=loud
+29-0991|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> bỏ qua phần đó|VOICE_SKIP
+29-0992|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc danh sách đi chợ >> gửi chữ thôi|VOICE_AS_TEXT
+29-0993|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> mỗi sáng 6 rưỡi sáng đọc như vậy|VOICE_SCHEDULE time=06:30 item=mấy việc còn lại
+29-0994|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe tin tức >> còn thời tiết >> thôi đủ rồi|VOICE_STOP
+29-0995|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> việc đầu tiên xong rồi|REMINDER_DONE index=1
+29-0996|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc tin tức >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-0997|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> đọc hết từ đầu|VOICE_READ item=bản tin sáng
+29-0998|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> ờ Hoa nợ mình bao nhiêu|DEBT_QUERY person=Hoa
+29-0999|Dễ nhầm|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> mua loa 200 nghin|EXPENSE_ADD amount=200000
+29-1000|Dễ nhầm|tự soạn|mở|không dấu|đọc danh sách đi chợ cho mình nghe >> Binh hat hay ghe|NONE
+29-1001|Dễ nhầm|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> mai 6 rưỡi sáng nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=06:30
+29-1002|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> giọng nữ đi >> thoi lai giong nam|VOICE_SET voice=male
+29-1003|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay >> còn mấy việc còn lại|VOICE_READ item=mấy việc còn lại
+29-1004|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> dừng|VOICE_STOP
+29-1005|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|nói cho mình nghe bản tin sáng >> đọc tiếp nha|VOICE_CONTINUE
+29-1006|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc lịch hôm nay cho mình nghe >> ê đọc lại câu cuối|VOICE_REPEAT part=last
+29-1007|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc mấy việc còn lại >> to hon|VOICE_SET speed=loud
+29-1008|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc danh sách đi chợ >> bỏ qua phần đó|VOICE_SKIP
+29-1009|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe danh sách đi chợ >> gửi chữ thôi|VOICE_AS_TEXT
+29-1010|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng >> mỗi sáng 7h đọc như vậy|VOICE_SCHEDULE time=07:00 item=bản tin sáng
+29-1011|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc chi tiêu hôm nay >> còn bản tin sáng >> thôi đủ rồi|VOICE_STOP
+29-1012|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe danh sách đi chợ >> lưu file tiếng lại được không|VOICE_HELP topic=save
+29-1013|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|mình đang mở loa ngoài, đọc chi tiêu hôm nay >> ờ Yến nợ mình bao nhiêu|DEBT_QUERY person=Yến
+29-1014|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mua loa 2 triệu|EXPENSE_ADD amount=2000000
+29-1015|Dễ nhầm|tự soạn|mở|không dấu|bật giọng nói >> Mai hat hay ghe|NONE
+29-1016|Dễ nhầm|tự soạn|mở|không dấu|đọc bản tin sáng cho mình nghe >> mai 8h sang nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=08:00
+29-1017|Bật, tắt|tự soạn|mở|không dấu|bật giọng nói >> giong nam di >> thôi lại giọng miền Nam|VOICE_SET voice=south
+29-1018|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe tin tức >> còn chi tiêu hôm nay|VOICE_READ item=chi tiêu hôm nay
+29-1019|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> to hơn|VOICE_SET speed=loud
+29-1020|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> mỗi sáng 9 giờ tối đọc như vậy|VOICE_SCHEDULE time=21:00 item=thời tiết
+29-1021|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc bản tin sáng cho mình nghe >> con thoi tiet >> thôi đủ rồi|VOICE_STOP
+29-1022|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|mình đang mở loa ngoài, đọc tin tức >> này Khoa nợ mình bao nhiêu|DEBT_QUERY person=Khoa
+29-1023|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc chi tiêu hôm nay cho mình nghe >> mua loa 200 nghìn nhá|EXPENSE_ADD amount=200000
+29-1024|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> Phong hát hay ghê|NONE
+29-1025|Dễ nhầm|tự soạn|mở|chuẩn|đọc danh sách đi chợ cho mình nghe >> mai 19h45 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=19:45
+29-1026|Bật, tắt|tự soạn|mở|thêm từ đệm|đọc cho mình nghe đi >> ê giọng nữ đi >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-1027|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe thời tiết >> con may viec con lai|VOICE_READ item=mấy việc còn lại
+29-1028|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> nhỏ thôi|VOICE_SET speed=quiet
+29-1029|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe danh sách đi chợ >> mỗi sáng 7h đọc như vậy|VOICE_SCHEDULE time=07:00 item=danh sách đi chợ
+29-1030|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc thời tiết >> con lich hom nay >> thôi đủ r|VOICE_STOP
+29-1031|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|mình đang mở loa ngoài, đọc mấy việc còn lại >> ờ Hùng nợ mình bao nhiêu|DEBT_QUERY person=Hùng
+29-1032|Dễ nhầm|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mua loa 1 củ|EXPENSE_ADD amount=1000000
+29-1033|Dễ nhầm|tự soạn|mở|không dấu|đọc lịch hôm nay cho mình nghe >> Dung hat hay ghe|NONE
+29-1034|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mai 6 rưỡi sáng nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=06:30
+29-1035|Bật, tắt|tự soạn|mở|thêm từ đệm|trả lời bằng giọng nói nhé >> à giọng miền Bắc đi >> thôi lại giọng nữ nhé|VOICE_SET voice=female
+29-1036|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc chi tiêu hôm nay >> con danh sach di cho|VOICE_READ item=danh sách đi chợ
+29-1037|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức >> chậm lại|VOICE_SET speed=slow
+29-1038|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại >> mỗi sáng 8h sáng đọc như vậy|VOICE_SCHEDULE time=08:00 item=mấy việc còn lại
+29-1039|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc thời tiết >> còn tin tức >> thôi đủ rồi|VOICE_STOP
+29-1040|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|bật giọng nói >> lưu mật khẩu nhà là 4321 >> ê Nam nợ mình bao nhiêu|DEBT_QUERY person=Nam
+29-1041|Dễ nhầm|tự soạn|mở|không dấu|đọc tin tức cho mình nghe >> mua loa 3tr5|EXPENSE_ADD amount=3500000
+29-1042|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc mấy việc còn lại cho mình nghe >> ừm Nam hát hay ghê|NONE
+29-1043|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> mai 10 giờ kém 15 nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=09:45
+29-1044|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> giong nam di >> ờ thôi lại giọng nữ|VOICE_SET voice=female
+29-1045|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> còn chi tiêu hôm nay|VOICE_READ item=chi tiêu hôm nay
+29-1046|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết cho mình nghe >> chậm lại|VOICE_SET speed=slow
+29-1047|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc lịch hôm nay cho mình nghe >> mỗi sáng 7h đọc như vậy|VOICE_SCHEDULE time=07:00 item=lịch hôm nay
+29-1048|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc tin tức cho mình nghe >> còn chi tiêu hôm nay >> thoi du roi|VOICE_STOP
+29-1049|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|mình đang mở loa ngoài, đọc tin tức >> Mai nợ mình bao nhiêu|DEBT_QUERY person=Mai
+29-1050|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mua loa 500k|EXPENSE_ADD amount=500000
+29-1051|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> Lan hát hay ghê|NONE
+29-1052|Dễ nhầm|tự soạn|mở|không dấu|đọc lịch hôm nay cho mình nghe >> mai 2h chieu nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=14:00
+29-1053|Bật, tắt|tự soạn|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> à giọng miền Bắc đi >> thoi lai giong nu|VOICE_SET voice=female
+29-1054|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> còn tin tức|VOICE_READ item=tin tức
+29-1055|Nhờ đọc một thứ|tự soạn|mở|không dấu|nói cho mình nghe bản tin sáng >> cham lai|VOICE_SET speed=slow
+29-1056|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> mỗi sáng 9 giờ tối đọc như vậy|VOICE_SCHEDULE time=21:00 item=bản tin sáng
+29-1057|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|đọc tin tức >> còn danh sách đi chợ >> thôi đủ rồi|VOICE_STOP
+29-1058|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Quân nợ mình bao nhiêu|DEBT_QUERY person=Quân
+29-1059|Dễ nhầm|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> mua loa 35k|EXPENSE_ADD amount=35000
+29-1060|Dễ nhầm|tự soạn|mở|không dấu|đọc mấy việc còn lại cho mình nghe >> Mai hat hay ghe|NONE
+29-1061|Dễ nhầm|tự soạn|mở|không dấu|đọc danh sách đi chợ cho mình nghe >> mai 5h chieu nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=17:00
+29-1062|Bật, tắt|tự soạn|mở|chuẩn|mình đang lái xe, nói bằng tiếng đi >> giọng miền Nam đi >> thôi lại giọng miền Bắc|VOICE_SET voice=north
+29-1063|Nhờ đọc một thứ|tự soạn|mở|không dấu|đọc tin tức >> con chi tieu hom nay|VOICE_READ item=chi tiêu hôm nay
+29-1064|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay >> to hơn|VOICE_SET speed=loud
+29-1065|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc tin tức >> ờ mỗi sáng 9h30 đọc như vậy|VOICE_SCHEDULE time=09:30 item=tin tức
+29-1066|Nhờ đọc một thứ|tự soạn|cất riêng|viết tắt|đọc chi tiêu hôm nay >> còn lịch hôm nay >> thôi đủ r|VOICE_STOP
+29-1067|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Khoa nợ mình bao nhiêu|DEBT_QUERY person=Khoa
+29-1068|Dễ nhầm|tự soạn|mở|chuẩn|bật giọng nói >> mua loa 120k|EXPENSE_ADD amount=120000
+29-1069|Dễ nhầm|tự soạn|mở|thêm từ đệm|đọc chi tiêu hôm nay cho mình nghe >> ờ Sơn hát hay ghê|NONE
+29-1070|Dễ nhầm|tự soạn|mở|không dấu|đọc chi tiêu hôm nay cho mình nghe >> mai 2h chieu nhac doc sach cho con|REMINDER_ADD date=2026-12-17 time=14:00
+29-1071|Bật, tắt|tự soạn|mở|thêm từ đệm|mình đang lái xe, nói bằng tiếng đi >> ê giọng miền Bắc đi >> thôi lại giọng nam nhá|VOICE_SET voice=male
+29-1072|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> còn thời tiết|VOICE_READ item=thời tiết
+29-1073|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> chậm lại|VOICE_SET speed=slow
+29-1074|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe chi tiêu hôm nay >> mỗi sáng 8h tối đọc như vậy|VOICE_SCHEDULE time=20:00 item=chi tiêu hôm nay
+29-1075|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc thời tiết cho mình nghe >> còn lịch hôm nay >> thoi du roi|VOICE_STOP
+29-1076|Nội dung riêng tư|tự soạn|cất riêng|thêm từ đệm|mình đang mở loa ngoài, đọc mấy việc còn lại >> bot ơi Quân nợ mình bao nhiêu|DEBT_QUERY person=Quân
+29-1077|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> mua loa 60 nghìn|EXPENSE_ADD amount=60000
+29-1078|Dễ nhầm|tự soạn|mở|chuẩn|đọc mấy việc còn lại cho mình nghe >> Linh hát hay ghê|NONE
+29-1079|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> mai 9h30 nhắc đọc sách cho con nha|REMINDER_ADD date=2026-12-17 time=09:30
+29-1080|Bật, tắt|tự soạn|mở|không dấu|trả lời bằng giọng nói nhé >> giọng miền Nam đi >> thoi lai giong nu|VOICE_SET voice=female
+29-1081|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe bản tin sáng >> còn chi tiêu hôm nay|VOICE_READ item=chi tiêu hôm nay
+29-1082|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe mấy việc còn lại >> nhanh hơn|VOICE_SET speed=fast
+29-1083|Nhờ đọc một thứ|tự soạn|mở|chuẩn|nói cho mình nghe tin tức >> mỗi sáng 2h chiều đọc như vậy|VOICE_SCHEDULE time=14:00 item=tin tức
+29-1084|Nhờ đọc một thứ|tự soạn|cất riêng|chuẩn|nói cho mình nghe mấy việc còn lại >> còn tin tức >> thôi đủ rồi|VOICE_STOP
+29-1085|Nội dung riêng tư|tự soạn|cất riêng|chuẩn|bật giọng nói >> khóa ghi chú bằng PIN >> Linh nợ mình bao nhiêu|DEBT_QUERY person=Linh
+29-1086|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật giọng nói >> mua loa 1 củ nhé|EXPENSE_ADD amount=1000000
+29-1087|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> Bình hát hay ghê|NONE
+29-1088|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mai 2h chiều nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=14:00
+29-1089|Bật, tắt|tự soạn|mở|thêm từ đệm|bật giọng nói >> à giọng nam đi >> thôi lại giọng nữ|VOICE_SET voice=female
+29-1090|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc thời tiết >> còn danh sách đi chợ|VOICE_READ item=danh sách đi chợ
+29-1091|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc bản tin sáng >> à nhỏ thôi|VOICE_SET speed=quiet
+29-1092|Nhờ đọc một thứ|tự soạn|mở|thêm từ đệm|đọc thời tiết >> ờ mỗi sáng 9h30 đọc như vậy|VOICE_SCHEDULE time=09:30 item=thời tiết
+29-1093|Nhờ đọc một thứ|tự soạn|cất riêng|không dấu|đọc chi tiêu hôm nay >> còn thời tiết >> thoi du roi|VOICE_STOP
+29-1094|Nội dung riêng tư|tự soạn|cất riêng|viết tắt|bật giọng nói >> lưu mật khẩu nhà là 4321 >> Linh nợ mk bn|DEBT_QUERY person=Linh
+29-1095|Dễ nhầm|tự soạn|mở|chuẩn|đọc bản tin sáng cho mình nghe >> mua loa 200 nghìn|EXPENSE_ADD amount=200000
+29-1096|Dễ nhầm|tự soạn|mở|chuẩn|đọc chi tiêu hôm nay cho mình nghe >> Thảo hát hay ghê|NONE
+29-1097|Dễ nhầm|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> mai 6 rưỡi sáng nhắc đọc sách cho con|REMINDER_ADD date=2026-12-17 time=06:30
+29-1098|Bật, tắt|tự soạn|mở|thêm từ đệm|đọc cho mình nghe đi >> giọng nữ đi >> này thôi lại giọng miền Nam|VOICE_SET voice=south
+29-1099|Nhờ đọc một thứ|tự soạn|mở|viết tắt|đọc danh sách đi chợ cho mình nghe >> còn lịch hnay|VOICE_READ item=lịch hôm nay
+29-1100|Nhờ đọc một thứ|tự soạn|mở|chuẩn|đọc tin tức cho mình nghe >> chậm lại|VOICE_SET speed=slow

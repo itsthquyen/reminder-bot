@@ -1,0 +1,463 @@
+# Hội thoại nối tiếp: nói tắt, đại từ, trả lời sau khi bot nhắc, hai việc trong một câu.
+# > câu người dùng   < biểu thức phải có trong câu trả lời (không dấu)   = số mục đã ghi   ~ đặt đồng hồ (giờ UTC) và cho bot gửi các lời nhắc tới hạn
+## Lịch: cái đầu, cái thứ hai
+> nhắc mình thứ 6 8h họp nhóm
+< 08:00.*18/12
+> hôm đó 14h nhắc mình đi khám răng nữa
+< kham rang.*14:00.*18/12
+= R2
+> cái đầu dời sang 9h
+< hop nhom.*09:00.*18/12
+> cái thứ hai bỏ đi
+< kham rang.*xac nhan
+> xác nhận xóa
+< da (?:xoa|huy)
+> còn lịch nào nữa
+< hop nhom
+## Lịch: đổi ý liên tục
+> nhắc tôi 5h chiều nay đón con
+< 17:00.*16/12
+> à mà thôi để 5 rưỡi
+< 17:30.*16/12
+> nhắc trước 15 phút nhé
+< nhac truoc 15 phut
+> nhớ mang áo mưa nữa
+< don con.*mang ao mua
+= R1
+## Lịch: trả lời từng phần
+> nhắc mình đi khám mắt
+< luc nao
+> thứ 6
+< kham mat.*18/12
+> 9h sáng
+< 09:00.*18/12
+= R1
+## Lịch: bot hỏi giờ rồi thôi
+> nhắc mình họp phụ huynh
+< luc nao
+> thôi khỏi
+< khong dat|chua dat|bo qua
+= R0
+## Sau khi bot nhắc: làm rồi
+> nhắc tôi 11h uống thuốc
+< 11:00
+~ 2026-12-16T04:00:10Z
+< uong thuoc
+> uống rồi
+< da xong|danh dau xong|tuyet
+## Sau khi bot nhắc: hoãn rồi dời
+> nhắc tôi 11h gọi cho sếp
+< 11:00
+~ 2026-12-16T04:00:10Z
+< goi cho sep
+> 15 phút nữa nhắc lại
+< goi cho sep.*11:15
+~ 2026-12-16T04:16:10Z
+< goi cho sep
+> để 3h chiều đi
+< goi cho sep.*15:00
+~ 2026-12-16T08:00:10Z
+< goi cho sep
+> để mai
+< goi cho sep.*17/12
+## Sau khi bot nhắc: lát nữa
+> nhắc tôi 11h tập giãn cơ
+< 11:00
+~ 2026-12-16T04:00:10Z
+< tap gian co
+> lát nữa nhắc lại nhé
+< tap gian co.*11:1
+## Lịch lặp: xong hôm nay, mai nghỉ
+> mỗi ngày 11h nhắc uống vitamin
+< moi ngay luc 11:00
+~ 2026-12-16T04:00:10Z
+< uong vitamin
+> xong
+< da xong|danh dau xong|tuyet
+> mai khỏi nhắc nhé
+< 11:00.*18/12
+= R1
+## Chi tiêu: hỏi nối
+> hôm qua ăn tối 120k
+< 120\.000
+> ăn sáng 35k
+< 35\.000
+> đổ xăng 80k
+< 80\.000
+> cà phê 25k
+< 25\.000
+> nay tiêu bao nhiêu rồi
+< tong chi 140\.000
+> còn hôm qua?
+< tong chi 120\.000
+> hôm nay ăn uống thôi thì bao nhiêu
+< 60\.000
+> hôm nay khoản nào lớn nhất
+< xang.*80\.000
+> xóa khoản đó đi
+< 80\.000.*xac nhan
+> thôi khỏi
+< giu|khong xoa|da huy
+= S4
+## Chi tiêu: thêm y hệt
+> cà phê 25k
+< 25\.000
+> thêm ly nữa
+< ca phe.*25\.000
+= S2
+## Chi tiêu: quên một món
+> ăn trưa 50k
+< 50\.000
+> quên, thêm trà đá 5k nữa
+< tra da.*5\.000
+= S2
+> cả hai là hôm qua
+< 2 khoan.*15/12
+> hôm qua tiêu bao nhiêu
+< 55\.000
+## Chi tiêu: sai rồi
+> ăn trưa 50k
+< 50\.000
+> sai rồi
+< dung la bao nhieu|sua
+> 60k
+< 60\.000
+= S1
+## Ghi chú: sửa cái vừa lưu
+> lưu mã wifi quán cà phê là cafe2026
+< da luu
+> mã wifi quán cà phê là gì
+< cafe2026
+> sửa cái đó thành cafe2027
+< cafe2027|da sua|da cap nhat
+> wifi quán cà phê là gì
+< cafe2027
+= N1
+> xóa ghi chú đó đi
+< xac nhan
+> không
+< giu|khong xoa|da huy
+= N1
+## Nợ: nó
+> cho Nam vay 500k
+< nam con no ban 500\.000
+> nó trả 200k rồi
+< nam con no ban 300\.000
+> còn bao nhiêu nữa
+< nam.*300\.000
+> thứ 6 nhắc mình đòi nó
+< nam.*18/12
+> Lan cũng vay 300k
+< lan con no ban 300\.000
+> tổng cộng mọi người nợ mình bao nhiêu
+< 600\.000
+## Thời tiết: hỏi nối
+> mai có mưa không
+< 17/12.*80%
+> còn ngày kia?
+< 18/12
+> Đà Lạt thì sao
+< da lat.*18/12
+> cuối tuần ở đó thế nào
+< da lat.*19/12
+## Ngân sách: nhóm khác
+> đặt ngân sách ăn uống 3tr
+< 3\.000\.000
+> đồng ý
+< da luu
+> mua sắm thì 1tr
+< mua sam.*1\.000\.000
+> đồng ý
+< da luu
+> ăn uống còn bao nhiêu
+< 3\.000\.000
+> tăng lên 4tr
+< an uong.*4\.000\.000
+## Hai việc một câu: chi và nhắc
+> ăn sáng 35k, nhắc mình 5h chiều đón con
+< 35\.000.*don con.*17:00
+= S1 R1
+## Hai việc một câu: hai lịch
+> nhắc mình mai 8h họp và 10h đi khám
+< hop.*08:00.*17/12.*di kham.*10:00.*17/12
+= R2
+## Hai việc một câu: ghi chú và nhắc
+> lưu số chị Hoa 0912345678, mai 9h nhắc mình gọi chị ấy
+< da luu.*09:00.*17/12
+= N1 R1
+## Dự án: việc đã xong
+> tạo dự án website gồm thiết kế, lập trình, kiểm thử
+< 3 viec
+> xong thiết kế rồi
+< thiet ke
+> đồng ý
+< thiet ke.*da xong|da xong.*thiet ke|1/3
+> còn việc gì nữa
+< lap trinh.*kiem thu
+> thêm việc viết nội dung
+< viet noi dung
+= P5
+## Chuyến đi: sửa giữa chừng
+> bắt đầu chuyến Đà Lạt
+< da lat
+> vé xe 300k
+< 300\.000
+> khách sạn 800k
+< 800\.000
+> tổng bao nhiêu rồi
+< 1\.100\.000
+> khoản khách sạn là 850k chứ
+< 850\.000
+> đồng ý
+> kết thúc chuyến
+< 1\.150\.000
+> chuyến Đà Lạt hết bao nhiêu
+< 1\.150\.000
+## Đổi chủ đề rồi quay lại
+> ăn trưa 50k
+< 50\.000
+> mai 8h nhắc họp
+< 08:00
+> bữa trưa hồi nãy là 55k
+< 55\.000
+> đồng ý
+> họp dời sang 9h
+< hop.*09:00
+> cảm ơn nhé
+> à cho 9 rưỡi luôn
+< hop.*09:30
+> trưa nay ăn hết bao nhiêu
+< 55\.000
+= S1 R1
+## Thu nhập rồi chi
+> lương về 15tr
+< 15\.000\.000
+> trừ tiền nhà 4tr
+< 4\.000\.000
+> còn lại bao nhiêu
+< 11\.000\.000
+= S2
+## Thiếu đơn vị
+> ăn trưa 50
+< don vi
+> k
+< da ghi.*50\.000
+= S1
+## Chưa rõ thu hay chi
+> Nam 200k
+< vao hay tien ra
+> chi
+< da ghi khoan chi.*200\.000
+= S1
+## Đồng ý kiểu đời thường
+> rau 20k, thịt 90k
+< 110\.000
+> okie lưu hộ mình
+< da ghi 2 khoan
+= S2
+## Nơi vừa nói
+> thời tiết Đà Nẵng mai thế nào
+< 17/12
+> ở đó ngày kia thì sao
+< 18/12
+## Hỏi lịch rồi chọn một cái
+> nhắc mình mai 8h họp
+< 08:00
+> nhắc mình mai 14h đá bóng
+< 14:00
+> mai có gì
+< hop.*da bong
+> cái đá bóng dời sang 16h
+< da bong.*16:00.*17/12
+> còn cái kia hủy đi
+< hop.*xac nhan
+= R2
+## Nhắc lại y như cũ cho ngày khác
+> nhắc mình mai 7h chạy bộ
+< 07:00.*17/12
+> ngày kia cũng vậy
+< chay bo.*07:00.*18/12
+= R2
+## Hỏi lại điều bot vừa nói
+> nhắc mình mai 8h họp
+< 08:00
+> mấy giờ nhỉ
+< hop.*08:00
+## Dời trễ hơn rồi lặp
+> nhắc mình chủ nhật 7h chạy bộ
+< 07:00.*20/12
+> dời trễ hơn 30 phút
+< 07:30.*20/12
+> cái đó lặp hàng tuần luôn
+< chu nhat hang tuan
+## Hôm qua chi nhiêu
+> hôm qua mua giày 600k
+< 600\.000
+> bữa nay ăn phở 55k
+< 55\.000
+> hôm qua chi nhiêu
+< 600\.000
+> còn nay
+< 55\.000
+## Nó vừa đưa lại
+> Hùng mượn mình 1tr
+< 1\.000\.000
+> nó vừa đưa lại 400k
+< 600\.000
+> còn thiếu nhiêu
+< 600\.000
+## Nhắc tiếp sau 5 phút
+> nhắc tôi 11h tắt bếp
+< 11:00
+~ 2026-12-16T04:00:10Z
+< tat bep
+> 5 phút nữa nhắc tiếp
+< tat bep.*11:05
+## Làm rồi
+> nhắc tôi 11h tưới cây
+< 11:00
+~ 2026-12-16T04:00:10Z
+< tuoi cay
+> làm rồi
+< da xong|danh dau xong|tuyet
+## Cà phê và báo cáo
+> uống cà phê 30k và nhắc mình 4h chiều gửi báo cáo
+< 30\.000.*16:00
+= S1 R1
+## Sáng mai rồi đổi sang chiều
+> nhắc mình gửi hồ sơ
+< luc nao
+> sáng mai 9h
+< 09:00.*17/12
+> thôi chiều đi
+< ho so.*1[3-6]:00.*17/12
+= R1
+## Mua sách hôm kia
+> mua sách 120k
+< 120\.000
+> à 150k mới đúng
+< 150\.000
+> đồng ý
+> mà mua hôm kia cơ
+< 14/12
+= S1
+## Thời tiết hai nơi
+> mai Hà Nội bao nhiêu độ
+< ha noi.*17/12
+> ngày kia thì sao
+< 18/12
+> thế Đà Lạt
+< da lat
+## Mang laptop
+> tối nay 8h nhắc mình họp
+< 20:00
+> nhớ mang laptop
+< hop.*mang laptop
+= R1
+## Hoa cũng mượn
+> cho Tú mượn 200k
+< tu con no ban 200\.000
+> Hoa cũng mượn 100k
+< hoa con no ban 100\.000
+> ai đang nợ mình
+< tu .*200\.000.*hoa .*100\.000
+## Chuẩn rồi đó
+> trứng 30k, sữa 45k
+< 75\.000
+> chuẩn rồi đó
+< da ghi 2 khoan
+= S2
+## Đi lại không phải lại lần nữa
+> ăn trưa 50k
+< 50\.000
+> cái đó là đi lại chứ không phải ăn uống
+< di lai
+= S1
+## Giảm bớt, gọi lại tên
+> ăn trưa 50k
+< 50\.000
+> giảm 10k
+< 40\.000
+= S1
+> đồng ý
+> bớt 5k nữa
+< 35\.000
+> đồng ý
+> 35k đó là ăn sáng
+< an sang
+= S1
+## Sửa một khoản trước đó thì hỏi chọn
+> ăn trưa 50k
+< 50\.000
+> đổ xăng 80k
+< 80\.000
+> khoản trước là 45k
+< khoan nao thanh 45\.000
+= S2
+> 2
+< an trua.*45\.000|da sua khoan
+> hôm nay chi bao nhiêu
+< 125\.000
+> ăn trưa 40k thôi
+< sua thanh 40\.000 d hay ghi them
+> 1
+< 40\.000
+= S2
+## Hai lời nhắc cùng lúc
+> nhắc tôi 11h uống thuốc
+< 11:00
+> nhắc tôi 11h gọi khách
+< 11:00
+~ 2026-12-16T04:00:10Z
+< uong thuoc.*goi khach|goi khach.*uong thuoc
+> xong rồi
+< viec nao
+> 1
+< da danh dau xong
+## Nó không phải nợ
+> cho Nam vay 500k
+< nam con no ban 500\.000
+> nó mua xe 200k
+< chua ghi
+= D1 S0
+> nó trả 200k rồi
+< nam con no ban 300\.000
+## Con số không phải tiền, chuyện kể không phải ghi chú
+> viết cho tôi 1 đoạn văn 1000 từ tả hồ gươm
+= S0 N0
+> phim đó doanh thu 120k
+= S0 N0
+> xe thay nhớt lúc 12000 km
+= S0 N0
+> trừ tiền nhà 500k ra thì sao
+= S0 N0
+> Tôi là một bác sĩ.
+= S0 N0
+> Cô ấy đã quyết định là sẽ đi du học.
+= S0 N0
+> nói chung là mệt
+= S0 N0
+> để dành được 200 nghìn
+< chua ghi
+= S0 N0
+> wifi nhà là 88888888
+< da luu ghi chu
+= S0 N1
+> thay nhớt 120k ở 12000 km
+< 120\.000
+= S1 N1
+## Tin OTP, quảng cáo và điều kiện thời tiết
+> mã OTP là 123456
+< khong luu
+= S0 N0
+> (QC) Tang 50.000d vao TKC khi soan V gui 9113 (3.000d), them co hoi trung 10 cay vang
+< quang cao
+= S0 N0
+> Ban co the qua NAP DIEN THOAI MIEN PHI 500.000d trong MoMo, het han 30/4. Mo Vi > UU DAI > QUA CUA TOI dung ngay!
+< quang cao
+= S0 N0
+> mai mưa thì nhắc mình mang áo mưa
+= R0 S0 N0
+> nạp điện thoại 50k
+< 50\.000
+= S1

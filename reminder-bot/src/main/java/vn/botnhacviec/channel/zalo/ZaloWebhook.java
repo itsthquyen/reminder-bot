@@ -33,7 +33,18 @@ public final class ZaloWebhook {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record ZMessage(String text, @JsonProperty("msg_id") String msgId) {
+    public record ZMessage(String text, @JsonProperty("msg_id") String msgId, java.util.List<Attachment> attachments) {
+        public ZMessage(String text, String msgId) {
+            this(text, msgId, null);
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Attachment(String type, AttachmentPayload payload) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record AttachmentPayload(String url, String thumbnail) {
     }
 
     /**
@@ -68,6 +79,16 @@ public final class ZaloWebhook {
             case "user_send_text" -> e.sender() == null || e.message() == null ? Optional.empty()
                     : Optional.of(IncomingMessage.text(Channel.ZALO, e.sender().id(), e.sender().id(), true, null,
                     e.message().text()).withSourceId(e.message().msgId()));
+            case "user_send_image" -> {
+                if (e.sender() == null || e.message() == null || e.message().attachments() == null) yield Optional.empty();
+                // Mỗi tin ảnh lấy ảnh đầu tiên; chú thích (nếu có) nằm ở message.text
+                yield e.message().attachments().stream()
+                        .filter(a -> a != null && "image".equals(a.type()) && a.payload() != null
+                                && a.payload().url() != null && !a.payload().url().isBlank())
+                        .findFirst()
+                        .map(a -> IncomingMessage.text(Channel.ZALO, e.sender().id(), e.sender().id(), true, null,
+                                e.message().text()).withPhoto(a.payload().url()).withSourceId(e.message().msgId()));
+            }
             case "follow" -> {
                 Party p = e.follower() != null ? e.follower() : e.sender();
                 yield p == null ? Optional.empty()

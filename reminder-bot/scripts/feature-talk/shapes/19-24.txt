@@ -1,0 +1,141 @@
+#19
+@0
+SHARED_ADD: [{ten1}] thêm {mon3} [đi|với|nha] / [{ten1}] cần {mon3} nữa / [{ten1}] cho {mon3} vào danh sách / [{ten1}] nhà hết {mon3} rồi / [{ten1}] mua cả {mon4} nhé / [{ten1}] nhớ {mon3}, {mon4}
+SHARED_ASSIGN: [{ten1}] [mình|em|anh] mua {mon1} [cho|nha] / [{ten1}] {mon2} để [mình|em] / [{ten1}] nhận {mon1} / {mon1} để {ten1} mua / {ten1} lo {mon2} nhé / phân {mon1} cho {ten1} / [{ten1}] chiều [mình|em] ghé lấy {mon1}
+SHARED_CONFLICT: [{ten1}] thêm {mon3} >> [{ten2}] {mon3} [ở nhà còn|có trong danh sách rồi]
+SHARED_REMOVE: [{ten1}] thêm {mon3} >> [{ten1}] [thôi khỏi|bỏ đi] / [{ten1}] thêm {mon3} >> [{ten1}] không cần {mon3} nữa
+SHARED_QUERY: [{ten1}] {mon1} ai [mua|lo] / [{ten1}] có ai nhận {mon2} chưa / [{ten1}] {mon1} mua chưa
+SHARED_SET: [mua|xong] trước {ngay1} / {ngay1} là phải đủ / hạn chót {ngay1} nhé
+@1
+SHARED_CHECK: [{ten2}] [có|lấy] {mon1} rồi / [{ten2}] vừa mua {mon2} / [{ten2}] {mon1} xong / [{ten2}] mình mua đủ phần mình / [{ten2}] {mon3} mua rồi nha cả nhà / [{ten2}] đã lấy {mon1} với {mon2}
+SHARED_LIST: còn [món nào|thiếu món gì] / danh sách còn gì / xem danh sách / [{ten2}] còn gì chưa mua / mấy món chưa mua
+SHARED_QUERY: {mon2} [ai mua|ai cầm] / ai nhận món gì / {ten1} mua món nào / món nào chưa ai nhận
+SHARED_CONFLICT: [{ten2}] mua {mon1} rồi >> [{ten3}] ủa mình cũng mua rồi
+EXPENSE_SHARED: [{ten2}] {mon1} hết {nho1} / [{ten2}] mình trả {nho1} tiền {mon2} / [{ten2}] mua {mon1} mất {nho1} nha
+SHARED_REPLACE_ASK: [{ten2}] hết {mon3}, lấy {mon4} [nha|được không] / [{ten2}] không có {mon3}, mua {mon4} thay nhé
+SHARED_REMIND: [giục|nhắc] mấy người chưa mua / nhắc cả nhà mua đi / ai chưa mua thì nhắc giùm
+SHARED_CLOSE: [đủ|xong] rồi, [chốt|đóng] danh sách / mua đủ rồi, kết thúc / đóng danh sách đi
+EXPENSE_SPLIT: [chia|tính] tiền đi / mỗi người bao nhiêu tiền chợ / cộng lại chia đều
+@2
+SHARED_ADD: [cho|ghi] {mon3} vào [danh sách chung|] / cần thêm {mon3} / {mon3} nữa
+SHARED_CHECK: [mình|] lấy {mon1} rồi / {mon1} có rồi / gạch {mon1}
+SHOPPING_MOVE: thêm {mon3} >> [để|chuyển] sang danh sách riêng / thêm {mon3} >> cái này của riêng mình / thêm {mon3} >> đưa qua danh sách chung đi
+SHARED_QUERY: [ai|người nào] vừa thêm món / {ten1} lấy món nào / hôm nay ai mua gì
+SHARED_SET: [đừng|khỏi] báo khi có người thêm / bật thông báo lại / chỉ báo khi xong hết
+SHARED_INVITE: [thêm|cho] {ten2} vào [danh sách|] / {ten2} vào chung kiểu gì / gửi mã cho {ten2}
+SHARED_RESTORE: [lấy|đưa] lại món vừa [xóa|bỏ] / lỡ xóa, trả lại món đó
+ASK: {ten1} không dùng nữa, gỡ ra
+@3
+NONE: [{ten1}] tối nay ai nấu / [{ten1}] ok nha / [{ten1}] mưa to quá mọi người ơi / [{ten1}] mình tới rồi / [{ten1}] cười xỉu / [{ten1}] ai rảnh không / [{ten1}] {mon3} chỗ đó ngon / [{ten1}] mai nghỉ nha
+TASK_ASSIGN: {ten1} {vc1} trước {ngay1} nhé / giao việc {vc1} cho {ten1}, hạn {ngay1}
+#20
+@0
+PLACE_MOVE: [dời|đem] qua {cho2} rồi / {cho2} cơ / mình [bỏ|cất] lại vào {cho2} / không để đó nữa, {cho2} / {do1} [đổi chỗ|chuyển], giờ ở {cho2} / vợ dời qua {cho2} rồi / ghi lại là {cho2}
+PLACE_ADD: {do2} [cất|để] ở {cho2} / {do2} nằm {cho2} / cất {do2} vào {cho2} / {do2} cũng chỗ đó / còn {do2} thì {cho2} / {do2} [mình|tui] bỏ {cho2}
+PLACE_SET: {ten1} [mượn|đang giữ] rồi / đưa {ten1} giữ / cho {ten1} mượn rồi >> lấy lại rồi / {ten1} cầm đi rồi / cho {ten1} mượn rồi >> {ten1} trả rồi
+PLACE_LIST: {cho1} [có|đựng] gì / ở {cho1} mình cất những gì / kể đồ trong {cho1}
+PLACE_HISTORY: [hồi trước|lần trước] để đâu / từng để những chỗ nào / chỗ cũ là chỗ nào
+PLACE_QUERY: [nhắc lại|vậy] {do1} ở đâu / {do1} để đâu ta / {do1} đâu
+ASK: làm mất rồi / vứt rồi, xóa đi
+@1
+PLACE_QUERY: [hộ chiếu|passport] [ở chỗ nào|đâu] / [chìa khóa|chìa xe] đâu mất rồi / cần khai sinh của con mà không thấy / tìm giùm bảo hiểm / cái máy khoan ở mô / giấy khai sinh nằm đâu / quên chỗ để hộ chiếu rồi / lục hoài không thấy chìa khóa / thẻ bảo hiểm mình bỏ đâu ấy nhỉ
+PLACE_LIST: [xem|cho coi] hết đồ mình cất / mình đã cất những gì / danh sách chỗ để đồ / đồ đạc đang ở những đâu
+PLACE_MOVE: không thấy ở đó >> [ra rồi|tìm thấy rồi], nằm {cho2} / không thấy ở đó >> nó ở {cho2} nè
+ASK: tìm rồi, không có / không có ở chỗ đó
+NONE: đầu óc để trên mây / chẳng nhớ gì hết
+@2
+NONE: để bụng làm gì / để {ten1} ngủ đi / để xem sao đã / nhà {ten1} đẹp ghê / để đời cho con cháu / để ý làm chi
+EXPENSE_ADD: mua {do2} mới {tien1} / sửa {do2} {nho1}
+#21
+@0
+CARD_ADD: [thêm|học] từ {tu2} / {tu2} nữa / từ mới {tu2} / ghi {tu2} / lưu {tu2} vào bộ / nhớ giùm {tu2} / thẻ mới: {tu2}
+CARD_MOVE: [chuyển|bỏ] sang bộ {bo2} / để trong bộ {bo2} / thuộc bộ {bo2} chứ
+CARD_SET: [ví dụ|câu mẫu]: I have an apple / hỏi hai chiều nhé / hỏi từ nghĩa ra chữ / thêm ghi chú là hay nhầm
+DECK_QUERY: [có|được] mấy thẻ rồi / bộ này bao nhiêu từ / có những bộ nào
+DECK_RENAME: đặt tên bộ là {bo2} / đổi thành {bo2} đi
+CARD_IMPORT: [nhập|thêm] cả danh sách một lần / có file từ vựng, nhập sao / thêm nhiều từ cùng lúc được không
+REVIEW_START: [ôn|học] luôn / kiểm tra mình đi / bắt đầu ôn / hỏi bài đi
+@1
+REVIEW_GRADE: ~hỏi: {tu1} >> [thuộc|biết] rồi / ~hỏi: {tu1} >> quên mất / ~hỏi: {tu1} >> [khó|không nhớ] / ~hỏi: {tu1} >> cái này dễ / ~hỏi: {tu1} >> chịu
+REVIEW_SHOW: ~hỏi: {tu1} >> [đáp án|nghĩa] là gì / ~hỏi: {tu1} >> lật thẻ đi / ~hỏi: {tu1} >> cho xem nghĩa
+REVIEW_HINT: ~hỏi: {tu1} >> [cho gợi ý|hé chút đi] / ~hỏi: {tu1} >> chữ đầu là gì
+REVIEW_REGRADE: ~hỏi: {tu1} >> nhớ >> [không|nhầm], mình quên / ~hỏi: {tu1} >> nhớ >> bấm lộn, chưa thuộc
+REVIEW_SKIP: ~hỏi: {tu1} >> [qua|câu] khác / ~hỏi: {tu1} >> để sau / ~hỏi: {tu1} >> kế tiếp
+REVIEW_START: ôn [bộ|] {bo2} / học {so1} từ thôi / chỉ ôn từ khó / ôn từ hay sai / thêm bộ {bo2} nữa / {so1} thẻ là đủ
+REVIEW_STATUS: còn mấy [từ|thẻ] nữa / sắp xong chưa / ôn được bao nhiêu rồi / hôm nay phải ôn bao nhiêu
+REVIEW_STOP: [thôi|dừng] ôn / mệt rồi, dừng / mai học tiếp / nghỉ đã
+@2
+DECK_SET: [mỗi ngày|một ngày] {so2} [từ|thẻ] / giảm còn {so2} từ / ngưng nhắc ôn mấy hôm / nhắc ôn lúc {gio2} / đổi giờ ôn {gio2} / bật lại nhắc ôn / tuần này đang thi, tạm ngưng / học tiếp lại từ mai
+REVIEW_REPORT: [thuộc|học] được bao nhiêu từ rồi / tiến độ sao rồi / học đều mấy ngày rồi / tỷ lệ nhớ bao nhiêu / khi nào thì hết bộ / từ nào hay quên nhất / tuần này ôn mấy lần
+DECK_SHARE: [chia sẻ|cho] {ten1} bộ này / {ten1} muốn học bộ này / gửi thẻ cho {ten1}
+EXPORT: tải bộ thẻ về / xuất từ vựng ra file
+@3
+NONE: nhớ hồi đi học ghê / dễ thương quá / quên người yêu cũ khó thật / bài này khó nhằn / {ten1} học tới khuya
+EXPENSE_ADD: mua sách tiếng Anh {tien1} / nạp thẻ game {nho1}
+#22
+@0
+PRICE_QUERY: {vang2} [nữa|thì sao] / {ngte2} bao nhiêu / [thế|còn] {xang2} / hôm qua giá mấy / sáng nay bao nhiêu / xem {ngte2} / giá {xang2} giờ sao / {vang1} mua vào mấy
+PRICE_EXPLAIN: [đó|vậy] là giá mua hay bán / nguồn ở đâu / giá lúc mấy giờ / tính theo lượng hay chỉ / sao khác giá ngoài tiệm / có chính xác không
+PRICE_COMPARE: [lên|xuống|tăng] bao nhiêu / so với hôm qua thế nào / cao hơn tuần trước không / đỉnh tháng này là mấy / mấy hôm nay lên hay xuống
+ASK: giờ nên mua hay bán / mai có tăng không / bao giờ giảm / mua lúc này được không
+@1
+PRICE_CONVERT: {sl2} [thì mấy|bao nhiêu] / đổi {sl2} đi / còn {sl2} {ngte2} / tính theo giá mua / {sl2} {ngte2} ra tiền Việt / ngược lại, 1 triệu được bao nhiêu {ngte1}
+EXPENSE_ADD: ghi khoản này vào sổ / lưu thành khoản chi / tính vào tiền du lịch
+EXPENSE_LABEL: ghi chi khoản đó >> [tiền|là] ăn uống / ghi chi khoản đó >> mua quà đó
+DEBT_ADD: ghi {ten1} nợ mình {sl1} {ngte1} / {ten1} vay {sl1} {ngte1} này
+NOTE_ADD: lưu tỷ giá này lại / ghi nhớ giá hôm nay
+@2
+PRICE_ALERT_SET: [dưới|xuống] 148 triệu [thì báo|nhắc mình] / lên trên 160 triệu hãy báo / giảm 2 triệu thì nói / chạm 150 triệu là báo / chỉ báo một lần / đổi mốc 147 triệu
+PRICE_WATCH_ADD: [theo dõi|canh] cả {ngte2} / thêm {xang2} / {ngte2} cũng báo
+PRICE_WATCH_REMOVE: [khỏi|thôi] theo dõi vàng / bỏ {vang1} khỏi danh sách / chỉ giữ {ngte2} thôi
+PRICE_WATCH_SET: [mỗi sáng|{gio1}] gửi mình giá / báo lúc {gio1} / biến động mạnh mới báo / thứ 7 chủ nhật đừng gửi / ngày một lần thôi / tăng giảm trên 1% hãy báo
+PRICE_WATCH_OFF: [ngưng|dừng] báo giá / không theo dõi nữa / thôi khỏi báo giá
+PRICE_WATCH_LIST: [đang|mình] canh giá gì / theo dõi mấy loại rồi / xem danh sách theo dõi giá
+@3
+NONE: tuổi trẻ là vàng / {ten1} tóc nhuộm vàng / chó vàng sủa suốt đêm / giá như mình biết sớm / xoài vàng ươm nhìn thèm
+EXPENSE_ADD: đổ đầy bình {nho1} / mua nhẫn vàng {tien1}
+#23
+@0
+RAIN_ALERT_SET: [trước|sớm] {phut1} phút / ngày [thường|đi làm] thôi / thứ 7 mình về sớm 12h / đổi giờ về thành {gio1} / nhà mình ở {noi1} / chỗ làm bên {noi2} / mưa nhỏ khỏi báo / chỉ báo mưa to / đi lúc {gio1} chứ / báo cả lúc đi lẫn lúc về / chủ nhật nghỉ, đừng báo / mình chuyển chỗ làm qua {noi2}
+RAIN_ALERT_ONCE: {ngay1} [mình tăng ca|về muộn], {gio1} / riêng {ngay1} về {gio1} / {ngay1} đi sớm, {gio1} / {ngay1} đổi giờ về {gio1}
+RAIN_ALERT_OFF: [thôi|ngưng] báo mưa / khỏi canh mưa nữa / tắt cảnh báo mưa / không cần báo mưa nữa
+RAIN_ALERT_ADD: [thêm|canh cả] giờ đón con {gio1} / {gio1} mình đi tập, canh luôn / còn {gio1} đi học thêm nữa
+RAIN_ALERT_STATUS: [đang|] canh mưa giờ nào / báo mưa bật chưa / mình cài báo mưa sao rồi / xem cài đặt báo mưa / báo trước bao nhiêu phút vậy
+ASK: có báo gió không / báo kẹt xe được không
+@1
+WEATHER_QUERY: [bao giờ|mấy giờ] tạnh / mưa lâu không / mưa cỡ nào / giờ đi kịp không / bên {noi2} mưa chưa / đợi chút có hết không / tối còn mưa không / đi liền giờ có ướt không
+ACK: ok [cảm ơn|nha] / may quá, cảm ơn
+RAIN_ALERT_FEEDBACK: [có|đâu] mưa gì đâu / báo sai rồi / ướt hết rồi mới báo / báo đúng ghê / nãy mưa sao không báo
+RAIN_ALERT_SKIP: [nay|hôm nay] mình ở nhà, khỏi báo / nay nghỉ làm, đừng báo / hôm nay thôi
+RAIN_ALERT_SET: [lần sau|từ giờ] báo sớm hơn / báo trước hẳn một tiếng
+REMINDER_ADD: {phut1} phút nữa nhắc mình thu đồ / {phut1} phút nữa nhắc cất xe
+@2
+RAIN_ALERT_SET: [đổi|dời] ngày đi sang {ngay2} / đi bằng {pt1} / tối hôm trước báo nhé / về {ngay2} / đi hai ngày
+RAIN_ALERT_REMOVE: [không|khỏi] đi nữa / hủy vé rồi / chuyến đó bỏ rồi
+WEATHER_QUERY: trên đó lạnh không / mang áo ấm không / dự báo hôm đó sao / có sương mù không / trời ở đó thế nào / nên đem gì theo
+ASK: trên đường đi có mưa không
+@3
+NONE: mưa ngâu tháng bảy / {ten1} dầm mưa bị cảm / mưa thế này ngủ là nhất / trận bóng hoãn vì mưa
+EXPENSE_ADD: mua áo mưa {nho1} / gửi xe trú mưa {nho1}
+#24
+@0
+LINK_DIGEST_SET: [gọn|ngắn] lại nữa / nói [một câu|hai câu] thôi / kỹ hơn chút / gạch đầu dòng giùm / dịch sang tiếng Việt / tập trung phần {y1} / bỏ quảng cáo đi / 5 ý chính / viết cho trẻ con hiểu / dài hơn chút / chỉ cần kết luận
+NOTE_ADD: [cất|lưu] bài này / cho vào ghi chú / giữ lại đọc sau
+LINK_QUERY: [ai|tác giả] viết / đăng hôm nào / bài của báo nào / có số liệu gì không / kết luận là gì / tin này thật không / bài dài mấy phút đọc / nhắc tới ai / có hình không
+REMINDER_ADD: {gio1} nhắc đọc bài này / tối {gio1} nhắc mình xem lại
+LINK_DIGEST: [đọc|xem] thêm {link2} / cái này nữa {link2} / {link2} thì sao / tóm luôn {link2}
+LINK_COMPARE: [khác|giống] gì với {link2} / so sánh với {link2} / {link2} nói khác không
+NONE: khỏi tóm nữa / để đó mình tự đọc
+@1
+LINK_HELP: [vì sao|sao] không mở được / trang nào thì đọc được / đọc file pdf được không / tại sao lỗi / link sai chỗ nào / đọc được facebook không
+LINK_DIGEST_RETRY: [đọc|làm] lại lần nữa / thử lần nữa coi / chạy lại đi
+LINK_DIGEST_PASTE: [mình|để mình] chép nội dung cho / dán chữ vào được không / gửi nguyên bài qua đây nhé
+NONE: thôi khỏi đọc / link hỏng rồi
+@2
+LINK_QUERY: [nội dung|bài] thật là gì / nó viết cái gì vậy / trong đó nói sao / nó kêu làm gì
+LINK_HELP: [bị|có] hack không / trang này lừa đảo à / bấm vào có sao không / dữ liệu mình còn không
+NONE: đừng mở nữa / ghê vậy, thôi
+ASK: xóa thật à / cứ làm vậy đi
+@3
+NONE: mạng xã hội độc hại thật / đọc truyện tới khuya / báo hiếu cha mẹ / wifi quán này yếu
+NEWS_QUERY: hôm nay có tin gì / tin mới nhất

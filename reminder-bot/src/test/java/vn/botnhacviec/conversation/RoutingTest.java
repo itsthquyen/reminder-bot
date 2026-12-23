@@ -2,6 +2,8 @@ package vn.botnhacviec.conversation;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import vn.botnhacviec.conversation.utils.ChatInputParser;
+import vn.botnhacviec.conversation.utils.ChatIntent;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -62,7 +64,7 @@ class RoutingTest {
             luu lai ten wifi LaN             | ten wifi LaN
             """)
     void notePrefix(String input, String content) {
-        assertThat(ConversationService.notePrefix(input)).hasValue(content);
+        assertThat(ChatInputParser.notePrefix(input)).hasValue(content);
     }
 
     @ParameterizedTest
@@ -72,7 +74,7 @@ class RoutingTest {
             ghi lại sau
             """)
     void notNotePrefix(String input) {
-        assertThat(ConversationService.notePrefix(input)).isEmpty();
+        assertThat(ChatInputParser.notePrefix(input)).isEmpty();
     }
 
     @ParameterizedTest

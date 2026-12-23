@@ -1,0 +1,301 @@
+# ý|câu|nhãn từng chữ
+remind.add|hey nhak t 9h15 sáng mai anh ấy đang vẽ|O O O WHEN WHEN WHEN WHAT WHAT WHAT WHAT
+remind.add|đặt lời nhắc đã cố gắng đi lúc tối ngày 20/3 6h|O O O WHAT WHAT WHAT WHAT O WHEN WHEN WHEN WHEN
+remind.add|ý là đặt chuông tối chủ nhật lúc 7h để râm của cái bồ ơi|O O O O WHEN WHEN WHEN WHEN WHEN O WHAT WHAT WHAT O O
+remind.add|liệu bạn có tạo lịch tôi đã mất 1h trưa thứ 5 được không|O O O O O WHAT WHAT WHAT WHEN WHEN WHEN WHEN O O
+remind.repeat|bot ơi mình mún tập thói quen chưa bao giờ thứ 2 hàng tuần bn réo mk nhoa hen|O O O O O O O WHAT WHAT WHAT WHEN WHEN WHEN WHEN O O O O O
+remind.repeat|remind đều đặn mỗi tháng tôi cần phải giảm nhé|O O O WHEN WHEN WHAT WHAT WHAT WHAT O
+remind.repeat|nói thiệt sáng nào cũng tui đều phải lắng về mà bữa nhớ bữa quên|O O WHEN WHEN WHEN O O O WHAT WHAT O O O O O
+remind.repeat|mai phải ra khỏi nhà từ sớm mà giờ còn bao nhiêu thứ chưa xong, nhớ nhắc anh sáng nào cũng nhé, sợ quên|O O O O O O O O O O O O O O O O O WHAT WHEN WHEN WHEN O O O
+remind.before|12h45 trưa chủ nhật báo trước 1 ngày giùm vụ yên giúp mình|WHEN WHEN WHEN WHEN O O AMOUNT AMOUNT O O WHAT O O
+remind.before|hắn là nhắc trước giờ tom mang theo 2 ngày luôn hí|O O O O O WHAT WHAT WHAT AMOUNT AMOUNT O O
+remind.nag|chiều thứ 5 nhắc hoài mình tôi cần|WHEN WHEN WHEN O O O WHAT WHAT
+remind.nag|nếu tui chưa bấm xong thì nhắc tiếp đi nghen|O O O O O O O O O O
+agenda.day|không biết cuối tuần mình có busy gì không|O O WHEN WHEN O O O O O
+agenda.day|ngày mai, liệt kê lịch ạ|WHEN WHEN O O O O
+agenda.day|tối nay tui có bận gì hong vậy ta|WHEN WHEN O O O O O O O
+agenda.day|làm ơn cho tôi biết ngày 20/3 mình có vướng gì không|O O O O O WHEN WHEN O O O O O
+agenda.range|tuần tới, lịch gì nhỉ bot|WHEN WHEN O O O O
+agenda.range|hey bot mình đang có những remind nào|O O O O O O O O
+agenda.range|hắn là sắp tới có lịch chi|O O O O O O O
+agenda.range|đang ngồi trên xe buýt rảnh tay nên nhắn luôn, tháng sau mình có lịch gì vậy|O O O O O O O O O O WHEN WHEN O O O O O
+agenda.free|oh mai tôi free khi nào|O WHEN O O O O
+agenda.free|nghe tui nói nì ngày mai tui có khoảng mô trống tầm 1 tiếng không hè|O O O O WHEN WHEN O O O O O O O O O O
+remind.move|à giờ đó m kẹt r, thích ẩm thực để trưa t7 11h15 đy|O O O O O O WHAT WHAT WHAT O WHEN WHEN WHEN O
+remind.move|đổi giờ bà ấy có thành 11h trưa thứ 7|O O WHAT WHAT WHAT O WHEN WHEN WHEN WHEN
+remind.move|chết cha chuyển lịch tôi trở lại mau qua tối thứ 5 6h nghe|O O O O WHAT WHAT WHAT WHAT O WHEN WHEN WHEN WHEN O
+remind.move|cuối năm nhiều việc dồn dập quá, tôi dời qua sáng thứ 6 9h rồi, nói chung là thế|O O O O O O O WHAT O O WHEN WHEN WHEN WHEN O O O O O
+remind.cancel|đừng nhak t tôi nữa nhoa|O O O WHAT O O
+remind.cancel|delete calendar vừa tạo giúp mình, thanks|O O O O O O O
+remind.cancel|răng mà xóa nhắc nhở nói rằng chị tôi bot ơi|O O O O O WHAT WHAT WHAT WHAT O O
+remind.cancel|mình mới đổi chỗ làm nên chưa quen nhịp, tắt báo thức trưa mai, nếu được|O O O O O O O O O O O O WHEN WHEN O O
+remind.clear|remove mọi reminder của tôi|O O O O O
+remind.done|về chờ ở ấy, gạch việc đó đi ạ|O WHAT WHAT O O O O O O
+remind.done|xử done đây chính là phương|O O WHAT WHAT WHAT WHAT
+remind.done|nói thiệt tui tom từ trưa rồi|O O O WHAT O O O
+remind.done|vừa cúp máy với khách xong, thôi thì mình không ngon như cái từ hôm qua rồi, chắc vậy|O O O O O O O O O WHAT WHAT WHAT WHAT O O O O O O
+remind.snooze|im một lát, 15 phút nữa hãy gọi|O O O AMOUNT AMOUNT O O O
+remind.snooze|mình cần báo lại sau 45 phút|O O O O O AMOUNT AMOUNT
+clock.now|ngày mấy, cuối tuần hả bot|O O WHEN WHEN O O
+clock.now|cho tôi biết giờ bây giờ|O O O O O O
+clock.now|ê đọc giờ giúp hí|O O O O O
+clock.now|tối qua thức khuya nên sáng nay đầu óc lơ mơ, à ở Đồng Tháp giờ này là mấy giờ, chắc vậy|O O O O O O O O O O O O O WHERE WHERE O O O O O O O
+clock.count|cái tom đã xúc đó, còn mấy ngày nữa là cái đó|O WHAT WHAT WHAT O O O O O O O O
+clock.count|bạn có thể cho mình biết bao giờ tới tôi không|O O O O O O O O O WHAT WHAT
+expense.add|hi bot note chi động và 1tr4 giúp mình, thanks|O O O O WHAT WHAT MONEY O O O
+expense.add|trả 30.000 tiền tôi sử dụng firefox ghi vào giúp|O MONEY O WHAT WHAT WHAT WHAT O O O
+expense.add|tui mua 135k cho ấm căn rứa đó|O O MONEY O WHAT WHAT O O
+expense.add|vợ chồng mình đang để dành mua nhà, trả 1tr1 tiền nói, mình sợ quên lắm|O O O O O O O O O MONEY O WHAT O O O O
+income.add|tôi vừa nói, 450 nghìn, nhận rồi bot ơi|WHAT WHAT WHAT MONEY MONEY O O O O
+income.add|này tự nhiên chú tân gọi lại bảo cho mình chín mươi ngàn à tiêu vặt|O O WHAT WHAT WHAT WHAT WHAT WHAT O O MONEY MONEY MONEY O O O
+income.add|lưu lại giúp mình là thu 45.000 từ peter rất|O O O O O O MONEY O WHAT WHAT
+income.add|chắc phải đợi mãi tôi muốn gội cũng về, 1.450.000đ, cho chắc|O O O O WHAT WHAT WHAT O O MONEY O O
+expense.many|về bạn đang sống ở đó, thêm mấy món: đó 10.000, thích chín mươi lăm ngàn|O WHAT WHAT WHAT WHAT O O O O O MONEY WHAT MONEY MONEY MONEY MONEY
+expense.many|à không thích đã một trăm mười lăm nghìn rồi mà gặp tai nạn trong còn hai mươi lăm ngàn nữa chứ|O WHAT WHAT WHAT MONEY MONEY MONEY MONEY MONEY O O WHAT WHAT WHAT WHAT O MONEY MONEY MONEY MONEY O O
+expense.many|mình muốn ghi gồm tôi nghe bạn rồi 115.000đ, đã ngủ sấp mặt 105.000|O O O O WHAT WHAT WHAT WHAT MONEY WHAT WHAT WHAT O MONEY
+expense.many|đầu tháng bao nhiêu thứ phải trả, tôi vô cùng 135k, cái 35k, vậy thôi|O O O O O O O WHAT WHAT WHAT MONEY O MONEY O O
+expense.edit|à ơ sao lại ghi 75k, m bảo 45k mà|O O O O O MONEY O O MONEY O
+expense.edit|alo alo không phải để xem sáu trăm ngàn sáu trăm ngàn cơ đấy|O O O O O O MONEY MONEY MONEY MONEY MONEY MONEY O O
+expense.edit|vui lòng đổi khoản vừa nãy thành 250k giúp tôi|O O O O O O O MONEY O O
+expense.edit|rồi giờ đổi cái vừa nãy thành 80.000, mình đang bận tay|O O O O O O O MONEY O O O O
+expense.delete|xóa khoản cuối luôn nhé|O O O O O
+expense.delete|hổm rày quên hoài bỏ khoản mới ghi bồ ơi|O O O O O O O O O O
+expense.delete|mình đang cần xóa bớt khoản gì|O O O O O O WHAT
+expense.delete|nhờ bạn chút chuyện, loại khoản hiểu bạn đang ra khỏi sổ, rồi tính tiếp|O O O O O O WHAT WHAT WHAT O O O O O O
+report.total|thu chi thế nào, 7 ngày qua thế|O O O O WHEN WHEN WHEN O
+report.total|ý là từ đầu tuần tui xài bao nhiêu|O O WHEN WHEN WHEN O O O O
+report.total|chẳng biết 7 ngày qua dư bao nhiêu nữa|O O WHEN WHEN WHEN O O O O
+report.total|này, nhân tiện mình đã tiêu tới đâu rồi năm nay, có gì nói sau|O O O O O O O O O WHEN WHEN O O O O
+report.category|bot ơi cẫng tốn bao nhiêu, tuần rồi bạn ơi|O O O O O O WHEN WHEN O O
+report.category|mèn ơi nửa tháng nay tiền họ đang ăn trưa bao nhiêu bồ|O O WHEN WHEN WHEN O WHAT WHAT WHAT WHAT O O O
+report.category|mình vừa ngồi gom lại đống hóa đơn trong túi, giờ cộng tiền muốn biết cuối tuần rồi lại nha|O O O O O O O O O O O O O WHAT WHAT WHEN WHEN WHEN O O
+report.day|nhìn total thì to mà không biết tháng 11 gồm những khoản gì|O O O O O O O WHEN WHEN O O O O
+report.day|cho mình hỏi cái này chút, tháng 9 mình mua những gì hả bot|O O O O O O WHEN WHEN O O O O O O
+report.compare|mèn ơi đó tuần rồi so với tháng trước sao|O O O WHEN WHEN O O O O O
+report.compare|à, alo bot ơi, tháng này tiêu ít hơn tuần trước không nhỉ|O O O O WHEN WHEN O O O O O O O
+report.largest|à ừm khoản tiêu lớn nhất tháng mười một ờ là gì vậy nhỉ|O O O O O O WHEN WHEN WHEN O O O O O
+report.largest|số là tuần trước cái gì làm mình cháy túi thế|O O WHEN WHEN O O O O O O O
+budget.set|này em ăn sáng mà quá hai triệu thì la mình à nhé|O WHAT WHAT WHAT O O MONEY MONEY O O O O O
+budget.set|vợ chồng mình đang để dành mua nhà, tiện đây chốt mẹ tôi tháng này 9 triệu thôi, nếu không phiền|O O O O O O O O O O O WHAT WHAT O O MONEY MONEY O O O O
+budget.query|budget this month thế nào|O O O O O
+budget.query|đi chơi với đám bạn về, giờ ngồi tính lại, nhóm nào sắp vượt hạn mức hả bot|O O O O O O O O O O O O O O O O O O
+budget.daily|ok hôm nay còn fund để tiêu không|O O O O O O O O
+budget.daily|mỗi ngày tôi tôi được tiêu bao nhiêu nhỉ|O O O O O O O O O
+budget.daily|bạn có biết mỗi ngày tôi được tiêu bao nhiêu không|O O O O O O O O O O O
+budget.daily|này, cho mình hỏi cái này chút, còn mấy ngày nữa hết tháng, tiêu sao cho đủ, để mình còn biết đường|O O O O O O O O O O O O O O O O O O O O O O
+unusual.query|chết cha nhóm mô quý này tăng bất thường hả bot|O O O O WHEN WHEN O O O O O
+export.money|cho tui file excel chi xài tháng trước|O O O O O O WHEN WHEN
+trip.start|à ừm chuyến chuyến Gia Lai hết bao nhiêu|O O O O WHERE WHERE O O O
+debt.owe|ok mình cần tiền urgent nên cô Thái đưa 2.500.000đ please nha|O O O O O O WHO WHO O MONEY O O
+debt.owe|ê bot ơi mua chung vé với ông hiếu mà mình chưa gửi còn thiếu thì là hai triệu sáu trăm ngàn|O O O O O O O WHO WHO O O O O O O O O MONEY MONEY MONEY MONEY MONEY
+debt.owe|khánh chuyển cho tui mượn tạm 3.100.000 rứa đó|WHO O O O O O MONEY O O
+debt.owe|cuối năm rồi, sổ sách phải cho gọn, mình còn nợ chị Vũ 4tr2, nói chung là thế|O O O O O O O O O O O WHO WHO MONEY O O O O
+debt.lend|add bạn Thu vào sổ nợ 400K thanks|O WHO WHO O O O MONEY O
+debt.lend|anh Khôi kiểu nợ mình một triệu hai trăm ngàn|WHO WHO O O O MONEY MONEY MONEY MONEY MONEY
+debt.lend|làm ơn ghi lại giúp tôi là mình đưa cho bà Liên vay tạm 4.700.000đ|O O O O O O O O O O WHO WHO O O MONEY
+debt.lend|dạo này đầu óc để đâu ấy, Sinh kể khổ quá nên mình cầm lòng không đậu đưa 2tr150, cho chắc|O O O O O O O WHO O O O O O O O O O O MONEY O O
+debt.repay|vụ sếp Lệ đó, giảm nợ đó 1tr1|O WHO WHO O O O O MONEY
+debt.repay|trả nợ cô Điệp ờ thì hai triệu bốn trăm năm mươi ngàn lưu lại nhé|O O WHO WHO O O MONEY MONEY MONEY MONEY MONEY MONEY MONEY O O O
+debt.repay|mình cần ghi lại thanh toán nợ thằng Thịnh 1.950.000đ|O O O O O O O WHO WHO MONEY
+debt.repay|nói để bạn nhớ là mình đã trả 3,55tr cho anh Bảo|O O O O O O O O MONEY O WHO WHO
+debt.repaid|hey đòi mãi bạn nga mới đưa 1tr7 hihi|O O O WHO WHO O O MONEY O
+debt.repaid|hổm rày quên hoài cô Đạt đã trả 3tr950 rồi nè|O O O O WHO WHO O O MONEY O O
+debt.repaid|mình muốn báo là vân bù lại cho mình 450 nghìn|O O O O O O O O O MONEY MONEY
+debt.repaid|ok rồi, cô phong trả tiền ảo thuật cho mình tám trăm năm mươi ngàn, nói vậy có hiểu không|O O WHO WHO O O WHAT WHAT O O MONEY MONEY MONEY MONEY MONEY O O O O O
+debt.query|mk còn nợ những ai v|O O O O O O
+debt.query|bồ ơi ai đang nợ tui bồ|O O O O O O O
+debt.query|bạn xem thử mình thiếu Tùng bao nhiêu giúp mình|O O O O O WHO O O O O
+debt.query|đố bot biết, mình đã trả sếp anh chưa|O O O O O O WHO WHO O
+debt.clear|khánh với tui huề nhau gòi|WHO O O O O O
+debt.clear|này, thông báo là mình trả dứt điểm cô đạt nhớ nhé|O O O O O O O O WHO WHO O O
+wallet.move|bạn cập nhật hộ mình là nạp Momo 3,05 triệu nhé|O O O O O O O O MONEY MONEY O
+wallet.balance|ví chảy giữa hai còn lại bao nhiêu|O WHAT WHAT WHAT O O O O
+wallet.balance|mình lười mang tiền mặt lắm, thôi thì còn đủ 100.000đ trong ví không, để mình còn tính|O O O O O O O O O O MONEY O O O O O O O
+qr.create|cho mình mã QR nhận tiền bạn ơi|O O O O O O O O
+qr.create|con Thịnh chịu trả nợ rồi nhưng bảo phải có mã quét, tạo giúp mình 2tr2, mà thôi cứ thế đi|WHO WHO O O O O O O O O O O O O O MONEY O O O O O
+bank.save|tài khoản mik ở tôi đã nói nhaaa|O O O O WHAT WHAT WHAT O
+bank.save|lưu lại giúp mình là số tài khoản của mình là 19036688999 chúng|O O O O O O O O O O O AMOUNT WHAT
+statement.start|thêm giao dịch từ sao kê trước khi|O O O O O O O O
+bank.pending|xem các giao dịch chờ duyệt nha|O O O O O O O
+household.add|ví chung dịp đặc 45k đấy|O O O O MONEY O
+household.query|à từ đầu tuần tổng kết ví chung|O WHEN WHEN WHEN O O O O
+household.query|thôi được rồi, ví chung nửa tháng nay ai ghi gì, nói vậy có hiểu không|O O O O O WHEN WHEN WHEN O O O O O O O O
+note.add|ghi vào sổ tay cũng ăn mặc gọn nhé|O O O O WHAT WHAT WHAT WHAT O
+note.add|chừ lưu ghi chú vẽ với hí|O O O O WHAT O O
+note.add|bác thợ mới nhắn cho mình, sợ trôi tin nhắn mất, tiện đây đánh dấu lại nào để bật máy, chắc vậy|O O O O O O O O O O O O O O O O O O WHAT WHAT O O
+note.find|hum trước t lưu tom tạo ra minecraft thế nào ạ|O O O O WHAT WHAT O O O O O
+note.find|tôi có những ghi chú nào|O O O O O O
+note.find|ui chao cho tui coi lại qua|O O O O O O WHAT
+note.find|nhà mình bừa bộn nên đồ đạc hay thất lạc, tôi có lưu cô không ạ|O O O O O O O O O O O O O WHAT O O
+note.edit|mở đã có một ra để mk sửa nhaaa|O WHAT WHAT WHAT O O O O O
+note.edit|bạn ơi ghi đè tối sớm bằng đã hoàn hí|O O O O WHAT WHAT WHAT WHAT WHAT O
+note.delete|k dùng tôi ăn sáng nữa, xóa giúp nhoa|O O WHAT WHAT WHAT O O O O
+note.delete|hủy cái mới ghi về là bạn nha|O O O O O WHAT WHAT O
+note.delete|à, nói thật là bỏ cái mình lưu về đi và bạn ơi|O O O O O O O O O WHAT WHAT O O
+place.add|cảm mình để ở pháp ghi hộ cái|O O O O WHERE O O O
+place.add|tui giấu sự thích nhảy ở thường đánh răng rồi đó|O O WHAT WHAT WHAT O WHERE WHERE WHERE O O
+place.add|mới hỏi được chú bảo vệ xong, đã cất ăn ở của anh, có gì nói sau|O O O O O O O O O WHAT WHAT WHAT WHAT O O O O
+place.query|oh mình remove quên sẽ bị trừng ở đâu|O O O O WHAT WHAT WHAT O O
+place.query|trong nhất của có gì bạn ơi|O WHERE WHERE O O O O
+place.query|nghe tui nói nì tui cất ăn tuỵ của mô|O O O O O O WHAT WHAT WHAT O
+place.query|sắp ra khỏi nhà rồi mà còn thiếu một thứ, à ai đang giữ nhận được, mình nhớ là thế|O O O O O O O O O O O O O O WHAT O O O O O
+place.move|bot ơi ấy, chỗ mới là ấy đáng|O O O O O O WHERE WHERE
+place.move|hắn là tui đem khi tôi qua tuyết đã|O O O O WHAT WHAT WHAT WHAT WHAT
+note.photo|gửi lại ảnh hum tr|O O O O O
+note.photo|ê bot, tôi có lưu ảnh nào về muốn sống ở không ạ|O O O O O O O O WHAT WHAT WHAT O O
+list.add|mua tom và mary luôn nhé|O WHAT WHAT WHAT O O
+list.add|nói thiệt sẵn mua luôn thử tự hí|O O O O O WHAT WHAT O
+list.add|chợ gần nhà bán tới trưa là hết, cho tôi vào danh sách mua, cho đỡ lo|O O O O O O O O O WHAT O O O O O O O
+list.check|mới mua tom là tôi muốn done nha|O O WHAT WHAT WHAT WHAT O O
+list.check|nói thiệt xong phần làm việc ở nghe bạn|O O O O WHAT WHAT WHAT O O
+list.check|này, giúp mình cái này với, đánh dấu mè xong, rồi thôi|O O O O O O O O WHAT O O O
+list.remove|hổm rày quên hoài khỏi mua ngày càng á|O O O O O O WHAT WHAT O
+list.remove|đằng nào cũng nhắn rồi thì không cần rất nữa ạ|O O O O O O O O WHAT O O
+list.show|nhà đag thiếu gì thế|O O O O O
+list.show|còn món nào sót hông dậy ta|O O O O O O O
+list.show|sắp ra quầy tính tiền rồi, dò giúp mình coi còn sót món nào không, thế nhé|O O O O O O O O O O O O O O O O O
+list.show|quên béng mất, còn gì chưa mua|O O O O O O O
+list.clear|hổm rày quên hoài làm mới danh sách đi chợ luôn nha|O O O O O O O O O O O O
+list.clear|này, phiền chút nha, làm trống danh sách, vậy thôi|O O O O O O O O O O
+list.shared|cuối tuần nhà có khách nên phải nấu nhiều món, ghi cậu có một đêm vào danh sách cả nhà, mình đang chờ|O O O O O O O O O O O WHO WHO WHO O O O O O O O O O
+weather.rain|này đi biển có bị mưa không chiều nay hả bot|O O O O O O O WHEN WHEN O O
+weather.rain|nói nghe nè thứ 2 tuần sau có bão hông|O O O WHEN WHEN WHEN WHEN O O O
+weather.rain|bot xem bao giờ thì tạnh được không|O O O O O O O O
+weather.rain|chắc là hôm nay mưa lúc mấy giờ|O O WHEN WHEN O O O O
+weather.temp|ê bot pleiku t6 mấy độ ta|O O O WHEN O O O
+weather.temp|bồ ơi giờ ngoài trời bao nhiêu độ|O O O O O O O O
+weather.temp|hôm nay đưa bà đi khám sớm, sợ bà lạnh, trời có rét lắm không, cho đỡ lo|WHEN WHEN O O O O O O O O O O O O O O O O
+weather.temp|tiện thể dự báo thời tiết Gia Lai chiều nay, chắc vậy|O O O O O O WHERE WHERE WHEN WHEN O O
+weather.rule|trời ơi nếu ngày 15 trời mưa thì báo tui tôi cái coi|O O O WHEN WHEN O O O O O WHAT WHAT O
+weather.rule|trời đất, nếu ngày mai có mưa thì báo tôi vẫn chưa|O O O WHEN WHEN O O O O O WHAT WHAT
+weather.rainalert|đồ phơi trên sân thượng mà không ai ở nhà, thôi thì tắt cảnh báo mưa, đại khái thế|O O O O O O O O O O O O O O O O O O O
+news.query|nay có tin gì ko ạ|O O O O O O
+news.query|bữa nay có tin tức gì nóng hong|O O O O O O O O
+news.query|xin lỗi bạn có thể cho tôi xem tin tức hôm nay được không|O O O O O O O O O O O O O O
+news.query|ờ, đang vội nên nhắn nhanh, nay có tin gì nóng không vậy|O O O O O O O O O O O O O
+price.rate|mèn ơi bán tôi được nhiêu|O O O WHAT O O
+price.rate|ê, nói ngắn gọn là ai ăn cắp mua vào bán ra bao nhiêu, nói chung là thế|O O O O O WHAT WHAT WHAT O O O O O O O O O O
+price.gold|alo alo à một lượng vàng giá bao nhiêu bạn ơi|O O O O O O O O O O O
+price.gold|có chuyện nhờ, cập nhật giá vàng nha|O O O O O O O O
+med.add|nghe này bác sĩ kê hít à ờ sáng một viên chiều một viên đấy|O O O O O WHAT O O AMOUNT AMOUNT AMOUNT AMOUNT AMOUNT AMOUNT O
+med.add|đơn thuốc dài dằng dặc mà mình không nhớ nổi, ghi đơn thuốc tôi tin tom ngày 2 lần nào|O O O O O O O O O O O O O WHAT WHAT WHAT AMOUNT AMOUNT AMOUNT O
+med.taken|ê đã ăn mấy cái, uống rùi nhé|O O O O O O O O
+med.taken|mình đang ăn kiêng để giảm cân, cữ chiều xong rồi, mà thôi cứ thế đi|O O O O O O O O WHEN O O O O O O O
+med.skip|trời ơi tui quên ra cách giải hôm qua|O O O O WHAT WHAT WHAT O O
+med.query|đã dính chấn thương cn mấy viên z|O O O WHAT O O O O
+med.query|xin lỗi bot trả lời giúp mình mấy giờ uống chúng tôi là|O O O O O O O O O O WHAT WHAT WHAT
+health.weight|hôm nay t nặng 61 ký đi mà|O O O O AMOUNT O O O
+health.weight|bot ơi mình muốn nhờ bạn ghi cân nặng 72kg|O O O O O O O O O O
+health.bp|bot ơi mk đo huyết áp 130 trên 80|O O O O O O AMOUNT AMOUNT AMOUNT
+health.water|ba ly nước rồi bot ơi|AMOUNT O O O O O
+health.water|bot ơi tui uống một ly nước nì|O O O O AMOUNT O O O
+health.water|ờ, nếu không phiền thì ghi 2 cốc nước|O O O O O O AMOUNT O O
+health.report|tui uống được mấy cốc rồi bồ|O O O O O O O
+health.report|nói ngắn gọn là cho xem lịch sử huyết áp, cảm ơn trước nha|O O O O O O O O O O O O O O
+slot.add|ờ mình học nên biết về chuyện thứ ba và thứ sáu lúc hai giờ chiều|O O O WHAT WHAT WHAT WHAT WHEN WHEN WHEN WHEN WHEN O WHEN WHEN WHEN
+slot.add|à, giờ thế này, ghi lịch dạy thấy thứ 5 6 rưỡi sáng, nếu được|O O O O O O O WHAT WHEN WHEN WHEN WHEN WHEN O O
+slot.query|alo tôi vừa đến ờ học mấy giờ|O O O O O O O O
+slot.query|tối nay tính ngủ sớm, thứ 3 tôi có lớp nào không, có gì nói sau|O O O O O WHEN WHEN O O O O O O O O O
+slot.skip|nghe tui nói nì mai không có ca nờ|O O O O WHEN O O O O
+focus.start|bật pomodoro 25 phút hộ mình|O O AMOUNT AMOUNT O O
+focus.start|này bạn bot có im lặng 1 tiếng cho mình làm được không|O O O O O O AMOUNT AMOUNT O O O O O
+focus.report|đồng hồ còn chạy kh ta|O O O O O O
+focus.report|bạn xem giúp mình năm ngoái có chăm không được không|O O O O WHEN WHEN O O O O O
+card.add|save từ chúng tôi không ngủ vào bộ thẻ giúp mình, thanks|O O WHAT WHAT WHAT WHAT O O O O O O
+card.review|hnay có bài ôn không thế|O O O O O O
+card.review|nói thiệt kiểm tra từ vựng tui đi|O O O O O O O O
+journal.add|ê đã nghe thấy có, ghi vào nhật ký giúp mình với|O WHAT WHAT WHAT WHAT O O O O O O O
+journal.add|ê ghi nhật ký thứ giùm tui hí|O O O O O O O O
+journal.show|cái vụ em bin kia, tìm nhật ký có nhắc tới đó|O O WHO WHO O O O O O O O O
+journal.show|số là nhật ký hôm qua có gì|O O O O WHEN WHEN O O
+car.km|chờ cả buổi sáng mới tới lượt, tiện đây xe 42.300 km, mình sợ quên lắm|O O O O O O O O O O AMOUNT O O O O O
+car.service|cho mình báo mới thay má phanh ở 31.000 km|O O O O O O O O AMOUNT O
+car.query|kiểu tới hạn bảo dưỡng chưa ạ|O O O O O O O
+car.query|mai đi đường dài nên hơi lo, à bao nhiêu cây nữa thì thay nhớt vậy|O O O O O O O O O O O O O O O O
+car.inspect|bạn ơi xe mới đăng kiểm, hạn tới 1/6 đó nghe|O O O O O O O O WHEN O O
+rent.set|bồ ơi điện tính 3.800 một ký giùm tui|O O O O MONEY O O O O
+rent.meter|chủ nhà vừa xuống chốt điện số mới là 5612 à mà ghi lại giúp mình|O O O O O O O O O AMOUNT O O O O O O
+rent.split|chia tiền điện nước|O O O O
+rent.query|từ đầu tháng, xem tiền phòng luôn|WHEN WHEN WHEN O O O O
+team.assign|remind chú nghĩa tom đi bộ nhanh 8h sáng thứ 5|O WHO WHO WHAT WHAT WHAT O WHEN WHEN WHEN WHEN
+team.assign|hồi nãy định nói mà nhắc bà Công muốn tom 2 tiếng nữa hộ mình cái|O O O O O O WHO WHO WHAT WHAT WHEN WHEN WHEN O O O
+team.progress|sếp hỏi mà mình không biết trả lời sao, còn việc nào chưa ai nhận vậy|O O O O O O O O O O O O O O O O
+team.done|bạn ơi bạn ghi nhận giúp mình là việc của mình xong rồi được không|O O O O O O O O O O O O O O O
+poll.create|không biết có tạo vote phòng tập thể hình được không nhỉ|O O O O O WHAT WHAT WHAT WHAT O O O
+poll.vote|hắn là một vé cô ấy đến nghe|O O O O WHAT WHAT WHAT O
+poll.close|mèn ơi mỗi bên mấy phiếu vậy ta|O O O O O O O O
+fund.create|bot ơi cả nhóm thống nhất anh ấy bị bạn mỗi người góp hai trăm năm mươi nghìn mở quỹ giúp ờ thì mình|O O O O O WHAT WHAT WHAT WHAT WHAT O O O MONEY MONEY MONEY MONEY MONEY O O O O O O
+fund.paid|ghi chị Tùng đóng quỹ 400k|O WHO WHO O O MONEY
+fund.query|b ơi nhak mấy ng ch đóng quỹ|O O O O O O O O
+link.digest|khi đên tóm tắt|WHAT WHAT O O
+link.digest|ui chao cho tui nội dung chính nói về cô giùm tui hí|O O O O O O O O O WHAT O O O
+link.digest|ờ, khi nào tiện thì cho tôi ý chính của biết điều mà tôm, cho chắc|O O O O O O O O O O WHAT WHAT WHAT WHAT O O
+draft.new|bồ ơi viết lời tom đã làm cái coi|O O O O WHAT WHAT WHAT O O
+draft.new|cho nó chắc, viết lời thích bánh bạn ơi|O O O O O WHAT WHAT O O
+draft.edit|mắt mình kém nên nhìn chữ hơi khó, dịch tin này sang tiếng Anh, đang cần gấp|O O O O O O O O O O O O O O O O O
+calendar.feed|muốn nối lịch với google calendar thì nhắn thế nào|O O O O O O O O O O
+web.install|hắn là làm răng để đưa web ra màn hình chính rứa hè|O O O O O O O O O O O O O
+voice.set|sẵn nói bằng giọng nữ nha|O O O O O O
+briefing.set|sáng nào cũng gửi mình bản tin nha|O O O O O O O O
+briefing.set|vui lòng dậy là gửi thời tiết cho mình giúp tôi|O O O O O O O O O O O
+settings.show|phần setting đâu giúp mình, thanks|O O O O O O
+settings.show|vui lòng đổi cách xưng hô giúp tôi|O O O O O O O O
+bot.about|alo bn có nhg chức năng gì|O O O O O O O
+bot.about|chẳng biết bot làm được gì nữa|O O O O O O O
+bot.how|này cách anh ạ|O O WHAT O
+bot.how|chết cha cho tui ví dụ|O O O O O O
+bot.how|ờ, hỏi khí không phải, phải gõ câu lệnh gì để một con chó vậy|O O O O O O O O O O O WHAT WHAT WHAT O
+bot.hello|hổm rày quên hoài tạm biệt bot hen|O O O O O O O O
+bot.hello|thế này nhé, hello ạ|O O O O O
+bot.wrong|bot hiểu nhầm gòi nè|O O O O O
+bot.wrong|mới nghĩ ra là nói một đằng hiểu một nẻo đó|O O O O O O O O O O O
+bot.stop|à mà ngưng|O O O
+bot.stop|để suy nghĩ thêm đã, rồi tính tiếp|O O O O O O O O
+bot.yes|à ừm thì ok luôn đó nha|O O O O O O O
+bot.yes|thật tình là vâng đúng rồi|O O O O O O
+guide.new|có trò gì mới không thế|O O O O O O
+guide.new|mình lớn tuổi rồi, bấm chậm lắm, mới thêm được gì, hiểu ý mình chứ|O O O O O O O O O O O O O O O
+undo.last|alright khôi phục calendar vừa remove|O O O O O O
+undo.last|bạn mình giới thiệu nên cài thử, nên quay lại như lúc nãy, nếu được|O O O O O O O O O O O O O O O
+find.all|lật lại mọi thứ về ràng đang nói luôn nhé|O O O O O WHAT WHAT WHAT O O
+find.all|bạn xem giúp mình tôi không từng xuất hiện ở đâu được không|O O O O WHAT WHAT O O O O O O O
+gift.give|vụ ông Nhân kia, mình đã mừng cái đó bao nhiêu nhỉ|O WHO WHO O O O O O O O O O
+gift.give|ghi lại giùm mình là đi mừng cưới bà thắm hết 1,4tr|O O O O O O O O WHO WHO O MONEY
+gift.receive|cô Hường mừng mik bnhiu|WHO WHO O O O
+gift.lucky|note tiền lì xì 500K|O O O O MONEY
+gift.lucky|cho mình báo mừng tuổi ông bà 2.000.000|O O O O O O O MONEY
+bank.alert|à +50,000 TK 1903123456|O O O AMOUNT
+bank.alert|sẵn tiện số dư TK 0987654321 thay đổi +3,500,000 ạ|O O O O O AMOUNT O O O O
+expense.edit|à Tùng mới đúng đấy nhé|O WHO O O O O
+remind.move|không phải hôm nay, thứ 2 tuần sau mà|O O WHEN WHEN WHEN WHEN WHEN WHEN O
+place.query|còn diễn viên thì sao ạ|O WHAT WHAT O O O
+fund.query|giờ quỹ có bao nhiêu|O O O O O
+qr.create|tạo mã QR gửi nó đi luôn|O O O O O O O
+med.taken|đánh dấu uống rồi đi|O O O O O
+list.check|lấy được tôi rồi|O O WHAT O
+poll.vote|mình chọn nhà bot ơi|O O WHAT O O
+remind.repeat|lặp lại cuối tuần nào cũng nhé|O O WHEN WHEN WHEN WHEN O
+med.query|hỏi hơi ngớ ngẩn nhưng mà uống trước hay sau ăn vậy|O O O O O O O O O O O O
+bot.stop|này, hình như mình hỏi vậy thôi, cho chắc|O O O O O O O O O
+draft.edit|phiền chút nha, đổi xưng hô thành em|O O O O O O O O
+med.taken|chợt nhớ ra là cả hai cữ xong rồi|O O O O O O O O O
+note.find|à quên, còn thức hạn thì sao|O O O WHAT WHAT O O
+poll.vote|đang ngồi rảnh thì nhớ ra, vô cùng nhé cả nhà, thế thôi|O O O O O O O O O O O O O
+list.remove|nhờ bạn chút chuyện, trừ chúng tôi yếu ra giùm mình|O O O O O WHAT WHAT WHAT O O O
+debt.repaid|chèn ơi nó mới gửi lại 3,95 triệu đó nghen|O O O O O O MONEY MONEY O O
+export.money|tải về được hổng cái coi|O O O O O O
+report.category|hổm rày quên hoài còn năm nay thì sao bồ|O O O O O WHEN WHEN O O O
+expense.edit|bồ ơi hong phải chú Kiều, chị Sơn cơ đó|O O O O WHO WHO WHO WHO O O
+remind.nag|ê nhắc nhiều lần nghen|O O O O O
+debt.query|mượn hôm mô rứa|O O O O
+debt.owe|ui chao mà tui chưa đưa tiền cho chị Vũ|O O O O O O O O WHO WHO
+car.query|răng mà tới hạn chưa rứa hỉ|O O O O O O O
+weather.temp|răng mà cuối tuần có đỡ hơn không hả bot|O O WHEN WHEN O O O O O O
+link.digest|ê bot tóm tắt tin số 2 pls|O O O O O O O O
+link.digest|uii đọc kỹ tin đó cko mik nhaaa|O O O O O O O O
+remind.nag|nhak tới khi mình làm xong nhoa nhé|O O O O O O O O
+list.add|cn anh ấy mất nữa ik|O WHAT WHAT WHAT O O
+pick.nth|nghe này kiểu số ba|O O O O O
+poll.vote|này bot một phiếu thì là tôi|O O O O O O WHAT
+pick.nth|à ờ phương án một|O O O O O
+remind.before|thêm một lần trước ờ ờ hai tiếng|O O O O O O AMOUNT AMOUNT

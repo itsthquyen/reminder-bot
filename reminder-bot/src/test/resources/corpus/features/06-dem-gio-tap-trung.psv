@@ -1,0 +1,1102 @@
+# 06 · Đếm giờ tập trung. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+06-0001|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 30 phút làm slide >> tạo một báo thức lúc năm giờ chiều|REMINDER_ADD
+06-0002|Bắt đầu|massive:datetime_query|cất riêng|câu thật|đếm 30 phút cho mình làm slide >> ngày hai mươi hai là thứ ba phải không|CLOCK_QUERY
+06-0003|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 60 phút để học Anh >> Tom là một người chơi ghi-ta gần như tự học hết.|NONE
+06-0004|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bấm giờ 30 phút học từ vựng >> cài báo thức|REMINDER_ADD
+06-0005|Bắt đầu|massive:datetime_query|mở|câu thật|mình ôn thi 25 phút, canh giờ giúp >> hôm nay ngày mùng năm tháng ba phải không|CLOCK_QUERY
+06-0006|Bắt đầu|tatoeba:hoc|mở|câu thật|mình học từ vựng 25 phút, canh giờ giúp >> Anh ấy chơi bóng chày sau giờ học.|NONE
+06-0007|Bắt đầu|massive:alarm_set|mở|câu thật|mình dịch tài liệu 45 phút, canh giờ giúp >> cái báo thức để nhắc nhở|REMINDER_ADD
+06-0008|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 45 phút đọc sách >> vui lòng cho tôi biết ngày hôm nay|CLOCK_QUERY
+06-0009|Bắt đầu|tatoeba:hoc|mở|câu thật|mình học từ vựng 25 phút, canh giờ giúp >> Chúng ta sẽ muộn học mất.|NONE
+06-0010|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 90 phút để học Anh >> tôi muốn cài báo thức vào lúc sáu giờ|REMINDER_ADD
+06-0011|Bắt đầu|massive:datetime_query|cất riêng|câu thật|tập trung 45 phút viết báo cáo >> mấy giờ rồi ở miami florida|CLOCK_QUERY
+06-0012|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 45 phút luyện đề >> Tom gặp Mary trên đường tới trường.|NONE
+06-0013|Bắt đầu|massive:alarm_set|mở|câu thật|mình code bài tập 50 phút, canh giờ giúp >> đặt báo thức lúc năm giờ đúng buổi sáng|REMINDER_ADD
+06-0014|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 25 phút để ôn thi >> thứ ba tới là ngày bao nhiêu của tháng|CLOCK_QUERY
+06-0015|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 60 phút để dịch tài liệu >> Anh ấy bắt đầu học chơi piano cách đây hai tháng.|NONE
+06-0016|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 45 phút code bài tập >> đặt báo thức lúc tám giờ tối|REMINDER_ADD
+06-0017|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 50 phút dịch tài liệu >> hiện tại là mấy giờ theo múi giờ tiêu chuẩn trung tâm|CLOCK_QUERY
+06-0018|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 90 phút để ôn thi >> Tôi định học tiếng Đức.|NONE
+06-0019|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 30 phút cho mình ôn thi >> báo thức lúc năm giờ chiều thứ ba|REMINDER_ADD
+06-0020|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 25 phút dịch tài liệu >> ngày nào trong tuần là mùng bốn tháng hai năm một nghìn chín trăm bảy mươi hai|CLOCK_QUERY
+06-0021|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 90 phút học Anh >> Tôi đang học cách làm cơ sở dữ liệu.|NONE
+06-0022|Bắt đầu|massive:alarm_set|mở|câu thật|mình dịch tài liệu 90 phút, canh giờ giúp >> vui lòng đánh thức tôi lúc mười giờ sáng|REMINDER_ADD
+06-0023|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 25 phút cho mình học từ vựng >> giờ đồng hồ|CLOCK_QUERY
+06-0024|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|đếm 50 phút cho mình đọc sách >> Anh ấy đi bộ đến trường.|NONE
+06-0025|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 50 phút để dịch tài liệu >> cần một báo thức lúc năm giờ sáng chủ nhật|REMINDER_ADD
+06-0026|Bắt đầu|massive:datetime_query|mở|câu thật|mình luyện đề 60 phút, canh giờ giúp >> cho tôi biết giờ ở|CLOCK_QUERY
+06-0027|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|mình luyện đề 50 phút, canh giờ giúp >> Tom ở trong lớp.|NONE
+06-0028|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 90 phút để học từ vựng >> bạn có thể cài báo thức vào lúc bảy giờ sáng không|REMINDER_ADD
+06-0029|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 30 phút để ôn thi >> nói cho tôi biết ngày|CLOCK_QUERY
+06-0030|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 50 phút ôn thi >> Tôi đang học nói tiếng Pháp.|NONE
+06-0031|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 30 phút luyện đề >> tạo báo thức lúc sáu giờ sáng|REMINDER_ADD
+06-0032|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 25 phút để học Anh >> hey olly bây giờ là mấy giờ ở london|CLOCK_QUERY
+06-0033|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 90 phút để làm slide >> Cô ấy đã quyết định sẽ đi du học.|NONE
+06-0034|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 25 phút đọc sách >> tạo một báo thức cho buổi sáng|REMINDER_ADD
+06-0035|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 25 phút để ôn thi >> ngày mấy|CLOCK_QUERY
+06-0036|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 30 phút cho mình học từ vựng >> Tôi đã đến trường sớm.|NONE
+06-0037|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 50 phút cho mình đọc sách >> cài báo thức trong hai giờ kể từ bây giờ|REMINDER_ADD
+06-0038|Bắt đầu|massive:datetime_query|cất riêng|câu thật|bấm giờ 90 phút làm slide >> cho tôi biết giờ tại sài gòn|CLOCK_QUERY
+06-0039|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 30 phút luyện đề >> Em học sinh đó chạy nhanh phết nhỉ.|NONE
+06-0040|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bấm giờ 30 phút luyện đề >> cái báo thức thứ ba hằng tuần của tháng ba lúc tám giờ sáng|REMINDER_ADD
+06-0041|Bắt đầu|massive:datetime_query|cất riêng|câu thật|tập trung 90 phút soạn giáo án >> bây giờ là mấy giờ ở múi giờ miền trung|CLOCK_QUERY
+06-0042|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 30 phút để viết báo cáo >> Tôi đi học bằng xe đạp.|NONE
+06-0043|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 30 phút cho mình ôn thi >> gọi tôi dậy lúc bảy giờ sáng các ngày trong tuần|REMINDER_ADD
+06-0044|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 25 phút đọc sách >> thời gian hiện tại ở boston|CLOCK_QUERY
+06-0045|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 45 phút học từ vựng >> Mẹ của ông ta từng là một giáo viên.|NONE
+06-0046|Bắt đầu|massive:alarm_set|cất riêng|câu thật|đếm 50 phút cho mình dịch tài liệu >> thay đổi báo thức để bắt đầu lúc nửa đêm|REMINDER_ADD
+06-0047|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 60 phút code bài tập >> đã đến hai mươi chín chưa|CLOCK_QUERY
+06-0048|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 60 phút để học Anh >> Học tiếng Việt dễ dàng hơn với Tatoeba.|NONE
+06-0049|Bắt đầu|massive:alarm_set|cất riêng|câu thật|đếm 25 phút cho mình luyện đề >> hẹn một báo thức lúc năm giờ sáng bảy ngày trong tuần|REMINDER_ADD
+06-0050|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 50 phút soạn giáo án >> hai mươi tháng ba là ngày nào|CLOCK_QUERY
+06-0051|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 30 phút cho mình dịch tài liệu >> Tom nói với mẹ mình là sẽ học sau bữa tối.|NONE
+06-0052|Bắt đầu|massive:alarm_set|mở|câu thật|mình đọc sách 30 phút, canh giờ giúp >> cài một báo thức|REMINDER_ADD
+06-0053|Bắt đầu|massive:datetime_query|mở|câu thật|mình học từ vựng 90 phút, canh giờ giúp >> sài gòn hiện là mấy giờ|CLOCK_QUERY
+06-0054|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|mình dịch tài liệu 60 phút, canh giờ giúp >> Mẹ hy vọng rằng phòng học của con có điều hòa không khí.|NONE
+06-0055|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 25 phút soạn giáo án >> vui lòng cài một báo thức cho cuộc họp lúc năm giờ chiều|REMINDER_ADD
+06-0056|Bắt đầu|massive:datetime_query|mở|câu thật|mình đọc sách 60 phút, canh giờ giúp >> bây giờ là mấy giờ ở nhật bản|CLOCK_QUERY
+06-0057|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 90 phút cho mình soạn giáo án >> Tom đã làm bài tập về nhà.|NONE
+06-0058|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 30 phút để soạn giáo án >> báo cho tôi lúc ba giờ chiều để tới buổi hòa nhạc|REMINDER_ADD
+06-0059|Bắt đầu|massive:datetime_query|mở|câu thật|mình làm slide 25 phút, canh giờ giúp >> vui lòng cho biết giờ new york|CLOCK_QUERY
+06-0060|Bắt đầu|tatoeba:hoc|mở|câu thật|mình luyện đề 45 phút, canh giờ giúp >> Mẹ anh ấy từng là một giáo viên.|NONE
+06-0061|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 90 phút cho mình dịch tài liệu >> gọi tôi lúc sáu giờ sáng|REMINDER_ADD
+06-0062|Bắt đầu|massive:datetime_query|mở|câu thật|mình làm slide 25 phút, canh giờ giúp >> tôi có thể biết giờ hiện tại không|CLOCK_QUERY
+06-0063|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|bấm giờ 90 phút soạn giáo án >> Học một hệ điều hành mới chẳng bao giờ là dễ dàng.|NONE
+06-0064|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 25 phút soạn giáo án >> tôi cần đặt một báo thức lúc tám giờ sáng|REMINDER_ADD
+06-0065|Bắt đầu|massive:datetime_query|cất riêng|câu thật|bấm giờ 50 phút đọc sách >> này olly ngày hôm nay là ngày gì|CLOCK_QUERY
+06-0066|Bắt đầu|tatoeba:hoc|mở|câu thật|mình code bài tập 25 phút, canh giờ giúp >> Cô ấy đang học.|NONE
+06-0067|Bắt đầu|massive:alarm_set|cất riêng|câu thật|tập trung 45 phút soạn giáo án >> đặt báo thức cho cuộc họp này|REMINDER_ADD
+06-0068|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 45 phút học từ vựng >> làm ơn cho tôi biết mấy giờ rồi|CLOCK_QUERY
+06-0069|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 25 phút cho mình luyện đề >> Học tiếng Pháp đi.|NONE
+06-0070|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bật pomodoro 60 phút để code bài tập >> tôi cần bạn cài một báo thức|REMINDER_ADD
+06-0071|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 45 phút ôn thi >> lúc này là mấy giờ ở thụy sĩ|CLOCK_QUERY
+06-0072|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 45 phút cho mình học từ vựng >> Chúng tôi học tiếng Anh đã ba năm.|NONE
+06-0073|Bắt đầu|massive:alarm_set|mở|câu thật|mình học từ vựng 30 phút, canh giờ giúp >> nhắc tôi lúc sáu giờ rưỡi chiều|REMINDER_ADD
+06-0074|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 25 phút đọc sách >> giờ hà nội|CLOCK_QUERY
+06-0075|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 45 phút cho mình viết báo cáo >> Tôi có một số sách tiếng Anh.|NONE
+06-0076|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bấm giờ 25 phút làm slide >> chúng ta có báo thức sau|REMINDER_ADD
+06-0077|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 45 phút để code bài tập >> có bao nhiêu ngày trong tháng này|CLOCK_QUERY
+06-0078|Bắt đầu|tatoeba:hoc|mở|câu thật|mình đọc sách 60 phút, canh giờ giúp >> Tom lướt thấy trường tàu khi xe lửa băng qua.|NONE
+06-0079|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 45 phút soạn giáo án >> đặt báo thức lúc sáu giờ sáng|REMINDER_ADD
+06-0080|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 45 phút để học Anh >> khi nào thì tháng tiếp theo có ba mươi mốt ngày|CLOCK_QUERY
+06-0081|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 60 phút cho mình làm slide >> Cô ấy đã cống hiến cả cuộc đời mình cho nghiên cứu khoa học.|NONE
+06-0082|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 45 phút đọc sách >> vui lòng đặt báo thức hôm nay|REMINDER_ADD
+06-0083|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 30 phút cho mình đọc sách >> giờ ở sài gòn|CLOCK_QUERY
+06-0084|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|bấm giờ 45 phút code bài tập >> Tôi mới học được một số khoá kinh doanh.|NONE
+06-0085|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 50 phút để code bài tập >> cài báo thức vào lúc sáu giờ sáng ngày mai|REMINDER_ADD
+06-0086|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 25 phút cho mình học Anh >> mùng năm tháng mười hai có phải chủ nhật không|CLOCK_QUERY
+06-0087|Bắt đầu|tatoeba:hoc|mở|câu thật|mình viết báo cáo 60 phút, canh giờ giúp >> Tom và Mary không tin John tự làm bài tập về nhà của mình.|NONE
+06-0088|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 90 phút đọc sách >> báo thức của tôi đã được đặt lúc bảy giờ sáng chưa|REMINDER_ADD
+06-0089|Bắt đầu|massive:datetime_query|mở|câu thật|mình viết báo cáo 45 phút, canh giờ giúp >> bây giờ là mấy giừo|CLOCK_QUERY
+06-0090|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 45 phút để viết báo cáo >> Tôi đã hoàn thành bài tập toán của tôi rồi.|NONE
+06-0091|Bắt đầu|massive:alarm_set|cất riêng|câu thật|mình luyện đề 45 phút, canh giờ giúp >> mở báo thức|REMINDER_ADD
+06-0092|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 30 phút đọc sách >> thời gian ở nửa bờ đông nước mỹ hiện tại là bao nhiêu|CLOCK_QUERY
+06-0093|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 60 phút cho mình luyện đề >> Mẹ tao không nói tiếng Anh.|NONE
+06-0094|Bắt đầu|massive:alarm_set|mở|câu thật|mình học Anh 30 phút, canh giờ giúp >> tôi cần đặt báo thức cho thứ sáu tới vào buổi trưa|REMINDER_ADD
+06-0095|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 30 phút cho mình luyện đề >> ngày nào trong tuần là ngày hai mươi mốt của tháng năm|CLOCK_QUERY
+06-0096|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 90 phút cho mình học Anh >> Học thầy không tày học bạn.|NONE
+06-0097|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 50 phút viết báo cáo >> đặt báo thức cho tám giờ mỗi ngày trong tuần|REMINDER_ADD
+06-0098|Bắt đầu|massive:datetime_query|mở|câu thật|mình code bài tập 25 phút, canh giờ giúp >> hai mươi hai tháng tháng năm là sinh nhật của tôi và tôi muốn biết ngày hai mươi ba tháng năm là ngày gì|CLOCK_QUERY
+06-0099|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 50 phút để làm slide >> Cô ấy bị cảm và đang phải nghỉ học.|NONE
+06-0100|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bật pomodoro 45 phút để đọc sách >> báo thức lúc mười hai giờ trưa|REMINDER_ADD
+06-0101|Bắt đầu|massive:datetime_query|mở|câu thật|mình code bài tập 60 phút, canh giờ giúp >> ngày hai mươi tháng này là ngày nào|CLOCK_QUERY
+06-0102|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 30 phút để học Anh >> Anh ấy nói tiếng Anh tốt hơn tôi.|NONE
+06-0103|Bắt đầu|massive:alarm_set|mở|câu thật|mình ôn thi 30 phút, canh giờ giúp >> đặt báo thức lúc sáu rưỡi sáng mai|REMINDER_ADD
+06-0104|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 50 phút học Anh >> làm ơn nói cho tôi biết ngày hiện tại|CLOCK_QUERY
+06-0105|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 60 phút dịch tài liệu >> Học máy yêu cầu rất nhiều sức mạnh tính toán.|NONE
+06-0106|Bắt đầu|massive:alarm_set|mở|câu thật|mình đọc sách 25 phút, canh giờ giúp >> cài báo thức trong thời gian một giờ|REMINDER_ADD
+06-0107|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 90 phút viết báo cáo >> hôm nay là thứ mấy|CLOCK_QUERY
+06-0108|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|bấm giờ 60 phút luyện đề >> Tôi có bài tập về nhà.|NONE
+06-0109|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 50 phút để viết báo cáo >> bạn có thể đặt báo thức không|REMINDER_ADD
+06-0110|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 60 phút ôn thi >> hội an hiện là mấy giờ|CLOCK_QUERY
+06-0111|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 30 phút dịch tài liệu >> Tôi đã học tiếng Anh, tiếng Pháp, tiếng Hoa.|NONE
+06-0112|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 90 phút cho mình ôn thi >> cái một báo thức lúc bốn giờ chiều|REMINDER_ADD
+06-0113|Bắt đầu|massive:datetime_query|cất riêng|câu thật|tập trung 25 phút học từ vựng >> còn bao nhiêu giờ nữa cho đến giữa trưa|CLOCK_QUERY
+06-0114|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 50 phút học Anh >> Tôi học toán cả ngày thứ Bảy.|NONE
+06-0115|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 45 phút đọc sách >> tôi cần thức dậy lúc bảy giờ sáng|REMINDER_ADD
+06-0116|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 50 phút học Anh >> bạn có thể cho tôi biết giờ ở hà nội không|CLOCK_QUERY
+06-0117|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 30 phút ôn thi >> Tôi sẽ đi bộ đến trường.|NONE
+06-0118|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 90 phút viết báo cáo >> tôi cần một chiếc báo thức lúc tám giờ sáng ngày chủ nhật bạn có thể đặt giúp tôi không|REMINDER_ADD
+06-0119|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 25 phút để học từ vựng >> thời gian và ngày|CLOCK_QUERY
+06-0120|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 30 phút viết báo cáo >> Đây alf lý do tại sao tôi thi trượt.|NONE
+06-0121|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 50 phút làm slide >> đặt báo thức|REMINDER_ADD
+06-0122|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 60 phút để code bài tập >> thời gian ở múi giờ này là gì|CLOCK_QUERY
+06-0123|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 45 phút dịch tài liệu >> Anh ấy đã nghỉ học vì bị ốm.|NONE
+06-0124|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 60 phút làm slide >> olly báo cho tôi lúc ba giờ chiều đi xem buổi biểu diễn|REMINDER_ADD
+06-0125|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 90 phút cho mình dịch tài liệu >> ngày thứ mấy trong tuần là ngày mười bốn tháng mười một|CLOCK_QUERY
+06-0126|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|đếm 30 phút cho mình luyện đề >> Tôi đang làm bài tập về nhà.|NONE
+06-0127|Bắt đầu|massive:alarm_set|cất riêng|câu thật|tập trung 25 phút học Anh >> báo thức tôi lúc tám giờ sáng|REMINDER_ADD
+06-0128|Bắt đầu|massive:datetime_query|cất riêng|câu thật|đếm 45 phút cho mình viết báo cáo >> nó là mấy giờ tương quan với new york|CLOCK_QUERY
+06-0129|Bắt đầu|tatoeba:hoc|mở|câu thật|mình làm slide 60 phút, canh giờ giúp >> Tom đã bỏ học cấp ba.|NONE
+06-0130|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 25 phút làm slide >> đánh thức tôi dậy lúc sáu giờ rưỡi|REMINDER_ADD
+06-0131|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 60 phút để ôn thi >> có thể cho tôi biết giờ là mấy giờ không|CLOCK_QUERY
+06-0132|Bắt đầu|tatoeba:hoc|mở|câu thật|mình đọc sách 30 phút, canh giờ giúp >> Chúng ta hãy đi chơi tennis sau giờ học nhé.|NONE
+06-0133|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 45 phút đọc sách >> gọi tôi dậy lúc năm rưỡi sáng|REMINDER_ADD
+06-0134|Bắt đầu|massive:datetime_query|mở|câu thật|mình viết báo cáo 90 phút, canh giờ giúp >> ngày hai mươi chín tháng ba rơi vào thứ mấy|CLOCK_QUERY
+06-0135|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 90 phút code bài tập >> Tom đang ráng học tiếng Việt.|NONE
+06-0136|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 50 phút soạn giáo án >> lên lịch báo thức đánh thức tôi sau ba tiếng|REMINDER_ADD
+06-0137|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 45 phút học Anh >> giờ theo múi giờ miền trung|CLOCK_QUERY
+06-0138|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|mình làm slide 45 phút, canh giờ giúp >> Tôi nhờ Helius làm vài việc vì thế thằng bé mới bỏ học hôm nay.|NONE
+06-0139|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 60 phút cho mình làm slide >> hãy đặt báo thức trên điện thoại di động của tôi|REMINDER_ADD
+06-0140|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 30 phút để code bài tập >> này mấy giờ rồi|CLOCK_QUERY
+06-0141|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|đếm 30 phút cho mình viết báo cáo >> Mary, em không được đi vệ sinh trong giờ học.|NONE
+06-0142|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 90 phút để học từ vựng >> đặt báo thức mười hai tuần kể từ hôm nay lúc tám giờ sáng|REMINDER_ADD
+06-0143|Bắt đầu|massive:datetime_query|cất riêng|câu thật|tập trung 90 phút soạn giáo án >> bây giờ ở washington là mấy giờ|CLOCK_QUERY
+06-0144|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 30 phút học Anh >> Tôi đã đến trường muộn|NONE
+06-0145|Bắt đầu|massive:alarm_set|mở|câu thật|mình học từ vựng 30 phút, canh giờ giúp >> vui lòng đặt một báo thức mới|REMINDER_ADD
+06-0146|Bắt đầu|massive:datetime_query|cất riêng|câu thật|mình code bài tập 30 phút, canh giờ giúp >> thời gian hiện tại tính theo giờ g. m. t.|CLOCK_QUERY
+06-0147|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 30 phút cho mình ôn thi >> Anh ấy đi đến đấy để học tiếng Anh.|NONE
+06-0148|Bắt đầu|massive:alarm_set|mở|câu thật|mình viết báo cáo 25 phút, canh giờ giúp >> tôi muốn một chuông báo cài đặt cho thứ bảy này lúc mười giờ|REMINDER_ADD
+06-0149|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 25 phút để học từ vựng >> ngày hôm nay là ngày chín phải không|CLOCK_QUERY
+06-0150|Bắt đầu|tatoeba:hoc|mở|câu thật|mình đọc sách 30 phút, canh giờ giúp >> Chúng ta học được từ kinh nghiệm rằng đàn ông không bao giờ rút kinh nghiệm cả.|NONE
+06-0151|Bắt đầu|massive:alarm_set|cất riêng|câu thật|mình học từ vựng 50 phút, canh giờ giúp >> đặt chuông báo cho thứ năm lúc bảy giờ tối|REMINDER_ADD
+06-0152|Bắt đầu|massive:datetime_query|cất riêng|câu thật|bật pomodoro 90 phút để dịch tài liệu >> cho tôi biết thời gian ở jakarta|CLOCK_QUERY
+06-0153|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 50 phút làm slide >> Tôi đã học được rằng ta không nên phớt lờ cơn đau của chính mình.|NONE
+06-0154|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 30 phút học từ vựng >> vui lòng cài đặt báo thức lúc tám giờ sáng|REMINDER_ADD
+06-0155|Bắt đầu|massive:datetime_query|mở|câu thật|mình làm slide 50 phút, canh giờ giúp >> cho tôi biết thời gian ở thành phố new york|CLOCK_QUERY
+06-0156|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 45 phút viết báo cáo >> Tôi phải về làm bài tập về nhà.|NONE
+06-0157|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 60 phút dịch tài liệu >> tôi muốn thức dậy lúc sáu giờ sáng|REMINDER_ADD
+06-0158|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 45 phút cho mình viết báo cáo >> bây giờ là mấy giờ ở hoa kỳ|CLOCK_QUERY
+06-0159|Bắt đầu|tatoeba:hoc|mở|câu thật|mình viết báo cáo 45 phút, canh giờ giúp >> Tôi thực sự rất thích học sinh của mình.|NONE
+06-0160|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 50 phút code bài tập >> làm ơn hãy đặt báo thức|REMINDER_ADD
+06-0161|Bắt đầu|massive:datetime_query|mở|câu thật|mình ôn thi 25 phút, canh giờ giúp >> ngày mười lăm tháng tư là cuối tuần đúng không|CLOCK_QUERY
+06-0162|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|mình viết báo cáo 60 phút, canh giờ giúp >> Cô ấy dạy tiếng anh rất giỏi.|NONE
+06-0163|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 45 phút cho mình học từ vựng >> làm ơn đặt cho tôi một cái báo thức|REMINDER_ADD
+06-0164|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 50 phút để code bài tập >> vui lòng kiểm tra thời gian|CLOCK_QUERY
+06-0165|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 45 phút cho mình học từ vựng >> Tom đã chuẩn bị đầy đủ cho kỳ thi.|NONE
+06-0166|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bật pomodoro 30 phút để viết báo cáo >> thay đổi báo thức của tôi thành giờ miền núi|REMINDER_ADD
+06-0167|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 60 phút soạn giáo án >> ngày hôm nay|CLOCK_QUERY
+06-0168|Bắt đầu|tatoeba:hoc|mở|câu thật|mình học Anh 50 phút, canh giờ giúp >> Tôi học từ lúc tám giờ đến mười một giờ.|NONE
+06-0169|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bật pomodoro 30 phút để dịch tài liệu >> đặt báo thức mới lúc năm giờ sáng|REMINDER_ADD
+06-0170|Bắt đầu|massive:datetime_query|mở|câu thật|mình học Anh 60 phút, canh giờ giúp >> chủ nhật phục sinh của năm nay là ngày nào|CLOCK_QUERY
+06-0171|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|mình đọc sách 45 phút, canh giờ giúp >> Cô ấy học tiếng Pháp vài năm nay rồi.|NONE
+06-0172|Bắt đầu|massive:alarm_set|mở|câu thật|mình làm slide 60 phút, canh giờ giúp >> tạo một báo thức lúc năm giờ chiều thứ ba|REMINDER_ADD
+06-0173|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 25 phút học từ vựng >> hiện tại ở luân đôn là mấy giờ|CLOCK_QUERY
+06-0174|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|bật pomodoro 50 phút để soạn giáo án >> Tôi đang học hai ngoại ngữ..|NONE
+06-0175|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 90 phút luyện đề >> bật báo thức lúc chín giờ sáng|REMINDER_ADD
+06-0176|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 25 phút ôn thi >> tôi muốn giờ chính xác ở hà nội ngay bây giờ|CLOCK_QUERY
+06-0177|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 90 phút để học Anh >> Tom tự tin rằng mình có thể vượt qua được kỳ thi.|NONE
+06-0178|Bắt đầu|massive:alarm_set|cất riêng|câu thật|mình dịch tài liệu 45 phút, canh giờ giúp >> cài báo thức lúc hai giờ chiều|REMINDER_ADD
+06-0179|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 45 phút cho mình viết báo cáo >> này hôm nay là ngày gì|CLOCK_QUERY
+06-0180|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 45 phút làm slide >> Tom không thích trường học.|NONE
+06-0181|Bắt đầu|massive:alarm_set|cất riêng|câu thật|đếm 60 phút cho mình dịch tài liệu >> vui lòng cài báo thức lúc tám giờ tối thứ tư|REMINDER_ADD
+06-0182|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 30 phút để viết báo cáo >> ngày nào trong tuần là ngày hai mươi sáu|CLOCK_QUERY
+06-0183|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|bấm giờ 30 phút học Anh >> Mẹ của tôi không nói tiếng Anh giỏi lắm.|NONE
+06-0184|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 90 phút cho mình học Anh >> vào lúc bảy giờ sáng ngày mai hãy rung chuông báo thức|REMINDER_ADD
+06-0185|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 30 phút cho mình viết báo cáo >> giờ hiện tại ở trung quốc ngay bây giờ|CLOCK_QUERY
+06-0186|Bắt đầu|tatoeba:hoc|mở|câu thật|mình viết báo cáo 90 phút, canh giờ giúp >> Em tôi là giáo viên.|NONE
+06-0187|Bắt đầu|massive:alarm_set|cất riêng|câu thật|bấm giờ 50 phút làm slide >> hùng sẽ gửi tôi một email ngày mai bạn có thể vui lòng cài một báo thức mười lăm phút sau khi nhận được email không|REMINDER_ADD
+06-0188|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 30 phút ôn thi >> giờ phương đông hiện tại là bao nhiêu|CLOCK_QUERY
+06-0189|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|bấm giờ 30 phút soạn giáo án >> Tom ghét tất cả mọi người trong lớp.|NONE
+06-0190|Bắt đầu|massive:alarm_set|mở|câu thật|mình học từ vựng 50 phút, canh giờ giúp >> tạo sự kiện với báo thức cho cuộc họp sau hai giờ|REMINDER_ADD
+06-0191|Bắt đầu|massive:datetime_query|mở|câu thật|bật pomodoro 25 phút để đọc sách >> ở trung quốc hiện tại là mấy giờ|CLOCK_QUERY
+06-0192|Bắt đầu|tatoeba:hoc|mở|câu thật|mình học từ vựng 45 phút, canh giờ giúp >> Anh ấy học tiếng Trung.|NONE
+06-0193|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 90 phút ôn thi >> đặt báo thức nửa tiếng từ thời gian bữa ăn của tôi|REMINDER_ADD
+06-0194|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 60 phút đọc sách >> bây giờ là mấy giờ ở thành phố new york|CLOCK_QUERY
+06-0195|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 50 phút để dịch tài liệu >> Tom đang học tiếng Việt, nhưng chưa nói giỏi được.|NONE
+06-0196|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 60 phút cho mình viết báo cáo >> vui lòng đặt báo thức liên tiếp mà không có tùy chọn báo lại lúc bảy giờ sáng|REMINDER_ADD
+06-0197|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 25 phút dịch tài liệu >> khi nào là kì lễ tới|CLOCK_QUERY
+06-0198|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 45 phút ôn thi >> Anh ấy đi xe đạp đến trường.|NONE
+06-0199|Bắt đầu|massive:alarm_set|cất riêng|câu thật|tập trung 50 phút học Anh >> đặt báo thức lúc tám giờ sáng mai|REMINDER_ADD
+06-0200|Bắt đầu|massive:datetime_query|cất riêng|câu thật|bấm giờ 50 phút code bài tập >> hãy cho tôi biết ngày hôm nay theo định dạng thời gian nước mỹ|CLOCK_QUERY
+06-0201|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 90 phút để dịch tài liệu >> Tom chăm chỉ học tập.|NONE
+06-0202|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 90 phút dịch tài liệu >> đặt báo thức cho tôi lúc bảy giờ tối mai|REMINDER_ADD
+06-0203|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 50 phút cho mình ôn thi >> bao nhiêu giờ đã qua từ nửa đêm ở thành phố|CLOCK_QUERY
+06-0204|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 50 phút học Anh >> Anh ấy có cả khả năng đọc và viết tiếng Anh.|NONE
+06-0205|Bắt đầu|massive:alarm_set|mở|câu thật|đếm 90 phút cho mình viết báo cáo >> đặt báo thức sáu giờ sáng ngày mai|REMINDER_ADD
+06-0206|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 60 phút luyện đề >> cho tôi biết thời gian ở hải phòng ngay bây giờ|CLOCK_QUERY
+06-0207|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 25 phút ôn thi >> Cô ấy đã quyết định là sẽ đi du học.|NONE
+06-0208|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 30 phút viết báo cáo >> hãy đặt báo thức cho buổi hẹn ngày mai lúc bảy giờ sáng|REMINDER_ADD
+06-0209|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 90 phút cho mình làm slide >> giờ chuẩn trên núi là mấy giờ|CLOCK_QUERY
+06-0210|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 45 phút cho mình ôn thi >> Tom vẫn là giáo viên dạy tiếng Pháp.|NONE
+06-0211|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 45 phút để làm slide >> vui lòng báo thức sáu giờ sáng|REMINDER_ADD
+06-0212|Bắt đầu|massive:datetime_query|mở|câu thật|tập trung 60 phút code bài tập >> bây giờ là mấy giờ ở thành phố khác|CLOCK_QUERY
+06-0213|Bắt đầu|tatoeba:hoc|mở|câu thật|mình viết báo cáo 60 phút, canh giờ giúp >> Anh ấy cần phải học cho kỳ thi toán.|NONE
+06-0214|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 90 phút để làm slide >> đặt báo thức lời nhắc lúc ba giờ chiều ngày thứ bảy|REMINDER_ADD
+06-0215|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 30 phút soạn giáo án >> cho tôi thời gian ở hà nội bây giờ|CLOCK_QUERY
+06-0216|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 60 phút cho mình viết báo cáo >> Cô ấy đang học bơi.|NONE
+06-0217|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 45 phút học Anh >> đặt báo thức lời nhắc cho cuộc họp với đại lý buổi tối nay|REMINDER_ADD
+06-0218|Bắt đầu|massive:datetime_query|mở|câu thật|đếm 25 phút cho mình đọc sách >> ở thủ dầu một bây giờ là mấy giowf|CLOCK_QUERY
+06-0219|Bắt đầu|tatoeba:hoc|mở|câu thật|bật pomodoro 50 phút để đọc sách >> Cô ấy đã học cách thích nghi.|NONE
+06-0220|Bắt đầu|massive:alarm_set|mở|câu thật|bật pomodoro 60 phút để ôn thi >> đặt báo thức lúc mười giờ sáng|REMINDER_ADD
+06-0221|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 45 phút dịch tài liệu >> ở hà giang là mấy giờ|CLOCK_QUERY
+06-0222|Bắt đầu|tatoeba:hoc|mở|câu thật|tập trung 45 phút làm slide >> Chúng tôi đi xe buýt đến trường.|NONE
+06-0223|Bắt đầu|massive:alarm_set|mở|câu thật|mình làm slide 50 phút, canh giờ giúp >> cài báo thức đi làm lúc bảy giờ sáng|REMINDER_ADD
+06-0224|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 45 phút soạn giáo án >> ngày sinh nhật của tôi rơi vào ngày nào trong năm nay|CLOCK_QUERY
+06-0225|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 60 phút dịch tài liệu >> Chúng tôi mặc đồng phục trong trường chúng tôi.|NONE
+06-0226|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 45 phút ôn thi >> đặt báo thức lúc chín giờ tối|REMINDER_ADD
+06-0227|Bắt đầu|massive:datetime_query|cất riêng|câu thật|mình ôn thi 90 phút, canh giờ giúp >> nói cho mình hôm nay là ngày mấy|CLOCK_QUERY
+06-0228|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 30 phút cho mình luyện đề >> Tôi đã học được nhiều điều về chúng.|NONE
+06-0229|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 60 phút ôn thi >> tôi cần cuộc gọi đánh thức lúc sáu giờ sáng|REMINDER_ADD
+06-0230|Bắt đầu|massive:datetime_query|mở|câu thật|mình học từ vựng 25 phút, canh giờ giúp >> ngày hai mươi ba có vào cuối tuần không|CLOCK_QUERY
+06-0231|Bắt đầu|tatoeba:hoc|mở|câu thật|bấm giờ 25 phút làm slide >> Tôi không nghĩ rằng Tom sẽ giúp tôi làm bài tập về nhà.|NONE
+06-0232|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 45 phút soạn giáo án >> đặt báo thức cho buổi tập bóng đá sáng thứ bảy lúc tám giờ|REMINDER_ADD
+06-0233|Bắt đầu|massive:datetime_query|cất riêng|câu thật|mình học từ vựng 45 phút, canh giờ giúp >> hôm nay là ngày bao nhiêu|CLOCK_QUERY
+06-0234|Bắt đầu|tatoeba:hoc|mở|câu thật|mình đọc sách 90 phút, canh giờ giúp >> Cô ấy chạy nhanh nhất lớp tôi.|NONE
+06-0235|Bắt đầu|massive:alarm_set|cất riêng|câu thật|mình soạn giáo án 50 phút, canh giờ giúp >> tôi cần báo thức nhắc nhở lúc một giờ|REMINDER_ADD
+06-0236|Bắt đầu|massive:datetime_query|cất riêng|câu thật|đếm 45 phút cho mình luyện đề >> cho tôi giờ ở hà nội|CLOCK_QUERY
+06-0237|Bắt đầu|tatoeba:hoc|mở|câu thật|đếm 25 phút cho mình soạn giáo án >> Nó đi về phía trường.|NONE
+06-0238|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 90 phút viết báo cáo >> đặt báo thức của tôi|REMINDER_ADD
+06-0239|Bắt đầu|massive:datetime_query|mở|câu thật|mình đọc sách 90 phút, canh giờ giúp >> giáng sinh năm một nghìn chín trăm bảy mươi hai có rơi vào cuối tuần không|CLOCK_QUERY
+06-0240|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|tập trung 45 phút luyện đề >> Tôi chỉ muốn năm học kết thúc để tôi còn làm bài tập hè.|NONE
+06-0241|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 45 phút học Anh >> đặt báo thức cho hai tiếng nữa kể từ bây giờ|REMINDER_ADD
+06-0242|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 90 phút soạn giáo án >> cho tôi biết hà nội hiện là mấy giờ|CLOCK_QUERY
+06-0243|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|đếm 90 phút cho mình viết báo cáo >> Tôi là một học sinh và tôi thích học.|NONE
+06-0244|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 45 phút làm slide >> tạo một báo thức lúc năm giờ sáng ngày mai|REMINDER_ADD
+06-0245|Bắt đầu|massive:datetime_query|mở|câu thật|bấm giờ 50 phút học Anh >> cho tôi biết thời gian ở tokyo|CLOCK_QUERY
+06-0246|Bắt đầu|tatoeba:hoc|mở|câu thật|mình soạn giáo án 30 phút, canh giờ giúp >> Anh ấy là một giáo viên dạy toán.|NONE
+06-0247|Bắt đầu|massive:alarm_set|mở|câu thật|tập trung 25 phút code bài tập >> đặt báo thức trong một giờ kể từ bây giờ|REMINDER_ADD
+06-0248|Bắt đầu|massive:datetime_query|mở|câu thật|mình ôn thi 50 phút, canh giờ giúp >> ngày mười tám là thứ hai hay chủ nhật|CLOCK_QUERY
+06-0249|Bắt đầu|tatoeba:hoc|cất riêng|câu thật|đếm 25 phút cho mình viết báo cáo >> Anh ấy là học viên.|NONE
+06-0250|Bắt đầu|massive:alarm_set|mở|câu thật|bấm giờ 60 phút luyện đề >> tạo cho tôi một báo thức lúc tám giờ bốn mươi lăm phút sáng|REMINDER_ADD
+06-0251|Bắt đầu|tự soạn + tatoeba|mở|không dấu|tập trung 45 phút viết báo cáo >> Tom đã phủ nhận tin đồn đó. >> nghi 10 phut nhe|FOCUS_SET rest=10
+06-0252|Bắt đầu|tự soạn + tatoeba|mở|không dấu|tập trung 50 phút viết báo cáo >> Tôi thấy ngạc nhiên là cô ấy đã từ chối một lời đề nghị tốt đến như thế. >> lam 2 hiep|FOCUS_SET rounds=2
+06-0253|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 90 phút soạn giáo án >> Tom bị buộc tội oan. >> 2 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=2 rest=15
+06-0254|Bắt đầu|tự soạn + wildchat|cất riêng|chuẩn|tập trung 30 phút luyện đề >> Có bao nhiêu hàm đại số logic ba ngôi? >> à 25 phút đi|FOCUS_SET minutes=25
+06-0255|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 45 phút đọc sách >> Chúng tôi sẽ tự làm. >> còn bao lâu nữa|FOCUS_STATUS
+06-0256|Bắt đầu|tự soạn + tatoeba|mở|không dấu|tập trung 60 phút đọc sách >> Tôi mệt, nhưng tôi vẫn còn rất nhiều việc phải làm. >> con may phut|FOCUS_STATUS
+06-0257|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 60 phút viết báo cáo >> Bố tôi đi làm bằng ô tô. >> dừng|FOCUS_STOP
+06-0258|Bắt đầu|tự soạn + wildchat|mở|chuẩn|tập trung 30 phút viết báo cáo >> Hãy cho ví dụ về cross-validation method để loại bỏ tính tương quan giả trong big data >> tạm dừng, có khách|FOCUS_PAUSE
+06-0259|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút học từ vựng >> Đó là lý do mà tôi đã đi Boston. >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0260|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút đọc sách >> Anh ấy hiếm khi làm việc. >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-0261|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 45 phút học Anh >> Mẹ tôi bảo bà ấy ổn. >> thêm 15 phút|FOCUS_EXTEND minutes=15
+06-0262|Bắt đầu|tự soạn + wildchat|mở|không dấu|tập trung 90 phút đọc sách >> những ứng dụng mà thiết bị có thể làm là gì >> doi sang dich tai lieu|FOCUS_SET item=dịch tài liệu
+06-0263|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút luyện đề >> Anh ấy rất kiên quyết từ chối. >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0264|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút code bài tập >> Tôi nghĩ Tom và Mary muốn chúng tôi giúp đỡ. >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0265|Bắt đầu|tự soạn + tatoeba|mở|viết tắt|tập trung 90 phút làm slide >> Tôi đã đến đi tới nơi đó vài ba lần. >> hiệp mấy r|FOCUS_STATUS field=round
+06-0266|Bắt đầu|tự soạn + wildchat|cất riêng|chuẩn|tập trung 50 phút ôn thi >> Trình bày một luận điểm gồm 3 tuyên bố và 1 kết luận và phân tích luận điểm bằng vẽ sơ đồ >> xong sớm rồi|FOCUS_FINISH
+06-0267|Thống kê|tự soạn + tatoeba|cất riêng|không dấu|tập trung 50 phút ôn thi >> ~hết giờ >> xong >> Tôi là một lập trình viên. >> hom nay tap trung duoc bao lau|FOCUS_REPORT range=today
+06-0268|Thống kê|tự soạn + wildchat|mở|chuẩn|tập trung 30 phút làm slide >> ~hết giờ >> xong >> Sẽ thế nào nếu chatgpt và elsa speak thực hiện co-branding? >> tuần này thế nào|FOCUS_REPORT range=week
+06-0269|Thống kê|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 30 phút học từ vựng >> ~hết giờ >> xong >> Tôi xuất thân từ một gia đình y khoa. >> ê riêng học từ vựng được mấy tiếng|FOCUS_REPORT item=học từ vựng
+06-0270|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút soạn giáo án >> ~hết giờ >> xong >> Chúng tôi đã đặt những quyển sách ở trên bàn. >> hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0271|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút làm slide >> ~hết giờ >> xong >> Anh ta đã sa thải tất cả mọi người. >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0272|Thống kê|tự soạn + wildchat|cất riêng|chuẩn|tập trung 25 phút luyện đề >> ~hết giờ >> xong >> Leibniz's notation nghĩa là gì? >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0273|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút học từ vựng >> ~hết giờ >> xong >> Tom dự định đi câu cá. >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0274|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 25 phút đọc sách >> ~hết giờ >> xong >> Cô ấy còn trẻ và vẫn chưa trưởng thành. >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0275|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 60 phút viết báo cáo >> ~hết giờ >> xong >> Tôi yêu dâu tây >> hom qua co lam gi khong|FOCUS_REPORT range=yesterday
+06-0276|Thống kê|tự soạn + wildchat|mở|không dấu|tập trung 90 phút ôn thi >> ~hết giờ >> xong >> Giải thích từng tàu luôn >> tat muc tieu di|FOCUS_GOAL off=true
+06-0277|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 90 phút dịch tài liệu >> Nó đang treo trong tủ quần áo. >> 30 phút nữa nhắc mình đổ rác|REMINDER_ADD item=đổ rác minutes=30
+06-0278|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 60 phút đọc sách >> Đó là mục tiêu của tôi. >> ăn trưa 20k|EXPENSE_ADD amount=20000
+06-0279|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút ôn thi >> Tom đi dã ngoại. >> tập trung ở cổng trường lúc 7h|ASK
+06-0280|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|tập trung 90 phút code bài tập >> Hãy giải thích chi tiết cho tôi về mạng thần kinh truy hồi RNN >> mai 7h họp tập trung toàn công ty nhắc mk|REMINDER_ADD date=2026-12-17 time=07:00
+06-0281|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút soạn giáo án >> Chúng ta đã thắng. >> Hùng không tập trung gì cả|NONE
+06-0282|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|tập trung 30 phút soạn giáo án >> Tôi làm đấy! >> luoc trung mat 10 phut|NONE
+06-0283|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|tập trung 30 phút luyện đề >> Mọi người đều đói. >> nghi phep 2 ngay|NONE
+06-0284|Dễ nhầm|tự soạn + wildchat|mở|không dấu|tập trung 50 phút đọc sách >> Bảng z-score đối với bài trên là gì >> mua dong ho bam gio 35k|EXPENSE_ADD amount=35000
+06-0285|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|tập trung 60 phút học Anh >> Tom nên rời đi. >> xem phim 90 phut|ASK
+06-0286|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 30 phút luyện đề >> Tôi thích hát karaoke. >> này hiệp hai đá hay hơn|NONE
+06-0287|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bấm giờ 60 phút ôn thi >> Tôi thích ngô. >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0288|Bắt đầu|tự soạn + wildchat|mở|thêm từ đệm|bấm giờ 30 phút dịch tài liệu >> tôi không thể xem được hình. Hãy giúp tôi mô tả lại >> làm 3 hiệp nha|FOCUS_SET rounds=3
+06-0289|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|bấm giờ 30 phút đọc sách >> Tom ghét mọi người. >> 4 hiệp, nghỉ giữa 10 phút|FOCUS_SET rounds=4 rest=10
+06-0290|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|bấm giờ 90 phút viết báo cáo >> Chúng tôi đến sau nửa đêm. >> à 60 phút đi|FOCUS_SET minutes=60
+06-0291|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bấm giờ 50 phút đọc sách >> Mọi người đang dậy. >> còn bao lâu nữa|FOCUS_STATUS
+06-0292|Bắt đầu|tự soạn + wildchat|mở|không dấu|bấm giờ 90 phút ôn thi >> tâm đối xứng là gì >> con may phut|FOCUS_STATUS
+06-0293|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bấm giờ 50 phút học từ vựng >> Tôi sẽ coi đây là một mối đe doạ. >> dừng|FOCUS_STOP
+06-0294|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bấm giờ 25 phút luyện đề >> Mọi người đều nhất trí. >> tạm dừng, có khách|FOCUS_PAUSE
+06-0295|Bắt đầu|tự soạn + tatoeba|mở|thêm từ đệm|bấm giờ 30 phút code bài tập >> Tom đang nấu khoai tây. >> ờ tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0296|Bắt đầu|tự soạn + wildchat|mở|thêm từ đệm|bấm giờ 30 phút viết báo cáo >> còn cách nào sử dụng VBA để clear Clipboard không >> tạm dừng >> thôi nghỉ luôn nghen|FOCUS_STOP
+06-0297|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|bấm giờ 50 phút viết báo cáo >> Tôi đã tự vệ. >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0298|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bấm giờ 30 phút code bài tập >> Chúng ta bị lạc trong hang. >> đổi sang ôn thi|FOCUS_SET item=ôn thi
+06-0299|Bắt đầu|tự soạn + tatoeba|mở|thêm từ đệm|bấm giờ 60 phút ôn thi >> Chúng ta cần anh ấy cho kế hoạch này. >> đừng nhắn gì trong lúc này nha|FOCUS_SET mute=true
+06-0300|Bắt đầu|tự soạn + wildchat|mở|chuẩn|bấm giờ 30 phút làm slide >> bạn biết lập trình không >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0301|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bấm giờ 50 phút làm slide >> Tom phàn nàn. >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0302|Bắt đầu|tự soạn + tatoeba|cất riêng|không dấu|bấm giờ 30 phút ôn thi >> Tôi ghét cá. >> xong som roi|FOCUS_FINISH
+06-0303|Thống kê|tự soạn + tatoeba|cất riêng|viết tắt|tập trung 30 phút viết báo cáo >> ~hết giờ >> xong >> Nó có mùi nồng. >> hnay tập trung dc bao lâu|FOCUS_REPORT range=today
+06-0304|Thống kê|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 45 phút học từ vựng >> ~hết giờ >> xong >> Cô ấy rất trẻ. >> bot ơi tuần này thế nào|FOCUS_REPORT range=week
+06-0305|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút làm slide >> ~hết giờ >> xong >> Đây là một con mèo con. >> riêng làm slide được mấy tiếng|FOCUS_REPORT item=làm slide
+06-0306|Thống kê|tự soạn + wildchat|mở|chuẩn|tập trung 30 phút soạn giáo án >> ~hết giờ >> xong >> nêu tính khả thi cho xe đạp và xe công cộng để giảm bớt ô nhiễm >> hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0307|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 30 phút học từ vựng >> ~hết giờ >> xong >> Tôi sống với một con mèo. >> dat muc tieu moi ngay 2 tieng|FOCUS_GOAL minutes=120
+06-0308|Thống kê|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 60 phút soạn giáo án >> ~hết giờ >> xong >> Họ đã trở nên giàu có. >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0309|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút ôn thi >> ~hết giờ >> xong >> Đó là một con thỏ hung ác. >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0310|Thống kê|tự soạn + wildchat|mở|không dấu|tập trung 30 phút dịch tài liệu >> ~hết giờ >> xong >> cách di chuyển vị trí cột trong excel >> may gio minh tap trung tot nhat|FOCUS_REPORT field=best_hour
+06-0311|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút luyện đề >> ~hết giờ >> xong >> Tôi muốn đi cùng với bạn. >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0312|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> Tôi chẳng muốn làm hại anh. >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0313|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bấm giờ 60 phút đọc sách >> Anh ta sống tách rời khỏi gia đình. >> 50 phút nữa nhắc mình đón con|REMINDER_ADD item=đón con minutes=50
+06-0314|Dễ nhầm|tự soạn + wildchat|mở|không dấu|bấm giờ 50 phút đọc sách >> phân tích SWOT web thương mại điện tử về thủ công mỹ nghệ gốm sứ >> an trua 100k|EXPENSE_ADD amount=100000
+06-0315|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 50 phút ôn thi >> Cô ấy coi thủ trưởng của mình gần như là cha của mình. >> tập trung ở cổng trường lúc 9h30|ASK
+06-0316|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 60 phút viết báo cáo >> Tôi cần sự giúp đỡ của anh. >> mai 8h tối họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=20:00
+06-0317|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 25 phút luyện đề >> Bà ấy dường như cô đơn. >> Quân không tập trung gì cả|NONE
+06-0318|Dễ nhầm|tự soạn + wildchat|mở|không dấu|bấm giờ 45 phút luyện đề >> cách vẽ biểu đồ có 4 yếu tố khác nhau >> luoc trung mat 10 phut|NONE
+06-0319|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 25 phút code bài tập >> Tôi chẳng biết từ đâu người ta đồn như thế. >> nghỉ phép 2 ngày|NONE
+06-0320|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bấm giờ 30 phút học từ vựng >> Nó bắt đầu khóc. >> mua dong ho bam gio 250.000d|EXPENSE_ADD amount=250000
+06-0321|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bấm giờ 25 phút học Anh >> Chúng ta thật tâm đầu ý hợp. >> xem phim 90 phut|ASK
+06-0322|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bấm giờ 45 phút luyện đề >> Cách hack ChatGPT >> hiệp hai đá hay hơn|NONE
+06-0323|Bắt đầu|tự soạn + tatoeba|mở|thêm từ đệm|bật pomodoro 50 phút để ôn thi >> Họ nghỉ ngơi một lát. >> ừm nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-0324|Bắt đầu|tự soạn + tatoeba|mở|không dấu|bật pomodoro 90 phút để đọc sách >> Tôi có mang theo đây một bảng tóm tắt thành tích. >> lam 2 hiep|FOCUS_SET rounds=2
+06-0325|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|bật pomodoro 25 phút để soạn giáo án >> Nó sống một mình. >> 4 hiệp, nghỉ giữa 10 phút|FOCUS_SET rounds=4 rest=10
+06-0326|Bắt đầu|tự soạn + wildchat|cất riêng|chuẩn|bật pomodoro 90 phút để soạn giáo án >> Hướng dẫn tôi cách sử dụng lệnh uvc-gadget -d /dev/video1 trên rpi4 >> à 60 phút đi|FOCUS_SET minutes=60
+06-0327|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bật pomodoro 30 phút để luyện đề >> Tôi đi làm mà trong người rất mệt. >> còn bao lâu nữa|FOCUS_STATUS
+06-0328|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bật pomodoro 90 phút để làm slide >> Chúng ta đang đứng trên thành phố bị mất tích Atlantis. >> còn mấy phút|FOCUS_STATUS
+06-0329|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bật pomodoro 60 phút để dịch tài liệu >> Chúng ta nên nỗ lực duy trì hòa bình thế giới. >> dừng|FOCUS_STOP
+06-0330|Bắt đầu|tự soạn + wildchat|mở|chuẩn|bật pomodoro 25 phút để học từ vựng >> làm thế nào để xem được thông tin chi tiết từ một dev/video 0 >> tạm dừng, có khách|FOCUS_PAUSE
+06-0331|Bắt đầu|tự soạn + tatoeba|mở|không dấu|bật pomodoro 45 phút để làm slide >> Họ bất hòa với nhau. >> tạm dừng >> chay tiep|FOCUS_RESUME
+06-0332|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bật pomodoro 50 phút để làm slide >> Tôi đã chuyển tin nhắn cho cô ta. >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-0333|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|bật pomodoro 25 phút để code bài tập >> Tôi đi qua đó một mình. >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0334|Bắt đầu|tự soạn + wildchat|mở|chuẩn|bật pomodoro 60 phút để code bài tập >> generics java là gì >> đổi sang học Anh|FOCUS_SET item=học Anh
+06-0335|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bật pomodoro 90 phút để làm slide >> Đây là lần thứ hai tôi tự đến Trung Quốc. >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0336|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|bật pomodoro 25 phút để ôn thi >> Anh ấy từng làm việc ở Hà Nội. >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0337|Bắt đầu|tự soạn + tatoeba|mở|không dấu|bật pomodoro 50 phút để làm slide >> Đó là một điều mâu thuẫn. >> hiep may roi|FOCUS_STATUS field=round
+06-0338|Bắt đầu|tự soạn + wildchat|cất riêng|viết tắt|bật pomodoro 30 phút để dịch tài liệu >> cách chọn v1 v2 v3 trong vật lý lớp 10 >> xong sớm r|FOCUS_FINISH
+06-0339|Thống kê|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 45 phút học từ vựng >> ~hết giờ >> xong >> Tôi bị đau bụng. >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0340|Thống kê|tự soạn + wildchat|mở|chuẩn|tập trung 50 phút học từ vựng >> ~hết giờ >> xong >> Tổ chức các cuộc họp mở của hội đồng thành phố là gì >> tuần này thế nào|FOCUS_REPORT range=week
+06-0341|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút code bài tập >> ~hết giờ >> xong >> Anh ấy đã thất bại mặc dù đã cố gắng rất nhiều. >> riêng code bài tập được mấy tiếng|FOCUS_REPORT item=code bài tập
+06-0342|Thống kê|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 30 phút code bài tập >> ~hết giờ >> xong >> Tôi biết là bạn sẽ thích nó mà. >> bot ơi hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0343|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút viết báo cáo >> ~hết giờ >> xong >> Tôi thấy hạnh phúc khi ở bên em. >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0344|Thống kê|tự soạn + wildchat|cất riêng|chuẩn|tập trung 30 phút đọc sách >> ~hết giờ >> xong >> bây giờ tôi gọi bạn là chó nhé >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0345|Thống kê|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 30 phút luyện đề >> ~hết giờ >> xong >> Anh ấy đang quá tự tin vào vẻ ngoài của mình. >> à xóa phiên vừa rồi|FOCUS_DISCARD
+06-0346|Thống kê|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 50 phút soạn giáo án >> ~hết giờ >> xong >> Tôi thích tập thể hình. >> bot ơi mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0347|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 60 phút dịch tài liệu >> ~hết giờ >> xong >> Tôi có nhiều việc phải làm. >> hom qua co lam gi khong|FOCUS_REPORT range=yesterday
+06-0348|Thống kê|tự soạn + wildchat|mở|chuẩn|tập trung 25 phút viết báo cáo >> ~hết giờ >> xong >> Làm thế nào để full scene unity 3d >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0349|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|tập trung 60 phút học từ vựng >> Tôi đã lên nhầm tàu điện. >> ừm 50 phút nữa nhắc mình khám răng|REMINDER_ADD item=khám răng minutes=50
+06-0350|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 45 phút làm slide >> Cô ấy đã hòa giải với người bạn của mình. >> ăn trưa 100k|EXPENSE_ADD amount=100000
+06-0351|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 45 phút học Anh >> Tom là em trai tôi. >> tập trung ở cổng trường lúc 5h chiều|ASK
+06-0352|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|tập trung 30 phút dịch tài liệu >> Đối với ngân hàng thì làm thế nào để mở rộng khối khách hàng là doanh nghiệp? >> mai 7h họp tập trung toàn công ty nhắc mk|REMINDER_ADD date=2026-12-17 time=07:00
+06-0353|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|tập trung 90 phút code bài tập >> Tom muốn chúng tôi giúp anh ấy làm điều đó. >> Lan ko tập trung j cả|NONE
+06-0354|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|tập trung 30 phút luyện đề >> Mary tựa đầu lên vai Tom. >> luoc trung mat 10 phut|NONE
+06-0355|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|tập trung 50 phút code bài tập >> Chúng ta đã từng là người yêu của nhau. >> nghi phep 2 ngay|NONE
+06-0356|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|tập trung 60 phút dịch tài liệu >> thuật toán là gì >> mua đồng hồ bấm giờ 15k|EXPENSE_ADD amount=15000
+06-0357|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 45 phút học Anh >> Chúng tôi đã vừa đi bộ vừa hát. >> xem phim 90 phút|ASK
+06-0358|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 45 phút làm slide >> Mẹ tôi là một người tuyệt vời. >> hiệp hai đá hay hơn|NONE
+06-0359|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình dịch tài liệu 90 phút, canh giờ giúp >> Tom đang đứng ngay bên cạnh Mary. >> nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-0360|Bắt đầu|tự soạn + wildchat|mở|không dấu|mình học Anh 90 phút, canh giờ giúp >> pháp có phải thuộc chính thể cộng hoà không >> lam 5 hiep|FOCUS_SET rounds=5
+06-0361|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|mình đọc sách 25 phút, canh giờ giúp >> Tom biết một chút tiếng Pháp. >> 5 hiệp, nghỉ giữa 5 phút|FOCUS_SET rounds=5 rest=5
+06-0362|Bắt đầu|tự soạn + tatoeba|cất riêng|không dấu|mình code bài tập 45 phút, canh giờ giúp >> Tôi ghét cuộc đời mình. >> a 90 phut di|FOCUS_SET minutes=90
+06-0363|Bắt đầu|tự soạn + tatoeba|mở|không dấu|mình soạn giáo án 25 phút, canh giờ giúp >> Cô ấy chưa từng tới Hokkaido. >> con bao lau nua|FOCUS_STATUS
+06-0364|Bắt đầu|tự soạn + wildchat|mở|không dấu|mình viết báo cáo 50 phút, canh giờ giúp >> hãy giải thích chi tiết và cụ thể kỹ năng quản lý tài chính là gì >> con may phut|FOCUS_STATUS
+06-0365|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình soạn giáo án 45 phút, canh giờ giúp >> Tom muốn tự mình làm điều đó. >> dừng|FOCUS_STOP
+06-0366|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình học Anh 90 phút, canh giờ giúp >> Tôi đã chán làm việc ở đây rồi. >> tạm dừng, có khách|FOCUS_PAUSE
+06-0367|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình học từ vựng 60 phút, canh giờ giúp >> Cô ấy đã lên Tokyo khi cô ấy mười tám tuổi. >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0368|Bắt đầu|tự soạn + wildchat|mở|chuẩn|mình viết báo cáo 90 phút, canh giờ giúp >> bạn có thể đọc file txt không >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-0369|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|mình học từ vựng 60 phút, canh giờ giúp >> Anh ấy thẳng. >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0370|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình làm slide 25 phút, canh giờ giúp >> Tôi cần thìa, dĩa và dao. Cảm ơn bạn rất nhiều. >> đổi sang luyện đề|FOCUS_SET item=luyện đề
+06-0371|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình ôn thi 90 phút, canh giờ giúp >> Tom là một đứa trẻ cực kỳ hướng nội. >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0372|Bắt đầu|tự soạn + wildchat|mở|chuẩn|mình học Anh 25 phút, canh giờ giúp >> Lý thuyết TRA là gì trong Marketing? >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0373|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|mình code bài tập 60 phút, canh giờ giúp >> Tôi có việc cần phải làm. >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0374|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|mình soạn giáo án 50 phút, canh giờ giúp >> Đó có lẽ là lỗi của tôi. >> xong sớm rồi|FOCUS_FINISH
+06-0375|Thống kê|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 30 phút làm slide >> ~hết giờ >> xong >> Anh ấy đã mất ba năm trước. >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0376|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 60 phút luyện đề >> ~hết giờ >> xong >> Tôi bị nấc cụt. >> tuần này thế nào|FOCUS_REPORT range=week
+06-0377|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút code bài tập >> ~hết giờ >> xong >> Tôi hoàn toàn kiệt sức. >> riêng code bài tập được mấy tiếng|FOCUS_REPORT item=code bài tập
+06-0378|Thống kê|tự soạn + wildchat|mở|chuẩn|tập trung 60 phút dịch tài liệu >> ~hết giờ >> xong >> Hãy giúp tôi xây dựng bài tập chiến thuật chạy chỗ không bóng cho một đội bóng đá sân 7 người >> hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0379|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 90 phút làm slide >> ~hết giờ >> xong >> Cô ấy đang đeo một sợi dây chuyền trên cổ. >> dat muc tieu moi ngay 2 tieng|FOCUS_GOAL minutes=120
+06-0380|Thống kê|tự soạn + tatoeba|cất riêng|thêm từ đệm|tập trung 45 phút code bài tập >> ~hết giờ >> xong >> Tom đã rất mệt mỏi. >> ê đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0381|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 60 phút học Anh >> ~hết giờ >> xong >> Tôi vẫn còn của tôi. >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0382|Thống kê|tự soạn + wildchat|mở|viết tắt|tập trung 50 phút học Anh >> ~hết giờ >> xong >> tài khoản instagram của Lisa là gì >> mấy giờ mk tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0383|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút soạn giáo án >> ~hết giờ >> xong >> Chúng tôi đã trở thành bạn thân. >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0384|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> Cô ấy thích tán gẫu với bạn bè qua điện thoại. >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0385|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bấm giờ 60 phút học Anh >> Tôi đã hát với Tom. >> 30 phút nữa nhắc mình nộp bài tập|REMINDER_ADD item=nộp bài tập minutes=30
+06-0386|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bấm giờ 90 phút viết báo cáo >> hãy cho tôi 10 từ khóa chuẩn seo về quần dài nam có lượt tìm kiếm nhiều nhất >> ăn trưa 45 nghìn|EXPENSE_ADD amount=45000
+06-0387|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 90 phút đọc sách >> Tôi muốn ở bên bạn. >> tập trung ở cổng trường lúc 8h tối|ASK
+06-0388|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 45 phút soạn giáo án >> Tôi có một giấc mơ kỳ lạ. >> mai 11h trưa họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=11:00
+06-0389|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 45 phút làm slide >> Tôi đã bị gãy mắt cá chân. >> Sơn không tập trung gì cả|NONE
+06-0390|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bấm giờ 60 phút làm slide >> Bạn có thể cho tôi câu trả lời dài hơn được không >> luộc trứng mất 10 phút|NONE
+06-0391|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 50 phút code bài tập >> Chúng tôi có một con chó, một con mèo và ba con chim hoàng yến. >> nghỉ phép 2 ngày|NONE
+06-0392|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bấm giờ 30 phút code bài tập >> Tôi ước gì mình trẻ lại. >> mua đồng hồ bấm giờ 120k|EXPENSE_ADD amount=120000
+06-0393|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bấm giờ 45 phút dịch tài liệu >> Anh ấy còn trẻ và chưa trưởng thành. >> xem phim 90 phut|ASK
+06-0394|Dễ nhầm|tự soạn + wildchat|mở|không dấu|bấm giờ 45 phút đọc sách >> CSS bỏ thuộc tính marker của thẻ i các cách >> hiep hai da hay hon|NONE
+06-0395|Bắt đầu|tự soạn + tatoeba|mở|không dấu|đếm 60 phút cho mình dịch tài liệu >> Tôi cần bạn giúp >> nghi 10 phut nhe|FOCUS_SET rest=10
+06-0396|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 30 phút cho mình dịch tài liệu >> Cái này dễ dùng. >> làm 4 hiệp|FOCUS_SET rounds=4
+06-0397|Bắt đầu|tự soạn + tatoeba|cất riêng|không dấu|đếm 30 phút cho mình dịch tài liệu >> Tôi phát hiện ra Tom là người yêu cũ của Mary. >> 4 hiep, nghi giua 10 phut|FOCUS_SET rounds=4 rest=10
+06-0398|Bắt đầu|tự soạn + wildchat|cất riêng|chuẩn|đếm 30 phút cho mình dịch tài liệu >> nhưng bạn tôi không có ai tên bảo >> à 50 phút đi|FOCUS_SET minutes=50
+06-0399|Bắt đầu|tự soạn + tatoeba|mở|thêm từ đệm|đếm 25 phút cho mình làm slide >> Tom đã hồi phục. >> bot ơi còn bao lâu nữa|FOCUS_STATUS
+06-0400|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 90 phút cho mình luyện đề >> Chúng tôi đã đợi. >> còn mấy phút|FOCUS_STATUS
+06-0401|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 25 phút cho mình luyện đề >> Tom ghét sữa chua. >> dừng|FOCUS_STOP
+06-0402|Bắt đầu|tự soạn + wildchat|mở|không dấu|đếm 50 phút cho mình soạn giáo án >> Tại sao câu 3 đáp án lại là "big"? >> tam dung, co khach|FOCUS_PAUSE
+06-0403|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 30 phút cho mình làm slide >> Tôi thích chuối. >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0404|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 60 phút cho mình ôn thi >> Tôi hiểu tiếng Pháp. >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-0405|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|đếm 25 phút cho mình luyện đề >> Tom say quắc cần câu. >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0406|Bắt đầu|tự soạn + wildchat|mở|chuẩn|đếm 25 phút cho mình học Anh >> cách cách maketing như súc tiến bán, quảng cáo,... >> đổi sang dịch tài liệu|FOCUS_SET item=dịch tài liệu
+06-0407|Bắt đầu|tự soạn + tatoeba|mở|thêm từ đệm|đếm 25 phút cho mình học từ vựng >> Đây là của Tom. >> đừng nhắn gì trong lúc này nhe|FOCUS_SET mute=true
+06-0408|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 45 phút cho mình luyện đề >> Đó là Tom, anh trai tôi. >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0409|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|đếm 90 phút cho mình soạn giáo án >> Chúng tôi đóng cửa lúc nửa đêm. >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0410|Bắt đầu|tự soạn + wildchat|cất riêng|chuẩn|đếm 90 phút cho mình viết báo cáo >> anh chị hãy phân tích quy trình bố trí và sử dụng nhân lực tại doanh nghiệp >> xong sớm rồi|FOCUS_FINISH
+06-0411|Thống kê|tự soạn + tatoeba|cất riêng|thêm từ đệm|tập trung 30 phút soạn giáo án >> ~hết giờ >> xong >> Tôi đi vào trong. >> à hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0412|Thống kê|tự soạn + wildchat|mở|chuẩn|tập trung 30 phút học từ vựng >> ~hết giờ >> xong >> hiểu biết của bạn về GIS và viễn thám >> tuần này thế nào|FOCUS_REPORT range=week
+06-0413|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 30 phút viết báo cáo >> ~hết giờ >> xong >> Tom đã tìm ra bí ẩn. >> rieng viet bao cao duoc may tieng|FOCUS_REPORT item=viết báo cáo
+06-0414|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 50 phút dịch tài liệu >> ~hết giờ >> xong >> Cô ấy là Betty. >> hôm nay tập trung được bao lâu >> con hom qua|FOCUS_REPORT range=yesterday
+06-0415|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 60 phút soạn giáo án >> ~hết giờ >> xong >> Tôi thích nước khoáng hơn. >> dat muc tieu moi ngay 2 tieng|FOCUS_GOAL minutes=120
+06-0416|Thống kê|tự soạn + wildchat|cất riêng|chuẩn|tập trung 90 phút học Anh >> ~hết giờ >> xong >> những cách trang trí sân vườn cho nhà biệt thự >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0417|Thống kê|tự soạn + tatoeba|mở|viết tắt|tập trung 25 phút dịch tài liệu >> ~hết giờ >> xong >> Tôi bắt đầu thích chỉ có một mình. >> xóa phiên vừa r|FOCUS_DISCARD
+06-0418|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 25 phút làm slide >> ~hết giờ >> xong >> Tom đã làm nhiều hơn những gì chúng tôi yêu cầu. >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0419|Thống kê|tự soạn + tatoeba|mở|không dấu|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> Bố bạn đã dạy tôi mọi điều tôi biết. >> hom qua co lam gi khong|FOCUS_REPORT range=yesterday
+06-0420|Thống kê|tự soạn + wildchat|mở|thêm từ đệm|tập trung 45 phút học Anh >> ~hết giờ >> xong >> cách khắc phục giao diện bị chồng >> ừm tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0421|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 25 phút học từ vựng >> Chúng tôi đều chúc mừng sinh nhật bạn của chúng tôi. >> 45 phút nữa nhắc mình lấy đồ giặt|REMINDER_ADD item=lấy đồ giặt minutes=45
+06-0422|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút soạn giáo án >> Trời nhiều gió. >> ăn trưa 50k|EXPENSE_ADD amount=50000
+06-0423|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút ôn thi >> Em ấy rất nhỏ tuổi. >> tập trung ở cổng trường lúc 11h trưa|ASK
+06-0424|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|tập trung 90 phút đọc sách >> làm sao để đếm xem một số n có bao nhiêu ước mà chỉ duyệt đến căn n >> mai 8h sáng họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=08:00
+06-0425|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 30 phút đọc sách >> Chúng tôi đã ra khỏi lớp nửa tiếng trước. >> bot ơi Dũng không tập trung gì cả|NONE
+06-0426|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 30 phút dịch tài liệu >> Chúng tôi đã thấy mọi thứ. >> luộc trứng mất 10 phút|NONE
+06-0427|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút đọc sách >> Chúng tôi/ta đã già đi. >> nghỉ phép 2 ngày|NONE
+06-0428|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|tập trung 25 phút học từ vựng >> hãy tạo lớp Book cho câu hỏi trên >> mua đồng hồ bấm giờ 2 triệu|EXPENSE_ADD amount=2000000
+06-0429|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút đọc sách >> Con vịt kêu quác quác. >> xem phim 90 phút|ASK
+06-0430|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút đọc sách >> Anh ấy đặt tay lên vai tôi. >> hiệp hai đá hay hơn|NONE
+06-0431|Bắt đầu|tự soạn + tatoeba|mở|không dấu|tập trung 50 phút học Anh >> Tôi e rằng bạn kết nối với số sai. >> nghi 5 phut nhe|FOCUS_SET rest=5
+06-0432|Bắt đầu|tự soạn + wildchat|mở|chuẩn|tập trung 90 phút học từ vựng >> làm thế nào in ra ucln lơn nhất có thể của một cặp số bất kỳ trong mảng lập trình bằng c++ >> làm 3 hiệp|FOCUS_SET rounds=3
+06-0433|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 25 phút học Anh >> Đó là lý do tại sao cậu ấy đến trường muộn. >> 3 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=3 rest=15
+06-0434|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 25 phút luyện đề >> Chúng tôi sợ lỡ chuyến tầu. >> à 45 phút đi|FOCUS_SET minutes=45
+06-0435|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút ôn thi >> Anh ấy là người chơi quần vợt giỏi. >> còn bao lâu nữa|FOCUS_STATUS
+06-0436|Bắt đầu|tự soạn + wildchat|mở|chuẩn|tập trung 60 phút dịch tài liệu >> pháp có phải nhà nước liên bang không >> còn mấy phút|FOCUS_STATUS
+06-0437|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút viết báo cáo >> Chị ấy cho những đứa trẻ đi ngủ. >> dừng|FOCUS_STOP
+06-0438|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 45 phút đọc sách >> Cô ta quay ngoắt đi. >> tạm dừng, có khách|FOCUS_PAUSE
+06-0439|Bắt đầu|tự soạn + tatoeba|mở|không dấu|tập trung 50 phút học từ vựng >> Tôi quen người họa sỹ vẽ bức tranh này. >> tạm dừng >> chay tiep|FOCUS_RESUME
+06-0440|Bắt đầu|tự soạn + wildchat|mở|thêm từ đệm|tập trung 30 phút luyện đề >> CSGo smoke one way là gì >> tạm dừng nha >> thoi nghi luon|FOCUS_STOP
+06-0441|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 30 phút code bài tập >> Đó là lý do vì sao Yoshio bị cảm. >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0442|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 90 phút học từ vựng >> Tom là tài xế xa tải. >> đổi sang dịch tài liệu|FOCUS_SET item=dịch tài liệu
+06-0443|Bắt đầu|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 30 phút đọc sách >> Tôi muốn nhận cậu trở thành thành viên của câu lạc bộ của chúng tôi. >> đừng nhắn gì trong lúc này nhá|FOCUS_SET mute=true
+06-0444|Bắt đầu|tự soạn + wildchat|mở|chuẩn|tập trung 50 phút làm slide >> Làm sao để học mos >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0445|Bắt đầu|tự soạn + tatoeba|mở|chuẩn|tập trung 25 phút soạn giáo án >> Tôi đang làm vụ mới. >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0446|Bắt đầu|tự soạn + tatoeba|cất riêng|chuẩn|tập trung 25 phút học từ vựng >> Anh ấy giải thích quá trình xây dựng chiếc thuyền. >> xong sớm rồi|FOCUS_FINISH
+06-0447|Thống kê|tự soạn + tatoeba|cất riêng|thêm từ đệm|tập trung 60 phút dịch tài liệu >> ~hết giờ >> xong >> Tôi có người yêu rồi. >> này hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0448|Thống kê|tự soạn + tatoeba|mở|chuẩn|tập trung 50 phút dịch tài liệu >> ~hết giờ >> xong >> Tôi đã biết nó là nhựa nhưng nó có mùi giống gỗ. >> tuần này thế nào|FOCUS_REPORT range=week
+06-0449|Thống kê|tự soạn + tatoeba|mở|thêm từ đệm|tập trung 45 phút code bài tập >> ~hết giờ >> xong >> Tom yêu cầu chúng tôi giữ im lặng. >> à riêng code bài tập được mấy tiếng|FOCUS_REPORT item=code bài tập
+06-0450|Thống kê|tự soạn + wildchat|mở|không dấu|tập trung 45 phút code bài tập >> ~hết giờ >> xong >> Bạn có biết Midjourney không? >> hôm nay tập trung được bao lâu >> con hom qua|FOCUS_REPORT range=yesterday
+06-0451|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 30 phút soạn giáo án >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0452|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 50 phút luyện đề >> làm 3 hiệp|FOCUS_SET rounds=3
+06-0453|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 60 phút soạn giáo án >> 3 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=3 rest=15
+06-0454|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 30 phút học Anh >> à 60 phút đi|FOCUS_SET minutes=60
+06-0455|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 25 phút đọc sách >> còn bao lâu nữa|FOCUS_STATUS
+06-0456|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 90 phút dịch tài liệu >> còn mấy phút|FOCUS_STATUS
+06-0457|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 45 phút học Anh >> dừng|FOCUS_STOP
+06-0458|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 30 phút làm slide >> tạm dừng, có khách|FOCUS_PAUSE
+06-0459|Bắt đầu|tự soạn|mở|thêm từ đệm|bấm giờ 90 phút soạn giáo án >> tạm dừng nha >> chạy tiếp|FOCUS_RESUME
+06-0460|Bắt đầu|tự soạn|mở|thêm từ đệm|bấm giờ 50 phút ôn thi >> tạm dừng >> bot ơi thôi nghỉ luôn|FOCUS_STOP
+06-0461|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 60 phút ôn thi >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0462|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 90 phút soạn giáo án >> đổi sang dịch tài liệu|FOCUS_SET item=dịch tài liệu
+06-0463|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 60 phút dịch tài liệu >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0464|Bắt đầu|tự soạn|mở|thêm từ đệm|bấm giờ 45 phút dịch tài liệu >> bot ơi bắt đầu lại từ đầu|FOCUS_RESTART
+06-0465|Bắt đầu|tự soạn|mở|thêm từ đệm|bấm giờ 60 phút đọc sách >> ê hiệp mấy rồi|FOCUS_STATUS field=round
+06-0466|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|bấm giờ 25 phút dịch tài liệu >> ừm xong sớm rồi|FOCUS_FINISH
+06-0467|Hết giờ|tự soạn|mở|không dấu|tập trung 25 phút luyện đề >> ~hết giờ >> lam hiep nua|FOCUS_START minutes=25
+06-0468|Hết giờ|tự soạn|mở|chuẩn|tập trung 45 phút đọc sách >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0469|Hết giờ|tự soạn|mở|chuẩn|tập trung 90 phút soạn giáo án >> ~hết giờ >> nghỉ 10 phút rồi tiếp|FOCUS_REST minutes=10
+06-0470|Hết giờ|tự soạn|mở|chuẩn|tập trung 50 phút luyện đề >> ~hết giờ >> thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0471|Hết giờ|tự soạn|mở|chuẩn|tập trung 60 phút dịch tài liệu >> ~hết giờ >> chưa xong, thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0472|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 45 phút code bài tập >> ~hết giờ >> lần này 60 phút|FOCUS_START minutes=60
+06-0473|Hết giờ|tự soạn|mở|thêm từ đệm|tập trung 25 phút soạn giáo án >> ~hết giờ >> xong soạn giáo án rồi, chuyển sang học Anh nhe|FOCUS_START item=học Anh
+06-0474|Hết giờ|tự soạn|cất riêng|không dấu|tập trung 60 phút ôn thi >> ~hết giờ >> nay gio luot dien thoai khong a|ASK
+06-0475|Hết giờ|tự soạn|mở|viết tắt|tập trung 50 phút dịch tài liệu >> ~hết giờ >> đừng tính hiệp vừa r|FOCUS_DISCARD
+06-0476|Hết giờ|tự soạn|mở|không dấu|tập trung 45 phút viết báo cáo >> ~hết giờ >> nghi 15 phut >> ừm thôi nghỉ 10 phút|FOCUS_REST minutes=10
+06-0477|Thống kê|tự soạn|cất riêng|thêm từ đệm|tập trung 30 phút code bài tập >> ~hết giờ >> xong >> ừm hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0478|Thống kê|tự soạn|mở|chuẩn|tập trung 90 phút học Anh >> ~hết giờ >> xong >> tuần này thế nào|FOCUS_REPORT range=week
+06-0479|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 45 phút làm slide >> ~hết giờ >> xong >> ờ riêng làm slide được mấy tiếng|FOCUS_REPORT item=làm slide
+06-0480|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 45 phút học từ vựng >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu >> ừm còn hôm qua|FOCUS_REPORT range=yesterday
+06-0481|Thống kê|tự soạn|mở|chuẩn|viết báo cáo 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0482|Thống kê|tự soạn|cất riêng|không dấu|học từ vựng 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> dat muc tieu chua|FOCUS_REPORT field=goal
+06-0483|Thống kê|tự soạn|mở|viết tắt|code bài tập 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa r|FOCUS_DISCARD
+06-0484|Thống kê|tự soạn|mở|thêm từ đệm|làm slide 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> à mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0485|Thống kê|tự soạn|mở|chuẩn|ôn thi 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0486|Thống kê|tự soạn|mở|chuẩn|học từ vựng 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0487|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|bấm giờ 30 phút soạn giáo án >> 60 phút nữa nhắc mình nộp bài tập nhé|REMINDER_ADD item=nộp bài tập minutes=60
+06-0488|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút đọc sách >> ăn trưa 65k|EXPENSE_ADD amount=65000
+06-0489|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút soạn giáo án >> tập trung ở cổng trường lúc 9 giờ tối|ASK
+06-0490|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 90 phút dịch tài liệu >> mai 9 giờ tối họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=21:00
+06-0491|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 60 phút dịch tài liệu >> Hoa khong tap trung gi ca|NONE
+06-0492|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút học từ vựng >> luộc trứng mất 10 phút|NONE
+06-0493|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút học Anh >> nghỉ phép 2 ngày|NONE
+06-0494|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 60 phút học Anh >> mua đồng hồ bấm giờ 35k|EXPENSE_ADD amount=35000
+06-0495|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 50 phút học Anh >> xem phim 90 phút|ASK
+06-0496|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 25 phút đọc sách >> hiệp hai đá hay hơn|NONE
+06-0497|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 60 phút để code bài tập >> nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-0498|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 60 phút để dịch tài liệu >> lam 3 hiep|FOCUS_SET rounds=3
+06-0499|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 45 phút để ôn thi >> 3 hiệp, nghỉ giữa 5 phút|FOCUS_SET rounds=3 rest=5
+06-0500|Bắt đầu|tự soạn|cất riêng|không dấu|bật pomodoro 45 phút để học từ vựng >> a 60 phut di|FOCUS_SET minutes=60
+06-0501|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 25 phút để code bài tập >> à còn bao lâu nữa|FOCUS_STATUS
+06-0502|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 50 phút để ôn thi >> còn mấy phút|FOCUS_STATUS
+06-0503|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 30 phút để soạn giáo án >> bot ơi dừng|FOCUS_STOP
+06-0504|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 45 phút để ôn thi >> tạm dừng, có khách|FOCUS_PAUSE
+06-0505|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 30 phút để dịch tài liệu >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0506|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 60 phút để dịch tài liệu >> tạm dừng >> thoi nghi luon|FOCUS_STOP
+06-0507|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 50 phút để học từ vựng >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0508|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 45 phút để code bài tập >> đổi sang viết báo cáo|FOCUS_SET item=viết báo cáo
+06-0509|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 90 phút để soạn giáo án >> đừng nhắn gì trong lúc này nhá|FOCUS_SET mute=true
+06-0510|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 30 phút để luyện đề >> bat dau lai tu dau|FOCUS_RESTART
+06-0511|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 90 phút để dịch tài liệu >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0512|Bắt đầu|tự soạn|cất riêng|không dấu|bật pomodoro 30 phút để ôn thi >> xong som roi|FOCUS_FINISH
+06-0513|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 45 phút code bài tập >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=45
+06-0514|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 25 phút làm slide >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0515|Hết giờ|tự soạn|mở|viết tắt|bấm giờ 50 phút viết báo cáo >> ~hết giờ >> nghỉ 5 phút r tiếp|FOCUS_REST minutes=5
+06-0516|Hết giờ|tự soạn|mở|không dấu|bấm giờ 30 phút ôn thi >> ~hết giờ >> thoi hom nay du roi|FOCUS_END_DAY
+06-0517|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 25 phút học Anh >> ~hết giờ >> chưa xong, thêm 15 phút|FOCUS_EXTEND minutes=15
+06-0518|Hết giờ|tự soạn|cất riêng|chuẩn|bấm giờ 90 phút học Anh >> ~hết giờ >> lần này 45 phút|FOCUS_START minutes=45
+06-0519|Hết giờ|tự soạn|mở|không dấu|bấm giờ 60 phút code bài tập >> ~hết giờ >> xong code bai tap roi, chuyen sang soan giao an|FOCUS_START item=soạn giáo án
+06-0520|Hết giờ|tự soạn|cất riêng|không dấu|bấm giờ 60 phút soạn giáo án >> ~hết giờ >> nay gio luot dien thoai khong a|ASK
+06-0521|Hết giờ|tự soạn|mở|viết tắt|bấm giờ 30 phút soạn giáo án >> ~hết giờ >> đừng tính hiệp vừa r|FOCUS_DISCARD
+06-0522|Hết giờ|tự soạn|mở|thêm từ đệm|bấm giờ 30 phút học Anh >> ~hết giờ >> nghỉ 15 phút nha >> thôi nghỉ 10 phút|FOCUS_REST minutes=10
+06-0523|Thống kê|tự soạn|cất riêng|chuẩn|làm slide 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0524|Thống kê|tự soạn|mở|thêm từ đệm|code bài tập 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> ê tuần này thế nào|FOCUS_REPORT range=week
+06-0525|Thống kê|tự soạn|mở|viết tắt|ôn thi 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> riêng ôn thi dc mấy tiếng|FOCUS_REPORT item=ôn thi
+06-0526|Thống kê|tự soạn|mở|viết tắt|làm slide 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hnay tập trung dc bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0527|Thống kê|tự soạn|mở|không dấu|tập trung 90 phút luyện đề >> ~hết giờ >> xong >> dat muc tieu moi ngay 2 tieng|FOCUS_GOAL minutes=120
+06-0528|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 45 phút luyện đề >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0529|Thống kê|tự soạn|mở|chuẩn|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0530|Thống kê|tự soạn|mở|viết tắt|tập trung 60 phút soạn giáo án >> ~hết giờ >> xong >> mấy giờ mk tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0531|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút code bài tập >> ~hết giờ >> xong >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0532|Thống kê|tự soạn|mở|chuẩn|tập trung 50 phút code bài tập >> ~hết giờ >> xong >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0533|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tập trung 30 phút dịch tài liệu >> 45 phút nữa nhắc mình thay bóng đèn nhe|REMINDER_ADD item=thay bóng đèn minutes=45
+06-0534|Dễ nhầm|tự soạn|mở|không dấu|tập trung 60 phút luyện đề >> an trua 25k|EXPENSE_ADD amount=25000
+06-0535|Dễ nhầm|tự soạn|mở|không dấu|tập trung 25 phút code bài tập >> tap trung o cong truong luc 5h chieu|ASK
+06-0536|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 60 phút dịch tài liệu >> mai 8h sáng họp tập trung toàn công ty nhắc mình nhá|REMINDER_ADD date=2026-12-17 time=08:00
+06-0537|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút luyện đề >> Yến không tập trung gì cả|NONE
+06-0538|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 60 phút học Anh >> luộc trứng mất 10 phút|NONE
+06-0539|Dễ nhầm|tự soạn|mở|không dấu|tập trung 60 phút ôn thi >> nghi phep 2 ngay|NONE
+06-0540|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 60 phút luyện đề >> mua đồng hồ bấm giờ 75 ngàn|EXPENSE_ADD amount=75000
+06-0541|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút dịch tài liệu >> xem phim 90 phút|ASK
+06-0542|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 30 phút viết báo cáo >> hiệp hai đá hay hơn|NONE
+06-0543|Bắt đầu|tự soạn|mở|chuẩn|mình dịch tài liệu 50 phút, canh giờ giúp >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0544|Bắt đầu|tự soạn|mở|chuẩn|mình học từ vựng 45 phút, canh giờ giúp >> làm 2 hiệp|FOCUS_SET rounds=2
+06-0545|Bắt đầu|tự soạn|cất riêng|chuẩn|mình luyện đề 90 phút, canh giờ giúp >> 5 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=5 rest=15
+06-0546|Bắt đầu|tự soạn|cất riêng|chuẩn|mình đọc sách 45 phút, canh giờ giúp >> à 60 phút đi|FOCUS_SET minutes=60
+06-0547|Bắt đầu|tự soạn|mở|chuẩn|mình đọc sách 90 phút, canh giờ giúp >> còn bao lâu nữa|FOCUS_STATUS
+06-0548|Bắt đầu|tự soạn|mở|chuẩn|mình dịch tài liệu 50 phút, canh giờ giúp >> còn mấy phút|FOCUS_STATUS
+06-0549|Bắt đầu|tự soạn|mở|thêm từ đệm|mình đọc sách 30 phút, canh giờ giúp >> dừng nha|FOCUS_STOP
+06-0550|Bắt đầu|tự soạn|mở|chuẩn|mình làm slide 90 phút, canh giờ giúp >> tạm dừng, có khách|FOCUS_PAUSE
+06-0551|Bắt đầu|tự soạn|mở|thêm từ đệm|mình viết báo cáo 25 phút, canh giờ giúp >> tạm dừng nha >> chạy tiếp|FOCUS_RESUME
+06-0552|Bắt đầu|tự soạn|mở|không dấu|mình luyện đề 60 phút, canh giờ giúp >> tam dung >> thôi nghỉ luôn|FOCUS_STOP
+06-0553|Bắt đầu|tự soạn|cất riêng|chuẩn|mình dịch tài liệu 30 phút, canh giờ giúp >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0554|Bắt đầu|tự soạn|mở|không dấu|mình học Anh 90 phút, canh giờ giúp >> doi sang on thi|FOCUS_SET item=ôn thi
+06-0555|Bắt đầu|tự soạn|mở|không dấu|mình học từ vựng 45 phút, canh giờ giúp >> dung nhan gi trong luc nay|FOCUS_SET mute=true
+06-0556|Bắt đầu|tự soạn|mở|không dấu|mình ôn thi 30 phút, canh giờ giúp >> bat dau lai tu dau|FOCUS_RESTART
+06-0557|Bắt đầu|tự soạn|mở|viết tắt|mình học Anh 25 phút, canh giờ giúp >> hiệp mấy r|FOCUS_STATUS field=round
+06-0558|Bắt đầu|tự soạn|cất riêng|chuẩn|mình học từ vựng 45 phút, canh giờ giúp >> xong sớm rồi|FOCUS_FINISH
+06-0559|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút học từ vựng, 4 hiệp >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=30
+06-0560|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 60 phút học từ vựng, 4 hiệp >> ~hết giờ >> bot ơi tiếp đi|FOCUS_START
+06-0561|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút đọc sách, 5 hiệp >> ~hết giờ >> nghỉ 10 phút rồi tiếp|FOCUS_REST minutes=10
+06-0562|Hết giờ|tự soạn|mở|viết tắt|pomodoro 60 phút làm slide, 3 hiệp >> ~hết giờ >> thôi hnay đủ r|FOCUS_END_DAY
+06-0563|Hết giờ|tự soạn|mở|chuẩn|pomodoro 50 phút dịch tài liệu, 5 hiệp >> ~hết giờ >> chưa xong, thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0564|Hết giờ|tự soạn|cất riêng|chuẩn|pomodoro 60 phút dịch tài liệu, 5 hiệp >> ~hết giờ >> lần này 25 phút|FOCUS_START minutes=25
+06-0565|Hết giờ|tự soạn|mở|viết tắt|pomodoro 60 phút học từ vựng, 2 hiệp >> ~hết giờ >> xong học từ vựng r, chuyển sang code bài tập|FOCUS_START item=code bài tập
+06-0566|Hết giờ|tự soạn|cất riêng|chuẩn|pomodoro 60 phút viết báo cáo, 5 hiệp >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-0567|Hết giờ|tự soạn|mở|chuẩn|pomodoro 50 phút viết báo cáo, 5 hiệp >> ~hết giờ >> đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-0568|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 45 phút ôn thi, 3 hiệp >> ~hết giờ >> nghỉ 15 phút >> thôi nghỉ 5 phút nhe|FOCUS_REST minutes=5
+06-0569|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 60 phút học Anh >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0570|Thống kê|tự soạn|mở|chuẩn|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> tuần này thế nào|FOCUS_REPORT range=week
+06-0571|Thống kê|tự soạn|mở|không dấu|tập trung 30 phút dịch tài liệu >> ~hết giờ >> xong >> rieng dich tai lieu duoc may tieng|FOCUS_REPORT item=dịch tài liệu
+06-0572|Thống kê|tự soạn|mở|không dấu|tập trung 90 phút làm slide >> ~hết giờ >> xong >> hom nay tap trung duoc bao lau >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0573|Thống kê|tự soạn|mở|chuẩn|làm slide 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0574|Thống kê|tự soạn|cất riêng|không dấu|soạn giáo án 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> dat muc tieu chua|FOCUS_REPORT field=goal
+06-0575|Thống kê|tự soạn|mở|chuẩn|học Anh 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0576|Thống kê|tự soạn|mở|không dấu|làm slide 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> may gio minh tap trung tot nhat|FOCUS_REPORT field=best_hour
+06-0577|Thống kê|tự soạn|mở|chuẩn|soạn giáo án 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0578|Thống kê|tự soạn|mở|không dấu|code bài tập 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tat muc tieu di|FOCUS_GOAL off=true
+06-0579|Dễ nhầm|tự soạn|cất riêng|chuẩn|bấm giờ 90 phút làm slide >> 60 phút nữa nhắc mình gọi cho mẹ|REMINDER_ADD item=gọi cho mẹ minutes=60
+06-0580|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 50 phút soạn giáo án >> an trua 50k|EXPENSE_ADD amount=50000
+06-0581|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút soạn giáo án >> tập trung ở cổng trường lúc 2h chiều|ASK
+06-0582|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút dịch tài liệu >> mai 5h chiều họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=17:00
+06-0583|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 90 phút soạn giáo án >> Bình không tập trung gì cả|NONE
+06-0584|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 90 phút viết báo cáo >> luộc trứng mất 10 phút|NONE
+06-0585|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 30 phút viết báo cáo >> nghi phep 2 ngay|NONE
+06-0586|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 25 phút soạn giáo án >> mua đồng hồ bấm giờ 50k|EXPENSE_ADD amount=50000
+06-0587|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút dịch tài liệu >> xem phim 90 phút|ASK
+06-0588|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút dịch tài liệu >> hiệp hai đá hay hơn|NONE
+06-0589|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 60 phút cho mình làm slide >> bot ơi nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0590|Bắt đầu|tự soạn|mở|chuẩn|đếm 30 phút cho mình code bài tập >> làm 5 hiệp|FOCUS_SET rounds=5
+06-0591|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 90 phút cho mình học từ vựng >> 5 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=5 rest=15
+06-0592|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 60 phút cho mình soạn giáo án >> à 25 phút đi|FOCUS_SET minutes=25
+06-0593|Bắt đầu|tự soạn|mở|chuẩn|đếm 25 phút cho mình làm slide >> còn bao lâu nữa|FOCUS_STATUS
+06-0594|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình dịch tài liệu >> còn mấy phút|FOCUS_STATUS
+06-0595|Bắt đầu|tự soạn|mở|chuẩn|đếm 30 phút cho mình viết báo cáo >> dừng|FOCUS_STOP
+06-0596|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình học từ vựng >> tạm dừng, có khách|FOCUS_PAUSE
+06-0597|Bắt đầu|tự soạn|mở|chuẩn|đếm 50 phút cho mình viết báo cáo >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0598|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 45 phút cho mình ôn thi >> tạm dừng nhá >> thoi nghi luon|FOCUS_STOP
+06-0599|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 50 phút cho mình ôn thi >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0600|Bắt đầu|tự soạn|mở|không dấu|đếm 25 phút cho mình viết báo cáo >> doi sang dich tai lieu|FOCUS_SET item=dịch tài liệu
+06-0601|Bắt đầu|tự soạn|mở|chuẩn|đếm 30 phút cho mình làm slide >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0602|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 45 phút cho mình học Anh >> bắt đầu lại từ đầu nhé|FOCUS_RESTART
+06-0603|Bắt đầu|tự soạn|mở|chuẩn|đếm 30 phút cho mình code bài tập >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0604|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|đếm 60 phút cho mình soạn giáo án >> bot ơi xong sớm rồi|FOCUS_FINISH
+06-0605|Hết giờ|tự soạn|mở|chuẩn|tập trung 50 phút đọc sách >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=50
+06-0606|Hết giờ|tự soạn|mở|chuẩn|tập trung 60 phút ôn thi >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0607|Hết giờ|tự soạn|mở|viết tắt|tập trung 90 phút đọc sách >> ~hết giờ >> nghỉ 5 phút r tiếp|FOCUS_REST minutes=5
+06-0608|Hết giờ|tự soạn|mở|chuẩn|tập trung 50 phút ôn thi >> ~hết giờ >> thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0609|Hết giờ|tự soạn|mở|chuẩn|tập trung 30 phút dịch tài liệu >> ~hết giờ >> chưa xong, thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0610|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 90 phút đọc sách >> ~hết giờ >> lần này 30 phút|FOCUS_START minutes=30
+06-0611|Hết giờ|tự soạn|mở|chuẩn|tập trung 50 phút làm slide >> ~hết giờ >> xong làm slide rồi, chuyển sang dịch tài liệu|FOCUS_START item=dịch tài liệu
+06-0612|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 45 phút viết báo cáo >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-0613|Hết giờ|tự soạn|mở|thêm từ đệm|tập trung 30 phút học từ vựng >> ~hết giờ >> ừm đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-0614|Hết giờ|tự soạn|mở|không dấu|tập trung 50 phút dịch tài liệu >> ~hết giờ >> nghi 10 phut >> thôi nghỉ 5 phút|FOCUS_REST minutes=5
+06-0615|Thống kê|tự soạn|cất riêng|chuẩn|soạn giáo án 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0616|Thống kê|tự soạn|mở|chuẩn|viết báo cáo 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tuần này thế nào|FOCUS_REPORT range=week
+06-0617|Thống kê|tự soạn|mở|không dấu|làm slide 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> rieng lam slide duoc may tieng|FOCUS_REPORT item=làm slide
+06-0618|Thống kê|tự soạn|mở|thêm từ đệm|ôn thi 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> ê hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0619|Thống kê|tự soạn|mở|không dấu|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> dat muc tieu moi ngay 2 tieng|FOCUS_GOAL minutes=120
+06-0620|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 90 phút làm slide >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0621|Thống kê|tự soạn|mở|không dấu|tập trung 30 phút đọc sách >> ~hết giờ >> xong >> xoa phien vua roi|FOCUS_DISCARD
+06-0622|Thống kê|tự soạn|mở|không dấu|tập trung 90 phút dịch tài liệu >> ~hết giờ >> xong >> may gio minh tap trung tot nhat|FOCUS_REPORT field=best_hour
+06-0623|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 45 phút dịch tài liệu >> ~hết giờ >> xong >> ừm hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0624|Thống kê|tự soạn|mở|không dấu|tập trung 60 phút đọc sách >> ~hết giờ >> xong >> tat muc tieu di|FOCUS_GOAL off=true
+06-0625|Dễ nhầm|tự soạn|cất riêng|chuẩn|tập trung 45 phút soạn giáo án >> 30 phút nữa nhắc mình khám răng|REMINDER_ADD item=khám răng minutes=30
+06-0626|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút làm slide >> ăn trưa 70k|EXPENSE_ADD amount=70000
+06-0627|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 60 phút soạn giáo án >> bot ơi tập trung ở cổng trường lúc 19h45|ASK
+06-0628|Dễ nhầm|tự soạn|mở|không dấu|tập trung 90 phút ôn thi >> mai 2h chieu hop tap trung toan cong ty nhac minh|REMINDER_ADD date=2026-12-17 time=14:00
+06-0629|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 45 phút dịch tài liệu >> ừm Lan không tập trung gì cả|NONE
+06-0630|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút soạn giáo án >> luộc trứng mất 10 phút|NONE
+06-0631|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút soạn giáo án >> nghỉ phép 2 ngày|NONE
+06-0632|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút viết báo cáo >> mua đồng hồ bấm giờ 200 nghìn|EXPENSE_ADD amount=200000
+06-0633|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút học Anh >> xem phim 90 phút|ASK
+06-0634|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút dịch tài liệu >> hiệp hai đá hay hơn|NONE
+06-0635|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 50 phút làm slide >> ừm nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0636|Bắt đầu|tự soạn|mở|chuẩn|tập trung 45 phút code bài tập >> làm 2 hiệp|FOCUS_SET rounds=2
+06-0637|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 45 phút học Anh >> 2 hiệp, nghỉ giữa 5 phút|FOCUS_SET rounds=2 rest=5
+06-0638|Bắt đầu|tự soạn|cất riêng|không dấu|tập trung 60 phút viết báo cáo >> a 30 phut di|FOCUS_SET minutes=30
+06-0639|Bắt đầu|tự soạn|mở|chuẩn|tập trung 25 phút dịch tài liệu >> còn bao lâu nữa|FOCUS_STATUS
+06-0640|Bắt đầu|tự soạn|mở|chuẩn|tập trung 45 phút soạn giáo án >> còn mấy phút|FOCUS_STATUS
+06-0641|Bắt đầu|tự soạn|mở|chuẩn|tập trung 90 phút ôn thi >> dừng|FOCUS_STOP
+06-0642|Bắt đầu|tự soạn|mở|không dấu|tập trung 25 phút code bài tập >> tam dung, co khach|FOCUS_PAUSE
+06-0643|Bắt đầu|tự soạn|mở|không dấu|tập trung 90 phút đọc sách >> tam dung >> chạy tiếp|FOCUS_RESUME
+06-0644|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 30 phút ôn thi >> tạm dừng >> thôi nghỉ luôn nhe|FOCUS_STOP
+06-0645|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 60 phút học Anh >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0646|Bắt đầu|tự soạn|mở|chuẩn|tập trung 50 phút dịch tài liệu >> đổi sang đọc sách|FOCUS_SET item=đọc sách
+06-0647|Bắt đầu|tự soạn|mở|chuẩn|tập trung 90 phút luyện đề >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0648|Bắt đầu|tự soạn|mở|không dấu|tập trung 45 phút dịch tài liệu >> bat dau lai tu dau|FOCUS_RESTART
+06-0649|Bắt đầu|tự soạn|mở|chuẩn|tập trung 50 phút làm slide >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0650|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 60 phút ôn thi >> xong sớm rồi|FOCUS_FINISH
+06-0651|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 90 phút học Anh >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=90
+06-0652|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 30 phút viết báo cáo >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0653|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 90 phút ôn thi >> ~hết giờ >> nghỉ 15 phút rồi tiếp|FOCUS_REST minutes=15
+06-0654|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 30 phút làm slide >> ~hết giờ >> thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0655|Hết giờ|tự soạn|mở|không dấu|bấm giờ 45 phút học Anh >> ~hết giờ >> chua xong, them 5 phut|FOCUS_EXTEND minutes=5
+06-0656|Hết giờ|tự soạn|cất riêng|chuẩn|bấm giờ 45 phút soạn giáo án >> ~hết giờ >> lần này 30 phút|FOCUS_START minutes=30
+06-0657|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 30 phút luyện đề >> ~hết giờ >> xong luyện đề rồi, chuyển sang dịch tài liệu|FOCUS_START item=dịch tài liệu
+06-0658|Hết giờ|tự soạn|cất riêng|thêm từ đệm|bấm giờ 45 phút code bài tập >> ~hết giờ >> ừm nãy giờ lướt điện thoại không à|ASK
+06-0659|Hết giờ|tự soạn|mở|không dấu|bấm giờ 60 phút viết báo cáo >> ~hết giờ >> dung tinh hiep vua roi|FOCUS_DISCARD
+06-0660|Hết giờ|tự soạn|mở|thêm từ đệm|bấm giờ 45 phút viết báo cáo >> ~hết giờ >> nghỉ 15 phút nghen >> thôi nghỉ 5 phút|FOCUS_REST minutes=5
+06-0661|Thống kê|tự soạn|cất riêng|thêm từ đệm|tập trung 30 phút dịch tài liệu >> ~hết giờ >> xong >> này hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0662|Thống kê|tự soạn|mở|chuẩn|tập trung 50 phút học từ vựng >> ~hết giờ >> xong >> tuần này thế nào|FOCUS_REPORT range=week
+06-0663|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 60 phút đọc sách >> ~hết giờ >> xong >> này riêng đọc sách được mấy tiếng|FOCUS_REPORT item=đọc sách
+06-0664|Thống kê|tự soạn|mở|chuẩn|tập trung 60 phút dịch tài liệu >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0665|Thống kê|tự soạn|mở|thêm từ đệm|học Anh 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng nhé|FOCUS_GOAL minutes=120
+06-0666|Thống kê|tự soạn|cất riêng|chuẩn|học từ vựng 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0667|Thống kê|tự soạn|mở|không dấu|dịch tài liệu 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xoa phien vua roi|FOCUS_DISCARD
+06-0668|Thống kê|tự soạn|mở|chuẩn|học từ vựng 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0669|Thống kê|tự soạn|mở|chuẩn|làm slide 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0670|Thống kê|tự soạn|mở|chuẩn|đọc sách 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0671|Dễ nhầm|tự soạn|cất riêng|không dấu|bấm giờ 50 phút dịch tài liệu >> 25 phut nua nhac minh nop bao cao|REMINDER_ADD item=nộp báo cáo minutes=25
+06-0672|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút code bài tập >> ăn trưa 45 nghìn|EXPENSE_ADD amount=45000
+06-0673|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 25 phút học Anh >> tap trung o cong truong luc 19h45|ASK
+06-0674|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 50 phút luyện đề >> mai 9h30 hop tap trung toan cong ty nhac minh|REMINDER_ADD date=2026-12-17 time=09:30
+06-0675|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 50 phút luyện đề >> Lan không tập trung gì cả|NONE
+06-0676|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút viết báo cáo >> luộc trứng mất 10 phút|NONE
+06-0677|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 25 phút học Anh >> nghỉ phép 2 ngày|NONE
+06-0678|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 60 phút code bài tập >> mua đồng hồ bấm giờ 1 củ|EXPENSE_ADD amount=1000000
+06-0679|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút ôn thi >> xem phim 90 phút|ASK
+06-0680|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 25 phút viết báo cáo >> này hiệp hai đá hay hơn|NONE
+06-0681|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 50 phút học từ vựng >> nghi 5 phut nhe|FOCUS_SET rest=5
+06-0682|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 45 phút học Anh >> làm 2 hiệp|FOCUS_SET rounds=2
+06-0683|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 45 phút luyện đề >> 2 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=2 rest=15
+06-0684|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 60 phút làm slide >> à 50 phút đi|FOCUS_SET minutes=50
+06-0685|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 25 phút làm slide >> còn bao lâu nữa|FOCUS_STATUS
+06-0686|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 50 phút soạn giáo án >> còn mấy phút|FOCUS_STATUS
+06-0687|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 60 phút viết báo cáo >> dung|FOCUS_STOP
+06-0688|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 60 phút viết báo cáo >> tam dung, co khach|FOCUS_PAUSE
+06-0689|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 60 phút viết báo cáo >> tam dung >> chay tiep|FOCUS_RESUME
+06-0690|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 50 phút học Anh >> tạm dừng >> thoi nghi luon|FOCUS_STOP
+06-0691|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 45 phút học từ vựng >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0692|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 25 phút làm slide >> đổi sang luyện đề|FOCUS_SET item=luyện đề
+06-0693|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 30 phút học từ vựng >> dung nhan gi trong luc nay|FOCUS_SET mute=true
+06-0694|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 25 phút luyện đề >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0695|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 30 phút học Anh >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0696|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 50 phút luyện đề >> xong sớm rồi|FOCUS_FINISH
+06-0697|Hết giờ|tự soạn|mở|chuẩn|pomodoro 60 phút dịch tài liệu, 4 hiệp >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=60
+06-0698|Hết giờ|tự soạn|mở|chuẩn|pomodoro 90 phút viết báo cáo, 5 hiệp >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0699|Hết giờ|tự soạn|mở|viết tắt|pomodoro 30 phút làm slide, 5 hiệp >> ~hết giờ >> nghỉ 10 phút r tiếp|FOCUS_REST minutes=10
+06-0700|Hết giờ|tự soạn|mở|chuẩn|pomodoro 90 phút học từ vựng, 5 hiệp >> ~hết giờ >> thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0701|Hết giờ|tự soạn|mở|chuẩn|pomodoro 90 phút làm slide, 5 hiệp >> ~hết giờ >> chưa xong, thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0702|Hết giờ|tự soạn|cất riêng|thêm từ đệm|pomodoro 90 phút viết báo cáo, 5 hiệp >> ~hết giờ >> ừm lần này 60 phút|FOCUS_START minutes=60
+06-0703|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút làm slide, 2 hiệp >> ~hết giờ >> xong làm slide rồi, chuyển sang học từ vựng|FOCUS_START item=học từ vựng
+06-0704|Hết giờ|tự soạn|cất riêng|chuẩn|pomodoro 50 phút đọc sách, 4 hiệp >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-0705|Hết giờ|tự soạn|mở|chuẩn|pomodoro 45 phút học từ vựng, 5 hiệp >> ~hết giờ >> đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-0706|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 50 phút học Anh, 5 hiệp >> ~hết giờ >> nghỉ 10 phút nhá >> thôi nghỉ 15 phút nhá|FOCUS_REST minutes=15
+06-0707|Thống kê|tự soạn|cất riêng|viết tắt|luyện đề 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hnay tập trung dc bao lâu|FOCUS_REPORT range=today
+06-0708|Thống kê|tự soạn|mở|không dấu|học từ vựng 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tuan nay the nao|FOCUS_REPORT range=week
+06-0709|Thống kê|tự soạn|mở|không dấu|soạn giáo án 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> rieng soan giao an duoc may tieng|FOCUS_REPORT item=soạn giáo án
+06-0710|Thống kê|tự soạn|mở|viết tắt|đọc sách 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hnay tập trung dc bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0711|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 25 phút học từ vựng >> ~hết giờ >> xong >> đặt mục tiêu mỗi ngày 2 tiếng nhe|FOCUS_GOAL minutes=120
+06-0712|Thống kê|tự soạn|cất riêng|không dấu|tập trung 90 phút đọc sách >> ~hết giờ >> xong >> dat muc tieu chua|FOCUS_REPORT field=goal
+06-0713|Thống kê|tự soạn|mở|viết tắt|tập trung 50 phút học Anh >> ~hết giờ >> xong >> xóa phiên vừa r|FOCUS_DISCARD
+06-0714|Thống kê|tự soạn|mở|chuẩn|tập trung 45 phút đọc sách >> ~hết giờ >> xong >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0715|Thống kê|tự soạn|mở|không dấu|tập trung 60 phút dịch tài liệu >> ~hết giờ >> xong >> hom qua co lam gi khong|FOCUS_REPORT range=yesterday
+06-0716|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút luyện đề >> ~hết giờ >> xong >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0717|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tập trung 25 phút luyện đề >> 50 phút nữa nhắc mình sạc xe điện nhá|REMINDER_ADD item=sạc xe điện minutes=50
+06-0718|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút soạn giáo án >> ăn trưa 50k|EXPENSE_ADD amount=50000
+06-0719|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 50 phút học từ vựng >> tập trung ở cổng trường lúc 8h sáng|ASK
+06-0720|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 30 phút viết báo cáo >> mai 9 giờ tối họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=21:00
+06-0721|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 50 phút viết báo cáo >> à Quân không tập trung gì cả|NONE
+06-0722|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 30 phút đọc sách >> bot ơi luộc trứng mất 10 phút|NONE
+06-0723|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 60 phút học từ vựng >> nghỉ phép 2 ngày|NONE
+06-0724|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút học từ vựng >> mua đồng hồ bấm giờ 75 ngàn|EXPENSE_ADD amount=75000
+06-0725|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 50 phút học từ vựng >> xem phim 90 phút|ASK
+06-0726|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút làm slide >> hiệp hai đá hay hơn|NONE
+06-0727|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 45 phút để dịch tài liệu >> nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-0728|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 25 phút để soạn giáo án >> làm 2 hiệp nhá|FOCUS_SET rounds=2
+06-0729|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 30 phút để đọc sách >> 2 hiệp, nghỉ giữa 5 phút|FOCUS_SET rounds=2 rest=5
+06-0730|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 30 phút để viết báo cáo >> à 60 phút đi|FOCUS_SET minutes=60
+06-0731|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 60 phút để ôn thi >> còn bao lâu nữa|FOCUS_STATUS
+06-0732|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 25 phút để đọc sách >> còn mấy phút|FOCUS_STATUS
+06-0733|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 30 phút để học từ vựng >> dung|FOCUS_STOP
+06-0734|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 60 phút để ôn thi >> tạm dừng, có khách|FOCUS_PAUSE
+06-0735|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 50 phút để luyện đề >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0736|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 60 phút để luyện đề >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-0737|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 45 phút để học từ vựng >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0738|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 60 phút để ôn thi >> đổi sang dịch tài liệu nhe|FOCUS_SET item=dịch tài liệu
+06-0739|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 90 phút để học từ vựng >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0740|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 60 phút để code bài tập >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0741|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 60 phút để học từ vựng >> hiep may roi|FOCUS_STATUS field=round
+06-0742|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 25 phút để làm slide >> xong sớm rồi|FOCUS_FINISH
+06-0743|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 60 phút đọc sách >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=60
+06-0744|Hết giờ|tự soạn|mở|chuẩn|tập trung 90 phút làm slide >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0745|Hết giờ|tự soạn|mở|thêm từ đệm|tập trung 60 phút ôn thi >> ~hết giờ >> à nghỉ 10 phút rồi tiếp|FOCUS_REST minutes=10
+06-0746|Hết giờ|tự soạn|mở|chuẩn|tập trung 30 phút ôn thi >> ~hết giờ >> thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0747|Hết giờ|tự soạn|mở|thêm từ đệm|tập trung 60 phút ôn thi >> ~hết giờ >> chưa xong, thêm 15 phút nhe|FOCUS_EXTEND minutes=15
+06-0748|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 25 phút học từ vựng >> ~hết giờ >> lần này 50 phút|FOCUS_START minutes=50
+06-0749|Hết giờ|tự soạn|mở|viết tắt|tập trung 50 phút làm slide >> ~hết giờ >> xong làm slide r, chuyển sang đọc sách|FOCUS_START item=đọc sách
+06-0750|Hết giờ|tự soạn|cất riêng|không dấu|tập trung 25 phút dịch tài liệu >> ~hết giờ >> nay gio luot dien thoai khong a|ASK
+06-0751|Hết giờ|tự soạn|mở|viết tắt|tập trung 90 phút ôn thi >> ~hết giờ >> đừng tính hiệp vừa r|FOCUS_DISCARD
+06-0752|Hết giờ|tự soạn|mở|chuẩn|tập trung 45 phút dịch tài liệu >> ~hết giờ >> nghỉ 10 phút >> thôi nghỉ 15 phút|FOCUS_REST minutes=15
+06-0753|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 90 phút học Anh >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0754|Thống kê|tự soạn|mở|không dấu|tập trung 45 phút soạn giáo án >> ~hết giờ >> xong >> tuan nay the nao|FOCUS_REPORT range=week
+06-0755|Thống kê|tự soạn|mở|chuẩn|tập trung 30 phút ôn thi >> ~hết giờ >> xong >> riêng ôn thi được mấy tiếng|FOCUS_REPORT item=ôn thi
+06-0756|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 50 phút code bài tập >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu >> ê còn hôm qua|FOCUS_REPORT range=yesterday
+06-0757|Thống kê|tự soạn|mở|thêm từ đệm|ôn thi 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng nghen|FOCUS_GOAL minutes=120
+06-0758|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 25 phút ôn thi >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0759|Thống kê|tự soạn|mở|viết tắt|làm slide 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa r|FOCUS_DISCARD
+06-0760|Thống kê|tự soạn|mở|chuẩn|học từ vựng 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0761|Thống kê|tự soạn|mở|chuẩn|viết báo cáo 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0762|Thống kê|tự soạn|mở|chuẩn|viết báo cáo 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0763|Dễ nhầm|tự soạn|cất riêng|không dấu|bấm giờ 30 phút viết báo cáo >> 90 phut nua nhac minh kham rang|REMINDER_ADD item=khám răng minutes=90
+06-0764|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 50 phút ôn thi >> ăn trưa 50k|EXPENSE_ADD amount=50000
+06-0765|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 90 phút code bài tập >> tập trung ở cổng trường lúc 6 rưỡi sáng|ASK
+06-0766|Dễ nhầm|tự soạn|mở|viết tắt|bấm giờ 45 phút code bài tập >> mai 9 giờ tối họp tập trung toàn công ty nhắc mk|REMINDER_ADD date=2026-12-17 time=21:00
+06-0767|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút làm slide >> Trang không tập trung gì cả|NONE
+06-0768|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 60 phút học Anh >> luộc trứng mất 10 phút|NONE
+06-0769|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 30 phút code bài tập >> bot ơi nghỉ phép 2 ngày|NONE
+06-0770|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút viết báo cáo >> mua đồng hồ bấm giờ 60 nghìn|EXPENSE_ADD amount=60000
+06-0771|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút luyện đề >> xem phim 90 phút|ASK
+06-0772|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 30 phút đọc sách >> này hiệp hai đá hay hơn|NONE
+06-0773|Bắt đầu|tự soạn|mở|chuẩn|mình học Anh 90 phút, canh giờ giúp >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0774|Bắt đầu|tự soạn|mở|chuẩn|mình làm slide 25 phút, canh giờ giúp >> làm 2 hiệp|FOCUS_SET rounds=2
+06-0775|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|mình dịch tài liệu 50 phút, canh giờ giúp >> 3 hiệp, nghỉ giữa 5 phút nha|FOCUS_SET rounds=3 rest=5
+06-0776|Bắt đầu|tự soạn|cất riêng|không dấu|mình đọc sách 90 phút, canh giờ giúp >> a 50 phut di|FOCUS_SET minutes=50
+06-0777|Bắt đầu|tự soạn|mở|không dấu|mình luyện đề 25 phút, canh giờ giúp >> con bao lau nua|FOCUS_STATUS
+06-0778|Bắt đầu|tự soạn|mở|thêm từ đệm|mình học từ vựng 30 phút, canh giờ giúp >> ừm còn mấy phút|FOCUS_STATUS
+06-0779|Bắt đầu|tự soạn|mở|chuẩn|mình dịch tài liệu 30 phút, canh giờ giúp >> dừng|FOCUS_STOP
+06-0780|Bắt đầu|tự soạn|mở|chuẩn|mình luyện đề 30 phút, canh giờ giúp >> tạm dừng, có khách|FOCUS_PAUSE
+06-0781|Bắt đầu|tự soạn|mở|thêm từ đệm|mình làm slide 90 phút, canh giờ giúp >> tạm dừng >> chạy tiếp nha|FOCUS_RESUME
+06-0782|Bắt đầu|tự soạn|mở|chuẩn|mình học Anh 45 phút, canh giờ giúp >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-0783|Bắt đầu|tự soạn|cất riêng|không dấu|mình code bài tập 50 phút, canh giờ giúp >> them 15 phut|FOCUS_EXTEND minutes=15
+06-0784|Bắt đầu|tự soạn|mở|chuẩn|mình làm slide 30 phút, canh giờ giúp >> đổi sang ôn thi|FOCUS_SET item=ôn thi
+06-0785|Bắt đầu|tự soạn|mở|viết tắt|mình soạn giáo án 30 phút, canh giờ giúp >> đừng nhắn j trong lúc này|FOCUS_SET mute=true
+06-0786|Bắt đầu|tự soạn|mở|chuẩn|mình ôn thi 25 phút, canh giờ giúp >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0787|Bắt đầu|tự soạn|mở|không dấu|mình đọc sách 50 phút, canh giờ giúp >> hiep may roi|FOCUS_STATUS field=round
+06-0788|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|mình học Anh 90 phút, canh giờ giúp >> à xong sớm rồi|FOCUS_FINISH
+06-0789|Hết giờ|tự soạn|mở|thêm từ đệm|bấm giờ 45 phút soạn giáo án >> ~hết giờ >> ê làm hiệp nữa|FOCUS_START minutes=45
+06-0790|Hết giờ|tự soạn|mở|không dấu|bấm giờ 30 phút làm slide >> ~hết giờ >> tiep di|FOCUS_START
+06-0791|Hết giờ|tự soạn|mở|thêm từ đệm|bấm giờ 50 phút soạn giáo án >> ~hết giờ >> nghỉ 15 phút rồi tiếp nha|FOCUS_REST minutes=15
+06-0792|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 45 phút học Anh >> ~hết giờ >> thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0793|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 30 phút dịch tài liệu >> ~hết giờ >> chưa xong, thêm 15 phút|FOCUS_EXTEND minutes=15
+06-0794|Hết giờ|tự soạn|cất riêng|chuẩn|bấm giờ 90 phút học từ vựng >> ~hết giờ >> lần này 25 phút|FOCUS_START minutes=25
+06-0795|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 50 phút code bài tập >> ~hết giờ >> xong code bài tập rồi, chuyển sang làm slide|FOCUS_START item=làm slide
+06-0796|Hết giờ|tự soạn|cất riêng|chuẩn|bấm giờ 90 phút ôn thi >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-0797|Hết giờ|tự soạn|mở|viết tắt|bấm giờ 90 phút viết báo cáo >> ~hết giờ >> đừng tính hiệp vừa r|FOCUS_DISCARD
+06-0798|Hết giờ|tự soạn|mở|không dấu|bấm giờ 90 phút viết báo cáo >> ~hết giờ >> nghi 15 phut >> thôi nghỉ 10 phút nhe|FOCUS_REST minutes=10
+06-0799|Thống kê|tự soạn|cất riêng|chuẩn|soạn giáo án 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0800|Thống kê|tự soạn|mở|chuẩn|soạn giáo án 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tuần này thế nào|FOCUS_REPORT range=week
+06-0801|Thống kê|tự soạn|mở|viết tắt|luyện đề 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> riêng luyện đề dc mấy tiếng|FOCUS_REPORT item=luyện đề
+06-0802|Thống kê|tự soạn|mở|thêm từ đệm|soạn giáo án 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> ờ hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0803|Thống kê|tự soạn|mở|chuẩn|tập trung 45 phút đọc sách >> ~hết giờ >> xong >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0804|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 25 phút code bài tập >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0805|Thống kê|tự soạn|mở|chuẩn|tập trung 30 phút dịch tài liệu >> ~hết giờ >> xong >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0806|Thống kê|tự soạn|mở|chuẩn|tập trung 45 phút soạn giáo án >> ~hết giờ >> xong >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0807|Thống kê|tự soạn|mở|viết tắt|tập trung 50 phút dịch tài liệu >> ~hết giờ >> xong >> hôm qua có làm j ko|FOCUS_REPORT range=yesterday
+06-0808|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút soạn giáo án >> ~hết giờ >> xong >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0809|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|tập trung 45 phút làm slide >> 60 phút nữa nhắc mình gửi hồ sơ nhá|REMINDER_ADD item=gửi hồ sơ minutes=60
+06-0810|Dễ nhầm|tự soạn|mở|không dấu|tập trung 60 phút đọc sách >> an trua 25k|EXPENSE_ADD amount=25000
+06-0811|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút dịch tài liệu >> tập trung ở cổng trường lúc 2h chiều|ASK
+06-0812|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 60 phút đọc sách >> mai 2h chiều họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=14:00
+06-0813|Dễ nhầm|tự soạn|mở|không dấu|tập trung 60 phút học Anh >> Khoa khong tap trung gi ca|NONE
+06-0814|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút học từ vựng >> luộc trứng mất 10 phút|NONE
+06-0815|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút học Anh >> nghỉ phép 2 ngày|NONE
+06-0816|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút luyện đề >> mua đồng hồ bấm giờ 2 triệu|EXPENSE_ADD amount=2000000
+06-0817|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 50 phút viết báo cáo >> xem phim 90 phút|ASK
+06-0818|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút học từ vựng >> hiệp hai đá hay hơn|NONE
+06-0819|Bắt đầu|tự soạn|mở|chuẩn|đếm 60 phút cho mình học Anh >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0820|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 45 phút cho mình viết báo cáo >> làm 5 hiệp nghen|FOCUS_SET rounds=5
+06-0821|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 45 phút cho mình đọc sách >> 2 hiệp, nghỉ giữa 15 phút|FOCUS_SET rounds=2 rest=15
+06-0822|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 60 phút cho mình làm slide >> à 90 phút đi|FOCUS_SET minutes=90
+06-0823|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình học Anh >> còn bao lâu nữa|FOCUS_STATUS
+06-0824|Bắt đầu|tự soạn|mở|chuẩn|đếm 60 phút cho mình code bài tập >> còn mấy phút|FOCUS_STATUS
+06-0825|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 30 phút cho mình học Anh >> dừng nghen|FOCUS_STOP
+06-0826|Bắt đầu|tự soạn|mở|chuẩn|đếm 60 phút cho mình làm slide >> tạm dừng, có khách|FOCUS_PAUSE
+06-0827|Bắt đầu|tự soạn|mở|không dấu|đếm 60 phút cho mình ôn thi >> tam dung >> chạy tiếp|FOCUS_RESUME
+06-0828|Bắt đầu|tự soạn|mở|không dấu|đếm 25 phút cho mình làm slide >> tam dung >> thôi nghỉ luôn|FOCUS_STOP
+06-0829|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 60 phút cho mình viết báo cáo >> thêm 15 phút|FOCUS_EXTEND minutes=15
+06-0830|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình ôn thi >> đổi sang code bài tập|FOCUS_SET item=code bài tập
+06-0831|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 90 phút cho mình luyện đề >> ê đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-0832|Bắt đầu|tự soạn|mở|chuẩn|đếm 90 phút cho mình dịch tài liệu >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-0833|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình học từ vựng >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0834|Bắt đầu|tự soạn|cất riêng|không dấu|đếm 50 phút cho mình học Anh >> xong som roi|FOCUS_FINISH
+06-0835|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 50 phút code bài tập, 4 hiệp >> ~hết giờ >> à làm hiệp nữa|FOCUS_START minutes=50
+06-0836|Hết giờ|tự soạn|mở|không dấu|pomodoro 30 phút viết báo cáo, 3 hiệp >> ~hết giờ >> tiep di|FOCUS_START
+06-0837|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 25 phút học Anh, 2 hiệp >> ~hết giờ >> bot ơi nghỉ 15 phút rồi tiếp|FOCUS_REST minutes=15
+06-0838|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 90 phút học Anh, 2 hiệp >> ~hết giờ >> à thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0839|Hết giờ|tự soạn|mở|chuẩn|pomodoro 50 phút đọc sách, 4 hiệp >> ~hết giờ >> chưa xong, thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0840|Hết giờ|tự soạn|cất riêng|chuẩn|pomodoro 90 phút dịch tài liệu, 3 hiệp >> ~hết giờ >> lần này 30 phút|FOCUS_START minutes=30
+06-0841|Hết giờ|tự soạn|mở|không dấu|pomodoro 90 phút code bài tập, 2 hiệp >> ~hết giờ >> xong code bai tap roi, chuyen sang soan giao an|FOCUS_START item=soạn giáo án
+06-0842|Hết giờ|tự soạn|cất riêng|thêm từ đệm|pomodoro 45 phút đọc sách, 2 hiệp >> ~hết giờ >> ờ nãy giờ lướt điện thoại không à|ASK
+06-0843|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút làm slide, 5 hiệp >> ~hết giờ >> đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-0844|Hết giờ|tự soạn|mở|không dấu|pomodoro 25 phút code bài tập, 5 hiệp >> ~hết giờ >> nghi 5 phut >> thôi nghỉ 15 phút|FOCUS_REST minutes=15
+06-0845|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0846|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút học Anh >> ~hết giờ >> xong >> tuần này thế nào|FOCUS_REPORT range=week
+06-0847|Thống kê|tự soạn|mở|chuẩn|tập trung 90 phút đọc sách >> ~hết giờ >> xong >> riêng đọc sách được mấy tiếng|FOCUS_REPORT item=đọc sách
+06-0848|Thống kê|tự soạn|mở|viết tắt|tập trung 90 phút đọc sách >> ~hết giờ >> xong >> hnay tập trung dc bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0849|Thống kê|tự soạn|mở|thêm từ đệm|học Anh 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng nha|FOCUS_GOAL minutes=120
+06-0850|Thống kê|tự soạn|cất riêng|không dấu|viết báo cáo 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> dat muc tieu chua|FOCUS_REPORT field=goal
+06-0851|Thống kê|tự soạn|mở|viết tắt|ôn thi 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa r|FOCUS_DISCARD
+06-0852|Thống kê|tự soạn|mở|chuẩn|tập trung 45 phút luyện đề >> ~hết giờ >> xong >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0853|Thống kê|tự soạn|mở|chuẩn|học Anh 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0854|Thống kê|tự soạn|mở|chuẩn|dịch tài liệu 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0855|Dễ nhầm|tự soạn|cất riêng|viết tắt|bấm giờ 90 phút ôn thi >> 45 phút nữa nhắc mk đóng tiền điện|REMINDER_ADD item=đóng tiền điện minutes=45
+06-0856|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 60 phút học Anh >> ăn trưa 30 ngàn|EXPENSE_ADD amount=30000
+06-0857|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 45 phút ôn thi >> ờ tập trung ở cổng trường lúc 11h trưa|ASK
+06-0858|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút soạn giáo án >> mai 11h trưa họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=11:00
+06-0859|Dễ nhầm|tự soạn|mở|viết tắt|bấm giờ 90 phút học Anh >> Sơn ko tập trung j cả|NONE
+06-0860|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 60 phút viết báo cáo >> luộc trứng mất 10 phút|NONE
+06-0861|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 50 phút code bài tập >> nghi phep 2 ngay|NONE
+06-0862|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút code bài tập >> mua đồng hồ bấm giờ 1tr2|EXPENSE_ADD amount=1200000
+06-0863|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 90 phút ôn thi >> xem phim 90 phut|ASK
+06-0864|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút học từ vựng >> hiệp hai đá hay hơn|NONE
+06-0865|Bắt đầu|tự soạn|mở|chuẩn|tập trung 50 phút luyện đề >> nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-0866|Bắt đầu|tự soạn|mở|chuẩn|tập trung 60 phút học Anh >> làm 3 hiệp|FOCUS_SET rounds=3
+06-0867|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 25 phút học từ vựng >> 5 hiệp, nghỉ giữa 10 phút|FOCUS_SET rounds=5 rest=10
+06-0868|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 90 phút làm slide >> à 45 phút đi|FOCUS_SET minutes=45
+06-0869|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 50 phút soạn giáo án >> bot ơi còn bao lâu nữa|FOCUS_STATUS
+06-0870|Bắt đầu|tự soạn|mở|chuẩn|tập trung 30 phút soạn giáo án >> còn mấy phút|FOCUS_STATUS
+06-0871|Bắt đầu|tự soạn|mở|chuẩn|tập trung 90 phút luyện đề >> dừng|FOCUS_STOP
+06-0872|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 50 phút code bài tập >> tạm dừng, có khách nghen|FOCUS_PAUSE
+06-0873|Bắt đầu|tự soạn|mở|chuẩn|tập trung 60 phút luyện đề >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0874|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 50 phút học từ vựng >> tạm dừng >> thôi nghỉ luôn nhé|FOCUS_STOP
+06-0875|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 45 phút viết báo cáo >> thêm 15 phút|FOCUS_EXTEND minutes=15
+06-0876|Bắt đầu|tự soạn|mở|chuẩn|tập trung 50 phút viết báo cáo >> đổi sang code bài tập|FOCUS_SET item=code bài tập
+06-0877|Bắt đầu|tự soạn|mở|không dấu|tập trung 60 phút luyện đề >> dung nhan gi trong luc nay|FOCUS_SET mute=true
+06-0878|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 60 phút dịch tài liệu >> bắt đầu lại từ đầu nhe|FOCUS_RESTART
+06-0879|Bắt đầu|tự soạn|mở|thêm từ đệm|tập trung 45 phút luyện đề >> bot ơi hiệp mấy rồi|FOCUS_STATUS field=round
+06-0880|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 90 phút viết báo cáo >> xong sớm rồi|FOCUS_FINISH
+06-0881|Hết giờ|tự soạn|mở|thêm từ đệm|tập trung 50 phút làm slide >> ~hết giờ >> làm hiệp nữa nhá|FOCUS_START minutes=50
+06-0882|Hết giờ|tự soạn|mở|chuẩn|tập trung 90 phút ôn thi >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0883|Hết giờ|tự soạn|mở|chuẩn|tập trung 60 phút đọc sách >> ~hết giờ >> nghỉ 5 phút rồi tiếp|FOCUS_REST minutes=5
+06-0884|Hết giờ|tự soạn|mở|không dấu|tập trung 30 phút học từ vựng >> ~hết giờ >> thoi hom nay du roi|FOCUS_END_DAY
+06-0885|Hết giờ|tự soạn|mở|chuẩn|tập trung 30 phút học Anh >> ~hết giờ >> chưa xong, thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0886|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 90 phút học Anh >> ~hết giờ >> lần này 45 phút|FOCUS_START minutes=45
+06-0887|Hết giờ|tự soạn|mở|không dấu|tập trung 50 phút ôn thi >> ~hết giờ >> xong on thi roi, chuyen sang soan giao an|FOCUS_START item=soạn giáo án
+06-0888|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 90 phút viết báo cáo >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-0889|Hết giờ|tự soạn|mở|chuẩn|tập trung 30 phút dịch tài liệu >> ~hết giờ >> đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-0890|Hết giờ|tự soạn|mở|thêm từ đệm|tập trung 45 phút viết báo cáo >> ~hết giờ >> nghỉ 5 phút >> à thôi nghỉ 10 phút|FOCUS_REST minutes=10
+06-0891|Thống kê|tự soạn|cất riêng|chuẩn|luyện đề 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0892|Thống kê|tự soạn|mở|không dấu|học Anh 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tuan nay the nao|FOCUS_REPORT range=week
+06-0893|Thống kê|tự soạn|mở|chuẩn|soạn giáo án 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> riêng soạn giáo án được mấy tiếng|FOCUS_REPORT item=soạn giáo án
+06-0894|Thống kê|tự soạn|mở|thêm từ đệm|code bài tập 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> bot ơi hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0895|Thống kê|tự soạn|mở|chuẩn|tập trung 60 phút code bài tập >> ~hết giờ >> xong >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0896|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 60 phút luyện đề >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0897|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút học từ vựng >> ~hết giờ >> xong >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0898|Thống kê|tự soạn|mở|viết tắt|tập trung 50 phút làm slide >> ~hết giờ >> xong >> mấy giờ mk tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0899|Thống kê|tự soạn|mở|chuẩn|tập trung 60 phút làm slide >> ~hết giờ >> xong >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0900|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút viết báo cáo >> ~hết giờ >> xong >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0901|Dễ nhầm|tự soạn|cất riêng|không dấu|tập trung 60 phút dịch tài liệu >> 30 phut nua nhac minh don con|REMINDER_ADD item=đón con minutes=30
+06-0902|Dễ nhầm|tự soạn|mở|không dấu|tập trung 60 phút luyện đề >> an trua 65k|EXPENSE_ADD amount=65000
+06-0903|Dễ nhầm|tự soạn|mở|không dấu|tập trung 50 phút code bài tập >> tap trung o cong truong luc 9h30|ASK
+06-0904|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 25 phút soạn giáo án >> mai 15h họp tập trung toàn công ty nhắc mình nghen|REMINDER_ADD date=2026-12-17 time=15:00
+06-0905|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút học Anh >> Ngọc không tập trung gì cả|NONE
+06-0906|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 50 phút ôn thi >> ờ luộc trứng mất 10 phút|NONE
+06-0907|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 90 phút ôn thi >> bot ơi nghỉ phép 2 ngày|NONE
+06-0908|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút soạn giáo án >> mua đồng hồ bấm giờ 3tr5|EXPENSE_ADD amount=3500000
+06-0909|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 60 phút code bài tập >> xem phim 90 phút|ASK
+06-0910|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 50 phút làm slide >> hiệp hai đá hay hơn|NONE
+06-0911|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 60 phút soạn giáo án >> nghỉ 5 phút nhé|FOCUS_SET rest=5
+06-0912|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 90 phút đọc sách >> làm 2 hiệp|FOCUS_SET rounds=2
+06-0913|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 30 phút đọc sách >> 3 hiệp, nghỉ giữa 10 phút|FOCUS_SET rounds=3 rest=10
+06-0914|Bắt đầu|tự soạn|cất riêng|không dấu|bấm giờ 45 phút đọc sách >> a 90 phut di|FOCUS_SET minutes=90
+06-0915|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 45 phút dịch tài liệu >> còn bao lâu nữa|FOCUS_STATUS
+06-0916|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 25 phút học từ vựng >> còn mấy phút|FOCUS_STATUS
+06-0917|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 25 phút dịch tài liệu >> dung|FOCUS_STOP
+06-0918|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 50 phút dịch tài liệu >> tạm dừng, có khách|FOCUS_PAUSE
+06-0919|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 25 phút luyện đề >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-0920|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 90 phút học Anh >> tạm dừng >> thoi nghi luon|FOCUS_STOP
+06-0921|Bắt đầu|tự soạn|cất riêng|chuẩn|bấm giờ 50 phút dịch tài liệu >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0922|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 90 phút ôn thi >> đổi sang viết báo cáo|FOCUS_SET item=viết báo cáo
+06-0923|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 50 phút viết báo cáo >> dung nhan gi trong luc nay|FOCUS_SET mute=true
+06-0924|Bắt đầu|tự soạn|mở|không dấu|bấm giờ 50 phút ôn thi >> bat dau lai tu dau|FOCUS_RESTART
+06-0925|Bắt đầu|tự soạn|mở|chuẩn|bấm giờ 90 phút viết báo cáo >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0926|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|bấm giờ 90 phút học Anh >> bot ơi xong sớm rồi|FOCUS_FINISH
+06-0927|Hết giờ|tự soạn|mở|chuẩn|pomodoro 60 phút đọc sách, 3 hiệp >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=60
+06-0928|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 90 phút code bài tập >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0929|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 90 phút học từ vựng >> ~hết giờ >> nghỉ 15 phút rồi tiếp|FOCUS_REST minutes=15
+06-0930|Hết giờ|tự soạn|mở|thêm từ đệm|bấm giờ 30 phút học Anh >> ~hết giờ >> ờ thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0931|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 90 phút luyện đề >> ~hết giờ >> chưa xong, thêm 15 phút|FOCUS_EXTEND minutes=15
+06-0932|Hết giờ|tự soạn|cất riêng|chuẩn|bấm giờ 25 phút làm slide >> ~hết giờ >> lần này 50 phút|FOCUS_START minutes=50
+06-0933|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 25 phút đọc sách >> ~hết giờ >> xong đọc sách rồi, chuyển sang luyện đề|FOCUS_START item=luyện đề
+06-0934|Hết giờ|tự soạn|cất riêng|thêm từ đệm|bấm giờ 30 phút luyện đề >> ~hết giờ >> à nãy giờ lướt điện thoại không à|ASK
+06-0935|Hết giờ|tự soạn|mở|không dấu|bấm giờ 60 phút ôn thi >> ~hết giờ >> dung tinh hiep vua roi|FOCUS_DISCARD
+06-0936|Hết giờ|tự soạn|mở|không dấu|bấm giờ 60 phút học từ vựng >> ~hết giờ >> nghi 10 phut >> thôi nghỉ 15 phút|FOCUS_REST minutes=15
+06-0937|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 25 phút làm slide >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-0938|Thống kê|tự soạn|mở|chuẩn|tập trung 30 phút dịch tài liệu >> ~hết giờ >> xong >> tuần này thế nào|FOCUS_REPORT range=week
+06-0939|Thống kê|tự soạn|mở|viết tắt|tập trung 60 phút viết báo cáo >> ~hết giờ >> xong >> riêng viết báo cáo dc mấy tiếng|FOCUS_REPORT item=viết báo cáo
+06-0940|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút làm slide >> ~hết giờ >> xong >> hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0941|Thống kê|tự soạn|mở|chuẩn|code bài tập 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-0942|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 30 phút đọc sách >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0943|Thống kê|tự soạn|mở|chuẩn|luyện đề 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-0944|Thống kê|tự soạn|mở|thêm từ đệm|học Anh 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> ờ mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0945|Thống kê|tự soạn|mở|viết tắt|ôn thi 45 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm j ko|FOCUS_REPORT range=yesterday
+06-0946|Thống kê|tự soạn|mở|chuẩn|soạn giáo án 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0947|Dễ nhầm|tự soạn|cất riêng|chuẩn|bấm giờ 45 phút học từ vựng >> 90 phút nữa nhắc mình tưới cây|REMINDER_ADD item=tưới cây minutes=90
+06-0948|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 90 phút luyện đề >> ăn trưa 80k|EXPENSE_ADD amount=80000
+06-0949|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 60 phút code bài tập >> tap trung o cong truong luc 15h|ASK
+06-0950|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút ôn thi >> mai 9 giờ tối họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=21:00
+06-0951|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 50 phút luyện đề >> ê Bình không tập trung gì cả|NONE
+06-0952|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút học Anh >> luộc trứng mất 10 phút|NONE
+06-0953|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 45 phút viết báo cáo >> nghỉ phép 2 ngày|NONE
+06-0954|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 90 phút làm slide >> mua dong ho bam gio 50k|EXPENSE_ADD amount=50000
+06-0955|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút học Anh >> xem phim 90 phút|ASK
+06-0956|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 25 phút học từ vựng >> hiệp hai đá hay hơn|NONE
+06-0957|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 90 phút để học từ vựng >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-0958|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 50 phút để đọc sách >> làm 3 hiệp|FOCUS_SET rounds=3
+06-0959|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|bật pomodoro 45 phút để dịch tài liệu >> 3 hiệp, nghỉ giữa 5 phút nhe|FOCUS_SET rounds=3 rest=5
+06-0960|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 30 phút để đọc sách >> à 60 phút đi|FOCUS_SET minutes=60
+06-0961|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 45 phút để ôn thi >> con bao lau nua|FOCUS_STATUS
+06-0962|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 50 phút để luyện đề >> còn mấy phút|FOCUS_STATUS
+06-0963|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 90 phút để học Anh >> dừng|FOCUS_STOP
+06-0964|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 45 phút để luyện đề >> ừm tạm dừng, có khách|FOCUS_PAUSE
+06-0965|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 60 phút để soạn giáo án >> tạm dừng nhá >> chạy tiếp nhé|FOCUS_RESUME
+06-0966|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 60 phút để soạn giáo án >> tam dung >> thôi nghỉ luôn|FOCUS_STOP
+06-0967|Bắt đầu|tự soạn|cất riêng|chuẩn|bật pomodoro 45 phút để đọc sách >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-0968|Bắt đầu|tự soạn|mở|thêm từ đệm|bật pomodoro 45 phút để ôn thi >> đổi sang code bài tập giùm cái|FOCUS_SET item=code bài tập
+06-0969|Bắt đầu|tự soạn|mở|viết tắt|bật pomodoro 90 phút để viết báo cáo >> đừng nhắn j trong lúc này|FOCUS_SET mute=true
+06-0970|Bắt đầu|tự soạn|mở|không dấu|bật pomodoro 90 phút để làm slide >> bat dau lai tu dau|FOCUS_RESTART
+06-0971|Bắt đầu|tự soạn|mở|chuẩn|bật pomodoro 50 phút để viết báo cáo >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-0972|Bắt đầu|tự soạn|cất riêng|viết tắt|bật pomodoro 60 phút để dịch tài liệu >> xong sớm r|FOCUS_FINISH
+06-0973|Hết giờ|tự soạn|mở|chuẩn|pomodoro 45 phút ôn thi, 2 hiệp >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=45
+06-0974|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút soạn giáo án, 2 hiệp >> ~hết giờ >> tiếp đi|FOCUS_START
+06-0975|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 90 phút viết báo cáo, 5 hiệp >> ~hết giờ >> nghỉ 10 phút rồi tiếp nghen|FOCUS_REST minutes=10
+06-0976|Hết giờ|tự soạn|mở|thêm từ đệm|pomodoro 50 phút học Anh, 4 hiệp >> ~hết giờ >> ờ thôi hôm nay đủ rồi|FOCUS_END_DAY
+06-0977|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút ôn thi, 5 hiệp >> ~hết giờ >> chưa xong, thêm 10 phút|FOCUS_EXTEND minutes=10
+06-0978|Hết giờ|tự soạn|cất riêng|không dấu|pomodoro 50 phút đọc sách, 4 hiệp >> ~hết giờ >> lan nay 45 phut|FOCUS_START minutes=45
+06-0979|Hết giờ|tự soạn|mở|viết tắt|pomodoro 45 phút viết báo cáo, 4 hiệp >> ~hết giờ >> xong viết báo cáo r, chuyển sang làm slide|FOCUS_START item=làm slide
+06-0980|Hết giờ|tự soạn|cất riêng|chuẩn|pomodoro 60 phút soạn giáo án, 2 hiệp >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-0981|Hết giờ|tự soạn|mở|chuẩn|tập trung 30 phút làm slide >> ~hết giờ >> đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-0982|Hết giờ|tự soạn|mở|chuẩn|pomodoro 30 phút dịch tài liệu, 5 hiệp >> ~hết giờ >> nghỉ 5 phút >> thôi nghỉ 10 phút|FOCUS_REST minutes=10
+06-0983|Thống kê|tự soạn|cất riêng|viết tắt|viết báo cáo 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hnay tập trung dc bao lâu|FOCUS_REPORT range=today
+06-0984|Thống kê|tự soạn|mở|chuẩn|viết báo cáo 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tuần này thế nào|FOCUS_REPORT range=week
+06-0985|Thống kê|tự soạn|mở|chuẩn|học từ vựng 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> riêng học từ vựng được mấy tiếng|FOCUS_REPORT item=học từ vựng
+06-0986|Thống kê|tự soạn|mở|viết tắt|dịch tài liệu 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hnay tập trung dc bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-0987|Thống kê|tự soạn|mở|không dấu|tập trung 30 phút dịch tài liệu >> ~hết giờ >> xong >> dat muc tieu moi ngay 2 tieng|FOCUS_GOAL minutes=120
+06-0988|Thống kê|tự soạn|cất riêng|thêm từ đệm|tập trung 25 phút soạn giáo án >> ~hết giờ >> xong >> này đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-0989|Thống kê|tự soạn|mở|viết tắt|luyện đề 90 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa r|FOCUS_DISCARD
+06-0990|Thống kê|tự soạn|mở|chuẩn|tập trung 30 phút viết báo cáo >> ~hết giờ >> xong >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-0991|Thống kê|tự soạn|mở|chuẩn|tập trung 60 phút học từ vựng >> ~hết giờ >> xong >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-0992|Thống kê|tự soạn|mở|chuẩn|code bài tập 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-0993|Dễ nhầm|tự soạn|cất riêng|không dấu|tập trung 50 phút code bài tập >> 90 phut nua nhac minh dong tien dien|REMINDER_ADD item=đóng tiền điện minutes=90
+06-0994|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 60 phút đọc sách >> ăn trưa 20k nghen|EXPENSE_ADD amount=20000
+06-0995|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 45 phút soạn giáo án >> tập trung ở cổng trường lúc 2h chiều|ASK
+06-0996|Dễ nhầm|tự soạn|mở|viết tắt|tập trung 60 phút học Anh >> mai 2h chiều họp tập trung toàn công ty nhắc mk|REMINDER_ADD date=2026-12-17 time=14:00
+06-0997|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 30 phút ôn thi >> Quân không tập trung gì cả|NONE
+06-0998|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút viết báo cáo >> luộc trứng mất 10 phút|NONE
+06-0999|Dễ nhầm|tự soạn|mở|không dấu|tập trung 30 phút viết báo cáo >> nghi phep 2 ngay|NONE
+06-1000|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 45 phút dịch tài liệu >> mua đồng hồ bấm giờ 2 triệu nhá|EXPENSE_ADD amount=2000000
+06-1001|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 60 phút soạn giáo án >> bot ơi xem phim 90 phút|ASK
+06-1002|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 30 phút ôn thi >> hiệp hai đá hay hơn|NONE
+06-1003|Bắt đầu|tự soạn|mở|chuẩn|mình làm slide 30 phút, canh giờ giúp >> nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-1004|Bắt đầu|tự soạn|mở|chuẩn|mình đọc sách 90 phút, canh giờ giúp >> làm 5 hiệp|FOCUS_SET rounds=5
+06-1005|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|mình soạn giáo án 50 phút, canh giờ giúp >> 5 hiệp, nghỉ giữa 10 phút nhé|FOCUS_SET rounds=5 rest=10
+06-1006|Bắt đầu|tự soạn|cất riêng|chuẩn|mình đọc sách 45 phút, canh giờ giúp >> à 50 phút đi|FOCUS_SET minutes=50
+06-1007|Bắt đầu|tự soạn|mở|không dấu|mình viết báo cáo 25 phút, canh giờ giúp >> con bao lau nua|FOCUS_STATUS
+06-1008|Bắt đầu|tự soạn|mở|thêm từ đệm|mình học Anh 30 phút, canh giờ giúp >> này còn mấy phút|FOCUS_STATUS
+06-1009|Bắt đầu|tự soạn|mở|chuẩn|mình dịch tài liệu 50 phút, canh giờ giúp >> dừng|FOCUS_STOP
+06-1010|Bắt đầu|tự soạn|mở|không dấu|mình code bài tập 30 phút, canh giờ giúp >> tam dung, co khach|FOCUS_PAUSE
+06-1011|Bắt đầu|tự soạn|mở|chuẩn|mình luyện đề 30 phút, canh giờ giúp >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-1012|Bắt đầu|tự soạn|mở|không dấu|mình dịch tài liệu 90 phút, canh giờ giúp >> tam dung >> thoi nghi luon|FOCUS_STOP
+06-1013|Bắt đầu|tự soạn|cất riêng|chuẩn|mình học Anh 30 phút, canh giờ giúp >> thêm 10 phút|FOCUS_EXTEND minutes=10
+06-1014|Bắt đầu|tự soạn|mở|không dấu|mình viết báo cáo 30 phút, canh giờ giúp >> doi sang hoc tu vung|FOCUS_SET item=học từ vựng
+06-1015|Bắt đầu|tự soạn|mở|không dấu|mình làm slide 50 phút, canh giờ giúp >> dung nhan gi trong luc nay|FOCUS_SET mute=true
+06-1016|Bắt đầu|tự soạn|mở|chuẩn|mình soạn giáo án 60 phút, canh giờ giúp >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-1017|Bắt đầu|tự soạn|mở|chuẩn|mình học từ vựng 90 phút, canh giờ giúp >> hiệp mấy rồi|FOCUS_STATUS field=round
+06-1018|Bắt đầu|tự soạn|cất riêng|chuẩn|mình viết báo cáo 90 phút, canh giờ giúp >> xong sớm rồi|FOCUS_FINISH
+06-1019|Hết giờ|tự soạn|mở|chuẩn|tập trung 25 phút ôn thi >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=25
+06-1020|Hết giờ|tự soạn|mở|không dấu|tập trung 30 phút đọc sách >> ~hết giờ >> tiep di|FOCUS_START
+06-1021|Hết giờ|tự soạn|mở|chuẩn|tập trung 90 phút học từ vựng >> ~hết giờ >> nghỉ 15 phút rồi tiếp|FOCUS_REST minutes=15
+06-1022|Hết giờ|tự soạn|mở|viết tắt|tập trung 90 phút viết báo cáo >> ~hết giờ >> thôi hnay đủ r|FOCUS_END_DAY
+06-1023|Hết giờ|tự soạn|mở|chuẩn|tập trung 45 phút dịch tài liệu >> ~hết giờ >> chưa xong, thêm 5 phút|FOCUS_EXTEND minutes=5
+06-1024|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 50 phút học Anh >> ~hết giờ >> lần này 25 phút|FOCUS_START minutes=25
+06-1025|Hết giờ|tự soạn|mở|không dấu|tập trung 60 phút ôn thi >> ~hết giờ >> xong on thi roi, chuyen sang doc sach|FOCUS_START item=đọc sách
+06-1026|Hết giờ|tự soạn|cất riêng|chuẩn|tập trung 30 phút dịch tài liệu >> ~hết giờ >> nãy giờ lướt điện thoại không à|ASK
+06-1027|Hết giờ|tự soạn|mở|chuẩn|tập trung 30 phút code bài tập >> ~hết giờ >> đừng tính hiệp vừa rồi|FOCUS_DISCARD
+06-1028|Hết giờ|tự soạn|mở|chuẩn|tập trung 25 phút dịch tài liệu >> ~hết giờ >> nghỉ 10 phút >> thôi nghỉ 15 phút|FOCUS_REST minutes=15
+06-1029|Thống kê|tự soạn|cất riêng|viết tắt|tập trung 25 phút luyện đề >> ~hết giờ >> xong >> hnay tập trung dc bao lâu|FOCUS_REPORT range=today
+06-1030|Thống kê|tự soạn|mở|chuẩn|soạn giáo án 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> tuần này thế nào|FOCUS_REPORT range=week
+06-1031|Thống kê|tự soạn|mở|chuẩn|tập trung 90 phút code bài tập >> ~hết giờ >> xong >> riêng code bài tập được mấy tiếng|FOCUS_REPORT item=code bài tập
+06-1032|Thống kê|tự soạn|mở|không dấu|tập trung 25 phút học Anh >> ~hết giờ >> xong >> hom nay tap trung duoc bao lau >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-1033|Thống kê|tự soạn|mở|chuẩn|viết báo cáo 30 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-1034|Thống kê|tự soạn|cất riêng|chuẩn|học Anh 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-1035|Thống kê|tự soạn|mở|chuẩn|soạn giáo án 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-1036|Thống kê|tự soạn|mở|viết tắt|dịch tài liệu 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> mấy giờ mk tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-1037|Thống kê|tự soạn|mở|chuẩn|làm slide 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm qua có làm gì không|FOCUS_REPORT range=yesterday
+06-1038|Thống kê|tự soạn|mở|thêm từ đệm|tập trung 50 phút học Anh >> ~hết giờ >> xong >> này tắt mục tiêu đi|FOCUS_GOAL off=true
+06-1039|Dễ nhầm|tự soạn|cất riêng|không dấu|bấm giờ 50 phút làm slide >> 90 phut nua nhac minh hop nhom|REMINDER_ADD item=họp nhóm minutes=90
+06-1040|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 50 phút dịch tài liệu >> ăn trưa 100k nhé|EXPENSE_ADD amount=100000
+06-1041|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 25 phút làm slide >> tap trung o cong truong luc 11h trua|ASK
+06-1042|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút làm slide >> mai 15h họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=15:00
+06-1043|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 25 phút dịch tài liệu >> Bình không tập trung gì cả|NONE
+06-1044|Dễ nhầm|tự soạn|mở|thêm từ đệm|bấm giờ 45 phút soạn giáo án >> này luộc trứng mất 10 phút|NONE
+06-1045|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 90 phút học từ vựng >> nghỉ phép 2 ngày|NONE
+06-1046|Dễ nhầm|tự soạn|mở|không dấu|bấm giờ 25 phút ôn thi >> mua dong ho bam gio 90k|EXPENSE_ADD amount=90000
+06-1047|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 50 phút viết báo cáo >> xem phim 90 phút|ASK
+06-1048|Dễ nhầm|tự soạn|mở|chuẩn|bấm giờ 30 phút viết báo cáo >> hiệp hai đá hay hơn|NONE
+06-1049|Bắt đầu|tự soạn|mở|chuẩn|đếm 25 phút cho mình dịch tài liệu >> nghỉ 15 phút nhé|FOCUS_SET rest=15
+06-1050|Bắt đầu|tự soạn|mở|thêm từ đệm|đếm 30 phút cho mình dịch tài liệu >> làm 3 hiệp nhe|FOCUS_SET rounds=3
+06-1051|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|đếm 30 phút cho mình học Anh >> 3 hiệp, nghỉ giữa 5 phút nhá|FOCUS_SET rounds=3 rest=5
+06-1052|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 45 phút cho mình làm slide >> à 60 phút đi|FOCUS_SET minutes=60
+06-1053|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình đọc sách >> còn bao lâu nữa|FOCUS_STATUS
+06-1054|Bắt đầu|tự soạn|mở|không dấu|đếm 25 phút cho mình code bài tập >> con may phut|FOCUS_STATUS
+06-1055|Bắt đầu|tự soạn|mở|chuẩn|đếm 45 phút cho mình viết báo cáo >> dừng|FOCUS_STOP
+06-1056|Bắt đầu|tự soạn|mở|chuẩn|đếm 25 phút cho mình ôn thi >> tạm dừng, có khách|FOCUS_PAUSE
+06-1057|Bắt đầu|tự soạn|mở|chuẩn|đếm 90 phút cho mình code bài tập >> tạm dừng >> chạy tiếp|FOCUS_RESUME
+06-1058|Bắt đầu|tự soạn|mở|chuẩn|đếm 60 phút cho mình dịch tài liệu >> tạm dừng >> thôi nghỉ luôn|FOCUS_STOP
+06-1059|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 45 phút cho mình code bài tập >> thêm 5 phút|FOCUS_EXTEND minutes=5
+06-1060|Bắt đầu|tự soạn|mở|chuẩn|đếm 90 phút cho mình dịch tài liệu >> đổi sang học từ vựng|FOCUS_SET item=học từ vựng
+06-1061|Bắt đầu|tự soạn|mở|chuẩn|đếm 30 phút cho mình soạn giáo án >> đừng nhắn gì trong lúc này|FOCUS_SET mute=true
+06-1062|Bắt đầu|tự soạn|mở|chuẩn|đếm 50 phút cho mình ôn thi >> bắt đầu lại từ đầu|FOCUS_RESTART
+06-1063|Bắt đầu|tự soạn|mở|viết tắt|đếm 25 phút cho mình làm slide >> hiệp mấy r|FOCUS_STATUS field=round
+06-1064|Bắt đầu|tự soạn|cất riêng|chuẩn|đếm 50 phút cho mình làm slide >> xong sớm rồi|FOCUS_FINISH
+06-1065|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 60 phút ôn thi >> ~hết giờ >> làm hiệp nữa|FOCUS_START minutes=60
+06-1066|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 45 phút soạn giáo án >> ~hết giờ >> tiếp đi|FOCUS_START
+06-1067|Hết giờ|tự soạn|mở|thêm từ đệm|bấm giờ 30 phút học từ vựng >> ~hết giờ >> nghỉ 15 phút rồi tiếp nhe|FOCUS_REST minutes=15
+06-1068|Hết giờ|tự soạn|mở|viết tắt|bấm giờ 30 phút đọc sách >> ~hết giờ >> thôi hnay đủ r|FOCUS_END_DAY
+06-1069|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 25 phút làm slide >> ~hết giờ >> chưa xong, thêm 5 phút|FOCUS_EXTEND minutes=5
+06-1070|Hết giờ|tự soạn|cất riêng|chuẩn|bấm giờ 30 phút soạn giáo án >> ~hết giờ >> lần này 45 phút|FOCUS_START minutes=45
+06-1071|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 90 phút làm slide >> ~hết giờ >> xong làm slide rồi, chuyển sang code bài tập|FOCUS_START item=code bài tập
+06-1072|Hết giờ|tự soạn|cất riêng|viết tắt|bấm giờ 45 phút viết báo cáo >> ~hết giờ >> nãy giờ lướt điện thoại ko à|ASK
+06-1073|Hết giờ|tự soạn|mở|viết tắt|bấm giờ 30 phút ôn thi >> ~hết giờ >> đừng tính hiệp vừa r|FOCUS_DISCARD
+06-1074|Hết giờ|tự soạn|mở|chuẩn|bấm giờ 60 phút học từ vựng >> ~hết giờ >> nghỉ 5 phút >> thôi nghỉ 10 phút|FOCUS_REST minutes=10
+06-1075|Thống kê|tự soạn|cất riêng|chuẩn|dịch tài liệu 50 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm nay tập trung được bao lâu|FOCUS_REPORT range=today
+06-1076|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút ôn thi >> ~hết giờ >> xong >> tuần này thế nào|FOCUS_REPORT range=week
+06-1077|Thống kê|tự soạn|mở|không dấu|soạn giáo án 60 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> rieng soan giao an duoc may tieng|FOCUS_REPORT item=soạn giáo án
+06-1078|Thống kê|tự soạn|mở|chuẩn|ôn thi 25 phút >> ~hết giờ >> làm hiệp nữa >> ~hết giờ >> hôm nay tập trung được bao lâu >> còn hôm qua|FOCUS_REPORT range=yesterday
+06-1079|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút luyện đề >> ~hết giờ >> xong >> đặt mục tiêu mỗi ngày 2 tiếng|FOCUS_GOAL minutes=120
+06-1080|Thống kê|tự soạn|cất riêng|chuẩn|tập trung 50 phút làm slide >> ~hết giờ >> xong >> đạt mục tiêu chưa|FOCUS_REPORT field=goal
+06-1081|Thống kê|tự soạn|mở|chuẩn|tập trung 60 phút luyện đề >> ~hết giờ >> xong >> xóa phiên vừa rồi|FOCUS_DISCARD
+06-1082|Thống kê|tự soạn|mở|chuẩn|tập trung 25 phút code bài tập >> ~hết giờ >> xong >> mấy giờ mình tập trung tốt nhất|FOCUS_REPORT field=best_hour
+06-1083|Thống kê|tự soạn|mở|không dấu|tập trung 25 phút đọc sách >> ~hết giờ >> xong >> hom qua co lam gi khong|FOCUS_REPORT range=yesterday
+06-1084|Thống kê|tự soạn|mở|chuẩn|tập trung 90 phút đọc sách >> ~hết giờ >> xong >> tắt mục tiêu đi|FOCUS_GOAL off=true
+06-1085|Dễ nhầm|tự soạn|cất riêng|viết tắt|tập trung 45 phút dịch tài liệu >> 50 phút nữa nhắc mk khám răng|REMINDER_ADD item=khám răng minutes=50
+06-1086|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút luyện đề >> ăn trưa 50k|EXPENSE_ADD amount=50000
+06-1087|Dễ nhầm|tự soạn|mở|thêm từ đệm|tập trung 30 phút đọc sách >> này tập trung ở cổng trường lúc 11h trưa|ASK
+06-1088|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 30 phút làm slide >> mai 9h30 họp tập trung toàn công ty nhắc mình|REMINDER_ADD date=2026-12-17 time=09:30
+06-1089|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút code bài tập >> Trang không tập trung gì cả|NONE
+06-1090|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút code bài tập >> luộc trứng mất 10 phút|NONE
+06-1091|Dễ nhầm|tự soạn|mở|không dấu|tập trung 30 phút dịch tài liệu >> nghi phep 2 ngay|NONE
+06-1092|Dễ nhầm|tự soạn|mở|không dấu|tập trung 90 phút học Anh >> mua dong ho bam gio 500k|EXPENSE_ADD amount=500000
+06-1093|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 90 phút code bài tập >> xem phim 90 phút|ASK
+06-1094|Dễ nhầm|tự soạn|mở|chuẩn|tập trung 25 phút ôn thi >> hiệp hai đá hay hơn|NONE
+06-1095|Bắt đầu|tự soạn|mở|chuẩn|tập trung 90 phút code bài tập >> nghỉ 10 phút nhé|FOCUS_SET rest=10
+06-1096|Bắt đầu|tự soạn|mở|chuẩn|tập trung 45 phút viết báo cáo >> làm 5 hiệp|FOCUS_SET rounds=5
+06-1097|Bắt đầu|tự soạn|cất riêng|thêm từ đệm|tập trung 50 phút làm slide >> bot ơi 3 hiệp, nghỉ giữa 5 phút|FOCUS_SET rounds=3 rest=5
+06-1098|Bắt đầu|tự soạn|cất riêng|chuẩn|tập trung 90 phút ôn thi >> à 60 phút đi|FOCUS_SET minutes=60
+06-1099|Bắt đầu|tự soạn|mở|không dấu|tập trung 30 phút học từ vựng >> con bao lau nua|FOCUS_STATUS
+06-1100|Bắt đầu|tự soạn|mở|chuẩn|tập trung 50 phút viết báo cáo >> còn mấy phút|FOCUS_STATUS

@@ -1,0 +1,1102 @@
+# 28 · Cài web như ứng dụng. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+28-0001|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Xiaomi thế nào >> bạn cho tôi biết nhg ứng dụng để học tập trực tuyến|NONE
+28-0002|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> Đừng quên mang theo một cái máy ảnh.|NONE
+28-0003|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|có ứng dụng cho Samsung không >> bắt đầu cà phê|UNSUPPORTED
+28-0004|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> các bước tạo trang web bán hàng bằng google site|NONE
+28-0005|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên iPhone thế nào >> Tôi thường dùng SSH để truy cập vào máy tính của tôi từ xa.|NONE
+28-0006|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> một muốn ít cà phê|UNSUPPORTED
+28-0007|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên iPhone thế nào >> Số điện thoại nước ngaoif|NONE
+28-0008|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Android >> Ti vi không lên hình.|NONE
+28-0009|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Android thế nào >> bạn có thể làm cho tôi một cốc cà phê sữa không|UNSUPPORTED
+28-0010|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình máy tính sao vậy >> nhược điểm của collagen khi được ứng dụng trong mỹ phẩm|NONE
+28-0011|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|tải app ở đâu, mình dùng Android >> Hãy khởi động lại máy tính.|NONE
+28-0012|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Xiaomi thế nào >> tôi cần một chút cà phê bây giờ|UNSUPPORTED
+28-0013|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|tải app ở đâu, mình dùng Android >> tạo trang web bán hàng bằng google site|NONE
+28-0014|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên Xiaomi thế nào >> Hãy tắt đi bật lại máy tính của bạn.|NONE
+28-0015|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPhone thế nào >> bắt đầu pha ít cà phê|UNSUPPORTED
+28-0016|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Samsung >> Khi một máy tính không hoạt động, nguyên nhân có thể là gì và cách khắc phục?|NONE
+28-0017|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Android >> Bạn không được dùng phần mềm lậu.|NONE
+28-0018|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình iPhone sao vậy >> pha cà phê vào buổi trưa|UNSUPPORTED
+28-0019|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> Lý thuyết này ứng dụng trong marketing như thế nào?|NONE
+28-0020|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng iPhone >> Nhà máy Hàn Quốc này sản xuất ra hàng triệu điện thoại thông minh.|NONE
+28-0021|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho iPhone không >> khởi động máy pha cà phê|UNSUPPORTED
+28-0022|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng máy tính >> các kiến thức cần có cho nghiên cứu AI của sinh viên khoa học máy tính|NONE
+28-0023|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Android không >> Sami điều hành một trang web.|NONE
+28-0024|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho máy tính không >> vui lòng pha một ít cà phê giùm tôi|UNSUPPORTED
+28-0025|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Xiaomi thế nào >> setup ứng dụng ví dụ đếm từ trong spark bằng ngôn ngữ scala|NONE
+28-0026|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Xiaomi >> Đã đến lúc abnj phải ngừng xem ti vi.|NONE
+28-0027|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|đưa trang web ra màn hình Samsung sao vậy >> mang cho tôi một tách cà phê|UNSUPPORTED
+28-0028|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên iPhone thế nào >> thời gian triển khai trong quá trình phát triển phần mềm|NONE
+28-0029|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình iPad sao vậy >> Tôi đang xem ti vi.|NONE
+28-0030|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|cài app trên Xiaomi thế nào >> tôi cần chút cà phê|UNSUPPORTED
+28-0031|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Oppo sao vậy >> thuê số điện thoại nước ngoài|NONE
+28-0032|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> Ubuntu là phần mềm mã nguồn mở.|NONE
+28-0033|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPhone thế nào >> tôi có thể có một ly cà phê americano không|UNSUPPORTED
+28-0034|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng iPad >> cách thức hoạt động mô hình b2c đối với website thương mại điện tử về thủ công mỹ nghệ gốm sứ|NONE
+28-0035|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho máy tính không >> Máy tính của tôi chạy kỳ lạ lắm.|NONE
+28-0036|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|có ứng dụng cho máy tính không >> ly đặt một ly cà phê starbucks tại quán cà phê|UNSUPPORTED
+28-0037|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho Android không >> Bạn có biết iphone 14 không?|NONE
+28-0038|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho iPad không >> Cái máy ảnh đó là cái nhỏ nhất.|NONE
+28-0039|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng iPad >> tôi muốn cà phê|UNSUPPORTED
+28-0040|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng máy tính >> giới thiệu, phân tíchmô hình b2c đối với website thương mại điện tử về thủ công mỹ nghệ|NONE
+28-0041|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Oppo không >> Hôm qua tôi đã nói chuyện với bạn của mình bằng điện thoại.|NONE
+28-0042|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Android thế nào >> làm ơn bắt đầu cho tôi một ít cà phê|UNSUPPORTED
+28-0043|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> Sơ lược về các kỹ thuật phát hiện yêu cầu phần mềm|NONE
+28-0044|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Samsung không >> Tom đã bấm nhầm số điện thoại.|NONE
+28-0045|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> tôi muốn cà phê nóng|UNSUPPORTED
+28-0046|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Oppo >> vậy tiêu chí CTH và CTSH được ứng dụng trong trường hợp này như thế nào?|NONE
+28-0047|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho iPhone không >> Tôi vừa bị mất điện thoại.|NONE
+28-0048|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng Oppo >> bạn có thể cài đặt máy pha cà phê pha cà phê giúp tôi lúc bốn giờ chiều không|UNSUPPORTED
+28-0049|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình máy tính sao vậy >> Những thuận lợi và khó khăn của bạn để ứng dụng GIS và viễn thám|NONE
+28-0050|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Samsung >> Tôi có một cái máy tính.|NONE
+28-0051|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng Oppo >> pha cho tôi ly cà phê sữa|UNSUPPORTED
+28-0052|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho máy tính không >> Ưu, nhược điểm: Windows, MacOS, Linux|NONE
+28-0053|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho iPhone không >> Máy tính xách tay của tôi đang chạy Linux.|NONE
+28-0054|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho Android không >> bạn có thể cài đặt máy pha cà phê để pha cà phê vào ba giờ chiều mỗi ngày trong tuần không|UNSUPPORTED
+28-0055|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng máy tính >> làm sao để tôi có thể bật máy tính pc của mình từ xa?|NONE
+28-0056|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Samsung thế nào >> Lú đó tôi đang xem ti vi.|NONE
+28-0057|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPad thế nào >> vui lòng pha cà phê đá|UNSUPPORTED
+28-0058|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> các wed,các ứng dụng dùng gpt 3.5 miễn phí|NONE
+28-0059|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Oppo không >> Algeria sản xuất điện thoại thông minh.|NONE
+28-0060|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho iPad không >> làm ơn pha cho tôi một ly cà phê sữa|UNSUPPORTED
+28-0061|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Android thế nào >> hướng dẫn cài office 365 trên máy mac air ó 10.2|NONE
+28-0062|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên iPhone thế nào >> Lẽ ra bạn nên gọi điện thoại cho tôi khi bạn đến.|NONE
+28-0063|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình iPhone sao vậy >> olly tôi muốn một cốc cà phê với một phần kem và ba phần đường|UNSUPPORTED
+28-0064|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> phần mềm là gì|NONE
+28-0065|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|có ứng dụng cho iPad không >> Trên ti vi đang có một cuộc đua trượt băng quốc tế.|NONE
+28-0066|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPhone thế nào >> làm một bình cà phê đậm|UNSUPPORTED
+28-0067|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> Virus máy tính là gì?|NONE
+28-0068|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho máy tính không >> Tôi đã xem ti vi sáng hôm qua|NONE
+28-0069|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|cài app trên Xiaomi thế nào >> pha cà phê vào lúc sáu giờ sáng|UNSUPPORTED
+28-0070|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho Samsung không >> ưu điểm của collagen khi được ứng dụng trong mỹ phẩm|NONE
+28-0071|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|tải app ở đâu, mình dùng iPhone >> Tính cạnh tranh của Nhật Bản trong việc sàn xuất máy ảnh là không thể nghi ngờ.|NONE
+28-0072|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|cài app trên Xiaomi thế nào >> làm sao tôi cài đặt thời gian cho máy làm cà phê của tôi|UNSUPPORTED
+28-0073|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Samsung không >> biết code chèn giao diện trang web vào colab|NONE
+28-0074|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> Tôi đã đặt pizza qua điện thoại.|NONE
+28-0075|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Samsung thế nào >> olly tôi muốn ít cà phê ngay bây giờ|UNSUPPORTED
+28-0076|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Samsung thế nào >> tôi muốn có danh sách số điện thoại giám đốc các phòng khám và bệnh viện tư nhân tại Hà Nội|NONE
+28-0077|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Xiaomi thế nào >> Máy tính này có kết nối internet được không?|NONE
+28-0078|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng Android >> làm cà phê cho tôi|UNSUPPORTED
+28-0079|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Oppo không >> cho xin link trang web vẽ tranh bằng công nghệ AI|NONE
+28-0080|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng iPhone >> Bố mua cho tôi một cái máy ảnh.|NONE
+28-0081|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho máy tính không >> tôi muốn một tách cà phê bây giờ|UNSUPPORTED
+28-0082|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Xiaomi không >> Lựa chọn nào sau đây KHÔNG phải là hệ điều hành? Unix Mac OS Windows X Box|NONE
+28-0083|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> Đừng bật to tiếng ti vi thêm nữa.|NONE
+28-0084|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPad thế nào >> đun cà phê|UNSUPPORTED
+28-0085|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|tải app ở đâu, mình dùng Android >> tóm tắt các bước tạo trang web bán hàng bằng google site|NONE
+28-0086|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên iPad thế nào >> Trên mạng có ít trang web được viết bằng tiếng Tác-ta.|NONE
+28-0087|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPhone thế nào >> tôi muốn một tách cà phê|UNSUPPORTED
+28-0088|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> “Triển khai” trong quá trình phát triển phần mềm la gi|NONE
+28-0089|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình iPhone sao vậy >> Điện thoại thông minh của bạn ở đâu?|NONE
+28-0090|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng iPhone >> khởi động máy làm cà phê|UNSUPPORTED
+28-0091|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> các bước của "Triển khai" trong quá trình phát triển phần mềm|NONE
+28-0092|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên iPhone thế nào >> Tôi có thể dùng điện thoại của bạn được không?|NONE
+28-0093|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng iPad >> vui lòng cài máy pha cà phê khởi động lúc bốn giờ chiều|UNSUPPORTED
+28-0094|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> ý tưởng để trang web kiếm tiền quảng cáo|NONE
+28-0095|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng iPad >> Bàn phím máy tính có tổng cộng bao nhiêu phím?|NONE
+28-0096|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|đưa trang web ra màn hình Android sao vậy >> lấy cho tôi một ly cà phê|UNSUPPORTED
+28-0097|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Android không >> các bước của “kiểm thử” trong quá trình phát triển phần mềm|NONE
+28-0098|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Oppo không >> Chuông điện thoại reo trong lúc tôi đang xem ti vi.|NONE
+28-0099|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên iPhone thế nào >> tôi cần một cốc cà phê|UNSUPPORTED
+28-0100|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho iPad không >> mua số điện thoại của nước ngoài bằng cách nào|NONE
+28-0101|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> Mắt tôi đau vì tôi dành quá nhiều thời gian trước máy tính.|NONE
+28-0102|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho iPad không >> olly chuẩn bị cà phê|UNSUPPORTED
+28-0103|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Oppo >> các bước của “Khảo sát và phân tích” trong quá trình phát triển phần mềm|NONE
+28-0104|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình iPad sao vậy >> Bạn có biết cách sử dụng phần mềm soạn thảo văn bản không?|NONE
+28-0105|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho máy tính không >> pha cà phê năm nói với máy pha cà phê|UNSUPPORTED
+28-0106|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Samsung >> trang web và phần mềm khác nhau chỗ nào|NONE
+28-0107|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Xiaomi không >> Chúng ta hãy gọi điện thoại.|NONE
+28-0108|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho iPhone không >> olly bắt đầu cà phê lúc sáu giờ sáng|UNSUPPORTED
+28-0109|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho máy tính không >> mac air ó 10.2 có cài đặt được office 365 không|NONE
+28-0110|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Android thế nào >> Bạn nên tắt điện thoại.|NONE
+28-0111|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình iPhone sao vậy >> bạn có thể lấy cho tôi một chút cà phê không|UNSUPPORTED
+28-0112|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Android thế nào >> cho ví dụ về kiểm định Bayes trong phần mềm SPSS|NONE
+28-0113|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Xiaomi không >> Tôi đã nhìn thấy bạn trên ti vi.|NONE
+28-0114|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|có ứng dụng cho Oppo không >> bắt đầu pha cà phê sữa giúp tôi ngay bây giờ|UNSUPPORTED
+28-0115|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Oppo không >> yêu cầu chức năng của xây dụng phần mềm quản lý bán hàng siêu thị|NONE
+28-0116|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên máy tính thế nào >> Tôi đã cài đặt một hệ điều hành lên máy tính của tôi.|NONE
+28-0117|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho máy tính không >> olly vui lòng pha một ly cà phê cho tôi|UNSUPPORTED
+28-0118|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> các bước của "Lập kế hoạch" trong quá trình phát triển phần mềm|NONE
+28-0119|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Xiaomi thế nào >> Bạn có biết cái trang web nào tên là Tatoeba không?|NONE
+28-0120|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Oppo thế nào >> tôi muốn một ly cà phê với một phần kem và ba phần đường|UNSUPPORTED
+28-0121|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> các hướng đi của ngành khoa học máy tính|NONE
+28-0122|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|có ứng dụng cho Samsung không >> Nếu muốn thì bạn có thể dùng cái máy tính của tôi.|NONE
+28-0123|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> tôi thích một chút cà phê bây giờ|UNSUPPORTED
+28-0124|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Samsung thế nào >> Các bước của quy trình quản lý dự án nội bộ trong phát triển phần mềm|NONE
+28-0125|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên iPhone thế nào >> Anh có cầm cái máy ảnh không?|NONE
+28-0126|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên máy tính thế nào >> tôi có thể lấy một tách cà phê không|UNSUPPORTED
+28-0127|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Xiaomi không >> Tìm hiểu các khái niệm cơ bản về website|NONE
+28-0128|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|có ứng dụng cho Xiaomi không >> Tôi sẽ không nói cho bạn biết số điện thoại của tôi đâu.|NONE
+28-0129|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho Xiaomi không >> bạn có thể đun sôi ấm siêu tốc không|UNSUPPORTED
+28-0130|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Xiaomi >> ứng dụng chatGPT vào WORD|NONE
+28-0131|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Android >> Điện thoại của bạn đang reo kìa.|NONE
+28-0132|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Samsung thế nào >> pha cho tôi một ly cà phê sữa|UNSUPPORTED
+28-0133|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Oppo sao vậy >> nhiệm vụ Nhân viên quản lý Fanpage và Website|NONE
+28-0134|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình iPad sao vậy >> Em trai tôi đang xem ti vi.|NONE
+28-0135|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng Oppo >> olly làm cà phê cho tôi|UNSUPPORTED
+28-0136|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|tải app ở đâu, mình dùng iPhone >> Phản biện lại ý sử dụng điện thoại có thể làm giảm khả năng sáng tạo của giới trẻ|NONE
+28-0137|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Android không >> Tom lau sạch điện thoại thông minh của mình.|NONE
+28-0138|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|cài app trên Samsung thế nào >> làm một ly cà phê|UNSUPPORTED
+28-0139|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> ứng dụng của giải tích trong nghiên cứu ai|NONE
+28-0140|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Oppo thế nào >> Hôm qua tôi không có thời gian để xem ti vi.|NONE
+28-0141|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho Samsung không >> pha một ly cà phê|UNSUPPORTED
+28-0142|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Android không >> viết cho tôi prompt cho phần mềm stable diffusion từ nội dung: stable diffusion|NONE
+28-0143|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Oppo >> Khi đến sân bay, anh ấy đã ngay lập tức gọi điện thoại cho công ty.|NONE
+28-0144|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho Android không >> olly tôi muốn một ly espresso|UNSUPPORTED
+28-0145|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho máy tính không >> vì sao iphone 14 ở Trung Quốc bị giảm giá|NONE
+28-0146|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Android >> Tom đã quét mã QR bằng điện thoại của mình.|NONE
+28-0147|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho máy tính không >> pha tôi một ít latte|UNSUPPORTED
+28-0148|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình iPhone sao vậy >> tóm tắt khái niệm cơ bản về website|NONE
+28-0149|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Samsung >> Máy tính của bạn ở đâu?|NONE
+28-0150|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho Xiaomi không >> vui lòng bật máy pha cà phê và bắt đầu pha theo quy trình|UNSUPPORTED
+28-0151|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng iPad >> hướng dẫn cài đặt cấu hình wireguard có thể truy cập mạng lan, dùng internet|NONE
+28-0152|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Xiaomi >> Tôi đang ngồi xem ti vi thì chuông điện thoại reo.|NONE
+28-0153|Hỏi cách cài|massive:iot_coffee|mở|câu thật|có ứng dụng cho Xiaomi không >> ly tôi muốn một ly cà phê|UNSUPPORTED
+28-0154|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng máy tính >> Máy tính hiện chữ shutting down tự động tắt xong khởi động lại rồi liên tục lập lại do đâu|NONE
+28-0155|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Android thế nào >> Đây là một cái điện thoại di động.|NONE
+28-0156|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng iPad >> làm cà phê lúc tám giờ sáng|UNSUPPORTED
+28-0157|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng iPhone >> giới hạn cpu sửu dụng của 1 ứng dụng trong linux|NONE
+28-0158|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho máy tính không >> Tôi không thể kết nối vào mạng.|NONE
+28-0159|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|có ứng dụng cho iPhone không >> olly pha cà phê lúc bảy giờ sáng|UNSUPPORTED
+28-0160|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> khắc phục layout trang web bị chồng|NONE
+28-0161|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên máy tính thế nào >> Có ai có sạc điện thoại không?|NONE
+28-0162|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng iPad >> tôi cần tỉnh táo pha giúp tôi ly cà phê mạnh nhất mà bạn có thể pha|UNSUPPORTED
+28-0163|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> cho tôi 1 bản ví dụ về Đào tạo Chuyển giao Công nghệ sản phẩm phần mềm|NONE
+28-0164|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> Điện thoại của tôi đổ chuông.|NONE
+28-0165|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> làm cho tôi một tách cà phê|UNSUPPORTED
+28-0166|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình iPhone sao vậy >> xác đình yêu cầu chức năng của phần mềm quản lý bán hàng siêu thị|NONE
+28-0167|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> Cô ấy nói cho anh ấy biết tên và số điện thoại của mình.|NONE
+28-0168|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng Samsung >> olly đậu nành nóng ngọt|UNSUPPORTED
+28-0169|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng iPhone >> yêu cầu phi chức năng của xây dụng phần mềm quản lý bán hàng siêu thị|NONE
+28-0170|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Samsung thế nào >> Không ai nghe điện thoại cả.|NONE
+28-0171|Hỏi cách cài|massive:iot_coffee|mở|câu thật|đưa trang web ra màn hình Oppo sao vậy >> tôi cần bộ lọc cà phê của tôi trong mười phút làm ơn hỏi người làm cà phê dựa theo đó|UNSUPPORTED
+28-0172|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|có ứng dụng cho Android không >> Viết cho tôi một bài viết chia sẻ mẹo sử dụng máy tính Casio 880 BTG|NONE
+28-0173|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng iPhone >> Tôi muốn một cái điện thoại mới.|NONE
+28-0174|Hỏi cách cài|massive:iot_coffee|cất riêng|câu thật|có ứng dụng cho Xiaomi không >> vui lòng pha cà phê|UNSUPPORTED
+28-0175|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho iPad không >> Các lý thuyết được ứng dụng như thế nào để tạo ra mô hình nghiên cứu cho bài này?|NONE
+28-0176|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên iPad thế nào >> Hôm qua, Tom đã cầm trên tay chiếc điện thoại thông minh trong mơ.|NONE
+28-0177|Hỏi cách cài|massive:iot_coffee|mở|câu thật|cài app trên Oppo thế nào >> làm cho tôi nước ép hạnh phúc|UNSUPPORTED
+28-0178|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|tải app ở đâu, mình dùng iPad >> Chiến lược phân phối iphone 14 tại Trung Quốc|NONE
+28-0179|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|đưa trang web ra màn hình máy tính sao vậy >> Tôi có điện thoại trong phòng riêng.|NONE
+28-0180|Hỏi cách cài|massive:iot_coffee|mở|câu thật|tải app ở đâu, mình dùng Xiaomi >> olly cho tôi một ly cà phê|UNSUPPORTED
+28-0181|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Android không >> Bạn có biết iphone 13 không?|NONE
+28-0182|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Oppo >> Tom thích lập trình và khoa học máy tính.|NONE
+28-0183|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> Các wed,các ứng dụng nào dùng gpt 3.5|NONE
+28-0184|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình iPad sao vậy >> Tom đánh mất điện thoại.|NONE
+28-0185|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> giới thiệu, phân tíchmô hình c2c đối với website thương mại điện tử về thủ công mỹ nghệ|NONE
+28-0186|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Oppo >> Cách mạng tháng tám Việt Nam là một cuộc cách mạng giải phóng dân tộc.|NONE
+28-0187|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình iPhone sao vậy >> ưu và nhược điểm của collagen ứng dụng trong ngành mỹ phẩm|NONE
+28-0188|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Android thế nào >> Tôi mới mua một cái ti vi màn hình phẳng bốn mươi in.|NONE
+28-0189|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Oppo không >> chiến lược phân phối iphone mà Trung Quốc áp dụng|NONE
+28-0190|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên Samsung thế nào >> Tom nghĩ Mary dành quá nhiều thời gian cho điện thoại.|NONE
+28-0191|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình iPad sao vậy >> Lợi ích ko sử dụng điện thoại|NONE
+28-0192|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Samsung thế nào >> Mạng bị sập vì quá nhiều người dùng vào cùng một lúc khiến máy chủ bị quá tải.|NONE
+28-0193|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|tải app ở đâu, mình dùng Oppo >> tôi cần làm website để bán hàng, hãy hưỡng dẫn tôi|NONE
+28-0194|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho máy tính không >> Không được! Con có thể xem ti vi sau khi đã làm xong bài tập về nhà.|NONE
+28-0195|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho Xiaomi không >> những ứng dụng mà thiết bị có thể làm là gì|NONE
+28-0196|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Samsung >> Máy tính của tôi gặp sự cố.|NONE
+28-0197|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Xiaomi >> Thiết kế trong quá trình phát triển phần mềm là gì|NONE
+28-0198|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Xiaomi >> Phần lớn máy tính ngày nay được trang bị các bộ xử lý đa nhân.|NONE
+28-0199|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Xiaomi thế nào >> Android và ios|NONE
+28-0200|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|đưa trang web ra màn hình iPad sao vậy >> Tom ném điện thoại của Mary vào hồ bơi.|NONE
+28-0201|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> liệt kê 5 ví dụ về ứng dụng của trí tuệ nhân tạo trong cuộc sông|NONE
+28-0202|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Xiaomi không >> Tôi tắt ti vi.|NONE
+28-0203|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng iPhone >> cho tôi biết thêm về ngành kĩ thuật phần mềm|NONE
+28-0204|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên máy tính thế nào >> Thấy nhà mạng, các cơ quan này nọ có quyên góp giúp Nhật Bản kìa.|NONE
+28-0205|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Android >> collagen ứng dụng trong thực phẩm để làm gì|NONE
+28-0206|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho máy tính không >> Khi đến sân bay, thì ngay lập tức ông ấy đã gọi điện thoại cho công ty.|NONE
+28-0207|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Samsung >> trang web kiểm tra từ khoá được tìm nhiều trên google|NONE
+28-0208|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho iPad không >> Tom đã gọi điện thoại cho Mary.|NONE
+28-0209|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Oppo >> săn iphone 23k ở shopee làm sao|NONE
+28-0210|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng iPhone >> Mỗi người chúng tôi đều có riêng máy tính.|NONE
+28-0211|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng Samsung >> Bạn biết phần mềm stable diffusion|NONE
+28-0212|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|có ứng dụng cho iPad không >> Đa phần mọi người đều nghĩ rằng máy tính không bao giờ có thể suy nghĩ.|NONE
+28-0213|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|có ứng dụng cho máy tính không >> "Máy tính của Apple thường sử dụng hệ điều hành Windows" đúng hay sai? Sai Đúng|NONE
+28-0214|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên iPhone thế nào >> Máy tính của Tom bị treo.|NONE
+28-0215|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> các yếu tố cần đề thiết kế game với sinh viên khoa học máy tính|NONE
+28-0216|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên Xiaomi thế nào >> Phiền quá... Hễ khi nào dùng máy tính, tôi lại đau đầu.|NONE
+28-0217|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình iPad sao vậy >> kiểm thử trong quá trình phát triển phần mềm là gì|NONE
+28-0218|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên iPad thế nào >> Đừng đụng vào máy ảnh kỹ thuật số của tôi hoặc tôi sẽ đánh bạn đấy.|NONE
+28-0219|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Android thế nào >> hãy cho tôi biết một số công cụ AI hoặc trang web dịch ngôn ngữ miễn phí không giới hạn từ|NONE
+28-0220|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|cài app trên iPad thế nào >> Máy tính là một thiết bị hiện đại.|NONE
+28-0221|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên máy tính thế nào >> xin link vài trang WEB thiết kế ảnh bằng công nghệ AI|NONE
+28-0222|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|có ứng dụng cho Xiaomi không >> Tôi có một dàn máy tính mới.|NONE
+28-0223|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> Phân tích chiến lược phân phối iphone 14 ở Trung Quốc|NONE
+28-0224|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|tải app ở đâu, mình dùng iPad >> Tôi đã gọi điện thoại cho Tom.|NONE
+28-0225|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> Shop điện thoại nào uy tín nhất Việt Nam|NONE
+28-0226|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên máy tính thế nào >> màn hình điện thoại của mình bị vỡ hết rồi|NONE
+28-0227|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Xiaomi thế nào >> Hệ điều hành nào không cung cấp giao diện đồ họa với người dùng? Windows Mac OS Linux UNIX|NONE
+28-0228|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Oppo >> Tom đã gọi điện thoại để xin lỗi Mary, nhưng khi gọi thì cô ấy đã cúp máy.|NONE
+28-0229|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên máy tính thế nào >> cho xin link trang web AI tạo tranh theo mô tả|NONE
+28-0230|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Android không >> Tôi tra số điện thoại của anh ta trong cuốn danh bạ điện thoại.|NONE
+28-0231|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|cài app trên Android thế nào >> tình hình iphone 14 ở Trung Quốc bị giảm giá|NONE
+28-0232|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|đưa trang web ra màn hình iPad sao vậy >> Bạn có xem ti vi không?|NONE
+28-0233|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng máy tính >> các bước của "thiết kế" trong quá trình phát triển phần mềm|NONE
+28-0234|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên máy tính thế nào >> Bạn làm ơn cho tôi biết tên và số điện thoại của bạn.|NONE
+28-0235|Hỏi cách cài|wildchat:ky-thuat|cất riêng|câu thật|tải app ở đâu, mình dùng iPad >> Lý thuyết bản sắc xã hội và mô hình tin cậy được ứng dụng như thế nào vậy?|NONE
+28-0236|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên iPhone thế nào >> Tôi không thể sống thiếu ti vi|NONE
+28-0237|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|tải app ở đâu, mình dùng iPad >> ứng dụng của đại số tuyến tính trong việc nghiên cứu ai|NONE
+28-0238|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên máy tính thế nào >> Tom cho rằng Mary dành quá nhiều thời gian cho điện thoại.|NONE
+28-0239|Hỏi cách cài|wildchat:ky-thuat|mở|câu thật|đưa trang web ra màn hình Android sao vậy >> bạn có biết phần mềm stable diffusion|NONE
+28-0240|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> Các em được dùng máy tính của mình.|NONE
+28-0241|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Android không >> Điện thoại di động của tôi đâu?|NONE
+28-0242|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho iPhone không >> Hãy khởi động lại máy tính của bạn.|NONE
+28-0243|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Android >> Tôi có nên tháo màng nhựa ra khỏi điện thoại của mình không?|NONE
+28-0244|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|tải app ở đâu, mình dùng Android >> Linux được cài vào máy tính của tôi.|NONE
+28-0245|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|có ứng dụng cho Android không >> Không được! Làm xong bài tập thì con mới được xem ti vi!|NONE
+28-0246|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Xiaomi sao vậy >> Cái ti vi không chạy.|NONE
+28-0247|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình máy tính sao vậy >> Máy tính của Tom đã bị nhiễm virus.|NONE
+28-0248|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|cài app trên máy tính thế nào >> Tôi không có sức mạng để tiếp tục cố gắng|NONE
+28-0249|Hỏi cách cài|tatoeba:may-tinh|cất riêng|câu thật|tải app ở đâu, mình dùng Xiaomi >> Tôi đã làm hỏng điện thoại.|NONE
+28-0250|Hỏi cách cài|tatoeba:may-tinh|mở|câu thật|đưa trang web ra màn hình Samsung sao vậy >> Bạn đáng lẽ ra phải gọi điện thoại cho tôi.|NONE
+28-0251|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|cài app trên iPhone thế nào >> Tom đứng dậy. >> mình dùng Cốc Cốc|APP_HELP topic=install browser=Cốc Cốc
+28-0252|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|cài app trên Oppo thế nào >> Họ đã cố gắng. >> Xiaomi thi sao|APP_HELP topic=install device=Xiaomi
+28-0253|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|cài app trên Samsung thế nào >> Tôi thổi nó. >> không thấy nút cài|APP_HELP topic=no_button
+28-0254|Hỏi cách cài|tự soạn + wildchat|mở|không dấu|cài app trên iPhone thế nào >> Được thôi hãy tiếp tục >> co tren App Store khong|APP_HELP topic=store
+28-0255|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|cài app trên máy tính thế nào >> Anh ta hoàn hảo. >> bot ơi có mất tiền không|APP_HELP topic=price
+28-0256|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|cài app trên iPad thế nào >> Tom say xỉn. >> nang bao nhieu|APP_HELP topic=size
+28-0257|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|cài app trên Samsung thế nào >> Tôi ghét hành tây. >> gửi link đi|APP_LINK
+28-0258|Hỏi cách cài|tự soạn + wildchat|mở|không dấu|cài app trên iPad thế nào >> liên hệ phần phân tích trên với công ty vinamilk >> cai xong roi|ACK
+28-0259|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|cài app trên iPad thế nào >> Tôi ghét việc mọi người cứ bắt tôi chờ đợi. >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0260|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|cài app trên Samsung thế nào >> Cô ấy là một cô gái bướng bỉnh. >> cài cho máy Thảo được không|APP_HELP topic=other_device
+28-0261|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|cài app trên Oppo thế nào >> Đây chắc hẳn là Tom. >> co can mo Telegram nua khong|APP_HELP topic=telegram
+28-0262|Hỏi cách cài|tự soạn + wildchat|mở|chuẩn|cài app trên Samsung thế nào >> Kế hoạch phát hành trái phiếu doanh nghiệp nên như thế nào để phát hành thành công? >> mình dùng Chrome >> vẫn không được|APP_HELP topic=troubleshoot browser=Chrome
+28-0263|Hỏi cách cài|tự soạn + tatoeba|cất riêng|thêm từ đệm|cài app trên Xiaomi thế nào >> Cô ấy đã ở London cách đây hai năm. >> ờ dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0264|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|cài app trên máy tính thế nào >> Họ thích thịt. >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0265|Dùng và đăng nhập|tự soạn + tatoeba|cất riêng|thêm từ đệm|mình cài app trên iPad rồi >> Chúng ta đã ngáp. >> bot ơi đăng nhập sao|LOGIN_LINK
+28-0266|Dùng và đăng nhập|tự soạn + wildchat|mở|viết tắt|mình cài app trên Oppo rồi >> Có bao nhiêu tướng trong liên minh huyền thoại >> quên mật khẩu r|LOGIN_LINK reason=reset
+28-0267|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên Android rồi >> Họ đều vui vẻ. >> ma dang nhap dau|LOGIN_LINK
+28-0268|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Android rồi >> Chúng tôi là họ hàng. >> mở thẳng trang ghi chú|APP_OPEN page=ghi chú
+28-0269|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Oppo rồi >> Họ đã ngạc nhiên. >> mất mạng có xem được không|APP_HELP topic=offline
+28-0270|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mình cài app trên máy tính rồi >> tôi muốn hỏi bạn bạn có biết vi điều khiển efr32mg210 không >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0271|Dùng và đăng nhập|tự soạn + tatoeba|mở|thêm từ đệm|mình cài app trên Oppo rồi >> Họ sẽ thất bại. >> ừm có báo thông báo không|APP_HELP topic=push
+28-0272|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên máy tính rồi >> Tom ghét cà rốt. >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0273|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên iPad rồi >> Tom bị tự kỉ. >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0274|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mình cài app trên Xiaomi rồi >> lị môn giai nghĩa là gì >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-0275|Dùng và đăng nhập|tự soạn + tatoeba|mở|viết tắt|mình cài app trên Samsung rồi >> Mọi người đều thích kem. >> đang đăng nhập ở nhg máy nào|SESSION_LIST
+28-0276|Dùng và đăng nhập|tự soạn + tatoeba|cất riêng|chuẩn|mình cài app trên iPad rồi >> Tôi muốn khóc. >> chữ nhỏ quá|APP_HELP topic=font
+28-0277|Dùng và đăng nhập|tự soạn + tatoeba|mở|thêm từ đệm|mình cài app trên Samsung rồi >> Tôi cũng có một con chó đen. >> ờ có chế độ tối không|APP_HELP topic=dark
+28-0278|Dùng và đăng nhập|tự soạn + wildchat|mở|không dấu|mình cài app trên iPhone rồi >> Giải thích vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý và ngược lại. >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0279|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên máy tính rồi >> Tôi cần đi tắm. >> cập nhật bản mới sao|APP_HELP topic=update
+28-0280|Dùng và đăng nhập|tự soạn + tatoeba|mở|thêm từ đệm|mình cài app trên Oppo rồi >> Chúng tôi sẽ phản đối! >> ừm xem ví trên app khác với trong chat|APP_HELP topic=sync
+28-0281|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Android rồi >> Tôi kiệt sức rồi, giường đang gọi tôi kìa! >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0282|Từ chat sang web|tự soạn + wildchat|mở|không dấu|gửi mình trang lịch >> bạn đang chạy mô hình nào >> con thu chi|APP_OPEN page=thu chi
+28-0283|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|gửi mình trang ghi chú >> Cô ấy sở hữu khối tài sản kếch xù. >> link het han roi|LOGIN_LINK renew=true
+28-0284|Từ chat sang web|tự soạn + tatoeba|cất riêng|chuẩn|gửi mình trang thu chi >> Cái gì của cậu là của tớ, cái gì của tớ cũng là của tớ. >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0285|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|gửi mình trang biểu đồ >> Em ấy khi đó còn trẻ. >> gửi cho Mai xem với|ASK reason=private_link
+28-0286|Từ chat sang web|tự soạn + wildchat|cất riêng|không dấu|gửi mình trang biểu đồ >> phân tích để làm rõ cặp phạm trù nội dung và hình thức >> thang truoc co|APP_OPEN month=previous
+28-0287|Từ chat sang web|tự soạn + tatoeba|cất riêng|chuẩn|gửi mình trang biểu đồ >> Tôi có ba chị em gái. >> tải về Excel|EXPORT
+28-0288|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|gửi mình trang biểu đồ >> Tom tự đặt tiêu chuẩn cao cho cậu ấy. >> in ra giấy|EXPORT kind=pdf
+28-0289|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|gửi mình trang ví >> Họ sợ những con chó. >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0290|Từ chat sang web|tự soạn + wildchat|mở|thêm từ đệm|gửi mình trang ghi chú >> hiển thị trên thiết bị di động thì kích cỡ bao nhiêu >> à để lát mở|NONE
+28-0291|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|gửi mình trang nhắc việc >> Tôi đã mất hưng. >> link này xài được mấy lần|APP_HELP topic=link
+28-0292|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên iPad thế nào >> Tôi đã làm theo quyết định của mình. >> mua Xiaomi 1 củ|EXPENSE_ADD amount=1000000
+28-0293|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên Xiaomi thế nào >> Tôi cho rằng chị ấy từ chối đề nghị của anh ta là rất dễ hiểu. >> cài báo thức 9h30|REMINDER_ADD time=09:30
+28-0294|Dễ nhầm|tự soạn + wildchat|mở|không dấu|cài app trên Xiaomi thế nào >> Lý thuyết này ứng dụng trong marketing như thế nào? >> cai lai win het 450k|EXPENSE_ADD amount=450000
+28-0295|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cài app trên iPad thế nào >> Tôi rất cao. >> cai ao nay dep khong|NONE
+28-0296|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|cài app trên Samsung thế nào >> Tôi cũng thích màu này. >> mai 15h nhắc mang iPhone đi bảo hành nhe|REMINDER_ADD date=2026-12-17 time=15:00
+28-0297|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên Samsung thế nào >> Tôi có hai con chó, ba con mèo và sáu con gà. >> web xem phim nào hay|NONE
+28-0298|Dễ nhầm|tự soạn + wildchat|cất riêng|thêm từ đệm|cài app trên Android thế nào >> tko token là gì >> này Bình làm app giỏi lắm|NONE
+28-0299|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên Samsung thế nào >> Tôi cho rằng câu hỏi rất dễ. >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0300|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|có ứng dụng cho Samsung không >> Cô ta hỏi tôi về tuổi của tôi. >> mình dùng Edge|APP_HELP topic=install browser=Edge
+28-0301|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|có ứng dụng cho Xiaomi không >> Tôi đồng ý với anh. >> ờ máy tính thì sao|APP_HELP topic=install device=máy tính
+28-0302|Hỏi cách cài|tự soạn + wildchat|cất riêng|chuẩn|có ứng dụng cho Xiaomi không >> Cách tạo tài khoản chat GPT miễn phí >> không thấy nút cài|APP_HELP topic=no_button
+28-0303|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|có ứng dụng cho Android không >> Tôi mà cố đi giầy gót cao thế thì cổ chân sẽ đau lắm. >> có trên App Store không|APP_HELP topic=store
+28-0304|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|có ứng dụng cho Samsung không >> Tôi đang ở bên phe dân chủ. >> có mất tiền không|APP_HELP topic=price
+28-0305|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|có ứng dụng cho Oppo không >> Anh ta thật ngốc khi từ chối lời đề nghị của cô ấy. >> nặng bao nhiêu|APP_HELP topic=size
+28-0306|Hỏi cách cài|tự soạn + wildchat|mở|không dấu|có ứng dụng cho máy tính không >> Đầu tư vào Quỹ đầu tư khởi nghiệp quốc gia- VNSIF có an toàn và hiệu quả như thế nào? >> gui link di|APP_LINK
+28-0307|Hỏi cách cài|tự soạn + tatoeba|mở|viết tắt|có ứng dụng cho Oppo không >> Nó tìm chỗ ngủ. >> cài xong r|ACK
+28-0308|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|có ứng dụng cho Android không >> Anh ấy thật tốt bụng khi chỉ đường đến ga. >> à gỡ ra thế nào|APP_HELP topic=uninstall
+28-0309|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|có ứng dụng cho Oppo không >> Tôi đã đưa cả trăm người ra biển và hầu như chuyến nào cũng đưa họ trở lại. >> cài cho máy Bình được không|APP_HELP topic=other_device
+28-0310|Hỏi cách cài|tự soạn + wildchat|mở|thêm từ đệm|có ứng dụng cho Android không >> Bạn hiểu tiếng việt hk >> ê có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0311|Hỏi cách cài|tự soạn + tatoeba|mở|viết tắt|có ứng dụng cho iPhone không >> Tôi sẽ đi bộ. >> mk dùng Safari >> vẫn không được|APP_HELP topic=troubleshoot browser=Safari
+28-0312|Hỏi cách cài|tự soạn + tatoeba|cất riêng|viết tắt|có ứng dụng cho iPhone không >> Tom mở cửa két sắt. >> dùng chung tài khoản vs bot hả|APP_HELP topic=account
+28-0313|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|có ứng dụng cho Samsung không >> Đó là khu vườn bí mật của tôi. >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0314|Dùng và đăng nhập|tự soạn + wildchat|cất riêng|chuẩn|mở app trên iPad rồi mà >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chứng giữa vật chất và ý thức >> đăng nhập sao|LOGIN_LINK
+28-0315|Dùng và đăng nhập|tự soạn + tatoeba|mở|viết tắt|mở app trên Oppo rồi mà >> Tom và Mario còn chưa phù hợp với thực tại. >> quên mật khẩu r|LOGIN_LINK reason=reset
+28-0316|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên iPhone rồi mà >> Tôi chặt đứt cái đầu của con gà. >> mã đăng nhập đâu|LOGIN_LINK
+28-0317|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên Samsung rồi mà >> Cô ta sắp đi. >> mở thẳng trang nhắc việc|APP_OPEN page=nhắc việc
+28-0318|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mở app trên iPhone rồi mà >> Bạn có thể cập nhật dữ liệu cho các câu trả lời đến năm bao nhiêu >> mất mạng có xem được không|APP_HELP topic=offline
+28-0319|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên Samsung rồi mà >> Cô ấy nhận trách nhiệm về dự án đó. >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0320|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mở app trên Oppo rồi mà >> Tôi cảm thấy dễ chịu hơn nhiều. >> co bao thong bao khong|APP_HELP topic=push
+28-0321|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên iPad rồi mà >> Tôi phải nhìn thấy nó >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0322|Dùng và đăng nhập|tự soạn + wildchat|mở|thêm từ đệm|mở app trên iPhone rồi mà >> Vậy bạn cho tôi biết chỉ số VN index vào ngày hôm qua >> này đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0323|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mở app trên iPhone rồi mà >> Em là của anh. >> đăng xuất hết các máy >> u|LOGOUT_ALL
+28-0324|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên Android rồi mà >> Tom hỏi Mary liệu cô có tin tưởng John. >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0325|Dùng và đăng nhập|tự soạn + tatoeba|cất riêng|chuẩn|mở app trên Oppo rồi mà >> Tôi chỉ mang theo đồ dùng cá nhân. >> chữ nhỏ quá|APP_HELP topic=font
+28-0326|Dùng và đăng nhập|tự soạn + wildchat|mở|thêm từ đệm|mở app trên Android rồi mà >> mục tiêu của ISO và GMP là gì >> ờ có chế độ tối không|APP_HELP topic=dark
+28-0327|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên Android rồi mà >> Đó là của chúng ta. >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0328|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mở app trên Android rồi mà >> Tom sẽ tham gia cùng mình sớm thôi. >> cap nhat ban moi sao|APP_HELP topic=update
+28-0329|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mở app trên máy tính rồi mà >> Anh ấy hay hỏi nhiều lắm. >> xem biểu đồ trên app khác với trong chat|APP_HELP topic=sync
+28-0330|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mở app trên iPad rồi mà >> chiết xuất collagen như thế nào >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0331|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|xem ghi chú trên web >> Tôi thừa nhận sai lầm của chính mình. >> còn danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0332|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|xem danh sách đi chợ trên web >> Tôi thích leo núi. >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0333|Từ chat sang web|tự soạn + tatoeba|cất riêng|thêm từ đệm|xem ghi chú trên web >> Tom nhìn con sóc chơi đùa. >> ừm xem trong chat luôn được không|APP_HELP topic=chat
+28-0334|Từ chat sang web|tự soạn + wildchat|mở|chuẩn|xem ví trên web >> tại sao khi nhập 5 vào thì nó lại là số âm >> gửi cho Bình xem với|ASK reason=private_link
+28-0335|Từ chat sang web|tự soạn + tatoeba|cất riêng|viết tắt|xem biểu đồ trên web >> Anh ấy chạm tay lên trán. >> thg trước cơ|APP_OPEN month=previous
+28-0336|Từ chat sang web|tự soạn + tatoeba|cất riêng|không dấu|xem biểu đồ trên web >> Đó là chưa đủ. >> tai ve Excel|EXPORT
+28-0337|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|xem nhắc việc trên web >> Tom sẽ giúp bạn. >> in ra giay|EXPORT kind=pdf
+28-0338|Từ chat sang web|tự soạn + wildchat|mở|chuẩn|xem nhắc việc trên web >> Giải thích tại sao Ngân hàng Nhà nước Việt Nam là ngân hàng của các ngân hàng? >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0339|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|xem biểu đồ trên web >> Tom vừa mới quay trở lại Boston. >> để lát mở|NONE
+28-0340|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|xem nhắc việc trên web >> Tôi cũng biết chút ít về thư pháp. >> link này xài được mấy lần|APP_HELP topic=link
+28-0341|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Xiaomi rồi >> Tom biết điều gì tốt nhất cho chúng tôi. >> mua Oppo 450k|EXPENSE_ADD amount=450000
+28-0342|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cài app trên máy tính rồi >> Care of (C/O) trên vận đơn có nghĩa là gì? >> cài báo thức 8h tối|REMINDER_ADD time=20:00
+28-0343|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Oppo rồi >> Họ sống với cha mẹ. >> cài lại win hết 120k|EXPENSE_ADD amount=120000
+28-0344|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|mình cài app trên iPhone rồi >> Đó vẫn là một rủi ro lớn. >> này cái áo này đẹp không|NONE
+28-0345|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mình cài app trên iPhone rồi >> Tôi có điều cần bàn với bạn. >> mai 5h chieu nhac mang may tinh di bao hanh|REMINDER_ADD date=2026-12-17 time=17:00
+28-0346|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cài app trên Android rồi >> Bạn có biết command frompt không? >> web xem phim nào hay|NONE
+28-0347|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình cài app trên Android rồi >> Tôi thực sự thích tranh của em đấy. >> Yến làm app giỏi lắm|NONE
+28-0348|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cài app trên iPhone rồi >> Tôi nghĩ là họ sẽ cho phép bạn làm điều đó. >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0349|Hỏi cách cài|tự soạn + tatoeba|cất riêng|viết tắt|đưa trang web ra màn hình Android sao vậy >> Đó là một trong những thành phố đẹp nhất thế giới. >> mk dùng Safari|APP_HELP topic=install browser=Safari
+28-0350|Hỏi cách cài|tự soạn + wildchat|mở|không dấu|đưa trang web ra màn hình Android sao vậy >> Trình bày về SCM? >> Samsung thi sao|APP_HELP topic=install device=Samsung
+28-0351|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> Con vua thì lại làm vua. Con sãi ở chùa thì quét lá đa. >> không thấy nút cài|APP_HELP topic=no_button
+28-0352|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|đưa trang web ra màn hình iPhone sao vậy >> Tom có hai anh em trai. >> à có trên App Store không|APP_HELP topic=store
+28-0353|Hỏi cách cài|tự soạn + tatoeba|mở|viết tắt|đưa trang web ra màn hình Samsung sao vậy >> Tôi nghĩ là đã đến lúc tôi cần phải tổ chức một bữa tiệc nhỏ. >> có mất tiền ko|APP_HELP topic=price
+28-0354|Hỏi cách cài|tự soạn + wildchat|mở|chuẩn|đưa trang web ra màn hình Oppo sao vậy >> Cho tôi biết điểm mạnh và điểm yếu của bạn >> nặng bao nhiêu|APP_HELP topic=size
+28-0355|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|đưa trang web ra màn hình iPhone sao vậy >> Tom và Mary biết là họ cần phải làm gì. >> gửi link đi|APP_LINK
+28-0356|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|đưa trang web ra màn hình Android sao vậy >> Anh ta chỉ gặp may mà thôi. >> à cài xong rồi|ACK
+28-0357|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|đưa trang web ra màn hình Samsung sao vậy >> Họ coi khinh cô ấy. >> ừm gỡ ra thế nào|APP_HELP topic=uninstall
+28-0358|Hỏi cách cài|tự soạn + wildchat|mở|viết tắt|đưa trang web ra màn hình Android sao vậy >> Tôi tưởng bạn là phiên bản 4.0 >> cài cho máy Thảo dc ko|APP_HELP topic=other_device
+28-0359|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|đưa trang web ra màn hình Oppo sao vậy >> Cô ấy dạy tiếng anh rất giỏi. >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0360|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|đưa trang web ra màn hình iPad sao vậy >> Tôi muốn làm bạn với Tom. >> mình dùng Edge >> van khong duoc|APP_HELP topic=troubleshoot browser=Edge
+28-0361|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> Tom tưởng Mary là một người khó gần. >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0362|Hỏi cách cài|tự soạn + wildchat|mở|chuẩn|đưa trang web ra màn hình Android sao vậy >> phần mềm là gì >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0363|Dùng và đăng nhập|tự soạn + tatoeba|cất riêng|chuẩn|đã thêm web ra màn hình Oppo >> Tom thích đi dạo một mình. >> đăng nhập sao|LOGIN_LINK
+28-0364|Dùng và đăng nhập|tự soạn + tatoeba|mở|thêm từ đệm|đã thêm web ra màn hình máy tính >> Tom là một kẻ ái kỷ. >> bot ơi quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0365|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|đã thêm web ra màn hình Android >> Chúng ta có lẽ nên hỏi Tom. >> mã đăng nhập đâu|LOGIN_LINK
+28-0366|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|đã thêm web ra màn hình máy tính >> nêu minh chứng để thể hiện tính cần thiết của sản phẩm túi được tái chế từ bao nilon >> mở thẳng trang danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0367|Dùng và đăng nhập|tự soạn + tatoeba|mở|viết tắt|đã thêm web ra màn hình Android >> Cô ấy tầm tuổi tôi. >> mất mạng có xem dc ko|APP_HELP topic=offline
+28-0368|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|đã thêm web ra màn hình iPad >> Tom bóp chặt miếng bọt biển đó. >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0369|Dùng và đăng nhập|tự soạn + tatoeba|mở|viết tắt|đã thêm web ra màn hình Oppo >> Tôi đã bị trói chặt bởi sự sợ hãi. >> có báo thông báo ko|APP_HELP topic=push
+28-0370|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> bạn có thể trình bày bằng các ký hiệu toán học không >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0371|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|đã thêm web ra màn hình iPad >> Tôi còn có một người chị gái nữa. >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0372|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> Tom tin rằng Mary sẽ thắng. >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-0373|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|đã thêm web ra màn hình Samsung >> Cô ấy đã sẫn sàng cho bữa chưa. >> dang dang nhap o nhung may nao|SESSION_LIST
+28-0374|Dùng và đăng nhập|tự soạn + wildchat|cất riêng|chuẩn|đã thêm web ra màn hình máy tính >> vt là gì? >> chữ nhỏ quá|APP_HELP topic=font
+28-0375|Dùng và đăng nhập|tự soạn + tatoeba|mở|viết tắt|đã thêm web ra màn hình iPhone >> Tôi lấy cái này. >> có chế độ tối ko|APP_HELP topic=dark
+28-0376|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|đã thêm web ra màn hình Xiaomi >> Tôi biết cô ấy yêu tôi. >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0377|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|đã thêm web ra màn hình Samsung >> Tôi thích lòng đỏ trứng. >> cập nhật bản mới sao|APP_HELP topic=update
+28-0378|Dùng và đăng nhập|tự soạn + wildchat|mở|thêm từ đệm|đã thêm web ra màn hình Android >> campuchia có phải chính thể cộng hòa không >> à xem ví trên app khác với trong chat|APP_HELP topic=sync
+28-0379|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|đã thêm web ra màn hình iPhone >> Nó là một bước lùi lớn. >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0380|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|mở danh sách đi chợ trên Oppo >> Đó là phương châm của tôi. >> con bieu do|APP_OPEN page=biểu đồ
+28-0381|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|mở ghi chú trên iPad >> Tôi muốn cắt tóc ngắn. >> link het han roi|LOGIN_LINK renew=true
+28-0382|Từ chat sang web|tự soạn + wildchat|cất riêng|chuẩn|mở biểu đồ trên iPhone >> quang lộ là gì >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0383|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|mở danh sách đi chợ trên Android >> Tôi muốn đến thăm một người bạn thân. >> gui cho Mai xem voi|ASK reason=private_link
+28-0384|Từ chat sang web|tự soạn + tatoeba|cất riêng|không dấu|mở thu chi trên Samsung >> Nó xa đấy nếu đi bộ. >> thang truoc co|APP_OPEN month=previous
+28-0385|Từ chat sang web|tự soạn + tatoeba|cất riêng|chuẩn|mở ghi chú trên iPad >> Chúng ta nên gọi một chai rượu vang khác. >> tải về Excel|EXPORT
+28-0386|Từ chat sang web|tự soạn + wildchat|mở|chuẩn|mở thu chi trên Android >> Lí do bạn chọn ban hậu cần của câu lạc bộ kịch >> in ra giấy|EXPORT kind=pdf
+28-0387|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|mở nhắc việc trên Oppo >> Tôi chưa từng gặp cô ấy. >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0388|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|mở lịch trên iPad >> Tôi chán tiếng Anh lắm rồi! >> để lát mở|NONE
+28-0389|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|mở ví trên Xiaomi >> Tôi nhìn thấy. >> link này xài được mấy lần|APP_HELP topic=link
+28-0390|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|cài app trên iPad thế nào >> Open AI là gì >> mua iPhone 75 ngàn|EXPENSE_ADD amount=75000
+28-0391|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên Samsung thế nào >> Chúng ta nên di chuyển. >> cài báo thức 19h45|REMINDER_ADD time=19:45
+28-0392|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên máy tính thế nào >> Tôi cao bằng bố tôi. >> cài lại win hết 250.000đ|EXPENSE_ADD amount=250000
+28-0393|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|cài app trên Samsung thế nào >> Chúng tôi có hai bụi cây trong vườn. >> cái áo này đẹp không|NONE
+28-0394|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|cài app trên Android thế nào >> vậy tiêu chí CTH và CTSH được ứng dụng trong trường hợp này như thế nào? >> mai 19h45 nhắc mang Samsung đi bảo hành|REMINDER_ADD date=2026-12-17 time=19:45
+28-0395|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cài app trên Samsung thế nào >> Tôi muốn chơi bên ngoài. >> web xem phim nao hay|NONE
+28-0396|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|cài app trên Oppo thế nào >> Tôi thấy tiếng người ngoài rất thú vị >> Phong làm app giỏi lắm|NONE
+28-0397|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|cài app trên iPad thế nào >> Anh ấy đã thất bại. >> mat khau wifi la 12345678|NOTE_ADD
+28-0398|Hỏi cách cài|tự soạn + wildchat|cất riêng|chuẩn|tải app ở đâu, mình dùng iPhone >> commonality trong thống kê là gì? >> mình dùng Edge|APP_HELP topic=install browser=Edge
+28-0399|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|tải app ở đâu, mình dùng Xiaomi >> Tom và Mary sống với bố ở Boston. >> máy tính thì sao|APP_HELP topic=install device=máy tính
+28-0400|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|tải app ở đâu, mình dùng Xiaomi >> Tom đã chạy. >> không thấy nút cài|APP_HELP topic=no_button
+28-0401|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|tải app ở đâu, mình dùng iPad >> Tom đã đồng ý. >> có trên App Store không|APP_HELP topic=store
+28-0402|Hỏi cách cài|tự soạn + wildchat|mở|không dấu|tải app ở đâu, mình dùng Oppo >> làm thế nào để sửa lỗi này lập trình bằng c++ >> co mat tien khong|APP_HELP topic=price
+28-0403|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|tải app ở đâu, mình dùng Oppo >> Chúng ta trồng lúa. >> nặng bao nhiêu|APP_HELP topic=size
+28-0404|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|tải app ở đâu, mình dùng Samsung >> Tom ghét tiếng Pháp. >> gửi link đi|APP_LINK
+28-0405|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|tải app ở đâu, mình dùng iPad >> Con người là động vật. >> cai xong roi|ACK
+28-0406|Hỏi cách cài|tự soạn + wildchat|mở|chuẩn|tải app ở đâu, mình dùng máy tính >> tên của bạn là gì? >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0407|Hỏi cách cài|tự soạn + tatoeba|mở|chuẩn|tải app ở đâu, mình dùng Android >> Họ là hàng xóm. >> cài cho máy Hạnh được không|APP_HELP topic=other_device
+28-0408|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|tải app ở đâu, mình dùng Samsung >> Tom hay giận dỗi. >> co can mo Telegram nua khong|APP_HELP topic=telegram
+28-0409|Hỏi cách cài|tự soạn + tatoeba|mở|thêm từ đệm|tải app ở đâu, mình dùng máy tính >> Tom mở hộp dụng cụ ra và lấy ra một cái cờ lê. >> này mình dùng Firefox >> vẫn không được|APP_HELP topic=troubleshoot browser=Firefox
+28-0410|Hỏi cách cài|tự soạn + wildchat|cất riêng|viết tắt|tải app ở đâu, mình dùng Android >> Bạn biết anh độ mixi không >> dùng chung tài khoản vs bot hả|APP_HELP topic=account
+28-0411|Hỏi cách cài|tự soạn + tatoeba|mở|viết tắt|tải app ở đâu, mình dùng Samsung >> Tôi cầm đũa bằng tay trái. >> máy cũ có chạy dc ko|APP_HELP topic=requirement
+28-0412|Dùng và đăng nhập|tự soạn + tatoeba|cất riêng|chuẩn|mình cài app trên Samsung rồi >> Tôi yêu vợ tôi. >> đăng nhập sao|LOGIN_LINK
+28-0413|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên máy tính rồi >> Tôi nghĩ anh ấy đến từ Áo. >> quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0414|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mình cài app trên máy tính rồi >> hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> mã đăng nhập đâu|LOGIN_LINK
+28-0415|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Oppo rồi >> Anh ấy đã cắt đứt mọi liên lạc với đám trẻ. >> mở thẳng trang danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0416|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên Oppo rồi >> Đó là một đất nước nghèo. >> mat mang co xem duoc khong|APP_HELP topic=offline
+28-0417|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên Oppo rồi >> Tom bị đái tháo đường. >> sao du lieu cu vay|APP_HELP topic=refresh
+28-0418|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mình cài app trên Samsung rồi >> Bạn nghĩ sao về giọng hát của Chipu, hãy nói thật >> có báo thông báo không|APP_HELP topic=push
+28-0419|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên máy tính rồi >> Cái gì cũng có giới hạn của nó. >> cho nguoi khac muon may co so lo khong|APP_HELP topic=lock
+28-0420|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên iPad rồi >> Chúng tôi là cha mẹ. >> dang xuat het cac may|ASK action=LOGOUT_ALL
+28-0421|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên iPad rồi >> Tom thích hát. >> đăng xuất hết các máy >> u|LOGOUT_ALL
+28-0422|Dùng và đăng nhập|tự soạn + wildchat|mở|không dấu|mình cài app trên Android rồi >> validator.isrequired() có phải là gọi hàm trong javascrip >> dang dang nhap o nhung may nao|SESSION_LIST
+28-0423|Dùng và đăng nhập|tự soạn + tatoeba|cất riêng|chuẩn|mình cài app trên iPad rồi >> Cô ấy từng sống một mình. >> chữ nhỏ quá|APP_HELP topic=font
+28-0424|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên máy tính rồi >> Đó là chỗ ngồi của tôi. >> có chế độ tối không|APP_HELP topic=dark
+28-0425|Dùng và đăng nhập|tự soạn + tatoeba|mở|không dấu|mình cài app trên Android rồi >> Tôi có máy tính xách tay. >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0426|Dùng và đăng nhập|tự soạn + wildchat|mở|chuẩn|mình cài app trên iPhone rồi >> Sai, tôi đang chát với bạn bằng tiếng việt, và tôi yêu cầu nội dung trả về bằng tiếng việt >> cập nhật bản mới sao|APP_HELP topic=update
+28-0427|Dùng và đăng nhập|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Samsung rồi >> Tôi muốn biết chuyện gì đang xảy ra. >> xem nhắc việc trên app khác với trong chat|APP_HELP topic=sync
+28-0428|Dùng và đăng nhập|tự soạn + tatoeba|mở|thêm từ đệm|mình cài app trên Oppo rồi >> Chúng tôi đến từ Boston. >> ê mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0429|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|gửi mình trang lịch >> Tôi là thầy hiệu trưởng. >> còn danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0430|Từ chat sang web|tự soạn + wildchat|mở|chuẩn|gửi mình trang biểu đồ >> Birus zeus là gì? >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0431|Từ chat sang web|tự soạn + tatoeba|cất riêng|chuẩn|gửi mình trang danh sách đi chợ >> Mary bảo tôi đợi ở đây cho đén khi cô ấy quay lại >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0432|Từ chat sang web|tự soạn + tatoeba|mở|chuẩn|gửi mình trang nhắc việc >> Tôi thường mặc quần jean vào thứ Bảy. >> gửi cho Linh xem với|ASK reason=private_link
+28-0433|Từ chat sang web|tự soạn + tatoeba|cất riêng|chuẩn|gửi mình trang ví >> Tôi nhìn chằm chằm lên trời. >> tháng trước cơ|APP_OPEN month=previous
+28-0434|Từ chat sang web|tự soạn + wildchat|cất riêng|chuẩn|gửi mình trang thu chi >> cách chọn công cụ social media marketing >> tải về Excel|EXPORT
+28-0435|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|gửi mình trang danh sách đi chợ >> Tôi chưa hề mường tượng bạn lại đi xa đến thế. >> in ra giay|EXPORT kind=pdf
+28-0436|Từ chat sang web|tự soạn + tatoeba|mở|viết tắt|gửi mình trang nhắc việc >> Anh ấy vẫn đang ngủ khi tôi gọi. >> sửa trên web thì bot có biết ko|APP_HELP topic=sync
+28-0437|Từ chat sang web|tự soạn + tatoeba|mở|không dấu|gửi mình trang danh sách đi chợ >> Anh ấy đã đặt những viên pin sai cách. >> de lat mo|NONE
+28-0438|Từ chat sang web|tự soạn + wildchat|mở|chuẩn|gửi mình trang ví >> Bạn có biết cách thoát khỏi flyio ssh console không? >> link này xài được mấy lần|APP_HELP topic=link
+28-0439|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|mình cài app trên iPhone rồi >> Tôi sống gần Opole. >> mua Xiaomi 75 ngan|EXPENSE_ADD amount=75000
+28-0440|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cài app trên Oppo rồi >> Tôi mơ đến bạn. >> cài báo thức 15h|REMINDER_ADD time=15:00
+28-0441|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|mình cài app trên Xiaomi rồi >> Tôi muốn đi bơi. >> bot ơi cài lại win hết 180k|EXPENSE_ADD amount=180000
+28-0442|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cài app trên máy tính rồi >> Cách sử dụng yến sào trong chế độ ăn uống hàng ngày >> cái áo này đẹp không|NONE
+28-0443|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình cài app trên Samsung rồi >> Bố tôi là một người có tấm lòng vàng. >> mai 9 giờ tối nhắc mang Xiaomi đi bảo hành|REMINDER_ADD date=2026-12-17 time=21:00
+28-0444|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cài app trên máy tính rồi >> Chị ấy đang pha trà. >> web xem phim nào hay|NONE
+28-0445|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình cài app trên Xiaomi rồi >> Tôi biết người Đức có râu dài này. >> Trang làm app giỏi lắm|NONE
+28-0446|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cài app trên Android rồi >> các cách làm khi con mang absolute không bị opacity khi hover vào phần tử cha >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0447|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|cài app trên Samsung thế nào >> Tôi ngủ quá lâu. >> mình dùng Edge|APP_HELP topic=install browser=Edge
+28-0448|Hỏi cách cài|tự soạn + tatoeba|mở|không dấu|cài app trên Samsung thế nào >> Tôi muốn biết nhiều về anh ấy hơn nữa. >> iPhone thi sao|APP_HELP topic=install device=iPhone
+28-0449|Hỏi cách cài|tự soạn + tatoeba|cất riêng|chuẩn|cài app trên iPhone thế nào >> Tôi đã đến Australio ba lần. >> không thấy nút cài|APP_HELP topic=no_button
+28-0450|Hỏi cách cài|tự soạn + wildchat|mở|không dấu|cài app trên Samsung thế nào >> bạn biết seagame 23 >> co tren App Store khong|APP_HELP topic=store
+28-0451|Hỏi cách cài|tự soạn|cất riêng|không dấu|có ứng dụng cho Android không >> minh dung Coc Coc|APP_HELP topic=install browser=Cốc Cốc
+28-0452|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho máy tính không >> Samsung thì sao|APP_HELP topic=install device=Samsung
+28-0453|Hỏi cách cài|tự soạn|cất riêng|viết tắt|có ứng dụng cho iPad không >> ko thấy nút cài|APP_HELP topic=no_button
+28-0454|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Samsung không >> có trên App Store không|APP_HELP topic=store
+28-0455|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên iPad thế nào >> có mất tiền không|APP_HELP topic=price
+28-0456|Hỏi cách cài|tự soạn|mở|viết tắt|cài app trên Oppo thế nào >> nặng bn|APP_HELP topic=size
+28-0457|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Xiaomi thế nào >> gửi link đi|APP_LINK
+28-0458|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên iPhone thế nào >> cai xong roi|ACK
+28-0459|Hỏi cách cài|tự soạn|mở|thêm từ đệm|cài app trên Android thế nào >> này gỡ ra thế nào|APP_HELP topic=uninstall
+28-0460|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> cài cho máy Hạnh được không|APP_HELP topic=other_device
+28-0461|Hỏi cách cài|tự soạn|mở|viết tắt|cài app trên iPhone thế nào >> có cần mở Telegram nữa ko|APP_HELP topic=telegram
+28-0462|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> mình dùng Firefox >> vẫn không được|APP_HELP topic=troubleshoot browser=Firefox
+28-0463|Hỏi cách cài|tự soạn|cất riêng|chuẩn|cài app trên iPad thế nào >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0464|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0465|Dùng và đăng nhập|tự soạn|cất riêng|thêm từ đệm|mở app trên Samsung rồi mà >> này đăng nhập sao|LOGIN_LINK
+28-0466|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên máy tính rồi mà >> à quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0467|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Android rồi mà >> mã đăng nhập đâu|LOGIN_LINK
+28-0468|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> mở thẳng trang ví|APP_OPEN page=ví
+28-0469|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Xiaomi rồi mà >> mat mang co xem duoc khong|APP_HELP topic=offline
+28-0470|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPad rồi mà >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0471|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Xiaomi rồi mà >> bot ơi có báo thông báo không|APP_HELP topic=push
+28-0472|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPad rồi mà >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0473|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPad rồi mà >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0474|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Xiaomi rồi mà >> đăng xuất hết các máy nhé >> ừ|LOGOUT_ALL
+28-0475|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Samsung rồi mà >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0476|Dùng và đăng nhập|tự soạn|cất riêng|thêm từ đệm|mở app trên Oppo rồi mà >> này chữ nhỏ quá|APP_HELP topic=font
+28-0477|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên máy tính rồi mà >> ừm có chế độ tối không|APP_HELP topic=dark
+28-0478|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPhone rồi mà >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0479|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên máy tính rồi mà >> cập nhật bản mới sao|APP_HELP topic=update
+28-0480|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên iPad rồi mà >> ờ xem biểu đồ trên app khác với trong chat|APP_HELP topic=sync
+28-0481|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0482|Từ chat sang web|tự soạn|mở|thêm từ đệm|xem ví trên web >> còn danh sách đi chợ nha|APP_OPEN page=danh sách đi chợ
+28-0483|Từ chat sang web|tự soạn|mở|viết tắt|xem ghi chú trên web >> link hết hạn r|LOGIN_LINK renew=true
+28-0484|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem danh sách đi chợ trên web >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0485|Từ chat sang web|tự soạn|mở|viết tắt|xem nhắc việc trên web >> gửi cho Linh xem vs|ASK reason=private_link
+28-0486|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem lịch trên web >> tháng trước cơ|APP_OPEN month=previous
+28-0487|Từ chat sang web|tự soạn|cất riêng|không dấu|xem ví trên web >> tai ve Excel|EXPORT
+28-0488|Từ chat sang web|tự soạn|mở|chuẩn|xem danh sách đi chợ trên web >> in ra giấy|EXPORT kind=pdf
+28-0489|Từ chat sang web|tự soạn|mở|chuẩn|xem biểu đồ trên web >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0490|Từ chat sang web|tự soạn|mở|chuẩn|xem ghi chú trên web >> để lát mở|NONE
+28-0491|Từ chat sang web|tự soạn|mở|chuẩn|xem ví trên web >> link này xài được mấy lần|APP_HELP topic=link
+28-0492|Dễ nhầm|tự soạn|mở|không dấu|cài app trên máy tính thế nào >> mua Oppo 450k|EXPENSE_ADD amount=450000
+28-0493|Dễ nhầm|tự soạn|mở|thêm từ đệm|cài app trên iPad thế nào >> cài báo thức 6 rưỡi sáng nghen|REMINDER_ADD time=06:30
+28-0494|Dễ nhầm|tự soạn|mở|không dấu|cài app trên Android thế nào >> cai lai win het 35k|EXPENSE_ADD amount=35000
+28-0495|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Oppo thế nào >> cái áo này đẹp không|NONE
+28-0496|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên Oppo thế nào >> mai 15h nhắc mang Android đi bảo hành|REMINDER_ADD date=2026-12-17 time=15:00
+28-0497|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên máy tính thế nào >> web xem phim nào hay|NONE
+28-0498|Dễ nhầm|tự soạn|cất riêng|không dấu|cài app trên Android thế nào >> Vy lam app gioi lam|NONE
+28-0499|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0500|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> mình dùng Cốc Cốc|APP_HELP topic=install browser=Cốc Cốc
+28-0501|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Samsung sao vậy >> iPad thi sao|APP_HELP topic=install device=iPad
+28-0502|Hỏi cách cài|tự soạn|cất riêng|viết tắt|đưa trang web ra màn hình Oppo sao vậy >> ko thấy nút cài|APP_HELP topic=no_button
+28-0503|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Oppo sao vậy >> co tren App Store khong|APP_HELP topic=store
+28-0504|Hỏi cách cài|tự soạn|mở|viết tắt|có ứng dụng cho máy tính không >> có mất tiền ko|APP_HELP topic=price
+28-0505|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Xiaomi không >> nặng bao nhiêu|APP_HELP topic=size
+28-0506|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho iPad không >> gửi link đi|APP_LINK
+28-0507|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho iPhone không >> cai xong roi|ACK
+28-0508|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Oppo không >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0509|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho iPad không >> cài cho máy Lan được không|APP_HELP topic=other_device
+28-0510|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Android không >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0511|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho Android không >> mình dùng Firefox >> van khong duoc|APP_HELP topic=troubleshoot browser=Firefox
+28-0512|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho iPad không >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0513|Hỏi cách cài|tự soạn|mở|thêm từ đệm|có ứng dụng cho Samsung không >> ê máy cũ có chạy được không|APP_HELP topic=requirement
+28-0514|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|đã thêm web ra màn hình iPad >> đăng nhập sao|LOGIN_LINK
+28-0515|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình Samsung >> quên mật khẩu r|LOGIN_LINK reason=reset
+28-0516|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPhone >> mã đăng nhập đâu|LOGIN_LINK
+28-0517|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> mở thẳng trang ví|APP_OPEN page=ví
+28-0518|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình iPad >> mất mạng có xem dc ko|APP_HELP topic=offline
+28-0519|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình iPad >> ờ sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0520|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình Oppo >> có báo thông báo ko|APP_HELP topic=push
+28-0521|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình máy tính >> ờ cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0522|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0523|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình Oppo >> dang xuat het cac may >> ừ|LOGOUT_ALL
+28-0524|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPhone >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0525|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|đã thêm web ra màn hình Samsung >> chữ nhỏ quá|APP_HELP topic=font
+28-0526|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> có chế độ tối không|APP_HELP topic=dark
+28-0527|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình iPad >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0528|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình Oppo >> à cập nhật bản mới sao|APP_HELP topic=update
+28-0529|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> xem danh sách đi chợ trên app khác với trong chat|APP_HELP topic=sync
+28-0530|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình máy tính >> mất điện thoại r|ASK action=LOGOUT_ALL
+28-0531|Từ chat sang web|tự soạn|mở|chuẩn|mở biểu đồ trên máy tính >> còn danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0532|Từ chat sang web|tự soạn|mở|chuẩn|mở ghi chú trên iPhone >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0533|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở ví trên iPad >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0534|Từ chat sang web|tự soạn|mở|thêm từ đệm|mở lịch trên Xiaomi >> ờ gửi cho Linh xem với|ASK reason=private_link
+28-0535|Từ chat sang web|tự soạn|cất riêng|viết tắt|mở nhắc việc trên máy tính >> thg trước cơ|APP_OPEN month=previous
+28-0536|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở ví trên Oppo >> tải về Excel|EXPORT
+28-0537|Từ chat sang web|tự soạn|mở|chuẩn|mở danh sách đi chợ trên máy tính >> in ra giấy|EXPORT kind=pdf
+28-0538|Từ chat sang web|tự soạn|mở|chuẩn|mở ghi chú trên máy tính >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0539|Từ chat sang web|tự soạn|mở|chuẩn|mở lịch trên Oppo >> để lát mở|NONE
+28-0540|Từ chat sang web|tự soạn|mở|viết tắt|mở nhắc việc trên Samsung >> link này xài dc mấy lần|APP_HELP topic=link
+28-0541|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên Android rồi >> mua Oppo 90k|EXPENSE_ADD amount=90000
+28-0542|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên Xiaomi rồi >> cai bao thuc 9h30|REMINDER_ADD time=09:30
+28-0543|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> cài lại win hết 120k|EXPENSE_ADD amount=120000
+28-0544|Dễ nhầm|tự soạn|mở|viết tắt|mình cài app trên máy tính rồi >> cái áo này đẹp ko|NONE
+28-0545|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên Samsung rồi >> mai 5h chiều nhắc mang Oppo đi bảo hành|REMINDER_ADD date=2026-12-17 time=17:00
+28-0546|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> web xem phim nào hay|NONE
+28-0547|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên Samsung rồi >> Bình làm app giỏi lắm|NONE
+28-0548|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0549|Hỏi cách cài|tự soạn|cất riêng|thêm từ đệm|tải app ở đâu, mình dùng Oppo >> ờ mình dùng Firefox|APP_HELP topic=install browser=Firefox
+28-0550|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Samsung >> iPad thì sao|APP_HELP topic=install device=iPad
+28-0551|Hỏi cách cài|tự soạn|cất riêng|chuẩn|tải app ở đâu, mình dùng iPad >> không thấy nút cài|APP_HELP topic=no_button
+28-0552|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPhone >> có trên App Store không|APP_HELP topic=store
+28-0553|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> có mất tiền không|APP_HELP topic=price
+28-0554|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Oppo sao vậy >> nặng bao nhiêu|APP_HELP topic=size
+28-0555|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> gửi link đi|APP_LINK
+28-0556|Hỏi cách cài|tự soạn|mở|viết tắt|đưa trang web ra màn hình iPad sao vậy >> cài xong r|ACK
+28-0557|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình Android sao vậy >> ê gỡ ra thế nào|APP_HELP topic=uninstall
+28-0558|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Xiaomi sao vậy >> cài cho máy Hoa được không|APP_HELP topic=other_device
+28-0559|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0560|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Xiaomi sao vậy >> minh dung Safari >> vẫn không được|APP_HELP topic=troubleshoot browser=Safari
+28-0561|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0562|Hỏi cách cài|tự soạn|mở|viết tắt|đưa trang web ra màn hình máy tính sao vậy >> máy cũ có chạy dc ko|APP_HELP topic=requirement
+28-0563|Dùng và đăng nhập|tự soạn|cất riêng|không dấu|mình cài app trên iPad rồi >> dang nhap sao|LOGIN_LINK
+28-0564|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0565|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên Samsung rồi >> à mã đăng nhập đâu|LOGIN_LINK
+28-0566|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên Oppo rồi >> mo thang trang nhac viec|APP_OPEN page=nhắc việc
+28-0567|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên máy tính rồi >> mat mang co xem duoc khong|APP_HELP topic=offline
+28-0568|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0569|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên iPhone rồi >> co bao thong bao khong|APP_HELP topic=push
+28-0570|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0571|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên iPhone rồi >> dang xuat het cac may|ASK action=LOGOUT_ALL
+28-0572|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-0573|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0574|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên iPad rồi >> chữ nhỏ quá|APP_HELP topic=font
+28-0575|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> có chế độ tối không|APP_HELP topic=dark
+28-0576|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên iPhone rồi >> này màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0577|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> cập nhật bản mới sao|APP_HELP topic=update
+28-0578|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên máy tính rồi >> ê xem lịch trên app khác với trong chat|APP_HELP topic=sync
+28-0579|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên Samsung rồi >> mat dien thoai roi|ASK action=LOGOUT_ALL
+28-0580|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> còn ví|APP_OPEN page=ví
+28-0581|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang lịch >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0582|Từ chat sang web|tự soạn|cất riêng|chuẩn|gửi mình trang danh sách đi chợ >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0583|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang ghi chú >> gửi cho Yến xem với|ASK reason=private_link
+28-0584|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|gửi mình trang lịch >> tháng trước cơ nhé|APP_OPEN month=previous
+28-0585|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|gửi mình trang ghi chú >> tải về Excel nha|EXPORT
+28-0586|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang thu chi >> in ra giấy|EXPORT kind=pdf
+28-0587|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang biểu đồ >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0588|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang ví >> để lát mở|NONE
+28-0589|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> link này xài được mấy lần|APP_HELP topic=link
+28-0590|Dễ nhầm|tự soạn|mở|không dấu|cài app trên máy tính thế nào >> mua iPad 50k|EXPENSE_ADD amount=50000
+28-0591|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Android thế nào >> cài báo thức 15h|REMINDER_ADD time=15:00
+28-0592|Dễ nhầm|tự soạn|mở|không dấu|cài app trên Oppo thế nào >> cai lai win het 180k|EXPENSE_ADD amount=180000
+28-0593|Dễ nhầm|tự soạn|mở|không dấu|cài app trên iPad thế nào >> cai ao nay dep khong|NONE
+28-0594|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên Android thế nào >> mai 11h trưa nhắc mang iPhone đi bảo hành|REMINDER_ADD date=2026-12-17 time=11:00
+28-0595|Dễ nhầm|tự soạn|mở|thêm từ đệm|cài app trên Xiaomi thế nào >> ê web xem phim nào hay|NONE
+28-0596|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên iPad thế nào >> Ngọc làm app giỏi lắm|NONE
+28-0597|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên iPad thế nào >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0598|Hỏi cách cài|tự soạn|cất riêng|viết tắt|cài app trên Xiaomi thế nào >> mk dùng Chrome|APP_HELP topic=install browser=Chrome
+28-0599|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> Xiaomi thì sao|APP_HELP topic=install device=Xiaomi
+28-0600|Hỏi cách cài|tự soạn|cất riêng|chuẩn|cài app trên Android thế nào >> không thấy nút cài|APP_HELP topic=no_button
+28-0601|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên Oppo thế nào >> co tren App Store khong|APP_HELP topic=store
+28-0602|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPad >> có mất tiền không|APP_HELP topic=price
+28-0603|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPhone >> nặng bao nhiêu|APP_HELP topic=size
+28-0604|Hỏi cách cài|tự soạn|mở|thêm từ đệm|tải app ở đâu, mình dùng Samsung >> bot ơi gửi link đi|APP_LINK
+28-0605|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPad >> cài xong rồi|ACK
+28-0606|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPad >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0607|Hỏi cách cài|tự soạn|mở|không dấu|tải app ở đâu, mình dùng iPhone >> cai cho may Quan duoc khong|APP_HELP topic=other_device
+28-0608|Hỏi cách cài|tự soạn|mở|viết tắt|tải app ở đâu, mình dùng máy tính >> có cần mở Telegram nữa ko|APP_HELP topic=telegram
+28-0609|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng máy tính >> mình dùng Firefox >> vẫn không được|APP_HELP topic=troubleshoot browser=Firefox
+28-0610|Hỏi cách cài|tự soạn|cất riêng|chuẩn|tải app ở đâu, mình dùng iPad >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0611|Hỏi cách cài|tự soạn|mở|viết tắt|tải app ở đâu, mình dùng iPhone >> máy cũ có chạy dc ko|APP_HELP topic=requirement
+28-0612|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mở app trên iPhone rồi mà >> đăng nhập sao|LOGIN_LINK
+28-0613|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên iPhone rồi mà >> quen mat khau roi|LOGIN_LINK reason=reset
+28-0614|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> mã đăng nhập đâu|LOGIN_LINK
+28-0615|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Android rồi mà >> mở thẳng trang ví|APP_OPEN page=ví
+28-0616|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên iPad rồi mà >> mat mang co xem duoc khong|APP_HELP topic=offline
+28-0617|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Android rồi mà >> sao du lieu cu vay|APP_HELP topic=refresh
+28-0618|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên máy tính rồi mà >> co bao thong bao khong|APP_HELP topic=push
+28-0619|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Android rồi mà >> cho nguoi khac muon may co so lo khong|APP_HELP topic=lock
+28-0620|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Android rồi mà >> ê đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0621|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên iPhone rồi mà >> đăng xuất hết các máy >> u|LOGOUT_ALL
+28-0622|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Android rồi mà >> dang dang nhap o nhung may nao|SESSION_LIST
+28-0623|Dùng và đăng nhập|tự soạn|cất riêng|không dấu|mở app trên Xiaomi rồi mà >> chu nho qua|APP_HELP topic=font
+28-0624|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Xiaomi rồi mà >> co che do toi khong|APP_HELP topic=dark
+28-0625|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Samsung rồi mà >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0626|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPad rồi mà >> cập nhật bản mới sao|APP_HELP topic=update
+28-0627|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPad rồi mà >> xem lịch trên app khác với trong chat|APP_HELP topic=sync
+28-0628|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên máy tính rồi mà >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0629|Từ chat sang web|tự soạn|mở|chuẩn|xem thu chi trên web >> còn biểu đồ|APP_OPEN page=biểu đồ
+28-0630|Từ chat sang web|tự soạn|mở|chuẩn|xem biểu đồ trên web >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0631|Từ chat sang web|tự soạn|cất riêng|không dấu|xem lịch trên web >> xem trong chat luon duoc khong|APP_HELP topic=chat
+28-0632|Từ chat sang web|tự soạn|mở|viết tắt|xem thu chi trên web >> gửi cho Lan xem vs|ASK reason=private_link
+28-0633|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem nhắc việc trên web >> tháng trước cơ|APP_OPEN month=previous
+28-0634|Từ chat sang web|tự soạn|cất riêng|không dấu|xem thu chi trên web >> tai ve Excel|EXPORT
+28-0635|Từ chat sang web|tự soạn|mở|thêm từ đệm|xem ghi chú trên web >> in ra giấy nhé|EXPORT kind=pdf
+28-0636|Từ chat sang web|tự soạn|mở|chuẩn|xem ví trên web >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0637|Từ chat sang web|tự soạn|mở|chuẩn|xem ví trên web >> để lát mở|NONE
+28-0638|Từ chat sang web|tự soạn|mở|viết tắt|mở nhắc việc trên iPad >> link này xài dc mấy lần|APP_HELP topic=link
+28-0639|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> mua Xiaomi 3tr5|EXPENSE_ADD amount=3500000
+28-0640|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> cài báo thức 9h30|REMINDER_ADD time=09:30
+28-0641|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên iPhone rồi >> cai lai win het 1 cu|EXPENSE_ADD amount=1000000
+28-0642|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> cái áo này đẹp không|NONE
+28-0643|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên iPad rồi >> mai 10 giờ kém 15 nhắc mang Oppo đi bảo hành|REMINDER_ADD date=2026-12-17 time=09:45
+28-0644|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> web xem phim nào hay|NONE
+28-0645|Dễ nhầm|tự soạn|cất riêng|không dấu|mình cài app trên Android rồi >> Binh lam app gioi lam|NONE
+28-0646|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cài app trên iPad rồi >> à mật khẩu wifi là 12345678|NOTE_ADD
+28-0647|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho Samsung không >> mình dùng Firefox|APP_HELP topic=install browser=Firefox
+28-0648|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Samsung không >> iPhone thì sao|APP_HELP topic=install device=iPhone
+28-0649|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho iPhone không >> không thấy nút cài|APP_HELP topic=no_button
+28-0650|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng máy tính >> có trên App Store không|APP_HELP topic=store
+28-0651|Hỏi cách cài|tự soạn|mở|thêm từ đệm|cài app trên iPhone thế nào >> ê có mất tiền không|APP_HELP topic=price
+28-0652|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên máy tính thế nào >> nặng bao nhiêu|APP_HELP topic=size
+28-0653|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> gửi link đi|APP_LINK
+28-0654|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Oppo không >> cài xong rồi|ACK
+28-0655|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên Xiaomi thế nào >> go ra the nao|APP_HELP topic=uninstall
+28-0656|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên máy tính thế nào >> cai cho may Tuan duoc khong|APP_HELP topic=other_device
+28-0657|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0658|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> mình dùng Edge >> vẫn không được|APP_HELP topic=troubleshoot browser=Edge
+28-0659|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho Xiaomi không >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0660|Hỏi cách cài|tự soạn|mở|viết tắt|cài app trên iPhone thế nào >> máy cũ có chạy dc ko|APP_HELP topic=requirement
+28-0661|Dùng và đăng nhập|tự soạn|cất riêng|thêm từ đệm|đã thêm web ra màn hình iPhone >> ừm đăng nhập sao|LOGIN_LINK
+28-0662|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0663|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> mã đăng nhập đâu|LOGIN_LINK
+28-0664|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> mở thẳng trang lịch|APP_OPEN page=lịch
+28-0665|Dùng và đăng nhập|tự soạn|mở|viết tắt|mình cài app trên Android rồi >> mất mạng có xem dc ko|APP_HELP topic=offline
+28-0666|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình máy tính >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0667|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình Android >> có báo thông báo ko|APP_HELP topic=push
+28-0668|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình Android >> cho ng khác mượn máy có sợ lộ ko|APP_HELP topic=lock
+28-0669|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình máy tính >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0670|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình Xiaomi >> dang xuat het cac may >> ừ|LOGOUT_ALL
+28-0671|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Samsung >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0672|Dùng và đăng nhập|tự soạn|cất riêng|thêm từ đệm|đã thêm web ra màn hình iPhone >> ê chữ nhỏ quá|APP_HELP topic=font
+28-0673|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình máy tính >> có chế độ tối không|APP_HELP topic=dark
+28-0674|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình Android >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0675|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình máy tính >> cập nhật bản mới sao|APP_HELP topic=update
+28-0676|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> xem ghi chú trên app khác với trong chat|APP_HELP topic=sync
+28-0677|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0678|Từ chat sang web|tự soạn|mở|chuẩn|mở thu chi trên Xiaomi >> còn danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0679|Từ chat sang web|tự soạn|mở|chuẩn|mở lịch trên Android >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0680|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|mở danh sách đi chợ trên máy tính >> ê xem trong chat luôn được không|APP_HELP topic=chat
+28-0681|Từ chat sang web|tự soạn|mở|không dấu|mở ghi chú trên Oppo >> gui cho Phong xem voi|ASK reason=private_link
+28-0682|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở biểu đồ trên máy tính >> tháng trước cơ|APP_OPEN month=previous
+28-0683|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|mở nhắc việc trên máy tính >> tải về Excel nhé|EXPORT
+28-0684|Từ chat sang web|tự soạn|mở|chuẩn|mở nhắc việc trên Samsung >> in ra giấy|EXPORT kind=pdf
+28-0685|Từ chat sang web|tự soạn|mở|viết tắt|mở thu chi trên máy tính >> sửa trên web thì bot có biết ko|APP_HELP topic=sync
+28-0686|Từ chat sang web|tự soạn|mở|chuẩn|mở ghi chú trên máy tính >> để lát mở|NONE
+28-0687|Từ chat sang web|tự soạn|mở|viết tắt|mở ghi chú trên máy tính >> link này xài dc mấy lần|APP_HELP topic=link
+28-0688|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> mua iPad 3tr5|EXPENSE_ADD amount=3500000
+28-0689|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> cài báo thức 8h sáng|REMINDER_ADD time=08:00
+28-0690|Dễ nhầm|tự soạn|mở|thêm từ đệm|cài app trên iPhone thế nào >> bot ơi cài lại win hết 50k|EXPENSE_ADD amount=50000
+28-0691|Dễ nhầm|tự soạn|mở|không dấu|cài app trên máy tính thế nào >> cai ao nay dep khong|NONE
+28-0692|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên Samsung thế nào >> mai 6 rưỡi sáng nhắc mang máy tính đi bảo hành|REMINDER_ADD date=2026-12-17 time=06:30
+28-0693|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cài app trên máy tính rồi >> ừm web xem phim nào hay|NONE
+28-0694|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên máy tính thế nào >> Tuấn làm app giỏi lắm|NONE
+28-0695|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Xiaomi thế nào >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0696|Hỏi cách cài|tự soạn|cất riêng|thêm từ đệm|đưa trang web ra màn hình iPhone sao vậy >> ờ mình dùng Edge|APP_HELP topic=install browser=Edge
+28-0697|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình iPhone sao vậy >> Oppo thì sao|APP_HELP topic=install device=Oppo
+28-0698|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình iPhone sao vậy >> không thấy nút cài|APP_HELP topic=no_button
+28-0699|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình Xiaomi sao vậy >> à có trên App Store không|APP_HELP topic=store
+28-0700|Hỏi cách cài|tự soạn|mở|thêm từ đệm|có ứng dụng cho iPhone không >> ê có mất tiền không|APP_HELP topic=price
+28-0701|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho máy tính không >> nặng bao nhiêu|APP_HELP topic=size
+28-0702|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho iPhone không >> gui link di|APP_LINK
+28-0703|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Xiaomi sao vậy >> cài xong rồi|ACK
+28-0704|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho máy tính không >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0705|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho iPad không >> cai cho may Hoa duoc khong|APP_HELP topic=other_device
+28-0706|Hỏi cách cài|tự soạn|mở|viết tắt|có ứng dụng cho Samsung không >> có cần mở Telegram nữa ko|APP_HELP topic=telegram
+28-0707|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho Samsung không >> mình dùng Cốc Cốc >> van khong duoc|APP_HELP topic=troubleshoot browser=Cốc Cốc
+28-0708|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho Oppo không >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0709|Hỏi cách cài|tự soạn|mở|thêm từ đệm|có ứng dụng cho iPad không >> ờ máy cũ có chạy được không|APP_HELP topic=requirement
+28-0710|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên iPhone rồi >> đăng nhập sao|LOGIN_LINK
+28-0711|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0712|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> mã đăng nhập đâu|LOGIN_LINK
+28-0713|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> mở thẳng trang biểu đồ|APP_OPEN page=biểu đồ
+28-0714|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> mất mạng có xem được không|APP_HELP topic=offline
+28-0715|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0716|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên Android rồi >> co bao thong bao khong|APP_HELP topic=push
+28-0717|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên iPhone rồi >> ờ cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0718|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0719|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên Xiaomi rồi >> dang xuat het cac may >> u|LOGOUT_ALL
+28-0720|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên Oppo rồi >> dang dang nhap o nhung may nao|SESSION_LIST
+28-0721|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên Xiaomi rồi >> chữ nhỏ quá|APP_HELP topic=font
+28-0722|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên Android rồi >> ê có chế độ tối không|APP_HELP topic=dark
+28-0723|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên máy tính rồi mà >> man hinh trang xoa|APP_HELP topic=troubleshoot
+28-0724|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình iPad >> cap nhat ban moi sao|APP_HELP topic=update
+28-0725|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> xem lịch trên app khác với trong chat|APP_HELP topic=sync
+28-0726|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0727|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang ví >> còn lịch|APP_OPEN page=lịch
+28-0728|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0729|Từ chat sang web|tự soạn|cất riêng|chuẩn|gửi mình trang ví >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0730|Từ chat sang web|tự soạn|mở|thêm từ đệm|gửi mình trang danh sách đi chợ >> này gửi cho Nam xem với|ASK reason=private_link
+28-0731|Từ chat sang web|tự soạn|cất riêng|không dấu|gửi mình trang nhắc việc >> thang truoc co|APP_OPEN month=previous
+28-0732|Từ chat sang web|tự soạn|cất riêng|chuẩn|gửi mình trang nhắc việc >> tải về Excel|EXPORT
+28-0733|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> in ra giấy|EXPORT kind=pdf
+28-0734|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang lịch >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0735|Từ chat sang web|tự soạn|mở|thêm từ đệm|gửi mình trang ghi chú >> ờ để lát mở|NONE
+28-0736|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang danh sách đi chợ >> link này xài được mấy lần|APP_HELP topic=link
+28-0737|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên Android rồi >> mua Oppo 180k|EXPENSE_ADD amount=180000
+28-0738|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> cài báo thức 8h sáng|REMINDER_ADD time=08:00
+28-0739|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cài app trên Oppo rồi >> cài lại win hết 35k nhe|EXPENSE_ADD amount=35000
+28-0740|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> cái áo này đẹp không|NONE
+28-0741|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên máy tính rồi >> mai 7h nhắc mang Android đi bảo hành|REMINDER_ADD date=2026-12-17 time=07:00
+28-0742|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên iPad thế nào >> web xem phim nào hay|NONE
+28-0743|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên iPad rồi >> Vy làm app giỏi lắm|NONE
+28-0744|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0745|Hỏi cách cài|tự soạn|cất riêng|chuẩn|tải app ở đâu, mình dùng Samsung >> mình dùng Safari|APP_HELP topic=install browser=Safari
+28-0746|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPhone >> Android thì sao|APP_HELP topic=install device=Android
+28-0747|Hỏi cách cài|tự soạn|cất riêng|không dấu|tải app ở đâu, mình dùng máy tính >> khong thay nut cai|APP_HELP topic=no_button
+28-0748|Hỏi cách cài|tự soạn|mở|không dấu|tải app ở đâu, mình dùng Xiaomi >> co tren App Store khong|APP_HELP topic=store
+28-0749|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình iPhone sao vậy >> co mat tien khong|APP_HELP topic=price
+28-0750|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Android sao vậy >> nặng bao nhiêu|APP_HELP topic=size
+28-0751|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình iPhone sao vậy >> này gửi link đi|APP_LINK
+28-0752|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Samsung sao vậy >> cài xong rồi|ACK
+28-0753|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình iPad sao vậy >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0754|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> cài cho máy Yến được không|APP_HELP topic=other_device
+28-0755|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Android sao vậy >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0756|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình Samsung sao vậy >> mình dùng Chrome >> ừm vẫn không được|APP_HELP topic=troubleshoot browser=Chrome
+28-0757|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình iPad sao vậy >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0758|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình iPad sao vậy >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0759|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mở app trên máy tính rồi mà >> đăng nhập sao|LOGIN_LINK
+28-0760|Dùng và đăng nhập|tự soạn|mở|viết tắt|mở app trên Xiaomi rồi mà >> quên mật khẩu r|LOGIN_LINK reason=reset
+28-0761|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> mã đăng nhập đâu|LOGIN_LINK
+28-0762|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPhone rồi mà >> mở thẳng trang biểu đồ|APP_OPEN page=biểu đồ
+28-0763|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình Android >> ê mất mạng có xem được không|APP_HELP topic=offline
+28-0764|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0765|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> có báo thông báo không|APP_HELP topic=push
+28-0766|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0767|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên máy tính rồi mà >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0768|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên iPad rồi mà >> dang xuat het cac may >> ừ nhé|LOGOUT_ALL
+28-0769|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0770|Dùng và đăng nhập|tự soạn|cất riêng|không dấu|đã thêm web ra màn hình Android >> chu nho qua|APP_HELP topic=font
+28-0771|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Android >> có chế độ tối không|APP_HELP topic=dark
+28-0772|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0773|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Xiaomi rồi mà >> cap nhat ban moi sao|APP_HELP topic=update
+28-0774|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> xem ví trên app khác với trong chat|APP_HELP topic=sync
+28-0775|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Xiaomi rồi mà >> mat dien thoai roi|ASK action=LOGOUT_ALL
+28-0776|Từ chat sang web|tự soạn|mở|chuẩn|xem nhắc việc trên web >> còn biểu đồ|APP_OPEN page=biểu đồ
+28-0777|Từ chat sang web|tự soạn|mở|viết tắt|xem ví trên web >> link hết hạn r|LOGIN_LINK renew=true
+28-0778|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem nhắc việc trên web >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0779|Từ chat sang web|tự soạn|mở|thêm từ đệm|xem ghi chú trên web >> ờ gửi cho Thảo xem với|ASK reason=private_link
+28-0780|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|mở ghi chú trên iPhone >> tháng trước cơ nhá|APP_OPEN month=previous
+28-0781|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|xem nhắc việc trên web >> tải về Excel nhé|EXPORT
+28-0782|Từ chat sang web|tự soạn|mở|thêm từ đệm|xem ví trên web >> à in ra giấy|EXPORT kind=pdf
+28-0783|Từ chat sang web|tự soạn|mở|chuẩn|mở danh sách đi chợ trên Xiaomi >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0784|Từ chat sang web|tự soạn|mở|không dấu|xem danh sách đi chợ trên web >> de lat mo|NONE
+28-0785|Từ chat sang web|tự soạn|mở|không dấu|xem ghi chú trên web >> link nay xai duoc may lan|APP_HELP topic=link
+28-0786|Dễ nhầm|tự soạn|mở|thêm từ đệm|cài app trên iPhone thế nào >> mua Android 75 ngàn nhé|EXPENSE_ADD amount=75000
+28-0787|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên iPad thế nào >> cài báo thức 8h sáng|REMINDER_ADD time=08:00
+28-0788|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên iPhone thế nào >> cài lại win hết 450k|EXPENSE_ADD amount=450000
+28-0789|Dễ nhầm|tự soạn|mở|thêm từ đệm|cài app trên iPhone thế nào >> ê cái áo này đẹp không|NONE
+28-0790|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên Android thế nào >> mai 9 giờ tối nhắc mang Xiaomi đi bảo hành|REMINDER_ADD date=2026-12-17 time=21:00
+28-0791|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Android thế nào >> web xem phim nào hay|NONE
+28-0792|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên máy tính thế nào >> Yến làm app giỏi lắm|NONE
+28-0793|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Android thế nào >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0794|Hỏi cách cài|tự soạn|cất riêng|chuẩn|cài app trên Samsung thế nào >> mình dùng Edge|APP_HELP topic=install browser=Edge
+28-0795|Hỏi cách cài|tự soạn|mở|thêm từ đệm|cài app trên Oppo thế nào >> ừm Xiaomi thì sao|APP_HELP topic=install device=Xiaomi
+28-0796|Hỏi cách cài|tự soạn|cất riêng|không dấu|cài app trên máy tính thế nào >> khong thay nut cai|APP_HELP topic=no_button
+28-0797|Hỏi cách cài|tự soạn|mở|viết tắt|cài app trên Samsung thế nào >> có trên App Store ko|APP_HELP topic=store
+28-0798|Hỏi cách cài|tự soạn|mở|không dấu|tải app ở đâu, mình dùng Samsung >> co mat tien khong|APP_HELP topic=price
+28-0799|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Oppo >> nặng bao nhiêu|APP_HELP topic=size
+28-0800|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Oppo >> gửi link đi|APP_LINK
+28-0801|Hỏi cách cài|tự soạn|mở|viết tắt|tải app ở đâu, mình dùng máy tính >> cài xong r|ACK
+28-0802|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPhone >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0803|Hỏi cách cài|tự soạn|mở|không dấu|tải app ở đâu, mình dùng Oppo >> cai cho may Mai duoc khong|APP_HELP topic=other_device
+28-0804|Hỏi cách cài|tự soạn|mở|thêm từ đệm|tải app ở đâu, mình dùng Samsung >> à có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0805|Hỏi cách cài|tự soạn|mở|viết tắt|tải app ở đâu, mình dùng Oppo >> mk dùng Edge >> vẫn ko dc|APP_HELP topic=troubleshoot browser=Edge
+28-0806|Hỏi cách cài|tự soạn|cất riêng|viết tắt|tải app ở đâu, mình dùng Xiaomi >> dùng chung tài khoản vs bot hả|APP_HELP topic=account
+28-0807|Hỏi cách cài|tự soạn|mở|thêm từ đệm|có ứng dụng cho iPhone không >> à máy cũ có chạy được không|APP_HELP topic=requirement
+28-0808|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|đã thêm web ra màn hình Xiaomi >> đăng nhập sao|LOGIN_LINK
+28-0809|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0810|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình máy tính >> mã đăng nhập đâu|LOGIN_LINK
+28-0811|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Samsung >> mở thẳng trang biểu đồ|APP_OPEN page=biểu đồ
+28-0812|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> mất mạng có xem được không|APP_HELP topic=offline
+28-0813|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Samsung >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0814|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình Samsung >> có báo thông báo ko|APP_HELP topic=push
+28-0815|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên Android rồi >> bot ơi cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0816|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình iPhone >> dang xuat het cac may|ASK action=LOGOUT_ALL
+28-0817|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-0818|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên iPad rồi >> dang dang nhap o nhung may nao|SESSION_LIST
+28-0819|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|đã thêm web ra màn hình Xiaomi >> chữ nhỏ quá|APP_HELP topic=font
+28-0820|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên iPhone rồi >> ê có chế độ tối không|APP_HELP topic=dark
+28-0821|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0822|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> cập nhật bản mới sao|APP_HELP topic=update
+28-0823|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPhone >> xem lịch trên app khác với trong chat|APP_HELP topic=sync
+28-0824|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0825|Từ chat sang web|tự soạn|mở|thêm từ đệm|mở ví trên Xiaomi >> còn nhắc việc nghen|APP_OPEN page=nhắc việc
+28-0826|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang ghi chú >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0827|Từ chat sang web|tự soạn|cất riêng|không dấu|gửi mình trang nhắc việc >> xem trong chat luon duoc khong|APP_HELP topic=chat
+28-0828|Từ chat sang web|tự soạn|mở|không dấu|mở ví trên iPad >> gui cho Thao xem voi|ASK reason=private_link
+28-0829|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở thu chi trên iPhone >> tháng trước cơ|APP_OPEN month=previous
+28-0830|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở nhắc việc trên Samsung >> tải về Excel|EXPORT
+28-0831|Từ chat sang web|tự soạn|mở|chuẩn|mở ví trên máy tính >> in ra giấy|EXPORT kind=pdf
+28-0832|Từ chat sang web|tự soạn|mở|thêm từ đệm|mở ví trên iPad >> ờ sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0833|Từ chat sang web|tự soạn|mở|chuẩn|mở danh sách đi chợ trên iPad >> để lát mở|NONE
+28-0834|Từ chat sang web|tự soạn|mở|chuẩn|mở biểu đồ trên Samsung >> link này xài được mấy lần|APP_HELP topic=link
+28-0835|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> mua Android 1 củ|EXPENSE_ADD amount=1000000
+28-0836|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> cài báo thức 15h|REMINDER_ADD time=15:00
+28-0837|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> cài lại win hết 50k|EXPENSE_ADD amount=50000
+28-0838|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cài app trên Android rồi >> này cái áo này đẹp không|NONE
+28-0839|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên Samsung rồi >> mai 8h tối nhắc mang iPad đi bảo hành|REMINDER_ADD date=2026-12-17 time=20:00
+28-0840|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên iPhone rồi >> web xem phim nao hay|NONE
+28-0841|Dễ nhầm|tự soạn|cất riêng|không dấu|mình cài app trên iPad rồi >> Binh lam app gioi lam|NONE
+28-0842|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0843|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho Xiaomi không >> mình dùng Safari|APP_HELP topic=install browser=Safari
+28-0844|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Oppo không >> iPad thì sao|APP_HELP topic=install device=iPad
+28-0845|Hỏi cách cài|tự soạn|cất riêng|thêm từ đệm|có ứng dụng cho Samsung không >> ờ không thấy nút cài|APP_HELP topic=no_button
+28-0846|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho Oppo không >> co tren App Store khong|APP_HELP topic=store
+28-0847|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Samsung không >> có mất tiền không|APP_HELP topic=price
+28-0848|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình iPad sao vậy >> nang bao nhieu|APP_HELP topic=size
+28-0849|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên iPhone thế nào >> gửi link đi|APP_LINK
+28-0850|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho iPad không >> cài xong rồi|ACK
+28-0851|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Android không >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0852|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> cài cho máy Sơn được không|APP_HELP topic=other_device
+28-0853|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên Oppo thế nào >> co can mo Telegram nua khong|APP_HELP topic=telegram
+28-0854|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> mình dùng Chrome >> vẫn không được|APP_HELP topic=troubleshoot browser=Chrome
+28-0855|Hỏi cách cài|tự soạn|cất riêng|chuẩn|cài app trên iPhone thế nào >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0856|Hỏi cách cài|tự soạn|mở|thêm từ đệm|cài app trên máy tính thế nào >> ờ máy cũ có chạy được không|APP_HELP topic=requirement
+28-0857|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên Xiaomi rồi >> đăng nhập sao|LOGIN_LINK
+28-0858|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên Android rồi >> này quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0859|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> mã đăng nhập đâu|LOGIN_LINK
+28-0860|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> mở thẳng trang biểu đồ|APP_OPEN page=biểu đồ
+28-0861|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên Xiaomi rồi >> ờ mất mạng có xem được không|APP_HELP topic=offline
+28-0862|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên iPhone rồi >> sao du lieu cu vay|APP_HELP topic=refresh
+28-0863|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> có báo thông báo không|APP_HELP topic=push
+28-0864|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0865|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0866|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên iPad rồi >> đăng xuất hết các máy >> u|LOGOUT_ALL
+28-0867|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên máy tính rồi mà >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0868|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên iPhone rồi >> chữ nhỏ quá|APP_HELP topic=font
+28-0869|Dùng và đăng nhập|tự soạn|mở|viết tắt|mở app trên iPad rồi mà >> có chế độ tối ko|APP_HELP topic=dark
+28-0870|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0871|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> cập nhật bản mới sao|APP_HELP topic=update
+28-0872|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> xem thu chi trên app khác với trong chat|APP_HELP topic=sync
+28-0873|Dùng và đăng nhập|tự soạn|mở|viết tắt|mình cài app trên iPad rồi >> mất điện thoại r|ASK action=LOGOUT_ALL
+28-0874|Từ chat sang web|tự soạn|mở|thêm từ đệm|gửi mình trang thu chi >> này còn lịch|APP_OPEN page=lịch
+28-0875|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang biểu đồ >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0876|Từ chat sang web|tự soạn|cất riêng|không dấu|xem biểu đồ trên web >> xem trong chat luon duoc khong|APP_HELP topic=chat
+28-0877|Từ chat sang web|tự soạn|mở|viết tắt|gửi mình trang ghi chú >> gửi cho Quân xem vs|ASK reason=private_link
+28-0878|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|gửi mình trang danh sách đi chợ >> tháng trước cơ nha|APP_OPEN month=previous
+28-0879|Từ chat sang web|tự soạn|cất riêng|thêm từ đệm|gửi mình trang thu chi >> tải về Excel nhe|EXPORT
+28-0880|Từ chat sang web|tự soạn|mở|chuẩn|xem lịch trên web >> in ra giấy|EXPORT kind=pdf
+28-0881|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0882|Từ chat sang web|tự soạn|mở|chuẩn|mở ghi chú trên iPhone >> để lát mở|NONE
+28-0883|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang ghi chú >> link này xài được mấy lần|APP_HELP topic=link
+28-0884|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> mua Android 1tr2|EXPENSE_ADD amount=1200000
+28-0885|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên máy tính thế nào >> cài báo thức 15h|REMINDER_ADD time=15:00
+28-0886|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Oppo thế nào >> cài lại win hết 200 nghìn|EXPENSE_ADD amount=200000
+28-0887|Dễ nhầm|tự soạn|mở|viết tắt|cài app trên Android thế nào >> cái áo này đẹp ko|NONE
+28-0888|Dễ nhầm|tự soạn|cất riêng|không dấu|cài app trên iPad thế nào >> mai 5h chieu nhac mang Xiaomi di bao hanh|REMINDER_ADD date=2026-12-17 time=17:00
+28-0889|Dễ nhầm|tự soạn|mở|thêm từ đệm|cài app trên Oppo thế nào >> à web xem phim nào hay|NONE
+28-0890|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên iPhone thế nào >> Mai làm app giỏi lắm|NONE
+28-0891|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên Xiaomi rồi >> mat khau wifi la 12345678|NOTE_ADD
+28-0892|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình Samsung sao vậy >> mình dùng Cốc Cốc|APP_HELP topic=install browser=Cốc Cốc
+28-0893|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Android sao vậy >> Xiaomi thì sao|APP_HELP topic=install device=Xiaomi
+28-0894|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình Android sao vậy >> không thấy nút cài|APP_HELP topic=no_button
+28-0895|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình Samsung sao vậy >> ờ có trên App Store không|APP_HELP topic=store
+28-0896|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho iPad không >> có mất tiền không|APP_HELP topic=price
+28-0897|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Android >> nặng bao nhiêu|APP_HELP topic=size
+28-0898|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho máy tính không >> gửi link đi|APP_LINK
+28-0899|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Xiaomi không >> cài xong rồi|ACK
+28-0900|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho iPad không >> gỡ ra thế nào|APP_HELP topic=uninstall
+28-0901|Hỏi cách cài|tự soạn|mở|viết tắt|có ứng dụng cho iPhone không >> cài cho máy Dũng dc ko|APP_HELP topic=other_device
+28-0902|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPhone >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0903|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình máy tính sao vậy >> mình dùng Safari >> vẫn không được|APP_HELP topic=troubleshoot browser=Safari
+28-0904|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình Xiaomi sao vậy >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0905|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Xiaomi không >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0906|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên máy tính rồi >> đăng nhập sao|LOGIN_LINK
+28-0907|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Oppo rồi mà >> ờ quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0908|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Xiaomi rồi mà >> mã đăng nhập đâu|LOGIN_LINK
+28-0909|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> mở thẳng trang thu chi|APP_OPEN page=thu chi
+28-0910|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Samsung rồi mà >> mất mạng có xem được không|APP_HELP topic=offline
+28-0911|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPhone rồi mà >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0912|Dùng và đăng nhập|tự soạn|mở|viết tắt|mở app trên Oppo rồi mà >> có báo thông báo ko|APP_HELP topic=push
+28-0913|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPhone rồi mà >> cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-0914|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên iPhone rồi mà >> dang xuat het cac may|ASK action=LOGOUT_ALL
+28-0915|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên máy tính rồi mà >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-0916|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPad rồi mà >> đang đăng nhập ở những máy nào|SESSION_LIST
+28-0917|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mở app trên Samsung rồi mà >> chữ nhỏ quá|APP_HELP topic=font
+28-0918|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình iPhone >> ê có chế độ tối không|APP_HELP topic=dark
+28-0919|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Xiaomi rồi mà >> ê màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0920|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Oppo rồi mà >> cập nhật bản mới sao|APP_HELP topic=update
+28-0921|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên máy tính rồi mà >> xem biểu đồ trên app khác với trong chat|APP_HELP topic=sync
+28-0922|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Samsung rồi mà >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0923|Từ chat sang web|tự soạn|mở|chuẩn|xem nhắc việc trên web >> còn danh sách đi chợ|APP_OPEN page=danh sách đi chợ
+28-0924|Từ chat sang web|tự soạn|mở|viết tắt|mở danh sách đi chợ trên iPhone >> link hết hạn r|LOGIN_LINK renew=true
+28-0925|Từ chat sang web|tự soạn|cất riêng|không dấu|mở thu chi trên Android >> xem trong chat luon duoc khong|APP_HELP topic=chat
+28-0926|Từ chat sang web|tự soạn|mở|viết tắt|xem lịch trên web >> gửi cho Yến xem vs|ASK reason=private_link
+28-0927|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem ví trên web >> tháng trước cơ|APP_OPEN month=previous
+28-0928|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem danh sách đi chợ trên web >> tải về Excel|EXPORT
+28-0929|Từ chat sang web|tự soạn|mở|chuẩn|xem nhắc việc trên web >> in ra giấy|EXPORT kind=pdf
+28-0930|Từ chat sang web|tự soạn|mở|chuẩn|xem nhắc việc trên web >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0931|Từ chat sang web|tự soạn|mở|không dấu|xem thu chi trên web >> de lat mo|NONE
+28-0932|Từ chat sang web|tự soạn|mở|chuẩn|xem danh sách đi chợ trên web >> link này xài được mấy lần|APP_HELP topic=link
+28-0933|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên iPad rồi >> mua Android 75 ngan|EXPENSE_ADD amount=75000
+28-0934|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên Samsung rồi >> cai bao thuc 2h chieu|REMINDER_ADD time=14:00
+28-0935|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> cài lại win hết 450k|EXPENSE_ADD amount=450000
+28-0936|Dễ nhầm|tự soạn|mở|không dấu|mình cài app trên Oppo rồi >> cai ao nay dep khong|NONE
+28-0937|Dễ nhầm|tự soạn|cất riêng|không dấu|mình cài app trên Samsung rồi >> mai 5h chieu nhac mang iPhone di bao hanh|REMINDER_ADD date=2026-12-17 time=17:00
+28-0938|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cài app trên iPad rồi >> ê web xem phim nào hay|NONE
+28-0939|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên Samsung rồi >> Linh làm app giỏi lắm|NONE
+28-0940|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên iPhone thế nào >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0941|Hỏi cách cài|tự soạn|cất riêng|không dấu|tải app ở đâu, mình dùng Samsung >> minh dung Edge|APP_HELP topic=install browser=Edge
+28-0942|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPhone >> Xiaomi thì sao|APP_HELP topic=install device=Xiaomi
+28-0943|Hỏi cách cài|tự soạn|cất riêng|thêm từ đệm|tải app ở đâu, mình dùng Oppo >> ê không thấy nút cài|APP_HELP topic=no_button
+28-0944|Hỏi cách cài|tự soạn|mở|không dấu|tải app ở đâu, mình dùng iPad >> co tren App Store khong|APP_HELP topic=store
+28-0945|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Oppo >> có mất tiền không|APP_HELP topic=price
+28-0946|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình iPhone sao vậy >> nặng bao nhiêu|APP_HELP topic=size
+28-0947|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình iPad sao vậy >> gửi link đi|APP_LINK
+28-0948|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Oppo sao vậy >> cài xong rồi|ACK
+28-0949|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Oppo sao vậy >> go ra the nao|APP_HELP topic=uninstall
+28-0950|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Oppo sao vậy >> cai cho may Mai duoc khong|APP_HELP topic=other_device
+28-0951|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình iPad sao vậy >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-0952|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình Android sao vậy >> à mình dùng Edge >> vẫn ko dc|APP_HELP topic=troubleshoot browser=Edge
+28-0953|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình Samsung sao vậy >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-0954|Hỏi cách cài|tự soạn|mở|chuẩn|đưa trang web ra màn hình Oppo sao vậy >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-0955|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|đã thêm web ra màn hình Android >> đăng nhập sao|LOGIN_LINK
+28-0956|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-0957|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên iPad rồi >> ma dang nhap dau|LOGIN_LINK
+28-0958|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình Android >> ừm mở thẳng trang ví|APP_OPEN page=ví
+28-0959|Dùng và đăng nhập|tự soạn|mở|viết tắt|mở app trên máy tính rồi mà >> mất mạng có xem dc ko|APP_HELP topic=offline
+28-0960|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-0961|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> có báo thông báo không|APP_HELP topic=push
+28-0962|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình iPad >> cho ng khác mượn máy có sợ lộ ko|APP_HELP topic=lock
+28-0963|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên Samsung rồi >> bot ơi đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-0964|Dùng và đăng nhập|tự soạn|mở|không dấu|đã thêm web ra màn hình iPhone >> dang xuat het cac may >> ừ|LOGOUT_ALL
+28-0965|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|đã thêm web ra màn hình Oppo >> ờ đang đăng nhập ở những máy nào|SESSION_LIST
+28-0966|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên Samsung rồi >> chữ nhỏ quá|APP_HELP topic=font
+28-0967|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> có chế độ tối không|APP_HELP topic=dark
+28-0968|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-0969|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPhone rồi mà >> cập nhật bản mới sao|APP_HELP topic=update
+28-0970|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> xem thu chi trên app khác với trong chat|APP_HELP topic=sync
+28-0971|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPad >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-0972|Từ chat sang web|tự soạn|mở|chuẩn|mở ví trên Xiaomi >> còn biểu đồ|APP_OPEN page=biểu đồ
+28-0973|Từ chat sang web|tự soạn|mở|chuẩn|mở ví trên Oppo >> link hết hạn rồi|LOGIN_LINK renew=true
+28-0974|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở lịch trên máy tính >> xem trong chat luôn được không|APP_HELP topic=chat
+28-0975|Từ chat sang web|tự soạn|mở|chuẩn|mở lịch trên máy tính >> gửi cho Thảo xem với|ASK reason=private_link
+28-0976|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở biểu đồ trên Oppo >> tháng trước cơ|APP_OPEN month=previous
+28-0977|Từ chat sang web|tự soạn|cất riêng|không dấu|mở ghi chú trên máy tính >> tai ve Excel|EXPORT
+28-0978|Từ chat sang web|tự soạn|mở|chuẩn|mở thu chi trên iPhone >> in ra giấy|EXPORT kind=pdf
+28-0979|Từ chat sang web|tự soạn|mở|chuẩn|xem thu chi trên web >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-0980|Từ chat sang web|tự soạn|mở|chuẩn|mở danh sách đi chợ trên Android >> để lát mở|NONE
+28-0981|Từ chat sang web|tự soạn|mở|chuẩn|mở danh sách đi chợ trên Android >> link này xài được mấy lần|APP_HELP topic=link
+28-0982|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Xiaomi thế nào >> mua Android 15k|EXPENSE_ADD amount=15000
+28-0983|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Android thế nào >> cài báo thức 11h trưa|REMINDER_ADD time=11:00
+28-0984|Dễ nhầm|tự soạn|mở|không dấu|cài app trên iPad thế nào >> cai lai win het 180k|EXPENSE_ADD amount=180000
+28-0985|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Samsung thế nào >> cái áo này đẹp không|NONE
+28-0986|Dễ nhầm|tự soạn|cất riêng|không dấu|cài app trên Xiaomi thế nào >> mai 15h nhac mang iPad di bao hanh|REMINDER_ADD date=2026-12-17 time=15:00
+28-0987|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cài app trên Android rồi >> ờ web xem phim nào hay|NONE
+28-0988|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|cài app trên iPad thế nào >> ừm Hùng làm app giỏi lắm|NONE
+28-0989|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên Oppo thế nào >> mật khẩu wifi là 12345678|NOTE_ADD
+28-0990|Hỏi cách cài|tự soạn|cất riêng|chuẩn|cài app trên iPhone thế nào >> mình dùng Firefox|APP_HELP topic=install browser=Firefox
+28-0991|Hỏi cách cài|tự soạn|mở|thêm từ đệm|cài app trên iPad thế nào >> ờ Xiaomi thì sao|APP_HELP topic=install device=Xiaomi
+28-0992|Hỏi cách cài|tự soạn|cất riêng|viết tắt|cài app trên Xiaomi thế nào >> ko thấy nút cài|APP_HELP topic=no_button
+28-0993|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> có trên App Store không|APP_HELP topic=store
+28-0994|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Oppo sao vậy >> co mat tien khong|APP_HELP topic=price
+28-0995|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng máy tính >> nặng bao nhiêu|APP_HELP topic=size
+28-0996|Hỏi cách cài|tự soạn|mở|thêm từ đệm|tải app ở đâu, mình dùng Android >> ờ gửi link đi|APP_LINK
+28-0997|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên máy tính thế nào >> cài xong rồi|ACK
+28-0998|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho Samsung không >> go ra the nao|APP_HELP topic=uninstall
+28-0999|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Xiaomi >> cài cho máy Phong được không|APP_HELP topic=other_device
+28-1000|Hỏi cách cài|tự soạn|mở|viết tắt|tải app ở đâu, mình dùng Android >> có cần mở Telegram nữa ko|APP_HELP topic=telegram
+28-1001|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Android >> mình dùng Chrome >> vẫn không được|APP_HELP topic=troubleshoot browser=Chrome
+28-1002|Hỏi cách cài|tự soạn|cất riêng|chuẩn|tải app ở đâu, mình dùng iPhone >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-1003|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng iPad >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-1004|Dùng và đăng nhập|tự soạn|cất riêng|không dấu|mình cài app trên Samsung rồi >> dang nhap sao|LOGIN_LINK
+28-1005|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên iPad rồi mà >> quen mat khau roi|LOGIN_LINK reason=reset
+28-1006|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> mã đăng nhập đâu|LOGIN_LINK
+28-1007|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mình cài app trên máy tính rồi >> mở thẳng trang danh sách đi chợ nhá|APP_OPEN page=danh sách đi chợ
+28-1008|Dùng và đăng nhập|tự soạn|mở|viết tắt|mình cài app trên iPad rồi >> mất mạng có xem dc ko|APP_HELP topic=offline
+28-1009|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Android >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-1010|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên máy tính rồi >> có báo thông báo không|APP_HELP topic=push
+28-1011|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Xiaomi rồi mà >> ờ cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-1012|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Oppo >> đăng xuất hết các máy|ASK action=LOGOUT_ALL
+28-1013|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-1014|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Oppo rồi mà >> à đang đăng nhập ở những máy nào|SESSION_LIST
+28-1015|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mở app trên máy tính rồi mà >> chữ nhỏ quá|APP_HELP topic=font
+28-1016|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> có chế độ tối không|APP_HELP topic=dark
+28-1017|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-1018|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> cập nhật bản mới sao|APP_HELP topic=update
+28-1019|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> xem lịch trên app khác với trong chat|APP_HELP topic=sync
+28-1020|Dùng và đăng nhập|tự soạn|mở|không dấu|mình cài app trên Android rồi >> mat dien thoai roi|ASK action=LOGOUT_ALL
+28-1021|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> còn thu chi|APP_OPEN page=thu chi
+28-1022|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang danh sách đi chợ >> link hết hạn rồi|LOGIN_LINK renew=true
+28-1023|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở biểu đồ trên Oppo >> xem trong chat luôn được không|APP_HELP topic=chat
+28-1024|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> gửi cho Hoa xem với|ASK reason=private_link
+28-1025|Từ chat sang web|tự soạn|cất riêng|chuẩn|xem danh sách đi chợ trên web >> tháng trước cơ|APP_OPEN month=previous
+28-1026|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở lịch trên Xiaomi >> tải về Excel|EXPORT
+28-1027|Từ chat sang web|tự soạn|mở|không dấu|gửi mình trang danh sách đi chợ >> in ra giay|EXPORT kind=pdf
+28-1028|Từ chat sang web|tự soạn|mở|thêm từ đệm|gửi mình trang thu chi >> ờ sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-1029|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang nhắc việc >> để lát mở|NONE
+28-1030|Từ chat sang web|tự soạn|mở|chuẩn|gửi mình trang ví >> link này xài được mấy lần|APP_HELP topic=link
+28-1031|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> mua Oppo 60 nghìn|EXPENSE_ADD amount=60000
+28-1032|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPad rồi >> cài báo thức 7h|REMINDER_ADD time=07:00
+28-1033|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> cài lại win hết 2 triệu|EXPENSE_ADD amount=2000000
+28-1034|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên iPhone rồi >> cái áo này đẹp không|NONE
+28-1035|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình cài app trên Samsung rồi >> mai 6 rưỡi sáng nhắc mang iPad đi bảo hành nhe|REMINDER_ADD date=2026-12-17 time=06:30
+28-1036|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Oppo rồi >> web xem phim nào hay|NONE
+28-1037|Dễ nhầm|tự soạn|cất riêng|không dấu|mình cài app trên Oppo rồi >> Khoa lam app gioi lam|NONE
+28-1038|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Android rồi >> mật khẩu wifi là 12345678|NOTE_ADD
+28-1039|Hỏi cách cài|tự soạn|cất riêng|viết tắt|có ứng dụng cho iPhone không >> mk dùng Firefox|APP_HELP topic=install browser=Firefox
+28-1040|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Oppo >> Samsung thì sao|APP_HELP topic=install device=Samsung
+28-1041|Hỏi cách cài|tự soạn|cất riêng|không dấu|đưa trang web ra màn hình máy tính sao vậy >> khong thay nut cai|APP_HELP topic=no_button
+28-1042|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình iPhone sao vậy >> co tren App Store khong|APP_HELP topic=store
+28-1043|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên Samsung thế nào >> co mat tien khong|APP_HELP topic=price
+28-1044|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho Android không >> nang bao nhieu|APP_HELP topic=size
+28-1045|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình Samsung sao vậy >> này gửi link đi|APP_LINK
+28-1046|Hỏi cách cài|tự soạn|mở|không dấu|cài app trên Android thế nào >> cai xong roi|ACK
+28-1047|Hỏi cách cài|tự soạn|mở|thêm từ đệm|cài app trên máy tính thế nào >> bot ơi gỡ ra thế nào|APP_HELP topic=uninstall
+28-1048|Hỏi cách cài|tự soạn|mở|viết tắt|cài app trên Oppo thế nào >> cài cho máy Phong dc ko|APP_HELP topic=other_device
+28-1049|Hỏi cách cài|tự soạn|mở|thêm từ đệm|có ứng dụng cho iPad không >> ừm có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-1050|Hỏi cách cài|tự soạn|mở|viết tắt|cài app trên Xiaomi thế nào >> mk dùng Edge >> vẫn không được|APP_HELP topic=troubleshoot browser=Edge
+28-1051|Hỏi cách cài|tự soạn|cất riêng|chuẩn|có ứng dụng cho máy tính không >> dùng chung tài khoản với bot hả|APP_HELP topic=account
+28-1052|Hỏi cách cài|tự soạn|mở|chuẩn|cài app trên Android thế nào >> máy cũ có chạy được không|APP_HELP topic=requirement
+28-1053|Dùng và đăng nhập|tự soạn|cất riêng|chuẩn|mình cài app trên Oppo rồi >> đăng nhập sao|LOGIN_LINK
+28-1054|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Samsung rồi mà >> bot ơi quên mật khẩu rồi|LOGIN_LINK reason=reset
+28-1055|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Android >> mã đăng nhập đâu|LOGIN_LINK
+28-1056|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Samsung rồi mà >> mở thẳng trang lịch|APP_OPEN page=lịch
+28-1057|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên iPhone rồi mà >> mất mạng có xem được không|APP_HELP topic=offline
+28-1058|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Xiaomi >> sao dữ liệu cũ vậy|APP_HELP topic=refresh
+28-1059|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Samsung rồi mà >> có báo thông báo không|APP_HELP topic=push
+28-1060|Dùng và đăng nhập|tự soạn|mở|thêm từ đệm|mở app trên Samsung rồi mà >> bot ơi cho người khác mượn máy có sợ lộ không|APP_HELP topic=lock
+28-1061|Dùng và đăng nhập|tự soạn|mở|không dấu|mở app trên Xiaomi rồi mà >> dang xuat het cac may|ASK action=LOGOUT_ALL
+28-1062|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Android rồi mà >> đăng xuất hết các máy >> ừ|LOGOUT_ALL
+28-1063|Dùng và đăng nhập|tự soạn|mở|viết tắt|đã thêm web ra màn hình Android >> đang đăng nhập ở nhg máy nào|SESSION_LIST
+28-1064|Dùng và đăng nhập|tự soạn|cất riêng|thêm từ đệm|mình cài app trên máy tính rồi >> này chữ nhỏ quá|APP_HELP topic=font
+28-1065|Dùng và đăng nhập|tự soạn|mở|chuẩn|mở app trên Samsung rồi mà >> có chế độ tối không|APP_HELP topic=dark
+28-1066|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình máy tính >> màn hình trắng xóa|APP_HELP topic=troubleshoot
+28-1067|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình Samsung >> cập nhật bản mới sao|APP_HELP topic=update
+28-1068|Dùng và đăng nhập|tự soạn|mở|chuẩn|đã thêm web ra màn hình iPhone >> xem thu chi trên app khác với trong chat|APP_HELP topic=sync
+28-1069|Dùng và đăng nhập|tự soạn|mở|chuẩn|mình cài app trên Xiaomi rồi >> mất điện thoại rồi|ASK action=LOGOUT_ALL
+28-1070|Từ chat sang web|tự soạn|mở|thêm từ đệm|xem ghi chú trên web >> còn danh sách đi chợ nghen|APP_OPEN page=danh sách đi chợ
+28-1071|Từ chat sang web|tự soạn|mở|không dấu|xem danh sách đi chợ trên web >> link het han roi|LOGIN_LINK renew=true
+28-1072|Từ chat sang web|tự soạn|cất riêng|không dấu|xem ví trên web >> xem trong chat luon duoc khong|APP_HELP topic=chat
+28-1073|Từ chat sang web|tự soạn|mở|không dấu|xem thu chi trên web >> gui cho Yen xem voi|ASK reason=private_link
+28-1074|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở ghi chú trên iPad >> tháng trước cơ|APP_OPEN month=previous
+28-1075|Từ chat sang web|tự soạn|cất riêng|chuẩn|mở ví trên Xiaomi >> tải về Excel|EXPORT
+28-1076|Từ chat sang web|tự soạn|mở|chuẩn|mở danh sách đi chợ trên Samsung >> in ra giấy|EXPORT kind=pdf
+28-1077|Từ chat sang web|tự soạn|mở|chuẩn|xem ghi chú trên web >> sửa trên web thì bot có biết không|APP_HELP topic=sync
+28-1078|Từ chat sang web|tự soạn|mở|không dấu|mở danh sách đi chợ trên Samsung >> de lat mo|NONE
+28-1079|Từ chat sang web|tự soạn|mở|không dấu|mở ví trên Xiaomi >> link nay xai duoc may lan|APP_HELP topic=link
+28-1080|Dễ nhầm|tự soạn|mở|không dấu|cài app trên máy tính thế nào >> mua iPad 180k|EXPENSE_ADD amount=180000
+28-1081|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên máy tính thế nào >> cài báo thức 9 giờ tối|REMINDER_ADD time=21:00
+28-1082|Dễ nhầm|tự soạn|mở|chuẩn|cài app trên máy tính thế nào >> cài lại win hết 250.000đ|EXPENSE_ADD amount=250000
+28-1083|Dễ nhầm|tự soạn|mở|viết tắt|cài app trên Xiaomi thế nào >> cái áo này đẹp ko|NONE
+28-1084|Dễ nhầm|tự soạn|cất riêng|chuẩn|cài app trên Xiaomi thế nào >> mai 7h nhắc mang Samsung đi bảo hành|REMINDER_ADD date=2026-12-17 time=07:00
+28-1085|Dễ nhầm|tự soạn|mở|không dấu|cài app trên iPhone thế nào >> web xem phim nao hay|NONE
+28-1086|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cài app trên máy tính rồi >> Mai làm app giỏi lắm|NONE
+28-1087|Dễ nhầm|tự soạn|mở|chuẩn|mình cài app trên Samsung rồi >> mật khẩu wifi là 12345678|NOTE_ADD
+28-1088|Hỏi cách cài|tự soạn|cất riêng|chuẩn|đưa trang web ra màn hình iPad sao vậy >> mình dùng Cốc Cốc|APP_HELP topic=install browser=Cốc Cốc
+28-1089|Hỏi cách cài|tự soạn|mở|chuẩn|tải app ở đâu, mình dùng Samsung >> Android thì sao|APP_HELP topic=install device=Android
+28-1090|Hỏi cách cài|tự soạn|cất riêng|không dấu|đưa trang web ra màn hình iPad sao vậy >> khong thay nut cai|APP_HELP topic=no_button
+28-1091|Hỏi cách cài|tự soạn|mở|thêm từ đệm|đưa trang web ra màn hình iPad sao vậy >> à có trên App Store không|APP_HELP topic=store
+28-1092|Hỏi cách cài|tự soạn|mở|không dấu|đưa trang web ra màn hình Android sao vậy >> co mat tien khong|APP_HELP topic=price
+28-1093|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Oppo không >> nặng bao nhiêu|APP_HELP topic=size
+28-1094|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho Oppo không >> gửi link đi|APP_LINK
+28-1095|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho máy tính không >> cai xong roi|ACK
+28-1096|Hỏi cách cài|tự soạn|mở|thêm từ đệm|tải app ở đâu, mình dùng Xiaomi >> ê gỡ ra thế nào|APP_HELP topic=uninstall
+28-1097|Hỏi cách cài|tự soạn|mở|không dấu|có ứng dụng cho Oppo không >> cai cho may Quan duoc khong|APP_HELP topic=other_device
+28-1098|Hỏi cách cài|tự soạn|mở|chuẩn|có ứng dụng cho iPhone không >> có cần mở Telegram nữa không|APP_HELP topic=telegram
+28-1099|Hỏi cách cài|tự soạn|mở|viết tắt|có ứng dụng cho iPad không >> mk dùng Firefox >> vẫn ko dc|APP_HELP topic=troubleshoot browser=Firefox
+28-1100|Hỏi cách cài|tự soạn|cất riêng|viết tắt|tải app ở đâu, mình dùng Samsung >> dùng chung tài khoản vs bot hả|APP_HELP topic=account

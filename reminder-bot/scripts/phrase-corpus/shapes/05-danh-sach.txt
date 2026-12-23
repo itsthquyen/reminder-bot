@@ -1,0 +1,164 @@
+@list.add
+!thêm {mon} vào [danh sách|list] [đi chợ|mua đồ|mua sắm|]
+!thêm {mon} vào [danh sách|giỏ]
+!cho {mon} vào danh sách [đi chợ|mua]
+!ghi {mon} vào danh sách [đi chợ|cần mua]
+!cần mua {mon}
+!mua thêm {mon}
+!nhớ mua {mon}
+!thêm {mon} [nữa|]
+!bổ sung {mon} vào danh sách
+!lên danh sách mua {mon}
+!tạo danh sách đi chợ gồm {mon}
+!ghi thêm {mon} để mua
+!đưa {mon} vào danh sách
+!note đồ cần mua: {mon}
+=nhà hết {mon1} rồi
+=hết {mon1} rồi, cần mua
+=[mình|tôi] cần mua {mon}
+=lần tới đi chợ mua {mon}
+=đi chợ mua {mon}
+=tủ lạnh hết {mon1}
+!thêm hai hộp {mon1} vào danh sách
+!thêm {mon1} loại lớn vào danh sách
+~dao
+!{mon}, thêm vào danh sách
+!{mon} cho vào list
+=đồ cần mua: {mon}
+!danh sách đi chợ: {mon}
+={mon}, mua nhé
+~vong
+{mon1} [sắp hết|cạn đáy|còn một xíu] rồi
+nhà không còn {mon1} nữa
+mở tủ ra chẳng còn {mon1}
+lần sau ra chợ đừng để mình quên {mon1}
+{mon1} chắc phải mua thêm thôi
+hình như hết sạch {mon1} rồi
+{mon1} dùng tới giọt cuối rồi
+~dai
+vợ vừa gọi dặn về ghé siêu thị lấy {mon}, cho vào danh sách giúp mình
+cuối tuần nấu lẩu đãi bạn nên phải mua {mon}, ghi vào danh sách nhé
+định nấu ăn mà mở tủ ra không còn {mon1}, thêm vào danh sách giúp mình
+con sắp vào năm học, chuẩn bị mua {mon}, lên danh sách giùm mình
+sáng pha cà phê mới thấy hết {mon1}, nhớ giùm để chiều mua
+@list.check
+=mua {mon1} rồi
+=đã mua {mon}
+=[vừa|mới] mua {mon1} xong
+=mua được {mon} rồi
+=có {mon1} rồi
+=lấy {mon1} rồi
+!gạch {mon1} [đi|giúp|]
+!đánh dấu đã mua {mon1}
+!tick {mon1}
+!gạch {mon} khỏi danh sách vì mua rồi
+=mua hết rồi
+=mua đủ đồ rồi
+=mua xong hết danh sách rồi
+~dao
+={mon1} mua rồi
+={mon}, mua xong
+={mon1}, xong
+~vong
+{mon1} nằm trong giỏ rồi
+{mon1} khỏi lo nữa, có rồi
+~dai
+ghé siêu thị trên đường về, {mon} mua xong rồi, gạch giúp mình nhé
+chợ sắp tan mà cũng kịp mua {mon1}, đánh dấu giùm
+@list.remove
+!bỏ {mon1} khỏi danh sách [đi chợ|]
+!xóa {mon1} khỏi danh sách [đi chợ|]
+!bớt {mon1} ra
+!gỡ {mon1} khỏi list
+!không mua {mon1} nữa
+!khỏi mua {mon1}
+!thôi {mon1} đi, không cần
+!loại {mon1} ra khỏi danh sách
+!lấy {mon1} ra khỏi danh sách
+=không cần {mon1} nữa
+!bỏ món {mon1}
+!hủy {mon1}
+~dao
+!{mon1} bỏ ra
+!{mon1} thì thôi khỏi mua
+~vong
+{mon1} ở nhà còn đầy
+{mon1} mắc quá, thôi dẹp
+~dai
+hóa ra trong tủ vẫn còn cả đống {mon1}, bỏ khỏi danh sách giúp mình
+mẹ vừa gửi {mon1} dưới quê lên, khỏi mua nữa nhé
+@list.show
+!xem danh sách [đi chợ|mua sắm|mua đồ|]
+!cho [mình|tôi] xem danh sách [đi chợ|mua đồ]
+!mở danh sách [đi chợ|]
+!đọc danh sách đi chợ
+?danh sách [đi chợ|mua sắm] [có gì|có những gì|gồm gì]
+?[mình|tôi] cần mua [gì|những gì]
+?còn [gì|món gì] chưa mua
+?còn [thiếu|phải mua] gì nữa không
+?đi chợ mua gì
+?hôm nay [mua|phải mua] gì
+?trong danh sách còn mấy món
+?[mình|tôi] đã ghi mua những gì rồi
+?{mon1} có trong danh sách chưa
+!liệt kê đồ cần mua
+!gửi danh sách đi chợ
+?cần mua đồ gì cho nhà
+?danh sách của [mình|tôi] đâu
+?còn món nào sót không
+!nhắc lại xem phải mua gì
+?những thứ cần mua là gì
+~dao
+?danh sách đi chợ
+?đồ cần mua
+?mua gì hôm nay
+?list đi chợ đâu
+~vong
+tới chợ rồi mà quên sạch phải mua gì
+đứng giữa siêu thị mà đầu óc trống trơn
+không nhớ vợ dặn mua cái gì
+hình như còn thiếu món gì đó
+sợ mua sót quá, dò lại xem nào
+chuẩn bị ra chợ đây, cần những gì ta
+~dai
+đang đẩy xe trong siêu thị mà không nhớ còn thiếu gì, mở danh sách giúp mình
+vợ hỏi đã mua đủ chưa mà mình không dám trả lời, còn món nào chưa mua
+tan làm định ghé chợ luôn, xem giúp mình phải mua những gì
+gửi chồng đi chợ thay mà phải đọc từng món cho ổng, danh sách có gì vậy
+sắp ra quầy tính tiền rồi, dò giúp mình coi còn sót món nào không
+@list.clear
+!xóa danh sách [đi chợ|mua đồ|]
+!xóa [hết|sạch|trắng] danh sách [đi chợ|]
+!làm mới danh sách [đi chợ|]
+!dọn danh sách đi chợ
+!bỏ hết đồ trong danh sách
+!tạo lại danh sách từ đầu
+!xóa các món đã mua
+!làm trống danh sách
+!hủy cả danh sách
+!reset danh sách
+~dao
+!danh sách đi chợ, xóa hết
+!list cũ bỏ hết đi
+~vong
+danh sách cũ rồi, làm cái mới
+mấy món đó xong đời rồi, cho trống trơn đi
+~dai
+tuần này về quê ăn cơm mẹ nấu nên khỏi đi chợ, xóa hết danh sách giúp mình
+danh sách tháng trước còn nguyên trong đó, dọn sạch để mình ghi mới
+@list.shared
+!xem danh sách chung
+!tạo danh sách chung với {nguoi}
+!chia sẻ danh sách đi chợ với {nguoi}
+!thêm {mon1} vào danh sách chung
+!mời {nguoi} vào danh sách
+?danh sách chung có gì
+?làm sao để {nguoi} thấy danh sách của mình
+?ai vừa thêm {mon1} vào danh sách
+!thoát danh sách chung
+~dao
+!danh sách chung, mở ra
+~vong
+muốn hai vợ chồng cùng ghi đồ cần mua một chỗ
+~dai
+hôm nào hai đứa cũng mua trùng đồ, cho {nguoi} dùng chung danh sách với mình đi

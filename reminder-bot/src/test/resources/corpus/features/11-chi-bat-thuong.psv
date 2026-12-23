@@ -1,0 +1,1102 @@
+# 11 · Báo chi bất thường. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+11-0001|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Cô ấy là người dậy sớm nhất trong gia đình tôi.|NONE
+11-0002|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo quà tặng vượt trung bình ba tháng >> Cậu không đói sao?|NONE
+11-0003|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo đi lại vượt trung bình ba tháng >> Họ đã mất đi người con trai duy nhất trong một vụ tai nạn.|NONE
+11-0004|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Tôi thích thú khi cho chim bồ câu ăn.|NONE
+11-0005|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo con cái vượt trung bình ba tháng >> Tôi có chồng và hai đứa con.|NONE
+11-0006|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe vượt trung bình ba tháng >> Đêm qua, tôi đã ăn quá no ở nhà hàng.|NONE
+11-0007|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Em gái tôi không phải em gái ruột của tôi.|NONE
+11-0008|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Tôi đã ăn cát.|NONE
+11-0009|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo chi nhà cửa tăng bất thường >> Tôi tưởng nhật ký chỉ dành cho con gái.|NONE
+11-0010|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Có phải bạn tự tay nướng bánh không?|NONE
+11-0011|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Chúng tôi là con trai.|NONE
+11-0012|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi con cái tăng bất thường >> Tôi có vài món quà.|NONE
+11-0013|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Cô ấy có vẻ đang yêu anh trai tôi.|NONE
+11-0014|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Đừng ăn tham thế.|NONE
+11-0015|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Tom đến từ một gia đình có truyền thống âm nhạc.|NONE
+11-0016|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Tom đã ăn chưa?|NONE
+11-0017|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo đi lại vượt trung bình ba tháng >> Tôi không có đủ kiên nhẫn để đi mua quần áo cùng vợ tôi.|NONE
+11-0018|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Tom đã ăn trưa rồi.|NONE
+11-0019|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Tôi có ba chị em gái.|NONE
+11-0020|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo cà phê vượt trung bình ba tháng >> Tôi muốn ăn tráng miệng bằng bánh ngọt.|NONE
+11-0021|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo ăn uống tháng này gấp đôi mọi tháng >> Tôi nhớ gia đình và quê tôi.|NONE
+11-0022|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi nhà cửa tăng bất thường >> Cái bánh pizza này gớm quá đi!|NONE
+11-0023|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo chi con cái tăng bất thường >> Em gái tôi đang là áo khoác của tôi.|NONE
+11-0024|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Sao bạn biết tôi đang đói?|NONE
+11-0025|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> Tôi không biết Tom là con trai của Mary.|NONE
+11-0026|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo nhà cửa vượt trung bình ba tháng >> Tôi rắc muối lên thức ăn.|NONE
+11-0027|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo làm đẹp tháng này gấp đôi mọi tháng >> Mẹ ơi, con cũng muốn lấy chồng.|NONE
+11-0028|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Anh ấy biết nấu ăn.|NONE
+11-0029|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Họ không muốn cắt bao quy đầu cho con trai họ.|NONE
+11-0030|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi làm đẹp tăng bất thường >> Chúng tôi ăn lúc trưa.|NONE
+11-0031|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo mua sắm vượt trung bình ba tháng >> Tom nói tiếng Việt, ngôn ngữ bản địa của vợ anh ấy.|NONE
+11-0032|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi sức khỏe tăng bất thường >> Tôi không nghĩ là tôi có thể ăn hết chỗ này.|NONE
+11-0033|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo sức khỏe vượt trung bình ba tháng >> Tôi là anh trai của Tom.|NONE
+11-0034|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo nhà cửa vượt trung bình ba tháng >> Tôi muốn ăn bữa sáng.|NONE
+11-0035|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo nhà cửa vượt trung bình ba tháng >> Anh ấy nhớ gia đình mình.|NONE
+11-0036|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Tôi ít khi ăn đồ Mexico.|NONE
+11-0037|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo làm đẹp vượt trung bình ba tháng >> Tom là đứa con trai duy nhất trong lớp.|NONE
+11-0038|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo đi lại vượt trung bình ba tháng >> Tôi không gọi món cá.|NONE
+11-0039|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo giải trí vượt trung bình ba tháng >> Con trai tôi sẽ tiếp quản công việc.|NONE
+11-0040|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo con cái vượt trung bình ba tháng >> Tôi đang nướng bánh mì.|NONE
+11-0041|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi ăn uống tăng bất thường >> Tom là anh trai của tôi.|NONE
+11-0042|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Đừng ăn cơm với bánh mì.|NONE
+11-0043|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo cà phê vượt trung bình ba tháng >> Đó là Tom, anh trai tôi.|NONE
+11-0044|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Bạn có thể nhớ được lần cuối cùng bạn ăn ravioli là khi nào không?|NONE
+11-0045|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo làm đẹp tháng này gấp đôi mọi tháng >> Tôi nghĩ rằng anh ấy không thích con gái.|NONE
+11-0046|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo ăn uống vượt trung bình ba tháng >> Tủ lạnh giúp bảo quản thức ăn.|NONE
+11-0047|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Anh ta nói anh ta góa vợ, nhưng điều đó không đúng.|NONE
+11-0048|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Con chó của nhà hàng xóm nguy hiểm.|NONE
+11-0049|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi sức khỏe tăng bất thường >> Em gái tôi thích của ngọt.|NONE
+11-0050|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi quà tặng tăng bất thường >> Bạn hãy chờ bánh mì nguội hoàn toàn mới bắt đầu nếm.|NONE
+11-0051|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo ăn uống vượt trung bình ba tháng >> Tôi mơ ước một ngày nào đó được đến thăm nước Úc cùng gia đình.|NONE
+11-0052|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Tôi thích đồ ăn.|NONE
+11-0053|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> Cô ấy có phải là đứa con gái duy nhất của bạn không?|NONE
+11-0054|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo cà phê vượt trung bình ba tháng >> Tôi đã ăn trưa với họ.|NONE
+11-0055|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo ăn uống tháng này gấp đôi mọi tháng >> Tom và Mary hi vọng rằng đứa con tiếp theo của hai người sẽ là con trai.|NONE
+11-0056|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Mặc dù đồ ăn ở đó không ngon, nhưng ít ra thì nó cũng rẻ.|NONE
+11-0057|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Tom không hay kể chuyện gia đình mình.|NONE
+11-0058|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Nếu bạn đói thì hãy ăn gì đó.|NONE
+11-0059|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Ông ấy tức giận với con gái.|NONE
+11-0060|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> Mỗi tối, gia đình tôi ăn tối cùng nhau.|NONE
+11-0061|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Tôi yêu vợ tôi.|NONE
+11-0062|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Hôm qua tôi đã không ăn.|NONE
+11-0063|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Con gái của chúng tôi đã bắt đầu biết bò.|NONE
+11-0064|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Tôi đã không nấu món gì cả.|NONE
+11-0065|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Cái đó là tại vì bạn là con gái.|NONE
+11-0066|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi cà phê tăng bất thường >> Tôi luôn cảm thấy đói bụng.|NONE
+11-0067|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo ăn uống vượt trung bình ba tháng >> Tôi đã muốn đặt tên con gái mình là Mary.|NONE
+11-0068|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> Cái này trông ngon đấy.|NONE
+11-0069|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi con cái tăng bất thường >> Tôi rời Osaka đi Tokyo, tin rằng anh trai sẽ giúp mình.|NONE
+11-0070|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Chúng đang đói.|NONE
+11-0071|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Em gái tôi là giáo viên tiếng Anh.|NONE
+11-0072|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi làm đẹp tăng bất thường >> Tom làm bánh quy tuyệt ngon.|NONE
+11-0073|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Em gái tôi hay khóc.|NONE
+11-0074|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Tối nay chúng ta ăn ở đâu?|NONE
+11-0075|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Con là con gái của bố.|NONE
+11-0076|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe vượt trung bình ba tháng >> Sữa này không ngon.|NONE
+11-0077|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Tôi không muốn lấy chồng.|NONE
+11-0078|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo giải trí vượt trung bình ba tháng >> Xin bạn hãy nhận món quả nhỏ này.|NONE
+11-0079|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm vượt trung bình ba tháng >> Mary là vợ tôi.|NONE
+11-0080|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Tôi cũng đã ăn kem.|NONE
+11-0081|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo ăn uống tháng này gấp đôi mọi tháng >> Tom chưa lấy vợ.|NONE
+11-0082|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo giải trí vượt trung bình ba tháng >> Đói thì ăn gì cũng được.|NONE
+11-0083|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo cà phê vượt trung bình ba tháng >> Anh ấy đã đóng giả làm con gái.|NONE
+11-0084|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe vượt trung bình ba tháng >> Tôi vừa ăn xong.|NONE
+11-0085|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Tôi có gia đình.|NONE
+11-0086|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Bảo cô ấy tôi đang nấu cơm tối.|NONE
+11-0087|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo đi lại tháng này gấp đôi mọi tháng >> Tôi không muốn lấy vợ.|NONE
+11-0088|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi ăn uống tăng bất thường >> Cô ta mới chỉ ăn Sushi và uống bia thôi.|NONE
+11-0089|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo đi lại vượt trung bình ba tháng >> Tom có anh trai không thế?|NONE
+11-0090|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi sức khỏe tăng bất thường >> Trái cây ngon.|NONE
+11-0091|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> Anh ta thật khéo chọn vợ.|NONE
+11-0092|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi ăn uống tăng bất thường >> Tôi đã làm được bánh bông lan.|NONE
+11-0093|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi quà tặng tăng bất thường >> Anh ta gửi cho con gái mình một chiếc váy.|NONE
+11-0094|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo làm đẹp vượt trung bình ba tháng >> Cho tôi một suất cơm rang dưa bò.|NONE
+11-0095|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm vượt trung bình ba tháng >> Con gái tôi thích xem phim hoạt hình này.|NONE
+11-0096|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Bạn đã bao giờ ăn Teppanyaki chưa?|NONE
+11-0097|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm vượt trung bình ba tháng >> Cô ta là một đứa con gái tinh tế với đạo đức đáng ngờ.|NONE
+11-0098|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo đi lại vượt trung bình ba tháng >> Có ai muốn một miếng bánh khác không?|NONE
+11-0099|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Em trai vợ tôi là thẩm phán.|NONE
+11-0100|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo đi lại vượt trung bình ba tháng >> Giá bánh trung thu năm nay đắt hơn năm ngoái.|NONE
+11-0101|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi mua sắm tăng bất thường >> Cô ấy hãnh diện về con gái mình.|NONE
+11-0102|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Tom còn là một người ăn chay.|NONE
+11-0103|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> Tom có một người anh trai đang làm kiến trúc sư.|NONE
+11-0104|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo mua sắm vượt trung bình ba tháng >> Bố tôi rất kén chọn đồ ăn.|NONE
+11-0105|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo chi sức khỏe tăng bất thường >> Cô ấy không giống anh trai mình chút nào.|NONE
+11-0106|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Tôi đang ăn bánh mỳ.|NONE
+11-0107|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> Anh ấy không phải giúp đỡ gia đình.|NONE
+11-0108|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> "Đang lúc ăn chưa, tôi ngủ một hồi tại vì mệt quá.|NONE
+11-0109|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Họ đặt tên cho con gái của họ là Helena.|NONE
+11-0110|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi cà phê tăng bất thường >> Mỗi buổi tối, có nhiều người trên thế giới đi ngủ mà không có gì để ăn.|NONE
+11-0111|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Tôi nên ở nhà với vợ.|NONE
+11-0112|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo ăn uống tháng này gấp đôi mọi tháng >> Tôi muốn biết là Tom đã ăn bao nhiêu bánh.|NONE
+11-0113|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo đi lại tháng này gấp đôi mọi tháng >> Em gái tôi lấy chồng đã được ba năm.|NONE
+11-0114|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Chúng tôi ăn tối với nhau.|NONE
+11-0115|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Tôi đã đến bệnh viện thăm vợ.|NONE
+11-0116|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi làm đẹp tăng bất thường >> Hôm qua chúng tôi ăn cơm trưa với Tom.|NONE
+11-0117|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi ăn uống tăng bất thường >> Tôi tưởng bạn muốn gọi cho vợ.|NONE
+11-0118|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo quà tặng tháng này gấp đôi mọi tháng >> Kim quất thì ngon.|NONE
+11-0119|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Anh ta muốn lấy con gái tôi làm vợ.|NONE
+11-0120|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi đi lại tăng bất thường >> Ngay sau khi ăn tối xong, anh ấy đã bắt đầu đọc cuốn tiểu thuyết đó.|NONE
+11-0121|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo sức khỏe vượt trung bình ba tháng >> Cô ấy là bạn của vợ tôi.|NONE
+11-0122|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi mua sắm tăng bất thường >> Sáng nay bạn cho chó ăn chưa?|NONE
+11-0123|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Anh ấy đã hi sinh thời gian rảnh của mình để giúp đỡ gia đình mình.|NONE
+11-0124|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Ông ấy đã ăn hết tất cả táo.|NONE
+11-0125|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> Tôi là vợ tôi.|NONE
+11-0126|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo quà tặng tháng này gấp đôi mọi tháng >> Tôi bỗng dưng thèm ăn da gà nướng giòn.|NONE
+11-0127|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo chi con cái tăng bất thường >> Tom có một người con trai làm nghề nha sĩ.|NONE
+11-0128|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo ăn uống vượt trung bình ba tháng >> Tôi đã ăn trưa với bánh sandwich đấy.|NONE
+11-0129|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Tom có một người con trai làm nghề nha sỹ.|NONE
+11-0130|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Bạn thừa biết Tom thích món Trung Quốc thế nào rồi mà.|NONE
+11-0131|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo chi sức khỏe tăng bất thường >> Cô ấy lấy chồng rồi có đúng không?|NONE
+11-0132|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo làm đẹp vượt trung bình ba tháng >> Anh ấy có thói quen vừa ăn vừa đọc báo.|NONE
+11-0133|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo quà tặng vượt trung bình ba tháng >> Cô ta chải sạch cái nón của chồng mình.|NONE
+11-0134|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Tôi chưa bao giờ ăn bằng đũa.|NONE
+11-0135|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Anh ấy mua cho con trai mình một chiếc máy ảnh.|NONE
+11-0136|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Nghệ thuật nấu ăn của Trung Quốc không thua kém gì của Pháp.|NONE
+11-0137|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi làm đẹp tăng bất thường >> Tôi đã không biết gia đình tôi ở đâu.|NONE
+11-0138|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Bạn có ăn cơm hằng ngày không?|NONE
+11-0139|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi làm đẹp tăng bất thường >> Em trông giống hệt anh trai mình đấy.|NONE
+11-0140|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo quà tặng vượt trung bình ba tháng >> Tôi không thích ăn đồ ăn nhanh, vì nó có nhiều thứ không tốt cho sức khỏe.|NONE
+11-0141|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm vượt trung bình ba tháng >> Con gái tôi thích nhảy dây.|NONE
+11-0142|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Anh ấy dạy cho tôi cách nướng bánh ngọt.|NONE
+11-0143|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Mary là con gái út của Tom.|NONE
+11-0144|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> Tôi muốn ăn cá và quả xa kê.|NONE
+11-0145|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo cà phê vượt trung bình ba tháng >> Anh ấy cuối cùng cũng đã tìm thấy gia đình mình sau mười năm.|NONE
+11-0146|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi giải trí tăng bất thường >> Tối nay chúng ta sẽ ăn ở đâu?|NONE
+11-0147|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Bà ấy có con trai là thầy thuốc.|NONE
+11-0148|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> Tôi có lẽ đã ngủ ngon hơn vào ban đêm nếu các cánh cửa có khóa.|NONE
+11-0149|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> Chúng ta là con trai.|NONE
+11-0150|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Món xúp hơi mặn.|NONE
+11-0151|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Tôi có một cô con gái.|NONE
+11-0152|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Tom đã ăn bỏng ngô.|NONE
+11-0153|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> Nói chung, con trai chạy nhanh hơn con gái.|NONE
+11-0154|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Tui muốn ăn pizza.|NONE
+11-0155|Vừa được báo|tatoeba:gia-dinh|cất riêng|câu thật|~báo chi con cái tăng bất thường >> Chúng ta là vợ chồng.|NONE
+11-0156|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi quà tặng tăng bất thường >> Tôi đọc sách trong khi ăn|NONE
+11-0157|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo quà tặng vượt trung bình ba tháng >> Ông ấy có ba người con trai.|NONE
+11-0158|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Thức ăn đã xong!|NONE
+11-0159|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Em gái tôi bảo quản rất tốt mọi thứ mà cô có.|NONE
+11-0160|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> Bạn đã bao giờ giúp vợ mình nấu ăn chưa?|NONE
+11-0161|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Tôi là chồng tôi.|NONE
+11-0162|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> Ổ bánh mì được tô điểm bằng những chú sóc nhỏ xíu được làm rất tỉ mỉ.|NONE
+11-0163|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Cô ấy rất lo cho con gái cô.|NONE
+11-0164|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi quà tặng tăng bất thường >> Để tôi hâm nóng chút đồ ăn cho bạn.|NONE
+11-0165|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi mua sắm tăng bất thường >> Tom có chị em gái.|NONE
+11-0166|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> Tôi đói quá rồi!|NONE
+11-0167|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi đi lại tăng bất thường >> Anh ấy là con trai cả.|NONE
+11-0168|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo làm đẹp tháng này gấp đôi mọi tháng >> Ngủ ngon. Chúc bạn nhiều giấc mơ đẹp.|NONE
+11-0169|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Mary nói dối chồng cô ấy.|NONE
+11-0170|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Buổi sáng, Mary ăn gì?|NONE
+11-0171|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi đi lại tăng bất thường >> Tôi tự hào về con trai tôi.|NONE
+11-0172|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi quà tặng tăng bất thường >> Đây chắc hẳn là một cái bánh sinh nhật.|NONE
+11-0173|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Tôi nhớ gia đình mình, vì vậy nên tôi đã quay trở lại.|NONE
+11-0174|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Anh ấy đã quên cho chó ăn.|NONE
+11-0175|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Tom lớn tuổi hơn nhiều so với em gái của anh ấy.|NONE
+11-0176|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo mua sắm vượt trung bình ba tháng >> Tôi rất thích tháng ăn chay.|NONE
+11-0177|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi giải trí tăng bất thường >> Tôi phải nuôi sống một gia đình đông người.|NONE
+11-0178|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo con cái vượt trung bình ba tháng >> Cái bánh mì anh ấy ăn rất là ngon.|NONE
+11-0179|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi quà tặng tăng bất thường >> Anh ấy bỏ lại vợ và hai con.|NONE
+11-0180|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi cà phê tăng bất thường >> Ngày nào Tom cũng ăn cơm.|NONE
+11-0181|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo chi quà tặng tăng bất thường >> Tom giả vờ là anh trai sinh đôi của anh ấy.|NONE
+11-0182|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Tôi ăn trong phòng mình có được không?|NONE
+11-0183|Vừa được báo|tatoeba:gia-dinh|mở|câu thật|~báo nhà cửa vượt trung bình ba tháng >> Tom chưa lấy chồng.|NONE
+11-0184|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo ăn uống vượt trung bình ba tháng >> Tom và Mary đã không nói với John là họ không ăn được đậu phộng.|NONE
+11-0185|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Tom đang ăn quả đào đấy.|NONE
+11-0186|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi làm đẹp tăng bất thường >> Hãy chú ý đến cách ăn nói.|NONE
+11-0187|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe vượt trung bình ba tháng >> Bạn có thể gợi ý xem chúng ta có thể ăn tối ở đâu tối nay được không?|NONE
+11-0188|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> Ăn pizza khiến em gái anh tức giận.|NONE
+11-0189|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi cà phê tăng bất thường >> Lúc nào bạn muốn ăn?|NONE
+11-0190|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Ngày càng có nhiều người dân Việt Nam tìm kiếm những sản phẩm thức ăn lành mạnh.|NONE
+11-0191|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo nhà cửa vượt trung bình ba tháng >> Tôi đang nghỉ ăn trưa.|NONE
+11-0192|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi sức khỏe tăng bất thường >> Ăn bữa sáng lần bữa tối.|NONE
+11-0193|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Tom uống hai cốc rượu vang mỗi bữa ăn.|NONE
+11-0194|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi nhà cửa tăng bất thường >> Ăn cây nào rào cây nấy.|NONE
+11-0195|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi đi lại tăng bất thường >> Tom hiếm khi ăn hải sản.|NONE
+11-0196|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi đi lại tăng bất thường >> Nếu bạn ăn quá nhiều, bạn sẽ trở nên mập.|NONE
+11-0197|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> Tom bảo anh ấy thấy đói.|NONE
+11-0198|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> tôi không muốn ăn cơm.|NONE
+11-0199|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Tôi không thể nhận món quà này.|NONE
+11-0200|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi giải trí tăng bất thường >> Cảm ơn vì một bữa ăn tuyệt vời.|NONE
+11-0201|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Ăn cơm trước kẻng.|NONE
+11-0202|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo cà phê tháng này gấp đôi mọi tháng >> Chúng tôi đã ăn.|NONE
+11-0203|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo ăn uống vượt trung bình ba tháng >> Tôi vừa về ăn cơm.|NONE
+11-0204|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> Tôi chưa ăn xong bữa tối.|NONE
+11-0205|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Tôi bị đau dạ dầy sau bữa ăn.|NONE
+11-0206|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> Chị ấy giúp nấu bữa ăn trưa.|NONE
+11-0207|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Tôi không nghĩ là mình sẽ ăn thịt chó.|NONE
+11-0208|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Hai chúng tôi đều rất đói.|NONE
+11-0209|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo làm đẹp vượt trung bình ba tháng >> Tôi luôn dùng cà phê và bánh mì nướng trong bữa sáng.|NONE
+11-0210|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi làm đẹp tăng bất thường >> Tôi đã không ăn thịt trong suốt một tháng.|NONE
+11-0211|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Tối hôm qua bạn ăn gì?|NONE
+11-0212|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Chị ấy ăn mặc lịch sự hơn tôi.|NONE
+11-0213|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Nếu nói về nấu ăn thì tôi còn thua xa cô ấy.|NONE
+11-0214|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo nhà cửa vượt trung bình ba tháng >> Chúng tôi thường ăn cơm bằng đũa.|NONE
+11-0215|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo đi lại vượt trung bình ba tháng >> Tom chỉ ăn thịt trắng.|NONE
+11-0216|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo sức khỏe tháng này gấp đôi mọi tháng >> Ông ta là một người tham ăn.|NONE
+11-0217|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> Trước khi sang Nhật, tôi chưa bao giờ ăn xasimi.|NONE
+11-0218|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo chi con cái tăng bất thường >> Tom ăn một phần giăm bông, rồi cắt phần còn lại vào tủ lạnh.|NONE
+11-0219|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo giải trí tháng này gấp đôi mọi tháng >> Tôi thích thức ăn.|NONE
+11-0220|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo làm đẹp vượt trung bình ba tháng >> Chị ấy ăn kiêng.|NONE
+11-0221|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi giải trí tăng bất thường >> Ăn tối xong tôi rửa bát.|NONE
+11-0222|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo làm đẹp tháng này gấp đôi mọi tháng >> Ăn vặt giữa các bữa ăn là một thói quen xấu.|NONE
+11-0223|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Nhà hàng bên cạnh bảo tàng.|NONE
+11-0224|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo con cái tháng này gấp đôi mọi tháng >> Anh ấy im lặng trong bữa ăn.|NONE
+11-0225|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> Nhà hàng này có cửa sổ màu vàng.|NONE
+11-0226|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo quà tặng tháng này gấp đôi mọi tháng >> Tôi thích ăn cà chua.|NONE
+11-0227|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi mua sắm tăng bất thường >> Đêm qua tôi tình cờ gặp thầy giáo của tôi tại nhà hàng.|NONE
+11-0228|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi con cái tăng bất thường >> Tôi cần bánh mì và sữa.|NONE
+11-0229|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Tôi thích nấu ăn.|NONE
+11-0230|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> Bạn đang bứt rứt lương tâm hay là đang bứt rứt vì đói?|NONE
+11-0231|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi đi lại tăng bất thường >> Tôi sẽ ăn món pudding cà phê.|NONE
+11-0232|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi nhà cửa tăng bất thường >> Anh ấy không biết làm gì với đồ ăn thừa.|NONE
+11-0233|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi sức khỏe tăng bất thường >> Tom lúc đó đang vội nên không ăn sáng.|NONE
+11-0234|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Tôi thường không có thời gian ăn trưa.|NONE
+11-0235|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo chi con cái tăng bất thường >> Tôi ăn gì cũng được, trừ hành tây ra.|NONE
+11-0236|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo đi lại tháng này gấp đôi mọi tháng >> Người đàn bà ấy chẳng lúc nào ăn ở chung thủy với chồng mình.|NONE
+11-0237|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> Ăn bằng đũa có khó không?|NONE
+11-0238|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> Ở Trung Quốc, người ta ăn bằng đũa.|NONE
+11-0239|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo giải trí vượt trung bình ba tháng >> Bọn mình không nhận được đồ ăn hay nước uống.|NONE
+11-0240|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo ăn uống tháng này gấp đôi mọi tháng >> Ăn chậm hơn đi.|NONE
+11-0241|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo giải trí vượt trung bình ba tháng >> Anh ấy đã mang về vài món đồ lưu niệm.|NONE
+11-0242|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> Tom nói là anh ấy không thích những món ăn như thế này.|NONE
+11-0243|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo mua sắm vượt trung bình ba tháng >> Sau khi ăn, bọn tớ đi ngủ.|NONE
+11-0244|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo đi lại vượt trung bình ba tháng >> Bác sĩ đã ăn chưa?|NONE
+11-0245|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo đi lại tháng này gấp đôi mọi tháng >> Tôi không ăn bánh mì.|NONE
+11-0246|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo cà phê tháng này gấp đôi mọi tháng >> Ông có cơm rang chay không?|NONE
+11-0247|Vừa được báo|tatoeba:an-gi|cất riêng|câu thật|~báo mua sắm tháng này gấp đôi mọi tháng >> Tom gặp khó khăn khi ăn bằng đũa.|NONE
+11-0248|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo cà phê tháng này gấp đôi mọi tháng >> Mei thích ăn lẩu.|NONE
+11-0249|Vừa được báo|tatoeba:an-gi|mở|câu thật|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> Tom đã không biết làm gì với đống thức ăn thừa.|NONE
+11-0250|Vừa được báo|tatoeba:an-gi|mở|câu thật|~báo nhà cửa tháng này gấp đôi mọi tháng >> Đã bao giờ bạn ăn đồ ăn Nhật Bản chưa?|NONE
+11-0251|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Anh ấy đã đỏ mặt vì tức giận. >> gấp rưỡi mới báo|UNUSUAL_SET percent=150
+11-0252|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> Tom và tôi đã rất hay cãi cọ với nhau. >> chênh trên 75 ngàn mới báo|UNUSUAL_SET min_amount=75000
+11-0253|Cài đặt|tự soạn + wildchat|mở|viết tắt|báo mình khi chi nhiều bất thường >> hãy cung cấp giải pháp để hạn chế các nhược điểm >> so vs 6 thg gần nhất|UNUSUAL_SET months=6
+11-0254|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Đó là một vũ khí. >> trừ tiền nhà với học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0255|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Tôi đã bắt Tom làm điều đó. >> chỉ theo dõi mua sắm thôi|UNUSUAL_SET category=mua sắm
+11-0256|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Tôi thích đi câu cá với bố. >> thêm cả sức khỏe|UNUSUAL_SET category_add=sức khỏe
+11-0257|Cài đặt|tự soạn + wildchat|mở|chuẩn|báo mình khi chi nhiều bất thường >> Có bao nhiêu loại thư tín dụng >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0258|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Mary đã muốn phủ nhận điều đó. >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0259|Cài đặt|tự soạn + tatoeba|mở|không dấu|báo mình khi chi nhiều bất thường >> Cô ấy đã tưởng tôi là một bác sỹ. >> tat di|UNUSUAL_OFF
+11-0260|Cài đặt|tự soạn + tatoeba|cất riêng|không dấu|báo mình khi chi nhiều bất thường >> Tôi nghĩ là Tom bị dị ứng mèo. >> dang bat khong|UNUSUAL_STATUS
+11-0261|Cài đặt|tự soạn + wildchat|mở|chuẩn|báo mình khi chi nhiều bất thường >> bạn có thể thêm 5 ví dụ nữa không >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0262|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|báo mình khi chi nhiều bất thường >> Tôi muốn đến chỗ nào đó yên tĩnh. >> này mỗi tháng báo một lần thôi|UNUSUAL_SET once=true
+11-0263|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|báo mình khi chi nhiều bất thường >> Cô ấy đã mỉm cười chào thầy Kato. >> ừm gấp đôi mới báo >> thôi gấp rưỡi đi|UNUSUAL_SET percent=150
+11-0264|Hỏi so sánh|tự soạn + tatoeba|cất riêng|thêm từ đệm|tháng này ăn uống tốn không >> Tom đã mắc phải cái bẫy của Mary. >> ờ so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0265|Hỏi so sánh|tự soạn + wildchat|cất riêng|chuẩn|tháng này cà phê tốn không >> Phần rượu Macallan được tinh chiết ngon nhất làm như thế nào >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0266|Hỏi so sánh|tự soạn + tatoeba|mở|thêm từ đệm|tháng này quà tặng tốn không >> Anh ấy hít một hơi thật sâu. >> ờ nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0267|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này làm đẹp tốn không >> Tôi là người mới ở đây. >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0268|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|tháng này mua sắm tốn không >> Tom đang đợi Mary ở sảnh đấy. >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0269|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|tháng này con cái tốn không >> Làm thế nào để một chương trình cấu hình format 0x47504a4d cho một dev/video của v4l2 loopback >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0270|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này cà phê tốn không >> Tom đang ở phía sau bạn. >> còn con cái|REPORT_CATEGORY category=con cái
+11-0271|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này con cái tốn không >> Cô ấy là người dậy sớm nhất trong gia đình tôi. >> vẽ biểu đồ xem|REPORT_CHART
+11-0272|Hỏi so sánh|tự soạn + tatoeba|mở|viết tắt|tháng này đi lại tốn không >> Tôi là nhất. >> có j bất thường ko|UNUSUAL_QUERY
+11-0273|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|tháng này con cái tốn không >> hãy nói cho tôi chi tiết về hàm ffmpeg để tạo dev/video0 từ một video.mp4 >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0274|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|tháng này cà phê tốn không >> Tom vẫn muốn Mary. >> bo khoan mua xe ra roi so lai|REPORT_COMPARE exclude=mua xe
+11-0275|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này nhà cửa tốn không >> Tom biết thuật ngữ. >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0276|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tôi biết chúng tôi sẽ đến muộn. >> hôm nay trời lạnh bất thường|NONE
+11-0277|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> framework và thư viện của java là gì >> Dũng dạo này lạ lắm|NONE
+11-0278|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Nó đã xảy ra hai năm trước. >> mua 1tr2 tiền làm đẹp|EXPENSE_ADD amount=1200000
+11-0279|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Tôi bị đãng trí. >> ờ gấp đôi tờ giấy lại|NONE
+11-0280|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Con người có hai bàn chân. >> có ai báo gì không|NONE
+11-0281|Dễ nhầm|tự soạn + wildchat|cất riêng|thêm từ đệm|bật báo chi bất thường >> bạn hãy lên kế hoạch hành động nuôi giun quế ở đắk lắk >> báo thức 6 rưỡi sáng nhé|REMINDER_ADD time=06:30
+11-0282|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tôi thích tận hưởng một mình. >> mua báo 70k|EXPENSE_ADD amount=70000
+11-0283|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Tom sẽ nghỉ hưu vào năm tới. >> lương tháng này gấp đôi|ASK
+11-0284|Cài đặt|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> bạn có thể code giúp tôi 1 công tắc cảm ứng dùng thư viện capsense.h không >> gấp ba mới báo|UNUSUAL_SET percent=300
+11-0285|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Tôi đã thổ lộ. >> chênh trên 500k mới báo|UNUSUAL_SET min_amount=500000
+11-0286|Cài đặt|tự soạn + tatoeba|mở|không dấu|bật báo chi bất thường >> Tom đã mỉm cười. >> so voi 6 thang gan nhat|UNUSUAL_SET months=6
+11-0287|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Tôi cảm thấy trống rỗng. >> ừm trừ tiền nhà với học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0288|Cài đặt|tự soạn + wildchat|mở|thêm từ đệm|bật báo chi bất thường >> Hãy cho tôi vài Ý tưởng thu hút khách hàng ở ngân hàng >> à chỉ theo dõi con cái thôi|UNUSUAL_SET category=con cái
+11-0289|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Chúng ta là con trai. >> thêm cả nhà cửa|UNUSUAL_SET category_add=nhà cửa
+11-0290|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Mọi người đều tin tưởng Tom. >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0291|Cài đặt|tự soạn + tatoeba|mở|không dấu|bật báo chi bất thường >> Đóng cửa sổ lại. >> gop vao tong ket tuan|UNUSUAL_SET when=weekly
+11-0292|Cài đặt|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> lập trình go là gì >> tắt đi|UNUSUAL_OFF
+11-0293|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Con dao này rất sắc. >> đang bật không|UNUSUAL_STATUS
+11-0294|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tôi đưa cô ấy chìa khoá của mình. >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0295|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Tôi rời đi lúc nửa đêm. >> ừm mỗi tháng báo một lần thôi|UNUSUAL_SET once=true
+11-0296|Cài đặt|tự soạn + wildchat|mở|không dấu|bật báo chi bất thường >> luật có phải văn bản pháp luật do lưỡng viện của quốc hội ban hành không >> gap doi moi bao >> thoi hon 30% di|UNUSUAL_SET percent=130
+11-0297|Hỏi so sánh|tự soạn + tatoeba|cất riêng|viết tắt|dạo này mình tiêu có nhiều không >> Tom muốn tất cả những gì mà Mary muốn. >> so vs thg trước thì sao|REPORT_COMPARE with=last_month
+11-0298|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|dạo này mình tiêu có nhiều không >> Anh ấy tin chúng tôi. >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0299|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|dạo này mình tiêu có nhiều không >> Chúng tôi đã chấp nhận thử thách. >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0300|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|dạo này mình tiêu có nhiều không >> tại sao lại chọn R&D nghiên cứu và phát triển sản phẩm làm vị trí việc làm mong muốn >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0301|Hỏi so sánh|tự soạn + tatoeba|cất riêng|thêm từ đệm|dạo này mình tiêu có nhiều không >> Anh ấy đang tìm mèo của mình. >> ờ ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0302|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|dạo này mình tiêu có nhiều không >> Tom ghét người nước ngoài. >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0303|Hỏi so sánh|tự soạn + tatoeba|mở|thêm từ đệm|dạo này mình tiêu có nhiều không >> Tôi đã đến Italy. >> bot ơi còn giải trí|REPORT_CATEGORY category=giải trí
+11-0304|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|dạo này mình tiêu có nhiều không >> kiểm tra số nguyên n có phải tổng của 2 số chính phương không ngôn ngữ C >> vẽ biểu đồ xem|REPORT_CHART
+11-0305|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|dạo này mình tiêu có nhiều không >> Tom đã thừa nhận việc đấy. >> co gi bat thuong khong|UNUSUAL_QUERY
+11-0306|Hỏi so sánh|tự soạn + tatoeba|mở|thêm từ đệm|dạo này mình tiêu có nhiều không >> Tom bực bội. >> à tính theo tuần đi|REPORT_COMPARE by=week
+11-0307|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|dạo này mình tiêu có nhiều không >> Nó nguy hiểm lắm. >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0308|Hỏi so sánh|tự soạn + wildchat|mở|thêm từ đệm|dạo này mình tiêu có nhiều không >> Theory of reasoned action là gì trong marketing? >> ê vậy là nhiều hay ít|REPORT_COMPARE
+11-0309|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Chúng tôi đến từ Australia. >> hôm nay trời lạnh bất thường|NONE
+11-0310|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy sẽ quay lại khi nào anh ấy đói. >> Tuấn dạo này lạ lắm|NONE
+11-0311|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|bật báo chi bất thường >> Tôi thích những bài thơ ngắn. >> mua 1 cu tien di lai|EXPENSE_ADD amount=1000000
+11-0312|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> Động cơ diện có bao nhiêu loại? >> gấp đôi tờ giấy lại|NONE
+11-0313|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật báo chi bất thường >> Tôi đang làm quen với những bước ngoặt trong đời. >> co ai bao gi khong|NONE
+11-0314|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|bật báo chi bất thường >> Tôi thường xuyên đến đó. >> bao thuc 15h|REMINDER_ADD time=15:00
+11-0315|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật báo chi bất thường >> Chúng tôi dịu dàng nhìn vào mắt nhau. >> mua bao 100k|EXPENSE_ADD amount=100000
+11-0316|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|bật báo chi bất thường >> bạn hãy tả cô gái đẹp >> lương tháng này gấp đôi|ASK
+11-0317|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|chi nhiều quá thì cảnh báo mình >> Anh ấy đã trúng mục tiêu. >> hơn 30% mới báo nhe|UNUSUAL_SET percent=130
+11-0318|Cài đặt|tự soạn + tatoeba|cất riêng|không dấu|chi nhiều quá thì cảnh báo mình >> Trời như muốn sập. >> chenh tren 75 ngan moi bao|UNUSUAL_SET min_amount=75000
+11-0319|Cài đặt|tự soạn + wildchat|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> bạn có thể cho tôi biết quan hệ pháp luật dân sự là gì không? >> so với 6 tháng gần nhất|UNUSUAL_SET months=6
+11-0320|Cài đặt|tự soạn + tatoeba|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> Chúng tôi đã rất mệt mõi. >> trừ tiền nhà với học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0321|Cài đặt|tự soạn + tatoeba|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> Anh ta là người điểu khiển máy chiếu trong rạp hát. >> chỉ theo dõi đi lại thôi|UNUSUAL_SET category=đi lại
+11-0322|Cài đặt|tự soạn + tatoeba|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> Tôi thật sự muốn biết. >> thêm cả giải trí|UNUSUAL_SET category_add=giải trí
+11-0323|Cài đặt|tự soạn + wildchat|mở|không dấu|chi nhiều quá thì cảnh báo mình >> sự khác nhau giữa var let const là gì ví dụ >> bao ngay chu dung doi cuoi tuan|UNUSUAL_SET when=immediately
+11-0324|Cài đặt|tự soạn + tatoeba|mở|không dấu|chi nhiều quá thì cảnh báo mình >> Tom bẻ cổ con gà. >> gop vao tong ket tuan|UNUSUAL_SET when=weekly
+11-0325|Cài đặt|tự soạn + tatoeba|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> Đó là trái dừa. >> tắt đi|UNUSUAL_OFF
+11-0326|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|chi nhiều quá thì cảnh báo mình >> Tôi sẽ đánh lạc hướng. >> đang bật không|UNUSUAL_STATUS
+11-0327|Cài đặt|tự soạn + wildchat|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> Nguyễn ngọc gia bảo là ai >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0328|Cài đặt|tự soạn + tatoeba|mở|viết tắt|chi nhiều quá thì cảnh báo mình >> Cái bàn này là cái tốt nhất trong tất cả bàn. >> mỗi thg báo một lần thôi|UNUSUAL_SET once=true
+11-0329|Cài đặt|tự soạn + tatoeba|mở|không dấu|chi nhiều quá thì cảnh báo mình >> Cô ấy nên ở một mình. >> hơn 30% mới báo >> thoi gap ruoi di|UNUSUAL_SET percent=150
+11-0330|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|so chi tháng này với tháng trước >> Tom đã gọi nhầm số điện thoại. >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0331|Hỏi so sánh|tự soạn + wildchat|cất riêng|chuẩn|so chi tháng này với tháng trước >> Hãy ra bài tập cho 5 từ vựng mới này >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0332|Hỏi so sánh|tự soạn + tatoeba|mở|thêm từ đệm|so chi tháng này với tháng trước >> Tôi cần bạn rời khỏi đây. >> ờ nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0333|Hỏi so sánh|tự soạn + tatoeba|mở|thêm từ đệm|so chi tháng này với tháng trước >> Anh ta tra từ đó trong từ điển. >> bot ơi trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0334|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|so chi tháng này với tháng trước >> Đó là lý do tại sao bọn tao ở đây. >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0335|Hỏi so sánh|tự soạn + wildchat|mở|không dấu|so chi tháng này với tháng trước >> các cách marketing cho doanh nghiệp coccon hiệu quả >> thang nao ton nhat nam nay|REPORT_LARGEST by=month
+11-0336|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|so chi tháng này với tháng trước >> Chúng tôi có cầm tay một lần. >> còn sức khỏe|REPORT_CATEGORY category=sức khỏe
+11-0337|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|so chi tháng này với tháng trước >> Tom là bạn của bạn tôi. >> vẽ biểu đồ xem|REPORT_CHART
+11-0338|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|so chi tháng này với tháng trước >> Tom đã nghĩ rằng ý tưởng của Mary là ý hay. >> có gì bất thường không|UNUSUAL_QUERY
+11-0339|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|so chi tháng này với tháng trước >> poster mỹ phẩm thu hút bao nhiêu khách hàng >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0340|Hỏi so sánh|tự soạn + tatoeba|mở|viết tắt|so chi tháng này với tháng trước >> Tôi từng làm việc cho họ. >> bỏ khoản mua xe ra r so lại|REPORT_COMPARE exclude=mua xe
+11-0341|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|so chi tháng này với tháng trước >> Tôi đã phải bắt giữ Tom. >> vay la nhieu hay it|REPORT_COMPARE
+11-0342|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tôi hạnh phúc khi ở đây. >> hôm nay trời lạnh bất thường|NONE
+11-0343|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> Vừa gà vừa chó,bó lại cho ttofn,36 con,10 chân chẵn hỏi bao nhiêu hà,bao nhiêu chó? >> Tuấn dạo này lạ lắm|NONE
+11-0344|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Mẹ tôi là người lập dị. >> mua 500k tiền quà tặng|EXPENSE_ADD amount=500000
+11-0345|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tom có sẹo trên chân phải. >> gấp đôi tờ giấy lại|NONE
+11-0346|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy có vẻ thích sưu tập tem. >> có ai báo gì không|NONE
+11-0347|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|bật báo chi bất thường >> hãy cho tôi một câu hỏi khác >> bao thuc 15h|REMINDER_ADD time=15:00
+11-0348|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Họ đã thắng. >> mua báo 30 ngàn nghen|EXPENSE_ADD amount=30000
+11-0349|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Tom đã trở về từ Boston. >> lương tháng này gấp đôi|ASK
+11-0350|Cài đặt|tự soạn + wildchat|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> hàm mất mát là gì >> hơn 30% mới báo|UNUSUAL_SET percent=130
+11-0351|Cài đặt|tự soạn + tatoeba|cất riêng|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> Cô ấy thích nó. >> chênh trên 250.000đ mới báo nghen|UNUSUAL_SET min_amount=250000
+11-0352|Cài đặt|tự soạn + tatoeba|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> Anh ấy rất thích bóng chày. >> so với 6 tháng gần nhất|UNUSUAL_SET months=6
+11-0353|Cài đặt|tự soạn + tatoeba|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> Anh ấy đã quẹt diêm. >> trừ tiền nhà với học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0354|Cài đặt|tự soạn + wildchat|mở|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> làm sao để tự học tiếng nhật tốt? >> này chỉ theo dõi con cái thôi|UNUSUAL_SET category=con cái
+11-0355|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> Tôi thích Feijoada. >> thêm cả sức khỏe nghe bot|UNUSUAL_SET category_add=sức khỏe
+11-0356|Cài đặt|tự soạn + tatoeba|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> Tôi mệt quá. >> bao ngay chu dung doi cuoi tuan|UNUSUAL_SET when=immediately
+11-0357|Cài đặt|tự soạn + tatoeba|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> Tom đã lại thắng một lần nữa. >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0358|Cài đặt|tự soạn + wildchat|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> đổi mới tổ chức nâng cao chất lượng hoạt động của quốc hội có phải phương hướng không >> tat di|UNUSUAL_OFF
+11-0359|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|thấy tháng nào mình xài quá tay thì nói >> Cô ta đáng lẽ ra phải bảo vệ anh ấy mới phải. >> đang bật không|UNUSUAL_STATUS
+11-0360|Cài đặt|tự soạn + tatoeba|mở|viết tắt|thấy tháng nào mình xài quá tay thì nói >> Cái cậu bé đứng cạnh cây sồi ở kia là Tom. >> mới dùng bot có một thg thì sao|UNUSUAL_HELP topic=history
+11-0361|Cài đặt|tự soạn + tatoeba|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> Cô ấy đã sai. >> mỗi tháng báo một lần thôi|UNUSUAL_SET once=true
+11-0362|Cài đặt|tự soạn + wildchat|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> smoke one way là gì >> hơn 30% mới báo >> thoi gap ba di|UNUSUAL_SET percent=300
+11-0363|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|quà tặng tháng này bao nhiêu >> Anh ấy sẽ ngạc nhiên nếu anh ấy thấy bạn. >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0364|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|ăn uống tháng này bao nhiêu >> Đó là một cơn bão khủng khiếp. >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0365|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|cà phê tháng này bao nhiêu >> Tôi đã giúp Tom sơn cái hàng rào đó. >> nhom nao giam|REPORT_COMPARE field=top_decrease
+11-0366|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|cà phê tháng này bao nhiêu >> hôm nay bạn thế nào? >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0367|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|mua sắm tháng này bao nhiêu >> Tôi là con người. >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0368|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|quà tặng tháng này bao nhiêu >> Tom có một giải pháp khả thi. >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0369|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|nhà cửa tháng này bao nhiêu >> Tom đánh piano giỏi hơn Mary. >> còn con cái|REPORT_CATEGORY category=con cái
+11-0370|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|làm đẹp tháng này bao nhiêu >> Hãy cho tôi biết động cơ N20 trên Vinfast lux SA 2.0 tốt hay không tốt >> vẽ biểu đồ xem|REPORT_CHART
+11-0371|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|con cái tháng này bao nhiêu >> Tôi tự hỏi, khi nào thì Tom mới định ngủ nhỉ. >> có gì bất thường không|UNUSUAL_QUERY
+11-0372|Hỏi so sánh|tự soạn + tatoeba|mở|thêm từ đệm|con cái tháng này bao nhiêu >> Tôi đã làm đấy. >> à tính theo tuần đi|REPORT_COMPARE by=week
+11-0373|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|đi lại tháng này bao nhiêu >> Tom và tôi là người mới. >> bo khoan mua xe ra roi so lai|REPORT_COMPARE exclude=mua xe
+11-0374|Hỏi so sánh|tự soạn + wildchat|mở|không dấu|quà tặng tháng này bao nhiêu >> vị trí dưới cánh tay gọi là gì >> vay la nhieu hay it|REPORT_COMPARE
+11-0375|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy đi tất ngược. >> hôm nay trời lạnh bất thường|NONE
+11-0376|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Mary là người phụ trách bảo tàng. >> Tuấn dạo này lạ lắm|NONE
+11-0377|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Con người là vốn quý. >> mua 15k tiền giải trí|EXPENSE_ADD amount=15000
+11-0378|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> overfitting trong thống kê là gì? >> gấp đôi tờ giấy lại|NONE
+11-0379|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy biết tất cả các thứ về tài chính, như cổ phiếu và trái phiếu. >> có ai báo gì không|NONE
+11-0380|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Tôi thích ngắm nhìn đại dương xanh. >> báo thức 9 giờ tối|REMINDER_ADD time=21:00
+11-0381|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Tôi vẫn phải nhận thư. >> à mua báo 70k|EXPENSE_ADD amount=70000
+11-0382|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|bật báo chi bất thường >> làm thế nào để biên một bit thành bit liền kề với nó >> lương tháng này gấp đôi|ASK
+11-0383|Cài đặt|tự soạn + tatoeba|mở|không dấu|báo mình khi chi nhiều bất thường >> Tôi đã hiểu nhầm. >> gap doi moi bao|UNUSUAL_SET percent=200
+11-0384|Cài đặt|tự soạn + tatoeba|cất riêng|không dấu|báo mình khi chi nhiều bất thường >> Chúng tôi hiểu mà. >> chenh tren 180k moi bao|UNUSUAL_SET min_amount=180000
+11-0385|Cài đặt|tự soạn + wildchat|mở|chuẩn|báo mình khi chi nhiều bất thường >> Bạn dùng gpt 3 hay gpt 3.5 >> so với 6 tháng gần nhất|UNUSUAL_SET months=6
+11-0386|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Tôi đã điện thoại cho Tom. >> trừ tiền nhà với học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0387|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|báo mình khi chi nhiều bất thường >> Chúng tôi là con trai. >> ê chỉ theo dõi cà phê thôi|UNUSUAL_SET category=cà phê
+11-0388|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Tôi sưu tập tem. >> thêm cả nhà cửa|UNUSUAL_SET category_add=nhà cửa
+11-0389|Cài đặt|tự soạn + wildchat|mở|không dấu|báo mình khi chi nhiều bất thường >> cách đo tốc độ phản hồi của local server >> bao ngay chu dung doi cuoi tuan|UNUSUAL_SET when=immediately
+11-0390|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Tom có chị em gái. >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0391|Cài đặt|tự soạn + tatoeba|mở|không dấu|báo mình khi chi nhiều bất thường >> Tom bảo anh ấy thấy đói. >> tat di|UNUSUAL_OFF
+11-0392|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> Tom là tắc kè hoa. >> đang bật không|UNUSUAL_STATUS
+11-0393|Cài đặt|tự soạn + wildchat|mở|chuẩn|báo mình khi chi nhiều bất thường >> Hãy cung cấp cho tôi các lời khuyên chiến thuật hữu ích nhất trong cờ vua >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0394|Cài đặt|tự soạn + tatoeba|mở|viết tắt|báo mình khi chi nhiều bất thường >> Tôi thích sữa. >> mỗi thg báo một lần thôi|UNUSUAL_SET once=true
+11-0395|Cài đặt|tự soạn + tatoeba|mở|chuẩn|báo mình khi chi nhiều bất thường >> Tôi chỉ muốn mọi người thích nó thôi. >> gấp đôi mới báo >> thôi gấp rưỡi đi|UNUSUAL_SET percent=150
+11-0396|Hỏi so sánh|tự soạn + tatoeba|cất riêng|thêm từ đệm|tháng này sức khỏe tốn không >> Cô ấy đến muộn. >> này so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0397|Hỏi so sánh|tự soạn + wildchat|cất riêng|chuẩn|tháng này nhà cửa tốn không >> tôi muốn biết về những giải pháp của chuyển đổi số ảnh hưởng thế nào đến ngân hàng >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0398|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này cà phê tốn không >> Tom có gu âm nhạc khá là tệ. >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0399|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này sức khỏe tốn không >> Anh ấy thú nhận tất cả với tôi. >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0400|Hỏi so sánh|tự soạn + tatoeba|cất riêng|thêm từ đệm|tháng này cà phê tốn không >> Chúng ta ghét Tom. >> ờ ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0401|Hỏi so sánh|tự soạn + wildchat|mở|thêm từ đệm|tháng này giải trí tốn không >> psql là gì? >> ừm tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0402|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này giải trí tốn không >> Đó là lần đầu tôi thấy Tom và Mary nhảy cùng nhau như thế nào. >> còn con cái|REPORT_CATEGORY category=con cái
+11-0403|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này ăn uống tốn không >> Chúng tôi đã ở bên nhau. >> vẽ biểu đồ xem|REPORT_CHART
+11-0404|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này đi lại tốn không >> Tom ghét điều đó. >> có gì bất thường không|UNUSUAL_QUERY
+11-0405|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|tháng này làm đẹp tốn không >> Ok. TÔi sẽ giúp bạn hiểu rõ hơn về HAAN GROUP nhé. >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0406|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|tháng này cà phê tốn không >> Nó lỗi thời rồi. >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0407|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|tháng này ăn uống tốn không >> Chúng tôi có một trang web. >> vay la nhieu hay it|REPORT_COMPARE
+11-0408|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Con người là kí sinh trùng. >> hôm nay trời lạnh bất thường|NONE
+11-0409|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|bật báo chi bất thường >> Tôi có thể chat tối đa bao nhiêu từ >> ừm Quân dạo này lạ lắm|NONE
+11-0410|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Tom sẽ đi kiểm tra. >> mua 2 triệu tiền nhà cửa|EXPENSE_ADD amount=2000000
+11-0411|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy giỏi tiếng Nhật. >> gấp đôi tờ giấy lại|NONE
+11-0412|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Tom có vẻ buồn. >> ê có ai báo gì không|NONE
+11-0413|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|bật báo chi bất thường >> molecular mechanisms là gì >> báo thức 6 rưỡi sáng|REMINDER_ADD time=06:30
+11-0414|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Con dao này rất hữu ích với tôi. >> mua báo 50k|EXPENSE_ADD amount=50000
+11-0415|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Đây là một loài xâm lấn. >> lương tháng này gấp đôi|ASK
+11-0416|Cài đặt|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> các bước của “Khảo sát và phân tích” trong quá trình phát triển phần mềm >> gấp rưỡi mới báo|UNUSUAL_SET percent=150
+11-0417|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Con ngồi yên một chỗ đi, đừng chạy lung tung nữa. >> chênh trên 60 nghìn mới báo|UNUSUAL_SET min_amount=60000
+11-0418|Cài đặt|tự soạn + tatoeba|mở|không dấu|bật báo chi bất thường >> Cô ta cũng trẻ như tôi vậy. >> so voi 6 thang gan nhat|UNUSUAL_SET months=6
+11-0419|Cài đặt|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Tôi phát bệnh và chán nản vì sự thiếu thẩm mỹ của hắn. >> trừ tiền nhà với học phí ra nhé|UNUSUAL_SET exclude=nhà,học phí
+11-0420|Cài đặt|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> vua cha bát hải động đình là ai >> chỉ theo dõi mua sắm thôi|UNUSUAL_SET category=mua sắm
+11-0421|Cài đặt|tự soạn + tatoeba|mở|không dấu|bật báo chi bất thường >> Tôi nhai kẹo cao su. >> them ca qua tang|UNUSUAL_SET category_add=quà tặng
+11-0422|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Nó quản lý một cửa hàng giày. >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0423|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Đây là quyển vở từ vựng. >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0424|Cài đặt|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> phòng công nghe thông tin có hoạt động như thế nào với thương mại điện tử >> tắt đi|UNUSUAL_OFF
+11-0425|Cài đặt|tự soạn + tatoeba|cất riêng|viết tắt|bật báo chi bất thường >> Cô ta nên phụ giúp mẹ mình. >> đang bật ko|UNUSUAL_STATUS
+11-0426|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tôi tư duy, nên tôi tồn tại. >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0427|Cài đặt|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy định gặp cô ấy trước khi đi ra khỏi thành phố. >> mỗi tháng báo một lần thôi|UNUSUAL_SET once=true
+11-0428|Cài đặt|tự soạn + wildchat|mở|thêm từ đệm|bật báo chi bất thường >> Hãy giải thích cho tôi chi tiết về Word2Vec >> gấp đôi mới báo >> bot ơi thôi gấp ba đi|UNUSUAL_SET percent=300
+11-0429|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|dạo này mình tiêu có nhiều không >> Đây là một loài cá nước ngọt. >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0430|Hỏi so sánh|tự soạn + tatoeba|cất riêng|không dấu|dạo này mình tiêu có nhiều không >> Cô ta sẽ có mặt ngay. >> nhom nao tang nhieu nhat|REPORT_COMPARE field=top_increase
+11-0431|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|dạo này mình tiêu có nhiều không >> Tom và ba thành viên khác của đội đã bị thương trong tai nạn. >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0432|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|dạo này mình tiêu có nhiều không >> phân tích customer insigh về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0433|Hỏi so sánh|tự soạn + tatoeba|cất riêng|chuẩn|dạo này mình tiêu có nhiều không >> Chúng ta gặp nhau quá muộn. >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0434|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|dạo này mình tiêu có nhiều không >> Đó chính là cái mà chúng tôi cần. >> thang nao ton nhat nam nay|REPORT_LARGEST by=month
+11-0435|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|dạo này mình tiêu có nhiều không >> Tom đã đưa cái gì đó cho Mary. >> con nha cua|REPORT_CATEGORY category=nhà cửa
+11-0436|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|dạo này mình tiêu có nhiều không >> Cách để đạo nhái roblox >> vẽ biểu đồ xem|REPORT_CHART
+11-0437|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|dạo này mình tiêu có nhiều không >> Tom và Mary chiêm ngưỡng phong cảnh, tay trong tay. >> có gì bất thường không|UNUSUAL_QUERY
+11-0438|Hỏi so sánh|tự soạn + tatoeba|mở|chuẩn|dạo này mình tiêu có nhiều không >> Tôi từng tận mắt thấy nó. >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0439|Hỏi so sánh|tự soạn + tatoeba|mở|không dấu|dạo này mình tiêu có nhiều không >> Tôi e là bạn đã sai. >> bo khoan mua xe ra roi so lai|REPORT_COMPARE exclude=mua xe
+11-0440|Hỏi so sánh|tự soạn + wildchat|mở|chuẩn|dạo này mình tiêu có nhiều không >> hạt gamma là gì? >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0441|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật báo chi bất thường >> Nó tốt hơn sự thay thế >> à hôm nay trời lạnh bất thường|NONE
+11-0442|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Anh ấy đã thú nhận là thích tôi. >> Lan dạo này lạ lắm|NONE
+11-0443|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Chúng ta có nhiều điểm chung hơn là bạn tưởng đấy. >> mua 1 củ tiền đi lại|EXPENSE_ADD amount=1000000
+11-0444|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật báo chi bất thường >> cách tính độ tăng bước sóng khi truyền từ môi trường này sang môi trường khác >> gấp đôi tờ giấy lại|NONE
+11-0445|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Tom sẽ đi chụp MRI vào thứ hai. >> có ai báo gì không|NONE
+11-0446|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật báo chi bất thường >> Anh ấy đã kể một câu chuyện rất buồn cười. >> báo thức 9h30|REMINDER_ADD time=09:30
+11-0447|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật báo chi bất thường >> Chúng tôi thì khác. >> mua báo 30 ngàn|EXPENSE_ADD amount=30000
+11-0448|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|bật báo chi bất thường >> bạn chạy chậm thế >> lương tháng này gấp đôi|ASK
+11-0449|Cài đặt|tự soạn + tatoeba|mở|không dấu|chi nhiều quá thì cảnh báo mình >> Tom đã bật đèn lên. >> gap doi moi bao|UNUSUAL_SET percent=200
+11-0450|Cài đặt|tự soạn + tatoeba|cất riêng|chuẩn|chi nhiều quá thì cảnh báo mình >> Chúng tôi muốn đi tiếp. >> chênh trên 75 ngàn mới báo|UNUSUAL_SET min_amount=75000
+11-0451|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> khoản nào vậy|UNUSUAL_EXPLAIN category=sức khỏe
+11-0452|Vừa được báo|tự soạn|cất riêng|không dấu|~báo con cái tháng này gấp đôi mọi tháng >> sao lai the|UNUSUAL_EXPLAIN category=con cái
+11-0453|Vừa được báo|tự soạn|mở|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> cho xem từng khoản|REPORT_CATEGORY category=đi lại detail=true
+11-0454|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> à có đám cưới Minh|UNUSUAL_NOTE category=cà phê
+11-0455|Vừa được báo|tự soạn|mở|không dấu|~báo làm đẹp tháng này gấp đôi mọi tháng >> binh thuong ma, bo qua|UNUSUAL_IGNORE category=làm đẹp
+11-0456|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=giải trí
+11-0457|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa tháng này gấp đôi mọi tháng >> so với tháng trước thế nào|REPORT_COMPARE category=nhà cửa with=last_month
+11-0458|Vừa được báo|tự soạn|mở|không dấu|~báo con cái tháng này gấp đôi mọi tháng >> so voi cung ky nam ngoai|REPORT_COMPARE category=con cái with=last_year
+11-0459|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> đặt hạn mức 75 ngàn cho nhóm này|BUDGET_SET category=mua sắm amount=75000
+11-0460|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0461|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo quà tặng tháng này gấp đôi mọi tháng >> à khoản đó là cà phê chứ|EXPENSE_CATEGORY category=cà phê
+11-0462|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> ừ mình biết|ACK
+11-0463|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa tháng này gấp đôi mọi tháng >> còn đi lại thì sao|REPORT_COMPARE category=đi lại
+11-0464|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0465|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống tháng này gấp đôi mọi tháng >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0466|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0467|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> tuần này đã đỡ chưa|REPORT_CATEGORY category=quà tặng range=week
+11-0468|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> gấp rưỡi mới báo|UNUSUAL_SET percent=150
+11-0469|Cài đặt|tự soạn|cất riêng|chuẩn|thấy tháng nào mình xài quá tay thì nói >> chênh trên 180k mới báo|UNUSUAL_SET min_amount=180000
+11-0470|Cài đặt|tự soạn|mở|không dấu|chi nhiều quá thì cảnh báo mình >> so voi 6 thang gan nhat|UNUSUAL_SET months=6
+11-0471|Cài đặt|tự soạn|mở|viết tắt|chi nhiều quá thì cảnh báo mình >> trừ tiền nhà vs học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0472|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> chỉ theo dõi quà tặng thôi|UNUSUAL_SET category=quà tặng
+11-0473|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> thêm cả làm đẹp|UNUSUAL_SET category_add=làm đẹp
+11-0474|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0475|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0476|Cài đặt|tự soạn|mở|không dấu|chi nhiều quá thì cảnh báo mình >> tat di|UNUSUAL_OFF
+11-0477|Cài đặt|tự soạn|cất riêng|viết tắt|chi nhiều quá thì cảnh báo mình >> đang bật ko|UNUSUAL_STATUS
+11-0478|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0479|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> mỗi tháng báo một lần thôi|UNUSUAL_SET once=true
+11-0480|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> gấp ba mới báo >> thôi gấp đôi đi|UNUSUAL_SET percent=200
+11-0481|Hỏi so sánh|tự soạn|cất riêng|viết tắt|so chi tháng này với tháng trước >> so vs thg trước thì sao|REPORT_COMPARE with=last_month
+11-0482|Hỏi so sánh|tự soạn|cất riêng|chuẩn|so chi tháng này với tháng trước >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0483|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0484|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0485|Hỏi so sánh|tự soạn|cất riêng|chuẩn|so chi tháng này với tháng trước >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0486|Hỏi so sánh|tự soạn|mở|thêm từ đệm|so chi tháng này với tháng trước >> à tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0487|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> còn nhà cửa|REPORT_CATEGORY category=nhà cửa
+11-0488|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> vẽ biểu đồ xem|REPORT_CHART
+11-0489|Hỏi so sánh|tự soạn|mở|viết tắt|so chi tháng này với tháng trước >> có j bất thường ko|UNUSUAL_QUERY
+11-0490|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0491|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0492|Hỏi so sánh|tự soạn|mở|không dấu|so chi tháng này với tháng trước >> vay la nhieu hay it|REPORT_COMPARE
+11-0493|Dễ nhầm|tự soạn|mở|viết tắt|bật báo chi bất thường >> hnay trời lạnh bất thường|NONE
+11-0494|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> Yến dạo này lạ lắm|NONE
+11-0495|Dễ nhầm|tự soạn|cất riêng|không dấu|bật báo chi bất thường >> mua 450k tien ca phe|EXPENSE_ADD amount=450000
+11-0496|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> gấp đôi tờ giấy lại|NONE
+11-0497|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> có ai báo gì không|NONE
+11-0498|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> báo thức 5h chiều|REMINDER_ADD time=17:00
+11-0499|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> mua báo 65k|EXPENSE_ADD amount=65000
+11-0500|Dễ nhầm|tự soạn|cất riêng|viết tắt|bật báo chi bất thường >> lương thg này gấp đôi|ASK
+11-0501|Vừa được báo|tự soạn|mở|chuẩn|~báo chi đi lại tăng bất thường >> khoản nào vậy|UNUSUAL_EXPLAIN category=đi lại
+11-0502|Vừa được báo|tự soạn|cất riêng|không dấu|~báo chi cà phê tăng bất thường >> sao lai the|UNUSUAL_EXPLAIN category=cà phê
+11-0503|Vừa được báo|tự soạn|mở|chuẩn|~báo chi quà tặng tăng bất thường >> cho xem từng khoản|REPORT_CATEGORY category=quà tặng detail=true
+11-0504|Vừa được báo|tự soạn|mở|chuẩn|~báo chi đi lại tăng bất thường >> à có đám cưới Minh|UNUSUAL_NOTE category=đi lại
+11-0505|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi mua sắm tăng bất thường >> bình thường mà, bỏ qua nhá|UNUSUAL_IGNORE category=mua sắm
+11-0506|Vừa được báo|tự soạn|mở|chuẩn|~báo chi giải trí tăng bất thường >> đừng báo nhóm này nữa|UNUSUAL_OFF category=giải trí
+11-0507|Vừa được báo|tự soạn|mở|chuẩn|~báo chi mua sắm tăng bất thường >> so với tháng trước thế nào|REPORT_COMPARE category=mua sắm with=last_month
+11-0508|Vừa được báo|tự soạn|mở|chuẩn|~báo chi con cái tăng bất thường >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=con cái with=last_year
+11-0509|Vừa được báo|tự soạn|mở|không dấu|~báo chi mua sắm tăng bất thường >> dat han muc 60 nghin cho nhom nay|BUDGET_SET category=mua sắm amount=60000
+11-0510|Vừa được báo|tự soạn|mở|không dấu|~báo chi mua sắm tăng bất thường >> khoan lon nhat ghi sai roi|ASK action=EXPENSE_EDIT
+11-0511|Vừa được báo|tự soạn|mở|chuẩn|~báo chi đi lại tăng bất thường >> khoản đó là giải trí chứ|EXPENSE_CATEGORY category=giải trí
+11-0512|Vừa được báo|tự soạn|mở|chuẩn|~báo chi giải trí tăng bất thường >> ừ mình biết|ACK
+11-0513|Vừa được báo|tự soạn|mở|chuẩn|~báo chi đi lại tăng bất thường >> còn cà phê thì sao|REPORT_COMPARE category=cà phê
+11-0514|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo chi giải trí tăng bất thường >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0515|Vừa được báo|tự soạn|mở|chuẩn|~báo chi quà tặng tăng bất thường >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0516|Vừa được báo|tự soạn|mở|chuẩn|~báo chi sức khỏe tăng bất thường >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0517|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi giải trí tăng bất thường >> ờ tuần này đã đỡ chưa|REPORT_CATEGORY category=giải trí range=week
+11-0518|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> gấp đôi mới báo|UNUSUAL_SET percent=200
+11-0519|Cài đặt|tự soạn|cất riêng|không dấu|báo mình khi chi nhiều bất thường >> chenh tren 3tr5 moi bao|UNUSUAL_SET min_amount=3500000
+11-0520|Cài đặt|tự soạn|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> so voi 6 thang gan nhat|UNUSUAL_SET months=6
+11-0521|Cài đặt|tự soạn|mở|viết tắt|thấy tháng nào mình xài quá tay thì nói >> trừ tiền nhà vs học phí ra|UNUSUAL_SET exclude=nhà,học phí
+11-0522|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> chỉ theo dõi làm đẹp thôi|UNUSUAL_SET category=làm đẹp
+11-0523|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> thêm cả nhà cửa|UNUSUAL_SET category_add=nhà cửa
+11-0524|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0525|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0526|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> tắt đi|UNUSUAL_OFF
+11-0527|Cài đặt|tự soạn|cất riêng|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> ừm đang bật không|UNUSUAL_STATUS
+11-0528|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0529|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> mỗi tháng báo một lần thôi|UNUSUAL_SET once=true
+11-0530|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> gấp rưỡi mới báo >> thôi hơn 30% đi|UNUSUAL_SET percent=130
+11-0531|Hỏi so sánh|tự soạn|cất riêng|không dấu|ăn uống tháng này bao nhiêu >> so voi thang truoc thi sao|REPORT_COMPARE with=last_month
+11-0532|Hỏi so sánh|tự soạn|cất riêng|chuẩn|giải trí tháng này bao nhiêu >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0533|Hỏi so sánh|tự soạn|mở|không dấu|mua sắm tháng này bao nhiêu >> nhom nao giam|REPORT_COMPARE field=top_decrease
+11-0534|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0535|Hỏi so sánh|tự soạn|cất riêng|chuẩn|giải trí tháng này bao nhiêu >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0536|Hỏi so sánh|tự soạn|mở|chuẩn|mua sắm tháng này bao nhiêu >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0537|Hỏi so sánh|tự soạn|mở|không dấu|con cái tháng này bao nhiêu >> con suc khoe|REPORT_CATEGORY category=sức khỏe
+11-0538|Hỏi so sánh|tự soạn|mở|chuẩn|mua sắm tháng này bao nhiêu >> vẽ biểu đồ xem|REPORT_CHART
+11-0539|Hỏi so sánh|tự soạn|mở|không dấu|quà tặng tháng này bao nhiêu >> co gi bat thuong khong|UNUSUAL_QUERY
+11-0540|Hỏi so sánh|tự soạn|mở|chuẩn|đi lại tháng này bao nhiêu >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0541|Hỏi so sánh|tự soạn|mở|không dấu|cà phê tháng này bao nhiêu >> bo khoan mua xe ra roi so lai|REPORT_COMPARE exclude=mua xe
+11-0542|Hỏi so sánh|tự soạn|mở|không dấu|đi lại tháng này bao nhiêu >> vay la nhieu hay it|REPORT_COMPARE
+11-0543|Dễ nhầm|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> hôm nay trời lạnh bất thường|NONE
+11-0544|Dễ nhầm|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> Hạnh dạo này lạ lắm|NONE
+11-0545|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> mua 90k tiền cà phê|EXPENSE_ADD amount=90000
+11-0546|Dễ nhầm|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0547|Dễ nhầm|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> có ai báo gì không|NONE
+11-0548|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> báo thức 19h45|REMINDER_ADD time=19:45
+11-0549|Dễ nhầm|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> mua báo 70k|EXPENSE_ADD amount=70000
+11-0550|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> lương tháng này gấp đôi|ASK
+11-0551|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái vượt trung bình ba tháng >> khoản nào vậy|UNUSUAL_EXPLAIN category=con cái
+11-0552|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo làm đẹp vượt trung bình ba tháng >> sao lại thế|UNUSUAL_EXPLAIN category=làm đẹp
+11-0553|Vừa được báo|tự soạn|mở|không dấu|~báo đi lại vượt trung bình ba tháng >> cho xem tung khoan|REPORT_CATEGORY category=đi lại detail=true
+11-0554|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống vượt trung bình ba tháng >> à có đám cưới Thảo|UNUSUAL_NOTE category=ăn uống
+11-0555|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí vượt trung bình ba tháng >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=giải trí
+11-0556|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái vượt trung bình ba tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=con cái
+11-0557|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê vượt trung bình ba tháng >> so với tháng trước thế nào|REPORT_COMPARE category=cà phê with=last_month
+11-0558|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái vượt trung bình ba tháng >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=con cái with=last_year
+11-0559|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> đặt hạn mức 90k cho nhóm này|BUDGET_SET category=mua sắm amount=90000
+11-0560|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0561|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng vượt trung bình ba tháng >> khoản đó là con cái chứ|EXPENSE_CATEGORY category=con cái
+11-0562|Vừa được báo|tự soạn|mở|viết tắt|~báo giải trí vượt trung bình ba tháng >> ừ mk biết|ACK
+11-0563|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa vượt trung bình ba tháng >> còn sức khỏe thì sao|REPORT_COMPARE category=sức khỏe
+11-0564|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo mua sắm vượt trung bình ba tháng >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0565|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo đi lại vượt trung bình ba tháng >> khoản nào vậy >> cái đó là tiền chung nhá|EXPENSE_EXCLUDE
+11-0566|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống vượt trung bình ba tháng >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0567|Vừa được báo|tự soạn|mở|không dấu|~báo nhà cửa vượt trung bình ba tháng >> tuan nay da do chua|REPORT_CATEGORY category=nhà cửa range=week
+11-0568|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> gấp ba mới báo|UNUSUAL_SET percent=300
+11-0569|Cài đặt|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> chênh trên 500k mới báo|UNUSUAL_SET min_amount=500000
+11-0570|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> so voi 6 thang gan nhat|UNUSUAL_SET months=6
+11-0571|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> tru tien nha voi hoc phi ra|UNUSUAL_SET exclude=nhà,học phí
+11-0572|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> chi theo doi mua sam thoi|UNUSUAL_SET category=mua sắm
+11-0573|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> thêm cả quà tặng|UNUSUAL_SET category_add=quà tặng
+11-0574|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0575|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> gộp vào tổng kết tuần|UNUSUAL_SET when=weekly
+11-0576|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> tat di|UNUSUAL_OFF
+11-0577|Cài đặt|tự soạn|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> đang bật không|UNUSUAL_STATUS
+11-0578|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> moi dung bot co mot thang thi sao|UNUSUAL_HELP topic=history
+11-0579|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> moi thang bao mot lan thoi|UNUSUAL_SET once=true
+11-0580|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> hơn 30% mới báo >> thoi gap ruoi di|UNUSUAL_SET percent=150
+11-0581|Hỏi so sánh|tự soạn|cất riêng|không dấu|tháng này làm đẹp tốn không >> so voi thang truoc thi sao|REPORT_COMPARE with=last_month
+11-0582|Hỏi so sánh|tự soạn|cất riêng|thêm từ đệm|tháng này ăn uống tốn không >> này nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0583|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này cà phê tốn không >> à nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0584|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này cà phê tốn không >> trung bình mỗi thg bn|REPORT_AVERAGE range=month
+11-0585|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này đi lại tốn không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0586|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này con cái tốn không >> ừm tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0587|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này nhà cửa tốn không >> còn đi lại|REPORT_CATEGORY category=đi lại
+11-0588|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này nhà cửa tốn không >> vẽ biểu đồ xem|REPORT_CHART
+11-0589|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này đi lại tốn không >> có gì bất thường không|UNUSUAL_QUERY
+11-0590|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này quà tặng tốn không >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0591|Hỏi so sánh|tự soạn|mở|không dấu|tháng này đi lại tốn không >> bo khoan mua xe ra roi so lai|REPORT_COMPARE exclude=mua xe
+11-0592|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này ăn uống tốn không >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0593|Dễ nhầm|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> hôm nay trời lạnh bất thường|NONE
+11-0594|Dễ nhầm|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> Linh dạo này lạ lắm|NONE
+11-0595|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> mua 250.000đ tiền mua sắm|EXPENSE_ADD amount=250000
+11-0596|Dễ nhầm|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0597|Dễ nhầm|tự soạn|mở|viết tắt|~báo con cái tháng này gấp đôi mọi tháng >> có ai báo j ko|NONE
+11-0598|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> báo thức 15h|REMINDER_ADD time=15:00
+11-0599|Dễ nhầm|tự soạn|mở|không dấu|bật báo chi bất thường >> mua bao 35k|EXPENSE_ADD amount=35000
+11-0600|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> lương tháng này gấp đôi|ASK
+11-0601|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> khoản nào vậy|UNUSUAL_EXPLAIN category=con cái
+11-0602|Vừa được báo|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> sao lại thế|UNUSUAL_EXPLAIN category=sức khỏe
+11-0603|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> cho xem tung khoan|REPORT_CATEGORY category=giải trí detail=true
+11-0604|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> à có đám cưới Phong|UNUSUAL_NOTE category=con cái
+11-0605|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> binh thuong ma, bo qua|UNUSUAL_IGNORE category=giải trí
+11-0606|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> dung bao nhom nay nua|UNUSUAL_OFF category=giải trí
+11-0607|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> so với tháng trước thế nào|REPORT_COMPARE category=đi lại with=last_month
+11-0608|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> ừm so với cùng kỳ năm ngoái|REPORT_COMPARE category=con cái with=last_year
+11-0609|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> đặt hạn mức 120k cho nhóm này|BUDGET_SET category=đi lại amount=120000
+11-0610|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0611|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> khoan do la di lai chu|EXPENSE_CATEGORY category=đi lại
+11-0612|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> ừ mình biết|ACK
+11-0613|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> còn mua sắm thì sao|REPORT_COMPARE category=mua sắm
+11-0614|Vừa được báo|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0615|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> khoản nào vậy >> cai do la tien chung|EXPENSE_EXCLUDE
+11-0616|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0617|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> tuần này đã đỡ chưa|REPORT_CATEGORY category=sức khỏe range=week
+11-0618|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> gấp rưỡi mới báo|UNUSUAL_SET percent=150
+11-0619|Cài đặt|tự soạn|cất riêng|thêm từ đệm|chi nhiều quá thì cảnh báo mình >> chênh trên 75 ngàn mới báo nhe|UNUSUAL_SET min_amount=75000
+11-0620|Cài đặt|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ê so với 6 tháng gần nhất|UNUSUAL_SET months=6
+11-0621|Cài đặt|tự soạn|mở|không dấu|bật báo chi bất thường >> tru tien nha voi hoc phi ra|UNUSUAL_SET exclude=nhà,học phí
+11-0622|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> chỉ theo dõi cà phê thôi|UNUSUAL_SET category=cà phê
+11-0623|Cài đặt|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> thêm cả mua sắm nghen|UNUSUAL_SET category_add=mua sắm
+11-0624|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> báo ngay chứ đừng đợi cuối tuần|UNUSUAL_SET when=immediately
+11-0625|Cài đặt|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> gộp vào tổng kết tuần nha|UNUSUAL_SET when=weekly
+11-0626|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> tắt đi|UNUSUAL_OFF
+11-0627|Cài đặt|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> đang bật không|UNUSUAL_STATUS
+11-0628|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> mới dùng bot có một tháng thì sao|UNUSUAL_HELP topic=history
+11-0629|Cài đặt|tự soạn|mở|viết tắt|bật báo chi bất thường >> mỗi thg báo một lần thôi|UNUSUAL_SET once=true
+11-0630|Cài đặt|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> gấp rưỡi mới báo nha >> thoi gap doi di|UNUSUAL_SET percent=200
+11-0631|Hỏi so sánh|tự soạn|cất riêng|chuẩn|dạo này mình tiêu có nhiều không >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0632|Hỏi so sánh|tự soạn|cất riêng|chuẩn|dạo này mình tiêu có nhiều không >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0633|Hỏi so sánh|tự soạn|mở|không dấu|dạo này mình tiêu có nhiều không >> nhom nao giam|REPORT_COMPARE field=top_decrease
+11-0634|Hỏi so sánh|tự soạn|mở|thêm từ đệm|dạo này mình tiêu có nhiều không >> bot ơi trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0635|Hỏi so sánh|tự soạn|cất riêng|chuẩn|dạo này mình tiêu có nhiều không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0636|Hỏi so sánh|tự soạn|mở|không dấu|dạo này mình tiêu có nhiều không >> thang nao ton nhat nam nay|REPORT_LARGEST by=month
+11-0637|Hỏi so sánh|tự soạn|mở|chuẩn|dạo này mình tiêu có nhiều không >> còn cà phê|REPORT_CATEGORY category=cà phê
+11-0638|Hỏi so sánh|tự soạn|mở|chuẩn|dạo này mình tiêu có nhiều không >> vẽ biểu đồ xem|REPORT_CHART
+11-0639|Hỏi so sánh|tự soạn|mở|thêm từ đệm|dạo này mình tiêu có nhiều không >> bot ơi có gì bất thường không|UNUSUAL_QUERY
+11-0640|Hỏi so sánh|tự soạn|mở|không dấu|dạo này mình tiêu có nhiều không >> tinh theo tuan di|REPORT_COMPARE by=week
+11-0641|Hỏi so sánh|tự soạn|mở|thêm từ đệm|dạo này mình tiêu có nhiều không >> ờ bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0642|Hỏi so sánh|tự soạn|mở|chuẩn|dạo này mình tiêu có nhiều không >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0643|Dễ nhầm|tự soạn|mở|chuẩn|~báo ăn uống tháng này gấp đôi mọi tháng >> hôm nay trời lạnh bất thường|NONE
+11-0644|Dễ nhầm|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> Mai dạo này lạ lắm|NONE
+11-0645|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> mua 60 nghìn tiền ăn uống|EXPENSE_ADD amount=60000
+11-0646|Dễ nhầm|tự soạn|mở|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0647|Dễ nhầm|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> có ai báo gì không|NONE
+11-0648|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> báo thức 8h sáng|REMINDER_ADD time=08:00
+11-0649|Dễ nhầm|tự soạn|mở|thêm từ đệm|~báo giải trí tháng này gấp đôi mọi tháng >> mua báo 30 ngàn nhe|EXPENSE_ADD amount=30000
+11-0650|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> lương tháng này gấp đôi|ASK
+11-0651|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> khoản nào vậy|UNUSUAL_EXPLAIN category=cà phê
+11-0652|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> sao lại thế|UNUSUAL_EXPLAIN category=giải trí
+11-0653|Vừa được báo|tự soạn|mở|không dấu|~báo làm đẹp tháng này gấp đôi mọi tháng >> cho xem tung khoan|REPORT_CATEGORY category=làm đẹp detail=true
+11-0654|Vừa được báo|tự soạn|mở|không dấu|~báo mua sắm tháng này gấp đôi mọi tháng >> a co dam cuoi Mai|UNUSUAL_NOTE category=mua sắm
+11-0655|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=mua sắm
+11-0656|Vừa được báo|tự soạn|mở|không dấu|~báo mua sắm tháng này gấp đôi mọi tháng >> dung bao nhom nay nua|UNUSUAL_OFF category=mua sắm
+11-0657|Vừa được báo|tự soạn|mở|không dấu|~báo cà phê tháng này gấp đôi mọi tháng >> so voi thang truoc the nao|REPORT_COMPARE category=cà phê with=last_month
+11-0658|Vừa được báo|tự soạn|mở|không dấu|~báo ăn uống tháng này gấp đôi mọi tháng >> so voi cung ky nam ngoai|REPORT_COMPARE category=ăn uống with=last_year
+11-0659|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> đặt hạn mức 15k cho nhóm này|BUDGET_SET category=quà tặng amount=15000
+11-0660|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0661|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo con cái tháng này gấp đôi mọi tháng >> khoản đó là ăn uống chứ nhá|EXPENSE_CATEGORY category=ăn uống
+11-0662|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> ừ mình biết|ACK
+11-0663|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> còn làm đẹp thì sao|REPORT_COMPARE category=làm đẹp
+11-0664|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|~báo đi lại tháng này gấp đôi mọi tháng >> khoản nào vậy >> à xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0665|Vừa được báo|tự soạn|mở|không dấu|~báo cà phê tháng này gấp đôi mọi tháng >> khoan nao vay >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0666|Vừa được báo|tự soạn|mở|không dấu|~báo đi lại tháng này gấp đôi mọi tháng >> thang sau nhac minh tiet kiem nhom nay|REMINDER_ADD
+11-0667|Vừa được báo|tự soạn|mở|không dấu|~báo cà phê tháng này gấp đôi mọi tháng >> tuan nay da do chua|REPORT_CATEGORY category=cà phê range=week
+11-0668|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> gấp ba mới báo|UNUSUAL_SET percent=300
+11-0669|Cài đặt|tự soạn|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> chênh trên 15k mới báo|UNUSUAL_SET min_amount=15000
+11-0670|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> chỉ theo dõi con cái thôi|UNUSUAL_SET category=con cái
+11-0671|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> thêm cả sức khỏe|UNUSUAL_SET category_add=sức khỏe
+11-0672|Cài đặt|tự soạn|mở|không dấu|chi nhiều quá thì cảnh báo mình >> gấp ba mới báo >> thoi hon 30% di|UNUSUAL_SET percent=130
+11-0673|Hỏi so sánh|tự soạn|cất riêng|chuẩn|giải trí tháng này bao nhiêu >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0674|Hỏi so sánh|tự soạn|cất riêng|thêm từ đệm|đi lại tháng này bao nhiêu >> ờ nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0675|Hỏi so sánh|tự soạn|mở|không dấu|sức khỏe tháng này bao nhiêu >> nhom nao giam|REPORT_COMPARE field=top_decrease
+11-0676|Hỏi so sánh|tự soạn|mở|chuẩn|giải trí tháng này bao nhiêu >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0677|Hỏi so sánh|tự soạn|cất riêng|thêm từ đệm|mua sắm tháng này bao nhiêu >> ờ ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0678|Hỏi so sánh|tự soạn|mở|thêm từ đệm|ăn uống tháng này bao nhiêu >> này tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0679|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> còn sức khỏe|REPORT_CATEGORY category=sức khỏe
+11-0680|Hỏi so sánh|tự soạn|mở|chuẩn|đi lại tháng này bao nhiêu >> vẽ biểu đồ xem|REPORT_CHART
+11-0681|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> có gì bất thường không|UNUSUAL_QUERY
+11-0682|Hỏi so sánh|tự soạn|mở|không dấu|ăn uống tháng này bao nhiêu >> tinh theo tuan di|REPORT_COMPARE by=week
+11-0683|Hỏi so sánh|tự soạn|mở|thêm từ đệm|ăn uống tháng này bao nhiêu >> ừm bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0684|Hỏi so sánh|tự soạn|mở|chuẩn|con cái tháng này bao nhiêu >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0685|Dễ nhầm|tự soạn|mở|viết tắt|~báo cà phê tháng này gấp đôi mọi tháng >> hnay trời lạnh bất thường|NONE
+11-0686|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> Hoa dạo này lạ lắm|NONE
+11-0687|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> mua 60 nghìn tiền làm đẹp|EXPENSE_ADD amount=60000
+11-0688|Dễ nhầm|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0689|Dễ nhầm|tự soạn|mở|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> có ai báo gì không|NONE
+11-0690|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> báo thức 10 giờ kém 15|REMINDER_ADD time=09:45
+11-0691|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> mua báo 70k|EXPENSE_ADD amount=70000
+11-0692|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|~báo quà tặng tháng này gấp đôi mọi tháng >> này lương tháng này gấp đôi|ASK
+11-0693|Vừa được báo|tự soạn|mở|không dấu|~báo giải trí vượt trung bình ba tháng >> khoan nao vay|UNUSUAL_EXPLAIN category=giải trí
+11-0694|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo chi ăn uống tăng bất thường >> sao lại thế|UNUSUAL_EXPLAIN category=ăn uống
+11-0695|Vừa được báo|tự soạn|mở|chuẩn|~báo chi mua sắm tăng bất thường >> cho xem từng khoản|REPORT_CATEGORY category=mua sắm detail=true
+11-0696|Vừa được báo|tự soạn|mở|chuẩn|~báo chi giải trí tăng bất thường >> à có đám cưới Nam|UNUSUAL_NOTE category=giải trí
+11-0697|Vừa được báo|tự soạn|mở|không dấu|~báo chi quà tặng tăng bất thường >> binh thuong ma, bo qua|UNUSUAL_IGNORE category=quà tặng
+11-0698|Vừa được báo|tự soạn|mở|chuẩn|~báo chi sức khỏe tăng bất thường >> đừng báo nhóm này nữa|UNUSUAL_OFF category=sức khỏe
+11-0699|Vừa được báo|tự soạn|mở|chuẩn|~báo chi làm đẹp tăng bất thường >> so với tháng trước thế nào|REPORT_COMPARE category=làm đẹp with=last_month
+11-0700|Vừa được báo|tự soạn|mở|chuẩn|~báo chi nhà cửa tăng bất thường >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=nhà cửa with=last_year
+11-0701|Vừa được báo|tự soạn|mở|không dấu|~báo chi nhà cửa tăng bất thường >> dat han muc 60 nghin cho nhom nay|BUDGET_SET category=nhà cửa amount=60000
+11-0702|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo làm đẹp vượt trung bình ba tháng >> ừm khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0703|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi quà tặng tăng bất thường >> khoản đó là cà phê chứ nghen|EXPENSE_CATEGORY category=cà phê
+11-0704|Vừa được báo|tự soạn|mở|chuẩn|~báo chi cà phê tăng bất thường >> ừ mình biết|ACK
+11-0705|Vừa được báo|tự soạn|mở|chuẩn|~báo chi sức khỏe tăng bất thường >> còn ăn uống thì sao|REPORT_COMPARE category=ăn uống
+11-0706|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo chi mua sắm tăng bất thường >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0707|Vừa được báo|tự soạn|mở|chuẩn|~báo chi sức khỏe tăng bất thường >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0708|Vừa được báo|tự soạn|mở|không dấu|~báo chi mua sắm tăng bất thường >> thang sau nhac minh tiet kiem nhom nay|REMINDER_ADD
+11-0709|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo giải trí vượt trung bình ba tháng >> à tuần này đã đỡ chưa|REPORT_CATEGORY category=giải trí range=week
+11-0710|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> gấp ba mới báo|UNUSUAL_SET percent=300
+11-0711|Cài đặt|tự soạn|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> chênh trên 2 triệu mới báo|UNUSUAL_SET min_amount=2000000
+11-0712|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> chỉ theo dõi nhà cửa thôi|UNUSUAL_SET category=nhà cửa
+11-0713|Cài đặt|tự soạn|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> them ca an uong|UNUSUAL_SET category_add=ăn uống
+11-0714|Cài đặt|tự soạn|mở|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> gấp đôi mới báo nha >> thôi gấp ba đi|UNUSUAL_SET percent=300
+11-0715|Hỏi so sánh|tự soạn|cất riêng|chuẩn|đi lại tháng này bao nhiêu >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0716|Hỏi so sánh|tự soạn|cất riêng|không dấu|ăn uống tháng này bao nhiêu >> nhom nao tang nhieu nhat|REPORT_COMPARE field=top_increase
+11-0717|Hỏi so sánh|tự soạn|mở|chuẩn|cà phê tháng này bao nhiêu >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0718|Hỏi so sánh|tự soạn|mở|chuẩn|con cái tháng này bao nhiêu >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0719|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này ăn uống tốn không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0720|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này giải trí tốn không >> thg nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0721|Hỏi so sánh|tự soạn|mở|chuẩn|giải trí tháng này bao nhiêu >> còn ăn uống|REPORT_CATEGORY category=ăn uống
+11-0722|Hỏi so sánh|tự soạn|mở|không dấu|quà tặng tháng này bao nhiêu >> ve bieu do xem|REPORT_CHART
+11-0723|Hỏi so sánh|tự soạn|mở|không dấu|ăn uống tháng này bao nhiêu >> co gi bat thuong khong|UNUSUAL_QUERY
+11-0724|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0725|Hỏi so sánh|tự soạn|mở|chuẩn|sức khỏe tháng này bao nhiêu >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0726|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0727|Dễ nhầm|tự soạn|mở|viết tắt|~báo đi lại tháng này gấp đôi mọi tháng >> hnay trời lạnh bất thường|NONE
+11-0728|Dễ nhầm|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> Hạnh dạo này lạ lắm|NONE
+11-0729|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> mua 1tr2 tiền ăn uống|EXPENSE_ADD amount=1200000
+11-0730|Dễ nhầm|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0731|Dễ nhầm|tự soạn|mở|chuẩn|~báo ăn uống tháng này gấp đôi mọi tháng >> có ai báo gì không|NONE
+11-0732|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|~báo cà phê tháng này gấp đôi mọi tháng >> báo thức 15h nghen|REMINDER_ADD time=15:00
+11-0733|Dễ nhầm|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> mua báo 20k|EXPENSE_ADD amount=20000
+11-0734|Dễ nhầm|tự soạn|cất riêng|viết tắt|~báo mua sắm tháng này gấp đôi mọi tháng >> lương thg này gấp đôi|ASK
+11-0735|Vừa được báo|tự soạn|mở|không dấu|~báo sức khỏe vượt trung bình ba tháng >> khoan nao vay|UNUSUAL_EXPLAIN category=sức khỏe
+11-0736|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo nhà cửa vượt trung bình ba tháng >> sao lại thế|UNUSUAL_EXPLAIN category=nhà cửa
+11-0737|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống vượt trung bình ba tháng >> cho xem từng khoản|REPORT_CATEGORY category=ăn uống detail=true
+11-0738|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống vượt trung bình ba tháng >> à có đám cưới Yến|UNUSUAL_NOTE category=ăn uống
+11-0739|Vừa được báo|tự soạn|mở|không dấu|~báo đi lại vượt trung bình ba tháng >> binh thuong ma, bo qua|UNUSUAL_IGNORE category=đi lại
+11-0740|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống vượt trung bình ba tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=ăn uống
+11-0741|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> so với tháng trước thế nào|REPORT_COMPARE category=nhà cửa with=last_month
+11-0742|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê vượt trung bình ba tháng >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=cà phê with=last_year
+11-0743|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo quà tặng vượt trung bình ba tháng >> đặt hạn mức 75 ngàn cho nhóm này nhé|BUDGET_SET category=quà tặng amount=75000
+11-0744|Vừa được báo|tự soạn|mở|viết tắt|~báo quà tặng vượt trung bình ba tháng >> khoản lớn nhất ghi sai r|ASK action=EXPENSE_EDIT
+11-0745|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa vượt trung bình ba tháng >> khoản đó là mua sắm chứ|EXPENSE_CATEGORY category=mua sắm
+11-0746|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái vượt trung bình ba tháng >> ừ mình biết|ACK
+11-0747|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo con cái vượt trung bình ba tháng >> này còn nhà cửa thì sao|REPORT_COMPARE category=nhà cửa
+11-0748|Vừa được báo|tự soạn|cất riêng|không dấu|~báo đi lại vượt trung bình ba tháng >> khoan nao vay >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0749|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí vượt trung bình ba tháng >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0750|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo cà phê vượt trung bình ba tháng >> tháng sau nhắc mình tiết kiệm nhóm này nha|REMINDER_ADD
+11-0751|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe vượt trung bình ba tháng >> tuần này đã đỡ chưa|REPORT_CATEGORY category=sức khỏe range=week
+11-0752|Cài đặt|tự soạn|mở|không dấu|bật báo chi bất thường >> hon 30% moi bao|UNUSUAL_SET percent=130
+11-0753|Cài đặt|tự soạn|cất riêng|không dấu|bật báo chi bất thường >> chenh tren 1tr2 moi bao|UNUSUAL_SET min_amount=1200000
+11-0754|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> chỉ theo dõi đi lại thôi|UNUSUAL_SET category=đi lại
+11-0755|Cài đặt|tự soạn|mở|thêm từ đệm|báo mình khi chi nhiều bất thường >> ừm thêm cả sức khỏe|UNUSUAL_SET category_add=sức khỏe
+11-0756|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> gấp đôi mới báo >> thôi gấp ba đi|UNUSUAL_SET percent=300
+11-0757|Hỏi so sánh|tự soạn|cất riêng|không dấu|tháng này giải trí tốn không >> so voi thang truoc thi sao|REPORT_COMPARE with=last_month
+11-0758|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này nhà cửa tốn không >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0759|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này sức khỏe tốn không >> này nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0760|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này giải trí tốn không >> bot ơi trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0761|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này quà tặng tốn không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0762|Hỏi so sánh|tự soạn|mở|không dấu|tháng này đi lại tốn không >> thang nao ton nhat nam nay|REPORT_LARGEST by=month
+11-0763|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này ăn uống tốn không >> còn quà tặng|REPORT_CATEGORY category=quà tặng
+11-0764|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này con cái tốn không >> vẽ biểu đồ xem|REPORT_CHART
+11-0765|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này sức khỏe tốn không >> có gì bất thường không|UNUSUAL_QUERY
+11-0766|Hỏi so sánh|tự soạn|mở|thêm từ đệm|sức khỏe tháng này bao nhiêu >> à tính theo tuần đi|REPORT_COMPARE by=week
+11-0767|Hỏi so sánh|tự soạn|mở|không dấu|tháng này ăn uống tốn không >> bo khoan mua xe ra roi so lai|REPORT_COMPARE exclude=mua xe
+11-0768|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này nhà cửa tốn không >> bot ơi vậy là nhiều hay ít|REPORT_COMPARE
+11-0769|Dễ nhầm|tự soạn|mở|thêm từ đệm|~báo làm đẹp tháng này gấp đôi mọi tháng >> à hôm nay trời lạnh bất thường|NONE
+11-0770|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> Nam dạo này lạ lắm|NONE
+11-0771|Dễ nhầm|tự soạn|cất riêng|không dấu|bật báo chi bất thường >> mua 450k tien qua tang|EXPENSE_ADD amount=450000
+11-0772|Dễ nhầm|tự soạn|mở|thêm từ đệm|~báo ăn uống tháng này gấp đôi mọi tháng >> bot ơi gấp đôi tờ giấy lại|NONE
+11-0773|Dễ nhầm|tự soạn|mở|viết tắt|~báo cà phê tháng này gấp đôi mọi tháng >> có ai báo j ko|NONE
+11-0774|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> báo thức 7h|REMINDER_ADD time=07:00
+11-0775|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> mua báo 25k|EXPENSE_ADD amount=25000
+11-0776|Dễ nhầm|tự soạn|cất riêng|viết tắt|~báo con cái tháng này gấp đôi mọi tháng >> lương thg này gấp đôi|ASK
+11-0777|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> khoản nào vậy|UNUSUAL_EXPLAIN category=ăn uống
+11-0778|Vừa được báo|tự soạn|cất riêng|không dấu|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> sao lai the|UNUSUAL_EXPLAIN category=cà phê
+11-0779|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> cho xem từng khoản|REPORT_CATEGORY category=cà phê detail=true
+11-0780|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> à có đám cưới Hạnh|UNUSUAL_NOTE category=ăn uống
+11-0781|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=ăn uống
+11-0782|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> đừng báo nhóm này nữa|UNUSUAL_OFF category=làm đẹp
+11-0783|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> so với tháng trước thế nào|REPORT_COMPARE category=con cái with=last_month
+11-0784|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> ừm so với cùng kỳ năm ngoái|REPORT_COMPARE category=nhà cửa with=last_year
+11-0785|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> đặt hạn mức 60 nghìn cho nhóm này|BUDGET_SET category=con cái amount=60000
+11-0786|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> khoan lon nhat ghi sai roi|ASK action=EXPENSE_EDIT
+11-0787|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> khoản đó là sức khỏe chứ|EXPENSE_CATEGORY category=sức khỏe
+11-0788|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> ừ mình biết nghen|ACK
+11-0789|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> bot ơi còn đi lại thì sao|REPORT_COMPARE category=đi lại
+11-0790|Vừa được báo|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0791|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> khoản nào vậy >> cái đó là tiền chung nha|EXPENSE_EXCLUDE
+11-0792|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo mua sắm gấp rưỡi tháng trước >> tháng sau nhắc mình tiết kiệm nhóm này nghen|REMINDER_ADD
+11-0793|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> tuần này đã đỡ chưa|REPORT_CATEGORY category=nhà cửa range=week
+11-0794|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> hơn 30% mới báo|UNUSUAL_SET percent=130
+11-0795|Cài đặt|tự soạn|cất riêng|chuẩn|chi nhiều quá thì cảnh báo mình >> chênh trên 200 nghìn mới báo|UNUSUAL_SET min_amount=200000
+11-0796|Cài đặt|tự soạn|mở|không dấu|bật báo chi bất thường >> chi theo doi qua tang thoi|UNUSUAL_SET category=quà tặng
+11-0797|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> thêm cả đi lại|UNUSUAL_SET category_add=đi lại
+11-0798|Cài đặt|tự soạn|mở|không dấu|chi nhiều quá thì cảnh báo mình >> hơn 30% mới báo >> thoi gap ruoi di|UNUSUAL_SET percent=150
+11-0799|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này đi lại tốn không >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0800|Hỏi so sánh|tự soạn|cất riêng|chuẩn|làm đẹp tháng này bao nhiêu >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0801|Hỏi so sánh|tự soạn|mở|thêm từ đệm|ăn uống tháng này bao nhiêu >> này nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0802|Hỏi so sánh|tự soạn|mở|thêm từ đệm|quà tặng tháng này bao nhiêu >> này trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0803|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này làm đẹp tốn không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0804|Hỏi so sánh|tự soạn|mở|viết tắt|sức khỏe tháng này bao nhiêu >> thg nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0805|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> còn mua sắm|REPORT_CATEGORY category=mua sắm
+11-0806|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> vẽ biểu đồ xem|REPORT_CHART
+11-0807|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này cà phê tốn không >> à có gì bất thường không|UNUSUAL_QUERY
+11-0808|Hỏi so sánh|tự soạn|mở|chuẩn|mua sắm tháng này bao nhiêu >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0809|Hỏi so sánh|tự soạn|mở|chuẩn|đi lại tháng này bao nhiêu >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0810|Hỏi so sánh|tự soạn|mở|chuẩn|cà phê tháng này bao nhiêu >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0811|Dễ nhầm|tự soạn|mở|viết tắt|~báo nhà cửa tháng này gấp đôi mọi tháng >> hnay trời lạnh bất thường|NONE
+11-0812|Dễ nhầm|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> Dũng dạo này lạ lắm|NONE
+11-0813|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> mua 180k tiền ăn uống|EXPENSE_ADD amount=180000
+11-0814|Dễ nhầm|tự soạn|mở|chuẩn|~báo nhà cửa tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0815|Dễ nhầm|tự soạn|mở|không dấu|~báo đi lại tháng này gấp đôi mọi tháng >> co ai bao gi khong|NONE
+11-0816|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> báo thức 5h chiều|REMINDER_ADD time=17:00
+11-0817|Dễ nhầm|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> mua báo 30 ngàn|EXPENSE_ADD amount=30000
+11-0818|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> lương tháng này gấp đôi|ASK
+11-0819|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> khoản nào vậy|UNUSUAL_EXPLAIN category=con cái
+11-0820|Vừa được báo|tự soạn|cất riêng|không dấu|~báo làm đẹp tháng này gấp đôi mọi tháng >> sao lai the|UNUSUAL_EXPLAIN category=làm đẹp
+11-0821|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> cho xem từng khoản|REPORT_CATEGORY category=quà tặng detail=true
+11-0822|Vừa được báo|tự soạn|mở|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> à có đám cưới Trang|UNUSUAL_NOTE category=làm đẹp
+11-0823|Vừa được báo|tự soạn|mở|không dấu|~báo nhà cửa tháng này gấp đôi mọi tháng >> binh thuong ma, bo qua|UNUSUAL_IGNORE category=nhà cửa
+11-0824|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=sức khỏe
+11-0825|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> so với tháng trước thế nào|REPORT_COMPARE category=mua sắm with=last_month
+11-0826|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo sức khỏe gấp rưỡi tháng trước >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=sức khỏe with=last_year
+11-0827|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> đặt hạn mức 120k cho nhóm này|BUDGET_SET category=sức khỏe amount=120000
+11-0828|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi đi lại tăng bất thường >> ờ khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0829|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> khoản đó là làm đẹp chứ|EXPENSE_CATEGORY category=làm đẹp
+11-0830|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống tháng này gấp đôi mọi tháng >> ừ mình biết|ACK
+11-0831|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> còn cà phê thì sao|REPORT_COMPARE category=cà phê
+11-0832|Vừa được báo|tự soạn|cất riêng|không dấu|~báo chi sức khỏe tăng bất thường >> khoản nào vậy >> xoa cai dau|ASK action=EXPENSE_DELETE
+11-0833|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo giải trí tháng này gấp đôi mọi tháng >> ê khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0834|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo ăn uống tháng này gấp đôi mọi tháng >> ờ tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0835|Vừa được báo|tự soạn|mở|không dấu|~báo giải trí tháng này gấp đôi mọi tháng >> tuan nay da do chua|REPORT_CATEGORY category=giải trí range=week
+11-0836|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> hơn 30% mới báo|UNUSUAL_SET percent=130
+11-0837|Cài đặt|tự soạn|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> chênh trên 35k mới báo|UNUSUAL_SET min_amount=35000
+11-0838|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> chỉ theo dõi sức khỏe thôi|UNUSUAL_SET category=sức khỏe
+11-0839|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> thêm cả nhà cửa|UNUSUAL_SET category_add=nhà cửa
+11-0840|Cài đặt|tự soạn|mở|không dấu|chi nhiều quá thì cảnh báo mình >> gap ba moi bao >> thôi gấp rưỡi đi|UNUSUAL_SET percent=150
+11-0841|Hỏi so sánh|tự soạn|cất riêng|chuẩn|sức khỏe tháng này bao nhiêu >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0842|Hỏi so sánh|tự soạn|cất riêng|thêm từ đệm|sức khỏe tháng này bao nhiêu >> ừm nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0843|Hỏi so sánh|tự soạn|mở|thêm từ đệm|quà tặng tháng này bao nhiêu >> à nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0844|Hỏi so sánh|tự soạn|mở|không dấu|tháng này ăn uống tốn không >> trung binh moi thang bao nhieu|REPORT_AVERAGE range=month
+11-0845|Hỏi so sánh|tự soạn|cất riêng|chuẩn|sức khỏe tháng này bao nhiêu >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0846|Hỏi so sánh|tự soạn|mở|viết tắt|cà phê tháng này bao nhiêu >> thg nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0847|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> còn cà phê|REPORT_CATEGORY category=cà phê
+11-0848|Hỏi so sánh|tự soạn|mở|thêm từ đệm|con cái tháng này bao nhiêu >> ê vẽ biểu đồ xem|REPORT_CHART
+11-0849|Hỏi so sánh|tự soạn|mở|không dấu|cà phê tháng này bao nhiêu >> co gi bat thuong khong|UNUSUAL_QUERY
+11-0850|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này làm đẹp tốn không >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0851|Hỏi so sánh|tự soạn|mở|chuẩn|quà tặng tháng này bao nhiêu >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0852|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này cà phê tốn không >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0853|Dễ nhầm|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> hôm nay trời lạnh bất thường|NONE
+11-0854|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> Mai dạo này lạ lắm|NONE
+11-0855|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> mua 90k tiền mua sắm|EXPENSE_ADD amount=90000
+11-0856|Dễ nhầm|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0857|Dễ nhầm|tự soạn|mở|không dấu|~báo nhà cửa tháng này gấp đôi mọi tháng >> co ai bao gi khong|NONE
+11-0858|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> báo thức 8h tối|REMINDER_ADD time=20:00
+11-0859|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> mua báo 45 nghìn|EXPENSE_ADD amount=45000
+11-0860|Dễ nhầm|tự soạn|cất riêng|viết tắt|~báo ăn uống tháng này gấp đôi mọi tháng >> lương thg này gấp đôi|ASK
+11-0861|Vừa được báo|tự soạn|mở|không dấu|~báo chi quà tặng tăng bất thường >> khoan nao vay|UNUSUAL_EXPLAIN category=quà tặng
+11-0862|Vừa được báo|tự soạn|cất riêng|không dấu|~báo chi đi lại tăng bất thường >> sao lai the|UNUSUAL_EXPLAIN category=đi lại
+11-0863|Vừa được báo|tự soạn|mở|chuẩn|~báo chi con cái tăng bất thường >> cho xem từng khoản|REPORT_CATEGORY category=con cái detail=true
+11-0864|Vừa được báo|tự soạn|mở|chuẩn|~báo chi mua sắm tăng bất thường >> à có đám cưới Tuấn|UNUSUAL_NOTE category=mua sắm
+11-0865|Vừa được báo|tự soạn|mở|chuẩn|~báo chi cà phê tăng bất thường >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=cà phê
+11-0866|Vừa được báo|tự soạn|mở|chuẩn|~báo chi đi lại tăng bất thường >> đừng báo nhóm này nữa|UNUSUAL_OFF category=đi lại
+11-0867|Vừa được báo|tự soạn|mở|viết tắt|~báo chi giải trí tăng bất thường >> so vs thg trước thế nào|REPORT_COMPARE category=giải trí with=last_month
+11-0868|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi sức khỏe tăng bất thường >> bot ơi so với cùng kỳ năm ngoái|REPORT_COMPARE category=sức khỏe with=last_year
+11-0869|Vừa được báo|tự soạn|mở|chuẩn|~báo chi quà tặng tăng bất thường >> đặt hạn mức 35k cho nhóm này|BUDGET_SET category=quà tặng amount=35000
+11-0870|Vừa được báo|tự soạn|mở|viết tắt|~báo chi ăn uống tăng bất thường >> khoản lớn nhất ghi sai r|ASK action=EXPENSE_EDIT
+11-0871|Vừa được báo|tự soạn|mở|chuẩn|~báo chi giải trí tăng bất thường >> khoản đó là con cái chứ|EXPENSE_CATEGORY category=con cái
+11-0872|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi đi lại tăng bất thường >> ừ mình biết nha|ACK
+11-0873|Vừa được báo|tự soạn|mở|chuẩn|~báo chi đi lại tăng bất thường >> còn giải trí thì sao|REPORT_COMPARE category=giải trí
+11-0874|Vừa được báo|tự soạn|cất riêng|không dấu|~báo chi làm đẹp tăng bất thường >> khoan nao vay >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0875|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo nhà cửa vượt trung bình ba tháng >> khoản nào vậy >> à cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0876|Vừa được báo|tự soạn|mở|không dấu|~báo chi nhà cửa tăng bất thường >> thang sau nhac minh tiet kiem nhom nay|REMINDER_ADD
+11-0877|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng vượt trung bình ba tháng >> tuần này đã đỡ chưa|REPORT_CATEGORY category=quà tặng range=week
+11-0878|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> gấp rưỡi mới báo|UNUSUAL_SET percent=150
+11-0879|Cài đặt|tự soạn|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> chênh trên 1tr2 mới báo|UNUSUAL_SET min_amount=1200000
+11-0880|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> chỉ theo dõi mua sắm thôi|UNUSUAL_SET category=mua sắm
+11-0881|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> thêm cả quà tặng|UNUSUAL_SET category_add=quà tặng
+11-0882|Cài đặt|tự soạn|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> gap doi moi bao >> thôi gấp rưỡi đi|UNUSUAL_SET percent=150
+11-0883|Hỏi so sánh|tự soạn|cất riêng|chuẩn|cà phê tháng này bao nhiêu >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0884|Hỏi so sánh|tự soạn|cất riêng|chuẩn|cà phê tháng này bao nhiêu >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0885|Hỏi so sánh|tự soạn|mở|chuẩn|đi lại tháng này bao nhiêu >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0886|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này sức khỏe tốn không >> à trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0887|Hỏi so sánh|tự soạn|cất riêng|chuẩn|nhà cửa tháng này bao nhiêu >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0888|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0889|Hỏi so sánh|tự soạn|mở|không dấu|con cái tháng này bao nhiêu >> con lam dep|REPORT_CATEGORY category=làm đẹp
+11-0890|Hỏi so sánh|tự soạn|mở|chuẩn|cà phê tháng này bao nhiêu >> vẽ biểu đồ xem|REPORT_CHART
+11-0891|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này ăn uống tốn không >> có gì bất thường không|UNUSUAL_QUERY
+11-0892|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này sức khỏe tốn không >> à tính theo tuần đi|REPORT_COMPARE by=week
+11-0893|Hỏi so sánh|tự soạn|mở|chuẩn|nhà cửa tháng này bao nhiêu >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0894|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này sức khỏe tốn không >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0895|Dễ nhầm|tự soạn|mở|viết tắt|~báo mua sắm tháng này gấp đôi mọi tháng >> hnay trời lạnh bất thường|NONE
+11-0896|Dễ nhầm|tự soạn|mở|không dấu|~báo con cái tháng này gấp đôi mọi tháng >> Phong dao nay la lam|NONE
+11-0897|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> mua 120k tiền mua sắm|EXPENSE_ADD amount=120000
+11-0898|Dễ nhầm|tự soạn|mở|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> gấp đôi tờ giấy lại|NONE
+11-0899|Dễ nhầm|tự soạn|mở|viết tắt|~báo mua sắm tháng này gấp đôi mọi tháng >> có ai báo j ko|NONE
+11-0900|Dễ nhầm|tự soạn|cất riêng|không dấu|~báo làm đẹp tháng này gấp đôi mọi tháng >> bao thuc 8h toi|REMINDER_ADD time=20:00
+11-0901|Dễ nhầm|tự soạn|mở|không dấu|~báo cà phê tháng này gấp đôi mọi tháng >> mua bao 25k|EXPENSE_ADD amount=25000
+11-0902|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo nhà cửa tháng này gấp đôi mọi tháng >> lương tháng này gấp đôi|ASK
+11-0903|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê vượt trung bình ba tháng >> khoản nào vậy|UNUSUAL_EXPLAIN category=cà phê
+11-0904|Vừa được báo|tự soạn|cất riêng|không dấu|~báo cà phê vượt trung bình ba tháng >> sao lai the|UNUSUAL_EXPLAIN category=cà phê
+11-0905|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa vượt trung bình ba tháng >> cho xem từng khoản|REPORT_CATEGORY category=nhà cửa detail=true
+11-0906|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> à có đám cưới Quân|UNUSUAL_NOTE category=mua sắm
+11-0907|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=mua sắm
+11-0908|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=mua sắm
+11-0909|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng vượt trung bình ba tháng >> so với tháng trước thế nào|REPORT_COMPARE category=quà tặng with=last_month
+11-0910|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> ê so với cùng kỳ năm ngoái|REPORT_COMPARE category=đi lại with=last_year
+11-0911|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe vượt trung bình ba tháng >> đặt hạn mức 15k cho nhóm này|BUDGET_SET category=sức khỏe amount=15000
+11-0912|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> ê khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0913|Vừa được báo|tự soạn|mở|không dấu|~báo cà phê vượt trung bình ba tháng >> khoan do la con cai chu|EXPENSE_CATEGORY category=con cái
+11-0914|Vừa được báo|tự soạn|mở|viết tắt|~báo ăn uống vượt trung bình ba tháng >> ừ mk biết|ACK
+11-0915|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo mua sắm vượt trung bình ba tháng >> ê còn cà phê thì sao|REPORT_COMPARE category=cà phê
+11-0916|Vừa được báo|tự soạn|cất riêng|không dấu|~báo cà phê vượt trung bình ba tháng >> khoan nao vay >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0917|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0918|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái vượt trung bình ba tháng >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0919|Vừa được báo|tự soạn|mở|không dấu|~báo đi lại vượt trung bình ba tháng >> tuan nay da do chua|REPORT_CATEGORY category=đi lại range=week
+11-0920|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> gấp rưỡi mới báo|UNUSUAL_SET percent=150
+11-0921|Cài đặt|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> chênh trên 450k mới báo|UNUSUAL_SET min_amount=450000
+11-0922|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> chi theo doi nha cua thoi|UNUSUAL_SET category=nhà cửa
+11-0923|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> them ca nha cua|UNUSUAL_SET category_add=nhà cửa
+11-0924|Cài đặt|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> gấp ba mới báo >> ừm thôi gấp đôi đi|UNUSUAL_SET percent=200
+11-0925|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này con cái tốn không >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-0926|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này làm đẹp tốn không >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0927|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này giải trí tốn không >> bot ơi nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0928|Hỏi so sánh|tự soạn|mở|chuẩn|làm đẹp tháng này bao nhiêu >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0929|Hỏi so sánh|tự soạn|cất riêng|không dấu|tháng này con cái tốn không >> ngay nao tieu nhieu nhat|REPORT_LARGEST by=day
+11-0930|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này cà phê tốn không >> thg nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0931|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này mua sắm tốn không >> còn đi lại|REPORT_CATEGORY category=đi lại
+11-0932|Hỏi so sánh|tự soạn|mở|không dấu|tháng này ăn uống tốn không >> ve bieu do xem|REPORT_CHART
+11-0933|Hỏi so sánh|tự soạn|mở|không dấu|tháng này con cái tốn không >> co gi bat thuong khong|UNUSUAL_QUERY
+11-0934|Hỏi so sánh|tự soạn|mở|chuẩn|cà phê tháng này bao nhiêu >> tính theo tuần đi|REPORT_COMPARE by=week
+11-0935|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này sức khỏe tốn không >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0936|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này con cái tốn không >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0937|Dễ nhầm|tự soạn|mở|chuẩn|bật báo chi bất thường >> Dũng dạo này lạ lắm|NONE
+11-0938|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> mua 75 ngàn tiền làm đẹp|EXPENSE_ADD amount=75000
+11-0939|Dễ nhầm|tự soạn|mở|không dấu|~báo mua sắm tháng này gấp đôi mọi tháng >> gap doi to giay lai|NONE
+11-0940|Dễ nhầm|tự soạn|mở|viết tắt|~báo giải trí tháng này gấp đôi mọi tháng >> có ai báo j ko|NONE
+11-0941|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> báo thức 8h tối|REMINDER_ADD time=20:00
+11-0942|Dễ nhầm|tự soạn|mở|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> mua báo 70k|EXPENSE_ADD amount=70000
+11-0943|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> lương tháng này gấp đôi|ASK
+11-0944|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> khoản nào vậy|UNUSUAL_EXPLAIN category=nhà cửa
+11-0945|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> sao lại thế|UNUSUAL_EXPLAIN category=đi lại
+11-0946|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> cho xem từng khoản|REPORT_CATEGORY category=con cái detail=true
+11-0947|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> à có đám cưới Quân|UNUSUAL_NOTE category=nhà cửa
+11-0948|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=đi lại
+11-0949|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> đừng báo nhóm này nữa|UNUSUAL_OFF category=đi lại
+11-0950|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> so với tháng trước thế nào|REPORT_COMPARE category=cà phê with=last_month
+11-0951|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> so voi cung ky nam ngoai|REPORT_COMPARE category=ăn uống with=last_year
+11-0952|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> dat han muc 250.000d cho nhom nay|BUDGET_SET category=quà tặng amount=250000
+11-0953|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo cà phê gấp rưỡi tháng trước >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0954|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo ăn uống gấp rưỡi tháng trước >> khoản đó là mua sắm chứ nha|EXPENSE_CATEGORY category=mua sắm
+11-0955|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> u minh biet|ACK
+11-0956|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> còn nhà cửa thì sao|REPORT_COMPARE category=nhà cửa
+11-0957|Vừa được báo|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0958|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0959|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0960|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo làm đẹp gấp rưỡi tháng trước >> tuần này đã đỡ chưa|REPORT_CATEGORY category=làm đẹp range=week
+11-0961|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> gấp đôi mới báo|UNUSUAL_SET percent=200
+11-0962|Cài đặt|tự soạn|cất riêng|chuẩn|chi nhiều quá thì cảnh báo mình >> chênh trên 90k mới báo|UNUSUAL_SET min_amount=90000
+11-0963|Cài đặt|tự soạn|mở|không dấu|thấy tháng nào mình xài quá tay thì nói >> chi theo doi qua tang thoi|UNUSUAL_SET category=quà tặng
+11-0964|Cài đặt|tự soạn|mở|chuẩn|bật báo chi bất thường >> thêm cả sức khỏe|UNUSUAL_SET category_add=sức khỏe
+11-0965|Cài đặt|tự soạn|mở|không dấu|bật báo chi bất thường >> gấp ba mới báo >> thoi gap ruoi di|UNUSUAL_SET percent=150
+11-0966|Hỏi so sánh|tự soạn|cất riêng|không dấu|tháng này mua sắm tốn không >> so voi thang truoc thi sao|REPORT_COMPARE with=last_month
+11-0967|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này cà phê tốn không >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-0968|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này mua sắm tốn không >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-0969|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này quà tặng tốn không >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-0970|Hỏi so sánh|tự soạn|cất riêng|chuẩn|làm đẹp tháng này bao nhiêu >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-0971|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này quà tặng tốn không >> thg nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-0972|Hỏi so sánh|tự soạn|mở|chuẩn|dạo này mình tiêu có nhiều không >> còn nhà cửa|REPORT_CATEGORY category=nhà cửa
+11-0973|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này đi lại tốn không >> vẽ biểu đồ xem|REPORT_CHART
+11-0974|Hỏi so sánh|tự soạn|mở|viết tắt|sức khỏe tháng này bao nhiêu >> có j bất thường ko|UNUSUAL_QUERY
+11-0975|Hỏi so sánh|tự soạn|mở|không dấu|quà tặng tháng này bao nhiêu >> tinh theo tuan di|REPORT_COMPARE by=week
+11-0976|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này cà phê tốn không >> này bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-0977|Hỏi so sánh|tự soạn|mở|chuẩn|ăn uống tháng này bao nhiêu >> vậy là nhiều hay ít|REPORT_COMPARE
+11-0978|Dễ nhầm|tự soạn|mở|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> Linh dạo này lạ lắm|NONE
+11-0979|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> mua 15k tiền ăn uống|EXPENSE_ADD amount=15000
+11-0980|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> báo thức 8h tối|REMINDER_ADD time=20:00
+11-0981|Dễ nhầm|tự soạn|mở|thêm từ đệm|~báo mua sắm tháng này gấp đôi mọi tháng >> ờ mua báo 25k|EXPENSE_ADD amount=25000
+11-0982|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo làm đẹp tháng này gấp đôi mọi tháng >> ờ khoản nào vậy|UNUSUAL_EXPLAIN category=làm đẹp
+11-0983|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo ăn uống vượt trung bình ba tháng >> sao lại thế|UNUSUAL_EXPLAIN category=ăn uống
+11-0984|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> cho xem từng khoản|REPORT_CATEGORY category=cà phê detail=true
+11-0985|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo con cái tháng này gấp đôi mọi tháng >> à có đám cưới Phong nha|UNUSUAL_NOTE category=con cái
+11-0986|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=giải trí
+11-0987|Vừa được báo|tự soạn|mở|chuẩn|~báo đi lại tháng này gấp đôi mọi tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=đi lại
+11-0988|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> so với tháng trước thế nào|REPORT_COMPARE category=mua sắm with=last_month
+11-0989|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe tháng này gấp đôi mọi tháng >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=sức khỏe with=last_year
+11-0990|Vừa được báo|tự soạn|mở|chuẩn|~báo quà tặng tháng này gấp đôi mọi tháng >> đặt hạn mức 180k cho nhóm này|BUDGET_SET category=quà tặng amount=180000
+11-0991|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái tháng này gấp đôi mọi tháng >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-0992|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống tháng này gấp đôi mọi tháng >> khoản đó là làm đẹp chứ|EXPENSE_CATEGORY category=làm đẹp
+11-0993|Vừa được báo|tự soạn|mở|không dấu|~báo chi sức khỏe tăng bất thường >> u minh biet|ACK
+11-0994|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo làm đẹp tháng này gấp đôi mọi tháng >> à còn mua sắm thì sao|REPORT_COMPARE category=mua sắm
+11-0995|Vừa được báo|tự soạn|cất riêng|không dấu|~báo làm đẹp vượt trung bình ba tháng >> khoan nao vay >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-0996|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo làm đẹp tháng này gấp đôi mọi tháng >> ờ khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-0997|Vừa được báo|tự soạn|mở|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-0998|Vừa được báo|tự soạn|mở|không dấu|~báo nhà cửa tháng này gấp đôi mọi tháng >> tuan nay da do chua|REPORT_CATEGORY category=nhà cửa range=week
+11-0999|Cài đặt|tự soạn|mở|không dấu|bật báo chi bất thường >> gap doi moi bao|UNUSUAL_SET percent=200
+11-1000|Cài đặt|tự soạn|cất riêng|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> ừm chênh trên 50k mới báo|UNUSUAL_SET min_amount=50000
+11-1001|Cài đặt|tự soạn|mở|không dấu|chi nhiều quá thì cảnh báo mình >> chi theo doi an uong thoi|UNUSUAL_SET category=ăn uống
+11-1002|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> thêm cả ăn uống|UNUSUAL_SET category_add=ăn uống
+11-1003|Cài đặt|tự soạn|mở|chuẩn|thấy tháng nào mình xài quá tay thì nói >> hơn 30% mới báo >> thôi gấp rưỡi đi|UNUSUAL_SET percent=150
+11-1004|Hỏi so sánh|tự soạn|cất riêng|chuẩn|con cái tháng này bao nhiêu >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-1005|Hỏi so sánh|tự soạn|cất riêng|thêm từ đệm|mua sắm tháng này bao nhiêu >> ờ nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-1006|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này đi lại tốn không >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-1007|Hỏi so sánh|tự soạn|mở|chuẩn|đi lại tháng này bao nhiêu >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-1008|Hỏi so sánh|tự soạn|cất riêng|chuẩn|con cái tháng này bao nhiêu >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-1009|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này nhà cửa tốn không >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-1010|Hỏi so sánh|tự soạn|mở|chuẩn|so chi tháng này với tháng trước >> còn quà tặng|REPORT_CATEGORY category=quà tặng
+11-1011|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này quà tặng tốn không >> ừm vẽ biểu đồ xem|REPORT_CHART
+11-1012|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này làm đẹp tốn không >> có gì bất thường không|UNUSUAL_QUERY
+11-1013|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này con cái tốn không >> tính theo tuần đi|REPORT_COMPARE by=week
+11-1014|Hỏi so sánh|tự soạn|mở|chuẩn|mua sắm tháng này bao nhiêu >> bỏ khoản mua xe ra rồi so lại|REPORT_COMPARE exclude=mua xe
+11-1015|Hỏi so sánh|tự soạn|mở|chuẩn|làm đẹp tháng này bao nhiêu >> vậy là nhiều hay ít|REPORT_COMPARE
+11-1016|Dễ nhầm|tự soạn|mở|không dấu|bật báo chi bất thường >> Phong dao nay la lam|NONE
+11-1017|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> mua 15k tiền cà phê|EXPENSE_ADD amount=15000
+11-1018|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|~báo làm đẹp tháng này gấp đôi mọi tháng >> báo thức 11h trưa nhá|REMINDER_ADD time=11:00
+11-1019|Dễ nhầm|tự soạn|mở|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> mua báo 25k|EXPENSE_ADD amount=25000
+11-1020|Vừa được báo|tự soạn|mở|chuẩn|~báo chi sức khỏe tăng bất thường >> khoản nào vậy|UNUSUAL_EXPLAIN category=sức khỏe
+11-1021|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo chi sức khỏe tăng bất thường >> sao lại thế|UNUSUAL_EXPLAIN category=sức khỏe
+11-1022|Vừa được báo|tự soạn|mở|chuẩn|~báo chi giải trí tăng bất thường >> cho xem từng khoản|REPORT_CATEGORY category=giải trí detail=true
+11-1023|Vừa được báo|tự soạn|mở|chuẩn|~báo chi giải trí tăng bất thường >> à có đám cưới Minh|UNUSUAL_NOTE category=giải trí
+11-1024|Vừa được báo|tự soạn|mở|chuẩn|~báo chi ăn uống tăng bất thường >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=ăn uống
+11-1025|Vừa được báo|tự soạn|mở|chuẩn|~báo chi làm đẹp tăng bất thường >> đừng báo nhóm này nữa|UNUSUAL_OFF category=làm đẹp
+11-1026|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe vượt trung bình ba tháng >> so với tháng trước thế nào|REPORT_COMPARE category=sức khỏe with=last_month
+11-1027|Vừa được báo|tự soạn|mở|chuẩn|~báo chi quà tặng tăng bất thường >> so với cùng kỳ năm ngoái|REPORT_COMPARE category=quà tặng with=last_year
+11-1028|Vừa được báo|tự soạn|mở|chuẩn|~báo chi cà phê tăng bất thường >> đặt hạn mức 1tr2 cho nhóm này|BUDGET_SET category=cà phê amount=1200000
+11-1029|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi con cái tăng bất thường >> ê khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-1030|Vừa được báo|tự soạn|mở|chuẩn|~báo chi sức khỏe tăng bất thường >> khoản đó là làm đẹp chứ|EXPENSE_CATEGORY category=làm đẹp
+11-1031|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> u minh biet|ACK
+11-1032|Vừa được báo|tự soạn|mở|chuẩn|~báo chi mua sắm tăng bất thường >> còn cà phê thì sao|REPORT_COMPARE category=cà phê
+11-1033|Vừa được báo|tự soạn|cất riêng|thêm từ đệm|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> khoản nào vậy >> ê xóa cái đầu|ASK action=EXPENSE_DELETE
+11-1034|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống vượt trung bình ba tháng >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-1035|Vừa được báo|tự soạn|mở|không dấu|~báo chi cà phê tăng bất thường >> thang sau nhac minh tiet kiem nhom nay|REMINDER_ADD
+11-1036|Vừa được báo|tự soạn|mở|chuẩn|~báo con cái vượt trung bình ba tháng >> tuần này đã đỡ chưa|REPORT_CATEGORY category=con cái range=week
+11-1037|Cài đặt|tự soạn|mở|chuẩn|báo mình khi chi nhiều bất thường >> hơn 30% mới báo|UNUSUAL_SET percent=130
+11-1038|Cài đặt|tự soạn|cất riêng|chuẩn|báo mình khi chi nhiều bất thường >> chênh trên 90k mới báo|UNUSUAL_SET min_amount=90000
+11-1039|Cài đặt|tự soạn|mở|không dấu|báo mình khi chi nhiều bất thường >> chi theo doi suc khoe thoi|UNUSUAL_SET category=sức khỏe
+11-1040|Cài đặt|tự soạn|mở|không dấu|bật báo chi bất thường >> them ca con cai|UNUSUAL_SET category_add=con cái
+11-1041|Cài đặt|tự soạn|mở|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> hơn 30% mới báo >> ờ thôi gấp ba đi|UNUSUAL_SET percent=300
+11-1042|Hỏi so sánh|tự soạn|cất riêng|chuẩn|mua sắm tháng này bao nhiêu >> so với tháng trước thì sao|REPORT_COMPARE with=last_month
+11-1043|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này quà tặng tốn không >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-1044|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này làm đẹp tốn không >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-1045|Hỏi so sánh|tự soạn|mở|chuẩn|sức khỏe tháng này bao nhiêu >> trung bình mỗi tháng bao nhiêu|REPORT_AVERAGE range=month
+11-1046|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này giải trí tốn không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-1047|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này mua sắm tốn không >> thg nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-1048|Hỏi so sánh|tự soạn|mở|chuẩn|mua sắm tháng này bao nhiêu >> còn ăn uống|REPORT_CATEGORY category=ăn uống
+11-1049|Hỏi so sánh|tự soạn|mở|không dấu|ăn uống tháng này bao nhiêu >> ve bieu do xem|REPORT_CHART
+11-1050|Hỏi so sánh|tự soạn|mở|viết tắt|mua sắm tháng này bao nhiêu >> có j bất thường ko|UNUSUAL_QUERY
+11-1051|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này giải trí tốn không >> tính theo tuần đi|REPORT_COMPARE by=week
+11-1052|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này mua sắm tốn không >> bỏ khoản mua xe ra r so lại|REPORT_COMPARE exclude=mua xe
+11-1053|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này mua sắm tốn không >> vậy là nhiều hay ít|REPORT_COMPARE
+11-1054|Dễ nhầm|tự soạn|mở|chuẩn|~báo mua sắm tháng này gấp đôi mọi tháng >> Lan dạo này lạ lắm|NONE
+11-1055|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo giải trí tháng này gấp đôi mọi tháng >> mua 75 ngàn tiền sức khỏe|EXPENSE_ADD amount=75000
+11-1056|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> báo thức 2h chiều|REMINDER_ADD time=14:00
+11-1057|Dễ nhầm|tự soạn|mở|chuẩn|~báo làm đẹp tháng này gấp đôi mọi tháng >> mua báo 35k|EXPENSE_ADD amount=35000
+11-1058|Vừa được báo|tự soạn|mở|thêm từ đệm|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> ừm khoản nào vậy|UNUSUAL_EXPLAIN category=quà tặng
+11-1059|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo đi lại vượt trung bình ba tháng >> sao lại thế|UNUSUAL_EXPLAIN category=đi lại
+11-1060|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo quà tặng gấp rưỡi tháng trước >> cho xem từng khoản|REPORT_CATEGORY category=quà tặng detail=true
+11-1061|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa vượt trung bình ba tháng >> à có đám cưới Quân|UNUSUAL_NOTE category=nhà cửa
+11-1062|Vừa được báo|tự soạn|mở|chuẩn|~báo ăn uống tháng này gấp đôi mọi tháng >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=ăn uống
+11-1063|Vừa được báo|tự soạn|mở|chuẩn|~báo giải trí vượt trung bình ba tháng >> đừng báo nhóm này nữa|UNUSUAL_OFF category=giải trí
+11-1064|Vừa được báo|tự soạn|mở|không dấu|~báo con cái vượt trung bình ba tháng >> so voi thang truoc the nao|REPORT_COMPARE category=con cái with=last_month
+11-1065|Vừa được báo|tự soạn|mở|viết tắt|~báo giải trí vượt trung bình ba tháng >> so vs cùng kỳ năm ngoái|REPORT_COMPARE category=giải trí with=last_year
+11-1066|Vừa được báo|tự soạn|mở|chuẩn|~báo sức khỏe vượt trung bình ba tháng >> đặt hạn mức 200 nghìn cho nhóm này|BUDGET_SET category=sức khỏe amount=200000
+11-1067|Vừa được báo|tự soạn|mở|chuẩn|~báo nhà cửa vượt trung bình ba tháng >> khoản lớn nhất ghi sai rồi|ASK action=EXPENSE_EDIT
+11-1068|Vừa được báo|tự soạn|mở|chuẩn|~báo làm đẹp vượt trung bình ba tháng >> khoản đó là mua sắm chứ|EXPENSE_CATEGORY category=mua sắm
+11-1069|Vừa được báo|tự soạn|mở|không dấu|~báo cà phê vượt trung bình ba tháng >> u minh biet|ACK
+11-1070|Vừa được báo|tự soạn|mở|không dấu|~báo nhà cửa vượt trung bình ba tháng >> con con cai thi sao|REPORT_COMPARE category=con cái
+11-1071|Vừa được báo|tự soạn|cất riêng|chuẩn|~báo giải trí vượt trung bình ba tháng >> khoản nào vậy >> xóa cái đầu|ASK action=EXPENSE_DELETE
+11-1072|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo đi lại gấp rưỡi tháng trước >> khoản nào vậy >> cái đó là tiền chung|EXPENSE_EXCLUDE
+11-1073|Vừa được báo|tự soạn|mở|chuẩn|~báo đi lại vượt trung bình ba tháng >> tháng sau nhắc mình tiết kiệm nhóm này|REMINDER_ADD
+11-1074|Vừa được báo|tự soạn|mở|chuẩn|~báo mua sắm vượt trung bình ba tháng >> tuần này đã đỡ chưa|REPORT_CATEGORY category=mua sắm range=week
+11-1075|Cài đặt|tự soạn|mở|chuẩn|chi nhiều quá thì cảnh báo mình >> gấp ba mới báo|UNUSUAL_SET percent=300
+11-1076|Cài đặt|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> chênh trên 90k mới báo|UNUSUAL_SET min_amount=90000
+11-1077|Cài đặt|tự soạn|mở|thêm từ đệm|thấy tháng nào mình xài quá tay thì nói >> này chỉ theo dõi sức khỏe thôi|UNUSUAL_SET category=sức khỏe
+11-1078|Cài đặt|tự soạn|mở|thêm từ đệm|báo mình khi chi nhiều bất thường >> thêm cả ăn uống nhé|UNUSUAL_SET category_add=ăn uống
+11-1079|Cài đặt|tự soạn|mở|thêm từ đệm|báo mình khi chi nhiều bất thường >> hơn 30% mới báo >> ừm thôi gấp đôi đi|UNUSUAL_SET percent=200
+11-1080|Hỏi so sánh|tự soạn|cất riêng|viết tắt|tháng này cà phê tốn không >> so vs thg trước thì sao|REPORT_COMPARE with=last_month
+11-1081|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này giải trí tốn không >> nhóm nào tăng nhiều nhất|REPORT_COMPARE field=top_increase
+11-1082|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này ăn uống tốn không >> nhóm nào giảm|REPORT_COMPARE field=top_decrease
+11-1083|Hỏi so sánh|tự soạn|mở|viết tắt|tháng này làm đẹp tốn không >> trung bình mỗi thg bn|REPORT_AVERAGE range=month
+11-1084|Hỏi so sánh|tự soạn|cất riêng|chuẩn|tháng này nhà cửa tốn không >> ngày nào tiêu nhiều nhất|REPORT_LARGEST by=day
+11-1085|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này làm đẹp tốn không >> tháng nào tốn nhất năm nay|REPORT_LARGEST by=month
+11-1086|Hỏi so sánh|tự soạn|mở|chuẩn|tháng này đi lại tốn không >> còn nhà cửa|REPORT_CATEGORY category=nhà cửa
+11-1087|Hỏi so sánh|tự soạn|mở|thêm từ đệm|tháng này sức khỏe tốn không >> à vẽ biểu đồ xem|REPORT_CHART
+11-1088|Hỏi so sánh|tự soạn|mở|không dấu|làm đẹp tháng này bao nhiêu >> co gi bat thuong khong|UNUSUAL_QUERY
+11-1089|Hỏi so sánh|tự soạn|mở|chuẩn|con cái tháng này bao nhiêu >> tính theo tuần đi|REPORT_COMPARE by=week
+11-1090|Hỏi so sánh|tự soạn|mở|viết tắt|con cái tháng này bao nhiêu >> bỏ khoản mua xe ra r so lại|REPORT_COMPARE exclude=mua xe
+11-1091|Hỏi so sánh|tự soạn|mở|không dấu|tháng này giải trí tốn không >> vay la nhieu hay it|REPORT_COMPARE
+11-1092|Dễ nhầm|tự soạn|mở|chuẩn|~báo nhà cửa tháng này gấp đôi mọi tháng >> Bình dạo này lạ lắm|NONE
+11-1093|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> mua 180k tiền mua sắm|EXPENSE_ADD amount=180000
+11-1094|Dễ nhầm|tự soạn|cất riêng|chuẩn|~báo cà phê tháng này gấp đôi mọi tháng >> báo thức 7h|REMINDER_ADD time=07:00
+11-1095|Dễ nhầm|tự soạn|mở|không dấu|~báo giải trí tháng này gấp đôi mọi tháng >> mua bao 35k|EXPENSE_ADD amount=35000
+11-1096|Vừa được báo|tự soạn|mở|thêm từ đệm|~báo chi ăn uống tăng bất thường >> bot ơi khoản nào vậy|UNUSUAL_EXPLAIN category=ăn uống
+11-1097|Vừa được báo|tự soạn|cất riêng|chuẩn|bật báo chi bất thường >> ~báo giải trí gấp rưỡi tháng trước >> sao lại thế|UNUSUAL_EXPLAIN category=giải trí
+11-1098|Vừa được báo|tự soạn|mở|không dấu|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> cho xem tung khoan|REPORT_CATEGORY category=con cái detail=true
+11-1099|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo con cái gấp rưỡi tháng trước >> à có đám cưới Nam|UNUSUAL_NOTE category=con cái
+11-1100|Vừa được báo|tự soạn|mở|chuẩn|bật báo chi bất thường >> ~báo nhà cửa gấp rưỡi tháng trước >> bình thường mà, bỏ qua|UNUSUAL_IGNORE category=nhà cửa

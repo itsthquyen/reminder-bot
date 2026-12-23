@@ -1,0 +1,1102 @@
+# 19 · Danh sách chung. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+19-0001|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, hành tây >> [Sơn] bỏ cà rốt vào đó|LIST_ADD_OR_CREATE
+19-0002|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: trái cây, dầu ăn >> [Lan] kể cho tôi một vài thứ thú vị trong danh sách tin nhắn|LIST_REMOVE_OR_ASK
+19-0003|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] lập danh sách tất cả các loại quần áo có sẵn ở việt tiến|LIST_QUERY
+19-0004|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] Tôi thích món Feijoada.|NONE
+19-0005|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Yến] thêm vào danh sách|LIST_ADD_OR_CREATE
+19-0006|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] tìm danh sách mua sắm của tôi và xóa nó|LIST_REMOVE_OR_ASK
+19-0007|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Bình] lịch trình hôm nay là gì|LIST_QUERY
+19-0008|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Phong] Chuông cửa reo đúng lúc chúng tôi vừa ăn trưa xong.|NONE
+19-0009|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] tạo một danh sách mới cho đồ dùng học tập|LIST_ADD_OR_CREATE
+19-0010|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, hành tây >> [Bình] bỏ danh sách tạp hóa|LIST_REMOVE_OR_ASK
+19-0011|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] bạn có thể tìm các danh sách của tôi không|LIST_QUERY
+19-0012|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] Bạn không cần nấu cơm tối nay đâu.|NONE
+19-0013|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Thảo] ra khỏi danh sách|LIST_ADD_OR_CREATE
+19-0014|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Khoa] tôi muốn bạn xóa mục này khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0015|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] tôi có danh sách nào|LIST_QUERY
+19-0016|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: dầu ăn, cá hồi >> [Phong] Ai đã làm chiếc bánh này?|NONE
+19-0017|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] lập một danh sách mua sắm mới|LIST_ADD_OR_CREATE
+19-0018|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hạnh] vui lòng xóa chuối khỏi danh sách mua sắm của tôi|LIST_REMOVE_OR_ASK
+19-0019|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: trứng, bỉm cho bé >> [Hạnh] đọc lại những gì trong danh sách mua sắm của tôi|LIST_QUERY
+19-0020|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] Tối nay tối muốn ăn pizza.|NONE
+19-0021|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Vy] bạn có thể thêm sữa vào danh sách tạp hóa của tôi không|LIST_ADD_OR_CREATE
+19-0022|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] xóa hạng mục ba|LIST_REMOVE_OR_ASK
+19-0023|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hùng] cho tôi các danh sách|LIST_QUERY
+19-0024|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Khoa] Tôi thường chỉ ăn một lát bánh mì nướng và uống một cốc cà phê vào bữa sáng.|NONE
+19-0025|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hùng] tôi nghĩ tôi đã hết cái này rồi bạn có thể thêm nó vào danh sách của tôi|LIST_ADD_OR_CREATE
+19-0026|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Quân] vui lòng danh sách này|LIST_REMOVE_OR_ASK
+19-0027|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hùng] tôi có bất kì danh sách nào không|LIST_QUERY
+19-0028|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: bột giặt, dầu ăn >> [Hùng] Chúng tôi đã đi ăn tối ở nhà hàng.|NONE
+19-0029|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hùng] lưu danh sách mới|LIST_ADD_OR_CREATE
+19-0030|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: rau muống, trái cây >> [Bình] tôi đã đưa quà cho vũ hôm nay vui lòng xóa tên anh ấy khỏi danh sách quà tặng giáng sinh|LIST_REMOVE_OR_ASK
+19-0031|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Bình] cho tôi biết có gì trong danh sách|LIST_QUERY
+19-0032|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: rau muống, bỉm cho bé >> [Khoa] Em muốn ăn gì?|NONE
+19-0033|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Phong] thêm pizza vào danh sách|LIST_ADD_OR_CREATE
+19-0034|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: mì gói, cà chua >> [Quân] bạn có thể xóa danh sách mua sắm của tôi|LIST_REMOVE_OR_ASK
+19-0035|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hoa] cho tôi xem các danh sách của tôi|LIST_QUERY
+19-0036|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] Tôi đã nướng một chiếc bánh mỳ.|NONE
+19-0037|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] danh sách kiểm tra sức khỏe mới của tôi|LIST_ADD_OR_CREATE
+19-0038|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: nước rửa chén, giấy vệ sinh >> [Phong] xóa một danh sách|LIST_REMOVE_OR_ASK
+19-0039|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Bình] đọc danh sách cho tôi|LIST_QUERY
+19-0040|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] Mẹ tôi đang làm bánh.|NONE
+19-0041|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Dũng] bắt đầu danh sách|LIST_ADD_OR_CREATE
+19-0042|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: mì gói, giấy vệ sinh >> [Dũng] xóa danh sách việc cần làm của tôi|LIST_REMOVE_OR_ASK
+19-0043|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Nam] liệt kê các danh sách của tôi|LIST_QUERY
+19-0044|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Bình] Tôi phải giảm cân, cho nên tôi có ý định ăn kiêng.|NONE
+19-0045|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Linh] chuẩn bị danh sách|LIST_ADD_OR_CREATE
+19-0046|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Linh] xóa kem ra khỏi danh sách tạp hóa|LIST_REMOVE_OR_ASK
+19-0047|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, gạo >> [Trang] danh sách của tôi|LIST_QUERY
+19-0048|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] Theo câu khắc, nó từng thuộc về một nhà hàng hải nổi tiếng.|NONE
+19-0049|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Mai] thêm mục|LIST_ADD_OR_CREATE
+19-0050|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] bỏ vũ ra khỏi liên hệ|LIST_REMOVE_OR_ASK
+19-0051|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] olly tôi có bất cứ thứ gì chưa giải quyết trong bất kỳ danh sách nào không|LIST_QUERY
+19-0052|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Lan] Hành động và lời nói của Tom không ăn nhập với nhau.|NONE
+19-0053|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] thêm cái này vào một danh sách|LIST_ADD_OR_CREATE
+19-0054|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Linh] xóa trứng trong danh sách mua sắm|LIST_REMOVE_OR_ASK
+19-0055|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] cho tôi xem các danh sách|LIST_QUERY
+19-0056|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, kem đánh răng >> [Dũng] Tụi tao ăn bơ trên bánh mì.|NONE
+19-0057|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hoa] bắt đầu một danh sách mới cho tôi|LIST_ADD_OR_CREATE
+19-0058|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Lan] bạn có thể xóa danh sách cuối cho tôi được không|LIST_REMOVE_OR_ASK
+19-0059|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] cho tôi xem những danh sách đang có sẵn|LIST_QUERY
+19-0060|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] Tôi muốn ăn nhẹ.|NONE
+19-0061|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Nam] tạo một danh sách ảnh chụp từ máy ảnh|LIST_ADD_OR_CREATE
+19-0062|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: trứng, nước mắm >> [Hoa] tôi không cần danh sách mua sắm xóa nó đi|LIST_REMOVE_OR_ASK
+19-0063|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Bình] liệt kê các danh sách|LIST_QUERY
+19-0064|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Phong] Tôi đang ăn một quả táo.|NONE
+19-0065|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: đậu phụ, bỉm cho bé >> [Quân] tạo một danh sách trống|LIST_ADD_OR_CREATE
+19-0066|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Yến] bỏ sữa ra khỏi danh sách mua sắm|LIST_REMOVE_OR_ASK
+19-0067|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Khoa] những danh sách của tôi cho đến giờ là gì|LIST_QUERY
+19-0068|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cá hồi, bột giặt >> [Dũng] Tôi bỗng dưng muốn ăn da gà giòn.|NONE
+19-0069|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] cập nhật danh sách nhạc tập thể dục với các mục mới|LIST_ADD_OR_CREATE
+19-0070|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: đậu phụ, nước rửa chén >> [Dũng] xóa sự kiện đó khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0071|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, cá hồi >> [Yến] đề cập đến danh sách|LIST_QUERY
+19-0072|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Lan] Tôi đang ăn một quả lê.|NONE
+19-0073|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: trái cây, bánh mì >> [Quân] tạo một danh sách cho những cái sau đây|LIST_ADD_OR_CREATE
+19-0074|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] xóa danh sách|LIST_REMOVE_OR_ASK
+19-0075|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: trứng, bột giặt >> [Phong] vui lòng mở ứng dụng danh sách và kiểm tra mục tạp hóa|LIST_QUERY
+19-0076|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Trang] No bụng đói con mắt.|NONE
+19-0077|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, mì gói >> [Nam] thêm mục này vào một danh sách|LIST_ADD_OR_CREATE
+19-0078|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Thảo] xóa thức ăn cho chó ra khỏi danh sách tạp hóa của tôi|LIST_REMOVE_OR_ASK
+19-0079|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] đề cập đến điều trong danh sách|LIST_QUERY
+19-0080|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: sữa, trứng >> [Sơn] Tôi không thích món kem này, nó vô vị!|NONE
+19-0081|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hoa] tôi muốn có một danh sách phát bài hát mới|LIST_ADD_OR_CREATE
+19-0082|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Yến] bỏ phô mai ra khỏi danh sách của tôi|LIST_REMOVE_OR_ASK
+19-0083|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Nam] có bao nhiêu mục thức ăn trong danh sách|LIST_QUERY
+19-0084|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Thảo] Trưa hôm qua, chúng ta đã ăn cơm với Tom.|NONE
+19-0085|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] giúp tôi tạo một danh sách của|LIST_ADD_OR_CREATE
+19-0086|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] bạn có thể xóa danh sách việc cần làm của tôi không|LIST_REMOVE_OR_ASK
+19-0087|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Quân] đọc danh sách tạp hóa hiện tại của tôi|LIST_QUERY
+19-0088|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] Vì không ăn trưa nên tôi đói.|NONE
+19-0089|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Sơn] tạo danh sách phát mới từ các bài hát gần đây|LIST_ADD_OR_CREATE
+19-0090|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Mai] tôi sẽ không thay dầu xe hơi vào hôm nay|LIST_REMOVE_OR_ASK
+19-0091|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] tôi có bất kỳ thứ gì trong danh sách không|LIST_QUERY
+19-0092|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cà chua, trứng >> [Lan] Hai chúng tôi đều vô cùng đói.|NONE
+19-0093|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Phong] danh sách lịch làm việc của tôi|LIST_ADD_OR_CREATE
+19-0094|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, bột giặt >> [Hạnh] bỏ vũ ra khỏi danh sách liên hệ|LIST_REMOVE_OR_ASK
+19-0095|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] các nhiệm vụ của tôi là gì|LIST_QUERY
+19-0096|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Minh] Tôi đã từng làm việc tại một nhà hàng.|NONE
+19-0097|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Thảo] thêm an vào danh sách mời đám cưới|LIST_ADD_OR_CREATE
+19-0098|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: dầu ăn, mì gói >> [Nam] xóa tất cả các thực phẩm khô khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0099|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] những danh sách tôi có là gì|LIST_QUERY
+19-0100|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] Anh ta đã đi ăn ngoài.|NONE
+19-0101|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, hành tây >> [Tuấn] thêm trứng vào danh sách của tôi|LIST_ADD_OR_CREATE
+19-0102|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Khoa] tôi muốn bạn xóa danh sách mua sắm của tôi từ tháng rồi|LIST_REMOVE_OR_ASK
+19-0103|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: thịt ba chỉ, cà chua >> [Sơn] cho tôi biết có gì trong danh sách mua sắm của tôi|LIST_QUERY
+19-0104|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Quân] Seiko nhận lời mời bữa cơm tối.|NONE
+19-0105|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cá hồi, đậu phụ >> [Tuấn] bắt đầu một danh sách tên chó|LIST_ADD_OR_CREATE
+19-0106|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hạnh] xóa danh sách cửa hàng|LIST_REMOVE_OR_ASK
+19-0107|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: mì gói, kem đánh răng >> [Quân] tôi có danh sách việc cần làm hôm nay đúng không|LIST_QUERY
+19-0108|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Trang] Cô ấy đã gợi ý một chút sữa kèm bánh mì cho bữa sáng.|NONE
+19-0109|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Minh] vui lòng tạo một danh sách mới với tên gọi cửa hàng tạp hóa|LIST_ADD_OR_CREATE
+19-0110|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, cà phê gói >> [Trang] vui lòng xóa sự kiện thể thao khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0111|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hùng] mở danh sách|LIST_QUERY
+19-0112|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Quân] Sau khi ăn tối, tôi đã rửa bát.|NONE
+19-0113|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Nam] làm mới danh sách với cái mới|LIST_ADD_OR_CREATE
+19-0114|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: trái cây, bánh mì >> [Trang] xóa mục đó khỏi danh sách của tôi|LIST_REMOVE_OR_ASK
+19-0115|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Bình] cùng tôi lướt qua một lượt danh sách phải làm của tôi|LIST_QUERY
+19-0116|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] Đồ ăn ở nhà hàng đó thật tệ.|NONE
+19-0117|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Sơn] thêm viết sơ yếu lí lịch vào danh sách việc cần làm của tôi|LIST_ADD_OR_CREATE
+19-0118|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Ngọc] xóa danh sách mua sắm|LIST_REMOVE_OR_ASK
+19-0119|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cá hồi, rau muống >> [Minh] cho tôi biết những danh sách mà tôi đang có|LIST_QUERY
+19-0120|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Khoa] Tôi đã quyết định là sẽ ăn kiêng đấy.|NONE
+19-0121|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Phong] thêm bút chì vào danh sách đồ dùng học tập|LIST_ADD_OR_CREATE
+19-0122|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Thảo] bỏ mai ra khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0123|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] xin chào đưa ra danh sách của tôi|LIST_QUERY
+19-0124|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Bình] Cá lóc kho tộ là một món ăn đậm chất nam bộ.|NONE
+19-0125|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] tôi cần thêm chuối vào danh sách tạp hóa|LIST_ADD_OR_CREATE
+19-0126|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, đậu phụ >> [Phong] xóa danh sách mua sắm của tôi|LIST_REMOVE_OR_ASK
+19-0127|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, trái cây >> [Yến] cho tôi biết tất cả danh sách của tôi|LIST_QUERY
+19-0128|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] Những đứa trẻ đang đói.|NONE
+19-0129|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hoa] hiển thị một danh sách mới|LIST_ADD_OR_CREATE
+19-0130|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] bỏ rau khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0131|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hoa] cho tôi biết có gì trong danh sách kỳ nghỉ của tôi|LIST_QUERY
+19-0132|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Mai] Tôi đang nhịn ăn.|NONE
+19-0133|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Khoa] tôi cần bắt đầu một danh sách gọi là việc cần làm|LIST_ADD_OR_CREATE
+19-0134|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: bánh mì, sữa >> [Trang] hủy danh sách|LIST_REMOVE_OR_ASK
+19-0135|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, trứng >> [Khoa] mô tả danh sách của bạn|LIST_QUERY
+19-0136|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, đậu phụ >> [Yến] Hết bánh mỳ rồi.|NONE
+19-0137|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: nước rửa chén, giấy vệ sinh >> [Vy] ghi chú vào danh sách việc cần làm của tôi để gọi người môi giới|LIST_ADD_OR_CREATE
+19-0138|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Phong] bỏ mì ra khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0139|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Thảo] liệt kê những thứ còn lại trong danh sách cho tôi|LIST_QUERY
+19-0140|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] Natto ăn có cảm giác dinh dính.|NONE
+19-0141|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: dầu ăn, bỉm cho bé >> [Nam] thêm mục này vào danh sách|LIST_ADD_OR_CREATE
+19-0142|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Khoa] xóa mục thứ tư|LIST_REMOVE_OR_ASK
+19-0143|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] có gì trong danh sách việc phải làm tối hôm nay của tôi|LIST_QUERY
+19-0144|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Sơn] Ổ bánh mì được trang trí bằng những con sóc nhỏ xíu được làm rất công phu.|NONE
+19-0145|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] thêm việc rửa xe vào danh sách những việc cần làm của tôi|LIST_ADD_OR_CREATE
+19-0146|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Linh] vui lòng xóa mục này khỏi danh sách của tôi|LIST_REMOVE_OR_ASK
+19-0147|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Thảo] tôi có danh sách việc cần làm nào|LIST_QUERY
+19-0148|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hạnh] quả táo đó rất ngon|NONE
+19-0149|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] tôi cần sữa|LIST_ADD_OR_CREATE
+19-0150|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: bánh mì, rau muống >> [Yến] xóa mục số bốn|LIST_REMOVE_OR_ASK
+19-0151|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] những danh sách có sẵn|LIST_QUERY
+19-0152|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] Họ đưa cho Tom một miếng bánh.|NONE
+19-0153|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] tạo danh sách mới những bài tập thể dục gần đây|LIST_ADD_OR_CREATE
+19-0154|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Tuấn] xóa bài hát người hãy quên em đi trong âm nhạc của tôi|LIST_REMOVE_OR_ASK
+19-0155|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: đậu phụ, thịt ba chỉ >> [Ngọc] tôi có thể xem danh sách của tôi không|LIST_QUERY
+19-0156|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] Bọn trẻ rất sợ khi nghe truyện yêu tinh ăn thịt người.|NONE
+19-0157|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Vy] làm danh sách mới|LIST_ADD_OR_CREATE
+19-0158|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: rau muống, trứng >> [Khoa] bỏ danh sách cuối cùng|LIST_REMOVE_OR_ASK
+19-0159|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] vui lòng cho tôi biết tên của tất cả danh sách của tôi|LIST_QUERY
+19-0160|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] Đó là một món đồ xi ba chao.|NONE
+19-0161|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, dầu ăn >> [Dũng] vui lòng tạo một danh sách mới cho tôii|LIST_ADD_OR_CREATE
+19-0162|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: rau muống, nước rửa chén >> [Lan] tôi kỳ vọng bạn xóa mục đó khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0163|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] hôm nay tôi đã lập danh sách gì|LIST_QUERY
+19-0164|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] Bạn có thể ăn trưa trong căn phòng này.|NONE
+19-0165|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Trang] tạo cho tôi danh sách mới|LIST_ADD_OR_CREATE
+19-0166|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] tôi cần bạn bỏ bánh mì khỏi danh sách của tôi|LIST_REMOVE_OR_ASK
+19-0167|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Vy] cho tôi biết những cái tên trong danh sách|LIST_QUERY
+19-0168|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Yến] Lúc nào tôi cũng cảm thấy đói|NONE
+19-0169|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Nam] hiện hành|LIST_ADD_OR_CREATE
+19-0170|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: hành tây, gạo >> [Vy] vui lòng xóa toàn bộ danh sách tạp hóa của tôi|LIST_REMOVE_OR_ASK
+19-0171|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Ngọc] đọc to danh sách việc cần làm của tôi|LIST_QUERY
+19-0172|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] Anh ấy ăn mặc vẫn luôn rất tùy tiện, màu sắc, dáng điệu đều thế nào cũng được.|NONE
+19-0173|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cà chua, sữa >> [Minh] thêm các tài liệu này vào những thứ tôi cần mang theo khi du lịch|LIST_ADD_OR_CREATE
+19-0174|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] xóa khỏi danh sách phát danh sách nhạc tiếng anh cũ của tôi|LIST_REMOVE_OR_ASK
+19-0175|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hạnh] cho tôi xem danh sách tạp hóa|LIST_QUERY
+19-0176|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] Không phải lúc nào tôi cũng ăn sáng.|NONE
+19-0177|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Dũng] vui lòng thêm bánh mì vào danh sách tạp hóa|LIST_ADD_OR_CREATE
+19-0178|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Thảo] xóa danh sách những cuộc hẹn của bình|LIST_REMOVE_OR_ASK
+19-0179|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hạnh] những danh sách nào mà tôi chưa cập nhật bằng cách này hay cách khác trong tuần rồi|LIST_QUERY
+19-0180|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Lan] Mẹ tôi đang nấu ăn trong bếp.|NONE
+19-0181|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] thêm một mục|LIST_ADD_OR_CREATE
+19-0182|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] tất cả các mặt hàng thực phẩm bắt đầu bằng chữ khô nên được loại bỏ khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0183|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: nước rửa chén, thịt ba chỉ >> [Yến] tôi có những danh sách nào|LIST_QUERY
+19-0184|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: nước mắm, cà chua >> [Lan] Ai đã ăn hết chỗ thức ăn thừa vậy?|NONE
+19-0185|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Vy] thêm sốt cà chua vào danh sách|LIST_ADD_OR_CREATE
+19-0186|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cá hồi, sữa >> [Sơn] xóa mọi thứ trong thực đơn|LIST_REMOVE_OR_ASK
+19-0187|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hoa] có gì trong danh sách này|LIST_QUERY
+19-0188|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] Tom đã ăn sáng.|NONE
+19-0189|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: rau muống, bột giặt >> [Khoa] bạn có thể tạo danh sách mới cho tôi không|LIST_ADD_OR_CREATE
+19-0190|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: trái cây, gạo >> [Lan] xóa bánh mì ra khỏi danh sách mua sắm|LIST_REMOVE_OR_ASK
+19-0191|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] tôi có tất cả chi tiết về thiết bị hỗ trợ cá nhân|LIST_QUERY
+19-0192|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Phong] Nếu con có thể ăn hết củ cà rốt đó, bố mẹ sẽ cho con ăn kem.|NONE
+19-0193|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Dũng] tôi cần danh sách khách hàng của tôi hôm nay|LIST_ADD_OR_CREATE
+19-0194|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Quân] tôi không cần điều này nữa|LIST_REMOVE_OR_ASK
+19-0195|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Vy] đọc các danh sách có sẵn|LIST_QUERY
+19-0196|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Trang] Lẽ ra tôi không nên ăn bánh nhiều quá!|NONE
+19-0197|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] tạo một danh sách mới trước ngày mai|LIST_ADD_OR_CREATE
+19-0198|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] xóa mục đó khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0199|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] có gì trong danh sách tạp hóa của tôi|LIST_QUERY
+19-0200|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: gạo, bánh mì >> [Bình] Đừng có mà nghĩ đến chuyện ăn sô-cô-la của tôi!|NONE
+19-0201|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] thêm mục này vào|LIST_ADD_OR_CREATE
+19-0202|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] vui lòng xóa danh sách tạp hóa|LIST_REMOVE_OR_ASK
+19-0203|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Phong] danh sách việc cần làm của tôi hôm nay có gì|LIST_QUERY
+19-0204|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Quân] Tom đang ăn.|NONE
+19-0205|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: nước mắm, giấy vệ sinh >> [Hoa] vui lòng bắt đầu một danh sách mới|LIST_ADD_OR_CREATE
+19-0206|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Lan] vui lòng xóa kéo tạ đi khỏi danh sách tập thể dục của tôi|LIST_REMOVE_OR_ASK
+19-0207|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] cho tôi biết còn lại gì trong truy vấn của tôi|LIST_QUERY
+19-0208|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hoa] Tôi ghét phải ăn diện cho những dịp đặc biệt.|NONE
+19-0209|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Bình] tạo một danh sách mới trong danh sách phát|LIST_ADD_OR_CREATE
+19-0210|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Nam] xóa danh sách mới nhất của tôi|LIST_REMOVE_OR_ASK
+19-0211|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: sữa, cá hồi >> [Quân] tôi đang có các danh sách mở nào|LIST_QUERY
+19-0212|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] Mỗi ngày ông ấy cho chó ăn hai lần.|NONE
+19-0213|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Dũng] thêm diapers vào danh sách mỹ phẩm|LIST_ADD_OR_CREATE
+19-0214|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: trứng, cá hồi >> [Lan] bỏ trái cây khỏi danh sách|LIST_REMOVE_OR_ASK
+19-0215|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] sách mới của nguyễn ngọc tư có trong danh sách của tôi|LIST_QUERY
+19-0216|Lập danh sách trong nhóm|tatoeba:an-gi|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] Pan là một chú khỉ biết quết bơ lên bánh mì.|NONE
+19-0217|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Dũng] bắt đầu một danh sách tạp hóa mới|LIST_ADD_OR_CREATE
+19-0218|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, bỉm cho bé >> [Tuấn] này google bạn có thể xóa mục này khỏi danh sách được không|LIST_REMOVE_OR_ASK
+19-0219|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Lan] danh sách hôm nay của tôi có gì|LIST_QUERY
+19-0220|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Mai] Pan là một chú khỉ có khả năng quết bơ lên bánh mì.|NONE
+19-0221|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] tạo danh sách|LIST_ADD_OR_CREATE
+19-0222|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] xóa mục cuối cùng|LIST_REMOVE_OR_ASK
+19-0223|Lập danh sách trong nhóm|massive:lists_query|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: sữa, trứng >> [Bình] mở danh sách mua sắm|LIST_QUERY
+19-0224|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Yến] Cô ấy ăn vận toàn màu đen.|NONE
+19-0225|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] vui lòng tạo một danh sách mới|LIST_ADD_OR_CREATE
+19-0226|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Phong] làm sao để tôi xóa một mục|LIST_REMOVE_OR_ASK
+19-0227|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] tôi cần làm gì hôm nay|LIST_QUERY
+19-0228|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Hùng] Từ hôm qua tới giờ tôi chưa ăn bất kì thứ gì.|NONE
+19-0229|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cá hồi, đậu phụ >> [Dũng] thêm lại trứng vào danh sách|LIST_ADD_OR_CREATE
+19-0230|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Minh] xóa danh sách giao dịch ngân hàng|LIST_REMOVE_OR_ASK
+19-0231|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Quân] olly nói tôi biết dang sách tôi đang có|LIST_QUERY
+19-0232|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Trang] Bác có còn đói không ạ?|NONE
+19-0233|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] tạo một danh sách mới cho tôi|LIST_ADD_OR_CREATE
+19-0234|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: cá hồi, gạo >> [Yến] xóa danh sách việc vặt|LIST_REMOVE_OR_ASK
+19-0235|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: sữa, mì gói >> [Ngọc] danh sách của tôi có những mặt hàng nào|LIST_QUERY
+19-0236|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] Tất cả những quả táo rơi bị lợn ăn hết.|NONE
+19-0237|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] thêm rượu vào danh sách|LIST_ADD_OR_CREATE
+19-0238|Lập danh sách trong nhóm|massive:lists_remove|cất riêng|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] xóa táo ra khỏi danh sách mua sắm của tôi|LIST_REMOVE_OR_ASK
+19-0239|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] nói cho tôi biết những cái tên trong danh sách|LIST_QUERY
+19-0240|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Tuấn] Phòng khách ở ngay cạnh phòng ăn.|NONE
+19-0241|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Vy] thêm cà phê vào danh sách tạp hóa|LIST_ADD_OR_CREATE
+19-0242|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] xóa danh sách cuộc hẹn ngày mai của tôi|LIST_REMOVE_OR_ASK
+19-0243|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: sữa, nước mắm >> [Yến] cho tôi biết tên các danh sách của tôi|LIST_QUERY
+19-0244|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] tạo danh sách đi chợ chung >> [Mai] Cá không ăn muối cá ươn.|NONE
+19-0245|Lập danh sách trong nhóm|massive:lists_createoradd|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] thêm thay dầu vào danh sách việc cần làm|LIST_ADD_OR_CREATE
+19-0246|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: hành tây, nước mắm >> [Phong] xóa danh sách diễn viên nổi tiếng|LIST_REMOVE_OR_ASK
+19-0247|Lập danh sách trong nhóm|massive:lists_query|mở|câu thật|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] tôi muốn biết chi tiết trong danh sách mua sắm|LIST_QUERY
+19-0248|Lập danh sách trong nhóm|tatoeba:an-gi|mở|câu thật|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Yến] Tom không ăn đủ hoa quả.|NONE
+19-0249|Lập danh sách trong nhóm|massive:lists_createoradd|cất riêng|câu thật|[nhóm] danh sách đồ đi cắm trại: gạo, thịt ba chỉ >> [Linh] tạo một danh sách mới về giống chó|LIST_ADD_OR_CREATE
+19-0250|Lập danh sách trong nhóm|massive:lists_remove|mở|câu thật|[nhóm] danh sách đồ đi cắm trại: bột giặt, kem đánh răng >> [Sơn] xóa danh sách trước|LIST_REMOVE_OR_ASK
+19-0251|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Lan] Anh ấy định gặp cô ấy trước khi đi ra khỏi thành phố. >> giao Phong mua trái cây|SHARED_ASSIGN item=trái cây person=Phong
+19-0252|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] Chúng tôi muốn trang trí lại cửa hàng. >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0253|Lập danh sách trong nhóm|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Nam] đầu tư vào quỹ đầu tư khởi nghiệp quốc gia vnsif an toàn và hiệu quả như thế nào? >> à hạn mua xong là 5/1|SHARED_SET due=2027-01-05
+19-0254|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách chung: kem đánh răng, dầu ăn, cà phê gói >> [Trang] nhiều hàm trong hàm nó sẽ hoạt động như thế nào trong javascrip >> còn thiếu gì|SHARED_LIST status=open
+19-0255|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: bột giặt, nước rửa chén, cà chua >> [Ngọc] Tom đã đưa cái gì đó cho Mary. >> ai đang giữ nước rửa chén|SHARED_QUERY item=nước rửa chén field=assignee
+19-0256|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: giấy vệ sinh, nước rửa chén, cá hồi >> [Quân] Tôi e là bạn đã sai. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0257|Gạch món, theo dõi|tự soạn + tatoeba|mở|không dấu|[nhóm] danh sách chung: bỉm cho bé, cà chua, nước rửa chén >> [Thảo] Nó tốt hơn sự thay thế >> xong het roi, dong danh sach|SHARED_CLOSE
+19-0258|Gạch món, theo dõi|tự soạn + wildchat|mở|không dấu|[nhóm] danh sách chung: sữa, cà chua, kem đánh răng >> [Sơn] Kích thước hạt danh nghĩa là gì >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0259|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Anh ấy di chuyển cái bàn sang một bên. >> them sua|SHARED_ADD item=sữa
+19-0260|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|xem danh sách chung của nhà >> Tom sẽ đi chụp MRI vào thứ hai. >> bot ơi mua thịt ba chỉ rồi|SHARED_CHECK item=thịt ba chỉ
+19-0261|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước khâu >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0262|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Chúng tôi thì khác. >> Quan mua gi roi|SHARED_QUERY person=Quân
+19-0263|Trong chat riêng|tự soạn + tatoeba|cất riêng|viết tắt|xem danh sách chung của nhà >> Cô ấy đã gọi điện cho tôi rất nhiều lần. >> báo mk khi Phong thêm món|SHARED_SET notify=true
+19-0264|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Tôi có câu hỏi. >> tắt thông báo|SHARED_SET notify=false
+19-0265|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> tại sao trọng âm từ provide là âm tiết thứ 2? >> mời thêm Mai|SHARED_INVITE person=Mai
+19-0266|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Tom lúc nào cũng tin tưởng tôi. >> bo Minh ra|ASK action=SHARED_REMOVE_MEMBER
+19-0267|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Đây là lần đầu tiên tôi thấy Tom tức đến thế. >> them ca chua >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0268|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|xem danh sách chung của nhà >> Tom vẫn đẹp trai như mọi khi nhỉ. >> Hùng xóa mất món của mình rồi|SHARED_HISTORY
+19-0269|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> các cách trình bày thuật toán là gì >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0270|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: dầu ăn, nước mắm >> [Hoa] Cô ấy ở ngay đằng sau bạn đấy! >> giao Hoa gọi thợ sửa máy lạnh hạn mùng 1 tháng sau|TASK_ASSIGN person=Hoa due=2027-01-01
+19-0271|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] Tôi nghĩ Tom nên bị sa thải. >> giao Lan mua cá hồi nhá|SHARED_ASSIGN item=cá hồi person=Lan
+19-0272|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] Anh ấy đã bỗng nhiên xuất hiện. >> ừm chia đều cho 3 người|SHARED_SPLIT people=3
+19-0273|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Lan] bạn là ai >> hạn mua xong là 5/1|SHARED_SET due=2027-01-05
+19-0274|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] cần mua nước rửa chén, giấy vệ sinh, rau muống >> [Hạnh] để em >> [Dũng] nêu cách tính năng suất lao động quý I >> còn thiếu gì|SHARED_LIST status=open
+19-0275|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua nước mắm, đậu phụ, trứng >> [Sơn] để em >> [Khoa] Tôi từng có ý định ra nước ngoài. >> ai đang giữ đậu phụ|SHARED_QUERY item=đậu phụ field=assignee
+19-0276|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua trứng, sữa, nước mắm >> [Vy] để em >> [Thảo] Tôi chưa gội đầu. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0277|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua cá hồi, mì gói, cà chua >> [Hoa] để em >> [Khoa] Tôi vừa mới chơi tennis đấy. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0278|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] cần mua mì gói, trái cây, gạo >> [Nam] để em >> [Khoa] từ khóa tập chạy chỗ không bóng trong tiếng anh là gì >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0279|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|mở danh sách chung với Linh >> Cô ấy rất vui khi gặp anh ấy. >> thêm trứng nhé|SHARED_ADD item=trứng
+19-0280|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Lan >> Tom đang sống sót. >> mua bột giặt rồi|SHARED_CHECK item=bột giặt
+19-0281|Trong chat riêng|tự soạn + wildchat|mở|không dấu|mở danh sách chung với Tuấn >> làm thế nào để in ra ước của 1 số >> cai nay de danh sach rieng cua minh thoi|SHOPPING_MOVE to=private
+19-0282|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Bình >> Tom từng làm việc tại một cửa hàng tiện lợi. >> Bình mua gì rồi|SHARED_QUERY person=Bình
+19-0283|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|mở danh sách chung với Dũng >> Tôi là người Arghentina. >> báo mình khi Dũng thêm món|SHARED_SET notify=true
+19-0284|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|mở danh sách chung với Khoa >> Đó là một chiếc cà vạt hoàn hảo. >> ê tắt thông báo|SHARED_SET notify=false
+19-0285|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|mở danh sách chung với Tuấn >> bạn là model nào? >> mời thêm Minh|SHARED_INVITE person=Minh
+19-0286|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Phong >> Tôi nghĩ các ý tưởng của họ rất vớ vẩn. >> bỏ Phong ra|ASK action=SHARED_REMOVE_MEMBER
+19-0287|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|mở danh sách chung với Trang >> Tom đang gọi. >> them trung >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0288|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|mở danh sách chung với Hùng >> Tôi sẽ phân loại khu vườn của mình là kích thước trung bình. >> Hùng xóa mất món của mình rồi|SHARED_HISTORY
+19-0289|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|mở danh sách chung với Thảo >> hãy in ra code đã được sửa >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0290|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] Tôi chỉ gặp họ ba lần. >> giao Hùng book nhà hàng hạn 25/12|TASK_ASSIGN person=Hùng due=2026-12-25
+19-0291|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: gạo, giấy vệ sinh >> [Hoa] Tôi đã hiểu sai. >> giao Phong mua gạo|SHARED_ASSIGN item=gạo person=Phong
+19-0292|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: nước mắm, mì gói >> [Tuấn] Tom đã gật đầu. >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0293|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: dầu ăn, trứng >> [Phong] iot là gì >> hạn mua xong là 25/12|SHARED_SET due=2026-12-25
+19-0294|Gạch món, theo dõi|tự soạn + wildchat|mở|viết tắt|[nhóm] danh sách tiệc: mì gói, bỉm cho bé, dầu ăn >> [Nam] Bạn có thể vẽ tranh không? >> còn thiếu j|SHARED_LIST status=open
+19-0295|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: bỉm cho bé, rau muống, đậu phụ >> [Khoa] Tom đến từ Australia. >> ai đang giữ rau muống|SHARED_QUERY item=rau muống field=assignee
+19-0296|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: thịt ba chỉ, bánh mì, giấy vệ sinh >> [Bình] Anh ấy ở Australia. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0297|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: bột giặt, hành tây, cà chua >> [Mai] Đây là thử thách của tôi. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0298|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách tiệc: sữa, dầu ăn, giấy vệ sinh >> [Minh] diễn tả cách ra đòn tấn công spell Thunderclap dnd >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0299|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Trang: mì gói, nước rửa chén >> Tom lúc nào cũng chém gió. >> thêm cà chua|SHARED_ADD item=cà chua
+19-0300|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|danh sách chung với Ngọc: giấy vệ sinh, cà chua >> Họ là mẹ con. >> ừm mua giấy vệ sinh rồi|SHARED_CHECK item=giấy vệ sinh
+19-0301|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Hoa: dầu ăn, giấy vệ sinh >> Đợi là gì >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0302|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Quân: mì gói, rau muống >> Tom đang đổ mồ hôi. >> Quân mua gì rồi|SHARED_QUERY person=Quân
+19-0303|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|danh sách chung với Dũng: giấy vệ sinh, cà phê gói >> Tôi thấy một cái. >> báo mình khi Dũng thêm món|SHARED_SET notify=true
+19-0304|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Yến: bột giặt, dầu ăn >> Tôi ghét cà chua. >> tắt thông báo|SHARED_SET notify=false
+19-0305|Trong chat riêng|tự soạn + wildchat|mở|không dấu|danh sách chung với Minh: cà phê gói, đậu phụ >> cách dùng unset css >> moi them Phong|SHARED_INVITE person=Phong
+19-0306|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Yến: nước mắm, bỉm cho bé >> Chúng tôi có ba đứa con gái. >> bỏ Yến ra|ASK action=SHARED_REMOVE_MEMBER
+19-0307|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|danh sách chung với Trang: đậu phụ, nước mắm >> Cô ấy thích số lẻ hơn. >> thêm cà phê gói nhé >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0308|Trong chat riêng|tự soạn + tatoeba|cất riêng|không dấu|danh sách chung với Dũng: kem đánh răng, giấy vệ sinh >> Tom là thám tử. >> Dung xoa mat mon cua minh roi|SHARED_HISTORY
+19-0309|Trong chat riêng|tự soạn + wildchat|mở|thêm từ đệm|danh sách chung với Phong: cà chua, mì gói >> làm thế nào để in ra số lượng ký tự có trong 1 sâu >> khôi phục món vừa xóa nhe|SHARED_RESTORE
+19-0310|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: bánh mì, bột giặt >> [Sơn] Tôi đang đi câu cá. >> giao Hùng thuê loa hạn chủ nhật|TASK_ASSIGN person=Hùng due=2026-12-20
+19-0311|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Tuấn] Cô ấy tin chắc thi sẽ đỗ. >> giao Tuấn mua dầu ăn|SHARED_ASSIGN item=dầu ăn person=Tuấn
+19-0312|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|viết tắt|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Dũng] Anh ta thú nhận tội của anh ta. >> chia đều cho 3 ng|SHARED_SPLIT people=3
+19-0313|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hùng] bạn có thể giải thích hiện tượng thủy triều chi tiết đc không >> hạn mua xong là ngày kia|SHARED_SET due=2026-12-18
+19-0314|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách chung: gạo, bột giặt, đậu phụ >> [Quân] kindleインディーズマンガ khác kindle印税 thế nào >> còn thiếu gì|SHARED_LIST status=open
+19-0315|Gạch món, theo dõi|tự soạn + tatoeba|mở|không dấu|[nhóm] danh sách chung: đậu phụ, cá hồi, bột giặt >> [Tuấn] Tôi muốn thứ gì đó ngọt. >> ai dang giu ca hoi|SHARED_QUERY item=cá hồi field=assignee
+19-0316|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: nước mắm, bỉm cho bé, bánh mì >> [Mai] Nó quản lý một tiệm giày dép. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0317|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: thịt ba chỉ, giấy vệ sinh, sữa >> [Hùng] Đây là quyển sách về những vì sao. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0318|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách chung: mì gói, gạo, bột giặt >> [Hoa] shopify là gì >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0319|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Tôi chưa mặc áo khoác vào. >> thêm gạo|SHARED_ADD item=gạo
+19-0320|Trong chat riêng|tự soạn + tatoeba|mở|viết tắt|xem danh sách chung của nhà >> Tôi đã nhìn chằm chằm vào mặt cô ta. >> mua hành tây r|SHARED_CHECK item=hành tây
+19-0321|Trong chat riêng|tự soạn + wildchat|mở|không dấu|xem danh sách chung của nhà >> data base của bạn được cập nhật vào lúc nào >> cai nay de danh sach rieng cua minh thoi|SHOPPING_MOVE to=private
+19-0322|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Anh ta sẽ chở bạn ra sân bay. >> Linh mua gì rồi|SHARED_QUERY person=Linh
+19-0323|Trong chat riêng|tự soạn + tatoeba|cất riêng|không dấu|xem danh sách chung của nhà >> Tôi sẽ coi đó là có. >> bao minh khi Mai them mon|SHARED_SET notify=true
+19-0324|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Nó nhường chỗ cho người lớn tuổi. >> tắt thông báo|SHARED_SET notify=false
+19-0325|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> Phép biện chứng duy vật trong triết học là gì >> mời thêm Sơn|SHARED_INVITE person=Sơn
+19-0326|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|xem danh sách chung của nhà >> Tôi thích khiêu vũ ở giữa cánh đồng. >> ê bỏ Vy ra|ASK action=SHARED_REMOVE_MEMBER
+19-0327|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Tôi tự hỏi nó có ý gì qua điều đó. >> them dau phu >> cho vao danh sach chung chu khong phai rieng|SHOPPING_MOVE to=shared
+19-0328|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|xem danh sách chung của nhà >> Tôi nghĩ rằng đáng lẽ tôi nên nhờ giúp đỡ mới phải. >> Thảo xóa mất món của mình rồi|SHARED_HISTORY
+19-0329|Trong chat riêng|tự soạn + wildchat|mở|thêm từ đệm|xem danh sách chung của nhà >> nêu ví dụ về phương pháp lý thuyết của vật lý >> ừm khôi phục món vừa xóa|SHARED_RESTORE
+19-0330|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hùng] Tom quen Mary nhiều năm. >> giao Hạnh mua bánh kem hạn mai|TASK_ASSIGN person=Hạnh due=2026-12-17
+19-0331|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Lan] Họ đã mất đi người con trai duy nhất trong một vụ tai nạn. >> giao Hạnh mua đậu phụ|SHARED_ASSIGN item=đậu phụ person=Hạnh
+19-0332|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Quân] Anh ấy đã quen đi bộ cự ly dài. >> chia đều cho 3 người nhé|SHARED_SPLIT people=3
+19-0333|Lập danh sách trong nhóm|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Mai] Bạn có thể chỉ hóa không? >> hạn mua xong là thứ 7 này nghen|SHARED_SET due=2026-12-19
+19-0334|Gạch món, theo dõi|tự soạn + wildchat|mở|không dấu|[nhóm] cần mua nước mắm, bỉm cho bé, trái cây >> [Thảo] để em >> [Tuấn] vậy bạn hãy tính xem với xâu dài 10 mũ 6 kí tự thì code của tôi sẽ chạy mất bao nhiêu giây >> con thieu gi|SHARED_LIST status=open
+19-0335|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua thịt ba chỉ, bánh mì, mì gói >> [Sơn] để em >> [Lan] Cô ấy đã hỏi chúng tôi một vài câu hỏi. >> ai đang giữ bánh mì|SHARED_QUERY item=bánh mì field=assignee
+19-0336|Gạch món, theo dõi|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] cần mua gạo, thịt ba chỉ, mì gói >> [Ngọc] để em >> [Hoa] Họ đã đưa cho anh ấy một ly nước cam pha với rượu vodka. >> ờ nhắc ai chưa mua đi|SHARED_REMIND
+19-0337|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua bỉm cho bé, rau muống, bánh mì >> [Phong] để em >> [Vy] Mẹ tôi bảo tôi đi cắt cỏ. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0338|Gạch món, theo dõi|tự soạn + wildchat|mở|không dấu|[nhóm] cần mua cá hồi, bột giặt, dầu ăn >> [Ngọc] để em >> [Hoa] hi bạn hiểu tiếng việt chứ >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0339|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Mai >> Tom đã say bí tỉ. >> thêm sữa|SHARED_ADD item=sữa
+19-0340|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|mở danh sách chung với Linh >> Tom quá thiếu quyết đoán. >> mua ca chua roi|SHARED_CHECK item=cà chua
+19-0341|Trong chat riêng|tự soạn + wildchat|mở|viết tắt|mở danh sách chung với Khoa >> tôi muốn học cách đặt câu hỏi để phỏng vấn ứng viên, hướng dẫn tôi các nguồn học >> cái này để danh sách riêng của mk thôi|SHOPPING_MOVE to=private
+19-0342|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Bình >> Tôi đã giúp Tom làm điều đó. >> Bình mua gì rồi|SHARED_QUERY person=Bình
+19-0343|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|mở danh sách chung với Hạnh >> Tom trước đây là một vận động viên thể hình. >> báo mình khi Hạnh thêm món|SHARED_SET notify=true
+19-0344|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|mở danh sách chung với Thảo >> Đó là ma thuật. >> à tắt thông báo|SHARED_SET notify=false
+19-0345|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|mở danh sách chung với Bình >> heavytail behaviors là gì >> mời thêm Quân|SHARED_INVITE person=Quân
+19-0346|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|mở danh sách chung với Tuấn >> Nó có vể thú vị với tôi. >> bo Tuan ra|ASK action=SHARED_REMOVE_MEMBER
+19-0347|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Ngọc >> Chúng ta là kẻ thù với nhau. >> thêm trứng >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0348|Trong chat riêng|tự soạn + tatoeba|cất riêng|thêm từ đệm|mở danh sách chung với Vy >> Tôi vẫn chưa biết gì hết. >> ừm Vy xóa mất món của mình rồi|SHARED_HISTORY
+19-0349|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|mở danh sách chung với Bình >> làm thế nào để biết 1 số là tích của nhiều giai thừa trong c++ ko tính giai thừa là 1 giai thừa >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0350|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|[nhóm] danh sách chung: sữa, rau muống >> [Phong] Tôi sợ rằng điều gì đó tương tự sẽ xảy ra. >> giao Vy gọi thợ sửa máy lạnh hạn mùng 1 thg sau|TASK_ASSIGN person=Vy due=2027-01-01
+19-0351|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Ngọc] Tôi đã muốn trốn thoát. >> giao Linh mua kem danh rang|SHARED_ASSIGN item=kem đánh răng person=Linh
+19-0352|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] Đó là lý do tôi đã đến nước Úc. >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0353|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] 1 lệnh có thể dài như thế nào >> hạn mua xong là thứ 7 này|SHARED_SET due=2026-12-19
+19-0354|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách tiệc: đậu phụ, trứng, bỉm cho bé >> [Hoa] Các lý thuyết được ứng dụng như thế nào để tạo ra mô hình nghiên cứu cho bài này? >> còn thiếu gì|SHARED_LIST status=open
+19-0355|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: cá hồi, thịt ba chỉ, nước rửa chén >> [Phong] Tôi có một số sách tiếng Anh. >> ai đang giữ thịt ba chỉ|SHARED_QUERY item=thịt ba chỉ field=assignee
+19-0356|Gạch món, theo dõi|tự soạn + tatoeba|mở|không dấu|[nhóm] danh sách tiệc: cà chua, mì gói, trứng >> [Linh] Tôi nghỉ tôi sẽ đi ngủ >> nhac ai chua mua di|SHARED_REMIND
+19-0357|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: thịt ba chỉ, bỉm cho bé, kem đánh răng >> [Quân] Anh ấy phá cửa sổ. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0358|Gạch món, theo dõi|tự soạn + wildchat|mở|không dấu|[nhóm] danh sách tiệc: trứng, hành tây, nước mắm >> [Sơn] phân tích insight của khách hàng về thương hiệu mỹ phẩm Việt Nam có nguồn gốc tự nhiên >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0359|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|danh sách chung với Dũng: mì gói, hành tây >> Tôi đồng cảm. >> them sua|SHARED_ADD item=sữa
+19-0360|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Hoa: nước rửa chén, gạo >> Cô ấy thích vịt. >> mua nước rửa chén rồi|SHARED_CHECK item=nước rửa chén
+19-0361|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Minh: hành tây, cà phê gói >> Giải thích câu lệnh credentials.NewStaticCredentials trong package sdk-for-go của AWS >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0362|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Bình: đậu phụ, thịt ba chỉ >> Tôi ngủ trên tầng. >> Bình mua gì rồi|SHARED_QUERY person=Bình
+19-0363|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|danh sách chung với Quân: hành tây, bỉm cho bé >> Tom bị sa sút trí tuệ. >> báo mình khi Quân thêm món|SHARED_SET notify=true
+19-0364|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|danh sách chung với Hoa: bỉm cho bé, trứng >> Tôi suýt ngất. >> tat thong bao|SHARED_SET notify=false
+19-0365|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Phong: trái cây, hành tây >> tôi cần làm website để bán hàng, hãy hưỡng dẫn tôi >> mời thêm Tuấn|SHARED_INVITE person=Tuấn
+19-0366|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|danh sách chung với Dũng: bánh mì, cá hồi >> Tom chơi Minecraft. >> bot ơi bỏ Dũng ra|ASK action=SHARED_REMOVE_MEMBER
+19-0367|Trong chat riêng|tự soạn + tatoeba|mở|viết tắt|danh sách chung với Hoa: nước rửa chén, đậu phụ >> Chúng tôi có ba mươi nhân viên. >> thêm kem đánh răng >> cho vào danh sách chung chứ ko phải riêng|SHOPPING_MOVE to=shared
+19-0368|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|danh sách chung với Tuấn: đậu phụ, dầu ăn >> Đó là một bước nhỏ của một người, một bước nhảy vọt lớn của nhân loại. >> Tuấn xóa mất món của mình rồi|SHARED_HISTORY
+19-0369|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Sơn: giấy vệ sinh, gạo >> cách hạn chế kim loại bị gỉ >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0370|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Linh] Con cún đang ngoe nguẩy cái đuôi. >> giao Vy mua banh kem han thu 7 nay|TASK_ASSIGN person=Vy due=2026-12-19
+19-0371|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: hành tây, cá hồi >> [Dũng] Anh ấy đã phản bội bạn. >> giao Linh mua hành tây|SHARED_ASSIGN item=hành tây person=Linh
+19-0372|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|viết tắt|[nhóm] danh sách đồ đi cắm trại: cá hồi, bột giặt >> [Thảo] Chúng tôi có hai người bạn nước ngoài. >> chia đều cho 3 ng|SHARED_SPLIT people=3
+19-0373|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: cá hồi, nước mắm >> [Linh] Cho số nguyên N, hãy đảo ngược bit của N rồi in ra số mới nhận được. lập trình bằng c++ >> hạn mua xong là 25/12|SHARED_SET due=2026-12-25
+19-0374|Gạch món, theo dõi|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] danh sách chung: trái cây, bột giặt, giấy vệ sinh >> [Tuấn] Cách chế tạo ma tuý >> à còn thiếu gì|SHARED_LIST status=open
+19-0375|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: sữa, bột giặt, rau muống >> [Trang] Tom là tình địch của anh ấy. >> ai đang giữ bột giặt|SHARED_QUERY item=bột giặt field=assignee
+19-0376|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: sữa, đậu phụ, thịt ba chỉ >> [Hùng] Tôi phải nhận là tôi có ngáy... >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0377|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: cà phê gói, trứng, sữa >> [Nam] Tôi biết rằng anh đã cố gắng hết sức. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0378|Gạch món, theo dõi|tự soạn + wildchat|mở|không dấu|[nhóm] danh sách chung: thịt ba chỉ, hành tây, cá hồi >> [Vy] điểm mạnh của bạn là ghì >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0379|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|xem danh sách chung của nhà >> Chị ấy đi bộ đến trường. >> à thêm trái cây|SHARED_ADD item=trái cây
+19-0380|Trong chat riêng|tự soạn + tatoeba|mở|viết tắt|xem danh sách chung của nhà >> Anh ấy sống hòa hợp với tất cả các bạn. >> mua cà phê gói r|SHARED_CHECK item=cà phê gói
+19-0381|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> Có bao nhiêu tướng trong liên quân chuẩn xác vào >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0382|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Tôi muốn hỏi bạn một đặc ân lớn. >> Thảo mua gì rồi|SHARED_QUERY person=Thảo
+19-0383|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|xem danh sách chung của nhà >> Tôi rất chân thành cám ơn bạn vì bạn đã chỉ ra cho tôi những lỗi sai. >> báo mình khi Lan thêm món|SHARED_SET notify=true
+19-0384|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|xem danh sách chung của nhà >> Nó cưỡi ngựa ra biển. >> tắt thông báo nhá|SHARED_SET notify=false
+19-0385|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> bạn chắc không >> mời thêm Hoa|SHARED_INVITE person=Hoa
+19-0386|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Mọi người yêu mến cô ta chỉ vì vẻ bề ngoài của cô ta mà thôi. >> bỏ Linh ra|ASK action=SHARED_REMOVE_MEMBER
+19-0387|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Chúng ta chẳng thể nào đấu lại Châu Á đâu. >> thêm dầu ăn >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0388|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|xem danh sách chung của nhà >> Anh ấy hay tạt qua chỗ tôi. >> Hùng xóa mất món của mình rồi|SHARED_HISTORY
+19-0389|Trong chat riêng|tự soạn + wildchat|mở|không dấu|xem danh sách chung của nhà >> hãy giúp tôi đăng bài twitter chi tiết, thêm nhiều icon về chủ đề, về những chú rùa dễ thương >> khoi phuc mon vua xoa|SHARED_RESTORE
+19-0390|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: sữa, cà chua >> [Mai] Tôi đang chơi guitar. >> giao Dũng gọi thợ sửa máy lạnh hạn ngày 30|TASK_ASSIGN person=Dũng due=2026-12-30
+19-0391|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hạnh] Tôi đã nghĩ là bạn sẽ nghỉ đêm ở Boston. >> giao Binh mua bim cho be|SHARED_ASSIGN item=bỉm cho bé person=Bình
+19-0392|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Tuấn] Tôi nghĩ là tôi thấy cái gì đó. >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0393|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Khoa] Hãy giải thích Theory of planned behavior trong ngành marketing >> hạn mua xong là chủ nhật|SHARED_SET due=2026-12-20
+19-0394|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] cần mua giấy vệ sinh, bột giặt, gạo >> [Sơn] để em >> [Hạnh] Động cơ điện là gì? >> còn thiếu gì|SHARED_LIST status=open
+19-0395|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua hành tây, trái cây, cà phê gói >> [Linh] để em >> [Dũng] Đó là một phản ứng tốt. >> ai đang giữ trái cây|SHARED_QUERY item=trái cây field=assignee
+19-0396|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua cà chua, hành tây, sữa >> [Phong] để em >> [Khoa] Tôi thích chơi golf. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0397|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] cần mua bột giặt, bỉm cho bé, trứng >> [Quân] để em >> [Sơn] Họ đã rất hào hứng. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0398|Gạch món, theo dõi|tự soạn + wildchat|mở|chuẩn|[nhóm] cần mua trái cây, thịt ba chỉ, bánh mì >> [Phong] để em >> [Mai] hãy trò chuyện với tôi bằng tiếng việt >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0399|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Linh >> Tom bật máy sưởi lên. >> thêm cà phê gói|SHARED_ADD item=cà phê gói
+19-0400|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|mở danh sách chung với Khoa >> Tôi nghĩ là mẹ tôi biết đấy. >> bot ơi mua cà phê gói rồi|SHARED_CHECK item=cà phê gói
+19-0401|Trong chat riêng|tự soạn + wildchat|mở|không dấu|mở danh sách chung với Ngọc >> Hello bạn hiểu tiếng việt không? >> cai nay de danh sach rieng cua minh thoi|SHOPPING_MOVE to=private
+19-0402|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Minh >> Tom rất mê bóng rổ. >> Minh mua gì rồi|SHARED_QUERY person=Minh
+19-0403|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|mở danh sách chung với Lan >> Tom có tàn nhang và mái tóc màu đỏ. >> báo mình khi Lan thêm món|SHARED_SET notify=true
+19-0404|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|mở danh sách chung với Tuấn >> Anh ấy đã tra chìa khóa vào ổ khóa. >> tat thong bao|SHARED_SET notify=false
+19-0405|Trong chat riêng|tự soạn + wildchat|mở|thêm từ đệm|mở danh sách chung với Linh >> hãy nói cho tôi biết cách bạn nhận xét một bài thuyết trình >> mời thêm Phong nhá|SHARED_INVITE person=Phong
+19-0406|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|mở danh sách chung với Dũng >> Con mèo đó thích ngủ gần tôi. >> bỏ Dũng ra|ASK action=SHARED_REMOVE_MEMBER
+19-0407|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|mở danh sách chung với Vy >> Tôi có mười người con. >> them hanh tay >> cho vào danh sách chung chứ không phải riêng nhe|SHOPPING_MOVE to=shared
+19-0408|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|mở danh sách chung với Quân >> Con chuột hamster của tôi bị sưng một bên tinh hoàn. >> Quân xóa mất món của mình rồi|SHARED_HISTORY
+19-0409|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|mở danh sách chung với Dũng >> hãy cho tôi 1 chủ đề về bán quần dài nam chuẩn seo được tìm kiếm nhiều nhất >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0410|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Thảo] Tom chưa lấy vợ. >> giao Dung in anh han thu 7 nay|TASK_ASSIGN person=Dũng due=2026-12-19
+19-0411|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Minh] Tom có nhiều người bạn ở Boston. >> giao Minh mua cá hồi|SHARED_ASSIGN item=cá hồi person=Minh
+19-0412|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Trang] Mary tựa đầu vào vai Tom rồi ngay lập tức ngủ thiếp đi. >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0413|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Yến] giải thích >> hạn mua xong là 25/12|SHARED_SET due=2026-12-25
+19-0414|Gạch món, theo dõi|tự soạn + wildchat|mở|không dấu|[nhóm] danh sách tiệc: rau muống, hành tây, cá hồi >> [Trang] thông tin riêng tư đó là gì >> con thieu gi|SHARED_LIST status=open
+19-0415|Gạch món, theo dõi|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] danh sách tiệc: cà chua, gạo, bánh mì >> [Mai] Tôi ghét chó. >> này ai đang giữ gạo|SHARED_QUERY item=gạo field=assignee
+19-0416|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: cà chua, nước mắm, rau muống >> [Minh] Đó là một rủi ro mà tôi sẵn sàng muốn nhận lấy. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0417|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách tiệc: bột giặt, sữa, rau muống >> [Bình] Tôi muốn sống mãi mãi. >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0418|Gạch món, theo dõi|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] danh sách tiệc: trái cây, giấy vệ sinh, gạo >> [Ngọc] câu D có phải đáp án đúng không? >> này tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0419|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Thảo: cá hồi, gạo >> Tôi khẳng định rằng tôi vô tội. >> thêm mì gói|SHARED_ADD item=mì gói
+19-0420|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|danh sách chung với Vy: sữa, gạo >> Tôi hiểu rằng đã có một sai lầm. >> mua sua roi|SHARED_CHECK item=sữa
+19-0421|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Mai: nước mắm, cà phê gói >> Tôi đặt câu hỏi làm sao để không phải bị vướng vào lỗi này >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0422|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|danh sách chung với Hùng: đậu phụ, trứng >> Tôi đã phải đồng ý. >> này Hùng mua gì rồi|SHARED_QUERY person=Hùng
+19-0423|Trong chat riêng|tự soạn + tatoeba|cất riêng|thêm từ đệm|danh sách chung với Quân: kem đánh răng, cà chua >> Cô ấy tin rằng cậu ta tự sát. >> này báo mình khi Quân thêm món|SHARED_SET notify=true
+19-0424|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Sơn: nước rửa chén, cá hồi >> Tôi giúp gì. >> tắt thông báo|SHARED_SET notify=false
+19-0425|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Ngọc: hành tây, sữa >> Bạn có thể trả lời các câu hỏi liên quan tới năm 2023 không >> mời thêm Linh|SHARED_INVITE person=Linh
+19-0426|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|danh sách chung với Quân: mì gói, trứng >> Tôi đã mời hàng xóm. >> bỏ Quân ra|ASK action=SHARED_REMOVE_MEMBER
+19-0427|Trong chat riêng|tự soạn + tatoeba|mở|thêm từ đệm|danh sách chung với Vy: kem đánh răng, cà chua >> Tom đang nhảy dây. >> thêm trứng >> này cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0428|Trong chat riêng|tự soạn + tatoeba|cất riêng|không dấu|danh sách chung với Tuấn: bánh mì, hành tây >> Tôi yêu bạn. >> Tuan xoa mat mon cua minh roi|SHARED_HISTORY
+19-0429|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|danh sách chung với Phong: cà phê gói, rau muống >> bạn hiểu được tiếng việt không? >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0430|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: sữa, cà chua >> [Ngọc] Tom đã hét lên. >> giao Hùng đặt vé hạn ngày 30|TASK_ASSIGN person=Hùng due=2026-12-30
+19-0431|Lập danh sách trong nhóm|tự soạn + tatoeba|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Trang] Mary gọt bút chì của mình. >> giao Hạnh mua gạo|SHARED_ASSIGN item=gạo person=Hạnh
+19-0432|Lập danh sách trong nhóm|tự soạn + tatoeba|cất riêng|viết tắt|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] Anh ta ghét bia. >> chia đều cho 3 ng|SHARED_SPLIT people=3
+19-0433|Lập danh sách trong nhóm|tự soạn + wildchat|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] quang lộ L vật lý là gì >> hạn mua xong là thứ 2 tuần sau|SHARED_SET due=2026-12-21
+19-0434|Gạch món, theo dõi|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] danh sách chung: bánh mì, kem đánh răng, bỉm cho bé >> [Mai] Đố bạn biết tôi đang làm gì >> à còn thiếu gì|SHARED_LIST status=open
+19-0435|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: sữa, cá hồi, cà chua >> [Dũng] Anh ấy bị sởi. >> ai đang giữ cá hồi|SHARED_QUERY item=cá hồi field=assignee
+19-0436|Gạch món, theo dõi|tự soạn + tatoeba|mở|chuẩn|[nhóm] danh sách chung: kem đánh răng, rau muống, nước mắm >> [Trang] Tôi thích làm vườn. >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0437|Gạch món, theo dõi|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] danh sách chung: nước mắm, dầu ăn, nước rửa chén >> [Mai] Tôi đi bộ rất nhiều. >> xong hết rồi, đóng danh sách nghen|SHARED_CLOSE
+19-0438|Gạch món, theo dõi|tự soạn + wildchat|mở|viết tắt|[nhóm] danh sách chung: bánh mì, gạo, bỉm cho bé >> [Hùng] làm thế nào để biết khi nào phân loại CTH và CTSH >> tổng hết bn, chia đi|EXPENSE_SPLIT
+19-0439|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Tôi thích nhất là mùa xuân. >> thêm nước rửa chén|SHARED_ADD item=nước rửa chén
+19-0440|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Con thỏ trèo lên ghế. >> mua kem đánh răng rồi|SHARED_CHECK item=kem đánh răng
+19-0441|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> High dimension trong thống kê là gì? >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0442|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Họ đã chuyển tới Guerrouma. >> Linh mua gì rồi|SHARED_QUERY person=Linh
+19-0443|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|xem danh sách chung của nhà >> Cái đấy vẫn cần xác nhận. >> báo mình khi Ngọc thêm món|SHARED_SET notify=true
+19-0444|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Tôi thất vọng. >> tat thong bao|SHARED_SET notify=false
+19-0445|Trong chat riêng|tự soạn + wildchat|mở|chuẩn|xem danh sách chung của nhà >> cặp bit liền kề trong c++ là gì >> mời thêm Bình|SHARED_INVITE person=Bình
+19-0446|Trong chat riêng|tự soạn + tatoeba|mở|chuẩn|xem danh sách chung của nhà >> Chúng ta có trách nhiệm bảo vệ môi trường. >> bỏ Khoa ra|ASK action=SHARED_REMOVE_MEMBER
+19-0447|Trong chat riêng|tự soạn + tatoeba|mở|không dấu|xem danh sách chung của nhà >> Cái cốc ở trên kệ. >> thêm cá hồi >> cho vao danh sach chung chu khong phai rieng|SHOPPING_MOVE to=shared
+19-0448|Trong chat riêng|tự soạn + tatoeba|cất riêng|chuẩn|xem danh sách chung của nhà >> Tôi đã xoá bình luận của mình. >> Sơn xóa mất món của mình rồi|SHARED_HISTORY
+19-0449|Trong chat riêng|tự soạn + wildchat|mở|thêm từ đệm|xem danh sách chung của nhà >> làm sao để tìm hiểu được công việc phù hợp với tôi? >> ừm khôi phục món vừa xóa|SHARED_RESTORE
+19-0450|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Yến] Anh ấy đã trói kẻ cắp. >> giao Trang in ảnh hạn mùng 1 tháng sau|TASK_ASSIGN person=Trang due=2027-01-01
+19-0451|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Thảo] thêm mì gói|SHARED_ADD item=mì gói by=Thảo
+19-0452|Lập danh sách trong nhóm|tự soạn|mở|viết tắt|[nhóm] tạo danh sách đi chợ chung >> [Sơn] trứng vs kem đánh răng nữa|SHARED_ADD item=trứng,kem đánh răng by=Sơn
+19-0453|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Lan] de em mua hanh tay|SHARED_ASSIGN item=hành tây person=Lan
+19-0454|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] hanh tay minh lo|SHARED_ASSIGN item=hành tây person=Ngọc
+19-0455|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hùng] thêm rau muống >> [Hạnh] có rau muống rồi mà|SHARED_CONFLICT item=rau muống
+19-0456|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] ờ thêm nước mắm >> [Tuấn] mua rồi nha|SHARED_CHECK item=nước mắm by=Tuấn
+19-0457|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Minh] them dau phu >> [Minh] à thôi bỏ|SHARED_REMOVE item=đậu phụ
+19-0458|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Yến] ai mua bột giặt chưa|SHARED_QUERY item=bột giặt
+19-0459|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: dầu ăn, hành tây >> giao Linh mua dầu ăn|SHARED_ASSIGN item=dầu ăn person=Linh
+19-0460|Lập danh sách trong nhóm|tự soạn|cất riêng|viết tắt|[nhóm] danh sách đồ đi cắm trại: sữa, cá hồi >> chia đều cho 3 ng|SHARED_SPLIT people=3
+19-0461|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Nam] nhà em có sẵn rau muống|SHARED_CHECK item=rau muống by=Nam
+19-0462|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] danh sách đồ đi cắm trại: trứng, cá hồi >> han mua xong la ngay 30|SHARED_SET due=2026-12-30
+19-0463|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Sơn] mua bánh kem nữa|SHARED_ADD item=mua bánh kem by=Sơn
+19-0464|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: cá hồi, bột giặt, trứng >> [Minh] ờ mua cá hồi rồi|SHARED_CHECK item=cá hồi by=Minh
+19-0465|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bánh mì, bột giặt, gạo >> [Mai] xong hết phần mình|SHARED_CHECK by=Mai item=assigned
+19-0466|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua giấy vệ sinh, nước mắm, trái cây >> [Quân] để em >> con thieu gi|SHARED_LIST status=open
+19-0467|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua kem đánh răng, rau muống, đậu phụ >> [Tuấn] để em >> ai đang giữ rau muống|SHARED_QUERY item=rau muống field=assignee
+19-0468|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: rau muống, bỉm cho bé, nước rửa chén >> [Linh] mua rau muống rồi >> [Ngọc] mình cũng mua rau muống rồi|SHARED_CONFLICT item=rau muống
+19-0469|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: cà phê gói, gạo, sữa >> [Linh] mua ca phe goi het 20k|EXPENSE_SHARED label=cà phê gói amount=20000 person=Linh
+19-0470|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: nước mắm, rau muống, nước rửa chén >> [Sơn] nước rửa chén ko có, thay sữa dc ko|SHARED_REPLACE_ASK item=nước rửa chén by=sữa
+19-0471|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua đậu phụ, trái cây, cà chua >> [Minh] để em >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0472|Gạch món, theo dõi|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách chung: trái cây, thịt ba chỉ, cà chua >> [Hùng] ờ cho em rút, bận rồi|SHARED_UNASSIGN person=Hùng
+19-0473|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua giấy vệ sinh, cà phê gói, mì gói >> [Quân] để em >> xong hết r, đóng danh sách|SHARED_CLOSE
+19-0474|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua gạo, cá hồi, dầu ăn >> [Hạnh] để em >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0475|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: mì gói, cà chua, bột giặt >> [Sơn] ờ mua mì gói rồi >> con gi nua|SHARED_LIST status=open
+19-0476|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Bình >> thêm nước mắm|SHARED_ADD item=nước mắm
+19-0477|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Tuấn >> mua trứng rồi|SHARED_CHECK item=trứng
+19-0478|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Phong >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0479|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Khoa >> Khoa mua gì rồi|SHARED_QUERY person=Khoa
+19-0480|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Khoa >> báo mình khi Khoa thêm món|SHARED_SET notify=true
+19-0481|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Trang >> ừm tắt thông báo|SHARED_SET notify=false
+19-0482|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Sơn >> mời thêm Linh|SHARED_INVITE person=Linh
+19-0483|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Lan >> bỏ Lan ra|ASK action=SHARED_REMOVE_MEMBER
+19-0484|Trong chat riêng|tự soạn|mở|không dấu|mở danh sách chung với Khoa >> thêm nước rửa chén >> cho vao danh sach chung chu khong phai rieng|SHOPPING_MOVE to=shared
+19-0485|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Lan >> Lan xóa mất món của mình rồi|SHARED_HISTORY
+19-0486|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Bình >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0487|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà chua, bột giặt >> [Hùng] đói quá|NONE
+19-0488|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: rau muống, đậu phụ >> [Yến] bột giặt dở lắm đừng mua|ASK
+19-0489|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà chua, nước rửa chén >> [Hoa] mai mấy giờ đi|NONE
+19-0490|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: dầu ăn, cà chua >> [Khoa] à haha đúng rồi|NONE
+19-0491|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách chung: cà chua, gạo >> [Hùng] tối nay ăn gì|NONE
+19-0492|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: dầu ăn, hành tây >> giao Trang mua bánh kem hạn mùng 1 tháng sau|TASK_ASSIGN person=Trang due=2027-01-01
+19-0493|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: đậu phụ, gạo >> [Trang] mình mua xe rồi nha mọi người|NONE
+19-0494|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: hành tây, bánh mì >> [Minh] à gửi ảnh hôm qua đi|NONE
+19-0495|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] thêm trái cây|SHARED_ADD item=trái cây by=Hoa
+19-0496|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] bỉm cho bé với hành tây nữa|SHARED_ADD item=bỉm cho bé,hành tây by=Bình
+19-0497|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] de em mua rau muong|SHARED_ASSIGN item=rau muống person=Bình
+19-0498|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Khoa] rau muong minh lo|SHARED_ASSIGN item=rau muống person=Khoa
+19-0499|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] thêm đậu phụ >> [Linh] có đậu phụ rồi mà|SHARED_CONFLICT item=đậu phụ
+19-0500|Lập danh sách trong nhóm|tự soạn|cất riêng|viết tắt|[nhóm] cả nhà cần mua gì ghi vào đây >> [Minh] thêm bánh mì >> [Dũng] mua r nha|SHARED_CHECK item=bánh mì by=Dũng
+19-0501|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Ngọc] thêm đậu phụ >> [Ngọc] à thôi bỏ|SHARED_REMOVE item=đậu phụ
+19-0502|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] à ai mua dầu ăn chưa|SHARED_QUERY item=dầu ăn
+19-0503|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> giao Phong mua trung|SHARED_ASSIGN item=trứng person=Phong
+19-0504|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0505|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] nhà em có sẵn thịt ba chỉ|SHARED_CHECK item=thịt ba chỉ by=Yến
+19-0506|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> này hạn mua xong là thứ 6|SHARED_SET due=2026-12-18
+19-0507|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Ngọc] gọi thợ sửa máy lạnh nữa|SHARED_ADD item=gọi thợ sửa máy lạnh by=Ngọc
+19-0508|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua gạo, giấy vệ sinh, cà chua >> [Yến] để em >> [Lan] mua gao roi|SHARED_CHECK item=gạo by=Lan
+19-0509|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] cần mua nước mắm, dầu ăn, sữa >> [Dũng] để em >> [Sơn] bot ơi xong hết phần mình|SHARED_CHECK by=Sơn item=assigned
+19-0510|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: sữa, đậu phụ, giấy vệ sinh >> còn thiếu gì|SHARED_LIST status=open
+19-0511|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: mì gói, gạo, trái cây >> bot ơi ai đang giữ gạo|SHARED_QUERY item=gạo field=assignee
+19-0512|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua thịt ba chỉ, sữa, trái cây >> [Minh] để em >> [Nam] mua thịt ba chỉ rồi >> [Hạnh] mình cũng mua thịt ba chỉ rồi|SHARED_CONFLICT item=thịt ba chỉ
+19-0513|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua bột giặt, kem đánh răng, rau muống >> [Dũng] để em >> [Nam] mua bột giặt hết 100k|EXPENSE_SHARED label=bột giặt amount=100000 person=Nam
+19-0514|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua hành tây, sữa, đậu phụ >> [Dũng] để em >> [Linh] đậu phụ không có, thay bỉm cho bé được không|SHARED_REPLACE_ASK item=đậu phụ by=bỉm cho bé
+19-0515|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: cá hồi, hành tây, mì gói >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0516|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] cần mua nước rửa chén, bánh mì, nước mắm >> [Hoa] để em >> [Yến] cho em rút, bận rồi|SHARED_UNASSIGN person=Yến
+19-0517|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: dầu ăn, trái cây, bánh mì >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0518|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: nước rửa chén, mì gói, hành tây >> ừm tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0519|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua kem đánh răng, rau muống, nước mắm >> [Nam] để em >> [Sơn] mua kem đánh răng rồi >> con gi nua|SHARED_LIST status=open
+19-0520|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Hạnh: nước rửa chén, hành tây >> them trung|SHARED_ADD item=trứng
+19-0521|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Thảo: cà chua, cà phê gói >> ừm mua cà chua rồi|SHARED_CHECK item=cà chua
+19-0522|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Mai: bột giặt, nước mắm >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0523|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Linh: trái cây, gạo >> Linh mua gì rồi|SHARED_QUERY person=Linh
+19-0524|Trong chat riêng|tự soạn|cất riêng|thêm từ đệm|danh sách chung với Linh: gạo, thịt ba chỉ >> báo mình khi Linh thêm món nhé|SHARED_SET notify=true
+19-0525|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Mai: bột giặt, mì gói >> tắt thông báo|SHARED_SET notify=false
+19-0526|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Hùng: cà phê gói, rau muống >> mời thêm Vy giúp mình|SHARED_INVITE person=Vy
+19-0527|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Hạnh: đậu phụ, gạo >> bỏ Hạnh ra|ASK action=SHARED_REMOVE_MEMBER
+19-0528|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Vy: cà phê gói, trứng >> thêm cà chua >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0529|Trong chat riêng|tự soạn|cất riêng|viết tắt|danh sách chung với Sơn: dầu ăn, nước rửa chén >> Sơn xóa mất món của mk r|SHARED_HISTORY
+19-0530|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Hạnh: dầu ăn, rau muống >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0531|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hùng] đói quá|NONE
+19-0532|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Quân] cá hồi dở lắm đừng mua|ASK
+19-0533|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] mai may gio di|NONE
+19-0534|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] tạo danh sách đi chợ chung >> [Hùng] haha đúng r|NONE
+19-0535|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Thảo] tối nay ăn gì|NONE
+19-0536|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> giao Son dat ve han ngay kia|TASK_ASSIGN person=Sơn due=2026-12-18
+19-0537|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] tạo danh sách đi chợ chung >> [Trang] mk mua xe r nha mọi ng|NONE
+19-0538|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Linh] gui anh hom qua di|NONE
+19-0539|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, cà phê gói >> [Nam] thêm kem đánh răng|SHARED_ADD item=kem đánh răng by=Nam
+19-0540|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: nước rửa chén, kem đánh răng >> [Trang] dầu ăn với trứng nữa nhe|SHARED_ADD item=dầu ăn,trứng by=Trang
+19-0541|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: đậu phụ, nước mắm >> [Sơn] để em mua đậu phụ|SHARED_ASSIGN item=đậu phụ person=Sơn
+19-0542|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: rau muống, cà phê gói >> [Bình] rau muống mình lo|SHARED_ASSIGN item=rau muống person=Bình
+19-0543|Lập danh sách trong nhóm|tự soạn|mở|viết tắt|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, dầu ăn >> [Hùng] thêm cá hồi >> [Sơn] có cá hồi r mà|SHARED_CONFLICT item=cá hồi
+19-0544|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: mì gói, cà phê gói >> [Hoa] them ca hoi >> [Thảo] mua r nha|SHARED_CHECK item=cá hồi by=Thảo
+19-0545|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, hành tây >> [Tuấn] thêm cà chua >> [Tuấn] à thôi bỏ nhá|SHARED_REMOVE item=cà chua
+19-0546|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, trứng >> [Phong] ai mua giấy vệ sinh chưa|SHARED_QUERY item=giấy vệ sinh
+19-0547|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Hạnh mua bánh mì|SHARED_ASSIGN item=bánh mì person=Hạnh
+19-0548|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0549|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: cà chua, bỉm cho bé >> [Quân] nhà em có sẵn bỉm cho bé nhá|SHARED_CHECK item=bỉm cho bé by=Quân
+19-0550|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> hạn mua xong là ngày kia|SHARED_SET due=2026-12-18
+19-0551|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, trứng >> [Quân] đặt vé nữa nghen|SHARED_ADD item=đặt vé by=Quân
+19-0552|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bánh mì, giấy vệ sinh, trứng >> [Hạnh] mua bánh mì rồi|SHARED_CHECK item=bánh mì by=Hạnh
+19-0553|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: nước mắm, cà chua, sữa >> [Thảo] xong het phan minh|SHARED_CHECK by=Thảo item=assigned
+19-0554|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: sữa, nước mắm, cà chua >> con thieu gi|SHARED_LIST status=open
+19-0555|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: trứng, bỉm cho bé, dầu ăn >> ai đang giữ bỉm cho bé|SHARED_QUERY item=bỉm cho bé field=assignee
+19-0556|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách tiệc: mì gói, đậu phụ, cá hồi >> [Hạnh] mua mì gói rồi >> [Yến] mk cũng mua mì gói r|SHARED_CONFLICT item=mì gói
+19-0557|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bánh mì, rau muống, đậu phụ >> [Minh] mua bánh mì hết 80k|EXPENSE_SHARED label=bánh mì amount=80000 person=Minh
+19-0558|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: rau muống, nước mắm, hành tây >> [Vy] ờ hành tây không có, thay đậu phụ được không|SHARED_REPLACE_ASK item=hành tây by=đậu phụ
+19-0559|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: dầu ăn, cà chua, hành tây >> nhac ai chua mua di|SHARED_REMIND
+19-0560|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] danh sách tiệc: cà phê gói, nước rửa chén, đậu phụ >> [Ngọc] cho em rút, bận rồi|SHARED_UNASSIGN person=Ngọc
+19-0561|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bỉm cho bé, giấy vệ sinh, cá hồi >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0562|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: gạo, bột giặt, cà chua >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0563|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: sữa, thịt ba chỉ, nước mắm >> [Ngọc] mua sữa rồi >> này còn gì nữa|SHARED_LIST status=open
+19-0564|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> them giay ve sinh|SHARED_ADD item=giấy vệ sinh
+19-0565|Trong chat riêng|tự soạn|mở|thêm từ đệm|xem danh sách chung của nhà >> ừm mua bánh mì rồi|SHARED_CHECK item=bánh mì
+19-0566|Trong chat riêng|tự soạn|mở|thêm từ đệm|xem danh sách chung của nhà >> à cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0567|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> Minh mua gì rồi|SHARED_QUERY person=Minh
+19-0568|Trong chat riêng|tự soạn|cất riêng|chuẩn|xem danh sách chung của nhà >> báo mình khi Minh thêm món|SHARED_SET notify=true
+19-0569|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> tắt thông báo|SHARED_SET notify=false
+19-0570|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> moi them Nam|SHARED_INVITE person=Nam
+19-0571|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> bo Hoa ra|ASK action=SHARED_REMOVE_MEMBER
+19-0572|Trong chat riêng|tự soạn|mở|thêm từ đệm|xem danh sách chung của nhà >> thêm mì gói >> cho vào danh sách chung chứ không phải riêng nhé|SHOPPING_MOVE to=shared
+19-0573|Trong chat riêng|tự soạn|cất riêng|chuẩn|xem danh sách chung của nhà >> Tuấn xóa mất món của mình rồi|SHARED_HISTORY
+19-0574|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0575|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: sữa, hành tây >> [Linh] đói quá|NONE
+19-0576|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: nước mắm, bỉm cho bé >> [Lan] rau muống dở lắm đừng mua|ASK
+19-0577|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: trái cây, dầu ăn >> [Sơn] à mai mấy giờ đi|NONE
+19-0578|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: đậu phụ, cà phê gói >> [Nam] haha đúng rồi|NONE
+19-0579|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] danh sách chung: trứng, cà phê gói >> [Linh] tối nay ăn j|NONE
+19-0580|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: giấy vệ sinh, bỉm cho bé >> giao Sơn gọi thợ sửa máy lạnh hạn mùng 1 tháng sau|TASK_ASSIGN person=Sơn due=2027-01-01
+19-0581|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] danh sách chung: mì gói, nước mắm >> [Yến] mk mua xe r nha mọi ng|NONE
+19-0582|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: nước mắm, dầu ăn >> [Bình] này gửi ảnh hôm qua đi|NONE
+19-0583|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Vy] thêm hành tây|SHARED_ADD item=hành tây by=Vy
+19-0584|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Thảo] mi goi voi ca hoi nua|SHARED_ADD item=mì gói,cá hồi by=Thảo
+19-0585|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] để em mua sữa nhá|SHARED_ASSIGN item=sữa person=Trang
+19-0586|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Thảo] mi goi minh lo|SHARED_ASSIGN item=mì gói person=Thảo
+19-0587|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Bình] thêm giấy vệ sinh >> [Ngọc] có giấy vệ sinh rồi mà|SHARED_CONFLICT item=giấy vệ sinh
+19-0588|Lập danh sách trong nhóm|tự soạn|cất riêng|viết tắt|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Khoa] thêm gạo >> [Mai] mua r nha|SHARED_CHECK item=gạo by=Mai
+19-0589|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] thêm thịt ba chỉ >> [Minh] a thoi bo|SHARED_REMOVE item=thịt ba chỉ
+19-0590|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Quân] ai mua kem danh rang chua|SHARED_QUERY item=kem đánh răng
+19-0591|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> giao Hoa mua giay ve sinh|SHARED_ASSIGN item=giấy vệ sinh person=Hoa
+19-0592|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> chia deu cho 3 nguoi|SHARED_SPLIT people=3
+19-0593|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Sơn] nha em co san sua|SHARED_CHECK item=sữa by=Sơn
+19-0594|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> hạn mua xong là ngày 30|SHARED_SET due=2026-12-30
+19-0595|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] đón bà nữa|SHARED_ADD item=đón bà by=Nam
+19-0596|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: dầu ăn, trứng, rau muống >> [Hùng] ừm mua dầu ăn rồi|SHARED_CHECK item=dầu ăn by=Hùng
+19-0597|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: bột giặt, cà phê gói, rau muống >> [Tuấn] xong hết phần mình nhe|SHARED_CHECK by=Tuấn item=assigned
+19-0598|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua cà phê gói, kem đánh răng, gạo >> [Phong] để em >> còn thiếu j|SHARED_LIST status=open
+19-0599|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua cà phê gói, nước mắm, dầu ăn >> [Trang] để em >> ai đang giữ nước mắm|SHARED_QUERY item=nước mắm field=assignee
+19-0600|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: kem đánh răng, cà chua, rau muống >> [Ngọc] mua kem danh rang roi >> [Sơn] à mình cũng mua kem đánh răng rồi|SHARED_CONFLICT item=kem đánh răng
+19-0601|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: trứng, bánh mì, thịt ba chỉ >> [Hùng] ê mua trứng hết 65k|EXPENSE_SHARED label=trứng amount=65000 person=Hùng
+19-0602|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: đậu phụ, thịt ba chỉ, trái cây >> [Vy] trái cây không có, thay bột giặt được không|SHARED_REPLACE_ASK item=trái cây by=bột giặt
+19-0603|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] cần mua bỉm cho bé, giấy vệ sinh, kem đánh răng >> [Trang] để em >> này nhắc ai chưa mua đi|SHARED_REMIND
+19-0604|Gạch món, theo dõi|tự soạn|cất riêng|viết tắt|[nhóm] danh sách chung: kem đánh răng, dầu ăn, cà chua >> [Dũng] cho em rút, bận r|SHARED_UNASSIGN person=Dũng
+19-0605|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua rau muống, nước rửa chén, hành tây >> [Vy] để em >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0606|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua nước mắm, nước rửa chén, cá hồi >> [Mai] để em >> tổng hết bn, chia đi|EXPENSE_SPLIT
+19-0607|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: cà chua, giấy vệ sinh, bỉm cho bé >> [Ngọc] này mua cà chua rồi >> còn gì nữa|SHARED_LIST status=open
+19-0608|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Nam >> thêm cá hồi|SHARED_ADD item=cá hồi
+19-0609|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Vy >> mua bột giặt rồi|SHARED_CHECK item=bột giặt
+19-0610|Trong chat riêng|tự soạn|mở|viết tắt|mở danh sách chung với Nam >> cái này để danh sách riêng của mk thôi|SHOPPING_MOVE to=private
+19-0611|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Bình >> Bình mua gì rồi|SHARED_QUERY person=Bình
+19-0612|Trong chat riêng|tự soạn|cất riêng|thêm từ đệm|mở danh sách chung với Sơn >> à báo mình khi Sơn thêm món|SHARED_SET notify=true
+19-0613|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Lan >> tắt thông báo|SHARED_SET notify=false
+19-0614|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Ngọc >> mời thêm Trang|SHARED_INVITE person=Trang
+19-0615|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Quân >> bỏ Quân ra|ASK action=SHARED_REMOVE_MEMBER
+19-0616|Trong chat riêng|tự soạn|mở|không dấu|mở danh sách chung với Trang >> thêm bột giặt >> cho vao danh sach chung chu khong phai rieng|SHOPPING_MOVE to=shared
+19-0617|Trong chat riêng|tự soạn|cất riêng|không dấu|mở danh sách chung với Khoa >> Khoa xoa mat mon cua minh roi|SHARED_HISTORY
+19-0618|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Minh >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0619|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Linh] doi qua|NONE
+19-0620|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Mai] thịt ba chỉ dở lắm đừng mua|ASK
+19-0621|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Vy] mai mấy giờ đi|NONE
+19-0622|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Khoa] haha đúng rồi|NONE
+19-0623|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] tạo danh sách đi chợ chung >> [Vy] tối nay ăn j|NONE
+19-0624|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Sơn đặt vé hạn 5/1|TASK_ASSIGN person=Sơn due=2027-01-05
+19-0625|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] minh mua xe roi nha moi nguoi|NONE
+19-0626|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Dũng] gửi ảnh hôm qua đi|NONE
+19-0627|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Lan] thêm đậu phụ|SHARED_ADD item=đậu phụ by=Lan
+19-0628|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Dũng] cà chua với bánh mì nữa|SHARED_ADD item=cà chua,bánh mì by=Dũng
+19-0629|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Phong] để em mua sữa|SHARED_ASSIGN item=sữa person=Phong
+19-0630|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Yến] bột giặt mình lo|SHARED_ASSIGN item=bột giặt person=Yến
+19-0631|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Thảo] thêm cà chua >> [Trang] có cà chua rồi mà|SHARED_CONFLICT item=cà chua
+19-0632|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Mai] thêm bột giặt >> [Quân] mua rồi nha|SHARED_CHECK item=bột giặt by=Quân
+19-0633|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Mai] them dau an >> [Mai] a thoi bo|SHARED_REMOVE item=dầu ăn
+19-0634|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Nam] ừm ai mua đậu phụ chưa|SHARED_QUERY item=đậu phụ
+19-0635|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: đậu phụ, bánh mì >> à giao Ngọc mua đậu phụ|SHARED_ASSIGN item=đậu phụ person=Ngọc
+19-0636|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: sữa, bánh mì >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0637|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Nam] nha em co san ca phe goi|SHARED_CHECK item=cà phê gói by=Nam
+19-0638|Lập danh sách trong nhóm|tự soạn|mở|viết tắt|[nhóm] danh sách đồ đi cắm trại: sữa, gạo >> hạn mua xong là mùng 1 thg sau|SHARED_SET due=2027-01-01
+19-0639|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hoa] in ảnh nữa|SHARED_ADD item=in ảnh by=Hoa
+19-0640|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua nước mắm, sữa, nước rửa chén >> [Trang] để em >> [Ngọc] mua nước mắm rồi|SHARED_CHECK item=nước mắm by=Ngọc
+19-0641|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua bánh mì, dầu ăn, gạo >> [Phong] để em >> [Linh] xong hết phần mình|SHARED_CHECK by=Linh item=assigned
+19-0642|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: trứng, cà phê gói, dầu ăn >> à còn thiếu gì|SHARED_LIST status=open
+19-0643|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: sữa, mì gói, gạo >> à ai đang giữ mì gói|SHARED_QUERY item=mì gói field=assignee
+19-0644|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua cá hồi, bánh mì, cà phê gói >> [Hạnh] để em >> [Minh] mua cá hồi rồi >> [Nam] mình cũng mua cá hồi rồi|SHARED_CONFLICT item=cá hồi
+19-0645|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] cần mua rau muống, sữa, cà chua >> [Hạnh] để em >> [Sơn] ê mua rau muống hết 70k|EXPENSE_SHARED label=rau muống amount=70000 person=Sơn
+19-0646|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua nước mắm, đậu phụ, bánh mì >> [Trang] để em >> [Thảo] banh mi khong co, thay mi goi duoc khong|SHARED_REPLACE_ASK item=bánh mì by=mì gói
+19-0647|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: giấy vệ sinh, nước rửa chén, dầu ăn >> nhac ai chua mua di|SHARED_REMIND
+19-0648|Gạch món, theo dõi|tự soạn|cất riêng|không dấu|[nhóm] cần mua cà chua, nước mắm, bột giặt >> [Hoa] để em >> [Lan] cho em rut, ban roi|SHARED_UNASSIGN person=Lan
+19-0649|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: mì gói, nước mắm, gạo >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0650|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: cà phê gói, mì gói, đậu phụ >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0651|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua hành tây, bánh mì, kem đánh răng >> [Lan] để em >> [Trang] mua hành tây rồi >> còn j nữa|SHARED_LIST status=open
+19-0652|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Linh: cá hồi, cà phê gói >> thêm sữa nhá|SHARED_ADD item=sữa
+19-0653|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Mai: rau muống, nước mắm >> mua rau muong roi|SHARED_CHECK item=rau muống
+19-0654|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Sơn: cá hồi, bánh mì >> ê cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0655|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Tuấn: rau muống, dầu ăn >> Tuấn mua gì rồi|SHARED_QUERY person=Tuấn
+19-0656|Trong chat riêng|tự soạn|cất riêng|chuẩn|danh sách chung với Linh: cà phê gói, cà chua >> báo mình khi Linh thêm món|SHARED_SET notify=true
+19-0657|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Ngọc: sữa, bột giặt >> tắt thông báo|SHARED_SET notify=false
+19-0658|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Bình: thịt ba chỉ, bỉm cho bé >> ê mời thêm Nam|SHARED_INVITE person=Nam
+19-0659|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Dũng: bánh mì, dầu ăn >> bỏ Dũng ra|ASK action=SHARED_REMOVE_MEMBER
+19-0660|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Yến: cá hồi, bánh mì >> thêm cà chua >> cho vào danh sách chung chứ không phải riêng nhé|SHOPPING_MOVE to=shared
+19-0661|Trong chat riêng|tự soạn|cất riêng|viết tắt|danh sách chung với Linh: cà phê gói, cà chua >> Linh xóa mất món của mk r|SHARED_HISTORY
+19-0662|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Phong: sữa, nước mắm >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0663|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] danh sách chung: rau muống, bánh mì >> [Hùng] doi qua|NONE
+19-0664|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: dầu ăn, bánh mì >> [Hùng] cà chua dở lắm đừng mua|ASK
+19-0665|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: trái cây, cà chua >> [Minh] ừm mai mấy giờ đi|NONE
+19-0666|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: rau muống, bỉm cho bé >> [Tuấn] haha đúng rồi|NONE
+19-0667|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] danh sách chung: gạo, nước rửa chén >> [Hoa] tối nay ăn j|NONE
+19-0668|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: thịt ba chỉ, bỉm cho bé >> giao Sơn book nhà hàng hạn mai|TASK_ASSIGN person=Sơn due=2026-12-17
+19-0669|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: gạo, bột giặt >> [Nam] ừm mình mua xe rồi nha mọi người|NONE
+19-0670|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: nước mắm, hành tây >> [Ngọc] này gửi ảnh hôm qua đi|NONE
+19-0671|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] them sua|SHARED_ADD item=sữa by=Hùng
+19-0672|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] à trứng với hành tây nữa|SHARED_ADD item=trứng,hành tây by=Linh
+19-0673|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] để em mua bột giặt|SHARED_ASSIGN item=bột giặt person=Linh
+19-0674|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hạnh] cá hồi mình lo nhé|SHARED_ASSIGN item=cá hồi person=Hạnh
+19-0675|Lập danh sách trong nhóm|tự soạn|mở|viết tắt|[nhóm] cả nhà cần mua gì ghi vào đây >> [Quân] thêm cà phê gói >> [Minh] có cà phê gói r mà|SHARED_CONFLICT item=cà phê gói
+19-0676|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] thêm trứng >> [Tuấn] mua rồi nha|SHARED_CHECK item=trứng by=Tuấn
+19-0677|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Dũng] thêm cà phê gói >> [Dũng] à thôi bỏ nha|SHARED_REMOVE item=cà phê gói
+19-0678|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] bot ơi ai mua trái cây chưa|SHARED_QUERY item=trái cây
+19-0679|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> giao Dũng mua nước mắm nhé|SHARED_ASSIGN item=nước mắm person=Dũng
+19-0680|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, gạo >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0681|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] nhà em có sẵn mì gói nghen|SHARED_CHECK item=mì gói by=Tuấn
+19-0682|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> hạn mua xong là ngày 30|SHARED_SET due=2026-12-30
+19-0683|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Tuấn] đón bà nữa|SHARED_ADD item=đón bà by=Tuấn
+19-0684|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách tiệc: trái cây, đậu phụ, mì gói >> [Lan] mua trái cây r|SHARED_CHECK item=trái cây by=Lan
+19-0685|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: rau muống, cà chua, thịt ba chỉ >> [Hùng] xong het phan minh|SHARED_CHECK by=Hùng item=assigned
+19-0686|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: rau muống, kem đánh răng, dầu ăn >> bot ơi còn thiếu gì|SHARED_LIST status=open
+19-0687|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bột giặt, kem đánh răng, cá hồi >> ai đang giữ kem đánh răng|SHARED_QUERY item=kem đánh răng field=assignee
+19-0688|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: sữa, nước mắm, cà chua >> [Vy] ừm mua sữa rồi >> [Phong] minh cung mua sua roi|SHARED_CONFLICT item=sữa
+19-0689|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bột giặt, sữa, cá hồi >> [Bình] mua bột giặt hết 65k|EXPENSE_SHARED label=bột giặt amount=65000 person=Bình
+19-0690|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: rau muống, cà phê gói, bánh mì >> [Phong] banh mi khong co, thay trung duoc khong|SHARED_REPLACE_ASK item=bánh mì by=trứng
+19-0691|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bỉm cho bé, nước rửa chén, nước mắm >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0692|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] danh sách tiệc: hành tây, nước rửa chén, kem đánh răng >> [Vy] cho em rút, bận rồi|SHARED_UNASSIGN person=Vy
+19-0693|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: hành tây, mì gói, bánh mì >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0694|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: rau muống, sữa, kem đánh răng >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0695|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: kem đánh răng, giấy vệ sinh, đậu phụ >> [Quân] mua kem đánh răng rồi >> à còn gì nữa|SHARED_LIST status=open
+19-0696|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> them sua|SHARED_ADD item=sữa
+19-0697|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> mua cà phê gói rồi|SHARED_CHECK item=cà phê gói
+19-0698|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Quân >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0699|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> Hùng mua gì rồi|SHARED_QUERY person=Hùng
+19-0700|Trong chat riêng|tự soạn|cất riêng|thêm từ đệm|xem danh sách chung của nhà >> báo mình khi Khoa thêm món nghen|SHARED_SET notify=true
+19-0701|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Sơn >> tắt thông báo|SHARED_SET notify=false
+19-0702|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> mời thêm Mai|SHARED_INVITE person=Mai
+19-0703|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> bỏ Sơn ra|ASK action=SHARED_REMOVE_MEMBER
+19-0704|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Phong >> thêm rau muống >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0705|Trong chat riêng|tự soạn|cất riêng|chuẩn|xem danh sách chung của nhà >> Phong xóa mất món của mình rồi|SHARED_HISTORY
+19-0706|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Dũng: mì gói, hành tây >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0707|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] đói quá|NONE
+19-0708|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] nước rửa chén dở lắm đừng mua|ASK
+19-0709|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Khoa] mai mấy giờ đi|NONE
+19-0710|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Nam] haha đúng rồi|NONE
+19-0711|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hùng] tối nay ăn gì|NONE
+19-0712|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Thảo mua bánh kem hạn thứ 7 này|TASK_ASSIGN person=Thảo due=2026-12-19
+19-0713|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] tạo danh sách đi chợ chung >> [Vy] mk mua xe r nha mọi ng|NONE
+19-0714|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Nam] gửi ảnh hôm qua đi|NONE
+19-0715|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: mì gói, bánh mì >> [Yến] thêm giấy vệ sinh|SHARED_ADD item=giấy vệ sinh by=Yến
+19-0716|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, nước rửa chén >> [Thảo] ca hoi voi bot giat nua|SHARED_ADD item=cá hồi,bột giặt by=Thảo
+19-0717|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: gạo, dầu ăn >> [Hạnh] để em mua gạo|SHARED_ASSIGN item=gạo person=Hạnh
+19-0718|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, giấy vệ sinh >> [Tuấn] kem đánh răng mình lo|SHARED_ASSIGN item=kem đánh răng person=Tuấn
+19-0719|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: dầu ăn, gạo >> [Yến] thêm mì gói >> [Quân] ừm có mì gói rồi mà|SHARED_CONFLICT item=mì gói
+19-0720|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: trứng, dầu ăn >> [Minh] them mi goi >> [Dũng] mua rồi nha|SHARED_CHECK item=mì gói by=Dũng
+19-0721|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, nước rửa chén >> [Ngọc] này thêm thịt ba chỉ >> [Ngọc] à thôi bỏ|SHARED_REMOVE item=thịt ba chỉ
+19-0722|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: hành tây, cà chua >> [Tuấn] ê ai mua hành tây chưa|SHARED_QUERY item=hành tây
+19-0723|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Dũng mua nước mắm|SHARED_ASSIGN item=nước mắm person=Dũng
+19-0724|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: cà phê gói, kem đánh răng >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0725|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: thịt ba chỉ, gạo >> [Dũng] nha em co san gao|SHARED_CHECK item=gạo by=Dũng
+19-0726|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> hạn mua xong là thứ 7 này nhe|SHARED_SET due=2026-12-19
+19-0727|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: rau muống, cà phê gói >> [Mai] gọi thợ sửa máy lạnh nữa|SHARED_ADD item=gọi thợ sửa máy lạnh by=Mai
+19-0728|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: trái cây, sữa, nước mắm >> [Hùng] mua trai cay roi|SHARED_CHECK item=trái cây by=Hùng
+19-0729|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cá hồi, nước mắm, nước rửa chén >> [Dũng] xong hết phần mình|SHARED_CHECK by=Dũng item=assigned
+19-0730|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua mì gói, trái cây, giấy vệ sinh >> [Lan] để em >> còn thiếu gì|SHARED_LIST status=open
+19-0731|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] cần mua giấy vệ sinh, sữa, thịt ba chỉ >> [Tuấn] để em >> bot ơi ai đang giữ sữa|SHARED_QUERY item=sữa field=assignee
+19-0732|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: nước rửa chén, thịt ba chỉ, gạo >> [Linh] mua nước rửa chén r >> [Ngọc] mình cũng mua nước rửa chén rồi|SHARED_CONFLICT item=nước rửa chén
+19-0733|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: nước mắm, giấy vệ sinh, trứng >> [Tuấn] mua nước mắm hết 70k|EXPENSE_SHARED label=nước mắm amount=70000 person=Tuấn
+19-0734|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: mì gói, đậu phụ, bánh mì >> [Vy] bánh mì không có, thay thịt ba chỉ được không|SHARED_REPLACE_ASK item=bánh mì by=thịt ba chỉ
+19-0735|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua giấy vệ sinh, rau muống, bột giặt >> [Hoa] để em >> nhac ai chua mua di|SHARED_REMIND
+19-0736|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] danh sách chung: bánh mì, cà phê gói, dầu ăn >> [Trang] cho em rút, bận rồi|SHARED_UNASSIGN person=Trang
+19-0737|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua kem đánh răng, giấy vệ sinh, cà phê gói >> [Minh] để em >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0738|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua gạo, sữa, thịt ba chỉ >> [Quân] để em >> tổng hết bn, chia đi|EXPENSE_SPLIT
+19-0739|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: dầu ăn, cà chua, trứng >> [Nam] mua dầu ăn r >> còn gì nữa|SHARED_LIST status=open
+19-0740|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Nam >> thêm thịt ba chỉ|SHARED_ADD item=thịt ba chỉ
+19-0741|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Dũng >> mua trái cây rồi|SHARED_CHECK item=trái cây
+19-0742|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Mai: bột giặt, hành tây >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0743|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Tuấn >> Tuấn mua gì rồi|SHARED_QUERY person=Tuấn
+19-0744|Trong chat riêng|tự soạn|cất riêng|chuẩn|danh sách chung với Vy: giấy vệ sinh, trái cây >> báo mình khi Vy thêm món|SHARED_SET notify=true
+19-0745|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Hùng: đậu phụ, cá hồi >> tắt thông báo|SHARED_SET notify=false
+19-0746|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Khoa >> mời thêm Bình|SHARED_INVITE person=Bình
+19-0747|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Hoa >> bỏ Hoa ra|ASK action=SHARED_REMOVE_MEMBER
+19-0748|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Linh >> thêm rau muống nha >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0749|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Minh >> Minh xóa mất món của mình rồi|SHARED_HISTORY
+19-0750|Trong chat riêng|tự soạn|mở|không dấu|mở danh sách chung với Ngọc >> khoi phuc mon vua xoa|SHARED_RESTORE
+19-0751|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] danh sách chung: trứng, đậu phụ >> [Trang] doi qua|NONE
+19-0752|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: mì gói, gạo >> [Lan] cà chua dở lắm đừng mua|ASK
+19-0753|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: đậu phụ, thịt ba chỉ >> [Yến] mai mấy giờ đi|NONE
+19-0754|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: hành tây, cà chua >> [Hạnh] này haha đúng rồi|NONE
+19-0755|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] danh sách chung: mì gói, đậu phụ >> [Tuấn] toi nay an gi|NONE
+19-0756|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà phê gói, kem đánh răng >> giao Yến book nhà hàng hạn 5/1|TASK_ASSIGN person=Yến due=2027-01-05
+19-0757|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] danh sách chung: bánh mì, nước mắm >> [Mai] minh mua xe roi nha moi nguoi|NONE
+19-0758|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: rau muống, hành tây >> [Hạnh] gửi ảnh hôm qua đi|NONE
+19-0759|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Sơn] thêm kem đánh răng|SHARED_ADD item=kem đánh răng by=Sơn
+19-0760|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] kem danh rang voi ca hoi nua|SHARED_ADD item=kem đánh răng,cá hồi by=Trang
+19-0761|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Dũng] để em mua rau muống|SHARED_ASSIGN item=rau muống person=Dũng
+19-0762|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Trang] gạo mình lo|SHARED_ASSIGN item=gạo person=Trang
+19-0763|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Thảo] thêm kem đánh răng nhe >> [Sơn] có kem đánh răng r mà|SHARED_CONFLICT item=kem đánh răng
+19-0764|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] thêm kem đánh răng >> [Thảo] mua rồi nha|SHARED_CHECK item=kem đánh răng by=Thảo
+19-0765|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hoa] thêm nước mắm >> [Hoa] à thôi bỏ|SHARED_REMOVE item=nước mắm
+19-0766|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Mai] ờ ai mua mì gói chưa|SHARED_QUERY item=mì gói
+19-0767|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> giao Linh mua cà chua|SHARED_ASSIGN item=cà chua person=Linh
+19-0768|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: cà phê gói, mì gói >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0769|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Khoa] nhà em có sẵn kem đánh răng|SHARED_CHECK item=kem đánh răng by=Khoa
+19-0770|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> ê hạn mua xong là thứ 6|SHARED_SET due=2026-12-18
+19-0771|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Hạnh] dọn nhà nữa nhé|SHARED_ADD item=dọn nhà by=Hạnh
+19-0772|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua trứng, sữa, dầu ăn >> [Minh] để em >> [Thảo] mua trứng rồi|SHARED_CHECK item=trứng by=Thảo
+19-0773|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua rau muống, bột giặt, thịt ba chỉ >> [Sơn] để em >> [Dũng] xong hết phần mình|SHARED_CHECK by=Dũng item=assigned
+19-0774|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: cá hồi, trứng, sữa >> con thieu gi|SHARED_LIST status=open
+19-0775|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: mì gói, nước rửa chén, cà chua >> ai đang giữ nước rửa chén|SHARED_QUERY item=nước rửa chén field=assignee
+19-0776|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua trứng, giấy vệ sinh, rau muống >> [Phong] để em >> [Khoa] mua trung roi >> [Vy] mình cũng mua trứng rồi|SHARED_CONFLICT item=trứng
+19-0777|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua trứng, sữa, bánh mì >> [Lan] để em >> [Nam] mua trứng hết 25k|EXPENSE_SHARED label=trứng amount=25000 person=Nam
+19-0778|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua cá hồi, bột giặt, rau muống >> [Sơn] để em >> [Thảo] rau muong khong co, thay gao duoc khong|SHARED_REPLACE_ASK item=rau muống by=gạo
+19-0779|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: gạo, nước rửa chén, trái cây >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0780|Gạch món, theo dõi|tự soạn|cất riêng|viết tắt|[nhóm] cần mua đậu phụ, cá hồi, nước mắm >> [Minh] để em >> [Hoa] cho em rút, bận r|SHARED_UNASSIGN person=Hoa
+19-0781|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: rau muống, nước mắm, trái cây >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0782|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: bỉm cho bé, hành tây, cà chua >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0783|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] cần mua đậu phụ, giấy vệ sinh, trứng >> [Mai] để em >> [Quân] bot ơi mua đậu phụ rồi >> còn gì nữa|SHARED_LIST status=open
+19-0784|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Yến: hành tây, bột giặt >> thêm nước rửa chén|SHARED_ADD item=nước rửa chén
+19-0785|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Hùng: bỉm cho bé, bột giặt >> này mua bỉm cho bé rồi|SHARED_CHECK item=bỉm cho bé
+19-0786|Trong chat riêng|tự soạn|mở|viết tắt|danh sách chung với Hạnh: giấy vệ sinh, trái cây >> cái này để danh sách riêng của mk thôi|SHOPPING_MOVE to=private
+19-0787|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Ngọc: trứng, kem đánh răng >> Ngoc mua gi roi|SHARED_QUERY person=Ngọc
+19-0788|Trong chat riêng|tự soạn|cất riêng|chuẩn|danh sách chung với Phong: rau muống, bột giặt >> báo mình khi Phong thêm món|SHARED_SET notify=true
+19-0789|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Thảo: cà chua, rau muống >> tắt thông báo|SHARED_SET notify=false
+19-0790|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Phong: hành tây, cà chua >> moi them Binh|SHARED_INVITE person=Bình
+19-0791|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Tuấn: sữa, mì gói >> bỏ Tuấn ra|ASK action=SHARED_REMOVE_MEMBER
+19-0792|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Phong: kem đánh răng, trái cây >> thêm rau muống >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0793|Trong chat riêng|tự soạn|cất riêng|thêm từ đệm|danh sách chung với Quân: hành tây, cà phê gói >> ừm Quân xóa mất món của mình rồi|SHARED_HISTORY
+19-0794|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Dũng: cá hồi, mì gói >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0795|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà chua, dầu ăn >> [Mai] đói quá|NONE
+19-0796|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] ờ cá hồi dở lắm đừng mua|ASK
+19-0797|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Phong] mai mấy giờ đi|NONE
+19-0798|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Yến] haha dung roi|NONE
+19-0799|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Khoa] tối nay ăn gì|NONE
+19-0800|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Nam đặt vé hạn mai|TASK_ASSIGN person=Nam due=2026-12-17
+19-0801|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: trái cây, gạo >> [Tuấn] mình mua xe rồi nha mọi người|NONE
+19-0802|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] gửi ảnh hôm qua đi|NONE
+19-0803|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Khoa] thêm trứng|SHARED_ADD item=trứng by=Khoa
+19-0804|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Nam] bim cho be voi hanh tay nua|SHARED_ADD item=bỉm cho bé,hành tây by=Nam
+19-0805|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Vy] để em mua bánh mì|SHARED_ASSIGN item=bánh mì person=Vy
+19-0806|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Thảo] cà phê gói mình lo|SHARED_ASSIGN item=cà phê gói person=Thảo
+19-0807|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Nam] thêm kem đánh răng >> [Mai] co kem danh rang roi ma|SHARED_CONFLICT item=kem đánh răng
+19-0808|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] them dau phu >> [Quân] mua roi nha|SHARED_CHECK item=đậu phụ by=Quân
+19-0809|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Hùng] them kem danh rang >> [Hùng] à thôi bỏ|SHARED_REMOVE item=kem đánh răng
+19-0810|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Minh] ai mua dau an chua|SHARED_QUERY item=dầu ăn
+19-0811|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] danh sách đồ đi cắm trại: mì gói, sữa >> giao Hanh mua mi goi|SHARED_ASSIGN item=mì gói person=Hạnh
+19-0812|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, thịt ba chỉ >> này chia đều cho 3 người|SHARED_SPLIT people=3
+19-0813|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] nhà em có sẵn rau muống|SHARED_CHECK item=rau muống by=Tuấn
+19-0814|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, giấy vệ sinh >> hạn mua xong là thứ 6|SHARED_SET due=2026-12-18
+19-0815|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Sơn] đặt vé nữa|SHARED_ADD item=đặt vé by=Sơn
+19-0816|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: giấy vệ sinh, rau muống, kem đánh răng >> [Hùng] mua giấy vệ sinh rồi|SHARED_CHECK item=giấy vệ sinh by=Hùng
+19-0817|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: dầu ăn, trái cây, cá hồi >> [Thảo] xong hết phần mình|SHARED_CHECK by=Thảo item=assigned
+19-0818|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: giấy vệ sinh, trứng, hành tây >> còn thiếu gì|SHARED_LIST status=open
+19-0819|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: bánh mì, cà phê gói, trái cây >> ai dang giu ca phe goi|SHARED_QUERY item=cà phê gói field=assignee
+19-0820|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bột giặt, thịt ba chỉ, cà phê gói >> [Dũng] mua bột giặt rồi >> [Linh] mình cũng mua bột giặt rồi|SHARED_CONFLICT item=bột giặt
+19-0821|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: dầu ăn, thịt ba chỉ, đậu phụ >> [Hoa] mua dầu ăn hết 65k nhe|EXPENSE_SHARED label=dầu ăn amount=65000 person=Hoa
+19-0822|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: bột giặt, cá hồi, nước mắm >> [Yến] ờ nước mắm không có, thay cà phê gói được không|SHARED_REPLACE_ASK item=nước mắm by=cà phê gói
+19-0823|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: thịt ba chỉ, đậu phụ, trái cây >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0824|Gạch món, theo dõi|tự soạn|cất riêng|không dấu|[nhóm] danh sách tiệc: hành tây, cà chua, mì gói >> [Nam] cho em rut, ban roi|SHARED_UNASSIGN person=Nam
+19-0825|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: cá hồi, cà phê gói, gạo >> xong het roi, dong danh sach|SHARED_CLOSE
+19-0826|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: rau muống, trứng, nước mắm >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0827|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: trái cây, cà chua, bỉm cho bé >> [Thảo] mua trái cây rồi >> còn gì nữa|SHARED_LIST status=open
+19-0828|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> thêm mì gói|SHARED_ADD item=mì gói
+19-0829|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> mua trứng rồi|SHARED_CHECK item=trứng
+19-0830|Trong chat riêng|tự soạn|mở|không dấu|mở danh sách chung với Ngọc >> cai nay de danh sach rieng cua minh thoi|SHOPPING_MOVE to=private
+19-0831|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> Hạnh mua gì rồi|SHARED_QUERY person=Hạnh
+19-0832|Trong chat riêng|tự soạn|cất riêng|chuẩn|xem danh sách chung của nhà >> báo mình khi Lan thêm món|SHARED_SET notify=true
+19-0833|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Nam >> tắt thông báo|SHARED_SET notify=false
+19-0834|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> mời thêm Linh|SHARED_INVITE person=Linh
+19-0835|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> bỏ Dũng ra|ASK action=SHARED_REMOVE_MEMBER
+19-0836|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> thêm giấy vệ sinh >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0837|Trong chat riêng|tự soạn|cất riêng|viết tắt|xem danh sách chung của nhà >> Dũng xóa mất món của mk r|SHARED_HISTORY
+19-0838|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Hoa >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0839|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: nước mắm, bỉm cho bé >> [Nam] đói quá|NONE
+19-0840|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: trứng, giấy vệ sinh >> [Tuấn] à trái cây dở lắm đừng mua|ASK
+19-0841|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: trái cây, cà chua >> [Mai] mai mấy giờ đi|NONE
+19-0842|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bánh mì, đậu phụ >> [Vy] haha đúng rồi|NONE
+19-0843|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách chung: nước mắm, bột giặt >> [Hạnh] tối nay ăn gì|NONE
+19-0844|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: sữa, thịt ba chỉ >> giao Hoa mua bánh kem hạn thứ 7 này|TASK_ASSIGN person=Hoa due=2026-12-19
+19-0845|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: bột giặt, giấy vệ sinh >> [Trang] ê mình mua xe rồi nha mọi người|NONE
+19-0846|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] danh sách chung: rau muống, mì gói >> [Hoa] gui anh hom qua di|NONE
+19-0847|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Quân] thêm bỉm cho bé|SHARED_ADD item=bỉm cho bé by=Quân
+19-0848|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] thịt ba chỉ với mì gói nữa|SHARED_ADD item=thịt ba chỉ,mì gói by=Mai
+19-0849|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] de em mua mi goi|SHARED_ASSIGN item=mì gói person=Sơn
+19-0850|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] hành tây mình lo|SHARED_ASSIGN item=hành tây person=Sơn
+19-0851|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Bình] thêm sữa >> [Minh] có sữa rồi mà|SHARED_CONFLICT item=sữa
+19-0852|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hạnh] them hanh tay >> [Quân] này mua rồi nha|SHARED_CHECK item=hành tây by=Quân
+19-0853|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] thêm đậu phụ >> [Hùng] à thôi bỏ|SHARED_REMOVE item=đậu phụ
+19-0854|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] ai mua ca chua chua|SHARED_QUERY item=cà chua
+19-0855|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> giao Hạnh mua sữa|SHARED_ASSIGN item=sữa person=Hạnh
+19-0856|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: cà chua, bánh mì >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0857|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Trang] nha em co san dau phu|SHARED_CHECK item=đậu phụ by=Trang
+19-0858|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> hạn mua xong là thứ 2 tuần sau|SHARED_SET due=2026-12-21
+19-0859|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hùng] book nhà hàng nữa|SHARED_ADD item=book nhà hàng by=Hùng
+19-0860|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: kem đánh răng, thịt ba chỉ, cá hồi >> [Hạnh] mua kem danh rang roi|SHARED_CHECK item=kem đánh răng by=Hạnh
+19-0861|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: bột giặt, cá hồi, bỉm cho bé >> [Tuấn] à xong hết phần mình|SHARED_CHECK by=Tuấn item=assigned
+19-0862|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua sữa, nước rửa chén, cá hồi >> [Yến] để em >> còn thiếu gì|SHARED_LIST status=open
+19-0863|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua gạo, dầu ăn, sữa >> [Yến] để em >> ai đang giữ dầu ăn|SHARED_QUERY item=dầu ăn field=assignee
+19-0864|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: hành tây, nước rửa chén, thịt ba chỉ >> [Hùng] mua hành tây rồi >> [Minh] mk cũng mua hành tây r|SHARED_CONFLICT item=hành tây
+19-0865|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: dầu ăn, sữa, bánh mì >> [Phong] mua dau an het 50k|EXPENSE_SHARED label=dầu ăn amount=50000 person=Phong
+19-0866|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: dầu ăn, bột giặt, nước mắm >> [Nam] nước mắm không có, thay trứng được không|SHARED_REPLACE_ASK item=nước mắm by=trứng
+19-0867|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] cần mua bột giặt, dầu ăn, cà phê gói >> [Hùng] để em >> ờ nhắc ai chưa mua đi|SHARED_REMIND
+19-0868|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] danh sách chung: trái cây, bột giặt, dầu ăn >> [Mai] cho em rút, bận rồi|SHARED_UNASSIGN person=Mai
+19-0869|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua sữa, nước rửa chén, kem đánh răng >> [Yến] để em >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-0870|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua trái cây, trứng, kem đánh răng >> [Ngọc] để em >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0871|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: đậu phụ, bột giặt, sữa >> [Thảo] mua đậu phụ rồi >> còn gì nữa|SHARED_LIST status=open
+19-0872|Trong chat riêng|tự soạn|mở|không dấu|mở danh sách chung với Quân >> them sua|SHARED_ADD item=sữa
+19-0873|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Hoa >> mua cà chua rồi|SHARED_CHECK item=cà chua
+19-0874|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Vy >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0875|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Yến >> ừm Yến mua gì rồi|SHARED_QUERY person=Yến
+19-0876|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Dũng >> báo mình khi Dũng thêm món|SHARED_SET notify=true
+19-0877|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Quân >> tắt thông báo|SHARED_SET notify=false
+19-0878|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Nam >> mời thêm Linh|SHARED_INVITE person=Linh
+19-0879|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Ngọc: mì gói, cà chua >> bỏ Ngọc ra|ASK action=SHARED_REMOVE_MEMBER
+19-0880|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Khoa >> thêm bột giặt >> cho vào danh sách chung chứ không phải riêng giùm cái|SHOPPING_MOVE to=shared
+19-0881|Trong chat riêng|tự soạn|cất riêng|không dấu|mở danh sách chung với Mai >> Mai xoa mat mon cua minh roi|SHARED_HISTORY
+19-0882|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Thảo >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0883|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Minh] đói quá|NONE
+19-0884|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Bình] trứng dở lắm đừng mua|ASK
+19-0885|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Yến] bot ơi mai mấy giờ đi|NONE
+19-0886|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Bình] haha dung roi|NONE
+19-0887|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hoa] tối nay ăn gì|NONE
+19-0888|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Mai thuê loa hạn ngày kia|TASK_ASSIGN person=Mai due=2026-12-18
+19-0889|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà chua, cà phê gói >> [Mai] mình mua xe rồi nha mọi người|NONE
+19-0890|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hoa] gửi ảnh hôm qua đi|NONE
+19-0891|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: cà phê gói, bỉm cho bé >> [Linh] thêm thịt ba chỉ|SHARED_ADD item=thịt ba chỉ by=Linh
+19-0892|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] danh sách đồ đi cắm trại: bánh mì, trái cây >> [Hạnh] dau phu voi trung nua|SHARED_ADD item=đậu phụ,trứng by=Hạnh
+19-0893|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: kem đánh răng, cà phê gói >> [Tuấn] để em mua kem đánh răng|SHARED_ASSIGN item=kem đánh răng person=Tuấn
+19-0894|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: hành tây, sữa >> [Bình] hành tây mình lo|SHARED_ASSIGN item=hành tây person=Bình
+19-0895|Lập danh sách trong nhóm|tự soạn|mở|viết tắt|[nhóm] danh sách đồ đi cắm trại: nước rửa chén, sữa >> [Khoa] thêm dầu ăn >> [Mai] có dầu ăn r mà|SHARED_CONFLICT item=dầu ăn
+19-0896|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: bột giặt, dầu ăn >> [Quân] thêm nước rửa chén nhe >> [Khoa] mua roi nha|SHARED_CHECK item=nước rửa chén by=Khoa
+19-0897|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: bột giặt, kem đánh răng >> [Lan] thêm cà chua >> [Lan] à thôi bỏ nhe|SHARED_REMOVE item=cà chua
+19-0898|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: cà chua, bột giặt >> [Ngọc] ai mua cà chua chưa|SHARED_QUERY item=cà chua
+19-0899|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Trang mua thịt ba chỉ|SHARED_ASSIGN item=thịt ba chỉ person=Trang
+19-0900|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: hành tây, thịt ba chỉ >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0901|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: đậu phụ, hành tây >> [Minh] nhà em có sẵn hành tây|SHARED_CHECK item=hành tây by=Minh
+19-0902|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> hạn mua xong là ngày 30|SHARED_SET due=2026-12-30
+19-0903|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: nước rửa chén, bỉm cho bé >> [Vy] đón bà nữa|SHARED_ADD item=đón bà by=Vy
+19-0904|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua nước rửa chén, kem đánh răng, bánh mì >> [Nam] để em >> [Trang] mua nuoc rua chen roi|SHARED_CHECK item=nước rửa chén by=Trang
+19-0905|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua cà chua, kem đánh răng, nước mắm >> [Phong] để em >> [Sơn] xong hết phần mình|SHARED_CHECK by=Sơn item=assigned
+19-0906|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bánh mì, gạo, trứng >> còn thiếu gì|SHARED_LIST status=open
+19-0907|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bỉm cho bé, mì gói, cà phê gói >> ai đang giữ mì gói|SHARED_QUERY item=mì gói field=assignee
+19-0908|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua cá hồi, mì gói, giấy vệ sinh >> [Trang] để em >> [Tuấn] mua cá hồi rồi >> [Nam] mình cũng mua cá hồi rồi|SHARED_CONFLICT item=cá hồi
+19-0909|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua nước rửa chén, rau muống, nước mắm >> [Hạnh] để em >> [Bình] mua nước rửa chén hết 20k|EXPENSE_SHARED label=nước rửa chén amount=20000 person=Bình
+19-0910|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua gạo, nước mắm, cà chua >> [Sơn] để em >> [Yến] ca chua khong co, thay banh mi duoc khong|SHARED_REPLACE_ASK item=cà chua by=bánh mì
+19-0911|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: cà chua, hành tây, thịt ba chỉ >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0912|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] cần mua sữa, cá hồi, hành tây >> [Hoa] để em >> [Mai] cho em rút, bận rồi|SHARED_UNASSIGN person=Mai
+19-0913|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: nước mắm, rau muống, bột giặt >> xong hết rồi, đóng danh sách nha|SHARED_CLOSE
+19-0914|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: đậu phụ, trái cây, gạo >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-0915|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua nước rửa chén, bột giặt, cá hồi >> [Bình] để em >> [Nam] mua nước rửa chén rồi >> còn j nữa|SHARED_LIST status=open
+19-0916|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Vy: giấy vệ sinh, cà chua >> them hanh tay|SHARED_ADD item=hành tây
+19-0917|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Nam: dầu ăn, rau muống >> mua dầu ăn rồi|SHARED_CHECK item=dầu ăn
+19-0918|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Ngọc: hành tây, dầu ăn >> cai nay de danh sach rieng cua minh thoi|SHOPPING_MOVE to=private
+19-0919|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Hoa: bánh mì, dầu ăn >> Hoa mua gì rồi|SHARED_QUERY person=Hoa
+19-0920|Trong chat riêng|tự soạn|cất riêng|chuẩn|danh sách chung với Hạnh: cà chua, kem đánh răng >> báo mình khi Hạnh thêm món|SHARED_SET notify=true
+19-0921|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Thảo: kem đánh răng, cá hồi >> tắt thông báo|SHARED_SET notify=false
+19-0922|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Nam: bỉm cho bé, thịt ba chỉ >> mời thêm Khoa|SHARED_INVITE person=Khoa
+19-0923|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Hùng: thịt ba chỉ, gạo >> bỏ Hùng ra|ASK action=SHARED_REMOVE_MEMBER
+19-0924|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Yến: gạo, trái cây >> thêm đậu phụ >> cho vao danh sach chung chu khong phai rieng|SHOPPING_MOVE to=shared
+19-0925|Trong chat riêng|tự soạn|cất riêng|chuẩn|danh sách chung với Trang: thịt ba chỉ, dầu ăn >> Trang xóa mất món của mình rồi|SHARED_HISTORY
+19-0926|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Yến: hành tây, nước rửa chén >> khôi phục món vừa xóa|SHARED_RESTORE
+19-0927|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: mì gói, rau muống >> [Yến] đói quá|NONE
+19-0928|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: rau muống, trứng >> [Trang] nước mắm dở lắm đừng mua|ASK
+19-0929|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bỉm cho bé, thịt ba chỉ >> [Nam] mai mấy giờ đi|NONE
+19-0930|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: kem đánh răng, giấy vệ sinh >> [Hạnh] haha đúng rồi|NONE
+19-0931|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] danh sách chung: mì gói, dầu ăn >> [Minh] tối nay ăn j|NONE
+19-0932|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà phê gói, cà chua >> giao Quân đặt vé hạn chủ nhật|TASK_ASSIGN person=Quân due=2026-12-20
+19-0933|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] danh sách chung: đậu phụ, hành tây >> [Vy] mk mua xe r nha mọi ng|NONE
+19-0934|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: gạo, bánh mì >> [Tuấn] gửi ảnh hôm qua đi|NONE
+19-0935|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Vy] thêm cà chua giúp mình|SHARED_ADD item=cà chua by=Vy
+19-0936|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Mai] kem đánh răng với nước mắm nữa|SHARED_ADD item=kem đánh răng,nước mắm by=Mai
+19-0937|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] để em mua cà phê gói|SHARED_ASSIGN item=cà phê gói person=Minh
+19-0938|Lập danh sách trong nhóm|tự soạn|mở|viết tắt|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Vy] nước rửa chén mk lo|SHARED_ASSIGN item=nước rửa chén person=Vy
+19-0939|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Yến] them mi goi >> [Mai] co mi goi roi ma|SHARED_CONFLICT item=mì gói
+19-0940|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Tuấn] thêm đậu phụ >> [Bình] mua rồi nha|SHARED_CHECK item=đậu phụ by=Bình
+19-0941|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Minh] them mi goi >> [Minh] à thôi bỏ|SHARED_REMOVE item=mì gói
+19-0942|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Sơn] ai mua nước mắm chưa|SHARED_QUERY item=nước mắm
+19-0943|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] cả nhà cần mua gì ghi vào đây >> giao Tuấn mua bột giặt nhe|SHARED_ASSIGN item=bột giặt person=Tuấn
+19-0944|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: dầu ăn, cá hồi >> chia đều cho 3 người|SHARED_SPLIT people=3
+19-0945|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Ngọc] nhà em có sẵn hành tây|SHARED_CHECK item=hành tây by=Ngọc
+19-0946|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: giấy vệ sinh, dầu ăn >> hạn mua xong là 5/1|SHARED_SET due=2027-01-05
+19-0947|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] lập danh sách mua cho tiệc cuối tuần >> [Nam] gọi thợ sửa máy lạnh nữa|SHARED_ADD item=gọi thợ sửa máy lạnh by=Nam
+19-0948|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: mì gói, nước mắm, trái cây >> [Nam] mua mi goi roi|SHARED_CHECK item=mì gói by=Nam
+19-0949|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: dầu ăn, hành tây, kem đánh răng >> [Yến] xong hết phần mình|SHARED_CHECK by=Yến item=assigned
+19-0950|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: giấy vệ sinh, bột giặt, nước mắm >> con thieu gi|SHARED_LIST status=open
+19-0951|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bỉm cho bé, gạo, đậu phụ >> ai đang giữ gạo|SHARED_QUERY item=gạo field=assignee
+19-0952|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách tiệc: kem đánh răng, cá hồi, mì gói >> [Phong] mua kem đánh răng r >> [Hạnh] mình cũng mua kem đánh răng rồi|SHARED_CONFLICT item=kem đánh răng
+19-0953|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: gạo, kem đánh răng, dầu ăn >> [Ngọc] mua gạo hết 45 nghìn|EXPENSE_SHARED label=gạo amount=45000 person=Ngọc
+19-0954|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: nước mắm, bánh mì, bột giặt >> [Thảo] bot ơi bột giặt không có, thay cá hồi được không|SHARED_REPLACE_ASK item=bột giặt by=cá hồi
+19-0955|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: bỉm cho bé, rau muống, giấy vệ sinh >> nhắc ai chưa mua đi|SHARED_REMIND
+19-0956|Gạch món, theo dõi|tự soạn|cất riêng|viết tắt|[nhóm] danh sách tiệc: đậu phụ, bột giặt, trứng >> [Khoa] cho em rút, bận r|SHARED_UNASSIGN person=Khoa
+19-0957|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: bột giặt, hành tây, sữa >> xong hết r, đóng danh sách|SHARED_CLOSE
+19-0958|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: cà phê gói, trái cây, mì gói >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-0959|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: rau muống, nước rửa chén, sữa >> [Nam] bot ơi mua rau muống rồi >> con gi nua|SHARED_LIST status=open
+19-0960|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Yến >> thêm rau muống giúp mình|SHARED_ADD item=rau muống
+19-0961|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> mua dau phu roi|SHARED_CHECK item=đậu phụ
+19-0962|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Dũng: mì gói, trứng >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-0963|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Quân >> Quân mua gì rồi|SHARED_QUERY person=Quân
+19-0964|Trong chat riêng|tự soạn|cất riêng|chuẩn|xem danh sách chung của nhà >> báo mình khi Thảo thêm món|SHARED_SET notify=true
+19-0965|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Thảo >> tắt thông báo|SHARED_SET notify=false
+19-0966|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> moi them Khoa|SHARED_INVITE person=Khoa
+19-0967|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Hùng >> bỏ Hùng ra|ASK action=SHARED_REMOVE_MEMBER
+19-0968|Trong chat riêng|tự soạn|mở|không dấu|xem danh sách chung của nhà >> them trung >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-0969|Trong chat riêng|tự soạn|cất riêng|thêm từ đệm|xem danh sách chung của nhà >> bot ơi Khoa xóa mất món của mình rồi|SHARED_HISTORY
+19-0970|Trong chat riêng|tự soạn|mở|không dấu|mở danh sách chung với Hùng >> khoi phuc mon vua xoa|SHARED_RESTORE
+19-0971|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Nam] ê đói quá|NONE
+19-0972|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Linh] cà phê gói dở lắm đừng mua|ASK
+19-0973|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Minh] mai may gio di|NONE
+19-0974|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Sơn] haha dung roi|NONE
+19-0975|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Lan] tối nay ăn gì|NONE
+19-0976|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Sơn gọi thợ sửa máy lạnh hạn 25/12|TASK_ASSIGN person=Sơn due=2026-12-25
+19-0977|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] ừm mình mua xe rồi nha mọi người|NONE
+19-0978|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Trang] gửi ảnh hôm qua đi|NONE
+19-0979|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Minh] ừm thêm trái cây|SHARED_ADD item=trái cây by=Minh
+19-0980|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Khoa] mì gói với giấy vệ sinh nữa|SHARED_ADD item=mì gói,giấy vệ sinh by=Khoa
+19-0981|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Minh] để em mua kem đánh răng|SHARED_ASSIGN item=kem đánh răng person=Minh
+19-0982|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Tuấn] hành tây mình lo|SHARED_ASSIGN item=hành tây person=Tuấn
+19-0983|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] tạo danh sách đi chợ chung >> [Phong] thêm sữa nhá >> [Yến] có sữa rồi mà|SHARED_CONFLICT item=sữa
+19-0984|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Bình] them nuoc mam >> [Quân] mua rồi nha|SHARED_CHECK item=nước mắm by=Quân
+19-0985|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Minh] thêm thịt ba chỉ >> [Minh] a thoi bo|SHARED_REMOVE item=thịt ba chỉ
+19-0986|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Ngọc] ai mua thit ba chi chua|SHARED_QUERY item=thịt ba chỉ
+19-0987|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: dầu ăn, kem đánh răng >> giao Ngọc mua dầu ăn nhá|SHARED_ASSIGN item=dầu ăn person=Ngọc
+19-0988|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: mì gói, dầu ăn >> chia deu cho 3 nguoi|SHARED_SPLIT people=3
+19-0989|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Thảo] nhà em có sẵn rau muống|SHARED_CHECK item=rau muống by=Thảo
+19-0990|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] danh sách đồ đi cắm trại: sữa, rau muống >> han mua xong la chu nhat|SHARED_SET due=2026-12-20
+19-0991|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Sơn] dọn nhà nữa|SHARED_ADD item=dọn nhà by=Sơn
+19-0992|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: cà phê gói, dầu ăn, sữa >> [Trang] mua cà phê gói r|SHARED_CHECK item=cà phê gói by=Trang
+19-0993|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: đậu phụ, hành tây, sữa >> [Hoa] xong het phan minh|SHARED_CHECK by=Hoa item=assigned
+19-0994|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua nước mắm, cà chua, bỉm cho bé >> [Bình] để em >> còn thiếu gì|SHARED_LIST status=open
+19-0995|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua hành tây, cà chua, thịt ba chỉ >> [Bình] để em >> ai đang giữ cà chua|SHARED_QUERY item=cà chua field=assignee
+19-0996|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: nước mắm, trái cây, hành tây >> [Hùng] mua nước mắm rồi >> [Quân] mình cũng mua nước mắm rồi|SHARED_CONFLICT item=nước mắm
+19-0997|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: trái cây, rau muống, đậu phụ >> [Ngọc] mua trái cây hết 50k nhá|EXPENSE_SHARED label=trái cây amount=50000 person=Ngọc
+19-0998|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cá hồi, bỉm cho bé, bột giặt >> [Sơn] bột giặt không có, thay gạo được không|SHARED_REPLACE_ASK item=bột giặt by=gạo
+19-0999|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua gạo, bánh mì, trái cây >> [Dũng] để em >> nhac ai chua mua di|SHARED_REMIND
+19-1000|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] danh sách chung: trứng, cà chua, kem đánh răng >> [Sơn] cho em rút, bận rồi|SHARED_UNASSIGN person=Sơn
+19-1001|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua thịt ba chỉ, dầu ăn, hành tây >> [Mai] để em >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-1002|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua trứng, bột giặt, cà chua >> [Lan] để em >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-1003|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách chung: giấy vệ sinh, dầu ăn, thịt ba chỉ >> [Minh] mua giấy vệ sinh r >> con gi nua|SHARED_LIST status=open
+19-1004|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Hạnh >> thêm mì gói|SHARED_ADD item=mì gói
+19-1005|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Mai >> mua sữa rồi|SHARED_CHECK item=sữa
+19-1006|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Lan >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-1007|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Dũng >> bot ơi Dũng mua gì rồi|SHARED_QUERY person=Dũng
+19-1008|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Yến >> báo mình khi Yến thêm món|SHARED_SET notify=true
+19-1009|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Ngọc >> tắt thông báo|SHARED_SET notify=false
+19-1010|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Khoa >> mời thêm Yến|SHARED_INVITE person=Yến
+19-1011|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Yến: gạo, thịt ba chỉ >> bỏ Yến ra|ASK action=SHARED_REMOVE_MEMBER
+19-1012|Trong chat riêng|tự soạn|mở|thêm từ đệm|mở danh sách chung với Hùng >> thêm bỉm cho bé giúp mình >> cho vào danh sách chung chứ ko phải riêng|SHOPPING_MOVE to=shared
+19-1013|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Sơn >> Sơn xóa mất món của mình rồi|SHARED_HISTORY
+19-1014|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Trang >> khôi phục món vừa xóa|SHARED_RESTORE
+19-1015|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: dầu ăn, bột giặt >> [Nam] đói quá|NONE
+19-1016|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: thịt ba chỉ, nước rửa chén >> [Hùng] đậu phụ dở lắm đừng mua|ASK
+19-1017|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: cà chua, cà phê gói >> [Vy] mai mấy giờ đi|NONE
+19-1018|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] danh sách chung: nước mắm, sữa >> [Minh] haha đúng rồi|NONE
+19-1019|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] danh sách chung: trái cây, nước mắm >> [Linh] tối nay ăn j|NONE
+19-1020|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: bánh mì, trái cây >> bot ơi giao Minh đặt vé hạn thứ 7 này|TASK_ASSIGN person=Minh due=2026-12-19
+19-1021|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách chung: nước rửa chén, dầu ăn >> [Khoa] à mình mua xe rồi nha mọi người|NONE
+19-1022|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] danh sách chung: sữa, nước rửa chén >> [Ngọc] gui anh hom qua di|NONE
+19-1023|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Yến] thêm bỉm cho bé|SHARED_ADD item=bỉm cho bé by=Yến
+19-1024|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Thảo] nước rửa chén với nước mắm nữa|SHARED_ADD item=nước rửa chén,nước mắm by=Thảo
+19-1025|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] để em mua thịt ba chỉ|SHARED_ASSIGN item=thịt ba chỉ person=Mai
+19-1026|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Hoa] bánh mì mình lo|SHARED_ASSIGN item=bánh mì person=Hoa
+19-1027|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Sơn] thêm trứng >> [Nam] có trứng rồi mà|SHARED_CONFLICT item=trứng
+19-1028|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Trang] them nuoc rua chen >> [Nam] ừm mua rồi nha|SHARED_CHECK item=nước rửa chén by=Nam
+19-1029|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] cả nhà cần mua gì ghi vào đây >> [Mai] thêm bánh mì >> [Mai] a thoi bo|SHARED_REMOVE item=bánh mì
+19-1030|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Linh] ai mua cà phê gói chưa|SHARED_QUERY item=cà phê gói
+19-1031|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> giao Thao mua sua|SHARED_ASSIGN item=sữa person=Thảo
+19-1032|Lập danh sách trong nhóm|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: trứng, cà chua >> chia đều cho 3 người nha|SHARED_SPLIT people=3
+19-1033|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Lan] nhà em có sẵn giấy vệ sinh|SHARED_CHECK item=giấy vệ sinh by=Lan
+19-1034|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] lập danh sách mua cho tiệc cuối tuần >> han mua xong la mai|SHARED_SET due=2026-12-17
+19-1035|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] cả nhà cần mua gì ghi vào đây >> [Quân] đặt vé nữa|SHARED_ADD item=đặt vé by=Quân
+19-1036|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua gạo, sữa, cà phê gói >> [Bình] để em >> [Hùng] mua gạo rồi|SHARED_CHECK item=gạo by=Hùng
+19-1037|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua giấy vệ sinh, dầu ăn, đậu phụ >> [Trang] để em >> [Minh] xong hết phần mình|SHARED_CHECK by=Minh item=assigned
+19-1038|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách tiệc: giấy vệ sinh, thịt ba chỉ, trái cây >> còn thiếu j|SHARED_LIST status=open
+19-1039|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: nước mắm, kem đánh răng, dầu ăn >> ê ai đang giữ kem đánh răng|SHARED_QUERY item=kem đánh răng field=assignee
+19-1040|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] cần mua trứng, gạo, nước rửa chén >> [Hạnh] để em >> [Dũng] mua trung roi >> [Khoa] mình cũng mua trứng rồi|SHARED_CONFLICT item=trứng
+19-1041|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua giấy vệ sinh, sữa, bánh mì >> [Hạnh] để em >> [Nam] mua giấy vệ sinh hết 20k|EXPENSE_SHARED label=giấy vệ sinh amount=20000 person=Nam
+19-1042|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] cần mua dầu ăn, thịt ba chỉ, cà phê gói >> [Bình] để em >> [Nam] cà phê gói không có, thay trái cây được không|SHARED_REPLACE_ASK item=cà phê gói by=trái cây
+19-1043|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: trứng, đậu phụ, mì gói >> nhắc ai chưa mua đi|SHARED_REMIND
+19-1044|Gạch món, theo dõi|tự soạn|cất riêng|chuẩn|[nhóm] cần mua bỉm cho bé, gạo, rau muống >> [Nam] để em >> [Hoa] cho em rút, bận rồi|SHARED_UNASSIGN person=Hoa
+19-1045|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bánh mì, cà chua, giấy vệ sinh >> xong hết rồi, đóng danh sách|SHARED_CLOSE
+19-1046|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách tiệc: dầu ăn, rau muống, nước mắm >> tong het bao nhieu, chia di|EXPENSE_SPLIT
+19-1047|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] cần mua cà phê gói, giấy vệ sinh, dầu ăn >> [Linh] để em >> [Hoa] mua cà phê gói r >> à còn gì nữa|SHARED_LIST status=open
+19-1048|Trong chat riêng|tự soạn|mở|không dấu|danh sách chung với Vy: trứng, cà chua >> them sua|SHARED_ADD item=sữa
+19-1049|Trong chat riêng|tự soạn|mở|thêm từ đệm|danh sách chung với Quân: giấy vệ sinh, nước rửa chén >> ê mua giấy vệ sinh rồi|SHARED_CHECK item=giấy vệ sinh
+19-1050|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Tuấn: cá hồi, sữa >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-1051|Trong chat riêng|tự soạn|mở|viết tắt|danh sách chung với Tuấn: hành tây, bột giặt >> Tuấn mua j r|SHARED_QUERY person=Tuấn
+19-1052|Trong chat riêng|tự soạn|cất riêng|không dấu|danh sách chung với Thảo: sữa, gạo >> bao minh khi Thao them mon|SHARED_SET notify=true
+19-1053|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Tuấn: thịt ba chỉ, mì gói >> tắt thông báo|SHARED_SET notify=false
+19-1054|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Hùng: sữa, bột giặt >> mời thêm Dũng|SHARED_INVITE person=Dũng
+19-1055|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Tuấn: bánh mì, đậu phụ >> bỏ Tuấn ra|ASK action=SHARED_REMOVE_MEMBER
+19-1056|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Mai: gạo, bỉm cho bé >> thêm sữa >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared
+19-1057|Trong chat riêng|tự soạn|cất riêng|không dấu|danh sách chung với Lan: cà phê gói, gạo >> Lan xoa mat mon cua minh roi|SHARED_HISTORY
+19-1058|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Phong: giấy vệ sinh, thịt ba chỉ >> khôi phục món vừa xóa|SHARED_RESTORE
+19-1059|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Hạnh] doi qua|NONE
+19-1060|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Hoa] bánh mì dở lắm đừng mua|ASK
+19-1061|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Dũng] mai mấy giờ đi|NONE
+19-1062|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Linh] haha dung roi|NONE
+19-1063|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Mai] tối nay ăn gì|NONE
+19-1064|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> giao Tuấn đón bà hạn thứ 7 này|TASK_ASSIGN person=Tuấn due=2026-12-19
+19-1065|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> [Phong] mình mua xe rồi nha mọi người|NONE
+19-1066|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> [Sơn] gui anh hom qua di|NONE
+19-1067|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: trái cây, kem đánh răng >> [Linh] them ca hoi|SHARED_ADD item=cá hồi by=Linh
+19-1068|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: bỉm cho bé, sữa >> [Yến] mì gói với kem đánh răng nữa|SHARED_ADD item=mì gói,kem đánh răng by=Yến
+19-1069|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: nước mắm, kem đánh răng >> [Quân] để em mua nước mắm|SHARED_ASSIGN item=nước mắm person=Quân
+19-1070|Lập danh sách trong nhóm|tự soạn|mở|thêm từ đệm|[nhóm] danh sách đồ đi cắm trại: bột giặt, bánh mì >> [Vy] bột giặt mình lo nghen|SHARED_ASSIGN item=bột giặt person=Vy
+19-1071|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] danh sách đồ đi cắm trại: thịt ba chỉ, đậu phụ >> [Quân] them ca chua >> [Trang] ừm có cà chua rồi mà|SHARED_CONFLICT item=cà chua
+19-1072|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: hành tây, trứng >> [Trang] them ca hoi >> [Lan] mua rồi nha|SHARED_CHECK item=cá hồi by=Lan
+19-1073|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: mì gói, hành tây >> [Khoa] thêm giấy vệ sinh >> [Khoa] à thôi bỏ|SHARED_REMOVE item=giấy vệ sinh
+19-1074|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] danh sách đồ đi cắm trại: cá hồi, thịt ba chỉ >> [Dũng] ai mua cá hồi chưa|SHARED_QUERY item=cá hồi
+19-1075|Lập danh sách trong nhóm|tự soạn|mở|không dấu|[nhóm] tạo danh sách đi chợ chung >> giao Quan mua hanh tay|SHARED_ASSIGN item=hành tây person=Quân
+19-1076|Lập danh sách trong nhóm|tự soạn|cất riêng|không dấu|[nhóm] danh sách đồ đi cắm trại: cà phê gói, gạo >> chia deu cho 3 nguoi|SHARED_SPLIT people=3
+19-1077|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: mì gói, bánh mì >> [Mai] nhà em có sẵn bánh mì|SHARED_CHECK item=bánh mì by=Mai
+19-1078|Lập danh sách trong nhóm|tự soạn|mở|chuẩn|[nhóm] tạo danh sách đi chợ chung >> hạn mua xong là 25/12|SHARED_SET due=2026-12-25
+19-1079|Lập danh sách trong nhóm|tự soạn|cất riêng|chuẩn|[nhóm] danh sách đồ đi cắm trại: bột giặt, trái cây >> [Minh] thuê loa nữa|SHARED_ADD item=thuê loa by=Minh
+19-1080|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: mì gói, nước mắm, gạo >> [Tuấn] mua mì gói rồi|SHARED_CHECK item=mì gói by=Tuấn
+19-1081|Gạch món, theo dõi|tự soạn|mở|viết tắt|[nhóm] danh sách tiệc: trái cây, hành tây, sữa >> [Hạnh] xong hết phần mk|SHARED_CHECK by=Hạnh item=assigned
+19-1082|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: hành tây, nước mắm, gạo >> con thieu gi|SHARED_LIST status=open
+19-1083|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: nước mắm, mì gói, kem đánh răng >> ai đang giữ mì gói|SHARED_QUERY item=mì gói field=assignee
+19-1084|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bỉm cho bé, hành tây, thịt ba chỉ >> [Phong] mua bỉm cho bé rồi >> [Khoa] mình cũng mua bỉm cho bé rồi|SHARED_CONFLICT item=bỉm cho bé
+19-1085|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: bỉm cho bé, đậu phụ, dầu ăn >> [Phong] mua bỉm cho bé hết 25k|EXPENSE_SHARED label=bỉm cho bé amount=25000 person=Phong
+19-1086|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách tiệc: gạo, trái cây, nước mắm >> [Nam] nước mắm không có, thay bột giặt được không|SHARED_REPLACE_ASK item=nước mắm by=bột giặt
+19-1087|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: giấy vệ sinh, rau muống, cà chua >> nhac ai chua mua di|SHARED_REMIND
+19-1088|Gạch món, theo dõi|tự soạn|cất riêng|thêm từ đệm|[nhóm] danh sách tiệc: kem đánh răng, rau muống, cá hồi >> [Yến] ừm cho em rút, bận rồi|SHARED_UNASSIGN person=Yến
+19-1089|Gạch món, theo dõi|tự soạn|mở|không dấu|[nhóm] danh sách chung: dầu ăn, cà chua, thịt ba chỉ >> xong het roi, dong danh sach|SHARED_CLOSE
+19-1090|Gạch món, theo dõi|tự soạn|mở|chuẩn|[nhóm] danh sách chung: kem đánh răng, trứng, nước mắm >> tổng hết bao nhiêu, chia đi|EXPENSE_SPLIT
+19-1091|Gạch món, theo dõi|tự soạn|mở|thêm từ đệm|[nhóm] danh sách tiệc: cá hồi, trái cây, cà phê gói >> [Yến] ờ mua cá hồi rồi >> còn gì nữa|SHARED_LIST status=open
+19-1092|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> thêm kem đánh răng|SHARED_ADD item=kem đánh răng
+19-1093|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Quân >> mua trái cây rồi|SHARED_CHECK item=trái cây
+19-1094|Trong chat riêng|tự soạn|mở|chuẩn|danh sách chung với Yến: đậu phụ, rau muống >> cái này để danh sách riêng của mình thôi|SHOPPING_MOVE to=private
+19-1095|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> Lan mua gì rồi|SHARED_QUERY person=Lan
+19-1096|Trong chat riêng|tự soạn|cất riêng|chuẩn|mở danh sách chung với Minh >> báo mình khi Minh thêm món|SHARED_SET notify=true
+19-1097|Trong chat riêng|tự soạn|mở|chuẩn|mở danh sách chung với Phong >> tắt thông báo|SHARED_SET notify=false
+19-1098|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> mời thêm Phong|SHARED_INVITE person=Phong
+19-1099|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> bỏ Thảo ra|ASK action=SHARED_REMOVE_MEMBER
+19-1100|Trong chat riêng|tự soạn|mở|chuẩn|xem danh sách chung của nhà >> thêm rau muống >> cho vào danh sách chung chứ không phải riêng|SHOPPING_MOVE to=shared

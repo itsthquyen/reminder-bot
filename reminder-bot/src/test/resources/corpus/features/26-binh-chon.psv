@@ -1,0 +1,1102 @@
+# 26 · Bình chọn trong nhóm. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+26-0001|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: lẩu hay nướng >> [Quân] tôi có thể mua sắm ở cửa hàng địa phương nào olly|NONE
+26-0002|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Phú Quốc >> [Yến] sẽ có một chợ nông sản trong khu vực vào cuối tuần này|NONE
+26-0003|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Đà Lạt >> [Sơn] cho tôi biết món súp trong ngày của nhà hàng bánh mì panera|NONE
+26-0004|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: sushi, phở, lẩu >> [Sơn] cửa hàng xe đạp tốt nhất ở địa phương|NONE
+26-0005|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay lẩu >> [Ngọc] chuyện gì xảy ra ở đây vậy|NONE
+26-0006|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Đà Lạt >> [Bình] tôi có thể lấy đơn đặt hàng lớn của mình tại pizza hut không|NONE
+26-0007|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> [Mai] cửa hàng gà ngon nhất gần tôi|NONE
+26-0008|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay gà rán >> [Yến] vở kịch nào đang được chiếu ở rạp chiếu phim|NONE
+26-0009|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] vote xem chủ nhật hay mùng 1 tháng sau đi chơi >> [Linh] nhà hàng châu á nào gần đây có phục vụ bán đồ ăn mang đi|NONE
+26-0010|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay pizza >> [Phong] kiếm cho tôi một nhà hàng địa phương|NONE
+26-0011|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Đà Lạt >> [Phong] sự kiện nào diễn ra tối nay ở đà nẵng|NONE
+26-0012|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> [Quân] đồ ăn của tôi đâu rồi|NONE
+26-0013|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bún bò, bún chả, bánh xèo >> [Vy] đánh giá tốt nhất về nhà hàng ở đà nẵng|NONE
+26-0014|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, gà rán, bún chả >> [Sơn] làm gì hôm nay ở hội an|NONE
+26-0015|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> [Mai] họ sẽ giao hàng cho tôi chứ|NONE
+26-0016|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] tạo bình chọn đi Hội An hay Vũng Tàu >> [Hạnh] cái gì xung quanh đây|NONE
+26-0017|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: pizza, bánh xèo, bún chả >> [Quân] có lễ hội hóa trang nào diễn ra trong khu vực của chúng tôi không|NONE
+26-0018|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, sushi, bún bò >> [Quân] john's pizza có bán mang đi hay không|NONE
+26-0019|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> [Lan] tôi có thể tìm thấy cửa hàng nào ở hà nội|NONE
+26-0020|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem thứ 7 này hay ngày kia hát karaoke >> [Vy] olly kể cho tôi các sự kiện hiện tại trong khu vực vịnh bắc bộ|NONE
+26-0021|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Đà Lạt >> [Dũng] sẽ mất bao lâu để pizza của tôi đến đây|NONE
+26-0022|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, bún bò, cơm tấm >> [Quân] hỏi một quán rượu trong vùng|NONE
+26-0023|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay pizza >> [Lan] có chỗ nào vui gần đây không|NONE
+26-0024|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem thứ 6 hay 25/12 họp lớp >> [Hùng] tôi thể đặt hàng mang đi ở olive garden hay không|NONE
+26-0025|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] tạo bình chọn đi Hội An hay Phú Quốc >> [Trang] có một nơi bán bánh pizza được đánh giá tốt giữa đường mười bốn và mười tám không|NONE
+26-0026|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bún bò hay bún chả >> [Ngọc] sự kiện nào tôi nên tham dự trong khu phố|NONE
+26-0027|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem ngày 30 hay 5/1 hát karaoke >> [Hạnh] mr pizza huỷ món phải không|NONE
+26-0028|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem 25/12 hay chủ nhật họp lớp >> [Phong] cây xăng ở trong bán kính năm dặm nằm ở đâu|NONE
+26-0029|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bún bò, cơm tấm, sushi >> [Yến] nơi nào tôi có thể lấy một vài thứ tốt để làm tối nay|NONE
+26-0030|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Phú Quốc >> [Hạnh] pizza hut gần đây có giao hàng ở khu vực của tôi|NONE
+26-0031|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: phở hay gà rán >> [Nam] gợi ý cho tôi nên đi du lịch nước ngoài ở đâu và những địa điểm đáng đi nhất|NONE
+26-0032|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bún chả hay lẩu >> [Hạnh] có gì đáng chơi gần đây không|NONE
+26-0033|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: lẩu, pizza, sushi >> [Lan] làm bạn có thể cho tôi biết tôi có thể mua mang đi từ nhà hàng george geek hay không|NONE
+26-0034|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, nướng, phở >> [Lan] nhà hàng gần đây cho bữa tối|NONE
+26-0035|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: pizza, phở, gà rán >> [Trang] xung quanh đây có cái gì vui không|NONE
+26-0036|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay bún bò >> [Lan] nơi này có bán mang đi không|NONE
+26-0037|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay 5/1 họp lớp >> [Hoa] quán bar thể thao có đồ chay ngon nhất ở sài gòn|NONE
+26-0038|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> [Linh] nơi đóng cửa trễ ở hải phòng|NONE
+26-0039|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem 5/1 hay thứ 2 tuần sau xem phim >> [Nam] sẽ tốn bao lâu cho đơn đặt hàng của tôi|NONE
+26-0040|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, cơm tấm, pizza >> [Sơn] tôi có thể tìm được quán rượu ngon ở hà nội ở đâu|NONE
+26-0041|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: cơm tấm hay gà rán >> [Khoa] có sự kiện nào sắp diễn ra không|NONE
+26-0042|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Sa Pa >> [Lan] kiểm tra đơn hàng đang đi đến đâu|NONE
+26-0043|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay phở >> [Hạnh] hỏi một trung tâm mua sắm trong khu vực|NONE
+26-0044|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: bún chả hay sushi >> [Tuấn] bất cứ cuộc chạy bộ phía tây nam bộ|NONE
+26-0045|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem chủ nhật hay ngày kia họp lớp >> [Bình] khi nào tôi sẽ nhận được hàng|NONE
+26-0046|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay thứ 7 này hát karaoke >> [Hùng] này olly cho tôi biết các cửa hàng gần đây|NONE
+26-0047|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem mai hay 5/1 họp lớp >> [Ngọc] có sự kiện vui nào gần chỗ này không|NONE
+26-0048|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: cơm tấm hay lẩu >> [Ngọc] đơn hàng của tôi đã sẵn sàng chưa|NONE
+26-0049|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: phở hay bánh xèo >> [Trang] có nơi làm đẹp nào ở hà nội không|NONE
+26-0050|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay bún bò >> [Khoa] điều gì đang diễn ra ở hội an|NONE
+26-0051|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, sushi, bún chả >> [Trang] nhà hàng này có giao hàng không|NONE
+26-0052|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, nướng, cơm tấm >> [Sơn] nhà hàng gần nhất để ăn tối|NONE
+26-0053|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay cơm tấm >> [Hạnh] có chuyện gì vậy|NONE
+26-0054|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] vote xem thứ 6 hay mai đá bóng >> [Phong] có bán mang đi tại nhà hàng chipotle hay không|NONE
+26-0055|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Hội An >> [Sơn] cho tôi biết tôi có thể đi mua sắm ở đâu trong khu vực này|NONE
+26-0056|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bún bò hay gà rán >> [Sơn] olly gợi ý cho tôi có sự kiện nào đang tổ chức gần nhà tôi không|NONE
+26-0057|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: phở hay gà rán >> [Mai] nhà hàng đó có đặt hàng được không|NONE
+26-0058|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] mọi người chọn đi: lẩu hay cơm tấm >> [Hùng] cho tôi biết khu mua sắm địa phương ở đâu|NONE
+26-0059|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: nướng hay sushi >> [Hoa] hà nội đang có gì hot|NONE
+26-0060|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Phú Quốc >> [Dũng] lựa chọn giao hàng được đáng giá cao nhất cho đồ ăn trung quốc|NONE
+26-0061|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: nướng hay lẩu >> [Bình] alexa định vị tôi nhà hàng con gà trống|NONE
+26-0062|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: cơm tấm, bún chả, bánh xèo >> [Sơn] bất cứ lễ hội nào trong thị trấn tại thời điểm này hoặc trong tuần tới không|NONE
+26-0063|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: nướng hay lẩu >> [Phong] olly làm ơn tìm xem liệu kfc có giao hàng không|NONE
+26-0064|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, phở, cơm tấm >> [Linh] giới thiệu một nhà hàng bít tết địa phương|NONE
+26-0065|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay gà rán >> [Dũng] cho tôi thấy một vài sự kiện thú vụ ở vịnh hạ long|NONE
+26-0066|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay gà rán >> [Dũng] shibaru sushi có giao hàng không|NONE
+26-0067|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Phú Quốc >> [Lan] chỉ tôi vài quán cà phê gần trung tâm hà nội|NONE
+26-0068|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay sushi >> [Sơn] cho tôi biết bất kỳ chợ trời nào đang diễn ra|NONE
+26-0069|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Sa Pa hay Hội An >> [Quân] tôi muốn biết liệu olive garden có bán mang đi hay không|NONE
+26-0070|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: phở hay nướng >> [Linh] cho tôi biết các nhà hàng trung quốc trong khu vực|NONE
+26-0071|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay pizza >> [Sơn] những trận đấu bóng chày nào được lên lịch vào tuần này ở hà nội|NONE
+26-0072|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: cơm tấm, bún bò, lẩu >> [Phong] arbys có bán mang đi không|NONE
+26-0073|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: bún bò, bánh xèo, lẩu >> [Hạnh] giá bao nhiêu|NONE
+26-0074|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> [Minh] có sự kiện vui nào ở đà nẵng hôm nay không|NONE
+26-0075|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] mọi người chọn đi: bún chả hay nướng >> [Nam] tôi có thể mua pizza mang đi ở đâu|NONE
+26-0076|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: bún bò hay sushi >> [Yến] starbucks gần nhất|NONE
+26-0077|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Hội An >> [Nam] có gì đặc biệt để làm trong thành phố hôm nay không|NONE
+26-0078|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, bánh xèo, bún bò >> [Mai] đơn đặt hàng của tôi đâu rồi|NONE
+26-0079|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: pizza hay bánh xèo >> [Mai] các nhà hàng mở cửa gần đây|NONE
+26-0080|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] tạo bình chọn đi Hội An hay Vũng Tàu >> [Nam] khi nào đường chạy sắc màu ở đà nẵng diễn ra|NONE
+26-0081|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem chủ nhật hay mai xem phim >> [Vy] charley's steakhouse có giao hàng hay không|NONE
+26-0082|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay nướng >> [Nam] cung cấp cho tôi danh sách các nhà hàng ngon ở|NONE
+26-0083|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: nướng hay gà rán >> [Minh] các sự kiện nào được lên lịch cuối tuần này trong khu vực|NONE
+26-0084|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem 5/1 hay chủ nhật đi ăn >> [Quân] tôi muốn ăn cà ri có bất cứ gợi ý nào không olly|NONE
+26-0085|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] mọi người chọn đi: sushi hay cơm tấm >> [Quân] mcdonald ở đâu|NONE
+26-0086|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bánh xèo, bún bò, nướng >> [Hoa] có gì hay ho quanh đây không|NONE
+26-0087|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem thứ 2 tuần sau hay thứ 6 xem phim >> [Vy] sau khi chúng tôi đặt hàng thức ăn thời gian chính xác mà chúng tôi nhận được giao hàng thức ăn|NONE
+26-0088|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: nướng hay gà rán >> [Vy] tìm cho tôi khách sạn lâu đời nhất ở hà nội|NONE
+26-0089|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay bún bò >> [Yến] bất kỳ vở kịch hay nào mới ra rạp gần đây|NONE
+26-0090|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] vote xem ngày 30 hay thứ 7 này đi chơi >> [Ngọc] khi nào đơn mang đi củ tôi tới đây|NONE
+26-0091|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bún chả, nướng, bánh xèo >> [Phong] có bars nào quanh tôi|NONE
+26-0092|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, nướng, pizza >> [Quân] có chuyện gì xảy ra ở đó vậy|NONE
+26-0093|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem thứ 6 hay ngày 30 đi ăn >> [Sơn] nhà hàng có giao hàng tận nhà hay không|NONE
+26-0094|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay 5/1 họp lớp >> [Linh] nhà hàng thức ăn mê xi cô nào ngon nhất ở cần thơ|NONE
+26-0095|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem thứ 2 tuần sau hay ngày 30 đi chơi >> [Ngọc] alexa vui lòng tìm kiếm các sự kiện gần đây|NONE
+26-0096|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> [Nam] tình trạng giao hàng đơn pizza của pizza hut|NONE
+26-0097|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem ngày 30 hay mai đi chơi >> [Tuấn] xác định vị trí của cửa hàng|NONE
+26-0098|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> [Hạnh] các sự kiện địa phương|NONE
+26-0099|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Tam Đảo >> [Khoa] khi nào tôi cần rời đi để lấy đơn đặt hàng của mình|NONE
+26-0100|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, pizza, bún bò >> [Dũng] các cửa hàng có phát nhạc trong vòng bán kính mười lăm ki lô mét|NONE
+26-0101|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: lẩu, cơm tấm, bún bò >> [Khoa] tất cả các sự kiện trong vùng|NONE
+26-0102|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] mọi người chọn đi: pizza hay nướng >> [Vy] nhà hàng sẽ giao hàng đơn đặt hàng chứ|NONE
+26-0103|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem 25/12 hay mùng 1 tháng sau đi chơi >> [Linh] tìm cửa hàng tạp hóa trong thị trấn kem ngâm cá trích|NONE
+26-0104|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: phở hay bánh xèo >> [Yến] có những sự kiện nào trong khu vực của tôi sống|NONE
+26-0105|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Phú Quốc >> [Minh] nơi bán pizza yêu thích của tôi có bán mang đi không|NONE
+26-0106|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: pizza, phở, bánh xèo >> [Dũng] những cửa hàng địa phương|NONE
+26-0107|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Hội An >> [Tuấn] sự kiện văn hóa hàng năm sắp diễn ra khi nào|NONE
+26-0108|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Đà Lạt >> [Trang] tôi mới đặt đồ ăn và kiểm tra xem nó đã được giao hàng chưa|NONE
+26-0109|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Sa Pa >> [Trang] nhà hàng ý trong khu vực của tôi ở đâu|NONE
+26-0110|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> [Ngọc] có sự kiện nào diễn ra ở thư viện tuần này không|NONE
+26-0111|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Hội An >> [Dũng] peking garden có đặt hàng online hay không|NONE
+26-0112|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mai hay mùng 1 tháng sau xem phim >> [Khoa] một vài nhà hàng ngon gần đây là gì|NONE
+26-0113|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay thứ 7 này xem phim >> [Dũng] có buổi hòa nhạc nào cuối tuần này ở hà nội không|NONE
+26-0114|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem ngày kia hay 5/1 đi chơi >> [Khoa] gọi nhà hàng kiểm tra xem đơn hàng có đang giao hay không|NONE
+26-0115|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem ngày 30 hay mai hát karaoke >> [Sơn] cửa hàng quần áo nào ở đây bạn muốn giờ thiệu|NONE
+26-0116|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem 25/12 hay chủ nhật đi ăn >> [Hoa] sự kiện đang được tổ chức gần nhà tôi tên là gì|NONE
+26-0117|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] vote xem mai hay thứ 6 xem phim >> [Bình] nhà hàng đó có bán mang đi hay không|NONE
+26-0118|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem 25/12 hay thứ 7 này xem phim >> [Khoa] cửa hàng đồ ăn nhanh ở góc phố hôm nay có mở cửa không|NONE
+26-0119|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Sa Pa >> [Thảo] bạn có thể tìm hội chợ đường phố ở trong khu phố không|NONE
+26-0120|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: phở hay sushi >> [Linh] cho tôi biết liệu olive garden có cho phép bán mang đi hay không|NONE
+26-0121|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem thứ 7 này hay 5/1 hát karaoke >> [Yến] các cửa hàng xung quanh tôi|NONE
+26-0122|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: nướng hay bún bò >> [Minh] có các sự kiện nào đang diễn ra trong thị trấn không|NONE
+26-0123|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, sushi, cơm tấm >> [Vy] kfc có bán mang về không|NONE
+26-0124|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay pizza >> [Lan] olly kể tên các cửa hàng có phát nhạc trong vòng bán kính mười lăm ki lô mét|NONE
+26-0125|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay sushi >> [Quân] cho tôi biết các sự kiện thú vị xung quanh|NONE
+26-0126|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem chủ nhật hay ngày kia họp lớp >> [Trang] có nhà hàng nào có thể mang về|NONE
+26-0127|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem ngày kia hay thứ 2 tuần sau đi ăn >> [Quân] giới thiệu cho tôi một vài cửa hàng để mua sắm ở hội an|NONE
+26-0128|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem chủ nhật hay 25/12 xem phim >> [Yến] các sự kiện địa phương hiện tại|NONE
+26-0129|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, bún bò, lẩu >> [Thảo] khi nào tôi có thể nhận món trung mang đi của tôi tại fortune garden|NONE
+26-0130|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay bún bò >> [Khoa] có quán bar nào gần khu vực quảng trường thành phố hồ chí minh không|NONE
+26-0131|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: lẩu, bún bò, bún chả >> [Sơn] có chuyện gì đang xảy ra vậy olly|NONE
+26-0132|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: bún bò hay phở >> [Tuấn] chuyện gì xảy ra với đơn pizza của tôi đã một giờ kể từ khi tôi đặ̣t hàng|NONE
+26-0133|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay nướng >> [Hùng] tôi đang kiếm một quán bar bạn có biết quán nào ngon không|NONE
+26-0134|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem thứ 7 này hay ngày kia xem phim >> [Hạnh] gần đây có lễ hội sự kiện nào không|NONE
+26-0135|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem mai hay thứ 6 đá bóng >> [Khoa] hỏi nếu giao hàng|NONE
+26-0136|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, gà rán, pizza >> [Mai] nơi nào tốt để đi ăn ở khu trung tâm hà nội|NONE
+26-0137|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: gà rán hay bún bò >> [Ngọc] cho tôi biết điều nên làm ở hà nội|NONE
+26-0138|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bún bò, bánh xèo, pizza >> [Bình] nên nhớ là tôi đã đặt một cái bánh cho tiệc sinh nhật tối nay làm ơn cho tôi biết tiến độ|NONE
+26-0139|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Sa Pa hay Hội An >> [Ngọc] olly có tiệm bán pizza nào được đánh giá tốt giữa đường số mười bốn và đường số mười tám|NONE
+26-0140|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem thứ 2 tuần sau hay thứ 6 đi ăn >> [Khoa] bất kì hoạt động trong vùng|NONE
+26-0141|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem ngày 30 hay thứ 2 tuần sau đi chơi >> [Sơn] chuyện gì xảy ra với đơn mang đi của tôi|NONE
+26-0142|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, bánh xèo, nướng >> [Linh] olly các nhà hàng được đánh giá cao trong vùng này là gì|NONE
+26-0143|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: pizza, bánh xèo, lẩu >> [Minh] trò tiêu khiển gần đây|NONE
+26-0144|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] tạo bình chọn đi Sa Pa hay Tam Đảo >> [Thảo] chào bạn có giao hàng tận nhà cho các đơn hàng hay không|NONE
+26-0145|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem thứ 2 tuần sau hay 25/12 xem phim >> [Ngọc] giới thiệu một nhà hàng với chi phí trung bình|NONE
+26-0146|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, bún chả, sushi >> [Bình] vui lòng cho tôi biết chương trình chạy bộ tốt nhất ở đà nẵng|NONE
+26-0147|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] vote xem thứ 7 này hay 5/1 đi chơi >> [Mai] nhà hàng có bán mang đi hay không|NONE
+26-0148|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, bún bò, cơm tấm >> [Tuấn] hướng dẫn tôi đến nhà hàng|NONE
+26-0149|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] vote xem chủ nhật hay ngày 30 xem phim >> [Sơn] có gì để chơi ở thành phố vũng tàu|NONE
+26-0150|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] mọi người chọn đi: nướng hay cơm tấm >> [Linh] olive garden ở đâu có bán mang đi|NONE
+26-0151|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] tạo bình chọn đi Hội An hay Đà Lạt >> [Trang] có cửa hàng thực phẩm nào gần đây không|NONE
+26-0152|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] vote xem chủ nhật hay mai họp lớp >> [Khoa] có buổi hòa nhạc nào vào tuần này không|NONE
+26-0153|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, cơm tấm, pizza >> [Mai] nhà hàng nào có bán đồ ăn mang đi|NONE
+26-0154|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Sa Pa hay Phú Quốc >> [Ngọc] vui lòng cho tôi biết cửa hàng tôi có thể tìm mua sách|NONE
+26-0155|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: gà rán hay lẩu >> [Quân] cho tôi biết các sự kiện sắp tới ở hội an|NONE
+26-0156|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: bún chả, bánh xèo, lẩu >> [Khoa] tình trạng đơn mang đi|NONE
+26-0157|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: lẩu hay sushi >> [Hùng] hiện các nơi gần đây|NONE
+26-0158|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem 25/12 hay thứ 6 đi chơi >> [Tuấn] dự định hôm nay ở khu vực địa phương của tôi là gì|NONE
+26-0159|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay nướng >> [Vy] olly nhà hàng trung quốc mới đó có giao hàng hay không|NONE
+26-0160|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: cơm tấm hay bún chả >> [Nam] các nhà hàng nào bán món ý ngon nhất ở hà nội|NONE
+26-0161|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bún chả, sushi, bánh xèo >> [Vy] cho tôi biết những sự kiện gần tôi|NONE
+26-0162|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay ngày 30 đi ăn >> [Thảo] khi nào thì đơn đặt hàng của tôi tại taco bell sẽ được giao|NONE
+26-0163|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] mọi người chọn đi: nướng hay bánh xèo >> [Hạnh] các nhà hàng gần nhất nào đang mở|NONE
+26-0164|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay bún bò >> [Khoa] ban nhạc nào biểu diễn ở thị trấn cuối tuần này|NONE
+26-0165|Tạo bình chọn|massive:takeaway_query|cất riêng|câu thật|[nhóm] mọi người chọn đi: bún bò hay pizza >> [Phong] tình trạng của đơn đặt hàng của tôi tại nhà hàng|NONE
+26-0166|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] mọi người chọn đi: gà rán hay bún bò >> [Lan] liệt kê các cửa hàng ở hà nội|NONE
+26-0167|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: lẩu, nướng, bún chả >> [Trang] tìm các sự kiện|NONE
+26-0168|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay pizza >> [Hoa] pizza sẽ sớm tới đây phải không|NONE
+26-0169|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem 5/1 hay chủ nhật họp lớp >> [Lan] olly bạn có thể tìm nhà hàng ngon ở trung tâm thành phố không|NONE
+26-0170|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: cơm tấm hay bún chả >> [Bình] sự kiện nào đang diễn ra quanh đây|NONE
+26-0171|Tạo bình chọn|massive:takeaway_query|mở|câu thật|[nhóm] vote xem 25/12 hay ngày kia đi chơi >> [Minh] tôi có thể mua mang đi ở arby hay không|NONE
+26-0172|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay mai xem phim >> [Nam] nơi nào đẹp để ăn đồ ăn trung quốc|NONE
+26-0173|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: lẩu hay pizza >> [Hạnh] chợ nông sản có mở cửa cuối tuần này ở hội an không|NONE
+26-0174|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay lẩu >> [Trang] trung tâm mua sắm nào bán áo sơ mi|NONE
+26-0175|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bún bò hay cơm tấm >> [Lan] chuyện gì đang xảy ra vậy|NONE
+26-0176|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: cơm tấm, bún bò, bún chả >> [Nam] các nhà hàng được đánh giá cao trong vùng|NONE
+26-0177|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: pizza, cơm tấm, bún bò >> [Vy] cho tôi biết các sự kiện văn hóa cuối tuần này ở khu phố hà nội|NONE
+26-0178|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Phú Quốc >> [Yến] cho tôi biết nhà hàng trung hoa ngon nhất|NONE
+26-0179|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: phở, pizza, sushi >> [Vy] tôi nên xem gì cuối tuần này|NONE
+26-0180|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay 25/12 đá bóng >> [Khoa] ở gần tôi có gì hay không|NONE
+26-0181|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, nướng, bún chả >> [Hạnh] tìm kiếm sự kiện địa phượng tại khu vực có mã bưu chính mười hai ngàn một trăm hai mươi mốt|NONE
+26-0182|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Tam Đảo >> [Tuấn] nơi bán cà ri phổ biến nhất trong thị trấn|NONE
+26-0183|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> [Bình] tìm sự kiện gần tôi|NONE
+26-0184|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem 25/12 hay thứ 2 tuần sau họp lớp >> [Khoa] nhà hàng nào mở sau nửa đêm|NONE
+26-0185|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Sa Pa hay Hội An >> [Trang] các sự kiện nào đang diễn ra trong vùng|NONE
+26-0186|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Đà Lạt >> [Dũng] bạn có thể cho tối biết quán bar nào ngon bán đồ ăn không|NONE
+26-0187|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, pizza, bánh xèo >> [Hạnh] alexa triển lãm nghệ thuật ở đà nẵng|NONE
+26-0188|Tạo bình chọn|massive:recommendation_locations|cất riêng|câu thật|[nhóm] vote xem thứ 2 tuần sau hay mai đi chơi >> [Lan] làm ơn cho tôi biết cửa hàng tiện lợi gần nhà tôi nhất|NONE
+26-0189|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem mùng 1 tháng sau hay thứ 2 tuần sau họp lớp >> [Tuấn] địa điểm tổ chức sự kiện ở đâu|NONE
+26-0190|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay nướng >> [Nam] tìm nhà hàng nhà gần nhà tôi|NONE
+26-0191|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem 25/12 hay thứ 6 đi chơi >> [Hùng] có các hoạt động văn hóa nào đang diễn ra ở hà nội không|NONE
+26-0192|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: pizza hay bún chả >> [Thảo] gợi ý một nhà hàng ở west chester|NONE
+26-0193|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem thứ 2 tuần sau hay mai họp lớp >> [Yến] có gì để chơi ở đây không|NONE
+26-0194|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Sa Pa >> [Khoa] các nhà hàng xung quanh đây có đánh giá tốt|NONE
+26-0195|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Phú Quốc >> [Tuấn] cuối tuần này có sự kiện nào ở hội an|NONE
+26-0196|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: pizza hay cơm tấm >> [Linh] tìm cho tôi một quán bar ở đà nẵng mở cửa đến hai giờ sáng|NONE
+26-0197|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, bún bò, bánh xèo >> [Hùng] sự kiện gần nhất ở hà nội|NONE
+26-0198|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bánh xèo, cơm tấm, lẩu >> [Nam] tìm các cửa hàng địa phương|NONE
+26-0199|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: lẩu, sushi, nướng >> [Yến] giới thiệu một sự kiện của ban nhạc bức tường trong vòng hai mươi dặm của hội an trong tuần này|NONE
+26-0200|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem thứ 6 hay mùng 1 tháng sau đi chơi >> [Phong] vinmart gần nhất ở đâu|NONE
+26-0201|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Vũng Tàu hay Hội An >> [Vy] tôi có thể làm những hoạt động miễn phí nào tại địa phương trong tuần này|NONE
+26-0202|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay gà rán >> [Bình] các quán rượu gần ga tàu điện ngầm|NONE
+26-0203|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: bún chả hay pizza >> [Hùng] địa điểm nào tôi có thể ăn tối ở đà nẵng|NONE
+26-0204|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay pizza >> [Quân] tôi muốn đi mua sắm giá rẻ có cửa hàng đồng giá nào gần đây không|NONE
+26-0205|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem chủ nhật hay mai xem phim >> [Hoa] olly quanh đây có gì vui để chơi không|NONE
+26-0206|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Vũng Tàu >> [Mai] vui lòng tìm cửa hàng nổi tiếng trong khu vực|NONE
+26-0207|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] mọi người chọn đi: cơm tấm hay bún chả >> [Mai] tên của sự kiện đang diễn ra trong khu phố|NONE
+26-0208|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay bún bò >> [Yến] olly giới thiệu một nhà hàng với chi phí vừa phải|NONE
+26-0209|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Đà Lạt hay Hội An >> [Thảo] những sự kiện nào gần đây đang diễn ra trong tuần này|NONE
+26-0210|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem mai hay thứ 7 này xem phim >> [Hoa] tìm nơi để ăn gần nhà tôi|NONE
+26-0211|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: nướng, cơm tấm, pizza >> [Quân] bạn có thể cho tôi biết danh sách các sự kiện cuối tuần này ở quy nhơn không|NONE
+26-0212|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem chủ nhật hay ngày 30 họp lớp >> [Quân] vui lòng giới thiệu một nhà hàng ở sài gòn|NONE
+26-0213|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, bánh xèo, phở >> [Yến] các sự kiện diễn ra ở hà nội ngày hôm nay|NONE
+26-0214|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: bún bò hay pizza >> [Hạnh] cái này giá bao nhiêu|NONE
+26-0215|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: bánh xèo hay nướng >> [Trang] tìm một sự kiện thân thiện với trẻ em trong khu vực của tôi cho tối nay|NONE
+26-0216|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, pizza, lẩu >> [Hùng] bạn có thể tìm một nhà hàng đẹp ở trung tâm thành phố không|NONE
+26-0217|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Sa Pa >> [Mai] những gì đang xảy ra trong thị trấn tối nay|NONE
+26-0218|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem chủ nhật hay 5/1 xem phim >> [Lan] nơi tốt nhất để mua đồ dùng cho bữa tiệc trong thành phố|NONE
+26-0219|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Hội An hay Đà Lạt >> [Yến] liệt kê những sự kiện được tổ chức gần đây|NONE
+26-0220|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] vote xem chủ nhật hay ngày 30 đá bóng >> [Linh] tìm cho tôi nơi rẻ nhất để mua ba lô mới|NONE
+26-0221|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: bánh xèo, gà rán, cơm tấm >> [Linh] tôi có thể tìm thấy loại sự kiện âm nhạc nào đang diễn ra xung quanh mình|NONE
+26-0222|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] mọi người chọn đi: pizza hay cơm tấm >> [Lan] olly công viên gần đây tôi có thể chạy ở đâu|NONE
+26-0223|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> [Nam] bạn có thể gợi ý một số điều vui ở hà nội không|NONE
+26-0224|Tạo bình chọn|massive:recommendation_locations|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, bún chả, sushi >> [Vy] vườn cam nào nào gần nhất|NONE
+26-0225|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] vote xem thứ 6 hay chủ nhật hát karaoke >> [Vy] các sự kiện đang tổ chức gần đây|NONE
+26-0226|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] tạo bình chọn đi Hội An hay Vũng Tàu >> [Lan] hôm nay có lễ hội hóa trang nào gần đây không|NONE
+26-0227|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] bình chọn tối nay ăn gì: lẩu, cơm tấm, bánh xèo >> [Khoa] sự kiện nào đang diễn ra quanh chỗ của tôi|NONE
+26-0228|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] vote xem thứ 2 tuần sau hay mùng 1 tháng sau hát karaoke >> [Dũng] tối nay tôi có thể đến buổi kịch nào ở trong thành phố|NONE
+26-0229|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: phở hay bún bò >> [Quân] hiển thị buổi hòa nhạc ở hội an|NONE
+26-0230|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem 25/12 hay ngày kia xem phim >> [Nam] chuyện gì hot gần tôi vào tuần này không|NONE
+26-0231|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] vote xem thứ 6 hay mai xem phim >> [Minh] tên sự kiện sẽ diễn ra trong khu vực của tôi là gì|NONE
+26-0232|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: sushi hay lẩu >> [Bình] các sự kiện đang diễn ra hôm nay|NONE
+26-0233|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Tam Đảo hay Hội An >> [Hoa] cho tôi biết các sự kiện thú vị đang diễn ra ở đây|NONE
+26-0234|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] vote xem 5/1 hay chủ nhật xem phim >> [Tuấn] những sự kiện nào đang xảy ra ở hà nội|NONE
+26-0235|Tạo bình chọn|massive:recommendation_events|cất riêng|câu thật|[nhóm] bình chọn tối nay ăn gì: gà rán, cơm tấm, bún chả >> [Linh] chuyện gì đang xảy ra tối nay ở sài gòn|NONE
+26-0236|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: pizza hay bánh xèo >> [Minh] olly giới thiệu một sự kiện nếm rượu cuối tuần này ở sài gòn|NONE
+26-0237|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: cơm tấm hay nướng >> [Quân] sự kiện nào đang được tổ chức ở hà nội|NONE
+26-0238|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] mọi người chọn đi: lẩu hay bún bò >> [Linh] tôi nên làm gì ở đà nẵng|NONE
+26-0239|Tạo bình chọn|massive:recommendation_events|mở|câu thật|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> [Hạnh] olly cho tôi biết một vài sự kiện diễn ra ở đây|NONE
+26-0240|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: cơm tấm, pizza, bún chả >> [Yến] Tôi sẽ cho nó vào hóa đơn của bạn. >> thêm bún bò nữa nhé|POLL_ADD option=bún bò
+26-0241|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, nướng, gà rán >> [Dũng] Tôi đã quyết định sa thải Tom. >> chọn nhiều cái được|POLL_SET multiple=true
+26-0242|Tạo bình chọn|tự soạn + tatoeba|cất riêng|viết tắt|[nhóm] bình chọn tối nay ăn gì: nướng, phở, gà rán >> [Hoa] Tom cực kỳ bối rối. >> ẩn tên ng chọn|POLL_SET anonymous=true
+26-0243|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, sushi, gà rán >> [Nam] hãy cho ví dụ khác cụ thể hơn >> 9h30 chốt|POLL_SET close_at=09:30
+26-0244|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: sushi, bánh xèo, gà rán >> [Ngọc] Đó là của chúng tôi. >> bỏ sushi ra|ASK reason=has_votes
+26-0245|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: lẩu, gà rán, phở >> [Minh] Tom đã yêu cầu tôi đón Mary ở sân bay. >> hủy bình chọn|POLL_CANCEL
+26-0246|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún chả, bún bò, cơm tấm >> [Yến] Một số Câu hỏi về phân tích thời kì ảnh hưởng đến các yếu tố cấu thành năng suất của đậu tương? >> đổi câu hỏi|ASK reason=recreate
+26-0247|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, bún chả, cơm tấm >> [Khoa] Tôi sẽ bảo vệ cô ấy bằng cả mạng sống của tôi. >> nhắc ai chưa chọn|POLL_REMIND
+26-0248|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, nướng, sushi >> [Yến] Việt nam có bao nhiêu người dân >> thêm phở nữa >> [Hạnh] chuẩn luôn|NONE
+26-0249|Kết quả, chốt|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] bình chọn lẩu hay nướng >> [Minh] lẩu >> [Mai] lẩu >> [Ngọc] Elsa speak và ChatGPT của OPENAI có thể kết hợp công nghệ như thế nào? >> này chốt đi|POLL_CLOSE
+26-0250|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn nướng hay bánh xèo >> [Hạnh] nướng >> [Quân] nướng >> [Hoa] Anh ấy dùng xẻng đào một cái hố. >> cái nào đang thắng|POLL_RESULT
+26-0251|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn sushi hay bún chả >> [Quân] sushi >> [Linh] sushi >> [Hùng] Tom là một người dễ ưa. >> ai chọn bún chả|POLL_RESULT option=bún chả
+26-0252|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn pizza hay cơm tấm >> [Hùng] pizza >> [Vy] pizza >> [Khoa] Tom là em trai của tôi đấy. >> ai chưa chọn|POLL_RESULT field=missing
+26-0253|Kết quả, chốt|tự soạn + wildchat|cất riêng|không dấu|[nhóm] bình chọn lẩu hay phở >> [Vy] lẩu >> [Hùng] lẩu >> [Quân] Leibniz's notation đọc bằng tiếng việt như thế nào / >> chot di >> đặt lịch 11h trưa luôn|TEAM_REMINDER_ADD time=11:00
+26-0254|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn bánh xèo hay pizza >> [Ngọc] bánh xèo >> [Minh] bánh xèo >> [Vy] Tôi cá là Tom và Mary đã ngạc nhiên. >> chốt đi >> ua hoa ma|POLL_TIE
+26-0255|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn gà rán hay lẩu >> [Hạnh] gà rán >> [Lan] gà rán >> [Hùng] Tôi muốn gặp bạn. >> hòa thì sao|POLL_HELP topic=tie
+26-0256|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn lẩu hay cơm tấm >> [Yến] lẩu >> [Nam] lẩu >> [Sơn] Tom đã nhìn thấy họ. >> mở lại bình chọn|POLL_REOPEN
+26-0257|Kết quả, chốt|tự soạn + wildchat|cất riêng|không dấu|[nhóm] bình chọn lẩu hay bún chả >> [Hạnh] lẩu >> [Lan] lẩu >> [Linh] giải bài toán trên nhưng hãy sử dụng cách giải hệ phương trình và dùng phương pháp thế >> lam lai tu dau|ASK action=POLL_RESTART
+26-0258|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn phở hay gà rán >> [Minh] phở >> [Khoa] phở >> [Ngọc] Chúng tôi vừa đi bộ vừa hát. >> giao Minh đặt bàn|TASK_ASSIGN person=Minh
+26-0259|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn sushi hay bún chả >> [Phong] sushi >> [Bình] sushi >> [Thảo] Tôi muốn một người bạn chịch hơn là một người vợ. >> chot di >> hết 2 triệu chia đều|EXPENSE_SPLIT amount=2000000
+26-0260|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn gà rán hay lẩu >> [Phong] gà rán >> [Thảo] gà rán >> [Vy] Tom tin tưởng Mary. >> lần trước chốt món gì|POLL_HISTORY
+26-0261|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn pizza hay phở >> [Thảo] Tôi chán làm việc ở đây rồi. >> giao Yến mua nước hạn ngày kia|TASK_ASSIGN person=Yến due=2026-12-18
+26-0262|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] vote xem mai hay thứ 2 tuần sau đá bóng >> [Vy] số lượng từ bạn có thể trả lời trong 1 lần là >> thêm bún bò nữa|POLL_ADD option=bún bò
+26-0263|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] vote xem chủ nhật hay ngày 30 họp lớp >> [Phong] Cô ấy thích động vật. >> chọn nhiều cái được nha|POLL_SET multiple=true
+26-0264|Tạo bình chọn|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] vote xem ngày kia hay mai hát karaoke >> [Vy] Anh ấy đã rơi nước mắt vì cảm động trước màn biểu diễn của cô ấy. >> ẩn tên người chọn nhé|POLL_SET anonymous=true
+26-0265|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem ngày 30 hay ngày kia xem phim >> [Mai] Tom là một đứa trẻ rất hướng nội. >> 10 giờ kém 15 chốt|POLL_SET close_at=09:45
+26-0266|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem thứ 7 này hay mai đi chơi >> [Hùng] Tôi có việc cần làm. >> bỏ pizza ra|ASK reason=has_votes
+26-0267|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem mai hay 25/12 hát karaoke >> [Nam] Tom là một thành viên của dàn hợp xướng. >> hủy bình chọn|POLL_CANCEL
+26-0268|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem 5/1 hay chủ nhật đá bóng >> [Tuấn] Cha tôi bơi cực kỳ giỏi. >> đổi câu hỏi|ASK reason=recreate
+26-0269|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] vote xem thứ 6 hay thứ 7 này hát karaoke >> [Lan] còn cách nào để clear hình ảnh trong Clipboard không >> nhắc ai chưa chọn|POLL_REMIND
+26-0270|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] vote xem mùng 1 tháng sau hay thứ 2 tuần sau xem phim >> [Sơn] Tôi đã đi thăm vợ ở bệnh viện. >> them nuong nua >> [Hạnh] chuẩn luôn|NONE
+26-0271|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn phở, lẩu, bún bò >> [Hạnh] lẩu >> [Hùng] phở >> [Sơn] Chúng tôi lấy nước từ cái giếng trong vườn. >> ê chốt đi|POLL_CLOSE
+26-0272|Kết quả, chốt|tự soạn + wildchat|cất riêng|thêm từ đệm|[nhóm] bình chọn lẩu, bún bò, gà rán >> [Vy] bún bò >> [Yến] lẩu >> [Phong] việt am có bao nhiêu dân tộc >> cái nào đang thắng nha|POLL_RESULT
+26-0273|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn sushi, bánh xèo, nướng >> [Bình] bánh xèo >> [Tuấn] sushi >> [Hạnh] Tôi biết Tom là một kẻ tham lam. >> ai chọn bánh xèo|POLL_RESULT option=bánh xèo
+26-0274|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn bún bò, bánh xèo, lẩu >> [Lan] bánh xèo >> [Minh] bún bò >> [Trang] Tôi tưởng các bạn quen biết nhau rồi. >> ai chưa chọn|POLL_RESULT field=missing
+26-0275|Kết quả, chốt|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn cơm tấm, bánh xèo, pizza >> [Lan] bánh xèo >> [Linh] cơm tấm >> [Hùng] Tôi là người duy nhất đã làm sai việc đó. >> chot di >> đặt lịch 7h luôn|TEAM_REMINDER_ADD time=07:00
+26-0276|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn gà rán, lẩu, bún bò >> [Dũng] lẩu >> [Hùng] gà rán >> [Quân] 10 câu nói hay về tình bạn >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0277|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn pizza, bún bò, bún chả >> [Mai] bún bò >> [Phong] pizza >> [Hạnh] Tôi e rằng thời gian chưa chín muồi cho việc đó. >> hòa thì sao|POLL_HELP topic=tie
+26-0278|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn cơm tấm, gà rán, nướng >> [Quân] gà rán >> [Hạnh] cơm tấm >> [Khoa] Đó là bệnh, bệnh tật, chứng bệnh >> mở lại bình chọn|POLL_REOPEN
+26-0279|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, bún bò, pizza >> [Sơn] bún bò >> [Phong] cơm tấm >> [Vy] Tôi bị gãy mắt cá chân. >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0280|Kết quả, chốt|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn bún bò, phở, lẩu >> [Mai] phở >> [Sơn] bún bò >> [Ngọc] cách bôi đỏ hàm có điều kiện trong excel >> giao Mai đặt bàn|TASK_ASSIGN person=Mai
+26-0281|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn gà rán, bún chả, nướng >> [Thảo] bún chả >> [Hạnh] gà rán >> [Minh] Tôi có một người chị/em gái. >> chốt đi >> hết 120k chia đều|EXPENSE_SPLIT amount=120000
+26-0282|Kết quả, chốt|tự soạn + tatoeba|mở|viết tắt|[nhóm] bình chọn bún bò, sushi, bánh xèo >> [Mai] sushi >> [Tuấn] bún bò >> [Minh] Tôi muốn đi tới nước Úc. >> lần trước chốt món j|POLL_HISTORY
+26-0283|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] mọi người chọn đi: bún bò hay lẩu >> [Vy] Mọi người cười. >> giao Thảo mua nước hạn ngày kia|TASK_ASSIGN person=Thảo due=2026-12-18
+26-0284|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay nướng >> [Sơn] Con người thật ngớ ngẩn. >> thêm gà rán nữa|POLL_ADD option=gà rán
+26-0285|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] mọi người chọn đi: nướng hay gà rán >> [Quân] hãy thiết kế cho tôi một trang wed đơn giản có những yêu cầu sau: >> chọn nhiều cái được|POLL_SET multiple=true
+26-0286|Tạo bình chọn|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay lẩu >> [Minh] Tôi thích lựu. >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0287|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay lẩu >> [Hùng] Tôi ghét tuyết. >> 9 giờ tối chốt|POLL_SET close_at=21:00
+26-0288|Tạo bình chọn|tự soạn + wildchat|mở|không dấu|[nhóm] mọi người chọn đi: sushi hay nướng >> [Phong] Phân tích thị trường chứng khoán việt nam ngày 2/6/2023 >> bo sushi ra|ASK reason=has_votes
+26-0289|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] mọi người chọn đi: bún chả hay sushi >> [Phong] Tôi đã kịp đến đó. >> huy binh chon|POLL_CANCEL
+26-0290|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay bún chả >> [Ngọc] Đó là Tom, em trai tôi. >> đổi câu hỏi|ASK reason=recreate
+26-0291|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] mọi người chọn đi: pizza hay gà rán >> [Hùng] Tom làm việc cho đến nửa đêm. >> nhac ai chua chon|POLL_REMIND
+26-0292|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay bánh xèo >> [Yến] Tom đã mất hết sự tín nhiệm. >> thêm phở nữa >> [Sơn] chuẩn luôn|NONE
+26-0293|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn lẩu hay cơm tấm >> [Phong] lẩu >> [Bình] lẩu >> [Hùng] Cô ấy là khách. >> chốt đi|POLL_CLOSE
+26-0294|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay nướng >> [Trang] lẩu >> [Khoa] lẩu >> [Mai] Chúng ta là vợ chồng. >> cái nào đang thắng|POLL_RESULT
+26-0295|Kết quả, chốt|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay nướng >> [Mai] gà rán >> [Khoa] gà rán >> [Sơn] một tô bún bò có bao nhiêu calo protein >> ai chọn nướng|POLL_RESULT option=nướng
+26-0296|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn cơm tấm hay nướng >> [Quân] cơm tấm >> [Thảo] cơm tấm >> [Sơn] Tôi đã nhảy cùng với Tom. >> ai chưa chọn|POLL_RESULT field=missing
+26-0297|Kết quả, chốt|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn sushi hay gà rán >> [Quân] sushi >> [Thảo] sushi >> [Ngọc] Tom và Mary sẽ làm việc cùng nhau. >> chot di >> đặt lịch 8h tối luôn|TEAM_REMINDER_ADD time=20:00
+26-0298|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn gà rán hay pizza >> [Dũng] gà rán >> [Mai] gà rán >> [Nam] Tom quyết định ở lại. >> bot ơi chốt đi >> ua hoa ma|POLL_TIE
+26-0299|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn bánh xèo hay pizza >> [Bình] bánh xèo >> [Quân] bánh xèo >> [Sơn] Bạn có biết iphone 14 không? >> hòa thì sao|POLL_HELP topic=tie
+26-0300|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn bánh xèo hay phở >> [Yến] bánh xèo >> [Phong] bánh xèo >> [Khoa] Chúng tôi từ chối bạo lực. >> mở lại bình chọn|POLL_REOPEN
+26-0301|Kết quả, chốt|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] bình chọn pizza hay bánh xèo >> [Ngọc] pizza >> [Vy] pizza >> [Quân] Tôi muốn tráng miệng bằng hoa quả. >> này làm lại từ đầu|ASK action=POLL_RESTART
+26-0302|Kết quả, chốt|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn nướng hay cơm tấm >> [Linh] nướng >> [Mai] nướng >> [Phong] Con mèo ở trên ghế. >> giao Linh dat ban|TASK_ASSIGN person=Linh
+26-0303|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn phở hay nướng >> [Minh] phở >> [Khoa] phở >> [Ngọc] tôi gọi bạn là bạn nhé >> chốt đi >> hết 250.000đ chia đều|EXPENSE_SPLIT amount=250000
+26-0304|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn gà rán hay nướng >> [Mai] gà rán >> [Bình] gà rán >> [Lan] Cô ấy đang buồn.Cô ấy cần một cái ôm. >> lan truoc chot mon gi|POLL_HISTORY
+26-0305|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn nướng hay bún bò >> [Hạnh] xin chào GPT, chúc bạn một ngày tốt lành >> giao Quân mua nước hạn mùng 1 tháng sau|TASK_ASSIGN person=Quân due=2027-01-01
+26-0306|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo bình chọn đi Phú Quốc hay Tam Đảo >> [Tuấn] Tôi sắp chơi quần vợt. >> them bun cha nua|POLL_ADD option=bún chả
+26-0307|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> [Hạnh] Tôi sẽ theo anh đến bất cứ nơi nào anh đi. >> chọn nhiều cái được|POLL_SET multiple=true
+26-0308|Tạo bình chọn|tự soạn + wildchat|cất riêng|viết tắt|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> [Tuấn] bạn có thể nói chi tiết hơn không >> ẩn tên ng chọn|POLL_SET anonymous=true
+26-0309|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo bình chọn đi Vũng Tàu hay Đà Lạt >> [Quân] Tôi bị vết sứt trong lúc tự cạo mặt. >> 5h chieu chot|POLL_SET close_at=17:00
+26-0310|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Sa Pa >> [Hùng] Mọi người chế riễu tôi. >> bỏ bánh xèo ra|ASK reason=has_votes
+26-0311|Tạo bình chọn|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> [Thảo] pháp có phải cộng hoà đại nghị không >> hủy bình chọn nghen|POLL_CANCEL
+26-0312|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] tạo bình chọn đi Hội An hay Tam Đảo >> [Yến] Tôi muốn bạn giữ lời hứa. >> doi cau hoi|ASK reason=recreate
+26-0313|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> [Sơn] Tom làm những gì anh ta phải làm. >> nhắc ai chưa chọn|POLL_REMIND
+26-0314|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Tam Đảo >> [Linh] Tôi chán sống cuộc sống này rồi. >> thêm bún chả nữa >> [Nam] chuẩn luôn|NONE
+26-0315|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn lẩu, pizza, gà rán >> [Lan] pizza >> [Minh] lẩu >> [Quân] Tôi phải làm bài tập. >> chốt đi|POLL_CLOSE
+26-0316|Kết quả, chốt|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] bình chọn sushi, nướng, bánh xèo >> [Yến] nướng >> [Thảo] sushi >> [Dũng] Chúng ta chuyển qua cái bàn đó nha. >> bot ơi cái nào đang thắng|POLL_RESULT
+26-0317|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, lẩu, bún bò >> [Khoa] lẩu >> [Ngọc] cơm tấm >> [Hoa] Chúng ta nên tiếp tục. >> ai chọn lẩu|POLL_RESULT option=lẩu
+26-0318|Kết quả, chốt|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] bình chọn gà rán, sushi, bún bò >> [Linh] sushi >> [Sơn] gà rán >> [Lan] Tại sao bảo tồn đa dạng sinh học phải dựa trên cơ sở cộng đồng >> ai chưa chọn nha|POLL_RESULT field=missing
+26-0319|Kết quả, chốt|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn lẩu, phở, bún chả >> [Hoa] phở >> [Nam] lẩu >> [Thảo] Tom thích nó lắm. >> chot di >> đặt lịch 9 giờ tối luôn nhé|TEAM_REMINDER_ADD time=21:00
+26-0320|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn lẩu, phở, pizza >> [Ngọc] phở >> [Mai] lẩu >> [Vy] Cái này tuỳ vào bạn. >> chốt đi >> ua hoa ma|POLL_TIE
+26-0321|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn bún bò, pizza, sushi >> [Sơn] pizza >> [Nam] bún bò >> [Vy] Tôi thích quay trở lại đây. >> hòa thì sao|POLL_HELP topic=tie
+26-0322|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn bánh xèo, pizza, nướng >> [Hạnh] pizza >> [Mai] bánh xèo >> [Ngọc] Khi một máy tính không hoạt động, nguyên nhân có thể là gì và cách khắc phục? >> mở lại bình chọn|POLL_REOPEN
+26-0323|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, nướng, sushi >> [Hoa] nướng >> [Phong] cơm tấm >> [Bình] Tôi chán ngấy anh rồi. >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0324|Kết quả, chốt|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] bình chọn gà rán, bún bò, phở >> [Yến] bún bò >> [Minh] gà rán >> [Khoa] Tôi thuận tay trái. >> giao Yến đặt bàn nhá|TASK_ASSIGN person=Yến
+26-0325|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn pizza, bún chả, gà rán >> [Dũng] bún chả >> [Quân] pizza >> [Quân] Tom mặc rất đẹp. >> chốt đi >> hết 450k chia đều|EXPENSE_SPLIT amount=450000
+26-0326|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn pizza, bánh xèo, phở >> [Hoa] bánh xèo >> [Ngọc] pizza >> [Quân] từ khóa tập chạy chỗ không bóng trong bóng đá là gì >> lần trước chốt món gì|POLL_HISTORY
+26-0327|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] mọi người chọn đi: cơm tấm hay pizza >> [Ngọc] Tôi đã rất hào hứng. >> giao Hanh mua nuoc han ngay kia|TASK_ASSIGN person=Hạnh due=2026-12-18
+26-0328|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bánh xèo, cơm tấm >> [Phong] Tôi muốn đóng góp. >> thêm gà rán nữa|POLL_ADD option=gà rán
+26-0329|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: bánh xèo, phở, bún chả >> [Hạnh] Tom là một người sống theo chủ nghĩa độc thân. >> chon nhieu cai duoc|POLL_SET multiple=true
+26-0330|Tạo bình chọn|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn tối nay ăn gì: lẩu, cơm tấm, bánh xèo >> [Phong] Tôi nghĩ là nó ở quanh chỗ này. >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0331|Tạo bình chọn|tự soạn + wildchat|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: nướng, bánh xèo, cơm tấm >> [Hoa] code trên bị lỗi SIGABRT hãy sửa lỗi đó >> 2h chieu chot|POLL_SET close_at=14:00
+26-0332|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: sushi, bún chả, phở >> [Trang] Cô ấy đang gặp nguy hiểm. >> bỏ sushi ra|ASK reason=has_votes
+26-0333|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: bánh xèo, bún bò, sushi >> [Tuấn] Mary miêu tả tình yêu đầu tiên của mình là "một kỷ niệm ngọt và đắng". >> huy binh chon|POLL_CANCEL
+26-0334|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, phở, sushi >> [Tuấn] Bài hát mới nhất của sơn tùng là gì >> đổi câu hỏi|ASK reason=recreate
+26-0335|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: gà rán, sushi, nướng >> [Lan] Tôi chỉ còn cách chờ đợi. >> nhắc ai chưa chọn|POLL_REMIND
+26-0336|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bún bò, cơm tấm >> [Trang] hãy gợi ý cho tui vài việc cụ thể có thể làm trong CLB >> thêm bún chả nữa >> [Hoa] chuẩn luôn|NONE
+26-0337|Kết quả, chốt|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] bình chọn phở hay sushi >> [Hùng] phở >> [Tuấn] phở >> [Linh] nêu í chính để t làm slide thôi được không, này đai quá >> ê chốt đi|POLL_CLOSE
+26-0338|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn phở hay bánh xèo >> [Quân] phở >> [Linh] phở >> [Ngọc] Tôi sẽ đi bộ tới trường. >> cái nào đang thắng|POLL_RESULT
+26-0339|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay cơm tấm >> [Bình] gà rán >> [Vy] gà rán >> [Sơn] Anh ấy hít một hơi thật sâu. >> ai chọn cơm tấm|POLL_RESULT option=cơm tấm
+26-0340|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn phở hay nướng >> [Dũng] phở >> [Hoa] phở >> [Hùng] Tôi là người mới ở đây. >> ai chua chon|POLL_RESULT field=missing
+26-0341|Kết quả, chốt|tự soạn + wildchat|cất riêng|thêm từ đệm|[nhóm] bình chọn bánh xèo hay gà rán >> [Quân] bánh xèo >> [Khoa] bánh xèo >> [Ngọc] Hãy cho tôi 1 bài phân tích về nhà văn kim lân >> ờ chốt đi >> đặt lịch 9 giờ tối luôn|TEAM_REMINDER_ADD time=21:00
+26-0342|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn phở hay nướng >> [Hoa] phở >> [Vy] phở >> [Tuấn] Mẹ chồng tôi tốt bụng lắm đấy. >> này chốt đi >> ua hoa ma|POLL_TIE
+26-0343|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn phở hay cơm tấm >> [Mai] phở >> [Thảo] phở >> [Phong] Tom đang ở phía sau bạn. >> hoa thi sao|POLL_HELP topic=tie
+26-0344|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn pizza hay bánh xèo >> [Trang] pizza >> [Dũng] pizza >> [Sơn] Cô ấy là người dậy sớm nhất trong gia đình tôi. >> mở lại bình chọn nhá|POLL_REOPEN
+26-0345|Kết quả, chốt|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn bún bò hay phở >> [Lan] bún bò >> [Phong] bún bò >> [Mai] ‘cv::xfeatures2d::SURF::create’ còn cách nào khác không tôi sử dụng python 11 >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0346|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay nướng >> [Hạnh] gà rán >> [Quân] gà rán >> [Hùng] Tom đã chờ Mary ở phía trước cổng trường. >> giao Hạnh đặt bàn|TASK_ASSIGN person=Hạnh
+26-0347|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn lẩu hay phở >> [Yến] lẩu >> [Tuấn] lẩu >> [Hoa] Tom vẫn muốn Mary. >> chốt đi >> hết 90k chia đều|EXPENSE_SPLIT amount=90000
+26-0348|Kết quả, chốt|tự soạn + tatoeba|mở|viết tắt|[nhóm] bình chọn sushi hay pizza >> [Khoa] sushi >> [Nam] sushi >> [Sơn] Tom biết thuật ngữ. >> lần trước chốt món j|POLL_HISTORY
+26-0349|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] bình chọn nướng hay cơm tấm >> [Nam] Tôi thích tận hưởng một mình. >> bot ơi giao Vy mua nước hạn chủ nhật|TASK_ASSIGN person=Vy due=2026-12-20
+26-0350|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] vote xem chủ nhật hay mai xem phim >> [Vy] cách để không bị kế thừa thuộc tính cha trong css >> thêm bún bò nữa|POLL_ADD option=bún bò
+26-0351|Tạo bình chọn|tự soạn + tatoeba|mở|viết tắt|[nhóm] vote xem mai hay thứ 2 tuần sau họp lớp >> [Khoa] Tôi sẽ làm đậu cho bạn. >> chọn nhiều cái dc|POLL_SET multiple=true
+26-0352|Tạo bình chọn|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] vote xem 25/12 hay 5/1 đi ăn >> [Sơn] Chúng tôi phải về sớm. >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0353|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] vote xem ngày kia hay thứ 2 tuần sau đá bóng >> [Ngọc] Tôi biết Tom phải chịu trách nhiệm. >> 19h45 chốt nhá|POLL_SET close_at=19:45
+26-0354|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem 25/12 hay thứ 7 này họp lớp >> [Khoa] Anh ấy đã biết điều đó từ lâu. >> bỏ gà rán ra|ASK reason=has_votes
+26-0355|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] vote xem 25/12 hay ngày kia đi ăn >> [Khoa] Cô ấy đã lợi dụng sự thiếu hiểu biết của tôi. >> huy binh chon|POLL_CANCEL
+26-0356|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem mùng 1 tháng sau hay 5/1 đi chơi >> [Ngọc] Chúng ta phải tìm Tom trước khi Maria tìm thấy anh ấy. >> đổi câu hỏi|ASK reason=recreate
+26-0357|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] vote xem 25/12 hay thứ 7 này đi ăn >> [Hoa] hãy tạo lớp borrow cho tôi >> nhắc ai chưa chọn|POLL_REMIND
+26-0358|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem thứ 2 tuần sau hay mùng 1 tháng sau hát karaoke >> [Ngọc] Tôi sẽ chăm sóc mình. >> thêm pizza nữa >> [Minh] chuẩn luôn|NONE
+26-0359|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn bún chả, phở, gà rán >> [Mai] phở >> [Yến] bún chả >> [Mai] Mọi người đều tin tưởng Tom. >> chot di|POLL_CLOSE
+26-0360|Kết quả, chốt|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn bún bò, phở, pizza >> [Nam] phở >> [Hoa] bún bò >> [Vy] tôi không biết tiếng anh bạn có thể sử dụng tiếng việt để giao tiếp với tôi ko >> cái nào đang thắng|POLL_RESULT
+26-0361|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn gà rán, sushi, phở >> [Yến] sushi >> [Vy] gà rán >> [Thảo] Chúng ta là vua. >> ai chọn sushi|POLL_RESULT option=sushi
+26-0362|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn sushi, nướng, phở >> [Ngọc] nướng >> [Trang] sushi >> [Hùng] Con dao này rất sắc. >> ai chua chon|POLL_RESULT field=missing
+26-0363|Kết quả, chốt|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn bún bò, pizza, phở >> [Mai] pizza >> [Yến] bún bò >> [Khoa] Tôi đưa cô ấy chìa khoá của mình. >> chốt đi >> dat lich 11h trua luon|TEAM_REMINDER_ADD time=11:00
+26-0364|Kết quả, chốt|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] bình chọn bánh xèo, sushi, pizza >> [Trang] sushi >> [Quân] bánh xèo >> [Lan] Thông số xe Vinfast lux SA 2.0 bản base như thế nào >> ê chốt đi >> ủa hòa mà|POLL_TIE
+26-0365|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn lẩu, gà rán, bún bò >> [Sơn] gà rán >> [Nam] lẩu >> [Tuấn] Chúng tôi thích sữa. >> bot ơi hòa thì sao|POLL_HELP topic=tie
+26-0366|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn gà rán, sushi, pizza >> [Sơn] sushi >> [Yến] gà rán >> [Dũng] Tom muốn tất cả những gì mà Mary muốn. >> mở lại bình chọn|POLL_REOPEN
+26-0367|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn bánh xèo, gà rán, pizza >> [Linh] gà rán >> [Vy] bánh xèo >> [Sơn] Anh ấy tin chúng tôi. >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0368|Kết quả, chốt|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn bún chả, gà rán, sushi >> [Nam] gà rán >> [Phong] bún chả >> [Quân] giải thích thuộc tính phương thức trong java >> giao Nam đặt bàn|TASK_ASSIGN person=Nam
+26-0369|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn bánh xèo, bún chả, pizza >> [Quân] bún chả >> [Khoa] bánh xèo >> [Minh] Chúng tôi hát quốc ca. >> ờ chốt đi >> het 120k chia deu|EXPENSE_SPLIT amount=120000
+26-0370|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn bánh xèo, bún bò, nướng >> [Hạnh] bún bò >> [Quân] bánh xèo >> [Vy] Anh ấy đang tìm mèo của mình. >> lần trước chốt món gì|POLL_HISTORY
+26-0371|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] mọi người chọn đi: bún chả hay sushi >> [Sơn] Tôi mỉm cười. >> giao Nam mua nước hạn thứ 2 tuần sau|TASK_ASSIGN person=Nam due=2026-12-21
+26-0372|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay phở >> [Minh] Anh ấy sẽ quay lại khi nào anh ấy đói. >> thêm bún bò nữa|POLL_ADD option=bún bò
+26-0373|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] mọi người chọn đi: lẩu hay nướng >> [Phong] hình như bạn chưa quy đổi 0.028 sang số phần trăm >> chọn nhiều cái được|POLL_SET multiple=true
+26-0374|Tạo bình chọn|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] mọi người chọn đi: sushi hay phở >> [Mai] Tom đã thăm Mary. >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0375|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] mọi người chọn đi: bánh xèo hay sushi >> [Ngọc] Tôi đang làm quen với những bước ngoặt trong đời. >> ờ 7h chốt|POLL_SET close_at=07:00
+26-0376|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay nướng >> [Hạnh] bạn biết prompt stable diffusion >> bỏ sushi ra|ASK reason=has_votes
+26-0377|Tạo bình chọn|tự soạn + tatoeba|mở|không dấu|[nhóm] mọi người chọn đi: phở hay lẩu >> [Hạnh] Tom bắt đầu trở nên đòi hỏi hơn. >> huy binh chon|POLL_CANCEL
+26-0378|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay cơm tấm >> [Mai] Anh ấy nghĩ rằng tình yêu chỉ dành cho kẻ yếu. >> đổi câu hỏi|ASK reason=recreate
+26-0379|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] mọi người chọn đi: bún bò hay nướng >> [Nam] Cái này ngọt quá. >> nhắc ai chưa chọn giùm cái|POLL_REMIND
+26-0380|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay pizza >> [Minh] Chúng ta hi vọng tự do và hòa bình sẽ kéo dài. >> thêm lẩu nữa >> [Minh] chuẩn luôn|NONE
+26-0381|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn pizza hay bún chả >> [Bình] pizza >> [Dũng] pizza >> [Hùng] Anh ta có bệnh đau đầu. >> chốt đi|POLL_CLOSE
+26-0382|Kết quả, chốt|tự soạn + tatoeba|cất riêng|thêm từ đệm|[nhóm] bình chọn gà rán hay cơm tấm >> [Yến] gà rán >> [Tuấn] gà rán >> [Minh] Anh ấy đã trúng mục tiêu. >> à cái nào đang thắng|POLL_RESULT
+26-0383|Kết quả, chốt|tự soạn + wildchat|cất riêng|không dấu|[nhóm] bình chọn bún chả hay lẩu >> [Phong] bún chả >> [Khoa] bún chả >> [Sơn] credibility model là gì? >> ai chon lau|POLL_RESULT option=lẩu
+26-0384|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn phở hay gà rán >> [Khoa] phở >> [Lan] phở >> [Hạnh] Em đeo cái dải yếm đào. >> ai chưa chọn|POLL_RESULT field=missing
+26-0385|Kết quả, chốt|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn lẩu hay pizza >> [Hùng] lẩu >> [Mai] lẩu >> [Ngọc] Chúng tôi đã rất mệt mõi. >> chốt đi >> dat lich 8h toi luon|TEAM_REMINDER_ADD time=20:00
+26-0386|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn sushi hay nướng >> [Nam] sushi >> [Tuấn] sushi >> [Thảo] Anh ta là người điểu khiển máy chiếu trong rạp hát. >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0387|Kết quả, chốt|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] bình chọn pizza hay cơm tấm >> [Thảo] pizza >> [Vy] pizza >> [Vy] với xâu 10 mũ 6 thì mất bao nhiêu giây >> ê hòa thì sao|POLL_HELP topic=tie
+26-0388|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn pizza hay lẩu >> [Hạnh] pizza >> [Hoa] pizza >> [Minh] Anh ấy ngáy to khi đang ngủ. >> mo lai binh chon|POLL_REOPEN
+26-0389|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn sushi hay cơm tấm >> [Hùng] sushi >> [Bình] sushi >> [Hùng] Tom bẻ cổ con gà. >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0390|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn bún chả hay pizza >> [Sơn] bún chả >> [Hùng] bún chả >> [Sơn] Đó là trái dừa. >> giao Sơn đặt bàn|TASK_ASSIGN person=Sơn
+26-0391|Kết quả, chốt|tự soạn + wildchat|mở|không dấu|[nhóm] bình chọn phở hay cơm tấm >> [Quân] phở >> [Ngọc] phở >> [Trang] TẠI SAO NÊN CHỌN ĐỀ TÀI LẬP TRÌNH GAME CỜ VUA >> chốt đi >> het 250.000d chia deu|EXPENSE_SPLIT amount=250000
+26-0392|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn cơm tấm hay nướng >> [Thảo] cơm tấm >> [Mai] cơm tấm >> [Hoa] Tôi muốn cái hộp lớn ba lần so với cái này. >> lần trước chốt món gì|POLL_HISTORY
+26-0393|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|[nhóm] bình chọn bún bò hay phở >> [Khoa] giải thích thuật toán backtracking >> giao Dung mua nuoc han mung 1 thang sau|TASK_ASSIGN person=Dũng due=2027-01-01
+26-0394|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Tam Đảo >> [Minh] Chúng tôi có cầm tay một lần. >> thêm lẩu nữa|POLL_ADD option=lẩu
+26-0395|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> [Hùng] Tom là bạn của bạn tôi. >> chọn nhiều cái được|POLL_SET multiple=true
+26-0396|Tạo bình chọn|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] tạo bình chọn đi Sa Pa hay Phú Quốc >> [Hùng] Incidental endogeneity là gì trong thống kê >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0397|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Phú Quốc >> [Mai] Cái này khá hay đấy. >> 10 giờ kém 15 chốt|POLL_SET close_at=09:45
+26-0398|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Đà Lạt >> [Linh] Tôi đã phải bắt giữ Tom. >> bỏ bún chả ra|ASK reason=has_votes
+26-0399|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Vũng Tàu >> [Hoa] tích cảu nhiều giai thừa vẫn được tính bạn có thể bổ sung thêm điều này ko >> hủy bình chọn|POLL_CANCEL
+26-0400|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> [Mai] Tôi buộc anh ấy mở cửa. >> đổi câu hỏi|ASK reason=recreate
+26-0401|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> [Lan] Mẹ tôi là người lập dị. >> nhắc ai chưa chọn|POLL_REMIND
+26-0402|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] tạo bình chọn đi Đà Lạt hay Phú Quốc >> [Nam] Tôi lỡ đánh rơi cái bật lửa rồi. >> thêm gà rán nữa >> [Hạnh] à chuẩn luôn|NONE
+26-0403|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn cơm tấm, bún bò, gà rán >> [Thảo] bún bò >> [Hạnh] cơm tấm >> [Bình] Tôi sẽ giữ bí mật điều đó. >> ừm chốt đi|POLL_CLOSE
+26-0404|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, bún chả, lẩu >> [Mai] bún chả >> [Bình] cơm tấm >> [Hạnh] Tom và Mary đã giận nhau. >> cái nào đang thắng|POLL_RESULT
+26-0405|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn lẩu, bánh xèo, cơm tấm >> [Khoa] bánh xèo >> [Yến] lẩu >> [Minh] Tôi phải giúp anh ấy. >> ai chọn bánh xèo|POLL_RESULT option=bánh xèo
+26-0406|Kết quả, chốt|tự soạn + wildchat|mở|không dấu|[nhóm] bình chọn cơm tấm, bún chả, phở >> [Mai] bún chả >> [Phong] cơm tấm >> [Hạnh] rem Xác định tên file cờ sẽ được sử dụng để kiểm tra xem lệnh đã chạy chưa là gì >> ai chua chon|POLL_RESULT field=missing
+26-0407|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn pizza, lẩu, sushi >> [Quân] lẩu >> [Dũng] pizza >> [Trang] Tom thừa nhận là anh ta đã thua. >> chốt đi >> đặt lịch 2h chiều luôn|TEAM_REMINDER_ADD time=14:00
+26-0408|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn pizza, nướng, lẩu >> [Bình] nướng >> [Sơn] pizza >> [Bình] Tôi sẽ quay lại sớm. >> chốt đi >> ủa hòa mà nhe|POLL_TIE
+26-0409|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn bún bò, sushi, phở >> [Linh] sushi >> [Dũng] bún bò >> [Trang] Cái này rất quan trọng với tôi. >> hoa thi sao|POLL_HELP topic=tie
+26-0410|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn gà rán, nướng, pizza >> [Lan] nướng >> [Hạnh] gà rán >> [Khoa] Vậy lỗ hỏng nghiên cứu của bài báo này là gì? >> mở lại bình chọn|POLL_REOPEN
+26-0411|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn lẩu, nướng, bún chả >> [Phong] nướng >> [Trang] lẩu >> [Tuấn] Đây là thành phố lớn thứ ba Serbia. >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0412|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, bánh xèo, gà rán >> [Ngọc] bánh xèo >> [Lan] cơm tấm >> [Lan] Cô ấy thích nó. >> giao Ngọc đặt bàn|TASK_ASSIGN person=Ngọc
+26-0413|Kết quả, chốt|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn gà rán, sushi, lẩu >> [Nam] sushi >> [Bình] gà rán >> [Quân] Anh ấy rất thích bóng chày. >> bot ơi chốt đi >> hết 1 củ chia đều|EXPENSE_SPLIT amount=1000000
+26-0414|Kết quả, chốt|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn bún chả, nướng, lẩu >> [Hùng] nướng >> [Ngọc] bún chả >> [Khoa] Hãy giải thích cho tôi chi tiết về FastText >> lần trước chốt món gì|POLL_HISTORY
+26-0415|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] mọi người chọn đi: sushi hay nướng >> [Mai] Cái cậu bé đứng cạnh cây sồi ở kia là Tom. >> giao Lan mua nước hạn mai|TASK_ASSIGN person=Lan due=2026-12-17
+26-0416|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, sushi, pizza >> [Ngọc] Tôi cực kỳ thích mùi gỗ cháy. >> thêm lẩu nữa|POLL_ADD option=lẩu
+26-0417|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: sushi, cơm tấm, bún chả >> [Tuấn] Anh ấy sẽ ngạc nhiên nếu anh ấy thấy bạn. >> chọn nhiều cái được|POLL_SET multiple=true
+26-0418|Tạo bình chọn|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, gà rán, lẩu >> [Dũng] Đó là một cơn bão khủng khiếp. >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0419|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, sushi, lẩu >> [Hùng] làm sao để tôi bán nhà dễ dàng >> 11h trưa chốt|POLL_SET close_at=11:00
+26-0420|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: phở, nướng, cơm tấm >> [Sơn] Tôi là con người. >> này bỏ phở ra|ASK reason=has_votes
+26-0421|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: nướng, cơm tấm, gà rán >> [Khoa] Tom có một giải pháp khả thi. >> hủy bình chọn|POLL_CANCEL
+26-0422|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún bò, sushi, bún chả >> [Tuấn] Tại sao? >> đổi câu hỏi|ASK reason=recreate
+26-0423|Tạo bình chọn|tự soạn + tatoeba|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: gà rán, phở, pizza >> [Lan] Anh ấy khá là khó tính. >> nhắc ai chưa chọn nhá|POLL_REMIND
+26-0424|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, nướng, bún chả >> [Hoa] phân tích ý nghĩa phương pháp luận của cặp phạm trù nhận thức- thực tiễn >> thêm pizza nữa >> [Bình] chuẩn luôn|NONE
+26-0425|Kết quả, chốt|tự soạn + wildchat|mở|thêm từ đệm|[nhóm] bình chọn bún bò hay bánh xèo >> [Yến] bún bò >> [Hạnh] bún bò >> [Linh] java core là gì >> ờ chốt đi|POLL_CLOSE
+26-0426|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm hay lẩu >> [Vy] cơm tấm >> [Trang] cơm tấm >> [Minh] Tom đã nấp sau bức tường. >> cái nào đang thắng|POLL_RESULT
+26-0427|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay pizza >> [Ngọc] lẩu >> [Tuấn] lẩu >> [Tuấn] Con chó của chúng tôi hiếm khi cắn. >> ai chọn pizza|POLL_RESULT option=pizza
+26-0428|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn nướng hay bún bò >> [Ngọc] nướng >> [Quân] nướng >> [Quân] Anh ấy che giấu cảm xúc của mình và giả vờ nhiệt tình. >> ai chua chon|POLL_RESULT field=missing
+26-0429|Kết quả, chốt|tự soạn + wildchat|cất riêng|chuẩn|[nhóm] bình chọn nướng hay bún chả >> [Phong] nướng >> [Mai] nướng >> [Trang] hãy dùng cách thứ nhất >> chốt đi >> đặt lịch 2h chiều luôn|TEAM_REMINDER_ADD time=14:00
+26-0430|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn sushi hay lẩu >> [Ngọc] sushi >> [Vy] sushi >> [Tuấn] Tôi chỉ hỏi thôi. >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0431|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn bún bò hay sushi >> [Vy] bún bò >> [Hoa] bún bò >> [Hạnh] Nó khá ấm áp. >> hòa thì sao|POLL_HELP topic=tie
+26-0432|Kết quả, chốt|tự soạn + tatoeba|mở|không dấu|[nhóm] bình chọn bánh xèo hay lẩu >> [Hạnh] bánh xèo >> [Yến] bánh xèo >> [Quân] Đó là anh/em trai họ của tôi. >> mo lai binh chon|POLL_REOPEN
+26-0433|Kết quả, chốt|tự soạn + wildchat|cất riêng|thêm từ đệm|[nhóm] bình chọn bún bò hay bún chả >> [Hoa] bún bò >> [Ngọc] bún bò >> [Sơn] Được thôi hãy tiếp tục >> ê làm lại từ đầu|ASK action=POLL_RESTART
+26-0434|Kết quả, chốt|tự soạn + tatoeba|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay sushi >> [Dũng] gà rán >> [Bình] gà rán >> [Nam] Chúng tôi thành thật. >> giao Dũng đặt bàn|TASK_ASSIGN person=Dũng
+26-0435|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn bún chả hay nướng >> [Mai] bún chả >> [Minh] bún chả >> [Hạnh] Cô ấy là đứa nhỏ tuổi nhất trong số ba đứa trẻ. >> chốt đi >> hết 50k chia đều|EXPENSE_SPLIT amount=50000
+26-0436|Kết quả, chốt|tự soạn + tatoeba|mở|chuẩn|[nhóm] bình chọn cơm tấm hay bún chả >> [Bình] cơm tấm >> [Khoa] cơm tấm >> [Bình] Tôi đã phạm sai lầm. >> lần trước chốt món gì|POLL_HISTORY
+26-0437|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|[nhóm] bình chọn cơm tấm hay bún chả >> [Yến] Tôi đã điện thoại cho Tom. >> giao Tuan mua nuoc han thu 2 tuan sau|TASK_ASSIGN person=Tuấn due=2026-12-21
+26-0438|Tạo bình chọn|tự soạn + wildchat|mở|chuẩn|[nhóm] vote xem mùng 1 tháng sau hay thứ 6 họp lớp >> [Tuấn] Có bao nhiêu tướng trong liên minh huyền thoại >> thêm gà rán nữa|POLL_ADD option=gà rán
+26-0439|Tạo bình chọn|tự soạn + tatoeba|mở|chuẩn|[nhóm] vote xem mai hay ngày 30 đi ăn >> [Khoa] Chúng ta cần thời gian. >> chọn nhiều cái được|POLL_SET multiple=true
+26-0440|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: phở hay pizza >> ê thêm lẩu nữa|POLL_ADD option=lẩu
+26-0441|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay lẩu >> chọn nhiều cái được|POLL_SET multiple=true
+26-0442|Tạo bình chọn|tự soạn|cất riêng|thêm từ đệm|[nhóm] vote xem 5/1 hay thứ 7 này đi chơi >> ẩn tên người chọn nhe|POLL_SET anonymous=true
+26-0443|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem mùng 1 tháng sau hay mai họp lớp >> 15h chốt|POLL_SET close_at=15:00
+26-0444|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, lẩu, bún chả >> [Quân] thêm bánh xèo đi|POLL_ADD option=bánh xèo by=Quân
+26-0445|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày 30 hay thứ 7 này hát karaoke >> bỏ bún chả ra|ASK reason=has_votes
+26-0446|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem ngày kia hay thứ 7 này đi ăn >> huy binh chon|POLL_CANCEL
+26-0447|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] vote xem thứ 6 hay 5/1 đi ăn >> ờ đổi câu hỏi|ASK reason=recreate
+26-0448|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem 25/12 hay thứ 6 họp lớp >> nhac ai chua chon|POLL_REMIND
+26-0449|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: sushi, bún chả, bánh xèo >> [Trang] khong an duoc cay|NONE
+26-0450|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún chả, bún bò, pizza >> [Vy] gì cũng được|NONE
+26-0451|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem chủ nhật hay thứ 6 đá bóng >> thêm sushi nữa >> [Minh] chuẩn luôn|NONE
+26-0452|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 sushi, 3 nướng >> [Yến] 1|POLL_VOTE option=phở person=Yến
+26-0453|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 lẩu, 2 gà rán, 3 phở >> [Thảo] gà rán|POLL_VOTE option=gà rán person=Thảo
+26-0454|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 phở, 2 bún bò, 3 gà rán >> [Hùng] minh chon bun bo|POLL_VOTE option=bún bò person=Hùng
+26-0455|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 sushi, 2 gà rán, 3 bánh xèo >> [Hoa] này số 3 nha|POLL_VOTE option=bánh xèo person=Hoa
+26-0456|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 lẩu, 3 cơm tấm >> [Bình] 1 >> [Bình] à đổi sang 2|POLL_VOTE option=lẩu person=Bình
+26-0457|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 bánh xèo, 2 sushi, 3 pizza >> [Sơn] ừm 1 >> [Khoa] như Sơn|POLL_VOTE option=bánh xèo person=Khoa
+26-0458|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún chả, 2 bánh xèo, 3 lẩu >> [Nam] bỏ phiếu trắng|POLL_ABSTAIN person=Nam
+26-0459|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 nướng, 2 sushi, 3 bún bò >> [Vy] sushi >> [Khoa] sushi luon|POLL_VOTE option=sushi person=Khoa
+26-0460|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn: 1 sushi, 2 bánh xèo, 3 bún chả >> [Nam] cái đầu|POLL_VOTE option=sushi person=Nam
+26-0461|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 nướng, 2 pizza, 3 cơm tấm >> [Hùng] 5|ASK reason=no_such_option
+26-0462|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 nướng, 2 bún bò, 3 lẩu >> [Yến] 1 với 2|ASK reason=single_choice
+26-0463|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán, sushi, phở >> [Ngọc] sushi >> [Hùng] gà rán >> chot di|POLL_CLOSE
+26-0464|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, bún bò, gà rán >> [Sơn] bún bò >> [Hoa] nướng >> cái nào đang thắng|POLL_RESULT
+26-0465|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn sushi, gà rán, cơm tấm >> [Phong] gà rán >> [Tuấn] sushi >> ai chọn gà rán|POLL_RESULT option=gà rán
+26-0466|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, bún bò, bún chả >> [Hoa] bún bò >> [Khoa] pizza >> ai chưa chọn|POLL_RESULT field=missing
+26-0467|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bánh xèo, bún bò, sushi >> [Bình] bún bò >> [Trang] bánh xèo >> chốt đi >> đặt lịch 7h luôn|TEAM_REMINDER_ADD time=07:00
+26-0468|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn pizza, bún bò, sushi >> [Vy] bún bò >> [Linh] pizza >> ờ chốt đi >> ua hoa ma|POLL_TIE
+26-0469|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn gà rán, bún chả, bánh xèo >> [Linh] bún chả >> [Ngọc] gà rán >> bot ơi hòa thì sao|POLL_HELP topic=tie
+26-0470|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún bò, lẩu, nướng >> [Mai] lẩu >> [Khoa] bún bò >> mo lai binh chon|POLL_REOPEN
+26-0471|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán, sushi, cơm tấm >> [Dũng] sushi >> [Phong] gà rán >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0472|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu, bún chả, nướng >> [Lan] bún chả >> [Bình] lẩu >> giao Lan đặt bàn|TASK_ASSIGN person=Lan
+26-0473|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn nướng, pizza, bún chả >> [Ngọc] pizza >> [Dũng] nướng >> chot di >> hết 50k chia đều|EXPENSE_SPLIT amount=50000
+26-0474|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu, bánh xèo, phở >> [Vy] bánh xèo >> [Dũng] lẩu >> lần trước chốt món gì|POLL_HISTORY
+26-0475|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay sushi >> [Hạnh] haha|NONE
+26-0476|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu hay gà rán >> [Hoa] tới trễ 15 phút nha|NONE
+26-0477|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán hay bánh xèo >> [Hùng] 2 dua minh di chung|NONE
+26-0478|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm hay bún bò >> [Minh] mình có 1 vé dư|NONE
+26-0479|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bún chả hay sushi >> [Lan] ờ bún chả hôm qua dở tệ|NONE
+26-0480|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay bún bò >> [Hoa] bầu cử năm nay sao rồi|NONE
+26-0481|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: lẩu hay bún bò >> giao Hạnh mua nước hạn mùng 1 tháng sau|TASK_ASSIGN person=Hạnh due=2027-01-01
+26-0482|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn bún bò hay cơm tấm >> [Nam] chon mat gui vang|NONE
+26-0483|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Đà Lạt >> thêm lẩu nữa|POLL_ADD option=lẩu
+26-0484|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Vũng Tàu >> chọn nhiều cái được|POLL_SET multiple=true
+26-0485|Tạo bình chọn|tự soạn|cất riêng|thêm từ đệm|[nhóm] mọi người chọn đi: bánh xèo hay sushi >> ẩn tên người chọn nhé|POLL_SET anonymous=true
+26-0486|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay bún bò >> 6 rưỡi sáng chốt|POLL_SET close_at=06:30
+26-0487|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem 25/12 hay ngày kia xem phim >> [Thảo] them pizza di|POLL_ADD option=pizza by=Thảo
+26-0488|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: bún chả hay phở >> bo bun cha ra|ASK reason=has_votes
+26-0489|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: sushi hay lẩu >> hủy bình chọn nhé|POLL_CANCEL
+26-0490|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay pizza >> đổi câu hỏi|ASK reason=recreate
+26-0491|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay pizza >> nhắc ai chưa chọn|POLL_REMIND
+26-0492|Tạo bình chọn|tự soạn|mở|viết tắt|[nhóm] vote xem thứ 7 này hay ngày 30 xem phim >> [Ngọc] ko ăn dc cay|NONE
+26-0493|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem thứ 7 này hay mùng 1 tháng sau đi ăn >> [Vy] gi cung duoc|NONE
+26-0494|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay phở >> thêm bánh xèo nữa >> [Trang] chuẩn luôn|NONE
+26-0495|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún chả, bánh xèo, sushi >> [Vy] 1|POLL_VOTE option=bún chả person=Vy
+26-0496|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, bánh xèo, lẩu >> [Hùng] bánh xèo|POLL_VOTE option=bánh xèo person=Hùng
+26-0497|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: gà rán, phở, cơm tấm >> [Sơn] minh chon pho|POLL_VOTE option=phở person=Sơn
+26-0498|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, sushi, pizza >> [Lan] số 3 nha|POLL_VOTE option=pizza person=Lan
+26-0499|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: phở, cơm tấm, gà rán >> [Hùng] ê 1 >> [Hùng] à đổi sang 2|POLL_VOTE option=cơm tấm person=Hùng
+26-0500|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bánh xèo, sushi, pizza >> [Lan] 1 >> [Dũng] như Lan|POLL_VOTE option=bánh xèo person=Dũng
+26-0501|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: bánh xèo, sushi, cơm tấm >> [Nam] bỏ phiếu trắng giùm cái|POLL_ABSTAIN person=Nam
+26-0502|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: lẩu, pizza, phở >> [Sơn] pizza >> [Phong] pizza luôn|POLL_VOTE option=pizza person=Phong
+26-0503|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: sushi, pizza, gà rán >> [Hoa] cái đầu|POLL_VOTE option=sushi person=Hoa
+26-0504|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: gà rán, bún bò, nướng >> [Minh] 5|ASK reason=no_such_option
+26-0505|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, pizza, bánh xèo >> [Mai] 1 với 2|ASK reason=single_choice
+26-0506|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò hay gà rán >> [Trang] bún bò >> [Hoa] bún bò >> chốt đi|POLL_CLOSE
+26-0507|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay pizza >> [Vy] gà rán >> [Dũng] gà rán >> cái nào đang thắng|POLL_RESULT
+26-0508|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay bún chả >> [Hạnh] lẩu >> [Vy] lẩu >> ai chọn bún chả|POLL_RESULT option=bún chả
+26-0509|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn gà rán hay phở >> [Linh] gà rán >> [Bình] gà rán >> ai chưa chọn|POLL_RESULT field=missing
+26-0510|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn pizza hay bún chả >> [Hạnh] pizza >> [Vy] pizza >> ừm chốt đi >> dat lich 5h chieu luon|TEAM_REMINDER_ADD time=17:00
+26-0511|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay bún bò >> [Mai] bún chả >> [Nam] bún chả >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0512|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm hay nướng >> [Yến] cơm tấm >> [Quân] cơm tấm >> hòa thì sao|POLL_HELP topic=tie
+26-0513|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay bún chả >> [Hùng] bánh xèo >> [Linh] bánh xèo >> mở lại bình chọn|POLL_REOPEN
+26-0514|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn gà rán hay bún chả >> [Mai] gà rán >> [Nam] gà rán >> lam lai tu dau|ASK action=POLL_RESTART
+26-0515|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay nướng >> [Ngọc] gà rán >> [Hạnh] gà rán >> giao Ngọc đặt bàn|TASK_ASSIGN person=Ngọc
+26-0516|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay bánh xèo >> [Quân] bún chả >> [Dũng] bún chả >> chốt đi >> hết 35k chia đều|EXPENSE_SPLIT amount=35000
+26-0517|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay bánh xèo >> [Vy] nướng >> [Sơn] nướng >> lần trước chốt món gì|POLL_HISTORY
+26-0518|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay nướng >> [Ngọc] haha|NONE
+26-0519|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay lẩu >> [Hạnh] tới trễ 10 phút nha|NONE
+26-0520|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay gà rán >> [Dũng] 2 đứa mình đi chung|NONE
+26-0521|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún bò hay cơm tấm >> [Hoa] mình có 1 vé dư|NONE
+26-0522|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: sushi hay bánh xèo >> [Ngọc] này sushi hôm qua dở tệ|NONE
+26-0523|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] mọi người chọn đi: bánh xèo hay pizza >> [Yến] bau cu nam nay sao roi|NONE
+26-0524|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn pizza hay bún bò >> giao Lan mua nước hạn 5/1|TASK_ASSIGN person=Lan due=2027-01-05
+26-0525|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: pizza hay cơm tấm >> [Minh] chon mat gui vang|NONE
+26-0526|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, nướng, gà rán >> thêm phở nữa|POLL_ADD option=phở
+26-0527|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, nướng, cơm tấm >> chọn nhiều cái được|POLL_SET multiple=true
+26-0528|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0529|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Sa Pa hay Hội An >> 8h sang chot|POLL_SET close_at=08:00
+26-0530|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay bún chả >> [Sơn] thêm lẩu đi|POLL_ADD option=lẩu by=Sơn
+26-0531|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Phú Quốc >> bỏ gà rán ra|ASK reason=has_votes
+26-0532|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] tạo bình chọn đi Đà Lạt hay Vũng Tàu >> à hủy bình chọn|POLL_CANCEL
+26-0533|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Hội An >> đổi câu hỏi|ASK reason=recreate
+26-0534|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Vũng Tàu hay Đà Lạt >> nhắc ai chưa chọn|POLL_REMIND
+26-0535|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: lẩu hay nướng >> [Ngọc] không ăn được cay|NONE
+26-0536|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: pizza hay sushi >> [Bình] ờ gì cũng được|NONE
+26-0537|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Sa Pa >> thêm bánh xèo nữa >> [Mai] chuẩn luôn|NONE
+26-0538|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 lẩu, 2 nướng, 3 cơm tấm >> [Minh] bot ơi 1|POLL_VOTE option=lẩu person=Minh
+26-0539|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 bún chả, 2 phở, 3 sushi >> [Hạnh] phở nghen|POLL_VOTE option=phở person=Hạnh
+26-0540|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 gà rán, 2 bún bò, 3 lẩu >> [Phong] minh chon bun bo|POLL_VOTE option=bún bò person=Phong
+26-0541|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 bún bò, 2 cơm tấm, 3 sushi >> [Hoa] so 3 nha|POLL_VOTE option=sushi person=Hoa
+26-0542|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 lẩu, 2 phở, 3 cơm tấm >> [Trang] 1 >> [Trang] à đổi sang 2|POLL_VOTE option=phở person=Trang
+26-0543|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 cơm tấm, 2 phở, 3 gà rán >> [Thảo] 1 >> [Linh] nhu Thao|POLL_VOTE option=cơm tấm person=Linh
+26-0544|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 bún chả, 2 nướng, 3 gà rán >> [Sơn] bỏ phiếu trắng nghe bot|POLL_ABSTAIN person=Sơn
+26-0545|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 gà rán, 2 nướng, 3 cơm tấm >> [Lan] nướng >> [Khoa] nướng luôn|POLL_VOTE option=nướng person=Khoa
+26-0546|Bỏ phiếu bằng chữ|tự soạn|cất riêng|không dấu|[nhóm] bình chọn: 1 sushi, 2 lẩu, 3 pizza >> [Sơn] cai dau|POLL_VOTE option=sushi person=Sơn
+26-0547|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 phở, 3 bánh xèo >> [Lan] 5|ASK reason=no_such_option
+26-0548|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bánh xèo, 2 sushi, 3 gà rán >> [Nam] 1 với 2|ASK reason=single_choice
+26-0549|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bún bò, lẩu, cơm tấm >> [Phong] lẩu >> [Ngọc] bún bò >> ờ chốt đi|POLL_CLOSE
+26-0550|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, bánh xèo, lẩu >> [Ngọc] bánh xèo >> [Lan] nướng >> cái nào đang thắng|POLL_RESULT
+26-0551|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, gà rán, pizza >> [Yến] gà rán >> [Thảo] cơm tấm >> ai chọn gà rán|POLL_RESULT option=gà rán
+26-0552|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, bánh xèo, nướng >> [Mai] bánh xèo >> [Khoa] pizza >> ai chưa chọn|POLL_RESULT field=missing
+26-0553|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn nướng, sushi, pizza >> [Sơn] sushi >> [Thảo] nướng >> chot di >> đặt lịch 9 giờ tối luôn|TEAM_REMINDER_ADD time=21:00
+26-0554|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn gà rán, nướng, lẩu >> [Linh] nướng >> [Tuấn] gà rán >> chốt đi >> ừm ủa hòa mà|POLL_TIE
+26-0555|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò, nướng, lẩu >> [Yến] nướng >> [Hùng] bún bò >> hòa thì sao|POLL_HELP topic=tie
+26-0556|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn pizza, bún bò, bún chả >> [Ngọc] bún bò >> [Phong] pizza >> mở lại bình chọn nha|POLL_REOPEN
+26-0557|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn pizza, phở, bún bò >> [Yến] phở >> [Trang] pizza >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0558|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, bánh xèo, phở >> [Hoa] bánh xèo >> [Ngọc] nướng >> giao Hoa đặt bàn|TASK_ASSIGN person=Hoa
+26-0559|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bún bò, sushi, pizza >> [Linh] sushi >> [Trang] bún bò >> ê chốt đi >> het 15k chia deu|EXPENSE_SPLIT amount=15000
+26-0560|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn sushi, bún bò, pizza >> [Quân] bún bò >> [Mai] sushi >> lần trước chốt món gì|POLL_HISTORY
+26-0561|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn phở hay bún bò >> [Ngọc] haha|NONE
+26-0562|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay cơm tấm >> [Dũng] tới trễ 20 phút nha|NONE
+26-0563|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay bún bò >> [Phong] 2 đứa mình đi chung|NONE
+26-0564|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay bánh xèo >> [Lan] mình có 1 vé dư|NONE
+26-0565|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay sushi >> [Mai] bun cha hom qua do te|NONE
+26-0566|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay gà rán >> [Linh] bầu cử năm nay sao rồi|NONE
+26-0567|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] mọi người chọn đi: nướng hay lẩu >> ê giao Minh mua nước hạn 25/12|TASK_ASSIGN person=Minh due=2026-12-25
+26-0568|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn bánh xèo hay gà rán >> [Linh] chon mat gui vang|NONE
+26-0569|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày 30 hay ngày kia đi ăn >> thêm cơm tấm nữa|POLL_ADD option=cơm tấm
+26-0570|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] vote xem ngày 30 hay ngày kia đá bóng >> chọn nhiều cái được nhá|POLL_SET multiple=true
+26-0571|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, cơm tấm, bánh xèo >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0572|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: sushi, pizza, bún bò >> 11h trưa chốt|POLL_SET close_at=11:00
+26-0573|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> [Nam] thêm pizza đi|POLL_ADD option=pizza by=Nam
+26-0574|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún chả, phở, nướng >> bỏ bún chả ra|ASK reason=has_votes
+26-0575|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, gà rán, bún chả >> hủy bình chọn|POLL_CANCEL
+26-0576|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún bò, lẩu, bún chả >> đổi câu hỏi|ASK reason=recreate
+26-0577|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, lẩu, bún bò >> nhắc ai chưa chọn|POLL_REMIND
+26-0578|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Sa Pa hay Hội An >> [Thảo] không ăn được cay|NONE
+26-0579|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Hội An >> [Sơn] gì cũng được|NONE
+26-0580|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bánh xèo, sushi, gà rán >> thêm bún bò nữa >> [Bình] chuẩn luôn|NONE
+26-0581|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: pizza, bánh xèo, gà rán >> [Minh] 1|POLL_VOTE option=pizza person=Minh
+26-0582|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bánh xèo, sushi, nướng >> [Linh] sushi|POLL_VOTE option=sushi person=Linh
+26-0583|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: lẩu, phở, cơm tấm >> [Yến] minh chon pho|POLL_VOTE option=phở person=Yến
+26-0584|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, bún bò, sushi >> [Hoa] số 3 nha|POLL_VOTE option=sushi person=Hoa
+26-0585|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún bò, cơm tấm, lẩu >> [Thảo] 1 >> [Thảo] à đổi sang 2|POLL_VOTE option=cơm tấm person=Thảo
+26-0586|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bún chả, lẩu, phở >> [Hùng] 1 >> [Ngọc] nhu Hung|POLL_VOTE option=bún chả person=Ngọc
+26-0587|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún chả, cơm tấm, pizza >> [Hạnh] bỏ phiếu trắng|POLL_ABSTAIN person=Hạnh
+26-0588|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: bánh xèo, bún chả, cơm tấm >> [Tuấn] ờ bún chả >> [Ngọc] bún chả luôn|POLL_VOTE option=bún chả person=Ngọc
+26-0589|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: phở, bánh xèo, nướng >> [Hoa] cái đầu|POLL_VOTE option=phở person=Hoa
+26-0590|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: phở, bánh xèo, sushi >> [Sơn] à 5|ASK reason=no_such_option
+26-0591|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, lẩu, sushi >> [Minh] 1 với 2|ASK reason=single_choice
+26-0592|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn gà rán hay sushi >> [Yến] gà rán >> [Minh] gà rán >> chốt đi|POLL_CLOSE
+26-0593|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay pizza >> [Hùng] lẩu >> [Ngọc] lẩu >> cái nào đang thắng|POLL_RESULT
+26-0594|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bánh xèo hay sushi >> [Tuấn] bánh xèo >> [Linh] bánh xèo >> ai chọn sushi|POLL_RESULT option=sushi
+26-0595|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay lẩu >> [Quân] bún chả >> [Yến] bún chả >> ai chua chon|POLL_RESULT field=missing
+26-0596|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm hay lẩu >> [Sơn] cơm tấm >> [Dũng] cơm tấm >> chốt đi >> đặt lịch 10 giờ kém 15 luôn|TEAM_REMINDER_ADD time=09:45
+26-0597|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn gà rán hay nướng >> [Tuấn] gà rán >> [Minh] gà rán >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0598|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn phở hay nướng >> [Linh] phở >> [Ngọc] phở >> hoa thi sao|POLL_HELP topic=tie
+26-0599|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay bánh xèo >> [Hoa] pizza >> [Dũng] pizza >> mở lại bình chọn|POLL_REOPEN
+26-0600|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn sushi hay gà rán >> [Khoa] sushi >> [Trang] sushi >> bot ơi làm lại từ đầu|ASK action=POLL_RESTART
+26-0601|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm hay bún chả >> [Minh] cơm tấm >> [Hoa] cơm tấm >> giao Minh đặt bàn|TASK_ASSIGN person=Minh
+26-0602|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay lẩu >> [Mai] nướng >> [Minh] nướng >> chốt đi >> hết 60 nghìn chia đều|EXPENSE_SPLIT amount=60000
+26-0603|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn sushi hay bún chả >> [Ngọc] sushi >> [Quân] sushi >> ừm lần trước chốt món gì|POLL_HISTORY
+26-0604|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: nướng hay pizza >> [Linh] ừm haha|NONE
+26-0605|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay nướng >> [Bình] tới trễ 20 phút nha|NONE
+26-0606|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay bánh xèo >> [Khoa] 2 đứa mình đi chung|NONE
+26-0607|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay lẩu >> [Yến] mình có 1 vé dư|NONE
+26-0608|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay cơm tấm >> [Trang] bún chả hôm qua dở tệ|NONE
+26-0609|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: bún chả hay gà rán >> [Thảo] bầu cử năm nay sao rồi|NONE
+26-0610|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn sushi hay bún bò >> ê giao Ngọc mua nước hạn 5/1|TASK_ASSIGN person=Ngọc due=2027-01-05
+26-0611|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: sushi hay gà rán >> [Hùng] chon mat gui vang|NONE
+26-0612|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay lẩu >> thêm bún chả nữa|POLL_ADD option=bún chả
+26-0613|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay cơm tấm >> chọn nhiều cái được|POLL_SET multiple=true
+26-0614|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] vote xem thứ 6 hay thứ 2 tuần sau họp lớp >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0615|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem 5/1 hay thứ 2 tuần sau đi ăn >> 5h chiều chốt|POLL_SET close_at=17:00
+26-0616|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bún chả, pizza >> [Phong] thêm bún bò đi|POLL_ADD option=bún bò by=Phong
+26-0617|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem chủ nhật hay mai đi chơi >> bo pho ra|ASK reason=has_votes
+26-0618|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem 25/12 hay 5/1 họp lớp >> hủy bình chọn|POLL_CANCEL
+26-0619|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày 30 hay 25/12 đi chơi >> đổi câu hỏi|ASK reason=recreate
+26-0620|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày kia hay ngày 30 đi chơi >> nhắc ai chưa chọn|POLL_REMIND
+26-0621|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: sushi, gà rán, lẩu >> [Trang] ờ không ăn được cay|NONE
+26-0622|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: cơm tấm, bún bò, gà rán >> [Hoa] ờ gì cũng được|NONE
+26-0623|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem thứ 6 hay thứ 7 này đi chơi >> thêm gà rán nữa >> [Sơn] chuan luon|NONE
+26-0624|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 lẩu, 2 sushi, 3 nướng >> [Minh] 1|POLL_VOTE option=lẩu person=Minh
+26-0625|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 bánh xèo, 2 cơm tấm, 3 bún chả >> [Bình] com tam|POLL_VOTE option=cơm tấm person=Bình
+26-0626|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bánh xèo, 2 pizza, 3 cơm tấm >> [Trang] mình chọn pizza|POLL_VOTE option=pizza person=Trang
+26-0627|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 nướng, 2 bún chả, 3 cơm tấm >> [Sơn] số 3 nha|POLL_VOTE option=cơm tấm person=Sơn
+26-0628|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bánh xèo, 2 pizza, 3 nướng >> [Minh] 1 >> [Minh] à đổi sang 2|POLL_VOTE option=pizza person=Minh
+26-0629|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 pizza, 2 sushi, 3 bánh xèo >> [Minh] 1 >> [Dũng] như Minh|POLL_VOTE option=pizza person=Dũng
+26-0630|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 phở, 3 nướng >> [Vy] bỏ phiếu trắng|POLL_ABSTAIN person=Vy
+26-0631|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún chả, 2 phở, 3 nướng >> [Linh] phở >> [Phong] phở luôn|POLL_VOTE option=phở person=Phong
+26-0632|Bỏ phiếu bằng chữ|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn: 1 cơm tấm, 2 nướng, 3 sushi >> [Quân] cái đầu nha|POLL_VOTE option=cơm tấm person=Quân
+26-0633|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 bánh xèo, 3 cơm tấm >> [Sơn] 5|ASK reason=no_such_option
+26-0634|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 lẩu, 2 gà rán, 3 sushi >> [Vy] 1 voi 2|ASK reason=single_choice
+26-0635|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn gà rán, nướng, cơm tấm >> [Hùng] nướng >> [Nam] gà rán >> ừm chốt đi|POLL_CLOSE
+26-0636|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn phở, bánh xèo, sushi >> [Phong] bánh xèo >> [Tuấn] phở >> cái nào đang thắng|POLL_RESULT
+26-0637|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, pizza, bánh xèo >> [Hùng] pizza >> [Minh] nướng >> ai chọn pizza|POLL_RESULT option=pizza
+26-0638|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, bún chả, phở >> [Khoa] bún chả >> [Vy] pizza >> ai chưa chọn|POLL_RESULT field=missing
+26-0639|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán, lẩu, nướng >> [Dũng] lẩu >> [Mai] gà rán >> chốt đi >> đặt lịch 10 giờ kém 15 luôn|TEAM_REMINDER_ADD time=09:45
+26-0640|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn lẩu, sushi, cơm tấm >> [Ngọc] sushi >> [Quân] lẩu >> chốt đi >> ủa hòa mà nhá|POLL_TIE
+26-0641|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bún bò, sushi, cơm tấm >> [Mai] sushi >> [Linh] bún bò >> à hòa thì sao|POLL_HELP topic=tie
+26-0642|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn phở, cơm tấm, sushi >> [Thảo] cơm tấm >> [Tuấn] phở >> mở lại bình chọn|POLL_REOPEN
+26-0643|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn lẩu, phở, pizza >> [Lan] phở >> [Hạnh] lẩu >> lam lai tu dau|ASK action=POLL_RESTART
+26-0644|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn sushi, gà rán, phở >> [Minh] gà rán >> [Bình] sushi >> giao Minh đặt bàn|TASK_ASSIGN person=Minh
+26-0645|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn cơm tấm, lẩu, bún chả >> [Hùng] lẩu >> [Khoa] cơm tấm >> chốt đi >> het 120k chia deu|EXPENSE_SPLIT amount=120000
+26-0646|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn cơm tấm, bánh xèo, lẩu >> [Hoa] bánh xèo >> [Dũng] cơm tấm >> lan truoc chot mon gi|POLL_HISTORY
+26-0647|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn pizza hay lẩu >> [Bình] ê haha|NONE
+26-0648|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay bánh xèo >> [Lan] tới trễ 15 phút nha|NONE
+26-0649|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay phở >> [Ngọc] 2 đứa mình đi chung|NONE
+26-0650|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay phở >> [Quân] mình có 1 vé dư|NONE
+26-0651|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu hay bún bò >> [Dũng] lẩu hôm qua dở tệ|NONE
+26-0652|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay cơm tấm >> [Yến] bầu cử năm nay sao rồi|NONE
+26-0653|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] mọi người chọn đi: nướng hay lẩu >> giao Dũng mua nước hạn mai nhá|TASK_ASSIGN person=Dũng due=2026-12-17
+26-0654|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò hay pizza >> [Trang] chọn mặt gửi vàng|NONE
+26-0655|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Sa Pa >> thêm lẩu nữa|POLL_ADD option=lẩu
+26-0656|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Hội An >> chọn nhiều cái được|POLL_SET multiple=true
+26-0657|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay phở >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0658|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: lẩu hay bún chả >> 7h chot|POLL_SET close_at=07:00
+26-0659|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày 30 hay chủ nhật đi ăn >> [Hùng] thêm phở đi|POLL_ADD option=phở by=Hùng
+26-0660|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay bún bò >> bỏ pizza ra|ASK reason=has_votes
+26-0661|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay bún chả >> hủy bình chọn|POLL_CANCEL
+26-0662|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay phở >> đổi câu hỏi|ASK reason=recreate
+26-0663|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: lẩu hay bún bò >> nhắc ai chưa chọn|POLL_REMIND
+26-0664|Tạo bình chọn|tự soạn|mở|viết tắt|[nhóm] vote xem ngày 30 hay thứ 7 này đi chơi >> [Minh] ko ăn dc cay|NONE
+26-0665|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem thứ 2 tuần sau hay thứ 7 này họp lớp >> [Bình] gì cũng được|NONE
+26-0666|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: bánh xèo hay pizza >> them nuong nua >> [Lan] chuẩn luôn|NONE
+26-0667|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: cơm tấm, bánh xèo, phở >> [Nam] 1|POLL_VOTE option=cơm tấm person=Nam
+26-0668|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: lẩu, cơm tấm, gà rán >> [Hùng] cơm tấm|POLL_VOTE option=cơm tấm person=Hùng
+26-0669|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bún bò, gà rán, bún chả >> [Quân] minh chon ga ran|POLL_VOTE option=gà rán person=Quân
+26-0670|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: cơm tấm, bún chả, pizza >> [Linh] số 3 nha|POLL_VOTE option=pizza person=Linh
+26-0671|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: lẩu, bánh xèo, sushi >> [Trang] 1 >> [Trang] à đổi sang 2|POLL_VOTE option=bánh xèo person=Trang
+26-0672|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, cơm tấm, bún chả >> [Hạnh] 1 >> [Linh] như Hạnh|POLL_VOTE option=nướng person=Linh
+26-0673|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: lẩu, sushi, bún bò >> [Dũng] bỏ phiếu trắng giùm cái|POLL_ABSTAIN person=Dũng
+26-0674|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: bún bò, cơm tấm, nướng >> [Nam] cơm tấm >> [Tuấn] cơm tấm luôn nha|POLL_VOTE option=cơm tấm person=Tuấn
+26-0675|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: cơm tấm, bún chả, bánh xèo >> [Trang] cái đầu|POLL_VOTE option=cơm tấm person=Trang
+26-0676|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: bánh xèo, gà rán, lẩu >> [Hạnh] ừm 5|ASK reason=no_such_option
+26-0677|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: cơm tấm, sushi, bún chả >> [Hùng] ừm 1 với 2|ASK reason=single_choice
+26-0678|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò hay bánh xèo >> [Minh] bún bò >> [Linh] bún bò >> chốt đi|POLL_CLOSE
+26-0679|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn sushi hay cơm tấm >> [Khoa] sushi >> [Hùng] sushi >> cái nào đang thắng|POLL_RESULT
+26-0680|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bánh xèo hay phở >> [Hoa] bánh xèo >> [Yến] bánh xèo >> ai chon pho|POLL_RESULT option=phở
+26-0681|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay lẩu >> [Phong] bún chả >> [Trang] bún chả >> ai chua chon|POLL_RESULT field=missing
+26-0682|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn bún bò hay bánh xèo >> [Nam] bún bò >> [Bình] bún bò >> bot ơi chốt đi >> đặt lịch 9 giờ tối luôn|TEAM_REMINDER_ADD time=21:00
+26-0683|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn pizza hay bún bò >> [Mai] pizza >> [Trang] pizza >> bot ơi chốt đi >> ờ ủa hòa mà|POLL_TIE
+26-0684|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay sushi >> [Hùng] phở >> [Yến] phở >> hòa thì sao|POLL_HELP topic=tie
+26-0685|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bánh xèo hay lẩu >> [Lan] bánh xèo >> [Thảo] bánh xèo >> mo lai binh chon|POLL_REOPEN
+26-0686|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay gà rán >> [Ngọc] lẩu >> [Dũng] lẩu >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0687|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay bánh xèo >> [Vy] lẩu >> [Quân] lẩu >> giao Vy đặt bàn|TASK_ASSIGN person=Vy
+26-0688|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay cơm tấm >> [Quân] nướng >> [Dũng] nướng >> chốt đi >> hết 450k chia đều|EXPENSE_SPLIT amount=450000
+26-0689|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn sushi hay bún chả >> [Linh] sushi >> [Vy] sushi >> lần trước chốt món gì|POLL_HISTORY
+26-0690|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay lẩu >> [Yến] haha|NONE
+26-0691|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay gà rán >> [Tuấn] tới trễ 20 phút nha|NONE
+26-0692|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay phở >> [Hoa] 2 đứa mình đi chung|NONE
+26-0693|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: nướng hay phở >> [Hạnh] ê mình có 1 vé dư|NONE
+26-0694|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay nướng >> [Hạnh] gà rán hôm qua dở tệ|NONE
+26-0695|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] mọi người chọn đi: gà rán hay sushi >> [Dũng] bau cu nam nay sao roi|NONE
+26-0696|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bánh xèo hay pizza >> giao Nam mua nước hạn 5/1|TASK_ASSIGN person=Nam due=2027-01-05
+26-0697|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: pizza hay lẩu >> [Minh] chon mat gui vang|NONE
+26-0698|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bún bò, cơm tấm >> thêm lẩu nữa|POLL_ADD option=lẩu
+26-0699|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: cơm tấm, phở, nướng >> ê chọn nhiều cái được|POLL_SET multiple=true
+26-0700|Tạo bình chọn|tự soạn|cất riêng|viết tắt|[nhóm] tạo bình chọn đi Hội An hay Đà Lạt >> ẩn tên ng chọn|POLL_SET anonymous=true
+26-0701|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Hội An >> 15h chốt|POLL_SET close_at=15:00
+26-0702|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: nướng hay sushi >> [Mai] thêm lẩu đi|POLL_ADD option=lẩu by=Mai
+26-0703|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Sa Pa hay Đà Lạt >> bỏ cơm tấm ra|ASK reason=has_votes
+26-0704|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Vũng Tàu >> hủy bình chọn|POLL_CANCEL
+26-0705|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Sa Pa hay Vũng Tàu >> đổi câu hỏi|ASK reason=recreate
+26-0706|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> nhắc ai chưa chọn|POLL_REMIND
+26-0707|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay gà rán >> [Khoa] không ăn được cay|NONE
+26-0708|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay lẩu >> [Thảo] gì cũng được|NONE
+26-0709|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Phú Quốc >> thêm pizza nữa >> [Hạnh] chuẩn luôn|NONE
+26-0710|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 sushi, 2 phở, 3 nướng >> [Vy] 1|POLL_VOTE option=sushi person=Vy
+26-0711|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 nướng, 2 lẩu, 3 phở >> [Trang] lẩu nhá|POLL_VOTE option=lẩu person=Trang
+26-0712|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 pizza, 3 bún chả >> [Vy] mình chọn pizza|POLL_VOTE option=pizza person=Vy
+26-0713|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 lẩu, 2 bún bò, 3 bún chả >> [Sơn] số 3 nha|POLL_VOTE option=bún chả person=Sơn
+26-0714|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 gà rán, 3 pizza >> [Tuấn] 1 >> [Tuấn] à đổi sang 2|POLL_VOTE option=gà rán person=Tuấn
+26-0715|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 nướng, 2 gà rán, 3 cơm tấm >> [Trang] 1 >> [Tuấn] như Trang|POLL_VOTE option=nướng person=Tuấn
+26-0716|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 bún bò, 2 bún chả, 3 nướng >> [Sơn] bo phieu trang|POLL_ABSTAIN person=Sơn
+26-0717|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 cơm tấm, 2 bún bò, 3 lẩu >> [Trang] bun bo >> [Thảo] bun bo luon|POLL_VOTE option=bún bò person=Thảo
+26-0718|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn: 1 pizza, 2 cơm tấm, 3 gà rán >> [Minh] cái đầu|POLL_VOTE option=pizza person=Minh
+26-0719|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 pizza, 2 nướng, 3 bún bò >> [Mai] 5|ASK reason=no_such_option
+26-0720|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 nướng, 2 pizza, 3 bún bò >> [Sơn] 1 voi 2|ASK reason=single_choice
+26-0721|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo, cơm tấm, pizza >> [Thảo] cơm tấm >> [Hoa] bánh xèo >> chốt đi|POLL_CLOSE
+26-0722|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún chả, bún bò, pizza >> [Dũng] bún bò >> [Hùng] bún chả >> cái nào đang thắng|POLL_RESULT
+26-0723|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bánh xèo, pizza, sushi >> [Tuấn] pizza >> [Sơn] bánh xèo >> ai chon pizza|POLL_RESULT option=pizza
+26-0724|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn phở, lẩu, bún bò >> [Khoa] lẩu >> [Sơn] phở >> ai chua chon|POLL_RESULT field=missing
+26-0725|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn pizza, sushi, nướng >> [Ngọc] sushi >> [Minh] pizza >> chốt đi >> dat lich 15h luon|TEAM_REMINDER_ADD time=15:00
+26-0726|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán, bún chả, lẩu >> [Bình] bún chả >> [Sơn] gà rán >> chot di >> ủa hòa mà|POLL_TIE
+26-0727|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn gà rán, cơm tấm, phở >> [Minh] cơm tấm >> [Bình] gà rán >> hòa thì sao|POLL_HELP topic=tie
+26-0728|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò, bún chả, lẩu >> [Trang] bún chả >> [Minh] bún bò >> mở lại bình chọn|POLL_REOPEN
+26-0729|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn sushi, pizza, gà rán >> [Yến] pizza >> [Hạnh] sushi >> lam lai tu dau|ASK action=POLL_RESTART
+26-0730|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún bò, bánh xèo, bún chả >> [Minh] bánh xèo >> [Hùng] bún bò >> giao Minh đặt bàn|TASK_ASSIGN person=Minh
+26-0731|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, lẩu, bún chả >> [Thảo] lẩu >> [Hùng] pizza >> chốt đi >> hết 35k chia đều|EXPENSE_SPLIT amount=35000
+26-0732|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo, gà rán, cơm tấm >> [Hạnh] gà rán >> [Thảo] bánh xèo >> lần trước chốt món gì|POLL_HISTORY
+26-0733|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm hay phở >> [Hoa] haha|NONE
+26-0734|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn lẩu hay gà rán >> [Nam] toi tre 10 phut nha|NONE
+26-0735|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay bún chả >> [Quân] 2 đứa mình đi chung|NONE
+26-0736|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] bình chọn nướng hay gà rán >> [Tuấn] mk có 1 vé dư|NONE
+26-0737|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay cơm tấm >> [Hoa] nướng hôm qua dở tệ|NONE
+26-0738|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm hay phở >> [Khoa] bầu cử năm nay sao rồi|NONE
+26-0739|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] mọi người chọn đi: gà rán hay nướng >> ừm giao Lan mua nước hạn 25/12|TASK_ASSIGN person=Lan due=2026-12-25
+26-0740|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay gà rán >> [Sơn] chọn mặt gửi vàng|NONE
+26-0741|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem chủ nhật hay thứ 7 này đi ăn >> thêm bánh xèo nữa|POLL_ADD option=bánh xèo
+26-0742|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày 30 hay thứ 2 tuần sau họp lớp >> chọn nhiều cái được|POLL_SET multiple=true
+26-0743|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bánh xèo, lẩu >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0744|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: bánh xèo, bún bò, lẩu >> 2h chieu chot|POLL_SET close_at=14:00
+26-0745|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] tạo bình chọn đi Đà Lạt hay Sa Pa >> [Hạnh] ừm thêm sushi đi|POLL_ADD option=sushi by=Hạnh
+26-0746|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: sushi, bún bò, cơm tấm >> bỏ sushi ra|ASK reason=has_votes
+26-0747|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: phở, lẩu, bánh xèo >> hủy bình chọn nhé|POLL_CANCEL
+26-0748|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, lẩu, phở >> đổi câu hỏi|ASK reason=recreate
+26-0749|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: phở, gà rán, lẩu >> nhắc ai chưa chọn nhé|POLL_REMIND
+26-0750|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Đà Lạt >> [Yến] không ăn được cay|NONE
+26-0751|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Hội An >> [Quân] gì cũng được|NONE
+26-0752|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: bún bò, gà rán, bánh xèo >> them bun cha nua >> [Yến] chuẩn luôn|NONE
+26-0753|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bánh xèo, bún bò, nướng >> [Hùng] 1|POLL_VOTE option=bánh xèo person=Hùng
+26-0754|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: cơm tấm, gà rán, bún chả >> [Sơn] gà rán|POLL_VOTE option=gà rán person=Sơn
+26-0755|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bánh xèo, bún chả, cơm tấm >> [Dũng] minh chon bun cha|POLL_VOTE option=bún chả person=Dũng
+26-0756|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, bún bò, cơm tấm >> [Bình] số 3 nha|POLL_VOTE option=cơm tấm person=Bình
+26-0757|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: pizza, nướng, bún chả >> [Phong] bot ơi 1 >> [Phong] à đổi sang 2|POLL_VOTE option=nướng person=Phong
+26-0758|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bánh xèo, phở, cơm tấm >> [Nam] 1 >> [Sơn] như Nam|POLL_VOTE option=bánh xèo person=Sơn
+26-0759|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún bò, sushi, pizza >> [Quân] bỏ phiếu trắng|POLL_ABSTAIN person=Quân
+26-0760|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bún bò, gà rán, bún chả >> [Bình] ga ran >> [Tuấn] ga ran luon|POLL_VOTE option=gà rán person=Tuấn
+26-0761|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: cơm tấm, sushi, pizza >> [Dũng] cái đầu|POLL_VOTE option=cơm tấm person=Dũng
+26-0762|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: cơm tấm, bánh xèo, bún bò >> [Lan] ê 5|ASK reason=no_such_option
+26-0763|Bỏ phiếu bằng chữ|tự soạn|mở|viết tắt|[nhóm] chọn món tối nay: phở, bún chả, sushi >> [Linh] 1 vs 2|ASK reason=single_choice
+26-0764|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay phở >> [Yến] nướng >> [Thảo] nướng >> chốt đi|POLL_CLOSE
+26-0765|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu hay phở >> [Quân] lẩu >> [Thảo] lẩu >> cái nào đang thắng|POLL_RESULT
+26-0766|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn pizza hay bún bò >> [Mai] pizza >> [Hạnh] pizza >> ai chọn bún bò|POLL_RESULT option=bún bò
+26-0767|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn lẩu hay phở >> [Trang] lẩu >> [Khoa] lẩu >> ai chưa chọn nhe|POLL_RESULT field=missing
+26-0768|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn nướng hay lẩu >> [Bình] nướng >> [Yến] nướng >> chot di >> đặt lịch 8h tối luôn|TEAM_REMINDER_ADD time=20:00
+26-0769|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bánh xèo hay bún chả >> [Thảo] bánh xèo >> [Trang] bánh xèo >> chốt đi >> ua hoa ma|POLL_TIE
+26-0770|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay bún bò >> [Nam] bún chả >> [Minh] bún chả >> hoa thi sao|POLL_HELP topic=tie
+26-0771|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay bún chả >> [Sơn] pizza >> [Hoa] pizza >> mở lại bình chọn|POLL_REOPEN
+26-0772|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn gà rán hay bún chả >> [Linh] gà rán >> [Vy] gà rán >> lam lai tu dau|ASK action=POLL_RESTART
+26-0773|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay nướng >> [Minh] gà rán >> [Linh] gà rán >> giao Minh đặt bàn|TASK_ASSIGN person=Minh
+26-0774|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm hay bún chả >> [Khoa] cơm tấm >> [Dũng] cơm tấm >> chốt đi >> hết 60 nghìn chia đều|EXPENSE_SPLIT amount=60000
+26-0775|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay pizza >> [Dũng] phở >> [Phong] phở >> lần trước chốt món gì|POLL_HISTORY
+26-0776|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: cơm tấm hay phở >> [Ngọc] ê haha|NONE
+26-0777|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: nướng hay pizza >> [Sơn] tới trễ 15 phút nha|NONE
+26-0778|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay sushi >> [Ngọc] 2 đứa mình đi chung|NONE
+26-0779|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: phở hay bún bò >> [Lan] mình có 1 vé dư|NONE
+26-0780|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: lẩu hay sushi >> [Phong] lẩu hôm qua dở tệ|NONE
+26-0781|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] mọi người chọn đi: phở hay bún chả >> [Vy] bầu cử năm nay sao r|NONE
+26-0782|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún chả hay bún bò >> giao Hùng mua nước hạn ngày kia|TASK_ASSIGN person=Hùng due=2026-12-18
+26-0783|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: gà rán hay bún bò >> [Hùng] ê chọn mặt gửi vàng|NONE
+26-0784|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún bò hay cơm tấm >> thêm nướng nữa|POLL_ADD option=nướng
+26-0785|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: phở hay bún chả >> chon nhieu cai duoc|POLL_SET multiple=true
+26-0786|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] vote xem thứ 2 tuần sau hay thứ 7 này họp lớp >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0787|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem 25/12 hay thứ 7 này đá bóng >> 7h chot|POLL_SET close_at=07:00
+26-0788|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: lẩu, nướng, phở >> [Ngọc] thêm bún chả đi|POLL_ADD option=bún chả by=Ngọc
+26-0789|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] vote xem mùng 1 tháng sau hay ngày 30 họp lớp >> ê bỏ bánh xèo ra|ASK reason=has_votes
+26-0790|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem 25/12 hay thứ 2 tuần sau đá bóng >> hủy bình chọn|POLL_CANCEL
+26-0791|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem thứ 2 tuần sau hay ngày kia đi chơi >> đổi câu hỏi|ASK reason=recreate
+26-0792|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem mùng 1 tháng sau hay ngày kia xem phim >> nhắc ai chưa chọn|POLL_REMIND
+26-0793|Tạo bình chọn|tự soạn|mở|viết tắt|[nhóm] bình chọn tối nay ăn gì: lẩu, phở, sushi >> [Yến] ko ăn dc cay|NONE
+26-0794|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: nướng, bánh xèo, phở >> [Linh] gì cũng được|NONE
+26-0795|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem 5/1 hay thứ 6 đi chơi >> them banh xeo nua >> [Lan] chuẩn luôn|NONE
+26-0796|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún chả, 2 nướng, 3 pizza >> [Yến] 1|POLL_VOTE option=bún chả person=Yến
+26-0797|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 pizza, 2 sushi, 3 cơm tấm >> [Bình] sushi|POLL_VOTE option=sushi person=Bình
+26-0798|Bỏ phiếu bằng chữ|tự soạn|mở|viết tắt|[nhóm] bình chọn: 1 bánh xèo, 2 phở, 3 cơm tấm >> [Vy] mk chọn phở|POLL_VOTE option=phở person=Vy
+26-0799|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 bánh xèo, 2 sushi, 3 phở >> [Hùng] này số 3 nha|POLL_VOTE option=phở person=Hùng
+26-0800|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 phở, 2 nướng, 3 bún chả >> [Phong] ờ 1 >> [Phong] a doi sang 2|POLL_VOTE option=nướng person=Phong
+26-0801|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 sushi, 2 bún chả, 3 bánh xèo >> [Phong] 1 >> [Bình] như Phong|POLL_VOTE option=sushi person=Bình
+26-0802|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 bún chả, 3 lẩu >> [Nam] bỏ phiếu trắng|POLL_ABSTAIN person=Nam
+26-0803|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 phở, 2 lẩu, 3 bánh xèo >> [Quân] lẩu >> [Bình] lau luon|POLL_VOTE option=lẩu person=Bình
+26-0804|Bỏ phiếu bằng chữ|tự soạn|cất riêng|không dấu|[nhóm] bình chọn: 1 lẩu, 2 sushi, 3 bún bò >> [Vy] cai dau|POLL_VOTE option=lẩu person=Vy
+26-0805|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 cơm tấm, 2 lẩu, 3 pizza >> [Khoa] 5|ASK reason=no_such_option
+26-0806|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 lẩu, 2 pizza, 3 nướng >> [Sơn] 1 với 2|ASK reason=single_choice
+26-0807|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò, nướng, bánh xèo >> [Vy] nướng >> [Hạnh] bún bò >> chốt đi|POLL_CLOSE
+26-0808|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bún bò, gà rán, bánh xèo >> [Ngọc] gà rán >> [Phong] bún bò >> cai nao dang thang|POLL_RESULT
+26-0809|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn pizza, nướng, lẩu >> [Sơn] nướng >> [Nam] pizza >> ai chọn nướng|POLL_RESULT option=nướng
+26-0810|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, bánh xèo, gà rán >> [Vy] bánh xèo >> [Minh] pizza >> ai chưa chọn|POLL_RESULT field=missing
+26-0811|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn bún bò, pizza, gà rán >> [Linh] pizza >> [Khoa] bún bò >> chốt đi >> bot ơi đặt lịch 8h tối luôn|TEAM_REMINDER_ADD time=20:00
+26-0812|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán, bún chả, bún bò >> [Lan] bún chả >> [Quân] gà rán >> chốt đi >> ua hoa ma|POLL_TIE
+26-0813|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán, cơm tấm, bún bò >> [Dũng] cơm tấm >> [Lan] gà rán >> hoa thi sao|POLL_HELP topic=tie
+26-0814|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm, pizza, bún bò >> [Tuấn] pizza >> [Bình] cơm tấm >> mở lại bình chọn|POLL_REOPEN
+26-0815|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn cơm tấm, sushi, gà rán >> [Hùng] sushi >> [Minh] cơm tấm >> lam lai tu dau|ASK action=POLL_RESTART
+26-0816|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn cơm tấm, phở, bún chả >> [Linh] phở >> [Dũng] cơm tấm >> giao Linh đặt bàn|TASK_ASSIGN person=Linh
+26-0817|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn phở, cơm tấm, bánh xèo >> [Vy] cơm tấm >> [Phong] phở >> chốt đi >> hết 180k chia đều nhá|EXPENSE_SPLIT amount=180000
+26-0818|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bún bò, bún chả, lẩu >> [Minh] bún chả >> [Hạnh] bún bò >> ờ lần trước chốt món gì|POLL_HISTORY
+26-0819|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay gà rán >> [Mai] haha|NONE
+26-0820|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay cơm tấm >> [Hạnh] tới trễ 10 phút nha|NONE
+26-0821|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] bình chọn bánh xèo hay gà rán >> [Quân] 2 đứa mk đi chung|NONE
+26-0822|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] bình chọn bún bò hay cơm tấm >> [Hạnh] mk có 1 vé dư|NONE
+26-0823|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn bún bò hay sushi >> [Dũng] bun bo hom qua do te|NONE
+26-0824|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn nướng hay phở >> [Hùng] ê bầu cử năm nay sao rồi|NONE
+26-0825|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] mọi người chọn đi: phở hay pizza >> giao Tuấn mua nước hạn chủ nhật nhé|TASK_ASSIGN person=Tuấn due=2026-12-20
+26-0826|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán hay bún chả >> [Hoa] chon mat gui vang|NONE
+26-0827|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Hội An hay Đà Lạt >> them nuong nua|POLL_ADD option=nướng
+26-0828|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Sa Pa >> chọn nhiều cái được|POLL_SET multiple=true
+26-0829|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: lẩu hay bánh xèo >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0830|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: lẩu hay sushi >> 6 ruoi sang chot|POLL_SET close_at=06:30
+26-0831|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem thứ 2 tuần sau hay chủ nhật đá bóng >> [Thảo] thêm lẩu đi|POLL_ADD option=lẩu by=Thảo
+26-0832|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Tam Đảo hay Hội An >> bỏ cơm tấm ra|ASK reason=has_votes
+26-0833|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: sushi hay bánh xèo >> hủy bình chọn nhé|POLL_CANCEL
+26-0834|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay cơm tấm >> đổi câu hỏi|ASK reason=recreate
+26-0835|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay cơm tấm >> nhắc ai chưa chọn|POLL_REMIND
+26-0836|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem mùng 1 tháng sau hay thứ 6 đi ăn >> [Dũng] không ăn được cay|NONE
+26-0837|Tạo bình chọn|tự soạn|mở|viết tắt|[nhóm] vote xem 25/12 hay thứ 6 xem phim >> [Dũng] j cũng dc|NONE
+26-0838|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: nướng hay cơm tấm >> thêm lẩu nữa >> [Thảo] chuan luon|NONE
+26-0839|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, pizza, phở >> [Hoa] 1|POLL_VOTE option=nướng person=Hoa
+26-0840|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, sushi, pizza >> [Linh] sushi|POLL_VOTE option=sushi person=Linh
+26-0841|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: lẩu, phở, bún bò >> [Lan] mình chọn phở|POLL_VOTE option=phở person=Lan
+26-0842|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, sushi, phở >> [Trang] số 3 nha|POLL_VOTE option=phở person=Trang
+26-0843|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: gà rán, bánh xèo, lẩu >> [Vy] 1 >> [Vy] a doi sang 2|POLL_VOTE option=bánh xèo person=Vy
+26-0844|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: pizza, gà rán, cơm tấm >> [Khoa] 1 >> [Linh] như Khoa|POLL_VOTE option=pizza person=Linh
+26-0845|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, pizza, gà rán >> [Trang] bỏ phiếu trắng|POLL_ABSTAIN person=Trang
+26-0846|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún chả, sushi, pizza >> [Linh] sushi >> [Nam] sushi luôn|POLL_VOTE option=sushi person=Nam
+26-0847|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: bánh xèo, pizza, bún bò >> [Hoa] cái đầu|POLL_VOTE option=bánh xèo person=Hoa
+26-0848|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bánh xèo, nướng, lẩu >> [Bình] 5|ASK reason=no_such_option
+26-0849|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: gà rán, sushi, phở >> [Ngọc] ừm 1 với 2|ASK reason=single_choice
+26-0850|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay lẩu >> [Nam] phở >> [Ngọc] phở >> chốt đi|POLL_CLOSE
+26-0851|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn lẩu hay nướng >> [Hùng] lẩu >> [Phong] lẩu >> cái nào đang thắng nhé|POLL_RESULT
+26-0852|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn gà rán hay bánh xèo >> [Hùng] gà rán >> [Nam] gà rán >> ai chon banh xeo|POLL_RESULT option=bánh xèo
+26-0853|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay bún bò >> [Nam] bánh xèo >> [Ngọc] bánh xèo >> ai chưa chọn|POLL_RESULT field=missing
+26-0854|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn phở hay sushi >> [Ngọc] phở >> [Bình] phở >> chot di >> dat lich 19h45 luon|TEAM_REMINDER_ADD time=19:45
+26-0855|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn lẩu hay bún bò >> [Vy] lẩu >> [Quân] lẩu >> chốt đi >> ủa hòa mà nha|POLL_TIE
+26-0856|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay bún chả >> [Quân] pizza >> [Minh] pizza >> hòa thì sao|POLL_HELP topic=tie
+26-0857|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay gà rán >> [Ngọc] bánh xèo >> [Linh] bánh xèo >> mở lại bình chọn|POLL_REOPEN
+26-0858|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn pizza hay bún chả >> [Hùng] pizza >> [Ngọc] pizza >> ê làm lại từ đầu|ASK action=POLL_RESTART
+26-0859|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn pizza hay bánh xèo >> [Lan] pizza >> [Vy] pizza >> giao Lan đặt bàn|TASK_ASSIGN person=Lan
+26-0860|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn phở hay cơm tấm >> [Dũng] phở >> [Bình] phở >> chot di >> hết 60 nghìn chia đều|EXPENSE_SPLIT amount=60000
+26-0861|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay sushi >> [Yến] phở >> [Minh] phở >> lần trước chốt món gì|POLL_HISTORY
+26-0862|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay bánh xèo >> [Dũng] haha|NONE
+26-0863|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: phở hay pizza >> [Ngọc] tới trễ 15 phút nha|NONE
+26-0864|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay bún bò >> [Bình] 2 đứa mình đi chung|NONE
+26-0865|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: lẩu hay cơm tấm >> [Ngọc] mình có 1 vé dư|NONE
+26-0866|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: pizza hay nướng >> [Vy] pizza hom qua do te|NONE
+26-0867|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: gà rán hay bánh xèo >> [Minh] bầu cử năm nay sao rồi|NONE
+26-0868|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bún bò hay pizza >> giao Vy mua nuoc han chu nhat|TASK_ASSIGN person=Vy due=2026-12-20
+26-0869|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay sushi >> [Bình] chọn mặt gửi vàng|NONE
+26-0870|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, gà rán, cơm tấm >> thêm nướng nữa|POLL_ADD option=nướng
+26-0871|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún bò, nướng, phở >> chọn nhiều cái được|POLL_SET multiple=true
+26-0872|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Tam Đảo >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0873|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Hội An hay Phú Quốc >> 10 gio kem 15 chot|POLL_SET close_at=09:45
+26-0874|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay gà rán >> [Dũng] thêm lẩu đi|POLL_ADD option=lẩu by=Dũng
+26-0875|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Hội An >> bỏ gà rán ra|ASK reason=has_votes
+26-0876|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Sa Pa hay Phú Quốc >> huy binh chon|POLL_CANCEL
+26-0877|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Đà Lạt hay Sa Pa >> doi cau hoi|ASK reason=recreate
+26-0878|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Tam Đảo hay Phú Quốc >> nhac ai chua chon|POLL_REMIND
+26-0879|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: phở hay bún chả >> [Vy] không ăn được cay|NONE
+26-0880|Tạo bình chọn|tự soạn|mở|viết tắt|[nhóm] mọi người chọn đi: bún bò hay sushi >> [Mai] j cũng dc|NONE
+26-0881|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> thêm lẩu nữa >> [Quân] chuan luon|NONE
+26-0882|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 lẩu, 2 bún bò, 3 nướng >> [Yến] 1|POLL_VOTE option=lẩu person=Yến
+26-0883|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 nướng, 2 gà rán, 3 cơm tấm >> [Lan] gà rán nhé|POLL_VOTE option=gà rán person=Lan
+26-0884|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 nướng, 3 bún chả >> [Nam] mình chọn nướng|POLL_VOTE option=nướng person=Nam
+26-0885|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 cơm tấm, 2 gà rán, 3 sushi >> [Hạnh] ừm số 3 nha|POLL_VOTE option=sushi person=Hạnh
+26-0886|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 gà rán, 2 nướng, 3 cơm tấm >> [Yến] 1 >> [Yến] à đổi sang 2|POLL_VOTE option=nướng person=Yến
+26-0887|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 lẩu, 2 pizza, 3 gà rán >> [Khoa] 1 >> [Hạnh] nhu Khoa|POLL_VOTE option=lẩu person=Hạnh
+26-0888|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 gà rán, 2 phở, 3 bún bò >> [Minh] bo phieu trang|POLL_ABSTAIN person=Minh
+26-0889|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 bánh xèo, 3 sushi >> [Lan] bánh xèo >> [Dũng] bánh xèo luôn|POLL_VOTE option=bánh xèo person=Dũng
+26-0890|Bỏ phiếu bằng chữ|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn: 1 bún chả, 2 cơm tấm, 3 gà rán >> [Linh] cái đầu nhé|POLL_VOTE option=bún chả person=Linh
+26-0891|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 sushi, 2 bánh xèo, 3 nướng >> [Sơn] 5|ASK reason=no_such_option
+26-0892|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún chả, 2 bánh xèo, 3 nướng >> [Phong] 1 với 2|ASK reason=single_choice
+26-0893|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, sushi, bún bò >> [Mai] sushi >> [Thảo] pizza >> chốt đi|POLL_CLOSE
+26-0894|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, gà rán, cơm tấm >> [Bình] gà rán >> [Hùng] nướng >> cái nào đang thắng|POLL_RESULT
+26-0895|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún chả, lẩu, bánh xèo >> [Hoa] lẩu >> [Hùng] bún chả >> ai chọn lẩu|POLL_RESULT option=lẩu
+26-0896|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo, cơm tấm, lẩu >> [Phong] cơm tấm >> [Nam] bánh xèo >> ai chưa chọn|POLL_RESULT field=missing
+26-0897|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu, pizza, sushi >> [Hùng] pizza >> [Lan] lẩu >> chốt đi >> đặt lịch 6 rưỡi sáng luôn|TEAM_REMINDER_ADD time=06:30
+26-0898|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn cơm tấm, sushi, bún bò >> [Tuấn] sushi >> [Mai] cơm tấm >> chốt đi >> ua hoa ma|POLL_TIE
+26-0899|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bánh xèo, gà rán, nướng >> [Linh] gà rán >> [Sơn] bánh xèo >> ừm hòa thì sao|POLL_HELP topic=tie
+26-0900|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò, bánh xèo, phở >> [Ngọc] bánh xèo >> [Mai] bún bò >> mở lại bình chọn|POLL_REOPEN
+26-0901|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bún bò, gà rán, sushi >> [Quân] gà rán >> [Lan] bún bò >> lam lai tu dau|ASK action=POLL_RESTART
+26-0902|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu, gà rán, cơm tấm >> [Yến] gà rán >> [Dũng] lẩu >> giao Yến đặt bàn|TASK_ASSIGN person=Yến
+26-0903|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, gà rán, lẩu >> [Quân] gà rán >> [Minh] pizza >> chốt đi >> hết 3tr5 chia đều|EXPENSE_SPLIT amount=3500000
+26-0904|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả, pizza, cơm tấm >> [Lan] pizza >> [Nam] bún chả >> lan truoc chot mon gi|POLL_HISTORY
+26-0905|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn phở hay gà rán >> [Thảo] haha|NONE
+26-0906|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn gà rán hay lẩu >> [Lan] tới trễ 5 phút nha|NONE
+26-0907|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay pizza >> [Minh] 2 đứa mình đi chung|NONE
+26-0908|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay phở >> [Bình] mình có 1 vé dư|NONE
+26-0909|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay nướng >> [Linh] bún chả hôm qua dở tệ|NONE
+26-0910|Dễ nhầm|tự soạn|cất riêng|viết tắt|[nhóm] bình chọn sushi hay phở >> [Yến] bầu cử năm nay sao r|NONE
+26-0911|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: phở hay bún chả >> giao Trang mua nước hạn ngày kia|TASK_ASSIGN person=Trang due=2026-12-18
+26-0912|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm hay pizza >> [Trang] chọn mặt gửi vàng|NONE
+26-0913|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem ngày kia hay mai đá bóng >> them pho nua|POLL_ADD option=phở
+26-0914|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem ngày 30 hay 5/1 đi ăn >> chọn nhiều cái được|POLL_SET multiple=true
+26-0915|Tạo bình chọn|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: bánh xèo, cơm tấm, pizza >> ẩn tên người chọn nghen|POLL_SET anonymous=true
+26-0916|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, cơm tấm, sushi >> 15h chốt|POLL_SET close_at=15:00
+26-0917|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Sa Pa >> [Quân] thêm lẩu đi|POLL_ADD option=lẩu by=Quân
+26-0918|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, phở, bún bò >> bỏ cơm tấm ra|ASK reason=has_votes
+26-0919|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: bún chả, cơm tấm, gà rán >> hủy bình chọn nhe|POLL_CANCEL
+26-0920|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, cơm tấm, bánh xèo >> đổi câu hỏi|ASK reason=recreate
+26-0921|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, pizza, gà rán >> nhắc ai chưa chọn|POLL_REMIND
+26-0922|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Sa Pa hay Tam Đảo >> [Minh] không ăn được cay|NONE
+26-0923|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Hội An hay Phú Quốc >> [Nam] gì cũng được|NONE
+26-0924|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: bún bò, phở, nướng >> them banh xeo nua >> [Phong] chuẩn luôn|NONE
+26-0925|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, gà rán, bún bò >> [Linh] 1|POLL_VOTE option=phở person=Linh
+26-0926|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún bò, sushi, bún chả >> [Thảo] sushi|POLL_VOTE option=sushi person=Thảo
+26-0927|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: bún bò, bún chả, bánh xèo >> [Bình] mình chọn bún chả nhá|POLL_VOTE option=bún chả person=Bình
+26-0928|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: cơm tấm, nướng, bún bò >> [Mai] số 3 nha|POLL_VOTE option=bún bò person=Mai
+26-0929|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún chả, sushi, phở >> [Lan] 1 >> [Lan] à đổi sang 2|POLL_VOTE option=sushi person=Lan
+26-0930|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bún bò, phở, pizza >> [Khoa] 1 >> [Hoa] nhu Khoa|POLL_VOTE option=bún bò person=Hoa
+26-0931|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: lẩu, bánh xèo, pizza >> [Hùng] bỏ phiếu trắng|POLL_ABSTAIN person=Hùng
+26-0932|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: phở, pizza, bánh xèo >> [Thảo] pizza >> [Nam] pizza luôn|POLL_VOTE option=pizza person=Nam
+26-0933|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: gà rán, phở, lẩu >> [Vy] cái đầu|POLL_VOTE option=gà rán person=Vy
+26-0934|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: pizza, bún chả, lẩu >> [Khoa] 5|ASK reason=no_such_option
+26-0935|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: lẩu, nướng, bún chả >> [Yến] ừm 1 với 2|ASK reason=single_choice
+26-0936|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay bún bò >> [Vy] bún chả >> [Minh] bún chả >> chốt đi|POLL_CLOSE
+26-0937|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bánh xèo hay bún chả >> [Hoa] bánh xèo >> [Mai] bánh xèo >> cái nào đang thắng|POLL_RESULT
+26-0938|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bánh xèo hay bún chả >> [Tuấn] bánh xèo >> [Bình] bánh xèo >> ai chọn bún chả|POLL_RESULT option=bún chả
+26-0939|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay lẩu >> [Dũng] bún chả >> [Linh] bún chả >> ai chua chon|POLL_RESULT field=missing
+26-0940|Kết quả, chốt|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn gà rán hay sushi >> [Quân] gà rán >> [Minh] gà rán >> ê chốt đi >> dat lich 10 gio kem 15 luon|TEAM_REMINDER_ADD time=09:45
+26-0941|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn cơm tấm hay nướng >> [Phong] cơm tấm >> [Minh] cơm tấm >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0942|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu hay bún chả >> [Hùng] lẩu >> [Vy] lẩu >> hòa thì sao|POLL_HELP topic=tie
+26-0943|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay gà rán >> [Thảo] bún chả >> [Phong] bún chả >> mo lai binh chon|POLL_REOPEN
+26-0944|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún bò hay pizza >> [Mai] bún bò >> [Vy] bún bò >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0945|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay phở >> [Thảo] gà rán >> [Hùng] gà rán >> giao Thảo đặt bàn|TASK_ASSIGN person=Thảo
+26-0946|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún bò hay gà rán >> [Phong] bún bò >> [Nam] bún bò >> chot di >> bot ơi hết 450k chia đều|EXPENSE_SPLIT amount=450000
+26-0947|Kết quả, chốt|tự soạn|mở|viết tắt|[nhóm] bình chọn sushi hay bánh xèo >> [Hạnh] sushi >> [Lan] sushi >> lần trước chốt món j|POLL_HISTORY
+26-0948|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún bò hay phở >> [Khoa] haha|NONE
+26-0949|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay nướng >> [Sơn] tới trễ 20 phút nha|NONE
+26-0950|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: phở hay bún bò >> [Nam] bot ơi 2 đứa mình đi chung|NONE
+26-0951|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: sushi hay bánh xèo >> [Thảo] minh co 1 ve du|NONE
+26-0952|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: pizza hay bún bò >> [Vy] pizza hom qua do te|NONE
+26-0953|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] mọi người chọn đi: nướng hay bánh xèo >> [Minh] này bầu cử năm nay sao rồi|NONE
+26-0954|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn sushi hay bún bò >> giao Hùng mua nước hạn mùng 1 tháng sau|TASK_ASSIGN person=Hùng due=2027-01-01
+26-0955|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay sushi >> [Minh] chọn mặt gửi vàng|NONE
+26-0956|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: lẩu hay cơm tấm >> them pizza nua|POLL_ADD option=pizza
+26-0957|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay bánh xèo >> chọn nhiều cái được|POLL_SET multiple=true
+26-0958|Tạo bình chọn|tự soạn|cất riêng|chuẩn|[nhóm] vote xem thứ 2 tuần sau hay thứ 6 hát karaoke >> ẩn tên người chọn|POLL_SET anonymous=true
+26-0959|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem mùng 1 tháng sau hay 5/1 xem phim >> 6 ruoi sang chot|POLL_SET close_at=06:30
+26-0960|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: sushi, bún bò, phở >> [Linh] thêm lẩu đi|POLL_ADD option=lẩu by=Linh
+26-0961|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem 25/12 hay thứ 6 hát karaoke >> bỏ lẩu ra|ASK reason=has_votes
+26-0962|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] vote xem chủ nhật hay ngày 30 xem phim >> ờ hủy bình chọn|POLL_CANCEL
+26-0963|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem 25/12 hay 5/1 đi chơi >> đổi câu hỏi|ASK reason=recreate
+26-0964|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem thứ 7 này hay ngày 30 đá bóng >> nhắc ai chưa chọn|POLL_REMIND
+26-0965|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bún chả, bún bò >> [Quân] không ăn được cay|NONE
+26-0966|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, cơm tấm, lẩu >> [Minh] gì cũng được|NONE
+26-0967|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem thứ 7 này hay ngày 30 hát karaoke >> thêm gà rán nữa >> [Linh] chuẩn luôn|NONE
+26-0968|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 bún bò, 3 bún chả >> [Hạnh] 1|POLL_VOTE option=phở person=Hạnh
+26-0969|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 pizza, 2 bánh xèo, 3 gà rán >> [Nam] banh xeo|POLL_VOTE option=bánh xèo person=Nam
+26-0970|Bỏ phiếu bằng chữ|tự soạn|mở|viết tắt|[nhóm] bình chọn: 1 bánh xèo, 2 gà rán, 3 lẩu >> [Minh] mk chọn gà rán|POLL_VOTE option=gà rán person=Minh
+26-0971|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 pizza, 2 sushi, 3 phở >> [Hùng] số 3 nha|POLL_VOTE option=phở person=Hùng
+26-0972|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 cơm tấm, 2 gà rán, 3 lẩu >> [Linh] 1 >> [Linh] à đổi sang 2|POLL_VOTE option=gà rán person=Linh
+26-0973|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn: 1 bún chả, 2 bún bò, 3 bánh xèo >> [Ngọc] này 1 >> [Phong] như Ngọc|POLL_VOTE option=bún chả person=Phong
+26-0974|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 sushi, 2 bánh xèo, 3 phở >> [Minh] bỏ phiếu trắng|POLL_ABSTAIN person=Minh
+26-0975|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bánh xèo, 2 nướng, 3 phở >> [Linh] nướng >> [Trang] nướng luôn|POLL_VOTE option=nướng person=Trang
+26-0976|Bỏ phiếu bằng chữ|tự soạn|cất riêng|không dấu|[nhóm] bình chọn: 1 cơm tấm, 2 lẩu, 3 sushi >> [Trang] cai dau|POLL_VOTE option=cơm tấm person=Trang
+26-0977|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 lẩu, 3 pizza >> [Trang] 5|ASK reason=no_such_option
+26-0978|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún bò, 2 nướng, 3 bún chả >> [Mai] 1 với 2|ASK reason=single_choice
+26-0979|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng, phở, bún chả >> [Nam] phở >> [Bình] nướng >> chốt đi|POLL_CLOSE
+26-0980|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn sushi, bún chả, bánh xèo >> [Trang] bún chả >> [Quân] sushi >> cái nào đang thắng|POLL_RESULT
+26-0981|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn phở, sushi, bún chả >> [Nam] sushi >> [Bình] phở >> ai chọn sushi|POLL_RESULT option=sushi
+26-0982|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng, sushi, cơm tấm >> [Hoa] sushi >> [Bình] nướng >> ai chưa chọn|POLL_RESULT field=missing
+26-0983|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn cơm tấm, bún chả, bánh xèo >> [Hạnh] bún chả >> [Phong] cơm tấm >> chốt đi >> dat lich 11h trua luon|TEAM_REMINDER_ADD time=11:00
+26-0984|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả, sushi, bánh xèo >> [Ngọc] sushi >> [Thảo] bún chả >> chốt đi >> ủa hòa mà|POLL_TIE
+26-0985|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza, cơm tấm, bún chả >> [Yến] cơm tấm >> [Trang] pizza >> hòa thì sao|POLL_HELP topic=tie
+26-0986|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn sushi, pizza, cơm tấm >> [Linh] pizza >> [Yến] sushi >> mở lại bình chọn|POLL_REOPEN
+26-0987|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán, cơm tấm, phở >> [Lan] cơm tấm >> [Minh] gà rán >> làm lại từ đầu|ASK action=POLL_RESTART
+26-0988|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán, pizza, sushi >> [Trang] pizza >> [Nam] gà rán >> giao Trang đặt bàn|TASK_ASSIGN person=Trang
+26-0989|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn sushi, phở, bánh xèo >> [Bình] phở >> [Mai] sushi >> ê chốt đi >> hết 75 ngàn chia đều|EXPENSE_SPLIT amount=75000
+26-0990|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bún bò, bún chả, bánh xèo >> [Vy] bún chả >> [Bình] bún bò >> lần trước chốt món gì|POLL_HISTORY
+26-0991|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu hay bánh xèo >> [Trang] haha|NONE
+26-0992|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay gà rán >> [Dũng] tới trễ 30 phút nha|NONE
+26-0993|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu hay nướng >> [Hạnh] 2 đứa mình đi chung|NONE
+26-0994|Dễ nhầm|tự soạn|mở|viết tắt|[nhóm] bình chọn bún bò hay cơm tấm >> [Hoa] mk có 1 vé dư|NONE
+26-0995|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay bánh xèo >> [Khoa] nướng hôm qua dở tệ|NONE
+26-0996|Dễ nhầm|tự soạn|cất riêng|không dấu|[nhóm] bình chọn phở hay gà rán >> [Linh] bau cu nam nay sao roi|NONE
+26-0997|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: lẩu hay sushi >> giao Hạnh mua nước hạn mùng 1 tháng sau|TASK_ASSIGN person=Hạnh due=2027-01-01
+26-0998|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả hay bánh xèo >> [Quân] chon mat gui vang|NONE
+26-0999|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] tạo bình chọn đi Sa Pa hay Đà Lạt >> thêm cơm tấm nữa nhe|POLL_ADD option=cơm tấm
+26-1000|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: bún bò, sushi, phở >> chọn nhiều cái được|POLL_SET multiple=true
+26-1001|Tạo bình chọn|tự soạn|cất riêng|viết tắt|[nhóm] mọi người chọn đi: bún chả hay sushi >> ẩn tên ng chọn|POLL_SET anonymous=true
+26-1002|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: bún bò hay sushi >> 11h trưa chốt nhé|POLL_SET close_at=11:00
+26-1003|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem 25/12 hay thứ 7 này họp lớp >> [Linh] them bun bo di|POLL_ADD option=bún bò by=Linh
+26-1004|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: gà rán hay nướng >> bỏ gà rán ra|ASK reason=has_votes
+26-1005|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún bò hay bún chả >> hủy bình chọn|POLL_CANCEL
+26-1006|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay cơm tấm >> đổi câu hỏi|ASK reason=recreate
+26-1007|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: bánh xèo hay lẩu >> ừm nhắc ai chưa chọn|POLL_REMIND
+26-1008|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] vote xem ngày 30 hay thứ 7 này đi ăn >> [Trang] à không ăn được cay|NONE
+26-1009|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] vote xem mùng 1 tháng sau hay thứ 2 tuần sau đá bóng >> [Thảo] gi cung duoc|NONE
+26-1010|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay cơm tấm >> thêm bún chả nữa >> [Tuấn] chuẩn luôn|NONE
+26-1011|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: phở, bún bò, bánh xèo >> [Thảo] ờ 1|POLL_VOTE option=phở person=Thảo
+26-1012|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: nướng, bún chả, cơm tấm >> [Hoa] bún chả|POLL_VOTE option=bún chả person=Hoa
+26-1013|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: lẩu, bánh xèo, bún bò >> [Ngọc] này mình chọn bánh xèo|POLL_VOTE option=bánh xèo person=Ngọc
+26-1014|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: nướng, pizza, gà rán >> [Tuấn] so 3 nha|POLL_VOTE option=gà rán person=Tuấn
+26-1015|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: cơm tấm, pizza, phở >> [Lan] 1 >> [Lan] à đổi sang 2|POLL_VOTE option=pizza person=Lan
+26-1016|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: cơm tấm, pizza, bánh xèo >> [Hạnh] 1 >> [Mai] nhu Hanh|POLL_VOTE option=cơm tấm person=Mai
+26-1017|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: pizza, sushi, bún chả >> [Thảo] bỏ phiếu trắng|POLL_ABSTAIN person=Thảo
+26-1018|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: bún chả, cơm tấm, nướng >> [Hoa] cơm tấm >> [Nam] com tam luon|POLL_VOTE option=cơm tấm person=Nam
+26-1019|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] chọn món tối nay: bánh xèo, phở, lẩu >> [Trang] cái đầu|POLL_VOTE option=bánh xèo person=Trang
+26-1020|Bỏ phiếu bằng chữ|tự soạn|mở|thêm từ đệm|[nhóm] chọn món tối nay: sushi, phở, cơm tấm >> [Tuấn] ê 5|ASK reason=no_such_option
+26-1021|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: lẩu, nướng, phở >> [Sơn] 1 với 2|ASK reason=single_choice
+26-1022|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn sushi hay bún bò >> [Vy] sushi >> [Ngọc] sushi >> chốt đi|POLL_CLOSE
+26-1023|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn gà rán hay pizza >> [Sơn] gà rán >> [Vy] gà rán >> cái nào đang thắng|POLL_RESULT
+26-1024|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún bò hay cơm tấm >> [Tuấn] bún bò >> [Linh] bún bò >> ai chọn cơm tấm|POLL_RESULT option=cơm tấm
+26-1025|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay cơm tấm >> [Dũng] bánh xèo >> [Khoa] bánh xèo >> ai chưa chọn|POLL_RESULT field=missing
+26-1026|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bún bò hay sushi >> [Nam] bún bò >> [Hoa] bún bò >> chot di >> đặt lịch 2h chiều luôn|TEAM_REMINDER_ADD time=14:00
+26-1027|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn bún bò hay lẩu >> [Yến] bún bò >> [Minh] bún bò >> chốt đi >> ủa hòa mà nhe|POLL_TIE
+26-1028|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay bánh xèo >> [Yến] pizza >> [Hạnh] pizza >> hòa thì sao|POLL_HELP topic=tie
+26-1029|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay bún chả >> [Quân] bánh xèo >> [Sơn] bánh xèo >> mở lại bình chọn|POLL_REOPEN
+26-1030|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn pizza hay sushi >> [Linh] pizza >> [Khoa] pizza >> lam lai tu dau|ASK action=POLL_RESTART
+26-1031|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn bún chả hay cơm tấm >> [Sơn] bún chả >> [Nam] bún chả >> giao Son dat ban|TASK_ASSIGN person=Sơn
+26-1032|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn sushi hay pizza >> [Bình] sushi >> [Hùng] sushi >> chốt đi >> hết 250.000đ chia đều|EXPENSE_SPLIT amount=250000
+26-1033|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn pizza hay bánh xèo >> [Tuấn] pizza >> [Lan] pizza >> lần trước chốt món gì|POLL_HISTORY
+26-1034|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: phở hay bún bò >> [Trang] haha|NONE
+26-1035|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bún chả hay bánh xèo >> [Lan] tới trễ 30 phút nha|NONE
+26-1036|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: bánh xèo hay bún chả >> [Yến] 2 đứa mình đi chung|NONE
+26-1037|Dễ nhầm|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: bún bò hay nướng >> [Linh] minh co 1 ve du|NONE
+26-1038|Dễ nhầm|tự soạn|mở|thêm từ đệm|[nhóm] mọi người chọn đi: nướng hay sushi >> [Vy] ờ nướng hôm qua dở tệ|NONE
+26-1039|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: bún bò hay pizza >> [Trang] bầu cử năm nay sao rồi|NONE
+26-1040|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn bún chả hay lẩu >> giao Vy mua nước hạn thứ 2 tuần sau|TASK_ASSIGN person=Vy due=2026-12-21
+26-1041|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: sushi hay pizza >> [Ngọc] chọn mặt gửi vàng|NONE
+26-1042|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: nướng, bún chả, cơm tấm >> thêm sushi nữa|POLL_ADD option=sushi
+26-1043|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: lẩu, nướng, bánh xèo >> chọn nhiều cái được|POLL_SET multiple=true
+26-1044|Tạo bình chọn|tự soạn|cất riêng|thêm từ đệm|[nhóm] tạo bình chọn đi Đà Lạt hay Phú Quốc >> ẩn tên người chọn nhe|POLL_SET anonymous=true
+26-1045|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Vũng Tàu hay Tam Đảo >> 9 gio toi chot|POLL_SET close_at=21:00
+26-1046|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: cơm tấm hay bánh xèo >> [Phong] thêm pizza đi|POLL_ADD option=pizza by=Phong
+26-1047|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Tam Đảo hay Hội An >> bo banh xeo ra|ASK reason=has_votes
+26-1048|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Sa Pa >> hủy bình chọn|POLL_CANCEL
+26-1049|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: pizza, phở, gà rán >> đổi câu hỏi|ASK reason=recreate
+26-1050|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> nhac ai chua chon|POLL_REMIND
+26-1051|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] mọi người chọn đi: pizza hay bánh xèo >> [Trang] không ăn được cay|NONE
+26-1052|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] mọi người chọn đi: gà rán hay phở >> [Quân] gi cung duoc|NONE
+26-1053|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Vũng Tàu hay Sa Pa >> thêm bún chả nữa >> [Trang] chuẩn luôn|NONE
+26-1054|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 nướng, 2 cơm tấm, 3 bún bò >> [Sơn] 1|POLL_VOTE option=nướng person=Sơn
+26-1055|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 cơm tấm, 2 phở, 3 bún chả >> [Hùng] phở|POLL_VOTE option=phở person=Hùng
+26-1056|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 pizza, 2 lẩu, 3 bánh xèo >> [Mai] mình chọn lẩu|POLL_VOTE option=lẩu person=Mai
+26-1057|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún chả, 2 bánh xèo, 3 gà rán >> [Sơn] số 3 nha|POLL_VOTE option=gà rán person=Sơn
+26-1058|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 pizza, 2 bún bò, 3 gà rán >> [Lan] 1 >> [Lan] a doi sang 2|POLL_VOTE option=bún bò person=Lan
+26-1059|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 pizza, 2 lẩu, 3 phở >> [Mai] 1 >> [Tuấn] nhu Mai|POLL_VOTE option=pizza person=Tuấn
+26-1060|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 bánh xèo, 3 cơm tấm >> [Quân] bỏ phiếu trắng|POLL_ABSTAIN person=Quân
+26-1061|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] bình chọn: 1 phở, 2 nướng, 3 lẩu >> [Thảo] nuong >> [Quân] nướng luôn|POLL_VOTE option=nướng person=Quân
+26-1062|Bỏ phiếu bằng chữ|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn: 1 gà rán, 2 bún bò, 3 nướng >> [Ngọc] cái đầu|POLL_VOTE option=gà rán person=Ngọc
+26-1063|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 bún chả, 2 cơm tấm, 3 phở >> [Lan] 5|ASK reason=no_such_option
+26-1064|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] bình chọn: 1 phở, 2 bún chả, 3 nướng >> [Vy] 1 với 2|ASK reason=single_choice
+26-1065|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo, bún bò, nướng >> [Quân] bún bò >> [Hùng] bánh xèo >> chốt đi|POLL_CLOSE
+26-1066|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, bún chả, bún bò >> [Vy] bún chả >> [Nam] nướng >> cái nào đang thắng|POLL_RESULT
+26-1067|Kết quả, chốt|tự soạn|cất riêng|không dấu|[nhóm] bình chọn phở, gà rán, sushi >> [Khoa] gà rán >> [Hạnh] phở >> ai chon ga ran|POLL_RESULT option=gà rán
+26-1068|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn bún chả, pizza, phở >> [Yến] pizza >> [Quân] bún chả >> ai chua chon|POLL_RESULT field=missing
+26-1069|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn nướng, phở, pizza >> [Phong] phở >> [Lan] nướng >> chốt đi >> đặt lịch 9 giờ tối luôn|TEAM_REMINDER_ADD time=21:00
+26-1070|Kết quả, chốt|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn sushi, gà rán, cơm tấm >> [Ngọc] gà rán >> [Vy] sushi >> ờ chốt đi >> ủa hòa mà|POLL_TIE
+26-1071|Kết quả, chốt|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu, bánh xèo, phở >> [Bình] bánh xèo >> [Mai] lẩu >> hòa thì sao|POLL_HELP topic=tie
+26-1072|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn phở, cơm tấm, bún chả >> [Phong] cơm tấm >> [Nam] phở >> mo lai binh chon|POLL_REOPEN
+26-1073|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn pizza, bún bò, gà rán >> [Sơn] bún bò >> [Bình] pizza >> làm lại từ đầu|ASK action=POLL_RESTART
+26-1074|Kết quả, chốt|tự soạn|cất riêng|chuẩn|[nhóm] bình chọn lẩu, pizza, bánh xèo >> [Nam] pizza >> [Minh] lẩu >> giao Nam đặt bàn|TASK_ASSIGN person=Nam
+26-1075|Kết quả, chốt|tự soạn|mở|không dấu|[nhóm] bình chọn gà rán, sushi, bánh xèo >> [Hùng] sushi >> [Bình] gà rán >> chot di >> hết 60 nghìn chia đều|EXPENSE_SPLIT amount=60000
+26-1076|Kết quả, chốt|tự soạn|mở|viết tắt|[nhóm] bình chọn gà rán, lẩu, cơm tấm >> [Quân] lẩu >> [Bình] gà rán >> lần trước chốt món j|POLL_HISTORY
+26-1077|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn nướng hay sushi >> [Lan] haha|NONE
+26-1078|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn sushi hay bánh xèo >> [Lan] tới trễ 45 phút nha|NONE
+26-1079|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn lẩu hay nướng >> [Trang] 2 đứa mình đi chung|NONE
+26-1080|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bánh xèo hay bún bò >> [Minh] mình có 1 vé dư|NONE
+26-1081|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn bún chả hay cơm tấm >> [Quân] bún chả hôm qua dở tệ|NONE
+26-1082|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|[nhóm] bình chọn nướng hay lẩu >> [Quân] ừm bầu cử năm nay sao rồi|NONE
+26-1083|Dễ nhầm|tự soạn|cất riêng|chuẩn|[nhóm] mọi người chọn đi: gà rán hay lẩu >> giao Ngọc mua nước hạn mùng 1 tháng sau|TASK_ASSIGN person=Ngọc due=2027-01-01
+26-1084|Dễ nhầm|tự soạn|mở|chuẩn|[nhóm] bình chọn gà rán hay nướng >> [Mai] chọn mặt gửi vàng|NONE
+26-1085|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem thứ 7 này hay 25/12 đi chơi >> thêm bún chả nữa|POLL_ADD option=bún chả
+26-1086|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] vote xem mùng 1 tháng sau hay chủ nhật đá bóng >> chọn nhiều cái được|POLL_SET multiple=true
+26-1087|Tạo bình chọn|tự soạn|cất riêng|không dấu|[nhóm] bình chọn tối nay ăn gì: bún bò, pizza, bún chả >> an ten nguoi chon|POLL_SET anonymous=true
+26-1088|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] bình chọn tối nay ăn gì: phở, bún chả, bún bò >> 5h chiều chốt nha|POLL_SET close_at=17:00
+26-1089|Tạo bình chọn|tự soạn|mở|thêm từ đệm|[nhóm] tạo bình chọn đi Vũng Tàu hay Hội An >> [Vy] à thêm gà rán đi|POLL_ADD option=gà rán by=Vy
+26-1090|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: lẩu, bún chả, sushi >> bỏ lẩu ra|ASK reason=has_votes
+26-1091|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: nướng, bún chả, sushi >> hủy bình chọn|POLL_CANCEL
+26-1092|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: phở, bún bò, lẩu >> đổi câu hỏi|ASK reason=recreate
+26-1093|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] bình chọn tối nay ăn gì: cơm tấm, gà rán, lẩu >> nhắc ai chưa chọn|POLL_REMIND
+26-1094|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Đà Lạt hay Tam Đảo >> [Minh] không ăn được cay|NONE
+26-1095|Tạo bình chọn|tự soạn|mở|chuẩn|[nhóm] tạo bình chọn đi Phú Quốc hay Vũng Tàu >> [Lan] gì cũng được|NONE
+26-1096|Tạo bình chọn|tự soạn|mở|không dấu|[nhóm] bình chọn tối nay ăn gì: lẩu, cơm tấm, bún chả >> thêm phở nữa >> [Mai] chuan luon|NONE
+26-1097|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: gà rán, phở, cơm tấm >> [Hoa] 1|POLL_VOTE option=gà rán person=Hoa
+26-1098|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: bún bò, gà rán, cơm tấm >> [Quân] gà rán|POLL_VOTE option=gà rán person=Quân
+26-1099|Bỏ phiếu bằng chữ|tự soạn|mở|không dấu|[nhóm] chọn món tối nay: phở, bún bò, nướng >> [Phong] minh chon bun bo|POLL_VOTE option=bún bò person=Phong
+26-1100|Bỏ phiếu bằng chữ|tự soạn|mở|chuẩn|[nhóm] chọn món tối nay: lẩu, phở, cơm tấm >> [Ngọc] số 3 nha|POLL_VOTE option=cơm tấm person=Ngọc

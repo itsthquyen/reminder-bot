@@ -11,9 +11,15 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.zalo.constants.ZaloConstants;
+import vn.botnhacviec.channel.zalo.domain.PlatformToken;
+import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
+import vn.botnhacviec.channel.zalo.rest.ZaloOAuthController;
+import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.support.MutableClock;
-import vn.botnhacviec.user.ChannelAccount;
+import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -57,6 +63,66 @@ class ZaloTest {
 
         assertThat(ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_sticker", "1",
                 new ZaloWebhook.Party("u1"), null, null))).isEmpty();
+    }
+
+    @Test
+    void mapsImageEventWithCaption() {
+        var attachment = new ZaloWebhook.Attachment("image", new ZaloWebhook.AttachmentPayload(
+                "http://f6.photo.talk.zdn.vn/9c2db3ccc0a223fc7ab3.jpg", "http://t.f6.photo.talk.zdn.vn/9c2db3ccc0a223fc7ab3.jpg"));
+        IncomingMessage image = ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_image", "1",
+                new ZaloWebhook.Party("u1"), null,
+                new ZaloWebhook.ZMessage("/ocr chi", "m9", java.util.List.of(attachment)))).orElseThrow();
+        assertThat(image.hasPhoto()).isTrue();
+        assertThat(image.photoRef()).isEqualTo("http://f6.photo.talk.zdn.vn/9c2db3ccc0a223fc7ab3.jpg");
+        assertThat(image.text()).isEqualTo("/ocr chi");
+        assertThat(image.externalUserId()).isEqualTo("u1");
+
+        // Thiếu ảnh hợp lệ thì bỏ qua, không tạo tin rỗng
+        assertThat(ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_image", "1",
+                new ZaloWebhook.Party("u1"), null, new ZaloWebhook.ZMessage(null, "m9")))).isEmpty();
+        assertThat(ZaloWebhook.toIncoming(new ZaloWebhook.Event("123", "user_send_image", "1",
+                new ZaloWebhook.Party("u1"), null, new ZaloWebhook.ZMessage(null, "m9",
+                java.util.List.of(new ZaloWebhook.Attachment("gif", new ZaloWebhook.AttachmentPayload("http://x.zdn.vn/a", null))))))).isEmpty();
+    }
+
+    @Test
+    void parsesImageEventJsonFromDocs() throws Exception {
+        String body = "{\"app_id\":\"1\",\"event_name\":\"user_send_image\",\"timestamp\":\"1\",\"sender\":{\"id\":\"u1\"},"
+                + "\"message\":{\"msg_id\":\"m1\",\"text\":\"\",\"attachments\":[{\"payload\":{\"thumbnail\":\"http://t.zdn.vn/a.jpg\","
+                + "\"url\":\"http://f6.photo.talk.zdn.vn/a.jpg\"},\"type\":\"image\"}],\"extra\":1}}";
+        var event = new com.fasterxml.jackson.databind.ObjectMapper().readValue(body, ZaloWebhook.Event.class);
+        assertThat(ZaloWebhook.toIncoming(event).orElseThrow().photoRef()).isEqualTo("http://f6.photo.talk.zdn.vn/a.jpg");
+    }
+
+    @Test
+    void downloadsOnlyFromZaloImageHosts() {
+        assertThat(ZaloApiClient.trustedImageUrl("https://f6.photo.talk.zdn.vn/a.jpg")).isTrue();
+        assertThat(ZaloApiClient.trustedImageUrl("http://f6.photo.talk.zdn.vn/a.jpg")).isTrue();
+        assertThat(ZaloApiClient.trustedImageUrl("https://zdn.vn.evil.com/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("https://evilzdn.vn/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("https://zdn.vn@evil.com/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("http://127.0.0.1/a.jpg")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("file:///etc/passwd")).isFalse();
+        assertThat(ZaloApiClient.trustedImageUrl("không phải địa chỉ")).isFalse();
+        assertThat(api().client().downloadImage("http://127.0.0.1/a.jpg")).isNull();
+    }
+
+    @Test
+    void downloadImageReturnsBytesAndRejectsOversize() {
+        Api a = api(), b = api(), c = api();
+        byte[] jpg = {1, 2, 3, 4};
+        a.server().expect(requestTo("https://f6.photo.talk.zdn.vn/a.jpg"))
+                .andRespond(withSuccess(jpg, MediaType.IMAGE_JPEG));
+        assertThat(a.client().downloadImage("https://f6.photo.talk.zdn.vn/a.jpg")).isEqualTo(jpg);
+
+        b.server().expect(requestTo("https://f6.photo.talk.zdn.vn/big.jpg"))
+                .andRespond(withSuccess(new byte[ZaloApiClient.MAX_IMAGE + 1], MediaType.IMAGE_JPEG));
+        assertThat(b.client().downloadImage("https://f6.photo.talk.zdn.vn/big.jpg")).isNull();
+
+        c.server().expect(requestTo("https://f6.photo.talk.zdn.vn/gone.jpg"))
+                .andRespond(org.springframework.test.web.client.response.MockRestResponseCreators.withStatus(
+                        org.springframework.http.HttpStatus.NOT_FOUND));
+        assertThat(c.client().downloadImage("https://f6.photo.talk.zdn.vn/gone.jpg")).isNull();
     }
 
     @Test
@@ -128,12 +194,12 @@ class ZaloTest {
         MutableClock clock = new MutableClock(Instant.parse("2026-12-15T00:00:00Z"));
         PlatformTokenRepository repo = Mockito.mock(PlatformTokenRepository.class);
         ZaloApiClient client = Mockito.mock(ZaloApiClient.class);
-        PlatformToken token = new PlatformToken(ZaloTokenService.NAME);
+        PlatformToken token = new PlatformToken(ZaloConstants.NAME);
         token.update("a1", "r1", clock.instant().plus(Duration.ofHours(10)), clock.instant());
-        Mockito.when(repo.lockByName(ZaloTokenService.NAME)).thenReturn(Optional.of(token));
-        Mockito.when(repo.findById(ZaloTokenService.NAME)).thenReturn(Optional.of(token));
+        Mockito.when(repo.lockByName(ZaloConstants.NAME)).thenReturn(Optional.of(token));
+        Mockito.when(repo.findById(ZaloConstants.NAME)).thenReturn(Optional.of(token));
         Mockito.when(client.refresh("r1")).thenReturn(new ZaloApiClient.TokenResponse("a2", "r2", 90000));
-        ZaloTokenService svc = new ZaloTokenService(repo, client, new TimeProvider(clock), new DirectTx());
+        ZaloTokenService svc = new ZaloTokenServiceImpl(repo, client, new TimeProvider(clock), new DirectTx());
 
         assertThat(svc.refreshIfNeeded()).isFalse(); // còn 10 giờ
         assertThat(svc.accessToken()).isEqualTo("a1");

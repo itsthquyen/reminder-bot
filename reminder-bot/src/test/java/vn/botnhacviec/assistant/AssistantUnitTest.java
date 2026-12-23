@@ -1,7 +1,12 @@
 package vn.botnhacviec.assistant;
 
 import org.junit.jupiter.api.Test;
+import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.common.service.impl.CryptoServiceImpl;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.note.client.AnthropicClaudeClient;
+import vn.botnhacviec.note.utils.ImageTypeDetector;
+import vn.botnhacviec.note.utils.NoteSearchRanker;
 
 import java.util.Base64;
 
@@ -24,7 +29,7 @@ class AssistantUnitTest {
 
     @Test
     void encryptsAndDecryptsWithRandomIv() {
-        CryptoService c = new CryptoService(props(KEY_A));
+        CryptoService c = new CryptoServiceImpl(props(KEY_A));
         String e1 = c.encryptText("mật khẩu: 123");
         String e2 = c.encryptText("mật khẩu: 123");
         assertThat(e1).isNotEqualTo(e2).doesNotContain("123");
@@ -34,29 +39,29 @@ class AssistantUnitTest {
 
     @Test
     void wrongKeyCannotDecrypt() {
-        String e = new CryptoService(props(KEY_A)).encryptText("bí mật");
-        assertThatThrownBy(() -> new CryptoService(props(KEY_B)).decryptText(e))
+        String e = new CryptoServiceImpl(props(KEY_A)).encryptText("bí mật");
+        assertThatThrownBy(() -> new CryptoServiceImpl(props(KEY_B)).decryptText(e))
                 .hasMessageContaining("Giải mã thất bại");
     }
 
     @Test
     void requiresKeyOnServer() {
-        assertThatThrownBy(() -> new CryptoService(props(null))).hasMessageContaining("NOTES_ENCRYPTION_KEY");
-        assertThatThrownBy(() -> new CryptoService(props(Base64.getEncoder().encodeToString(new byte[16]))))
+        assertThatThrownBy(() -> new CryptoServiceImpl(props(null))).hasMessageContaining("NOTES_ENCRYPTION_KEY");
+        assertThatThrownBy(() -> new CryptoServiceImpl(props(Base64.getEncoder().encodeToString(new byte[16]))))
                 .hasMessageContaining("32 byte");
     }
 
     @Test
     void keywordsIgnoreAccentsAndStopwords() {
-        assertThat(NoteService.keywords("Pass mạng nhà Nam là gì nhỉ?")).containsExactly("pass", "mang", "nha", "nam");
-        assertThat(NoteService.keywords("số 5")).contains("so", "5");
+        assertThat(NoteSearchRanker.keywords("Pass mạng nhà Nam là gì nhỉ?")).containsExactly("pass", "mang", "nha", "nam");
+        assertThat(NoteSearchRanker.keywords("số 5")).contains("so", "5");
     }
 
     @Test
     void detectsImageType() {
-        assertThat(AssistantService.mediaType(new byte[]{(byte) 0x89, 'P', 'N', 'G', 0, 0, 0, 0})).isEqualTo("image/png");
-        assertThat(AssistantService.mediaType(new byte[]{(byte) 0xFF, (byte) 0xD8, (byte) 0xFF})).isEqualTo("image/jpeg");
-        assertThat(AssistantService.mediaType("RIFF0000WEBP".getBytes())).isEqualTo("image/webp");
+        assertThat(ImageTypeDetector.mediaType(new byte[]{(byte) 0x89, 'P', 'N', 'G', 0, 0, 0, 0})).isEqualTo("image/png");
+        assertThat(ImageTypeDetector.mediaType(new byte[]{(byte) 0xFF, (byte) 0xD8, (byte) 0xFF})).isEqualTo("image/jpeg");
+        assertThat(ImageTypeDetector.mediaType("RIFF0000WEBP".getBytes())).isEqualTo("image/webp");
     }
 
     @Test

@@ -1,0 +1,68 @@
+# Chỗ chưa theo quy tắc. Chỉ được giảm. Dạng: quy tắc | file | số chỗ
+câu chữ phải ở constants | channel/ChannelAdapter.java | 1
+câu chữ phải ở constants | language/utils/SpokenAmount.java | 3
+câu chữ phải ở constants | reminder/service/impl/ReminderServiceImpl.java | 1
+câu chữ phải ở constants | user/domain/ChannelAccount.java | 1
+hai gói gọi vòng | account ↔ config | 1
+hai gói gọi vòng | account ↔ conversation | 1
+hai gói gọi vòng | account ↔ expense | 1
+hai gói gọi vòng | account ↔ note | 1
+hai gói gọi vòng | account ↔ user | 1
+hai gói gọi vòng | budget ↔ expense | 1
+hai gói gọi vòng | channel ↔ config | 1
+hai gói gọi vòng | channel ↔ conversation | 1
+hai gói gọi vòng | channel ↔ user | 1
+hai gói gọi vòng | common ↔ config | 1
+hai gói gọi vòng | config ↔ reminder | 1
+hai gói gọi vòng | config ↔ team | 1
+hai gói gọi vòng | conversation ↔ expense | 1
+hai gói gọi vòng | conversation ↔ reminder | 1
+hai gói gọi vòng | conversation ↔ team | 1
+hai gói gọi vòng | conversation ↔ user | 1
+hai gói gọi vòng | debt ↔ expense | 1
+hai gói gọi vòng | expense ↔ user | 1
+hai gói gọi vòng | expense ↔ wallet | 1
+hai gói gọi vòng | note ↔ user | 1
+hai gói gọi vòng | personalitem ↔ reminder | 1
+hai gói gọi vòng | reminder ↔ team | 1
+hai gói gọi vòng | reminder ↔ user | 1
+hai gói gọi vòng | team ↔ user | 1
+hàm quá 60 dòng | budget/service/impl/BudgetServiceImpl.java | 1
+hàm quá 60 dòng | conversation/service/impl/ConversationServiceImpl.java | 3
+hàm quá 60 dòng | conversation/service/impl/EverydayPhraseServiceImpl.java | 2
+hàm quá 60 dòng | conversation/service/impl/GroupConversationServiceImpl.java | 2
+hàm quá 60 dòng | conversation/service/impl/ItemEditServiceImpl.java | 1
+hàm quá 60 dòng | conversation/service/impl/MoneyFollowUpResolverImpl.java | 1
+hàm quá 60 dòng | conversation/service/impl/MoneyPhraseTranslatorImpl.java | 2
+hàm quá 60 dòng | conversation/service/impl/NotePhraseTranslatorImpl.java | 1
+hàm quá 60 dòng | conversation/service/impl/ReminderFollowUpResolverImpl.java | 1
+hàm quá 60 dòng | conversation/service/impl/ReminderPhraseTranslatorImpl.java | 1
+hàm quá 60 dòng | conversation/service/impl/TopicFollowUpResolverImpl.java | 1
+hàm quá 60 dòng | debt/service/impl/DebtConversationServiceImpl.java | 2
+hàm quá 60 dòng | expense/service/impl/ExpenseConversationServiceImpl.java | 3
+hàm quá 60 dòng | expense/service/impl/ExpenseEntryEditServiceImpl.java | 2
+hàm quá 60 dòng | expense/service/impl/ExpenseReportServiceImpl.java | 1
+hàm quá 60 dòng | expense/service/impl/MoneyPlanServiceImpl.java | 1
+hàm quá 60 dòng | expense/service/impl/TransactionInterpreterServiceImpl.java | 1
+hàm quá 60 dòng | language/utils/MoneyWords.java | 1
+hàm quá 60 dòng | language/utils/NaturalVietnamese.java | 1
+hàm quá 60 dòng | language/utils/VietnameseTimeParser.java | 1
+hàm quá 60 dòng | personalfile/utils/DocumentTextExtractor.java | 1
+hàm quá 60 dòng | personalitem/service/impl/PersonalItemConversationServiceImpl.java | 1
+hàm quá 60 dòng | reminder/service/impl/ReminderDeliveryServiceImpl.java | 1
+không gọi thẳng lớp Impl | channel/zalo/ZaloConfig.java | 1
+lớp quá 400 dòng | conversation/service/impl/ConversationServiceImpl.java | 588
+lớp quá 400 dòng | dashboard/service/impl/DashboardServiceImpl.java | 453
+lớp quá 400 dòng | debt/service/impl/DebtConversationServiceImpl.java | 468
+lớp quá 400 dòng | expense/service/impl/ExpenseConversationServiceImpl.java | 736
+lớp quá 400 dòng | language/utils/VietnameseTimeParser.java | 844
+lớp quá 400 dòng | personalitem/service/impl/PersonalItemConversationServiceImpl.java | 483
+mẫu nhận dạng phải ở constants | conversation/service/impl/TopicFollowUpResolverImpl.java | 1
+mẫu nhận dạng phải ở constants | conversation/utils/PhraseMasker.java | 1
+mẫu nhận dạng phải ở constants | debt/utils/DebtLanguage.java | 1
+mẫu nhận dạng phải ở constants | expense/service/impl/ExpenseBatchServiceImpl.java | 1
+mẫu nhận dạng phải ở constants | expense/utils/ExpenseCommandParser.java | 6
+mẫu nhận dạng phải ở constants | expense/utils/MoneyIntent.java | 1
+mẫu nhận dạng phải ở constants | language/utils/ChatLanguage.java | 16
+mẫu nhận dạng phải ở constants | note/utils/NoteVocabulary.java | 1
+mẫu nhận dạng phải ở constants | personalfile/utils/DocumentTextExtractor.java | 1

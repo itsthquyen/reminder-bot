@@ -61,6 +61,30 @@ app:
     oa-secret-key: ${ZALO_OA_SECRET_KEY:}
     messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
 
+  # Tắt riêng từng tính năng khi có lỗi, cách nhau bằng dấu phẩy. Tên tính năng xem trong FeatureKind.
+  features:
+    disabled: ${FEATURES_DISABLED:}
+
+  # Bộ đoán ý cho câu nói vòng vo, học sẵn từ 30.000 câu. Tắt thì bot chỉ hiểu theo quy tắc như trước.
+  phrase-guess:
+    enabled: ${PHRASE_GUESS_ENABLED:true}
+
+  # Giá vàng lấy từ bảng giá PNJ, không cần khóa. Có khóa miễn phí của VNAppMob thì ưu tiên nguồn đó.
+  # Chứng khoán lấy từ VNDirect. Đặt PNJ_GOLD_URL hoặc STOCK_URL rỗng để tắt.
+  prices:
+    gold-key: ${GOLD_PRICE_KEY:}
+    pnj-url: ${PNJ_GOLD_URL:https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=00}
+    stock-url: ${STOCK_URL:https://api-finfo.vndirect.com.vn/v4/vnmarket_prices}
+
+  # Tự nhận giao dịch ngân hàng qua SePay. Tắt cho tới khi chủ bot đăng ký và bật.
+  bank-feed:
+    enabled: ${BANK_FEED_ENABLED:false}
+
+  # Trả lời bằng giọng nói, chạy trên máy này. Cần đặt giọng vi_VN-vais1000-medium vào
+  # media-runtime/models/vais1000 trước (khoảng 63 MB, giấy phép CC BY 4.0, phải ghi nguồn).
+  voice-reply:
+    enabled: ${VOICE_REPLY_ENABLED:false}
+
   ai:
     enabled: ${AI_ENABLED:false}
     api-key: ${ANTHROPIC_API_KEY:}

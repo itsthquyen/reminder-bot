@@ -1,0 +1,162 @@
+@med.add
+=[mình|tôi] uống {thuoc} [ngày|mỗi ngày] {lieu}
+!thêm thuốc {thuoc} {lieu}
+!thêm {thuoc}, {lieu}, lúc {gio}
+!nhắc [mình|tôi] uống {thuoc} lúc {gio} mỗi ngày
+!đặt lịch uống {thuoc} {lieu}
+!tạo lịch thuốc {thuoc} lúc {gio}
+=bác sĩ kê {thuoc} {lieu}
+={thuoc} {lieu}
+={thuoc} {lieu}, uống trong 7 ngày
+!ghi đơn thuốc {thuoc} {lieu}
+!lưu thuốc {thuoc}, còn 20 viên
+!nhắc uống {thuoc} sau ăn
+=từ hôm nay uống {thuoc} {lieu}
+~dao
+={lieu} {thuoc}
+!{thuoc} lúc {gio}, nhắc uống
+~vong
+mới được kê thêm {thuoc}, {lieu}, sợ quên cữ
+{thuoc} này phải uống đúng giờ, {lieu}
+~dai
+vừa đi khám về, bác sĩ cho {thuoc}, {lieu}, nhắc mình uống đủ nhé
+mẹ mình bị cao huyết áp phải uống {thuoc} {lieu}, bà hay quên lắm, đặt nhắc giúp
+@med.taken
+=[mình|tôi] uống thuốc rồi
+=[đã|vừa] uống thuốc [xong|]
+=[đã|vừa] uống {thuoc}
+=uống {thuoc} rồi
+=uống thuốc buổi {buoithuoc} rồi
+=[mình|tôi] uống cữ {buoithuoc} rồi
+!đánh dấu đã uống {thuoc}
+!ghi là uống thuốc rồi
+=xong cữ thuốc {buoithuoc}
+=mẹ uống thuốc rồi
+=thuốc uống lúc {gio} rồi
+=nuốt thuốc xong rồi
+~dao
+=thuốc uống rồi
+={thuoc}, uống rồi nhé
+~vong
+thuốc đắng nghét mà cũng ráng nuốt rồi
+khỏi réo nữa, mình uống thuốc rồi
+~dai
+ăn cơm xong là mình uống {thuoc} luôn rồi, đánh dấu giúp nhé
+hồi nãy bận nấu cơm không trả lời, mình uống thuốc rồi nha
+@med.skip
+!bỏ [liều|cữ] này
+!bỏ qua cữ thuốc {buoithuoc}
+!hôm nay không uống {thuoc}
+=[mình|tôi] quên uống thuốc
+=[mình|tôi] quên {thuoc} hôm qua
+!ngưng thuốc {thuoc}
+!ngừng nhắc {thuoc}
+!xóa thuốc {thuoc}
+=[mình|tôi] hết phải uống {thuoc} rồi
+=bác sĩ cho ngưng {thuoc}
+~dao
+!{thuoc} khỏi uống nữa
+~vong
+đau dạ dày quá nên cữ này thôi
+~dai
+tái khám xong bác sĩ bảo khỏi uống {thuoc} nữa, bỏ lịch nhắc giúp mình
+@med.query
+?hôm nay [mình|tôi] uống thuốc gì
+?hôm nay [mình|tôi] uống thuốc chưa
+?[mình|tôi] đã uống {thuoc} chưa
+?{thuoc} còn mấy viên
+?{thuoc} [mấy giờ|khi nào] uống
+?cữ thuốc tiếp theo là mấy giờ
+?[mình|tôi] đang uống những thuốc gì
+!xem lịch uống thuốc
+!xem danh sách thuốc
+?tuần này [mình|tôi] quên uống mấy lần
+?khi nào hết thuốc
+?{thuoc} uống mấy viên một ngày
+~dao
+?thuốc hôm nay
+?còn mấy viên {thuoc}
+~vong
+không nhớ sáng nay mình đã uống thuốc chưa
+hình như quên một cữ thì phải
+sợ uống trùng quá, mình uống {thuoc} chưa ta
+~dai
+bác sĩ hỏi tuần qua uống đều không mà mình không nhớ, xem lại giúp
+hộp {thuoc} vơi nhanh quá, xem giúp mình còn đủ mấy ngày
+@health.weight
+=cân nặng [hôm nay|] {kg}[kg| kg| ký]
+=[hôm nay|sáng nay] [mình|tôi] nặng {kg}[kg| ký]
+=[mình|tôi] cân được {kg} ký
+=[mình|tôi] [lên|xuống] {kg} ký rồi
+!ghi cân nặng {kg}[kg| kg| ký]
+!lưu cân nặng {kg} ký
+!cập nhật cân nặng {kg}[kg| kg]
+=vừa cân {kg}[kg| ký]
+=giờ còn {kg} ký
+=bé nhà mình {kg} ký
+=cân sáng nay {kg}
+~dao
+={kg} ký, cân nặng hôm nay
+={kg}kg sáng nay
+~vong
+leo lên cân mà hết hồn, {kg} ký
+nhịn ăn cả tuần mà vẫn {kg} ký
+~dai
+ăn Tết xong lên cân thấy {kg} ký, ghi lại để mình theo dõi giảm cân
+@health.bp
+=huyết áp [hôm nay|sáng nay|] {ha}
+=[mình|tôi] đo huyết áp {ha}
+=huyết áp mẹ [hôm nay|] {ha}
+=vừa đo {ha}, ghi lại
+!ghi huyết áp {ha}
+!lưu huyết áp {ha}
+=đường huyết sáng nay 5.8
+!ghi đường huyết 6.2
+=nhịp tim 78
+~dao
+={ha}, huyết áp sáng nay
+~vong
+hơi choáng nên đo thử, {ha}
+~dai
+bà nội hay chóng mặt, sáng nay đo huyết áp {ha}, ghi lại để đưa bác sĩ xem
+@health.water
+=[mình|tôi] [uống|vừa uống] {coc} [cốc|ly] nước
+=uống {coc} [cốc|ly] nước [rồi|]
+=uống thêm {coc} [cốc|ly] nữa
+=vừa uống 500ml nước
+=uống 1 lít nước rồi
+!ghi {coc} [cốc|ly] nước
+!cộng thêm {coc} [cốc|ly] nước
+!nhắc [mình|tôi] uống nước 2 tiếng một lần
+!nhắc uống đủ 2 lít nước mỗi ngày
+=xong chai nước thứ hai
+~dao
+={coc} ly nước rồi
+={coc} cốc nước, ghi lại
+~vong
+nốc hết {coc} cốc nước rồi
+hôm nay chăm uống nước ghê, {coc} ly rồi đó
+~dai
+ngồi máy lạnh khô cổ quá nên uống luôn {coc} cốc nước, ghi lại nhé
+@health.report
+?cân nặng [mình|tôi] [thế nào|ra sao] {ky}
+?cân nặng {ky} [tăng|giảm] bao nhiêu
+?[mình|tôi] [tăng|giảm] mấy ký {ky}
+?huyết áp {ky} [thế nào|ra sao]
+?hôm nay [mình|tôi] uống bao nhiêu nước
+?hôm nay uống đủ nước chưa
+!xem biểu đồ cân nặng
+!xem chỉ số sức khỏe {ky}
+!cho xem lịch sử huyết áp
+?lần đo huyết áp gần nhất là bao nhiêu
+?cân nặng tháng trước là bao nhiêu
+?sức khỏe {ky} của [mình|tôi] thế nào
+~dao
+?cân nặng {ky}
+?huyết áp {ky}
+~vong
+không biết {ky} mình có gầy đi chút nào không
+dạo này quần chật quá, chắc lại lên cân
+~dai
+mai tái khám mà bác sĩ hay hỏi huyết áp, tổng hợp {ky} giúp mình
+ăn kiêng mấy tuần rồi, xem giúp mình {ky} có xuống ký nào không

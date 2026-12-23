@@ -7,7 +7,8 @@ import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.user.ChannelAccount;
+import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -38,6 +39,11 @@ public class ZaloAdapter implements ChannelAdapter {
     @Override
     public boolean supportsButtons() {
         return false;
+    }
+
+    @Override
+    public java.util.Optional<byte[]> downloadPhoto(String photoRef) {
+        return java.util.Optional.ofNullable(api.downloadImage(photoRef));
     }
 
     @Override

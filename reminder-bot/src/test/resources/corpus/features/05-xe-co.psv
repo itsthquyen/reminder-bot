@@ -1,0 +1,1102 @@
+# 05 · Xe cộ. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+05-0001|Mốc theo km|tatoeba:xe|cất riêng|câu thật|xe tải nhỏ chạy được 45.300 km, mới thay nước làm mát xong >> Tôi có giấy phép lái xe máy khi tôi mới chỉ mười sáu tuổi rưỡi.|NONE
+05-0002|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay thay lốp lúc 5.800 km >> tôi nên tránh nơi nào vào buổi sáng nay|UNSUPPORTED
+05-0003|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay lốp lúc 12.000 km >> làm ơn gọi uber|UNSUPPORTED
+05-0004|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay nước làm mát lúc 45.300 km >> Tom thường đi lại bằng xe máy.|NONE
+05-0005|Mốc theo km|massive:transport_traffic|mở|câu thật|thay lọc gió xe của vợ ở 21k km >> tình hình giao thông thế nào|UNSUPPORTED
+05-0006|Mốc theo km|massive:transport_taxi|mở|câu thật|ô tô vừa thay má phanh, đang 45.300 km >> bạn có thể gọi cho tôi một chiếc taxi không|UNSUPPORTED
+05-0007|Mốc theo km|tatoeba:xe|mở|câu thật|con SH vừa rửa kim phun, đang 12.000 km >> Cô ấy đang học cách lái xe hơi.|NONE
+05-0008|Mốc theo km|massive:transport_traffic|mở|câu thật|xe của vợ chạy được 8.200 km, mới thay má phanh xong >> mất đi đâu để đi đến chỗ làm việc|UNSUPPORTED
+05-0009|Mốc theo km|massive:transport_taxi|mở|câu thật|thay lốp con Wave ở 12.000 km >> tìm một chiếc taxi về nhà|UNSUPPORTED
+05-0010|Mốc theo km|tatoeba:xe|mở|câu thật|thay bugi chiếc Vios ở 13.500 km >> Tom đã dạy Mary cách lái ô tô.|NONE
+05-0011|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|ô tô vừa thay nhớt, đang 12.000 km >> có bất kỳ vấn đề giao thông nào trên đường đi làm không|UNSUPPORTED
+05-0012|Mốc theo km|massive:transport_taxi|mở|câu thật|bảo dưỡng con Wave ở 30 nghìn km >> siri vui lòng đặt trước taxi kế tiếp chín giờ sáng|UNSUPPORTED
+05-0013|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay má phanh lúc 45.300 km >> Tom đang nghĩ đến việc bán xe máy của mình đi và mua ô tô.|NONE
+05-0014|Mốc theo km|massive:transport_traffic|mở|câu thật|xe tải nhỏ vừa bảo dưỡng, đang 12.000 km >> giao thông hiện tại thế nào|UNSUPPORTED
+05-0015|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay lốp lúc 8.200 km >> đặt một xe taxi địa phương|UNSUPPORTED
+05-0016|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay lốp lúc 8.200 km >> Cái rơmoóc đi kèm với ô tô.|NONE
+05-0017|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 12.000 km >> eta sẽ đến văn phòng là gì nếu tôi rời đi trong ba mươi phút nữa|UNSUPPORTED
+05-0018|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|con Wave vừa thay nhớt, đang 12.000 km >> tôi cần một chiếc taxi để lái bây giờ|UNSUPPORTED
+05-0019|Mốc theo km|tatoeba:xe|mở|câu thật|xe Vision vừa thay nước làm mát, đang 12.000 km >> Tôi đến đây bằng xe buýt.|NONE
+05-0020|Mốc theo km|massive:transport_traffic|mở|câu thật|con Wave vừa thay lọc gió, đang 30 nghìn km >> giao thông gần sân bay tệ như thế nào|UNSUPPORTED
+05-0021|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay lốp lúc 13.500 km >> olly gọi một chiếc uber trong ba mươi phút nữa|UNSUPPORTED
+05-0022|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay lốp lúc 21k km >> Chị ấy không có bằng lái xe.|NONE
+05-0023|Mốc theo km|massive:transport_traffic|mở|câu thật|thay bugi xe tải nhỏ ở 45.300 km >> có bất kỳ chỗ nào tắc đường không olly|UNSUPPORTED
+05-0024|Mốc theo km|massive:transport_taxi|mở|câu thật|xe tải nhỏ chạy được 45.300 km, mới thay nước làm mát xong >> olly gọi taxi|UNSUPPORTED
+05-0025|Mốc theo km|tatoeba:xe|mở|câu thật|rửa kim phun xe tải nhỏ ở 8.200 km >> Anh ấy có thể đã lỡ chuyến xe buýt.|NONE
+05-0026|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 21k km >> bây giờ giao thông có thông thoáng không|UNSUPPORTED
+05-0027|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|con Wave chạy được 21k km, mới thay lọc gió xong >> tìm một taxi cho tôi|UNSUPPORTED
+05-0028|Mốc theo km|tatoeba:xe|mở|câu thật|rửa kim phun con Wave ở 12.000 km >> Tôi mém bị xe hơi tông.|NONE
+05-0029|Mốc theo km|massive:transport_traffic|mở|câu thật|xe máy vừa rửa kim phun, đang 21k km >> giao thông ở đường trường sơn như thế nào|UNSUPPORTED
+05-0030|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|rửa kim phun ô tô ở 12.000 km >> gọi taxi tới sân bay|UNSUPPORTED
+05-0031|Mốc theo km|tatoeba:xe|mở|câu thật|con SH vừa thay nhớt, đang 21k km >> Cô ấy lái xe máy giỏi.|NONE
+05-0032|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay bảo dưỡng lúc 5.800 km >> bây giờ các con đường như thế nào|UNSUPPORTED
+05-0033|Mốc theo km|massive:transport_taxi|mở|câu thật|chiếc Vios vừa thay bugi, đang 8.200 km >> tìm một chiếc uber đưa tôi tới sân bay bây giờ|UNSUPPORTED
+05-0034|Mốc theo km|tatoeba:xe|cất riêng|câu thật|xe Vision vừa thay má phanh, đang 21k km >> Tôi đi làm bằng xe đạp.|NONE
+05-0035|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay bảo dưỡng lúc 45.300 km >> vui lòng cung cấp thông tin về giao thông gần vị trí của tôi|UNSUPPORTED
+05-0036|Mốc theo km|massive:transport_taxi|mở|câu thật|xe của vợ chạy được 12.000 km, mới thay nhớt xong >> yêu cầu một chiếc xe grab bây giờ|UNSUPPORTED
+05-0037|Mốc theo km|tatoeba:xe|mở|câu thật|xe tải nhỏ vừa rửa kim phun, đang 21k km >> Tôi thích chiếc xe hơi này.|NONE
+05-0038|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay thay má phanh lúc 45.300 km >> giao thông ở cầu giấy hà nội giờ này như thế nào|UNSUPPORTED
+05-0039|Mốc theo km|massive:transport_taxi|mở|câu thật|thay nhớt xe tải nhỏ ở 30 nghìn km >> tôi cần một chiếc taxi tới đón tôi tại nhà để xuống phố|UNSUPPORTED
+05-0040|Mốc theo km|tatoeba:xe|mở|câu thật|thay lốp xe tải nhỏ ở 5.800 km >> Tom dùng xe máy của mình chở Mary phía sau đến bệnh viện.|NONE
+05-0041|Mốc theo km|massive:transport_traffic|mở|câu thật|thay má phanh xe của vợ ở 13.500 km >> tuyến đường nhanh nhất đến thị trấn là gì|UNSUPPORTED
+05-0042|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|xe của vợ chạy được 12.000 km, mới thay bugi xong >> gọi một taxi đến cho tôi tối nay lúc năm giờ|UNSUPPORTED
+05-0043|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay má phanh lúc 12.000 km >> Tôi không chỉ cho anh ấy lời khuyên, tôi còn tặng anh ấy một chiếc xe đạp.|NONE
+05-0044|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lốp lúc 21k km >> kiểm tra tình hình giao thông về nhà chúng tôi|UNSUPPORTED
+05-0045|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|xe tải nhỏ vừa bảo dưỡng, đang 8.200 km >> tôi cần một chiếc taxi bây giờ|UNSUPPORTED
+05-0046|Mốc theo km|tatoeba:xe|cất riêng|câu thật|thay nhớt chiếc Vios ở 30 nghìn km >> Cái xe ô tô đã tông vào tường.|NONE
+05-0047|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay thay nhớt lúc 8.200 km >> hôm nay có bất kỳ vấn đề giao thông nào|UNSUPPORTED
+05-0048|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision vừa thay bugi, đang 30 nghìn km >> đặt một taxi bắt đầu từ đây|UNSUPPORTED
+05-0049|Mốc theo km|tatoeba:xe|mở|câu thật|con SH chạy được 45.300 km, mới thay lọc gió xong >> Tôi muốn là tài xế xe ô tô|NONE
+05-0050|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay nhớt lúc 21k km >> giao thông hiện tại ở trung tâm cần thơ như thế nào|UNSUPPORTED
+05-0051|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nhớt lúc 13.500 km >> gọi cho tôi một taxi grab đến đường cách mạng tháng tám|UNSUPPORTED
+05-0052|Mốc theo km|tatoeba:xe|mở|câu thật|xe Vision chạy được 13.500 km, mới thay lốp xong >> Anh ta muốn bán chiếc xe của mình cho một người đàn ông ở Kobe.|NONE
+05-0053|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô chạy được 45.300 km, mới thay lốp xong >> giao thông có đông đúc trên đường số bảy ở dĩ an hiện giờ không|UNSUPPORTED
+05-0054|Mốc theo km|massive:transport_taxi|mở|câu thật|rửa kim phun ô tô ở 8.200 km >> bạn có thể thuê một chiếc taxi đi đến nhà hát vào tối nay không|UNSUPPORTED
+05-0055|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay rửa kim phun lúc 13.500 km >> Tom lái chiếc xe tải của anh ta lên ngọn đồi.|NONE
+05-0056|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô chạy được 8.200 km, mới bảo dưỡng xong >> mất bao lâu để đi đến bên bờ phía tây|UNSUPPORTED
+05-0057|Mốc theo km|massive:transport_taxi|mở|câu thật|xe của vợ vừa thay lọc gió, đang 8.200 km >> tìm kiếm uber|UNSUPPORTED
+05-0058|Mốc theo km|tatoeba:xe|mở|câu thật|xe tải nhỏ vừa rửa kim phun, đang 30 nghìn km >> Mẹ cậu ấy không cho phép cậu ấy cưỡi xe máy.|NONE
+05-0059|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 12.000 km >> tình hình giao thông hôm nay thế nào|UNSUPPORTED
+05-0060|Mốc theo km|massive:transport_taxi|mở|câu thật|thay lốp xe máy ở 8.200 km >> đặt một chiếc taxi lúc mười một giờ sáng ngày mai|UNSUPPORTED
+05-0061|Mốc theo km|tatoeba:xe|mở|câu thật|thay nước làm mát con Wave ở 12.000 km >> Chúng tôi không nghĩ là họ sẽ mua một chiếc ô tô mới.|NONE
+05-0062|Mốc theo km|massive:transport_traffic|mở|câu thật|bảo dưỡng chiếc Vios ở 8.200 km >> vui lòng cho tôi xem báo cáo về giao thông chiều nay|UNSUPPORTED
+05-0063|Mốc theo km|massive:transport_taxi|mở|câu thật|con SH vừa thay lọc gió, đang 12.000 km >> đặt grab taxi bây giờ|UNSUPPORTED
+05-0064|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay má phanh lúc 13.500 km >> Tôi đi học bằng xe đạp.|NONE
+05-0065|Mốc theo km|massive:transport_traffic|mở|câu thật|con SH chạy được 8.200 km, mới rửa kim phun xong >> báo cáo giao thông gần nhất của cần thơ là gì|UNSUPPORTED
+05-0066|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision chạy được 30 nghìn km, mới thay má phanh xong >> taxi ngay bây giờ|UNSUPPORTED
+05-0067|Mốc theo km|tatoeba:xe|mở|câu thật|xe của vợ chạy được 5.800 km, mới thay lốp xong >> Bố tôi thường đến văn phòng bằng xe buýt.|NONE
+05-0068|Mốc theo km|massive:transport_traffic|mở|câu thật|xe Vision chạy được 30 nghìn km, mới thay nhớt xong >> giao thông trên cao tốc long thành dầu giây hôm nay có đông đúc không|UNSUPPORTED
+05-0069|Mốc theo km|massive:transport_taxi|mở|câu thật|xe tải nhỏ chạy được 30 nghìn km, mới thay nước làm mát xong >> gọi số điện thoại|UNSUPPORTED
+05-0070|Mốc theo km|tatoeba:xe|mở|câu thật|chiếc Vios vừa thay lọc gió, đang 30 nghìn km >> Anh ấy đi xe đạp đến trường.|NONE
+05-0071|Mốc theo km|massive:transport_traffic|mở|câu thật|rửa kim phun xe máy ở 13.500 km >> tình hình giao thông hiện giờ ra sao|UNSUPPORTED
+05-0072|Mốc theo km|massive:transport_taxi|mở|câu thật|con Wave vừa thay lọc gió, đang 30 nghìn km >> vui lòng gọi taxi đến lúc bốn giờ và đưa tôi đến rạp manor|UNSUPPORTED
+05-0073|Mốc theo km|tatoeba:xe|mở|câu thật|thay lốp xe của vợ ở 12.000 km >> Anh ấy rất thích ô tô.|NONE
+05-0074|Mốc theo km|massive:transport_traffic|mở|câu thật|thay lốp chiếc Vios ở 8.200 km >> giao thông đến chỗ làm có thông thoáng không|UNSUPPORTED
+05-0075|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|hôm nay thay bugi lúc 5.800 km >> olly mở ứng dụng grab và gọi cho tôi một chiếc xe ô tô|UNSUPPORTED
+05-0076|Mốc theo km|tatoeba:xe|mở|câu thật|xe máy chạy được 30 nghìn km, mới thay lọc gió xong >> Bố tôi đi làm bằng ô tô.|NONE
+05-0077|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô chạy được 30 nghìn km, mới thay má phanh xong >> alexa có kẹt xe trên cao tốc long thành dầu giây hôm nay không|UNSUPPORTED
+05-0078|Mốc theo km|massive:transport_taxi|mở|câu thật|con SH chạy được 8.200 km, mới thay lốp xong >> tôi cần một taxi uber|UNSUPPORTED
+05-0079|Mốc theo km|tatoeba:xe|mở|câu thật|thay bugi chiếc Vios ở 5.800 km >> Bố đã mua xe máy cho tôi.|NONE
+05-0080|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô vừa rửa kim phun, đang 8.200 km >> giao thông ở harvard thế nào|UNSUPPORTED
+05-0081|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|hôm nay rửa kim phun lúc 21k km >> gọi cho tôi chiếc taxi|UNSUPPORTED
+05-0082|Mốc theo km|tatoeba:xe|cất riêng|câu thật|xe máy chạy được 5.800 km, mới thay nhớt xong >> Tôi không biết đi xe đạp.|NONE
+05-0083|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|xe máy vừa rửa kim phun, đang 12.000 km >> mất bao lâu để lái xe đến biển cát bà|UNSUPPORTED
+05-0084|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay lọc gió lúc 5.800 km >> tôi cần một chiếc uber đến vị trí hiện tại của tôi|UNSUPPORTED
+05-0085|Mốc theo km|tatoeba:xe|mở|câu thật|xe tải nhỏ chạy được 30 nghìn km, mới thay nhớt xong >> Tom sẽ không bao giờ bán ô tô của mình cho bạn đâu.|NONE
+05-0086|Mốc theo km|massive:transport_traffic|mở|câu thật|con Wave vừa thay lốp, đang 13.500 km >> một vài tuyến đường giao thông|UNSUPPORTED
+05-0087|Mốc theo km|massive:transport_taxi|mở|câu thật|thay lốp xe của vợ ở 8.200 km >> đặt cho tôi một chuyến đi|UNSUPPORTED
+05-0088|Mốc theo km|tatoeba:xe|mở|câu thật|thay bugi chiếc Vios ở 13.500 km >> Tom không lái xe vào ban đêm.|NONE
+05-0089|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|ô tô chạy được 5.800 km, mới thay bugi xong >> giao thông bây giờ thế nào|UNSUPPORTED
+05-0090|Mốc theo km|massive:transport_taxi|mở|câu thật|con Wave vừa rửa kim phun, đang 12.000 km >> tôi cần đặt một cái taxi|UNSUPPORTED
+05-0091|Mốc theo km|tatoeba:xe|mở|câu thật|xe máy chạy được 45.300 km, mới thay bugi xong >> Tôi đã lái xe chầm chậm trở về nhà.|NONE
+05-0092|Mốc theo km|massive:transport_traffic|mở|câu thật|xe của vợ vừa thay lọc gió, đang 45.300 km >> có kẹt xe ở cao tốc long thành dầu giây bây giờ không|UNSUPPORTED
+05-0093|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay rửa kim phun lúc 30 nghìn km >> vui lòng đặt trước một xe grab ngay bây giờ|UNSUPPORTED
+05-0094|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay rửa kim phun lúc 21k km >> Tôi để quên cái cặp táp trên xe buýt.|NONE
+05-0095|Mốc theo km|massive:transport_traffic|mở|câu thật|bảo dưỡng xe Vision ở 12.000 km >> cho tôi xem báo cáo giao thông hiện tại|UNSUPPORTED
+05-0096|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay bugi lúc 30 nghìn km >> đặt cho tôi một uber lúc mười giờ tối tối nay|UNSUPPORTED
+05-0097|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô vừa rửa kim phun, đang 8.200 km >> Anh ấy bán xe máy.|NONE
+05-0098|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 12.000 km >> tắc đường|UNSUPPORTED
+05-0099|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision chạy được 21k km, mới thay nước làm mát xong >> bạn có thể đặt giúp tôi chiếc taxi tới chỗ này được không|UNSUPPORTED
+05-0100|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay lọc gió lúc 13.500 km >> Đây không phải là lần đầu tiên tôi đi xe đạp.|NONE
+05-0101|Mốc theo km|massive:transport_traffic|mở|câu thật|xe máy vừa thay nước làm mát, đang 45.300 km >> có khu vực xây dựng nào ở hoàng mai không|UNSUPPORTED
+05-0102|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay bugi lúc 21k km >> tôi cần một taxi trong ba mươi phút nữa|UNSUPPORTED
+05-0103|Mốc theo km|tatoeba:xe|cất riêng|câu thật|hôm nay thay nước làm mát lúc 5.800 km >> Tôi định mua một chiếc xe ô tô Ford.|NONE
+05-0104|Mốc theo km|massive:transport_traffic|mở|câu thật|con Wave chạy được 13.500 km, mới thay bugi xong >> đông người|UNSUPPORTED
+05-0105|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|hôm nay thay nhớt lúc 12.000 km >> vui lòng gọi một taxi đến nhà tôi|UNSUPPORTED
+05-0106|Mốc theo km|tatoeba:xe|mở|câu thật|con SH vừa thay nhớt, đang 13.500 km >> Tôi không có xe máy.|NONE
+05-0107|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay bugi lúc 45.300 km >> chuyến tiếp|UNSUPPORTED
+05-0108|Mốc theo km|massive:transport_taxi|mở|câu thật|con Wave chạy được 13.500 km, mới thay lọc gió xong >> đặt giúp tôi một chiếc taxi|UNSUPPORTED
+05-0109|Mốc theo km|tatoeba:xe|mở|câu thật|thay lọc gió chiếc Vios ở 21k km >> Tom có xe máy.|NONE
+05-0110|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô vừa thay má phanh, đang 5.800 km >> có tắc đường không|UNSUPPORTED
+05-0111|Mốc theo km|massive:transport_taxi|mở|câu thật|con SH chạy được 21k km, mới thay lốp xong >> đặt cho tôi một chiếc taxi|UNSUPPORTED
+05-0112|Mốc theo km|tatoeba:xe|mở|câu thật|xe của vợ vừa thay nước làm mát, đang 12.000 km >> Tôi thường đeo kính râm khi đang lái xe.|NONE
+05-0113|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay thay lọc gió lúc 5.800 km >> olly đường tới thị trấn nhanh nhất là gì|UNSUPPORTED
+05-0114|Mốc theo km|massive:transport_taxi|mở|câu thật|thay bugi xe máy ở 45.300 km >> đặt một taxi uber|UNSUPPORTED
+05-0115|Mốc theo km|tatoeba:xe|mở|câu thật|thay lọc gió con SH ở 30 nghìn km >> Cái thùng xe hơi đang mở.|NONE
+05-0116|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|ô tô chạy được 21k km, mới thay nhớt xong >> mất bao lâu để tới nhà|UNSUPPORTED
+05-0117|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay rửa kim phun lúc 8.200 km >> olly đặt cho tôi một chiếc taxi tới hà nội trong nửa tiếng nữa|UNSUPPORTED
+05-0118|Mốc theo km|tatoeba:xe|mở|câu thật|xe tải nhỏ vừa thay nhớt, đang 13.500 km >> Tom đã dạy tôi cách lái ô tô.|NONE
+05-0119|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô vừa thay lốp, đang 8.200 km >> đường đi hà nội có thông thoáng không|UNSUPPORTED
+05-0120|Mốc theo km|massive:transport_taxi|mở|câu thật|con SH vừa thay nước làm mát, đang 30 nghìn km >> tôi cần một chiếc taxi để về nhà|UNSUPPORTED
+05-0121|Mốc theo km|tatoeba:xe|mở|câu thật|con Wave chạy được 30 nghìn km, mới bảo dưỡng xong >> Tom tự chế tạo xe máy cho mình.|NONE
+05-0122|Mốc theo km|massive:transport_traffic|mở|câu thật|bảo dưỡng con SH ở 8.200 km >> giao thông ở hà nội chậm như thế noà|UNSUPPORTED
+05-0123|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision chạy được 30 nghìn km, mới bảo dưỡng xong >> kêu taxi|UNSUPPORTED
+05-0124|Mốc theo km|tatoeba:xe|mở|câu thật|con SH chạy được 13.500 km, mới thay nhớt xong >> Cô ấy đang học lái xe ô tô.|NONE
+05-0125|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 12.000 km >> giao thông trên lộ trình của tôi có tệ không|UNSUPPORTED
+05-0126|Mốc theo km|massive:transport_taxi|mở|câu thật|chiếc Vios vừa thay lốp, đang 8.200 km >> mở ứng dụng uber và gọi một chiếc ô tô để đón tôi ở sân bay|UNSUPPORTED
+05-0127|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay bugi lúc 30 nghìn km >> Anh ấy không có xe đạp.|NONE
+05-0128|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay thay bugi lúc 13.500 km >> có bất cứ tai nạn nào hôm nay không|UNSUPPORTED
+05-0129|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision chạy được 21k km, mới thay lốp xong >> tìm taxi gần nhất|UNSUPPORTED
+05-0130|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay bảo dưỡng lúc 5.800 km >> Tôi cần bốn mươi lăm phút để đi từ nhà tới nơi làm việc và phải đi hai xe buýt.|NONE
+05-0131|Mốc theo km|massive:transport_traffic|mở|câu thật|thay bugi xe máy ở 13.500 km >> cho tôi biết cập nhật tình hình giao thông ở hà nội|UNSUPPORTED
+05-0132|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|xe Vision vừa thay bugi, đang 21k km >> mở uber và đặt một chiếc ô tô lúc mười hai giờ|UNSUPPORTED
+05-0133|Mốc theo km|tatoeba:xe|mở|câu thật|xe máy vừa bảo dưỡng, đang 8.200 km >> Bố tôi đã mua cho tôi một chiếc xe máy.|NONE
+05-0134|Mốc theo km|massive:transport_traffic|mở|câu thật|thay bugi con Wave ở 30 nghìn km >> xin vui lòng cho biết tình trạng giao thông bên ngoài|UNSUPPORTED
+05-0135|Mốc theo km|massive:transport_taxi|mở|câu thật|rửa kim phun con Wave ở 5.800 km >> gọi một chiếc taxi|UNSUPPORTED
+05-0136|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay rửa kim phun lúc 5.800 km >> Tôi muốn mược xe của bạn trong vòng một giờ.|NONE
+05-0137|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay má phanh lúc 30 nghìn km >> giao thông đến chỗ làm hiện giờ như thế nào|UNSUPPORTED
+05-0138|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|xe tải nhỏ vừa thay nhớt, đang 12.000 km >> mở grab|UNSUPPORTED
+05-0139|Mốc theo km|tatoeba:xe|cất riêng|câu thật|thay bugi chiếc Vios ở 45.300 km >> Tôi định sẽ mua một chiếc xe hơi Ford.|NONE
+05-0140|Mốc theo km|massive:transport_traffic|mở|câu thật|con SH vừa thay nhớt, đang 21k km >> ở hồ chí minh mật độ giao thông dày đặc hơn|UNSUPPORTED
+05-0141|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay lốp lúc 8.200 km >> tìm phương tiện đến hà nội|UNSUPPORTED
+05-0142|Mốc theo km|tatoeba:xe|mở|câu thật|rửa kim phun chiếc Vios ở 21k km >> Đó là xe của anh ta.|NONE
+05-0143|Mốc theo km|massive:transport_traffic|mở|câu thật|xe tải nhỏ chạy được 30 nghìn km, mới thay má phanh xong >> vấn đề tắc đường giao thông|UNSUPPORTED
+05-0144|Mốc theo km|massive:transport_taxi|mở|câu thật|ô tô vừa rửa kim phun, đang 12.000 km >> olly gọi giúp tôi một chiếc taxi|UNSUPPORTED
+05-0145|Mốc theo km|tatoeba:xe|mở|câu thật|con Wave vừa thay má phanh, đang 8.200 km >> Tom có giấy phép lái xe máy.|NONE
+05-0146|Mốc theo km|massive:transport_traffic|mở|câu thật|xe của vợ vừa thay lốp, đang 8.200 km >> tình hình giao thông thay đổi như thế nào trên cao tốc long thành dầu giây|UNSUPPORTED
+05-0147|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay bugi lúc 8.200 km >> gọi cho tôi một chiếc taxi|UNSUPPORTED
+05-0148|Mốc theo km|tatoeba:xe|cất riêng|câu thật|hôm nay rửa kim phun lúc 5.800 km >> Tôi sẽ đi mua xe máy.|NONE
+05-0149|Mốc theo km|massive:transport_traffic|mở|câu thật|xe của vợ chạy được 13.500 km, mới thay lọc gió xong >> tình trạng giao thông từ hà nội đến hồ chí minh như thế nào|UNSUPPORTED
+05-0150|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision chạy được 21k km, mới thay nhớt xong >> đặt uber lúc bảy giờ tối nay|UNSUPPORTED
+05-0151|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô chạy được 8.200 km, mới thay lọc gió xong >> Tom lái một chiếc xe ô tô thể thao.|NONE
+05-0152|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|xe tải nhỏ chạy được 5.800 km, mới bảo dưỡng xong >> giao thông trên đường liên bang hai mươi đông như thế nào|UNSUPPORTED
+05-0153|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|hôm nay thay nhớt lúc 5.800 km >> gọi một chiếc taxi cho tôi|UNSUPPORTED
+05-0154|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô vừa thay nhớt, đang 13.500 km >> Anh ấy lái một chiếc xe tải tàn tạ.|NONE
+05-0155|Mốc theo km|massive:transport_traffic|mở|câu thật|xe máy vừa rửa kim phun, đang 5.800 km >> tin tức giao thông mới nhất ở địa điểm hiện tại của tôi|UNSUPPORTED
+05-0156|Mốc theo km|massive:transport_taxi|mở|câu thật|thay má phanh xe Vision ở 8.200 km >> đặt một chiếc taxi cho sáng ngày mai|UNSUPPORTED
+05-0157|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô vừa thay nhớt, đang 12.000 km >> Tôi dự định mua một chiếc xe khi đã trở thành người lớn.|NONE
+05-0158|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 5.800 km >> có tai nạn hay giao thông bình thường|UNSUPPORTED
+05-0159|Mốc theo km|massive:transport_taxi|mở|câu thật|con SH chạy được 30 nghìn km, mới thay nước làm mát xong >> đặt một chiếc taxi của vinasun|UNSUPPORTED
+05-0160|Mốc theo km|tatoeba:xe|mở|câu thật|thay lọc gió ô tô ở 45.300 km >> Tom đã xoay xở lái được xe hơi về nhà, thậm chí dù nó bị xẹp lốp.|NONE
+05-0161|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay rửa kim phun lúc 21k km >> giao thông hiện tại ở nha trang có đông đúc không|UNSUPPORTED
+05-0162|Mốc theo km|massive:transport_taxi|mở|câu thật|ô tô vừa rửa kim phun, đang 13.500 km >> olly gọi một taxi giùm tôi đến ga tàu hỏa|UNSUPPORTED
+05-0163|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay lốp lúc 5.800 km >> Mẹ tôi không lái được xe hơi.|NONE
+05-0164|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lốp lúc 13.500 km >> có bất kỳ sự ngăn cấm đường giao thông nào do cuộc ghé thăm của tổng thống không|UNSUPPORTED
+05-0165|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nước làm mát lúc 5.800 km >> đặt lịch taxi từ nhà đến sân bay lúc tám giờ sáng|UNSUPPORTED
+05-0166|Mốc theo km|tatoeba:xe|mở|câu thật|thay lọc gió xe của vợ ở 30 nghìn km >> Tôi đã chờ xe buýt đến.|NONE
+05-0167|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|thay lọc gió ô tô ở 8.200 km >> mức độ giao thông ở hà nội là gì|UNSUPPORTED
+05-0168|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nhớt lúc 30 nghìn km >> tôi có thể có một chiếc taxi về nhà tôi trong vòng một tiếng không|UNSUPPORTED
+05-0169|Mốc theo km|tatoeba:xe|mở|câu thật|xe Vision vừa bảo dưỡng, đang 13.500 km >> Tôi sẽ đi nhờ xe của John.|NONE
+05-0170|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|xe Vision vừa thay má phanh, đang 8.200 km >> mất bao lâu để đi đến công viên thống nhất cân nhắc giao thông hiện tại|UNSUPPORTED
+05-0171|Mốc theo km|massive:transport_taxi|mở|câu thật|xe máy vừa thay lốp, đang 21k km >> đặt grab đến đón tôi bên ngoài saigon rooftop bar ngay bây giờ|UNSUPPORTED
+05-0172|Mốc theo km|tatoeba:xe|mở|câu thật|con Wave chạy được 5.800 km, mới thay lốp xong >> Cái xe đạp đó là của tôi.|NONE
+05-0173|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô vừa thay má phanh, đang 12.000 km >> cho tôi xem bản đồ giao thông từ vinh đến huế|UNSUPPORTED
+05-0174|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay lốp lúc 5.800 km >> gọi taxi|UNSUPPORTED
+05-0175|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay nhớt lúc 13.500 km >> Tôi có xe đạp mà.|NONE
+05-0176|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay bugi lúc 45.300 km >> hệ thống lấy bất kỳ tin tức giao thông cho lộ trình của tôi|UNSUPPORTED
+05-0177|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nước làm mát lúc 21k km >> đặt cho tôi một chiếc taxi với giá rẻ nhất|UNSUPPORTED
+05-0178|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay nước làm mát lúc 30 nghìn km >> Họ đã đi mua xe máy.|NONE
+05-0179|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 5.800 km >> giao thông sáng nay tệ như thế nào|UNSUPPORTED
+05-0180|Mốc theo km|massive:transport_taxi|mở|câu thật|xe máy vừa thay lốp, đang 21k km >> tôi có thể gọi grab về nhà từ thảo điền nhanh nhất không|UNSUPPORTED
+05-0181|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô chạy được 8.200 km, mới thay má phanh xong >> Tom là một người bán ô tô.|NONE
+05-0182|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay rửa kim phun lúc 45.300 km >> cho tôi viết về giao thông hiện tại ở hà nội|UNSUPPORTED
+05-0183|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nước làm mát lúc 12.000 km >> đặt tôi một chuyến xe grab về nhà|UNSUPPORTED
+05-0184|Mốc theo km|tatoeba:xe|mở|câu thật|thay nhớt con Wave ở 45.300 km >> Đây không phải là lần đầu tôi đi xe đạp.|NONE
+05-0185|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay nước làm mát lúc 21k km >> giao thông qua hội nghị donner bây giờ như thế nào|UNSUPPORTED
+05-0186|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|hôm nay bảo dưỡng lúc 45.300 km >> tìm một chuyến đi đến quán bar|UNSUPPORTED
+05-0187|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô chạy được 30 nghìn km, mới bảo dưỡng xong >> Tôi không chỉ cho anh ấy lời khuyên mà còn tặng anh ấy một chiếc xe đạp.|NONE
+05-0188|Mốc theo km|massive:transport_traffic|mở|câu thật|xe của vợ chạy được 12.000 km, mới bảo dưỡng xong >> tình trạnh giao thông bên ngoài văn phòng của tôi thế nào|UNSUPPORTED
+05-0189|Mốc theo km|massive:transport_taxi|mở|câu thật|thay nước làm mát con SH ở 30 nghìn km >> gọi cho tôi một chiếc taxi đến sân bay|UNSUPPORTED
+05-0190|Mốc theo km|tatoeba:xe|mở|câu thật|ô tô chạy được 30 nghìn km, mới rửa kim phun xong >> Tom đội mũ bảo hiểm rồi lên xe máy của mình.|NONE
+05-0191|Mốc theo km|massive:transport_traffic|mở|câu thật|thay nước làm mát xe máy ở 30 nghìn km >> đường phố có tắc đường bây giờ không|UNSUPPORTED
+05-0192|Mốc theo km|massive:transport_taxi|mở|câu thật|xe của vợ chạy được 21k km, mới thay lốp xong >> tìm giúp tôi uber vào ngày hai chín|UNSUPPORTED
+05-0193|Mốc theo km|tatoeba:xe|mở|câu thật|xe của vợ chạy được 5.800 km, mới thay lốp xong >> Tom không sở hữu xe máy.|NONE
+05-0194|Mốc theo km|massive:transport_traffic|cất riêng|câu thật|hôm nay thay bugi lúc 8.200 km >> cho tôi biết hiện trạng giao thông gần đường công viên trung tâm|UNSUPPORTED
+05-0195|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|xe của vợ chạy được 30 nghìn km, mới thay má phanh xong >> đặt một chiếc taxi vào buổi tối cho tôi|UNSUPPORTED
+05-0196|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay nước làm mát lúc 12.000 km >> Cô ấy không có xe đạp.|NONE
+05-0197|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay nước làm mát lúc 45.300 km >> tôi có bị tắc đường không|UNSUPPORTED
+05-0198|Mốc theo km|massive:transport_taxi|mở|câu thật|chiếc Vios chạy được 8.200 km, mới thay bugi xong >> gọi giùm tôi một taxi đến sân bay lúc năm giờ sáng|UNSUPPORTED
+05-0199|Mốc theo km|tatoeba:xe|mở|câu thật|xe của vợ vừa thay lọc gió, đang 13.500 km >> Tom để quên ô trên xe buýt.|NONE
+05-0200|Mốc theo km|massive:transport_traffic|mở|câu thật|thay bugi con SH ở 5.800 km >> có bất kỳ công trình nào trên tuyến đường sáu mươi sáu không|UNSUPPORTED
+05-0201|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay bugi lúc 12.000 km >> tìm dịch vụ taxi gần tôi|UNSUPPORTED
+05-0202|Mốc theo km|tatoeba:xe|cất riêng|câu thật|xe máy chạy được 8.200 km, mới thay lọc gió xong >> Tom có một chiếc xe máy mới.|NONE
+05-0203|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô chạy được 30 nghìn km, mới thay nhớt xong >> có tai nạn giao thông nào cao tốc long thành dầu giây không|UNSUPPORTED
+05-0204|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nhớt lúc 12.000 km >> vui lòng đặt một chuyến xe grab|UNSUPPORTED
+05-0205|Mốc theo km|tatoeba:xe|mở|câu thật|con SH chạy được 21k km, mới thay nhớt xong >> Đây là xe hơi của tôi.|NONE
+05-0206|Mốc theo km|massive:transport_traffic|mở|câu thật|con SH chạy được 12.000 km, mới thay nhớt xong >> trên đường đến nơi làm việc của tôi có tắc đường không|UNSUPPORTED
+05-0207|Mốc theo km|massive:transport_taxi|mở|câu thật|con SH chạy được 30 nghìn km, mới thay má phanh xong >> đặt một taxi đón trần tiến dũng tại cổng số bốn ở sân bay chuyến bay aa năm ngàn bốn trăm ba mươi mốt lúc ba giờ hai mươi mốt phút thứ sáu|UNSUPPORTED
+05-0208|Mốc theo km|tatoeba:xe|mở|câu thật|chiếc Vios chạy được 12.000 km, mới thay lốp xong >> Chúng tôi trông thấy xe ô tô của đội tuần tra phóng nhanh hết tốc độ.|NONE
+05-0209|Mốc theo km|massive:transport_traffic|mở|câu thật|con Wave vừa rửa kim phun, đang 13.500 km >> cho tôi biết tình hình giao thông|UNSUPPORTED
+05-0210|Mốc theo km|massive:transport_taxi|mở|câu thật|thay lọc gió con SH ở 13.500 km >> đặt một taxi đến sân bay vào buổi chiều giùm tôi|UNSUPPORTED
+05-0211|Mốc theo km|tatoeba:xe|mở|câu thật|chiếc Vios chạy được 12.000 km, mới rửa kim phun xong >> Tôi đã tự mình sửa ô tô của mình.|NONE
+05-0212|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay má phanh lúc 8.200 km >> giao thông hướng về hồ chí minh như thế nào|UNSUPPORTED
+05-0213|Mốc theo km|massive:transport_taxi|mở|câu thật|chiếc Vios chạy được 45.300 km, mới thay nhớt xong >> đặt lịch một grab trong vòng hai mươi phút đến big c trên đường số năm|UNSUPPORTED
+05-0214|Mốc theo km|tatoeba:xe|mở|câu thật|rửa kim phun xe của vợ ở 13.500 km >> Cô ấy đã không thể thuyết phục anh ấy mua một chiếc xe hơi mới cho cô ấy.|NONE
+05-0215|Mốc theo km|massive:transport_traffic|mở|câu thật|thay bugi ô tô ở 5.800 km >> bạn có thể cho tôi biết điều kiện giao thông hiện tại ở vị trí của tôi không|UNSUPPORTED
+05-0216|Mốc theo km|massive:transport_taxi|mở|câu thật|con Wave chạy được 30 nghìn km, mới thay lọc gió xong >> tôi cần một chuyến đi trong một giờ nữa|UNSUPPORTED
+05-0217|Mốc theo km|tatoeba:xe|mở|câu thật|rửa kim phun ô tô ở 5.800 km >> Tôi dã để lại cây dù của bạn trên xe buýt.|NONE
+05-0218|Mốc theo km|massive:transport_traffic|mở|câu thật|con SH chạy được 21k km, mới rửa kim phun xong >> bạn có bản cập nhật giao thông chưa|UNSUPPORTED
+05-0219|Mốc theo km|massive:transport_taxi|mở|câu thật|thay lọc gió con SH ở 8.200 km >> bạn có thể đặt cho tôi một xe taxi về nhà không|UNSUPPORTED
+05-0220|Mốc theo km|tatoeba:xe|cất riêng|câu thật|ô tô chạy được 5.800 km, mới rửa kim phun xong >> Đây là chiếc xe dành cho nữ.|NONE
+05-0221|Mốc theo km|massive:transport_traffic|mở|câu thật|thay lốp xe tải nhỏ ở 30 nghìn km >> tôi có thể trở về nhà mà không bị tắc đường không|UNSUPPORTED
+05-0222|Mốc theo km|massive:transport_taxi|mở|câu thật|xe máy vừa bảo dưỡng, đang 8.200 km >> hẹn tôi một chiếc taxi sau cuộc họp thứ năm của tôi|UNSUPPORTED
+05-0223|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay nhớt lúc 5.800 km >> Anh ấy luôn lái xe hơi của mình đi làm.|NONE
+05-0224|Mốc theo km|massive:transport_traffic|mở|câu thật|xe Vision vừa thay nước làm mát, đang 13.500 km >> cho tôi biết chi tiết về giao thông hiện tại|UNSUPPORTED
+05-0225|Mốc theo km|massive:transport_taxi|mở|câu thật|ô tô chạy được 30 nghìn km, mới thay bugi xong >> đặt taxi bây giờ|UNSUPPORTED
+05-0226|Mốc theo km|tatoeba:xe|cất riêng|câu thật|thay lốp xe tải nhỏ ở 21k km >> Cô ấy trèo lên xe máy của mình.|NONE
+05-0227|Mốc theo km|massive:transport_traffic|mở|câu thật|thay nhớt xe Vision ở 45.300 km >> cho biết giao thông ở ninh bình|UNSUPPORTED
+05-0228|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay nhớt lúc 45.300 km >> nói taxi đón tôi lúc bốn giờ chiều|UNSUPPORTED
+05-0229|Mốc theo km|tatoeba:xe|mở|câu thật|thay nước làm mát xe tải nhỏ ở 30 nghìn km >> Họ lên xe máy của họ.|NONE
+05-0230|Mốc theo km|massive:transport_traffic|mở|câu thật|thay lốp xe của vợ ở 21k km >> giao thông xung quanh trung tâm thành phố như thế nào|UNSUPPORTED
+05-0231|Mốc theo km|massive:transport_taxi|mở|câu thật|ô tô vừa thay lốp, đang 8.200 km >> gọi uber cho tôi|UNSUPPORTED
+05-0232|Mốc theo km|tatoeba:xe|mở|câu thật|hôm nay thay nước làm mát lúc 45.300 km >> Cái xe đạp của tôi còn mới.|NONE
+05-0233|Mốc theo km|massive:transport_traffic|mở|câu thật|con SH chạy được 21k km, mới thay má phanh xong >> giao thông thế nào|UNSUPPORTED
+05-0234|Mốc theo km|massive:transport_taxi|mở|câu thật|thay lọc gió xe tải nhỏ ở 21k km >> đặt cho tôi một grab taxi đi long an|UNSUPPORTED
+05-0235|Mốc theo km|tatoeba:xe|mở|câu thật|con Wave vừa thay má phanh, đang 21k km >> Chúng tôi đang nói về xe máy.|NONE
+05-0236|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay lọc gió lúc 5.800 km >> có bất kỳ tan nạn nào trên đường tới ngoại thương không|UNSUPPORTED
+05-0237|Mốc theo km|massive:transport_taxi|cất riêng|câu thật|hôm nay thay lọc gió lúc 21k km >> gọi giùm tôi một chiếc taxi lúc một giờ chiều|UNSUPPORTED
+05-0238|Mốc theo km|tatoeba:xe|mở|câu thật|con Wave chạy được 45.300 km, mới thay nhớt xong >> Tôi có một chiếc xe ô tô Đức.|NONE
+05-0239|Mốc theo km|massive:transport_traffic|mở|câu thật|ô tô chạy được 12.000 km, mới thay nước làm mát xong >> giao thông thế nào trên đường trường sơn|UNSUPPORTED
+05-0240|Mốc theo km|massive:transport_taxi|mở|câu thật|xe của vợ vừa thay lọc gió, đang 8.200 km >> đặt cho tôi chiếc taxi đến trung tâm thương mại|UNSUPPORTED
+05-0241|Mốc theo km|tatoeba:xe|mở|câu thật|xe tải nhỏ vừa thay nhớt, đang 5.800 km >> Anh ấy đã bán xe máy của mình cho cô ấy.|NONE
+05-0242|Mốc theo km|massive:transport_traffic|mở|câu thật|hôm nay thay má phanh lúc 12.000 km >> tình hình giao thông có xấu trên cao tốc lúc này không|UNSUPPORTED
+05-0243|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay thay má phanh lúc 8.200 km >> olly tìm cách đến bar|UNSUPPORTED
+05-0244|Mốc theo km|tatoeba:xe|cất riêng|câu thật|thay má phanh xe Vision ở 8.200 km >> Anh ấy trèo lên xe máy của mình.|NONE
+05-0245|Mốc theo km|massive:transport_traffic|mở|câu thật|bảo dưỡng xe Vision ở 8.200 km >> giao thông hiện tại như thế nào giữa|UNSUPPORTED
+05-0246|Mốc theo km|massive:transport_taxi|mở|câu thật|hôm nay rửa kim phun lúc 5.800 km >> chỉ đường tới bệnh viện|UNSUPPORTED
+05-0247|Mốc theo km|tatoeba:xe|cất riêng|câu thật|con SH chạy được 45.300 km, mới thay nhớt xong >> Tôi thích đi phượt bằng xe máy.|NONE
+05-0248|Mốc theo km|massive:transport_traffic|mở|câu thật|chiếc Vios vừa thay nhớt, đang 13.500 km >> vui lòng kiểm tra tình hình giao thống đến nhà|UNSUPPORTED
+05-0249|Mốc theo km|massive:transport_taxi|mở|câu thật|xe Vision chạy được 21k km, mới thay bugi xong >> cho tôi một chiếc ô tô|UNSUPPORTED
+05-0250|Mốc theo km|tatoeba:xe|mở|câu thật|thay nhớt con SH ở 13.500 km >> Tôi không cho là Tom sẽ tính đến việc bán cái ô tô cổ của ông ta đâu.|NONE
+05-0251|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|rửa kim phun con Wave ở 13.500 km >> Chúng tôi chạy nhanh đến ga tàu. >> 1.500 km nữa thay tiếp|VEHICLE_PLAN_SET kind=rửa kim phun every_km=1500
+05-0252|Mốc theo km|tự soạn + tatoeba|cất riêng|chuẩn|thay lọc gió xe của vợ ở 8.200 km >> Tom đang đánh bài với Mary và John. >> cứ 5.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=5000
+05-0253|Mốc theo km|tự soạn + tatoeba|cất riêng|thêm từ đệm|thay lốp con SH ở 8.200 km >> Con đường hẹp lại. >> hoặc 6 tháng, cái nào tới trước thì nhắc nhá|VEHICLE_PLAN_SET kind=thay lốp every_months=6
+05-0254|Mốc theo km|tự soạn + wildchat|mở|chuẩn|thay má phanh con Wave ở 45.300 km >> không thể set format v4l2 loopback trên rpi 4 nguyên nhân vì sao >> hết 3tr5|EXPENSE_ADD label=thay má phanh amount=3500000
+05-0255|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay bugi xe Vision ở 8.200 km >> Tôi bị ADHD. >> giờ nó 12.000 rồi|VEHICLE_ODOMETER km=12000
+05-0256|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay lọc gió xe của vợ ở 45.300 km >> Tôi ghét dâu tây. >> nhầm, 21k km mới đúng|VEHICLE_ODOMETER km=21000
+05-0257|Mốc theo km|tự soạn + tatoeba|mở|không dấu|thay nhớt xe tải nhỏ ở 21k km >> Tôi vả vào mặt Tom. >> khi nao phai thay nhot lai|VEHICLE_QUERY kind=thay nhớt
+05-0258|Mốc theo km|tự soạn + wildchat|mở|chuẩn|thay nước làm mát ô tô ở 13.500 km >> nữ giới vận động cần cung cấp bao nhiêu protein trong 1 bữa ăn >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay nước làm mát
+05-0259|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay bugi xe tải nhỏ ở 13.500 km >> Tôi bị hen suyễn. >> còn thay nhớt thì sao|VEHICLE_QUERY kind=thay nhớt
+05-0260|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay nhớt xe máy ở 45.300 km >> Tom là người Nhật. >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0261|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay nhớt ô tô ở 12.000 km >> Tom quá già nên khó sống một mình. >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0262|Mốc theo km|tự soạn + wildchat|mở|thêm từ đệm|thay má phanh con Wave ở 13.500 km >> java core là gì >> à đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0263|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay bugi xe tải nhỏ ở 30 nghìn km >> Tôi muốn tự làm việc này. >> làm ở tiệm anh Thảo|VEHICLE_LOG_NOTE note=Thảo
+05-0264|Mốc theo km|tự soạn + tatoeba|mở|thêm từ đệm|thay lốp xe tải nhỏ ở 8.200 km >> Tom đang gây quá nhiều tiếng động. >> hết 2 triệu nhe >> 1.500 km nua nhac|VEHICLE_PLAN_SET kind=thay lốp every_km=1500
+05-0265|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|đăng kiểm ô tô hết hạn 20/3/2027 >> Cô ấy vẫn yêu anh ta. >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=đăng kiểm before_days=14
+05-0266|Giấy tờ theo ngày|tự soạn + wildchat|mở|chuẩn|bằng lái ô tô hết hạn 20/3/2027 >> hãy dùng cách thứ nhất >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=bằng lái before_days=30,7
+05-0267|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|đăng ký xe con SH hết hạn 20/3/2027 >> Tôi khá giỏi trong việc lập trình JavaScript. >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng ký xe due=2028-03-20
+05-0268|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|đăng ký xe xe máy hết hạn 20/3/2027 >> Tôi hai mươi tuổi. >> hết hạn chưa|VEHICLE_QUERY kind=đăng ký xe
+05-0269|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|bằng lái con Wave hết hạn 20/3/2027 >> Cô ấy tưởng mọi thứ vẫn tiến triển tốt. >> còn phí đường bộ thì 5/1|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-01-05
+05-0270|Giấy tờ theo ngày|tự soạn + wildchat|mở|chuẩn|đăng kiểm xe tải nhỏ hết hạn 20/3/2027 >> Được thôi hãy tiếp tục >> đóng đăng kiểm hết 90k|EXPENSE_ADD label=đăng kiểm amount=90000
+05-0271|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|phí đường bộ xe máy hết hạn 20/3/2027 >> Tôi thích những thứ này. >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-03-30
+05-0272|Giấy tờ theo ngày|tự soạn + tatoeba|mở|viết tắt|đăng kiểm ô tô hết hạn 20/3/2027 >> Tom sống ở Úc. >> xe có nhg giấy tờ j sắp hết hạn|VEHICLE_QUERY group=papers
+05-0273|Giấy tờ theo ngày|tự soạn + tatoeba|mở|thêm từ đệm|đăng kiểm xe máy hết hạn 20/3/2027 >> Chúng tôi ngưỡng mộ bạn. >> bot ơi lưu ảnh giấy đó được không|ASK
+05-0274|Giấy tờ theo ngày|tự soạn + wildchat|cất riêng|thêm từ đệm|đăng ký xe ô tô hết hạn 20/3/2027 >> liên hệ phần phân tích trên với công ty vinamilk >> nhắc trước 2 tuần nhe >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=đăng ký xe before_days=30
+05-0275|Giấy tờ theo ngày|tự soạn + tatoeba|mở|không dấu|phí đường bộ xe máy hết hạn 20/3/2027 >> Tôi sẽ dừng lại. >> xong vu phi duong bo roi|ASK kind=phí đường bộ
+05-0276|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có con Wave với ô tô >> Nó sẽ giúp làm dịu cơn đau. >> thay nước làm mát ô tô hôm nay ở 30 nghìn km|VEHICLE_SERVICE_LOG vehicle=ô tô kind=thay nước làm mát km=30000
+05-0277|Hai xe trở lên|tự soạn + tatoeba|mở|không dấu|nhà mình có ô tô với con SH >> Tôi có nhiều kẻ thù. >> moi rua kim phun xong|ASK reason=which_vehicle
+05-0278|Hai xe trở lên|tự soạn + wildchat|mở|thêm từ đệm|nhà mình có xe tải nhỏ với xe của vợ >> Kế hoạch phát hành trái phiếu doanh nghiệp nên như thế nào để phát hành thành công? >> xe tải nhỏ ấy nghen|VEHICLE_SELECT vehicle=xe tải nhỏ
+05-0279|Hai xe trở lên|tự soạn + tatoeba|mở|không dấu|nhà mình có xe tải nhỏ với xe máy >> Tôi có một con ếch. >> moi thay nuoc lam mat >> xe máy|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay nước làm mát
+05-0280|Hai xe trở lên|tự soạn + tatoeba|cất riêng|thêm từ đệm|nhà mình có con SH với ô tô >> Tom đang hồi phục từ cuộc phẫu thuật. >> bot ơi xe nào sắp tới hạn rửa kim phun|VEHICLE_QUERY kind=rửa kim phun
+05-0281|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|nhà mình có chiếc Vios với con SH >> Tôi sẽ ngủ ở đây. >> bán chiếc Vios rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0282|Hai xe trở lên|tự soạn + wildchat|mở|chuẩn|nhà mình có xe của vợ với chiếc Vios >> Có bao nhiêu tướng trong liên minh huyền thoại >> tốn cho chiếc Vios bao nhiêu rồi|VEHICLE_COST vehicle=chiếc Vios
+05-0283|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có xe máy với chiếc Vios >> Tôi có một người bạn sống ở Sapporo. >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0284|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có xe Vision với con Wave >> Tom cho mật ong vào trà của anh ấy thay vì đường >> con Wave biển số đuôi 88|VEHICLE_SET vehicle=con Wave plate=88
+05-0285|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|nhà mình có xe máy với xe tải nhỏ >> Tôi đến từ thung lũng Ottawa. >> xe máy 5.800 km, xe tải nhỏ 21k km|VEHICLE_ODOMETER km=5800,21000
+05-0286|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|chiếc Vios vừa thay lọc gió, đang 5.800 km >> tôi muốn hỏi bạn bạn có biết vi điều khiển efr32mg210 không >> đổ xăng 30 ngàn|EXPENSE_ADD label=đổ xăng amount=30000
+05-0287|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|xe của vợ vừa thay má phanh, đang 12.000 km >> Anh ấy sống ở Konak. >> gửi xe 20k|EXPENSE_ADD label=gửi xe amount=20000
+05-0288|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|con SH vừa thay lốp, đang 45.300 km >> Tom bóp nát quả cà chua. >> tu nha toi cong ty 12 km|NONE
+05-0289|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|xe Vision vừa thay nước làm mát, đang 45.300 km >> Đóng cửa lại. >> chạy bộ được 5 km|NONE
+05-0290|Dễ nhầm|tự soạn + wildchat|mở|không dấu|xe của vợ vừa rửa kim phun, đang 13.500 km >> lị môn giai nghĩa là gì >> Thao moi mua chiec Vios dep lam|NONE
+05-0291|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|con SH vừa rửa kim phun, đang 45.300 km >> Tôi đã tìm thấy một giải pháp. >> mai 2h chieu nhac dem xe di rua|REMINDER_ADD date=2026-12-17 time=14:00
+05-0292|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|xe của vợ vừa thay nước làm mát, đang 30 nghìn km >> Cô ấy giỏi lách luật. >> bot ơi Tuấn mượn xe của vợ rồi|ASK
+05-0293|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|xe Vision vừa bảo dưỡng, đang 13.500 km >> Chúng tôi đã đi bộ rất nhiều >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0294|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|xe của vợ vừa rửa kim phun, đang 5.800 km >> Giải thích vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý và ngược lại. >> tốc độ tối đa 80 km một giờ|NONE
+05-0295|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|ô tô vừa bảo dưỡng, đang 21k km >> Tôi sẽ cho anh một lời khuyên tốt. >> 2.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=2000
+05-0296|Mốc theo km|tự soạn + tatoeba|cất riêng|chuẩn|xe của vợ vừa thay nhớt, đang 13.500 km >> Trời quang mây tạnh. >> cứ 3.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_km=3000
+05-0297|Mốc theo km|tự soạn + tatoeba|cất riêng|không dấu|xe Vision vừa thay má phanh, đang 13.500 km >> Tôi sắp yêu cầu anh ấy mang va li của tôi lên tầng. >> hoac 6 thang, cai nao toi truoc thi nhac|VEHICLE_PLAN_SET kind=thay má phanh every_months=6
+05-0298|Mốc theo km|tự soạn + wildchat|mở|không dấu|con Wave vừa thay nước làm mát, đang 5.800 km >> bạn đang chạy mô hình nào >> het 90k|EXPENSE_ADD label=thay nước làm mát amount=90000
+05-0299|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe Vision vừa bảo dưỡng, đang 12.000 km >> Anh ấy thích âm nhạc hiện đại hơn. >> giờ nó 30 nghìn rồi|VEHICLE_ODOMETER km=30000
+05-0300|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe Vision vừa thay lọc gió, đang 45.300 km >> Chị ấy có vẻ cô đơn. >> nhầm, 5.800 km mới đúng|VEHICLE_ODOMETER km=5800
+05-0301|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe máy vừa bảo dưỡng, đang 5.800 km >> Tôi sẽ làm một mô hình máy bay cho bạn. >> khi nào phải bảo dưỡng lại|VEHICLE_QUERY kind=bảo dưỡng
+05-0302|Mốc theo km|tự soạn + wildchat|mở|chuẩn|xe máy vừa thay nước làm mát, đang 45.300 km >> phân tích để làm rõ cặp phạm trù nội dung và hình thức >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay nước làm mát
+05-0303|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|ô tô vừa thay lốp, đang 12.000 km >> Em tốt hơn là ngủ sớm đi. >> còn thay bugi thì sao|VEHICLE_QUERY kind=thay bugi
+05-0304|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe của vợ vừa rửa kim phun, đang 30 nghìn km >> Cô ta là một đứa con gái tinh tế với đạo đức đáng ngờ. >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0305|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe tải nhỏ vừa thay lốp, đang 30 nghìn km >> Cô ấy cưới một anh người Mỹ. >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0306|Mốc theo km|tự soạn + wildchat|mở|thêm từ đệm|xe máy vừa thay nhớt, đang 21k km >> hiển thị trên thiết bị di động thì kích cỡ bao nhiêu >> đừng hỏi số km nữa nhe|VEHICLE_SET ask_odometer=off
+05-0307|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe của vợ vừa thay má phanh, đang 30 nghìn km >> Tôi muốn cho bạn một lời khuyên. >> làm ở tiệm anh Trang|VEHICLE_LOG_NOTE note=Trang
+05-0308|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|ô tô vừa thay lốp, đang 12.000 km >> Cô ấy quá yếu. >> hết 15k >> 10.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lốp every_km=10000
+05-0309|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|không dấu|đăng kiểm của xe của vợ tới 20/3 năm sau là hết >> Tôi đã thăm nuwows Mỹ rồi. >> nhac truoc 2 tuan|VEHICLE_PLAN_SET kind=đăng kiểm before_days=14
+05-0310|Giấy tờ theo ngày|tự soạn + wildchat|mở|chuẩn|đăng kiểm của chiếc Vios tới 20/3 năm sau là hết >> Lý thuyết này ứng dụng trong marketing như thế nào? >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30,7
+05-0311|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|đăng kiểm của xe máy tới 20/3 năm sau là hết >> Chúng ta phải tránh cơn bão. >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng kiểm due=2028-03-20
+05-0312|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|phí đường bộ của con SH tới 20/3 năm sau là hết >> Nó có ý chí mạnh mẽ giống như con vậy. >> hết hạn chưa|VEHICLE_QUERY kind=phí đường bộ
+05-0313|Giấy tờ theo ngày|tự soạn + tatoeba|mở|thêm từ đệm|bằng lái của xe Vision tới 20/3 năm sau là hết >> Anh ta biết cách kết bạn. >> ờ còn bảo hiểm thì 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-0314|Giấy tờ theo ngày|tự soạn + wildchat|mở|chuẩn|bằng lái của xe của vợ tới 20/3 năm sau là hết >> tko token là gì >> đóng bằng lái hết 200 nghìn|EXPENSE_ADD label=bằng lái amount=200000
+05-0315|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|không dấu|phí đường bộ của xe tải nhỏ tới 20/3 năm sau là hết >> Tôi đang bị nóng. >> a 30/3 chu khong phai 20/3|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-03-30
+05-0316|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|bảo hiểm của con SH tới 20/3 năm sau là hết >> Con nít rất hiếu động. >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0317|Giấy tờ theo ngày|tự soạn + tatoeba|mở|viết tắt|đăng kiểm của xe máy tới 20/3 năm sau là hết >> Tôi đã ở đây khi Tom đến. >> lưu ảnh giấy đó dc ko|ASK
+05-0318|Giấy tờ theo ngày|tự soạn + wildchat|cất riêng|chuẩn|đăng ký xe của con Wave tới 20/3 năm sau là hết >> Cách tạo tài khoản chat GPT miễn phí >> nhắc trước 2 tuần >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=đăng ký xe before_days=30
+05-0319|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|phí đường bộ của con Wave tới 20/3 năm sau là hết >> Tôi nhức thái dương quá. >> xong vụ phí đường bộ rồi|ASK kind=phí đường bộ
+05-0320|Hai xe trở lên|tự soạn + tatoeba|mở|không dấu|thêm xe Vision và xe tải nhỏ vào sổ xe >> Nó mở rộng hai cánh tay như muốn ôm trọn cả thế giới này. >> thay nhot xe tai nho hom nay o 13.500 km|VEHICLE_SERVICE_LOG vehicle=xe tải nhỏ kind=thay nhớt km=13500
+05-0321|Hai xe trở lên|tự soạn + tatoeba|mở|không dấu|thêm ô tô và xe tải nhỏ vào sổ xe >> Tôi đợi mãi, cuối cùng, John đã tới. >> moi thay lop xong|ASK reason=which_vehicle
+05-0322|Hai xe trở lên|tự soạn + wildchat|mở|chuẩn|thêm xe của vợ và xe tải nhỏ vào sổ xe >> Đầu tư vào Quỹ đầu tư khởi nghiệp quốc gia- VNSIF có an toàn và hiệu quả như thế nào? >> xe của vợ ấy|VEHICLE_SELECT vehicle=xe của vợ
+05-0323|Hai xe trở lên|tự soạn + tatoeba|mở|thêm từ đệm|thêm xe Vision và xe máy vào sổ xe >> Đây là vấn đề về mức độ. >> mới thay má phanh nha >> xe máy|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay má phanh
+05-0324|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|thêm ô tô và xe tải nhỏ vào sổ xe >> Tôi sẽ ở lại đây. >> xe nào sắp tới hạn rửa kim phun|VEHICLE_QUERY kind=rửa kim phun
+05-0325|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|thêm xe tải nhỏ và con SH vào sổ xe >> Tôi bị đau ở chỗ này. >> bán xe tải nhỏ rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0326|Hai xe trở lên|tự soạn + wildchat|mở|chuẩn|thêm con Wave và xe máy vào sổ xe >> Bạn hiểu tiếng việt hk >> tốn cho xe máy bao nhiêu rồi|VEHICLE_COST vehicle=xe máy
+05-0327|Hai xe trở lên|tự soạn + tatoeba|mở|thêm từ đệm|thêm con SH và ô tô vào sổ xe >> Tôi muốn cậu bị sa thải. >> à cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0328|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|thêm xe máy và con Wave vào sổ xe >> Tom từng sống ở Boston ba năm về trước. >> con Wave biển số đuôi 88|VEHICLE_SET vehicle=con Wave plate=88
+05-0329|Hai xe trở lên|tự soạn + tatoeba|cất riêng|thêm từ đệm|thêm xe tải nhỏ và xe máy vào sổ xe >> Tom phủi sạch bụi trên người. >> xe tải nhỏ 45.300 km, xe máy 30 nghìn km nhá|VEHICLE_ODOMETER km=45300,30000
+05-0330|Dễ nhầm|tự soạn + wildchat|mở|không dấu|thay má phanh xe máy ở 8.200 km >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chứng giữa vật chất và ý thức >> do xang 30 ngan|EXPENSE_ADD label=đổ xăng amount=30000
+05-0331|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thay lọc gió chiếc Vios ở 12.000 km >> Tom hiếm khi phàn nàn về bất cứ thứ gì. >> gửi xe 50k|EXPENSE_ADD label=gửi xe amount=50000
+05-0332|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thay lọc gió chiếc Vios ở 21k km >> Chúng tôi sẽ giấu nó. >> từ nhà tới công ty 12 km|NONE
+05-0333|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bảo dưỡng xe Vision ở 13.500 km >> Cái mũ này là hàng Úc. >> chạy bộ được 5 km|NONE
+05-0334|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thay nhớt xe máy ở 21k km >> Bạn có thể cập nhật dữ liệu cho các câu trả lời đến năm bao nhiêu >> Hạnh mới mua xe Vision đẹp lắm|NONE
+05-0335|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thay lọc gió con SH ở 21k km >> Tom đuổi theo Mary. >> mai 6 rưỡi sáng nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=06:30
+05-0336|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|thay nước làm mát con SH ở 21k km >> Tôi có một điều muốn hỏi. >> ờ Bình mượn con SH rồi|ASK
+05-0337|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thay lốp xe của vợ ở 8.200 km >> Tôi có tám người anh. >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0338|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thay nước làm mát xe máy ở 13.500 km >> Vậy bạn cho tôi biết chỉ số VN index vào ngày hôm qua >> tốc độ tối đa 80 km một giờ|NONE
+05-0339|Mốc theo km|tự soạn + tatoeba|mở|thêm từ đệm|hôm nay thay bugi lúc 12.000 km >> Cô ấy mặc toàn màu đen. >> 5.000 km nữa thay tiếp nhé|VEHICLE_PLAN_SET kind=thay bugi every_km=5000
+05-0340|Mốc theo km|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay thay bugi lúc 8.200 km >> Tom tập thể dục. >> cứ 3.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay bugi every_km=3000
+05-0341|Mốc theo km|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay thay lốp lúc 8.200 km >> Tôi muốn trúng xổ số! >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay lốp every_months=6
+05-0342|Mốc theo km|tự soạn + wildchat|mở|chuẩn|hôm nay thay nhớt lúc 8.200 km >> mục tiêu của ISO và GMP là gì >> hết 450k|EXPENSE_ADD label=thay nhớt amount=450000
+05-0343|Mốc theo km|tự soạn + tatoeba|mở|viết tắt|hôm nay thay bugi lúc 8.200 km >> Tôi cũng đã làm điều đó. >> giờ nó 21k r|VEHICLE_ODOMETER km=21000
+05-0344|Mốc theo km|tự soạn + tatoeba|mở|không dấu|hôm nay thay bugi lúc 12.000 km >> Anh ấy là một kẻ thất bại. >> nham, 13.500 km moi dung|VEHICLE_ODOMETER km=13500
+05-0345|Mốc theo km|tự soạn + tatoeba|mở|không dấu|hôm nay thay bugi lúc 13.500 km >> Tom đã cố kiềm chế cơn giận của mình. >> khi nao phai thay bugi lai|VEHICLE_QUERY kind=thay bugi
+05-0346|Mốc theo km|tự soạn + wildchat|mở|không dấu|hôm nay thay má phanh lúc 13.500 km >> chiết xuất collagen như thế nào >> con bao nhieu km nua|VEHICLE_QUERY kind=thay má phanh
+05-0347|Mốc theo km|tự soạn + tatoeba|mở|thêm từ đệm|hôm nay rửa kim phun lúc 5.800 km >> Tom chẳng làm gì hết. >> này còn thay má phanh thì sao|VEHICLE_QUERY kind=thay má phanh
+05-0348|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|hôm nay bảo dưỡng lúc 13.500 km >> Anh ta muốn lấy con gái tôi làm vợ. >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0349|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|hôm nay bảo dưỡng lúc 13.500 km >> Tôi chỉ buồn ngủ thôi mà. >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0350|Mốc theo km|tự soạn + wildchat|mở|chuẩn|hôm nay thay nhớt lúc 30 nghìn km >> tại sao khi nhập 5 vào thì nó lại là số âm >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0351|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|hôm nay thay lọc gió lúc 30 nghìn km >> Tôi thường hay đi bộ đến trường. >> làm ở tiệm anh Linh|VEHICLE_LOG_NOTE note=Linh
+05-0352|Mốc theo km|tự soạn + tatoeba|mở|không dấu|hôm nay thay nước làm mát lúc 30 nghìn km >> Mẹ ơi, Mary đang đánh con! >> het 15k >> 3.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=3000
+05-0353|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|xe tải nhỏ phí đường bộ hạn 20/3/2027 >> Mọi người đều thích cô ấy. >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0354|Giấy tờ theo ngày|tự soạn + wildchat|mở|thêm từ đệm|xe máy đăng ký xe hạn 20/3/2027 >> Giải thích tại sao Ngân hàng Nhà nước Việt Nam là ngân hàng của các ngân hàng? >> nhắc trước một tháng với một tuần nghe bot|VEHICLE_PLAN_SET kind=đăng ký xe before_days=30,7
+05-0355|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|con SH đăng ký xe hạn 20/3/2027 >> Tom bảo tôi nên thôi việc. >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng ký xe due=2028-03-20
+05-0356|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|con Wave phí đường bộ hạn 20/3/2027 >> Tom và Mary đã nhảy theo điệu nhạc. >> hết hạn chưa|VEHICLE_QUERY kind=phí đường bộ
+05-0357|Giấy tờ theo ngày|tự soạn + tatoeba|mở|không dấu|xe tải nhỏ đăng kiểm hạn 20/3/2027 >> Anh ấy đã sống với họ hàng của mình ở Kabylie. >> con bao hiem thi 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-0358|Giấy tờ theo ngày|tự soạn + wildchat|mở|không dấu|ô tô bảo hiểm hạn 20/3/2027 >> Care of (C/O) trên vận đơn có nghĩa là gì? >> dong bao hiem het 60 nghin|EXPENSE_ADD label=bảo hiểm amount=60000
+05-0359|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|xe của vợ phí đường bộ hạn 20/3/2027 >> Anh ấy đã tự sát. >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-03-30
+05-0360|Giấy tờ theo ngày|tự soạn + tatoeba|mở|viết tắt|xe của vợ phí đường bộ hạn 20/3/2027 >> Tôi muốn kể về tình yêu của tôi. >> xe có nhg giấy tờ j sắp hết hạn|VEHICLE_QUERY group=papers
+05-0361|Giấy tờ theo ngày|tự soạn + tatoeba|mở|thêm từ đệm|ô tô bằng lái hạn 20/3/2027 >> Cô ấy đã bị ướt. >> bot ơi lưu ảnh giấy đó được không|ASK
+05-0362|Giấy tờ theo ngày|tự soạn + wildchat|cất riêng|chuẩn|ô tô đăng ký xe hạn 20/3/2027 >> Bạn có biết command frompt không? >> nhắc trước 2 tuần >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=đăng ký xe before_days=30
+05-0363|Giấy tờ theo ngày|tự soạn + tatoeba|mở|viết tắt|chiếc Vios bảo hiểm hạn 20/3/2027 >> Cô ấy trẻ trung và cuốn hút. >> xong vụ bảo hiểm r|ASK kind=bảo hiểm
+05-0364|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|quản lý giúp hai xe: xe máy, ô tô >> Tôi muốn biết lý do tại sao điều này lại xảy ra. >> thay má phanh ô tô hôm nay ở 21k km|VEHICLE_SERVICE_LOG vehicle=ô tô kind=thay má phanh km=21000
+05-0365|Hai xe trở lên|tự soạn + tatoeba|mở|thêm từ đệm|quản lý giúp hai xe: con Wave, xe tải nhỏ >> Tôi muốn một cái điện thoại mới. >> ờ mới rửa kim phun xong|ASK reason=which_vehicle
+05-0366|Hai xe trở lên|tự soạn + wildchat|mở|không dấu|quản lý giúp hai xe: xe của vợ, xe máy >> Trình bày về SCM? >> xe cua vo ay|VEHICLE_SELECT vehicle=xe của vợ
+05-0367|Hai xe trở lên|tự soạn + tatoeba|mở|không dấu|quản lý giúp hai xe: xe Vision, xe máy >> Mary bị les nhỉ. >> moi thay loc gio >> xe máy|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay lọc gió
+05-0368|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|quản lý giúp hai xe: xe máy, xe của vợ >> Tom đã nghỉ hưu và chuyển đến Boston sinh sống. >> xe nào sắp tới hạn thay nhớt|VEHICLE_QUERY kind=thay nhớt
+05-0369|Hai xe trở lên|tự soạn + tatoeba|cất riêng|thêm từ đệm|quản lý giúp hai xe: xe máy, xe của vợ >> Tôi cho rằng đó là mục đích của cô ta. >> này bán xe máy rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0370|Hai xe trở lên|tự soạn + wildchat|mở|viết tắt|quản lý giúp hai xe: ô tô, con SH >> Cho tôi biết điểm mạnh và điểm yếu của bạn >> tốn cho con SH bn r|VEHICLE_COST vehicle=con SH
+05-0371|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|quản lý giúp hai xe: chiếc Vios, ô tô >> Tôi nghĩ Tom sẽ cực kỳ thích nó đấy >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0372|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|quản lý giúp hai xe: chiếc Vios, xe tải nhỏ >> Tom cởi khẩu trang ra rồi đấy. >> xe tải nhỏ biển số đuôi 88|VEHICLE_SET vehicle=xe tải nhỏ plate=88
+05-0373|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|quản lý giúp hai xe: xe Vision, con Wave >> Mary hình như lại say rồi đấy. >> xe Vision 8.200 km, con Wave 21k km|VEHICLE_ODOMETER km=8200,21000
+05-0374|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|chiếc Vios vừa thay nhớt, đang 45.300 km >> Tôi tưởng bạn là phiên bản 4.0 >> đổ xăng 35k|EXPENSE_ADD label=đổ xăng amount=35000
+05-0375|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|chiếc Vios vừa thay lốp, đang 13.500 km >> Cô ấy rất kiên nhẫn và suy nghĩ vô cùng thấu đáo. >> gửi xe 50k|EXPENSE_ADD label=gửi xe amount=50000
+05-0376|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|chiếc Vios vừa thay lọc gió, đang 5.800 km >> Anh ấy đo nhiệt đọ cho cô ấy. >> tu nha toi cong ty 12 km|NONE
+05-0377|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|xe tải nhỏ vừa rửa kim phun, đang 12.000 km >> Tôi thích cái ô tô của bạn. >> chạy bộ dc 5 km|NONE
+05-0378|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|chiếc Vios vừa thay nước làm mát, đang 8.200 km >> phần mềm là gì >> Tuấn mới mua con SH đẹp lắm|NONE
+05-0379|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|con Wave vừa bảo dưỡng, đang 13.500 km >> Tôi hết chịu nổi cách cư xử của anh ta nữa rồi. >> mai 10 giờ kém 15 nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=09:45
+05-0380|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|chiếc Vios vừa bảo dưỡng, đang 8.200 km >> Tôi sẽ gọi sau. >> Trang mượn chiếc Vios rồi|ASK
+05-0381|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|con Wave vừa thay lốp, đang 12.000 km >> Tom đã mời tôi gia nhập vào đội của anh ấy. >> xe bus so 32 chay toi may gio|NONE
+05-0382|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|xe của vợ vừa thay nước làm mát, đang 21k km >> nêu minh chứng để thể hiện tính cần thiết của sản phẩm túi được tái chế từ bao nilon >> tốc độ tối đa 80 km một giờ|NONE
+05-0383|Mốc theo km|tự soạn + tatoeba|mở|thêm từ đệm|xe tải nhỏ chạy được 45.300 km, mới thay bugi xong >> Anh ấy đã lật các trang vở của mình. >> 5.000 km nữa thay tiếp nhá|VEHICLE_PLAN_SET kind=thay bugi every_km=5000
+05-0384|Mốc theo km|tự soạn + tatoeba|cất riêng|chuẩn|xe của vợ chạy được 13.500 km, mới bảo dưỡng xong >> Mọi người đều có quan điểm riêng của họ. >> cứ 2.000 cây thì nhắc|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=2000
+05-0385|Mốc theo km|tự soạn + tatoeba|cất riêng|chuẩn|xe Vision chạy được 8.200 km, mới thay má phanh xong >> Chúng ta phải lục soát trại. >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay má phanh every_months=6
+05-0386|Mốc theo km|tự soạn + wildchat|mở|không dấu|xe Vision chạy được 21k km, mới thay má phanh xong >> bạn có thể trình bày bằng các ký hiệu toán học không >> het 1 cu|EXPENSE_ADD label=thay má phanh amount=1000000
+05-0387|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|con Wave chạy được 5.800 km, mới thay lọc gió xong >> Cô ấy đã liếc nhìn mình trong gương. >> giờ nó 13.500 rồi|VEHICLE_ODOMETER km=13500
+05-0388|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe máy chạy được 5.800 km, mới thay má phanh xong >> Tom đã nhấp một ngụm rượu. >> nhầm, 45.300 km mới đúng|VEHICLE_ODOMETER km=45300
+05-0389|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|ô tô chạy được 8.200 km, mới thay bugi xong >> Anh ấy là bạn của tôi. >> khi nào phải thay bugi lại|VEHICLE_QUERY kind=thay bugi
+05-0390|Mốc theo km|tự soạn + wildchat|mở|chuẩn|xe tải nhỏ chạy được 5.800 km, mới thay nhớt xong >> vt là gì? >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay nhớt
+05-0391|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|con SH chạy được 5.800 km, mới thay bugi xong >> Cái này có độ dài bằng cái kia. >> còn thay má phanh thì sao|VEHICLE_QUERY kind=thay má phanh
+05-0392|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|ô tô chạy được 45.300 km, mới thay lốp xong >> Tôi nghĩ rằng tôi hiểu. >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0393|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe Vision chạy được 8.200 km, mới thay má phanh xong >> Con chó cứ sủa mãi. >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0394|Mốc theo km|tự soạn + wildchat|mở|chuẩn|xe của vợ chạy được 13.500 km, mới bảo dưỡng xong >> campuchia có phải chính thể cộng hòa không >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0395|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|xe Vision chạy được 5.800 km, mới thay lốp xong >> Tôi khỏe hơn rồi. >> làm ở tiệm anh Tuấn|VEHICLE_LOG_NOTE note=Tuấn
+05-0396|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|ô tô chạy được 8.200 km, mới rửa kim phun xong >> Tôi đã lập di chúc. >> hết 60 nghìn >> 10.000 km nữa nhắc|VEHICLE_PLAN_SET kind=rửa kim phun every_km=10000
+05-0397|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|nhớ giúp đăng kiểm ô tô 20/3/2027 hết hạn >> Chúng tôi là những cô hầu bàn. >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=đăng kiểm before_days=14
+05-0398|Giấy tờ theo ngày|tự soạn + wildchat|mở|không dấu|nhớ giúp đăng kiểm xe tải nhỏ 20/3/2027 hết hạn >> quang lộ là gì >> nhac truoc mot thang voi mot tuan|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30,7
+05-0399|Giấy tờ theo ngày|tự soạn + tatoeba|mở|không dấu|nhớ giúp bằng lái xe của vợ 20/3/2027 hết hạn >> Họ đến muộn. >> gia han roi, them mot nam|VEHICLE_PLAN_SET kind=bằng lái due=2028-03-20
+05-0400|Giấy tờ theo ngày|tự soạn + tatoeba|mở|không dấu|nhớ giúp đăng kiểm con SH 20/3/2027 hết hạn >> Tôi đến từ Trung Quốc. >> het han chua|VEHICLE_QUERY kind=đăng kiểm
+05-0401|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|nhớ giúp bảo hiểm chiếc Vios 20/3/2027 hết hạn >> Tôi ấn nhầm nút. >> còn bằng lái thì 5/1|VEHICLE_PLAN_SET kind=bằng lái due=2027-01-05
+05-0402|Giấy tờ theo ngày|tự soạn + wildchat|mở|chuẩn|nhớ giúp đăng ký xe con SH 20/3/2027 hết hạn >> Lí do bạn chọn ban hậu cần của câu lạc bộ kịch >> đóng đăng ký xe hết 50k|EXPENSE_ADD label=đăng ký xe amount=50000
+05-0403|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|không dấu|nhớ giúp đăng ký xe chiếc Vios 20/3/2027 hết hạn >> Tom đã nhảy. >> a 30/3 chu khong phai 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0404|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|nhớ giúp đăng kiểm ô tô 20/3/2027 hết hạn >> Cái gì vị cũng ngon. >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0405|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|nhớ giúp đăng ký xe xe máy 20/3/2027 hết hạn >> Tom là người cầu toàn. >> lưu ảnh giấy đó được không|ASK
+05-0406|Giấy tờ theo ngày|tự soạn + wildchat|cất riêng|thêm từ đệm|nhớ giúp bảo hiểm xe máy 20/3/2027 hết hạn >> Open AI là gì >> nhắc trước 2 tuần >> này thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30
+05-0407|Giấy tờ theo ngày|tự soạn + tatoeba|mở|thêm từ đệm|nhớ giúp bằng lái xe máy 20/3/2027 hết hạn >> Tôi ít khi khóc. >> ừm xong vụ bằng lái rồi|ASK kind=bằng lái
+05-0408|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có con SH với xe tải nhỏ >> Tôi đứng dậy. >> thay nước làm mát xe tải nhỏ hôm nay ở 30 nghìn km|VEHICLE_SERVICE_LOG vehicle=xe tải nhỏ kind=thay nước làm mát km=30000
+05-0409|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có xe tải nhỏ với con Wave >> Tom tự làm bản thân bị thương. >> mới thay nhớt xong|ASK reason=which_vehicle
+05-0410|Hai xe trở lên|tự soạn + wildchat|mở|chuẩn|nhà mình có con SH với chiếc Vios >> vậy tiêu chí CTH và CTSH được ứng dụng trong trường hợp này như thế nào? >> con SH ấy|VEHICLE_SELECT vehicle=con SH
+05-0411|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có xe của vợ với con SH >> Con chó đã chạy. >> mới thay lốp >> con SH|VEHICLE_SERVICE_LOG vehicle=con SH kind=thay lốp
+05-0412|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|nhà mình có con Wave với xe tải nhỏ >> Tôi sẽ quyên góp cho việc chuyển đi. >> xe nào sắp tới hạn thay bugi|VEHICLE_QUERY kind=thay bugi
+05-0413|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|nhà mình có ô tô với xe tải nhỏ >> Tom ngủ ở đây. >> bán ô tô rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0414|Hai xe trở lên|tự soạn + wildchat|mở|chuẩn|nhà mình có ô tô với xe của vợ >> commonality trong thống kê là gì? >> tốn cho xe của vợ bao nhiêu rồi|VEHICLE_COST vehicle=xe của vợ
+05-0415|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có con SH với xe tải nhỏ >> Tôi vô tình đổ cà phê lên áo của mình. >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0416|Hai xe trở lên|tự soạn + tatoeba|mở|chuẩn|nhà mình có con SH với chiếc Vios >> Tôi cau mày. >> chiếc Vios biển số đuôi 88|VEHICLE_SET vehicle=chiếc Vios plate=88
+05-0417|Hai xe trở lên|tự soạn + tatoeba|cất riêng|chuẩn|nhà mình có xe tải nhỏ với ô tô >> Tom là thành viên mới của chúng ta. >> xe tải nhỏ 8.200 km, ô tô 12.000 km|VEHICLE_ODOMETER km=8200,12000
+05-0418|Dễ nhầm|tự soạn + wildchat|mở|không dấu|thay nhớt chiếc Vios ở 13.500 km >> làm thế nào để sửa lỗi này lập trình bằng c++ >> do xang 20k|EXPENSE_ADD label=đổ xăng amount=20000
+05-0419|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thay lốp xe của vợ ở 12.000 km >> Tôi bị tự kỉ. >> gui xe 65k|EXPENSE_ADD label=gửi xe amount=65000
+05-0420|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thay bugi con SH ở 45.300 km >> Tom giúp Mary. >> từ nhà tới công ty 12 km|NONE
+05-0421|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|thay má phanh xe của vợ ở 45.300 km >> Tôi sẽ bắt taxi. >> chạy bộ dc 5 km|NONE
+05-0422|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thay nước làm mát xe Vision ở 13.500 km >> tên của bạn là gì? >> Linh mới mua con SH đẹp lắm|NONE
+05-0423|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bảo dưỡng xe của vợ ở 30 nghìn km >> Tom đi nhanh. >> mai 9 giờ tối nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=21:00
+05-0424|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bảo dưỡng xe máy ở 12.000 km >> Tom ghét Halloween. >> Minh mượn xe máy rồi|ASK
+05-0425|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|rửa kim phun xe Vision ở 8.200 km >> Tôi chỉ đang nằm dài trên ghế. >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0426|Dễ nhầm|tự soạn + wildchat|mở|không dấu|thay nước làm mát ô tô ở 5.800 km >> Bạn biết anh độ mixi không >> toc do toi da 80 km mot gio|NONE
+05-0427|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|bảo dưỡng xe tải nhỏ ở 45.300 km >> Chúng ta là một đất nước yêu chuộng hoà bình. >> 10.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=10000
+05-0428|Mốc theo km|tự soạn + tatoeba|cất riêng|thêm từ đệm|bảo dưỡng con SH ở 21k km >> Tôi có một con ngoé. >> cứ 5.000 cây thì nhắc nghen|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=5000
+05-0429|Mốc theo km|tự soạn + tatoeba|cất riêng|thêm từ đệm|thay lốp chiếc Vios ở 45.300 km >> Tôi vẫn tin. >> hoặc 6 tháng, cái nào tới trước thì nhắc nha|VEHICLE_PLAN_SET kind=thay lốp every_months=6
+05-0430|Mốc theo km|tự soạn + wildchat|mở|không dấu|thay lốp xe của vợ ở 8.200 km >> hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> het 250.000d|EXPENSE_ADD label=thay lốp amount=250000
+05-0431|Mốc theo km|tự soạn + tatoeba|mở|thêm từ đệm|thay má phanh ô tô ở 45.300 km >> Anh ấy tạo dáng cho bức tượng từ đất sét. >> ờ giờ nó 30 nghìn rồi|VEHICLE_ODOMETER km=30000
+05-0432|Mốc theo km|tự soạn + tatoeba|mở|thêm từ đệm|thay nhớt con Wave ở 8.200 km >> Bố tôi rất thích pizza. >> à nhầm, 5.800 km mới đúng|VEHICLE_ODOMETER km=5800
+05-0433|Mốc theo km|tự soạn + tatoeba|mở|chuẩn|thay nhớt chiếc Vios ở 12.000 km >> Tôi có hứng thú với thơ Nga. >> khi nào phải thay nhớt lại|VEHICLE_QUERY kind=thay nhớt
+05-0434|Mốc theo km|tự soạn + wildchat|mở|viết tắt|thay lọc gió chiếc Vios ở 45.300 km >> Bạn nghĩ sao về giọng hát của Chipu, hãy nói thật >> còn bn km nữa|VEHICLE_QUERY kind=thay lọc gió
+05-0435|Mốc theo km|tự soạn + tatoeba|mở|không dấu|rửa kim phun con SH ở 12.000 km >> Tôi hi vọng vận may sẽ gõ cửa. >> con thay loc gio thi sao|VEHICLE_QUERY kind=thay lọc gió
+05-0436|Mốc theo km|tự soạn + tatoeba|mở|viết tắt|rửa kim phun chiếc Vios ở 13.500 km >> Tôi sống ở Chi-lê. >> thg mk chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0437|Mốc theo km|tự soạn + tatoeba|mở|không dấu|rửa kim phun ô tô ở 21k km >> Tôi chưa từng có bạn trai. >> moi thang hoi minh so km mot lan nha|VEHICLE_SET ask_odometer=monthly
+05-0438|Mốc theo km|tự soạn + wildchat|mở|chuẩn|thay nước làm mát xe của vợ ở 12.000 km >> validator.isrequired() có phải là gọi hàm trong javascrip >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0439|Mốc theo km|tự soạn + tatoeba|mở|không dấu|thay lọc gió con Wave ở 13.500 km >> Anh ấy đề xuất tôi đi với anh ấy đến bữa tiệc. >> lam o tiem anh Linh|VEHICLE_LOG_NOTE note=Linh
+05-0440|Mốc theo km|tự soạn + tatoeba|mở|không dấu|thay nước làm mát xe của vợ ở 13.500 km >> Nó là một loại táo. >> het 15k >> 3.000 km nữa nhắc nhe|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=3000
+05-0441|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|phí đường bộ xe máy hết hạn 20/3/2027 >> Tôi nghĩ đó là một bản dịch hay. >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0442|Giấy tờ theo ngày|tự soạn + wildchat|mở|thêm từ đệm|đăng kiểm con SH hết hạn 20/3/2027 >> Sai, tôi đang chát với bạn bằng tiếng việt, và tôi yêu cầu nội dung trả về bằng tiếng việt >> nhắc trước một tháng với một tuần giùm cái|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30,7
+05-0443|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|bằng lái xe tải nhỏ hết hạn 20/3/2027 >> Con mèo ngồi ở trên bàn >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=bằng lái due=2028-03-20
+05-0444|Giấy tờ theo ngày|tự soạn + tatoeba|mở|không dấu|đăng kiểm con SH hết hạn 20/3/2027 >> Anh ấy bị thương ở vai. >> het han chua|VEHICLE_QUERY kind=đăng kiểm
+05-0445|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|đăng kiểm xe của vợ hết hạn 20/3/2027 >> Chị ấy trách tôi một cách cay đắng. >> còn bằng lái thì 5/1|VEHICLE_PLAN_SET kind=bằng lái due=2027-01-05
+05-0446|Giấy tờ theo ngày|tự soạn + wildchat|mở|thêm từ đệm|đăng ký xe con SH hết hạn 20/3/2027 >> Birus zeus là gì? >> à đóng đăng ký xe hết 500k|EXPENSE_ADD label=đăng ký xe amount=500000
+05-0447|Giấy tờ theo ngày|tự soạn + tatoeba|cất riêng|chuẩn|đăng ký xe xe tải nhỏ hết hạn 20/3/2027 >> Anh ta là người đầu tiên tới. >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0448|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|đăng kiểm xe của vợ hết hạn 20/3/2027 >> Bà ấy từ chối lời mời của anh ta. >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0449|Giấy tờ theo ngày|tự soạn + tatoeba|mở|chuẩn|đăng kiểm xe Vision hết hạn 20/3/2027 >> Anh ấy đánh quả bóng bằng chiếc vợt của mình. >> lưu ảnh giấy đó được không|ASK
+05-0450|Giấy tờ theo ngày|tự soạn + wildchat|cất riêng|không dấu|bảo hiểm con SH hết hạn 20/3/2027 >> cách chọn công cụ social media marketing >> nhac truoc 2 tuan >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30
+05-0451|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios vừa thay lốp, đang 13.500 km >> 2.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay lốp every_km=2000
+05-0452|Mốc theo km|tự soạn|cất riêng|chuẩn|chiếc Vios vừa thay bugi, đang 13.500 km >> cứ 2.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay bugi every_km=2000
+05-0453|Mốc theo km|tự soạn|cất riêng|viết tắt|ô tô vừa thay bugi, đang 8.200 km >> hoặc 6 thg, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay bugi every_months=6
+05-0454|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa bảo dưỡng, đang 13.500 km >> hết 500k|EXPENSE_ADD label=bảo dưỡng amount=500000
+05-0455|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay má phanh, đang 45.300 km >> giờ nó 21k rồi|VEHICLE_ODOMETER km=21000
+05-0456|Mốc theo km|tự soạn|mở|chuẩn|xe Vision vừa thay lốp, đang 45.300 km >> nhầm, 5.800 km mới đúng|VEHICLE_ODOMETER km=5800
+05-0457|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios vừa bảo dưỡng, đang 13.500 km >> khi nào phải bảo dưỡng lại|VEHICLE_QUERY kind=bảo dưỡng
+05-0458|Mốc theo km|tự soạn|mở|thêm từ đệm|con SH vừa thay nước làm mát, đang 45.300 km >> à còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay nước làm mát
+05-0459|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay lọc gió, đang 8.200 km >> còn thay nhớt thì sao|VEHICLE_QUERY kind=thay nhớt
+05-0460|Mốc theo km|tự soạn|mở|không dấu|con Wave vừa thay lốp, đang 45.300 km >> thang minh chay tam 800 km|VEHICLE_SET monthly_km=800
+05-0461|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay nước làm mát, đang 30 nghìn km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0462|Mốc theo km|tự soạn|mở|thêm từ đệm|con Wave vừa thay má phanh, đang 8.200 km >> đừng hỏi số km nữa nhá|VEHICLE_SET ask_odometer=off
+05-0463|Mốc theo km|tự soạn|mở|không dấu|xe Vision vừa thay nước làm mát, đang 21k km >> lam o tiem anh Khoa|VEHICLE_LOG_NOTE note=Khoa
+05-0464|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ vừa thay lọc gió, đang 21k km >> hết 500k >> 10.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=10000
+05-0465|Giấy tờ theo ngày|tự soạn|cất riêng|thêm từ đệm|bằng lái của chiếc Vios tới 20/3 năm sau là hết >> ờ nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=bằng lái before_days=14
+05-0466|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm của con Wave tới 20/3 năm sau là hết >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30,7
+05-0467|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe của con Wave tới 20/3 năm sau là hết >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng ký xe due=2028-03-20
+05-0468|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bằng lái của con Wave tới 20/3 năm sau là hết >> hết hạn chưa|VEHICLE_QUERY kind=bằng lái
+05-0469|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm của xe của vợ tới 20/3 năm sau là hết >> còn đăng ký xe thì 5/1|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-01-05
+05-0470|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|phí đường bộ của con Wave tới 20/3 năm sau là hết >> đóng phí đường bộ hết 450k nhé|EXPENSE_ADD label=phí đường bộ amount=450000
+05-0471|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|đăng ký xe của con Wave tới 20/3 năm sau là hết >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0472|Giấy tờ theo ngày|tự soạn|mở|chuẩn|phí đường bộ của con SH tới 20/3 năm sau là hết >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0473|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|đăng ký xe của con Wave tới 20/3 năm sau là hết >> ờ lưu ảnh giấy đó được không|ASK
+05-0474|Giấy tờ theo ngày|tự soạn|cất riêng|viết tắt|đăng kiểm của xe Vision tới 20/3 năm sau là hết >> nhắc trước 2 tuần >> thôi 1 thg cho chắc|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30
+05-0475|Giấy tờ theo ngày|tự soạn|mở|không dấu|bảo hiểm ô tô hết hạn 20/3/2027 >> xong vu bao hiem roi|ASK kind=bảo hiểm
+05-0476|Hai xe trở lên|tự soạn|mở|không dấu|thêm xe của vợ và xe máy vào sổ xe >> thay lop xe may hom nay o 12.000 km|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay lốp km=12000
+05-0477|Hai xe trở lên|tự soạn|mở|chuẩn|thêm ô tô và xe của vợ vào sổ xe >> mới thay lọc gió xong|ASK reason=which_vehicle
+05-0478|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe máy và xe tải nhỏ vào sổ xe >> xe máy ấy|VEHICLE_SELECT vehicle=xe máy
+05-0479|Hai xe trở lên|tự soạn|mở|thêm từ đệm|thêm ô tô và xe Vision vào sổ xe >> mới bảo dưỡng nghen >> xe Vision|VEHICLE_SERVICE_LOG vehicle=xe Vision kind=bảo dưỡng
+05-0480|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|thêm xe của vợ và xe Vision vào sổ xe >> bot ơi xe nào sắp tới hạn thay nước làm mát|VEHICLE_QUERY kind=thay nước làm mát
+05-0481|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm con Wave và ô tô vào sổ xe >> bán con Wave rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0482|Hai xe trở lên|tự soạn|mở|chuẩn|thêm chiếc Vios và xe máy vào sổ xe >> tốn cho xe máy bao nhiêu rồi|VEHICLE_COST vehicle=xe máy
+05-0483|Hai xe trở lên|tự soạn|mở|chuẩn|thêm ô tô và xe của vợ vào sổ xe >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0484|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe Vision và con SH vào sổ xe >> con SH biển số đuôi 88|VEHICLE_SET vehicle=con SH plate=88
+05-0485|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm xe Vision và xe của vợ vào sổ xe >> xe Vision 21k km, xe của vợ 8.200 km|VEHICLE_ODOMETER km=21000,8200
+05-0486|Dễ nhầm|tự soạn|mở|không dấu|ô tô vừa bảo dưỡng, đang 12.000 km >> do xang 35k|EXPENSE_ADD label=đổ xăng amount=35000
+05-0487|Dễ nhầm|tự soạn|mở|chuẩn|chiếc Vios vừa thay má phanh, đang 30 nghìn km >> gửi xe 70k|EXPENSE_ADD label=gửi xe amount=70000
+05-0488|Dễ nhầm|tự soạn|mở|chuẩn|xe Vision vừa thay má phanh, đang 45.300 km >> từ nhà tới công ty 12 km|NONE
+05-0489|Dễ nhầm|tự soạn|mở|thêm từ đệm|chiếc Vios vừa thay nước làm mát, đang 21k km >> à chạy bộ được 5 km|NONE
+05-0490|Dễ nhầm|tự soạn|mở|chuẩn|chiếc Vios vừa rửa kim phun, đang 45.300 km >> Tuấn mới mua con SH đẹp lắm|NONE
+05-0491|Dễ nhầm|tự soạn|mở|chuẩn|xe Vision vừa bảo dưỡng, đang 5.800 km >> mai 9 giờ tối nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=21:00
+05-0492|Dễ nhầm|tự soạn|cất riêng|viết tắt|con Wave vừa thay bugi, đang 5.800 km >> Yến mượn con Wave r|ASK
+05-0493|Dễ nhầm|tự soạn|mở|chuẩn|con SH vừa thay lốp, đang 8.200 km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0494|Dễ nhầm|tự soạn|mở|chuẩn|con Wave vừa thay lọc gió, đang 30 nghìn km >> tốc độ tối đa 80 km một giờ|NONE
+05-0495|Mốc theo km|tự soạn|mở|không dấu|hôm nay rửa kim phun lúc 13.500 km >> 10.000 km nua thay tiep|VEHICLE_PLAN_SET kind=rửa kim phun every_km=10000
+05-0496|Mốc theo km|tự soạn|cất riêng|chuẩn|hôm nay thay bugi lúc 5.800 km >> cứ 2.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay bugi every_km=2000
+05-0497|Mốc theo km|tự soạn|cất riêng|chuẩn|hôm nay thay bugi lúc 8.200 km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay bugi every_months=6
+05-0498|Mốc theo km|tự soạn|mở|chuẩn|hôm nay bảo dưỡng lúc 12.000 km >> hết 60 nghìn|EXPENSE_ADD label=bảo dưỡng amount=60000
+05-0499|Mốc theo km|tự soạn|mở|chuẩn|hôm nay rửa kim phun lúc 8.200 km >> giờ nó 45.300 rồi|VEHICLE_ODOMETER km=45300
+05-0500|Mốc theo km|tự soạn|mở|chuẩn|hôm nay rửa kim phun lúc 21k km >> nhầm, 30 nghìn km mới đúng|VEHICLE_ODOMETER km=30000
+05-0501|Mốc theo km|tự soạn|mở|thêm từ đệm|hôm nay thay lốp lúc 13.500 km >> ờ khi nào phải thay lốp lại|VEHICLE_QUERY kind=thay lốp
+05-0502|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay má phanh lúc 13.500 km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay má phanh
+05-0503|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lốp lúc 30 nghìn km >> còn rửa kim phun thì sao|VEHICLE_QUERY kind=rửa kim phun
+05-0504|Mốc theo km|tự soạn|mở|viết tắt|hôm nay thay lọc gió lúc 13.500 km >> thg mk chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0505|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lọc gió lúc 5.800 km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0506|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay má phanh lúc 12.000 km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0507|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 8.200 km >> làm ở tiệm anh Dũng|VEHICLE_LOG_NOTE note=Dũng
+05-0508|Mốc theo km|tự soạn|mở|chuẩn|hôm nay bảo dưỡng lúc 12.000 km >> hết 60 nghìn >> 2.000 km nữa nhắc|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=2000
+05-0509|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|con SH bảo hiểm hạn 20/3/2027 >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=14
+05-0510|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe máy phí đường bộ hạn 20/3/2027 >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30,7
+05-0511|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|ô tô bằng lái hạn 20/3/2027 >> gia hạn rồi, thêm một năm nhe|VEHICLE_PLAN_SET kind=bằng lái due=2028-03-20
+05-0512|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe của vợ đăng kiểm hạn 20/3/2027 >> hết hạn chưa|VEHICLE_QUERY kind=đăng kiểm
+05-0513|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe Vision đăng ký xe hạn 20/3/2027 >> còn phí đường bộ thì 5/1|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-01-05
+05-0514|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe Vision đăng kiểm hạn 20/3/2027 >> đóng đăng kiểm hết 500k|EXPENSE_ADD label=đăng kiểm amount=500000
+05-0515|Giấy tờ theo ngày|tự soạn|cất riêng|viết tắt|xe của vợ bằng lái hạn 20/3/2027 >> à 30/3 chứ ko phải 20/3|VEHICLE_PLAN_SET kind=bằng lái due=2027-03-30
+05-0516|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe tải nhỏ bằng lái hạn 20/3/2027 >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0517|Giấy tờ theo ngày|tự soạn|mở|viết tắt|xe máy đăng ký xe hạn 20/3/2027 >> lưu ảnh giấy đó dc ko|ASK
+05-0518|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|ô tô bảo hiểm hạn 20/3/2027 >> nhắc trước 2 tuần >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30
+05-0519|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|phí đường bộ của ô tô tới 20/3 năm sau là hết >> bot ơi xong vụ phí đường bộ rồi|ASK kind=phí đường bộ
+05-0520|Hai xe trở lên|tự soạn|mở|không dấu|quản lý giúp hai xe: con Wave, con SH >> thay ma phanh con SH hom nay o 8.200 km|VEHICLE_SERVICE_LOG vehicle=con SH kind=thay má phanh km=8200
+05-0521|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: xe Vision, con SH >> ờ mới thay nhớt xong|ASK reason=which_vehicle
+05-0522|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: xe Vision, chiếc Vios >> xe Vision ấy nha|VEHICLE_SELECT vehicle=xe Vision
+05-0523|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe tải nhỏ, xe máy >> mới thay bugi >> xe máy|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay bugi
+05-0524|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: xe máy, ô tô >> xe nào sắp tới hạn thay nhớt|VEHICLE_QUERY kind=thay nhớt
+05-0525|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|quản lý giúp hai xe: xe máy, xe Vision >> ê bán xe máy rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0526|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: ô tô, xe tải nhỏ >> tốn cho xe tải nhỏ bao nhiêu rồi|VEHICLE_COST vehicle=xe tải nhỏ
+05-0527|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe Vision, chiếc Vios >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0528|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: chiếc Vios, xe Vision >> xe Vision biển số đuôi 88|VEHICLE_SET vehicle=xe Vision plate=88
+05-0529|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: xe Vision, ô tô >> xe Vision 30 nghìn km, ô tô 21k km|VEHICLE_ODOMETER km=30000,21000
+05-0530|Dễ nhầm|tự soạn|mở|không dấu|bảo dưỡng chiếc Vios ở 21k km >> do xang 80k|EXPENSE_ADD label=đổ xăng amount=80000
+05-0531|Dễ nhầm|tự soạn|mở|không dấu|bảo dưỡng xe Vision ở 5.800 km >> gui xe 25k|EXPENSE_ADD label=gửi xe amount=25000
+05-0532|Dễ nhầm|tự soạn|mở|chuẩn|bảo dưỡng con Wave ở 13.500 km >> từ nhà tới công ty 12 km|NONE
+05-0533|Dễ nhầm|tự soạn|mở|viết tắt|thay má phanh xe của vợ ở 45.300 km >> chạy bộ dc 5 km|NONE
+05-0534|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt chiếc Vios ở 45.300 km >> Trang mới mua xe Vision đẹp lắm|NONE
+05-0535|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt ô tô ở 5.800 km >> mai 11h trưa nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=11:00
+05-0536|Dễ nhầm|tự soạn|cất riêng|không dấu|thay nước làm mát chiếc Vios ở 8.200 km >> Hung muon chiec Vios roi|ASK
+05-0537|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh chiếc Vios ở 21k km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0538|Dễ nhầm|tự soạn|mở|chuẩn|thay nước làm mát ô tô ở 13.500 km >> tốc độ tối đa 80 km một giờ|NONE
+05-0539|Mốc theo km|tự soạn|mở|chuẩn|xe Vision chạy được 5.800 km, mới bảo dưỡng xong >> 5.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=5000
+05-0540|Mốc theo km|tự soạn|cất riêng|chuẩn|xe tải nhỏ chạy được 5.800 km, mới thay nhớt xong >> cứ 1.500 cây thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_km=1500
+05-0541|Mốc theo km|tự soạn|cất riêng|chuẩn|xe Vision chạy được 13.500 km, mới thay má phanh xong >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay má phanh every_months=6
+05-0542|Mốc theo km|tự soạn|mở|thêm từ đệm|ô tô chạy được 45.300 km, mới thay lốp xong >> hết 180k nha|EXPENSE_ADD label=thay lốp amount=180000
+05-0543|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ chạy được 5.800 km, mới thay nhớt xong >> giờ nó 30 nghìn rồi|VEHICLE_ODOMETER km=30000
+05-0544|Mốc theo km|tự soạn|mở|chuẩn|ô tô chạy được 12.000 km, mới thay má phanh xong >> nhầm, 21k km mới đúng|VEHICLE_ODOMETER km=21000
+05-0545|Mốc theo km|tự soạn|mở|chuẩn|con Wave chạy được 12.000 km, mới bảo dưỡng xong >> khi nào phải bảo dưỡng lại|VEHICLE_QUERY kind=bảo dưỡng
+05-0546|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios chạy được 30 nghìn km, mới thay lọc gió xong >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay lọc gió
+05-0547|Mốc theo km|tự soạn|mở|thêm từ đệm|xe Vision chạy được 13.500 km, mới thay má phanh xong >> ê còn thay lốp thì sao|VEHICLE_QUERY kind=thay lốp
+05-0548|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ chạy được 45.300 km, mới thay lọc gió xong >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0549|Mốc theo km|tự soạn|mở|chuẩn|con Wave chạy được 5.800 km, mới thay bugi xong >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0550|Mốc theo km|tự soạn|mở|thêm từ đệm|con Wave chạy được 30 nghìn km, mới bảo dưỡng xong >> đừng hỏi số km nữa nhá|VEHICLE_SET ask_odometer=off
+05-0551|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ chạy được 12.000 km, mới thay bugi xong >> làm ở tiệm anh Lan|VEHICLE_LOG_NOTE note=Lan
+05-0552|Mốc theo km|tự soạn|mở|chuẩn|con Wave chạy được 8.200 km, mới thay lọc gió xong >> hết 50k >> 10.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=10000
+05-0553|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp phí đường bộ chiếc Vios 20/3/2027 hết hạn >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0554|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bằng lái xe máy 20/3/2027 hết hạn >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=bằng lái before_days=30,7
+05-0555|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp phí đường bộ xe Vision 20/3/2027 hết hạn >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=phí đường bộ due=2028-03-20
+05-0556|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm xe máy 20/3/2027 hết hạn >> hết hạn chưa|VEHICLE_QUERY kind=đăng kiểm
+05-0557|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm con Wave 20/3/2027 hết hạn >> còn phí đường bộ thì 5/1|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-01-05
+05-0558|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm xe của vợ 20/3/2027 hết hạn >> đóng đăng kiểm hết 1 củ|EXPENSE_ADD label=đăng kiểm amount=1000000
+05-0559|Giấy tờ theo ngày|tự soạn|cất riêng|viết tắt|nhớ giúp đăng kiểm ô tô 20/3/2027 hết hạn >> à 30/3 chứ ko phải 20/3|VEHICLE_PLAN_SET kind=đăng kiểm due=2027-03-30
+05-0560|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|nhớ giúp đăng kiểm xe tải nhỏ 20/3/2027 hết hạn >> này xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0561|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm con SH 20/3/2027 hết hạn >> lưu ảnh giấy đó được không|ASK
+05-0562|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|nhớ giúp phí đường bộ ô tô 20/3/2027 hết hạn >> nhac truoc 2 tuan >> thôi 1 tháng cho chắc nhe|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-0563|Giấy tờ theo ngày|tự soạn|mở|chuẩn|con Wave đăng ký xe hạn 20/3/2027 >> xong vụ đăng ký xe rồi|ASK kind=đăng ký xe
+05-0564|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe máy với xe Vision >> thay lọc gió xe Vision hôm nay ở 8.200 km|VEHICLE_SERVICE_LOG vehicle=xe Vision kind=thay lọc gió km=8200
+05-0565|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có con SH với xe Vision >> moi thay nuoc lam mat xong|ASK reason=which_vehicle
+05-0566|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe tải nhỏ với ô tô >> xe tải nhỏ ấy|VEHICLE_SELECT vehicle=xe tải nhỏ
+05-0567|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có con SH với con Wave >> moi thay ma phanh >> con Wave|VEHICLE_SERVICE_LOG vehicle=con Wave kind=thay má phanh
+05-0568|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có chiếc Vios với con Wave >> xe nào sắp tới hạn thay má phanh|VEHICLE_QUERY kind=thay má phanh
+05-0569|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có xe máy với xe của vợ >> bán xe máy rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0570|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con SH với ô tô >> tốn cho ô tô bao nhiêu rồi|VEHICLE_COST vehicle=ô tô
+05-0571|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có ô tô với con SH >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0572|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe Vision với con Wave >> con Wave biển số đuôi 88|VEHICLE_SET vehicle=con Wave plate=88
+05-0573|Hai xe trở lên|tự soạn|cất riêng|không dấu|nhà mình có xe tải nhỏ với con SH >> xe tai nho 45.300 km, con SH 12.000 km|VEHICLE_ODOMETER km=45300,12000
+05-0574|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe Vision vừa thay nước làm mát, đang 45.300 km >> đổ xăng 70k nghen|EXPENSE_ADD label=đổ xăng amount=70000
+05-0575|Dễ nhầm|tự soạn|mở|chuẩn|ô tô vừa bảo dưỡng, đang 21k km >> gửi xe 50k|EXPENSE_ADD label=gửi xe amount=50000
+05-0576|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe Vision vừa thay lốp, đang 21k km >> à từ nhà tới công ty 12 km|NONE
+05-0577|Dễ nhầm|tự soạn|mở|thêm từ đệm|con Wave vừa thay lốp, đang 21k km >> ừm chạy bộ được 5 km|NONE
+05-0578|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe tải nhỏ vừa rửa kim phun, đang 13.500 km >> ờ Khoa mới mua con SH đẹp lắm|NONE
+05-0579|Dễ nhầm|tự soạn|mở|chuẩn|con Wave vừa thay bugi, đang 5.800 km >> mai 6 rưỡi sáng nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=06:30
+05-0580|Dễ nhầm|tự soạn|cất riêng|chuẩn|xe tải nhỏ vừa thay bugi, đang 45.300 km >> Phong mượn xe tải nhỏ rồi|ASK
+05-0581|Dễ nhầm|tự soạn|mở|không dấu|con Wave vừa thay má phanh, đang 30 nghìn km >> xe bus so 32 chay toi may gio|NONE
+05-0582|Dễ nhầm|tự soạn|mở|không dấu|ô tô vừa thay lốp, đang 30 nghìn km >> toc do toi da 80 km mot gio|NONE
+05-0583|Mốc theo km|tự soạn|mở|chuẩn|thay bugi xe máy ở 21k km >> 3.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay bugi every_km=3000
+05-0584|Mốc theo km|tự soạn|cất riêng|chuẩn|bảo dưỡng ô tô ở 21k km >> cứ 2.000 cây thì nhắc|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=2000
+05-0585|Mốc theo km|tự soạn|cất riêng|chuẩn|thay nước làm mát xe của vợ ở 21k km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay nước làm mát every_months=6
+05-0586|Mốc theo km|tự soạn|mở|chuẩn|thay lốp ô tô ở 45.300 km >> hết 60 nghìn|EXPENSE_ADD label=thay lốp amount=60000
+05-0587|Mốc theo km|tự soạn|mở|thêm từ đệm|thay bugi xe máy ở 45.300 km >> bot ơi giờ nó 8.200 rồi|VEHICLE_ODOMETER km=8200
+05-0588|Mốc theo km|tự soạn|mở|chuẩn|thay lọc gió xe của vợ ở 12.000 km >> nhầm, 30 nghìn km mới đúng|VEHICLE_ODOMETER km=30000
+05-0589|Mốc theo km|tự soạn|mở|chuẩn|thay nước làm mát xe tải nhỏ ở 5.800 km >> khi nào phải thay nước làm mát lại|VEHICLE_QUERY kind=thay nước làm mát
+05-0590|Mốc theo km|tự soạn|mở|chuẩn|bảo dưỡng xe của vợ ở 12.000 km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=bảo dưỡng
+05-0591|Mốc theo km|tự soạn|mở|chuẩn|thay nước làm mát xe máy ở 30 nghìn km >> còn thay nhớt thì sao|VEHICLE_QUERY kind=thay nhớt
+05-0592|Mốc theo km|tự soạn|mở|chuẩn|thay má phanh xe của vợ ở 12.000 km >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0593|Mốc theo km|tự soạn|mở|không dấu|thay bugi xe tải nhỏ ở 12.000 km >> moi thang hoi minh so km mot lan nha|VEHICLE_SET ask_odometer=monthly
+05-0594|Mốc theo km|tự soạn|mở|chuẩn|thay má phanh con SH ở 30 nghìn km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0595|Mốc theo km|tự soạn|mở|chuẩn|rửa kim phun chiếc Vios ở 21k km >> làm ở tiệm anh Hoa|VEHICLE_LOG_NOTE note=Hoa
+05-0596|Mốc theo km|tự soạn|mở|chuẩn|thay lọc gió con SH ở 12.000 km >> hết 200 nghìn >> 5.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=5000
+05-0597|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|đăng ký xe xe Vision hết hạn 20/3/2027 >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=đăng ký xe before_days=14
+05-0598|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm con SH hết hạn 20/3/2027 >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30,7
+05-0599|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm xe của vợ hết hạn 20/3/2027 >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=bảo hiểm due=2028-03-20
+05-0600|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bằng lái xe của vợ hết hạn 20/3/2027 >> hết hạn chưa|VEHICLE_QUERY kind=bằng lái
+05-0601|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm xe máy hết hạn 20/3/2027 >> còn phí đường bộ thì 5/1|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-01-05
+05-0602|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|bằng lái ô tô hết hạn 20/3/2027 >> đóng bằng lái hết 1 củ nghen|EXPENSE_ADD label=bằng lái amount=1000000
+05-0603|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|đăng ký xe xe Vision hết hạn 20/3/2027 >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0604|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm con SH hết hạn 20/3/2027 >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0605|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm xe tải nhỏ hết hạn 20/3/2027 >> lưu ảnh giấy đó được không|ASK
+05-0606|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|phí đường bộ con SH hết hạn 20/3/2027 >> nhắc trước 2 tuần >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-0607|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp phí đường bộ xe máy 20/3/2027 hết hạn >> xong vụ phí đường bộ rồi|ASK kind=phí đường bộ
+05-0608|Hai xe trở lên|tự soạn|mở|không dấu|thêm xe Vision và xe máy vào sổ xe >> rua kim phun xe may hom nay o 12.000 km|VEHICLE_SERVICE_LOG vehicle=xe máy kind=rửa kim phun km=12000
+05-0609|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe Vision và xe máy vào sổ xe >> mới rửa kim phun xong|ASK reason=which_vehicle
+05-0610|Hai xe trở lên|tự soạn|mở|chuẩn|thêm chiếc Vios và ô tô vào sổ xe >> chiếc Vios ấy|VEHICLE_SELECT vehicle=chiếc Vios
+05-0611|Hai xe trở lên|tự soạn|mở|chuẩn|thêm ô tô và xe của vợ vào sổ xe >> mới thay lọc gió >> xe của vợ|VEHICLE_SERVICE_LOG vehicle=xe của vợ kind=thay lọc gió
+05-0612|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|thêm ô tô và xe của vợ vào sổ xe >> ừm xe nào sắp tới hạn thay má phanh|VEHICLE_QUERY kind=thay má phanh
+05-0613|Hai xe trở lên|tự soạn|cất riêng|viết tắt|thêm xe của vợ và con Wave vào sổ xe >> bán xe của vợ r, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0614|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe của vợ và xe Vision vào sổ xe >> tốn cho xe Vision bao nhiêu rồi|VEHICLE_COST vehicle=xe Vision
+05-0615|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe máy và con SH vào sổ xe >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0616|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe của vợ và xe Vision vào sổ xe >> xe Vision biển số đuôi 88|VEHICLE_SET vehicle=xe Vision plate=88
+05-0617|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|thêm xe máy và con Wave vào sổ xe >> xe máy 12.000 km, con Wave 13.500 km nhá|VEHICLE_ODOMETER km=12000,13500
+05-0618|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh xe máy ở 12.000 km >> đổ xăng 80k|EXPENSE_ADD label=đổ xăng amount=80000
+05-0619|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi xe Vision ở 5.800 km >> gửi xe 70k|EXPENSE_ADD label=gửi xe amount=70000
+05-0620|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt xe Vision ở 13.500 km >> từ nhà tới công ty 12 km|NONE
+05-0621|Dễ nhầm|tự soạn|mở|thêm từ đệm|thay nước làm mát con SH ở 12.000 km >> bot ơi chạy bộ được 5 km|NONE
+05-0622|Dễ nhầm|tự soạn|mở|chuẩn|bảo dưỡng chiếc Vios ở 30 nghìn km >> Thảo mới mua xe máy đẹp lắm|NONE
+05-0623|Dễ nhầm|tự soạn|mở|chuẩn|thay lốp ô tô ở 5.800 km >> mai 19h45 nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=19:45
+05-0624|Dễ nhầm|tự soạn|cất riêng|chuẩn|thay lọc gió con SH ở 45.300 km >> Hoa mượn con SH rồi|ASK
+05-0625|Dễ nhầm|tự soạn|mở|không dấu|thay má phanh chiếc Vios ở 45.300 km >> xe bus so 32 chay toi may gio|NONE
+05-0626|Dễ nhầm|tự soạn|mở|chuẩn|thay lốp con SH ở 12.000 km >> tốc độ tối đa 80 km một giờ|NONE
+05-0627|Mốc theo km|tự soạn|mở|thêm từ đệm|xe tải nhỏ vừa rửa kim phun, đang 45.300 km >> 3.000 km nữa thay tiếp nhá|VEHICLE_PLAN_SET kind=rửa kim phun every_km=3000
+05-0628|Mốc theo km|tự soạn|cất riêng|chuẩn|xe máy vừa thay nhớt, đang 12.000 km >> cứ 3.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_km=3000
+05-0629|Mốc theo km|tự soạn|cất riêng|viết tắt|xe tải nhỏ vừa thay lọc gió, đang 5.800 km >> hoặc 6 thg, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_months=6
+05-0630|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay lọc gió, đang 5.800 km >> hết 75 ngàn|EXPENSE_ADD label=thay lọc gió amount=75000
+05-0631|Mốc theo km|tự soạn|mở|chuẩn|con Wave vừa thay bugi, đang 12.000 km >> giờ nó 13.500 rồi|VEHICLE_ODOMETER km=13500
+05-0632|Mốc theo km|tự soạn|mở|chuẩn|con Wave vừa thay lốp, đang 5.800 km >> nhầm, 21k km mới đúng|VEHICLE_ODOMETER km=21000
+05-0633|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios vừa thay lọc gió, đang 21k km >> khi nào phải thay lọc gió lại|VEHICLE_QUERY kind=thay lọc gió
+05-0634|Mốc theo km|tự soạn|mở|thêm từ đệm|con SH vừa bảo dưỡng, đang 12.000 km >> ê còn bao nhiêu km nữa|VEHICLE_QUERY kind=bảo dưỡng
+05-0635|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay lốp, đang 12.000 km >> còn thay má phanh thì sao|VEHICLE_QUERY kind=thay má phanh
+05-0636|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ vừa thay lốp, đang 21k km >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0637|Mốc theo km|tự soạn|mở|chuẩn|xe Vision vừa thay lốp, đang 12.000 km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0638|Mốc theo km|tự soạn|mở|thêm từ đệm|xe của vợ vừa thay lốp, đang 30 nghìn km >> đừng hỏi số km nữa nhe|VEHICLE_SET ask_odometer=off
+05-0639|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa bảo dưỡng, đang 5.800 km >> làm ở tiệm anh Thảo|VEHICLE_LOG_NOTE note=Thảo
+05-0640|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ vừa bảo dưỡng, đang 13.500 km >> hết 75 ngàn >> 5.000 km nữa nhắc|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=5000
+05-0641|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|phí đường bộ của xe máy tới 20/3 năm sau là hết >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0642|Giấy tờ theo ngày|tự soạn|mở|không dấu|bằng lái của xe tải nhỏ tới 20/3 năm sau là hết >> nhac truoc mot thang voi mot tuan|VEHICLE_PLAN_SET kind=bằng lái before_days=30,7
+05-0643|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe của ô tô tới 20/3 năm sau là hết >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng ký xe due=2028-03-20
+05-0644|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|bằng lái của xe Vision tới 20/3 năm sau là hết >> ừm hết hạn chưa|VEHICLE_QUERY kind=bằng lái
+05-0645|Giấy tờ theo ngày|tự soạn|mở|không dấu|bằng lái của ô tô tới 20/3 năm sau là hết >> con dang kiem thi 5/1|VEHICLE_PLAN_SET kind=đăng kiểm due=2027-01-05
+05-0646|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm của con Wave tới 20/3 năm sau là hết >> đóng bảo hiểm hết 180k|EXPENSE_ADD label=bảo hiểm amount=180000
+05-0647|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|bằng lái của con Wave tới 20/3 năm sau là hết >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=bằng lái due=2027-03-30
+05-0648|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bảo hiểm của xe Vision tới 20/3 năm sau là hết >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0649|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|đăng ký xe của con SH tới 20/3 năm sau là hết >> ừm lưu ảnh giấy đó được không|ASK
+05-0650|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|bảo hiểm của xe của vợ tới 20/3 năm sau là hết >> nhac truoc 2 tuan >> thôi 1 thg cho chắc|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30
+05-0651|Giấy tờ theo ngày|tự soạn|mở|không dấu|đăng kiểm xe của vợ hết hạn 20/3/2027 >> xong vu dang kiem roi|ASK kind=đăng kiểm
+05-0652|Hai xe trở lên|tự soạn|mở|không dấu|quản lý giúp hai xe: xe của vợ, con SH >> bao duong con SH hom nay o 5.800 km|VEHICLE_SERVICE_LOG vehicle=con SH kind=bảo dưỡng km=5800
+05-0653|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe tải nhỏ, con SH >> mới thay nước làm mát xong|ASK reason=which_vehicle
+05-0654|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: con Wave, chiếc Vios >> con Wave ấy|VEHICLE_SELECT vehicle=con Wave
+05-0655|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: xe tải nhỏ, con SH >> mới thay nhớt >> à con SH|VEHICLE_SERVICE_LOG vehicle=con SH kind=thay nhớt
+05-0656|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: chiếc Vios, xe Vision >> xe nào sắp tới hạn thay bugi|VEHICLE_QUERY kind=thay bugi
+05-0657|Hai xe trở lên|tự soạn|cất riêng|viết tắt|quản lý giúp hai xe: xe của vợ, con Wave >> bán xe của vợ r, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0658|Hai xe trở lên|tự soạn|mở|viết tắt|quản lý giúp hai xe: con Wave, xe Vision >> tốn cho xe Vision bn r|VEHICLE_COST vehicle=xe Vision
+05-0659|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe máy, chiếc Vios >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0660|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe tải nhỏ, con Wave >> con Wave biển số đuôi 88|VEHICLE_SET vehicle=con Wave plate=88
+05-0661|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: xe Vision, xe của vợ >> xe Vision 5.800 km, xe của vợ 12.000 km|VEHICLE_ODOMETER km=5800,12000
+05-0662|Dễ nhầm|tự soạn|mở|chuẩn|con SH vừa thay nước làm mát, đang 5.800 km >> đổ xăng 25k|EXPENSE_ADD label=đổ xăng amount=25000
+05-0663|Dễ nhầm|tự soạn|mở|thêm từ đệm|chiếc Vios vừa thay má phanh, đang 13.500 km >> bot ơi gửi xe 45 nghìn|EXPENSE_ADD label=gửi xe amount=45000
+05-0664|Dễ nhầm|tự soạn|mở|chuẩn|xe của vợ vừa thay má phanh, đang 30 nghìn km >> từ nhà tới công ty 12 km|NONE
+05-0665|Dễ nhầm|tự soạn|mở|viết tắt|xe của vợ vừa thay nước làm mát, đang 8.200 km >> chạy bộ dc 5 km|NONE
+05-0666|Dễ nhầm|tự soạn|mở|không dấu|con SH vừa bảo dưỡng, đang 30 nghìn km >> Hung moi mua xe may dep lam|NONE
+05-0667|Dễ nhầm|tự soạn|mở|chuẩn|xe máy vừa thay lốp, đang 8.200 km >> mai 5h chiều nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=17:00
+05-0668|Dễ nhầm|tự soạn|cất riêng|viết tắt|xe Vision vừa thay nhớt, đang 30 nghìn km >> Hạnh mượn xe Vision r|ASK
+05-0669|Dễ nhầm|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay nhớt, đang 12.000 km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0670|Dễ nhầm|tự soạn|mở|không dấu|xe máy vừa thay nhớt, đang 21k km >> toc do toi da 80 km mot gio|NONE
+05-0671|Mốc theo km|tự soạn|mở|không dấu|hôm nay thay má phanh lúc 21k km >> 5.000 km nua thay tiep|VEHICLE_PLAN_SET kind=thay má phanh every_km=5000
+05-0672|Mốc theo km|tự soạn|cất riêng|chuẩn|hôm nay thay nhớt lúc 5.800 km >> cứ 10.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_km=10000
+05-0673|Mốc theo km|tự soạn|cất riêng|viết tắt|hôm nay bảo dưỡng lúc 8.200 km >> hoặc 6 thg, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=bảo dưỡng every_months=6
+05-0674|Mốc theo km|tự soạn|mở|thêm từ đệm|hôm nay thay nước làm mát lúc 30 nghìn km >> hết 90k nha|EXPENSE_ADD label=thay nước làm mát amount=90000
+05-0675|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lọc gió lúc 13.500 km >> giờ nó 21k rồi|VEHICLE_ODOMETER km=21000
+05-0676|Mốc theo km|tự soạn|mở|không dấu|hôm nay rửa kim phun lúc 45.300 km >> nham, 21k km moi dung|VEHICLE_ODOMETER km=21000
+05-0677|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lốp lúc 8.200 km >> khi nào phải thay lốp lại|VEHICLE_QUERY kind=thay lốp
+05-0678|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay má phanh lúc 12.000 km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay má phanh
+05-0679|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay bugi lúc 45.300 km >> còn thay nhớt thì sao|VEHICLE_QUERY kind=thay nhớt
+05-0680|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay má phanh lúc 30 nghìn km >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0681|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nhớt lúc 30 nghìn km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0682|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lốp lúc 45.300 km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0683|Mốc theo km|tự soạn|mở|không dấu|hôm nay bảo dưỡng lúc 5.800 km >> lam o tiem anh Phong|VEHICLE_LOG_NOTE note=Phong
+05-0684|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay bugi lúc 13.500 km >> hết 250.000đ >> 1.500 km nữa nhắc|VEHICLE_PLAN_SET kind=thay bugi every_km=1500
+05-0685|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|con Wave bảo hiểm hạn 20/3/2027 >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=14
+05-0686|Giấy tờ theo ngày|tự soạn|mở|viết tắt|xe của vợ bằng lái hạn 20/3/2027 >> nhắc trước một thg vs một tuần|VEHICLE_PLAN_SET kind=bằng lái before_days=30,7
+05-0687|Giấy tờ theo ngày|tự soạn|mở|chuẩn|chiếc Vios đăng kiểm hạn 20/3/2027 >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng kiểm due=2028-03-20
+05-0688|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe máy phí đường bộ hạn 20/3/2027 >> hết hạn chưa|VEHICLE_QUERY kind=phí đường bộ
+05-0689|Giấy tờ theo ngày|tự soạn|mở|chuẩn|chiếc Vios bảo hiểm hạn 20/3/2027 >> còn đăng kiểm thì 5/1|VEHICLE_PLAN_SET kind=đăng kiểm due=2027-01-05
+05-0690|Giấy tờ theo ngày|tự soạn|mở|không dấu|ô tô bằng lái hạn 20/3/2027 >> dong bang lai het 1 cu|EXPENSE_ADD label=bằng lái amount=1000000
+05-0691|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|xe tải nhỏ phí đường bộ hạn 20/3/2027 >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-03-30
+05-0692|Giấy tờ theo ngày|tự soạn|mở|chuẩn|chiếc Vios đăng ký xe hạn 20/3/2027 >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0693|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|chiếc Vios bằng lái hạn 20/3/2027 >> ừm lưu ảnh giấy đó được không|ASK
+05-0694|Giấy tờ theo ngày|tự soạn|cất riêng|thêm từ đệm|chiếc Vios đăng kiểm hạn 20/3/2027 >> nhắc trước 2 tuần >> thôi 1 tháng cho chắc nghen|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30
+05-0695|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|đăng ký xe của xe tải nhỏ tới 20/3 năm sau là hết >> ờ xong vụ đăng ký xe rồi|ASK kind=đăng ký xe
+05-0696|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con SH với xe của vợ >> bảo dưỡng xe của vợ hôm nay ở 5.800 km|VEHICLE_SERVICE_LOG vehicle=xe của vợ kind=bảo dưỡng km=5800
+05-0697|Hai xe trở lên|tự soạn|mở|thêm từ đệm|nhà mình có xe tải nhỏ với ô tô >> bot ơi mới thay nhớt xong|ASK reason=which_vehicle
+05-0698|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe máy với xe của vợ >> xe máy ấy|VEHICLE_SELECT vehicle=xe máy
+05-0699|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có xe của vợ với ô tô >> moi thay bugi >> ô tô|VEHICLE_SERVICE_LOG vehicle=ô tô kind=thay bugi
+05-0700|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|nhà mình có con Wave với con SH >> này xe nào sắp tới hạn thay lọc gió|VEHICLE_QUERY kind=thay lọc gió
+05-0701|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|nhà mình có xe tải nhỏ với xe máy >> bot ơi bán xe tải nhỏ rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0702|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có xe của vợ với con Wave >> ton cho con Wave bao nhieu roi|VEHICLE_COST vehicle=con Wave
+05-0703|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con Wave với xe máy >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0704|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con Wave với ô tô >> ô tô biển số đuôi 88|VEHICLE_SET vehicle=ô tô plate=88
+05-0705|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có xe máy với con SH >> xe máy 21k km, con SH 13.500 km|VEHICLE_ODOMETER km=21000,13500
+05-0706|Dễ nhầm|tự soạn|mở|không dấu|rửa kim phun chiếc Vios ở 8.200 km >> do xang 80k|EXPENSE_ADD label=đổ xăng amount=80000
+05-0707|Dễ nhầm|tự soạn|mở|thêm từ đệm|thay nhớt con SH ở 13.500 km >> gửi xe 20k nghen|EXPENSE_ADD label=gửi xe amount=20000
+05-0708|Dễ nhầm|tự soạn|mở|không dấu|thay nước làm mát xe tải nhỏ ở 8.200 km >> tu nha toi cong ty 12 km|NONE
+05-0709|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh xe Vision ở 12.000 km >> chạy bộ được 5 km|NONE
+05-0710|Dễ nhầm|tự soạn|mở|chuẩn|thay lọc gió con SH ở 8.200 km >> Hạnh mới mua chiếc Vios đẹp lắm|NONE
+05-0711|Dễ nhầm|tự soạn|mở|không dấu|thay nước làm mát xe Vision ở 12.000 km >> mai 15h nhac dem xe di rua|REMINDER_ADD date=2026-12-17 time=15:00
+05-0712|Dễ nhầm|tự soạn|cất riêng|chuẩn|thay má phanh con Wave ở 12.000 km >> Minh mượn con Wave rồi|ASK
+05-0713|Dễ nhầm|tự soạn|mở|thêm từ đệm|thay lốp con Wave ở 30 nghìn km >> ê xe bus số 32 chạy tới mấy giờ|NONE
+05-0714|Dễ nhầm|tự soạn|mở|không dấu|thay má phanh xe của vợ ở 12.000 km >> toc do toi da 80 km mot gio|NONE
+05-0715|Mốc theo km|tự soạn|mở|không dấu|ô tô chạy được 5.800 km, mới rửa kim phun xong >> 3.000 km nua thay tiep|VEHICLE_PLAN_SET kind=rửa kim phun every_km=3000
+05-0716|Mốc theo km|tự soạn|cất riêng|chuẩn|xe tải nhỏ chạy được 30 nghìn km, mới thay má phanh xong >> cứ 3.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay má phanh every_km=3000
+05-0717|Mốc theo km|tự soạn|cất riêng|chuẩn|con Wave chạy được 12.000 km, mới bảo dưỡng xong >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=bảo dưỡng every_months=6
+05-0718|Mốc theo km|tự soạn|mở|thêm từ đệm|con SH chạy được 45.300 km, mới thay má phanh xong >> ờ hết 180k|EXPENSE_ADD label=thay má phanh amount=180000
+05-0719|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ chạy được 5.800 km, mới thay nước làm mát xong >> giờ nó 13.500 rồi|VEHICLE_ODOMETER km=13500
+05-0720|Mốc theo km|tự soạn|mở|thêm từ đệm|xe của vợ chạy được 12.000 km, mới thay lốp xong >> nhầm, 45.300 km mới đúng nha|VEHICLE_ODOMETER km=45300
+05-0721|Mốc theo km|tự soạn|mở|chuẩn|ô tô chạy được 13.500 km, mới thay nhớt xong >> khi nào phải thay nhớt lại|VEHICLE_QUERY kind=thay nhớt
+05-0722|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ chạy được 13.500 km, mới thay lọc gió xong >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay lọc gió
+05-0723|Mốc theo km|tự soạn|mở|không dấu|xe máy chạy được 21k km, mới thay má phanh xong >> con bao duong thi sao|VEHICLE_QUERY kind=bảo dưỡng
+05-0724|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios chạy được 5.800 km, mới thay lọc gió xong >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0725|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ chạy được 21k km, mới thay lốp xong >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0726|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ chạy được 45.300 km, mới bảo dưỡng xong >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0727|Mốc theo km|tự soạn|mở|thêm từ đệm|xe Vision chạy được 21k km, mới thay má phanh xong >> làm ở tiệm anh Yến nha|VEHICLE_LOG_NOTE note=Yến
+05-0728|Mốc theo km|tự soạn|mở|thêm từ đệm|xe của vợ chạy được 13.500 km, mới thay lốp xong >> hết 50k >> ê 1.500 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lốp every_km=1500
+05-0729|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|nhớ giúp phí đường bộ xe tải nhỏ 20/3/2027 hết hạn >> nhac truoc 2 tuan|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0730|Giấy tờ theo ngày|tự soạn|mở|không dấu|nhớ giúp bằng lái xe Vision 20/3/2027 hết hạn >> nhac truoc mot thang voi mot tuan|VEHICLE_PLAN_SET kind=bằng lái before_days=30,7
+05-0731|Giấy tờ theo ngày|tự soạn|mở|không dấu|nhớ giúp đăng ký xe xe Vision 20/3/2027 hết hạn >> gia han roi, them mot nam|VEHICLE_PLAN_SET kind=đăng ký xe due=2028-03-20
+05-0732|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bảo hiểm xe tải nhỏ 20/3/2027 hết hạn >> hết hạn chưa|VEHICLE_QUERY kind=bảo hiểm
+05-0733|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm chiếc Vios 20/3/2027 hết hạn >> còn bảo hiểm thì 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-0734|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm chiếc Vios 20/3/2027 hết hạn >> đóng đăng kiểm hết 35k|EXPENSE_ADD label=đăng kiểm amount=35000
+05-0735|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp đăng ký xe con Wave 20/3/2027 hết hạn >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0736|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bằng lái con Wave 20/3/2027 hết hạn >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0737|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bảo hiểm con Wave 20/3/2027 hết hạn >> lưu ảnh giấy đó được không|ASK
+05-0738|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp đăng kiểm xe máy 20/3/2027 hết hạn >> nhắc trước 2 tuần >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30
+05-0739|Giấy tờ theo ngày|tự soạn|mở|chuẩn|ô tô đăng kiểm hạn 20/3/2027 >> xong vụ đăng kiểm rồi|ASK kind=đăng kiểm
+05-0740|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe của vợ và xe máy vào sổ xe >> thay lốp xe máy hôm nay ở 21k km|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay lốp km=21000
+05-0741|Hai xe trở lên|tự soạn|mở|thêm từ đệm|thêm chiếc Vios và xe của vợ vào sổ xe >> ê mới thay nước làm mát xong|ASK reason=which_vehicle
+05-0742|Hai xe trở lên|tự soạn|mở|chuẩn|thêm ô tô và xe tải nhỏ vào sổ xe >> ô tô ấy|VEHICLE_SELECT vehicle=ô tô
+05-0743|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe tải nhỏ và con Wave vào sổ xe >> mới thay nước làm mát >> con Wave|VEHICLE_SERVICE_LOG vehicle=con Wave kind=thay nước làm mát
+05-0744|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm xe Vision và con SH vào sổ xe >> xe nào sắp tới hạn thay nước làm mát|VEHICLE_QUERY kind=thay nước làm mát
+05-0745|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|thêm xe Vision và xe tải nhỏ vào sổ xe >> bot ơi bán xe Vision rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0746|Hai xe trở lên|tự soạn|mở|viết tắt|thêm xe của vợ và con SH vào sổ xe >> tốn cho con SH bn r|VEHICLE_COST vehicle=con SH
+05-0747|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe máy và ô tô vào sổ xe >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0748|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe tải nhỏ, chiếc Vios >> chiếc Vios biển số đuôi 88|VEHICLE_SET vehicle=chiếc Vios plate=88
+05-0749|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm ô tô và chiếc Vios vào sổ xe >> ô tô 45.300 km, chiếc Vios 30 nghìn km|VEHICLE_ODOMETER km=45300,30000
+05-0750|Dễ nhầm|tự soạn|mở|chuẩn|chiếc Vios vừa thay lọc gió, đang 30 nghìn km >> đổ xăng 45 nghìn|EXPENSE_ADD label=đổ xăng amount=45000
+05-0751|Dễ nhầm|tự soạn|mở|thêm từ đệm|chiếc Vios vừa thay nhớt, đang 8.200 km >> gửi xe 50k nhé|EXPENSE_ADD label=gửi xe amount=50000
+05-0752|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe của vợ vừa thay nước làm mát, đang 8.200 km >> à từ nhà tới công ty 12 km|NONE
+05-0753|Dễ nhầm|tự soạn|mở|viết tắt|chiếc Vios vừa thay má phanh, đang 30 nghìn km >> chạy bộ dc 5 km|NONE
+05-0754|Dễ nhầm|tự soạn|mở|thêm từ đệm|con Wave vừa bảo dưỡng, đang 5.800 km >> ừm Minh mới mua ô tô đẹp lắm|NONE
+05-0755|Dễ nhầm|tự soạn|mở|chuẩn|xe Vision vừa bảo dưỡng, đang 21k km >> mai 8h tối nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=20:00
+05-0756|Dễ nhầm|tự soạn|cất riêng|không dấu|xe máy vừa thay bugi, đang 12.000 km >> Hoa muon xe may roi|ASK
+05-0757|Dễ nhầm|tự soạn|mở|chuẩn|ô tô vừa thay má phanh, đang 12.000 km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0758|Dễ nhầm|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay má phanh, đang 45.300 km >> tốc độ tối đa 80 km một giờ|NONE
+05-0759|Mốc theo km|tự soạn|mở|chuẩn|thay nước làm mát xe Vision ở 30 nghìn km >> 1.500 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=1500
+05-0760|Mốc theo km|tự soạn|cất riêng|không dấu|thay bugi ô tô ở 45.300 km >> cu 3.000 cay thi nhac|VEHICLE_PLAN_SET kind=thay bugi every_km=3000
+05-0761|Mốc theo km|tự soạn|cất riêng|chuẩn|thay nhớt xe tải nhỏ ở 13.500 km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_months=6
+05-0762|Mốc theo km|tự soạn|mở|thêm từ đệm|bảo dưỡng xe của vợ ở 45.300 km >> ê hết 3tr5|EXPENSE_ADD label=bảo dưỡng amount=3500000
+05-0763|Mốc theo km|tự soạn|mở|chuẩn|rửa kim phun con Wave ở 5.800 km >> giờ nó 45.300 rồi|VEHICLE_ODOMETER km=45300
+05-0764|Mốc theo km|tự soạn|mở|thêm từ đệm|thay má phanh ô tô ở 13.500 km >> bot ơi nhầm, 30 nghìn km mới đúng|VEHICLE_ODOMETER km=30000
+05-0765|Mốc theo km|tự soạn|mở|không dấu|thay bugi con SH ở 30 nghìn km >> khi nao phai thay bugi lai|VEHICLE_QUERY kind=thay bugi
+05-0766|Mốc theo km|tự soạn|mở|chuẩn|thay lọc gió chiếc Vios ở 45.300 km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay lọc gió
+05-0767|Mốc theo km|tự soạn|mở|chuẩn|bảo dưỡng xe tải nhỏ ở 12.000 km >> còn thay bugi thì sao|VEHICLE_QUERY kind=thay bugi
+05-0768|Mốc theo km|tự soạn|mở|chuẩn|thay nước làm mát xe Vision ở 30 nghìn km >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0769|Mốc theo km|tự soạn|mở|thêm từ đệm|thay nhớt con SH ở 13.500 km >> này mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0770|Mốc theo km|tự soạn|mở|chuẩn|thay lốp con Wave ở 30 nghìn km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0771|Mốc theo km|tự soạn|mở|không dấu|bảo dưỡng xe của vợ ở 30 nghìn km >> lam o tiem anh Nam|VEHICLE_LOG_NOTE note=Nam
+05-0772|Mốc theo km|tự soạn|mở|chuẩn|thay lốp con Wave ở 21k km >> hết 35k >> 10.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lốp every_km=10000
+05-0773|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|bảo hiểm chiếc Vios hết hạn 20/3/2027 >> nhac truoc 2 tuan|VEHICLE_PLAN_SET kind=bảo hiểm before_days=14
+05-0774|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|đăng kiểm xe Vision hết hạn 20/3/2027 >> nhắc trước một tháng với một tuần nghe bot|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30,7
+05-0775|Giấy tờ theo ngày|tự soạn|mở|không dấu|đăng kiểm con Wave hết hạn 20/3/2027 >> gia han roi, them mot nam|VEHICLE_PLAN_SET kind=đăng kiểm due=2028-03-20
+05-0776|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe con Wave hết hạn 20/3/2027 >> hết hạn chưa|VEHICLE_QUERY kind=đăng ký xe
+05-0777|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm ô tô hết hạn 20/3/2027 >> còn bảo hiểm thì 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-0778|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bằng lái xe tải nhỏ hết hạn 20/3/2027 >> đóng bằng lái hết 60 nghìn|EXPENSE_ADD label=bằng lái amount=60000
+05-0779|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|đăng kiểm xe máy hết hạn 20/3/2027 >> a 30/3 chu khong phai 20/3|VEHICLE_PLAN_SET kind=đăng kiểm due=2027-03-30
+05-0780|Giấy tờ theo ngày|tự soạn|mở|không dấu|bằng lái chiếc Vios hết hạn 20/3/2027 >> xe co nhung giay to gi sap het han|VEHICLE_QUERY group=papers
+05-0781|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe con SH hết hạn 20/3/2027 >> lưu ảnh giấy đó được không|ASK
+05-0782|Giấy tờ theo ngày|tự soạn|cất riêng|viết tắt|phí đường bộ xe tải nhỏ hết hạn 20/3/2027 >> nhắc trước 2 tuần >> thôi 1 thg cho chắc|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-0783|Giấy tờ theo ngày|tự soạn|mở|không dấu|nhớ giúp đăng kiểm chiếc Vios 20/3/2027 hết hạn >> xong vu dang kiem roi|ASK kind=đăng kiểm
+05-0784|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe máy, xe của vợ >> thay nước làm mát xe của vợ hôm nay ở 21k km|VEHICLE_SERVICE_LOG vehicle=xe của vợ kind=thay nước làm mát km=21000
+05-0785|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe máy, con SH >> mới rửa kim phun xong|ASK reason=which_vehicle
+05-0786|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: xe tải nhỏ, chiếc Vios >> xe tải nhỏ ấy nhe|VEHICLE_SELECT vehicle=xe tải nhỏ
+05-0787|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe máy, chiếc Vios >> mới thay nhớt >> chiếc Vios|VEHICLE_SERVICE_LOG vehicle=chiếc Vios kind=thay nhớt
+05-0788|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: con Wave, chiếc Vios >> xe nào sắp tới hạn thay bugi|VEHICLE_QUERY kind=thay bugi
+05-0789|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: ô tô, xe của vợ >> bán ô tô rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0790|Hai xe trở lên|tự soạn|mở|không dấu|quản lý giúp hai xe: xe Vision, xe máy >> ton cho xe may bao nhieu roi|VEHICLE_COST vehicle=xe máy
+05-0791|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe Vision, con Wave >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0792|Hai xe trở lên|tự soạn|mở|không dấu|quản lý giúp hai xe: xe tải nhỏ, con SH >> con SH bien so duoi 88|VEHICLE_SET vehicle=con SH plate=88
+05-0793|Hai xe trở lên|tự soạn|cất riêng|không dấu|quản lý giúp hai xe: xe máy, xe của vợ >> xe may 30 nghin km, xe cua vo 8.200 km|VEHICLE_ODOMETER km=30000,8200
+05-0794|Dễ nhầm|tự soạn|mở|không dấu|rửa kim phun con SH ở 21k km >> do xang 30 ngan|EXPENSE_ADD label=đổ xăng amount=30000
+05-0795|Dễ nhầm|tự soạn|mở|không dấu|thay bugi xe của vợ ở 8.200 km >> gui xe 50k|EXPENSE_ADD label=gửi xe amount=50000
+05-0796|Dễ nhầm|tự soạn|mở|không dấu|thay lọc gió chiếc Vios ở 8.200 km >> tu nha toi cong ty 12 km|NONE
+05-0797|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi xe của vợ ở 8.200 km >> chạy bộ được 5 km|NONE
+05-0798|Dễ nhầm|tự soạn|mở|thêm từ đệm|bảo dưỡng ô tô ở 5.800 km >> ừm Ngọc mới mua con SH đẹp lắm|NONE
+05-0799|Dễ nhầm|tự soạn|mở|chuẩn|rửa kim phun xe máy ở 5.800 km >> mai 9h30 nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=09:30
+05-0800|Dễ nhầm|tự soạn|cất riêng|không dấu|thay má phanh con SH ở 21k km >> Quan muon con SH roi|ASK
+05-0801|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh xe của vợ ở 30 nghìn km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0802|Dễ nhầm|tự soạn|mở|chuẩn|thay nước làm mát ô tô ở 45.300 km >> tốc độ tối đa 80 km một giờ|NONE
+05-0803|Mốc theo km|tự soạn|mở|chuẩn|xe Vision vừa thay bugi, đang 5.800 km >> 1.500 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay bugi every_km=1500
+05-0804|Mốc theo km|tự soạn|cất riêng|thêm từ đệm|xe của vợ vừa thay lốp, đang 21k km >> cứ 3.000 cây thì nhắc nghen|VEHICLE_PLAN_SET kind=thay lốp every_km=3000
+05-0805|Mốc theo km|tự soạn|cất riêng|viết tắt|xe của vợ vừa rửa kim phun, đang 21k km >> hoặc 6 thg, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=rửa kim phun every_months=6
+05-0806|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios vừa thay lọc gió, đang 30 nghìn km >> hết 35k|EXPENSE_ADD label=thay lọc gió amount=35000
+05-0807|Mốc theo km|tự soạn|mở|chuẩn|xe Vision vừa thay má phanh, đang 13.500 km >> giờ nó 45.300 rồi|VEHICLE_ODOMETER km=45300
+05-0808|Mốc theo km|tự soạn|mở|chuẩn|ô tô vừa thay nhớt, đang 5.800 km >> nhầm, 8.200 km mới đúng|VEHICLE_ODOMETER km=8200
+05-0809|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios vừa thay má phanh, đang 12.000 km >> khi nào phải thay má phanh lại|VEHICLE_QUERY kind=thay má phanh
+05-0810|Mốc theo km|tự soạn|mở|chuẩn|con Wave vừa thay má phanh, đang 21k km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay má phanh
+05-0811|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay má phanh, đang 45.300 km >> còn rửa kim phun thì sao|VEHICLE_QUERY kind=rửa kim phun
+05-0812|Mốc theo km|tự soạn|mở|viết tắt|chiếc Vios vừa rửa kim phun, đang 13.500 km >> thg mk chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0813|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ vừa thay nhớt, đang 30 nghìn km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0814|Mốc theo km|tự soạn|mở|không dấu|xe của vợ vừa thay má phanh, đang 5.800 km >> dung hoi so km nua|VEHICLE_SET ask_odometer=off
+05-0815|Mốc theo km|tự soạn|mở|thêm từ đệm|chiếc Vios vừa thay lốp, đang 21k km >> à làm ở tiệm anh Minh|VEHICLE_LOG_NOTE note=Minh
+05-0816|Mốc theo km|tự soạn|mở|không dấu|ô tô vừa thay nước làm mát, đang 30 nghìn km >> het 250.000d >> 2.000 km nua nhac|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=2000
+05-0817|Giấy tờ theo ngày|tự soạn|cất riêng|thêm từ đệm|xe Vision phí đường bộ hạn 20/3/2027 >> nhắc trước 2 tuần nhá|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0818|Giấy tờ theo ngày|tự soạn|mở|viết tắt|bảo hiểm của chiếc Vios tới 20/3 năm sau là hết >> nhắc trước một thg vs một tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30,7
+05-0819|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm của xe Vision tới 20/3 năm sau là hết >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng kiểm due=2028-03-20
+05-0820|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm của con Wave tới 20/3 năm sau là hết >> hết hạn chưa|VEHICLE_QUERY kind=đăng kiểm
+05-0821|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|bằng lái của con SH tới 20/3 năm sau là hết >> à còn đăng kiểm thì 5/1|VEHICLE_PLAN_SET kind=đăng kiểm due=2027-01-05
+05-0822|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe của chiếc Vios tới 20/3 năm sau là hết >> đóng đăng ký xe hết 180k|EXPENSE_ADD label=đăng ký xe amount=180000
+05-0823|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|đăng ký xe của ô tô tới 20/3 năm sau là hết >> a 30/3 chu khong phai 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0824|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe của xe tải nhỏ tới 20/3 năm sau là hết >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0825|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm của ô tô tới 20/3 năm sau là hết >> lưu ảnh giấy đó được không|ASK
+05-0826|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|bằng lái của xe của vợ tới 20/3 năm sau là hết >> nhac truoc 2 tuan >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=bằng lái before_days=30
+05-0827|Giấy tờ theo ngày|tự soạn|mở|chuẩn|phí đường bộ chiếc Vios hết hạn 20/3/2027 >> xong vụ phí đường bộ rồi|ASK kind=phí đường bộ
+05-0828|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có chiếc Vios với ô tô >> thay nhot o to hom nay o 30 nghin km|VEHICLE_SERVICE_LOG vehicle=ô tô kind=thay nhớt km=30000
+05-0829|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có chiếc Vios với con Wave >> mới thay nước làm mát xong|ASK reason=which_vehicle
+05-0830|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe của vợ với xe máy >> xe của vợ ấy|VEHICLE_SELECT vehicle=xe của vợ
+05-0831|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe tải nhỏ với con Wave >> mới thay lốp >> con Wave|VEHICLE_SERVICE_LOG vehicle=con Wave kind=thay lốp
+05-0832|Hai xe trở lên|tự soạn|cất riêng|không dấu|nhà mình có chiếc Vios với ô tô >> xe nao sap toi han thay ma phanh|VEHICLE_QUERY kind=thay má phanh
+05-0833|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|nhà mình có xe của vợ với xe máy >> này bán xe của vợ rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0834|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có ô tô với con SH >> tốn cho con SH bao nhiêu rồi|VEHICLE_COST vehicle=con SH
+05-0835|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe Vision với ô tô >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0836|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có chiếc Vios với ô tô >> ô tô biển số đuôi 88|VEHICLE_SET vehicle=ô tô plate=88
+05-0837|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có xe máy với ô tô >> xe máy 21k km, ô tô 13.500 km|VEHICLE_ODOMETER km=21000,13500
+05-0838|Dễ nhầm|tự soạn|mở|chuẩn|con SH vừa thay bugi, đang 13.500 km >> đổ xăng 100k|EXPENSE_ADD label=đổ xăng amount=100000
+05-0839|Dễ nhầm|tự soạn|mở|chuẩn|xe máy vừa thay lọc gió, đang 21k km >> gửi xe 35k|EXPENSE_ADD label=gửi xe amount=35000
+05-0840|Dễ nhầm|tự soạn|mở|chuẩn|xe của vợ vừa thay nhớt, đang 12.000 km >> từ nhà tới công ty 12 km|NONE
+05-0841|Dễ nhầm|tự soạn|mở|chuẩn|xe Vision vừa thay bugi, đang 5.800 km >> chạy bộ được 5 km|NONE
+05-0842|Dễ nhầm|tự soạn|mở|thêm từ đệm|con SH vừa thay nhớt, đang 13.500 km >> ờ Hoa mới mua chiếc Vios đẹp lắm|NONE
+05-0843|Dễ nhầm|tự soạn|mở|chuẩn|ô tô vừa thay má phanh, đang 45.300 km >> mai 6 rưỡi sáng nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=06:30
+05-0844|Dễ nhầm|tự soạn|cất riêng|chuẩn|ô tô vừa rửa kim phun, đang 13.500 km >> Sơn mượn ô tô rồi|ASK
+05-0845|Dễ nhầm|tự soạn|mở|chuẩn|xe của vợ vừa thay nhớt, đang 45.300 km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0846|Dễ nhầm|tự soạn|mở|chuẩn|con Wave vừa rửa kim phun, đang 30 nghìn km >> tốc độ tối đa 80 km một giờ|NONE
+05-0847|Mốc theo km|tự soạn|mở|không dấu|hôm nay rửa kim phun lúc 12.000 km >> 5.000 km nua thay tiep|VEHICLE_PLAN_SET kind=rửa kim phun every_km=5000
+05-0848|Mốc theo km|tự soạn|cất riêng|chuẩn|hôm nay thay má phanh lúc 5.800 km >> cứ 1.500 cây thì nhắc|VEHICLE_PLAN_SET kind=thay má phanh every_km=1500
+05-0849|Mốc theo km|tự soạn|cất riêng|chuẩn|hôm nay rửa kim phun lúc 8.200 km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=rửa kim phun every_months=6
+05-0850|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay bugi lúc 8.200 km >> hết 15k|EXPENSE_ADD label=thay bugi amount=15000
+05-0851|Mốc theo km|tự soạn|mở|chuẩn|hôm nay rửa kim phun lúc 21k km >> giờ nó 8.200 rồi|VEHICLE_ODOMETER km=8200
+05-0852|Mốc theo km|tự soạn|mở|không dấu|hôm nay thay nhớt lúc 13.500 km >> nham, 21k km moi dung|VEHICLE_ODOMETER km=21000
+05-0853|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lọc gió lúc 21k km >> khi nào phải thay lọc gió lại|VEHICLE_QUERY kind=thay lọc gió
+05-0854|Mốc theo km|tự soạn|mở|không dấu|hôm nay thay lọc gió lúc 13.500 km >> con bao nhieu km nua|VEHICLE_QUERY kind=thay lọc gió
+05-0855|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay bugi lúc 21k km >> còn thay nhớt thì sao|VEHICLE_QUERY kind=thay nhớt
+05-0856|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 5.800 km >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0857|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay bugi lúc 5.800 km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0858|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 5.800 km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0859|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay bugi lúc 21k km >> làm ở tiệm anh Quân|VEHICLE_LOG_NOTE note=Quân
+05-0860|Mốc theo km|tự soạn|mở|không dấu|hôm nay thay bugi lúc 13.500 km >> het 75 ngan >> 5.000 km nua nhac|VEHICLE_PLAN_SET kind=thay bugi every_km=5000
+05-0861|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|chiếc Vios phí đường bộ hạn 20/3/2027 >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-0862|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|con Wave đăng ký xe hạn 20/3/2027 >> nhắc trước một tháng với một tuần nghen|VEHICLE_PLAN_SET kind=đăng ký xe before_days=30,7
+05-0863|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe Vision đăng ký xe hạn 20/3/2027 >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng ký xe due=2028-03-20
+05-0864|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe tải nhỏ phí đường bộ hạn 20/3/2027 >> hết hạn chưa|VEHICLE_QUERY kind=phí đường bộ
+05-0865|Giấy tờ theo ngày|tự soạn|mở|chuẩn|ô tô đăng kiểm hạn 20/3/2027 >> còn bằng lái thì 5/1|VEHICLE_PLAN_SET kind=bằng lái due=2027-01-05
+05-0866|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe Vision phí đường bộ hạn 20/3/2027 >> đóng phí đường bộ hết 75 ngàn|EXPENSE_ADD label=phí đường bộ amount=75000
+05-0867|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|xe của vợ bảo hiểm hạn 20/3/2027 >> a 30/3 chu khong phai 20/3|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-03-30
+05-0868|Giấy tờ theo ngày|tự soạn|mở|viết tắt|xe tải nhỏ đăng ký xe hạn 20/3/2027 >> xe có nhg giấy tờ j sắp hết hạn|VEHICLE_QUERY group=papers
+05-0869|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|xe Vision đăng ký xe hạn 20/3/2027 >> à lưu ảnh giấy đó được không|ASK
+05-0870|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|ô tô phí đường bộ hạn 20/3/2027 >> nhac truoc 2 tuan >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-0871|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm của xe Vision tới 20/3 năm sau là hết >> xong vụ đăng kiểm rồi|ASK kind=đăng kiểm
+05-0872|Hai xe trở lên|tự soạn|mở|chuẩn|thêm con SH và ô tô vào sổ xe >> thay nhớt ô tô hôm nay ở 13.500 km|VEHICLE_SERVICE_LOG vehicle=ô tô kind=thay nhớt km=13500
+05-0873|Hai xe trở lên|tự soạn|mở|chuẩn|thêm chiếc Vios và con Wave vào sổ xe >> mới thay lọc gió xong|ASK reason=which_vehicle
+05-0874|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe Vision và con SH vào sổ xe >> xe Vision ấy|VEHICLE_SELECT vehicle=xe Vision
+05-0875|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe máy và con SH vào sổ xe >> mới thay lọc gió >> con SH|VEHICLE_SERVICE_LOG vehicle=con SH kind=thay lọc gió
+05-0876|Hai xe trở lên|tự soạn|cất riêng|không dấu|thêm ô tô và xe máy vào sổ xe >> xe nao sap toi han thay nhot|VEHICLE_QUERY kind=thay nhớt
+05-0877|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm xe của vợ và chiếc Vios vào sổ xe >> bán xe của vợ rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0878|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe máy và xe tải nhỏ vào sổ xe >> tốn cho xe tải nhỏ bao nhiêu rồi|VEHICLE_COST vehicle=xe tải nhỏ
+05-0879|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe tải nhỏ và xe Vision vào sổ xe >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0880|Hai xe trở lên|tự soạn|mở|chuẩn|thêm con SH và xe máy vào sổ xe >> xe máy biển số đuôi 88|VEHICLE_SET vehicle=xe máy plate=88
+05-0881|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm xe của vợ và xe máy vào sổ xe >> xe của vợ 30 nghìn km, xe máy 45.300 km|VEHICLE_ODOMETER km=30000,45300
+05-0882|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt ô tô ở 45.300 km >> đổ xăng 30 ngàn|EXPENSE_ADD label=đổ xăng amount=30000
+05-0883|Dễ nhầm|tự soạn|mở|không dấu|thay lọc gió con Wave ở 13.500 km >> gui xe 80k|EXPENSE_ADD label=gửi xe amount=80000
+05-0884|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt xe máy ở 45.300 km >> từ nhà tới công ty 12 km|NONE
+05-0885|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh ô tô ở 8.200 km >> chạy bộ được 5 km|NONE
+05-0886|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi ô tô ở 21k km >> Thảo mới mua xe máy đẹp lắm|NONE
+05-0887|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh con SH ở 30 nghìn km >> mai 7h nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=07:00
+05-0888|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|thay má phanh xe Vision ở 8.200 km >> này Trang mượn xe Vision rồi|ASK
+05-0889|Dễ nhầm|tự soạn|mở|không dấu|thay nước làm mát chiếc Vios ở 45.300 km >> xe bus so 32 chay toi may gio|NONE
+05-0890|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt ô tô ở 5.800 km >> tốc độ tối đa 80 km một giờ|NONE
+05-0891|Mốc theo km|tự soạn|mở|không dấu|ô tô chạy được 5.800 km, mới thay lốp xong >> 2.000 km nua thay tiep|VEHICLE_PLAN_SET kind=thay lốp every_km=2000
+05-0892|Mốc theo km|tự soạn|cất riêng|không dấu|ô tô chạy được 21k km, mới bảo dưỡng xong >> cu 10.000 cay thi nhac|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=10000
+05-0893|Mốc theo km|tự soạn|cất riêng|chuẩn|xe tải nhỏ chạy được 13.500 km, mới thay nhớt xong >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_months=6
+05-0894|Mốc theo km|tự soạn|mở|chuẩn|xe máy chạy được 8.200 km, mới thay lọc gió xong >> hết 35k|EXPENSE_ADD label=thay lọc gió amount=35000
+05-0895|Mốc theo km|tự soạn|mở|thêm từ đệm|xe của vợ chạy được 12.000 km, mới thay bugi xong >> ờ giờ nó 30 nghìn rồi|VEHICLE_ODOMETER km=30000
+05-0896|Mốc theo km|tự soạn|mở|chuẩn|xe Vision chạy được 45.300 km, mới thay bugi xong >> nhầm, 13.500 km mới đúng|VEHICLE_ODOMETER km=13500
+05-0897|Mốc theo km|tự soạn|mở|chuẩn|thay bugi xe tải nhỏ ở 30 nghìn km >> khi nào phải thay bugi lại|VEHICLE_QUERY kind=thay bugi
+05-0898|Mốc theo km|tự soạn|mở|viết tắt|chiếc Vios chạy được 21k km, mới thay nước làm mát xong >> còn bn km nữa|VEHICLE_QUERY kind=thay nước làm mát
+05-0899|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios chạy được 21k km, mới thay lọc gió xong >> còn bảo dưỡng thì sao|VEHICLE_QUERY kind=bảo dưỡng
+05-0900|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ chạy được 30 nghìn km, mới thay bugi xong >> tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0901|Mốc theo km|tự soạn|mở|viết tắt|thay bugi xe máy ở 45.300 km >> mỗi thg hỏi mk số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0902|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ chạy được 5.800 km, mới thay nhớt xong >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0903|Mốc theo km|tự soạn|mở|không dấu|xe của vợ chạy được 30 nghìn km, mới thay nước làm mát xong >> lam o tiem anh Tuan|VEHICLE_LOG_NOTE note=Tuấn
+05-0904|Mốc theo km|tự soạn|mở|thêm từ đệm|xe Vision chạy được 5.800 km, mới thay lọc gió xong >> hết 35k nhá >> 1.500 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=1500
+05-0905|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp đăng kiểm chiếc Vios 20/3/2027 hết hạn >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=đăng kiểm before_days=14
+05-0906|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp phí đường bộ ô tô 20/3/2027 hết hạn >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30,7
+05-0907|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bảo hiểm xe Vision 20/3/2027 hết hạn >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=bảo hiểm due=2028-03-20
+05-0908|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm con Wave 20/3/2027 hết hạn >> hết hạn chưa|VEHICLE_QUERY kind=đăng kiểm
+05-0909|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng kiểm xe của vợ 20/3/2027 hết hạn >> còn phí đường bộ thì 5/1|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-01-05
+05-0910|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|nhớ giúp đăng kiểm ô tô 20/3/2027 hết hạn >> này đóng đăng kiểm hết 1tr2|EXPENSE_ADD label=đăng kiểm amount=1200000
+05-0911|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp phí đường bộ xe máy 20/3/2027 hết hạn >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-03-30
+05-0912|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bảo hiểm con SH 20/3/2027 hết hạn >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-0913|Giấy tờ theo ngày|tự soạn|mở|không dấu|nhớ giúp bằng lái xe của vợ 20/3/2027 hết hạn >> luu anh giay do duoc khong|ASK
+05-0914|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|nhớ giúp đăng ký xe ô tô 20/3/2027 hết hạn >> nhac truoc 2 tuan >> thoi 1 thang cho chac|VEHICLE_PLAN_SET kind=đăng ký xe before_days=30
+05-0915|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|xe tải nhỏ bảo hiểm hạn 20/3/2027 >> ừm xong vụ bảo hiểm rồi|ASK kind=bảo hiểm
+05-0916|Hai xe trở lên|tự soạn|mở|viết tắt|quản lý giúp hai xe: con SH, ô tô >> thay bugi ô tô hnay ở 5.800 km|VEHICLE_SERVICE_LOG vehicle=ô tô kind=thay bugi km=5800
+05-0917|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: con Wave, xe Vision >> à mới thay nhớt xong|ASK reason=which_vehicle
+05-0918|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe tải nhỏ, ô tô >> xe tải nhỏ ấy|VEHICLE_SELECT vehicle=xe tải nhỏ
+05-0919|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe của vợ, xe tải nhỏ >> mới thay lốp >> xe tải nhỏ|VEHICLE_SERVICE_LOG vehicle=xe tải nhỏ kind=thay lốp
+05-0920|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: xe của vợ, xe máy >> xe nào sắp tới hạn thay bugi|VEHICLE_QUERY kind=thay bugi
+05-0921|Hai xe trở lên|tự soạn|cất riêng|thêm từ đệm|quản lý giúp hai xe: chiếc Vios, xe của vợ >> ê bán chiếc Vios rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-0922|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: con SH, chiếc Vios >> ờ tốn cho chiếc Vios bao nhiêu rồi|VEHICLE_COST vehicle=chiếc Vios
+05-0923|Hai xe trở lên|tự soạn|mở|không dấu|quản lý giúp hai xe: xe máy, ô tô >> cai kia thi sao|VEHICLE_QUERY vehicle=other
+05-0924|Hai xe trở lên|tự soạn|mở|thêm từ đệm|quản lý giúp hai xe: xe của vợ, xe Vision >> ừm xe Vision biển số đuôi 88|VEHICLE_SET vehicle=xe Vision plate=88
+05-0925|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: ô tô, xe máy >> ô tô 12.000 km, xe máy 21k km|VEHICLE_ODOMETER km=12000,21000
+05-0926|Dễ nhầm|tự soạn|mở|chuẩn|xe máy vừa thay nước làm mát, đang 30 nghìn km >> đổ xăng 30 ngàn|EXPENSE_ADD label=đổ xăng amount=30000
+05-0927|Dễ nhầm|tự soạn|mở|chuẩn|ô tô vừa thay lốp, đang 21k km >> gửi xe 20k|EXPENSE_ADD label=gửi xe amount=20000
+05-0928|Dễ nhầm|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay nước làm mát, đang 5.800 km >> từ nhà tới công ty 12 km|NONE
+05-0929|Dễ nhầm|tự soạn|mở|không dấu|xe tải nhỏ vừa rửa kim phun, đang 21k km >> chay bo duoc 5 km|NONE
+05-0930|Dễ nhầm|tự soạn|mở|chuẩn|xe máy vừa rửa kim phun, đang 13.500 km >> Vy mới mua xe của vợ đẹp lắm|NONE
+05-0931|Dễ nhầm|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay lốp, đang 8.200 km >> mai 8h tối nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=20:00
+05-0932|Dễ nhầm|tự soạn|cất riêng|chuẩn|xe máy vừa thay nước làm mát, đang 8.200 km >> Phong mượn xe máy rồi|ASK
+05-0933|Dễ nhầm|tự soạn|mở|chuẩn|xe Vision vừa thay má phanh, đang 45.300 km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0934|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe tải nhỏ vừa thay lọc gió, đang 21k km >> à tốc độ tối đa 80 km một giờ|NONE
+05-0935|Mốc theo km|tự soạn|mở|chuẩn|thay nước làm mát con SH ở 12.000 km >> 2.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=2000
+05-0936|Mốc theo km|tự soạn|cất riêng|chuẩn|thay nước làm mát con SH ở 21k km >> cứ 2.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=2000
+05-0937|Mốc theo km|tự soạn|cất riêng|chuẩn|thay nhớt xe của vợ ở 12.000 km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay nhớt every_months=6
+05-0938|Mốc theo km|tự soạn|mở|chuẩn|thay lọc gió xe của vợ ở 30 nghìn km >> hết 500k|EXPENSE_ADD label=thay lọc gió amount=500000
+05-0939|Mốc theo km|tự soạn|mở|thêm từ đệm|bảo dưỡng chiếc Vios ở 21k km >> ừm giờ nó 8.200 rồi|VEHICLE_ODOMETER km=8200
+05-0940|Mốc theo km|tự soạn|mở|không dấu|thay bugi xe của vợ ở 45.300 km >> nham, 13.500 km moi dung|VEHICLE_ODOMETER km=13500
+05-0941|Mốc theo km|tự soạn|mở|chuẩn|thay nhớt con Wave ở 21k km >> khi nào phải thay nhớt lại|VEHICLE_QUERY kind=thay nhớt
+05-0942|Mốc theo km|tự soạn|mở|chuẩn|thay lọc gió ô tô ở 5.800 km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=thay lọc gió
+05-0943|Mốc theo km|tự soạn|mở|thêm từ đệm|thay nước làm mát ô tô ở 12.000 km >> à còn thay má phanh thì sao|VEHICLE_QUERY kind=thay má phanh
+05-0944|Mốc theo km|tự soạn|mở|thêm từ đệm|thay nước làm mát con SH ở 8.200 km >> ừm tháng mình chạy tầm 800 km|VEHICLE_SET monthly_km=800
+05-0945|Mốc theo km|tự soạn|mở|chuẩn|bảo dưỡng xe tải nhỏ ở 12.000 km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0946|Mốc theo km|tự soạn|mở|không dấu|thay nước làm mát xe tải nhỏ ở 30 nghìn km >> dung hoi so km nua|VEHICLE_SET ask_odometer=off
+05-0947|Mốc theo km|tự soạn|mở|chuẩn|rửa kim phun ô tô ở 13.500 km >> làm ở tiệm anh Hùng|VEHICLE_LOG_NOTE note=Hùng
+05-0948|Mốc theo km|tự soạn|mở|chuẩn|thay bugi chiếc Vios ở 30 nghìn km >> hết 180k >> 1.500 km nữa nhắc|VEHICLE_PLAN_SET kind=thay bugi every_km=1500
+05-0949|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|đăng ký xe xe máy hết hạn 20/3/2027 >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=đăng ký xe before_days=14
+05-0950|Giấy tờ theo ngày|tự soạn|mở|chuẩn|phí đường bộ xe Vision hết hạn 20/3/2027 >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30,7
+05-0951|Giấy tờ theo ngày|tự soạn|mở|chuẩn|phí đường bộ con Wave hết hạn 20/3/2027 >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=phí đường bộ due=2028-03-20
+05-0952|Giấy tờ theo ngày|tự soạn|mở|không dấu|đăng ký xe xe Vision hết hạn 20/3/2027 >> het han chua|VEHICLE_QUERY kind=đăng ký xe
+05-0953|Giấy tờ theo ngày|tự soạn|mở|chuẩn|phí đường bộ xe máy hết hạn 20/3/2027 >> còn bảo hiểm thì 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-0954|Giấy tờ theo ngày|tự soạn|mở|không dấu|phí đường bộ xe của vợ hết hạn 20/3/2027 >> dong phi duong bo het 1tr2|EXPENSE_ADD label=phí đường bộ amount=1200000
+05-0955|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|đăng ký xe con SH hết hạn 20/3/2027 >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-03-30
+05-0956|Giấy tờ theo ngày|tự soạn|mở|viết tắt|đăng ký xe của xe Vision tới 20/3 năm sau là hết >> xe có nhg giấy tờ j sắp hết hạn|VEHICLE_QUERY group=papers
+05-0957|Giấy tờ theo ngày|tự soạn|mở|chuẩn|phí đường bộ của con SH tới 20/3 năm sau là hết >> lưu ảnh giấy đó được không|ASK
+05-0958|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|phí đường bộ xe của vợ hết hạn 20/3/2027 >> nhac truoc 2 tuan >> thôi 1 thg cho chắc|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-0959|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|nhớ giúp bảo hiểm xe của vợ 20/3/2027 hết hạn >> à xong vụ bảo hiểm rồi|ASK kind=bảo hiểm
+05-0960|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con SH với xe tải nhỏ >> thay lốp xe tải nhỏ hôm nay ở 21k km|VEHICLE_SERVICE_LOG vehicle=xe tải nhỏ kind=thay lốp km=21000
+05-0961|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có chiếc Vios với xe tải nhỏ >> mới thay lọc gió xong|ASK reason=which_vehicle
+05-0962|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có xe Vision với xe tải nhỏ >> xe Vision ay|VEHICLE_SELECT vehicle=xe Vision
+05-0963|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có ô tô với con Wave >> moi bao duong >> con Wave|VEHICLE_SERVICE_LOG vehicle=con Wave kind=bảo dưỡng
+05-0964|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có con Wave với xe của vợ >> xe nào sắp tới hạn thay lọc gió|VEHICLE_QUERY kind=thay lọc gió
+05-0965|Hai xe trở lên|tự soạn|cất riêng|không dấu|nhà mình có chiếc Vios với xe của vợ >> ban chiec Vios roi, bo ra di|ASK action=VEHICLE_REMOVE
+05-0966|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con SH với xe của vợ >> tốn cho xe của vợ bao nhiêu rồi|VEHICLE_COST vehicle=xe của vợ
+05-0967|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe tải nhỏ với xe máy >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-0968|Hai xe trở lên|tự soạn|mở|không dấu|nhà mình có con Wave với xe Vision >> xe Vision bien so duoi 88|VEHICLE_SET vehicle=xe Vision plate=88
+05-0969|Hai xe trở lên|tự soạn|cất riêng|không dấu|nhà mình có xe Vision với con SH >> xe Vision 30 nghin km, con SH 45.300 km|VEHICLE_ODOMETER km=30000,45300
+05-0970|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi con Wave ở 5.800 km >> đổ xăng 80k|EXPENSE_ADD label=đổ xăng amount=80000
+05-0971|Dễ nhầm|tự soạn|mở|chuẩn|thay má phanh ô tô ở 8.200 km >> gửi xe 100k|EXPENSE_ADD label=gửi xe amount=100000
+05-0972|Dễ nhầm|tự soạn|mở|chuẩn|bảo dưỡng xe tải nhỏ ở 21k km >> từ nhà tới công ty 12 km|NONE
+05-0973|Dễ nhầm|tự soạn|mở|không dấu|thay má phanh xe tải nhỏ ở 5.800 km >> chay bo duoc 5 km|NONE
+05-0974|Dễ nhầm|tự soạn|mở|không dấu|thay nhớt xe của vợ ở 13.500 km >> Lan moi mua o to dep lam|NONE
+05-0975|Dễ nhầm|tự soạn|mở|chuẩn|rửa kim phun xe máy ở 12.000 km >> mai 2h chiều nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=14:00
+05-0976|Dễ nhầm|tự soạn|cất riêng|chuẩn|thay nhớt con SH ở 30 nghìn km >> Quân mượn con SH rồi|ASK
+05-0977|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi xe máy ở 21k km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-0978|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi chiếc Vios ở 12.000 km >> tốc độ tối đa 80 km một giờ|NONE
+05-0979|Mốc theo km|tự soạn|mở|chuẩn|chiếc Vios vừa thay bugi, đang 5.800 km >> 10.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay bugi every_km=10000
+05-0980|Mốc theo km|tự soạn|cất riêng|chuẩn|ô tô vừa thay nước làm mát, đang 30 nghìn km >> cứ 10.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=10000
+05-0981|Mốc theo km|tự soạn|cất riêng|chuẩn|con SH vừa thay lốp, đang 5.800 km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay lốp every_months=6
+05-0982|Mốc theo km|tự soạn|mở|chuẩn|ô tô vừa thay lọc gió, đang 30 nghìn km >> hết 500k|EXPENSE_ADD label=thay lọc gió amount=500000
+05-0983|Mốc theo km|tự soạn|mở|viết tắt|ô tô vừa thay lọc gió, đang 45.300 km >> giờ nó 30 nghìn r|VEHICLE_ODOMETER km=30000
+05-0984|Mốc theo km|tự soạn|mở|thêm từ đệm|con Wave vừa rửa kim phun, đang 8.200 km >> nhầm, 21k km mới đúng nhe|VEHICLE_ODOMETER km=21000
+05-0985|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay nhớt, đang 13.500 km >> khi nào phải thay nhớt lại|VEHICLE_QUERY kind=thay nhớt
+05-0986|Mốc theo km|tự soạn|mở|không dấu|xe tải nhỏ vừa rửa kim phun, đang 30 nghìn km >> con bao nhieu km nua|VEHICLE_QUERY kind=rửa kim phun
+05-0987|Mốc theo km|tự soạn|mở|chuẩn|xe máy vừa thay má phanh, đang 5.800 km >> còn thay bugi thì sao|VEHICLE_QUERY kind=thay bugi
+05-0988|Mốc theo km|tự soạn|mở|thêm từ đệm|xe của vợ vừa bảo dưỡng, đang 5.800 km >> tháng mình chạy tầm 800 km nha|VEHICLE_SET monthly_km=800
+05-0989|Mốc theo km|tự soạn|mở|thêm từ đệm|xe máy vừa thay lọc gió, đang 30 nghìn km >> này mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-0990|Mốc theo km|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay lọc gió, đang 8.200 km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-0991|Mốc theo km|tự soạn|mở|không dấu|ô tô vừa rửa kim phun, đang 45.300 km >> lam o tiem anh Thao|VEHICLE_LOG_NOTE note=Thảo
+05-0992|Mốc theo km|tự soạn|mở|chuẩn|xe Vision vừa thay lọc gió, đang 13.500 km >> hết 3tr5 >> 5.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=5000
+05-0993|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|đăng kiểm của con SH tới 20/3 năm sau là hết >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=đăng kiểm before_days=14
+05-0994|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bảo hiểm ô tô 20/3/2027 hết hạn >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30,7
+05-0995|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng kiểm của con SH tới 20/3 năm sau là hết >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=đăng kiểm due=2028-03-20
+05-0996|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|bảo hiểm của con SH tới 20/3 năm sau là hết >> này hết hạn chưa|VEHICLE_QUERY kind=bảo hiểm
+05-0997|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bằng lái của xe của vợ tới 20/3 năm sau là hết >> còn bảo hiểm thì 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-0998|Giấy tờ theo ngày|tự soạn|mở|chuẩn|đăng ký xe của xe của vợ tới 20/3 năm sau là hết >> đóng đăng ký xe hết 3tr5|EXPENSE_ADD label=đăng ký xe amount=3500000
+05-0999|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|bảo hiểm của con Wave tới 20/3 năm sau là hết >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-03-30
+05-1000|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|phí đường bộ của ô tô tới 20/3 năm sau là hết >> này xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-1001|Giấy tờ theo ngày|tự soạn|mở|chuẩn|bằng lái của xe máy tới 20/3 năm sau là hết >> lưu ảnh giấy đó được không|ASK
+05-1002|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|phí đường bộ của chiếc Vios tới 20/3 năm sau là hết >> nhac truoc 2 tuan >> thôi 1 tháng cho chắc|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-1003|Giấy tờ theo ngày|tự soạn|mở|viết tắt|phí đường bộ con Wave hết hạn 20/3/2027 >> xong vụ phí đường bộ r|ASK kind=phí đường bộ
+05-1004|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe tải nhỏ và chiếc Vios vào sổ xe >> thay lọc gió chiếc Vios hôm nay ở 13.500 km|VEHICLE_SERVICE_LOG vehicle=chiếc Vios kind=thay lọc gió km=13500
+05-1005|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe của vợ và con Wave vào sổ xe >> mới thay nước làm mát xong|ASK reason=which_vehicle
+05-1006|Hai xe trở lên|tự soạn|mở|chuẩn|thêm con SH và ô tô vào sổ xe >> con SH ấy|VEHICLE_SELECT vehicle=con SH
+05-1007|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe máy và con Wave vào sổ xe >> mới thay má phanh >> con Wave|VEHICLE_SERVICE_LOG vehicle=con Wave kind=thay má phanh
+05-1008|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm ô tô và xe của vợ vào sổ xe >> xe nào sắp tới hạn thay lọc gió|VEHICLE_QUERY kind=thay lọc gió
+05-1009|Hai xe trở lên|tự soạn|cất riêng|chuẩn|thêm ô tô và con Wave vào sổ xe >> bán ô tô rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-1010|Hai xe trở lên|tự soạn|mở|không dấu|thêm xe Vision và xe tải nhỏ vào sổ xe >> ton cho xe tai nho bao nhieu roi|VEHICLE_COST vehicle=xe tải nhỏ
+05-1011|Hai xe trở lên|tự soạn|mở|thêm từ đệm|thêm con Wave và ô tô vào sổ xe >> ê cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-1012|Hai xe trở lên|tự soạn|mở|chuẩn|thêm ô tô và con SH vào sổ xe >> con SH biển số đuôi 88|VEHICLE_SET vehicle=con SH plate=88
+05-1013|Hai xe trở lên|tự soạn|cất riêng|không dấu|thêm ô tô và con SH vào sổ xe >> o to 12.000 km, con SH 45.300 km|VEHICLE_ODOMETER km=12000,45300
+05-1014|Dễ nhầm|tự soạn|mở|thêm từ đệm|con SH vừa thay lốp, đang 30 nghìn km >> đổ xăng 80k nhá|EXPENSE_ADD label=đổ xăng amount=80000
+05-1015|Dễ nhầm|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay nước làm mát, đang 30 nghìn km >> gửi xe 25k|EXPENSE_ADD label=gửi xe amount=25000
+05-1016|Dễ nhầm|tự soạn|mở|không dấu|xe của vợ vừa thay bugi, đang 45.300 km >> tu nha toi cong ty 12 km|NONE
+05-1017|Dễ nhầm|tự soạn|mở|chuẩn|xe tải nhỏ vừa thay má phanh, đang 21k km >> chạy bộ được 5 km|NONE
+05-1018|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe máy vừa bảo dưỡng, đang 30 nghìn km >> bot ơi Ngọc mới mua xe tải nhỏ đẹp lắm|NONE
+05-1019|Dễ nhầm|tự soạn|mở|chuẩn|ô tô vừa thay nhớt, đang 5.800 km >> mai 9 giờ tối nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=21:00
+05-1020|Dễ nhầm|tự soạn|cất riêng|không dấu|ô tô vừa rửa kim phun, đang 30 nghìn km >> Nam muon o to roi|ASK
+05-1021|Dễ nhầm|tự soạn|mở|thêm từ đệm|xe máy vừa thay nhớt, đang 30 nghìn km >> này xe bus số 32 chạy tới mấy giờ|NONE
+05-1022|Dễ nhầm|tự soạn|mở|chuẩn|xe Vision vừa thay bugi, đang 5.800 km >> tốc độ tối đa 80 km một giờ|NONE
+05-1023|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 5.800 km >> 10.000 km nữa thay tiếp|VEHICLE_PLAN_SET kind=thay nước làm mát every_km=10000
+05-1024|Mốc theo km|tự soạn|cất riêng|không dấu|hôm nay thay bugi lúc 21k km >> cu 1.500 cay thi nhac|VEHICLE_PLAN_SET kind=thay bugi every_km=1500
+05-1025|Mốc theo km|tự soạn|cất riêng|chuẩn|hôm nay thay lọc gió lúc 45.300 km >> hoặc 6 tháng, cái nào tới trước thì nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_months=6
+05-1026|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 45.300 km >> hết 500k|EXPENSE_ADD label=thay nước làm mát amount=500000
+05-1027|Mốc theo km|tự soạn|mở|viết tắt|hôm nay rửa kim phun lúc 45.300 km >> giờ nó 5.800 r|VEHICLE_ODOMETER km=5800
+05-1028|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 45.300 km >> nhầm, 13.500 km mới đúng|VEHICLE_ODOMETER km=13500
+05-1029|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nhớt lúc 21k km >> khi nào phải thay nhớt lại|VEHICLE_QUERY kind=thay nhớt
+05-1030|Mốc theo km|tự soạn|mở|chuẩn|hôm nay bảo dưỡng lúc 21k km >> còn bao nhiêu km nữa|VEHICLE_QUERY kind=bảo dưỡng
+05-1031|Mốc theo km|tự soạn|mở|chuẩn|hôm nay rửa kim phun lúc 8.200 km >> còn thay nhớt thì sao|VEHICLE_QUERY kind=thay nhớt
+05-1032|Mốc theo km|tự soạn|mở|thêm từ đệm|hôm nay thay nước làm mát lúc 12.000 km >> tháng mình chạy tầm 800 km nhé|VEHICLE_SET monthly_km=800
+05-1033|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay nước làm mát lúc 8.200 km >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-1034|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay má phanh lúc 30 nghìn km >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-1035|Mốc theo km|tự soạn|mở|chuẩn|hôm nay rửa kim phun lúc 5.800 km >> làm ở tiệm anh Khoa|VEHICLE_LOG_NOTE note=Khoa
+05-1036|Mốc theo km|tự soạn|mở|chuẩn|hôm nay thay lọc gió lúc 30 nghìn km >> hết 35k >> 2.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=2000
+05-1037|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|xe máy bảo hiểm hạn 20/3/2027 >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=bảo hiểm before_days=14
+05-1038|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|xe tải nhỏ đăng kiểm hạn 20/3/2027 >> nhắc trước một tháng với một tuần nhé|VEHICLE_PLAN_SET kind=đăng kiểm before_days=30,7
+05-1039|Giấy tờ theo ngày|tự soạn|mở|chuẩn|con Wave bằng lái hạn 20/3/2027 >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=bằng lái due=2028-03-20
+05-1040|Giấy tờ theo ngày|tự soạn|mở|không dấu|chiếc Vios đăng ký xe hạn 20/3/2027 >> het han chua|VEHICLE_QUERY kind=đăng ký xe
+05-1041|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|xe tải nhỏ phí đường bộ hạn 20/3/2027 >> ờ còn bảo hiểm thì 5/1|VEHICLE_PLAN_SET kind=bảo hiểm due=2027-01-05
+05-1042|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe máy đăng ký xe hạn 20/3/2027 >> đóng đăng ký xe hết 450k|EXPENSE_ADD label=đăng ký xe amount=450000
+05-1043|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|xe máy phí đường bộ hạn 20/3/2027 >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=phí đường bộ due=2027-03-30
+05-1044|Giấy tờ theo ngày|tự soạn|mở|chuẩn|con SH bằng lái hạn 20/3/2027 >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-1045|Giấy tờ theo ngày|tự soạn|mở|chuẩn|xe máy đăng kiểm hạn 20/3/2027 >> lưu ảnh giấy đó được không|ASK
+05-1046|Giấy tờ theo ngày|tự soạn|cất riêng|không dấu|chiếc Vios bảo hiểm hạn 20/3/2027 >> nhac truoc 2 tuan >> thôi 1 tháng cho chắc nha|VEHICLE_PLAN_SET kind=bảo hiểm before_days=30
+05-1047|Giấy tờ theo ngày|tự soạn|mở|không dấu|bảo hiểm của ô tô tới 20/3 năm sau là hết >> xong vu bao hiem roi|ASK kind=bảo hiểm
+05-1048|Hai xe trở lên|tự soạn|mở|viết tắt|quản lý giúp hai xe: chiếc Vios, xe máy >> thay nhớt xe máy hnay ở 13.500 km|VEHICLE_SERVICE_LOG vehicle=xe máy kind=thay nhớt km=13500
+05-1049|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: con Wave, xe Vision >> mới rửa kim phun xong|ASK reason=which_vehicle
+05-1050|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: xe tải nhỏ, xe của vợ >> xe tải nhỏ ấy|VEHICLE_SELECT vehicle=xe tải nhỏ
+05-1051|Hai xe trở lên|tự soạn|mở|không dấu|quản lý giúp hai xe: ô tô, xe tải nhỏ >> mới thay lọc gió >> xe tai nho|VEHICLE_SERVICE_LOG vehicle=xe tải nhỏ kind=thay lọc gió
+05-1052|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: ô tô, chiếc Vios >> xe nào sắp tới hạn thay nước làm mát|VEHICLE_QUERY kind=thay nước làm mát
+05-1053|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: ô tô, xe Vision >> bán ô tô rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-1054|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: chiếc Vios, xe của vợ >> tốn cho xe của vợ bao nhiêu rồi|VEHICLE_COST vehicle=xe của vợ
+05-1055|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: ô tô, xe của vợ >> cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-1056|Hai xe trở lên|tự soạn|mở|chuẩn|quản lý giúp hai xe: ô tô, con Wave >> con Wave biển số đuôi 88|VEHICLE_SET vehicle=con Wave plate=88
+05-1057|Hai xe trở lên|tự soạn|cất riêng|chuẩn|quản lý giúp hai xe: xe Vision, xe của vợ >> xe Vision 45.300 km, xe của vợ 12.000 km|VEHICLE_ODOMETER km=45300,12000
+05-1058|Dễ nhầm|tự soạn|mở|chuẩn|thay lọc gió ô tô ở 8.200 km >> đổ xăng 25k|EXPENSE_ADD label=đổ xăng amount=25000
+05-1059|Dễ nhầm|tự soạn|mở|không dấu|thay lọc gió xe tải nhỏ ở 30 nghìn km >> gui xe 30 ngan|EXPENSE_ADD label=gửi xe amount=30000
+05-1060|Dễ nhầm|tự soạn|mở|chuẩn|thay lốp xe Vision ở 5.800 km >> từ nhà tới công ty 12 km|NONE
+05-1061|Dễ nhầm|tự soạn|mở|không dấu|thay nước làm mát con Wave ở 12.000 km >> chay bo duoc 5 km|NONE
+05-1062|Dễ nhầm|tự soạn|mở|không dấu|thay lốp ô tô ở 45.300 km >> Tuan moi mua xe may dep lam|NONE
+05-1063|Dễ nhầm|tự soạn|mở|chuẩn|rửa kim phun xe của vợ ở 13.500 km >> mai 15h nhắc đem xe đi rửa|REMINDER_ADD date=2026-12-17 time=15:00
+05-1064|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|rửa kim phun con SH ở 5.800 km >> ờ Hùng mượn con SH rồi|ASK
+05-1065|Dễ nhầm|tự soạn|mở|chuẩn|thay bugi ô tô ở 8.200 km >> xe bus số 32 chạy tới mấy giờ|NONE
+05-1066|Dễ nhầm|tự soạn|mở|chuẩn|thay nhớt con Wave ở 13.500 km >> tốc độ tối đa 80 km một giờ|NONE
+05-1067|Mốc theo km|tự soạn|mở|chuẩn|xe máy chạy được 21k km, mới bảo dưỡng xong >> 1.500 km nữa thay tiếp|VEHICLE_PLAN_SET kind=bảo dưỡng every_km=1500
+05-1068|Mốc theo km|tự soạn|cất riêng|chuẩn|ô tô chạy được 21k km, mới thay má phanh xong >> cứ 3.000 cây thì nhắc|VEHICLE_PLAN_SET kind=thay má phanh every_km=3000
+05-1069|Mốc theo km|tự soạn|cất riêng|không dấu|xe của vợ chạy được 12.000 km, mới thay lốp xong >> hoac 6 thang, cai nao toi truoc thi nhac|VEHICLE_PLAN_SET kind=thay lốp every_months=6
+05-1070|Mốc theo km|tự soạn|mở|không dấu|chiếc Vios chạy được 5.800 km, mới bảo dưỡng xong >> het 500k|EXPENSE_ADD label=bảo dưỡng amount=500000
+05-1071|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ chạy được 5.800 km, mới thay lọc gió xong >> giờ nó 21k rồi|VEHICLE_ODOMETER km=21000
+05-1072|Mốc theo km|tự soạn|mở|chuẩn|xe Vision chạy được 45.300 km, mới thay nước làm mát xong >> nhầm, 12.000 km mới đúng|VEHICLE_ODOMETER km=12000
+05-1073|Mốc theo km|tự soạn|mở|chuẩn|ô tô chạy được 21k km, mới rửa kim phun xong >> khi nào phải rửa kim phun lại|VEHICLE_QUERY kind=rửa kim phun
+05-1074|Mốc theo km|tự soạn|mở|không dấu|xe tải nhỏ chạy được 5.800 km, mới thay nước làm mát xong >> con bao nhieu km nua|VEHICLE_QUERY kind=thay nước làm mát
+05-1075|Mốc theo km|tự soạn|mở|chuẩn|con Wave chạy được 30 nghìn km, mới thay lọc gió xong >> còn thay nước làm mát thì sao|VEHICLE_QUERY kind=thay nước làm mát
+05-1076|Mốc theo km|tự soạn|mở|không dấu|xe Vision chạy được 5.800 km, mới bảo dưỡng xong >> thang minh chay tam 800 km|VEHICLE_SET monthly_km=800
+05-1077|Mốc theo km|tự soạn|mở|chuẩn|xe máy chạy được 8.200 km, mới bảo dưỡng xong >> mỗi tháng hỏi mình số km một lần nha|VEHICLE_SET ask_odometer=monthly
+05-1078|Mốc theo km|tự soạn|mở|chuẩn|con Wave chạy được 12.000 km, mới thay má phanh xong >> đừng hỏi số km nữa|VEHICLE_SET ask_odometer=off
+05-1079|Mốc theo km|tự soạn|mở|chuẩn|xe của vợ chạy được 21k km, mới thay nhớt xong >> làm ở tiệm anh Mai|VEHICLE_LOG_NOTE note=Mai
+05-1080|Mốc theo km|tự soạn|mở|không dấu|ô tô chạy được 30 nghìn km, mới thay lọc gió xong >> het 90k >> 5.000 km nữa nhắc|VEHICLE_PLAN_SET kind=thay lọc gió every_km=5000
+05-1081|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp phí đường bộ xe máy 20/3/2027 hết hạn >> nhắc trước 2 tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=14
+05-1082|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp phí đường bộ con SH 20/3/2027 hết hạn >> nhắc trước một tháng với một tuần|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30,7
+05-1083|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp phí đường bộ chiếc Vios 20/3/2027 hết hạn >> gia hạn rồi, thêm một năm|VEHICLE_PLAN_SET kind=phí đường bộ due=2028-03-20
+05-1084|Giấy tờ theo ngày|tự soạn|mở|thêm từ đệm|nhớ giúp phí đường bộ con Wave 20/3/2027 hết hạn >> à hết hạn chưa|VEHICLE_QUERY kind=phí đường bộ
+05-1085|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bảo hiểm xe tải nhỏ 20/3/2027 hết hạn >> còn đăng ký xe thì 5/1|VEHICLE_PLAN_SET kind=đăng ký xe due=2027-01-05
+05-1086|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp bằng lái ô tô 20/3/2027 hết hạn >> đóng bằng lái hết 120k|EXPENSE_ADD label=bằng lái amount=120000
+05-1087|Giấy tờ theo ngày|tự soạn|cất riêng|chuẩn|nhớ giúp bằng lái ô tô 20/3/2027 hết hạn >> à 30/3 chứ không phải 20/3|VEHICLE_PLAN_SET kind=bằng lái due=2027-03-30
+05-1088|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp đăng ký xe con Wave 20/3/2027 hết hạn >> xe có những giấy tờ gì sắp hết hạn|VEHICLE_QUERY group=papers
+05-1089|Giấy tờ theo ngày|tự soạn|mở|chuẩn|nhớ giúp phí đường bộ chiếc Vios 20/3/2027 hết hạn >> lưu ảnh giấy đó được không|ASK
+05-1090|Giấy tờ theo ngày|tự soạn|cất riêng|viết tắt|phí đường bộ xe Vision hết hạn 20/3/2027 >> nhắc trước 2 tuần >> thôi 1 thg cho chắc|VEHICLE_PLAN_SET kind=phí đường bộ before_days=30
+05-1091|Giấy tờ theo ngày|tự soạn|mở|chuẩn|con SH bằng lái hạn 20/3/2027 >> xong vụ bằng lái rồi|ASK kind=bằng lái
+05-1092|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe tải nhỏ với con Wave >> rửa kim phun con Wave hôm nay ở 30 nghìn km|VEHICLE_SERVICE_LOG vehicle=con Wave kind=rửa kim phun km=30000
+05-1093|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có con Wave với xe tải nhỏ >> mới thay lọc gió xong|ASK reason=which_vehicle
+05-1094|Hai xe trở lên|tự soạn|mở|chuẩn|thêm xe tải nhỏ và con Wave vào sổ xe >> xe tải nhỏ ấy|VEHICLE_SELECT vehicle=xe tải nhỏ
+05-1095|Hai xe trở lên|tự soạn|mở|chuẩn|nhà mình có xe máy với con SH >> mới thay nước làm mát >> con SH|VEHICLE_SERVICE_LOG vehicle=con SH kind=thay nước làm mát
+05-1096|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có xe tải nhỏ với chiếc Vios >> xe nào sắp tới hạn thay nước làm mát|VEHICLE_QUERY kind=thay nước làm mát
+05-1097|Hai xe trở lên|tự soạn|cất riêng|chuẩn|nhà mình có xe Vision với xe tải nhỏ >> bán xe Vision rồi, bỏ ra đi|ASK action=VEHICLE_REMOVE
+05-1098|Hai xe trở lên|tự soạn|mở|thêm từ đệm|nhà mình có xe của vợ với con SH >> bot ơi tốn cho con SH bao nhiêu rồi|VEHICLE_COST vehicle=con SH
+05-1099|Hai xe trở lên|tự soạn|mở|thêm từ đệm|nhà mình có ô tô với chiếc Vios >> bot ơi cái kia thì sao|VEHICLE_QUERY vehicle=other
+05-1100|Hai xe trở lên|tự soạn|mở|thêm từ đệm|nhà mình có xe của vợ với con SH >> này con SH biển số đuôi 88|VEHICLE_SET vehicle=con SH plate=88

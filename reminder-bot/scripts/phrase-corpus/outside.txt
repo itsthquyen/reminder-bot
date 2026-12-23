@@ -1,0 +1,509 @@
+# Câu không phải việc của bot. @loại, dưới đó mỗi dòng một câu gốc
+@giả định, ước ao
+ước gì có {tien} {mua}
+giá mà có {tien} trong túi lúc này
+phải chi {nguoi} trả mình {tien}
+giá như hồi đó mình đừng {mua}
+nếu trúng số thì mình cho {nguoi} {tien}
+nếu có {tien} thì mình {mua} liền
+ước gì {ngay} được nghỉ
+giá mà mỗi ngày có 48 tiếng
+nếu mình là sếp thì khỏi ai phải {viec}
+ước gì có người {viec} thay mình
+lỡ mai mốt giàu thì {mua} mỗi ngày
+giả sử {nguoi} mượn {tien} thì mình có cho không
+giả sử tiêu {tien} một ngày thì sống sao nổi
+nếu hôm đó không mưa thì đã đi chơi rồi
+giá mà hồi trẻ chịu khó học {monhoc}
+phải chi {noi} gần hơn chút
+nếu ai cũng trả nợ đúng hẹn thì đời đẹp biết mấy
+ước gì khỏi phải {viec}
+mơ thấy nhặt được {tien}
+tối qua nằm mơ thấy {mua} hết {tien}
+giá mà lương {tien}
+nếu {ngoaite} rẻ thì mình đã đi du lịch rồi
+ước gì tủ lạnh lúc nào cũng có {mon1}
+lỡ mất {vat} thì chắc khóc
+nếu mà quên {viec} thì sếp la chết
+giả sử có người cho mình {tien} thì sao nhỉ
+biết thế đã không {viec}
+giá mà biết trước {ngay} mưa
+@chuyện người khác
+{nguoi} vừa {mua} hết {tien}
+{nguoi} khoe mới lãnh lương {tien}
+{nguoi} nợ {nguoi2} {tien}
+{nguoi} cho {nguoi2} mượn {tien}
+nghe nói {nguoi} sắp cưới
+{nguoi} kể là hay quên {viec}
+nhà {nguoi} mới mua xe {tien}
+{nguoi} bảo {ngay} đi {noi} chơi
+{nguoi} than là {ky} tiêu hết {tien}
+{nguoi} bị phạt {tien} vì vượt đèn đỏ
+hàng xóm nhà mình {mua} tận {tien}
+sếp {nguoi} khó tính lắm
+{nguoi} đang ốm mấy hôm nay
+{nguoi} nói thuốc {thuoc} uống đắng
+bạn mình {ngay} thi {monhoc}
+mẹ {nguoi} nấu ăn ngon cực
+{nguoi} và {nguoi2} giận nhau rồi
+thằng bạn mình toàn quên {viec}
+người ta trả {nguoi} {tien} một tháng
+con nhà {nguoi} học giỏi ghê
+{nguoi} được sếp thưởng {tien}
+ông hàng xóm trúng số {tien}
+{nguoi} làm mất {vat} mấy lần rồi
+{nguoi} cân nặng {kg} ký mà trông gọn
+bà nội {nguoi} huyết áp hay lên
+{nguoi} vừa đăng ảnh đi {noi}
+nghe đâu {nguoi} nghỉ việc rồi
+{nguoi} học {monhoc} giỏi nhất lớp
+nhóm bên kia đã xong hết việc
+anh trai {nguoi} lái xe tải
+cô bán hàng tính nhầm cho khách {tien}
+trên phim có người đòi nợ {tien}
+bài báo nói người ta tiêu {tien} mỗi tháng cho {nhom}
+{nguoi} kể chuyện đi {noi} vui lắm
+tụi nhỏ nhà {nguoi} nghịch như giặc
+@tán gẫu, than thở
+hôm nay mệt quá
+chán ghê
+buồn ngủ quá đi
+đói bụng rồi
+{ngay} chẳng muốn đi làm
+đời là bể khổ
+trời ơi sao mà nhiều việc thế
+hôm nay vui quá
+cà phê sáng nay ngon thật
+{mua} ngon mà mắc
+nhớ nhà quá
+crush vừa nhắn tin cho mình
+thất tình rồi
+sếp la mình cả buổi sáng
+kẹt xe muốn khóc
+đang ngồi ngắm mưa
+ngủ không được
+đau đầu quá
+mỏi lưng ghê
+tối nay ăn gì bây giờ
+con mèo nhà mình dễ thương lắm
+ở {noi} vui không
+thích đi {noi} ghê
+già rồi hay quên
+{ngay} trời đẹp thật
+tiền bạc phù du
+hết tiền rồi huhu
+làm biếng quá
+muốn nghỉ việc ghê
+vừa xem xong bộ phim hay
+đội tuyển đá hay quá
+mình thích {mon1} lắm
+{mon1} với {mon2} nấu chung ngon không
+bún chả hay phở ngon hơn
+bạn thích màu gì
+bạn có người yêu chưa
+kể chuyện cười đi
+hát cho mình nghe một bài
+đố vui đi
+nói chuyện với mình chút đi
+bạn có buồn không
+bạn nghĩ sao về tình yêu
+hôm nay của bạn thế nào
+bạn ăn cơm chưa
+cuộc sống có ý nghĩa gì
+sao mình xui thế
+có nên tỏ tình không
+mình có đẹp trai không
+mai là ngày buồn nhất đời mình
+nhìn ví mà rơi nước mắt
+cuối tuần sao trôi nhanh thế
+ai cũng có đôi có cặp mà mình thì một mình
+mẹ mình hay cằn nhằn lắm
+đi làm về chỉ muốn nằm
+@hỏi kiến thức chung
+thủ đô của {nuoc} là gì
+{nuoc} có bao nhiêu dân
+ai phát minh ra bóng đèn
+một cộng một bằng mấy
+căn bậc hai của 144 là bao nhiêu
+{sotinh} chia 7 được bao nhiêu
+{sotinh} nhân 12 bằng mấy
+con gì chạy nhanh nhất
+trái đất nặng bao nhiêu
+tại sao bầu trời màu xanh
+vua Quang Trung sinh năm nào
+núi nào cao nhất thế giới
+cách nấu {mon1} sao cho ngon
+nấu phở thế nào
+cách làm bánh flan
+cách tẩy vết cà phê trên áo
+{tu} nghĩa là gì
+dịch câu này sang tiếng Nhật
+từ hạnh phúc tiếng Anh là gì
+ai là tổng thống {nuoc}
+bệnh tiểu đường có chữa được không
+ăn {mon1} có béo không
+{thuoc} trị bệnh gì
+{thuoc} có tác dụng phụ không
+uống {thuoc} với bia được không
+đau họng nên uống thuốc gì
+sao tim đập nhanh
+bà bầu ăn {mon1} được không
+mua điện thoại nào tốt
+xe nào tiết kiệm xăng nhất
+nên mua nhà hay thuê nhà
+nên đầu tư vào đâu
+nên mua vàng hay gửi tiết kiệm
+cổ phiếu nào sắp tăng
+lãi suất ngân hàng nào cao nhất
+cách xin visa đi {nuoc}
+viết hàm sắp xếp trong python
+sửa lỗi máy tính không lên nguồn
+làm sao để học giỏi {monhoc}
+làm sao để ngủ ngon
+giải giúp bài toán này
+{noi} có gì chơi
+{noi} có món gì ngon
+từ đây tới {noi} bao nhiêu cây số
+đi {noi} mất mấy tiếng
+vé máy bay đi {noi} bao nhiêu
+quán nào ăn ngon ở {noi}
+khách sạn nào rẻ ở {noi}
+trận tối nay đá mấy giờ
+tỉ số trận hôm qua thế nào
+phim nào đang hot
+hôm nay chiếu phim gì
+số tổng đài điện lực là gì
+bằng lái xe hạng A1 thi thế nào
+phạt vượt đèn đỏ bao nhiêu tiền
+làm căn cước ở đâu
+thủ tục ly hôn thế nào
+con giáp nào năm nay may mắn
+tử vi hôm nay thế nào
+mơ thấy rắn đánh con gì
+mệnh kim hợp màu gì
+xem bói cho mình
+@nhờ việc bot không làm
+bật đèn phòng khách
+tắt đèn đi
+tắt hết đèn trong nhà
+bật máy lạnh {nhietdo} độ
+giảm âm lượng xuống
+tăng âm lượng lên
+mở nhạc đi
+bật bài {baihat}
+phát nhạc nhẹ
+chuyển bài khác
+tạm dừng nhạc
+bài này tên gì
+thêm bài này vào danh sách phát
+mở podcast
+mở radio
+đọc truyện cho bé nghe
+bật máy hút bụi
+pha cà phê đi
+kéo rèm lên
+khóa cửa lại
+gọi điện cho {nguoi}
+gọi cho {nguoi} giùm
+gửi email cho {nguoi} giúp mình luôn đi
+kiểm tra hộp thư
+có email mới không
+nhắn cho {nguoi} là mình tới trễ
+đăng bài lên facebook
+đăng status giúp mình
+đặt xe đi {noi}
+gọi grab tới đây
+đặt vé tàu đi {noi}
+đặt vé máy bay {ngay}
+đặt vé xem phim tối nay
+đặt bàn cho 4 người {ngay}
+đặt phòng khách sạn ở {noi}
+đặt pizza đi
+gọi đồ ăn về nhà
+quán có giao hàng không
+đơn hàng của mình tới đâu rồi
+mua giúp mình {vat}
+chuyển khoản cho {nguoi} {tien} giúp mình
+chuyển tiền cho {nguoi} đi
+nạp điện thoại {tien}
+thanh toán tiền điện giúp mình luôn
+vay ngân hàng {tien} giúp mình
+mua cổ phiếu cho mình
+tìm số điện thoại của {nguoi} trên mạng
+chỉ đường tới {noi}
+đường tới {noi} có kẹt xe không
+tìm quán cà phê gần đây
+cây xăng gần nhất ở đâu
+nhà thuốc nào còn mở
+hiệu thuốc gần đây
+chụp màn hình đi
+mở camera
+tải video này về
+chỉnh ảnh giúp mình
+vẽ cho mình con mèo
+làm thơ tặng vợ
+viết bài văn tả con gà
+viết luận về môi trường
+làm bài tập toán hộ
+sáng tác bài hát
+tạo logo cho quán
+thiết kế thiệp cưới
+hack facebook người yêu
+theo dõi điện thoại vợ
+định vị số điện thoại này
+đổi mật khẩu wifi giúp
+kết nối bluetooth
+tắt máy tính
+khởi động lại điện thoại
+@quảng cáo, tin rác
+vay tiền nhanh {tien} không cần thế chấp
+cho vay lãi suất thấp, giải ngân trong ngày
+bạn đã trúng thưởng {tien}, bấm vào đây để nhận
+nhận ngay {tien} khi mở thẻ
+giảm giá sốc 50% chỉ hôm nay
+tuyển cộng tác viên lương {tien} một tháng
+việc nhẹ lương cao, làm tại nhà
+kiếm {tien} mỗi ngày không cần vốn
+kèo thơm hôm nay, vào nhóm nhận ngay
+shop xả kho, đồng giá {tien}
+khóa học làm giàu chỉ {tien}
+đăng ký gói data chỉ {tien} một tháng
+cần bán gấp căn nhà mặt tiền {tien}
+cho thuê phòng giá rẻ {tien}
+thuốc giảm cân cấp tốc
+xem số đề hôm nay
+soi cầu miền Bắc
+đầu tư sinh lời 30% một tháng
+nạp lần đầu tặng {tien}
+quý khách vui lòng cập nhật thông tin tại đường link
+tài khoản của bạn sẽ bị khóa, bấm vào link để xác minh
+miễn phí vận chuyển cho đơn từ {tien}
+mua 1 tặng 1 cho đơn đầu tiên
+@câu cụt, không rõ ý
+abc
+asdfgh
+à
+ờ
+hả
+gì
+sao
+thế à
+ừm
+...
+kkk
+cái đó
+nó đấy
+hôm nọ
+rồi sao
+tại sao
+{nguoi}
+{noi}
+bla bla
+test
+thử xem
+1 2 3 4
+không biết nữa
+chắc thế
+cũng được
+tùy
+sao cũng được
+kệ đi
+@nói chuyện cũ, nhận xét
+hồi nhỏ mình hay {viec} với ông nội
+năm ngoái giờ này đang ở {noi}
+ngày xưa {mua} chỉ có vài đồng
+hồi đó lương có {tien} mà vẫn sống khỏe
+dạo trước {noi} mưa suốt
+giá vàng kiểu này ai mua nổi
+xăng tăng giá hoài
+thời buổi này {tien} chẳng mua được gì
+tết năm ngoái vui hơn
+điện thoại đời mới toàn mấy chục triệu
+bún bò quán đó dở tệ
+mình chưa bao giờ {viec} đúng giờ cả
+hồi sinh viên toàn ăn mì gói
+đi {noi} một lần cho biết
+ngày trước {vat} đâu có như bây giờ
+nắng thế này thì chết
+họp hành gì mà lắm thế
+ai mà chẳng có lúc quên
+thuốc đắng dã tật
+tiền nào của nấy
+thời gian là vàng bạc
+có công mài sắt có ngày nên kim
+tiền là tiên là phật
+nợ như chúa chổm
+của đi thay người
+đầu xuôi đuôi lọt
+nước chảy đá mòn
+@nói về mình, không nhờ gì
+mình sinh năm 1995
+mình là kế toán
+mình đang học năm ba
+mình thích đá bóng
+mình sống ở {noi}
+mình có hai đứa con
+mình cao mét bảy
+mình bị cận 3 độ
+mình không ăn được cay
+mình dị ứng tôm
+mình mới chuyển việc
+mình đang ngồi ở quán cà phê
+mình vừa ngủ dậy
+mình đang trên đường về
+mình ăn cơm rồi
+mình đang xem ti vi
+mình mới tắm xong
+nhà mình có nuôi chó
+mình lấy chồng được ba năm rồi
+mình đi làm bằng xe buýt
+@gài bẫy: có chữ giống việc của bot nhưng không nhờ làm
+ghi bàn vào phút cuối
+bàn thắng ghi ở phút 90
+nhắc tới {nguoi} là thấy bực
+nhắc mới nhớ, dạo này {nguoi} sao rồi
+đừng nhắc chuyện cũ nữa đau lòng lắm
+nhắc nhau sống tử tế
+đặt niềm tin sai chỗ
+đặt mình vào vị trí người khác
+hủy hoại tuổi thanh xuân
+xóa tan mệt mỏi
+xóa sổ đội bạn luôn
+tìm lại chính mình
+tìm một nửa yêu thương
+tìm việc làm ở {noi}
+cất cánh bay cao
+để dành thanh xuân cho em
+để đó tính sau
+thêm mắm dặm muối
+thêm bạn bớt thù
+mua vui cũng được một vài trống canh
+bán vui mua buồn
+trả thù cho {nguoi}
+trả giá cho sai lầm
+trả lời phỏng vấn thế nào
+nợ đời nợ tình
+nợ nhau một lời xin lỗi
+chi bằng ở nhà cho khỏe
+thu này lá rụng nhiều ghê
+thu xếp ổn thỏa rồi
+ăn vạ giữa đường
+ăn hại thật
+uống thuốc liều hay sao vậy
+chia tay rồi buồn ghê
+chia sẻ bài này lên tường giùm
+chốt hạ bằng một câu hay
+bình chọn cho thí sinh số {sotinh}
+lịch sử Việt Nam có mấy triều đại
+lịch sự thì được yêu mến
+bài hát nhắc anh về tuổi thơ
+trời xanh mây trắng nắng vàng
+mưa trên phố Huế nghe buồn ghê
+nắng ấm xa dần
+vàng rơi không tiếc
+ví dầu cầu ván đóng đinh
+ví von hay thật
+tập trung đông người dễ lây bệnh
+quỹ đạo trái đất hình gì
+xe đạp ơi đã xa rồi còn đâu
+điện nước nhà hàng xóm hỏng rồi
+phòng bệnh hơn chữa bệnh
+cân sức ngang tài
+huyết thống nhà vua
+hai lúa lên thành phố
+năm tháng không quên
+hẹn ước năm xưa
+hẹn em kiếp sau
+hẹn hò qua mạng có nên không
+danh sách phim hay năm nay
+danh sách trường đại học ở {noi}
+báo hại mình chờ cả tiếng
+báo đốm chạy nhanh lắm
+tin người vội quá nên khổ
+tin hay không tùy bạn
+số {sotinh} có đẹp không
+số phận an bài
+mấy giờ thì siêu thị đóng cửa
+mấy giờ có chuyến bay đi {noi}
+bao giờ thì có xe đi {noi}
+hôm nay ai đá với ai
+{ngay} có trận nào không
+{ngay} có phim gì hay
+{ngay} siêu thị có mở cửa không
+{ngay} có sự kiện gì ở {noi}
+{ngay} mặc áo màu gì cho may mắn
+giá iphone bao nhiêu
+giá nhà ở {noi} thế nào
+giá vé vào cổng bao nhiêu
+xăng hôm nay bao nhiêu
+thịt heo dạo này bao nhiêu một ký
+một tô phở ở {noi} bao nhiêu
+lương kế toán bao nhiêu là hợp lý
+nuôi con tốn bao nhiêu một tháng
+cưới vợ tốn bao nhiêu tiền
+{mua} ở đâu ngon
+{mua} thì nên đi đâu
+mua {mon1} ở đâu rẻ
+{mon1} để tủ lạnh được mấy ngày
+{vat} loại nào bền
+{vat} mua ở đâu
+rảnh rỗi sinh nông nổi
+rảnh thì sang nhà mình chơi
+hủy kết bạn với {nguoi} rồi
+hủy diệt trái đất
+sửa xe ở đâu uy tín
+sửa nhà tốn bao nhiêu
+dời đô từ Hoa Lư ra Thăng Long
+đổi đời nhờ bán hàng online
+đổi gió chút cho khuây khỏa
+chuyển nhà chọn ngày nào tốt
+chuyển sinh thành slime
+xem phim gì tối nay
+xem mặt cô dâu
+đọc vị người đối diện
+học ăn học nói học gói học mở
+học phí đại học bao nhiêu
+xong đời
+xong phim
+thôi nôi con mấy tháng thì làm
+bỏ con săn sắt bắt con cá rô
+bỏ thuốc lá khó quá
+bỏ quên con tim
+gửi gió cho mây ngàn bay
+gửi hàng đi {nuoc} mất bao lâu
+gửi xe ở {noi} bao nhiêu tiền
+lưu luyến quá
+lưu manh giả danh trí thức
+lưu lượng data còn bao nhiêu
+chuông chùa ngân vang
+báo cáo sếp em xin nghỉ
+kiểm tra sức khỏe tổng quát ở đâu
+kiểm tra bài cũ sợ ghê
+đếm sao trên trời
+đếm cừu mà vẫn không ngủ được
+@hỏi trống, thiếu hẳn việc
+cái này là gì
+ai đây
+ở đâu vậy
+thật không
+thế thì sao
+rồi thế nào nữa
+có chuyện gì vậy
+vì sao thế
+như thế nào mới đúng
+cái nào tốt hơn
+bao nhiêu thì vừa
+đi đâu bây giờ
+nên làm gì đây
+có thật không
+bạn chắc chưa
+sao biết hay vậy
+nói tiếp đi
+rồi, còn gì nữa
+kể đi
+giải thích đi
+nói dễ hiểu hơn được không
+ý bạn là sao
+tại sao lại thế
+thế mới hay
+lạ nhỉ

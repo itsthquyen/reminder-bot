@@ -1,0 +1,1102 @@
+# 02 · Thời khóa biểu, ca làm. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+02-0001|Thêm buổi|massive:calendar_query|mở|câu thật|thêm vào thời khóa biểu môn Lý, thứ 2 và thứ 5, 9h30 >> kể nhiều hơn về sự kiện này|AGENDA_QUERY
+02-0002|Thêm buổi|massive:calendar_set|cất riêng|câu thật|mình có lớp Marketing thứ 3 với thứ 6 lúc 11h trưa ở C1.2 >> tạo lời nhắc trong mười năm phút để thay đổi chế độ giặt|REMINDER_ADD
+02-0003|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Lý 5h chiều thứ 2 và thứ 5 >> đi đến sự kiện tháng và xóa|ASK action=REMINDER_CANCEL
+02-0004|Thêm buổi|tatoeba:hoc|mở|câu thật|lịch học kỳ này: Lập trình Java 8h tối 2-4-6 >> Cô ấy sẽ viết một quyển sách về sinh học.|NONE
+02-0005|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thứ 2 và thứ 5 học Triết 9h30 phòng hội trường lớn >> tôi có cuộc hẹn nào vào cuối tuần này không|AGENDA_QUERY
+02-0006|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Kế toán thứ 3 với thứ 6 10 giờ kém 15 sân sau >> gửi thông báo cho bạn bè|REMINDER_ADD
+02-0007|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Triết 2-4-6 2h chiều sân sau >> xoá các sự kiện đã lên lịch của tôi nếu có thể|ASK action=REMINDER_CANCEL
+02-0008|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Marketing, 3-5-7, 11h trưa >> Tom tham gia vào lớp học tự vệ.|NONE
+02-0009|Thêm buổi|massive:calendar_query|mở|câu thật|3-5-7 học Tiếng Anh 11h trưa phòng C1.2 >> tôi có cuộc họp nào vào hôm nay không|AGENDA_QUERY
+02-0010|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Marketing, 3-5-7, 8h sáng >> mở lời nhắc về cuộc họp quản lý vào tuần tới vào thứ ba|REMINDER_ADD
+02-0011|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Giải tích 19h45 thứ 2 và thứ 5 >> mở lại và xóa tất cả các mục trên lịch|ASK action=REMINDER_CANCEL
+02-0012|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Lập trình Java, thứ 2 và thứ 5, 7h >> Tôi yêu thích thiên văn học.|NONE
+02-0013|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thời khóa biểu của mình: Giải tích thứ 2 và thứ 5 9 giờ tối phòng máy 3 >> sự kiện hôm nay ở đâu|AGENDA_QUERY
+02-0014|Thêm buổi|massive:calendar_set|mở|câu thật|3-5-7 học Kế toán 15h phòng D401 >> sắp xếp một cuộc họp với lê hoàng từ bộ phận kế toán|REMINDER_ADD
+02-0015|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Thể dục, 2-4-6, 6 rưỡi sáng >> huỷ cuộc hẹn của tôi vào ngày mười hai trong lịch của tôi|ASK action=REMINDER_CANCEL
+02-0016|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Thể dục, thứ 2 và thứ 5, 9h30 >> Tôi không thích học.|NONE
+02-0017|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Toán thứ 2 và thứ 5 lúc 15h ở phòng máy 3 >> có sự kiện ca nhạc nào diễn ra ở dinh độc lập không|AGENDA_QUERY
+02-0018|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Triết, 2-4-6, 9h30 >> gặp mặt hoa thứ sáu này|REMINDER_ADD
+02-0019|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Lập trình Java 8h sáng thứ 3 với thứ 6 >> xoá tất cả những cuộc hẹn ngày hôm nay|ASK action=REMINDER_CANCEL
+02-0020|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Marketing 3-5-7 9h30 sân sau >> Cô ấy học tiếng Pháp và thiết kế web.|NONE
+02-0021|Thêm buổi|massive:calendar_query|mở|câu thật|3-5-7 học Hóa 11h trưa phòng D401 >> liệt kê những cuộc họp tôi có trong tuần|AGENDA_QUERY
+02-0022|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Lập trình Java, 2-4-6, 10 giờ kém 15 >> olly tạo một sự kiện trên lịch|REMINDER_ADD
+02-0023|Thêm buổi|massive:calendar_remove|mở|câu thật|3-5-7 học Văn 9 giờ tối phòng A2 >> xóa tất cả lịch|ASK action=REMINDER_CANCEL
+02-0024|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Triết thứ 2 và thứ 5 lúc 5h chiều ở A2 >> Anh ta gấp rút đến phi trường.|NONE
+02-0025|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thời khóa biểu của mình: Kế toán thứ 3 với thứ 6 7h A2 >> vui lòng tìm các sự kiện trong tháng ba|AGENDA_QUERY
+02-0026|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Cơ sở dữ liệu 9h30 thứ 3 với thứ 6 >> tạo một ghi chú trả tiền điện và nhắc tôi vào chín giờ sáng thứ bảy|REMINDER_ADD
+02-0027|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thời khóa biểu của mình: Lý thứ 3 với thứ 6 2h chiều sân sau >> thay đổi kế hoạch cuộc họp|ASK action=REMINDER_CANCEL
+02-0028|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thứ 3 với thứ 6 học Triết 5h chiều phòng sân sau >> Tôi có ý định học tiếng Đức.|NONE
+02-0029|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 3 với thứ 6 học Marketing 8h tối phòng hội trường lớn >> sự kiện này được lên lịch vào ngày nào|AGENDA_QUERY
+02-0030|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Triết, thứ 3 với thứ 6, 8h tối >> tôi cần cuộc hẹn đó được đăng lên lịch|REMINDER_ADD
+02-0031|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Kế toán 5h chiều thứ 3 với thứ 6 >> xóa lời nhắc sinh nhật của tôi trong tuần tới|ASK action=REMINDER_CANCEL
+02-0032|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thời khóa biểu của mình: Triết 2-4-6 8h sáng hội trường lớn >> Tôi học toán.|NONE
+02-0033|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Cơ sở dữ liệu 3-5-7 8h sáng phòng máy 3 >> tôi có những gì đang cần phải xử lý|AGENDA_QUERY
+02-0034|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Giải tích 8h tối phòng C1.2 >> vui lòng nhắc tôi mang thùng rác ra ngoài vào thứ năm|REMINDER_ADD
+02-0035|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Triết, 2-4-6, 5h chiều >> xóa cuộc họp đã lên lịch vào ngày bốn tháng mười mười hai giờ trưa|ASK action=REMINDER_CANCEL
+02-0036|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Giải tích, thứ 3 với thứ 6, 19h45 >> Ông ấy là một giáo viên giàu kinh nghiệm.|NONE
+02-0037|Thêm buổi|massive:calendar_query|mở|câu thật|thêm vào thời khóa biểu môn Hóa, thứ 2 và thứ 5, 5h chiều >> đảm báo tôi không cần phải làm gì vào thứ sáu|AGENDA_QUERY
+02-0038|Thêm buổi|massive:calendar_set|mở|câu thật|mình có lớp Cơ sở dữ liệu 3-5-7 lúc 6 rưỡi sáng ở sân sau >> thêm lịch trình với bác sĩ k. vàm ngày bảy tháng ba|REMINDER_ADD
+02-0039|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Lý, thứ 3 với thứ 6, 19h45 >> xoá tất cả các sự kiện trong lịch của tôi|ASK action=REMINDER_CANCEL
+02-0040|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Lý 2-4-6 lúc 9h30 ở D401 >> Cô ấy không phải là một bác sỹ, mà là một giáo viên.|NONE
+02-0041|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Kế toán 2-4-6 19h45 phòng máy 3 >> những sự kiện sắp tới của tôi|AGENDA_QUERY
+02-0042|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Hóa 2-4-6 8h sáng B305 >> thêm chúc mừng năm mới vào lịch|REMINDER_ADD
+02-0043|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Tiếng Anh 3-5-7 6 rưỡi sáng B305 >> bạn có thể xoá tất cả các sự kiện trong lịch của tôi không|ASK action=REMINDER_CANCEL
+02-0044|Thêm buổi|tatoeba:hoc|mở|câu thật|2-4-6 học Giải tích 9h30 phòng C1.2 >> Chúng tôi là những nhà thiên văn học.|NONE
+02-0045|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Kế toán 2-4-6 7h A2 >> tất cả sự kiện sắp tới là những gì|AGENDA_QUERY
+02-0046|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Giải tích 2h chiều phòng D401 >> thông báo cho tôi mười lăm phút trước khi cuộc họp bắt đầu|REMINDER_ADD
+02-0047|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Hóa, 2-4-6, 8h sáng >> tôi không còn cần gặp bác sĩ nữa nên xoá toàn bộ các sự kiện cho tôi|ASK action=REMINDER_CANCEL
+02-0048|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Giải tích 2-4-6 lúc 9 giờ tối ở D401 >> Tôi cứ tưởng là bạn thích học những điều mới.|NONE
+02-0049|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 2 và thứ 5 học Hóa 7h phòng sân sau >> cuộc họp của tôi hôm nay có được lên lịch lại không|AGENDA_QUERY
+02-0050|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thời khóa biểu của mình: Thể dục 3-5-7 15h C1.2 >> nhắc tôi ba mươi phút trước cuộc họp lúc ba giờ chiều ngày mai|REMINDER_ADD
+02-0051|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 2-4-6, 7h >> huỷ bữa cơm trưa với vũ|ASK action=REMINDER_CANCEL
+02-0052|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Lý 2-4-6 19h45 C1.2 >> Tôi đã biết tiếng Anh rồi.|NONE
+02-0053|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Thể dục 5h chiều 2-4-6 >> cuộc họp ngày thứ sáu vào lúc mấy giờ|AGENDA_QUERY
+02-0054|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Toán 11h trưa thứ 3 với thứ 6 >> nhắc tôi tám giờ tối đi giặt đồ|REMINDER_ADD
+02-0055|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Văn, 2-4-6, 19h45 >> xoá cuộc họp tiếp theo của tôi|ASK action=REMINDER_CANCEL
+02-0056|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Văn, 2-4-6, 8h sáng >> Đó là mục đích mà họ học tiếng Anh.|NONE
+02-0057|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Kế toán 9h30 thứ 2 và thứ 5 >> sáng mai tôi có sự kiện nào trong lịch từ mười đến mười một giờ không|AGENDA_QUERY
+02-0058|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Lý, 3-5-7, 6 rưỡi sáng >> lặp lại sự kiện này|REMINDER_ADD
+02-0059|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Tiếng Anh 15h thứ 3 với thứ 6 >> xoá buổi hẹn với bác sĩ ngày hai mươi tháng hai|ASK action=REMINDER_CANCEL
+02-0060|Thêm buổi|tatoeba:hoc|mở|câu thật|lịch học kỳ này: Tiếng Anh 11h trưa 2-4-6 >> Cô ấy đến Nhật để học Nhật ngữ.|NONE
+02-0061|Thêm buổi|massive:calendar_query|cất riêng|câu thật|mình có lớp Lý 2-4-6 lúc 7h ở D401 >> tiếp theo trong lịch của tôi là gì|AGENDA_QUERY
+02-0062|Thêm buổi|massive:calendar_set|cất riêng|câu thật|lịch học kỳ này: Kế toán 15h thứ 2 và thứ 5 >> đặt một cuộc họp với lê hoàng hai giờ chiều thứ hai|REMINDER_ADD
+02-0063|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Marketing, thứ 2 và thứ 5, 9h30 >> bỏ sự kiện khỏi lịch|ASK action=REMINDER_CANCEL
+02-0064|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Cơ sở dữ liệu thứ 2 và thứ 5 8h sáng C1.2 >> Tôi luôn đi bộ đến trường.|NONE
+02-0065|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 2 và thứ 5 học Lý 7h phòng B305 >> tôi cần nhắc gì cho buổi chiều nay|AGENDA_QUERY
+02-0066|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Thể dục 9h30 phòng D401 >> cho tôi biết khi ba giờ trôi qua|REMINDER_ADD
+02-0067|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Cơ sở dữ liệu, thứ 3 với thứ 6, 7h >> xoá sự kiện|ASK action=REMINDER_CANCEL
+02-0068|Thêm buổi|tatoeba:hoc|mở|câu thật|lịch học kỳ này: Kế toán 9h30 2-4-6 >> Mẹ tôi nói tiếng Anh không giỏi lắm.|NONE
+02-0069|Thêm buổi|massive:calendar_query|mở|câu thật|2-4-6 học Kế toán 2h chiều phòng B305 >> cuộc hẹn thứ tư tuần này|AGENDA_QUERY
+02-0070|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Cơ sở dữ liệu 3-5-7 8h tối hội trường lớn >> thông báo cho tôi về cuộc họp buổi tối trước năm phút|REMINDER_ADD
+02-0071|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Giải tích 7h 3-5-7 >> xóa toàn bộ các buổi tập yoga sắp tới|ASK action=REMINDER_CANCEL
+02-0072|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Lý, thứ 3 với thứ 6, 7h >> Tôi không thấy việc học có gì vui, vì tôi không thấy mình giỏi lên chút nào.|NONE
+02-0073|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Cơ sở dữ liệu 3-5-7 lúc 19h45 ở D401 >> hôm nay có phải là ngày giấy tờ của tôi đến hạn|AGENDA_QUERY
+02-0074|Thêm buổi|massive:calendar_set|mở|câu thật|thứ 2 và thứ 5 học Triết 8h sáng phòng D401 >> lên lịch cuộc họp lúc mười hai giờ ngày hai mươi lăm tháng một|REMINDER_ADD
+02-0075|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Cơ sở dữ liệu thứ 3 với thứ 6 lúc 5h chiều ở C1.2 >> xoá hẹn cắt cỏ tháng tới|ASK action=REMINDER_CANCEL
+02-0076|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thứ 3 với thứ 6 học Lý 10 giờ kém 15 phòng hội trường lớn >> Tôi mua một tờ báo viết bằng tiếng Anh.|NONE
+02-0077|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thời khóa biểu của mình: Tiếng Anh thứ 2 và thứ 5 11h trưa phòng máy 3 >> buổi triển lãm nghệ thuật của lê ngân diễn ra khi nào|AGENDA_QUERY
+02-0078|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Tiếng Anh thứ 3 với thứ 6 9 giờ tối sân sau >> đặt cuộc họp vào thứ hai này với vũ vào buổi chiều|REMINDER_ADD
+02-0079|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Lập trình Java 3-5-7 lúc 15h ở phòng máy 3 >> huỷ sự kiện tiếp theo của tôi|ASK action=REMINDER_CANCEL
+02-0080|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thời khóa biểu của mình: Kế toán 2-4-6 10 giờ kém 15 D401 >> Anh ấy là bạn đại học của tôi.|NONE
+02-0081|Thêm buổi|massive:calendar_query|cất riêng|câu thật|lịch học kỳ này: Hóa 8h tối 3-5-7 >> cuộc hẹn với nha sĩ của tôi trên lịch là khi nào|AGENDA_QUERY
+02-0082|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Hóa, thứ 3 với thứ 6, 7h >> vui lòng nhắc tôi|REMINDER_ADD
+02-0083|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Giải tích thứ 2 và thứ 5 6 rưỡi sáng phòng máy 3 >> xóa tất cả những cuộc họp hôm nay|ASK action=REMINDER_CANCEL
+02-0084|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, 2-4-6, 6 rưỡi sáng >> Tôi là một giáo viên dạy toán cấp ba.|NONE
+02-0085|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Triết 8h tối thứ 2 và thứ 5 >> tôi có cuộc họp nào được sắp xếp vào cuối tuần kế tiếp tuần sau không|AGENDA_QUERY
+02-0086|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Hóa 8h sáng phòng A2 >> xem có gì trong lịch vào thứ ba|REMINDER_ADD
+02-0087|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thứ 3 với thứ 6 học Tiếng Anh 8h sáng phòng B305 >> xoá tất cả các sự kiện trên lịch|ASK action=REMINDER_CANCEL
+02-0088|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Marketing thứ 2 và thứ 5 15h hội trường lớn >> Chúng tôi vẫn đến trường ngay cả khi trời mưa.|NONE
+02-0089|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 2 và thứ 5 học Lập trình Java 15h phòng A2 >> các sự kiện nào tôi có cho ngày mai|AGENDA_QUERY
+02-0090|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Kế toán 9h30 thứ 2 và thứ 5 >> thông báo cho tôi ba ngày trước bài thi hóa của tôi|REMINDER_ADD
+02-0091|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Lập trình Java thứ 3 với thứ 6 lúc 8h tối ở hội trường lớn >> xoá mọi thứ khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+02-0092|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, thứ 3 với thứ 6, 15h >> Cô ấy cũng học tiếng Trung.|NONE
+02-0093|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Lập trình Java 3-5-7 lúc 9h30 ở sân sau >> tôi phải ở đâu vào thứ tư từ hai đến mười một giờ|AGENDA_QUERY
+02-0094|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thời khóa biểu của mình: Hóa thứ 2 và thứ 5 8h tối A2 >> gửi cho tôi thông báo về cuộc họp vào thứ tư chín giờ sáng|REMINDER_ADD
+02-0095|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thứ 3 với thứ 6 học Văn 8h tối phòng A2 >> xóa cuộc họp lúc một giờ chiều|ASK action=REMINDER_CANCEL
+02-0096|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Thể dục 3-5-7 lúc 7h ở D401 >> Tôi có quyển từ điển giống y hệt.|NONE
+02-0097|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Triết thứ 3 với thứ 6 lúc 11h trưa ở C1.2 >> cuộc hẹn khám bác sĩ là khi nào|AGENDA_QUERY
+02-0098|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Lý, 3-5-7, 11h trưa >> đánh dấu buổi tối thứ tư lúc năm giờ chiều luôn luôn là một cuộc gặp mặt với hằng trên lịch của tôi|REMINDER_ADD
+02-0099|Thêm buổi|massive:calendar_remove|mở|câu thật|2-4-6 học Triết 15h phòng sân sau >> xoá sự kiện tiếp theo của tôi|ASK action=REMINDER_CANCEL
+02-0100|Thêm buổi|tatoeba:hoc|mở|câu thật|lịch học kỳ này: Lý 8h tối thứ 2 và thứ 5 >> Mary từng học tại một trường Công giáo.|NONE
+02-0101|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Marketing 9 giờ tối 2-4-6 >> khi nào điều này sẽ xảy ra|AGENDA_QUERY
+02-0102|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Văn 8h tối phòng B305 >> sắp xếp cuộc họp với phó phòng vào ngày hai mươi mốt tháng ba năm hai ngàn mười bảy|REMINDER_ADD
+02-0103|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Cơ sở dữ liệu thứ 3 với thứ 6 lúc 5h chiều ở D401 >> hủy sự kiện sắp tới khỏi nơi tôi làm việc|ASK action=REMINDER_CANCEL
+02-0104|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|mình có lớp Lý 2-4-6 lúc 7h ở B305 >> Tom dạy lịch sử ở trường trung học phía bên kia đường.|NONE
+02-0105|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thời khóa biểu của mình: Marketing 3-5-7 15h D401 >> những sự kiện nào được lên lịch cần làm ngày hôm nay|AGENDA_QUERY
+02-0106|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, 3-5-7, 7h >> tạo sự kiện vào thứ hai sáu giờ ở mcdonalds|REMINDER_ADD
+02-0107|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thời khóa biểu của mình: Cơ sở dữ liệu thứ 3 với thứ 6 8h sáng C1.2 >> vui lòng xóa sự kiện này|ASK action=REMINDER_CANCEL
+02-0108|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Văn 2-4-6 lúc 2h chiều ở sân sau >> Tôi đã làm xong bài tập về nhà.|NONE
+02-0109|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Lập trình Java thứ 2 và thứ 5 lúc 7h ở hội trường lớn >> lịch trình của tôi hôm nay thế nào|AGENDA_QUERY
+02-0110|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Thể dục, 3-5-7, 19h45 >> tạo sự kiện sinh nhật vào thứ tư|REMINDER_ADD
+02-0111|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thời khóa biểu của mình: Tiếng Anh thứ 3 với thứ 6 9h30 B305 >> xoá sự kiện tiếp theo trong lịch|ASK action=REMINDER_CANCEL
+02-0112|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 3-5-7, 6 rưỡi sáng >> Tôi học tiếng Anh và tiếng Nhật.|NONE
+02-0113|Thêm buổi|massive:calendar_query|mở|câu thật|3-5-7 học Hóa 9h30 phòng phòng máy 3 >> giải bóng đá vô địch quốc gia việt nam tiếp theo tổ chức ở đâu|AGENDA_QUERY
+02-0114|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Lập trình Java, thứ 3 với thứ 6, 9 giờ tối >> thiết lập ngày hai tháng một trận bóng đá của gạch đồng tâm|REMINDER_ADD
+02-0115|Thêm buổi|massive:calendar_remove|mở|câu thật|2-4-6 học Giải tích 15h phòng C1.2 >> hủy buổi tiệc của nam|ASK action=REMINDER_CANCEL
+02-0116|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thêm vào thời khóa biểu môn Toán, thứ 2 và thứ 5, 6 rưỡi sáng >> Tôi đã có đủ sự nghèo nàn phản khoa học của bạn.|NONE
+02-0117|Thêm buổi|massive:calendar_query|mở|câu thật|thêm vào thời khóa biểu môn Lý, thứ 2 và thứ 5, 2h chiều >> kiểm tra xem khi nào buổi trình diễn bắt đầu|AGENDA_QUERY
+02-0118|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Lý thứ 3 với thứ 6 19h45 phòng máy 3 >> bạn có thể vui lòng lên lịch một cuộc họp với người này được không|REMINDER_ADD
+02-0119|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Cơ sở dữ liệu thứ 3 với thứ 6 lúc 11h trưa ở B305 >> bạn có thể làm trống lịch của tôi không|ASK action=REMINDER_CANCEL
+02-0120|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|lịch học kỳ này: Giải tích 5h chiều 3-5-7 >> Chị ấy không gạp khó khăn gì để học thuộc lòng bài thơ.|NONE
+02-0121|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Hóa 2h chiều 2-4-6 >> cho xem những lời nhắc hôm nay|AGENDA_QUERY
+02-0122|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thứ 2 và thứ 5 học Giải tích 5h chiều phòng sân sau >> tôi muốn có một lời nhắc cho cuộc họp của editor lúc hai giờ chiều thứ năm|REMINDER_ADD
+02-0123|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Văn thứ 2 và thứ 5 lúc 5h chiều ở phòng máy 3 >> xóa sự kiện đầu tiên trong ngày hai mươi ba tháng ba năm hai không mười bảy|ASK action=REMINDER_CANCEL
+02-0124|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|2-4-6 học Tiếng Anh 9h30 phòng C1.2 >> Anh ấy không chỉ đang học tiếng Anh, mà anh ấy còn đang học cả tiếng Đức nữa.|NONE
+02-0125|Thêm buổi|massive:calendar_query|mở|câu thật|thêm vào thời khóa biểu môn Lý, thứ 2 và thứ 5, 10 giờ kém 15 >> tôi có bất kì nhắc nhở nào không|AGENDA_QUERY
+02-0126|Thêm buổi|massive:calendar_set|mở|câu thật|3-5-7 học Hóa 8h sáng phòng A2 >> đặt nhắc nhở cho cuộc hẹn ngày mai với nam|REMINDER_ADD
+02-0127|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|2-4-6 học Triết 10 giờ kém 15 phòng phòng máy 3 >> xoá tất cả các sự kiện đã lên lịch|ASK action=REMINDER_CANCEL
+02-0128|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Triết, 3-5-7, 5h chiều >> Tôi không có thời gian viết mail đâu. Tôi phải học, học, học!|NONE
+02-0129|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 2 và thứ 5 học Thể dục 9h30 phòng sân sau >> tôi có rảnh vào chiều thứ sáu không|AGENDA_QUERY
+02-0130|Thêm buổi|massive:calendar_set|mở|câu thật|mình có lớp Lý thứ 2 và thứ 5 lúc 2h chiều ở sân sau >> nhắc tôi vào thời gian diễn ra sự kiện|REMINDER_ADD
+02-0131|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Giải tích 3-5-7 lúc 11h trưa ở hội trường lớn >> xóa sự kiện tiếp theo trên lịch|ASK action=REMINDER_CANCEL
+02-0132|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Lý thứ 3 với thứ 6 10 giờ kém 15 B305 >> Mary là một giáo viên dạy piano.|NONE
+02-0133|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Cơ sở dữ liệu thứ 2 và thứ 5 2h chiều hội trường lớn >> những lời nhắc nào tôi có hôm nay|AGENDA_QUERY
+02-0134|Thêm buổi|massive:calendar_set|mở|câu thật|thứ 2 và thứ 5 học Toán 11h trưa phòng B305 >> cho tôi biết ngày trước chuyến đi đến đồng nai của tôi|REMINDER_ADD
+02-0135|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Văn thứ 2 và thứ 5 15h A2 >> hủy cuộc họp hội đồng quản trị và đặt lại lịch cho thứ tư|ASK action=REMINDER_CANCEL
+02-0136|Thêm buổi|tatoeba:hoc|mở|câu thật|2-4-6 học Tiếng Anh 8h sáng phòng sân sau >> Mary đã hoàn thành bài tập về nhà của mình.|NONE
+02-0137|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Cơ sở dữ liệu 2-4-6 lúc 6 rưỡi sáng ở sân sau >> kiểm tra lịch cho các sự kiện|AGENDA_QUERY
+02-0138|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Toán thứ 2 và thứ 5 7h A2 >> nhắc tôi về thời gian bữa trưa của tôi hôm thứ hai|REMINDER_ADD
+02-0139|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Lý, 3-5-7, 9h30 >> hủy cuộc hẹn với nha sĩ tuần này|ASK action=REMINDER_CANCEL
+02-0140|Thêm buổi|tatoeba:hoc|mở|câu thật|2-4-6 học Marketing 5h chiều phòng B305 >> Học thêm đi.|NONE
+02-0141|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Lý 15h 2-4-6 >> có sự kiện nào trong lịch của tôi hôm nay không|AGENDA_QUERY
+02-0142|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 2-4-6, 10 giờ kém 15 >> thêm cuộc họp xem xét ngân sách vào chiều thứ năm|REMINDER_ADD
+02-0143|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Marketing 3-5-7 lúc 19h45 ở A2 >> xóa tất cả sự kiện khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+02-0144|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|2-4-6 học Kế toán 11h trưa phòng D401 >> Tôi được nhận vào trường Ha-vớt.|NONE
+02-0145|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Lập trình Java 2-4-6 lúc 10 giờ kém 15 ở D401 >> buổi hòa nhạc đầu năm tối nay vào lúc mấy giờ|AGENDA_QUERY
+02-0146|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Marketing 8h tối 3-5-7 >> thêm vào lịch mỗi năm vào ngày hai tháng năm là sinh nhật của mary|REMINDER_ADD
+02-0147|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Kế toán thứ 2 và thứ 5 lúc 8h sáng ở sân sau >> xóa sự kiện năm|ASK action=REMINDER_CANCEL
+02-0148|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Toán thứ 3 với thứ 6 lúc 6 rưỡi sáng ở C1.2 >> Chúng ta có thể học hỏi nhiều từ trẻ em.|NONE
+02-0149|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Văn thứ 3 với thứ 6 lúc 7h ở B305 >> tôi có sự kiện nào diễn ra vào tối nay không|AGENDA_QUERY
+02-0150|Thêm buổi|massive:calendar_set|cất riêng|câu thật|mình có lớp Lý 2-4-6 lúc 10 giờ kém 15 ở sân sau >> nhắc tôi có buổi họp ra mắt với sếp hôm nay lúc một giờ chiều|REMINDER_ADD
+02-0151|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Triết thứ 3 với thứ 6 9h30 B305 >> tìm phần còn lại và xoá đi|ASK action=REMINDER_CANCEL
+02-0152|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thời khóa biểu của mình: Lý thứ 2 và thứ 5 15h D401 >> Tom không thích giáo viên lớp mình.|NONE
+02-0153|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 2 và thứ 5 học Toán 5h chiều phòng hội trường lớn >> đọc các sự kiện sắp tới của tôi|AGENDA_QUERY
+02-0154|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Giải tích, thứ 3 với thứ 6, 10 giờ kém 15 >> đặt thông báo vào ngày mười một tháng ba cho cuộc phỏng vấn với ông thành|REMINDER_ADD
+02-0155|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Toán 9 giờ tối 2-4-6 >> xóa tất cả các cuộc họp nhân sự định kỳ|ASK action=REMINDER_CANCEL
+02-0156|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|thời khóa biểu của mình: Toán 2-4-6 8h sáng sân sau >> Tôi đang học bảy ngôn ngữ cùng một lúc.|NONE
+02-0157|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Giải tích 3-5-7 lúc 2h chiều ở hội trường lớn >> hãy nói thêm về sự kiện|AGENDA_QUERY
+02-0158|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Cơ sở dữ liệu 8h sáng thứ 3 với thứ 6 >> lập mọt sự kiện trong lịch được nhắc lại hàng năm vào ngày này|REMINDER_ADD
+02-0159|Thêm buổi|massive:calendar_remove|mở|câu thật|2-4-6 học Marketing 19h45 phòng C1.2 >> xóa ngày của cha ra khỏi lịch|ASK action=REMINDER_CANCEL
+02-0160|Thêm buổi|tatoeba:hoc|mở|câu thật|2-4-6 học Kế toán 10 giờ kém 15 phòng sân sau >> Tom đã gặp giáo viên cũ trong siêu thị.|NONE
+02-0161|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Thể dục thứ 2 và thứ 5 8h tối C1.2 >> tuần này tôi có rảnh không|AGENDA_QUERY
+02-0162|Thêm buổi|massive:calendar_set|cất riêng|câu thật|3-5-7 học Lập trình Java 19h45 phòng D401 >> đánh dấu bữa tiệc sinh nhật của sương mai vào ngày mười hai|REMINDER_ADD
+02-0163|Thêm buổi|massive:calendar_remove|mở|câu thật|thứ 3 với thứ 6 học Kế toán 8h sáng phòng hội trường lớn >> xoá tiệc sinh nhật hoa khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+02-0164|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Tiếng Anh 3-5-7 9 giờ tối C1.2 >> Tôi đã quyết định trở thành một giáo viên.|NONE
+02-0165|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Tiếng Anh 3-5-7 8h sáng C1.2 >> tôi có bất kì lịch trình nào hôm nay từ ba đến bốn giờ chiều không|AGENDA_QUERY
+02-0166|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Thể dục, thứ 2 và thứ 5, 8h tối >> thêm lịch tiệc ở thành phố hà nội vào thứ bảy này|REMINDER_ADD
+02-0167|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thời khóa biểu của mình: Lý 2-4-6 11h trưa C1.2 >> xóa lịch làm việc buổi trưa thứ sáu tuần này|ASK action=REMINDER_CANCEL
+02-0168|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Hóa 3-5-7 lúc 2h chiều ở C1.2 >> Tôi đang cố gắng học tiếng Anh.|NONE
+02-0169|Thêm buổi|massive:calendar_query|mở|câu thật|thứ 2 và thứ 5 học Tiếng Anh 15h phòng D401 >> đọc các sự kiện sắp tới|AGENDA_QUERY
+02-0170|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Hóa 2-4-6 8h sáng sân sau >> cho tôi biết các cuộc họp vào thứ hai|REMINDER_ADD
+02-0171|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Kế toán thứ 2 và thứ 5 lúc 9 giờ tối ở D401 >> hủy hợp đồng y tế cuối tuần này|ASK action=REMINDER_CANCEL
+02-0172|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Lập trình Java 2-4-6 lúc 7h ở A2 >> Anh ấy kịp đến lớp đúng lúc.|NONE
+02-0173|Thêm buổi|massive:calendar_query|mở|câu thật|thêm vào thời khóa biểu môn Lý, thứ 3 với thứ 6, 11h trưa >> tôi có gì trong lịch trình của mình vào sáng mai|AGENDA_QUERY
+02-0174|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Tiếng Anh, 2-4-6, 7h >> nhắc nhở tôi về cuộc họp với giáo viên của tôi hôm nay vào năm giờ chiều|REMINDER_ADD
+02-0175|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|lịch học kỳ này: Kế toán 9h30 thứ 3 với thứ 6 >> xoá sự kiện sắp tới|ASK action=REMINDER_CANCEL
+02-0176|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Lập trình Java thứ 2 và thứ 5 lúc 15h ở hội trường lớn >> Tôi là học sinh, nhưng anh ấy thì không phải.|NONE
+02-0177|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Tiếng Anh 2-4-6 lúc 19h45 ở sân sau >> hiện cho tôi những cuộc họp được tổ chức tháng trước|AGENDA_QUERY
+02-0178|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, thứ 3 với thứ 6, 15h >> nhắc tôi đi đi mua đồ tạp hóa hôm nay|REMINDER_ADD
+02-0179|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|mình có lớp Thể dục thứ 3 với thứ 6 lúc 8h sáng ở D401 >> xóa sự kiện tiếp theo|ASK action=REMINDER_CANCEL
+02-0180|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|mình có lớp Triết thứ 2 và thứ 5 lúc 9 giờ tối ở B305 >> Tôi chỉ có một tuần để làm bài tập về nhà.|NONE
+02-0181|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thời khóa biểu của mình: Lập trình Java thứ 2 và thứ 5 7h phòng máy 3 >> đưa cho tôi các lời nhắc nhở của tôi|AGENDA_QUERY
+02-0182|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 2-4-6, 8h tối >> nhắc tôi đi khám răng trước một ngày|REMINDER_ADD
+02-0183|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Tiếng Anh 2-4-6 19h45 phòng máy 3 >> dọn dẹp lịch của tôi sạch sẽ|ASK action=REMINDER_CANCEL
+02-0184|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, 3-5-7, 11h trưa >> Tôi đang học chuyên ngành ngôn ngữ học.|NONE
+02-0185|Thêm buổi|massive:calendar_query|mở|câu thật|mình có lớp Hóa thứ 3 với thứ 6 lúc 7h ở B305 >> những lời nhắc tiếp theo là gì|AGENDA_QUERY
+02-0186|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Hóa 15h thứ 3 với thứ 6 >> gặp mặt trưa thứ ba|REMINDER_ADD
+02-0187|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Văn, 3-5-7, 11h trưa >> vui lòng xóa tất cả các sự kiện khỏi lịch của tôi|ASK action=REMINDER_CANCEL
+02-0188|Thêm buổi|tatoeba:hoc|mở|câu thật|lịch học kỳ này: Toán 9h30 2-4-6 >> Tom đã dịch một cuốn tiểu thuyết tiếng Pháp sang tiếng Anh đấy.|NONE
+02-0189|Thêm buổi|massive:calendar_query|cất riêng|câu thật|mình có lớp Giải tích 3-5-7 lúc 5h chiều ở phòng máy 3 >> tôi có một cuộc thi vào ngày bảy tháng tư đúng không|AGENDA_QUERY
+02-0190|Thêm buổi|massive:calendar_set|mở|câu thật|mình có lớp Marketing thứ 2 và thứ 5 lúc 2h chiều ở C1.2 >> thêm buổi chạy bộ ngày thứ năm vào lịch của tôi|REMINDER_ADD
+02-0191|Thêm buổi|massive:calendar_remove|mở|câu thật|thời khóa biểu của mình: Lý 3-5-7 6 rưỡi sáng B305 >> đánh dấu tất cả các sự kiện còn lại trên lịch hôm nay và xóa chúng|ASK action=REMINDER_CANCEL
+02-0192|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, thứ 2 và thứ 5, 6 rưỡi sáng >> Tôi đang bận làm bài tập về nhà.|NONE
+02-0193|Thêm buổi|massive:calendar_query|cất riêng|câu thật|2-4-6 học Triết 2h chiều phòng phòng máy 3 >> những lời nhắc nào tôi đang có gần đây|AGENDA_QUERY
+02-0194|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Thể dục 6 rưỡi sáng phòng hội trường lớn >> tôi muốn cập nhật lịch của mình|REMINDER_ADD
+02-0195|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thêm vào thời khóa biểu môn Thể dục, 3-5-7, 10 giờ kém 15 >> xóa sự kiện lịch sắp tới của tôi|ASK action=REMINDER_CANCEL
+02-0196|Thêm buổi|tatoeba:hoc|mở|câu thật|2-4-6 học Thể dục 5h chiều phòng B305 >> Tôi có từ điển.|NONE
+02-0197|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thêm vào thời khóa biểu môn Hóa, 3-5-7, 8h tối >> cho tôi xem những lời nhắc vào ngày mai|AGENDA_QUERY
+02-0198|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thời khóa biểu của mình: Kế toán thứ 3 với thứ 6 8h tối sân sau >> đặt lời nhắc lúc|REMINDER_ADD
+02-0199|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Triết, thứ 3 với thứ 6, 8h sáng >> tôi có thể xóa lời nhắc nhở không|ASK action=REMINDER_CANCEL
+02-0200|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Lý, 2-4-6, 15h >> Tôi tự hỏi liệu lớp của Tom có bao nhiêu học sinh.|NONE
+02-0201|Thêm buổi|massive:calendar_query|mở|câu thật|thêm vào thời khóa biểu môn Kế toán, thứ 3 với thứ 6, 10 giờ kém 15 >> tôi có cuộc hẹn vào lúc hai giờ chiều đúng không|AGENDA_QUERY
+02-0202|Thêm buổi|massive:calendar_set|mở|câu thật|mình có lớp Triết thứ 2 và thứ 5 lúc 11h trưa ở C1.2 >> ok google tôi cần một cuộc họp với mẹ vào thứ năm|REMINDER_ADD
+02-0203|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Marketing, thứ 2 và thứ 5, 5h chiều >> xóa tiệc cưới ngày ba tháng bảy|ASK action=REMINDER_CANCEL
+02-0204|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|lịch học kỳ này: Hóa 11h trưa 2-4-6 >> Tôi là nhà thám hiểm khoa học.|NONE
+02-0205|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Tiếng Anh 11h trưa 2-4-6 >> lịch của tôi có gì|AGENDA_QUERY
+02-0206|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thời khóa biểu của mình: Cơ sở dữ liệu 3-5-7 7h A2 >> vui lòng đặt lịch cuộc họp ngày mai vào lịch của tôi|REMINDER_ADD
+02-0207|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Văn thứ 3 với thứ 6 lúc 9 giờ tối ở D401 >> xóa tất cả sự kiện khỏi lịch|ASK action=REMINDER_CANCEL
+02-0208|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Hóa 2-4-6 8h tối sân sau >> Tôi có thể vẽ khá tốt hồi lúc tôi bắt đầu học mẫu giáo.|NONE
+02-0209|Thêm buổi|massive:calendar_query|cất riêng|câu thật|mình có lớp Toán thứ 2 và thứ 5 lúc 10 giờ kém 15 ở D401 >> tôi có cuộc gặp với ai vào chiều ngày mười chín tháng một|AGENDA_QUERY
+02-0210|Thêm buổi|massive:calendar_set|cất riêng|câu thật|2-4-6 học Giải tích 15h phòng B305 >> sắp xếp một cuộc họp với vũ vào thứ ba|REMINDER_ADD
+02-0211|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Hóa, 2-4-6, 11h trưa >> vui lòng xoá lịch của tôi|ASK action=REMINDER_CANCEL
+02-0212|Thêm buổi|tatoeba:hoc|mở|câu thật|thời khóa biểu của mình: Toán thứ 3 với thứ 6 6 rưỡi sáng sân sau >> Mẹ tôi không nói tiếng Anh.|NONE
+02-0213|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Tiếng Anh 5h chiều 3-5-7 >> lịch trình tiếp theo của tôi trong lịch là gì|AGENDA_QUERY
+02-0214|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Lập trình Java 2-4-6 9 giờ tối C1.2 >> mở lịch và tạo một lời nhắc nhở|REMINDER_ADD
+02-0215|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thời khóa biểu của mình: Kế toán thứ 3 với thứ 6 9h30 phòng máy 3 >> huỷ cuộc hẹn của tôi với phương|ASK action=REMINDER_CANCEL
+02-0216|Thêm buổi|tatoeba:hoc|cất riêng|câu thật|mình có lớp Toán 2-4-6 lúc 11h trưa ở D401 >> Tom có bài tập về nhà.|NONE
+02-0217|Thêm buổi|massive:calendar_query|mở|câu thật|2-4-6 học Tiếng Anh 5h chiều phòng B305 >> cuộc họp hôm nay lúc mười hai giờ trưa ở đâu|AGENDA_QUERY
+02-0218|Thêm buổi|massive:calendar_set|cất riêng|câu thật|lịch học kỳ này: Thể dục 9 giờ tối thứ 2 và thứ 5 >> nhắc tôi về cuộc họp tám giờ sáng đến mười hai giờ trưa|REMINDER_ADD
+02-0219|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Văn thứ 2 và thứ 5 lúc 8h sáng ở D401 >> tôi không thể đến tiệc sinh nhật của thư|ASK action=REMINDER_CANCEL
+02-0220|Thêm buổi|tatoeba:hoc|mở|câu thật|2-4-6 học Cơ sở dữ liệu 15h phòng B305 >> Chúng tôi phải học thuộc lòng toàn bộ bài thơ đó.|NONE
+02-0221|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Tiếng Anh 3-5-7 9 giờ tối phòng máy 3 >> lịch trình hôm nay|AGENDA_QUERY
+02-0222|Thêm buổi|massive:calendar_set|mở|câu thật|thêm vào thời khóa biểu môn Triết, thứ 3 với thứ 6, 5h chiều >> olly bật cảnh báo bởi công nghệ chín|REMINDER_ADD
+02-0223|Thêm buổi|massive:calendar_remove|mở|câu thật|thêm vào thời khóa biểu môn Giải tích, thứ 3 với thứ 6, 10 giờ kém 15 >> olly hủy cuộc họp kinh doanh vào thứ tư|ASK action=REMINDER_CANCEL
+02-0224|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Giải tích, thứ 3 với thứ 6, 9h30 >> Tom đi du học.|NONE
+02-0225|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Triết 8h sáng 2-4-6 >> tôi có ngày nghỉ nào tuần này không|AGENDA_QUERY
+02-0226|Thêm buổi|massive:calendar_set|cất riêng|câu thật|thêm vào thời khóa biểu môn Lập trình Java, 3-5-7, 8h tối >> đặt lời nhắc cho kỷ niệm ngày cưới của tôi vào ngày mười tháng bảy|REMINDER_ADD
+02-0227|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Marketing 15h thứ 2 và thứ 5 >> xoá toàn bộ khỏi lịch|ASK action=REMINDER_CANCEL
+02-0228|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Cơ sở dữ liệu thứ 2 và thứ 5 lúc 15h ở phòng máy 3 >> Tôi không biết là nó có khả thi không.|NONE
+02-0229|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thêm vào thời khóa biểu môn Lý, thứ 3 với thứ 6, 7h >> liệt kê cuộc hẹn của tôi hôm nay|AGENDA_QUERY
+02-0230|Thêm buổi|massive:calendar_set|mở|câu thật|mình có lớp Triết thứ 2 và thứ 5 lúc 15h ở sân sau >> vui lòng thêm sinh nhật của mai ngày hai mươi hai vào lịch của tôi|REMINDER_ADD
+02-0231|Thêm buổi|massive:calendar_remove|cất riêng|câu thật|thời khóa biểu của mình: Toán thứ 3 với thứ 6 19h45 phòng máy 3 >> xóa tất cả các sự kiện ra khỏi toàn bộ lịch của tôi|ASK action=REMINDER_CANCEL
+02-0232|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Văn, 2-4-6, 7h >> Chúng ta học tiếng Pháp.|NONE
+02-0233|Thêm buổi|massive:calendar_query|mở|câu thật|thời khóa biểu của mình: Lý 2-4-6 9h30 D401 >> bạn có thể kiểm tra các lời nhắc nhở và cho tôi biết có những việc gì đang chờ xử lý không|AGENDA_QUERY
+02-0234|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Hóa 2-4-6 8h sáng sân sau >> nhắc những sự kiện sắp tới|REMINDER_ADD
+02-0235|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Hóa 2-4-6 lúc 8h sáng ở D401 >> hôm nay tôi có việc gì phải làm|ASK action=REMINDER_CANCEL
+02-0236|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Văn, thứ 3 với thứ 6, 7h >> Ông ấy đã học cách để nhận thức giá trị của văn học.|NONE
+02-0237|Thêm buổi|massive:calendar_query|cất riêng|câu thật|lịch học kỳ này: Thể dục 15h 3-5-7 >> sáng thứ sáu tôi có lịch trình gì sau khi đi làm|AGENDA_QUERY
+02-0238|Thêm buổi|massive:calendar_set|cất riêng|câu thật|mình có lớp Kế toán thứ 3 với thứ 6 lúc 15h ở hội trường lớn >> bạn có thể nhắc tôi về lớp gym trong hai giờ nữa không|REMINDER_ADD
+02-0239|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Tiếng Anh 11h trưa 3-5-7 >> tuần thứ hai mươi xóa tất cả các sự kiện dạy kèm|ASK action=REMINDER_CANCEL
+02-0240|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Lập trình Java, 3-5-7, 15h >> Tôi là một nhà toán học.|NONE
+02-0241|Thêm buổi|massive:calendar_query|cất riêng|câu thật|thời khóa biểu của mình: Tiếng Anh 2-4-6 5h chiều D401 >> lịch trình của tôi cho sáng ngày mai là gì|AGENDA_QUERY
+02-0242|Thêm buổi|massive:calendar_set|mở|câu thật|lịch học kỳ này: Toán 9 giờ tối thứ 2 và thứ 5 >> mở lịch trình cuộc họp sự kiện|REMINDER_ADD
+02-0243|Thêm buổi|massive:calendar_remove|mở|câu thật|lịch học kỳ này: Triết 2h chiều thứ 2 và thứ 5 >> xoá tất cả các cuộc hẹn với bác sĩ tuấn của tôi vào tuần này|ASK action=REMINDER_CANCEL
+02-0244|Thêm buổi|tatoeba:hoc|mở|câu thật|thêm vào thời khóa biểu môn Tiếng Anh, thứ 3 với thứ 6, 8h sáng >> Chúng tôi sẽ làm bài tập về nhà của mình.|NONE
+02-0245|Thêm buổi|massive:calendar_query|cất riêng|câu thật|lịch học kỳ này: Toán 19h45 thứ 3 với thứ 6 >> có những cuộc họp nào trong lịch của tôi hôm nay|AGENDA_QUERY
+02-0246|Thêm buổi|massive:calendar_set|mở|câu thật|thời khóa biểu của mình: Triết 2-4-6 6 rưỡi sáng A2 >> vui lòng thêm buổi tiệc tại quán vạn lộc vào lịch|REMINDER_ADD
+02-0247|Thêm buổi|massive:calendar_remove|mở|câu thật|mình có lớp Văn thứ 2 và thứ 5 lúc 8h tối ở sân sau >> hãy bỏ qua buổi tiệc tôi sẽ đi vào cuối tuần này trong lịch của tôi|ASK action=REMINDER_CANCEL
+02-0248|Thêm buổi|tatoeba:hoc|mở|câu thật|mình có lớp Triết thứ 2 và thứ 5 lúc 10 giờ kém 15 ở B305 >> Tôi có một bài thi vào ngày mai.|NONE
+02-0249|Thêm buổi|massive:calendar_query|mở|câu thật|lịch học kỳ này: Thể dục 6 rưỡi sáng thứ 3 với thứ 6 >> cái gì vào ngày đó|AGENDA_QUERY
+02-0250|Thêm buổi|massive:calendar_set|mở|câu thật|2-4-6 học Lập trình Java 6 rưỡi sáng phòng sân sau >> tôi phải đi họp vào buổi trưa thứ sáu bạn có thể nhắc tôi không|REMINDER_ADD
+02-0251|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu của mình: Lý 2-4-6 5h chiều phòng máy 3 >> Tôi chấp thuận. >> thêm Tiếng Anh chủ nhật 8h tối nữa|SLOT_ADD subject=Tiếng Anh day=SU time=20:00
+02-0252|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu của mình: Giải tích 3-5-7 11h trưa hội trường lớn >> Tom cũng muốn nữa. >> nhắc trước 15 phút nhé|SLOT_SET subject=Giải tích before=15
+02-0253|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|thời khóa biểu của mình: Lập trình Java thứ 2 và thứ 5 6 rưỡi sáng hội trường lớn >> Đây là đường ngắn nhất. >> học tới hết 30/5|SLOT_SET subject=Lập trình Java until=2027-05-30
+02-0254|Thêm buổi|tự soạn + wildchat|mở|chuẩn|thời khóa biểu của mình: Lý 2-4-6 6 rưỡi sáng phòng máy 3 >> 2.2. Các hội đồng tư vấn, ủy ban tư vấn là gì >> kỳ này kết thúc giữa tháng 1|ASK subject=Lý
+02-0255|Thêm buổi|tự soạn + tatoeba|mở|không dấu|thời khóa biểu của mình: Lập trình Java 3-5-7 19h45 D401 >> Chúng ta có chuối. >> phong doi sang phong may 3 roi|SLOT_SET subject=Lập trình Java place=phòng máy 3
+02-0256|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu của mình: Toán 3-5-7 8h tối phòng máy 3 >> Trời thường có gió và mát vào mùa thu. >> à 8h sáng mới đúng|SLOT_SET subject=Toán time=08:00
+02-0257|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|thời khóa biểu của mình: Tiếng Anh thứ 3 với thứ 6 2h chiều sân sau >> Tom biết tiếng Pháp. >> cô Nam dạy môn này nhá|SLOT_SET subject=Tiếng Anh note=Nam
+02-0258|Thêm buổi|tự soạn + wildchat|cất riêng|chuẩn|thời khóa biểu của mình: Hóa 2-4-6 5h chiều hội trường lớn >> e trong toán học gọi là gì >> hai tuần mới học một lần|SLOT_SET subject=Hóa every=2w
+02-0259|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|thời khóa biểu của mình: Văn thứ 2 và thứ 5 9 giờ tối phòng máy 3 >> Tom có kế hoạch. >> tuần chẵn thôi|SLOT_SET subject=Văn week=even
+02-0260|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu của mình: Marketing thứ 2 và thứ 5 10 giờ kém 15 hội trường lớn >> Tôi đã ngáp. >> thêm luôn môn Văn cùng giờ đó hôm chủ nhật|SLOT_ADD subject=Văn day=SU time=09:45
+02-0261|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu của mình: Cơ sở dữ liệu 3-5-7 5h chiều sân sau >> Anh ấy tránh xa người khác. >> Giải tích thì chủ nhật, Toán thì thứ 6, đều 8h sáng|SLOT_ADD subject=Giải tích,Toán time=08:00
+02-0262|Thêm buổi|tự soạn + wildchat|cất riêng|không dấu|thời khóa biểu của mình: Tiếng Anh 3-5-7 8h sáng C1.2 >> vậy bạn có thể trả lời trong thời gian nào >> luu di|SLOT_SAVE subject=Tiếng Anh
+02-0263|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu của mình: Giải tích 3-5-7 9h30 sân sau >> Anh ấy bắt đầu đỏ mặt. >> khoan, chưa chắc, đừng lưu|NONE
+02-0264|Thêm buổi|tự soạn + tatoeba|cất riêng|không dấu|thời khóa biểu của mình: Giải tích 3-5-7 8h tối A2 >> Tôi suýt thì bất tỉnh. >> hoc online nen khoi can phong|SLOT_SET subject=Giải tích place=online
+02-0265|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Lập trình Java 9h30 >> lưu >> chủ nhật học Marketing 15h >> lưu >> Cô ấy lười đi bộ vì mặt trời nóng. >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0266|Hỏi lịch học|tự soạn + wildchat|mở|không dấu|thứ 3 với thứ 6 học Marketing 11h trưa >> lưu >> chủ nhật học Cơ sở dữ liệu 8h tối >> lưu >> Hãy lập bảng excel >> mai co tiet khong|SLOT_QUERY date=2026-12-17
+02-0267|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Hóa 7h >> lưu >> thứ 3 học Văn 10 giờ kém 15 >> lưu >> Tôi thích thịt cừu hơn thịt bò. >> chủ nhật mấy giờ vào học|SLOT_QUERY day=SU
+02-0268|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|3-5-7 học Kế toán 5h chiều >> lưu >> thứ 2 học Văn 11h trưa >> lưu >> Anh ấy va phải cột. >> tuan nay con may buoi Ke toan|SLOT_QUERY subject=Kế toán
+02-0269|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Triết 15h >> lưu >> thứ 7 học Lập trình Java 7h >> lưu >> Tôi là dưa chuột. >> hôm nào học Lập trình Java|SLOT_QUERY subject=Lập trình Java
+02-0270|Hỏi lịch học|tự soạn + wildchat|mở|chuẩn|thứ 2 và thứ 5 học Marketing 15h >> lưu >> thứ 7 học Tiếng Anh 9 giờ tối >> lưu >> tôi muốn biết phản hồi của khách hàng sau khi sử dụng sản phẩm sữa milo của Nestle là gì? >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0271|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 9h30 >> lưu >> thứ 3 học Tiếng Anh 11h trưa >> lưu >> Chúng tôi sẽ chơi bóng đá. >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0272|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thứ 3 với thứ 6 học Cơ sở dữ liệu 9 giờ tối >> lưu >> thứ 2 học Lý 8h tối >> lưu >> Cô ấy đã dịch từ tiếng Pháp sang tiếng Nhật. >> mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0273|Hỏi lịch học|tự soạn + tatoeba|cất riêng|không dấu|2-4-6 học Văn 9h30 >> lưu >> thứ 7 học Giải tích 2h chiều >> lưu >> Cô ấy đã quyết định đi Mĩ. >> mai hoc gi >> à phòng nào|SLOT_QUERY field=place
+02-0274|Hỏi lịch học|tự soạn + wildchat|cất riêng|chuẩn|3-5-7 học Toán 6 rưỡi sáng >> lưu >> chủ nhật học Lập trình Java 19h45 >> lưu >> phép AND giữa 0 với 1 là gì >> buổi Toán gần nhất là khi nào|SLOT_QUERY subject=Toán
+02-0275|Hỏi lịch học|tự soạn + tatoeba|mở|viết tắt|thứ 2 và thứ 5 học Triết 9 giờ tối >> lưu >> thứ 5 học Toán 19h45 >> lưu >> Anh ấy đã rời đi. >> tuần sau học nhg môn j|SLOT_QUERY week=next
+02-0276|Hỏi lịch học|tự soạn + tatoeba|cất riêng|không dấu|3-5-7 học Lý 15h >> lưu >> chủ nhật học Toán 19h45 >> lưu >> Tôi là Lily. >> chu nhat ranh luc nao|SLOT_QUERY free=true day=SU
+02-0277|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|chuẩn|3-5-7 học Tiếng Anh 2h chiều >> lưu >> Tôi cần lời chỉ bảo của bạn. >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0278|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|chuẩn|2-4-6 học Lý 9h30 >> lưu >> phân tích kỹ hơn nữa >> nghỉ buổi Lý tuần này|SLOT_SKIP subject=Lý
+02-0279|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|chuẩn|thứ 2 và thứ 5 học Thể dục 5h chiều >> lưu >> Chúng ta ãy đi. >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0280|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Toán 7h >> lưu >> Tôi cần có một máy vi tính mới. >> học bù Toán chủ nhật 9 giờ tối|SLOT_ONCE subject=Toán date=2026-12-20 time=21:00
+02-0281|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Tiếng Anh 10 giờ kém 15 >> lưu >> Tôi đã bắt bướm bằng lưới. >> tuần này dời Tiếng Anh sang 9h30|SLOT_ONCE subject=Tiếng Anh time=09:30
+02-0282|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|thêm từ đệm|2-4-6 học Giải tích 8h sáng >> lưu >> call và invoke trong javascrip là gì >> từ tuần sau đổi hẳn sang 6 rưỡi sáng nghen|SLOT_SET subject=Giải tích time=06:30 from=next
+02-0283|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|thêm từ đệm|3-5-7 học Kế toán 9h30 >> lưu >> Tôi hãnh diện vì bố tôi là một đầu bếp giỏi. >> à bỏ môn Kế toán khỏi lịch|SLOT_REMOVE subject=Kế toán
+02-0284|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Lập trình Java 8h sáng >> lưu >> Bà ấy tự vẫn nhảy từ cầu. >> hết kỳ rồi, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0285|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Lý 6 rưỡi sáng >> lưu >> Họ chẳng chú ý nhiều đến ý kiến của tôi. >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0286|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|chuẩn|2-4-6 học Văn 7h >> lưu >> Vậh bạn có cách nào để ghi nhớ tốt hơn không? >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0287|Ca làm|tự soạn + tatoeba|mở|chuẩn|tuần này mình làm ca đêm từ chủ nhật >> Anh ta đã ngần ngại tham gia cuộc hội đàm. >> mai đổi sang ca hành chính với Phong|SHIFT_ONCE date=2026-12-17 shift=ca hành chính with=Phong
+02-0288|Ca làm|tự soạn + tatoeba|mở|thêm từ đệm|tuần này mình làm ca gãy từ thứ 3 >> Cô ta sống ở làng này. >> hai tuần đảo ca một lần nha|SHIFT_SET every=2w
+02-0289|Ca làm|tự soạn + tatoeba|mở|chuẩn|tuần này mình làm ca gãy từ chủ nhật >> Cô ấy đang khóc. >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0290|Ca làm|tự soạn + wildchat|mở|thêm từ đệm|tuần này mình làm ca đêm từ thứ 7 >> kích thước hạt danh nghĩa lớn nhất của cốt liệu là gì >> ừm cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0291|Ca làm|tự soạn + tatoeba|mở|chuẩn|tuần này mình làm ca hành chính từ thứ 3 >> Anh ta ở gần đâu đây. >> nhắc mình dậy trước ca 15 phút|SHIFT_SET before=15
+02-0292|Ca làm|tự soạn + tatoeba|mở|viết tắt|tuần này mình làm ca gãy từ thứ 3 >> Tôi đang đợi bạn trai của tôi. >> Bình trực thay mk thứ 6|SHIFT_SKIP date=2026-12-18
+02-0293|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 3 với thứ 6 học Kế toán 5h chiều >> lưu >> Tôi chẳng có cái gì như vậy cả. >> đóng học phí Kế toán 2 triệu|EXPENSE_ADD amount=2000000
+02-0294|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|3-5-7 học Lý 5h chiều >> lưu >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước 1 khâu >> mua sách Lý 70k nhá|EXPENSE_ADD amount=70000
+02-0295|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Marketing 10 giờ kém 15 >> lưu >> Tôi sẽ đan cái tất tí hon giữ ấm cho vòi của nó. >> Marketing khó quá trời|NONE
+02-0296|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thứ 3 với thứ 6 học Lập trình Java 15h >> lưu >> Tôi muốn tự mình làm chuyện đó. >> mai 10 gio kem 15 nhac nop bai Lap trinh Java|REMINDER_ADD date=2026-12-17 time=09:45
+02-0297|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Toán 11h trưa >> lưu >> Tôi phải chuẩn bị cho bài thi tiếng Anh. >> 2-4-6 là số nhà của Vy|NOTE_OR_NONE
+02-0298|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|3-5-7 học Giải tích 8h tối >> lưu >> Hãy cho tôi một vài gợi ý về các loại bao cao su >> điểm Giải tích được 8 rưỡi|NONE
+02-0299|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 9h30 phòng phòng máy 3 >> Đây là những áo quần mà Mary đã tự làm. >> thêm Lý thứ 6 5h chiều nữa|SLOT_ADD subject=Lý day=FR time=17:00
+02-0300|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|2-4-6 học Kế toán 8h sáng phòng B305 >> Chúng ta phải rất cẩn thận. >> ừm nhắc trước 30 phút nhé|SLOT_SET subject=Kế toán before=30
+02-0301|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|2-4-6 học Giải tích 8h tối phòng sân sau >> Tom đang tưới nước cho khu vườn. >> học tới hết 30/5|SLOT_SET subject=Giải tích until=2027-05-30
+02-0302|Thêm buổi|tự soạn + wildchat|mở|thêm từ đệm|2-4-6 học Giải tích 19h45 phòng B305 >> bạn có thể cho tôi biết nhiều hơn nữa về thuật toán không >> bot ơi kỳ này kết thúc giữa tháng 1|ASK subject=Giải tích
+02-0303|Thêm buổi|tự soạn + tatoeba|mở|không dấu|3-5-7 học Thể dục 9h30 phòng phòng máy 3 >> Chúng tôi đi về phía vườn rau. >> phong doi sang C1.2 roi|SLOT_SET subject=Thể dục place=C1.2
+02-0304|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thứ 3 với thứ 6 học Hóa 2h chiều phòng A2 >> Anh ta là người Pháp. Tôi biết nhờ cách phát âm của anh ấy. >> à 8h tối mới đúng|SLOT_SET subject=Hóa time=20:00
+02-0305|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|3-5-7 học Hóa 5h chiều phòng hội trường lớn >> Mary có một anh trai và một em trai. >> cô Sơn dạy môn này|SLOT_SET subject=Hóa note=Sơn
+02-0306|Thêm buổi|tự soạn + wildchat|cất riêng|chuẩn|thứ 3 với thứ 6 học Giải tích 15h phòng sân sau >> vật chất quyết định nội dung của ý thức như thế nào >> hai tuần mới học một lần|SLOT_SET subject=Giải tích every=2w
+02-0307|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|thứ 3 với thứ 6 học Marketing 5h chiều phòng hội trường lớn >> Tom vừa liên hệ với chúng tôi. >> tuần chẵn thôi|SLOT_SET subject=Marketing week=even
+02-0308|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|3-5-7 học Lý 10 giờ kém 15 phòng sân sau >> Họ đặt tên cho con cô ta là Jenny. >> thêm luôn môn Tiếng Anh cùng giờ đó hôm thứ 4|SLOT_ADD subject=Tiếng Anh day=WE time=09:45
+02-0309|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|3-5-7 học Hóa 7h phòng A2 >> Tom là một thằng hề, nếu bạn hỏi tôi. >> Giải tích thì thứ 6, Lý thì thứ 5, đều 15h|SLOT_ADD subject=Giải tích,Lý time=15:00
+02-0310|Thêm buổi|tự soạn + wildchat|cất riêng|thêm từ đệm|2-4-6 học Marketing 8h tối phòng A2 >> hãy nêu ra những yếu tố cốt lõi để lãnh đạo bản thân thành công >> à lưu đi|SLOT_SAVE subject=Marketing
+02-0311|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Triết 2h chiều phòng sân sau >> Tôi sẽ chặn họ. >> khoan, chưa chắc, đừng lưu|NONE
+02-0312|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|thứ 2 và thứ 5 học Văn 7h phòng D401 >> Tom sợ nhất là lấy nhầm người. >> học online nên khỏi cần phòng|SLOT_SET subject=Văn place=online
+02-0313|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|thời khóa biểu: Triết thứ 3 với thứ 6 10 giờ kém 15; Cơ sở dữ liệu thứ 3 8h tối >> đúng rồi >> Tom và Mary đã ở đó rồi. >> mai hoc gi|SLOT_QUERY date=2026-12-17
+02-0314|Hỏi lịch học|tự soạn + wildchat|mở|không dấu|thời khóa biểu: Kế toán thứ 2 và thứ 5 7h; Văn thứ 5 6 rưỡi sáng >> đúng rồi >> cách để có ngôi trường hạnh phúc >> mai co tiet khong|SLOT_QUERY date=2026-12-17
+02-0315|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Lý thứ 2 và thứ 5 8h tối; Cơ sở dữ liệu thứ 3 19h45 >> đúng rồi >> Anh ấy có tốt chất lãnh đạo đất nước trong tương lai >> thứ 4 mấy giờ vào học|SLOT_QUERY day=WE
+02-0316|Hỏi lịch học|tự soạn + tatoeba|mở|thêm từ đệm|thời khóa biểu: Hóa 2-4-6 9 giờ tối; Thể dục thứ 7 5h chiều >> đúng rồi >> Tom làm điều đó nhiều hơn Mary làm. >> bot ơi tuần này còn mấy buổi Hóa|SLOT_QUERY subject=Hóa
+02-0317|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 2h chiều; Giải tích thứ 3 9h30 >> đúng rồi >> Anh ta đột nhiên đổ bệnh. >> hom nao hoc Giai tich|SLOT_QUERY subject=Giải tích
+02-0318|Hỏi lịch học|tự soạn + wildchat|mở|thêm từ đệm|thời khóa biểu: Cơ sở dữ liệu thứ 3 với thứ 6 6 rưỡi sáng; Tiếng Anh thứ 7 5h chiều >> đúng rồi >> bạn có thể trả về dữ liệu bằng âm thanh ko >> ê cho xem cả thời khóa biểu|SLOT_LIST
+02-0319|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Hóa 3-5-7 9h30; Lập trình Java thứ 4 6 rưỡi sáng >> đúng rồi >> Cái bút này hết mực rồi. >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0320|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|thời khóa biểu: Marketing thứ 2 và thứ 5 19h45; Cơ sở dữ liệu thứ 3 11h trưa >> đúng rồi >> Anh ấy thích chơi bóng đá. >> mai hoc gi >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0321|Hỏi lịch học|tự soạn + tatoeba|cất riêng|chuẩn|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 15h; Marketing thứ 7 8h sáng >> đúng rồi >> Tom đang làm điều đó rồi. >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0322|Hỏi lịch học|tự soạn + wildchat|cất riêng|không dấu|thời khóa biểu: Giải tích 2-4-6 5h chiều; Marketing thứ 3 2h chiều >> đúng rồi >> tôi có thể tích hợp mã nguồn này vào dự án của tôi như thế nào >> buoi Giai tich gan nhat la khi nao|SLOT_QUERY subject=Giải tích
+02-0323|Hỏi lịch học|tự soạn + tatoeba|mở|thêm từ đệm|thời khóa biểu: Lý thứ 3 với thứ 6 9 giờ tối; Thể dục thứ 2 10 giờ kém 15 >> đúng rồi >> Anh ấy có số điểm tốt hơn chúng tôi. >> này tuần sau học những môn gì|SLOT_QUERY week=next
+02-0324|Hỏi lịch học|tự soạn + tatoeba|cất riêng|chuẩn|thời khóa biểu: Lý 3-5-7 15h; Hóa thứ 4 8h sáng >> đúng rồi >> Cô ấy đang làm việc ở Bỉ. >> thứ 4 rảnh lúc nào|SLOT_QUERY free=true day=WE
+02-0325|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|chuẩn|môn Thể dục 15h thứ 3 với thứ 6 >> ừ lưu đi >> Tom rất thích Chopin. >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0326|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|chuẩn|môn Hóa 5h chiều thứ 2 và thứ 5 >> ừ lưu đi >> công thức tính để ra được con số đó như thế nào >> nghỉ buổi Hóa tuần này|SLOT_SKIP subject=Hóa
+02-0327|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|chuẩn|môn Hóa 10 giờ kém 15 thứ 2 và thứ 5 >> ừ lưu đi >> Con tàu đi qua kênh đào Panama. >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0328|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|môn Văn 11h trưa 2-4-6 >> ừ lưu đi >> Tôi muốn bạn làm việc cho tôi. >> học bù Văn ngày kia 8h tối|SLOT_ONCE subject=Văn date=2026-12-18 time=20:00
+02-0329|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|thêm từ đệm|môn Giải tích 9h30 2-4-6 >> ừ lưu đi >> Tom đang dạy tiếng Pháp. >> tuần này dời Giải tích sang 6 rưỡi sáng nhé|SLOT_ONCE subject=Giải tích time=06:30
+02-0330|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|chuẩn|môn Tiếng Anh 8h sáng thứ 3 với thứ 6 >> ừ lưu đi >> nếu không thể truy cập trực tiếp vào ChatGPT-3.5 từ quốc gia của mình thì làm cách nào >> từ tuần sau đổi hẳn sang 19h45|SLOT_SET subject=Tiếng Anh time=19:45 from=next
+02-0331|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|thêm từ đệm|môn Cơ sở dữ liệu 2h chiều thứ 2 và thứ 5 >> ừ lưu đi >> Tom đã thái mỏng quả táo. >> bỏ môn Cơ sở dữ liệu khỏi lịch nhe|SLOT_REMOVE subject=Cơ sở dữ liệu
+02-0332|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|viết tắt|môn Giải tích 7h thứ 2 và thứ 5 >> ừ lưu đi >> Cô ấy đã dậy muộn. >> hết kỳ r, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0333|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|môn Lý 10 giờ kém 15 thứ 2 và thứ 5 >> ừ lưu đi >> Tom đã mắc nhiều lỗi trong bài kiểm tra. >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0334|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|chuẩn|môn Cơ sở dữ liệu 8h sáng 3-5-7 >> ừ lưu đi >> thế nào là chuyển đổi hs code 4 số và 6 số >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0335|Ca làm|tự soạn + tatoeba|mở|chuẩn|lịch làm: ca hành chính 5h chiều, nghỉ thứ 2 >> Tôi thích chơi cờ vua. >> mai đổi sang ca sáng với Hoa|SHIFT_ONCE date=2026-12-17 shift=ca sáng with=Hoa
+02-0336|Ca làm|tự soạn + tatoeba|mở|thêm từ đệm|lịch làm: ca gãy 15h, nghỉ thứ 6 >> Anh ấy đã vô cùng cảm động về câu chuyện đó. >> này hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0337|Ca làm|tự soạn + tatoeba|mở|không dấu|lịch làm: ca đêm 10 giờ kém 15, nghỉ thứ 6 >> Tôi đã bắt anh ấy phải mở cửa. >> mai minh ca gi|SHIFT_QUERY date=2026-12-17
+02-0338|Ca làm|tự soạn + wildchat|mở|thêm từ đệm|lịch làm: ca sáng 9h30, nghỉ chủ nhật >> cách làm video ngắn trên canva >> bot ơi cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0339|Ca làm|tự soạn + tatoeba|mở|thêm từ đệm|lịch làm: ca đêm 15h, nghỉ thứ 5 >> Tôi bị đau đầu >> ừm nhắc mình dậy trước ca 15 phút|SHIFT_SET before=15
+02-0340|Ca làm|tự soạn + tatoeba|mở|chuẩn|lịch làm: ca chiều 11h trưa, nghỉ thứ 6 >> Đây là cái tôi cần. >> Nam trực thay mình thứ 6|SHIFT_SKIP date=2026-12-18
+02-0341|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thời khóa biểu: Văn 3-5-7 11h trưa >> ok >> Tôi ghét ti vi. >> dong hoc phi Van 1tr2|EXPENSE_ADD amount=1200000
+02-0342|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|thời khóa biểu: Giải tích 2-4-6 9h30 >> ok >> Cho số nguyên N, hãy đảo ngược bit của N rồi in ra số mới nhận được. >> ê mua sách Giải tích 45 nghìn|EXPENSE_ADD amount=45000
+02-0343|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Lý thứ 3 với thứ 6 6 rưỡi sáng >> ok >> Đó là người quản lý mới. >> Lý khó quá trời|NONE
+02-0344|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Marketing 3-5-7 6 rưỡi sáng >> ok >> Đây là bức thư dành cho bạn. >> mai 9 giờ tối nhắc nộp bài Marketing|REMINDER_ADD date=2026-12-17 time=21:00
+02-0345|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Lý 2-4-6 9h30 >> ok >> Tôi bị đau cả người. >> 2-4-6 là số nhà của Linh|NOTE_OR_NONE
+02-0346|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thời khóa biểu: Lập trình Java 3-5-7 7h >> ok >> phân tích thiết kế hệ thống trên >> điểm Lập trình Java được 8 rưỡi|NONE
+02-0347|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Cơ sở dữ liệu 7h thứ 3 với thứ 6 >> Anh ấy cần phải đi với cô ấy. >> thêm Kế toán thứ 6 9h30 nữa|SLOT_ADD subject=Kế toán day=FR time=09:30
+02-0348|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Marketing 10 giờ kém 15 3-5-7 >> Cô ấy có mắt xanh. >> nhắc trước 30 phút nhé|SLOT_SET subject=Marketing before=30
+02-0349|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|lịch học kỳ này: Tiếng Anh 9 giờ tối 3-5-7 >> Đây là cuốn sách mà bạn đang tìm. >> học tới hết 30/5|SLOT_SET subject=Tiếng Anh until=2027-05-30
+02-0350|Thêm buổi|tự soạn + wildchat|mở|chuẩn|lịch học kỳ này: Triết 8h tối thứ 3 với thứ 6 >> Bạn đang dùng gpt 3.5 >> kỳ này kết thúc giữa tháng 1|ASK subject=Triết
+02-0351|Thêm buổi|tự soạn + tatoeba|mở|không dấu|lịch học kỳ này: Triết 10 giờ kém 15 thứ 2 và thứ 5 >> Tôi đã ra đầu thú. >> phong doi sang D401 roi|SLOT_SET subject=Triết place=D401
+02-0352|Thêm buổi|tự soạn + tatoeba|mở|không dấu|lịch học kỳ này: Toán 19h45 2-4-6 >> Tom đã nghĩ ra cách giải quyết vấn đề đó. >> a 11h trua moi dung|SLOT_SET subject=Toán time=11:00
+02-0353|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Tiếng Anh 15h thứ 2 và thứ 5 >> Tôi thích cách bạn làm điều đó. >> cô Sơn dạy môn này|SLOT_SET subject=Tiếng Anh note=Sơn
+02-0354|Thêm buổi|tự soạn + wildchat|cất riêng|không dấu|lịch học kỳ này: Toán 15h thứ 2 và thứ 5 >> cách khác đâu? >> hai tuan moi hoc mot lan|SLOT_SET subject=Toán every=2w
+02-0355|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|lịch học kỳ này: Kế toán 10 giờ kém 15 2-4-6 >> Tôi có một cái máy vi tính. >> tuần chẵn thôi|SLOT_SET subject=Kế toán week=even
+02-0356|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Văn 7h 2-4-6 >> Tôi hiểu là bạn đang rất bận. >> thêm luôn môn Tiếng Anh cùng giờ đó hôm thứ 4|SLOT_ADD subject=Tiếng Anh day=WE time=07:00
+02-0357|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|lịch học kỳ này: Lý 2h chiều thứ 3 với thứ 6 >> Chúng tôi đã đi Boston. >> Thể dục thì thứ 7, Tiếng Anh thì thứ 5, đều 10 giờ kém 15|SLOT_ADD subject=Thể dục,Tiếng Anh time=09:45
+02-0358|Thêm buổi|tự soạn + wildchat|cất riêng|chuẩn|lịch học kỳ này: Marketing 8h tối thứ 3 với thứ 6 >> Bạn hãy đền cho tôi thứ gì đó để chuộc lỗi lầm của bạn đi >> lưu đi|SLOT_SAVE subject=Marketing
+02-0359|Thêm buổi|tự soạn + tatoeba|mở|không dấu|lịch học kỳ này: Cơ sở dữ liệu 7h 3-5-7 >> Tôi thích phụ nữ mũm mĩm. >> khoan, chua chac, dung luu|NONE
+02-0360|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|lịch học kỳ này: Văn 11h trưa thứ 2 và thứ 5 >> Tôi thích sống ở làng quê hơn thành phố. >> học online nên khỏi cần phòng|SLOT_SET subject=Văn place=online
+02-0361|Hỏi lịch học|tự soạn + tatoeba|mở|thêm từ đệm|lịch học: Văn 19h45 thứ 3 với thứ 6, Lý 10 giờ kém 15 thứ 7 >> ok lưu hết >> Chúng ta đang làm rất tốt. >> bot ơi mai học gì|SLOT_QUERY date=2026-12-17
+02-0362|Hỏi lịch học|tự soạn + wildchat|mở|viết tắt|lịch học: Marketing 11h trưa thứ 3 với thứ 6, Tiếng Anh 19h45 thứ 7 >> ok lưu hết >> DOM API LÀ GÌ >> mai có tiết ko|SLOT_QUERY date=2026-12-17
+02-0363|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|lịch học: Cơ sở dữ liệu 11h trưa thứ 2 và thứ 5, Marketing 9h30 thứ 4 >> ok lưu hết >> Tôi sẽ nghỉ hưu. >> thứ 2 mấy giờ vào học|SLOT_QUERY day=MO
+02-0364|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|lịch học: Giải tích 2h chiều 2-4-6, Kế toán 10 giờ kém 15 thứ 5 >> ok lưu hết >> Cô ấy đã nhìn tôi. >> tuần này còn mấy buổi Giải tích|SLOT_QUERY subject=Giải tích
+02-0365|Hỏi lịch học|tự soạn + tatoeba|mở|thêm từ đệm|lịch học: Lý 7h 3-5-7, Marketing 9h30 thứ 4 >> ok lưu hết >> Mọi người đều đang ngủ. >> ê hôm nào học Marketing|SLOT_QUERY subject=Marketing
+02-0366|Hỏi lịch học|tự soạn + wildchat|mở|thêm từ đệm|lịch học: Kế toán 15h 2-4-6, Hóa 6 rưỡi sáng thứ 2 >> ok lưu hết >> Phép toán 15 - 8 được thực hiện theo phương pháp biểu diễn bù 2 với 8 bit sẽ cho kết quả là gì? >> ờ cho xem cả thời khóa biểu|SLOT_LIST
+02-0367|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|lịch học: Thể dục 6 rưỡi sáng 2-4-6, Kế toán 5h chiều thứ 6 >> ok lưu hết >> Cha tôi làm việc trong ngành kinh doanh thực phẩm. >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0368|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|lịch học: Thể dục 19h45 thứ 2 và thứ 5, Tiếng Anh 5h chiều thứ 3 >> ok lưu hết >> Tôi có vấn đề về thận. >> mai học gì >> the con ngay kia|SLOT_QUERY date=2026-12-18
+02-0369|Hỏi lịch học|tự soạn + tatoeba|cất riêng|thêm từ đệm|lịch học: Kế toán 19h45 2-4-6, Lý 5h chiều thứ 2 >> ok lưu hết >> Chúng tôi lúc đó đang cố gắng bảo vệ bạn. >> bot ơi mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0370|Hỏi lịch học|tự soạn + wildchat|cất riêng|chuẩn|lịch học: Tiếng Anh 7h 2-4-6, Văn 11h trưa thứ 6 >> ok lưu hết >> Virus máy tính là gì? >> buổi Tiếng Anh gần nhất là khi nào|SLOT_QUERY subject=Tiếng Anh
+02-0371|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|lịch học: Tiếng Anh 5h chiều 2-4-6, Cơ sở dữ liệu 7h thứ 3 >> ok lưu hết >> Tom đã quét mã QR bằng điện thoại của mình. >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0372|Hỏi lịch học|tự soạn + tatoeba|cất riêng|thêm từ đệm|lịch học: Kế toán 6 rưỡi sáng 2-4-6, Lập trình Java 2h chiều thứ 5 >> ok lưu hết >> Tôi ước gì Tom sẽ giúp chúng tôi. >> này thứ 5 rảnh lúc nào|SLOT_QUERY free=true day=TH
+02-0373|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|thêm từ đệm|thời khóa biểu có Cơ sở dữ liệu thứ 3 với thứ 6 15h >> chuẩn rồi >> Anh ta hơi thở toàn mùi rượu. >> mai thầy cho nghỉ nha|SLOT_SKIP date=2026-12-17
+02-0374|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|không dấu|thời khóa biểu có Giải tích thứ 2 và thứ 5 9h30 >> chuẩn rồi >> Bạn là phiên bản nào của chat gpt? >> nghi buoi Giai tich tuan nay|SLOT_SKIP subject=Giải tích
+02-0375|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|chuẩn|thời khóa biểu có Cơ sở dữ liệu thứ 3 với thứ 6 7h >> chuẩn rồi >> Anh ấy đang ở trên đó đợi bạn. >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0376|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|không dấu|thời khóa biểu có Cơ sở dữ liệu 3-5-7 2h chiều >> chuẩn rồi >> Tôi đã chịu đựng đủ rồi. >> hoc bu Co so du lieu ngay 30 11h trua|SLOT_ONCE subject=Cơ sở dữ liệu date=2026-12-30 time=11:00
+02-0377|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu có Cơ sở dữ liệu 2-4-6 2h chiều >> chuẩn rồi >> Tom vẫn đang vật lộn với nó. >> tuần này dời Cơ sở dữ liệu sang 7h|SLOT_ONCE subject=Cơ sở dữ liệu time=07:00
+02-0378|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|chuẩn|thời khóa biểu có Giải tích 2-4-6 5h chiều >> chuẩn rồi >> Sau tên của một công ty thường có chữ "Inc", nó có nghĩa là gì vậy? >> từ tuần sau đổi hẳn sang 2h chiều|SLOT_SET subject=Giải tích time=14:00 from=next
+02-0379|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu có Văn thứ 3 với thứ 6 15h >> chuẩn rồi >> Anh ấy là một thợ mỏ. >> bỏ môn Văn khỏi lịch|SLOT_REMOVE subject=Văn
+02-0380|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|không dấu|thời khóa biểu có Lý 3-5-7 6 rưỡi sáng >> chuẩn rồi >> Tôi thích hoa hồng màu trắng hơn màu đỏ. >> het ky roi, xoa het thoi khoa bieu|ASK action=SLOT_CLEAR
+02-0381|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu có Triết thứ 2 và thứ 5 8h tối >> chuẩn rồi >> Chúng tôi đã rời xa nhau. >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0382|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|thêm từ đệm|thời khóa biểu có Triết 3-5-7 15h >> chuẩn rồi >> xã hội học là gì >> mai nghỉ nhe >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0383|Ca làm|tự soạn + tatoeba|mở|chuẩn|mình trực ca chiều bắt đầu 7h >> Tôi phải thay nước cho hoa. >> mai đổi sang ca sáng với Yến|SHIFT_ONCE date=2026-12-17 shift=ca sáng with=Yến
+02-0384|Ca làm|tự soạn + tatoeba|mở|chuẩn|mình trực ca hành chính bắt đầu 8h tối >> Nó đang ngủ. >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0385|Ca làm|tự soạn + tatoeba|mở|viết tắt|mình trực ca đêm bắt đầu 15h >> Tôi tắt ti vi. >> mai mk ca j|SHIFT_QUERY date=2026-12-17
+02-0386|Ca làm|tự soạn + wildchat|mở|chuẩn|mình trực ca sáng bắt đầu 2h chiều >> cách để không kế thừa thuộc tính opacity từ cha >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0387|Ca làm|tự soạn + tatoeba|mở|chuẩn|mình trực ca sáng bắt đầu 10 giờ kém 15 >> Tom đã giúp đỡ. >> nhắc mình dậy trước ca 45 phút|SHIFT_SET before=45
+02-0388|Ca làm|tự soạn + tatoeba|mở|thêm từ đệm|mình trực ca đêm bắt đầu 8h tối >> Tom đang mỉm cười. >> này Lan trực thay mình thứ 6|SHIFT_SKIP date=2026-12-18
+02-0389|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|2-4-6 học Marketing 15h >> lưu >> Cô ấy chạy ra ngoài. >> đóng học phí Marketing 15k nhé|EXPENSE_ADD amount=15000
+02-0390|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 15h >> lưu >> Tôi muốn hổ bạn >> mua sách Giải tích 20k|EXPENSE_ADD amount=20000
+02-0391|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|thứ 3 với thứ 6 học Lý 19h45 >> lưu >> Tom sống ở nước ngoài. >> này Lý khó quá trời|NONE
+02-0392|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Văn 15h >> lưu >> Tom cuối cùng cũng thú nhận. >> mai 7h nhắc nộp bài Văn|REMINDER_ADD date=2026-12-17 time=07:00
+02-0393|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 5h chiều >> lưu >> Tôi nghĩ thế. >> 2-4-6 là số nhà của Thảo|NOTE_OR_NONE
+02-0394|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thứ 3 với thứ 6 học Thể dục 11h trưa >> lưu >> tại sao lại gán được đối tượng member vào trường member của lớp borrow >> điểm Thể dục được 8 rưỡi|NONE
+02-0395|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Hóa thứ 2 và thứ 5 lúc 8h tối ở B305 >> Chúng tôi thích sự đa dạng. >> thêm Giải tích thứ 6 2h chiều nữa|SLOT_ADD subject=Giải tích day=FR time=14:00
+02-0396|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Văn 2-4-6 lúc 9 giờ tối ở hội trường lớn >> Tôi tưởng là có động đất. >> nhắc trước 15 phút nhé|SLOT_SET subject=Văn before=15
+02-0397|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|mình có lớp Hóa thứ 3 với thứ 6 lúc 9 giờ tối ở D401 >> Con chó của tôi ghét pháo hoa. >> học tới hết 30/5|SLOT_SET subject=Hóa until=2027-05-30
+02-0398|Thêm buổi|tự soạn + wildchat|mở|viết tắt|mình có lớp Thể dục thứ 2 và thứ 5 lúc 6 rưỡi sáng ở C1.2 >> giải thích mô hình mvc >> kỳ này kết thúc giữa thg 1|ASK subject=Thể dục
+02-0399|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Văn 2-4-6 lúc 8h sáng ở D401 >> Tôi có rất ít thời gian rảnh. >> phòng đổi sang B305 rồi|SLOT_SET subject=Văn place=B305
+02-0400|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Lý 3-5-7 lúc 6 rưỡi sáng ở sân sau >> Tôi vâng lời. >> à 7h mới đúng|SLOT_SET subject=Lý time=07:00
+02-0401|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Văn 3-5-7 lúc 10 giờ kém 15 ở D401 >> Chúng tôi bị đánh. >> cô Hùng dạy môn này|SLOT_SET subject=Văn note=Hùng
+02-0402|Thêm buổi|tự soạn + wildchat|cất riêng|chuẩn|mình có lớp Lập trình Java thứ 3 với thứ 6 lúc 10 giờ kém 15 ở phòng máy 3 >> nêu những thực trạng đối với thị trường nhà ở chung cư mini tại việt nam hiện nay >> hai tuần mới học một lần|SLOT_SET subject=Lập trình Java every=2w
+02-0403|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|mình có lớp Hóa thứ 2 và thứ 5 lúc 11h trưa ở phòng máy 3 >> Đóng tủ lạnh lại. >> tuần chẵn thôi|SLOT_SET subject=Hóa week=even
+02-0404|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|mình có lớp Lập trình Java thứ 3 với thứ 6 lúc 9 giờ tối ở phòng máy 3 >> Tôi thích trẻ em. >> thêm luôn môn Giải tích cùng giờ đó hôm thứ 3|SLOT_ADD subject=Giải tích day=TU time=21:00
+02-0405|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|mình có lớp Thể dục 3-5-7 lúc 15h ở C1.2 >> Tôi nghĩ là Mary tin người quá. >> ừm Tiếng Anh thì thứ 2, Cơ sở dữ liệu thì thứ 7, đều 6 rưỡi sáng|SLOT_ADD subject=Tiếng Anh,Cơ sở dữ liệu time=06:30
+02-0406|Thêm buổi|tự soạn + wildchat|cất riêng|chuẩn|mình có lớp Hóa 3-5-7 lúc 2h chiều ở phòng máy 3 >> Those are her pencils đặt câu hỏi là gì >> lưu đi|SLOT_SAVE subject=Hóa
+02-0407|Thêm buổi|tự soạn + tatoeba|mở|không dấu|mình có lớp Toán 2-4-6 lúc 7h ở hội trường lớn >> Tom ở nước ngoài. >> khoan, chua chac, dung luu|NONE
+02-0408|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|mình có lớp Thể dục 3-5-7 lúc 9h30 ở phòng máy 3 >> Tom ghét bản thân mình. >> học online nên khỏi cần phòng|SLOT_SET subject=Thể dục place=online
+02-0409|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Cơ sở dữ liệu 10 giờ kém 15 >> lưu >> thứ 5 học Thể dục 7h >> lưu >> Tôi đã cầu nguyện. >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0410|Hỏi lịch học|tự soạn + wildchat|mở|chuẩn|thứ 3 với thứ 6 học Marketing 11h trưa >> lưu >> thứ 7 học Tiếng Anh 9h30 >> lưu >> đối tượng sư phạm là gì >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0411|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|thứ 3 với thứ 6 học Cơ sở dữ liệu 19h45 >> lưu >> thứ 2 học Văn 6 rưỡi sáng >> lưu >> Con chó của chúng tôi đã đái vào người tuyết. >> thứ 3 mấy giờ vào học|SLOT_QUERY day=TU
+02-0412|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|3-5-7 học Tiếng Anh 8h tối >> lưu >> thứ 2 học Lý 2h chiều >> lưu >> Con trai tôi sống ở Paris. >> tuan nay con may buoi Tieng Anh|SLOT_QUERY subject=Tiếng Anh
+02-0413|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|3-5-7 học Marketing 9 giờ tối >> lưu >> chủ nhật học Hóa 5h chiều >> lưu >> Tom đang xây tường. >> hôm nào học Hóa|SLOT_QUERY subject=Hóa
+02-0414|Hỏi lịch học|tự soạn + wildchat|mở|chuẩn|3-5-7 học Văn 9 giờ tối >> lưu >> thứ 2 học Triết 11h trưa >> lưu >> recipient bank account payoneer là gì >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0415|Hỏi lịch học|tự soạn + tatoeba|mở|không dấu|thứ 3 với thứ 6 học Toán 7h >> lưu >> chủ nhật học Hóa 2h chiều >> lưu >> Cô ấy suy nghĩ một lúc. >> hom nay duoc nghi a|SLOT_QUERY date=2026-12-16
+02-0416|Hỏi lịch học|tự soạn + tatoeba|mở|thêm từ đệm|thứ 3 với thứ 6 học Triết 8h tối >> lưu >> thứ 6 học Văn 6 rưỡi sáng >> lưu >> Anh ấy rất thành thật. >> bot ơi mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0417|Hỏi lịch học|tự soạn + tatoeba|cất riêng|không dấu|thứ 2 và thứ 5 học Văn 15h >> lưu >> thứ 7 học Marketing 8h sáng >> lưu >> Tôi muốn biết sự thật! >> mai học gì >> phong nao|SLOT_QUERY field=place
+02-0418|Hỏi lịch học|tự soạn + wildchat|cất riêng|chuẩn|thứ 2 và thứ 5 học Kế toán 2h chiều >> lưu >> thứ 2 học Tiếng Anh 8h sáng >> lưu >> cách sử dụng các thuộc tính của lớp khác >> buổi Kế toán gần nhất là khi nào|SLOT_QUERY subject=Kế toán
+02-0419|Hỏi lịch học|tự soạn + tatoeba|mở|chuẩn|3-5-7 học Giải tích 2h chiều >> lưu >> thứ 6 học Toán 9 giờ tối >> lưu >> Nó có năm cửa ra vào. >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0420|Hỏi lịch học|tự soạn + tatoeba|cất riêng|chuẩn|thứ 3 với thứ 6 học Giải tích 9h30 >> lưu >> thứ 4 học Tiếng Anh 11h trưa >> lưu >> Chúng ta sẽ chơi đá bóng. >> thứ 4 rảnh lúc nào|SLOT_QUERY free=true day=WE
+02-0421|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|thêm từ đệm|3-5-7 học Triết 9h30 >> lưu >> Tom biết sự khác nhau giữa thiện và ác là gì. >> mai thầy cho nghỉ nghen|SLOT_SKIP date=2026-12-17
+02-0422|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|không dấu|thứ 2 và thứ 5 học Kế toán 7h >> lưu >> blockchain là gì >> nghi buoi Ke toan tuan nay|SLOT_SKIP subject=Kế toán
+02-0423|Nghỉ, học bù, đổi|tự soạn + tatoeba|cất riêng|thêm từ đệm|thứ 3 với thứ 6 học Marketing 8h tối >> lưu >> Tom đã cười và Mary cũng cười theo. >> ê nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0424|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thứ 2 và thứ 5 học Cơ sở dữ liệu 5h chiều >> lưu >> Tôi có mùi thật tệ. >> học bù Cơ sở dữ liệu 5/1 11h trưa|SLOT_ONCE subject=Cơ sở dữ liệu date=2027-01-05 time=11:00
+02-0425|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|thứ 3 với thứ 6 học Kế toán 10 giờ kém 15 >> lưu >> Tôi cần đi đâu đó. >> tuần này dời Kế toán sang 15h|SLOT_ONCE subject=Kế toán time=15:00
+02-0426|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|thêm từ đệm|thứ 3 với thứ 6 học Triết 9 giờ tối >> lưu >> làm sao để tôi có thể bật máy tính pc của mình từ xa? >> ờ từ tuần sau đổi hẳn sang 10 giờ kém 15|SLOT_SET subject=Triết time=09:45 from=next
+02-0427|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|thêm từ đệm|3-5-7 học Tiếng Anh 19h45 >> lưu >> Bà ấy ghét cậu bé. >> bỏ môn Tiếng Anh khỏi lịch nhe|SLOT_REMOVE subject=Tiếng Anh
+02-0428|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|3-5-7 học Marketing 11h trưa >> lưu >> Tôi chỉ có một nửa số sách mà anh ấy có. >> hết kỳ rồi, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0429|Nghỉ, học bù, đổi|tự soạn + tatoeba|mở|chuẩn|2-4-6 học Lập trình Java 2h chiều >> lưu >> Anh ấy làm cho cha mẹ hạnh phúc. >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0430|Nghỉ, học bù, đổi|tự soạn + wildchat|mở|không dấu|2-4-6 học Triết 7h >> lưu >> Và nó có tác động hai mắm tới xã hội như thế nào? >> mai nghỉ >> a nham, ngay kia moi nghi|SLOT_SKIP date=2026-12-18
+02-0431|Ca làm|tự soạn + tatoeba|mở|chuẩn|tuần này mình làm ca đêm từ thứ 7 >> Tôi tin ở tình bạn. >> mai đổi sang ca sáng với Hạnh|SHIFT_ONCE date=2026-12-17 shift=ca sáng with=Hạnh
+02-0432|Ca làm|tự soạn + tatoeba|mở|không dấu|tuần này mình làm ca sáng từ thứ 2 >> Họ khước từ lời mời của chúng tôi. >> hai tuan dao ca mot lan|SHIFT_SET every=2w
+02-0433|Ca làm|tự soạn + tatoeba|mở|chuẩn|tuần này mình làm ca đêm từ thứ 4 >> Tôi muốn sống một cách sa hoa. >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0434|Ca làm|tự soạn + wildchat|mở|chuẩn|tuần này mình làm ca chiều từ thứ 7 >> tôi chưa hiểu lắm hãy lấy ví dụ >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0435|Ca làm|tự soạn + tatoeba|mở|chuẩn|tuần này mình làm ca chiều từ thứ 4 >> Tôi đã nghĩ về điều đó. >> nhắc mình dậy trước ca 15 phút|SHIFT_SET before=15
+02-0436|Ca làm|tự soạn + tatoeba|mở|thêm từ đệm|tuần này mình làm ca gãy từ thứ 5 >> Chúng tôi thỏa thích bơi lội. >> Tuấn trực thay mình mùng 1 tháng sau nhá|SHIFT_SKIP date=2027-01-01
+02-0437|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Marketing 2-4-6 2h chiều >> ok >> Anh ta tinh thộng giới nghệ sĩ. >> đóng học phí Marketing 1tr2|EXPENSE_ADD amount=1200000
+02-0438|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|thời khóa biểu: Triết thứ 3 với thứ 6 15h >> ok >> Có bao nhiêu hàm đại số logic hai ngôi? >> mua sách Triết 70k|EXPENSE_ADD amount=70000
+02-0439|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Tiếng Anh 3-5-7 8h sáng >> ok >> Anh ta kéo khóa cái túi lại. >> Tiếng Anh khó quá trời|NONE
+02-0440|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 10 giờ kém 15 >> ok >> Tôi biết trượt tuyết. >> mai 9 giờ tối nhắc nộp bài Cơ sở dữ liệu|REMINDER_ADD date=2026-12-17 time=21:00
+02-0441|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|thời khóa biểu: Toán 3-5-7 19h45 >> ok >> Cha của cô ấy trở thành người tàn tật sau cơn đau tim. >> 2-4-6 là số nhà của Bình|NOTE_OR_NONE
+02-0442|Dễ nhầm|tự soạn + wildchat|mở|viết tắt|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 9h30 >> ok >> sparsity assumption là gì? Hãy cho ví dụ dùng mô hình này trong Big data >> điểm Tiếng Anh dc 8 rưỡi|NONE
+02-0443|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|thêm vào thời khóa biểu môn Kế toán, 2-4-6, 10 giờ kém 15 >> Chúng tôi đáp máy bay từ Tokyo đi Sapporo. >> thêm Giải tích thứ 3 15h nữa nhá|SLOT_ADD subject=Giải tích day=TU time=15:00
+02-0444|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thêm vào thời khóa biểu môn Hóa, 3-5-7, 19h45 >> Nó hẳn là một con thằn lằn. >> nhắc trước 5 phút nhé|SLOT_SET subject=Hóa before=5
+02-0445|Thêm buổi|tự soạn + tatoeba|cất riêng|chuẩn|thêm vào thời khóa biểu môn Văn, 2-4-6, 5h chiều >> Mẹ của anh ta gõ cửa. >> học tới hết 30/5|SLOT_SET subject=Văn until=2027-05-30
+02-0446|Thêm buổi|tự soạn + wildchat|mở|không dấu|thêm vào thời khóa biểu môn Thể dục, thứ 3 với thứ 6, 10 giờ kém 15 >> vậy nó tản nhiệt hay tăng nhiệt bằng cách nào >> ky nay ket thuc giua thang 1|ASK subject=Thể dục
+02-0447|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thêm vào thời khóa biểu môn Văn, thứ 3 với thứ 6, 9 giờ tối >> Anh ta hoàn toàn vô cảm. >> phòng đổi sang C1.2 rồi|SLOT_SET subject=Văn place=C1.2
+02-0448|Thêm buổi|tự soạn + tatoeba|mở|chuẩn|thêm vào thời khóa biểu môn Marketing, 2-4-6, 10 giờ kém 15 >> Cô ta nghèo, nhưng cô ấy rất hạnh phúc. >> à 8h tối mới đúng|SLOT_SET subject=Marketing time=20:00
+02-0449|Thêm buổi|tự soạn + tatoeba|mở|thêm từ đệm|thêm vào thời khóa biểu môn Kế toán, thứ 3 với thứ 6, 7h >> Tôi muốn gọi điện thoại cho chú tôi. >> cô Phong dạy môn này nhe|SLOT_SET subject=Kế toán note=Phong
+02-0450|Thêm buổi|tự soạn + wildchat|cất riêng|chuẩn|thêm vào thời khóa biểu môn Thể dục, 2-4-6, 9h30 >> Trình bày một luận điểm gồm 3 tuyên bố và 1 kết luận và phân tích luânn điểm bằng sơ đồ >> hai tuần mới học một lần|SLOT_SET subject=Thể dục every=2w
+02-0451|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Văn thứ 2 và thứ 5 8h sáng A2 >> thêm Lý thứ 6 5h chiều nữa|SLOT_ADD subject=Lý day=FR time=17:00
+02-0452|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Hóa thứ 3 với thứ 6 11h trưa sân sau >> nhắc trước 10 phút nhé|SLOT_SET subject=Hóa before=10
+02-0453|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Lập trình Java thứ 2 và thứ 5 8h sáng B305 >> học tới hết 30/5|SLOT_SET subject=Lập trình Java until=2027-05-30
+02-0454|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Kế toán 3-5-7 6 rưỡi sáng sân sau >> kỳ này kết thúc giữa tháng 1|ASK subject=Kế toán
+02-0455|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Lý thứ 3 với thứ 6 7h B305 >> phòng đổi sang phòng máy 3 rồi|SLOT_SET subject=Lý place=phòng máy 3
+02-0456|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Văn thứ 3 với thứ 6 10 giờ kém 15 D401 >> à 8h tối mới đúng nhá|SLOT_SET subject=Văn time=20:00
+02-0457|Thêm buổi|tự soạn|mở|không dấu|thời khóa biểu của mình: Lý thứ 2 và thứ 5 10 giờ kém 15 hội trường lớn >> co Hanh day mon nay|SLOT_SET subject=Lý note=Hạnh
+02-0458|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Tiếng Anh thứ 2 và thứ 5 11h trưa B305 >> hai tuần mới học một lần|SLOT_SET subject=Tiếng Anh every=2w
+02-0459|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Lập trình Java, thứ 2 và thứ 5, 11h trưa >> tuần chẵn thôi|SLOT_SET subject=Lập trình Java week=even
+02-0460|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Hóa, thứ 3 với thứ 6, 8h sáng >> thêm luôn môn Văn cùng giờ đó hôm thứ 5|SLOT_ADD subject=Văn day=TH time=08:00
+02-0461|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Kế toán, thứ 3 với thứ 6, 7h >> Lý thì thứ 2, Toán thì thứ 5, đều 15h|SLOT_ADD subject=Lý,Toán time=15:00
+02-0462|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Giải tích, thứ 2 và thứ 5, 9h30 >> lưu đi|SLOT_SAVE subject=Giải tích
+02-0463|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Văn, 3-5-7, 7h >> khoan, chưa chắc, đừng lưu|NONE
+02-0464|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 3-5-7, 15h >> học online nên khỏi cần phòng|SLOT_SET subject=Cơ sở dữ liệu place=online
+02-0465|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Lý 3-5-7 5h chiều; Giải tích thứ 5 10 giờ kém 15 >> đúng rồi >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0466|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 2h chiều; Kế toán thứ 3 5h chiều >> đúng rồi >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0467|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Tiếng Anh 3-5-7 15h; Văn thứ 7 9h30 >> đúng rồi >> thu 3 may gio vao hoc|SLOT_QUERY day=TU
+02-0468|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 2 và thứ 5 9h30; Văn chủ nhật 11h trưa >> đúng rồi >> tuần này còn mấy buổi Hóa|SLOT_QUERY subject=Hóa
+02-0469|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Kế toán thứ 3 với thứ 6 15h; Cơ sở dữ liệu thứ 7 2h chiều >> đúng rồi >> hôm nào học Cơ sở dữ liệu|SLOT_QUERY subject=Cơ sở dữ liệu
+02-0470|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Thể dục 2-4-6 11h trưa; Giải tích thứ 4 15h >> đúng rồi >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0471|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Cơ sở dữ liệu thứ 3 với thứ 6 10 giờ kém 15; Giải tích thứ 6 6 rưỡi sáng >> đúng rồi >> hom nay duoc nghi a|SLOT_QUERY date=2026-12-16
+02-0472|Hỏi lịch học|tự soạn|mở|thêm từ đệm|thời khóa biểu: Văn thứ 2 và thứ 5 8h sáng; Lý thứ 7 2h chiều >> đúng rồi >> ê mai học gì >> này thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0473|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Triết 2-4-6 7h; Thể dục thứ 2 19h45 >> đúng rồi >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0474|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Thể dục thứ 3 với thứ 6 15h; Cơ sở dữ liệu thứ 5 11h trưa >> đúng rồi >> buổi Thể dục gần nhất là khi nào|SLOT_QUERY subject=Thể dục
+02-0475|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 2 và thứ 5 15h; Giải tích thứ 2 9h30 >> đúng rồi >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0476|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Cơ sở dữ liệu thứ 2 và thứ 5 19h45; Lý thứ 7 2h chiều >> đúng rồi >> thứ 7 rảnh lúc nào|SLOT_QUERY free=true day=SA
+02-0477|Nghỉ, học bù, đổi|tự soạn|cất riêng|thêm từ đệm|môn Giải tích 2h chiều 3-5-7 >> ừ lưu đi >> bot ơi mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0478|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|môn Kế toán 15h 2-4-6 >> ừ lưu đi >> nghỉ buổi Kế toán tuần này nhé|SLOT_SKIP subject=Kế toán
+02-0479|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Hóa 19h45 thứ 2 và thứ 5 >> ừ lưu đi >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0480|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Tiếng Anh 9h30 2-4-6 >> ừ lưu đi >> học bù Tiếng Anh ngày kia 6 rưỡi sáng|SLOT_ONCE subject=Tiếng Anh date=2026-12-18 time=06:30
+02-0481|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Cơ sở dữ liệu 10 giờ kém 15 thứ 2 và thứ 5 >> ừ lưu đi >> tuần này dời Cơ sở dữ liệu sang 9 giờ tối|SLOT_ONCE subject=Cơ sở dữ liệu time=21:00
+02-0482|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Văn 8h sáng thứ 2 và thứ 5 >> ừ lưu đi >> tu tuan sau doi han sang 6 ruoi sang|SLOT_SET subject=Văn time=06:30 from=next
+02-0483|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Triết 9h30 2-4-6 >> ừ lưu đi >> bỏ môn Triết khỏi lịch|SLOT_REMOVE subject=Triết
+02-0484|Nghỉ, học bù, đổi|tự soạn|mở|viết tắt|môn Thể dục 9h30 thứ 3 với thứ 6 >> ừ lưu đi >> hết kỳ r, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0485|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Thể dục 19h45 thứ 3 với thứ 6 >> ừ lưu đi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0486|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Triết 2h chiều thứ 2 và thứ 5 >> ừ lưu đi >> mai nghi >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0487|Ca làm|tự soạn|mở|không dấu|lịch làm: ca sáng 19h45, nghỉ thứ 4 >> mai doi sang ca gay voi Phong|SHIFT_ONCE date=2026-12-17 shift=ca gãy with=Phong
+02-0488|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca đêm 8h tối, nghỉ chủ nhật >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0489|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca sáng 11h trưa, nghỉ thứ 7 >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0490|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca sáng 10 giờ kém 15, nghỉ thứ 4 >> ờ cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0491|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca sáng 2h chiều, nghỉ thứ 2 >> nhắc mình dậy trước ca 30 phút nhá|SHIFT_SET before=30
+02-0492|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca hành chính 19h45, nghỉ thứ 3 >> Nam trực thay mình thứ 7 này nhe|SHIFT_SKIP date=2026-12-19
+02-0493|Dễ nhầm|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Thể dục 8h sáng >> lưu >> dong hoc phi The duc 450k|EXPENSE_ADD amount=450000
+02-0494|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Cơ sở dữ liệu 9h30 >> lưu >> mua sách Cơ sở dữ liệu 70k|EXPENSE_ADD amount=70000
+02-0495|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Kế toán 8h tối >> lưu >> Kế toán khó quá trời|NONE
+02-0496|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Văn 7h >> lưu >> mai 19h45 nhắc nộp bài Văn|REMINDER_ADD date=2026-12-17 time=19:45
+02-0497|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Hóa 9 giờ tối >> lưu >> 2-4-6 là số nhà của Minh|NOTE_OR_NONE
+02-0498|Dễ nhầm|tự soạn|mở|viết tắt|3-5-7 học Thể dục 7h >> lưu >> điểm Thể dục dc 8 rưỡi|NONE
+02-0499|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Tiếng Anh 19h45 phòng C1.2 >> thêm Marketing thứ 7 8h tối nữa|SLOT_ADD subject=Marketing day=SA time=20:00
+02-0500|Thêm buổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 9h30 phòng A2 >> nhắc trước 5 phút nhé|SLOT_SET subject=Giải tích before=5
+02-0501|Thêm buổi|tự soạn|cất riêng|chuẩn|thứ 3 với thứ 6 học Văn 15h phòng B305 >> học tới hết 30/5|SLOT_SET subject=Văn until=2027-05-30
+02-0502|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Marketing 10 giờ kém 15 phòng phòng máy 3 >> kỳ này kết thúc giữa tháng 1|ASK subject=Marketing
+02-0503|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 19h45 phòng B305 >> phòng đổi sang A2 rồi|SLOT_SET subject=Kế toán place=A2
+02-0504|Thêm buổi|tự soạn|mở|chuẩn|2-4-6 học Tiếng Anh 6 rưỡi sáng phòng C1.2 >> à 15h mới đúng|SLOT_SET subject=Tiếng Anh time=15:00
+02-0505|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Tiếng Anh 6 rưỡi sáng phòng B305 >> cô Quân dạy môn này|SLOT_SET subject=Tiếng Anh note=Quân
+02-0506|Thêm buổi|tự soạn|cất riêng|chuẩn|thứ 3 với thứ 6 học Thể dục 5h chiều phòng A2 >> hai tuần mới học một lần|SLOT_SET subject=Thể dục every=2w
+02-0507|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Toán 2-4-6 9 giờ tối C1.2 >> tuần chẵn thôi|SLOT_SET subject=Toán week=even
+02-0508|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Hóa thứ 2 và thứ 5 15h hội trường lớn >> thêm luôn môn Lập trình Java cùng giờ đó hôm chủ nhật|SLOT_ADD subject=Lập trình Java day=SU time=15:00
+02-0509|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Hóa 2-4-6 9 giờ tối C1.2 >> à Tiếng Anh thì thứ 2, Marketing thì thứ 4, đều 7h|SLOT_ADD subject=Tiếng Anh,Marketing time=07:00
+02-0510|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Lập trình Java thứ 2 và thứ 5 8h tối C1.2 >> lưu đi|SLOT_SAVE subject=Lập trình Java
+02-0511|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Triết 2-4-6 9 giờ tối B305 >> ừm khoan, chưa chắc, đừng lưu|NONE
+02-0512|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Thể dục 2-4-6 9h30 hội trường lớn >> học online nên khỏi cần phòng|SLOT_SET subject=Thể dục place=online
+02-0513|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Văn 9h30 2-4-6, Lý 2h chiều thứ 5 >> ok lưu hết >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0514|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Giải tích 2h chiều thứ 2 và thứ 5, Thể dục 8h tối thứ 2 >> ok lưu hết >> ê mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0515|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Toán 5h chiều thứ 3 với thứ 6, Cơ sở dữ liệu 19h45 thứ 4 >> ok lưu hết >> thứ 5 mấy giờ vào học|SLOT_QUERY day=TH
+02-0516|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Toán 8h tối 3-5-7, Văn 10 giờ kém 15 thứ 3 >> ok lưu hết >> tuần này còn mấy buổi Toán|SLOT_QUERY subject=Toán
+02-0517|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Văn 6 rưỡi sáng 2-4-6, Triết 9h30 thứ 3 >> ok lưu hết >> này hôm nào học Triết|SLOT_QUERY subject=Triết
+02-0518|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Hóa 19h45 3-5-7, Kế toán 9 giờ tối thứ 3 >> ok lưu hết >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0519|Hỏi lịch học|tự soạn|mở|viết tắt|lịch học: Văn 9h30 2-4-6, Giải tích 19h45 thứ 3 >> ok lưu hết >> hnay dc nghỉ à|SLOT_QUERY date=2026-12-16
+02-0520|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Kế toán 10 giờ kém 15 3-5-7, Giải tích 9h30 chủ nhật >> ok lưu hết >> mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0521|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Thể dục 11h trưa 2-4-6, Văn 9 giờ tối thứ 6 >> ok lưu hết >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0522|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Lý 5h chiều thứ 2 và thứ 5, Giải tích 7h thứ 7 >> ok lưu hết >> buổi Lý gần nhất là khi nào|SLOT_QUERY subject=Lý
+02-0523|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Văn 8h tối thứ 3 với thứ 6, Giải tích 5h chiều thứ 6 >> ok lưu hết >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0524|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Thể dục 15h thứ 2 và thứ 5, Triết 2h chiều thứ 4 >> ok lưu hết >> thứ 4 rảnh lúc nào|SLOT_QUERY free=true day=WE
+02-0525|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|thời khóa biểu có Lập trình Java thứ 3 với thứ 6 19h45 >> chuẩn rồi >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0526|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Tiếng Anh 3-5-7 5h chiều >> chuẩn rồi >> nghỉ buổi Tiếng Anh tuần này|SLOT_SKIP subject=Tiếng Anh
+02-0527|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|thời khóa biểu có Lý 2-4-6 5h chiều >> chuẩn rồi >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0528|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Marketing 2-4-6 8h tối >> chuẩn rồi >> hoc bu Marketing ngay 30 15h|SLOT_ONCE subject=Marketing date=2026-12-30 time=15:00
+02-0529|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|thời khóa biểu có Giải tích 2-4-6 6 rưỡi sáng >> chuẩn rồi >> tuần này dời Giải tích sang 5h chiều nhé|SLOT_ONCE subject=Giải tích time=17:00
+02-0530|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Marketing thứ 2 và thứ 5 9 giờ tối >> chuẩn rồi >> từ tuần sau đổi hẳn sang 8h sáng|SLOT_SET subject=Marketing time=08:00 from=next
+02-0531|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Lập trình Java thứ 2 và thứ 5 11h trưa >> chuẩn rồi >> bỏ môn Lập trình Java khỏi lịch|SLOT_REMOVE subject=Lập trình Java
+02-0532|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Hóa thứ 2 và thứ 5 9h30 >> chuẩn rồi >> hết kỳ rồi, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0533|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Kế toán thứ 3 với thứ 6 9h30 >> chuẩn rồi >> thoi buoi do van hoc|SLOT_UNSKIP
+02-0534|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Cơ sở dữ liệu 2-4-6 8h tối >> chuẩn rồi >> mai nghi >> à nhầm, ngày kia mới nghỉ nhé|SLOT_SKIP date=2026-12-18
+02-0535|Ca làm|tự soạn|mở|thêm từ đệm|mình trực ca đêm bắt đầu 8h tối >> mai đổi sang ca chiều với Nam nha|SHIFT_ONCE date=2026-12-17 shift=ca chiều with=Nam
+02-0536|Ca làm|tự soạn|mở|chuẩn|mình trực ca sáng bắt đầu 5h chiều >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0537|Ca làm|tự soạn|mở|thêm từ đệm|mình trực ca chiều bắt đầu 5h chiều >> ê mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0538|Ca làm|tự soạn|mở|viết tắt|mình trực ca hành chính bắt đầu 9h30 >> cuối tuần có phải trực ko|SHIFT_QUERY week=weekend
+02-0539|Ca làm|tự soạn|mở|chuẩn|mình trực ca chiều bắt đầu 19h45 >> nhắc mình dậy trước ca 5 phút|SHIFT_SET before=5
+02-0540|Ca làm|tự soạn|mở|không dấu|mình trực ca đêm bắt đầu 19h45 >> Son truc thay minh chu nhat|SHIFT_SKIP date=2026-12-20
+02-0541|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lý thứ 3 với thứ 6 9 giờ tối >> ok >> đóng học phí Lý 1 củ|EXPENSE_ADD amount=1000000
+02-0542|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 5h chiều >> ok >> này mua sách Tiếng Anh 25k|EXPENSE_ADD amount=25000
+02-0543|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 9h30 >> ok >> Văn khó quá trời|NONE
+02-0544|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Marketing thứ 2 và thứ 5 2h chiều >> ok >> mai 9h30 nhắc nộp bài Marketing|REMINDER_ADD date=2026-12-17 time=09:30
+02-0545|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 7h >> ok >> 2-4-6 là số nhà của Khoa|NOTE_OR_NONE
+02-0546|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Cơ sở dữ liệu 2-4-6 8h sáng >> ok >> bot ơi điểm Cơ sở dữ liệu được 8 rưỡi|NONE
+02-0547|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Văn 6 rưỡi sáng 2-4-6 >> thêm Lý thứ 6 7h nữa|SLOT_ADD subject=Lý day=FR time=07:00
+02-0548|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lập trình Java 9h30 thứ 3 với thứ 6 >> nhắc trước 45 phút nhé|SLOT_SET subject=Lập trình Java before=45
+02-0549|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Giải tích 2h chiều thứ 3 với thứ 6 >> học tới hết 30/5|SLOT_SET subject=Giải tích until=2027-05-30
+02-0550|Thêm buổi|tự soạn|mở|viết tắt|lịch học kỳ này: Giải tích 5h chiều 2-4-6 >> kỳ này kết thúc giữa thg 1|ASK subject=Giải tích
+02-0551|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Thể dục 8h tối thứ 3 với thứ 6 >> phong doi sang C1.2 roi|SLOT_SET subject=Thể dục place=C1.2
+02-0552|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Tiếng Anh 6 rưỡi sáng thứ 2 và thứ 5 >> à 10 giờ kém 15 mới đúng|SLOT_SET subject=Tiếng Anh time=09:45
+02-0553|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Marketing 2h chiều thứ 3 với thứ 6 >> co Dung day mon nay|SLOT_SET subject=Marketing note=Dũng
+02-0554|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|lịch học kỳ này: Văn 6 rưỡi sáng thứ 2 và thứ 5 >> hai tuần mới học một lần nhá|SLOT_SET subject=Văn every=2w
+02-0555|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|3-5-7 học Kế toán 19h45 phòng A2 >> bot ơi tuần chẵn thôi|SLOT_SET subject=Kế toán week=even
+02-0556|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Toán 10 giờ kém 15 phòng A2 >> thêm luôn môn Hóa cùng giờ đó hôm chủ nhật|SLOT_ADD subject=Hóa day=SU time=09:45
+02-0557|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Lý 5h chiều phòng A2 >> Hóa thì thứ 2, Lập trình Java thì thứ 3, đều 8h tối|SLOT_ADD subject=Hóa,Lập trình Java time=20:00
+02-0558|Thêm buổi|tự soạn|cất riêng|chuẩn|3-5-7 học Văn 19h45 phòng hội trường lớn >> lưu đi|SLOT_SAVE subject=Văn
+02-0559|Thêm buổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Lý 2h chiều phòng B305 >> khoan, chưa chắc, đừng lưu|NONE
+02-0560|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|2-4-6 học Thể dục 9 giờ tối phòng D401 >> ê học online nên khỏi cần phòng|SLOT_SET subject=Thể dục place=online
+02-0561|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Thể dục 9 giờ tối >> lưu >> thứ 2 học Văn 2h chiều >> lưu >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0562|Hỏi lịch học|tự soạn|mở|thêm từ đệm|3-5-7 học Cơ sở dữ liệu 10 giờ kém 15 >> lưu >> thứ 2 học Giải tích 6 rưỡi sáng >> lưu >> à mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0563|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 6 rưỡi sáng >> lưu >> thứ 6 học Lập trình Java 15h >> lưu >> thứ 3 mấy giờ vào học|SLOT_QUERY day=TU
+02-0564|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Kế toán 15h >> lưu >> thứ 7 học Marketing 9 giờ tối >> lưu >> tuần này còn mấy buổi Kế toán|SLOT_QUERY subject=Kế toán
+02-0565|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Triết 7h >> lưu >> thứ 6 học Thể dục 9 giờ tối >> lưu >> hôm nào học Thể dục|SLOT_QUERY subject=Thể dục
+02-0566|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Triết 10 giờ kém 15 >> lưu >> thứ 5 học Tiếng Anh 5h chiều >> lưu >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0567|Hỏi lịch học|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Toán 10 giờ kém 15 >> lưu >> chủ nhật học Hóa 15h >> lưu >> hom nay duoc nghi a|SLOT_QUERY date=2026-12-16
+02-0568|Hỏi lịch học|tự soạn|mở|viết tắt|2-4-6 học Cơ sở dữ liệu 7h >> lưu >> chủ nhật học Lập trình Java 8h sáng >> lưu >> mai học j >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0569|Hỏi lịch học|tự soạn|cất riêng|chuẩn|2-4-6 học Kế toán 19h45 >> lưu >> thứ 3 học Triết 8h tối >> lưu >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0570|Hỏi lịch học|tự soạn|cất riêng|không dấu|thứ 3 với thứ 6 học Hóa 6 rưỡi sáng >> lưu >> thứ 3 học Toán 15h >> lưu >> buoi Hoa gan nhat la khi nao|SLOT_QUERY subject=Hóa
+02-0571|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Thể dục 8h tối >> lưu >> thứ 5 học Lý 10 giờ kém 15 >> lưu >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0572|Hỏi lịch học|tự soạn|cất riêng|không dấu|2-4-6 học Hóa 9h30 >> lưu >> thứ 7 học Văn 5h chiều >> lưu >> thu 7 ranh luc nao|SLOT_QUERY free=true day=SA
+02-0573|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|2-4-6 học Lập trình Java 15h >> lưu >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0574|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|2-4-6 học Kế toán 11h trưa >> lưu >> à nghỉ buổi Kế toán tuần này|SLOT_SKIP subject=Kế toán
+02-0575|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|2-4-6 học Marketing 15h >> lưu >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0576|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Cơ sở dữ liệu 11h trưa >> lưu >> học bù Cơ sở dữ liệu thứ 2 tuần sau 5h chiều|SLOT_ONCE subject=Cơ sở dữ liệu date=2026-12-21 time=17:00
+02-0577|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 9 giờ tối >> lưu >> tuần này dời Cơ sở dữ liệu sang 7h|SLOT_ONCE subject=Cơ sở dữ liệu time=07:00
+02-0578|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Tiếng Anh 7h >> lưu >> từ tuần sau đổi hẳn sang 11h trưa|SLOT_SET subject=Tiếng Anh time=11:00 from=next
+02-0579|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Kế toán 5h chiều >> lưu >> bo mon Ke toan khoi lich|SLOT_REMOVE subject=Kế toán
+02-0580|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|2-4-6 học Giải tích 5h chiều >> lưu >> hết kỳ rồi, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0581|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|3-5-7 học Marketing 6 rưỡi sáng >> lưu >> thoi buoi do van hoc|SLOT_UNSKIP
+02-0582|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|3-5-7 học Tiếng Anh 7h >> lưu >> mai nghỉ >> à nhầm, ngày kia mới nghỉ nhá|SLOT_SKIP date=2026-12-18
+02-0583|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca đêm từ thứ 2 >> mai đổi sang ca chiều với Mai|SHIFT_ONCE date=2026-12-17 shift=ca chiều with=Mai
+02-0584|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca chiều từ thứ 4 >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0585|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca sáng từ thứ 5 >> mai minh ca gi|SHIFT_QUERY date=2026-12-17
+02-0586|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca gãy từ thứ 4 >> cuoi tuan co phai truc khong|SHIFT_QUERY week=weekend
+02-0587|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca đêm từ thứ 5 >> nhắc mình dậy trước ca 45 phút|SHIFT_SET before=45
+02-0588|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca gãy từ thứ 3 >> Minh truc thay minh thu 7 nay|SHIFT_SKIP date=2026-12-19
+02-0589|Dễ nhầm|tự soạn|mở|thêm từ đệm|thứ 2 và thứ 5 học Hóa 7h >> lưu >> đóng học phí Hóa 15k nhá|EXPENSE_ADD amount=15000
+02-0590|Dễ nhầm|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Văn 6 rưỡi sáng >> lưu >> mua sach Van 80k|EXPENSE_ADD amount=80000
+02-0591|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Triết 9 giờ tối >> lưu >> Triết khó quá trời|NONE
+02-0592|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Giải tích 19h45 >> lưu >> mai 5h chiều nhắc nộp bài Giải tích|REMINDER_ADD date=2026-12-17 time=17:00
+02-0593|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Cơ sở dữ liệu 6 rưỡi sáng >> lưu >> 2-4-6 là số nhà của Linh|NOTE_OR_NONE
+02-0594|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Triết 9h30 >> lưu >> điểm Triết được 8 rưỡi|NONE
+02-0595|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Lập trình Java thứ 3 với thứ 6 lúc 19h45 ở B305 >> thêm Hóa chủ nhật 2h chiều nữa|SLOT_ADD subject=Hóa day=SU time=14:00
+02-0596|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Thể dục thứ 2 và thứ 5 lúc 9 giờ tối ở sân sau >> nhắc trước 15 phút nhé|SLOT_SET subject=Thể dục before=15
+02-0597|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Tiếng Anh 2-4-6 lúc 8h sáng ở sân sau >> học tới hết 30/5|SLOT_SET subject=Tiếng Anh until=2027-05-30
+02-0598|Thêm buổi|tự soạn|mở|không dấu|mình có lớp Văn 3-5-7 lúc 19h45 ở C1.2 >> ky nay ket thuc giua thang 1|ASK subject=Văn
+02-0599|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Marketing 2-4-6 lúc 7h ở hội trường lớn >> phòng đổi sang C1.2 rồi|SLOT_SET subject=Marketing place=C1.2
+02-0600|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Cơ sở dữ liệu thứ 3 với thứ 6 lúc 2h chiều ở B305 >> à 19h45 mới đúng|SLOT_SET subject=Cơ sở dữ liệu time=19:45
+02-0601|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Toán thứ 2 và thứ 5 lúc 9 giờ tối ở hội trường lớn >> cô Ngọc dạy môn này|SLOT_SET subject=Toán note=Ngọc
+02-0602|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|mình có lớp Cơ sở dữ liệu thứ 2 và thứ 5 lúc 10 giờ kém 15 ở A2 >> hai tuần mới học một lần nhé|SLOT_SET subject=Cơ sở dữ liệu every=2w
+02-0603|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Toán 8h sáng thứ 2 và thứ 5 >> tuần chẵn thôi|SLOT_SET subject=Toán week=even
+02-0604|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Lý 5h chiều thứ 2 và thứ 5 >> them luon mon Giai tich cung gio do hom thu 7|SLOT_ADD subject=Giải tích day=SA time=17:00
+02-0605|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Văn 2h chiều 3-5-7 >> Hoa thi thu 5, Marketing thi thu 7, deu 15h|SLOT_ADD subject=Hóa,Marketing time=15:00
+02-0606|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Toán 5h chiều thứ 3 với thứ 6 >> lưu đi|SLOT_SAVE subject=Toán
+02-0607|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Tiếng Anh 19h45 thứ 3 với thứ 6 >> khoan, chua chac, dung luu|NONE
+02-0608|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Marketing 6 rưỡi sáng thứ 2 và thứ 5 >> học online nên khỏi cần phòng|SLOT_SET subject=Marketing place=online
+02-0609|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Lý thứ 3 với thứ 6 8h sáng; Giải tích chủ nhật 15h >> đúng rồi >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0610|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 2 và thứ 5 5h chiều; Lý thứ 4 6 rưỡi sáng >> đúng rồi >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0611|Hỏi lịch học|tự soạn|mở|thêm từ đệm|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 9h30; Hóa thứ 6 11h trưa >> đúng rồi >> này chủ nhật mấy giờ vào học|SLOT_QUERY day=SU
+02-0612|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 19h45; Tiếng Anh thứ 6 8h sáng >> đúng rồi >> tuần này còn mấy buổi Cơ sở dữ liệu|SLOT_QUERY subject=Cơ sở dữ liệu
+02-0613|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 8h sáng; Văn thứ 4 15h >> đúng rồi >> hôm nào học Văn|SLOT_QUERY subject=Văn
+02-0614|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích thứ 2 và thứ 5 10 giờ kém 15; Hóa thứ 3 8h sáng >> đúng rồi >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0615|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 10 giờ kém 15; Thể dục thứ 5 19h45 >> đúng rồi >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0616|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Lập trình Java thứ 3 với thứ 6 15h; Giải tích thứ 7 9h30 >> đúng rồi >> mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0617|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Giải tích 3-5-7 5h chiều; Lý thứ 7 10 giờ kém 15 >> đúng rồi >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0618|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Toán 3-5-7 8h tối; Hóa thứ 2 10 giờ kém 15 >> đúng rồi >> buổi Toán gần nhất là khi nào|SLOT_QUERY subject=Toán
+02-0619|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh 3-5-7 7h; Kế toán thứ 4 8h tối >> đúng rồi >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0620|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Thể dục thứ 3 với thứ 6 2h chiều; Lý thứ 2 9h30 >> đúng rồi >> thứ 2 rảnh lúc nào|SLOT_QUERY free=true day=MO
+02-0621|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Triết 9h30 thứ 2 và thứ 5 >> ừ lưu đi >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0622|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Marketing 15h thứ 3 với thứ 6 >> ừ lưu đi >> nghỉ buổi Marketing tuần này|SLOT_SKIP subject=Marketing
+02-0623|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Thể dục 19h45 thứ 2 và thứ 5 >> ừ lưu đi >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0624|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Toán 9 giờ tối thứ 3 với thứ 6 >> ừ lưu đi >> học bù Toán thứ 2 tuần sau 15h|SLOT_ONCE subject=Toán date=2026-12-21 time=15:00
+02-0625|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|môn Kế toán 10 giờ kém 15 3-5-7 >> ừ lưu đi >> ừm tuần này dời Kế toán sang 11h trưa|SLOT_ONCE subject=Kế toán time=11:00
+02-0626|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Marketing 9h30 thứ 3 với thứ 6 >> ừ lưu đi >> từ tuần sau đổi hẳn sang 8h sáng|SLOT_SET subject=Marketing time=08:00 from=next
+02-0627|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Văn 11h trưa 2-4-6 >> ừ lưu đi >> bo mon Van khoi lich|SLOT_REMOVE subject=Văn
+02-0628|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Giải tích 2h chiều thứ 2 và thứ 5 >> ừ lưu đi >> het ky roi, xoa het thoi khoa bieu|ASK action=SLOT_CLEAR
+02-0629|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Tiếng Anh 5h chiều thứ 2 và thứ 5 >> ừ lưu đi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0630|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Triết 9h30 2-4-6 >> ừ lưu đi >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0631|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca chiều 8h tối, nghỉ thứ 6 >> ê mai đổi sang ca hành chính với Ngọc|SHIFT_ONCE date=2026-12-17 shift=ca hành chính with=Ngọc
+02-0632|Ca làm|tự soạn|mở|không dấu|lịch làm: ca sáng 9h30, nghỉ thứ 2 >> hai tuan dao ca mot lan|SHIFT_SET every=2w
+02-0633|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca chiều 7h, nghỉ thứ 2 >> bot ơi mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0634|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca sáng 7h, nghỉ thứ 2 >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0635|Ca làm|tự soạn|mở|không dấu|lịch làm: ca sáng 8h tối, nghỉ thứ 5 >> nhac minh day truoc ca 10 phut|SHIFT_SET before=10
+02-0636|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca đêm 9h30, nghỉ thứ 4 >> Sơn trực thay mình mùng 1 tháng sau|SHIFT_SKIP date=2027-01-01
+02-0637|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 8h sáng >> ok >> đóng học phí Văn 35k|EXPENSE_ADD amount=35000
+02-0638|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Toán 2-4-6 11h trưa >> ok >> mua sách Toán 25k nhé|EXPENSE_ADD amount=25000
+02-0639|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 6 rưỡi sáng >> ok >> Tiếng Anh khó quá trời|NONE
+02-0640|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Triết thứ 2 và thứ 5 8h sáng >> ok >> mai 15h nhắc nộp bài Triết|REMINDER_ADD date=2026-12-17 time=15:00
+02-0641|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Văn thứ 2 và thứ 5 11h trưa >> ok >> 2-4-6 là số nhà của Tuấn nhé|NOTE_OR_NONE
+02-0642|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 6 rưỡi sáng >> ok >> diem Tieng Anh duoc 8 ruoi|NONE
+02-0643|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Kế toán, 3-5-7, 8h tối >> thêm Toán thứ 4 10 giờ kém 15 nữa|SLOT_ADD subject=Toán day=WE time=09:45
+02-0644|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Tiếng Anh, thứ 3 với thứ 6, 10 giờ kém 15 >> nhắc trước 30 phút nhé|SLOT_SET subject=Tiếng Anh before=30
+02-0645|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 3-5-7, 11h trưa >> học tới hết 30/5|SLOT_SET subject=Cơ sở dữ liệu until=2027-05-30
+02-0646|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 3-5-7, 9h30 >> ky nay ket thuc giua thang 1|ASK subject=Cơ sở dữ liệu
+02-0647|Thêm buổi|tự soạn|mở|viết tắt|thêm vào thời khóa biểu môn Giải tích, thứ 2 và thứ 5, 5h chiều >> phòng đổi sang A2 r|SLOT_SET subject=Giải tích place=A2
+02-0648|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Văn, thứ 2 và thứ 5, 5h chiều >> a 10 gio kem 15 moi dung|SLOT_SET subject=Văn time=09:45
+02-0649|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Tiếng Anh, thứ 2 và thứ 5, 10 giờ kém 15 >> cô Nam dạy môn này|SLOT_SET subject=Tiếng Anh note=Nam
+02-0650|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Lý, 2-4-6, 5h chiều >> hai tuần mới học một lần|SLOT_SET subject=Lý every=2w
+02-0651|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Giải tích 2-4-6 lúc 5h chiều ở C1.2 >> tuần chẵn thôi|SLOT_SET subject=Giải tích week=even
+02-0652|Thêm buổi|tự soạn|mở|không dấu|mình có lớp Kế toán 3-5-7 lúc 5h chiều ở B305 >> them luon mon Giai tich cung gio do hom thu 3|SLOT_ADD subject=Giải tích day=TU time=17:00
+02-0653|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Triết 2-4-6 lúc 8h tối ở hội trường lớn >> Thể dục thì thứ 2, Hóa thì thứ 3, đều 15h|SLOT_ADD subject=Thể dục,Hóa time=15:00
+02-0654|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Giải tích 2-4-6 lúc 8h sáng ở B305 >> lưu đi|SLOT_SAVE subject=Giải tích
+02-0655|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Văn 3-5-7 lúc 15h ở sân sau >> khoan, chưa chắc, đừng lưu|NONE
+02-0656|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Lập trình Java thứ 2 và thứ 5 lúc 11h trưa ở B305 >> học online nên khỏi cần phòng|SLOT_SET subject=Lập trình Java place=online
+02-0657|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Toán 8h sáng 2-4-6, Hóa 7h thứ 3 >> ok lưu hết >> mai hoc gi|SLOT_QUERY date=2026-12-17
+02-0658|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Văn 19h45 3-5-7, Kế toán 15h chủ nhật >> ok lưu hết >> mai co tiet khong|SLOT_QUERY date=2026-12-17
+02-0659|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Lập trình Java 9 giờ tối thứ 3 với thứ 6, Triết 9h30 thứ 5 >> ok lưu hết >> thứ 7 mấy giờ vào học|SLOT_QUERY day=SA
+02-0660|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Giải tích 8h sáng thứ 3 với thứ 6, Lập trình Java 2h chiều thứ 2 >> ok lưu hết >> tuần này còn mấy buổi Giải tích|SLOT_QUERY subject=Giải tích
+02-0661|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Triết 9 giờ tối thứ 2 và thứ 5, Văn 11h trưa chủ nhật >> ok lưu hết >> hom nao hoc Van|SLOT_QUERY subject=Văn
+02-0662|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Triết 11h trưa 2-4-6, Hóa 15h thứ 2 >> ok lưu hết >> cho xem ca thoi khoa bieu|SLOT_LIST
+02-0663|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Văn 6 rưỡi sáng thứ 2 và thứ 5, Marketing 8h sáng chủ nhật >> ok lưu hết >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0664|Hỏi lịch học|tự soạn|mở|viết tắt|lịch học: Thể dục 8h sáng thứ 2 và thứ 5, Văn 9 giờ tối thứ 3 >> ok lưu hết >> mai học j >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0665|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Kế toán 8h tối 3-5-7, Toán 11h trưa thứ 6 >> ok lưu hết >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0666|Hỏi lịch học|tự soạn|cất riêng|không dấu|lịch học: Giải tích 19h45 3-5-7, Cơ sở dữ liệu 9 giờ tối thứ 5 >> ok lưu hết >> buoi Giai tich gan nhat la khi nao|SLOT_QUERY subject=Giải tích
+02-0667|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Hóa 8h sáng 3-5-7, Marketing 8h tối thứ 5 >> ok lưu hết >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0668|Hỏi lịch học|tự soạn|cất riêng|không dấu|lịch học: Cơ sở dữ liệu 2h chiều 2-4-6, Kế toán 7h thứ 7 >> ok lưu hết >> thu 7 ranh luc nao|SLOT_QUERY free=true day=SA
+02-0669|Nghỉ, học bù, đổi|tự soạn|cất riêng|thêm từ đệm|thời khóa biểu có Thể dục thứ 2 và thứ 5 9h30 >> chuẩn rồi >> mai thầy cho nghỉ nhé|SLOT_SKIP date=2026-12-17
+02-0670|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Cơ sở dữ liệu thứ 2 và thứ 5 7h >> chuẩn rồi >> nghỉ buổi Cơ sở dữ liệu tuần này|SLOT_SKIP subject=Cơ sở dữ liệu
+02-0671|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|thời khóa biểu có Cơ sở dữ liệu 2-4-6 8h tối >> chuẩn rồi >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0672|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Cơ sở dữ liệu thứ 2 và thứ 5 7h >> chuẩn rồi >> hoc bu Co so du lieu thu 6 5h chieu|SLOT_ONCE subject=Cơ sở dữ liệu date=2026-12-18 time=17:00
+02-0673|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Hóa thứ 3 với thứ 6 9 giờ tối >> chuẩn rồi >> tuần này dời Hóa sang 5h chiều|SLOT_ONCE subject=Hóa time=17:00
+02-0674|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Lập trình Java thứ 3 với thứ 6 19h45 >> chuẩn rồi >> tu tuan sau doi han sang 15h|SLOT_SET subject=Lập trình Java time=15:00 from=next
+02-0675|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|thời khóa biểu có Triết thứ 2 và thứ 5 2h chiều >> chuẩn rồi >> à bỏ môn Triết khỏi lịch|SLOT_REMOVE subject=Triết
+02-0676|Nghỉ, học bù, đổi|tự soạn|mở|viết tắt|thời khóa biểu có Hóa 3-5-7 7h >> chuẩn rồi >> hết kỳ r, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0677|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Lý 2-4-6 5h chiều >> chuẩn rồi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0678|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Toán 3-5-7 8h sáng >> chuẩn rồi >> mai nghi >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0679|Ca làm|tự soạn|mở|chuẩn|mình trực ca sáng bắt đầu 10 giờ kém 15 >> mai đổi sang ca hành chính với Trang|SHIFT_ONCE date=2026-12-17 shift=ca hành chính with=Trang
+02-0680|Ca làm|tự soạn|mở|chuẩn|mình trực ca chiều bắt đầu 5h chiều >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0681|Ca làm|tự soạn|mở|chuẩn|mình trực ca đêm bắt đầu 8h tối >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0682|Ca làm|tự soạn|mở|viết tắt|mình trực ca sáng bắt đầu 9 giờ tối >> cuối tuần có phải trực ko|SHIFT_QUERY week=weekend
+02-0683|Ca làm|tự soạn|mở|chuẩn|mình trực ca chiều bắt đầu 10 giờ kém 15 >> nhắc mình dậy trước ca 30 phút|SHIFT_SET before=30
+02-0684|Ca làm|tự soạn|mở|chuẩn|mình trực ca gãy bắt đầu 2h chiều >> Thảo trực thay mình ngày 30|SHIFT_SKIP date=2026-12-30
+02-0685|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Lập trình Java 9h30 >> lưu >> đóng học phí Lập trình Java 1 củ|EXPENSE_ADD amount=1000000
+02-0686|Dễ nhầm|tự soạn|mở|thêm từ đệm|3-5-7 học Toán 9 giờ tối >> lưu >> mua sách Toán 70k nhe|EXPENSE_ADD amount=70000
+02-0687|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Cơ sở dữ liệu 9h30 >> lưu >> Cơ sở dữ liệu khó quá trời|NONE
+02-0688|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Lý 8h sáng >> lưu >> mai 11h trưa nhắc nộp bài Lý|REMINDER_ADD date=2026-12-17 time=11:00
+02-0689|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Văn 8h sáng >> lưu >> 2-4-6 là số nhà của Dũng|NOTE_OR_NONE
+02-0690|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Marketing 9h30 >> lưu >> điểm Marketing được 8 rưỡi|NONE
+02-0691|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Toán 2-4-6 10 giờ kém 15 B305 >> thêm Marketing thứ 4 9 giờ tối nữa|SLOT_ADD subject=Marketing day=WE time=21:00
+02-0692|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Văn thứ 3 với thứ 6 7h C1.2 >> ờ nhắc trước 15 phút nhé|SLOT_SET subject=Văn before=15
+02-0693|Thêm buổi|tự soạn|cất riêng|không dấu|thời khóa biểu của mình: Văn thứ 2 và thứ 5 11h trưa phòng máy 3 >> hoc toi het 30/5|SLOT_SET subject=Văn until=2027-05-30
+02-0694|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Triết thứ 2 và thứ 5 5h chiều hội trường lớn >> kỳ này kết thúc giữa tháng 1|ASK subject=Triết
+02-0695|Thêm buổi|tự soạn|mở|viết tắt|thời khóa biểu của mình: Thể dục thứ 3 với thứ 6 19h45 A2 >> phòng đổi sang D401 r|SLOT_SET subject=Thể dục place=D401
+02-0696|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Toán thứ 3 với thứ 6 2h chiều D401 >> à 10 giờ kém 15 mới đúng|SLOT_SET subject=Toán time=09:45
+02-0697|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Văn 3-5-7 7h hội trường lớn >> cô Dũng dạy môn này nha|SLOT_SET subject=Văn note=Dũng
+02-0698|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|thời khóa biểu của mình: Giải tích 2-4-6 2h chiều A2 >> hai tuần mới học một lần nha|SLOT_SET subject=Giải tích every=2w
+02-0699|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Thể dục, 3-5-7, 8h tối >> tuần chẵn thôi|SLOT_SET subject=Thể dục week=even
+02-0700|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Tiếng Anh, 3-5-7, 9 giờ tối >> them luon mon Giai tich cung gio do hom thu 5|SLOT_ADD subject=Giải tích day=TH time=21:00
+02-0701|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Lý, thứ 2 và thứ 5, 7h >> Hoa thi thu 6, Van thi thu 3, deu 9h30|SLOT_ADD subject=Hóa,Văn time=09:30
+02-0702|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Giải tích, 2-4-6, 6 rưỡi sáng >> lưu đi|SLOT_SAVE subject=Giải tích
+02-0703|Thêm buổi|tự soạn|mở|thêm từ đệm|thêm vào thời khóa biểu môn Toán, thứ 2 và thứ 5, 7h >> à khoan, chưa chắc, đừng lưu|NONE
+02-0704|Thêm buổi|tự soạn|cất riêng|không dấu|thêm vào thời khóa biểu môn Cơ sở dữ liệu, thứ 2 và thứ 5, 8h tối >> hoc online nen khoi can phong|SLOT_SET subject=Cơ sở dữ liệu place=online
+02-0705|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Hóa 8h tối >> lưu >> thứ 6 học Thể dục 5h chiều >> lưu >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0706|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Thể dục 10 giờ kém 15 >> lưu >> chủ nhật học Tiếng Anh 9 giờ tối >> lưu >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0707|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Thể dục 2h chiều >> lưu >> thứ 7 học Triết 9 giờ tối >> lưu >> thứ 4 mấy giờ vào học|SLOT_QUERY day=WE
+02-0708|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Lý 2h chiều >> lưu >> thứ 7 học Hóa 8h tối >> lưu >> tuần này còn mấy buổi Lý|SLOT_QUERY subject=Lý
+02-0709|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Cơ sở dữ liệu 6 rưỡi sáng >> lưu >> thứ 3 học Tiếng Anh 9 giờ tối >> lưu >> hôm nào học Tiếng Anh|SLOT_QUERY subject=Tiếng Anh
+02-0710|Hỏi lịch học|tự soạn|mở|thêm từ đệm|2-4-6 học Văn 15h >> lưu >> thứ 3 học Giải tích 7h >> lưu >> ờ cho xem cả thời khóa biểu|SLOT_LIST
+02-0711|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Marketing 11h trưa >> lưu >> thứ 6 học Giải tích 5h chiều >> lưu >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0712|Hỏi lịch học|tự soạn|mở|thêm từ đệm|thứ 2 và thứ 5 học Thể dục 5h chiều >> lưu >> thứ 3 học Kế toán 15h >> lưu >> bot ơi mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0713|Hỏi lịch học|tự soạn|cất riêng|không dấu|2-4-6 học Hóa 6 rưỡi sáng >> lưu >> chủ nhật học Marketing 9h30 >> lưu >> mai hoc gi >> ờ phòng nào|SLOT_QUERY field=place
+02-0714|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thứ 2 và thứ 5 học Lập trình Java 19h45 >> lưu >> thứ 5 học Kế toán 9h30 >> lưu >> buổi Lập trình Java gần nhất là khi nào|SLOT_QUERY subject=Lập trình Java
+02-0715|Hỏi lịch học|tự soạn|mở|viết tắt|thứ 2 và thứ 5 học Văn 10 giờ kém 15 >> lưu >> chủ nhật học Toán 11h trưa >> lưu >> tuần sau học nhg môn j|SLOT_QUERY week=next
+02-0716|Hỏi lịch học|tự soạn|cất riêng|không dấu|thứ 2 và thứ 5 học Lập trình Java 19h45 >> lưu >> chủ nhật học Kế toán 9h30 >> lưu >> chu nhat ranh luc nao|SLOT_QUERY free=true day=SU
+02-0717|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|thứ 3 với thứ 6 học Toán 19h45 >> lưu >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0718|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|3-5-7 học Cơ sở dữ liệu 2h chiều >> lưu >> à nghỉ buổi Cơ sở dữ liệu tuần này|SLOT_SKIP subject=Cơ sở dữ liệu
+02-0719|Nghỉ, học bù, đổi|tự soạn|cất riêng|không dấu|thứ 3 với thứ 6 học Tiếng Anh 10 giờ kém 15 >> lưu >> nghi tet tu 10/2 toi 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0720|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|thứ 3 với thứ 6 học Marketing 10 giờ kém 15 >> lưu >> học bù Marketing 5/1 11h trưa nghen|SLOT_ONCE subject=Marketing date=2027-01-05 time=11:00
+02-0721|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Triết 15h >> lưu >> tuan nay doi Triet sang 2h chieu|SLOT_ONCE subject=Triết time=14:00
+02-0722|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Kế toán 10 giờ kém 15 >> lưu >> từ tuần sau đổi hẳn sang 19h45|SLOT_SET subject=Kế toán time=19:45 from=next
+02-0723|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Marketing 6 rưỡi sáng >> lưu >> bỏ môn Marketing khỏi lịch|SLOT_REMOVE subject=Marketing
+02-0724|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Giải tích 6 rưỡi sáng >> lưu >> hết kỳ rồi, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0725|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|3-5-7 học Lập trình Java 6 rưỡi sáng >> lưu >> thôi buổi đó vẫn học nhá|SLOT_UNSKIP
+02-0726|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|3-5-7 học Lập trình Java 15h >> lưu >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0727|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca sáng từ thứ 5 >> mai đổi sang ca đêm với Sơn|SHIFT_ONCE date=2026-12-17 shift=ca đêm with=Sơn
+02-0728|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca gãy từ thứ 3 >> hai tuan dao ca mot lan|SHIFT_SET every=2w
+02-0729|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca chiều từ thứ 5 >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0730|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca đêm từ thứ 2 >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0731|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca chiều từ thứ 3 >> nhắc mình dậy trước ca 5 phút|SHIFT_SET before=5
+02-0732|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca chiều từ thứ 3 >> Sơn trực thay mình thứ 2 tuần sau|SHIFT_SKIP date=2026-12-21
+02-0733|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lý thứ 2 và thứ 5 9 giờ tối >> ok >> đóng học phí Lý 15k|EXPENSE_ADD amount=15000
+02-0734|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Giải tích thứ 2 và thứ 5 10 giờ kém 15 >> ok >> mua sach Giai tich 45 nghin|EXPENSE_ADD amount=45000
+02-0735|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 2 và thứ 5 9 giờ tối >> ok >> Hóa khó quá trời|NONE
+02-0736|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Triết 2-4-6 9h30 >> ok >> mai 10 gio kem 15 nhac nop bai Triet|REMINDER_ADD date=2026-12-17 time=09:45
+02-0737|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Lý 3-5-7 8h sáng >> ok >> 2-4-6 là số nhà của Hùng nhe|NOTE_OR_NONE
+02-0738|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lý 3-5-7 5h chiều >> ok >> điểm Lý được 8 rưỡi|NONE
+02-0739|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Triết 7h phòng B305 >> thêm Lập trình Java thứ 2 8h sáng nữa|SLOT_ADD subject=Lập trình Java day=MO time=08:00
+02-0740|Thêm buổi|tự soạn|mở|thêm từ đệm|3-5-7 học Toán 9h30 phòng sân sau >> bot ơi nhắc trước 10 phút nhé|SLOT_SET subject=Toán before=10
+02-0741|Thêm buổi|tự soạn|cất riêng|chuẩn|thứ 3 với thứ 6 học Marketing 11h trưa phòng A2 >> học tới hết 30/5|SLOT_SET subject=Marketing until=2027-05-30
+02-0742|Thêm buổi|tự soạn|mở|không dấu|2-4-6 học Marketing 10 giờ kém 15 phòng phòng máy 3 >> ky nay ket thuc giua thang 1|ASK subject=Marketing
+02-0743|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Marketing 9h30 phòng phòng máy 3 >> phòng đổi sang D401 rồi|SLOT_SET subject=Marketing place=D401
+02-0744|Thêm buổi|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Toán 9 giờ tối phòng C1.2 >> a 7h moi dung|SLOT_SET subject=Toán time=07:00
+02-0745|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Tiếng Anh 6 rưỡi sáng phòng C1.2 >> cô Nam dạy môn này|SLOT_SET subject=Tiếng Anh note=Nam
+02-0746|Thêm buổi|tự soạn|cất riêng|chuẩn|thứ 3 với thứ 6 học Văn 6 rưỡi sáng phòng phòng máy 3 >> hai tuần mới học một lần|SLOT_SET subject=Văn every=2w
+02-0747|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|thời khóa biểu của mình: Cơ sở dữ liệu 3-5-7 2h chiều sân sau >> à tuần chẵn thôi|SLOT_SET subject=Cơ sở dữ liệu week=even
+02-0748|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Hóa 3-5-7 9h30 sân sau >> thêm luôn môn Lý cùng giờ đó hôm thứ 3|SLOT_ADD subject=Lý day=TU time=09:30
+02-0749|Thêm buổi|tự soạn|mở|thêm từ đệm|thời khóa biểu của mình: Lập trình Java thứ 3 với thứ 6 7h D401 >> Giải tích thì thứ 7, Tiếng Anh thì thứ 6, đều 8h sáng nhe|SLOT_ADD subject=Giải tích,Tiếng Anh time=08:00
+02-0750|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Giải tích thứ 2 và thứ 5 15h C1.2 >> lưu đi|SLOT_SAVE subject=Giải tích
+02-0751|Thêm buổi|tự soạn|mở|không dấu|thời khóa biểu của mình: Toán thứ 2 và thứ 5 8h tối C1.2 >> khoan, chua chac, dung luu|NONE
+02-0752|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Thể dục 2-4-6 7h A2 >> học online nên khỏi cần phòng|SLOT_SET subject=Thể dục place=online
+02-0753|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Hóa 2-4-6 11h trưa; Văn thứ 4 9 giờ tối >> đúng rồi >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0754|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Hóa 3-5-7 11h trưa; Lý chủ nhật 19h45 >> đúng rồi >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0755|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích 2-4-6 5h chiều; Tiếng Anh thứ 5 6 rưỡi sáng >> đúng rồi >> thứ 2 mấy giờ vào học|SLOT_QUERY day=MO
+02-0756|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 9 giờ tối; Hóa thứ 6 7h >> đúng rồi >> tuần này còn mấy buổi Tiếng Anh|SLOT_QUERY subject=Tiếng Anh
+02-0757|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Thể dục thứ 2 và thứ 5 6 rưỡi sáng; Triết thứ 7 15h >> đúng rồi >> hom nao hoc Triet|SLOT_QUERY subject=Triết
+02-0758|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Toán 3-5-7 15h; Thể dục thứ 3 19h45 >> đúng rồi >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0759|Hỏi lịch học|tự soạn|mở|viết tắt|thời khóa biểu: Văn 3-5-7 5h chiều; Triết thứ 2 8h tối >> đúng rồi >> hnay dc nghỉ à|SLOT_QUERY date=2026-12-16
+02-0760|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Thể dục thứ 3 với thứ 6 8h tối; Cơ sở dữ liệu thứ 6 8h sáng >> đúng rồi >> mai học gì >> the con ngay kia|SLOT_QUERY date=2026-12-18
+02-0761|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Cơ sở dữ liệu 2-4-6 8h tối; Giải tích thứ 6 7h >> đúng rồi >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0762|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Cơ sở dữ liệu thứ 3 với thứ 6 9h30; Marketing thứ 7 7h >> đúng rồi >> buổi Cơ sở dữ liệu gần nhất là khi nào|SLOT_QUERY subject=Cơ sở dữ liệu
+02-0763|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích 2-4-6 10 giờ kém 15; Văn thứ 5 2h chiều >> đúng rồi >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0764|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Thể dục 3-5-7 6 rưỡi sáng; Hóa thứ 2 9h30 >> đúng rồi >> thứ 2 rảnh lúc nào|SLOT_QUERY free=true day=MO
+02-0765|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Hóa 9h30 thứ 2 và thứ 5 >> ừ lưu đi >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0766|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Lý 6 rưỡi sáng 2-4-6 >> ừ lưu đi >> nghi buoi Ly tuan nay|SLOT_SKIP subject=Lý
+02-0767|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Hóa 9h30 thứ 3 với thứ 6 >> ừ lưu đi >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0768|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Marketing 8h tối 2-4-6 >> ừ lưu đi >> học bù Marketing thứ 2 tuần sau 6 rưỡi sáng|SLOT_ONCE subject=Marketing date=2026-12-21 time=06:30
+02-0769|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Cơ sở dữ liệu 8h sáng thứ 3 với thứ 6 >> ừ lưu đi >> tuần này dời Cơ sở dữ liệu sang 2h chiều|SLOT_ONCE subject=Cơ sở dữ liệu time=14:00
+02-0770|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Giải tích 9 giờ tối 3-5-7 >> ừ lưu đi >> tu tuan sau doi han sang 2h chieu|SLOT_SET subject=Giải tích time=14:00 from=next
+02-0771|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Triết 7h thứ 3 với thứ 6 >> ừ lưu đi >> bỏ môn Triết khỏi lịch|SLOT_REMOVE subject=Triết
+02-0772|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Marketing 8h sáng 3-5-7 >> ừ lưu đi >> het ky roi, xoa het thoi khoa bieu|ASK action=SLOT_CLEAR
+02-0773|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Marketing 5h chiều thứ 2 và thứ 5 >> ừ lưu đi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0774|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Kế toán 7h thứ 2 và thứ 5 >> ừ lưu đi >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0775|Ca làm|tự soạn|mở|không dấu|lịch làm: ca sáng 5h chiều, nghỉ thứ 7 >> mai doi sang ca hanh chinh voi Minh|SHIFT_ONCE date=2026-12-17 shift=ca hành chính with=Minh
+02-0776|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca chiều 8h tối, nghỉ thứ 3 >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0777|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca đêm 19h45, nghỉ thứ 7 >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0778|Ca làm|tự soạn|mở|không dấu|lịch làm: ca sáng 9h30, nghỉ thứ 7 >> cuoi tuan co phai truc khong|SHIFT_QUERY week=weekend
+02-0779|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca hành chính 2h chiều, nghỉ thứ 2 >> à nhắc mình dậy trước ca 15 phút|SHIFT_SET before=15
+02-0780|Ca làm|tự soạn|mở|viết tắt|lịch làm: ca chiều 6 rưỡi sáng, nghỉ thứ 6 >> Minh trực thay mk thứ 7 này|SHIFT_SKIP date=2026-12-19
+02-0781|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Thể dục 8h sáng >> lưu >> đóng học phí Thể dục 1 củ|EXPENSE_ADD amount=1000000
+02-0782|Dễ nhầm|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Hóa 5h chiều >> lưu >> mua sach Hoa 25k|EXPENSE_ADD amount=25000
+02-0783|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Giải tích 19h45 >> lưu >> Giải tích khó quá trời|NONE
+02-0784|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 8h sáng >> lưu >> mai 7h nhắc nộp bài Cơ sở dữ liệu|REMINDER_ADD date=2026-12-17 time=07:00
+02-0785|Dễ nhầm|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Văn 2h chiều >> lưu >> 2-4-6 là số nhà của Sơn|NOTE_OR_NONE
+02-0786|Dễ nhầm|tự soạn|mở|không dấu|2-4-6 học Lập trình Java 9h30 >> lưu >> diem Lap trinh Java duoc 8 ruoi|NONE
+02-0787|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lý 5h chiều 2-4-6 >> thêm Hóa thứ 6 8h tối nữa|SLOT_ADD subject=Hóa day=FR time=20:00
+02-0788|Thêm buổi|tự soạn|mở|thêm từ đệm|lịch học kỳ này: Triết 10 giờ kém 15 thứ 2 và thứ 5 >> bot ơi nhắc trước 45 phút nhé|SLOT_SET subject=Triết before=45
+02-0789|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|lịch học kỳ này: Thể dục 10 giờ kém 15 2-4-6 >> này học tới hết 30/5|SLOT_SET subject=Thể dục until=2027-05-30
+02-0790|Thêm buổi|tự soạn|mở|viết tắt|lịch học kỳ này: Thể dục 9h30 2-4-6 >> kỳ này kết thúc giữa thg 1|ASK subject=Thể dục
+02-0791|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lập trình Java 8h sáng 3-5-7 >> phòng đổi sang phòng máy 3 rồi|SLOT_SET subject=Lập trình Java place=phòng máy 3
+02-0792|Thêm buổi|tự soạn|mở|thêm từ đệm|lịch học kỳ này: Thể dục 19h45 2-4-6 >> à 8h tối mới đúng nha|SLOT_SET subject=Thể dục time=20:00
+02-0793|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lập trình Java 10 giờ kém 15 3-5-7 >> cô Linh dạy môn này|SLOT_SET subject=Lập trình Java note=Linh
+02-0794|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Toán 19h45 2-4-6 >> hai tuần mới học một lần|SLOT_SET subject=Toán every=2w
+02-0795|Thêm buổi|tự soạn|cất riêng|chuẩn|2-4-6 học Hóa 11h trưa phòng D401 >> tuần chẵn thôi|SLOT_SET subject=Hóa week=even
+02-0796|Thêm buổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Cơ sở dữ liệu 8h tối phòng sân sau >> thêm luôn môn Triết cùng giờ đó hôm chủ nhật|SLOT_ADD subject=Triết day=SU time=20:00
+02-0797|Thêm buổi|tự soạn|mở|thêm từ đệm|2-4-6 học Hóa 7h phòng C1.2 >> ừm Toán thì thứ 4, Thể dục thì thứ 2, đều 9h30|SLOT_ADD subject=Toán,Thể dục time=09:30
+02-0798|Thêm buổi|tự soạn|cất riêng|chuẩn|2-4-6 học Hóa 5h chiều phòng B305 >> lưu đi|SLOT_SAVE subject=Hóa
+02-0799|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Lập trình Java 11h trưa phòng D401 >> khoan, chưa chắc, đừng lưu|NONE
+02-0800|Thêm buổi|tự soạn|cất riêng|không dấu|2-4-6 học Marketing 19h45 phòng hội trường lớn >> hoc online nen khoi can phong|SLOT_SET subject=Marketing place=online
+02-0801|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Marketing 6 rưỡi sáng thứ 3 với thứ 6, Lập trình Java 9 giờ tối thứ 5 >> ok lưu hết >> mai hoc gi|SLOT_QUERY date=2026-12-17
+02-0802|Hỏi lịch học|tự soạn|mở|viết tắt|lịch học: Tiếng Anh 10 giờ kém 15 2-4-6, Lập trình Java 15h chủ nhật >> ok lưu hết >> mai có tiết ko|SLOT_QUERY date=2026-12-17
+02-0803|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Lý 6 rưỡi sáng thứ 2 và thứ 5, Tiếng Anh 9 giờ tối thứ 5 >> ok lưu hết >> à chủ nhật mấy giờ vào học|SLOT_QUERY day=SU
+02-0804|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Lý 8h tối thứ 2 và thứ 5, Marketing 19h45 thứ 6 >> ok lưu hết >> tuan nay con may buoi Ly|SLOT_QUERY subject=Lý
+02-0805|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Tiếng Anh 2h chiều thứ 2 và thứ 5, Cơ sở dữ liệu 6 rưỡi sáng chủ nhật >> ok lưu hết >> này hôm nào học Cơ sở dữ liệu|SLOT_QUERY subject=Cơ sở dữ liệu
+02-0806|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Thể dục 6 rưỡi sáng thứ 2 và thứ 5, Hóa 11h trưa thứ 7 >> ok lưu hết >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0807|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Thể dục 11h trưa 2-4-6, Hóa 10 giờ kém 15 thứ 5 >> ok lưu hết >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0808|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Cơ sở dữ liệu 8h sáng 2-4-6, Kế toán 19h45 thứ 4 >> ok lưu hết >> mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0809|Hỏi lịch học|tự soạn|cất riêng|thêm từ đệm|lịch học: Kế toán 9 giờ tối 3-5-7, Hóa 19h45 thứ 4 >> ok lưu hết >> mai học gì >> bot ơi phòng nào|SLOT_QUERY field=place
+02-0810|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Cơ sở dữ liệu 9h30 2-4-6, Marketing 6 rưỡi sáng thứ 4 >> ok lưu hết >> buổi Cơ sở dữ liệu gần nhất là khi nào|SLOT_QUERY subject=Cơ sở dữ liệu
+02-0811|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Lý 7h thứ 2 và thứ 5, Marketing 6 rưỡi sáng thứ 2 >> ok lưu hết >> à tuần sau học những môn gì|SLOT_QUERY week=next
+02-0812|Hỏi lịch học|tự soạn|cất riêng|không dấu|lịch học: Văn 5h chiều thứ 2 và thứ 5, Triết 19h45 thứ 2 >> ok lưu hết >> thu 2 ranh luc nao|SLOT_QUERY free=true day=MO
+02-0813|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|thời khóa biểu có Giải tích thứ 3 với thứ 6 7h >> chuẩn rồi >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0814|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Kế toán 2-4-6 5h chiều >> chuẩn rồi >> nghi buoi Ke toan tuan nay|SLOT_SKIP subject=Kế toán
+02-0815|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|thời khóa biểu có Triết 3-5-7 2h chiều >> chuẩn rồi >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0816|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Cơ sở dữ liệu thứ 2 và thứ 5 11h trưa >> chuẩn rồi >> hoc bu Co so du lieu ngay kia 19h45|SLOT_ONCE subject=Cơ sở dữ liệu date=2026-12-18 time=19:45
+02-0817|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Cơ sở dữ liệu thứ 2 và thứ 5 11h trưa >> chuẩn rồi >> tuan nay doi Co so du lieu sang 9h30|SLOT_ONCE subject=Cơ sở dữ liệu time=09:30
+02-0818|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Thể dục thứ 2 và thứ 5 9 giờ tối >> chuẩn rồi >> tu tuan sau doi han sang 9h30|SLOT_SET subject=Thể dục time=09:30 from=next
+02-0819|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|thời khóa biểu có Tiếng Anh 3-5-7 11h trưa >> chuẩn rồi >> bỏ môn Tiếng Anh khỏi lịch nhé|SLOT_REMOVE subject=Tiếng Anh
+02-0820|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Tiếng Anh thứ 2 và thứ 5 11h trưa >> chuẩn rồi >> het ky roi, xoa het thoi khoa bieu|ASK action=SLOT_CLEAR
+02-0821|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Marketing thứ 3 với thứ 6 9h30 >> chuẩn rồi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0822|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Giải tích 3-5-7 7h >> chuẩn rồi >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0823|Ca làm|tự soạn|mở|không dấu|mình trực ca hành chính bắt đầu 9 giờ tối >> mai doi sang ca sang voi Son|SHIFT_ONCE date=2026-12-17 shift=ca sáng with=Sơn
+02-0824|Ca làm|tự soạn|mở|không dấu|mình trực ca gãy bắt đầu 5h chiều >> hai tuan dao ca mot lan|SHIFT_SET every=2w
+02-0825|Ca làm|tự soạn|mở|chuẩn|mình trực ca gãy bắt đầu 5h chiều >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0826|Ca làm|tự soạn|mở|chuẩn|mình trực ca hành chính bắt đầu 8h sáng >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0827|Ca làm|tự soạn|mở|chuẩn|mình trực ca đêm bắt đầu 2h chiều >> nhắc mình dậy trước ca 30 phút|SHIFT_SET before=30
+02-0828|Ca làm|tự soạn|mở|thêm từ đệm|mình trực ca chiều bắt đầu 9h30 >> này Minh trực thay mình 5/1|SHIFT_SKIP date=2027-01-05
+02-0829|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 3 với thứ 6 7h >> ok >> đóng học phí Hóa 200 nghìn|EXPENSE_ADD amount=200000
+02-0830|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 2h chiều >> ok >> mua sách Văn 70k|EXPENSE_ADD amount=70000
+02-0831|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Toán 2-4-6 8h sáng >> ok >> Toan kho qua troi|NONE
+02-0832|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lập trình Java 3-5-7 11h trưa >> ok >> mai 9 giờ tối nhắc nộp bài Lập trình Java|REMINDER_ADD date=2026-12-17 time=21:00
+02-0833|Dễ nhầm|tự soạn|mở|không dấu|thời khóa biểu: Lập trình Java 2-4-6 8h tối >> ok >> 2-4-6 la so nha cua Trang|NOTE_OR_NONE
+02-0834|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Lập trình Java thứ 2 và thứ 5 2h chiều >> ok >> điểm Lập trình Java được 8 rưỡi|NONE
+02-0835|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Cơ sở dữ liệu thứ 2 và thứ 5 lúc 8h sáng ở C1.2 >> thêm Marketing thứ 2 11h trưa nữa|SLOT_ADD subject=Marketing day=MO time=11:00
+02-0836|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Triết 2-4-6 lúc 15h ở C1.2 >> nhắc trước 20 phút nhé|SLOT_SET subject=Triết before=20
+02-0837|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Cơ sở dữ liệu 2-4-6 lúc 6 rưỡi sáng ở C1.2 >> học tới hết 30/5|SLOT_SET subject=Cơ sở dữ liệu until=2027-05-30
+02-0838|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Hóa thứ 3 với thứ 6 lúc 19h45 ở phòng máy 3 >> kỳ này kết thúc giữa tháng 1|ASK subject=Hóa
+02-0839|Thêm buổi|tự soạn|mở|thêm từ đệm|mình có lớp Lý thứ 3 với thứ 6 lúc 5h chiều ở hội trường lớn >> bot ơi phòng đổi sang C1.2 rồi|SLOT_SET subject=Lý place=C1.2
+02-0840|Thêm buổi|tự soạn|mở|không dấu|mình có lớp Kế toán 2-4-6 lúc 9 giờ tối ở B305 >> a 7h moi dung|SLOT_SET subject=Kế toán time=07:00
+02-0841|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Triết thứ 2 và thứ 5 lúc 5h chiều ở phòng máy 3 >> cô Phong dạy môn này|SLOT_SET subject=Triết note=Phong
+02-0842|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Toán thứ 2 và thứ 5 lúc 15h ở B305 >> hai tuần mới học một lần|SLOT_SET subject=Toán every=2w
+02-0843|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Toán 7h thứ 2 và thứ 5 >> tuần chẵn thôi|SLOT_SET subject=Toán week=even
+02-0844|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Thể dục 15h 2-4-6 >> them luon mon Marketing cung gio do hom thu 3|SLOT_ADD subject=Marketing day=TU time=15:00
+02-0845|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Hóa 2h chiều 2-4-6 >> Kế toán thì thứ 2, Tiếng Anh thì chủ nhật, đều 8h sáng|SLOT_ADD subject=Kế toán,Tiếng Anh time=08:00
+02-0846|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|lịch học kỳ này: Hóa 8h sáng 3-5-7 >> ê lưu đi|SLOT_SAVE subject=Hóa
+02-0847|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Thể dục 11h trưa thứ 3 với thứ 6 >> khoan, chưa chắc, đừng lưu|NONE
+02-0848|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Hóa 7h thứ 2 và thứ 5 >> học online nên khỏi cần phòng|SLOT_SET subject=Hóa place=online
+02-0849|Hỏi lịch học|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Marketing 15h >> lưu >> thứ 2 học Văn 9 giờ tối >> lưu >> mai hoc gi|SLOT_QUERY date=2026-12-17
+02-0850|Hỏi lịch học|tự soạn|mở|không dấu|2-4-6 học Toán 5h chiều >> lưu >> thứ 7 học Văn 19h45 >> lưu >> mai co tiet khong|SLOT_QUERY date=2026-12-17
+02-0851|Hỏi lịch học|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Lập trình Java 6 rưỡi sáng >> lưu >> chủ nhật học Triết 9 giờ tối >> lưu >> thu 5 may gio vao hoc|SLOT_QUERY day=TH
+02-0852|Hỏi lịch học|tự soạn|mở|chuẩn|2-4-6 học Toán 6 rưỡi sáng >> lưu >> thứ 3 học Lập trình Java 19h45 >> lưu >> tuần này còn mấy buổi Toán|SLOT_QUERY subject=Toán
+02-0853|Hỏi lịch học|tự soạn|mở|chuẩn|2-4-6 học Giải tích 5h chiều >> lưu >> thứ 7 học Cơ sở dữ liệu 15h >> lưu >> hôm nào học Cơ sở dữ liệu|SLOT_QUERY subject=Cơ sở dữ liệu
+02-0854|Hỏi lịch học|tự soạn|mở|thêm từ đệm|2-4-6 học Triết 6 rưỡi sáng >> lưu >> thứ 6 học Giải tích 8h sáng >> lưu >> à cho xem cả thời khóa biểu|SLOT_LIST
+02-0855|Hỏi lịch học|tự soạn|mở|không dấu|2-4-6 học Kế toán 5h chiều >> lưu >> thứ 2 học Giải tích 7h >> lưu >> hom nay duoc nghi a|SLOT_QUERY date=2026-12-16
+02-0856|Hỏi lịch học|tự soạn|mở|viết tắt|3-5-7 học Lập trình Java 8h tối >> lưu >> chủ nhật học Tiếng Anh 2h chiều >> lưu >> mai học j >> à thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0857|Hỏi lịch học|tự soạn|cất riêng|thêm từ đệm|thứ 3 với thứ 6 học Kế toán 11h trưa >> lưu >> thứ 3 học Văn 19h45 >> lưu >> ừm mai học gì >> ê phòng nào|SLOT_QUERY field=place
+02-0858|Hỏi lịch học|tự soạn|cất riêng|không dấu|3-5-7 học Thể dục 6 rưỡi sáng >> lưu >> thứ 6 học Toán 11h trưa >> lưu >> buoi The duc gan nhat la khi nao|SLOT_QUERY subject=Thể dục
+02-0859|Hỏi lịch học|tự soạn|mở|chuẩn|2-4-6 học Hóa 2h chiều >> lưu >> thứ 3 học Marketing 7h >> lưu >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-0860|Hỏi lịch học|tự soạn|cất riêng|chuẩn|3-5-7 học Marketing 11h trưa >> lưu >> thứ 3 học Cơ sở dữ liệu 6 rưỡi sáng >> lưu >> thứ 3 rảnh lúc nào|SLOT_QUERY free=true day=TU
+02-0861|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|2-4-6 học Kế toán 15h >> lưu >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0862|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|2-4-6 học Triết 15h >> lưu >> nghi buoi Triet tuan nay|SLOT_SKIP subject=Triết
+02-0863|Nghỉ, học bù, đổi|tự soạn|cất riêng|thêm từ đệm|3-5-7 học Tiếng Anh 11h trưa >> lưu >> bot ơi nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0864|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 6 rưỡi sáng >> lưu >> học bù Kế toán chủ nhật 8h tối|SLOT_ONCE subject=Kế toán date=2026-12-20 time=20:00
+02-0865|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Thể dục 5h chiều >> lưu >> tuần này dời Thể dục sang 8h tối|SLOT_ONCE subject=Thể dục time=20:00
+02-0866|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Cơ sở dữ liệu 6 rưỡi sáng >> lưu >> từ tuần sau đổi hẳn sang 10 giờ kém 15|SLOT_SET subject=Cơ sở dữ liệu time=09:45 from=next
+02-0867|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|3-5-7 học Lý 8h sáng >> lưu >> bo mon Ly khoi lich|SLOT_REMOVE subject=Lý
+02-0868|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|3-5-7 học Marketing 11h trưa >> lưu >> hết kỳ rồi, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0869|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Marketing 11h trưa >> lưu >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0870|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Toán 19h45 >> lưu >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0871|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca đêm từ chủ nhật >> mai đổi sang ca gãy với Nam|SHIFT_ONCE date=2026-12-17 shift=ca gãy with=Nam
+02-0872|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca chiều từ thứ 3 >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0873|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca hành chính từ thứ 6 >> mai minh ca gi|SHIFT_QUERY date=2026-12-17
+02-0874|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca chiều từ thứ 3 >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0875|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca hành chính từ thứ 5 >> nhắc mình dậy trước ca 10 phút|SHIFT_SET before=10
+02-0876|Ca làm|tự soạn|mở|viết tắt|tuần này mình làm ca chiều từ thứ 7 >> Sơn trực thay mk mùng 1 thg sau|SHIFT_SKIP date=2027-01-01
+02-0877|Dễ nhầm|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Tiếng Anh 10 giờ kém 15 >> lưu >> dong hoc phi Tieng Anh 35k|EXPENSE_ADD amount=35000
+02-0878|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Triết 2h chiều >> lưu >> mua sách Triết 65k|EXPENSE_ADD amount=65000
+02-0879|Dễ nhầm|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Văn 5h chiều >> lưu >> Van kho qua troi|NONE
+02-0880|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Văn 19h45 >> lưu >> mai 10 giờ kém 15 nhắc nộp bài Văn|REMINDER_ADD date=2026-12-17 time=09:45
+02-0881|Dễ nhầm|tự soạn|mở|thêm từ đệm|3-5-7 học Kế toán 15h >> lưu >> 2-4-6 là số nhà của Yến nghen|NOTE_OR_NONE
+02-0882|Dễ nhầm|tự soạn|mở|viết tắt|thứ 2 và thứ 5 học Văn 10 giờ kém 15 >> lưu >> điểm Văn dc 8 rưỡi|NONE
+02-0883|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Giải tích, thứ 2 và thứ 5, 5h chiều >> thêm Văn thứ 3 7h nữa|SLOT_ADD subject=Văn day=TU time=07:00
+02-0884|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Kế toán, 3-5-7, 11h trưa >> nhac truoc 5 phut nhe|SLOT_SET subject=Kế toán before=5
+02-0885|Thêm buổi|tự soạn|cất riêng|không dấu|thêm vào thời khóa biểu môn Thể dục, 2-4-6, 15h >> hoc toi het 30/5|SLOT_SET subject=Thể dục until=2027-05-30
+02-0886|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Cơ sở dữ liệu, 2-4-6, 2h chiều >> kỳ này kết thúc giữa tháng 1|ASK subject=Cơ sở dữ liệu
+02-0887|Thêm buổi|tự soạn|mở|viết tắt|thêm vào thời khóa biểu môn Toán, thứ 2 và thứ 5, 8h tối >> phòng đổi sang B305 r|SLOT_SET subject=Toán place=B305
+02-0888|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Cơ sở dữ liệu, thứ 3 với thứ 6, 9h30 >> a 6 ruoi sang moi dung|SLOT_SET subject=Cơ sở dữ liệu time=06:30
+02-0889|Thêm buổi|tự soạn|mở|không dấu|thêm vào thời khóa biểu môn Toán, thứ 2 và thứ 5, 5h chiều >> co Vy day mon nay|SLOT_SET subject=Toán note=Vy
+02-0890|Thêm buổi|tự soạn|cất riêng|không dấu|thêm vào thời khóa biểu môn Cơ sở dữ liệu, thứ 2 và thứ 5, 10 giờ kém 15 >> hai tuan moi hoc mot lan|SLOT_SET subject=Cơ sở dữ liệu every=2w
+02-0891|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Lập trình Java thứ 3 với thứ 6 lúc 11h trưa ở sân sau >> tuần chẵn thôi|SLOT_SET subject=Lập trình Java week=even
+02-0892|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Toán thứ 2 và thứ 5 lúc 7h ở sân sau >> thêm luôn môn Giải tích cùng giờ đó hôm thứ 5|SLOT_ADD subject=Giải tích day=TH time=07:00
+02-0893|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Marketing 2-4-6 lúc 6 rưỡi sáng ở sân sau >> Văn thì thứ 4, Triết thì thứ 6, đều 11h trưa|SLOT_ADD subject=Văn,Triết time=11:00
+02-0894|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Kế toán thứ 3 với thứ 6 lúc 15h ở D401 >> lưu đi|SLOT_SAVE subject=Kế toán
+02-0895|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Giải tích thứ 2 và thứ 5 lúc 9 giờ tối ở A2 >> khoan, chưa chắc, đừng lưu|NONE
+02-0896|Thêm buổi|tự soạn|cất riêng|không dấu|mình có lớp Cơ sở dữ liệu thứ 2 và thứ 5 lúc 9h30 ở C1.2 >> hoc online nen khoi can phong|SLOT_SET subject=Cơ sở dữ liệu place=online
+02-0897|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích thứ 3 với thứ 6 8h sáng; Marketing thứ 5 9h30 >> đúng rồi >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0898|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích thứ 2 và thứ 5 9 giờ tối; Marketing thứ 7 7h >> đúng rồi >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0899|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Lý 2-4-6 8h sáng; Văn chủ nhật 11h trưa >> đúng rồi >> thu 2 may gio vao hoc|SLOT_QUERY day=MO
+02-0900|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 7h; Cơ sở dữ liệu chủ nhật 2h chiều >> đúng rồi >> tuần này còn mấy buổi Văn|SLOT_QUERY subject=Văn
+02-0901|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Lý 3-5-7 8h tối; Kế toán thứ 6 19h45 >> đúng rồi >> hôm nào học Kế toán|SLOT_QUERY subject=Kế toán
+02-0902|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Marketing 2-4-6 2h chiều; Toán thứ 3 8h tối >> đúng rồi >> cho xem ca thoi khoa bieu|SLOT_LIST
+02-0903|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích 2-4-6 2h chiều; Toán thứ 6 8h tối >> đúng rồi >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0904|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Marketing thứ 2 và thứ 5 15h; Cơ sở dữ liệu thứ 7 2h chiều >> đúng rồi >> mai hoc gi >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0905|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Tiếng Anh 2-4-6 8h tối; Triết thứ 6 19h45 >> đúng rồi >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-0906|Hỏi lịch học|tự soạn|cất riêng|không dấu|thời khóa biểu: Triết thứ 2 và thứ 5 15h; Tiếng Anh thứ 6 6 rưỡi sáng >> đúng rồi >> buoi Triet gan nhat la khi nao|SLOT_QUERY subject=Triết
+02-0907|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Hóa 3-5-7 8h tối; Toán thứ 7 9 giờ tối >> đúng rồi >> tuan sau hoc nhung mon gi|SLOT_QUERY week=next
+02-0908|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Giải tích thứ 2 và thứ 5 8h tối; Cơ sở dữ liệu thứ 7 11h trưa >> đúng rồi >> thứ 7 rảnh lúc nào|SLOT_QUERY free=true day=SA
+02-0909|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Văn 11h trưa 3-5-7 >> ừ lưu đi >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-0910|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Marketing 2h chiều 3-5-7 >> ừ lưu đi >> nghỉ buổi Marketing tuần này|SLOT_SKIP subject=Marketing
+02-0911|Nghỉ, học bù, đổi|tự soạn|cất riêng|không dấu|môn Hóa 19h45 thứ 3 với thứ 6 >> ừ lưu đi >> nghi tet tu 10/2 toi 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0912|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Giải tích 5h chiều thứ 3 với thứ 6 >> ừ lưu đi >> học bù Giải tích 25/12 2h chiều|SLOT_ONCE subject=Giải tích date=2026-12-25 time=14:00
+02-0913|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Hóa 19h45 3-5-7 >> ừ lưu đi >> tuần này dời Hóa sang 8h sáng|SLOT_ONCE subject=Hóa time=08:00
+02-0914|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Giải tích 10 giờ kém 15 thứ 3 với thứ 6 >> ừ lưu đi >> từ tuần sau đổi hẳn sang 19h45|SLOT_SET subject=Giải tích time=19:45 from=next
+02-0915|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Cơ sở dữ liệu 9h30 2-4-6 >> ừ lưu đi >> bo mon Co so du lieu khoi lich|SLOT_REMOVE subject=Cơ sở dữ liệu
+02-0916|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Tiếng Anh 11h trưa thứ 3 với thứ 6 >> ừ lưu đi >> het ky roi, xoa het thoi khoa bieu|ASK action=SLOT_CLEAR
+02-0917|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Lập trình Java 8h tối thứ 3 với thứ 6 >> ừ lưu đi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0918|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|môn Thể dục 8h sáng 3-5-7 >> ừ lưu đi >> mai nghỉ >> à nhầm, ngày kia mới nghỉ nha|SLOT_SKIP date=2026-12-18
+02-0919|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca sáng 8h tối, nghỉ thứ 5 >> mai đổi sang ca gãy với Sơn|SHIFT_ONCE date=2026-12-17 shift=ca gãy with=Sơn
+02-0920|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca đêm 11h trưa, nghỉ thứ 5 >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0921|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca đêm 8h sáng, nghỉ thứ 7 >> ờ mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0922|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca chiều 10 giờ kém 15, nghỉ thứ 3 >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-0923|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca chiều 5h chiều, nghỉ thứ 6 >> nhắc mình dậy trước ca 15 phút|SHIFT_SET before=15
+02-0924|Ca làm|tự soạn|mở|không dấu|lịch làm: ca chiều 8h tối, nghỉ thứ 2 >> Minh truc thay minh ngay 30|SHIFT_SKIP date=2026-12-30
+02-0925|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Kế toán 2-4-6 2h chiều >> ok >> đóng học phí Kế toán 90k|EXPENSE_ADD amount=90000
+02-0926|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa 3-5-7 15h >> ok >> mua sách Hóa 20k|EXPENSE_ADD amount=20000
+02-0927|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 2 và thứ 5 9 giờ tối >> ok >> Tiếng Anh khó quá trời|NONE
+02-0928|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Marketing 2-4-6 11h trưa >> ok >> mai 8h tối nhắc nộp bài Marketing|REMINDER_ADD date=2026-12-17 time=20:00
+02-0929|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Thể dục 2-4-6 7h >> ok >> 2-4-6 là số nhà của Lan|NOTE_OR_NONE
+02-0930|Dễ nhầm|tự soạn|mở|viết tắt|thời khóa biểu: Thể dục thứ 3 với thứ 6 7h >> ok >> điểm Thể dục dc 8 rưỡi|NONE
+02-0931|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Lập trình Java thứ 3 với thứ 6 7h phòng máy 3 >> thêm Văn thứ 6 8h tối nữa|SLOT_ADD subject=Văn day=FR time=20:00
+02-0932|Thêm buổi|tự soạn|mở|không dấu|thời khóa biểu của mình: Giải tích 3-5-7 10 giờ kém 15 D401 >> nhac truoc 45 phut nhe|SLOT_SET subject=Giải tích before=45
+02-0933|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Cơ sở dữ liệu thứ 3 với thứ 6 10 giờ kém 15 phòng máy 3 >> học tới hết 30/5|SLOT_SET subject=Cơ sở dữ liệu until=2027-05-30
+02-0934|Thêm buổi|tự soạn|mở|không dấu|thời khóa biểu của mình: Giải tích thứ 3 với thứ 6 11h trưa C1.2 >> ky nay ket thuc giua thang 1|ASK subject=Giải tích
+02-0935|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Triết thứ 3 với thứ 6 2h chiều sân sau >> phòng đổi sang D401 rồi|SLOT_SET subject=Triết place=D401
+02-0936|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Văn 3-5-7 6 rưỡi sáng hội trường lớn >> à 7h mới đúng|SLOT_SET subject=Văn time=07:00
+02-0937|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Cơ sở dữ liệu 2-4-6 11h trưa hội trường lớn >> cô Hùng dạy môn này|SLOT_SET subject=Cơ sở dữ liệu note=Hùng
+02-0938|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Lập trình Java thứ 2 và thứ 5 8h sáng B305 >> hai tuần mới học một lần|SLOT_SET subject=Lập trình Java every=2w
+02-0939|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Tiếng Anh, thứ 2 và thứ 5, 9 giờ tối >> tuần chẵn thôi|SLOT_SET subject=Tiếng Anh week=even
+02-0940|Thêm buổi|tự soạn|mở|chuẩn|thêm vào thời khóa biểu môn Lập trình Java, 3-5-7, 11h trưa >> thêm luôn môn Giải tích cùng giờ đó hôm thứ 6|SLOT_ADD subject=Giải tích day=FR time=11:00
+02-0941|Thêm buổi|tự soạn|mở|thêm từ đệm|thêm vào thời khóa biểu môn Marketing, thứ 3 với thứ 6, 9 giờ tối >> bot ơi Triết thì thứ 3, Toán thì chủ nhật, đều 10 giờ kém 15|SLOT_ADD subject=Triết,Toán time=09:45
+02-0942|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Hóa, 3-5-7, 8h tối >> lưu đi|SLOT_SAVE subject=Hóa
+02-0943|Thêm buổi|tự soạn|mở|thêm từ đệm|thêm vào thời khóa biểu môn Tiếng Anh, 3-5-7, 5h chiều >> ừm khoan, chưa chắc, đừng lưu|NONE
+02-0944|Thêm buổi|tự soạn|cất riêng|chuẩn|thêm vào thời khóa biểu môn Triết, 3-5-7, 9 giờ tối >> học online nên khỏi cần phòng|SLOT_SET subject=Triết place=online
+02-0945|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Kế toán 15h thứ 2 và thứ 5, Lý 6 rưỡi sáng thứ 2 >> ok lưu hết >> ờ mai học gì|SLOT_QUERY date=2026-12-17
+02-0946|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Triết 2h chiều thứ 2 và thứ 5, Cơ sở dữ liệu 9 giờ tối thứ 4 >> ok lưu hết >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-0947|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Triết 8h sáng 3-5-7, Lập trình Java 9h30 thứ 2 >> ok lưu hết >> thứ 4 mấy giờ vào học|SLOT_QUERY day=WE
+02-0948|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Lập trình Java 7h thứ 2 và thứ 5, Marketing 9 giờ tối thứ 5 >> ok lưu hết >> tuan nay con may buoi Lap trinh Java|SLOT_QUERY subject=Lập trình Java
+02-0949|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Văn 19h45 2-4-6, Triết 5h chiều thứ 3 >> ok lưu hết >> hôm nào học Triết|SLOT_QUERY subject=Triết
+02-0950|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Tiếng Anh 7h thứ 2 và thứ 5, Văn 19h45 thứ 3 >> ok lưu hết >> cho xem ca thoi khoa bieu|SLOT_LIST
+02-0951|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Văn 8h sáng thứ 2 và thứ 5, Triết 11h trưa thứ 4 >> ok lưu hết >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-0952|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Lập trình Java 15h 2-4-6, Marketing 10 giờ kém 15 thứ 3 >> ok lưu hết >> mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-0953|Hỏi lịch học|tự soạn|cất riêng|thêm từ đệm|lịch học: Cơ sở dữ liệu 8h sáng 3-5-7, Tiếng Anh 6 rưỡi sáng thứ 6 >> ok lưu hết >> mai học gì >> bot ơi phòng nào|SLOT_QUERY field=place
+02-0954|Hỏi lịch học|tự soạn|cất riêng|thêm từ đệm|lịch học: Triết 15h 2-4-6, Cơ sở dữ liệu 7h thứ 3 >> ok lưu hết >> ê buổi Triết gần nhất là khi nào|SLOT_QUERY subject=Triết
+02-0955|Hỏi lịch học|tự soạn|mở|viết tắt|lịch học: Cơ sở dữ liệu 2h chiều thứ 3 với thứ 6, Thể dục 15h thứ 2 >> ok lưu hết >> tuần sau học nhg môn j|SLOT_QUERY week=next
+02-0956|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Thể dục 9 giờ tối 2-4-6, Lý 8h tối thứ 5 >> ok lưu hết >> thứ 5 rảnh lúc nào|SLOT_QUERY free=true day=TH
+02-0957|Nghỉ, học bù, đổi|tự soạn|cất riêng|không dấu|thời khóa biểu có Tiếng Anh thứ 2 và thứ 5 8h sáng >> chuẩn rồi >> mai thay cho nghi|SLOT_SKIP date=2026-12-17
+02-0958|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Tiếng Anh thứ 2 và thứ 5 5h chiều >> chuẩn rồi >> nghỉ buổi Tiếng Anh tuần này|SLOT_SKIP subject=Tiếng Anh
+02-0959|Nghỉ, học bù, đổi|tự soạn|cất riêng|thêm từ đệm|thời khóa biểu có Giải tích 2-4-6 8h tối >> chuẩn rồi >> ừm nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-0960|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Triết 3-5-7 5h chiều >> chuẩn rồi >> học bù Triết mùng 1 tháng sau 9h30|SLOT_ONCE subject=Triết date=2027-01-01 time=09:30
+02-0961|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Triết thứ 3 với thứ 6 19h45 >> chuẩn rồi >> tuần này dời Triết sang 6 rưỡi sáng|SLOT_ONCE subject=Triết time=06:30
+02-0962|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thời khóa biểu có Lý thứ 2 và thứ 5 10 giờ kém 15 >> chuẩn rồi >> tu tuan sau doi han sang 15h|SLOT_SET subject=Lý time=15:00 from=next
+02-0963|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Văn 2-4-6 11h trưa >> chuẩn rồi >> bỏ môn Văn khỏi lịch|SLOT_REMOVE subject=Văn
+02-0964|Nghỉ, học bù, đổi|tự soạn|mở|viết tắt|thời khóa biểu có Văn 2-4-6 19h45 >> chuẩn rồi >> hết kỳ r, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-0965|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Kế toán 2-4-6 2h chiều >> chuẩn rồi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-0966|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thời khóa biểu có Lập trình Java thứ 3 với thứ 6 19h45 >> chuẩn rồi >> mai nghỉ >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-0967|Ca làm|tự soạn|mở|chuẩn|mình trực ca sáng bắt đầu 19h45 >> mai đổi sang ca gãy với Lan|SHIFT_ONCE date=2026-12-17 shift=ca gãy with=Lan
+02-0968|Ca làm|tự soạn|mở|chuẩn|mình trực ca gãy bắt đầu 6 rưỡi sáng >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-0969|Ca làm|tự soạn|mở|thêm từ đệm|mình trực ca hành chính bắt đầu 11h trưa >> ừm mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-0970|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca đêm từ thứ 6 >> cuoi tuan co phai truc khong|SHIFT_QUERY week=weekend
+02-0971|Ca làm|tự soạn|mở|chuẩn|mình trực ca hành chính bắt đầu 9 giờ tối >> nhắc mình dậy trước ca 5 phút|SHIFT_SET before=5
+02-0972|Ca làm|tự soạn|mở|chuẩn|mình trực ca đêm bắt đầu 2h chiều >> Thảo trực thay mình mai|SHIFT_SKIP date=2026-12-17
+02-0973|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Cơ sở dữ liệu 2h chiều >> lưu >> đóng học phí Cơ sở dữ liệu 90k|EXPENSE_ADD amount=90000
+02-0974|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Hóa 11h trưa >> lưu >> mua sách Hóa 50k|EXPENSE_ADD amount=50000
+02-0975|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Triết 6 rưỡi sáng >> lưu >> Triết khó quá trời|NONE
+02-0976|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Cơ sở dữ liệu 9 giờ tối >> lưu >> mai 6 rưỡi sáng nhắc nộp bài Cơ sở dữ liệu|REMINDER_ADD date=2026-12-17 time=06:30
+02-0977|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Triết 5h chiều >> lưu >> 2-4-6 là số nhà của Sơn|NOTE_OR_NONE
+02-0978|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Văn 8h tối >> lưu >> điểm Văn được 8 rưỡi|NONE
+02-0979|Thêm buổi|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Tiếng Anh 7h phòng hội trường lớn >> thêm Kế toán thứ 4 9 giờ tối nữa|SLOT_ADD subject=Kế toán day=WE time=21:00
+02-0980|Thêm buổi|tự soạn|mở|chuẩn|3-5-7 học Tiếng Anh 9h30 phòng C1.2 >> nhắc trước 15 phút nhé|SLOT_SET subject=Tiếng Anh before=15
+02-0981|Thêm buổi|tự soạn|cất riêng|chuẩn|3-5-7 học Giải tích 15h phòng B305 >> học tới hết 30/5|SLOT_SET subject=Giải tích until=2027-05-30
+02-0982|Thêm buổi|tự soạn|mở|không dấu|3-5-7 học Thể dục 8h sáng phòng C1.2 >> ky nay ket thuc giua thang 1|ASK subject=Thể dục
+02-0983|Thêm buổi|tự soạn|mở|chuẩn|2-4-6 học Giải tích 11h trưa phòng D401 >> phòng đổi sang C1.2 rồi|SLOT_SET subject=Giải tích place=C1.2
+02-0984|Thêm buổi|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Tiếng Anh 9h30 phòng C1.2 >> a 9 gio toi moi dung|SLOT_SET subject=Tiếng Anh time=21:00
+02-0985|Thêm buổi|tự soạn|mở|không dấu|2-4-6 học Kế toán 10 giờ kém 15 phòng D401 >> co Hung day mon nay|SLOT_SET subject=Kế toán note=Hùng
+02-0986|Thêm buổi|tự soạn|cất riêng|không dấu|3-5-7 học Marketing 7h phòng sân sau >> hai tuan moi hoc mot lan|SLOT_SET subject=Marketing every=2w
+02-0987|Thêm buổi|tự soạn|cất riêng|thêm từ đệm|thời khóa biểu của mình: Hóa 2-4-6 8h sáng hội trường lớn >> này tuần chẵn thôi|SLOT_SET subject=Hóa week=even
+02-0988|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Marketing 3-5-7 9 giờ tối sân sau >> thêm luôn môn Hóa cùng giờ đó hôm thứ 6|SLOT_ADD subject=Hóa day=FR time=21:00
+02-0989|Thêm buổi|tự soạn|mở|chuẩn|thời khóa biểu của mình: Lập trình Java 2-4-6 11h trưa C1.2 >> Giải tích thì thứ 4, Cơ sở dữ liệu thì thứ 3, đều 8h tối|SLOT_ADD subject=Giải tích,Cơ sở dữ liệu time=20:00
+02-0990|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Toán thứ 3 với thứ 6 2h chiều hội trường lớn >> lưu đi|SLOT_SAVE subject=Toán
+02-0991|Thêm buổi|tự soạn|mở|không dấu|thời khóa biểu của mình: Hóa thứ 2 và thứ 5 7h hội trường lớn >> khoan, chua chac, dung luu|NONE
+02-0992|Thêm buổi|tự soạn|cất riêng|chuẩn|thời khóa biểu của mình: Tiếng Anh 2-4-6 6 rưỡi sáng B305 >> học online nên khỏi cần phòng|SLOT_SET subject=Tiếng Anh place=online
+02-0993|Hỏi lịch học|tự soạn|mở|chuẩn|2-4-6 học Lập trình Java 19h45 >> lưu >> thứ 2 học Thể dục 9 giờ tối >> lưu >> mai học gì|SLOT_QUERY date=2026-12-17
+02-0994|Hỏi lịch học|tự soạn|mở|không dấu|3-5-7 học Lập trình Java 7h >> lưu >> chủ nhật học Kế toán 8h sáng >> lưu >> mai co tiet khong|SLOT_QUERY date=2026-12-17
+02-0995|Hỏi lịch học|tự soạn|mở|thêm từ đệm|3-5-7 học Tiếng Anh 15h >> lưu >> thứ 6 học Toán 19h45 >> lưu >> ê thứ 2 mấy giờ vào học|SLOT_QUERY day=MO
+02-0996|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Kế toán 6 rưỡi sáng >> lưu >> thứ 6 học Hóa 11h trưa >> lưu >> tuần này còn mấy buổi Kế toán|SLOT_QUERY subject=Kế toán
+02-0997|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Cơ sở dữ liệu 11h trưa >> lưu >> thứ 2 học Lập trình Java 2h chiều >> lưu >> hôm nào học Lập trình Java|SLOT_QUERY subject=Lập trình Java
+02-0998|Hỏi lịch học|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Triết 15h >> lưu >> thứ 2 học Lập trình Java 7h >> lưu >> cho xem cả thời khóa biểu|SLOT_LIST
+02-0999|Hỏi lịch học|tự soạn|mở|chuẩn|3-5-7 học Marketing 5h chiều >> lưu >> thứ 6 học Tiếng Anh 10 giờ kém 15 >> lưu >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-1000|Hỏi lịch học|tự soạn|mở|thêm từ đệm|thứ 2 và thứ 5 học Thể dục 6 rưỡi sáng >> lưu >> thứ 7 học Cơ sở dữ liệu 2h chiều >> lưu >> mai học gì >> này thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-1001|Hỏi lịch học|tự soạn|cất riêng|chuẩn|2-4-6 học Lý 9 giờ tối >> lưu >> thứ 3 học Marketing 5h chiều >> lưu >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-1002|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thứ 2 và thứ 5 học Marketing 8h sáng >> lưu >> thứ 4 học Tiếng Anh 19h45 >> lưu >> buổi Marketing gần nhất là khi nào|SLOT_QUERY subject=Marketing
+02-1003|Hỏi lịch học|tự soạn|mở|không dấu|2-4-6 học Giải tích 11h trưa >> lưu >> thứ 3 học Cơ sở dữ liệu 19h45 >> lưu >> tuan sau hoc nhung mon gi|SLOT_QUERY week=next
+02-1004|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thứ 2 và thứ 5 học Marketing 19h45 >> lưu >> chủ nhật học Lập trình Java 10 giờ kém 15 >> lưu >> chủ nhật rảnh lúc nào|SLOT_QUERY free=true day=SU
+02-1005|Nghỉ, học bù, đổi|tự soạn|cất riêng|thêm từ đệm|2-4-6 học Cơ sở dữ liệu 9h30 >> lưu >> mai thầy cho nghỉ nhe|SLOT_SKIP date=2026-12-17
+02-1006|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|3-5-7 học Cơ sở dữ liệu 19h45 >> lưu >> nghỉ buổi Cơ sở dữ liệu tuần này|SLOT_SKIP subject=Cơ sở dữ liệu
+02-1007|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|3-5-7 học Marketing 9h30 >> lưu >> nghỉ tết từ 10/2 tới 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-1008|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Toán 8h tối >> lưu >> hoc bu Toan 5/1 7h|SLOT_ONCE subject=Toán date=2027-01-05 time=07:00
+02-1009|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thứ 3 với thứ 6 học Kế toán 10 giờ kém 15 >> lưu >> tuan nay doi Ke toan sang 6 ruoi sang|SLOT_ONCE subject=Kế toán time=06:30
+02-1010|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Triết 9h30 >> lưu >> từ tuần sau đổi hẳn sang 10 giờ kém 15|SLOT_SET subject=Triết time=09:45 from=next
+02-1011|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|2-4-6 học Marketing 10 giờ kém 15 >> lưu >> bỏ môn Marketing khỏi lịch|SLOT_REMOVE subject=Marketing
+02-1012|Nghỉ, học bù, đổi|tự soạn|mở|viết tắt|2-4-6 học Thể dục 11h trưa >> lưu >> hết kỳ r, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-1013|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|2-4-6 học Thể dục 2h chiều >> lưu >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-1014|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|thứ 2 và thứ 5 học Hóa 2h chiều >> lưu >> mai nghỉ >> a nham, ngay kia moi nghi|SLOT_SKIP date=2026-12-18
+02-1015|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca hành chính từ thứ 3 >> mai đổi sang ca gãy với Bình|SHIFT_ONCE date=2026-12-17 shift=ca gãy with=Bình
+02-1016|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca gãy từ thứ 6 >> hai tuan dao ca mot lan|SHIFT_SET every=2w
+02-1017|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca sáng từ thứ 6 >> mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-1018|Ca làm|tự soạn|mở|chuẩn|tuần này mình làm ca hành chính từ chủ nhật >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-1019|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca đêm từ chủ nhật >> nhac minh day truoc ca 45 phut|SHIFT_SET before=45
+02-1020|Ca làm|tự soạn|mở|không dấu|tuần này mình làm ca chiều từ thứ 2 >> Hoa truc thay minh ngay 30|SHIFT_SKIP date=2026-12-30
+02-1021|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Lý thứ 3 với thứ 6 15h >> ok >> đóng học phí Lý 1 củ nghen|EXPENSE_ADD amount=1000000
+02-1022|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Hóa thứ 3 với thứ 6 10 giờ kém 15 >> ok >> mua sách Hóa 50k|EXPENSE_ADD amount=50000
+02-1023|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Triết 2-4-6 10 giờ kém 15 >> ok >> ờ Triết khó quá trời|NONE
+02-1024|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Triết 3-5-7 8h tối >> ok >> ê mai 6 rưỡi sáng nhắc nộp bài Triết|REMINDER_ADD date=2026-12-17 time=06:30
+02-1025|Dễ nhầm|tự soạn|mở|chuẩn|thời khóa biểu: Kế toán 2-4-6 7h >> ok >> 2-4-6 là số nhà của Dũng|NOTE_OR_NONE
+02-1026|Dễ nhầm|tự soạn|mở|thêm từ đệm|thời khóa biểu: Văn thứ 2 và thứ 5 7h >> ok >> ờ điểm Văn được 8 rưỡi|NONE
+02-1027|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Văn 9 giờ tối 2-4-6 >> thêm Toán thứ 3 10 giờ kém 15 nữa|SLOT_ADD subject=Toán day=TU time=09:45
+02-1028|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Tiếng Anh 11h trưa 3-5-7 >> nhắc trước 30 phút nhé|SLOT_SET subject=Tiếng Anh before=30
+02-1029|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Toán 9 giờ tối thứ 2 và thứ 5 >> học tới hết 30/5|SLOT_SET subject=Toán until=2027-05-30
+02-1030|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Tiếng Anh 6 rưỡi sáng thứ 3 với thứ 6 >> kỳ này kết thúc giữa tháng 1|ASK subject=Tiếng Anh
+02-1031|Thêm buổi|tự soạn|mở|thêm từ đệm|lịch học kỳ này: Cơ sở dữ liệu 6 rưỡi sáng thứ 3 với thứ 6 >> ừm phòng đổi sang D401 rồi|SLOT_SET subject=Cơ sở dữ liệu place=D401
+02-1032|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Lập trình Java 10 giờ kém 15 3-5-7 >> à 8h sáng mới đúng|SLOT_SET subject=Lập trình Java time=08:00
+02-1033|Thêm buổi|tự soạn|mở|thêm từ đệm|lịch học kỳ này: Marketing 9h30 thứ 3 với thứ 6 >> cô Mai dạy môn này nhá|SLOT_SET subject=Marketing note=Mai
+02-1034|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Lập trình Java 10 giờ kém 15 2-4-6 >> hai tuần mới học một lần|SLOT_SET subject=Lập trình Java every=2w
+02-1035|Thêm buổi|tự soạn|cất riêng|chuẩn|thứ 3 với thứ 6 học Lập trình Java 8h sáng phòng hội trường lớn >> tuần chẵn thôi|SLOT_SET subject=Lập trình Java week=even
+02-1036|Thêm buổi|tự soạn|mở|thêm từ đệm|thứ 2 và thứ 5 học Cơ sở dữ liệu 8h tối phòng hội trường lớn >> ờ thêm luôn môn Kế toán cùng giờ đó hôm thứ 3|SLOT_ADD subject=Kế toán day=TU time=20:00
+02-1037|Thêm buổi|tự soạn|mở|chuẩn|thứ 2 và thứ 5 học Lập trình Java 15h phòng A2 >> Triết thì thứ 4, Hóa thì thứ 2, đều 2h chiều|SLOT_ADD subject=Triết,Hóa time=14:00
+02-1038|Thêm buổi|tự soạn|cất riêng|chuẩn|thứ 2 và thứ 5 học Marketing 10 giờ kém 15 phòng sân sau >> lưu đi|SLOT_SAVE subject=Marketing
+02-1039|Thêm buổi|tự soạn|mở|không dấu|3-5-7 học Triết 2h chiều phòng phòng máy 3 >> khoan, chua chac, dung luu|NONE
+02-1040|Thêm buổi|tự soạn|cất riêng|không dấu|2-4-6 học Toán 9 giờ tối phòng sân sau >> hoc online nen khoi can phong|SLOT_SET subject=Toán place=online
+02-1041|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Tiếng Anh thứ 3 với thứ 6 9h30; Triết thứ 6 11h trưa >> đúng rồi >> mai học gì|SLOT_QUERY date=2026-12-17
+02-1042|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Triết 3-5-7 6 rưỡi sáng; Lập trình Java thứ 5 9h30 >> đúng rồi >> mai có tiết không|SLOT_QUERY date=2026-12-17
+02-1043|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích 2-4-6 8h tối; Lập trình Java thứ 7 5h chiều >> đúng rồi >> chủ nhật mấy giờ vào học|SLOT_QUERY day=SU
+02-1044|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Kế toán thứ 2 và thứ 5 10 giờ kém 15; Hóa thứ 3 11h trưa >> đúng rồi >> tuần này còn mấy buổi Kế toán|SLOT_QUERY subject=Kế toán
+02-1045|Hỏi lịch học|tự soạn|mở|không dấu|thời khóa biểu: Kế toán 2-4-6 15h; Toán thứ 7 2h chiều >> đúng rồi >> hom nao hoc Toan|SLOT_QUERY subject=Toán
+02-1046|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Văn thứ 2 và thứ 5 8h tối; Lý thứ 3 2h chiều >> đúng rồi >> cho xem cả thời khóa biểu|SLOT_LIST
+02-1047|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Giải tích thứ 2 và thứ 5 8h sáng; Marketing chủ nhật 9h30 >> đúng rồi >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-1048|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Lý 3-5-7 19h45; Tiếng Anh thứ 2 9h30 >> đúng rồi >> mai học gì >> thế còn ngày kia|SLOT_QUERY date=2026-12-18
+02-1049|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Triết 3-5-7 6 rưỡi sáng; Lập trình Java thứ 5 9 giờ tối >> đúng rồi >> mai học gì >> phòng nào|SLOT_QUERY field=place
+02-1050|Hỏi lịch học|tự soạn|cất riêng|không dấu|thời khóa biểu: Thể dục thứ 2 và thứ 5 19h45; Lý thứ 3 11h trưa >> đúng rồi >> buoi The duc gan nhat la khi nao|SLOT_QUERY subject=Thể dục
+02-1051|Hỏi lịch học|tự soạn|mở|chuẩn|thời khóa biểu: Triết 2-4-6 10 giờ kém 15; Tiếng Anh thứ 7 5h chiều >> đúng rồi >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-1052|Hỏi lịch học|tự soạn|cất riêng|chuẩn|thời khóa biểu: Lập trình Java thứ 2 và thứ 5 5h chiều; Giải tích thứ 4 9 giờ tối >> đúng rồi >> thứ 4 rảnh lúc nào|SLOT_QUERY free=true day=WE
+02-1053|Nghỉ, học bù, đổi|tự soạn|cất riêng|chuẩn|môn Lý 9h30 thứ 3 với thứ 6 >> ừ lưu đi >> mai thầy cho nghỉ|SLOT_SKIP date=2026-12-17
+02-1054|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Lập trình Java 2h chiều thứ 2 và thứ 5 >> ừ lưu đi >> nghỉ buổi Lập trình Java tuần này|SLOT_SKIP subject=Lập trình Java
+02-1055|Nghỉ, học bù, đổi|tự soạn|cất riêng|không dấu|môn Lập trình Java 5h chiều 3-5-7 >> ừ lưu đi >> nghi tet tu 10/2 toi 21/2|SLOT_SKIP from=2027-02-10 to=2027-02-21
+02-1056|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Lý 8h sáng thứ 2 và thứ 5 >> ừ lưu đi >> hoc bu Ly chu nhat 11h trua|SLOT_ONCE subject=Lý date=2026-12-20 time=11:00
+02-1057|Nghỉ, học bù, đổi|tự soạn|mở|thêm từ đệm|môn Kế toán 10 giờ kém 15 2-4-6 >> ừ lưu đi >> tuần này dời Kế toán sang 11h trưa nhe|SLOT_ONCE subject=Kế toán time=11:00
+02-1058|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Lý 8h sáng 3-5-7 >> ừ lưu đi >> từ tuần sau đổi hẳn sang 7h|SLOT_SET subject=Lý time=07:00 from=next
+02-1059|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Marketing 15h 2-4-6 >> ừ lưu đi >> bỏ môn Marketing khỏi lịch|SLOT_REMOVE subject=Marketing
+02-1060|Nghỉ, học bù, đổi|tự soạn|mở|viết tắt|môn Văn 15h thứ 2 và thứ 5 >> ừ lưu đi >> hết kỳ r, xóa hết thời khóa biểu|ASK action=SLOT_CLEAR
+02-1061|Nghỉ, học bù, đổi|tự soạn|mở|chuẩn|môn Hóa 10 giờ kém 15 thứ 3 với thứ 6 >> ừ lưu đi >> thôi buổi đó vẫn học|SLOT_UNSKIP
+02-1062|Nghỉ, học bù, đổi|tự soạn|mở|không dấu|môn Triết 9 giờ tối thứ 2 và thứ 5 >> ừ lưu đi >> mai nghi >> à nhầm, ngày kia mới nghỉ|SLOT_SKIP date=2026-12-18
+02-1063|Ca làm|tự soạn|mở|viết tắt|lịch làm: ca hành chính 15h, nghỉ thứ 5 >> mai đổi sang ca đêm vs Hoa|SHIFT_ONCE date=2026-12-17 shift=ca đêm with=Hoa
+02-1064|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca chiều 8h sáng, nghỉ thứ 3 >> hai tuần đảo ca một lần|SHIFT_SET every=2w
+02-1065|Ca làm|tự soạn|mở|thêm từ đệm|lịch làm: ca sáng 15h, nghỉ thứ 3 >> bot ơi mai mình ca gì|SHIFT_QUERY date=2026-12-17
+02-1066|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca đêm 11h trưa, nghỉ thứ 3 >> cuối tuần có phải trực không|SHIFT_QUERY week=weekend
+02-1067|Ca làm|tự soạn|mở|chuẩn|lịch làm: ca gãy 8h tối, nghỉ thứ 5 >> nhắc mình dậy trước ca 10 phút|SHIFT_SET before=10
+02-1068|Ca làm|tự soạn|mở|không dấu|lịch làm: ca hành chính 10 giờ kém 15, nghỉ thứ 4 >> Dung truc thay minh thu 2 tuan sau|SHIFT_SKIP date=2026-12-21
+02-1069|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Tiếng Anh 8h tối >> lưu >> đóng học phí Tiếng Anh 1 củ|EXPENSE_ADD amount=1000000
+02-1070|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Tiếng Anh 9h30 >> lưu >> mua sách Tiếng Anh 35k|EXPENSE_ADD amount=35000
+02-1071|Dễ nhầm|tự soạn|mở|chuẩn|thứ 3 với thứ 6 học Toán 10 giờ kém 15 >> lưu >> Toán khó quá trời|NONE
+02-1072|Dễ nhầm|tự soạn|mở|chuẩn|3-5-7 học Tiếng Anh 15h >> lưu >> mai 8h sáng nhắc nộp bài Tiếng Anh|REMINDER_ADD date=2026-12-17 time=08:00
+02-1073|Dễ nhầm|tự soạn|mở|thêm từ đệm|2-4-6 học Thể dục 9h30 >> lưu >> 2-4-6 là số nhà của Khoa nhe|NOTE_OR_NONE
+02-1074|Dễ nhầm|tự soạn|mở|chuẩn|2-4-6 học Tiếng Anh 8h sáng >> lưu >> điểm Tiếng Anh được 8 rưỡi|NONE
+02-1075|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Giải tích thứ 2 và thứ 5 lúc 7h ở D401 >> thêm Tiếng Anh thứ 5 2h chiều nữa|SLOT_ADD subject=Tiếng Anh day=TH time=14:00
+02-1076|Thêm buổi|tự soạn|mở|thêm từ đệm|mình có lớp Kế toán thứ 3 với thứ 6 lúc 6 rưỡi sáng ở hội trường lớn >> ờ nhắc trước 10 phút nhé|SLOT_SET subject=Kế toán before=10
+02-1077|Thêm buổi|tự soạn|cất riêng|chuẩn|mình có lớp Văn 2-4-6 lúc 6 rưỡi sáng ở sân sau >> học tới hết 30/5|SLOT_SET subject=Văn until=2027-05-30
+02-1078|Thêm buổi|tự soạn|mở|viết tắt|mình có lớp Thể dục thứ 3 với thứ 6 lúc 15h ở sân sau >> kỳ này kết thúc giữa thg 1|ASK subject=Thể dục
+02-1079|Thêm buổi|tự soạn|mở|không dấu|mình có lớp Lập trình Java 3-5-7 lúc 8h tối ở phòng máy 3 >> phong doi sang hoi truong lon roi|SLOT_SET subject=Lập trình Java place=hội trường lớn
+02-1080|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Văn 2-4-6 lúc 11h trưa ở A2 >> à 9h30 mới đúng|SLOT_SET subject=Văn time=09:30
+02-1081|Thêm buổi|tự soạn|mở|chuẩn|mình có lớp Thể dục 2-4-6 lúc 10 giờ kém 15 ở A2 >> cô Dũng dạy môn này|SLOT_SET subject=Thể dục note=Dũng
+02-1082|Thêm buổi|tự soạn|cất riêng|không dấu|mình có lớp Thể dục thứ 2 và thứ 5 lúc 11h trưa ở A2 >> hai tuan moi hoc mot lan|SLOT_SET subject=Thể dục every=2w
+02-1083|Thêm buổi|tự soạn|cất riêng|chuẩn|lịch học kỳ này: Kế toán 8h tối thứ 3 với thứ 6 >> tuần chẵn thôi|SLOT_SET subject=Kế toán week=even
+02-1084|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Thể dục 7h thứ 3 với thứ 6 >> thêm luôn môn Lý cùng giờ đó hôm chủ nhật|SLOT_ADD subject=Lý day=SU time=07:00
+02-1085|Thêm buổi|tự soạn|mở|chuẩn|lịch học kỳ này: Hóa 9h30 2-4-6 >> Marketing thì thứ 2, Văn thì thứ 4, đều 19h45|SLOT_ADD subject=Marketing,Văn time=19:45
+02-1086|Thêm buổi|tự soạn|cất riêng|không dấu|lịch học kỳ này: Giải tích 19h45 thứ 2 và thứ 5 >> luu di|SLOT_SAVE subject=Giải tích
+02-1087|Thêm buổi|tự soạn|mở|không dấu|lịch học kỳ này: Văn 8h sáng 2-4-6 >> khoan, chua chac, dung luu|NONE
+02-1088|Thêm buổi|tự soạn|cất riêng|không dấu|lịch học kỳ này: Tiếng Anh 9h30 thứ 2 và thứ 5 >> hoc online nen khoi can phong|SLOT_SET subject=Tiếng Anh place=online
+02-1089|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Marketing 15h thứ 3 với thứ 6, Thể dục 6 rưỡi sáng thứ 6 >> ok lưu hết >> ờ mai học gì|SLOT_QUERY date=2026-12-17
+02-1090|Hỏi lịch học|tự soạn|mở|thêm từ đệm|lịch học: Marketing 7h thứ 3 với thứ 6, Thể dục 8h sáng thứ 6 >> ok lưu hết >> ừm mai có tiết không|SLOT_QUERY date=2026-12-17
+02-1091|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Lý 6 rưỡi sáng thứ 3 với thứ 6, Kế toán 8h sáng thứ 7 >> ok lưu hết >> thứ 5 mấy giờ vào học|SLOT_QUERY day=TH
+02-1092|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Triết 11h trưa 3-5-7, Thể dục 6 rưỡi sáng chủ nhật >> ok lưu hết >> tuần này còn mấy buổi Triết|SLOT_QUERY subject=Triết
+02-1093|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Lập trình Java 10 giờ kém 15 thứ 2 và thứ 5, Triết 9 giờ tối thứ 7 >> ok lưu hết >> hôm nào học Triết|SLOT_QUERY subject=Triết
+02-1094|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Hóa 9h30 2-4-6, Marketing 11h trưa chủ nhật >> ok lưu hết >> cho xem cả thời khóa biểu|SLOT_LIST
+02-1095|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Lý 8h tối thứ 2 và thứ 5, Hóa 11h trưa thứ 3 >> ok lưu hết >> hôm nay được nghỉ à|SLOT_QUERY date=2026-12-16
+02-1096|Hỏi lịch học|tự soạn|mở|không dấu|lịch học: Văn 2h chiều thứ 3 với thứ 6, Thể dục 11h trưa thứ 6 >> ok lưu hết >> mai học gì >> the con ngay kia|SLOT_QUERY date=2026-12-18
+02-1097|Hỏi lịch học|tự soạn|cất riêng|không dấu|lịch học: Văn 2h chiều 3-5-7, Tiếng Anh 7h thứ 5 >> ok lưu hết >> mai học gì >> phong nao|SLOT_QUERY field=place
+02-1098|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Toán 5h chiều 3-5-7, Hóa 15h thứ 5 >> ok lưu hết >> buổi Toán gần nhất là khi nào|SLOT_QUERY subject=Toán
+02-1099|Hỏi lịch học|tự soạn|mở|chuẩn|lịch học: Lý 8h sáng 3-5-7, Cơ sở dữ liệu 5h chiều thứ 7 >> ok lưu hết >> tuần sau học những môn gì|SLOT_QUERY week=next
+02-1100|Hỏi lịch học|tự soạn|cất riêng|chuẩn|lịch học: Toán 8h sáng 2-4-6, Marketing 6 rưỡi sáng thứ 6 >> ok lưu hết >> thứ 6 rảnh lúc nào|SLOT_QUERY free=true day=FR

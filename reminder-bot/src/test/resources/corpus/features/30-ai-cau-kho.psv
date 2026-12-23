@@ -1,0 +1,1102 @@
+# 30 · AI cho câu khó. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+30-0001|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> tôi cần một giấc ngủ ngắn|NONE
+30-0002|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> barrow alaska có trên mức đóng băng trong suốt cả năm không|NONE
+30-0003|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|mệt ghê, mới về tới nhà >> bạn có một chuyện đùa không|NONE
+30-0004|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> quang lộ L vật lý là gì|NONE
+30-0005|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> sự sống|NONE
+30-0006|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> tìm kiếm vị trí của anh ấy|NONE
+30-0007|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|nãy đi với ông anh có việc xíu >> làm cho tôi cười tôi muốn nghe một câu truyện cười|NONE
+30-0008|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> recipient bank account payoneer là gì|NONE
+30-0009|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> mát xa lưng cho tôi|NONE
+30-0010|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|mệt ghê, mới về tới nhà >> có bao nhiêu người sống ở hàn quốc|NONE
+30-0011|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> kể cho tôi nghe một câu chuyện cười về bác sĩ tốt|NONE
+30-0012|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với ông anh có việc xíu >> các cách marketing cho doanh nghiệp coccon hiệu quả|NONE
+30-0013|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> tôi ăn bữa sáng lúc tám giờ|NONE
+30-0014|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|nãy đi với đứa bạn có việc xíu >> quốc gia nào có dân số đông nhất|NONE
+30-0015|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> kể cho tôi một câu chuyện cười về luật sư|NONE
+30-0016|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> cách đăng kí up work|NONE
+30-0017|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tại sao mọi người thích chỉ trích người khác trong khi hiếm khi tự phê bình|NONE
+30-0018|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> hồ chí minh là ai|NONE
+30-0019|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với thằng em có việc xíu >> nói điều gì đó vui nhộn|NONE
+30-0020|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với đứa bạn có việc xíu >> làm sao để tạo khối trong unity|NONE
+30-0021|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với ông anh có việc xíu >> bạn đến từ nước nào|NONE
+30-0022|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|để kể bot nghe >> tổng thống đầu tiên của hoa kỳ là ai|NONE
+30-0023|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> kể cho tôi nghe một câu chuyện cười về con gà|NONE
+30-0024|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> hạt gamma là gì?|NONE
+30-0025|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> trong vấn đề này bằng tiền tệ|NONE
+30-0026|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> kỷ lục thế giới về mái tóc dài nhất là bao nhiêu|NONE
+30-0027|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> bạn biết một truyện cười ngốc nghếch nào không|NONE
+30-0028|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> poster mỹ phẩm thu hút bao nhiêu khách hàng|NONE
+30-0029|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tôi có hạn chót vào thứ ba|NONE
+30-0030|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> kể cho tôi mọi thứ về ngô bảo châu|NONE
+30-0031|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> bạn có thể kể cho tôi cái gì đó buồn cười không|NONE
+30-0032|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> chiết xuất collagen như thế nào|NONE
+30-0033|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với đứa bạn có việc xíu >> về thực tế trên thế giới|NONE
+30-0034|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với bà chị có việc xíu >> sông nào lớn nhất việt nam|NONE
+30-0035|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với ông anh có việc xíu >> kể cho tôi nghe điều gì đó hài hước|NONE
+30-0036|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> bạn đang nhầm “” với "" trong code|NONE
+30-0037|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|để kể bot nghe >> tôi mệt|NONE
+30-0038|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với đứa bạn có việc xíu >> mỹ tâm đã thắng giải gì tối qua|NONE
+30-0039|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> kể truyện cười|NONE
+30-0040|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> quy hoạch động là gì|NONE
+30-0041|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tôi muốn của tôi cung cấp mọi quốc gia dnâ tộc và sở thích|NONE
+30-0042|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> arizona ở múi giờ nào|NONE
+30-0043|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> tìm câu chuyện quả cam và quả chuối|NONE
+30-0044|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với ông anh có việc xíu >> hãy vẽ cho nhà 3 tầng 1 sân thượng|NONE
+30-0045|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|hôm nay lu bu quá trời >> ban đêm|NONE
+30-0046|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với ông anh có việc xíu >> những vùng đất falklands ở nam mỹ có phải không|NONE
+30-0047|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|nãy đi với thằng em có việc xíu >> trò đùa hay nhất của bạn là gì|NONE
+30-0048|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> thông tin của bạn được cập nhật đến thời gian nào|NONE
+30-0049|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> này vũ tôi đã gặp vợ tương lai của mình hôm nay vui lòng sắp xếp một cuộc hẹn vào thứ sáu tới|NONE
+30-0050|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|nãy đi với ông anh có việc xíu >> vị trí địa lý đan mạch|NONE
+30-0051|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> tôi cần một truyện cười vui nhộn để kể cho mai|NONE
+30-0052|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> Hãy giải thích chi tiết cho tôi về mạng thần kinh truy hồi RNN|NONE
+30-0053|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> chào ngày hôm nay của bạn thế nào|NONE
+30-0054|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> tính toán định luật ohm dựa trên những giá trị của nó|NONE
+30-0055|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> kể cho tôi nghe một câu chuyện cười về những con chó|NONE
+30-0056|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Noise accumulation là gì trong thống kê?|NONE
+30-0057|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> hôm nay đường đi làm của tôi khó khăn|NONE
+30-0058|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> nói cho tôi biết về mỹ tâm|NONE
+30-0059|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> một linh mục bước vào quán bar|NONE
+30-0060|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> Bạn dùng gpt 3 hay gpt 3.5|NONE
+30-0061|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> nói cho tôi một câu đố ngẫu nhiên|NONE
+30-0062|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|mệt ghê, mới về tới nhà >> công viên yellowstone có phải công viên lớn nhất|NONE
+30-0063|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> kể chuyện hài đi|NONE
+30-0064|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Thông số xe Vinfast lux SA 2.0 bản base như thế nào|NONE
+30-0065|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> cho tôi xem bản đồ những nơi con mèo đã đến trong tuần này|NONE
+30-0066|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với thằng em có việc xíu >> một cái vợt cầu lông giá bao nhiêu|NONE
+30-0067|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> khiến cho tôi cười với một truyện cười hay|NONE
+30-0068|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> bạn chạy chậm thế|NONE
+30-0069|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với thằng em có việc xíu >> hôm nay trời xấu sẽ mưa cả ngày|NONE
+30-0070|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|để kể bot nghe >> ngọn núi cao nhất ở mỹ là gì|NONE
+30-0071|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> tôi muốn nghe chuyện cười|NONE
+30-0072|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Phân tích chiến lược phân phối iphone 14 ở Trung Quốc|NONE
+30-0073|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> làm thế nào sẽ giúp cuộc họp này|NONE
+30-0074|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|nãy đi với thằng em có việc xíu >> tùy thuộc vào vai trò mà bạn đảm nhận điều này sẽ ảnh hưởng đến câu trả lời của bạn|NONE
+30-0075|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> bạn có bất kỳ biết trò đùa nào không|NONE
+30-0076|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Làm sao để hết sợ vợ|NONE
+30-0077|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|mệt ghê, mới về tới nhà >> tôi cần phải chú tâm hơn vũ ơi tôi không thể tập trung vào một công việc gì|NONE
+30-0078|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> bạn biết gì về nguyễn bảo châu|NONE
+30-0079|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với đứa bạn có việc xíu >> trò đùa mới nhất là gì|NONE
+30-0080|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> cách vẽ biểu đồ có 4 yếu tố khác nhau|NONE
+30-0081|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> bạn có sở hữu một con chó không nếu bạn có thể|NONE
+30-0082|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> kim kardashian có tham dự paris fashion shows năm nay không|NONE
+30-0083|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|nãy đi với bà chị có việc xíu >> hãy kể cho tôi một truyện cười tục tĩu|NONE
+30-0084|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Giải thích tại sao Ngân hàng Nhà nước Việt Nam là ngân hàng của các ngân hàng?|NONE
+30-0085|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tiệc trên bãi biển|NONE
+30-0086|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|nãy đi với bà chị có việc xíu >> có bao nhiêu đại dương|NONE
+30-0087|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|mệt ghê, mới về tới nhà >> kể cho tôi một câu chuyện cười|NONE
+30-0088|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> Care of (C/O) trên vận đơn có nghĩa là gì?|NONE
+30-0089|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|nãy đi với bà chị có việc xíu >> quá cá nhân|NONE
+30-0090|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> tổng sản phẩm quốc nội của mỹ là bao nhiêu|NONE
+30-0091|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|hôm nay lu bu quá trời >> đâu là câu truyện cười hay nhất hôm nay|NONE
+30-0092|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> It is very hot in hanoi in march. Hãy đặt câu hỏi bằng tiếng anh hỏi về very hot|NONE
+30-0093|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> giải trí|NONE
+30-0094|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> giải thích mỹ tâm|NONE
+30-0095|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> hãy nói gì đó hài hước|NONE
+30-0096|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|nãy đi với ông anh có việc xíu >> bạn có thể thêm 5 ví dụ nữa không|NONE
+30-0097|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tại sao phụ nữ lại bí ẩn vậy|NONE
+30-0098|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> sông nile dài bao nhiêu|NONE
+30-0099|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> chia sẻ cho tôi một câu truyện cười|NONE
+30-0100|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|hôm nay lu bu quá trời >> giải bài toán trên nhưng hãy sử dụng cách giải hệ phương trình và dùng phương pháp thế|NONE
+30-0101|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> bạn có đang tận hưởng một ngày của mình không|NONE
+30-0102|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> ngày sinh của mai ngọc|NONE
+30-0103|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> cho tôi một câu đùa|NONE
+30-0104|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Anh chị hãy chứng minh: Hoạt động ngân hàng là một hoạt động chứa đựng nhiều rủi ro|NONE
+30-0105|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> này what sapp|NONE
+30-0106|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> sinh nhật của hồ ngọc hà ngày nào|NONE
+30-0107|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> tôi muốn nghe một truyện cười về động vật|NONE
+30-0108|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Không phận bao trùm lên vùng đặc quyền kinh tế là không phận quốc gia. Đúng hay sai? Vì sao?|NONE
+30-0109|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|hôm nay lu bu quá trời >> ghi lại những gì đã xảy ra hôm nay|NONE
+30-0110|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> ngày dài nhất trong năm là ngày nào|NONE
+30-0111|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|hôm nay lu bu quá trời >> kể những điều vui nhộn|NONE
+30-0112|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> Incidental endogeneity nghĩa tiếng việt là gì trong thống kê|NONE
+30-0113|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> tôi có thể đào vàng trên đất công không|NONE
+30-0114|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|để kể bot nghe >> châu âu có bao nhiêu con sông|NONE
+30-0115|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> mở truyện cười|NONE
+30-0116|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với ông anh có việc xíu >> 1 nanogiang là bao nhiêu giây|NONE
+30-0117|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> nhắc nhở tôi khi những bộ phim marvel cụ thể được phát hành|NONE
+30-0118|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|nãy đi với ông anh có việc xíu >> kể cho tôi nghe về núi phú sĩ|NONE
+30-0119|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> kể tôi nghe chuyện cười|NONE
+30-0120|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> Bạn hiểu tiếng việt hk|NONE
+30-0121|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|hôm nay lu bu quá trời >> có những phần nhất định trong ngày của tôi mà tôi mệt mỏi|NONE
+30-0122|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> cỡ áo ngực của bảo anh là bao nhiêu|NONE
+30-0123|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với đứa bạn có việc xíu >> truyện cười|NONE
+30-0124|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với bà chị có việc xíu >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chứng giữa vật chất và ý thức|NONE
+30-0125|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> cách anh ấy làm việc hoàn hảo|NONE
+30-0126|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> ba sáu năm hồ chí minh|NONE
+30-0127|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> này bạn có nghe thấy câu truyện cười nào gần đây không|NONE
+30-0128|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Hãy giúp tôi xây dựng bài tập chiến thuật chạy chỗ không bóng cho một đội bóng đá sân 7 người|NONE
+30-0129|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> bạn là cái gì|NONE
+30-0130|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với ông anh có việc xíu >> hồ ngọc hà cao như thế nào|NONE
+30-0131|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với thằng em có việc xíu >> tôi cần một truyện cười hay|NONE
+30-0132|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Ok. TÔi sẽ giúp bạn hiểu rõ hơn về HAAN GROUP nhé.|NONE
+30-0133|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> thép đucợ làm ra như thế nào|NONE
+30-0134|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với thằng em có việc xíu >> biển đen có thật không|NONE
+30-0135|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với đứa bạn có việc xíu >> tôi cần tìm một truyện cười vui nhộn phù hợp với trẻ em|NONE
+30-0136|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> Không phận bao trùm lên vùng đặc quyền kinh tế là không phận quốc tế. Đúng hay sai? Vì sao?|NONE
+30-0137|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> thu băng|NONE
+30-0138|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> ll cool j. có còn rap không|NONE
+30-0139|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> olly tôi cần một câu chuyện cười hài hước để nói với mai|NONE
+30-0140|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|nãy đi với cô hàng xóm có việc xíu >> bạn tên là gì|NONE
+30-0141|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với ông anh có việc xíu >> tôi đang có tâm trạng xấu hãy kể cho tôi nghe một câu chuyện cười|NONE
+30-0142|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|mệt ghê, mới về tới nhà >> tải duolingo|NONE
+30-0143|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> tập phim hài nổi tiếng nào của hoài linh về chim|NONE
+30-0144|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với ông anh có việc xíu >> second order được áp dụng vào bài này như thế nào?|NONE
+30-0145|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> vui lòng cho tôi biết làm thế nào để con gái tôi được tám điểm môn toán|NONE
+30-0146|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> khi nòa là sinh nhật hạnh|NONE
+30-0147|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với đứa bạn có việc xíu >> cứ nói tôi nghe|NONE
+30-0148|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Làm thế nào để một chương trình cấu hình format 0x47504a4d cho một dev/video của v4l2 loopback|NONE
+30-0149|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> liệu nhiều gỗ có thể khiến con chim gõ kiến gõ nếu con chim gõ kiến có thể gõ gỗ|NONE
+30-0150|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> tôi muốn nếu nó sẽ thông minh và thông minh theo cách nó sẽ quen thuộc với tôi và nhận ra cách tôi thích thì kết quả sẽ như thế nào|NONE
+30-0151|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> thật là một truyện cười vui nhộn|NONE
+30-0152|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Tôi vẫn cảm thấy chưa đủ, hãy gợi ý cho tôi một vài bài hát tiếng việt nhẹ nhàng đi|NONE
+30-0153|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> bạn thích màu gì nhất|NONE
+30-0154|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> khi nào là ngày valentine|NONE
+30-0155|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> kể cho tôi nghe một vài câu chuyện vui nhộn để cười|NONE
+30-0156|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> xin chào GPT, chúc bạn một ngày tốt lành|NONE
+30-0157|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> bạn có cảm xúc không|NONE
+30-0158|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> bích phương bao nhiêu tuổi|NONE
+30-0159|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> truyện cười hôm nay|NONE
+30-0160|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Làm thế nào để full scene unity 3d|NONE
+30-0161|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> tôi muốn nó có thể biết nếu có thứ gì đó đang bắt đầu cháy và tắt bếp lò nướng hoặc lò vi sóng|NONE
+30-0162|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> alexa cho tôi biết từ khóa về hồ ngọc hà|NONE
+30-0163|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|mệt ghê, mới về tới nhà >> làm tôi vui lên|NONE
+30-0164|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> hãy gợi ý cho tui vài việc cụ thể có thể làm trong CLB|NONE
+30-0165|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với bà chị có việc xíu >> tôi nên đưa vợ tôi đi ăn tối ở đâu|NONE
+30-0166|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> chơi bóng rỗ cảm thấy như thế nào|NONE
+30-0167|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với ông anh có việc xíu >> bạn có nghe bất kỳ truyện cười hay nào gần đây không|NONE
+30-0168|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với ông anh có việc xíu >> luật có phải văn bản pháp luật do lưỡng viện của quốc hội ban hành không|NONE
+30-0169|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|mệt ghê, mới về tới nhà >> ngày hôm nay của bạn thế nào|NONE
+30-0170|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> làm ơn cho tôi biết có bao nhiêu ngày trong một năm nhuận|NONE
+30-0171|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> kể cho tôi nghe một câu chuyện cười về chim|NONE
+30-0172|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> vt là gì?|NONE
+30-0173|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> bạn nghĩ tôi trông ra sao|NONE
+30-0174|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> khi nào là sinh nhật linh|NONE
+30-0175|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> bạn biết một chuyện đùa ngốc nghếch không|NONE
+30-0176|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> overfitting trong thống kê là gì?|NONE
+30-0177|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> mục đích của cuộc sống là gì|NONE
+30-0178|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> thủ đô của đan mạch là gì|NONE
+30-0179|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> kể một truyện cười|NONE
+30-0180|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> nêu chi tiết về các bước thực hiện trong phương pháp tổng hợp collagen từ da động vật|NONE
+30-0181|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> tôi đốt cháy bao nhiêu calo với năm mươi phút tập yoga|NONE
+30-0182|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với bà chị có việc xíu >> tăng thanh hà là ai|NONE
+30-0183|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|mệt ghê, mới về tới nhà >> tôi muốn nghe một câu chuyện cười|NONE
+30-0184|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|mệt ghê, mới về tới nhà >> gọi biến a thế nào|NONE
+30-0185|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> giờ nào là tốt nhất để mua sắm tại aeon mall để tránh đông người|NONE
+30-0186|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> sinh nhật của nguyễn thùy linh|NONE
+30-0187|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> câu truyện cười hay nhất trong ngày|NONE
+30-0188|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|để kể bot nghe >> quan đệ ngũ tuần tranh là ai|NONE
+30-0189|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> sản phẩm bán chạy nhất trong danh mục thể thao ở amazon trong ba ngày gần đây là gì|NONE
+30-0190|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> nguyễn phú trọng có bất kỳ mối quan hệ nào với nước nga không|NONE
+30-0191|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> tìm truyện cười trên web|NONE
+30-0192|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> Thái dương tại Tỵ nghĩa là gì?|NONE
+30-0193|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tôi đang tự hỏi bạn trông như thế nào|NONE
+30-0194|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|nãy đi với thằng em có việc xíu >> cho tôi biết trấn thành bao nhiêu tuổi|NONE
+30-0195|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|nãy đi với bà chị có việc xíu >> làm cho tôi vui vẻ|NONE
+30-0196|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> nghề tôi chọn là điều dưỡng chi phí bao nhiêu|NONE
+30-0197|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> hôm nay tôi cảm thấy rất áp lực|NONE
+30-0198|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> cho tôi biết khi nào trận động đất lớn tiếp theo sẽ xảy ra ở california|NONE
+30-0199|Câu vòng vo nhưng rõ ý|massive:general_joke|cất riêng|câu thật|để kể bot nghe >> kể chuyện cười cho tôi nghe|NONE
+30-0200|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|để kể bot nghe >> Anh chị hãy nêu những điểm khác biệt cơ bản của quan hệ ngoại giao với quan hệ lãnh sự|NONE
+30-0201|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> tôi có thể kể cho bạn nghe về ngày của tôi được không|NONE
+30-0202|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> ở châu âu có bao nhiêu dòng sông|NONE
+30-0203|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> alexa kể cho tôi một câu chuyện cười|NONE
+30-0204|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> tôi chưa hiểu lắm hãy lấy ví dụ|NONE
+30-0205|Câu vòng vo nhưng rõ ý|massive:general_quirky|cất riêng|câu thật|mệt ghê, mới về tới nhà >> tính toán chi phí của các nhà cung cấp cáp và internet trong khu vực của tôi nơi tôi có thể tiết kiệm nhất|NONE
+30-0206|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|nãy đi với đứa bạn có việc xíu >> nơi này là đâu|NONE
+30-0207|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> bạn có biết bất kỳ truyện cười hay nào không|NONE
+30-0208|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> Cách sử dụng yến sào trong chế độ ăn uống hàng ngày|NONE
+30-0209|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> bạn có thể đảm bảo rằng bạn có thể chọn số trúng xổ số không|NONE
+30-0210|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> sinh nhật của angelina jolie là ngày nào|NONE
+30-0211|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> hãy làm tôi cười|NONE
+30-0212|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|hôm nay lu bu quá trời >> Phân tích và nêu rõ bối cảnh quốc tế của sự quá độ lên chủ nghĩa xã hội ở nước ta?|NONE
+30-0213|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với ông anh có việc xíu >> vũ bạn mơ về cái gì|NONE
+30-0214|Câu vòng vo nhưng rõ ý|massive:qa_factoid|cất riêng|câu thật|để kể bot nghe >> tìm kiếm sở thích của anh ấy|NONE
+30-0215|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|nãy đi với cô hàng xóm có việc xíu >> chcọ cười tôi đi|NONE
+30-0216|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> Bạn lấy nguồn ở đâu đấy, sai hết rồi|NONE
+30-0217|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> tại sao mọi người thích phim|NONE
+30-0218|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|để kể bot nghe >> khu vực nào có ít nhất một nghìn dặm sa mạc rộng mở|NONE
+30-0219|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> hãy cho tôi nghe một truyện cười|NONE
+30-0220|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|hôm nay lu bu quá trời >> cách thức hoạt động mô hình b2c đối với website thương mại điện tử về thủ công mỹ nghệ gốm sứ|NONE
+30-0221|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với bà chị có việc xíu >> tôi muốn biết thêm về các buổi hòa nhạc sắp tới|NONE
+30-0222|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> ai là nghệ sĩ guitar vĩ đại nhất mọi thời đại|NONE
+30-0223|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> cho tôi xem một truyện cười vui nhộn|NONE
+30-0224|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|cất riêng|câu thật|mệt ghê, mới về tới nhà >> làm thế nào để biết khi nào phân loại CTH và CTSH|NONE
+30-0225|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> lạm phát là gì và giải thích mối quan hệ của nó với nền kinh tế|NONE
+30-0226|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> cho tôi biết công thức tính chu vi hình chữ nhật là gì|NONE
+30-0227|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> hãy kể tôi nghe một câu chuyện mà tôi sẽ thấy buồn cười|NONE
+30-0228|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với thằng em có việc xíu >> tôi không thể xem được hình. Hãy giúp tôi mô tả lại|NONE
+30-0229|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|nãy đi với đứa bạn có việc xíu >> nhà hàng|NONE
+30-0230|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> dãy núi cao nhất thế giới là gì|NONE
+30-0231|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> gần đây bạn có nghe thấy câu chuyện vui nhộn nào không|NONE
+30-0232|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> có phải là phương pháp này không Judgemental sampling?|NONE
+30-0233|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> chỉ tôi cách khởi động trước khi chạy|NONE
+30-0234|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> khi nào tới sinh nhật linh|NONE
+30-0235|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> một trò đùa vui nhộn về xe hơi là gì|NONE
+30-0236|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> discriminative power là gì trong tiếng việt|NONE
+30-0237|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|mệt ghê, mới về tới nhà >> chỉ đánh thức tôi sau khi mặt trời mọc vào chủ nhật|NONE
+30-0238|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> rockies nằm ở đâu|NONE
+30-0239|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|mệt ghê, mới về tới nhà >> còn truyện cười này thì sao|NONE
+30-0240|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|mệt ghê, mới về tới nhà >> các bước của “Khảo sát và phân tích” trong quá trình phát triển phần mềm|NONE
+30-0241|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> khi nào con người đạt đến sự kỳ dị|NONE
+30-0242|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> san hô làm từ gì|NONE
+30-0243|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|để kể bot nghe >> có bất kỳ truyện cười vui nào không|NONE
+30-0244|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|nãy đi với đứa bạn có việc xíu >> ‘cv::xfeatures2d::SURF::create’ còn cách nào khác không tôi sử dụng python 11|NONE
+30-0245|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|để kể bot nghe >> bạn sử dụng loại hệ thống học tập nào|NONE
+30-0246|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|hôm nay lu bu quá trời >> thủ tướng của ấn độ là ai|NONE
+30-0247|Câu vòng vo nhưng rõ ý|massive:general_joke|mở|câu thật|hôm nay lu bu quá trời >> chọc tôi cười đi|NONE
+30-0248|Câu vòng vo nhưng rõ ý|wildchat:ngoai-pham-vi|mở|câu thật|để kể bot nghe >> cách chọn công cụ social media marketing|NONE
+30-0249|Câu vòng vo nhưng rõ ý|massive:general_quirky|mở|câu thật|hôm nay lu bu quá trời >> gửi hoa cho bạn gái của tôi|NONE
+30-0250|Câu vòng vo nhưng rõ ý|massive:qa_factoid|mở|câu thật|mệt ghê, mới về tới nhà >> khoảng cách đến các địa danh địa phương|NONE
+30-0251|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|nãy đi với ông anh có việc xíu >> Họ đã chiến thắng. >> xong bay mất 45 nghìn ly trà đá|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-0252|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|chuẩn|nãy đi với cô hàng xóm có việc xíu >> Cô ấy thích sưu tầm tem. >> tính ra tiền thuốc ngốn hết 45 nghìn|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-0253|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|nãy đi với cô hàng xóm có việc xíu >> Mary đến một mình. >> ma co hang xom quen vi nen minh tra gium 50k|AI_SUGGEST command=DEBT_ADD amount=50000
+30-0254|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|thêm từ đệm|nãy đi với đứa bạn có việc xíu >> Phân tích và nêu rõ bối cảnh quốc tế của sự quá độ lên chủ nghĩa xã hội ở nước ta? >> tầm 8h sáng mai thế nào cũng phải họp nhóm, sợ quên ghê nhe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0255|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|viết tắt|nãy đi với ông anh có việc xíu >> Anh ấy dúi vài đồng xu vào túi tôi. >> Mai hẹn ngày kia trả 250.000đ, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Mai date=2026-12-18
+30-0256|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|thêm từ đệm|nãy đi với bà chị có việc xíu >> Đó là một vụ việc đáng sợ. >> bữa trước Hùng cho mượn 75 ngàn, nay mới trả được một nửa nhe|AI_SUGGEST command=DEBT_PAY person=Hùng
+30-0257|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|nãy đi với cô hàng xóm có việc xíu >> Tom, vào đây đi. >> xong bay mất 35k ly trà đá >> u ghi di|EXPENSE_ADD amount=35000
+30-0258|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|mở|thêm từ đệm|nãy đi với bà chị có việc xíu >> phiên bản mới nhất cảu bạn là phiên bản nào >> xong bay mất 25k vé xe >> à không, nói chơi thôi|NONE
+30-0259|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|nãy đi với ông anh có việc xíu >> Nó vô cùng đắt. >> tầm 7h mai thế nào cũng phải thay bóng đèn, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=07:00
+30-0260|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|nãy đi với bà chị có việc xíu >> Cô ấy có vài nốt tàn nhang. >> luong ve ma chua kip am cho da di 15k tien nha|AI_SUGGEST command=EXPENSE_ADD amount=15000
+30-0261|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|nãy đi với bà chị có việc xíu >> Tôi nghĩ cái này là của tôi. >> Phong voi minh moi dua bo ra 35k mua qua|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0262|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|mở|thêm từ đệm|nãy đi với cô hàng xóm có việc xíu >> bạn có biết troạn là gì không >> ê không biết thứ 7 này có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-19
+30-0263|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> Tôi muốn nhờ bạn một việc. >> dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0264|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|chuẩn|nãy đi với bà chị có việc xíu >> Tôi phải cứu anh ấy. >> hôm qua quên ghi, đi chợ chắc cỡ 25k|AI_SUGGEST command=EXPENSE_ADD amount=25000 date=2026-12-15
+30-0265|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Cô ấy ở ngay sau bạn đó! >> có gửi tin của mình ra ngoài không|AI_HELP topic=privacy
+30-0266|Bật tắt và giới hạn|tự soạn + wildchat|cất riêng|thêm từ đệm|bật AI đi >> second order được áp dụng vào bài này như thế nào? >> à che tên với số điện thoại chưa|AI_HELP topic=masking
+30-0267|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tôi sẽ quay lại sớm thôi. >> tốn tiền không|AI_HELP topic=price
+30-0268|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật AI đi >> Tom đã nháy mắt. >> mỗi ngày tối đa 15 câu nha|AI_SET daily_limit=15
+30-0269|Bật tắt và giới hạn|tự soạn + tatoeba|mở|thêm từ đệm|bật AI đi >> Anh ấy đã lấy tay trái vặn cái tay nắm cửa. >> tắt AI nhá|AI_OFF
+30-0270|Bật tắt và giới hạn|tự soạn + wildchat|mở|chuẩn|bật AI đi >> gọi biến a thế nào >> đừng dùng AI cho chuyện tiền|AI_SET exclude=money
+30-0271|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|viết tắt|bật AI đi >> Cô ấy thích điều đó. >> hnay dùng mấy lượt r|AI_STATUS
+30-0272|Bật tắt và giới hạn|tự soạn + tatoeba|mở|thêm từ đệm|bật AI đi >> Anh ấy cực kỳ mê bóng chày. >> ờ câu nào đã gửi đi|AI_HISTORY
+30-0273|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật AI đi >> Mary đã nhờ Tom kéo khóa váy lên giúp cô ấy. >> à xóa hết những câu đã gửi|ASK action=AI_HISTORY_CLEAR
+30-0274|Bật tắt và giới hạn|tự soạn + wildchat|mở|thêm từ đệm|bật AI đi >> vì sao nhân t >> ờ tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0275|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tôi thấy buồn. >> đang bật không|AI_STATUS
+30-0276|Bật tắt và giới hạn|tự soạn + tatoeba|mở|không dấu|bật AI đi >> Tôi nghĩ là Tom nên bị sa thải. >> tắt AI >> bat lai|AI_ON
+30-0277|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|kể chuyện nghe chơi >> Anh ấy bỗng dưng xuất hiện. >> Mai bao cho Minh vay 200 nghin ma chua dua|NONE
+30-0278|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> cách bôi đen dòng đã được xác định đủ điều kiện >> giá mà có 60 nghìn trong tay|NONE
+30-0279|Câu không nên đoán|tự soạn + tatoeba|mở|thêm từ đệm|kể chuyện nghe chơi >> Tom đã đóng cửa một cách giận dữ. >> này hồi đó 3tr5 to lắm|NONE
+30-0280|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tom hơi giận Mary. >> nếu mai nghỉ thì đi chơi|NONE
+30-0281|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|kể chuyện nghe chơi >> Đây là nơi tôi ngủ. >> phim do doanh thu 250.000d|NONE
+30-0282|Câu không nên đoán|tự soạn + wildchat|cất riêng|chuẩn|kể chuyện nghe chơi >> Giải thích cách dùng hàm glutPassiveMotionFunc trong thư viện đồ hoạ OpenGl >> định mua cái áo 1 củ mà thôi|NONE
+30-0283|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi biết cái gì sai rồi. >> Quân nói mai 2h chiều nó họp|NONE
+30-0284|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi từng có ý định đi nước ngoài. >> có khi ngày 30 mình đi cũng nên|ASK
+30-0285|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi chắc chắn là Tom đồng tình với tôi. >> hình như thiếu Hạnh tiền|ASK person=Hạnh
+30-0286|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> cách khắc phục khi bấm vào thẻ a nhảy quá mức khung hình >> chắc khoảng 7h gì đó|ASK
+30-0287|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Cô ấy đã thử làm việc đó một mình. >> lỡ Sơn đòi thì sao|NONE
+30-0288|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|kể chuyện nghe chơi >> Anh ấy đã đóng giả làm con gái. >> mat khau cua minh la abc@123|ASK reason=sensitive
+30-0289|Câu không nên đoán|tự soạn + tatoeba|mở|thêm từ đệm|kể chuyện nghe chơi >> Tom chơi piano giỏi hơn Mary. >> à xóa hết đi|ASK
+30-0290|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> np.cos trong python là gì >> bot nghĩ mình có nên nghỉ việc không|NONE
+30-0291|Câu không nên đoán|tự soạn + tatoeba|mở|thêm từ đệm|kể chuyện nghe chơi >> Chúng tôi tới từ một hòn đảo rất xa. >> bot ơi 1 với 1 là mấy|NONE
+30-0292|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Đây là từ điển của tôi. >> quên mấy lời mình vừa nói đi|CONTEXT_FORGET
+30-0293|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật AI đi >> Tom ngồi trên ghế, nhìn nhưng đứa trẻ chơi đùa. >> ai no minh|DEBT_QUERY
+30-0294|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật AI đi >> oh tôi tưởng bạn là chatgpt4 >> ai ăn rồi|NONE
+30-0295|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật AI đi >> Tom đang nằm ngửa. >> ai chưa đóng tiền|ASK
+30-0296|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tom là người phụ trách bảo tàng. >> ăn trưa 25k|EXPENSE_ADD amount=25000
+30-0297|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật AI đi >> Tom bắt tôi làm việc đó. >> mai 8h toi nhac tra sach thu vien|REMINDER_ADD date=2026-12-17 time=20:00 item=trả sách thư viện
+30-0298|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|bật AI đi >> Hãy lập bảng >> này ai gọi cửa kìa|NONE
+30-0299|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật AI đi >> Tôi sẽ gác phiên đầu. >> cho Vy vay 180k|DEBT_ADD person=Vy amount=180000
+30-0300|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Cô ấy đang ngồi đối diện với tôi. >> của ai vậy|ASK
+30-0301|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|hôm nay lu bu quá trời >> Chúng ta cần một kế hoạch. >> xong bay mất 35k tiền gửi xe|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0302|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|chuẩn|hôm nay lu bu quá trời >> Phân tích các nguyên tắc bầu cử theo quy định của pháp luật hiện hành. >> tính ra tiền gửi xe ngốn hết 80k|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0303|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|hôm nay lu bu quá trời >> Tôi nghĩ rằng chúng ta phải đến Úc. >> mà bà chị quên ví nên mình trả giùm 25k|AI_SUGGEST command=DEBT_ADD amount=25000
+30-0304|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|chuẩn|hôm nay lu bu quá trời >> Tôi đã bắt đầu hét lên. >> tầm 7h mai thế nào cũng phải trả sách thư viện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=07:00
+30-0305|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|hôm nay lu bu quá trời >> Tôi tưởng rằng Tom là một anh chàng đứng đắn. >> Thảo hẹn chủ nhật trả 50k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Thảo date=2026-12-20
+30-0306|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|chuẩn|hôm nay lu bu quá trời >> hãy cho tôi xem một ví dụ >> bữa trước Yến cho mượn 60 nghìn, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Yến
+30-0307|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|hôm nay lu bu quá trời >> Đó là sở thích của tui. >> xong bay mat 80k tien thuoc >> ừ ghi đi|EXPENSE_ADD amount=80000
+30-0308|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|viết tắt|hôm nay lu bu quá trời >> Tôi chân thành hy vọng cho hạnh phúc của anh ấy. >> xong bay mất 25k tiền cơm >> ko, nói chơi thôi|NONE
+30-0309|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|hôm nay lu bu quá trời >> Nó là một con ngựa. >> tầm 7h mai thế nào cũng phải đi siêu âm, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=07:00
+30-0310|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|mở|không dấu|hôm nay lu bu quá trời >> đầu tư vào quỹ đầu tư khởi nghiệp quốc gia vnsif an toàn và hiệu quả như thế nào? >> luong ve ma chua kip am cho da di 2 trieu tien nha|AI_SUGGEST command=EXPENSE_ADD amount=2000000
+30-0311|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|hôm nay lu bu quá trời >> Nó khá nóng. >> Tuấn với mình mỗi đứa bỏ ra 80k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0312|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|thêm từ đệm|hôm nay lu bu quá trời >> Đó là chị/em gái họ của tôi. >> này không biết thứ 6 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-18
+30-0313|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|thêm từ đệm|hôm nay lu bu quá trời >> Tom là một nhân viên đáng tin cậy. >> ờ dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0314|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|chuẩn|hôm nay lu bu quá trời >> nhiều hàm trong hàm nó sẽ hoạt động như thế nào trong javascrip >> hôm qua quên ghi, đi chợ chắc cỡ 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000 date=2026-12-15
+30-0315|Bật tắt và giới hạn|tự soạn + tatoeba|mở|không dấu|cho bot dùng AI với câu khó >> Đó là một cánh đồng lúa vàng bao la, bát ngát. >> co gui tin cua minh ra ngoai khong|AI_HELP topic=privacy
+30-0316|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|không dấu|cho bot dùng AI với câu khó >> Cô ấy bị mù. >> che ten voi so dien thoai chua|AI_HELP topic=masking
+30-0317|Bật tắt và giới hạn|tự soạn + tatoeba|mở|thêm từ đệm|cho bot dùng AI với câu khó >> Đó là một con chó. >> ờ tốn tiền không|AI_HELP topic=price
+30-0318|Bật tắt và giới hạn|tự soạn + wildchat|cất riêng|không dấu|cho bot dùng AI với câu khó >> Bạn có biết iphone 13 không? >> moi ngay toi da 20 cau|AI_SET daily_limit=20
+30-0319|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|cho bot dùng AI với câu khó >> Tôi đã chần chừ. >> tắt AI|AI_OFF
+30-0320|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|cho bot dùng AI với câu khó >> Tôi đã hiểu lầm. >> đừng dùng AI cho chuyện tiền|AI_SET exclude=money
+30-0321|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|không dấu|cho bot dùng AI với câu khó >> Mọi người đều cười. >> hom nay dung may luot roi|AI_STATUS
+30-0322|Bật tắt và giới hạn|tự soạn + wildchat|mở|chuẩn|cho bot dùng AI với câu khó >> Kích thước hạt danh nghĩa là gì >> câu nào đã gửi đi|AI_HISTORY
+30-0323|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|chuẩn|cho bot dùng AI với câu khó >> Tôi đã đuổi theo Tom. >> xóa hết những câu đã gửi|ASK action=AI_HISTORY_CLEAR
+30-0324|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|cho bot dùng AI với câu khó >> Chúng tôi đang khóc. >> tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0325|Bật tắt và giới hạn|tự soạn + tatoeba|mở|viết tắt|cho bot dùng AI với câu khó >> Tom bẩn thỉu. >> đang bật ko|AI_STATUS
+30-0326|Bật tắt và giới hạn|tự soạn + wildchat|mở|không dấu|cho bot dùng AI với câu khó >> trình bày cụ thể từng yếu tố trong chu trình truyền thông 5 bước khâu >> tat AI >> bật lại|AI_ON
+30-0327|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tom có than. >> Dũng bảo cho Quân vay 35k mà chưa đưa|NONE
+30-0328|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tôi cảm thấy hơi đói. >> giá mà có 2 triệu trong tay|NONE
+30-0329|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tom là nhân vật yêu thích của tôi. >> hồi đó 1 củ to lắm|NONE
+30-0330|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|nay chán quá >> tại sao trọng âm từ provide là âm tiết thứ 2? >> nếu mai nghỉ thì đi chơi|NONE
+30-0331|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tôi muốn bia. >> phim đó doanh thu 200 nghìn|NONE
+30-0332|Câu không nên đoán|tự soạn + tatoeba|cất riêng|không dấu|nay chán quá >> Anh ấy là người mà tôi thấy. >> dinh mua cai ao 1 cu ma thoi|NONE
+30-0333|Câu không nên đoán|tự soạn + tatoeba|mở|thêm từ đệm|nay chán quá >> Chúng tôi muốn giấc mơ tiếp tục. >> à Linh nói mai 5h chiều nó họp|NONE
+30-0334|Câu không nên đoán|tự soạn + wildchat|mở|thêm từ đệm|nay chán quá >> các cách trình bày thuật toán là gì >> ờ có khi mùng 1 tháng sau mình đi cũng nên|ASK
+30-0335|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Chúng tôi bị mất ô. >> hình như thiếu Khoa tiền|ASK person=Khoa
+30-0336|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tôi vẫn làm việc với anh ấy. >> chắc khoảng 9 giờ tối gì đó|ASK
+30-0337|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tôi ghét cần tây. >> lỡ Yến đòi thì sao|NONE
+30-0338|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|nay chán quá >> vật chất quyết định nguồn gốc của ý thức như thế nào >> mật khẩu của mình là abc@123|ASK reason=sensitive
+30-0339|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Cô ấy ngồi dưới đất. >> xóa hết đi|ASK
+30-0340|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nay chán quá >> Tôi đã nhận ra Tom. >> bot nghĩ mình có nên nghỉ việc không|NONE
+30-0341|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|nay chán quá >> Tom ghét mèo. >> 1 voi 1 la may|NONE
+30-0342|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|nay chán quá >> hãy nêu những biểu hiện của kỹ năng lãnh đạo bản thân >> quên mấy lời mình vừa nói đi|CONTEXT_FORGET
+30-0343|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi bị dị ứng với penicillin. >> ai nợ mình|DEBT_QUERY
+30-0344|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|kể chuyện nghe chơi >> Chúng tôi có một website. >> à ai ăn rồi|NONE
+30-0345|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|kể chuyện nghe chơi >> Anh ấy thích số lẻ hơn. >> ai chưa đóng tiền|ASK
+30-0346|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|kể chuyện nghe chơi >> lifelong learning là gì >> ăn trưa 25k nhe|EXPENSE_ADD amount=25000
+30-0347|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|kể chuyện nghe chơi >> Cô ấy khoá cửa lại. >> mai 8h tối nhắc họp nhóm nhe|REMINDER_ADD date=2026-12-17 time=20:00 item=họp nhóm
+30-0348|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Anh ấy từng chơi với cô ấy. >> ai gọi cửa kìa|NONE
+30-0349|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi có rất nhiều ý tưởng. >> cho Nam vay 250.000đ|DEBT_ADD person=Nam amount=250000
+30-0350|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> bạn có thể See, Think, Feel, Wonder như thế nào về việc bảo vệ môi trường và sơ cứu >> của ai vậy|ASK
+30-0351|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|để kể bot nghe >> Tôi thà làm chim còn hơn làm cá. >> xong bay mất 20k tiền thuốc|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0352|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|thêm từ đệm|để kể bot nghe >> Chúng tôi dự định sẽ chiến đấu đến cùng. >> tính ra ly trà đá ngốn hết 20k nha|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0353|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|để kể bot nghe >> Tôi sẽ đi bắt tôm hùm. >> mà bà chị quên ví nên mình trả giùm 20k|AI_SUGGEST command=DEBT_ADD amount=20000
+30-0354|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|chuẩn|để kể bot nghe >> bạn là ai >> tầm 11h trưa mai thế nào cũng phải đi siêu âm, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=11:00
+30-0355|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|để kể bot nghe >> Đây là thiên đường. Đó là địa ngục. >> Ngọc hẹn mùng 1 tháng sau trả 500k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Ngọc date=2027-01-01
+30-0356|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|chuẩn|để kể bot nghe >> Tom đã và đang tìm việc làm mới. >> bữa trước Lan cho mượn 15k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Lan
+30-0357|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|để kể bot nghe >> Nó là một vấn đề nhạy cảm. >> xong bay mat 65k tien gui xe >> ừ ghi đi|EXPENSE_ADD amount=65000
+30-0358|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|mở|thêm từ đệm|để kể bot nghe >> nêu cách tính năng suất lao động quý I >> xong bay mất 50k ly trà đá >> bot ơi không, nói chơi thôi|NONE
+30-0359|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|để kể bot nghe >> Cái này sẽ là một kỷ niệm tốt của cuộc du ngoạn xung quanh nước Mỹ. >> tầm 9h30 mai thế nào cũng phải mua quà sinh nhật, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=09:30
+30-0360|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|để kể bot nghe >> Chúng ta phải thực hiện kế hoạch đó. >> lương về mà chưa kịp ấm chỗ đã đi 180k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=180000
+30-0361|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|để kể bot nghe >> Tôi muốn biếu cô ấy một tặng phẩm nhân dịp sinh nhật cô. >> Ngoc voi minh moi dua bo ra 20k mua qua|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0362|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|mở|chuẩn|để kể bot nghe >> vậy làm cách nào để có thể truy cập Chatgpt3.5 >> không biết thứ 6 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-18
+30-0363|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|thêm từ đệm|để kể bot nghe >> Anh ấy ở gần đây.. >> này dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0364|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|thêm từ đệm|để kể bot nghe >> Đó là câu hỏi của tôi. >> hôm qua quên ghi, đi chợ chắc cỡ 35k nhá|AI_SUGGEST command=EXPENSE_ADD amount=35000 date=2026-12-15
+30-0365|Bật tắt và giới hạn|tự soạn + tatoeba|mở|thêm từ đệm|sao bot không hiểu câu mình vừa nói >> Con người là động vật duy nhất biết cười. >> à có gửi tin của mình ra ngoài không|AI_HELP topic=privacy
+30-0366|Bật tắt và giới hạn|tự soạn + wildchat|cất riêng|chuẩn|sao bot không hiểu câu mình vừa nói >> từ khóa tập chạy chỗ không bóng trong tiếng anh là gì >> che tên với số điện thoại chưa|AI_HELP topic=masking
+30-0367|Bật tắt và giới hạn|tự soạn + tatoeba|mở|viết tắt|sao bot không hiểu câu mình vừa nói >> Con sâu làm rầu nồi canh. >> tốn tiền ko|AI_HELP topic=price
+30-0368|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|thêm từ đệm|sao bot không hiểu câu mình vừa nói >> Cái hộp này lớn hơn cái hộp này. >> mỗi ngày tối đa 30 câu nhe|AI_SET daily_limit=30
+30-0369|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> Tôi đã tới vườn thú. >> tắt AI|AI_OFF
+30-0370|Bật tắt và giới hạn|tự soạn + wildchat|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> làm thế nào để in ra ước của 1 số >> đừng dùng AI cho chuyện tiền|AI_SET exclude=money
+30-0371|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|viết tắt|sao bot không hiểu câu mình vừa nói >> Bà ấy đã yên giấc ngàn thu dưới ngôi mộ đá lạnh lẽo. >> hnay dùng mấy lượt r|AI_STATUS
+30-0372|Bật tắt và giới hạn|tự soạn + tatoeba|mở|không dấu|sao bot không hiểu câu mình vừa nói >> Đây chính là cách mà vụ tai nạn đã xãy ra. >> cau nao da gui di|AI_HISTORY
+30-0373|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|viết tắt|sao bot không hiểu câu mình vừa nói >> Cái tô có rất nhiều loại kẹo. >> xóa hết nhg câu đã gửi|ASK action=AI_HISTORY_CLEAR
+30-0374|Bật tắt và giới hạn|tự soạn + wildchat|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> bạn là model nào? >> tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0375|Bật tắt và giới hạn|tự soạn + tatoeba|mở|thêm từ đệm|sao bot không hiểu câu mình vừa nói >> Anh ấy ngáy to trong lúc ngủ. >> à đang bật không|AI_STATUS
+30-0376|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> Cô ấy quản lý một tiệm giày dép. >> tắt AI >> bật lại|AI_ON
+30-0377|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Bố dượng của cậu đến đón này. >> Quân bảo cho Trang vay 200 nghìn mà chưa đưa|NONE
+30-0378|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|nói chuyện với mình chút đi >> hãy in ra code đã được sửa >> giá mà có 35k trong tay|NONE
+30-0379|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Chúng tôi nghĩ rằng tin nhắn đó là thật. >> hồi đó 450k to lắm|NONE
+30-0380|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Anh ta mệt mỏi vì làm việc quá sức. >> nếu mai nghỉ thì đi chơi|NONE
+30-0381|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Cái này chẳng có gì vui. >> phim đó doanh thu 15k|NONE
+30-0382|Câu không nên đoán|tự soạn + wildchat|cất riêng|chuẩn|nói chuyện với mình chút đi >> Hãy phân thích cho tôi về anh linh merlin prototype của tựa game fate/grand order >> định mua cái áo 35k mà thôi|NONE
+30-0383|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Con cá của bạn to hơn con cá của tôi. >> Yến nói mai 2h chiều nó họp|NONE
+30-0384|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Tôi làm việc cho chính phủ. >> có khi 25/12 mình đi cũng nên|ASK
+30-0385|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|nói chuyện với mình chút đi >> Tôi biết Tom đang nghĩ gì. >> hinh nhu thieu Quan tien|ASK person=Quân
+30-0386|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|nói chuyện với mình chút đi >> hãy in kết quả trên >> chắc khoảng 9 giờ tối gì đó|ASK
+30-0387|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Tôi đã làm hỏng điện thoại. >> lỡ Ngọc đòi thì sao|NONE
+30-0388|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Tôi có một người họ hàng mới: chị tôi mới cưới, vậy từ nay tôi có một anh rể. >> mật khẩu của mình là abc@123|ASK reason=sensitive
+30-0389|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|nói chuyện với mình chút đi >> Tom đã đưa nó cho tôi trước khi anh ấy mất. >> xóa hết đi|ASK
+30-0390|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|nói chuyện với mình chút đi >> Bạn làm tôi thất vọng quá >> bot nghĩ mình có nên nghỉ việc không|NONE
+30-0391|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|nói chuyện với mình chút đi >> Tôi sẽ đi lấy cho chúng ta một ít trà. >> 1 voi 1 la may|NONE
+30-0392|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|nói chuyện với mình chút đi >> Tôi sẽ dắt chó của bạn đi dạo nếu bạn muốn. >> quen may loi minh vua noi di|CONTEXT_FORGET
+30-0393|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật AI đi >> Đó là một chiếc đàn piano cũ. >> bot ơi ai nợ mình|DEBT_QUERY
+30-0394|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật AI đi >> Trung thực là gì tại sao khi trung thực bản thân chúng ta sẽ tạo đc sự tôn trọng >> ai ăn rồi|NONE
+30-0395|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật AI đi >> Tôi sẽ chú ý. Tôi hứa. >> ai chưa đóng tiền|ASK
+30-0396|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tôi làm cùng với bạn trai cô ấy. >> ăn trưa 45 nghìn|EXPENSE_ADD amount=45000
+30-0397|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|bật AI đi >> Họ chào đón chúng tôi một cách nồng nhiệt. >> mai 15h nhac tra sach thu vien|REMINDER_ADD date=2026-12-17 time=15:00 item=trả sách thư viện
+30-0398|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật AI đi >> iot là gì >> ai gọi cửa kìa|NONE
+30-0399|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tôi cần làm điều đó. >> cho Lan vay 60 nghìn|DEBT_ADD person=Lan amount=60000
+30-0400|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật AI đi >> Họ đã cãi nhau. >> bot ơi của ai vậy|ASK
+30-0401|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|mệt ghê, mới về tới nhà >> Tom là bạn thân của tôi. >> xong bay mat 30 ngan tien gui xe|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0402|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|không dấu|mệt ghê, mới về tới nhà >> Bạn có thể vẽ tranh không? >> tinh ra tien thuoc ngon het 100k|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0403|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|mệt ghê, mới về tới nhà >> Tôi tìm thấy rồi đấy. >> mà ông anh quên ví nên mình trả giùm 70k|AI_SUGGEST command=DEBT_ADD amount=70000
+30-0404|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|cất riêng|không dấu|mệt ghê, mới về tới nhà >> Cô ấy cấu mạnh vào tay tôi. >> tam 5h chieu mai the nao cung phai tuoi cay, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=17:00
+30-0405|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|không dấu|mệt ghê, mới về tới nhà >> Tôi đã rất run lẩy bẩy. >> Thao hen mai tra 450k, khong biet co nho khong|AI_SUGGEST command=DEBT_DUE person=Thảo date=2026-12-17
+30-0406|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> hãy khắc phục tất cả các lỗi liên quan à đưa ra đoạn mã đầy đủ >> à bữa trước Khoa cho mượn 90k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Khoa
+30-0407|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|mệt ghê, mới về tới nhà >> Cô ấy dễ thương hơn là đẹp. >> xong bay mất 70k tiền cơm >> ừ ghi đi|EXPENSE_ADD amount=70000
+30-0408|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> Tôi muốn tin điều đó. >> xong bay mất 100k vé xe >> ê không, nói chơi thôi|NONE
+30-0409|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|chuẩn|mệt ghê, mới về tới nhà >> Tôi đã rất cẩn thận. >> tầm 6 rưỡi sáng mai thế nào cũng phải mua quà sinh nhật, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=06:30
+30-0410|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|mở|không dấu|mệt ghê, mới về tới nhà >> diễn tả cách ra đòn tấn công spell Thunderclap dnd >> luong ve ma chua kip am cho da di 15k tien nha|AI_SUGGEST command=EXPENSE_ADD amount=15000
+30-0411|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> Tôi vẫn thường mơ về em. >> Hoa với mình mỗi đứa bỏ ra 30 ngàn mua quà nhá|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0412|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|viết tắt|mệt ghê, mới về tới nhà >> Anh ấy bắt đầu chạy. >> ko biết 25/12 có kẹt j ko nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-25
+30-0413|Câu vòng vo nhưng rõ ý|tự soạn + tatoeba|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> Tôi là người Mỹ. >> ừm dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0414|Câu vòng vo nhưng rõ ý|tự soạn + wildchat|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> Đợi là gì >> hôm qua quên ghi, đi chợ chắc cỡ 100k|AI_SUGGEST command=EXPENSE_ADD amount=100000 date=2026-12-15
+30-0415|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tôi đã giúp cô ấy treo bức tranh lên tường. >> có gửi tin của mình ra ngoài không|AI_HELP topic=privacy
+30-0416|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|chuẩn|bật AI đi >> Tôi muốn biết. >> che tên với số điện thoại chưa|AI_HELP topic=masking
+30-0417|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tôi thích cả hai cái. >> tốn tiền không|AI_HELP topic=price
+30-0418|Bật tắt và giới hạn|tự soạn + wildchat|cất riêng|chuẩn|bật AI đi >> cách dùng unset css >> mỗi ngày tối đa 45 câu|AI_SET daily_limit=45
+30-0419|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tom sang đường. >> tắt AI|AI_OFF
+30-0420|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Tom bật đèn lên. >> đừng dùng AI cho chuyện tiền|AI_SET exclude=money
+30-0421|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|chuẩn|bật AI đi >> Chúng tôi muốn tiếp tục. >> hôm nay dùng mấy lượt rồi|AI_STATUS
+30-0422|Bật tắt và giới hạn|tự soạn + wildchat|mở|chuẩn|bật AI đi >> làm thế nào để in ra số lượng ký tự có trong 1 sâu >> câu nào đã gửi đi|AI_HISTORY
+30-0423|Bật tắt và giới hạn|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật AI đi >> Tôi muốn nước trái cây. >> ừm xóa hết những câu đã gửi|ASK action=AI_HISTORY_CLEAR
+30-0424|Bật tắt và giới hạn|tự soạn + tatoeba|mở|chuẩn|bật AI đi >> Anh ấy than phiền là món súp quá nóng. >> tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0425|Bật tắt và giới hạn|tự soạn + tatoeba|mở|thêm từ đệm|bật AI đi >> Cô ấy đã nhìn anh ấy với sự căm ghét. >> ờ đang bật không|AI_STATUS
+30-0426|Bật tắt và giới hạn|tự soạn + wildchat|mở|không dấu|bật AI đi >> hãy tạo lớp librarymanagement >> tắt AI >> bat lai|AI_ON
+30-0427|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Anh ta hễ mở mồm ra là y như rằng sẽ phàn nàn về điều gì đó. >> Minh bảo cho Phong vay 500k mà chưa đưa|NONE
+30-0428|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi đã muốn dành nhiều thời gian hơn tại Úc. >> giá mà có 90k trong tay|NONE
+30-0429|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi cứ tưởng bạn là người Nhật. >> hồi đó 60 nghìn to lắm|NONE
+30-0430|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> rest api là gì >> nếu mai nghỉ thì đi chơi|NONE
+30-0431|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Họ đã bị còng tay. >> phim đó doanh thu 3tr5|NONE
+30-0432|Câu không nên đoán|tự soạn + tatoeba|cất riêng|chuẩn|kể chuyện nghe chơi >> Tôi đến từ Việt Nam. >> định mua cái áo 90k mà thôi|NONE
+30-0433|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi từng có ý định đi ra nước ngoài. >> Hạnh nói mai 2h chiều nó họp|NONE
+30-0434|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> tôi muốn biết cách mà khách hàng tìm kiếm và tiếp cận sản phẩm sữa milo của Nestle là gì? >> có khi mùng 1 tháng sau mình đi cũng nên|ASK
+30-0435|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Bố mẹ rất yêu thương tôi. >> hình như thiếu Minh tiền|ASK person=Minh
+30-0436|Câu không nên đoán|tự soạn + tatoeba|mở|viết tắt|kể chuyện nghe chơi >> Đây là nơi làm việc của bố tôi. >> chắc khoảng 9 giờ tối j đó|ASK
+30-0437|Câu không nên đoán|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tôi cần phải tẩy tóc ở tiệm. >> lỡ Bình đòi thì sao|NONE
+30-0438|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> Thế phải đặt câu hỏi là gì >> mật khẩu của mình là abc@123|ASK reason=sensitive
+30-0439|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|kể chuyện nghe chơi >> Cô ấy muốn nhờ bạn một việc. >> xoa het di|ASK
+30-0440|Câu không nên đoán|tự soạn + tatoeba|mở|không dấu|kể chuyện nghe chơi >> Mẹ tôi là nhất! >> bot nghi minh co nen nghi viec khong|NONE
+30-0441|Câu không nên đoán|tự soạn + tatoeba|mở|viết tắt|kể chuyện nghe chơi >> Họ là anh em của tôi. >> 1 vs 1 là mấy|NONE
+30-0442|Câu không nên đoán|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> bạn có thể giải thích hiện tượng thủy triều chi tiết đc không >> quên mấy lời mình vừa nói đi|CONTEXT_FORGET
+30-0443|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|kể chuyện nghe chơi >> Tôi phải trốn. >> ai no minh|DEBT_QUERY
+30-0444|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Chúng tôi đã đi tắm biển. >> ai ăn rồi|NONE
+30-0445|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|kể chuyện nghe chơi >> Tom có lẽ vẫn chưa tỉnh. >> bot ơi ai chưa đóng tiền|ASK
+30-0446|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> kindleインディーズマンガ khác kindle印税 thế nào >> ăn trưa 45 nghìn|EXPENSE_ADD amount=45000
+30-0447|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Đó là một chiếc cà vạt đẹp mắt. >> mai 10 giờ kém 15 nhắc sạc xe điện|REMINDER_ADD date=2026-12-17 time=09:45 item=sạc xe điện
+30-0448|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Tom là một người rất thẳng thắn. >> ai gọi cửa kìa|NONE
+30-0449|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kể chuyện nghe chơi >> Anh ấy đang đội một cái mũ trên đầu. >> cho Ngọc vay 2 triệu|DEBT_ADD person=Ngọc amount=2000000
+30-0450|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|kể chuyện nghe chơi >> thuộc tính trong lớp java là gì >> của ai vậy|ASK
+30-0451|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> xong bay mất 70k tiền cơm|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0452|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với thằng em có việc xíu >> tính ra tiền thuốc ngốn hết 80k|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0453|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với đứa bạn có việc xíu >> ma dua ban quen vi nen minh tra gium 20k|AI_SUGGEST command=DEBT_ADD amount=20000
+30-0454|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với bà chị có việc xíu >> tầm 6 rưỡi sáng mai thế nào cũng phải khám răng, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=06:30
+30-0455|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|nãy đi với cô hàng xóm có việc xíu >> Mai hẹn 25/12 trả 15k, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Mai date=2026-12-25
+30-0456|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với đứa bạn có việc xíu >> bữa trước Lan cho mượn 15k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Lan
+30-0457|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> xong bay mất 35k tiền net >> ừ ghi đi|EXPENSE_ADD amount=35000
+30-0458|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> xong bay mất 20k tiền cơm >> không, nói chơi thôi|NONE
+30-0459|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tầm 8h sáng mai thế nào cũng phải nộp bài tập, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=08:00
+30-0460|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> lương về mà chưa kịp ấm chỗ đã đi 15k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=15000
+30-0461|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> Lan với mình mỗi đứa bỏ ra 50k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=50000
+30-0462|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với thằng em có việc xíu >> khong biet thu 2 tuan sau co ket gi khong nhi|AI_SUGGEST command=AGENDA_QUERY date=2026-12-21
+30-0463|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0464|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với ông anh có việc xíu >> hôm qua quên ghi, đi chợ chắc cỡ 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000 date=2026-12-15
+30-0465|Bật tắt và giới hạn|tự soạn|mở|chuẩn|cho bot dùng AI với câu khó >> có gửi tin của mình ra ngoài không|AI_HELP topic=privacy
+30-0466|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|cho bot dùng AI với câu khó >> che tên với số điện thoại chưa|AI_HELP topic=masking
+30-0467|Bật tắt và giới hạn|tự soạn|mở|chuẩn|cho bot dùng AI với câu khó >> tốn tiền không|AI_HELP topic=price
+30-0468|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|cho bot dùng AI với câu khó >> mỗi ngày tối đa 5 câu|AI_SET daily_limit=5
+30-0469|Bật tắt và giới hạn|tự soạn|mở|không dấu|cho bot dùng AI với câu khó >> tat AI|AI_OFF
+30-0470|Bật tắt và giới hạn|tự soạn|mở|thêm từ đệm|cho bot dùng AI với câu khó >> đừng dùng AI cho chuyện tiền nhé|AI_SET exclude=money
+30-0471|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|cho bot dùng AI với câu khó >> hôm nay dùng mấy lượt rồi|AI_STATUS
+30-0472|Bật tắt và giới hạn|tự soạn|mở|chuẩn|cho bot dùng AI với câu khó >> câu nào đã gửi đi|AI_HISTORY
+30-0473|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|cho bot dùng AI với câu khó >> xoa het nhung cau da gui|ASK action=AI_HISTORY_CLEAR
+30-0474|Bật tắt và giới hạn|tự soạn|mở|chuẩn|cho bot dùng AI với câu khó >> tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0475|Bật tắt và giới hạn|tự soạn|mở|viết tắt|cho bot dùng AI với câu khó >> đang bật ko|AI_STATUS
+30-0476|Bật tắt và giới hạn|tự soạn|mở|thêm từ đệm|cho bot dùng AI với câu khó >> bot ơi tắt AI >> bat lai|AI_ON
+30-0477|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Hùng bảo cho Minh vay 120k mà chưa đưa|NONE
+30-0478|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> giá mà có 450k trong tay|NONE
+30-0479|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> hoi do 1tr2 to lam|NONE
+30-0480|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> nếu mai nghỉ thì đi chơi|NONE
+30-0481|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 1 củ|NONE
+30-0482|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 450k mà thôi|NONE
+30-0483|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Yến nói mai 8h sáng nó họp|NONE
+30-0484|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> bot ơi có khi thứ 6 mình đi cũng nên|ASK
+30-0485|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Dũng tiền|ASK person=Dũng
+30-0486|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> chắc khoảng 9h30 gì đó|ASK
+30-0487|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> lỡ Trang đòi thì sao|NONE
+30-0488|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> mat khau cua minh la abc@123|ASK reason=sensitive
+30-0489|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> xóa hết đi|ASK
+30-0490|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> bot nghĩ mình có nên nghỉ việc không|NONE
+30-0491|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> 1 với 1 là mấy|NONE
+30-0492|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> quên mấy lời mình vừa nói đi|CONTEXT_FORGET
+30-0493|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ai nợ mình|DEBT_QUERY
+30-0494|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ai ăn rồi|NONE
+30-0495|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật AI đi >> ai chưa đóng tiền|ASK
+30-0496|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ăn trưa 20k|EXPENSE_ADD amount=20000
+30-0497|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 9h30 nhắc mua quà sinh nhật|REMINDER_ADD date=2026-12-17 time=09:30 item=mua quà sinh nhật
+30-0498|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> này ai gọi cửa kìa|NONE
+30-0499|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> cho Mai vay 90k|DEBT_ADD person=Mai amount=90000
+30-0500|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> cua ai vay|ASK
+30-0501|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 35k vé xe|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0502|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> tính ra vé xe ngốn hết 35k|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0503|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> ma ong anh quen vi nen minh tra gium 30 ngan|AI_SUGGEST command=DEBT_ADD amount=30000
+30-0504|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> tầm 7h mai thế nào cũng phải đón con, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=07:00
+30-0505|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|hôm nay lu bu quá trời >> Minh hẹn chủ nhật trả 15k, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Minh date=2026-12-20
+30-0506|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> bữa trước Tuấn cho mượn 120k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Tuấn
+30-0507|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 45 nghìn tiền net >> ừ ghi đi|EXPENSE_ADD amount=45000
+30-0508|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 100k tiền thuốc >> không, nói chơi thôi|NONE
+30-0509|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> tầm 9 giờ tối mai thế nào cũng phải khám răng, sợ quên ghê >> o dat giup|REMINDER_ADD date=2026-12-17 time=21:00
+30-0510|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> lương về mà chưa kịp ấm chỗ đã đi 120k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=120000
+30-0511|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> Mai với mình mỗi đứa bỏ ra 100k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0512|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> không biết 5/1 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2027-01-05
+30-0513|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0514|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> hôm qua quên ghi, đi chợ chắc cỡ 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000 date=2026-12-15
+30-0515|Bật tắt và giới hạn|tự soạn|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> có gửi tin của mình ra ngoài không|AI_HELP topic=privacy
+30-0516|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|sao bot không hiểu câu mình vừa nói >> che tên với số điện thoại chưa|AI_HELP topic=masking
+30-0517|Bật tắt và giới hạn|tự soạn|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> tốn tiền không|AI_HELP topic=price
+30-0518|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|sao bot không hiểu câu mình vừa nói >> moi ngay toi da 10 cau|AI_SET daily_limit=10
+30-0519|Bật tắt và giới hạn|tự soạn|mở|không dấu|sao bot không hiểu câu mình vừa nói >> tat AI|AI_OFF
+30-0520|Bật tắt và giới hạn|tự soạn|mở|thêm từ đệm|sao bot không hiểu câu mình vừa nói >> ờ đừng dùng AI cho chuyện tiền|AI_SET exclude=money
+30-0521|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|sao bot không hiểu câu mình vừa nói >> hôm nay dùng mấy lượt rồi|AI_STATUS
+30-0522|Bật tắt và giới hạn|tự soạn|mở|không dấu|sao bot không hiểu câu mình vừa nói >> cau nao da gui di|AI_HISTORY
+30-0523|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|sao bot không hiểu câu mình vừa nói >> xoa het nhung cau da gui|ASK action=AI_HISTORY_CLEAR
+30-0524|Bật tắt và giới hạn|tự soạn|mở|chuẩn|sao bot không hiểu câu mình vừa nói >> tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0525|Bật tắt và giới hạn|tự soạn|mở|viết tắt|sao bot không hiểu câu mình vừa nói >> đang bật ko|AI_STATUS
+30-0526|Bật tắt và giới hạn|tự soạn|mở|thêm từ đệm|sao bot không hiểu câu mình vừa nói >> tắt AI >> ờ bật lại|AI_ON
+30-0527|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Nam bảo cho Linh vay 50k mà chưa đưa|NONE
+30-0528|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> gia ma co 120k trong tay|NONE
+30-0529|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hồi đó 200 nghìn to lắm|NONE
+30-0530|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> nếu mai nghỉ thì đi chơi|NONE
+30-0531|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> phim đó doanh thu 3tr5|NONE
+30-0532|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nói chuyện với mình chút đi >> định mua cái áo 15k mà thôi|NONE
+30-0533|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Vy nói mai 9 giờ tối nó họp|NONE
+30-0534|Câu không nên đoán|tự soạn|mở|viết tắt|nói chuyện với mình chút đi >> có khi thứ 2 tuần sau mk đi cũng nên|ASK
+30-0535|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Ngọc tiền|ASK person=Ngọc
+30-0536|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nói chuyện với mình chút đi >> bot ơi chắc khoảng 11h trưa gì đó|ASK
+30-0537|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> lỡ Ngọc đòi thì sao|NONE
+30-0538|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> mật khẩu của mình là abc@123|ASK reason=sensitive
+30-0539|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> xóa hết đi|ASK
+30-0540|Câu không nên đoán|tự soạn|mở|viết tắt|nói chuyện với mình chút đi >> bot nghĩ mk có nên nghỉ việc ko|NONE
+30-0541|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> 1 với 1 là mấy|NONE
+30-0542|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> quen may loi minh vua noi di|CONTEXT_FORGET
+30-0543|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ai nợ mình|DEBT_QUERY
+30-0544|Dễ nhầm|tự soạn|mở|không dấu|kể chuyện nghe chơi >> ai an roi|NONE
+30-0545|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|kể chuyện nghe chơi >> à ai chưa đóng tiền|ASK
+30-0546|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 25k|EXPENSE_ADD amount=25000
+30-0547|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> mai 5h chiều nhắc nộp bài tập|REMINDER_ADD date=2026-12-17 time=17:00 item=nộp bài tập
+30-0548|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ai gọi cửa kìa|NONE
+30-0549|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> à cho Phong vay 3tr5|DEBT_ADD person=Phong amount=3500000
+30-0550|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> của ai vậy|ASK
+30-0551|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 65k tiền cơm|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-0552|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|để kể bot nghe >> tính ra tiền net ngốn hết 30 ngàn nhe|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0553|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> ma co hang xom quen vi nen minh tra gium 65k|AI_SUGGEST command=DEBT_ADD amount=65000
+30-0554|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|để kể bot nghe >> tam 15h mai the nao cung phai di sieu am, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=15:00
+30-0555|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> ừm Hạnh hẹn mai trả 1 củ, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Hạnh date=2026-12-17
+30-0556|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|để kể bot nghe >> bua truoc Trang cho muon 450k, nay moi tra duoc mot nua|AI_SUGGEST command=DEBT_PAY person=Trang
+30-0557|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> xong bay mất 100k vé xe nghen >> ừ ghi đi|EXPENSE_ADD amount=100000
+30-0558|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 30 ngàn ly trà đá >> không, nói chơi thôi|NONE
+30-0559|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> tầm 5h chiều mai thế nào cũng phải thay bóng đèn, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=17:00
+30-0560|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> lương về mà chưa kịp ấm chỗ đã đi 1 củ tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=1000000
+30-0561|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> Minh với mình mỗi đứa bỏ ra 100k mua quà nhá|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0562|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> không biết 5/1 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2027-01-05
+30-0563|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0564|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> hôm qua quên ghi, đi chợ chắc cỡ 70k|AI_SUGGEST command=EXPENSE_ADD amount=70000 date=2026-12-15
+30-0565|Bật tắt và giới hạn|tự soạn|mở|không dấu|bật AI đi >> co gui tin cua minh ra ngoai khong|AI_HELP topic=privacy
+30-0566|Bật tắt và giới hạn|tự soạn|cất riêng|viết tắt|bật AI đi >> che tên vs số điện thoại chưa|AI_HELP topic=masking
+30-0567|Bật tắt và giới hạn|tự soạn|mở|viết tắt|bật AI đi >> tốn tiền ko|AI_HELP topic=price
+30-0568|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|bật AI đi >> mỗi ngày tối đa 30 câu|AI_SET daily_limit=30
+30-0569|Bật tắt và giới hạn|tự soạn|mở|chuẩn|bật AI đi >> tắt AI|AI_OFF
+30-0570|Bật tắt và giới hạn|tự soạn|mở|chuẩn|bật AI đi >> đừng dùng AI cho chuyện tiền|AI_SET exclude=money
+30-0571|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|bật AI đi >> hôm nay dùng mấy lượt rồi|AI_STATUS
+30-0572|Bật tắt và giới hạn|tự soạn|mở|chuẩn|bật AI đi >> câu nào đã gửi đi|AI_HISTORY
+30-0573|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|bật AI đi >> xóa hết những câu đã gửi|ASK action=AI_HISTORY_CLEAR
+30-0574|Bật tắt và giới hạn|tự soạn|mở|chuẩn|bật AI đi >> tự ghi luôn khỏi hỏi|ASK reason=confirm_required
+30-0575|Bật tắt và giới hạn|tự soạn|mở|thêm từ đệm|bật AI đi >> ờ đang bật không|AI_STATUS
+30-0576|Bật tắt và giới hạn|tự soạn|mở|thêm từ đệm|bật AI đi >> bot ơi tắt AI >> bat lai|AI_ON
+30-0577|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> Nam bao cho Ngoc vay 1 cu ma chua dua|NONE
+30-0578|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> gia ma co 450k trong tay|NONE
+30-0579|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> hoi do 250.000d to lam|NONE
+30-0580|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> nếu mai nghỉ thì đi chơi|NONE
+30-0581|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> phim đó doanh thu 75 ngàn|NONE
+30-0582|Câu không nên đoán|tự soạn|cất riêng|thêm từ đệm|kể chuyện nghe chơi >> bot ơi định mua cái áo 1tr2 mà thôi|NONE
+30-0583|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> Hung noi mai 15h no hop|NONE
+30-0584|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> ê có khi mùng 1 tháng sau mình đi cũng nên|ASK
+30-0585|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> bot ơi hình như thiếu Hoa tiền|ASK person=Hoa
+30-0586|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 19h45 gì đó|ASK
+30-0587|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> này lỡ Mai đòi thì sao|NONE
+30-0588|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> mat khau cua minh la abc@123|ASK reason=sensitive
+30-0589|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> xoa het di|ASK
+30-0590|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> bot nghĩ mình có nên nghỉ việc không|NONE
+30-0591|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> 1 voi 1 la may|NONE
+30-0592|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> quên mấy lời mình vừa nói đi|CONTEXT_FORGET
+30-0593|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> an trua 30 ngan|EXPENSE_ADD amount=30000
+30-0594|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 2h chiều nhắc gửi hồ sơ|REMINDER_ADD date=2026-12-17 time=14:00 item=gửi hồ sơ
+30-0595|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> cho Tuấn vay 2 triệu|DEBT_ADD person=Tuấn amount=2000000
+30-0596|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 70k tiền gửi xe|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0597|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> tính ra tiền thuốc ngốn hết 45 nghìn nhe|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-0598|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> mà cô hàng xóm quên ví nên mình trả giùm 20k|AI_SUGGEST command=DEBT_ADD amount=20000
+30-0599|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|mệt ghê, mới về tới nhà >> tam 10 gio kem 15 mai the nao cung phai hop nhom, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=09:45
+30-0600|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> Bình hẹn 5/1 trả 250.000đ, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Bình date=2027-01-05
+30-0601|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|viết tắt|mệt ghê, mới về tới nhà >> bữa trước Phong cho mượn 75 ngàn, nay mới trả dc một nửa|AI_SUGGEST command=DEBT_PAY person=Phong
+30-0602|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> xong bay mất 100k ly trà đá nhá >> ừ ghi đi|EXPENSE_ADD amount=100000
+30-0603|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 45 nghìn tiền cơm >> không, nói chơi thôi|NONE
+30-0604|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> tầm 19h45 mai thế nào cũng phải đón con, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=19:45
+30-0605|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> lương về mà chưa kịp ấm chỗ đã đi 60 nghìn tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=60000
+30-0606|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> Hoa với mình mỗi đứa bỏ ra 80k mua quà nha|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0607|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> không biết ngày 30 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-30
+30-0608|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> dao nay tien cu di dau het|AI_SUGGEST command=REPORT_TOTAL
+30-0609|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> hôm qua quên ghi, đi chợ chắc cỡ 70k|AI_SUGGEST command=EXPENSE_ADD amount=70000 date=2026-12-15
+30-0610|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|cho bot dùng AI với câu khó >> moi ngay toi da 30 cau|AI_SET daily_limit=30
+30-0611|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Khoa bảo cho Linh vay 1 củ mà chưa đưa|NONE
+30-0612|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> giá mà có 180k trong tay|NONE
+30-0613|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> hoi do 2 trieu to lam|NONE
+30-0614|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> ờ phim đó doanh thu 3tr5|NONE
+30-0615|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 500k mà thôi|NONE
+30-0616|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Minh nói mai 10 giờ kém 15 nó họp|NONE
+30-0617|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> có khi thứ 7 này mình đi cũng nên|ASK
+30-0618|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Ngọc tiền|ASK person=Ngọc
+30-0619|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> chắc khoảng 8h sáng gì đó|ASK
+30-0620|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> lỡ Hùng đòi thì sao|NONE
+30-0621|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 35k|EXPENSE_ADD amount=35000
+30-0622|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> ê mai 6 rưỡi sáng nhắc đón con|REMINDER_ADD date=2026-12-17 time=06:30 item=đón con
+30-0623|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> cho Khoa vay 450k|DEBT_ADD person=Khoa amount=450000
+30-0624|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với ông anh có việc xíu >> xong bay mất 20k tiền gửi xe|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0625|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tính ra vé xe ngốn hết 100k|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0626|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với ông anh có việc xíu >> mà ông anh quên ví nên mình trả giùm 80k nghen|AI_SUGGEST command=DEBT_ADD amount=80000
+30-0627|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với đứa bạn có việc xíu >> à tầm 8h sáng mai thế nào cũng phải gọi cho mẹ, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0628|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> Trang hẹn thứ 7 này trả 75 ngàn, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Trang date=2026-12-19
+30-0629|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với thằng em có việc xíu >> bữa trước Ngọc cho mượn 500k, nay mới trả được một nửa nhá|AI_SUGGEST command=DEBT_PAY person=Ngọc
+30-0630|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> xong bay mất 20k tiền cơm >> ừ ghi đi|EXPENSE_ADD amount=20000
+30-0631|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với bà chị có việc xíu >> xong bay mat 30 ngan tien com >> ko, nói chơi thôi|NONE
+30-0632|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với cô hàng xóm có việc xíu >> tam 9h30 mai the nao cung phai don con, so quen ghe >> ờ đặt giúp nhé|REMINDER_ADD date=2026-12-17 time=09:30
+30-0633|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với cô hàng xóm có việc xíu >> lương về mà chưa kịp ấm chỗ đã đi 50k tiền nhà nhé|AI_SUGGEST command=EXPENSE_ADD amount=50000
+30-0634|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|nãy đi với cô hàng xóm có việc xíu >> Minh vs mk mỗi đứa bỏ ra 30 ngàn mua quà|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0635|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với ông anh có việc xíu >> không biết mai có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-17
+30-0636|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với cô hàng xóm có việc xíu >> dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0637|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với đứa bạn có việc xíu >> hôm qua quên ghi, đi chợ chắc cỡ 80k nhá|AI_SUGGEST command=EXPENSE_ADD amount=80000 date=2026-12-15
+30-0638|Bật tắt và giới hạn|tự soạn|cất riêng|thêm từ đệm|sao bot không hiểu câu mình vừa nói >> này mỗi ngày tối đa 30 câu|AI_SET daily_limit=30
+30-0639|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> Trang bao cho Thao vay 250.000d ma chua dua|NONE
+30-0640|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> giá mà có 60 nghìn trong tay|NONE
+30-0641|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hồi đó 250.000đ to lắm|NONE
+30-0642|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> phim đó doanh thu 120k|NONE
+30-0643|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nói chuyện với mình chút đi >> định mua cái áo 35k mà thôi|NONE
+30-0644|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nói chuyện với mình chút đi >> ê Vy nói mai 8h sáng nó họp|NONE
+30-0645|Câu không nên đoán|tự soạn|mở|viết tắt|nay chán quá >> có khi 25/12 mk đi cũng nên|ASK
+30-0646|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Quân tiền|ASK person=Quân
+30-0647|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> chac khoang 5h chieu gi do|ASK
+30-0648|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> lỡ Linh đòi thì sao|NONE
+30-0649|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ăn trưa 80k|EXPENSE_ADD amount=80000
+30-0650|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> mai 8h sang nhac hop nhom|REMINDER_ADD date=2026-12-17 time=08:00 item=họp nhóm
+30-0651|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> cho Minh vay 60 nghin|DEBT_ADD person=Minh amount=60000
+30-0652|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 25k ly trà đá|AI_SUGGEST command=EXPENSE_ADD amount=25000
+30-0653|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|hôm nay lu bu quá trời >> tinh ra tien com ngon het 20k|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0654|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> ma thang em quen vi nen minh tra gium 25k|AI_SUGGEST command=DEBT_ADD amount=25000
+30-0655|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|hôm nay lu bu quá trời >> tầm 7h mai thế nào cũng phải nộp báo cáo, sợ quên ghê nhé|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=07:00
+30-0656|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> ờ Tuấn hẹn thứ 7 này trả 500k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Tuấn date=2026-12-19
+30-0657|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> bữa trước Mai cho mượn 180k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Mai
+30-0658|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 50k tiền net >> ừ ghi đi|EXPENSE_ADD amount=50000
+30-0659|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> xong bay mất 20k tiền net >> ờ không, nói chơi thôi|NONE
+30-0660|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> tầm 8h sáng mai thế nào cũng phải đi siêu âm, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=08:00
+30-0661|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> lương về mà chưa kịp ấm chỗ đã đi 50k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=50000
+30-0662|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> Tuấn với mình mỗi đứa bỏ ra 70k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0663|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> không biết thứ 2 tuần sau có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-21
+30-0664|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với đứa bạn có việc xíu >> dao nay tien cu di dau het|AI_SUGGEST command=REPORT_TOTAL
+30-0665|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|hôm nay lu bu quá trời >> hom qua quen ghi, di cho chac co 65k|AI_SUGGEST command=EXPENSE_ADD amount=65000 date=2026-12-15
+30-0666|Bật tắt và giới hạn|tự soạn|cất riêng|thêm từ đệm|bật AI đi >> này mỗi ngày tối đa 20 câu|AI_SET daily_limit=20
+30-0667|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Tuấn bảo cho Linh vay 250.000đ mà chưa đưa|NONE
+30-0668|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> ê giá mà có 15k trong tay|NONE
+30-0669|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hồi đó 1 củ to lắm|NONE
+30-0670|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> phim đó doanh thu 3tr5|NONE
+30-0671|Câu không nên đoán|tự soạn|cất riêng|chuẩn|kể chuyện nghe chơi >> định mua cái áo 1 củ mà thôi|NONE
+30-0672|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> Binh noi mai 11h trua no hop|NONE
+30-0673|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> có khi thứ 2 tuần sau mình đi cũng nên|ASK
+30-0674|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hình như thiếu Yến tiền|ASK person=Yến
+30-0675|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 8h sáng gì đó|ASK
+30-0676|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> lỡ Hoa đòi thì sao|NONE
+30-0677|Dễ nhầm|tự soạn|mở|không dấu|kể chuyện nghe chơi >> an trua 45 nghin|EXPENSE_ADD amount=45000
+30-0678|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> mai 7h nhắc đón con|REMINDER_ADD date=2026-12-17 time=07:00 item=đón con
+30-0679|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> cho Hạnh vay 50k|DEBT_ADD person=Hạnh amount=50000
+30-0680|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 100k tiền gửi xe|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0681|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tính ra tiền net ngốn hết 20k|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0682|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|để kể bot nghe >> mà cô hàng xóm quên ví nên mk trả giùm 30 ngàn|AI_SUGGEST command=DEBT_ADD amount=30000
+30-0683|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|để kể bot nghe >> tam 2h chieu mai the nao cung phai don con, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=14:00
+30-0684|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> Quan hen chu nhat tra 1tr2, khong biet co nho khong|AI_SUGGEST command=DEBT_DUE person=Quân date=2026-12-20
+30-0685|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> bữa trước Phong cho mượn 200 nghìn, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Phong
+30-0686|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> xong bay mất 50k tiền net >> u ghi di|EXPENSE_ADD amount=50000
+30-0687|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 65k tiền cơm >> không, nói chơi thôi|NONE
+30-0688|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> tầm 7h mai thế nào cũng phải nộp bài tập, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=07:00
+30-0689|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> luong ve ma chua kip am cho da di 1tr2 tien nha|AI_SUGGEST command=EXPENSE_ADD amount=1200000
+30-0690|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> Phong voi minh moi dua bo ra 25k mua qua|AI_SUGGEST command=EXPENSE_ADD amount=25000
+30-0691|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> ê không biết mai có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-17
+30-0692|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với ông anh có việc xíu >> dạo này tiền cứ đi đâu hết|AI_SUGGEST command=REPORT_TOTAL
+30-0693|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> hôm qua quên ghi, đi chợ chắc cỡ 25k|AI_SUGGEST command=EXPENSE_ADD amount=25000 date=2026-12-15
+30-0694|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|cho bot dùng AI với câu khó >> moi ngay toi da 20 cau|AI_SET daily_limit=20
+30-0695|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Lan bảo cho Khoa vay 75 ngàn mà chưa đưa|NONE
+30-0696|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> giá mà có 75 ngàn trong tay|NONE
+30-0697|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hồi đó 2 triệu to lắm|NONE
+30-0698|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 35k|NONE
+30-0699|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 35k mà thôi|NONE
+30-0700|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> à Linh nói mai 19h45 nó họp|NONE
+30-0701|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> có khi ngày 30 mình đi cũng nên|ASK
+30-0702|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Vy tiền|ASK person=Vy
+30-0703|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> chac khoang 5h chieu gi do|ASK
+30-0704|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> lỡ Quân đòi thì sao|NONE
+30-0705|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> an trua 25k|EXPENSE_ADD amount=25000
+30-0706|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> mai 9 gio toi nhac nop bai tap|REMINDER_ADD date=2026-12-17 time=21:00 item=nộp bài tập
+30-0707|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> cho Vy vay 15k nghen|DEBT_ADD person=Vy amount=15000
+30-0708|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> xong bay mat 25k tien gui xe|AI_SUGGEST command=EXPENSE_ADD amount=25000
+30-0709|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> tính ra tiền thuốc ngốn hết 30 ngàn nhe|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0710|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> mà cô hàng xóm quên ví nên mình trả giùm 70k|AI_SUGGEST command=DEBT_ADD amount=70000
+30-0711|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> tầm 15h mai thế nào cũng phải sạc xe điện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=15:00
+30-0712|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> Linh hẹn thứ 7 này trả 450k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Linh date=2026-12-19
+30-0713|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> bữa trước Phong cho mượn 50k, nay mới trả được một nửa nhe|AI_SUGGEST command=DEBT_PAY person=Phong
+30-0714|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> xong bay mat 70k tien gui xe >> ừ ghi đi|EXPENSE_ADD amount=70000
+30-0715|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> xong bay mat 100k ly tra da >> không, nói chơi thôi|NONE
+30-0716|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> tam 9h30 mai the nao cung phai sac xe dien, so quen ghe >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=09:30
+30-0717|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> lương về mà chưa kịp ấm chỗ đã đi 450k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=450000
+30-0718|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|mệt ghê, mới về tới nhà >> Quân vs mk mỗi đứa bỏ ra 65k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-0719|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> không biết thứ 7 này có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-19
+30-0720|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với bà chị có việc xíu >> dao nay tien cu di dau het|AI_SUGGEST command=REPORT_TOTAL
+30-0721|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> hôm qua quên ghi, đi chợ chắc cỡ 50k|AI_SUGGEST command=EXPENSE_ADD amount=50000 date=2026-12-15
+30-0722|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|sao bot không hiểu câu mình vừa nói >> mỗi ngày tối đa 20 câu|AI_SET daily_limit=20
+30-0723|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Mai bảo cho Thảo vay 15k mà chưa đưa|NONE
+30-0724|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> giá mà có 75 ngàn trong tay|NONE
+30-0725|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hồi đó 1 củ to lắm|NONE
+30-0726|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> phim đó doanh thu 60 nghìn|NONE
+30-0727|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nói chuyện với mình chút đi >> định mua cái áo 50k mà thôi|NONE
+30-0728|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Yến nói mai 10 giờ kém 15 nó họp|NONE
+30-0729|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> có khi chủ nhật mình đi cũng nên|ASK
+30-0730|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Trang tiền|ASK person=Trang
+30-0731|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> chắc khoảng 2h chiều gì đó|ASK
+30-0732|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> lo Ngoc doi thi sao|NONE
+30-0733|Dễ nhầm|tự soạn|mở|không dấu|kể chuyện nghe chơi >> an trua 100k|EXPENSE_ADD amount=100000
+30-0734|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> mai 6 rưỡi sáng nhắc đổ rác nhá|REMINDER_ADD date=2026-12-17 time=06:30 item=đổ rác
+30-0735|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> cho Minh vay 90k|DEBT_ADD person=Minh amount=90000
+30-0736|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với cô hàng xóm có việc xíu >> ừm xong bay mất 65k ly trà đá|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-0737|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với thằng em có việc xíu >> tính ra tiền thuốc ngốn hết 25k|AI_SUGGEST command=EXPENSE_ADD amount=25000
+30-0738|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> mà đứa bạn quên ví nên mình trả giùm 45 nghìn|AI_SUGGEST command=DEBT_ADD amount=45000
+30-0739|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với đứa bạn có việc xíu >> tầm 19h45 mai thế nào cũng phải khám răng, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=19:45
+30-0740|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với ông anh có việc xíu >> Minh hen mung 1 thang sau tra 200 nghin, khong biet co nho khong|AI_SUGGEST command=DEBT_DUE person=Minh date=2027-01-01
+30-0741|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với thằng em có việc xíu >> bữa trước Hùng cho mượn 60 nghìn, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Hùng
+30-0742|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> xong bay mất 100k tiền gửi xe >> ừ ghi đi|EXPENSE_ADD amount=100000
+30-0743|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với ông anh có việc xíu >> xong bay mat 100k tien net >> không, nói chơi thôi|NONE
+30-0744|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với ông anh có việc xíu >> tầm 7h mai thế nào cũng phải gửi hồ sơ, sợ quên ghê >> ờ đặt giúp nha|REMINDER_ADD date=2026-12-17 time=07:00
+30-0745|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với ông anh có việc xíu >> luong ve ma chua kip am cho da di 250.000d tien nha|AI_SUGGEST command=EXPENSE_ADD amount=250000
+30-0746|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với đứa bạn có việc xíu >> Bình với mình mỗi đứa bỏ ra 35k mua quà nhá|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0747|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với ông anh có việc xíu >> không biết ngày 30 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-30
+30-0748|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|nãy đi với thằng em có việc xíu >> hom qua quen ghi, di cho chac co 65k|AI_SUGGEST command=EXPENSE_ADD amount=65000 date=2026-12-15
+30-0749|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|sao bot không hiểu câu mình vừa nói >> moi ngay toi da 5 cau|AI_SET daily_limit=5
+30-0750|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Nam bảo cho Khoa vay 1tr2 mà chưa đưa|NONE
+30-0751|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> giá mà có 1tr2 trong tay|NONE
+30-0752|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hồi đó 3tr5 to lắm|NONE
+30-0753|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> phim do doanh thu 35k|NONE
+30-0754|Câu không nên đoán|tự soạn|cất riêng|chuẩn|kể chuyện nghe chơi >> định mua cái áo 450k mà thôi|NONE
+30-0755|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Phong nói mai 9 giờ tối nó họp|NONE
+30-0756|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> ờ có khi mai mình đi cũng nên|ASK
+30-0757|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> à hình như thiếu Linh tiền|ASK person=Linh
+30-0758|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 10 giờ kém 15 gì đó|ASK
+30-0759|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> lo Phong doi thi sao|NONE
+30-0760|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> ăn trưa 50k nghen|EXPENSE_ADD amount=50000
+30-0761|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 8h sáng nhắc đổ rác|REMINDER_ADD date=2026-12-17 time=08:00 item=đổ rác
+30-0762|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> cho Vy vay 500k|DEBT_ADD person=Vy amount=500000
+30-0763|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 70k tiền thuốc|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0764|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|hôm nay lu bu quá trời >> tinh ra tien net ngon het 50k|AI_SUGGEST command=EXPENSE_ADD amount=50000
+30-0765|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> ma thang em quen vi nen minh tra gium 100k|AI_SUGGEST command=DEBT_ADD amount=100000
+30-0766|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> tầm 5h chiều mai thế nào cũng phải trả sách thư viện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=17:00
+30-0767|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> Sơn hẹn mùng 1 tháng sau trả 1 củ, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Sơn date=2027-01-01
+30-0768|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> bữa trước Khoa cho mượn 60 nghìn, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Khoa
+30-0769|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 45 nghìn tiền gửi xe >> ừ ghi đi|EXPENSE_ADD amount=45000
+30-0770|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 30 ngàn tiền gửi xe >> không, nói chơi thôi|NONE
+30-0771|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> tam 19h45 mai the nao cung phai dong tien dien, so quen ghe >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=19:45
+30-0772|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> lương về mà chưa kịp ấm chỗ đã đi 90k tiền nhà nhé|AI_SUGGEST command=EXPENSE_ADD amount=90000
+30-0773|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> bot ơi Hạnh với mình mỗi đứa bỏ ra 45 nghìn mua quà|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-0774|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> ừm không biết thứ 7 này có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-19
+30-0775|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> hôm qua quên ghi, đi chợ chắc cỡ 70k|AI_SUGGEST command=EXPENSE_ADD amount=70000 date=2026-12-15
+30-0776|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|sao bot không hiểu câu mình vừa nói >> mỗi ngày tối đa 15 câu|AI_SET daily_limit=15
+30-0777|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Hạnh bảo cho Bình vay 50k mà chưa đưa|NONE
+30-0778|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> gia ma co 2 trieu trong tay|NONE
+30-0779|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> hoi do 35k to lam|NONE
+30-0780|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> phim đó doanh thu 250.000đ|NONE
+30-0781|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 250.000đ mà thôi|NONE
+30-0782|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> Trang noi mai 5h chieu no hop|NONE
+30-0783|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> co khi mung 1 thang sau minh di cung nen|ASK
+30-0784|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Hạnh tiền|ASK person=Hạnh
+30-0785|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> chắc khoảng 15h gì đó|ASK
+30-0786|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> lỡ Mai đòi thì sao|NONE
+30-0787|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 80k|EXPENSE_ADD amount=80000
+30-0788|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> mai 15h nhắc khám răng nghen|REMINDER_ADD date=2026-12-17 time=15:00 item=khám răng
+30-0789|Dễ nhầm|tự soạn|mở|không dấu|kể chuyện nghe chơi >> cho Tuan vay 50k|DEBT_ADD person=Tuấn amount=50000
+30-0790|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 100k vé xe|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0791|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tính ra tiền gửi xe ngốn hết 35k|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0792|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> mà ông anh quên ví nên mình trả giùm 80k|AI_SUGGEST command=DEBT_ADD amount=80000
+30-0793|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tầm 8h sáng mai thế nào cũng phải nộp báo cáo, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0794|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|để kể bot nghe >> Khoa hẹn ngày 30 trả 450k, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Khoa date=2026-12-30
+30-0795|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|để kể bot nghe >> bua truoc Thao cho muon 75 ngan, nay moi tra duoc mot nua|AI_SUGGEST command=DEBT_PAY person=Thảo
+30-0796|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 50k vé xe >> ừ ghi đi|EXPENSE_ADD amount=50000
+30-0797|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> xong bay mất 50k vé xe >> khong, noi choi thoi|NONE
+30-0798|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> tầm 8h sáng mai thế nào cũng phải trả sách thư viện, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=08:00
+30-0799|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> lương về mà chưa kịp ấm chỗ đã đi 90k tiền nhà nha|AI_SUGGEST command=EXPENSE_ADD amount=90000
+30-0800|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|để kể bot nghe >> Linh vs mk mỗi đứa bỏ ra 80k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0801|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> khong biet ngay kia co ket gi khong nhi|AI_SUGGEST command=AGENDA_QUERY date=2026-12-18
+30-0802|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|mệt ghê, mới về tới nhà >> hom qua quen ghi, di cho chac co 25k|AI_SUGGEST command=EXPENSE_ADD amount=25000 date=2026-12-15
+30-0803|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|sao bot không hiểu câu mình vừa nói >> mỗi ngày tối đa 45 câu|AI_SET daily_limit=45
+30-0804|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nói chuyện với mình chút đi >> ờ Phong bảo cho Hùng vay 1tr2 mà chưa đưa|NONE
+30-0805|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> giá mà có 3tr5 trong tay|NONE
+30-0806|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hồi đó 500k to lắm|NONE
+30-0807|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> phim đó doanh thu 450k|NONE
+30-0808|Câu không nên đoán|tự soạn|cất riêng|chuẩn|kể chuyện nghe chơi >> định mua cái áo 15k mà thôi|NONE
+30-0809|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nói chuyện với mình chút đi >> bot ơi Linh nói mai 6 rưỡi sáng nó họp|NONE
+30-0810|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> có khi 5/1 mình đi cũng nên|ASK
+30-0811|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Vy tiền|ASK person=Vy
+30-0812|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 8h tối gì đó|ASK
+30-0813|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> lo Phong doi thi sao|NONE
+30-0814|Dễ nhầm|tự soạn|mở|không dấu|bật AI đi >> an trua 45 nghin|EXPENSE_ADD amount=45000
+30-0815|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 9h30 nhắc sạc xe điện|REMINDER_ADD date=2026-12-17 time=09:30 item=sạc xe điện
+30-0816|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> cho Hùng vay 1 củ|DEBT_ADD person=Hùng amount=1000000
+30-0817|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 65k tiền thuốc|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-0818|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> tính ra ly trà đá ngốn hết 100k nhé|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0819|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> mà thằng em quên ví nên mình trả giùm 70k|AI_SUGGEST command=DEBT_ADD amount=70000
+30-0820|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|mệt ghê, mới về tới nhà >> tam 6 ruoi sang mai the nao cung phai thay bong den, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=06:30
+30-0821|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|mệt ghê, mới về tới nhà >> Quân hẹn ngày kia trả 15k, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Quân date=2026-12-18
+30-0822|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> bữa trước Nam cho mượn 90k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Nam
+30-0823|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 50k tiền thuốc >> ừ ghi đi|EXPENSE_ADD amount=50000
+30-0824|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 20k tiền thuốc >> không, nói chơi thôi|NONE
+30-0825|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> tầm 8h sáng mai thế nào cũng phải mua quà sinh nhật, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=08:00
+30-0826|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> lương về mà chưa kịp ấm chỗ đã đi 35k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0827|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|mệt ghê, mới về tới nhà >> Yến vs mk mỗi đứa bỏ ra 70k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0828|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|mệt ghê, mới về tới nhà >> ko biết ngày kia có kẹt j ko nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-18
+30-0829|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> hôm qua quên ghi, đi chợ chắc cỡ 20k nhá|AI_SUGGEST command=EXPENSE_ADD amount=20000 date=2026-12-15
+30-0830|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|bật AI đi >> mỗi ngày tối đa 10 câu|AI_SET daily_limit=10
+30-0831|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Quân bảo cho Tuấn vay 3tr5 mà chưa đưa|NONE
+30-0832|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> giá mà có 60 nghìn trong tay|NONE
+30-0833|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hồi đó 75 ngàn to lắm|NONE
+30-0834|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 75 ngàn|NONE
+30-0835|Câu không nên đoán|tự soạn|cất riêng|chuẩn|kể chuyện nghe chơi >> định mua cái áo 200 nghìn mà thôi|NONE
+30-0836|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> ừm Nam nói mai 7h nó họp|NONE
+30-0837|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> có khi ngày kia mình đi cũng nên|ASK
+30-0838|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Tuấn tiền|ASK person=Tuấn
+30-0839|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 5h chiều gì đó|ASK
+30-0840|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> lo Nam doi thi sao|NONE
+30-0841|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 20k|EXPENSE_ADD amount=20000
+30-0842|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> mai 15h nhắc trả sách thư viện|REMINDER_ADD date=2026-12-17 time=15:00 item=trả sách thư viện
+30-0843|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> cho Yến vay 75 ngàn|DEBT_ADD person=Yến amount=75000
+30-0844|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> xong bay mất 70k tiền net|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0845|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với bà chị có việc xíu >> tính ra tiền thuốc ngốn hết 70k nhe|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0846|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> mà thằng em quên ví nên mình trả giùm 65k|AI_SUGGEST command=DEBT_ADD amount=65000
+30-0847|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với thằng em có việc xíu >> tầm 8h sáng mai thế nào cũng phải mua quà sinh nhật, sợ quên ghê nha|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0848|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với thằng em có việc xíu >> Hoa hen thu 7 nay tra 120k, khong biet co nho khong|AI_SUGGEST command=DEBT_DUE person=Hoa date=2026-12-19
+30-0849|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với ông anh có việc xíu >> bữa trước Vy cho mượn 180k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Vy
+30-0850|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> xong bay mất 20k vé xe >> ừ ghi đi|EXPENSE_ADD amount=20000
+30-0851|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với thằng em có việc xíu >> xong bay mất 25k tiền gửi xe >> khong, noi choi thoi|NONE
+30-0852|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tầm 19h45 mai thế nào cũng phải đóng tiền điện, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=19:45
+30-0853|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> lương về mà chưa kịp ấm chỗ đã đi 1tr2 tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=1200000
+30-0854|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với ông anh có việc xíu >> Minh với mình mỗi đứa bỏ ra 20k mua quà nha|AI_SUGGEST command=EXPENSE_ADD amount=20000
+30-0855|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> không biết 25/12 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-25
+30-0856|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với bà chị có việc xíu >> hôm qua quên ghi, đi chợ chắc cỡ 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000 date=2026-12-15
+30-0857|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|cho bot dùng AI với câu khó >> moi ngay toi da 10 cau|AI_SET daily_limit=10
+30-0858|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Trang bảo cho Lan vay 250.000đ mà chưa đưa|NONE
+30-0859|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> giá mà có 1 củ trong tay|NONE
+30-0860|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> hoi do 1 cu to lam|NONE
+30-0861|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> phim đó doanh thu 1 củ|NONE
+30-0862|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 200 nghìn mà thôi|NONE
+30-0863|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Lan nói mai 7h nó họp|NONE
+30-0864|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> có khi mai mình đi cũng nên|ASK
+30-0865|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Quân tiền|ASK person=Quân
+30-0866|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 9 giờ tối gì đó|ASK
+30-0867|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> lỡ Khoa đòi thì sao|NONE
+30-0868|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 50k|EXPENSE_ADD amount=50000
+30-0869|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> mai 7h nhắc đi siêu âm nhe|REMINDER_ADD date=2026-12-17 time=07:00 item=đi siêu âm
+30-0870|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> ê cho Trang vay 15k|DEBT_ADD person=Trang amount=15000
+30-0871|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> xong bay mất 80k tiền net nha|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0872|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> tính ra tiền cơm ngốn hết 70k|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0873|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> mà đứa bạn quên ví nên mình trả giùm 35k|AI_SUGGEST command=DEBT_ADD amount=35000
+30-0874|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|hôm nay lu bu quá trời >> tam 8h sang mai the nao cung phai hop nhom, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0875|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|hôm nay lu bu quá trời >> Thảo hẹn 5/1 trả 90k, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Thảo date=2027-01-05
+30-0876|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|hôm nay lu bu quá trời >> bua truoc Hoa cho muon 200 nghin, nay moi tra duoc mot nua|AI_SUGGEST command=DEBT_PAY person=Hoa
+30-0877|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 65k vé xe >> ừ ghi đi|EXPENSE_ADD amount=65000
+30-0878|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> xong bay mat 20k tien gui xe >> ko, nói chơi thôi|NONE
+30-0879|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> tầm 11h trưa mai thế nào cũng phải đi siêu âm, sợ quên ghê >> ờ đặt giúp nha|REMINDER_ADD date=2026-12-17 time=11:00
+30-0880|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> lương về mà chưa kịp ấm chỗ đã đi 500k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=500000
+30-0881|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> Tuấn với mình mỗi đứa bỏ ra 100k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-0882|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> không biết chủ nhật có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-20
+30-0883|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|mệt ghê, mới về tới nhà >> hôm qua quên ghi, đi chợ chắc cỡ 35k nhé|AI_SUGGEST command=EXPENSE_ADD amount=35000 date=2026-12-15
+30-0884|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|bật AI đi >> mỗi ngày tối đa 45 câu|AI_SET daily_limit=45
+30-0885|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Linh bảo cho Bình vay 250.000đ mà chưa đưa|NONE
+30-0886|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> giá mà có 1 củ trong tay|NONE
+30-0887|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> hoi do 120k to lam|NONE
+30-0888|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> phim đó doanh thu 15k|NONE
+30-0889|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nói chuyện với mình chút đi >> định mua cái áo 1tr2 mà thôi|NONE
+30-0890|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Nam nói mai 10 giờ kém 15 nó họp|NONE
+30-0891|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> có khi thứ 7 này mình đi cũng nên|ASK
+30-0892|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Phong tiền|ASK person=Phong
+30-0893|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> chắc khoảng 9 giờ tối gì đó|ASK
+30-0894|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nói chuyện với mình chút đi >> à lỡ Dũng đòi thì sao|NONE
+30-0895|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 30 ngàn|EXPENSE_ADD amount=30000
+30-0896|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> mai 10 giờ kém 15 nhắc họp nhóm|REMINDER_ADD date=2026-12-17 time=09:45 item=họp nhóm
+30-0897|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> cho Tuấn vay 15k|DEBT_ADD person=Tuấn amount=15000
+30-0898|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> xong bay mất 35k vé xe nhe|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0899|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tính ra tiền gửi xe ngốn hết 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0900|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> mà bà chị quên ví nên mình trả giùm 70k|AI_SUGGEST command=DEBT_ADD amount=70000
+30-0901|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tầm 11h trưa mai thế nào cũng phải trả sách thư viện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=11:00
+30-0902|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> Thảo hẹn ngày kia trả 75 ngàn, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Thảo date=2026-12-18
+30-0903|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> bữa trước Khoa cho mượn 60 nghìn, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Khoa
+30-0904|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> xong bay mất 80k ly trà đá nhe >> ừ ghi đi|EXPENSE_ADD amount=80000
+30-0905|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 20k tiền cơm >> không, nói chơi thôi|NONE
+30-0906|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> tầm 5h chiều mai thế nào cũng phải sạc xe điện, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=17:00
+30-0907|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> bot ơi lương về mà chưa kịp ấm chỗ đã đi 200 nghìn tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=200000
+30-0908|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> Hoa với mình mỗi đứa bỏ ra 45 nghìn mua quà|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-0909|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|để kể bot nghe >> ko biết 25/12 có kẹt j ko nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-25
+30-0910|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> hôm qua quên ghi, đi chợ chắc cỡ 20k|AI_SUGGEST command=EXPENSE_ADD amount=20000 date=2026-12-15
+30-0911|Bật tắt và giới hạn|tự soạn|cất riêng|thêm từ đệm|bật AI đi >> mỗi ngày tối đa 5 câu nhe|AI_SET daily_limit=5
+30-0912|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Hùng bảo cho Phong vay 250.000đ mà chưa đưa|NONE
+30-0913|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> giá mà có 120k trong tay|NONE
+30-0914|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hồi đó 500k to lắm|NONE
+30-0915|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 1tr2|NONE
+30-0916|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 1tr2 mà thôi|NONE
+30-0917|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Dũng nói mai 9h30 nó họp|NONE
+30-0918|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> có khi mùng 1 tháng sau mình đi cũng nên|ASK
+30-0919|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Phong tiền|ASK person=Phong
+30-0920|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> chắc khoảng 11h trưa gì đó|ASK
+30-0921|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> lỡ Hùng đòi thì sao|NONE
+30-0922|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 65k|EXPENSE_ADD amount=65000
+30-0923|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 9h30 nhắc lấy đồ giặt|REMINDER_ADD date=2026-12-17 time=09:30 item=lấy đồ giặt
+30-0924|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> cho Nam vay 250.000đ|DEBT_ADD person=Nam amount=250000
+30-0925|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 45 nghìn ly trà đá|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-0926|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tính ra tiền net ngốn hết 70k|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0927|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> mà cô hàng xóm quên ví nên mình trả giùm 80k|AI_SUGGEST command=DEBT_ADD amount=80000
+30-0928|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> tầm 8h sáng mai thế nào cũng phải trả sách thư viện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0929|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> ừm Phong hẹn ngày kia trả 50k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Phong date=2026-12-18
+30-0930|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|viết tắt|mệt ghê, mới về tới nhà >> bữa trước Hạnh cho mượn 200 nghìn, nay mới trả dc một nửa|AI_SUGGEST command=DEBT_PAY person=Hạnh
+30-0931|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 45 nghìn tiền gửi xe >> ừ ghi đi|EXPENSE_ADD amount=45000
+30-0932|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> bot ơi xong bay mất 50k tiền net >> khong, noi choi thoi|NONE
+30-0933|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> tầm 19h45 mai thế nào cũng phải đổ rác, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=19:45
+30-0934|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> lương về mà chưa kịp ấm chỗ đã đi 3tr5 tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=3500000
+30-0935|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> Lan với mình mỗi đứa bỏ ra 50k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=50000
+30-0936|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> không biết thứ 2 tuần sau có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-21
+30-0937|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với bà chị có việc xíu >> hôm qua quên ghi, đi chợ chắc cỡ 80k|AI_SUGGEST command=EXPENSE_ADD amount=80000 date=2026-12-15
+30-0938|Bật tắt và giới hạn|tự soạn|cất riêng|không dấu|cho bot dùng AI với câu khó >> moi ngay toi da 45 cau|AI_SET daily_limit=45
+30-0939|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Phong bảo cho Nam vay 450k mà chưa đưa|NONE
+30-0940|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> giá mà có 200 nghìn trong tay|NONE
+30-0941|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hồi đó 450k to lắm|NONE
+30-0942|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> ờ phim đó doanh thu 200 nghìn|NONE
+30-0943|Câu không nên đoán|tự soạn|cất riêng|không dấu|nay chán quá >> dinh mua cai ao 3tr5 ma thoi|NONE
+30-0944|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Mai nói mai 2h chiều nó họp|NONE
+30-0945|Câu không nên đoán|tự soạn|mở|viết tắt|nay chán quá >> có khi 5/1 mk đi cũng nên|ASK
+30-0946|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Hùng tiền|ASK person=Hùng
+30-0947|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> chắc khoảng 19h45 gì đó|ASK
+30-0948|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> lo Quan doi thi sao|NONE
+30-0949|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ăn trưa 35k|EXPENSE_ADD amount=35000
+30-0950|Dễ nhầm|tự soạn|mở|không dấu|kể chuyện nghe chơi >> mai 9h30 nhac kham rang|REMINDER_ADD date=2026-12-17 time=09:30 item=khám răng
+30-0951|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> cho Dũng vay 2 triệu|DEBT_ADD person=Dũng amount=2000000
+30-0952|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> xong bay mất 35k tiền thuốc|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-0953|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tính ra tiền thuốc ngốn hết 70k|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-0954|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> mà thằng em quên ví nên mình trả giùm 80k|AI_SUGGEST command=DEBT_ADD amount=80000
+30-0955|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tầm 8h tối mai thế nào cũng phải khám răng, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=20:00
+30-0956|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với bà chị có việc xíu >> ê Khoa hẹn ngày 30 trả 450k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Khoa date=2026-12-30
+30-0957|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với đứa bạn có việc xíu >> bữa trước Ngọc cho mượn 450k, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Ngọc
+30-0958|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với bà chị có việc xíu >> xong bay mất 80k tiền net >> ừ ghi đi|EXPENSE_ADD amount=80000
+30-0959|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với bà chị có việc xíu >> ờ xong bay mất 65k tiền net >> ko, nói chơi thôi|NONE
+30-0960|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với thằng em có việc xíu >> tầm 15h mai thế nào cũng phải nộp báo cáo, sợ quên ghê >> o dat giup|REMINDER_ADD date=2026-12-17 time=15:00
+30-0961|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> lương về mà chưa kịp ấm chỗ đã đi 90k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=90000
+30-0962|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với cô hàng xóm có việc xíu >> Lan với mình mỗi đứa bỏ ra 80k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-0963|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với ông anh có việc xíu >> khong biet thu 6 co ket gi khong nhi|AI_SUGGEST command=AGENDA_QUERY date=2026-12-18
+30-0964|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> hôm qua quên ghi, đi chợ chắc cỡ 100k|AI_SUGGEST command=EXPENSE_ADD amount=100000 date=2026-12-15
+30-0965|Bật tắt và giới hạn|tự soạn|cất riêng|chuẩn|bật AI đi >> mỗi ngày tối đa 15 câu|AI_SET daily_limit=15
+30-0966|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Mai bảo cho Thảo vay 60 nghìn mà chưa đưa|NONE
+30-0967|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> giá mà có 1tr2 trong tay|NONE
+30-0968|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> bot ơi hồi đó 15k to lắm|NONE
+30-0969|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> phim đó doanh thu 120k|NONE
+30-0970|Câu không nên đoán|tự soạn|cất riêng|chuẩn|kể chuyện nghe chơi >> định mua cái áo 120k mà thôi|NONE
+30-0971|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nói chuyện với mình chút đi >> này Thảo nói mai 15h nó họp|NONE
+30-0972|Câu không nên đoán|tự soạn|mở|viết tắt|nói chuyện với mình chút đi >> có khi 25/12 mk đi cũng nên|ASK
+30-0973|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Nam tiền|ASK person=Nam
+30-0974|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 7h gì đó|ASK
+30-0975|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> lỡ Bình đòi thì sao|NONE
+30-0976|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ăn trưa 100k|EXPENSE_ADD amount=100000
+30-0977|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> mai 10 giờ kém 15 nhắc đi siêu âm nghen|REMINDER_ADD date=2026-12-17 time=09:45 item=đi siêu âm
+30-0978|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật AI đi >> cho Hoa vay 200 nghìn giúp mình|DEBT_ADD person=Hoa amount=200000
+30-0979|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> này xong bay mất 65k vé xe|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-0980|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> tính ra tiền cơm ngốn hết 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-0981|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> ma thang em quen vi nen minh tra gium 35k|AI_SUGGEST command=DEBT_ADD amount=35000
+30-0982|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|hôm nay lu bu quá trời >> tam 8h sang mai the nao cung phai nop bai tap, so quen ghe|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=08:00
+30-0983|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> Hanh hen thu 2 tuan sau tra 35k, khong biet co nho khong|AI_SUGGEST command=DEBT_DUE person=Hạnh date=2026-12-21
+30-0984|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> bữa trước Lan cho mượn 200 nghìn, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Lan
+30-0985|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> xong bay mất 30 ngàn tiền cơm >> ừ ghi đi|EXPENSE_ADD amount=30000
+30-0986|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> xong bay mất 30 ngàn tiền net >> khong, noi choi thoi|NONE
+30-0987|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> tầm 9 giờ tối mai thế nào cũng phải thay bóng đèn, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=21:00
+30-0988|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> lương về mà chưa kịp ấm chỗ đã đi 200 nghìn tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=200000
+30-0989|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> Thảo với mình mỗi đứa bỏ ra 65k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-0990|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> không biết thứ 2 tuần sau có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-21
+30-0991|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> hôm qua quên ghi, đi chợ chắc cỡ 80k|AI_SUGGEST command=EXPENSE_ADD amount=80000 date=2026-12-15
+30-0992|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> Thao bao cho Phong vay 1 cu ma chua dua|NONE
+30-0993|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> giá mà có 50k trong tay|NONE
+30-0994|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> hoi do 450k to lam|NONE
+30-0995|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> phim đó doanh thu 1tr2|NONE
+30-0996|Câu không nên đoán|tự soạn|cất riêng|thêm từ đệm|kể chuyện nghe chơi >> à định mua cái áo 2 triệu mà thôi|NONE
+30-0997|Câu không nên đoán|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> bot ơi Vy nói mai 15h nó họp|NONE
+30-0998|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> có khi ngày 30 mình đi cũng nên|ASK
+30-0999|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hình như thiếu Ngọc tiền|ASK person=Ngọc
+30-1000|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> chắc khoảng 15h gì đó|ASK
+30-1001|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> lỡ Mai đòi thì sao|NONE
+30-1002|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ăn trưa 70k|EXPENSE_ADD amount=70000
+30-1003|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> ờ mai 15h nhắc đóng tiền điện|REMINDER_ADD date=2026-12-17 time=15:00 item=đóng tiền điện
+30-1004|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> cho Minh vay 15k nhé|DEBT_ADD person=Minh amount=15000
+30-1005|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 25k tiền gửi xe|AI_SUGGEST command=EXPENSE_ADD amount=25000
+30-1006|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tính ra ly trà đá ngốn hết 80k|AI_SUGGEST command=EXPENSE_ADD amount=80000
+30-1007|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> ma thang em quen vi nen minh tra gium 20k|AI_SUGGEST command=DEBT_ADD amount=20000
+30-1008|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> tầm 15h mai thế nào cũng phải sạc xe điện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=15:00
+30-1009|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> Vy hẹn mai trả 90k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Vy date=2026-12-17
+30-1010|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|viết tắt|để kể bot nghe >> bữa trước Linh cho mượn 180k, nay mới trả dc một nửa|AI_SUGGEST command=DEBT_PAY person=Linh
+30-1011|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 25k tiền cơm >> ừ ghi đi|EXPENSE_ADD amount=25000
+30-1012|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 35k ly trà đá >> không, nói chơi thôi|NONE
+30-1013|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|để kể bot nghe >> tam 9h30 mai the nao cung phai mua qua sinh nhat, so quen ghe >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=09:30
+30-1014|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> lương về mà chưa kịp ấm chỗ đã đi 50k tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=50000
+30-1015|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|để kể bot nghe >> Ngọc vs mk mỗi đứa bỏ ra 65k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-1016|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|để kể bot nghe >> ờ không biết thứ 6 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-18
+30-1017|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|để kể bot nghe >> hôm qua quên ghi, đi chợ chắc cỡ 50k|AI_SUGGEST command=EXPENSE_ADD amount=50000 date=2026-12-15
+30-1018|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Khoa bảo cho Sơn vay 1tr2 mà chưa đưa|NONE
+30-1019|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> giá mà có 450k trong tay|NONE
+30-1020|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hồi đó 50k to lắm|NONE
+30-1021|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 450k|NONE
+30-1022|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nay chán quá >> định mua cái áo 90k mà thôi|NONE
+30-1023|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> Bình nói mai 7h nó họp|NONE
+30-1024|Câu không nên đoán|tự soạn|mở|không dấu|nói chuyện với mình chút đi >> co khi thu 7 nay minh di cung nen|ASK
+30-1025|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hình như thiếu Thảo tiền|ASK person=Thảo
+30-1026|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> ừm chắc khoảng 2h chiều gì đó|ASK
+30-1027|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> lỡ Yến đòi thì sao|NONE
+30-1028|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> ăn trưa 65k|EXPENSE_ADD amount=65000
+30-1029|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 10 giờ kém 15 nhắc tưới cây|REMINDER_ADD date=2026-12-17 time=09:45 item=tưới cây
+30-1030|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> cho Thảo vay 3tr5|DEBT_ADD person=Thảo amount=3500000
+30-1031|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 100k tiền gửi xe|AI_SUGGEST command=EXPENSE_ADD amount=100000
+30-1032|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> tính ra vé xe ngốn hết 35k|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-1033|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> ma ba chi quen vi nen minh tra gium 25k|AI_SUGGEST command=DEBT_ADD amount=25000
+30-1034|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> tầm 19h45 mai thế nào cũng phải họp nhóm, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=19:45
+30-1035|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> Tuan hen thu 2 tuan sau tra 2 trieu, khong biet co nho khong|AI_SUGGEST command=DEBT_DUE person=Tuấn date=2026-12-21
+30-1036|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|viết tắt|mệt ghê, mới về tới nhà >> bữa trước Hùng cho mượn 250.000đ, nay mới trả dc một nửa|AI_SUGGEST command=DEBT_PAY person=Hùng
+30-1037|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 80k tiền cơm >> ừ ghi đi|EXPENSE_ADD amount=80000
+30-1038|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> xong bay mất 35k ly trà đá >> không, nói chơi thôi|NONE
+30-1039|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> tầm 9h30 mai thế nào cũng phải tưới cây, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=09:30
+30-1040|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> lương về mà chưa kịp ấm chỗ đã đi 1 củ tiền nhà|AI_SUGGEST command=EXPENSE_ADD amount=1000000
+30-1041|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|mệt ghê, mới về tới nhà >> Khoa với mình mỗi đứa bỏ ra 70k mua quà|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-1042|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|mệt ghê, mới về tới nhà >> ê không biết 25/12 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-25
+30-1043|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|mệt ghê, mới về tới nhà >> hôm qua quên ghi, đi chợ chắc cỡ 100k|AI_SUGGEST command=EXPENSE_ADD amount=100000 date=2026-12-15
+30-1044|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> Yến bảo cho Quân vay 50k mà chưa đưa|NONE
+30-1045|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> giá mà có 180k trong tay|NONE
+30-1046|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hồi đó 3tr5 to lắm|NONE
+30-1047|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 90k|NONE
+30-1048|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nói chuyện với mình chút đi >> định mua cái áo 120k mà thôi|NONE
+30-1049|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Sơn nói mai 19h45 nó họp|NONE
+30-1050|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> có khi ngày kia mình đi cũng nên|ASK
+30-1051|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> hình như thiếu Lan tiền|ASK person=Lan
+30-1052|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> chắc khoảng 10 giờ kém 15 gì đó|ASK
+30-1053|Câu không nên đoán|tự soạn|mở|chuẩn|nói chuyện với mình chút đi >> lỡ Sơn đòi thì sao|NONE
+30-1054|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> ăn trưa 70k|EXPENSE_ADD amount=70000
+30-1055|Dễ nhầm|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> mai 5h chiều nhắc mua quà sinh nhật|REMINDER_ADD date=2026-12-17 time=17:00 item=mua quà sinh nhật
+30-1056|Dễ nhầm|tự soạn|mở|thêm từ đệm|kể chuyện nghe chơi >> cho Hùng vay 75 ngàn nhé|DEBT_ADD person=Hùng amount=75000
+30-1057|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> xong bay mất 65k ly trà đá|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-1058|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với ông anh có việc xíu >> tính ra ly trà đá ngốn hết 30 ngàn nghen|AI_SUGGEST command=EXPENSE_ADD amount=30000
+30-1059|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với thằng em có việc xíu >> mà thằng em quên ví nên mình trả giùm 70k|AI_SUGGEST command=DEBT_ADD amount=70000
+30-1060|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với đứa bạn có việc xíu >> tầm 8h tối mai thế nào cũng phải mua quà sinh nhật, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=20:00
+30-1061|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|nãy đi với bà chị có việc xíu >> Hoa hẹn ngày 30 trả 180k, ko biết có nhớ ko|AI_SUGGEST command=DEBT_DUE person=Hoa date=2026-12-30
+30-1062|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|thêm từ đệm|nãy đi với thằng em có việc xíu >> bữa trước Yến cho mượn 3tr5, nay mới trả được một nửa nhé|AI_SUGGEST command=DEBT_PAY person=Yến
+30-1063|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với ông anh có việc xíu >> xong bay mat 30 ngan tien com >> u ghi di|EXPENSE_ADD amount=30000
+30-1064|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|nãy đi với bà chị có việc xíu >> xong bay mất 100k tiền net >> ừm không, nói chơi thôi|NONE
+30-1065|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với cô hàng xóm có việc xíu >> tầm 19h45 mai thế nào cũng phải đi siêu âm, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=19:45
+30-1066|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với ông anh có việc xíu >> luong ve ma chua kip am cho da di 15k tien nha|AI_SUGGEST command=EXPENSE_ADD amount=15000
+30-1067|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|nãy đi với cô hàng xóm có việc xíu >> Hanh voi minh moi dua bo ra 70k mua qua|AI_SUGGEST command=EXPENSE_ADD amount=70000
+30-1068|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|nãy đi với đứa bạn có việc xíu >> không biết 5/1 có kẹt gì không nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2027-01-05
+30-1069|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|nãy đi với thằng em có việc xíu >> hôm qua quên ghi, đi chợ chắc cỡ 30 ngàn|AI_SUGGEST command=EXPENSE_ADD amount=30000 date=2026-12-15
+30-1070|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Quân bảo cho Hùng vay 3tr5 mà chưa đưa|NONE
+30-1071|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> giá mà có 2 triệu trong tay|NONE
+30-1072|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> ừm hồi đó 200 nghìn to lắm|NONE
+30-1073|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 50k|NONE
+30-1074|Câu không nên đoán|tự soạn|cất riêng|không dấu|nói chuyện với mình chút đi >> dinh mua cai ao 3tr5 ma thoi|NONE
+30-1075|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> Yến nói mai 9 giờ tối nó họp|NONE
+30-1076|Câu không nên đoán|tự soạn|mở|không dấu|kể chuyện nghe chơi >> co khi chu nhat minh di cung nen|ASK
+30-1077|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> hình như thiếu Dũng tiền|ASK person=Dũng
+30-1078|Câu không nên đoán|tự soạn|mở|viết tắt|nói chuyện với mình chút đi >> chắc khoảng 9 giờ tối j đó|ASK
+30-1079|Câu không nên đoán|tự soạn|mở|chuẩn|kể chuyện nghe chơi >> lỡ Vy đòi thì sao|NONE
+30-1080|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> mai 19h45 nhắc gọi cho mẹ|REMINDER_ADD date=2026-12-17 time=19:45 item=gọi cho mẹ
+30-1081|Dễ nhầm|tự soạn|mở|chuẩn|bật AI đi >> cho Minh vay 90k|DEBT_ADD person=Minh amount=90000
+30-1082|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> xong bay mat 65k tien gui xe|AI_SUGGEST command=EXPENSE_ADD amount=65000
+30-1083|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|không dấu|để kể bot nghe >> tinh ra ly tra da ngon het 35k|AI_SUGGEST command=EXPENSE_ADD amount=35000
+30-1084|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> ma ba chi quen vi nen minh tra gium 45 nghin|AI_SUGGEST command=DEBT_ADD amount=45000
+30-1085|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> tầm 11h trưa mai thế nào cũng phải sạc xe điện, sợ quên ghê|AI_SUGGEST command=REMINDER_ADD date=2026-12-17 time=11:00
+30-1086|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> Thảo hẹn 5/1 trả 180k, không biết có nhớ không|AI_SUGGEST command=DEBT_DUE person=Thảo date=2027-01-05
+30-1087|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> bữa trước Nam cho mượn 1tr2, nay mới trả được một nửa|AI_SUGGEST command=DEBT_PAY person=Nam
+30-1088|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|để kể bot nghe >> xong bay mất 45 nghìn tiền gửi xe >> ừ ghi đi|EXPENSE_ADD amount=45000
+30-1089|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|hôm nay lu bu quá trời >> xong bay mat 80k tien gui xe >> không, nói chơi thôi|NONE
+30-1090|Câu vòng vo nhưng rõ ý|tự soạn|mở|chuẩn|hôm nay lu bu quá trời >> tầm 5h chiều mai thế nào cũng phải gửi hồ sơ, sợ quên ghê >> ờ đặt giúp|REMINDER_ADD date=2026-12-17 time=17:00
+30-1091|Câu vòng vo nhưng rõ ý|tự soạn|mở|không dấu|mệt ghê, mới về tới nhà >> luong ve ma chua kip am cho da di 180k tien nha|AI_SUGGEST command=EXPENSE_ADD amount=180000
+30-1092|Câu vòng vo nhưng rõ ý|tự soạn|mở|thêm từ đệm|hôm nay lu bu quá trời >> Thảo với mình mỗi đứa bỏ ra 45 nghìn mua quà nghen|AI_SUGGEST command=EXPENSE_ADD amount=45000
+30-1093|Câu vòng vo nhưng rõ ý|tự soạn|mở|viết tắt|hôm nay lu bu quá trời >> ko biết mai có kẹt j ko nhỉ|AI_SUGGEST command=AGENDA_QUERY date=2026-12-17
+30-1094|Câu vòng vo nhưng rõ ý|tự soạn|cất riêng|chuẩn|hôm nay lu bu quá trời >> hôm qua quên ghi, đi chợ chắc cỡ 25k|AI_SUGGEST command=EXPENSE_ADD amount=25000 date=2026-12-15
+30-1095|Câu không nên đoán|tự soạn|mở|không dấu|nay chán quá >> Quan bao cho Son vay 250.000d ma chua dua|NONE
+30-1096|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> giá mà có 60 nghìn trong tay|NONE
+30-1097|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> hồi đó 250.000đ to lắm|NONE
+30-1098|Câu không nên đoán|tự soạn|mở|chuẩn|nay chán quá >> phim đó doanh thu 120k|NONE
+30-1099|Câu không nên đoán|tự soạn|cất riêng|chuẩn|nói chuyện với mình chút đi >> định mua cái áo 200 nghìn mà thôi|NONE
+30-1100|Câu không nên đoán|tự soạn|mở|thêm từ đệm|nay chán quá >> ừm Tuấn nói mai 9h30 nó họp|NONE

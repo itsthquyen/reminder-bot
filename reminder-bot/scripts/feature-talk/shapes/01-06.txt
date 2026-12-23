@@ -1,0 +1,123 @@
+# Câu gốc tự viết cho 30 tính năng. #mã tính năng, @nhóm lấy câu mở đầu trong context-corpus/frames, VIỆC: các cách nói ngăn bằng " / "
+#01
+@0
+NAG_ON: [nhắc|réo|hối] mình tới [cùng|khi xong] / nhắc một lần là mình [quên liền|lơ liền] à / mình chưa bấm xong thì [đừng ngưng|cứ nhắc tiếp] / vụ này [mà quên là toi|quan trọng lắm], [hối nhiều vào|nhắc nhiều vào] / nhắc cho tới khi mình trả lời [mới thôi|nhé] / cứ {phut1} phút [hối|réo|gọi] mình một lần / không thấy mình nói gì thì {phut1} phút sau nhắc lại / nhắc [ba bốn lần|nhiều lần|liên tục] cho chắc / mình hay [bấm tắt|gạt tắt] rồi quên lắm, nhắc dai [giúp|nhé] / bật [chế độ nhắc dai|nhắc liên tục] cho cái này / chừng nào mình bảo xong thì hãy [thôi|dừng] / đừng tha cho mình vụ này / khủng bố mình tới khi xong / canh mình làm cho xong vụ này / lần trước nhắc có một lần nên mình quên, lần này nhắc hoài đi / mỗi {phut1} phút hỏi mình xong chưa / đừng để mình [lơ|trốn] vụ này / cứ nhắc đi nhắc lại [giúp mình|vào]
+@1
+NAG_DONE: [xong|làm xong] rồi [nhé|khỏi nhắc nữa] / mình vừa làm xong / [đã làm|làm rồi] / rồi xong từ nãy / hoàn thành rồi, dừng được rồi / vừa {viec1} xong / việc đó [đâu vào đấy|ổn] rồi / nhờ bạn nhắc nên xong rồi
+NAG_SNOOZE: [chờ|đợi] mình {phut1} phút [nữa|] / {phut1} phút nữa [nhắc lại|gọi lại] / đang dở tay, lát nữa / đang lái xe, [lát nhắc|tí nữa] / cho mình thêm {phut1} phút / chưa làm được, tí nhắc lại / để chút nữa đi / hoãn {phut1} phút
+NAG_OFF: [thôi|đủ rồi] đừng [réo|hối] nữa / tắt nhắc dai [đi|cái này] / nhắc vậy đủ rồi, ngưng đi / khỏi nhắc cái này nữa / ngưng réo giùm / nhắc một lần thôi, đừng nhắc hoài
+REMINDER_CANCEL: việc này hủy rồi, [bỏ đi|khỏi nhắc] / không cần {viec1} nữa / bỏ luôn vụ {viec1}
+REMINDER_MOVE: dời sang [ngày mai|mai] đi / mai hãy nhắc / chuyển qua ngày mai giúp
+ASK: [ồn quá|phiền quá] / nhắc gì lắm thế / biết rồi mà
+@2
+NAG_STATUS: [việc|cái|lịch] nào đang nhắc dai / đang nhắc dai mấy việc / nhắc dai còn bật không / có những việc nào đang réo hoài / mình bật nhắc dai cho cái nào rồi / nhắc cái đó mấy lần rồi / xem các việc đang nhắc liên tục / {viec1} có bật nhắc dai chưa
+NAG_ON: bật nhắc dai cho [cái|vụ] {viec2} / vụ {viec2} cũng [réo tới cùng|nhắc hoài] luôn / {viec2} mới là cái cần nhắc nhiều / nhắc dai [cả hai|hết] đi / cái sau cũng vậy nhé / {viec1} thì {phut1} phút nhắc một lần
+NAG_OFF: {viec1} thì [khỏi|đừng] nhắc dai / bỏ nhắc dai vụ {viec1} / chỉ nhắc {viec1} một lần thôi
+NAG_DEFAULT: [từ nay|sau này] cái gì cũng nhắc [dai|tới khi xong] / để mặc định {phut1} phút nhắc lại / [tối|khuya|sau 10 giờ] đừng réo nữa / mọi việc đều nhắc tới khi xong nhé / cài sẵn nhắc dai cho mọi lịch / mặc định cách {phut1} phút / đêm hôm đừng nhắc dai / ban đêm im giúp mình / từ giờ khỏi hỏi, cứ nhắc dai hết
+@3
+NONE: thịt bò quán đó dai quá / {ten1} đeo bám dai thật / phim này dài dai dẳng / mưa dai cả tuần nay
+EXPENSE_ADD: mua dây chun {nho1} / ăn mực dai {nho1}
+#02
+@0
+SLOT_ADD: [còn|có thêm] môn {monhoc2} {thu1} {gio2} / {thu1} mình học {monhoc2} lúc {gio2} nữa / ghi thêm {monhoc2} {thu1} {gio2} / quên môn {monhoc2}, {thu1} {gio2} / cho {monhoc2} vào {thu1} {gio2}
+SLOT_SET: báo trước {phut1} phút [giúp|nhé] / học ở {phong2} / đổi phòng {phong2} rồi / phòng này chứ không phải kia, {phong2} / môn này do [thầy|cô] {ten1} dạy / {gio2} mới vào học / bắt đầu {gio2} cơ / giờ học là {gio2} / nhắc mình sớm {phut1} phút trước giờ học / chuyển phòng qua {phong2}
+NONE: để mình xem lại lịch đã / chưa chốt lịch đâu
+@1
+SLOT_QUERY: [mai|ngày mai] [phải học gì|học môn gì|có lớp không] / {thu2} [học gì|có học không|học mấy tiết] / tiết đầu [mai|{thu1}] mấy giờ / bao giờ học {monhoc1} / tuần này học mấy buổi / mai được nghỉ không / {monhoc1} học phòng nào / [hôm nay|chiều nay] còn tiết nào không / mấy giờ tan học / lớp kế tiếp là gì / sắp tới học môn gì / hôm nào trống tiết / môn {monhoc2} rơi vào thứ mấy / mai cần mang sách gì / còn mấy buổi {monhoc2} nữa
+SLOT_LIST: [xem|mở] [thời khóa biểu|lịch học cả tuần] / in ra hết lịch học / cho mình cái thời khóa biểu / cả tuần học những gì / liệt kê các môn / tất cả lịch học đâu
+@2
+SLOT_SKIP: {ngay1} [thầy cho nghỉ|được nghỉ|lớp nghỉ] {monhoc1} / buổi {monhoc1} {ngay1} hủy rồi / bỏ buổi {monhoc1} {ngay1} / cô báo nghỉ buổi tới / mình xin nghỉ {monhoc1} {ngay1} / tuần này không có {monhoc1} / buổi tới khỏi nhắc, lớp nghỉ
+SLOT_ONCE: [bù|học bù] vào {ngay1} {gio2} / riêng tuần này học {monhoc1} {gio2} / {ngay1} học bù {monhoc1} lúc {gio2} / lần này thôi, {monhoc1} đổi qua {gio2} / tuần này lớp dời sang {gio2}
+SLOT_SET: từ giờ {monhoc1} [học|chuyển sang] {gio2} luôn / đổi hẳn giờ {monhoc1} sang {gio2} / lớp chuyển giờ cố định {gio2}
+SLOT_REMOVE: [xóa|gỡ] môn {monhoc1} / mình rút môn {monhoc1} rồi / không học {monhoc1} nữa / hủy môn {monhoc1} / nghỉ hẳn {monhoc1}
+SLOT_UNSKIP: à [vẫn học|không nghỉ nữa] / buổi đó học lại bình thường / cô đổi ý, không cho nghỉ / hủy báo nghỉ
+@3
+SHIFT_SET: đặt ca của mình là {ca1} / mỗi tuần đổi ca / báo trước giờ vào ca {phut1} phút / cứ hai tuần đổi ca / gọi mình dậy trước ca {phut1} phút / tuần sau tới lượt {ca2}
+SHIFT_ONCE: {ngay1} mình [đổi|làm] {ca2} / {ngay1} trực {ca2} thay {ten1} / mai mình qua {ca2} một bữa / đổi ca {ngay1} với {ten1}
+SHIFT_QUERY: [hôm nay|mai|{thu1}] [làm ca nào|trực ca gì] / cuối tuần mình có ca không / tuần này trực mấy ca / khi nào tới ca đêm / mai mấy giờ vào ca / lịch trực tuần này sao / hôm nào mình được nghỉ
+SHIFT_SKIP: {ngay1} mình nghỉ ca / {ngay1} {ten1} đi thay / xin nghỉ ca {ngay1} rồi / mai có người trực giùm
+@4
+NONE: môn {monhoc1} chán òm / thầy {monhoc1} vui tính lắm / {ten1} học giỏi {monhoc1}
+EXPENSE_ADD: in tài liệu {monhoc1} {nho1} / mua vở {nho1}
+#03
+@0
+WEATHER_RULE_SET: [mưa nhẹ|mưa phùn] thì [khỏi nhắc|bỏ qua] / chỉ khi mưa to [thôi|mới báo] / nắng thì thôi khỏi / cuối tuần [khỏi báo|đừng nhắc] / nhắc cả {do2} luôn / mang thêm {do2} / nhắc lúc [6 giờ sáng|7h] / trước khi ra khỏi nhà hãy nhắc / chắc chắn mưa thì mới nhắc / ngày thường thôi, chủ nhật khỏi / nhắc sớm hơn chút / đổi {do1} thành {do2} / trên 70% khả năng mưa hãy báo / báo từ tối hôm trước cho mình chuẩn bị / hôm nào mưa cũng nhắc chứ không riêng mai
+WEATHER_PLACE_SET: [nhà|chỗ] mình ở {noi1} / xem trời ở {noi1} [nhé|ấy] / tính theo {noi1} / mình chuyển về {noi1} rồi / lấy thời tiết {noi1} / {noi1} chứ không phải {noi2} / đang ở {noi1} cơ mà
+WEATHER_RULE_REMOVE: [thôi|hủy|bỏ] cái nhắc mưa đó / không cần nhắc theo trời nữa / mưa gì cũng khỏi nhắc / bỏ vụ {do1} đi / tắt nhắc mang {do1}
+WEATHER_RULE_ADD: {ngay1} cũng [thế|nhắc vậy] / cả {ngay1} nữa / {ngay1} mưa cũng nhắc
+REMINDER_ADD: mưa nắng gì cũng nhắc / cứ nhắc đi khỏi coi trời
+@1
+WEATHER_RULE_ADD: [lạnh|rét] dưới {ret2} độ [thì báo|nhắc mặc ấm] / gió mạnh thì nhắc mình cất đồ / nắng gắt thì nhắc đội mũ / có bão thì báo / nhiệt độ xuống {ret2} độ thì nhắc / sương mù cũng báo mình / thêm cái trời lạnh nữa / hôm nào mưa cũng nhắc mang dù
+WEATHER_RULE_SET: [tối hôm trước|buổi tối] báo trước cho mình / hết mùa thì ngưng / chỉ báo buổi sáng / đổi thành {do21} độ / nâng lên {do21} độ / báo một lần một ngày thôi / qua tháng 2 thì thôi
+WEATHER_RULE_LIST: [xem|có] những nhắc thời tiết nào / mình đặt nhắc theo trời những gì rồi / đang canh thời tiết gì / liệt kê điều kiện thời tiết / còn cái nhắc trời nào không
+WEATHER_RULE_REMOVE: [bỏ|xóa] hết nhắc theo thời tiết / thôi đừng canh trời nữa / tắt cái nóng đi / ngưng hết mấy cái báo trời
+@2
+WEATHER_RULE_SET: mưa thì [hoãn|dời] qua hôm khác / nếu mưa thì chuyển sang mai / kiểm tra lại lúc {gio2} / {gio2} xem trời rồi hãy báo / đổi việc thành {lam2} / trời xấu thì bỏ / không phải {lam1}, {lam2} cơ / mưa thì nhắc mình ở nhà
+WEATHER_QUERY: hôm đó [có mưa không|trời sao] / dự báo thế nào / khả năng mưa bao nhiêu / trời có đẹp không / hôm đó nóng không
+WEATHER_RULE_REMOVE: thôi mình không đi nữa / khỏi canh trời vụ này / bỏ đi, trời gì cũng thôi
+@3
+NONE: ước gì mưa cho mát / mưa mùa này buồn ghê / {ten1} sợ sấm / trời ơi nóng muốn xỉu / nắng đẹp mà không có ai đi chơi
+#04
+@0
+CALENDAR_EXPORT_ONE: [thêm|cho] cái này vào lịch [{may1}|điện thoại] / tạo file ics cho lịch này / lưu lịch này sang {may1} / gửi {ten1} cái lịch này với / đưa việc này lên lịch máy / xuất riêng cái này / chép cái hẹn này qua {may1} / cho {ten1} xem lịch này / làm sao cho cái này hiện trên {may1}
+CALENDAR_EXPORT_RANGE: [xuất|gửi file] [lịch cả tuần|lịch tháng này|tất cả lịch] / cho mình file lịch tuần sau / tải hết lịch về / gom lịch tháng này thành một file
+CALENDAR_STATUS: [lên|hiện trên] {may1} chưa / đồng bộ cái này chưa / {may1} đã có lịch này chưa
+REMINDER_MOVE: đổi sang {gio2} trước đã / {gio2} mới đúng, sửa rồi hãy đưa qua
+NONE: khỏi đưa qua máy / để trong này được rồi
+@1
+CALENDAR_FEED_CREATE: [tạo|đưa mình] [link|đường dẫn] lịch / link để dán vào {may1} đâu / lấy link kiểu gì / cho cái link đồng bộ / bắt đầu nối đi
+CALENDAR_FEED_SHOW: [link đâu rồi|cho xem lại link] / mình làm mất link rồi / gửi link lần nữa / copy lại cái đường dẫn cho mình / link hồi nãy là gì
+CALENDAR_FEED_SET: [cho hiện|hiện luôn] tên việc / ẩn tên việc đi, chỉ ghi bận / đưa cả [lịch học|ca làm] vào / bỏ [thuốc men|lịch uống thuốc] ra / chỉ cho hiện lịch họp / đừng để lộ nội dung / cho cả sinh nhật vào / chi tiết đầy đủ vào / chỉ để chữ bận thôi
+CALENDAR_FEED_ROTATE: [đổi|tạo] link [mới|khác] / lỡ gửi link cho người khác rồi / có người thấy link, đổi giùm / link này không an toàn nữa / hủy link cũ cấp link mới
+CALENDAR_FEED_REVOKE: [ngắt|bỏ] [nối lịch|đồng bộ] / hủy đường dẫn đó / không nối nữa / thôi gỡ link đi / dừng đồng bộ với {may1} / xóa link lịch
+CALENDAR_HELP: dán link vào đâu / [thêm|dán] rồi mà [không hiện|trống trơn] / phải làm sao trên {may1} / mấy phút thì nó hiện / sửa bên {may1} bot có biết không / người khác có link thì sao / {may1} cũ có dùng được không / chỉ mình từng bước với / nó đòi đăng nhập là sao / có an toàn không
+@2
+CALENDAR_HELP: [báo lỗi|bị lỗi] / giờ hiện sai / lệch mấy tiếng là sao / một lịch hiện hai lần / không thấy lịch mới / muốn xóa khỏi {may1} làm sao / chậm quá, chưa thấy cập nhật / nó hiện trống
+CALENDAR_STATUS: [còn|đang] nối không / nối được chưa / cập nhật gần nhất lúc nào / {may1} có lấy lịch về chưa / đồng bộ tới đâu rồi / xem tình trạng nối lịch
+@3
+NONE: lịch sự chút đi / lịch chiếu phim kín rạp / {ten1} lịch lãm ghê
+AGENDA_QUERY: hôm nay lịch gì / tuần này bận không
+EXPENSE_ADD: mua ốp {may1} {nho1} / thay pin {may1} {tien1}
+#05
+@0
+VEHICLE_PLAN_SET: [đi|chạy] thêm {ky1} km thì [thay|nhắc] / cứ {ky1} km nhắc một lần / {ky1} cây nữa báo mình / đặt mốc {ky1} km / lần tới sau {ky1} km
+VEHICLE_ODOMETER: xe [đang ở|được|lên] {km2} [km|cây] [rồi|] / đồng hồ chỉ {km2} / số km bây giờ {km2} / ghi lại {km2} km / mới ngó, {km2} km / sửa lại là {km2} km
+VEHICLE_QUERY: [chừng nào|bao giờ] thay tiếp / còn bao xa nữa thì {dv1} / tới hạn {dv1} chưa / lần cuối {dv1} khi nào / {dv2} lần trước lúc nào / xe cần làm gì nữa không / sắp phải làm gì cho xe / mốc kế tiếp là bao nhiêu / {dv1} được mấy km rồi
+VEHICLE_SET: [một|mỗi] tháng mình đi khoảng [500|1000] km / ngày chạy chừng 30 km / đừng hỏi km nữa / tháng nào cũng hỏi số km giúp / cuối tháng hỏi mình số km
+VEHICLE_LOG_NOTE: [làm|thay] ở [tiệm|chỗ] {ten1} / thợ là anh {ten1} / dùng nhớt loại tốt / ghi chú là chỗ {ten1} làm
+EXPENSE_ADD: tốn {tien1} / trả thợ {tien1} / mất {tien1} đó
+@1
+VEHICLE_PLAN_SET: [báo|nhắc] mình trước [một tháng|2 tuần|10 ngày] / {giay2} thì hết 5/1 / mới gia hạn [một năm|tới 20/3/2028] / đổi hạn thành 20/4/2027 / còn {giay2} hạn 15/6 / nhắc sớm hai tuần nhé / gia hạn xong rồi, hạn mới 20/3/2028
+VEHICLE_QUERY: còn [hạn|bao lâu] / bao giờ hết {giay1} / {giay1} tới ngày nào / giấy nào sắp hết hạn / hạn {giay2} là khi nào / xe còn đi được không, giấy tờ còn hạn chứ / kiểm tra giấy tờ xe giúp / {giay1} quá hạn chưa
+EXPENSE_ADD: tiền {giay1} {tien1} / nộp {giay1} {tien1}
+ASK: chụp giấy gửi được không / xong {giay1} rồi nhé
+@2
+VEHICLE_SERVICE_LOG: [vừa|mới] {dv1} cho {xe2} / {xe2} {dv1} ở {km1} km / hôm nay đem {xe1} đi {dv1} / {xe1} {dv1} rồi, {km1} km
+VEHICLE_SELECT: [cái|chiếc] {xe1} / {xe2} cơ / ý mình là {xe2} / của {xe1}
+VEHICLE_COST: [chi|tốn] cho {xe1} bao nhiêu / năm nay {xe2} ngốn mấy tiền / tiền nuôi {xe1} hết bao nhiêu / tổng tiền sửa {xe2} / xe nào tốn hơn
+VEHICLE_QUERY: {xe2} [sao rồi|tới hạn gì chưa] / {xe1} cần làm gì / xem {xe2} / chiếc còn lại thế nào
+VEHICLE_SET: {xe1} biển số 59A1 / biển {xe2} đuôi 88 / đặt tên {xe1} là xe đi làm
+@3
+NONE: đường đó kẹt xe khủng khiếp / {ten1} chạy xe ẩu lắm / đi bộ 3 km mỏi chân / xe khách đông nghẹt / từ đây ra Vinh mấy trăm cây
+EXPENSE_ADD: rửa xe {nho1} / vá lốp {nho1} / mua mũ bảo hiểm {nho1}
+#06
+@0
+FOCUS_SET: [giải lao|nghỉ giữa giờ] {nghi1} phút / làm {hiep1} [phiên|vòng] / chuyển qua [môn|] {hoc2} / đừng [làm phiền|nhắn mình] / tăng lên {len2} phút / nghỉ ngắn {nghi1} phút thôi / đang học {hoc2} chứ không phải {hoc1} / im lặng trong lúc mình học / tắt thông báo tới khi xong
+FOCUS_STATUS: [còn|được] mấy phút [nữa|rồi] / chạy được bao lâu rồi / sắp hết giờ chưa / đang hiệp mấy / mấy giờ thì xong / còn lâu không / đồng hồ tới đâu rồi / hết giờ chưa
+FOCUS_STOP: [dừng lại|kết thúc] [đi|] / nghỉ luôn không làm nữa / thôi bỏ phiên này / tắt đồng hồ / ngưng tập trung / xong sớm rồi, dừng đi
+FOCUS_PAUSE: [tạm ngưng|dừng chút], có [điện thoại|người gọi] / đợi mình chút / đi vệ sinh cái / dừng đồng hồ lại chút / mẹ gọi, tạm dừng nha
+FOCUS_RESUME: [tiếp tục|chạy lại] [đi|] / quay lại rồi, tiếp / mình về rồi, tính tiếp / bấm tiếp giùm
+FOCUS_RESTART: [tính|bấm] lại từ đầu / làm lại phiên này / nãy giờ lướt mạng, bắt đầu lại đi
+@1
+FOCUS_START: [thêm|làm] một [hiệp|phiên] nữa / chiến tiếp / qua {hoc2} thôi / phiên kế đi / bắt đầu hiệp sau / học tiếp {hoc2} / vào hiệp mới
+FOCUS_REST: [giải lao|nghỉ] {nghi1} phút [đã|] / cho nghỉ {nghi2} phút / uống nước {nghi1} phút rồi học / thư giãn {nghi1} phút
+FOCUS_END_DAY: [hôm nay thế thôi|đủ rồi, nghỉ thôi] / mệt rồi, mai học tiếp / kết thúc ngày hôm nay / thôi đi ngủ
+FOCUS_EXTEND: [cho thêm|cộng thêm] {nghi1} phút / còn dở, {nghi1} phút nữa / kéo dài {nghi1} phút
+FOCUS_DISCARD: [bỏ|đừng ghi] hiệp này, mình [ngủ gật|lướt mạng] / phiên vừa rồi không tính / hiệp đó mình có học đâu
+@2
+FOCUS_REPORT: [hôm nay|tuần này|tháng này] [học được|tập trung] [bao lâu|mấy tiếng] / {hoc1} bao nhiêu phút rồi / so với hôm qua thế nào / ngày nào học nhiều nhất / buổi nào mình tập trung nhất / tổng giờ học tuần này / hôm qua thì sao / mình có chăm hơn không / học môn nào nhiều nhất / làm được mấy hiệp rồi / xem thống kê
+FOCUS_GOAL: [mục tiêu|mỗi ngày] [3 tiếng|2 tiếng|90 phút] / ngày nào cũng phải học 2 tiếng / nâng mục tiêu lên 3 tiếng / bỏ mục tiêu / đặt chỉ tiêu 4 hiệp một ngày
+FOCUS_DISCARD: xóa hiệp cuối / phiên cuối ghi nhầm, bỏ đi / xóa lần vừa rồi khỏi thống kê
+@3
+NONE: tập trung ăn đi / {ten1} hay mất tập trung / công nhân tập trung trước cổng / đội mình thua hiệp phụ / nghỉ ngơi là quan trọng nhất
+EXPENSE_ADD: ăn vặt lúc học {nho1} / mua đồng hồ {tien1}

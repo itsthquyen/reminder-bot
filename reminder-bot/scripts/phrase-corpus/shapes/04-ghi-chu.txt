@@ -1,0 +1,248 @@
+@note.add
+!ghi [chú|lại|nhớ] {ghi}
+!ghi: {ghi}
+!lưu [lại|ghi chú] {ghi}
+!note [lại|giúp] {ghi}
+!nhớ [giúp|giùm|hộ] [mình|tôi] {ghi}
+!ghi lại [giúp|hộ] [mình|tôi] là {ghi}
+!lưu thông tin {ghi}
+!thêm ghi chú {ghi}
+!tạo ghi chú {ghi}
+!chép lại {ghi}
+!lưu vào sổ {ghi}
+!cất giúp thông tin này: {ghi}
+!viết vào ghi chú: {ghi}
+!ghi vào sổ tay {ghi}
+!lưu tin này lại
+!lưu lại nội dung trên
+!giữ giùm thông tin {ghi}
+!nhớ là {ghi}
+=[lưu ý|chú ý] {ghi}
+=ghi chú: {ghi}
+={ghi}, ghi lại nhé
+={ghi}, lưu giúp
+~dao
+!{ghi}, ghi chú
+!cái này lưu lại: {ghi}
+!{ghi}, nhớ giùm
+!thông tin {ghi}, cất đi
+~vong
+{ghi} nhé, để đó mai mốt mình cần
+[đầu óc mình|não mình] không chứa nổi nữa, {ghi}
+mai mốt mình hỏi lại thì nhớ là {ghi}
+ai mà nhớ cho nổi, {ghi}, giữ hộ mình
+cái này quan trọng nè, {ghi}
+sau này mình cần tới, {ghi}
+{ghi}, đừng để lạc mất nhé
+để đây khỏi mất: {ghi}
+~dai
+lần nào cần cũng phải đi hỏi lại vợ, thôi lưu luôn đây, {ghi}
+người ta vừa đọc cho mình qua điện thoại, {ghi}, ghi lại kẻo quên
+mình viết ra giấy hoài mà giấy cứ thất lạc, {ghi}, lưu giúp mình
+bác sĩ dặn kỹ lắm mà mình sợ quên, {ghi}, ghi lại giúp nhé
+hôm nay mới hỏi được chỗ sửa, {ghi}, cất vào sổ giúp mình
+con mình nhờ mua mà mình không rành, {ghi}, ghi lại hộ
+@note.find
+!tìm [ghi chú|note|thông tin|lại] {tim}
+!tìm {tim}
+!tìm giúp [mình|tôi] {tim}
+!mở ghi chú {tim}
+!đọc lại ghi chú {tim}
+!lục lại [ghi chú|sổ] {tim}
+!cho [mình|tôi] xem lại {tim}
+!xem ghi chú {tim}
+?{tim} là gì
+?{tim} là bao nhiêu
+?[mình|tôi] ghi {tim} là gì
+?[mình|tôi] có lưu {tim} không
+?[mình|tôi] đã ghi gì về {tim}
+?hôm trước [mình|tôi] lưu {tim} thế nào
+?{tim} [mình|tôi] ghi ở đâu
+!nhắc lại {tim} cho [mình|tôi]
+!xem [tất cả|hết] ghi chú
+!liệt kê ghi chú
+?[mình|tôi] có những ghi chú nào
+?ghi chú gần đây có gì
+?lần trước [mình|tôi] nhờ lưu {tim}, đâu rồi
+~dao
+?{tim}, là gì nhỉ
+?{tim} đâu rồi
+!ghi chú {tim} đâu, mở ra
+?{tim} của mình
+~vong
+hồi trước mình có ghi {tim} mà giờ quên sạch
+không nhớ nổi {tim}, hình như có lưu rồi
+{tim} là cái gì ấy, mình từng nói rồi mà
+cần {tim} gấp mà đầu óc trống trơn
+{tim} hình như mình nhờ bạn giữ thì phải
+cái {tim} hôm nọ ấy, đọc lại nghe coi
+~dai
+khách tới nhà hỏi {tim} mà mình không nhớ, xem lại giúp mình
+đang đứng ngoài cửa mà quên mất {tim}, tìm nhanh giúp mình
+người ta đang đợi máy hỏi {tim}, mở ghi chú giúp mình với
+đang điền tờ khai mà không nhớ {tim}, bạn xem lại giúp
+hôm bữa mình có nhờ lưu cái gì về {tim}, giờ cần tới rồi
+@note.edit
+!sửa ghi chú {tim}
+!sửa ghi chú {tim} thành {ghi}
+!cập nhật ghi chú {tim}
+!đổi {tim} thành {ghi}
+!cập nhật {tim}, giờ là {ghi}
+!chỉnh lại ghi chú {tim}
+!thêm vào ghi chú {tim} là {ghi}
+!viết thêm vào ghi chú {tim}
+!thay nội dung ghi chú {tim}
+={tim} đổi rồi, giờ là {ghi}
+={tim} mới là {ghi}
+!ghi đè {tim} bằng {ghi}
+!sửa cái note {tim}
+~dao
+!ghi chú {tim}, sửa lại giúp
+!{tim} sửa thành {ghi}
+~vong
+{tim} hôm trước giờ khác rồi, {ghi} mới đúng
+thông tin {tim} cũ rồi, bỏ đi thay bằng {ghi}
+{tim} mình ghi sai mất rồi
+~dai
+nhà mới thay ổ khóa nên {tim} không còn đúng nữa, sửa lại giúp mình
+tháng này họ đổi hết rồi, {tim} giờ là {ghi}, cập nhật giúp mình nhé
+@note.delete
+!xóa ghi chú {tim}
+!xóa cái note {tim}
+!bỏ ghi chú {tim} đi
+!xóa thông tin {tim}
+!xóa ghi chú [vừa rồi|vừa lưu|cuối cùng]
+!hủy ghi chú {tim}
+!xóa hết ghi chú về {tim}
+!đừng lưu {tim} nữa
+!quên {tim} đi
+!gỡ ghi chú {tim}
+=ghi chú {tim} không cần nữa
+!vứt cái ghi chú {tim} đi
+~dao
+!ghi chú {tim}, xóa giúp
+!{tim} thì xóa đi
+~vong
+{tim} lỗi thời rồi, giữ làm gì
+{tim} để đó người khác thấy thì phiền
+~dai
+mình đổi hết rồi nên {tim} giờ vô dụng, xóa đi cho gọn
+lưu {tim} trong đây thấy không an toàn, bỏ đi giúp mình
+@place.add
+={vat} [để|cất|bỏ] [ở|trong|] {cho}
+={vat} [mình|tôi] [để|cất] [ở|] {cho}
+=mình [để|cất|bỏ|nhét] {vat} [ở|vào|] {cho}
+=[đã|vừa] cất {vat} [vào|ở] {cho}
+={vat} nằm [ở|trong] {cho}
+={vat} đang ở {cho}
+!nhớ là {vat} ở {cho}
+!ghi {vat} để ở {cho}
+!lưu chỗ để {vat} là {cho}
+!ghi nhớ giùm {vat} cất ở {cho}
+=[mình|tôi] gửi {vat} ở {cho}
+=treo {vat} ở {cho}
+=cho {vat} vào {cho} rồi
+=chỗ của {vat} là {cho}
+=[mình|tôi] giấu {vat} ở {cho}
+=xe [mình|tôi] gửi ở {cho}
+=[mình|tôi] đưa {vat} cho mẹ giữ
+={vat} mình bỏ trong {cho} nhé
+=dọn nhà xong {vat} chuyển vào {cho}
+=quăng {vat} ở {cho}
+~dao
+={cho}, có {vat}
+=trong {cho} có {vat}
+={vat}: {cho}
+={vat}, {cho}
+~vong
+mai mốt mà tìm {vat} thì cứ {cho} nhé
+lỡ có hỏi {vat} thì nhớ chỉ {cho}
+{vat} yên vị ở {cho} rồi
+{vat} mình tống vào {cho}, lần sau khỏi lật tung nhà
+[hay lạc|hay mất dấu] {vat} lắm nên nói trước, {cho} đấy
+~dai
+lần nào cần {vat} cũng lục tung cả nhà, nên giờ cất luôn ở {cho}
+dọn nhà cả buổi, {vat} mình bỏ vào {cho}, ghi lại kẻo lại quên
+sắp đi xa mấy ngày, {vat} mình gửi ở {cho}, nhớ giúp mình
+con nhỏ hay nghịch nên mình đem {vat} giấu ở {cho}
+vợ hỏi hoài {vat} đâu, giờ để cố định {cho} cho dễ tìm
+@place.query
+?{vat} [để|cất|bỏ] [đâu|ở đâu|chỗ nào]
+?{vat} [ở đâu|nằm đâu|chỗ nào] [rồi|]
+?[mình|tôi] [để|cất|bỏ] {vat} [đâu|ở đâu|chỗ nào]
+?{vat} đâu rồi
+?{vat} của [mình|tôi] đâu
+!tìm {vat} giúp
+?chỗ để {vat} là ở đâu
+?hôm trước [mình|tôi] cất {vat} ở đâu
+?lần trước [mình|tôi] bỏ {vat} vào đâu
+?có nhớ {vat} ở đâu không
+!chỉ [mình|tôi] chỗ để {vat}
+?{vat} có trong {cho} không
+?trong {cho} có gì
+?[mình|tôi] gửi xe ở đâu
+?{vat} [mình|tôi] để phòng nào
+?{vat} nằm ngăn nào
+?ai đang giữ {vat}
+?{vat} hiện giờ ở đâu
+!tra chỗ để {vat}
+?đồ đạc [mình|tôi] cất ở những đâu
+~dao
+?ở đâu, {vat}
+?{vat}, đâu nhỉ
+?đâu rồi {vat}
+?chỗ nào để {vat}
+~vong
+tìm {vat} nãy giờ [không ra|không thấy]
+lật tung cả nhà mà chưa thấy {vat}
+{vat} [bốc hơi|biến] đâu mất tiêu
+{vat} lại chơi trốn tìm rồi
+nhớ mang máng là có cất {vat} mà không biết đâu
+cần {vat} mà chẳng thấy đâu
+{vat} mới thấy đây mà giờ mất hút
+~dai
+sắp trễ giờ rồi mà {vat} không thấy đâu, mình cất chỗ nào nhỉ
+mẹ hỏi {vat} mà mình chịu, xem giúp mình đã để đâu
+sáng nào cũng mất cả buổi tìm {vat}, bạn có nhớ mình để đâu không
+trời sắp mưa mà không thấy {vat}, hôm trước mình bỏ đâu ấy nhỉ
+người ta tới kiểm tra mà {vat} không biết nằm đâu, tìm giúp mình
+@place.move
+={vat} [giờ|bây giờ] [để|ở] {cho}
+={vat} chuyển [sang|qua|vào] {cho} rồi
+=mình dời {vat} [sang|qua] {cho}
+=mình đổi chỗ {vat} sang {cho}
+!sửa chỗ để {vat} thành {cho}
+!cập nhật {vat} giờ ở {cho}
+!đổi chỗ {vat} thành {cho}
+={vat} không để chỗ cũ nữa, giờ ở {cho}
+={vat} không còn ở đó, chuyển vào {cho}
+!xóa chỗ để {vat}
+=mình lấy {vat} ra rồi, để ở {cho}
+=chuyển {vat} từ {cho} ra ngoài
+~dao
+={vat}, chỗ mới là {cho}
+={cho} mới là chỗ của {vat}
+~vong
+{vat} dọn nhà rồi, giờ trú ở {cho}
+chỗ cũ chật quá nên {vat} sang {cho} rồi
+~dai
+sắp xếp lại phòng nên {vat} giờ nằm ở {cho}, sửa lại chỗ giúp mình
+chỗ cũ ẩm quá sợ hỏng, mình đem {vat} qua {cho} rồi nhé
+@note.photo
+!gửi lại ảnh [gần nhất|hôm trước|vừa lưu]
+!tìm ảnh {tim}
+!gửi [mình|tôi] ảnh {tim}
+!mở ảnh hóa đơn
+!cho xem lại ảnh {tim}
+!gửi lại file [mình|tôi] lưu hôm trước
+!tìm tài liệu {tim}
+?[mình|tôi] có lưu ảnh nào về {tim} không
+?ảnh {tim} đâu rồi
+!xem các ảnh đã lưu
+!lấy lại file hợp đồng
+~dao
+!ảnh {tim}, gửi lại giúp
+~vong
+hôm trước có chụp {tim} gửi bạn mà
+~dai
+điện thoại cũ hỏng mất hết ảnh, may có gửi {tim} cho bạn, gửi lại giúp mình

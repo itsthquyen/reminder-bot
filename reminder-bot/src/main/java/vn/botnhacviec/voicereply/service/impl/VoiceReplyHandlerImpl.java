@@ -1,0 +1,197 @@
+package vn.botnhacviec.voicereply.service.impl;
+
+import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.dto.FeatureContext;
+import vn.botnhacviec.feature.dto.FeatureMessage;
+import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.feature.utils.WhenReader;
+import vn.botnhacviec.language.dto.ParseResult;
+import vn.botnhacviec.language.dto.Recurrence;
+import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.reminder.service.ReminderService;
+import vn.botnhacviec.shopping.service.ShoppingListService;
+import vn.botnhacviec.shopping.utils.ShoppingView;
+import vn.botnhacviec.voicereply.constants.VoiceConstants;
+import vn.botnhacviec.voicereply.constants.VoiceItem;
+import vn.botnhacviec.voicereply.constants.VoiceMessages;
+import vn.botnhacviec.voicereply.constants.VoiceMode;
+import vn.botnhacviec.voicereply.domain.VoiceSetting;
+import vn.botnhacviec.voicereply.service.VoiceReplyService;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.regex.Matcher;
+
+import static vn.botnhacviec.voicereply.constants.VoicePatterns.*;
+
+/** “Bật giọng nói”, “đọc lịch hôm nay”, “đọc chậm lại”. */
+@Service
+public class VoiceReplyHandlerImpl implements FeatureHandler {
+
+    private final VoiceReplyService voice;
+    private final ShoppingListService shopping;
+    private final ReminderService reminders;
+    private final FeatureContextService contexts;
+    private final WhenReader when;
+
+    public VoiceReplyHandlerImpl(VoiceReplyService voice, ShoppingListService shopping, ReminderService reminders, FeatureContextService contexts, WhenReader when) {
+        this.voice = voice;
+        this.shopping = shopping;
+        this.reminders = reminders;
+        this.contexts = contexts;
+        this.when = when;
+    }
+
+    @Override
+    public FeatureKind kind() {
+        return FeatureKind.VOICE_REPLY;
+    }
+
+    private void open(FeatureMessage message, String item) {
+        contexts.open(message.accountId(), kind(), VoiceConstants.TALK_STEP, item);
+    }
+
+    @Override
+    public Optional<FeatureResult> handle(FeatureMessage message) {
+        String said = message.folded();
+        if (ON.matcher(said).matches()) return Optional.of(on(message));
+        if (OFF.matcher(said).matches()) return Optional.of(off(message));
+        Matcher read = READ.matcher(said);
+        if (!read.matches()) return Optional.empty();
+        return VoiceItem.of(read.group(1)).map(i -> read(message, i, message.original(read, 1)));
+    }
+
+    @Override
+    public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
+        return refuse(message).or(() -> handle(message)).or(() -> settings(message)).or(() -> ask(message)).or(() -> listening(message, context));
+    }
+
+    private FeatureResult on(FeatureMessage message) {
+        voice.change(message.userId(), s -> s.setEnabled(true));
+        open(message, "");
+        return FeatureResult.of("VOICE_ON").say(VoiceMessages.ON + (voice.ready() ? "" : VoiceMessages.NOT_READY));
+    }
+
+    private FeatureResult off(FeatureMessage message) {
+        voice.change(message.userId(), s -> s.setEnabled(false));
+        open(message, "");
+        return FeatureResult.of("VOICE_OFF").say(VoiceMessages.OFF);
+    }
+
+    /** Nhờ đọc một thứ thì đọc đúng lần này, bật giọng nói nếu đang tắt. */
+    private FeatureResult read(FeatureMessage message, VoiceItem item, String said) {
+        if (!voice.setting(message.userId()).isEnabled()) voice.change(message.userId(), s -> s.setEnabled(true));
+        open(message, said);
+        var result = FeatureResult.of("VOICE_READ").with("item", said);
+        if (item.command() != null) return result.run(item.command());
+        return shopping.current(message.userId(), null).map(l -> result.say(ShoppingView.message(l, null))).orElseGet(() -> result.say(VoiceMessages.EMPTY_LIST));
+    }
+
+    // ------------------------------------------------------------------ nội dung riêng tư
+
+    private Optional<FeatureResult> refuse(FeatureMessage message) {
+        String said = message.folded();
+        if (!said.startsWith("doc ") && !said.startsWith("noi ")) return Optional.empty();
+        if (LOCKED.matcher(said).matches()) return Optional.of(FeatureResult.ask(VoiceMessages.LOCKED));
+        if (SENSITIVE.matcher(said).matches()) return Optional.of(FeatureResult.ask(VoiceMessages.SENSITIVE));
+        return OTHER_LANGUAGE.matcher(said).matches() ? Optional.of(FeatureResult.ask(VoiceMessages.ONLY_VIETNAMESE)) : Optional.empty();
+    }
+
+    // ------------------------------------------------------------------ chỉnh
+
+    private Optional<FeatureResult> set(FeatureMessage message, Consumer<VoiceSetting> change, String field, Object value, String text) {
+        voice.change(message.userId(), change);
+        return Optional.of(FeatureResult.of("VOICE_SET").with(field, value).say(text));
+    }
+
+    private Optional<FeatureResult> settings(FeatureMessage message) {
+        String said = message.folded();
+        if (FAST.matcher(said).matches()) return set(message, s -> s.setSpeed(VoiceConstants.FAST), "speed", "fast", VoiceMessages.SPEED_FAST);
+        if (SLOW.matcher(said).matches()) return set(message, s -> s.setSpeed(VoiceConstants.SLOW), "speed", "slow", VoiceMessages.SPEED_SLOW);
+        if (LOUD.matcher(said).matches()) return set(message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD);
+        if (QUIET.matcher(said).matches()) return set(message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET);
+        Matcher other = VOICE.matcher(said);
+        if (other.matches()) {
+            String wanted = switch (other.group(1)) {
+                case "nu" -> "female";
+                case "nam" -> "male";
+                case "mien nam" -> "south";
+                case "mien trung" -> "central";
+                default -> "north";
+            };
+            // “Nam” gõ không dấu có thể là nam giới hoặc miền Nam, chỉ có một giọng nên trả lời như nhau
+            return Optional.of(FeatureResult.of("VOICE_SET").with("voice", wanted).say(VoiceMessages.ONE_VOICE));
+        }
+        if (REPLY_ONLY.matcher(said).matches()) return set(message, s -> s.setMode(VoiceMode.REPLY_TO_VOICE), "mode", "reply_to_voice", VoiceMessages.MODE_REPLY);
+        if (ALWAYS.matcher(said).matches()) return set(message, s -> s.setMode(VoiceMode.ALWAYS), "mode", "always", VoiceMessages.MODE_ALWAYS);
+        if (MORNING.matcher(said).matches()) return set(message, s -> s.setMode(VoiceMode.MORNING), "schedule", "morning", VoiceMessages.MODE_MORNING);
+        if (SHORT.matcher(said).matches()) return set(message, s -> s.setShortOnly(true), "length", "short", VoiceMessages.SHORT);
+        if (HIDE_AMOUNT.matcher(said).matches()) return set(message, s -> s.setHideAmount(true), "hide_amount", true, VoiceMessages.HIDE_AMOUNT);
+        if (WITH_TEXT.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_SET").with("text", true).say(VoiceMessages.WITH_TEXT));
+        if (NO_GROUP.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_SET").with("group", false).say(VoiceMessages.NOT_IN_GROUP));
+        if (ON_SHORT.matcher(said).matches()) return Optional.of(on(message));
+        if (OFF_SHORT.matcher(said).matches() || MUTED.matcher(said).matches()) return Optional.of(off(message));
+        if (SOFTER.matcher(said).matches()) return set(message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET);
+        return LOUDER.matcher(said).matches() ? set(message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD) : Optional.empty();
+    }
+
+    private Optional<FeatureResult> ask(FeatureMessage message) {
+        String said = message.folded();
+        var help = FeatureResult.of("VOICE_HELP");
+        if (STATUS.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_STATUS").say(voice.setting(message.userId()).isEnabled() ? VoiceMessages.STATUS_ON + (voice.ready() ? "" : VoiceMessages.NOT_READY) : VoiceMessages.STATUS_OFF));
+        if (QUALITY.matcher(said).matches()) return Optional.of(help.with("topic", "quality").say(VoiceMessages.HELP_QUALITY));
+        if (PRIVACY.matcher(said).matches()) return Optional.of(help.with("topic", "privacy").say(VoiceMessages.HELP_PRIVACY));
+        return SAVE.matcher(said).matches() ? Optional.of(help.with("topic", "save").say(VoiceMessages.HELP_SAVE)) : Optional.empty();
+    }
+
+    // ------------------------------------------------------------------ khi đang nghe
+
+    private Optional<FeatureResult> listening(FeatureMessage message, FeatureContext context) {
+        String said = message.folded();
+        String last = voice.last(message.accountId());
+        var item = VoiceItem.of(ChatLanguage.fold(context.value()));
+        Matcher more = MORE.matcher(said);
+        if (more.matches()) return VoiceItem.of(more.group(1)).map(i -> read(message, i, message.original(more, 1)));
+        if (REPEAT_ALL.matcher(said).matches() && item.isPresent()) return Optional.of(read(message, item.get(), context.value()));
+        if (NOT_HEARD.matcher(said).matches()) {
+            voice.change(message.userId(), s -> s.setSpeed(VoiceConstants.SLOW));
+            return Optional.of(repeat(last).with("speed", "slow"));
+        }
+        if (REPEAT_LAST.matcher(said).matches()) {
+            String[] lines = LINE_END.split(last.strip());
+            return Optional.of(repeat(lines[lines.length - 1]).with("part", "last"));
+        }
+        if (REPEAT.matcher(said).matches()) return Optional.of(repeat(last));
+        if (CONTINUE.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_CONTINUE").say(VoiceMessages.CONTINUED));
+        if (SKIP.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_SKIP").say(VoiceMessages.SKIPPED));
+        if (AS_TEXT.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_AS_TEXT").say(last.isEmpty() ? VoiceMessages.AS_TEXT_ONLY : VoiceMessages.AS_TEXT.formatted(last)));
+        if (FIRST_DONE.matcher(said).matches()) return Optional.of(firstDone(message));
+        if (STOP.matcher(said).matches()) return Optional.of(FeatureResult.of("VOICE_STOP").say(VoiceMessages.STOPPED));
+        Matcher daily = EVERY_DAY.matcher(said);
+        return daily.matches() && item.isPresent() ? when.time(message.original(daily, 1), message.now()).flatMap(t -> {
+            var rule = Recurrence.dailyAt(List.of(t));
+            String text = VoiceMessages.SCHEDULE_TEXT.formatted(context.value(), context.value());
+            var outcome = reminders.create(message.context(), new ParseResult(rule.nextAfter(message.now()), rule, null, text, false, null), text);
+            return outcome instanceof ReminderService.CreateOutcome.Created ? Optional.of(FeatureResult.of("VOICE_SCHEDULE").with("time", t).with("item", context.value())
+                    .say(VoiceMessages.SCHEDULED.formatted(VnFormat.time(t), context.value(), context.value()))) : Optional.empty();
+        }) : Optional.empty();
+    }
+
+    /** Vừa nghe lịch xong: “việc đầu tiên xong rồi” là việc đầu trong lịch hôm nay. */
+    private FeatureResult firstDone(FeatureMessage message) {
+        var result = FeatureResult.of("REMINDER_DONE").with("index", 1);
+        var today = reminders.today(message.context().user());
+        if (today.isEmpty()) return result.say(VoiceMessages.NO_WORK);
+        reminders.act(message.context().user(), today.getFirst().getId(), ReminderService.Action.DONE);
+        return result.say(VoiceMessages.WORK_DONE.formatted(today.getFirst().getContent()));
+    }
+
+    private static FeatureResult repeat(String text) {
+        return FeatureResult.of("VOICE_REPEAT").say(text.isBlank() ? VoiceMessages.NOTHING_READ : VoiceMessages.REPEATED.formatted(text));
+    }
+}

@@ -1,0 +1,301 @@
+# tính năng|câu|việc chắc nhất|độ chắc
+nag|chừng nào mình bảo done thì hãy stop ngay nhé, tks|other|0.4497
+nag|remind cái đó mấy lần rồi|NAG_DONE|0.4335
+nag|bot có ngưng réo giùm được không|other|0.2885
+nag|tốt nhất là bạn cho mình thêm 10 phút cho mình|NAG_SNOOZE|0.8446
+nag|không biết có ngưng réo giùm được không nhỉ|other|0.3442
+nag|ê bot mưa dai cả tuần nay nhoa|other|0.6884
+nag|vụ đóng tiền điện cũng nhak hoài luôn pls|NAG_ON|0.7133
+nag|chết cha hoãn 15 phút bot ơi|NAG_SNOOZE|0.9577
+nag|ê gửi hồ sơ có bật nhắc dai chưa ta|NAG_ON|0.4771
+nag|vừa cúp máy với khách xong, nộp báo cáo thì 15 phút nhắc một lần, mình sợ quên lắm|NAG_ON|0.9527
+timetable|về Tiếng Anh ấy, in tài liệu đó 65k luôn|other|0.3889
+timetable|hello buổi tới khỏi remind, lớp nghỉ pls|SLOT_SKIP|0.9932
+timetable|ê bot mình đang cần báo trước 5 phút|SHIFT_SET|0.6426
+timetable|nhờ bạn coi hộ thứ 7 học mấy tiết|SLOT_QUERY|0.9632
+timetable|mình muốn hỏi thứ 5 có học không|SLOT_QUERY|0.6944
+timetable|hey à vẫn học đi mà|SLOT_QUERY|0.3266
+timetable|buổi tới khỏi nhak lớp nghỉ nka|SLOT_SKIP|0.9975
+timetable|ê học ở B305 đó hí|SLOT_QUERY|0.3438
+timetable|hắn là báo trước 5 phút giúp nghe|SLOT_SET|0.7046
+timetable|răng mà à không nghỉ nữa hí|SLOT_SKIP|0.3428
+weather-rule|mưa gì cũng khỏi remind|WEATHER_RULE_REMOVE|0.5568
+weather-rule|nhờ bạn ngưng hết mấy cái báo trời giúp mình|other|0.3756
+weather-rule|b ơi mik chuyển về Nha Trang r huhu|WEATHER_PLACE_SET|0.7307
+weather-rule|trời có đẹp k ạ|other|0.3823
+weather-rule|bạn ơi nhà tui ở Nha Trang nì|WEATHER_PLACE_SET|0.8219
+weather-rule|sẵn nhà tui ở Đà Lạt|WEATHER_PLACE_SET|0.9798
+weather-rule|bot ơi nhà tui ở Đà Lạt hen|WEATHER_PLACE_SET|0.9367
+weather-rule|sáng ra mở cửa sổ thấy trời là lạ, tiện đây chỗ mình ở Cần Thơ, để mình còn biết đường|other|0.4131
+weather-rule|này chỗ mình ở thì cần thơ|WEATHER_PLACE_SET|0.6242
+weather-rule|à thì mưa gì cũng khỏi nhắc|WEATHER_RULE_SET|0.5514
+calendar-feed|cái vụ điện thoại vợ mình này, làm sao cho cái này hiện trên đó|CALENDAR_EXPORT_ONE|0.6905
+calendar-feed|cái vụ máy tính bảng đó, lên cái đó chưa|CALENDAR_STATUS|0.5658
+calendar-feed|à cái vụ máy tính bảng ấy, làm sao cho cái này hiện trên cái đó|CALENDAR_EXPORT_ONE|0.4582
+calendar-feed|cái vụ iPhone kia, làm sao cho cái này hiện trên cái đó|CALENDAR_EXPORT_ONE|0.3964
+calendar-feed|hey bot một schedule hiện hai lần|CALENDAR_HELP|0.6716
+calendar-feed|hello cancel link cũ cấp link mới please|CALENDAR_FEED_ROTATE|0.6879
+calendar-feed|bạn ơi mình muốn hủy link cũ cấp link mới|CALENDAR_FEED_ROTATE|0.3658
+calendar-feed|này bạn mình muốn hỏi đồng bộ cái này chưa|CALENDAR_STATUS|0.7749
+calendar-feed|liệu bạn có biết hiện trên điện thoại vợ mình chưa không|CALENDAR_HELP|0.5866
+calendar-feed|khum thấy lịch mới nhể|CALENDAR_FEED_CREATE|0.2240
+vehicle|ờ cái vụ xe Vision này, tiền nuôi cái đó hết bao nhiêu nhỉ bot|VEHICLE_COST|0.5745
+vehicle|cây nữa báo mình, 2.000 nha|VEHICLE_PLAN_SET|0.4727
+vehicle|cái vụ thay bugi này, tới hạn cái đó chưa nhỉ bot|VEHICLE_QUERY|0.9743
+vehicle|cái Sơn này, ghi chú là chỗ đó làm|VEHICLE_LOG_NOTE|0.4817
+vehicle|alright note lại 30 nghìn km ngay nhé, tks|VEHICLE_ODOMETER|0.6787
+vehicle|hey bot note là chỗ Dũng làm|VEHICLE_LOG_NOTE|0.6481
+vehicle|mình muốn nhờ bạn nhắc sớm hai tuần|other|0.4515
+vehicle|không biết có ghi lại 8.200 km được không nhỉ|VEHICLE_ODOMETER|0.4546
+vehicle|ê xe dc 21k km|VEHICLE_ODOMETER|0.9326
+vehicle|bot ơi mới gia hạn một năm huhu|VEHICLE_PLAN_SET|0.8078
+pomodoro|btw stop đồng hồ lại chút nhé|FOCUS_START|0.3036
+pomodoro|delete hiệp cuối nhé|FOCUS_DISCARD|0.6512
+pomodoro|hey bot stop đồng hồ lại chút|FOCUS_START|0.3769
+pomodoro|hello stop lại|FOCUS_RESTART|0.2401
+pomodoro|phiền bạn dừng đồng hồ lại chút giúp mình nhé|FOCUS_STOP|0.4372
+pomodoro|lát nữa bạn dừng đồng hồ lại chút giúp mình được chứ|FOCUS_STOP|0.3627
+pomodoro|mình nhờ dừng lại một tí|FOCUS_STOP|0.3728
+pomodoro|alo dừng đồng hồ lại chút pls|FOCUS_STOP|0.3320
+pomodoro|mỗi ng 90 phút nha|FOCUS_START|0.3005
+pomodoro|nì mỗi ngày 3 tiếng đó hí|FOCUS_GOAL|0.6006
+money-report|hãy gửi, 9 giờ tối bạn nhé|WEEKLY_REPORT_SET|0.5571
+money-report|à hãy gửi 9h30|WEEKLY_REPORT_SET|0.6157
+money-report|view bản tuần này coi thanks|WEEKLY_REPORT_SHOW|0.5104
+money-report|view bản this week coi please|WEEKLY_REPORT_SHOW|0.2197
+money-report|bot đừng gửi giờ đó, 9 giờ tối được không|other|0.3357
+money-report|nhờ bạn xem giúp mình đặt mức cho những nhóm nào|BUDGET_LIST|0.4673
+money-report|muốn đừng gửi giờ đó, 5h chiều thì nhắn thế nào|other|0.2771
+money-report|mk đặt mức cho nh nhóm nào z b|REPORT_CATEGORY|0.3014
+money-report|đừng gửi h đó 2h chiều đi hen|WEEKLY_REPORT_SKIP|0.3549
+money-report|ôi chao coi bản tuần ni coi|WEEKLY_REPORT_SHOW|0.4020
+transfer-qr|update số tiền 180k asap|QR_SET|0.8910
+transfer-qr|fix số tiền 180k giúp mình, thanks|QR_SET|0.8119
+transfer-qr|mình nhờ sửa số tiền 3tr5 một tí|QR_SET|0.6597
+transfer-qr|nhờ bạn coi hộ liệu có an toàn không|other|0.5350
+transfer-qr|uii chính xác lưu giup|BANK_PROFILE_SAVE|0.4228
+transfer-qr|nói nghe nè sửa số tiền 2 triệu nha|QR_SET|0.8680
+transfer-qr|bán hàng online nên ngày nào cũng có tiền ra vào, à chính xác, lưu giúp ạ|QR_SET|0.2081
+transfer-qr|ờ ờ thì chính xác lưu giúp|other|0.4066
+transfer-qr|liệu có an toàn không hả bot|other|0.3111
+transfer-qr|lú quá, có an toàn không, hiểu ý mình chứ|other|0.4812
+bank-statement|remove file sao kê đi|STATEMENT_START|0.9250
+bank-statement|oh remove file đó đi thanks|STATEMENT_START|0.4374
+bank-statement|ok remove file đó đi|STATEMENT_FILE_DELETE|0.4537
+bank-statement|remove file đó đi asap|STATEMENT_FILE_DELETE|0.3609
+bank-statement|hey bot remove file đó đi|STATEMENT_FILE_DELETE|0.2771
+bank-statement|mình muốn nhờ bạn bỏ file đó giúp|STATEMENT_START|0.4059
+bank-statement|bạn có thể xóa file đó được không|STATEMENT_HELP|0.6479
+bank-statement|xin lỗi tra giúp mình tổng tiền vào là mấy|STATEMENT_QUERY|0.3523
+bank-statement|muốn bỏ file sao kê giúp thì nhắn thế nào|STATEMENT_START|0.9789
+bank-statement|bot trả lời giúp mình sao kê dùng để làm gì|STATEMENT_HELP|0.5039
+daily-allowance|today còn được bao nhiêu|BUDGET_DAILY|0.9563
+daily-allowance|bạn xem giúp mình bớt ra 450k thì mỗi ngày mấy được không|BUDGET_WHAT_IF|0.4427
+daily-allowance|mình muốn hỏi giả sử mua 200 nghìn thì còn mấy|BUDGET_WHAT_IF|0.3797
+daily-allowance|bot ơi kiểm tra giúp mình tới tối còn tiêu được mấy|BUDGET_DAILY|0.9552
+daily-allowance|à một th xài 6 củ|BUDGET_SET|0.8153
+daily-allowance|khoảng 10 triệu mỗi thg nhoa|BUDGET_SET|0.8958
+daily-allowance|tới tói cn tiêu được mấy nhể|BUDGET_DAILY|0.9874
+daily-allowance|nghe tui nói nì giả sử tiêu 1tr2 thì còn mấy rứa hỉ|BUDGET_DAILY|0.5341
+daily-allowance|hắn là bớt ra 120k thì mỗi ngày mấy hè bot|BUDGET_WHAT_IF|0.7229
+daily-allowance|ui chao tháng rồi có lố không hè bot|BUDGET_SET|0.2076
+unusual-spending|cho mình lấy tháng nào làm chuẩn với|REPORT_LARGEST|0.2767
+unusual-spending|chẳng biết nhóm nào giảm mạnh nữa|REPORT_COMPARE|0.6220
+unusual-spending|ngó giúp mình bớt được nhóm nào|other|0.2625
+unusual-spending|uii hơn gấp rưỡi thì báo nhoa|UNUSUAL_SET|0.8579
+unusual-spending|ê lấy tháng mô làm chuẩn nghe|REPORT_CATEGORY|0.2574
+unusual-spending|nói thiệt hơn gấp đôi thì báo đó hí|UNUSUAL_SET|0.8414
+unusual-spending|bot ơi đọc báo mỏi mắt luôn nghen|UNUSUAL_SET|0.6849
+unusual-spending|thiệt tình nhóm nào giảm mạnh dậy|REPORT_COMPARE|0.8727
+unusual-spending|người ta mới gọi lại nói tính nhầm, tiện đây đọc báo mỏi mắt, sợ quên|UNUSUAL_SET|0.4978
+unusual-spending|tan làm ghé qua khu chợ gần nhà, người đông như hội, hơn gấp rưỡi thì báo, để mình còn tính|UNUSUAL_SET|0.8972
+household|ờ cái vụ Ngọc ấy, đừng cho đó sửa đi|other|0.4159
+household|cái Sơn này, xem khoản đó ghi|HOUSEHOLD_REPORT|0.5483
+household|chuyện Sơn kia, xem khoản đó ghi giúp mình với|HOUSEHOLD_REPORT|0.5589
+household|hi bot trong wallet chung còn bao nhiêu|WALLET_BALANCE|0.8222
+household|trong wallet có sẵn 3tr5 asap|WALLET_BALANCE|0.6061
+household|có cách nào bỏ mã đó không|HOUSEHOLD_INVITE_REVOKE|0.1687
+household|bạn ơi bạn xem khoản Linh ghi được thì tốt quá|HOUSEHOLD_ROLE|0.6459
+household|bạn cho mình biết phần riêng của mình bao nhiêu được không|HOUSEHOLD_REPORT|0.3856
+household|trong ví chung cn bnhiu|WALLET_BALANCE|0.7497
+household|nói thiệt phần riêng của tui bao nhiêu|HOUSEHOLD_REPORT|0.3475
+rent|save nợ cho mấy đứa pls|RENT_SHARE|0.9741
+rent|đóng tiền nhà done rồi asap|RENT_QUERY|0.6370
+rent|ok note nợ cho từng đứa|RENT_CREATE_DEBTS|0.4475
+rent|save nợ cho từng đứa please|RENT_SHARE|0.3463
+rent|btw mùng 5 remind đóng tiền nhà please|RENT_SET|0.7428
+rent|giúp mình tính theo đầu người một chút|RENT_SPLIT|0.5641
+rent|ê bot bạn có thể ghi nợ cho từng đứa giúp mình không|RENT_CREATE_DEBTS|0.4221
+rent|bạn nói cho mình biết sao mắc thế được không|other|0.5814
+rent|giờ mình muốn tính đều thì làm sao|other|0.4618
+rent|có cách nào ghi nợ cho mấy đứa không|RENT_SHARE|0.7827
+bank-feed|so note tay rồi|BANK_EVENT_SKIP|0.5847
+bank-feed|làm ơn cho tôi biết ai chuyển vậy|other|0.5674
+bank-feed|ê bot cho mình biết ai chuyển vậy với|BANK_EVENT_EXPLAIN|0.4616
+bank-feed|ghi tay rùi pls|BANK_EVENT_SKIP|0.4148
+bank-feed|ui chao ừ ngắt đi nờ|BANK_DISCONNECT|0.9494
+bank-feed|hổm rày quên hoài trừ vào nợ của Hùng nè|other|0.2189
+bank-feed|bán hàng online nên ngày nào cũng có tiền ra vào, phải trả tiền không, để mình còn biết đường|BANK_HELP|0.2988
+bank-feed|để xem ừ ngắt đi|BANK_DISCONNECT|0.9316
+bank-feed|tiền này Lan phải trả lại đó|BANK_EVENT_ACCEPT|0.4659
+bank-feed|khai báo thành khẩn là trừ vào nợ của Hạnh, chắc thế|other|0.3630
+medicine|hi bot move giờ uống sang 11h trưa nhé|MEDICINE_SET|0.9486
+medicine|reschedule giờ uống sang 5h chiều|MEDICINE_SET|0.9194
+medicine|move giờ uống sang 15h nhé|MEDICINE_SET|0.9723
+medicine|nhờ bạn xem giúp hôm qua uống thiếu cữ nào không|DOSE_SKIP|0.5517
+medicine|này bạn bạn dời giờ uống sang 8h sáng hộ mình với được không|MEDICINE_SET|0.8611
+medicine|phiền bạn cho mình hỏi tuần này uống thiếu cữ nào không|MEDICINE_QUERY|0.5053
+medicine|kiểm tra giúp mình hôm qua quên cữ nào không|DOSE_SKIP|0.8284
+medicine|vui lòng cho tôi biết hôm qua uống thiếu cữ nào không|MEDICINE_QUERY|0.3692
+medicine|ê bot phiền bạn xem hôm qua uống thiếu cữ nào không|DOSE_SKIP|0.5095
+medicine|phiền bạn xem tuần này quên cữ nào không|DOSE_SKIP|0.5557
+health-metric|vẽ đường weight|METRIC_ADD|0.5678
+health-metric|hello thôi remind uống nước asap|METRIC_SET|0.6950
+health-metric|bot thôi nhắc uống nước được không|METRIC_SET|0.8280
+health-metric|mình muốn xem có đồ thị không|METRIC_REPORT|0.3943
+health-metric|xin lỗi bot xem có đồ thị không được không|METRIC_REPORT|0.5191
+health-metric|ê bot đã uống 1 lít ik|METRIC_ADD|0.9261
+health-metric|có đồ thị kh v|other|0.2923
+health-metric|có đồ thị khum ạ|other|0.2708
+health-metric|nghe tui nói nì đã uống 1 lít nghe bạn|METRIC_ADD|0.9152
+health-metric|ôi chao có đồ thị không rứa hè|other|0.4673
+journal|save thành note nữa|JOURNAL_EDIT|0.1780
+journal|không biết có lưu thành ghi chú nữa được không nhỉ|JOURNAL_HELP|0.3780
+journal|ê bot bài mới: đọc xong một cuốn sách hay hen|JOURNAL_EDIT|0.4482
+journal|hắn là thay bằng cãi nhau với anh trai, hơi buồn hí|JOURNAL_ADD|0.7006
+journal|bot ơi viết ở đây có riêng tư hông giùm tui|JOURNAL_ADD|0.2229
+journal|tối nay nằm nghĩ lại thấy nhiều chuyện, tiện đây hôm qua thì trời mưa nên ở nhà cả ngày, chắc thế|JOURNAL_ADD|0.8580
+journal|mình đang cố bỏ thói lướt điện thoại, lưu thành ghi chú nữa, đang cần gấp|NOTE_ADD|0.2548
+journal|ê bot ơi à thì mai viết bù|JOURNAL_ADD|0.2170
+journal|thì mai viết bù đấy|JOURNAL_ADD|0.3459
+journal|hôm qua thì chạy được 3 vòng hồ nhớ nhé|JOURNAL_ADD|0.9316
+shopping|vụ trứng này, gạch đó|SHOPPING_CHECK|0.6493
+shopping|dọn sạch list|SHOPPING_LIST|0.7717
+shopping|hey bot save làm mẫu mỗi tuần|SHOPPING_TEMPLATE_SAVE|0.2345
+shopping|mình đang cần lưu làm mẫu mỗi tuần|other|0.2700
+shopping|giờ mình muốn đọc món còn lại thì làm sao|SHOPPING_LIST|0.7643
+shopping|hắn là dọn sạch danh sách hí|SHOPPING_LIST|0.6573
+shopping|hổm rày quên hoài để làm mẫu mỗi tuần luôn nghen|SHOPPING_ADD|0.5841
+shopping|cuối tuần nhà có khách nên phải nấu nhiều món, để làm mẫu mỗi tuần giúp mình|SHOPPING_CHECK|0.2497
+shopping|mở tủ bếp ra mới thấy thiếu đủ thứ, đọc món còn lại, đỡ phải mở máy ra xem|SHOPPING_LIST|0.7649
+shopping|tiện thể thể hành tây bot ơi|SHOPPING_ADD|0.2169
+shared-list|list còn gì|SHARED_LIST|0.9996
+shared-list|vui lòng cho tôi biết mấy món chưa mua|SHARED_QUERY|0.4767
+shared-list|Thảo k dùng nx, gỡ ra|other|0.3251
+shared-list|uii mấy món chưa mua z b|SHARED_QUERY|0.5029
+shared-list|bot ơi Lan không dùng nữa, gỡ ra rồi đó hí|other|0.3695
+shared-list|chết cha nhận dầu ăn nì|SHARED_ADD|0.3258
+shared-list|ui chao danh sách còn chi|SHARED_LIST|0.9763
+shared-list|thiệt tình mấy món chưa mua ta|SHARED_LIST|0.4756
+shared-list|trời ơi mấy món chưa mua ta ơi|SHARED_QUERY|0.3389
+shared-list|ghé tiệm tạp hóa đầu ngõ, à tối nay ai nấu, mình sợ quên lắm|other|0.3764
+keeping-place|chuyện két sắt này, kể đồ trong đó|PLACE_MOVE|0.5076
+keeping-place|chuyện vali to ấy, kể đồ trong cái đó|PLACE_MOVE|0.4684
+keeping-place|alright find rồi, không có please|other|0.3695
+keeping-place|search rồi, không có ngay nhé, tks|other|0.5086
+keeping-place|bạn nói cho mình biết hộ chiếu đâu được không|PLACE_QUERY|0.7966
+keeping-place|kiểm tra giúp mình hộ chiếu ở chỗ nào|PLACE_QUERY|0.9564
+keeping-place|mình muốn biết từng để những chỗ nào|PLACE_QUERY|0.7199
+keeping-place|bạn ơi để mình hỏi chút kể đồ trong kệ bếp|PLACE_ADD|0.3364
+keeping-place|bạn xem giúp mình cần khai sinh của con mà không thấy được không|PLACE_QUERY|0.5432
+keeping-place|mình đang muốn biết cái máy khoan ở mô|PLACE_QUERY|0.9103
+flashcard|alright review bộ tiếng Hàn nhé|REVIEW_START|0.6355
+flashcard|hello review bộ tiếng Anh ngay nhé, tks|REVIEW_START|0.5443
+flashcard|mình cần biết có mấy thẻ rồi|REVIEW_STATUS|0.3247
+flashcard|bạn nói cho mình biết từ nào hay quên nhất được không|REVIEW_START|0.2747
+flashcard|bạn kiểm tra hộ mình có mấy thẻ rồi với|REVIEW_START|0.4587
+flashcard|để mình hỏi chút thuộc được bao nhiêu từ rồi|REVIEW_STATUS|0.5308
+flashcard|bot ơi tra giúp mình tỷ lệ nhớ bao nhiêu|REVIEW_STATUS|0.4922
+flashcard|à ôn tiếng Hàn nhé|REVIEW_START|0.7537
+flashcard|hỏi hai chiều nhoa đi mà|other|0.2890
+flashcard|uii nạp thẻ game 30 ngàn ik|other|0.2590
+market-price|cái vụ đô Úc đó, theo dõi cả đó|PRICE_WATCH_LIST|0.5421
+market-price|chuyện baht Thái này, theo dõi cả cái đó bạn ơi|PRICE_QUERY|0.3080
+market-price|về yên Nhật này, theo dõi cả cái đó|PRICE_QUERY|0.3300
+market-price|đỉnh this month là mấy|PRICE_QUERY|0.2815
+market-price|bạn có biết euro bao nhiêu không|PRICE_QUERY|0.7543
+market-price|ê bot bot xem nhân dân tệ bao nhiêu được không|PRICE_QUERY|0.7705
+market-price|có chính xác khum thế|other|0.4227
+market-price|ngược lại 1 triệu dc bao nhiu đô Úc ạ|PRICE_ALERT_SET|0.8417
+market-price|đỉnh tháng ni là mấy hè bot|other|0.4429
+market-price|răng mà ngược lại, 1 triệu được bao nhiêu won rứa đó|PRICE_QUERY|0.5763
+rain-alert|15h, canh cả giờ đón con bạn nhé|RAIN_ALERT_ADD|0.8243
+rain-alert|bot ơi 8h tối thêm giờ đón con hộ mình cái|other|0.3881
+rain-alert|2h chiều thêm giờ đón con nha|RAIN_ALERT_ADD|0.4941
+rain-alert|ê 7h thêm giờ đón con|RAIN_ALERT_ADD|0.6524
+rain-alert|11h trưa, thêm giờ đón con hộ mình cái|other|0.3657
+rain-alert|check settings báo mưa|RAIN_ALERT_OFF|0.5839
+rain-alert|xem settings báo mưa pls|RAIN_ALERT_OFF|0.5178
+rain-alert|xem setting báo mưa please nha|RAIN_ALERT_OFF|0.4189
+rain-alert|alright còn 10 giờ kém 15 đi học add nữa pls|RAIN_ALERT_ONCE|0.3108
+rain-alert|bot ơi mình muốn biết đi liền giờ có ướt không|WEATHER_QUERY|0.8606
+link-digest|remind tới ai|other|0.7577
+link-digest|bạn ơi nhờ bạn nhắc tới ai giúp mình|other|0.8162
+link-digest|cái nì nữa https://example.org/huong-dan nhaaa|LINK_DIGEST|0.6153
+link-digest|ê dán chữ vào được không nờ|LINK_HELP|0.8365
+link-digest|ê chỉ cần kết luận rứa đó|LINK_QUERY|0.4739
+link-digest|sẵn trang nào thì đọc được ta|LINK_HELP|0.7624
+link-digest|con mình cài cho mà chưa kịp chỉ, dán chữ vào được không, thế nhé|LINK_HELP|0.3727
+link-digest|ờ chỉ cần kết luận|LINK_QUERY|0.4601
+link-digest|dán chữ vào à được không|LINK_HELP|0.9253
+link-digest|trang nào thì đọc được nhỉ bot|LINK_HELP|0.7412
+message-draft|add số ngày nghỉ please nha|DRAFT_SET|0.9189
+message-draft|oh nó vừa trả done, khỏi ngay nhé, tks|other|0.3877
+message-draft|add vài câu nữa nha|DRAFT_SET|0.2693
+message-draft|bạn thêm số ngày nghỉ giúp mình được không|DRAFT_SET|0.8971
+message-draft|xin lỗi mình cần viết thêm một bài cho bạn thân|DRAFT_NEW|0.8590
+message-draft|nếu được thì thêm vài câu nữa giúp mình nhé|DRAFT_SET|0.3272
+message-draft|xin lỗi lát nữa bạn viết giả làm luật sư giúp mình được chứ|DRAFT_NEW|0.6876
+message-draft|hey khéo hơn chút nha|DRAFT_SET|0.9163
+message-draft|răng mà nhẹ nhàng hí|DRAFT_SET|0.8050
+message-draft|bạn ơi bản trước hay hơn nờ|DRAFT_SET|0.2625
+team-poll|10 giờ kém 15, hạn bot ơi|POLL_VOTE|0.3335
+team-poll|9 giờ tối hạn nhớ nhé|other|0.4425
+team-poll|bạn ơi bạn xem giúp mình đang nghiêng về món nào được không|other|0.4932
+team-poll|ngang nhau r nha|POLL_VOTE|0.3567
+team-poll|ui chao nhớ mang tiền nờ|other|0.6058
+team-poll|nói thiệt chưa xong, mở lại đi nờ|POLL_REOPEN|0.8884
+team-poll|nè chưa xong, mở lại đi đó|POLL_REOPEN|0.9403
+team-poll|họp cả tiếng đồng hồ mới thống nhất được, bằng phiếu rồi, đại loại vậy|POLL_HELP|0.2236
+team-poll|mình thức mấy đêm liền mới xong, thôi thì hạn 8h sáng, chứ mình hay quên|POLL_VOTE|0.5311
+team-poll|ừm tới sáu rưỡi sáng ừm là đóng|other|0.3606
+team-fund|vụ Lan kia, gửi lại tiền cho cái đó luôn|FUND_SET|0.4529
+team-fund|này vụ Lan ấy, gửi lại tiền cho cái đó|FUND_SET|0.4198
+team-fund|vụ Hoa đó, gửi lại tiền cho cái đó nha|FUND_SET|0.3558
+team-fund|remind cả nhóm nộp tiền ngay nhé, tks|FUND_SET|0.5641
+team-fund|mình nhờ nhắc cả nhóm nộp tiền một tí|FUND_SET|0.3556
+team-fund|nghe tui nói nì réo ai chưa đóng rồi đó hí|FUND_PAID|0.4521
+team-fund|bạn ơi réo ai chưa đóng rứa đó|FUND_QUERY|0.6626
+team-fund|bạn ơi tăng lên 200k đó hí|FUND_SET|0.4225
+team-fund|ê đã chi 65k cho mua nước nha bồ|FUND_EXPENSE|0.8026
+team-fund|ủa mua in áo 100k rồi đó|FUND_PAID|0.4585
+web-app|này cái vụ ví kia, cho xem cái đó|other|0.4274
+web-app|vụ ví đó, cho xem đó đi|APP_OPEN|0.7522
+web-app|về danh sách đi chợ kia, cho xem cái đó bạn ơi|APP_OPEN|0.5674
+web-app|chuyện danh sách đi chợ kia, cho xem đó bot ơi|APP_OPEN|0.6900
+web-app|vụ biểu đồ này, cho xem cái đó giúp mình với|other|0.6012
+web-app|phone bị trộm|APP_HELP|0.4959
+web-app|mình muốn hỏi bấm link thấy trắng trơn|APP_HELP|0.5809
+web-app|bạn ơi chẳng biết bấm link thấy trắng trơn nữa|APP_HELP|0.7005
+web-app|bạn ơi bạn có biết offline dùng được không không|APP_HELP|0.9587
+web-app|b ơi offline dùng đc ko thế|APP_HELP|0.7892
+voice-reply|ê cái danh sách đi chợ ấy, đọc đó cho mình|VOICE_READ|0.8496
+voice-reply|cái tin tức này, đọc đó cho mình|VOICE_READ|0.8595
+voice-reply|về chi tiêu hôm nay này, đọc cái đó cho mình nha|VOICE_READ|0.9128
+voice-reply|remove đoạn này giúp mình, thanks|other|0.5441
+voice-reply|qua đoạn nì nha|VOICE_SKIP|0.4723
+voice-reply|bạn ơi nói to lên đó nghe|VOICE_SET|0.7948
+voice-reply|bỏ đoạn nè đi nghen|VOICE_REPEAT|0.1859
+voice-reply|đọc lại câu trả lời của bạn rồi, giờ nói to lên, hình như vậy|VOICE_SET|0.5287
+voice-reply|à ừm ờ thì đủ rồi|VOICE_STOP|0.3069
+voice-reply|bỏ đoạn này bot ơi|other|0.3460
+ai-help|delete ngữ cảnh giùm|other|0.5189
+ai-help|đừng send chuyện tiền cho AI|AI_SET|0.9119
+ai-help|không send chuyện tiền cho AI please nha|AI_HELP|0.3990
+ai-help|bạn ơi mình muốn hỏi AI đọc câu nào của mình rồi|other|0.3543
+ai-help|không biết bạn có mở lại được không|other|0.3499
+ai-help|bot xem ví nhẹ đi 100k vì vé xe được không|other|0.8030
+ai-help|thôi bạn cứ đừng gửi chuyện tiền cho AI cho mình|AI_SET|0.7921
+ai-help|à đừng gửi chuyện tiền cko AI huhu|AI_SET|0.8067
+ai-help|nghe tui nói nì không gửi chuyện tiền cho AI nờ|AI_HELP|0.5159
+ai-help|ui chao mở lại đi hí|other|0.3637

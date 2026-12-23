@@ -3,13 +3,23 @@ package vn.botnhacviec.conversation;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import vn.botnhacviec.channel.*;
-import vn.botnhacviec.scheduler.DailyDigestJob;
-import vn.botnhacviec.spending.SpendingService;
-import vn.botnhacviec.support.*;
-import vn.botnhacviec.user.*;
+import vn.botnhacviec.briefing.service.BriefingService;
+import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.expense.service.ExpenseConversationService;
+import vn.botnhacviec.language.dto.ParseResult;
+import vn.botnhacviec.reminder.service.ReminderService;
+import vn.botnhacviec.support.FakeChannelAdapter;
+import vn.botnhacviec.support.FlowTestBase;
+import vn.botnhacviec.support.MutableClock;
+import vn.botnhacviec.user.domain.AppUser;
+import vn.botnhacviec.user.service.UserService;
+
 import java.time.*;
 import java.util.*;
+
 import static org.assertj.core.api.Assertions.*;
 
 class AssistantUpgradeTest extends FlowTestBase {
@@ -18,8 +28,8 @@ class AssistantUpgradeTest extends FlowTestBase {
     @Autowired MutableClock clock;
     @Autowired JdbcTemplate db;
     @Autowired UserService users;
-    @Autowired SpendingService spending;
-    @Autowired DailyDigestJob digest;
+    @Autowired ExpenseConversationService spending;
+    @Autowired BriefingService digest;
     String chat;
     AppUser user;
     long account;
@@ -121,7 +131,7 @@ class AssistantUpgradeTest extends FlowTestBase {
         assertThat(say("xếp lịch mai 15h đọc sách")).contains("đúng giờ");
         assertThat(say("xếp lịch mai đọc sách")).contains("08:00");
         var other = users.resolve(message("/start"));
-        reminders.create(other,new vn.botnhacviec.parser.ParseResult(
+        reminders.create(other,new ParseResult(
                 LocalDateTime.of(2026,12,17,8,0),null,null,"Họp",false,null),"Họp");
         assertThat(say("xác nhận lịch")).contains("lịch đã thay đổi");
         assertThat(count("reminder")).isOne();
@@ -129,7 +139,7 @@ class AssistantUpgradeTest extends FlowTestBase {
         assertThat(say("đổi sang 8h")).contains("dưới 30 phút");
         assertThat(say("đổi sang 10h")).doesNotContain("dưới 30 phút");
     }
-    @Autowired vn.botnhacviec.reminder.ReminderService reminders;
+    @Autowired ReminderService reminders;
     @Test void recurrenceQuietAndExpired() {
         say("nhắc mỗi ngày 8h tập gym");
         assertThat(say("xếp lịch ngày kia học đàn")).contains("08:30");

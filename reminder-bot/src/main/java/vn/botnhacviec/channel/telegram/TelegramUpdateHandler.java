@@ -10,7 +10,9 @@ import vn.botnhacviec.channel.telegram.TelegramDtos.ChatMemberUpdated;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Message;
 import vn.botnhacviec.channel.telegram.TelegramDtos.MessageEntity;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
-import vn.botnhacviec.conversation.ConversationService;
+import vn.botnhacviec.channel.telegram.constants.TelegramApiClientPatterns;
+import vn.botnhacviec.channel.telegram.constants.TelegramUpdateHandlerPatterns;
+import vn.botnhacviec.conversation.service.ConversationService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +37,7 @@ public class TelegramUpdateHandler {
         }
     }
 
-    static Optional<IncomingMessage> toIncoming(Update u) {
+    public static Optional<IncomingMessage> toIncoming(Update u) {
         if (u.myChatMember() != null) {
             return botMembership(u.myChatMember());
         }
@@ -68,12 +70,12 @@ public class TelegramUpdateHandler {
         if(m.chat().isPrivate() && m.voice()!=null && m.voice().fileId()!=null)
             return Optional.of(in.withPhoto("voice:"+m.voice().fileId()));
         if(m.chat().isPrivate() && !imageFile && m.document()!=null && m.document().fileId()!=null &&
-                m.document().fileName()!=null && m.document().fileName().matches("(?iu).+\\.(?:pdf|docx|xlsx|txt|csv)")) {
+                m.document().fileName()!=null && TelegramUpdateHandlerPatterns.PDF_DOCX_XLSX_TXT.matcher(m.document().fileName()).matches()) {
             String filename=java.util.Base64.getUrlEncoder().encodeToString(m.document().fileName().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             return Optional.of(in.withPhoto("file:"+filename+":"+m.document().fileId()));
         }
         if (photo) return Optional.of(in.withPhoto(m.photo().getLast().fileId()));
-        return Optional.of(imageFile ? in.withPhoto(TelegramApiClient.DOCUMENT + m.document().fileId()) : in);
+        return Optional.of(imageFile ? in.withPhoto(TelegramApiClientPatterns.DOCUMENT + m.document().fileId()) : in);
     }
 
     /** Bot được thêm vào / bị xóa khỏi nhóm. */

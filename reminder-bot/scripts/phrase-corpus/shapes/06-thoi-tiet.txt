@@ -1,0 +1,199 @@
+@weather.rain
+?{ngay} [có mưa|mưa] không
+?{ngay} trời [có mưa|mưa] không
+?{noi} {ngay} có mưa không
+?{ngay} ở {noi} có mưa không
+?mấy giờ [thì mưa|mưa|tạnh mưa]
+?bao giờ thì tạnh
+?{ngay} có cần mang [ô|áo mưa|dù] không
+?{ngay} [mưa to|mưa lớn] không
+?{ngay} có nắng không
+?lát nữa có mưa không
+?khả năng mưa {ngay} là bao nhiêu
+?{ngay} có bão không
+?{ngay} trời có giông không
+?{ngay} phơi đồ được không
+?{ngay} [đi chơi|đi phượt|đi biển] có bị mưa không
+?chiều tan làm có mưa không
+?{ngay} mưa lúc mấy giờ
+?trời có sắp mưa không
+!xem {ngay} có mưa không
+?mưa tới bao giờ
+~dao
+?mưa {ngay} không
+?{ngay}, mưa hay nắng
+?có mưa {ngay} không
+?mưa không, {ngay}
+~vong
+ngoài trời [đen kịt|âm u] rồi, có mưa không ta
+{ngay} mặc áo dài được không hay ướt hết
+{ngay} rửa xe được không hay lại công cốc
+nhìn trời thấy ghê ghê, lát về có ướt không
+{ngay} có phải vác theo ô không
+giặt đồ giờ này liệu có khô kịp không
+{ngay} đi xe máy liệu có ướt như chuột không
+~dai
+{ngay} cả nhà định đi công viên mà sợ mưa, xem giúp mình trời thế nào
+mới giặt cả đống chăn, {ngay} có nắng để phơi không nhỉ
+{ngay} đám cưới bạn tổ chức ngoài trời, liệu có mưa không
+đang định chạy xe về quê {ngay} mà nghe nói bão, có mưa lớn không
+hôm qua chủ quan không đem áo mưa nên ướt hết, {ngay} có mưa nữa không
+@weather.temp
+?thời tiết {ngay} [thế nào|ra sao|sao rồi]
+?{ngay} thời tiết [thế nào|ra sao]
+?{ngay} [bao nhiêu độ|mấy độ]
+?{noi} {ngay} [bao nhiêu độ|mấy độ]
+?thời tiết {noi} {ngay} thế nào
+?{ngay} trời [nóng|lạnh|rét] không
+?{ngay} nhiệt độ cao nhất bao nhiêu
+?nhiệt độ {ngay} là bao nhiêu
+!xem thời tiết {ngay}
+!xem thời tiết {noi}
+!báo thời tiết {ngay}
+!cho [mình|tôi] biết thời tiết {ngay}
+!dự báo thời tiết {ngay}
+!dự báo thời tiết {noi} {ngay}
+?{ngay} có gió mùa không
+?{ngay} mặc gì cho hợp
+?{ngay} có lạnh hơn hôm nay không
+?bao giờ thì hết [nóng|rét|lạnh]
+?{ngay} không khí có ô nhiễm không
+?tuần này thời tiết thế nào
+?bây giờ ngoài trời bao nhiêu độ
+?{ngay} trời đẹp không
+~dao
+?thời tiết {ngay}
+?thời tiết {noi}
+?{noi}, {ngay}, thời tiết
+?nhiệt độ {ngay}
+~vong
+{ngay} có cần mặc áo khoác không
+[nóng chảy mỡ|nóng muốn xỉu], bao nhiêu độ vậy trời
+{ngay} mặc áo cộc có bị cóng không
+[rét run|lạnh teo], ngoài kia bao nhiêu độ vậy
+không biết {ngay} trời đất thế nào
+{ngay} ra đường nên mặc dày hay mỏng
+~dai
+con bé đi dã ngoại {ngay} mà không biết cho mặc gì, trời bao nhiêu độ vậy
+sắp bay ra {noi} mà không biết đem áo dày hay mỏng, thời tiết ngoài đó thế nào
+{ngay} đưa bà đi khám sớm, sợ bà lạnh, trời có rét lắm không
+mấy hôm nay nóng quá ngủ không nổi, {ngay} có đỡ hơn không
+đang sắp vali đi {noi}, xem giúp mình ngoài đó mấy độ
+@weather.rule
+!{ngay} mưa thì nhắc [mình|tôi] {viec}
+!nếu {ngay} mưa thì nhắc [mình|tôi] {viec}
+!nếu {ngay} [có mưa|trời mưa] thì báo [mình|tôi] {viec}
+!nếu trời [lạnh|nóng|nắng] thì nhắc [mình|tôi] {viec}
+!nhắc [mình|tôi] mang áo mưa nếu {ngay} mưa
+!nhắc [mình|tôi] {viec} nếu {ngay} không mưa
+!{ngay} trời đẹp thì nhắc [mình|tôi] {viec}
+!hôm nào mưa thì nhắc [mình|tôi] mang ô
+!trời dưới 15 độ thì nhắc [mình|tôi] {viec}
+!trên 37 độ thì nhắc [mình|tôi] {viec}
+!nếu nắng thì {ngay} nhắc [mình|tôi] {viec}
+!mưa thì hủy lịch {viec} {ngay}
+~dao
+!nhắc {viec}, nếu {ngay} mưa
+!{viec} nếu {ngay} nắng, nhắc nhé
+~vong
+{ngay} mà mưa thì đừng để mình quên {viec}
+{ngay} trời ráo thì hú mình {viec}
+~dai
+đi làm hay bị ướt vì quên áo mưa, hôm nào có mưa thì nhắc mình mang theo nhé
+{ngay} mình tính {viec} mà còn tùy trời, nắng thì nhắc mình, mưa thì thôi
+@weather.rainalert
+!sắp mưa thì báo [mình|tôi]
+!báo [mình|tôi] khi [sắp mưa|trời sắp mưa]
+!nhắn [mình|tôi] trước khi mưa
+!bật cảnh báo mưa
+!tắt cảnh báo mưa
+!có mưa ở {noi} thì báo [mình|tôi]
+!cảnh báo [mình|tôi] trước 30 phút nếu mưa
+!theo dõi mưa giúp [mình|tôi]
+!canh mưa giùm
+~dao
+!báo mưa, bật lên
+~vong
+phơi đồ hay bị ướt quá, trời chuyển mưa thì hú mình
+~dai
+nhà phơi thóc ngoài sân, trời sắp mưa thì nhắn mình ngay để chạy ra thu
+@news.query
+?[hôm nay|nay] có tin [tức|] gì [mới|hay|nóng|] không
+?có tin gì mới không
+?tin tức [hôm nay|sáng nay] có gì
+!đọc tin tức [hôm nay|]
+!cho [mình|tôi] xem tin tức [hôm nay|]
+!xem tin [mới nhất|nóng nhất]
+!điểm tin [hôm nay|sáng nay]
+!tóm tắt tin tức hôm nay
+!tin tức về {tinve}
+!cho xem tin {tinve}
+!tìm tin về {tinve}
+?tin {tinve} hôm nay có gì
+?có tin gì về {tinve} không
+?{tinve} hôm nay thế nào
+?thế giới có chuyện gì mới
+?trong nước hôm nay có gì
+?báo hôm nay viết gì
+?sự kiện nổi bật hôm nay là gì
+!đọc báo giúp
+!mở bản tin
+~dao
+?tin mới
+?tin tức hôm nay
+?tin {tinve}
+?tin nóng, có gì
+~vong
+mấy hôm nay không lướt mạng, có chuyện gì hot không
+thiên hạ đang bàn tán chuyện gì thế
+ra đường ai cũng nói về {tinve} mà mình không biết gì
+sáng giờ chưa ngó báo
+có biến gì không
+[lạc hậu|tối cổ] quá, cập nhật cho mình với
+~dai
+sáng dậy muộn chưa kịp xem gì, kể nhanh cho mình có tin gì đáng chú ý
+đồng nghiệp bàn chuyện {tinve} rôm rả mà mình ngồi ngơ ra, có tin gì vậy
+đang kẹt xe chán quá, đọc cho mình vài tin hôm nay đi
+đi công tác cả tuần không xem ti vi, trong nước có gì mới không
+@price.rate
+?giá {ngoaite} hôm nay [bao nhiêu|thế nào]
+?tỷ giá {ngoaite} [hôm nay|] [bao nhiêu|thế nào]
+?1 {ngoaite} [bằng|là] bao nhiêu tiền Việt
+?100 {ngoaite} đổi được bao nhiêu
+!xem tỷ giá {ngoaite}
+!đổi 500 {ngoaite} ra tiền Việt
+?{ngoaite} [tăng|giảm] không
+?{ngoaite} đang bao nhiêu
+?{ngoaite} mua vào bán ra bao nhiêu
+!cho biết tỷ giá hôm nay
+?{ngoaite} lên hay xuống
+~dao
+?tỷ giá {ngoaite}
+?{ngoaite} hôm nay
+~vong
+định đổi ít {ngoaite} mà không biết giờ có đắt không
+em gửi {ngoaite} về, không biết đổi giờ có lời không
+~dai
+sắp đi du lịch nên phải đổi {ngoaite}, hôm nay bao nhiêu một đồng vậy
+người nhà bên kia gửi về 200 {ngoaite}, đổi ra được bao nhiêu tiền mình
+@price.gold
+?giá vàng hôm nay [bao nhiêu|thế nào]
+?vàng [bao nhiêu|mấy] một chỉ
+?vàng hôm nay [lên|tăng|giảm] không
+?vàng SJC bao nhiêu
+?vàng nhẫn bao nhiêu
+?một lượng vàng giá bao nhiêu
+?giá vàng [lên|xuống] bao nhiêu so với hôm qua
+!xem giá vàng
+!cho [mình|tôi] biết giá vàng
+?vàng mua vào bán ra thế nào
+?vàng thế giới hôm nay ra sao
+~dao
+?giá vàng
+?vàng hôm nay
+~vong
+có mấy chỉ vàng cưới, không biết giờ được giá chưa
+nghe nói vàng lại lên, thật không
+~dai
+sắp cưới nên phải mua mấy chỉ, hôm nay vàng bao nhiêu vậy
+mẹ mình hỏi vàng lên chưa để bán, xem giúp giá hôm nay với

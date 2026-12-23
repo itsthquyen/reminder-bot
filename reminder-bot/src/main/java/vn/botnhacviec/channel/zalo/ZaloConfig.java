@@ -10,6 +10,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.channel.zalo.constants.ZaloConfigMessages;
+import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
+import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
+import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 
@@ -22,29 +27,29 @@ public class ZaloConfig {
 
     public ZaloConfig(AppProperties props) {
         if (props.zalo().oaSecretKey() == null || props.zalo().oaSecretKey().isBlank()) {
-            throw new IllegalStateException("ZALO_ENABLED=true cần ZALO_OA_SECRET_KEY để kiểm tra chữ ký webhook");
+            throw new IllegalStateException(ZaloConfigMessages.ZALO_ENABLED_TRUE_CAN_OA);
         }
-        log.info("Zalo OA: đã bật. Webhook: {}{}", props.baseUrl(), ZaloWebhookController.PATH);
+        log.info("Zalo OA: đã bật. Webhook: {}{}", props.baseUrl(), ZaloWebhookApiPatterns.PATH);
     }
 
     @Bean
-    ZaloApiClient zaloApiClient(RestClient.Builder builder, AppProperties props) {
+    public ZaloApiClient zaloApiClient(RestClient.Builder builder, AppProperties props) {
         AppProperties.Zalo z = props.zalo();
         return new ZaloApiClient(builder, z.apiUrl(), z.oauthUrl(), z.appId(), z.appSecret());
     }
 
     @Bean
-    ZaloTokenService zaloTokenService(PlatformTokenRepository repo, ZaloApiClient api, TimeProvider time,
+    public ZaloTokenService zaloTokenService(PlatformTokenRepository repo, ZaloApiClient api, TimeProvider time,
                                       TransactionTemplate tx) {
-        return new ZaloTokenService(repo, api, time, tx);
+        return new ZaloTokenServiceImpl(repo, api, time, tx);
     }
 
     @Bean
-    ZaloAdapter zaloAdapter(ZaloApiClient api, ZaloTokenService tokens, AppProperties props) {
+    public ZaloAdapter zaloAdapter(ZaloApiClient api, ZaloTokenService tokens, AppProperties props) {
         return new ZaloAdapter(api, tokens, props.zalo().messagingWindow());
     }
 
-    static class OnZaloActive implements Condition {
+    public static class OnZaloActive implements Condition {
         @Override
         public boolean matches(ConditionContext ctx, AnnotatedTypeMetadata md) {
             var env = ctx.getEnvironment();

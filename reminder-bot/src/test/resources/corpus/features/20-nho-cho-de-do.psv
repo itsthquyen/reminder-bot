@@ -1,0 +1,1102 @@
+# 20 · Nhớ chỗ để đồ. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+20-0001|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ máy khoan vào balo đen >> Tôi muốn thử cái này. Phòng thử đồ ở đâu thế?|NONE
+20-0002|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sổ đỏ vào gầm cầu thang >> Có lẽ Tom có tiền ở đâu đó.|NONE
+20-0003|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất giấy khai sinh trong cốp xe nhé >> Tôi không biết là năm sau chúng tôi sẽ sống ở đâu.|NONE
+20-0004|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ chìa khóa dự phòng vào hộp xanh trên nóc tủ >> Tôi đã để mất kính của mình ở đâu nhỉ?|NONE
+20-0005|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất bằng đại học trong kệ bếp nhé >> Tối qua em ngủ ở đâu?|NONE
+20-0006|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ hộ chiếu vào cốp xe >> Nhà bạn ở đâu?|NONE
+20-0007|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp ví cũ ở két sắt >> Cô ấy đang ở đâu đó gần đây thôi. Tôi đã nhìn thấy cô ấy cách đây vài phút.|NONE
+20-0008|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp hộ chiếu ở hộp xanh trên nóc tủ >> Thức ăn ở đâu?|NONE
+20-0009|Cất đồ|tatoeba:o-dau|mở|câu thật|giấy khai sinh đang ở tủ đầu giường >> Xe máy của bạn ở đâu?|NONE
+20-0010|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp bằng đại học ở ngăn kéo thứ hai >> Xin lỗi, lối thoát hiểm nằm ở đâu?|NONE
+20-0011|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sạc laptop vào két sắt >> Algeria ở đâu?|NONE
+20-0012|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp thẻ bảo hiểm ở tủ đầu giường >> Hãy nói cho tôi biết bạn đã lấy được cái này ở đâu.|NONE
+20-0013|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|sạc laptop để ở vali to >> Mày đã tìm thấy cái ví này ở đâu?|NONE
+20-0014|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel đang ở kệ bếp >> Tối nay chúng ta ăn ở đâu?|NONE
+20-0015|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp giấy khai sinh ở gầm cầu thang >> Tôi biết cô ấy làm việc ở đâu.|NONE
+20-0016|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sổ đỏ vào tủ đầu giường >> Bạn đã mua quyển sách đó ở đâu?|NONE
+20-0017|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ giấy khai sinh vào gầm cầu thang >> Bạn thường đi mua sắm ở đâu?|NONE
+20-0018|Cất đồ|tatoeba:o-dau|mở|câu thật|máy khoan đang ở vali to >> Anh trông thấy người đàn bà đó ở đâu?|NONE
+20-0019|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp ví cũ ở kệ bếp >> Tôi không biết cô ấy sống ở đâu.|NONE
+20-0020|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ ví cũ vào vali to >> Thư viện ở đâu?|NONE
+20-0021|Cất đồ|tatoeba:o-dau|mở|câu thật|máy ảnh để ở tủ đầu giường >> Giám đốc đang ở đâu thế ạ?|NONE
+20-0022|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp ví cũ ở tủ đầu giường >> Anh ấy biết giới hạn của bản thân mình ở đâu.|NONE
+20-0023|Cất đồ|tatoeba:o-dau|mở|câu thật|giấy khai sinh đang ở tủ đầu giường >> Tôi không biết chúng ta đang ở đâu.|NONE
+20-0024|Cất đồ|tatoeba:o-dau|mở|câu thật|máy khoan để ở vali to >> Anh đã tìm thấy cái ví này ở đâu?|NONE
+20-0025|Cất đồ|tatoeba:o-dau|mở|câu thật|máy ảnh đang ở két sắt >> Anh ta chơi ở đâu?|NONE
+20-0026|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ bằng đại học vào hộp xanh trên nóc tủ >> Chúng tôi nên đăng ký ở đâu?|NONE
+20-0027|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất sạc laptop trong gầm cầu thang nhé >> Bạn đã mua xe máy ở đâu?|NONE
+20-0028|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ ví cũ vào két sắt >> Cho hỏi thư viện ở đâu vậy?|NONE
+20-0029|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất đồ Noel trong cốp xe nhé >> Bạn đang sống ở đâu?|NONE
+20-0030|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất máy khoan trong két sắt nhé >> Tôi có thể tìm một chiếc xe buýt đưa đón cho sân bay ở đâu?|NONE
+20-0031|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp chìa khóa dự phòng ở balo đen >> Bạn lấy cái đó ở đâu?|NONE
+20-0032|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất thẻ bảo hiểm trong két sắt nhé >> Đấy là ở đâu?|NONE
+20-0033|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ thẻ bảo hiểm vào hộp xanh trên nóc tủ >> Quần tây này tuyệt quá! Bạn đã mua nó ở đâu vậy?|NONE
+20-0034|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy khoan ở balo đen >> Cho hỏi cây xăng gần đây nhất ở đâu?|NONE
+20-0035|Cất đồ|tatoeba:o-dau|mở|câu thật|bằng đại học đang ở két sắt >> Bạn mua hoa ở đâu vậy?|NONE
+20-0036|Cất đồ|tatoeba:o-dau|mở|câu thật|bằng đại học để ở két sắt >> Tôi không thể nhớ đã bỏ dù ở đâu.|NONE
+20-0037|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất máy khoan trong kệ bếp nhé >> Tom sinh ra ở đâu?|NONE
+20-0038|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất chìa khóa dự phòng trong nhà mẹ nhé >> Bạn có thể gợi ý xem chúng ta có thể ăn tối ở đâu tối nay được không?|NONE
+20-0039|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở tủ đầu giường >> Tối hôm qua bạn ngủ ở đâu?|NONE
+20-0040|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp máy ảnh ở kệ bếp >> Tôi không biết mẹ tôi đang ở đâu.|NONE
+20-0041|Cất đồ|tatoeba:o-dau|mở|câu thật|sạc laptop đang ở vali to >> Không ai biết cô ấy ở đâu.|NONE
+20-0042|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp chìa khóa dự phòng ở gầm cầu thang >> Tôi có thể lấy giấy vệ sinh ở đâu?|NONE
+20-0043|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel đang ở gầm cầu thang >> Tom làm việc ở đâu?|NONE
+20-0044|Cất đồ|tatoeba:o-dau|mở|câu thật|hộ chiếu đang ở hộp xanh trên nóc tủ >> Tom có đọc ở đâu đó là người thấp cần phải ngủ nhiều hơn người cao.|NONE
+20-0045|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel để ở nhà mẹ >> Tôi tự hỏi anh lấy cái này ở đâu ra.|NONE
+20-0046|Cất đồ|tatoeba:o-dau|mở|câu thật|sổ đỏ để ở nhà mẹ >> Tối nay chúng ta sẽ ăn ở đâu?|NONE
+20-0047|Cất đồ|tatoeba:o-dau|mở|câu thật|bằng đại học đang ở kệ bếp >> Xe máy và xe đạp khác nhau chủ yếu ở đâu?|NONE
+20-0048|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất sạc laptop trong gầm cầu thang nhé >> Bạn đã ở đâu?|NONE
+20-0049|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở gầm cầu thang >> Bạn có biết Tom để mấy chìa khóa ở đâu không?|NONE
+20-0050|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ đồ Noel vào két sắt >> Khách sạn của chúng ta ở đâu?|NONE
+20-0051|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel để ở vali to >> Cái đó là của tôi. Tôi không biết cái của bạn ở đâu.|NONE
+20-0052|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp hộ chiếu ở tủ đầu giường >> Tiếng Anh được dùng ở đâu?|NONE
+20-0053|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel để ở hộp xanh trên nóc tủ >> Nó sống ở đâu?|NONE
+20-0054|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp đồ Noel ở tủ đầu giường >> Tôi biết Tom sống ở đâu.|NONE
+20-0055|Cất đồ|tatoeba:o-dau|mở|câu thật|máy khoan để ở ngăn kéo thứ hai >> Tôi không nghĩ là Tom biết bưu điện ở đâu.|NONE
+20-0056|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sổ đỏ vào két sắt >> Cửa hàng gần nhất ở đâu?|NONE
+20-0057|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ máy khoan vào ngăn kéo thứ hai >> Ta đang ở đâu thế này?|NONE
+20-0058|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp sạc laptop ở gầm cầu thang >> Tôi không biết Tom ở đâu và tôi cũng không muốn hỏi anh ấy.|NONE
+20-0059|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy khoan ở kệ bếp >> Bạn có thấy anh ấy để cuốn sách ở đâu không?|NONE
+20-0060|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp hộ chiếu ở tủ đầu giường >> Hình như tôi có nghe qua cái đó ở đâu rồi thì phải.|NONE
+20-0061|Cất đồ|tatoeba:o-dau|mở|câu thật|giấy khai sinh để ở tủ đầu giường >> Vấn đề ở đâu|NONE
+20-0062|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất bằng đại học trong gầm cầu thang nhé >> Tối qua tụi bây ngủ ở đâu?|NONE
+20-0063|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở gầm cầu thang >> Tôi đã gặp anh ấy một lần, nhưng tôi không thể nhớ ở đâu.|NONE
+20-0064|Cất đồ|tatoeba:o-dau|mở|câu thật|sổ đỏ để ở nhà mẹ >> Bạn gặp Tom lần đầu ở đâu?|NONE
+20-0065|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất sạc laptop trong cốp xe nhé >> Tom ơi, bạn đang ở đâu?|NONE
+20-0066|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|kéo cắt vải đang ở tủ đầu giường >> Tôi biết anh ấy sống ở đâu.|NONE
+20-0067|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất ví cũ trong tủ đầu giường nhé >> Tao chẳng biết nó sống ở đâu nữa.|NONE
+20-0068|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ ví cũ vào gầm cầu thang >> Phím "any" nằm ở đâu?|NONE
+20-0069|Cất đồ|tatoeba:o-dau|mở|câu thật|máy ảnh đang ở ngăn kéo thứ hai >> "Bố vợ anh sống ở đâu vậy?" "Kế bên nhà anh vợ tôi"|NONE
+20-0070|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ đang ở ngăn kéo thứ hai >> Tôi đã không biết là mình đang ở đâu.|NONE
+20-0071|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất chìa khóa dự phòng trong két sắt nhé >> Tôi có thể học ngành kế toán ở đâu?|NONE
+20-0072|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp kéo cắt vải ở nhà mẹ >> Tôi có thể mua một con hổ sống ở đâu?|NONE
+20-0073|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp ví cũ ở cốp xe >> Cô ấy đang trốn ở đâu?|NONE
+20-0074|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất máy khoan trong gầm cầu thang nhé >> Tôi có thể chạy xe máy ở đâu?|NONE
+20-0075|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ sạc laptop vào gầm cầu thang >> Tôi đang ở đâu vậy? Chuyện gì đã xảy ra?|NONE
+20-0076|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất chìa khóa dự phòng trong vali to nhé >> Phòng tắm ở đâu|NONE
+20-0077|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất ví cũ trong cốp xe nhé >> Thậm chí Tom còn không biết mình đang ở đâu.|NONE
+20-0078|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sạc laptop vào tủ đầu giường >> Cuốn sách đó bạn mua ở đâu thế?|NONE
+20-0079|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy ảnh ở nhà mẹ >> Lẽ ra tôi đã có thể cảnh báo bạn nếu tôi biết bạn ở đâu.|NONE
+20-0080|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp sổ đỏ ở kệ bếp >> Giám đốc đang ở đâu vậy ạ?|NONE
+20-0081|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp bằng đại học ở tủ đầu giường >> Tôi sẽ nói cho bạn biết nó ở đâu.|NONE
+20-0082|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy khoan ở cốp xe >> Cho hỏi trạm xăng gần nhất ở đâu?|NONE
+20-0083|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ để ở hộp xanh trên nóc tủ >> Tôi đã không biết gia đình tôi ở đâu.|NONE
+20-0084|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở ngăn kéo thứ hai >> Những con rồng của tôi ở đâu vậy?|NONE
+20-0085|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất sạc laptop trong cốp xe nhé >> Bạn có biết đồng hồ của tôi ở đâu không?|NONE
+20-0086|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất giấy khai sinh trong nhà mẹ nhé >> Bạn đã mua chiếc xe máy của bạn ở đâu thế?|NONE
+20-0087|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp chìa khóa dự phòng ở kệ bếp >> Trường học ở đâu?|NONE
+20-0088|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|chìa khóa dự phòng đang ở kệ bếp >> Tôi phải treo cuốn lịch này ở đâu?|NONE
+20-0089|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất đồ Noel trong nhà mẹ nhé >> Đại sứ quán Úc ở đâu?|NONE
+20-0090|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng để ở ngăn kéo thứ hai >> Vấn đề nằm ở đâu?|NONE
+20-0091|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ máy khoan vào két sắt >> Đồ ăn ở đâu?|NONE
+20-0092|Cất đồ|tatoeba:o-dau|mở|câu thật|máy ảnh đang ở ngăn kéo thứ hai >> Chó và sói khác nhau ở đâu?|NONE
+20-0093|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ đang ở nhà mẹ >> Phòng trưng bày nghệ thuật gần nhất ở đâu?|NONE
+20-0094|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở gầm cầu thang >> Điện thoại thông minh của bạn ở đâu?|NONE
+20-0095|Cất đồ|tatoeba:o-dau|mở|câu thật|thẻ bảo hiểm để ở nhà mẹ >> Bạn có biết cô ấy đang ở đâu không?|NONE
+20-0096|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng để ở hộp xanh trên nóc tủ >> Bạn mua quyển sách đó ở đâu thế?|NONE
+20-0097|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|kéo cắt vải đang ở hộp xanh trên nóc tủ >> Bạn xem ti vi ở đâu?|NONE
+20-0098|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ máy ảnh vào tủ đầu giường >> Xin thứ lỗi, cho tôi hỏi phòng thay đồ ở đâu vậy?|NONE
+20-0099|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ chìa khóa dự phòng vào hộp xanh trên nóc tủ >> Họ đang ở đâu?|NONE
+20-0100|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel đang ở tủ đầu giường >> Tôi thậm chí không biết ở đâu.|NONE
+20-0101|Cất đồ|tatoeba:o-dau|mở|câu thật|kéo cắt vải để ở hộp xanh trên nóc tủ >> Tối hôm qua bạn ở đâu?|NONE
+20-0102|Cất đồ|tatoeba:o-dau|mở|câu thật|giấy khai sinh để ở nhà mẹ >> Giường ở đâu vậy?|NONE
+20-0103|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ máy khoan vào nhà mẹ >> Xin lỗi, lối thoát hiểm ở đâu vậy?|NONE
+20-0104|Cất đồ|tatoeba:o-dau|mở|câu thật|máy khoan đang ở balo đen >> Ấy mua bộ đồ này ở đâu thế?|NONE
+20-0105|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ để ở nhà mẹ >> Tom là người đã nói cho tôi biết Mary đã sống ở đâu.|NONE
+20-0106|Cất đồ|tatoeba:o-dau|mở|câu thật|kéo cắt vải để ở gầm cầu thang >> Đại sứ quán Pháp ở đâu thế?|NONE
+20-0107|Cất đồ|tatoeba:o-dau|mở|câu thật|thẻ bảo hiểm để ở gầm cầu thang >> Tôi đang ở đâu vậy?|NONE
+20-0108|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất thẻ bảo hiểm trong cốp xe nhé >> Nhà hàng buffet ở đâu?|NONE
+20-0109|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|bằng đại học đang ở tủ đầu giường >> Ga metro gần nhất ở đâu?|NONE
+20-0110|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp đồ Noel ở vali to >> Bạn có thấy cái hót rác ở đâu không?|NONE
+20-0111|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel để ở ngăn kéo thứ hai >> Vậy cô ấy đã ở đâu?|NONE
+20-0112|Cất đồ|tatoeba:o-dau|mở|câu thật|sổ đỏ để ở két sắt >> Nhà hàng búp phê ở đâu?|NONE
+20-0113|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất chìa khóa dự phòng trong két sắt nhé >> Bến xe buýt ở đâu?|NONE
+20-0114|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất giấy khai sinh trong gầm cầu thang nhé >> Tôi có thể mua quần áo bơi ở đâu?|NONE
+20-0115|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|chìa khóa dự phòng đang ở két sắt >> Tôi có thể lấy vé ở đâu?|NONE
+20-0116|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp giấy khai sinh ở ngăn kéo thứ hai >> Bạn đã mua cuốn sách đó ở đâu?|NONE
+20-0117|Cất đồ|tatoeba:o-dau|mở|câu thật|máy ảnh để ở két sắt >> Bạn gặp Tom lần đầu ở đâu thế?|NONE
+20-0118|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ để ở vali to >> Ở đâu có hoa, ở đó có bướm.|NONE
+20-0119|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ ví cũ vào ngăn kéo thứ hai >> Tôi có thể chạy xe môtô ở đâu?|NONE
+20-0120|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất thẻ bảo hiểm trong kệ bếp nhé >> Trà pha sữa ở đâu?|NONE
+20-0121|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp hộ chiếu ở kệ bếp >> Tôi có thể mua sách ở đâu?|NONE
+20-0122|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ chìa khóa dự phòng vào kệ bếp >> Bạn đừng tìm hạnh phúc ở đâu xa: nó ở ngay trong đầu của chính bạn!|NONE
+20-0123|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất ví cũ trong nhà mẹ nhé >> Con mèo ở đâu?|NONE
+20-0124|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp giấy khai sinh ở hộp xanh trên nóc tủ >> Tôi không chắc Tom biết bưu điện ở đâu đâu.|NONE
+20-0125|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp sổ đỏ ở cốp xe >> Bạn thuê nhà ở đâu vậy?|NONE
+20-0126|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất máy khoan trong vali to nhé >> Thủ đô của Mỹ là ở đâu?|NONE
+20-0127|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở két sắt >> Nhà anh ấy ở đâu?|NONE
+20-0128|Cất đồ|tatoeba:o-dau|mở|câu thật|hộ chiếu để ở gầm cầu thang >> Họ đào ở đâu?|NONE
+20-0129|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy khoan ở hộp xanh trên nóc tủ >> Tom thậm chí còn không biết mình đang ở đâu.|NONE
+20-0130|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel để ở cốp xe >> Cái chìa khóa ở đâu?|NONE
+20-0131|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ bằng đại học vào cốp xe >> Tao chẳng thể tìm nó ở đâu cả.|NONE
+20-0132|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất ví cũ trong kệ bếp nhé >> Tôi không nhớ tôi để cái dù của mình ở đâu.|NONE
+20-0133|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất kéo cắt vải trong kệ bếp nhé >> Ở đâu tôi có thể đổi tiền yên lấy đô la?|NONE
+20-0134|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất máy khoan trong balo đen nhé >> Ở đâu có cuộc sống, ở đó có hy vọng.|NONE
+20-0135|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp chìa khóa dự phòng ở vali to >> Hôm nay chúng ta sẽ đi ăn ở đâu đây?|NONE
+20-0136|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ ví cũ vào ngăn kéo thứ hai >> Đầu óc em đang để ở đâu thế?|NONE
+20-0137|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ máy ảnh vào ngăn kéo thứ hai >> Tôi biết là bạn biết Tom đang ở đâu.|NONE
+20-0138|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sổ đỏ vào balo đen >> Chính xác là bạn đã tìm thấy cái đó ở đâu?|NONE
+20-0139|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sạc laptop vào gầm cầu thang >> Bạn có nhớ bạn giấu nó ở đâu không?|NONE
+20-0140|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp bằng đại học ở balo đen >> Tom đã lấy đôi giày đó ở đâu?|NONE
+20-0141|Cất đồ|tatoeba:o-dau|mở|câu thật|sạc laptop để ở balo đen >> Năm ngoái bạn đã làm việc ở đâu?|NONE
+20-0142|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất sổ đỏ trong hộp xanh trên nóc tủ nhé >> Chúng ta ở đâu?|NONE
+20-0143|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp chìa khóa dự phòng ở gầm cầu thang >> Bạn gặp Tom lần đầu ở đâu vậy?|NONE
+20-0144|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ giấy khai sinh vào balo đen >> Tom nói là anh ấy biết Mary đã học cách làm điều đó ở đâu.|NONE
+20-0145|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy ảnh ở hộp xanh trên nóc tủ >> Anh ấy đang sống ở đâu?|NONE
+20-0146|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel đang ở kệ bếp >> Bạn quên chúng ta đang ở đâu rồi à?|NONE
+20-0147|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ đồ Noel vào két sắt >> Bạn đã ở đâu thế? Tôi đã tìm bạn suốt đấy.|NONE
+20-0148|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ bằng đại học vào gầm cầu thang >> Cỗ xe đó đã biến mất, vậy là nó hẳn phải ở đâu đó.|NONE
+20-0149|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy ảnh ở vali to >> Nhà chị ấy ở đâu?|NONE
+20-0150|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sổ đỏ vào ngăn kéo thứ hai >> Bạn đã lên tàu ở đâu?|NONE
+20-0151|Cất đồ|tatoeba:o-dau|mở|câu thật|bằng đại học đang ở vali to >> Chẳng ai biết anh ta ở đâu.|NONE
+20-0152|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp hộ chiếu ở kệ bếp >> Ngựa của bạn ở đâu rồi?|NONE
+20-0153|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất máy ảnh trong cốp xe nhé >> Cậu đã cởi quần ở đâu vậy?|NONE
+20-0154|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất chìa khóa dự phòng trong balo đen nhé >> Con lấy thứ đó ở đâu vậy?|NONE
+20-0155|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp kéo cắt vải ở ngăn kéo thứ hai >> Đại sứ quán Australia ở đâu?|NONE
+20-0156|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sổ đỏ vào balo đen >> Mày đã gặp Tom ở đâu?|NONE
+20-0157|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ ví cũ vào hộp xanh trên nóc tủ >> Tom biết có thể tìm thấy tôi ở đâu.|NONE
+20-0158|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất sạc laptop trong balo đen nhé >> Tối qua mày ngủ ở đâu?|NONE
+20-0159|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ để ở hộp xanh trên nóc tủ >> Tôi có thể mua tơ lụa ở đâu?|NONE
+20-0160|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất máy ảnh trong cốp xe nhé >> Quê bạn ở đâu?|NONE
+20-0161|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ đồ Noel vào hộp xanh trên nóc tủ >> khu vực chim cư trú ở đâu?|NONE
+20-0162|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|giấy khai sinh đang ở vali to >> Tom hẳn phải giấu nó ở đâu đó.|NONE
+20-0163|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel để ở hộp xanh trên nóc tủ >> Bàn đăng ký của khách sạn này ở đâu?|NONE
+20-0164|Cất đồ|tatoeba:o-dau|mở|câu thật|máy ảnh để ở vali to >> Cô ấy đã hỏi tôi xem tôi có biết địa chỉ của Tom ở đâu không.|NONE
+20-0165|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất giấy khai sinh trong cốp xe nhé >> Namibia ở đâu?|NONE
+20-0166|Cất đồ|tatoeba:o-dau|mở|câu thật|đồ Noel đang ở cốp xe >> Bạn có thể cho tôi biết đường lớn ở đâu không?|NONE
+20-0167|Cất đồ|tatoeba:o-dau|mở|câu thật|máy khoan để ở nhà mẹ >> Giám đốc đang ở đâu?|NONE
+20-0168|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ bằng đại học vào két sắt >> Chùa ở đâu ạ?|NONE
+20-0169|Cất đồ|tatoeba:o-dau|mở|câu thật|hộ chiếu đang ở kệ bếp >> Con chó của bạn đang ở đâu?|NONE
+20-0170|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp bằng đại học ở gầm cầu thang >> Lần đầu bạn gặp Tom là ở đâu?|NONE
+20-0171|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ sạc laptop vào gầm cầu thang >> Mình để chìa khoá ở đâu nhỉ?|NONE
+20-0172|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp kéo cắt vải ở két sắt >> Ga tàu điện ngầm gần nhất ở đâu?|NONE
+20-0173|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ thẻ bảo hiểm vào két sắt >> Bạn đang ở đâu?|NONE
+20-0174|Cất đồ|tatoeba:o-dau|mở|câu thật|sổ đỏ để ở nhà mẹ >> Những chiếc quần tây này tuyệt quá! Bạn đã mua chúng ở đâu vậy?|NONE
+20-0175|Cất đồ|tatoeba:o-dau|mở|câu thật|chìa khóa dự phòng đang ở nhà mẹ >> Bạn sống ở đâu?|NONE
+20-0176|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất sạc laptop trong vali to nhé >> Đại sứ quán Pháp ở đâu?|NONE
+20-0177|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất máy ảnh trong vali to nhé >> Đại sứ quán Pháp ở đâu vậy?|NONE
+20-0178|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất đồ Noel trong hộp xanh trên nóc tủ nhé >> Tao có thể đón xe buýt ở đâu?|NONE
+20-0179|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất thẻ bảo hiểm trong ngăn kéo thứ hai nhé >> Lối vào ở đâu thế?|NONE
+20-0180|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất kéo cắt vải trong hộp xanh trên nóc tủ nhé >> Nhà vệ sinh ở đâu vậy?|NONE
+20-0181|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ đồ Noel vào tủ đầu giường >> Đậu xe ở đâu vậy?|NONE
+20-0182|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất ví cũ trong kệ bếp nhé >> Bạn mua mấy quả trứng này ở đâu thế?|NONE
+20-0183|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ bằng đại học vào ngăn kéo thứ hai >> Ăn tối ở đâu cũng được, tùy bạn thôi.|NONE
+20-0184|Cất đồ|tatoeba:o-dau|mở|câu thật|thẻ bảo hiểm để ở kệ bếp >> Cậu trốn ở đâu vậy?|NONE
+20-0185|Cất đồ|tatoeba:o-dau|mở|câu thật|thẻ bảo hiểm để ở cốp xe >> Khu vực các vitamin ở đâu?|NONE
+20-0186|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp đồ Noel ở két sắt >> Máy tính của bạn ở đâu?|NONE
+20-0187|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp ví cũ ở vali to >> Bạn thấy người phụ nữ đó ở đâu?|NONE
+20-0188|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất chìa khóa dự phòng trong két sắt nhé >> Tôi không nhớ tôi để cái ô của mình ở đâu.|NONE
+20-0189|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy ảnh ở balo đen >> Ngài sống ở đâu vậy?|NONE
+20-0190|Cất đồ|tatoeba:o-dau|mở|câu thật|ví cũ để ở vali to >> Tôi có thể đón xe buýt ở đâu?|NONE
+20-0191|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|vừa bỏ chìa khóa dự phòng vào cốp xe >> Tôi có thể tìm thấy cây ATM ở đâu.|NONE
+20-0192|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất giấy khai sinh trong ngăn kéo thứ hai nhé >> Trường của bạn ở đâu?|NONE
+20-0193|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp máy khoan ở nhà mẹ >> Lối ra ở đâu?|NONE
+20-0194|Cất đồ|tatoeba:o-dau|mở|câu thật|bằng đại học để ở balo đen >> Tối qua anh ngủ ở đâu?|NONE
+20-0195|Cất đồ|tatoeba:o-dau|mở|câu thật|mình cất ví cũ trong tủ đầu giường nhé >> Khổ nỗi là tôi không biết đã đậu xe ở đâu.|NONE
+20-0196|Cất đồ|tatoeba:o-dau|mở|câu thật|giấy khai sinh để ở két sắt >> Bạn đã ở đâu vào thứ Hai?|NONE
+20-0197|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|nhớ giúp chìa khóa dự phòng ở vali to >> Tôi đã để quên kính của mình ở đâu đó.|NONE
+20-0198|Cất đồ|tatoeba:o-dau|mở|câu thật|sổ đỏ đang ở ngăn kéo thứ hai >> Anh ta đã đặt làm bộ com lê này ở đâu?|NONE
+20-0199|Cất đồ|tatoeba:o-dau|mở|câu thật|sổ đỏ để ở gầm cầu thang >> Bạn đã đỗ xe máy của bạn ở đâu?|NONE
+20-0200|Cất đồ|tatoeba:o-dau|mở|câu thật|vừa bỏ máy ảnh vào gầm cầu thang >> Hai từ này khác nhau ở đâu?|NONE
+20-0201|Cất đồ|tatoeba:o-dau|mở|câu thật|nhớ giúp hộ chiếu ở cốp xe >> Hình như chúng ta đã gặp nhau. Ở đâu? Tôi không còn nhớ nữa. Bạn có biết không?|NONE
+20-0202|Cất đồ|tatoeba:o-dau|mở|câu thật|bằng đại học đang ở gầm cầu thang >> Tôi chẳng thể tìm nó ở đâu cả.|NONE
+20-0203|Cất đồ|tatoeba:o-dau|cất riêng|câu thật|mình cất bằng đại học trong kệ bếp nhé >> Tôi có thể tìm thấy ATM ở đâu.|NONE
+20-0204|Cất đồ|tự soạn + tatoeba|cất riêng|chuẩn|bằng đại học để ở ngăn kéo thứ hai >> Cô ấy ngủ rồi. >> bằng đại học ở đâu|PLACE_QUERY item=bằng đại học
+20-0205|Cất đồ|tự soạn + tatoeba|mở|chuẩn|máy ảnh để ở két sắt >> Nó có năm cửa ra vào. >> giờ chuyển sang ngăn kéo thứ hai rồi|PLACE_MOVE item=máy ảnh place=ngăn kéo thứ hai
+20-0206|Cất đồ|tự soạn + tatoeba|mở|chuẩn|máy khoan để ở cốp xe >> Chúng ta sẽ chơi đá bóng. >> máy khoan giờ để ở nhà mẹ|PLACE_MOVE item=máy khoan place=nhà mẹ
+20-0207|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|hộ chiếu để ở tủ đầu giường >> tôi muốn hỏi bạn bạn có biết vi điều khiển efr32mg210 không >> đồ Noel cũng để đó nghen|PLACE_ADD item=đồ Noel place=tủ đầu giường
+20-0208|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|hộ chiếu để ở kệ bếp >> Anh ấy có thói quen dậy sớm. >> à cho Lan mượn rồi|PLACE_SET item=hộ chiếu holder=Lan
+20-0209|Cất đồ|tự soạn + tatoeba|mở|không dấu|giấy khai sinh để ở vali to >> Tom đã cười và Mary cũng cười theo. >> cho Minh muon roi >> no tra lai roi|PLACE_SET item=giấy khai sinh holder=none
+20-0210|Cất đồ|tự soạn + tatoeba|mở|chuẩn|chìa khóa dự phòng để ở ngăn kéo thứ hai >> Tôi có mùi thật tệ. >> kéo cắt vải thì ở cốp xe|PLACE_ADD item=kéo cắt vải place=cốp xe
+20-0211|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|kéo cắt vải để ở gầm cầu thang >> lị môn giai nghĩa là gì >> ờ trong gầm cầu thang có những gì|PLACE_LIST place=gầm cầu thang
+20-0212|Cất đồ|tự soạn + tatoeba|mở|chuẩn|máy ảnh để ở balo đen >> Tôi đã có cơ hội gặp anh ấy. >> xóa đi|ASK action=PLACE_REMOVE
+20-0213|Cất đồ|tự soạn + tatoeba|mở|chuẩn|đồ Noel để ở hộp xanh trên nóc tủ >> Bà ấy ghét cậu bé. >> nhầm, ngăn kéo thứ hai mới đúng|PLACE_MOVE item=đồ Noel place=ngăn kéo thứ hai
+20-0214|Cất đồ|tự soạn + tatoeba|cất riêng|thêm từ đệm|đồ Noel để ở cốp xe >> Tôi chỉ có một nửa số sách mà anh ấy có. >> ờ nằm bên trái ấy|PLACE_SET item=đồ Noel note=bên trái
+20-0215|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|sạc laptop để ở kệ bếp >> Giải thích vì sao các phản ứng sinh lý cơ thể có liên quan đến hoạt động tâm lý và ngược lại. >> trước đây để ở đâu nghen|PLACE_HISTORY item=sạc laptop
+20-0216|Cất đồ|tự soạn + tatoeba|mở|chuẩn|máy ảnh để ở kệ bếp >> Cái đó sẽ tốn ba mươi nghì yen theo ước tính thấp nhất. >> giờ chuyển sang cốp xe rồi >> máy ảnh ở đâu nhỉ|PLACE_QUERY item=máy ảnh
+20-0217|Cất đồ|tự soạn + tatoeba|mở|chuẩn|máy khoan để ở tủ đầu giường >> Tôi tin ở tình bạn. >> giờ chuyển sang gầm cầu thang rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=máy khoan place=tủ đầu giường
+20-0218|Cất đồ|tự soạn + tatoeba|cất riêng|không dấu|chìa khóa dự phòng để ở balo đen >> Họ khước từ lời mời của chúng tôi. >> khoa thong tin nay lai|PLACE_LOCK item=chìa khóa dự phòng
+20-0219|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|sổ đỏ để ở két sắt >> bạn đang chạy mô hình nào >> này mất rồi|ASK item=sổ đỏ
+20-0220|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở nhà mẹ >> máy khoan để kệ bếp >> dây sạc điện thoại ở nhà mẹ >> Tôi thấy cậu sinh viên tốt. >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0221|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở vali to >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở vali to >> máy khoan để nhà mẹ >> dây sạc điện thoại ở vali to >> Tôi đã nghĩ về điều đó. >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0222|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở balo đen >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để balo đen >> dây sạc điện thoại ở ngăn kéo thứ hai >> Chúng tôi thỏa thích bơi lội. >> giay to cua con de cho nao|PLACE_QUERY item=giấy khai sinh
+20-0223|Hỏi bằng từ khác|tự soạn + wildchat|cất riêng|chuẩn|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở gầm cầu thang >> phân tích để làm rõ cặp phạm trù nội dung và hình thức >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0224|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở ngăn kéo thứ hai >> Tôi dạy tiếng Hoa. >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0225|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để vali to >> dây sạc điện thoại ở ngăn kéo thứ hai >> Anh ta kéo khóa cái túi lại. >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0226|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở vali to >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở vali to >> máy khoan để nhà mẹ >> dây sạc điện thoại ở vali to >> Tôi biết trượt tuyết. >> mình để đồ gì ở nhà mẹ|PLACE_LIST place=nhà mẹ
+20-0227|Hỏi bằng từ khác|tự soạn + wildchat|cất riêng|thêm từ đệm|hộ chiếu để ở kệ bếp >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để kệ bếp >> dây sạc điện thoại ở gầm cầu thang >> hiển thị trên thiết bị di động thì kích cỡ bao nhiêu >> ê tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0228|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở balo đen >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở balo đen >> Nó tuy lùn nhưng chơi bóng rổ rất giỏi. >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0229|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở balo đen >> máy khoan để kệ bếp >> dây sạc điện thoại ở balo đen >> Chúng tôi đáp máy bay từ Tokyo đi Sapporo. >> còn cái kia|PLACE_QUERY item=other
+20-0230|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|không dấu|hộ chiếu để ở balo đen >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để balo đen >> dây sạc điện thoại ở gầm cầu thang >> Nó hẳn là một con thằn lằn. >> hom bua cat cai gi o gam cau thang vay|PLACE_LIST place=gầm cầu thang
+20-0231|Hỏi bằng từ khác|tự soạn + wildchat|mở|viết tắt|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở cốp xe >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở cốp xe >> Lý thuyết này ứng dụng trong marketing như thế nào? >> ko thấy ở đó|ASK reason=not_found
+20-0232|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở kệ bếp >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở kệ bếp >> Tôi đến từ thành phố. >> không thấy ở đó >> à thấy rồi, ở kệ bếp|PLACE_MOVE place=kệ bếp
+20-0233|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở két sắt >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở két sắt >> Anh ta hoàn toàn vô cảm. >> de dau cung quen|NONE
+20-0234|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ví cũ để ở gầm cầu thang >> Cô ta nghèo, nhưng cô ấy rất hạnh phúc. >> để mai tính|NONE
+20-0235|Dễ nhầm|tự soạn + wildchat|mở|không dấu|bằng đại học để ở vali to >> tko token là gì >> mua giay khai sinh 200 nghin|EXPENSE_ADD amount=200000
+20-0236|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|hộ chiếu để ở két sắt >> Tom làm việc tốt. >> ừm Quân ở đâu|NOTE_QUERY
+20-0237|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|ví cũ để ở gầm cầu thang >> Chúng tôi gọi ngọn núi là Tsurugidake. >> ờ quán đó ở đâu nhỉ|NOTE_QUERY
+20-0238|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|máy ảnh để ở cốp xe >> Tôi chẳng biết gì cả. >> để Hoa lo|NONE
+20-0239|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|sạc laptop để ở vali to >> Cách tạo tài khoản chat GPT miễn phí >> mai 2h chieu nhac mang sac laptop|REMINDER_ADD date=2026-12-17 time=14:00
+20-0240|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh để ở cốp xe >> Tôi có ba em trai. >> cất cánh lúc 8h sáng|ASK
+20-0241|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|thẻ bảo hiểm để ở tủ đầu giường >> Tôi đang cố gắng tìm một bức ảnh của Tom. >> de danh duoc 180k|ASK
+20-0242|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở hộp xanh trên nóc tủ >> Tôi đã bất ngờ khi thấy bạn thắng giải đấy. >> nha me xa lam|NONE
+20-0243|Cất đồ|tự soạn + wildchat|cất riêng|chuẩn|mình cất đồ Noel trong nhà mẹ nhé >> Đầu tư vào Quỹ đầu tư khởi nghiệp quốc gia- VNSIF có an toàn và hiệu quả như thế nào? >> đồ Noel ở đâu|PLACE_QUERY item=đồ Noel
+20-0244|Cất đồ|tự soạn + tatoeba|mở|không dấu|mình cất đồ Noel trong cốp xe nhé >> Tom đã quyết định ra về sớm hơn. >> gio chuyen sang gam cau thang roi|PLACE_MOVE item=đồ Noel place=gầm cầu thang
+20-0245|Cất đồ|tự soạn + tatoeba|mở|chuẩn|mình cất thẻ bảo hiểm trong két sắt nhé >> Tom sẽ tham gia câu lạc bộ của chúng ta. >> thẻ bảo hiểm giờ để ở nhà mẹ|PLACE_MOVE item=thẻ bảo hiểm place=nhà mẹ
+20-0246|Cất đồ|tự soạn + tatoeba|mở|không dấu|mình cất bằng đại học trong balo đen nhé >> Chúng tôi đã có một kỳ nghỉ tuyệt vời. >> may khoan cung de do|PLACE_ADD item=máy khoan place=balo đen
+20-0247|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|mình cất chìa khóa dự phòng trong nhà mẹ nhé >> Bạn hiểu tiếng việt hk >> à cho Lan mượn rồi|PLACE_SET item=chìa khóa dự phòng holder=Lan
+20-0248|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|mình cất ví cũ trong nhà mẹ nhé >> Tôi định sẽ chia tay với cô ấy. >> cho Lan mượn rồi >> à nó trả lại rồi|PLACE_SET item=ví cũ holder=none
+20-0249|Cất đồ|tự soạn + tatoeba|mở|chuẩn|mình cất máy ảnh trong gầm cầu thang nhé >> Tôi nghĩ Tom đang giấu cái gì đó. >> hộ chiếu thì ở vali to|PLACE_ADD item=hộ chiếu place=vali to
+20-0250|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|mình cất sổ đỏ trong gầm cầu thang nhé >> Tom tới từ Úc. >> à trong gầm cầu thang có những gì|PLACE_LIST place=gầm cầu thang
+20-0251|Cất đồ|tự soạn + wildchat|mở|chuẩn|mình cất kéo cắt vải trong nhà mẹ nhé >> Phân tích ý nghĩa phương pháp luận của mối quan hệ biện chứng giữa vật chất và ý thức >> xóa đi|ASK action=PLACE_REMOVE
+20-0252|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|mình cất ví cũ trong nhà mẹ nhé >> Anh ta thừa nhận rằng mình có tội. >> ê nhầm, cốp xe mới đúng|PLACE_MOVE item=ví cũ place=cốp xe
+20-0253|Cất đồ|tự soạn + tatoeba|cất riêng|không dấu|mình cất ví cũ trong ngăn kéo thứ hai nhé >> Tom đang mặc quần áo. >> nam ben trai ay|PLACE_SET item=ví cũ note=bên trái
+20-0254|Cất đồ|tự soạn + tatoeba|mở|không dấu|mình cất đồ Noel trong hộp xanh trên nóc tủ nhé >> Anh ta là người chơi xuất sắc nhất trong đội của chúng tôi. >> truoc day de o dau|PLACE_HISTORY item=đồ Noel
+20-0255|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|mình cất máy ảnh trong balo đen nhé >> Bạn có thể cập nhật dữ liệu cho các câu trả lời đến năm bao nhiêu >> bot ơi giờ chuyển sang cốp xe rồi >> bot ơi máy ảnh ở đâu nhỉ|PLACE_QUERY item=máy ảnh
+20-0256|Cất đồ|tự soạn + tatoeba|mở|chuẩn|mình cất kéo cắt vải trong balo đen nhé >> Chúng tôi sống ở một thành phố lớn. >> giờ chuyển sang ngăn kéo thứ hai rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=kéo cắt vải place=balo đen
+20-0257|Cất đồ|tự soạn + tatoeba|cất riêng|thêm từ đệm|mình cất máy khoan trong kệ bếp nhé >> Tôi ở đây là vì em đó. >> khóa thông tin này lại nhá|PLACE_LOCK item=máy khoan
+20-0258|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|mình cất sạc laptop trong kệ bếp nhé >> Đó là một quốc gia giàu có về dầu mỏ. >> bot ơi mất rồi|ASK item=sạc laptop
+20-0259|Hỏi bằng từ khác|tự soạn + wildchat|mở|viết tắt|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để cốp xe >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở cốp xe >> chìa khóa xe ở tủ đầu giường >> Vậy bạn cho tôi biết chỉ số VN index vào ngày hôm qua >> passport của mk đâu r|PLACE_QUERY item=hộ chiếu
+20-0260|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở hộp xanh trên nóc tủ >> Mary là một người rất tốt bụng. >> chia xe de dau ta|PLACE_QUERY item=chìa khóa xe
+20-0261|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> Tôi đã nghĩ rằng bạn có lẽ sẽ biết là Tom đã đi đâu. >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0262|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để kệ bếp >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở tủ đầu giường >> Tôi muốn đến nước Anh. >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0263|Hỏi bằng từ khác|tự soạn + wildchat|mở|chuẩn|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> mục tiêu của ISO và GMP là gì >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0264|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> Đây là cái hồ đẹp nhất trong những cái hồ mà tôi từng thấy. >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0265|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở ngăn kéo thứ hai >> Tom biết là tôi phải làm điều đó. >> mình để đồ gì ở tủ đầu giường|PLACE_LIST place=tủ đầu giường
+20-0266|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|thêm từ đệm|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> Cha mẹ thường quan tâm đến tương lai con mình. >> ừm tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0267|Hỏi bằng từ khác|tự soạn + wildchat|mở|chuẩn|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở kệ bếp >> máy khoan để két sắt >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở két sắt >> chìa khóa xe ở kệ bếp >> chiết xuất collagen như thế nào >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0268|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> Tôi đã gọi cảnh sát rồi đấy. >> còn cái kia|PLACE_QUERY item=other
+20-0269|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|không dấu|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để két sắt >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở két sắt >> chìa khóa xe ở gầm cầu thang >> Tôi đã bảo bạn là đừng có gọi tôi mà Tom. >> hom bua cat cai gi o gam cau thang vay|PLACE_LIST place=gầm cầu thang
+20-0270|Hỏi bằng từ khác|tự soạn + tatoeba|mở|viết tắt|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở nhà mẹ >> máy khoan để cốp xe >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở cốp xe >> chìa khóa xe ở nhà mẹ >> Tôi đang sống ở Scotland. >> ko thấy ở đó|ASK reason=not_found
+20-0271|Hỏi bằng từ khác|tự soạn + wildchat|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở vali to >> máy khoan để balo đen >> dây sạc điện thoại ở vali to >> hộ chiếu để ở balo đen >> chìa khóa xe ở vali to >> tại sao khi nhập 5 vào thì nó lại là số âm >> không thấy ở đó >> à thấy rồi, ở vali to|PLACE_MOVE place=vali to
+20-0272|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để vali to >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở vali to >> chìa khóa xe ở tủ đầu giường >> Tôi đã thấy Tom và Mary đang nắm tay nhau. >> để đâu cũng quên|NONE
+20-0273|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|mình cất hộ chiếu trong tủ đầu giường >> Họ sẽ đưa tôi đi. >> ờ để mai tính|NONE
+20-0274|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất chìa khóa dự phòng trong vali to >> Họ định di cư sang Mỹ. >> mua giấy khai sinh 2 triệu|EXPENSE_ADD amount=2000000
+20-0275|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cất bằng đại học trong balo đen >> Giải thích tại sao Ngân hàng Nhà nước Việt Nam là ngân hàng của các ngân hàng? >> Khoa ở đâu|NOTE_QUERY
+20-0276|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất giấy khai sinh trong vali to >> Tôi phải ngừng trì hoãn lại thôi. >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0277|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất máy ảnh trong ngăn kéo thứ hai >> Anh ta đã bị trục xuất ra khỏi đất nước của mình. >> để Tuấn lo|NONE
+20-0278|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|mình cất bằng đại học trong balo đen >> Chúng ta tiếp tục thôi nào. >> mai 5h chiều nhắc mang bằng đại học|REMINDER_ADD date=2026-12-17 time=17:00
+20-0279|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|mình cất chìa khóa dự phòng trong nhà mẹ >> Care of (C/O) trên vận đơn có nghĩa là gì? >> ờ cất cánh lúc 15h|ASK
+20-0280|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất kéo cắt vải trong balo đen >> Mẹ tôi đã thất vọng về thất bại của tôi. >> để dành được 250.000đ|ASK
+20-0281|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|mình cất sổ đỏ trong tủ đầu giường >> Tom cũng già hơn tôi. >> nha me xa lam|NONE
+20-0282|Cất đồ|tự soạn + tatoeba|cất riêng|chuẩn|nhớ giúp sổ đỏ ở tủ đầu giường >> Tôi thích cưỡi ngựa. >> sổ đỏ ở đâu|PLACE_QUERY item=sổ đỏ
+20-0283|Cất đồ|tự soạn + wildchat|mở|chuẩn|nhớ giúp máy ảnh ở balo đen >> Bạn có biết command frompt không? >> giờ chuyển sang kệ bếp rồi|PLACE_MOVE item=máy ảnh place=kệ bếp
+20-0284|Cất đồ|tự soạn + tatoeba|mở|chuẩn|nhớ giúp hộ chiếu ở cốp xe >> Anh ấy đột nhiên bắt chuyện với tôi, nên tôi cảm thấy khó xử. >> hộ chiếu giờ để ở balo đen|PLACE_MOVE item=hộ chiếu place=balo đen
+20-0285|Cất đồ|tự soạn + tatoeba|mở|chuẩn|nhớ giúp chìa khóa dự phòng ở balo đen >> Tom nhận ra Mary. >> kéo cắt vải cũng để đó|PLACE_ADD item=kéo cắt vải place=balo đen
+20-0286|Cất đồ|tự soạn + tatoeba|mở|chuẩn|nhớ giúp máy khoan ở cốp xe >> Tom hỏi tôi là có bạn gái chưa. >> cho Mai mượn rồi|PLACE_SET item=máy khoan holder=Mai
+20-0287|Cất đồ|tự soạn + wildchat|mở|không dấu|nhớ giúp ví cũ ở ngăn kéo thứ hai >> Trình bày về SCM? >> cho Yen muon roi >> nó trả lại rồi|PLACE_SET item=ví cũ holder=none
+20-0288|Cất đồ|tự soạn + tatoeba|mở|không dấu|nhớ giúp bằng đại học ở két sắt >> Tôi thích cái cách bạn làm điều đó. >> keo cat vai thi o ngan keo thu hai|PLACE_ADD item=kéo cắt vải place=ngăn kéo thứ hai
+20-0289|Cất đồ|tự soạn + tatoeba|mở|viết tắt|nhớ giúp bằng đại học ở ngăn kéo thứ hai >> Cái cửa này bị khóa bên trong. >> trong ngăn kéo thứ hai có nhg j|PLACE_LIST place=ngăn kéo thứ hai
+20-0290|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|nhớ giúp máy ảnh ở tủ đầu giường >> Tôi có một chiếc máy vi tính. >> ê xóa đi|ASK action=PLACE_REMOVE
+20-0291|Cất đồ|tự soạn + wildchat|mở|chuẩn|nhớ giúp giấy khai sinh ở vali to >> Cho tôi biết điểm mạnh và điểm yếu của bạn >> nhầm, ngăn kéo thứ hai mới đúng|PLACE_MOVE item=giấy khai sinh place=ngăn kéo thứ hai
+20-0292|Cất đồ|tự soạn + tatoeba|cất riêng|thêm từ đệm|nhớ giúp bằng đại học ở cốp xe >> Tom đã bị ép phải thôi việc. >> nằm bên trái ấy nhé|PLACE_SET item=bằng đại học note=bên trái
+20-0293|Cất đồ|tự soạn + tatoeba|mở|chuẩn|nhớ giúp máy khoan ở vali to >> Anh ấy là vận động viên đạt huy chương Olympic. >> trước đây để ở đâu|PLACE_HISTORY item=máy khoan
+20-0294|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|nhớ giúp máy ảnh ở kệ bếp >> Con chó của tôi có một cái đuôi dài. >> giờ chuyển sang balo đen rồi >> à máy ảnh ở đâu nhỉ|PLACE_QUERY item=máy ảnh
+20-0295|Cất đồ|tự soạn + wildchat|mở|chuẩn|nhớ giúp máy khoan ở ngăn kéo thứ hai >> Tôi tưởng bạn là phiên bản 4.0 >> giờ chuyển sang nhà mẹ rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=máy khoan place=ngăn kéo thứ hai
+20-0296|Cất đồ|tự soạn + tatoeba|cất riêng|chuẩn|nhớ giúp sổ đỏ ở kệ bếp >> Họ đều đã mệt mỏi. >> khóa thông tin này lại|PLACE_LOCK item=sổ đỏ
+20-0297|Cất đồ|tự soạn + tatoeba|mở|không dấu|nhớ giúp chìa khóa dự phòng ở nhà mẹ >> Tôi đã bảo bạn phải cẩn thận >> mat roi|ASK item=chìa khóa dự phòng
+20-0298|Hỏi bằng từ khác|tự soạn + tatoeba|mở|thêm từ đệm|máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> Cha tôi đã nghỉ hưu. >> à passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0299|Hỏi bằng từ khác|tự soạn + wildchat|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở tủ đầu giường >> phần mềm là gì >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0300|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> Tom có vẻ như bất mãn. >> giay to cua con de cho nao|PLACE_QUERY item=giấy khai sinh
+20-0301|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở vali to >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở ngăn kéo thứ hai >> Anh ấy đã trồng nhiều loài hoa đẹp trong khu vườn của mình. >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0302|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở kệ bếp >> Tôi thích mặc quần jean hơn váy. >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0303|Hỏi bằng từ khác|tự soạn + wildchat|mở|không dấu|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở két sắt >> nêu minh chứng để thể hiện tính cần thiết của sản phẩm túi được tái chế từ bao nilon >> cuc sac dau mat tieu|PLACE_QUERY item=dây sạc điện thoại
+20-0304|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở kệ bếp >> Tôi cá là bạn đang thắc mắc tại sao Tom lại rời đi sớm như vậy. >> mình để đồ gì ở ngăn kéo thứ hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0305|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở vali to >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở kệ bếp >> Anh ấy đã gợi ý mọi người đi cắm trại vào mùa hè tới. >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0306|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở tủ đầu giường >> Tôi đang chờ đợi sự trợ giúp của bạn. >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0307|Hỏi bằng từ khác|tự soạn + wildchat|mở|thêm từ đệm|máy khoan để két sắt >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở két sắt >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở tủ đầu giường >> bạn có thể trình bày bằng các ký hiệu toán học không >> này còn cái kia|PLACE_QUERY item=other
+20-0308|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở két sắt >> Tom biết mình khá rõ. >> hôm bữa cất cái gì ở két sắt vậy|PLACE_LIST place=két sắt
+20-0309|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|máy khoan để cốp xe >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở cốp xe >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở tủ đầu giường >> Bà ấy rất thích chơi đàn tranh koto. >> không thấy ở đó|ASK reason=not_found
+20-0310|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|máy khoan để nhà mẹ >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở két sắt >> Chúng tôi đi dạo trên bãi biển. >> khong thay o do >> à thấy rồi, ở két sắt nha|PLACE_MOVE place=két sắt
+20-0311|Hỏi bằng từ khác|tự soạn + wildchat|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở két sắt >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> vt là gì? >> để đâu cũng quên|NONE
+20-0312|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|kéo cắt vải để ở hộp xanh trên nóc tủ >> Tom đã ra đi vì một vụ tai nạn máy bay. >> để mai tính|NONE
+20-0313|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|máy ảnh để ở hộp xanh trên nóc tủ >> Cô ấy cho phép tôi rời đi. >> mua keo cat vai 1tr2|EXPENSE_ADD amount=1200000
+20-0314|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|sổ đỏ để ở nhà mẹ >> Tom sẽ cần phải rời khỏi. >> Yến ở đâu|NOTE_QUERY
+20-0315|Dễ nhầm|tự soạn + wildchat|mở|không dấu|máy ảnh để ở cốp xe >> campuchia có phải chính thể cộng hòa không >> quan do o dau nhi|NOTE_QUERY
+20-0316|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|sạc laptop để ở balo đen >> Mọi người đang rất sợ hãi. >> để Thảo lo|NONE
+20-0317|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|giấy khai sinh để ở balo đen >> Tôi muốn độc lập hơn nữa >> mai 10 gio kem 15 nhac mang giay khai sinh|REMINDER_ADD date=2026-12-17 time=09:45
+20-0318|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở kệ bếp >> Tom là một chàng trai rất đáng tin cậy. >> cất cánh lúc 10 giờ kém 15|ASK
+20-0319|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bằng đại học để ở vali to >> quang lộ là gì >> để dành được 3tr5|ASK
+20-0320|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|máy ảnh để ở vali to >> Tom đang bị Mary bắt nạt. >> nhà mẹ xa lắm|NONE
+20-0321|Cất đồ|tự soạn + tatoeba|cất riêng|chuẩn|bằng đại học đang ở két sắt >> Con chuột này màu xám. >> bằng đại học ở đâu|PLACE_QUERY item=bằng đại học
+20-0322|Cất đồ|tự soạn + tatoeba|mở|chuẩn|thẻ bảo hiểm đang ở gầm cầu thang >> Tom đã cười. >> giờ chuyển sang két sắt rồi|PLACE_MOVE item=thẻ bảo hiểm place=két sắt
+20-0323|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|đồ Noel đang ở balo đen >> Lí do bạn chọn ban hậu cần của câu lạc bộ kịch >> này đồ Noel giờ để ở vali to|PLACE_MOVE item=đồ Noel place=vali to
+20-0324|Cất đồ|tự soạn + tatoeba|mở|chuẩn|máy khoan đang ở balo đen >> Tôi yêu Ramadan. >> sổ đỏ cũng để đó|PLACE_ADD item=sổ đỏ place=balo đen
+20-0325|Cất đồ|tự soạn + tatoeba|mở|chuẩn|chìa khóa dự phòng đang ở hộp xanh trên nóc tủ >> Tom vẫn khóc. >> cho Quân mượn rồi|PLACE_SET item=chìa khóa dự phòng holder=Quân
+20-0326|Cất đồ|tự soạn + tatoeba|mở|không dấu|máy khoan đang ở cốp xe >> Tom nấu spaghetti. >> cho Binh muon roi >> nó trả lại rồi|PLACE_SET item=máy khoan holder=none
+20-0327|Cất đồ|tự soạn + wildchat|mở|chuẩn|đồ Noel đang ở cốp xe >> Open AI là gì >> kéo cắt vải thì ở két sắt|PLACE_ADD item=kéo cắt vải place=két sắt
+20-0328|Cất đồ|tự soạn + tatoeba|mở|chuẩn|kéo cắt vải đang ở tủ đầu giường >> Tom thở dài thật sâu. >> trong tủ đầu giường có những gì|PLACE_LIST place=tủ đầu giường
+20-0329|Cất đồ|tự soạn + tatoeba|mở|không dấu|ví cũ đang ở cốp xe >> Tom ở trong lớp. >> xoa di|ASK action=PLACE_REMOVE
+20-0330|Cất đồ|tự soạn + tatoeba|mở|chuẩn|sạc laptop đang ở gầm cầu thang >> Tôi đã bảo vệ Tom. >> nhầm, nhà mẹ mới đúng|PLACE_MOVE item=sạc laptop place=nhà mẹ
+20-0331|Cất đồ|tự soạn + wildchat|cất riêng|thêm từ đệm|giấy khai sinh đang ở cốp xe >> vậy tiêu chí CTH và CTSH được ứng dụng trong trường hợp này như thế nào? >> nằm bên trái ấy nghen|PLACE_SET item=giấy khai sinh note=bên trái
+20-0332|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|máy ảnh đang ở vali to >> Tom lấy vợ giàu. >> trước đây để ở đâu nha|PLACE_HISTORY item=máy ảnh
+20-0333|Cất đồ|tự soạn + tatoeba|mở|không dấu|sạc laptop đang ở kệ bếp >> Cô ấy có quá nhiều bạn trai. >> giờ chuyển sang cốp xe rồi >> sac laptop o dau nhi|PLACE_QUERY item=sạc laptop
+20-0334|Cất đồ|tự soạn + tatoeba|mở|chuẩn|hộ chiếu đang ở cốp xe >> Cô ấy rất lo cho con gái cô. >> giờ chuyển sang vali to rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=hộ chiếu place=cốp xe
+20-0335|Cất đồ|tự soạn + wildchat|cất riêng|chuẩn|giấy khai sinh đang ở két sắt >> commonality trong thống kê là gì? >> khóa thông tin này lại|PLACE_LOCK item=giấy khai sinh
+20-0336|Cất đồ|tự soạn + tatoeba|mở|chuẩn|kéo cắt vải đang ở ngăn kéo thứ hai >> Đó thật sự là một từ rất đẹp. >> mất rồi|ASK item=kéo cắt vải
+20-0337|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở kệ bếp >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở kệ bếp >> Cô ấy dậy sớm. >> passport cua minh dau roi|PLACE_QUERY item=hộ chiếu
+20-0338|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở két sắt >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở két sắt >> Tôi thích thịt bò. >> chia xe de dau ta|PLACE_QUERY item=chìa khóa xe
+20-0339|Hỏi bằng từ khác|tự soạn + wildchat|mở|chuẩn|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở nhà mẹ >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở nhà mẹ >> làm thế nào để sửa lỗi này lập trình bằng c++ >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0340|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|không dấu|hộ chiếu để ở kệ bếp >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở nhà mẹ >> máy khoan để kệ bếp >> dây sạc điện thoại ở nhà mẹ >> Tom là một tử tước. >> the BHYT dau|PLACE_QUERY item=bảo hiểm y tế
+20-0341|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở balo đen >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để balo đen >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> Tôi cần cafein. >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0342|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> Tom thích rượu vang. >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0343|Hỏi bằng từ khác|tự soạn + wildchat|cất riêng|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở nhà mẹ >> máy khoan để kệ bếp >> dây sạc điện thoại ở nhà mẹ >> tên của bạn là gì? >> mình để đồ gì ở kệ bếp|PLACE_LIST place=kệ bếp
+20-0344|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|chuẩn|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở nhà mẹ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở nhà mẹ >> Tôi đã giúp. >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0345|Hỏi bằng từ khác|tự soạn + tatoeba|mở|thêm từ đệm|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở vali to >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở vali to >> máy khoan để nhà mẹ >> dây sạc điện thoại ở vali to >> Tom là người vô thần. >> ờ liệt kê hết đồ đã cất|PLACE_LIST
+20-0346|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở kệ bếp >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở kệ bếp >> Tôi đến từ Indonesia. >> còn cái kia|PLACE_QUERY item=other
+20-0347|Hỏi bằng từ khác|tự soạn + wildchat|cất riêng|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để két sắt >> dây sạc điện thoại ở ngăn kéo thứ hai >> Bạn biết anh độ mixi không >> hôm bữa cất cái gì ở ngăn kéo thứ hai vậy|PLACE_LIST place=ngăn kéo thứ hai
+20-0348|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để két sắt >> dây sạc điện thoại ở ngăn kéo thứ hai >> Chúng tôi quay lại rồi. >> không thấy ở đó|ASK reason=not_found
+20-0349|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở balo đen >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở nhà mẹ >> máy khoan để balo đen >> dây sạc điện thoại ở nhà mẹ >> Chúng tôi cùng lớp với cậu ấy. >> không thấy ở đó >> a thay roi, o nha me|PLACE_MOVE place=nhà mẹ
+20-0350|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở cốp xe >> máy khoan để nhà mẹ >> dây sạc điện thoại ở cốp xe >> Cô ấy hành xử khá dại dột. >> de dau cung quen|NONE
+20-0351|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cất hộ chiếu trong tủ đầu giường >> hãy làm cho tôi một bài rap vơi chủ đề là chai bia >> để mai tính|NONE
+20-0352|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất máy khoan trong hộp xanh trên nóc tủ >> Tôi trốn đằng sau tảng đá. >> mua hộ chiếu 500k|EXPENSE_ADD amount=500000
+20-0353|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất kéo cắt vải trong két sắt >> Họ đã đóng tài khoản Facebook của tôi. >> Tuấn ở đâu|NOTE_QUERY
+20-0354|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất kéo cắt vải trong hộp xanh trên nóc tủ >> Tôi ghét loài người. >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0355|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cất sạc laptop trong tủ đầu giường >> Bạn nghĩ sao về giọng hát của Chipu, hãy nói thật >> để Phong lo|NONE
+20-0356|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|mình cất bằng đại học trong tủ đầu giường >> Chúng tôi đang ngâm thơ. >> mai 11h trua nhac mang bang dai hoc|REMINDER_ADD date=2026-12-17 time=11:00
+20-0357|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất đồ Noel trong nhà mẹ >> Tôi đã vibecode dự án này. >> cất cánh lúc 9 giờ tối|ASK
+20-0358|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|mình cất sạc laptop trong két sắt >> Tôi hứa với bạn là tôi sẽ làm thế. >> để dành được 500k|ASK
+20-0359|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|mình cất sổ đỏ trong ngăn kéo thứ hai >> validator.isrequired() có phải là gọi hàm trong javascrip >> nhà mẹ xa lắm|NONE
+20-0360|Cất đồ|tự soạn + tatoeba|cất riêng|thêm từ đệm|vừa bỏ sạc laptop vào hộp xanh trên nóc tủ >> Tôi cần một cái màn ngủ. >> ờ sạc laptop ở đâu|PLACE_QUERY item=sạc laptop
+20-0361|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|vừa bỏ hộ chiếu vào ngăn kéo thứ hai >> Tôi ghét những thứ đó. >> này giờ chuyển sang cốp xe rồi|PLACE_MOVE item=hộ chiếu place=cốp xe
+20-0362|Cất đồ|tự soạn + tatoeba|mở|chuẩn|vừa bỏ bằng đại học vào balo đen >> Chị ấy chắc chắn biết điều đó. >> bằng đại học giờ để ở vali to|PLACE_MOVE item=bằng đại học place=vali to
+20-0363|Cất đồ|tự soạn + wildchat|mở|không dấu|vừa bỏ kéo cắt vải vào cốp xe >> Sai, tôi đang chát với bạn bằng tiếng việt, và tôi yêu cầu nội dung trả về bằng tiếng việt >> do Noel cung de do|PLACE_ADD item=đồ Noel place=cốp xe
+20-0364|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|vừa bỏ hộ chiếu vào vali to >> Tôi cảm thấy lanh và khó chịu suốt đếm. >> ừm cho Hạnh mượn rồi|PLACE_SET item=hộ chiếu holder=Hạnh
+20-0365|Cất đồ|tự soạn + tatoeba|mở|không dấu|vừa bỏ chìa khóa dự phòng vào ngăn kéo thứ hai >> Anh ấy phụ thuộc vợ về mặt tài chính. >> cho Khoa muon roi >> nó trả lại rồi|PLACE_SET item=chìa khóa dự phòng holder=none
+20-0366|Cất đồ|tự soạn + tatoeba|mở|thêm từ đệm|vừa bỏ kéo cắt vải vào vali to >> Tôi thích bưởi hơn cam. >> đồ Noel thì ở kệ bếp nha|PLACE_ADD item=đồ Noel place=kệ bếp
+20-0367|Cất đồ|tự soạn + wildchat|mở|viết tắt|vừa bỏ bằng đại học vào két sắt >> Birus zeus là gì? >> trong két sắt có nhg j|PLACE_LIST place=két sắt
+20-0368|Cất đồ|tự soạn + tatoeba|mở|không dấu|vừa bỏ máy ảnh vào nhà mẹ >> Cha nào con nấy. >> xoa di|ASK action=PLACE_REMOVE
+20-0369|Cất đồ|tự soạn + tatoeba|mở|chuẩn|vừa bỏ đồ Noel vào nhà mẹ >> Tôi chỉ có một mảnh vườn nhỏ. >> nhầm, cốp xe mới đúng|PLACE_MOVE item=đồ Noel place=cốp xe
+20-0370|Cất đồ|tự soạn + tatoeba|cất riêng|chuẩn|vừa bỏ ví cũ vào gầm cầu thang >> Tôi chẳng muốn cam kết gì trong sự việc này. >> nằm bên trái ấy|PLACE_SET item=ví cũ note=bên trái
+20-0371|Cất đồ|tự soạn + wildchat|mở|chuẩn|vừa bỏ sổ đỏ vào kệ bếp >> cách chọn công cụ social media marketing >> trước đây để ở đâu|PLACE_HISTORY item=sổ đỏ
+20-0372|Cất đồ|tự soạn + tatoeba|mở|không dấu|vừa bỏ đồ Noel vào ngăn kéo thứ hai >> Cô ta từ từ tiến về phía trước. >> gio chuyen sang cop xe roi >> đồ Noel ở đâu nhỉ|PLACE_QUERY item=đồ Noel
+20-0373|Cất đồ|tự soạn + tatoeba|mở|chuẩn|vừa bỏ kéo cắt vải vào két sắt >> Mẹ đã may cho tôi một chiếc đầm màu trắng tinh >> giờ chuyển sang nhà mẹ rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=kéo cắt vải place=két sắt
+20-0374|Cất đồ|tự soạn + tatoeba|cất riêng|chuẩn|vừa bỏ thẻ bảo hiểm vào balo đen >> Tôi đang bận. >> khóa thông tin này lại|PLACE_LOCK item=thẻ bảo hiểm
+20-0375|Cất đồ|tự soạn + wildchat|mở|thêm từ đệm|vừa bỏ kéo cắt vải vào ngăn kéo thứ hai >> Bạn có biết cách thoát khỏi flyio ssh console không? >> này mất rồi|ASK item=kéo cắt vải
+20-0376|Hỏi bằng từ khác|tự soạn + tatoeba|mở|thêm từ đệm|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở balo đen >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở balo đen >> Bà ấy mở cửa sổ. >> bot ơi passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0377|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở cốp xe >> máy khoan để kệ bếp >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở cốp xe >> Họ yêu nhau ngay từ cái nhìn đầu tiên. >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0378|Hỏi bằng từ khác|tự soạn + tatoeba|mở|không dấu|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở balo đen >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở balo đen >> Cô ấy nhận ra điều cần thiết là tập cho bọn trẻ của cô ấy thức dậy sớm. >> giay to cua con de cho nao|PLACE_QUERY item=giấy khai sinh
+20-0379|Hỏi bằng từ khác|tự soạn + wildchat|cất riêng|không dấu|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để nhà mẹ >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở hộp xanh trên nóc tủ >> Cách sử dụng yến sào trong chế độ ăn uống hàng ngày >> the BHYT dau|PLACE_QUERY item=bảo hiểm y tế
+20-0380|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở két sắt >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở két sắt >> Mọi người đều có mặt trừ anh ta. >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0381|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để balo đen >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở balo đen >> chìa khóa xe ở hộp xanh trên nóc tủ >> Con chó sủa. >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0382|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|viết tắt|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở kệ bếp >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở kệ bếp >> Cô ấy kéo màn lên. >> mk để đồ j ở ngăn kéo thứ hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0383|Hỏi bằng từ khác|tự soạn + wildchat|cất riêng|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở vali to >> máy khoan để kệ bếp >> dây sạc điện thoại ở vali to >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở vali to >> các cách làm khi con mang absolute không bị opacity khi hover vào phần tử cha >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0384|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở nhà mẹ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở nhà mẹ >> Tôi đang mang trang sức bạc của tôi. >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0385|Hỏi bằng từ khác|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở kệ bếp >> máy khoan để nhà mẹ >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở kệ bếp >> Tôi cảm thấy bình thường. >> còn cái kia|PLACE_QUERY item=other
+20-0386|Hỏi bằng từ khác|tự soạn + tatoeba|cất riêng|không dấu|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để kệ bếp >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở gầm cầu thang >> Cái máy in bị trục trặc. >> hom bua cat cai gi o gam cau thang vay|PLACE_LIST place=gầm cầu thang
+20-0387|Hỏi bằng từ khác|tự soạn + wildchat|mở|thêm từ đệm|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở nhà mẹ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở nhà mẹ >> bạn biết seagame 23 >> ờ không thấy ở đó|ASK reason=not_found
+20-0388|Hỏi bằng từ khác|tự soạn + tatoeba|mở|thêm từ đệm|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> máy khoan để vali to >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> Tom đã đi theo tôi. >> không thấy ở đó nhe >> à thấy rồi, ở két sắt|PLACE_MOVE place=két sắt
+20-0389|Hỏi bằng từ khác|tự soạn + tatoeba|mở|thêm từ đệm|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở balo đen >> máy khoan để cốp xe >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở cốp xe >> chìa khóa xe ở balo đen >> Cô ấy thích thi ca và âm nhạc. >> ừm để đâu cũng quên|NONE
+20-0390|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|thẻ bảo hiểm để ở tủ đầu giường >> Tôi là người Việt Nam. >> bot ơi để mai tính|NONE
+20-0391|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|máy ảnh để ở balo đen >> cách để luyện tư duy phản biện >> mua máy khoan 200 nghìn nhe|EXPENSE_ADD amount=200000
+20-0392|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|chìa khóa dự phòng để ở nhà mẹ >> Chúng tôi đang đi vào trong. >> Dũng ở đâu|NOTE_QUERY
+20-0393|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|giấy khai sinh để ở nhà mẹ >> Tom và tôi có nhiều điểm chung hơn là tôi nghĩ. >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0394|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|sạc laptop để ở kệ bếp >> Tôi đã ở Boston trước khi tôi trở lại Nhật Bản. >> để Trang lo|NONE
+20-0395|Dễ nhầm|tự soạn + wildchat|cất riêng|không dấu|hộ chiếu để ở hộp xanh trên nóc tủ >> wordpress là gì >> mai 19h45 nhac mang ho chieu|REMINDER_ADD date=2026-12-17 time=19:45
+20-0396|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|ví cũ để ở vali to >> Tom cũng bằng tuổi cậu. >> cất cánh lúc 9h30|ASK
+20-0397|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đồ Noel để ở tủ đầu giường >> Tom đang rất mong chờ kỳ nghỉ giữa kỳ. >> để dành được 1tr2|ASK
+20-0398|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bằng đại học để ở ngăn kéo thứ hai >> Anh ta cao mét rưỡi. >> nhà mẹ xa lắm|NONE
+20-0399|Cất đồ|tự soạn + wildchat|cất riêng|không dấu|sạc laptop để ở két sắt >> Hãy rút ngắn gọn lại >> sac laptop o dau|PLACE_QUERY item=sạc laptop
+20-0400|Cất đồ|tự soạn + tatoeba|mở|không dấu|thẻ bảo hiểm để ở két sắt >> Tôi cũng muốn nhìn thấy đại dương. >> gio chuyen sang cop xe roi|PLACE_MOVE item=thẻ bảo hiểm place=cốp xe
+20-0401|Cất đồ|tự soạn + tatoeba|mở|chuẩn|hộ chiếu để ở hộp xanh trên nóc tủ >> Tôi bận đến mức chóng mặt đấy. >> hộ chiếu giờ để ở ngăn kéo thứ hai|PLACE_MOVE item=hộ chiếu place=ngăn kéo thứ hai
+20-0402|Cất đồ|tự soạn + tatoeba|mở|không dấu|thẻ bảo hiểm để ở vali to >> Mẹ ơi, con cũng muốn lấy chồng. >> may anh cung de do|PLACE_ADD item=máy ảnh place=vali to
+20-0403|Cất đồ|tự soạn + wildchat|mở|chuẩn|đồ Noel để ở két sắt >> descending là gì >> cho Khoa mượn rồi|PLACE_SET item=đồ Noel holder=Khoa
+20-0404|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất giấy khai sinh trong ngăn kéo thứ hai nhé >> giấy khai sinh ở đâu|PLACE_QUERY item=giấy khai sinh
+20-0405|Cất đồ|tự soạn|mở|chuẩn|mình cất bằng đại học trong két sắt nhé >> giờ chuyển sang kệ bếp rồi|PLACE_MOVE item=bằng đại học place=kệ bếp
+20-0406|Cất đồ|tự soạn|mở|không dấu|mình cất bằng đại học trong tủ đầu giường nhé >> bang dai hoc gio de o ngan keo thu hai|PLACE_MOVE item=bằng đại học place=ngăn kéo thứ hai
+20-0407|Cất đồ|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong cốp xe nhé >> ví cũ cũng để đó|PLACE_ADD item=ví cũ place=cốp xe
+20-0408|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất hộ chiếu trong vali to nhé >> này cho Trang mượn rồi|PLACE_SET item=hộ chiếu holder=Trang
+20-0409|Cất đồ|tự soạn|mở|không dấu|giấy khai sinh để ở gầm cầu thang >> cho Trang mượn rồi >> no tra lai roi|PLACE_SET item=giấy khai sinh holder=none
+20-0410|Cất đồ|tự soạn|mở|chuẩn|kéo cắt vải để ở nhà mẹ >> sạc laptop thì ở ngăn kéo thứ hai|PLACE_ADD item=sạc laptop place=ngăn kéo thứ hai
+20-0411|Cất đồ|tự soạn|mở|chuẩn|chìa khóa dự phòng để ở ngăn kéo thứ hai >> trong ngăn kéo thứ hai có những gì|PLACE_LIST place=ngăn kéo thứ hai
+20-0412|Cất đồ|tự soạn|mở|không dấu|thẻ bảo hiểm để ở vali to >> xoa di|ASK action=PLACE_REMOVE
+20-0413|Cất đồ|tự soạn|mở|chuẩn|sổ đỏ để ở balo đen >> nhầm, gầm cầu thang mới đúng|PLACE_MOVE item=sổ đỏ place=gầm cầu thang
+20-0414|Cất đồ|tự soạn|cất riêng|chuẩn|giấy khai sinh để ở hộp xanh trên nóc tủ >> nằm bên trái ấy|PLACE_SET item=giấy khai sinh note=bên trái
+20-0415|Cất đồ|tự soạn|mở|chuẩn|kéo cắt vải để ở hộp xanh trên nóc tủ >> trước đây để ở đâu|PLACE_HISTORY item=kéo cắt vải
+20-0416|Cất đồ|tự soạn|mở|viết tắt|giấy khai sinh để ở tủ đầu giường >> giờ chuyển sang két sắt r >> giấy khai sinh ở đâu nhỉ|PLACE_QUERY item=giấy khai sinh
+20-0417|Cất đồ|tự soạn|mở|chuẩn|máy khoan để ở gầm cầu thang >> giờ chuyển sang ngăn kéo thứ hai rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=máy khoan place=gầm cầu thang
+20-0418|Cất đồ|tự soạn|cất riêng|chuẩn|thẻ bảo hiểm để ở balo đen >> khóa thông tin này lại|PLACE_LOCK item=thẻ bảo hiểm
+20-0419|Cất đồ|tự soạn|mở|chuẩn|bằng đại học để ở kệ bếp >> mất rồi|ASK item=bằng đại học
+20-0420|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để kệ bếp >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở cốp xe >> passport cua minh dau roi|PLACE_QUERY item=hộ chiếu
+20-0421|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở két sắt >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở nhà mẹ >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0422|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở tủ đầu giường >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0423|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở kệ bếp >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0424|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0425|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để gầm cầu thang >> dây sạc điện thoại ở vali to >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở vali to >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở vali to >> cuc sac dau mat tieu|PLACE_QUERY item=dây sạc điện thoại
+20-0426|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> minh de do gi o ngan keo thu hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0427|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|máy khoan để gầm cầu thang >> dây sạc điện thoại ở vali to >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở vali to >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở vali to >> này tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0428|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để balo đen >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở balo đen >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở ngăn kéo thứ hai >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0429|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để kệ bếp >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở gầm cầu thang >> ê còn cái kia|PLACE_QUERY item=other
+20-0430|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở két sắt >> hôm bữa cất cái gì ở két sắt vậy|PLACE_LIST place=két sắt
+20-0431|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để tủ đầu giường >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> không thấy ở đó|ASK reason=not_found
+20-0432|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở tủ đầu giường >> không thấy ở đó >> à thấy rồi, ở tủ đầu giường|PLACE_MOVE place=tủ đầu giường
+20-0433|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> để đâu cũng quên|NONE
+20-0434|Dễ nhầm|tự soạn|mở|chuẩn|mình cất bằng đại học trong ngăn kéo thứ hai >> để mai tính|NONE
+20-0435|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy khoan trong nhà mẹ >> mua sổ đỏ 2 triệu|EXPENSE_ADD amount=2000000
+20-0436|Dễ nhầm|tự soạn|mở|chuẩn|mình cất kéo cắt vải trong gầm cầu thang >> Lan ở đâu|NOTE_QUERY
+20-0437|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong hộp xanh trên nóc tủ >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0438|Dễ nhầm|tự soạn|mở|không dấu|mình cất đồ Noel trong ngăn kéo thứ hai >> de Hung lo|NONE
+20-0439|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất giấy khai sinh trong balo đen >> mai 10 giờ kém 15 nhắc mang giấy khai sinh|REMINDER_ADD date=2026-12-17 time=09:45
+20-0440|Dễ nhầm|tự soạn|mở|chuẩn|mình cất giấy khai sinh trong nhà mẹ >> cất cánh lúc 11h trưa|ASK
+20-0441|Dễ nhầm|tự soạn|mở|chuẩn|mình cất chìa khóa dự phòng trong balo đen >> để dành được 75 ngàn|ASK
+20-0442|Dễ nhầm|tự soạn|mở|không dấu|mình cất hộ chiếu trong cốp xe >> nha me xa lam|NONE
+20-0443|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp sổ đỏ ở kệ bếp >> sổ đỏ ở đâu|PLACE_QUERY item=sổ đỏ
+20-0444|Cất đồ|tự soạn|mở|không dấu|nhớ giúp hộ chiếu ở kệ bếp >> gio chuyen sang gam cau thang roi|PLACE_MOVE item=hộ chiếu place=gầm cầu thang
+20-0445|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp sổ đỏ ở nhà mẹ >> sổ đỏ giờ để ở ngăn kéo thứ hai|PLACE_MOVE item=sổ đỏ place=ngăn kéo thứ hai
+20-0446|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp đồ Noel ở hộp xanh trên nóc tủ >> máy ảnh cũng để đó|PLACE_ADD item=máy ảnh place=hộp xanh trên nóc tủ
+20-0447|Cất đồ|tự soạn|mở|không dấu|nhớ giúp ví cũ ở két sắt >> cho Yen muon roi|PLACE_SET item=ví cũ holder=Yến
+20-0448|Cất đồ|tự soạn|mở|chuẩn|mình cất ví cũ trong balo đen nhé >> cho Tuấn mượn rồi >> nó trả lại rồi|PLACE_SET item=ví cũ holder=none
+20-0449|Cất đồ|tự soạn|mở|chuẩn|mình cất kéo cắt vải trong ngăn kéo thứ hai nhé >> hộ chiếu thì ở gầm cầu thang|PLACE_ADD item=hộ chiếu place=gầm cầu thang
+20-0450|Cất đồ|tự soạn|mở|viết tắt|mình cất thẻ bảo hiểm trong cốp xe nhé >> trong cốp xe có nhg j|PLACE_LIST place=cốp xe
+20-0451|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất chìa khóa dự phòng trong kệ bếp nhé >> ừm xóa đi|ASK action=PLACE_REMOVE
+20-0452|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất giấy khai sinh trong ngăn kéo thứ hai nhé >> nhầm, tủ đầu giường mới đúng nha|PLACE_MOVE item=giấy khai sinh place=tủ đầu giường
+20-0453|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất giấy khai sinh trong ngăn kéo thứ hai nhé >> nằm bên trái ấy|PLACE_SET item=giấy khai sinh note=bên trái
+20-0454|Cất đồ|tự soạn|mở|không dấu|mình cất sổ đỏ trong tủ đầu giường nhé >> truoc day de o dau|PLACE_HISTORY item=sổ đỏ
+20-0455|Cất đồ|tự soạn|mở|không dấu|mình cất sổ đỏ trong nhà mẹ nhé >> giờ chuyển sang vali to rồi >> so do o dau nhi|PLACE_QUERY item=sổ đỏ
+20-0456|Cất đồ|tự soạn|mở|viết tắt|mình cất sạc laptop trong nhà mẹ nhé >> giờ chuyển sang hộp xanh trên nóc tủ r >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=sạc laptop place=nhà mẹ
+20-0457|Cất đồ|tự soạn|cất riêng|không dấu|mình cất chìa khóa dự phòng trong hộp xanh trên nóc tủ nhé >> khoa thong tin nay lai|PLACE_LOCK item=chìa khóa dự phòng
+20-0458|Cất đồ|tự soạn|mở|không dấu|mình cất sạc laptop trong hộp xanh trên nóc tủ nhé >> mat roi|ASK item=sạc laptop
+20-0459|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở tủ đầu giường >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0460|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở nhà mẹ >> máy khoan để kệ bếp >> dây sạc điện thoại ở nhà mẹ >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0461|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để nhà mẹ >> dây sạc điện thoại ở tủ đầu giường >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0462|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để kệ bếp >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0463|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để vali to >> dây sạc điện thoại ở gầm cầu thang >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0464|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để nhà mẹ >> dây sạc điện thoại ở tủ đầu giường >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0465|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|hộ chiếu để ở kệ bếp >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để kệ bếp >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> mk để đồ j ở kệ bếp|PLACE_LIST place=kệ bếp
+20-0466|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|hộ chiếu để ở cốp xe >> chìa khóa xe ở vali to >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở vali to >> máy khoan để cốp xe >> dây sạc điện thoại ở vali to >> tìm giúp cái mk mới cất|PLACE_QUERY item=latest
+20-0467|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở cốp xe >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở cốp xe >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0468|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|hộ chiếu để ở balo đen >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở nhà mẹ >> máy khoan để balo đen >> dây sạc điện thoại ở nhà mẹ >> ờ còn cái kia|PLACE_QUERY item=other
+20-0469|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|hộ chiếu để ở kệ bếp >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở balo đen >> máy khoan để kệ bếp >> dây sạc điện thoại ở balo đen >> này hôm bữa cất cái gì ở balo đen vậy|PLACE_LIST place=balo đen
+20-0470|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> máy khoan để vali to >> dây sạc điện thoại ở két sắt >> không thấy ở đó|ASK reason=not_found
+20-0471|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở két sắt >> máy khoan để cốp xe >> dây sạc điện thoại ở két sắt >> không thấy ở đó >> à thấy rồi, ở két sắt|PLACE_MOVE place=két sắt
+20-0472|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để cốp xe >> dây sạc điện thoại ở tủ đầu giường >> để đâu cũng quên|NONE
+20-0473|Dễ nhầm|tự soạn|mở|chuẩn|bằng đại học để ở hộp xanh trên nóc tủ >> để mai tính|NONE
+20-0474|Dễ nhầm|tự soạn|mở|chuẩn|máy khoan để ở hộp xanh trên nóc tủ >> mua giấy khai sinh 15k|EXPENSE_ADD amount=15000
+20-0475|Dễ nhầm|tự soạn|mở|chuẩn|đồ Noel để ở nhà mẹ >> Phong ở đâu|NOTE_QUERY
+20-0476|Dễ nhầm|tự soạn|mở|chuẩn|bằng đại học để ở vali to >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0477|Dễ nhầm|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> để Yến lo|NONE
+20-0478|Dễ nhầm|tự soạn|cất riêng|chuẩn|sổ đỏ để ở nhà mẹ >> mai 8h tối nhắc mang sổ đỏ|REMINDER_ADD date=2026-12-17 time=20:00
+20-0479|Dễ nhầm|tự soạn|mở|thêm từ đệm|chìa khóa dự phòng để ở balo đen >> ê cất cánh lúc 7h|ASK
+20-0480|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở nhà mẹ >> để dành được 75 ngàn|ASK
+20-0481|Dễ nhầm|tự soạn|mở|chuẩn|máy khoan để ở nhà mẹ >> nhà mẹ xa lắm|NONE
+20-0482|Cất đồ|tự soạn|cất riêng|chuẩn|chìa khóa dự phòng đang ở tủ đầu giường >> chìa khóa dự phòng ở đâu|PLACE_QUERY item=chìa khóa dự phòng
+20-0483|Cất đồ|tự soạn|mở|chuẩn|bằng đại học đang ở nhà mẹ >> giờ chuyển sang hộp xanh trên nóc tủ rồi|PLACE_MOVE item=bằng đại học place=hộp xanh trên nóc tủ
+20-0484|Cất đồ|tự soạn|mở|chuẩn|bằng đại học đang ở balo đen >> bằng đại học giờ để ở hộp xanh trên nóc tủ|PLACE_MOVE item=bằng đại học place=hộp xanh trên nóc tủ
+20-0485|Cất đồ|tự soạn|mở|chuẩn|máy khoan đang ở ngăn kéo thứ hai >> bằng đại học cũng để đó|PLACE_ADD item=bằng đại học place=ngăn kéo thứ hai
+20-0486|Cất đồ|tự soạn|mở|không dấu|ví cũ đang ở tủ đầu giường >> cho Quan muon roi|PLACE_SET item=ví cũ holder=Quân
+20-0487|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp kéo cắt vải ở tủ đầu giường >> cho Linh mượn rồi >> à nó trả lại rồi|PLACE_SET item=kéo cắt vải holder=none
+20-0488|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp máy khoan ở gầm cầu thang >> này bằng đại học thì ở két sắt|PLACE_ADD item=bằng đại học place=két sắt
+20-0489|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp bằng đại học ở vali to >> ê trong vali to có những gì|PLACE_LIST place=vali to
+20-0490|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp chìa khóa dự phòng ở kệ bếp >> ừm xóa đi|ASK action=PLACE_REMOVE
+20-0491|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp chìa khóa dự phòng ở hộp xanh trên nóc tủ >> nhầm, tủ đầu giường mới đúng|PLACE_MOVE item=chìa khóa dự phòng place=tủ đầu giường
+20-0492|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp giấy khai sinh ở cốp xe >> nằm bên trái ấy|PLACE_SET item=giấy khai sinh note=bên trái
+20-0493|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp máy khoan ở hộp xanh trên nóc tủ >> trước đây để ở đâu nghen|PLACE_HISTORY item=máy khoan
+20-0494|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp kéo cắt vải ở két sắt >> giờ chuyển sang cốp xe rồi >> kéo cắt vải ở đâu nhỉ|PLACE_QUERY item=kéo cắt vải
+20-0495|Cất đồ|tự soạn|mở|không dấu|nhớ giúp sạc laptop ở balo đen >> giờ chuyển sang két sắt rồi >> a dau co, van cho cu|PLACE_MOVE item=sạc laptop place=balo đen
+20-0496|Cất đồ|tự soạn|cất riêng|không dấu|nhớ giúp kéo cắt vải ở ngăn kéo thứ hai >> khoa thong tin nay lai|PLACE_LOCK item=kéo cắt vải
+20-0497|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp thẻ bảo hiểm ở kệ bếp >> mất rồi|ASK item=thẻ bảo hiểm
+20-0498|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở kệ bếp >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở kệ bếp >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0499|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở hộp xanh trên nóc tủ >> này chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0500|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> ừm giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0501|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để két sắt >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở két sắt >> chìa khóa xe ở gầm cầu thang >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0502|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở balo đen >> máy khoan để cốp xe >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở cốp xe >> chìa khóa xe ở balo đen >> ờ cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0503|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở kệ bếp >> máy khoan để cốp xe >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở cốp xe >> chìa khóa xe ở kệ bếp >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0504|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở nhà mẹ >> máy khoan để két sắt >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở két sắt >> chìa khóa xe ở nhà mẹ >> ê mình để đồ gì ở két sắt|PLACE_LIST place=két sắt
+20-0505|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để kệ bếp >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở hộp xanh trên nóc tủ >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0506|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để kệ bếp >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở gầm cầu thang >> à liệt kê hết đồ đã cất|PLACE_LIST
+20-0507|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để nhà mẹ >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở gầm cầu thang >> còn cái kia|PLACE_QUERY item=other
+20-0508|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở vali to >> máy khoan để cốp xe >> dây sạc điện thoại ở vali to >> hộ chiếu để ở cốp xe >> chìa khóa xe ở vali to >> hom bua cat cai gi o vali to vay|PLACE_LIST place=vali to
+20-0509|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để cốp xe >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở cốp xe >> chìa khóa xe ở ngăn kéo thứ hai >> khong thay o do|ASK reason=not_found
+20-0510|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để vali to >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở vali to >> chìa khóa xe ở ngăn kéo thứ hai >> không thấy ở đó >> a thay roi, o ngan keo thu hai|PLACE_MOVE place=ngăn kéo thứ hai
+20-0511|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở vali to >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở vali to >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở vali to >> để đâu cũng quên|NONE
+20-0512|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất chìa khóa dự phòng trong ngăn kéo thứ hai >> này để mai tính|NONE
+20-0513|Dễ nhầm|tự soạn|mở|chuẩn|mình cất giấy khai sinh trong ngăn kéo thứ hai >> mua hộ chiếu 35k|EXPENSE_ADD amount=35000
+20-0514|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất sạc laptop trong kệ bếp >> này Hoa ở đâu|NOTE_QUERY
+20-0515|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất ví cũ trong cốp xe >> ừm quán đó ở đâu nhỉ|NOTE_QUERY
+20-0516|Dễ nhầm|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong gầm cầu thang >> để Hoa lo|NONE
+20-0517|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất hộ chiếu trong balo đen >> mai 8h tối nhắc mang hộ chiếu|REMINDER_ADD date=2026-12-17 time=20:00
+20-0518|Dễ nhầm|tự soạn|mở|không dấu|mình cất sổ đỏ trong balo đen >> cat canh luc 5h chieu|ASK
+20-0519|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy khoan trong vali to >> để dành được 180k|ASK
+20-0520|Dễ nhầm|tự soạn|mở|chuẩn|mình cất giấy khai sinh trong hộp xanh trên nóc tủ >> nhà mẹ xa lắm|NONE
+20-0521|Cất đồ|tự soạn|cất riêng|chuẩn|vừa bỏ sạc laptop vào kệ bếp >> sạc laptop ở đâu|PLACE_QUERY item=sạc laptop
+20-0522|Cất đồ|tự soạn|mở|không dấu|vừa bỏ kéo cắt vải vào ngăn kéo thứ hai >> gio chuyen sang ke bep roi|PLACE_MOVE item=kéo cắt vải place=kệ bếp
+20-0523|Cất đồ|tự soạn|mở|không dấu|vừa bỏ ví cũ vào balo đen >> vi cu gio de o cop xe|PLACE_MOVE item=ví cũ place=cốp xe
+20-0524|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ giấy khai sinh vào két sắt >> hộ chiếu cũng để đó|PLACE_ADD item=hộ chiếu place=két sắt
+20-0525|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ thẻ bảo hiểm vào ngăn kéo thứ hai >> cho Hạnh mượn rồi|PLACE_SET item=thẻ bảo hiểm holder=Hạnh
+20-0526|Cất đồ|tự soạn|mở|viết tắt|hộ chiếu đang ở tủ đầu giường >> cho Linh mượn r >> no tra lai roi|PLACE_SET item=hộ chiếu holder=none
+20-0527|Cất đồ|tự soạn|mở|chuẩn|máy ảnh đang ở nhà mẹ >> máy khoan thì ở tủ đầu giường|PLACE_ADD item=máy khoan place=tủ đầu giường
+20-0528|Cất đồ|tự soạn|mở|thêm từ đệm|máy khoan đang ở balo đen >> ừm trong balo đen có những gì|PLACE_LIST place=balo đen
+20-0529|Cất đồ|tự soạn|mở|chuẩn|đồ Noel đang ở balo đen >> xóa đi|ASK action=PLACE_REMOVE
+20-0530|Cất đồ|tự soạn|mở|chuẩn|máy khoan đang ở két sắt >> nhầm, kệ bếp mới đúng|PLACE_MOVE item=máy khoan place=kệ bếp
+20-0531|Cất đồ|tự soạn|cất riêng|thêm từ đệm|hộ chiếu đang ở vali to >> nằm bên trái ấy nhé|PLACE_SET item=hộ chiếu note=bên trái
+20-0532|Cất đồ|tự soạn|mở|không dấu|chìa khóa dự phòng đang ở nhà mẹ >> truoc day de o dau|PLACE_HISTORY item=chìa khóa dự phòng
+20-0533|Cất đồ|tự soạn|mở|chuẩn|ví cũ đang ở tủ đầu giường >> giờ chuyển sang cốp xe rồi >> ví cũ ở đâu nhỉ|PLACE_QUERY item=ví cũ
+20-0534|Cất đồ|tự soạn|mở|viết tắt|sổ đỏ đang ở cốp xe >> giờ chuyển sang gầm cầu thang r >> a dau co, van cho cu|PLACE_MOVE item=sổ đỏ place=cốp xe
+20-0535|Cất đồ|tự soạn|cất riêng|chuẩn|kéo cắt vải đang ở tủ đầu giường >> khóa thông tin này lại|PLACE_LOCK item=kéo cắt vải
+20-0536|Cất đồ|tự soạn|mở|không dấu|ví cũ đang ở vali to >> mat roi|ASK item=ví cũ
+20-0537|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> passport cua minh dau roi|PLACE_QUERY item=hộ chiếu
+20-0538|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở vali to >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở vali to >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở vali to >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0539|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để gầm cầu thang >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> ờ giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0540|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở cốp xe >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0541|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0542|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để nhà mẹ >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở ngăn kéo thứ hai >> cuc sac dau mat tieu|PLACE_QUERY item=dây sạc điện thoại
+20-0543|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở tủ đầu giường >> mk để đồ j ở hộp xanh trên nóc tủ|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0544|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|máy khoan để cốp xe >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở cốp xe >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở tủ đầu giường >> tim giup cai minh moi cat|PLACE_QUERY item=latest
+20-0545|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở gầm cầu thang >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0546|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để tủ đầu giường >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở gầm cầu thang >> còn cái kia|PLACE_QUERY item=other
+20-0547|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở nhà mẹ >> hôm bữa cất cái gì ở nhà mẹ vậy|PLACE_LIST place=nhà mẹ
+20-0548|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở két sắt >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở nhà mẹ >> không thấy ở đó|ASK reason=not_found
+20-0549|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để tủ đầu giường >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở cốp xe >> không thấy ở đó nhá >> à thấy rồi, ở cốp xe nhá|PLACE_MOVE place=cốp xe
+20-0550|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở vali to >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở tủ đầu giường >> để đâu cũng quên|NONE
+20-0551|Dễ nhầm|tự soạn|mở|chuẩn|sạc laptop để ở két sắt >> để mai tính|NONE
+20-0552|Dễ nhầm|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở két sắt >> mua sổ đỏ 200 nghìn|EXPENSE_ADD amount=200000
+20-0553|Dễ nhầm|tự soạn|mở|chuẩn|sổ đỏ để ở vali to >> Hùng ở đâu|NOTE_QUERY
+20-0554|Dễ nhầm|tự soạn|mở|chuẩn|chìa khóa dự phòng để ở két sắt >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0555|Dễ nhầm|tự soạn|mở|thêm từ đệm|thẻ bảo hiểm để ở hộp xanh trên nóc tủ >> bot ơi để Yến lo|NONE
+20-0556|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|thẻ bảo hiểm để ở tủ đầu giường >> mai 15h nhắc mang thẻ bảo hiểm nhé|REMINDER_ADD date=2026-12-17 time=15:00
+20-0557|Dễ nhầm|tự soạn|mở|thêm từ đệm|ví cũ để ở ngăn kéo thứ hai >> này cất cánh lúc 7h|ASK
+20-0558|Dễ nhầm|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở tủ đầu giường >> để dành được 500k|ASK
+20-0559|Dễ nhầm|tự soạn|mở|chuẩn|giấy khai sinh để ở hộp xanh trên nóc tủ >> nhà mẹ xa lắm|NONE
+20-0560|Cất đồ|tự soạn|cất riêng|không dấu|giấy khai sinh để ở két sắt >> giay khai sinh o dau|PLACE_QUERY item=giấy khai sinh
+20-0561|Cất đồ|tự soạn|mở|không dấu|giấy khai sinh để ở nhà mẹ >> gio chuyen sang cop xe roi|PLACE_MOVE item=giấy khai sinh place=cốp xe
+20-0562|Cất đồ|tự soạn|mở|chuẩn|máy khoan để ở tủ đầu giường >> máy khoan giờ để ở hộp xanh trên nóc tủ|PLACE_MOVE item=máy khoan place=hộp xanh trên nóc tủ
+20-0563|Cất đồ|tự soạn|mở|chuẩn|giấy khai sinh để ở ngăn kéo thứ hai >> hộ chiếu cũng để đó|PLACE_ADD item=hộ chiếu place=ngăn kéo thứ hai
+20-0564|Cất đồ|tự soạn|mở|chuẩn|ví cũ để ở hộp xanh trên nóc tủ >> cho Quân mượn rồi|PLACE_SET item=ví cũ holder=Quân
+20-0565|Cất đồ|tự soạn|mở|viết tắt|vừa bỏ máy khoan vào vali to >> cho Lan mượn r >> nó trả lại rồi|PLACE_SET item=máy khoan holder=none
+20-0566|Cất đồ|tự soạn|mở|thêm từ đệm|vừa bỏ sổ đỏ vào gầm cầu thang >> ví cũ thì ở tủ đầu giường nhe|PLACE_ADD item=ví cũ place=tủ đầu giường
+20-0567|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ máy ảnh vào két sắt >> trong két sắt có những gì|PLACE_LIST place=két sắt
+20-0568|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ kéo cắt vải vào hộp xanh trên nóc tủ >> xóa đi|ASK action=PLACE_REMOVE
+20-0569|Cất đồ|tự soạn|mở|không dấu|vừa bỏ sạc laptop vào kệ bếp >> nham, hop xanh tren noc tu moi dung|PLACE_MOVE item=sạc laptop place=hộp xanh trên nóc tủ
+20-0570|Cất đồ|tự soạn|cất riêng|không dấu|vừa bỏ hộ chiếu vào kệ bếp >> nam ben trai ay|PLACE_SET item=hộ chiếu note=bên trái
+20-0571|Cất đồ|tự soạn|mở|thêm từ đệm|vừa bỏ hộ chiếu vào cốp xe >> này trước đây để ở đâu|PLACE_HISTORY item=hộ chiếu
+20-0572|Cất đồ|tự soạn|mở|thêm từ đệm|vừa bỏ đồ Noel vào gầm cầu thang >> giờ chuyển sang vali to rồi >> ê đồ Noel ở đâu nhỉ|PLACE_QUERY item=đồ Noel
+20-0573|Cất đồ|tự soạn|mở|không dấu|vừa bỏ máy ảnh vào két sắt >> gio chuyen sang gam cau thang roi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=máy ảnh place=két sắt
+20-0574|Cất đồ|tự soạn|cất riêng|chuẩn|vừa bỏ máy khoan vào kệ bếp >> khóa thông tin này lại|PLACE_LOCK item=máy khoan
+20-0575|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ hộ chiếu vào hộp xanh trên nóc tủ >> mất rồi|ASK item=hộ chiếu
+20-0576|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở balo đen >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở balo đen >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0577|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở két sắt >> máy khoan để nhà mẹ >> dây sạc điện thoại ở két sắt >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0578|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở balo đen >> chìa khóa xe ở vali to >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở vali to >> máy khoan để balo đen >> dây sạc điện thoại ở vali to >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0579|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0580|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở cốp xe >> máy khoan để két sắt >> dây sạc điện thoại ở cốp xe >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0581|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở vali to >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở vali to >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở vali to >> cuc sac dau mat tieu|PLACE_QUERY item=dây sạc điện thoại
+20-0582|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở vali to >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở vali to >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở vali to >> này mình để đồ gì ở tủ đầu giường|PLACE_LIST place=tủ đầu giường
+20-0583|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở két sắt >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở két sắt >> tìm giúp cái mk mới cất|PLACE_QUERY item=latest
+20-0584|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở balo đen >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để balo đen >> dây sạc điện thoại ở gầm cầu thang >> liet ke het do da cat|PLACE_LIST
+20-0585|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở tủ đầu giường >> còn cái kia|PLACE_QUERY item=other
+20-0586|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|hộ chiếu để ở kệ bếp >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để kệ bếp >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hôm bữa cất cái j ở hộp xanh trên nóc tủ vậy|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0587|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở cốp xe >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở cốp xe >> không thấy ở đó|ASK reason=not_found
+20-0588|Hỏi bằng từ khác|tự soạn|mở|viết tắt|hộ chiếu để ở cốp xe >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để cốp xe >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> không thấy ở đó >> à thấy r, ở hộp xanh trên nóc tủ|PLACE_MOVE place=hộp xanh trên nóc tủ
+20-0589|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để kệ bếp >> dây sạc điện thoại ở tủ đầu giường >> để đâu cũng quên|NONE
+20-0590|Dễ nhầm|tự soạn|mở|chuẩn|mình cất kéo cắt vải trong ngăn kéo thứ hai >> để mai tính|NONE
+20-0591|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sổ đỏ trong hộp xanh trên nóc tủ >> mua máy ảnh 500k|EXPENSE_ADD amount=500000
+20-0592|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sạc laptop trong cốp xe >> Phong ở đâu|NOTE_QUERY
+20-0593|Dễ nhầm|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong tủ đầu giường >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0594|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sạc laptop trong gầm cầu thang >> để Tuấn lo|NONE
+20-0595|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình cất sạc laptop trong tủ đầu giường >> mai 10 giờ kém 15 nhắc mang sạc laptop nha|REMINDER_ADD date=2026-12-17 time=09:45
+20-0596|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy ảnh trong balo đen >> cất cánh lúc 8h tối|ASK
+20-0597|Dễ nhầm|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong vali to >> để dành được 60 nghìn|ASK
+20-0598|Dễ nhầm|tự soạn|mở|không dấu|mình cất ví cũ trong ngăn kéo thứ hai >> nha me xa lam|NONE
+20-0599|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất hộ chiếu trong balo đen nhé >> hộ chiếu ở đâu|PLACE_QUERY item=hộ chiếu
+20-0600|Cất đồ|tự soạn|mở|không dấu|mình cất sổ đỏ trong nhà mẹ nhé >> gio chuyen sang hop xanh tren noc tu roi|PLACE_MOVE item=sổ đỏ place=hộp xanh trên nóc tủ
+20-0601|Cất đồ|tự soạn|mở|không dấu|mình cất sổ đỏ trong ngăn kéo thứ hai nhé >> so do gio de o vali to|PLACE_MOVE item=sổ đỏ place=vali to
+20-0602|Cất đồ|tự soạn|mở|chuẩn|mình cất máy ảnh trong kệ bếp nhé >> thẻ bảo hiểm cũng để đó|PLACE_ADD item=thẻ bảo hiểm place=kệ bếp
+20-0603|Cất đồ|tự soạn|mở|chuẩn|mình cất sạc laptop trong balo đen nhé >> cho Ngọc mượn rồi|PLACE_SET item=sạc laptop holder=Ngọc
+20-0604|Cất đồ|tự soạn|mở|không dấu|máy ảnh để ở hộp xanh trên nóc tủ >> cho Thao muon roi >> no tra lai roi|PLACE_SET item=máy ảnh holder=none
+20-0605|Cất đồ|tự soạn|mở|không dấu|ví cũ để ở kệ bếp >> sac laptop thi o nha me|PLACE_ADD item=sạc laptop place=nhà mẹ
+20-0606|Cất đồ|tự soạn|mở|chuẩn|máy ảnh để ở vali to >> trong vali to có những gì|PLACE_LIST place=vali to
+20-0607|Cất đồ|tự soạn|mở|chuẩn|sạc laptop để ở balo đen >> xóa đi|ASK action=PLACE_REMOVE
+20-0608|Cất đồ|tự soạn|mở|không dấu|máy ảnh để ở ngăn kéo thứ hai >> nham, ket sat moi dung|PLACE_MOVE item=máy ảnh place=két sắt
+20-0609|Cất đồ|tự soạn|cất riêng|chuẩn|giấy khai sinh để ở balo đen >> nằm bên trái ấy|PLACE_SET item=giấy khai sinh note=bên trái
+20-0610|Cất đồ|tự soạn|mở|chuẩn|ví cũ để ở kệ bếp >> trước đây để ở đâu|PLACE_HISTORY item=ví cũ
+20-0611|Cất đồ|tự soạn|mở|không dấu|máy ảnh để ở balo đen >> gio chuyen sang hop xanh tren noc tu roi >> may anh o dau nhi|PLACE_QUERY item=máy ảnh
+20-0612|Cất đồ|tự soạn|mở|chuẩn|máy ảnh để ở tủ đầu giường >> giờ chuyển sang hộp xanh trên nóc tủ rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=máy ảnh place=tủ đầu giường
+20-0613|Cất đồ|tự soạn|cất riêng|thêm từ đệm|đồ Noel để ở kệ bếp >> khóa thông tin này lại nhá|PLACE_LOCK item=đồ Noel
+20-0614|Cất đồ|tự soạn|mở|thêm từ đệm|sổ đỏ để ở két sắt >> à mất rồi|ASK item=sổ đỏ
+20-0615|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở gầm cầu thang >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0616|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để kệ bếp >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở hộp xanh trên nóc tủ >> ừm chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0617|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0618|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để cốp xe >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở cốp xe >> chìa khóa xe ở gầm cầu thang >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0619|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở vali to >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở vali to >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở vali to >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0620|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở balo đen >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở balo đen >> à cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0621|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở hộp xanh trên nóc tủ >> mình để đồ gì ở ngăn kéo thứ hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0622|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở tủ đầu giường >> bot ơi tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0623|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> à liệt kê hết đồ đã cất|PLACE_LIST
+20-0624|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở cốp xe >> máy khoan để kệ bếp >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở cốp xe >> còn cái kia|PLACE_QUERY item=other
+20-0625|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để vali to >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở vali to >> chìa khóa xe ở hộp xanh trên nóc tủ >> hôm bữa cất cái gì ở hộp xanh trên nóc tủ vậy|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0626|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> máy khoan để vali to >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> không thấy ở đó|ASK reason=not_found
+20-0627|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để kệ bếp >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở gầm cầu thang >> không thấy ở đó nhé >> à thấy r, ở gầm cầu thang|PLACE_MOVE place=gầm cầu thang
+20-0628|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để nhà mẹ >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở hộp xanh trên nóc tủ >> để đâu cũng quên|NONE
+20-0629|Dễ nhầm|tự soạn|mở|không dấu|chìa khóa dự phòng để ở gầm cầu thang >> de mai tinh|NONE
+20-0630|Dễ nhầm|tự soạn|mở|chuẩn|hộ chiếu để ở két sắt >> mua sổ đỏ 450k|EXPENSE_ADD amount=450000
+20-0631|Dễ nhầm|tự soạn|mở|chuẩn|đồ Noel để ở kệ bếp >> Phong ở đâu|NOTE_QUERY
+20-0632|Dễ nhầm|tự soạn|mở|chuẩn|ví cũ để ở hộp xanh trên nóc tủ >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0633|Dễ nhầm|tự soạn|mở|chuẩn|hộ chiếu để ở gầm cầu thang >> để Nam lo|NONE
+20-0634|Dễ nhầm|tự soạn|cất riêng|chuẩn|hộ chiếu để ở vali to >> mai 9h30 nhắc mang hộ chiếu|REMINDER_ADD date=2026-12-17 time=09:30
+20-0635|Dễ nhầm|tự soạn|mở|chuẩn|sạc laptop để ở vali to >> cất cánh lúc 10 giờ kém 15|ASK
+20-0636|Dễ nhầm|tự soạn|mở|chuẩn|sổ đỏ để ở gầm cầu thang >> để dành được 35k|ASK
+20-0637|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở balo đen >> nhà mẹ xa lắm|NONE
+20-0638|Cất đồ|tự soạn|cất riêng|không dấu|nhớ giúp máy ảnh ở két sắt >> may anh o dau|PLACE_QUERY item=máy ảnh
+20-0639|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy ảnh ở nhà mẹ >> giờ chuyển sang gầm cầu thang rồi|PLACE_MOVE item=máy ảnh place=gầm cầu thang
+20-0640|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy ảnh ở gầm cầu thang >> máy ảnh giờ để ở balo đen|PLACE_MOVE item=máy ảnh place=balo đen
+20-0641|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp đồ Noel ở kệ bếp >> kéo cắt vải cũng để đó|PLACE_ADD item=kéo cắt vải place=kệ bếp
+20-0642|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp ví cũ ở hộp xanh trên nóc tủ >> cho Vy mượn rồi|PLACE_SET item=ví cũ holder=Vy
+20-0643|Cất đồ|tự soạn|mở|chuẩn|mình cất máy khoan trong nhà mẹ nhé >> cho Ngọc mượn rồi >> nó trả lại rồi|PLACE_SET item=máy khoan holder=none
+20-0644|Cất đồ|tự soạn|mở|không dấu|mình cất kéo cắt vải trong balo đen nhé >> the bao hiem thi o ke bep|PLACE_ADD item=thẻ bảo hiểm place=kệ bếp
+20-0645|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất máy khoan trong hộp xanh trên nóc tủ nhé >> ê trong hộp xanh trên nóc tủ có những gì|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0646|Cất đồ|tự soạn|mở|chuẩn|mình cất ví cũ trong gầm cầu thang nhé >> xóa đi|ASK action=PLACE_REMOVE
+20-0647|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất ví cũ trong balo đen nhé >> nhầm, vali to mới đúng nhá|PLACE_MOVE item=ví cũ place=vali to
+20-0648|Cất đồ|tự soạn|cất riêng|không dấu|mình cất sạc laptop trong gầm cầu thang nhé >> nam ben trai ay|PLACE_SET item=sạc laptop note=bên trái
+20-0649|Cất đồ|tự soạn|mở|không dấu|mình cất chìa khóa dự phòng trong vali to nhé >> truoc day de o dau|PLACE_HISTORY item=chìa khóa dự phòng
+20-0650|Cất đồ|tự soạn|mở|không dấu|mình cất máy khoan trong balo đen nhé >> gio chuyen sang vali to roi >> may khoan o dau nhi|PLACE_QUERY item=máy khoan
+20-0651|Cất đồ|tự soạn|mở|viết tắt|mình cất máy ảnh trong vali to nhé >> giờ chuyển sang tủ đầu giường r >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=máy ảnh place=vali to
+20-0652|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất máy ảnh trong kệ bếp nhé >> khóa thông tin này lại|PLACE_LOCK item=máy ảnh
+20-0653|Cất đồ|tự soạn|mở|chuẩn|mình cất hộ chiếu trong vali to nhé >> mất rồi|ASK item=hộ chiếu
+20-0654|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở cốp xe >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0655|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở két sắt >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0656|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở vali to >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở gầm cầu thang >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0657|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0658|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở két sắt >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở nhà mẹ >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0659|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để kệ bếp >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở tủ đầu giường >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0660|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để kệ bếp >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở ngăn kéo thứ hai >> mình để đồ gì ở kệ bếp|PLACE_LIST place=kệ bếp
+20-0661|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để cốp xe >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở cốp xe >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở ngăn kéo thứ hai >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0662|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở balo đen >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0663|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở vali to >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở vali to >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở vali to >> còn cái kia|PLACE_QUERY item=other
+20-0664|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở két sắt >> hôm bữa cất cái gì ở két sắt vậy|PLACE_LIST place=két sắt
+20-0665|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở tủ đầu giường >> không thấy ở đó|ASK reason=not_found
+20-0666|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để cốp xe >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở cốp xe >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở ngăn kéo thứ hai >> khong thay o do >> à thấy rồi, ở ngăn kéo thứ hai|PLACE_MOVE place=ngăn kéo thứ hai
+20-0667|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở két sắt >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> để đâu cũng quên|NONE
+20-0668|Dễ nhầm|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong kệ bếp >> để mai tính|NONE
+20-0669|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất giấy khai sinh trong két sắt >> mua kéo cắt vải 60 nghìn nhé|EXPENSE_ADD amount=60000
+20-0670|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất sổ đỏ trong kệ bếp >> ừm Vy ở đâu|NOTE_QUERY
+20-0671|Dễ nhầm|tự soạn|mở|không dấu|mình cất máy khoan trong kệ bếp >> quan do o dau nhi|NOTE_QUERY
+20-0672|Dễ nhầm|tự soạn|mở|chuẩn|mình cất kéo cắt vải trong vali to >> để Nam lo|NONE
+20-0673|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất thẻ bảo hiểm trong tủ đầu giường >> mai 9h30 nhắc mang thẻ bảo hiểm|REMINDER_ADD date=2026-12-17 time=09:30
+20-0674|Dễ nhầm|tự soạn|mở|chuẩn|mình cất hộ chiếu trong balo đen >> cất cánh lúc 11h trưa|ASK
+20-0675|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sổ đỏ trong gầm cầu thang >> để dành được 120k|ASK
+20-0676|Dễ nhầm|tự soạn|mở|chuẩn|mình cất kéo cắt vải trong két sắt >> nhà mẹ xa lắm|NONE
+20-0677|Cất đồ|tự soạn|cất riêng|chuẩn|máy khoan đang ở cốp xe >> máy khoan ở đâu|PLACE_QUERY item=máy khoan
+20-0678|Cất đồ|tự soạn|mở|chuẩn|máy khoan đang ở vali to >> giờ chuyển sang gầm cầu thang rồi|PLACE_MOVE item=máy khoan place=gầm cầu thang
+20-0679|Cất đồ|tự soạn|mở|không dấu|máy ảnh đang ở nhà mẹ >> may anh gio de o gam cau thang|PLACE_MOVE item=máy ảnh place=gầm cầu thang
+20-0680|Cất đồ|tự soạn|mở|không dấu|máy ảnh đang ở ngăn kéo thứ hai >> may khoan cung de do|PLACE_ADD item=máy khoan place=ngăn kéo thứ hai
+20-0681|Cất đồ|tự soạn|mở|thêm từ đệm|máy khoan đang ở gầm cầu thang >> bot ơi cho Yến mượn rồi|PLACE_SET item=máy khoan holder=Yến
+20-0682|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp giấy khai sinh ở két sắt >> cho Hạnh mượn rồi >> ê nó trả lại rồi|PLACE_SET item=giấy khai sinh holder=none
+20-0683|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp hộ chiếu ở hộp xanh trên nóc tủ >> sạc laptop thì ở ngăn kéo thứ hai|PLACE_ADD item=sạc laptop place=ngăn kéo thứ hai
+20-0684|Cất đồ|tự soạn|mở|viết tắt|nhớ giúp sạc laptop ở cốp xe >> trong cốp xe có nhg j|PLACE_LIST place=cốp xe
+20-0685|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy khoan ở balo đen >> xóa đi|ASK action=PLACE_REMOVE
+20-0686|Cất đồ|tự soạn|mở|không dấu|nhớ giúp bằng đại học ở hộp xanh trên nóc tủ >> nham, cop xe moi dung|PLACE_MOVE item=bằng đại học place=cốp xe
+20-0687|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp bằng đại học ở nhà mẹ >> nằm bên trái ấy|PLACE_SET item=bằng đại học note=bên trái
+20-0688|Cất đồ|tự soạn|mở|không dấu|nhớ giúp giấy khai sinh ở kệ bếp >> truoc day de o dau|PLACE_HISTORY item=giấy khai sinh
+20-0689|Cất đồ|tự soạn|mở|viết tắt|nhớ giúp chìa khóa dự phòng ở hộp xanh trên nóc tủ >> giờ chuyển sang kệ bếp r >> à chìa khóa dự phòng ở đâu nhỉ|PLACE_QUERY item=chìa khóa dự phòng
+20-0690|Cất đồ|tự soạn|mở|không dấu|nhớ giúp sổ đỏ ở vali to >> gio chuyen sang ngan keo thu hai roi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=sổ đỏ place=vali to
+20-0691|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp đồ Noel ở nhà mẹ >> khóa thông tin này lại|PLACE_LOCK item=đồ Noel
+20-0692|Cất đồ|tự soạn|mở|viết tắt|nhớ giúp sổ đỏ ở két sắt >> mất r|ASK item=sổ đỏ
+20-0693|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|hộ chiếu để ở vali to >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở balo đen >> máy khoan để vali to >> dây sạc điện thoại ở balo đen >> ê passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0694|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở balo đen >> máy khoan để kệ bếp >> dây sạc điện thoại ở balo đen >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0695|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở kệ bếp >> máy khoan để nhà mẹ >> dây sạc điện thoại ở kệ bếp >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0696|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở gầm cầu thang >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0697|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở kệ bếp >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở kệ bếp >> cai khoan tuong cat dau nhi|PLACE_QUERY item=máy khoan
+20-0698|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở vali to >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở vali to >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở vali to >> bot ơi cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0699|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở vali to >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở vali to >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở vali to >> mk để đồ j ở hộp xanh trên nóc tủ|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0700|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở kệ bếp >> máy khoan để nhà mẹ >> dây sạc điện thoại ở kệ bếp >> tim giup cai minh moi cat|PLACE_QUERY item=latest
+20-0701|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở két sắt >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở két sắt >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0702|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> máy khoan để vali to >> dây sạc điện thoại ở két sắt >> còn cái kia|PLACE_QUERY item=other
+20-0703|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|hộ chiếu để ở vali to >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để vali to >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hom bua cat cai gi o hop xanh tren noc tu vay|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0704|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> không thấy ở đó|ASK reason=not_found
+20-0705|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở cốp xe >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở cốp xe >> không thấy ở đó >> a thay roi, o cop xe|PLACE_MOVE place=cốp xe
+20-0706|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở balo đen >> chìa khóa xe ở vali to >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở vali to >> máy khoan để balo đen >> dây sạc điện thoại ở vali to >> để đâu cũng quên|NONE
+20-0707|Dễ nhầm|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở nhà mẹ >> để mai tính|NONE
+20-0708|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở hộp xanh trên nóc tủ >> mua sổ đỏ 1tr2|EXPENSE_ADD amount=1200000
+20-0709|Dễ nhầm|tự soạn|mở|không dấu|ví cũ để ở gầm cầu thang >> Dung o dau|NOTE_QUERY
+20-0710|Dễ nhầm|tự soạn|mở|không dấu|sổ đỏ để ở két sắt >> quan do o dau nhi|NOTE_QUERY
+20-0711|Dễ nhầm|tự soạn|mở|chuẩn|giấy khai sinh để ở kệ bếp >> để Sơn lo|NONE
+20-0712|Dễ nhầm|tự soạn|cất riêng|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> mai 11h trưa nhắc mang hộ chiếu|REMINDER_ADD date=2026-12-17 time=11:00
+20-0713|Dễ nhầm|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> cất cánh lúc 7h|ASK
+20-0714|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở két sắt >> để dành được 200 nghìn|ASK
+20-0715|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sạc laptop trong cốp xe >> nhà mẹ xa lắm|NONE
+20-0716|Cất đồ|tự soạn|cất riêng|không dấu|bằng đại học để ở gầm cầu thang >> bang dai hoc o dau|PLACE_QUERY item=bằng đại học
+20-0717|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ ví cũ vào nhà mẹ >> giờ chuyển sang ngăn kéo thứ hai rồi|PLACE_MOVE item=ví cũ place=ngăn kéo thứ hai
+20-0718|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ sạc laptop vào tủ đầu giường >> sạc laptop giờ để ở ngăn kéo thứ hai|PLACE_MOVE item=sạc laptop place=ngăn kéo thứ hai
+20-0719|Cất đồ|tự soạn|mở|thêm từ đệm|vừa bỏ sạc laptop vào két sắt >> ờ giấy khai sinh cũng để đó|PLACE_ADD item=giấy khai sinh place=két sắt
+20-0720|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ bằng đại học vào vali to >> cho Dũng mượn rồi|PLACE_SET item=bằng đại học holder=Dũng
+20-0721|Cất đồ|tự soạn|mở|không dấu|đồ Noel đang ở nhà mẹ >> cho Hoa mượn rồi >> no tra lai roi|PLACE_SET item=đồ Noel holder=none
+20-0722|Cất đồ|tự soạn|mở|chuẩn|giấy khai sinh đang ở tủ đầu giường >> sạc laptop thì ở vali to|PLACE_ADD item=sạc laptop place=vali to
+20-0723|Cất đồ|tự soạn|mở|viết tắt|chìa khóa dự phòng đang ở balo đen >> trong balo đen có nhg j|PLACE_LIST place=balo đen
+20-0724|Cất đồ|tự soạn|mở|thêm từ đệm|hộ chiếu đang ở ngăn kéo thứ hai >> bot ơi xóa đi|ASK action=PLACE_REMOVE
+20-0725|Cất đồ|tự soạn|mở|chuẩn|ví cũ đang ở balo đen >> nhầm, ngăn kéo thứ hai mới đúng|PLACE_MOVE item=ví cũ place=ngăn kéo thứ hai
+20-0726|Cất đồ|tự soạn|cất riêng|chuẩn|giấy khai sinh đang ở kệ bếp >> nằm bên trái ấy|PLACE_SET item=giấy khai sinh note=bên trái
+20-0727|Cất đồ|tự soạn|mở|chuẩn|chìa khóa dự phòng đang ở hộp xanh trên nóc tủ >> trước đây để ở đâu|PLACE_HISTORY item=chìa khóa dự phòng
+20-0728|Cất đồ|tự soạn|mở|không dấu|ví cũ đang ở nhà mẹ >> gio chuyen sang gam cau thang roi >> vi cu o dau nhi|PLACE_QUERY item=ví cũ
+20-0729|Cất đồ|tự soạn|mở|không dấu|bằng đại học đang ở balo đen >> gio chuyen sang ngan keo thu hai roi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=bằng đại học place=balo đen
+20-0730|Cất đồ|tự soạn|cất riêng|không dấu|chìa khóa dự phòng đang ở kệ bếp >> khoa thong tin nay lai|PLACE_LOCK item=chìa khóa dự phòng
+20-0731|Cất đồ|tự soạn|mở|chuẩn|bằng đại học đang ở balo đen >> mất rồi|ASK item=bằng đại học
+20-0732|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở cốp xe >> máy khoan để vali to >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở vali to >> chìa khóa xe ở cốp xe >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0733|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở vali to >> máy khoan để kệ bếp >> dây sạc điện thoại ở vali to >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở vali to >> chia xe de dau ta|PLACE_QUERY item=chìa khóa xe
+20-0734|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để vali to >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở vali to >> chìa khóa xe ở hộp xanh trên nóc tủ >> này giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0735|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở vali to >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở vali to >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở vali to >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0736|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở cốp xe >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở cốp xe >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0737|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở balo đen >> máy khoan để kệ bếp >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở balo đen >> cuc sac dau mat tieu|PLACE_QUERY item=dây sạc điện thoại
+20-0738|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để balo đen >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở balo đen >> chìa khóa xe ở hộp xanh trên nóc tủ >> minh de do gi o balo den|PLACE_LIST place=balo đen
+20-0739|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở vali to >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở balo đen >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0740|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở nhà mẹ >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở nhà mẹ >> liet ke het do da cat|PLACE_LIST
+20-0741|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở tủ đầu giường >> còn cái kia|PLACE_QUERY item=other
+20-0742|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> hom bua cat cai gi o gam cau thang vay|PLACE_LIST place=gầm cầu thang
+20-0743|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để balo đen >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở balo đen >> chìa khóa xe ở hộp xanh trên nóc tủ >> không thấy ở đó|ASK reason=not_found
+20-0744|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở hộp xanh trên nóc tủ >> không thấy ở đó >> à thấy rồi, ở hộp xanh trên nóc tủ nhá|PLACE_MOVE place=hộp xanh trên nóc tủ
+20-0745|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để kệ bếp >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở hộp xanh trên nóc tủ >> để đâu cũng quên|NONE
+20-0746|Dễ nhầm|tự soạn|mở|chuẩn|mình cất giấy khai sinh trong gầm cầu thang >> để mai tính|NONE
+20-0747|Dễ nhầm|tự soạn|mở|không dấu|mình cất sổ đỏ trong hộp xanh trên nóc tủ >> mua vi cu 50k|EXPENSE_ADD amount=50000
+20-0748|Dễ nhầm|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong vali to >> Phong ở đâu|NOTE_QUERY
+20-0749|Dễ nhầm|tự soạn|mở|chuẩn|mình cất chìa khóa dự phòng trong két sắt >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0750|Dễ nhầm|tự soạn|mở|chuẩn|mình cất hộ chiếu trong cốp xe >> để Linh lo|NONE
+20-0751|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|mình cất sạc laptop trong ngăn kéo thứ hai >> mai 6 rưỡi sáng nhắc mang sạc laptop nghen|REMINDER_ADD date=2026-12-17 time=06:30
+20-0752|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất máy ảnh trong tủ đầu giường >> à cất cánh lúc 8h tối|ASK
+20-0753|Dễ nhầm|tự soạn|mở|chuẩn|mình cất chìa khóa dự phòng trong tủ đầu giường >> để dành được 250.000đ|ASK
+20-0754|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong kệ bếp >> nhà mẹ xa lắm|NONE
+20-0755|Cất đồ|tự soạn|cất riêng|chuẩn|sạc laptop để ở balo đen >> sạc laptop ở đâu|PLACE_QUERY item=sạc laptop
+20-0756|Cất đồ|tự soạn|mở|thêm từ đệm|kéo cắt vải để ở ngăn kéo thứ hai >> bot ơi giờ chuyển sang tủ đầu giường rồi|PLACE_MOVE item=kéo cắt vải place=tủ đầu giường
+20-0757|Cất đồ|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở balo đen >> thẻ bảo hiểm giờ để ở kệ bếp|PLACE_MOVE item=thẻ bảo hiểm place=kệ bếp
+20-0758|Cất đồ|tự soạn|mở|thêm từ đệm|chìa khóa dự phòng để ở ngăn kéo thứ hai >> đồ Noel cũng để đó nhe|PLACE_ADD item=đồ Noel place=ngăn kéo thứ hai
+20-0759|Cất đồ|tự soạn|mở|chuẩn|giấy khai sinh để ở gầm cầu thang >> cho Khoa mượn rồi|PLACE_SET item=giấy khai sinh holder=Khoa
+20-0760|Cất đồ|tự soạn|mở|thêm từ đệm|vừa bỏ sạc laptop vào kệ bếp >> cho Yến mượn rồi >> ờ nó trả lại rồi|PLACE_SET item=sạc laptop holder=none
+20-0761|Cất đồ|tự soạn|mở|không dấu|vừa bỏ ví cũ vào hộp xanh trên nóc tủ >> chia khoa du phong thi o gam cau thang|PLACE_ADD item=chìa khóa dự phòng place=gầm cầu thang
+20-0762|Cất đồ|tự soạn|mở|không dấu|vừa bỏ sổ đỏ vào cốp xe >> trong cop xe co nhung gi|PLACE_LIST place=cốp xe
+20-0763|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ kéo cắt vải vào balo đen >> xóa đi|ASK action=PLACE_REMOVE
+20-0764|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ bằng đại học vào gầm cầu thang >> nhầm, kệ bếp mới đúng|PLACE_MOVE item=bằng đại học place=kệ bếp
+20-0765|Cất đồ|tự soạn|cất riêng|thêm từ đệm|vừa bỏ chìa khóa dự phòng vào gầm cầu thang >> ờ nằm bên trái ấy|PLACE_SET item=chìa khóa dự phòng note=bên trái
+20-0766|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ bằng đại học vào ngăn kéo thứ hai >> trước đây để ở đâu|PLACE_HISTORY item=bằng đại học
+20-0767|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ chìa khóa dự phòng vào cốp xe >> giờ chuyển sang vali to rồi >> chìa khóa dự phòng ở đâu nhỉ|PLACE_QUERY item=chìa khóa dự phòng
+20-0768|Cất đồ|tự soạn|mở|không dấu|vừa bỏ thẻ bảo hiểm vào nhà mẹ >> gio chuyen sang gam cau thang roi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=thẻ bảo hiểm place=nhà mẹ
+20-0769|Cất đồ|tự soạn|cất riêng|chuẩn|vừa bỏ sạc laptop vào gầm cầu thang >> khóa thông tin này lại|PLACE_LOCK item=sạc laptop
+20-0770|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ chìa khóa dự phòng vào nhà mẹ >> mất rồi|ASK item=chìa khóa dự phòng
+20-0771|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở kệ bếp >> passport cua minh dau roi|PLACE_QUERY item=hộ chiếu
+20-0772|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> chia xe de dau ta|PLACE_QUERY item=chìa khóa xe
+20-0773|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để cốp xe >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở cốp xe >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở balo đen >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0774|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở cốp xe >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0775|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để cốp xe >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở cốp xe >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở balo đen >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0776|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0777|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở gầm cầu thang >> mình để đồ gì ở hộp xanh trên nóc tủ|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0778|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|máy khoan để vali to >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở vali to >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở gầm cầu thang >> bot ơi tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0779|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở két sắt >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0780|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để két sắt >> dây sạc điện thoại ở vali to >> hộ chiếu để ở két sắt >> chìa khóa xe ở vali to >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở vali to >> còn cái kia|PLACE_QUERY item=other
+20-0781|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để kệ bếp >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở ngăn kéo thứ hai >> hôm bữa cất cái gì ở ngăn kéo thứ hai vậy|PLACE_LIST place=ngăn kéo thứ hai
+20-0782|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để vali to >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở vali to >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> bot ơi không thấy ở đó|ASK reason=not_found
+20-0783|Hỏi bằng từ khác|tự soạn|mở|viết tắt|máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> ko thấy ở đó >> à thấy rồi, ở kệ bếp nha|PLACE_MOVE place=kệ bếp
+20-0784|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để cốp xe >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở cốp xe >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> ờ để đâu cũng quên|NONE
+20-0785|Dễ nhầm|tự soạn|mở|thêm từ đệm|sổ đỏ để ở gầm cầu thang >> ờ để mai tính|NONE
+20-0786|Dễ nhầm|tự soạn|mở|thêm từ đệm|đồ Noel để ở kệ bếp >> mua kéo cắt vải 75 ngàn nhe|EXPENSE_ADD amount=75000
+20-0787|Dễ nhầm|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở ngăn kéo thứ hai >> Mai ở đâu|NOTE_QUERY
+20-0788|Dễ nhầm|tự soạn|mở|chuẩn|sổ đỏ để ở nhà mẹ >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0789|Dễ nhầm|tự soạn|mở|chuẩn|bằng đại học để ở hộp xanh trên nóc tủ >> để Dũng lo|NONE
+20-0790|Dễ nhầm|tự soạn|cất riêng|không dấu|sổ đỏ để ở kệ bếp >> mai 8h sang nhac mang so do|REMINDER_ADD date=2026-12-17 time=08:00
+20-0791|Dễ nhầm|tự soạn|mở|không dấu|sạc laptop để ở cốp xe >> cat canh luc 10 gio kem 15|ASK
+20-0792|Dễ nhầm|tự soạn|mở|chuẩn|đồ Noel để ở balo đen >> để dành được 75 ngàn|ASK
+20-0793|Dễ nhầm|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở vali to >> nhà mẹ xa lắm|NONE
+20-0794|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất thẻ bảo hiểm trong hộp xanh trên nóc tủ nhé >> thẻ bảo hiểm ở đâu|PLACE_QUERY item=thẻ bảo hiểm
+20-0795|Cất đồ|tự soạn|mở|chuẩn|mình cất đồ Noel trong tủ đầu giường nhé >> giờ chuyển sang gầm cầu thang rồi|PLACE_MOVE item=đồ Noel place=gầm cầu thang
+20-0796|Cất đồ|tự soạn|mở|chuẩn|mình cất sổ đỏ trong gầm cầu thang nhé >> sổ đỏ giờ để ở vali to|PLACE_MOVE item=sổ đỏ place=vali to
+20-0797|Cất đồ|tự soạn|mở|chuẩn|mình cất đồ Noel trong vali to nhé >> giấy khai sinh cũng để đó|PLACE_ADD item=giấy khai sinh place=vali to
+20-0798|Cất đồ|tự soạn|mở|không dấu|mình cất bằng đại học trong hộp xanh trên nóc tủ nhé >> cho Nam muon roi|PLACE_SET item=bằng đại học holder=Nam
+20-0799|Cất đồ|tự soạn|mở|viết tắt|sạc laptop để ở kệ bếp >> cho Yến mượn rồi >> nó trả lại r|PLACE_SET item=sạc laptop holder=none
+20-0800|Cất đồ|tự soạn|mở|chuẩn|sạc laptop để ở nhà mẹ >> bằng đại học thì ở vali to|PLACE_ADD item=bằng đại học place=vali to
+20-0801|Cất đồ|tự soạn|mở|viết tắt|ví cũ để ở balo đen >> trong balo đen có nhg j|PLACE_LIST place=balo đen
+20-0802|Cất đồ|tự soạn|mở|chuẩn|sạc laptop để ở hộp xanh trên nóc tủ >> xóa đi|ASK action=PLACE_REMOVE
+20-0803|Cất đồ|tự soạn|mở|chuẩn|chìa khóa dự phòng để ở ngăn kéo thứ hai >> nhầm, balo đen mới đúng|PLACE_MOVE item=chìa khóa dự phòng place=balo đen
+20-0804|Cất đồ|tự soạn|cất riêng|chuẩn|bằng đại học để ở ngăn kéo thứ hai >> nằm bên trái ấy|PLACE_SET item=bằng đại học note=bên trái
+20-0805|Cất đồ|tự soạn|mở|chuẩn|sạc laptop để ở ngăn kéo thứ hai >> trước đây để ở đâu|PLACE_HISTORY item=sạc laptop
+20-0806|Cất đồ|tự soạn|mở|chuẩn|ví cũ để ở vali to >> giờ chuyển sang két sắt rồi >> ví cũ ở đâu nhỉ|PLACE_QUERY item=ví cũ
+20-0807|Cất đồ|tự soạn|mở|thêm từ đệm|bằng đại học để ở két sắt >> bot ơi giờ chuyển sang vali to rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=bằng đại học place=két sắt
+20-0808|Cất đồ|tự soạn|cất riêng|chuẩn|thẻ bảo hiểm để ở kệ bếp >> khóa thông tin này lại|PLACE_LOCK item=thẻ bảo hiểm
+20-0809|Cất đồ|tự soạn|mở|không dấu|sạc laptop để ở gầm cầu thang >> mat roi|ASK item=sạc laptop
+20-0810|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để vali to >> dây sạc điện thoại ở tủ đầu giường >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0811|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở nhà mẹ >> máy khoan để két sắt >> dây sạc điện thoại ở nhà mẹ >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0812|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để kệ bếp >> dây sạc điện thoại ở tủ đầu giường >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0813|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở cốp xe >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở cốp xe >> ê thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0814|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở balo đen >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở két sắt >> máy khoan để balo đen >> dây sạc điện thoại ở két sắt >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0815|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở tủ đầu giường >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0816|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để vali to >> dây sạc điện thoại ở ngăn kéo thứ hai >> mình để đồ gì ở vali to|PLACE_LIST place=vali to
+20-0817|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|hộ chiếu để ở vali to >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở nhà mẹ >> máy khoan để vali to >> dây sạc điện thoại ở nhà mẹ >> ừm tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0818|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở balo đen >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở nhà mẹ >> máy khoan để balo đen >> dây sạc điện thoại ở nhà mẹ >> liet ke het do da cat|PLACE_LIST
+20-0819|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở balo đen >> máy khoan để kệ bếp >> dây sạc điện thoại ở balo đen >> còn cái kia|PLACE_QUERY item=other
+20-0820|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> máy khoan để vali to >> dây sạc điện thoại ở két sắt >> hôm bữa cất cái j ở két sắt vậy|PLACE_LIST place=két sắt
+20-0821|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|hộ chiếu để ở vali to >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở kệ bếp >> máy khoan để vali to >> dây sạc điện thoại ở kệ bếp >> bot ơi không thấy ở đó|ASK reason=not_found
+20-0822|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để nhà mẹ >> dây sạc điện thoại ở tủ đầu giường >> không thấy ở đó >> a thay roi, o tu dau giuong|PLACE_MOVE place=tủ đầu giường
+20-0823|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở két sắt >> máy khoan để cốp xe >> dây sạc điện thoại ở két sắt >> để đâu cũng quên|NONE
+20-0824|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất bằng đại học trong gầm cầu thang >> bot ơi để mai tính|NONE
+20-0825|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong nhà mẹ >> mua giấy khai sinh 180k|EXPENSE_ADD amount=180000
+20-0826|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong nhà mẹ >> Minh ở đâu|NOTE_QUERY
+20-0827|Dễ nhầm|tự soạn|mở|chuẩn|sạc laptop để ở kệ bếp >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0828|Dễ nhầm|tự soạn|mở|chuẩn|mình cất chìa khóa dự phòng trong tủ đầu giường >> để Phong lo|NONE
+20-0829|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất đồ Noel trong kệ bếp >> mai 9h30 nhắc mang đồ Noel|REMINDER_ADD date=2026-12-17 time=09:30
+20-0830|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy khoan trong vali to >> cất cánh lúc 7h|ASK
+20-0831|Dễ nhầm|tự soạn|mở|chuẩn|mình cất ví cũ trong kệ bếp >> để dành được 2 triệu|ASK
+20-0832|Dễ nhầm|tự soạn|mở|không dấu|mình cất giấy khai sinh trong két sắt >> nha me xa lam|NONE
+20-0833|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp hộ chiếu ở hộp xanh trên nóc tủ >> hộ chiếu ở đâu|PLACE_QUERY item=hộ chiếu
+20-0834|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp ví cũ ở balo đen >> này giờ chuyển sang gầm cầu thang rồi|PLACE_MOVE item=ví cũ place=gầm cầu thang
+20-0835|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp ví cũ ở kệ bếp >> ví cũ giờ để ở cốp xe nghen|PLACE_MOVE item=ví cũ place=cốp xe
+20-0836|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp thẻ bảo hiểm ở ngăn kéo thứ hai >> máy ảnh cũng để đó|PLACE_ADD item=máy ảnh place=ngăn kéo thứ hai
+20-0837|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp sạc laptop ở ngăn kéo thứ hai >> ừm cho Nam mượn rồi|PLACE_SET item=sạc laptop holder=Nam
+20-0838|Cất đồ|tự soạn|mở|không dấu|mình cất máy ảnh trong két sắt nhé >> cho Vy mượn rồi >> no tra lai roi|PLACE_SET item=máy ảnh holder=none
+20-0839|Cất đồ|tự soạn|mở|chuẩn|mình cất bằng đại học trong két sắt nhé >> đồ Noel thì ở hộp xanh trên nóc tủ|PLACE_ADD item=đồ Noel place=hộp xanh trên nóc tủ
+20-0840|Cất đồ|tự soạn|mở|không dấu|mình cất chìa khóa dự phòng trong gầm cầu thang nhé >> trong gam cau thang co nhung gi|PLACE_LIST place=gầm cầu thang
+20-0841|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất kéo cắt vải trong ngăn kéo thứ hai nhé >> bot ơi xóa đi|ASK action=PLACE_REMOVE
+20-0842|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất kéo cắt vải trong balo đen nhé >> ờ nhầm, gầm cầu thang mới đúng|PLACE_MOVE item=kéo cắt vải place=gầm cầu thang
+20-0843|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất chìa khóa dự phòng trong vali to nhé >> nằm bên trái ấy|PLACE_SET item=chìa khóa dự phòng note=bên trái
+20-0844|Cất đồ|tự soạn|mở|chuẩn|mình cất máy khoan trong két sắt nhé >> trước đây để ở đâu|PLACE_HISTORY item=máy khoan
+20-0845|Cất đồ|tự soạn|mở|không dấu|mình cất ví cũ trong ngăn kéo thứ hai nhé >> gio chuyen sang balo den roi >> ví cũ ở đâu nhỉ|PLACE_QUERY item=ví cũ
+20-0846|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất bằng đại học trong vali to nhé >> ừm giờ chuyển sang cốp xe rồi >> a dau co, van cho cu|PLACE_MOVE item=bằng đại học place=vali to
+20-0847|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất đồ Noel trong balo đen nhé >> khóa thông tin này lại|PLACE_LOCK item=đồ Noel
+20-0848|Cất đồ|tự soạn|mở|không dấu|mình cất ví cũ trong gầm cầu thang nhé >> mat roi|ASK item=ví cũ
+20-0849|Hỏi bằng từ khác|tự soạn|mở|viết tắt|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở hộp xanh trên nóc tủ >> passport của mk đâu r|PLACE_QUERY item=hộ chiếu
+20-0850|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để nhà mẹ >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở gầm cầu thang >> ê chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0851|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để nhà mẹ >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0852|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở cốp xe >> máy khoan để balo đen >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở balo đen >> chìa khóa xe ở cốp xe >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0853|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để két sắt >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở két sắt >> chìa khóa xe ở hộp xanh trên nóc tủ >> cai khoan tuong cat dau nhi|PLACE_QUERY item=máy khoan
+20-0854|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở hộp xanh trên nóc tủ >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0855|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> mình để đồ gì ở ngăn kéo thứ hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0856|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở vali to >> máy khoan để nhà mẹ >> dây sạc điện thoại ở vali to >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở vali to >> tìm giúp cái mk mới cất|PLACE_QUERY item=latest
+20-0857|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để balo đen >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở balo đen >> chìa khóa xe ở hộp xanh trên nóc tủ >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0858|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở nhà mẹ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở nhà mẹ >> còn cái kia|PLACE_QUERY item=other
+20-0859|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để két sắt >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở két sắt >> chìa khóa xe ở ngăn kéo thứ hai >> hôm bữa cất cái j ở ngăn kéo thứ hai vậy|PLACE_LIST place=ngăn kéo thứ hai
+20-0860|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở balo đen >> máy khoan để cốp xe >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở cốp xe >> chìa khóa xe ở balo đen >> khong thay o do|ASK reason=not_found
+20-0861|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để balo đen >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở balo đen >> chìa khóa xe ở ngăn kéo thứ hai >> khong thay o do >> à thấy r, ở ngăn kéo thứ hai|PLACE_MOVE place=ngăn kéo thứ hai
+20-0862|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để két sắt >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở két sắt >> chìa khóa xe ở tủ đầu giường >> để đâu cũng quên|NONE
+20-0863|Dễ nhầm|tự soạn|mở|chuẩn|sổ đỏ để ở ngăn kéo thứ hai >> để mai tính|NONE
+20-0864|Dễ nhầm|tự soạn|mở|chuẩn|đồ Noel để ở cốp xe >> mua sạc laptop 60 nghìn|EXPENSE_ADD amount=60000
+20-0865|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở hộp xanh trên nóc tủ >> Hùng ở đâu|NOTE_QUERY
+20-0866|Dễ nhầm|tự soạn|mở|chuẩn|kéo cắt vải để ở ngăn kéo thứ hai >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0867|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở tủ đầu giường >> để Lan lo|NONE
+20-0868|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|đồ Noel để ở vali to >> mai 2h chiều nhắc mang đồ Noel nghen|REMINDER_ADD date=2026-12-17 time=14:00
+20-0869|Dễ nhầm|tự soạn|mở|thêm từ đệm|chìa khóa dự phòng để ở hộp xanh trên nóc tủ >> ờ cất cánh lúc 8h sáng|ASK
+20-0870|Dễ nhầm|tự soạn|mở|chuẩn|máy ảnh để ở ngăn kéo thứ hai >> để dành được 1 củ|ASK
+20-0871|Dễ nhầm|tự soạn|mở|thêm từ đệm|sạc laptop để ở gầm cầu thang >> bot ơi nhà mẹ xa lắm|NONE
+20-0872|Cất đồ|tự soạn|cất riêng|chuẩn|bằng đại học đang ở gầm cầu thang >> bằng đại học ở đâu|PLACE_QUERY item=bằng đại học
+20-0873|Cất đồ|tự soạn|mở|chuẩn|sạc laptop đang ở ngăn kéo thứ hai >> giờ chuyển sang tủ đầu giường rồi|PLACE_MOVE item=sạc laptop place=tủ đầu giường
+20-0874|Cất đồ|tự soạn|mở|chuẩn|kéo cắt vải đang ở gầm cầu thang >> kéo cắt vải giờ để ở cốp xe|PLACE_MOVE item=kéo cắt vải place=cốp xe
+20-0875|Cất đồ|tự soạn|mở|chuẩn|bằng đại học đang ở balo đen >> kéo cắt vải cũng để đó|PLACE_ADD item=kéo cắt vải place=balo đen
+20-0876|Cất đồ|tự soạn|mở|viết tắt|hộ chiếu đang ở két sắt >> cho Nam mượn r|PLACE_SET item=hộ chiếu holder=Nam
+20-0877|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy ảnh ở cốp xe >> cho Minh mượn rồi >> nó trả lại rồi|PLACE_SET item=máy ảnh holder=none
+20-0878|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp giấy khai sinh ở vali to >> bằng đại học thì ở kệ bếp|PLACE_ADD item=bằng đại học place=kệ bếp
+20-0879|Cất đồ|tự soạn|mở|không dấu|nhớ giúp hộ chiếu ở gầm cầu thang >> trong gam cau thang co nhung gi|PLACE_LIST place=gầm cầu thang
+20-0880|Cất đồ|tự soạn|mở|không dấu|nhớ giúp máy khoan ở hộp xanh trên nóc tủ >> xoa di|ASK action=PLACE_REMOVE
+20-0881|Cất đồ|tự soạn|mở|không dấu|nhớ giúp máy ảnh ở vali to >> nham, ke bep moi dung|PLACE_MOVE item=máy ảnh place=kệ bếp
+20-0882|Cất đồ|tự soạn|cất riêng|thêm từ đệm|nhớ giúp kéo cắt vải ở ngăn kéo thứ hai >> nằm bên trái ấy nhé|PLACE_SET item=kéo cắt vải note=bên trái
+20-0883|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp bằng đại học ở tủ đầu giường >> trước đây để ở đâu|PLACE_HISTORY item=bằng đại học
+20-0884|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp chìa khóa dự phòng ở gầm cầu thang >> giờ chuyển sang nhà mẹ rồi >> chìa khóa dự phòng ở đâu nhỉ|PLACE_QUERY item=chìa khóa dự phòng
+20-0885|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp kéo cắt vải ở hộp xanh trên nóc tủ >> ờ giờ chuyển sang tủ đầu giường rồi >> a dau co, van cho cu|PLACE_MOVE item=kéo cắt vải place=hộp xanh trên nóc tủ
+20-0886|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp bằng đại học ở balo đen >> khóa thông tin này lại|PLACE_LOCK item=bằng đại học
+20-0887|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp kéo cắt vải ở cốp xe >> mất rồi|ASK item=kéo cắt vải
+20-0888|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để balo đen >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở balo đen >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở gầm cầu thang >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0889|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để kệ bếp >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở nhà mẹ >> chia xe de dau ta|PLACE_QUERY item=chìa khóa xe
+20-0890|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để kệ bếp >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở két sắt >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0891|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để tủ đầu giường >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở cốp xe >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0892|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở vali to >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở vali to >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở vali to >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0893|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để kệ bếp >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở ngăn kéo thứ hai >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0894|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để tủ đầu giường >> dây sạc điện thoại ở vali to >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở vali to >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở vali to >> mình để đồ gì ở tủ đầu giường|PLACE_LIST place=tủ đầu giường
+20-0895|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0896|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để balo đen >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở balo đen >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở gầm cầu thang >> liet ke het do da cat|PLACE_LIST
+20-0897|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để balo đen >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở balo đen >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở cốp xe >> còn cái kia|PLACE_QUERY item=other
+20-0898|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở két sắt >> hôm bữa cất cái gì ở két sắt vậy|PLACE_LIST place=két sắt
+20-0899|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> không thấy ở đó|ASK reason=not_found
+20-0900|Hỏi bằng từ khác|tự soạn|mở|viết tắt|máy khoan để kệ bếp >> dây sạc điện thoại ở balo đen >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở balo đen >> không thấy ở đó >> à thấy r, ở balo đen|PLACE_MOVE place=balo đen
+20-0901|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở vali to >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở cốp xe >> để đâu cũng quên|NONE
+20-0902|Dễ nhầm|tự soạn|mở|chuẩn|mình cất hộ chiếu trong nhà mẹ >> để mai tính|NONE
+20-0903|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất đồ Noel trong balo đen >> ê mua máy khoan 3tr5|EXPENSE_ADD amount=3500000
+20-0904|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy khoan trong vali to >> Hạnh ở đâu|NOTE_QUERY
+20-0905|Dễ nhầm|tự soạn|mở|không dấu|mình cất giấy khai sinh trong balo đen >> quan do o dau nhi|NOTE_QUERY
+20-0906|Dễ nhầm|tự soạn|mở|chuẩn|mình cất bằng đại học trong balo đen >> để Bình lo|NONE
+20-0907|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất bằng đại học trong vali to >> mai 10 giờ kém 15 nhắc mang bằng đại học|REMINDER_ADD date=2026-12-17 time=09:45
+20-0908|Dễ nhầm|tự soạn|mở|chuẩn|mình cất bằng đại học trong kệ bếp >> cất cánh lúc 11h trưa|ASK
+20-0909|Dễ nhầm|tự soạn|mở|không dấu|mình cất hộ chiếu trong nhà mẹ >> de danh duoc 1 cu|ASK
+20-0910|Dễ nhầm|tự soạn|mở|chuẩn|mình cất bằng đại học trong vali to >> nhà mẹ xa lắm|NONE
+20-0911|Cất đồ|tự soạn|cất riêng|không dấu|vừa bỏ đồ Noel vào hộp xanh trên nóc tủ >> do Noel o dau|PLACE_QUERY item=đồ Noel
+20-0912|Cất đồ|tự soạn|mở|viết tắt|vừa bỏ kéo cắt vải vào gầm cầu thang >> giờ chuyển sang vali to r|PLACE_MOVE item=kéo cắt vải place=vali to
+20-0913|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ giấy khai sinh vào ngăn kéo thứ hai >> giấy khai sinh giờ để ở hộp xanh trên nóc tủ|PLACE_MOVE item=giấy khai sinh place=hộp xanh trên nóc tủ
+20-0914|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ đồ Noel vào két sắt >> hộ chiếu cũng để đó|PLACE_ADD item=hộ chiếu place=két sắt
+20-0915|Cất đồ|tự soạn|mở|không dấu|vừa bỏ máy ảnh vào hộp xanh trên nóc tủ >> cho Son muon roi|PLACE_SET item=máy ảnh holder=Sơn
+20-0916|Cất đồ|tự soạn|mở|không dấu|máy khoan đang ở tủ đầu giường >> cho Nam mượn rồi >> no tra lai roi|PLACE_SET item=máy khoan holder=none
+20-0917|Cất đồ|tự soạn|mở|chuẩn|thẻ bảo hiểm đang ở kệ bếp >> hộ chiếu thì ở cốp xe|PLACE_ADD item=hộ chiếu place=cốp xe
+20-0918|Cất đồ|tự soạn|mở|thêm từ đệm|giấy khai sinh đang ở balo đen >> bot ơi trong balo đen có những gì|PLACE_LIST place=balo đen
+20-0919|Cất đồ|tự soạn|mở|chuẩn|thẻ bảo hiểm đang ở hộp xanh trên nóc tủ >> xóa đi|ASK action=PLACE_REMOVE
+20-0920|Cất đồ|tự soạn|mở|không dấu|bằng đại học đang ở cốp xe >> nham, vali to moi dung|PLACE_MOVE item=bằng đại học place=vali to
+20-0921|Cất đồ|tự soạn|cất riêng|chuẩn|bằng đại học đang ở gầm cầu thang >> nằm bên trái ấy|PLACE_SET item=bằng đại học note=bên trái
+20-0922|Cất đồ|tự soạn|mở|chuẩn|hộ chiếu đang ở ngăn kéo thứ hai >> trước đây để ở đâu|PLACE_HISTORY item=hộ chiếu
+20-0923|Cất đồ|tự soạn|mở|không dấu|đồ Noel đang ở balo đen >> giờ chuyển sang kệ bếp rồi >> do Noel o dau nhi|PLACE_QUERY item=đồ Noel
+20-0924|Cất đồ|tự soạn|mở|chuẩn|thẻ bảo hiểm đang ở nhà mẹ >> giờ chuyển sang hộp xanh trên nóc tủ rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=thẻ bảo hiểm place=nhà mẹ
+20-0925|Cất đồ|tự soạn|cất riêng|chuẩn|ví cũ đang ở ngăn kéo thứ hai >> khóa thông tin này lại|PLACE_LOCK item=ví cũ
+20-0926|Cất đồ|tự soạn|mở|thêm từ đệm|thẻ bảo hiểm đang ở kệ bếp >> này mất rồi|ASK item=thẻ bảo hiểm
+20-0927|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở nhà mẹ >> máy khoan để cốp xe >> dây sạc điện thoại ở nhà mẹ >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-0928|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở cốp xe >> máy khoan để vali to >> dây sạc điện thoại ở cốp xe >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0929|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở balo đen >> máy khoan để nhà mẹ >> dây sạc điện thoại ở balo đen >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-0930|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở cốp xe >> máy khoan để két sắt >> dây sạc điện thoại ở cốp xe >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0931|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để két sắt >> dây sạc điện thoại ở ngăn kéo thứ hai >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0932|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở két sắt >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để két sắt >> dây sạc điện thoại ở tủ đầu giường >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0933|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> mình để đồ gì ở ngăn kéo thứ hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0934|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở ngăn kéo thứ hai >> ờ tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0935|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở cốp xe >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở cốp xe >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở cốp xe >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0936|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở vali to >> giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở vali to >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở vali to >> còn cái kia|PLACE_QUERY item=other
+20-0937|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để cốp xe >> dây sạc điện thoại ở tủ đầu giường >> hôm bữa cất cái gì ở tủ đầu giường vậy|PLACE_LIST place=tủ đầu giường
+20-0938|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để nhà mẹ >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> khong thay o do|ASK reason=not_found
+20-0939|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở vali to >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở vali to >> máy khoan để kệ bếp >> dây sạc điện thoại ở vali to >> không thấy ở đó >> à thấy rồi, ở vali to|PLACE_MOVE place=vali to
+20-0940|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để vali to >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> để đâu cũng quên|NONE
+20-0941|Dễ nhầm|tự soạn|mở|không dấu|sổ đỏ để ở nhà mẹ >> de mai tinh|NONE
+20-0942|Dễ nhầm|tự soạn|mở|chuẩn|bằng đại học để ở tủ đầu giường >> mua máy ảnh 250.000đ|EXPENSE_ADD amount=250000
+20-0943|Dễ nhầm|tự soạn|mở|thêm từ đệm|đồ Noel để ở ngăn kéo thứ hai >> à Nam ở đâu|NOTE_QUERY
+20-0944|Dễ nhầm|tự soạn|mở|chuẩn|máy khoan để ở tủ đầu giường >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0945|Dễ nhầm|tự soạn|mở|chuẩn|thẻ bảo hiểm để ở cốp xe >> để Dũng lo|NONE
+20-0946|Dễ nhầm|tự soạn|cất riêng|chuẩn|ví cũ để ở ngăn kéo thứ hai >> mai 10 giờ kém 15 nhắc mang ví cũ|REMINDER_ADD date=2026-12-17 time=09:45
+20-0947|Dễ nhầm|tự soạn|mở|thêm từ đệm|máy ảnh để ở balo đen >> bot ơi cất cánh lúc 2h chiều|ASK
+20-0948|Dễ nhầm|tự soạn|mở|chuẩn|sạc laptop để ở ngăn kéo thứ hai >> để dành được 2 triệu|ASK
+20-0949|Dễ nhầm|tự soạn|mở|chuẩn|đồ Noel để ở ngăn kéo thứ hai >> nhà mẹ xa lắm|NONE
+20-0950|Cất đồ|tự soạn|cất riêng|chuẩn|máy ảnh để ở két sắt >> máy ảnh ở đâu|PLACE_QUERY item=máy ảnh
+20-0951|Cất đồ|tự soạn|mở|viết tắt|máy ảnh để ở nhà mẹ >> giờ chuyển sang két sắt r|PLACE_MOVE item=máy ảnh place=két sắt
+20-0952|Cất đồ|tự soạn|mở|không dấu|kéo cắt vải để ở nhà mẹ >> keo cat vai gio de o balo den|PLACE_MOVE item=kéo cắt vải place=balo đen
+20-0953|Cất đồ|tự soạn|mở|chuẩn|máy ảnh để ở hộp xanh trên nóc tủ >> sạc laptop cũng để đó|PLACE_ADD item=sạc laptop place=hộp xanh trên nóc tủ
+20-0954|Cất đồ|tự soạn|mở|chuẩn|ví cũ để ở cốp xe >> cho Dũng mượn rồi|PLACE_SET item=ví cũ holder=Dũng
+20-0955|Cất đồ|tự soạn|mở|viết tắt|vừa bỏ đồ Noel vào tủ đầu giường >> cho Quân mượn r >> nó trả lại rồi|PLACE_SET item=đồ Noel holder=none
+20-0956|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ bằng đại học vào két sắt >> máy ảnh thì ở kệ bếp|PLACE_ADD item=máy ảnh place=kệ bếp
+20-0957|Cất đồ|tự soạn|mở|không dấu|vừa bỏ máy ảnh vào hộp xanh trên nóc tủ >> trong hop xanh tren noc tu co nhung gi|PLACE_LIST place=hộp xanh trên nóc tủ
+20-0958|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ kéo cắt vải vào két sắt >> xóa đi|ASK action=PLACE_REMOVE
+20-0959|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ kéo cắt vải vào ngăn kéo thứ hai >> nhầm, kệ bếp mới đúng|PLACE_MOVE item=kéo cắt vải place=kệ bếp
+20-0960|Cất đồ|tự soạn|cất riêng|chuẩn|vừa bỏ thẻ bảo hiểm vào hộp xanh trên nóc tủ >> nằm bên trái ấy|PLACE_SET item=thẻ bảo hiểm note=bên trái
+20-0961|Cất đồ|tự soạn|mở|thêm từ đệm|vừa bỏ hộ chiếu vào tủ đầu giường >> ừm trước đây để ở đâu|PLACE_HISTORY item=hộ chiếu
+20-0962|Cất đồ|tự soạn|mở|viết tắt|vừa bỏ máy ảnh vào balo đen >> giờ chuyển sang tủ đầu giường r >> à máy ảnh ở đâu nhỉ|PLACE_QUERY item=máy ảnh
+20-0963|Cất đồ|tự soạn|mở|chuẩn|vừa bỏ sổ đỏ vào balo đen >> giờ chuyển sang nhà mẹ rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=sổ đỏ place=balo đen
+20-0964|Cất đồ|tự soạn|cất riêng|chuẩn|vừa bỏ kéo cắt vải vào gầm cầu thang >> khóa thông tin này lại|PLACE_LOCK item=kéo cắt vải
+20-0965|Cất đồ|tự soạn|mở|không dấu|vừa bỏ chìa khóa dự phòng vào két sắt >> mat roi|ASK item=chìa khóa dự phòng
+20-0966|Hỏi bằng từ khác|tự soạn|mở|viết tắt|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở kệ bếp >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở kệ bếp >> passport của mk đâu r|PLACE_QUERY item=hộ chiếu
+20-0967|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để vali to >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở vali to >> chìa khóa xe ở tủ đầu giường >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-0968|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> giay to cua con de cho nao|PLACE_QUERY item=giấy khai sinh
+20-0969|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở nhà mẹ >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở nhà mẹ >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-0970|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở tủ đầu giường >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-0971|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở kệ bếp >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở kệ bếp >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-0972|Hỏi bằng từ khác|tự soạn|cất riêng|viết tắt|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở kệ bếp >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở kệ bếp >> mk để đồ j ở ngăn kéo thứ hai|PLACE_LIST place=ngăn kéo thứ hai
+20-0973|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở nhà mẹ >> máy khoan để kệ bếp >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở nhà mẹ >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-0974|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở kệ bếp >> máy khoan để balo đen >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở balo đen >> chìa khóa xe ở kệ bếp >> liệt kê hết đồ đã cất|PLACE_LIST
+20-0975|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở tủ đầu giường >> còn cái kia|PLACE_QUERY item=other
+20-0976|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở nhà mẹ >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở nhà mẹ >> hôm bữa cất cái gì ở nhà mẹ vậy|PLACE_LIST place=nhà mẹ
+20-0977|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở vali to >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở vali to >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở vali to >> không thấy ở đó|ASK reason=not_found
+20-0978|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở cốp xe >> máy khoan để kệ bếp >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở cốp xe >> không thấy ở đó >> à thấy rồi, ở cốp xe|PLACE_MOVE place=cốp xe
+20-0979|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> để đâu cũng quên|NONE
+20-0980|Dễ nhầm|tự soạn|mở|chuẩn|mình cất giấy khai sinh trong két sắt >> để mai tính|NONE
+20-0981|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sổ đỏ trong vali to >> mua đồ Noel 450k|EXPENSE_ADD amount=450000
+20-0982|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sạc laptop trong nhà mẹ >> Dũng ở đâu|NOTE_QUERY
+20-0983|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy khoan trong gầm cầu thang >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-0984|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất chìa khóa dự phòng trong kệ bếp >> ừm để Sơn lo|NONE
+20-0985|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất giấy khai sinh trong kệ bếp >> mai 9 giờ tối nhắc mang giấy khai sinh|REMINDER_ADD date=2026-12-17 time=21:00
+20-0986|Dễ nhầm|tự soạn|mở|thêm từ đệm|mình cất máy khoan trong hộp xanh trên nóc tủ >> à cất cánh lúc 9h30|ASK
+20-0987|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong balo đen >> để dành được 120k|ASK
+20-0988|Dễ nhầm|tự soạn|mở|chuẩn|mình cất thẻ bảo hiểm trong ngăn kéo thứ hai >> nhà mẹ xa lắm|NONE
+20-0989|Cất đồ|tự soạn|cất riêng|không dấu|mình cất hộ chiếu trong nhà mẹ nhé >> ho chieu o dau|PLACE_QUERY item=hộ chiếu
+20-0990|Cất đồ|tự soạn|mở|không dấu|mình cất máy khoan trong hộp xanh trên nóc tủ nhé >> gio chuyen sang nha me roi|PLACE_MOVE item=máy khoan place=nhà mẹ
+20-0991|Cất đồ|tự soạn|mở|không dấu|mình cất chìa khóa dự phòng trong nhà mẹ nhé >> chia khoa du phong gio de o cop xe|PLACE_MOVE item=chìa khóa dự phòng place=cốp xe
+20-0992|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất thẻ bảo hiểm trong balo đen nhé >> ví cũ cũng để đó nhá|PLACE_ADD item=ví cũ place=balo đen
+20-0993|Cất đồ|tự soạn|mở|không dấu|mình cất hộ chiếu trong hộp xanh trên nóc tủ nhé >> cho Quan muon roi|PLACE_SET item=hộ chiếu holder=Quân
+20-0994|Cất đồ|tự soạn|mở|chuẩn|sổ đỏ để ở gầm cầu thang >> cho Minh mượn rồi >> nó trả lại rồi|PLACE_SET item=sổ đỏ holder=none
+20-0995|Cất đồ|tự soạn|mở|không dấu|sạc laptop để ở tủ đầu giường >> bang dai hoc thi o nha me|PLACE_ADD item=bằng đại học place=nhà mẹ
+20-0996|Cất đồ|tự soạn|mở|chuẩn|bằng đại học để ở tủ đầu giường >> trong tủ đầu giường có những gì|PLACE_LIST place=tủ đầu giường
+20-0997|Cất đồ|tự soạn|mở|chuẩn|ví cũ để ở hộp xanh trên nóc tủ >> xóa đi|ASK action=PLACE_REMOVE
+20-0998|Cất đồ|tự soạn|mở|chuẩn|bằng đại học để ở kệ bếp >> nhầm, cốp xe mới đúng|PLACE_MOVE item=bằng đại học place=cốp xe
+20-0999|Cất đồ|tự soạn|cất riêng|không dấu|chìa khóa dự phòng để ở vali to >> nam ben trai ay|PLACE_SET item=chìa khóa dự phòng note=bên trái
+20-1000|Cất đồ|tự soạn|mở|chuẩn|bằng đại học để ở kệ bếp >> trước đây để ở đâu|PLACE_HISTORY item=bằng đại học
+20-1001|Cất đồ|tự soạn|mở|thêm từ đệm|máy ảnh để ở ngăn kéo thứ hai >> giờ chuyển sang tủ đầu giường rồi >> ờ máy ảnh ở đâu nhỉ|PLACE_QUERY item=máy ảnh
+20-1002|Cất đồ|tự soạn|mở|không dấu|chìa khóa dự phòng để ở balo đen >> gio chuyen sang tu dau giuong roi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=chìa khóa dự phòng place=balo đen
+20-1003|Cất đồ|tự soạn|cất riêng|chuẩn|giấy khai sinh để ở ngăn kéo thứ hai >> khóa thông tin này lại|PLACE_LOCK item=giấy khai sinh
+20-1004|Cất đồ|tự soạn|mở|không dấu|máy ảnh để ở gầm cầu thang >> mat roi|ASK item=máy ảnh
+20-1005|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để balo đen >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở balo đen >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở tủ đầu giường >> ờ passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-1006|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để vali to >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở vali to >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở gầm cầu thang >> bot ơi chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-1007|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để balo đen >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở balo đen >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở balo đen >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-1008|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để gầm cầu thang >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở nhà mẹ >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-1009|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|máy khoan để gầm cầu thang >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> bot ơi cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-1010|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở kệ bếp >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-1011|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để vali to >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở vali to >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> mình để đồ gì ở vali to|PLACE_LIST place=vali to
+20-1012|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|máy khoan để kệ bếp >> dây sạc điện thoại ở vali to >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở vali to >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở vali to >> tim giup cai minh moi cat|PLACE_QUERY item=latest
+20-1013|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở gầm cầu thang >> liệt kê hết đồ đã cất|PLACE_LIST
+20-1014|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để cốp xe >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở cốp xe >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở nhà mẹ >> còn cái kia|PLACE_QUERY item=other
+20-1015|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|máy khoan để nhà mẹ >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở nhà mẹ >> chìa khóa xe ở gầm cầu thang >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở gầm cầu thang >> hôm bữa cất cái gì ở gầm cầu thang vậy|PLACE_LIST place=gầm cầu thang
+20-1016|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để kệ bếp >> dây sạc điện thoại ở tủ đầu giường >> hộ chiếu để ở kệ bếp >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở tủ đầu giường >> không thấy ở đó|ASK reason=not_found
+20-1017|Hỏi bằng từ khác|tự soạn|mở|không dấu|máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở kệ bếp >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở kệ bếp >> không thấy ở đó >> a thay roi, o ke bep|PLACE_MOVE place=kệ bếp
+20-1018|Hỏi bằng từ khác|tự soạn|mở|chuẩn|máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> để đâu cũng quên|NONE
+20-1019|Dễ nhầm|tự soạn|mở|không dấu|thẻ bảo hiểm để ở ngăn kéo thứ hai >> de mai tinh|NONE
+20-1020|Dễ nhầm|tự soạn|mở|không dấu|thẻ bảo hiểm để ở cốp xe >> mua giay khai sinh 90k|EXPENSE_ADD amount=90000
+20-1021|Dễ nhầm|tự soạn|mở|chuẩn|giấy khai sinh để ở hộp xanh trên nóc tủ >> Nam ở đâu|NOTE_QUERY
+20-1022|Dễ nhầm|tự soạn|mở|chuẩn|đồ Noel để ở ngăn kéo thứ hai >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-1023|Dễ nhầm|tự soạn|mở|thêm từ đệm|hộ chiếu để ở hộp xanh trên nóc tủ >> này để Yến lo|NONE
+20-1024|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|kéo cắt vải để ở két sắt >> mai 19h45 nhắc mang kéo cắt vải nghen|REMINDER_ADD date=2026-12-17 time=19:45
+20-1025|Dễ nhầm|tự soạn|mở|thêm từ đệm|thẻ bảo hiểm để ở cốp xe >> à cất cánh lúc 19h45|ASK
+20-1026|Dễ nhầm|tự soạn|mở|không dấu|giấy khai sinh để ở hộp xanh trên nóc tủ >> de danh duoc 75 ngan|ASK
+20-1027|Dễ nhầm|tự soạn|mở|thêm từ đệm|bằng đại học để ở kệ bếp >> bot ơi nhà mẹ xa lắm|NONE
+20-1028|Cất đồ|tự soạn|cất riêng|thêm từ đệm|nhớ giúp chìa khóa dự phòng ở balo đen >> ờ chìa khóa dự phòng ở đâu|PLACE_QUERY item=chìa khóa dự phòng
+20-1029|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp chìa khóa dự phòng ở két sắt >> giờ chuyển sang hộp xanh trên nóc tủ rồi|PLACE_MOVE item=chìa khóa dự phòng place=hộp xanh trên nóc tủ
+20-1030|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp bằng đại học ở két sắt >> bằng đại học giờ để ở kệ bếp|PLACE_MOVE item=bằng đại học place=kệ bếp
+20-1031|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp kéo cắt vải ở kệ bếp >> ví cũ cũng để đó|PLACE_ADD item=ví cũ place=kệ bếp
+20-1032|Cất đồ|tự soạn|mở|viết tắt|nhớ giúp máy khoan ở balo đen >> cho Ngọc mượn r|PLACE_SET item=máy khoan holder=Ngọc
+20-1033|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất sạc laptop trong cốp xe nhé >> này cho Dũng mượn rồi >> nó trả lại rồi|PLACE_SET item=sạc laptop holder=none
+20-1034|Cất đồ|tự soạn|mở|chuẩn|mình cất bằng đại học trong ngăn kéo thứ hai nhé >> thẻ bảo hiểm thì ở cốp xe|PLACE_ADD item=thẻ bảo hiểm place=cốp xe
+20-1035|Cất đồ|tự soạn|mở|chuẩn|mình cất máy khoan trong cốp xe nhé >> trong cốp xe có những gì|PLACE_LIST place=cốp xe
+20-1036|Cất đồ|tự soạn|mở|không dấu|mình cất sổ đỏ trong vali to nhé >> xoa di|ASK action=PLACE_REMOVE
+20-1037|Cất đồ|tự soạn|mở|không dấu|mình cất bằng đại học trong vali to nhé >> nham, ngan keo thu hai moi dung|PLACE_MOVE item=bằng đại học place=ngăn kéo thứ hai
+20-1038|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất ví cũ trong hộp xanh trên nóc tủ nhé >> nằm bên trái ấy|PLACE_SET item=ví cũ note=bên trái
+20-1039|Cất đồ|tự soạn|mở|không dấu|mình cất hộ chiếu trong cốp xe nhé >> truoc day de o dau|PLACE_HISTORY item=hộ chiếu
+20-1040|Cất đồ|tự soạn|mở|không dấu|mình cất thẻ bảo hiểm trong tủ đầu giường nhé >> giờ chuyển sang gầm cầu thang rồi >> the bao hiem o dau nhi|PLACE_QUERY item=thẻ bảo hiểm
+20-1041|Cất đồ|tự soạn|mở|thêm từ đệm|mình cất đồ Noel trong két sắt nhé >> bot ơi giờ chuyển sang tủ đầu giường rồi >> à đâu có, vẫn chỗ cũ|PLACE_MOVE item=đồ Noel place=két sắt
+20-1042|Cất đồ|tự soạn|cất riêng|chuẩn|mình cất giấy khai sinh trong tủ đầu giường nhé >> khóa thông tin này lại|PLACE_LOCK item=giấy khai sinh
+20-1043|Cất đồ|tự soạn|mở|chuẩn|mình cất hộ chiếu trong nhà mẹ nhé >> mất rồi|ASK item=hộ chiếu
+20-1044|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở ngăn kéo thứ hai >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để vali to >> dây sạc điện thoại ở ngăn kéo thứ hai >> passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-1045|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|hộ chiếu để ở vali to >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở balo đen >> máy khoan để vali to >> dây sạc điện thoại ở balo đen >> bot ơi chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-1046|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở nhà mẹ >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở nhà mẹ >> máy khoan để vali to >> dây sạc điện thoại ở nhà mẹ >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-1047|Hỏi bằng từ khác|tự soạn|cất riêng|không dấu|hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở balo đen >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở balo đen >> the BHYT dau|PLACE_QUERY item=bảo hiểm y tế
+20-1048|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở vali to >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để vali to >> dây sạc điện thoại ở tủ đầu giường >> cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-1049|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở tủ đầu giường >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-1050|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở kệ bếp >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở kệ bếp >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để kệ bếp >> dây sạc điện thoại ở tủ đầu giường >> mình để đồ gì ở kệ bếp|PLACE_LIST place=kệ bếp
+20-1051|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|hộ chiếu để ở vali to >> chìa khóa xe ở két sắt >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở két sắt >> máy khoan để vali to >> dây sạc điện thoại ở két sắt >> ê tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-1052|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở tủ đầu giường >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở tủ đầu giường >> máy khoan để cốp xe >> dây sạc điện thoại ở tủ đầu giường >> liệt kê hết đồ đã cất|PLACE_LIST
+20-1053|Hỏi bằng từ khác|tự soạn|mở|không dấu|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> con cai kia|PLACE_QUERY item=other
+20-1054|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|hộ chiếu để ở nhà mẹ >> chìa khóa xe ở balo đen >> giấy khai sinh của con ở nhà mẹ >> bảo hiểm y tế ở balo đen >> máy khoan để nhà mẹ >> dây sạc điện thoại ở balo đen >> hôm bữa cất cái gì ở balo đen vậy|PLACE_LIST place=balo đen
+20-1055|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở vali to >> giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở vali to >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở vali to >> ê không thấy ở đó|ASK reason=not_found
+20-1056|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|hộ chiếu để ở vali to >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở vali to >> bảo hiểm y tế ở kệ bếp >> máy khoan để vali to >> dây sạc điện thoại ở kệ bếp >> không thấy ở đó >> à thấy rồi, ở kệ bếp nghen|PLACE_MOVE place=kệ bếp
+20-1057|Hỏi bằng từ khác|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> chìa khóa xe ở kệ bếp >> giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở kệ bếp >> máy khoan để cốp xe >> dây sạc điện thoại ở kệ bếp >> để đâu cũng quên|NONE
+20-1058|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong vali to >> để mai tính|NONE
+20-1059|Dễ nhầm|tự soạn|mở|chuẩn|mình cất đồ Noel trong két sắt >> mua sạc laptop 75 ngàn|EXPENSE_ADD amount=75000
+20-1060|Dễ nhầm|tự soạn|mở|chuẩn|mình cất máy ảnh trong tủ đầu giường >> Nam ở đâu|NOTE_QUERY
+20-1061|Dễ nhầm|tự soạn|mở|chuẩn|mình cất sạc laptop trong balo đen >> quán đó ở đâu nhỉ|NOTE_QUERY
+20-1062|Dễ nhầm|tự soạn|mở|không dấu|mình cất ví cũ trong vali to >> de Vy lo|NONE
+20-1063|Dễ nhầm|tự soạn|cất riêng|chuẩn|mình cất chìa khóa dự phòng trong cốp xe >> mai 8h sáng nhắc mang chìa khóa dự phòng|REMINDER_ADD date=2026-12-17 time=08:00
+20-1064|Dễ nhầm|tự soạn|mở|không dấu|mình cất thẻ bảo hiểm trong tủ đầu giường >> cat canh luc 11h trua|ASK
+20-1065|Dễ nhầm|tự soạn|mở|viết tắt|mình cất sổ đỏ trong hộp xanh trên nóc tủ >> để dành dc 50k|ASK
+20-1066|Dễ nhầm|tự soạn|mở|chuẩn|mình cất hộ chiếu trong két sắt >> nhà mẹ xa lắm|NONE
+20-1067|Cất đồ|tự soạn|cất riêng|chuẩn|ví cũ đang ở gầm cầu thang >> ví cũ ở đâu|PLACE_QUERY item=ví cũ
+20-1068|Cất đồ|tự soạn|mở|viết tắt|đồ Noel đang ở hộp xanh trên nóc tủ >> giờ chuyển sang tủ đầu giường r|PLACE_MOVE item=đồ Noel place=tủ đầu giường
+20-1069|Cất đồ|tự soạn|mở|chuẩn|sổ đỏ đang ở balo đen >> sổ đỏ giờ để ở hộp xanh trên nóc tủ|PLACE_MOVE item=sổ đỏ place=hộp xanh trên nóc tủ
+20-1070|Cất đồ|tự soạn|mở|không dấu|máy ảnh đang ở tủ đầu giường >> sac laptop cung de do|PLACE_ADD item=sạc laptop place=tủ đầu giường
+20-1071|Cất đồ|tự soạn|mở|chuẩn|hộ chiếu đang ở cốp xe >> cho Hùng mượn rồi|PLACE_SET item=hộ chiếu holder=Hùng
+20-1072|Cất đồ|tự soạn|mở|không dấu|nhớ giúp máy khoan ở nhà mẹ >> cho Son muon roi >> ờ nó trả lại rồi|PLACE_SET item=máy khoan holder=none
+20-1073|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp kéo cắt vải ở vali to >> ví cũ thì ở cốp xe|PLACE_ADD item=ví cũ place=cốp xe
+20-1074|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy ảnh ở nhà mẹ >> trong nhà mẹ có những gì|PLACE_LIST place=nhà mẹ
+20-1075|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy khoan ở ngăn kéo thứ hai >> xóa đi|ASK action=PLACE_REMOVE
+20-1076|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp máy khoan ở két sắt >> nhầm, gầm cầu thang mới đúng|PLACE_MOVE item=máy khoan place=gầm cầu thang
+20-1077|Cất đồ|tự soạn|cất riêng|không dấu|nhớ giúp bằng đại học ở hộp xanh trên nóc tủ >> nam ben trai ay|PLACE_SET item=bằng đại học note=bên trái
+20-1078|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp hộ chiếu ở balo đen >> trước đây để ở đâu|PLACE_HISTORY item=hộ chiếu
+20-1079|Cất đồ|tự soạn|mở|không dấu|nhớ giúp chìa khóa dự phòng ở tủ đầu giường >> giờ chuyển sang kệ bếp rồi >> chia khoa du phong o dau nhi|PLACE_QUERY item=chìa khóa dự phòng
+20-1080|Cất đồ|tự soạn|mở|thêm từ đệm|nhớ giúp sạc laptop ở hộp xanh trên nóc tủ >> này giờ chuyển sang tủ đầu giường rồi >> à đâu có, vẫn chỗ cũ nghen|PLACE_MOVE item=sạc laptop place=hộp xanh trên nóc tủ
+20-1081|Cất đồ|tự soạn|cất riêng|chuẩn|nhớ giúp kéo cắt vải ở gầm cầu thang >> khóa thông tin này lại|PLACE_LOCK item=kéo cắt vải
+20-1082|Cất đồ|tự soạn|mở|chuẩn|nhớ giúp bằng đại học ở vali to >> mất rồi|ASK item=bằng đại học
+20-1083|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở gầm cầu thang >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở gầm cầu thang >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở gầm cầu thang >> à passport của mình đâu rồi|PLACE_QUERY item=hộ chiếu
+20-1084|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở vali to >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để vali to >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở vali to >> chìa khóa xe ở ngăn kéo thứ hai >> chìa xe để đâu ta|PLACE_QUERY item=chìa khóa xe
+20-1085|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở cốp xe >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để cốp xe >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở cốp xe >> chìa khóa xe ở hộp xanh trên nóc tủ >> giấy tờ của con để chỗ nào|PLACE_QUERY item=giấy khai sinh
+20-1086|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở hộp xanh trên nóc tủ >> máy khoan để két sắt >> dây sạc điện thoại ở hộp xanh trên nóc tủ >> hộ chiếu để ở két sắt >> chìa khóa xe ở hộp xanh trên nóc tủ >> thẻ BHYT đâu|PLACE_QUERY item=bảo hiểm y tế
+20-1087|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở vali to >> máy khoan để két sắt >> dây sạc điện thoại ở vali to >> hộ chiếu để ở két sắt >> chìa khóa xe ở vali to >> ờ cái khoan tường cất đâu nhỉ|PLACE_QUERY item=máy khoan
+20-1088|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở ngăn kéo thứ hai >> bảo hiểm y tế ở két sắt >> máy khoan để ngăn kéo thứ hai >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở ngăn kéo thứ hai >> chìa khóa xe ở két sắt >> cục sạc đâu mất tiêu|PLACE_QUERY item=dây sạc điện thoại
+20-1089|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở vali to >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở vali to >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở vali to >> ê mình để đồ gì ở gầm cầu thang|PLACE_LIST place=gầm cầu thang
+20-1090|Hỏi bằng từ khác|tự soạn|cất riêng|chuẩn|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở ngăn kéo thứ hai >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở ngăn kéo thứ hai >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở ngăn kéo thứ hai >> tìm giúp cái mình mới cất|PLACE_QUERY item=latest
+20-1091|Hỏi bằng từ khác|tự soạn|mở|thêm từ đệm|giấy khai sinh của con ở gầm cầu thang >> bảo hiểm y tế ở vali to >> máy khoan để gầm cầu thang >> dây sạc điện thoại ở vali to >> hộ chiếu để ở gầm cầu thang >> chìa khóa xe ở vali to >> này liệt kê hết đồ đã cất|PLACE_LIST
+20-1092|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở tủ đầu giường >> bảo hiểm y tế ở két sắt >> máy khoan để tủ đầu giường >> dây sạc điện thoại ở két sắt >> hộ chiếu để ở tủ đầu giường >> chìa khóa xe ở két sắt >> còn cái kia|PLACE_QUERY item=other
+20-1093|Hỏi bằng từ khác|tự soạn|cất riêng|thêm từ đệm|giấy khai sinh của con ở két sắt >> bảo hiểm y tế ở vali to >> máy khoan để két sắt >> dây sạc điện thoại ở vali to >> hộ chiếu để ở két sắt >> chìa khóa xe ở vali to >> ê hôm bữa cất cái gì ở vali to vậy|PLACE_LIST place=vali to
+20-1094|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở nhà mẹ >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở nhà mẹ >> không thấy ở đó|ASK reason=not_found
+20-1095|Hỏi bằng từ khác|tự soạn|mở|không dấu|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở nhà mẹ >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở nhà mẹ >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở nhà mẹ >> khong thay o do >> à thấy rồi, ở nhà mẹ|PLACE_MOVE place=nhà mẹ
+20-1096|Hỏi bằng từ khác|tự soạn|mở|chuẩn|giấy khai sinh của con ở hộp xanh trên nóc tủ >> bảo hiểm y tế ở cốp xe >> máy khoan để hộp xanh trên nóc tủ >> dây sạc điện thoại ở cốp xe >> hộ chiếu để ở hộp xanh trên nóc tủ >> chìa khóa xe ở cốp xe >> để đâu cũng quên|NONE
+20-1097|Dễ nhầm|tự soạn|mở|không dấu|máy khoan để ở balo đen >> de mai tinh|NONE
+20-1098|Dễ nhầm|tự soạn|mở|chuẩn|hộ chiếu để ở cốp xe >> mua kéo cắt vải 3tr5|EXPENSE_ADD amount=3500000
+20-1099|Dễ nhầm|tự soạn|mở|thêm từ đệm|thẻ bảo hiểm để ở két sắt >> ờ Khoa ở đâu|NOTE_QUERY
+20-1100|Dễ nhầm|tự soạn|mở|không dấu|hộ chiếu để ở gầm cầu thang >> quan do o dau nhi|NOTE_QUERY

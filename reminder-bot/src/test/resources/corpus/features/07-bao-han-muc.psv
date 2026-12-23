@@ -1,0 +1,1102 @@
+# 07 · Báo hạn mức và tổng kết tuần. Tạo bằng scripts/context-corpus/build.mjs, đừng sửa tay. Nguồn và giấy phép: NGUON.md
+# mã|nhóm|nguồn|tập|kiểu gõ|các lượt ngăn bằng >> (~ là bot hoặc hệ thống báo)|việc phải làm sau lượt cuối
+07-0001|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này đi lại chỉ tiêu tối đa 1tr5 >> đồng ý >> Chúng tôi đang tiết kiệm để xây một ngôi nhà mới.|NONE
+07-0002|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn mua sắm 4tr >> đồng ý >> gọi china wok|UNSUPPORTED
+07-0003|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách mua sắm 2tr một tháng >> đồng ý >> Goi cuoc D2 (500.000d/ngay) cua QK gia han khong thanh cong do tai khoan chinh khong du 500.000d. Vui long nap tien (toi thieu 500.000d) tai (link) de duoc gia han va tiep tuc su dung uu dai cua goi cuoc. CSKH: 0000 (500.000d).|NONE
+07-0004|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn cà phê 1tr5 >> đồng ý >> Tom trông có vẻ giàu có.|NONE
+07-0005|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 4tr >> đồng ý >> đặt bánh xăngđuych và súp mang đi tại nhà hàng ý|UNSUPPORTED
+07-0006|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức giải trí 800 nghìn tháng này >> đồng ý >> (QC)Quy khach 0000 duoc huong MIEN PHI 1OO% 3G/4G toc do cao De nhan soan: L6 gui 0000 truy cap (link) Sau KM 500.000d/ngay.TCQC TC gui 0000,LH 0000|NONE
+07-0007|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 500k >> đồng ý >> Anh ta kiếm tiền nhiều gấp ba lần tôi.|NONE
+07-0008|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức đi lại 500k tháng này >> đồng ý >> đặt một cái pizza|UNSUPPORTED
+07-0009|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này con cái chỉ tiêu tối đa 2tr >> đồng ý >> ... MỞ LÀ 100% TRÚNG QUÀ. Viettel tặng Quý khách ưu đãi giá trị lên đến 500.000d khi tham gia mở quà CT Săn kho báu tại (link) Mỗi khách hàng chỉ có một lượt chơi duy nhất. LH 198 (500.000d). Từ chối QC, soạn TC4 gửi 199.|NONE
+07-0010|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 800 nghìn >> đồng ý >> Nó rất mắc tiền!|NONE
+07-0011|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức con cái 500k tháng này >> đồng ý >> hey olly đặt cho tôi một vài món của jason deli|UNSUPPORTED
+07-0012|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách nhà cửa 2tr một tháng >> đồng ý >> (QC) Soan DK1 gui 0000 (500.000d) de nhan 500.000d vao TKC khi tai Nhac Cho va GHTC 07 ngay dv (link) Sau KM 500.000d/ngay. TCQC soan TC gui 0000.|NONE
+07-0013|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn mua sắm 4tr >> đồng ý >> Tôi không có thời gian làm việc đó, và ngoài ra, tôi không có tiền.|NONE
+07-0014|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức cà phê 4tr tháng này >> đồng ý >> này tôi muốn đặt một burger|UNSUPPORTED
+07-0015|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này đi lại chỉ tiêu tối đa 1tr5 >> đồng ý >> (QC) KHUYEN MAI THANG 5: MIEN PHI su dung 4G VINAPHONE TOC DO CAO cho TB 0000 soan VIP gui 0000 (500.000d) trai nghiem (link) LH 0000|NONE
+07-0016|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|đặt hạn mức con cái 500k tháng này >> đồng ý >> Tôi không có nhiều tiền.|NONE
+07-0017|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 800 nghìn >> đồng ý >> đặt cho tôi postmates của mcdonald|UNSUPPORTED
+07-0018|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|đặt hạn mức giải trí 2tr tháng này >> đồng ý >> ... Quý khách đừng quên sử dụng điểm Viettel++ để đổi lưu lượng data, phút gọi/tin nhắn nội mạng hoặc các ưu đãi giá trị khác. Truy cập My Viettel tại (link) để đổi điểm. Chi tiết LH 198 (500.000d). Trân trọng!|NONE
+07-0019|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này nhà cửa chỉ tiêu tối đa 1 triệu >> đồng ý >> Cô ấy nghèo nhưng hạnh phúc.|NONE
+07-0020|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách nhà cửa 4tr một tháng >> đồng ý >> đặt món trung là súp hoành thánh và thịt bò và súp lơ xanh|UNSUPPORTED
+07-0021|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức quần áo 800 nghìn tháng này >> đồng ý >> 500.000d vao TK CHINH cho QK 0000 khi soan: DK gui 0000 (500.000d) de nhan KHUYEN MAI tu VinaPhone voi 5 ngay GHTC. Chi tiet tai (link) LH 0000|NONE
+07-0022|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức cà phê 3 triệu tháng này >> đồng ý >> Tôi đang tiết kiệm tiền để mua một ngôi nhà mới.|NONE
+07-0023|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 1 triệu >> đồng ý >> có ai giao hàng gần đây không|UNSUPPORTED
+07-0024|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn làm đẹp 3 triệu >> đồng ý >> (QC) Quy khach la So 0000 da may man duoc MIEN PHI 100% 3G/4G. De nhan, Soan DK gui 0000(500.000d) va luot web tha ga.Sau KM 500.000d/ngay.TCQC,soan TC gui 0000|NONE
+07-0025|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|tháng này cà phê chỉ tiêu tối đa 500k >> đồng ý >> Chúng tôi làm gì cũng cần tiền.|NONE
+07-0026|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn quần áo 2tr >> đồng ý >> đặt cho tôi một vài món trung quốc|UNSUPPORTED
+07-0027|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách quần áo 800 nghìn một tháng >> đồng ý >> (QC) TANG Quy khach TB 0000 500.000d vao TKC khi soan VIP gui 0000 (500.000d) sau 15 ngay GHTC dv. Mien phi 100% 3G/4G trai nghiem tai (link) Sau KM 500.000d/ngay. LH 0000 (cuoc co dinh). TCQC soan TC gui 0000|NONE
+07-0028|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức quần áo 1 triệu tháng này >> đồng ý >> Chúng ta hãy quyết định bằng cách ném đồng tiền.|NONE
+07-0029|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này nhà cửa chỉ tiêu tối đa 1tr5 >> đồng ý >> làm ơn tôi muốn ăn pita gyros và một vài lon coca cola ăn kiêng|UNSUPPORTED
+07-0030|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> (QC) QUA TANG TRI AN THANG 6: +500.000d vao TKC TB 0000, soan KM gui 0000 (500.000d) de nhan co hoi cong tien tai (link) Sau km 500.000d/ngay. LH 0000 (500.000d/ph). TCQC soan TC gui 0000.|NONE
+07-0031|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn cà phê 1 triệu >> đồng ý >> Tom không hề biết số tiền đó đến từ đâu.|NONE
+07-0032|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|đặt hạn mức quần áo 500k tháng này >> đồng ý >> xác nhận đơn đặt hàng và gửi xác nhận cho tôi|UNSUPPORTED
+07-0033|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|tháng này mua sắm chỉ tiêu tối đa 4tr >> đồng ý >> Es (link) mo tai khoan nhan 2'0'500.000d, uu dai nap lan dau 1'0'0% khong can dieu kien phuc tap cF|NONE
+07-0034|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức mua sắm 800 nghìn tháng này >> đồng ý >> Anh ấy có nhiều tiền hơn tôi.|NONE
+07-0035|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức mua sắm 3 triệu tháng này >> đồng ý >> tôi muốn đặt món mang đi|UNSUPPORTED
+07-0036|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này con cái chỉ tiêu tối đa 800 nghìn >> đồng ý >> Viettel TB: Gói ST15K gia hạn không thành công. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0037|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức mua sắm 4tr tháng này >> đồng ý >> Nó rất đắt tiền.|NONE
+07-0038|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn ăn uống 4tr >> đồng ý >> bạn có thể đặt cho tôi một cái pizza ở dominoes hôm nay không|UNSUPPORTED
+07-0039|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách sức khỏe 1 triệu một tháng >> đồng ý >> Ban co the qua NAP DIEN THOAI MIEN PHI 500.000d trong MoMo, het han 30/6. Mo Vi > UU DAI > QUA CUA TOI dung ngay!|NONE
+07-0040|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức mua sắm 4tr tháng này >> đồng ý >> Tom không biết là Mary giàu có đến mức nào.|NONE
+07-0041|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách sức khỏe 500k một tháng >> đồng ý >> đặt một súp gà manchow ở nhà hàng wang kitchen|UNSUPPORTED
+07-0042|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức ăn uống 3 triệu tháng này >> đồng ý >> (QC) TANG NGAY 500.000d vao TKC sau 05 ngay GHTC dv Giaitribox va co hoi so huu 10 CAY VANG SJC khi soan KM gui 0000 (500.000d), chi tiet (link) Sau km 0000/ngay. LH 0000 (500.000d/p). TCQC soan TC gui 0000.|NONE
+07-0043|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn đi lại 1tr5 >> đồng ý >> Họ đang tiết kiệm tiền để mua một căn nhà mới.|NONE
+07-0044|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|ngân sách giải trí 1tr5 một tháng >> đồng ý >> đặt đồ ăn trung quốc|UNSUPPORTED
+07-0045|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức ăn uống 4tr tháng này >> đồng ý >> (QC)Quy khach dang su dung mang 4G soan DK1 gui 0000 de dung 4G MIEN PHI 100% nhe. Web (link) sau KM 500.000d/ngay.TCQC TC gui 0000. LH 0000|NONE
+07-0046|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn ăn uống 2tr >> đồng ý >> Tôi đang tích tiền để dành cho tuổi già.|NONE
+07-0047|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức giải trí 1tr5 tháng này >> đồng ý >> đặt một đơn pizza mang đi vào lúc bảy giờ tối|UNSUPPORTED
+07-0048|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này làm đẹp chỉ tiêu tối đa 2tr >> đồng ý >> (QC) Soan DK gui 0000 (500.000d) tang ban MIEN PHI 100% 3G/4G khi su dung dv (link) hoan toan mien phi 5 phut su dung dich vu. Sau km 500.000d/ngay, tcqc: Tc gui 0000|NONE
+07-0049|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách ăn uống 800 nghìn một tháng >> đồng ý >> Tôi không đủ tiền mua một chiếc xe hơi.|NONE
+07-0050|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách đi lại 4tr một tháng >> đồng ý >> đặt cho tôi một suất mang về|UNSUPPORTED
+07-0051|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức quần áo 1 triệu tháng này >> đồng ý >> Ban co the qua NAP DIEN THOAI MIEN PHI 500.000d trong MoMo, het han 30/4. Mo Vi > UU DAI > QUA CUA TOI dung ngay!|NONE
+07-0052|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức ăn uống 2tr tháng này >> đồng ý >> Họ cần tiền.|NONE
+07-0053|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách đi lại 1 triệu một tháng >> đồng ý >> hoãn lại đơn đặt hàng tại peking garden|UNSUPPORTED
+07-0054|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn cà phê 2tr >> đồng ý >> (QC) Quý khách đã đủ điều kiện để mở thẻ tín dụng VIB Online Plus 2in1 hoàn tiền mua hàng 6% - hạn mức lên tới 500.000d đồng. MIỄN PHÍ THƯỜNG NIÊN TRỌN ĐỜI*. Từ chối soạn BL gửi 0000. Đký & nhận thẻ sau 30p: (link) (link)|NONE
+07-0055|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách sức khỏe 1 triệu một tháng >> đồng ý >> Đói nghèo không thể bắt kịp nền công nghiệp.|NONE
+07-0056|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn quần áo 3 triệu >> đồng ý >> đặt cho tôi một vài cái chipotle|UNSUPPORTED
+07-0057|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức làm đẹp 4tr tháng này >> đồng ý >> ... Ban co uu dai HOAN TIEN 50% mua Data: Goi KS8 (1,5GB/ngay) chi 500.000d; goi KS20 (4GB/3 ngay) chi 500.000d. Vui long mua tai (link) Uu dai ap dung cho lan dau tien mua Data tren Viettel Money, bo qua tin nhan neu da su dung.|NONE
+07-0058|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này ăn uống chỉ tiêu tối đa 4tr >> đồng ý >> Tôi không thể nạp tiền vào điện thoại.|NONE
+07-0059|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|đặt hạn mức làm đẹp 1 triệu tháng này >> đồng ý >> làm ơn gọi china wok và đặt món số bảy|UNSUPPORTED
+07-0060|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|ngân sách đi lại 1tr5 một tháng >> đồng ý >> (QC) QUA TANG THANG 5! Soan H gui 0000 (500.000d) de duoc MIEN PHI 100% DATA 3G/4G tai (link) Ap dung cho TB nhan duoc tin.Sau km:500.000d/ngay.TCQC: tc gui 0000|NONE
+07-0061|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách quần áo 2tr một tháng >> đồng ý >> Bà ấy đã cho tôi những đồng tiền cổ này.|NONE
+07-0062|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức giải trí 2tr tháng này >> đồng ý >> hey đặt một vài món mang đi ở jason's deli|UNSUPPORTED
+07-0063|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức cà phê 1 triệu tháng này >> đồng ý >> ... Chúc mừng tài khoản của b đg có 1 voucher giảm giá 80% gói nghỉ dưỡng gia đình tại Phú Quốc. Click vô link để ký hđ nhận ưu đãi ngay kẻo lỡ: (link)|NONE
+07-0064|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách ăn uống 1tr5 một tháng >> đồng ý >> Nó không rẻ.|NONE
+07-0065|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này con cái chỉ tiêu tối đa 800 nghìn >> đồng ý >> đặt hai cái cheeseburgers tại wings n. ale trên đường đại học|UNSUPPORTED
+07-0066|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 500k >> đồng ý >> (QC) Tang TB 0000 500.000d vao TKC khi soan AT gui 0000 (500.000d) de dang ky goi Am Thuc Bien, nhan tien sau 10 ngay GHTC. Sau KM 500.000d/ngay. Chi tiet LH: 0000 (500.000d/p). TCQC soan TC gui 0000|NONE
+07-0067|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn mua sắm 4tr >> đồng ý >> Tom và Mary nói họ không có nhiều tiền.|NONE
+07-0068|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn đi lại 2tr >> đồng ý >> mở thực đơn mang đi|UNSUPPORTED
+07-0069|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|giới hạn nhà cửa 1 triệu >> đồng ý >> (QC) Nhan ngay 500.000d vao TKC khi soan: DK gui 0000(500.000d) sau 05 ngay GHTC,them co hoi TRUNG 10 CAY VANG SJC.Sau KM 500.000d/ngay.TCQC soan TC gui 0000.|NONE
+07-0070|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức đi lại 500k tháng này >> đồng ý >> Tom và Mary đều là con nhà giàu.|NONE
+07-0071|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|tháng này đi lại chỉ tiêu tối đa 800 nghìn >> đồng ý >> gọi cửa hàng pizza gần nhất có buffalo pizza|UNSUPPORTED
+07-0072|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|giới hạn làm đẹp 4tr >> đồng ý >> ... GÓI CƯỚC MỚI, GIÁ SIÊU HỜI! 1. Soạn ST7K gửi 191: 500.000d/ngày có 1GB 2. Soạn 5G10 gửi 191: 500.000d/ngày có 6GB Ưu đãi sử dụng đến 5 phut ngày đăng ký. Các gói cước gia hạn theo ngày. Chi tiết LH 198 (500.000d).|NONE
+07-0073|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn làm đẹp 500k >> đồng ý >> Họ kiếm được tiền.|NONE
+07-0074|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 2tr >> đồng ý >> tôi muốn đặt một vài món mang đi|UNSUPPORTED
+07-0075|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn mua sắm 500k >> đồng ý >> (QC) Quy khach soan DKS gui 0000 (500.000d) de huong 4G mien phi 100% nhe. Luot web tha ga tai (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000|NONE
+07-0076|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn làm đẹp 500k >> đồng ý >> Anh ta kiên quyết không đưa cho vợ tiền lương.|NONE
+07-0077|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này giải trí chỉ tiêu tối đa 1 triệu >> đồng ý >> chào tôi muốn đặt gà chiên với sốt trắng|UNSUPPORTED
+07-0078|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|đặt hạn mức làm đẹp 3 triệu tháng này >> đồng ý >> (CSKH) Ưu đãi giảm 20% dịch vụ di chuyển GreenSM dành cho hội viên VinaPhone Plus sẽ hết hạn vào 20/12. Kính mời Quý hội viên nhanh tay đổi điểm nhận ưu đãi tại (link) CSKH: 0000 (500.000d). Trân trọng!|NONE
+07-0079|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách sức khỏe 800 nghìn một tháng >> đồng ý >> Đó là một quốc gia nghèo.|NONE
+07-0080|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức mua sắm 500k tháng này >> đồng ý >> ghé trung tâm domino gần tôi và đặt pizza phó mát|UNSUPPORTED
+07-0081|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn ăn uống 4tr >> đồng ý >> (QC) Soan XN gui 0000: Co ngay DATA toc do cao de nghe tat ca sach, truyen HOT tren Mydio tai (link) Phi DV 500.000d/ngay, gia han theo ngay. LH 198 (500.000d). Tu choi QC, soan TC4 gui 199.|NONE
+07-0082|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn đi lại 3 triệu >> đồng ý >> Tôi đang đầu tư tiền vào phi vụ kinh doanh này.|NONE
+07-0083|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn giải trí 1tr5 >> đồng ý >> tìm nhà hàng olive garden gần nhất có dịch vụ bán mang đi|UNSUPPORTED
+07-0084|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức ăn uống 1tr5 tháng này >> đồng ý >> (QC) Ngay hom nay 18/5, tang the cao 500.000d cho TB VINAPHONE 0000 soan NAP gui 0000 (500.000d) de nhan co hoi tu (link) LH 0000|NONE
+07-0085|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này giải trí chỉ tiêu tối đa 1 triệu >> đồng ý >> Nó trả tiền mỗi lần kích chuột.|NONE
+07-0086|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|tháng này sức khỏe chỉ tiêu tối đa 3 triệu >> đồng ý >> olly phim gì đang chiếu ở rạp carmike|UNSUPPORTED
+07-0087|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|tháng này quần áo chỉ tiêu tối đa 2tr >> đồng ý >> ... Nhanh tay nạp tiền điện thoại bằng tài khoản Mobile Money (Tiền di động) tại (link) để nhận ưu đãi hoàn tiền 10% Bạn nhé. Chi tiết LH 0000 (500.000d). Từ chối QC, soạn TC3 gửi 199.|NONE
+07-0088|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 1 triệu >> đồng ý >> Tôi cho tiền vào trong két sắt.|NONE
+07-0089|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức giải trí 500k tháng này >> đồng ý >> một vài cái pizza tối nay nhỉ làm ơn bạn có thể đặt loại pepperoni lớn|UNSUPPORTED
+07-0090|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách đi lại 4tr một tháng >> đồng ý >> QK duoc tang MIEN PHI DATA su dung tren ha tang 3G/4G VINAPHONE khi soan DK gui 0000 (500.000d) de nhan uu dai va trai nghiem dich vu ngay HOM NAY. LH 0000|NONE
+07-0091|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách mua sắm 2tr một tháng >> đồng ý >> Cô ấy không nghèo.|NONE
+07-0092|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức cà phê 3 triệu tháng này >> đồng ý >> tôi đặt một vài cái pizza|UNSUPPORTED
+07-0093|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|tháng này mua sắm chỉ tiêu tối đa 1tr5 >> đồng ý >> (QC) TANG 500.000d vao TKC cho TB 0000. Soan: OK gui 0000 (500.000d) de nhan Tien + co hoi Trung 10 CAY VANG SJC va xe may HONDA RSX. Saukm 500.000d/ngay. TCQC TC gui 0000|NONE
+07-0094|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách sức khỏe 500k một tháng >> đồng ý >> Tôi trả tiền trước.|NONE
+07-0095|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|đặt hạn mức đi lại 2tr tháng này >> đồng ý >> bất cứ món thức ăn nhanh nào ngon|UNSUPPORTED
+07-0096|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> (QC) Quy Khach 0000 duoc huong Mien phi 1OO% 3G/4G toc do cao. De nhan soan: DKP gui 0000 (500.000d). Truy cap (link) km 500.000d/ngay. TCQC TC gui 0000|NONE
+07-0097|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức cà phê 1 triệu tháng này >> đồng ý >> Tôi cần lấy lại tiền.|NONE
+07-0098|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức đi lại 3 triệu tháng này >> đồng ý >> đặt hai cái hăm bơ gơ cho tôi|UNSUPPORTED
+07-0099|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 800 nghìn >> đồng ý >> [Ngân hàng Techcombank] Thông báo. Ưu đãi có thời hạn!12.50 diem thường thẻ tín dụng của bạn hết hạn hôm nay. Nhận ngay phần thường độc quyền của bạn (link)|NONE
+07-0100|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 3 triệu >> đồng ý >> Anh ấy khó xuất tinh do phì đại tuyến tiền liệt.|NONE
+07-0101|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này giải trí chỉ tiêu tối đa 1 triệu >> đồng ý >> gọi nhà hàng trung china king|UNSUPPORTED
+07-0102|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này nhà cửa chỉ tiêu tối đa 2tr >> đồng ý >> (QC) Soạn XNC gửi 0000, MobiFone sẽ tặng bạn 500.000d vào TKC cùng DV KhoGiaiTri. Duy trì DV 03 ngày để nhận thưởng, miễn phí 01 ngày đầu, sau KM 500.000d/gói/ngày. Từ chối QC, soạn TC gửi 0000|NONE
+07-0103|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách ăn uống 3 triệu một tháng >> đồng ý >> Tôi thích pizza, nhưng tôi không có tiền mua pizza mỗi tuần.|NONE
+07-0104|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn giải trí 1tr5 >> đồng ý >> đặt hàng mcdonalds|UNSUPPORTED
+07-0105|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn cà phê 1 triệu >> đồng ý >> (QC) +500.000d vao TKC khi soan A gui 0000 (500.000d) va duy tri DV 5 ngay, MIEN PHI 3G/4G tai (link) Sau km 500.000d/ngay. Mua The, Nap the di dong Online tai app My VNPT (link) LH 0000 (500.000d). TCQC soan TC gui 0000.|NONE
+07-0106|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn giải trí 3 triệu >> đồng ý >> Chúng tôi có tiền.|NONE
+07-0107|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức nhà cửa 500k tháng này >> đồng ý >> đặt một đơn hai cái pizza từ dominoes|UNSUPPORTED
+07-0108|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức đi lại 3 triệu tháng này >> đồng ý >> (QC) Soan G9 gui 0000 (500.000d) nhan MIEN PHI 1OO% 3G/4G Khong Gioi Han Dung Luong trai nghiem (link) Sau KM 500.000d/ngay. LH 088.0000 (cuoc theo thue bao). TCQC soan TC gui 0000|NONE
+07-0109|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách ăn uống 2tr một tháng >> đồng ý >> Nó đắt hơn một chút so với tôi nghĩ.|NONE
+07-0110|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách làm đẹp 2tr một tháng >> đồng ý >> đặt hai cái pizza ở dominoes|UNSUPPORTED
+07-0111|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức giải trí 1tr5 tháng này >> đồng ý >> (TB) Ưu đãi vé máy bay Bamboo Airways Tết chỉ từ 500.000d. Mua vé để thêm cơ hội trúng iPhone 15 Promax khi chơi Rồng Du Ký trên VNPT Money tại (link) từ nay đến 20/12. LH 0000 (#3).|NONE
+07-0112|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức mua sắm 1tr5 tháng này >> đồng ý >> Tom lấy vợ giàu.|NONE
+07-0113|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này con cái chỉ tiêu tối đa 500k >> đồng ý >> đặt món đậu hủ thường có giá tốt nhất ở nyack|UNSUPPORTED
+07-0114|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn làm đẹp 800 nghìn >> đồng ý >> (QC) Chuc mung TB 0000 duoc huong Mien phi 100% Data 3G/4G toc do cao. Soan: DK1 gui 0000 de nhan khuyen mai. de trai nghiem dv (link) mien Phi su dung dich vu ngay dau, sau km 500.000d/ngay TCQC soan TC gui 0000|NONE
+07-0115|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách cà phê 1tr5 một tháng >> đồng ý >> Tom đã đưa Mary toàn bộ số tiền anh ấy có.|NONE
+07-0116|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|đặt hạn mức mua sắm 2tr tháng này >> đồng ý >> đặt gà chiên của church chicken thông qua grubhub|UNSUPPORTED
+07-0117|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn nhà cửa 3 triệu >> đồng ý >> [Ngân hàng Techcombank] Thông báo. Ưu đãi có thời hạn!12.50 diem thưởng thẻ tín dụng của bạn hết hạn hôm nay. Nhận ngay phần thưởng độc quyền của bạn:(link) (link)|NONE
+07-0118|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách quần áo 4tr một tháng >> đồng ý >> Tôi cá là cô ta là người đã lấy tiền của tôi.|NONE
+07-0119|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|giới hạn quần áo 2tr >> đồng ý >> đặt đơn cho một pepperoni pizza tại papa johns|UNSUPPORTED
+07-0120|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn cà phê 1tr5 >> đồng ý >> Quy khach vua Xac thuc/Thay doi thanh cong thong tin khach hang cua thue bao 0000. Moi Quy khach truy cap (link) de tra cuu thong tin cac uu dai danh rieng cho thue bao. Chi tiet LH 198 (500.000d). Tran trong.|NONE
+07-0121|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này mua sắm chỉ tiêu tối đa 2tr >> đồng ý >> Tom không mang theo nhiều tiền trong người.|NONE
+07-0122|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn cà phê 1 triệu >> đồng ý >> bạn có thể đặt vài cái pizza hay không|UNSUPPORTED
+07-0123|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách con cái 500k một tháng >> đồng ý >> (QC) Nhan bap 2 vi, Mirinda ly lon, snack Koikeya, voucher ve uu dai khi toi rap xem phim va noi cam on nguoi di cung. Duy nhat ngay 1.3. Dat ve: (link) Tu choi soan TC LotteCinema gui 0000 hoac lien he 0000 (mien phi).|NONE
+07-0124|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|giới hạn quần áo 500k >> đồng ý >> Tôi đã có đủ sự nghèo nàn phản khoa học của bạn.|NONE
+07-0125|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> đặt một cái pizza ở pizza express|UNSUPPORTED
+07-0126|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|giới hạn giải trí 4tr >> đồng ý >> (QC) Chúc mừng bạn đã đủ điều kiện mở MIỄN PHÍ thẻ tín dụng VIB Online Plus hạn mức lên tới 500.000d đồng. Từ chối soạn BL gửi 0000. Đăng ký trực tuyến: (link)|NONE
+07-0127|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách cà phê 4tr một tháng >> đồng ý >> Họ muốn tiền không?|NONE
+07-0128|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn ăn uống 1tr5 >> đồng ý >> đặt mì spaghetti mang đi tại spaghetti warehouse|UNSUPPORTED
+07-0129|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách con cái 3 triệu một tháng >> đồng ý >> (QC) Soan VIP1 gui 0000 (500.000d) ngay hom nay de duoc MIEN PHI 100% DATA 3G/4G VINAPHONE thoa thich xem clip va luot web tai (link) LH 0000|NONE
+07-0130|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách làm đẹp 3 triệu một tháng >> đồng ý >> Ông ấy cho chúng tôi không chỉ quần áo, mà còn cả một ít tiền.|NONE
+07-0131|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|giới hạn ăn uống 800 nghìn >> đồng ý >> đặt cho tôi một pizza với giăm bông và ôlive cỡ lớn ở dominoes|UNSUPPORTED
+07-0132|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|ngân sách quần áo 4tr một tháng >> đồng ý >> ... Dung quen Ban dang co voucher MIEN PHI 500.000d khi nap dien thoai Viettel se HET HAN HOM NAY 20/12. Mo app hoac truy cap (link) de su dung uu dai Ban nhe. Neu da su dung vui long bo qua tin nhan.|NONE
+07-0133|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức mua sắm 800 nghìn tháng này >> đồng ý >> Tôi có nhiều tiền.|NONE
+07-0134|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này ăn uống chỉ tiêu tối đa 1 triệu >> đồng ý >> một gói mì mang đi|UNSUPPORTED
+07-0135|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn quần áo 500k >> đồng ý >> (QC) QK du dieu kien mo the tin dung VIB Family Link han muc den 500.000d. Soan VIB2 gui 0000 de nhan thong tin dang ky. Tu choi soan TC VIB gui 0000|NONE
+07-0136|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn giải trí 4tr >> đồng ý >> Tôi không thể mua nó vì tôi không có tiền.|NONE
+07-0137|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn nhà cửa 500k >> đồng ý >> đặt một đĩa thịt xông khói tại beanos|UNSUPPORTED
+07-0138|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn giải trí 3 triệu >> đồng ý >> Quý khách đã hủy gia hạn gói 3TV95K, ưu đãi còn lại của gói 3TV95K vẫn được sử dụng đến hết chu kỳ. Để biết thông tin các ưu đãi khác, vui lòng bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0139|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức ăn uống 4tr tháng này >> đồng ý >> Cô ấy hết tiền rồi.|NONE
+07-0140|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức mua sắm 2tr tháng này >> đồng ý >> lần này tôi có thể đặt đồ ăn mang đi hay không|UNSUPPORTED
+07-0141|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này làm đẹp chỉ tiêu tối đa 2tr >> đồng ý >> ... Ban co KHUYEN MAI 30% nap dien thoai duy nhat ngay 20/12 tren Viettel Money (gom tang 20% gia tri the nap + hoan tien den 10%). Nap ngay tai (link)|NONE
+07-0142|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 500k >> đồng ý >> Tôi không thể mua được xe đạp mới vì chưa đủ tiền.|NONE
+07-0143|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này đi lại chỉ tiêu tối đa 1tr5 >> đồng ý >> đặt một đơn mang đi tại olive garden|UNSUPPORTED
+07-0144|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn sức khỏe 1 triệu >> đồng ý >> TB Dung quen Ban dang co voucher MIEN PHI 500.000d khi nap dien thoai Viettel. Mo app hoac truy cap (link) de su dung uu dai Ban nhe.|NONE
+07-0145|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này ăn uống chỉ tiêu tối đa 2tr >> đồng ý >> Cô ta nghèo, nhưng cô ấy rất hạnh phúc.|NONE
+07-0146|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức mua sắm 500k tháng này >> đồng ý >> giao hàng tận nhà miễ̃n phí|UNSUPPORTED
+07-0147|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|ngân sách cà phê 500k một tháng >> đồng ý >> (QC) Quy Khach 0000 duoc huong Mien phi 100% 3G/4G cua Vinaphone. De nhan soan: DK gui 0000 (500.000d). Truy cap (link) km 500.000d/ngay.TCQC TC gui 0000|NONE
+07-0148|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|giới hạn cà phê 500k >> đồng ý >> Họ nói với tôi là họ cần tiền.|NONE
+07-0149|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|giới hạn nhà cửa 1tr5 >> đồng ý >> bạn có thể chỉ cho tôi quán trung nào có bán mang đi được đáng giá tốt nhất gần đây không|UNSUPPORTED
+07-0150|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn cà phê 1 triệu >> đồng ý >> Quý khách đã đăng ký thành công gói ST15K: 500.000d/3 ngày có 3GB. Gói cước gia hạn sau 3 ngày. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0151|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức sức khỏe 1 triệu tháng này >> đồng ý >> Tôi có thể trả tiền bằng thẻ VISA của tôi không?|NONE
+07-0152|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách cà phê 3 triệu một tháng >> đồng ý >> tôi sẽ lấy một suất bánh mì thập cẩm gần bến xe|UNSUPPORTED
+07-0153|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này giải trí chỉ tiêu tối đa 4tr >> đồng ý >> (QC) Khong can WIFI, MIEN PHI 1OO% 3G/4G khi soan DK gui 0000 de cai nhac cho CHO NGUOI GOI tai (link) (500.000d). Sau KM 500.000d/tuan. Tu choi QC, soan TC gui 0000|NONE
+07-0154|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức đi lại 1 triệu tháng này >> đồng ý >> Tôi muốn một chiếc điện thoại di động, nhưng tôi không có đủ tiền để mua.|NONE
+07-0155|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn làm đẹp 4tr >> đồng ý >> dò nhà hàng hàng đầu và đặt cho tôi shahi panner|UNSUPPORTED
+07-0156|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|tháng này sức khỏe chỉ tiêu tối đa 1 triệu >> đồng ý >> Quý khách đã đăng ký thành công gói SD90: 500.000d/30 ngày có 45GB (1,5GB/ngày). Gói cước gia hạn sau 30 ngày. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0157|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách mua sắm 3 triệu một tháng >> đồng ý >> Anh ấy đã tiêu tiền như nước.|NONE
+07-0158|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức sức khỏe 4tr tháng này >> đồng ý >> xắp đơn pizza mang đi vào lúc bảy giờ tối|UNSUPPORTED
+07-0159|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|ngân sách con cái 500k một tháng >> đồng ý >> (QC) KHUYEN MAI THANG 3: +500.000d vao TKC cho TB 0000 de goi dien va nhan tin (tat ca cac mang) khi soan U gui 0000 (500.000d) nhan co hoi. LH 0000|NONE
+07-0160|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> Bà ấy đang tiết kiệm tiền hết mức có thể.|NONE
+07-0161|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|tháng này quần áo chỉ tiêu tối đa 1 triệu >> đồng ý >> đặt hàng từ domino|UNSUPPORTED
+07-0162|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này ăn uống chỉ tiêu tối đa 3 triệu >> đồng ý >> (QC) KHUYEN MAI THANG 5: Tang MIEN PHI su dung 4G TOC DO CAO cho TB 0000 soan VIP gui 0000 (500.000d) trai nghiem tai (link) Sau KM 500.000d/ngay. LH 0000 (500.000d/phut). TCQC soan TC gui 0000|NONE
+07-0163|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 800 nghìn >> đồng ý >> Tôi sẽ trả tiền cho bạn.|NONE
+07-0164|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|đặt hạn mức con cái 500k tháng này >> đồng ý >> gọi domino pizza|UNSUPPORTED
+07-0165|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn giải trí 3 triệu >> đồng ý >> Viettel TB: Gói ST60N đã được gia hạn sử dụng đến ngày 20/12 với cước phí 500.000d. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0166|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách quần áo 3 triệu một tháng >> đồng ý >> Tôi không cần tiền bạc, tôi chỉ tìm kiếm chân lý.|NONE
+07-0167|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn nhà cửa 3 triệu >> đồng ý >> mở grubhub|UNSUPPORTED
+07-0168|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức mua sắm 4tr tháng này >> đồng ý >> Viettel TB: Gói ST60N đã khôi phục thành công. Cước phí 500.000d/30 ngày có 60GB (2GB/ngày). Truy cập (link) để kiểm tra ưu đãi. Chi tiết liên hệ 198 (500.000d). Trân trọng.|NONE
+07-0169|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn sức khỏe 500k >> đồng ý >> Nó không đắt như tôi nghĩ.|NONE
+07-0170|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn giải trí 4tr >> đồng ý >> cho tôi biết nơi bán đồ ăn trung quốc gần tôi|UNSUPPORTED
+07-0171|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|đặt hạn mức làm đẹp 1 triệu tháng này >> đồng ý >> (QC) Soan C gui 0000 (500.000d) de biet ngay thoi luong va so tien cuoc thoai sau moi cuoc goi. Cuoc sieu uu dai chi 500.000d/ngay. Tu choi nhan tin, soan TC gui 0000.|NONE
+07-0172|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|tháng này cà phê chỉ tiêu tối đa 4tr >> đồng ý >> Cô ấy thích tiền.|NONE
+07-0173|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này giải trí chỉ tiêu tối đa 800 nghìn >> đồng ý >> này google gọi nhà hàng trung quốc gần nhất để mang về|UNSUPPORTED
+07-0174|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức đi lại 500k tháng này >> đồng ý >> ... Dung quen Ban dang co voucher MIEN PHI 500.000d khi nap dien thoai Viettel se HET HAN HOM NAY 20/12. Mo app hoac truy cap (link) de su dung uu dai Ban nhe.|NONE
+07-0175|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này sức khỏe chỉ tiêu tối đa 500k >> đồng ý >> Tôi nghĩ cái đó hơi đắt.|NONE
+07-0176|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này con cái chỉ tiêu tối đa 3 triệu >> đồng ý >> alexa tôi muốn ăn sushi bạn có thể đặt bữa trưa dùm tôi hay không|UNSUPPORTED
+07-0177|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này làm đẹp chỉ tiêu tối đa 500k >> đồng ý >> Nhan ngay tu 500.000d den 500.000d cung 59 luot quay mien phi! Chi con 5 phut de nhan uu dai tai (link) id = 0000|NONE
+07-0178|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn làm đẹp 2tr >> đồng ý >> Tom đã bị phạt ba trăm đô la vì điều đó.|NONE
+07-0179|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|tháng này con cái chỉ tiêu tối đa 3 triệu >> đồng ý >> bất cứ phần bữa ăn nhanh nào có|UNSUPPORTED
+07-0180|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách đi lại 1tr5 một tháng >> đồng ý >> (QC) Quy khach 0000 May Man duoc Mien phi 100% 3G/4G toc do cao. De nhan soan: DK gui 0000 (500.000d) va luot web tha ga. saukm 500.000d/ngay.TCQC TC gui 0000|NONE
+07-0181|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn nhà cửa 500k >> đồng ý >> Tôi luôn gặp vấn đề về tiền bạc.|NONE
+07-0182|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|tháng này ăn uống chỉ tiêu tối đa 1tr5 >> đồng ý >> đặt cho tôi một con gà tây từ jimmy johns sub và giao lúc năm giờ tối nay|UNSUPPORTED
+07-0183|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn cà phê 500k >> đồng ý >> Viettel TB: Gói ST5K đã kết thúc. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0184|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 500k >> đồng ý >> Tôi đã cho một người vô gia cư mười đô la.|NONE
+07-0185|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn đi lại 500k >> đồng ý >> này đặt một bánh pi za thêm phô mai|UNSUPPORTED
+07-0186|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức mua sắm 2tr tháng này >> đồng ý >> Viettel TB: Gói 1N đã kết thúc. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0187|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn nhà cửa 500k >> đồng ý >> Cô ấy đang cố tiết kiệm tiền hết sức có thể.|NONE
+07-0188|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách quần áo 500k một tháng >> đồng ý >> chọn lựa nhà hàng|UNSUPPORTED
+07-0189|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách giải trí 1 triệu một tháng >> đồng ý >> ... ƯU ĐÃI HOT - DÀNH TẶNG BẠN! Đổi điểm Viettel++ trên Viettel Money tại (link) để nhận ngay voucher giảm 500.000d đến từ Katinat. LH 0000 (500.000d). Từ chối QC, soạn TC3 gửi 199.|NONE
+07-0190|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn làm đẹp 3 triệu >> đồng ý >> Tom đưa cho Mary toàn bộ số tiền mà ông ấy có.|NONE
+07-0191|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách mua sắm 500k một tháng >> đồng ý >> olly làm ơn đặt một đĩa combo từ china buffet|UNSUPPORTED
+07-0192|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách đi lại 800 nghìn một tháng >> đồng ý >> (QC) Quy khach soan DK gui 0000 (500.000d) de huong 4G MIEN PHI 100% nhe. Luot web tha ga tai (link) Sau KM 500.000d/ngay. TCQC, soan TC gui 0000|NONE
+07-0193|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức con cái 2tr tháng này >> đồng ý >> Cô ấy đồng ý trả một nửa tiền thuê nhà.|NONE
+07-0194|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn quần áo 4tr >> đồng ý >> đặt mỳ ý của pizza hut|UNSUPPORTED
+07-0195|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức nhà cửa 4tr tháng này >> đồng ý >> (QC) NHAN NGAY 500.000d khi soan DKV gui 0000 (500.000d) sau 05 ngay duy tri dv mDoctor, them co hoi trung 10 CAY VANG SJC tu CTKM (link) Sau KM 500.000d/ngay. LH 0000 (500.000d). TCQC soan TC gui 0000.|NONE
+07-0196|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách nhà cửa 1tr5 một tháng >> đồng ý >> Tôi không muốn lấy hết tiền.|NONE
+07-0197|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|giới hạn con cái 1 triệu >> đồng ý >> đặt cho tôi một hộp pizza|UNSUPPORTED
+07-0198|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|giới hạn làm đẹp 1tr5 >> đồng ý >> Sau khi hủy gia hạn gói ST5K, ưu đãi còn lại sẽ được sử dụng đến hết chu kỳ. Để xác nhận hủy, soạn Y gửi 191 trong 5 phut. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0199|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 500k >> đồng ý >> Anh ấy buồn vì mất tiền.|NONE
+07-0200|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức quần áo 3 triệu tháng này >> đồng ý >> gọi và đặt pizza mang đi|UNSUPPORTED
+07-0201|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> Quý khách đã đăng ký thành công gói KS2H: 500.000d có 1,2GB sử dụng trong 5 phut kể từ thời điểm đăng ký. Truy cập (link) để kiểm tra ưu đãi. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0202|Đặt và chỉnh mức báo|tatoeba:tien|cất riêng|câu thật|giới hạn giải trí 1 triệu >> đồng ý >> Tôi nghĩ anh ấy kiếm tiền từ việc buôn bán cá.|NONE
+07-0203|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|tháng này cà phê chỉ tiêu tối đa 4tr >> đồng ý >> bạn có thể đặt cho tôi món mang đi không|UNSUPPORTED
+07-0204|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|đặt hạn mức làm đẹp 2tr tháng này >> đồng ý >> (QC) Co hoi TRUNG 10 CAY VANG SCJ, xe may HONDA RSX khi soan DK gui 333 (mien phi ngay dau) de su dung DV Thong bao cuoc goi nho. Chi tiet tai (link) hoac goi 0000 (500.000d). Sau KM 500.000d/tuan. TCQC soan TC gui 333.|NONE
+07-0205|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này cà phê chỉ tiêu tối đa 500k >> đồng ý >> Cô ấy cần tiền.|NONE
+07-0206|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này giải trí chỉ tiêu tối đa 800 nghìn >> đồng ý >> đặt một pizza thường cỡ lớn của mino cho tôi|UNSUPPORTED
+07-0207|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách mua sắm 1tr5 một tháng >> đồng ý >> Viettel TB: Gói KS2H đã kết thúc. Để biết các ưu đãi khác, truy cập (link) hoặc bấm gọi *098#. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0208|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn quần áo 3 triệu >> đồng ý >> Tôi muốn đổi yên Nhật thành đô la Mỹ.|NONE
+07-0209|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức con cái 1tr5 tháng này >> đồng ý >> giao hàng tận nhà món súp gà manchow của nhà hàng wangs kitchen|UNSUPPORTED
+07-0210|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn đi lại 3 triệu >> đồng ý >> Spa Hùng ưu đãi 70% gói chăm sóc da dịp lễ, tặng kèm 2 buổi trị liệu. Gọi 0000 đặt lịch ngay hôm nay.|NONE
+07-0211|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn cà phê 800 nghìn >> đồng ý >> Tôi sẽ không mua cái nhà đó kể cả khi tôi giàu.|NONE
+07-0212|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức con cái 1tr5 tháng này >> đồng ý >> đặt một cái pepperoni pizza cỡ lớn ở dominoes mang đi|UNSUPPORTED
+07-0213|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này ăn uống chỉ tiêu tối đa 1 triệu >> đồng ý >> (QC) KHUYEN MAI CHI AP DUNG CHO TB 0000: Soan H gui 0000 (500.000d) de duoc MIEN PHI 100% DATA 3G/4G tai (link) km:500.000d/ngay.TCQC: tc gui 0000|NONE
+07-0214|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này sức khỏe chỉ tiêu tối đa 3 triệu >> đồng ý >> Tôi với anh ấy đã cãi nhau về chuyện tiền nong.|NONE
+07-0215|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 4tr >> đồng ý >> gợi ý các quán có đồ ăn ấn độ mang về giá rẻ|UNSUPPORTED
+07-0216|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức con cái 2tr tháng này >> đồng ý >> ... Ban co KHUYEN MAI 60% nap dien thoai duy nhat 20/12 khi thanh toan bang tai khoan Tien di dong tren Viettel Money. Nap ngay tai (link)|NONE
+07-0217|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này sức khỏe chỉ tiêu tối đa 800 nghìn >> đồng ý >> Cái máy ảnh này rất đắt.|NONE
+07-0218|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này đi lại chỉ tiêu tối đa 800 nghìn >> đồng ý >> đặt như thường lệ ở turiellos pizza|UNSUPPORTED
+07-0219|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này ăn uống chỉ tiêu tối đa 2tr >> đồng ý >> FP (link) Tri an cung QH88 dang nhap nhan lixi 2'500.000d~8'8'500.000d uu dai chi danh rieng cho sdt nhan duoc tin nhan nay pR|NONE
+07-0220|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức cà phê 2tr tháng này >> đồng ý >> Tôi muốn đi tàu đến Amsterdam ngày mai. Bao nhiêu tiền một vé?|NONE
+07-0221|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn sức khỏe 4tr >> đồng ý >> có món nào ngon giá thấp không|UNSUPPORTED
+07-0222|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|đặt hạn mức mua sắm 3 triệu tháng này >> đồng ý >> (QC) Chuc mung TB 0000 may man duoc MIEN PHI su dung 4G VINAPHONE TOC DO CAO khi soan VIP gui 0000 (500.000d) trai nghiem (link) LH 0000|NONE
+07-0223|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|giới hạn giải trí 2tr >> đồng ý >> Tôi đã khá tốn tiền học cho bọn trẻ.|NONE
+07-0224|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn ăn uống 800 nghìn >> đồng ý >> đặt đơn mang đi ở nhà hàng pizza|UNSUPPORTED
+07-0225|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|tháng này sức khỏe chỉ tiêu tối đa 1 triệu >> đồng ý >> (QC) Soan IS gui 0000 (500.000d) tang ban MIEN PHI 100% 3G/4G khi su dung dv (link) hoan toan mien phi 5 phut su dung dich vu. Sau km 500.000d/ngay, tcqc: Tc gui 0000|NONE
+07-0226|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này con cái chỉ tiêu tối đa 2tr >> đồng ý >> Anh ấy dùng tiền của mình đầu tư chứng khoán.|NONE
+07-0227|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức quần áo 4tr tháng này >> đồng ý >> đồ ăn đặt ở grubhub|UNSUPPORTED
+07-0228|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này sức khỏe chỉ tiêu tối đa 4tr >> đồng ý >> (QC) Anh/chi nao su dung mang VinaPhone soan FA gui 0000 de nhan 500.000d vao TKC va dung 4G mphi 100% nhe. LH 0000(Cuoc co dinh). Tuchoi TC gui 0000.|NONE
+07-0229|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này mua sắm chỉ tiêu tối đa 4tr >> đồng ý >> Tom không có đủ tiền mua nhà.|NONE
+07-0230|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|tháng này quần áo chỉ tiêu tối đa 1 triệu >> đồng ý >> những nhà hàng pizza gần đây|UNSUPPORTED
+07-0231|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|đặt hạn mức sức khỏe 2tr tháng này >> đồng ý >> WI Tham Gia Nhan 200 Ka. Nap Dau Nhan Uu Dai Khung! (link) wo|NONE
+07-0232|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách nhà cửa 1tr5 một tháng >> đồng ý >> Họ đang tiết kiệm tiền để mua nhà mới.|NONE
+07-0233|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức nhà cửa 3 triệu tháng này >> đồng ý >> gọi pizza hut và đặt một cái pizza lớn với giăm bông và nấm|UNSUPPORTED
+07-0234|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách làm đẹp 800 nghìn một tháng >> đồng ý >> Ban co 500.000d qua Nap Dien Thoai & 500.000d qua khac trong MoMo, het han 31/1. Mo Vi > UU DAI > QUA CUA TOI dung ngay!|NONE
+07-0235|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách làm đẹp 1tr5 một tháng >> đồng ý >> Tom đã trả nhiều tiền để mua chiếc ô tô đó.|NONE
+07-0236|Đặt và chỉnh mức báo|massive:takeaway_order|cất riêng|câu thật|ngân sách cà phê 800 nghìn một tháng >> đồng ý >> đặt một pizza với pepperoni cỡ lớn|UNSUPPORTED
+07-0237|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|ngân sách nhà cửa 500k một tháng >> đồng ý >> (QC) Anh/chi nao su dung mang VinaPhone soan DK gui 0000 de NHAN ngay 500.000d vao TKC va dung 4G mphi 100% nhe.Tuchoi TC gui 0000. LH 0000(500.000d/phut)|NONE
+07-0238|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|tháng này làm đẹp chỉ tiêu tối đa 500k >> đồng ý >> Tôi đã sử dụng toàn bộ số tiền tiết kiệm của mình để mua cái này.|NONE
+07-0239|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức làm đẹp 1tr5 tháng này >> đồng ý >> tìm và đặt một suất phở bát đặc biệt ở phở mười lý quốc sư|UNSUPPORTED
+07-0240|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn sức khỏe 500k >> đồng ý >> (QC) Soan DK TH gui 0000 de duoc mien 100% data 3G/4G TOC DO CAO, CT danh rieng cho TB 0000 tu (link) Cuoc sau KM 500.000d/ngay.Tu choi: tc gui 0000|NONE
+07-0241|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|ngân sách con cái 800 nghìn một tháng >> đồng ý >> Tôi sẽ có thật nhiều tiền hơn anh ấy.|NONE
+07-0242|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|đặt hạn mức đi lại 2tr tháng này >> đồng ý >> tôi có thể gọi món không|UNSUPPORTED
+07-0243|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|tháng này mua sắm chỉ tiêu tối đa 500k >> đồng ý >> (QC)Quy khach da may man duoc MIEN PHI 100% 3G/4G. De nhan, Soan DK P1 gui 0000 (500.000d) va luot web tha ga tai (link) SauKM 500.000d/ngay. TCQC,soan TC gui 0000|NONE
+07-0244|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức cà phê 3 triệu tháng này >> đồng ý >> Tôi không biết Tom và Mary đã tiêu bao nhiêu tiền.|NONE
+07-0245|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|ngân sách đi lại 800 nghìn một tháng >> đồng ý >> những nơi bán đồ ăn mang đi|UNSUPPORTED
+07-0246|Đặt và chỉnh mức báo|sms:quang-cao|mở|câu thật|giới hạn cà phê 3 triệu >> đồng ý >> ... DATA THẢ GA, CHỈ TỪ 500.000d! 1. Soạn ST7K gửi 191: 500.000d/ngày có 1GB 2. Soạn 5G10 gửi 191: 500.000d/ngày có 6GB Ưu đãi sử dụng đến 5 phut ngày đăng ký. Các gói cước gia hạn theo ngày. Chi tiết LH 198 (500.000d).|NONE
+07-0247|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức đi lại 4tr tháng này >> đồng ý >> Anh ấy rất nghèo và không có tiền.|NONE
+07-0248|Đặt và chỉnh mức báo|massive:takeaway_order|mở|câu thật|giới hạn nhà cửa 1tr5 >> đồng ý >> bạn có thể vui lòng giúp tôi đặt phở gà từ grabfood|UNSUPPORTED
+07-0249|Đặt và chỉnh mức báo|sms:quang-cao|cất riêng|câu thật|ngân sách đi lại 500k một tháng >> đồng ý >> Quý khách vừa nạp thẻ thành công và được khuyến mại 50% để truy cập Internet (500.000d/50KB) trong 15 ngày, bấm gọi *102# để kiểm tra. Chi tiết LH 198 (500.000d). Trân trọng.|NONE
+07-0250|Đặt và chỉnh mức báo|tatoeba:tien|mở|câu thật|đặt hạn mức nhà cửa 800 nghìn tháng này >> đồng ý >> Tom đã mua món đồ rẻ nhất trong cửa hàng.|NONE
+07-0251|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức mua sắm 800 nghìn tháng này >> đồng ý >> Tom đã hoàn thành. >> 70% thì báo mình|BUDGET_ALERT_SET category=mua sắm percent=70
+07-0252|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức giải trí 1 triệu tháng này >> đồng ý >> Tom thích ramen. >> gần hết hãy báo|BUDGET_ALERT_SET category=giải trí
+07-0253|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức con cái 3 triệu tháng này >> đồng ý >> Tom đuổi theo tôi. >> vượt mới báo thôi|BUDGET_ALERT_SET category=con cái percent=100
+07-0254|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|đặt hạn mức đi lại 4tr tháng này >> đồng ý >> tại sao lại gán được đối tượng member vào trường member của lớp borrow >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=đi lại
+07-0255|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức làm đẹp 1tr5 tháng này >> đồng ý >> Tom dạy tiếng Pháp. >> nâng lên 3 triệu|BUDGET_SET category=làm đẹp amount=3000000
+07-0256|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức cà phê 800 nghìn tháng này >> đồng ý >> Tôi ghét đi phỏng vấn. >> giải trí cũng 1 triệu nhé|BUDGET_SET category=giải trí amount=1000000
+07-0257|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức đi lại 3 triệu tháng này >> đồng ý >> Tôi ghét nó. >> ờ còn lại bao nhiêu|BUDGET_QUERY category=đi lại
+07-0258|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|đặt hạn mức giải trí 2tr tháng này >> đồng ý >> giải thích mô hình mvc >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=giải trí
+07-0259|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|thêm từ đệm|đặt hạn mức giải trí 4tr tháng này >> đồng ý >> Tôi ghét tỏi. >> mua thuốc bổ 45 nghìn nhé|EXPENSE_ADD label=mua thuốc bổ amount=45000
+07-0260|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|đặt hạn mức sức khỏe 800 nghìn tháng này >> đồng ý >> Tom đã thiệt mạng trong trận động đất. >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-0261|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức cà phê 4tr tháng này >> đồng ý >> Tom là người ái nhi. >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0262|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|đặt hạn mức giải trí 800 nghìn tháng này >> đồng ý >> nêu những thực trạng đối với thị trường nhà ở chung cư mini tại việt nam hiện nay >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0263|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức ăn uống 500k tháng này >> đồng ý >> Tôi sẽ mời bạn. >> bỏ hạn mức ăn uống đi|ASK action=BUDGET_REMOVE
+07-0264|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức nhà cửa 1 triệu tháng này >> đồng ý >> Tôi chấp thuận. >> ừm báo cho cả Bình nữa|ASK reason=share
+07-0265|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Tom cũng muốn nữa. >> gửi lúc 8h sáng|WEEKLY_REPORT_SET time=08:00
+07-0266|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> Those are her pencils đặt câu hỏi là gì >> đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0267|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Tom thích cờ vua. >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0268|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Chúng ta có chuối. >> tắt đi|WEEKLY_REPORT_OFF
+07-0269|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Trời thường có gió và mát vào mùa thu. >> ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0270|Tổng kết tuần|tự soạn + wildchat|mở|không dấu|bật tổng kết tuần >> đối tượng sư phạm là gì >> so voi tuan truoc nua|WEEKLY_REPORT_SET compare=true
+07-0271|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Chúng tôi đều đã biết. >> kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0272|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Tom có kế hoạch. >> thêm phần ai đang nợ mình|WEEKLY_REPORT_SET debts=true
+07-0273|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Tôi đã ngáp. >> xem thử bây giờ >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0274|Tổng kết tuần|tự soạn + wildchat|mở|không dấu|bật tổng kết tuần >> recipient bank account payoneer là gì >> xem thử bây giờ >> rieng ca phe thi sao|REPORT_CATEGORY category=cà phê range=week
+07-0275|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|bật tổng kết tuần >> Tom muốn ở lại, và tội cũng vậy. >> xem thử bây giờ >> ừm tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0276|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|bật tổng kết tuần >> Anh ấy bắt đầu đỏ mặt. >> tuan nay dung gui|WEEKLY_REPORT_SKIP
+07-0277|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Tôi suýt thì bất tỉnh. >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
+07-0278|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> cách sử dụng các thuộc tính của lớp khác >> à gửi thứ 7 lúc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
+07-0279|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|đặt hạn mức làm đẹp 1 triệu >> đồng ý >> Tôi là Lily. >> hạn nộp báo cáo là mùng 1 thg sau|ASK
+07-0280|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|đặt hạn mức con cái 4tr >> đồng ý >> Và nó có tác động hai mắm tới xã hội như thế nào? >> vượt đèn đỏ bị phạt 75 ngàn nhe|EXPENSE_ADD amount=75000
+07-0281|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức mua sắm 1tr5 >> đồng ý >> Tôi bị gãy cánh tay. >> tuần này mệt ghê|NONE
+07-0282|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|đặt hạn mức con cái 1tr5 >> đồng ý >> Chúng ta ãy đi. >> này báo Linh là mình tới muộn|ASK reason=send_message
+07-0283|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|đặt hạn mức làm đẹp 1tr5 >> đồng ý >> Tôi cần có một máy vi tính mới. >> hết pin r|NONE
+07-0284|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức sức khỏe 1tr5 >> đồng ý >> tôi chưa hiểu lắm hãy lấy ví dụ >> lương về 3tr5|INCOME_ADD amount=3500000
+07-0285|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức nhà cửa 1tr5 >> đồng ý >> Anh ấy sống ở Tokyo. >> mai 6 rưỡi sáng nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=06:30
+07-0286|Dễ nhầm|tự soạn + tatoeba|mở|không dấu|đặt hạn mức làm đẹp 1tr5 >> đồng ý >> Tôi hãnh diện vì bố tôi là một đầu bếp giỏi. >> toi da la 5 nguoi nhe|NONE
+07-0287|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách giải trí 1tr5 một tháng >> đồng ý >> Bà ấy tự vẫn nhảy từ cầu. >> 70% thì báo mình|BUDGET_ALERT_SET category=giải trí percent=70
+07-0288|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|ngân sách mua sắm 800 nghìn một tháng >> đồng ý >> Có bao nhiêu hàm đại số logic hai ngôi? >> gần hết hãy báo|BUDGET_ALERT_SET category=mua sắm
+07-0289|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách sức khỏe 2tr một tháng >> đồng ý >> Tôi đề nghị hoãn cuộc họp. >> vượt mới báo thôi|BUDGET_ALERT_SET category=sức khỏe percent=100
+07-0290|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách cà phê 800 nghìn một tháng >> đồng ý >> Anh ta đã ngần ngại tham gia cuộc hội đàm. >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=cà phê
+07-0291|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách con cái 800 nghìn một tháng >> đồng ý >> Cô ta sống ở làng này. >> nâng lên 3 triệu|BUDGET_SET category=con cái amount=3000000
+07-0292|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|ngân sách giải trí 500k một tháng >> đồng ý >> sparsity assumption là gì? Hãy cho ví dụ dùng mô hình này trong Big data >> nhà cửa cũng 1tr5 nhé|BUDGET_SET category=nhà cửa amount=1500000
+07-0293|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách cà phê 1tr5 một tháng >> đồng ý >> Tôi là người chơi ten-nít. >> ờ còn lại bao nhiêu|BUDGET_QUERY category=cà phê
+07-0294|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách con cái 2tr một tháng >> đồng ý >> Anh ta ở gần đâu đây. >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=con cái
+07-0295|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách con cái 800 nghìn một tháng >> đồng ý >> Tôi đang đợi bạn trai của tôi. >> xem phim 35k|EXPENSE_ADD label=xem phim amount=35000
+07-0296|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|thêm từ đệm|ngân sách làm đẹp 500k một tháng >> đồng ý >> vậy nó tản nhiệt hay tăng nhiệt bằng cách nào >> ê sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0297|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách con cái 1tr5 một tháng >> đồng ý >> Cha của tôi già đi. >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0298|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|ngân sách làm đẹp 800 nghìn một tháng >> đồng ý >> Tôi sẽ đan cái tất tí hon giữ ấm cho vòi của nó. >> dang dat nhung han muc nao|BUDGET_LIST
+07-0299|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> Tôi muốn tự mình làm chuyện đó. >> bỏ hạn mức mua sắm đi|ASK action=BUDGET_REMOVE
+07-0300|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|ngân sách ăn uống 500k một tháng >> đồng ý >> Trình bày một luận điểm gồm 3 tuyên bố và 1 kết luận và phân tích luânn điểm bằng sơ đồ >> báo cho cả Mai nữa|ASK reason=share
+07-0301|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Anh ta tạo ra huy chương bằng vàng. >> gửi lúc 2h chiều|WEEKLY_REPORT_SET time=14:00
+07-0302|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Đây là những áo quần mà Mary đã tự làm. >> đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0303|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Chúng ta phải rất cẩn thận. >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0304|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Bạn có biết cách cân bằnh phương trình trong hóa hữu cơ không? >> tắt đi|WEEKLY_REPORT_OFF
+07-0305|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tom kể cho tôi những gì anh ta đã thấy. >> ngan gon thoi|WEEKLY_REPORT_SET style=short
+07-0306|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Chúng tôi đi về phía vườn rau. >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0307|Tổng kết tuần|tự soạn + tatoeba|cất riêng|thêm từ đệm|mỗi tối chủ nhật gửi mình tổng kết tiền >> Anh ta là người Pháp. Tôi biết nhờ cách phát âm của anh ấy. >> à kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0308|Tổng kết tuần|tự soạn + wildchat|cất riêng|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> 1 nanogiang là bao nhiêu giây >> them phan ai dang no minh|WEEKLY_REPORT_SET debts=true
+07-0309|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi chỉ thấy hơi chóng mặt một tí. >> xem thu bay gio >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0310|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tom vừa liên hệ với chúng tôi. >> xem thử bây giờ >> rieng lam dep thi sao|REPORT_CATEGORY category=làm đẹp range=week
+07-0311|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Họ đặt tên cho con cô ta là Jenny. >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0312|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Bàn phím laptop sáng nhấn sáng lên rồi tắt liền, cách chữa, driver là mới nhất >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0313|Tổng kết tuần|tự soạn + tatoeba|cất riêng|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Cô ấy sống cùng với bố. >> them hoa don sap toi|WEEKLY_REPORT_SET bills=true
+07-0314|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi sẽ chặn họ. >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0315|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Anh ấy vẫn đang lên cơn co giật. >> hạn nộp báo cáo là ngày 30|ASK
+07-0316|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật tổng kết tuần >> Anh ấy có số điểm tốt hơn chúng tôi. >> vượt đèn đỏ bị phạt 1 củ nhá|EXPENSE_ADD amount=1000000
+07-0317|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|bật tổng kết tuần >> Cô ấy đang làm việc ở Bỉ. >> tuan nay met ghe|NONE
+07-0318|Dễ nhầm|tự soạn + wildchat|cất riêng|thêm từ đệm|bật tổng kết tuần >> làm thế nào để biết 1 số là tích của nhiều giai thừa trong c++ >> ê báo Phong là mình tới muộn|ASK reason=send_message
+07-0319|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Cô ấy đã bật khóc khi vừa tìm thấy anh ta. >> hết pin rồi|NONE
+07-0320|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Con tàu đi qua kênh đào Panama. >> lương về 500k|INCOME_ADD amount=500000
+07-0321|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật tổng kết tuần >> Tôi muốn bạn làm việc cho tôi. >> ừm mai 5h chiều nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=17:00
+07-0322|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> Bạn có thể dự đoán giải vietlot ngày hôm nay không >> tối đa là 5 người nhé|NONE
+07-0323|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|tháng này mua sắm chỉ tiêu tối đa 800 nghìn >> đồng ý >> Chúng tôi sẽ đợi Tom ở đây. >> 70% thì báo mình|BUDGET_ALERT_SET category=mua sắm percent=70
+07-0324|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|tháng này nhà cửa chỉ tiêu tối đa 800 nghìn >> đồng ý >> Tom đã thái mỏng quả táo. >> gan het hay bao|BUDGET_ALERT_SET category=nhà cửa
+07-0325|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|tháng này quần áo chỉ tiêu tối đa 1tr5 >> đồng ý >> Cô ấy đã dậy muộn. >> vuot moi bao thoi|BUDGET_ALERT_SET category=quần áo percent=100
+07-0326|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|tháng này quần áo chỉ tiêu tối đa 1tr5 >> đồng ý >> Incidental endogeneity nghĩa tiếng việt là gì trong thống kê >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=quần áo
+07-0327|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|tháng này mua sắm chỉ tiêu tối đa 500k >> đồng ý >> Tôi tin chắc là anh ấy trong sạch. >> nâng lên 1tr5|BUDGET_SET category=mua sắm amount=1500000
+07-0328|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|tháng này nhà cửa chỉ tiêu tối đa 3 triệu >> đồng ý >> Tôi thích chơi cờ vua. >> con cái cũng 800 nghìn nhé|BUDGET_SET category=con cái amount=800000
+07-0329|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|viết tắt|tháng này nhà cửa chỉ tiêu tối đa 1 triệu >> đồng ý >> Anh ấy đã vô cùng cảm động về câu chuyện đó. >> còn lại bn|BUDGET_QUERY category=nhà cửa
+07-0330|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|thêm từ đệm|tháng này giải trí chỉ tiêu tối đa 1tr5 >> đồng ý >> còn cách nào để clear Clipboard không >> ờ tháng sau vẫn vậy nha|BUDGET_REPEAT category=giải trí
+07-0331|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|tháng này ăn uống chỉ tiêu tối đa 1 triệu >> đồng ý >> Tôi muốn một con dao. >> mua sách 45 nghìn|EXPENSE_ADD label=mua sách amount=45000
+07-0332|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|tháng này giải trí chỉ tiêu tối đa 3 triệu >> đồng ý >> Tôi bị đau đầu >> bot ơi sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0333|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|tháng này mua sắm chỉ tiêu tối đa 3 triệu >> đồng ý >> Đây là cái tôi cần. >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0334|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 2tr >> đồng ý >> Tôi muốn kiện hãng nutaku vì gây thiệt hại cho người chơi game, tôi nên làm thế nào? >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0335|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|tháng này mua sắm chỉ tiêu tối đa 800 nghìn >> đồng ý >> Cô ấy đã bị bắt phải đợi hơn một tiếng. >> bỏ hạn mức mua sắm đi|ASK action=BUDGET_REMOVE
+07-0336|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|tháng này ăn uống chỉ tiêu tối đa 500k >> đồng ý >> Đó là người quản lý mới. >> báo cho cả Quân nữa|ASK reason=share
+07-0337|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Đây là bức thư dành cho bạn. >> gửi lúc 5h chiều|WEEKLY_REPORT_SET time=17:00
+07-0338|Tổng kết tuần|tự soạn + wildchat|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> dùng cách khác đi >> ừm đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0339|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Con mèo của Tom cọ cọ vào chân của Mary. >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0340|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> Anh ấy cần phải đi với cô ấy. >> tat di|WEEKLY_REPORT_OFF
+07-0341|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> Cô ấy có mắt xanh. >> này ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0342|Tổng kết tuần|tự soạn + wildchat|mở|viết tắt|cuối tuần tổng kết chi tiêu giúp mình >> Lý thuyết bản sắc xã hội và mô hình tin cậy được ứng dụng như thế nào vậy? >> so vs tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0343|Tổng kết tuần|tự soạn + tatoeba|cất riêng|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> Tom bị điếc một bên tai. >> ờ kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0344|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Tôi đã ra đầu thú. >> thêm phần ai đang nợ mình|WEEKLY_REPORT_SET debts=true
+07-0345|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> Tom đã nghĩ ra cách giải quyết vấn đề đó. >> xem thử bây giờ >> bot ơi khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0346|Tổng kết tuần|tự soạn + wildchat|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> Hãy giải thích cho tôi chi tiết về mô hình ngôn ngữ thần kinh >> à xem thử bây giờ >> ờ riêng con cái thì sao|REPORT_CATEGORY category=con cái range=week
+07-0347|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Chúng tôi chưa biết kết quả. >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0348|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Tôi có một cái máy vi tính. >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0349|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Tôi hiểu là bạn đang rất bận. >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
+07-0350|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> CÁCH giảm bớt ô nhiễm không khí trong gia đình >> à gửi thứ 7 lúc 5h chiều|WEEKLY_REPORT_SET day=SA time=17:00
+07-0351|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức quần áo 1 triệu >> đồng ý >> Tôi có vấn đề về thận. >> hạn nộp báo cáo là ngày kia|ASK
+07-0352|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức nhà cửa 1tr5 >> đồng ý >> bạn có thể thêm 5 ví dụ nữa không >> vượt đèn đỏ bị phạt 1 củ|EXPENSE_ADD amount=1000000
+07-0353|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|đặt hạn mức ăn uống 3 triệu >> đồng ý >> Anh ấy đã đề xuất một bài hát của ca sĩ mà anh ấy yêu thích. >> tuan nay met ghe|NONE
+07-0354|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|đặt hạn mức con cái 800 nghìn >> đồng ý >> Tom đã quét mã QR bằng điện thoại của mình. >> bao Ngoc la minh toi muon|ASK reason=send_message
+07-0355|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức con cái 800 nghìn >> đồng ý >> Tôi ước gì Tom sẽ giúp chúng tôi. >> hết pin rồi|NONE
+07-0356|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức sức khỏe 800 nghìn >> đồng ý >> Phần rượu Macallan được tinh chiết ngon nhất làm như thế nào >> lương về 200 nghìn|INCOME_ADD amount=200000
+07-0357|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức mua sắm 500k >> đồng ý >> Tôi muốn cái cặp đó. >> mai 15h nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=15:00
+07-0358|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức cà phê 1tr5 >> đồng ý >> Anh ấy đang ở trên đó đợi bạn. >> tối đa là 5 người nhé|NONE
+07-0359|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn giải trí 500k >> đồng ý >> Tôi đã chịu đựng đủ rồi. >> 70% thì báo mình|BUDGET_ALERT_SET category=giải trí percent=70
+07-0360|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|thêm từ đệm|giới hạn làm đẹp 800 nghìn >> đồng ý >> Làm thế nào để một chương trình cấu hình format 0x47504a4d cho một dev/video của v4l2 loopback >> gần hết hãy báo nhé|BUDGET_ALERT_SET category=làm đẹp
+07-0361|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn mua sắm 4tr >> đồng ý >> Tôi cần nghỉ ngơi. >> vượt mới báo thôi|BUDGET_ALERT_SET category=mua sắm percent=100
+07-0362|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn sức khỏe 1tr5 >> đồng ý >> Anh ấy là một thợ mỏ. >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=sức khỏe
+07-0363|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn sức khỏe 800 nghìn >> đồng ý >> Tôi thích hoa hồng màu trắng hơn màu đỏ. >> nâng lên 3 triệu|BUDGET_SET category=sức khỏe amount=3000000
+07-0364|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|giới hạn nhà cửa 1tr5 >> đồng ý >> hãy nói cho tôi chi tiết về hàm ffmpeg để tạo dev/video0 từ một video.mp4 >> sức khỏe cũng 1 triệu nhé|BUDGET_SET category=sức khỏe amount=1000000
+07-0365|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn cà phê 1tr5 >> đồng ý >> Cô ấy đang yêu cầu về thứ bất khả thi >> còn lại bao nhiêu|BUDGET_QUERY category=cà phê
+07-0366|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn giải trí 4tr >> đồng ý >> Tôi phải thay nước cho hoa. >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=giải trí
+07-0367|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|không dấu|giới hạn mua sắm 800 nghìn >> đồng ý >> Nó đang ngủ. >> do xang 20k|EXPENSE_ADD label=đổ xăng amount=20000
+07-0368|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|viết tắt|giới hạn sức khỏe 1tr5 >> đồng ý >> framework và thư viện của java là gì >> sao chưa thấy báo j|BUDGET_ALERT_STATUS
+07-0369|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|không dấu|giới hạn sức khỏe 2tr >> đồng ý >> Đây là con chuột. >> bao mot lan thoi, dung nhan hoai|BUDGET_ALERT_SET once=true
+07-0370|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|giới hạn làm đẹp 1 triệu >> đồng ý >> Tom đã giúp đỡ. >> dang dat nhung han muc nao|BUDGET_LIST
+07-0371|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|giới hạn con cái 1tr5 >> đồng ý >> Tom đang mỉm cười. >> bỏ hạn mức con cái đi|ASK action=BUDGET_REMOVE
+07-0372|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|thêm từ đệm|giới hạn ăn uống 2tr >> đồng ý >> bạn hãy lên kế hoạch hành động nuôi giun quế ở đắk lắk >> ê báo cho cả Dũng nữa|ASK reason=share
+07-0373|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tôi ghét chờ đợi. >> gửi lúc 11h trưa|WEEKLY_REPORT_SET time=11:00
+07-0374|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tom sống ở nước ngoài. >> đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0375|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tom cuối cùng cũng thú nhận. >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0376|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Có tất cả bao nhiêu người ở Việt Nam >> tắt đi|WEEKLY_REPORT_OFF
+07-0377|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tom đi theo sau Mary. >> ngan gon thoi|WEEKLY_REPORT_SET style=short
+07-0378|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Chúng tôi thích sự đa dạng. >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0379|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tôi tưởng là có động đất. >> kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0380|Tổng kết tuần|tự soạn + wildchat|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> bàn tay vô hình là gì? >> thêm phần ai đang nợ mình|WEEKLY_REPORT_SET debts=true
+07-0381|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> Bố tôi yêu mẹ tôi. >> xem thu bay gio >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0382|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tôi có rất ít thời gian rảnh. >> xem thử bây giờ >> à riêng cà phê thì sao|REPORT_CATEGORY category=cà phê range=week
+07-0383|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tôi vâng lời. >> xem thu bay gio >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0384|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> nghề tôi chọn là điều dưỡng chi phí bao nhiêu >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0385|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Đây là khách hàng của chúng ta. >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
+07-0386|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Đóng tủ lạnh lại. >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0387|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Anh ấy đã lấy một cô gái cùng làng. >> hạn nộp báo cáo là chủ nhật|ASK
+07-0388|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Cô ấy suy nghĩ một lúc. >> vượt đèn đỏ bị phạt 35k|EXPENSE_ADD amount=35000
+07-0389|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật tổng kết tuần >> Anh ấy rất thành thật. >> à tuần này mệt ghê|NONE
+07-0390|Dễ nhầm|tự soạn + wildchat|cất riêng|chuẩn|bật tổng kết tuần >> lập trình go là gì >> báo Quân là mình tới muộn|ASK reason=send_message
+07-0391|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Cô ấy ngủ rồi. >> hết pin rồi|NONE
+07-0392|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Nó có năm cửa ra vào. >> lương về 180k|INCOME_ADD amount=180000
+07-0393|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Chúng ta sẽ chơi đá bóng. >> mai 8h sáng nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=08:00
+07-0394|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> luật có phải văn bản pháp luật do lưỡng viện của quốc hội ban hành không >> tối đa là 5 người nhé|NONE
+07-0395|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|đặt hạn mức sức khỏe 1tr5 tháng này >> đồng ý >> Anh ấy có thói quen dậy sớm. >> 70% thi bao minh|BUDGET_ALERT_SET category=sức khỏe percent=70
+07-0396|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức quần áo 1 triệu tháng này >> đồng ý >> Tom đã cười và Mary cũng cười theo. >> ê gần hết hãy báo|BUDGET_ALERT_SET category=quần áo
+07-0397|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức mua sắm 2tr tháng này >> đồng ý >> Tôi có mùi thật tệ. >> vượt mới báo thôi|BUDGET_ALERT_SET category=mua sắm percent=100
+07-0398|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|đặt hạn mức mua sắm 1tr5 tháng này >> đồng ý >> tại sao lại chọn R&D nghiên cứu và phát triển sản phẩm làm vị trí việc làm mong muốn >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=mua sắm
+07-0399|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức giải trí 4tr tháng này >> đồng ý >> Tôi đã có cơ hội gặp anh ấy. >> nâng lên 1 triệu nhé|BUDGET_SET category=giải trí amount=1000000
+07-0400|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức nhà cửa 2tr tháng này >> đồng ý >> Bà ấy ghét cậu bé. >> đi lại cũng 3 triệu nhé|BUDGET_SET category=đi lại amount=3000000
+07-0401|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức mua sắm 2tr tháng này >> đồng ý >> Tôi chỉ có một nửa số sách mà anh ấy có. >> còn lại bao nhiêu|BUDGET_QUERY category=mua sắm
+07-0402|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|đặt hạn mức quần áo 1 triệu tháng này >> đồng ý >> kiểm tra số nguyên n có phải tổng của 2 số chính phương không ngôn ngữ C >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=quần áo
+07-0403|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|không dấu|đặt hạn mức ăn uống 1tr5 tháng này >> đồng ý >> Cái đó sẽ tốn ba mươi nghì yen theo ước tính thấp nhất. >> mua sach 35k|EXPENSE_ADD label=mua sách amount=35000
+07-0404|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức đi lại 800 nghìn tháng này >> đồng ý >> Tôi tin ở tình bạn. >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0405|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức đi lại 1tr5 tháng này >> đồng ý >> Họ khước từ lời mời của chúng tôi. >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0406|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|đặt hạn mức sức khỏe 4tr tháng này >> đồng ý >> Theory of reasoned action là gì trong marketing? >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0407|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|đặt hạn mức cà phê 1tr5 tháng này >> đồng ý >> Tôi thấy cậu sinh viên tốt. >> ừm bỏ hạn mức cà phê đi|ASK action=BUDGET_REMOVE
+07-0408|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức đi lại 1tr5 tháng này >> đồng ý >> Tôi đã nghĩ về điều đó. >> báo cho cả Quân nữa|ASK reason=share
+07-0409|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Chúng tôi thỏa thích bơi lội. >> gửi lúc 5h chiều|WEEKLY_REPORT_SET time=17:00
+07-0410|Tổng kết tuần|tự soạn + wildchat|mở|thêm từ đệm|bật tổng kết tuần >> Động cơ diện có bao nhiêu loại? >> ờ đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0411|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Tôi dạy tiếng Hoa. >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0412|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Anh ta kéo khóa cái túi lại. >> tắt đi|WEEKLY_REPORT_OFF
+07-0413|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Tôi biết trượt tuyết. >> ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0414|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> bạn hãy tả cô gái đẹp >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0415|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Nó tuy lùn nhưng chơi bóng rổ rất giỏi. >> kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0416|Tổng kết tuần|tự soạn + tatoeba|cất riêng|không dấu|bật tổng kết tuần >> Chúng tôi đáp máy bay từ Tokyo đi Sapporo. >> them phan ai dang no minh|WEEKLY_REPORT_SET debts=true
+07-0417|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|bật tổng kết tuần >> Nó hẳn là một con thằn lằn. >> xem thu bay gio >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0418|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> Không phận bao trùm lên vùng đặc quyền kinh tế là không phận quốc gia. Đúng hay sai? Vì sao? >> xem thử bây giờ >> riêng nhà cửa thì sao|REPORT_CATEGORY category=nhà cửa range=week
+07-0419|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Tôi đến từ thành phố. >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0420|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|bật tổng kết tuần >> Anh ta hoàn toàn vô cảm. >> này tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0421|Tổng kết tuần|tự soạn + tatoeba|cất riêng|không dấu|bật tổng kết tuần >> Cô ta nghèo, nhưng cô ấy rất hạnh phúc. >> them hoa don sap toi|WEEKLY_REPORT_SET bills=true
+07-0422|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> Thông tin bạn đang có đến ngày mấy >> à gửi thứ 7 lúc 10 giờ kém 15|WEEKLY_REPORT_SET day=SA time=09:45
+07-0423|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức quần áo 4tr >> đồng ý >> Chúng tôi đã có một kỳ nghỉ tuyệt vời. >> hạn nộp báo cáo là thứ 2 tuần sau|ASK
+07-0424|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức sức khỏe 800 nghìn >> đồng ý >> bạn có thể cho tôi biết quan hệ pháp luật dân sự là gì không? >> vượt đèn đỏ bị phạt 180k|EXPENSE_ADD amount=180000
+07-0425|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức mua sắm 1tr5 >> đồng ý >> Tôi định sẽ chia tay với cô ấy. >> tuần này mệt ghê|NONE
+07-0426|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|đặt hạn mức sức khỏe 4tr >> đồng ý >> Tôi nghĩ Tom đang giấu cái gì đó. >> bot ơi báo Dũng là mình tới muộn|ASK reason=send_message
+07-0427|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức sức khỏe 4tr >> đồng ý >> Tom tới từ Úc. >> hết pin rồi|NONE
+07-0428|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức ăn uống 1 triệu >> đồng ý >> sự khác nhau giữa var let const là gì ví dụ >> lương về 3tr5|INCOME_ADD amount=3500000
+07-0429|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|đặt hạn mức cà phê 4tr >> đồng ý >> Anh ta thừa nhận rằng mình có tội. >> ờ mai 10 giờ kém 15 nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=09:45
+07-0430|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức sức khỏe 1tr5 >> đồng ý >> Tom đang mặc quần áo. >> tối đa là 5 người nhé|NONE
+07-0431|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách sức khỏe 3 triệu một tháng >> đồng ý >> Anh ta là người chơi xuất sắc nhất trong đội của chúng tôi. >> 70% thì báo mình|BUDGET_ALERT_SET category=sức khỏe percent=70
+07-0432|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|ngân sách giải trí 4tr một tháng >> đồng ý >> Nguyễn ngọc gia bảo là ai >> gần hết hãy báo|BUDGET_ALERT_SET category=giải trí
+07-0433|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách con cái 800 nghìn một tháng >> đồng ý >> Chúng tôi sống ở một thành phố lớn. >> vượt mới báo thôi|BUDGET_ALERT_SET category=con cái percent=100
+07-0434|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|ngân sách sức khỏe 1tr5 một tháng >> đồng ý >> Tôi ở đây là vì em đó. >> dung bao cai nay nua|BUDGET_ALERT_OFF category=sức khỏe
+07-0435|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách con cái 4tr một tháng >> đồng ý >> Đó là một quốc gia giàu có về dầu mỏ. >> nâng lên 1tr5|BUDGET_SET category=con cái amount=1500000
+07-0436|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|thêm từ đệm|ngân sách đi lại 1tr5 một tháng >> đồng ý >> Hãy ra bài tập cho 5 từ vựng mới này >> ừm sức khỏe cũng 1 triệu nhé|BUDGET_SET category=sức khỏe amount=1000000
+07-0437|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|không dấu|ngân sách ăn uống 3 triệu một tháng >> đồng ý >> Mary là một người rất tốt bụng. >> con lai bao nhieu|BUDGET_QUERY category=ăn uống
+07-0438|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|viết tắt|ngân sách nhà cửa 4tr một tháng >> đồng ý >> Tôi đã nghĩ rằng bạn có lẽ sẽ biết là Tom đã đi đâu. >> thg sau vẫn vậy nha|BUDGET_REPEAT category=nhà cửa
+07-0439|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|chuẩn|ngân sách cà phê 2tr một tháng >> đồng ý >> Tôi muốn đến nước Anh. >> đổ xăng 45 nghìn|EXPENSE_ADD label=đổ xăng amount=45000
+07-0440|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|thêm từ đệm|ngân sách đi lại 4tr một tháng >> đồng ý >> các cách marketing cho doanh nghiệp coccon hiệu quả >> ờ sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0441|Đặt và chỉnh mức báo|tự soạn + tatoeba|cất riêng|không dấu|ngân sách con cái 1 triệu một tháng >> đồng ý >> Đây là cái hồ đẹp nhất trong những cái hồ mà tôi từng thấy. >> bao mot lan thoi, dung nhan hoai|BUDGET_ALERT_SET once=true
+07-0442|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|thêm từ đệm|ngân sách làm đẹp 500k một tháng >> đồng ý >> Tom biết là tôi phải làm điều đó. >> ờ đang đặt những hạn mức nào|BUDGET_LIST
+07-0443|Đặt và chỉnh mức báo|tự soạn + tatoeba|mở|chuẩn|ngân sách quần áo 1tr5 một tháng >> đồng ý >> Cha mẹ thường quan tâm đến tương lai con mình. >> bỏ hạn mức quần áo đi|ASK action=BUDGET_REMOVE
+07-0444|Đặt và chỉnh mức báo|tự soạn + wildchat|mở|chuẩn|ngân sách quần áo 500k một tháng >> đồng ý >> poster mỹ phẩm thu hút bao nhiêu khách hàng >> báo cho cả Khoa nữa|ASK reason=share
+07-0445|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi đã gọi cảnh sát rồi đấy. >> gui luc 6 ruoi sang|WEEKLY_REPORT_SET time=06:30
+07-0446|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi đã bảo bạn là đừng có gọi tôi mà Tom. >> doi qua sang thu 2 di|WEEKLY_REPORT_SET day=MO
+07-0447|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi đang sống ở Scotland. >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0448|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Vừa gà vừa chó,bó lại cho ttofn,36 con,10 chân chẵn hỏi bao nhiêu hà,bao nhiêu chó? >> tắt đi|WEEKLY_REPORT_OFF
+07-0449|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi đã thấy Tom và Mary đang nắm tay nhau. >> ngan gon thoi|WEEKLY_REPORT_SET style=short
+07-0450|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Họ sẽ đưa tôi đi. >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0451|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này ăn uống chỉ tiêu tối đa 4tr >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=ăn uống percent=70
+07-0452|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này làm đẹp chỉ tiêu tối đa 3 triệu >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=làm đẹp
+07-0453|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này nhà cửa chỉ tiêu tối đa 3 triệu >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=nhà cửa percent=100
+07-0454|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này mua sắm chỉ tiêu tối đa 800 nghìn >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=mua sắm
+07-0455|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này đi lại chỉ tiêu tối đa 4tr >> đồng ý >> nang len 1tr5|BUDGET_SET category=đi lại amount=1500000
+07-0456|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này làm đẹp chỉ tiêu tối đa 500k >> đồng ý >> suc khoe cung 2tr nhe|BUDGET_SET category=sức khỏe amount=2000000
+07-0457|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này giải trí chỉ tiêu tối đa 4tr >> đồng ý >> còn lại bao nhiêu|BUDGET_QUERY category=giải trí
+07-0458|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này sức khỏe chỉ tiêu tối đa 4tr >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=sức khỏe
+07-0459|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này cà phê chỉ tiêu tối đa 500k >> đồng ý >> xem phim 20k|EXPENSE_ADD label=xem phim amount=20000
+07-0460|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 800 nghìn >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0461|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này ăn uống chỉ tiêu tối đa 2tr >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0462|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này giải trí chỉ tiêu tối đa 1 triệu >> đồng ý >> dang dat nhung han muc nao|BUDGET_LIST
+07-0463|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này quần áo chỉ tiêu tối đa 1 triệu >> đồng ý >> bỏ hạn mức quần áo đi|ASK action=BUDGET_REMOVE
+07-0464|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 1 triệu >> đồng ý >> báo cho cả Vy nữa|ASK reason=share
+07-0465|Tổng kết tuần|tự soạn|mở|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> gui luc 11h trua|WEEKLY_REPORT_SET time=11:00
+07-0466|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ờ đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0467|Tổng kết tuần|tự soạn|cất riêng|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> xem thu bay gio|WEEKLY_REPORT_SHOW
+07-0468|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> tắt đi|WEEKLY_REPORT_OFF
+07-0469|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0470|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0471|Tổng kết tuần|tự soạn|cất riêng|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0472|Tổng kết tuần|tự soạn|cất riêng|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> them phan ai dang no minh|WEEKLY_REPORT_SET debts=true
+07-0473|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0474|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> riêng sức khỏe thì sao|REPORT_CATEGORY category=sức khỏe range=week
+07-0475|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0476|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0477|Tổng kết tuần|tự soạn|cất riêng|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> them hoa don sap toi|WEEKLY_REPORT_SET bills=true
+07-0478|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0479|Vừa bị báo|tự soạn|mở|không dấu|hạn mức nhà cửa 1tr5 >> đồng ý >> mua áo 35k >> ~báo sắp hết hạn mức >> biet roi|ACK
+07-0480|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 1 triệu >> đồng ý >> xem phim 1tr2 >> ~báo sắp hết hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=mua sắm
+07-0481|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức con cái 3 triệu >> đồng ý >> cắt tóc 500k >> ~báo sắp hết hạn mức >> còn dc tiêu bn|BUDGET_QUERY category=con cái
+07-0482|Vừa bị báo|tự soạn|mở|không dấu|hạn mức quần áo 2tr >> đồng ý >> ăn phở 2 triệu >> ~báo sắp hết hạn mức >> khoan nao nhieu nhat|REPORT_LARGEST category=quần áo
+07-0483|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức ăn uống 1tr5 >> đồng ý >> đi grab 500k >> ~báo sắp hết hạn mức >> khoản vừa rồi tính sai nhóm, là đi lại|EXPENSE_CATEGORY category=đi lại
+07-0484|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức sức khỏe 500k >> đồng ý >> ăn phở 1tr2 >> ~báo sắp hết hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=sức khỏe
+07-0485|Vừa bị báo|tự soạn|mở|không dấu|hạn mức đi lại 3 triệu >> đồng ý >> đổ xăng 1tr2 >> ~báo sắp hết hạn mức >> nang them 65k|BUDGET_ADD category=đi lại amount=65000
+07-0486|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 3 triệu >> đồng ý >> ăn phở 120k >> ~báo sắp hết hạn mức >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0487|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức quần áo 2tr >> đồng ý >> mua sách 120k >> ~báo sắp hết hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=quần áo
+07-0488|Vừa bị báo|tự soạn|mở|không dấu|hạn mức giải trí 3 triệu >> đồng ý >> mua sách 450k >> ~báo sắp hết hạn mức >> co bao nhieu khoan|REPORT_CATEGORY category=giải trí
+07-0489|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> hạn nộp báo cáo là chủ nhật|ASK
+07-0490|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> vượt đèn đỏ bị phạt 15k|EXPENSE_ADD amount=15000
+07-0491|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|bật tổng kết tuần >> ờ tuần này mệt ghê|NONE
+07-0492|Dễ nhầm|tự soạn|cất riêng|viết tắt|bật tổng kết tuần >> báo Hạnh là mk tới muộn|ASK reason=send_message
+07-0493|Dễ nhầm|tự soạn|mở|không dấu|bật tổng kết tuần >> het pin roi|NONE
+07-0494|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> lương về 120k|INCOME_ADD amount=120000
+07-0495|Dễ nhầm|tự soạn|cất riêng|không dấu|bật tổng kết tuần >> mai 2h chieu nhac tong ket cong viec|REMINDER_ADD date=2026-12-17 time=14:00
+07-0496|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> à tối đa là 5 người nhé|NONE
+07-0497|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn con cái 800 nghìn >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=con cái percent=70
+07-0498|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn cà phê 2tr >> đồng ý >> gan het hay bao|BUDGET_ALERT_SET category=cà phê
+07-0499|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 3 triệu >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=đi lại percent=100
+07-0500|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn sức khỏe 500k >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=sức khỏe
+07-0501|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn nhà cửa 4tr >> đồng ý >> nâng lên 500k|BUDGET_SET category=nhà cửa amount=500000
+07-0502|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn ăn uống 800 nghìn >> đồng ý >> quan ao cung 3 trieu nhe|BUDGET_SET category=quần áo amount=3000000
+07-0503|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn con cái 2tr >> đồng ý >> còn lại bao nhiêu|BUDGET_QUERY category=con cái
+07-0504|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn ăn uống 2tr >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=ăn uống
+07-0505|Đặt và chỉnh mức báo|tự soạn|cất riêng|thêm từ đệm|giới hạn mua sắm 1tr5 >> đồng ý >> ừm ăn lẩu 30 ngàn|EXPENSE_ADD label=ăn lẩu amount=30000
+07-0506|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn quần áo 1tr5 >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0507|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn giải trí 4tr >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0508|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 4tr >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0509|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn sức khỏe 1 triệu >> đồng ý >> bỏ hạn mức sức khỏe đi|ASK action=BUDGET_REMOVE
+07-0510|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn mua sắm 500k >> đồng ý >> báo cho cả Hùng nữa|ASK reason=share
+07-0511|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 8h tối|WEEKLY_REPORT_SET time=20:00
+07-0512|Tổng kết tuần|tự soạn|mở|thêm từ đệm|chủ nhật hàng tuần báo cáo thu chi cho mình >> bot ơi đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0513|Tổng kết tuần|tự soạn|cất riêng|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thu bay gio|WEEKLY_REPORT_SHOW
+07-0514|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> tắt đi|WEEKLY_REPORT_OFF
+07-0515|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0516|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0517|Tổng kết tuần|tự soạn|cất riêng|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ờ kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0518|Tổng kết tuần|tự soạn|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> thêm phần ai đang nợ mình|WEEKLY_REPORT_SET debts=true
+07-0519|Tổng kết tuần|tự soạn|mở|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> xem thu bay gio >> ừm khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0520|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> xem thử bây giờ >> riêng cà phê thì sao|REPORT_CATEGORY category=cà phê range=week
+07-0521|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ê xem thử bây giờ >> tuan truoc nua thi sao|WEEKLY_REPORT_SHOW week=previous
+07-0522|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0523|Tổng kết tuần|tự soạn|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
+07-0524|Tổng kết tuần|tự soạn|mở|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> a gui thu 7 luc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
+07-0525|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách cà phê 2tr >> đồng ý >> ~báo vượt hạn mức >> bot ơi biết rồi|ACK
+07-0526|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách quần áo 4tr >> đồng ý >> ~báo vượt hạn mức >> bot ơi tiêu gì mà lắm thế|REPORT_CATEGORY category=quần áo
+07-0527|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách đi lại 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=đi lại
+07-0528|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách mua sắm 1tr5 >> đồng ý >> ~báo vượt hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=mua sắm
+07-0529|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách giải trí 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> khoan vua roi tinh sai nhom, la mua sam|EXPENSE_CATEGORY category=mua sắm
+07-0530|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách quần áo 500k >> đồng ý >> ~báo vượt hạn mức >> thang nay ke, dung bao nua|BUDGET_ALERT_OFF category=quần áo
+07-0531|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách làm đẹp 500k >> đồng ý >> ~báo vượt hạn mức >> nâng thêm 20k|BUDGET_ADD category=làm đẹp amount=20000
+07-0532|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách đi lại 4tr >> đồng ý >> ~báo vượt hạn mức >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0533|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách quần áo 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=quần áo
+07-0534|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách ăn uống 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=ăn uống
+07-0535|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức quần áo 1tr5 >> đồng ý >> hạn nộp báo cáo là thứ 2 tuần sau|ASK
+07-0536|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức cà phê 1 triệu >> đồng ý >> vuot den do bi phat 15k|EXPENSE_ADD amount=15000
+07-0537|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức quần áo 500k >> đồng ý >> tuần này mệt ghê|NONE
+07-0538|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức cà phê 4tr >> đồng ý >> bao Ngoc la minh toi muon|ASK reason=send_message
+07-0539|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức quần áo 3 triệu >> đồng ý >> het pin roi|NONE
+07-0540|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức cà phê 2tr >> đồng ý >> lương về 50k|INCOME_ADD amount=50000
+07-0541|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức đi lại 800 nghìn >> đồng ý >> mai 15h nhac tong ket cong viec|REMINDER_ADD date=2026-12-17 time=15:00
+07-0542|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức quần áo 800 nghìn >> đồng ý >> ờ tối đa là 5 người nhé|NONE
+07-0543|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức nhà cửa 2tr tháng này >> đồng ý >> 70% thì báo mình nhá|BUDGET_ALERT_SET category=nhà cửa percent=70
+07-0544|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 500k tháng này >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=sức khỏe
+07-0545|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1 triệu tháng này >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=nhà cửa percent=100
+07-0546|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 500k tháng này >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=ăn uống
+07-0547|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức đi lại 800 nghìn tháng này >> đồng ý >> nâng lên 3 triệu|BUDGET_SET category=đi lại amount=3000000
+07-0548|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức quần áo 1 triệu tháng này >> đồng ý >> giải trí cũng 800 nghìn nhé|BUDGET_SET category=giải trí amount=800000
+07-0549|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức nhà cửa 1 triệu tháng này >> đồng ý >> con lai bao nhieu|BUDGET_QUERY category=nhà cửa
+07-0550|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 3 triệu tháng này >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=sức khỏe
+07-0551|Đặt và chỉnh mức báo|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức ăn uống 500k tháng này >> đồng ý >> xem phim 45 nghìn nha|EXPENSE_ADD label=xem phim amount=45000
+07-0552|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức đi lại 1tr5 tháng này >> đồng ý >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-0553|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|đặt hạn mức quần áo 1 triệu tháng này >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0554|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức đi lại 2tr tháng này >> đồng ý >> dang dat nhung han muc nao|BUDGET_LIST
+07-0555|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 800 nghìn tháng này >> đồng ý >> bỏ hạn mức sức khỏe đi|ASK action=BUDGET_REMOVE
+07-0556|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1 triệu tháng này >> đồng ý >> báo cho cả Hạnh nữa|ASK reason=share
+07-0557|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> gửi lúc 2h chiều|WEEKLY_REPORT_SET time=14:00
+07-0558|Tổng kết tuần|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> ê đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0559|Tổng kết tuần|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0560|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> tắt đi|WEEKLY_REPORT_OFF
+07-0561|Tổng kết tuần|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> ê ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0562|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0563|Tổng kết tuần|tự soạn|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> kèm biểu đồ luôn|WEEKLY_REPORT_SET chart=true
+07-0564|Tổng kết tuần|tự soạn|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> thêm phần ai đang nợ mình|WEEKLY_REPORT_SET debts=true
+07-0565|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thử bây giờ >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0566|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thử bây giờ >> riêng quần áo thì sao|REPORT_CATEGORY category=quần áo range=week
+07-0567|Tổng kết tuần|tự soạn|mở|thêm từ đệm|chủ nhật hàng tuần báo cáo thu chi cho mình >> ừm xem thử bây giờ >> tuan truoc nua thi sao|WEEKLY_REPORT_SHOW week=previous
+07-0568|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0569|Tổng kết tuần|tự soạn|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
+07-0570|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi thứ 7 lúc 15h|WEEKLY_REPORT_SET day=SA time=15:00
+07-0571|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
+07-0572|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách đi lại 1tr5 >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=đi lại
+07-0573|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> còn được tiêu bao nhiêu|BUDGET_QUERY category=làm đẹp
+07-0574|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 1 triệu >> đồng ý >> ~báo đã dùng 80% >> khoản nào nhiều nhất|REPORT_LARGEST category=làm đẹp
+07-0575|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách làm đẹp 4tr >> đồng ý >> ~báo đã dùng 80% >> khoản vừa r tính sai nhóm, là giải trí|EXPENSE_CATEGORY category=giải trí
+07-0576|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách đi lại 2tr >> đồng ý >> ~báo đã dùng 80% >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=đi lại
+07-0577|Vừa bị báo|tự soạn|mở|thêm từ đệm|ngân sách quần áo 1tr5 >> đồng ý >> ~báo đã dùng 80% >> à nâng thêm 45 nghìn|BUDGET_ADD category=quần áo amount=45000
+07-0578|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách cà phê 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> xóa khoản vừa r|EXPENSE_DELETE
+07-0579|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách mua sắm 1 triệu >> đồng ý >> ~báo đã dùng 80% >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=mua sắm
+07-0580|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách cà phê 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> có bao nhiêu khoản|REPORT_CATEGORY category=cà phê
+07-0581|Dễ nhầm|tự soạn|mở|không dấu|bật tổng kết tuần >> han nop bao cao la mung 1 thang sau|ASK
+07-0582|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> vượt đèn đỏ bị phạt 3tr5|EXPENSE_ADD amount=3500000
+07-0583|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức đi lại 800 nghìn >> đồng ý >> tuần này mệt ghê|NONE
+07-0584|Dễ nhầm|tự soạn|cất riêng|viết tắt|bật tổng kết tuần >> báo Ngọc là mk tới muộn|ASK reason=send_message
+07-0585|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức ăn uống 4tr >> đồng ý >> het pin roi|NONE
+07-0586|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> lương về 15k|INCOME_ADD amount=15000
+07-0587|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> mai 8h sáng nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=08:00
+07-0588|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức cà phê 2tr >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0589|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 1 triệu một tháng >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=làm đẹp percent=70
+07-0590|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách cà phê 500k một tháng >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=cà phê
+07-0591|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 800 nghìn một tháng >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=sức khỏe percent=100
+07-0592|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách ăn uống 4tr một tháng >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=ăn uống
+07-0593|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 800 nghìn một tháng >> đồng ý >> nâng lên 500k|BUDGET_SET category=nhà cửa amount=500000
+07-0594|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 500k một tháng >> đồng ý >> giải trí cũng 4tr nhé|BUDGET_SET category=giải trí amount=4000000
+07-0595|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách ăn uống 800 nghìn một tháng >> đồng ý >> còn lại bao nhiêu|BUDGET_QUERY category=ăn uống
+07-0596|Đặt và chỉnh mức báo|tự soạn|mở|viết tắt|ngân sách làm đẹp 1 triệu một tháng >> đồng ý >> thg sau vẫn vậy nha|BUDGET_REPEAT category=làm đẹp
+07-0597|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|ngân sách nhà cửa 1tr5 một tháng >> đồng ý >> cắt tóc 25k|EXPENSE_ADD label=cắt tóc amount=25000
+07-0598|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|ngân sách giải trí 4tr một tháng >> đồng ý >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-0599|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|ngân sách cà phê 1 triệu một tháng >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0600|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách quần áo 500k một tháng >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0601|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách cà phê 4tr một tháng >> đồng ý >> bỏ hạn mức cà phê đi|ASK action=BUDGET_REMOVE
+07-0602|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách quần áo 500k một tháng >> đồng ý >> báo cho cả Khoa nữa|ASK reason=share
+07-0603|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> gửi lúc 8h tối|WEEKLY_REPORT_SET time=20:00
+07-0604|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> đổi qua sáng thứ 2 đi|WEEKLY_REPORT_SET day=MO
+07-0605|Tổng kết tuần|tự soạn|cất riêng|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ|WEEKLY_REPORT_SHOW
+07-0606|Tổng kết tuần|tự soạn|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> tat di|WEEKLY_REPORT_OFF
+07-0607|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> ngắn gọn thôi|WEEKLY_REPORT_SET style=short
+07-0608|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> so với tuần trước nữa|WEEKLY_REPORT_SET compare=true
+07-0609|Tổng kết tuần|tự soạn|cất riêng|không dấu|bật tổng kết tuần >> kem bieu do luon|WEEKLY_REPORT_SET chart=true
+07-0610|Tổng kết tuần|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> thêm phần ai đang nợ mình|WEEKLY_REPORT_SET debts=true
+07-0611|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> xem thử bây giờ >> khoản nào lớn nhất|REPORT_LARGEST range=week
+07-0612|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> xem thử bây giờ >> riêng giải trí thì sao|REPORT_CATEGORY category=giải trí range=week
+07-0613|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
+07-0614|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
+07-0615|Tổng kết tuần|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
+07-0616|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 9h30|WEEKLY_REPORT_SET day=SA time=09:30
+07-0617|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 2tr >> đồng ý >> mua sách 500k >> ~báo sắp hết hạn mức >> biết rồi|ACK
+07-0618|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức sức khỏe 1 triệu >> đồng ý >> đổ xăng 250.000đ >> ~báo sắp hết hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=sức khỏe
+07-0619|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 4tr >> đồng ý >> cắt tóc 3tr5 >> ~báo sắp hết hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=con cái
+07-0620|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức nhà cửa 1 triệu >> đồng ý >> mua áo 60 nghìn >> ~báo sắp hết hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=nhà cửa
+07-0621|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức cà phê 500k >> đồng ý >> mua áo 90k >> ~báo sắp hết hạn mức >> khoản vừa rồi tính sai nhóm, là làm đẹp|EXPENSE_CATEGORY category=làm đẹp
+07-0622|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức quần áo 4tr >> đồng ý >> cắt tóc 1 củ >> ~báo sắp hết hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=quần áo
+07-0623|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức đi lại 1 triệu >> đồng ý >> ăn phở 500k >> ~báo sắp hết hạn mức >> nâng thêm 65k|BUDGET_ADD category=đi lại amount=65000
+07-0624|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 2tr >> đồng ý >> mua áo 250.000đ >> ~báo sắp hết hạn mức >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0625|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức ăn uống 1 triệu >> đồng ý >> mua sách 250.000đ >> ~báo sắp hết hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=ăn uống
+07-0626|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức sức khỏe 3 triệu >> đồng ý >> mua sách 450k >> ~báo sắp hết hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=sức khỏe
+07-0627|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức cà phê 3 triệu >> đồng ý >> han nop bao cao la ngay 30|ASK
+07-0628|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 2tr >> đồng ý >> vượt đèn đỏ bị phạt 1 củ|EXPENSE_ADD amount=1000000
+07-0629|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức đi lại 2tr >> đồng ý >> tuan nay met ghe|NONE
+07-0630|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức sức khỏe 3 triệu >> đồng ý >> báo Mai là mình tới muộn|ASK reason=send_message
+07-0631|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức làm đẹp 800 nghìn >> đồng ý >> hết pin rồi|NONE
+07-0632|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 500k >> đồng ý >> lương về 1tr2|INCOME_ADD amount=1200000
+07-0633|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức đi lại 2tr >> đồng ý >> mai 8h tối nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=20:00
+07-0634|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức nhà cửa 1tr5 >> đồng ý >> toi da la 5 nguoi nhe|NONE
+07-0635|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này sức khỏe chỉ tiêu tối đa 800 nghìn >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=sức khỏe percent=70
+07-0636|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 1tr5 >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=con cái
+07-0637|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 1 triệu >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=đi lại percent=100
+07-0638|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này mua sắm chỉ tiêu tối đa 1 triệu >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=mua sắm
+07-0639|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này cà phê chỉ tiêu tối đa 2tr >> đồng ý >> nang len 800 nghin|BUDGET_SET category=cà phê amount=800000
+07-0640|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này cà phê chỉ tiêu tối đa 3 triệu >> đồng ý >> đi lại cũng 1 triệu nhé|BUDGET_SET category=đi lại amount=1000000
+07-0641|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này cà phê chỉ tiêu tối đa 3 triệu >> đồng ý >> à còn lại bao nhiêu|BUDGET_QUERY category=cà phê
+07-0642|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này nhà cửa chỉ tiêu tối đa 800 nghìn >> đồng ý >> ờ tháng sau vẫn vậy nha|BUDGET_REPEAT category=nhà cửa
+07-0643|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này đi lại chỉ tiêu tối đa 500k >> đồng ý >> ăn phở 35k|EXPENSE_ADD label=ăn phở amount=35000
+07-0644|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này mua sắm chỉ tiêu tối đa 1tr5 >> đồng ý >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-0645|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này sức khỏe chỉ tiêu tối đa 500k >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0646|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này quần áo chỉ tiêu tối đa 1tr5 >> đồng ý >> dang dat nhung han muc nao|BUDGET_LIST
+07-0647|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 3 triệu >> đồng ý >> bỏ hạn mức đi lại đi|ASK action=BUDGET_REMOVE
+07-0648|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 3 triệu >> đồng ý >> báo cho cả Trang nữa|ASK reason=share
+07-0649|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> gửi lúc 9 giờ tối|WEEKLY_REPORT_SET time=21:00
+07-0650|Tổng kết tuần|tự soạn|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> rieng ca phe thi sao|REPORT_CATEGORY category=cà phê range=week
+07-0651|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 7h|WEEKLY_REPORT_SET day=SA time=07:00
+07-0652|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách làm đẹp 500k >> đồng ý >> ~báo vượt hạn mức >> biết rồi|ACK
+07-0653|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách nhà cửa 3 triệu >> đồng ý >> ~báo vượt hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=nhà cửa
+07-0654|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách mua sắm 500k >> đồng ý >> ~báo vượt hạn mức >> con duoc tieu bao nhieu|BUDGET_QUERY category=mua sắm
+07-0655|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách đi lại 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> ừm khoản nào nhiều nhất|REPORT_LARGEST category=đi lại
+07-0656|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách đi lại 3 triệu >> đồng ý >> ~báo vượt hạn mức >> khoản vừa rồi tính sai nhóm, là ăn uống nha|EXPENSE_CATEGORY category=ăn uống
+07-0657|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách làm đẹp 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=làm đẹp
+07-0658|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách giải trí 500k >> đồng ý >> ~báo vượt hạn mức >> nâng thêm 100k|BUDGET_ADD category=giải trí amount=100000
+07-0659|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách con cái 1 triệu >> đồng ý >> ~báo vượt hạn mức >> à xóa khoản vừa rồi|EXPENSE_DELETE
+07-0660|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách giải trí 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=giải trí
+07-0661|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách mua sắm 2tr >> đồng ý >> ~báo vượt hạn mức >> co bao nhieu khoan|REPORT_CATEGORY category=mua sắm
+07-0662|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> hạn nộp báo cáo là ngày kia|ASK
+07-0663|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> vượt đèn đỏ bị phạt 35k|EXPENSE_ADD amount=35000
+07-0664|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức nhà cửa 800 nghìn >> đồng ý >> tuần này mệt ghê|NONE
+07-0665|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> báo Hoa là mình tới muộn|ASK reason=send_message
+07-0666|Dễ nhầm|tự soạn|mở|viết tắt|đặt hạn mức cà phê 500k >> đồng ý >> hết pin r|NONE
+07-0667|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> lương về 75 ngàn|INCOME_ADD amount=75000
+07-0668|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|bật tổng kết tuần >> ê mai 15h nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=15:00
+07-0669|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 500k >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0670|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn con cái 1 triệu >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=con cái percent=70
+07-0671|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn ăn uống 1 triệu >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=ăn uống
+07-0672|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn cà phê 500k >> đồng ý >> ê vượt mới báo thôi|BUDGET_ALERT_SET category=cà phê percent=100
+07-0673|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 800 nghìn >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=đi lại
+07-0674|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn ăn uống 2tr >> đồng ý >> nâng lên 800 nghìn|BUDGET_SET category=ăn uống amount=800000
+07-0675|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn mua sắm 3 triệu >> đồng ý >> nhà cửa cũng 800 nghìn nhé|BUDGET_SET category=nhà cửa amount=800000
+07-0676|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn nhà cửa 500k >> đồng ý >> này còn lại bao nhiêu|BUDGET_QUERY category=nhà cửa
+07-0677|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn quần áo 500k >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=quần áo
+07-0678|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn cà phê 3 triệu >> đồng ý >> ăn phở 35k|EXPENSE_ADD label=ăn phở amount=35000
+07-0679|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn ăn uống 2tr >> đồng ý >> này sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0680|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn con cái 4tr >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0681|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn cà phê 800 nghìn >> đồng ý >> dang dat nhung han muc nao|BUDGET_LIST
+07-0682|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn nhà cửa 2tr >> đồng ý >> à bỏ hạn mức nhà cửa đi|ASK action=BUDGET_REMOVE
+07-0683|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn giải trí 4tr >> đồng ý >> bao cho ca Binh nua|ASK reason=share
+07-0684|Tổng kết tuần|tự soạn|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> gui luc 7h|WEEKLY_REPORT_SET time=07:00
+07-0685|Tổng kết tuần|tự soạn|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thu bay gio >> riêng đi lại thì sao|REPORT_CATEGORY category=đi lại range=week
+07-0686|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0687|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách mua sắm 3 triệu >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
+07-0688|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách cà phê 3 triệu >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=cà phê
+07-0689|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 2tr >> đồng ý >> ~báo đã dùng 80% >> còn được tiêu bao nhiêu|BUDGET_QUERY category=con cái
+07-0690|Vừa bị báo|tự soạn|mở|không dấu|ngân sách nhà cửa 500k >> đồng ý >> ~báo đã dùng 80% >> khoan nao nhieu nhat|REPORT_LARGEST category=nhà cửa
+07-0691|Vừa bị báo|tự soạn|mở|không dấu|ngân sách đi lại 1 triệu >> đồng ý >> ~báo đã dùng 80% >> khoan vua roi tinh sai nhom, la con cai|EXPENSE_CATEGORY category=con cái
+07-0692|Vừa bị báo|tự soạn|mở|không dấu|ngân sách giải trí 2tr >> đồng ý >> ~báo đã dùng 80% >> thang nay ke, dung bao nua|BUDGET_ALERT_OFF category=giải trí
+07-0693|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách quần áo 4tr >> đồng ý >> ~báo đã dùng 80% >> nâng thêm 70k|BUDGET_ADD category=quần áo amount=70000
+07-0694|Vừa bị báo|tự soạn|mở|thêm từ đệm|ngân sách đi lại 4tr >> đồng ý >> ~báo đã dùng 80% >> ừm xóa khoản vừa rồi|EXPENSE_DELETE
+07-0695|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách quần áo 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=quần áo
+07-0696|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 1 triệu >> đồng ý >> ~báo đã dùng 80% >> có bao nhiêu khoản|REPORT_CATEGORY category=nhà cửa
+07-0697|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 1tr5 >> đồng ý >> hạn nộp báo cáo là thứ 7 này|ASK
+07-0698|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 3 triệu >> đồng ý >> vượt đèn đỏ bị phạt 1tr2|EXPENSE_ADD amount=1200000
+07-0699|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức con cái 1tr5 >> đồng ý >> này tuần này mệt ghê|NONE
+07-0700|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức giải trí 4tr >> đồng ý >> báo Dũng là mình tới muộn|ASK reason=send_message
+07-0701|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức giải trí 4tr >> đồng ý >> hết pin rồi|NONE
+07-0702|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức con cái 2tr >> đồng ý >> lương về 15k|INCOME_ADD amount=15000
+07-0703|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức cà phê 1tr5 >> đồng ý >> mai 19h45 nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=19:45
+07-0704|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 3 triệu >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0705|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức làm đẹp 800 nghìn tháng này >> đồng ý >> 70% thi bao minh|BUDGET_ALERT_SET category=làm đẹp percent=70
+07-0706|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức đi lại 1 triệu tháng này >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=đi lại
+07-0707|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 2tr tháng này >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=sức khỏe percent=100
+07-0708|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức làm đẹp 4tr tháng này >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=làm đẹp
+07-0709|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 800 nghìn tháng này >> đồng ý >> nâng lên 1 triệu|BUDGET_SET category=sức khỏe amount=1000000
+07-0710|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức quần áo 1tr5 tháng này >> đồng ý >> con cai cung 800 nghin nhe|BUDGET_SET category=con cái amount=800000
+07-0711|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức con cái 1 triệu tháng này >> đồng ý >> ừm còn lại bao nhiêu|BUDGET_QUERY category=con cái
+07-0712|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 500k tháng này >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=sức khỏe
+07-0713|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|đặt hạn mức nhà cửa 2tr tháng này >> đồng ý >> ăn phở 35k|EXPENSE_ADD label=ăn phở amount=35000
+07-0714|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức con cái 2tr tháng này >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0715|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|đặt hạn mức mua sắm 500k tháng này >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0716|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 3 triệu tháng này >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0717|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1 triệu tháng này >> đồng ý >> bỏ hạn mức nhà cửa đi|ASK action=BUDGET_REMOVE
+07-0718|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức cà phê 500k tháng này >> đồng ý >> ờ báo cho cả Khoa nữa|ASK reason=share
+07-0719|Tổng kết tuần|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> ờ gửi lúc 5h chiều|WEEKLY_REPORT_SET time=17:00
+07-0720|Tổng kết tuần|tự soạn|mở|thêm từ đệm|chủ nhật hàng tuần báo cáo thu chi cho mình >> ờ xem thử bây giờ >> rieng an uong thi sao|REPORT_CATEGORY category=ăn uống range=week
+07-0721|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi thứ 7 lúc 2h chiều|WEEKLY_REPORT_SET day=SA time=14:00
+07-0722|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 500k >> đồng ý >> ăn lẩu 60 nghìn >> ~báo sắp hết hạn mức >> biết rồi|ACK
+07-0723|Vừa bị báo|tự soạn|mở|không dấu|hạn mức làm đẹp 1tr5 >> đồng ý >> mua sách 35k >> ~báo sắp hết hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=làm đẹp
+07-0724|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức con cái 800 nghìn >> đồng ý >> trà sữa 200 nghìn >> ~báo sắp hết hạn mức >> còn dc tiêu bn|BUDGET_QUERY category=con cái
+07-0725|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 800 nghìn >> đồng ý >> xem phim 1 củ >> ~báo sắp hết hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=làm đẹp
+07-0726|Vừa bị báo|tự soạn|mở|không dấu|hạn mức nhà cửa 500k >> đồng ý >> trà sữa 180k >> ~báo sắp hết hạn mức >> khoan vua roi tinh sai nhom, la mua sam|EXPENSE_CATEGORY category=mua sắm
+07-0727|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức nhà cửa 800 nghìn >> đồng ý >> xem phim 50k >> ~báo sắp hết hạn mức >> thg này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=nhà cửa
+07-0728|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức quần áo 2tr >> đồng ý >> xem phim 75 ngàn >> ~báo sắp hết hạn mức >> nâng thêm 25k|BUDGET_ADD category=quần áo amount=25000
+07-0729|Vừa bị báo|tự soạn|mở|không dấu|hạn mức ăn uống 1 triệu >> đồng ý >> đi grab 35k >> ~báo sắp hết hạn mức >> xoa khoan vua roi|EXPENSE_DELETE
+07-0730|Vừa bị báo|tự soạn|mở|thêm từ đệm|hạn mức cà phê 800 nghìn >> đồng ý >> đi grab 500k >> ~báo sắp hết hạn mức >> ê từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=cà phê
+07-0731|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức sức khỏe 800 nghìn >> đồng ý >> mua thuốc bổ 1tr2 >> ~báo sắp hết hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=sức khỏe
+07-0732|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> hạn nộp báo cáo là 25/12|ASK
+07-0733|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> vượt đèn đỏ bị phạt 90k|EXPENSE_ADD amount=90000
+07-0734|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức làm đẹp 1 triệu >> đồng ý >> tuần này mệt ghê|NONE
+07-0735|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|bật tổng kết tuần >> bot ơi báo Mai là mình tới muộn|ASK reason=send_message
+07-0736|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 800 nghìn >> đồng ý >> hết pin rồi|NONE
+07-0737|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 1 triệu >> đồng ý >> lương về 1 củ|INCOME_ADD amount=1000000
+07-0738|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> mai 9 giờ tối nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=21:00
+07-0739|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức làm đẹp 1 triệu >> đồng ý >> toi da la 5 nguoi nhe|NONE
+07-0740|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách mua sắm 800 nghìn một tháng >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=mua sắm percent=70
+07-0741|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách mua sắm 1tr5 một tháng >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=mua sắm
+07-0742|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách đi lại 800 nghìn một tháng >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=đi lại percent=100
+07-0743|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 500k một tháng >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=nhà cửa
+07-0744|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 2tr một tháng >> đồng ý >> nâng lên 500k|BUDGET_SET category=sức khỏe amount=500000
+07-0745|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 3 triệu một tháng >> đồng ý >> cà phê cũng 1tr5 nhé|BUDGET_SET category=cà phê amount=1500000
+07-0746|Đặt và chỉnh mức báo|tự soạn|mở|viết tắt|ngân sách con cái 1tr5 một tháng >> đồng ý >> còn lại bn|BUDGET_QUERY category=con cái
+07-0747|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách cà phê 1 triệu một tháng >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=cà phê
+07-0748|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|ngân sách con cái 800 nghìn một tháng >> đồng ý >> đi grab 65k|EXPENSE_ADD label=đi grab amount=65000
+07-0749|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách con cái 4tr một tháng >> đồng ý >> ê sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0750|Đặt và chỉnh mức báo|tự soạn|cất riêng|không dấu|ngân sách ăn uống 1 triệu một tháng >> đồng ý >> bao mot lan thoi, dung nhan hoai|BUDGET_ALERT_SET once=true
+07-0751|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|ngân sách sức khỏe 4tr một tháng >> đồng ý >> dang dat nhung han muc nao|BUDGET_LIST
+07-0752|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|ngân sách làm đẹp 800 nghìn một tháng >> đồng ý >> bo han muc lam dep di|ASK action=BUDGET_REMOVE
+07-0753|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách cà phê 2tr một tháng >> đồng ý >> à báo cho cả Hoa nữa|ASK reason=share
+07-0754|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> gửi lúc 10 giờ kém 15|WEEKLY_REPORT_SET time=09:45
+07-0755|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> xem thu bay gio >> rieng nha cua thi sao|REPORT_CATEGORY category=nhà cửa range=week
+07-0756|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0757|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách nhà cửa 500k >> đồng ý >> ~báo vượt hạn mức >> biet roi|ACK
+07-0758|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách nhà cửa 1 triệu >> đồng ý >> ~báo vượt hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=nhà cửa
+07-0759|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách sức khỏe 4tr >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=sức khỏe
+07-0760|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách cà phê 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=cà phê
+07-0761|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách sức khỏe 2tr >> đồng ý >> ~báo vượt hạn mức >> khoản vừa rồi tính sai nhóm, là nhà cửa|EXPENSE_CATEGORY category=nhà cửa
+07-0762|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách đi lại 500k >> đồng ý >> ~báo vượt hạn mức >> thang nay ke, dung bao nua|BUDGET_ALERT_OFF category=đi lại
+07-0763|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách quần áo 4tr >> đồng ý >> ~báo vượt hạn mức >> nâng thêm 100k|BUDGET_ADD category=quần áo amount=100000
+07-0764|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách giải trí 1 triệu >> đồng ý >> ~báo vượt hạn mức >> xoa khoan vua roi|EXPENSE_DELETE
+07-0765|Vừa bị báo|tự soạn|mở|viết tắt|đặt ngân sách đi lại 1tr5 >> đồng ý >> ~báo vượt hạn mức >> từ giờ tới cuối thg mỗi ngày dc bn|BUDGET_DAILY category=đi lại
+07-0766|Vừa bị báo|tự soạn|mở|viết tắt|đặt ngân sách mua sắm 1 triệu >> đồng ý >> ~báo vượt hạn mức >> có bn khoản|REPORT_CATEGORY category=mua sắm
+07-0767|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức đi lại 2tr >> đồng ý >> hạn nộp báo cáo là chủ nhật|ASK
+07-0768|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức cà phê 3 triệu >> đồng ý >> vượt đèn đỏ bị phạt 3tr5|EXPENSE_ADD amount=3500000
+07-0769|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức giải trí 500k >> đồng ý >> à tuần này mệt ghê|NONE
+07-0770|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức cà phê 2tr >> đồng ý >> bao Hanh la minh toi muon|ASK reason=send_message
+07-0771|Dễ nhầm|tự soạn|mở|viết tắt|đặt hạn mức sức khỏe 500k >> đồng ý >> hết pin r|NONE
+07-0772|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức làm đẹp 2tr >> đồng ý >> lương về 1 củ|INCOME_ADD amount=1000000
+07-0773|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức giải trí 3 triệu >> đồng ý >> mai 9h30 nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=09:30
+07-0774|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức đi lại 500k >> đồng ý >> à tối đa là 5 người nhé|NONE
+07-0775|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này sức khỏe chỉ tiêu tối đa 500k >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=sức khỏe percent=70
+07-0776|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này làm đẹp chỉ tiêu tối đa 500k >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=làm đẹp
+07-0777|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 500k >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=con cái percent=100
+07-0778|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 2tr >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=con cái
+07-0779|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này quần áo chỉ tiêu tối đa 3 triệu >> đồng ý >> nâng lên 800 nghìn|BUDGET_SET category=quần áo amount=800000
+07-0780|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này nhà cửa chỉ tiêu tối đa 800 nghìn >> đồng ý >> ăn uống cũng 500k nhé|BUDGET_SET category=ăn uống amount=500000
+07-0781|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này mua sắm chỉ tiêu tối đa 1 triệu >> đồng ý >> con lai bao nhieu|BUDGET_QUERY category=mua sắm
+07-0782|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này quần áo chỉ tiêu tối đa 800 nghìn >> đồng ý >> thang sau van vay nha|BUDGET_REPEAT category=quần áo
+07-0783|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này ăn uống chỉ tiêu tối đa 2tr >> đồng ý >> mua áo 20k|EXPENSE_ADD label=mua áo amount=20000
+07-0784|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này sức khỏe chỉ tiêu tối đa 2tr >> đồng ý >> ừm sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0785|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này cà phê chỉ tiêu tối đa 500k >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0786|Đặt và chỉnh mức báo|tự soạn|mở|viết tắt|tháng này mua sắm chỉ tiêu tối đa 2tr >> đồng ý >> đang đặt nhg hạn mức nào|BUDGET_LIST
+07-0787|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này con cái chỉ tiêu tối đa 3 triệu >> đồng ý >> bo han muc con cai di|ASK action=BUDGET_REMOVE
+07-0788|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này cà phê chỉ tiêu tối đa 2tr >> đồng ý >> báo cho cả Sơn nữa|ASK reason=share
+07-0789|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> gửi lúc 9h30|WEEKLY_REPORT_SET time=09:30
+07-0790|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> riêng đi lại thì sao|REPORT_CATEGORY category=đi lại range=week
+07-0791|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 9 giờ tối|WEEKLY_REPORT_SET day=SA time=21:00
+07-0792|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách mua sắm 2tr >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
+07-0793|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách sức khỏe 500k >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=sức khỏe
+07-0794|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách mua sắm 3 triệu >> đồng ý >> ~báo đã dùng 80% >> còn dc tiêu bn|BUDGET_QUERY category=mua sắm
+07-0795|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 2tr >> đồng ý >> ~báo đã dùng 80% >> khoản nào nhiều nhất|REPORT_LARGEST category=sức khỏe
+07-0796|Vừa bị báo|tự soạn|mở|không dấu|ngân sách con cái 3 triệu >> đồng ý >> ~báo đã dùng 80% >> khoan vua roi tinh sai nhom, la giai tri|EXPENSE_CATEGORY category=giải trí
+07-0797|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 2tr >> đồng ý >> ~báo đã dùng 80% >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=con cái
+07-0798|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 1tr5 >> đồng ý >> ~báo đã dùng 80% >> nâng thêm 45 nghìn|BUDGET_ADD category=sức khỏe amount=45000
+07-0799|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách cà phê 2tr >> đồng ý >> ~báo đã dùng 80% >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0800|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách quần áo 3 triệu >> đồng ý >> ~báo đã dùng 80% >> từ giờ tới cuối thg mỗi ngày dc bn|BUDGET_DAILY category=quần áo
+07-0801|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách làm đẹp 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> có bn khoản|REPORT_CATEGORY category=làm đẹp
+07-0802|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> hạn nộp báo cáo là thứ 2 tuần sau|ASK
+07-0803|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> vượt đèn đỏ bị phạt 75 ngàn nghen|EXPENSE_ADD amount=75000
+07-0804|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức đi lại 500k >> đồng ý >> à tuần này mệt ghê|NONE
+07-0805|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức con cái 2tr >> đồng ý >> ờ báo Hùng là mình tới muộn|ASK reason=send_message
+07-0806|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức sức khỏe 2tr >> đồng ý >> ê hết pin rồi|NONE
+07-0807|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> lương về 500k|INCOME_ADD amount=500000
+07-0808|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức mua sắm 4tr >> đồng ý >> mai 8h tối nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=20:00
+07-0809|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức cà phê 4tr >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0810|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn nhà cửa 3 triệu >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=nhà cửa percent=70
+07-0811|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn mua sắm 1tr5 >> đồng ý >> ừm gần hết hãy báo|BUDGET_ALERT_SET category=mua sắm
+07-0812|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn làm đẹp 800 nghìn >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=làm đẹp percent=100
+07-0813|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn quần áo 1 triệu >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=quần áo
+07-0814|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn làm đẹp 1tr5 >> đồng ý >> nâng lên 500k nhe|BUDGET_SET category=làm đẹp amount=500000
+07-0815|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn nhà cửa 2tr >> đồng ý >> con cái cũng 1 triệu nhé|BUDGET_SET category=con cái amount=1000000
+07-0816|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn làm đẹp 3 triệu >> đồng ý >> à còn lại bao nhiêu|BUDGET_QUERY category=làm đẹp
+07-0817|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn đi lại 3 triệu >> đồng ý >> thang sau van vay nha|BUDGET_REPEAT category=đi lại
+07-0818|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn mua sắm 800 nghìn >> đồng ý >> trà sữa 20k|EXPENSE_ADD label=trà sữa amount=20000
+07-0819|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn con cái 500k >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0820|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn mua sắm 3 triệu >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0821|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|giới hạn đi lại 500k >> đồng ý >> bot ơi đang đặt những hạn mức nào|BUDGET_LIST
+07-0822|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 3 triệu >> đồng ý >> bỏ hạn mức đi lại đi|ASK action=BUDGET_REMOVE
+07-0823|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn cà phê 500k >> đồng ý >> báo cho cả Nam nữa|ASK reason=share
+07-0824|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 8h sáng|WEEKLY_REPORT_SET time=08:00
+07-0825|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> xem thử bây giờ >> riêng con cái thì sao|REPORT_CATEGORY category=con cái range=week
+07-0826|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi thứ 7 lúc 8h sáng|WEEKLY_REPORT_SET day=SA time=08:00
+07-0827|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 3 triệu >> đồng ý >> mua thuốc bổ 2 triệu >> ~báo sắp hết hạn mức >> biết rồi|ACK
+07-0828|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 800 nghìn >> đồng ý >> mua áo 500k >> ~báo sắp hết hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=con cái
+07-0829|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 500k >> đồng ý >> mua sách 2 triệu >> ~báo sắp hết hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=làm đẹp
+07-0830|Vừa bị báo|tự soạn|mở|không dấu|hạn mức ăn uống 3 triệu >> đồng ý >> trà sữa 35k >> ~báo sắp hết hạn mức >> khoan nao nhieu nhat|REPORT_LARGEST category=ăn uống
+07-0831|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức nhà cửa 800 nghìn >> đồng ý >> mua áo 1 củ >> ~báo sắp hết hạn mức >> khoản vừa r tính sai nhóm, là ăn uống|EXPENSE_CATEGORY category=ăn uống
+07-0832|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức cà phê 2tr >> đồng ý >> ăn phở 450k >> ~báo sắp hết hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=cà phê
+07-0833|Vừa bị báo|tự soạn|mở|không dấu|hạn mức cà phê 2tr >> đồng ý >> cắt tóc 1tr2 >> ~báo sắp hết hạn mức >> nang them 35k|BUDGET_ADD category=cà phê amount=35000
+07-0834|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 3 triệu >> đồng ý >> mua sách 2 triệu >> ~báo sắp hết hạn mức >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0835|Vừa bị báo|tự soạn|mở|thêm từ đệm|hạn mức con cái 3 triệu >> đồng ý >> đổ xăng 15k >> ~báo sắp hết hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu nhe|BUDGET_DAILY category=con cái
+07-0836|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức quần áo 4tr >> đồng ý >> đi grab 180k >> ~báo sắp hết hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=quần áo
+07-0837|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức cà phê 500k >> đồng ý >> han nop bao cao la mai|ASK
+07-0838|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 1 triệu >> đồng ý >> vượt đèn đỏ bị phạt 35k|EXPENSE_ADD amount=35000
+07-0839|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức sức khỏe 500k >> đồng ý >> tuần này mệt ghê|NONE
+07-0840|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức cà phê 1tr5 >> đồng ý >> báo Hùng là mình tới muộn|ASK reason=send_message
+07-0841|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức làm đẹp 2tr >> đồng ý >> het pin roi|NONE
+07-0842|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 1 triệu >> đồng ý >> lương về 35k|INCOME_ADD amount=35000
+07-0843|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức quần áo 800 nghìn >> đồng ý >> mai 8h sang nhac tong ket cong viec|REMINDER_ADD date=2026-12-17 time=08:00
+07-0844|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 4tr >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0845|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức làm đẹp 4tr tháng này >> đồng ý >> 70% thi bao minh|BUDGET_ALERT_SET category=làm đẹp percent=70
+07-0846|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 800 nghìn tháng này >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=ăn uống
+07-0847|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức giải trí 500k tháng này >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=giải trí percent=100
+07-0848|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức con cái 4tr tháng này >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=con cái
+07-0849|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1 triệu tháng này >> đồng ý >> nâng lên 4tr|BUDGET_SET category=nhà cửa amount=4000000
+07-0850|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức cà phê 1tr5 tháng này >> đồng ý >> giải trí cũng 500k nhé|BUDGET_SET category=giải trí amount=500000
+07-0851|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức mua sắm 1tr5 tháng này >> đồng ý >> con lai bao nhieu|BUDGET_QUERY category=mua sắm
+07-0852|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 2tr tháng này >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=mua sắm
+07-0853|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|đặt hạn mức làm đẹp 1tr5 tháng này >> đồng ý >> trà sữa 25k|EXPENSE_ADD label=trà sữa amount=25000
+07-0854|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 500k tháng này >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0855|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|đặt hạn mức giải trí 2tr tháng này >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0856|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức mua sắm 800 nghìn tháng này >> đồng ý >> ờ đang đặt những hạn mức nào|BUDGET_LIST
+07-0857|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức giải trí 3 triệu tháng này >> đồng ý >> bỏ hạn mức giải trí đi|ASK action=BUDGET_REMOVE
+07-0858|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1tr5 tháng này >> đồng ý >> báo cho cả Bình nữa|ASK reason=share
+07-0859|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> gui luc 6 ruoi sang|WEEKLY_REPORT_SET time=06:30
+07-0860|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thử bây giờ >> riêng sức khỏe thì sao|REPORT_CATEGORY category=sức khỏe range=week
+07-0861|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0862|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách ăn uống 500k >> đồng ý >> ~báo vượt hạn mức >> biết rồi|ACK
+07-0863|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 4tr >> đồng ý >> ~báo đã dùng 80% >> tiêu gì mà lắm thế|REPORT_CATEGORY category=sức khỏe
+07-0864|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách giải trí 2tr >> đồng ý >> ~báo vượt hạn mức >> con duoc tieu bao nhieu|BUDGET_QUERY category=giải trí
+07-0865|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách mua sắm 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=mua sắm
+07-0866|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách nhà cửa 2tr >> đồng ý >> ~báo vượt hạn mức >> khoản vừa rồi tính sai nhóm, là đi lại|EXPENSE_CATEGORY category=đi lại
+07-0867|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách cà phê 1 triệu >> đồng ý >> ~báo vượt hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=cà phê
+07-0868|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách cà phê 500k >> đồng ý >> ~báo vượt hạn mức >> nang them 30 ngan|BUDGET_ADD category=cà phê amount=30000
+07-0869|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách mua sắm 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0870|Vừa bị báo|tự soạn|mở|viết tắt|đặt ngân sách con cái 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> từ giờ tới cuối thg mỗi ngày dc bn|BUDGET_DAILY category=con cái
+07-0871|Vừa bị báo|tự soạn|mở|viết tắt|đặt ngân sách sức khỏe 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> có bn khoản|REPORT_CATEGORY category=sức khỏe
+07-0872|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 800 nghìn >> đồng ý >> hạn nộp báo cáo là thứ 7 này|ASK
+07-0873|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức đi lại 1tr5 >> đồng ý >> vượt đèn đỏ bị phạt 50k|EXPENSE_ADD amount=50000
+07-0874|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức sức khỏe 800 nghìn >> đồng ý >> tuần này mệt ghê|NONE
+07-0875|Dễ nhầm|tự soạn|cất riêng|không dấu|bật tổng kết tuần >> bao Lan la minh toi muon|ASK reason=send_message
+07-0876|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức cà phê 3 triệu >> đồng ý >> het pin roi|NONE
+07-0877|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> lương về 200 nghìn nghen|INCOME_ADD amount=200000
+07-0878|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> mai 6 rưỡi sáng nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=06:30
+07-0879|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức làm đẹp 800 nghìn >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0880|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách ăn uống 2tr một tháng >> đồng ý >> 70% thì báo mình nghen|BUDGET_ALERT_SET category=ăn uống percent=70
+07-0881|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 4tr một tháng >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=nhà cửa
+07-0882|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách quần áo 3 triệu một tháng >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=quần áo percent=100
+07-0883|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách mua sắm 1 triệu một tháng >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=mua sắm
+07-0884|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách quần áo 1 triệu một tháng >> đồng ý >> này nâng lên 800 nghìn|BUDGET_SET category=quần áo amount=800000
+07-0885|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách sức khỏe 1 triệu một tháng >> đồng ý >> bot ơi ăn uống cũng 800 nghìn nhé|BUDGET_SET category=ăn uống amount=800000
+07-0886|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách làm đẹp 3 triệu một tháng >> đồng ý >> bot ơi còn lại bao nhiêu|BUDGET_QUERY category=làm đẹp
+07-0887|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 800 nghìn một tháng >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=giải trí
+07-0888|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|ngân sách con cái 1tr5 một tháng >> đồng ý >> mua áo 35k|EXPENSE_ADD label=mua áo amount=35000
+07-0889|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|ngân sách đi lại 500k một tháng >> đồng ý >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-0890|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|ngân sách con cái 800 nghìn một tháng >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0891|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 4tr một tháng >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0892|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách đi lại 3 triệu một tháng >> đồng ý >> bỏ hạn mức đi lại đi|ASK action=BUDGET_REMOVE
+07-0893|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách cà phê 800 nghìn một tháng >> đồng ý >> báo cho cả Ngọc nữa|ASK reason=share
+07-0894|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> gửi lúc 5h chiều|WEEKLY_REPORT_SET time=17:00
+07-0895|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> xem thử bây giờ >> riêng cà phê thì sao|REPORT_CATEGORY category=cà phê range=week
+07-0896|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> a gui thu 7 luc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
+07-0897|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 1 triệu >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
+07-0898|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách ăn uống 1 triệu >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=ăn uống
+07-0899|Vừa bị báo|tự soạn|mở|không dấu|ngân sách ăn uống 500k >> đồng ý >> ~báo đã dùng 80% >> con duoc tieu bao nhieu|BUDGET_QUERY category=ăn uống
+07-0900|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 3 triệu >> đồng ý >> ~báo đã dùng 80% >> khoản nào nhiều nhất|REPORT_LARGEST category=con cái
+07-0901|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách làm đẹp 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> khoản vừa r tính sai nhóm, là sức khỏe|EXPENSE_CATEGORY category=sức khỏe
+07-0902|Vừa bị báo|tự soạn|mở|thêm từ đệm|ngân sách nhà cửa 500k >> đồng ý >> ~báo đã dùng 80% >> tháng này kệ, đừng báo nữa nghen|BUDGET_ALERT_OFF category=nhà cửa
+07-0903|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách đi lại 3 triệu >> đồng ý >> ~báo đã dùng 80% >> nâng thêm 30 ngàn|BUDGET_ADD category=đi lại amount=30000
+07-0904|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách quần áo 2tr >> đồng ý >> ~báo đã dùng 80% >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0905|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách ăn uống 1 triệu >> đồng ý >> ~báo đã dùng 80% >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=ăn uống
+07-0906|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách ăn uống 500k >> đồng ý >> ~báo đã dùng 80% >> có bao nhiêu khoản|REPORT_CATEGORY category=ăn uống
+07-0907|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức sức khỏe 1tr5 >> đồng ý >> han nop bao cao la ngay kia|ASK
+07-0908|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức cà phê 1 triệu >> đồng ý >> vuot den do bi phat 500k|EXPENSE_ADD amount=500000
+07-0909|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức sức khỏe 4tr >> đồng ý >> tuần này mệt ghê|NONE
+07-0910|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức ăn uống 500k >> đồng ý >> báo Minh là mình tới muộn|ASK reason=send_message
+07-0911|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức cà phê 1 triệu >> đồng ý >> bot ơi hết pin rồi|NONE
+07-0912|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức con cái 500k >> đồng ý >> lương về 2 triệu|INCOME_ADD amount=2000000
+07-0913|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức nhà cửa 2tr >> đồng ý >> mai 19h45 nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=19:45
+07-0914|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức con cái 1 triệu >> đồng ý >> tối đa là 5 người nhé|NONE
+07-0915|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này làm đẹp chỉ tiêu tối đa 1tr5 >> đồng ý >> 70% thi bao minh|BUDGET_ALERT_SET category=làm đẹp percent=70
+07-0916|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 3 triệu >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=đi lại
+07-0917|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này cà phê chỉ tiêu tối đa 4tr >> đồng ý >> này vượt mới báo thôi|BUDGET_ALERT_SET category=cà phê percent=100
+07-0918|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này giải trí chỉ tiêu tối đa 1tr5 >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=giải trí
+07-0919|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này làm đẹp chỉ tiêu tối đa 500k >> đồng ý >> à nâng lên 1tr5|BUDGET_SET category=làm đẹp amount=1500000
+07-0920|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này làm đẹp chỉ tiêu tối đa 4tr >> đồng ý >> di lai cung 500k nhe|BUDGET_SET category=đi lại amount=500000
+07-0921|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này quần áo chỉ tiêu tối đa 1tr5 >> đồng ý >> con lai bao nhieu|BUDGET_QUERY category=quần áo
+07-0922|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này quần áo chỉ tiêu tối đa 3 triệu >> đồng ý >> ê tháng sau vẫn vậy nha|BUDGET_REPEAT category=quần áo
+07-0923|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này làm đẹp chỉ tiêu tối đa 2tr >> đồng ý >> đổ xăng 35k|EXPENSE_ADD label=đổ xăng amount=35000
+07-0924|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này ăn uống chỉ tiêu tối đa 1tr5 >> đồng ý >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-0925|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này sức khỏe chỉ tiêu tối đa 4tr >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0926|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này giải trí chỉ tiêu tối đa 4tr >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0927|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 1 triệu >> đồng ý >> bỏ hạn mức con cái đi|ASK action=BUDGET_REMOVE
+07-0928|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này sức khỏe chỉ tiêu tối đa 2tr >> đồng ý >> ừm báo cho cả Dũng nữa|ASK reason=share
+07-0929|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 19h45|WEEKLY_REPORT_SET time=19:45
+07-0930|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> riêng làm đẹp thì sao|REPORT_CATEGORY category=làm đẹp range=week
+07-0931|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0932|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 500k >> đồng ý >> xem phim 2 triệu >> ~báo sắp hết hạn mức >> biết rồi|ACK
+07-0933|Vừa bị báo|tự soạn|mở|không dấu|hạn mức mua sắm 1 triệu >> đồng ý >> mua sách 250.000đ >> ~báo sắp hết hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=mua sắm
+07-0934|Vừa bị báo|tự soạn|mở|không dấu|hạn mức nhà cửa 2tr >> đồng ý >> xem phim 2 triệu >> ~báo sắp hết hạn mức >> con duoc tieu bao nhieu|BUDGET_QUERY category=nhà cửa
+07-0935|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức ăn uống 1 triệu >> đồng ý >> trà sữa 3tr5 >> ~báo sắp hết hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=ăn uống
+07-0936|Vừa bị báo|tự soạn|mở|thêm từ đệm|hạn mức ăn uống 4tr >> đồng ý >> ăn lẩu 2 triệu >> ~báo sắp hết hạn mức >> khoản vừa rồi tính sai nhóm, là đi lại nhá|EXPENSE_CATEGORY category=đi lại
+07-0937|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức nhà cửa 800 nghìn >> đồng ý >> đổ xăng 1 củ >> ~báo sắp hết hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=nhà cửa
+07-0938|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 800 nghìn >> đồng ý >> ăn lẩu 250.000đ >> ~báo sắp hết hạn mức >> nâng thêm 70k|BUDGET_ADD category=làm đẹp amount=70000
+07-0939|Vừa bị báo|tự soạn|mở|không dấu|hạn mức nhà cửa 800 nghìn >> đồng ý >> cắt tóc 180k >> ~báo sắp hết hạn mức >> xoa khoan vua roi|EXPENSE_DELETE
+07-0940|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 2tr >> đồng ý >> mua sách 90k >> ~báo sắp hết hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=con cái
+07-0941|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức giải trí 3 triệu >> đồng ý >> mua áo 35k >> ~báo sắp hết hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=giải trí
+07-0942|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1 triệu >> đồng ý >> hạn nộp báo cáo là ngày 30|ASK
+07-0943|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức làm đẹp 3 triệu >> đồng ý >> vượt đèn đỏ bị phạt 50k|EXPENSE_ADD amount=50000
+07-0944|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức mua sắm 500k >> đồng ý >> tuan nay met ghe|NONE
+07-0945|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> báo Nam là mình tới muộn|ASK reason=send_message
+07-0946|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức đi lại 800 nghìn >> đồng ý >> hết pin rồi|NONE
+07-0947|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> lương về 3tr5|INCOME_ADD amount=3500000
+07-0948|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> mai 11h trưa nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=11:00
+07-0949|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức giải trí 1 triệu >> đồng ý >> ê tối đa là 5 người nhé|NONE
+07-0950|Đặt và chỉnh mức báo|tự soạn|mở|viết tắt|giới hạn con cái 4tr >> đồng ý >> 70% thì báo mk|BUDGET_ALERT_SET category=con cái percent=70
+07-0951|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn cà phê 3 triệu >> đồng ý >> gan het hay bao|BUDGET_ALERT_SET category=cà phê
+07-0952|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn quần áo 3 triệu >> đồng ý >> vuot moi bao thoi|BUDGET_ALERT_SET category=quần áo percent=100
+07-0953|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn mua sắm 1 triệu >> đồng ý >> dung bao cai nay nua|BUDGET_ALERT_OFF category=mua sắm
+07-0954|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn con cái 800 nghìn >> đồng ý >> nâng lên 1 triệu|BUDGET_SET category=con cái amount=1000000
+07-0955|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn giải trí 1 triệu >> đồng ý >> cà phê cũng 1tr5 nhé|BUDGET_SET category=cà phê amount=1500000
+07-0956|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn ăn uống 4tr >> đồng ý >> con lai bao nhieu|BUDGET_QUERY category=ăn uống
+07-0957|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn quần áo 1 triệu >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=quần áo
+07-0958|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn cà phê 1 triệu >> đồng ý >> trà sữa 50k|EXPENSE_ADD label=trà sữa amount=50000
+07-0959|Đặt và chỉnh mức báo|tự soạn|mở|viết tắt|giới hạn cà phê 4tr >> đồng ý >> sao chưa thấy báo j|BUDGET_ALERT_STATUS
+07-0960|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn mua sắm 500k >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0961|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn mua sắm 800 nghìn >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0962|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn mua sắm 1 triệu >> đồng ý >> bỏ hạn mức mua sắm đi|ASK action=BUDGET_REMOVE
+07-0963|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 3 triệu >> đồng ý >> báo cho cả Nam nữa|ASK reason=share
+07-0964|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 10 giờ kém 15|WEEKLY_REPORT_SET time=09:45
+07-0965|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> bot ơi xem thử bây giờ >> riêng đi lại thì sao|REPORT_CATEGORY category=đi lại range=week
+07-0966|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0967|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách mua sắm 500k >> đồng ý >> ~báo vượt hạn mức >> biet roi|ACK
+07-0968|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách nhà cửa 500k >> đồng ý >> ~báo vượt hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=nhà cửa
+07-0969|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách quần áo 4tr >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=quần áo
+07-0970|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách con cái 500k >> đồng ý >> ~báo vượt hạn mức >> khoan nao nhieu nhat|REPORT_LARGEST category=con cái
+07-0971|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách đi lại 4tr >> đồng ý >> ~báo vượt hạn mức >> khoản vừa rồi tính sai nhóm, là nhà cửa|EXPENSE_CATEGORY category=nhà cửa
+07-0972|Vừa bị báo|tự soạn|mở|viết tắt|đặt ngân sách đi lại 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> thg này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=đi lại
+07-0973|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách giải trí 1 triệu >> đồng ý >> ~báo vượt hạn mức >> nâng thêm 70k|BUDGET_ADD category=giải trí amount=70000
+07-0974|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách ăn uống 1tr5 >> đồng ý >> ~báo vượt hạn mức >> xóa khoản vừa rồi|EXPENSE_DELETE
+07-0975|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách ăn uống 1tr5 >> đồng ý >> ~báo vượt hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=ăn uống
+07-0976|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách con cái 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=con cái
+07-0977|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức quần áo 500k >> đồng ý >> hạn nộp báo cáo là thứ 7 này|ASK
+07-0978|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 500k >> đồng ý >> vượt đèn đỏ bị phạt 1 củ|EXPENSE_ADD amount=1000000
+07-0979|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức sức khỏe 3 triệu >> đồng ý >> tuần này mệt ghê|NONE
+07-0980|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức làm đẹp 2tr >> đồng ý >> báo Sơn là mình tới muộn|ASK reason=send_message
+07-0981|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 3 triệu >> đồng ý >> hết pin rồi|NONE
+07-0982|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức quần áo 4tr >> đồng ý >> luong ve 1 cu|INCOME_ADD amount=1000000
+07-0983|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức giải trí 1tr5 >> đồng ý >> mai 9h30 nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=09:30
+07-0984|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức nhà cửa 4tr >> đồng ý >> à tối đa là 5 người nhé|NONE
+07-0985|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 1 triệu một tháng >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=giải trí percent=70
+07-0986|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức giải trí 1 triệu tháng này >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=giải trí
+07-0987|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức giải trí 3 triệu tháng này >> đồng ý >> ê vượt mới báo thôi|BUDGET_ALERT_SET category=giải trí percent=100
+07-0988|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức nhà cửa 4tr tháng này >> đồng ý >> dung bao cai nay nua|BUDGET_ALERT_OFF category=nhà cửa
+07-0989|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức giải trí 1 triệu tháng này >> đồng ý >> nâng lên 3 triệu nhé|BUDGET_SET category=giải trí amount=3000000
+07-0990|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức con cái 800 nghìn tháng này >> đồng ý >> ăn uống cũng 1 triệu nhé|BUDGET_SET category=ăn uống amount=1000000
+07-0991|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 4tr tháng này >> đồng ý >> còn lại bao nhiêu|BUDGET_QUERY category=ăn uống
+07-0992|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức đi lại 1 triệu tháng này >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=đi lại
+07-0993|Đặt và chỉnh mức báo|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức cà phê 1tr5 tháng này >> đồng ý >> xem phim 20k nhá|EXPENSE_ADD label=xem phim amount=20000
+07-0994|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức con cái 1tr5 tháng này >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-0995|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|đặt hạn mức con cái 3 triệu tháng này >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-0996|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức làm đẹp 500k tháng này >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-0997|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức giải trí 4tr tháng này >> đồng ý >> bỏ hạn mức giải trí đi|ASK action=BUDGET_REMOVE
+07-0998|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức sức khỏe 800 nghìn tháng này >> đồng ý >> bao cho ca Phong nua|ASK reason=share
+07-0999|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> gửi lúc 9h30|WEEKLY_REPORT_SET time=09:30
+07-1000|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> xem thử bây giờ >> rieng an uong thi sao|REPORT_CATEGORY category=ăn uống range=week
+07-1001|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi thứ 7 lúc 9 giờ tối|WEEKLY_REPORT_SET day=SA time=21:00
+07-1002|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 1tr5 >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
+07-1003|Vừa bị báo|tự soạn|mở|không dấu|ngân sách cà phê 4tr >> đồng ý >> ~báo đã dùng 80% >> tieu gi ma lam the|REPORT_CATEGORY category=cà phê
+07-1004|Vừa bị báo|tự soạn|mở|không dấu|ngân sách ăn uống 1tr5 >> đồng ý >> ~báo đã dùng 80% >> con duoc tieu bao nhieu|BUDGET_QUERY category=ăn uống
+07-1005|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách giải trí 4tr >> đồng ý >> ~báo đã dùng 80% >> khoản nào nhiều nhất|REPORT_LARGEST category=giải trí
+07-1006|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách giải trí 1tr5 >> đồng ý >> ~báo đã dùng 80% >> khoản vừa r tính sai nhóm, là con cái|EXPENSE_CATEGORY category=con cái
+07-1007|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=làm đẹp
+07-1008|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 2tr >> đồng ý >> ~báo đã dùng 80% >> nâng thêm 80k|BUDGET_ADD category=con cái amount=80000
+07-1009|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách mua sắm 1tr5 >> đồng ý >> ~báo đã dùng 80% >> xóa khoản vừa r|EXPENSE_DELETE
+07-1010|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 1tr5 >> đồng ý >> ~báo đã dùng 80% >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=nhà cửa
+07-1011|Vừa bị báo|tự soạn|mở|thêm từ đệm|ngân sách đi lại 2tr >> đồng ý >> ~báo đã dùng 80% >> ê có bao nhiêu khoản|REPORT_CATEGORY category=đi lại
+07-1012|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức quần áo 2tr >> đồng ý >> hạn nộp báo cáo là ngày kia|ASK
+07-1013|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức quần áo 800 nghìn >> đồng ý >> vượt đèn đỏ bị phạt 120k|EXPENSE_ADD amount=120000
+07-1014|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức mua sắm 1tr5 >> đồng ý >> tuần này mệt ghê|NONE
+07-1015|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|bật tổng kết tuần >> ê báo Bình là mình tới muộn|ASK reason=send_message
+07-1016|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức con cái 3 triệu >> đồng ý >> hết pin rồi|NONE
+07-1017|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 800 nghìn >> đồng ý >> lương về 50k|INCOME_ADD amount=50000
+07-1018|Dễ nhầm|tự soạn|cất riêng|không dấu|bật tổng kết tuần >> mai 8h toi nhac tong ket cong viec|REMINDER_ADD date=2026-12-17 time=20:00
+07-1019|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức con cái 1tr5 >> đồng ý >> tối đa là 5 người nhé|NONE
+07-1020|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách con cái 4tr một tháng >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=con cái percent=70
+07-1021|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách đi lại 500k một tháng >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=đi lại
+07-1022|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách mua sắm 1tr5 một tháng >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=mua sắm percent=100
+07-1023|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 1 triệu một tháng >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=giải trí
+07-1024|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách mua sắm 1tr5 một tháng >> đồng ý >> nâng lên 800 nghìn|BUDGET_SET category=mua sắm amount=800000
+07-1025|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách sức khỏe 1tr5 một tháng >> đồng ý >> ừm quần áo cũng 800 nghìn nhé|BUDGET_SET category=quần áo amount=800000
+07-1026|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 1tr5 một tháng >> đồng ý >> còn lại bao nhiêu|BUDGET_QUERY category=giải trí
+07-1027|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 1tr5 một tháng >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=sức khỏe
+07-1028|Đặt và chỉnh mức báo|tự soạn|cất riêng|không dấu|ngân sách làm đẹp 3 triệu một tháng >> đồng ý >> mua ao 45 nghin|EXPENSE_ADD label=mua áo amount=45000
+07-1029|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|ngân sách ăn uống 1 triệu một tháng >> đồng ý >> sao chua thay bao gi|BUDGET_ALERT_STATUS
+07-1030|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|ngân sách nhà cửa 4tr một tháng >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
+07-1031|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách đi lại 1tr5 một tháng >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-1032|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách nhà cửa 4tr một tháng >> đồng ý >> bỏ hạn mức nhà cửa đi|ASK action=BUDGET_REMOVE
+07-1033|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 4tr một tháng >> đồng ý >> báo cho cả Hoa nữa|ASK reason=share
+07-1034|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> gửi lúc 11h trưa|WEEKLY_REPORT_SET time=11:00
+07-1035|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> xem thử bây giờ >> riêng giải trí thì sao|REPORT_CATEGORY category=giải trí range=week
+07-1036|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 6 rưỡi sáng|WEEKLY_REPORT_SET day=SA time=06:30
+07-1037|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức làm đẹp 1 triệu >> đồng ý >> ăn phở 450k >> ~báo sắp hết hạn mức >> biết r|ACK
+07-1038|Vừa bị báo|tự soạn|mở|thêm từ đệm|hạn mức đi lại 3 triệu >> đồng ý >> trà sữa 450k >> ~báo sắp hết hạn mức >> ê tiêu gì mà lắm thế|REPORT_CATEGORY category=đi lại
+07-1039|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức giải trí 800 nghìn >> đồng ý >> trà sữa 500k >> ~báo sắp hết hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=giải trí
+07-1040|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 2tr >> đồng ý >> đổ xăng 15k >> ~báo sắp hết hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=mua sắm
+07-1041|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 500k >> đồng ý >> ăn phở 500k >> ~báo sắp hết hạn mức >> khoản vừa rồi tính sai nhóm, là làm đẹp|EXPENSE_CATEGORY category=làm đẹp
+07-1042|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức đi lại 4tr >> đồng ý >> cắt tóc 35k >> ~báo sắp hết hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=đi lại
+07-1043|Vừa bị báo|tự soạn|mở|thêm từ đệm|hạn mức cà phê 4tr >> đồng ý >> ăn phở 450k >> ~báo sắp hết hạn mức >> nâng thêm 20k nhe|BUDGET_ADD category=cà phê amount=20000
+07-1044|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức quần áo 3 triệu >> đồng ý >> cắt tóc 75 ngàn >> ~báo sắp hết hạn mức >> xóa khoản vừa r|EXPENSE_DELETE
+07-1045|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức sức khỏe 2tr >> đồng ý >> cắt tóc 200 nghìn >> ~báo sắp hết hạn mức >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=sức khỏe
+07-1046|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức nhà cửa 2tr >> đồng ý >> mua sách 90k >> ~báo sắp hết hạn mức >> có bao nhiêu khoản|REPORT_CATEGORY category=nhà cửa
+07-1047|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 3 triệu >> đồng ý >> hạn nộp báo cáo là ngày 30|ASK
+07-1048|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức ăn uống 2tr >> đồng ý >> vượt đèn đỏ bị phạt 180k|EXPENSE_ADD amount=180000
+07-1049|Dễ nhầm|tự soạn|cất riêng|không dấu|đặt hạn mức nhà cửa 1tr5 >> đồng ý >> tuan nay met ghe|NONE
+07-1050|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức cà phê 500k >> đồng ý >> báo Dũng là mình tới muộn|ASK reason=send_message
+07-1051|Dễ nhầm|tự soạn|mở|không dấu|đặt hạn mức sức khỏe 1tr5 >> đồng ý >> het pin roi|NONE
+07-1052|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 4tr >> đồng ý >> lương về 75 ngàn|INCOME_ADD amount=75000
+07-1053|Dễ nhầm|tự soạn|cất riêng|thêm từ đệm|đặt hạn mức đi lại 800 nghìn >> đồng ý >> mai 7h nhắc tổng kết công việc nghen|REMINDER_ADD date=2026-12-17 time=07:00
+07-1054|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức sức khỏe 2tr >> đồng ý >> tối đa là 5 người nhé|NONE
+07-1055|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này nhà cửa chỉ tiêu tối đa 4tr >> đồng ý >> 70% thi bao minh|BUDGET_ALERT_SET category=nhà cửa percent=70
+07-1056|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này ăn uống chỉ tiêu tối đa 800 nghìn >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=ăn uống
+07-1057|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 4tr >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=con cái percent=100
+07-1058|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 2tr >> đồng ý >> đừng báo cái này nữa|BUDGET_ALERT_OFF category=đi lại
+07-1059|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này mua sắm chỉ tiêu tối đa 500k >> đồng ý >> nang len 3 trieu|BUDGET_SET category=mua sắm amount=3000000
+07-1060|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này quần áo chỉ tiêu tối đa 4tr >> đồng ý >> giải trí cũng 1tr5 nhé|BUDGET_SET category=giải trí amount=1500000
+07-1061|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|tháng này đi lại chỉ tiêu tối đa 3 triệu >> đồng ý >> con lai bao nhieu|BUDGET_QUERY category=đi lại
+07-1062|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này ăn uống chỉ tiêu tối đa 800 nghìn >> đồng ý >> này tháng sau vẫn vậy nha|BUDGET_REPEAT category=ăn uống
+07-1063|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|tháng này ăn uống chỉ tiêu tối đa 1 triệu >> đồng ý >> đổ xăng 65k|EXPENSE_ADD label=đổ xăng amount=65000
+07-1064|Đặt và chỉnh mức báo|tự soạn|mở|viết tắt|tháng này mua sắm chỉ tiêu tối đa 800 nghìn >> đồng ý >> sao chưa thấy báo j|BUDGET_ALERT_STATUS
+07-1065|Đặt và chỉnh mức báo|tự soạn|cất riêng|thêm từ đệm|tháng này nhà cửa chỉ tiêu tối đa 2tr >> đồng ý >> báo một lần thôi, đừng nhắn hoài nhé|BUDGET_ALERT_SET once=true
+07-1066|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này con cái chỉ tiêu tối đa 500k >> đồng ý >> đang đặt những hạn mức nào|BUDGET_LIST
+07-1067|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này cà phê chỉ tiêu tối đa 1tr5 >> đồng ý >> này bỏ hạn mức cà phê đi|ASK action=BUDGET_REMOVE
+07-1068|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 4tr >> đồng ý >> báo cho cả Nam nữa|ASK reason=share
+07-1069|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ờ gửi lúc 19h45|WEEKLY_REPORT_SET time=19:45
+07-1070|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ờ xem thử bây giờ >> riêng quần áo thì sao|REPORT_CATEGORY category=quần áo range=week
+07-1071|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 6 rưỡi sáng|WEEKLY_REPORT_SET day=SA time=06:30
+07-1072|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách cà phê 1 triệu >> đồng ý >> ~báo vượt hạn mức >> biet roi|ACK
+07-1073|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách sức khỏe 4tr >> đồng ý >> ~báo vượt hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=sức khỏe
+07-1074|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách đi lại 500k >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=đi lại
+07-1075|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách giải trí 3 triệu >> đồng ý >> ~báo vượt hạn mức >> khoản nào nhiều nhất|REPORT_LARGEST category=giải trí
+07-1076|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách sức khỏe 500k >> đồng ý >> ~báo vượt hạn mức >> khoản vừa rồi tính sai nhóm, là làm đẹp|EXPENSE_CATEGORY category=làm đẹp
+07-1077|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách ăn uống 3 triệu >> đồng ý >> ~báo vượt hạn mức >> tháng này kệ, đừng báo nữa|BUDGET_ALERT_OFF category=ăn uống
+07-1078|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách cà phê 500k >> đồng ý >> ~báo vượt hạn mức >> nâng thêm 35k|BUDGET_ADD category=cà phê amount=35000
+07-1079|Vừa bị báo|tự soạn|mở|không dấu|ngân sách ăn uống 4tr >> đồng ý >> ~báo đã dùng 80% >> xoa khoan vua roi|EXPENSE_DELETE
+07-1080|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách đi lại 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> từ giờ tới cuối tháng mỗi ngày được bao nhiêu|BUDGET_DAILY category=đi lại
+07-1081|Vừa bị báo|tự soạn|mở|thêm từ đệm|ngân sách cà phê 1 triệu >> đồng ý >> ~báo đã dùng 80% >> ờ có bao nhiêu khoản|REPORT_CATEGORY category=cà phê
+07-1082|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> ê hạn nộp báo cáo là ngày 30|ASK
+07-1083|Dễ nhầm|tự soạn|mở|chuẩn|bật tổng kết tuần >> vượt đèn đỏ bị phạt 1 củ|EXPENSE_ADD amount=1000000
+07-1084|Dễ nhầm|tự soạn|cất riêng|chuẩn|đặt hạn mức mua sắm 4tr >> đồng ý >> tuần này mệt ghê|NONE
+07-1085|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> báo Phong là mình tới muộn|ASK reason=send_message
+07-1086|Dễ nhầm|tự soạn|mở|thêm từ đệm|đặt hạn mức đi lại 3 triệu >> đồng ý >> này hết pin rồi|NONE
+07-1087|Dễ nhầm|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> lương về 1 củ nhá|INCOME_ADD amount=1000000
+07-1088|Dễ nhầm|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> mai 10 giờ kém 15 nhắc tổng kết công việc|REMINDER_ADD date=2026-12-17 time=09:45
+07-1089|Dễ nhầm|tự soạn|mở|chuẩn|đặt hạn mức mua sắm 1 triệu >> đồng ý >> tối đa là 5 người nhé|NONE
+07-1090|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn làm đẹp 3 triệu >> đồng ý >> 70% thì báo mình|BUDGET_ALERT_SET category=làm đẹp percent=70
+07-1091|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 800 nghìn >> đồng ý >> gần hết hãy báo|BUDGET_ALERT_SET category=đi lại
+07-1092|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn làm đẹp 1 triệu >> đồng ý >> vượt mới báo thôi|BUDGET_ALERT_SET category=làm đẹp percent=100
+07-1093|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức sức khỏe 1 triệu tháng này >> đồng ý >> dung bao cai nay nua|BUDGET_ALERT_OFF category=sức khỏe
+07-1094|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 1tr5 >> đồng ý >> nâng lên 3 triệu|BUDGET_SET category=đi lại amount=3000000
+07-1095|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn làm đẹp 1tr5 >> đồng ý >> con cái cũng 3 triệu nhé|BUDGET_SET category=con cái amount=3000000
+07-1096|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn ăn uống 1 triệu >> đồng ý >> còn lại bao nhiêu|BUDGET_QUERY category=ăn uống
+07-1097|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn làm đẹp 1 triệu >> đồng ý >> tháng sau vẫn vậy nha|BUDGET_REPEAT category=làm đẹp
+07-1098|Đặt và chỉnh mức báo|tự soạn|cất riêng|không dấu|giới hạn giải trí 800 nghìn >> đồng ý >> xem phim 100k|EXPENSE_ADD label=xem phim amount=100000
+07-1099|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn con cái 800 nghìn >> đồng ý >> sao chưa thấy báo gì|BUDGET_ALERT_STATUS
+07-1100|Đặt và chỉnh mức báo|tự soạn|cất riêng|chuẩn|giới hạn đi lại 500k >> đồng ý >> báo một lần thôi, đừng nhắn hoài|BUDGET_ALERT_SET once=true
