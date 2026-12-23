@@ -23,7 +23,8 @@ public interface BudgetService {
 
     String outlook(long uid, LocalDate date, boolean alertsOnly);
 
-    String warning(long uid,LocalDate date,String category);
+    /** detail là nhóm nhỏ như “Cà phê”, có thể trùng category. */
+    String warning(long uid,LocalDate date,String category,String detail);
 
     String handle(long uid,String text,LocalDate today,FinanceContext s,PendingFinanceAction p,long now);
 }

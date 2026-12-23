@@ -40,7 +40,7 @@ public final class VietnameseTimeParserPatterns {
     public static final Pattern TIME_KEM = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)\\s*kem\\s*(\\d{1,2})(?:\\s*(?:phut|p))?" + E);
     public static final Pattern TIME_RUOI = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)\\s*ruoi" + E);
     public static final Pattern TIME_COLON = Pattern.compile(B + "(\\d{1,2}):(\\d{2})" + E);
-    public static final Pattern TIME_HM = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)(?:\\s*(\\d{1,2})(?:\\s*(?:phut|p))?)?" + E);
+    public static final Pattern TIME_HM = Pattern.compile(B + "(\\d{1,2})\\s*(?:gio|h|g)(?:\\s*(\\d{1,2})(?!\\s*/\\s*\\d)(?:\\s*(?:phut|p))?)?" + E);
     public static final Pattern TIME_LUC = Pattern.compile(B + "luc\\s+(\\d{1,2})" + E);
     public static final String SLOT = "(\\d{1,2})(?:h|g| gio|:)(\\d{1,2})?(?: "+PERIOD+")?";
     public static final Pattern SLOT_LIST = Pattern.compile(B+SLOT+"(?: *(?:,|va|&) *"+SLOT+")+"+E);

@@ -48,7 +48,7 @@ public final class PlainTalkDetector {
         String folded = ChatLanguage.fold(text);
         return STORY_SUBJECT.matcher(lower).matches() || STORY_VERB_BEFORE_IS.matcher(lower).matches()
                 || STORY_AFTER_IS.matcher(lower).matches() || DEADLINE_STATEMENT_FOLDED.matcher(folded).matches()
-                || LEAVE_IT_THERE_FOLDED.matcher(folded).matches();
+                || LEAVE_IT_THERE_FOLDED.matcher(folded).matches() || LONG_TALK.matcher(folded).matches();
     }
 
     public static boolean dependsOnWeather(String text) {

@@ -476,7 +476,7 @@
 01-0474|Đang bị nhắc|tự soạn|mở|không dấu|nhắc dai họp nhóm 10 giờ kém 15 >> ~09:45 >> nhac it thoi, on qua|ASK item=họp nhóm
 01-0475|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai đóng tiền điện 6 rưỡi sáng >> ~06:30 >> dừng nhắc cái này|NAG_OFF item=đóng tiền điện
 01-0476|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai tưới cây 8h sáng >> ~08:00 >> hôm nay không tưới cây nữa, bỏ đi|REMINDER_CANCEL item=tưới cây
-01-0477|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai nộp bài tập 10 giờ kém 15 >> ~09:45 >> để mai làm|REMINDER_MOVE item=nộp bài tập date=2026-12-17
+01-0477|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai nộp bài tập 10 giờ kém 15 >> ~09:45 >> để mai làm|REMINDER_MOVE item=nộp bài tập
 01-0478|Đang bị nhắc|tự soạn|mở|không dấu|nhắc dai gọi cho mẹ 9h30 >> ~09:30 >> chua xong >> 30 phút nữa đi|NAG_SNOOZE item=gọi cho mẹ minutes=30
 01-0479|Đang bị nhắc|tự soạn|cất riêng|không dấu|nhắc dai sạc xe điện 15h >> ~15:00 >> chua xong >> thoi xong roi|NAG_DONE item=sạc xe điện
 01-0480|Hỏi và chỉnh|tự soạn|mở|chuẩn|lấy đồ giặt 6 rưỡi sáng thứ 6 nhắc tới khi xong >> mùng 1 tháng sau 11h trưa nhắc họp nhóm >> cái nào đang bật nhắc dai|NAG_STATUS item=lấy đồ giặt
@@ -523,7 +523,7 @@
 01-0521|Đang bị nhắc|tự soạn|mở|chuẩn|9h30 nhắc mình thay bóng đèn, nhắc tới khi xong >> ~09:30 >> nhắc ít thôi, ồn quá|ASK item=thay bóng đèn
 01-0522|Đang bị nhắc|tự soạn|mở|chuẩn|11h trưa nhắc mình trả sách thư viện, nhắc tới khi xong >> ~11:00 >> dừng nhắc cái này|NAG_OFF item=trả sách thư viện
 01-0523|Đang bị nhắc|tự soạn|mở|viết tắt|19h45 nhắc mình gọi cho mẹ, nhắc tới khi xong >> ~19:45 >> hnay ko gọi cho mẹ nữa, bỏ đi|REMINDER_CANCEL item=gọi cho mẹ
-01-0524|Đang bị nhắc|tự soạn|mở|thêm từ đệm|9h30 nhắc mình gửi hồ sơ, nhắc tới khi xong >> ~09:30 >> ừm để mai làm|REMINDER_MOVE item=gửi hồ sơ date=2026-12-17
+01-0524|Đang bị nhắc|tự soạn|mở|thêm từ đệm|9h30 nhắc mình gửi hồ sơ, nhắc tới khi xong >> ~09:30 >> ừm để mai làm|REMINDER_MOVE item=gửi hồ sơ
 01-0525|Đang bị nhắc|tự soạn|mở|thêm từ đệm|10 giờ kém 15 nhắc mình khám răng, nhắc tới khi xong >> ~09:45 >> này chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=khám răng minutes=30
 01-0526|Đang bị nhắc|tự soạn|cất riêng|chuẩn|11h trưa nhắc mình sạc xe điện, nhắc tới khi xong >> ~11:00 >> chưa xong >> thôi xong rồi|NAG_DONE item=sạc xe điện
 01-0527|Hỏi và chỉnh|tự soạn|mở|chuẩn|đặt nhắc dai: gọi cho mẹ 19h45 5/1 >> thêm đón con lúc 5h chiều mùng 1 tháng sau >> cái nào đang bật nhắc dai|NAG_STATUS item=gọi cho mẹ
@@ -570,7 +570,7 @@
 01-0568|Đang bị nhắc|tự soạn|mở|chuẩn|gọi cho mẹ 11h trưa nhắc hoài tới khi mình xong nhé >> ~11:00 >> nhắc ít thôi, ồn quá|ASK item=gọi cho mẹ
 01-0569|Đang bị nhắc|tự soạn|mở|chuẩn|đi siêu âm 15h nhắc hoài tới khi mình xong nhé >> ~15:00 >> dừng nhắc cái này|NAG_OFF item=đi siêu âm
 01-0570|Đang bị nhắc|tự soạn|mở|chuẩn|đi siêu âm 9 giờ tối nhắc hoài tới khi mình xong nhé >> ~21:00 >> hôm nay không đi siêu âm nữa, bỏ đi|REMINDER_CANCEL item=đi siêu âm
-01-0571|Đang bị nhắc|tự soạn|mở|chuẩn|lấy đồ giặt 11h trưa nhắc hoài tới khi mình xong nhé >> ~11:00 >> để mai làm|REMINDER_MOVE item=lấy đồ giặt date=2026-12-17
+01-0571|Đang bị nhắc|tự soạn|mở|chuẩn|lấy đồ giặt 11h trưa nhắc hoài tới khi mình xong nhé >> ~11:00 >> để mai làm|REMINDER_MOVE item=lấy đồ giặt
 01-0572|Đang bị nhắc|tự soạn|mở|chuẩn|lấy đồ giặt 11h trưa nhắc hoài tới khi mình xong nhé >> ~11:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=lấy đồ giặt minutes=30
 01-0573|Đang bị nhắc|tự soạn|cất riêng|không dấu|họp nhóm 15h nhắc hoài tới khi mình xong nhé >> ~15:00 >> chua xong >> ừm thôi xong rồi|NAG_DONE item=họp nhóm
 01-0574|Hỏi và chỉnh|tự soạn|mở|thêm từ đệm|nhắc dai đón con 5h chiều chủ nhật >> nhắc mình nộp báo cáo 7h mùng 1 tháng sau >> này cái nào đang bật nhắc dai|NAG_STATUS item=đón con
@@ -617,7 +617,7 @@
 01-0615|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình thay bóng đèn lúc 11h trưa, nhắc dai mỗi 10 phút >> ~11:00 >> nhắc ít thôi, ồn quá|ASK item=thay bóng đèn
 01-0616|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình gọi cho mẹ lúc 11h trưa, nhắc dai mỗi 30 phút >> ~11:00 >> dừng nhắc cái này|NAG_OFF item=gọi cho mẹ
 01-0617|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình đóng tiền điện lúc 9 giờ tối, nhắc dai mỗi 15 phút >> ~21:00 >> hôm nay không đóng tiền điện nữa, bỏ đi|REMINDER_CANCEL item=đóng tiền điện
-01-0618|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình trả sách thư viện lúc 7h, nhắc dai mỗi 30 phút >> ~07:00 >> để mai làm|REMINDER_MOVE item=trả sách thư viện date=2026-12-17
+01-0618|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình trả sách thư viện lúc 7h, nhắc dai mỗi 30 phút >> ~07:00 >> để mai làm|REMINDER_MOVE item=trả sách thư viện
 01-0619|Đang bị nhắc|tự soạn|mở|không dấu|nhắc mình tưới cây lúc 9 giờ tối, nhắc dai mỗi 10 phút >> ~21:00 >> chưa xong >> 30 phut nua di|NAG_SNOOZE item=tưới cây minutes=30
 01-0620|Đang bị nhắc|tự soạn|cất riêng|thêm từ đệm|nhắc mình nộp báo cáo lúc 9h30, nhắc dai mỗi 10 phút >> ~09:30 >> chưa xong >> ừm thôi xong rồi|NAG_DONE item=nộp báo cáo
 01-0621|Hỏi và chỉnh|tự soạn|mở|chuẩn|đi siêu âm 10 giờ kém 15 mùng 1 tháng sau nhắc tới khi xong >> ngày 30 2h chiều nhắc lấy đồ giặt >> cái nào đang bật nhắc dai|NAG_STATUS item=đi siêu âm
@@ -664,7 +664,7 @@
 01-0662|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai đi siêu âm 7h >> ~07:00 >> nhắc ít thôi, ồn quá|ASK item=đi siêu âm
 01-0663|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai trả sách thư viện 8h tối >> ~20:00 >> dừng nhắc cái này|NAG_OFF item=trả sách thư viện
 01-0664|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai khám răng 9 giờ tối >> ~21:00 >> hôm nay không khám răng nữa, bỏ đi|REMINDER_CANCEL item=khám răng
-01-0665|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai thay bóng đèn 8h sáng >> ~08:00 >> để mai làm|REMINDER_MOVE item=thay bóng đèn date=2026-12-17
+01-0665|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai thay bóng đèn 8h sáng >> ~08:00 >> để mai làm|REMINDER_MOVE item=thay bóng đèn
 01-0666|Đang bị nhắc|tự soạn|mở|thêm từ đệm|nhắc dai lấy đồ giặt 9 giờ tối >> ~21:00 >> chưa xong >> ờ 30 phút nữa đi|NAG_SNOOZE item=lấy đồ giặt minutes=30
 01-0667|Đang bị nhắc|tự soạn|cất riêng|viết tắt|nhắc dai nộp bài tập 6 rưỡi sáng >> ~06:30 >> chưa xong >> thôi xong r|NAG_DONE item=nộp bài tập
 01-0668|Hỏi và chỉnh|tự soạn|mở|chuẩn|đặt nhắc dai: gửi hồ sơ 7h ngày kia >> thêm nộp báo cáo lúc 8h sáng ngày 30 >> cái nào đang bật nhắc dai|NAG_STATUS item=gửi hồ sơ
@@ -711,7 +711,7 @@
 01-0709|Đang bị nhắc|tự soạn|mở|chuẩn|8h sáng nhắc mình sạc xe điện, nhắc tới khi xong >> ~08:00 >> nhắc ít thôi, ồn quá|ASK item=sạc xe điện
 01-0710|Đang bị nhắc|tự soạn|mở|chuẩn|19h45 nhắc mình thay bóng đèn, nhắc tới khi xong >> ~19:45 >> dừng nhắc cái này|NAG_OFF item=thay bóng đèn
 01-0711|Đang bị nhắc|tự soạn|mở|chuẩn|2h chiều nhắc mình nộp báo cáo, nhắc tới khi xong >> ~14:00 >> hôm nay không nộp báo cáo nữa, bỏ đi|REMINDER_CANCEL item=nộp báo cáo
-01-0712|Đang bị nhắc|tự soạn|mở|chuẩn|10 giờ kém 15 nhắc mình tưới cây, nhắc tới khi xong >> ~09:45 >> để mai làm|REMINDER_MOVE item=tưới cây date=2026-12-17
+01-0712|Đang bị nhắc|tự soạn|mở|chuẩn|10 giờ kém 15 nhắc mình tưới cây, nhắc tới khi xong >> ~09:45 >> để mai làm|REMINDER_MOVE item=tưới cây
 01-0713|Đang bị nhắc|tự soạn|mở|không dấu|9 giờ tối nhắc mình nộp bài tập, nhắc tới khi xong >> ~21:00 >> chưa xong >> 30 phut nua di|NAG_SNOOZE item=nộp bài tập minutes=30
 01-0714|Đang bị nhắc|tự soạn|cất riêng|không dấu|7h nhắc mình đón con, nhắc tới khi xong >> ~07:00 >> chua xong >> thôi xong rồi|NAG_DONE item=đón con
 01-0715|Hỏi và chỉnh|tự soạn|mở|không dấu|nhắc dai trả sách thư viện 9 giờ tối mai >> nhắc mình thay bóng đèn 9h30 thứ 2 tuần sau >> cai nao dang bat nhac dai|NAG_STATUS item=trả sách thư viện
@@ -758,7 +758,7 @@
 01-0756|Đang bị nhắc|tự soạn|mở|chuẩn|đón con 15h nhắc hoài tới khi mình xong nhé >> ~15:00 >> nhắc ít thôi, ồn quá|ASK item=đón con
 01-0757|Đang bị nhắc|tự soạn|mở|chuẩn|nộp bài tập 8h sáng nhắc hoài tới khi mình xong nhé >> ~08:00 >> dừng nhắc cái này|NAG_OFF item=nộp bài tập
 01-0758|Đang bị nhắc|tự soạn|mở|không dấu|họp nhóm 8h sáng nhắc hoài tới khi mình xong nhé >> ~08:00 >> hom nay khong hop nhom nua, bo di|REMINDER_CANCEL item=họp nhóm
-01-0759|Đang bị nhắc|tự soạn|mở|không dấu|thay bóng đèn 11h trưa nhắc hoài tới khi mình xong nhé >> ~11:00 >> de mai lam|REMINDER_MOVE item=thay bóng đèn date=2026-12-17
+01-0759|Đang bị nhắc|tự soạn|mở|không dấu|thay bóng đèn 11h trưa nhắc hoài tới khi mình xong nhé >> ~11:00 >> de mai lam|REMINDER_MOVE item=thay bóng đèn
 01-0760|Đang bị nhắc|tự soạn|mở|thêm từ đệm|mua quà sinh nhật 8h sáng nhắc hoài tới khi mình xong nhé >> ~08:00 >> chưa xong nhá >> 30 phút nữa đi|NAG_SNOOZE item=mua quà sinh nhật minutes=30
 01-0761|Đang bị nhắc|tự soạn|cất riêng|không dấu|mua quà sinh nhật 6 rưỡi sáng nhắc hoài tới khi mình xong nhé >> ~06:30 >> chua xong >> thôi xong rồi|NAG_DONE item=mua quà sinh nhật
 01-0762|Hỏi và chỉnh|tự soạn|mở|chuẩn|họp nhóm 2h chiều mai nhắc tới khi xong >> chủ nhật 5h chiều nhắc lấy đồ giặt >> cái nào đang bật nhắc dai|NAG_STATUS item=họp nhóm
@@ -805,7 +805,7 @@
 01-0803|Đang bị nhắc|tự soạn|mở|không dấu|nhắc mình đóng tiền điện lúc 15h, nhắc dai mỗi 10 phút >> ~15:00 >> nhac it thoi, on qua|ASK item=đóng tiền điện
 01-0804|Đang bị nhắc|tự soạn|mở|thêm từ đệm|nhắc mình trả sách thư viện lúc 8h tối, nhắc dai mỗi 10 phút >> ~20:00 >> dừng nhắc cái này giùm cái|NAG_OFF item=trả sách thư viện
 01-0805|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình thay bóng đèn lúc 2h chiều, nhắc dai mỗi 45 phút >> ~14:00 >> hôm nay không thay bóng đèn nữa, bỏ đi|REMINDER_CANCEL item=thay bóng đèn
-01-0806|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình sạc xe điện lúc 9 giờ tối, nhắc dai mỗi 15 phút >> ~21:00 >> để mai làm|REMINDER_MOVE item=sạc xe điện date=2026-12-17
+01-0806|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình sạc xe điện lúc 9 giờ tối, nhắc dai mỗi 15 phút >> ~21:00 >> để mai làm|REMINDER_MOVE item=sạc xe điện
 01-0807|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình mua quà sinh nhật lúc 8h tối, nhắc dai mỗi 15 phút >> ~20:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=mua quà sinh nhật minutes=30
 01-0808|Đang bị nhắc|tự soạn|cất riêng|viết tắt|nhắc mình khám răng lúc 8h tối, nhắc dai mỗi 45 phút >> ~20:00 >> chưa xong >> thôi xong r|NAG_DONE item=khám răng
 01-0809|Hỏi và chỉnh|tự soạn|mở|thêm từ đệm|đặt nhắc dai: tưới cây 6 rưỡi sáng mai >> thêm đi siêu âm lúc 5h chiều ngày kia >> à cái nào đang bật nhắc dai|NAG_STATUS item=tưới cây
@@ -852,7 +852,7 @@
 01-0850|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai gửi hồ sơ 8h sáng >> ~08:00 >> nhắc ít thôi, ồn quá|ASK item=gửi hồ sơ
 01-0851|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai đổ rác 2h chiều >> ~14:00 >> dừng nhắc cái này|NAG_OFF item=đổ rác
 01-0852|Đang bị nhắc|tự soạn|mở|thêm từ đệm|nhắc dai sạc xe điện 8h tối >> ~20:00 >> ê hôm nay không sạc xe điện nữa, bỏ đi|REMINDER_CANCEL item=sạc xe điện
-01-0853|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai gọi cho mẹ 7h >> ~07:00 >> để mai làm|REMINDER_MOVE item=gọi cho mẹ date=2026-12-17
+01-0853|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai gọi cho mẹ 7h >> ~07:00 >> để mai làm|REMINDER_MOVE item=gọi cho mẹ
 01-0854|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai trả sách thư viện 8h sáng >> ~08:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=trả sách thư viện minutes=30
 01-0855|Đang bị nhắc|tự soạn|cất riêng|thêm từ đệm|nhắc dai sạc xe điện 11h trưa >> ~11:00 >> ừm chưa xong >> thôi xong rồi|NAG_DONE item=sạc xe điện
 01-0856|Hỏi và chỉnh|tự soạn|mở|chuẩn|nhắc dai sạc xe điện 9 giờ tối thứ 2 tuần sau >> nhắc mình họp nhóm 9h30 5/1 >> cái nào đang bật nhắc dai|NAG_STATUS item=sạc xe điện
@@ -899,7 +899,7 @@
 01-0897|Đang bị nhắc|tự soạn|mở|chuẩn|8h tối nhắc mình đón con, nhắc tới khi xong >> ~20:00 >> nhắc ít thôi, ồn quá|ASK item=đón con
 01-0898|Đang bị nhắc|tự soạn|mở|chuẩn|6 rưỡi sáng nhắc mình tưới cây, nhắc tới khi xong >> ~06:30 >> dừng nhắc cái này|NAG_OFF item=tưới cây
 01-0899|Đang bị nhắc|tự soạn|mở|không dấu|9 giờ tối nhắc mình nộp bài tập, nhắc tới khi xong >> ~21:00 >> hom nay khong nop bai tap nua, bo di|REMINDER_CANCEL item=nộp bài tập
-01-0900|Đang bị nhắc|tự soạn|mở|chuẩn|6 rưỡi sáng nhắc mình họp nhóm, nhắc tới khi xong >> ~06:30 >> để mai làm|REMINDER_MOVE item=họp nhóm date=2026-12-17
+01-0900|Đang bị nhắc|tự soạn|mở|chuẩn|6 rưỡi sáng nhắc mình họp nhóm, nhắc tới khi xong >> ~06:30 >> để mai làm|REMINDER_MOVE item=họp nhóm
 01-0901|Đang bị nhắc|tự soạn|mở|chuẩn|11h trưa nhắc mình mua quà sinh nhật, nhắc tới khi xong >> ~11:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=mua quà sinh nhật minutes=30
 01-0902|Đang bị nhắc|tự soạn|cất riêng|viết tắt|8h sáng nhắc mình trả sách thư viện, nhắc tới khi xong >> ~08:00 >> chưa xong >> thôi xong r|NAG_DONE item=trả sách thư viện
 01-0903|Hỏi và chỉnh|tự soạn|mở|chuẩn|đổ rác 9h30 mùng 1 tháng sau nhắc tới khi xong >> thứ 6 5h chiều nhắc đóng tiền điện >> cái nào đang bật nhắc dai|NAG_STATUS item=đổ rác
@@ -946,7 +946,7 @@
 01-0944|Đang bị nhắc|tự soạn|mở|thêm từ đệm|đổ rác 9h30 nhắc hoài tới khi mình xong nhé >> ~09:30 >> này nhắc ít thôi, ồn quá|ASK item=đổ rác
 01-0945|Đang bị nhắc|tự soạn|mở|thêm từ đệm|đi siêu âm 9h30 nhắc hoài tới khi mình xong nhé >> ~09:30 >> dừng nhắc cái này giùm cái|NAG_OFF item=đi siêu âm
 01-0946|Đang bị nhắc|tự soạn|mở|chuẩn|lấy đồ giặt 6 rưỡi sáng nhắc hoài tới khi mình xong nhé >> ~06:30 >> hôm nay không lấy đồ giặt nữa, bỏ đi|REMINDER_CANCEL item=lấy đồ giặt
-01-0947|Đang bị nhắc|tự soạn|mở|chuẩn|tưới cây 2h chiều nhắc hoài tới khi mình xong nhé >> ~14:00 >> để mai làm|REMINDER_MOVE item=tưới cây date=2026-12-17
+01-0947|Đang bị nhắc|tự soạn|mở|chuẩn|tưới cây 2h chiều nhắc hoài tới khi mình xong nhé >> ~14:00 >> để mai làm|REMINDER_MOVE item=tưới cây
 01-0948|Đang bị nhắc|tự soạn|mở|chuẩn|gửi hồ sơ 9h30 nhắc hoài tới khi mình xong nhé >> ~09:30 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=gửi hồ sơ minutes=30
 01-0949|Đang bị nhắc|tự soạn|cất riêng|chuẩn|tưới cây 9 giờ tối nhắc hoài tới khi mình xong nhé >> ~21:00 >> chưa xong >> thôi xong rồi|NAG_DONE item=tưới cây
 01-0950|Hỏi và chỉnh|tự soạn|mở|chuẩn|đặt nhắc dai: đổ rác 15h thứ 2 tuần sau >> thêm đi siêu âm lúc 10 giờ kém 15 mùng 1 tháng sau >> cái nào đang bật nhắc dai|NAG_STATUS item=đổ rác
@@ -993,7 +993,7 @@
 01-0991|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình thay bóng đèn lúc 8h tối, nhắc dai mỗi 20 phút >> ~20:00 >> nhắc ít thôi, ồn quá|ASK item=thay bóng đèn
 01-0992|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình nộp báo cáo lúc 9 giờ tối, nhắc dai mỗi 20 phút >> ~21:00 >> dừng nhắc cái này|NAG_OFF item=nộp báo cáo
 01-0993|Đang bị nhắc|tự soạn|mở|không dấu|nhắc mình khám răng lúc 9h30, nhắc dai mỗi 45 phút >> ~09:30 >> hom nay khong kham rang nua, bo di|REMINDER_CANCEL item=khám răng
-01-0994|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt lúc 9h30, nhắc dai mỗi 10 phút >> ~09:30 >> để mai làm|REMINDER_MOVE item=lấy đồ giặt date=2026-12-17
+01-0994|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình lấy đồ giặt lúc 9h30, nhắc dai mỗi 10 phút >> ~09:30 >> để mai làm|REMINDER_MOVE item=lấy đồ giặt
 01-0995|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc mình đổ rác lúc 7h, nhắc dai mỗi 30 phút >> ~07:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=đổ rác minutes=30
 01-0996|Đang bị nhắc|tự soạn|cất riêng|chuẩn|nhắc mình đón con lúc 11h trưa, nhắc dai mỗi 5 phút >> ~11:00 >> chưa xong >> thôi xong rồi|NAG_DONE item=đón con
 01-0997|Hỏi và chỉnh|tự soạn|mở|chuẩn|nhắc dai tưới cây 11h trưa mùng 1 tháng sau >> nhắc mình trả sách thư viện 19h45 5/1 >> cái nào đang bật nhắc dai|NAG_STATUS item=tưới cây
@@ -1040,7 +1040,7 @@
 01-1038|Đang bị nhắc|tự soạn|mở|không dấu|nhắc dai đi siêu âm 9 giờ tối >> ~21:00 >> nhac it thoi, on qua|ASK item=đi siêu âm
 01-1039|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai đón con 8h tối >> ~20:00 >> dừng nhắc cái này|NAG_OFF item=đón con
 01-1040|Đang bị nhắc|tự soạn|mở|viết tắt|nhắc dai đón con 2h chiều >> ~14:00 >> hnay ko đón con nữa, bỏ đi|REMINDER_CANCEL item=đón con
-01-1041|Đang bị nhắc|tự soạn|mở|không dấu|nhắc dai tưới cây 7h >> ~07:00 >> de mai lam|REMINDER_MOVE item=tưới cây date=2026-12-17
+01-1041|Đang bị nhắc|tự soạn|mở|không dấu|nhắc dai tưới cây 7h >> ~07:00 >> de mai lam|REMINDER_MOVE item=tưới cây
 01-1042|Đang bị nhắc|tự soạn|mở|chuẩn|nhắc dai đón con 9 giờ tối >> ~21:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=đón con minutes=30
 01-1043|Đang bị nhắc|tự soạn|cất riêng|chuẩn|nhắc dai lấy đồ giặt 8h sáng >> ~08:00 >> chưa xong >> thôi xong rồi|NAG_DONE item=lấy đồ giặt
 01-1044|Hỏi và chỉnh|tự soạn|mở|không dấu|đóng tiền điện 19h45 mai nhắc tới khi xong >> thứ 2 tuần sau 15h nhắc đi siêu âm >> cai nao dang bat nhac dai|NAG_STATUS item=đóng tiền điện
@@ -1087,7 +1087,7 @@
 01-1085|Đang bị nhắc|tự soạn|mở|chuẩn|11h trưa nhắc mình đi siêu âm, nhắc tới khi xong >> ~11:00 >> nhắc ít thôi, ồn quá|ASK item=đi siêu âm
 01-1086|Đang bị nhắc|tự soạn|mở|chuẩn|9h30 nhắc mình tưới cây, nhắc tới khi xong >> ~09:30 >> dừng nhắc cái này|NAG_OFF item=tưới cây
 01-1087|Đang bị nhắc|tự soạn|mở|chuẩn|10 giờ kém 15 nhắc mình thay bóng đèn, nhắc tới khi xong >> ~09:45 >> hôm nay không thay bóng đèn nữa, bỏ đi|REMINDER_CANCEL item=thay bóng đèn
-01-1088|Đang bị nhắc|tự soạn|mở|chuẩn|19h45 nhắc mình sạc xe điện, nhắc tới khi xong >> ~19:45 >> để mai làm|REMINDER_MOVE item=sạc xe điện date=2026-12-17
+01-1088|Đang bị nhắc|tự soạn|mở|chuẩn|19h45 nhắc mình sạc xe điện, nhắc tới khi xong >> ~19:45 >> để mai làm|REMINDER_MOVE item=sạc xe điện
 01-1089|Đang bị nhắc|tự soạn|mở|chuẩn|5h chiều nhắc mình đi siêu âm, nhắc tới khi xong >> ~17:00 >> chưa xong >> 30 phút nữa đi|NAG_SNOOZE item=đi siêu âm minutes=30
 01-1090|Đang bị nhắc|tự soạn|cất riêng|không dấu|11h trưa nhắc mình khám răng, nhắc tới khi xong >> ~11:00 >> chưa xong >> thoi xong roi|NAG_DONE item=khám răng
 01-1091|Hỏi và chỉnh|tự soạn|mở|không dấu|đặt nhắc dai: sạc xe điện 15h 25/12 >> thêm đóng tiền điện lúc 8h tối mai >> cai nao dang bat nhac dai|NAG_STATUS item=sạc xe điện

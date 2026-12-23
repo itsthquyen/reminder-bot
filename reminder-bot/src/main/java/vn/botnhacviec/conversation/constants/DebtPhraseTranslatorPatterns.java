@@ -73,6 +73,8 @@ public final class DebtPhraseTranslatorPatterns {
     public static final Pattern VA_VOI_CUNG_2 = Pattern.compile(EverydayTextPatterns.F + ", ?| và | với | cùng ");
     public static final Pattern MINH_TOI_TUI_TO = Pattern.compile(EverydayTextPatterns.F + "mình|tôi|tui|t|tớ");
 
+    public static final Pattern MINH_OWES_ME = Pattern.compile("^Minh (?:đang |còn |đã |vừa |mới )?(?:nợ|thiếu|mượn|vay|trả)(?: lại)? (?:mình|tôi|tui) .*");
+
     private DebtPhraseTranslatorPatterns() {
     }
 }

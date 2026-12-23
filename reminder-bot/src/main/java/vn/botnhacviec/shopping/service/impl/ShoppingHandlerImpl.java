@@ -251,8 +251,7 @@ public class ShoppingHandlerImpl implements FeatureHandler {
         if (known.isPresent()) return Optional.of(setQuantity(message, list, known.get(), amount));
         var added = lists.add(message.userId(), null, List.of(mention));
         var item = added.items().getLast();
-        return Optional.of(new FeatureResult("SHOPPING_ADD", setQuantity(message, added, item, amount).fields(),
-                ShoppingView.message(lists.current(message.userId(), null).orElse(added), null), null));
+        return Optional.of(setQuantity(message, added, item, amount).as("SHOPPING_ADD").say(ShoppingView.message(lists.current(message.userId(), null).orElse(added), null)));
     }
 
     private FeatureResult setQuantity(FeatureMessage message, ShoppingList list, ShoppingItem item, String amount) {

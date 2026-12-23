@@ -5,7 +5,6 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.conversation.constants.ConversationMemoryMessages;
 import vn.botnhacviec.conversation.constants.ConversationMemoryPatterns;
-import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.FiredReminders;
@@ -14,12 +13,13 @@ import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.dto.RecordedBatch;
 import vn.botnhacviec.conversation.dto.TalkTopic;
 import vn.botnhacviec.conversation.dto.WaitingReminder;
-import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.reminder.dto.ReminderSent;
 
@@ -51,8 +51,8 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     @Override
     public void remember(long account, RecentItem recent, long seconds) {
         focus.clear(account, FocusSlot.TALK_TOPIC);
-        // Chỉ xem mà không thấy ghi chú nào thì chưa đổi chuyện, tính năng đang nói dở vẫn được nhớ
-        if (!RecentKind.NOTE.equals(recent.last()) || recent.note() != null) focus.clear(account, FocusSlot.FEATURE);
+        // Chen một câu kể chuyện được lưu thành ghi chú thì chưa đổi chuyện, tính năng đang nói dở vẫn được nhớ
+        if (!RecentKind.NOTE.equals(recent.last())) focus.clear(account, FocusSlot.FEATURE);
         focus.put(account, FocusSlot.RECENT_ITEM, recent, time.now().getEpochSecond() + seconds);
     }
 

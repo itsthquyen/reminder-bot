@@ -68,7 +68,7 @@ public record ExpenseCategory(String group, String detail) {
             item("Ăn uống", "Ăn trưa", "bua trua|com trua|com van phong"),
             item("Ăn uống", "Ăn tối", "bua toi|com toi"),
             item("Ăn uống", "Bữa ăn", "com|pho|bun|banh mi|mi quang|hu tieu|xoi|banh cuon|banh canh|mi tom|chao long|banh bao|mi cay|mi y|com tam|pho bo"),
-            item("Thực phẩm", "Đi chợ", "tien cho|mua rau|mua thit|mua ca tuoi|thit heo|thit bo|mua gao|mua trung|trai cay|hoa qua|mua do nau|rau cu|gao an"),
+            item("Thực phẩm", "Đi chợ", "tien cho|ca chua|khoai tay|dau phu|rau muong|mua rau|mua thit|mua ca tuoi|thit heo|thit bo|mua gao|mua trung|trai cay|hoa qua|mua do nau|rau cu|gao an"),
             item("Thực phẩm", "Siêu thị", "winmart|coopmart|bach hoa xanh|big c|lotte mart"),
             item("Thể thao", "Gym", "phong tap|the tap|tien tap|yoga|pilates|fitness"),
             item("Thể thao", "Sân bãi", "cau long|da bong|tien san|thue san|pickleball|boi loi|ve boi|bong da|tennis"),
@@ -83,6 +83,14 @@ public record ExpenseCategory(String group, String detail) {
     );
     private static final List<Rule> PARENTS = GROUPS.stream().map(g -> new Rule(new ExpenseCategory(g,""),
             Pattern.compile("\\b" + ChatLanguage.fold(g) + "\\b"))).toList();
+
+    /** Cách gọi khác của cả nhóm, chỉ xét khi không khớp nhóm nào ở trên. */
+    private static final List<Rule> OTHER_NAMES = List.of(
+            new Rule(new ExpenseCategory("Gia đình",""), Pattern.compile("\\bcon cai\\b")),
+            new Rule(new ExpenseCategory("Chăm sóc cá nhân",""), Pattern.compile("\\blam dep\\b")),
+            new Rule(new ExpenseCategory("Sinh hoạt",""), Pattern.compile("\\bnha cua\\b")),
+            new Rule(new ExpenseCategory("Quà tặng và hiếu hỉ",""), Pattern.compile("\\bqua tang\\b")),
+            new Rule(new ExpenseCategory("Mua sắm",""), Pattern.compile("\\bquan ao\\b")));
 
     private static final Pattern FOOD = Pattern.compile("\\b(?:an|uong|mi|banh|do an|tien an)\\b");
     private static final Pattern GENERIC_BUY = Pattern.compile("\\b(?:mua|sam)\\b");
@@ -101,6 +109,7 @@ public record ExpenseCategory(String group, String detail) {
         if (f.contains("qua tang va hieu hi")) return new ExpenseCategory("Quà tặng và hiếu hỉ","");
         for (Rule r : ITEMS) if (r.pattern.matcher(f).find()) return r.category;
         for (Rule r : PARENTS) if (r.pattern.matcher(f).find()) return r.category;
+        for (Rule r : OTHER_NAMES) if (r.pattern.matcher(f).find()) return r.category;
         return null;
     }
 
@@ -116,6 +125,11 @@ public record ExpenseCategory(String group, String detail) {
         if (VEHICLE.matcher(f).find()) return new ExpenseCategory("Đi lại","");
         if (GENERIC_BUY.matcher(f).find()) return new ExpenseCategory("Mua sắm","");
         return new ExpenseCategory("Chi khác","");
+    }
+
+    /** Có đúng nhóm lớn hoặc nhóm nhỏ tên này không. */
+    public static boolean known(String name) {
+        return GROUPS.contains(name) || ITEMS.stream().anyMatch(r -> r.category.detail.equals(name));
     }
 
     public String name() { return detail.isEmpty() ? group : detail; }

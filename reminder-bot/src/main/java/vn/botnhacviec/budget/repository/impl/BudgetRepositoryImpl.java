@@ -7,6 +7,7 @@ import vn.botnhacviec.budget.dto.BudgetLimit;
 import vn.botnhacviec.budget.dto.CategoryRule;
 import vn.botnhacviec.budget.repository.BudgetRepository;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.dto.EntryPart;
 import vn.botnhacviec.expense.utils.MoneyIntent;
 
@@ -24,7 +25,7 @@ public class BudgetRepositoryImpl implements BudgetRepository {
     private static final String INSERT_FINANCE_BUDGET =
             "insert into finance_budget(user_id,month_start,category,amount) values(?,?,?,?)";
     private static final String FIND_SPENDING_ENTRY_BY_USER_ID_AND_IS_INCOME_AND_SPENT_ON =
-            "select id,label_enc,amount,category_override,refund_of from spending_entry where user_id=? and is_income=false and spent_on>=? and spent_on<?";
+            "select id,label_enc,amount,category_override,refund_of from spending_entry where user_id=? and is_income=false and spent_on>=? and spent_on<? and id not in (select entry_id from budget_excluded_entry) and (refund_of is null or refund_of not in (select entry_id from budget_excluded_entry))";
     private static final String FIND_FINANCE_BUDGET_BY_USER_ID_AND_MONTH_START =
             "select id,category,amount,revision from finance_budget where user_id=? and month_start=? order by id desc";
     private static final String INSERT_FINANCE_RULE =
@@ -64,9 +65,12 @@ public class BudgetRepositoryImpl implements BudgetRepository {
                     sums.merge(BudgetPatterns.ALL,amount,Math::addExact);
                     var items=parts.get(rs.getLong(1));
                     if(items==null) {
+                        String label=crypto.decryptText(rs.getString(2));
                         String category=rs.getString(4);
-                        if(category==null) category=MoneyIntent.category(crypto.decryptText(rs.getString(2)),false);
+                        if(category==null) category=MoneyIntent.category(label,false);
                         sums.merge(category,amount,Math::addExact);
+                        String detail=ExpenseCategory.classify(label,rs.getString(4)).detail();
+                        if(!detail.isEmpty()) sums.merge(detail,amount,Math::addExact);
                     } else for(var part:items) sums.merge(part.category(),part.amount(),Math::addExact);
                 }, uid, first, spentOn);
     }

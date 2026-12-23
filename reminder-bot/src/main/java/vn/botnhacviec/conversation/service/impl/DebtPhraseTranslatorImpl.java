@@ -36,6 +36,8 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
     @Override
     public PhraseStep debts(long uid, String s, String g) {
         if (DebtPhraseTranslatorPatterns.HOI_VAY_MUON_DINH.matcher(g).matches()) return null;
+        // “Minh nợ mình 2 triệu”: người tên Minh, sổ nợ tự hiểu câu gốc
+        if (DebtPhraseTranslatorPatterns.MINH_OWES_ME.matcher(s.strip()).matches()) return null;
         var m = DebtPhraseTranslatorPatterns.VUA_DA_MOI_CHO.matcher(g);
         if (m.matches()) return PhraseStep.as(lend(uid, s, m, 1, 2) + (m.group(3) == null ? "" : s.substring(m.start(3), m.end(3))));
         m = DebtPhraseTranslatorPatterns.CON_DANG_THIEU_NO.matcher(g);

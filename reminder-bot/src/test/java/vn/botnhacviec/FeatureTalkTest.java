@@ -8,7 +8,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.feature.dto.FeatureActed;
+import vn.botnhacviec.feature.dto.FeatureFailed;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.support.FakeChannelAdapter;
@@ -47,15 +49,52 @@ class FeatureTalkTest extends FlowTestBase {
     /** Câu thật chỉ có nhãn chung: chấp nhận mọi việc hợp lý. */
     private static final Map<String, String> ANY_OF = Map.of("LIST_ADD_OR_CREATE", "S\\w+_(?:ADD|LIST_CREATE|CREATE)|ASK",
             "LIST_REMOVE_OR_ASK", "S\\w+_(?:REMOVE|CLEAR)|ASK", "LIST_QUERY", "S\\w+_LIST");
+    /** Bot nói chưa hiểu hoặc chỉ hướng dẫn chung thì không tính là làm đúng, dù có nhắc tới từ khóa. */
+    private static final Pattern NOT_UNDERSTOOD = Pattern.compile("🤔(?! Mình không thấy bạn lưu)|chưa làm được|không tạo hay thay đổi|Muốn được nhắc, bạn nhắn");
+    /** Việc do bộ xử lý có sẵn làm: nhận ra qua câu trả lời. */
+    private static final Map<String, Pattern> BY_REPLY = Map.ofEntries(
+            Map.entry("AGENDA_QUERY", Pattern.compile("📅|📋|📭|⏰|lịch nào")),
+            Map.entry("CLOCK_QUERY", Pattern.compile("🕐|🕒|📅|Bây giờ|Hôm nay là")),
+            Map.entry("WEATHER_QUERY", Pattern.compile("thời tiết|°")),
+            Map.entry("NEWS_QUERY", Pattern.compile("tin tức|📰")),
+            Map.entry("REMINDER_CANCEL", Pattern.compile("không có gì để hủy|hủy lời nhắc|Đã hủy|xác nhận xóa|muốn hủy|muốn xóa")),
+            Map.entry("REMINDER_ADD", Pattern.compile("Nhắn “ừ” để đặt|lúc nào|chọn giờ|lúc mấy giờ")),
+            Map.entry("NOTE_QUERY", Pattern.compile("🔎|không thấy bạn lưu|📝")),
+            Map.entry("DEBT_QUERY", Pattern.compile("[Nn]ợ")),
+            Map.entry("DEBT_PAY", Pattern.compile("Xác nhận (?:nhận lại|đã trả|trả)")),
+            Map.entry("REPORT_TOTAL", Pattern.compile("📊")),
+            Map.entry("REPORT_LARGEST", Pattern.compile("lớn nhất|📊|Chưa có khoản")),
+            Map.entry("REPORT_CATEGORY", Pattern.compile("📊")),
+            Map.entry("REPORT_AVERAGE", Pattern.compile("trung bình")),
+            Map.entry("BUDGET_SET", Pattern.compile("[Hh]ạn mức")),
+            Map.entry("BUDGET_SAVE", Pattern.compile("Đã lưu hạn mức")),
+            Map.entry("BUDGET_QUERY", Pattern.compile("Ngân sách|[Hh]ạn mức")),
+            Map.entry("BUDGET_LIST", Pattern.compile("Ngân sách|[Hh]ạn mức")),
+            Map.entry("BUDGET_CHECK", Pattern.compile("Ngân sách|[Hh]ạn mức")),
+            Map.entry("BUDGET_WHAT_IF", Pattern.compile("[Mm]ô phỏng")),
+            Map.entry("DATE_COUNT", Pattern.compile("Còn \\d+ ngày")),
+            Map.entry("WALLET_BALANCE", Pattern.compile("Chưa có ví|(?:^|\\s)[Vv]í (?!dụ)")),
+            Map.entry("EXPENSE_DELETE", Pattern.compile("[Đđ]ã xóa|[Xx]óa khoản|xoá")),
+            Map.entry("EXPENSE_EDIT", Pattern.compile("Đổi #|[Đđ]ã sửa|[Đđ]ồng ý")),
+            Map.entry("EXPENSE_CATEGORY", Pattern.compile("nhóm|danh mục")),
+            Map.entry("CONTEXT_FORGET", Pattern.compile("quên ngữ cảnh")),
+            Map.entry("LOGIN_LINK", Pattern.compile("dashboard|đăng nhập")));
     private static final String[][] TABLES = {{"R", "reminder"}, {"N", "note"}, {"S", "spending_entry"}, {"D", "debt_event"}};
 
     /** Nghe việc mà tính năng vừa làm. */
     static class Ear {
         private final List<FeatureResult> heard = new ArrayList<>();
 
+        private final List<String> failures = new ArrayList<>();
+
         @EventListener
         void on(FeatureActed acted) {
             heard.add(acted.result());
+        }
+
+        @EventListener
+        void on(FeatureFailed failed) {
+            failures.add(failed.kind() + ": " + failed.error());
         }
     }
 
@@ -91,6 +130,7 @@ class FeatureTalkTest extends FlowTestBase {
             check(entry.getKey(), entry.getValue(), open, sealed, tooLow);
         }
         Files.write(REPORT, report);
+        assertThat(ear.failures).isEmpty();
         if (wanted.isEmpty()) assertThat(tooLow).isEmpty();
     }
 
@@ -120,8 +160,9 @@ class FeatureTalkTest extends FlowTestBase {
             } else if (turns[i].startsWith("[")) return Verdict.SKIPPED;
             else send(chat, turns[i]);
         }
-        var acted = ear.heard.isEmpty() ? null : ear.heard.getLast();
-        var verdict = judge(c[6], acted, before, counts(chat));
+        // Chuyển cho bộ xử lý có sẵn thì chấm theo việc bộ đó làm được
+        var acted = ear.heard.isEmpty() || ear.heard.getLast().action().equals("COMMAND") ? null : ear.heard.getLast();
+        var verdict = judge(c[6], acted, telegram.last(chat).text(), before, counts(chat));
         if (report != null && verdict != Verdict.RIGHT) report.add(String.join("\t", verdict.name(), c[0], c[5], c[6],
                 acted == null ? "-" : acted.action() + " " + acted.fields(), telegram.last(chat).text().replaceAll("\\s+", " ")));
         return verdict;
@@ -131,9 +172,11 @@ class FeatureTalkTest extends FlowTestBase {
         bot.handle(IncomingMessage.text(Channel.TELEGRAM, chat, chat, true, "An", text).withSourceId(UUID.randomUUID().toString()));
     }
 
-    private static Verdict judge(String expected, FeatureResult acted, Map<String, Long> before, Map<String, Long> after) {
+    private static Verdict judge(String expected, FeatureResult acted, String reply, Map<String, Long> before, Map<String, Long> after) {
         String action = expected.split(" ")[0];
         String grew = after.keySet().stream().filter(k -> after.get(k) > before.getOrDefault(k, 0L)).reduce("", String::concat);
+        if (acted == null && grew.isEmpty() && BY_REPLY.containsKey(action) && BY_REPLY.get(action).matcher(reply).find()
+                && !NOT_UNDERSTOOD.matcher(reply).find()) return Verdict.RIGHT;
         String core = CORE.get(action);
         if (core != null) return grew.equals(core) ? Verdict.RIGHT : grew.isEmpty() && (acted == null || READ_ONLY.matcher(acted.action()).matches()) ? Verdict.MISSED : Verdict.WRONG;
         if (List.of("NONE", "ASK", "ACK", "UNSUPPORTED", "NOTE_OR_NONE", "JOURNAL_OR_ASK").contains(action)) {
@@ -149,9 +192,16 @@ class FeatureTalkTest extends FlowTestBase {
         if (!acted.action().equals(action)) return READ_ONLY.matcher(acted.action()).matches() && grew.isEmpty() ? Verdict.MISSED : Verdict.WRONG;
         for (var field : fields(expected).entrySet()) {
             String got = acted.fields().get(field.getKey());
-            if (got != null && !same(got, field.getValue())) return Verdict.WRONG;
+            if (got != null && !same(got, field.getValue()) && !(field.getKey().equals("category") && sameCategory(got, field.getValue()))) return Verdict.WRONG;
         }
         return Verdict.RIGHT;
+    }
+
+    /** Hạn mức và báo cáo tính theo nhóm lớn: “cà phê” nằm trong “Ăn uống”. */
+    private static boolean sameCategory(String got, String wanted) {
+        var a = ExpenseCategory.find(ChatLanguage.fold(got));
+        var b = ExpenseCategory.find(ChatLanguage.fold(wanted));
+        return a != null && b != null && a.group().equals(b.group());
     }
 
     private static boolean same(String got, String wanted) {

@@ -64,6 +64,9 @@ public final class PlainTalkPatterns {
                     + "(?:(?:con|nen) )?(?:(?:tieu|xai|chi)(?: them| tiep)? (?:duoc|dc)|(?:duoc|dc|duoc phep) (?:tieu|xai|chi)(?: them)?)"
                     + "(?: them| nua)? (?:bao nhieu|bao nhiu|nhieu|nhiu|bn|may)(?: tien)?(?: nua| moi ngay| mot ngay| 1 ngay)*[? ]*$");
 
+    /** Nói một hơi dài, không có số hay dấu hai chấm: gần như luôn là kể chuyện, không phải thông tin cần lưu. */
+    public static final Pattern LONG_TALK = Pattern.compile("(?s)^(?!.*[:=\\d])(?:\\S+\\s+){15,}\\S+$");
+
     private PlainTalkPatterns() {
     }
 }

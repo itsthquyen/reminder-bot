@@ -14,6 +14,7 @@ public final class ItemWordPatterns {
     public static final Pattern YES = Pattern.compile("(?:u|uh|uhm|ok|oke|okie|co|dung|dung roi|dong y|chac chan|chac|xac nhan|vang|da|duoc|lam di|xoa|xoa di|xoa het|ngat di|chuan|chuan roi)(?:[ ,]+(?:di|roi|xoa|xoa di|xoa het|luon|nhe|ngat di|luu di|luu))*");
     public static final Pattern NO = Pattern.compile("(?:thoi|khong|ko|k|khoi|huy|dung|khoan|bo qua|thoi khoi|khoi can|de do|thoi de do|giu lai)(?:[ ,]+(?:di|nua|can|xoa|luu|dung luu|de do|chua chac|khoi|nhe|khong \\S+ nua))*");
 
+
     private ItemWordPatterns() {
     }
 }

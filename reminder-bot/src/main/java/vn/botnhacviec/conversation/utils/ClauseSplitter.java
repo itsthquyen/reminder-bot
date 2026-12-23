@@ -42,6 +42,7 @@ public final class ClauseSplitter {
         if (moneyA && !remindA && !noteA && asksB && !moneyB && !asksA) return Optional.of(List.of(a, b));
         if (asksA && asksB && !moneyA && !moneyB && !remindA && !remindB) return Optional.of(List.of(a, b));
         if (remindA && !moneyA && !moneyB && !asksB && !noteA) {
+            if (ClauseSplitterPatterns.JUST_ANOTHER_HOUR.matcher(ChatLanguage.fold(b)).matches()) return Optional.empty();
             String n = TimeWords.normalize(b, now.toLocalDate()), first = TimeWords.normalize(a, now.toLocalDate());
             if (!ClauseSplitterPatterns.CLOCK.matcher(n).find() && !ClauseSplitterPatterns.DATE.matcher(n).find() || ClauseSplitterPatterns.CLOCK.matcher(n).find() && ClauseSplitterPatterns.CLOCK.matcher(n).results().count() > 1) return Optional.empty();
             if (!remindB && !ClauseSplitterPatterns.CLOCK.matcher(n).find()) return Optional.empty();

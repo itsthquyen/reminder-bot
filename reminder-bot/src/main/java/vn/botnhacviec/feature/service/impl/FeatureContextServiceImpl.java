@@ -3,11 +3,11 @@ package vn.botnhacviec.feature.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
-import vn.botnhacviec.conversation.constants.FocusSlot;
-import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 
 import java.util.Optional;
 

@@ -1,4 +1,4 @@
-package vn.botnhacviec.conversation.repository;
+package vn.botnhacviec.focus.repository;
 
 import java.time.*;
 import java.util.*;

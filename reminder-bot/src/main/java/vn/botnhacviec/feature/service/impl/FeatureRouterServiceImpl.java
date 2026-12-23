@@ -1,11 +1,14 @@
 package vn.botnhacviec.feature.service.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.feature.constants.FeatureConstants;
 import vn.botnhacviec.feature.dto.FeatureActed;
+import vn.botnhacviec.feature.dto.FeatureFailed;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
@@ -17,9 +20,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Supplier;
 
 @Service
 public class FeatureRouterServiceImpl implements FeatureRouterService {
+
+    private static final Logger log = LoggerFactory.getLogger(FeatureRouterServiceImpl.class);
 
     private final List<FeatureHandler> handlers;
     private final FeatureContextService contexts;
@@ -43,11 +49,11 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
         var talking = contexts.current(message.accountId());
         if (talking.isPresent()) for (var handler : handlers) {
             if (handler.kind() != talking.get().kind()) continue;
-            var result = handler.followUp(message, talking.get());
+            var result = attempt(handler, () -> handler.followUp(message, talking.get()));
             if (result.isPresent()) return announce(message, result.get());
         }
         for (var handler : handlers) {
-            var result = handler.handle(message);
+            var result = attempt(handler, () -> handler.handle(message));
             if (result.isPresent()) return announce(message, result.get());
         }
         return Optional.empty();
@@ -60,6 +66,17 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
         var message = FeatureMessage.of(context, parts[2], time.nowIn(context.user().zone()));
         return handlers.stream().filter(h -> h.kind().key().equals(parts[1])).findFirst()
                 .flatMap(h -> h.press(message, parts[2])).flatMap(result -> announce(message, result));
+    }
+
+    /** Một tính năng lỗi thì bỏ qua nó, để người dùng vẫn được trả lời. */
+    private Optional<FeatureResult> attempt(FeatureHandler handler, Supplier<Optional<FeatureResult>> work) {
+        try {
+            return work.get();
+        } catch (RuntimeException e) {
+            log.error("Tính năng {} lỗi khi đọc câu", handler.kind().key(), e);
+            events.publishEvent(new FeatureFailed(handler.kind(), e));
+            return Optional.empty();
+        }
     }
 
     private Optional<FeatureResult> announce(FeatureMessage message, FeatureResult result) {

@@ -1,9 +1,14 @@
 package vn.botnhacviec.support;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.JdbcTemplate;
 import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.feature.job.FeatureTickJob;
+import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 
 import java.time.Instant;
@@ -25,8 +30,9 @@ public class TestBeans {
     }
 
     @Bean
-    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders) {
-        return new TalkEvents(clock, reminders);
+    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db,
+                                 ObjectProvider<ConversationService> bot) {
+        return new TalkEvents(clock, reminders, features, contexts, db, bot);
     }
 
     /** AI giả (mặc định tắt). */

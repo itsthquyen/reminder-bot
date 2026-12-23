@@ -277,7 +277,7 @@
 07-0275|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|bật tổng kết tuần >> Tom muốn ở lại, và tội cũng vậy. >> xem thử bây giờ >> ừm tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0276|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|bật tổng kết tuần >> Anh ấy bắt đầu đỏ mặt. >> tuan nay dung gui|WEEKLY_REPORT_SKIP
 07-0277|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|bật tổng kết tuần >> Tôi suýt thì bất tỉnh. >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
-07-0278|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> cách sử dụng các thuộc tính của lớp khác >> à gửi tối thứ 7 lúc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
+07-0278|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> cách sử dụng các thuộc tính của lớp khác >> à gửi thứ 7 lúc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
 07-0279|Dễ nhầm|tự soạn + tatoeba|mở|viết tắt|đặt hạn mức làm đẹp 1 triệu >> đồng ý >> Tôi là Lily. >> hạn nộp báo cáo là mùng 1 thg sau|ASK
 07-0280|Dễ nhầm|tự soạn + wildchat|mở|thêm từ đệm|đặt hạn mức con cái 4tr >> đồng ý >> Và nó có tác động hai mắm tới xã hội như thế nào? >> vượt đèn đỏ bị phạt 75 ngàn nhe|EXPENSE_ADD amount=75000
 07-0281|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức mua sắm 1tr5 >> đồng ý >> Tôi bị gãy cánh tay. >> tuần này mệt ghê|NONE
@@ -313,7 +313,7 @@
 07-0311|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Họ đặt tên cho con cô ta là Jenny. >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0312|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Bàn phím laptop sáng nhấn sáng lên rồi tắt liền, cách chữa, driver là mới nhất >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0313|Tổng kết tuần|tự soạn + tatoeba|cất riêng|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> Cô ấy sống cùng với bố. >> them hoa don sap toi|WEEKLY_REPORT_SET bills=true
-07-0314|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi sẽ chặn họ. >> à gửi tối thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0314|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> Tôi sẽ chặn họ. >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
 07-0315|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Anh ấy vẫn đang lên cơn co giật. >> hạn nộp báo cáo là ngày 30|ASK
 07-0316|Dễ nhầm|tự soạn + tatoeba|mở|thêm từ đệm|bật tổng kết tuần >> Anh ấy có số điểm tốt hơn chúng tôi. >> vượt đèn đỏ bị phạt 1 củ nhá|EXPENSE_ADD amount=1000000
 07-0317|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|bật tổng kết tuần >> Cô ấy đang làm việc ở Bỉ. >> tuan nay met ghe|NONE
@@ -349,7 +349,7 @@
 07-0347|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Chúng tôi chưa biết kết quả. >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0348|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Tôi có một cái máy vi tính. >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0349|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> Tôi hiểu là bạn đang rất bận. >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
-07-0350|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> CÁCH giảm bớt ô nhiễm không khí trong gia đình >> à gửi tối thứ 7 lúc 5h chiều|WEEKLY_REPORT_SET day=SA time=17:00
+07-0350|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> CÁCH giảm bớt ô nhiễm không khí trong gia đình >> à gửi thứ 7 lúc 5h chiều|WEEKLY_REPORT_SET day=SA time=17:00
 07-0351|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức quần áo 1 triệu >> đồng ý >> Tôi có vấn đề về thận. >> hạn nộp báo cáo là ngày kia|ASK
 07-0352|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức nhà cửa 1tr5 >> đồng ý >> bạn có thể thêm 5 ví dụ nữa không >> vượt đèn đỏ bị phạt 1 củ|EXPENSE_ADD amount=1000000
 07-0353|Dễ nhầm|tự soạn + tatoeba|cất riêng|không dấu|đặt hạn mức ăn uống 3 triệu >> đồng ý >> Anh ấy đã đề xuất một bài hát của ca sĩ mà anh ấy yêu thích. >> tuan nay met ghe|NONE
@@ -385,7 +385,7 @@
 07-0383|Tổng kết tuần|tự soạn + tatoeba|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> Tôi vâng lời. >> xem thu bay gio >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0384|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> nghề tôi chọn là điều dưỡng chi phí bao nhiêu >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0385|Tổng kết tuần|tự soạn + tatoeba|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Đây là khách hàng của chúng ta. >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
-07-0386|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Đóng tủ lạnh lại. >> à gửi tối thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0386|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> Đóng tủ lạnh lại. >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
 07-0387|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Anh ấy đã lấy một cô gái cùng làng. >> hạn nộp báo cáo là chủ nhật|ASK
 07-0388|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Cô ấy suy nghĩ một lúc. >> vượt đèn đỏ bị phạt 35k|EXPENSE_ADD amount=35000
 07-0389|Dễ nhầm|tự soạn + tatoeba|cất riêng|thêm từ đệm|bật tổng kết tuần >> Anh ấy rất thành thật. >> à tuần này mệt ghê|NONE
@@ -421,7 +421,7 @@
 07-0419|Tổng kết tuần|tự soạn + tatoeba|mở|chuẩn|bật tổng kết tuần >> Tôi đến từ thành phố. >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0420|Tổng kết tuần|tự soạn + tatoeba|mở|thêm từ đệm|bật tổng kết tuần >> Anh ta hoàn toàn vô cảm. >> này tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0421|Tổng kết tuần|tự soạn + tatoeba|cất riêng|không dấu|bật tổng kết tuần >> Cô ta nghèo, nhưng cô ấy rất hạnh phúc. >> them hoa don sap toi|WEEKLY_REPORT_SET bills=true
-07-0422|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> Thông tin bạn đang có đến ngày mấy >> à gửi tối thứ 7 lúc 10 giờ kém 15|WEEKLY_REPORT_SET day=SA time=09:45
+07-0422|Tổng kết tuần|tự soạn + wildchat|mở|chuẩn|bật tổng kết tuần >> Thông tin bạn đang có đến ngày mấy >> à gửi thứ 7 lúc 10 giờ kém 15|WEEKLY_REPORT_SET day=SA time=09:45
 07-0423|Dễ nhầm|tự soạn + tatoeba|mở|chuẩn|đặt hạn mức quần áo 4tr >> đồng ý >> Chúng tôi đã có một kỳ nghỉ tuyệt vời. >> hạn nộp báo cáo là thứ 2 tuần sau|ASK
 07-0424|Dễ nhầm|tự soạn + wildchat|mở|chuẩn|đặt hạn mức sức khỏe 800 nghìn >> đồng ý >> bạn có thể cho tôi biết quan hệ pháp luật dân sự là gì không? >> vượt đèn đỏ bị phạt 180k|EXPENSE_ADD amount=180000
 07-0425|Dễ nhầm|tự soạn + tatoeba|cất riêng|chuẩn|đặt hạn mức mua sắm 1tr5 >> đồng ý >> Tôi định sẽ chia tay với cô ấy. >> tuần này mệt ghê|NONE
@@ -477,7 +477,7 @@
 07-0475|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0476|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0477|Tổng kết tuần|tự soạn|cất riêng|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> them hoa don sap toi|WEEKLY_REPORT_SET bills=true
-07-0478|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi tối thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0478|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
 07-0479|Vừa bị báo|tự soạn|mở|không dấu|hạn mức nhà cửa 1tr5 >> đồng ý >> mua áo 35k >> ~báo sắp hết hạn mức >> biet roi|ACK
 07-0480|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 1 triệu >> đồng ý >> xem phim 1tr2 >> ~báo sắp hết hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=mua sắm
 07-0481|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức con cái 3 triệu >> đồng ý >> cắt tóc 500k >> ~báo sắp hết hạn mức >> còn dc tiêu bn|BUDGET_QUERY category=con cái
@@ -523,7 +523,7 @@
 07-0521|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ê xem thử bây giờ >> tuan truoc nua thi sao|WEEKLY_REPORT_SHOW week=previous
 07-0522|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0523|Tổng kết tuần|tự soạn|cất riêng|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
-07-0524|Tổng kết tuần|tự soạn|mở|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> a gui toi thu 7 luc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
+07-0524|Tổng kết tuần|tự soạn|mở|không dấu|cuối tuần tổng kết chi tiêu giúp mình >> a gui thu 7 luc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
 07-0525|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách cà phê 2tr >> đồng ý >> ~báo vượt hạn mức >> bot ơi biết rồi|ACK
 07-0526|Vừa bị báo|tự soạn|mở|thêm từ đệm|đặt ngân sách quần áo 4tr >> đồng ý >> ~báo vượt hạn mức >> bot ơi tiêu gì mà lắm thế|REPORT_CATEGORY category=quần áo
 07-0527|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách đi lại 800 nghìn >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=đi lại
@@ -569,7 +569,7 @@
 07-0567|Tổng kết tuần|tự soạn|mở|thêm từ đệm|chủ nhật hàng tuần báo cáo thu chi cho mình >> ừm xem thử bây giờ >> tuan truoc nua thi sao|WEEKLY_REPORT_SHOW week=previous
 07-0568|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0569|Tổng kết tuần|tự soạn|cất riêng|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
-07-0570|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi tối thứ 7 lúc 15h|WEEKLY_REPORT_SET day=SA time=15:00
+07-0570|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi thứ 7 lúc 15h|WEEKLY_REPORT_SET day=SA time=15:00
 07-0571|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
 07-0572|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách đi lại 1tr5 >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=đi lại
 07-0573|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 800 nghìn >> đồng ý >> ~báo đã dùng 80% >> còn được tiêu bao nhiêu|BUDGET_QUERY category=làm đẹp
@@ -615,7 +615,7 @@
 07-0613|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> xem thử bây giờ >> tuần trước nữa thì sao|WEEKLY_REPORT_SHOW week=previous
 07-0614|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> tuần này đừng gửi|WEEKLY_REPORT_SKIP
 07-0615|Tổng kết tuần|tự soạn|cất riêng|chuẩn|bật tổng kết tuần >> thêm hóa đơn sắp tới|WEEKLY_REPORT_SET bills=true
-07-0616|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi tối thứ 7 lúc 9h30|WEEKLY_REPORT_SET day=SA time=09:30
+07-0616|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 9h30|WEEKLY_REPORT_SET day=SA time=09:30
 07-0617|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức mua sắm 2tr >> đồng ý >> mua sách 500k >> ~báo sắp hết hạn mức >> biết rồi|ACK
 07-0618|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức sức khỏe 1 triệu >> đồng ý >> đổ xăng 250.000đ >> ~báo sắp hết hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=sức khỏe
 07-0619|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 4tr >> đồng ý >> cắt tóc 3tr5 >> ~báo sắp hết hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=con cái
@@ -650,7 +650,7 @@
 07-0648|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 3 triệu >> đồng ý >> báo cho cả Trang nữa|ASK reason=share
 07-0649|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> gửi lúc 9 giờ tối|WEEKLY_REPORT_SET time=21:00
 07-0650|Tổng kết tuần|tự soạn|mở|không dấu|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> rieng ca phe thi sao|REPORT_CATEGORY category=cà phê range=week
-07-0651|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi tối thứ 7 lúc 7h|WEEKLY_REPORT_SET day=SA time=07:00
+07-0651|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 7h|WEEKLY_REPORT_SET day=SA time=07:00
 07-0652|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách làm đẹp 500k >> đồng ý >> ~báo vượt hạn mức >> biết rồi|ACK
 07-0653|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách nhà cửa 3 triệu >> đồng ý >> ~báo vượt hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=nhà cửa
 07-0654|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách mua sắm 500k >> đồng ý >> ~báo vượt hạn mức >> con duoc tieu bao nhieu|BUDGET_QUERY category=mua sắm
@@ -685,7 +685,7 @@
 07-0683|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|giới hạn giải trí 4tr >> đồng ý >> bao cho ca Binh nua|ASK reason=share
 07-0684|Tổng kết tuần|tự soạn|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> gui luc 7h|WEEKLY_REPORT_SET time=07:00
 07-0685|Tổng kết tuần|tự soạn|mở|không dấu|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thu bay gio >> riêng đi lại thì sao|REPORT_CATEGORY category=đi lại range=week
-07-0686|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi tối thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0686|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
 07-0687|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách mua sắm 3 triệu >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
 07-0688|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách cà phê 3 triệu >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=cà phê
 07-0689|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách con cái 2tr >> đồng ý >> ~báo đã dùng 80% >> còn được tiêu bao nhiêu|BUDGET_QUERY category=con cái
@@ -720,7 +720,7 @@
 07-0718|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|đặt hạn mức cà phê 500k tháng này >> đồng ý >> ờ báo cho cả Khoa nữa|ASK reason=share
 07-0719|Tổng kết tuần|tự soạn|mở|thêm từ đệm|bật tổng kết tuần >> ờ gửi lúc 5h chiều|WEEKLY_REPORT_SET time=17:00
 07-0720|Tổng kết tuần|tự soạn|mở|thêm từ đệm|chủ nhật hàng tuần báo cáo thu chi cho mình >> ờ xem thử bây giờ >> rieng an uong thi sao|REPORT_CATEGORY category=ăn uống range=week
-07-0721|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi tối thứ 7 lúc 2h chiều|WEEKLY_REPORT_SET day=SA time=14:00
+07-0721|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi thứ 7 lúc 2h chiều|WEEKLY_REPORT_SET day=SA time=14:00
 07-0722|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 500k >> đồng ý >> ăn lẩu 60 nghìn >> ~báo sắp hết hạn mức >> biết rồi|ACK
 07-0723|Vừa bị báo|tự soạn|mở|không dấu|hạn mức làm đẹp 1tr5 >> đồng ý >> mua sách 35k >> ~báo sắp hết hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=làm đẹp
 07-0724|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức con cái 800 nghìn >> đồng ý >> trà sữa 200 nghìn >> ~báo sắp hết hạn mức >> còn dc tiêu bn|BUDGET_QUERY category=con cái
@@ -755,7 +755,7 @@
 07-0753|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|ngân sách cà phê 2tr một tháng >> đồng ý >> à báo cho cả Hoa nữa|ASK reason=share
 07-0754|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> gửi lúc 10 giờ kém 15|WEEKLY_REPORT_SET time=09:45
 07-0755|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> xem thu bay gio >> rieng nha cua thi sao|REPORT_CATEGORY category=nhà cửa range=week
-07-0756|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi tối thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0756|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
 07-0757|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách nhà cửa 500k >> đồng ý >> ~báo vượt hạn mức >> biet roi|ACK
 07-0758|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách nhà cửa 1 triệu >> đồng ý >> ~báo vượt hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=nhà cửa
 07-0759|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách sức khỏe 4tr >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=sức khỏe
@@ -790,7 +790,7 @@
 07-0788|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này cà phê chỉ tiêu tối đa 2tr >> đồng ý >> báo cho cả Sơn nữa|ASK reason=share
 07-0789|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> gửi lúc 9h30|WEEKLY_REPORT_SET time=09:30
 07-0790|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> riêng đi lại thì sao|REPORT_CATEGORY category=đi lại range=week
-07-0791|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi tối thứ 7 lúc 9 giờ tối|WEEKLY_REPORT_SET day=SA time=21:00
+07-0791|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 9 giờ tối|WEEKLY_REPORT_SET day=SA time=21:00
 07-0792|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách mua sắm 2tr >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
 07-0793|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách sức khỏe 500k >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=sức khỏe
 07-0794|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách mua sắm 3 triệu >> đồng ý >> ~báo đã dùng 80% >> còn dc tiêu bn|BUDGET_QUERY category=mua sắm
@@ -825,7 +825,7 @@
 07-0823|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn cà phê 500k >> đồng ý >> báo cho cả Nam nữa|ASK reason=share
 07-0824|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 8h sáng|WEEKLY_REPORT_SET time=08:00
 07-0825|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> xem thử bây giờ >> riêng con cái thì sao|REPORT_CATEGORY category=con cái range=week
-07-0826|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi tối thứ 7 lúc 8h sáng|WEEKLY_REPORT_SET day=SA time=08:00
+07-0826|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi thứ 7 lúc 8h sáng|WEEKLY_REPORT_SET day=SA time=08:00
 07-0827|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 3 triệu >> đồng ý >> mua thuốc bổ 2 triệu >> ~báo sắp hết hạn mức >> biết rồi|ACK
 07-0828|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức con cái 800 nghìn >> đồng ý >> mua áo 500k >> ~báo sắp hết hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=con cái
 07-0829|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 500k >> đồng ý >> mua sách 2 triệu >> ~báo sắp hết hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=làm đẹp
@@ -860,7 +860,7 @@
 07-0858|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|đặt hạn mức nhà cửa 1tr5 tháng này >> đồng ý >> báo cho cả Bình nữa|ASK reason=share
 07-0859|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> gui luc 6 ruoi sang|WEEKLY_REPORT_SET time=06:30
 07-0860|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> xem thử bây giờ >> riêng sức khỏe thì sao|REPORT_CATEGORY category=sức khỏe range=week
-07-0861|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi tối thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0861|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
 07-0862|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách ăn uống 500k >> đồng ý >> ~báo vượt hạn mức >> biết rồi|ACK
 07-0863|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 4tr >> đồng ý >> ~báo đã dùng 80% >> tiêu gì mà lắm thế|REPORT_CATEGORY category=sức khỏe
 07-0864|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách giải trí 2tr >> đồng ý >> ~báo vượt hạn mức >> con duoc tieu bao nhieu|BUDGET_QUERY category=giải trí
@@ -895,7 +895,7 @@
 07-0893|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách cà phê 800 nghìn một tháng >> đồng ý >> báo cho cả Ngọc nữa|ASK reason=share
 07-0894|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> gửi lúc 5h chiều|WEEKLY_REPORT_SET time=17:00
 07-0895|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> xem thử bây giờ >> riêng cà phê thì sao|REPORT_CATEGORY category=cà phê range=week
-07-0896|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> a gui toi thu 7 luc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
+07-0896|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> a gui thu 7 luc 19h45|WEEKLY_REPORT_SET day=SA time=19:45
 07-0897|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách làm đẹp 1 triệu >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
 07-0898|Vừa bị báo|tự soạn|mở|viết tắt|ngân sách ăn uống 1 triệu >> đồng ý >> ~báo đã dùng 80% >> tiêu j mà lắm thế|REPORT_CATEGORY category=ăn uống
 07-0899|Vừa bị báo|tự soạn|mở|không dấu|ngân sách ăn uống 500k >> đồng ý >> ~báo đã dùng 80% >> con duoc tieu bao nhieu|BUDGET_QUERY category=ăn uống
@@ -930,7 +930,7 @@
 07-0928|Đặt và chỉnh mức báo|tự soạn|mở|thêm từ đệm|tháng này sức khỏe chỉ tiêu tối đa 2tr >> đồng ý >> ừm báo cho cả Dũng nữa|ASK reason=share
 07-0929|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 19h45|WEEKLY_REPORT_SET time=19:45
 07-0930|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> xem thử bây giờ >> riêng làm đẹp thì sao|REPORT_CATEGORY category=làm đẹp range=week
-07-0931|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi tối thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
+07-0931|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 8h tối|WEEKLY_REPORT_SET day=SA time=20:00
 07-0932|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức làm đẹp 500k >> đồng ý >> xem phim 2 triệu >> ~báo sắp hết hạn mức >> biết rồi|ACK
 07-0933|Vừa bị báo|tự soạn|mở|không dấu|hạn mức mua sắm 1 triệu >> đồng ý >> mua sách 250.000đ >> ~báo sắp hết hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=mua sắm
 07-0934|Vừa bị báo|tự soạn|mở|không dấu|hạn mức nhà cửa 2tr >> đồng ý >> xem phim 2 triệu >> ~báo sắp hết hạn mức >> con duoc tieu bao nhieu|BUDGET_QUERY category=nhà cửa
@@ -965,7 +965,7 @@
 07-0963|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|giới hạn đi lại 3 triệu >> đồng ý >> báo cho cả Nam nữa|ASK reason=share
 07-0964|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> gửi lúc 10 giờ kém 15|WEEKLY_REPORT_SET time=09:45
 07-0965|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> bot ơi xem thử bây giờ >> riêng đi lại thì sao|REPORT_CATEGORY category=đi lại range=week
-07-0966|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi tối thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
+07-0966|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> à gửi thứ 7 lúc 11h trưa|WEEKLY_REPORT_SET day=SA time=11:00
 07-0967|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách mua sắm 500k >> đồng ý >> ~báo vượt hạn mức >> biet roi|ACK
 07-0968|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách nhà cửa 500k >> đồng ý >> ~báo vượt hạn mức >> tieu gi ma lam the|REPORT_CATEGORY category=nhà cửa
 07-0969|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách quần áo 4tr >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=quần áo
@@ -1000,7 +1000,7 @@
 07-0998|Đặt và chỉnh mức báo|tự soạn|mở|không dấu|đặt hạn mức sức khỏe 800 nghìn tháng này >> đồng ý >> bao cho ca Phong nua|ASK reason=share
 07-0999|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> gửi lúc 9h30|WEEKLY_REPORT_SET time=09:30
 07-1000|Tổng kết tuần|tự soạn|mở|không dấu|bật tổng kết tuần >> xem thử bây giờ >> rieng an uong thi sao|REPORT_CATEGORY category=ăn uống range=week
-07-1001|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi tối thứ 7 lúc 9 giờ tối|WEEKLY_REPORT_SET day=SA time=21:00
+07-1001|Tổng kết tuần|tự soạn|mở|chuẩn|chủ nhật hàng tuần báo cáo thu chi cho mình >> à gửi thứ 7 lúc 9 giờ tối|WEEKLY_REPORT_SET day=SA time=21:00
 07-1002|Vừa bị báo|tự soạn|mở|chuẩn|ngân sách sức khỏe 1tr5 >> đồng ý >> ~báo đã dùng 80% >> biết rồi|ACK
 07-1003|Vừa bị báo|tự soạn|mở|không dấu|ngân sách cà phê 4tr >> đồng ý >> ~báo đã dùng 80% >> tieu gi ma lam the|REPORT_CATEGORY category=cà phê
 07-1004|Vừa bị báo|tự soạn|mở|không dấu|ngân sách ăn uống 1tr5 >> đồng ý >> ~báo đã dùng 80% >> con duoc tieu bao nhieu|BUDGET_QUERY category=ăn uống
@@ -1035,7 +1035,7 @@
 07-1033|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|ngân sách giải trí 4tr một tháng >> đồng ý >> báo cho cả Hoa nữa|ASK reason=share
 07-1034|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> gửi lúc 11h trưa|WEEKLY_REPORT_SET time=11:00
 07-1035|Tổng kết tuần|tự soạn|mở|chuẩn|cuối tuần tổng kết chi tiêu giúp mình >> xem thử bây giờ >> riêng giải trí thì sao|REPORT_CATEGORY category=giải trí range=week
-07-1036|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi tối thứ 7 lúc 6 rưỡi sáng|WEEKLY_REPORT_SET day=SA time=06:30
+07-1036|Tổng kết tuần|tự soạn|mở|chuẩn|bật tổng kết tuần >> à gửi thứ 7 lúc 6 rưỡi sáng|WEEKLY_REPORT_SET day=SA time=06:30
 07-1037|Vừa bị báo|tự soạn|mở|viết tắt|hạn mức làm đẹp 1 triệu >> đồng ý >> ăn phở 450k >> ~báo sắp hết hạn mức >> biết r|ACK
 07-1038|Vừa bị báo|tự soạn|mở|thêm từ đệm|hạn mức đi lại 3 triệu >> đồng ý >> trà sữa 450k >> ~báo sắp hết hạn mức >> ê tiêu gì mà lắm thế|REPORT_CATEGORY category=đi lại
 07-1039|Vừa bị báo|tự soạn|mở|chuẩn|hạn mức giải trí 800 nghìn >> đồng ý >> trà sữa 500k >> ~báo sắp hết hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=giải trí
@@ -1070,7 +1070,7 @@
 07-1068|Đặt và chỉnh mức báo|tự soạn|mở|chuẩn|tháng này đi lại chỉ tiêu tối đa 4tr >> đồng ý >> báo cho cả Nam nữa|ASK reason=share
 07-1069|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ờ gửi lúc 19h45|WEEKLY_REPORT_SET time=19:45
 07-1070|Tổng kết tuần|tự soạn|mở|thêm từ đệm|cuối tuần tổng kết chi tiêu giúp mình >> ờ xem thử bây giờ >> riêng quần áo thì sao|REPORT_CATEGORY category=quần áo range=week
-07-1071|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi tối thứ 7 lúc 6 rưỡi sáng|WEEKLY_REPORT_SET day=SA time=06:30
+07-1071|Tổng kết tuần|tự soạn|mở|chuẩn|mỗi tối chủ nhật gửi mình tổng kết tiền >> à gửi thứ 7 lúc 6 rưỡi sáng|WEEKLY_REPORT_SET day=SA time=06:30
 07-1072|Vừa bị báo|tự soạn|mở|không dấu|đặt ngân sách cà phê 1 triệu >> đồng ý >> ~báo vượt hạn mức >> biet roi|ACK
 07-1073|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách sức khỏe 4tr >> đồng ý >> ~báo vượt hạn mức >> tiêu gì mà lắm thế|REPORT_CATEGORY category=sức khỏe
 07-1074|Vừa bị báo|tự soạn|mở|chuẩn|đặt ngân sách đi lại 500k >> đồng ý >> ~báo vượt hạn mức >> còn được tiêu bao nhiêu|BUDGET_QUERY category=đi lại

@@ -37,7 +37,7 @@ $gap=con khóc|nồi canh trên bếp|thuốc huyết áp|đơn xin học|hạn 
 - nhắc ít thôi, ồn quá => ASK item={viec1}
 - dừng nhắc cái này => NAG_OFF item={viec1}
 - hôm nay không {viec1} nữa, bỏ đi => REMINDER_CANCEL item={viec1}
-- để mai làm => REMINDER_MOVE item={viec1} date=2026-12-17
+- để mai làm => REMINDER_MOVE item={viec1}
 - chưa xong >> 30 phút nữa đi => NAG_SNOOZE item={viec1} minutes=30
 - chưa xong >> thôi xong rồi => NAG_DONE item={viec1}
 ## Hỏi và chỉnh

@@ -1,4 +1,4 @@
-package vn.botnhacviec.conversation.constants;
+package vn.botnhacviec.focus.constants;
 
 /**
  * Các ô nhớ ngữ cảnh của một tài khoản chat. Mỗi ô giữ một thứ đang nói dở và tự hết hạn.

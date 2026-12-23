@@ -1,5 +1,6 @@
 package vn.botnhacviec.reminder.service.impl;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
@@ -10,6 +11,7 @@ import vn.botnhacviec.reminder.constants.ReminderConstants;
 import vn.botnhacviec.reminder.constants.ReminderMessages;
 import vn.botnhacviec.reminder.constants.ReminderPatterns;
 import vn.botnhacviec.reminder.domain.Reminder;
+import vn.botnhacviec.reminder.dto.ReminderAnswered;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
@@ -30,11 +32,13 @@ public class ReminderServiceImpl implements ReminderService {
     private final ReminderRepository reminders;
     private final TimeProvider time;
     private final AppProperties props;
+    private final ApplicationEventPublisher events;
 
-    public ReminderServiceImpl(ReminderRepository reminders, TimeProvider time, AppProperties props) {
+    public ReminderServiceImpl(ReminderRepository reminders, TimeProvider time, AppProperties props, ApplicationEventPublisher events) {
         this.reminders = reminders;
         this.time = time;
         this.props = props;
+        this.events = events;
     }
 
 
@@ -276,6 +280,7 @@ public class ReminderServiceImpl implements ReminderService {
             return new ActionOutcome.NotFound();
         }
         Reminder r = found.get();
+        events.publishEvent(new ReminderAnswered(user.getId(), reminderId, action == Action.DONE));
         Instant now = time.now();
         ZoneId zone = user.zone();
         switch (action) {

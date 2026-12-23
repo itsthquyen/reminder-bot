@@ -1,2 +1,8 @@
-# Điểm phải giữ khi chạy nhanh: mã|phần mở %|cất riêng %
-18|0|0
+# Điểm phải giữ khi chạy nhanh (mỗi 11 đoạn lấy 1): mã|phần mở %|cất riêng %
+01|90|75
+07|94|82
+08|91|60
+10|93|62
+11|94|80
+15|94|90
+18|88|86

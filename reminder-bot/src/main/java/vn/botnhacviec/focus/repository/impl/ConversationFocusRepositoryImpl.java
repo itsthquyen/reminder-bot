@@ -1,8 +1,8 @@
-package vn.botnhacviec.conversation.repository.impl;
+package vn.botnhacviec.focus.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-import vn.botnhacviec.conversation.repository.ConversationFocusRepository;
+import vn.botnhacviec.focus.repository.ConversationFocusRepository;
 
 import java.time.*;
 import java.util.*;

@@ -12,9 +12,7 @@ import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.conversation.constants.FeedbackReason;
-import vn.botnhacviec.conversation.constants.FocusSlot;
 import vn.botnhacviec.conversation.service.ConversationFeedbackService;
-import vn.botnhacviec.conversation.service.ConversationFocusService;
 import vn.botnhacviec.debt.service.DebtConversationService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
@@ -42,6 +40,8 @@ import vn.botnhacviec.expense.service.MoneyPlanService;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
 import vn.botnhacviec.expense.utils.MediaMoney;
 import vn.botnhacviec.expense.utils.MoneyIntent;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -721,7 +721,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
             state.report=new ReportContext(current==null?null:current.id(),income?"INCOME":"EXPENSE","","");
             return Optional.of((income ? ExpenseConversationMessages.DA_GHI_KHOAN_THU : ExpenseConversationMessages.DA_GHI_KHOAN_CHI) + id + " · " + DAY.format(entry.day())
                     + "\n" + label + " · " + (income ? "+" : "−") + money(entry.amount())
-                    + "\n" + display + " · " + (current == null ? ExpenseConversationMessages.CA_NHAN : expenseReportService.name(current))+(state.wallet==null?"":ExpenseConversationMessages.VI.formatted(wallets.require(uid,state.wallet).name()))+(income?"":budgets.warning(uid,entry.day(),group))
+                    + "\n" + display + " · " + (current == null ? ExpenseConversationMessages.CA_NHAN : expenseReportService.name(current))+(state.wallet==null?"":ExpenseConversationMessages.VI.formatted(wallets.require(uid,state.wallet).name()))+(income?"":budgets.warning(uid,entry.day(),group,ExpenseCategory.classify(label,custom).name()))
                     +(!income && current==null && ExpenseConversationPatterns.DI.matcher(ChatLanguage.fold(label)).matches() && group.equals(ExpenseConversationMessages.CHI_KHAC)
                     ?ExpenseConversationMessages.MUON_THEO_DOI_RIENG_NHAN.formatted(label.substring(3)):""));
         } catch (DateTimeException e) {

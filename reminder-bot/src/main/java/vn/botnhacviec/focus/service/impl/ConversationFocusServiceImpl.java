@@ -1,4 +1,4 @@
-package vn.botnhacviec.conversation.service.impl;
+package vn.botnhacviec.focus.service.impl;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -6,9 +6,9 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.conversation.constants.FocusSlot;
-import vn.botnhacviec.conversation.repository.ConversationFocusRepository;
-import vn.botnhacviec.conversation.service.ConversationFocusService;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.repository.ConversationFocusRepository;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 
 @Service
 public class ConversationFocusServiceImpl implements ConversationFocusService {

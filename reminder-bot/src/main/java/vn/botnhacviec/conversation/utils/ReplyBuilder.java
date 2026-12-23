@@ -120,12 +120,16 @@ public final class ReplyBuilder {
         if (nextOccurrence != null) {
             sb.append(ReplyBuilderMessages.LAN_TOI).append(VnFormat.when(local(nextOccurrence, zone), today));
         }
-        long id = r.getId();
-        return new OutgoingMessage(sb.toString(), List.of(
+        return new OutgoingMessage(sb.toString(), dueButtons(r.getId()));
+    }
+
+    /** Hàng nút dưới lời nhắc: Xong, hoãn 10 phút, 1 giờ, mai. */
+    public static List<List<Button>> dueButtons(long id) {
+        return List.of(
                 List.of(new Button(ReplyBuilderMessages.XONG, CallbackData.encode(Action.DONE, id)),
                         new Button(ReplyBuilderMessages.DUE_TEXT_10_PHUT, CallbackData.encode(Action.SNOOZE_10, id))),
                 List.of(new Button(ReplyBuilderMessages.DUE_TEXT_1_GIO, CallbackData.encode(Action.SNOOZE_60, id)),
-                        new Button(ReplyBuilderMessages.MAI, CallbackData.encode(Action.TOMORROW, id)))));
+                        new Button(ReplyBuilderMessages.MAI, CallbackData.encode(Action.TOMORROW, id))));
     }
 
     public static OutgoingMessage digest(List<Reminder> items, ZoneId zone, LocalDate today) {

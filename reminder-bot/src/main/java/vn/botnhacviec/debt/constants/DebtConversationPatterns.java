@@ -22,6 +22,11 @@ public final class DebtConversationPatterns {
     // incoming
     public static final Pattern NHUNG_AI_DANG_CON = 
             Pattern.compile("(?:nhung )?ai (?:dang |con )?no (?:toi|minh|tui)(?: bao nhieu(?: tien)?)?|so phai thu|tong phai thu");
+    /** Tên Minh bỏ dấu giống “mình”; viết hoa và không dấu thì là tên người. */
+    public static final String NAME_LIKE_ME = "Minh";
+    public static final Pattern PERSON_MINH = Pattern.compile("(?<![\\p{L}])Minh(?![\\p{L}])");
+    /** Cùng độ dài để vị trí chữ không đổi. */
+    public static final String PERSON_MINH_MASK = "Mjnh";
     public static final Pattern TOI_MINH_TUI_EM = 
             Pattern.compile("(?:toi|minh|tui|em|t) (?:da|vua|moi)|da|vua|moi|ai|toi|tui|t|.*\\b(?:neu|chua|khong|nhac|se|sap|hay|hoac|va|dinh|cho|vay|tra|no)\\b.*");
     public static final Pattern BAO_NHIEU_TIEN_BN = Pattern.compile("bao nhieu(?: tien)?|bn|may tien");

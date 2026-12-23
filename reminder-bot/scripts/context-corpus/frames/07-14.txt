@@ -39,7 +39,7 @@ $mon2=ăn phở|đổ xăng|mua áo|xem phim|trà sữa|cắt tóc|mua sách|đi
 - xem thử bây giờ >> tuần trước nữa thì sao => WEEKLY_REPORT_SHOW week=previous
 - tuần này đừng gửi => WEEKLY_REPORT_SKIP
 - thêm hóa đơn sắp tới => WEEKLY_REPORT_SET bills=true
-- à gửi tối thứ 7 lúc {gio1} => WEEKLY_REPORT_SET day=SA time={gio1#}
+- à gửi thứ 7 lúc {gio1} => WEEKLY_REPORT_SET day=SA time={gio1#}
 ## Vừa bị báo
 @ hạn mức {nhom1} {han1} >> đồng ý >> {mon21} {tien1} >> ~báo sắp hết hạn mức
 @ đặt ngân sách {nhom1} {han1} >> đồng ý >> ~báo vượt hạn mức

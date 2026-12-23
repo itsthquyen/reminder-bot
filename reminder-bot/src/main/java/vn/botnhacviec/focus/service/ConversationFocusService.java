@@ -1,6 +1,6 @@
-package vn.botnhacviec.conversation.service;
+package vn.botnhacviec.focus.service;
 
-import vn.botnhacviec.conversation.constants.FocusSlot;
+import vn.botnhacviec.focus.constants.FocusSlot;
 
 public interface ConversationFocusService {
 

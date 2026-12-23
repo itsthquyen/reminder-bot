@@ -18,6 +18,7 @@ import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.List;
 
+import static vn.botnhacviec.debt.utils.DebtText.folded;
 import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
@@ -26,7 +27,6 @@ public class DebtConversationServiceImpl implements DebtConversationService {
     private final DebtLedgerService ledger;
 
     public DebtConversationServiceImpl(DebtLedgerService ledger) { this.ledger=ledger; }
-
 
     private String incoming(long uid,String text,String f,boolean question,LocalDate today,FinanceContext s,long now) {
         boolean list=DebtConversationPatterns.NHUNG_AI_DANG_CON.matcher(f).matches();
@@ -42,7 +42,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         if(!pay && !lend && !owes.matches()) return null;
         var m=pay?returned:lend?loan:owes;
         String name=text.substring(m.start(1),m.end(1)).strip();
-        if(DebtConversationPatterns.TOI_MINH_TUI_EM.matcher(ChatLanguage.fold(name)).matches()) return DebtConversationPatterns.GUIDE;
+        if(!name.equals(DebtConversationPatterns.NAME_LIKE_ME) && DebtConversationPatterns.TOI_MINH_TUI_EM.matcher(ChatLanguage.fold(name)).matches()) return DebtConversationPatterns.GUIDE;
         String price=m.group(m.groupCount());
         var matches=ledger.side(uid,true).stream().filter(d->d.name().equalsIgnoreCase(name)).toList();
         if(matches.size()>1) return DebtConversationMessages.TRUNG_TEN_TRONG_SO_PHAI;
@@ -76,7 +76,6 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         if(!d.receivable()) return balance(d.name(),amount);
         return amount==0?DebtConversationMessages.DA_TRA_HET_NO_BAN.formatted(d.name()):DebtConversationMessages.CON_NO_BAN.formatted(d.name(), money(amount));
     }
-
 
     @Override
     public String paymentReport(long uid,String f,LocalDate today) {
@@ -113,7 +112,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
     @Override
     public String handle(long uid,String raw,LocalDate today,FinanceContext state,PendingFinanceAction pending,long now) {
         String text=DebtConversationPatterns.HANDLE_PATTERN.matcher(raw.strip().replaceAll("\\s+"," ")).replaceFirst("").strip();
-        String f=ChatLanguage.fold(text);
+        String f=folded(text);
         String payments=paymentReport(uid,f,today);
         if(payments!=null) {state.debt(0);return payments;}
         String alias=DebtLanguage.queryAlias(f);
@@ -203,7 +202,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
 
     private String handleTurn(long uid,String raw,LocalDate today,FinanceContext state,PendingFinanceAction pending,long now) {
         String text=DebtConversationPatterns.HANDLE_PATTERN.matcher(raw.strip().replaceAll("\\s+"," ")).replaceFirst("").strip();
-        String f=ChatLanguage.fold(text);
+        String f=folded(text);
         if(DebtConversationPatterns.SO_NO_DANH_SACH.matcher(f).matches()) {
             state.debt(0);
             return report(ledger.side(uid,false).stream().filter(d->d.amount()>0).toList(),false);
@@ -239,7 +238,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
             DebtView current=find(uid,state.debt);
             String who=DebtConversationPatterns.THI_SAO_NHIEU_VAY.matcher(DebtConversationPatterns.THE_VAY_CON_BEN.matcher(f).replaceFirst("")).replaceFirst("");
             if(current!=null && !DebtConversationPatterns.BAO_NHIEU_AI_LAI.matcher(who).matches()) {
-                var matches=ledger.side(uid,current.receivable()).stream().filter(d->ChatLanguage.fold(d.name()).equals(who)).toList();
+                var matches=ledger.side(uid,current.receivable()).stream().filter(d->folded(d.name()).equals(who)).toList();
                 if(matches.size()==1) {
                     DebtView d=matches.getFirst();
                     state.debt(d.id());
@@ -297,7 +296,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         }
         if(DebtConversationPatterns.LICH_SU_TRA_NO.matcher(f).matches()) {
             String name=DebtConversationPatterns.LICH_SU_TRA_NO_2.matcher(f).replaceFirst("");
-            var rows=ledger.side(uid,f.startsWith("lich su phai thu")).stream().filter(d->name.isBlank()?d.id()==state.debt:ChatLanguage.fold(d.name()).equals(name)).toList();
+            var rows=ledger.side(uid,f.startsWith("lich su phai thu")).stream().filter(d->name.isBlank()?d.id()==state.debt:folded(d.name()).equals(name)).toList();
             if(rows.size()!=1) return DebtConversationMessages.GUI_TEN_CU_THE_VI;
             DebtView d=rows.getFirst();
             state.debt(d.id());
@@ -344,7 +343,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
         var a=DebtConversationPatterns.ACTION.matcher(f);
         if(!a.find()) return null;
         String rest=text.substring(a.end()).strip();
-        String folded=ChatLanguage.fold(rest);
+        String folded=folded(rest);
         boolean set=a.group(1)!=null, borrow=a.group(2)!=null, paying=a.group(3)!=null;
         if(paying && (DebtConversationPatterns.TIEN_PHI_LUONG_HOA.matcher(folded).matches() && !a.group().contains("tra no")
                 || !MoneyIntent.money(f) && !f.contains("tra het") && !f.contains("tra not") && !f.contains("tra no"))) return null;

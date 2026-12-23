@@ -9,6 +9,7 @@ import org.springframework.scheduling.config.FixedDelayTask;
 import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 import vn.botnhacviec.briefing.service.BriefingService;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
+import vn.botnhacviec.feature.job.FeatureTickJob;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 import vn.botnhacviec.team.service.TeamSummaryService;
 
@@ -26,15 +27,17 @@ public class SchedulingConfig implements SchedulingConfigurer {
     private final ReminderDispatchJob reminderScheduler;
     private final BriefingService digestJob;
     private final TeamSummaryService teamJobs;
+    private final FeatureTickJob features;
     private final AppProperties props;
     private final ObjectProvider<ZaloTokenService> zaloTokens;
 
     public SchedulingConfig(ReminderDispatchJob reminderScheduler, BriefingService digestJob, TeamSummaryService teamJobs,
-                            AppProperties props, ObjectProvider<ZaloTokenService> zaloTokens) {
+                            FeatureTickJob features,                             AppProperties props, ObjectProvider<ZaloTokenService> zaloTokens) {
         this.reminderScheduler = reminderScheduler;
         this.digestJob = digestJob;
         this.teamJobs = teamJobs;
         this.props = props;
+        this.features = features;
         this.zaloTokens = zaloTokens;
     }
 
@@ -44,6 +47,8 @@ public class SchedulingConfig implements SchedulingConfigurer {
                 props.scheduler().pollInterval(), Duration.ofSeconds(5)));
         registrar.addFixedDelayTask(new FixedDelayTask(digestJob::run,
                 Duration.ofMinutes(1), Duration.ofSeconds(20)));
+        registrar.addFixedDelayTask(new FixedDelayTask(features::tick,
+                props.scheduler().pollInterval(), Duration.ofSeconds(15)));
         registrar.addFixedDelayTask(new FixedDelayTask(teamJobs::run,
                 Duration.ofMinutes(1), Duration.ofSeconds(30)));
         // Zalo OA (nếu bật): làm mới token mỗi 30 phút
