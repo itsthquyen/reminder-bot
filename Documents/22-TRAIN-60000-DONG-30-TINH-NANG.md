@@ -15,7 +15,7 @@ Chấm trên 4.868 đoạn thuộc các cách nói **không dùng để dạy**:
 | Bó tay | 80% | 23% |
 | Ghi hoặc làm sai việc | 334 đoạn | 306 đoạn |
 
-Câu nói chuẩn của 30 tính năng vẫn giữ điểm cũ. Các câu trong đề đo do mình viết, nên con số này cho biết hướng tăng, chưa phải điểm với người dùng thật.
+Câu nói chuẩn của 30 tính năng và 5.007 câu thật vẫn giữ điểm cũ; bài 12 kiểu nói giảm nhẹ từ 87% xuống 85%. Các câu trong đề đo do mình viết, nên con số này cho biết hướng tăng, chưa phải điểm với người dùng thật.
 
 **Theo tính năng, sau khi train**
 
