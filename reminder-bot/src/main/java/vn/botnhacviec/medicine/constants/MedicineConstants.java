@@ -1,5 +1,7 @@
 package vn.botnhacviec.medicine.constants;
 
+import vn.botnhacviec.phraseguess.constants.PhraseIntent;
+
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +29,9 @@ public final class MedicineConstants {
     public static final Map<String, String> PART_TITLES = Map.of("sang", "Buổi sáng", "trua", "Buổi trưa", "chieu", "Buổi chiều", "toi", "Buổi tối");
     /** Đơn vị đọc trên câu bỏ dấu, viết lại cho đủ dấu. */
     public static final Map<String, String> UNITS = Map.of("vien", "viên", "ml", "ml", "goi", "gói", "giot", "giọt", "muong", "muỗng", "ong", "ống", "nhat", "nhát", "lieu", "liều");
+
+    /** Bộ đoán chắc là ý khác thì không tự thêm thuốc. */
+    public static final List<String> CLOSE_INTENTS = List.of(PhraseIntent.MED_ADD.key(), PhraseIntent.MED_TAKEN.key(), PhraseIntent.MED_SKIP.key(), PhraseIntent.MED_QUERY.key(), PhraseIntent.REMIND_ADD.key(), PhraseIntent.REMIND_REPEAT.key());
 
     // bước ngữ cảnh
     public static final String DUE_STEP = "DUE";

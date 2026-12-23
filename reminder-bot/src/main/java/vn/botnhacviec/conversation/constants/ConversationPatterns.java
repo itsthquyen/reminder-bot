@@ -5,6 +5,13 @@ import java.util.regex.Pattern;
 /** Mẫu câu ConversationService dùng để nhận ý. Biên dịch sẵn một lần. */
 public final class ConversationPatterns {
 
+    /** “Màu vợ thích là xanh”: một điều cần nhớ, luôn lưu dù bộ đoán thấy lạ. Đọc trên câu bỏ dấu. */
+    public static final Pattern FACT = Pattern.compile(".* la .*|.*[:=].*");
+    /** Phần thu chi không rõ là giao dịch gì. */
+    public static final Pattern VAGUE_MONEY = Pattern.compile("Câu này chưa xác định giao dịch đã xảy ra|Chưa thay đổi sổ nợ\\. Ví dụ|Chưa ghi\\. (?:Hãy gửi số tiền đã nhận|Chỉ gửi tiền gốc)");
+    /** Phần thu chi trả bảng tổng kết hoặc hỏi chiều tiền: có khi câu đó chẳng nói chuyện tiền. */
+    public static final Pattern MONEY_GUESS = Pattern.compile("📊|Đây là tiền vào hay tiền ra|Đây là câu phủ định");
+
     // route
     public static final Pattern OCR_THU_CHI_DOC = Pattern.compile("/ocr(?: thu| chi)?|doc hoa don|quet hoa don");
     public static final Pattern ROUTE_PATTERN = Pattern.compile("[1-9]");

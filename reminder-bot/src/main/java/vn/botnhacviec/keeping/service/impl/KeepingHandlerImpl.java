@@ -8,10 +8,12 @@ import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.keeping.constants.KeepingConstants;
 import vn.botnhacviec.keeping.constants.KeepingMessages;
 import vn.botnhacviec.keeping.domain.KeptItem;
 import vn.botnhacviec.keeping.service.KeepingService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.phraseguess.service.IntentGuesserService;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,10 +30,12 @@ public class KeepingHandlerImpl implements FeatureHandler {
 
     private final KeepingService keeping;
     private final FeatureContextService contexts;
+    private final IntentGuesserService guesser;
 
-    public KeepingHandlerImpl(KeepingService keeping, FeatureContextService contexts) {
+    public KeepingHandlerImpl(KeepingService keeping, FeatureContextService contexts, IntentGuesserService guesser) {
         this.keeping = keeping;
         this.contexts = contexts;
+        this.guesser = guesser;
     }
 
     @Override
@@ -73,7 +77,7 @@ public class KeepingHandlerImpl implements FeatureHandler {
         String place = message.original(found, 2);
         boolean spot = SPOT_FIRST.matcher(found.group(2)).matches();
         boolean known = keeping.all(message.userId()).stream().anyMatch(k -> ChatLanguage.fold(k.getPlace()).equals(found.group(2)) || ChatLanguage.fold(k.getItem()).equals(found.group(1)));
-        if (!spot && !known || NOT_AN_ITEM.matcher(found.group(1)).matches() || found.group(1).split(" ").length > 6 || found.group(2).split(" ").length > 8) return Optional.empty();
+        if (!spot && !known || NOT_AN_ITEM.matcher(found.group(1)).matches() || found.group(1).split(" ").length > 6 || found.group(2).split(" ").length > 8 || guesser.contradicts(message.text(), KeepingConstants.CLOSE_INTENTS)) return Optional.empty();
         return Optional.of(save(message, item, place));
     }
 

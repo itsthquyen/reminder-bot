@@ -16,7 +16,7 @@ public final class MedicinePatterns {
     public static final Pattern DAILY = Pattern.compile("\\b(?:ngay (?:uong )?(\\d|mot|hai|ba|bon) lan|bac si ke|dang uong|don thuoc)\\b");
     /** Chỉ nói “thuốc” thì là một lời nhắc bình thường. */
     public static final String ANY_MEDICINE = "thuốc";
-    public static final Pattern NOT_A_SCHEDULE = Pattern.compile("^(?:mua|ban|tra|chi|xoa|huy|bo|ghi|luu|tim|xem)\\b.*|.*\\b(?:tai kham|hut thuoc|thuoc la|ngay mai|sang mai|chieu mai|toi mai|mai|hom nay|toi nay|chieu nay|chu nhat|thu [2-7])\\b.*");
+    public static final Pattern NOT_A_SCHEDULE = Pattern.compile(".*\\b(?:ket sat|ho chieu|cua sat|duong sat)\\b.*|^(?:mua|ban|tra|chi|xoa|huy|bo|ghi|luu|tim|xem)\\b.*|.*\\b(?:tai kham|hut thuoc|thuoc la|ngay mai|sang mai|chieu mai|toi mai|mai|hom nay|toi nay|chieu nay|chu nhat|thu [2-7])\\b.*");
     public static final Pattern CLOCK = Pattern.compile("(?:\\b(sang|trua|chieu|toi|dem) )?\\b(\\d{1,2}) ?(?:h|gio|:)(?: ?(\\d{2}|ruoi))?\\b(?: (sang|trua|chieu|toi|dem)\\b(?! \\d))?");
     public static final Pattern PART_OF_DAY = Pattern.compile("\\b(sang|trua|chieu|toi)\\b");
     public static final Pattern ADD = Pattern.compile("^them " + KIND + "\\b.*");

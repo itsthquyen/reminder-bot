@@ -1,0 +1,301 @@
+# chủ đề|câu|số mẩu chữ|ý chắc nhất|độ chắc
+|hey nhak t 9h15 sáng mai thay bình nước|149|remind.add|0.8892
+|book alarm 1h45 trưa chủ nhật đi sinh nhật bạn nha|176|remind.add|0.7061
+tien|chừ báo tui trưa mai 1 giờ rưỡi cho mèo ăn|176|remind.add|0.9407
+|bận tối mắt tối mũi từ sáng tới giờ, mình có hẹn đi tái khám chiều chủ nhật 5h, kẻo quên|332|remind.add|0.7500
+khoe|chuyện đi đổ xăng ấy, nhắc tôi các ngày trong tuần lúc 9 giờ rưỡi tối đó|277|remind.repeat|0.9874
+|mỗi sáng mình đều phải đọc sách thì là nhắc nhé|190|remind.repeat|0.8666
+|ê bot bạn có thể thứ 3 và thứ 5 nhắc mình đóng học phí được không|253|remind.repeat|0.7296
+|nhắc t tr 30 phút khi nộp báo cáo chiều mai 4 rưỡi đi mà|229|remind.before|0.8257
+|bạn ơi kiểm tra email tối mai 6 giờ, trước 30 phút cái hí|224|remind.before|0.8246
+|chiều thứ 5 nhắc hoài mình dọn phòng|144|remind.nag|0.8002
+|nói thiệt réo tui liên tục vụ đi ngân hàng 7 rưỡi sáng mai luôn nghe|272|remind.nag|0.7979
+|thứ 6 có schedule gì không|104|agenda.day|0.9932
+|mở lịch hôm nay|61|agenda.day|0.8484
+|nì sáng mai tui có mấy việc hè|125|agenda.day|0.9925
+no|bot ơi, thứ 5 hình như mình có việc gì đó mà không nhớ, mà thôi cứ thế đi|289|agenda.day|0.8689
+|sắp tới có sự kiện j hả|100|agenda.range|0.9535
+|coi toàn bộ lịch của tui|98|agenda.range|0.8885
+lich|sếp mới về nên lịch đảo lộn hết cả, mình có bao nhiêu lời nhắc vậy|267|agenda.range|0.9858
+cho|oh mai tôi free khi nào|96|agenda.free|0.9815
+|để mình hỏi chút hôm nay có thể hẹn lúc mấy giờ|195|agenda.free|0.8314
+|vụ đi khám răng ấy, lùi lịch cái đó đến 12h15 trưa thứ 7|214|remind.move|0.9624
+|ừm hoãn đi phát lương ờ sang ba giờ rưỡi chiều mai|204|remind.move|0.9683
+troi|ê bot giờ mình muốn hoãn đi khám răng sang trưa mai thì làm sao|256|remind.move|0.8468
+no|tí thì quên, đổi lịch gửi hàng cho khách thành sáng mai lúc 10 giờ|257|remind.move|0.9628
+troi|xóa lịch đi bộ|59|remind.cancel|0.9968
+|răng mà chạy bộ bỏ đi nghe|104|remind.cancel|0.6198
+|người ta dặn đi dặn lại là phải đúng giờ, hủy lịch đi ngân hàng chủ nhật, đang cần gấp|319|remind.cancel|0.8780
+|remove mọi reminder của tôi|98|remind.clear|0.4698
+|về gửi bản thiết kế ấy, bỏ dấu tick vào đó luôn nhé|209|remind.done|0.9522
+|bot ơi kiểu may quá vừa kịp gửi bản thiết kế|181|remind.done|0.6183
+|cho mình báo là làm xong rồi|114|remind.done|0.9504
+|dạo này hay quên lắm, xong rồi, hình như vậy|170|remind.done|0.7580
+|bot ơi 1 ngày nữa kêu lại|106|remind.snooze|0.9441
+tien|chả là mai nhắc lại vụ này|108|remind.snooze|0.9045
+khoe|hey hnay là ng nào|76|clock.now|0.7213
+|không biết giờ ni Anh dậy chưa để kêu|152|clock.now|0.7708
+|tối qua thức khuya nên sáng nay đầu óc lơ mơ, à ở Đài Loan giờ này là mấy giờ, chắc vậy|338|clock.now|0.8172
+|Noel năm nay là ngày nào|95|clock.count|0.9285
+|bạn cũ mới nhắn rủ đi ăn mà mình chưa dám nhận lời, giờ giao thừa là ngày mấy, vậy đó|329|clock.count|0.8238
+cho|uống cà phê: 40k ghi hộ cái|102|expense.add|0.5465
+|xài 50.000 vào gửi xe đó|83|expense.add|0.8422
+|nhờ bạn note chi tiêu mua thịt 75 ngàn hộ cái|181|expense.add|0.9215
+|à lãi tiết kiệm, 700.000, nhận rồi|109|income.add|0.9597
+|mới nhận 800k tăng ca nhớ ghi nha|119|income.add|0.9724
+ghichu|hắn là nhận 950k tiền cho thuê nhà nì|137|income.add|0.9957
+|chắc phải đợi mãi bán đồ cũ cũng về, 1.450.000đ, cho chắc|181|income.add|0.8248
+lich|ăn kem: 10K, đi spa: 1tr4 ghi hộ cái|135|expense.many|0.7807
+|hổm rày quên hoài sửa tủ lạnh và mua mỹ phẩm lần lượt 1tr250 với 1,3tr nè|279|expense.many|0.9734
+|làm ơn ghi lại giúp tôi là đi grab 65k, sau đó in tài liệu 25k|235|expense.many|0.7433
+|khoản vừa rồi sửa thành 100.000đ hộ mình cái|153|expense.edit|0.9893
+cho|đổi khoản vừa rồi sang 45K hộ mình cái|149|expense.edit|0.9782
+khoe|ui chao sửa số tiền thành 135k hí|126|expense.edit|0.9096
+|ông chủ quán tính tiền nhanh quá mình nhìn không kịp, sửa cái kia thành 115k bạn ơi|299|expense.edit|0.8084
+|à khoản cắt tóc xóa đy|92|expense.delete|0.9951
+|hổm rày quên hoài bỏ khoản mới ghi bồ ơi|155|expense.delete|0.9868
+|liệu bạn có xóa cái chi vừa rồi được không|172|expense.delete|0.9097
+|ok tính total tiền đã tiêu năm ngoái|140|report.total|0.9787
+|báo cáo chi tiêu tháng này nhé|118|report.total|0.7393
+|nì tiền tiêu bữa ni là mấy rứa hè|132|budget.daily|0.4649
+|từ đầu tuần tiền bay đâu hết rồi không biết, chắc thế|203|report.total|0.9169
+|bn phần trăm là giải trí quý này thế|148|report.category|0.8847
+|ê từ đầu tháng chi cho đi lại mất nhiêu dậy ta|189|report.category|0.9583
+tien|mình muốn hỏi từ đầu tháng mình ăn ngoài mấy lần|183|report.category|0.9208
+no|nhìn total thì to mà không biết tháng 11 gồm những khoản gì|228|report.day|0.9750
+khoe|compare tháng rồi với tháng trước thanks|131|report.compare|0.9715
+ghichu|bạn ơi tháng nào tui tiêu nhiều nhất|135|report.compare|0.7425
+|find khoản chi lớn nhất 7 ngày qua asap|158|report.largest|0.9967
+khoe|thứ chi năm ngoái tốn tiền nhất rứa hỉ|155|report.largest|0.6547
+|cái xăng xe đó, để ra 4tr5 cho cái đó tháng này hộ mình cái|219|budget.set|0.9081
+|có thể tăng hạn mức đi chợ lên 4.500.000 không|159|budget.set|0.9269
+|làm đẹp đã dùng bao nhiêu phần trăm hạn mức ạ|182|budget.query|0.9872
+|mình nhờ kiểm tra ngân sách tháng này một tí|178|budget.query|0.8355
+|ok hôm nay còn fund để tiêu không|135|budget.daily|0.9952
+|chèn ơi một ngày xài mấy là mới bồ|139|budget.daily|0.7822
+|xem giúp mình tới cuối tháng còn đủ tiền không với|198|budget.daily|0.8597
+|bữa nay lỡ tiêu nhiều rồi, còn được tiêu nữa không, bạn hiểu ý mình không|251|budget.daily|0.9101
+|nhờ bạn chút chuyện, báo cho tôi khi chi tiêu bất thường, mình đang chờ|260|unusual.query|0.9130
+|ê, mình lười quá nên in báo cáo thu chi tuần rồi nhé|212|export.money|0.6997
+|mình lười quá nên hết chuyến Đà Lạt, khép lại|176|trip.start|0.9444
+|mình vay 2tr5 của đồng nghiệp ghi hộ cái|160|debt.owe|0.8120
+|ui chao còn phải đưa anh Dũng 3tr6 rứa đó|167|debt.owe|0.8467
+|cuối năm rồi, sổ sách phải cho gọn, mình còn nợ anh Dũng 4tr2, nói chung là thế|302|debt.owe|0.4096
+|hello thằng Tí cần tiền urgent nên mình đưa 2,75tr giúp mình, thanks|233|debt.lend|0.5512
+|tui đưa tiền cho bà Tám mượn, bốn triệu bốn trăm nghìn á|208|debt.lend|0.7265
+|bot nhớ hộ mình là mình có đưa vợ mượn 1tr850|165|debt.lend|0.8260
+|ê, thông báo là mình có đưa chị Ngọc mượn 600k đó|191|debt.lend|0.9339
+|trả chị Mai được 2tr850 rồi|101|debt.repay|0.8719
+|ê 2tr450, trả nợ Yến rồi đó hí|116|debt.repay|0.8993
+tien|hẹn nhau trước cổng công ty lúc tan làm, mình vừa trả Long 3tr750, để mình còn biết đường|315|debt.repay|0.5808
+|về thằng Tí này, trừ 3tr050 vào nợ của cái đó|177|debt.repaid|0.7559
+|hổm rày quên hoài cô giáo của con đã trả 3tr950 rồi nè|213|debt.repaid|0.8702
+|mình cần ghi lại mình lấy lại 3tr8 từ sếp Thắng|172|debt.repaid|0.8995
+|thôi thì chú Ba trả phần của nó 4tr3|148|debt.repaid|0.8845
+|mình còn vay ai không|84|debt.query|0.9362
+lich|bạn ơi tui còn nợ bà ngoại bao nhiêu|148|debt.query|0.9556
+cho|chợt nhớ ra là lâu quá quên mất đã cho ai mượn tiền|204|debt.query|0.4326
+|mình thanh toán hết cho dì Tư rồi|132|debt.clear|0.9689
+|hồi trước vì không ghi lại nên cãi nhau một trận, tất toán nợ mẹ với|268|debt.clear|0.7672
+|chết cha ví tiền mặt sang thẻ tín dụng 900k giùm tui nghe|219|wallet.move|0.8378
+|ví tiền mặt còn lại bao nhiêu|118|wallet.balance|0.9952
+troi|dạo này toàn quét mã, ít khi cầm tiền, xem số dư ví, hiểu ý mình chứ|276|wallet.balance|0.9477
+|lười đọc số tài khoản quá có có mã quét không|177|qr.create|0.9459
+|ê, chả là tạo QR đòi anh Tuấn 2tr350|140|qr.create|0.8077
+|hổm rày quên hoài tui đang để tài khoản nào nhận tiền bồ|223|bank.save|0.8153
+|ê, thực ra là thêm một tài khoản ngân hàng nữa, nói vậy có hiểu không|270|bank.save|0.6197
+troi|còn một việc nữa, quét sao kê giúp|136|statement.start|0.9363
+|tí thì quên, cho xem khoản ngân hàng mới về|170|bank.pending|0.8845
+ghichu|này, kể bạn nghe, lấy ví chung trả đi nhậu 700k bạn nhé|197|household.add|0.8798
+|thôi được rồi, ví chung nửa tháng nay ai ghi gì, nói vậy có hiểu không|268|household.query|0.7232
+|tạo ghi chú mật khẩu wifi là 12345678|126|note.add|0.9169
+|nì bảo hành tủ lạnh tới tháng 6, lưu giúp đó nghe|192|note.add|0.9596
+khoe|trước giờ ghi ra giấy mà giấy cứ mất, nhớ giúp tôi size giày của con là 31, nếu tiện|303|note.add|0.9516
+|cái ngày cưới của anh Hai ấy, lần trước mình nhờ lưu đó, đâu rồi|251|note.find|0.9209
+no|coi hết thảy ghi chú dùm tui nha|133|note.find|0.6294
+|bot có coi lại giùm tên thuốc của mẹ được không|188|note.find|0.8068
+no|à này, bới lại số phòng khách sạn giúp mình, kẻo quên|210|note.find|0.6107
+|hổm rày quên hoài sửa ghi chú mã khách hàng điện dùm tui với|243|note.edit|0.6485
+|k dùng size giày của con nữa, xóa giúp nhoa|168|note.delete|0.9711
+|ê ghi chú biển số xe, xóa giúp bạn ơi|153|note.delete|0.9482
+tien|à chìa khóa nhà: ngăn tủ bếp|112|place.add|0.8152
+|căn cước ờ thì để văn phòng công ty|142|place.add|0.8765
+|mình muốn ghi cái búa nằm ở móc sau cửa|162|place.add|0.8903
+|hồi nãy định nói mà nhớ dùm sổ hộ khẩu trong hộp nhựa dưới giường, nếu được|288|place.add|0.8103
+lich|cái vụ sổ tiết kiệm đó, mình để cái đó đâu|161|place.query|0.9641
+|ý là cái ô tui để phòng nào|117|place.query|0.7789
+|lần nào cần cũng phải gọi hỏi lại chủ nhà, tra chỗ để sổ đỏ, kẻo lại quên mất|299|place.query|0.7491
+|bot ơi máy khoan, chỗ mới là trên bàn thờ|163|place.move|0.3879
+troi|bot ơi sửa giúp, cái ô ở trong balo đen chứ không phải chỗ cũ hộ tui hí|285|place.move|0.9120
+|hôm trước có chụp mã khách hàng điện send bạn mà|191|note.find|0.3595
+|cái giấy vệ sinh đó, lấy thêm đó|123|list.add|0.8568
+|lần tới đi chợ mua ờ trái cây|122|list.add|0.9047
+|bạn chịu khó ghi thêm bánh tráng và trái cây và cà phê để mua giúp mình nha|295|list.add|0.9667
+troi|nhờ tí, thêm đậu hũ với phô mai với kem đánh răng với|195|list.add|0.9940
+cho|tick à ờ tã cho bé|81|list.check|0.5550
+|ối, mua bánh mì rồi|74|list.check|0.7231
+|hổm rày quên hoài khỏi mua khoai tây á|144|list.remove|0.6822
+cho|ê, nếu không phiền thì không mua hành lá nữa, đại loại vậy|214|list.add|0.3860
+ghichu|trong danh sách còn mấy món|107|list.show|0.9856
+|coi danh sách mua sắm bot ơi|112|list.show|0.9490
+|siêu thị đang có khuyến mãi, tiện đây còn thiếu gì nữa không, vậy đó|256|list.show|0.8382
+cho|delete sạch danh sách đi chợ|98|list.clear|0.6419
+|thằng bé đòi ăn món nó thích, thôi thì xóa toàn bộ món, mình sợ quên lắm|272|list.clear|0.7090
+|ôi chao Trang có thấy đồ mình ghi không rứa hỉ|185|list.shared|0.4414
+|bot ơi có nắng không, tối mai vậy|130|weather.rain|0.9566
+|nói nghe nè thứ 2 tuần sau có bão hông|160|weather.rain|0.2248
+|hôm qua chủ quan không đem áo mưa nên ướt hết, thứ 5 có mưa nữa không|250|weather.rain|0.9892
+no|Sài Gòn, cuối tuần, weather|97|weather.temp|0.8742
+|sáng mai xem thời tiết|86|weather.temp|0.9973
+|chừ coi thời tiết bữa ni nghe|115|weather.temp|0.9365
+lich|nói chứ bao giờ thì hết nóng|114|weather.temp|0.9587
+ghichu|remind tôi mang áo mưa nếu mai mưa nhé|143|weather.rule|0.9780
+troi|cây cối ngoài sân thượng mới trồng, sáng mai mưa thì nhắc mình đi nhổ răng, lẹ lẹ giùm|320|weather.rule|0.9852
+troi|bot theo dõi mưa giúp tôi được không|144|weather.rainalert|0.8307
+|nay có tin gì ko ạ|80|news.query|0.9992
+|nói nghe nè hôm nay có tin tức gì hông|159|news.query|0.9998
+|sáng nay chưa kịp xem ti vi, nay có tin tức gì nóng không, vậy thôi|251|news.query|0.9973
+|update price đô la please|96|price.rate|0.9338
+no|bạn xem giúp mình yên Nhật tăng không được không|176|price.rate|0.6233
+troi|vàng đag ở mức nào thế|93|price.gold|0.9663
+khoe|tốt nhất là bạn cho tôi biết giá vàng cho mình|181|price.gold|0.9389
+|bác sĩ kê omega 3 ngày 1 gói|117|med.add|0.9685
+|đơn thuốc dài dằng dặc mà mình không nhớ nổi, lên lịch thuốc cho mẹ: thuốc ho, ngày 1 viên sau ăn sáng đi|374|med.add|0.9688
+|ê men vi sinh, uống rùi nhé|109|med.taken|0.8245
+|đơn thuốc dài dằng dặc mà mình không nhớ nổi, đánh dấu đã uống thuốc dạ dày ạ|272|med.taken|0.8203
+|cập nhật giúp mình là hôm qua quên cữ trưa|170|med.skip|0.7848
+troi|này kháng sinh à thì uống tới khi nào hả bot|178|med.query|0.9046
+|tự nhiên muốn biết, tuần này tôi quên uống mấy lần, kẻo lại quên mất|245|med.query|0.8766
+|này bot cân sáng nay kiểu tám mươi bot ơi|153|health.weight|0.8427
+|để mình kể, tôi lên 80 ký rồi|116|health.weight|0.9627
+|nhà có người lớn tuổi nên phải để ý thuốc men, vừa đo 120/80, ghi lại nha|264|health.bp|0.4688
+|mới uống 500ml nước á|78|health.water|0.9799
+|ờ, nếu không phiền thì ghi 2 cốc nước|147|health.water|0.9306
+|huyết áp tuần rồi ra răng rứa hỉ|131|health.report|0.9390
+|this week tôi trực ca sáng|104|slot.add|0.7996
+|răng mà tui học tiếng Anh thứ 6 lúc 1 giờ rưỡi trưa|210|slot.add|0.8757
+|check schedule học chiều nay|103|slot.query|0.8890
+|vui lòng cho tôi biết lịch học chiều nay thế nào|193|slot.query|0.7183
+|xin nghỉ kế toán thứ 2 rồi ạ|119|slot.skip|0.9011
+|khóa mình lại 25 phút để lm cko xong|146|focus.start|0.8499
+|bạn bấm đồng hồ 30 phút giúp mình được không|171|focus.start|0.9595
+|đồng hồ còn chạy kh ta|92|focus.report|0.7549
+|tra giúp mình đồng hồ còn chạy không|141|focus.report|0.4844
+troi|bồ ơi làm thẻ học arigato là cảm ơn đi nghen|182|card.add|0.9279
+|review đi|33|card.review|0.8551
+|ở trọ ồn ào quá khó tập trung, cho tôi ôn bài, hình như vậy|232|card.review|0.9422
+|ờ muốn nhớ mãi ngày này ừm thi rớt nên hơi buồn|192|journal.add|0.7020
+|sắp thi cuối kỳ rồi mà chữ nghĩa chưa vô đầu, thôi thì nhật ký tối nay, mất ngủ cả đêm, có gì nói sau|386|journal.add|0.8127
+|này bạn bạn xem hồi đó mình viết gì tuần trước được thì tốt quá|247|journal.show|0.8312
+tien|thôi bạn cứ lưu km xe 5200 cho mình|138|car.km|0.8397
+|cho mình báo mới thay má phanh ở 31.000 km|154|car.service|0.9943
+|chèn ơi khi nào phải biểu dưỡng xe dậy|155|car.query|0.9924
+|nói cho lẹ, bao giờ hết hạn đăng kiểm, để mình còn tính|217|car.query|0.7953
+|xe mình mua cũng được mấy năm rồi, lưu hạn đăng kiểm 2/9, đỡ phải mở máy ra xem|305|car.inspect|0.8120
+|chủ nhà mình tính kỹ từng đồng, thôi thì giá điện 3k5, giá nước 100k, hiểu ý mình chứ|287|rent.set|0.8891
+|mình mới chuyển trọ hồi đầu tháng, giờ nhập chỉ số điện 2045, cho đỡ lo|268|rent.meter|0.9145
+|sáng nay ra ngó cái công tơ, có 3 người ở, chia tiền giúp, chắc thế|262|rent.split|0.9178
+|thằng bạn cùng phòng hỏi hoài, tiền nước phòng năm ngoái bao nhiêu, để còn sắp xếp|300|rent.query|0.8496
+|lần trước không phân rõ nên ai cũng tưởng người khác làm, giờ giao cho bố cắt tóc 7h sáng thứ 7 với|385|team.assign|0.9657
+|sếp hỏi mà mình không biết trả lời sao, còn việc nào chưa ai nhận vậy|275|team.progress|0.8814
+lich|nhóm mình đông người nên việc gì cũng lộn xộn, phần mình hoàn thành rồi, rồi tính tiếp|308|team.done|0.9598
+|deadline tới nơi rồi mà không ai nhận, nên mọi người bỏ phiếu họp thứ 6 hay thứ 7, gấp lắm|337|poll.create|0.7662
+|7h là chân ái|51|poll.vote|0.4242
+|họp cả tiếng đồng hồ mới thống nhất được, cái nào thắng, nói vậy có hiểu không|292|poll.close|0.8121
+|sắp tới sự kiện rồi mà còn ngổn ngang, quỹ họp lớp mỗi người 400k nhé|259|fund.create|0.9011
+|cả lớp mười mấy đứa mỗi đứa một ý, giờ thằng Tí nộp quỹ rồi, chắc vậy|262|fund.paid|0.8332
+|sắp phải đặt chỗ mà chưa biết đủ chưa, giờ quỹ đã chi những gì nhỉ|249|fund.query|0.8387
+|đọc link https://dantri.com.vn/suc-khoe.htm gòi nói lại nha|225|link.digest|0.9969
+|ờ, khi nào tiện thì cho tôi ý chính của https://vnexpress.net/bai-viet-moi, cho chắc|306|link.digest|0.9984
+|nói thiệt soạn tin chia buồn bot ơi|140|draft.new|0.9334
+|viết schedule sự hơn|76|draft.edit|0.9829
+no|nối lịch vs đt|59|calendar.feed|0.9291
+troi|cài app lên phone|68|web.install|0.9991
+|hey bot remind tôi bằng giọng nói|127|voice.set|0.9976
+cho|ê 12 giờ rưỡi trưa gửi bản tin mỗi sáng giùm mình|199|briefing.set|0.9998
+|nghe tui nói nì sáng mô cũng gửi tui thời tiết luôn hí|208|briefing.set|0.9806
+|vào phần settings|62|settings.show|0.9236
+no|vui lòng đổi cách xưng hô giúp tôi|137|settings.show|0.5432
+|bn làm đc những gì|75|bot.about|0.8715
+|cho mình biết có thể nhờ bạn những việc gì với|187|bot.about|0.8752
+cho|alo ch bik dùng, bày mk v|103|bot.how|0.7934
+|lâu quá không mở ra, hướng dẫn tôi cách dùng, nói vậy có hiểu không|247|bot.how|0.9117
+khoe|bạn giỏi quá|48|bot.hello|0.7866
+|này, dạo này đầu óc để đâu ấy, cảm ơn nhiều đó nha|181|bot.hello|0.7893
+|à ừm à ờ bot dở quá bot ơi|108|bot.wrong|0.8130
+|thế này nhé, ơ mình nói gì mà bạn làm cái gì thế, cho đỡ lo|230|bot.wrong|0.7273
+|à mà ngưng|41|bot.stop|0.8142
+khoe|chắc phải để sau, không là chết|121|bot.stop|0.8902
+|thiệt tình chuẩn hen|76|bot.yes|0.8238
+|ê bot, còn chờ gì nữa|86|list.show|0.2068
+|nghe tui nói nì có chức năng mô mới|143|guide.new|0.9822
+tien|à cái vừa rồi, hoàn tác giúp|113|undo.last|0.9868
+|nì undo nghe|47|undo.last|0.4788
+|xiền vs lịch của hợp đồng đâu|118|find.all|0.4534
+|hộ mình tìm khắp nơi xem hợp đồng cái|151|find.all|0.8470
+no|vụ thằng Tí kia, mình đã mừng cái đó bao nhiêu nhỉ|199|gift.give|0.9380
+|giúp mình ghi tiền mừng dì Tư 1tr1 với|154|gift.give|0.8042
+|thì mở phong bì thấy em gái bỏ sáu trăm ngàn|182|gift.receive|0.5134
+cho|lì xì nhân viên 1tr1 ghi nhé|113|gift.lucky|0.9979
+|hồi sáng vội quá quên nói với bạn, bỏ bao lì xì 100.000 cho chị Mai, chứ mình hay quên|305|gift.lucky|0.9348
+|ôi chao TCB TK 1903123456 +900,000 VND hí|108|bank.alert|0.9981
+tien|tăng lên 7tr5 đi|65|budget.set|0.9506
+troi|bao nhiêu độ|48|weather.temp|0.9511
+bot|nghe hơi cứng|51|draft.edit|0.8535
+nhom|giờ quỹ có bao nhiêu|82|fund.query|0.9615
+hoc|thêm mười từ nữa|65|card.review|0.9037
+hoc|mấy giờ tan bạn ơi|75|slot.query|0.7356
+cho|giờ có những gì rồi|78|list.show|0.7952
+ghichu|phương án đầu đó nha|82|pick.nth|0.9709
+khoe|nói nhỏ chứ vừa uống xong, rồi tính tiếp|154|med.taken|0.9222
+tien|ừm, hỏi hơi ngớ ngẩn nhưng mà có tăng không|163|report.compare|0.3525
+tien|không biết nói sao nhưng mà giờ còn bao nhiêu nhỉ|189|budget.query|0.5953
+lich|báo với bạn là 2 giờ chiều thôi|128|remind.move|0.6366
+ghichu|à quên, còn size giày của con thì sao|143|note.find|0.8131
+lich|úi, không phải cái đó, cái kế bên nhé|137|pick.nth|0.6881
+ghichu|hình như chính nó, chứ mình hay quên|128|bot.yes|0.2896
+nhom|thiệt tình 7h đi á|73|income.add|0.2337
+tien|sẵn cộng cả tháng rồi vào thì bao nhiêu hả bot|187|report.total|0.9393
+lich|nè để 15 phút nữa đi luôn nghen|127|remind.move|0.5034
+troi|bồ ơi còn gì nữa hổng dậy|107|news.query|0.3649
+tien|nói thiệt còn tuần rồi thì răng|116|report.total|0.7364
+cho|bot ơi thôi để sau nì|89|bot.stop|0.9860
+xe|răng mà tới hạn chưa rứa hỉ|112|car.query|0.7644
+bot|hắn là nghe hơi cứng nờ|96|draft.edit|0.7250
+cho|mua rùi kk|42|list.check|0.7909
+lich|trễ wá 3 giờ chiều đi pls|107|remind.move|0.9252
+no|ngược lại thì sao ai nợ mk v|120|debt.query|0.9755
+hoc|ê bỏ tiết đầu pls|73|slot.skip|0.7904
+hoc|à thầy báo nghỉ rồi ạ|88|slot.skip|0.9554
+ghichu|ừm cái ừm mà mình vừa nói ấy|116|pick.nth|0.7638
+no|bot ơi thì là tạo mã qr gửi nó đi|146|qr.create|0.9948
+|hồi đó lương có 750 nghìn mà vẫn sống khỏe|163|none|0.9768
+|test|14|none|0.8747
+|mình lấy chồng được ba năm rồi|121|none|0.7245
+|thử xem|27|none|0.8766
+|tìm lại chính mình|67|none|0.7320
+|này bot ơi, chắc thế|78|none|0.7347
+|chả là ai mà chẳng có lúc quên, hiểu ý mình chứ|189|none|0.7298
+|ủa phải chi thằng Tí trả tui 140.000|125|debt.repaid|0.2778
+|alo tắt hết đèn trog nhà|98|none|0.9004
+|bot ơi ờ thì viết bài văn tả con gà|150|none|0.9074
+ghichu|Chúng ta hết giấy vệ sinh rồi.|119|none|0.8286
+|Tôi vừa nói chuyện với ông ta.|116|none|0.9952
+khoe|Tôi phải giấu cái túi này.|101|none|0.8113
+khoe|Tom thích tiếng Pháp.|77|none|0.9997
+|Đó là lần cuối cùng Tom nhìn thấy Mary.|153|none|0.9973
+lich|Tôi đau cẳng chân phải.|88|none|0.9560
+|Tom nghe thấy có tiếng nói.|104|none|0.9978
+|Tôi không thích cái này.|90|none|0.9959
+|Tom từng là một huấn luyện viên kiệt xuất.|163|none|0.9956
+|Tôi đã làm điều đó vì cô ấy.|117|none|0.9952
+|Tom thích VTuber.|59|none|0.9999
+no|Anh ấy lắm chuyện quá.|84|none|0.9972
+|Cô ấy làm ra những video tuyệt vời.|138|none|0.9826
+|Tôi hơi mệt.|43|none|0.9792
+|Cô ấy thích trang điểm đến trường.|128|none|0.9999
+|Em trai tôi hay thức khuya.|104|none|0.9518
+|Tôi nói tiếng Đức.|66|none|0.9939
+|Họ nhìn nhận anh ta như người lãnh đạo.|150|none|0.9962
+|Tom đã đến đó để nói chuyện với Mary.|145|none|0.9978
+troi|Tôi có thể yêu.|59|none|0.9829

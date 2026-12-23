@@ -793,3 +793,31 @@ giờ mình cần yên tĩnh {phut}
 !kể mình nghe tin trong ngày
 ?ngoài kia có gì hot
 ?tình hình {tinve} ra sao
+@debt.lend
+=mình có [đưa|cho] {nguoi} [vay|mượn] {tien}
+=mình [đưa|gửi|chuyển] cho {nguoi} [vay|mượn] tạm {tien}
+=mình đưa tiền cho {nguoi} mượn, {tien}
+={nguoi} được mình cho vay {tien}
+=mình ứng giúp {nguoi} {tien}, chưa thấy trả
+=mình đang cho {nguoi} mượn {tien}
+~vong
+{nguoi} cần tiền gấp nên mình đưa {tien}
+hôm qua có đưa cho {nguoi} mượn đỡ {tien}
+@debt.owe
+=mình được {nguoi} cho [vay|mượn] {tien}
+={nguoi} có [đưa|cho] mình [vay|mượn] {tien}
+={nguoi} [đưa|gửi|chuyển] cho mình [vay|mượn] tạm {tien}
+={nguoi} đưa tiền cho mình mượn, {tien}
+={nguoi} ứng giúp mình {tien}, chưa trả lại
+~vong
+mình cần tiền gấp nên {nguoi} đưa {tien}
+hôm qua {nguoi} có đưa cho mình mượn đỡ {tien}
+@list.add
+!mua {mon}
+!đi mua {mon}
+!mua {mon1} cho [bé|con|mẹ|cả nhà]
+!mua giùm {mon}
+!còn phải mua {mon}
+!tiện đường mua {mon}
+!nhắn vợ mua {mon}
+!ghé chợ mua {mon}

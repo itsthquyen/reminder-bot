@@ -132,7 +132,7 @@ function make(cores, style, want, rng, context = () => '') {
             if (!claim(core, shape, from?.intent ?? '')) continue
             const filled = slots.fill(shape, style, core.intent, rng, from)
             if (!filled || !from && oldTexts.has(symbols(filled.text))) { release(core, shape, from?.intent ?? ''); continue }
-            rows.push({intent: core.intent, style, role: wrapper.role(style, core, rng), text: filled.text, fields: filled.fields, before: filled.before, from: from?.intent, core, shape})
+            rows.push({intent: core.intent, style, role: wrapper.role(style, core, rng), text: filled.text, marked: filled.marked, fields: filled.fields, before: filled.before, from: from?.intent, core, shape})
         }
         dry = rows.length === before ? dry + 1 : 0
     }
@@ -205,12 +205,15 @@ const written = new Set(all.filter(r => r.style !== 'câu thật').map(r => r.co
 console.log(`${all.length} dòng, ${taken.size} khuôn câu khác nhau, từ ${written.size} câu gốc tự viết (${cores.size} khi thay từ) và ${all.filter(r => r.style === 'câu thật').length} câu thật`)
 console.log(tally(r => r.style))
 if (problems.length) { console.error(`\n${problems.length} lỗi:\n- ${[...new Set(problems)].slice(0, 60).join('\n- ')}`); process.exit(1) }
-if (!process.argv.includes('--mau')) {
+const marks = process.argv.indexOf('--danh-dau')
+// Bản có đánh dấu chi tiết, chỉ dùng lúc dạy nên không lưu vào kho
+if (marks > 0) fs.writeFileSync(process.argv[marks + 1], all.map(r => `${r.intent}\t${r.marked ?? r.text}`).join('\n'))
+else if (!process.argv.includes('--mau')) {
     fs.rmSync(OUT, {recursive: true, force: true})
     fs.mkdirSync(OUT, {recursive: true})
     let number = 0
     for (const [name, rows] of Object.entries(parts)) {
-        const lines = rows.map(r => [`T-${String(++number).padStart(5, '0')}`, r.intent, r.style, r.role, show(r), Object.entries(r.fields).map(f => f.join('=')).join('; ')].join('|'))
+        const lines = rows.map(r => [`T-${String(++number).padStart(5, '0')}`, r.intent, r.style, r.role, show(r), [...(r.from ? [['sau', r.from]] : []), ...Object.entries(r.fields)].map(f => f.join('=')).join('; ')].join('|'))
         fs.writeFileSync(path.join(OUT, `${name}.psv`), `# mã|ý|kiểu nói|vai|câu|thứ phải đọc ra\n${lines.join('\n')}\n`)
         console.log(`${name}.psv: ${rows.length} dòng`)
     }

@@ -3,6 +3,32 @@
 > Lập ngày 23/12/2026, nối tiếp [kế hoạch train 18](18-KE-HOACH-TRAIN-30-TINH-NANG.md) và [kế hoạch tính năng 19](19-KE-HOACH-TINH-NANG-DOT-2.md).
 > Mọi con số ở mục 2 và 3 đều đo trong ngày, trên cùng mã nguồn với bản đang chạy ở VPS.
 
+## 0. Đã làm tới đâu (23/12/2026)
+
+**Đủ 30.000 dòng mới, bot đã học, đang nằm trên máy này. Chưa đưa lên VPS.**
+
+| Thước đo | Trước | Sau | Mục tiêu |
+|---|---:|---:|---:|
+| Câu thật, phần thử 1 (1.047 câu): hiểu ngay hoặc hỏi lại trúng ý | 56% | 78% | 85% |
+| Câu thật, phần thử 2 (760 câu), chưa từng đọc câu sai | 52% | 75% | 85% |
+| Như hai dòng trên, tính cả khi đưa lựa chọn | 56% · 52% | 83% · 80% | 95% |
+| Cùng ý nói theo 12 kiểu | 69% | 87% | 90% |
+| Ghi nhầm trên 5.007 câu thật | 36 | 28 | dưới 5 |
+
+Chưa chạm mục tiêu nào, nhưng số câu bị hụt giảm từ gần một nửa xuống khoảng 1 trên 6. Dòng "lựa chọn" chỉ đếm là bot có đưa lựa chọn, chưa kiểm từng lựa chọn có đúng ý không. Bot hỏi thừa ở 3,6% số câu không liên quan tới nó.
+
+**Khác với kế hoạch bên dưới**
+
+- **4.319 câu gốc tự viết, không phải 10.000.** Mỗi câu dùng tối đa 8 lần, mỗi lần một cách nói khác. Vẫn đủ 30.000 khuôn câu không trùng nhau.
+- **Cứ thêm dòng kiểu này thì không còn lợi.** Học 15.000 hay 30.000 dòng cho điểm ngang nhau. Muốn giỏi hơn nữa phải có câu của người thật, vì vậy đề 21 đáng làm hơn là viết thêm.
+- **Điểm trên câu thật tăng chủ yếu nhờ 8.118 câu thật đã có sẵn.** 30.000 dòng mới giúp phần kiểu nói (83 lên 107 trên 120 khi chấm riêng bộ đoán) và những ý mà câu thật không có, như nợ, đồ đạc, thuốc.
+- **Độ chắc từ 0,9 mới đúng khoảng 96–97%,** nên bot chỉ trả lời thẳng câu hỏi, xem từ mức đó. Có ghi thì luôn hỏi lại.
+- **Thêm một bộ nhặt chi tiết** cũng học từ 30.000 dòng, để biến câu vòng vo thành câu lệnh chuẩn: "hôm nay mình có đưa cho Tâm vay tạm 300k" thành "Tâm nợ mình 300.000 đ".
+
+**Chưa làm:** bảng 1.500 từ vùng miền (mới có 10 nhóm từ chỉ thời gian), nhớ lựa chọn của bạn để học tiếp, chấm bằng [đề 120 tình huống](21-DE-THI-120-TINH-HUONG.md), đưa lên VPS.
+
+**Tắt nhanh khi cần:** đặt `PHRASE_GUESS_ENABLED=false` rồi khởi động lại, bot quay về hiểu theo quy tắc. **Train lại:** trong thư mục `reminder-bot`, chạy `node scripts/phrase-corpus/build.mjs` rồi `node scripts/intent-model/train.mjs`, mất khoảng 2 phút.
+
 ## 1. Trả lời thẳng
 
 **Nói kiểu nào cũng hiểu đúng 100% thì không ai làm được**, kể cả AI lớn. Nhắn "cái kia đi" mà trước đó chưa nói gì thì người thật cũng phải hỏi lại.

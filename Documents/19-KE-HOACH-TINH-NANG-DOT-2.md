@@ -26,6 +26,8 @@
 
 Tìm được khi hỏi thử để lập kế hoạch này. Bốn dòng đầu là ghi sai tiền.
 
+> **Tình trạng 23/12:** dòng 1 đến 5 và dòng 7 đã sửa, có test, đang nằm trên máy này. **Bản trên VPS vẫn còn lỗi** cho tới khi cập nhật. Dòng 6, 8, 9, 10 chưa làm.
+
 | # | Bạn nhắn, hoặc chỗ hỏng | Bot đang làm | Phải làm |
 |---:|---|---|---|
 | 1 | TK 0123 GD: -50,000VND … SD 1,200,000VND ND: TT CA PHE | Ghi chi **1.200.000 đ**, là số dư | Đọc đúng 50.000 đ, hỏi rồi mới ghi |

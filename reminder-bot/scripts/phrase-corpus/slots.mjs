@@ -19,6 +19,14 @@ const DIALECT = {
 }
 const DIALECT_CHANCE = {[SOUTH]: .7, [CENTRAL]: .85, [SHORT]: .8, [ENGLISH]: .4}
 
+/** Chi tiết phải nhặt ra khỏi câu, đánh dấu bằng ký tự riêng để dạy bộ nhặt chi tiết. */
+export const PARTS_OF_SPEECH = ['WHAT', 'WHO', 'WHEN', 'WHERE', 'MONEY', 'AMOUNT']
+const KIND = {nguoi: 'WHO', khi: 'WHEN', ngay: 'WHEN', ky: 'WHEN', tuan: 'WHEN', gio: 'WHEN', lap: 'WHEN', ngaythang: 'WHEN', ngaycu: 'WHEN', buoi: 'WHEN', hocthu: 'WHEN', buoithuoc: 'WHEN', cho: 'WHERE', noi: 'WHERE', nuoc: 'WHERE', tien: 'MONEY', tiennh: 'MONEY', giadien: 'MONEY', gianuoc: 'MONEY',
+    truoc: 'AMOUNT', phut: 'AMOUNT', kg: 'AMOUNT', ha: 'AMOUNT', km: 'AMOUNT', coc: 'AMOUNT', lieu: 'AMOUNT', stk: 'AMOUNT', sodien: 'AMOUNT', sonuoc: 'AMOUNT', sotinh: 'AMOUNT', nhietdo: 'AMOUNT', ca: 'AMOUNT'}
+const FIRST_MARK = 0xE001, CLOSE = '\uE000'
+const mark = name => String.fromCharCode(FIRST_MARK + PARTS_OF_SPEECH.indexOf(KIND[name] ?? 'WHAT'))
+const unmark = s => s.replace(/[\uE000-\uE00F]/g, '')
+
 export class Slots {
     constructor(lines, problems) {
         this.problems = problems
@@ -36,13 +44,13 @@ export class Slots {
             if (!chosen.has(key)) chosen.set(key, this.choose(name, index, voice, intent, rng, chosen))
             const value = chosen.get(key)
             if (keep) fields[key] = value.value
-            return value.show
+            return value.show && mark(name) + value.show + CLOSE
         })
         const before = from ? tidy(put(from.shape, 'chuẩn', false)) : undefined
         chosen.clear()
         let text = tidy(put(shape, style, true))
         if (style === VOICE) text = spoken(text)
-        return {text, fields, before}
+        return {text: tidy(unmark(text)), marked: text, fields, before: before && unmark(before)}
     }
 
     choose(name, index, style, intent, rng, chosen) {

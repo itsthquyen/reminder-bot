@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.account.service.AccountGuardService;
-import vn.botnhacviec.aihelp.service.HardPhraseService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -28,6 +27,7 @@ import vn.botnhacviec.conversation.service.GroupFeatureReplyService;
 import vn.botnhacviec.conversation.service.IncomingFileService;
 import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ItemEditService;
+import vn.botnhacviec.conversation.service.LearnedPhraseService;
 import vn.botnhacviec.conversation.service.MediaDraftService;
 import vn.botnhacviec.conversation.service.MessageSendingService;
 import vn.botnhacviec.conversation.service.PhotoRecallService;
@@ -57,6 +57,7 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
 import vn.botnhacviec.language.utils.NoteLanguage;
+import vn.botnhacviec.language.utils.RegionalTime;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.note.service.AssistantService;
@@ -75,7 +76,6 @@ public class ConversationServiceImpl implements ConversationService {
 
     private static final Logger log = LoggerFactory.getLogger(ConversationServiceImpl.class);
     private static final int MAX_INPUT = 4000;
-
     private final ChannelRegistry channels;
     private final AssistantService assistant;
     private final ItemEditService edits;
@@ -98,7 +98,7 @@ public class ConversationServiceImpl implements ConversationService {
     private final VoiceReplyService voiceReplies;
     private final TalkResetService talkReset;
     private final PhotoRecallService photoRecall;
-    private final HardPhraseService hardPhrases;
+    private final LearnedPhraseService learned;
     private final GroupFeatureReplyService groupFeatures;
     private final SharedPhraseService shared;
     private final FeatureContextService featureContexts;
@@ -112,7 +112,6 @@ public class ConversationServiceImpl implements ConversationService {
     private final MessageSendingService sender;
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
-
     private final ChatCommandService chatCommandService;
     private final ReminderCommandService reminderCommandService;
 
@@ -122,7 +121,7 @@ public class ConversationServiceImpl implements ConversationService {
                                ExpenseConversationService spending, FinanceFocusService financeFocusService, ReminderDraftService plans,
                                AccountGuardService guard,
                                DailyInfoService dailyInfo,
-                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, TeachingButtonService teachingButtons, VoiceReplyService voiceReplies, TalkResetService talkReset, PhotoRecallService photoRecall, HardPhraseService hardPhrases, GroupFeatureReplyService groupFeatures, FeatureContextService featureContexts, AssistantOutputService outputs, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
+                               EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, TeachingButtonService teachingButtons, VoiceReplyService voiceReplies, TalkResetService talkReset, PhotoRecallService photoRecall, LearnedPhraseService learned, GroupFeatureReplyService groupFeatures, FeatureContextService featureContexts, AssistantOutputService outputs, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
                                SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
                                FeatureRouterService features) {
         this.features = features;
@@ -137,7 +136,7 @@ public class ConversationServiceImpl implements ConversationService {
         this.voiceReplies = voiceReplies;
         this.talkReset = talkReset;
         this.photoRecall = photoRecall;
-        this.hardPhrases = hardPhrases;
+        this.learned = learned;
         this.groupFeatures = groupFeatures;
         this.shared = shared;
         this.featureContexts = featureContexts;
@@ -204,10 +203,8 @@ public class ConversationServiceImpl implements ConversationService {
             group.handle(msg, adapter);
             return;
         }
-
         UserContext ctx = users.resolve(msg);
         ChatReply reply = new ChatReply(sender, adapter, msg.externalChatId(), ctx.account().getId());
-
         if (msg.event() == IncomingMessage.Event.FOLLOW) {
             reply.send(ReplyBuilder.welcome(msg.displayName()));
             return;
@@ -222,7 +219,7 @@ public class ConversationServiceImpl implements ConversationService {
             return;
         }
         // Có máy gõ dấu tách rời khỏi chữ (NFD): ghép lại trước, nếu không các mẫu có dấu đều trượt
-        String text = msg.text() == null ? "" : TextNormalizer.nfc(msg.text()).strip();
+        String text = msg.text() == null ? "" : RegionalTime.standard(TextNormalizer.nfc(msg.text())).strip();
         if (text.isEmpty()) {
             shownItemMemoryService.clear(ctx.account().getId());
             reply.send(ReplyBuilder.text(ConversationMessages.BAN_GUI_TIN_NHAN_CHU));
@@ -233,7 +230,6 @@ public class ConversationServiceImpl implements ConversationService {
             reply.send(ReplyBuilder.text(ConversationMessages.TIN_NHAN_DAI_QUA_KY));
             return;
         }
-
         // Nền tảng không có nút (Zalo): trả lời "1", "2"… = bấm nút tương ứng
         Optional<String> choice = adapter.supportsButtons() ? Optional.empty()
                 : sender.resolveChoice(ctx.account().getId(), text);
@@ -274,8 +270,11 @@ public class ConversationServiceImpl implements ConversationService {
         talking.ifPresent(t -> featureContexts.open(ctx.account().getId(), t.kind(), t.step(), t.value()));
     }
 
-    private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text) {
-        var feature = choicePromptService.waiting(ctx.account().getId(), text) || msg.replyTo() != null ? Optional.<FeatureResult>empty() : features.route(ctx, text);
+    private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text) { understand(ctx, msg, reply, out, text, 0); }
+
+    private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text, int depth) {
+        boolean choosing = choicePromptService.waiting(ctx.account().getId(), text);
+        var feature = choosing || msg.replyTo() != null ? Optional.<FeatureResult>empty() : features.route(ctx, text);
         if (feature.isPresent()) {
             answerFeature(ctx, msg, reply, out, feature.get());
             return;
@@ -288,7 +287,8 @@ public class ConversationServiceImpl implements ConversationService {
         String said = plain.text() == null ? text : plain.text();
         var step = everyday.early(ctx, said, msg.replyTo() != null);
         if (step.reply() != null) reply.send(step.reply());
-        else route(ctx, msg, reply, out, step.text() == null ? said : step.text(), 0);
+        else if (choosing && step.text() != null && !step.text().equals(text)) understand(ctx, msg, reply, out, step.text(), depth);
+        else route(ctx, msg, reply, out, step.text() == null ? said : step.text(), depth);
     }
 
     /** Câu không bộ nào hiểu: thử lớp đời thường lần cuối trước khi trả lời "chưa hiểu". */
@@ -298,9 +298,11 @@ public class ConversationServiceImpl implements ConversationService {
         if (step.reply() != null) reply.send(step.reply());
         else if (step.text() != null) route(ctx, msg, reply, out, step.text(), depth + 1);
         else {
-            var guess = hardPhrases.lastTry(ctx, text);
-            guess.ifPresent(g -> answerFeature(ctx, msg, reply, out, g));
-            return guess.isPresent();
+            if (learned.hasNoTime(ctx, text) && assistant.answer(ctx.user(), text, out)) return true;
+            var guess = learned.lastTry(ctx, text).orElse(null);
+            if (guess != null && guess.command() != null) understand(ctx, msg, reply, out, guess.command(), depth + 1);
+            else if (guess != null) answerFeature(ctx, msg, reply, out, guess);
+            return guess != null;
         }
         return true;
     }
@@ -351,23 +353,22 @@ public class ConversationServiceImpl implements ConversationService {
             reply.send(ReplyBuilder.text(personal));
             return;
         }
-        String folded=ChatLanguage.fold(text);
         var daily = dailyInfo.reply(ctx.user().getId(), ctx.user().zone(), text);
         if (daily.isPresent()) {
             conversationMemoryService.touchedDaily(chatAccount, text, daily.get());
             reply.send(ReplyBuilder.text(daily.get()));
             return;
         }
-        if(ConversationPatterns.XOA_RUT_LAI_THU.matcher(folded).matches()) {
+        if(ConversationPatterns.XOA_RUT_LAI_THU.matcher(intent).matches()) {
             reply.send(ReplyBuilder.text(shared.withdraw(ctx.user().getId())));
             return;
         }
-        if(folded.equals("quen ngu canh")) {
+        if(intent.equals("quen ngu canh")) {
             talkReset.forget(ctx);
             reply.send(ReplyBuilder.text(ConversationMessages.DA_QUEN_NGU_CANH_TAM));
             return;
         }
-        if (photoRecall.byOrder(ctx, folded, out, reply)) return;
+        if (photoRecall.byOrder(ctx, intent, out, reply)) return;
         if(!channels.get(msg.channel()).orElseThrow().supportsButtons() && !ConversationPatterns.ROUTE_PATTERN.matcher(text).matches()) sender.clearChoices(ctx.account().getId());
         var training = coach.control(ctx.user(), ctx.account().getId(), text);
         if (training.isPresent()) {
@@ -419,9 +420,7 @@ public class ConversationServiceImpl implements ConversationService {
             chatCommandService.handleCommand(ctx, text, reply, msg, out);
             return;
         }
-        if (ctx.isNew()) {
-            reply.send(ReplyBuilder.welcome(msg.displayName()));
-        }
+        if (ctx.isNew()) reply.send(ReplyBuilder.welcome(msg.displayName()));
         text = coach.expand(ctx.user().getId(), text).orElse(text);
         if (text.length() > MAX_INPUT) {
             reply.send(ReplyBuilder.text(ConversationMessages.CAU_SAU_KHI_AP_DUNG));
@@ -431,13 +430,14 @@ public class ConversationServiceImpl implements ConversationService {
         // A time-first request can contain a complete financial phrase including a name and amount.
         if (ChatInputParser.notePrefix(text).isEmpty() && ChatIntent.detect(text)==ChatIntent.REMIND) {
             spending.clear(ctx.account().getId());
-            reminderCommandService.createReminder(ctx,text,reply,linkedDebt.orElse(null));
+            if (linkedDebt.isPresent() || !learned.doubtsReminder(text) || !understoodLate(ctx, msg, reply, out, text, depth)) reminderCommandService.createReminder(ctx,text,reply,linkedDebt.orElse(null));
             return;
         }
         var expense = spending.handle(ctx.user(), ctx.account().getId(), text, msg,null);
         if (expense.isPresent()) {
+            if (learned.betterThan(expense.get().text(), text) && understoodLate(ctx, msg, reply, out, text, depth)) return;
             conversationMemoryService.touchedMoney(chatAccount,expense.get().text(),text,reminderCommandService.today(ctx.user()));
-                if(reply.send(choicePromptService.choices(ctx.user().getId(),chatAccount,text,expense.get()))) spending.delivered(ctx.account().getId(),msg.messageId());
+            if(reply.send(choicePromptService.choices(ctx.user().getId(),chatAccount,text,expense.get()))) spending.delivered(ctx.account().getId(),msg.messageId());
             return;
         }
         Optional<String> note = ChatInputParser.notePrefix(text);
@@ -448,12 +448,12 @@ public class ConversationServiceImpl implements ConversationService {
         } else {
             AppUser user = ctx.user();
             switch (ChatIntent.detect(text)) {
-                case SAVE -> reply.send(assistant.saveText(user, text, out));
+                case SAVE -> { if (!learned.doubtsNote(text)) reply.send(assistant.saveText(user, text, out)); else if (!understoodLate(ctx, msg, reply, out, text, depth)) reply.send(choicePromptService.unsure(chatAccount, text, false, ReplyBuilder.noTime())); }
                 case NOTES -> assistant.list(user, out, 0);
                 case SCHEDULE -> reminderCommandService.listReminders(user, out, 0);
-                case IGNORE -> reply.send(ReplyBuilder.text(ConversationMessages.MINH_KHONG_TAO_HAY_THAY));
+                case IGNORE -> { if (!understoodLate(ctx, msg, reply, out, text, depth)) reply.send(ReplyBuilder.text(ConversationMessages.MINH_KHONG_TAO_HAY_THAY)); }
                 case ASK -> {
-                    if (!reminderCommandService.answerSchedule(ctx, text, reply) && !assistant.answer(user, text, out)
+                    if (!(learned.doubtsAgenda(text) && understoodLate(ctx, msg, reply, out, text, depth)) && !reminderCommandService.answerSchedule(ctx, text, reply) && !assistant.answer(user, text, out)
                             && !understoodLate(ctx, msg, reply, out, text, depth)) {
                         feedback.record(user.getId(),reminderCommandService.today(user),FeedbackReason.UNCLEAR);
                         reply.send(coach.offer(user.getId(), ctx.account().getId(), text, choicePromptService.unsure(ctx.account().getId(), text, true,
@@ -466,7 +466,7 @@ public class ConversationServiceImpl implements ConversationService {
                     if (understoodLate(ctx, msg, reply, out, text, depth)) return;
                     if (parsed.ok() || parsed.error() == ParseResult.Error.PAST) {
                         reply.send(choicePromptService.propose(ctx, text, parsed));
-                    } else if (!assistant.answer(user, text, out)) {
+                    } else if (depth == 0 || !assistant.answer(user, text, out)) {
                         feedback.record(user.getId(),reminderCommandService.today(user),FeedbackReason.UNCLEAR);
                         reply.send(coach.offer(user.getId(), ctx.account().getId(), text, choicePromptService.unsure(ctx.account().getId(), text, false, ReplyBuilder.noTime())));
                     }

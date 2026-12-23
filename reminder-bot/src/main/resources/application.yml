@@ -65,6 +65,10 @@ app:
   features:
     disabled: ${FEATURES_DISABLED:}
 
+  # Bộ đoán ý cho câu nói vòng vo, học sẵn từ 30.000 câu. Tắt thì bot chỉ hiểu theo quy tắc như trước.
+  phrase-guess:
+    enabled: ${PHRASE_GUESS_ENABLED:true}
+
   # Giá vàng cần khóa miễn phí của VNAppMob; để trống thì bot chỉ trả lời tỷ giá.
   prices:
     gold-key: ${GOLD_PRICE_KEY:}

@@ -21,6 +21,7 @@ import vn.botnhacviec.medicine.service.MedicineService;
 import vn.botnhacviec.medicine.utils.DoseTimes;
 import vn.botnhacviec.medicine.utils.MedicineView;
 import vn.botnhacviec.nag.service.NagService;
+import vn.botnhacviec.phraseguess.service.IntentGuesserService;
 
 import java.math.BigDecimal;
 import java.time.LocalTime;
@@ -40,8 +41,10 @@ public class MedicineHandlerImpl implements FeatureHandler {
     private final MedicineReportReader reports;
     private final NagService nags;
     private final FeatureContextService contexts;
+    private final IntentGuesserService guesser;
 
-    public MedicineHandlerImpl(MedicineService medicines, MedicineReportReader reports, NagService nags, FeatureContextService contexts) {
+    public MedicineHandlerImpl(MedicineService medicines, MedicineReportReader reports, NagService nags, FeatureContextService contexts, IntentGuesserService guesser) {
+        this.guesser = guesser;
         this.medicines = medicines;
         this.reports = reports;
         this.nags = nags;
@@ -83,7 +86,8 @@ public class MedicineHandlerImpl implements FeatureHandler {
         var found = NAME.matcher(said);
         var spans = new ArrayList<int[]>();
         while (found.find()) spans.add(new int[]{found.start(), found.end()});
-        if (spans.isEmpty()) return Optional.empty();
+        // “hộ chiếu chuyển sang két sắt” có chữ “sắt”, “chiều”, “sáng” khi bỏ dấu, nhưng không phải thuốc
+        if (spans.isEmpty() || guesser.contradicts(message.text(), MedicineConstants.CLOSE_INTENTS)) return Optional.empty();
         var perDay = DAILY.matcher(said);
         boolean daily = perDay.find();
         boolean adding = ADD.matcher(said).matches();
