@@ -48,6 +48,7 @@ public enum MoneyIntent {
         String keywords = ChatLanguage.fold(ChatLanguage.maskProducts(intentText));
         // “Nhổ” and “sửa” here describe a service, not a reminder or an edit.
         keywords = MoneyIntentPatterns.SOUR_FOOD.matcher(ExpenseCategory.intentWords(keywords)).replaceAll("$1");
+        keywords = MoneyIntentPatterns.SMALL_ONES.matcher(keywords).replaceAll("$1");
         if (PLAN.matcher(keywords).find() || OTHER_DATA.matcher(keywords.replace("tra sua","tra milk")).find() || ChatLanguage.password(text)
                 || MoneyIntentPatterns.DETECT_PATTERN.matcher(f).matches()) return OTHER;
         if (!money(f) && !explicit && !(active && f.matches("\\d+"))) return OTHER;
@@ -79,6 +80,9 @@ public enum MoneyIntent {
         }
         if (f.startsWith("+")) return INCOME;
         if (f.startsWith("-")) return EXPENSE;
+        if (MoneyIntentPatterns.GIFT_EACH.matcher(f).matches()) return SKIP;
+        if (MoneyIntentPatterns.GIFT_TO_ME.matcher(f).matches()) return INCOME;
+        if (MoneyIntentPatterns.GIFT_FROM_ME.matcher(f).matches()) return EXPENSE;
         if (words("vay|muon tien|cho muon|chuyen khoan noi bo|rut tien").matcher(ChatLanguage.fold(ChatLanguage.maskProducts(text))).find()) return AMBIGUOUS;
         var expense = ExpenseCategory.find(f);
         if (expense != null && (MoneyIntentPatterns.NGAY_THANG_NAM_BUOI.matcher(f).matches()

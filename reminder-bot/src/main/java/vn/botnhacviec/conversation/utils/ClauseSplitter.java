@@ -21,7 +21,7 @@ public final class ClauseSplitter {
 
     public static List<String> split(String raw, LocalDateTime now, VietnameseTimeParser parser) {
         String text = TextNormalizer.nfc(raw).strip();
-        if (text.length() > 200 || text.contains("\n") || text.startsWith("/") || ClauseSplitterPatterns.HOC_DAY_BOT_BAN.matcher(ChatLanguage.fold(text)).matches()) return List.of(text);
+        if (text.length() > 200 || ClauseSplitterPatterns.BANK_NOTICE.matcher(ChatLanguage.fold(text)).matches() || text.contains("\n") || text.startsWith("/") || ClauseSplitterPatterns.HOC_DAY_BOT_BAN.matcher(ChatLanguage.fold(text)).matches()) return List.of(text);
         var cut = ClauseSplitterPatterns.CUT.matcher(text);
         while (cut.find()) {
             String a = text.substring(0, cut.start()).strip(), b = text.substring(cut.end()).strip();

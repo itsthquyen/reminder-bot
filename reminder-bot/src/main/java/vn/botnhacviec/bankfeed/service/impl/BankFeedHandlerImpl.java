@@ -8,6 +8,7 @@ import vn.botnhacviec.bankfeed.constants.FeedEventState;
 import vn.botnhacviec.bankfeed.domain.BankFeedConnection;
 import vn.botnhacviec.bankfeed.service.BankEventDialogue;
 import vn.botnhacviec.bankfeed.service.BankFeedService;
+import vn.botnhacviec.bankfeed.service.PastedAlertDialogue;
 import vn.botnhacviec.bankfeed.utils.BankFeedView;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.feature.constants.FeatureKind;
@@ -37,11 +38,13 @@ public class BankFeedHandlerImpl implements FeatureHandler {
 
     private final BankFeedService feed;
     private final BankEventDialogue eventTalk;
+    private final PastedAlertDialogue pasted;
     private final FeatureContextService contexts;
 
-    public BankFeedHandlerImpl(BankFeedService feed, BankEventDialogue eventTalk, FeatureContextService contexts) {
+    public BankFeedHandlerImpl(BankFeedService feed, BankEventDialogue eventTalk, PastedAlertDialogue pasted, FeatureContextService contexts) {
         this.feed = feed;
         this.eventTalk = eventTalk;
+        this.pasted = pasted;
         this.contexts = contexts;
     }
 
@@ -52,6 +55,7 @@ public class BankFeedHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
+        if (data.equals(BankFeedConstants.ALERT_YES) || data.equals(BankFeedConstants.ALERT_NO)) return pasted.press(message, data.equals(BankFeedConstants.ALERT_YES));
         var event = feed.event(message.userId(), Long.parseLong(data.substring(1))).filter(e -> e.getState() == FeedEventState.PENDING);
         return event.map(e -> data.startsWith(BankFeedView.SKIP) ? eventTalk.skip(message, e) : eventTalk.accept(message, e, feed.category(message.userId(), e)));
     }
@@ -59,6 +63,8 @@ public class BankFeedHandlerImpl implements FeatureHandler {
     @Override
     public Optional<FeatureResult> handle(FeatureMessage message) {
         String said = message.folded();
+        var alert = pasted.read(message);
+        if (alert.isPresent()) return alert;
         if (CONNECT.matcher(said).matches()) return Bank.in(said).map(b -> connect(message, b));
         if (feed.connections(message.userId()).isEmpty()) return Optional.empty();
         if (PENDING.matcher(said).matches()) return eventTalk.answer(message, new FeatureContext(kind(), BankFeedConstants.CONNECT_STEP, ""));
@@ -75,6 +81,7 @@ public class BankFeedHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
+        if (context.at(BankFeedConstants.ALERT_STEP)) return pasted.answer(message, context).or(() -> handle(message));
         if (context.at(BankFeedConstants.DISCONNECT_STEP)) {
             var answer = confirmDisconnect(message);
             if (answer.isPresent()) return answer;

@@ -8,6 +8,9 @@ public final class MoneyIntentPatterns {
     /** “cà chua”, “sữa chua” bỏ dấu thì lẫn với “chưa”. */
     public static final Pattern SOUR_FOOD = Pattern.compile("\\b(ca|sua|canh|me|nem|mang|dua|bun|lau) chua\\b");
 
+    /** “tụi nhỏ” bỏ dấu thì lẫn với “nhớ”. */
+    public static final Pattern SMALL_ONES = Pattern.compile("\\b(tui|dua|tre|be|con|chau|em) nho\\b");
+
     public static final Pattern CLOCK = Pattern.compile("\\b(?!(?<=goi |data |mang |nap )[345]g\\b)(\\d{1,2})(?:h|g|:| gio)(\\d{1,2})?\\b");
     public static final Pattern SIGNED = Pattern.compile("^[+-]\\s*(?=\\d)");
 
@@ -26,6 +29,16 @@ public final class MoneyIntentPatterns {
     public static final Pattern THU_BAN = Pattern.compile("^(?:thu|ban) \\d.*");
     public static final Pattern DUOC_CHO_CHUYEN_TANG = Pattern.compile(".*\\bduoc (?:\\S+ )?(?:cho|chuyen|tang|gui)\\b.*");
     public static final Pattern DUOC_NHAN_VE_CONG = Pattern.compile(".*\\b(?:duoc|nhan ve|cong ty tra) \\d.*");
+
+    private static final String GIFT = "(?:li xi|mung(?: cuoi| tuoi| tho| sinh nhat| tan gia| day thang| thoi noi)?|phung(?: vieng| dieu)?|vieng)";
+    /** “tụi nhỏ”, “em họ” không phải là mình. */
+    private static final String ME = "(?:(?:cho |vo chong |nha |dam cuoi |dam |con |be |con trai |con gai |thang cu |gia dinh )*(?:minh|toi|tui(?! (?:nho|no|kia|con|em|chau|ban|tre)\\b)|tao|to|em(?! (?:ho|gai|trai|ut)\\b))|vo chong em)";
+    /** “Lan mừng cưới mình”, “được bà lì xì”: người khác đưa cho mình. */
+    public static final Pattern GIFT_TO_ME = Pattern.compile(".+\\b" + GIFT + " " + ME + "\\b.*|.*\\bduoc (?:\\S+ ){0,3}?" + GIFT + "\\b.*|.*\\bnhan (?:duoc )?(?:tien |phong bi )?" + GIFT + "\\b.*");
+    /** “Lì xì cháu Bi”, “mừng tuổi bà”: mình đưa cho người khác. “Lì xì đầu năm 200k” thì chưa rõ ai đưa ai. */
+    public static final Pattern GIFT_FROM_ME = Pattern.compile("^(?:(?:minh|toi|tui|em|to|vua|moi|da|di|hom qua|hom kia|hom nay|sang nay|trua nay|chieu nay|toi nay|toi qua|nay)[, ]+)*(?:di )?" + GIFT + " (?!dau nam|tet|\\d|duoc|het).+");
+    /** “Lì xì 5 cháu mỗi đứa 50k”: số tiền là của một người, chưa phải tổng. */
+    public static final Pattern GIFT_EACH = Pattern.compile(".*\\b" + GIFT + "\\b.*\\bmoi (?:dua|nguoi|be|chau|em|nha|dam)\\b.*");
 
     // cleanLabel
     public static final Pattern HET_NHE_NHA_ROI = 

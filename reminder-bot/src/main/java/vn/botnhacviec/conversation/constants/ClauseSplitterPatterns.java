@@ -9,6 +9,8 @@ public final class ClauseSplitterPatterns {
     public static final Pattern MUSING = Pattern.compile("^khong (?:biet|nho|chac|hieu)\\b.*");
 
     public static final String F = "(?iuU)";
+    /** Tin báo của ngân hàng có nhiều dấu phẩy, chấm phẩy nhưng chỉ là một giao dịch. */
+    public static final Pattern BANK_NOTICE = Pattern.compile(".*\\b(?:tk|tai khoan)\\b[ :]*[\\dx*]{3,}.*\\b(?:vnd|gd|ps|sd|so du|nd)\\b.*");
     public static final Pattern CUT = Pattern.compile(F + ",\\s+(?:(?:và|còn|rồi|với|thì) )?|[.;]\\s+|\\s+(?:và|còn|với|rồi|thì)\\s+");
     public static final Pattern REMIND = Pattern.compile(F + "(?:^|.*\\s)(?:nhắc|nhac)(?=\\s).*");
     public static final Pattern CLOCK = Pattern.compile(F + "(?<![\\p{L}\\d])\\d{1,2}(?:[hg:]\\d{0,2}| giờ| rưỡi)(?![\\p{L}\\d])");

@@ -56,6 +56,8 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         String said = message.folded();
         // “k” có thể là nghìn đồng nên chỉ bỏ từ đệm, không mở viết tắt
         if (SHORT_ANSWER.matcher(said).matches() && ChatLanguage.fold(text).contains(said)) return PhraseStep.as(message.text());
+        if (SPLIT_SALARY.matcher(said).matches()) return PhraseStep.say(PlainQuestionMessages.SPLIT_SALARY);
+        if (GIFT_ASK.matcher(said).matches()) return PhraseStep.as(PlainQuestionMessages.GIFTS_COMMAND);
         if (WALLET_LEFT.matcher(said).matches()) return PhraseStep.as(PlainQuestionMessages.WALLETS_COMMAND);
         var cost = COST_ME.matcher(said);
         if (cost.matches()) return PhraseStep.as(PlainQuestionMessages.SPENT_COMMAND.formatted(message.original(cost, 1), message.original(cost, 2)));

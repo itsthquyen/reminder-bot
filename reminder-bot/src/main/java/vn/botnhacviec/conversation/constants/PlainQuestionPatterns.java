@@ -9,6 +9,10 @@ public final class PlainQuestionPatterns {
     public static final Pattern DEADLINE = Pattern.compile("^(?:han(?: chot| cuoi)?|deadline) (?:(nop|dong|gui|tra|lam|dang ky) )?(.+?) la (.+)$");
     /** “mã giảm giá SALE50 hết hạn thứ 2 tuần sau”. */
     public static final Pattern EXPIRES = Pattern.compile("^((?:ma|voucher|khuyen mai|uu dai|phieu|ve|the|goi)\\b.*?) (?:het han|dao han|den han)(?: vao| ngay)? (.+)$");
+    /** “chia lương 12tr: 50% thiết yếu, 30% cá nhân”: đang tính cách chia, không phải báo lương về. */
+    public static final Pattern SPLIT_SALARY = Pattern.compile("^(?:(?:giup |gium |ho )?(?:minh |toi )?)?(?:chia|phan bo|phan chia|tach) (?:tien )?(?:luong|thu nhap)\\b.*(?:\\d ?%|phan tram|\\bhu\\b|tiet kiem).*");
+    /** “Lan mừng cưới mình bao nhiêu”: hỏi tiền người khác mừng mình. */
+    public static final Pattern GIFT_ASK = Pattern.compile("^(?:hoi (?:cuoi|dam cuoi|tet)[, ]+(?:minh[, ]+)?)?(?:.+ )?(?:mung(?: cuoi| tuoi)?|li xi) (?:cho )?(?:vo chong |con |dam cuoi )?(?:minh|toi|tui|em) (?:het )?(?:bao nhieu|may tien)(?: tien)?$");
     public static final Pattern RENAME_LAST = Pattern.compile("^(?:doi|sua) (?:ten|noi dung|tieu de) (?:khoan|cai) (?:chi |thu )?(?:vua roi|vua ghi|nay|do) (?:thanh|la) (.+)$");
     public static final Pattern OWES_HOW_MUCH = Pattern.compile("^(\\p{L}+(?: \\p{L}+){0,3}) con no(?: minh| toi| tui)? bao nhieu(?: tien)?$");
     public static final Pattern NOT_A_PERSON = Pattern.compile("(?:toi|minh|tui|the|vay|gio|thang nay|tong|ai|con|no|ho|moi nguoi|tat ca|ca lop|nguoi ta|(?:anh|chi|ong|ba|co|ban|em) (?:ay|ta)|bon no)\\b.*");

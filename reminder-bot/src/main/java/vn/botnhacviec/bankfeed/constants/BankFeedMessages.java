@@ -4,6 +4,10 @@ public final class BankFeedMessages {
 
     public static final String EVENT_OUT = "🏦 %s vừa trừ %s\n%s\nGhi vào %s nhé?";
     public static final String EVENT_IN = "🏦 %s vừa nhận %s\n%s\nĐây là tiền gì? Ví dụ “tiền lương”, “nó trả nợ đó”, hoặc “bỏ qua”.";
+    public static final String ALERT = "🏦 Tin báo của ngân hàng: %s %s, ngày %s%s.\nGhi vào sổ thu chi nhé? Mình không lưu số dư trong tin.";
+    public static final String ALERT_CONTENT = ", nội dung “%s”";
+    public static final String ALERT_YES = "✅ Ghi khoản %s";
+    public static final String ALERT_LABEL = "giao dịch ngân hàng";
     public static final String UNKNOWN_CATEGORY = "nhóm nào";
     public static final String ACCEPT_BUTTON = "Ghi %s";
     public static final String ACCEPT_ANY_BUTTON = "Ghi thu";

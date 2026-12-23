@@ -25,6 +25,10 @@ public final class BankFeedConstants {
     public static final String DISCONNECT_STEP = "DISCONNECT";
     /** Vừa ghi xong một giao dịch. */
     public static final String WROTE_STEP = "WROTE";
+    /** Vừa đọc một tin báo người dùng dán vào, chờ đồng ý. */
+    public static final String ALERT_STEP = "ALERT";
+    public static final String ALERT_YES = "alert-yes";
+    public static final String ALERT_NO = "alert-no";
 
     private BankFeedConstants() {
     }

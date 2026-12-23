@@ -4,6 +4,8 @@ public final class PlainQuestionMessages {
 
     public static final String NO_DEBT_WITH = "Sổ nợ đang mở không có ai tên %s. Nhắn “sổ nợ” để xem tất cả.";
     public static final String SPENT_COMMAND = "chi %s %s";
+    public static final String SPLIT_SALARY = "Mình chưa ghi gì, vì bạn đang tính cách chia chứ chưa báo lương về. Mình chưa có phần chia lương vào từng hũ. Bạn có thể nhắn “lương về 12tr” để ghi lương, hoặc “đặt hạn mức ăn uống 3tr” để giữ mức chi từng nhóm.";
+    public static final String GIFTS_COMMAND = "tổng thu quà tặng";
     public static final String WALLETS_COMMAND = "danh sách ví";
 
     public static final String CANCEL_ALARM_COMMAND = "hủy lịch";

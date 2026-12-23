@@ -26,7 +26,7 @@ public enum IncomeSource {
     TIPS("Tiền tip", "tips?|tien bo|khach bo|tien boa|khach boa"),
     SUPPORT("Trợ cấp", "tro cap|phu cap|hoc bong"),
     REFUND("Hoàn tiền", "hoan tien|cashback"),
-    GIFT("Quà tặng", "qua tang|cho(?! (?:toi |minh )?(?:xem|biet|hoi))|tang|li xi"),
+    GIFT("Quà tặng", "qua tang|cho(?! (?:toi |minh )?(?:xem|biet|hoi))|tang|li xi|mung cuoi|mung tuoi|mung"),
     OTHER("Thu khác", "thu khac");
 
     public final String title;
