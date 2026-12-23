@@ -1,0 +1,135 @@
+# mã | tên | xem hay ghi | mức dùng (ngày 350 câu, vừa 190, ít 100) | câu lệnh chuẩn mà bot chắc chắn hiểu
+# Nhắc việc, lịch
+remind.add|đặt lời nhắc|ghi|ngày|nhắc mình {khi} {viec}
+remind.repeat|đặt lời nhắc lặp lại|ghi|ngày|nhắc mình {lap} {gio} {viec}
+remind.before|nhắc trước giờ|ghi|vừa|nhắc mình {khi} {viec}, nhắc trước {truoc}
+remind.nag|nhắc tới khi xong|ghi|vừa|nhắc dai mình {viec} lúc {khi}
+agenda.day|xem lịch một ngày|xem|ngày|{ngay} có lịch gì
+agenda.range|xem lịch cả tuần|xem|ngày|xem lịch
+agenda.free|tìm giờ rảnh|xem|vừa|tìm giờ trống {ngay}
+remind.move|dời giờ một lịch|ghi|ngày|dời {viec} sang {khi}
+remind.cancel|hủy một lịch|ghi|ngày|hủy lịch {viec}
+remind.clear|hủy nhiều lịch|ghi|ít|hủy hết lịch {ngay}
+remind.done|báo đã xong việc|ghi|ngày|xong rồi
+remind.snooze|nhắc lại sau|ghi|vừa|nhắc lại sau 10 phút
+clock.now|hỏi giờ, ngày|xem|ngày|bây giờ là mấy giờ
+clock.count|đếm ngày tới một dịp|xem|vừa|còn bao nhiêu ngày nữa tới Tết
+# Thu chi
+expense.add|ghi khoản chi|ghi|ngày|chi {mua} {tien}
+income.add|ghi khoản thu|ghi|ngày|thu {thu} {tien}
+expense.many|ghi nhiều khoản|ghi|ngày|ăn sáng 30k, cà phê 25k
+expense.edit|sửa khoản vừa ghi|ghi|ngày|sửa khoản vừa rồi thành {tien}
+expense.delete|xóa khoản vừa ghi|ghi|ngày|xóa khoản vừa rồi
+report.total|xem tổng chi tiêu|xem|ngày|{ky} chi bao nhiêu
+report.category|xem chi theo nhóm|xem|ngày|{ky} tiền {nhom} hết bao nhiêu
+report.day|xem từng khoản|xem|ít|chi tiết thu chi {ky}
+report.compare|so với kỳ trước|xem|vừa|so với tháng trước
+report.largest|xem khoản lớn nhất|xem|vừa|khoản chi lớn nhất {ky}
+budget.set|đặt hạn mức|ghi|vừa|đặt hạn mức {nhom} {tien}
+budget.query|xem hạn mức còn lại|xem|vừa|ngân sách tháng này
+budget.daily|hôm nay còn tiêu được bao nhiêu|xem|ngày|hôm nay còn tiêu được bao nhiêu
+unusual.query|xem chi bất thường|xem|ít|tháng này có gì bất thường không
+export.money|xuất file thu chi|xem|ít|xuất thu chi tháng này ra excel
+trip.start|bắt đầu chuyến đi|ghi|ít|bắt đầu chuyến {noi}
+# Nợ
+debt.owe|ghi mình nợ người khác|ghi|ngày|mình nợ {nguoi} {tien}
+debt.lend|ghi người khác nợ mình|ghi|ngày|{nguoi} nợ mình {tien}
+debt.repay|ghi mình trả nợ|ghi|ngày|đã trả {nguoi} {tien}
+debt.repaid|ghi người khác trả nợ|ghi|ngày|{nguoi} trả mình {tien}
+debt.query|xem sổ nợ|xem|ngày|công nợ
+debt.clear|tất toán một khoản nợ|ghi|vừa|đã trả hết nợ {nguoi}
+# Ví, ngân hàng
+wallet.move|chuyển tiền giữa hai ví|ghi|ít|chuyển {tien} từ ví tiền mặt sang ví ngân hàng
+wallet.balance|xem số dư ví|xem|vừa|danh sách ví
+qr.create|tạo mã QR nhận tiền|xem|vừa|tạo mã QR nhận {tien}
+bank.save|lưu số tài khoản|ghi|vừa|lưu số tài khoản của mình
+statement.start|nhập sao kê|xem|ít|nhập sao kê
+bank.pending|xem giao dịch chờ duyệt|xem|ít|còn mấy khoản chưa duyệt
+household.add|ghi vào ví chung|ghi|ít|ghi ví chung {mua} {tien}
+household.query|xem ví chung|xem|ít|ví chung tháng này chi bao nhiêu
+# Ghi chú, đồ đạc
+note.add|lưu ghi chú|ghi|ngày|ghi: {ghi}
+note.find|tìm ghi chú|xem|ngày|tìm {tim}
+note.edit|sửa ghi chú|ghi|vừa|sửa ghi chú {tim}
+note.delete|xóa ghi chú|ghi|vừa|xóa ghi chú {tim}
+place.add|lưu chỗ để đồ|ghi|ngày|{vat} để {cho}
+place.query|hỏi chỗ để đồ|xem|ngày|{vat} để đâu
+place.move|đổi chỗ để đồ|ghi|vừa|{vat} giờ để ở {cho}
+note.photo|tìm ảnh, tài liệu|xem|ít|gửi lại ảnh gần nhất
+# Danh sách
+list.add|thêm vào danh sách đi chợ|ghi|ngày|thêm {mon} vào danh sách đi chợ
+list.check|gạch món đã mua|ghi|vừa|mua {mon1} rồi
+list.remove|bỏ món khỏi danh sách|ghi|vừa|bỏ {mon1} khỏi danh sách đi chợ
+list.show|xem danh sách đi chợ|xem|ngày|xem danh sách đi chợ
+list.clear|xóa cả danh sách|ghi|vừa|xóa danh sách đi chợ
+list.shared|dùng danh sách chung|xem|ít|danh sách chung
+# Thời tiết, tin, giá
+weather.rain|hỏi mưa nắng|xem|ngày|{ngay} có mưa không
+weather.temp|hỏi thời tiết, nhiệt độ|xem|ngày|thời tiết {ngay}
+weather.rule|nhắc theo thời tiết|ghi|vừa|mai mưa thì nhắc mình mang áo mưa
+weather.rainalert|báo khi sắp mưa|ghi|ít|sắp mưa thì báo mình
+news.query|xem tin tức|xem|ngày|tin tức hôm nay
+price.rate|hỏi tỷ giá|xem|vừa|giá {ngoaite} hôm nay
+price.gold|hỏi giá vàng|xem|vừa|giá vàng hôm nay
+# Sức khỏe
+med.add|thêm thuốc cần uống|ghi|vừa|{thuoc} ngày 2 viên, 8h và 20h
+med.taken|báo đã uống thuốc|ghi|vừa|uống thuốc rồi
+med.skip|bỏ một liều thuốc|ghi|ít|bỏ liều này
+med.query|hỏi về thuốc|xem|vừa|hôm nay uống thuốc gì
+health.weight|ghi cân nặng|ghi|vừa|cân nặng {kg}kg
+health.bp|ghi huyết áp|ghi|ít|huyết áp {ha}
+health.water|ghi nước uống|ghi|vừa|uống {coc} cốc nước
+health.report|xem chỉ số sức khỏe|xem|vừa|cân nặng tháng này thế nào
+# Học, tập trung
+slot.add|thêm lịch học, ca làm|ghi|vừa|học {monhoc} thứ 3 lúc 7h
+slot.query|hỏi lịch học|xem|vừa|{ngay} học gì
+slot.skip|nghỉ một buổi học|ghi|ít|nghỉ buổi {monhoc} {ngay}
+focus.start|bắt đầu tập trung|ghi|vừa|tập trung {phut}
+focus.report|hỏi đã tập trung bao lâu|xem|vừa|hôm nay tập trung được bao lâu
+card.add|thêm thẻ từ vựng|ghi|ít|thêm từ: {tu}
+card.review|ôn thẻ từ vựng|xem|vừa|ôn bài
+journal.add|viết nhật ký|ghi|vừa|nhật ký: {nhatky}
+journal.show|đọc lại nhật ký|xem|ít|đọc nhật ký hôm qua
+# Xe, phòng trọ
+car.km|ghi số km của xe|ghi|ít|xe đang {km} km
+car.service|ghi lần bảo dưỡng|ghi|ít|thay nhớt ở {km} km
+car.query|hỏi lịch bảo dưỡng xe|xem|vừa|khi nào thay nhớt
+car.inspect|ghi hạn đăng kiểm|ghi|ít|đăng kiểm hết hạn 20/3/2027
+rent.set|khai tiền phòng trọ|ghi|ít|phòng {tien}, điện 3.500 một số, nước 100k một người
+rent.meter|ghi số điện nước|ghi|ít|số điện tháng này {sodien}
+rent.split|chia tiền trọ|ghi|ít|chia tiền trọ
+rent.query|hỏi tiền trọ|xem|ít|tiền trọ tháng này bao nhiêu
+# Nhóm
+team.assign|giao việc trong nhóm|ghi|ít|giao {nguoi} {viec} {khi}
+team.progress|hỏi tiến độ nhóm|xem|ít|/tiendo
+team.done|báo xong việc nhóm|ghi|ít|/cuatoi
+poll.create|tạo bình chọn|ghi|ít|tạo bình chọn ăn gì: lẩu, nướng
+poll.vote|bỏ phiếu|ghi|ít|chọn lẩu
+poll.close|chốt bình chọn|ghi|ít|chốt bình chọn
+fund.create|lập quỹ nhóm|ghi|ít|lập quỹ liên hoan mỗi người {tien}
+fund.paid|báo đã đóng quỹ|ghi|ít|{nguoi} đóng quỹ rồi
+fund.query|hỏi quỹ nhóm|xem|ít|quỹ còn bao nhiêu
+# Tiện ích
+link.digest|tóm tắt đường link|xem|vừa|tóm tắt {link}
+draft.new|soạn tin nhắn hộ|xem|vừa|viết tin xin nghỉ mai vì ốm
+draft.edit|sửa bản nháp tin nhắn|xem|ít|viết ngắn hơn
+calendar.feed|nối lịch với điện thoại|xem|ít|nối lịch điện thoại
+web.install|cài web như ứng dụng|xem|ít|cài web lên điện thoại
+voice.set|bật tắt giọng nói|ghi|ít|bật trả lời bằng giọng nói
+briefing.set|cài bản tin sáng|ghi|vừa|/bantin
+settings.show|xem cài đặt|xem|vừa|/caidat
+# Nói với bot
+bot.about|hỏi bot làm được gì|xem|vừa|bạn làm được gì
+bot.how|hỏi cách dùng|xem|vừa|/help
+bot.hello|chào hỏi, cảm ơn|xem|vừa|chào
+bot.wrong|báo bot hiểu sai|xem|vừa|bạn hiểu sai rồi
+bot.stop|thôi, không làm nữa|xem|vừa|thôi
+bot.yes|đồng ý|xem|vừa|đồng ý
+# Mới ở kế hoạch 19
+guide.new|hỏi có gì mới|xem|vừa|bạn làm được gì
+undo.last|hoàn tác việc vừa làm|ghi|vừa|hoàn tác
+find.all|tìm ở mọi sổ|xem|vừa|tìm {noi}
+gift.give|ghi tiền mừng, phúng viếng|ghi|vừa|mừng cưới {nguoi} {tien}
+gift.receive|ghi tiền người khác mừng mình|ghi|ít|{nguoi} mừng cưới mình {tien}
+gift.lucky|ghi tiền lì xì|ghi|vừa|lì xì cháu {tien}
+bank.alert|đọc tin báo của ngân hàng|ghi|ít|TK 0123 GD: -50,000VND SD 1,200,000VND ND: TT CA PHE

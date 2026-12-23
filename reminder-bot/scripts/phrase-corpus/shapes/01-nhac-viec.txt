@@ -1,0 +1,523 @@
+@remind.add
+!nhắc [mình|tôi] {khi} {viec}
+!nhắc [mình|tôi] {viec} [lúc|vào|vào lúc] {khi}
+!{khi} nhắc [mình|tôi] {viec}
+!đặt [lịch|lời nhắc|nhắc nhở|giờ nhắc] {viec} [lúc|vào] {khi}
+!tạo [lịch|lời nhắc|nhắc nhở|cái hẹn] {viec} {khi}
+!lên lịch {viec} {khi}
+!hẹn giờ {khi} {viec}
+!thêm vào lịch {khi} {viec}
+!cho vào lịch {viec} {khi}
+!ghi vào lịch {khi} {viec}
+!note lịch {khi} {viec}
+!báo [mình|tôi] {khi} {viec}
+!gọi [mình|tôi] {khi} [để|mà] {viec}
+!đánh thức [mình|tôi] {khi} để {viec}
+!đặt báo thức {khi} {viec}
+!cài báo thức {khi} để {viec}
+!nhớ nhắc [mình|tôi] {viec} {khi}
+!tới {khi} thì nhắc [mình|tôi] {viec}
+!đến {khi} báo [mình|tôi] {viec}
+!nhắn [mình|tôi] {khi} là phải {viec}
+!nhắc giùm {khi} {viec}
+!lưu lịch {viec} {khi}
+!đặt chuông {khi} để {viec}
+!nhắc [mình|tôi] nhớ {viec} {khi}
+!nhắc [mình|tôi] đừng quên {viec} {khi}
+!nhắc [mình|tôi] phải {viec} {khi}
+=mình có [hẹn|lịch] {viec} {khi}
+=mình phải {viec} {khi}, nhắc nhé
+={khi} mình [phải|cần|có hẹn] {viec}, nhắc nhé
+~dao
+!{viec} {khi}, nhắc [nhé|mình nhé|với]
+!{viec}, {khi}, nhắc mình
+!{khi}, {viec}, nhắc nha
+!{khi} {viec} nhớ nhắc
+!{khi} {viec} nhắc mình cái
+!{viec} {khi} báo mình với
+!lịch {viec}, {khi}
+!{khi} có {viec}, đặt lịch giúp
+!việc {viec}, nhắc vào {khi}
+~vong
+{khi} mình phải {viec} mà [hay quên|đầu óc lơ đãng] lắm, bạn để ý giùm
+[sợ|lo] tới {khi} lại quên {viec} mất, canh giúp mình nhé
+đừng để mình quên {viec} {khi} đấy nhé
+tới {khi} mà mình chưa {viec} thì hú một tiếng
+{khi} mình có việc phải {viec}, bạn canh giờ giùm
+mình mà quên {viec} {khi} là [toi|chết chắc], bạn nhớ hộ mình
+hôm trước mình quên {viec} rồi, lần này {khi} nhớ réo mình
+[canh|để ý] giờ giùm mình, {khi} mình phải {viec}
+{khi} mình mà không {viec} là hỏng việc, gọi mình dậy nhé
+bạn làm đồng hồ báo cho mình {khi} {viec} nhé
+tới lúc {khi} thì hối mình {viec}
+[mình trông cậy vào bạn|nhờ cả vào bạn] vụ {viec} {khi} đấy
+~dai
+sếp vừa [dặn|nhắn] {khi} phải {viec}, mà mình đang bận quá, tới lúc đó báo mình nhé
+hôm trước lỡ quên {viec} nên bị la, lần này {khi} nhớ nhắc mình
+vợ mình dặn đi dặn lại {khi} phải {viec}, quên là chết với bả, nhắc mình với
+{khi} mình phải {viec} rồi mới về, đường xa mà hay mải nói chuyện, tới giờ thì nhắn mình
+mình vừa nói chuyện điện thoại xong, chốt là {khi} {viec}, cho vào lịch giúp mình
+lịch tuần này kín quá, riêng {khi} thì phải {viec}, đừng để mình quên
+con mình cứ hỏi suốt chuyện {viec}, hẹn nó {khi} rồi, tới đó gọi mình
+đang họp nên nhắn vội, {khi} mình có việc phải {viec}, đặt nhắc giùm
+bác sĩ dặn {khi} phải {viec}, mà mình trí nhớ kém, bạn báo trước giùm
+bữa nay mệt quá chắc ngủ sớm, {khi} gọi mình dậy {viec} nhé
+@remind.repeat
+!nhắc [mình|tôi] {viec} {lap}
+!{lap} nhắc [mình|tôi] {viec}
+!{lap} [lúc|vào] {gio} nhắc [mình|tôi] {viec}
+!nhắc [mình|tôi] {lap} [lúc|vào] {gio} {viec}
+!đặt [lịch|nhắc] {lap} {gio} {viec}
+!đặt lịch lặp lại {lap} {viec} {gio}
+!tạo nhắc nhở định kỳ {lap} {viec}
+!cài báo thức {lap} {gio} để {viec}
+!cứ {lap} thì nhắc [mình|tôi] {viec}
+!cứ {gio} {lap} là báo [mình|tôi] {viec}
+!báo [mình|tôi] {viec} {lap} lúc {gio}
+!hẹn {lap} {gio} {viec}
+!lặp lại lịch {viec} {lap}
+!thêm lịch cố định {lap} {gio} {viec}
+!cho lịch {viec} chạy {lap}
+!nhắc đều đặn {lap} {viec}
+!nhắc đi nhắc lại {lap} chuyện {viec}
+!đánh thức [mình|tôi] {lap} lúc {gio}
+!{lap} đúng {gio} gọi [mình|tôi] {viec}
+!lên lịch {viec} {lap} giúp
+=mình {viec} {lap} lúc {gio}, nhắc nhé
+={lap} mình đều phải {viec}, nhắc nhé
+~dao
+!{viec} {lap}, {gio}, nhắc mình
+!{gio} {lap} {viec}
+!{lap}, {gio}, {viec}
+!{viec}, {lap}, nhắc đều nhé
+!việc {viec} lặp {lap}
+~vong
+{lap} mình đều phải {viec} mà bữa nhớ bữa quên
+mình muốn tập thói quen {viec} {lap}, bạn réo mình nhé
+{lap} mà không có ai nhắc là mình quên {viec} liền
+từ giờ {lap} bạn canh cho mình vụ {viec}
+muốn {viec} đều đặn {lap} mà không ai hối
+[đặt|để] luôn cho cố định đi, {lap} {gio} là {viec}
+mình cần ai đó hối {viec} {lap}
+đừng để mình lười, {lap} cứ nhắc {viec}
+~dai
+bác sĩ bảo phải {viec} {lap}, mà mình hay quên lắm, nhắc đều giúp mình
+hồi năm ngoái mình bỏ dở, năm nay quyết tâm {viec} {lap}, bạn nhắc mình lúc {gio} nhé
+nhà có lịch phân công, {lap} tới lượt mình {viec}, báo mình lúc {gio}
+tháng nào cũng quên rồi bị phạt, từ giờ {lap} nhắc mình {viec}
+mình mới đăng ký xong, {lap} {gio} phải {viec}, cho vào lịch cố định luôn
+mẹ mình ở quê, {lap} mình phải {viec}, đang bận quá nên hay quên, nhắc giùm
+@remind.before
+!nhắc [mình|tôi] {viec} {khi}, [nhắc trước|báo trước|báo sớm] {truoc}
+!nhắc [mình|tôi] trước {truoc} khi {viec} {khi}
+!báo trước {truoc} [cho|giùm] vụ {viec} {khi}
+!{khi} {viec}, nhớ báo trước {truoc}
+!nhắc trước {truoc}
+!báo sớm hơn {truoc}
+!nhắc sớm {truoc} [cho|để] kịp {viec}
+!cho nhắc trước {truoc} [đi|nhé]
+!nhắc trước giờ {viec} {truoc}
+!thêm nhắc trước {truoc} cho lịch {viec}
+!lịch {viec} thì báo trước {truoc}
+!đổi thành nhắc trước {truoc}
+!nhắc hai lần, một lần trước {truoc}
+!đừng nhắc sát giờ, nhắc trước {truoc}
+~dao
+!trước {truoc} nhắc mình {viec} {khi}
+!{viec} {khi}, trước {truoc}
+!{truoc} trước giờ {viec} thì báo
+~vong
+[từ nhà tới đó|đi đường] mất {truoc} lận nên phải nhắc sớm chừng đó
+nhắc đúng giờ thì muộn mất, cho mình xin trước {truoc}
+mình cần {truoc} để chuẩn bị {viec}
+sát giờ mới báo thì chạy không kịp
+~dai
+lần trước nhắc đúng giờ nên mình tới trễ, vụ {viec} {khi} này báo trước {truoc} nhé
+đường giờ đó hay kẹt xe, {khi} mình {viec}, nhắc trước {truoc} cho kịp
+@remind.nag
+!nhắc [dai|liên tục|hoài] [mình|tôi] {viec} {khi}
+!nhắc [tới|đến] khi [mình|tôi] {viec} xong [mới thôi|thì thôi]
+!nhắc [mình|tôi] {viec} {khi}, nhắc tới khi xong
+!cứ nhắc hoài tới khi [mình|tôi] làm xong
+!nhắc đi nhắc lại vụ {viec} tới khi xong
+!nhắc lại liên tục nếu [mình|tôi] chưa làm
+!nếu [mình|tôi] chưa bấm xong thì nhắc tiếp
+!việc {viec} quan trọng, nhắc tới cùng
+!đừng ngừng nhắc cho tới khi [mình|tôi] {viec}
+!bật nhắc dai cho lịch {viec}
+!nhắc 10 phút một lần tới khi [mình|tôi] {viec}
+!réo [mình|tôi] liên tục vụ {viec} {khi}
+!khủng bố [mình|tôi] tới khi {viec} xong
+!nhắc mạnh tay vào, vụ {viec} {khi}
+~dao
+!{viec} {khi}, chưa xong thì nhắc tiếp
+!tới khi {viec} xong thì hãy ngừng nhắc
+~vong
+mình hay bấm tắt rồi quên luôn, nên nhắc nhiều vào
+nhắc một lần là mình lơ liền à
+mình mà chưa trả lời thì cứ nhắn tiếp
+đừng tha cho mình vụ {viec} {khi}
+~dai
+vụ {viec} này mà quên là mất việc như chơi, {khi} cứ nhắc tới khi nào mình bảo xong nhé
+tuần trước nhắc một lần mình bấm tắt rồi quên, lần này {viec} {khi} nhắc dai vào
+@agenda.day
+?{ngay} [mình|tôi] có [lịch|việc|hẹn] gì
+?{ngay} có [lịch|việc|hẹn|sự kiện] gì không
+?{ngay} [mình|tôi] có [bận|kẹt|vướng] gì không
+?{ngay} [mình|tôi] phải làm [gì|những gì]
+?lịch {ngay} [có gì|thế nào|ra sao|sao rồi]
+?{ngay} có những [cuộc họp|việc|lịch] nào
+!xem lịch {ngay}
+!cho [mình|tôi] xem lịch {ngay}
+!mở lịch {ngay}
+!đọc lịch {ngay} [cho mình nghe|xem nào]
+!liệt kê [việc|lịch] {ngay}
+!kiểm tra lịch {ngay}
+?{ngay} [mình|tôi] có họp không
+?{ngay} [mình|tôi] có mấy việc
+?{ngay} [mình|tôi] có mấy cái hẹn
+?{ngay} [mình|tôi] có cuộc họp nào không
+?việc {ngay} gồm những gì
+?{ngay} trống hay bận
+?lịch trình {ngay} thế nào
+?{ngay} mấy giờ [mình|tôi] có việc
+?{ngay} việc đầu tiên là mấy giờ
+?{ngay} còn việc gì chưa làm
+~dao
+?lịch {ngay}
+?việc {ngay}
+?có gì {ngay} không
+?{ngay}, lịch gì
+?có hẹn gì {ngay} không
+?kế hoạch {ngay} là gì
+~vong
+không biết {ngay} mình có bận gì không
+{ngay} mình rảnh không ta, hay là kẹt gì rồi
+quên mất {ngay} mình có hẹn với ai chưa
+{ngay} hình như mình có việc gì đó mà không nhớ
+[định|tính] đi chơi {ngay} mà không biết có vướng gì không
+{ngay} có ai hẹn mình không ấy nhỉ
+để xem {ngay} mình có phải đi đâu không
+liệu {ngay} mình có được ngủ nướng không
+~dai
+bạn rủ đi cà phê {ngay} mà mình sợ trùng việc, xem giúp mình hôm đó có gì chưa
+đồng nghiệp nhờ đổi ca {ngay}, xem mình có lịch gì không để trả lời người ta
+sáng dậy đầu óc trống rỗng, {ngay} mình phải làm những gì ấy nhỉ
+vợ hỏi {ngay} có về quê được không, xem lịch giúp mình với
+mình tính xin nghỉ {ngay} mà không nhớ có họp hành gì không, coi giúp mình
+mẹ bảo {ngay} về ăn cơm, để xem mình có bận gì không đã
+@agenda.range
+?{tuan} [mình|tôi] có [lịch|việc] gì
+?{tuan} có [gì|những việc gì|lịch gì] không
+?lịch {tuan} [có gì|thế nào|ra sao]
+!xem lịch {tuan}
+!cho [mình|tôi] xem lịch {tuan}
+!cho xem hết lịch sắp tới
+!liệt kê [tất cả|hết] [lời nhắc|lịch hẹn|việc sắp tới]
+!xem [tất cả|toàn bộ] lịch của [mình|tôi]
+!mở danh sách lời nhắc
+?[mình|tôi] đang có những lời nhắc nào
+?[mình|tôi] còn những lịch nào
+?sắp tới có [việc|lịch|sự kiện] gì
+?mấy hôm tới [mình|tôi] có gì
+?[mình|tôi] có bao nhiêu lời nhắc
+?đã đặt những lịch gì rồi
+?[mình|tôi] đang đặt mấy cái báo thức
+?{tuan} [mình|tôi] có họp hôm nào không
+?{tuan} bận những ngày nào
+?{tuan} [mình|tôi] có mấy cuộc họp
+!tổng hợp lịch {tuan}
+!tóm tắt lịch {tuan} [cho mình|xem nào]
+?lịch trình {tuan} thế nào
+~dao
+?lịch {tuan}
+?việc {tuan} đi
+?{tuan}, lịch gì
+?các lịch đang có
+?danh sách nhắc việc
+~vong
+{tuan} chắc bận lắm đây, xem thử nào
+không biết {tuan} mình có rảnh hôm nào không
+mình đặt bao nhiêu lịch rồi mà không nhớ
+lâu rồi không ngó lịch, giờ còn gì trong đó
+{tuan} lịch có dày không để mình tính
+~dai
+gia đình tính đi biển {tuan}, xem giúp mình có vướng lịch gì không
+đang sắp xếp công việc, cho mình xem {tuan} có những gì để chia ra
+sếp hỏi {tuan} rảnh hôm nào, mở lịch ra xem giúp mình
+mình đặt nhắc lung tung nên giờ rối quá, liệt kê hết ra cho mình xem
+@agenda.free
+?{ngay} [mình|tôi] rảnh [lúc nào|giờ nào|khi nào|mấy giờ]
+?{ngay} [mình|tôi] trống [lúc nào|giờ nào]
+!tìm giờ [trống|rảnh] {ngay}
+!tìm giúp [mình|tôi] khoảng trống {ngay}
+?{ngay} còn [giờ|khung giờ] nào trống không
+?{ngay} [mình|tôi] có rảnh không
+?{ngay} khi nào [mình|tôi] không bận
+!xếp cho [mình|tôi] một giờ rảnh {ngay}
+?{ngay} nhét thêm việc vào lúc nào được
+?{ngay} có thể hẹn lúc mấy giờ
+?buổi nào {ngay} còn trống
+?{ngay} [mình|tôi] có khoảng nào trống tầm 1 tiếng không
+!gợi ý giờ hẹn {ngay}
+~dao
+?giờ rảnh {ngay}
+?khung giờ trống {ngay}
+~vong
+muốn hẹn cà phê {ngay} mà không biết lúc nào tiện
+{ngay} chen được cái hẹn nào nữa không
+{ngay} chắc còn chỗ để đi cắt tóc chứ
+~dai
+bạn hẹn đi ăn {ngay} mà bảo mình chọn giờ, tìm giúp mình lúc nào trống
+khách muốn gặp {ngay}, xem mình rảnh khung nào để báo lại họ
+@remind.move
+!dời [lịch|cuộc|giờ] {viec} sang {khi}
+!chuyển [lịch|cuộc|giờ] {viec} [sang|qua] {khi}
+!đổi [lịch|giờ] {viec} [sang|thành|qua] {khi}
+!lùi [lịch|giờ] {viec} [tới|đến|lại] {khi}
+!hoãn {viec} [tới|đến|sang] {khi}
+!đẩy lịch {viec} [lên|về] {khi}
+!sửa giờ {viec} thành {khi}
+!cập nhật lịch {viec} thành {khi}
+!dời lại {khi}
+!đổi sang {khi} [đi|nhé]
+!chuyển qua {khi} giúp
+!lùi {viec} lại {truoc}
+!đẩy {viec} sớm hơn {truoc}
+!dời {viec} trễ hơn {truoc}
+!chỉnh lại giờ nhắc {viec} là {khi}
+!thay giờ {viec} bằng {khi}
+!kéo lịch {viec} sang {khi}
+=lịch {viec} đổi thành {khi} rồi
+=giờ {viec} chuyển sang {khi} nhé
+={viec} dời qua {khi} rồi
+~dao
+!{viec} chuyển {khi}
+!{viec} đổi thành {khi} nhé
+!lịch {viec}, dời {khi}
+!{khi} mới {viec}, đổi lại giúp
+~vong
+{viec} không phải giờ đó nữa, {khi} cơ
+{viec} bị hoãn tới {khi} rồi
+người ta hẹn lại {khi} vụ {viec}
+{viec} chắc phải để {khi} mới được
+giờ đó mình kẹt rồi, {viec} để {khi} đi
+hôm đó không {viec} được, {khi} nhé
+~dai
+khách vừa gọi bảo bận đột xuất, {viec} dời sang {khi}, sửa lịch giúp mình
+mình bị trùng giờ rồi, thôi {viec} để {khi} đi, đổi giúp mình
+trời mưa to quá không đi được, chuyển vụ {viec} sang {khi} nhé
+con ốm phải ở nhà, {viec} lùi lại {khi} giúp mình
+phòng họp có người đặt mất rồi, {viec} đổi qua {khi}
+@remind.cancel
+!hủy [lịch|cuộc|lời nhắc|cái hẹn|buổi] {viec}
+!xóa [lịch|lời nhắc|nhắc nhở] {viec}
+!bỏ [lịch|cuộc|lời nhắc|cái hẹn] {viec}
+!hủy lịch {viec} {ngay}
+!xóa lịch {viec} {ngay}
+!bỏ lịch {ngay} đi
+!hủy cuộc hẹn {ngay}
+!tắt [báo thức|lời nhắc|chuông] {viec}
+!tắt báo thức {khi}
+!hủy báo thức {khi}
+!gỡ lịch {viec}
+!dẹp lịch {viec} đi
+!cắt lịch {viec}
+!đừng nhắc [mình|tôi] {viec} nữa
+!khỏi nhắc {viec} nữa
+!thôi khỏi nhắc {viec}
+!thôi bỏ lịch {viec} {ngay} đi
+!thôi bỏ cái {viec} {ngay} đi, khỏi nhắc
+!không cần nhắc {viec} nữa
+!ngưng nhắc {viec}
+!hủy cái nhắc vừa đặt
+!xóa lịch vừa tạo
+!bỏ cái lịch vừa rồi
+!hủy giúp cái lịch lúc {khi}
+!loại lịch {viec} ra
+={viec} hủy rồi, bỏ lịch đi
+={viec} hoãn vô thời hạn, xóa lịch giúp
+~dao
+!{viec} {ngay} hủy nhé
+!lịch {viec} hủy giúp
+!{viec} thì khỏi nhắc nữa
+!{ngay} khỏi {viec}, bỏ lịch
+!cái {viec} đó, hủy đi
+!{viec} bỏ đi nhé
+~vong
+{viec} {ngay} chắc khỏi rồi
+khách báo hoãn rồi, khỏi {viec} nữa
+{ngay} không {viec} nữa đâu
+vụ {viec} coi như xong, đừng nhắc
+{viec} bể kèo rồi
+người ta hủy kèo {viec} rồi
+{ngay} hết phải {viec} rồi, mừng ghê
+thôi vụ {viec} tính sau, giờ khỏi báo
+{viec} dẹp luôn rồi, để lịch chi nữa
+~dai
+khách vừa nhắn bận đột xuất nên khỏi {viec} nữa, bỏ lịch giùm mình
+trời bão thế này ai mà {viec} được, hủy lịch {ngay} giúp mình
+mình ốm rồi không {viec} nổi, xóa lịch {ngay} đi
+sếp đi công tác nên {viec} {ngay} không diễn ra nữa, hủy giúp mình
+hôm qua đặt lịch {viec} mà giờ xong rồi, xóa đi cho đỡ rối
+con bé nói không cần mình {viec} nữa, bỏ nhắc giúp mình
+mấy người kia rút hết rồi, {viec} {ngay} giải tán, gỡ lịch giúp mình
+@remind.clear
+!hủy [hết|tất cả|toàn bộ] lịch {ngay}
+!xóa [hết|tất cả|toàn bộ|sạch] [lịch|lời nhắc|lịch hẹn]
+!bỏ hết lịch {ngay}
+!dọn sạch lịch {ngay}
+!tắt [hết|tất cả] báo thức
+!xóa mọi lời nhắc của [mình|tôi]
+!làm trống lịch {ngay}
+!hủy hết các cuộc hẹn {tuan}
+!xóa hết mấy cái nhắc cũ
+!đừng nhắc gì {ngay} hết
+~dao
+!lịch {ngay} xóa hết đi
+!báo thức tắt hết giùm
+~vong
+{ngay} mình nghỉ, đừng để việc gì trong đó
+{ngay} coi như bỏ, không làm gì hết
+{tuan} mình đi vắng, dẹp hết lịch
+~dai
+mình được nghỉ đột xuất {ngay}, bỏ hết lịch hôm đó giúp mình
+{tuan} cả nhà đi du lịch, xóa sạch các lời nhắc giúp mình
+@remind.done
+=[xong|làm xong|hoàn thành] rồi
+=mình [vừa|đã|mới] {viec} xong
+={viec} xong rồi
+=đã {viec} rồi
+=mình {viec} rồi nhé
+=xong vụ {viec} rồi
+=việc {viec} hoàn thành rồi
+!đánh dấu {viec} là xong
+!đánh dấu xong
+!gạch việc {viec} đi
+!tick {viec} giúp
+!cho {viec} vào mục đã xong
+=vừa xong
+=xong xuôi rồi
+=xong hết rồi
+=làm rồi khỏi nhắc nữa
+=mình làm rồi
+=việc đó xong rồi
+=cái đó mình làm rồi
+=đã xử lý xong {viec}
+=giải quyết xong vụ {viec}
+=mình {viec} từ [sáng|trưa|hôm qua] rồi
+=hoàn tất {viec}
+~dao
+={viec}, xong
+=rồi, {viec} xong
+={viec} thì mình làm xong rồi
+~vong
+[nhẹ cả người|thở phào], {viec} xong rồi
+cuối cùng cũng {viec} xong
+khỏi lo vụ {viec} nữa nhé, ổn rồi
+[may quá|hú hồn] vừa kịp {viec}
+{viec} thì ok rồi, bỏ qua đi
+~dai
+chạy muốn xỉu nhưng cũng {viec} xong rồi, đánh dấu giúp mình
+mình {viec} từ sớm rồi mà quên báo, gạch giúp mình nhé
+nhờ bạn nhắc nên mình {viec} kịp rồi, cảm ơn nha
+@remind.snooze
+!nhắc lại [sau|trong] {truoc} [nữa|]
+!{truoc} nữa nhắc lại
+!{truoc} nữa gọi lại
+!để {truoc} nữa
+!báo lại sau {truoc}
+!hoãn {truoc}
+!cho [mình|tôi] thêm {truoc}
+!lát nữa nhắc lại [nhé|giúp]
+!tí nữa nhắc lại
+!nhắc lại lúc {gio}
+!để {gio} hãy nhắc
+!chưa làm được, nhắc lại sau
+!tạm hoãn, {truoc} nữa báo
+!lùi nhắc {truoc}
+!ngủ thêm {truoc} nữa
+!mai nhắc lại vụ này
+~dao
+!{truoc} nữa nhé
+!lát nữa đi
+~vong
+giờ đang bận, tí nữa hẵng nói
+đang lái xe, lát đi
+chưa rảnh, để lát
+đang dở tay
+cho ngủ thêm tí
+~dai
+đang nấu dở nồi canh, {truoc} nữa nhắc lại mình nhé
+đang họp chưa làm được, xong họp tầm {truoc} nữa báo lại mình
+@clock.now
+?[bây giờ|giờ] là mấy giờ
+?mấy giờ rồi
+?giờ mấy giờ rồi
+?[hôm nay|nay] [là thứ mấy|thứ mấy]
+?[hôm nay|nay] là ngày [mấy|bao nhiêu|nào]
+?hôm nay ngày mấy âm lịch
+?âm lịch hôm nay là ngày mấy
+?{ngay} là thứ mấy
+?{ngay} là ngày mấy
+?ngày {ngaythang} là thứ mấy
+?ở {nuoc} [bây giờ|giờ này] là mấy giờ
+?bên {nuoc} mấy giờ rồi
+?{nuoc} giờ này là mấy giờ
+?giờ {nuoc} là mấy giờ
+?múi giờ {nuoc} chênh bao nhiêu
+?{nuoc} chênh mình mấy tiếng
+?tháng này là tháng mấy
+?tháng này có bao nhiêu ngày
+?tuần này là tuần thứ mấy
+?bây giờ là sáng hay tối
+!cho [mình|tôi] biết giờ [hiện tại|bây giờ]
+!xem giờ
+!đọc giờ giúp
+?{gio} bên {nuoc} là mấy giờ bên mình
+?nếu bên này {gio} thì {nuoc} mấy giờ
+?chủ nhật này là ngày mấy
+?rằm tháng này là ngày nào
+?mùng 1 âm là hôm nào
+~dao
+?giờ ở {nuoc}
+?ngày âm hôm nay
+?thứ mấy rồi
+?hôm nay mùng mấy
+~vong
+quên mất hôm nay thứ mấy rồi
+đồng hồ hết pin, không biết giờ mấy giờ
+ở nhà mãi chẳng biết hôm nay ngày bao nhiêu
+không biết giờ này {nuoc} dậy chưa để gọi
+nhìn trời không đoán được mấy giờ
+~dai
+con mình học ở {nuoc}, muốn gọi mà sợ bên đó đang ngủ, giờ bên đó là mấy giờ
+ngủ một giấc dậy lú luôn, giờ là mấy giờ, thứ mấy rồi
+@clock.count
+?còn [bao nhiêu|mấy] ngày nữa [tới|đến|là] {dip}
+?còn bao lâu nữa [tới|đến] {dip}
+?{dip} còn [bao nhiêu|mấy] ngày
+?{dip} còn bao lâu nữa
+?bao giờ [tới|đến] {dip}
+?bao nhiêu ngày nữa [thì|là] {dip}
+?khi nào [tới|đến] {dip}
+?{dip} năm nay [là ngày nào|rơi vào ngày nào|vào thứ mấy]
+?{dip} là ngày mấy
+!đếm ngược tới {dip}
+!đếm xem còn mấy ngày tới {dip}
+?từ giờ tới {dip} là bao nhiêu ngày
+?mấy tuần nữa là {dip}
+?sắp tới {dip} chưa
+?hôm nay cách {dip} bao xa
+?từ {ngaythang} tới {ngaythang} là bao nhiêu ngày
+~dao
+?tới {dip} còn mấy ngày
+?{dip}, còn bao lâu
+~vong
+mong {dip} quá, còn lâu không
+sắp {dip} chưa ta
+nóng ruột chờ {dip} ghê, bao nhiêu ngày nữa nhỉ
+{dip} chắc cũng gần rồi nhỉ
+~dai
+vé tàu bán rồi mà chưa biết {dip} rơi vào hôm nào, còn bao nhiêu ngày nữa nhỉ
+lũ nhỏ hỏi suốt bao giờ tới {dip}, đếm giúp mình với

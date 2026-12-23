@@ -1,0 +1,96 @@
+# Nhờ gián tiếp. ! câu nhờ làm, ? câu hỏi, = câu báo tin
+!bạn có thể ~ được không
+!bạn có thể ~ giúp mình không
+!bạn ~ giúp mình được không
+!bạn ~ hộ mình với được không
+!nhờ bạn ~ giúp mình
+!nhờ bạn ~ hộ cái
+!phiền bạn ~ giúp mình nhé
+!phiền bạn ~ hộ mình với
+!làm ơn ~ giúp mình
+!vui lòng ~ giúp tôi
+!mình muốn nhờ bạn ~
+!mình muốn ~
+!mình cần ~
+!mình đang cần ~
+!giờ mình muốn ~ thì làm sao
+!muốn ~ thì nhắn thế nào
+!liệu bạn có ~ được không
+!không biết bạn có ~ được không
+!không biết có ~ được không nhỉ
+!có cách nào ~ không
+!có thể ~ không
+!cho mình ~ nhé
+!cho mình ~ với
+!nếu được thì ~ giúp mình nhé
+!nếu tiện thì ~ hộ mình
+!bạn ~ được thì tốt quá
+!bot có ~ được không
+!bot ~ được không
+!bot giúp mình ~ với
+!giúp mình ~ với
+!giúp mình ~ một chút
+!hộ mình ~ cái
+!bạn chịu khó ~ giúp mình nha
+!thôi bạn cứ ~ cho mình
+!tốt nhất là bạn ~ cho mình
+!lát nữa bạn ~ giúp mình được chứ
+!mình nhờ ~ một tí
+!ai đó ~ giúp mình với
+?cho mình hỏi ~
+?cho mình biết ~ với
+?bạn cho mình biết ~ được không
+?bạn nói cho mình biết ~ được không
+?bạn có biết ~ không
+?bạn có thể cho mình biết ~ không
+?bạn xem giúp mình ~ được không
+?xem giúp mình ~ với
+?xem hộ mình ~ cái
+?bạn xem thử ~ giúp mình
+?kiểm tra giúp mình ~
+?bạn kiểm tra hộ mình ~ với
+?mình muốn biết ~
+?mình muốn xem ~
+?mình muốn hỏi ~
+?mình cần biết ~
+?mình đang muốn biết ~
+?phiền bạn xem ~
+?phiền bạn cho mình hỏi ~
+?nhờ bạn xem giúp ~
+?nhờ bạn coi hộ ~
+?làm ơn cho tôi biết ~
+?vui lòng cho tôi biết ~
+?để mình hỏi chút ~
+?không biết ~ nhỉ
+?chẳng biết ~ nữa
+?bot có biết ~ không
+?bot xem ~ được không
+?bot trả lời giúp mình ~
+?liệu bạn có biết ~ không
+?tra giúp mình ~
+?ngó giúp mình ~
+=ghi giúp mình ~ được không
+=bạn ghi giúp mình ~ được không
+=bạn ghi lại hộ mình là ~ nhé
+=ghi lại giùm mình là ~
+=nhờ bạn ghi giúp ~
+=nhờ bạn ghi lại là ~
+=phiền bạn ghi hộ ~
+=phiền bạn ghi lại giúp là ~
+=làm ơn ghi lại giúp tôi là ~
+=mình muốn ghi lại là ~
+=mình muốn ghi ~
+=mình cần ghi lại ~
+=mình muốn báo là ~
+=bạn có thể ghi ~ giúp mình không
+=bạn có thể ghi lại là ~ được không
+=bạn nhớ giùm mình là ~ nha
+=cho mình ghi ~
+=cho mình báo ~
+=cập nhật giúp mình là ~
+=bot ghi giùm ~
+=bot nhớ hộ mình là ~
+=lưu lại giúp mình là ~
+=không biết ghi ~ được không
+=nếu được thì ghi ~ giúp mình
+=vui lòng ghi nhận ~

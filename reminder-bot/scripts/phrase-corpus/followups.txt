@@ -1,0 +1,691 @@
+# Câu nối: @việc đang nói > việc người ta muốn. Mỗi dòng là câu nói tiếp theo, dấu đầu dòng như trong shapes/
+@report.total,report.day > report.total
+?còn {ky} [thì sao|thế nào]
+?{ky} thì sao
+?thế {ky} hết mấy
+?vậy còn {ky}
+?{ky} nữa
+!xem luôn {ky}
+!cho xem cả {ky} nhé
+?riêng {ky} thì bao nhiêu
+?còn phần thu thì sao
+?thế thu vào được bao nhiêu
+?cộng cả {ky} vào thì bao nhiêu
+?trung bình một ngày bao nhiêu
+?tính tới hôm nay hay cả tháng vậy
+?chỉ tính tiền mặt thì sao
+?bỏ tiền nhà ra thì còn bao nhiêu
+{ky} chắc cũng vậy nhỉ
+@report.total > report.category
+?trong đó tiền {nhom} bao nhiêu
+?{nhom} chiếm mấy phần
+?tiêu vào [đâu|cái gì] nhiều [nhất|thế]
+?chia theo nhóm đi
+?nhóm nào nhiều nhất
+?riêng {nhom} thì sao
+!tách {nhom} ra xem
+?gồm những nhóm nào
+sao mà nhiều thế, chắc tại {nhom}
+!lọc riêng {nhom} cho mình
+?thế còn {nhom}
+?{nhom} thì bao nhiêu trong số đó
+@report.total,report.category > report.day
+?gồm những khoản nào
+!chi tiết [xem nào|đi|hơn chút]
+!kể ra từng khoản
+!liệt kê hết ra
+?khoản nào với khoản nào
+!cho xem cụ thể
+?mua những gì mà hết từng đó
+?sao lại nhiều vậy, mua gì thế
+!bung hết ra
+!xem từng món
+?tiền gì mà lắm thế
+@report.total,report.category > report.compare
+?so với tháng trước thì sao
+?thế là hơn hay kém tháng trước
+?có tăng không
+?vậy là nhiều hay ít hơn mọi khi
+?tháng trước cũng vậy à
+!so với tháng trước xem
+?nhiều hơn tuần trước không
+?tiết kiệm được đồng nào không
+?thế có đỡ hơn chút nào không
+@report.total,report.category > report.largest
+?khoản nào to nhất
+?lớn nhất là cái gì
+?cái gì tốn nhất trong đó
+?món nào đắt nhất
+?ngày nào tiêu nhiều nhất
+!chỉ ra khoản nặng nhất
+@report.total,report.category,report.day > export.money
+!xuất ra file đi
+!gửi mình file excel
+!cho cái file để in
+!tải về được không
+!xuất pdf nhé
+!lưu cái này thành file giúp
+@report.total,report.category > budget.set
+!đặt hạn mức luôn đi
+!thế giới hạn {nhom} {tien} nhé
+!vậy từ giờ {nhom} không quá {tien}
+!tháng sau chỉ cho {tien} thôi
+!đặt {tien} cho {nhom} đi
+!nhiều quá, khống chế {tien} giúp
+@report.category > report.category
+?còn {nhom} thì sao
+?thế {nhom}
+?{nhom} nữa
+?vậy {nhom} hết mấy
+?còn {ky} thì sao
+!xem luôn {nhom}
+?{ky} thì {nhom} bao nhiêu
+?cộng cả {nhom} vào nữa
+@expense.add,expense.many > expense.edit
+=[nhầm|lộn], {tien} cơ
+=à {tien} [chứ|mới đúng]
+=không phải, {tien} [cơ|mà]
+={tien} thôi
+={tien} chứ không phải vậy
+!sửa thành {tien} [đi|nhé]
+!đổi lại {tien}
+=ủa ghi thiếu số không
+=thừa một số không rồi
+=à quên, hôm qua chứ không phải hôm nay
+=cái đó là hôm qua
+=không phải {mua}, là {mua2}
+!cho vào nhóm {nhom}
+=tính là {nhom} chứ
+={tien} đô chứ không phải tiền Việt
+=giảm còn {tien} thôi
+=tính cả tiền gửi xe là {tien}
+=chính xác là {tien}
+!cập nhật lại {tien} giúp
+nhìn lại bill thì {tien} mới đúng
+gõ vội quá nên sai, {tien}
+người ta trả lại nên còn {tien}
+@expense.add,income.add,expense.many > expense.delete
+!xóa đi
+!xóa khoản đó [đi|giúp]
+!bỏ khoản vừa rồi
+!thôi xóa đi
+!đừng ghi nữa, bỏ ra
+!hủy cái đó
+!gỡ ra giúp
+=không phải của mình, xóa đi
+=ghi rồi mà, trùng đó
+=người ta trả tiền rồi, bỏ đi
+!cái đó không tính
+!khoản thứ hai bỏ đi
+thôi vợ mình ghi rồi
+mình nói chơi thôi mà
+@expense.add,expense.many > expense.add
+=thêm {mua} {tien} nữa
+=à còn {mua} {tien}
+=với {mua} {tien}
+=cả {mua} {tien} nữa
+=quên, {mua} {tien} nữa
+=rồi {mua} hết {tien}
+=còn {mua} thì {tien}
+!ghi thêm {mua} {tien}
+=xong ghé {mua} {tien}
+={mua} nữa, {tien}
+=lát sau {mua} thêm {tien}
+!cộng thêm {tien} {mua}
+à chưa hết, {mua} {tien}
+@expense.add > household.add
+!khoản đó tính vào ví chung
+!chuyển sang ví chung đi
+=cái này của cả nhà
+=tiền chung đó
+!cho vào ví gia đình giúp
+@expense.add > debt.lend
+={nguoi} nhờ mua đó, chưa trả tiền
+=trong đó {nguoi} nợ {tien}
+=mình trả giùm {nguoi} đó
+!ghi {nguoi} nợ {tien} nữa
+=phần {nguoi} là {tien}, chưa đưa
+=nửa tiền là của {nguoi}
+@expense.add > debt.owe
+={nguoi} trả trước cho mình đó
+=tiền đó mượn của {nguoi}
+=chưa trả, còn nợ {nguoi}
+=mà mình chưa đưa tiền cho {nguoi}
+!ghi là mình nợ {nguoi} luôn
+@expense.add,expense.edit > report.total
+?vậy hôm nay hết bao nhiêu rồi
+?tổng cộng hôm nay mấy rồi
+?thế tháng này bao nhiêu rồi
+?cộng hết lại là bao nhiêu
+?tính tới giờ hết mấy
+?thế là hết bao nhiêu cả thảy
+@expense.add,report.total > budget.daily
+?thế hôm nay còn tiêu được không
+?vậy còn được bao nhiêu nữa
+?còn tiêu được mấy nữa
+?có lố không
+?mai tiêu được bao nhiêu
+tiêu vậy có ổn không ta
+?thế từ giờ tới cuối tháng ngày mấy đồng
+@budget.set,budget.query > budget.query
+?giờ còn bao nhiêu
+?đã xài mấy rồi
+?còn {nhom} thì sao
+?sắp hết chưa
+?dùng được mấy phần trăm rồi
+?{nhom} còn lại mấy
+@budget.query > budget.set
+!tăng lên {tien} đi
+!giảm còn {tien}
+!nâng thêm {tien}
+!bỏ hạn mức đó đi
+!sửa thành {tien} nhé
+!cho {nhom} {tien} thôi
+@debt.query > debt.query
+?còn {nguoi} thì sao
+?thế {nguoi}
+?{nguoi} thì bao nhiêu
+?mượn hôm nào vậy
+?từ bao giờ thế
+?thế mình nợ ai
+?ngược lại thì sao, ai nợ mình
+?tổng cộng là mấy
+?ai nhiều nhất
+?hẹn trả hôm nào
+@debt.lend,debt.owe > expense.edit
+={tien} chứ
+=không phải {nguoi}, {nguoi2} cơ
+=nhầm người rồi, {nguoi} mà
+!sửa thành {tien}
+=ghi ngược rồi, mình nợ {nguoi} chứ
+=à {nguoi} mới đúng
+={tien} thôi, không phải vậy
+!đổi tên thành {nguoi}
+@debt.lend,debt.query > debt.repaid
+={nguoi} trả rồi
+=trả rồi mà
+=nó mới gửi lại {tien}
+=trả được {tien} rồi
+=hôm qua đưa lại mình rồi
+=đưa trước {tien}
+=trừ {tien} đi, nó mới trả
+@debt.owe,debt.query > debt.repay
+=mình trả rồi mà
+=mới trả {nguoi} {tien}
+=trả bớt {tien} rồi
+=vừa chuyển khoản lại {tien}
+=hôm qua mình gửi lại rồi
+!trừ {tien} mình mới trả
+@debt.lend,debt.owe,debt.query > debt.clear
+=trả hết rồi
+=xong rồi, hết nợ
+!xóa nợ đó đi
+!cho qua luôn đi
+=thôi khỏi đòi
+=hết nợ rồi mà
+@debt.lend,debt.query > remind.add
+!nhắc mình đòi {khi}
+!{khi} nhắc mình hỏi nó
+!cuối tháng nhắc đòi nhé
+!tới hẹn thì báo mình
+!nhắc mình nhắn {nguoi} {khi}
+@debt.owe > remind.add
+!{khi} nhắc mình trả
+!nhắc mình trả trước ngày 5
+!cuối tháng nhắc trả nhé
+!có lương thì nhắc mình trả {nguoi}
+@debt.lend,debt.query > qr.create
+!tạo mã QR gửi nó đi
+!cho cái mã để nó quét
+!làm mã đòi luôn
+!gửi mã QR số tiền đó
+@debt.query > draft.new
+!soạn tin đòi khéo giúp mình
+!viết giùm câu nhắc nợ nhẹ nhàng
+!nhắn sao cho nó khỏi giận
+!giúp mình viết tin hỏi nó
+@remind.add,remind.repeat,agenda.day > remind.move
+=à không, {khi}
+=[nhầm|lộn], {khi}
+={khi} [cơ|chứ|mới đúng]
+!đổi sang {khi} [đi|nhé]
+!dời qua {khi}
+!lùi lại {truoc}
+!sớm hơn {truoc}
+!trễ hơn chút, {gio}
+!để {khi} đi
+=sớm quá, {gio} thôi
+=trễ quá, {gio} đi
+=không phải {ngay}, {ngay2} mà
+={gio} thôi
+!cái lúc {gio} dời sang {khi}
+=người ta báo lại là {khi}
+=hôm đó mình kẹt, {khi} nhé
+{gio} thì mình chưa dậy nổi, {khi} đi
+@remind.add,agenda.day,agenda.range > remind.cancel
+!thôi hủy đi
+!hủy cái đó đi
+!bỏ lịch đó đi
+!xóa cái {gio} đi
+!thôi khỏi nhắc nữa
+!cái đầu tiên bỏ đi
+!cái cuối hủy giúp
+!hủy việc {viec} đi
+=không đi nữa, bỏ nhé
+=khỏi cần nữa rồi
+=cái đó xong đời rồi, bỏ đi
+!khỏi, gỡ ra
+người ta hủy hẹn rồi
+@remind.add > remind.before
+!nhắc trước {truoc} nhé
+!báo sớm {truoc}
+!trước {truoc} nhắc một lần nữa
+!nhắc sớm hơn {truoc}
+!báo trước giúp mình
+!thêm một lần trước {truoc}
+@remind.add > remind.repeat
+!lặp lại {lap} nhé
+!{lap} luôn nhé
+!cho nó lặp hàng tuần
+!nhắc đều {lap}
+!không phải một lần, {lap} cơ
+!từ giờ {lap} luôn
+@remind.add > remind.nag
+!nhắc tới khi mình làm xong nhé
+!chưa trả lời thì nhắc tiếp
+!nhắc dai vào nha
+!nhắc nhiều lần nhé
+!cứ réo tới khi xong
+@remind.add > remind.add
+!thêm cái {khi} {viec} nữa
+=à còn {khi} {viec}
+!{khi} cũng nhắc {viec}
+!nhắc luôn {viec} lúc {gio}
+=cả vụ {viec} {khi} nữa
+!rồi {khi} nhắc {viec}
+!đặt thêm cái nữa, {khi} {viec}
+@agenda.day > agenda.day
+?còn {ngay} [thì sao|thế nào]
+?thế {ngay}
+?{ngay} thì sao
+?vậy {ngay} có gì
+?hôm sau thì sao
+?hôm trước nữa thì sao
+?còn buổi chiều
+?chỉ buổi sáng thôi thì có gì
+?sau đó còn gì không
+?mấy giờ thì xong hết
+?rồi {ngay} bận không
+@agenda.day > agenda.range
+?thế cả tuần thì sao
+?còn {tuan}
+?{tuan} thì sao
+!xem cả tuần luôn
+!cho xem hết đi
+@agenda.day,agenda.range > agenda.free
+?thế rảnh lúc nào
+?vậy trống giờ nào
+?chen thêm được việc nào không
+?{ngay} rảnh không
+?còn khoảng nào trống không
+@remind.add,remind.done > agenda.day
+?hôm nay còn gì nữa không
+?xem lại lịch {ngay} coi
+?{ngay} còn việc gì
+?còn việc nào nữa
+?tiếp theo là gì
+?sau vụ này còn gì
+@weather.rain,weather.temp > weather.rain
+?thế có mưa không
+?còn {ngay} có mưa không
+?{ngay} thì sao
+?mấy giờ thì mưa
+?có phải mang ô không
+?mưa to không
+?thế {noi} có mưa không
+?bao giờ thì tạnh vậy
+?mưa cả ngày luôn hả
+@weather.rain,weather.temp > weather.temp
+?còn {ngay} [thì sao|thế nào]
+?thế {noi} thì sao
+?{noi} thì mấy độ
+?bao nhiêu độ
+?có lạnh không
+?còn {noi}
+?cuối tuần có đỡ hơn không
+?đêm nay lạnh không
+@weather.rain,weather.temp > weather.rule
+!mưa thì nhắc mình mang áo mưa nhé
+!nếu mưa thì báo mình
+!có mưa thì nhắc mình {viec}
+!lạnh thì nhắc mang áo khoác
+!vậy {ngay} mưa nhớ nhắc mình
+@news.query > news.query
+?còn tin {tinve} thì sao
+?thế {tinve} có gì
+?còn gì nữa không
+!đọc tin thứ hai đi
+!kể thêm vài tin nữa
+?có tin nào vui không
+!tin khác đi
+?tin {tinve} nữa
+@news.query > link.digest
+!mở tin đầu tiên
+!tóm tắt tin số 2
+!đọc kỹ tin đó cho mình
+!nói rõ hơn tin thứ nhất
+?tin đó chi tiết thế nào
+@price.gold,price.rate > price.rate
+?còn {ngoaite} thì sao
+?thế {ngoaite} bao nhiêu
+?đô thì sao
+?đổi 200 thì được bao nhiêu
+?{ngoaite} nữa
+@price.gold,price.rate > price.gold
+?còn vàng thì sao
+?thế giá vàng
+?vàng nhẫn thì sao
+?mua vào bao nhiêu
+?hôm qua giá bao nhiêu
+?vậy lên hay xuống
+@list.add,list.show > list.add
+!thêm {mon} nữa
+=à cả {mon} nữa
+=quên, {mon} nữa
+!cả {mon} luôn
+=với {mon}
+!cho thêm {mon}
+=còn {mon} nữa
+!{mon} nữa nhé
+!hai hộp nhé
+!loại lớn nhé
+=à mà nhà cũng hết {mon1}
+@list.add,list.show > list.remove
+!bỏ {mon1} đi
+!thôi khỏi {mon1}
+!{mon1} khỏi mua
+!cái cuối bỏ ra
+=nhà còn {mon1} mà
+!trừ {mon1} ra
+!bớt {mon1} đi, nhà còn
+@list.show,list.add > list.check
+={mon1} mua rồi
+=mua rồi
+=lấy được {mon} rồi
+=xong {mon1}
+!gạch {mon1} đi
+=đủ hết rồi
+!gạch món đầu tiên
+@list.add > list.show
+?giờ có những gì rồi
+?đọc lại xem nào
+?tổng cộng mấy món
+!xem lại danh sách coi
+?còn thiếu gì không
+?ghi được bao nhiêu món rồi
+@place.add,place.query > place.query
+?còn {vat} thì sao
+?thế {vat} đâu
+?{vat} nữa
+?còn {vat}
+?vậy {vat} thì để đâu
+?có gì khác trong đó không
+@place.add,place.query > place.move
+=à không, {cho} cơ
+=nhầm, {cho}
+=giờ không ở đó nữa, {cho}
+!đổi thành {cho}
+=mình lấy ra để {cho} rồi
+=hôm qua chuyển qua {cho} rồi
+=ở đó không có, ở {cho} cơ
+@note.add,note.find > note.edit
+!sửa lại là {ghi}
+!thêm vào là {ghi}
+=à ghi sai rồi, {ghi}
+!đổi thành {ghi}
+!viết thêm giúp mình là {ghi}
+=thiếu, {ghi} nữa
+@note.add,note.find > note.delete
+!xóa nó đi
+!xóa cái này đi
+!bỏ ghi chú đó
+!thôi khỏi lưu
+!cái thứ hai xóa đi
+=cũ rồi, xóa giúp
+@note.find > note.find
+?còn cái nào nữa không
+?cái {tim} cơ
+?không phải, {tim} kia
+?còn {tim} thì sao
+!cái khác đi
+?ghi hôm nào vậy
+!đọc hết ra xem
+@note.add,note.find > remind.add
+!nhắc mình việc này {khi}
+!đặt nhắc luôn {khi}
+!{khi} nhắc mình cái đó
+!tới {khi} thì gửi lại cho mình
+@med.add,med.query > med.query
+?còn mấy viên
+?cữ sau mấy giờ
+?hôm nay uống chưa
+?thế {thuoc} thì sao
+?khi nào hết
+?uống trước hay sau ăn
+@med.add,med.query > med.taken
+=uống rồi
+=vừa uống xong
+=sáng nay uống rồi mà
+=cả hai cữ xong rồi
+!đánh dấu uống rồi đi
+@med.add > med.skip
+!ngưng thuốc đó đi
+!bỏ {thuoc} ra
+=bác sĩ bảo thôi rồi
+!cữ này bỏ qua
+@health.weight,health.bp > health.report
+?so với tháng trước thì sao
+?thế là tăng hay giảm
+?lần trước bao nhiêu
+!xem cả tháng đi
+?vậy có tốt lên không
+?vẽ ra xem nào
+@health.weight > health.weight
+=nhầm, {kg} cơ
+=à {kg} chứ
+!sửa lại {kg}
+@slot.add,slot.query > slot.query
+?còn {ngay} thì sao
+?thế {ngay} học gì
+?mấy giờ tan
+?học phòng nào
+?{ngay} thì trống không
+?tiết đầu mấy giờ
+@slot.query > slot.skip
+!hôm đó nghỉ rồi, bỏ đi
+!nghỉ buổi đó giúp
+=thầy báo nghỉ rồi
+!bỏ tiết đầu
+@focus.start > focus.start
+!thêm {phut} nữa
+!cho thêm {phut}
+!dừng lại đi
+!nghỉ chút đã
+!làm phiên nữa đi
+!kéo dài thêm {phut}
+@focus.start > focus.report
+?còn bao lâu nữa
+?được bao nhiêu rồi
+?mấy phút nữa hết
+?hôm nay tổng cộng mấy tiếng rồi
+@card.review > card.review
+!từ tiếp theo
+!cho từ khác
+!mình chịu, đáp án là gì
+!lại lần nữa
+!tiếp đi
+=khó quá, từ dễ hơn đi
+!thêm mười từ nữa
+@draft.new > draft.edit
+!ngắn hơn chút
+!lịch sự hơn đi
+!thân mật hơn được không
+!viết lại đi
+!bỏ câu cuối đi
+!thêm lời xin lỗi vào
+!đổi xưng hô thành em
+!bớt sến lại
+!cho mình bản khác
+=dài quá
+=nghe hơi cứng
+!thêm lý do vào
+!dịch sang tiếng Anh giúp
+=chưa ưng lắm
+@draft.new,draft.edit > remind.add
+!{khi} nhắc mình gửi tin này
+!sáng mai nhắc mình gửi nhé
+!để {khi} nhắc gửi
+@link.digest > link.digest
+!ngắn hơn nữa
+!nói rõ phần cuối
+?kết luận là gì
+?ai viết vậy
+?thế có đáng đọc không
+!gạch đầu dòng ra đi
+@link.digest > note.add
+!lưu bài này lại
+!ghi vào sổ giúp mình
+!cất để đọc sau
+!lưu ý chính đó
+@car.km,car.service > car.query
+?thế khi nào thay tiếp
+?còn bao nhiêu km nữa thì thay
+?lần sau là khi nào
+?tới hạn chưa
+@rent.set,rent.meter > rent.split
+?thế mỗi đứa bao nhiêu
+!chia đi
+?vậy phòng này đóng bao nhiêu
+!tính ra giúp
+!chia cho 3 người nhé
+@rent.split > rent.query
+?ai chưa đóng
+?tổng hết bao nhiêu
+?riêng điện bao nhiêu
+?tháng trước thì sao
+@poll.create > poll.vote
+=mình chọn {phieu}
+={phieu} đi
+=một phiếu {phieu}
+=theo cái đầu
+={phieu} nhé cả nhà
+@poll.create,poll.vote > poll.close
+!chốt đi
+!thế thôi, chốt nhé
+?ai thắng rồi
+?kết quả sao
+!hết giờ, đóng lại
+@fund.create > fund.paid
+={nguoi} đóng rồi
+=mình đóng rồi nhé
+={nguoi} mới chuyển {tien}
+=xong phần {nguoi}
+@fund.create,fund.paid > fund.query
+?còn ai chưa đóng
+?được bao nhiêu rồi
+?thiếu mấy người nữa
+?giờ quỹ có bao nhiêu
+@gift.give > gift.receive
+?thế hồi trước {nguoi} mừng mình bao nhiêu
+?nhà đó đi mình mấy
+?ngày xưa họ bỏ bao nhiêu
+@briefing.set > briefing.set
+!sớm hơn đi, {gio}
+!đổi sang {gio}
+!thêm tin tức vào nữa
+!bỏ phần tin tức ra
+!thôi tắt đi
+@note.delete,expense.delete,remind.cancel,list.clear > undo.last
+!lấy lại đi
+!thôi đừng xóa
+!khôi phục lại giúp
+=ấy nhầm, lấy lại
+!hoàn tác đi
+=lỡ tay rồi
+!trả lại như cũ
+=không phải cái đó, lấy lại đi
+ủa xóa nhầm cái rồi
+chết, cái đó mình còn cần
+@remind.add,note.find,list.show,place.query > pick.nth
+=cái [đầu tiên|thứ nhất]
+=cái [thứ hai|số 2|thứ 2]
+=cái [cuối|cuối cùng]
+=cái [ở giữa|thứ ba|số 3]
+=số [1|2|3]
+=chọn số [1|2|3]
+=cái [trên|dưới]
+=cái kia cơ
+=lấy cái [đầu|cuối]
+=cái có {ngay}
+=cái lúc {gio}
+=[lựa chọn|phương án] [1|2|đầu]
+=cái nào mới nhất ấy
+=dòng thứ hai
+=cả hai
+=tất cả luôn
+cái mà mình vừa nói ấy
+=không phải cái đó, cái kế bên
+=ý là cái đầu
+@expense.add,remind.add,note.add,debt.lend,list.add > bot.stop
+=[thôi|à thôi] khỏi
+=không cần nữa
+=khỏi ghi
+=thôi để sau
+=bỏ đi
+=đừng lưu
+=mình hỏi vậy thôi
+=thôi mình tự làm
+=chưa cần đâu
+=không, cảm ơn
+=hủy
+=không ghi
+=để mình xem lại đã
+=chưa chắc nữa, để sau
+=thôi không làm nữa
+từ từ đã
+để mình nghĩ thêm
+@expense.add,remind.add,note.add,debt.lend,report.total > bot.wrong
+=không phải ý mình
+=hiểu sai rồi
+=mình đâu có bảo ghi
+=sai bét
+=ý mình hỏi thôi mà
+=mình đang hỏi chứ có bảo làm đâu
+=không phải vậy
+=đọc lại giùm đi
+=nhầm rồi bot ơi
+trời, nói vậy mà cũng ghi
+mình kể thôi chứ có nhờ đâu
+@expense.add,remind.add,note.add,debt.lend,list.add > bot.yes
+=[đúng|phải|chuẩn] rồi
+=[ừ|ờ|ừa] đúng
+=ok ghi đi
+=ừ lưu lại đi
+=được, làm luôn
+=chuẩn không cần chỉnh
+=vâng đúng ạ
+=đồng ý luôn
+=ừ cái đó đó
+=yes
+=chính nó
+=quá đúng
+@expense.add,remind.add,report.total,weather.rain > bot.hello
+=cảm ơn [nhé|nha|bạn]
+=ok cảm ơn
+=giỏi ghê
+=tuyệt
+=được việc phết
+=cảm ơn, để mình xem
+=nhanh thế
+=thank you
+=ngon

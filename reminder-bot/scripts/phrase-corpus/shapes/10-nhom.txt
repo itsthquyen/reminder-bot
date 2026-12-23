@@ -1,0 +1,128 @@
+@team.assign
+!giao [việc|] [cho|] {nguoi} {viec} {khi}
+!phân công {nguoi} {viec}
+!nhờ {nguoi} {viec} trước {khi}
+={nguoi} phụ trách {viec}
+={nguoi} lo vụ {viec}, hạn {khi}
+!giao {nguoi} {viec}, xong trước {ngay}
+!thêm việc {viec} cho {nguoi}
+!nhắc {nguoi} {viec} {khi}
+~dao
+={viec}, {nguoi} làm, hạn {khi}
+!{nguoi} {viec} nhé, {khi} xong
+~vong
+vụ {viec} để {nguoi} gánh nhé
+~dai
+họp xong rồi, chốt là {nguoi} {viec}, hạn {khi}, giao trong nhóm giúp mình
+@team.progress
+?[tiến độ|công việc] nhóm [thế nào|tới đâu] rồi
+?ai [chưa xong|còn việc|trễ hạn]
+?{nguoi} làm xong chưa
+!xem tiến độ
+!báo cáo tiến độ nhóm
+?việc nào sắp tới hạn
+?còn việc nào chưa ai nhận
+?nhóm còn mấy việc
+~dao
+?tiến độ nhóm
+~vong
+không thấy ai báo cáo gì, mọi người làm tới đâu rồi
+~dai
+mai phải báo sếp mà chưa biết ai xong ai chưa, tổng hợp giúp mình
+@team.done
+=[mình|tôi] xong việc [được giao|của nhóm] rồi
+=việc của [mình|tôi] xong rồi
+=phần [mình|tôi] hoàn thành rồi
+!đánh dấu việc nhóm {viec} xong
+={nguoi} xong {viec} rồi
+!xem việc của [mình|tôi] trong nhóm
+?nhóm giao [mình|tôi] việc gì
+~dao
+=việc nhóm, xong rồi
+~vong
+phần mình khỏi chờ nữa nhé cả nhà
+~dai
+thức tới hai giờ sáng mới làm xong phần nhóm giao, tick giúp mình
+@poll.create
+!tạo [bình chọn|vote] {bau}
+!mở bình chọn {bau}
+!lập khảo sát {bau}
+!cho cả nhóm bình chọn {bau}
+!hỏi ý kiến nhóm {bau}
+!tạo vote chọn giờ {bau}
+!bầu chọn {bau}
+~dao
+!{bau}, cho mọi người vote
+~vong
+cãi nhau mãi không xong, để số đông quyết: {bau}
+~dai
+nhóm mười người mười ý, mở bình chọn {bau} cho nhanh
+@poll.vote
+=[mình|tôi] [chọn|bầu|vote] {phieu}
+=cho [mình|tôi] một phiếu {phieu}
+=[mình|tôi] theo {phieu}
+!bỏ phiếu {phieu}
+!đổi phiếu sang {phieu}
+=một vé {phieu}
+=[mình|tôi] số 2
+~dao
+={phieu}, mình chọn
+~vong
+{phieu} là chân ái
+~dai
+phân vân mãi, thôi theo số đông vậy, {phieu}
+@poll.close
+!chốt [bình chọn|vote]
+!đóng bình chọn
+!kết thúc bình chọn
+?kết quả bình chọn thế nào
+?bên nào nhiều phiếu nhất
+!công bố kết quả
+!xem kết quả vote
+~dao
+!bình chọn, chốt đi
+~vong
+thôi hết giờ rồi, xem phe nào thắng
+~dai
+mọi người bầu xong hết rồi, khóa lại và báo kết quả cho cả nhóm nhé
+@fund.create
+!lập quỹ {tenquy} [mỗi người|] {tien}
+!tạo quỹ {tenquy}, mỗi người đóng {tien}
+!mở quỹ {tenquy}
+!thu quỹ {tenquy} {tien} một người
+!gây quỹ {tenquy} {tien}
+!bắt đầu thu tiền {tenquy}, {tien} mỗi người
+~dao
+!quỹ {tenquy}, {tien} một người
+~vong
+sắp tới {tenquy} rồi, mỗi đứa góp {tien} nhé
+~dai
+cả nhóm thống nhất {tenquy} mỗi người góp {tien}, mở quỹ giúp mình
+@fund.paid
+={nguoi} [đóng|nộp|góp] quỹ rồi
+={nguoi} [đóng|nộp] {tien} quỹ rồi
+=[mình|tôi] đóng quỹ rồi
+!đánh dấu {nguoi} đã đóng quỹ
+!ghi {nguoi} đóng quỹ {tien}
+!chi quỹ {tien} {mua}
+!rút quỹ {tien} mua đồ
+~dao
+=quỹ, {nguoi} đóng rồi
+~vong
+{nguoi} vừa dúi cho mình {tien} tiền quỹ
+~dai
+gặp {nguoi} ở cổng nên lấy luôn {tien} tiền quỹ, đánh dấu giúp mình
+@fund.query
+?quỹ còn [bao nhiêu|mấy]
+?ai chưa đóng quỹ
+?{nguoi} đóng quỹ chưa
+!xem quỹ nhóm
+!thống kê quỹ
+!nhắc mấy người chưa đóng quỹ
+?quỹ {tenquy} thu được bao nhiêu
+~dao
+?quỹ nhóm
+~vong
+không biết còn ai trốn đóng quỹ không
+~dai
+sắp phải đặt cọc rồi, xem quỹ thu được bao nhiêu và còn thiếu ai

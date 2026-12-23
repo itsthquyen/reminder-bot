@@ -1,0 +1,128 @@
+@guide.new
+?[bot|bạn] có gì mới
+?có [tính năng|chức năng] [nào|gì] mới [không|]
+?bản này cập nhật những gì
+?mới thêm được gì
+!cho [mình|tôi] xem tính năng mới
+!giới thiệu chức năng mới
+?[dạo này|gần đây] bot nâng cấp gì chưa
+?bot vừa học thêm gì
+!chỉ [mình|tôi] mấy cái mới
+?có trò gì mới không
+~dao
+?tính năng mới
+?mới có gì, kể nghe
+~vong
+nghe đồn bot vừa lên đời
+lâu rồi không dùng, giờ khác trước chỗ nào
+~dai
+hôm qua thấy bot im một lúc rồi chạy lại, chắc vừa nâng cấp, có thêm gì hay không
+@undo.last
+!hoàn tác
+!hoàn tác [việc vừa làm|cái vừa rồi|thao tác cuối]
+!quay lại như [cũ|lúc nãy|trước]
+!lấy lại [cái|khoản|lịch|ghi chú] vừa xóa
+!khôi phục [cái|khoản|lịch|ghi chú] vừa xóa
+!trả lại như cũ
+!rút lại cái vừa rồi
+!undo
+!hủy thao tác vừa rồi
+=[mình|tôi] lỡ tay xóa mất rồi, lấy lại giúp
+=xóa nhầm rồi
+~dao
+!cái vừa rồi, hoàn tác giúp
+!như cũ đi
+~vong
+[chết|toi] rồi bấm nhầm
+lỡ tay rồi, làm lại như ban nãy được không
+ủa đâu có muốn xóa đâu
+~dai
+con mình cầm máy bấm lung tung mất cái ghi chú rồi, lấy lại giúp mình
+vừa xóa xong mới nhớ là còn cần, khôi phục giúp mình với
+@find.all
+!tìm [tất cả|hết|mọi thứ] về {timall}
+!tìm {timall} ở mọi chỗ
+?có gì liên quan tới {timall} không
+!gom hết những gì về {timall}
+!lục tất cả xem có {timall} không
+?[mình|tôi] có gì về {timall}
+!cho xem mọi thứ liên quan {timall}
+!tra {timall} trong [cả|toàn bộ] sổ
+?những gì [mình|tôi] từng lưu về {timall}
+~dao
+?{timall}, có những gì
+!tất cả về {timall}, tìm giúp
+~vong
+{timall} nằm lẫn đâu đó, tiền bạc hay lịch gì không nhớ
+không nhớ là ghi chú hay lịch, nhưng có {timall}
+~dai
+đang làm hồ sơ quyết toán nên cần hết những gì dính tới {timall}, gom lại giúp mình
+@gift.give
+=mừng [cưới|đám cưới] {nguoi} {tien}
+=[đi|] mừng cưới {nguoi} [hết|] {tien}
+=phúng viếng {nguoi} {tien}
+=đi đám ma nhà {nguoi} {tien}
+=mừng thôi nôi con {nguoi} {tien}
+=mừng tân gia nhà {nguoi} {tien}
+=[đi|bỏ] phong bì {nguoi} {tien}
+=ăn cưới {nguoi} [đi|mừng|bỏ] {tien}
+!ghi tiền mừng {nguoi} {tien}
+?[mình|tôi] đã mừng {nguoi} bao nhiêu
+?đám cưới {nguoi} [mình|tôi] đi bao nhiêu
+~dao
+={tien} mừng cưới {nguoi}
+={nguoi}, mừng cưới {tien}
+~vong
+tháng này ngập trong thiệp hồng, {nguoi} {tien}
+có {nguoi} mới mất, gửi viếng {tien}
+~dai
+chạy từ cơ quan qua thẳng tiệc cưới {nguoi}, mừng {tien}, ghi lại để sau này còn biết
+hôm qua nhà {nguoi} có tang, mình ghé thắp nhang và phúng {tien}
+@gift.receive
+={nguoi} mừng [cưới|] [mình|tôi] {tien}
+={nguoi} đi đám cưới [mình|tôi] {tien}
+={nguoi} mừng tân gia [mình|tôi] {tien}
+={nguoi} phúng {tien}
+=[mình|tôi] nhận phong bì của {nguoi} {tien}
+!ghi {nguoi} mừng {tien}
+?{nguoi} mừng [mình|tôi] bao nhiêu
+?hồi đám cưới [mình|tôi] {nguoi} đi bao nhiêu
+~dao
+={tien} của {nguoi} mừng mình
+~vong
+mở phong bì thấy {nguoi} bỏ {tien}
+~dai
+đang ngồi mở phong bì đám cưới, của {nguoi} là {tien}, ghi vào sổ giúp mình
+@gift.lucky
+=lì xì [cháu|mấy đứa nhỏ|{nguoi}] {tien}
+=lì xì cho {nguoi} {tien}
+=mừng tuổi {nguoi} {tien}
+=được {nguoi} lì xì {tien}
+={nguoi} lì xì [mình|tôi] {tien}
+!ghi tiền lì xì {tien}
+?Tết này [mình|tôi] lì xì [hết|] bao nhiêu
+?[mình|tôi] được lì xì bao nhiêu
+=lì xì 5 đứa mỗi đứa {tien}
+=mừng tuổi ông bà {tien}
+~dao
+={tien} lì xì {nguoi}
+~vong
+mấy đứa nhỏ khoanh tay chúc một hồi, bay {tien}
+đầu năm bao đỏ phát ra {tien}
+~dai
+mùng một qua chúc Tết nhà {nguoi}, lì xì tụi nhỏ {tien}, ghi lại giúp mình
+@bank.alert
+=TK {stk} GD -{tiennh} SD {tiennh2}
+=TK {stk} GD +{tiennh} SD {tiennh2}
+=[VCB|BIDV|TCB|MB] TK {stk} [-|+]{tiennh} VND
+=số dư TK {stk} thay đổi [-|+]{tiennh}
+=tài khoản {stk} vừa bị trừ {tiennh}
+=tài khoản {stk} vừa được cộng {tiennh}
+!đọc tin ngân hàng này: TK {stk} GD [-|+]{tiennh}
+!ghi giúp giao dịch TK {stk} [-|+]{tiennh}
+~dao
+=[-|+]{tiennh} TK {stk}
+~vong
+ngân hàng mới nhắn trừ {tiennh} mà không biết vụ gì
+~dai
+điện thoại vừa kêu ting, tin báo TK {stk} GD -{tiennh}, ghi vào sổ giúp mình

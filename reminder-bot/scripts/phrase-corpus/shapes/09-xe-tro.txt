@@ -1,0 +1,123 @@
+@car.km
+=xe [đang|đi được|chạy được|] {km} [km|cây|cây số]
+=số km hiện tại {km}
+=[đồng hồ|công tơ mét] xe chỉ {km}
+!ghi số km xe {km}
+!cập nhật số km {km}
+!lưu km xe {km}
+=xe [mình|tôi] lên {km} cây rồi
+=odo {km}
+~dao
+={km} km, xe mình
+~vong
+mới đó mà xe đã {km} cây rồi
+~dai
+vừa đi về quê lên, xe giờ {km} km, cập nhật giúp mình
+@car.service
+=[mới|vừa|đã] [thay nhớt|thay lốp|bảo dưỡng|thay má phanh] ở {km} km
+=thay nhớt lúc {km} cây
+!ghi lần thay nhớt {km} km
+!lưu lần bảo dưỡng {km} km
+=hôm nay thay nhớt xe
+=xe [vừa|mới] bảo dưỡng xong
+=thay lọc gió ở {km}
+=hôm qua đem xe đi bảo dưỡng
+!nhắc thay nhớt mỗi 2.000 km
+~dao
+={km} km, thay nhớt rồi
+~vong
+xe mới được chăm sóc lại, nhớt mới tinh ở {km} cây
+~dai
+đem xe ra tiệm chờ cả tiếng, thay nhớt ở {km} km, ghi lại giúp mình
+@car.query
+?[khi nào|bao giờ|chừng nào] [phải|] [thay nhớt|bảo dưỡng xe|thay lốp]
+?[mấy km nữa|bao nhiêu cây nữa] thì thay nhớt
+?lần trước thay nhớt [khi nào|ở bao nhiêu km]
+?xe [mình|tôi] đi được bao nhiêu km rồi
+?tới hạn [đăng kiểm|bảo dưỡng] chưa
+?bao giờ hết hạn [đăng kiểm|bảo hiểm xe]
+!xem lịch bảo dưỡng xe
+!xem lịch sử sửa xe
+?xe đã tới lúc thay nhớt chưa
+?tiền xe {ky} hết bao nhiêu
+~dao
+?lịch bảo dưỡng xe
+?thay nhớt, khi nào nhỉ
+~vong
+xe chạy ì ì chắc lâu quá chưa thay nhớt
+không biết xe còn hạn đăng kiểm không
+~dai
+sắp đi đường dài mà không nhớ xe bảo dưỡng lần cuối khi nào, xem giúp mình
+hôm qua thấy công an chốt đường mà giật mình, xe mình còn hạn đăng kiểm không
+@car.inspect
+=[đăng kiểm|bảo hiểm xe] [hết hạn|tới hạn] {ngaythang}
+=xe [đăng kiểm|kiểm định] tới {ngaythang}
+!nhắc [đăng kiểm|gia hạn bảo hiểm xe] trước {ngaythang}
+!lưu hạn đăng kiểm {ngaythang}
+!ghi hạn bảo hiểm xe {ngaythang}
+=xe mới đăng kiểm, hạn tới {ngaythang}
+~dao
+={ngaythang} hết hạn đăng kiểm
+~vong
+năm ngoái quên đăng kiểm bị phạt, năm nay hạn là {ngaythang}
+~dai
+vừa đi đăng kiểm về, tem ghi hạn {ngaythang}, nhớ báo mình trước nhé
+@rent.set
+=phòng {tien}, điện {giadien} một số, nước {gianuoc} một người
+=tiền phòng {tien}, điện {giadien} một ký
+!khai phòng trọ giá {tien}
+!cài giá phòng {tien}, điện {giadien}
+!lưu tiền thuê nhà {tien} một tháng
+!thêm phòng trọ {tien}
+=chủ nhà tăng giá phòng lên {tien}
+!sửa giá điện thành {giadien}
+~dao
+={tien} tiền phòng, {giadien} tiền điện
+~vong
+chỗ mình thuê {tien} một tháng chưa kể điện {giadien}
+~dai
+mới dọn về chỗ mới, phòng {tien}, điện {giadien} một số, khai lại giúp mình
+@rent.meter
+=số điện [tháng này|] {sodien}
+=số nước [tháng này|] {sonuoc}
+=công tơ điện {sodien}
+!ghi số điện {sodien}
+!ghi số điện {sodien}, số nước {sonuoc}
+!nhập chỉ số điện {sodien}
+=đồng hồ điện chỉ {sodien}
+=điện cũ 1200 mới {sodien}
+~dao
+={sodien} số điện tháng này
+~vong
+mới ra ngó công tơ, thấy {sodien}
+~dai
+chủ nhà vừa xuống chốt điện, số mới là {sodien}, ghi lại giúp mình
+@rent.split
+!chia tiền [trọ|phòng|điện nước]
+!chia tiền trọ [cho 3 người|cho 4 người|theo đầu người]
+!tính tiền trọ tháng này
+?mỗi người [đóng|góp] bao nhiêu tiền phòng
+!tính xem mỗi đứa trả bao nhiêu
+!chia đều tiền nhà
+=có 3 người ở, chia tiền giúp
+~dao
+!tiền trọ, chia đi
+~vong
+tới ngày đóng tiền nhà rồi, ai góp mấy đây
+~dai
+chủ nhà vừa đưa giấy báo, bốn đứa ở chung mà một đứa về quê nửa tháng, chia sao cho công bằng
+@rent.query
+?tiền trọ {ky} bao nhiêu
+?tiền [điện|nước] phòng {ky} bao nhiêu
+?ai chưa đóng tiền phòng
+?{nguoi} đóng tiền phòng chưa
+!xem bảng tiền trọ
+!xem tiền phòng {ky}
+?điện {ky} dùng bao nhiêu số
+?hôm nào đóng tiền nhà
+~dao
+?tiền phòng {ky}
+~vong
+{ky} tiền nhà có tăng không ta
+~dai
+bạn cùng phòng hỏi phải đưa mình bao nhiêu, xem giúp tiền trọ {ky}

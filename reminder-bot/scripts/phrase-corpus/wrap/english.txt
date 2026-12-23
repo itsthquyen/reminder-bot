@@ -1,0 +1,96 @@
+# từ tiếng Việt | từ tiếng Anh hay chêm vào
+lịch họp|meeting/lịch meeting
+cuộc họp|meeting/cuộc meeting
+buổi họp|meeting
+họp|meeting/họp
+lời nhắc|reminder/remind
+nhắc nhở|reminder
+nhắc|remind/nhắc
+báo thức|alarm
+lịch hẹn|appointment/lịch hẹn
+lịch trình|schedule
+lịch|schedule/calendar/lịch
+hủy|cancel
+dời|move/dời/reschedule
+lùi|delay/lùi
+ghi chú|note
+ghi lại|note lại
+ghi|note/ghi
+lưu lại|save lại/note lại
+lưu|save/lưu
+danh sách đi chợ|shopping list/list đi chợ
+danh sách mua sắm|shopping list
+danh sách|list
+kiểm tra|check
+xem|check/view/xem
+thời tiết|weather
+tin tức|news
+chi tiêu|spending/chi tiêu
+tổng cộng|total
+tổng|total
+khách hàng|client/khách
+khách|client/khách
+sếp|boss/sếp
+báo cáo|report/báo cáo
+hạn chót|deadline
+gửi|send/gửi
+tạo|create/tạo
+thêm|add/thêm
+xóa|delete/remove
+bỏ|remove/bỏ
+sửa|edit/update/fix
+đặt|set/book/đặt
+cập nhật|update
+ăn trưa|lunch/ăn trưa
+ăn sáng|breakfast/ăn sáng
+ăn tối|dinner
+cà phê|coffee/cf
+hôm nay|today/hôm nay
+ngày mai|tomorrow/ngày mai
+tuần này|this week/tuần này
+tháng này|this month/tháng này
+cuối tuần|weekend/cuối tuần
+mật khẩu|password/pass
+hạn mức|budget/limit
+ngân sách|budget
+lương|salary/lương
+thưởng|bonus
+ví|wallet/ví
+hóa đơn|bill
+số dư|balance
+cân nặng|weight/cân nặng
+tập trung|focus
+ôn|review/ôn
+từ vựng|vocab
+bình chọn|vote/poll
+quỹ|fund/quỹ
+tóm tắt|summary/tóm tắt
+bản nháp|draft
+tin nhắn|message/tin nhắn
+cài đặt|setting/settings
+tính năng|feature/tính năng
+hoàn tác|undo
+tìm|search/find/tìm
+xong|done/xong
+bắt đầu|start/bắt đầu
+dừng|stop
+xuất|export
+so sánh|compare/so sánh
+giá|price/giá
+nhật ký|diary/nhật ký
+giúp mình|giúp mình/help mình
+ghi âm|record
+ứng dụng|app
+điện thoại|phone/điện thoại
+đường dẫn|link
+bài viết|bài post/article
+rảnh|free/rảnh
+bận|busy/bận
+quan trọng|important
+gấp|urgent/gấp
+tổng hợp|summary/tổng hợp
+tổng kết|tổng kết
+thử kể xem|thử kể xem
+gửi xe|gửi xe
+đặt cọc|đặt cọc
+bỏ phiếu|vote
