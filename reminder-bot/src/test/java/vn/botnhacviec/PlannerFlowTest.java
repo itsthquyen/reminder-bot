@@ -74,11 +74,14 @@ class PlannerFlowTest extends FlowTestBase {
     long id(String msg) { return Long.parseLong(msg.substring(msg.lastIndexOf('#')+1)); }
     String telegram(String s) {
         bot.handle(IncomingMessage.text(Channel.TELEGRAM,chat,chat,true,"An",s).withSourceId(UUID.randomUUID().toString()));
-        return telegram.last(chat).text();
+        var last=telegram.last(chat);
+        // Mã xác nhận nằm trong nút Lưu, viết lại thành dòng lệnh để thử cả đường gõ tay
+        return last.text()+last.buttons().stream().flatMap(List::stream).map(OutgoingMessage.Button::data).filter(d->d.startsWith("plan:s:"))
+                .map(d->"\n/plan lưu "+d.substring(d.lastIndexOf(':')+1)).collect(Collectors.joining());
     }
 
     @Test void actualChatWithCorrectionExpiryAndStalePreview() {
-        assertThat(telegram("/plan")).contains("68 ","117 ");
+        assertThat(telegram("/plan ?")).contains("68 ","117 ");
         String first=telegram("Mai 9h gặp khách khoảng một tiếng");
         assertThat(first).contains("09:00","10:00");
         String second=telegram("/plan sửa|2|45");
@@ -312,7 +315,7 @@ class PlannerFlowTest extends FlowTestBase {
 
     @Test void realGroupRoutingAndRevokedRole() {
         String room="-"+chat;
-        bot.handle(IncomingMessage.text(Channel.TELEGRAM,chat,room,false,"An","/plan").withGroup("Nhà",List.of()));
+        bot.handle(IncomingMessage.text(Channel.TELEGRAM,chat,room,false,"An","/plan ?").withGroup("Nhà",List.of()));
         assertThat(telegram.last(room).text()).contains("@"+ws.getId());
         save(prefix+"108|ca|mai 10:00|60|1");
         String pending=confirm(say(b,prefix+"108|ca|nhận"));

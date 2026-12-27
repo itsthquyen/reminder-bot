@@ -75,7 +75,10 @@ public class ChatCommandServiceImpl implements ChatCommandService {
         AppUser user = ctx.user();
 
         switch (cmd) {
-            case "start" -> reply.send(ReplyBuilder.welcome(user.getDisplayName()));
+            case "start" -> {
+                reply.send(ReplyBuilder.start(user.getDisplayName()));
+                reply.send(ReplyBuilder.tryOut());
+            }
             case "help", "huongdan", "trogiup" -> reply.send(ReplyBuilder.help());
             case "menu" -> reply.send(ReplyBuilder.menu());
             case "id" -> reply.send(ReplyBuilder.text(ChatCommandMessages.MA_CUA_BAN_LA.formatted(msg.channel(), msg.externalUserId())));

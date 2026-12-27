@@ -1,12 +1,23 @@
 # 24 · Dùng 50 chức năng trong /plan
 
-Gõ `/plan` trong chat riêng để xem mẫu và mã người dùng. Trong nhóm, gõ `/plan` để xem mã nhóm và lệnh nhóm. Thay `@12` bằng mã nhóm thật, thay các số định danh ví dụ bằng mã bot trả về. Không dùng tên Telegram thay cho mã số.
+## Dùng bằng nút
+
+1. Gõ `/plan` hoặc bấm **📅 Kế hoạch** ở bàn phím dưới ô nhập. Chọn Lịch, Việc, Tiền, Nhà hoặc Nhóm rồi chọn một việc.
+2. Bot hỏi từng câu. Bấm nút có sẵn hoặc gõ tự nhiên như “thứ 6”, “3h chiều”, “1 tiếng rưỡi”, “500.000”. Danh sách dài thì gõ vài chữ trong tên.
+3. Đọc bản xem trước rồi bấm **Lưu**, **Đổi giờ** (với lịch hẹn) hoặc **Hủy**. Chưa bấm Lưu thì chưa có gì thay đổi.
+4. Lưu nhầm thì bấm **Hoàn tác** trong 10 phút. Nút này không có với các việc ghi vào sổ tiền, danh sách đi chợ, quỹ nhóm đã chi, khóa sổ, kỳ nghỉ, liên kết thiết bị hoặc tin đã gửi vào nhóm. Bot cũng từ chối nếu dữ liệu đã đổi sau lần lưu đó.
+
+Gõ “thôi” để dừng giữa chừng. Câu hỏi để quá 10 phút thì tự bỏ. Trong nhóm, câu trả lời gõ tay phải đi sau `/plan`, ví dụ `/plan trực`, và nút của ai chỉ người đó bấm được. Từ chat riêng, bấm **Nhóm** để chọn nhóm theo tên, không cần nhớ mã. Trên Zalo, trả lời bằng số thay cho nút.
+
+## Gõ lệnh
+
+Phần còn lại dành cho ai thích gõ. Gõ `/plan ?` trong chat riêng để xem mẫu và mã người dùng. Trong nhóm, gõ `/plan ?` để xem mã nhóm và lệnh nhóm. Thay `@12` bằng mã nhóm thật, thay các số định danh ví dụ bằng mã bot trả về. Không dùng tên Telegram thay cho mã số.
 
 ## Thử nhanh
 
 1. Nhắn “Mai 9h gặp khách khoảng một tiếng”. Đọc bản xem trước và cảnh báo nếu có trùng lịch.
 2. Nhắn “Chiều đi, nhớ chừa 15 phút trước đó để chuẩn bị”. Bot đề xuất 14h và đặt giờ gửi nhắc lúc 13h45. Để đổi sang 15h, nhắn `/plan sửa|1|mai 15:00`.
-3. Sao chép dòng `/plan lưu …` mới nhất để xác nhận hoặc nhắn `/plan hủy`. Mã dùng một lần trong 10 phút, theo tài khoản, cuộc trò chuyện và không gian làm việc. Nếu dữ liệu liên quan thay đổi, xem lại trước khi lưu.
+3. Bấm **Lưu** dưới bản xem trước mới nhất, hoặc nhắn `/plan hủy`. Nút dùng một lần trong 10 phút, theo tài khoản, cuộc trò chuyện và không gian làm việc. Nếu dữ liệu liên quan thay đổi, xem lại trước khi lưu.
 4. Nhắn `/plan 67` để lấy mã lịch. Ví dụ `/plan dời|42|+2 14:00` dời lịch 42 sang 14h ngày kia.
 
 **Cách nhập.** Có thể thay tên bằng số, ví dụ `/plan 68|mai 09:00|45|họp`. Tên lệnh chấp nhận chữ không dấu. Các ô sau tên đếm từ 1 khi sửa. Ngày dùng `hôm nay`, `mai`, `+7` hoặc `2027-03-25`. Giờ theo múi giờ tài khoản hoặc nhóm. Tiền dùng số đồng, `k` hoặc `tr`. Dùng dấu chấm cho số thập phân bên trong danh sách có dấu phẩy. Mọi tên trong cùng một loại nên duy nhất kể cả khi bỏ dấu.

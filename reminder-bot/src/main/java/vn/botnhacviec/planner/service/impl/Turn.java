@@ -5,6 +5,7 @@ import java.util.*;
 import java.util.stream.*;
 import org.springframework.stereotype.Component;
 import vn.botnhacviec.planner.domain.Board;
+import vn.botnhacviec.planner.domain.PlannerUndo;
 import vn.botnhacviec.planner.domain.Board.*;
 import vn.botnhacviec.planner.repository.impl.*;
 import vn.botnhacviec.planner.constants.Commands;
@@ -28,6 +29,10 @@ final class Turn {
     final int id;
     final boolean group;
     final List<Runnable> actions=new ArrayList<>();
+    /** Lịch sắp bị sửa kèm trạng thái cũ, và lịch vừa tạo. Dùng để hoàn tác. */
+    final Map<Reminder,PlannerUndo.Mark> moved=new IdentityHashMap<>();
+    final List<Reminder> created=new ArrayList<>();
+    private int undoable;
     String result="";
     String proof="";
     boolean changed;
@@ -116,6 +121,21 @@ final class Turn {
         actions.add(action);
         return write(message);
     }
+
+    /** Việc chỉ đụng tới lịch nhắc nên trả lại được. */
+    void reversible(Runnable action) {
+        actions.add(action);
+        undoable++;
+    }
+
+    void change(Reminder reminder,Runnable action) {
+        moved.putIfAbsent(reminder,PlannerUndo.Mark.of(reminder));
+        reversible(action);
+    }
+
+    boolean reversible() { return actions.size()==undoable; }
+
+    static String code() { return UUID.randomUUID().toString().substring(0,8); }
 
     void audit(String key,String detail) {
         var log=board.history.computeIfAbsent(fold(key),k->new ArrayList<>());

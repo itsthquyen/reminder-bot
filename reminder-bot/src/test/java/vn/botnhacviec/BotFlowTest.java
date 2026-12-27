@@ -112,7 +112,8 @@ class BotFlowTest extends FlowTestBase {
     @Test
     void startCreatesUserWorkspaceAndWelcomes() {
         say("/start");
-        assertThat(fake.last(chat).text()).contains("Chào Minh").contains("mai 8h nộp bài");
+        assertThat(fake.to(chat).getFirst().text()).contains("Chào Minh").contains("mai 8h nộp bài");
+        assertThat(fake.last(chat).buttons()).hasSize(2);
         var acc = accounts.findByChannelAndExternalUserId(Channel.TELEGRAM, chat).orElseThrow();
         assertThat(acc.isPrimary()).isTrue();
         assertThat(workspaces.findFirstByOwnerIdAndTypeOrderByIdAsc(acc.getUserId(), Workspace.Type.PERSONAL)).isPresent();

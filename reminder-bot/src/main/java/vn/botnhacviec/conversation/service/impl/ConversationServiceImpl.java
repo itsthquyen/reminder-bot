@@ -53,7 +53,7 @@ public class ConversationServiceImpl implements ConversationService {
     private static final Logger log = LoggerFactory.getLogger(ConversationServiceImpl.class);
     @org.springframework.beans.factory.annotation.Autowired
     @org.springframework.context.annotation.Lazy
-    private vn.botnhacviec.planner.service.PlannerService planner;
+    private PlannerReplyService planner;
     private static final int MAX_INPUT = 4000;
     private final ChannelRegistry channels;
     private final AssistantService assistant;
@@ -209,11 +209,7 @@ public class ConversationServiceImpl implements ConversationService {
             reply.send(ReplyBuilder.text(ConversationMessages.TIN_NHAN_DAI_QUA_KY));
             return;
         }
-        String planned=planner.answer(ctx,null,msg.externalChatId(),msg.text().strip());
-        if(planned!=null) {
-            reply.send(ReplyBuilder.text(planned));
-            return;
-        }
+        if (planner.said(ctx, msg, adapter)) return;
         // Nền tảng không có nút (Zalo): trả lời "1", "2"… = bấm nút tương ứng
         Optional<String> choice = adapter.supportsButtons() ? Optional.empty()
                 : sender.resolveChoice(ctx.account().getId(), text);
@@ -487,6 +483,10 @@ public class ConversationServiceImpl implements ConversationService {
             adapter.acknowledge(msg, result, result);
             return;
         }
+        if (data.startsWith(vn.botnhacviec.planner.service.PlannerTalkService.BUTTON_PREFIX)) {
+            planner.press(ctx, msg, adapter);
+            return;
+        }
         if (data.startsWith("opt:")) {
             String chosen = msg.privateChat() ? choicePromptService.option(account, data) : null;
             if (chosen == null) {
@@ -515,11 +515,11 @@ public class ConversationServiceImpl implements ConversationService {
             return;
         }
         coach.clear(account);
-        if (msg.privateChat() && data.startsWith("menu:") && ReplyBuilder.MENU_COMMANDS.containsKey(data.substring(5))) {
+        if (msg.privateChat() && ReplyBuilder.tapped(data) != null) {
             adapter.acknowledgeTap(msg);
             // Chạy như người dùng tự gõ câu lệnh.
             handle(IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(), true,
-                    msg.displayName(), ReplyBuilder.MENU_COMMANDS.get(data.substring(5))));
+                    msg.displayName(), ReplyBuilder.tapped(data)));
             return;
         }
         var item = ItemActionsPatterns.ACTION.matcher(data);

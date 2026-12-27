@@ -34,6 +34,7 @@ public class TelegramConfig {
     /** Menu lệnh hiện trong Telegram (tự đăng ký khi khởi động). */
     public static final List<Map<String, String>> COMMANDS = List.of(
             Map.of("command", "menu", "description", TelegramConfigMessages.BANG_NUT_BAM_NHANH),
+            Map.of("command", "plan", "description", TelegramConfigMessages.KE_HOACH),
             Map.of("command", "list", "description", TelegramConfigMessages.XEM_VIEC_SAP_TOI),
             Map.of("command", "xoa", "description", TelegramConfigMessages.XOA_NHAC_VD_2),
             Map.of("command", "sua", "description", TelegramConfigMessages.DOI_GIO_VD_SUA_2),

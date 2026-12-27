@@ -38,6 +38,7 @@ public class PlannerStore {
 
     public List<Long> due(Instant now) {
         db.update("delete from planner_draft where expires<=?",now.getEpochSecond());
+        db.update("delete from planner_talk where expires<=?",now.getEpochSecond());
         return db.queryForList("select workspace_id from planner_board where next_offer<=? order by next_offer limit 100",
                 Long.class,now.getEpochSecond());
     }
@@ -64,6 +65,26 @@ public class PlannerStore {
     public Optional<Draft> draft(long account,long ws,Instant now) {
         return db.query("select payload from planner_draft where account_id=? and workspace_id=? and expires>?",
                 (r,i)->read(r.getString(1),Draft.class),account,ws,now.getEpochSecond()).stream().findFirst();
+    }
+
+    /** Bản sao độc lập, giữ trạng thái trước khi một lệnh sửa bảng. */
+    public Board copy(Board board) {
+        return mapper.readValue(mapper.writeValueAsString(board),Board.class);
+    }
+
+    public void forget(long account,long ws,String kind) {
+        db.update("delete from planner_talk where account_id=? and workspace_id=? and kind=?",account,ws,kind);
+    }
+
+    public void keep(long account,long ws,String kind,Instant expires,Object data) {
+        forget(account,ws,kind);
+        db.update("insert into planner_talk(account_id,workspace_id,kind,expires,payload) values(?,?,?,?,?)",
+                account,ws,kind,expires.getEpochSecond(),crypto.encryptText(mapper.writeValueAsString(data)));
+    }
+
+    public <T> Optional<T> kept(long account,long ws,String kind,Instant now,Class<T> type) {
+        return db.query("select payload from planner_talk where account_id=? and workspace_id=? and kind=? and expires>?",
+                (r,i)->read(r.getString(1),type),account,ws,kind,now.getEpochSecond()).stream().findFirst();
     }
 
     public String role(long ws,long uid) {

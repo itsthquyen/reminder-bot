@@ -96,7 +96,7 @@ class Agenda {
     void clearWaiting(Turn t,Job j) {
         if(j.waitingReminder==null) return;
         reminders.lockPersonal(j.waitingReminder,t.uid).filter(r->r.getStatus()==Reminder.Status.PENDING)
-                .ifPresent(r->t.actions.add(()->r.setStatus(Reminder.Status.CANCELLED)));
+                .ifPresent(r->t.change(r,()->r.setStatus(Reminder.Status.CANCELLED)));
         j.waitingReminder=null;
     }
 
@@ -106,11 +106,12 @@ class Agenda {
 
     void create(Turn t,String label,LocalDateTime start,int minutes,int buffer,Job waiting) {
         check(t.instant(start.minusMinutes(buffer)).isAfter(t.now) && minutes<=1440 && buffer<=720,KIEM_TRA_GIO_THOI_LUONG_HOAC_KHOANG);
-        t.actions.add(()->{
+        t.reversible(()->{
             var r=new Reminder(t.ws,t.uid,t.ctx.account().getId(),label,null,t.instant(start),
                     t.instant(start.minusMinutes(buffer)),null,buffer==0?null:buffer,t.now);
             r.setWindow(minutes,buffer);
             reminders.save(r);
+            t.created.add(r);
             if(waiting!=null) waiting.waitingReminder=r.getId();
             t.result+=" #"+r.getId();
         });
@@ -164,13 +165,14 @@ class Agenda {
         check(buffer<=720 && fire.isAfter(t.now),GIO_GUI_PHAI_O_TUONG_LAI);
         String info="#"+r.getId()+" "+r.getContent()+" "+old+" → "+start+DEM+buffer+PHUT_N
                 +conflicts(t,start,minutes,buffer,r.getId());
-        return t.write(info,()->{
+        t.change(r,()->{
             r.schedule(t.instant(start),fire);
             if(t.id==71) {
                 r.setWindow(r.getDurationMinutes(),buffer);
                 r.setRemindBeforeMinutes(buffer);
             }
         });
+        return t.write(info);
     }
 
     private String batch(Turn t) {
@@ -189,7 +191,7 @@ class Agenda {
             check(fire.isAfter(t.now),GIO_GUI_DA_QUA);
             moved.add("#"+r.getId()+" "+r.getContent()+" "+old+" → "+start+" "
                     +conflicts(t,start,Objects.requireNonNullElse(r.getDurationMinutes(),1),r.getBufferMinutes(),r.getId()));
-            t.actions.add(()->r.schedule(t.instant(start),fire));
+            t.change(r,()->r.schedule(t.instant(start),fire));
         }
         check(!moved.isEmpty(),KHONG_CO_LICH_DON_PHU_HOP);
         return t.write(lines(moved));
@@ -232,10 +234,13 @@ class Agenda {
                 .map(r->Duration.between(r.getEventAt(),t.now).toDays()+NGAY+r.getId()+" "+r.getContent()).toList());
         var r=get(t,Long.parseLong(t.arg(1)),Reminder.Status.SENT);
         check(!r.isRecurring() && r.getEventAt().isBefore(t.now),VIEC_CHUA_QUA_HAN);
-        if(Set.of("xong","bo").contains(t.key(2))) return t.write(t.arg(2)+" "+r.getContent(),
-                ()->r.setStatus(t.key(2).equals("xong")?Reminder.Status.DONE:Reminder.Status.CANCELLED));
+        if(Set.of("xong","bo").contains(t.key(2))) {
+            t.change(r,()->r.setStatus(t.key(2).equals("xong")?Reminder.Status.DONE:Reminder.Status.CANCELLED));
+            return t.write(t.arg(2)+" "+r.getContent());
+        }
         var at=t.instant(t.at(2));
         check(at.isAfter(t.now),GIO_DA_QUA);
-        return t.write(r.getContent()+" → "+t.at(2),()->r.schedule(at,at));
+        t.change(r,()->r.schedule(at,at));
+        return t.write(r.getContent()+" → "+t.at(2));
     }
 }

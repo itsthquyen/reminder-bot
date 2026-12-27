@@ -37,9 +37,31 @@ public final class ReplyBuilder {
     /** Nút menu: khóa sau "menu:" → câu lệnh chạy hộ người dùng khi bấm. */
     public static final java.util.Map<String, String> MENU_COMMANDS = java.util.Map.of(
             "list", "/list", "notes", "/ghichu", "today", ReplyBuilderMessages.TONG_CHI_HOM_NAY, "month", ReplyBuilderMessages.THU_CHI_THANG_NAY,
-            "debts", ReplyBuilderMessages.SO_NO, "settings", "/caidat", "web", "/dangnhap", "help", "/help");
+            "debts", ReplyBuilderMessages.SO_NO, "settings", "/caidat", "web", "/dangnhap", "help", "/help", "plan", "/plan");
+
+    /** Câu mẫu để người mới làm thử bằng một lần bấm: khóa sau "try:" → câu chạy như tự gõ. */
+    private static final java.util.Map<String, String> TRY_OUT = java.util.Map.of(
+            "soon", ReplyBuilderMessages.TRY_SOON_TEXT, "tomorrow", ReplyBuilderMessages.TRY_TOMORROW_TEXT);
+
+    /** Câu lệnh chạy hộ khi bấm nút menu hoặc nút làm thử, null nếu là nút khác. */
+    public static String tapped(String data) {
+        if (data.startsWith("menu:")) return MENU_COMMANDS.get(data.substring(5));
+        return data.startsWith("try:") ? TRY_OUT.get(data.substring(4)) : null;
+    }
+
+    public static OutgoingMessage start(String name) {
+        String hi = name == null || name.isBlank() ? ReplyBuilderMessages.CHAO_BAN : ReplyBuilderMessages.CHAO.formatted(name);
+        return new OutgoingMessage(ReplyBuilderMessages.START_TEXT.formatted(hi), MENU);
+    }
+
+    public static OutgoingMessage tryOut() {
+        return new OutgoingMessage(ReplyBuilderMessages.TRY_OUT, List.of(
+                List.of(new Button(ReplyBuilderMessages.TRY_SOON, "try:soon")),
+                List.of(new Button(ReplyBuilderMessages.TRY_TOMORROW, "try:tomorrow"))));
+    }
 
     private static final List<List<Button>> MENU = List.of(
+            List.of(new Button(ReplyBuilderMessages.KE_HOACH, "menu:plan")),
             List.of(new Button(ReplyBuilderMessages.VIEC_SAP_TOI, "menu:list"), new Button(ReplyBuilderMessages.GHI_CHU, "menu:notes")),
             List.of(new Button(ReplyBuilderMessages.CHI_HOM_NAY, "menu:today"), new Button(ReplyBuilderMessages.THU_CHI_THANG_NAY_2, "menu:month")),
             List.of(new Button(ReplyBuilderMessages.SO_NO_2, "menu:debts"), new Button(ReplyBuilderMessages.CAI_DAT, "menu:settings")),

@@ -8,6 +8,8 @@ import vn.botnhacviec.planner.domain.Board;
 import vn.botnhacviec.planner.domain.Board.*;
 import vn.botnhacviec.planner.repository.impl.*;
 import vn.botnhacviec.planner.constants.Commands;
+import vn.botnhacviec.planner.dto.PlannerOutcome;
+import vn.botnhacviec.planner.dto.PlannerOutcome.State;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
 import vn.botnhacviec.user.dto.UserContext;
@@ -28,12 +30,13 @@ public class PlannerServiceImpl implements vn.botnhacviec.planner.service.Planne
     private final vn.botnhacviec.common.TimeProvider clock;
     private final vn.botnhacviec.user.repository.WorkspaceRepository workspaces;
     private final org.springframework.transaction.support.TransactionTemplate tx;
+    private final Rewind rewind;
     private static final Duration TTL=Duration.ofMinutes(10);
     @org.springframework.beans.factory.annotation.Value("${app.planner.enabled:true}")
     private boolean enabled;
 
     public PlannerServiceImpl(PlannerStore store,Agenda agenda,Projects projects,Finances finances,Home home,
-                              Rosters rosters,Teams teams,vn.botnhacviec.common.TimeProvider clock,
+                              Rosters rosters,Teams teams,Rewind rewind,vn.botnhacviec.common.TimeProvider clock,
                               vn.botnhacviec.user.repository.WorkspaceRepository workspaces,
                               org.springframework.transaction.support.TransactionTemplate tx) {
         this.store=store;
@@ -43,26 +46,60 @@ public class PlannerServiceImpl implements vn.botnhacviec.planner.service.Planne
         this.home=home;
         this.rosters=rosters;
         this.teams=teams;
+        this.rewind=rewind;
         this.clock=clock;
         this.workspaces=workspaces;
         this.tx=tx;
     }
 
+    @Override
     public String answer(UserContext user,Workspace group,String chat,String input) {
-        if(!enabled) return group==null?null:DA_TAT_KE_HOACH;
-        try {
+        var outcome=run(user,group,chat,input);
+        return outcome==null?null:outcome.typed();
+    }
+
+    @Override
+    public PlannerOutcome run(UserContext user,Workspace group,String chat,String input) {
+        if(!enabled) return group==null?null:shown(DA_TAT_KE_HOACH);
+        return guarded(CHUA_LUU,()->{
             String cmd=group==null?command(input):input.strip();
             if(cmd==null) return null;
-            if(cmd.isEmpty() || cmd.equals("?")) return help(user,group);
+            if(cmd.isEmpty() || cmd.equals("?")) return shown(help(user,group));
             check(cmd.length()<=900,LENH_QUA_DAI);
             return tx.execute(status->route(user,group,chat,cmd));
+        });
+    }
+
+    @Override
+    public PlannerOutcome undo(UserContext user,Workspace group,String chat,long scope,String code) {
+        return guarded("",()->tx.execute(status->{
+            Workspace ws=group!=null?group:scope==0?user.personal():member(user,scope);
+            var snapshot=store.lock(ws.getId());
+            var t=new Turn(user,ws,snapshot.board(),clock.now(),"");
+            check(!t.group || !store.role(t.ws,t.uid).isEmpty(),KHONG_CO_QUYEN_NHOM);
+            return new PlannerOutcome(State.CANCELLED,rewind.apply(t,chat,code,snapshot.revision()),scope,0,null);
+        }));
+    }
+
+    private PlannerOutcome guarded(String suffix,java.util.function.Supplier<PlannerOutcome> work) {
+        try {
+            return work.get();
         } catch(Rejected e) {
-            return e.getMessage()+CHUA_LUU;
+            return PlannerOutcome.rejected(e.getMessage()+suffix);
         } catch(IllegalArgumentException | ArithmeticException | DateTimeException | IndexOutOfBoundsException e) {
-            return SAI_DINH_DANG_CHUA_LUU_GO_PLAN;
+            return PlannerOutcome.rejected(SAI_DINH_DANG_CHUA_LUU_GO_PLAN);
         } catch(org.springframework.dao.DataIntegrityViolationException e) {
-            return KHONG_LUU_DUOC_KIEM_TRA_KHOA_SO;
+            return PlannerOutcome.rejected(KHONG_LUU_DUOC_KIEM_TRA_KHOA_SO);
         }
+    }
+
+    private static PlannerOutcome shown(String text) {
+        return new PlannerOutcome(State.SHOWN,text,0,0,null);
+    }
+
+    private Workspace member(UserContext user,long id) {
+        check(!store.role(id,user.user().getId()).isBlank(),KHONG_CO_QUYEN_NHOM);
+        return need(workspaces.findById(id).orElse(null));
     }
 
     private String command(String input) {
@@ -87,16 +124,14 @@ public class PlannerServiceImpl implements vn.botnhacviec.planner.service.Planne
         return lines(list);
     }
 
-    private String route(UserContext user,Workspace group,String chat,String cmd) {
+    private PlannerOutcome route(UserContext user,Workspace group,String chat,String cmd) {
         Workspace ws=group==null?user.personal():group;
-        String prefix="/plan ";
+        long via=0;
         if(group==null && cmd.startsWith("@")) {
             int end=cmd.indexOf(' ');
             check(end>1,THIEU_MA_NHOM_HOAC_LENH);
-            long id=Long.parseLong(cmd.substring(1,end));
-            check(!store.role(id,user.user().getId()).isBlank(),KHONG_CO_QUYEN_NHOM);
-            ws=need(workspaces.findById(id).orElse(null));
-            prefix+="@"+id+" ";
+            via=Long.parseLong(cmd.substring(1,end));
+            ws=member(user,via);
             cmd=cmd.substring(end+1).strip();
         }
         long scope=ws.getId(),account=user.account().getId();
@@ -111,7 +146,7 @@ public class PlannerServiceImpl implements vn.botnhacviec.planner.service.Planne
         String normalized=fold(cmd);
         if(Set.of("huy","thoi").contains(normalized)) {
             if(draft!=null) store.clear(account,scope);
-            return DA_HUY_KHONG_THAY_DOI_DU_LIEU;
+            return new PlannerOutcome(State.CANCELLED,DA_HUY_KHONG_THAY_DOI_DU_LIEU,via,0,null);
         }
         boolean save=normalized.startsWith("luu ");
         if(save) {
@@ -120,26 +155,31 @@ public class PlannerServiceImpl implements vn.botnhacviec.planner.service.Planne
         } else if(normalized.startsWith("sua|")) {
             check(draft!=null,KHONG_CON_BAN_NHAP);
             cmd=edit(draft.command(),cmd);
+        } else if(normalized.equals("xem lai")) {
+            check(draft!=null,KHONG_CON_BAN_NHAP);
+            cmd=draft.command();
         }
         var t=new Turn(user,ws,snapshot.board(),now,cmd);
         t.privateChannel=group==null;
         verify(t);
+        Board before=save?store.copy(snapshot.board()):null;
         String message=run(t);
         check(message.length()<3300,KET_QUA_DAI_HAY_THU_HEP_PHAM);
-        if(!t.changed) return message;
+        if(!t.changed) return new PlannerOutcome(State.SHOWN,message,via,t.id,null);
         String proof=message+t.proof;
         if(save) {
             check(draft.revision()==snapshot.revision() && draft.preview().equals(proof)
                     && draft.day().equals(t.today),DU_LIEU_DA_DOI_VUI_LONG_XEM);
             store.clear(account,scope);
             t.actions.forEach(Runnable::run);
-            t.audit(t.has(1)?t.key(1):t.args[0],message);
+            String label=t.has(1)?t.key(1):t.args[0];
+            t.audit(label,message);
             store.save(scope,snapshot);
-            return DA_LUU+message+t.result;
+            return new PlannerOutcome(State.SAVED,DA_LUU+message+t.result,via,t.id,rewind.remember(t,chat,before,snapshot.revision()+1,label));
         }
-        String code=UUID.randomUUID().toString().substring(0,8);
+        String code=code();
         store.draft(account,scope,now.plus(TTL),new Draft(code,cmd,proof,snapshot.revision(),t.uid,chat,t.today));
-        return XEM_TRUOC+message+"\n"+prefix+LUU+code+"\n"+prefix+SUA_SO_O_GIA_TRI_MOI+prefix+HUY_10_PHUT;
+        return new PlannerOutcome(State.PREVIEW,XEM_TRUOC+message,via,t.id,code);
     }
 
     private String edit(String previous,String input) {

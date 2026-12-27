@@ -19,6 +19,7 @@ public final class PlannerServiceImplText {
     public static final String DU_LIEU_DA_DOI_VUI_LONG_XEM = "Dữ liệu đã đổi, vui lòng xem lại.";
     public static final String DA_LUU = "Đã lưu · ";
     public static final String XEM_TRUOC = "Xem trước · ";
+    public static final String LENH = "/plan ";
     public static final String LUU = "lưu ";
     public static final String SUA_SO_O_GIA_TRI_MOI = "sửa|số ô|giá trị mới · ";
     public static final String HUY_10_PHUT = "hủy (10 phút)";

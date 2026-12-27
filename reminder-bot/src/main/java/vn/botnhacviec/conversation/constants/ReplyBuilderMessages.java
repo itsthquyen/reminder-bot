@@ -8,6 +8,15 @@ public final class ReplyBuilderMessages {
     public static final String CHAO = "Chào %s!";
     public static final String WELCOME_TEXT = "%s 👋\n\n%s";
 
+    // start
+    public static final String START_TEXT = "%s 👋\n\nMình là bot nhắc việc. Bạn cứ nhắn như nói chuyện, ví dụ “mai 8h nộp bài” hoặc “ăn trưa 50k”.";
+    public static final String TRY_OUT = "👇 Thử ngay một lời nhắc thật, không thích thì bấm Hủy:";
+    public static final String TRY_SOON = "⏰ 10 phút nữa uống nước";
+    public static final String TRY_SOON_TEXT = "nhắc tôi 10 phút nữa uống nước";
+    public static final String TRY_TOMORROW = "🌅 8h sáng mai tập thể dục";
+    public static final String TRY_TOMORROW_TEXT = "nhắc tôi 8h sáng mai tập thể dục";
+    public static final String KE_HOACH = "📅 Kế hoạch";
+
     // shared
     public static final String TONG_CHI_HOM_NAY = "tổng chi hôm nay";
     public static final String THU_CHI_THANG_NAY = "thu chi tháng này";

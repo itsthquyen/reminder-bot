@@ -47,8 +47,7 @@ public class PlannerLedger {
                 uid,wallet,day,delta,crypto.encryptText(reason));
     }
 
-    public List<Entry> entries(long uid,LocalDate day,Long id) {
-        String sql="""
+    private static final String ENTRIES="""
             select e.id,e.spent_on,e.amount,e.label_enc,
             (select coalesce(sum(amount),0) from spending_entry where refund_of=e.id), e.wallet_id,
             case when exists(select 1 from statement_row where entry_id=e.id) then 'statement'
@@ -57,9 +56,24 @@ public class PlannerLedger {
             from spending_entry e where e.user_id=? and e.refund_of is null and not e.is_income
             and e.transfer_id is null and e.bill_id is null and
             """;
-        return db.query(sql+(id==null?"e.spent_on=? order by e.id":"e.id=?"),
+
+    public List<Entry> entries(long uid,LocalDate day,Long id) {
+        return read(id==null?"e.spent_on=? order by e.id":"e.id=?",uid,id==null?day:id);
+    }
+
+    /** Các khoản chi mới nhất kể từ {@code from}, mới trước cũ sau. */
+    public List<Entry> recent(long uid,LocalDate from) {
+        return read("e.spent_on>=? order by e.spent_on desc,e.id desc fetch first 40 rows only",uid,from);
+    }
+
+    public List<String> trips(long uid) {
+        return db.query("select title_enc from spending_trip where user_id=? order by id desc",(r,i)->crypto.decryptText(r.getString(1)),uid);
+    }
+
+    private List<Entry> read(String which,Object... args) {
+        return db.query(ENTRIES+which,
                 (r,i)->new Entry(r.getLong(1),r.getObject(2,LocalDate.class),r.getLong(3),crypto.decryptText(r.getString(4)),
-                        r.getLong(5),r.getObject(6,Long.class),r.getString(7),r.getBoolean(8)),uid,id==null?day:id);
+                        r.getLong(5),r.getObject(6,Long.class),r.getString(7),r.getBoolean(8)),args);
     }
 
     public void refund(long uid,long id,long amount,LocalDate day) {

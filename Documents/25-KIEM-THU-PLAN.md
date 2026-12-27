@@ -32,3 +32,12 @@ Trong thư mục `reminder-bot`, chạy `mvn package` để dựng giao diện, 
 - Các con số trên đo hành vi phần mềm với dữ liệu dựng sẵn. Chưa có đánh giá độc lập độ chính xác cho mọi cách diễn đạt tiếng Việt của 50 mục. Các thao tác phức tạp nên dùng cú pháp trong bảng lệnh.
 - Chưa thử đường truyền Telegram, Zalo, nhập sao kê ngân hàng thật hoặc giao diện web trên VPS. Kiểm tra ghép ba dòng dùng giao dịch trong cơ sở dữ liệu thử. Không có kết nối tới tài khoản ngân hàng.
 - Lịch lặp hỗ trợ đổi buổi kế tiếp. Ca theo chu kỳ cần số chu kỳ cụ thể. Bảng quyết toán trả trong chat. Quyền nhóm dựa trên thành viên đã được hệ thống ghi nhận. Không có đồng bộ liên tục thành viên từ nền tảng ngoài.
+
+## Bổ sung ngày 28/12/2026: menu và nút
+
+Toàn bộ **12.497/12.497** ca đạt trên H2, gồm 176 ca mới:
+
+- [PlannerMenuTest](../reminder-bot/src/test/java/vn/botnhacviec/PlannerMenuTest.java), 110 ca. Đi hết từng việc trong menu qua cuộc trò chuyện giả. Ngoài ra thử bấm Lưu hai lần, bấm nút của bản xem trước cũ, đổi giờ, hoàn tác, bỏ dở, nút của người khác trong nhóm và trả lời bằng số trên Zalo.
+- [AnswersTest](../reminder-bot/src/test/java/vn/botnhacviec/planner/service/impl/AnswersTest.java), 66 ca đọc ngày, giờ, thời lượng và số tiền gõ tay.
+
+Chưa chạy migration V42 và các câu truy vấn mới trên PostgreSQL. Cần làm trước khi deploy.

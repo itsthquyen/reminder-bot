@@ -5,6 +5,7 @@ public final class TelegramConfigMessages {
 
     // shared
     public static final String BANG_NUT_BAM_NHANH = "Bảng nút bấm nhanh";
+    public static final String KE_HOACH = "Lịch, việc, tiền, nhà và nhóm bằng nút bấm";
     public static final String XEM_VIEC_SAP_TOI = "Xem việc sắp tới";
     public static final String XOA_NHAC_VD_2 = "Xóa nhắc, vd: /xoa 2";
     public static final String DOI_GIO_VD_SUA_2 = "Đổi giờ, vd: /sua 2 9h";
