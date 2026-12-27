@@ -225,6 +225,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
     private FeatureResult expense(GroupMessage message, FundBoard board, OptionalLong amount, String label) {
         if (!treasurer(message, board)) return onlyTreasurer(board);
         if (amount.isEmpty()) return FeatureResult.ask(FundMessages.BALANCE.formatted(board.fund().getName(), money(board.balance())));
+        Long limit=board.fund().getApprovalLimit();
+        if(limit!=null && amount.getAsLong()>limit) return FeatureResult.ask(FundMessages.APPROVAL);
         String what = label == null || label.isBlank() ? null : label;
         var entry = funds.add(board.fund(), FundEntryKind.EXPENSE, FundEntryStatus.DONE, null, amount.getAsLong(), what, message.today(), message.userId());
         funds.log(board.fund(), FundMessages.LOG_EXPENSE.formatted(message.name(), money(entry.getAmount()), FundView.label(entry)));
@@ -234,6 +236,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
     }
 
     private FeatureResult edit(GroupMessage message, FundBoard board, TeamFundEntry entry, long amount) {
+        Long limit=board.fund().getApprovalLimit();
+        if(limit!=null && (entry.getAmount()>limit || amount>limit)) return FeatureResult.ask(FundMessages.APPROVAL);
         funds.log(board.fund(), FundMessages.LOG_EXPENSE_EDIT.formatted(message.name(), FundView.label(entry), money(entry.getAmount()), money(amount)));
         funds.changeEntry(entry, e -> e.setAmount(amount));
         open(message, FundConstants.EXPENSE_STEP, entry.getId().toString());

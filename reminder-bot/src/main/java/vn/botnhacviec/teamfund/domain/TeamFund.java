@@ -63,6 +63,11 @@ public class TeamFund {
 
     @Column(name = "created_at", nullable = false)
     private long createdAt;
+    @jakarta.persistence.Column(name="approval_limit")
+    private Long approvalLimit;
+
+    public Long getApprovalLimit() { return approvalLimit; }
+    public void setApprovalLimit(long value) { approvalLimit=value; }
 
     protected TeamFund() {
     }

@@ -44,6 +44,9 @@ import java.util.Optional;
 public class GroupConversationServiceImpl implements GroupConversationService {
 
     private static final Logger log = LoggerFactory.getLogger(GroupConversationServiceImpl.class);
+    @org.springframework.beans.factory.annotation.Autowired
+    @org.springframework.context.annotation.Lazy
+    private vn.botnhacviec.planner.service.PlannerService planner;
 
     private final UserService users;
     private final TeamService team;
@@ -106,6 +109,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             return;
         }
         switch (cmd) {
+            case "plan" -> reply.send(OutgoingMessage.of(planner.answer(actor,ws,msg.externalChatId(),arg)));
             case "start", "help", "huongdan" -> reply.send(OutgoingMessage.of(TeamReplyBuilder.groupHelp(botName())));
             case "doi_han" -> {
                 moveDeadline(actor,ws,reply,focus.get(actor.account().getId(),ws.getId(),AssignedTask.class),arg);

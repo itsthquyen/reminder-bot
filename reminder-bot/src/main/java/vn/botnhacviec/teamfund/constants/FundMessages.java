@@ -1,6 +1,7 @@
 package vn.botnhacviec.teamfund.constants;
 
 public final class FundMessages {
+    public static final String APPROVAL = "Khoản này cần hai người duyệt. Dùng /plan chi quỹ|nội dung|số tiền.";
 
     public static final String CREATED = "💰 Đã lập %s, mỗi người %s%s. %s giữ tiền.\nAi chuyển xong nhắn “em chuyển rồi”, thủ quỹ nhắn “Lan đóng rồi” để xác nhận.";
     public static final String CREATED_OPENING = "💰 Đã lập %s, đang có %s. %s giữ tiền.";

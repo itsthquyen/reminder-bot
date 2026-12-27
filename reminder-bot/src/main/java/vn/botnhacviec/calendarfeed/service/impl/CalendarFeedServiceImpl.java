@@ -38,6 +38,8 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private vn.botnhacviec.planner.repository.impl.PlannerStore devices;
     private final CalendarFeedRepository feeds;
     private final ReminderService reminders;
     private final TimetableService timetable;
@@ -85,6 +87,7 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
 
     @Override
     public void revoke(long userId) {
+        devices.revokeAll(userId);
         feeds.findById(userId).ifPresent(feeds::delete);
     }
 
@@ -106,7 +109,8 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
 
     @Override
     public Optional<String> read(String token) {
-        var feed = feeds.findByTokenHash(SessionTokens.sha256(token));
+        var hash = SessionTokens.sha256(token);
+        var feed = feeds.findByTokenHash(hash).or(() -> devices.owner(hash).flatMap(feeds::findById));
         var user = feed.flatMap(f -> users.findById(f.getUserId()));
         if (user.isEmpty()) return Optional.empty();
         feed.get().setLastReadAt(time.now().getEpochSecond());
@@ -141,7 +145,7 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
         for (int i = 0; i < CalendarFeedConstants.MAX_REPEATS && at.isBefore(last); i++) {
             Instant from = at.atZone(user.zone()).toInstant();
             ics.event("nhac-" + r.getId() + "-" + from.getEpochSecond() + "@botnhacviec", titles ? r.getContent() : CalendarFeedMessages.BUSY, null, from,
-                    from.plus(Duration.ofMinutes(CalendarFeedConstants.EVENT_MINUTES)), time.now(), false);
+                    from.plus(Duration.ofMinutes(r.getDurationMinutes()==null ? CalendarFeedConstants.EVENT_MINUTES : r.getDurationMinutes())), time.now(), false);
             if (rule == null) return;
             at = rule.afterOccurrence(at);
         }

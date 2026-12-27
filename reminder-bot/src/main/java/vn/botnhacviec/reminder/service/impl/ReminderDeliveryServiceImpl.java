@@ -60,6 +60,8 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
     private final AppProperties props;
     private final TransactionTemplate tx;
     private final MessageSendingService sender;
+    @org.springframework.beans.factory.annotation.Autowired
+    private vn.botnhacviec.planner.repository.impl.PlannerStore holidays;
     private final TeamService team;
     private final TeamNotificationService notifier;
     private final AccountGuardService guard;
@@ -151,7 +153,14 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
             nextEvent=md.atYear(year).atTime(8,0).atZone(zone).toInstant();
             nextFire=nextEvent;
         }
-        if(repeat.skip() && nextEvent!=null) {
+        boolean away = r.getGroupTaskId()==null && r.getDebtId()==null && holidays.skip(user.getId(), r.getFireAt(),
+                vn.botnhacviec.language.utils.ChatLanguage.fold(r.getContent()));
+        if (away && nextEvent==null) {
+            tx.executeWithoutResult(st -> reminders.findById(reminderId).filter(x -> x.getStatus()==Reminder.Status.SENDING)
+                    .ifPresent(x -> x.setStatus(Reminder.Status.CANCELLED)));
+            return;
+        }
+        if((repeat.skip() || away) && nextEvent!=null) {
             final Instant event=nextEvent, scheduled=nextFire;
             tx.executeWithoutResult(st->reminders.findById(reminderId).filter(x->x.getStatus()==Reminder.Status.SENDING)
                     .ifPresent(x->x.advanceRecurring(event,scheduled,now)));

@@ -44,6 +44,10 @@ Mở Telegram khi bot đã kết nối, nhắn `/start` rồi thử *“nhắc t
 
 ## 2. Cách dùng bot
 
+### Kế hoạch cá nhân và nhóm
+
+Gõ `/plan` để xem các lệnh 68–117. Ví dụ `/plan hẹn|mai 09:00|45|họp` cho xem trước một cuộc họp 45 phút. Xác nhận bằng dòng `/plan lưu` kèm mã bot trả về hoặc dùng `/plan hủy`. Xem [bảng lệnh và cách dùng theo ngữ cảnh](../Documents/24-HUONG-DAN-PLAN.md).
+
 ### Nhắn tự nhiên trong chat riêng
 
 Bot dùng quy tắc tiếng Việt ngay trên máy, dùng được cả khi tắt AI. Các lệnh cũ vẫn hoạt động.

@@ -6,6 +6,7 @@ RUN mvn -q -B dependency:go-offline
 COPY frontend/package.json frontend/package-lock.json ./frontend/
 COPY frontend/index.html frontend/vite.config.ts frontend/tsconfig.json ./frontend/
 COPY frontend/src ./frontend/src
+COPY frontend/public ./frontend/public
 COPY src ./src
 RUN mvn -q -B -DskipTests package
 

@@ -15,31 +15,7 @@ import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.constants.FeedbackReason;
 import vn.botnhacviec.conversation.constants.ItemEditTextPatterns;
 import vn.botnhacviec.conversation.dto.ChatReply;
-import vn.botnhacviec.conversation.service.AssistantOutputService;
-import vn.botnhacviec.conversation.service.ChatCommandService;
-import vn.botnhacviec.conversation.service.ChoicePromptService;
-import vn.botnhacviec.conversation.service.ConversationFeedbackService;
-import vn.botnhacviec.conversation.service.ConversationMemoryService;
-import vn.botnhacviec.conversation.service.ConversationService;
-import vn.botnhacviec.conversation.service.EverydayPhraseService;
-import vn.botnhacviec.conversation.service.GroupConversationService;
-import vn.botnhacviec.conversation.service.GroupFeatureReplyService;
-import vn.botnhacviec.conversation.service.IncomingFileService;
-import vn.botnhacviec.conversation.service.ItemDeletionService;
-import vn.botnhacviec.conversation.service.ItemEditService;
-import vn.botnhacviec.conversation.service.LearnedPhraseService;
-import vn.botnhacviec.conversation.service.MediaDraftService;
-import vn.botnhacviec.conversation.service.MessageSendingService;
-import vn.botnhacviec.conversation.service.PhotoRecallService;
-import vn.botnhacviec.conversation.service.PhraseTeachingService;
-import vn.botnhacviec.conversation.service.PlainQuestionTranslator;
-import vn.botnhacviec.conversation.service.ReminderButtonService;
-import vn.botnhacviec.conversation.service.ReminderCommandService;
-import vn.botnhacviec.conversation.service.ReminderDraftService;
-import vn.botnhacviec.conversation.service.SharedPhraseService;
-import vn.botnhacviec.conversation.service.ShownItemMemoryService;
-import vn.botnhacviec.conversation.service.TalkResetService;
-import vn.botnhacviec.conversation.service.TeachingButtonService;
+import vn.botnhacviec.conversation.service.*;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
 import vn.botnhacviec.conversation.utils.ClauseSplitter;
@@ -75,6 +51,9 @@ import java.util.Optional;
 public class ConversationServiceImpl implements ConversationService {
 
     private static final Logger log = LoggerFactory.getLogger(ConversationServiceImpl.class);
+    @org.springframework.beans.factory.annotation.Autowired
+    @org.springframework.context.annotation.Lazy
+    private vn.botnhacviec.planner.service.PlannerService planner;
     private static final int MAX_INPUT = 4000;
     private final ChannelRegistry channels;
     private final AssistantService assistant;
@@ -228,6 +207,11 @@ public class ConversationServiceImpl implements ConversationService {
         if (text.length() > MAX_INPUT) {
             shownItemMemoryService.clear(ctx.account().getId());
             reply.send(ReplyBuilder.text(ConversationMessages.TIN_NHAN_DAI_QUA_KY));
+            return;
+        }
+        String planned=planner.answer(ctx,null,msg.externalChatId(),msg.text().strip());
+        if(planned!=null) {
+            reply.send(ReplyBuilder.text(planned));
             return;
         }
         // Nền tảng không có nút (Zalo): trả lời "1", "2"… = bấm nút tương ứng

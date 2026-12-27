@@ -62,6 +62,19 @@ public class Reminder {
     @Column(name = "remind_before_minutes")
     private Integer remindBeforeMinutes;
 
+    @Column(name = "duration_minutes")
+    private Integer durationMinutes;
+    @Column(name = "buffer_minutes")
+    private Integer bufferMinutes;
+
+    public Integer getDurationMinutes() { return durationMinutes; }
+    public int getBufferMinutes() { return bufferMinutes == null ? 0 : bufferMinutes; }
+
+    public void setWindow(Integer duration, int buffer) {
+        durationMinutes = duration;
+        bufferMinutes = buffer;
+    }
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)

@@ -76,7 +76,6 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>runtime</scope>
         </dependency>
         <!-- Trang xem database H2 (/h2-console) khi chạy trên máy; Boot 4 tách thành module riêng -->
         <dependency>

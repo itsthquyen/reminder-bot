@@ -43,6 +43,8 @@ public class TeamServiceImpl implements TeamService {
     public static final Duration SHARE_TTL = Duration.ofDays(7);
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private vn.botnhacviec.team.repository.impl.TaskHistory history;
     private final WorkspaceRepository workspaces;
     private final WorkspaceMemberRepository members;
     private final WorkspaceChatRepository chats;
@@ -126,6 +128,7 @@ public class TeamServiceImpl implements TeamService {
         Instant now = time.now();
         ensureMember(ws.getId(), assignee.getId(), WorkspaceMember.Role.MEMBER, now);
         Task t = tasks.save(new Task(ws.getId(), truncate(title), assignee.getId(), actor.getId(), deadline, now));
+        history.record(t.getId(),actor.getId(),now,"-",deadline==null?t.getStatus():deadline);
         return new TaskAssignment(t, scheduleTask(ws,t,now));
     }
 
@@ -139,6 +142,7 @@ public class TeamServiceImpl implements TeamService {
                 (!actor.getId().equals(t.getCreatedBy()) && member.getRole()!=WorkspaceMember.Role.ADMIN &&
                         member.getRole()!=WorkspaceMember.Role.OWNER)) return Optional.empty();
         reminders.updateStatusForTask(id,Reminder.Status.PENDING,Reminder.Status.CANCELLED);
+        history.record(id,actor.getId(),time.now(),t.getDeadline(),deadline);
         t.reschedule(deadline);
         scheduleTask(ws,t,time.now());
         return Optional.of(t);
@@ -200,6 +204,7 @@ public class TeamServiceImpl implements TeamService {
             t.cancel();
         }
         reminders.updateStatusForTask(t.getId(), Reminder.Status.PENDING, Reminder.Status.CANCELLED);
+        history.record(t.getId(),actor.getId(),time.now(),Task.Status.TODO,t.getStatus());
         return new ChangeOutcome.Ok(t);
     }
 
