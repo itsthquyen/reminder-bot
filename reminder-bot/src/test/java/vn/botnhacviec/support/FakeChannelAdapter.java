@@ -34,6 +34,7 @@ public class FakeChannelAdapter implements ChannelAdapter {
 
     @Override
     public void sendPhoto(String chatId, String photoRef, byte[] backup, String caption) {
+        ReplySnapshot.photo(chatId, caption);
         photos.add(new Photo(chatId, photoRef, backup, caption));
     }
 
@@ -72,11 +73,13 @@ public class FakeChannelAdapter implements ChannelAdapter {
         if (k != null) {
             throw new ChannelException(k, "giả lập lỗi " + k);
         }
+        ReplySnapshot.sent(chatId, message);
         sent.add(new Sent(chatId, message));
     }
 
     @Override
     public void acknowledge(IncomingMessage callback, String toast, String appendText) {
+        ReplySnapshot.acknowledged(callback.externalChatId(), toast, appendText);
         acks.add(new Ack(callback.externalChatId(), toast, appendText));
     }
 

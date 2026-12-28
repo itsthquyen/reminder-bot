@@ -16,6 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Giữ cấu trúc mã: service chỉ là interface, code ở Impl, SQL ở repository, câu chữ và mẫu nhận dạng ở constants.
+ * Hàm ít nhánh, dòng ngắn, lớp không cần quá nhiều thành phần, các gói không gọi vòng nhau dù là vòng dài.
  * Chỗ cũ chưa sửa kịp nằm trong code-debt.txt. Con số ở đó chỉ được giảm.
  * Ghi lại sau khi giảm: chạy test với -Dcode.debt.write=true
  */
@@ -25,16 +26,23 @@ class CodeRulesTest {
     private static final Path DEBT = Path.of("src/test/resources/code-debt.txt");
     private static final int MAX_METHOD_LINES = 60;
     private static final int MAX_CLASS_LINES = 400;
+    private static final int MAX_BRANCHES = 20;
+    private static final int MAX_LINE_LENGTH = 160;
+    private static final int MAX_NEEDED = 10;
 
-    private static final Pattern COMMENT = Pattern.compile("(?s)/\\*.*?\\*/|(?m)^\\s*//.*$");
+    private static final Pattern COMMENT = Pattern.compile("(?s)/\\*.*?\\*/|(?m)^\\s*//[^\\n]*");
     private static final Pattern TEXT = Pattern.compile("\"((?:[^\"\\\\\\n]|\\\\.)*)\"");
     private static final Pattern VIETNAMESE = Pattern.compile("[à-ỹđÀ-ỸĐ]");
     private static final Pattern SQL = Pattern.compile("(?is)^\\s*(?:select\\s.+\\sfrom|insert into|update \\w+ set|delete from|merge into)\\b.*");
     private static final Pattern INLINE_REGEX = Pattern.compile("\\.(?:matches|replaceAll|replaceFirst)\\(\"[^\"]*[a-zA-Z]{2,}[^\"]*\"|Pattern\\.compile\\(\"");
     private static final Pattern TIME_NUMBER = Pattern.compile("getEpochSecond\\(\\) ?\\+ ?\\d{2,}|plusSeconds\\(\\d{2,}|\\bnow\\(\\) ?\\+ ?\\d{3,}");
     private static final Pattern HTTP_CODE = Pattern.compile("(?:new ApiException|ResponseEntity\\.status|setStatus)\\(\\d{3}");
-    private static final Pattern METHOD = Pattern.compile("^ {4}(?! )(?:@\\w+(?:\\([^)]*\\))? )*(?:(?:public|private|protected|static|final|synchronized) )*[\\w<>\\[\\], .?]+ (\\w+)\\(.*\\{\\s*$");
-    private static final Pattern STATEMENT = Pattern.compile("^ {4}(?:if|for|while|else|switch|try|return)\\b.*");
+    /** Đầu một hàm, kể cả khi danh sách tham số xuống dòng. */
+    private static final Pattern METHOD = Pattern.compile("(?m)^ {4}(?! )(?:@\\w+(?:\\([^)]*\\))?\\s+)*(?:(?:public|private|protected|static|final|synchronized|default)\\s+)*"
+            + "(?!return|new|if|for|while|switch|record|class|enum|interface)[\\w<>\\[\\],.? ]+\\s+(\\w+)\\([^;{}]*\\)\\s*(?:throws [\\w, ]+)?\\{");
+    private static final Pattern BRANCH = Pattern.compile("\\b(?:if|for|while|case|catch)\\b|&&|\\|\\||\\?(?!>)");
+    private static final Pattern NEEDED = Pattern.compile("(?m)^ {4}(?:private )?(?:final )?[A-Z][\\w<>, .]* \\w+;$");
+    private static final Pattern MODULE_NAME = Pattern.compile("\\bvn\\.botnhacviec\\.([a-z]\\w*)\\.");
 
     /** Tên quy tắc | file → số chỗ vi phạm. */
     private final Map<String, Integer> found = new TreeMap<>();
@@ -83,29 +91,62 @@ class CodeRulesTest {
 
         List<String> lines = source.lines().toList();
         if (!constants && lines.size() > MAX_CLASS_LINES) add("lớp quá " + MAX_CLASS_LINES + " dòng", path, lines.size());
-        int longMethods = 0;
-        for (int i = 0; i < lines.size(); i++) {
-            if (!METHOD.matcher(lines.get(i)).matches() || STATEMENT.matcher(lines.get(i)).matches()) continue;
-            int end = i + 1;
-            while (end < lines.size() && !lines.get(end).startsWith("    }")) end++;
-            if (end - i + 1 > MAX_METHOD_LINES) longMethods++;
+        if (!constants) {
+            add("dòng quá " + MAX_LINE_LENGTH + " ký tự", path, (int) lines.stream().filter(l -> l.length() > MAX_LINE_LENGTH).count());
+            add("tên gói viết thẳng trong mã", path, (int) lines.stream().filter(l -> !l.startsWith("import ") && !l.startsWith("package ") && MODULE_NAME.matcher(l).find()).count());
+            checkMethods(path, code);
         }
-        add("hàm quá " + MAX_METHOD_LINES + " dòng", path, longMethods);
+        if (implementation || path.contains("/rest/") || path.contains("/job/")) {
+            int needed = count(NEEDED, code);
+            if (needed > MAX_NEEDED) add("lớp cần quá " + MAX_NEEDED + " thành phần", path, needed);
+        }
+    }
+
+    private void checkMethods(String path, String code) {
+        String plain = TEXT.matcher(code).replaceAll("\"\"").replaceAll("'(?:[^'\\\\]|\\\\.)'", "' '").replaceAll("//.*", "");
+        int tooLong = 0;
+        var method = METHOD.matcher(plain);
+        while (method.find()) {
+            int end = method.end();
+            for (int depth = 1; depth > 0 && end < plain.length(); end++) {
+                if (plain.charAt(end) == '{') depth++;
+                else if (plain.charAt(end) == '}') depth--;
+            }
+            if (plain.substring(method.start(), end).lines().count() > MAX_METHOD_LINES) tooLong++;
+            int branches = count(BRANCH, plain.substring(method.end(), end)) + 1;
+            if (branches > MAX_BRANCHES) add("hàm quá " + MAX_BRANCHES + " nhánh", path + " " + method.group(1), branches);
+        }
+        add("hàm quá " + MAX_METHOD_LINES + " dòng", path, tooLong);
     }
 
     private void findPackageCycles() throws IOException {
         Map<String, TreeSet<String>> uses = new TreeMap<>();
-        Pattern imported = Pattern.compile("import (?:static )?vn\\.botnhacviec\\.(\\w+)\\.");
         for (Path file : sources()) {
             Path relative = MAIN.relativize(file);
             if (relative.getNameCount() < 2) continue;
             String module = relative.getName(0).toString();
-            var match = imported.matcher(Files.readString(file));
+            var match = MODULE_NAME.matcher(COMMENT.matcher(Files.readString(file)).replaceAll(""));
             while (match.find()) if (!match.group(1).equals(module)) uses.computeIfAbsent(module, k -> new TreeSet<>()).add(match.group(1));
         }
         uses.forEach((module, others) -> others.forEach(other -> {
             if (module.compareTo(other) < 0 && uses.getOrDefault(other, new TreeSet<>()).contains(module)) add("hai gói gọi vòng", module + " ↔ " + other, 1);
         }));
+        // Vòng dài A → B → C → A: hai gói tới được nhau thì chung một cụm
+        Map<String, TreeSet<String>> reach = new TreeMap<>();
+        for (String module : uses.keySet()) reach.put(module, reachable(module, uses));
+        var tangled = new TreeSet<String>();
+        reach.forEach((module, all) -> { if (all.contains(module)) tangled.add(module); });
+        tangled.forEach(module -> add("gói nằm trong cụm gọi vòng", module, 1));
+    }
+
+    private static TreeSet<String> reachable(String from, Map<String, TreeSet<String>> uses) {
+        var seen = new TreeSet<String>();
+        var next = new ArrayList<>(uses.getOrDefault(from, new TreeSet<>()));
+        while (!next.isEmpty()) {
+            String module = next.removeLast();
+            if (seen.add(module)) next.addAll(uses.getOrDefault(module, new TreeSet<>()));
+        }
+        return seen;
     }
 
     private static int count(Pattern pattern, String code) {

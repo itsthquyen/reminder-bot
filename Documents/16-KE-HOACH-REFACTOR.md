@@ -31,6 +31,8 @@ Danh sách nợ chưa về 0 như R9 đặt ra. Phần còn lại nằm trong `r
 
 Còn lại trong `code-debt.txt`: 24 cặp gói gọi vòng, 23 file có hàm dài hơn 60 dòng, 6 file có mẫu nhận dạng ngoài `constants`.
 
+Phần tiếp theo nằm ở [file 32](32-KE-HOACH-REFACTOR-DOT-3.md).
+
 ## 1. Tóm tắt
 
 - **Service chỉ là interface.** Toàn bộ code nằm trong `service/impl/...ServiceImpl.java`, giống HR-V5.
