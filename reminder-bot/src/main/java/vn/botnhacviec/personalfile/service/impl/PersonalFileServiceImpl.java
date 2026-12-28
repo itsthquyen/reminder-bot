@@ -82,9 +82,7 @@ public class PersonalFileServiceImpl implements PersonalFileService {
             Path in=dir.resolve(voice?"voice.ogg":"receipt.png");
             Path output=dir.resolve(voice?"voice.txt":"receipt.txt");
             Files.write(in,data);
-            List<String> args=voice?List.of(binary,in.toString(),"--language","vi","--model","base","--output_format","txt","--output_dir",dir.toString()):
-                    List.of(binary,in.toString(),dir.resolve("receipt").toString(),"-l","vie+eng");
-            if(binary.isBlank()) args=List.of("node",local.toString(),voice?"voice":"receipt",in.toString(),output.toString());
+            List<String> args = command(binary, voice, dir, in, output, local);
             var builder=new ProcessBuilder(args).redirectError(ProcessBuilder.Redirect.DISCARD).redirectOutput(ProcessBuilder.Redirect.DISCARD);
             if(binary.isBlank()) {
                 // Trên Linux, thư viện nhận giọng nói cần biết chỗ đặt tệp .so đi kèm
@@ -102,14 +100,35 @@ public class PersonalFileServiceImpl implements PersonalFileService {
         catch(InterruptedException ex) {Thread.currentThread().interrupt();throw ApiException.badRequest(PersonalFileMessages.DA_DUNG_NHAN_DANG);}
         finally {
             slots.release();
-            if(process!=null && process.isAlive()) {
-                process.descendants().forEach(ProcessHandle::destroyForcibly);
-                process.destroyForcibly();
-            }
-            if(dir!=null) try(var files=Files.list(dir)) {
-                for(Path path:files.toList()) Files.deleteIfExists(path);
-            } catch(IOException ignored) {}
-            if(dir!=null) try {Files.deleteIfExists(dir);} catch(IOException ignored) {}
+            stop(process);
+            deleteFolder(dir);
         }
+    }
+
+    private static void stop(Process process) {
+        if (process == null || !process.isAlive()) return;
+        process.descendants().forEach(ProcessHandle::destroyForcibly);
+        process.destroyForcibly();
+    }
+
+    /** Tệp tạm chứa dữ liệu riêng nên luôn xóa ngay, xóa không được thì thôi. */
+    private static void deleteFolder(Path dir) {
+        if (dir == null) return;
+        try (var files = Files.list(dir)) {
+            for (Path path : files.toList()) Files.deleteIfExists(path);
+        } catch (IOException ignored) {
+            // thử xóa thư mục ở dưới
+        }
+        try {
+            Files.deleteIfExists(dir);
+        } catch (IOException ignored) {
+            // hệ điều hành sẽ dọn thư mục tạm
+        }
+    }
+
+    private static List<String> command(String binary, boolean voice, Path dir, Path in, Path output, Path local) {
+        if (binary.isBlank()) return List.of("node", local.toString(), voice ? "voice" : "receipt", in.toString(), output.toString());
+        return voice ? List.of(binary, in.toString(), "--language", "vi", "--model", "base", "--output_format", "txt", "--output_dir", dir.toString())
+                : List.of(binary, in.toString(), dir.resolve("receipt").toString(), "-l", "vie+eng");
     }
 }

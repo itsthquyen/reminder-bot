@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.dto.AssignedTask;
 import vn.botnhacviec.conversation.service.GroupTaskCommandService;
 import vn.botnhacviec.conversation.service.GroupFactsService;
@@ -52,7 +53,7 @@ public class GroupTaskCommandServiceImpl implements GroupTaskCommandService {
         this.facts = facts;
     }
 
-    private static final Logger log = LoggerFactory.getLogger(GroupConversationServiceImpl.class);
+    private static final Logger log = LoggerFactory.getLogger(GroupTaskCommandServiceImpl.class);
 
     @Override
     public void moveDeadline(UserContext actor,Workspace ws,GroupReply reply,AssignedTask task,String when) {
@@ -72,76 +73,119 @@ public class GroupTaskCommandServiceImpl implements GroupTaskCommandService {
 
     @Override
     public void assign(String text, int cmdEnd, IncomingMessage msg, UserContext actor, Workspace ws, GroupReply reply) {
-        boolean[] mask = new boolean[text.length()];
-        for (int i = 0; i < cmdEnd; i++) {
+        Decision.firstOf(new AssignTurn(text, cmdEnd, msg, actor, ws, reply), true,
+                this::readTask, this::findAssignee, this::readDeadline, this::save);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class AssignTurn {
+        private final String text;
+        private final int cmdEnd;
+        private final IncomingMessage msg;
+        private final UserContext actor;
+        private final Workspace ws;
+        private final GroupReply reply;
+        private Mention first;
+        private String rest;
+        private AppUser assignee;
+        private ChannelAccount assigneeAcc;
+        private ZoneId zone;
+        private Instant deadline;
+        private String title;
+
+        private AssignTurn(String text, int cmdEnd, IncomingMessage msg, UserContext actor, Workspace ws, GroupReply reply) {
+            this.text = text;
+            this.cmdEnd = cmdEnd;
+            this.msg = msg;
+            this.actor = actor;
+            this.ws = ws;
+            this.reply = reply;
+        }
+    }
+
+    /** Bỏ phần lệnh và tên người khỏi nội dung việc. */
+    private Decision<Boolean> readTask(AssignTurn turn) {
+        boolean[] mask = new boolean[turn.text.length()];
+        for (int i = 0; i < turn.cmdEnd; i++) {
             mask[i] = true;
         }
-        Mention first = null;
-        for (Mention m : msg.mentions()) {
-            if (m.offset() < cmdEnd || m.offset() + m.length() > text.length()) {
+        turn.first = null;
+        for (Mention m : turn.msg.mentions()) {
+            if (m.offset() < turn.cmdEnd || m.offset() + m.length() > turn.text.length()) {
                 continue;
             }
             for (int i = m.offset(); i < m.offset() + m.length(); i++) {
                 mask[i] = true;
             }
-            if (first == null && !facts.isBot(m)) {
-                first = m;
+            if (turn.first == null && !facts.isBot(m)) {
+                turn.first = m;
             }
         }
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < text.length(); i++) {
-            sb.append(mask[i] ? ' ' : text.charAt(i));
+        for (int i = 0; i < turn.text.length(); i++) {
+            sb.append(mask[i] ? ' ' : turn.text.charAt(i));
         }
-        String rest = sb.toString().replaceAll("\\s+", " ").strip();
-        if (rest.isEmpty()) {
-            reply.send(OutgoingMessage.of(GroupConversationMessages.GO_GIAO_TEN_VIEC_HAN));
-            return;
+        turn.rest = sb.toString().replaceAll("\\s+", " ").strip();
+        if (turn.rest.isEmpty()) {
+            turn.reply.send(OutgoingMessage.of(GroupConversationMessages.GO_GIAO_TEN_VIEC_HAN));
+            return Decision.of(true);
         }
+        return Decision.next();
+    }
 
+    /** Người được giao: người đầu tiên được nhắc tên, không có thì là chính người gõ. */
+    private Decision<Boolean> findAssignee(AssignTurn turn) {
         // Người được giao
-        AppUser assignee;
-        ChannelAccount assigneeAcc;
-        if (first == null) {
-            assignee = actor.user();
-            assigneeAcc = actor.account();
-        } else if (first.externalUserId() != null) {
-            UserContext u = users.resolveMentioned(msg.channel(), first.externalUserId(), first.displayName());
-            assignee = u.user();
-            assigneeAcc = u.account();
+        if (turn.first == null) {
+            turn.assignee = turn.actor.user();
+            turn.assigneeAcc = turn.actor.account();
+        } else if (turn.first.externalUserId() != null) {
+            UserContext u = users.resolveMentioned(turn.msg.channel(), turn.first.externalUserId(), turn.first.displayName());
+            turn.assignee = u.user();
+            turn.assigneeAcc = u.account();
         } else {
-            Optional<ChannelAccount> acc = first.username() == null ? Optional.empty()
-                    : users.findByUsername(msg.channel(), first.username());
+            Optional<ChannelAccount> acc = turn.first.username() == null ? Optional.empty()
+                    : users.findByUsername(turn.msg.channel(), turn.first.username());
             if (acc.isEmpty()) {
-                reply.send(OutgoingMessage.of(GroupConversationMessages.MINH_CHUA_BIET_NHO_BAN.formatted(first.username())));
-                return;
+                turn.reply.send(OutgoingMessage.of(GroupConversationMessages.MINH_CHUA_BIET_NHO_BAN.formatted(turn.first.username())));
+                return Decision.of(true);
             }
-            assigneeAcc = acc.get();
-            assignee = users.find(assigneeAcc.getUserId()).orElseThrow();
+            turn.assigneeAcc = acc.get();
+            turn.assignee = users.find(turn.assigneeAcc.getUserId()).orElseThrow();
         }
+        return Decision.next();
+    }
 
+    /** Hạn và nội dung. */
+    private Decision<Boolean> readDeadline(AssignTurn turn) {
         // Hạn và nội dung
-        ZoneId zone = ws.zone();
-        ParseResult p = parser.parse(rest, time.nowIn(zone));
-        Instant deadline = null;
-        String title = rest;
+        turn.zone = turn.ws.zone();
+        ParseResult p = parser.parse(turn.rest, time.nowIn(turn.zone));
+        turn.deadline = null;
+        turn.title = turn.rest;
         if (p.ok()) {
-            deadline = p.eventAt().atZone(zone).toInstant();
-            title = p.content();
+            turn.deadline = p.eventAt().atZone(turn.zone).toInstant();
+            turn.title = p.content();
         } else if (p.error() == ParseResult.Error.PAST) {
-            reply.send(ReplyBuilder.past());
-            return;
+            turn.reply.send(ReplyBuilder.past());
+            return Decision.of(true);
         }
-        if (title == null || title.isBlank()) {
-            reply.send(OutgoingMessage.of(GroupConversationMessages.BAN_CHUA_GHI_NOI_DUNG));
-            return;
+        if (turn.title == null || turn.title.isBlank()) {
+            turn.reply.send(OutgoingMessage.of(GroupConversationMessages.BAN_CHUA_GHI_NOI_DUNG));
+            return Decision.of(true);
         }
-        title = Character.toUpperCase(title.charAt(0)) + title.substring(1);
+        turn.title = Character.toUpperCase(turn.title.charAt(0)) + turn.title.substring(1);
+        return Decision.next();
+    }
 
-        TaskAssignment a = team.assign(ws, actor.user(), assignee, title, deadline);
-        focus.put(actor.account().getId(),ws.getId(),new AssignedTask(a.task().getId(),deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
-        log.info("Nhóm {}: giao việc #{} cho người dùng {}", ws.getId(), a.task().getId(), assignee.getId());
-        reply.send(TeamReplyBuilder.assigned(a.task(), team.nameOf(assignee.getId()), assigneeAcc.isDmOpen(),
-                a.reminders(), facts.botName(), zone, facts.today(ws)));
+    /** Giao việc và báo vào nhóm. */
+    private Decision<Boolean> save(AssignTurn turn) {
+        TaskAssignment a = team.assign(turn.ws, turn.actor.user(), turn.assignee, turn.title, turn.deadline);
+        focus.put(turn.actor.account().getId(),turn.ws.getId(),new AssignedTask(a.task().getId(),turn.deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
+        log.info("Nhóm {}: giao việc #{} cho người dùng {}", turn.ws.getId(), a.task().getId(), turn.assignee.getId());
+        turn.reply.send(TeamReplyBuilder.assigned(a.task(), team.nameOf(turn.assignee.getId()), turn.assigneeAcc.isDmOpen(),
+                a.reminders(), facts.botName(), turn.zone, facts.today(turn.ws)));
+        return Decision.next();
     }
 
     @Override

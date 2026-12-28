@@ -2,6 +2,7 @@ package vn.botnhacviec.personalitem.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.personalitem.service.ItemReminderService;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
@@ -9,8 +10,6 @@ import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.guard.service.AccountGuardService;
-import vn.botnhacviec.language.dto.ParseResult;
-import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.SpendingText;
 import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
@@ -28,13 +27,11 @@ import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.repository.PersonalItemRepository;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.dto.RepeatDecision;
-import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.MonthDay;
 import java.time.YearMonth;
 import java.util.HashMap;
@@ -53,17 +50,18 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     private final TimeProvider time;
     private final AccountGuardService guard;
     private final UserService users;
-    private final ReminderService reminders;
     private final LedgerEntryRepository ledger;
     private final WalletService wallets;
     private final FinancePolicyService policy;
     private final BudgetService budgets;
+    private final ItemReminderService itemReminders;
 
     public PersonalItemServiceImpl(PersonalItemRepository repository,CryptoService crypto,TimeProvider time,AccountGuardService guard,UserService users,
-              ReminderService reminders,WalletService wallets,FinancePolicyService policy,BudgetService budgets, LedgerEntryRepository ledger) {
+              WalletService wallets,FinancePolicyService policy,BudgetService budgets, LedgerEntryRepository ledger, ItemReminderService itemReminders) {
+        this.itemReminders = itemReminders;
         this.ledger = ledger;
         this.repository = repository;this.crypto=crypto;this.time=time;this.guard=guard;this.users=users;
-        this.reminders=reminders;this.wallets=wallets;this.policy=policy;this.budgets=budgets;
+this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     }
 
     @Override
@@ -101,7 +99,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         return month.atDay(Math.min(day,month.lengthOfMonth()));
     }
 
-    private static LocalDate birthday(LocalDate stored,LocalDate now) {
+    static LocalDate birthday(LocalDate stored,LocalDate now) {
         var md=MonthDay.from(stored);
         var date=md.atYear(now.getYear());
         return date.isBefore(now)?md.atYear(now.getYear()+1):date;
@@ -164,47 +162,6 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         var max=repository.findSpendingEntryByUserIdAndIsIncomeAndRefundOf(uid, first, date);
         return new PersonalItemOverview(date,items,new PersonalItemStats(income,expense,previous,Math.round((double)expense/date.getDayOfMonth()*date.lengthOfMonth()),fixed,unpaid,saved,
                 max.isEmpty()?0:((Number)max.getFirst().get("amount")).longValue(),max.isEmpty()?"":crypto.decryptText((String)max.getFirst().get("label_enc"))));
-    }
-
-    private Long schedule(long uid,String kind,String title,LocalDate due,Integer cycle) {
-        var ctx=users.contextOf(uid);
-        var now=time.nowIn(ctx.user().zone());
-        LocalDateTime at;
-        Recurrence rule=null;
-        String label;
-        switch(kind) {
-            case PersonalItemKind.BILL -> {
-                rule=Recurrence.monthly(cycle,PersonalItemLimits.MORNING);
-                at=rule.nextAfter(now);
-                label=PersonalItemMessages.DEN_HAN_THANH_TOAN.formatted(title);
-            }
-            case PersonalItemKind.HABIT -> {
-                if(cycle==null) return null;
-                rule=Recurrence.daily(LocalTime.of(cycle,0));
-                at=rule.nextAfter(now);
-                label=PersonalItemMessages.THOI_QUEN.formatted(title);
-            }
-            case PersonalItemKind.CONTACT -> {
-                if(due==null) return null;
-                at=birthday(due,now.toLocalDate()).atTime(PersonalItemLimits.MORNING);
-                if(!at.isAfter(now)) at=MonthDay.from(due).atYear(at.getYear()+1).atTime(PersonalItemLimits.MORNING);
-                label=PersonalItemMessages.SINH_NHAT.formatted(title);
-            }
-            case PersonalItemKind.TASK,PersonalItemKind.GOAL -> {
-                if(due==null) return null;
-                at=due.atTime(PersonalItemLimits.TASK_TIME);
-                if(!at.isAfter(now)) return null;
-                label=(kind.equals(PersonalItemKind.TASK)?PersonalItemMessages.HAN_CONG_VIEC:PersonalItemMessages.HAN_TIET_KIEM)+title;
-            }
-            default -> {return null;}
-        }
-        var result=reminders.create(ctx,new ParseResult(at,rule,null,label,false,null),label);
-        if(result instanceof ReminderService.CreateOutcome.Created c) return c.reminder().getId();
-        throw ApiException.badRequest(PersonalItemMessages.KHONG_TAO_DUOC_LICH_HAY);
-    }
-
-    private void cancel(long uid,Long id) {
-        if(id!=null) repository.updateReminderStatusByIdAndUserIdAndStatus(id, uid);
     }
 
     @Override
@@ -296,8 +253,8 @@ public class PersonalItemServiceImpl implements PersonalItemService {
 
     /** Đặt lại lời nhắc rồi lưu. */
     private Decision<PersonalItemView> store(ItemDraft turn) {
-        if(turn.old!=null) cancel(turn.uid,turn.old.reminder()); 
-        Long reminder=turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)?null:schedule(turn.uid,turn.kind,turn.title,turn.body.due(),turn.body.cycleDay());
+        if(turn.old!=null) itemReminders.cancel(turn.uid,turn.old.reminder()); 
+        Long reminder=turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)?null:itemReminders.schedule(turn.uid,turn.kind,turn.title,turn.body.due(),turn.body.cycleDay());
         String enc=crypto.encryptText(turn.title);
         String desc=crypto.encryptText(turn.detail);
         if(turn.id==null) {
@@ -324,8 +281,8 @@ public class PersonalItemServiceImpl implements PersonalItemService {
                 if(!action.equals(PersonalItemCodes.DONE)) check(repository.countPersonalItemByBlockedByAndStage(id)==0,
                         PersonalItemMessages.CO_VIEC_PHU_THUOC_DA);
                 Long reminder=item.reminder();
-                if(action.equals(PersonalItemCodes.DONE)) { cancel(uid,reminder);reminder=null; }
-                else if(item.stage().equals(PersonalItemCodes.DONE)) reminder=schedule(uid,item.kind(),item.title(),item.due(),null);
+                if(action.equals(PersonalItemCodes.DONE)) { itemReminders.cancel(uid,reminder);reminder=null; }
+                else if(item.stage().equals(PersonalItemCodes.DONE)) reminder=itemReminders.schedule(uid,item.kind(),item.title(),item.due(),null);
                 repository.updatePersonalItemStageReminderIdByIdAndUserId(action, reminder, id, uid);
             }
             case PersonalItemCodes.PAY -> {
@@ -404,7 +361,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         if(FINANCE.contains(item.kind())) policy.check(uid);
         check(repository.countPersonalItemByParentIdAndBlockedBy(id)==0,
                 PersonalItemMessages.CON_CONG_VIEC_HOAC_PHU);
-        cancel(uid,item.reminder());
+        itemReminders.cancel(uid,item.reminder());
         repository.deletePersonalContextByUserIdAndItemId(uid, id);
         repository.deletePersonalItemByUserIdAndId(uid, id);
     }

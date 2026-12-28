@@ -2,6 +2,7 @@ package vn.botnhacviec.debt.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.MoneyLimits;
@@ -128,52 +129,102 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
     @Override
     @Transactional
     public DebtEventView change(long uid,long id,long revision,String kind,long value,LocalDate date,UUID request,Long wallet) {
-        policy.check(uid);
-        repository.lockAppUserById(uid);
-        if(request!=null) {
-            var previous=events(uid,"and request_key=?",request.toString());
+        return Decision.firstOf(new DebtChange(uid, id, revision, kind, value, date, request, wallet), null,
+                this::alreadyDone, this::checkVersion, this::calculate, this::store);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class DebtChange {
+        private final long uid;
+        private final long id;
+        private final long revision;
+        private final String kind;
+        private final long value;
+        private LocalDate date;
+        private final UUID request;
+        private Long wallet;
+        private long before;
+        private long after;
+        private long paid;
+        private Long reversal;
+
+        private DebtChange(long uid, long id, long revision, String kind, long value, LocalDate date, UUID request, Long wallet) {
+            this.uid = uid;
+            this.id = id;
+            this.revision = revision;
+            this.kind = kind;
+            this.value = value;
+            this.date = date;
+            this.request = request;
+            this.wallet = wallet;
+        }
+    }
+
+    /** Yêu cầu gửi lại lần hai: trả về đúng lần đầu. */
+    private Decision<DebtEventView> alreadyDone(DebtChange turn) {
+        policy.check(turn.uid);
+        repository.lockAppUserById(turn.uid);
+        if(turn.request!=null) {
+            var previous=events(turn.uid,"and request_key=?",turn.request.toString());
             if(!previous.isEmpty()) {
                 DebtEventView e=previous.getFirst();
-                if(e.debtId()!=id || !e.kind().equals(kind) || e.paid()!=value || wallet!=null && !wallet.equals(e.walletId()))
+                if(e.debtId()!=turn.id || !e.kind().equals(turn.kind) || e.paid()!=turn.value || turn.wallet!=null && !turn.wallet.equals(e.walletId()))
                     throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG_2);
-                return e;
+                return Decision.of(e);
             }
         }
-        var row=all(uid).stream().filter(d->d.id()==id).findFirst().orElseThrow(()->ApiException.notFound(DebtLedgerMessages.KHONG_CO_KHOAN_NO_NAY));
-        if(row.revision()!=revision) throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.SO_DU_DA_THAY_DOI);
-        long before=row.amount(), after, paid=0;
-        Long reversal=null;
-        if(value<0 || value>MoneyLimits.MAX_AMOUNT) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
-        switch(kind) {
+        return Decision.next();
+    }
+
+    /** Khoản nợ còn đúng số dư đang xem không. */
+    private Decision<DebtEventView> checkVersion(DebtChange turn) {
+        var row=all(turn.uid).stream().filter(d->d.id()==turn.id).findFirst().orElseThrow(()->ApiException.notFound(DebtLedgerMessages.KHONG_CO_KHOAN_NO_NAY));
+        if(row.revision()!=turn.revision) throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.SO_DU_DA_THAY_DOI);
+        turn.before=row.amount();
+        turn.after=0;
+        turn.paid=0;
+        turn.reversal=null;
+        if(turn.value<0 || turn.value>MoneyLimits.MAX_AMOUNT) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
+        return Decision.next();
+    }
+
+    /** Tính số dư mới theo từng loại thay đổi. */
+    private Decision<DebtEventView> calculate(DebtChange turn) {
+        switch(turn.kind) {
             case DebtCodes.PAY -> {
-                if(value==0 || value>before) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.KIEM_TRA_SO_TIEN);
-                if(wallet==null) wallet=wallets.primary(uid);
-                if(wallet!=null) {
-                    try { wallets.require(uid,wallet); }
+                if(turn.value==0 || turn.value>turn.before) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.KIEM_TRA_SO_TIEN);
+                if(turn.wallet==null) turn.wallet=wallets.primary(turn.uid);
+                if(turn.wallet!=null) {
+                    try { wallets.require(turn.uid,turn.wallet); }
                     catch(IllegalArgumentException e) { throw ApiException.notFound(DebtLedgerMessages.KHONG_CO_VI_NAY); }
                 }
-                paid=value;
-                after=before-paid;
+                turn.paid=turn.value;
+                turn.after=turn.before-turn.paid;
             }
-            case DebtCodes.SET -> after=value;
-            case DebtCodes.BORROW -> after=before+value;
+            case DebtCodes.SET -> turn.after=turn.value;
+            case DebtCodes.BORROW -> turn.after=turn.before+turn.value;
             case DebtCodes.UNDO,DebtCodes.CORRECT -> {
-                var last=history(uid,id).getFirst();
-                if(!last.kind().equals(DebtCodes.PAY) || value>last.beforeVnd())
+                var last=history(turn.uid,turn.id).getFirst();
+                if(!last.kind().equals(DebtCodes.PAY) || turn.value>last.beforeVnd())
                     throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.CHI_SUA_HOAC_HOAN_TAC);
-                wallet=last.walletId();
-                reversal=last.id();
-                paid=value-last.paid();
-                after=last.beforeVnd()-value;
-                date=last.day();
+                turn.wallet=last.walletId();
+                turn.reversal=last.id();
+                turn.paid=turn.value-last.paid();
+                turn.after=last.beforeVnd()-turn.value;
+                turn.date=last.day();
             }
             default -> throw new IllegalArgumentException(DebtLedgerMessages.KHONG_RO_LOAI_THAY_DOI);
         }
-        if(after>MoneyLimits.MAX_AMOUNT) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
+        return Decision.next();
+    }
+
+    /** Lưu số dư và ghi lịch sử. */
+    private Decision<DebtEventView> store(DebtChange turn) {
+        if(turn.after>MoneyLimits.MAX_AMOUNT) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
         // V10 requires a positive amount. A closed debt keeps its last positive value internally.
-        repository.updatePersonalDebtClosedAmountByUserIdAndId(after==0, after==0?before:after, uid, id);
-        if(after==0) repository.updateReminderStatusByUserIdAndDebtIdAndStatus(uid, id);
-        repository.insertDebtEvent2(uid, id, kind, before, after, paid, date, time.now().getEpochSecond(), reversal, request==null?null:request.toString(), wallet);
-        return history(uid,id).getFirst();
+        repository.updatePersonalDebtClosedAmountByUserIdAndId(turn.after==0, turn.after==0?turn.before:turn.after, turn.uid, turn.id);
+        if(turn.after==0) repository.updateReminderStatusByUserIdAndDebtIdAndStatus(turn.uid, turn.id);
+        repository.insertDebtEvent2(turn.uid, turn.id, turn.kind, turn.before, turn.after, turn.paid, turn.date, time.now().getEpochSecond(), turn.reversal, turn.request==null?null:turn.request.toString(), turn.wallet);
+        return Decision.of(history(turn.uid,turn.id).getFirst());
     }
 }

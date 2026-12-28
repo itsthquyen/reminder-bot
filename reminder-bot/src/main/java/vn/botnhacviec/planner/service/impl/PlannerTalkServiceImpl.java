@@ -3,29 +3,26 @@ package vn.botnhacviec.planner.service.impl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import vn.botnhacviec.planner.dto.PlannerNext;
+import vn.botnhacviec.planner.service.PlannerFormService;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.planner.constants.Commands;
 import vn.botnhacviec.planner.constants.PlannerActions;
 import vn.botnhacviec.planner.constants.PlannerArea;
-import vn.botnhacviec.planner.constants.PlannerAsk;
 import vn.botnhacviec.planner.constants.PlannerButton;
 import vn.botnhacviec.planner.constants.PlannerWords;
 import vn.botnhacviec.planner.constants.SpokenPatterns;
 import vn.botnhacviec.planner.domain.PlannerForm;
 import vn.botnhacviec.planner.domain.PlannerRejectedException;
 import vn.botnhacviec.planner.dto.PlannerAction;
-import vn.botnhacviec.planner.dto.PlannerField;
 import vn.botnhacviec.planner.dto.PlannerOption;
 import vn.botnhacviec.planner.dto.PlannerOutcome.State;
-import vn.botnhacviec.planner.dto.PlannerOutcome;
 import vn.botnhacviec.planner.dto.PlannerScreen;
 import vn.botnhacviec.planner.dto.SpokenRequest;
 import vn.botnhacviec.planner.dto.SpokenSession;
 import vn.botnhacviec.planner.repository.PlannerBoardRepository;
-import vn.botnhacviec.planner.service.PlannerAnswerService;
-import vn.botnhacviec.planner.service.PlannerChoiceService;
 import vn.botnhacviec.planner.service.PlannerService;
 import vn.botnhacviec.planner.service.PlannerSessionService;
 import vn.botnhacviec.planner.service.PlannerTalkService;
@@ -36,26 +33,19 @@ import vn.botnhacviec.planner.utils.PlannerScreens;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.time.Duration;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.regex.Matcher;
 
 import static vn.botnhacviec.language.utils.ChatLanguage.fold;
-import static vn.botnhacviec.planner.constants.PlannerServiceImplText.KHONG_CO_QUYEN_NHOM;
 import static vn.botnhacviec.planner.constants.PlannerServiceImplText.LENH;
 import static vn.botnhacviec.planner.constants.PlannerServiceImplText.LUU;
 import static vn.botnhacviec.planner.constants.PlannerTalkPatterns.*;
 import static vn.botnhacviec.planner.constants.PlannerTalkText.*;
-import static vn.botnhacviec.planner.utils.PlannerInput.check;
 
 @Service
 public class PlannerTalkServiceImpl implements PlannerTalkService {
 
-    private static final Duration TTL = Duration.ofMinutes(10);
-    private static final String KIND = "form";
-    private static final int SHOWN = 6;
     private final PlannerSessionService sessions;
 
     private final SpokenTurnService spoken;
@@ -63,26 +53,18 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
     private boolean enabled;
     private final PlannerService planner;
     private final PlannerBoardRepository store;
-    private final PlannerAnswerService answers;
-    private final PlannerChoiceService choices;
     private final TimeProvider clock;
     private final TransactionTemplate tx;
+    private final PlannerFormService forms;
 
-    public PlannerTalkServiceImpl(PlannerService planner, PlannerBoardRepository store, PlannerAnswerService answers, PlannerChoiceService choices,
-            TimeProvider clock, TransactionTemplate tx, SpokenTurnService spoken, PlannerSessionService sessions) {
+    public PlannerTalkServiceImpl(PlannerService planner, PlannerBoardRepository store, TimeProvider clock, TransactionTemplate tx, SpokenTurnService spoken, PlannerSessionService sessions, PlannerFormService forms) {
+        this.forms = forms;
         this.sessions = sessions;
         this.spoken = spoken;
         this.planner = planner;
         this.store = store;
-        this.answers = answers;
-        this.choices = choices;
         this.clock = clock;
         this.tx = tx;
-    }
-
-    /** Bước tiếp theo: hoặc một màn hình, hoặc một lệnh đã đủ thông tin để chạy. */
-    private record Next(OutgoingMessage screen, String command, PlannerAction action, long scope) {
-        static Next show(OutgoingMessage screen) { return new Next(screen, null, null, 0); }
     }
 
     @Override
@@ -205,12 +187,12 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
             }
             scope=Long.parseLong(matches.getFirst().value());
         }
-        return finish(p,advance(p,spoken.begin(p,request,scope)));
+        return finish(p,forms.advance(p,spoken.begin(p,request,scope)));
     }
 
     private OutgoingMessage answered(SpokenSession place, PlannerForm form, String said) {
         try {
-            return finish(place, answer(place, form, said));
+            return finish(place, forms.answer(place, form, said));
         } catch (PlannerRejectedException e) {
             sessions.leave(place.user(), place.group());
             return PlannerScreens.note(e.getMessage());
@@ -280,11 +262,11 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
         }
         if (form.values().size() != Integer.parseInt(parts[2])) return stale();
         var fields = PlannerActions.find(form.action()).orElseThrow().fields();
-        if (parts[0].equals(PlannerButton.OPTION)) return screen(finish(place, advance(place, form.answered(form.options().get(Integer.parseInt(parts[3])).value()))));
+        if (parts[0].equals(PlannerButton.OPTION)) return screen(finish(place, forms.advance(place, form.answered(form.options().get(Integer.parseInt(parts[3])).value()))));
         if (!fields.get(form.values().size()).optional()) return stale();
         var next = form.answered("");
         while (parts[0].equals(PlannerButton.ENOUGH) && next.values().size() < fields.size()) next = next.answered("");
-        return screen(finish(place, advance(place, next)));
+        return screen(finish(place, forms.advance(place, next)));
     }
 
     /** Các nút dưới bản xem trước. Mã trong nút phải khớp bản nháp hiện tại, nút của bản cũ không có tác dụng. */
@@ -298,7 +280,7 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
             return screen(finish(place, start(place, PlannerActions.retime(feature).orElseThrow(), scope)));
         }
         String command = button.equals(PlannerButton.SAVE) ? LUU + code : button.equals(PlannerButton.DISCARD) ? Commands.CANCEL : PlannerWords.XEM_LAI;
-        var outcome = run(place, scope, command);
+        var outcome = forms.run(place, scope, command);
         if (button.equals(PlannerButton.SAVE) && outcome.state() == State.REJECTED) return screen(PlannerScreens.outdated(outcome.text(), scope, code));
         return screen(PlannerScreens.outcome(outcome, null, scope));
     }
@@ -308,97 +290,13 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
         return new PlannerScreen(PlannerScreens.outcome(outcome, null, scope), outcome.state() == State.REJECTED);
     }
 
-    private PlannerOutcome run(SpokenSession place, long scope, String command) {
-        String scoped = scope == 0 ? command : "@" + scope + " " + command;
-        return planner.run(place.user(), place.group(), place.chat(), place.group() == null ? LENH + scoped : scoped);
-    }
-
-    private OutgoingMessage finish(SpokenSession place, Next next) {
+    private OutgoingMessage finish(SpokenSession place, PlannerNext next) {
         if (next.command() == null) return next.screen();
-        return PlannerScreens.outcome(run(place, next.scope(), next.command()), next.action(), next.scope());
+        return PlannerScreens.outcome(forms.run(place, next.scope(), next.command()), next.action(), next.scope());
     }
 
-    private Next start(SpokenSession place, PlannerAction action, long scope) {
-        return advance(place, new PlannerForm(PlannerInput.code(), action.key(), scope, place.user().user().getId(), place.chat(), List.of(), List.of()));
-    }
-
-    private Next answer(SpokenSession place, PlannerForm form, String said) {
-        var field = PlannerActions.find(form.action()).orElseThrow().fields().get(form.values().size());
-        String folded = fold(said);
-        if (STOP_WORDS.matcher(folded).matches() || SpokenPatterns.CANCEL.matcher(folded).matches() || SpokenPatterns.STOP.matcher(folded).matches()) {
-            sessions.leave(place.user(), place.group());
-            return Next.show(PlannerScreens.note(STOPPED));
-        }
-        var combined=spoken.combined(form,PlannerActions.find(form.action()).orElseThrow(),folded);
-        if(combined!=null) return advance(place,combined);
-        if (field.optional() && SKIP_WORDS.matcher(folded).matches()) return advance(place, form.answered(""));
-        int index=SpokenPatterns.ordinal(folded,form.options().size());
-        if(index>=0 && index<form.options().size()) {
-            String value=form.options().get(index).value();
-            if(field.ask().pick) return pick(place,form,field,fold(value));
-            return advance(place,form.answered(value));
-        }
-        if (field.ask().pick) return pick(place, form, field, folded);
-        if(form.seeds()!=null && field.ask()==PlannerAsk.CHOICE) {
-            var selected=tx.execute(status->spoken.resolve(sessions.turn(place,form.scope()),field,said,form.values()));
-            return selected==null?again(place,form,field):advance(place,form.answered(selected));
-        }
-        var tapped = form.options().stream().filter(o -> fold(o.label()).equals(folded)).findFirst();
-        String value = tapped.map(PlannerOption::value).orElseGet(() -> tx.execute(status -> answers.read(field.ask(), said, sessions.turn(place, form.scope()))));
-        return value == null ? again(place, form, field) : advance(place, form.answered(value));
-    }
-
-    /** Gõ vài chữ trong tên: trúng một mục thì chọn luôn, trúng nhiều thì chỉ hiện các mục đó. */
-    private Next pick(SpokenSession place, PlannerForm form, PlannerField field, String folded) {
-        List<PlannerOption> all = tx.execute(status -> choices.list(field.ask(), sessions.turn(place, form.scope()), form.values()));
-        var exact = all.stream().filter(o -> fold(o.value()).equals(folded)).toList();
-        var hits = exact.size() == 1 ? exact : all.stream().filter(o -> fold(o.label()).contains(folded)).toList();
-        if (hits.isEmpty()) return again(place, form, field);
-        return hits.size() == 1 ? advance(place, form.answered(hits.getFirst().value())) : show(place, form.showing(hits.stream().limit(SHOWN).toList()));
-    }
-
-    private Next again(SpokenSession place, PlannerForm form, PlannerField field) {
-        var step = show(place, form).screen();
-        return Next.show(new OutgoingMessage(field.ask().problem + "\n\n" + step.text(), step.buttons()));
-    }
-
-    private Next advance(SpokenSession place, PlannerForm original) {
-        var action = PlannerActions.find(original.action()).orElseThrow();
-        var form=original.seeds()==null?original:tx.execute(status->{
-            var t=sessions.turn(place,original.scope());
-            check(action.access().allows(t.group,t.privateChannel,t.admin),KHONG_CO_QUYEN_NHOM);
-            return spoken.supply(t,action,original);
-        });
-        if (form.values().size() == action.fields().size()) {
-            sessions.leave(place.user(), place.group());
-            String command=fill(action.command(),form.values());
-            if(form.seeds()==null) return new Next(null, command, action, form.scope());
-            var outcome=run(place,form.scope(),command);
-            var response=PlannerScreens.outcome(outcome,action,form.scope());
-            if(outcome.state()==State.PREVIEW || outcome.state()==State.SHOWN) {
-                spoken.remember(place,action.key(),form.scope(),form.reusable(),outcome.code(),false);
-                if(outcome.state()==State.PREVIEW)
-                    response=new OutgoingMessage(response.text()+SpokenPatterns.CONFIRM_HINT,response.buttons());
-            }
-            return Next.show(response);
-        }
-        var field = action.fields().get(form.values().size());
-        List<PlannerOption> options = tx.execute(status -> {
-            var t = sessions.turn(place, form.scope());
-            check(action.access().allows(t.group, t.privateChannel, t.admin), KHONG_CO_QUYEN_NHOM);
-            return field.ask().pick ? choices.list(field.ask(), t, form.values()) : answers.quick(field, t);
-        });
-        check(!field.ask().pick || !options.isEmpty(), NOTHING_TO_PICK.formatted(field.question()));
-        return show(place, form.showing(options.stream().limit(SHOWN).toList()));
-    }
-
-    private Next show(SpokenSession place, PlannerForm form) {
-        tx.executeWithoutResult(status -> store.keep(place.account(), place.here(), KIND, clock.now().plus(TTL), form));
-        return Next.show(PlannerScreens.step(PlannerActions.find(form.action()).orElseThrow(), form, place.group() != null));
-    }
-
-    private static String fill(String command, List<String> values) {
-        return PLACEHOLDER.matcher(command).replaceAll(m -> Matcher.quoteReplacement(values.get(Integer.parseInt(m.group(1)))));
+    private PlannerNext start(SpokenSession place, PlannerAction action, long scope) {
+        return forms.advance(place, new PlannerForm(PlannerInput.code(), action.key(), scope, place.user().user().getId(), place.chat(), List.of(), List.of()));
     }
 
     @Override

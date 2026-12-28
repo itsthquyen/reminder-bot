@@ -4,17 +4,19 @@ public final class ImageTypeDetector {
 
     /** Đoán định dạng ảnh từ vài byte đầu. */
     public static String mediaType(byte[] b) {
-        if (b.length >= 8 && (b[0] & 0xFF) == 0x89 && b[1] == 'P' && b[2] == 'N' && b[3] == 'G') {
-            return "image/png";
+        if (has(b, 0, "\u0089PNG") && b.length >= 8) return "image/png";
+        if (has(b, 0, "RIFF") && has(b, 8, "WEBP")) return "image/webp";
+        if (has(b, 0, "GIF")) return "image/gif";
+        return has(b, 0, "\u00ff\u00d8") ? "image/jpeg" : null;
+    }
+
+    /** Các byte từ vị trí này có đúng dấu hiệu nhận dạng không. */
+    private static boolean has(byte[] b, int from, String mark) {
+        if (b.length < from + mark.length()) return false;
+        for (int i = 0; i < mark.length(); i++) {
+            if ((b[from + i] & 0xFF) != mark.charAt(i)) return false;
         }
-        if (b.length >= 12 && b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F'
-                && b[8] == 'W' && b[9] == 'E' && b[10] == 'B' && b[11] == 'P') {
-            return "image/webp";
-        }
-        if (b.length >= 3 && b[0] == 'G' && b[1] == 'I' && b[2] == 'F') {
-            return "image/gif";
-        }
-        return b.length >= 2 && (b[0] & 255) == 0xff && (b[1] & 255) == 0xd8 ? "image/jpeg" : null;
+        return true;
     }
 
     private ImageTypeDetector() {

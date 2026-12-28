@@ -71,42 +71,77 @@ public final class MoneyWords {
 
     /** Số 1–999, trả về {giá trị, vị trí kế, có chữ trăm không}. */
     private static int[] small(List<Token> t, int i) {
-        String w = word(t, i);
-        int hundreds = 0, at = i;
-        boolean sawHundred = false;
-        int lead = MoneyWordsPatterns.SMALL_PATTERN.matcher(w).matches() ? Integer.parseInt(w) : DIGITS.indexOf(w);
-        if (MoneyWordsPatterns.TRAM.matcher(word(t, i + 1)).matches() && lead >= 0 && (lead <= 9 || MoneyWordsPatterns.SMALL_PATTERN_2.matcher(w).matches() && !half(w))) {
-            hundreds = lead;
-            at = i + 2;
-            sawHundred = true;
-            w = word(t, at);
-            if (MoneyWordsPatterns.LINH_LE.matcher(w).matches()) {
-                int d = digit(word(t, at + 1));
-                return d > 0 ? new int[]{hundreds * 100 + d, at + 2, 1} : new int[]{hundreds * 100, at, 1};
+        return Decision.firstOf(new SmallNumber(t, i), null,
+                MoneyWords::hundreds, MoneyWords::tens, MoneyWords::total);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class SmallNumber {
+        private final List<Token> t;
+        private final int i;
+        private String w;
+        private int hundreds;
+        private int at;
+        private boolean sawHundred;
+        private int rest;
+        private int next;
+
+        private SmallNumber(List<Token> t, int i) {
+            this.t = t;
+            this.i = i;
+        }
+    }
+
+    /** "hai trăm", "ba trăm linh năm". */
+    private static Decision<int[]> hundreds(SmallNumber n) {
+        n.w = word(n.t, n.i);
+        n.hundreds = 0;
+        n.at = n.i;
+        n.sawHundred = false;
+        int lead = MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches() ? Integer.parseInt(n.w) : DIGITS.indexOf(n.w);
+        if (MoneyWordsPatterns.TRAM.matcher(word(n.t, n.i + 1)).matches() && lead >= 0 && (lead <= 9 || MoneyWordsPatterns.SMALL_PATTERN_2.matcher(n.w).matches() && !half(n.w))) {
+            n.hundreds = lead;
+            n.at = n.i + 2;
+            n.sawHundred = true;
+            n.w = word(n.t, n.at);
+            if (MoneyWordsPatterns.LINH_LE.matcher(n.w).matches()) {
+                int d = digit(word(n.t, n.at + 1));
+                return Decision.of(d > 0 ? new int[]{n.hundreds * 100 + d, n.at + 2, 1} : new int[]{n.hundreds * 100, n.at, 1});
             }
-        } else if (lead < 0 && !w.equals(MoneyWordsMessages.MUOI)) return null;
-        int rest = 0, next = at;
-        String second = word(t, at + 1);
-        if (MoneyWordsPatterns.SMALL_PATTERN.matcher(w).matches()) { rest = Integer.parseInt(w); next = at + 1; if (MoneyWordsPatterns.CHUC_MUOI.matcher(second).matches()) { rest *= 10; next++; } }
-        else if (w.equals(MoneyWordsMessages.MUOI)) {
+        } else if (lead < 0 && !n.w.equals(MoneyWordsMessages.MUOI)) return Decision.of(null);
+        return Decision.next();
+    }
+
+    /** "hai mươi lăm", "mười hai", "hai tư". */
+    private static Decision<int[]> tens(SmallNumber n) {
+        n.rest = 0;
+        n.next = n.at;
+        String second = word(n.t, n.at + 1);
+        if (MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches()) { n.rest = Integer.parseInt(n.w); n.next = n.at + 1; if (MoneyWordsPatterns.CHUC_MUOI.matcher(second).matches()) { n.rest *= 10; n.next++; } }
+        else if (n.w.equals(MoneyWordsMessages.MUOI)) {
             int d = digit(second);
-            rest = 10 + Math.max(d, 0);
-            next = at + (d > 0 ? 2 : 1);
-        } else if (DIGITS.indexOf(w) >= 0) {
-            int d = DIGITS.indexOf(w);
+            n.rest = 10 + Math.max(d, 0);
+            n.next = n.at + (d > 0 ? 2 : 1);
+        } else if (DIGITS.indexOf(n.w) >= 0) {
+            int d = DIGITS.indexOf(n.w);
             if (MoneyWordsPatterns.MUOI_CHUC.matcher(second).matches()) {
-                int unit = second.equals(MoneyWordsMessages.MUOI_2) ? digit(word(t, at + 2)) : 0;
-                rest = d * 10 + Math.max(unit, 0);
-                next = at + (unit > 0 ? 3 : 2);
-            } else if (MoneyWordsPatterns.MOT_TU_LAM_NHAM.matcher(second).matches()) { rest = d * 10 + digit(second); next = at + 2; }
-            else { rest = d; next = at + 1; }
+                int unit = second.equals(MoneyWordsMessages.MUOI_2) ? digit(word(n.t, n.at + 2)) : 0;
+                n.rest = d * 10 + Math.max(unit, 0);
+                n.next = n.at + (unit > 0 ? 3 : 2);
+            } else if (MoneyWordsPatterns.MOT_TU_LAM_NHAM.matcher(second).matches()) { n.rest = d * 10 + digit(second); n.next = n.at + 2; }
+            else { n.rest = d; n.next = n.at + 1; }
         }
-        if (sawHundred && rest > 0 && rest < 10 && next == at + 1) {
+        return Decision.next();
+    }
+
+    /** Ghép lại thành số, vị trí kế tiếp và có hàng trăm hay không. */
+    private static Decision<int[]> total(SmallNumber n) {
+        if (n.sawHundred && n.rest > 0 && n.rest < 10 && n.next == n.at + 1) {
             // "một trăm hai" không đơn vị = 120; có đơn vị phía sau vẫn đọc là 120 nghìn
-            rest *= 10;
+            n.rest *= 10;
         }
-        int value = hundreds * 100 + rest;
-        return value > 0 && (value < 1000 || sawHundred) ? new int[]{value, next, sawHundred ? 1 : 0} : value == 0 && w.equals(MoneyWordsMessages.KHONG) ? new int[]{0, next, 0} : null;
+        int value = n.hundreds * 100 + n.rest;
+        return Decision.of(value > 0 && (value < 1000 || n.sawHundred) ? new int[]{value, n.next, n.sawHundred ? 1 : 0} : value == 0 && n.w.equals(MoneyWordsMessages.KHONG) ? new int[]{0, n.next, 0} : null);
     }
 
     private static int digit(String w) {

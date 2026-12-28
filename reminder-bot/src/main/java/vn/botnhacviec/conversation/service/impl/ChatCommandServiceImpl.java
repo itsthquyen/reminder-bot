@@ -67,11 +67,8 @@ public class ChatCommandServiceImpl implements ChatCommandService {
     @Override
     public void handleCommand(UserContext ctx, String text, ChatReply reply, IncomingMessage msg, AssistantService.Out out) {
         String[] parts = text.split("\\s+", 2);
-        String cmd = parts[0].substring(1).toLowerCase(Locale.ROOT);
-        int at = cmd.indexOf('@'); // "/list@ten_bot" trong Telegram
-        if (at >= 0) {
-            cmd = cmd.substring(0, at);
-        }
+        // "/list@ten_bot" trong Telegram
+        String cmd = parts[0].substring(1).toLowerCase(Locale.ROOT).split("@", 2)[0];
         String arg = parts.length > 1 ? parts[1].strip() : "";
         AppUser user = ctx.user();
 
@@ -105,6 +102,14 @@ public class ChatCommandServiceImpl implements ChatCommandService {
             case ConversationWords.XONG, ConversationWords.DONE -> reminderCommandService.completeTask(ctx, arg, reply, msg);
             case ConversationWords.LIENKET, ConversationWords.LINK -> link(ctx, arg, reply);
             case ConversationWords.DANGNHAP, ConversationWords.LOGIN, ConversationWords.WEB, ConversationWords.APP, ConversationWords.DASHBOARD -> reply.send(OutgoingMessage.login(webAuth.createLoginLink(user.getId())));
+            default -> noteCommand(ctx, cmd, arg, reply, out);
+        }
+    }
+
+    /** Lưu, xem, tìm, hỏi ghi chú. */
+    private void noteCommand(UserContext ctx, String cmd, String arg, ChatReply reply, AssistantService.Out out) {
+        AppUser user = ctx.user();
+        switch (cmd) {
             case ConversationWords.GHI, ConversationWords.LUU, ConversationWords.NOTE -> reply.send(assistant.saveText(user, arg, out));
             case ConversationWords.GHICHU, ConversationWords.NOTES -> assistant.list(user, out, 0);
             case ConversationWords.XOAGHICHU -> reply.send(itemDeletionService.askNote(user, ctx.account().getId(), arg));

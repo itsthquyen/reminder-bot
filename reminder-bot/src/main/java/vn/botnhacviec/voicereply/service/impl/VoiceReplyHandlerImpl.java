@@ -1,6 +1,7 @@
 package vn.botnhacviec.voicereply.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
@@ -113,12 +114,28 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
     }
 
     private Optional<FeatureResult> settings(FeatureMessage message) {
-        String said = message.folded();
-        if (FAST.matcher(said).matches()) return set(message, s -> s.setSpeed(VoiceConstants.FAST), "speed", "fast", VoiceMessages.SPEED_FAST);
-        if (SLOW.matcher(said).matches()) return set(message, s -> s.setSpeed(VoiceConstants.SLOW), "speed", "slow", VoiceMessages.SPEED_SLOW);
-        if (LOUD.matcher(said).matches()) return set(message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD);
-        if (QUIET.matcher(said).matches()) return set(message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET);
-        Matcher other = VOICE.matcher(said);
+        return Decision.firstOf(new SettingPhrase(message), null,
+                this::soundAndVoice, this::whenToSpeak, this::onOff);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class SettingPhrase {
+        private final FeatureMessage message;
+        private String said;
+
+        private SettingPhrase(FeatureMessage message) {
+            this.message = message;
+        }
+    }
+
+    /** Tốc độ, âm lượng, giọng. */
+    private Decision<Optional<FeatureResult>> soundAndVoice(SettingPhrase turn) {
+        turn.said = turn.message.folded();
+        if (FAST.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setSpeed(VoiceConstants.FAST), "speed", "fast", VoiceMessages.SPEED_FAST));
+        if (SLOW.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setSpeed(VoiceConstants.SLOW), "speed", "slow", VoiceMessages.SPEED_SLOW));
+        if (LOUD.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD));
+        if (QUIET.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET));
+        Matcher other = VOICE.matcher(turn.said);
         if (other.matches()) {
             String wanted = switch (other.group(1)) {
                 case VoiceWords.NU -> "female";
@@ -128,19 +145,29 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
                 default -> "north";
             };
             // “Nam” gõ không dấu có thể là nam giới hoặc miền Nam, chỉ có một giọng nên trả lời như nhau
-            return Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.VOICE, wanted).say(VoiceMessages.ONE_VOICE));
+            return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.VOICE, wanted).say(VoiceMessages.ONE_VOICE)));
         }
-        if (REPLY_ONLY.matcher(said).matches()) return set(message, s -> s.setMode(VoiceMode.REPLY_TO_VOICE), "mode", "reply_to_voice", VoiceMessages.MODE_REPLY);
-        if (ALWAYS.matcher(said).matches()) return set(message, s -> s.setMode(VoiceMode.ALWAYS), "mode", "always", VoiceMessages.MODE_ALWAYS);
-        if (MORNING.matcher(said).matches()) return set(message, s -> s.setMode(VoiceMode.MORNING), "schedule", "morning", VoiceMessages.MODE_MORNING);
-        if (SHORT.matcher(said).matches()) return set(message, s -> s.setShortOnly(true), "length", "short", VoiceMessages.SHORT);
-        if (HIDE_AMOUNT.matcher(said).matches()) return set(message, s -> s.setHideAmount(true), "hide_amount", true, VoiceMessages.HIDE_AMOUNT);
-        if (WITH_TEXT.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.TEXT, true).say(VoiceMessages.WITH_TEXT));
-        if (NO_GROUP.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.GROUP, false).say(VoiceMessages.NOT_IN_GROUP));
-        if (ON_SHORT.matcher(said).matches()) return Optional.of(on(message));
-        if (OFF_SHORT.matcher(said).matches() || MUTED.matcher(said).matches()) return Optional.of(off(message));
-        if (SOFTER.matcher(said).matches()) return set(message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET);
-        return LOUDER.matcher(said).matches() ? set(message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD) : Optional.empty();
+        return Decision.next();
+    }
+
+    /** Khi nào thì đọc thành tiếng, đọc những gì. */
+    private Decision<Optional<FeatureResult>> whenToSpeak(SettingPhrase turn) {
+        if (REPLY_ONLY.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.REPLY_TO_VOICE), "mode", "reply_to_voice", VoiceMessages.MODE_REPLY));
+        if (ALWAYS.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.ALWAYS), "mode", "always", VoiceMessages.MODE_ALWAYS));
+        if (MORNING.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.MORNING), "schedule", "morning", VoiceMessages.MODE_MORNING));
+        if (SHORT.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setShortOnly(true), "length", "short", VoiceMessages.SHORT));
+        if (HIDE_AMOUNT.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setHideAmount(true), "hide_amount", true, VoiceMessages.HIDE_AMOUNT));
+        if (WITH_TEXT.matcher(turn.said).matches()) return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.TEXT, true).say(VoiceMessages.WITH_TEXT)));
+        if (NO_GROUP.matcher(turn.said).matches()) return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.GROUP, false).say(VoiceMessages.NOT_IN_GROUP)));
+        return Decision.next();
+    }
+
+    /** Bật, tắt, nhỏ hơn, to hơn. */
+    private Decision<Optional<FeatureResult>> onOff(SettingPhrase turn) {
+        if (ON_SHORT.matcher(turn.said).matches()) return Decision.of(Optional.of(on(turn.message)));
+        if (OFF_SHORT.matcher(turn.said).matches() || MUTED.matcher(turn.said).matches()) return Decision.of(Optional.of(off(turn.message)));
+        if (SOFTER.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET));
+        return Decision.of(LOUDER.matcher(turn.said).matches() ? set(turn.message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD) : Optional.empty());
     }
 
     private Optional<FeatureResult> ask(FeatureMessage message) {

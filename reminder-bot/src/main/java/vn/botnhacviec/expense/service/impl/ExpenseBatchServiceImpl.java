@@ -2,6 +2,7 @@ package vn.botnhacviec.expense.service.impl;
 
 import javax.sql.DataSource;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -69,61 +70,115 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
     @Override
     public Optional<OutgoingMessage> preview(AppUser user, Long account, String raw,Long wallet) {
-        Draft old = drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
-        if(old!=null) clear(account);
-        String f = ChatLanguage.fold(raw);
-        if (old != null && ExpenseBatchPatterns.HUY_THOI_BO_QUA.matcher(f).matches()) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DA_HUY_CHUA_GHI_KHOAN));
-        if (raw.startsWith("/") || ExpenseBatchPatterns.NHAC_DAT_LICH_HEN.matcher(ExpenseCategory.intentWords(ChatLanguage.fold(ChatLanguage.maskProducts(raw)))).matches()
-                || ChatLanguage.password(raw)) return Optional.empty();
-        String text = normalizeMoney(TextNormalizer.nfc(raw));
-        if (!text.contains("\n") && !ExpenseBatchPatterns.SEPARATOR.matcher(text).find()) return Optional.empty();
-        String[] lines = text.strip().split("\\R+");
-        List<String> parts = new ArrayList<>();
+        return Decision.firstOf(new BatchPreview(user, account, raw, wallet), null,
+                this::readable, this::splitParts, this::readItems, this::show);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class BatchPreview {
+        private final AppUser user;
+        private final Long account;
+        private final String raw;
+        private final Long wallet;
+        private String text;
+        private List<String> parts;
+        private long uid;
+        private Long trip;
+        private LocalDate today;
+        private LocalDate day;
+        private List<Item> items;
+        private StringBuilder sb;
+        private long income;
+        private long expense;
+
+        private BatchPreview(AppUser user, Long account, String raw, Long wallet) {
+            this.user = user;
+            this.account = account;
+            this.raw = raw;
+            this.wallet = wallet;
+        }
+    }
+
+    /** Có bản nháp cũ thì bỏ; câu lệnh, câu nhắc, mật khẩu thì nhường. */
+    private Decision<Optional<OutgoingMessage>> readable(BatchPreview batch) {
+        Draft old = drafts.get(batch.account, FocusSlot.EXPENSE_BATCH,Draft.class);
+        if(old!=null) clear(batch.account);
+        String f = ChatLanguage.fold(batch.raw);
+        if (old != null && ExpenseBatchPatterns.HUY_THOI_BO_QUA.matcher(f).matches()) return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DA_HUY_CHUA_GHI_KHOAN)));
+        if (batch.raw.startsWith("/") || ExpenseBatchPatterns.NHAC_DAT_LICH_HEN.matcher(ExpenseCategory.intentWords(ChatLanguage.fold(ChatLanguage.maskProducts(batch.raw)))).matches()
+                || ChatLanguage.password(batch.raw)) return Decision.of(Optional.empty());
+        batch.text = normalizeMoney(TextNormalizer.nfc(batch.raw));
+        if (!batch.text.contains("\n") && !ExpenseBatchPatterns.SEPARATOR.matcher(batch.text).find()) return Decision.of(Optional.empty());
+        return Decision.next();
+    }
+
+    /** Mỗi dòng, mỗi vế có số tiền là một khoản. */
+    private Decision<Optional<OutgoingMessage>> splitParts(BatchPreview batch) {
+        String[] lines = batch.text.strip().split("\\R+");
+        batch.parts = new ArrayList<>();
         for (String line : lines) {
             String[] pieces = ExpenseBatchPatterns.SEPARATOR.split(line.strip());
             if (pieces.length > 1 && Arrays.stream(pieces).allMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) {
-                parts.addAll(Arrays.asList(pieces));
-            } else parts.add(line);
+                batch.parts.addAll(Arrays.asList(pieces));
+            } else batch.parts.add(line);
         }
-        if (parts.size() < 2 || parts.stream().noneMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) return Optional.empty();
-        if (parts.size() > ExpenseLimits.MAX_BATCH) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.MOI_LAN_TOI_DA_20));
-        long uid = user.getId();
-        var trips = repository.findSpendingTripByUserIdAndActive(uid);
-        Long trip = trips.isEmpty() ? null : trips.getFirst();
-        LocalDate today = time.nowIn(user.zone()).toLocalDate();
-        LocalDate day = today;
-        List<Item> items = new ArrayList<>();
-        StringBuilder sb = new StringBuilder(ExpenseBatchMessages.XEM_TRUOC_TUNG_SO_TIEN.formatted((trip == null ? ExpenseBatchMessages.CA_NHAN : ExpenseBatchMessages.CHUYEN.formatted(trip))));
-        long income = 0, expense = 0;
-        for (String part : parts) {
-            String input = ExpenseBatchPatterns.PREVIEW_PATTERN.matcher(part.strip().replaceAll("\\s+", " ")).replaceFirst("");
-            try {
-                var explicit = day(ChatLanguage.fold(input), today);
-                if (explicit != null) day = explicit;
-                var intent = MoneyIntent.detect(input, today, time.nowIn(user.zone()).toLocalTime(), trip != null);
-                if (intent != MoneyIntent.EXPENSE && intent != MoneyIntent.INCOME) return unclear(items.size());
-                Entry entry = parse(MoneyIntent.prepare(input), today);
-                if (entry == null || day.isAfter(today)) return unclear(items.size());
-                boolean incoming = intent == MoneyIntent.INCOME;
-                String label = ExpenseBatchPatterns.PERIOD_LABEL.matcher(entry.label()).replaceFirst(ExpenseBatchMessages.AN_1);
-                if (label.isBlank()) label = incoming ? ExpenseBatchMessages.THU_KHAC : ExpenseBatchMessages.CHI_KHAC;
-                boolean duplicate = exists(uid, trip, day, entry.amount(), incoming);
-                items.add(new Item(day, entry.amount(), crypto.encryptText(label), incoming, duplicate));
-                sb.append("\n").append(DAY.format(day)).append(" · ").append(label)
-                        .append(incoming ? " +" : " −").append(money(entry.amount()))
-                        .append(" · ").append(incoming ? IncomeSource.category(label)
-                                : ExpenseCategory.classify(label,budgets.category(uid,label)).display());
-                if (duplicate) sb.append(ExpenseBatchMessages.CO_THE_TRUNG);
-                if (incoming) income += entry.amount();
-                else expense += entry.amount();
-                if (sb.length() > ExpenseLimits.MAX_BATCH_REPLY) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DANH_SACH_QUA_DAI_BAN));
-            } catch (DateTimeException | IllegalArgumentException | ArithmeticException ex) {
-                return unclear(items.size());
-            }
+        if (batch.parts.size() < 2 || batch.parts.stream().noneMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) return Decision.of(Optional.empty());
+        if (batch.parts.size() > ExpenseLimits.MAX_BATCH) return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.MOI_LAN_TOI_DA_20)));
+        return Decision.next();
+    }
+
+    /** Đọc từng khoản, khoản nào chưa rõ thì hỏi lại đúng khoản đó. */
+    private Decision<Optional<OutgoingMessage>> readItems(BatchPreview batch) {
+        batch.uid = batch.user.getId();
+        var trips = repository.findSpendingTripByUserIdAndActive(batch.uid);
+        batch.trip = trips.isEmpty() ? null : trips.getFirst();
+        batch.today = time.nowIn(batch.user.zone()).toLocalDate();
+        batch.day = batch.today;
+        batch.items = new ArrayList<>();
+        batch.sb = new StringBuilder(ExpenseBatchMessages.XEM_TRUOC_TUNG_SO_TIEN.formatted((batch.trip == null ? ExpenseBatchMessages.CA_NHAN : ExpenseBatchMessages.CHUYEN.formatted(batch.trip))));
+        batch.income = 0;
+        batch.expense = 0;
+        for (String part : batch.parts) {
+            var readItemDone = readItem(batch, part);
+            if (readItemDone.decided()) return readItemDone;
         }
-        if (expense > 0) sb.append(ExpenseBatchMessages.TONG_CHI).append(money(expense));
-        if (income > 0) sb.append(ExpenseBatchMessages.TONG_THU).append(money(income));
-        return Optional.of(showDraft(uid,account,trip,items,sb,wallet));
+        return Decision.next();
+    }
+
+    /** Một khoản trong danh sách. */
+    private Decision<Optional<OutgoingMessage>> readItem(BatchPreview batch, String part) {
+        String input = ExpenseBatchPatterns.PREVIEW_PATTERN.matcher(part.strip().replaceAll("\\s+", " ")).replaceFirst("");
+        try {
+            var explicit = day(ChatLanguage.fold(input), batch.today);
+            if (explicit != null) batch.day = explicit;
+            var intent = MoneyIntent.detect(input, batch.today, time.nowIn(batch.user.zone()).toLocalTime(), batch.trip != null);
+            if (intent != MoneyIntent.EXPENSE && intent != MoneyIntent.INCOME) return Decision.of(unclear(batch.items.size()));
+            Entry entry = parse(MoneyIntent.prepare(input), batch.today);
+            if (entry == null || batch.day.isAfter(batch.today)) return Decision.of(unclear(batch.items.size()));
+            boolean incoming = intent == MoneyIntent.INCOME;
+            String label = ExpenseBatchPatterns.PERIOD_LABEL.matcher(entry.label()).replaceFirst(ExpenseBatchMessages.AN_1);
+            if (label.isBlank()) label = incoming ? ExpenseBatchMessages.THU_KHAC : ExpenseBatchMessages.CHI_KHAC;
+            boolean duplicate = exists(batch.uid, batch.trip, batch.day, entry.amount(), incoming);
+            batch.items.add(new Item(batch.day, entry.amount(), crypto.encryptText(label), incoming, duplicate));
+            batch.sb.append("\n").append(DAY.format(batch.day)).append(" · ").append(label)
+                    .append(incoming ? " +" : " −").append(money(entry.amount()))
+                    .append(" · ").append(incoming ? IncomeSource.category(label)
+                            : ExpenseCategory.classify(label,budgets.category(batch.uid,label)).display());
+            if (duplicate) batch.sb.append(ExpenseBatchMessages.CO_THE_TRUNG);
+            if (incoming) batch.income += entry.amount();
+            else batch.expense += entry.amount();
+            if (batch.sb.length() > ExpenseLimits.MAX_BATCH_REPLY) return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DANH_SACH_QUA_DAI_BAN)));
+        } catch (DateTimeException | IllegalArgumentException | ArithmeticException ex) {
+            return Decision.of(unclear(batch.items.size()));
+        }
+        return Decision.next();
+    }
+
+    /** Cộng tổng rồi hiện bản xem trước. */
+    private Decision<Optional<OutgoingMessage>> show(BatchPreview batch) {
+        if (batch.expense > 0) batch.sb.append(ExpenseBatchMessages.TONG_CHI).append(money(batch.expense));
+        if (batch.income > 0) batch.sb.append(ExpenseBatchMessages.TONG_THU).append(money(batch.income));
+        return Decision.of(Optional.of(showDraft(batch.uid,batch.account,batch.trip,batch.items,batch.sb,batch.wallet)));
     }
 
     @Override

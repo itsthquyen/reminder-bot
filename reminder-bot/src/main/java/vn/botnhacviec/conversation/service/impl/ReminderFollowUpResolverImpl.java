@@ -153,7 +153,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     @Override
     public PhraseStep reminder(UserContext ctx, long account, RecentItem recent, String s, String g, String raw, LocalDateTime now, boolean talking) {
         return Decision.firstOf(new ReminderTurn(ctx, account, recent, s, g, raw, now, talking), null,
-                this::findFocus, this::cancel, this::changeRule, this::askBack, this::shiftBySpan, this::readNewTime, this::moveRecent,
+                this::findFocus, this::cancel, this::cancelByFirstHalf, this::changeRule, this::askBack, this::shiftBySpan, this::readNewTime, this::moveRecent,
                 this::moveNamed);
     }
 
@@ -230,6 +230,11 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
                 if (hits.size() > 1) return Decision.of(several(turn.user, turn.account, hits, ReminderFollowUpResolverMessages.BAN_MUON_HUY_LICH_NAO, i -> ReminderFollowUpResolverMessages.HUY_CAI_SO.formatted(i), turn.now));
             }
         }
+        return Decision.next();
+    }
+
+    /** "khỏi đá bóng nữa, xóa đi": tên lịch nằm ở vế trước. */
+    private Decision<PhraseStep> cancelByFirstHalf(ReminderTurn turn) {
         if (turn.raw.contains(",") && ReminderFollowUpResolverPatterns.HUY_XOA_BO.matcher(ChatLanguage.fold(turn.raw)).matches() && turn.live && turn.focus != null) {
             // "khỏi đá bóng nữa, xóa đi": tên lịch nằm ở vế trước
             var hits = named(turn.items, FollowUpText.left(turn.raw.substring(0, turn.raw.lastIndexOf(',')), FollowUpText.DROP, turn.plain));
