@@ -36,4 +36,9 @@ public interface MoneyPlanRepository {
 
     /** Hóa đơn chia gần nhất chưa hoàn tác, hoặc đúng hóa đơn có mã đã cho. */
     List<SharedBillRow> findLatestSharedBill(long uid, Long id);
+
+    /** Chuyến đi đang mở, null nếu không có. */
+    default Long activeTrip(long uid) {
+        return findSpendingTripByUserIdAndActive(uid).stream().findFirst().orElse(null);
+    }
 }

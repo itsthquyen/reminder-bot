@@ -122,4 +122,9 @@ public class WalletServiceImpl implements WalletService {
     public long advanced(long uid,Long trip,LocalDate from,LocalDate until) {
         return repository.sumAdvancedForOthers(uid, trip, from, until);
     }
+
+    @Override
+    public String nameOf(long uid, Long id) {
+        return id == null ? WalletMessages.CHUA_GAN_VI : require(uid, id).name();
+    }
 }

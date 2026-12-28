@@ -27,6 +27,9 @@ public final class WalletMessages {
     // transfer
     public static final String PHI_CHUYEN_VI = "Phí chuyển ví";
 
+    // nameOf
+    public static final String CHUA_GAN_VI = "Chưa gắn ví";
+
     private WalletMessages() {
     }
 }

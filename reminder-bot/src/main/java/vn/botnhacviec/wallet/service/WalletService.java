@@ -35,4 +35,7 @@ public interface WalletService {
     long transfer(long uid,long from,long to,long amount,long fee,LocalDate day);
 
     long advanced(long uid,Long trip,LocalDate from,LocalDate until);
+
+    /** Tên ví, hoặc câu báo chưa gắn ví. */
+    String nameOf(long uid, Long id);
 }

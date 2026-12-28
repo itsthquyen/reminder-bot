@@ -205,14 +205,14 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
             repository.insertSpendingTrip(uid, crypto.encryptText(title));
             selected = expenseEntryService.trips(uid).getFirst();
         } else repository.updateSpendingTripActiveByUserIdAndId(uid, selected.id());
-        return Optional.of(ExpenseConversationMessages.DANG_GHI_CHO_GUI_TUNG.formatted(expenseReportService.name(selected)));
+        return Optional.of(ExpenseConversationMessages.DANG_GHI_CHO_GUI_TUNG.formatted(selected.display()));
     }
 
     /** Danh sách chuyến đi, chuyến đang mở có dấu riêng. */
     private Optional<String> listTrips(List<SpendingTrip> trips) {
         if (trips.isEmpty()) return Optional.of(ExpenseConversationMessages.BAN_CHUA_TAO_CHUYEN_NAO);
         StringBuilder sb = new StringBuilder(ExpenseConversationMessages.CAC_CHUYEN_GAN_DAY);
-        trips.stream().limit(ExpenseLimits.TRIPS_SHOWN).forEach(t -> sb.append("\n").append(t.active() ? ExpenseConversationMessages.RESPOND_TEXT : "").append(expenseReportService.name(t)));
+        trips.stream().limit(ExpenseLimits.TRIPS_SHOWN).forEach(t -> sb.append("\n").append(t.active() ? ExpenseConversationMessages.RESPOND_TEXT : "").append(t.display()));
         return Optional.of(sb.append(ExpenseConversationMessages.XEM_LAI_BANG_TONG_CHI).toString());
     }
 
@@ -277,7 +277,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
         state.report=new ReportContext(current==null?null:current.id(),income?ExpenseCodes.INCOME:ExpenseCodes.EXPENSE,"","");
         return Optional.of((income ? ExpenseConversationMessages.DA_GHI_KHOAN_THU : ExpenseConversationMessages.DA_GHI_KHOAN_CHI) + id + " · " + DAY.format(entry.day())
                 + "\n" + label + " · " + (income ? "+" : "−") + money(entry.amount())
-                + "\n" + display + " · " + (current == null ? ExpenseConversationMessages.CA_NHAN : expenseReportService.name(current))+(state.wallet==null?"":ExpenseConversationMessages.VI.formatted(wallets.require(uid,state.wallet).name()))+(income?"":budgets.warning(uid,entry.day(),group,ExpenseCategory.classify(label,custom).name()))
+                + "\n" + display + " · " + (current == null ? ExpenseConversationMessages.CA_NHAN : current.display())+(state.wallet==null?"":ExpenseConversationMessages.VI.formatted(wallets.require(uid,state.wallet).name()))+(income?"":budgets.warning(uid,entry.day(),group,ExpenseCategory.classify(label,custom).name()))
                 +(!income && current==null && ExpenseConversationPatterns.DI.matcher(ChatLanguage.fold(label)).matches() && group.equals(ExpenseConversationMessages.CHI_KHAC)
                 ?ExpenseConversationMessages.MUON_THEO_DOI_RIENG_NHAN.formatted(label.substring(3)):""));
     }

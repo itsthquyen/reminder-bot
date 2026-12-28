@@ -23,7 +23,5 @@ public interface ExpenseReportService {
 
     Optional<String> ask(AppUser user,String text);
 
-    String name(SpendingTrip trip);
-
     String summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope,FinanceContext state);
 }

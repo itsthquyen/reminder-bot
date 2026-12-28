@@ -8,7 +8,6 @@ public final class MoneyPlanMessages {
     public static final String VUOT_GIOI_HAN_SO_TIEN = "Vượt giới hạn số tiền.";
 
     // walletName
-    public static final String CHUA_GAN_VI = "Chưa gắn ví";
 
     // reversible
     public static final String DA_CO_THAY_DOI_CONG = "Đã có thay đổi công nợ sau hóa đơn. Không thể hoàn tác tự động.";
