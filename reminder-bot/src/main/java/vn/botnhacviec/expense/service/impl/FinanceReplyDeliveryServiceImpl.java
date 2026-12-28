@@ -38,7 +38,8 @@ public class FinanceReplyDeliveryServiceImpl implements FinanceReplyDeliveryServ
         long now=memory.now();
         var due=repository.findFinanceReceiptByNextAttemptAndAttemptsAndExpiresAt(now);
         for(var r:due) {
-            if(repository.updateFinanceReceiptNextAttemptAttemptsByAccountIdAndSourceIdAndNextAttempt(now+FinancePolicyConstants.RETRY_LEASE_SECONDS, r.account(), r.source(), now)==0) continue;
+            if(repository.updateFinanceReceiptNextAttemptAttemptsByAccountIdAndSourceIdAndNextAttempt(
+                    now+FinancePolicyConstants.RETRY_LEASE_SECONDS, r.account(), r.source(), now)==0) continue;
             var account=accounts.findById(r.account()).orElse(null);
             if(account==null || account.getUserId()!=r.uid() || guard.chatLocked(r.account())) continue;
             var adapter=channels.get(account.getChannel()).orElse(null);

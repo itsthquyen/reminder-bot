@@ -33,7 +33,8 @@ public class HouseholdHandlerImpl implements FeatureHandler {
     private final HouseholdPeopleDialogue peopleTalk;
     private final FeatureContextService contexts;
 
-    public HouseholdHandlerImpl(HouseholdService households, HouseholdMoneyDialogue moneyTalk, HouseholdPeopleDialogue peopleTalk, FeatureContextService contexts) {
+    public HouseholdHandlerImpl(HouseholdService households, HouseholdMoneyDialogue moneyTalk, HouseholdPeopleDialogue peopleTalk,
+            FeatureContextService contexts) {
         this.households = households;
         this.moneyTalk = moneyTalk;
         this.peopleTalk = peopleTalk;
@@ -66,7 +67,8 @@ public class HouseholdHandlerImpl implements FeatureHandler {
         var known = households.open(message.userId(), id);
         if (known.isEmpty()) return Optional.empty();
         var book = known.get();
-        return peopleTalk.join(message).or(() -> choose(message)).or(() -> mode(message)).or(() -> peopleTalk.answer(message, book, context)).or(() -> settings(message, book))
+        return peopleTalk.join(message).or(() -> choose(message)).or(() -> mode(message))
+                .or(() -> peopleTalk.answer(message, book, context)).or(() -> settings(message, book))
                 .or(() -> moneyTalk.ask(message, book)).or(() -> moneyTalk.write(message, book, context.at(HouseholdConstants.IN_STEP)));
     }
 
@@ -80,7 +82,8 @@ public class HouseholdHandlerImpl implements FeatureHandler {
         if (using.matches()) return Optional.of(select(message, message.original(using, using.group(2) != null ? 2 : 4), HouseholdMessages.SELECTED));
         Matcher create = CREATE.matcher(said);
         if (create.matches()) return Optional.of(select(message, message.original(create, 1), HouseholdMessages.SELECTED));
-        return CREATE_WITH.matcher(said).matches() ? Optional.of(select(message, HouseholdMessages.DEFAULT_NAME, HouseholdMessages.SELECTED)) : Optional.empty();
+        return CREATE_WITH.matcher(said).matches() ? Optional.of(select(message, HouseholdMessages.DEFAULT_NAME,
+                HouseholdMessages.SELECTED)) : Optional.empty();
     }
 
     /** Có ví tên này thì mở, chưa có thì tạo. */
@@ -89,11 +92,14 @@ public class HouseholdHandlerImpl implements FeatureHandler {
         var known = households.named(message.userId(), name);
         var book = known.orElseGet(() -> households.create(message.userId(), message.context().user().getDisplayName(), name));
         open(message, book);
-        return FeatureResult.of(known.isPresent() ? HouseholdCodes.WALLET_SELECT : HouseholdCodes.HOUSEHOLD_CREATE).with(ResultFields.WALLET, name).say(known.isPresent() ? text.formatted(name) : HouseholdMessages.CREATED.formatted(name, name));
+        return FeatureResult.of(known.isPresent() ? HouseholdCodes.WALLET_SELECT : HouseholdCodes.HOUSEHOLD_CREATE)
+                .with(ResultFields.WALLET, name).say(known.isPresent() ? text.formatted(name)
+                : HouseholdMessages.CREATED.formatted(name, name));
     }
 
     private boolean justWrote(FeatureMessage message) {
-        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(HouseholdConstants.IN_STEP) && c.value().contains(HouseholdConstants.SEPARATOR)).isPresent();
+        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(HouseholdConstants.IN_STEP)
+                && c.value().contains(HouseholdConstants.SEPARATOR)).isPresent();
     }
 
     /** Đang ghi vào ví nào. Người chưa có ví chung thì để phần ví cá nhân trả lời. */
@@ -111,8 +117,12 @@ public class HouseholdHandlerImpl implements FeatureHandler {
             return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_SELECT).with(ResultFields.WALLET, "personal").say(HouseholdMessages.PERSONAL));
         }
         if (status) {
-            var writing = contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(HouseholdConstants.IN_STEP)).flatMap(c -> households.open(message.userId(), Long.parseLong(c.value().split(HouseholdConstants.SEPARATOR)[0]))).or(() -> households.writesTo(message.userId()));
-            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_STATUS).say(writing.map(b -> HouseholdMessages.STATUS_SHARED.formatted(b.wallet().getName())).orElse(HouseholdMessages.STATUS_PERSONAL)));
+            var writing = contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(HouseholdConstants.IN_STEP))
+                    .flatMap(c -> households.open(message.userId(), Long.parseLong(c.value().split(HouseholdConstants.SEPARATOR)[0])))
+                    .or(() -> households.writesTo(message.userId()));
+            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_STATUS)
+                    .say(writing.map(b -> HouseholdMessages.STATUS_SHARED.formatted(b.wallet().getName()))
+                    .orElse(HouseholdMessages.STATUS_PERSONAL)));
         }
         var chosen = standard.group(1) == null ? book : households.named(message.userId(), message.original(standard, 1)).or(() -> book);
         households.writeBy(message.userId(), chosen.get());
@@ -134,7 +144,8 @@ public class HouseholdHandlerImpl implements FeatureHandler {
             var amount = MoneyWordsReader.first(message.original(opening, 1));
             if (amount.isEmpty()) return Optional.empty();
             households.change(book, w -> w.setOpening(amount.getAsLong()));
-            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_SET).with(ResultFields.OPENING, amount.getAsLong()).say(HouseholdMessages.OPENING.formatted(book.wallet().getName(), money(amount.getAsLong()))));
+            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_SET).with(ResultFields.OPENING, amount.getAsLong())
+                    .say(HouseholdMessages.OPENING.formatted(book.wallet().getName(), money(amount.getAsLong()))));
         }
         if (!CANCEL.matcher(said).matches() || !book.owner() || !book.entries().isEmpty() || book.members().size() > 1) return Optional.empty();
         households.disband(book);

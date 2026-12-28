@@ -197,7 +197,9 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
             return;
         }
         Reminder x = r.get();
-        reply.send(ItemActions.reminder(ReminderCommandMessages.DA_SUA.formatted(x.getContent(), VnFormat.when(LocalDateTime.ofInstant(x.getEventAt(), zone), today(user)), plans.conflict(user,LocalDateTime.ofInstant(x.getEventAt(),zone),x.getId())), x.getId()));
+        reply.send(ItemActions.reminder(ReminderCommandMessages.DA_SUA.formatted(x.getContent(),
+                VnFormat.when(LocalDateTime.ofInstant(x.getEventAt(), zone), today(user)),
+                plans.conflict(user,LocalDateTime.ofInstant(x.getEventAt(),zone),x.getId())), x.getId()));
     }
 
     @Override

@@ -41,7 +41,8 @@ public class RainAlertServiceImpl implements RainAlertService {
     private final TimeProvider time;
     private final TransactionTemplate transactions;
 
-    public RainAlertServiceImpl(RainAlertSettingRepository settings, RainAlertTimeRepository times, ForecastService forecasts, UserNotificationService notifications,
+    public RainAlertServiceImpl(RainAlertSettingRepository settings, RainAlertTimeRepository times, ForecastService forecasts,
+            UserNotificationService notifications,
                                 AppUserRepository users, TimeProvider time, TransactionTemplate transactions) {
         this.settings = settings;
         this.times = times;
@@ -85,7 +86,8 @@ public class RainAlertServiceImpl implements RainAlertService {
     @Override
     public UserPlace placeFor(long userId, RainAlertTime at) {
         var setting = settings.findById(userId);
-        String name = at.getPlace() != null ? at.getPlace() : at.getLabel() == RainAlertTime.Label.RETURN ? setting.map(RainAlertSetting::getWork).orElse(null) : setting.map(RainAlertSetting::getHome).orElse(null);
+        String name = at.getPlace() != null ? at.getPlace() : at.getLabel() == RainAlertTime.Label.RETURN
+                ? setting.map(RainAlertSetting::getWork).orElse(null) : setting.map(RainAlertSetting::getHome).orElse(null);
         return name == null ? forecasts.placeOf(userId) : forecasts.find(name).orElseGet(() -> forecasts.placeOf(userId));
     }
 
@@ -121,8 +123,10 @@ public class RainAlertServiceImpl implements RainAlertService {
         if (claimed == null || claimed == 0 || sky.rainChance() < WeatherAlertConstants.RAIN_PERCENT || setting.isHeavyOnly() && !sky.heavy()) return false;
         change(user.getId(), s -> s.setWarnedDay(today));
         long minutes = Duration.between(now, leaving).toMinutes();
-        return notifications.send(user.getId(), OutgoingMessage.of(WeatherAlertMessages.WARN.formatted(VnFormat.duration(Math.max(1, minutes)), going(at.getLabel()), place.name(),
-                sky.rainChance(), sky.heavy() ? WeatherAlertMessages.WARN_HEAVY : "", advice(setting.getVehicle()))), FeatureKind.RAIN_ALERT, WeatherAlertConstants.WARNED_STEP, "");
+        return notifications.send(user.getId(), OutgoingMessage.of(WeatherAlertMessages.WARN.formatted(VnFormat.duration(Math.max(1,
+                minutes)), going(at.getLabel()), place.name(),
+                sky.rainChance(), sky.heavy() ? WeatherAlertMessages.WARN_HEAVY : "", advice(setting.getVehicle()))),
+                        FeatureKind.RAIN_ALERT, WeatherAlertConstants.WARNED_STEP, "");
     }
 
     private static String going(RainAlertTime.Label label) {
@@ -136,6 +140,8 @@ public class RainAlertServiceImpl implements RainAlertService {
 
     private static String advice(String vehicle) {
         String v = vehicle == null ? "" : ChatLanguage.fold(vehicle);
-        return v.contains(WeatherAlertWords.BO) || v.contains(WeatherAlertWords.BUYT) ? WeatherAlertMessages.WARN_WALK : v.contains(WeatherAlertWords.O_TO) || v.contains(WeatherAlertWords.HOI) || v.contains(WeatherAlertWords.TAXI) ? "" : WeatherAlertMessages.WARN_BIKE;
+        return v.contains(WeatherAlertWords.BO) || v.contains(WeatherAlertWords.BUYT) ? WeatherAlertMessages.WARN_WALK
+                : v.contains(WeatherAlertWords.O_TO) || v.contains(WeatherAlertWords.HOI) || v.contains(WeatherAlertWords.TAXI) ? ""
+                : WeatherAlertMessages.WARN_BIKE;
     }
 }

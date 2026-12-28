@@ -44,8 +44,10 @@ public class GroupFeatureRouterImpl implements GroupFeatureRouter {
     private final ApplicationEventPublisher events;
     private final ZoneId zone;
 
-    public GroupFeatureRouterImpl(List<GroupFeatureHandler> handlers, GroupContextService contexts, GroupMemberService members, UserService users, TeamService team, TimeProvider time,
-                                  ApplicationEventPublisher events, @Value("${app.default-timezone:Asia/Ho_Chi_Minh}") String timezone, @Value("${app.features.disabled:}") Set<String> disabled) {
+    public GroupFeatureRouterImpl(List<GroupFeatureHandler> handlers, GroupContextService contexts, GroupMemberService members,
+            UserService users, TeamService team, TimeProvider time,
+                                  ApplicationEventPublisher events, @Value("${app.default-timezone:Asia/Ho_Chi_Minh}") String timezone,
+                                          @Value("${app.features.disabled:}") Set<String> disabled) {
         this.handlers = handlers.stream().filter(h -> !disabled.contains(h.kind().key())).sorted(Comparator.comparing(GroupFeatureHandler::kind)).toList();
         this.contexts = contexts;
         this.members = members;
@@ -98,7 +100,8 @@ public class GroupFeatureRouterImpl implements GroupFeatureRouter {
         String[] parts = callback.callbackData().split(":", PARTS);
         if (parts.length < PARTS) return Optional.empty();
         var message = read(callback, parts[2], true);
-        return handlers.stream().filter(h -> h.kind().key().equals(parts[1])).findFirst().flatMap(h -> attempt(h, () -> h.press(message, parts[2]))).flatMap(r -> announce(message, r));
+        return handlers.stream().filter(h -> h.kind().key().equals(parts[1])).findFirst()
+                .flatMap(h -> attempt(h, () -> h.press(message, parts[2]))).flatMap(r -> announce(message, r));
     }
 
     private Optional<FeatureResult> attempt(GroupFeatureHandler handler, Supplier<Optional<FeatureResult>> work) {

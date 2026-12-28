@@ -86,7 +86,8 @@ public class TelegramUpdateHandler {
     private static Decision<Optional<IncomingMessage>> readMessage(UpdateReading reading) {
         reading.photo = reading.m.photo() != null && !reading.m.photo().isEmpty();
         reading.imageFile = reading.m.document() != null && reading.m.document().isImage();
-        String text = reading.photo || reading.imageFile ? (reading.m.caption() == null ? "" : reading.m.caption()) : (reading.m.text() == null ? "" : reading.m.text());
+        String text = reading.photo || reading.imageFile ? (reading.m.caption() == null ? "" : reading.m.caption())
+                : (reading.m.text() == null ? "" : reading.m.text());
         reading.in = new IncomingMessage(Channel.TELEGRAM, String.valueOf(reading.m.from().id()),
                 String.valueOf(reading.m.chat().id()), reading.m.chat().isPrivate(), reading.m.from().displayName(), reading.m.from().username(),
                 reading.m.chat().title(), text, reading.photo ? List.of() : mentions(reading.m, text), null, null, String.valueOf(reading.u.updateId()), null,
@@ -105,7 +106,8 @@ public class TelegramUpdateHandler {
             return Decision.of(Optional.of(reading.in.withPhoto("file:"+filename+":"+reading.m.document().fileId())));
         }
         if (reading.photo) return Decision.of(Optional.of(reading.in.withPhoto(reading.m.photo().getLast().fileId())));
-        return Decision.of(Optional.of(reading.imageFile ? reading.in.withPhoto(TelegramApiClientPatterns.DOCUMENT + reading.m.document().fileId()) : reading.in));
+        return Decision.of(Optional.of(reading.imageFile
+                ? reading.in.withPhoto(TelegramApiClientPatterns.DOCUMENT + reading.m.document().fileId()) : reading.in));
     }
 
     /** Bot được thêm vào / bị xóa khỏi nhóm. */

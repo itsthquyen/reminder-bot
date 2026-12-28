@@ -94,7 +94,8 @@ public final class LunarCalendar {
     public static Day fromSolar(LocalDate d) {
         int k = moonIndex(d), base = eleventh(d.getYear()) <= k ? d.getYear() : d.getYear() - 1;
         int start = eleventh(base), leap = leapOffset(start, eleventh(base + 1)), offset = k - start;
-        return new Day((int) (d.toEpochDay() - newMoon(k).toEpochDay()) + 1, (offset - (leap > 0 && offset >= leap ? 1 : 0) + 10) % 12 + 1, leap > 0 && offset == leap);
+        return new Day((int) (d.toEpochDay() - newMoon(k).toEpochDay()) + 1, (offset - (leap > 0 && offset >= leap ? 1 : 0) + 10) % 12 + 1,
+                leap > 0 && offset == leap);
     }
 
     private static LocalDate at(int k, int day) {

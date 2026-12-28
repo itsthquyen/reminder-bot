@@ -38,7 +38,8 @@ public class FlashcardServiceImpl implements FlashcardService {
     private final ReminderService reminders;
     private final TimeProvider time;
 
-    public FlashcardServiceImpl(FlashcardDeckRepository decks, FlashcardRepository cards, FlashcardSettingRepository settings, ReminderService reminders, TimeProvider time) {
+    public FlashcardServiceImpl(FlashcardDeckRepository decks, FlashcardRepository cards, FlashcardSettingRepository settings,
+            ReminderService reminders, TimeProvider time) {
         this.decks = decks;
         this.cards = cards;
         this.settings = settings;
@@ -124,7 +125,8 @@ public class FlashcardServiceImpl implements FlashcardService {
                 continue;
             }
             if (byFront.size() >= FlashcardConstants.MAX_CARDS) return new AddedCards(added, known, true);
-            var card = cards.save(new Flashcard(deck.getUserId(), deck.getId(), cut(pair.getKey(), FlashcardConstants.MAX_FRONT), cut(pair.getValue(), FlashcardConstants.MAX_BACK), today));
+            var card = cards.save(new Flashcard(deck.getUserId(), deck.getId(), cut(pair.getKey(), FlashcardConstants.MAX_FRONT),
+                    cut(pair.getValue(), FlashcardConstants.MAX_BACK), today));
             byFront.put(key(card.getFront()), card);
             added.add(card);
         }
@@ -147,7 +149,8 @@ public class FlashcardServiceImpl implements FlashcardService {
         var setting = settings.findById(context.user().getId()).orElseGet(() -> new FlashcardSetting(context.user().getId()));
         if (setting.getReminderId() != null) reminders.act(context.user(), setting.getReminderId(), ReminderService.Action.CANCEL);
         var rule = Recurrence.dailyAt(List.of(at));
-        var outcome = reminders.create(context, new ParseResult(rule.nextAfter(time.nowIn(context.user().zone())), rule, null, FlashcardMessages.REMIND_TEXT, false, null), FlashcardMessages.REMIND_TEXT);
+        var outcome = reminders.create(context, new ParseResult(rule.nextAfter(time.nowIn(context.user().zone())), rule, null,
+                FlashcardMessages.REMIND_TEXT, false, null), FlashcardMessages.REMIND_TEXT);
         if (!(outcome instanceof ReminderService.CreateOutcome.Created created)) return false;
         setting.setReminderId(created.reminder().getId());
         settings.save(setting);

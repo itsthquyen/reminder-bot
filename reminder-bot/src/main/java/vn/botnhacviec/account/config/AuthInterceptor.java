@@ -43,7 +43,8 @@ public class AuthInterceptor implements HandlerInterceptor {
         }
         req.setAttribute(WebRequests.USER_ID, uid.get());
         if (guard.suspended(uid.get())) throw ApiException.forbidden(AuthApiMessages.ACCOUNT_SUSPENDED);
-        if (guard.take("web/" + uid.get(), AccountLimits.WEB_REQUESTS_PER_MINUTE) != 0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,AuthApiMessages.TOO_MANY_REQUESTS);
+        if (guard.take("web/" + uid.get(), AccountLimits.WEB_REQUESTS_PER_MINUTE) != 0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,
+                AuthApiMessages.TOO_MANY_REQUESTS);
         boolean bootstrap = handler instanceof HandlerMethod h
                 && h.getBeanType() == AccountController.class
                 && Set.of("state","unlock","lock","configurePassword").contains(h.getMethod().getName());

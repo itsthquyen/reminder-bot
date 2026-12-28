@@ -42,7 +42,8 @@ public class FlashcardHandlerImpl implements FeatureHandler {
     private final FeatureContextService contexts;
     private final WhenReader when;
 
-    public FlashcardHandlerImpl(FlashcardService flashcards, FlashcardSessionService sessions, FlashcardReportReader reports, FeatureContextService contexts, WhenReader when) {
+    public FlashcardHandlerImpl(FlashcardService flashcards, FlashcardSessionService sessions, FlashcardReportReader reports,
+            FeatureContextService contexts, WhenReader when) {
         this.flashcards = flashcards;
         this.sessions = sessions;
         this.reports = reports;
@@ -68,7 +69,8 @@ public class FlashcardHandlerImpl implements FeatureHandler {
         if (deck.matches()) {
             String name = message.original(deck, 1);
             flashcards.useDeck(message.userId(), name);
-            return Optional.of(open(message, "", FeatureResult.of(FlashcardCodes.DECK_ADD).with(ResultFields.NAME, name).say(FlashcardMessages.DECK_CREATED.formatted(name))));
+            return Optional.of(open(message, "", FeatureResult.of(FlashcardCodes.DECK_ADD).with(ResultFields.NAME, name)
+                    .say(FlashcardMessages.DECK_CREATED.formatted(name))));
         }
         Matcher perDay = DECK_PER_DAY.matcher(said);
         if (perDay.matches()) return Optional.of(perDay(message, flashcards.useDeck(message.userId(), message.original(perDay, 1)), perDay.group(2)));
@@ -124,14 +126,20 @@ public class FlashcardHandlerImpl implements FeatureHandler {
         var deck = flashcards.currentDeck(message.userId());
         var result = flashcards.add(deck, pairs, message.today());
         String text = pairs.stream().map(p -> p.getKey() + " = " + p.getValue()).collect(Collectors.joining(","));
-        if (result.full() && result.added().isEmpty()) return Optional.of(FeatureResult.ask(FlashcardMessages.FULL.formatted(deck.getName(), FlashcardConstants.MAX_CARDS)));
+        if (result.full() && result.added()
+                .isEmpty()) return Optional.of(FeatureResult.ask(FlashcardMessages.FULL.formatted(deck.getName(),
+                FlashcardConstants.MAX_CARDS)));
         if (result.added().isEmpty()) {
             var known = result.known().getFirst();
-            return Optional.of(open(message, known.getId().toString(), FeatureResult.of(FlashcardCodes.CARD_DUPLICATE).with(ResultFields.TEXT, text).say(FlashcardMessages.DUPLICATE.formatted(known.getFront(), deck.getName(), known.getBack()))));
+            return Optional.of(open(message, known.getId().toString(), FeatureResult.of(FlashcardCodes.CARD_DUPLICATE)
+                    .with(ResultFields.TEXT, text).say(FlashcardMessages.DUPLICATE.formatted(known.getFront(), deck.getName(),
+                    known.getBack()))));
         }
         var last = result.added().getLast();
-        String said = result.added().size() == 1 && result.known().isEmpty() ? FlashcardMessages.ADDED_ONE.formatted(deck.getName(), last.getFront(), last.getBack())
-                : FlashcardMessages.ADDED_MANY.formatted(result.added().size(), deck.getName(), result.known().isEmpty() ? "" : FlashcardMessages.SKIPPED_KNOWN.formatted(result.known().size()));
+        String said = result.added().size() == 1 && result.known().isEmpty()
+                ? FlashcardMessages.ADDED_ONE.formatted(deck.getName(), last.getFront(), last.getBack())
+                : FlashcardMessages.ADDED_MANY.formatted(result.added().size(), deck.getName(), result.known().isEmpty() ? ""
+                        : FlashcardMessages.SKIPPED_KNOWN.formatted(result.known().size()));
         return Optional.of(open(message, last.getId().toString(), FeatureResult.of(FlashcardCodes.CARD_ADD).with(ResultFields.TEXT, text).say(said)));
     }
 
@@ -139,7 +147,8 @@ public class FlashcardHandlerImpl implements FeatureHandler {
 
     /** Thẻ đang nói tới: thẻ vừa hỏi, hoặc thẻ vừa thêm, hoặc thẻ thêm sau cùng. */
     private Optional<Flashcard> talked(FeatureMessage message, FeatureContext context) {
-        long id = context.at(FlashcardConstants.ASKED_STEP) ? ReviewSession.unpack(context.value()).cardId() : context.at(FlashcardConstants.ADDED_STEP) && !context.value().isEmpty() ? Long.parseLong(context.value()) : 0;
+        long id = context.at(FlashcardConstants.ASKED_STEP) ? ReviewSession.unpack(context.value()).cardId()
+                : context.at(FlashcardConstants.ADDED_STEP) && !context.value().isEmpty() ? Long.parseLong(context.value()) : 0;
         return flashcards.card(message.userId(), id).or(() -> flashcards.cards(message.userId()).reversed().stream().findFirst());
     }
 
@@ -156,12 +165,14 @@ public class FlashcardHandlerImpl implements FeatureHandler {
                 x.setFront(pairs.getFirst().getKey());
                 x.setBack(pairs.getFirst().getValue());
             });
-            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_EDIT).with(ResultFields.TEXT, FlashcardView.line(c)).say(FlashcardMessages.CARD_EDITED.formatted(c.getFront(), c.getBack())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_EDIT).with(ResultFields.TEXT, FlashcardView.line(c))
+                    .say(FlashcardMessages.CARD_EDITED.formatted(c.getFront(), c.getBack())));
         }
         Matcher meaning = EDIT_MEANING.matcher(said);
         if (meaning.matches()) {
             flashcards.change(c, x -> x.setBack(message.original(meaning, 1)));
-            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_EDIT).with(ResultFields.TEXT, FlashcardView.line(c)).say(FlashcardMessages.CARD_EDITED.formatted(c.getFront(), c.getBack())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_EDIT).with(ResultFields.TEXT, FlashcardView.line(c))
+                    .say(FlashcardMessages.CARD_EDITED.formatted(c.getFront(), c.getBack())));
         }
         if (DELETE.matcher(said).matches()) {
             flashcards.delete(c);
@@ -171,14 +182,17 @@ public class FlashcardHandlerImpl implements FeatureHandler {
         if (move.matches()) {
             var deck = flashcards.useDeck(message.userId(), message.original(move, 1));
             flashcards.change(c, x -> x.setDeckId(deck.getId()));
-            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_MOVE).with(ResultFields.DECK, deck.getName()).say(FlashcardMessages.CARD_MOVED.formatted(c.getFront(), deck.getName())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_MOVE).with(ResultFields.DECK, deck.getName())
+                    .say(FlashcardMessages.CARD_MOVED.formatted(c.getFront(), deck.getName())));
         }
         Matcher example = EXAMPLE.matcher(said);
         if (example.matches()) {
             flashcards.change(c, x -> x.setExample(message.original(example, 1)));
-            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_SET).with(ResultFields.EXAMPLE, c.getExample()).say(FlashcardMessages.EXAMPLE_SET.formatted(c.getFront(), c.getExample())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_SET).with(ResultFields.EXAMPLE, c.getExample())
+                    .say(FlashcardMessages.EXAMPLE_SET.formatted(c.getFront(), c.getExample())));
         }
-        return MEANING.matcher(said).matches() ? Optional.of(FeatureResult.of(FlashcardCodes.CARD_QUERY).say(FlashcardMessages.CARD_MEANING.formatted(c.getFront(), c.getBack(), FlashcardView.example(c)))) : Optional.empty();
+        return MEANING.matcher(said).matches() ? Optional.of(FeatureResult.of(FlashcardCodes.CARD_QUERY)
+                .say(FlashcardMessages.CARD_MEANING.formatted(c.getFront(), c.getBack(), FlashcardView.example(c)))) : Optional.empty();
     }
 
     // ------------------------------------------------------------------ bộ thẻ
@@ -191,24 +205,30 @@ public class FlashcardHandlerImpl implements FeatureHandler {
         if (COUNT.matcher(said).matches()) {
             var cards = flashcards.cards(deck);
             long fresh = cards.stream().filter(Flashcard::isNew).count();
-            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_QUERY).with(ResultFields.FIELD, "count").say(FlashcardMessages.DECK_COUNT.formatted(deck.getName(), cards.size(), cards.size() - fresh, fresh)));
+            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_QUERY).with(ResultFields.FIELD, "count")
+                    .say(FlashcardMessages.DECK_COUNT.formatted(deck.getName(), cards.size(), cards.size() - fresh, fresh)));
         }
         Matcher rename = RENAME.matcher(said);
         if (rename.matches()) {
             flashcards.changeDeck(deck, d -> d.setName(message.original(rename, 1)));
-            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_RENAME).with(ResultFields.NAME, deck.getName()).say(FlashcardMessages.DECK_RENAMED.formatted(deck.getName())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_RENAME).with(ResultFields.NAME, deck.getName())
+                    .say(FlashcardMessages.DECK_RENAMED.formatted(deck.getName())));
         }
         if (REVERSE.matcher(said).matches()) {
             flashcards.changeDeck(deck, d -> d.setReversed(true));
-            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_SET).with(ResultFields.REVERSE, true).say(FlashcardMessages.REVERSED.formatted(deck.getName())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.CARD_SET).with(ResultFields.REVERSE, true)
+                    .say(FlashcardMessages.REVERSED.formatted(deck.getName())));
         }
         Matcher share = SHARE.matcher(said);
         if (share.matches()) {
             String person = message.original(share, 1);
-            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_SHARE).with(ResultFields.PERSON, person).say(FlashcardMessages.SHARE.formatted(deck.getName(), person, FlashcardView.lines(flashcards.cards(deck)))));
+            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_SHARE).with(ResultFields.PERSON, person)
+                    .say(FlashcardMessages.SHARE.formatted(deck.getName(), person, FlashcardView.lines(flashcards.cards(deck)))));
         }
-        if (IMPORT.matcher(said).matches()) return Optional.of(FeatureResult.of(FlashcardCodes.CARD_IMPORT).say(FlashcardMessages.IMPORT.formatted(FlashcardConstants.MAX_PASTED_LINES)));
-        return EXPORT.matcher(said).matches() ? Optional.of(FeatureResult.of(FlashcardCodes.EXPORT).with(ResultFields.KIND, "flashcard").say(FlashcardMessages.EXPORT.formatted(deck.getName(), FlashcardView.lines(flashcards.cards(deck))))) : Optional.empty();
+        if (IMPORT.matcher(said).matches()) return Optional.of(FeatureResult.of(FlashcardCodes.CARD_IMPORT)
+                .say(FlashcardMessages.IMPORT.formatted(FlashcardConstants.MAX_PASTED_LINES)));
+        return EXPORT.matcher(said).matches() ? Optional.of(FeatureResult.of(FlashcardCodes.EXPORT).with(ResultFields.KIND, "flashcard")
+                .say(FlashcardMessages.EXPORT.formatted(deck.getName(), FlashcardView.lines(flashcards.cards(deck))))) : Optional.empty();
     }
 
     private FeatureResult askDelete(FeatureMessage message, String name) {
@@ -234,18 +254,22 @@ public class FlashcardHandlerImpl implements FeatureHandler {
         int wanted = Math.clamp(Integer.parseInt(cards), 1, FlashcardConstants.MAX_NEW_PER_DAY);
         flashcards.changeDeck(deck, d -> d.setNewPerDay(wanted));
         contexts.open(message.accountId(), kind(), FlashcardConstants.DONE_STEP, "");
-        return FeatureResult.of(FlashcardCodes.DECK_SET).with(ResultFields.NEW_PER_DAY, wanted).say(FlashcardMessages.PER_DAY.formatted(deck.getName(), wanted));
+        return FeatureResult.of(FlashcardCodes.DECK_SET).with(ResultFields.NEW_PER_DAY, wanted)
+                .say(FlashcardMessages.PER_DAY.formatted(deck.getName(), wanted));
     }
 
     private Optional<FeatureResult> settings(FeatureMessage message) {
         String said = message.folded();
         Matcher perDay = PER_DAY.matcher(said);
-        if (perDay.matches()) return Optional.of(perDay(message, flashcards.currentDeck(message.userId()), perDay.group(1) != null ? perDay.group(1) : perDay.group(2)));
+        if (perDay.matches()) return Optional.of(perDay(message, flashcards.currentDeck(message.userId()), perDay.group(1) != null
+                ? perDay.group(1) : perDay.group(2)));
         boolean pause = PAUSE.matcher(said).matches();
         if (pause || RESUME.matcher(said).matches()) {
             var deck = flashcards.currentDeck(message.userId());
             flashcards.changeDeck(deck, d -> d.setPaused(pause));
-            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_SET).with(ResultFields.PAUSED, pause).say(pause ? FlashcardMessages.PAUSED.formatted(deck.getName()) : FlashcardMessages.RESUMED.formatted(deck.getName(), "")));
+            return Optional.of(FeatureResult.of(FlashcardCodes.DECK_SET).with(ResultFields.PAUSED, pause)
+                    .say(pause ? FlashcardMessages.PAUSED.formatted(deck.getName())
+                    : FlashcardMessages.RESUMED.formatted(deck.getName(), "")));
         }
         Matcher move = MOVE_REMIND.matcher(said);
         return move.matches() ? when.time(message.original(move, 1), message.now()).flatMap(t -> remindAt(message, t)) : Optional.empty();
@@ -261,6 +285,7 @@ public class FlashcardHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> remindAt(FeatureMessage message, LocalTime at) {
         if (!flashcards.remindAt(message.context(), at)) return Optional.empty();
         contexts.open(message.accountId(), kind(), FlashcardConstants.DONE_STEP, "");
-        return Optional.of(FeatureResult.of(FlashcardCodes.DECK_SET).with(ResultFields.REMIND, at).say(FlashcardMessages.REMIND_ON.formatted(VnFormat.time(at))));
+        return Optional.of(FeatureResult.of(FlashcardCodes.DECK_SET).with(ResultFields.REMIND, at)
+                .say(FlashcardMessages.REMIND_ON.formatted(VnFormat.time(at))));
     }
 }

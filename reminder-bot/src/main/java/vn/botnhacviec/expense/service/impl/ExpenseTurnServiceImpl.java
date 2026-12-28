@@ -57,7 +57,8 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
     private final ConversationFocusService pending;
     private final EntryConfirmService confirmations;
 
-    public ExpenseTurnServiceImpl(ExpenseEntryDialogueService entryDialogue, ExpenseConversationRepository repository, ExpenseBatchService batch, DebtConversationService debts,
+    public ExpenseTurnServiceImpl(ExpenseEntryDialogueService entryDialogue, ExpenseConversationRepository repository,
+            ExpenseBatchService batch, DebtConversationService debts,
             TimeProvider time, FinanceContextService memory, ExpenseEntryEditService actions,
             BudgetService budgets, ConversationFocusService pending, EntryConfirmService confirmations) {
         this.confirmations = confirmations;
@@ -142,9 +143,11 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
     /** Đồng ý ghi lặp lại, xem khoản đang nói. */
     private Decision<Optional<OutgoingMessage>> repeatOrShow(ExpenseTurn turn) {
         turn.text=normalizeMoney(ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" "));
-        if(ExpenseConversationPatterns.NAY_AN_CHI_THU.matcher(ChatLanguage.fold(turn.text)).matches()) turn.text=ExpenseConversationMessages.HOM.formatted(turn.text);
+        if(ExpenseConversationPatterns.NAY_AN_CHI_THU.matcher(ChatLanguage.fold(turn.text))
+                .matches()) turn.text=ExpenseConversationMessages.HOM.formatted(turn.text);
         turn.f=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
-        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.REPEAT) && turn.p.expires()>turn.now && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(turn.f).matches() && !turn.raw.contains("?")) {
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.REPEAT) && turn.p.expires()>turn.now
+                && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(turn.f).matches() && !turn.raw.contains("?")) {
             var trips=repository.findSpendingTripByUserIdAndActive(turn.uid);
             if(turn.p.target()!=(trips.isEmpty()?0:trips.getFirst()) || turn.p.revision()!=time.nowIn(turn.user.zone()).toLocalDate().toEpochDay())
                 return Decision.of(reply(ExpenseConversationMessages.NGAY_HOAC_CHUYEN_DA_DOI));
@@ -161,10 +164,12 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
     private Decision<Optional<OutgoingMessage>> stopPending(ExpenseTurn turn) {
         if(turn.text.contains("?") && ExpenseConversationPatterns.DONG_XAC_NHAN_OK_2.matcher(turn.f).matches())
             return Decision.of(reply(ExpenseConversationMessages.MINH_CHUA_THAY_DOI_GI));
-        if(turn.p!=null && ExpenseConversationPatterns.HUY_THOI_BO_QUA.matcher(turn.f).matches()) return Decision.of(reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY));
+        if(turn.p!=null && ExpenseConversationPatterns.HUY_THOI_BO_QUA.matcher(turn.f)
+                .matches()) return Decision.of(reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY));
         if(turn.p!=null && turn.now>=turn.p.expires()) {
             turn.p=null;
-            if(ExpenseConversationPatterns.DONG_XAC_NHAN_OK.matcher(turn.f).matches()) return Decision.of(reply(ExpenseConversationMessages.YEU_CAU_DA_HET_HAN));
+            if(ExpenseConversationPatterns.DONG_XAC_NHAN_OK.matcher(turn.f)
+                    .matches()) return Decision.of(reply(ExpenseConversationMessages.YEU_CAU_DA_HET_HAN));
         }
         return Decision.next();
     }
@@ -197,9 +202,11 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
                 return Decision.of(route(turn.user,turn.account,completed,turn.state));
             }
         }
-        if(!turn.f.contains(ExpenseWords.NHAC) && ExpenseConversationPatterns.LIT_XI_CHAI_THOI.matcher(turn.f).matches()) return Decision.of(askSlangUnit(turn.text, turn.f, turn.state, turn.now));
+        if(!turn.f.contains(ExpenseWords.NHAC) && ExpenseConversationPatterns.LIT_XI_CHAI_THOI.matcher(turn.f)
+                .matches()) return Decision.of(askSlangUnit(turn.text, turn.f, turn.state, turn.now));
         if(ExpenseConversationPatterns.MUA_CHI_TIEU_DO.matcher(turn.f).matches()
-                && !turn.f.contains(ExpenseWords.NHAC) && !turn.f.contains(ExpenseWords.THANG_) && !turn.f.contains(ExpenseWords.NGAY_) && !MoneyIntent.money(turn.f)) {
+                && !turn.f.contains(ExpenseWords.NHAC) && !turn.f.contains(ExpenseWords.THANG_) && !turn.f.contains(ExpenseWords.NGAY_)
+                        && !MoneyIntent.money(turn.f)) {
             if(!turn.text.contains("?")) turn.state.ask(ExpenseCodes.UNIT,0,0,Long.parseLong(turn.f.substring(turn.f.lastIndexOf(' ')+1)),
                     turn.text.substring(0,turn.text.lastIndexOf(' ')),turn.now);
             return Decision.of(reply(ExpenseConversationMessages.SO_TIEN_CHUA_CO_DON));
@@ -221,12 +228,14 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
 
     /** Thu nhập trừ chi phí, sửa bản nháp, chia đều. */
     private Decision<Optional<OutgoingMessage>> netAndShare(ExpenseTurn turn) {
-        if(ExpenseConversationPatterns.LUONG_THU_NHAP_CHAY.matcher(turn.f).matches() && MoneyIntent.money(turn.f)) return Decision.of(netIncome(turn.text, turn.f, turn.state, turn.now));
+        if(ExpenseConversationPatterns.LUONG_THU_NHAP_CHAY.matcher(turn.f).matches()
+                && MoneyIntent.money(turn.f)) return Decision.of(netIncome(turn.text, turn.f, turn.state, turn.now));
         if(turn.p!=null && turn.p.action().equals(ExpenseCodes.NET) && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(turn.f).matches())
             return Decision.of(normal(turn.user,turn.account,turn.p.text(),turn.old,turn.state));
         var changedBatch=batch.editDraft(turn.uid,turn.account,turn.text);
         if(changedBatch.isPresent()) return Decision.of(changedBatch);
-        if(turn.f.contains(ExpenseWords.CHIA_DEU) && MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.NHAC)) return Decision.of(shareEvenly(turn.text, turn.f, turn.state, turn.now));
+        if(turn.f.contains(ExpenseWords.CHIA_DEU) && MoneyIntent.money(turn.f)
+                && !turn.f.contains(ExpenseWords.NHAC)) return Decision.of(shareEvenly(turn.text, turn.f, turn.state, turn.now));
         return Decision.next();
     }
 
@@ -238,7 +247,8 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
             return Decision.of(reply(debt));
         }
         if(ExpenseConversationPatterns.DU_DINH_SAP_TRA.matcher(ChatLanguage.fold(IncomeSource.intentText(turn.text))).matches()
-                && MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.NHAC)) return Decision.of(reply(ExpenseConversationMessages.MINH_CHUA_GHI_GIAO_DICH));
+                && MoneyIntent.money(turn.f)
+                        && !turn.f.contains(ExpenseWords.NHAC)) return Decision.of(reply(ExpenseConversationMessages.MINH_CHUA_GHI_GIAO_DICH));
         if(ExpenseConversationPatterns.CHUYEN_KHOAN_NOI_BO.matcher(turn.f).matches()
                 && MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.NHAC))
             return Decision.of(reply(ExpenseConversationMessages.CHUA_GHI_THU_CHI_NEU));
@@ -256,7 +266,8 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
 
     /** Trả lời thu hay chi, tiền thưởng thêm. */
     private Decision<Optional<OutgoingMessage>> directionAndBonus(ExpenseTurn turn) {
-        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.DIRECTION) && ExpenseConversationPatterns.CHI_THU_TIEN_VAO.matcher(turn.f).matches() && !MoneyIntent.money(turn.f)
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.DIRECTION)
+                && ExpenseConversationPatterns.CHI_THU_TIEN_VAO.matcher(turn.f).matches() && !MoneyIntent.money(turn.f)
                 && !turn.text.contains("?") && !ExpenseConversationPatterns.THU_CHI_THANG_TUAN.matcher(turn.f).matches()) {
             boolean income=ExpenseConversationPatterns.THU_TIEN_VAO.matcher(turn.f).matches();
             turn.text=(income?"+":"-")+turn.p.amount()+"đ "+ExpenseConversationPatterns.THU_CHI_TIEN_VAO.matcher(turn.text).replaceFirst("");
@@ -281,7 +292,8 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
             return preview;
         }
         String f = ChatLanguage.fold(raw);
-        if (old != null && ExpenseConversationPatterns.HUY_THOI_GIU_NGUYEN.matcher(f).matches()) return Optional.of(OutgoingMessage.of(ExpenseConversationMessages.DA_GIU_GIAO_DICH));
+        if (old != null && ExpenseConversationPatterns.HUY_THOI_GIU_NGUYEN.matcher(f)
+                .matches()) return Optional.of(OutgoingMessage.of(ExpenseConversationMessages.DA_GIU_GIAO_DICH));
         var delete = ExpenseConversationPatterns.XOA_KHOAN_CHI.matcher(f);
         if (delete.matches()) {
             long id = Long.parseLong(delete.group(1));
@@ -291,9 +303,12 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
             long revision = ((Number) rows.getFirst().get("revision")).longValue();
             if (state.entry == id && state.revision != revision) return reply(ExpenseConversationMessages.KHOAN_DA_THAY_DOI_HAY);
             var token = UUID.randomUUID().toString();
-            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,new PendingEntryChange(user.getId(), id, amount,revision, token, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)),memory.now()+TalkTimeouts.CONFIRMATION_SECONDS);
+            pending.put(account, FocusSlot.EXPENSE_CONFIRMATION,
+                    new PendingEntryChange(user.getId(), id, amount,revision, token, time.now()
+                    .plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)),memory.now()+TalkTimeouts.CONFIRMATION_SECONDS);
             return Optional.of(new OutgoingMessage(ExpenseConversationMessages.XOA_KHOAN_NHAN_XAC_TRONG.formatted(id, money(amount)),
-                    List.of(List.of(new Button(ExpenseConversationMessages.XAC_NHAN_XOA, "spend:y:" + token), new Button(ExpenseConversationMessages.HUY, "spend:n:" + token)))));
+                    List.of(List.of(new Button(ExpenseConversationMessages.XAC_NHAN_XOA, "spend:y:" + token),
+                            new Button(ExpenseConversationMessages.HUY, "spend:n:" + token)))));
         }
         return entryDialogue.respond(user, account, raw,state).map(OutgoingMessage::of);
     }
@@ -323,7 +338,8 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
     /** “2 lít”, “3 xị”: hỏi lại là bao nhiêu đồng. */
     private Optional<OutgoingMessage> askSlangUnit(String text, String f, FinanceContext state, long now) {
         if(!text.contains("?")) state.ask(ExpenseCodes.UNIT,0,0,0,ExpenseConversationPatterns.LIT_XI_CHAI.matcher(text).replaceFirst("").strip(),now);
-        return reply(ExpenseConversationMessages.LA_BAO_NHIEU_DONG_GUI.formatted(ExpenseConversationPatterns.LIT_XI_CHAI_2.matcher(f).replaceFirst("$1").replace("xi",ExpenseConversationMessages.XI).replace("lit",ExpenseConversationMessages.LIT)));
+        return reply(ExpenseConversationMessages.LA_BAO_NHIEU_DONG_GUI.formatted(ExpenseConversationPatterns.LIT_XI_CHAI_2.matcher(f)
+                .replaceFirst("$1").replace("xi",ExpenseConversationMessages.XI).replace("lit",ExpenseConversationMessages.LIT)));
     }
 
     /** Thử mua một món thì tháng này còn bao nhiêu. */
@@ -367,8 +383,10 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
         long total=parseAmount(share.group(1),share.group(2));
         int count=Integer.parseInt(share.group(3));
         long mine=total/count+total%count;
-        if(count>=2 && count<=ExpenseLimits.MAX_SHARED_PEOPLE && !text.contains("?") && !ChatLanguage.negative(text) && ExpenseConversationPatterns.TOI_MINH_TUI_DA.matcher(f).matches())
+        if(count>=2 && count<=ExpenseLimits.MAX_SHARED_PEOPLE && !text.contains("?") && !ChatLanguage.negative(text)
+                && ExpenseConversationPatterns.TOI_MINH_TUI_DA.matcher(f).matches())
             state.ask(ExpenseCodes.PEOPLE,count,0,total,"",now);
-        return reply(ExpenseConversationMessages.DU_TINH_TIEN_RA_PHAN.formatted(money(total), money(mine), money(total-mine), (state.pending!=null?ExpenseConversationMessages.GUI_TEN_KHAC_CACH_NHAU.formatted((count-1)):"")));
+        return reply(ExpenseConversationMessages.DU_TINH_TIEN_RA_PHAN.formatted(money(total), money(mine), money(total-mine),
+                (state.pending!=null?ExpenseConversationMessages.GUI_TEN_KHAC_CACH_NHAU.formatted((count-1)):"")));
     }
 }

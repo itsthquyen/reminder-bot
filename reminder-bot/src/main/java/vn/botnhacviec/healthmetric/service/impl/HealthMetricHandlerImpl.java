@@ -63,7 +63,8 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         var kind = HealthMetricKind.valueOf(parts[0]);
         var last = parts.length > 1 ? metrics.find(message.userId(), Long.parseLong(parts[1])) : Optional.<HealthMetric>empty();
         String person = context.step().isEmpty() ? null : context.step();
-        return last.flatMap(m -> edit(message, m)).or(() -> handle(message)).or(() -> shorter(message, kind, person)).or(() -> reports.answer(message, kind, person)).or(() -> advice(message));
+        return last.flatMap(m -> edit(message, m)).or(() -> handle(message)).or(() -> shorter(message, kind, person))
+                .or(() -> reports.answer(message, kind, person)).or(() -> advice(message));
     }
 
     private Optional<FeatureResult> advice(FeatureMessage message) {
@@ -85,9 +86,11 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         }
         LocalDate day = YESTERDAY.matcher(said).matches() ? message.today().minusDays(1) : message.today();
         Matcher weight = WEIGHT.matcher(said);
-        if (weight.matches()) return Optional.of(add(message, HealthMetricKind.WEIGHT, weight.group(2) != null ? weight.group(2) : weight.group(3), message.original(weight, 1), day));
+        if (weight.matches()) return Optional.of(add(message, HealthMetricKind.WEIGHT, weight.group(2) != null ? weight.group(2)
+                : weight.group(3), message.original(weight, 1), day));
         Matcher pressure = PRESSURE.matcher(said);
-        if (pressure.matches()) return Optional.of(add(message, HealthMetricKind.BLOOD_PRESSURE, pressure.group(2) + "/" + pressure.group(3), message.original(pressure, 1), day));
+        if (pressure.matches()) return Optional.of(add(message, HealthMetricKind.BLOOD_PRESSURE, pressure.group(2) + "/"
+                + pressure.group(3), message.original(pressure, 1), day));
         Matcher heart = HEART_RATE.matcher(said);
         if (heart.matches()) return Optional.of(add(message, HealthMetricKind.HEART_RATE, heart.group(2), message.original(heart, 1), day));
         Matcher water = WATER.matcher(said);
@@ -104,8 +107,10 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         var m = metrics.add(message.userId(), kind, value, person, at);
         open(message, m);
         String change = before.isEmpty() || before.getLast().number().compareTo(number) == 0 || kind != HealthMetricKind.WEIGHT ? ""
-                : HealthMessages.CHANGE.formatted(number.compareTo(before.getLast().number()) > 0 ? HealthMessages.UP : HealthMessages.DOWN, HealthView.value(kind, number.subtract(before.getLast().number()).abs().toPlainString()));
-        return FeatureResult.of(HealthCodes.METRIC_ADD).with(ResultFields.KIND, kind.code()).with(ResultFields.VALUE, said).with(ResultFields.PERSON, person).with(ResultFields.DATE, day.equals(message.today()) ? null : "yesterday")
+                : HealthMessages.CHANGE.formatted(number.compareTo(before.getLast().number()) > 0 ? HealthMessages.UP
+                        : HealthMessages.DOWN, HealthView.value(kind, number.subtract(before.getLast().number()).abs().toPlainString()));
+        return FeatureResult.of(HealthCodes.METRIC_ADD).with(ResultFields.KIND, kind.code()).with(ResultFields.VALUE, said)
+                .with(ResultFields.PERSON, person).with(ResultFields.DATE, day.equals(message.today()) ? null : "yesterday")
                 .say(HealthMessages.ADDED.formatted(kind.label().toLowerCase(Locale.ROOT), HealthView.person(person), HealthView.value(kind, value), change));
     }
 
@@ -129,15 +134,19 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
     }
 
     private FeatureResult drink(FeatureMessage message, int ml, String said) {
-        if (!HealthMetricKind.WATER.plausible(BigDecimal.valueOf(ml))) return FeatureResult.ask(HealthMessages.IMPLAUSIBLE.formatted(HealthMetricKind.WATER.label(), ml + " ml"));
+        if (!HealthMetricKind.WATER.plausible(BigDecimal.valueOf(ml)))
+            return FeatureResult.ask(HealthMessages.IMPLAUSIBLE.formatted(HealthMetricKind.WATER.label(), ml + " ml"));
         var zone = message.context().user().zone();
         long now = message.now().atZone(zone).toEpochSecond();
         var m = metrics.add(message.userId(), HealthMetricKind.WATER, Integer.toString(ml), null, now);
         open(message, m);
-        int total = metrics.between(message.userId(), HealthMetricKind.WATER, null, message.today().atStartOfDay(zone).toEpochSecond(), now + 1).stream().mapToInt(x -> x.number().intValue()).sum();
+        int total = metrics.between(message.userId(), HealthMetricKind.WATER, null, message.today().atStartOfDay(zone).toEpochSecond(), now
+                + 1).stream().mapToInt(x -> x.number().intValue()).sum();
         Integer goal = metrics.setting(message.userId()).getWaterGoalMl();
-        return FeatureResult.of(HealthCodes.METRIC_ADD).with(ResultFields.KIND, HealthMetricKind.WATER.code()).with(ResultFields.VALUE, said.replace(" lit", "l").replace(" ml", "ml"))
-                .say(HealthMessages.WATER_ADDED.formatted(HealthView.water(ml), HealthView.water(total), goal == null ? "" : (total >= goal ? HealthMessages.WATER_REACHED : HealthMessages.WATER_GOAL).formatted(HealthView.water(goal))));
+        return FeatureResult.of(HealthCodes.METRIC_ADD).with(ResultFields.KIND, HealthMetricKind.WATER.code())
+                .with(ResultFields.VALUE, said.replace(" lit", "l").replace(" ml", "ml"))
+                .say(HealthMessages.WATER_ADDED.formatted(HealthView.water(ml), HealthView.water(total), goal == null ? ""
+                        : (total >= goal ? HealthMessages.WATER_REACHED : HealthMessages.WATER_GOAL).formatted(HealthView.water(goal))));
     }
 
     /** Câu cụt khi đang nói về một loại số đo: “52,5kg”, “2 cốc”, “uống rồi”. */
@@ -145,10 +154,12 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         String said = message.folded();
         if (MONEY_OR_WEIGHT.matcher(said).matches()) return Optional.of(FeatureResult.ask(HealthMessages.ASK_MONEY.formatted(message.text(), message.text())));
         Matcher bare = BARE_WEIGHT.matcher(said);
-        if (bare.matches()) return Optional.of(add(message, HealthMetricKind.WEIGHT, bare.group(1), person, YESTERDAY.matcher(said).matches() ? message.today().minusDays(1) : message.today()));
+        if (bare.matches()) return Optional.of(add(message, HealthMetricKind.WEIGHT, bare.group(1), person, YESTERDAY.matcher(said)
+                .matches() ? message.today().minusDays(1) : message.today()));
         Matcher water = MORE_WATER.matcher(said);
         if (water.matches()) return Optional.of(drink(message, millilitres(message, water, 1), water.group(1) + " " + water.group(2)));
-        if (kind == HealthMetricKind.WATER && DRANK.matcher(said).matches()) return Optional.of(drink(message, metrics.setting(message.userId()).getCupMl(), ""));
+        if (kind == HealthMetricKind.WATER && DRANK.matcher(said)
+                .matches()) return Optional.of(drink(message, metrics.setting(message.userId()).getCupMl(), ""));
         return Optional.empty();
     }
 
@@ -159,12 +170,16 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         Matcher correct = CORRECT.matcher(said);
         if (correct.matches()) {
             String value = correct.group(1).replace(',', '.');
-            if (!m.getKind().plausible(new BigDecimal(value.split("/")[0]))) return Optional.of(FeatureResult.ask(HealthMessages.IMPLAUSIBLE.formatted(m.getKind().label(), value)));
+            if (!m.getKind()
+                    .plausible(new BigDecimal(value.split("/")[0])))
+                        return Optional.of(FeatureResult.ask(HealthMessages.IMPLAUSIBLE.formatted(m.getKind().label(), value)));
             boolean weighed = IN_KG.matcher(said).matches() && m.getKind() != HealthMetricKind.WEIGHT;
             if (weighed) return Optional.of(replace(message, m, value));
             metrics.change(m, x -> x.setValue(value));
             open(message, m);
-            return Optional.of(FeatureResult.of(HealthCodes.METRIC_EDIT).with(ResultFields.KIND, m.getKind().code()).with(ResultFields.VALUE, value).say(HealthMessages.EDITED.formatted(m.getKind().label().toLowerCase(Locale.ROOT), HealthView.value(m))));
+            return Optional.of(FeatureResult.of(HealthCodes.METRIC_EDIT).with(ResultFields.KIND, m.getKind().code())
+                    .with(ResultFields.VALUE, value).say(HealthMessages.EDITED.formatted(m.getKind().label().toLowerCase(Locale.ROOT),
+                    HealthView.value(m))));
         }
         Matcher person = OF_PERSON.matcher(said);
         if (person.matches()) {
@@ -176,7 +191,8 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         if (DELETE.matcher(said).matches()) {
             metrics.remove(m);
             contexts.open(message.accountId(), kind(), "", m.getKind().name());
-            return Optional.of(FeatureResult.of(HealthCodes.METRIC_DELETE).say(HealthMessages.DELETED.formatted(m.getKind().label().toLowerCase(Locale.ROOT), HealthView.value(m))));
+            return Optional.of(FeatureResult.of(HealthCodes.METRIC_DELETE)
+                    .say(HealthMessages.DELETED.formatted(m.getKind().label().toLowerCase(Locale.ROOT), HealthView.value(m))));
         }
         Matcher at = MEASURED_AT.matcher(said);
         if (!at.matches()) return Optional.empty();
@@ -203,27 +219,33 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
         String said = message.folded();
         Matcher remind = WATER_REMIND.matcher(said);
         if (remind.matches()) {
-            int hours = switch (remind.group(1)) { case HealthWords.MOT -> 1; case HealthWords.HAI -> 2; case HealthWords.BA -> 3; default -> Math.max(1, Integer.parseInt(remind.group(1))); };
+            int hours = switch (remind.group(1)) { case HealthWords.MOT -> 1; case HealthWords.HAI -> 2; case HealthWords.BA ->
+                    3; default -> Math.max(1, Integer.parseInt(remind.group(1))); };
             if (!metrics.remindWater(message.context(), hours)) return Optional.empty();
-            return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET).with(ResultFields.REMIND, "on").say(HealthMessages.REMIND_ON.formatted(VnFormat.duration(hours * TimeUnits.MINUTES_PER_HOUR)))));
+            return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET).with(ResultFields.REMIND, "on")
+                    .say(HealthMessages.REMIND_ON.formatted(VnFormat.duration(hours * TimeUnits.MINUTES_PER_HOUR)))));
         }
         if (REMIND_OFF.matcher(said).matches()) {
             metrics.stopWaterReminder(message.context());
             return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET).with(ResultFields.REMIND, "off").say(HealthMessages.REMIND_OFF)));
         }
-        if (WATER_TRACK.matcher(said).matches()) return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET).say(HealthMessages.WATER_TRACK.formatted(HealthView.water(metrics.setting(message.userId()).getCupMl())))));
+        if (WATER_TRACK.matcher(said).matches()) return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET)
+                .say(HealthMessages.WATER_TRACK.formatted(HealthView.water(metrics.setting(message.userId()).getCupMl())))));
         Matcher goal = WATER_GOAL.matcher(said);
         if (goal.matches() && (goal.group(1) != null || talkingWater(message))) {
             int ml = millilitres(message, goal, goal.group(1) != null ? 1 : 4);
             metrics.changeSetting(message.userId(), s -> s.setWaterGoalMl(ml));
-            return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_GOAL).with(ResultFields.KIND, HealthMetricKind.WATER.code()).with(ResultFields.VALUE, BigDecimal.valueOf(ml).movePointLeft(3).stripTrailingZeros().toPlainString() + "l")
+            return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_GOAL)
+                    .with(ResultFields.KIND, HealthMetricKind.WATER.code())
+                    .with(ResultFields.VALUE, BigDecimal.valueOf(ml).movePointLeft(3).stripTrailingZeros().toPlainString() + "l")
                     .say(HealthMessages.WATER_GOAL_SET.formatted(HealthView.water(ml)))));
         }
         if (!talkingWater(message)) return Optional.empty();
         Matcher cup = CUP.matcher(said);
         if (cup.matches()) {
             metrics.changeSetting(message.userId(), s -> s.setCupMl(Integer.parseInt(cup.group(1))));
-            return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET).with(ResultFields.CUP, cup.group(1)).say(HealthMessages.CUP.formatted(HealthView.water(Integer.parseInt(cup.group(1)))))));
+            return Optional.of(water(message, FeatureResult.of(HealthCodes.METRIC_SET).with(ResultFields.CUP, cup.group(1))
+                    .say(HealthMessages.CUP.formatted(HealthView.water(Integer.parseInt(cup.group(1)))))));
         }
         if (!QUIET.matcher(said).matches()) return Optional.empty();
         metrics.changeSetting(message.userId(), s -> s.setQuietEvening(true));
@@ -247,11 +269,14 @@ public class HealthMetricHandlerImpl implements FeatureHandler {
             String value = goal.group(1).replace(',', '.');
             metrics.changeSetting(message.userId(), s -> s.setWeightGoal(value));
             contexts.open(message.accountId(), kind(), "", HealthMetricKind.WEIGHT.name());
-            return Optional.of(FeatureResult.of(HealthCodes.METRIC_GOAL).with(ResultFields.KIND, HealthMetricKind.WEIGHT.code()).with(ResultFields.VALUE, value).say(HealthMessages.WEIGHT_GOAL.formatted(HealthView.value(HealthMetricKind.WEIGHT, value), "")));
+            return Optional.of(FeatureResult.of(HealthCodes.METRIC_GOAL).with(ResultFields.KIND, HealthMetricKind.WEIGHT.code())
+                    .with(ResultFields.VALUE, value).say(HealthMessages.WEIGHT_GOAL.formatted(HealthView.value(HealthMetricKind.WEIGHT,
+                    value), "")));
         }
         if (said.startsWith(HealthWords.CAN_NANG)) return reports.answer(message, HealthMetricKind.WEIGHT, null);
         if (said.startsWith(HealthWords.HUYET_AP)) return reports.answer(message, HealthMetricKind.BLOOD_PRESSURE, null);
         if (said.startsWith(HealthWords.NHIP_TIM)) return reports.answer(message, HealthMetricKind.HEART_RATE, null);
-        return WATER_TODAY.matcher(said).matches() && said.contains(HealthWords.UONG) ? reports.answer(message, HealthMetricKind.WATER, null) : Optional.empty();
+        return WATER_TODAY.matcher(said).matches() && said.contains(HealthWords.UONG)
+                ? reports.answer(message, HealthMetricKind.WATER, null) : Optional.empty();
     }
 }

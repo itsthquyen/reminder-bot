@@ -53,7 +53,8 @@ public class DebtReplyServiceImpl implements DebtReplyService {
         state.debt(d.id());
         state.ask("DEBT_"+kind,d.id(),d.revision(),amount,"",now);
         String operation=switch(kind) {
-            case DebtCodes.PAY -> amount==d.amount()?DebtConversationMessages.TRA_HET_NO.formatted(d.name(), money(amount)):DebtConversationMessages.TRA.formatted(d.name(), money(amount));
+            case DebtCodes.PAY -> amount==d.amount()?DebtConversationMessages.TRA_HET_NO.formatted(d.name(),
+                    money(amount)):DebtConversationMessages.TRA.formatted(d.name(), money(amount));
             case DebtCodes.BORROW -> DebtConversationMessages.VAY_THEM_2.formatted(d.name(), money(amount));
             case DebtCodes.UNDO -> DebtConversationMessages.HOAN_TAC_LAN_TRA.formatted(d.name());
             case DebtCodes.CORRECT -> DebtConversationMessages.SUA_LAN_TRA_THANH.formatted(d.name(), money(amount));

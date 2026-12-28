@@ -60,7 +60,8 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
     /** Lý do không được ghi, rỗng nếu được. */
     private static Optional<FeatureResult> refused(HouseholdBook book) {
         if (book.writable()) return Optional.empty();
-        return Optional.of(FeatureResult.ask((book.viewer() ? HouseholdMessages.NO_WRITE_VIEWER : HouseholdMessages.NO_WRITE_LOCKED).formatted(book.wallet().getName())));
+        return Optional.of(FeatureResult.ask((book.viewer() ? HouseholdMessages.NO_WRITE_VIEWER : HouseholdMessages.NO_WRITE_LOCKED)
+                .formatted(book.wallet().getName())));
     }
 
     // ------------------------------------------------------------------ ghi
@@ -99,7 +100,8 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
     }
 
     private static FeatureResult personal(Line line) {
-        return FeatureResult.of(HouseholdCodes.EXPENSE_ADD).with(ResultFields.WALLET, PERSONAL).with(ResultFields.LABEL, line.label()).with(ResultFields.AMOUNT, line.amount()).run(HouseholdMessages.PERSONAL_EXPENSE.formatted(line.label(), line.amount()));
+        return FeatureResult.of(HouseholdCodes.EXPENSE_ADD).with(ResultFields.WALLET, PERSONAL).with(ResultFields.LABEL, line.label())
+                .with(ResultFields.AMOUNT, line.amount()).run(HouseholdMessages.PERSONAL_EXPENSE.formatted(line.label(), line.amount()));
     }
 
     private FeatureResult expense(FeatureMessage message, HouseholdBook book, Line line, String payer) {
@@ -108,22 +110,28 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
         String category = ExpenseCategory.classify(line.label(), null).group();
         var entry = households.add(book, HouseholdEntryKind.EXPENSE, line.amount(), line.label(), category, message.today(), payer);
         // Nhớ khoản vừa ghi, để “chuyển sang ví riêng” ngay sau đó là chuyển khoản này
-        contexts.open(message.accountId(), FeatureKind.HOUSEHOLD, HouseholdConstants.IN_STEP, book.wallet().getId() + HouseholdConstants.SEPARATOR + entry.getId());
+        contexts.open(message.accountId(), FeatureKind.HOUSEHOLD, HouseholdConstants.IN_STEP, book.wallet().getId()
+                + HouseholdConstants.SEPARATOR + entry.getId());
         tell(book, entry);
-        return FeatureResult.of(HouseholdCodes.EXPENSE_ADD).with(ResultFields.WALLET, book.wallet().getName()).with(ResultFields.LABEL, line.label()).with(ResultFields.AMOUNT, line.amount()).with(ResultFields.PERSON, payer)
-                .say(HouseholdMessages.ADDED.formatted(book.wallet().getName(), line.label(), money(line.amount()), payer == null ? "" : HouseholdMessages.PAID_BY.formatted(payer), left(again(book))));
+        return FeatureResult.of(HouseholdCodes.EXPENSE_ADD).with(ResultFields.WALLET, book.wallet().getName())
+                .with(ResultFields.LABEL, line.label()).with(ResultFields.AMOUNT, line.amount()).with(ResultFields.PERSON, payer)
+                .say(HouseholdMessages.ADDED.formatted(book.wallet().getName(), line.label(), money(line.amount()), payer == null ? ""
+                        : HouseholdMessages.PAID_BY.formatted(payer), left(again(book))));
     }
 
     /** Ví chưa ai góp thì số dư âm không có nghĩa, chỉ nói tổng đã chi. */
     private static String left(HouseholdBook book) {
         boolean funded = book.wallet().getOpening() + book.sum(HouseholdEntryKind.CONTRIBUTION) > 0;
-        return funded ? HouseholdMessages.LEFT_OVER.formatted(money(book.balance())) : HouseholdMessages.SPENT.formatted(money(book.sum(HouseholdEntryKind.EXPENSE)));
+        return funded ? HouseholdMessages.LEFT_OVER.formatted(money(book.balance()))
+                : HouseholdMessages.SPENT.formatted(money(book.sum(HouseholdEntryKind.EXPENSE)));
     }
 
     /** Báo cho người đã nhờ báo khi có khoản lớn. */
     private void tell(HouseholdBook book, HouseholdEntry entry) {
         households.others(book).stream().filter(m -> m.getAlertAbove() != null && entry.getAmount() >= m.getAlertAbove())
-                .forEach(m -> notifications.send(m.getUserId(), OutgoingMessage.of(HouseholdMessages.ALERT.formatted(entry.getPayer(), HouseholdView.label(entry), money(entry.getAmount()), book.wallet().getName()))));
+                .forEach(m -> notifications.send(m.getUserId(),
+                        OutgoingMessage.of(HouseholdMessages.ALERT.formatted(entry.getPayer(), HouseholdView.label(entry),
+                        money(entry.getAmount()), book.wallet().getName()))));
     }
 
     /** “Lan ghi tiền chợ 200k”, “Lan bỏ vào 1tr”, “mình góp 1tr”. */
@@ -139,10 +147,14 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
             String who = me ? book.me().getName() : message.original(put, 1);
             households.add(book, HouseholdEntryKind.CONTRIBUTION, amount.getAsLong(), null, null, message.today(), who);
             open(message, book);
-            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_CONTRIBUTE).with(ResultFields.PERSON, me ? "me" : who).with(ResultFields.AMOUNT, amount.getAsLong()).say(HouseholdMessages.CONTRIBUTED.formatted(who, money(amount.getAsLong()), book.wallet().getName(), money(again(book).balance()))));
+            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_CONTRIBUTE).with(ResultFields.PERSON, me ? "me" : who)
+                    .with(ResultFields.AMOUNT, amount.getAsLong())
+                    .say(HouseholdMessages.CONTRIBUTED.formatted(who, money(amount.getAsLong()), book.wallet().getName(),
+                    money(again(book).balance()))));
         }
         Matcher wrote = WROTE.matcher(said);
-        if (!wrote.matches() || !PersonNames.person(message.original(wrote, 1)) || SELF.matcher(wrote.group(1)).matches() || NOT_EXPENSE.matcher(wrote.group(2)).matches()) return Optional.empty();
+        if (!wrote.matches() || !PersonNames.person(message.original(wrote, 1)) || SELF.matcher(wrote.group(1)).matches()
+                || NOT_EXPENSE.matcher(wrote.group(2)).matches()) return Optional.empty();
         return Line.of(message.original(wrote, 2), message.original(wrote, 3)).map(l -> expense(message, book, l, message.original(wrote, 1)));
     }
 
@@ -163,7 +175,8 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
         Matcher edit = EDIT.matcher(said);
         if (edit.matches()) {
             var amount = MoneyWordsReader.first(message.original(edit, 1));
-            if (amount.isPresent()) return Optional.of(guarded(book, last.orElse(null), FeatureResult.of(HouseholdCodes.EXPENSE_EDIT).with(ResultFields.AMOUNT, amount.getAsLong()), e -> {
+            if (amount.isPresent()) return Optional.of(guarded(book, last.orElse(null), FeatureResult.of(HouseholdCodes.EXPENSE_EDIT)
+                    .with(ResultFields.AMOUNT, amount.getAsLong()), e -> {
                 households.changeEntry(book, e, x -> x.setAmount(amount.getAsLong()));
                 return HouseholdMessages.EDITED.formatted(HouseholdView.label(e), money(amount.getAsLong()), left(again(book)));
             }));
@@ -184,19 +197,22 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
         if (entry == null) return result.say(HouseholdMessages.NOTHING);
         var refused = refused(book);
         if (refused.isPresent()) return refused.get();
-        if (!entry.getCreatedBy().equals(book.me().getUserId()) && !book.owner()) return FeatureResult.ask(HouseholdMessages.OTHERS_ENTRY.formatted(entry.getAuthor(), entry.getAuthor()));
+        if (!entry.getCreatedBy().equals(book.me().getUserId())
+                && !book.owner()) return FeatureResult.ask(HouseholdMessages.OTHERS_ENTRY.formatted(entry.getAuthor(), entry.getAuthor()));
         return result.say(work.apply(entry));
     }
 
     private FeatureResult toPersonal(HouseholdBook book, HouseholdEntry entry) {
         var result = FeatureResult.of(HouseholdCodes.EXPENSE_MOVE_WALLET).with(ResultFields.TO, PERSONAL);
         // Khoản do người khác ghi không thể thành khoản riêng của mình
-        if (entry != null && !entry.getCreatedBy().equals(book.me().getUserId())) return FeatureResult.ask(HouseholdMessages.OTHERS_ENTRY.formatted(entry.getAuthor(), entry.getAuthor()));
+        if (entry != null && !entry.getCreatedBy().equals(book.me()
+                .getUserId())) return FeatureResult.ask(HouseholdMessages.OTHERS_ENTRY.formatted(entry.getAuthor(), entry.getAuthor()));
         var moved = guarded(book, entry, result, e -> {
             households.deleteEntry(book, e);
             return HouseholdMessages.MOVED.formatted(HouseholdView.label(e), money(e.getAmount()), book.wallet().getName());
         });
-        return entry == null || !book.writable() ? moved : moved.run(HouseholdMessages.PERSONAL_EXPENSE.formatted(HouseholdView.label(entry), entry.getAmount()));
+        return entry == null || !book.writable() ? moved
+                : moved.run(HouseholdMessages.PERSONAL_EXPENSE.formatted(HouseholdView.label(entry), entry.getAmount()));
     }
 
     // ------------------------------------------------------------------ hỏi
@@ -206,17 +222,24 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
         String said = message.folded();
         String name = book.wallet().getName();
         if (BALANCE.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_BALANCE).with(ResultFields.WALLET, name)
-                .say(HouseholdMessages.BALANCE.formatted(name, money(book.balance()), money(book.wallet().getOpening() + book.sum(HouseholdEntryKind.CONTRIBUTION)), money(book.sum(HouseholdEntryKind.EXPENSE)))));
-        if (PERSONAL_BALANCE.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_BALANCE).with(ResultFields.WALLET, PERSONAL).say(personalWallets.show(message.userId())));
-        if (MY_OWN.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.REPORT_TOTAL).with(ResultFields.WALLET, PERSONAL).run(HouseholdMessages.PERSONAL_REPORT));
+                .say(HouseholdMessages.BALANCE.formatted(name, money(book.balance()),
+                        money(book.wallet().getOpening() + book.sum(HouseholdEntryKind.CONTRIBUTION)),
+                        money(book.sum(HouseholdEntryKind.EXPENSE)))));
+        if (PERSONAL_BALANCE.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_BALANCE)
+                .with(ResultFields.WALLET, PERSONAL).say(personalWallets.show(message.userId())));
+        if (MY_OWN.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.REPORT_TOTAL)
+                .with(ResultFields.WALLET, PERSONAL).run(HouseholdMessages.PERSONAL_REPORT));
         Matcher alert = ALERT.matcher(said);
         if (alert.matches()) {
             var amount = MoneyWordsReader.first(message.original(alert, 1));
             if (amount.isEmpty()) return Optional.empty();
             households.changeMember(book, book.me(), m -> m.setAlertAbove(amount.getAsLong()));
-            return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_ALERT).with(ResultFields.AMOUNT, amount.getAsLong()).say(HouseholdMessages.ALERT_SET.formatted(money(amount.getAsLong()))));
+            return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_ALERT).with(ResultFields.AMOUNT, amount.getAsLong())
+                    .say(HouseholdMessages.ALERT_SET.formatted(money(amount.getAsLong()))));
         }
-        if (EXPORT.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.EXPORT).with(ResultFields.WALLET, name).say(HouseholdMessages.EXPORT.formatted(name, Math.min(book.entries().size(), HouseholdConstants.SHOWN), HouseholdView.entries(book.entries(), true), money(book.balance()))));
+        if (EXPORT.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.EXPORT).with(ResultFields.WALLET, name)
+                .say(HouseholdMessages.EXPORT.formatted(name, Math.min(book.entries().size(), HouseholdConstants.SHOWN),
+                HouseholdView.entries(book.entries(), true), money(book.balance()))));
         return reports(message, book, name);
     }
 
@@ -225,30 +248,42 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
         var report = FeatureResult.of(HouseholdCodes.HOUSEHOLD_REPORT);
         if (BY_MEMBER.matcher(said).matches()) {
             var totals = book.byPayer(HouseholdEntryKind.EXPENSE, e -> !e.getDay().isBefore(message.today().withDayOfMonth(1)));
-            return Optional.of(report.with(ResultFields.BY, "member").say(totals.isEmpty() ? HouseholdMessages.NONE_THIS_MONTH.formatted(name) : HouseholdMessages.BY_MEMBER.formatted(name, HouseholdView.people(totals))));
+            return Optional.of(report.with(ResultFields.BY, "member")
+                    .say(totals.isEmpty() ? HouseholdMessages.NONE_THIS_MONTH.formatted(name)
+                    : HouseholdMessages.BY_MEMBER.formatted(name, HouseholdView.people(totals))));
         }
         if (CONTRIBUTIONS.matcher(said).matches()) {
             var totals = book.byPayer(HouseholdEntryKind.CONTRIBUTION, e -> true);
-            return Optional.of(report.with(ResultFields.FIELD, "contribution").say(totals.isEmpty() ? HouseholdMessages.NO_CONTRIBUTION.formatted(name) : HouseholdMessages.CONTRIBUTIONS.formatted(name, HouseholdView.people(totals))));
+            return Optional.of(report.with(ResultFields.FIELD, "contribution")
+                    .say(totals.isEmpty() ? HouseholdMessages.NO_CONTRIBUTION.formatted(name)
+                    : HouseholdMessages.CONTRIBUTIONS.formatted(name, HouseholdView.people(totals))));
         }
         if (SETTLE.matcher(said).matches()) return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_SETTLE).say(HouseholdView.settle(book)));
         var last = book.entries().isEmpty() ? null : book.entries().getLast();
-        if (LATEST.matcher(said).matches()) return Optional.of(report.with(ResultFields.FIELD, "latest").say(last == null ? HouseholdMessages.NOTHING : latest(last)));
-        if (AUTHOR.matcher(said).matches()) return Optional.of(report.with(ResultFields.FIELD, "author").say(last == null ? HouseholdMessages.NOTHING : HouseholdMessages.AUTHOR.formatted(HouseholdView.label(last), money(last.getAmount()), last.getAuthor())));
+        if (LATEST.matcher(said).matches()) return Optional.of(report.with(ResultFields.FIELD, "latest")
+                .say(last == null ? HouseholdMessages.NOTHING : latest(last)));
+        if (AUTHOR.matcher(said).matches()) return Optional.of(report.with(ResultFields.FIELD, "author")
+                .say(last == null ? HouseholdMessages.NOTHING
+                : HouseholdMessages.AUTHOR.formatted(HouseholdView.label(last), money(last.getAmount()), last.getAuthor())));
         Matcher latest = PERSON_LATEST.matcher(said);
         if (latest.matches() && PersonNames.person(message.original(latest, 1))) {
             String who = message.original(latest, 1);
             var theirs = book.entries().stream().filter(e -> ChatLanguage.fold(e.getPayer()).equals(ChatLanguage.fold(who))).toList();
-            return Optional.of(report.with(ResultFields.PERSON, who).with(ResultFields.FIELD, "latest").say(theirs.isEmpty() ? HouseholdMessages.PERSON_NONE.formatted(who, name) : latest(theirs.getLast())));
+            return Optional.of(report.with(ResultFields.PERSON, who).with(ResultFields.FIELD, "latest")
+                    .say(theirs.isEmpty() ? HouseholdMessages.PERSON_NONE.formatted(who, name) : latest(theirs.getLast())));
         }
         Matcher person = PERSON_SPENT.matcher(said);
         if (!person.matches() || !PersonNames.person(message.original(person, 1))) return Optional.empty();
         String who = message.original(person, 1);
         var theirs = book.entries().stream().filter(e -> ChatLanguage.fold(e.getPayer()).equals(ChatLanguage.fold(who))).toList();
-        return Optional.of(report.with(ResultFields.PERSON, who).say(theirs.isEmpty() ? HouseholdMessages.PERSON_NONE.formatted(who, name) : HouseholdMessages.PERSON.formatted(who, name, HouseholdView.entries(theirs, false))));
+        return Optional.of(report.with(ResultFields.PERSON, who)
+                .say(theirs.isEmpty() ? HouseholdMessages.PERSON_NONE.formatted(who, name)
+                : HouseholdMessages.PERSON.formatted(who, name, HouseholdView.entries(theirs, false))));
     }
 
     private static String latest(HouseholdEntry entry) {
-        return HouseholdMessages.LATEST.formatted(HouseholdView.label(entry), money(entry.getAmount()), entry.getAuthor(), HouseholdView.day(entry), entry.getPayer().equals(entry.getAuthor()) ? "" : HouseholdMessages.PAID_BY.formatted(entry.getPayer()));
+        return HouseholdMessages.LATEST.formatted(HouseholdView.label(entry), money(entry.getAmount()), entry.getAuthor(),
+                HouseholdView.day(entry), entry.getPayer().equals(entry.getAuthor()) ? ""
+                : HouseholdMessages.PAID_BY.formatted(entry.getPayer()));
     }
 }

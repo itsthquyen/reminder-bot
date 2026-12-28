@@ -47,7 +47,9 @@ public class PhraseTranslationServiceImpl implements PhraseTranslationService {
         if (turn.step == null) turn.step = moneyPhraseTranslator.moneyEdits(turn.user, turn.account, turn.s, turn.f, turn.now.toLocalDate(), turn.question);
         if (turn.step == null) turn.step = reminderPhraseTranslator.reminderCreation(turn.s, turn.f, turn.low, turn.now.toLocalDate());
         // "hôm nay âm lịch ngày mấy" có chữ "hôm nay… lịch" nên phải trả lời trước phần xem lịch
-        if (turn.step == null && EverydayPhrasePatterns.AM.matcher(turn.f).matches() && smallTalk.clockQuestion(turn.f, turn.now, turn.user) != null) turn.step = PhraseStep.say(smallTalk.clockQuestion(turn.f, turn.now, turn.user));
+        if (turn.step == null && EverydayPhrasePatterns.AM.matcher(turn.f).matches()
+                && smallTalk.clockQuestion(turn.f, turn.now, turn.user) != null) turn.step = PhraseStep.say(smallTalk.clockQuestion(turn.f,
+                turn.now, turn.user));
         if (turn.step == null) turn.step = agendaPhraseTranslator.agenda(turn.user, turn.account, turn.s, turn.f, turn.low, turn.now);
         if (turn.step == null) turn.step = expenseQuestionTranslator.questions(turn.user, turn.account, turn.s, turn.f, turn.low, turn.now.toLocalDate());
         if (turn.step == null) turn.step = notePhraseTranslator.notebook(turn.uid, turn.s, turn.f, turn.low);

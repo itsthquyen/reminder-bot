@@ -51,7 +51,9 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
     private final ApplicationEventPublisher events;
     private final ContextTalkService contextTalk;
 
-    public LearnedPhraseServiceImpl(IntentGuesserService guesser, FeatureGuesserService featureGuesser, FeatureContextService features, HardPhraseService hardPhrases, ChoicePromptService choices, ConversationMemoryService memory, VietnameseTimeParser parser, TimeProvider time, ApplicationEventPublisher events, ContextTalkService contextTalk) {
+    public LearnedPhraseServiceImpl(IntentGuesserService guesser, FeatureGuesserService featureGuesser, FeatureContextService features,
+            HardPhraseService hardPhrases, ChoicePromptService choices, ConversationMemoryService memory, VietnameseTimeParser parser,
+            TimeProvider time, ApplicationEventPublisher events, ContextTalkService contextTalk) {
         this.contextTalk = contextTalk;
         this.events = events;
         this.parser = parser;
@@ -81,13 +83,16 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
         // Chưa mở tính năng nào: câu có giờ hay có tiền thường là một việc mới
         if (!lastChance || MoneyWordsReader.first(text).isPresent() || parsed(context, text).eventAt() != null) return Optional.empty();
         String last = memory.recent(account).last();
-        return LearnedPhraseIntents.AFTER.getOrDefault(last == null ? "" : last, List.of()).stream().map(kind -> featureGuesser.answer(kind.key(), text, true)).flatMap(Optional::stream).findFirst().map(a -> reply(account, a));
+        return LearnedPhraseIntents.AFTER.getOrDefault(last == null ? "" : last, List.of()).stream()
+                .map(kind -> featureGuesser.answer(kind.key(), text, true)).flatMap(Optional::stream).findFirst()
+                .map(a -> reply(account, a));
     }
 
     /** “Ăn trưa 50k” giữa lúc đang nói chuyện khác vẫn là ghi một khoản chi. */
     private boolean belongsElsewhere(String text) {
         var top = guesser.guess(text, GuessTopic.NONE);
-        return !top.isEmpty() && top.getFirst().sure() >= PhraseGuessConstants.CLEARLY_ELSEWHERE && LearnedPhraseIntents.STANDALONE.contains(top.getFirst().key());
+        return !top.isEmpty() && top.getFirst().sure() >= PhraseGuessConstants.CLEARLY_ELSEWHERE
+                && LearnedPhraseIntents.STANDALONE.contains(top.getFirst().key());
     }
 
     @Override
@@ -99,8 +104,10 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
             return suggested;
         }
         // Câu có ngày giờ thì phần đề nghị đặt lịch hợp hơn, trừ khi chắc chắn là việc khác
-        if (ChatIntent.detect(text) == ChatIntent.TRY_TIME && !doubtsReminder(text) && canPropose(context, text)) return inFeature(context, text, false).or(() -> hardPhrases.lastTry(context, text));
-        return inFeature(context, text, true).or(() -> guesser.answer(text, topic(account)).map(a -> reply(account, a))).or(() -> hardPhrases.lastTry(context, text));
+        if (ChatIntent.detect(text) == ChatIntent.TRY_TIME && !doubtsReminder(text)
+                && canPropose(context, text)) return inFeature(context, text, false).or(() -> hardPhrases.lastTry(context, text));
+        return inFeature(context, text, true).or(() -> guesser.answer(text, topic(account)).map(a -> reply(account, a)))
+                .or(() -> hardPhrases.lastTry(context, text));
     }
 
     @Override
@@ -123,7 +130,9 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
         if (answer.command() != null) return FeatureResult.of(FeatureResult.GUESS_RUN).run(answer.command());
         if (answer.say() != null) return FeatureResult.ask(answer.say());
         var options = answer.options().stream().map(o -> new ChoiceOption(o.label(), o.command())).toArray(ChoiceOption[]::new);
-        var result = FeatureResult.of(ConversationCodes.GUESS_ASK).with(ResultFields.OPTIONS, answer.options().stream().map(GuessAnswer.Option::intent).collect(Collectors.joining(","))).say(choices.ask(account, answer.ask(), null, options));
+        var result = FeatureResult.of(ConversationCodes.GUESS_ASK)
+                .with(ResultFields.OPTIONS, answer.options().stream().map(GuessAnswer.Option::intent).collect(Collectors.joining(",")))
+                .say(choices.ask(account, answer.ask(), null, options));
         events.publishEvent(new FeatureActed(account, result));
         return result;
     }
@@ -149,7 +158,11 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
 
     @Override
     public boolean betterThan(UserContext context, String reply, String text) {
-        return ConversationPatterns.HESITANT.matcher(reply).lookingAt() && contextTalk.knows(context.account().getId(), text) || ConversationPatterns.VAGUE_MONEY.matcher(reply).lookingAt() || ConversationPatterns.OFF_TOPIC_MONEY.matcher(reply).lookingAt() && fitsFeature(context, text, PhraseGuessConstants.LIKELY) || ConversationPatterns.MONEY_GUESS.matcher(reply).lookingAt() && guesser.contradicts(text, LearnedPhraseIntents.MONEY);
+        return ConversationPatterns.HESITANT.matcher(reply).lookingAt() && contextTalk.knows(context.account().getId(), text)
+                || ConversationPatterns.VAGUE_MONEY.matcher(reply).lookingAt()
+                || ConversationPatterns.OFF_TOPIC_MONEY.matcher(reply).lookingAt()
+                && fitsFeature(context, text, PhraseGuessConstants.LIKELY) || ConversationPatterns.MONEY_GUESS.matcher(reply).lookingAt()
+                && guesser.contradicts(text, LearnedPhraseIntents.MONEY);
     }
 
     @Override
@@ -159,7 +172,10 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
 
     @Override
     public boolean doubtsNote(UserContext context, String text) {
-        return TalkWords.emptyStatement(text) || contextTalk.idle(context.account().getId(), text) || contextTalk.knows(context.account().getId(), text) || fitsFeature(context, text, PhraseGuessConstants.DOUBT) || !ConversationPatterns.FACT.matcher(ChatLanguage.fold(text)).matches() && guesser.contradicts(text, LearnedPhraseIntents.NOTES);
+        return TalkWords.emptyStatement(text) || contextTalk.idle(context.account().getId(), text)
+                || contextTalk.knows(context.account().getId(), text) || fitsFeature(context, text, PhraseGuessConstants.DOUBT)
+                || !ConversationPatterns.FACT.matcher(ChatLanguage.fold(text)).matches()
+                && guesser.contradicts(text, LearnedPhraseIntents.NOTES);
     }
 
     @Override
@@ -167,7 +183,8 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
         var parsed = parsed(context, text);
         if (!parsed.ok() || parsed.content() == null || parsed.content().isBlank()) return false;
         // “Nhắc lại trong 10 phút nữa” ngay sau lời nhắc: bộ đọc giờ đặt tên tạm là “Nhắc nhở”
-        boolean again = parsed.content().equalsIgnoreCase(ReminderPatterns.DEFAULT_CONTENT) && RecentKind.FIRED_REMINDER.equals(memory.recent(context.account().getId()).last());
+        boolean again = parsed.content().equalsIgnoreCase(ReminderPatterns.DEFAULT_CONTENT)
+                && RecentKind.FIRED_REMINDER.equals(memory.recent(context.account().getId()).last());
         return again || TalkWords.namesNoTask(parsed.content()) || contextTalk.moves(context.account().getId(), text, parsed.content());
     }
 

@@ -81,7 +81,8 @@ public class ReminderButtonServiceImpl implements ReminderButtonService {
         }
         ChangeOutcome out = completeTask(id, user, msg);
         switch (out) {
-            case ChangeOutcome.Ok ok -> adapter.acknowledge(msg, ReminderButtonMessages.TUYET_VOI, ReminderButtonMessages.DA_XONG_2.formatted(team.nameOf(user.getId())));
+            case ChangeOutcome.Ok ok -> adapter.acknowledge(msg, ReminderButtonMessages.TUYET_VOI,
+                    ReminderButtonMessages.DA_XONG_2.formatted(team.nameOf(user.getId())));
             case ChangeOutcome.Forbidden f -> adapter.acknowledge(msg, ReminderButtonMessages.CHI_NGUOI_DUOC_GIAO_HOAC, null);
             case ChangeOutcome.AlreadyClosed c -> adapter.acknowledge(msg, ReminderButtonMessages.VIEC_NAY_DA_DONG_ROI, null);
             case ChangeOutcome.NotFound n -> adapter.acknowledge(msg, ReminderButtonMessages.VIEC_NAY_KHONG_CON_NUA, null);

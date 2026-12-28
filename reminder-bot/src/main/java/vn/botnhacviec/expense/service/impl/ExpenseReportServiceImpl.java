@@ -108,7 +108,8 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         var rows=repository.findSpendingEntryByUserIdAndIsIncomeAndRefundOf2(uid, Date.valueOf(span[0]), Date.valueOf(span[1]));
         if(rows.isEmpty()) return ExpenseReportMessages.CHUA_CO_KHOAN_CHI_NAO.formatted(period);
         var out=new StringBuilder(ExpenseReportMessages.KHOAN_CHI_LON_NHAT.formatted(period));
-        for(var r:rows) out.append("\n• ").append(r.label()).append(" · ").append(money(r.amount())).append(" · ").append(DAY.format(r.day())).append(" (#").append(r.id()).append(")");
+        for(var r:rows) out.append("\n• ").append(r.label()).append(" · ").append(money(r.amount())).append(" · ")
+                .append(DAY.format(r.day())).append(" (#").append(r.id()).append(")");
         return out.append(ExpenseReportMessages.XEM_THEO_NHOM_TONG_CHI).append(period).append("”.").toString();
     }
 
@@ -140,7 +141,8 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         if(result.isPresent() && result.get().startsWith(ExpenseReportMessages.WEB_ASK_TEXT)) {
             String query=ExpenseCommandParser.reportLanguage(ChatLanguage.fold(text));
             var scope=ExpenseCommandParser.reportScope(query);
-            webReports.put(key,new WebReportState(scope,ExpenseCommandParser.reportFilter(scope,query),ExpenseCommandParser.period(query),memory.now()+TalkTimeouts.CONTEXT_SECONDS));
+            webReports.put(key,new WebReportState(scope,ExpenseCommandParser.reportFilter(scope,query),ExpenseCommandParser.period(query),
+                    memory.now()+TalkTimeouts.CONTEXT_SECONDS));
         }
         return result;
     }
@@ -172,7 +174,8 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         if(ChatLanguage.password(turn.text)) return Decision.of(Optional.empty());
         turn.uid=turn.user.getId();
         if(ExpenseReportPatterns.DANH_SACH_VI_SO.matcher(turn.f).matches()) return Decision.of(Optional.of(wallets.show(turn.uid)));
-        if(ExpenseReportPatterns.LICH_SU_UNG_HO.matcher(turn.f).matches()) return Decision.of(Optional.of(plans.history(turn.uid,turn.f.contains(ExpenseWords.CHUYEN_VI))));
+        if(ExpenseReportPatterns.LICH_SU_UNG_HO.matcher(turn.f)
+                .matches()) return Decision.of(Optional.of(plans.history(turn.uid,turn.f.contains(ExpenseWords.CHUYEN_VI))));
         turn.today=time.nowIn(turn.user.zone()).toLocalDate();
         String paymentReport=debts.paymentReport(turn.uid,turn.f,turn.today);
         if(paymentReport!=null) return Decision.of(Optional.of(paymentReport));
@@ -193,9 +196,11 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         if(ExpenseReportPatterns.TOI_MINH_DANG_CON.matcher(turn.f).matches()
                 && !MoneyIntent.money(turn.f)) {
             var state=new FinanceContext();
-            return Decision.of(Optional.ofNullable(debts.handle(turn.uid,turn.f.startsWith(ExpenseWords.LICH_SU)?turn.text:turn.text+"?",turn.today,state,null,memory.now())));
+            return Decision.of(Optional.ofNullable(debts.handle(turn.uid,turn.f.startsWith(ExpenseWords.LICH_SU)?turn.text:turn.text+"?",
+                    turn.today,state,null,memory.now())));
         }
-        if((ExpenseCommandParser.reportScope(turn.f)==ReportScope.INCOME || ExpenseCategory.query(turn.f) || ExpenseReportPatterns.THU_CHI_TONG_TIEN.matcher(turn.f).matches())
+        if((ExpenseCommandParser.reportScope(turn.f)==ReportScope.INCOME || ExpenseCategory.query(turn.f)
+                || ExpenseReportPatterns.THU_CHI_TONG_TIEN.matcher(turn.f).matches())
                 && !MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.CHUYEN)) {
             var scope=ExpenseCommandParser.reportScope(turn.f);
             try { return Decision.of(Optional.ofNullable(summary(turn.uid,null,turn.f,turn.today,scope,new FinanceContext()))); }

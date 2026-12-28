@@ -8,7 +8,8 @@ public record CardState(LocalDate dueOn, int intervalDays, int easePercent, int 
     private static final String SEPARATOR = ";";
 
     public String pack() {
-        return String.join(SEPARATOR, dueOn.toString(), Integer.toString(intervalDays), Integer.toString(easePercent), Integer.toString(repetitions), Integer.toString(lapses));
+        return String.join(SEPARATOR, dueOn.toString(), Integer.toString(intervalDays), Integer.toString(easePercent),
+                Integer.toString(repetitions), Integer.toString(lapses));
     }
 
     public static CardState unpack(String packed) {

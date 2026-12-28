@@ -47,7 +47,8 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
     private final FeatureContextService contexts;
     private final WhenReader when;
 
-    public MessageDraftHandlerImpl(DraftWriter writer, DraftEditor editor, MessageDraftRepository saved, FinanceFocusService finance, FeatureContextService contexts, WhenReader when) {
+    public MessageDraftHandlerImpl(DraftWriter writer, DraftEditor editor, MessageDraftRepository saved, FinanceFocusService finance,
+            FeatureContextService contexts, WhenReader when) {
         this.writer = writer;
         this.editor = editor;
         this.saved = saved;
@@ -77,7 +78,9 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         if (draft.isEmpty() && LONG_WRITING.matcher(message.folded()).matches()) return Optional.of(FeatureResult.ask(DraftMessages.ONLY_SHORT));
         return draft.map(d -> {
             contexts.open(message.accountId(), kind(), DraftConstants.TALK_STEP, d.pack());
-            return FeatureResult.of(DraftCodes.DRAFT_NEW).with(ResultFields.KIND, d.kind().code()).with(ResultFields.RECIPIENT, d.get(Draft.TO)).say(DraftMessages.DRAFT.formatted(writer.write(d)) + DraftMessages.CHANGE);
+            return FeatureResult.of(DraftCodes.DRAFT_NEW).with(ResultFields.KIND, d.kind().code())
+                    .with(ResultFields.RECIPIENT, d.get(Draft.TO))
+                    .say(DraftMessages.DRAFT.formatted(writer.write(d)) + DraftMessages.CHANGE);
         });
     }
 
@@ -86,12 +89,14 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         Matcher debt = DEBT.matcher(said);
         if (debt.matches()) {
             var amount = MoneyWordsReader.first(message.original(debt, 2));
-            return Optional.of(Draft.of(DraftKind.DEBT, DraftTone.POLITE).with(Draft.TO, message.original(debt, 1)).with(Draft.AMOUNT, amount.isPresent() ? money(amount.getAsLong()) : ""));
+            return Optional.of(Draft.of(DraftKind.DEBT, DraftTone.POLITE).with(Draft.TO, message.original(debt, 1))
+                    .with(Draft.AMOUNT, amount.isPresent() ? money(amount.getAsLong()) : ""));
         }
         Matcher refuse = REFUSE.matcher(said);
         if (refuse.matches()) {
             var amount = refuse.group(2) == null ? OptionalLong.empty() : MoneyWordsReader.first(message.original(refuse, 2));
-            return Optional.of(Draft.of(DraftKind.REFUSE, DraftTone.POLITE).with(Draft.TO, message.original(refuse, 1)).with(Draft.AMOUNT, amount.isPresent() ? money(amount.getAsLong()) : ""));
+            return Optional.of(Draft.of(DraftKind.REFUSE, DraftTone.POLITE).with(Draft.TO, message.original(refuse, 1))
+                    .with(Draft.AMOUNT, amount.isPresent() ? money(amount.getAsLong()) : ""));
         }
         Matcher last = DEBT_LAST.matcher(said);
         if (!last.matches()) return Optional.empty();
@@ -106,10 +111,13 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
 
     private Optional<Draft> leave(FeatureMessage message) {
         Matcher leave = LEAVE.matcher(message.folded());
-        if (leave.matches()) return Optional.of(Draft.of(DraftKind.LEAVE, DraftTone.POLITE).with(Draft.TO, leave.group(1) == null ? DraftWords.BOSS : message.original(leave, 1))
-                .with(Draft.WHEN, leave.group(2) == null ? "" : spoken(message, message.original(leave, 2))).with(Draft.REASON, leave.group(3) == null ? "" : message.original(leave, 3)));
+        if (leave.matches()) return Optional.of(Draft.of(DraftKind.LEAVE, DraftTone.POLITE)
+                .with(Draft.TO, leave.group(1) == null ? DraftWords.BOSS : message.original(leave, 1))
+                .with(Draft.WHEN, leave.group(2) == null ? "" : spoken(message, message.original(leave, 2)))
+                        .with(Draft.REASON, leave.group(3) == null ? "" : message.original(leave, 3)));
         Matcher late = LATE.matcher(message.folded());
-        return late.matches() ? Optional.of(Draft.of(DraftKind.LATE, DraftTone.POLITE).with(Draft.TO, message.original(late, 1)).with(Draft.REASON, late.group(2) == null ? "" : message.original(late, 2))) : Optional.empty();
+        return late.matches() ? Optional.of(Draft.of(DraftKind.LATE, DraftTone.POLITE).with(Draft.TO, message.original(late, 1))
+                .with(Draft.REASON, late.group(2) == null ? "" : message.original(late, 2))) : Optional.empty();
     }
 
     /** “Mai” đổi thành ngày cụ thể, vì người nhận có thể đọc tin vào hôm khác. */
@@ -122,7 +130,8 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         Matcher wish = WISH.matcher(said);
         if (wish.matches()) {
             int at = wish.group(1) != null ? 1 : 3;
-            return Optional.of(Draft.of(DraftKind.WISH, DraftTone.POLITE).with(Draft.OCCASION, message.original(wish, at)).with(Draft.TO, message.original(wish, at + 1)));
+            return Optional.of(Draft.of(DraftKind.WISH, DraftTone.POLITE).with(Draft.OCCASION, message.original(wish, at))
+                    .with(Draft.TO, message.original(wish, at + 1)));
         }
         Matcher thanks = THANKS.matcher(said);
         if (thanks.matches()) return Optional.of(Draft.of(DraftKind.THANKS, DraftTone.POLITE).with(Draft.TO, message.original(thanks, 1)));
@@ -132,7 +141,8 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         String task = message.original(favor, at + 1);
         var day = when.date(task, message.now());
         String plain = HELP_TAIL.matcher(day.isPresent() ? when.withoutDate(task) : task).replaceAll("").strip();
-        return Optional.of(Draft.of(DraftKind.FAVOR, DraftTone.GENTLE).with(Draft.TO, message.original(favor, at)).with(Draft.TASK, plain).with(Draft.WHEN, day.map(MessageDraftHandlerImpl::day).orElse("")));
+        return Optional.of(Draft.of(DraftKind.FAVOR, DraftTone.GENTLE).with(Draft.TO, message.original(favor, at)).with(Draft.TASK, plain)
+                .with(Draft.WHEN, day.map(MessageDraftHandlerImpl::day).orElse("")));
     }
 
     /** “Gửi email cho Huy rằng mình đồng ý”: bot soạn, người dùng vẫn tự gửi. */
@@ -142,11 +152,15 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         int at = note.group(3) != null ? 3 : 1;
         String to = note.group(at) == null ? "" : message.original(note, at);
         String task = note.group(at + 1) == null ? "" : message.original(note, at + 1);
-        return Optional.of(Draft.of(DraftKind.NOTE, DraftTone.POLITE).with(Draft.TO, to).with(Draft.TASK, task.isEmpty() ? "" : Character.toUpperCase(task.charAt(0)) + task.substring(1)));
+        return Optional.of(Draft.of(DraftKind.NOTE, DraftTone.POLITE).with(Draft.TO, to)
+                .with(Draft.TASK, task.isEmpty() ? "" : Character.toUpperCase(task.charAt(0)) + task.substring(1)));
     }
 
     private FeatureResult mine(FeatureMessage message) {
         var all = saved.findByUserIdOrderByIdDesc(message.userId());
-        return FeatureResult.of(DraftCodes.DRAFT_LIST).say(all.isEmpty() ? DraftMessages.LIST_NONE : DraftMessages.LIST.formatted(all.stream().limit(DraftConstants.MAX_LISTED).map(MessageDraft::getText).map(DraftMessages.LIST_LINE::formatted).collect(Collectors.joining())));
+        return FeatureResult.of(DraftCodes.DRAFT_LIST)
+                .say(all.isEmpty() ? DraftMessages.LIST_NONE
+                : DraftMessages.LIST.formatted(all.stream().limit(DraftConstants.MAX_LISTED).map(MessageDraft::getText)
+                .map(DraftMessages.LIST_LINE::formatted).collect(Collectors.joining())));
     }
 }

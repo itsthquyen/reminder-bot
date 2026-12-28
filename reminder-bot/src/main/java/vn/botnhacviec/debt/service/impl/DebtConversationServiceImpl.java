@@ -205,9 +205,11 @@ public class DebtConversationServiceImpl implements DebtConversationService {
                 boolean due=DebtConversationPatterns.CHO_NHAN_LAI_THU.matcher(follow.group(1)).matches();
                 boolean increase=DebtConversationPatterns.VAY_MUON_THEM.matcher(follow.group(1)).matches();
                 long n=replies.amount(follow.group(2));
-                if(current==null || due!=current.receivable() || n<=0 || increase && n>MoneyLimits.MAX_AMOUNT-current.amount()) return Decision.of(DebtConversationPatterns.GUIDE);
+                if(current==null || due!=current.receivable() || n<=0 || increase
+                        && n>MoneyLimits.MAX_AMOUNT-current.amount()) return Decision.of(DebtConversationPatterns.GUIDE);
                 if(!due && !increase && DebtConversationPatterns.DA_VUA_MOI_TRA_2.matcher(said.f).matches())
-                    return Decision.of(turns.handleTurn(said.uid,DebtConversationMessages.DA_TRA_THEM.formatted(follow.group(2)),said.today,said.state,said.pending,said.now));
+                    return Decision.of(turns.handleTurn(said.uid,DebtConversationMessages.DA_TRA_THEM.formatted(follow.group(2)),said.today,
+                            said.state,said.pending,said.now));
                 return Decision.of(replies.preview(said.state,current,increase?DebtCodes.BORROW:DebtCodes.PAY,n,said.now));
             }
         }

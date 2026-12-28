@@ -8,14 +8,17 @@ import java.util.List;
 /** Only complete amounts with explicit units at the end of a transaction. */
 public final class SpokenAmount {
     private SpokenAmount() {}
-    private static final List<String> DIGITS=List.of(SpokenAmountMessages.KHONG,SpokenAmountMessages.MOT,SpokenAmountMessages.HAI,SpokenAmountMessages.BA,SpokenAmountMessages.BON,SpokenAmountMessages.NAM,SpokenAmountMessages.SAU,SpokenAmountMessages.BAY,SpokenAmountMessages.TAM,SpokenAmountMessages.CHIN);
+    private static final List<String> DIGITS=List.of(SpokenAmountMessages.KHONG,SpokenAmountMessages.MOT,SpokenAmountMessages.HAI,
+            SpokenAmountMessages.BA,SpokenAmountMessages.BON,SpokenAmountMessages.NAM,SpokenAmountMessages.SAU,SpokenAmountMessages.BAY,
+            SpokenAmountMessages.TAM,SpokenAmountMessages.CHIN);
 
     public static String expand(String text) {
         var m=SpokenAmountPatterns.END.matcher(text);
         if(!m.find()) return text;
         String lead=text.substring(0,m.start(1));
         if(!SpokenAmountPatterns.INTENT.matcher(ChatLanguage.fold(lead)).find() || SpokenAmountPatterns.EXPAND_PATTERN.matcher(lead).matches()) return text;
-        String words=TextNormalizer.lower(m.group(1)).replace(SpokenAmountMessages.CU,SpokenAmountMessages.TRIEU).replace(SpokenAmountMessages.NGAN,SpokenAmountMessages.NGHIN);
+        String words=TextNormalizer.lower(m.group(1)).replace(SpokenAmountMessages.CU,SpokenAmountMessages.TRIEU)
+                .replace(SpokenAmountMessages.NGAN,SpokenAmountMessages.NGHIN);
         boolean half=words.endsWith(SpokenAmountMessages.RUOI);
         if(half) words=words.substring(0,words.length()-SpokenAmountMessages.RUOI.length()).strip();
         long result=0;

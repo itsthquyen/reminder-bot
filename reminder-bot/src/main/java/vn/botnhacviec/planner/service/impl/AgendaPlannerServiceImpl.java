@@ -110,7 +110,8 @@ public class AgendaPlannerServiceImpl implements AgendaPlannerService {
 
     @Override
     public void create(Turn t,String label,LocalDateTime start,int minutes,int buffer,Job waiting) {
-        check(t.instant(start.minusMinutes(buffer)).isAfter(t.now) && minutes<=PlannerLimits.MAX_DURATION_MINUTES && buffer<=PlannerLimits.MAX_BUFFER_MINUTES,KIEM_TRA_GIO_THOI_LUONG_HOAC_KHOANG);
+        check(t.instant(start.minusMinutes(buffer)).isAfter(t.now) && minutes<=PlannerLimits.MAX_DURATION_MINUTES
+                && buffer<=PlannerLimits.MAX_BUFFER_MINUTES,KIEM_TRA_GIO_THOI_LUONG_HOAC_KHOANG);
         t.reversible(()->{
             var r=new Reminder(t.ws,t.uid,t.ctx.account().getId(),label,null,t.instant(start),
                     t.instant(start.minusMinutes(buffer)),null,buffer==0?null:buffer,t.now);

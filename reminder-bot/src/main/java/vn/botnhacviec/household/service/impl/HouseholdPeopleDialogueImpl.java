@@ -68,10 +68,14 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         if (book.isEmpty()) return Optional.of(FeatureResult.ask(HouseholdMessages.BAD_CODE));
         var wallet = book.get().wallet();
         open(message, HouseholdConstants.IN_STEP, id(book.get()));
-        if (before.isPresent() && before.get().wallet().getId().equals(wallet.getId())) return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_JOIN).say(HouseholdMessages.ALREADY_IN.formatted(wallet.getName())));
+        if (before.isPresent() && before.get().wallet().getId()
+                .equals(wallet.getId())) return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_JOIN)
+                .say(HouseholdMessages.ALREADY_IN.formatted(wallet.getName())));
         var others = households.others(book.get());
-        others.forEach(m -> notifications.send(m.getUserId(), OutgoingMessage.of(HouseholdMessages.JOINED_NOTICE.formatted(book.get().me().getName(), wallet.getName()))));
-        return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_JOIN).say(HouseholdMessages.JOINED.formatted(wallet.getName(), HouseholdView.names(others))));
+        others.forEach(m -> notifications.send(m.getUserId(),
+                OutgoingMessage.of(HouseholdMessages.JOINED_NOTICE.formatted(book.get().me().getName(), wallet.getName()))));
+        return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_JOIN)
+                .say(HouseholdMessages.JOINED.formatted(wallet.getName(), HouseholdView.names(others))));
     }
 
     @Override
@@ -91,15 +95,19 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         String said = message.folded();
         var help = FeatureResult.of(HouseholdCodes.HOUSEHOLD_HELP);
         Matcher privacy = PRIVACY.matcher(said);
-        if (privacy.matches()) return Optional.of(help.with(ResultFields.TOPIC, "privacy").say(HouseholdMessages.HELP_PRIVACY.formatted(message.original(privacy, 1))));
-        if (LIMIT.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "limit").say(HouseholdMessages.HELP_LIMIT.formatted(HouseholdConstants.MAX_MEMBERS)));
+        if (privacy.matches()) return Optional.of(help.with(ResultFields.TOPIC, "privacy")
+                .say(HouseholdMessages.HELP_PRIVACY.formatted(message.original(privacy, 1))));
+        if (LIMIT.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "limit")
+                .say(HouseholdMessages.HELP_LIMIT.formatted(HouseholdConstants.MAX_MEMBERS)));
         if (OTHER_CHANNEL.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "zalo").say(HouseholdMessages.HELP_ZALO));
         if (LEAVE_HELP.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "leave").say(HouseholdMessages.HELP_LEAVE));
         Matcher joined = JOINED.matcher(said);
         if (!joined.matches() || !PersonNames.person(message.original(joined, 1))) return Optional.empty();
         String name = message.original(joined, 1);
         String all = HouseholdView.names(book.members());
-        return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_MEMBERS).say(member(book, name).isPresent() ? HouseholdMessages.MEMBERS.formatted(book.wallet().getName(), all) : HouseholdMessages.NOT_YET.formatted(name, all)));
+        return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_MEMBERS)
+                .say(member(book, name).isPresent() ? HouseholdMessages.MEMBERS.formatted(book.wallet().getName(), all)
+                : HouseholdMessages.NOT_YET.formatted(name, all)));
     }
 
     // ------------------------------------------------------------------ mời, quyền
@@ -117,7 +125,8 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         }
         if (INVITE_CODE.matcher(said).matches()) return Optional.of(invite(message, book, null, HouseholdRole.MEMBER));
         Matcher invite = INVITE.matcher(said);
-        return invite.matches() && PersonNames.person(message.original(invite, 1)) ? Optional.of(invite(message, book, message.original(invite, 1), HouseholdRole.MEMBER)) : Optional.empty();
+        return invite.matches() && PersonNames.person(message.original(invite, 1))
+                ? Optional.of(invite(message, book, message.original(invite, 1), HouseholdRole.MEMBER)) : Optional.empty();
     }
 
     private FeatureResult invite(FeatureMessage message, HouseholdBook book, String person, HouseholdRole role) {
@@ -125,7 +134,9 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         if (book.members().size() >= HouseholdConstants.MAX_MEMBERS) return FeatureResult.ask(HouseholdMessages.FULL.formatted(HouseholdConstants.MAX_MEMBERS));
         String code = households.invite(book, role);
         open(message, HouseholdConstants.IN_STEP, id(book));
-        return FeatureResult.of(HouseholdCodes.HOUSEHOLD_INVITE).with(ResultFields.PERSON, person).say(HouseholdMessages.INVITE.formatted(book.wallet().getName(), code, person == null ? HouseholdMessages.INVITE_ANYONE : person, code) + (role == HouseholdRole.VIEWER ? HouseholdMessages.INVITE_VIEWER : ""));
+        return FeatureResult.of(HouseholdCodes.HOUSEHOLD_INVITE).with(ResultFields.PERSON, person)
+                .say(HouseholdMessages.INVITE.formatted(book.wallet().getName(), code, person == null ? HouseholdMessages.INVITE_ANYONE
+                : person, code) + (role == HouseholdRole.VIEWER ? HouseholdMessages.INVITE_VIEWER : ""));
     }
 
     private Optional<FeatureResult> roles(FeatureMessage message, HouseholdBook book) {
@@ -135,7 +146,8 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         if (!view.matches() && !write.matches()) return Optional.empty();
         String name = message.original(view.matches() ? view : write, 1);
         var role = view.matches() ? HouseholdRole.VIEWER : HouseholdRole.MEMBER;
-        var result = FeatureResult.of(HouseholdCodes.HOUSEHOLD_ROLE).with(ResultFields.PERSON, name).with(ResultFields.ROLE, role.name().toLowerCase(Locale.ROOT));
+        var result = FeatureResult.of(HouseholdCodes.HOUSEHOLD_ROLE).with(ResultFields.PERSON, name)
+                .with(ResultFields.ROLE, role.name().toLowerCase(Locale.ROOT));
         if (!book.owner()) return Optional.of(ownerOnly(book));
         var member = member(book, name).filter(m -> m.getRole() != HouseholdRole.OWNER);
         if (member.isEmpty()) {
@@ -165,7 +177,8 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         if (!book.owner()) return Optional.of(ownerOnly(book));
         if (lock || unlock) {
             households.change(book, w -> w.setLocked(lock));
-            return Optional.of(FeatureResult.of(lock ? HouseholdCodes.HOUSEHOLD_LOCK : HouseholdCodes.HOUSEHOLD_UNLOCK).say((lock ? HouseholdMessages.LOCKED : HouseholdMessages.UNLOCKED).formatted(wallet)));
+            return Optional.of(FeatureResult.of(lock ? HouseholdCodes.HOUSEHOLD_LOCK : HouseholdCodes.HOUSEHOLD_UNLOCK)
+                    .say((lock ? HouseholdMessages.LOCKED : HouseholdMessages.UNLOCKED).formatted(wallet)));
         }
         if (disband) {
             open(message, HouseholdConstants.DELETE_STEP, id(book));
@@ -173,7 +186,8 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
         }
         String name = message.original(remove.matches() ? remove : owner, 1);
         open(message, remove.matches() ? HouseholdConstants.REMOVE_STEP : HouseholdConstants.OWNER_STEP, id(book) + HouseholdConstants.SEPARATOR + name);
-        return Optional.of(FeatureResult.ask(remove.matches() ? HouseholdMessages.ASK_REMOVE.formatted(name, wallet) : HouseholdMessages.ASK_OWNER.formatted(wallet, name)));
+        return Optional.of(FeatureResult.ask(remove.matches() ? HouseholdMessages.ASK_REMOVE.formatted(name, wallet)
+                : HouseholdMessages.ASK_OWNER.formatted(wallet, name)));
     }
 
     private Optional<FeatureResult> confirm(FeatureMessage message, HouseholdBook book, FeatureContext context) {

@@ -57,9 +57,11 @@ public class BankFeedHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
-        if (data.equals(BankFeedConstants.ALERT_YES) || data.equals(BankFeedConstants.ALERT_NO)) return pasted.press(message, data.equals(BankFeedConstants.ALERT_YES));
+        if (data.equals(BankFeedConstants.ALERT_YES)
+                || data.equals(BankFeedConstants.ALERT_NO)) return pasted.press(message, data.equals(BankFeedConstants.ALERT_YES));
         var event = feed.event(message.userId(), Long.parseLong(data.substring(1))).filter(e -> e.getState() == FeedEventState.PENDING);
-        return event.map(e -> data.startsWith(BankFeedView.SKIP) ? eventTalk.skip(message, e) : eventTalk.accept(message, e, feed.category(message.userId(), e)));
+        return event.map(e -> data.startsWith(BankFeedView.SKIP) ? eventTalk.skip(message, e)
+                : eventTalk.accept(message, e, feed.category(message.userId(), e)));
     }
 
     @Override
@@ -91,7 +93,8 @@ public class BankFeedHandlerImpl implements FeatureHandler {
         if (PASSWORD.matcher(message.folded()).matches()) return Optional.of(FeatureResult.ask(BankFeedMessages.NEVER_PASSWORD));
         var known = handle(message).or(() -> help(message));
         if (known.isPresent()) return known;
-        return context.at(BankFeedConstants.CONNECT_STEP) || context.at(BankFeedConstants.DISCONNECT_STEP) ? settings(message) : eventTalk.answer(message, context).or(() -> settings(message));
+        return context.at(BankFeedConstants.CONNECT_STEP) || context.at(BankFeedConstants.DISCONNECT_STEP) ? settings(message)
+                : eventTalk.answer(message, context).or(() -> settings(message));
     }
 
     // ------------------------------------------------------------------ hỏi đáp
@@ -102,14 +105,16 @@ public class BankFeedHandlerImpl implements FeatureHandler {
         if (SAFE.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "privacy").say(BankFeedMessages.HELP_PRIVACY));
         if (NEEDS_PASSWORD.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "no_password").say(BankFeedMessages.HELP_NO_PASSWORD));
         if (PRICE.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "price").say(BankFeedMessages.HELP_PRICE));
-        return READ_ONLY.matcher(said).matches() ? Optional.of(help.with(ResultFields.TOPIC, "read_only").say(BankFeedMessages.HELP_READ_ONLY)) : Optional.empty();
+        return READ_ONLY.matcher(said).matches() ? Optional.of(help.with(ResultFields.TOPIC, "read_only")
+                .say(BankFeedMessages.HELP_READ_ONLY)) : Optional.empty();
     }
 
     private FeatureResult status(FeatureMessage message) {
         var all = feed.connections(message.userId());
         var zone = message.context().user().zone();
         String lines = all.stream().map(c -> BankFeedMessages.STATUS_LINE.formatted(c.getBank(), c.getLastEventAt() == null ? BankFeedMessages.NO_EVENT
-                : BankFeedMessages.LAST_EVENT.formatted(VnFormat.when(LocalDateTime.ofInstant(Instant.ofEpochSecond(c.getLastEventAt()), zone), message.today())))).collect(Collectors.joining());
+                : BankFeedMessages.LAST_EVENT.formatted(VnFormat.when(LocalDateTime.ofInstant(Instant.ofEpochSecond(c.getLastEventAt()),
+                        zone), message.today())))).collect(Collectors.joining());
         return FeatureResult.of(BankFeedCodes.BANK_STATUS).say(all.isEmpty() ? BankFeedMessages.NOT_CONNECTED : BankFeedMessages.STATUS.formatted(lines));
     }
 
@@ -123,13 +128,17 @@ public class BankFeedHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> settings(FeatureMessage message) {
         String said = message.folded();
         var set = FeatureResult.of(BankFeedCodes.BANK_SET);
-        if (ONLY_OUT.matcher(said).matches()) return Optional.of(all(message, c -> c.setDirection(FeedDirection.OUT), set.with(ResultFields.DIRECTION, "out").say(BankFeedMessages.DIRECTION_OUT)));
-        if (ONLY_IN.matcher(said).matches()) return Optional.of(all(message, c -> c.setDirection(FeedDirection.IN), set.with(ResultFields.DIRECTION, "in").say(BankFeedMessages.DIRECTION_IN)));
-        if (QUIET.matcher(said).matches()) return Optional.of(all(message, c -> c.setQuiet(true), set.with(ResultFields.QUIET, true).say(BankFeedMessages.QUIET)));
+        if (ONLY_OUT.matcher(said).matches()) return Optional.of(all(message, c -> c.setDirection(FeedDirection.OUT),
+                set.with(ResultFields.DIRECTION, "out").say(BankFeedMessages.DIRECTION_OUT)));
+        if (ONLY_IN.matcher(said).matches()) return Optional.of(all(message, c -> c.setDirection(FeedDirection.IN),
+                set.with(ResultFields.DIRECTION, "in").say(BankFeedMessages.DIRECTION_IN)));
+        if (QUIET.matcher(said).matches()) return Optional.of(all(message, c -> c.setQuiet(true), set.with(ResultFields.QUIET, true)
+                .say(BankFeedMessages.QUIET)));
         Matcher minimum = MINIMUM.matcher(said);
         if (minimum.matches()) {
             var least = MoneyWordsReader.first(message.original(minimum, 1));
-            if (least.isPresent()) return Optional.of(all(message, c -> c.setMinAmount(least.getAsLong()), set.with(ResultFields.MIN, least.getAsLong()).say(BankFeedMessages.MINIMUM.formatted(money(least.getAsLong())))));
+            if (least.isPresent()) return Optional.of(all(message, c -> c.setMinAmount(least.getAsLong()),
+                    set.with(ResultFields.MIN, least.getAsLong()).say(BankFeedMessages.MINIMUM.formatted(money(least.getAsLong())))));
         }
         if (STATUS.matcher(said).matches()) return Optional.of(status(message));
         if (AUTO.matcher(said).matches()) return Optional.of(FeatureResult.ask(BankFeedMessages.NEVER_AUTO));
@@ -140,7 +149,9 @@ public class BankFeedHandlerImpl implements FeatureHandler {
         if (DISCONNECT.matcher(said).matches()) {
             contexts.open(message.accountId(), kind(), BankFeedConstants.DISCONNECT_STEP, "");
             List<BankFeedConnection> all = feed.connections(message.userId());
-            return Optional.of(FeatureResult.ask(all.isEmpty() ? BankFeedMessages.NOT_CONNECTED : BankFeedMessages.ASK_DISCONNECT.formatted(all.stream().map(BankFeedConnection::getBank).collect(Collectors.joining(", ")))));
+            return Optional.of(FeatureResult.ask(all.isEmpty() ? BankFeedMessages.NOT_CONNECTED
+                    : BankFeedMessages.ASK_DISCONNECT.formatted(all.stream().map(BankFeedConnection::getBank)
+                    .collect(Collectors.joining(", ")))));
         }
         return MORE.matcher(said).matches() ? Bank.in(said).map(b -> connect(message, b)) : Optional.empty();
     }

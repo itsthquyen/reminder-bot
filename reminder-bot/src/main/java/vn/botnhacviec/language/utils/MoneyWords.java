@@ -14,7 +14,9 @@ import java.util.List;
  */
 public final class MoneyWords {
     private MoneyWords() {}
-    private static final List<String> DIGITS = List.of(MoneyWordsMessages.KHONG, MoneyWordsMessages.MOT, "hai", "ba", MoneyWordsMessages.BON, MoneyWordsMessages.NAM, MoneyWordsMessages.SAU, MoneyWordsMessages.BAY, MoneyWordsMessages.TAM, MoneyWordsMessages.CHIN);
+    private static final List<String> DIGITS = List.of(MoneyWordsMessages.KHONG, MoneyWordsMessages.MOT, "hai", "ba",
+            MoneyWordsMessages.BON, MoneyWordsMessages.NAM, MoneyWordsMessages.SAU, MoneyWordsMessages.BAY, MoneyWordsMessages.TAM,
+            MoneyWordsMessages.CHIN);
 
     private record Token(int start, int end, String word) {}
     private record Read(long value, int next, boolean plain) {}
@@ -94,7 +96,8 @@ public final class MoneyWords {
         n.at = n.i;
         n.sawHundred = false;
         int lead = MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches() ? Integer.parseInt(n.w) : DIGITS.indexOf(n.w);
-        if (MoneyWordsPatterns.TRAM.matcher(word(n.t, n.i + 1)).matches() && lead >= 0 && (lead <= 9 || MoneyWordsPatterns.SMALL_PATTERN_2.matcher(n.w).matches() && !half(n.w))) {
+        if (MoneyWordsPatterns.TRAM.matcher(word(n.t, n.i + 1)).matches() && lead >= 0
+                && (lead <= 9 || MoneyWordsPatterns.SMALL_PATTERN_2.matcher(n.w).matches() && !half(n.w))) {
             n.hundreds = lead;
             n.at = n.i + 2;
             n.sawHundred = true;
@@ -112,7 +115,11 @@ public final class MoneyWords {
         n.rest = 0;
         n.next = n.at;
         String second = word(n.t, n.at + 1);
-        if (MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches()) { n.rest = Integer.parseInt(n.w); n.next = n.at + 1; if (MoneyWordsPatterns.CHUC_MUOI.matcher(second).matches()) { n.rest *= 10; n.next++; } }
+        if (MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches()) {
+            n.rest = Integer.parseInt(n.w);
+            n.next = n.at + 1;
+            if (MoneyWordsPatterns.CHUC_MUOI.matcher(second).matches()) { n.rest *= 10; n.next++; }
+        }
         else if (n.w.equals(MoneyWordsMessages.MUOI)) {
             int d = digit(second);
             n.rest = 10 + Math.max(d, 0);
@@ -136,7 +143,8 @@ public final class MoneyWords {
             n.rest *= 10;
         }
         int value = n.hundreds * 100 + n.rest;
-        return Decision.of(value > 0 && (value < 1000 || n.sawHundred) ? new int[]{value, n.next, n.sawHundred ? 1 : 0} : value == 0 && n.w.equals(MoneyWordsMessages.KHONG) ? new int[]{0, n.next, 0} : null);
+        return Decision.of(value > 0 && (value < 1000 || n.sawHundred) ? new int[]{value, n.next, n.sawHundred ? 1 : 0} : value == 0
+                && n.w.equals(MoneyWordsMessages.KHONG) ? new int[]{0, n.next, 0} : null);
     }
 
     private static int digit(String w) {
@@ -176,9 +184,11 @@ public final class MoneyWords {
         turn.prev = turn.i > 0 ? word(turn.t, turn.i - 1) : "";
         boolean end;
         // "nửa triệu"
-        if (turn.w.equals(MoneyWordsMessages.NUA) && scale(word(turn.t, turn.i + 1)) >= 1_000_000L) return Decision.of(new Read(scale(word(turn.t, turn.i + 1)) / 2, turn.i + 2, false));
+        if (turn.w.equals(MoneyWordsMessages.NUA) && scale(word(turn.t, turn.i
+                + 1)) >= 1_000_000L) return Decision.of(new Read(scale(word(turn.t, turn.i + 1)) / 2, turn.i + 2, false));
         // "củ hai", "củ rưỡi", "trăm hai", "trăm rưỡi" = một đơn vị cộng thêm
-        if (MoneyWordsPatterns.CU_TRIEU.matcher(turn.w).matches() && !MoneyWordsPatterns.AMOUNT_PATTERN.matcher(turn.prev).matches() && DIGITS.indexOf(turn.prev) < 0) {
+        if (MoneyWordsPatterns.CU_TRIEU.matcher(turn.w).matches() && !MoneyWordsPatterns.AMOUNT_PATTERN.matcher(turn.prev).matches()
+                && DIGITS.indexOf(turn.prev) < 0) {
             String n = word(turn.t, turn.i + 1);
             if (half(n)) return Decision.of(new Read(1_500_000, turn.i + 2, false));
             if (digit(n) > 0 && last(turn.t, turn.i + 2)) return Decision.of(new Read(1_000_000 + digit(n) * 100_000L, turn.i + 2, false));
@@ -193,7 +203,9 @@ public final class MoneyWords {
             return Decision.of(last(turn.t, next) ? new Read((100 + add) * 1_000, next, false) : null);
         }
         // "1tr rưỡi"
-        if (MoneyWordsPatterns.TR_TRIEU.matcher(turn.w).matches() && half(word(turn.t, turn.i + 1))) return Decision.of(new Read(Long.parseLong(turn.w.replaceAll("\\D", "")) * 1_000_000 + 500_000, turn.i + 2, false));
+        if (MoneyWordsPatterns.TR_TRIEU.matcher(turn.w).matches()
+                && half(word(turn.t, turn.i + 1))) return Decision.of(new Read(Long.parseLong(turn.w.replaceAll("\\D", "")) * 1_000_000
+                + 500_000, turn.i + 2, false));
         return Decision.next();
     }
 
@@ -211,13 +223,15 @@ public final class MoneyWords {
             // "2 lít sữa" là dung tích. Chỉ hiểu là tiền khi có rưỡi, hoặc đứng cuối sau từ chỉ chi tiêu.
             if (turn.hasAmount) return Decision.of(null);
             if (half(word(turn.t, turn.at + 1))) return Decision.of(new Read(turn.group[0] * turn.size + turn.size / 2, turn.at + 2, false));
-            return Decision.of(last(turn.t, turn.at + 1) && MoneyWordsPatterns.HET_TON_MAT_TOI.matcher(turn.prev).matches() ? new Read(turn.group[0] * turn.size, turn.at + 1, false) : null);
+            return Decision.of(last(turn.t, turn.at + 1) && MoneyWordsPatterns.HET_TON_MAT_TOI.matcher(turn.prev).matches()
+                    ? new Read(turn.group[0] * turn.size, turn.at + 1, false) : null);
         }
         if (turn.size == 0) {
             if (turn.hasAmount || !last(turn.t, half(turn.unit) ? turn.at + 1 : turn.at)) return Decision.of(null);
             boolean tens = word(turn.t, turn.i + 1).equals(MoneyWordsMessages.CHUC);
             // "hai trăm", "ba trăm rưỡi", "tám chục" ở cuối câu tiền
-            if (turn.group[2] == 1) return Decision.of(new Read(turn.group[0] * 1_000L + (half(turn.unit) ? 50_000 : 0), half(turn.unit) ? turn.at + 1 : turn.at, false));
+            if (turn.group[2] == 1) return Decision.of(new Read(turn.group[0] * 1_000L + (half(turn.unit) ? 50_000 : 0), half(turn.unit)
+                    ? turn.at + 1 : turn.at, false));
             return Decision.of(tens ? new Read(turn.group[0] * 1_000L, turn.at, false) : null);
         }
         return Decision.next();
@@ -233,7 +247,13 @@ public final class MoneyWords {
             int[] more = turn.size > 1_000 ? small(turn.t, turn.at) : null;
             if (more == null) break;
             long smaller = scale(word(turn.t, more[1]));
-            if (smaller > 0 && smaller < turn.size && smaller != 100_000L) { turn.group = more; turn.at = more[1]; turn.size = smaller; turn.split = true; continue; }
+            if (smaller > 0 && smaller < turn.size && smaller != 100_000L) {
+                turn.group = more;
+                turn.at = more[1];
+                turn.size = smaller;
+                turn.split = true;
+                continue;
+            }
             // "7 triệu 490", "1 củ 2", "một triệu hai"
             if (!last(turn.t, more[1]) && !turn.unit.equals(MoneyWordsMessages.CU)) break;
             boolean oneDigit = more[0] < 10;

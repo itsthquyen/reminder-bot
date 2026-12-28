@@ -71,7 +71,8 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         policy.check(uid);
         repository.lockAppUserById(uid);
         if(value<=0 || value>MoneyLimits.MAX_AMOUNT || name==null || name.length()>DebtLimits.MAX_NAME ||
-                !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
+                !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,
+                        DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
         if(side(uid,receivable).stream().anyMatch(d->ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(name))))
             throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.TEN_DA_CO_TRONG_SO);
         return new DebtView(open(uid,name,value,date,receivable),name,value,0,receivable);
@@ -224,7 +225,8 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         // V10 requires a positive amount. A closed debt keeps its last positive value internally.
         repository.updatePersonalDebtClosedAmountByUserIdAndId(turn.after==0, turn.after==0?turn.before:turn.after, turn.uid, turn.id);
         if(turn.after==0) repository.updateReminderStatusByUserIdAndDebtIdAndStatus(turn.uid, turn.id);
-        repository.insertDebtEvent2(turn.uid, turn.id, turn.kind, turn.before, turn.after, turn.paid, turn.date, time.now().getEpochSecond(), turn.reversal, turn.request==null?null:turn.request.toString(), turn.wallet);
+        repository.insertDebtEvent2(turn.uid, turn.id, turn.kind, turn.before, turn.after, turn.paid, turn.date, time.now()
+                .getEpochSecond(), turn.reversal, turn.request==null?null:turn.request.toString(), turn.wallet);
         return Decision.of(history(turn.uid,turn.id).getFirst());
     }
 }

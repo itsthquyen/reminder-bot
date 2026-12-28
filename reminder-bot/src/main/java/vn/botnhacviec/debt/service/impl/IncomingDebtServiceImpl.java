@@ -79,7 +79,9 @@ public class IncomingDebtServiceImpl implements IncomingDebtService {
         if(!in.pay && !in.lend && !owes.matches()) return Decision.of(null);
         var m=in.pay?returned:in.lend?in.loan:owes;
         in.name=in.text.substring(m.start(1),m.end(1)).strip();
-        if(!in.name.equals(DebtConversationPatterns.NAME_LIKE_ME) && DebtConversationPatterns.TOI_MINH_TUI_EM.matcher(ChatLanguage.fold(in.name)).matches()) return Decision.of(DebtConversationPatterns.GUIDE);
+        if(!in.name.equals(DebtConversationPatterns.NAME_LIKE_ME)
+                && DebtConversationPatterns.TOI_MINH_TUI_EM.matcher(ChatLanguage.fold(in.name))
+                .matches()) return Decision.of(DebtConversationPatterns.GUIDE);
         in.price=m.group(m.groupCount());
         return Decision.next();
     }
@@ -93,7 +95,8 @@ public class IncomingDebtServiceImpl implements IncomingDebtService {
             in.s.debt(in.d==null?0:in.d.id());
             return Decision.of(in.d==null?DebtConversationMessages.CHUA_CO_KHOAN_PHAI_THU.formatted(in.name):replies.balance(in.d,in.d.amount()));
         }
-        if(in.question || in.price==null || in.f.contains(DebtWords.SAU_CHUA_) || in.text.contains("\n")) return Decision.of(DebtConversationMessages.CHUA_GHI_DUNG_AI_NO);
+        if(in.question || in.price==null || in.f.contains(DebtWords.SAU_CHUA_)
+                || in.text.contains("\n")) return Decision.of(DebtConversationMessages.CHUA_GHI_DUNG_AI_NO);
         return Decision.next();
     }
 

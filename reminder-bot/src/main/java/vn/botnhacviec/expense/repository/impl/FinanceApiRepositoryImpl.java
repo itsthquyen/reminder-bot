@@ -28,7 +28,8 @@ public class FinanceApiRepositoryImpl implements FinanceApiRepository {
     private static final String INSERT_SPENDING_ENTRY =
             "insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id) values(?,?,?,?,?,?,?,?)";
     private static final String UPDATE_SPENDING_ENTRY_REVISION_TRIP_ID_BY_ID_AND_USER_ID =
-            "update spending_entry set revision=revision+1,trip_id=?,spent_on=?,amount=?,label_enc=?,is_income=?,category_override=case when ? then null else category_override end,wallet_id=? where id=? and user_id=?";
+            "update spending_entry set revision=revision+1,trip_id=?,spent_on=?,amount=?,label_enc=?,is_income=?,category_override=case "
+            + "when ? then null else category_override end,wallet_id=? where id=? and user_id=?";
     private static final String FIND_REVISION_OF_SPENDING_ENTRY_BY_USER_ID_AND_ID =
             "select revision from spending_entry where user_id=? and id=?";
     private static final String DELETE_SPENDING_ENTRY_BY_ID_AND_USER_ID =
@@ -70,12 +71,14 @@ public class FinanceApiRepositoryImpl implements FinanceApiRepository {
     }
 
     @Override
-    public int insertSpendingEntry(long uid, Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome, Object categoryOverride, Long wallet) {
+    public int insertSpendingEntry(long uid, Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome,
+            Object categoryOverride, Long wallet) {
         return db.update(INSERT_SPENDING_ENTRY, uid, tripId, day, amount, label, isIncome, categoryOverride, wallet);
     }
 
     @Override
-    public int updateSpendingEntryRevisionTripIdByIdAndUserId(Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome, Boolean value, Long wallet, Long id, long uid) {
+    public int updateSpendingEntryRevisionTripIdByIdAndUserId(Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome,
+            Boolean value, Long wallet, Long id, long uid) {
         return db.update(UPDATE_SPENDING_ENTRY_REVISION_TRIP_ID_BY_ID_AND_USER_ID, tripId, day, amount, label, isIncome, value, wallet, id, uid);
     }
 
@@ -91,7 +94,9 @@ public class FinanceApiRepositoryImpl implements FinanceApiRepository {
 
     @Override
     public List<EntryDto> findEntries(long uid, LocalDate from, LocalDate until, Long trip, Map<Long,List<EntryPart>> parts) {
-        var sql = new StringBuilder("select id,label_enc,amount,spent_on,is_income,trip_id,revision,refund_of,exists(select 1 from spending_entry r where r.refund_of=e.id),category_override,wallet_id,transfer_id,bill_id,recurring_id from spending_entry e where user_id=? and spent_on between ? and ?");
+        var sql = new StringBuilder("select id,label_enc,amount,spent_on,is_income,trip_id,revision,refund_of,exists(select 1 from "
+                + "spending_entry r where r.refund_of=e.id),category_override,wallet_id,transfer_id,bill_id,recurring_id from "
+                + "spending_entry e where user_id=? and spent_on between ? and ?");
         var args = new ArrayList<Object>(List.of(uid, java.sql.Date.valueOf(from), java.sql.Date.valueOf(until)));
         if (trip != null && trip == 0) sql.append(" and trip_id is null");
         else if (trip != null) {
@@ -105,7 +110,8 @@ public class FinanceApiRepositoryImpl implements FinanceApiRepository {
             Long refund=rs.getObject(8,Long.class);
             return new EntryDto(id,label,refund==null?rs.getLong(3):-rs.getLong(3),rs.getDate(4).toLocalDate(),income,
                     rs.getObject(6,Long.class),rs.getString(10)==null?MoneyIntent.category(label,income):rs.getString(10),rs.getLong(7),refund,
-                    rs.getObject(11,Long.class),rs.getObject(14)!=null || rs.getObject(12)!=null || rs.getObject(13)!=null || refund!=null || rs.getBoolean(9) || parts.containsKey(id),parts.getOrDefault(id,List.of()));
+                    rs.getObject(11,Long.class),rs.getObject(14)!=null || rs.getObject(12)!=null || rs.getObject(13)!=null || refund!=null
+                            || rs.getBoolean(9) || parts.containsKey(id),parts.getOrDefault(id,List.of()));
         }, args.toArray());
     }
 }

@@ -76,9 +76,13 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
 
     private Optional<FeatureResult> history(FeatureMessage message, StatementImport statement) {
         String said = message.folded();
-        if (LAST.matcher(said).matches()) return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_QUERY).with(ResultFields.FIELD, "last_date").say(statements.latest(message.userId()).map(s -> StatementMessages.LAST_DATE.formatted(StatementView.day(s.getLastDay()))).orElse(StatementMessages.LAST_NONE)));
+        if (LAST.matcher(said).matches()) return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_QUERY)
+                .with(ResultFields.FIELD, "last_date").say(statements.latest(message.userId())
+                .map(s -> StatementMessages.LAST_DATE.formatted(StatementView.day(s.getLastDay()))).orElse(StatementMessages.LAST_NONE)));
         if (DELETE_FILE.matcher(said).matches()) return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_FILE_DELETE).say(StatementMessages.FILE_DELETED));
-        if (HOW_MANY.matcher(said).matches()) return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_QUERY).with(ResultFields.FIELD, "count").say(StatementMessages.COUNT.formatted(statement == null ? 0 : statements.rows(statement).stream().filter(r -> r.getEntryId() != null).count())));
+        if (HOW_MANY.matcher(said).matches()) return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_QUERY)
+                .with(ResultFields.FIELD, "count").say(StatementMessages.COUNT.formatted(statement == null ? 0
+                : statements.rows(statement).stream().filter(r -> r.getEntryId() != null).count())));
         Matcher owner = OWNER.matcher(said);
         if (owner.matches() && statement != null && known(statement, message.original(owner, 1))) {
             String name = message.original(owner, 2);
@@ -92,15 +96,20 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
         var query = FeatureResult.of(StatementCodes.STATEMENT_QUERY);
         if (HOW_MANY_DUPLICATES.matcher(said).matches()) {
             var same = statements.rows(statement).stream().filter(r -> r.getState() == StatementRowState.DUPLICATE).toList();
-            return Optional.of(query.with(ResultFields.FIELD, "duplicates").say(StatementMessages.COUNT_DUPLICATES.formatted(same.size(), StatementView.rows(same))));
+            return Optional.of(query.with(ResultFields.FIELD, "duplicates")
+                    .say(StatementMessages.COUNT_DUPLICATES.formatted(same.size(), StatementView.rows(same))));
         }
         if (HOW_MUCH_OUT.matcher(said).matches()) {
             var out = statements.rows(statement).stream().filter(StatementRow::isOutgoing).toList();
-            return Optional.of(query.with(ResultFields.FIELD, "total_out").say(StatementMessages.TOTAL_OUT.formatted(money(sum(out, r -> true)), money(sum(out, r -> r.getState() != StatementRowState.EXCLUDED && r.getKind() == StatementRowKind.NORMAL)))));
+            return Optional.of(query.with(ResultFields.FIELD, "total_out")
+                    .say(StatementMessages.TOTAL_OUT.formatted(money(sum(out, r -> true)),
+                    money(sum(out, r -> r.getState() != StatementRowState.EXCLUDED && r.getKind() == StatementRowKind.NORMAL)))));
         }
         if (!UNKNOWN.matcher(said).matches()) return Optional.empty();
         var unknown = statements.rows(statement).stream().filter(StatementView::unknown).toList();
-        return Optional.of(query.with(ResultFields.FIELD, "unknown").say(unknown.isEmpty() ? StatementMessages.UNKNOWN_NONE : StatementMessages.UNKNOWN_ROWS.formatted(unknown.size(), StatementView.rows(unknown))));
+        return Optional.of(query.with(ResultFields.FIELD, "unknown")
+                .say(unknown.isEmpty() ? StatementMessages.UNKNOWN_NONE
+                : StatementMessages.UNKNOWN_ROWS.formatted(unknown.size(), StatementView.rows(unknown))));
     }
 
     private static long sum(List<StatementRow> rows, Predicate<StatementRow> which) {
@@ -128,7 +137,8 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
         open(message, done.waiting() > 0 ? StatementConstants.DRAFT_STEP : StatementConstants.DONE_STEP, "");
         var result = FeatureResult.of(StatementCodes.STATEMENT_COMMIT).with(ResultFields.PART, onlySure ? "confident" : null);
         if (done.entries() == 0) return result.say(StatementMessages.NOTHING_LEFT);
-        String notes = (done.skipped() == 0 ? "" : StatementMessages.COMMITTED_SKIPPED.formatted(done.skipped())) + (done.waiting() == 0 ? "" : StatementMessages.COMMITTED_LEFT.formatted(done.waiting()));
+        String notes = (done.skipped() == 0 ? "" : StatementMessages.COMMITTED_SKIPPED.formatted(done.skipped()))
+                + (done.waiting() == 0 ? "" : StatementMessages.COMMITTED_LEFT.formatted(done.waiting()));
         return result.say(StatementMessages.COMMITTED.formatted(done.entries(), money(done.spent()), money(done.received()), notes));
     }
 
@@ -136,11 +146,14 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
 
     private Optional<FeatureResult> narrow(FeatureMessage message, StatementImport draft) {
         String said = message.folded();
-        if (EXCLUDE_OWN.matcher(said).matches()) return Optional.of(exclude(FeatureResult.of(StatementCodes.STATEMENT_EXCLUDE).with(ResultFields.KIND, "own_transfer"), draft, r -> r.getKind() == StatementRowKind.OWN_TRANSFER));
+        if (EXCLUDE_OWN.matcher(said).matches()) return Optional.of(exclude(FeatureResult.of(StatementCodes.STATEMENT_EXCLUDE)
+                .with(ResultFields.KIND, "own_transfer"), draft, r -> r.getKind() == StatementRowKind.OWN_TRANSFER));
         Matcher rows = EXCLUDE_ROWS.matcher(said);
         if (rows.matches()) {
             var numbers = Arrays.stream(rows.group(1).split("\\D+")).filter(n -> !n.isEmpty()).map(Integer::valueOf).toList();
-            return Optional.of(exclude(FeatureResult.of(StatementCodes.STATEMENT_EXCLUDE).with(ResultFields.ROWS, numbers.stream().map(String::valueOf).collect(Collectors.joining(","))), draft, r -> numbers.contains(r.getRowNo())));
+            return Optional.of(exclude(FeatureResult.of(StatementCodes.STATEMENT_EXCLUDE)
+                    .with(ResultFields.ROWS, numbers.stream().map(String::valueOf).collect(Collectors.joining(","))), draft,
+                    r -> numbers.contains(r.getRowNo())));
         }
         var filter = FeatureResult.of(StatementCodes.STATEMENT_FILTER);
         if (ONLY_OUT.matcher(said).matches()) return Optional.of(exclude(filter.with(ResultFields.DIRECTION, "out"), draft, r -> !r.isOutgoing()));
@@ -174,9 +187,12 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
             var amount = MoneyWordsReader.first(message.original(manual, 2));
             if (amount.isEmpty()) return Optional.empty();
             String wanted = ChatLanguage.fold(shop);
-            int marked = statements.change(draft, r -> r.getAmount() == amount.getAsLong() && ChatLanguage.fold(r.getDescription()).contains(wanted), r -> r.setState(StatementRowState.DUPLICATE));
-            return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_MARK_DUPLICATE).with(ResultFields.MERCHANT, shop).with(ResultFields.AMOUNT, amount.getAsLong())
-                    .say(marked == 0 ? StatementMessages.MARKED_NONE.formatted(shop, money(amount.getAsLong())) : StatementMessages.MARKED.formatted(marked, shop, money(amount.getAsLong()))));
+            int marked = statements.change(draft, r -> r.getAmount() == amount.getAsLong()
+                    && ChatLanguage.fold(r.getDescription()).contains(wanted), r -> r.setState(StatementRowState.DUPLICATE));
+            return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_MARK_DUPLICATE).with(ResultFields.MERCHANT, shop)
+                    .with(ResultFields.AMOUNT, amount.getAsLong())
+                    .say(marked == 0 ? StatementMessages.MARKED_NONE.formatted(shop, money(amount.getAsLong()))
+                            : StatementMessages.MARKED.formatted(marked, shop, money(amount.getAsLong()))));
         }
         Matcher debt = DEBT.matcher(said);
         if (debt.matches()) {
@@ -186,11 +202,13 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
                 r.setKind(StatementRowKind.DEBT_PAYMENT);
                 r.setPerson(person);
             });
-            return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_ROW_SET).with(ResultFields.PERSON, person).with(ResultFields.KIND, "debt_payment").say(StatementMessages.DEBT_SET.formatted(changed, person)));
+            return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_ROW_SET).with(ResultFields.PERSON, person)
+                    .with(ResultFields.KIND, "debt_payment").say(StatementMessages.DEBT_SET.formatted(changed, person)));
         }
         if (!REFUND.matcher(said).matches()) return Optional.empty();
         long refunds = statements.rows(draft).stream().filter(r -> r.getKind() == StatementRowKind.REFUND).count();
-        return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_ROW_SET).with(ResultFields.KIND, "refund").say(StatementMessages.REFUND_SET.formatted(refunds)));
+        return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_ROW_SET).with(ResultFields.KIND, "refund")
+                .say(StatementMessages.REFUND_SET.formatted(refunds)));
     }
 
     // ------------------------------------------------------------------ xếp nhóm
@@ -200,14 +218,16 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
         if (UNDO.matcher(said).matches() && statements.latest(message.userId()).isPresent()) {
             open(message, StatementConstants.UNDO_STEP, "");
             var latest = statements.latest(message.userId()).get();
-            return Optional.of(FeatureResult.ask(StatementMessages.ASK_UNDO.formatted(statements.rows(latest).stream().filter(r -> r.getEntryId() != null).count())));
+            return Optional.of(FeatureResult.ask(StatementMessages.ASK_UNDO.formatted(statements.rows(latest).stream()
+                    .filter(r -> r.getEntryId() != null).count())));
         }
         Matcher row = ROW_CATEGORY.matcher(said);
         if (row.matches()) return Optional.of(row(message, statement, Integer.parseInt(row.group(1)), message.original(row, 2)));
         Matcher correct = CORRECT_CATEGORY.matcher(said);
         if (correct.matches() && !context.value().isEmpty()) return rule(message, statement, context.value(), message.original(correct, 1), false);
         Matcher rule = RULE.matcher(said);
-        return rule.matches() && known(statement, message.original(rule, 2)) ? rule(message, statement, message.original(rule, 2), message.original(rule, 3), rule.group(1) != null) : Optional.empty();
+        return rule.matches() && known(statement, message.original(rule, 2))
+                ? rule(message, statement, message.original(rule, 2), message.original(rule, 3), rule.group(1) != null) : Optional.empty();
     }
 
     private boolean known(StatementImport statement, String merchant) {
@@ -223,7 +243,8 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
 
     private Optional<FeatureResult> rule(FeatureMessage message, StatementImport statement, String merchant, String category, boolean permanent) {
         open(message, contexts.current(message.accountId()).map(FeatureContext::step).orElse(StatementConstants.DRAFT_STEP), merchant);
-        var result = FeatureResult.of(StatementCodes.STATEMENT_RULE).with(ResultFields.MERCHANT, merchant).with(ResultFields.CATEGORY, category).with(ResultFields.PERMANENT, permanent ? true : null);
+        var result = FeatureResult.of(StatementCodes.STATEMENT_RULE).with(ResultFields.MERCHANT, merchant)
+                .with(ResultFields.CATEGORY, category).with(ResultFields.PERMANENT, permanent ? true : null);
         if (TRANSFER_WORDS.matcher(ChatLanguage.fold(category)).matches()) {
             String wanted = ChatLanguage.fold(merchant);
             int moved = statements.change(statement, r -> r.ready() && ChatLanguage.fold(r.getDescription()).contains(wanted), r -> {
@@ -233,11 +254,13 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
             return Optional.of(result.say(StatementMessages.RULE.formatted(merchant, StatementMessages.OWN, moved, "")));
         }
         var group = group(category);
-        if (group.isEmpty()) return Optional.of(FeatureResult.ask(StatementMessages.CATEGORY_UNKNOWN.formatted(category, String.join(", ", ExpenseCategory.GROUPS))));
+        if (group.isEmpty()) return Optional.of(FeatureResult.ask(StatementMessages.CATEGORY_UNKNOWN.formatted(category,
+                String.join(", ", ExpenseCategory.GROUPS))));
         int changed = statements.categorize(statement, message.userId(), merchant, group.get());
         if (permanent) statements.remember(message.userId(), merchant, group.get());
         boolean written = statement.getCommittedAt() != null;
-        return Optional.of(result.say(StatementMessages.RULE.formatted(merchant, group.get(), changed, (permanent ? StatementMessages.RULE_KEPT : "") + (written ? StatementMessages.RULE_SPENDING : ""))));
+        return Optional.of(result.say(StatementMessages.RULE.formatted(merchant, group.get(), changed,
+                (permanent ? StatementMessages.RULE_KEPT : "") + (written ? StatementMessages.RULE_SPENDING : ""))));
     }
 
     private FeatureResult row(FeatureMessage message, StatementImport statement, int number, String category) {
@@ -262,6 +285,7 @@ public class StatementReviewDialogueImpl implements StatementReviewDialogue {
         open(message, StatementConstants.DONE_STEP, "");
         var latest = statements.latest(message.userId());
         if (!yes || latest.isEmpty()) return Optional.of(FeatureResult.of(StatementCodes.NONE).say(StatementMessages.KEPT));
-        return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_UNDO).say(StatementMessages.UNDONE.formatted(statements.undo(message.userId(), latest.get()))));
+        return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_UNDO)
+                .say(StatementMessages.UNDONE.formatted(statements.undo(message.userId(), latest.get()))));
     }
 }

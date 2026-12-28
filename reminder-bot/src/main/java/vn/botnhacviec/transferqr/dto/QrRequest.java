@@ -43,11 +43,13 @@ public record QrRequest(long amount, String note, String person, boolean debt, b
 
     /** Một dòng để nhớ trong ngữ cảnh. */
     public String encode() {
-        return String.join(SEPARATOR, List.of(Long.toString(amount), note, person, Boolean.toString(debt), Boolean.toString(polite), bank == null ? "" : bank.name()));
+        return String.join(SEPARATOR, List.of(Long.toString(amount), note, person, Boolean.toString(debt), Boolean.toString(polite),
+                bank == null ? "" : bank.name()));
     }
 
     public static QrRequest decode(String text) {
         var p = new ArrayList<>(List.of(text.split(SEPARATOR, -1)));
-        return new QrRequest(Long.parseLong(p.get(0)), p.get(1), p.get(2), Boolean.parseBoolean(p.get(3)), Boolean.parseBoolean(p.get(4)), p.get(5).isEmpty() ? null : Bank.valueOf(p.get(5)));
+        return new QrRequest(Long.parseLong(p.get(0)), p.get(1), p.get(2), Boolean.parseBoolean(p.get(3)), Boolean.parseBoolean(p.get(4)),
+                p.get(5).isEmpty() ? null : Bank.valueOf(p.get(5)));
     }
 }

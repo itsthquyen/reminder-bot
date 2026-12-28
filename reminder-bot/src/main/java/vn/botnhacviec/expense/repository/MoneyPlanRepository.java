@@ -28,7 +28,8 @@ public interface MoneyPlanRepository {
 
     int updateDebtEventBillIdKindByUserIdAndDebtId(long bill, long uid, long id);
 
-    int insertSpendingEntry(long uid, Long tripId, Long walletId, Long bill, LocalDate spentOn, String labelEnc, boolean isIncome, long amount, Object categoryOverride);
+    int insertSpendingEntry(long uid, Long tripId, Long walletId, Long bill, LocalDate spentOn, String labelEnc, boolean isIncome,
+            long amount, Object categoryOverride);
 
     List<String> findWalletTransferByUserId(long uid);
 

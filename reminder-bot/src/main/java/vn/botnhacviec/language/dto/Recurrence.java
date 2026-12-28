@@ -48,7 +48,8 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
             throw new IllegalArgumentException("Ngày trong tháng không hợp lệ: " + monthDay);
         }
         // LUNAR: monthDay là ngày âm, intervalMinutes là tháng âm (0 = mọi tháng)
-        if (freq == Freq.LUNAR && ((monthDay < 1 || monthDay > 30) && (monthDay != NEW_AND_FULL_MOON || intervalMinutes != 0) || intervalMinutes < 0 || intervalMinutes > 12))
+        if (freq == Freq.LUNAR && ((monthDay < 1 || monthDay > 30) && (monthDay != NEW_AND_FULL_MOON || intervalMinutes != 0)
+                || intervalMinutes < 0 || intervalMinutes > 12))
             throw new IllegalArgumentException("Ngày âm lịch không hợp lệ");
         if (freq == Freq.INTERVAL && (anchor == null || intervalMinutes <= 0)
                 || freq == Freq.YEARLY && anchor == null) throw new IllegalArgumentException("Thiếu mốc lặp");
@@ -203,7 +204,9 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
             }
             case MONTHLY -> (monthDay == 31 ? "ngày cuối tháng " : "ngày " + monthDay + " hằng tháng ") + t;
             case LUNAR -> (monthDay == NEW_AND_FULL_MOON ? "mùng 1 và rằm" : monthDay == 15 ? "rằm" : (monthDay <= 10 ? "mùng " : "ngày ") + monthDay)
-                    + (intervalMinutes == 0 ? " âm lịch hằng tháng " : " tháng " + (intervalMinutes == 1 ? "Giêng" : intervalMinutes == 12 ? "Chạp" : intervalMinutes) + " âm lịch hằng năm ") + t;
+                    + (intervalMinutes == 0 ? " âm lịch hằng tháng "
+                            : " tháng " + (intervalMinutes == 1 ? "Giêng" : intervalMinutes == 12 ? "Chạp" : intervalMinutes)
+                            + " âm lịch hằng năm ") + t;
             case YEARLY -> "ngày " + anchor.format(DateTimeFormatter.ofPattern("dd/MM")) + " hằng năm " + t;
             case INTERVAL -> {
                 if (intervalMinutes % TimeUnits.MINUTES_PER_WEEK == 0) yield "mỗi " + intervalMinutes/TimeUnits.MINUTES_PER_WEEK + " tuần " + t;

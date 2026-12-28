@@ -28,7 +28,8 @@ public class AssistantOutputServiceImpl implements AssistantOutputService {
     private final AccountGuardService guard;
     private final NoteService notes;
 
-    public AssistantOutputServiceImpl(ConversationMemoryService conversationMemoryService, ShownItemMemoryService shownItemMemoryService, AccountGuardService guard,
+    public AssistantOutputServiceImpl(ConversationMemoryService conversationMemoryService, ShownItemMemoryService shownItemMemoryService,
+            AccountGuardService guard,
                                       NoteService notes) {
         this.conversationMemoryService = conversationMemoryService;
         this.shownItemMemoryService = shownItemMemoryService;

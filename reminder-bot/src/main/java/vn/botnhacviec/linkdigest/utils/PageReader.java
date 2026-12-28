@@ -38,7 +38,8 @@ public final class PageReader {
     }
 
     public static PageContent plain(String url, String title, String text) {
-        return new PageContent(url, title, "", "", "", List.of(text.split("\\R+")).stream().map(String::strip).filter(p -> p.length() >= MIN_PARAGRAPH).limit(LinkConstants.MAX_PARAGRAPHS).toList());
+        return new PageContent(url, title, "", "", "", List.of(text.split("\\R+")).stream().map(String::strip)
+                .filter(p -> p.length() >= MIN_PARAGRAPH).limit(LinkConstants.MAX_PARAGRAPHS).toList());
     }
 
     private static String text(String html) {

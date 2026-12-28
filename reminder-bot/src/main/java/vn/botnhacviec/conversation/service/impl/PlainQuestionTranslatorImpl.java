@@ -40,7 +40,8 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
     private final ClockAnswerService clocks;
     private final ExpenseEntryService book;
 
-    public PlainQuestionTranslatorImpl(DebtLedgerService debts, ChoicePromptService choices, VietnameseTimeParser parser, TimeProvider time, ConversationMemoryService memory,
+    public PlainQuestionTranslatorImpl(DebtLedgerService debts, ChoicePromptService choices, VietnameseTimeParser parser,
+            TimeProvider time, ConversationMemoryService memory,
                                        ReminderService reminders, ItemDeletionService deletions, ClockAnswerService clocks, ExpenseEntryService book) {
         this.debts = debts;
         this.choices = choices;
@@ -77,12 +78,14 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         turn.message = FeatureMessage.of(turn.context, turn.text, time.nowIn(turn.context.user().zone()));
         turn.said = turn.message.folded();
         // “k” có thể là nghìn đồng nên chỉ bỏ từ đệm, không mở viết tắt
-        if (SHORT_ANSWER.matcher(turn.said).matches() && ChatLanguage.fold(turn.text).contains(turn.said)) return Decision.of(PhraseStep.as(turn.message.text()));
+        if (SHORT_ANSWER.matcher(turn.said).matches()
+                && ChatLanguage.fold(turn.text).contains(turn.said)) return Decision.of(PhraseStep.as(turn.message.text()));
         if (SPLIT_SALARY.matcher(turn.said).matches()) return Decision.of(PhraseStep.say(PlainQuestionMessages.SPLIT_SALARY));
         if (GIFT_ASK.matcher(turn.said).matches()) return Decision.of(PhraseStep.as(PlainQuestionMessages.GIFTS_COMMAND));
         if (WALLET_LEFT.matcher(turn.said).matches()) return Decision.of(PhraseStep.as(PlainQuestionMessages.WALLETS_COMMAND));
         var cost = COST_ME.matcher(turn.said);
-        if (cost.matches()) return Decision.of(PhraseStep.as(PlainQuestionMessages.SPENT_COMMAND.formatted(turn.message.original(cost, 1), turn.message.original(cost, 2))));
+        if (cost.matches()) return Decision.of(PhraseStep.as(PlainQuestionMessages.SPENT_COMMAND.formatted(turn.message.original(cost, 1),
+                turn.message.original(cost, 2))));
         var dayOff = CANCEL_DAY.matcher(turn.said);
         if (dayOff.matches()) return Decision.of(cancel(turn.context, turn.message, turn.message.original(dayOff, 1)));
         return Decision.next();
@@ -96,12 +99,15 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         }
         var rename = RENAME_LAST.matcher(turn.said);
         var latest = rename.matches() ? book.latest(turn.context.user().getId(), 1) : List.<EntryView>of();
-        if (!latest.isEmpty()) return Decision.of(PhraseStep.as(PlainQuestionMessages.RENAME_COMMAND.formatted(latest.getFirst().id(), turn.message.original(rename, 1))));
+        if (!latest.isEmpty()) return Decision.of(PhraseStep.as(PlainQuestionMessages.RENAME_COMMAND.formatted(latest.getFirst().id(),
+                turn.message.original(rename, 1))));
         var clock = clocks.answer(turn.message);
         if (clock.isPresent()) return Decision.of(PhraseStep.say(clock.get()));
-        if (WEATHER_TALK.matcher(turn.said).matches() && WEATHER_QUESTION.matcher(turn.said).matches() && !NAMES_A_PLACE.matcher(turn.said).matches() && !ALARM_WORD.matcher(turn.said).matches()) {
+        if (WEATHER_TALK.matcher(turn.said).matches() && WEATHER_QUESTION.matcher(turn.said).matches()
+                && !NAMES_A_PLACE.matcher(turn.said).matches() && !ALARM_WORD.matcher(turn.said).matches()) {
             var when = WEATHER_WHEN.matcher(turn.said);
-            return Decision.of(PhraseStep.as(PlainQuestionMessages.WEATHER_COMMAND.formatted(when.find() ? turn.message.text().substring(when.start(), when.end()) : "").strip()));
+            return Decision.of(PhraseStep.as(PlainQuestionMessages.WEATHER_COMMAND.formatted(when.find()
+                    ? turn.message.text().substring(when.start(), when.end()) : "").strip()));
         }
         return Decision.next();
     }
@@ -115,10 +121,12 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         }
         if (ANY_EVENTS.matcher(turn.said).matches()) {
             var when = ALARM_WHEN.matcher(turn.said);
-            return Decision.of(PhraseStep.as(PlainQuestionMessages.AGENDA_COMMAND.formatted(when.find() ? " " + turn.message.text().substring(when.start(), when.end()) : "")));
+            return Decision.of(PhraseStep.as(PlainQuestionMessages.AGENDA_COMMAND.formatted(when.find()
+                    ? " " + turn.message.text().substring(when.start(), when.end()) : "")));
         }
         var owes = OWES_HOW_MUCH.matcher(turn.said);
-        if (owes.matches() && !NOT_A_PERSON.matcher(turn.said).matches() && debts.all(turn.context.user().getId()).stream().noneMatch(d -> named(d, owes.group(1))))
+        if (owes.matches() && !NOT_A_PERSON.matcher(turn.said).matches()
+                && debts.all(turn.context.user().getId()).stream().noneMatch(d -> named(d, owes.group(1))))
             return Decision.of(PhraseStep.say(PlainQuestionMessages.NO_DEBT_WITH.formatted(turn.message.original(owes, 1))));
         return Decision.next();
     }
@@ -127,7 +135,9 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
     private Decision<PhraseStep> deadlines(PlainQuestion turn) {
         var deadline = DEADLINE.matcher(turn.said);
         if (deadline.matches() && !turn.message.question()) {
-            var parsed = parser.parse(turn.message.original(deadline, 3) + " " + (deadline.group(1) == null ? "" : turn.message.original(deadline, 1) + " ") + turn.message.original(deadline, 2), turn.message.now());
+            var parsed = parser.parse(turn.message.original(deadline, 3) + " "
+                    + (deadline.group(1) == null ? "" : turn.message.original(deadline, 1) + " ") + turn.message.original(deadline, 2),
+                    turn.message.now());
             if (parsed.ok()) return Decision.of(new PhraseStep(null, choices.propose(turn.context, turn.message.text(), parsed)));
         }
         var expires = EXPIRES.matcher(turn.said);
@@ -136,7 +146,8 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
             if (parsed.ok()) return Decision.of(new PhraseStep(null, choices.propose(turn.context, turn.message.text(), parsed)));
         }
         // “còn bn ngày nữa tới tết”: chỉ mở viết tắt cho câu hỏi ngắn, không động vào nội dung cần lưu nguyên văn
-        boolean shortQuestion = turn.text.length() <= MAX_EXPANDED_LENGTH && !turn.text.contains(":") && turn.said.contains(ConversationWords.BAO_NHIEU) && !ChatLanguage.fold(turn.text).contains(ConversationWords.BAO_NHIEU);
+        boolean shortQuestion = turn.text.length() <= MAX_EXPANDED_LENGTH && !turn.text.contains(":")
+                && turn.said.contains(ConversationWords.BAO_NHIEU) && !ChatLanguage.fold(turn.text).contains(ConversationWords.BAO_NHIEU);
         return Decision.of(shortQuestion ? PhraseStep.as(turn.message.text()) : PhraseStep.NONE);
     }
 
@@ -151,7 +162,8 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
             memory.waitForTime(context.account().getId(), PlainQuestionMessages.ALARM);
             return PhraseStep.say(PlainQuestionMessages.ASK_ALARM_TIME);
         }
-        return ALARM_QUERY.matcher(said).matches() ? PhraseStep.as(PlainQuestionMessages.AGENDA_COMMAND.formatted(day.isEmpty() ? "" : " " + day)) : PhraseStep.NONE;
+        return ALARM_QUERY.matcher(said).matches() ? PhraseStep.as(PlainQuestionMessages.AGENDA_COMMAND.formatted(day.isEmpty() ? ""
+                : " " + day)) : PhraseStep.NONE;
     }
 
     /** Hỏi lại trước khi hủy. Có nói ngày thì chỉ hủy lịch của ngày đó. */
@@ -163,7 +175,8 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
         var numbers = new ArrayList<Integer>();
         for (int i = 0; i < list.size(); i++) {
             var at = LocalDate.ofInstant(list.get(i).getEventAt(), context.user().zone());
-            if (date == null || at.equals(date.toLocalDate()) || day.contains(PlainQuestionMessages.WEEKEND) && at.equals(date.toLocalDate().plusDays(1))) numbers.add(i + 1);
+            if (date == null || at.equals(date.toLocalDate()) || day.contains(PlainQuestionMessages.WEEKEND)
+                    && at.equals(date.toLocalDate().plusDays(1))) numbers.add(i + 1);
         }
         if (numbers.isEmpty()) return PhraseStep.say(PlainQuestionMessages.NO_REMINDER_ON.formatted(day));
         return new PhraseStep(null, deletions.askReminders(context.user(), context.account().getId(), numbers));

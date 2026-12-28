@@ -15,10 +15,17 @@ import java.util.stream.Collectors;
 @Repository
 public class PersonalTableRepositoryImpl implements PersonalTableRepository {
 
-    private static final String IN_MY_LISTS = " l.household_id in (select household_id from household_member where user_id=?) or l.workspace_id in (select workspace_id from workspace_member where user_id=?)";
-    private static final String SHARED_ITEMS = "select i.id,i.added_by_enc,i.assignee_enc,i.checked_enc,i.removed_enc from shared_item i join shared_list l on l.id=i.list_id where" + IN_MY_LISTS;
-    private static final String HOUSEHOLD_ENTRIES = "select id,author_enc,payer_enc from household_entry where household_id in (select household_id from household_member where user_id=?) or created_by=?";
-    private static final String FUND_LOGS = "select g.id,g.text_enc from team_fund_log g join team_fund f on f.id=g.fund_id where f.workspace_id in (select workspace_id from workspace_member where user_id=?)";
+    private static final String IN_MY_LISTS =
+            " l.household_id in (select household_id from household_member where user_id=?) or l.workspace_id in (select workspace_id "
+            + "from workspace_member where user_id=?)";
+    private static final String SHARED_ITEMS =
+            "select i.id,i.added_by_enc,i.assignee_enc,i.checked_enc,i.removed_enc from shared_item i join shared_list l on l.id=i.list_id where" + IN_MY_LISTS;
+    private static final String HOUSEHOLD_ENTRIES =
+            "select id,author_enc,payer_enc from household_entry where household_id in (select household_id from household_member where "
+            + "user_id=?) or created_by=?";
+    private static final String FUND_LOGS =
+            "select g.id,g.text_enc from team_fund_log g join team_fund f on f.id=g.fund_id where f.workspace_id in (select workspace_id "
+            + "from workspace_member where user_id=?)";
     private static final String FUND_MEMBERS = "select id,name_enc from team_fund_member where user_id=?";
     private static final String HOUSEHOLDS_OWNED = "select id from household where owner_id=?";
     private static final String HOUSEHOLD_MEMBERS = "select user_id from household_member where household_id=? order by id";
@@ -26,16 +33,26 @@ public class PersonalTableRepositoryImpl implements PersonalTableRepository {
     private static final String HOUSEHOLD_OWNER_ROLE = "update household_member set role='OWNER' where household_id=? and user_id=?";
     private static final String DELETE_HOUSEHOLD = "delete from household where id=?";
     private static final String LEAVE_HOUSEHOLDS = "delete from household_member where user_id=?";
-    private static final String CLOSE_INVITES = "update household_invite set closed=true where household_id in (select household_id from household_member where user_id=?)";
-    private static final String HAND_OVER_FUNDS = "update team_fund set treasurer_id=(select min(m.user_id) from workspace_member m where m.workspace_id=team_fund.workspace_id and m.user_id<>?) where treasurer_id=? "
+    private static final String CLOSE_INVITES =
+            "update household_invite set closed=true where household_id in (select household_id from household_member where user_id=?)";
+    private static final String HAND_OVER_FUNDS =
+            "update team_fund set treasurer_id=(select min(m.user_id) from workspace_member m where "
+            + "m.workspace_id=team_fund.workspace_id and m.user_id<>?) where treasurer_id=? "
             + "and exists (select 1 from workspace_member m where m.workspace_id=team_fund.workspace_id and m.user_id<>?)";
-    private static final String HAND_OVER_LISTS = "update shopping_list set user_id=(select min(m.user_id) from workspace_member m where m.workspace_id=shopping_list.workspace_id and m.user_id<>?) where user_id=? "
+    private static final String HAND_OVER_LISTS =
+            "update shopping_list set user_id=(select min(m.user_id) from workspace_member m where "
+            + "m.workspace_id=shopping_list.workspace_id and m.user_id<>?) where user_id=? "
             + "and exists (select 1 from workspace_member m where m.workspace_id=shopping_list.workspace_id and m.user_id<>?)";
     private static final String DETACH_FUND_MEMBER = "update team_fund_member set user_id=null where user_id=?";
-    private static final String KEEP_OWNER_ROLE = "update household_member set role='OWNER' where user_id=? and household_id in (select household_id from household_member where user_id=? and role='OWNER')";
-    private static final String DROP_DOUBLE_MEMBER = "delete from household_member where user_id=? and household_id in (select household_id from household_member where user_id=?)";
-    private static final String DROP_DOUBLE_VOTE = "delete from team_poll_vote where user_id=? and poll_id in (select poll_id from team_poll_vote where user_id=?)";
-    private static final String DROP_DOUBLE_FUND_MEMBER = "update team_fund_member set user_id=null where user_id=? and fund_id in (select fund_id from team_fund_member where user_id=?)";
+    private static final String KEEP_OWNER_ROLE =
+            "update household_member set role='OWNER' where user_id=? and household_id in (select household_id from household_member "
+            + "where user_id=? and role='OWNER')";
+    private static final String DROP_DOUBLE_MEMBER =
+            "delete from household_member where user_id=? and household_id in (select household_id from household_member where user_id=?)";
+    private static final String DROP_DOUBLE_VOTE =
+            "delete from team_poll_vote where user_id=? and poll_id in (select poll_id from team_poll_vote where user_id=?)";
+    private static final String DROP_DOUBLE_FUND_MEMBER =
+            "update team_fund_member set user_id=null where user_id=? and fund_id in (select fund_id from team_fund_member where user_id=?)";
 
     private final JdbcTemplate db;
 
@@ -52,7 +69,8 @@ public class PersonalTableRepositoryImpl implements PersonalTableRepository {
     public void move(PersonalTables.Owned table, long from, long to) {
         if (!table.many() || !table.keys().isEmpty()) {
             String same = table.keys().stream().map(k -> " and o." + k + "=" + table.table() + "." + k).collect(Collectors.joining());
-            db.update("delete from " + table.table() + " where user_id=? and exists (select 1 from " + table.table() + " o where o.user_id=?" + same + ")", from, to);
+            db.update("delete from " + table.table() + " where user_id=? and exists (select 1 from " + table.table()
+                    + " o where o.user_id=?" + same + ")", from, to);
         }
         db.update("update " + table.table() + " set user_id=? where user_id=?", to, from);
     }

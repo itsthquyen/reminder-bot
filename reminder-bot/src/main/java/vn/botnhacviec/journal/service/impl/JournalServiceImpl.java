@@ -41,14 +41,16 @@ public class JournalServiceImpl implements JournalService {
     private final TimeProvider time;
     private final List<String> prompts;
 
-    public JournalServiceImpl(JournalEntryRepository entries, JournalSettingRepository settings, UserNotificationService notifications, AppUserRepository users, TimeProvider time) {
+    public JournalServiceImpl(JournalEntryRepository entries, JournalSettingRepository settings, UserNotificationService notifications,
+            AppUserRepository users, TimeProvider time) {
         this.entries = entries;
         this.settings = settings;
         this.notifications = notifications;
         this.users = users;
         this.time = time;
         try {
-            prompts = new ClassPathResource(JournalConstants.PROMPTS).getContentAsString(StandardCharsets.UTF_8).lines().map(String::strip).filter(l -> !l.isEmpty()).toList();
+            prompts = new ClassPathResource(JournalConstants.PROMPTS).getContentAsString(StandardCharsets.UTF_8).lines().map(String::strip)
+                    .filter(l -> !l.isEmpty()).toList();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -156,7 +158,8 @@ public class JournalServiceImpl implements JournalService {
             LocalDate today = now.toLocalDate();
             LocalDateTime due = today.atTime(setting.getAskAt());
             boolean weekend = now.getDayOfWeek().getValue() > DayOfWeek.FRIDAY.getValue();
-            if (today.equals(setting.getAskedOn()) || setting.isWeekendOnly() && !weekend || now.isBefore(due) || now.isAfter(due.plusMinutes(JournalConstants.ASK_WINDOW_MINUTES))) continue;
+            if (today.equals(setting.getAskedOn()) || setting.isWeekendOnly() && !weekend || now.isBefore(due)
+                    || now.isAfter(due.plusMinutes(JournalConstants.ASK_WINDOW_MINUTES))) continue;
             if (ask(setting, today)) sent++;
         }
         return sent;
@@ -181,6 +184,7 @@ public class JournalServiceImpl implements JournalService {
                 s.setSkipped(s.getSkipped() + 1);
             }
         });
-        return !wrote && notifications.send(userId, OutgoingMessage.of(JournalMessages.ASK.formatted(nextPrompt(userId))), FeatureKind.JOURNAL, JournalConstants.ASKED_STEP, today.toString());
+        return !wrote && notifications.send(userId, OutgoingMessage.of(JournalMessages.ASK.formatted(nextPrompt(userId))),
+                FeatureKind.JOURNAL, JournalConstants.ASKED_STEP, today.toString());
     }
 }

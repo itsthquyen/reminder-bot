@@ -35,8 +35,10 @@ public class BudgetFocusServiceImpl implements BudgetFocusService {
             if (talking.isEmpty()) contexts.open(message.accountId(), FeatureKind.MONEY_REPORT, InsightConstants.LIMIT_STEP, focus);
             return focus;
         }
-        if (talking.isPresent() && talking.get().kind() == FeatureKind.MONEY_REPORT && talking.get().at(InsightConstants.LIMIT_STEP)) return talking.get().value();
+        if (talking.isPresent() && talking.get().kind() == FeatureKind.MONEY_REPORT
+                && talking.get().at(InsightConstants.LIMIT_STEP)) return talking.get().value();
         if (talking.isPresent() && talking.get().kind() == FeatureKind.DAILY_ALLOWANCE) return BudgetPatterns.ALL;
-        return alerts.findLastWarned(message.userId(), message.today().withDayOfMonth(1), time.now().getEpochSecond() - InsightConstants.WARNED_SECONDS).orElse(null);
+        return alerts.findLastWarned(message.userId(), message.today().withDayOfMonth(1), time.now()
+                .getEpochSecond() - InsightConstants.WARNED_SECONDS).orElse(null);
     }
 }

@@ -30,7 +30,8 @@ public class QrPresenterImpl implements QrPresenter {
     @Override
     public FeatureResult show(FeatureMessage message, QrRequest request, String action) {
         contexts.open(message.accountId(), FeatureKind.TRANSFER_QR, TransferQrConstants.QR_STEP, request.encode());
-        var result = FeatureResult.of(action).with(ResultFields.AMOUNT, request.amount() == 0 ? "none" : request.amount()).with(ResultFields.NOTE, request.note().isEmpty() ? null : request.note())
+        var result = FeatureResult.of(action).with(ResultFields.AMOUNT, request.amount() == 0 ? "none" : request.amount())
+                .with(ResultFields.NOTE, request.note().isEmpty() ? null : request.note())
                 .with(ResultFields.PERSON, request.person().isEmpty() ? null : request.person());
         var profile = codes.profile(message.userId()).filter(p -> request.bank() == null || p.getBankBin().equals(request.bank().bin()));
         if (profile.isEmpty()) return result.say(TransferQrMessages.DRAFT.formatted(amount(request), note(request)) + "\n"
@@ -48,8 +49,11 @@ public class QrPresenterImpl implements QrPresenter {
 
     private static String caption(BankProfile profile, QrRequest request) {
         String bank = Bank.ofBin(profile.getBankBin()).map(Bank::label).orElse(profile.getBankBin());
-        String text = TransferQrMessages.CAPTION.formatted(amount(request) + (request.person().isEmpty() ? "" : TransferQrMessages.CAPTION_FROM.formatted(request.person())), note(request),
-                bank, profile.getAccount(), profile.getHolder() == null ? "" : TransferQrMessages.NAME_PART.formatted(profile.getHolder())) + TransferQrMessages.CAPTION_CHECK;
-        return !request.polite() ? text : text + TransferQrMessages.POLITE.formatted(request.person().isEmpty() ? TransferQrMessages.POLITE_YOU : request.person(), amount(request));
+        String text = TransferQrMessages.CAPTION.formatted(amount(request)
+                + (request.person().isEmpty() ? "" : TransferQrMessages.CAPTION_FROM.formatted(request.person())), note(request),
+                bank, profile.getAccount(), profile.getHolder() == null ? "" : TransferQrMessages.NAME_PART.formatted(profile.getHolder()))
+                        + TransferQrMessages.CAPTION_CHECK;
+        return !request.polite() ? text : text + TransferQrMessages.POLITE.formatted(request.person().isEmpty()
+                ? TransferQrMessages.POLITE_YOU : request.person(), amount(request));
     }
 }

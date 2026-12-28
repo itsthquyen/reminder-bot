@@ -47,17 +47,20 @@ public class ContextGuesserServiceImpl implements ContextGuesserService {
 
     /** Không có phiên tập trung thì không thể dừng phiên. */
     private boolean possible(String act, Collection<String> state) {
-        return act.equals(PhraseGuessConstants.OTHER) || act.equals(ContextAct.NOTHING) || state.stream().anyMatch(s -> allowed.getOrDefault(s, Set.of()).contains(act));
+        return act.equals(PhraseGuessConstants.OTHER) || act.equals(ContextAct.NOTHING)
+                || state.stream().anyMatch(s -> allowed.getOrDefault(s, Set.of()).contains(act));
     }
 
     @Override
     public Optional<ContextGuess> guess(String text, Collection<String> state, String topic) {
-        if (acts == null || state.isEmpty() || text.isBlank() || text.length() > PhraseGuessConstants.MAX_TEXT || text.startsWith("/") || ChatLanguage.sensitive(text)) return Optional.empty();
+        if (acts == null || state.isEmpty() || text.isBlank() || text.length() > PhraseGuessConstants.MAX_TEXT || text.startsWith("/")
+                || ChatLanguage.sensitive(text)) return Optional.empty();
         var top = acts.rank(TextFeatures.inContext(acts, text, state)).stream().filter(g -> possible(g.key(), state)).findFirst().orElseThrow();
         if (top.key().equals(ContextAct.NOTHING)) return Optional.of(new ContextGuess(top.key(), top.sure(), null, true));
         if (top.key().equals(ContextAct.REMIND_MOVE.key()) && PhraseGuessPatterns.PAST_DAY.matcher(text).find()) return Optional.empty();
         // “Không phải ngăn kéo, để ở balo”: chi tiết đúng nằm sau vế phủ định
         String meant = PhraseGuessPatterns.NOT_THAT_ONE.matcher(text).replaceFirst("$1");
-        return ContextAct.of(top.key()).flatMap(act -> ContextWriter.write(act, meant, spans.spans(meant, act.key()), topic).map(w -> new ContextGuess(act.key(), top.sure(), w.command(), act.gentle() && !w.pointed())));
+        return ContextAct.of(top.key()).flatMap(act -> ContextWriter.write(act, meant, spans.spans(meant, act.key()), topic)
+                .map(w -> new ContextGuess(act.key(), top.sure(), w.command(), act.gentle() && !w.pointed())));
     }
 }

@@ -42,7 +42,8 @@ public class FeatureGuesserServiceImpl implements FeatureGuesserService {
     }
 
     private static boolean unreadable(String text) {
-        return text.isBlank() || text.length() > MAX_TEXT || text.startsWith("/") || ChatLanguage.sensitive(text) || PhraseGuessPatterns.MAKE_BELIEVE.matcher(ChatLanguage.fold(text)).matches();
+        return text.isBlank() || text.length() > MAX_TEXT || text.startsWith("/") || ChatLanguage.sensitive(text)
+                || PhraseGuessPatterns.MAKE_BELIEVE.matcher(ChatLanguage.fold(text)).matches();
     }
 
     @Override
@@ -55,7 +56,9 @@ public class FeatureGuesserServiceImpl implements FeatureGuesserService {
         if (top.key().equals(OTHER) || top.sure() < (lastChance ? WORTH_SHOWING : IN_FEATURE)) return Optional.empty();
         var options = options(feature, text, ranked);
         if (options.isEmpty()) return Optional.empty();
-        if (top.sure() >= SURE && options.getFirst().intent().equals(top.key()) && PhraseGuessPatterns.VIEW_ACTION.matcher(top.key()).matches()) return Optional.of(GuessAnswer.run(options.getFirst().command()));
+        if (top.sure() >= SURE && options.getFirst().intent().equals(top.key())
+                && PhraseGuessPatterns.VIEW_ACTION.matcher(top.key())
+                .matches()) return Optional.of(GuessAnswer.run(options.getFirst().command()));
         String question = options.size() == 1 ? PhraseGuessMessages.ASK_ONE.formatted(options.getFirst().command()) : PhraseGuessMessages.ASK_MANY;
         options.add(new Option(PhraseGuessMessages.NONE_OF_THESE, PhraseGuessMessages.STOP));
         return Optional.of(GuessAnswer.ask(question, options));
@@ -74,6 +77,7 @@ public class FeatureGuesserServiceImpl implements FeatureGuesserService {
 
     private void add(List<Option> found, String feature, String action, String text, int limit) {
         for (String command : commands.closest(feature, action, text, spans.spans(text, feature + "." + action), limit))
-            if (found.size() < MAX_OPTIONS && !ChatLanguage.fold(command).equals(ChatLanguage.fold(text)) && found.stream().noneMatch(o -> o.command().equals(command))) found.add(new Option(command, command, action));
+            if (found.size() < MAX_OPTIONS && !ChatLanguage.fold(command).equals(ChatLanguage.fold(text))
+                    && found.stream().noneMatch(o -> o.command().equals(command))) found.add(new Option(command, command, action));
     }
 }

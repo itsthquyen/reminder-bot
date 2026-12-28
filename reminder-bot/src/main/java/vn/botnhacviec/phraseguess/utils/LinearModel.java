@@ -84,7 +84,8 @@ public final class LinearModel {
     /** Mọi nhãn, chắc nhất đứng đầu. */
     public List<IntentGuess> rank(Collection<Integer> buckets) {
         double[] score = probabilities(buckets);
-        return IntStream.range(0, score.length).mapToObj(k -> new IntentGuess(labels.get(k), score[k])).sorted(Comparator.comparingDouble(IntentGuess::sure).reversed()).toList();
+        return IntStream.range(0, score.length).mapToObj(k -> new IntentGuess(labels.get(k), score[k]))
+                .sorted(Comparator.comparingDouble(IntentGuess::sure).reversed()).toList();
     }
 
     private double[] probabilities(Collection<Integer> buckets) {

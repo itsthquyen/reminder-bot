@@ -64,6 +64,8 @@ public class EntryConfirmServiceImpl implements EntryConfirmService {
         var labels=repository.findSpendingEntryByUserIdAndId(uid, state.entry);
         if(labels.isEmpty()) return ExpenseTurnServiceImpl.reply(ExpenseConversationMessages.KHOAN_VUA_XEM_DA_BI);
         var row=labels.getFirst();
-        return ExpenseTurnServiceImpl.reply(ExpenseConversationMessages.CO_THE_NHAN_SUA_THANH.formatted(state.entry, crypto.decryptText((String)row.get("label_enc")), ((boolean)row.get("is_income")?"+":"−"), money(((Number)row.get("amount")).longValue())));
+        return ExpenseTurnServiceImpl.reply(ExpenseConversationMessages.CO_THE_NHAN_SUA_THANH.formatted(state.entry,
+                crypto.decryptText((String)row.get("label_enc")), ((boolean)row.get("is_income")?"+":"−"),
+                money(((Number)row.get("amount")).longValue())));
     }
 }

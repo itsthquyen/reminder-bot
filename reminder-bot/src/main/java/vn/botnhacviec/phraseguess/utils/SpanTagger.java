@@ -69,10 +69,14 @@ public final class SpanTagger {
         String a = shape(list, i - 2), b = shape(list, i - 1), c = shape(list, i), d = shape(list, i + 1), e = shape(list, i + 2);
         String cut = (i > 0 && list.get(i - 1).stop() ? "P" : "") + (list.get(i).stop() ? "N" : ""), capital = capital(list, i);
         var out = new LinkedHashSet<Integer>();
-        for (String feature : List.of("capital " + capital + capital(list, i + 1), "capital-1 " + capital + " " + b, "capital before " + capital + " " + before, "capital intent " + capital + " " + intent,
-                "0 " + c, "0w " + list.get(i).word().toLowerCase(Locale.ROOT), "-1 " + b, "-2 " + a, "1 " + d, "2 " + e, "-10 " + b + " " + c, "01 " + c + " " + d, "-11 " + b + " " + d, "-2-1 " + a + " " + b, "12 " + d + " " + e,
-                "cut " + cut, "cut before " + cut + " " + before, "intent " + intent, "intent-1 " + intent + " " + b, "intent0 " + intent + " " + c, "intent1 " + intent + " " + d,
-                "before " + before, "before0 " + before + " " + c, "before-1 " + before + " " + b, "beforei " + before + " " + intent)) out.add(model.bucket(feature));
+        for (String feature : List.of("capital " + capital + capital(list, i + 1), "capital-1 " + capital + " " + b, "capital before "
+                + capital + " " + before, "capital intent " + capital + " " + intent,
+                "0 " + c, "0w " + list.get(i).word().toLowerCase(Locale.ROOT), "-1 " + b, "-2 " + a, "1 " + d, "2 " + e, "-10 " + b + " "
+                        + c, "01 " + c + " " + d, "-11 " + b + " " + d, "-2-1 " + a + " " + b, "12 " + d + " " + e,
+                "cut " + cut, "cut before " + cut + " " + before, "intent " + intent, "intent-1 " + intent + " " + b, "intent0 " + intent
+                        + " " + c, "intent1 " + intent + " " + d,
+                "before " + before, "before0 " + before + " " + c, "before-1 " + before + " " + b, "beforei " + before + " "
+                        + intent)) out.add(model.bucket(feature));
         return out;
     }
 }

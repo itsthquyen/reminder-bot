@@ -36,7 +36,8 @@ public class AccountController {
 
     private final PasswordService passwords;
     private final ApplicationEventPublisher events;
-    public AccountController(AccountApiRepository repository, AccountGuardService guard, PersonalDataService personal, PasswordService passwords, ApplicationEventPublisher events) {
+    public AccountController(AccountApiRepository repository, AccountGuardService guard, PersonalDataService personal,
+            PasswordService passwords, ApplicationEventPublisher events) {
         this.passwords = passwords;
         this.events = events;
         this.repository = repository;
@@ -103,7 +104,8 @@ public class AccountController {
     public void export(HttpServletRequest req,HttpServletResponse res,@RequestBody PinDto body) throws IOException {
         long id = uid(req);
         guard.verify(id,body.pin(),true);
-        if (guard.take("export/"+id,AccountLimits.SESSION_REVOKES_PER_MINUTE)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,AccountApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
+        if (guard.take("export/"+id,AccountLimits.SESSION_REVOKES_PER_MINUTE)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,
+                AccountApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
         res.setContentType("application/zip");
         res.setHeader("Content-Disposition","attachment; filename=bot-nhac-viec.zip");
         personal.export(id,res.getOutputStream());
@@ -122,7 +124,9 @@ public class AccountController {
                                      @RequestParam(defaultValue="0") int page) {
         guard.requireAdmin(uid(req));
         if (page<0 || page>AccountLimits.MAX_PAGE || q.length()>AccountLimits.MAX_SEARCH) throw ApiException.badRequest(AccountApiMessages.BO_LOC_KHONG_HOP_LE);
-        String where = " from app_user u where (exists(select 1 from channel_account a where a.user_id=u.id) or exists(select 1 from web_password p where p.user_id=u.id))";
+        String where =
+                " from app_user u where (exists(select 1 from channel_account a where a.user_id=u.id) or exists(select 1 from "
+                + "web_password p where p.user_id=u.id))";
         String filter = " and (lower(u.display_name) like ? or cast(u.id as varchar)=?)";
         String like = "%"+q.toLowerCase(Locale.ROOT).strip()+"%";
         long total = repository.run(where);

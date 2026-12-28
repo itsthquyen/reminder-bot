@@ -53,7 +53,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     private final TimeProvider time;
     private final CryptoService crypto;
 
-    public ExpenseBatchServiceImpl(DataSource source, ExpenseBatchRepository repository, TimeProvider time, CryptoService crypto,ConversationFocusService drafts,BudgetService budgets) {
+    public ExpenseBatchServiceImpl(DataSource source, ExpenseBatchRepository repository, TimeProvider time, CryptoService crypto,
+            ConversationFocusService drafts,BudgetService budgets) {
         this.budgets=budgets;
         this.drafts=drafts;
         this.repository = repository;
@@ -104,8 +105,11 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         Draft old = drafts.get(batch.account, FocusSlot.EXPENSE_BATCH,Draft.class);
         if(old!=null) clear(batch.account);
         String f = ChatLanguage.fold(batch.raw);
-        if (old != null && ExpenseBatchPatterns.HUY_THOI_BO_QUA.matcher(f).matches()) return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DA_HUY_CHUA_GHI_KHOAN)));
-        if (batch.raw.startsWith("/") || ExpenseBatchPatterns.NHAC_DAT_LICH_HEN.matcher(ExpenseCategory.intentWords(ChatLanguage.fold(ChatLanguage.maskProducts(batch.raw)))).matches()
+        if (old != null && ExpenseBatchPatterns.HUY_THOI_BO_QUA.matcher(f)
+                .matches()) return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DA_HUY_CHUA_GHI_KHOAN)));
+        if (batch.raw.startsWith("/")
+                || ExpenseBatchPatterns.NHAC_DAT_LICH_HEN.matcher(
+                        ExpenseCategory.intentWords(ChatLanguage.fold(ChatLanguage.maskProducts(batch.raw)))).matches()
                 || ChatLanguage.password(batch.raw)) return Decision.of(Optional.empty());
         batch.text = normalizeMoney(TextNormalizer.nfc(batch.raw));
         if (!batch.text.contains("\n") && !ExpenseBatchPatterns.SEPARATOR.matcher(batch.text).find()) return Decision.of(Optional.empty());
@@ -135,7 +139,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         batch.today = time.nowIn(batch.user.zone()).toLocalDate();
         batch.day = batch.today;
         batch.items = new ArrayList<>();
-        batch.sb = new StringBuilder(ExpenseBatchMessages.XEM_TRUOC_TUNG_SO_TIEN.formatted((batch.trip == null ? ExpenseBatchMessages.CA_NHAN : ExpenseBatchMessages.CHUYEN.formatted(batch.trip))));
+        batch.sb = new StringBuilder(ExpenseBatchMessages.XEM_TRUOC_TUNG_SO_TIEN.formatted((batch.trip == null
+                ? ExpenseBatchMessages.CA_NHAN : ExpenseBatchMessages.CHUYEN.formatted(batch.trip))));
         batch.income = 0;
         batch.expense = 0;
         for (String part : batch.parts) {
@@ -167,7 +172,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
             if (duplicate) batch.sb.append(ExpenseBatchMessages.CO_THE_TRUNG);
             if (incoming) batch.income += entry.amount();
             else batch.expense += entry.amount();
-            if (batch.sb.length() > ExpenseLimits.MAX_BATCH_REPLY) return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DANH_SACH_QUA_DAI_BAN)));
+            if (batch.sb.length() > ExpenseLimits.MAX_BATCH_REPLY)
+                return Decision.of(Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DANH_SACH_QUA_DAI_BAN)));
         } catch (DateTimeException | IllegalArgumentException | ArithmeticException ex) {
             return Decision.of(unclear(batch.items.size()));
         }
@@ -185,7 +191,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     public OutgoingMessage media(long uid, long account, List<MediaMoney.Row> rows, Long wallet) {
         var trips = repository.findSpendingTripByUserIdAndActive(uid);
         Long trip = trips.isEmpty() ? null : trips.getFirst();
-        var sb = new StringBuilder(ExpenseBatchMessages.KIEM_TRA_TRUOC_KHI_LUU.formatted((trip == null ? ExpenseBatchMessages.CA_NHAN : ExpenseBatchMessages.CHUYEN.formatted(trip))));
+        var sb = new StringBuilder(ExpenseBatchMessages.KIEM_TRA_TRUOC_KHI_LUU.formatted((trip == null ? ExpenseBatchMessages.CA_NHAN
+                : ExpenseBatchMessages.CHUYEN.formatted(trip))));
         var items = new ArrayList<Item>();
         long expense = 0, income = 0;
         for (var row : rows) {
@@ -233,7 +240,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     @Override
     public OutgoingMessage add(long uid,long account,String label,long amount) {
         Draft old=live(uid,account);
-        if(old==null || old.items().size()>=ExpenseLimits.MAX_BATCH || amount<=0 || amount>MoneyLimits.MAX_AMOUNT) return OutgoingMessage.of(ExpenseBatchMessages.CHUA_THEM_DUOC_DONG_NAY);
+        if(old==null || old.items().size()>=ExpenseLimits.MAX_BATCH || amount<=0
+                || amount>MoneyLimits.MAX_AMOUNT) return OutgoingMessage.of(ExpenseBatchMessages.CHUA_THEM_DUOC_DONG_NAY);
         var items=new ArrayList<>(old.items());
         var day=items.getFirst().day();
         items.add(new Item(day,amount,crypto.encryptText(label),false,exists(uid,old.trip(),day,amount,false)));
@@ -260,7 +268,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     }
 
     private OutgoingMessage render(long uid,long account,Draft old,List<Item> items) {
-        var sb=new StringBuilder(ExpenseBatchMessages.DA_SUA_BAN_NHAP.formatted((old.trip()==null?ExpenseBatchMessages.CA_NHAN:ExpenseBatchMessages.CHUYEN.formatted(old.trip()))));
+        var sb=new StringBuilder(ExpenseBatchMessages.DA_SUA_BAN_NHAP.formatted(
+                (old.trip()==null?ExpenseBatchMessages.CA_NHAN:ExpenseBatchMessages.CHUYEN.formatted(old.trip()))));
         long income=0,expense=0;
         int n=0;
         for(var item:items) {
@@ -283,7 +292,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         }
         buttons.add(List.of(new Button(ExpenseBatchMessages.LUU_CA_KHOAN.formatted(items.size()), "batch:all:" + token),
                 new Button(ExpenseBatchMessages.HUY, "batch:no:" + token)));
-        drafts.put(account, FocusSlot.EXPENSE_BATCH,new Draft(uid,trip,token,List.copyOf(items),time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS),wallet),time.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
+        drafts.put(account, FocusSlot.EXPENSE_BATCH,new Draft(uid,trip,token,List.copyOf(items),time.now()
+                .plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS),wallet),time.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
         return new OutgoingMessage(ExpenseBatchMessages.CHUA_GHI_SO_CO_THE.formatted(sb, Math.min(2,items.size())), buttons);
     }
 
@@ -318,7 +328,8 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         }
         long income = 0, expense = 0;
         for (Item i : selected) {
-            repository.insertSpendingEntry(uid, d.trip(), Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(), i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())), d.wallet());
+            repository.insertSpendingEntry(uid, d.trip(), Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(),
+                    i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())), d.wallet());
             if (i.income()) income += i.amount();
             else expense += i.amount();
         }
@@ -331,6 +342,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
                 if (!alerts.isEmpty()) warnings = "\n" + alerts;
             }
         }
-        return ExpenseBatchMessages.DA_GHI_KHOAN.formatted(selected.size(), (expense == 0 ? "" : " · Chi " + money(expense)), (income == 0 ? "" : " · Thu " + money(income)), warnings);
+        return ExpenseBatchMessages.DA_GHI_KHOAN.formatted(selected.size(), (expense == 0 ? "" : " · Chi " + money(expense)),
+                (income == 0 ? "" : " · Thu " + money(income)), warnings);
     }
 }

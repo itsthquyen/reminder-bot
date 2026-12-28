@@ -74,7 +74,8 @@ public final class RentTermReader {
         String flow = water.find() ? water.group(1) : null;
         if (flow != null) erase(rest, water);
         boolean meters = flow != null && plainNumber(flow) && value(flow) < RentConstants.ROUND_TO;
-        if (flow != null) terms.add(new RentTerm(meters ? RentField.WATER : value(flow) >= RentConstants.WATER_PER_PERSON_FROM ? RentField.WATER_PER_PERSON : RentField.WATER_PRICE, value(flow), false));
+        if (flow != null) terms.add(new RentTerm(meters ? RentField.WATER : value(flow) >= RentConstants.WATER_PER_PERSON_FROM
+                ? RentField.WATER_PER_PERSON : RentField.WATER_PRICE, value(flow), false));
         if (power == null) return;
         boolean above = priceKnown && lastReading != null && value(power) >= lastReading;
         terms.add(new RentTerm(plainNumber(power) && (meters || flow == null && above) ? RentField.ELECTRIC : RentField.ELECTRIC_PRICE, value(power), false));

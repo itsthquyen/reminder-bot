@@ -29,7 +29,8 @@ public final class RentCalculator {
         var missing = new StringBuilder();
         lines.add(new RentBill.Line(RentMessages.LINE_RENT, room.rentIn(month)));
         Integer electric = electricUsed(months, month);
-        if (room.getElectricPrice() != null && electric != null) lines.add(new RentBill.Line(RentMessages.LINE_ELECTRIC.formatted(electric, money(room.getElectricPrice())), electric * room.getElectricPrice()));
+        if (room.getElectricPrice() != null && electric != null) lines.add(new RentBill.Line(RentMessages.LINE_ELECTRIC.formatted(electric,
+                money(room.getElectricPrice())), electric * room.getElectricPrice()));
         else if (room.getElectricPrice() == null) missing.append(electric == null ? "" : RentMessages.NEED_PRICE);
         else missing.append(reading(months, month, RentMonth::getElectricReading) == null ? RentMessages.NEED_READING : RentMessages.NEED_OLD);
         if (room.getWaterPrice() != null) {
@@ -38,7 +39,8 @@ public final class RentCalculator {
             else lines.add(new RentBill.Line(RentMessages.LINE_WATER.formatted(water, money(room.getWaterPrice())), water * room.getWaterPrice()));
         }
         int people = Math.max(1, room.getPeopleCount());
-        if (room.getWaterPerPerson() != null) lines.add(new RentBill.Line(RentMessages.LINE_WATER_PEOPLE.formatted(people, money(room.getWaterPerPerson())), people * room.getWaterPerPerson()));
+        if (room.getWaterPerPerson() != null) lines.add(new RentBill.Line(RentMessages.LINE_WATER_PEOPLE.formatted(people,
+                money(room.getWaterPerPerson())), people * room.getWaterPerPerson()));
         fixed(lines, RentMessages.LINE_SERVICE, room.getServiceFee());
         fixed(lines, RentMessages.LINE_INTERNET, room.getInternetFee());
         fixed(lines, RentMessages.LINE_TRASH, room.getTrashFee());

@@ -102,7 +102,8 @@ public class AssistantServiceImpl implements AssistantService {
         if (ChatLanguage.password(text)) {
             return ItemActions.note(AssistantMessages.DA_LUU_GHI_CHU_BAN.formatted(n.id()), n.id());
         }
-        return ItemActions.note(AssistantMessages.DA_LUU_GHI_CHU_SAU.formatted(n.id(), (aiEnabled() ? ", vd: \"" + sampleQuestion(text) + "\"" : AssistantMessages.TIM_BANG_TU_KHOA)), n.id());
+        return ItemActions.note(AssistantMessages.DA_LUU_GHI_CHU_SAU.formatted(n.id(),
+                (aiEnabled() ? ", vd: \"" + sampleQuestion(text) + "\"" : AssistantMessages.TIM_BANG_TU_KHOA)), n.id());
     }
 
     @Override
@@ -116,7 +117,8 @@ public class AssistantServiceImpl implements AssistantService {
         out.focusNotes(List.of(n.id()));
         ClaudeClient ai = ai();
         if (ai == null || bytes == null || ChatLanguage.sensitive(caption)) {
-            out.send(ItemActions.note(AssistantMessages.DA_LUU_ANH.formatted(n.id(), (caption == null || caption.isBlank() ? AssistantMessages.MEO_GUI_ANH_KEM_CHU
+            out.send(ItemActions.note(AssistantMessages.DA_LUU_ANH.formatted(n.id(),
+                    (caption == null || caption.isBlank() ? AssistantMessages.MEO_GUI_ANH_KEM_CHU
                     : " (" + caption.strip() + ").")), n.id()));
             return;
         }
@@ -279,9 +281,11 @@ public class AssistantServiceImpl implements AssistantService {
                 .append(r.getContent()).append(r.isRecurring() ? AssistantMessages.LAP_LAI : "").append('\n'));
         List<MyTask> tasks = team.openTasksOf(user.getId());
         sb.append(AssistantMessages.VIEC_NHOM_DANG_CHO).append(tasks.size()).append(") ---\n");
-        tasks.stream().filter(t->!ChatLanguage.sensitive(t.task().getTitle())).limit(NoteLimits.CONTEXT_ITEMS).forEach(t -> sb.append("- #").append(t.task().getId()).append(' ')
+        tasks.stream().filter(t->!ChatLanguage.sensitive(t.task().getTitle())).limit(NoteLimits.CONTEXT_ITEMS)
+                .forEach(t -> sb.append("- #").append(t.task().getId()).append(' ')
                 .append(t.task().getTitle()).append(AssistantMessages.NHOM).append(t.workspaceName()).append(']')
-                .append(t.task().getDeadline() == null ? "" : AssistantMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.task().getDeadline(), zone), today)))
+                .append(t.task().getDeadline() == null ? ""
+                        : AssistantMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.task().getDeadline(), zone), today)))
                 .append('\n'));
         return sb.toString();
     }
@@ -330,7 +334,8 @@ public class AssistantServiceImpl implements AssistantService {
     }
 
     private static String caption(NoteView n) {
-        return n.content() == null ? "" : ": " + (n.content().length() > NoteLimits.CONTEXT_PREVIEW ? n.content().substring(0, NoteLimits.CONTEXT_PREVIEW) : n.content());
+        return n.content() == null ? "" : ": " + (n.content().length() > NoteLimits.CONTEXT_PREVIEW
+                ? n.content().substring(0, NoteLimits.CONTEXT_PREVIEW) : n.content());
     }
 
     private static String sampleQuestion(String text) {

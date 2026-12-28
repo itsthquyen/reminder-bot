@@ -21,7 +21,8 @@ public class ExpenseConversationRepositoryImpl implements ExpenseConversationRep
     private static final String FIND_SPENDING_ENTRY_BY_USER_ID_AND_ID =
             "select label_enc,amount,is_income from spending_entry where user_id=? and id=?";
     private static final String SUM_SPENDING_ENTRY_BY_USER_ID_AND_SPENT_ON =
-            "select coalesce(sum(case when is_income or refund_of is not null then amount else -amount end),0) from spending_entry where user_id=? and spent_on between ? and ?";
+            "select coalesce(sum(case when is_income or refund_of is not null then amount else -amount end),0) from spending_entry where "
+            + "user_id=? and spent_on between ? and ?";
     private static final String FIND_SPENDING_ENTRY_BY_USER_ID_AND_ID2 =
             "select amount,revision from spending_entry where user_id=? and id=?";
     private static final String LOCK_APP_USER_BY_ID2 =

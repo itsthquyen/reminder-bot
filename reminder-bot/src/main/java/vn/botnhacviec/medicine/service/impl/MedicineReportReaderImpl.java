@@ -55,7 +55,8 @@ public class MedicineReportReaderImpl implements MedicineReportReader {
         var part = PART_QUERY.matcher(said);
         if (part.matches()) return Optional.of(part(message, part.group(1)));
         if (REPORT_TODAY.matcher(said).matches()) return Optional.of(report(message, message.today(), message.today(), MedicineMessages.TODAY, "today"));
-        if (REPORT_YESTERDAY.matcher(said).matches()) return Optional.of(report(message, message.today().minusDays(1), message.today().minusDays(1), MedicineMessages.YESTERDAY, "yesterday"));
+        if (REPORT_YESTERDAY.matcher(said).matches()) return Optional.of(report(message, message.today().minusDays(1), message.today()
+                .minusDays(1), MedicineMessages.YESTERDAY, "yesterday"));
         if (NEXT_QUERY.matcher(said).matches()) return Optional.of(next(message));
         return Optional.empty();
     }
@@ -64,12 +65,14 @@ public class MedicineReportReaderImpl implements MedicineReportReader {
     public Optional<FeatureResult> about(FeatureMessage message, Medicine medicine) {
         String said = message.folded();
         if (STOCK_QUERY.matcher(said).matches()) return Optional.of(stock(message, medicine, said.contains(MedicineWords.NGAY) ? "days" : null));
-        if (REPORT_WEEK.matcher(said).matches()) return Optional.of(report(message, message.today().with(DayOfWeek.MONDAY), message.today(), MedicineMessages.THIS_WEEK, "week"));
+        if (REPORT_WEEK.matcher(said).matches()) return Optional.of(report(message, message.today().with(DayOfWeek.MONDAY),
+                message.today(), MedicineMessages.THIS_WEEK, "week"));
         if (!OTHER_QUERY.matcher(said).matches()) return general(message);
         var other = medicines.active(message.userId()).stream().filter(m -> !m.getId().equals(medicine.getId())).findFirst();
         if (other.isEmpty()) return Optional.empty();
         open(message, other.get());
-        return Optional.of(FeatureResult.of(MedicineCodes.MEDICINE_QUERY).say(MedicineMessages.CHANGED.formatted(MedicineView.name(other.get()), details(other.get()))));
+        return Optional.of(FeatureResult.of(MedicineCodes.MEDICINE_QUERY)
+                .say(MedicineMessages.CHANGED.formatted(MedicineView.name(other.get()), details(other.get()))));
     }
 
     private String details(Medicine m) {
@@ -84,11 +87,13 @@ public class MedicineReportReaderImpl implements MedicineReportReader {
         var list = medicines.active(message.userId());
         if (list.isEmpty()) return FeatureResult.of(action).say(MedicineMessages.NONE);
         open(message, list.getLast());
-        return FeatureResult.of(action).say(title + list.stream().map(m -> MedicineMessages.LIST_LINE.formatted(MedicineView.name(m), details(m))).collect(Collectors.joining()));
+        return FeatureResult.of(action).say(title + list.stream()
+                .map(m -> MedicineMessages.LIST_LINE.formatted(MedicineView.name(m), details(m))).collect(Collectors.joining()));
     }
 
     private FeatureResult forDoctor(FeatureMessage message) {
-        var result = all(message, MedicineCodes.EXPORT, MedicineMessages.FOR_DOCTOR.formatted(SpendingText.DAY.format(message.today()))).with(ResultFields.KIND, "medicine");
+        var result = all(message, MedicineCodes.EXPORT, MedicineMessages.FOR_DOCTOR.formatted(SpendingText.DAY.format(message.today())))
+                .with(ResultFields.KIND, "medicine");
         return medicines.active(message.userId()).isEmpty() ? result : result.say(result.reply().text() + MedicineMessages.FOR_DOCTOR_END);
     }
 
@@ -116,7 +121,8 @@ public class MedicineReportReaderImpl implements MedicineReportReader {
             var today = message.today().atTime(t);
             return new Upcoming(m, today.isAfter(message.now()) ? today : today.plusDays(1));
         })).min(Comparator.comparing(Upcoming::at));
-        return FeatureResult.of(MedicineCodes.MEDICINE_QUERY).with(ResultFields.FIELD, "next").say(next.map(n -> MedicineMessages.NEXT.formatted(MedicineView.name(n.medicine()), VnFormat.when(n.at(), message.today())))
+        return FeatureResult.of(MedicineCodes.MEDICINE_QUERY).with(ResultFields.FIELD, "next")
+                .say(next.map(n -> MedicineMessages.NEXT.formatted(MedicineView.name(n.medicine()), VnFormat.when(n.at(), message.today())))
                 .orElse(MedicineMessages.NONE));
     }
 
@@ -133,7 +139,8 @@ public class MedicineReportReaderImpl implements MedicineReportReader {
 
     private static String line(FeatureMessage message, Map<Long, Medicine> names, DoseLog dose) {
         var at = LocalDateTime.ofInstant(Instant.ofEpochSecond(dose.getDueAt()), message.context().user().zone());
-        String status = dose.getStatus() == DoseStatus.TAKEN ? MedicineMessages.STATUS_TAKEN : dose.getStatus() == DoseStatus.DUE ? MedicineMessages.STATUS_DUE : MedicineMessages.STATUS_SKIPPED;
+        String status = dose.getStatus() == DoseStatus.TAKEN ? MedicineMessages.STATUS_TAKEN : dose.getStatus() == DoseStatus.DUE
+                ? MedicineMessages.STATUS_DUE : MedicineMessages.STATUS_SKIPPED;
         return MedicineMessages.REPORT_LINE.formatted(VnFormat.when(at, message.today()), MedicineView.name(names.get(dose.getMedicineId())), status);
     }
 }

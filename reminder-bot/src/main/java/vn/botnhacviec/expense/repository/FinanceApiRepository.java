@@ -22,7 +22,8 @@ public interface FinanceApiRepository {
 
     int insertSpendingEntry(long uid, Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome, Object categoryOverride, Long wallet);
 
-    int updateSpendingEntryRevisionTripIdByIdAndUserId(Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome, Boolean value, Long wallet, Long id, long uid);
+    int updateSpendingEntryRevisionTripIdByIdAndUserId(Long tripId, java.sql.Date day, long amount, String label, Boolean isIncome,
+            Boolean value, Long wallet, Long id, long uid);
 
     List<Long> findRevisionOfSpendingEntryByUserIdAndId(long uid, long id);
 

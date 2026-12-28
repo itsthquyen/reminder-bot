@@ -73,7 +73,9 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
     }
 
     private FeatureResult query(PriceItem item) {
-        return FeatureResult.of(PriceCodes.PRICE_QUERY).with(ResultFields.KIND, item.kind().code()).with(ResultFields.CODE, item.kind() == PriceKind.FX ? item.name() : null).with(ResultFields.NAME, item.kind() == PriceKind.FX ? null : item.label());
+        return FeatureResult.of(PriceCodes.PRICE_QUERY).with(ResultFields.KIND, item.kind().code())
+                .with(ResultFields.CODE, item.kind() == PriceKind.FX ? item.name() : null)
+                .with(ResultFields.NAME, item.kind() == PriceKind.FX ? null : item.label());
     }
 
     private FeatureResult quote(FeatureMessage message, PriceItem item) {
@@ -87,12 +89,14 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
         boolean flipped = AMOUNT_ASKED_FIRST.matcher(message.folded()).matches();
         PriceItem from = flipped ? b : a;
         PriceItem to = flipped ? a : b;
-        var result = keep(message, from, FeatureResult.of(PriceCodes.PRICE_QUERY).with(ResultFields.KIND, PriceKind.FX.code()).with(ResultFields.CODE, from.name()));
+        var result = keep(message, from, FeatureResult.of(PriceCodes.PRICE_QUERY).with(ResultFields.KIND, PriceKind.FX.code())
+                .with(ResultFields.CODE, from.name()));
         var x = prices.quote(from);
         var y = prices.quote(to);
         if (x.isEmpty() || y.isEmpty()) return result.say(PriceMessages.SOURCE_DOWN);
         BigDecimal rate = x.get().sell().divide(y.get().sell(), 4, RoundingMode.HALF_UP);
-        return result.say(PriceMessages.CROSS.formatted(from.label(), PriceView.precise(rate), to.label(), PriceView.money(x.get().sell()), PriceView.money(y.get().sell())));
+        return result.say(PriceMessages.CROSS.formatted(from.label(), PriceView.precise(rate), to.label(), PriceView.money(x.get().sell()),
+                PriceView.money(y.get().sell())));
     }
 
     /** Hỏi tỷ giá mà không nói loại nào: đưa các ngoại tệ hay dùng. */
@@ -101,8 +105,10 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
         var quotes = Stream.of(PriceItem.USD, PriceItem.EUR, PriceItem.JPY, PriceItem.CNY, PriceItem.KRW).map(prices::quote).flatMap(Optional::stream).toList();
         var result = FeatureResult.of(PriceCodes.PRICE_QUERY).with(ResultFields.KIND, PriceKind.FX.code());
         if (quotes.isEmpty()) return result.say(PriceMessages.SOURCE_DOWN);
-        String lines = quotes.stream().map(q -> PriceMessages.DAILY_LINE.formatted(PriceView.capital(q.item().label()), PriceView.money(q.buy()), PriceView.money(q.sell()), "")).collect(Collectors.joining());
-        return result.say(PriceMessages.RATES.formatted(lines, quotes.getFirst().source(), PriceView.moment(quotes.getFirst().at(), message.context().user().zone())));
+        String lines = quotes.stream().map(q -> PriceMessages.DAILY_LINE.formatted(PriceView.capital(q.item().label()),
+                PriceView.money(q.buy()), PriceView.money(q.sell()), "")).collect(Collectors.joining());
+        return result.say(PriceMessages.RATES.formatted(lines, quotes.getFirst().source(),
+                PriceView.moment(quotes.getFirst().at(), message.context().user().zone())));
     }
 
     private String missing(PriceItem item) {
@@ -118,20 +124,25 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
         LocalDate today = message.today();
         if (YESTERDAY.matcher(said).matches()) return Optional.of(yesterday(message, item, today.minusDays(1)));
         if (UP_OR_DOWN.matcher(said).matches()) return Optional.of(compare(message, item, today.minusDays(1)));
-        if (LAST_WEEK.matcher(said).matches()) return Optional.of(compare(message, item, today.minusDays(PriceConstants.WEEK_DAYS)).with(ResultFields.WITH, "last_week"));
+        if (LAST_WEEK.matcher(said).matches()) return Optional.of(compare(message, item, today.minusDays(PriceConstants.WEEK_DAYS))
+                .with(ResultFields.WITH, "last_week"));
         if (HIGHEST.matcher(said).matches()) return Optional.of(highest(message, item));
         if (BUY_OR_SELL.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.of(PriceCodes.PRICE_EXPLAIN).say(PriceMessages.EXPLAIN)));
-        if (SOURCE.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.of(PriceCodes.PRICE_EXPLAIN).with(ResultFields.FIELD, "source").say(PriceMessages.SOURCE)));
+        if (SOURCE.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.of(PriceCodes.PRICE_EXPLAIN)
+                .with(ResultFields.FIELD, "source").say(PriceMessages.SOURCE)));
         if (UPDATED.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.of(PriceCodes.PRICE_EXPLAIN).with(ResultFields.FIELD, "time")
-                .say(prices.quote(item).map(q -> PriceMessages.TIME.formatted(PriceView.moment(q.at(), message.context().user().zone()))).orElseGet(() -> missing(item)))));
+                .say(prices.quote(item).map(q -> PriceMessages.TIME.formatted(PriceView.moment(q.at(), message.context().user().zone())))
+                        .orElseGet(() -> missing(item)))));
         if (ADVICE.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.ask(PriceMessages.NO_ADVICE)));
         if (FORECAST.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.ask(PriceMessages.NO_FORECAST)));
         if (CHART.matcher(said).matches()) return Optional.of(keep(message, item, FeatureResult.ask(PriceMessages.NO_CHART)));
         Matcher quantity = QUANTITY.matcher(said);
         if (quantity.matches()) return Optional.of(quantity(message, item.kind() == PriceKind.GOLD ? item : PriceItem.SJC, quantity));
         Matcher other = MORE.matcher(said);
-        if (!other.matches() || talk.amount() != null || HAS_DIGIT.matcher(other.group(1)).matches() && !NAME_WITH_NUMBER.matcher(other.group(1)).matches() || other.group(1).split(" ").length > 4) return Optional.empty();
-        return PriceItem.in(message.original(other, 1)).map(i -> quote(message, i).with(ResultFields.NAME, i.kind() == PriceKind.FX ? null : message.original(other, 1)));
+        if (!other.matches() || talk.amount() != null || HAS_DIGIT.matcher(other.group(1)).matches()
+                && !NAME_WITH_NUMBER.matcher(other.group(1)).matches() || other.group(1).split(" ").length > 4) return Optional.empty();
+        return PriceItem.in(message.original(other, 1))
+                .map(i -> quote(message, i).with(ResultFields.NAME, i.kind() == PriceKind.FX ? null : message.original(other, 1)));
     }
 
     private FeatureResult keep(FeatureMessage message, PriceItem item, FeatureResult result) {
@@ -140,7 +151,8 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
     }
 
     private FeatureResult yesterday(FeatureMessage message, PriceItem item, LocalDate day) {
-        String text = prices.on(item, day).map(d -> PriceMessages.YESTERDAY.formatted(PriceView.capital(item.label()), PriceView.DAY.format(day), PriceView.money(d.buy()), PriceView.money(d.sell())))
+        String text = prices.on(item, day).map(d -> PriceMessages.YESTERDAY.formatted(PriceView.capital(item.label()),
+                PriceView.DAY.format(day), PriceView.money(d.buy()), PriceView.money(d.sell())))
                 .orElseGet(() -> noHistory(item));
         return keep(message, item, query(item).with(ResultFields.DATE, "yesterday").say(text));
     }
@@ -152,7 +164,8 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
     private FeatureResult compare(FeatureMessage message, PriceItem item, LocalDate day) {
         var before = prices.on(item, day);
         var now = prices.quote(item);
-        String text = now.isEmpty() || before.isEmpty() ? noHistory(item) : PriceMessages.COMPARE.formatted(PriceView.capital(item.label()), PriceView.money(now.get().sell()),
+        String text = now.isEmpty() || before.isEmpty() ? noHistory(item)
+                : PriceMessages.COMPARE.formatted(PriceView.capital(item.label()), PriceView.money(now.get().sell()),
                 PriceView.change(now.get().sell(), before.get().sell()), PriceView.DAY.format(day), PriceView.money(before.get().sell()));
         return keep(message, item, FeatureResult.of(PriceCodes.PRICE_COMPARE).say(text));
     }
@@ -160,7 +173,8 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
     private FeatureResult highest(FeatureMessage message, PriceItem item) {
         prices.quote(item);
         String text = prices.since(item, message.today().minusDays(PriceConstants.WEEK_DAYS - 1L)).stream().max(Comparator.comparing(DayPrice::sell))
-                .map(d -> PriceMessages.HIGHEST.formatted(PriceView.capital(item.label()), PriceView.money(d.sell()), PriceView.DAY.format(d.day()))).orElseGet(() -> missing(item));
+                .map(d -> PriceMessages.HIGHEST.formatted(PriceView.capital(item.label()), PriceView.money(d.sell()),
+                        PriceView.DAY.format(d.day()))).orElseGet(() -> missing(item));
         return keep(message, item, FeatureResult.of(PriceCodes.PRICE_COMPARE).with(ResultFields.FIELD, "max").with(ResultFields.RANGE, "week").say(text));
     }
 
@@ -174,10 +188,12 @@ public class PriceQuestionDialogueImpl implements PriceDialogue {
             case PriceWords.NUA -> new BigDecimal("0.5");
             default -> new BigDecimal(said.group(1));
         };
-        BigDecimal taels = said.group(2).equals(PriceWords.CHI) ? count.divide(BigDecimal.valueOf(PriceConstants.TAELS_TO_MACE), 4, RoundingMode.HALF_UP) : count;
+        BigDecimal taels = said.group(2).equals(PriceWords.CHI)
+                ? count.divide(BigDecimal.valueOf(PriceConstants.TAELS_TO_MACE), 4, RoundingMode.HALF_UP) : count;
         String quantity = message.original(said, 1) + " " + message.original(said, 2);
         Optional<Quote> q = prices.quote(item);
         return keep(message, item, FeatureResult.of(PriceCodes.PRICE_CALCULATE).with(ResultFields.QUANTITY, quantity)
-                .say(q.map(x -> PriceMessages.CALCULATE.formatted(quantity, item.label(), PriceView.money(x.sell().multiply(taels)))).orElseGet(() -> missing(item))));
+                .say(q.map(x -> PriceMessages.CALCULATE.formatted(quantity, item.label(), PriceView.money(x.sell().multiply(taels))))
+                        .orElseGet(() -> missing(item))));
     }
 }

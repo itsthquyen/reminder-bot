@@ -79,11 +79,16 @@ public class ExpenseSentenceServiceImpl implements ExpenseSentenceService {
                 if(problem!=null) feedback.record(turn.uid,time.nowIn(turn.user.zone()).toLocalDate(),problem);
             }
             memory.save(turn.uid,turn.account,turn.state);
-            if(turn.state.debt!=0) pending.put(turn.account,FocusSlot.DEBT_TALK,new DebtInTalk(turn.state.debt,ledger.side(turn.uid,true).stream().anyMatch(d->d.id()==turn.state.debt)),memory.now()+TalkTimeouts.RECENT_ITEM_SECONDS);
-            else if(ExpenseConversationPatterns.DEBT_BOOK.matcher(result.get().text()).lookingAt() && ledger.all(turn.uid).stream().filter(d->d.amount()>0).count()>1) pending.clear(turn.account,FocusSlot.DEBT_TALK);
+            if(turn.state.debt!=0) pending.put(turn.account,FocusSlot.DEBT_TALK,
+                    new DebtInTalk(turn.state.debt,ledger.side(turn.uid,true).stream().anyMatch(d->d.id()==turn.state.debt)),
+                    memory.now()+TalkTimeouts.RECENT_ITEM_SECONDS);
+            else if(ExpenseConversationPatterns.DEBT_BOOK.matcher(result.get().text()).lookingAt()
+                    && ledger.all(turn.uid).stream().filter(d->d.amount()>0).count()>1) pending.clear(turn.account,FocusSlot.DEBT_TALK);
             if(turn.state.pending==null && (turn.state.debt!=0 || turn.state.report!=null || turn.state.entry!=0))
                 pending.put(turn.account,turn.state.debt==0?FocusSlot.FINANCE_CONTEXT:
-                        ledger.side(turn.uid,true).stream().anyMatch(d->d.id()==turn.state.debt)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,turn.state,memory.now()+TalkTimeouts.CONTEXT_SECONDS);
+                        ledger.side(turn.uid,true).stream()
+                                .anyMatch(d->d.id()==turn.state.debt)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,turn.state,
+                                memory.now()+TalkTimeouts.CONTEXT_SECONDS);
             memory.record(turn.uid,turn.account,turn.sourceId,result.get(),turn.msg.nativeId(),turn.state);
         }
         return Decision.of(result);

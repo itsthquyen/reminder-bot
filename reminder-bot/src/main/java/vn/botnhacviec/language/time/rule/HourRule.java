@@ -65,7 +65,8 @@ public final class HourRule implements TimeRule {
             sentence.use(end, after.end());
             return DayPeriod.of(after.group(1));
         }
-        Matcher before = VietnameseTimeParserPatterns.PERIOD_BEFORE.matcher(sentence.folded).region(0, start).useTransparentBounds(true).useAnchoringBounds(true);
+        Matcher before = VietnameseTimeParserPatterns.PERIOD_BEFORE.matcher(sentence.folded).region(0, start).useTransparentBounds(true)
+                .useAnchoringBounds(true);
         if (!before.find() || !sentence.isFree(before.start(), start) || !sentence.accentOk(before.toMatchResult(), 1)) return null;
         // "ăn tối 8h": chữ "tối" vẫn thuộc nội dung việc
         if (!VietnameseTimeParserPatterns.AN_BUA_COM_DO.matcher(sentence.folded.substring(0, before.start(1))).matches()) sentence.use(before.start(), start);

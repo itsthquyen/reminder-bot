@@ -46,7 +46,8 @@ public class PlannerChoiceServiceImpl implements PlannerChoiceService {
     private final TeamService team;
     private final TeamPollService polls;
 
-    public PlannerChoiceServiceImpl(ReminderRepository reminders, PlannerLedgerRepository ledger, PlannerBoardRepository store, WorkspaceMemberRepository members, TeamService team, TeamPollService polls) {
+    public PlannerChoiceServiceImpl(ReminderRepository reminders, PlannerLedgerRepository ledger, PlannerBoardRepository store,
+            WorkspaceMemberRepository members, TeamService team, TeamPollService polls) {
         this.reminders = reminders;
         this.ledger = ledger;
         this.store = store;
@@ -124,11 +125,13 @@ public class PlannerChoiceServiceImpl implements PlannerChoiceService {
 
     private static List<PlannerOption> claims(Turn t, boolean company, String prefix) {
         return t.board.claims.entrySet().stream().filter(e -> e.getValue().company() == company && e.getValue().amount() > e.getValue().returned())
-                .map(e -> option(AT_LABEL.formatted(e.getKey().substring(prefix.length()), money(e.getValue().amount() - e.getValue().returned())), e.getKey().substring(prefix.length()))).toList();
+                .map(e -> option(AT_LABEL.formatted(e.getKey().substring(prefix.length()),
+                        money(e.getValue().amount() - e.getValue().returned())), e.getKey().substring(prefix.length()))).toList();
     }
 
     private List<PlannerOption> duplicates(Turn t, LocalDate day) {
-        Map<Long, List<LedgerEntry>> same = ledger.entries(t.uid, day, null).stream().filter(e -> !e.linked()).collect(Collectors.groupingBy(LedgerEntry::amount));
+        Map<Long, List<LedgerEntry>> same = ledger.entries(t.uid, day, null).stream().filter(e -> !e.linked())
+                .collect(Collectors.groupingBy(LedgerEntry::amount));
         return same.values().stream().filter(l -> l.size() > 1 && l.size() <= MAX_MERGE)
                 .map(l -> option(AT_LABEL.formatted(money(l.getFirst().amount()), l.stream().map(LedgerEntry::title).collect(Collectors.joining(" + "))),
                         l.stream().map(e -> String.valueOf(e.id())).collect(Collectors.joining(",")))).toList();

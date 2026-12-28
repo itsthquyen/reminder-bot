@@ -76,7 +76,8 @@ public class WeekdayRuleResolverImpl implements WeekdayRuleResolver {
         var next = EverydayText.at(turn.item, turn.user);
         turn.off = ReminderFollowUpResolverPatterns.NGHI_KHOI_TRU_BO.matcher(turn.f).matches();
         if (turn.off && ReminderFollowUpResolverPatterns.MAI_HOM_NAY_BUA.matcher(turn.f).matches() && !FollowUpTextPatterns.CLOCK.matcher(turn.n).find()
-                && FollowUpText.left(turn.t, FollowUpText.Words.of(FollowUpTextPatterns.BASE, ReminderFollowUpResolverMessages.MAI_NAY_HOM_BUA_NGAY), turn.plain).isEmpty()) {
+                && FollowUpText.left(turn.t, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                        ReminderFollowUpResolverMessages.MAI_NAY_HOM_BUA_NGAY), turn.plain).isEmpty()) {
             var skipped = ReminderFollowUpResolverPatterns.MAI.matcher(turn.f).matches() ? turn.now.toLocalDate().plusDays(1) : turn.now.toLocalDate();
             if (!next.toLocalDate().equals(skipped)) return Decision.of(null);
             return Decision.of(reminderPhraseTranslator.changed(turn.user, turn.account, turn.item, turn.rule.nextAfter(next), null, false, null, null));
@@ -92,10 +93,17 @@ public class WeekdayRuleResolverImpl implements WeekdayRuleResolver {
         turn.old = turn.rule.freq() == Recurrence.Freq.DAILY ? EnumSet.allOf(DayOfWeek.class) : EnumSet.copyOf(turn.rule.days());
         var timed = FollowUpText.timed(turn.n);
         if (timed != null && timed.clock()) {
-            if (turn.days.size() != 1 || !turn.old.containsAll(turn.days) || !FollowUpText.left(timed.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, ReminderFollowUpResolverMessages.RIENG_CHI_NHAC_LUC_VAO), turn.plain).isEmpty()) return Decision.of(null);
-            var parsed = parser.parse(ReminderFollowUpResolverMessages.NHAC.formatted(ReminderFollowUpResolverPatterns.THU_HAI_BA_TU.matcher(timed.phrase()).replaceAll(" ")), turn.now.toLocalDate().atStartOfDay());
+            if (turn.days.size() != 1 || !turn.old.containsAll(turn.days)
+                    || !FollowUpText.left(timed.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE,
+                    ReminderFollowUpResolverMessages.RIENG_CHI_NHAC_LUC_VAO), turn.plain).isEmpty()) return Decision.of(null);
+            var parsed =
+                    parser.parse(ReminderFollowUpResolverMessages.NHAC.formatted(
+                            ReminderFollowUpResolverPatterns.THU_HAI_BA_TU.matcher(timed.phrase()).replaceAll(" ")), turn.now.toLocalDate()
+                            .atStartOfDay());
             if (!parsed.ok()) return Decision.of(null);
-            var clock = PartTime.of(timed.phrase()) ? parsed.eventAt().toLocalTime() : EverydayText.near(parsed.eventAt().toLocalTime(), FollowUpTextPatterns.CLOCK.matcher(timed.phrase()).results().findFirst().map(x -> timed.phrase().substring(x.start())).orElse(timed.phrase()), turn.rule.time());
+            var clock = PartTime.of(timed.phrase()) ? parsed.eventAt().toLocalTime()
+                    : EverydayText.near(parsed.eventAt().toLocalTime(), FollowUpTextPatterns.CLOCK.matcher(timed.phrase()).results()
+                    .findFirst().map(x -> timed.phrase().substring(x.start())).orElse(timed.phrase()), turn.rule.time());
             return Decision.of(reminderPhraseTranslator.split(turn.ctx, turn.item, turn.days.iterator().next(), clock));
         }
         return Decision.next();
@@ -110,7 +118,9 @@ public class WeekdayRuleResolverImpl implements WeekdayRuleResolver {
         else if (ReminderFollowUpResolverPatterns.CHI_NHAC_THOI.matcher(turn.f).matches()) { kept.clear(); kept.addAll(turn.days); }
         else return Decision.of(null);
         if (kept.isEmpty() || kept.equals(turn.old) || !FollowUpText.left(ReminderFollowUpResolverPatterns.THU_HAI_BA_TU_2.matcher(turn.f).replaceAll(" "),
-                FollowUpText.Words.of(FollowUpTextPatterns.BASE, "nghi khoi tru bo nhac khong can ra them ca chi tu den toi ngay cac vao dung thoi va"), true).isEmpty()) return Decision.of(null);
+                FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                        "nghi khoi tru bo nhac khong can ra them ca chi tu den toi ngay cac vao dung thoi va"), true)
+                        .isEmpty()) return Decision.of(null);
         var changed = Recurrence.weekly(kept, turn.rule.time());
         return Decision.of(reminderPhraseTranslator.changed(turn.user, turn.account, turn.item, changed.nextAfter(turn.now), changed, true, null, null));
     }

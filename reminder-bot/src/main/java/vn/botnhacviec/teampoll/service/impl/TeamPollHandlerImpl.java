@@ -84,7 +84,8 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
         var board = polls.open(message.groupId()).filter(b -> b.options().stream().anyMatch(o -> o.getId() == option));
         if (board.isEmpty()) return Optional.empty();
         polls.vote(board.get().poll(), option, message.userId());
-        return Optional.of(FeatureResult.of(PollCodes.POLL_VOTE).with(ResultFields.PERSON, message.name()).say(PollView.board(polls.board(board.get().poll()))));
+        return Optional.of(FeatureResult.of(PollCodes.POLL_VOTE).with(ResultFields.PERSON, message.name())
+                .say(PollView.board(polls.board(board.get().poll()))));
     }
 
     private Optional<FeatureResult> vote(GroupMessage message, PollBoard board) {
@@ -92,14 +93,16 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
         if (message.said().question()) return Optional.empty();
         if (ABSTAIN.matcher(said).matches()) {
             polls.abstain(board.poll(), message.userId());
-            return Optional.of(FeatureResult.of(PollCodes.POLL_ABSTAIN).with(ResultFields.PERSON, message.name()).say(PollMessages.ABSTAINED.formatted(message.name())));
+            return Optional.of(FeatureResult.of(PollCodes.POLL_ABSTAIN).with(ResultFields.PERSON, message.name())
+                    .say(PollMessages.ABSTAINED.formatted(message.name())));
         }
         Matcher two = TWO_NUMBERS.matcher(said);
         if (two.matches()) return Optional.of(two(message, board, Integer.parseInt(two.group(1)), Integer.parseInt(two.group(2))));
         Matcher number = NUMBER_VOTE.matcher(said);
         if (number.matches()) {
             int n = Integer.parseInt(number.group(1));
-            if (n < 1 || n > board.options().size()) return Optional.of(FeatureResult.ask(PollMessages.NO_OPTION.formatted(board.options().size(), board.options().size())));
+            if (n < 1 || n > board.options().size()) return Optional.of(FeatureResult.ask(PollMessages.NO_OPTION.formatted(board.options()
+                    .size(), board.options().size())));
             return Optional.of(record(message, board, board.options().get(n - 1)));
         }
         Matcher ordinal = ORDINAL_VOTE.matcher(said);
@@ -149,6 +152,7 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
 
     private Optional<TeamPollOption> chosenBy(PollBoard board, String person) {
         String wanted = ChatLanguage.fold(person);
-        return board.options().stream().filter(o -> board.voters().getOrDefault(o.getId(), List.of()).stream().anyMatch(n -> ChatLanguage.fold(n).equals(wanted))).findFirst();
+        return board.options().stream().filter(o -> board.voters().getOrDefault(o.getId(), List.of()).stream()
+                .anyMatch(n -> ChatLanguage.fold(n).equals(wanted))).findFirst();
     }
 }

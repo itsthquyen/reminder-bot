@@ -22,7 +22,8 @@ public class FinanceContextRepositoryImpl implements FinanceContextRepository {
     private static final String FIND_FINANCE_RECEIPT_BY_ACCOUNT_ID_AND_USER_ID_AND_NATIVE_ID =
             "select entry_id,entry_revision from finance_receipt where account_id=? and user_id=? and native_id=? and entry_id is not null and expires_at>?";
     private static final String INSERT_FINANCE_RECEIPT =
-            "insert into finance_receipt(account_id,user_id,source_id,result_enc,expires_at,next_attempt,native_id,entry_id,entry_revision) values(?,?,?,?,?,?,?,?,?)";
+            "insert into finance_receipt(account_id,user_id,source_id,result_enc,expires_at,next_attempt,native_id,entry_id,entry_revision)"
+            + " values(?,?,?,?,?,?,?,?,?)";
     private static final String UPDATE_FINANCE_RECEIPT_NEXT_ATTEMPT_BY_ACCOUNT_ID_AND_SOURCE_ID =
             "update finance_receipt set next_attempt=null where account_id=? and source_id=?";
     private static final String DELETE_FINANCE_SESSION_BY_EXPIRES_AT =
@@ -60,11 +61,13 @@ public class FinanceContextRepositoryImpl implements FinanceContextRepository {
 
     @Override
     public List<EntryReference> findFinanceReceiptByAccountIdAndUserIdAndNativeId(long account, long uid, long nativeId, long expiresAt) {
-        return db.query(FIND_FINANCE_RECEIPT_BY_ACCOUNT_ID_AND_USER_ID_AND_NATIVE_ID, (rs,i)->new EntryReference(rs.getLong(1),rs.getLong(2)), account, uid, nativeId, expiresAt);
+        return db.query(FIND_FINANCE_RECEIPT_BY_ACCOUNT_ID_AND_USER_ID_AND_NATIVE_ID,
+                (rs,i)->new EntryReference(rs.getLong(1),rs.getLong(2)), account, uid, nativeId, expiresAt);
     }
 
     @Override
-    public int insertFinanceReceipt(long account, long uid, String id, String resultEnc, long expiresAt, Long nextAttempt, Long nativeId, Long entryId, long entryRevision) {
+    public int insertFinanceReceipt(long account, long uid, String id, String resultEnc, long expiresAt, Long nextAttempt, Long nativeId,
+            Long entryId, long entryRevision) {
         return db.update(INSERT_FINANCE_RECEIPT, account, uid, id, resultEnc, expiresAt, nextAttempt, nativeId, entryId, entryRevision);
     }
 

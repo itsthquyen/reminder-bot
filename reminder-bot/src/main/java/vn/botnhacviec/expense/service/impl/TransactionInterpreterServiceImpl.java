@@ -83,7 +83,8 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
         var match=MONEY.matcher(turn.f);
         int pos=0;
         while(match.find()) {
-            if(match.group(2)==null || turn.amounts.size()>=ExpenseLimits.MAX_AI_ENTRIES) return Decision.of(fail(TransactionInterpreterMessages.GUI_TOI_DA_12_KHOAN));
+            if(match.group(2)==null
+                    || turn.amounts.size()>=ExpenseLimits.MAX_AI_ENTRIES) return Decision.of(fail(TransactionInterpreterMessages.GUI_TOI_DA_12_KHOAN));
             long value;
             try { value=parseAmount(match.group(1),match.group(2)); }
             catch(ArithmeticException|IllegalArgumentException ex) { return Decision.of(fail(TransactionInterpreterMessages.SO_TIEN_KHONG_HOP_LE)); }
@@ -93,7 +94,9 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
             pos=match.end();
         }
         turn.masked.append(turn.text.substring(pos));
-        if(turn.amounts.isEmpty() || TransactionInterpreterPatterns.PREPARE_PATTERN_2.matcher(TransactionInterpreterPatterns.PREPARE_PATTERN_3.matcher(turn.masked.toString()).replaceAll("")).matches())
+        if(turn.amounts.isEmpty()
+                || TransactionInterpreterPatterns.PREPARE_PATTERN_2.matcher(
+                        TransactionInterpreterPatterns.PREPARE_PATTERN_3.matcher(turn.masked.toString()).replaceAll("")).matches())
             return Decision.of(fail(TransactionInterpreterMessages.CAN_GHI_RO_SO_TIEN));
         return Decision.next();
     }
@@ -102,20 +105,25 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
     private Decision<InterpretedTransactions> askAi(BatchText turn) {
         if(enabled()) {
             try {
-                String response=provider.getObject() .answer(TransactionInterpreterPatterns.SYSTEM,TransactionInterpreterMessages.CHI_PHAN_LOAI_CAC_MOC,"",turn.masked.toString()).orElse("");
+                String response=provider.getObject() .answer(TransactionInterpreterPatterns.SYSTEM,
+                        TransactionInterpreterMessages.CHI_PHAN_LOAI_CAC_MOC,"",turn.masked.toString()).orElse("");
                 if(response.length()>ExpenseLimits.MAX_AI_REPLY) return Decision.of(fail(TransactionInterpreterMessages.PHAN_HOI_AI_QUA_DAI));
                 var items=json.readTree(response).get("items");
-                if(items==null || !items.isArray() || items.size()!=turn.amounts.size()) return Decision.of(fail(TransactionInterpreterMessages.AI_CHUA_XAC_DINH_DU));
+                if(items==null || !items.isArray()
+                        || items.size()!=turn.amounts.size()) return Decision.of(fail(TransactionInterpreterMessages.AI_CHUA_XAC_DINH_DU));
                 var lines=new ArrayList<InterpretedLine>();
                 int i=0;
                 for(var item:items) {
                     if(!item.isObject() || item.size()!=3 || !item.path("index").isIntegralNumber()
                             || !item.path("index").toString().equals(Integer.toString(++i))
-                            || !item.path("kind").isString() || !item.path("label").isString()) return Decision.of(fail(TransactionInterpreterMessages.PHAN_HOI_AI_KHONG_KHOP));
+                            || !item.path("kind").isString() || !item.path("label")
+                                    .isString()) return Decision.of(fail(TransactionInterpreterMessages.PHAN_HOI_AI_KHONG_KHOP));
                     String kind=item.get("kind").asString();
                     String label=item.get("label").asString().strip();
-                    if(!TransactionInterpreterPatterns.THU_CHI.matcher(kind).matches() || !TransactionInterpreterPatterns.PREPARE_PATTERN_0_79.matcher(label).matches() ||
-                            !TextNormalizer.lower(turn.text).contains(TextNormalizer.lower(label))) return Decision.of(fail(TransactionInterpreterMessages.AI_DUA_RA_NOI_DUNG));
+                    if(!TransactionInterpreterPatterns.THU_CHI.matcher(kind).matches()
+                            || !TransactionInterpreterPatterns.PREPARE_PATTERN_0_79.matcher(label).matches() ||
+                            !TextNormalizer.lower(turn.text)
+                                    .contains(TextNormalizer.lower(label))) return Decision.of(fail(TransactionInterpreterMessages.AI_DUA_RA_NOI_DUNG));
                     lines.add(new InterpretedLine(label,turn.amounts.get(i-1),kind.equals(ExpenseCodes.THU)));
                 }
                 return Decision.of(new InterpretedTransactions(lines,"Claude",null));
@@ -145,5 +153,7 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
         return Decision.of(new InterpretedTransactions(lines,TransactionInterpreterMessages.QUY_TAC_CUC_BO_AI,null));
     }
 
-    private InterpretedTransactions fail(String reason) { return new InterpretedTransactions(List.of(),"",TransactionInterpreterMessages.CHUA_GHI.formatted(reason)); }
+    private InterpretedTransactions fail(String reason) {
+        return new InterpretedTransactions(List.of(),"",TransactionInterpreterMessages.CHUA_GHI.formatted(reason));
+    }
 }

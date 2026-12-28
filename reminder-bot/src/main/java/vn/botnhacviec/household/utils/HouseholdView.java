@@ -25,7 +25,8 @@ public final class HouseholdView {
     }
 
     public static String label(HouseholdEntry entry) {
-        return entry.getLabel() != null ? entry.getLabel() : entry.getKind() == HouseholdEntryKind.CONTRIBUTION ? HouseholdMessages.CONTRIBUTION_LABEL : HouseholdMessages.NO_LABEL;
+        return entry.getLabel() != null ? entry.getLabel() : entry.getKind() == HouseholdEntryKind.CONTRIBUTION
+                ? HouseholdMessages.CONTRIBUTION_LABEL : HouseholdMessages.NO_LABEL;
     }
 
     public static String day(HouseholdEntry entry) {
@@ -42,7 +43,9 @@ public final class HouseholdView {
 
     /** Mới nhất trước. */
     public static String entries(List<HouseholdEntry> entries, boolean payer) {
-        return entries.reversed().stream().limit(HouseholdConstants.SHOWN).map(e -> HouseholdMessages.ENTRY_LINE.formatted(day(e), label(e) + (payer ? " (" + e.getPayer() + ")" : ""), (e.getKind() == HouseholdEntryKind.EXPENSE ? "−" : "+") + money(e.getAmount()))).collect(Collectors.joining());
+        return entries.reversed().stream().limit(HouseholdConstants.SHOWN)
+                .map(e -> HouseholdMessages.ENTRY_LINE.formatted(day(e), label(e) + (payer ? " (" + e.getPayer() + ")" : ""),
+                (e.getKind() == HouseholdEntryKind.EXPENSE ? "−" : "+") + money(e.getAmount()))).collect(Collectors.joining());
     }
 
     /** Ai đưa ai bao nhiêu để mọi người chịu như nhau. Ví có tiền góp thì tính theo tiền góp, không thì theo tiền đã trả. */
@@ -50,11 +53,14 @@ public final class HouseholdView {
         boolean given = book.sum(HouseholdEntryKind.CONTRIBUTION) > 0;
         var paid = new LinkedHashMap<String, Long>();
         book.members().forEach(m -> paid.put(m.getName(), 0L));
-        book.byPayer(given ? HouseholdEntryKind.CONTRIBUTION : HouseholdEntryKind.EXPENSE, e -> true).forEach((name, amount) -> paid.merge(name, amount, Long::sum));
+        book.byPayer(given ? HouseholdEntryKind.CONTRIBUTION : HouseholdEntryKind.EXPENSE, e -> true)
+                .forEach((name, amount) -> paid.merge(name, amount, Long::sum));
         if (paid.size() < 2) return HouseholdMessages.SETTLE_ALONE;
         long each = paid.values().stream().mapToLong(Long::longValue).sum() / paid.size();
         var lines = transfers(paid, each);
-        return lines.isEmpty() ? HouseholdMessages.SETTLE_EVEN : HouseholdMessages.SETTLE.formatted(given ? HouseholdMessages.SETTLE_BY_GIVEN : HouseholdMessages.SETTLE_BY_PAID, money(each), String.join("", lines));
+        return lines.isEmpty() ? HouseholdMessages.SETTLE_EVEN
+                : HouseholdMessages.SETTLE.formatted(given ? HouseholdMessages.SETTLE_BY_GIVEN
+                : HouseholdMessages.SETTLE_BY_PAID, money(each), String.join("", lines));
     }
 
     private static List<String> transfers(Map<String, Long> paid, long each) {

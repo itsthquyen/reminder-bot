@@ -35,7 +35,8 @@ public class PnjGoldSourceImpl implements MarketPriceSource {
     private final TimeProvider time;
     private final String url;
 
-    public PnjGoldSourceImpl(RestClient.Builder builder, TimeProvider time, @Value("${app.prices.pnj-url:https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=00}") String url) {
+    public PnjGoldSourceImpl(RestClient.Builder builder, TimeProvider time,
+            @Value("${app.prices.pnj-url:https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=00}") String url) {
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(PriceConstants.CONNECT_TIMEOUT).build());
         factory.setReadTimeout(PriceConstants.READ_TIMEOUT);
         this.http = builder.clone().requestFactory(factory).build();
@@ -63,7 +64,8 @@ public class PnjGoldSourceImpl implements MarketPriceSource {
     public static List<Quote> parse(Map<String, Object> body, Instant now) {
         var out = new ArrayList<Quote>();
         if (body != null && body.get("data") instanceof List<?> rows) for (Object row : rows) {
-            if (!(row instanceof Map<?, ?> r) || !ITEMS.containsKey(String.valueOf(r.get("masp"))) || !(r.get("giamua") instanceof Number buy) || !(r.get("giaban") instanceof Number sell)) continue;
+            if (!(row instanceof Map<?, ?> r) || !ITEMS.containsKey(String.valueOf(r.get("masp")))
+                    || !(r.get("giamua") instanceof Number buy) || !(r.get("giaban") instanceof Number sell)) continue;
             out.add(new Quote(ITEMS.get(String.valueOf(r.get("masp"))), perTael(buy), perTael(sell), updated(body.get("updateDate"), now), PriceMessages.PNJ));
         }
         if (out.isEmpty()) throw new IllegalStateException(PriceMessages.BAD_GOLD_DATA);

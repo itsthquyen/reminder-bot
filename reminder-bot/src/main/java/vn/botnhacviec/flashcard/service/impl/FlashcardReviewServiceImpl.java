@@ -39,7 +39,8 @@ public class FlashcardReviewServiceImpl implements FlashcardReviewService {
 
     /** Bộ được gọi tên thì ôn cả khi đang tạm dừng. */
     private Map<Long, FlashcardDeck> decks(long userId, List<Long> chosen) {
-        return flashcards.decks(userId).stream().filter(d -> chosen.isEmpty() ? !d.isPaused() : chosen.contains(d.getId())).collect(Collectors.toMap(FlashcardDeck::getId, Function.identity()));
+        return flashcards.decks(userId).stream().filter(d -> chosen.isEmpty() ? !d.isPaused() : chosen.contains(d.getId()))
+                .collect(Collectors.toMap(FlashcardDeck::getId, Function.identity()));
     }
 
     private static boolean overdue(Flashcard card, LocalDate today) {
@@ -51,7 +52,8 @@ public class FlashcardReviewServiceImpl implements FlashcardReviewService {
     public List<Flashcard> queue(long userId, ReviewSession session, LocalDate today) {
         var decks = decks(userId, session.decks());
         var all = flashcards.cards(userId).stream().filter(c -> decks.containsKey(c.getDeckId())).toList();
-        if (session.weak()) return all.stream().filter(c -> c.getLapses() > 0 && (overdue(c, today) || !c.reviewedOn(today))).sorted(Comparator.comparing(Flashcard::getLastReviewedAt)).toList();
+        if (session.weak()) return all.stream().filter(c -> c.getLapses() > 0 && (overdue(c, today) || !c.reviewedOn(today)))
+                .sorted(Comparator.comparing(Flashcard::getLastReviewedAt)).toList();
         // Thẻ cũ trước, rồi thẻ mới, sau cùng là thẻ vừa quên trong hôm nay
         var old = all.stream().filter(c -> overdue(c, today) && !c.reviewedOn(today)).sorted(Comparator.comparing(Flashcard::getDueOn)).toList();
         var forgotten = all.stream().filter(c -> overdue(c, today) && c.reviewedOn(today)).sorted(Comparator.comparing(Flashcard::getLastReviewedAt)).toList();
@@ -103,7 +105,8 @@ public class FlashcardReviewServiceImpl implements FlashcardReviewService {
     @Override
     public int spread(long userId, LocalDate today, int perDay) {
         var active = decks(userId, List.of());
-        var old = flashcards.cards(userId).stream().filter(c -> active.containsKey(c.getDeckId()) && overdue(c, today)).sorted(Comparator.comparing(Flashcard::getDueOn)).toList();
+        var old = flashcards.cards(userId).stream().filter(c -> active.containsKey(c.getDeckId()) && overdue(c, today))
+                .sorted(Comparator.comparing(Flashcard::getDueOn)).toList();
         for (int i = perDay; i < old.size(); i++) {
             LocalDate day = today.plusDays(i / perDay);
             flashcards.change(old.get(i), c -> c.setDueOn(day));

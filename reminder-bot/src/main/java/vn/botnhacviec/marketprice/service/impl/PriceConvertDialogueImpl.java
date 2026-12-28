@@ -82,8 +82,10 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
 
     private FeatureResult convert(FeatureMessage message, PriceTalk talk) {
         open(message, talk);
-        var result = FeatureResult.of(PriceCodes.PRICE_CONVERT).with(ResultFields.CODE, talk.item().name()).with(ResultFields.AMOUNT, talk.amount().stripTrailingZeros().toPlainString());
-        return result.say(rate(talk).map(r -> PriceMessages.CONVERTED.formatted(PriceView.number(talk.amount()), talk.item().label(), PriceView.money(rounded(talk, r.multiply(talk.amount()))),
+        var result = FeatureResult.of(PriceCodes.PRICE_CONVERT).with(ResultFields.CODE, talk.item().name())
+                .with(ResultFields.AMOUNT, talk.amount().stripTrailingZeros().toPlainString());
+        return result.say(rate(talk).map(r -> PriceMessages.CONVERTED.formatted(PriceView.number(talk.amount()), talk.item().label(),
+                PriceView.money(rounded(talk, r.multiply(talk.amount()))),
                 talk.sellSide() ? PriceMessages.SIDE_SELL : PriceMessages.SIDE_BUY, PriceView.money(r))).orElse(PriceMessages.SOURCE_DOWN));
     }
 
@@ -108,8 +110,10 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
     /** Có tiền Việt, mua được bao nhiêu ngoại tệ: phải tính theo giá bán của ngân hàng. */
     private FeatureResult backwards(FeatureMessage message, PriceTalk talk, long vnd) {
         open(message, talk);
-        return FeatureResult.of(PriceCodes.PRICE_CONVERT).with(ResultFields.VND, vnd).with(ResultFields.CODE, talk.item().name()).say(rate(talk.side(true)).map(r -> PriceMessages.CONVERTED_BACK.formatted(PriceView.money(BigDecimal.valueOf(vnd)),
-                PriceView.number(BigDecimal.valueOf(vnd).divide(r, 2, RoundingMode.DOWN)), talk.item().label(), PriceMessages.SIDE_SELL, PriceView.money(r))).orElse(PriceMessages.SOURCE_DOWN));
+        return FeatureResult.of(PriceCodes.PRICE_CONVERT).with(ResultFields.VND, vnd).with(ResultFields.CODE, talk.item().name())
+                .say(rate(talk.side(true)).map(r -> PriceMessages.CONVERTED_BACK.formatted(PriceView.money(BigDecimal.valueOf(vnd)),
+                PriceView.number(BigDecimal.valueOf(vnd).divide(r, 2, RoundingMode.DOWN)), talk.item().label(), PriceMessages.SIDE_SELL,
+                        PriceView.money(r))).orElse(PriceMessages.SOURCE_DOWN));
     }
 
     private Optional<FeatureResult> record(FeatureMessage message, PriceTalk talk) {
@@ -119,7 +123,8 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
         long vnd = rounded(talk, rate.get().multiply(talk.amount())).longValue();
         if (SPEND.matcher(said).matches()) return Optional.of(FeatureResult.command(PriceMessages.EXPENSE_COMMAND.formatted(vnd, "")));
         Matcher wallet = SPEND_WALLET.matcher(said);
-        if (wallet.matches()) return Optional.of(FeatureResult.command(PriceMessages.EXPENSE_COMMAND.formatted(vnd, PriceMessages.FROM_WALLET.formatted(message.original(wallet, 1)))));
+        if (wallet.matches()) return Optional.of(FeatureResult.command(PriceMessages.EXPENSE_COMMAND.formatted(vnd,
+                PriceMessages.FROM_WALLET.formatted(message.original(wallet, 1)))));
         Matcher lent = LENT.matcher(said);
         if (lent.matches()) return Optional.of(FeatureResult.command(PriceMessages.DEBT_COMMAND.formatted(message.original(lent, 1), vnd)));
         Matcher label = LABEL.matcher(said);
@@ -127,6 +132,7 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
         if (!latest.isEmpty()) return Optional.of(FeatureResult.of(PriceCodes.EXPENSE_LABEL).with(ResultFields.LABEL, message.original(label, 1))
                 .run(PriceMessages.LABEL_COMMAND.formatted(latest.getFirst().id(), message.original(label, 1))));
         if (!REMEMBER.matcher(said).matches()) return Optional.empty();
-        return Optional.of(FeatureResult.command(PriceMessages.NOTE_COMMAND.formatted(talk.item().label(), PriceView.DAY.format(message.today()), PriceView.money(rate.get()))));
+        return Optional.of(FeatureResult.command(PriceMessages.NOTE_COMMAND.formatted(talk.item().label(),
+                PriceView.DAY.format(message.today()), PriceView.money(rate.get()))));
     }
 }

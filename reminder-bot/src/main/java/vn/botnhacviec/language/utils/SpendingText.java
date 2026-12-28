@@ -21,7 +21,12 @@ public final class SpendingText {
     public static String normalizeMoney(String text) {
         text = SpendingTextPatterns.QUA_BUA_CHAY_KIEM.matcher(text).replaceFirst(SpendingTextMessages.HOM_QUA);
         // Work only on complete money units. A count such as “2 chai nước” is not a price.
-        text=SpendingTextPatterns.TRAM_NGHIN_NGAN.matcher(SpendingTextPatterns.CU_DONG_NHA_NHE.matcher(SpendingTextPatterns.TRAM_RUOI.matcher(SpendingTextPatterns.NGHIN_NGAN_RUOI.matcher(SpendingTextPatterns.TRIEU_TR_CU_RUOI.matcher(text).replaceAll("$1,5tr")).replaceAll("$1,5k")).replaceAll("$150k")).replaceAll("$1tr")).replaceAll("$100k");
+        text=Rewrite.apply(text,
+                Rewrite.every(SpendingTextPatterns.TRIEU_TR_CU_RUOI, "$1,5tr"),
+                Rewrite.every(SpendingTextPatterns.NGHIN_NGAN_RUOI, "$1,5k"),
+                Rewrite.every(SpendingTextPatterns.TRAM_RUOI, "$150k"),
+                Rewrite.every(SpendingTextPatterns.CU_DONG_NHA_NHE, "$1tr"),
+                Rewrite.every(SpendingTextPatterns.TRAM_NGHIN_NGAN, "$100k"));
         if(SpendingTextPatterns.NO_TRA_LUONG_VAY.matcher(ChatLanguage.fold(text)).matches())
             text=SpendingTextPatterns.CHAI.matcher(text).replaceFirst("$1tr");
         return SpendingTextPatterns.TR.matcher(SpendingTextPatterns.MILLIONS_AND_THOUSANDS.matcher(text).replaceAll(match -> {
@@ -97,7 +102,8 @@ public final class SpendingText {
         boolean explicit = prefix.find();
         if (explicit) text = text.substring(prefix.end()).strip();
         // Giữ vị trí để tách nhãn từ câu gốc, chỉ che số lượng khi dò tiền.
-        String masked = SpendingTextPatterns.COUNT.matcher(PlainTalkDetector.maskMeasuredNumbers(ChatLanguage.fold(text))).replaceAll(match -> " ".repeat(match.group().length()));
+        String masked = SpendingTextPatterns.COUNT.matcher(PlainTalkDetector.maskMeasuredNumbers(ChatLanguage.fold(text)))
+                .replaceAll(match -> " ".repeat(match.group().length()));
         var m = SpendingTextPatterns.MONEY.matcher(masked);
         if (!m.find()) return null;
         // "tiền học tháng 12 cho con 2tr8": số trần không đơn vị chỉ là mô tả khi đã có đúng một số tiền rõ ràng
@@ -126,8 +132,10 @@ public final class SpendingText {
     }
 
     public static long parseAmount(String digits, String unit) {
-        if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN.matcher(digits).matches() && (unit == null || SpendingTextPatterns.DONG_VND.matcher(unit).matches())) digits = digits.replaceAll("[.,]", "");
-        else if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN_2.matcher(digits).matches()) throw new IllegalArgumentException(SpendingTextMessages.BAN_GHI_RO_SO_TIEN);
+        if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN.matcher(digits).matches()
+                && (unit == null || SpendingTextPatterns.DONG_VND.matcher(unit).matches())) digits = digits.replaceAll("[.,]", "");
+        else if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN_2.matcher(digits)
+                .matches()) throw new IllegalArgumentException(SpendingTextMessages.BAN_GHI_RO_SO_TIEN);
         long factor = switch (unit == null ? "" : unit) {
             case "k", "nghin", "ngan" -> 1000;
             case SpendingTextWords.TR, SpendingTextWords.TRIEU -> 1000000;

@@ -94,7 +94,8 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
         long sum = 0;
         int months = 0;
         for (int back = 1; back <= InsightConstants.HISTORY_MONTHS; back++) {
-            long total = totalsByCategory(userId, first.minusMonths(back), first.minusMonths(back - 1L), List.of()).values().stream().mapToLong(Long::longValue).sum();
+            long total = totalsByCategory(userId, first.minusMonths(back), first.minusMonths(back - 1L), List.of()).values().stream()
+                    .mapToLong(Long::longValue).sum();
             if (total <= 0) continue;
             sum += total;
             months++;
@@ -120,7 +121,8 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
         totalsByCategory(userId, first, today.plusDays(1), setting.getExcluded()).forEach((category, amount) -> {
             if (muted.contains(category) || !only.isEmpty() && !only.contains(category)) return;
             long usual = history.stream().mapToLong(m -> m.getOrDefault(category, 0L)).sum() / history.size();
-            if (amount - usual >= setting.getUnusualMin() && amount * 100 >= usual * setting.getUnusualPercent()) out.add(new UnusualSpending(category, amount, usual));
+            if (amount - usual >= setting.getUnusualMin()
+                    && amount * 100 >= usual * setting.getUnusualPercent()) out.add(new UnusualSpending(category, amount, usual));
         });
         out.sort(Comparator.comparingLong((UnusualSpending u) -> u.amount() - u.usual()).reversed());
         return out;
@@ -128,7 +130,8 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
 
     @Override
     public String largestOf(long userId, String category, LocalDate today) {
-        return InsightMessages.UNUSUAL_EXPLAIN.formatted(category, entries.findReportRows(userId, false, null, today.withDayOfMonth(1), today.plusDays(1)).stream()
+        return InsightMessages.UNUSUAL_EXPLAIN.formatted(category,
+                entries.findReportRows(userId, false, null, today.withDayOfMonth(1), today.plusDays(1)).stream()
                 .filter(r -> isIn(r, category)).sorted(Comparator.comparingLong(ExpenseRow::amount).reversed()).limit(InsightConstants.TOP_CATEGORIES)
                 .map(this::line)
                 .collect(Collectors.joining()));
@@ -154,7 +157,8 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
     public String entriesSince(long userId, String category, LocalDate from, LocalDate today) {
         var rows = rows(userId, category, from, today.plusDays(1), List.of());
         if (rows.isEmpty()) return InsightMessages.ENTRIES_NONE.formatted(nameOf(category), SpendingText.DAY.format(from));
-        return InsightMessages.ENTRIES.formatted(nameOf(category), SpendingText.DAY.format(from), money(rows.stream().mapToLong(ExpenseRow::amount).sum()), rows.size(),
+        return InsightMessages.ENTRIES.formatted(nameOf(category), SpendingText.DAY.format(from),
+                money(rows.stream().mapToLong(ExpenseRow::amount).sum()), rows.size(),
                 rows.stream().limit(InsightConstants.MAX_LISTED_ENTRIES).map(this::line).collect(Collectors.joining()));
     }
 
@@ -169,7 +173,8 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
 
     @Override
     public String describeLargest(long userId, String category, LocalDate from, LocalDate today) {
-        return largestSince(userId, category, from, today).map(r -> InsightMessages.LARGEST_ENTRY.formatted(SpendingText.DAY.format(from), crypto.decryptText(r.label()),
+        return largestSince(userId, category, from, today)
+                .map(r -> InsightMessages.LARGEST_ENTRY.formatted(SpendingText.DAY.format(from), crypto.decryptText(r.label()),
                 money(r.amount()), SpendingText.DAY.format(r.day()))).orElseGet(() -> InsightMessages.LARGEST_NONE.formatted(SpendingText.DAY.format(from)));
     }
 
@@ -199,22 +204,27 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
         long expense = rows.stream().filter(r -> !r.income()).mapToLong(ExpenseRow::amount).sum();
         long income = rows.stream().filter(ExpenseRow::income).mapToLong(ExpenseRow::amount).sum();
         if (rows.isEmpty()) out.append(InsightMessages.WEEKLY_EMPTY);
-        else out.append(InsightMessages.WEEKLY_EXPENSE.formatted(money(expense))).append(difference(expense - sum(totalsByCategory(userId, monday.minusDays(7), monday, List.of()))));
+        else out.append(InsightMessages.WEEKLY_EXPENSE.formatted(money(expense)))
+                .append(difference(expense - sum(totalsByCategory(userId, monday.minusDays(7), monday, List.of()))));
         if (income > 0) out.append(InsightMessages.WEEKLY_INCOME.formatted(money(income)));
         if (brief) return out.toString();
-        var top = totalsByCategory(userId, monday, next, List.of()).entrySet().stream().filter(e -> e.getValue() > 0).sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+        var top = totalsByCategory(userId, monday, next, List.of()).entrySet().stream().filter(e -> e.getValue() > 0)
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(InsightConstants.TOP_CATEGORIES).map(e -> InsightMessages.AMOUNT_OF.formatted(e.getKey(), money(e.getValue()))).toList();
         if (!top.isEmpty()) out.append(InsightMessages.WEEKLY_TOP.formatted(String.join(", ", top)));
         rows.stream().filter(r -> !r.income()).max(Comparator.comparingLong(ExpenseRow::amount))
                 .ifPresent(r -> out.append(InsightMessages.WEEKLY_LARGEST.formatted(crypto.decryptText(r.label()), money(r.amount()))));
-        unusual(userId, anyDay).stream().limit(1).forEach(u -> out.append(InsightMessages.WEEKLY_UNUSUAL.formatted(u.category(), money(u.amount()), money(u.usual()))));
+        unusual(userId, anyDay).stream().limit(1).forEach(u ->
+                out.append(InsightMessages.WEEKLY_UNUSUAL.formatted(u.category(), money(u.amount()), money(u.usual()))));
         appendComing(userId, anyDay, out);
         return out.toString();
     }
 
     /** Hóa đơn sắp tới hạn và nợ chưa thu. */
     private void appendComing(long userId, LocalDate today, StringBuilder out) {
-        var bills = items.view(userId).items().stream().filter(i -> i.kind().equals(PersonalItemKind.BILL) && !i.logged() && i.due() != null && !i.due().isAfter(today.plusDays(7)))
+        var bills = items.view(userId).items().stream()
+                .filter(i -> i.kind().equals(PersonalItemKind.BILL) && !i.logged() && i.due() != null
+                && !i.due().isAfter(today.plusDays(7)))
                 .map(i -> InsightMessages.AMOUNT_OF.formatted(i.title(), money(i.amount()))).toList();
         if (!bills.isEmpty()) out.append(InsightMessages.WEEKLY_BILLS.formatted(String.join(", ", bills)));
         var owed = debts.side(userId, true).stream().filter(d -> d.amount() > 0).toList();
@@ -234,8 +244,10 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
         long previous = total(userId, category, period.previousFrom(), period.previousUntil(), excluded);
         String change = current == previous ? InsightMessages.COMPARE_SAME
                 : (current > previous ? InsightMessages.COMPARE_MORE : InsightMessages.COMPARE_LESS).formatted(money(Math.abs(current - previous)));
-        var out = new StringBuilder(InsightMessages.COMPARE.formatted(category == null ? InsightMessages.COMPARE_ALL : category, SpendingText.DAY.format(period.from()),
-                money(current), SpendingText.DAY.format(period.previousFrom()), SpendingText.DAY.format(period.previousUntil().minusDays(1)), money(previous), change));
+        var out = new StringBuilder(InsightMessages.COMPARE.formatted(category == null ? InsightMessages.COMPARE_ALL
+                : category, SpendingText.DAY.format(period.from()),
+                money(current), SpendingText.DAY.format(period.previousFrom()),
+                        SpendingText.DAY.format(period.previousUntil().minusDays(1)), money(previous), change));
         if (category != null) return out.toString();
         var changes = new HashMap<>(now);
         then.forEach((k, v) -> changes.merge(k, -v, Long::sum));

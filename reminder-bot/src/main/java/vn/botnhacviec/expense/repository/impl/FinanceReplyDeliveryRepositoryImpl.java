@@ -24,7 +24,8 @@ public class FinanceReplyDeliveryRepositoryImpl implements FinanceReplyDeliveryR
 
     @Override
     public List<ReceiptRetry> findFinanceReceiptByNextAttemptAndAttemptsAndExpiresAt(long now) {
-        return db.query(FIND_FINANCE_RECEIPT_BY_NEXT_ATTEMPT_AND_ATTEMPTS_AND_EXPIRES_AT, (rs,i)->new ReceiptRetry(rs.getLong(1),rs.getLong(2),rs.getString(3)), now, now);
+        return db.query(FIND_FINANCE_RECEIPT_BY_NEXT_ATTEMPT_AND_ATTEMPTS_AND_EXPIRES_AT,
+                (rs,i)->new ReceiptRetry(rs.getLong(1),rs.getLong(2),rs.getString(3)), now, now);
     }
 
     @Override

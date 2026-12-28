@@ -58,7 +58,8 @@ public final class DialogueVietnamese {
     /** Nhận tiền, trả tiền. */
     private static Decision<String> receivedOrPaid(DialogueText turn) {
         var received=DialogueVietnamesePatterns.RECEIVED.matcher(turn.f);
-        if(received.matches() && (turn.text.startsWith(DialogueVietnameseMessages.MINH) || !DialogueVietnamesePatterns.TOI_MINH_TUI_TO.matcher(turn.f).matches())) {
+        if(received.matches() && (turn.text.startsWith(DialogueVietnameseMessages.MINH)
+                || !DialogueVietnamesePatterns.TOI_MINH_TUI_TO.matcher(turn.f).matches())) {
             String who=turn.text.substring(received.start(1),received.end(1));
             if(!DialogueVietnamesePatterns.EXPAND_PATTERN.matcher(who).matches()) return Decision.of(null);
             return Decision.of(DialogueVietnameseMessages.TRA_TOI.formatted(who, turn.text.substring(received.start(2),received.end(2))));

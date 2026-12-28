@@ -14,5 +14,6 @@ import java.util.function.BiConsumer;
  * @param open     nói món chưa có trong danh sách thì nhận luôn; trong nhóm phải chặt hơn vì mọi người đang trò chuyện
  * @param remember nhớ bước và giá trị cho câu sau
  */
-public record ListTalk(FeatureMessage said, String speaker, List<String> people, SharedBoard board, FeatureContext context, boolean open, BiConsumer<String, String> remember) {
+public record ListTalk(FeatureMessage said, String speaker, List<String> people, SharedBoard board, FeatureContext context, boolean open,
+        BiConsumer<String, String> remember) {
 }

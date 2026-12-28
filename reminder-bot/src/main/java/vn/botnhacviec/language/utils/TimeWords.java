@@ -17,7 +17,8 @@ import java.util.regex.Pattern;
 /** Đổi cách nói ngày giờ đời thường sang dạng số mà bộ đọc lịch đã hiểu. Không đụng tới nội dung việc. */
 public final class TimeWords {
     private TimeWords() {}
-    private static final List<String> DIGITS = List.of(TimeWordsMessages.KHONG, TimeWordsMessages.MOT, "hai", "ba", TimeWordsMessages.BON, TimeWordsMessages.NAM, TimeWordsMessages.SAU, TimeWordsMessages.BAY, TimeWordsMessages.TAM, TimeWordsMessages.CHIN);
+    private static final List<String> DIGITS = List.of(TimeWordsMessages.KHONG, TimeWordsMessages.MOT, "hai", "ba", TimeWordsMessages.BON,
+            TimeWordsMessages.NAM, TimeWordsMessages.SAU, TimeWordsMessages.BAY, TimeWordsMessages.TAM, TimeWordsMessages.CHIN);
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern(DateFormats.DAY);
 
     /** Số 0–99 viết bằng chữ, -1 nếu không phải một số trọn vẹn. */
@@ -70,8 +71,10 @@ public final class TimeWords {
     /** Chỉ đổi số viết bằng chữ khi đứng cạnh giờ, phút, ngày, tháng. */
     public static String digits(String text) {
         String s = text;
-        s = each(s, TimeWordsMessages.THANG_MOT_1_LAN_NUA.formatted(TimeWordsPatterns.NUM, TimeWordsPatterns.N), m -> TimeWordsMessages.THANG.formatted(tail(m.group(1))));
-        s = each(s, TimeWordsMessages.DIGITS_TEXT_1_2_THANG_LAN.formatted(TimeWordsPatterns.NUM), m -> TimeWordsMessages.THANG_2.formatted(m.group(1), head(m.group(2), 1, 12)));
+        s = each(s, TimeWordsMessages.THANG_MOT_1_LAN_NUA.formatted(TimeWordsPatterns.NUM, TimeWordsPatterns.N),
+                m -> TimeWordsMessages.THANG.formatted(tail(m.group(1))));
+        s = each(s, TimeWordsMessages.DIGITS_TEXT_1_2_THANG_LAN.formatted(TimeWordsPatterns.NUM),
+                m -> TimeWordsMessages.THANG_2.formatted(m.group(1), head(m.group(2), 1, 12)));
         s = each(s, TimeWordsMessages.NGAY_MUNG_MONG_LAN.formatted(TimeWordsPatterns.NUM), m -> m.group(1) + " " + head(m.group(2), 1, 31));
         s = each(s, TimeWordsMessages.HANG_MOI_CUOI_DAU_TRONG.formatted(TimeWordsPatterns.NUM), m -> tail(m.group(1)) + " " + m.group(2));
         s = each(s, TimeWordsMessages.GIO_KEM.formatted(TimeWordsPatterns.NUM), m -> TimeWordsMessages.KEM.formatted(m.group(1), head(m.group(2), 1, 59)));
@@ -89,7 +92,11 @@ public final class TimeWords {
             if (h < 1 || h > 24 || late < 1 || late > 59) return m.group();
             return (h == 1 ? 12 : h - 1) + "h" + String.format("%02d", 60 - late);
         });
-        s = TimeWordsPatterns.NUA.matcher(TimeWordsPatterns.TAM_KHOANG_CHUNG_CO.matcher(TimeWordsPatterns.TI_NUA_LAT_CHUT.matcher(TimeWordsPatterns.TI_NUA_LAT_CHUT_2.matcher(s).replaceAll(TimeWordsMessages.NORMALIZE_TEXT_1_2_NUA)).replaceAll("")).replaceAll("")).replaceAll(TimeWordsMessages.NUA);
+        s = Rewrite.apply(s,
+                Rewrite.every(TimeWordsPatterns.TI_NUA_LAT_CHUT_2, TimeWordsMessages.NORMALIZE_TEXT_1_2_NUA),
+                Rewrite.every(TimeWordsPatterns.TI_NUA_LAT_CHUT, ""),
+                Rewrite.every(TimeWordsPatterns.TAM_KHOANG_CHUNG_CO, ""),
+                Rewrite.every(TimeWordsPatterns.NUA, TimeWordsMessages.NUA));
         s = holidays(s, today);
         s = repeats(s);
         return TimeWordsPatterns.NORMALIZE_PATTERN_2.matcher(s).replaceAll(" ").strip();
@@ -98,7 +105,8 @@ public final class TimeWords {
     private record Lunar(int start, int end, int day, int month, Optional<LocalDate> date) {
         String name() {
             return TimeWordsMessages.AM_LICH.formatted((day == 15 ? TimeWordsMessages.RAM : (day <= 10 ? TimeWordsMessages.MUNG : TimeWordsMessages.NGAY) + day)
-                    + (month == 0 ? "" : TimeWordsMessages.THANG_3.formatted((month == 1 ? TimeWordsMessages.GIENG : month == 12 ? TimeWordsMessages.CHAP : month))));
+                    + (month == 0 ? "" : TimeWordsMessages.THANG_3.formatted((month == 1 ? TimeWordsMessages.GIENG : month == 12
+                            ? TimeWordsMessages.CHAP : month))));
         }
     }
 
@@ -191,7 +199,11 @@ public final class TimeWords {
             before = s;
             s = TimeWordsPatterns.VOI_CUNG.matcher(s).replaceAll("$1, ");
         } while (!before.equals(s));
-        s = TimeWordsPatterns.MOI_HANG_SANG_TRUA.matcher(TimeWordsPatterns.MOI_HANG_SANG_TRUA_2.matcher(TimeWordsPatterns.NAM_NAO_CUNG.matcher(TimeWordsPatterns.TUAN_NAO_CUNG.matcher(s).replaceAll(TimeWordsMessages.REPEATS_TEXT_1_HANG_TUAN)).replaceAll(TimeWordsMessages.HANG_NAM)).replaceAll(TimeWordsMessages.REPEATS_TEXT_1_THU_2_3_4)).replaceAll(TimeWordsMessages.REPEATS_TEXT_1_THU_2_3_4_2);
+        s = Rewrite.apply(s,
+                Rewrite.every(TimeWordsPatterns.TUAN_NAO_CUNG, TimeWordsMessages.REPEATS_TEXT_1_HANG_TUAN),
+                Rewrite.every(TimeWordsPatterns.NAM_NAO_CUNG, TimeWordsMessages.HANG_NAM),
+                Rewrite.every(TimeWordsPatterns.MOI_HANG_SANG_TRUA_2, TimeWordsMessages.REPEATS_TEXT_1_THU_2_3_4),
+                Rewrite.every(TimeWordsPatterns.MOI_HANG_SANG_TRUA, TimeWordsMessages.REPEATS_TEXT_1_THU_2_3_4_2));
         return each(s, TimeWordsMessages.MOI_CU_TIENG_GIO_MOT, m -> {
             int step = m.group(1) == null ? 1 : Integer.parseInt(m.group(1)), a = Integer.parseInt(m.group(3)), b = Integer.parseInt(m.group(4));
             if (m.group(5) != null && b < 12) b += 12;
@@ -217,9 +229,12 @@ public final class TimeWords {
         if (moon != null && repeated && twoLunarDays(s) && lunarRepeat(raw, today).isEmpty())
             return Optional.of(TimeWordsMessages.MINH_DAT_DUOC_TUNG_NGAY);
         if (moon != null && repeated && lunarRepeat(raw, today).isEmpty())
-            return Optional.of(TimeWordsMessages.BOT_CHUA_LAP_DUOC_KIEU.formatted(moon.name(), (moon.date().isEmpty() ? "" : TimeWordsMessages.LA.formatted(moon.date().get().format(DAY)))));
+            return Optional.of(TimeWordsMessages.BOT_CHUA_LAP_DUOC_KIEU.formatted(moon.name(),
+                    (moon.date().isEmpty() ? "" : TimeWordsMessages.LA.formatted(moon.date().get().format(DAY)))));
         if (moon != null && !repeated && moon.date().isEmpty())
-            return Optional.of(TimeWordsMessages.THANG_AM_NAY_KHONG_CO.formatted(moon.day(), (moon.month() == 12 ? TimeWordsMessages.THANG_CHAP_TOI_CHI_CO.formatted(LunarCalendar.next(29, 12, today).map(d -> d.format(DAY)).orElse("?")) : "")));
+            return Optional.of(TimeWordsMessages.THANG_AM_NAY_KHONG_CO.formatted(moon.day(),
+                    (moon.month() == 12 ? TimeWordsMessages.THANG_CHAP_TOI_CHI_CO.formatted(LunarCalendar.next(29, 12, today)
+                    .map(d -> d.format(DAY)).orElse("?")) : "")));
         var months = TimeWordsPatterns.HAI_BA_BON_SAU.matcher(s);
         if (months.find()) return Optional.of(TimeWordsMessages.BOT_CHUA_HO_TRO_LAP.formatted(months.group()));
         var twice = TimeWordsPatterns.NGAY_VOI_VA_HANG.matcher(s);

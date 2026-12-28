@@ -52,7 +52,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
     private final GroupContextService contexts;
     private final WhenReader when;
 
-    public TeamFundHandlerImpl(TeamFundService funds, FundMoneyDialogue moneyTalk, GroupMemberService members, TeamService team, TransferQrService codes, GroupContextService contexts, WhenReader when) {
+    public TeamFundHandlerImpl(TeamFundService funds, FundMoneyDialogue moneyTalk, GroupMemberService members, TeamService team,
+            TransferQrService codes, GroupContextService contexts, WhenReader when) {
         this.funds = funds;
         this.moneyTalk = moneyTalk;
         this.members = members;
@@ -119,7 +120,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
 
     private FeatureResult created(GroupMessage message, String name, long amount, LocalDate due, long opening) {
         String title = Character.toUpperCase(name.charAt(0)) + name.substring(1);
-        var board = funds.create(message.groupId(), message.userId(), title.length() > FundConstants.MAX_NAME ? title.substring(0, FundConstants.MAX_NAME) : title, amount, due, message.today());
+        var board = funds.create(message.groupId(), message.userId(), title.length() > FundConstants.MAX_NAME
+                ? title.substring(0, FundConstants.MAX_NAME) : title, amount, due, message.today());
         funds.log(board.fund(), FundMessages.LOG_CREATED.formatted(message.name(), money(amount)));
         open(message, FundConstants.TALK_STEP);
         var result = FeatureResult.of(FundCodes.FUND_CREATE).with(ResultFields.NAME, title).with(ResultFields.AMOUNT, amount);
@@ -134,14 +136,18 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         String said = message.folded();
         var query = FeatureResult.of(FundCodes.FUND_QUERY);
         if (UNPAID.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "unpaid").say(FundView.unpaid(board)));
-        if (COLLECTED.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "collected").say(FundMessages.COLLECTED.formatted(money(board.collected()), board.payers().size(), FundView.waiting(board))));
-        if (BALANCE.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "balance").say(FundMessages.BALANCE.formatted(board.fund().getName(), money(board.balance()))));
+        if (COLLECTED.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "collected")
+                .say(FundMessages.COLLECTED.formatted(money(board.collected()), board.payers().size(), FundView.waiting(board))));
+        if (BALANCE.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "balance")
+                .say(FundMessages.BALANCE.formatted(board.fund().getName(), money(board.balance()))));
         if (EXPENSES.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "expenses").say(FundView.expenses(board)));
         if (REMIND.matcher(said).matches()) return Optional.of(remind(message, board));
         if (EXPORT.matcher(said).matches()) return Optional.of(FeatureResult.of(FundCodes.EXPORT).with(ResultFields.KIND, "fund").say(FundView.export(board)));
         if (!HISTORY.matcher(said).matches()) return Optional.empty();
         var zone = message.group().get().zone();
-        String lines = funds.history(board.fund()).stream().limit(FundConstants.MAX_LOG_SHOWN).map(l -> FundMessages.HISTORY_LINE.formatted(FundView.day(LocalDate.ofInstant(Instant.ofEpochSecond(l.getAt()), zone)), l.getText())).collect(Collectors.joining());
+        String lines = funds.history(board.fund()).stream().limit(FundConstants.MAX_LOG_SHOWN)
+                .map(l -> FundMessages.HISTORY_LINE.formatted(FundView.day(LocalDate.ofInstant(Instant.ofEpochSecond(l.getAt()), zone)),
+                l.getText())).collect(Collectors.joining());
         return Optional.of(FeatureResult.of(FundCodes.FUND_HISTORY).say(FundMessages.HISTORY.formatted(board.fund().getName(), lines)));
     }
 
@@ -151,7 +157,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         if (board.unpaid().isEmpty()) return result.say(FundMessages.UNPAID_NONE);
         if (message.today().equals(board.fund().getRemindedOn())) return result.say(FundMessages.REMINDED_TODAY);
         funds.change(board.fund(), f -> f.setRemindedOn(message.today()));
-        return result.say(FundMessages.REMIND.formatted(board.fund().getName(), FundView.names(board.unpaid()), money(board.fund().getAmount()), FundView.due(board)));
+        return result.say(FundMessages.REMIND.formatted(board.fund().getName(), FundView.names(board.unpaid()),
+                money(board.fund().getAmount()), FundView.due(board)));
     }
 
     // ------------------------------------------------------------------ chỉnh quỹ
@@ -160,16 +167,22 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         String said = message.folded();
         var set = FeatureResult.of(FundCodes.FUND_SET);
         Matcher due = DUE.matcher(said);
-        if (due.matches()) return when.date(message.original(due, 1), message.now()).map(d -> allowed(message, board, f -> f.setDueOn(d), set.with(ResultFields.DUE, d).say(FundMessages.DUE_SET.formatted(FundView.day(d), board.fund().getRemindBefore()))));
+        if (due.matches()) return when.date(message.original(due, 1), message.now())
+                .map(d -> allowed(message, board, f -> f.setDueOn(d), set.with(ResultFields.DUE, d)
+                .say(FundMessages.DUE_SET.formatted(FundView.day(d), board.fund().getRemindBefore()))));
         Matcher treasurer = TREASURER.matcher(said);
-        if (treasurer.matches() && FundNames.person(message.original(treasurer, 1))) return Optional.of(treasurer(message, board, message.original(treasurer, 1)));
+        if (treasurer.matches() && FundNames.person(message.original(treasurer, 1))) return Optional.of(treasurer(message, board,
+                message.original(treasurer, 1)));
         Matcher exempt = EXEMPT.matcher(said);
         if (exempt.matches()) return Optional.of(exempt(message, board, message.original(exempt, 1)));
         Matcher half = HALF.matcher(said);
         if (half.matches() && FundNames.person(message.original(half, 1))) return Optional.of(half(message, board, message.original(half, 1)));
-        if (MONTHLY.matcher(said).matches()) return Optional.of(allowed(message, board, f -> f.setMonthly(true), set.with(ResultFields.REPEAT, "monthly").say(FundMessages.MONTHLY)));
+        if (MONTHLY.matcher(said).matches()) return Optional.of(allowed(message, board, f -> f.setMonthly(true),
+                set.with(ResultFields.REPEAT, "monthly").say(FundMessages.MONTHLY)));
         Matcher before = REMIND_BEFORE.matcher(said);
-        if (before.matches()) return Optional.of(allowed(message, board, f -> f.setRemindBefore(Integer.parseInt(before.group(1))), set.with(ResultFields.REMIND_BEFORE, before.group(1)).say(FundMessages.REMIND_BEFORE.formatted(Integer.parseInt(before.group(1))))));
+        if (before.matches()) return Optional.of(allowed(message, board, f -> f.setRemindBefore(Integer.parseInt(before.group(1))),
+                set.with(ResultFields.REMIND_BEFORE, before.group(1))
+                .say(FundMessages.REMIND_BEFORE.formatted(Integer.parseInt(before.group(1))))));
         Matcher rename = RENAME.matcher(said);
         if (rename.matches()) {
             String name = message.original(rename, 1);
@@ -187,7 +200,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         if (value.isEmpty()) return Optional.empty();
         long old = board.fund().getAmount();
         long now = more ? old + value.getAsLong() : value.getAsLong();
-        var result = FeatureResult.of(FundCodes.FUND_SET).with(more ? "extra" : "amount", value.getAsLong()).say(more ? FundMessages.EXTRA.formatted(money(value.getAsLong()), money(now)) : FundMessages.AMOUNT.formatted(money(now)));
+        var result = FeatureResult.of(FundCodes.FUND_SET).with(more ? "extra" : "amount", value.getAsLong())
+                .say(more ? FundMessages.EXTRA.formatted(money(value.getAsLong()), money(now)) : FundMessages.AMOUNT.formatted(money(now)));
         if (treasurer(message, board.fund())) funds.log(board.fund(), FundMessages.LOG_AMOUNT.formatted(message.name(), money(old), money(now)));
         return Optional.of(allowed(message, board, f -> f.setAmount(now), result));
     }
@@ -211,7 +225,9 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         var known = members.find(message.groupId(), name);
         if (known.isEmpty()) return FeatureResult.ask(FundMessages.TREASURER_UNKNOWN.formatted(name, name));
         if (treasurer(message, board.fund())) funds.log(board.fund(), FundMessages.LOG_TREASURER.formatted(message.name(), known.get().name()));
-        return allowed(message, board, f -> f.setTreasurerId(known.get().userId()), FeatureResult.of(FundCodes.FUND_SET).with(ResultFields.TREASURER, known.get().name()).say(FundMessages.TREASURER.formatted(known.get().name(), known.get().name())));
+        return allowed(message, board, f -> f.setTreasurerId(known.get().userId()), FeatureResult.of(FundCodes.FUND_SET)
+                .with(ResultFields.TREASURER, known.get().name())
+                .say(FundMessages.TREASURER.formatted(known.get().name(), known.get().name())));
     }
 
     private FeatureResult exempt(GroupMessage message, FundBoard board, String said) {
@@ -227,7 +243,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         if (!treasurer(message, board.fund())) return onlyTreasurer(board);
         long amount = board.fund().getAmount() / 2;
         funds.changeMember(funds.member(board.fund(), name), m -> m.setOwnAmount(amount));
-        return FeatureResult.of(FundCodes.FUND_SET).with(ResultFields.PERSON, name).with(ResultFields.RATIO, "half").say(FundMessages.HALF.formatted(name, money(amount)));
+        return FeatureResult.of(FundCodes.FUND_SET).with(ResultFields.PERSON, name).with(ResultFields.RATIO, "half")
+                .say(FundMessages.HALF.formatted(name, money(amount)));
     }
 
     // ------------------------------------------------------------------ mã QR, chia dư, đóng quỹ
@@ -238,7 +255,9 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         if (SPLIT_REST.matcher(said).matches()) return Optional.of(FeatureResult.of(FundCodes.FUND_SPLIT_REST).say(rest(board)));
         if (CLOSE.matcher(said).matches()) {
             if (treasurer(message, board.fund())) funds.log(board.fund(), FundMessages.LOG_CLOSED.formatted(message.name()));
-            return Optional.of(allowed(message, board, f -> f.setStatus(FundStatus.CLOSED), FeatureResult.of(FundCodes.FUND_CLOSE).say(FundMessages.CLOSED.formatted(board.fund().getName(), money(board.collected()), money(board.spent()), money(board.balance())))));
+            return Optional.of(allowed(message, board, f -> f.setStatus(FundStatus.CLOSED), FeatureResult.of(FundCodes.FUND_CLOSE)
+                    .say(FundMessages.CLOSED.formatted(board.fund().getName(), money(board.collected()), money(board.spent()),
+                    money(board.balance())))));
         }
         if (!CANCEL.matcher(said).matches()) return Optional.empty();
         if (!treasurer(message, board.fund())) return Optional.of(onlyTreasurer(board));
@@ -253,7 +272,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         var profile = codes.profile(message.userId());
         if (profile.isEmpty()) return result.say(FundMessages.QR_NEED_ACCOUNT);
         long amount = board.fund().getAmount();
-        return result.say(FundMessages.QR_CAPTION.formatted(board.fund().getName(), money(amount))).picture(codes.image(profile.get(), QrRequest.of(amount, ChatLanguage.fold(board.fund().getName()))));
+        return result.say(FundMessages.QR_CAPTION.formatted(board.fund().getName(), money(amount)))
+                .picture(codes.image(profile.get(), QrRequest.of(amount, ChatLanguage.fold(board.fund().getName()))));
     }
 
     private static String rest(FundBoard board) {
@@ -262,7 +282,8 @@ public class TeamFundHandlerImpl implements GroupFeatureHandler {
         if (balance <= 0 || people == 0) return FundMessages.SPLIT_NONE;
         long each = balance / people / 1000 * 1000;
         long left = balance - each * people;
-        return FundMessages.SPLIT_REST.formatted(money(balance), people, money(each), left == 0 ? "" : FundMessages.SPLIT_LEFT.formatted(money(left)), money(each));
+        return FundMessages.SPLIT_REST.formatted(money(balance), people, money(each), left == 0 ? ""
+                : FundMessages.SPLIT_LEFT.formatted(money(left)), money(each));
     }
 
     private Optional<FeatureResult> confirmCancel(GroupMessage message, FundBoard board) {

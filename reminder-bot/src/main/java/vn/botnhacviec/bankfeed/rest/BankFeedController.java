@@ -25,8 +25,10 @@ public class BankFeedController {
     }
 
     @PostMapping(BankFeedConstants.PATH)
-    public ResponseEntity<Map<String, Boolean>> receive(@PathVariable String token, @RequestHeader(value = BankFeedConstants.SIGNATURE_HEADER, required = false) String signature,
-                                                        @RequestHeader(value = BankFeedConstants.TIMESTAMP_HEADER, required = false) String timestamp, @RequestBody byte[] body) {
+    public ResponseEntity<Map<String, Boolean>> receive(@PathVariable String token,
+            @RequestHeader(value = BankFeedConstants.SIGNATURE_HEADER, required = false) String signature,
+                                                        @RequestHeader(value = BankFeedConstants.TIMESTAMP_HEADER,
+                                                                required = false) String timestamp, @RequestBody byte[] body) {
         return switch (inbox.receive(token, signature, timestamp, body)) {
             case ACCEPTED -> ResponseEntity.ok(Map.of("success", true));
             case REFUSED -> ResponseEntity.status(HttpCodes.FORBIDDEN).body(Map.of("success", false));

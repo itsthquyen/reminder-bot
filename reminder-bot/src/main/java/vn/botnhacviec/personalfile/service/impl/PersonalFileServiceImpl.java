@@ -88,10 +88,12 @@ public class PersonalFileServiceImpl implements PersonalFileService {
                 // Trên Linux, thư viện nhận giọng nói cần biết chỗ đặt tệp .so đi kèm
                 String arch=PersonalFilePatterns.AARCH_ARM.matcher(System.getProperty("os.arch")).matches()?"arm64":"x64";
                 String old=builder.environment().getOrDefault("LD_LIBRARY_PATH","");
-                builder.environment().put("LD_LIBRARY_PATH",local.getParent().resolve("node_modules").resolve("sherpa-onnx-linux-"+arch)+(old.isBlank()?"":":"+old));
+                builder.environment().put("LD_LIBRARY_PATH",local.getParent().resolve("node_modules")
+                        .resolve("sherpa-onnx-linux-"+arch)+(old.isBlank()?"":":"+old));
             }
             process=builder.start();
-            DocumentTextExtractor.check(process.waitFor(PersonalFileLimits.READER_SECONDS,TimeUnit.SECONDS) && process.exitValue()==0 && Files.isRegularFile(output) && Files.size(output)<200000,PersonalFileMessages.KHONG_NHAN_DANG_DUOC_HAY);
+            DocumentTextExtractor.check(process.waitFor(PersonalFileLimits.READER_SECONDS,TimeUnit.SECONDS) && process.exitValue()==0
+                    && Files.isRegularFile(output) && Files.size(output)<200000,PersonalFileMessages.KHONG_NHAN_DANG_DUOC_HAY);
             String text=Files.readString(output).strip();
             DocumentTextExtractor.check(!text.isEmpty(),PersonalFileMessages.KHONG_TIM_THAY_NOI_DUNG);
             String hint=voice?text.substring(0,Math.min(text.length(),PersonalFileLimits.MAX_VOICE_HINT)):DocumentTextExtractor.receipt(text);

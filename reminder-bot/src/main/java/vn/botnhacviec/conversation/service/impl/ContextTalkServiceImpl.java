@@ -43,7 +43,8 @@ public class ContextTalkServiceImpl implements ContextTalkService {
     private final ConversationFocusService focus;
     private final ChoicePromptService choices;
 
-    public ContextTalkServiceImpl(ContextGuesserService guesser, ConversationMemoryService memory, FeatureContextService features, ConversationFocusService focus, ChoicePromptService choices) {
+    public ContextTalkServiceImpl(ContextGuesserService guesser, ConversationMemoryService memory, FeatureContextService features,
+            ConversationFocusService focus, ChoicePromptService choices) {
         this.guesser = guesser;
         this.memory = memory;
         this.features = features;
@@ -73,7 +74,8 @@ public class ContextTalkServiceImpl implements ContextTalkService {
 
     private Optional<ContextGuess> guess(long account, String text) {
         // Đang chờ “đồng ý” hay “hủy” thì câu trả lời thuộc về lời xác nhận đó. Câu một, hai chữ thì phần lõi đã hiểu
-        if (SPACE.split(text.strip()).length < FEWEST_WORDS || WAITING_FOR_YES.stream().anyMatch(slot -> focus.get(account, slot, Object.class) != null)) return Optional.empty();
+        if (SPACE.split(text.strip()).length < FEWEST_WORDS
+                || WAITING_FOR_YES.stream().anyMatch(slot -> focus.get(account, slot, Object.class) != null)) return Optional.empty();
         var talking = features.current(account);
         // Tính năng chưa có trong bộ câu ngữ cảnh thì để chính nó lo
         if (talking.isPresent() && !ContextTalkConstants.LEARNED_FEATURES.contains(talking.get().kind())) return Optional.empty();
@@ -137,15 +139,22 @@ public class ContextTalkServiceImpl implements ContextTalkService {
             return Decision.of(Optional.of(NAMED_IS.formatted(turn.text.substring(named.start(name), named.end(name)), named.group(name + 1))));
         }
         var back = BACK_TO.matcher(turn.said);
-        if (back.matches() && turn.said.length() == turn.text.length() && memory.recent(turn.account).entry() != null) return Decision.of(Optional.of(NAMED_IS.formatted(turn.text.substring(back.start(1), back.end(1)), back.group(2))));
+        if (back.matches() && turn.said.length() == turn.text.length()
+                && memory.recent(turn.account)
+                .entry() != null) return Decision.of(Optional.of(NAMED_IS.formatted(turn.text.substring(back.start(1), back.end(1)),
+                back.group(2))));
         var qr = QR_AMOUNT.matcher(turn.said);
-        if (qr.matches() && features.current(turn.account).filter(f -> f.kind() == FeatureKind.TRANSFER_QR).isPresent()) return Decision.of(Optional.of(QR_IS.formatted(qr.group(1))));
+        if (qr.matches() && features.current(turn.account).filter(f -> f.kind() == FeatureKind.TRANSFER_QR)
+                .isPresent()) return Decision.of(Optional.of(QR_IS.formatted(qr.group(1))));
         if (features.current(turn.account).filter(f -> f.kind() == FeatureKind.KEEPING_PLACE).isPresent()) {
             var place = NOT_THERE.matcher(turn.text.strip());
             return Decision.of(place.matches() ? Optional.of(PLACED.formatted(place.group(1))) : Optional.empty());
         }
         var dropped = NAMED_DROP.matcher(turn.said);
-        if (dropped.matches() && turn.said.length() == turn.text.length() && memory.recent(turn.account).entry() != null) return Decision.of(Optional.of(NAMED_OFF.formatted(turn.text.substring(dropped.start(1), dropped.end(1)))));
+        if (dropped.matches() && turn.said.length() == turn.text.length()
+                && memory.recent(turn.account)
+                .entry() != null) return Decision.of(Optional.of(NAMED_OFF.formatted(turn.text.substring(dropped.start(1),
+                dropped.end(1)))));
         return Decision.next();
     }
 
@@ -153,7 +162,9 @@ public class ContextTalkServiceImpl implements ContextTalkService {
     private Decision<Optional<String>> reminderOrDebt(DirectTalk turn) {
         if (RecentKind.REMINDER.equals(turn.last)) return Decision.of(aboutReminder(turn.said, turn.text.strip()));
         turn.recalled = RECALLED.matcher(turn.said);
-        if (RecentKind.DEBT.equals(turn.last)) return Decision.of(turn.recalled.matches() ? Optional.of(DEBT_IS.formatted(turn.recalled.group(1))) : SETTLED.matcher(turn.said).matches() ? Optional.of(DEBT_DONE) : Optional.empty());
+        if (RecentKind.DEBT.equals(turn.last)) return Decision.of(turn.recalled.matches()
+                ? Optional.of(DEBT_IS.formatted(turn.recalled.group(1))) : SETTLED.matcher(turn.said).matches() ? Optional.of(DEBT_DONE)
+                : Optional.empty());
         return Decision.next();
     }
 
@@ -174,13 +185,15 @@ public class ContextTalkServiceImpl implements ContextTalkService {
     }
 
     private static Optional<String> aboutReminder(String said, String text) {
-        if (STOP_REMINDING.matcher(said).matches() || DROP_IT.matcher(said).matches() || DROP_RECENT.matcher(said).matches() || DROP_TO_REDO.matcher(said).matches()) return Optional.of(CANCEL_IT);
+        if (STOP_REMINDING.matcher(said).matches() || DROP_IT.matcher(said).matches() || DROP_RECENT.matcher(said).matches()
+                || DROP_TO_REDO.matcher(said).matches()) return Optional.of(CANCEL_IT);
         var early = EARLY.matcher(said);
         if (early.matches()) return Optional.of(REMIND_EARLY.formatted(early.group(1) == null ? early.group(2) : early.group(1)));
         if (EVERY_WEEK.matcher(said).matches()) return Optional.of(WEEKLY);
         if (EVERY_DAY.matcher(said).matches()) return Optional.of(DAILY);
         var both = NEW_DAY_AND_TIME.matcher(said);
-        if (both.matches() && said.length() == text.length()) return Optional.of(MOVE_TO_BOTH.formatted(text.substring(both.start(2), both.end(2)), text.substring(both.start(1), both.end(1))));
+        if (both.matches() && said.length() == text.length()) return Optional.of(MOVE_TO_BOTH.formatted(text.substring(both.start(2),
+                both.end(2)), text.substring(both.start(1), both.end(1))));
         var time = NEW_TIME.matcher(said);
         if (time.matches() && said.length() == text.length()) {
             int which = time.group(1) == null ? 2 : 1;
@@ -200,22 +213,28 @@ public class ContextTalkServiceImpl implements ContextTalkService {
         // Riêng khoản nợ thì câu ngắn cũng nhận ra trước: phần lõi luôn hỏi lại trước khi sửa sổ nợ
         boolean wordy = SPACE.split(text.strip()).length >= WORDY;
         String said = ChatLanguage.fold(text);
-        return reliable(account, text).filter(g -> !(DEBTS.contains(g.act()) ? HALF_PAID : NEW_ENTRY).matcher(said).matches()).filter(g -> (wordy || DEBTS.contains(g.act()) && !PLAIN_CORRECTION.matcher(ChatLanguage.fold(text)).lookingAt()) && g.gentle() && g.sure() >= CERTAIN && CORRECTIONS.contains(g.act())).map(ContextGuess::command).orElse(text);
+        return reliable(account, text).filter(g -> !(DEBTS.contains(g.act()) ? HALF_PAID : NEW_ENTRY).matcher(said).matches())
+                .filter(g -> (wordy || DEBTS.contains(g.act()) && !PLAIN_CORRECTION.matcher(ChatLanguage.fold(text)).lookingAt())
+                && g.gentle() && g.sure() >= CERTAIN && CORRECTIONS.contains(g.act())).map(ContextGuess::command).orElse(text);
     }
 
     @Override
     public boolean moves(long account, String text, String content) {
-        return !TASK_TO_MOVE.matcher(text).matches() && TalkWordsPatterns.MOVING.matcher(TextNormalizer.lower(content)).matches() && guess(account, text).filter(g -> g.act().equals(ContextAct.REMIND_MOVE.key()) && g.sure() >= FAIRLY).isPresent();
+        return !TASK_TO_MOVE.matcher(text).matches() && TalkWordsPatterns.MOVING.matcher(TextNormalizer.lower(content)).matches()
+                && guess(account, text).filter(g -> g.act().equals(ContextAct.REMIND_MOVE.key()) && g.sure() >= FAIRLY).isPresent();
     }
 
     @Override
     public Optional<FeatureResult> correctionToConfirm(long account, String text) {
         var money = AMOUNT.matcher(text);
-        if (money.find() && TalkWords.namesNoPurchase(money.replaceFirst(" "))) return suggest(account, text).or(() -> Optional.of(FeatureResult.ask(WHICH_PURCHASE)));
+        if (money.find() && TalkWords.namesNoPurchase(money.replaceFirst(" "))) return suggest(account, text)
+                .or(() -> Optional.of(FeatureResult.ask(WHICH_PURCHASE)));
         if (money.reset().find() && SOMEONE_ELSE.matcher(ChatLanguage.fold(text)).matches()) return Optional.of(FeatureResult.ask(WHICH_PURCHASE));
         var adjusted = guess(account, text).filter(g -> ADJUSTMENTS.contains(g.act()) && g.sure() >= FAIRLY);
         if (adjusted.isPresent()) return ask(account, text, adjusted);
-        return FIXING.matcher(ChatLanguage.fold(text)).matches() ? ask(account, text, guess(account, text).filter(g -> g.act().equals(ContextAct.EXPENSE_EDIT.key()) && g.sure() >= FAIRLY)) : Optional.empty();
+        return FIXING.matcher(ChatLanguage.fold(text)).matches()
+                ? ask(account, text, guess(account, text).filter(g -> g.act().equals(ContextAct.EXPENSE_EDIT.key()) && g.sure() >= FAIRLY))
+                : Optional.empty();
     }
 
     @Override
@@ -226,7 +245,8 @@ public class ContextTalkServiceImpl implements ContextTalkService {
     private Optional<FeatureResult> ask(long account, String text, Optional<ContextGuess> guess) {
         return guess.filter(g -> g.command() != null && !ChatLanguage.fold(g.command()).equals(ChatLanguage.fold(text)) && !dreaming(text))
                 .map(g -> FeatureResult.of(SUGGESTED).say(choices.ask(account, PhraseGuessMessages.ASK_ONE.formatted(g.command()), null,
-                        new ChoiceOption(PhraseGuessMessages.YES, g.command()), new ChoiceOption(PhraseGuessMessages.NONE_OF_THESE, PhraseGuessMessages.STOP))));
+                        new ChoiceOption(PhraseGuessMessages.YES, g.command()),
+                                new ChoiceOption(PhraseGuessMessages.NONE_OF_THESE, PhraseGuessMessages.STOP))));
     }
 
     @Override

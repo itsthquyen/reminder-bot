@@ -71,7 +71,8 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
             return ItemEditText.say(ItemDeletionMessages.MA_DO_KHONG_NAM_TRONG);
         }
         if (current.ids().size() > 1 && number == null) {
-            shownItemMemoryService.remember(account, new ShownItems(false, current.ids(), ItemEditStep.CHOOSE_DELETE, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null, current.versions()));
+            shownItemMemoryService.remember(account, new ShownItems(false, current.ids(), ItemEditStep.CHOOSE_DELETE, time.now()
+                    .plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null, current.versions()));
             return ItemEditText.say(ItemDeletionMessages.BAN_MUON_XOA_GHI_CHU.formatted(current.ids().stream()
                     .map(id -> "#" + id).collect(Collectors.joining(", "))));
         }
@@ -86,7 +87,9 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
             }
             var r = item.get();
             version = r.getUpdatedAt();
-            question = ItemDeletionMessages.BAN_MUON_HUY_VAO.formatted((r.isRecurring() ? ItemDeletionMessages.CA_LICH_NHAC_LAP : ItemDeletionMessages.LOI_NHAC), id, VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), time.nowIn(user.zone()).toLocalDate()));
+            question = ItemDeletionMessages.BAN_MUON_HUY_VAO.formatted((r.isRecurring() ? ItemDeletionMessages.CA_LICH_NHAC_LAP
+                    : ItemDeletionMessages.LOI_NHAC), id, VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()),
+                    time.nowIn(user.zone()).toLocalDate()));
         } else {
             var target = notes.deletionTarget(user.getId(), id);
             if (target.isEmpty()) {

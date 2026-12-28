@@ -32,7 +32,9 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
     private static final FollowUpText.Words MORE = FollowUpText.Words.of(FollowUpTextPatterns.BASE, DebtFollowUpResolverMessages.NO_HAN_ONG_CO_HO);
 
     /** Sửa sổ nợ luôn có bước xác nhận, nên lời còn ngờ ngợ cũng nhận. */
-    private static final FollowUpText.Words GUESSING = FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpTextMessages.KHOAN_TIEN_SO_HET_TONG, DebtFollowUpResolverMessages.GUESSING);
+    private static final FollowUpText.Words GUESSING =
+            FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpTextMessages.KHOAN_TIEN_SO_HET_TONG,
+            DebtFollowUpResolverMessages.GUESSING);
 
     private final FinanceFocusService financeFocusService;
     private final ChoicePromptService choices;
@@ -49,9 +51,13 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
         var open = financeFocusService.balances(uid);
         if (open.isEmpty() || !amount.find() || !FollowUpText.marked(s) || EverydayText.bareAmount(s)) return null;
         String value = EverydayText.compact(spoken.substring(amount.start(1), amount.end(1)));
-        if (!FollowUpText.left(spoken.substring(0, amount.start(1)) + " " + spoken.substring(amount.end(1)), FollowUpText.MONEY_FILL, plain).isEmpty()) return null;
-        return new PhraseStep(null, choices.ask(account, DebtFollowUpResolverMessages.WHOSE_DEBT.formatted(value), null, open.stream().limit(DebtFollowUpResolverMessages.MOST_NAMES)
-                .map(d -> new ChoiceOption(d.name() + " · " + EverydayText.money(d.amount()), (d.receivable() ? DebtFollowUpResolverCommands.NO_TOI : DebtFollowUpResolverCommands.TOI_NO).formatted(d.name(), value))).toArray(ChoiceOption[]::new)));
+        if (!FollowUpText.left(spoken.substring(0, amount.start(1)) + " " + spoken.substring(amount.end(1)), FollowUpText.MONEY_FILL, plain)
+                .isEmpty()) return null;
+        return new PhraseStep(null, choices.ask(account, DebtFollowUpResolverMessages.WHOSE_DEBT.formatted(value), null, open.stream()
+                .limit(DebtFollowUpResolverMessages.MOST_NAMES)
+                .map(d -> new ChoiceOption(d.name() + " · " + EverydayText.money(d.amount()),
+                        (d.receivable() ? DebtFollowUpResolverCommands.NO_TOI : DebtFollowUpResolverCommands.TOI_NO)
+                        .formatted(d.name(), value))).toArray(ChoiceOption[]::new)));
     }
 
     @Override
@@ -97,7 +103,9 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
             turn.s = turn.s.substring(called.end()).strip();
             turn.g = ChatLanguage.fold(turn.s);
         } else if (!RecentKind.DEBT.equals(turn.recent.last())) return Decision.of(null);
-        if (financeFocusService.balances(turn.uid).stream().anyMatch(DebtBalance::receivable) && DebtFollowUpResolverPatterns.CON_NHUNG_AI_NUA.matcher(turn.g).matches()) return Decision.of(PhraseStep.as(DebtFollowUpResolverCommands.AI_NO_TOI));
+        if (financeFocusService.balances(turn.uid).stream().anyMatch(DebtBalance::receivable)
+                && DebtFollowUpResolverPatterns.CON_NHUNG_AI_NUA.matcher(turn.g)
+                .matches()) return Decision.of(PhraseStep.as(DebtFollowUpResolverCommands.AI_NO_TOI));
         turn.last = financeFocusService.lastBalance(turn.uid, turn.account).orElse(null);
         turn.plain = FollowUpText.plain(turn.s);
         if (turn.last == null) return Decision.of(whose(turn.uid, turn.account, turn.s, turn.plain));
@@ -112,7 +120,10 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
         // "thứ 6 nhắc mình đòi nó": bot phải nhớ "nó" là ai
         if (DebtFollowUpResolverPatterns.NHAC.matcher(turn.g).matches()) {
             var ask = DebtFollowUpResolverPatterns.NHAC_MINH_TOI_TUI.matcher(turn.g);
-            if (ask.matches()) return Decision.of(PhraseStep.as(turn.s.substring(0, ask.end(1)).strip() + " " + turn.s.substring(ask.start(2), ask.end(2)) + " " + (ask.group(2).equals(ConversationWords.TRA) ? "" : DebtFollowUpResolverCommands.NO) + turn.who + " " + turn.last.amount() / 1000 + "k"));
+            if (ask.matches()) return Decision.of(PhraseStep.as(turn.s.substring(0, ask.end(1)).strip() + " "
+                    + turn.s.substring(ask.start(2), ask.end(2)) + " "
+                    + (ask.group(2).equals(ConversationWords.TRA) ? "" : DebtFollowUpResolverCommands.NO) + turn.who + " "
+                    + turn.last.amount() / 1000 + "k"));
             return Decision.of(null);
         }
         return Decision.next();
@@ -138,36 +149,56 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
         turn.rest = turn.spoken.substring(0, turn.amount.start(1)) + " " + turn.spoken.substring(turn.amount.end(1));
         if (turn.amount.find()) return Decision.of(null);
         turn.rf = ChatLanguage.fold(turn.rest);
-        if (DebtFollowUpResolverPatterns.DA_VUA_MOI_NHAN.matcher(turn.g).matches() || DebtFollowUpResolverPatterns.NHAM_LON_SAI_LUC.matcher(turn.rf).matches() && financeFocusService.lastDebtWasPayment(turn.uid, turn.account)) return Decision.of(null);
-        if (DebtFollowUpResolverPatterns.VAY_MUON_LAY_THEM.matcher(turn.rf).matches() || turn.last.receivable() && DebtFollowUpResolverPatterns.THEM.matcher(turn.rf).matches() && FollowUpText.left(turn.rest, MORE, turn.plain).isEmpty())
-            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.CHO_VAY_THEM.formatted(turn.who, turn.value) : DebtFollowUpResolverCommands.VAY_THEM.formatted(turn.who, turn.value)));
+        if (DebtFollowUpResolverPatterns.DA_VUA_MOI_NHAN.matcher(turn.g).matches()
+                || DebtFollowUpResolverPatterns.NHAM_LON_SAI_LUC.matcher(turn.rf).matches()
+                && financeFocusService.lastDebtWasPayment(turn.uid, turn.account)) return Decision.of(null);
+        if (DebtFollowUpResolverPatterns.VAY_MUON_LAY_THEM.matcher(turn.rf).matches() || turn.last.receivable()
+                && DebtFollowUpResolverPatterns.THEM.matcher(turn.rf).matches() && FollowUpText.left(turn.rest, MORE, turn.plain).isEmpty())
+            return Decision.of(PhraseStep.as(turn.last.receivable()
+                    ? DebtFollowUpResolverCommands.CHO_VAY_THEM.formatted(turn.who, turn.value)
+                    : DebtFollowUpResolverCommands.VAY_THEM.formatted(turn.who, turn.value)));
         if (DebtFollowUpResolverPatterns.TRA_DUA_GUI_CHUYEN.matcher(turn.rf).matches() && FollowUpText.left(turn.rest, PAY, turn.plain).isEmpty())
-            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.TRA_TOI.formatted(turn.who, turn.value) : DebtFollowUpResolverCommands.DA_TRA.formatted(turn.who, turn.value)));
+            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.TRA_TOI.formatted(turn.who, turn.value)
+                    : DebtFollowUpResolverCommands.DA_TRA.formatted(turn.who, turn.value)));
         if (FollowUpText.left(turn.rest, GUESSING, turn.plain).isEmpty() && !financeFocusService.lastDebtWasPayment(turn.uid, turn.account))
-            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.NO_TOI.formatted(turn.who, turn.value) : DebtFollowUpResolverCommands.TOI_NO.formatted(turn.who, turn.value)));
+            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.NO_TOI.formatted(turn.who, turn.value)
+                    : DebtFollowUpResolverCommands.TOI_NO.formatted(turn.who, turn.value)));
         return Decision.next();
     }
 
     /** "Hoa cũng vay 300k", "còn Hoa 300k". */
     private Decision<PhraseStep> anotherDebtor(DebtTalk turn) {
         // "Hoa cũng vay 300k", "còn Hoa 300k"
-        var other = FollowUpText.left(turn.rest, FollowUpText.Words.of(FollowUpTextPatterns.BASE, DebtFollowUpResolverMessages.CUNG_NUA_VAY_MUON_CA), turn.plain);
+        var other = FollowUpText.left(turn.rest, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                DebtFollowUpResolverMessages.CUNG_NUA_VAY_MUON_CA), turn.plain);
         if (!other.isEmpty() && other.size() <= 3 && DebtFollowUpResolverPatterns.CUNG_NUA_CON_THI.matcher(turn.rf).matches() && turn.last.receivable()) {
             String name = String.join(" ", other);
             var original = DebtFollowUpResolverPatterns.exactly(name).matcher(turn.rest);
-            if (original.find() && Character.isUpperCase(original.group().charAt(0))) return Decision.of(PhraseStep.as(DebtFollowUpResolverCommands.MUON_TOI.formatted(original.group(), turn.value)));
+            if (original.find() && Character.isUpperCase(original.group()
+                    .charAt(0))) return Decision.of(PhraseStep.as(DebtFollowUpResolverCommands.MUON_TOI.formatted(original.group(),
+                    turn.value)));
         }
         return Decision.of(null);
     }
 
     /** "trả hết rồi", "còn bao nhiêu". */
     private Decision<PhraseStep> withoutAmount(DebtTalk turn) {
-        String unnamed = ChatLanguage.fold(turn.s).equals(ChatLanguage.fold(turn.who)) ? turn.s : DebtFollowUpResolverPatterns.toPerson(turn.who).matcher(turn.s).replaceFirst("");
-        if (DebtFollowUpResolverPatterns.TRA_DUA_GUI_CHUYEN_2.matcher(turn.g).matches() && DebtFollowUpResolverPatterns.HET_DU_XONG_ROI.matcher(turn.g).matches() && !DebtFollowUpResolverPatterns.CHUA_KHONG_MAI_SE.matcher(turn.g).matches()
-                && FollowUpText.left(unnamed, FollowUpText.Words.of(FollowUpTextPatterns.BASE, DebtFollowUpResolverMessages.NO_HAN_ONG_CO_HO_2), turn.plain).isEmpty())
-            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.TRA_TOI_2.formatted(turn.who, turn.last.amount()) : DebtFollowUpResolverCommands.DA_TRA_HET_NO.formatted(turn.who)));
-        if (DebtFollowUpResolverPatterns.BAO_NHIEU_NHIU_MAY.matcher(turn.g).matches() && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, DebtFollowUpResolverMessages.NO_HAN_ONG_CO_HO_3), turn.plain).isEmpty() && !DebtFollowUpResolverPatterns.MOI_NGUOI_TONG_CONG.matcher(turn.g).matches())
-            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.CON_NO_TOI_BAO_NHIEU.formatted(turn.who) : DebtFollowUpResolverCommands.TOI_CON_NO_BAO_NHIEU.formatted(turn.who)));
+        String unnamed = ChatLanguage.fold(turn.s).equals(ChatLanguage.fold(turn.who)) ? turn.s
+                : DebtFollowUpResolverPatterns.toPerson(turn.who).matcher(turn.s).replaceFirst("");
+        if (DebtFollowUpResolverPatterns.TRA_DUA_GUI_CHUYEN_2.matcher(turn.g).matches()
+                && DebtFollowUpResolverPatterns.HET_DU_XONG_ROI.matcher(turn.g).matches()
+                && !DebtFollowUpResolverPatterns.CHUA_KHONG_MAI_SE.matcher(turn.g).matches()
+                && FollowUpText.left(unnamed, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                        DebtFollowUpResolverMessages.NO_HAN_ONG_CO_HO_2), turn.plain).isEmpty())
+            return Decision.of(PhraseStep.as(turn.last.receivable()
+                    ? DebtFollowUpResolverCommands.TRA_TOI_2.formatted(turn.who, turn.last.amount())
+                    : DebtFollowUpResolverCommands.DA_TRA_HET_NO.formatted(turn.who)));
+        if (DebtFollowUpResolverPatterns.BAO_NHIEU_NHIU_MAY.matcher(turn.g).matches()
+                && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                DebtFollowUpResolverMessages.NO_HAN_ONG_CO_HO_3), turn.plain).isEmpty()
+                && !DebtFollowUpResolverPatterns.MOI_NGUOI_TONG_CONG.matcher(turn.g).matches())
+            return Decision.of(PhraseStep.as(turn.last.receivable() ? DebtFollowUpResolverCommands.CON_NO_TOI_BAO_NHIEU.formatted(turn.who)
+                    : DebtFollowUpResolverCommands.TOI_CON_NO_BAO_NHIEU.formatted(turn.who)));
         return Decision.of(null);
     }
 }

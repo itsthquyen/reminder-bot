@@ -10,7 +10,8 @@ public final class PublicAddress {
     }
 
     public static boolean isPublic(InetAddress address) {
-        if (address.isAnyLocalAddress() || address.isLoopbackAddress() || address.isLinkLocalAddress() || address.isSiteLocalAddress() || address.isMulticastAddress()) return false;
+        if (address.isAnyLocalAddress() || address.isLoopbackAddress() || address.isLinkLocalAddress() || address.isSiteLocalAddress()
+                || address.isMulticastAddress()) return false;
         byte[] b = address.getAddress();
         return address instanceof Inet4Address ? publicV4(b[0] & 0xFF, b[1] & 0xFF, b[2] & 0xFF) : publicV6(b);
     }

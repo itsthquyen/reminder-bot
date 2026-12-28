@@ -79,9 +79,11 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
             String device = "";
             for (int i = 1; i <= connect.groupCount(); i++) if (connect.group(i) != null) device = message.original(connect, i);
             open(message, "");
-            return Optional.of(FeatureResult.of(CalendarFeedCodes.CALENDAR_CONNECT).with(ResultFields.DEVICE, device).say(CalendarFeedMessages.START.formatted(device)));
+            return Optional.of(FeatureResult.of(CalendarFeedCodes.CALENDAR_CONNECT).with(ResultFields.DEVICE, device)
+                    .say(CalendarFeedMessages.START.formatted(device)));
         }
-        if (GIVE_LINK.matcher(said).matches() && (said.contains(CalendarFeedWords.LICH) || talking(message))) return Optional.of(link(message, CalendarFeedCodes.CALENDAR_FEED_CREATE));
+        if (GIVE_LINK.matcher(said).matches() && (said.contains(CalendarFeedWords.LICH)
+                || talking(message))) return Optional.of(link(message, CalendarFeedCodes.CALENDAR_FEED_CREATE));
         return Optional.empty();
     }
 
@@ -97,13 +99,18 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> settings(FeatureMessage message) {
         String said = message.folded();
         if (LINK_AGAIN.matcher(said).matches()) return Optional.of(link(message, CalendarFeedCodes.CALENDAR_FEED_SHOW));
-        if (TITLES_OFF.matcher(said).matches()) return Optional.of(set(message, f -> f.setShowTitles(false), CalendarFeedMessages.TITLES_OFF).with(ResultFields.TITLES, false));
-        if (TITLES_ON.matcher(said).matches()) return Optional.of(set(message, f -> f.setShowTitles(true), CalendarFeedMessages.TITLES_ON).with(ResultFields.TITLES, true));
-        if (TIMETABLE.matcher(said).matches()) return Optional.of(set(message, f -> f.setWithTimetable(true), CalendarFeedMessages.TIMETABLE_ON).with(ResultFields.TIMETABLE, true));
-        if (NO_MEDICINE.matcher(said).matches()) return Optional.of(set(message, f -> f.setWithMedicine(false), CalendarFeedMessages.MEDICINE_OFF).with(ResultFields.MEDICINE, false));
+        if (TITLES_OFF.matcher(said).matches()) return Optional.of(set(message, f -> f.setShowTitles(false),
+                CalendarFeedMessages.TITLES_OFF).with(ResultFields.TITLES, false));
+        if (TITLES_ON.matcher(said).matches()) return Optional.of(set(message, f -> f.setShowTitles(true), CalendarFeedMessages.TITLES_ON)
+                .with(ResultFields.TITLES, true));
+        if (TIMETABLE.matcher(said).matches()) return Optional.of(set(message, f -> f.setWithTimetable(true),
+                CalendarFeedMessages.TIMETABLE_ON).with(ResultFields.TIMETABLE, true));
+        if (NO_MEDICINE.matcher(said).matches()) return Optional.of(set(message, f -> f.setWithMedicine(false),
+                CalendarFeedMessages.MEDICINE_OFF).with(ResultFields.MEDICINE, false));
         if (ROTATE.matcher(said).matches()) {
             open(message, "");
-            return Optional.of(FeatureResult.of(CalendarFeedCodes.CALENDAR_FEED_ROTATE).say(CalendarFeedMessages.ROTATED.formatted(feeds.link(feeds.rotate(message.userId())))));
+            return Optional.of(FeatureResult.of(CalendarFeedCodes.CALENDAR_FEED_ROTATE)
+                    .say(CalendarFeedMessages.ROTATED.formatted(feeds.link(feeds.rotate(message.userId())))));
         }
         if (REVOKE.matcher(said).matches()) {
             feeds.revoke(message.userId());
@@ -127,7 +134,8 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
         var result = FeatureResult.of(CalendarFeedCodes.CALENDAR_STATUS);
         var feed = feeds.feed(message.userId());
         if (feed.isEmpty()) return result.say(CalendarFeedMessages.STATUS_NONE);
-        String read = feed.get().getLastReadAt() == null ? CalendarFeedMessages.NEVER_READ : CalendarFeedMessages.READ_AT.formatted(moment(message, feed.get().getLastReadAt()));
+        String read = feed.get().getLastReadAt() == null ? CalendarFeedMessages.NEVER_READ
+                : CalendarFeedMessages.READ_AT.formatted(moment(message, feed.get().getLastReadAt()));
         return result.say(CalendarFeedMessages.STATUS.formatted(moment(message, feed.get().getCreatedAt()), read));
     }
 
@@ -146,10 +154,14 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
         if (ON_DEVICE.matcher(said).matches()) return Optional.of(status(message));
         if (LEAVE.matcher(said).matches()) return Optional.of(FeatureResult.of(CalendarFeedCodes.NONE).say(CalendarFeedMessages.LEFT_IN_BOT));
         if (ADD_ONE.matcher(said).matches()) return latest(message).map(r -> export(message, r));
-        if (!RECURRING_TOO.matcher(said).matches() || !contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(ONE)).isPresent()) return Optional.empty();
+        if (!RECURRING_TOO.matcher(said).matches() || !contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(ONE))
+                .isPresent()) return Optional.empty();
         var repeating = reminders.upcoming(message.userId()).stream().filter(Reminder::isRecurring).toList();
-        return Optional.of(FeatureResult.of(CalendarFeedCodes.CALENDAR_EXPORT_ONE).with(ResultFields.RECURRING, true).say(repeating.isEmpty() ? CalendarFeedMessages.NO_REMINDER
-                : CalendarFeedMessages.ONE.formatted(repeating.getFirst().getContent(), feeds.linkFor(message.userId(), repeating.stream().map(Reminder::getId).toList()), CalendarFeedConstants.ONE_TIME_TTL.toHours())));
+        return Optional.of(FeatureResult.of(CalendarFeedCodes.CALENDAR_EXPORT_ONE).with(ResultFields.RECURRING, true)
+                .say(repeating.isEmpty() ? CalendarFeedMessages.NO_REMINDER
+                : CalendarFeedMessages.ONE.formatted(repeating.getFirst().getContent(),
+                        feeds.linkFor(message.userId(), repeating.stream().map(Reminder::getId).toList()),
+                        CalendarFeedConstants.ONE_TIME_TTL.toHours())));
     }
 
     /** Lịch vừa nói tới, hoặc lịch mới đặt nhất. */
@@ -161,7 +173,8 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
     }
 
     private String text(FeatureMessage message, Reminder r) {
-        return CalendarFeedMessages.ONE.formatted(r.getContent(), feeds.linkFor(message.userId(), List.of(r.getId())), CalendarFeedConstants.ONE_TIME_TTL.toHours());
+        return CalendarFeedMessages.ONE.formatted(r.getContent(), feeds.linkFor(message.userId(), List.of(r.getId())),
+                CalendarFeedConstants.ONE_TIME_TTL.toHours());
     }
 
     private FeatureResult export(FeatureMessage message, Reminder r) {
@@ -174,7 +187,8 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
         var ids = reminders.inRange(message.userId(), now, now.plus(Duration.ofDays(CalendarFeedConstants.WEEK_DAYS))).stream().map(Reminder::getId).toList();
         open(message, ONE);
         return FeatureResult.of(CalendarFeedCodes.CALENDAR_EXPORT_RANGE).with(ResultFields.RANGE, "week").say(ids.isEmpty() ? CalendarFeedMessages.NO_REMINDER
-                : CalendarFeedMessages.RANGE.formatted(CalendarFeedMessages.THIS_WEEK, feeds.linkFor(message.userId(), ids), CalendarFeedConstants.ONE_TIME_TTL.toHours()));
+                : CalendarFeedMessages.RANGE.formatted(CalendarFeedMessages.THIS_WEEK, feeds.linkFor(message.userId(), ids),
+                        CalendarFeedConstants.ONE_TIME_TTL.toHours()));
     }
 
     // ------------------------------------------------------------------ giải thích

@@ -45,7 +45,8 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
     private final TransactionTemplate tx;
     private final CryptoService crypto;
     private final AccountGuardService guard;
-    public PersonalItemConversationServiceImpl(PersonalItemService book, PersonalItemConversationRepository repository, TransactionTemplate tx, CryptoService crypto,
+    public PersonalItemConversationServiceImpl(PersonalItemService book, PersonalItemConversationRepository repository,
+            TransactionTemplate tx, CryptoService crypto,
             AccountGuardService guard, PersonalItemTalkService talk, PersonalItemQuestionDialogue questions, PersonalItemRecordDialogue records) {
         this.questions = questions;
         this.records = records;
@@ -61,7 +62,8 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
     @Override
     public Optional<Long> lookup(long uid,String kind,String title) {
         String key=ChatLanguage.fold(title).strip();
-        return book.view(uid).items().stream().filter(i->i.kind().equals(kind) && ChatLanguage.fold(i.title()).equals(key)).map(PersonalItemView::id).findFirst();
+        return book.view(uid).items().stream().filter(i->i.kind().equals(kind) && ChatLanguage.fold(i.title()).equals(key))
+                .map(PersonalItemView::id).findFirst();
     }
     @Override
     public String focused(long uid,long account) {
@@ -85,9 +87,13 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
         String f=PersonalItemConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
         if(PersonalItemConversationPatterns.TAO_MUC_TIEU_THEM.matcher(f).matches() &&
                 (text.contains("?") || ChatLanguage.negative(text))) return PersonalItemConversationMessages.CHUA_LUU_HAY_GUI_MOT;
-        if(!PersonalItemConversationPatterns.TOPIC.matcher(f).matches() && !PersonalItemConversationPatterns.TAICHINH_DU_BAO_NGAN.matcher(f).matches() && !f.contains(PersonalItemWords.SAU_CUA_) && !f.contains(PersonalItemWords.SAU_QUY_)
-                && !f.contains(PersonalItemWords.SAU_THICH_) && !f.contains(PersonalItemWords.SAU_TANG_) && !PersonalItemConversationPatterns.COMPARE.matcher(f).matches()
-                && !PersonalItemConversationPatterns.PERSONAL_EDIT.matcher(f).matches() && !PersonalItemConversationPatterns.PERSONAL_DELETE.matcher(f).matches()) {
+        if(!PersonalItemConversationPatterns.TOPIC.matcher(f).matches()
+                && !PersonalItemConversationPatterns.TAICHINH_DU_BAO_NGAN.matcher(f).matches() && !f.contains(PersonalItemWords.SAU_CUA_)
+                && !f.contains(PersonalItemWords.SAU_QUY_)
+                && !f.contains(PersonalItemWords.SAU_THICH_) && !f.contains(PersonalItemWords.SAU_TANG_)
+                        && !PersonalItemConversationPatterns.COMPARE.matcher(f).matches()
+                && !PersonalItemConversationPatterns.PERSONAL_EDIT.matcher(f).matches()
+                        && !PersonalItemConversationPatterns.PERSONAL_DELETE.matcher(f).matches()) {
             talk.clear(account);
             return null;
         }
@@ -103,12 +109,14 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
                 if(ctx!=null) talk.clear(account);
                 String result=route(uid,account,text,f,ctx);
                 if(result==null) return null;
-                if(result.length()>PersonalItemLimits.MAX_REPLY) result=PersonalItemConversationMessages.XEM_DAY_DU_TREN_WEB.formatted(result.substring(0,PersonalItemLimits.CUT_REPLY));
+                if(result.length()>PersonalItemLimits.MAX_REPLY) result=PersonalItemConversationMessages.XEM_DAY_DU_TREN_WEB.formatted(
+                        result.substring(0,PersonalItemLimits.CUT_REPLY));
                 if(source!=null) repository.insertPersonalReceipt(account, source, crypto.encryptText(result), talk.now()+TalkTimeouts.REPLAY_SECONDS);
                 return result;
             });
         } catch(ApiException ex) {talk.clear(account);return ex.getMessage();}
-        catch(IllegalArgumentException|DateTimeException|ArithmeticException ex) {talk.clear(account);return PersonalItemConversationMessages.KIEM_TRA_LAI_NGAY_SO;}
+        catch(IllegalArgumentException|DateTimeException|ArithmeticException ex) {talk.clear(
+                account);return PersonalItemConversationMessages.KIEM_TRA_LAI_NGAY_SO;}
     }
 
     /** Thứ tự là thứ tự ưu tiên: việc chờ xác nhận, sửa mục đang mở, câu hỏi, rồi mới ghi mới. */
@@ -127,12 +135,18 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             book.remove(t.uid(),t.ctx().id(),t.ctx().version());
             return Answer.of(PersonalItemConversationMessages.DA_XOA_MUC.formatted(t.ctx().id()));
         }
-        if(t.ctx()!=null && !t.ctx().step().equals(PersonalItemCodes.OPEN) && !t.question() && PersonalItemConversationPatterns.DONG_XAC_NHAN_OK.matcher(t.f()).matches()) {
-            if(PersonalItemConversationPatterns.HUY_THOI_KHONG.matcher(t.f()).matches()) return Answer.of(PersonalItemConversationMessages.DA_HUY_KHONG_THAY_DOI);
+        if(t.ctx()!=null && !t.ctx().step().equals(PersonalItemCodes.OPEN) && !t.question()
+                && PersonalItemConversationPatterns.DONG_XAC_NHAN_OK.matcher(t.f()).matches()) {
+            if(PersonalItemConversationPatterns.HUY_THOI_KHONG.matcher(t.f())
+                    .matches()) return Answer.of(PersonalItemConversationMessages.DA_HUY_KHONG_THAY_DOI);
             if(t.ctx().expires()<=talk.now()) return Answer.of(PersonalItemConversationMessages.YEU_CAU_DA_HET_HAN_2);
-            if(t.ctx().step().equals(PersonalItemCodes.DELETE)) {book.remove(t.uid(),t.ctx().id(),t.ctx().version());return Answer.of(PersonalItemConversationMessages.DA_XOA_MUC.formatted(t.ctx().id()));}
+            if(t.ctx().step().equals(PersonalItemCodes.DELETE)) {
+                book.remove(t.uid(),t.ctx().id(),t.ctx().version());
+                return Answer.of(PersonalItemConversationMessages.DA_XOA_MUC.formatted(t.ctx().id()));
+            }
             long value=PersonalItemConversationPatterns.ROUTE_PATTERN.matcher(t.ctx().step()).matches()?Long.parseLong(t.ctx().step()):0;
-            PersonalItemView item=book.change(t.uid(),t.ctx().id(),t.ctx().version(),value>0?PersonalItemCodes.ADD:value<0?PersonalItemCodes.WITHDRAW:t.ctx().step(),Math.abs(value));
+            PersonalItemView item=book.change(t.uid(),t.ctx().id(),t.ctx().version(),
+                    value>0?PersonalItemCodes.ADD:value<0?PersonalItemCodes.WITHDRAW:t.ctx().step(),Math.abs(value));
             talk.focus(t.uid(),t.account(),item,PersonalItemCodes.OPEN);
             return Answer.of(PersonalItemConversationMessages.DA_CAP_NHAT.formatted(talk.describe(item,book.today(t.uid()))));
         }
@@ -148,7 +162,8 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
             if (item.revision() != t.ctx().version()) return Answer.of(PersonalItemConversationMessages.MUC_DA_THAY_DOI_HAY);
             if (!edit.matches()) return Answer.of(talk.pending(t.uid(),t.account(),item,PersonalItemCodes.DELETE,0));
             boolean rename = edit.group(1).equals(PersonalItemWords.DOI_TEN);
-            if (rename ? !Set.of(PersonalItemKind.TASK,PersonalItemKind.PROJECT,PersonalItemKind.GOAL,PersonalItemKind.HABIT,PersonalItemKind.BILL).contains(item.kind())
+            if (rename ? !Set.of(PersonalItemKind.TASK,PersonalItemKind.PROJECT,PersonalItemKind.GOAL,PersonalItemKind.HABIT,
+                    PersonalItemKind.BILL).contains(item.kind())
                        : !item.kind().equals(PersonalItemKind.MEMORY))
                 return Answer.of(PersonalItemConversationMessages.CHUA_SUA_DUNG_DOI_TEN);
             if (ChatLanguage.negative(t.text()) || PersonalItemConversationPatterns.DUOC_KHONG_KO_HAY.matcher(t.f()).matches())

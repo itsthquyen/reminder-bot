@@ -50,7 +50,9 @@ public class ItemEditServiceImpl implements ItemEditService {
     private final ShownItemMemoryService shownItemMemoryService;
     private final ReminderTimeEditService timeEdits;
 
-    public ItemEditServiceImpl(NoteService notes, ReminderService reminders, VietnameseTimeParser parser, TimeProvider time, ConversationFocusService focus, ItemDeletionService itemDeletionService, ShownItemMemoryService shownItemMemoryService, ReminderTimeEditService timeEdits) {
+    public ItemEditServiceImpl(NoteService notes, ReminderService reminders, VietnameseTimeParser parser, TimeProvider time,
+            ConversationFocusService focus, ItemDeletionService itemDeletionService, ShownItemMemoryService shownItemMemoryService,
+            ReminderTimeEditService timeEdits) {
         this.timeEdits = timeEdits;
         this.itemDeletionService = itemDeletionService;
         this.shownItemMemoryService = shownItemMemoryService;
@@ -64,7 +66,8 @@ public class ItemEditServiceImpl implements ItemEditService {
     @Override
     public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw) {
         return Decision.firstOf(new EditTurn(user, account, raw), Optional.empty(),
-                this::readCommand, this::cancelled, this::aboutShownItem, this::deleteOrShift, this::renameByNumber, this::oneOccurrence, this::confirmingDelete,
+                this::readCommand, this::cancelled, this::aboutShownItem, this::deleteOrShift, this::renameByNumber, this::oneOccurrence,
+                        this::confirmingDelete,
                 this::askDelete, this::editRequested, this::anotherIntent, this::chooseItem, this::saveEdit);
     }
 
@@ -149,7 +152,8 @@ public class ItemEditServiceImpl implements ItemEditService {
     private Decision<Optional<OutgoingMessage>> deleteOrShift(EditTurn turn) {
         if (notAboutShownItem(turn)) return Decision.next();
         if (ItemEditPatterns.CAI_MUC_LICH_GHI.matcher(turn.command).matches()) {
-            if (turn.command.contains(ConversationWords.LICH) && !turn.current.reminder() || turn.command.contains(ConversationWords.GHI_CHU) && turn.current.reminder())
+            if (turn.command.contains(ConversationWords.LICH) && !turn.current.reminder()
+                    || turn.command.contains(ConversationWords.GHI_CHU) && turn.current.reminder())
                 return Decision.of(ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI));
             return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, null, false));
         }
@@ -181,7 +185,8 @@ public class ItemEditServiceImpl implements ItemEditService {
             return Decision.of(ItemEditText.say(ItemEditMessages.DA_DUNG_YEU_CAU_XOA));
         }
         String normalized = turn.text.strip().replaceAll("\\s+", " ");
-        turn.text = ItemEditMessages.SUA.formatted(id, (ordinal.group(3) == null ? "" : ItemEditMessages.THANH.formatted(normalized.substring(ordinal.start(3)))));
+        turn.text = ItemEditMessages.SUA.formatted(id,
+                (ordinal.group(3) == null ? "" : ItemEditMessages.THANH.formatted(normalized.substring(ordinal.start(3)))));
         return Decision.next();
     }
 
@@ -215,13 +220,16 @@ public class ItemEditServiceImpl implements ItemEditService {
         if(version==null || !notes.updateUnchanged(turn.user.getId(),id,request.title(),version))
             return Decision.of(ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI));
         shownItemMemoryService.notes(turn.account,List.of(id));
-        return Decision.of(Optional.of(ItemActions.note(ItemEditMessages.DA_SUA.formatted((item.get().isPhoto()?ItemEditMessages.CHU_THICH_ANH:ItemEditMessages.GHI_CHU), id),id)));
+        return Decision.of(Optional.of(ItemActions.note(ItemEditMessages.DA_SUA.formatted((item.get()
+                .isPhoto()?ItemEditMessages.CHU_THICH_ANH:ItemEditMessages.GHI_CHU), id),id)));
     }
 
     /** Câu của sổ thu chi thì nhường; "riêng mai 9h" thì chỉ dời một lần nhắc. */
     private Decision<Optional<OutgoingMessage>> oneOccurrence(EditTurn turn) {
-        if(turn.f.startsWith(ConversationWords.SUA_DONG_) || turn.current==null && turn.f.equals(ConversationWords.DOI_TONG)) return Decision.of(Optional.empty());
-        if(turn.current==null && ItemEditPatterns.TR_NGHIN_TRIEU.matcher(turn.f).matches() && ItemEditPatterns.SUA_DOI_LAI_THANH.matcher(turn.f).matches()) return Decision.of(Optional.empty());
+        if(turn.f.startsWith(ConversationWords.SUA_DONG_) || turn.current==null
+                && turn.f.equals(ConversationWords.DOI_TONG)) return Decision.of(Optional.empty());
+        if(turn.current==null && ItemEditPatterns.TR_NGHIN_TRIEU.matcher(turn.f).matches()
+                && ItemEditPatterns.SUA_DOI_LAI_THANH.matcher(turn.f).matches()) return Decision.of(Optional.empty());
         if(turn.current!=null && turn.current.reminder() && ItemEditPatterns.RIENG_MAI_HOM_NAY.matcher(turn.command).matches()) {
             var parsed=parser.parse(turn.command.substring(6)+" nhac",time.nowIn(turn.user.zone()));
             if(!parsed.ok() || parsed.timeDefaulted()) return Decision.of(ItemEditText.say(ItemEditMessages.HAY_GHI_GIO_CU_THE));
@@ -262,7 +270,8 @@ public class ItemEditServiceImpl implements ItemEditService {
                 shownItemMemoryService.clear(turn.account);
                 return Decision.of(ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI));
             }
-            return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, deletion.group(1), turn.command.contains(ConversationWords.SAU_ANH)));
+            return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, deletion.group(1),
+                    turn.command.contains(ConversationWords.SAU_ANH)));
         }
         if (turn.current != null && (turn.current.step() == ItemEditStep.CHOOSE_DELETE || turn.current.step() == ItemEditStep.CONFIRM_DELETE)) {
             shownItemMemoryService.clear(turn.account);
@@ -333,7 +342,8 @@ public class ItemEditServiceImpl implements ItemEditService {
         turn.id = number == null ? turn.current.ids().getFirst() : Long.parseLong(number);
         if (turn.value.isEmpty()) {
             waitFor(turn.account, turn.current, List.of(turn.id));
-            return Decision.of(ItemEditText.say(ItemEditMessages.NHAN_HUY_DE_GIU_NGUYEN.formatted((turn.current.reminder() ? ItemEditMessages.BAN_MUON_DOI_LICH_VUA
+            return Decision.of(ItemEditText.say(ItemEditMessages.NHAN_HUY_DE_GIU_NGUYEN.formatted((turn.current.reminder()
+                    ? ItemEditMessages.BAN_MUON_DOI_LICH_VUA
                     : ItemEditMessages.BAN_MUON_SUA_GHI_CHU_2.formatted(turn.id)))));
         }
         return Decision.next();
@@ -356,7 +366,8 @@ public class ItemEditServiceImpl implements ItemEditService {
             return Decision.of(ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI_2));
         }
         shownItemMemoryService.notes(turn.account, List.of(turn.id));
-        return Decision.of(Optional.of(ItemActions.note(ItemEditMessages.DA_SUA_2.formatted((item.get().isPhoto() ? ItemEditMessages.CHU_THICH_ANH : ItemEditMessages.GHI_CHU), turn.id), turn.id)));
+        return Decision.of(Optional.of(ItemActions.note(ItemEditMessages.DA_SUA_2.formatted((item.get().isPhoto()
+                ? ItemEditMessages.CHU_THICH_ANH : ItemEditMessages.GHI_CHU), turn.id), turn.id)));
     }
 
     @Override
@@ -380,7 +391,8 @@ public class ItemEditServiceImpl implements ItemEditService {
     }
 
     private void waitFor(Long account, ShownItems current, List<Long> ids) {
-        shownItemMemoryService.remember(account, new ShownItems(current.reminder(), ids, ItemEditStep.EDIT, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null,current.versions()));
+        shownItemMemoryService.remember(account, new ShownItems(current.reminder(), ids, ItemEditStep.EDIT, time.now()
+                .plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null,current.versions()));
     }
 
 }

@@ -45,7 +45,8 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     public void forget(Long account) {
         sessions.clear(account);
-        for (var slot : List.of(FocusSlot.DEBT_CONTEXT, FocusSlot.FINANCE_CONTEXT, FocusSlot.RECEIVABLE_CONTEXT, FocusSlot.DEBT_TALK)) pending.clear(account, slot);
+        for (var slot : List.of(FocusSlot.DEBT_CONTEXT, FocusSlot.FINANCE_CONTEXT, FocusSlot.RECEIVABLE_CONTEXT,
+                FocusSlot.DEBT_TALK)) pending.clear(account, slot);
     }
 
     @Override
@@ -66,7 +67,9 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     private final ExpenseGateService gate;
 
     public ExpenseConversationServiceImpl(ExpenseBatchService batch,
-            FinanceContextService memory, ConversationFocusService pending, WalletService wallets, ExpenseTurnService turns, ExpenseSessionService sessions, ExpenseTopicService topics, ExpenseSentenceService sentences, ReceiptPreviewService receipts, ExpenseGateService gate) {
+            FinanceContextService memory, ConversationFocusService pending, WalletService wallets, ExpenseTurnService turns,
+                    ExpenseSessionService sessions, ExpenseTopicService topics, ExpenseSentenceService sentences,
+                    ReceiptPreviewService receipts, ExpenseGateService gate) {
         this.gate = gate;
         this.receipts = receipts;
         this.sentences = sentences;

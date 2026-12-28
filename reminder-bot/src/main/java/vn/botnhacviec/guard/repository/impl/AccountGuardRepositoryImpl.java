@@ -24,7 +24,8 @@ public class AccountGuardRepositoryImpl implements AccountGuardRepository {
     private static final String COUNT_APP_USER_BY_ID_AND_PIN_HASH =
             "select count(*) from app_user where id=? and pin_hash is not null";
     private static final String COUNT_WEB_SESSION_BY_USER_ID_AND_TOKEN_HASH_AND_PIN_HASH =
-            "select count(*) from web_session s join app_user u on u.id=s.user_id where s.user_id=? and token_hash=? and (u.pin_hash is null or s.unlocked_until>?)";
+            "select count(*) from web_session s join app_user u on u.id=s.user_id where s.user_id=? and token_hash=? and (u.pin_hash is "
+            + "null or s.unlocked_until>?)";
     private static final String SUM_NOTE_BY_USER_ID =
             "select (select coalesce(sum(media_bytes),0) from note where user_id=?) + "
                 +"(select coalesce(sum(d.file_size),0) from personal_document d join personal_item p on p.id=d.item_id where p.user_id=?)";
@@ -266,7 +267,8 @@ public class AccountGuardRepositoryImpl implements AccountGuardRepository {
 
     @Override
     public List<ChannelLock> findChannelLock(long accountId) {
-        return db.query("select a.channel,a.unlocked_until,u.pin_hash is not null as secured from channel_account a join app_user u on u.id=a.user_id where a.id=? and u.suspended=false",
+        return db.query("select a.channel,a.unlocked_until,u.pin_hash is not null as secured from channel_account a join app_user u on "
+                + "u.id=a.user_id where a.id=? and u.suspended=false",
                 (rs, i) -> new ChannelLock(rs.getString(1), rs.getLong(2), rs.getBoolean(3)), accountId);
     }
 }

@@ -36,7 +36,8 @@ public class IncomingFileServiceImpl implements IncomingFileService {
     private final FeatureRouterService features;
     private final AccountGuardService guard;
 
-    public IncomingFileServiceImpl(PersonalFileService files, MediaDraftService drafts, AssistantService assistant, FeatureRouterService features, AccountGuardService guard) {
+    public IncomingFileServiceImpl(PersonalFileService files, MediaDraftService drafts, AssistantService assistant,
+            FeatureRouterService features, AccountGuardService guard) {
         this.files = files;
         this.drafts = drafts;
         this.assistant = assistant;
@@ -51,7 +52,8 @@ public class IncomingFileServiceImpl implements IncomingFileService {
         try {
             if (ref.startsWith(VOICE)) return voice(context, ref.substring(VOICE.length()).split(":")[0], reply, adapter);
             if (ref.startsWith(FILE)) return document(context, message, reply, adapter);
-            return ConversationPatterns.OCR_THU_CHI_DOC.matcher(caption).matches() ? receipt(context, ref, caption, reply, adapter) : photo(context, message, reply, adapter, out);
+            return ConversationPatterns.OCR_THU_CHI_DOC.matcher(caption).matches() ? receipt(context, ref, caption, reply, adapter)
+                    : photo(context, message, reply, adapter, out);
         } catch (ApiException e) {
             reply.send(ReplyBuilder.text(e.getMessage()));
             return ReceivedFile.DONE;

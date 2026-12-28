@@ -140,10 +140,12 @@ public class ExpenseSummaryServiceImpl implements ExpenseSummaryService {
     /** Lấy các khoản trong kỳ, lọc theo nguồn thu nếu có hỏi. */
     private Decision<String> readRows(Summary sum) {
         sum.from = sum.range != null ? sum.range.start() : sum.day != null ? sum.day : sum.month == null ? null : sum.month.atDay(1);
-        sum.to = sum.range != null ? sum.range.end().plusDays(1) : sum.day != null ? sum.day.plusDays(1) : sum.month == null ? null : sum.month.plusMonths(1).atDay(1);
+        sum.to = sum.range != null ? sum.range.end().plusDays(1) : sum.day != null ? sum.day.plusDays(1) : sum.month == null ? null
+                : sum.month.plusMonths(1).atDay(1);
         Boolean onlyIncome = sum.scope == ReportScope.BOTH ? null : sum.scope == ReportScope.INCOME;
         sum.rows = repository.findReportRows(sum.uid, onlyIncome, sum.trip == null ? null : sum.trip.id(), sum.from, sum.to);
-        sum.result = new StringBuilder(ExpenseReportMessages.SUMMARY_TEXT).append(sum.trip == null ? ExpenseReportMessages.TAT_CA_GIAO_DICH : sum.trip.display());
+        sum.result = new StringBuilder(ExpenseReportMessages.SUMMARY_TEXT)
+                .append(sum.trip == null ? ExpenseReportMessages.TAT_CA_GIAO_DICH : sum.trip.display());
         sum.source = sum.scope == ReportScope.INCOME ? IncomeSource.find(sum.f) : null;
         if (sum.source != null) {
             sum.rows = sum.rows.stream().filter(r -> sum.source.title.equals(IncomeSource.category(crypto.decryptText(r.label())))).toList();
@@ -189,9 +191,12 @@ public class ExpenseSummaryServiceImpl implements ExpenseSummaryService {
     private Decision<String> writePeriod(Summary sum) {
         if (sum.scope==ReportScope.EXPENSE && sum.rows.isEmpty() && savedBill(sum.uid,sum.f)) return Decision.of(null);
         if (sum.range != null) sum.result.append(" · ").append(DAY.format(sum.range.start())).append(" – ").append(DAY.format(sum.range.end()));
-        else sum.result.append(sum.day != null ? " · " + DAY.format(sum.day) : sum.month != null ? " · " + MONTH.format(sum.month) : ExpenseReportMessages.TOAN_KY);
-        sum.byMonth = sum.firstMonth != null || sum.f.contains(ExpenseWords.THEO_THANG) || sum.from == null && !sum.f.contains(ExpenseWords.THEO_NGAY) && sum.trip == null;
-        sum.detail = sum.day != null || sum.f.contains(ExpenseWords.CHI_TIET) || (sum.source != null || sum.filter != null) && !sum.f.contains(ExpenseWords.THEO_);
+        else sum.result.append(sum.day != null ? " · " + DAY.format(sum.day) : sum.month != null ? " · " + MONTH.format(sum.month)
+                : ExpenseReportMessages.TOAN_KY);
+        sum.byMonth = sum.firstMonth != null || sum.f.contains(ExpenseWords.THEO_THANG) || sum.from == null
+                && !sum.f.contains(ExpenseWords.THEO_NGAY) && sum.trip == null;
+        sum.detail = sum.day != null || sum.f.contains(ExpenseWords.CHI_TIET) || (sum.source != null || sum.filter != null)
+                && !sum.f.contains(ExpenseWords.THEO_);
         return Decision.next();
     }
 
@@ -222,7 +227,8 @@ public class ExpenseSummaryServiceImpl implements ExpenseSummaryService {
         if (sum.scope != ReportScope.INCOME) {
             sum.result.append(ExpenseReportMessages.TONG_CHI).append(money(sum.expense));
             long returned=-sum.rows.stream().filter(r->r.amount()<0).mapToLong(ExpenseRow::amount).sum();
-            if(returned>0) sum.result.append(ExpenseReportMessages.GOC).append(money(sum.expense+returned)).append(ExpenseReportMessages.HOAN).append(money(returned)).append(")");
+            if(returned>0) sum.result.append(ExpenseReportMessages.GOC).append(money(sum.expense+returned))
+                    .append(ExpenseReportMessages.HOAN).append(money(returned)).append(")");
         }
         if (sum.scope == ReportScope.BOTH) sum.result.append(ExpenseReportMessages.CHENH_LECH_THU_CHI).append(money(sum.income - sum.expense));
         sum.result.append(" · ").append(sum.rows.size()).append(ExpenseReportMessages.KHOAN);
@@ -263,7 +269,8 @@ public class ExpenseSummaryServiceImpl implements ExpenseSummaryService {
             long paid=ledger.repayments(sum.uid,sum.from,sum.to);
             long collected=ledger.principal(sum.uid,sum.from,sum.to,true);
             if(collected!=0) sum.result.append(ExpenseReportMessages.THU_HOI_NO).append(money(collected)).append(ExpenseReportMessages.TACH_KHOI_THU_NHAP);
-            sum.result.append(ExpenseReportMessages.TRA_NO_GOC).append(money(paid)).append(ExpenseReportMessages.TONG_TIEN_RA).append(money(sum.expense+paid+advanced));
+            sum.result.append(ExpenseReportMessages.TRA_NO_GOC).append(money(paid)).append(ExpenseReportMessages.TONG_TIEN_RA)
+                    .append(money(sum.expense+paid+advanced));
         }
         return Decision.next();
     }
@@ -274,7 +281,9 @@ public class ExpenseSummaryServiceImpl implements ExpenseSummaryService {
             for (ExpenseRow row : sum.rows) {
                 if (sum.result.length() > 3400) { sum.result.append(ExpenseReportMessages.CON_KHOAN_KHAC_TONG_DA); break; }
                 sum.result.append("\n#").append(row.id()).append(" · ").append(DAY.format(row.day())).append(" · ")
-                        .append(crypto.decryptText(row.label())).append(row.income() ? " · +" : row.amount()<0?ExpenseReportMessages.HOAN_2:" · −").append(money(Math.abs(row.amount())));
+                        .append(crypto.decryptText(row.label()))
+                                .append(row.income() ? " · +" : row.amount()<0?ExpenseReportMessages.HOAN_2:" · −")
+                                .append(money(Math.abs(row.amount())));
             }
         } else {
             for (var group : sum.groups.descendingMap().entrySet()) {

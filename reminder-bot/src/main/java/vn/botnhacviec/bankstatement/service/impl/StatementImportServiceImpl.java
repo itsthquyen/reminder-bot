@@ -58,7 +58,8 @@ public class StatementImportServiceImpl implements StatementImportService {
     private final CryptoService crypto;
     private final TimeProvider time;
 
-    public StatementImportServiceImpl(StatementImportRepository imports, StatementRowRepository rows, StatementRuleRepository rules, StatementLayoutRepository layouts,
+    public StatementImportServiceImpl(StatementImportRepository imports, StatementRowRepository rows, StatementRuleRepository rules,
+            StatementLayoutRepository layouts,
                                       LedgerEntryRepository entries, DebtLedgerService debts, WalletService wallets, CryptoService crypto, TimeProvider time) {
         this.imports = imports;
         this.rows = rows;
@@ -84,7 +85,9 @@ public class StatementImportServiceImpl implements StatementImportService {
     @Override
     @Transactional(readOnly = true)
     public Optional<StatementImport> sameFile(long userId, String hash) {
-        return imports.findByUserIdOrderByIdDesc(userId).stream().filter(i -> i.getFileHash().equals(hash) && (i.getStatus() == StatementStatus.DRAFT || i.getStatus() == StatementStatus.COMMITTED)).findFirst();
+        return imports.findByUserIdOrderByIdDesc(userId).stream()
+                .filter(i -> i.getFileHash().equals(hash)
+                && (i.getStatus() == StatementStatus.DRAFT || i.getStatus() == StatementStatus.COMMITTED)).findFirst();
     }
 
     @Override
@@ -98,10 +101,12 @@ public class StatementImportServiceImpl implements StatementImportService {
         var seen = new HashMap<String, Integer>();
         int no = 0;
         for (var line : lines) {
-            String trace = String.join("|", Long.toString(userId), line.day().toString(), Long.toString(line.amount()), Boolean.toString(line.outgoing()), ChatLanguage.fold(line.description()));
+            String trace = String.join("|", Long.toString(userId), line.day().toString(), Long.toString(line.amount()),
+                    Boolean.toString(line.outgoing()), ChatLanguage.fold(line.description()));
             // Hai giao dịch y hệt nhau trong một tệp vẫn là hai giao dịch
             int times = seen.merge(trace, 1, Integer::sum);
-            var row = new StatementRow(statement.getId(), ++no, line.day(), line.amount(), line.outgoing(), line.description(), MerchantReader.merchant(line.description()), hash((trace + "|" + times).getBytes(StandardCharsets.UTF_8)));
+            var row = new StatementRow(statement.getId(), ++no, line.day(), line.amount(), line.outgoing(), line.description(),
+                    MerchantReader.merchant(line.description()), hash((trace + "|" + times).getBytes(StandardCharsets.UTF_8)));
             row.setKind(MerchantReader.kind(line.description(), line.outgoing()));
             row.setCategory(category(row, known));
             if (row.getKind() == StatementRowKind.OWN_TRANSFER) row.setState(StatementRowState.EXCLUDED);
@@ -123,12 +128,14 @@ public class StatementImportServiceImpl implements StatementImportService {
 
     private static String suggest(String description, List<StatementRule> known) {
         String text = ChatLanguage.fold(description);
-        return known.stream().filter(r -> text.contains(ChatLanguage.fold(r.getMerchant()))).map(StatementRule::getCategory).reduce((a, b) -> b).orElseGet(() -> MerchantReader.category(description));
+        return known.stream().filter(r -> text.contains(ChatLanguage.fold(r.getMerchant()))).map(StatementRule::getCategory)
+                .reduce((a, b) -> b).orElseGet(() -> MerchantReader.category(description));
     }
 
     private boolean duplicate(long userId, StatementRow row) {
         return rows.existsByFingerprintAndState(row.getFingerprint(), StatementRowState.DONE)
-                || entries.similarExists(userId, row.getAmount(), !row.isOutgoing(), row.getDay().minusDays(StatementConstants.DUPLICATE_DAYS), row.getDay().plusDays(StatementConstants.DUPLICATE_DAYS));
+                || entries.similarExists(userId, row.getAmount(), !row.isOutgoing(), row.getDay()
+                        .minusDays(StatementConstants.DUPLICATE_DAYS), row.getDay().plusDays(StatementConstants.DUPLICATE_DAYS));
     }
 
     @Override
@@ -161,7 +168,9 @@ public class StatementImportServiceImpl implements StatementImportService {
     public int categorize(StatementImport statement, long userId, String merchant, String category) {
         String wanted = ChatLanguage.fold(merchant);
         int changed = change(statement, r -> r.isOutgoing() && ChatLanguage.fold(r.getDescription()).contains(wanted), r -> r.setCategory(category));
-        entries.changeCategory(userId, rows(statement).stream().filter(r -> r.getEntryId() != null && ChatLanguage.fold(r.getDescription()).contains(wanted)).map(StatementRow::getEntryId).toList(), category);
+        entries.changeCategory(userId, rows(statement).stream()
+                .filter(r -> r.getEntryId() != null && ChatLanguage.fold(r.getDescription()).contains(wanted)).map(StatementRow::getEntryId)
+                .toList(), category);
         return changed;
     }
 
@@ -211,16 +220,19 @@ public class StatementImportServiceImpl implements StatementImportService {
             statement.setCommittedAt(time.now().getEpochSecond());
             imports.save(statement);
         }
-        return new CommitSummary(written, Math.max(0, spent), received, (int) all.stream().filter(r -> r.getState() == StatementRowState.DUPLICATE || r.getState() == StatementRowState.EXCLUDED).count(), waiting);
+        return new CommitSummary(written, Math.max(0, spent), received, (int) all.stream()
+                .filter(r -> r.getState() == StatementRowState.DUPLICATE || r.getState() == StatementRowState.EXCLUDED).count(), waiting);
     }
 
     private long write(long userId, StatementRow row, List<StatementRow> all, Long wallet) {
         if (row.getKind() == StatementRowKind.REFUND) {
-            var bought = all.stream().filter(r -> r.isOutgoing() && r.getEntryId() != null && r.getAmount() >= row.getAmount() && !r.getDay().isAfter(row.getDay()) && sameShop(r, row)).reduce((a, b) -> b);
+            var bought = all.stream().filter(r -> r.isOutgoing() && r.getEntryId() != null && r.getAmount() >= row.getAmount()
+                    && !r.getDay().isAfter(row.getDay()) && sameShop(r, row)).reduce((a, b) -> b);
             if (bought.isPresent()) return entries.insertRefund(userId, row.getDay(), row.getAmount(), bought.get().getEntryId());
         }
         String label = MerchantReader.category(row.getDescription()) != null ? row.getMerchant() : MerchantReader.withoutNumbers(row.getDescription());
-        return entries.insert(userId, row.getDay(), row.getAmount(), crypto.encryptText(label.isBlank() ? row.getMerchant() : label), !row.isOutgoing(), row.getCategory(), wallet);
+        return entries.insert(userId, row.getDay(), row.getAmount(), crypto.encryptText(label.isBlank() ? row.getMerchant() : label),
+                !row.isOutgoing(), row.getCategory(), wallet);
     }
 
     private static boolean sameShop(StatementRow bought, StatementRow refund) {
@@ -230,7 +242,8 @@ public class StatementImportServiceImpl implements StatementImportService {
     /** Mình chuyển đi là trả nợ mình, người khác chuyển tới là họ trả mình. */
     private boolean payDebt(long userId, StatementRow row) {
         if (row.getPerson() == null) return false;
-        var debt = debts.side(userId, !row.isOutgoing()).stream().filter(d -> d.amount() > 0 && ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(row.getPerson()))).findFirst();
+        var debt = debts.side(userId, !row.isOutgoing()).stream()
+                .filter(d -> d.amount() > 0 && ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(row.getPerson()))).findFirst();
         debt.ifPresent(d -> debts.change(userId, d.id(), d.revision(), PAY, Math.min(d.amount(), row.getAmount()), row.getDay(), null));
         return debt.isPresent();
     }
@@ -250,7 +263,8 @@ public class StatementImportServiceImpl implements StatementImportService {
     @Override
     @Transactional(readOnly = true)
     public Optional<ColumnLayout> layout(long userId) {
-        return layouts.findById(userId).map(l -> new ColumnLayout(l.getDateCol(), l.getContentCol(), orNone(l.getOutCol()), orNone(l.getInCol()), orNone(l.getAmountCol())));
+        return layouts.findById(userId).map(l -> new ColumnLayout(l.getDateCol(), l.getContentCol(), orNone(l.getOutCol()),
+                orNone(l.getInCol()), orNone(l.getAmountCol())));
     }
 
     private static int orNone(Integer column) {

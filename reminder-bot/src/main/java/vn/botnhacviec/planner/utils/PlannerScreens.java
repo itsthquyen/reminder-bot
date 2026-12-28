@@ -39,7 +39,8 @@ public final class PlannerScreens {
         var rows = new ArrayList<List<Button>>();
         if (group) rows.add(List.of(area(PlannerArea.NHOM), area(PlannerArea.NHA)));
         else {
-            PlannerActions.find(PlannerActions.NEW_APPOINTMENT).ifPresent(a -> rows.add(List.of(new Button(a.label(), data(PlannerButton.ACTION, a.key(), 0)))));
+            PlannerActions.find(PlannerActions.NEW_APPOINTMENT)
+                    .ifPresent(a -> rows.add(List.of(new Button(a.label(), data(PlannerButton.ACTION, a.key(), 0)))));
             rows.add(List.of(area(PlannerArea.LICH), area(PlannerArea.VIEC)));
             rows.add(List.of(area(PlannerArea.TIEN), area(PlannerArea.NHA)));
             rows.add(List.of(new Button(PlannerArea.NHOM.label, data(PlannerButton.GROUPS))));
@@ -80,7 +81,8 @@ public final class PlannerScreens {
         var rows = rows(buttons);
         var last = new ArrayList<Button>();
         if (field.optional()) last.add(new Button(SKIP, data(PlannerButton.SKIP, form.code(), at)));
-        if (field.optional() && at + 1 < action.fields().size() && action.fields().subList(at, action.fields().size()).stream().allMatch(PlannerField::optional))
+        if (field.optional() && at + 1 < action.fields().size()
+                && action.fields().subList(at, action.fields().size()).stream().allMatch(PlannerField::optional))
             last.add(new Button(ENOUGH, data(PlannerButton.ENOUGH, form.code(), at)));
         last.add(new Button(STOP, data(PlannerButton.STOP, form.code())));
         rows.add(last);
@@ -95,7 +97,8 @@ public final class PlannerScreens {
             case PREVIEW -> {
                 var first = new ArrayList<Button>();
                 first.add(new Button(SAVE, data(PlannerButton.SAVE, outcome.scope(), outcome.code())));
-                if (PlannerActions.retime(outcome.feature()).isPresent()) first.add(new Button(RETIME, data(PlannerButton.RETIME, outcome.scope(), outcome.code())));
+                if (PlannerActions.retime(outcome.feature())
+                        .isPresent()) first.add(new Button(RETIME, data(PlannerButton.RETIME, outcome.scope(), outcome.code())));
                 first.add(new Button(DISCARD, data(PlannerButton.DISCARD, outcome.scope(), outcome.code())));
                 rows.add(first);
                 // Việc "đổi giờ" chỉ sửa bản xem trước, làm lại từ đầu thì vô nghĩa

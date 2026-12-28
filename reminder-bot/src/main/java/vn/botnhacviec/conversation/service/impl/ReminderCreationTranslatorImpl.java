@@ -39,7 +39,8 @@ public class ReminderCreationTranslatorImpl implements ReminderCreationTranslato
     /** Câu có thời gian và không phải câu hỏi, câu phủ định. */
     private Decision<PhraseStep> hasTime(NewReminderPhrase turn) {
         boolean timed = ReminderPhraseTranslatorPatterns.MAI_MOT_HOM_NAY.matcher(turn.f).matches();
-        if (!timed || ReminderPhraseTranslatorPatterns.MAY_GIO_LUC_NAO.matcher(turn.f).matches() || ReminderPhraseTranslatorPatterns.KHONG_CHUA_DUNG_KHOI.matcher(turn.low).matches()) return Decision.of(null);
+        if (!timed || ReminderPhraseTranslatorPatterns.MAY_GIO_LUC_NAO.matcher(turn.f).matches()
+                || ReminderPhraseTranslatorPatterns.KHONG_CHUA_DUNG_KHOI.matcher(turn.low).matches()) return Decision.of(null);
         return Decision.next();
     }
 
@@ -49,32 +50,46 @@ public class ReminderCreationTranslatorImpl implements ReminderCreationTranslato
         turn.s = ReminderPhraseTranslatorPatterns.XIN_VUI_LONG_LAM.matcher(turn.s).replaceFirst("");
         turn.f = ChatLanguage.fold(turn.s);
         var m = ReminderPhraseTranslatorPatterns.MINH_TOI_CAN_MUON.matcher(turn.s);
-        if (m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI.formatted(m.group(1), (ReminderPhraseTranslatorPatterns.DE_DI_LAM.matcher(m.group(1)).matches() ? "" : ReminderPhraseTranslatorMessages.BAO_THUC));
+        if (m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI.formatted(m.group(1),
+                (ReminderPhraseTranslatorPatterns.DE_DI_LAM.matcher(m.group(1)).matches() ? ""
+                : ReminderPhraseTranslatorMessages.BAO_THUC));
         m = ReminderPhraseTranslatorPatterns.DAT_CAI_HEN_GIO.matcher(turn.s);
-        if (turn.out == null && m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_NUA.formatted(m.group(1), m.group(2), (m.group(3).isBlank() ? ReminderPhraseTranslatorMessages.HET_GIO : m.group(3)));
+        if (turn.out == null && m.matches()) turn.out =
+                ReminderPhraseTranslatorMessages.NHAC_TOI_NUA.formatted(m.group(1), m.group(2),
+                (m.group(3).isBlank() ? ReminderPhraseTranslatorMessages.HET_GIO : m.group(3)));
         m = ReminderPhraseTranslatorPatterns.DAT_TAO_THEM_LEN.matcher(turn.s);
-        if (turn.out == null && m.matches() && !ReminderPhraseTranslatorPatterns.DAT_TAO_LICH.matcher(turn.f).matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(m.group(1));
+        if (turn.out == null && m.matches() && !ReminderPhraseTranslatorPatterns.DAT_TAO_LICH.matcher(turn.f).matches()) turn.out =
+                ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(m.group(1));
         m = ReminderPhraseTranslatorPatterns.DAT_TAO_THEM_LEN_2.matcher(turn.s);
         if (turn.out == null && m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(m.group(1));
         m = ReminderPhraseTranslatorPatterns.THEM_MOT_VAO_LICH.matcher(turn.s);
-        if (turn.out == null && m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI.formatted(m.group(1), (m.group(2) == null ? "" : " " + m.group(2)));
+        if (turn.out == null && m.matches()) turn.out =
+                ReminderPhraseTranslatorMessages.NHAC_TOI.formatted(m.group(1), (m.group(2) == null ? "" : " " + m.group(2)));
         m = ReminderPhraseTranslatorPatterns.MINH_TOI_CAN_MUON_2.matcher(turn.s);
         if (turn.out == null && m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_DAY.formatted(m.group(1));
         m = ReminderPhraseTranslatorPatterns.DAT_TAO_THEM_CAI.matcher(turn.s);
-        if (turn.out == null && m.matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(ReminderPhraseTranslatorPatterns.RANG_TOI_MINH_CO.matcher(m.group(1)).replaceFirst(""));
+        if (turn.out == null && m.matches()) turn.out =
+                ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(ReminderPhraseTranslatorPatterns.RANG_TOI_MINH_CO.matcher(m.group(1))
+                .replaceFirst(""));
         return Decision.next();
     }
 
     /** "6h sáng gọi mình dậy". */
     private Decision<PhraseStep> wakeUp(NewReminderPhrase turn) {
         var wake = ReminderPhraseTranslatorPatterns.WAKE.matcher(turn.f);
-        if (turn.out == null && !turn.f.contains(ConversationWords.NHAC) && wake.matches() && ReminderPhraseTranslatorPatterns.DANH_THUC_GOI_KEU.matcher(turn.low).matches() && (wake.group(2) != null || turn.low.contains(ReminderPhraseTranslatorMessages.DANH_THUC)
+        if (turn.out == null && !turn.f.contains(ConversationWords.NHAC) && wake.matches()
+                && ReminderPhraseTranslatorPatterns.DANH_THUC_GOI_KEU.matcher(turn.low).matches()
+                && (wake.group(2) != null || turn.low.contains(ReminderPhraseTranslatorMessages.DANH_THUC)
                 || ReminderPhraseTranslatorPatterns.GOI_KEU_MINH_TOI.matcher(turn.low).matches())) {
-            String task = wake.group(3).isBlank() || wake.group(2) == null && turn.low.contains(ReminderPhraseTranslatorMessages.DANH_THUC) ? ReminderPhraseTranslatorMessages.DAY : wake.group(2) == null ? "" : ReminderPhraseTranslatorMessages.DAY;
+            String task = wake.group(3).isBlank() || wake.group(2) == null && turn.low.contains(ReminderPhraseTranslatorMessages.DANH_THUC)
+                    ? ReminderPhraseTranslatorMessages.DAY : wake.group(2) == null ? "" : ReminderPhraseTranslatorMessages.DAY;
             String lead = turn.s.substring(0, wake.end(1)).strip();
             String rest = turn.s.substring(wake.start(3)).strip();
-            lead = ReminderPhraseTranslatorPatterns.TOI_MINH_CAN_MUON.matcher(ReminderPhraseTranslatorPatterns.NHO.matcher(lead).replaceFirst("")).replaceFirst("").strip();
-            turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted((lead + " " + (task.isBlank() ? rest : ReminderPhraseTranslatorPatterns.LUC_VAO_MAI_SANG.matcher(rest).matches() ? ReminderPhraseTranslatorMessages.DAY_2.formatted(rest) : task + rest)).strip());
+            lead = ReminderPhraseTranslatorPatterns.TOI_MINH_CAN_MUON.matcher(ReminderPhraseTranslatorPatterns.NHO.matcher(lead)
+                    .replaceFirst("")).replaceFirst("").strip();
+            turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted((lead + " "
+                    + (task.isBlank() ? rest : ReminderPhraseTranslatorPatterns.LUC_VAO_MAI_SANG.matcher(rest).matches()
+                    ? ReminderPhraseTranslatorMessages.DAY_2.formatted(rest) : task + rest)).strip());
         }
         return Decision.next();
     }
@@ -86,7 +101,10 @@ public class ReminderCreationTranslatorImpl implements ReminderCreationTranslato
         var refusal = TimeWords.refusal(check, turn.today);
         if (refusal.isPresent()) return Decision.of(PhraseStep.say(refusal.get()));
         // "8h tối nay xem bóng đá nhắc trước 15 phút", "... nhắc mình nhé": lời nhắc nằm ở cuối câu
-        if (turn.out == null && ReminderPhraseTranslatorPatterns.NHAC_NHO_DAT_HEN.matcher(turn.f).matches()) turn.out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(ReminderPhraseTranslatorPatterns.NHAC_MINH_TOI_TRUOC.matcher(ReminderPhraseTranslatorPatterns.NHO_NHAC_MINH_TOI.matcher(turn.s).replaceFirst("")).replaceFirst(" "));
+        if (turn.out == null && ReminderPhraseTranslatorPatterns.NHAC_NHO_DAT_HEN.matcher(turn.f).matches()) turn.out =
+                ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(
+                        ReminderPhraseTranslatorPatterns.NHAC_MINH_TOI_TRUOC.matcher(
+                        ReminderPhraseTranslatorPatterns.NHO_NHAC_MINH_TOI.matcher(turn.s).replaceFirst("")).replaceFirst(" "));
         return Decision.of(turn.out == null ? null : PhraseStep.as(turn.out));
     }
 }

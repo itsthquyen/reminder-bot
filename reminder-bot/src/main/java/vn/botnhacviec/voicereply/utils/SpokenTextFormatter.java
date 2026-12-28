@@ -16,11 +16,13 @@ public final class SpokenTextFormatter {
 
     public static String spoken(String text, boolean hideAmount, boolean shortOnly) {
         String s = URL.matcher(text).replaceAll(" ");
-        s = MONEY.matcher(s).replaceAll(m -> hideAmount ? VoiceMessages.HIDDEN_AMOUNT : (m.group(1) == null ? "" : VoiceMessages.MINUS) + number(m.group(2)) + VoiceMessages.DONG);
+        s = MONEY.matcher(s).replaceAll(m -> hideAmount ? VoiceMessages.HIDDEN_AMOUNT
+                : (m.group(1) == null ? "" : VoiceMessages.MINUS) + number(m.group(2)) + VoiceMessages.DONG);
         s = DATE.matcher(s).replaceAll(SpokenTextFormatter::date);
         s = TIME.matcher(s).replaceAll(m -> number(m.group(1)) + VoiceMessages.HOUR + (m.group(2).equals("00") ? "" : " " + number(m.group(2))));
         s = PERCENT.matcher(s).replaceAll(m -> number(m.group(1)) + (m.group(2) == null ? "" : NumberWords.POINT + number(m.group(2))) + VoiceMessages.PERCENT);
-        s = DEGREE.matcher(s).replaceAll(m -> (m.group(1).startsWith("-") ? VoiceMessages.MINUS : "") + number(m.group(1).replace("-", "")) + VoiceMessages.DEGREE);
+        s = DEGREE.matcher(s).replaceAll(m -> (m.group(1).startsWith("-") ? VoiceMessages.MINUS : "") + number(m.group(1).replace("-", ""))
+                + VoiceMessages.DEGREE);
         s = GROUPED.matcher(s).replaceAll(m -> number(m.group()));
         s = NUMBER.matcher(s).replaceAll(m -> number(m.group()));
         s = SYMBOLS.matcher(s).replaceAll(" ");

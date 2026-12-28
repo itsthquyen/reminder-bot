@@ -88,9 +88,12 @@ public class RentHandlerImpl implements FeatureHandler {
             var answer = confirmRemove(message, room);
             if (answer.isPresent()) return answer;
         }
-        var answer = declare(message).or(() -> settings(message, room)).or(() -> terms(message, room)).or(() -> correct(message, room, context.value())).or(() -> bills.answer(message, room));
+        var answer = declare(message).or(() -> settings(message, room)).or(() -> terms(message, room))
+                .or(() -> correct(message, room, context.value())).or(() -> bills.answer(message, room));
         // Còn nói về phòng này thì giữ ngữ cảnh
-        if (answer.isPresent() && contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(RentConstants.TALK_STEP)).isPresent()) open(message, RentConstants.TALK_STEP, contexts.current(message.accountId()).map(FeatureContext::value).orElse(""));
+        if (answer.isPresent() && contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(RentConstants.TALK_STEP))
+                .isPresent()) open(message, RentConstants.TALK_STEP, contexts.current(message.accountId()).map(FeatureContext::value)
+                .orElse(""));
         return answer;
     }
 
@@ -107,14 +110,16 @@ public class RentHandlerImpl implements FeatureHandler {
         if (price < RentConstants.MIN_RENT || price > RentConstants.MAX_RENT) return Optional.empty();
         var terms = RentTermReader.read(m.group(5), false, null).all();
         // “Tiền phòng 3tr” trơn là một khoản chi, phải có thêm dấu hiệu đang khai phòng
-        boolean declaring = m.group(3) != null || !terms.isEmpty() || A_MONTH.matcher(m.group(5)).matches() || m.group(1).startsWith(RentWords.TINH) || m.group(1).endsWith(RentWords.THUE_);
+        boolean declaring = m.group(3) != null || !terms.isEmpty() || A_MONTH.matcher(m.group(5)).matches()
+                || m.group(1).startsWith(RentWords.TINH) || m.group(1).endsWith(RentWords.THUE_);
         if (!declaring) return Optional.empty();
         String name = m.group(2).equals(WHOLE_HOUSE) ? RentMessages.WHOLE_HOUSE_NAME : message.original(m, 2).toLowerCase(Locale.ROOT);
         var room = rent.save(message.userId(), name, price);
         terms.forEach(t -> rent.set(room, t, month(message)));
         open(message, RentConstants.TALK_STEP, terms.isEmpty() ? RentField.RENT.name() : terms.getLast().field().name());
         String extra = terms.stream().map(t -> RentView.term(t.field(), t.value())).collect(Collectors.joining());
-        return Optional.of(FeatureResult.of(RentCodes.RENT_ADD).with(ResultFields.RENT, price).say(RentMessages.ROOM.formatted(name, money(price), extra.isEmpty() ? RentMessages.ROOM_NEXT : extra)));
+        return Optional.of(FeatureResult.of(RentCodes.RENT_ADD).with(ResultFields.RENT, price)
+                .say(RentMessages.ROOM.formatted(name, money(price), extra.isEmpty() ? RentMessages.ROOM_NEXT : extra)));
     }
 
     /** Câu chỉ gồm điều khoản hoặc số công tơ. */
@@ -127,7 +132,8 @@ public class RentHandlerImpl implements FeatureHandler {
         open(message, RentConstants.TALK_STEP, read.all().getLast().field().name());
         var result = FeatureResult.of(RentCodes.RENT_SET);
         for (var t : read.all()) result = result.with(t.field().code(), t.value());
-        return Optional.of(result.say(RentMessages.SET.formatted(read.all().stream().map(t -> RentView.term(t.field(), t.value())).collect(Collectors.joining()))));
+        return Optional.of(result.say(RentMessages.SET.formatted(read.all().stream().map(t -> RentView.term(t.field(), t.value()))
+                .collect(Collectors.joining()))));
     }
 
     private FeatureResult readings(FeatureMessage message, RentRoom room, List<RentTerm> terms) {
@@ -141,9 +147,11 @@ public class RentHandlerImpl implements FeatureHandler {
         open(message, RentConstants.TALK_STEP, terms.getFirst().field().name());
         var result = FeatureResult.of(RentCodes.RENT_READING);
         if (terms.size() > 1) for (var t : terms) result = result.with(t.field().code(), t.value());
-        else result = result.with(ResultFields.KIND, terms.getFirst().field().code().replace("old_", "")).with(ResultFields.VALUE, terms.getFirst().value()).with(ResultFields.FIRST, terms.getFirst().first() ? true : null);
+        else result = result.with(ResultFields.KIND, terms.getFirst().field().code().replace("old_", ""))
+                .with(ResultFields.VALUE, terms.getFirst().value()).with(ResultFields.FIRST, terms.getFirst().first() ? true : null);
         boolean starting = terms.stream().allMatch(t -> t.field() == RentField.OLD_ELECTRIC || t.field() == RentField.OLD_WATER);
-        return result.say(starting ? RentMessages.FIRST_READING.formatted(terms.stream().map(t -> t.field().label() + " " + t.value()).collect(Collectors.joining(", "))) : bills.table(message, room));
+        return result.say(starting ? RentMessages.FIRST_READING.formatted(terms.stream().map(t -> t.field().label() + " " + t.value())
+                .collect(Collectors.joining(", "))) : bills.table(message, room));
     }
 
     /** “À 4 nghìn”, “nhầm 1.310”: sửa điều khoản hoặc số vừa nhập. */
@@ -156,14 +164,16 @@ public class RentHandlerImpl implements FeatureHandler {
         if (field.get().reading()) return Optional.of(readings(message, room, List.of(term)));
         rent.set(room, term, month(message));
         open(message, RentConstants.TALK_STEP, last);
-        return Optional.of(FeatureResult.of(RentCodes.RENT_SET).with(term.field().code(), term.value()).say(RentMessages.SET.formatted(RentView.term(term.field(), term.value()))));
+        return Optional.of(FeatureResult.of(RentCodes.RENT_SET).with(term.field().code(), term.value())
+                .say(RentMessages.SET.formatted(RentView.term(term.field(), term.value()))));
     }
 
     // ------------------------------------------------------------------ chỉnh phòng
 
     private Optional<FeatureResult> settings(FeatureMessage message, RentRoom room) {
         String said = message.folded();
-        if (AGREED.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_SAVED).say(RentMessages.SAVED.formatted(bills.table(message, room))));
+        if (AGREED.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_SAVED)
+                .say(RentMessages.SAVED.formatted(bills.table(message, room))));
         Matcher people = PEOPLE.matcher(said);
         if (people.matches()) return Optional.of(people(message, room, Integer.parseInt(people.group(1)), message.original(people, 2)));
         Matcher next = NEXT_RENT.matcher(said);
@@ -174,7 +184,8 @@ public class RentHandlerImpl implements FeatureHandler {
                 r.setNextRent(price);
                 r.setNextRentFrom(from);
             });
-            return Optional.of(FeatureResult.of(RentCodes.RENT_SET).with(ResultFields.RENT, price).with(ResultFields.FROM, "next_month").say(RentMessages.NEXT_RENT.formatted(RentView.month(from), money(price))));
+            return Optional.of(FeatureResult.of(RentCodes.RENT_SET).with(ResultFields.RENT, price).with(ResultFields.FROM, "next_month")
+                    .say(RentMessages.NEXT_RENT.formatted(RentView.month(from), money(price))));
         }
         Matcher landlord = LANDLORD.matcher(said);
         if (landlord.matches()) {
@@ -186,13 +197,15 @@ public class RentHandlerImpl implements FeatureHandler {
         if (before.matches()) {
             int days = Integer.parseInt(before.group(1));
             rent.change(room, r -> r.setRemindBefore(days));
-            return Optional.of(FeatureResult.of(RentCodes.RENT_SET).with(ResultFields.REMIND_BEFORE, days).say((room.getDueDay() == null ? RentMessages.REMIND_NO_DAY : RentMessages.REMIND_BEFORE).formatted(days)));
+            return Optional.of(FeatureResult.of(RentCodes.RENT_SET).with(ResultFields.REMIND_BEFORE, days)
+                    .say((room.getDueDay() == null ? RentMessages.REMIND_NO_DAY : RentMessages.REMIND_BEFORE).formatted(days)));
         }
         Matcher previous = EDIT_PREVIOUS.matcher(said);
         if (previous.matches()) {
             long value = RentTermReader.value(previous.group(1));
             rent.set(room, new RentTerm(RentField.OLD_ELECTRIC, value, false), month(message));
-            return Optional.of(FeatureResult.of(RentCodes.RENT_READING).with(ResultFields.MONTH, "previous").with(ResultFields.VALUE, value).say(RentMessages.FIRST_READING.formatted(RentField.ELECTRIC.label() + " " + value)));
+            return Optional.of(FeatureResult.of(RentCodes.RENT_READING).with(ResultFields.MONTH, "previous").with(ResultFields.VALUE, value)
+                    .say(RentMessages.FIRST_READING.formatted(RentField.ELECTRIC.label() + " " + value)));
         }
         return meterReplaced(message, room).or(() -> askRemove(message, room));
     }

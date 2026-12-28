@@ -74,7 +74,8 @@ public class VehicleHandlerImpl implements FeatureHandler {
             var chosen = known(message, message.folded());
             if (chosen.isPresent() && !topic.kind().isEmpty()) return Optional.of(log(message, chosen.get(), topic.kind(), null));
         }
-        return several(message).or(() -> fleet(message)).or(() -> service(message)).or(() -> paper(message)).or(() -> removal(message)).or(() -> dialogue.answer(message, topic));
+        return several(message).or(() -> fleet(message)).or(() -> service(message)).or(() -> paper(message)).or(() -> removal(message))
+                .or(() -> dialogue.answer(message, topic));
     }
 
     private void open(FeatureMessage message, Vehicle vehicle, String kind, String step) {
@@ -99,15 +100,19 @@ public class VehicleHandlerImpl implements FeatureHandler {
             last = added.get();
         }
         open(message, last, "", "");
-        String lines = vehicles.all(message.userId()).stream().map(v -> VehicleMessages.LINE.formatted(VehicleView.capital(v.getName()))).collect(Collectors.joining());
-        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ADD).with(ResultFields.VEHICLE, names.stream().map(Optional::get).collect(Collectors.joining(","))).say(VehicleMessages.VEHICLES.formatted(lines)));
+        String lines = vehicles.all(message.userId()).stream().map(v -> VehicleMessages.LINE.formatted(VehicleView.capital(v.getName())))
+                .collect(Collectors.joining());
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ADD)
+                .with(ResultFields.VEHICLE, names.stream().map(Optional::get).collect(Collectors.joining(",")))
+                .say(VehicleMessages.VEHICLES.formatted(lines)));
     }
 
     /** Lần bảo dưỡng kèm số km. */
     private Optional<FeatureResult> service(FeatureMessage message) {
         var kind = VehicleReader.service(message.text());
         var km = VehicleReader.km(message.text());
-        if (kind.isEmpty() || km.isEmpty() || !WITH_UNIT.matcher(message.folded()).matches() || EVERY_KM.matcher(message.folded()).matches()) return Optional.empty();
+        if (kind.isEmpty() || km.isEmpty() || !WITH_UNIT.matcher(message.folded()).matches()
+                || EVERY_KM.matcher(message.folded()).matches()) return Optional.empty();
         var vehicle = named(message);
         if (vehicle.isEmpty()) return Optional.of(which(message, kind.get()));
         var logged = log(message, vehicle.get(), kind.get(), km.get());
@@ -128,7 +133,8 @@ public class VehicleHandlerImpl implements FeatureHandler {
 
     private FeatureResult which(FeatureMessage message, String kind) {
         open(message, null, kind, VehicleConstants.ASK_VEHICLE_STEP);
-        return FeatureResult.ask(VehicleMessages.WHICH.formatted(vehicles.all(message.userId()).stream().map(Vehicle::getName).collect(Collectors.joining(", "))));
+        return FeatureResult.ask(VehicleMessages.WHICH.formatted(vehicles.all(message.userId()).stream().map(Vehicle::getName)
+                .collect(Collectors.joining(", "))));
     }
 
     private FeatureResult log(FeatureMessage message, Vehicle vehicle, String kind, Integer km) {
@@ -137,16 +143,21 @@ public class VehicleHandlerImpl implements FeatureHandler {
         String next = vehicles.plan(vehicle, kind).map(VehicleView::next).orElse("");
         String at = km == null ? "" : VehicleMessages.AT_KM.formatted(VehicleView.km(km));
         String day = VehicleView.DAY.format(message.today());
-        return FeatureResult.of(VehicleCodes.VEHICLE_SERVICE_LOG).with(ResultFields.VEHICLE, vehicle.getName()).with(ResultFields.KIND, kind).with(ResultFields.KM, km)
-                .say(next.isEmpty() ? VehicleMessages.LOGGED.formatted(kind, vehicle.getName(), day, at) : VehicleMessages.LOGGED_AGAIN.formatted(kind, vehicle.getName(), day, at, next));
+        return FeatureResult.of(VehicleCodes.VEHICLE_SERVICE_LOG).with(ResultFields.VEHICLE, vehicle.getName())
+                .with(ResultFields.KIND, kind).with(ResultFields.KM, km)
+                .say(next.isEmpty() ? VehicleMessages.LOGGED.formatted(kind, vehicle.getName(), day, at)
+                        : VehicleMessages.LOGGED_AGAIN.formatted(kind, vehicle.getName(), day, at, next));
     }
 
     private Optional<FeatureResult> paper(FeatureMessage message) {
         var kind = VehicleReader.paper(message.text());
         var due = when.date(message.text(), message.now());
-        if (kind.isEmpty() || due.isEmpty() || MoneyWordsReader.first(message.text()).isPresent() || OTHER_PAPER.matcher(message.folded()).matches() && VehicleReader.name(message.text()).isEmpty()) return Optional.empty();
+        if (kind.isEmpty() || due.isEmpty() || MoneyWordsReader.first(message.text()).isPresent()
+                || OTHER_PAPER.matcher(message.folded()).matches() && VehicleReader.name(message.text()).isEmpty()) return Optional.empty();
         var name = VehicleReader.name(message.text());
-        var vehicle = name.isPresent() ? named(message) : vehicles.all(message.userId()).stream().findFirst().or(() -> vehicles.open(message.userId(), VehicleConstants.DEFAULT_NAME));
+        var vehicle = name.isPresent() ? named(message)
+                : vehicles.all(message.userId()).stream().findFirst()
+                .or(() -> vehicles.open(message.userId(), VehicleConstants.DEFAULT_NAME));
         if (vehicle.isEmpty()) return Optional.of(which(message, kind.get()));
         LocalDate day = NEXT_YEAR.matcher(message.folded()).matches() && due.get().getYear() == message.today().getYear() ? due.get().plusYears(1) : due.get();
         var plan = vehicles.changePlan(vehicle.get(), kind.get(), true, p -> {
@@ -155,14 +166,16 @@ public class VehicleHandlerImpl implements FeatureHandler {
         });
         open(message, vehicle.get(), kind.get(), "");
         return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_PLAN_SET).with(ResultFields.KIND, kind.get()).with(ResultFields.DUE, day)
-                .say(VehicleMessages.PAPER_SET.formatted(VehicleView.capital(kind.get()), vehicle.get().getName(), VehicleView.DAY.format(day), VehicleView.days(plan.warnDays()))));
+                .say(VehicleMessages.PAPER_SET.formatted(VehicleView.capital(kind.get()), vehicle.get().getName(),
+                        VehicleView.DAY.format(day), VehicleView.days(plan.warnDays()))));
     }
 
     /** Hỏi hoặc nói về xe đã có trong sổ dù trước đó đang nói chuyện khác. */
     private Optional<FeatureResult> aboutKnown(FeatureMessage message) {
         var all = vehicles.all(message.userId());
         if (all.isEmpty()) return Optional.empty();
-        boolean about = WHICH_DUE.matcher(message.folded()).matches() || SOON.matcher(message.folded()).matches() || COST_QUERY.matcher(message.folded()).matches()
+        boolean about = WHICH_DUE.matcher(message.folded()).matches() || SOON.matcher(message.folded()).matches()
+                || COST_QUERY.matcher(message.folded()).matches()
                 || WHEN_AGAIN.matcher(message.folded()).matches() && VehicleReader.service(message.text()).isPresent();
         return about ? dialogue.answer(message, new VehicleTopic(all.getFirst(), "")) : Optional.empty();
     }
@@ -181,8 +194,10 @@ public class VehicleHandlerImpl implements FeatureHandler {
         }
         readings.forEach(r -> vehicles.change(r.vehicle(), v -> v.drive(r.km(), message.today())));
         open(message, readings.getLast().vehicle(), "", "");
-        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ODOMETER).with(ResultFields.KM, readings.stream().map(r -> Integer.toString(r.km())).collect(Collectors.joining(",")))
-                .say(readings.stream().map(r -> VehicleMessages.ODOMETER.formatted(VehicleView.capital(r.vehicle().getName()), VehicleView.km(r.km()))).collect(Collectors.joining("\n"))));
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ODOMETER)
+                .with(ResultFields.KM, readings.stream().map(r -> Integer.toString(r.km())).collect(Collectors.joining(",")))
+                .say(readings.stream().map(r -> VehicleMessages.ODOMETER.formatted(VehicleView.capital(r.vehicle().getName()),
+                        VehicleView.km(r.km()))).collect(Collectors.joining("\n"))));
     }
 
     // ------------------------------------------------------------------ bỏ xe
@@ -202,6 +217,7 @@ public class VehicleHandlerImpl implements FeatureHandler {
         contexts.close(message.accountId());
         if (!yes) return Optional.of(FeatureResult.of(VehicleCodes.NONE).say(VehicleMessages.KEPT));
         vehicles.remove(vehicle);
-        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_REMOVE).with(ResultFields.VEHICLE, vehicle.getName()).say(VehicleMessages.REMOVED.formatted(vehicle.getName())));
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_REMOVE).with(ResultFields.VEHICLE, vehicle.getName())
+                .say(VehicleMessages.REMOVED.formatted(vehicle.getName())));
     }
 }

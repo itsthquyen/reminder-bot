@@ -43,7 +43,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     private final MoneyPlanUndoService undos;
     private final MoneyPlanCommitService commits;
 
-    public MoneyPlanServiceImpl(MoneyPlanRepository repository,WalletService wallets,DebtLedgerService debts,ObjectMapper json,MoneyPlanUndoService undos, MoneyPlanCommitService commits) {
+    public MoneyPlanServiceImpl(MoneyPlanRepository repository,WalletService wallets,DebtLedgerService debts,ObjectMapper json,
+            MoneyPlanUndoService undos, MoneyPlanCommitService commits) {
         this.commits = commits;
         this.undos = undos;
         this.repository = repository; this.wallets=wallets; this.debts=debts; this.json=json;
@@ -119,11 +120,13 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         if(plan.ai==null && MoneyPlanPatterns.SO_DU_VI_XEM.matcher(plan.f).matches()) {
             String key=MoneyPlanPatterns.CON_CO_BAO_NHIEU.matcher(MoneyPlanPatterns.SO_DU_VI_XEM_2.matcher(plan.f).replaceFirst("")).replaceFirst("");
             var w=wallets.named(plan.uid,key);
-            return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.VI.formatted(w.name(), money(w.balance()), (w.primary()?MoneyPlanMessages.MAC_DINH:""))));
+            return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.VI.formatted(w.name(), money(w.balance()),
+                    (w.primary()?MoneyPlanMessages.MAC_DINH:""))));
         }
         if(plan.ai==null && (plan.raw.startsWith("/")  || MoneyPlanPatterns.GHI_CHU_LUU_TIM.matcher(plan.f).matches())) return Decision.of(null);
         if(plan.ai==null && MoneyPlanPatterns.TAO_VI_MO_THEM.matcher(plan.f).matches() &&
-                MoneyPlanPatterns.NGAY_MAI_DU_DINH.matcher(plan.f).matches()) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.CHUA_GHI_CHI_XAC_NHAN));
+                MoneyPlanPatterns.NGAY_MAI_DU_DINH.matcher(plan.f)
+                        .matches()) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.CHUA_GHI_CHI_XAC_NHAN));
         return Decision.next();
     }
 
@@ -237,7 +240,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     /** Đọc cách chia, tổng tiền và mô tả. */
     private Decision<MoneyPlanDecision> readBill(PlanDraft plan) {
         if(!MoneyPlanPatterns.CHIA_DEU_CHO_UNG.matcher(plan.f).matches())
-            return Decision.of(plan.f.startsWith(ExpenseWords.CHUYEN_) && plan.f.contains(ExpenseWords.SAU_VI_)?MoneyPlanDecision.say(MoneyPlanMessages.VI_DU_CHUYEN_TU_SANG):null);
+            return Decision.of(plan.f.startsWith(ExpenseWords.CHUYEN_)
+                    && plan.f.contains(ExpenseWords.SAU_VI_)?MoneyPlanDecision.say(MoneyPlanMessages.VI_DU_CHUYEN_TU_SANG):null);
         var selection=wallets.select(plan.uid,plan.text,plan.wallet);
         plan.wallet=selection.wallet();
         String body=selection.text();
@@ -248,7 +252,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         if(!plan.equal && !front.matches()) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.VI_DU_TOI_TRA_TIEN));
         if(MoneyPlanPatterns.CHIA_DEU_NGUOI.matcher(folded).matches()) return Decision.of(null);
         if(plan.equal && !folded.contains(ExpenseWords.CHIA_DEU) && !folded.contains(ExpenseWords.CHIA_CHO)
-                && !folded.contains(ExpenseWords.CHIA_TOI) && !folded.contains(ExpenseWords.CHIA_MINH)) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.GHI_RO_CHIA_DEU_VA));
+                && !folded.contains(ExpenseWords.CHIA_TOI)
+                        && !folded.contains(ExpenseWords.CHIA_MINH)) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.GHI_RO_CHIA_DEU_VA));
         if(plan.equal) {
             var portion=piece(body,split,1);
             var m=MONEY.matcher(ChatLanguage.fold(portion));
@@ -269,7 +274,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     /** Đọc từng người và phần của họ. */
     private Decision<MoneyPlanDecision> readPeople(PlanDraft plan) {
         plan.people=MoneyPlanPatterns.VA_VOI.split(plan.names, -1);
-        if(plan.people.length>ExpenseLimits.MAX_SHARED_PEOPLE || plan.people.length<1) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.MOI_LAN_TOI_DA_15));
+        if(plan.people.length>ExpenseLimits.MAX_SHARED_PEOPLE
+                || plan.people.length<1) return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.MOI_LAN_TOI_DA_15));
         Set<String> seen=new HashSet<>();
         plan.items=new ArrayList<MoneyPlanShare>();
         long each=plan.total/plan.people.length;
@@ -334,10 +340,12 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 || MoneyPlanPatterns.NHAC_DU_KIEN_TINH.matcher(plan.f).matches()))
             return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.CAU_NAY_CHUA_XAC_DINH));
         if(plan.kind.equals("SHARE") || plan.kind.equals(ExpenseCodes.BATCH)) {
-            plan.out.append("\n").append(wallets.nameOf(plan.uid,plan.wallet)).append(" · ").append(plan.trip==null?MoneyPlanMessages.CA_NHAN:MoneyPlanMessages.CHUYEN.formatted(plan.trip));
+            plan.out.append("\n").append(wallets.nameOf(plan.uid,plan.wallet)).append(" · ")
+                    .append(plan.trip==null?MoneyPlanMessages.CA_NHAN:MoneyPlanMessages.CHUYEN.formatted(plan.trip));
         }
         plan.out.append("\n").append(DAY.format(plan.day)).append(MoneyPlanMessages.CHI_GHI_SO_KHONG_CHUYEN);
-        return Decision.of(new MoneyPlanDecision(new MoneyPlan(plan.kind,plan.label,plan.day,plan.wallet,plan.to,plan.trip,plan.total,plan.fee,plan.shares,plan.lines,plan.out.toString()),null));
+        return Decision.of(new MoneyPlanDecision(new MoneyPlan(plan.kind,plan.label,plan.day,plan.wallet,plan.to,plan.trip,plan.total,
+                plan.fee,plan.shares,plan.lines,plan.out.toString()),null));
     }
 
     @Override
@@ -349,6 +357,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     public String history(long uid,boolean transfers) {
         var results=transfers?repository.findWalletTransferByUserId(uid)
                 :repository.findSharedBillByUserId2(uid);
-        return (transfers?MoneyPlanMessages.CHUYEN_GIUA_CAC_VI:MoneyPlanMessages.HOA_DON_UNG_HO)+(results.isEmpty()?MoneyPlanMessages.CHUA_CO_DU_LIEU:"\n"+String.join("\n",results));
+        String title = transfers ? MoneyPlanMessages.CHUYEN_GIUA_CAC_VI : MoneyPlanMessages.HOA_DON_UNG_HO;
+        return title + (results.isEmpty()?MoneyPlanMessages.CHUA_CO_DU_LIEU:"\n"+String.join("\n",results));
     }
 }

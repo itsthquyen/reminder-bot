@@ -66,8 +66,10 @@ public class HealthMetricServiceImpl implements HealthMetricService {
     @Override
     @Transactional(readOnly = true)
     public List<HealthMetric> between(long userId, HealthMetricKind kind, String person, long from, long until) {
-        return metrics.findByUserIdOrderByMeasuredAtAscIdAsc(userId).stream().filter(m -> kind == null || m.getKind() == kind).filter(m -> m.getMeasuredAt() >= from && m.getMeasuredAt() < until)
-                .filter(m -> person == null ? m.getPerson() == null : m.getPerson() != null && ChatLanguage.fold(m.getPerson()).equals(ChatLanguage.fold(person))).toList();
+        return metrics.findByUserIdOrderByMeasuredAtAscIdAsc(userId).stream().filter(m -> kind == null || m.getKind() == kind)
+                .filter(m -> m.getMeasuredAt() >= from && m.getMeasuredAt() < until)
+                .filter(m -> person == null ? m.getPerson() == null : m.getPerson() != null
+                        && ChatLanguage.fold(m.getPerson()).equals(ChatLanguage.fold(person))).toList();
     }
 
     @Override
@@ -89,7 +91,8 @@ public class HealthMetricServiceImpl implements HealthMetricService {
         var times = new ArrayList<LocalTime>();
         for (int h = WATER_FROM_HOUR; h <= WATER_UNTIL_HOUR; h += everyHours) times.add(LocalTime.of(h, 0));
         var rule = Recurrence.dailyAt(times);
-        var outcome = reminders.create(context, new ParseResult(rule.nextAfter(time.nowIn(context.user().zone())), rule, null, HealthMessages.REMIND_TEXT, false, null), HealthMessages.REMIND_TEXT);
+        var outcome = reminders.create(context, new ParseResult(rule.nextAfter(time.nowIn(context.user().zone())), rule, null,
+                HealthMessages.REMIND_TEXT, false, null), HealthMessages.REMIND_TEXT);
         if (!(outcome instanceof ReminderService.CreateOutcome.Created created)) return false;
         changeSetting(context.user().getId(), s -> s.setWaterReminderId(created.reminder().getId()));
         return true;

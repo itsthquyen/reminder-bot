@@ -57,7 +57,8 @@ public class FlashcardReportReaderImpl implements FlashcardReportReader {
     }
 
     private String weak(FeatureMessage message) {
-        String lines = flashcards.cards(message.userId()).stream().filter(c -> c.getLapses() > 0).sorted(Comparator.comparingInt(Flashcard::getLapses).reversed()).limit(FlashcardConstants.WEAK_LISTED)
+        String lines = flashcards.cards(message.userId()).stream().filter(c -> c.getLapses() > 0)
+                .sorted(Comparator.comparingInt(Flashcard::getLapses).reversed()).limit(FlashcardConstants.WEAK_LISTED)
                 .map(c -> FlashcardMessages.WEAK_LINE.formatted(c.getFront(), c.getBack(), c.getLapses())).collect(Collectors.joining());
         return lines.isEmpty() ? FlashcardMessages.NO_WEAK : FlashcardMessages.WEAK.formatted(lines);
     }

@@ -119,7 +119,8 @@ public class PriceWatchServiceImpl implements PriceWatchService {
             if (!watch.isDaily()) watches.delete(watch);
         }
         return notifications.send(watch.getUserId(), OutgoingMessage.of((low ? PriceMessages.FIRED_BELOW : PriceMessages.FIRED_ABOVE)
-                .formatted(PriceView.capital(watch.getItem().label()), PriceView.money(price), PriceView.money(limit))), FeatureKind.MARKET_PRICE, PriceConstants.PRICE_STEP, PriceTalk.of(watch.getItem()).encode());
+                .formatted(PriceView.capital(watch.getItem().label()), PriceView.money(price), PriceView.money(limit))),
+                        FeatureKind.MARKET_PRICE, PriceConstants.PRICE_STEP, PriceTalk.of(watch.getItem()).encode());
     }
 
     private boolean daily(AppUser user, List<PriceWatch> all) {
@@ -128,17 +129,22 @@ public class PriceWatchServiceImpl implements PriceWatchService {
         LocalDateTime now = time.nowIn(user.zone());
         LocalDateTime due = now.toLocalDate().atTime(setting.getSendAt());
         boolean weekend = now.getDayOfWeek().getValue() > DayOfWeek.FRIDAY.getValue();
-        if (wanted.isEmpty() || setting.isWeekdaysOnly() && weekend || now.toLocalDate().equals(setting.getLastSentOn()) || now.isBefore(due) || now.isAfter(due.plusMinutes(PriceConstants.SEND_WINDOW_MINUTES))) return false;
+        if (wanted.isEmpty() || setting.isWeekdaysOnly() && weekend || now.toLocalDate().equals(setting.getLastSentOn())
+                || now.isBefore(due) || now.isAfter(due.plusMinutes(PriceConstants.SEND_WINDOW_MINUTES))) return false;
         var quotes = wanted.stream().map(w -> prices.quote(w.getItem())).flatMap(Optional::stream).filter(q -> !setting.isBigOnly() || big(q, now)).toList();
         changeSetting(user.getId(), s -> s.setLastSentOn(now.toLocalDate()));
         if (quotes.isEmpty()) return false;
-        String lines = quotes.stream().map(q -> PriceMessages.DAILY_LINE.formatted(PriceView.capital(q.item().label()), PriceView.money(q.buy()), PriceView.money(q.sell()), changed(q, now))).collect(Collectors.joining());
-        return notifications.send(user.getId(), OutgoingMessage.of(PriceMessages.DAILY.formatted(lines, quotes.stream().map(Quote::source).distinct().collect(Collectors.joining(", ")),
-                PriceView.moment(quotes.getFirst().at(), user.zone()))), FeatureKind.MARKET_PRICE, PriceConstants.PRICE_STEP, PriceTalk.of(quotes.getFirst().item()).encode());
+        String lines = quotes.stream().map(q -> PriceMessages.DAILY_LINE.formatted(PriceView.capital(q.item().label()),
+                PriceView.money(q.buy()), PriceView.money(q.sell()), changed(q, now))).collect(Collectors.joining());
+        return notifications.send(user.getId(), OutgoingMessage.of(PriceMessages.DAILY.formatted(lines, quotes.stream().map(Quote::source)
+                .distinct().collect(Collectors.joining(", ")),
+                PriceView.moment(quotes.getFirst().at(), user.zone()))), FeatureKind.MARKET_PRICE, PriceConstants.PRICE_STEP,
+                        PriceTalk.of(quotes.getFirst().item()).encode());
     }
 
     private String changed(Quote q, LocalDateTime now) {
-        return prices.on(q.item(), now.toLocalDate().minusDays(1)).map(d -> PriceMessages.DAILY_CHANGE.formatted(PriceView.change(q.sell(), d.sell()))).orElse("");
+        return prices.on(q.item(), now.toLocalDate().minusDays(1))
+                .map(d -> PriceMessages.DAILY_CHANGE.formatted(PriceView.change(q.sell(), d.sell()))).orElse("");
     }
 
     private boolean big(Quote q, LocalDateTime now) {

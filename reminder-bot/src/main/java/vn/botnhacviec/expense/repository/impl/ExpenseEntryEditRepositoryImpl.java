@@ -14,7 +14,8 @@ import java.util.*;
 public class ExpenseEntryEditRepositoryImpl implements ExpenseEntryEditRepository {
 
     private static final String COUNT_SPENDING_ENTRY_BY_ENTRY_ID =
-            "select count(*) from spending_entry where user_id=? and (refund_of=? or (id=? and (recurring_id is not null or transfer_id is not null or bill_id is not null or refund_of is not null or exists(select 1 from spending_part where entry_id=?))))";
+            "select count(*) from spending_entry where user_id=? and (refund_of=? or (id=? and (recurring_id is not null or transfer_id "
+            + "is not null or bill_id is not null or refund_of is not null or exists(select 1 from spending_part where entry_id=?))))";
     private static final String FIND_SPENDING_TRIP_BY_USER_ID_AND_ACTIVE =
             "select id from spending_trip where user_id=? and active=true";
     private static final String INSERT_SPENDING_ENTRY =
@@ -63,8 +64,10 @@ public class ExpenseEntryEditRepositoryImpl implements ExpenseEntryEditRepositor
 
     @Override
     public List<EditableEntry> findSpendingEntryByUserIdAndRefundOfAndTransferId(long id, Object [] userId) {
-        return db.query("select id,label_enc,amount,revision,is_income,trip_id from spending_entry where user_id=? and refund_of is null and transfer_id is null and bill_id is null and recurring_id is null "
-                        +(id==0?"":"and id=? ")+"order by id desc limit 100", (rs,i)->new EditableEntry(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getLong(4),
+        return db.query("select id,label_enc,amount,revision,is_income,trip_id from spending_entry where user_id=? and refund_of is null "
+                + "and transfer_id is null and bill_id is null and recurring_id is null "
+                        +(id==0?"":"and id=? ")+"order by id desc limit 100",
+                                (rs,i)->new EditableEntry(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getLong(4),
                         rs.getBoolean(5),rs.getObject(6,Long.class)), userId);
     }
 

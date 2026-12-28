@@ -29,7 +29,8 @@ public final class MedicineView {
 
     /** Nội dung của lịch nhắc đi kèm. */
     public static String reminder(Medicine m) {
-        return MedicineMessages.REMINDER.formatted(name(m), number(m.getDose()), m.getUnit(), m.getNote() == null ? "" : MedicineMessages.REMINDER_NOTE.formatted(m.getNote()));
+        return MedicineMessages.REMINDER.formatted(name(m), number(m.getDose()), m.getUnit(), m.getNote() == null ? ""
+                : MedicineMessages.REMINDER_NOTE.formatted(m.getNote()));
     }
 
     public static String times(List<LocalTime> times) {

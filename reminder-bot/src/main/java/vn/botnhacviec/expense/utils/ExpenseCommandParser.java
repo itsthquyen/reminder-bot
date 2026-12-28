@@ -1,5 +1,6 @@
 package vn.botnhacviec.expense.utils;
 
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.expense.constants.ExpenseCommandParserMessages;
 import vn.botnhacviec.expense.constants.ExpenseCommandParserPatterns;
 import vn.botnhacviec.expense.dto.EntryFix;
@@ -31,7 +32,8 @@ public final class ExpenseCommandParser {
 
     /** Lệnh sửa tiền: có chữ “khoản”, hoặc mã # kèm số tiền (để không lấn sang “/sua 2 9h” của lịch nhắc). */
     public static Optional<EntryFix> fixCommand(String raw) {
-        String f = ExpenseCommandParserPatterns.FIX_COMMAND_PATTERN.matcher(ChatLanguage.fold(TextNormalizer.nfc(raw)).replaceAll("\\s+", " ")).replaceFirst("").strip();
+        String f = ExpenseCommandParserPatterns.FIX_COMMAND_PATTERN.matcher(ChatLanguage.fold(TextNormalizer.nfc(raw))
+                .replaceAll("\\s+", " ")).replaceFirst("").strip();
         var m = ExpenseCommandParserPatterns.FIX.matcher(f);
         if (!m.matches() || m.group(1) == null && (m.group(2) == null || !MONEY.matcher(m.group(4)).matches()))
             return Optional.empty();
@@ -72,7 +74,13 @@ public final class ExpenseCommandParser {
 
     public static String reportLanguage(String f) {
         if (MoneyIntent.money(f)) return f;
-        return ExpenseCommandParserPatterns.BNH_BNHIU_BAO_NHIU.matcher(ExpenseCommandParserPatterns.QUA_BUA_CHAY_KIEM.matcher(ExpenseCommandParserPatterns.NAY_BUA_CHAY_KIEM.matcher(ExpenseCommandParserPatterns.TU_DAU_THANG_NAY.matcher(ExpenseCommandParserPatterns.THANG_ROI_VUA.matcher(ExpenseCommandParserPatterns.THG_0_1.matcher(f).replaceAll("thang $1")).replaceAll("thang truoc")).replaceAll("thang nay")).replaceAll("hom nay ")).replaceAll("hom qua ")).replaceAll("bao nhieu");
+        return Rewrite.apply(f,
+                Rewrite.every(ExpenseCommandParserPatterns.THG_0_1, "thang $1"),
+                Rewrite.every(ExpenseCommandParserPatterns.THANG_ROI_VUA, "thang truoc"),
+                Rewrite.every(ExpenseCommandParserPatterns.TU_DAU_THANG_NAY, "thang nay"),
+                Rewrite.every(ExpenseCommandParserPatterns.NAY_BUA_CHAY_KIEM, "hom nay "),
+                Rewrite.every(ExpenseCommandParserPatterns.QUA_BUA_CHAY_KIEM, "hom qua "),
+                Rewrite.every(ExpenseCommandParserPatterns.BNH_BNHIU_BAO_NHIU, "bao nhieu"));
     }
 
     public static String reportFilter(ReportScope scope, String f) {

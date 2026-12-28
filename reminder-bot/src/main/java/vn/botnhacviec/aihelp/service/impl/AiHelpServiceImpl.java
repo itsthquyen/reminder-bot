@@ -58,7 +58,8 @@ public class AiHelpServiceImpl implements AiHelpService {
     @Override
     @Transactional(readOnly = true)
     public boolean allowed(long userId, LocalDate today) {
-        return usedToday(userId, today) < setting(userId).getDailyLimit() && requests.countByAskedOnGreaterThanEqual(today.withDayOfMonth(1)) < AiHelpConstants.MONTHLY_LIMIT;
+        return usedToday(userId, today) < setting(userId).getDailyLimit()
+                && requests.countByAskedOnGreaterThanEqual(today.withDayOfMonth(1)) < AiHelpConstants.MONTHLY_LIMIT;
     }
 
     @Override

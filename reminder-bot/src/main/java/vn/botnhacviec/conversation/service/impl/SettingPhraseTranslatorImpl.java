@@ -88,12 +88,15 @@ public class SettingPhraseTranslatorImpl implements SettingPhraseTranslator {
         if (SettingPhraseTranslatorPatterns.CHO_MINH_TOI_XIN.matcher(turn.f).matches())
             return Decision.of(PhraseStep.as("/dangnhap"));
         if (SettingPhraseTranslatorPatterns.XUAT_TAI_EXPORT_SAO.matcher(turn.f).matches())
-            return Decision.of(PhraseStep.say(SettingPhraseTranslatorMessages.LAM_TREN_WEB_DE_CO.formatted((turn.f.startsWith(ConversationWords.XOA) || turn.f.startsWith(ConversationWords.HUY) ? SettingPhraseTranslatorMessages.XOA_TAI_KHOAN : SettingPhraseTranslatorMessages.XUAT_DU_LIEU))));
+            return Decision.of(PhraseStep.say(SettingPhraseTranslatorMessages.LAM_TREN_WEB_DE_CO.formatted(
+                    (turn.f.startsWith(ConversationWords.XOA) || turn.f.startsWith(ConversationWords.HUY)
+                    ? SettingPhraseTranslatorMessages.XOA_TAI_KHOAN : SettingPhraseTranslatorMessages.XUAT_DU_LIEU))));
         if (SettingPhraseTranslatorPatterns.XEM_CAI_DAT_HIEN.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("/caidat"));
         if (SettingPhraseTranslatorPatterns.BOT_BAN_LUU_GIU.matcher(turn.f).matches())
             return Decision.of(PhraseStep.as("/privacy"));
         if (SettingPhraseTranslatorPatterns.CACH_MUON_LAM_SAO.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("/lienket"));
-        if (SettingPhraseTranslatorPatterns.QUEN_HET_DI_MAY.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(SettingPhraseTranslatorCommands.QUEN_NGU_CANH));
+        if (SettingPhraseTranslatorPatterns.QUEN_HET_DI_MAY.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(SettingPhraseTranslatorCommands.QUEN_NGU_CANH));
         if (SettingPhraseTranslatorPatterns.BAN_BOT_MAY_DA.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("/dahoc"));
         return Decision.of(null);
     }

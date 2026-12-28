@@ -41,18 +41,24 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
     @Override
     public Optional<FeatureResult> answer(FeatureMessage message, FeatureContext context) {
         String said = message.folded();
-        String field = RAIN_END.matcher(said).matches() ? "rain_end" : INTENSITY.matcher(said).matches() ? "intensity" : DRY_WINDOW.matcher(said).matches() ? "dry_window"
+        String field = RAIN_END.matcher(said).matches() ? "rain_end" : INTENSITY.matcher(said).matches() ? "intensity"
+                : DRY_WINDOW.matcher(said).matches() ? "dry_window"
                 : ADVICE.matcher(said).matches() ? "advice" : TEMPERATURE.matcher(said).matches() ? "temperature" : null;
         boolean sameDay = SAME_DAY_FORECAST.matcher(said).matches();
         var then = THEN_DAY.matcher(said);
-        if (then.matches()) return Optional.of(FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY).with(ResultFields.DATE, said.contains(WeatherAlertWords.KIA) ? message.today().plusDays(2) : said.contains(WeatherAlertWords.TOI) ? message.today() : message.today().plusDays(1))
+        if (then.matches()) return Optional.of(FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY)
+                .with(ResultFields.DATE, said.contains(WeatherAlertWords.KIA) ? message.today().plusDays(2)
+                : said.contains(WeatherAlertWords.TOI) ? message.today() : message.today().plusDays(1))
                 .run(WeatherAlertMessages.FORECAST_COMMAND.formatted(message.original(then, 1))));
         boolean untilDry = WHEN_STOPS.matcher(said).matches();
         if (field == null && !sameDay && !untilDry) return Optional.empty();
-        var trip = context.at(WeatherAlertConstants.TRIP_STEP) ? alerts.times(message.userId()).stream().filter(t -> t.getLabel() == RainAlertTime.Label.TRIP).findFirst() : Optional.<RainAlertTime>empty();
+        var trip = context.at(WeatherAlertConstants.TRIP_STEP)
+                ? alerts.times(message.userId()).stream().filter(t -> t.getLabel() == RainAlertTime.Label.TRIP).findFirst()
+                : Optional.<RainAlertTime>empty();
         UserPlace place = trip.map(t -> alerts.placeFor(message.userId(), t)).orElseGet(() -> forecasts.placeOf(message.userId()));
         LocalDate day = trip.map(RainAlertTime::getOnDay).orElse(message.today());
-        LocalDateTime from = day.equals(message.today()) ? message.now().withMinute(0).withSecond(0).withNano(0) : day.atTime(WeatherAlertConstants.DAY_FROM, 0);
+        LocalDateTime from = day.equals(message.today()) ? message.now().withMinute(0).withSecond(0).withNano(0)
+                : day.atTime(WeatherAlertConstants.DAY_FROM, 0);
         var sky = SkyWindow.of(forecasts.hours(place, message.context().user().zone()), from, day.atTime(WeatherAlertConstants.DAY_TO, 0));
         var result = FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY).with(ResultFields.FIELD, field).with(ResultFields.DATE, sameDay ? "same" : null);
         if (sky.empty()) return Optional.of(result.say(WeatherAlertMessages.NO_FORECAST));
@@ -63,7 +69,8 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
     /** Bot không thấy trời thật, chỉ hẹn giờ theo lúc dự báo hết mưa. */
     private static FeatureResult whenDry(SkyWindow sky, UserPlace place, LocalDate day) {
         var result = FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_ADD).with(ResultFields.WHEN, "stop");
-        return sky.firstRain().map(s -> result.run(WeatherAlertMessages.STOP_COMMAND.formatted(s.until().getHour(), s.until().toLocalDate().format(DateTimeFormatter.ofPattern("d/M")))))
+        return sky.firstRain().map(s -> result.run(WeatherAlertMessages.STOP_COMMAND.formatted(s.until().getHour(), s.until().toLocalDate()
+                .format(DateTimeFormatter.ofPattern("d/M")))))
                 .orElseGet(() -> result.say(WeatherAlertMessages.NO_RAIN.formatted(place.name(), sky.rainChance())));
     }
 
@@ -71,9 +78,11 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
         return switch (field) {
             case "rain_end" -> sky.firstRain().map(s -> WeatherAlertMessages.RAIN_ENDS.formatted(place.name(), s.from().getHour(), s.until().getHour()))
                     .orElse(WeatherAlertMessages.NO_RAIN.formatted(place.name(), sky.rainChance()));
-            case WeatherAlertWords.INTENSITY -> WeatherAlertMessages.INTENSITY.formatted(place.name(), String.valueOf(sky.rainAmount()).replace('.', ','), sky.heavy() ? WeatherAlertMessages.IS_HEAVY : WeatherAlertMessages.IS_LIGHT);
+            case WeatherAlertWords.INTENSITY -> WeatherAlertMessages.INTENSITY.formatted(place.name(), String.valueOf(sky.rainAmount())
+                    .replace('.', ','), sky.heavy() ? WeatherAlertMessages.IS_HEAVY : WeatherAlertMessages.IS_LIGHT);
             case "dry_window" -> dry(sky, place);
-            case WeatherAlertWords.TEMPERATURE -> WeatherAlertMessages.TEMPERATURE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()));
+            case WeatherAlertWords.TEMPERATURE -> WeatherAlertMessages.TEMPERATURE.formatted(place.name(), WeatherRuleView.day(day, today)
+                    .toLowerCase(Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()));
             default -> advice(sky, place, day, today);
         };
     }
@@ -91,8 +100,10 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
     }
 
     private static String advice(SkyWindow sky, UserPlace place, LocalDate day, LocalDate today) {
-        String bring = sky.rainChance() >= WeatherAlertConstants.RAIN_PERCENT ? WeatherAlertMessages.BRING_RAIN : sky.coldest() <= WeatherKind.COLD.threshold() ? WeatherAlertMessages.BRING_WARM
+        String bring = sky.rainChance() >= WeatherAlertConstants.RAIN_PERCENT ? WeatherAlertMessages.BRING_RAIN
+                : sky.coldest() <= WeatherKind.COLD.threshold() ? WeatherAlertMessages.BRING_WARM
                 : sky.hottest() >= WeatherKind.HEAT.threshold() ? WeatherAlertMessages.BRING_SUN : WeatherAlertMessages.BRING_LIGHT;
-        return WeatherAlertMessages.ADVICE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()), sky.rainChance(), bring);
+        return WeatherAlertMessages.ADVICE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(Locale.ROOT),
+                Math.round(sky.coldest()), Math.round(sky.hottest()), sky.rainChance(), bring);
     }
 }

@@ -97,7 +97,9 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
         if (READ.matcher(said).matches()) return Optional.of(digest(message, url.get(), LinkConstants.NORMAL_POINTS, LinkCodes.LINK_DIGEST));
         if (!ALONE.matcher(said).matches()) return Optional.empty();
         open(message, LinkConstants.OFFER_STEP, new Talk(LinkConstants.NORMAL_POINTS, url.get()));
-        return Optional.of(FeatureResult.of(LinkCodes.ASK).say(LinkMessages.OFFER, List.of(List.of(new Button(LinkMessages.OFFER_READ, BUTTON + READ_BUTTON), new Button(LinkMessages.OFFER_SAVE, BUTTON + SAVE_BUTTON)))));
+        return Optional.of(FeatureResult.of(LinkCodes.ASK)
+                .say(LinkMessages.OFFER, List.of(List.of(new Button(LinkMessages.OFFER_READ, BUTTON + READ_BUTTON),
+                new Button(LinkMessages.OFFER_SAVE, BUTTON + SAVE_BUTTON)))));
     }
 
     @Override
@@ -123,7 +125,8 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
     private static String show(PageContent page, String url, int points) {
         String byline = Stream.of(page.author(), page.published()).filter(s -> !s.isEmpty()).collect(Collectors.joining(" · "));
         String description = page.description().isEmpty() || points == LinkConstants.SHORT_POINTS ? "" : LinkMessages.DESCRIPTION.formatted(page.description());
-        return LinkMessages.DIGEST.formatted(page.title().isEmpty() ? LinkMessages.NO_TITLE : page.title(), byline.isEmpty() ? "" : LinkMessages.BYLINE.formatted(byline), description, bullets(PageSummarizer.points(page, points)).strip())
+        return LinkMessages.DIGEST.formatted(page.title().isEmpty() ? LinkMessages.NO_TITLE : page.title(), byline.isEmpty() ? ""
+                : LinkMessages.BYLINE.formatted(byline), description, bullets(PageSummarizer.points(page, points)).strip())
                 + LinkMessages.HOW + "\n" + url;
     }
 
@@ -140,7 +143,8 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
         if (url.isPresent()) {
             String said = around(message);
             if (COMPARE.matcher(said).matches()) return Optional.of(compare(message, talk, url.get()));
-            if (OTHER.matcher(said).matches() || READ.matcher(said).matches()) return Optional.of(digest(message, url.get(), LinkConstants.NORMAL_POINTS, LinkCodes.LINK_DIGEST));
+            if (OTHER.matcher(said).matches() || READ.matcher(said)
+                    .matches()) return Optional.of(digest(message, url.get(), LinkConstants.NORMAL_POINTS, LinkCodes.LINK_DIGEST));
             return Optional.empty();
         }
         if (context.at(LinkConstants.PASTE_STEP) && message.raw().length() >= LinkConstants.MIN_PASTED) return Optional.of(pasted(message, talk));
@@ -159,7 +163,8 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
             return Optional.of(FeatureResult.of(LinkCodes.NONE).say(LinkMessages.DROPPED));
         }
         if (OBEY.matcher(said).matches()) return Optional.of(FeatureResult.ask(LinkMessages.NOT_A_COMMAND));
-        if (DANGER.matcher(said).matches()) return Optional.of(FeatureResult.of(LinkCodes.LINK_HELP).with(ResultFields.TOPIC, "safety").say(LinkMessages.HELP_SAFETY));
+        if (DANGER.matcher(said).matches()) return Optional.of(FeatureResult.of(LinkCodes.LINK_HELP).with(ResultFields.TOPIC, "safety")
+                .say(LinkMessages.HELP_SAFETY));
         if (NOTES_SAFE.matcher(said).matches()) return Optional.of(FeatureResult.of(LinkCodes.NOTE_LIST).run(LinkMessages.LIST_NOTES));
         if (TRUST.matcher(said).matches()) return Optional.of(FeatureResult.ask(LinkMessages.CANNOT_VERIFY));
         Matcher send = SEND.matcher(said);
@@ -179,7 +184,8 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
             String text = LinkMessages.REMIND.formatted(title, talk.url()).replaceAll("\\s+", " ");
             var outcome = reminders.create(message.context(), new ParseResult(fire, null, null, text, false, null), text);
             if (!(outcome instanceof ReminderService.CreateOutcome.Created)) return Optional.empty();
-            return Optional.of(FeatureResult.of(LinkCodes.REMINDER_ADD).with(ResultFields.TIME, t).with(ResultFields.LINK, true).say(LinkMessages.REMINDED.formatted(VnFormat.when(fire, message.today()), title.isEmpty() ? talk.url() : title)));
+            return Optional.of(FeatureResult.of(LinkCodes.REMINDER_ADD).with(ResultFields.TIME, t).with(ResultFields.LINK, true)
+                    .say(LinkMessages.REMINDED.formatted(VnFormat.when(fire, message.today()), title.isEmpty() ? talk.url() : title)));
         });
     }
 
@@ -207,13 +213,18 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
         var set = FeatureResult.of(LinkCodes.LINK_DIGEST_SET);
         if (SHORTER.matcher(said).matches()) return Optional.of(again(message, talk, page, LinkConstants.SHORT_POINTS, set.with(ResultFields.LENGTH, "short")));
         if (LONGER.matcher(said).matches()) return Optional.of(again(message, talk, page, LinkConstants.LONG_POINTS, set.with(ResultFields.LENGTH, "long")));
-        if (NORMAL.matcher(said).matches()) return Optional.of(again(message, talk, page, LinkConstants.NORMAL_POINTS, set.with(ResultFields.LENGTH, "normal")));
+        if (NORMAL.matcher(said).matches()) return Optional.of(again(message, talk, page, LinkConstants.NORMAL_POINTS,
+                set.with(ResultFields.LENGTH, "normal")));
         Matcher points = POINTS.matcher(said);
-        if (points.matches()) return Optional.of(again(message, talk, page, Math.clamp(Integer.parseInt(points.group(1)), 1, LinkConstants.MAX_POINTS), set.with(ResultFields.POINTS, points.group(1))));
+        if (points.matches()) return Optional.of(again(message, talk, page,
+                Math.clamp(Integer.parseInt(points.group(1)), 1, LinkConstants.MAX_POINTS),
+                set.with(ResultFields.POINTS, points.group(1))));
         if (TRANSLATE.matcher(said).matches()) return Optional.of(set.with(ResultFields.TRANSLATE, "vi").say(LinkMessages.NO_TRANSLATE));
         var query = FeatureResult.of(LinkCodes.LINK_QUERY);
-        if (WHO.matcher(said).matches()) return Optional.of(query.with(ResultFields.TOPIC, "author").say(page.author().isEmpty() ? LinkMessages.AUTHOR_NONE : LinkMessages.AUTHOR.formatted(page.author())));
-        if (WHEN.matcher(said).matches()) return Optional.of(query.with(ResultFields.TOPIC, "date").say(page.published().isEmpty() ? LinkMessages.DATE_NONE : LinkMessages.DATE.formatted(page.published())));
+        if (WHO.matcher(said).matches()) return Optional.of(query.with(ResultFields.TOPIC, "author")
+                .say(page.author().isEmpty() ? LinkMessages.AUTHOR_NONE : LinkMessages.AUTHOR.formatted(page.author())));
+        if (WHEN.matcher(said).matches()) return Optional.of(query.with(ResultFields.TOPIC, "date")
+                .say(page.published().isEmpty() ? LinkMessages.DATE_NONE : LinkMessages.DATE.formatted(page.published())));
         if (SAID.matcher(said).matches()) return Optional.of(query.say(show(page, page.url(), talk.points()) + "\n\n" + LinkMessages.HELP_SAFETY));
         Matcher focus = FOCUS.matcher(said);
         if (focus.matches()) return Optional.of(set.with(ResultFields.FOCUS, message.original(focus, 1)).say(topic(page, message.original(focus, 1))));
@@ -241,7 +252,8 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
         boolean link = SAVE_WITH_LINK.matcher(message.folded()).matches();
         if (!link && !SAVE.matcher(message.folded()).matches()) return Optional.empty();
         String text = LinkMessages.SAVE_DIGEST.formatted(page.title(), String.join(" ", PageSummarizer.points(page, talk.points())));
-        return Optional.of(FeatureResult.of(LinkCodes.NOTE_ADD).with(ResultFields.FROM, "digest").with(ResultFields.LINK, link ? true : null).run((link ? text + " " + talk.url() : text).replaceAll("\\s+", " ")));
+        return Optional.of(FeatureResult.of(LinkCodes.NOTE_ADD).with(ResultFields.FROM, "digest")
+                .with(ResultFields.LINK, link ? true : null).run((link ? text + " " + talk.url() : text).replaceAll("\\s+", " ")));
     }
 
     private FeatureResult saveLink(FeatureMessage message, Talk talk) {
@@ -253,8 +265,11 @@ public class LinkDigestHandlerImpl implements FeatureHandler {
         var first = memory.recall(message.accountId(), talk.url()).or(() -> Optional.ofNullable(pages.read(talk.url()).page()));
         PageResult second = pages.read(url);
         var out = FeatureResult.of(LinkCodes.LINK_COMPARE).with(ResultFields.URL, url);
-        if (first.isEmpty() || !second.ok()) return out.say(LinkMessages.PROBLEM.formatted(first.isEmpty() ? talk.url() : url, (second.ok() ? LinkProblem.UNREACHABLE : second.problem()).text()));
-        return out.say(LinkMessages.COMPARE.formatted(first.get().title(), bullets(PageSummarizer.points(first.get(), LinkConstants.SHORT_POINTS)), second.page().title(), bullets(PageSummarizer.points(second.page(), LinkConstants.SHORT_POINTS))));
+        if (first.isEmpty() || !second.ok()) return out.say(LinkMessages.PROBLEM.formatted(first.isEmpty() ? talk.url()
+                : url, (second.ok() ? LinkProblem.UNREACHABLE : second.problem()).text()));
+        return out.say(LinkMessages.COMPARE.formatted(first.get().title(),
+                bullets(PageSummarizer.points(first.get(), LinkConstants.SHORT_POINTS)), second.page().title(),
+                bullets(PageSummarizer.points(second.page(), LinkConstants.SHORT_POINTS))));
     }
 
     private FeatureResult pasted(FeatureMessage message, Talk talk) {

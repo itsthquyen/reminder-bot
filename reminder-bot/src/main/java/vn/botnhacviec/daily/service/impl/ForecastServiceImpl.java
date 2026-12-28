@@ -45,7 +45,8 @@ public class ForecastServiceImpl implements ForecastService {
     private final String geocodeUrl;
     private final Map<String, Cached> cache = new ConcurrentHashMap<>();
 
-    public ForecastServiceImpl(RestClient.Builder builder, DailyInfoRepository repository, TimeProvider time, @Value("${app.daily.enabled:true}") boolean enabled,
+    public ForecastServiceImpl(RestClient.Builder builder, DailyInfoRepository repository, TimeProvider time,
+            @Value("${app.daily.enabled:true}") boolean enabled,
                                @Value("${app.daily.weather-url:https://api.open-meteo.com/v1/forecast}") String weatherUrl,
                                @Value("${app.daily.geocode-url:https://geocoding-api.open-meteo.com/v1/search}") String geocodeUrl) {
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(ForecastConstants.CONNECT_TIMEOUT).build());
@@ -92,7 +93,8 @@ public class ForecastServiceImpl implements ForecastService {
         var hit = cache.get(key);
         if (hit != null && time.now().isBefore(hit.until())) return hit.hours();
         try {
-            Map<String, Object> body = http.get().uri(weatherUrl + "?latitude={a}&longitude={o}&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m&timezone={z}&forecast_days=7",
+            Map<String, Object> body = http.get().uri(weatherUrl
+                    + "?latitude={a}&longitude={o}&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m&timezone={z}&forecast_days=7",
                     place.lat(), place.lon(), zone.getId()).retrieve().body(new ParameterizedTypeReference<>() {
             });
             if (body == null || !(body.get("hourly") instanceof Map<?, ?> hourly)) return List.of();

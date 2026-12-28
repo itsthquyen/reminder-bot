@@ -50,7 +50,9 @@ public class MessageSendingServiceImpl implements MessageSendingService {
             }
         }
         adapter.send(chatId, OutgoingMessage.of(sb.toString()));
-        tx.executeWithoutResult(s -> choices.save(new PendingChoice(accountId, data, time.now().plus(data.stream().anyMatch(d->d.startsWith("batch:")||d.startsWith("spend:")||d.startsWith("del:"))?Duration.ofMinutes(5):CHOICE_TTL))));
+        tx.executeWithoutResult(s -> choices.save(new PendingChoice(accountId, data, time.now()
+                .plus(data.stream()
+                .anyMatch(d->d.startsWith("batch:")||d.startsWith("spend:")||d.startsWith("del:"))?Duration.ofMinutes(5):CHOICE_TTL))));
     }
 
     @Override

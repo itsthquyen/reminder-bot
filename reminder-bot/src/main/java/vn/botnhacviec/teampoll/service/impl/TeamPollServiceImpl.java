@@ -39,7 +39,8 @@ public class TeamPollServiceImpl implements TeamPollService {
     private final GroupContextService contexts;
     private final TimeProvider time;
 
-    public TeamPollServiceImpl(TeamPollRepository polls, TeamPollOptionRepository options, TeamPollVoteRepository votes, GroupMemberService members, TeamNotificationService groups, GroupContextService contexts, TimeProvider time) {
+    public TeamPollServiceImpl(TeamPollRepository polls, TeamPollOptionRepository options, TeamPollVoteRepository votes,
+            GroupMemberService members, TeamNotificationService groups, GroupContextService contexts, TimeProvider time) {
         this.polls = polls;
         this.options = options;
         this.votes = votes;
@@ -80,7 +81,9 @@ public class TeamPollServiceImpl implements TeamPollService {
     public PollBoard board(TeamPoll poll) {
         var names = members.members(poll.getWorkspaceId()).stream().collect(Collectors.toMap(GroupMember::userId, GroupMember::name));
         var all = votes.findByPollIdOrderById(poll.getId());
-        var voters = all.stream().filter(v -> v.getOptionId() != null).collect(Collectors.groupingBy(TeamPollVote::getOptionId, Collectors.mapping(v -> names.getOrDefault(v.getUserId(), "#" + v.getUserId()), Collectors.toList())));
+        var voters = all.stream().filter(v -> v.getOptionId() != null)
+                .collect(Collectors.groupingBy(TeamPollVote::getOptionId,
+                Collectors.mapping(v -> names.getOrDefault(v.getUserId(), "#" + v.getUserId()), Collectors.toList())));
         return new PollBoard(poll, options.findByPollIdOrderById(poll.getId()), voters, all.stream().map(TeamPollVote::getUserId).distinct().toList());
     }
 

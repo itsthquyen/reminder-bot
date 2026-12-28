@@ -32,7 +32,8 @@ public final class FlashcardView {
         var pairs = new ArrayList<Map.Entry<String, String>>();
         for (String part : FlashcardPatterns.BETWEEN_CARDS.split(text.strip())) {
             var pair = FlashcardPatterns.PAIR.matcher(part.strip());
-            if (pair.matches() && pairs.size() < FlashcardConstants.MAX_PASTED_LINES) pairs.add(new SimpleEntry<>(pair.group(1).strip(), pair.group(2).strip()));
+            if (pair.matches() && pairs.size() < FlashcardConstants.MAX_PASTED_LINES) pairs.add(new SimpleEntry<>(pair.group(1).strip(),
+                    pair.group(2).strip()));
         }
         return pairs;
     }
@@ -42,7 +43,8 @@ public final class FlashcardView {
     }
 
     public static String lines(List<Flashcard> cards) {
-        String shown = cards.stream().limit(FlashcardConstants.LISTED).map(c -> FlashcardMessages.CARD_LINE.formatted(c.getFront(), c.getBack())).collect(Collectors.joining());
+        String shown = cards.stream().limit(FlashcardConstants.LISTED)
+                .map(c -> FlashcardMessages.CARD_LINE.formatted(c.getFront(), c.getBack())).collect(Collectors.joining());
         return cards.size() <= FlashcardConstants.LISTED ? shown : shown + FlashcardMessages.MORE.formatted(cards.size() - FlashcardConstants.LISTED);
     }
 

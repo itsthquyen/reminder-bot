@@ -54,7 +54,8 @@ public class IntentGuesserServiceImpl implements IntentGuesserService {
 
     @Override
     public Optional<GuessAnswer> answer(String text, String topic) {
-        if (!enabled || text.isBlank() || text.length() > MAX_TEXT || text.startsWith("/") || ChatLanguage.sensitive(text) || PhraseGuessPatterns.MAKE_BELIEVE.matcher(ChatLanguage.fold(text)).matches()) return Optional.empty();
+        if (!enabled || text.isBlank() || text.length() > MAX_TEXT || text.startsWith("/") || ChatLanguage.sensitive(text)
+                || PhraseGuessPatterns.MAKE_BELIEVE.matcher(ChatLanguage.fold(text)).matches()) return Optional.empty();
         var ranked = guess(text, topic);
         var top = ranked.getFirst();
         var intent = PhraseIntent.of(top.key());
@@ -79,7 +80,8 @@ public class IntentGuesserServiceImpl implements IntentGuesserService {
     private GuessAnswer work(PhraseIntent intent, String text, List<IntentGuess> ranked) {
         if (severalAmounts(intent, text)) return null;
         var command = command(intent, text);
-        if (command.isEmpty()) return ranked.getFirst().sure() < WORTH_HINTING ? null : GuessAnswer.say(PhraseGuessMessages.NEED_DETAILS.formatted(intent.say(), intent.example()));
+        if (command.isEmpty()) return ranked.getFirst().sure() < WORTH_HINTING ? null
+                : GuessAnswer.say(PhraseGuessMessages.NEED_DETAILS.formatted(intent.say(), intent.example()));
         // Chính câu lệnh chuẩn mà các bộ khác cũng không làm được: hỏi lại nữa thì thành vòng lặp
         if (same(command.get(), text)) return GuessAnswer.say(PhraseGuessMessages.NOT_POSSIBLE.formatted(intent.say(), intent.example()));
         if (intent.kind() == Kind.READ && ranked.getFirst().sure() >= SURE) return GuessAnswer.run(command.get());
@@ -98,7 +100,8 @@ public class IntentGuesserServiceImpl implements IntentGuesserService {
         for (var guess : guesses) {
             var intent = PhraseIntent.of(guess.key());
             if (guess.sure() < WORTH_SHOWING || intent.isEmpty()) continue;
-            command(intent.get(), text).filter(c -> !same(c, text) && found.stream().noneMatch(o -> same(o.command(), c))).ifPresent(c -> found.add(new Option(c, c)));
+            command(intent.get(), text).filter(c -> !same(c, text) && found.stream().noneMatch(o -> same(o.command(), c)))
+                    .ifPresent(c -> found.add(new Option(c, c)));
         }
         return found;
     }

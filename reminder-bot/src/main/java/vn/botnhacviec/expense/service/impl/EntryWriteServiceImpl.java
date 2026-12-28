@@ -75,8 +75,10 @@ public class EntryWriteServiceImpl implements EntryWriteService {
         if(wallet!=null) {
             try { wallets.require(uid,wallet); } catch(IllegalArgumentException ex) {throw ApiException.notFound(FinanceApiMessages.KHONG_CO_VI_NAY);}
         }
-        if(id==null) repository.insertSpendingEntry(uid, body.tripId(), day, body.amount().longValueExact(), label, body.income(), body.income()?null:budgets.category(uid,body.label()), wallet);
-        else if(repository.updateSpendingEntryRevisionTripIdByIdAndUserId(body.tripId(), day, body.amount().longValueExact(), label, body.income(), body.income(), wallet, id, uid)!=1)
+        if(id==null) repository.insertSpendingEntry(uid, body.tripId(), day, body.amount().longValueExact(), label, body.income(),
+                body.income()?null:budgets.category(uid,body.label()), wallet);
+        else if(repository.updateSpendingEntryRevisionTripIdByIdAndUserId(body.tripId(), day, body.amount().longValueExact(), label,
+                body.income(), body.income(), wallet, id, uid)!=1)
             throw ApiException.notFound(FinanceApiMessages.KHONG_CO_GIAO_DICH_NAY);
     }
 

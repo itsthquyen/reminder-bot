@@ -23,11 +23,13 @@ public interface PersonalItemRepository {
 
     List<String> findTitleEncOfPersonalItemByUserIdAndKindAndId(long uid, String kind, Long value, Long id);
 
-    int insertPersonalItem(long uid, String kind, String enc, String desc, LocalDate dueOn, Long parentId, Long blockedBy, int priority, long amount, Integer cycleDay, Long reminder, LocalDate now);
+    int insertPersonalItem(long uid, String kind, String enc, String desc, LocalDate dueOn, Long parentId, Long blockedBy, int priority,
+            long amount, Integer cycleDay, Long reminder, LocalDate now);
 
     Long findPersonalItemByUserId(long uid);
 
-    int updatePersonalItemTitleEncDetailEncByUserIdAndId(String enc, String desc, LocalDate dueOn, Long blockedBy, int priority, long amount, Integer cycleDay, Long reminder, long uid, Long id);
+    int updatePersonalItemTitleEncDetailEncByUserIdAndId(String enc, String desc, LocalDate dueOn, Long blockedBy, int priority,
+            long amount, Integer cycleDay, Long reminder, long uid, Long id);
 
     Long countPersonalItemByBlockedByAndStage(long id);
 

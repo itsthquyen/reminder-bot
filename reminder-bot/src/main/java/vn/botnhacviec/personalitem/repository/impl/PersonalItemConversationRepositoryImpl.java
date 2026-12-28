@@ -68,7 +68,8 @@ public class PersonalItemConversationRepositoryImpl implements PersonalItemConve
 
     @Override
     public List<PersonalItemFocus> findPersonalContextByAccountIdAndUserId(long account, long uid) {
-        return db.query(FIND_PERSONAL_CONTEXT_BY_ACCOUNT_ID_AND_USER_ID, (r,i)->new PersonalItemFocus(r.getLong(1),r.getString(2),r.getLong(3),r.getLong(4)), account, uid);
+        return db.query(FIND_PERSONAL_CONTEXT_BY_ACCOUNT_ID_AND_USER_ID,
+                (r,i)->new PersonalItemFocus(r.getLong(1),r.getString(2),r.getLong(3),r.getLong(4)), account, uid);
     }
 
     @Override

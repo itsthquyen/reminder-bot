@@ -83,7 +83,8 @@ public final class ReminderReplies {
     }
 
     public static OutgoingMessage digest(List<Reminder> items, ZoneId zone, LocalDate today) {
-        if (items.isEmpty()) return OutgoingMessage.of(ReminderReplyMessages.CHAO_BUOI_SANG_HOM_NAY + VnFormat.dayName(today.getDayOfWeek()) + ReminderReplyMessages.CHUA_CO_VIEC_NAO);
+        if (items.isEmpty()) return OutgoingMessage.of(ReminderReplyMessages.CHAO_BUOI_SANG_HOM_NAY
+                + VnFormat.dayName(today.getDayOfWeek()) + ReminderReplyMessages.CHUA_CO_VIEC_NAO);
         StringBuilder sb = new StringBuilder(ReminderReplyMessages.CHAO_BUOI_SANG_HOM_NAY)
                 .append(VnFormat.dayName(today.getDayOfWeek())).append(ReminderReplyMessages.BAN_CO).append(items.size())
                 .append(ReminderReplyMessages.VIEC);

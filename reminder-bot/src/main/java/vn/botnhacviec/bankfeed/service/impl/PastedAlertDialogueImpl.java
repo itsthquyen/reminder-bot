@@ -43,7 +43,8 @@ public class PastedAlertDialogueImpl implements PastedAlertDialogue {
     private final CryptoService crypto;
     private final FeatureContextService contexts;
 
-    public PastedAlertDialogueImpl(LedgerEntryRepository entries, StatementImportService statements, WalletService wallets, CryptoService crypto, FeatureContextService contexts) {
+    public PastedAlertDialogueImpl(LedgerEntryRepository entries, StatementImportService statements, WalletService wallets,
+            CryptoService crypto, FeatureContextService contexts) {
         this.entries = entries;
         this.statements = statements;
         this.wallets = wallets;
@@ -58,9 +59,12 @@ public class PastedAlertDialogueImpl implements PastedAlertDialogue {
 
     private FeatureResult ask(FeatureMessage message, BankAlert alert) {
         contexts.open(message.accountId(), FeatureKind.BANK_FEED, BankFeedConstants.ALERT_STEP, alert.pack());
-        String text = BankFeedMessages.ALERT.formatted(direction(alert), money(alert.amount()), DAY.format(alert.day()), alert.content().isEmpty() ? "" : BankFeedMessages.ALERT_CONTENT.formatted(alert.content()));
-        return FeatureResult.of(BankFeedCodes.BANK_ALERT).with(ResultFields.AMOUNT, alert.amount()).with(ResultFields.DIRECTION, alert.outgoing() ? "out" : "in")
-                .say(text, List.of(List.of(new Button(BankFeedMessages.ALERT_YES.formatted(direction(alert)), BUTTON + BankFeedConstants.ALERT_YES), new Button(BankFeedMessages.SKIP_BUTTON, BUTTON + BankFeedConstants.ALERT_NO))));
+        String text = BankFeedMessages.ALERT.formatted(direction(alert), money(alert.amount()), DAY.format(alert.day()), alert.content()
+                .isEmpty() ? "" : BankFeedMessages.ALERT_CONTENT.formatted(alert.content()));
+        return FeatureResult.of(BankFeedCodes.BANK_ALERT).with(ResultFields.AMOUNT, alert.amount())
+                .with(ResultFields.DIRECTION, alert.outgoing() ? "out" : "in")
+                .say(text, List.of(List.of(new Button(BankFeedMessages.ALERT_YES.formatted(direction(alert)), BUTTON
+                        + BankFeedConstants.ALERT_YES), new Button(BankFeedMessages.SKIP_BUTTON, BUTTON + BankFeedConstants.ALERT_NO))));
     }
 
     private static String direction(BankAlert alert) {
@@ -77,7 +81,8 @@ public class PastedAlertDialogueImpl implements PastedAlertDialogue {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, boolean yes) {
-        return contexts.current(message.accountId()).filter(c -> c.kind() == FeatureKind.BANK_FEED && c.at(BankFeedConstants.ALERT_STEP)).map(c -> decide(message, c, yes));
+        return contexts.current(message.accountId()).filter(c -> c.kind() == FeatureKind.BANK_FEED && c.at(BankFeedConstants.ALERT_STEP))
+                .map(c -> decide(message, c, yes));
     }
 
     private FeatureResult decide(FeatureMessage message, FeatureContext context, boolean yes) {
@@ -86,8 +91,10 @@ public class PastedAlertDialogueImpl implements PastedAlertDialogue {
         if (!yes) return FeatureResult.of(BankFeedCodes.NONE).say(BankFeedMessages.SKIPPED.formatted(money(alert.amount())));
         String label = alert.content().isEmpty() ? BankFeedMessages.ALERT_LABEL : alert.content();
         String category = alert.outgoing() ? statements.suggest(message.userId(), label) : null;
-        entries.insert(message.userId(), alert.day(), alert.amount(), crypto.encryptText(label), !alert.outgoing(), category, wallets.primary(message.userId()));
+        entries.insert(message.userId(), alert.day(), alert.amount(), crypto.encryptText(label), !alert.outgoing(), category,
+                wallets.primary(message.userId()));
         return FeatureResult.of(alert.outgoing() ? BankFeedCodes.EXPENSE_ADD : BankFeedCodes.INCOME_ADD).with(ResultFields.AMOUNT, alert.amount())
-                .say(BankFeedMessages.ACCEPTED.formatted(direction(alert), money(alert.amount()), label, category == null ? "" : BankFeedMessages.IN_CATEGORY.formatted(category)));
+                .say(BankFeedMessages.ACCEPTED.formatted(direction(alert), money(alert.amount()), label, category == null ? ""
+                        : BankFeedMessages.IN_CATEGORY.formatted(category)));
     }
 }

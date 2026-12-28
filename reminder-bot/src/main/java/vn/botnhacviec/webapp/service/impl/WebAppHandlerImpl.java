@@ -76,14 +76,17 @@ public class WebAppHandlerImpl implements FeatureHandler {
 
     private FeatureResult install(FeatureMessage message, String device) {
         String how = APPLE_PHONE.matcher(device).matches() ? WebAppMessages.INSTALL_IOS : COMPUTER.matcher(device).matches() ? WebAppMessages.INSTALL_DESKTOP
-                : device.isEmpty() || device.equals(WebAppWords.DIEN_THOAI) ? WebAppMessages.INSTALL_IOS + "\n" + WebAppMessages.INSTALL_ANDROID : WebAppMessages.INSTALL_ANDROID;
-        return keep(message, FeatureResult.of(WebAppCodes.APP_HELP).with(ResultFields.TOPIC, "install").with(ResultFields.DEVICE, device.isEmpty() ? null : device).say(WebAppMessages.INSTALL.formatted(how)));
+                : device.isEmpty() || device.equals(WebAppWords.DIEN_THOAI)
+                        ? WebAppMessages.INSTALL_IOS + "\n" + WebAppMessages.INSTALL_ANDROID : WebAppMessages.INSTALL_ANDROID;
+        return keep(message, FeatureResult.of(WebAppCodes.APP_HELP).with(ResultFields.TOPIC, "install")
+                .with(ResultFields.DEVICE, device.isEmpty() ? null : device).say(WebAppMessages.INSTALL.formatted(how)));
     }
 
     private Optional<FeatureResult> topic(FeatureMessage message) {
         String said = message.folded();
         Matcher browser = USE_BROWSER.matcher(said);
-        if (browser.matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.APP_HELP).with(ResultFields.TOPIC, "install").with(ResultFields.BROWSER, message.original(browser, 1)).say(switch (browser.group(1)) {
+        if (browser.matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.APP_HELP).with(ResultFields.TOPIC, "install")
+                .with(ResultFields.BROWSER, message.original(browser, 1)).say(switch (browser.group(1)) {
             case WebAppWords.SAFARI -> WebAppMessages.INSTALL_SAFARI;
             case WebAppWords.FIREFOX -> WebAppMessages.INSTALL_FIREFOX;
             default -> WebAppMessages.INSTALL_ANDROID + "\n" + WebAppMessages.INSTALL_DESKTOP;
@@ -125,20 +128,25 @@ public class WebAppHandlerImpl implements FeatureHandler {
 
     private FeatureResult page(FeatureMessage message, String page) {
         contexts.open(message.accountId(), kind());
-        return FeatureResult.of(WebAppCodes.APP_OPEN).with(ResultFields.PAGE, page).say(WebAppMessages.PAGE.formatted(page, page)).run(WebAppMessages.LOGIN_COMMAND);
+        return FeatureResult.of(WebAppCodes.APP_OPEN).with(ResultFields.PAGE, page).say(WebAppMessages.PAGE.formatted(page, page))
+                .run(WebAppMessages.LOGIN_COMMAND);
     }
 
     private Optional<FeatureResult> login(FeatureMessage message) {
         String said = message.folded();
         if (LINK.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.APP_LINK).run(WebAppMessages.LOGIN_COMMAND)));
         if (LOGIN.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.LOGIN_LINK).run(WebAppMessages.LOGIN_COMMAND)));
-        if (RESET.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.LOGIN_LINK).with(ResultFields.REASON, "reset").run(WebAppMessages.LOGIN_COMMAND)));
-        if (RENEW.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.LOGIN_LINK).with(ResultFields.RENEW, true).run(WebAppMessages.LOGIN_COMMAND)));
+        if (RESET.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.LOGIN_LINK)
+                .with(ResultFields.REASON, "reset").run(WebAppMessages.LOGIN_COMMAND)));
+        if (RENEW.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.LOGIN_LINK)
+                .with(ResultFields.RENEW, true).run(WebAppMessages.LOGIN_COMMAND)));
         Matcher another = ANOTHER_PAGE.matcher(said);
         if (another.matches()) return Optional.of(page(message, message.original(another, 1)));
-        if (PREVIOUS_MONTH.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.APP_OPEN).with(ResultFields.MONTH, "previous").say(WebAppMessages.MONTH).run(WebAppMessages.LOGIN_COMMAND)));
+        if (PREVIOUS_MONTH.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.APP_OPEN)
+                .with(ResultFields.MONTH, "previous").say(WebAppMessages.MONTH).run(WebAppMessages.LOGIN_COMMAND)));
         boolean pdf = PRINT.matcher(said).matches();
-        if (pdf || EXCEL.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.EXPORT).with(ResultFields.KIND, pdf ? "pdf" : null).say(WebAppMessages.EXPORT).run(WebAppMessages.LOGIN_COMMAND)));
+        if (pdf || EXCEL.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(WebAppCodes.EXPORT)
+                .with(ResultFields.KIND, pdf ? "pdf" : null).say(WebAppMessages.EXPORT).run(WebAppMessages.LOGIN_COMMAND)));
         if (SEND_TO.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.ask(WebAppMessages.PRIVATE_LINK)));
         return LATER.matcher(said).matches() ? Optional.of(FeatureResult.of(WebAppCodes.NONE).say(WebAppMessages.KEPT)) : Optional.empty();
     }
@@ -152,8 +160,10 @@ public class WebAppHandlerImpl implements FeatureHandler {
         }
         if (!SESSIONS.matcher(said).matches()) return Optional.empty();
         var open = web.sessions(message.userId());
-        return Optional.of(keep(message, FeatureResult.of(WebAppCodes.SESSION_LIST).say(open.isEmpty() ? WebAppMessages.SESSIONS_NONE : WebAppMessages.SESSIONS.formatted(open.size(),
-                open.stream().map(s -> WebAppMessages.SESSION_LINE.formatted(moment(message, s.getCreatedAt()), moment(message, s.getLastSeenAt()))).collect(Collectors.joining())))));
+        return Optional.of(keep(message, FeatureResult.of(WebAppCodes.SESSION_LIST)
+                .say(open.isEmpty() ? WebAppMessages.SESSIONS_NONE : WebAppMessages.SESSIONS.formatted(open.size(),
+                open.stream().map(s -> WebAppMessages.SESSION_LINE.formatted(moment(message, s.getCreatedAt()),
+                        moment(message, s.getLastSeenAt()))).collect(Collectors.joining())))));
     }
 
     private static String moment(FeatureMessage message, Instant at) {

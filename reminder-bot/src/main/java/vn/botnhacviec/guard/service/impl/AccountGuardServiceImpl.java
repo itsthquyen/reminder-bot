@@ -224,8 +224,10 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         String[] hash = crypto.decryptText(cipher).split(":");
         if (!valid(pin) || !MessageDigest.isEqual(Base64.getDecoder().decode(hash[1]),derive(pin,Base64.getDecoder().decode(hash[0])))) {
             int n = ((Number)row.get("pin_failures")).intValue()+1;
-            repository.updateAppUserPinFailuresPinRetryAtById(n>=GuardLimits.MAX_PIN_FAILURES?0:n, n>=GuardLimits.MAX_PIN_FAILURES?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
-            throw new ApiException(n>=GuardLimits.MAX_PIN_FAILURES?HttpCodes.TOO_MANY_REQUESTS:HttpCodes.FORBIDDEN, n>=GuardLimits.MAX_PIN_FAILURES?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
+            repository.updateAppUserPinFailuresPinRetryAtById(n>=GuardLimits.MAX_PIN_FAILURES?0:n,
+                    n>=GuardLimits.MAX_PIN_FAILURES?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
+            throw new ApiException(n>=GuardLimits.MAX_PIN_FAILURES?HttpCodes.TOO_MANY_REQUESTS:HttpCodes.FORBIDDEN,
+                    n>=GuardLimits.MAX_PIN_FAILURES?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
         }
         repository.updateAppUserPinFailuresPinRetryAtById2(uid);
     }
@@ -249,7 +251,8 @@ public class AccountGuardServiceImpl implements AccountGuardService {
 
     @Override
     public void unlock(long uid,String hash) {
-        repository.updateWebSessionUnlockedUntilByUserIdAndTokenHash(now()+SessionTokens.SESSION_TTL.toSeconds(), now()+AccountGuardConstants.UNLOCK_SECONDS, uid, hash);
+        repository.updateWebSessionUnlockedUntilByUserIdAndTokenHash(now()+SessionTokens.SESSION_TTL.toSeconds(),
+                now()+AccountGuardConstants.UNLOCK_SECONDS, uid, hash);
     }
     @Override
     public void unlockChat(long uid,String channel) {

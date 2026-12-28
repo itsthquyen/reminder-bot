@@ -55,7 +55,9 @@ public class PomodoroHandlerImpl implements FeatureHandler {
         var started = begin(message);
         if (started.isPresent()) return started;
         // Tạm dừng cả tiếng rồi quay lại vẫn điều khiển được
-        var controlled = CONTROL.matcher(message.folded()).matches() ? pomodoro.current(message.userId()).filter(s -> s.getStatus() != SessionStatus.WAITING).flatMap(s -> running(message, s)) : Optional.<FeatureResult>empty();
+        var controlled = CONTROL.matcher(message.folded()).matches()
+                ? pomodoro.current(message.userId()).filter(s -> s.getStatus() != SessionStatus.WAITING).flatMap(s -> running(message, s))
+                : Optional.<FeatureResult>empty();
         return controlled.or(() -> report(message, false));
     }
 
@@ -93,18 +95,22 @@ public class PomodoroHandlerImpl implements FeatureHandler {
                 name = task.substring(0, count.start()).strip();
             }
         }
-        return start(message, name == null || name.isBlank() ? PomodoroMessages.DEFAULT_TASK : name, Math.clamp(wanted, PomodoroConstants.MIN_MINUTES, PomodoroConstants.MAX_MINUTES), rounds, PomodoroConstants.REST_MINUTES);
+        return start(message, name == null || name.isBlank() ? PomodoroMessages.DEFAULT_TASK
+                : name, Math.clamp(wanted, PomodoroConstants.MIN_MINUTES, PomodoroConstants.MAX_MINUTES), rounds,
+                PomodoroConstants.REST_MINUTES);
     }
 
     private FeatureResult start(FeatureMessage message, String task, int minutes, int rounds, int rest) {
         var s = pomodoro.start(message, task, minutes, rounds, rest);
         contexts.open(message.accountId(), kind());
-        return FeatureResult.of(PomodoroCodes.FOCUS_START).with(ResultFields.ITEM, task).with(ResultFields.MINUTES, minutes).say(PomodoroMessages.STARTED.formatted(task, VnFormat.duration(minutes), end(message, s),
+        return FeatureResult.of(PomodoroCodes.FOCUS_START).with(ResultFields.ITEM, task).with(ResultFields.MINUTES, minutes)
+                .say(PomodoroMessages.STARTED.formatted(task, VnFormat.duration(minutes), end(message, s),
                 rounds > 1 ? PomodoroMessages.ROUNDS.formatted(rounds, VnFormat.duration(rest)) : ""));
     }
 
     private static int rounds(String said) {
-        int n = switch (said) { case PomodoroWords.HAI -> 2; case PomodoroWords.BA -> 3; case PomodoroWords.BON -> 4; case PomodoroWords.NAM -> 5; default -> Integer.parseInt(said); };
+        int n = switch (said) { case PomodoroWords.HAI -> 2; case PomodoroWords.BA -> 3; case PomodoroWords.BON ->
+                4; case PomodoroWords.NAM -> 5; default -> Integer.parseInt(said); };
         return Math.clamp(n, 1, PomodoroConstants.MAX_ROUNDS);
     }
 
@@ -157,7 +163,8 @@ public class PomodoroHandlerImpl implements FeatureHandler {
         Matcher more = EXTEND.matcher(said);
         if (more.matches()) {
             int extra = Integer.parseInt(more.group(1));
-            return Optional.of(set(message, s, x -> x.lengthen(Math.min(x.getMinutes() + extra, PomodoroConstants.MAX_MINUTES))).as(PomodoroCodes.FOCUS_EXTEND).with(ResultFields.MINUTES, extra));
+            return Optional.of(set(message, s, x -> x.lengthen(Math.min(x.getMinutes() + extra, PomodoroConstants.MAX_MINUTES)))
+                    .as(PomodoroCodes.FOCUS_EXTEND).with(ResultFields.MINUTES, extra));
         }
         Matcher rounds = ROUNDS.matcher(said);
         Matcher rest = REST.matcher(said);
@@ -168,14 +175,19 @@ public class PomodoroHandlerImpl implements FeatureHandler {
             if (hasRest) x.setRestMinutes(Integer.parseInt(rest.group(1)));
         }).with(ResultFields.ROUNDS, hasRounds ? rounds(rounds.group(1)) : null).with(ResultFields.REST, hasRest ? rest.group(1) : null));
         Matcher length = NEW_LENGTH.matcher(said);
-        if (length.matches()) return Optional.of(set(message, s, x -> x.lengthen(Math.clamp(Integer.parseInt(length.group(1)), PomodoroConstants.MIN_MINUTES, PomodoroConstants.MAX_MINUTES))).with(ResultFields.MINUTES, length.group(1)));
+        if (length.matches()) return Optional.of(set(message, s,
+                x -> x.lengthen(Math.clamp(Integer.parseInt(length.group(1)), PomodoroConstants.MIN_MINUTES,
+                PomodoroConstants.MAX_MINUTES))).with(ResultFields.MINUTES, length.group(1)));
         Matcher task = CHANGE_TASK.matcher(said);
-        return task.matches() ? Optional.of(set(message, s, x -> x.setTask(message.original(task, 1))).with(ResultFields.ITEM, message.original(task, 1))) : Optional.empty();
+        return task.matches() ? Optional.of(set(message, s, x -> x.setTask(message.original(task, 1)))
+                .with(ResultFields.ITEM, message.original(task, 1))) : Optional.empty();
     }
 
     private FeatureResult set(FeatureMessage message, FocusSession s, Consumer<FocusSession> change) {
         var x = pomodoro.change(s, change);
-        return FeatureResult.of(PomodoroCodes.FOCUS_SET).say(PomodoroMessages.CHANGED.formatted(x.getTask(), VnFormat.duration(x.getMinutes()), x.getRoundNo(), x.getRounds(), VnFormat.duration(x.getRestMinutes()), end(message, x)));
+        return FeatureResult.of(PomodoroCodes.FOCUS_SET)
+                .say(PomodoroMessages.CHANGED.formatted(x.getTask(), VnFormat.duration(x.getMinutes()), x.getRoundNo(), x.getRounds(),
+                VnFormat.duration(x.getRestMinutes()), end(message, x)));
     }
 
     private FeatureResult left(FeatureMessage message, FocusSession s) {
@@ -191,7 +203,9 @@ public class PomodoroHandlerImpl implements FeatureHandler {
     private FeatureResult stop(FeatureMessage message, FocusSession s) {
         int done = pomodoro.finish(s, SessionStatus.STOPPED);
         contexts.open(message.accountId(), kind());
-        return FeatureResult.of(PomodoroCodes.FOCUS_STOP).say(PomodoroMessages.STOPPED.formatted(s.getTask(), done > 0 ? PomodoroMessages.COUNTED.formatted(VnFormat.duration(done)) : ""));
+        return FeatureResult.of(PomodoroCodes.FOCUS_STOP)
+                .say(PomodoroMessages.STOPPED.formatted(s.getTask(), done > 0 ? PomodoroMessages.COUNTED.formatted(VnFormat.duration(done))
+                : ""));
     }
 
     // ------------------------------------------------------------------ hết giờ
@@ -213,7 +227,8 @@ public class PomodoroHandlerImpl implements FeatureHandler {
         Matcher next = NEXT_TASK.matcher(said);
         if (next.matches()) return Optional.of(start(message, message.original(next, 1), s.getMinutes(), 1, s.getRestMinutes()));
         Matcher more = EXTEND.matcher(said);
-        if (more.matches()) return Optional.of(start(message, s.getTask(), Integer.parseInt(more.group(1)), 1, s.getRestMinutes()).as(PomodoroCodes.FOCUS_EXTEND));
+        if (more.matches()) return Optional.of(start(message, s.getTask(), Integer.parseInt(more.group(1)), 1, s.getRestMinutes())
+                .as(PomodoroCodes.FOCUS_EXTEND));
         Matcher rest = REST_THEN.matcher(said);
         if (rest.matches()) return Optional.of(rest(message, s, Integer.parseInt(rest.group(1))));
         return DISTRACTED.matcher(said).matches() ? Optional.of(FeatureResult.ask(PomodoroMessages.DISTRACTED)) : Optional.empty();
@@ -221,7 +236,8 @@ public class PomodoroHandlerImpl implements FeatureHandler {
 
     private FeatureResult rest(FeatureMessage message, FocusSession s, int minutes) {
         var x = pomodoro.change(s, y -> y.rest(minutes, now(message)));
-        return FeatureResult.of(PomodoroCodes.FOCUS_REST).with(ResultFields.MINUTES, minutes).say(PomodoroMessages.RESTING.formatted(VnFormat.duration(minutes), end(message, x)));
+        return FeatureResult.of(PomodoroCodes.FOCUS_REST).with(ResultFields.MINUTES, minutes)
+                .say(PomodoroMessages.RESTING.formatted(VnFormat.duration(minutes), end(message, x)));
     }
 
     // ------------------------------------------------------------------ thống kê
@@ -238,15 +254,20 @@ public class PomodoroHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> report(FeatureMessage message, boolean talking) {
         String said = message.folded();
         LocalDate today = message.today();
-        if (TODAY.matcher(said).matches() && (talking || said.contains(PomodoroWords.TAP_TRUNG))) return Optional.of(report(message, today, today, PomodoroMessages.TODAY, "today"));
+        if (TODAY.matcher(said).matches() && (talking
+                || said.contains(PomodoroWords.TAP_TRUNG))) return Optional.of(report(message, today, today, PomodoroMessages.TODAY,
+                "today"));
         if (BEST_HOUR.matcher(said).matches()) return Optional.of(bestHour(message));
         Matcher goal = GOAL.matcher(said);
         if (goal.matches() && (talking || said.contains(PomodoroWords.TAP_TRUNG))) return Optional.of(setGoal(message, goal));
         if (!talking) return Optional.empty();
         contexts.open(message.accountId(), kind());
-        if (YESTERDAY.matcher(said).matches()) return Optional.of(report(message, today.minusDays(1), today.minusDays(1), PomodoroMessages.YESTERDAY, "yesterday"));
+        if (YESTERDAY.matcher(said).matches()) return Optional.of(report(message, today.minusDays(1), today.minusDays(1),
+                PomodoroMessages.YESTERDAY, "yesterday"));
         if (WEEK.matcher(said).matches()) return Optional.of(report(message, today.with(DayOfWeek.MONDAY), today, PomodoroMessages.THIS_WEEK, "week"));
-        if (DISCARD.matcher(said).matches()) return Optional.of(FeatureResult.of(PomodoroCodes.FOCUS_DISCARD).say(pomodoro.discardLast(message.userId()).map(m -> PomodoroMessages.DISCARDED.formatted(VnFormat.duration(m))).orElse(PomodoroMessages.DISCARD_NONE)));
+        if (DISCARD.matcher(said).matches()) return Optional.of(FeatureResult.of(PomodoroCodes.FOCUS_DISCARD)
+                .say(pomodoro.discardLast(message.userId()).map(m -> PomodoroMessages.DISCARDED.formatted(VnFormat.duration(m)))
+                .orElse(PomodoroMessages.DISCARD_NONE)));
         if (GOAL_OFF.matcher(said).matches()) {
             pomodoro.setGoal(message.userId(), 0);
             return Optional.of(FeatureResult.of(PomodoroCodes.FOCUS_GOAL).with(ResultFields.OFF, true).say(PomodoroMessages.GOAL_OFF));
@@ -264,22 +285,27 @@ public class PomodoroHandlerImpl implements FeatureHandler {
         if (rounds.isEmpty()) return result.say(PomodoroMessages.REPORT_NONE.formatted(title));
         Map<String, Integer> byTask = new LinkedHashMap<>();
         rounds.forEach(r -> byTask.merge(r.getTask(), r.getMinutes(), Integer::sum));
-        String lines = byTask.entrySet().stream().map(e -> PomodoroMessages.REPORT_LINE.formatted(e.getKey(), VnFormat.duration(e.getValue()))).collect(Collectors.joining());
+        String lines = byTask.entrySet().stream().map(e ->
+                PomodoroMessages.REPORT_LINE.formatted(e.getKey(), VnFormat.duration(e.getValue()))).collect(Collectors.joining());
         return result.say(PomodoroMessages.REPORT.formatted(title, VnFormat.duration(total(rounds)), rounds.size(), lines));
     }
 
     private FeatureResult byTask(FeatureMessage message, String task) {
-        var rounds = pomodoro.rounds(message.context(), LocalDate.EPOCH, message.today().plusDays(1)).stream().filter(r -> ChatLanguage.fold(r.getTask()).contains(ChatLanguage.fold(task))).toList();
+        var rounds = pomodoro.rounds(message.context(), LocalDate.EPOCH, message.today().plusDays(1)).stream()
+                .filter(r -> ChatLanguage.fold(r.getTask()).contains(ChatLanguage.fold(task))).toList();
         var result = FeatureResult.of(PomodoroCodes.FOCUS_REPORT).with(ResultFields.ITEM, task);
-        return result.say(rounds.isEmpty() ? PomodoroMessages.REPORT_NONE.formatted(task) : PomodoroMessages.REPORT.formatted(task, VnFormat.duration(total(rounds)), rounds.size(), ""));
+        return result.say(rounds.isEmpty() ? PomodoroMessages.REPORT_NONE.formatted(task)
+                : PomodoroMessages.REPORT.formatted(task, VnFormat.duration(total(rounds)), rounds.size(), ""));
     }
 
     private FeatureResult setGoal(FeatureMessage message, Matcher goal) {
         double amount = Double.parseDouble(goal.group(1).replace(',', '.')) + (goal.group(3) == null ? 0 : 0.5);
-        int minutes = Math.clamp(Math.round(goal.group(2).equals(PomodoroWords.PHUT) ? amount : amount * 60), PomodoroConstants.MIN_MINUTES, PomodoroConstants.MAX_GOAL_MINUTES);
+        int minutes = Math.clamp(Math.round(goal.group(2).equals(PomodoroWords.PHUT) ? amount : amount * 60),
+                PomodoroConstants.MIN_MINUTES, PomodoroConstants.MAX_GOAL_MINUTES);
         pomodoro.setGoal(message.userId(), minutes);
         contexts.open(message.accountId(), kind());
-        return FeatureResult.of(PomodoroCodes.FOCUS_GOAL).with(ResultFields.MINUTES, minutes).say(PomodoroMessages.GOAL_SET.formatted(VnFormat.duration(minutes), VnFormat.duration(total(today(message)))));
+        return FeatureResult.of(PomodoroCodes.FOCUS_GOAL).with(ResultFields.MINUTES, minutes)
+                .say(PomodoroMessages.GOAL_SET.formatted(VnFormat.duration(minutes), VnFormat.duration(total(today(message)))));
     }
 
     private FeatureResult goalCheck(FeatureMessage message) {
@@ -288,14 +314,17 @@ public class PomodoroHandlerImpl implements FeatureHandler {
         var result = FeatureResult.of(PomodoroCodes.FOCUS_REPORT).with(ResultFields.FIELD, "goal");
         if (goal.isEmpty()) return result.say(PomodoroMessages.GOAL_NONE.formatted(VnFormat.duration(done)));
         String of = VnFormat.duration(goal.get());
-        return result.say(done >= goal.get() ? PomodoroMessages.GOAL_REACHED.formatted(VnFormat.duration(done), of) : PomodoroMessages.GOAL_LEFT.formatted(VnFormat.duration(done), of, VnFormat.duration(goal.get() - done)));
+        return result.say(done >= goal.get() ? PomodoroMessages.GOAL_REACHED.formatted(VnFormat.duration(done), of)
+                : PomodoroMessages.GOAL_LEFT.formatted(VnFormat.duration(done), of, VnFormat.duration(goal.get() - done)));
     }
 
     private FeatureResult bestHour(FeatureMessage message) {
         Map<Integer, Integer> hours = new LinkedHashMap<>();
         for (var r : pomodoro.rounds(message.context(), LocalDate.EPOCH, message.today().plusDays(1)))
             hours.merge(LocalTime.ofInstant(Instant.ofEpochSecond(r.getStartedAt()), message.context().user().zone()).getHour(), r.getMinutes(), Integer::sum);
-        return FeatureResult.of(PomodoroCodes.FOCUS_REPORT).with(ResultFields.FIELD, "best_hour").say(hours.entrySet().stream().max(Map.Entry.comparingByValue())
-                .map(e -> PomodoroMessages.BEST_HOUR.formatted(e.getKey(), e.getKey() + 1, VnFormat.duration(e.getValue()))).orElse(PomodoroMessages.BEST_HOUR_NONE));
+        return FeatureResult.of(PomodoroCodes.FOCUS_REPORT).with(ResultFields.FIELD, "best_hour")
+                .say(hours.entrySet().stream().max(Map.Entry.comparingByValue())
+                .map(e -> PomodoroMessages.BEST_HOUR.formatted(e.getKey(), e.getKey() + 1, VnFormat.duration(e.getValue())))
+                        .orElse(PomodoroMessages.BEST_HOUR_NONE));
     }
 }

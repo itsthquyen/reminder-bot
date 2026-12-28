@@ -31,7 +31,9 @@ public final class EverydayText {
     public static LocalTime eventTime(Reminder r, AppUser user) { return at(r, user).toLocalTime(); }
 
     public static boolean bareAmount(String raw) {
-        String f = EverydayTextPatterns.BARE_AMOUNT_PATTERN.matcher(EverydayTextPatterns.CHI.matcher(ChatLanguage.fold(MoneyWords.expand("chi " + raw.strip()))).replaceFirst("")).replaceAll("").strip();
+        String f = EverydayTextPatterns.BARE_AMOUNT_PATTERN.matcher(
+                EverydayTextPatterns.CHI.matcher(ChatLanguage.fold(MoneyWords.expand("chi " + raw.strip()))).replaceFirst(""))
+                .replaceAll("").strip();
         return EverydayTextPatterns.BARE_AMOUNT_PATTERN_2.matcher(f).matches();
     }
 
@@ -42,7 +44,8 @@ public final class EverydayText {
         if (!m.find()) return null;
         String value = compact(spoken.substring(m.start(1), m.end(1)));
         var extra = Set.of(more.split(" "));
-        for (String w : EverydayTextPatterns.AMOUNT_ONLY_PATTERN.split(TextNormalizer.lower(spoken.substring(0, m.start(1)) + " " + spoken.substring(m.end(1)))))
+        for (String w : EverydayTextPatterns.AMOUNT_ONLY_PATTERN.split(TextNormalizer.lower(spoken.substring(0, m.start(1)) + " "
+                + spoken.substring(m.end(1)))))
             if (!w.isEmpty() && !fill.has(w, false) && !extra.contains(w)) return null;
         return value;
     }
@@ -50,14 +53,16 @@ public final class EverydayText {
     /** Câu có số tiền nhưng không phải khoản người nói vừa thu hay chi. */
     public static boolean notMine(String text) {
         String low = TextNormalizer.lower(text);
-        return EverydayTextPatterns.NOT_MINE.matcher(low).matches() || EverydayTextPatterns.NAMED_OTHER.matcher(text).matches() || EverydayTextPatterns.MEASURE.matcher(low).matches() || EverydayTextPatterns.DIALECT_QUESTION.matcher(low).matches();
+        return EverydayTextPatterns.NOT_MINE.matcher(low).matches() || EverydayTextPatterns.NAMED_OTHER.matcher(text).matches()
+                || EverydayTextPatterns.MEASURE.matcher(low).matches() || EverydayTextPatterns.DIALECT_QUESTION.matcher(low).matches();
     }
 
     /** Câu nói chỉ để hỏi, không có từ nào có thể làm đổi dữ liệu. Chỉ những câu này được trả lời thẳng từ giọng nói. */
     public static boolean readOnly(String text) {
         String low = TextNormalizer.lower(TextNormalizer.nfc(text)).strip();
         return low.length() <= ConversationLimits.MAX_EVERYDAY_TEXT && !low.contains("\n") && !low.startsWith("/") && !ChatLanguage.sensitive(text)
-                && EverydayTextPatterns.ASKING.matcher(low).matches() && !EverydayTextPatterns.CHANGING.matcher(low).matches() && !MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(low)));
+                && EverydayTextPatterns.ASKING.matcher(low).matches() && !EverydayTextPatterns.CHANGING.matcher(low).matches()
+                        && !MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(low)));
     }
 
     public static LocalDateTime at(Reminder r, AppUser user) { return LocalDateTime.ofInstant(r.getEventAt(), user.zone()); }
@@ -95,7 +100,8 @@ public final class EverydayText {
 
     public static String period(String f, LocalDate today) {
         var days = EverydayTextPatterns.NGAY_QUA_GAN_DAY.matcher(f);
-        if (days.find()) return EverydayTextMessages.TU_DEN.formatted(DAY.format(today.minusDays(Math.max(0, Long.parseLong(days.group(1)) - 1))), DAY.format(today));
+        if (days.find()) return EverydayTextMessages.TU_DEN.formatted(DAY.format(today.minusDays(Math.max(0,
+                Long.parseLong(days.group(1)) - 1))), DAY.format(today));
         var month = EverydayTextPatterns.THANG.matcher(f);
         if (month.find()) return month.group();
         if (EverydayTextPatterns.HOM_QUA_WA_BUA.matcher(f).matches()) return EverydayTextMessages.HOM_QUA;

@@ -47,7 +47,8 @@ public class TransferQrHandlerImpl implements FeatureHandler {
     private final FinanceFocusService finance;
     private final FeatureContextService contexts;
 
-    public TransferQrHandlerImpl(TransferQrService codes, QrPresenter presenter, BankProfileDialogue profiles, DebtLedgerService debts, FinanceFocusService finance, FeatureContextService contexts) {
+    public TransferQrHandlerImpl(TransferQrService codes, QrPresenter presenter, BankProfileDialogue profiles, DebtLedgerService debts,
+            FinanceFocusService finance, FeatureContextService contexts) {
         this.codes = codes;
         this.presenter = presenter;
         this.profiles = profiles;
@@ -81,7 +82,8 @@ public class TransferQrHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
-        return debts.side(message.userId(), true).stream().filter(d -> data.equals(Long.toString(d.id())) && d.amount() > 0).findFirst().map(d -> show(message, owed(d), TransferQrCodes.QR_CREATE));
+        return debts.side(message.userId(), true).stream().filter(d -> data.equals(Long.toString(d.id())) && d.amount() > 0).findFirst()
+                .map(d -> show(message, owed(d), TransferQrCodes.QR_CREATE));
     }
 
     // ------------------------------------------------------------------ tạo mã
@@ -90,9 +92,11 @@ public class TransferQrHandlerImpl implements FeatureHandler {
         Matcher from = CREATE_FOR.matcher(message.folded());
         var amount = MoneyWordsReader.first(message.text());
         if (amount.isEmpty()) return Optional.empty();
-        if (from.matches()) return Optional.of(show(message, QrRequest.of(amount.getAsLong(), message.original(from, 3)).from(message.original(from, 1), false), TransferQrCodes.QR_CREATE));
+        if (from.matches()) return Optional.of(show(message, QrRequest.of(amount.getAsLong(), message.original(from, 3))
+                .from(message.original(from, 1), false), TransferQrCodes.QR_CREATE));
         Matcher plain = CREATE.matcher(message.folded());
-        return plain.matches() ? Optional.of(show(message, QrRequest.of(amount.getAsLong(), message.original(plain, 2)), TransferQrCodes.QR_CREATE)) : Optional.empty();
+        return plain.matches() ? Optional.of(show(message, QrRequest.of(amount.getAsLong(), message.original(plain, 2)),
+                TransferQrCodes.QR_CREATE)) : Optional.empty();
     }
 
     private Optional<FeatureResult> claim(FeatureMessage message) {
@@ -110,7 +114,9 @@ public class TransferQrHandlerImpl implements FeatureHandler {
 
     private FeatureResult forPerson(FeatureMessage message, String name, boolean half, String action) {
         var owing = debts.side(message.userId(), true).stream().filter(d -> d.amount() > 0).toList();
-        String wanted = PRONOUN.matcher(ChatLanguage.fold(name)).matches() ? finance.lastBalance(message.userId(), message.accountId()).filter(DebtBalance::receivable).map(DebtBalance::name).orElse(null) : name;
+        String wanted = PRONOUN.matcher(ChatLanguage.fold(name)).matches()
+                ? finance.lastBalance(message.userId(), message.accountId()).filter(DebtBalance::receivable).map(DebtBalance::name)
+                .orElse(null) : name;
         if (owing.isEmpty()) return FeatureResult.ask(wanted == null ? TransferQrMessages.NO_DEBT : TransferQrMessages.NO_DEBT_OF.formatted(wanted));
         var debt = wanted == null ? owing.stream().max(Comparator.comparingLong(DebtView::id)) : ItemWords.find(owing, DebtView::name, wanted);
         if (debt.isEmpty()) return FeatureResult.ask(TransferQrMessages.NO_DEBT_OF.formatted(wanted));
@@ -155,7 +161,8 @@ public class TransferQrHandlerImpl implements FeatureHandler {
     }
 
     private Optional<FeatureResult> split(FeatureMessage message, QrRequest request, String said) {
-        int people = switch (said) { case TransferQrWords.HAI -> 2; case TransferQrWords.BA -> 3; case TransferQrWords.BON -> 4; case TransferQrWords.NAM -> 5; default -> Integer.parseInt(said); };
+        int people = switch (said) { case TransferQrWords.HAI -> 2; case TransferQrWords.BA -> 3; case TransferQrWords.BON ->
+                4; case TransferQrWords.NAM -> 5; default -> Integer.parseInt(said); };
         if (people < 2 || request.amount() == 0) return Optional.empty();
         long each = Math.ceilDiv(request.amount(), people);
         var shown = show(message, request.amount(each), TransferQrCodes.QR_SPLIT).with(ResultFields.PEOPLE, people);
@@ -167,15 +174,19 @@ public class TransferQrHandlerImpl implements FeatureHandler {
         String said = message.folded();
         var amount = MoneyWordsReader.first(message.text());
         if (LESS.matcher(said).matches() && amount.isPresent() && amount.getAsLong() < request.amount())
-            return Optional.of(show(message, request.amount(request.amount() - amount.getAsLong()), TransferQrCodes.QR_SET).with(ResultFields.AMOUNT, null).with(ResultFields.AMOUNT_MINUS, amount.getAsLong()));
+            return Optional.of(show(message, request.amount(request.amount() - amount.getAsLong()), TransferQrCodes.QR_SET)
+                    .with(ResultFields.AMOUNT, null).with(ResultFields.AMOUNT_MINUS, amount.getAsLong()));
         if (request.debt() && PAID_PART.matcher(said).matches() && amount.isPresent()) return Optional.of(paid(request, amount.getAsLong()));
         if (request.debt() && PAID.matcher(said).matches()) return Optional.of(paid(request, request.amount()));
-        if (NEW_AMOUNT.matcher(said).matches() && amount.isPresent()) return Optional.of(show(message, request.amount(amount.getAsLong()), TransferQrCodes.QR_SET));
+        if (NEW_AMOUNT.matcher(said).matches() && amount.isPresent()) return Optional.of(show(message, request.amount(amount.getAsLong()),
+                TransferQrCodes.QR_SET));
         if (ARRIVED_QUESTION.matcher(said).matches()) return Optional.of(FeatureResult.ask(TransferQrMessages.CANNOT_SEE_BANK));
-        if (RECORD.matcher(said).matches() && received || ARRIVED.matcher(said).matches() && request.debt()) return Optional.of(request.debt() ? paid(request, request.amount()) : income(request));
+        if (RECORD.matcher(said).matches() && received || ARRIVED.matcher(said).matches()
+                && request.debt()) return Optional.of(request.debt() ? paid(request, request.amount()) : income(request));
         if (!ARRIVED.matcher(said).matches()) return Optional.empty();
         contexts.open(message.accountId(), kind(), TransferQrConstants.RECEIVED_STEP, request.encode());
-        return Optional.of(FeatureResult.ask(request.amount() == 0 ? TransferQrMessages.ASK_RECORD_ANY : TransferQrMessages.ASK_RECORD.formatted(money(request.amount()))));
+        return Optional.of(FeatureResult.ask(request.amount() == 0 ? TransferQrMessages.ASK_RECORD_ANY
+                : TransferQrMessages.ASK_RECORD.formatted(money(request.amount()))));
     }
 
     private static FeatureResult paid(QrRequest request, long amount) {
@@ -184,18 +195,22 @@ public class TransferQrHandlerImpl implements FeatureHandler {
 
     private static FeatureResult income(QrRequest request) {
         if (request.amount() == 0) return FeatureResult.ask(TransferQrMessages.ASK_RECORD_ANY);
-        return FeatureResult.command(TransferQrMessages.INCOME_COMMAND.formatted(request.amount(), request.note().isEmpty() ? TransferQrMessages.INCOME_DEFAULT : request.note()));
+        return FeatureResult.command(TransferQrMessages.INCOME_COMMAND.formatted(request.amount(), request.note().isEmpty()
+                ? TransferQrMessages.INCOME_DEFAULT : request.note()));
     }
 
     private Optional<FeatureResult> help(FeatureMessage message, QrRequest request) {
         String said = message.folded();
-        if (HOW_TO_PRINT.matcher(said).matches()) return Optional.of(FeatureResult.of(TransferQrCodes.QR_HELP).with(ResultFields.TOPIC, "print").say(TransferQrMessages.HELP_PRINT));
+        if (HOW_TO_PRINT.matcher(said).matches()) return Optional.of(FeatureResult.of(TransferQrCodes.QR_HELP)
+                .with(ResultFields.TOPIC, "print").say(TransferQrMessages.HELP_PRINT));
         if (SCAN_ERROR.matcher(said).matches()) {
             String account = codes.profile(message.userId()).map(BankProfile::getAccount).orElse("");
-            return Optional.of(FeatureResult.of(TransferQrCodes.QR_HELP).with(ResultFields.TOPIC, "scan_error").say(TransferQrMessages.HELP_SCAN.formatted(account)));
+            return Optional.of(FeatureResult.of(TransferQrCodes.QR_HELP).with(ResultFields.TOPIC, "scan_error")
+                    .say(TransferQrMessages.HELP_SCAN.formatted(account)));
         }
         Matcher use = USE_BANK.matcher(said);
-        if (use.matches() && Bank.in(use.group(1)).isPresent()) return Optional.of(show(message, request.bank(Bank.in(use.group(1)).get()), TransferQrCodes.QR_SET).with(ResultFields.BANK, Bank.in(use.group(1)).get().label()));
+        if (use.matches() && Bank.in(use.group(1)).isPresent()) return Optional.of(show(message, request.bank(Bank.in(use.group(1)).get()),
+                TransferQrCodes.QR_SET).with(ResultFields.BANK, Bank.in(use.group(1)).get().label()));
         // Đang có mã chờ mà gửi tài khoản thì hiểu là tài khoản nhận tiền
         return profiles.answer(message, new FeatureContext(kind(), TransferQrConstants.PROFILE_STEP, ""));
     }

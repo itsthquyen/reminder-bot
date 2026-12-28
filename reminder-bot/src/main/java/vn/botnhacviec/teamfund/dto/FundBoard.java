@@ -57,7 +57,8 @@ public record FundBoard(TeamFund fund, List<TeamFundMember> members, List<TeamFu
 
     /** Khoản chi, kể cả khoản đang có người ứng. */
     public List<TeamFundEntry> expenses() {
-        return entries.stream().filter(e -> e.getStatus() == FundEntryStatus.DONE && (e.getKind() == FundEntryKind.EXPENSE || e.getKind() == FundEntryKind.ADVANCE)).toList();
+        return entries.stream().filter(e -> e.getStatus() == FundEntryStatus.DONE
+                && (e.getKind() == FundEntryKind.EXPENSE || e.getKind() == FundEntryKind.ADVANCE)).toList();
     }
 
     public List<TeamFundEntry> claims() {

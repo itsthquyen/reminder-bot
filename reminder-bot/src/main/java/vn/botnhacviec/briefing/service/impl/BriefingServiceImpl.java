@@ -101,8 +101,10 @@ public class BriefingServiceImpl implements BriefingService {
         // Lấy thời tiết, tin, giá trước khi vào giao dịch; nguồn lỗi thì gửi phần còn lại
         String extra = evening ? "" : morningNews(u);
         if (!personal && items.isEmpty() && extra.isEmpty()) return false;
-        OutgoingMessage message = join(personal ? briefing(organizer.view(u.getId()), items, u, evening) : ReminderReplies.digest(items, u.zone(), today), extra);
-        OutgoingMessage locked = items.isEmpty() && !extra.isEmpty() ? OutgoingMessage.of(extra) : join(OutgoingMessage.of(BriefingMessages.BAN_CO_VIEC_HOM_NAY), extra);
+        OutgoingMessage message = join(personal ? briefing(organizer.view(u.getId()), items, u, evening)
+                : ReminderReplies.digest(items, u.zone(), today), extra);
+        OutgoingMessage locked = items.isEmpty() && !extra.isEmpty() ? OutgoingMessage.of(extra)
+                : join(OutgoingMessage.of(BriefingMessages.BAN_CO_VIEC_HOM_NAY), extra);
         // Kiểm tra lại dưới khóa để hai tiến trình không cùng gửi một khung giờ.
         boolean claimed = Boolean.TRUE.equals(tx.execute(s -> users.findLockedById(u.getId()).map(current -> {
             if (!due(current, local) || personal != (current.getBriefingMorning() != null)
@@ -139,7 +141,8 @@ public class BriefingServiceImpl implements BriefingService {
 
     /** Thời tiết, tin nóng, giá vàng, chứng khoán: ai bật tóm tắt sáng cũng có, kể cả hôm không có việc. */
     private String morningNews(AppUser user) {
-        return Stream.of(dailyInfo.morning(user.getId(), user.zone()), market.morning(user.zone())).filter(s -> !s.isEmpty()).collect(Collectors.joining("\n\n"));
+        return Stream.of(dailyInfo.morning(user.getId(), user.zone()), market.morning(user.zone())).filter(s -> !s.isEmpty())
+                .collect(Collectors.joining("\n\n"));
     }
 
     private static OutgoingMessage join(OutgoingMessage base, String extra) {
@@ -153,13 +156,17 @@ public class BriefingServiceImpl implements BriefingService {
         var due = i.due();
         return switch (i.kind()) {
             case PersonalItemKind.BILL -> !i.logged() && due != null && !due.isAfter(today)
-                    ? BriefingMessages.BRIEFING_TEXT_2.formatted(i.title(), String.format(Locale.GERMANY, BriefingMessages.BRIEFING_TEXT, i.amount()), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.DEN_HAN_HOM_NAY)) : null;
+                    ? BriefingMessages.BRIEFING_TEXT_2.formatted(i.title(),
+                            String.format(Locale.GERMANY, BriefingMessages.BRIEFING_TEXT, i.amount()),
+                            (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.DEN_HAN_HOM_NAY)) : null;
             case PersonalItemKind.CONTACT -> due != null && !due.isAfter(today.plusDays(BriefingLimits.CONTACT_DAYS_AHEAD))
                     ? BriefingMessages.SINH_NHAT.formatted(i.title(), (due.equals(today) ? BriefingMessages.HOM_NAY :
                         BriefingMessages.SAU_NGAY.formatted(ChronoUnit.DAYS.between(today, due)))) : null;
             case PersonalItemKind.TASK -> !BriefingCodes.DONE.equals(i.stage()) && due != null && !due.isAfter(today)
-                    ? BriefingMessages.BRIEFING_TEXT_3.formatted(i.title(), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.HAN_HOM_NAY)) : null;
-            case PersonalItemKind.HABIT -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(), (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));
+                    ? BriefingMessages.BRIEFING_TEXT_3.formatted(i.title(),
+                            (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.HAN_HOM_NAY)) : null;
+            case PersonalItemKind.HABIT -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(),
+                    (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));
             default -> null;
         };
     }
@@ -185,7 +192,8 @@ public class BriefingServiceImpl implements BriefingService {
                     .append(" — ").append(r.getContent());
         }
         if (lines.indexOf("\n") < 0) lines.append(BriefingMessages.KHONG_CO_VIEC_CAN_NHAC);
-        if (lines.length() > BriefingLimits.MAX_LENGTH) return OutgoingMessage.of(BriefingMessages.XEM_THEM_TREN_WEB.formatted(lines.substring(0, BriefingLimits.CUT_LENGTH)));
+        if (lines.length() > BriefingLimits.MAX_LENGTH)
+            return OutgoingMessage.of(BriefingMessages.XEM_THEM_TREN_WEB.formatted(lines.substring(0, BriefingLimits.CUT_LENGTH)));
         return OutgoingMessage.of(lines.toString());
     }
 }

@@ -61,7 +61,8 @@ public class HouseholdEntry {
     protected HouseholdEntry() {
     }
 
-    public HouseholdEntry(Long householdId, HouseholdEntryKind kind, long amount, String label, String category, LocalDate day, Long createdBy, String author, String payer) {
+    public HouseholdEntry(Long householdId, HouseholdEntryKind kind, long amount, String label, String category, LocalDate day,
+            Long createdBy, String author, String payer) {
         this.householdId = householdId;
         this.kind = kind;
         this.amount = amount;

@@ -29,7 +29,8 @@ public class VnAppMobGoldSourceImpl implements MarketPriceSource {
     private final String key;
 
     public VnAppMobGoldSourceImpl(RestClient.Builder builder, TimeProvider time,
-                                  @Value("${app.prices.gold-url:https://api.vnappmob.com/api/v2/gold/sjc}") String url, @Value("${app.prices.gold-key:}") String key) {
+                                  @Value("${app.prices.gold-url:https://api.vnappmob.com/api/v2/gold/sjc}") String url,
+                                          @Value("${app.prices.gold-key:}") String key) {
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(PriceConstants.CONNECT_TIMEOUT).build());
         factory.setReadTimeout(PriceConstants.READ_TIMEOUT);
         this.http = builder.clone().requestFactory(factory).build();
@@ -52,7 +53,8 @@ public class VnAppMobGoldSourceImpl implements MarketPriceSource {
     public List<Quote> read() {
         Map<String, Object> body = http.get().uri(url).headers(h -> h.setBearerAuth(key)).retrieve().body(new ParameterizedTypeReference<>() {
         });
-        if (body == null || !(body.get("results") instanceof List<?> results) || results.isEmpty() || !(results.getFirst() instanceof Map<?, ?> row)) throw new IllegalStateException(PriceMessages.BAD_GOLD_DATA);
+        if (body == null || !(body.get("results") instanceof List<?> results) || results.isEmpty()
+                || !(results.getFirst() instanceof Map<?, ?> row)) throw new IllegalStateException(PriceMessages.BAD_GOLD_DATA);
         var out = new ArrayList<Quote>();
         add(out, PriceItem.SJC, row.get("buy_1l"), row.get("sell_1l"));
         add(out, PriceItem.RING, row.get("buy_nhan1c"), row.get("sell_nhan1c"));
@@ -61,6 +63,7 @@ public class VnAppMobGoldSourceImpl implements MarketPriceSource {
     }
 
     private void add(List<Quote> out, PriceItem item, Object buy, Object sell) {
-        if (buy != null && sell != null) out.add(new Quote(item, new BigDecimal(buy.toString()), new BigDecimal(sell.toString()), time.now(), PriceMessages.VNAPPMOB));
+        if (buy != null && sell != null) out.add(new Quote(item, new BigDecimal(buy.toString()), new BigDecimal(sell.toString()),
+                time.now(), PriceMessages.VNAPPMOB));
     }
 }

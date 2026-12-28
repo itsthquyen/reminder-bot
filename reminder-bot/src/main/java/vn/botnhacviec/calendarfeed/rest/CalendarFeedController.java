@@ -33,7 +33,8 @@ public class CalendarFeedController {
     }
 
     private static ResponseEntity<String> answer(Optional<String> calendar) {
-        return calendar.map(text -> ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, CALENDAR).header("X-Robots-Tag", "noindex").header("Referrer-Policy", "no-referrer")
+        return calendar.map(text -> ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, CALENDAR).header("X-Robots-Tag", "noindex")
+                .header("Referrer-Policy", "no-referrer")
                 .cacheControl(CacheControl.noStore()).body(text)).orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

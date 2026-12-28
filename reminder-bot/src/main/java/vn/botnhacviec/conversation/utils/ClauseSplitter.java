@@ -24,7 +24,10 @@ public final class ClauseSplitter {
 
     public static List<String> split(String raw, LocalDateTime now, VietnameseTimeParser parser) {
         String text = TextNormalizer.nfc(raw).strip();
-        if (text.length() > ConversationLimits.MAX_SPLIT_TEXT || ClauseSplitterPatterns.BANK_NOTICE.matcher(ChatLanguage.fold(text)).matches() || text.contains("\n") || text.startsWith("/") || ClauseSplitterPatterns.HOC_DAY_BOT_BAN.matcher(ChatLanguage.fold(text)).matches()) return List.of(text);
+        if (text.length() > ConversationLimits.MAX_SPLIT_TEXT
+                || ClauseSplitterPatterns.BANK_NOTICE.matcher(ChatLanguage.fold(text)).matches() || text.contains("\n")
+                || text.startsWith("/") || ClauseSplitterPatterns.HOC_DAY_BOT_BAN.matcher(ChatLanguage.fold(text))
+                .matches()) return List.of(text);
         var cut = ClauseSplitterPatterns.CUT.matcher(text);
         while (cut.find()) {
             String a = text.substring(0, cut.start()).strip(), b = text.substring(cut.end()).strip();
@@ -78,15 +81,19 @@ public final class ClauseSplitter {
 
     /** Một vế nhắc việc, một vế về tiền. */
     private static Decision<Optional<List<String>>> reminderAndMoney(ClausePair turn) {
-        if (turn.remindB && !turn.remindA && !turn.moneyB && (turn.moneyA && !turn.asksA || turn.noteA) && complete(turn.b, turn.now, turn.parser)) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
-        if (turn.remindA && !turn.remindB && !turn.moneyA && turn.moneyB && !turn.asksB && ClauseSplitterPatterns.SPENT.matcher(ChatLanguage.fold(turn.b)).matches() && complete(turn.a, turn.now, turn.parser)) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
+        if (turn.remindB && !turn.remindA && !turn.moneyB && (turn.moneyA && !turn.asksA || turn.noteA)
+                && complete(turn.b, turn.now, turn.parser)) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
+        if (turn.remindA && !turn.remindB && !turn.moneyA && turn.moneyB && !turn.asksB
+                && ClauseSplitterPatterns.SPENT.matcher(ChatLanguage.fold(turn.b)).matches()
+                && complete(turn.a, turn.now, turn.parser)) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
         return Decision.next();
     }
 
     /** Ghi tiền rồi hỏi, hoặc hai câu hỏi. */
     private static Decision<Optional<List<String>>> questions(ClausePair turn) {
         if (turn.moneyA && !turn.remindA && !turn.noteA && turn.asksB && !turn.moneyB && !turn.asksA) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
-        if (turn.asksA && turn.asksB && !turn.moneyA && !turn.moneyB && !turn.remindA && !turn.remindB) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
+        if (turn.asksA && turn.asksB && !turn.moneyA && !turn.moneyB && !turn.remindA
+                && !turn.remindB) return Decision.of(Optional.of(List.of(turn.a, turn.b)));
         return Decision.next();
     }
 
@@ -96,11 +103,15 @@ public final class ClauseSplitter {
             if (ClauseSplitterPatterns.JUST_ANOTHER_HOUR.matcher(ChatLanguage.fold(turn.b)).matches()) return Decision.of(Optional.empty());
             String n = TimeWords.normalize(turn.b, turn.now.toLocalDate());
             String first = TimeWords.normalize(turn.a, turn.now.toLocalDate());
-            if (!ClauseSplitterPatterns.CLOCK.matcher(n).find() && !ClauseSplitterPatterns.DATE.matcher(n).find() || ClauseSplitterPatterns.CLOCK.matcher(n).find() && ClauseSplitterPatterns.CLOCK.matcher(n).results().count() > 1) return Decision.of(Optional.empty());
+            if (!ClauseSplitterPatterns.CLOCK.matcher(n).find() && !ClauseSplitterPatterns.DATE.matcher(n).find()
+                    || ClauseSplitterPatterns.CLOCK.matcher(n).find()
+                    && ClauseSplitterPatterns.CLOCK.matcher(n).results().count() > 1) return Decision.of(Optional.empty());
             if (!turn.remindB && !ClauseSplitterPatterns.CLOCK.matcher(n).find()) return Decision.of(Optional.empty());
             var date = ClauseSplitterPatterns.DATE.matcher(first);
             String second = turn.remindB ? turn.b : ClauseSplitterMessages.NHAC_TOI.formatted(turn.b);
-            if (!ClauseSplitterPatterns.DATE.matcher(n).find() && date.find()) second = ClauseSplitterMessages.NHAC_TOI_2.formatted(date.group(), ClauseSplitterPatterns.NHAC_MINH_TOI_TUI.matcher(turn.b).replaceFirst(""));
+            if (!ClauseSplitterPatterns.DATE.matcher(n).find() && date.find()) second =
+                    ClauseSplitterMessages.NHAC_TOI_2.formatted(date.group(), ClauseSplitterPatterns.NHAC_MINH_TOI_TUI.matcher(turn.b)
+                    .replaceFirst(""));
             if (complete(turn.a, turn.now, turn.parser) && complete(second, turn.now, turn.parser)) return Decision.of(Optional.of(List.of(turn.a, second)));
         }
         return Decision.of(Optional.empty());
@@ -112,7 +123,9 @@ public final class ClauseSplitter {
 
     /** Một lời nhắc trọn vẹn: có việc và có giờ hoặc ngày, không lặp. */
     private static boolean complete(String s, LocalDateTime now, VietnameseTimeParser parser) {
-        var parsed = parser.parse(ChatLanguage.reminder(ClauseSplitterPatterns.REMIND.matcher(s).matches() ? s : ClauseSplitterMessages.NHAC.formatted(s)), now);
-        return parsed.ok() && parsed.recurrence() == null && parsed.content() != null && parsed.content().strip().length() >= 2 && TimeWords.leftover(parsed.content()).isEmpty();
+        var parsed = parser.parse(ChatLanguage.reminder(ClauseSplitterPatterns.REMIND.matcher(s).matches() ? s
+                : ClauseSplitterMessages.NHAC.formatted(s)), now);
+        return parsed.ok() && parsed.recurrence() == null && parsed.content() != null && parsed.content().strip().length() >= 2
+                && TimeWords.leftover(parsed.content()).isEmpty();
     }
 }

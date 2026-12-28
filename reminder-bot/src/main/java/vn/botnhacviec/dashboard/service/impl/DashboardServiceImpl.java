@@ -64,7 +64,9 @@ public class DashboardServiceImpl implements DashboardService {
     private final WebAskService webAsk;
     private final DashboardSettingService settingPages;
 
-    public DashboardServiceImpl(UserService users, ReminderService reminders, NoteService notes, ChannelRegistry channels, VietnameseTimeParser parser, TimeProvider time, TeamDashboardService teams, WebUserService webUsers, WebAskService webAsk, DashboardSettingService settingPages) {
+    public DashboardServiceImpl(UserService users, ReminderService reminders, NoteService notes, ChannelRegistry channels,
+            VietnameseTimeParser parser, TimeProvider time, TeamDashboardService teams, WebUserService webUsers, WebAskService webAsk,
+            DashboardSettingService settingPages) {
         this.settingPages = settingPages;
         this.webAsk = webAsk;
         this.webUsers = webUsers;
@@ -166,7 +168,8 @@ public class DashboardServiceImpl implements DashboardService {
             if (t.deadlineAt() != null) {
                 LocalDateTime d = LocalDateTime.parse(t.deadlineAt());
                 if (!d.isBefore(start) && d.isBefore(end)) {
-                    out.add(new CalendarEventDto("task", t.id(), DashboardMessages.CALENDAR_TEXT_2.formatted(t.title()), t.deadlineAt(), t.status(), t.group()));
+                    out.add(new CalendarEventDto("task", t.id(), DashboardMessages.CALENDAR_TEXT_2.formatted(t.title()), t.deadlineAt(),
+                            t.status(), t.group()));
                 }
             }
         }

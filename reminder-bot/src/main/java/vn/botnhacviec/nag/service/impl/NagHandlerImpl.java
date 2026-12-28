@@ -101,7 +101,8 @@ public class NagHandlerImpl implements FeatureHandler {
             }
         }
         var every = EVERY_ONLY.matcher(message.folded());
-        if (every.matches() && !context.value().isEmpty()) return byId(message, context.value()).map(r -> enable(message, List.of(r), Integer.valueOf(every.group(1)), null));
+        if (every.matches() && !context.value().isEmpty()) return byId(message, context.value())
+                .map(r -> enable(message, List.of(r), Integer.valueOf(every.group(1)), null));
         if (!context.at(ASK_MINUTES)) return Optional.empty();
         var snooze = SNOOZE.matcher(message.folded());
         return snooze.matches() ? byId(message, context.value()).map(r -> snooze(message, r, Integer.parseInt(snooze.group(1)))) : Optional.empty();
@@ -191,7 +192,8 @@ public class NagHandlerImpl implements FeatureHandler {
             text.append(NagMessages.LIST_LINE.formatted(r.getContent(), VnFormat.duration(nag.everyMinutes())));
             if (nag.sentCount() > 0) text.append(NagMessages.LIST_COUNT.formatted(nag.sentCount()));
         });
-        return Optional.of(FeatureResult.of(NagCodes.NAG_STATUS).with(ResultFields.ITEM, String.join(",", names)).say(names.isEmpty() ? NagMessages.NONE_ON : text.toString()));
+        return Optional.of(FeatureResult.of(NagCodes.NAG_STATUS).with(ResultFields.ITEM, String.join(",", names))
+                .say(names.isEmpty() ? NagMessages.NONE_ON : text.toString()));
     }
 
     // ------------------------------------------------------------------ bật, tắt
@@ -200,7 +202,8 @@ public class NagHandlerImpl implements FeatureHandler {
         if (!TURN_OFF.matcher(message.folded()).matches()) return Optional.empty();
         // “khỏi nhắc nữa” khi chưa bật nhắc tới khi xong là muốn hủy lịch, để phần lịch xử lý
         return target(message).filter(items -> ABOUT_INSIST.matcher(message.folded()).matches()
-                || nags.all(message.userId()).stream().anyMatch(n -> n.reminderId() == items.getFirst().getId())).map(items -> disable(message, items.getFirst()));
+                || nags.all(message.userId()).stream().anyMatch(n -> n.reminderId() == items.getFirst().getId()))
+                        .map(items -> disable(message, items.getFirst()));
     }
 
     private FeatureResult disable(FeatureMessage message, Reminder reminder) {
@@ -223,7 +226,8 @@ public class NagHandlerImpl implements FeatureHandler {
         var proposed = focus.get(message.accountId(), FocusSlot.PROPOSED_REMINDER, ProposedReminder.class);
         if (proposed != null) {
             focus.clear(message.accountId(), FocusSlot.PROPOSED_REMINDER);
-            return Optional.of(save(message, new ParseResult(LocalDateTime.parse(proposed.at()), null, null, TELL_ME.matcher(proposed.task()).replaceFirst(""), false, null), every, max));
+            return Optional.of(save(message, new ParseResult(LocalDateTime.parse(proposed.at()), null, null,
+                    TELL_ME.matcher(proposed.task()).replaceFirst(""), false, null), every, max));
         }
         var items = target(message);
         if (items.isEmpty()) return insist ? Optional.of(FeatureResult.ask(NagMessages.WHICH)) : Optional.empty();

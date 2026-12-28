@@ -55,7 +55,8 @@ public final class NaturalVietnamese {
             if (reminder.matches()) {
                 String day = reminder.group(1);
                 if (NaturalVietnamesePatterns.EXPAND_PATTERN_2.matcher(day).matches()) day = NaturalVietnameseMessages.THU.formatted(day.substring(1));
-                return Decision.of(NaturalVietnameseMessages.NHAC_2.formatted((day.equals("hnay") ? NaturalVietnameseMessages.HOM_NAY : day), reminder.group(2), said.s.substring(reminder.start(3))));
+                return Decision.of(NaturalVietnameseMessages.NHAC_2.formatted((day.equals("hnay") ? NaturalVietnameseMessages.HOM_NAY
+                        : day), reminder.group(2), said.s.substring(reminder.start(3))));
             }
             var yesterday = NaturalVietnamesePatterns.HOM_QUA_HQUA_HQA.matcher(said.key);
             if (yesterday.matches() && !NaturalVietnamesePatterns.THU_NO_TRA_VAY.matcher(said.key).matches())
@@ -100,8 +101,16 @@ public final class NaturalVietnamese {
         if(NaturalVietnamesePatterns.XEM_KIEM_TRA_CAC.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.DANH_SACH_VI);
         if(NaturalVietnamesePatterns.HOAN_TAC_BO_HUY.matcher(said.key).matches()) return Decision.of(said.q?said.raw:NaturalVietnameseMessages.HOAN_TAC_UNG_HO);
         if(NaturalVietnamesePatterns.NHAC_HEN_GIO_DAT.matcher(said.key).matches()) {
-            if(NaturalVietnamesePatterns.NEG.matcher(said.s).find() && NaturalVietnamesePatterns.DUNG_KHONG_HOK_KHUM.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.KHONG_NHAC);
-            return Decision.of(NaturalVietnamesePatterns.PHUT_PH_SAU.matcher(NaturalVietnamesePatterns.NUA_TIENG_SAU.matcher(NaturalVietnamesePatterns.BUA_MOT_NGAY.matcher(NaturalVietnamesePatterns.NHAC_GIUM_DUM_GIUP.matcher(NaturalVietnamesePatterns.NHO_NHAC.matcher(NaturalVietnamesePatterns.NHO_NHAC_MINH_TUI.matcher(said.s).replaceFirst(NaturalVietnameseMessages.NHAC_TOI)).replaceFirst(NaturalVietnameseMessages.NHAC)).replaceFirst(NaturalVietnameseMessages.NHAC_TOI)).replaceAll(NaturalVietnameseMessages.NGAY_KIA)).replaceAll(NaturalVietnameseMessages.EXPAND_TEXT_30_PHUT_NUA)).replaceAll(NaturalVietnameseMessages.EXPAND_TEXT_1_PHUT_NUA)+(said.q?"?":""));
+            if(NaturalVietnamesePatterns.NEG.matcher(said.s).find()
+                    && NaturalVietnamesePatterns.DUNG_KHONG_HOK_KHUM.matcher(said.key)
+                    .matches()) return Decision.of(NaturalVietnameseMessages.KHONG_NHAC);
+            return Decision.of(Rewrite.apply(said.s,
+                    Rewrite.first(NaturalVietnamesePatterns.NHO_NHAC_MINH_TUI, NaturalVietnameseMessages.NHAC_TOI),
+                    Rewrite.first(NaturalVietnamesePatterns.NHO_NHAC, NaturalVietnameseMessages.NHAC),
+                    Rewrite.first(NaturalVietnamesePatterns.NHAC_GIUM_DUM_GIUP, NaturalVietnameseMessages.NHAC_TOI),
+                    Rewrite.every(NaturalVietnamesePatterns.BUA_MOT_NGAY, NaturalVietnameseMessages.NGAY_KIA),
+                    Rewrite.every(NaturalVietnamesePatterns.NUA_TIENG_SAU, NaturalVietnameseMessages.EXPAND_TEXT_30_PHUT_NUA),
+                    Rewrite.every(NaturalVietnamesePatterns.PHUT_PH_SAU, NaturalVietnameseMessages.EXPAND_TEXT_1_PHUT_NUA))+(said.q?"?":""));
         }
         return Decision.next();
     }
@@ -114,10 +123,16 @@ public final class NaturalVietnamese {
                     said.key.contains("thang nay")?NaturalVietnameseMessages.THANG_NAY:said.key.contains("tuan nay")?NaturalVietnameseMessages.TUAN_NAY:
                     NaturalVietnamesePatterns.HNAY_HOMNAY_NAY_BUA.matcher(said.key).matches()?NaturalVietnameseMessages.HOM_NAY:"";
             if(!when.isEmpty() && !NaturalVietnamesePatterns.CHUYEN_VI_NGAN_SACH.matcher(said.key).matches() && !said.key.contains("/")) {
-                if(NaturalVietnamesePatterns.AN_UONG_TIEN_COM.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TIEN_AN_BAO_NHIEU.formatted(when));
-                if(NaturalVietnamesePatterns.DI_LAI_LUU_TRU.matcher(said.key).matches()) return Decision.of(NaturalVietnamesePatterns.HQUA_HQA_QUA.matcher(NaturalVietnamesePatterns.HNAY_HOMNAY.matcher(said.s).replaceAll(NaturalVietnameseMessages.HOM_NAY)).replaceAll(NaturalVietnameseMessages.HOM_QUA)+"?");
-                if(NaturalVietnamesePatterns.TIEU_CHI_XAI_TON.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TONG_CHI.formatted(when));
-                if(NaturalVietnamesePatterns.THU_KIEM_DUOC_NHAN.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TONG_THU.formatted(when));
+                if(NaturalVietnamesePatterns.AN_UONG_TIEN_COM.matcher(said.key)
+                        .matches()) return Decision.of(NaturalVietnameseMessages.TIEN_AN_BAO_NHIEU.formatted(when));
+                if(NaturalVietnamesePatterns.DI_LAI_LUU_TRU.matcher(said.key)
+                        .matches()) return Decision.of(NaturalVietnamesePatterns.HQUA_HQA_QUA.matcher(
+                                NaturalVietnamesePatterns.HNAY_HOMNAY.matcher(said.s).replaceAll(NaturalVietnameseMessages.HOM_NAY))
+                                .replaceAll(NaturalVietnameseMessages.HOM_QUA)+"?");
+                if(NaturalVietnamesePatterns.TIEU_CHI_XAI_TON.matcher(said.key)
+                        .matches()) return Decision.of(NaturalVietnameseMessages.TONG_CHI.formatted(when));
+                if(NaturalVietnamesePatterns.THU_KIEM_DUOC_NHAN.matcher(said.key)
+                        .matches()) return Decision.of(NaturalVietnameseMessages.TONG_THU.formatted(when));
             }
         }
         return Decision.next();
@@ -127,7 +142,23 @@ public final class NaturalVietnamese {
     private static Decision<String> moneyWords(SpokenText said) {
         if(!NaturalVietnamesePatterns.MONEY.matcher(said.s).find() || hypothetical(said.text) || said.q) return Decision.of(said.text);
         said.s=NaturalVietnamesePatterns.DO_XAG_XG.matcher(said.s).replaceAll(NaturalVietnameseMessages.DO_XANG);
-        String value=NaturalVietnamesePatterns.TR_CU_NGHIN_NGAN.matcher(NaturalVietnamesePatterns.DO_XAG_XG_XA.matcher(NaturalVietnamesePatterns.GRAB_BIKE_GRABBIKE_XE.matcher(NaturalVietnamesePatterns.CAFE_CA_PHE_FE.matcher(NaturalVietnamesePatterns.COM_TRUA_NAY.matcher(NaturalVietnamesePatterns.LUONG_DA_VE_ROI.matcher(NaturalVietnamesePatterns.TOI_TUI_MINH_EM.matcher(NaturalVietnamesePatterns.TOI_TUI_MINH_EM_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI.matcher(NaturalVietnamesePatterns.HNAY_HOMNAY_BUA_NAY.matcher(NaturalVietnamesePatterns.HQUA_QUA_HOM_WA_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_3.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_4.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_5.matcher(NaturalVietnamesePatterns.TUI_MINH_MOI_TO.matcher(said.s).replaceFirst(NaturalVietnameseMessages.DA_TRA)).replaceFirst(NaturalVietnameseMessages.DA_TRA)).replaceFirst(NaturalVietnameseMessages.TOI_NO)).replaceFirst(NaturalVietnameseMessages.NHAM)).replaceFirst("$1 ")).replaceFirst(NaturalVietnameseMessages.HOM_QUA_2)).replaceFirst(NaturalVietnameseMessages.HOM_NAY_2)).replaceFirst("chi ")).replaceFirst(NaturalVietnameseMessages.UNG_HO)).replaceFirst(NaturalVietnameseMessages.UNG_HO)).replaceFirst(NaturalVietnameseMessages.LUONG_VE)).replaceFirst(NaturalVietnameseMessages.AN_TRUA)).replaceFirst(NaturalVietnameseMessages.CA_PHE)).replaceFirst("grab ")).replaceFirst(NaturalVietnameseMessages.DO_XANG_2)).replaceFirst("$1");
+        String value=Rewrite.apply(said.s,
+                Rewrite.first(NaturalVietnamesePatterns.TUI_MINH_MOI_TO, NaturalVietnameseMessages.DA_TRA),
+                Rewrite.first(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_5, NaturalVietnameseMessages.DA_TRA),
+                Rewrite.first(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_4, NaturalVietnameseMessages.TOI_NO),
+                Rewrite.first(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_3, NaturalVietnameseMessages.NHAM),
+                Rewrite.first(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_2, "$1 "),
+                Rewrite.first(NaturalVietnamesePatterns.HQUA_QUA_HOM_WA_2, NaturalVietnameseMessages.HOM_QUA_2),
+                Rewrite.first(NaturalVietnamesePatterns.HNAY_HOMNAY_BUA_NAY, NaturalVietnameseMessages.HOM_NAY_2),
+                Rewrite.first(NaturalVietnamesePatterns.TUI_MINH_TO_TOI, "chi "),
+                Rewrite.first(NaturalVietnamesePatterns.TOI_TUI_MINH_EM_2, NaturalVietnameseMessages.UNG_HO),
+                Rewrite.first(NaturalVietnamesePatterns.TOI_TUI_MINH_EM, NaturalVietnameseMessages.UNG_HO),
+                Rewrite.first(NaturalVietnamesePatterns.LUONG_DA_VE_ROI, NaturalVietnameseMessages.LUONG_VE),
+                Rewrite.first(NaturalVietnamesePatterns.COM_TRUA_NAY, NaturalVietnameseMessages.AN_TRUA),
+                Rewrite.first(NaturalVietnamesePatterns.CAFE_CA_PHE_FE, NaturalVietnameseMessages.CA_PHE),
+                Rewrite.first(NaturalVietnamesePatterns.GRAB_BIKE_GRABBIKE_XE, "grab "),
+                Rewrite.first(NaturalVietnamesePatterns.DO_XAG_XG_XA, NaturalVietnameseMessages.DO_XANG_2),
+                Rewrite.first(NaturalVietnamesePatterns.TR_CU_NGHIN_NGAN, "$1"));
         if(NaturalVietnamesePatterns.TUI_MINH_TOI_EM.matcher(value).matches() && NaturalVietnamesePatterns.ROI_RUI_XONG_DO.matcher(said.s).matches())
             value=NaturalVietnamesePatterns.TUI_MINH_TOI_EM_2.matcher(value).replaceFirst(NaturalVietnameseMessages.DA_TRA);
         return Decision.of(value);

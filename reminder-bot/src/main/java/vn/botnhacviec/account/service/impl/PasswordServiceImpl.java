@@ -125,7 +125,8 @@ public class PasswordServiceImpl implements PasswordService {
         if (!matches(c.password(),stored)) throw new ApiException(HttpCodes.UNAUTHORIZED,PasswordMessages.TEN_DANG_NHAP_HOAC_MAT);
         long uid = ((Number)rows.getFirst().get("user_id")).longValue();
         guard.lockRow(uid);
-        if (guard.suspended(uid) || repository.countWebPasswordByUserIdAndPasswordHash(uid, stored)==0) throw ApiException.forbidden(PasswordMessages.TAI_KHOAN_KHONG_KHA_DUNG);
+        if (guard.suspended(uid) || repository.countWebPasswordByUserIdAndPasswordHash(uid,
+                stored)==0) throw ApiException.forbidden(PasswordMessages.TAI_KHOAN_KHONG_KHA_DUNG);
         return auth.newSession(uid,clock.now(),c.trusted());
     }
 

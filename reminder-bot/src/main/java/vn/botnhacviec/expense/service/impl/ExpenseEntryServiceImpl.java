@@ -54,7 +54,8 @@ public class ExpenseEntryServiceImpl implements ExpenseEntryService {
             return ExpenseEntryMessages.LOAI_GIAO_DICH_KHONG_KHOP;
         long version=((Number)row.get("revision")).longValue();
         if(state.entry==id && state.revision!=version) return ExpenseEntryMessages.KHOAN_DA_THAY_DOI_HAY;
-        if(repository.updateSpendingEntryLabelEncByUserIdAndIdAndRevision(crypto.encryptText(edit.title()), uid, id, version)!=1) return ExpenseEntryMessages.KHOAN_DA_THAY_DOI_CHUA;
+        if(repository.updateSpendingEntryLabelEncByUserIdAndIdAndRevision(crypto.encryptText(edit.title()), uid, id,
+                version)!=1) return ExpenseEntryMessages.KHOAN_DA_THAY_DOI_CHUA;
         state.entry(id,version+1);
         return ExpenseEntryMessages.DA_SUA_TIEU_DE_KHOAN.formatted((income?"thu":"chi"), id, edit.title(), money(((Number)row.get("amount")).longValue()));
     }
@@ -107,7 +108,8 @@ public class ExpenseEntryServiceImpl implements ExpenseEntryService {
         repository.updateSpendingEntryUserIdByUserId(to, from);
         repository.deleteConversationFocusByUserId(from, to);
         repository.deleteFinanceSessionByUserId(from, to);
-        for(String table:List.of("debt_event","finance_receipt","spending_part","finance_budget","finance_rule","conversation_feedback","wallet_transfer","shared_bill","shared_phrase"))
+        for(String table:List.of("debt_event","finance_receipt","spending_part","finance_budget","finance_rule","conversation_feedback",
+                "wallet_transfer","shared_bill","shared_phrase"))
             repository.run(table, to, from);
         repository.updatePersonalDebtUserIdByUserId(to, from);
     }

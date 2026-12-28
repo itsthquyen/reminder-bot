@@ -1,5 +1,6 @@
 package vn.botnhacviec.note.utils;
 
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.constants.NoteSearchRankerMessages;
@@ -34,7 +35,8 @@ public final class NoteSearchRanker {
         static Search of(String query) {
             Set<String> words = keywords(query);
             boolean typed = words.stream().anyMatch(LABELS::contains);
-            return new Search(words, Set.copyOf(NoteSearchRanker.tags(query)), typed ? contactQuery(query) : "", typed, words.stream().anyMatch(w -> !LABELS.contains(w)));
+            return new Search(words, Set.copyOf(NoteSearchRanker.tags(query)), typed ? contactQuery(query)
+                    : "", typed, words.stream().anyMatch(w -> !LABELS.contains(w)));
         }
 
         boolean asks(String word) {
@@ -134,7 +136,30 @@ public final class NoteSearchRanker {
 
     public static String fold(String s) {
         String original=s==null?"":NoteLanguage.protectNames(s);
-        return NoteVocabulary.normalize(NoteSearchRankerPatterns.KEYWORDS_PATTERN.matcher(NoteSearchRankerPatterns.SAC_PIN_DU_PHONG.matcher(NoteSearchRankerPatterns.MAT_KINH_CAN.matcher(NoteSearchRankerPatterns.VI_TIEN_BOP_CAI.matcher(NoteSearchRankerPatterns.DO_XE_GUI_DAU.matcher(NoteSearchRankerPatterns.DANH_SACH_CHECKLIST_LIST.matcher(NoteSearchRankerPatterns.TUONG_IDEA.matcher(NoteSearchRankerPatterns.BIEN_BAN_HOP_GHI.matcher(NoteSearchRankerPatterns.HOA_DON_BILL_BIEN.matcher(NoteSearchRankerPatterns.BAO_HANH_WARRANTY.matcher(NoteSearchRankerPatterns.DUONG_LINK_DAN_LIEN.matcher(NoteSearchRankerPatterns.SO_PHONG_MA.matcher(NoteSearchRankerPatterns.MA_VAO_CUA_KHOA.matcher(NoteSearchRankerPatterns.MA_HOP_DONG_SO.matcher(NoteSearchRankerPatterns.MA_DAT_CHO_PHONG.matcher(NoteSearchRankerPatterns.MA_VAN_DON_CHUYEN.matcher(NoteSearchRankerPatterns.MA_DON_HANG_DH.matcher(NoteSearchRankerPatterns.BANG_LAI_XE_GIAY.matcher(NoteSearchRankerPatterns.HO_CHIEU_PASSPORT.matcher(NoteSearchRankerPatterns.CHIA_KHOA_CHUM_KEY.matcher(NoteSearchRankerPatterns.NOI_NHA_RIENG_DIA.matcher(NoteSearchRankerPatterns.DIACHI_EMAIL_HOP_THU.matcher(NoteSearchRankerPatterns.SO_LIEN_LAC_HE.matcher(ChatLanguage.terms(original)).replaceAll("sdt")).replaceAll("email")).replaceAll("diachi")).replaceAll("chiakhoa")).replaceAll("hochieu")).replaceAll("banglai")).replaceAll("madon")).replaceAll("mavan")).replaceAll("madatcho")).replaceAll("mahopdong")).replaceAll("macua")).replaceAll("maphong")).replaceAll("link")).replaceAll("baohanh")).replaceAll("hoadon")).replaceAll("hop")).replaceAll("ytuong")).replaceAll("danhsach")).replaceAll("xe")).replaceAll("vi")).replaceAll("kinh")).replaceAll("sac du phong")).replaceAll(" "));
+        return NoteVocabulary.normalize(Rewrite.apply(ChatLanguage.terms(original),
+                Rewrite.every(NoteSearchRankerPatterns.SO_LIEN_LAC_HE, "sdt"),
+                Rewrite.every(NoteSearchRankerPatterns.DIACHI_EMAIL_HOP_THU, "email"),
+                Rewrite.every(NoteSearchRankerPatterns.NOI_NHA_RIENG_DIA, "diachi"),
+                Rewrite.every(NoteSearchRankerPatterns.CHIA_KHOA_CHUM_KEY, "chiakhoa"),
+                Rewrite.every(NoteSearchRankerPatterns.HO_CHIEU_PASSPORT, "hochieu"),
+                Rewrite.every(NoteSearchRankerPatterns.BANG_LAI_XE_GIAY, "banglai"),
+                Rewrite.every(NoteSearchRankerPatterns.MA_DON_HANG_DH, "madon"),
+                Rewrite.every(NoteSearchRankerPatterns.MA_VAN_DON_CHUYEN, "mavan"),
+                Rewrite.every(NoteSearchRankerPatterns.MA_DAT_CHO_PHONG, "madatcho"),
+                Rewrite.every(NoteSearchRankerPatterns.MA_HOP_DONG_SO, "mahopdong"),
+                Rewrite.every(NoteSearchRankerPatterns.MA_VAO_CUA_KHOA, "macua"),
+                Rewrite.every(NoteSearchRankerPatterns.SO_PHONG_MA, "maphong"),
+                Rewrite.every(NoteSearchRankerPatterns.DUONG_LINK_DAN_LIEN, "link"),
+                Rewrite.every(NoteSearchRankerPatterns.BAO_HANH_WARRANTY, "baohanh"),
+                Rewrite.every(NoteSearchRankerPatterns.HOA_DON_BILL_BIEN, "hoadon"),
+                Rewrite.every(NoteSearchRankerPatterns.BIEN_BAN_HOP_GHI, "hop"),
+                Rewrite.every(NoteSearchRankerPatterns.TUONG_IDEA, "ytuong"),
+                Rewrite.every(NoteSearchRankerPatterns.DANH_SACH_CHECKLIST_LIST, "danhsach"),
+                Rewrite.every(NoteSearchRankerPatterns.DO_XE_GUI_DAU, "xe"),
+                Rewrite.every(NoteSearchRankerPatterns.VI_TIEN_BOP_CAI, "vi"),
+                Rewrite.every(NoteSearchRankerPatterns.MAT_KINH_CAN, "kinh"),
+                Rewrite.every(NoteSearchRankerPatterns.SAC_PIN_DU_PHONG, "sac du phong"),
+                Rewrite.every(NoteSearchRankerPatterns.KEYWORDS_PATTERN, " ")));
     }
 
     private NoteSearchRanker() {

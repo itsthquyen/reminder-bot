@@ -92,7 +92,8 @@ public class PlannerFormServiceImpl implements PlannerFormService {
             return selected==null?again(place,form,field):advance(place,form.answered(selected));
         }
         var tapped = form.options().stream().filter(o -> fold(o.label()).equals(folded)).findFirst();
-        String value = tapped.map(PlannerOption::value).orElseGet(() -> tx.execute(status -> answers.read(field.ask(), said, sessions.turn(place, form.scope()))));
+        String value = tapped.map(PlannerOption::value)
+                .orElseGet(() -> tx.execute(status -> answers.read(field.ask(), said, sessions.turn(place, form.scope()))));
         return value == null ? again(place, form, field) : advance(place, form.answered(value));
     }
 

@@ -55,7 +55,8 @@ public class RentServiceImpl implements RentService {
     private final AppUserRepository users;
     private final TimeProvider time;
 
-    public RentServiceImpl(RentRoomRepository rooms, RentPersonRepository persons, RentMonthRepository months, RentShareRepository shares, DebtLedgerService debts,
+    public RentServiceImpl(RentRoomRepository rooms, RentPersonRepository persons, RentMonthRepository months, RentShareRepository shares,
+            DebtLedgerService debts,
                            UserNotificationService notifications, AppUserRepository users, TimeProvider time) {
         this.rooms = rooms;
         this.persons = persons;
@@ -77,7 +78,8 @@ public class RentServiceImpl implements RentService {
 
     @Override
     public RentRoom save(long userId, String name, long rent) {
-        var room = rooms.findByUserIdOrderByUsedAtDescIdDesc(userId).stream().filter(r -> r.getName().equals(name)).findFirst().orElseGet(() -> new RentRoom(userId, name, rent, 0));
+        var room = rooms.findByUserIdOrderByUsedAtDescIdDesc(userId).stream().filter(r -> r.getName().equals(name)).findFirst()
+                .orElseGet(() -> new RentRoom(userId, name, rent, 0));
         room.setRent(rent);
         room.setNextRent(null);
         room.setNextRentFrom(null);
@@ -180,7 +182,9 @@ public class RentServiceImpl implements RentService {
     @Override
     @Transactional(readOnly = true)
     public List<RentPart> parts(RentRoom room, LocalDate month) {
-        Map<Long, RentShare> known = months.findByRoomIdAndMonth(room.getId(), month).map(m -> shares.findByMonthId(m.getId()).stream().collect(Collectors.toMap(RentShare::getPersonId, Function.identity()))).orElse(Map.of());
+        Map<Long, RentShare> known = months.findByRoomIdAndMonth(room.getId(), month)
+                .map(m -> shares.findByMonthId(m.getId()).stream().collect(Collectors.toMap(RentShare::getPersonId, Function.identity())))
+                .orElse(Map.of());
         return RentCalculator.split(bill(room, month), room.getPeopleCount(), people(room), known);
     }
 
@@ -241,13 +245,15 @@ public class RentServiceImpl implements RentService {
         LocalDate today = now.toLocalDate();
         LocalDate due = dueDate(room, today);
         long days = ChronoUnit.DAYS.between(today, due);
-        if (days > room.getRemindBefore() || due.equals(room.getRemindedFor()) || now.getHour() < RentConstants.REMIND_FROM_HOUR || now.getHour() >= RentConstants.REMIND_UNTIL_HOUR) return false;
+        if (days > room.getRemindBefore() || due.equals(room.getRemindedFor()) || now.getHour() < RentConstants.REMIND_FROM_HOUR
+                || now.getHour() >= RentConstants.REMIND_UNTIL_HOUR) return false;
         change(room, r -> r.setRemindedFor(due));
         var month = due.withDayOfMonth(1);
         boolean paid = months(room).stream().anyMatch(m -> m.getMonth().equals(month) && m.getLandlordPaidOn() != null);
         if (paid) return false;
         String when = days == 0 ? RentMessages.TODAY : days == 1 ? RentMessages.TOMORROW : RentMessages.IN_DAYS.formatted(days);
-        return notifications.send(room.getUserId(), OutgoingMessage.of(RentMessages.REMIND.formatted(when, room.getName(), VN_DAY.format(due), RentMessages.REMIND_TOTAL.formatted(money(bill(room, month).total())))),
+        return notifications.send(room.getUserId(), OutgoingMessage.of(RentMessages.REMIND.formatted(when, room.getName(),
+                VN_DAY.format(due), RentMessages.REMIND_TOTAL.formatted(money(bill(room, month).total())))),
                 FeatureKind.RENT, RentConstants.TALK_STEP, "");
     }
 

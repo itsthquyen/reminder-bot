@@ -49,7 +49,10 @@ public class FollowUpServiceImpl implements FollowUpService {
     private final ReminderFollowUpResolver reminderFollowUpResolver;
     private final TopicFollowUpResolver topicFollowUpResolver;
 
-    public FollowUpServiceImpl(ConversationMemoryService conversationMemoryService, FinanceFocusService financeFocusService, PersonalItemConversationService organizer, ReminderDraftService plans, DebtFollowUpResolver debtFollowUpResolver, MoneyFollowUpResolver moneyFollowUpResolver, NoteFollowUpResolver noteFollowUpResolver, ReminderFollowUpResolver reminderFollowUpResolver, TopicFollowUpResolver topicFollowUpResolver) {
+    public FollowUpServiceImpl(ConversationMemoryService conversationMemoryService, FinanceFocusService financeFocusService,
+            PersonalItemConversationService organizer, ReminderDraftService plans, DebtFollowUpResolver debtFollowUpResolver,
+            MoneyFollowUpResolver moneyFollowUpResolver, NoteFollowUpResolver noteFollowUpResolver,
+            ReminderFollowUpResolver reminderFollowUpResolver, TopicFollowUpResolver topicFollowUpResolver) {
         this.debtFollowUpResolver = debtFollowUpResolver;
         this.moneyFollowUpResolver = moneyFollowUpResolver;
         this.noteFollowUpResolver = noteFollowUpResolver;
@@ -74,7 +77,9 @@ public class FollowUpServiceImpl implements FollowUpService {
             int cut = t.lastIndexOf(", ");
             if (cut > 0) {
                 String first = t.substring(0, cut);
-                if (FollowUpPatterns.REASON.matcher(ChatLanguage.fold(first)).matches() || FollowUpText.left(first, FollowUpText.TIME_FILL, FollowUpText.plain(t)).isEmpty()) t = t.substring(cut + 2).strip();
+                if (FollowUpPatterns.REASON.matcher(ChatLanguage.fold(first)).matches()
+                        || FollowUpText.left(first, FollowUpText.TIME_FILL, FollowUpText.plain(t)).isEmpty()) t = t.substring(cut + 2)
+                        .strip();
             }
             if (t.equals(before)) break;
         }
@@ -85,7 +90,9 @@ public class FollowUpServiceImpl implements FollowUpService {
     public static String onlyTime(String raw, LocalDate today) {
         String s = core(raw), n = TimeWords.normalize(s, today);
         var t = FollowUpText.timed(n);
-        return t != null && FollowUpText.left(t.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpMessages.VAO_LUC_GIO_NHAC_KHOANG), FollowUpText.plain(s)).isEmpty() ? t.phrase() : null;
+        return t != null && FollowUpText.left(t.rest(),
+                FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpMessages.VAO_LUC_GIO_NHAC_KHOANG),
+                FollowUpText.plain(s)).isEmpty() ? t.phrase() : null;
     }
 
     // ------------------------------------------------------------------ cửa vào
@@ -104,16 +111,21 @@ public class FollowUpServiceImpl implements FollowUpService {
         var about = FollowUpPatterns.LICH.matcher(raw);
         if (about.matches()) {
             String said = about.group(2);
-            return reminderFollowUpResolver.fired(user, account, new RecentItem(Long.valueOf(about.group(1)), recent.entry(), recent.note(), RecentKind.FIRED_REMINDER, recent.at()), core(said), ChatLanguage.fold(core(said)), ChatLanguage.fold(said), now, true);
+            return reminderFollowUpResolver.fired(user, account,
+                    new RecentItem(Long.valueOf(about.group(1)), recent.entry(), recent.note(), RecentKind.FIRED_REMINDER, recent.at()),
+                    core(said), ChatLanguage.fold(core(said)), ChatLanguage.fold(said), now, true);
         }
         PhraseStep step = moneyFollowUpResolver.draft(uid, account, s, g, f);
         if (step == null) step = book(uid, account, s, g, raw);
         if (step == null) step = moneyFollowUpResolver.pendingMoney(uid, account, g, f);
-        if (step == null && talking && financeFocusService.pendingAction(uid, account) == null) step = topicFollowUpResolver.topic(user, account, topic, s, g, now);
-        if (step == null && !talking && RecentKind.FIRED_REMINDER.equals(recent.last())) step = reminderFollowUpResolver.fired(user, account, recent, s, g, f, now, false);
+        if (step == null && talking && financeFocusService.pendingAction(uid, account) == null) step =
+                topicFollowUpResolver.topic(user, account, topic, s, g, now);
+        if (step == null && !talking && RecentKind.FIRED_REMINDER.equals(recent.last())) step =
+                reminderFollowUpResolver.fired(user, account, recent, s, g, f, now, false);
         if (step == null) step = reminderFollowUpResolver.reminder(ctx, account, recent, s, g, raw, now, talking);
         if (step == null && !question) step = debtFollowUpResolver.debt(uid, account, recent, s, g, now);
-        if (step == null && !FollowUpPatterns.APPLY_PATTERN.matcher(raw).matches()) step = moneyFollowUpResolver.money(uid, account, recent, s, g, raw, now.toLocalDate(), talking);
+        if (step == null && !FollowUpPatterns.APPLY_PATTERN.matcher(raw).matches()) step =
+                moneyFollowUpResolver.money(uid, account, recent, s, g, raw, now.toLocalDate(), talking);
         if (step == null) step = noteFollowUpResolver.note(user, account, recent, s, g, f);
         return step;
     }
@@ -129,11 +141,15 @@ public class FollowUpServiceImpl implements FollowUpService {
             var done = FollowUpPatterns.DA_VUA_MINH_LAM.matcher(g);
             if (done.matches()) {
                 String key = done.group(1) != null ? done.group(1) : done.group(2);
-                for (int i = 0; i < tasks.size(); i++) if (ChatLanguage.fold(tasks.get(i)).equals(key)) return PhraseStep.as(FollowUpCommands.VIEC_XONG.formatted((i + 1)));
+                for (int i = 0; i < tasks.size(); i++) if (ChatLanguage.fold(tasks.get(i))
+                        .equals(key)) return PhraseStep.as(FollowUpCommands.VIEC_XONG.formatted((i + 1)));
             }
             String whole = raw.strip(), wf = ChatLanguage.fold(whole);
             var add = FollowUpPatterns.QUEN_THEM_BO_SUNG.matcher(wf);
-            if (add.matches() && !FollowUpPatterns.GI_NAO_DAU_BAO.matcher(wf).matches() && add.group(1).split(" ").length <= ConversationLimits.MAX_ADDED_WORDS) return PhraseStep.as(FollowUpCommands.THEM_VIEC.formatted(whole.substring(add.start(1), add.end(1))));
+            if (add.matches() && !FollowUpPatterns.GI_NAO_DAU_BAO.matcher(wf).matches()
+                    && add.group(1).split(" ")
+                    .length <= ConversationLimits.MAX_ADDED_WORDS)
+                        return PhraseStep.as(FollowUpCommands.THEM_VIEC.formatted(whole.substring(add.start(1), add.end(1))));
         }
         if (open[0].equals(PersonalItemKind.HABIT)) {
             String title = ChatLanguage.fold(open[1]);

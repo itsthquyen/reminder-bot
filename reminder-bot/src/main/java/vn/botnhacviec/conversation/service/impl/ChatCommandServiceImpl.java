@@ -85,7 +85,8 @@ public class ChatCommandServiceImpl implements ChatCommandService {
             case ConversationWords.KHOA -> {
                 assistant.clearMemory(user.getId());
                 guard.lock(user.getId());
-                reply.send(ReplyBuilder.text(guard.protectedByPin(user.getId()) ? ChatCommandMessages.DA_KHOA_CAC_PHIEN_VA : ChatCommandMessages.BAN_CHUA_CO_PIN_XEM));
+                reply.send(ReplyBuilder.text(guard.protectedByPin(user.getId()) ? ChatCommandMessages.DA_KHOA_CAC_PHIEN_VA
+                        : ChatCommandMessages.BAN_CHUA_CO_PIN_XEM));
             }
             case ConversationWords.LIST, ConversationWords.DS, ConversationWords.DANHSACH -> reminderCommandService.listReminders(user, out, 0);
             case ConversationWords.XOA, ConversationWords.DEL, ConversationWords.DELETE -> reminderCommandService.delete(ctx, arg, reply);
@@ -94,14 +95,16 @@ public class ChatCommandServiceImpl implements ChatCommandService {
             case ConversationWords.TOMTAT -> briefingSettingService.digest(user, arg, reply);
             case ConversationWords.BANTIN -> {
                 briefingSettingService.briefing(user, arg, reply);
-                ChatInputParser.clock(arg.strip().split("\\s+")[0]).ifPresent(t -> conversationMemoryService.topic(ctx.account().getId(), TopicKind.BRIEFING, t.toString()));
+                ChatInputParser.clock(arg.strip().split("\\s+")[0])
+                        .ifPresent(t -> conversationMemoryService.topic(ctx.account().getId(), TopicKind.BRIEFING, t.toString()));
             }
             case ConversationWords.YENLANG -> briefingSettingService.quiet(user, arg, reply);
             case ConversationWords.CUATOI, ConversationWords.VIEC -> reply.send(TeamReplyBuilder.myTasks(team.openTasksOf(user.getId()), user.zone(),
                     reminderCommandService.today(user), time.now()));
             case ConversationWords.XONG, ConversationWords.DONE -> reminderCommandService.completeTask(ctx, arg, reply, msg);
             case ConversationWords.LIENKET, ConversationWords.LINK -> link(ctx, arg, reply);
-            case ConversationWords.DANGNHAP, ConversationWords.LOGIN, ConversationWords.WEB, ConversationWords.APP, ConversationWords.DASHBOARD -> reply.send(OutgoingMessage.login(webAuth.createLoginLink(user.getId())));
+            case ConversationWords.DANGNHAP, ConversationWords.LOGIN, ConversationWords.WEB, ConversationWords.APP,
+                    ConversationWords.DASHBOARD -> reply.send(OutgoingMessage.login(webAuth.createLoginLink(user.getId())));
             default -> noteCommand(ctx, cmd, arg, reply, out);
         }
     }

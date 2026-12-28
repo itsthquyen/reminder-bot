@@ -49,7 +49,8 @@ public final class PriceView {
     }
 
     public static String quote(Quote q, ZoneId zone) {
-        return PriceMessages.QUOTE.formatted(capital(q.item().label()), money(q.buy()), money(q.sell()), unit(q.item().kind()), q.source(), moment(q.at(), zone));
+        return PriceMessages.QUOTE.formatted(capital(q.item().label()), money(q.buy()), money(q.sell()), unit(q.item().kind()), q.source(),
+                moment(q.at(), zone));
     }
 
     public static String capital(String text) {

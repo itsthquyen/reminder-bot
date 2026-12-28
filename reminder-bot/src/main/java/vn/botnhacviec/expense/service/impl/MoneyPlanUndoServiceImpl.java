@@ -58,7 +58,8 @@ public class MoneyPlanUndoServiceImpl implements MoneyPlanUndoService {
         int removed=repository.deleteSpendingEntryByUserIdAndBillIdAndAmount(uid, id, plan.fee());
         if(removed!=(plan.fee()==0?0:1)) throw new IllegalStateException(MoneyPlanMessages.INCONSISTENT_SHARED_BILL);
         for(var u:rows) {
-            if(repository.updatePersonalDebtAmountClosedByUserIdAndIdAndRevision(u.before()==0?u.after():u.before(), u.before()==0, uid, u.debt(), u.version())!=1)
+            if(repository.updatePersonalDebtAmountClosedByUserIdAndIdAndRevision(u.before()==0?u.after():u.before(), u.before()==0, uid,
+                    u.debt(), u.version())!=1)
                 throw new IllegalStateException(MoneyPlanMessages.DEBT_CHANGED_DURING_REVERSAL);
             repository.insertDebtEvent(uid, u.debt(), id, u.after(), u.before(), plan.day(), now, u.event());
         }

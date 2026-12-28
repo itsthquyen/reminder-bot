@@ -66,7 +66,8 @@ public class ShownItemMemoryServiceImpl implements ShownItemMemoryService {
 
     @Override
     public Optional<Map.Entry<Long,String>> noteNamed(long uid,String name) {
-        var hits=notes.all(uid).stream().filter(n->!n.isPhoto() && n.content()!=null && ChatLanguage.fold(n.content()).matches("^"+Pattern.quote(name)+"(?: cua (?:minh|toi))? ?(?:la|:|=)? ?\\S+$")).toList();
+        var hits=notes.all(uid).stream().filter(n->!n.isPhoto() && n.content()!=null
+                && ChatLanguage.fold(n.content()).matches("^"+Pattern.quote(name)+"(?: cua (?:minh|toi))? ?(?:la|:|=)? ?\\S+$")).toList();
         return hits.size()==1?Optional.of(Map.entry(hits.getFirst().id(),hits.getFirst().content())):Optional.empty();
     }
 

@@ -58,15 +58,25 @@ public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
         String text = live ? shownItemMemoryService.noteText(turn.user.getId(), turn.recent.note()).orElse(null) : null;
         // Nội dung nhạy cảm và các lệnh sửa, xóa quen thuộc đã có bộ ghi chú lo, kèm kiểm tra phiên bản
         if (text != null && !ChatLanguage.sensitive(text) && !NoteFollowUpResolverPatterns.XOA_SUA_DOI_CHINH.matcher(turn.g).matches()) {
-            if (NoteFollowUpResolverPatterns.GI_XEM_DOC_GUI.matcher(turn.g).matches() && NoteFollowUpResolverPatterns.VUA_MOI_CAI_DO.matcher(turn.g).matches() && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, NoteFollowUpResolverMessages.GI_DAY_LUU_GHI_CHU), plain).isEmpty())
+            if (NoteFollowUpResolverPatterns.GI_XEM_DOC_GUI.matcher(turn.g).matches()
+                    && NoteFollowUpResolverPatterns.VUA_MOI_CAI_DO.matcher(turn.g).matches()
+                    && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                    NoteFollowUpResolverMessages.GI_DAY_LUU_GHI_CHU), plain).isEmpty())
                 return Decision.of(PhraseStep.say(NoteFollowUpResolverMessages.NOTE_TEXT.formatted(turn.recent.note(), text)));
             if (NoteFollowUpResolverPatterns.XOA_BO_HUY_GO.matcher(turn.g).matches() && FollowUpText.left(turn.s, FollowUpText.DROP, plain).isEmpty())
                 return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.XOA_DI));
             var add = NoteFollowUpResolverPatterns.VA_THEM_LA_VAO.matcher(turn.f);
-            if (add.matches() && !NoteFollowUpResolverPatterns.VAO_RA_GHI_CHU.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH.formatted(turn.recent.note(), text, turn.s.substring(Math.max(0, turn.s.length() - turn.f.length()) + add.start(1), Math.max(0, turn.s.length() - turn.f.length()) + add.end(1)))));
-            var value = FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, NoteFollowUpResolverMessages.ROI_GIO_BAY_THANH), plain);
-            if (value.size() == 1 && !turn.f.equals(ChatLanguage.fold(value.getFirst())) && !MoneyMention.has(turn.g) && NoteFollowUpResolverPatterns.NOTE_PATTERN.matcher(value.getFirst()).matches() && NoteFollowUpResolverPatterns.NOTE_PATTERN_2.matcher(ChatLanguage.fold(text)).matches())
-                return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH_2.formatted(turn.recent.note(), ItemEditText.replaceValue(text, original(turn.s, value.getFirst())))));
+            if (add.matches() && !NoteFollowUpResolverPatterns.VAO_RA_GHI_CHU.matcher(turn.f)
+                    .matches()) return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH.formatted(
+                            turn.recent.note(), text, turn.s.substring(Math.max(0, turn.s.length() - turn.f.length()) + add.start(1),
+                            Math.max(0, turn.s.length() - turn.f.length()) + add.end(1)))));
+            var value = FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE,
+                    NoteFollowUpResolverMessages.ROI_GIO_BAY_THANH), plain);
+            if (value.size() == 1 && !turn.f.equals(ChatLanguage.fold(value.getFirst())) && !MoneyMention.has(turn.g)
+                    && NoteFollowUpResolverPatterns.NOTE_PATTERN.matcher(value.getFirst()).matches()
+                    && NoteFollowUpResolverPatterns.NOTE_PATTERN_2.matcher(ChatLanguage.fold(text)).matches())
+                return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH_2.formatted(turn.recent.note(),
+                        ItemEditText.replaceValue(text, original(turn.s, value.getFirst())))));
         }
         return Decision.next();
     }
@@ -77,7 +87,8 @@ public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
         var named = NoteFollowUpResolverPatterns.SUA_DOI_CAP_NHAT.matcher(turn.g);
         if (named.matches() && !MoneyMention.has(turn.g) && NoteFollowUpResolverPatterns.SUA_DOI_CAP_NHAT_2.matcher(turn.g).matches()) {
             var hit = shownItemMemoryService.noteNamed(turn.user.getId(), named.group(1).strip());
-            if (hit.isPresent()) return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH_2.formatted(hit.get().getKey(), ItemEditText.replaceValue(hit.get().getValue(), turn.s.substring(named.start(2), named.end(2))))));
+            if (hit.isPresent()) return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH_2.formatted(hit.get()
+                    .getKey(), ItemEditText.replaceValue(hit.get().getValue(), turn.s.substring(named.start(2), named.end(2))))));
         }
         return Decision.of(null);
     }

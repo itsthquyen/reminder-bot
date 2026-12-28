@@ -108,13 +108,15 @@ public class BillPartServiceImpl implements BillPartService {
         Long trip=trips.isEmpty()?null:trips.getFirst();
         long scope=trip==null?0:trip;
         if(!turn.confirm) {
-            var out=new StringBuilder(ExpenseEntryEditMessages.MOT_HOA_DON.formatted(money(turn.amount), (trip==null?ExpenseEntryEditMessages.CA_NHAN:ExpenseEntryEditMessages.CHUYEN.formatted(trip))));
+            var out=new StringBuilder(ExpenseEntryEditMessages.MOT_HOA_DON.formatted(money(turn.amount),
+                    (trip==null?ExpenseEntryEditMessages.CA_NHAN:ExpenseEntryEditMessages.CHUYEN.formatted(trip))));
             for(var part:turn.items) out.append("\n").append(part.label()).append(" · ").append(money(part.amount()));
             if(out.length()>ExpenseLimits.MAX_REPLY) return Decision.of(ExpenseEntryEditMessages.DANH_SACH_QUA_DAI_CHUA);
             turn.s.ask(ExpenseCodes.COMBINED,scope,turn.date.toEpochDay(),turn.amount,turn.text,turn.now);
             return Decision.of(ExpenseEntryEditMessages.CHUA_GHI_NHAN_DONG_HOAC.formatted(out));
         }
-        if(scope!=turn.pending.target() || turn.date.toEpochDay()!=turn.pending.revision()) return Decision.of(ExpenseEntryEditMessages.NGAY_HOAC_CHUYEN_DA_DOI);
+        if(scope!=turn.pending.target()
+                || turn.date.toEpochDay()!=turn.pending.revision()) return Decision.of(ExpenseEntryEditMessages.NGAY_HOAC_CHUYEN_DA_DOI);
         repository.insertSpendingEntry(turn.uid, trip, turn.date, turn.amount, crypto.encryptText(ExpenseEntryEditMessages.HOA_DON_NHIEU_PHAN), turn.s.wallet);
         long id=repository.findSpendingEntryByUserId(turn.uid);
         editable.saveParts(turn.uid,id,turn.items);
@@ -163,7 +165,8 @@ public class BillPartServiceImpl implements BillPartService {
         turn.f=ChatLanguage.fold(turn.text);
         turn.choose=turn.p!=null && turn.p.action().equals(ExpenseCodes.PART) && ExpenseEntryEditPatterns.GIU_TONG_DOI.matcher(turn.f).matches();
         turn.commit=turn.p!=null && turn.p.action().startsWith("PART_") && ExpenseEntryEditPatterns.DONG_XAC_NHAN.matcher(turn.f).matches();
-        if(!turn.choose && !turn.commit && (!ExpenseEntryEditPatterns.SUA_THANH.matcher(turn.f).matches() || turn.s.entry==0 || turn.f.contains("?"))) return Decision.of(null);
+        if(!turn.choose && !turn.commit && (!ExpenseEntryEditPatterns.SUA_THANH.matcher(turn.f).matches() || turn.s.entry==0
+                || turn.f.contains("?"))) return Decision.of(null);
         turn.id=turn.choose||turn.commit?turn.p.target():turn.s.entry;
         turn.version=turn.choose||turn.commit?turn.p.revision():turn.s.revision;
         turn.original=parts.partsOf(turn.uid).getOrDefault(turn.id,List.of());
@@ -189,7 +192,8 @@ public class BillPartServiceImpl implements BillPartService {
         turn.revised=turn.total-turn.target.amount()+turn.value;
         if(!turn.choose && !turn.commit) {
             turn.s.ask(ExpenseCodes.PART,turn.id,turn.version,turn.value,turn.command,turn.now);
-            return Decision.of(ExpenseEntryEditMessages.DOI_THANH_NHAN_GIU_TONG.formatted(turn.target.label(), money(turn.value), money(turn.total), money(turn.revised)));
+            return Decision.of(ExpenseEntryEditMessages.DOI_THANH_NHAN_GIU_TONG.formatted(turn.target.label(), money(turn.value),
+                    money(turn.total), money(turn.revised)));
         }
         return Decision.next();
     }
@@ -210,7 +214,8 @@ public class BillPartServiceImpl implements BillPartService {
             turn.s.ask(keep?ExpenseCodes.PART_KEEP:ExpenseCodes.PART_TOTAL,turn.id,turn.version,turn.value,turn.command,turn.now);
             return Decision.of(ExpenseEntryEditMessages.XAC_NHAN_SUA_THANH_TONG.formatted(turn.target.label(), money(turn.value), money(next), money(left)));
         }
-        if(repository.updateSpendingEntryAmountByUserIdAndIdAndRevision(next, turn.uid, turn.id, turn.version)!=1) return Decision.of(ExpenseEntryEditPatterns.STALE);
+        if(repository.updateSpendingEntryAmountByUserIdAndIdAndRevision(next, turn.uid, turn.id,
+                turn.version)!=1) return Decision.of(ExpenseEntryEditPatterns.STALE);
         editable.saveParts(turn.uid,turn.id,updated);
         turn.s.entry(turn.id,turn.version+1);
         return Decision.of(ExpenseEntryEditMessages.DA_SUA_HOA_DON_TONG.formatted(turn.id, money(next)));

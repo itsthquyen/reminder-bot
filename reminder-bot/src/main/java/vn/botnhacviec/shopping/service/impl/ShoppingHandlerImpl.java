@@ -107,7 +107,8 @@ public class ShoppingHandlerImpl implements FeatureHandler {
         if (CLEAR.matcher(said).matches()) return Optional.of(askClear(message, list));
         if (CLEAR_DONE.matcher(said).matches()) {
             var done = list.items().stream().filter(i -> !i.open()).map(ShoppingItem::id).toList();
-            return Optional.of(FeatureResult.of(ShoppingCodes.SHOPPING_CLEAR).with(ResultFields.STATUS, "done").say(ShoppingView.message(lists.remove(list, done), null)));
+            return Optional.of(FeatureResult.of(ShoppingCodes.SHOPPING_CLEAR).with(ResultFields.STATUS, "done")
+                    .say(ShoppingView.message(lists.remove(list, done), null)));
         }
         if (SAVE_TEMPLATE.matcher(said).matches()) {
             lists.saveTemplate(list);
@@ -145,7 +146,8 @@ public class ShoppingHandlerImpl implements FeatureHandler {
 
     private FeatureResult askClear(FeatureMessage message, ShoppingList list) {
         contexts.open(message.accountId(), kind(), CONFIRM_CLEAR, "");
-        return FeatureResult.ask(ShoppingMessages.CONFIRM_CLEAR.formatted(list.items().size(), list.title())).with(ResultFields.ACTION, ShoppingCodes.SHOPPING_CLEAR);
+        return FeatureResult.ask(ShoppingMessages.CONFIRM_CLEAR.formatted(list.items().size(), list.title()))
+                .with(ResultFields.ACTION, ShoppingCodes.SHOPPING_CLEAR);
     }
 
     private FeatureResult create(FeatureMessage message, String title) {
@@ -254,7 +256,8 @@ public class ShoppingHandlerImpl implements FeatureHandler {
         if (known.isPresent()) return Optional.of(setQuantity(message, list, known.get(), amount));
         var added = lists.add(message.userId(), null, List.of(mention));
         var item = added.items().getLast();
-        return Optional.of(setQuantity(message, added, item, amount).as(ShoppingCodes.SHOPPING_ADD).say(ShoppingView.message(lists.current(message.userId(), null).orElse(added), null)));
+        return Optional.of(setQuantity(message, added, item, amount).as(ShoppingCodes.SHOPPING_ADD)
+                .say(ShoppingView.message(lists.current(message.userId(), null).orElse(added), null)));
     }
 
     private FeatureResult setQuantity(FeatureMessage message, ShoppingList list, ShoppingItem item, String amount) {
@@ -285,7 +288,8 @@ public class ShoppingHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> noted(FeatureMessage message, ShoppingList list) {
         var expensive = TOO_EXPENSIVE.matcher(message.folded());
         if (expensive.matches()) return ItemWords.find(list.items(), ShoppingItem::title, message.original(expensive, 1))
-                .map(i -> FeatureResult.of(ShoppingCodes.SHOPPING_KEEP).with(ResultFields.ITEM, i.title()).say(ShoppingView.message(list, ShoppingMessages.KEPT.formatted(i.title()))));
+                .map(i -> FeatureResult.of(ShoppingCodes.SHOPPING_KEEP).with(ResultFields.ITEM, i.title())
+                        .say(ShoppingView.message(list, ShoppingMessages.KEPT.formatted(i.title()))));
         var gone = OUT_OF_STOCK.matcher(message.folded());
         if (gone.matches()) return ItemWords.find(list.items(), ShoppingItem::title, message.original(gone, 1))
                 .map(i -> note(list, i, ShoppingMessages.OUT_OF_STOCK, ShoppingCodes.SHOPPING_NOTE));
@@ -320,7 +324,8 @@ public class ShoppingHandlerImpl implements FeatureHandler {
         var remove = ANY_LIST_REMOVE.matcher(said);
         if (!remove.matches()) return Optional.empty();
         var items = named(list, message.original(remove, 1));
-        return Optional.of(items.isEmpty() ? FeatureResult.ask(ShoppingMessages.NOT_IN_LIST.formatted(message.original(remove, 1), ShoppingView.text(list, null)))
+        return Optional.of(items.isEmpty() ? FeatureResult.ask(ShoppingMessages.NOT_IN_LIST.formatted(message.original(remove, 1),
+                ShoppingView.text(list, null)))
                 : remove(message, list, items));
     }
 

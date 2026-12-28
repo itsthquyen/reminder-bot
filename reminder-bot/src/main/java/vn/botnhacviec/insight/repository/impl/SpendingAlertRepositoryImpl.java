@@ -19,7 +19,8 @@ public class SpendingAlertRepositoryImpl implements SpendingAlertRepository {
     private static final String UPDATE_SHOWN = "update budget_alert_state set shown_percent=?,shown_at=?" + KEY;
     private static final String UNMUTE = "update budget_alert_state set muted=false where user_id=? and month_start=?";
     private static final String INSERT_STATE = "insert into budget_alert_state(user_id,month_start,category,muted,shown_percent,shown_at) values(?,?,?,?,?,?)";
-    private static final String FIND_LAST_WARNED = "select category from budget_alert_state where user_id=? and month_start=? and shown_at>=? order by shown_at desc, category desc";
+    private static final String FIND_LAST_WARNED =
+            "select category from budget_alert_state where user_id=? and month_start=? and shown_at>=? order by shown_at desc, category desc";
     private static final String FIND_UNUSUAL = "select category from unusual_alert_log where user_id=? and month_start=?";
     private static final String UPDATE_UNUSUAL = "update unusual_alert_log set muted=?" + KEY;
     private static final String INSERT_UNUSUAL = "insert into unusual_alert_log(user_id,month_start,category,muted) values(?,?,?,?)";

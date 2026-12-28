@@ -64,7 +64,8 @@ public class ReminderTimeEditServiceImpl implements ReminderTimeEditService {
         // “Đổi lại thành ấy 16h đi”: chữ thừa không phải tên việc mới, và chỉ nêu giờ thì giữ nguyên ngày
         boolean nameless = parsed.content() != null && TalkWords.namesNoTask(parsed.content());
         var said = nameless ? FollowUpText.timed(input) : null;
-        if (ItemEditPatterns.CLOCK.matcher(ChatLanguage.fold(input)).matches() || said != null && said.clock() && !said.date()) event = old.with(event.toLocalTime());
+        if (ItemEditPatterns.CLOCK.matcher(ChatLanguage.fold(input)).matches() || said != null && said.clock() && !said.date()) event =
+                old.with(event.toLocalTime());
         else if (parsed.timeDefaulted()) event = event.with(old.toLocalTime());
         if (!event.isAfter(now) && !target.get().isRecurring()) return Optional.of(ReplyBuilder.past());
         var update = new ParseResult(event, parsed.recurrence(), parsed.remindBefore(), nameless ? target.get().getContent() : parsed.content(), false, null);
@@ -72,6 +73,8 @@ public class ReminderTimeEditServiceImpl implements ReminderTimeEditService {
         if (changed.isEmpty()) return ItemEditText.say(ItemEditMessages.LICH_DA_THAY_DOI_HOAC);
         shownItemMemoryService.reminder(account, id);
         var r = changed.get();
-        return Optional.of(ItemActions.reminder(ItemEditMessages.DA_SUA_LICH.formatted(r.getContent(), VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), now.toLocalDate()), plans.conflict(user,LocalDateTime.ofInstant(r.getEventAt(), user.zone()),id)), id));
+        return Optional.of(ItemActions.reminder(ItemEditMessages.DA_SUA_LICH.formatted(r.getContent(),
+                VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), now.toLocalDate()),
+                plans.conflict(user,LocalDateTime.ofInstant(r.getEventAt(), user.zone()),id)), id));
     }
 }

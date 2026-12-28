@@ -64,7 +64,10 @@ public final class FinanceContextServiceImpl implements FinanceContextService {
     @Override
     public void record(long uid,long account,String id,OutgoingMessage response,Long nativeId,FinanceContext state) {
         if(id!=null && !id.isBlank())
-            repository.insertFinanceReceipt(account, uid, id, crypto.encryptText(json.writeValueAsString(response)), now()+TalkTimeouts.REPLAY_SECONDS, response.buttons().isEmpty() && FinanceContextPatterns.DA_GHI_TRA_CAP.matcher(response.text()).matches()?now()+90:null, nativeId, state.entry!=0 && state.pending==null?state.entry:null, state.revision);
+            repository.insertFinanceReceipt(account, uid, id, crypto.encryptText(json.writeValueAsString(response)),
+                    now()+TalkTimeouts.REPLAY_SECONDS, response.buttons().isEmpty()
+                    && FinanceContextPatterns.DA_GHI_TRA_CAP.matcher(response.text()).matches()?now()+90:null, nativeId, state.entry!=0
+                    && state.pending==null?state.entry:null, state.revision);
     }
 
     @Override

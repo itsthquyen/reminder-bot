@@ -18,7 +18,8 @@ public interface FinanceContextRepository {
 
     List<EntryReference> findFinanceReceiptByAccountIdAndUserIdAndNativeId(long account, long uid, long nativeId, long expiresAt);
 
-    int insertFinanceReceipt(long account, long uid, String id, String resultEnc, long expiresAt, Long nextAttempt, Long nativeId, Long entryId, long entryRevision);
+    int insertFinanceReceipt(long account, long uid, String id, String resultEnc, long expiresAt, Long nextAttempt, Long nativeId,
+            Long entryId, long entryRevision);
 
     int updateFinanceReceiptNextAttemptByAccountIdAndSourceId(long account, String source);
 

@@ -44,7 +44,8 @@ public class SpokenTurnServiceImpl implements SpokenTurnService {
     private final PlannerAnswerService answers;
     private final PlannerChoiceService choices;
 
-    public SpokenTurnServiceImpl(SpokenCommandService model,PlannerBoardRepository store,TimeProvider clock,PlannerAnswerService answers,PlannerChoiceService choices) {
+    public SpokenTurnServiceImpl(SpokenCommandService model,PlannerBoardRepository store,TimeProvider clock,PlannerAnswerService answers,
+            PlannerChoiceService choices) {
         this.model=model;
         this.store=store;
         this.clock=clock;
@@ -99,14 +100,16 @@ public class SpokenTurnServiceImpl implements SpokenTurnService {
 
     private SpokenRequest followAppointment(SpokenMemory previous,String text) {
         var fields=new HashMap<>(previous.fields());
-        String before=PlannerFeature.APPOINTMENT+Commands.SEPARATOR+fields.get(DAY)+" "+fields.get(TIME)+Commands.SEPARATOR+fields.get(LENGTH)+Commands.SEPARATOR+fields.get(TITLE);
+        String before=PlannerFeature.APPOINTMENT+Commands.SEPARATOR+fields.get(DAY)+" "+fields.get(TIME)+Commands.SEPARATOR+fields.get(
+                LENGTH)+Commands.SEPARATOR+fields.get(TITLE);
         var changed=CommandReader.follow(before,fold(text));
         if(changed==null) return null;
         String[] parts=changed.split(Commands.SPLIT);
         fields.put(TIME,parts[1].substring(fields.get(DAY).length()+1));
         fields.put(LENGTH,parts[2]);
         if(parts.length>BUFFER) fields.put(BUFFER,parts[BUFFER]);
-        return new SpokenRequest(PlannerActions.find(fields.containsKey(BUFFER)?PlannerActions.APPOINTMENT_WITH_BUFFER:PlannerActions.NEW_APPOINTMENT).orElseThrow(),fields,previous.scope(),null);
+        return new SpokenRequest(PlannerActions.find(fields.containsKey(
+                BUFFER)?PlannerActions.APPOINTMENT_WITH_BUFFER:PlannerActions.NEW_APPOINTMENT).orElseThrow(),fields,previous.scope(),null);
     }
 
     @Override

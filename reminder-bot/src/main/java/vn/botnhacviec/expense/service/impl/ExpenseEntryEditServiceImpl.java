@@ -38,7 +38,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
     private final EditableEntryService editable;
     private final BillPartService billParts;
 
-    public ExpenseEntryEditServiceImpl(ExpenseEntryEditRepository repository,CryptoService crypto, EntryPartRepository parts, EditableEntryService editable, BillPartService billParts) {
+    public ExpenseEntryEditServiceImpl(ExpenseEntryEditRepository repository,CryptoService crypto, EntryPartRepository parts,
+            EditableEntryService editable, BillPartService billParts) {
         this.billParts = billParts;
         this.editable = editable;
         this.repository = repository;
@@ -86,7 +87,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
 
     /** Khoản nào, còn sửa được không. */
     private Decision<String> readTarget(MetadataEdit turn) {
-        turn.commit=turn.p!=null && turn.p.action().equals(ExpenseCodes.META) && ExpenseEntryEditPatterns.DONG_XAC_NHAN_OK.matcher(ChatLanguage.fold(turn.raw)).matches();
+        turn.commit=turn.p!=null && turn.p.action().equals(ExpenseCodes.META)
+                && ExpenseEntryEditPatterns.DONG_XAC_NHAN_OK.matcher(ChatLanguage.fold(turn.raw)).matches();
         turn.text=turn.commit?turn.p.text():turn.raw.strip();
         String f=ChatLanguage.fold(turn.text);
         turn.command=ExpenseEntryEditPatterns.CHUYEN_GAN_DOI_SUA.matcher(f);
@@ -117,13 +119,15 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
                 turn.description=ExpenseEntryEditMessages.SO_CA_NHAN;
             } else {
                 turn.tripName=turn.text.substring(turn.command.start(1)+7).strip();
-                if(turn.tripName.isBlank() || turn.tripName.length()>ExpenseLimits.MAX_TRIP_NAME || turn.tripName.startsWith("#")) return Decision.of(ExpenseEntryEditMessages.HAY_GHI_TEN_CHUYEN_CU);
+                if(turn.tripName.isBlank() || turn.tripName.length()>ExpenseLimits.MAX_TRIP_NAME
+                        || turn.tripName.startsWith("#")) return Decision.of(ExpenseEntryEditMessages.HAY_GHI_TEN_CHUYEN_CU);
                 String key=ChatLanguage.fold(turn.tripName);
                 var trips=repository.findSpendingTripByUserId(turn.uid)
                         .stream().filter(t->ChatLanguage.fold(t.getValue()).equals(key)).toList();
                 if(trips.size()>1) return Decision.of(ExpenseEntryEditMessages.CO_NHIEU_CHUYEN_TRUNG_TEN);
                 turn.expected=trips.isEmpty()?-1:trips.getFirst().getKey();
-                turn.description=ExpenseEntryEditMessages.GIU_NGUYEN_CHUYEN_DANG_MO.formatted((turn.expected<0?ExpenseEntryEditMessages.CHUYEN_MOI:ExpenseEntryEditMessages.CHUYEN_2)+turn.tripName);
+                turn.description=ExpenseEntryEditMessages.GIU_NGUYEN_CHUYEN_DANG_MO.formatted(
+                        (turn.expected<0?ExpenseEntryEditMessages.CHUYEN_MOI:ExpenseEntryEditMessages.CHUYEN_2)+turn.tripName);
             }
         } else {
             var category=ExpenseCategory.GROUPS.stream()
@@ -146,7 +150,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         if(turn.description.startsWith(ExpenseEntryEditMessages.NGAY_2)) {
             repository.updateSpendingEntrySpentOnByUserIdAndId(LocalDate.ofEpochDay(turn.expected), turn.uid, turn.id);
         } else if(turn.description.startsWith(ExpenseEntryEditMessages.DANH_MUC_2)) {
-            repository.updateSpendingEntryCategoryOverrideByUserIdAndId(turn.description.substring(ExpenseEntryEditMessages.DANH_MUC_2.length()), turn.uid, turn.id);
+            repository.updateSpendingEntryCategoryOverrideByUserIdAndId(
+                    turn.description.substring(ExpenseEntryEditMessages.DANH_MUC_2.length()), turn.uid, turn.id);
         } else {
             if(turn.expected<0) {
                 repository.insertSpendingTrip(turn.uid, crypto.encryptText(turn.tripName));
@@ -201,7 +206,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
                 ExpenseEntryEditPatterns.CON_LAI_LA_VE.matcher(shortForm).matches()) {
             boolean remaining=parts.partsOf(turn.uid).getOrDefault(turn.s.entry,List.of()).stream().anyMatch(EntryPart::remainder);
             if(remaining) {
-                if(shortForm.startsWith(ExpenseWords.CON_LAI_)) turn.text=ExpenseEntryEditMessages.CON_LAI_LA.formatted(turn.text.substring("con lai ".length()));
+                if(shortForm.startsWith(ExpenseWords.CON_LAI_)) turn.text=ExpenseEntryEditMessages.CON_LAI_LA.formatted(
+                        turn.text.substring("con lai ".length()));
                 else turn.text=ExpenseEntryEditMessages.TRONG_DO.formatted(turn.text);
             }
         }
@@ -224,7 +230,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         }
         turn.split=turn.f.startsWith(ExpenseWords.TRONG_DO_) || turn.f.startsWith(ExpenseWords.BAO_GOM_) || turn.f.startsWith(ExpenseWords.CON_LAI_LA_);
         turn.refund=ExpenseEntryEditPatterns.TOI_SHOP_DUOC_VUA.matcher(turn.f).matches() && MoneyIntent.money(turn.f);
-        if ((ExpenseCategory.repair(turn.f) || ExpenseEntryEditPatterns.SUA.matcher(turn.text).matches()) && !turn.f.contains(ExpenseWords.THANH_)) return Decision.of(null);
+        if ((ExpenseCategory.repair(turn.f) || ExpenseEntryEditPatterns.SUA.matcher(turn.text).matches())
+                && !turn.f.contains(ExpenseWords.THANH_)) return Decision.of(null);
         turn.edit=ExpenseEntryEditPatterns.NHAM_SUA_DOI_CONG.matcher(turn.f).matches()
                 || ExpenseEntryEditPatterns.CO_THOI.matcher(turn.f).matches();
         return Decision.next();
@@ -232,7 +239,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
 
     /** Không phải câu sửa thì nhường. */
     private Decision<String> notAnEdit(EntryEdit turn) {
-        if(!turn.split && !turn.refund && !turn.edit || turn.f.contains("#") || ExpenseEntryEditPatterns.SUA_DOI_KHOAN_THU.matcher(turn.f).matches()) return Decision.of(null);
+        if(!turn.split && !turn.refund && !turn.edit || turn.f.contains("#")
+                || ExpenseEntryEditPatterns.SUA_DOI_KHOAN_THU.matcher(turn.f).matches()) return Decision.of(null);
         if(turn.f.contains("?") || ExpenseEntryEditPatterns.KHONG_CHUA_NEU_MAI.matcher(turn.f).matches())
             return Decision.of(ExpenseEntryEditMessages.CHUA_THAY_DOI_GIAO_DICH);
         turn.id=turn.confirmed?turn.p.target():turn.s.entry;
@@ -250,9 +258,11 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             String head=turn.f.substring(0,m.start()).strip();
             String tail=turn.f.substring(m.end()).strip();
             if(m.find() || turn.value<=0 || turn.value>MoneyLimits.MAX_AMOUNT) return Decision.of(ExpenseEntryEditMessages.CHI_GUI_MOT_SO_TIEN);
-            String name=turn.refund?ExpenseEntryEditPatterns.TIEN.matcher((ExpenseEntryEditPatterns.TOI_SHOP_DUOC_VUA_2.matcher(head).replaceFirst("")+" "+tail).strip()).replaceFirst(""):
+            String name=turn.refund?ExpenseEntryEditPatterns.TIEN.matcher((ExpenseEntryEditPatterns.TOI_SHOP_DUOC_VUA_2.matcher(head)
+                    .replaceFirst("")+" "+tail).strip()).replaceFirst(""):
                     ExpenseEntryEditPatterns.EDIT.matcher(head+" ").replaceFirst("$1").strip();
-            if(!turn.refund && !ExpenseEntryEditPatterns.THOI_CO_VAO_HOA.matcher(tail).matches()) return Decision.of(ExpenseEntryEditMessages.BAN_MUON_SUA_KHOAN_NAO);
+            if(!turn.refund && !ExpenseEntryEditPatterns.THOI_CO_VAO_HOA.matcher(tail)
+                    .matches()) return Decision.of(ExpenseEntryEditMessages.BAN_MUON_SUA_KHOAN_NAO);
             if(ExpenseEntryEditPatterns.LAI_THANH_KHOAN_NAY.matcher(name).matches()) name="";
             if(!turn.confirmed && ExpenseEntryEditPatterns.KHOAN_THU_NHAT_HAI.matcher(name).matches()) {
                 String n=name.substring(10);
@@ -291,7 +301,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             var old=parts.partsOf(turn.uid).getOrDefault(turn.id,List.of());
             if(turn.f.startsWith(ExpenseWords.CON_LAI_LA_)) {
                 String name=turn.text.substring(11).strip();
-                if(name.isBlank() || name.length()>ExpenseLimits.MAX_TRIP_NAME || MoneyIntent.money(turn.f)) return Decision.of(ExpenseEntryEditMessages.CHI_GUI_TEN_CHO_PHAN);
+                if(name.isBlank() || name.length()>ExpenseLimits.MAX_TRIP_NAME
+                        || MoneyIntent.money(turn.f)) return Decision.of(ExpenseEntryEditMessages.CHI_GUI_TEN_CHO_PHAN);
                 if(old.stream().noneMatch(EntryPart::remainder)) return Decision.of(ExpenseEntryEditMessages.KHOAN_NAY_KHONG_CO_PHAN);
                 for(EntryPart part:old) turn.allocation.add(part.remainder()?new EntryPart(name,part.amount(),false):part);
             } else {
@@ -315,8 +326,10 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         } else if(turn.refund) {
             if(parts.partsOf(turn.uid).containsKey(turn.id)) return Decision.of(ExpenseEntryEditMessages.KHOAN_NAY_DA_TACH_CHUA);
             long returned=repository.sumSpendingEntryByUserIdAndRefundOf(turn.uid, turn.id);
-            if(turn.value>turn.item.amount()-returned) return Decision.of(ExpenseEntryEditMessages.TIEN_HOAN_VUOT_GIA_TRI.formatted(money(turn.item.amount()-returned)));
-            turn.message=ExpenseEntryEditMessages.HOAN_CHO_CHI_RONG_CON.formatted(money(turn.value), turn.id, turn.item.label(), money(turn.item.amount()-returned-turn.value));
+            if(turn.value>turn.item.amount()-returned)
+                return Decision.of(ExpenseEntryEditMessages.TIEN_HOAN_VUOT_GIA_TRI.formatted(money(turn.item.amount()-returned)));
+            turn.message=ExpenseEntryEditMessages.HOAN_CHO_CHI_RONG_CON.formatted(money(turn.value), turn.id, turn.item.label(),
+                    money(turn.item.amount()-returned-turn.value));
         } else {
             if(linked(turn.uid,turn.id)) return Decision.of(ExpenseEntryEditMessages.KHONG_THE_SUA_TRUC_TIEP);
             if(turn.f.startsWith(ExpenseWords.CONG_)) turn.value+=turn.item.amount();
@@ -333,7 +346,8 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             return Decision.of(ExpenseEntryEditMessages.CHUA_GHI_NHAN_DONG_HOAC.formatted(turn.message));
         }
         if(turn.value!=turn.p.amount()) return Decision.of(ExpenseEntryEditPatterns.STALE);
-        if(repository.updateSpendingEntryRevisionAmountByUserIdAndIdAndRevision(turn.split||turn.refund?turn.item.amount():turn.value, turn.uid, turn.id, turn.version)!=1) return Decision.of(ExpenseEntryEditPatterns.STALE);
+        if(repository.updateSpendingEntryRevisionAmountByUserIdAndIdAndRevision(turn.split||turn.refund?turn.item.amount():turn.value,
+                turn.uid, turn.id, turn.version)!=1) return Decision.of(ExpenseEntryEditPatterns.STALE);
         if(turn.split) {
             editable.saveParts(turn.uid,turn.id,turn.allocation);
         } else if(turn.refund) {

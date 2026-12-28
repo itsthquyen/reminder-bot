@@ -85,7 +85,8 @@ public class BriefingSettingServiceImpl implements BriefingSettingService {
             return;
         }
         users.updateQuiet(user.getId(), from.get(), to.get());
-        reply.send(ReplyBuilder.text(BriefingSettingMessages.TU_DEN_MINH_SE_KHONG.formatted(VnFormat.time(from.get()), VnFormat.time(to.get()), VnFormat.time(to.get()))));
+        reply.send(ReplyBuilder.text(BriefingSettingMessages.TU_DEN_MINH_SE_KHONG.formatted(VnFormat.time(from.get()),
+                VnFormat.time(to.get()), VnFormat.time(to.get()))));
     }
 
     private static boolean isOff(String arg) {

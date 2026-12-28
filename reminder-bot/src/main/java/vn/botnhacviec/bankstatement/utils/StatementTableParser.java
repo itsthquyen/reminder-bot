@@ -35,7 +35,8 @@ public final class StatementTableParser {
         for (int i = 0; i < Math.min(rows.size(), StatementConstants.HEADER_WITHIN); i++) {
             var layout = layout(rows.get(i));
             if (layout.usable()) return new StatementTable(lines(rows.subList(i + 1, rows.size()), layout), true, rows.get(i));
-            if (layout.date() >= 0 && rows.get(i).stream().filter(c -> !c.isBlank()).count() > 2) titles = rows.get(i).stream().filter(c -> !c.isBlank()).toList();
+            if (layout.date() >= 0 && rows.get(i).stream().filter(c -> !c.isBlank()).count() > 2) titles = rows.get(i).stream()
+                    .filter(c -> !c.isBlank()).toList();
         }
         if (chosen != null) {
             var lines = lines(rows, chosen);
@@ -45,7 +46,8 @@ public final class StatementTableParser {
     }
 
     private static ColumnLayout layout(List<String> row) {
-        return new ColumnLayout(find(row, StatementColumn.DATE), find(row, StatementColumn.CONTENT), find(row, StatementColumn.OUT), find(row, StatementColumn.IN), find(row, StatementColumn.AMOUNT));
+        return new ColumnLayout(find(row, StatementColumn.DATE), find(row, StatementColumn.CONTENT), find(row, StatementColumn.OUT),
+                find(row, StatementColumn.IN), find(row, StatementColumn.AMOUNT));
     }
 
     /** Cột đầu tiên có tiêu đề hợp; tiêu đề dài như cả câu thì không phải tiêu đề. */
@@ -73,7 +75,9 @@ public final class StatementTableParser {
             if (out == 0 && in == 0) continue;
             String content = cell(row, layout.content()).replaceAll("\\s+", " ").strip();
             long value = Math.abs(out != 0 ? out : in);
-            if (value <= StatementConstants.MAX_AMOUNT) lines.add(new StatementLine(day, value, out != 0, content.length() > StatementConstants.MAX_DESCRIPTION ? content.substring(0, StatementConstants.MAX_DESCRIPTION) : content));
+            if (value <= StatementConstants.MAX_AMOUNT) lines.add(new StatementLine(day, value, out != 0,
+                    content.length() > StatementConstants.MAX_DESCRIPTION ? content.substring(0, StatementConstants.MAX_DESCRIPTION)
+                    : content));
         }
         return lines;
     }

@@ -26,7 +26,8 @@ public final class SpacedRepetitionCalculator {
     public static CardState next(CardState now, ReviewGrade grade, LocalDate today) {
         if (grade == ReviewGrade.AGAIN) return new CardState(today, 0, Math.max(MIN_EASE, now.easePercent() - FORGET_PENALTY), 0, now.lapses() + 1);
         double ease = now.easePercent() / 100.0;
-        int base = now.repetitions() == 0 ? FIRST_INTERVAL : now.repetitions() == 1 ? SECOND_INTERVAL : (int) Math.round(Math.max(1, now.intervalDays()) * ease);
+        int base = now.repetitions() == 0 ? FIRST_INTERVAL : now.repetitions() == 1 ? SECOND_INTERVAL
+                : (int) Math.round(Math.max(1, now.intervalDays()) * ease);
         int days = switch (grade) {
             case HARD -> Math.max(FIRST_INTERVAL, (int) Math.round(now.intervalDays() * HARD_FACTOR));
             case EASY -> now.repetitions() == 0 ? EASY_FIRST_INTERVAL : (int) Math.round(base * EASY_FACTOR);

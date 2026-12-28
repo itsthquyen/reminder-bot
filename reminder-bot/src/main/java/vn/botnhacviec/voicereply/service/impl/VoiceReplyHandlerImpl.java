@@ -43,7 +43,8 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
     private final FeatureContextService contexts;
     private final WhenReader when;
 
-    public VoiceReplyHandlerImpl(VoiceReplyService voice, ShoppingListService shopping, ReminderService reminders, FeatureContextService contexts, WhenReader when) {
+    public VoiceReplyHandlerImpl(VoiceReplyService voice, ShoppingListService shopping, ReminderService reminders,
+            FeatureContextService contexts, WhenReader when) {
         this.voice = voice;
         this.shopping = shopping;
         this.reminders = reminders;
@@ -93,7 +94,8 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
         open(message, said);
         var result = FeatureResult.of(VoiceCodes.VOICE_READ).with(ResultFields.ITEM, said);
         if (item.command() != null) return result.run(item.command());
-        return shopping.current(message.userId(), null).map(l -> result.say(ShoppingView.message(l, null))).orElseGet(() -> result.say(VoiceMessages.EMPTY_LIST));
+        return shopping.current(message.userId(), null).map(l -> result.say(ShoppingView.message(l, null)))
+                .orElseGet(() -> result.say(VoiceMessages.EMPTY_LIST));
     }
 
     // ------------------------------------------------------------------ nội dung riêng tư
@@ -131,10 +133,14 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
     /** Tốc độ, âm lượng, giọng. */
     private Decision<Optional<FeatureResult>> soundAndVoice(SettingPhrase turn) {
         turn.said = turn.message.folded();
-        if (FAST.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setSpeed(VoiceConstants.FAST), "speed", "fast", VoiceMessages.SPEED_FAST));
-        if (SLOW.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setSpeed(VoiceConstants.SLOW), "speed", "slow", VoiceMessages.SPEED_SLOW));
-        if (LOUD.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD));
-        if (QUIET.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET));
+        if (FAST.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setSpeed(VoiceConstants.FAST), "speed", "fast",
+                VoiceMessages.SPEED_FAST));
+        if (SLOW.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setSpeed(VoiceConstants.SLOW), "speed", "slow",
+                VoiceMessages.SPEED_SLOW));
+        if (LOUD.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud",
+                VoiceMessages.VOLUME_LOUD));
+        if (QUIET.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.QUIET), "speed",
+                "quiet", VoiceMessages.VOLUME_QUIET));
         Matcher other = VOICE.matcher(turn.said);
         if (other.matches()) {
             String wanted = switch (other.group(1)) {
@@ -152,13 +158,19 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
 
     /** Khi nào thì đọc thành tiếng, đọc những gì. */
     private Decision<Optional<FeatureResult>> whenToSpeak(SettingPhrase turn) {
-        if (REPLY_ONLY.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.REPLY_TO_VOICE), "mode", "reply_to_voice", VoiceMessages.MODE_REPLY));
-        if (ALWAYS.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.ALWAYS), "mode", "always", VoiceMessages.MODE_ALWAYS));
-        if (MORNING.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.MORNING), "schedule", "morning", VoiceMessages.MODE_MORNING));
+        if (REPLY_ONLY.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.REPLY_TO_VOICE), "mode",
+                "reply_to_voice", VoiceMessages.MODE_REPLY));
+        if (ALWAYS.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.ALWAYS), "mode", "always",
+                VoiceMessages.MODE_ALWAYS));
+        if (MORNING.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setMode(VoiceMode.MORNING), "schedule",
+                "morning", VoiceMessages.MODE_MORNING));
         if (SHORT.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setShortOnly(true), "length", "short", VoiceMessages.SHORT));
-        if (HIDE_AMOUNT.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setHideAmount(true), "hide_amount", true, VoiceMessages.HIDE_AMOUNT));
-        if (WITH_TEXT.matcher(turn.said).matches()) return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.TEXT, true).say(VoiceMessages.WITH_TEXT)));
-        if (NO_GROUP.matcher(turn.said).matches()) return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET).with(ResultFields.GROUP, false).say(VoiceMessages.NOT_IN_GROUP)));
+        if (HIDE_AMOUNT.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setHideAmount(true), "hide_amount", true,
+                VoiceMessages.HIDE_AMOUNT));
+        if (WITH_TEXT.matcher(turn.said).matches()) return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET)
+                .with(ResultFields.TEXT, true).say(VoiceMessages.WITH_TEXT)));
+        if (NO_GROUP.matcher(turn.said).matches()) return Decision.of(Optional.of(FeatureResult.of(VoiceCodes.VOICE_SET)
+                .with(ResultFields.GROUP, false).say(VoiceMessages.NOT_IN_GROUP)));
         return Decision.next();
     }
 
@@ -166,14 +178,18 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
     private Decision<Optional<FeatureResult>> onOff(SettingPhrase turn) {
         if (ON_SHORT.matcher(turn.said).matches()) return Decision.of(Optional.of(on(turn.message)));
         if (OFF_SHORT.matcher(turn.said).matches() || MUTED.matcher(turn.said).matches()) return Decision.of(Optional.of(off(turn.message)));
-        if (SOFTER.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.QUIET), "speed", "quiet", VoiceMessages.VOLUME_QUIET));
-        return Decision.of(LOUDER.matcher(turn.said).matches() ? set(turn.message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD) : Optional.empty());
+        if (SOFTER.matcher(turn.said).matches()) return Decision.of(set(turn.message, s -> s.setVolume(VoiceConstants.QUIET), "speed",
+                "quiet", VoiceMessages.VOLUME_QUIET));
+        return Decision.of(LOUDER.matcher(turn.said).matches()
+                ? set(turn.message, s -> s.setVolume(VoiceConstants.LOUD), "speed", "loud", VoiceMessages.VOLUME_LOUD) : Optional.empty());
     }
 
     private Optional<FeatureResult> ask(FeatureMessage message) {
         String said = message.folded();
         var help = FeatureResult.of(VoiceCodes.VOICE_HELP);
-        if (STATUS.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_STATUS).say(voice.setting(message.userId()).isEnabled() ? VoiceMessages.STATUS_ON + (voice.ready() ? "" : VoiceMessages.NOT_READY) : VoiceMessages.STATUS_OFF));
+        if (STATUS.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_STATUS)
+                .say(voice.setting(message.userId()).isEnabled() ? VoiceMessages.STATUS_ON + (voice.ready() ? "" : VoiceMessages.NOT_READY)
+                : VoiceMessages.STATUS_OFF));
         if (QUALITY.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "quality").say(VoiceMessages.HELP_QUALITY));
         if (PRIVACY.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "privacy").say(VoiceMessages.HELP_PRIVACY));
         return SAVE.matcher(said).matches() ? Optional.of(help.with(ResultFields.TOPIC, "save").say(VoiceMessages.HELP_SAVE)) : Optional.empty();
@@ -199,7 +215,8 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
         if (REPEAT.matcher(said).matches()) return Optional.of(repeat(last));
         if (CONTINUE.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_CONTINUE).say(VoiceMessages.CONTINUED));
         if (SKIP.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_SKIP).say(VoiceMessages.SKIPPED));
-        if (AS_TEXT.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_AS_TEXT).say(last.isEmpty() ? VoiceMessages.AS_TEXT_ONLY : VoiceMessages.AS_TEXT.formatted(last)));
+        if (AS_TEXT.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_AS_TEXT)
+                .say(last.isEmpty() ? VoiceMessages.AS_TEXT_ONLY : VoiceMessages.AS_TEXT.formatted(last)));
         if (FIRST_DONE.matcher(said).matches()) return Optional.of(firstDone(message));
         if (STOP.matcher(said).matches()) return Optional.of(FeatureResult.of(VoiceCodes.VOICE_STOP).say(VoiceMessages.STOPPED));
         Matcher daily = EVERY_DAY.matcher(said);
@@ -207,7 +224,9 @@ public class VoiceReplyHandlerImpl implements FeatureHandler {
             var rule = Recurrence.dailyAt(List.of(t));
             String text = VoiceMessages.SCHEDULE_TEXT.formatted(context.value(), context.value());
             var outcome = reminders.create(message.context(), new ParseResult(rule.nextAfter(message.now()), rule, null, text, false, null), text);
-            return outcome instanceof ReminderService.CreateOutcome.Created ? Optional.of(FeatureResult.of(VoiceCodes.VOICE_SCHEDULE).with(ResultFields.TIME, t).with(ResultFields.ITEM, context.value())
+            return outcome instanceof ReminderService.CreateOutcome.Created
+                    ? Optional.of(FeatureResult.of(VoiceCodes.VOICE_SCHEDULE).with(ResultFields.TIME, t)
+                    .with(ResultFields.ITEM, context.value())
                     .say(VoiceMessages.SCHEDULED.formatted(VnFormat.time(t), context.value(), context.value()))) : Optional.empty();
         }) : Optional.empty();
     }

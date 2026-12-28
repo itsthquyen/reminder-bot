@@ -36,7 +36,8 @@ public final class TeamReplyBuilder {
         if (t.getDeadline() != null) {
             sb.append(TeamReplyBuilderMessages.HAN).append(when(t.getDeadline(), zone, today));
             if (reminders > 0) {
-                sb.append(TeamReplyBuilderMessages.SE_NHAC).append(assigneeName).append(reminders == 2 ? TeamReplyBuilderMessages.TRUOC_1_NGAY_VA_2 : TeamReplyBuilderMessages.TRUOC_HAN);
+                sb.append(TeamReplyBuilderMessages.SE_NHAC).append(assigneeName)
+                        .append(reminders == 2 ? TeamReplyBuilderMessages.TRUOC_1_NGAY_VA_2 : TeamReplyBuilderMessages.TRUOC_HAN);
             }
         } else {
             sb.append(TeamReplyBuilderMessages.KHONG_CO_HAN);
@@ -101,7 +102,8 @@ public final class TeamReplyBuilder {
     }
 
     public static OutgoingMessage overdue(Task t, String assignee, ZoneId zone, LocalDate today) {
-        return new OutgoingMessage(TeamReplyBuilderMessages.VIEC_CUA_DA_QUA_HAN.formatted(t.getId(), t.getTitle(), assignee, when(t.getDeadline(), zone, today)),
+        return new OutgoingMessage(TeamReplyBuilderMessages.VIEC_CUA_DA_QUA_HAN.formatted(t.getId(), t.getTitle(), assignee,
+                when(t.getDeadline(), zone, today)),
                 List.of(List.of(new Button(TeamReplyBuilderMessages.DA_XONG_ROI, "td:" + t.getId()))));
     }
 

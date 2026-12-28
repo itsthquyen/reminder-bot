@@ -19,12 +19,14 @@ public class LedgerEntryRepositoryImpl implements LedgerEntryRepository {
     private static final String INSERT =
             "insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id) values (?,?,?,?,?,?,?)";
     private static final String INSERT_REFUND =
-            "insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,refund_of) select user_id,trip_id,?,?,label_enc,false,category_override,wallet_id,id from spending_entry where user_id=? and id=?";
+            "insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,refund_of) "
+            + "select user_id,trip_id,?,?,label_enc,false,category_override,wallet_id,id from spending_entry where user_id=? and id=?";
     private static final String DELETE_REFUNDS = "delete from spending_entry where user_id=? and refund_of=?";
     private static final String DELETE = "delete from spending_entry where user_id=? and id=?";
     private static final String CHANGE_CATEGORY = "update spending_entry set category_override=?,revision=revision+1 where user_id=? and id=?";
     private static final String INSERT_RECURRING =
-            "insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period) values(?,?,?,?,false,?,?,?,?)";
+            "insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period)"
+            + " values(?,?,?,?,false,?,?,?,?)";
     private static final String DELETE_RECURRING = "delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?";
     private static final String INSERT_TRANSFER_FEE =
             "insert into spending_entry(user_id,wallet_id,transfer_id,amount,spent_on,is_income,label_enc) values(?,?,?,?,?,false,?)";
@@ -66,7 +68,8 @@ public class LedgerEntryRepositoryImpl implements LedgerEntryRepository {
     public int delete(long userId, List<Long> entryIds) {
         // Khoản hoàn tiền ghi sau khoản mua, nên xóa từ mã lớn về mã nhỏ để đếm đủ
         int removed = 0;
-        for (long id : entryIds.stream().sorted(Comparator.reverseOrder()).toList()) removed += db.update(DELETE_REFUNDS, userId, id) + db.update(DELETE, userId, id);
+        for (long id : entryIds.stream().sorted(Comparator.reverseOrder()).toList()) removed += db.update(DELETE_REFUNDS, userId, id)
+                + db.update(DELETE, userId, id);
         return removed;
     }
 

@@ -91,7 +91,8 @@ public class WalletTurnServiceImpl implements WalletTurnService {
         turn.text=ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" ");
         turn.f=ExpenseConversationPatterns.WITH_WALLET_PATTERN_2.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
         // “khoan” trong “sua khoan vua ghi” là danh từ, không phải yêu cầu tạm dừng.
-        if(turn.ai==null && !ExpenseConversationPatterns.RECENT_CORRECTION.matcher(turn.f).matches() && NaturalVietnamese.hypothetical(IncomeSource.intentText(turn.text))
+        if(turn.ai==null && !ExpenseConversationPatterns.RECENT_CORRECTION.matcher(turn.f).matches()
+                && NaturalVietnamese.hypothetical(IncomeSource.intentText(turn.text))
                 && !ExpenseConversationPatterns.NHAC_DAT_LICH_HEN.matcher(turn.f).matches()) {
             turn.s.pending=null;
             pending.clear(turn.account, FocusSlot.EXPENSE_CONFIRMATION);
@@ -118,7 +119,8 @@ public class WalletTurnServiceImpl implements WalletTurnService {
             }
         }
         if(turn.draft!=null && turn.draft.action().equals(ExpenseCodes.PEOPLE) && turn.now<turn.draft.expires() && !turn.raw.contains("?")
-                && !ExpenseConversationPatterns.HUY_THOI_KHONG_BO.matcher(turn.f).matches() && ExpenseConversationPatterns.WITH_WALLET_PATTERN_1.matcher(turn.text).matches()) {
+                && !ExpenseConversationPatterns.HUY_THOI_KHONG_BO.matcher(turn.f).matches()
+                        && ExpenseConversationPatterns.WITH_WALLET_PATTERN_1.matcher(turn.text).matches()) {
             String[] names=ExpenseConversationPatterns.VA_VOI.split(turn.text);
             turn.s.pending=null;
             if(names.length!=turn.draft.target()-1) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.SO_TEN_CHUA_KHOP_GUI));
@@ -130,7 +132,8 @@ public class WalletTurnServiceImpl implements WalletTurnService {
 
     /** Hủy, câu của bộ khác, lịch sử chuyển ví. */
     private Decision<Optional<OutgoingMessage>> otherTalk(WalletTurn turn) {
-        if(ExpenseConversationPatterns.HUY_THOI_KHONG_BO_2.matcher(turn.f).matches() && turn.draft!=null) return Decision.of(turns.route(turn.user,turn.account,turn.raw,turn.s));
+        if(ExpenseConversationPatterns.HUY_THOI_KHONG_BO_2.matcher(turn.f).matches()
+                && turn.draft!=null) return Decision.of(turns.route(turn.user,turn.account,turn.raw,turn.s));
         if(turn.ai==null && (ExpenseConversationPatterns.GHI_CHU_LUU_TIM.matcher(turn.f).matches() ||
                 ExpenseConversationPatterns.NHAC_DAT_LICH_HEN_2.matcher(turn.f).matches() || ChatLanguage.password(turn.text)))
             return Decision.of(turns.route(turn.user,turn.account,turn.raw,turn.s));
@@ -152,7 +155,8 @@ public class WalletTurnServiceImpl implements WalletTurnService {
     /** Ghi vào ví được nói tới, không nói thì ví mặc định. */
     private Decision<Optional<OutgoingMessage>> routeWithWallet(WalletTurn turn) {
         Long defaultId=wallets.primary(turn.uid);
-        boolean continued=turn.draft!=null && turn.now<turn.draft.expires() && (turn.approval || ExpenseConversationPatterns.DA_TRA_ROI_THEM.matcher(turn.f).matches()
+        boolean continued=turn.draft!=null && turn.now<turn.draft.expires()
+                && (turn.approval || ExpenseConversationPatterns.DA_TRA_ROI_THEM.matcher(turn.f).matches()
                 || ExpenseConversationPatterns.PEOPLE_UNIT_WHO_PAY.matcher(turn.draft.action()).matches());
         Long selected=continued?turn.s.wallet:defaultId;
         try {
@@ -162,20 +166,24 @@ public class WalletTurnServiceImpl implements WalletTurnService {
                 pending.clear(turn.account, FocusSlot.EXPENSE_CONFIRMATION);
                 if(decision.answer()!=null) return Decision.of(ExpenseConversationServiceImpl.reply(decision.answer()));
                 turn.s.ask(ExpenseCodes.PLAN,0,0,0,plans.encode(decision.plan()),turn.now);
-                return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.XEM_TRUOC_CHUA_GHI_NHAN.formatted(decision.plan().preview())));
+                return Decision.of(ExpenseConversationServiceImpl.reply(
+                        ExpenseConversationMessages.XEM_TRUOC_CHUA_GHI_NHAN.formatted(decision.plan().preview())));
             }
             var choice=wallets.select(turn.uid,turn.text,selected);
             if(choice.wallet()!=null) wallets.require(turn.uid,choice.wallet());
             turn.s.wallet=choice.wallet();
             if(!turn.text.equals(choice.text())) {
-                if(ExpenseConversationPatterns.TONG_CHI_THU_THONG.matcher(turn.f).matches()) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.DE_KIEM_TRA_SO_DU));
+                if(ExpenseConversationPatterns.TONG_CHI_THU_THONG.matcher(turn.f)
+                        .matches()) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.DE_KIEM_TRA_SO_DU));
                 if(turn.raw.contains("?") || !MoneyIntent.money(ChatLanguage.fold(normalizeMoney(choice.text()))))
                     return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.HAY_GHI_RO_SO_TIEN));
                 turn.text=choice.text();
             }
         } catch(IllegalArgumentException | ArithmeticException ex) {
             turn.s.pending=null;
-            return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.CHUA_GHI_2.formatted((ex instanceof IllegalArgumentException?ex.getMessage():ExpenseConversationMessages.KIEM_TRA_SO_TIEN))));
+            return Decision.of(ExpenseConversationServiceImpl.reply(
+                    ExpenseConversationMessages.CHUA_GHI_2.formatted(
+                    (ex instanceof IllegalArgumentException?ex.getMessage():ExpenseConversationMessages.KIEM_TRA_SO_TIEN))));
         }
         return Decision.of(turns.route(turn.user,turn.account,turn.text,turn.s));
     }

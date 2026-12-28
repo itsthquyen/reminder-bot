@@ -1,6 +1,8 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.service.ReminderPointingService;
+import vn.botnhacviec.conversation.dto.PointedReminder;
 import vn.botnhacviec.conversation.service.WeekdayRuleResolver;
 import vn.botnhacviec.conversation.service.FiredReminderResolver;
 import vn.botnhacviec.common.dto.Decision;
@@ -34,11 +36,8 @@ import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.util.regex.Matcher;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.function.IntFunction;
@@ -53,13 +52,15 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     private final ItemEditService edits;
     private final FiredReminderResolver firedReminders;
     private final WeekdayRuleResolver weekdayRules;
+    private final ReminderPointingService pointing;
 
     public ReminderFollowUpResolverImpl(
             ReminderService reminders,
             VietnameseTimeParser parser,
             ChoicePromptService choicePromptService,
             ReminderPhraseTranslator reminderPhraseTranslator,
-            ItemEditService edits, FiredReminderResolver firedReminders, WeekdayRuleResolver weekdayRules) {
+            ItemEditService edits, FiredReminderResolver firedReminders, WeekdayRuleResolver weekdayRules, ReminderPointingService pointing) {
+        this.pointing = pointing;
         this.weekdayRules = weekdayRules;
         this.firedReminders = firedReminders;
         this.reminders = reminders;
@@ -73,76 +74,6 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     public PhraseStep fired(AppUser user, long account, RecentItem recent, String s, String g, String f, LocalDateTime now, boolean chosen) {
         return firedReminders.fired(user, account, recent, s, g, f, now, chosen);
     }
-
-    // ------------------------------------------------------------------ lịch nhắc
-
-    /** Lịch mà câu nói tới, cùng phần câu còn lại sau khi bỏ chỗ gọi tên lịch. */
-    private record Ref(Reminder item, String rest, List<Reminder> several) {}
-
-    private Ref refer(AppUser user, RecentItem recent, List<Reminder> items, String s) {
-        return Decision.firstOf(new PointingTurn(user, recent, items, s), null,
-                this::byOrder, this::byOther, this::byPartOfDay);
-    }
-
-    /** Câu đang đọc và những gì các bước trước đã biết. */
-    private static final class PointingTurn {
-        private final AppUser user;
-        private final RecentItem recent;
-        private final List<Reminder> items;
-        private final String s;
-        private String f;
-        private Matcher m;
-
-        private PointingTurn(AppUser user, RecentItem recent, List<Reminder> items, String s) {
-            this.user = user;
-            this.recent = recent;
-            this.items = items;
-            this.s = s;
-        }
-    }
-
-    /** "cái đầu", "cái thứ hai", "cái cuối". */
-    private Decision<Ref> byOrder(PointingTurn turn) {
-        turn.f = ChatLanguage.fold(turn.s);
-        turn.m = ReminderFollowUpResolverPatterns.CAI_LICH_VIEC_MUC.matcher(turn.f);
-        if (turn.items.size() > 1 && turn.m.find() && !(ReminderFollowUpResolverPatterns.HAI_BA_SAU.matcher(turn.m.group()).matches() && !turn.m.group().contains(ConversationWords.THU) && !turn.m.group(1).equals(ConversationWords.SAU))) {
-            int i = switch (turn.m.group(1)) { case ConversationWords.DAU_TIEN, ConversationWords.DAU, ConversationWords.NHAT -> 1; case ConversationWords.HAI -> 2; case ConversationWords.BA -> 3; case ConversationWords.BON -> 4; case ConversationWords.SAU, ConversationWords.CUOI, ConversationWords.SAU_CUNG, ConversationWords.CUOI_CUNG -> turn.items.size(); default -> Integer.parseInt(turn.m.group(1)); };
-            if (i <= turn.items.size()) {
-                // Đặt trước chưa chắc tới trước: “cái đầu” có thể là hai lịch khác nhau. Gọi bằng số thì theo danh sách đã xem
-                var said = turn.items.stream().sorted(Comparator.comparing(Reminder::getId)).toList().get(i - 1);
-                boolean unclear = !said.getId().equals(turn.items.get(i - 1).getId()) && !ReminderFollowUpResolverPatterns.BY_NUMBER.matcher(turn.m.group()).matches();
-                return Decision.of(new Ref(turn.items.get(i - 1), cut(turn.s, turn.m.start(), turn.m.end()), unclear ? List.of(said, turn.items.get(i - 1)) : null));
-            }
-        }
-        return Decision.next();
-    }
-
-    /** "cái kia" khi chỉ có hai lịch, "cái lúc 9h". */
-    private Decision<Ref> byOther(PointingTurn turn) {
-        turn.m = ReminderFollowUpResolverPatterns.CAI_LICH_KIA_CON.matcher(turn.f);
-        if (turn.m.find() && turn.items.size() == 2 && turn.recent.reminder() != null)
-            return Decision.of(new Ref(turn.items.get(turn.items.get(0).getId().equals(turn.recent.reminder()) ? 1 : 0), cut(turn.s, turn.m.start(), turn.m.end()), null));
-        turn.m = ReminderFollowUpResolverPatterns.CAI_LICH_LUC_GIO.matcher(turn.f);
-        if (turn.items.size() > 1 && turn.m.find() && (turn.m.end() < turn.f.length() || ReminderFollowUpResolverPatterns.THOI_HUY_XOA_BO.matcher(turn.f).matches())) {
-            var at = LocalTime.of(Math.min(23, Integer.parseInt(turn.m.group(1))), turn.m.group(2) == null ? 0 : Math.min(59, Integer.parseInt(turn.m.group(2))));
-            var hits = turn.items.stream().filter(r -> EverydayText.eventTime(r, turn.user).equals(at) || EverydayText.eventTime(r, turn.user).equals(at.plusHours(12))).toList();
-            if (hits.size() == 1) return Decision.of(new Ref(hits.getFirst(), cut(turn.s, turn.m.start(), turn.m.end()), null));
-        }
-        return Decision.next();
-    }
-
-    /** "cái buổi sáng". */
-    private Decision<Ref> byPartOfDay(PointingTurn turn) {
-        turn.m = ReminderFollowUpResolverPatterns.CAI_LICH_BUOI_SANG.matcher(turn.f);
-        if (turn.items.size() > 1 && turn.m.find()) {
-            String part = turn.m.group(1);
-            var hits = turn.items.stream().filter(r -> { int h = EverydayText.eventTime(r, turn.user).getHour(); return switch (part) { case ConversationWords.SANG -> h < 11; case ConversationWords.TRUA -> h >= 11 && h < 14; case ConversationWords.CHIEU -> h >= 12 && h < 18; default -> h >= 18; }; }).toList();
-            if (hits.size() == 1) return Decision.of(new Ref(hits.getFirst(), cut(turn.s, turn.m.start(), turn.m.end()), null));
-        }
-        return Decision.of(new Ref(null, turn.s, null));
-    }
-
-    private static String cut(String s, int a, int b) { return (s.substring(0, a) + " " + s.substring(b)).replaceAll("\\s+", " ").strip(); }
 
     /** Phần còn lại là tên của đúng một lịch: trả về lịch đó. Trống khi không khớp lịch nào. */
     private static List<Reminder> named(List<Reminder> items, List<String> words) {
@@ -171,7 +102,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         private List<Reminder> items;
         private boolean live;
         private boolean plain;
-        private Ref ref;
+        private PointedReminder ref;
         private Reminder focus;
         private boolean pointed;
         private String t;
@@ -198,13 +129,15 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         turn.user = turn.ctx.user();
         String low = TextNormalizer.lower(turn.s);
         if (ReminderFollowUpResolverPatterns.PAST.matcher(low).matches() || ReminderFollowUpResolverPatterns.NEU_GIA_SU_KHONG.matcher(turn.g).matches()
-                || turn.g.contains(ConversationWords.GHI_CHU) && !ReminderFollowUpResolverPatterns.THEM_GHI_CHU.matcher(turn.g).matches()) return Decision.of(null);
+                || turn.g.contains(ConversationWords.GHI_CHU)
+                        && !ReminderFollowUpResolverPatterns.THEM_GHI_CHU.matcher(turn.g).matches()) return Decision.of(null);
         turn.items = reminders.upcoming(turn.user.getId());
         if (turn.items.isEmpty()) return Decision.of(null);
         turn.live = turn.recent.reminder() != null && (RecentKind.REMINDER.equals(turn.recent.last()) || RecentKind.FIRED_REMINDER.equals(turn.recent.last()));
         turn.plain = FollowUpText.plain(turn.s);
-        turn.ref = refer(turn.user, turn.recent, turn.items, turn.s);
-        turn.focus = turn.ref.item() != null ? turn.ref.item() : turn.recent.reminder() == null ? null : turn.items.stream().filter(r -> r.getId().equals(turn.recent.reminder())).findFirst().orElse(null);
+        turn.ref = pointing.refer(turn.user, turn.recent, turn.items, turn.s);
+        turn.focus = turn.ref.item() != null ? turn.ref.item() : turn.recent.reminder() == null ? null
+                : turn.items.stream().filter(r -> r.getId().equals(turn.recent.reminder())).findFirst().orElse(null);
         turn.pointed = turn.ref.item() != null;
         turn.t = turn.ref.rest();
         turn.tf = ChatLanguage.fold(turn.t);
@@ -217,17 +150,23 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         if (turn.ref.several() != null && turn.live && !turn.talking) {
             var to = FollowUpText.timed(turn.n);
             if (to != null && FollowUpText.left(to.rest(), FollowUpText.TIME_FILL, turn.plain).size() <= ReminderFollowUpResolverMessages.FEW_WORDS)
-                return Decision.of(several(turn.user, turn.account, turn.ref.several(), ReminderFollowUpResolverMessages.BAN_MUON_DOI_LICH_NAO.formatted(to.phrase()), i -> ReminderFollowUpResolverMessages.DOI_CAI_SO_SANG.formatted(i, to.phrase()), turn.now));
+                return Decision.of(several(turn.user, turn.account, turn.ref.several(),
+                        ReminderFollowUpResolverMessages.BAN_MUON_DOI_LICH_NAO.formatted(to.phrase()),
+                        i -> ReminderFollowUpResolverMessages.DOI_CAI_SO_SANG.formatted(i, to.phrase()), turn.now));
         }
 
         // Hủy: "bỏ đi", "không cần nữa", "khỏi đá bóng nữa, xóa đi", "cái họp bỏ đi"
-        if (ReminderFollowUpResolverPatterns.HUY_XOA_BO_KHOI.matcher(turn.tf).matches() && !ReminderFollowUpResolverPatterns.THI.matcher(turn.tf).matches() && FollowUpText.timed(turn.n) == null) {
+        if (ReminderFollowUpResolverPatterns.HUY_XOA_BO_KHOI.matcher(turn.tf).matches()
+                && !ReminderFollowUpResolverPatterns.THI.matcher(turn.tf).matches() && FollowUpText.timed(turn.n) == null) {
             var words = FollowUpText.left(turn.t, FollowUpText.DROP, turn.plain);
-            if (words.isEmpty() && turn.focus != null && (turn.live && !turn.talking || turn.pointed)) return Decision.of(drop(turn.user, turn.account, turn.focus));
+            if (words.isEmpty() && turn.focus != null && (turn.live && !turn.talking
+                    || turn.pointed)) return Decision.of(drop(turn.user, turn.account, turn.focus));
             if (!words.isEmpty() && words.size() <= ConversationLimits.MAX_REMINDER_WORDS) {
                 var hits = named(turn.items, words);
                 if (hits.size() == 1) return Decision.of(drop(turn.user, turn.account, hits.getFirst()));
-                if (hits.size() > 1) return Decision.of(several(turn.user, turn.account, hits, ReminderFollowUpResolverMessages.BAN_MUON_HUY_LICH_NAO, i -> ReminderFollowUpResolverMessages.HUY_CAI_SO.formatted(i), turn.now));
+                if (hits.size() > 1) return Decision.of(several(turn.user, turn.account, hits,
+                        ReminderFollowUpResolverMessages.BAN_MUON_HUY_LICH_NAO,
+                        i -> ReminderFollowUpResolverMessages.HUY_CAI_SO.formatted(i), turn.now));
             }
         }
         return Decision.next();
@@ -235,10 +174,12 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
 
     /** "khỏi đá bóng nữa, xóa đi": tên lịch nằm ở vế trước. */
     private Decision<PhraseStep> cancelByFirstHalf(ReminderTurn turn) {
-        if (turn.raw.contains(",") && ReminderFollowUpResolverPatterns.HUY_XOA_BO.matcher(ChatLanguage.fold(turn.raw)).matches() && turn.live && turn.focus != null) {
+        if (turn.raw.contains(",") && ReminderFollowUpResolverPatterns.HUY_XOA_BO.matcher(ChatLanguage.fold(turn.raw)).matches()
+                && turn.live && turn.focus != null) {
             // "khỏi đá bóng nữa, xóa đi": tên lịch nằm ở vế trước
             var hits = named(turn.items, FollowUpText.left(turn.raw.substring(0, turn.raw.lastIndexOf(',')), FollowUpText.DROP, turn.plain));
-            if (hits.size() == 1 && FollowUpText.left(turn.s, FollowUpText.DROP, turn.plain).isEmpty()) return Decision.of(drop(turn.user, turn.account, hits.getFirst()));
+            if (hits.size() == 1 && FollowUpText.left(turn.s, FollowUpText.DROP, turn.plain)
+                    .isEmpty()) return Decision.of(drop(turn.user, turn.account, hits.getFirst()));
         }
         return Decision.next();
     }
@@ -260,12 +201,16 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     private Decision<PhraseStep> changeRecent(ReminderTurn turn) {
         // Nhắc trước
         var early = FollowUpText.span(turn.n);
-        if (early != null && ReminderFollowUpResolverPatterns.NHAC_BAO.matcher(turn.tf).matches() && ReminderFollowUpResolverPatterns.TRUOC_SOM.matcher(turn.tf).matches()
-                && FollowUpText.left(early.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, ReminderFollowUpResolverMessages.NHAC_BAO_TRUOC_SOM_GIO), turn.plain).isEmpty())
+        if (early != null && ReminderFollowUpResolverPatterns.NHAC_BAO.matcher(turn.tf).matches()
+                && ReminderFollowUpResolverPatterns.TRUOC_SOM.matcher(turn.tf).matches()
+                && FollowUpText.left(early.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                        ReminderFollowUpResolverMessages.NHAC_BAO_TRUOC_SOM_GIO), turn.plain).isEmpty())
             return Decision.of(reminderPhraseTranslator.changed(turn.user, turn.account, turn.focus, null, null, false, (int) early.minutes(), null));
         // Lặp lại
         var every = ReminderFollowUpResolverPatterns.HANG_MOI_THEO_DINH.matcher(turn.tf);
-        if (every.find() && FollowUpText.timed(turn.n) == null && FollowUpText.left(turn.t, FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, ReminderFollowUpResolverMessages.NO_HANG_MOI_THEO_NGAY), turn.plain).isEmpty()) {
+        if (every.find() && FollowUpText.timed(turn.n) == null
+                && FollowUpText.left(turn.t, FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE,
+                ReminderFollowUpResolverMessages.NO_HANG_MOI_THEO_NGAY), turn.plain).isEmpty()) {
             var at = EverydayText.at(turn.focus, turn.user);
             String unit = every.group(1) != null ? every.group(1) : every.group(2) == null ? "ngay" : every.group(2);
             var rule = switch (unit) {
@@ -283,13 +228,21 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     /** Hỏi lại lịch vừa đặt: "mấy giờ thế". */
     private Decision<PhraseStep> askBack(ReminderTurn turn) {
         // Hỏi lại lịch vừa đặt
-        if (turn.live && !turn.talking && turn.focus != null && !ReminderFollowUpResolverPatterns.BAY_GIO_LA_MAY.matcher(turn.g).matches() && ReminderFollowUpResolverPatterns.MAY_NAO_GI_CHUA.matcher(turn.g).matches() && FollowUpText.timed(turn.n) == null
-                && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, ReminderFollowUpResolverMessages.AY_THE_MAY_GIO_HOM), turn.plain).isEmpty())
-            return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.DA_DAT_ROI_TOI_GIO.formatted(turn.focus.getContent(), VnFormat.when(EverydayText.at(turn.focus, turn.user), turn.now.toLocalDate()), (turn.focus.isRecurring() ? ReminderFollowUpResolverMessages.REMINDER_TEXT.formatted(turn.focus.recurrenceRule().describe()) : ""))));
+        if (turn.live && !turn.talking && turn.focus != null && !ReminderFollowUpResolverPatterns.BAY_GIO_LA_MAY.matcher(turn.g).matches()
+                && ReminderFollowUpResolverPatterns.MAY_NAO_GI_CHUA.matcher(turn.g).matches() && FollowUpText.timed(turn.n) == null
+                && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                        ReminderFollowUpResolverMessages.AY_THE_MAY_GIO_HOM), turn.plain).isEmpty())
+            return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.DA_DAT_ROI_TOI_GIO.formatted(turn.focus.getContent(),
+                    VnFormat.when(EverydayText.at(turn.focus, turn.user), turn.now.toLocalDate()),
+                    (turn.focus.isRecurring() ? ReminderFollowUpResolverMessages.REMINDER_TEXT.formatted(turn.focus.recurrenceRule()
+                    .describe()) : ""))));
 
         if (ReminderFollowUpResolverPatterns.MAY_GIO_KHI_NAO.matcher(turn.g).matches() && FollowUpText.timed(turn.n) == null) {
-            var hits = named(turn.items, FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, ReminderFollowUpResolverMessages.MAY_GIO_KHI_NAO_LUC), turn.plain));
-            if (hits.size() == 1) return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.REMINDER_TEXT_2.formatted(hits.getFirst().getContent(), VnFormat.when(EverydayText.at(hits.getFirst(), turn.user), turn.now.toLocalDate()))));
+            var hits = named(turn.items, FollowUpText.left(turn.s,
+                    FollowUpText.Words.of(FollowUpTextPatterns.BASE, ReminderFollowUpResolverMessages.MAY_GIO_KHI_NAO_LUC), turn.plain));
+            if (hits.size() == 1)
+                return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.REMINDER_TEXT_2.formatted(hits.getFirst().getContent(),
+                        VnFormat.when(EverydayText.at(hits.getFirst(), turn.user), turn.now.toLocalDate()))));
         }
         return Decision.next();
     }
@@ -298,13 +251,18 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     private Decision<PhraseStep> shiftBySpan(ReminderTurn turn) {
         // Lùi, sớm theo khoảng thời gian
         var span = FollowUpText.span(turn.n);
-        boolean towards = ReminderFollowUpResolverPatterns.TOI_DEN_SANG_THANH.matcher(turn.tf).matches() && !ReminderFollowUpResolverPatterns.LUI_TRE_MUON_SOM.matcher(turn.tf).matches();
-        if (span != null && !towards && (!span.hours() || ReminderFollowUpResolverPatterns.LUI_TRE_MUON_SOM_2.matcher(turn.tf).matches()) && ReminderFollowUpResolverPatterns.LUI_TRE_MUON_SOM_3.matcher(turn.tf).matches() && !ReminderFollowUpResolverPatterns.NHAC_BAO_2.matcher(turn.tf).matches()) {
+        boolean towards = ReminderFollowUpResolverPatterns.TOI_DEN_SANG_THANH.matcher(turn.tf).matches()
+                && !ReminderFollowUpResolverPatterns.LUI_TRE_MUON_SOM.matcher(turn.tf).matches();
+        if (span != null && !towards && (!span.hours() || ReminderFollowUpResolverPatterns.LUI_TRE_MUON_SOM_2.matcher(turn.tf).matches())
+                && ReminderFollowUpResolverPatterns.LUI_TRE_MUON_SOM_3.matcher(turn.tf).matches()
+                && !ReminderFollowUpResolverPatterns.NHAC_BAO_2.matcher(turn.tf).matches()) {
             var words = FollowUpText.left(span.rest(), FollowUpText.SHIFT_FILL, turn.plain);
             var hits = words.isEmpty() ? List.<Reminder>of() : named(turn.items, words);
             var item = words.isEmpty() ? turn.focus : hits.size() == 1 ? hits.getFirst() : null;
             if (item != null && (!words.isEmpty() || turn.pointed || turn.live && !turn.talking)) {
-                boolean earlier = ReminderFollowUpResolverPatterns.SOM.matcher(turn.tf).matches() || ReminderFollowUpResolverPatterns.DAY_KEO_DOI_DUA.matcher(turn.tf).matches() && !ReminderFollowUpResolverPatterns.LUI_TRE_MUON.matcher(turn.tf).matches();
+                boolean earlier = ReminderFollowUpResolverPatterns.SOM.matcher(turn.tf).matches()
+                        || ReminderFollowUpResolverPatterns.DAY_KEO_DOI_DUA.matcher(turn.tf).matches()
+                        && !ReminderFollowUpResolverPatterns.LUI_TRE_MUON.matcher(turn.tf).matches();
                 return Decision.of(shift(turn.user, turn.account, item, earlier ? -span.minutes() : span.minutes()));
             }
         }
@@ -315,26 +273,39 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     private Decision<PhraseStep> readNewTime(ReminderTurn turn) {
         // Giờ hoặc ngày mới
         turn.timed = FollowUpText.timed(turn.n);
-        if (turn.timed == null || ReminderFollowUpResolverPatterns.CHUA_KHONG_DUOC.matcher(turn.g).matches() && !turn.raw.contains(ReminderFollowUpResolverMessages.DUOC_KHONG) && !turn.raw.contains(ReminderFollowUpResolverMessages.KHONG_PHAI) || ReminderFollowUpResolverPatterns.ROI_HA_SAO_DAY.matcher(turn.n).matches()) return Decision.of(null);
+        if (turn.timed == null || ReminderFollowUpResolverPatterns.CHUA_KHONG_DUOC.matcher(turn.g).matches()
+                && !turn.raw.contains(ReminderFollowUpResolverMessages.DUOC_KHONG)
+                && !turn.raw.contains(ReminderFollowUpResolverMessages.KHONG_PHAI)
+                || ReminderFollowUpResolverPatterns.ROI_HA_SAO_DAY.matcher(turn.n).matches()) return Decision.of(null);
         turn.words = FollowUpText.left(turn.timed.rest(), FollowUpText.TIME_FILL, turn.plain);
         turn.also = ReminderFollowUpResolverPatterns.CUNG_VAY_THE_NHAC.matcher(turn.tf).matches();
         if (turn.also && turn.timed.date() && !turn.timed.clock() && turn.live && !turn.talking && turn.focus != null && !turn.focus.isRecurring()
-                && FollowUpText.left(turn.timed.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, ReminderFollowUpResolverMessages.CUNG_VAY_THE_NHU_CA), turn.plain).isEmpty()) {
+                && FollowUpText.left(turn.timed.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE,
+                        ReminderFollowUpResolverMessages.CUNG_VAY_THE_NHU_CA), turn.plain).isEmpty()) {
             var parsed = parser.parse(ReminderFollowUpResolverMessages.NHAC.formatted(turn.timed.phrase()), turn.now);
-            if (parsed.ok()) return Decision.of(PhraseStep.as(ReminderFollowUpResolverCommands.NHAC_TOI.formatted(VnFormat.time(EverydayText.eventTime(turn.focus, turn.user)).replace(':', 'h'), parsed.eventAt().format(DateTimeFormatter.ofPattern("d/M/yyyy")), turn.focus.getContent())));
+            if (parsed.ok())
+                return Decision.of(PhraseStep.as(ReminderFollowUpResolverCommands.NHAC_TOI.formatted(
+                        VnFormat.time(EverydayText.eventTime(turn.focus, turn.user)).replace(':', 'h'), parsed.eventAt()
+                        .format(DateTimeFormatter.ofPattern("d/M/yyyy")), turn.focus.getContent())));
         }
         return Decision.next();
     }
 
     /** Đặt thêm việc khác, hoặc dời đúng lịch đang nói. */
     private Decision<PhraseStep> moveRecent(ReminderTurn turn) {
-        if (turn.live && !turn.talking && !turn.words.isEmpty() && turn.timed.clock() && (turn.also || ReminderFollowUpResolverPatterns.CON_VA_THEM_TIEN.matcher(ChatLanguage.fold(turn.raw)).matches()) && named(turn.items, turn.words).isEmpty()) {
-            String task = ReminderFollowUpResolverPatterns.NUA_NHE_NHA.matcher(ReminderFollowUpResolverPatterns.CON_VA_CA_THEM.matcher(turn.timed.rest()).replaceFirst("")).replaceFirst("").replaceAll("\\s+", " ").strip();
+        if (turn.live && !turn.talking && !turn.words.isEmpty() && turn.timed.clock()
+                && (turn.also || ReminderFollowUpResolverPatterns.CON_VA_THEM_TIEN.matcher(ChatLanguage.fold(turn.raw)).matches())
+                && named(turn.items, turn.words).isEmpty()) {
+            String task =
+                    ReminderFollowUpResolverPatterns.NUA_NHE_NHA.matcher(
+                            ReminderFollowUpResolverPatterns.CON_VA_CA_THEM.matcher(turn.timed.rest()).replaceFirst("")).replaceFirst("")
+                            .replaceAll("\\s+", " ").strip();
             if (task.length() >= 2) return Decision.of(PhraseStep.as(ReminderFollowUpResolverCommands.NHAC_TOI_2.formatted(turn.timed.phrase(), task)));
         }
         if (turn.also && !turn.words.isEmpty()) return Decision.of(null);
         if (turn.words.isEmpty()) {
-            if (turn.focus == null || !turn.pointed && (!turn.live || turn.talking) && !(turn.recent.at() > 0 && FollowUpText.marked(turn.raw))) return Decision.of(null);
+            if (turn.focus == null || !turn.pointed && (!turn.live || turn.talking)
+                    && !(turn.recent.at() > 0 && FollowUpText.marked(turn.raw))) return Decision.of(null);
             return Decision.of(reminderPhraseTranslator.moveTo(turn.user, turn.account, turn.focus, turn.timed.phrase(), turn.now));
         }
         return Decision.next();
@@ -352,18 +323,21 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         }
         final String value = when;
         if (hits.size() == 1) return Decision.of(reminderPhraseTranslator.moveTo(turn.user, turn.account, hits.getFirst(), value, turn.now));
-        return Decision.of(several(turn.user, turn.account, hits, ReminderFollowUpResolverMessages.BAN_MUON_DOI_LICH_NAO.formatted(value), i -> ReminderFollowUpResolverMessages.DOI_CAI_SO_SANG.formatted(i, value), turn.now));
+        return Decision.of(several(turn.user, turn.account, hits, ReminderFollowUpResolverMessages.BAN_MUON_DOI_LICH_NAO.formatted(value),
+                i -> ReminderFollowUpResolverMessages.DOI_CAI_SO_SANG.formatted(i, value), turn.now));
     }
 
     private PhraseStep drop(AppUser user, long account, Reminder item) {
         var prompt = edits.selectItem(user, account, true, item.getId(), true);
-        return new PhraseStep(null, new OutgoingMessage(ReminderFollowUpResolverMessages.LUC.formatted(item.getContent(), VnFormat.time(EverydayText.eventTime(item, user)), prompt.text()), prompt.buttons()));
+        return new PhraseStep(null, new OutgoingMessage(ReminderFollowUpResolverMessages.LUC.formatted(item.getContent(),
+                VnFormat.time(EverydayText.eventTime(item, user)), prompt.text()), prompt.buttons()));
     }
 
     private PhraseStep several(AppUser user, long account, List<Reminder> hits, String question, IntFunction<String> text, LocalDateTime now) {
         var all = reminders.upcoming(user.getId()).stream().map(Reminder::getId).toList();
         return new PhraseStep(null, choicePromptService.ask(account, question, null, hits.stream().limit(ConversationLimits.REMINDER_CHOICES)
-                .map(r -> new ChoiceOption(r.getContent() + " · " + VnFormat.when(EverydayText.at(r, user), now.toLocalDate()), text.apply(all.indexOf(r.getId()) + 1))).toArray(ChoiceOption[]::new)));
+                .map(r -> new ChoiceOption(r.getContent() + " · " + VnFormat.when(EverydayText.at(r, user), now.toLocalDate()),
+                        text.apply(all.indexOf(r.getId()) + 1))).toArray(ChoiceOption[]::new)));
     }
 
     private PhraseStep shift(AppUser user, long account, Reminder item, long minutes) {
@@ -375,7 +349,8 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
 
     /** Đổi việc cần nhắc hoặc ghi thêm vào việc đó. */
     private PhraseStep content(AppUser user, long account, Reminder item, String s, String f, String raw, LocalDateTime now) {
-        if (FollowUpText.span(s) != null || FollowUpText.timed(TimeWords.normalize(s, now.toLocalDate())) != null || MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(s)))) return null;
+        if (FollowUpText.span(s) != null || FollowUpText.timed(TimeWords.normalize(s, now.toLocalDate())) != null
+                || MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(s)))) return null;
         String whole = raw.strip(), wf = ChatLanguage.fold(whole);
         var add = ReminderFollowUpResolverPatterns.VA_THOI_NHO_MANG.matcher(wf);
         if (wf.startsWith(ConversationWords.VA_) && !add.matches()) add = ReminderFollowUpResolverPatterns.VA_MANG_CAM_DEM.matcher(wf);

@@ -37,7 +37,8 @@ public final class PageSummarizer {
             double sum = words.stream().mapToDouble(w -> Math.log1p(frequency.get(w)) + (title.contains(w) ? TITLE_BONUS : 0)).sum();
             scored.add(new Scored(i, sentences.get(i), sum / Math.max(6, words.size()) + (i < 3 ? OPENING_BONUS : 0)));
         }
-        return scored.stream().sorted(Comparator.comparingDouble(Scored::score).reversed()).limit(count).sorted(Comparator.comparingInt(Scored::at)).map(s -> cut(s.text())).toList();
+        return scored.stream().sorted(Comparator.comparingDouble(Scored::score).reversed()).limit(count)
+                .sorted(Comparator.comparingInt(Scored::at)).map(s -> cut(s.text())).toList();
     }
 
     /** Các câu có nhắc tới chủ đề. */
@@ -48,7 +49,8 @@ public final class PageSummarizer {
 
     private static List<String> sentences(PageContent page) {
         var out = new ArrayList<String>();
-        for (String paragraph : page.paragraphs()) for (String s : SENTENCE_END.split(paragraph)) if (s.strip().length() >= LinkConstants.MIN_SENTENCE && !out.contains(s.strip())) out.add(s.strip());
+        for (String paragraph : page.paragraphs()) for (String s : SENTENCE_END.split(paragraph)) if (s.strip()
+                .length() >= LinkConstants.MIN_SENTENCE && !out.contains(s.strip())) out.add(s.strip());
         return out;
     }
 

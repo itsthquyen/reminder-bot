@@ -31,7 +31,8 @@ public class DebtLedgerRepositoryImpl implements DebtLedgerRepository {
     private static final String UPDATE_REMINDER_STATUS_BY_USER_ID_AND_DEBT_ID_AND_STATUS =
             "update reminder set status='CANCELLED' where user_id=? and debt_id=? and status='PENDING'";
     private static final String INSERT_DEBT_EVENT2 =
-            "insert into debt_event(user_id,debt_id,kind,before_vnd,after_vnd,paid,occurred_on,created_at,reversal_of,request_key,wallet_id) values(?,?,?,?,?,?,?,?,?,?,?)";
+            "insert into debt_event(user_id,debt_id,kind,before_vnd,after_vnd,paid,occurred_on,created_at,reversal_of,request_key,wallet_id)"
+            + " values(?,?,?,?,?,?,?,?,?,?,?)";
 
     private final JdbcTemplate db;
     private final CryptoService crypto;
@@ -43,14 +44,18 @@ public class DebtLedgerRepositoryImpl implements DebtLedgerRepository {
 
     @Override
     public List<DebtView> findPersonalDebtByUserId(long uid) {
-        return db.query(FIND_PERSONAL_DEBT_BY_USER_ID, (rs,i)->new DebtView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getBoolean(5)?0:rs.getLong(3),rs.getLong(4),rs.getBoolean(6)), uid);
+        return db.query(FIND_PERSONAL_DEBT_BY_USER_ID,
+                (rs,i)->new DebtView(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getBoolean(5)?0:rs.getLong(3),rs.getLong(4),
+                rs.getBoolean(6)), uid);
     }
 
     @Override
     public List<DebtEventView> findDebtEventByUserId(String clause, Object[] userId) {
         return db.query("select id,debt_id,kind,before_vnd,after_vnd,paid,occurred_on,created_at,reversal_of,wallet_id,bill_id from debt_event where user_id=? "
-                        +clause+" order by id desc limit 50", (rs,i)->new DebtEventView(rs.getLong(1),rs.getLong(2),rs.getString(3),rs.getLong(4),rs.getLong(5),rs.getLong(6),
-                        rs.getObject(7,LocalDate.class),rs.getLong(8),rs.getObject(9,Long.class),rs.getObject(10,Long.class),rs.getObject(11,Long.class)), userId);
+                        +clause+" order by id desc limit 50", (rs,i)->new DebtEventView(rs.getLong(1),rs.getLong(2),rs.getString(3),
+                                rs.getLong(4),rs.getLong(5),rs.getLong(6),
+                        rs.getObject(7,LocalDate.class),rs.getLong(8),rs.getObject(9,Long.class),rs.getObject(10,Long.class),
+                                rs.getObject(11,Long.class)), userId);
     }
 
     @Override
@@ -75,7 +80,8 @@ public class DebtLedgerRepositoryImpl implements DebtLedgerRepository {
 
     @Override
     public Long sumDebtEventByUserIdAndReceivableAndOccurredOn(LocalDate from, Object [] userId) {
-        return db.queryForObject("select coalesce(sum(e.paid),0) from debt_event e join personal_debt d on d.id=e.debt_id and d.user_id=e.user_id where e.user_id=? and d.receivable=?"
+        return db.queryForObject("select coalesce(sum(e.paid),0) from debt_event e join personal_debt d on d.id=e.debt_id and "
+                + "d.user_id=e.user_id where e.user_id=? and d.receivable=?"
                 +(from==null?"":" and occurred_on>=? and occurred_on<?"), Long.class, userId);
     }
 
@@ -90,7 +96,8 @@ public class DebtLedgerRepositoryImpl implements DebtLedgerRepository {
     }
 
     @Override
-    public int insertDebtEvent2(long uid, long id, String kind, long before, long after, long paid, LocalDate date, long createdAt, Long reversal, Object requestKey, Long wallet) {
+    public int insertDebtEvent2(long uid, long id, String kind, long before, long after, long paid, LocalDate date, long createdAt,
+            Long reversal, Object requestKey, Long wallet) {
         return db.update(INSERT_DEBT_EVENT2, uid, id, kind, before, after, paid, date, createdAt, reversal, requestKey, wallet);
     }
 

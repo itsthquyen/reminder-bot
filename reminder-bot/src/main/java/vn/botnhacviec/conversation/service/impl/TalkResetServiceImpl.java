@@ -26,7 +26,8 @@ public class TalkResetServiceImpl implements TalkResetService {
     private final ConversationMemoryService memory;
     private final FeatureContextService features;
 
-    public TalkResetServiceImpl(ReminderDraftService plans, PersonalItemConversationService organizer, ExpenseConversationService spending, PhraseTeachingService coach, ShownItemMemoryService shown,
+    public TalkResetServiceImpl(ReminderDraftService plans, PersonalItemConversationService organizer, ExpenseConversationService spending,
+            PhraseTeachingService coach, ShownItemMemoryService shown,
                                 AssistantService assistant, MessageSendingService sender, ConversationMemoryService memory, FeatureContextService features) {
         this.plans = plans;
         this.organizer = organizer;

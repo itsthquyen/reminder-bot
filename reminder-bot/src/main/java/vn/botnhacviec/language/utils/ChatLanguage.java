@@ -12,7 +12,22 @@ public final class ChatLanguage {
     }
 
     public static String terms(String text) {
-        return ChatLanguagePatterns.MST_MA_SO_THUE.matcher(ChatLanguagePatterns.MSSV_MA_SINH_VIEN.matcher(ChatLanguagePatterns.NTN_NHU_NAO.matcher(ChatLanguagePatterns.KO_KH_KHONG_HOK.matcher(ChatLanguagePatterns.BN_BNH_BNHIU_BAO.matcher(ChatLanguagePatterns.CAN_CUOC_CONG_DAN.matcher(ChatLanguagePatterns.EMAIL_MAIL.matcher(ChatLanguagePatterns.BIEN_SO_XE_BSX.matcher(ChatLanguagePatterns.SINH_NHAT_SNHAT_SN.matcher(ChatLanguagePatterns.DIA_CHI_DCHI_DC.matcher(ChatLanguagePatterns.TAI_KHOAN_TK.matcher(ChatLanguagePatterns.SO_TAI_KHOAN_TK.matcher(ChatLanguagePatterns.SO_DIEN_THOAI_SDT.matcher(ChatLanguagePatterns.WI_FI_WF.matcher(ChatLanguagePatterns.PASSWORD.matcher(fold(text)).replaceAll("pass")).replaceAll("wifi")).replaceAll("sdt")).replaceAll("stk")).replaceAll("taikhoan")).replaceAll("diachi")).replaceAll("sinhnhat")).replaceAll("bienso")).replaceAll("email")).replaceAll("cccd")).replaceAll("bao nhieu")).replaceAll("khong")).replaceAll("the nao")).replaceAll("mssv")).replaceAll("mst")
+        return Rewrite.apply(fold(text),
+                Rewrite.every(ChatLanguagePatterns.PASSWORD, "pass"),
+                Rewrite.every(ChatLanguagePatterns.WI_FI_WF, "wifi"),
+                Rewrite.every(ChatLanguagePatterns.SO_DIEN_THOAI_SDT, "sdt"),
+                Rewrite.every(ChatLanguagePatterns.SO_TAI_KHOAN_TK, "stk"),
+                Rewrite.every(ChatLanguagePatterns.TAI_KHOAN_TK, "taikhoan"),
+                Rewrite.every(ChatLanguagePatterns.DIA_CHI_DCHI_DC, "diachi"),
+                Rewrite.every(ChatLanguagePatterns.SINH_NHAT_SNHAT_SN, "sinhnhat"),
+                Rewrite.every(ChatLanguagePatterns.BIEN_SO_XE_BSX, "bienso"),
+                Rewrite.every(ChatLanguagePatterns.EMAIL_MAIL, "email"),
+                Rewrite.every(ChatLanguagePatterns.CAN_CUOC_CONG_DAN, "cccd"),
+                Rewrite.every(ChatLanguagePatterns.BN_BNH_BNHIU_BAO, "bao nhieu"),
+                Rewrite.every(ChatLanguagePatterns.KO_KH_KHONG_HOK, "khong"),
+                Rewrite.every(ChatLanguagePatterns.NTN_NHU_NAO, "the nao"),
+                Rewrite.every(ChatLanguagePatterns.MSSV_MA_SINH_VIEN, "mssv"),
+                Rewrite.every(ChatLanguagePatterns.MST_MA_SO_THUE, "mst"))
                 .replaceAll("\\s+", " ");
     }
 
@@ -35,6 +50,22 @@ public final class ChatLanguage {
 
     /** Chỉ mở rộng từ viết tắt trong câu đặt lịch, không đụng vào giá trị ghi chú. */
     public static String reminder(String text) {
-        return ChatLanguagePatterns.LAM_NOP_BT.matcher(ChatLanguagePatterns.BTVN.matcher(ChatLanguagePatterns.NHAC_REMIND_MK_TO.matcher(ChatLanguagePatterns.REMINDER_PATTERN.matcher(ChatLanguagePatterns.REMINDER_PATTERN_2.matcher(ChatLanguagePatterns.TIENG_NX_NUA.matcher(ChatLanguagePatterns.PH_PHUT_MINS_NUA.matcher(ChatLanguagePatterns.NUA_NX.matcher(ChatLanguagePatterns.HNGAY_HANGNGAY.matcher(ChatLanguagePatterns.CNAY_CH_NAY_CHIEUNAY.matcher(ChatLanguagePatterns.TNAY_NAY_TOINAY.matcher(ChatLanguagePatterns.CMAI_CH_MAI.matcher(ChatLanguagePatterns.SMAI_MAI.matcher(ChatLanguagePatterns.NGMAI_NGAYMAI_NG_MAI.matcher(ChatLanguagePatterns.HNAY_NAY_HOMNAY.matcher(ChatLanguagePatterns.DAT_LICH_HEN_GIO.matcher(text).replaceFirst("")).replaceAll(ChatLanguageMessages.HOM_NAY)).replaceAll("mai")).replaceAll(ChatLanguageMessages.SANG_MAI)).replaceAll(ChatLanguageMessages.CHIEU_MAI)).replaceAll(ChatLanguageMessages.TOI_NAY)).replaceAll(ChatLanguageMessages.CHIEU_NAY)).replaceAll(ChatLanguageMessages.HANG_NGAY)).replaceAll(ChatLanguageMessages.REMINDER_TEXT_1_PHUT_NUA)).replaceAll(ChatLanguageMessages.REMINDER_TEXT_1_PHUT_NUA)).replaceAll(ChatLanguageMessages.REMINDER_TEXT_1_TIENG_NUA)).replaceAll(ChatLanguageMessages.REMINDER_TEXT_1_GIO_RUOI)).replaceAll("$1h$2")).replaceAll(ChatLanguageMessages.NHAC)).replaceAll(ChatLanguageMessages.BAI_TAP_VE_NHA)).replaceAll(ChatLanguageMessages.BAI_TAP);
+        return Rewrite.apply(text,
+                Rewrite.first(ChatLanguagePatterns.DAT_LICH_HEN_GIO, ""),
+                Rewrite.every(ChatLanguagePatterns.HNAY_NAY_HOMNAY, ChatLanguageMessages.HOM_NAY),
+                Rewrite.every(ChatLanguagePatterns.NGMAI_NGAYMAI_NG_MAI, "mai"),
+                Rewrite.every(ChatLanguagePatterns.SMAI_MAI, ChatLanguageMessages.SANG_MAI),
+                Rewrite.every(ChatLanguagePatterns.CMAI_CH_MAI, ChatLanguageMessages.CHIEU_MAI),
+                Rewrite.every(ChatLanguagePatterns.TNAY_NAY_TOINAY, ChatLanguageMessages.TOI_NAY),
+                Rewrite.every(ChatLanguagePatterns.CNAY_CH_NAY_CHIEUNAY, ChatLanguageMessages.CHIEU_NAY),
+                Rewrite.every(ChatLanguagePatterns.HNGAY_HANGNGAY, ChatLanguageMessages.HANG_NGAY),
+                Rewrite.every(ChatLanguagePatterns.NUA_NX, ChatLanguageMessages.REMINDER_TEXT_1_PHUT_NUA),
+                Rewrite.every(ChatLanguagePatterns.PH_PHUT_MINS_NUA, ChatLanguageMessages.REMINDER_TEXT_1_PHUT_NUA),
+                Rewrite.every(ChatLanguagePatterns.TIENG_NX_NUA, ChatLanguageMessages.REMINDER_TEXT_1_TIENG_NUA),
+                Rewrite.every(ChatLanguagePatterns.REMINDER_PATTERN_2, ChatLanguageMessages.REMINDER_TEXT_1_GIO_RUOI),
+                Rewrite.every(ChatLanguagePatterns.REMINDER_PATTERN, "$1h$2"),
+                Rewrite.every(ChatLanguagePatterns.NHAC_REMIND_MK_TO, ChatLanguageMessages.NHAC),
+                Rewrite.every(ChatLanguagePatterns.BTVN, ChatLanguageMessages.BAI_TAP_VE_NHA),
+                Rewrite.every(ChatLanguagePatterns.LAM_NOP_BT, ChatLanguageMessages.BAI_TAP));
     }
 }

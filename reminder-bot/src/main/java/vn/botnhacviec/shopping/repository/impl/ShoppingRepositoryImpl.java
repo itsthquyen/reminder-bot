@@ -15,10 +15,12 @@ import java.util.Optional;
 @Repository
 public class ShoppingRepositoryImpl implements ShoppingRepository {
 
-    private static final String FIND_LATEST_PRIVATE = "select id from shopping_list where user_id=? and workspace_id is null and status=? order by id desc limit 1";
+    private static final String FIND_LATEST_PRIVATE =
+            "select id from shopping_list where user_id=? and workspace_id is null and status=? order by id desc limit 1";
     private static final String FIND_LATEST_SHARED = "select id from shopping_list where workspace_id=? and status=? order by id desc limit 1";
     private static final String FIND_LIST = "select id,user_id,workspace_id,title_enc from shopping_list where id=?";
-    private static final String FIND_ITEMS = "select id,list_id,title_enc,quantity_text,note_enc,added_by,assigned_to,checked_by from shopping_item where list_id=? order by id";
+    private static final String FIND_ITEMS =
+            "select id,list_id,title_enc,quantity_text,note_enc,added_by,assigned_to,checked_by from shopping_item where list_id=? order by id";
     private static final String FIND_LIST_OF_ITEM = "select list_id from shopping_item where id=?";
     private static final String INSERT_LIST = "insert into shopping_list(user_id,workspace_id,title_enc,status,created_at) values(?,?,?,?,?)";
     private static final String FIND_NEWEST_ID = "select max(id) from shopping_list where user_id=?";
@@ -51,7 +53,8 @@ public class ShoppingRepositoryImpl implements ShoppingRepository {
     @Override
     public Optional<ShoppingList> findById(long listId) {
         var items = db.query(FIND_ITEMS, (rs, i) -> new ShoppingItem(rs.getLong(1), rs.getLong(2), crypto.decryptText(rs.getString(3)),
-                rs.getString(4), crypto.decryptText(rs.getString(5)), rs.getObject(6, Long.class), rs.getObject(7, Long.class), rs.getObject(8, Long.class)), listId);
+                rs.getString(4), crypto.decryptText(rs.getString(5)), rs.getObject(6, Long.class), rs.getObject(7, Long.class),
+                        rs.getObject(8, Long.class)), listId);
         return db.query(FIND_LIST, (rs, i) -> new ShoppingList(rs.getLong(1), rs.getLong(2), rs.getObject(3, Long.class),
                 crypto.decryptText(rs.getString(4)), items), listId).stream().findFirst();
     }

@@ -104,7 +104,8 @@ public class RainAlertHandlerImpl implements FeatureHandler {
         Matcher trip = TRIP.matcher(message.folded());
         if (!trip.matches()) return Optional.empty();
         String span = message.original(trip, 1);
-        LocalDate day = WEEKEND.matcher(trip.group(1)).matches() ? message.today().with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY)) : when.date(span, message.now()).orElse(null);
+        LocalDate day = WEEKEND.matcher(trip.group(1)).matches() ? message.today().with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY))
+                : when.date(span, message.now()).orElse(null);
         if (day == null) return Optional.empty();
         var at = when.time(span, message.now());
         String to = HOME_TOWN.matcher(trip.group(2)).matches() ? null : message.original(trip, 2);
@@ -113,7 +114,8 @@ public class RainAlertHandlerImpl implements FeatureHandler {
         var saved = alerts.save(new RainAlertTime(user, Label.TRIP, WeatherAlertConstants.ALL_DAYS, day, at.orElse(WeatherAlertConstants.TRIP_CHECK), to));
         alerts.change(user, s -> s.setEnabled(true));
         open(message, WeatherAlertConstants.TRIP_STEP);
-        return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_TRIP).with(ResultFields.DATE, day).with(ResultFields.PLACE, to).say(WeatherAlertMessages.TRIP_ADDED.formatted(WeatherRuleView.day(day, message.today()),
+        return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_TRIP).with(ResultFields.DATE, day).with(ResultFields.PLACE, to)
+                .say(WeatherAlertMessages.TRIP_ADDED.formatted(WeatherRuleView.day(day, message.today()),
                 alerts.placeFor(user, saved).name(), at.map(t -> WeatherAlertMessages.TRIP_WHEN.formatted(VnFormat.time(t))).orElse(""))));
     }
 
@@ -124,7 +126,8 @@ public class RainAlertHandlerImpl implements FeatureHandler {
             case EXTRA -> WeatherAlertMessages.EXTRA;
             case TRIP -> WeatherAlertMessages.TRIP;
         }, VnFormat.time(t.getAt()), WeatherAlertMessages.TIME_DAYS.formatted(t.getOnDay() != null ? WeatherRuleView.DAY.format(t.getOnDay())
-                : t.getDays().equals(WeatherAlertConstants.WEEKDAYS) ? WeatherAlertMessages.WEEKDAYS : t.getDays().equals(WeatherAlertConstants.ALL_DAYS) ? WeatherAlertMessages.EVERY_DAY
+                : t.getDays().equals(WeatherAlertConstants.WEEKDAYS) ? WeatherAlertMessages.WEEKDAYS
+                        : t.getDays().equals(WeatherAlertConstants.ALL_DAYS) ? WeatherAlertMessages.EVERY_DAY
                 : t.getDays().chars().mapToObj(c -> VnFormat.dayName(DayOfWeek.of(c - '0'))).collect(Collectors.joining(", "))),
                 t.getPlace() == null ? "" : WeatherAlertMessages.TIME_PLACE.formatted(t.getPlace()))).collect(Collectors.joining());
     }
@@ -132,8 +135,10 @@ public class RainAlertHandlerImpl implements FeatureHandler {
     private FeatureResult set(FeatureMessage message, Consumer<RainAlertSetting> change) {
         var s = alerts.change(message.userId(), change);
         open(message, "");
-        String extra = (s.isHeavyOnly() ? WeatherAlertMessages.ALERT_HEAVY : "") + (s.getVehicle() == null ? "" : WeatherAlertMessages.ALERT_VEHICLE.formatted(s.getVehicle()));
-        return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).say(WeatherAlertMessages.ALERT_CHANGED.formatted(VnFormat.duration(s.getBeforeMinutes()), extra, lines(message.userId())));
+        String extra = (s.isHeavyOnly() ? WeatherAlertMessages.ALERT_HEAVY : "")
+                + (s.getVehicle() == null ? "" : WeatherAlertMessages.ALERT_VEHICLE.formatted(s.getVehicle()));
+        return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET)
+                .say(WeatherAlertMessages.ALERT_CHANGED.formatted(VnFormat.duration(s.getBeforeMinutes()), extra, lines(message.userId())));
     }
 
     // ------------------------------------------------------------------ chỉnh
@@ -145,7 +150,9 @@ public class RainAlertHandlerImpl implements FeatureHandler {
             int minutes = Math.clamp(Integer.parseInt(before.group(1)), 5, 180);
             return Optional.of(set(message, s -> s.setBeforeMinutes(minutes)).with(ResultFields.BEFORE, minutes));
         }
-        if (EARLIER.matcher(said).matches()) return Optional.of(set(message, s -> s.setBeforeMinutes(s.getBeforeMinutes() + WeatherAlertConstants.EARLIER_BY_MINUTES)).with(ResultFields.BEFORE, "more"));
+        if (EARLIER.matcher(said).matches()) return Optional.of(set(message,
+                s -> s.setBeforeMinutes(s.getBeforeMinutes() + WeatherAlertConstants.EARLIER_BY_MINUTES))
+                .with(ResultFields.BEFORE, "more"));
         if (LIGHT_IS_FINE.matcher(said).matches()) return Optional.of(set(message, s -> s.setHeavyOnly(true)).with(ResultFields.MIN, "moderate"));
         Matcher places = PLACES.matcher(said);
         if (places.matches()) {
@@ -159,7 +166,9 @@ public class RainAlertHandlerImpl implements FeatureHandler {
         Matcher vehicle = VEHICLE.matcher(said);
         if (vehicle.matches()) {
             String by = message.original(vehicle, vehicle.group(1) != null ? 1 : 2);
-            return Optional.of(set(message, s -> s.setVehicle(by)).with(ResultFields.VEHICLE, vehicle.group(1) != null && vehicle.group(1).equals(WeatherAlertWords.BO) ? message.text() : by));
+            return Optional.of(set(message, s -> s.setVehicle(by))
+                    .with(ResultFields.VEHICLE, vehicle.group(1) != null && vehicle.group(1).equals(WeatherAlertWords.BO) ? message.text()
+                    : by));
         }
         if (OFF.matcher(said).matches()) {
             alerts.change(message.userId(), s -> s.setEnabled(false));
@@ -189,7 +198,8 @@ public class RainAlertHandlerImpl implements FeatureHandler {
             t.setNote(message.original(extra, 1));
             alerts.save(t);
             open(message, "");
-            return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_ADD).with(ResultFields.TIME, at).say(WeatherAlertMessages.ALERT_ADDED.formatted(VnFormat.time(at), lines(user)));
+            return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_ADD).with(ResultFields.TIME, at)
+                    .say(WeatherAlertMessages.ALERT_ADDED.formatted(VnFormat.time(at), lines(user)));
         });
         Matcher leave = NEW_LEAVE.matcher(said);
         if (leave.matches()) return when.time(message.original(leave, 1), message.now()).map(at -> {
@@ -218,15 +228,18 @@ public class RainAlertHandlerImpl implements FeatureHandler {
         });
         alerts.save(new RainAlertTime(user, Label.RETURN, weekly ? digit : WeatherAlertConstants.ALL_DAYS, weekly ? null : day.get(), at.get(), null));
         open(message, "");
-        String code = List.of(WeatherAlertCodes.MO, WeatherAlertCodes.TU, WeatherAlertCodes.WE, WeatherAlertCodes.TH, WeatherAlertCodes.FR, WeatherAlertCodes.SA, WeatherAlertCodes.SU).get(day.get().getDayOfWeek().getValue() - 1);
+        String code = List.of(WeatherAlertCodes.MO, WeatherAlertCodes.TU, WeatherAlertCodes.WE, WeatherAlertCodes.TH, WeatherAlertCodes.FR,
+                WeatherAlertCodes.SA, WeatherAlertCodes.SU).get(day.get().getDayOfWeek().getValue() - 1);
         return Optional.of(weekly ? set(message, s -> { }).with(ResultFields.DAY, code).with(ResultFields.RETURN, at.get())
-                : FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_ONCE).with(ResultFields.DATE, day.get()).with(ResultFields.RETURN, at.get()).say(WeatherAlertMessages.ALERT_ONCE.formatted(WeatherRuleView.DAY.format(day.get()), VnFormat.time(at.get()))));
+                : FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_ONCE).with(ResultFields.DATE, day.get()).with(ResultFields.RETURN, at.get())
+                        .say(WeatherAlertMessages.ALERT_ONCE.formatted(WeatherRuleView.DAY.format(day.get()), VnFormat.time(at.get()))));
     }
 
     private FeatureResult skip(FeatureMessage message, LocalDate day) {
         alerts.change(message.userId(), s -> s.setSkipOn(day));
         open(message, "");
-        return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SKIP).with(ResultFields.DATE, day).say(WeatherAlertMessages.ALERT_SKIP.formatted(WeatherRuleView.DAY.format(day)));
+        return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SKIP).with(ResultFields.DATE, day)
+                .say(WeatherAlertMessages.ALERT_SKIP.formatted(WeatherRuleView.DAY.format(day)));
     }
 
     // ------------------------------------------------------------------ vừa báo mưa
@@ -234,10 +247,12 @@ public class RainAlertHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> warned(FeatureMessage message) {
         String said = message.folded();
         if (THANKS.matcher(said).matches()) return Optional.of(FeatureResult.of(WeatherAlertCodes.ACK).say(WeatherAlertMessages.WELCOME));
-        if (NOT_RAINING.matcher(said).matches()) return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_FEEDBACK).with(ResultFields.WRONG, true).say(WeatherAlertMessages.FEEDBACK_WRONG));
+        if (NOT_RAINING.matcher(said).matches()) return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_FEEDBACK)
+                .with(ResultFields.WRONG, true).say(WeatherAlertMessages.FEEDBACK_WRONG));
         if (TOO_LATE.matcher(said).matches()) {
             var s = alerts.change(message.userId(), x -> x.setBeforeMinutes(x.getBeforeMinutes() + WeatherAlertConstants.EARLIER_BY_MINUTES));
-            return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_FEEDBACK).with(ResultFields.LATE, true).say(WeatherAlertMessages.FEEDBACK_LATE.formatted(VnFormat.duration(s.getBeforeMinutes()))));
+            return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_FEEDBACK).with(ResultFields.LATE, true)
+                    .say(WeatherAlertMessages.FEEDBACK_LATE.formatted(VnFormat.duration(s.getBeforeMinutes()))));
         }
         return FORWARD.matcher(said).matches() ? Optional.of(FeatureResult.ask(WeatherAlertMessages.CANNOT_SEND)) : Optional.empty();
     }
@@ -258,16 +273,20 @@ public class RainAlertHandlerImpl implements FeatureHandler {
         if (delay.matches()) return when.date(message.original(delay, 1), message.now()).map(day -> {
             trip.get().setOnDay(day);
             alerts.save(trip.get());
-            return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.DATE, day).say(WeatherAlertMessages.TRIP_MOVED.formatted(WeatherRuleView.DAY.format(day)));
+            return FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.DATE, day)
+                    .say(WeatherAlertMessages.TRIP_MOVED.formatted(WeatherRuleView.DAY.format(day)));
         });
         if (NEXT_DAY_RETURN.matcher(said).matches()) {
             LocalDate back = trip.get().getOnDay().plusDays(1);
-            alerts.save(new RainAlertTime(message.userId(), Label.EXTRA, WeatherAlertConstants.ALL_DAYS, back, WeatherAlertConstants.TRIP_CHECK, trip.get().getPlace()));
-            return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.RETURN_DATE, "next_day").say(WeatherAlertMessages.TRIP_RETURN.formatted(WeatherRuleView.DAY.format(back))));
+            alerts.save(new RainAlertTime(message.userId(), Label.EXTRA, WeatherAlertConstants.ALL_DAYS, back,
+                    WeatherAlertConstants.TRIP_CHECK, trip.get().getPlace()));
+            return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.RETURN_DATE, "next_day")
+                    .say(WeatherAlertMessages.TRIP_RETURN.formatted(WeatherRuleView.DAY.format(back))));
         }
         if (FROM_EVENING.matcher(said).matches()) {
             // Báo trước đủ lâu để rơi vào tối hôm trước chuyến đi
-            alerts.save(new RainAlertTime(message.userId(), Label.EXTRA, WeatherAlertConstants.ALL_DAYS, trip.get().getOnDay().minusDays(1), WeatherAlertConstants.EVENING_CHECK, trip.get().getPlace()));
+            alerts.save(new RainAlertTime(message.userId(), Label.EXTRA, WeatherAlertConstants.ALL_DAYS, trip.get().getOnDay()
+                    .minusDays(1), WeatherAlertConstants.EVENING_CHECK, trip.get().getPlace()));
             return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.BEFORE, "evening").say(WeatherAlertMessages.TRIP_EVENING));
         }
         if (ROUTE.matcher(said).matches()) return Optional.of(FeatureResult.ask(WeatherAlertMessages.ROUTE));
@@ -275,7 +294,8 @@ public class RainAlertHandlerImpl implements FeatureHandler {
         if (with.matches()) {
             trip.get().setNote(message.text());
             alerts.save(trip.get());
-            return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.NOTE, message.original(with, 1)).say(WeatherAlertMessages.TRIP_NOTE.formatted(message.text())));
+            return Optional.of(FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_SET).with(ResultFields.NOTE, message.original(with, 1))
+                    .say(WeatherAlertMessages.TRIP_NOTE.formatted(message.text())));
         }
         var other = settings(message);
         open(message, WeatherAlertConstants.TRIP_STEP);

@@ -18,7 +18,8 @@ public final class ItemEditText {
         if (after.startsWith(ConversationWords.TOAN_BO_)) return value.substring(8).strip();
         if (ChatIntent.detect(value) == ChatIntent.SAVE || ItemEditTextPatterns.LA.matcher(after).matches()) return value;
         var split = ItemEditTextPatterns.ASSIGN.matcher(before);
-        if (split.find() && !before.startsWith(ConversationWords.HTTP) && !ItemEditTextPatterns.REPLACE_VALUE_PATTERN.matcher(before.substring(0, split.start())).matches()) {
+        if (split.find() && !before.startsWith(ConversationWords.HTTP)
+                && !ItemEditTextPatterns.REPLACE_VALUE_PATTERN.matcher(before.substring(0, split.start())).matches()) {
             return original.substring(0, split.end()) + value;
         }
         var place = ItemEditTextPatterns.DE_GUI_CAT_NAM.matcher(before);

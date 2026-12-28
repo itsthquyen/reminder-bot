@@ -44,7 +44,8 @@ public class PriceHandlerImpl implements FeatureHandler {
         if (context.value().isEmpty()) return Optional.empty();
         var talk = PriceTalk.decode(context.value());
         if (context.at(PriceConstants.WATCH_STEP)) return watching.answer(message, talk, context.step());
-        var first = context.at(PriceConstants.CONVERT_STEP) ? conversions.answer(message, talk, context.step()) : questions.answer(message, talk, context.step()).or(() -> conversions.answer(message, talk, context.step()));
+        var first = context.at(PriceConstants.CONVERT_STEP) ? conversions.answer(message, talk, context.step())
+                : questions.answer(message, talk, context.step()).or(() -> conversions.answer(message, talk, context.step()));
         return first.or(() -> watching.answer(message, null, ""));
     }
 }

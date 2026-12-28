@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record ReportDto(LocalDate today, LocalDate from, LocalDate to, long income, long expense,
-                     long repayments, long collections,long advanced,List<WalletView> wallets,List<BudgetLimit> budgets, List<TripDto> trips, List<EntryDto> entries) {
+                     long repayments, long collections,long advanced,List<WalletView> wallets,List<BudgetLimit> budgets,
+                             List<TripDto> trips, List<EntryDto> entries) {
     public List<String> getExpenseCategories() { return ExpenseCategory.GROUPS; }
 }

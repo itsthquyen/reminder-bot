@@ -50,11 +50,17 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     private static final String HOME_FEED = "/home.rss";
     private static final String HOT_FEED = "/su-kien.rss";
     /** Chủ đề → tên tệp RSS và tên hiện cho người dùng. */
-    private static final Map<String, String[]> FEEDS = Map.ofEntries(feed("the thao", "the-thao", DailyInfoMessages.THE_THAO), feed("bong da", "the-thao", DailyInfoMessages.THE_THAO),
-            feed("kinh te", "kinh-doanh", "kinh doanh"), feed("kinh doanh", "kinh-doanh", "kinh doanh"), feed("tai chinh", "kinh-doanh", "kinh doanh"), feed("chung khoan", "kinh-doanh", "kinh doanh"),
-            feed("the gioi", "the-gioi", DailyInfoMessages.THE_GIOI), feed("quoc te", "the-gioi", DailyInfoMessages.THE_GIOI), feed("phap luat", "phap-luat", DailyInfoMessages.PHAP_LUAT), feed("giai tri", "giai-tri", DailyInfoMessages.GIAI_TRI), feed("showbiz", "giai-tri", DailyInfoMessages.GIAI_TRI),
-            feed("cong nghe", "cong-nghe", DailyInfoMessages.CONG_NGHE), feed("suc khoe", "suc-khoe", DailyInfoMessages.SUC_KHOE), feed("giao duc", "giao-duc", DailyInfoMessages.GIAO_DUC),
-            feed("thoi su", "thoi-su", DailyInfoMessages.THOI_SU), feed("chinh tri", "thoi-su", DailyInfoMessages.THOI_SU), feed("trong nuoc", "thoi-su", DailyInfoMessages.THOI_SU));
+    private static final Map<String, String[]> FEEDS =
+            Map.ofEntries(feed("the thao", "the-thao", DailyInfoMessages.THE_THAO), feed("bong da", "the-thao", DailyInfoMessages.THE_THAO),
+            feed("kinh te", "kinh-doanh", "kinh doanh"), feed("kinh doanh", "kinh-doanh", "kinh doanh"),
+                    feed("tai chinh", "kinh-doanh", "kinh doanh"), feed("chung khoan", "kinh-doanh", "kinh doanh"),
+            feed("the gioi", "the-gioi", DailyInfoMessages.THE_GIOI), feed("quoc te", "the-gioi", DailyInfoMessages.THE_GIOI),
+                    feed("phap luat", "phap-luat", DailyInfoMessages.PHAP_LUAT), feed("giai tri", "giai-tri", DailyInfoMessages.GIAI_TRI),
+                    feed("showbiz", "giai-tri", DailyInfoMessages.GIAI_TRI),
+            feed("cong nghe", "cong-nghe", DailyInfoMessages.CONG_NGHE), feed("suc khoe", "suc-khoe", DailyInfoMessages.SUC_KHOE),
+                    feed("giao duc", "giao-duc", DailyInfoMessages.GIAO_DUC),
+            feed("thoi su", "thoi-su", DailyInfoMessages.THOI_SU), feed("chinh tri", "thoi-su", DailyInfoMessages.THOI_SU),
+                    feed("trong nuoc", "thoi-su", DailyInfoMessages.THOI_SU));
 
     private static Map.Entry<String, String[]> feed(String word, String file, String name) { return Map.entry(word, new String[]{file, name}); }
 
@@ -65,7 +71,9 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     private final DailyInfoRepository repository;
     private final TimeProvider time;
     private final boolean enabled;
-    private final String weatherUrl, geocodeUrl, newsUrl;
+    private final String weatherUrl;
+    private final String geocodeUrl;
+    private final String newsUrl;
     private final Map<String, Cached<Map<String, Object>>> weather = new ConcurrentHashMap<>();
     private final Map<String, Cached<List<NewsHeadline>>> news = new ConcurrentHashMap<>();
 
@@ -133,8 +141,10 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         turn.command = DailyInfoPatterns.COMMAND.matcher(turn.f);
         turn.set = DailyInfoPatterns.SET.matcher(turn.f);
         // "bất kỳ", "tất cả" bỏ dấu trùng "bật", "tắt"
-        turn.news = DailyInfoPatterns.NEWS.matcher(ChatLanguage.fold(DailyInfoPatterns.BAT_KY_CU_TAT.matcher(turn.clean).replaceAll(" ").replaceAll("\\s+", " "))).matches();
-        turn.asks = (DailyInfoPatterns.WEATHER.matcher(turn.clean).find() || DailyInfoPatterns.GEAR.matcher(turn.text.strip()).find()) && !DailyInfoPatterns.NOT_WEATHER.matcher(turn.clean).find();
+        turn.news = DailyInfoPatterns.NEWS.matcher(ChatLanguage.fold(DailyInfoPatterns.BAT_KY_CU_TAT.matcher(turn.clean).replaceAll(" ")
+                .replaceAll("\\s+", " "))).matches();
+        turn.asks = (DailyInfoPatterns.WEATHER.matcher(turn.clean).find() || DailyInfoPatterns.GEAR.matcher(turn.text.strip()).find())
+                && !DailyInfoPatterns.NOT_WEATHER.matcher(turn.clean).find();
         return Decision.next();
     }
 
@@ -148,13 +158,15 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         }
         if (!turn.news && !turn.set.matches() && !turn.asks) return Decision.of(Optional.empty());
         if (!enabled) return Decision.of(Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN));
-        if (turn.set.matches()) return Decision.of(Optional.of(choose(turn.userId, turn.zone, turn.set.group(1) != null ? turn.set.group(1) : turn.set.group(2))));
+        if (turn.set.matches()) return Decision.of(Optional.of(choose(turn.userId, turn.zone, turn.set.group(1) != null ? turn.set.group(1)
+                : turn.set.group(2))));
         if (turn.news) {
             var topic = DailyInfoPatterns.TOPIC.matcher(turn.f);
             String[] feed = topic.find() ? FEEDS.get(topic.group(1)) : null;
             // Chỉ nguồn mặc định có tệp riêng cho từng chủ đề
             boolean byTopic = feed != null && newsUrl.endsWith("/home.rss");
-            String section = byTopic ? newsSection(DailyLimits.HEADLINES, DailyInfoPatterns.HOME_RSS.matcher(newsUrl).replaceFirst(feed[0] + ".rss"), DailyInfoMessages.TIN.formatted(feed[1])) : newsSection(DailyLimits.HEADLINES);
+            String section = byTopic ? newsSection(DailyLimits.HEADLINES, DailyInfoPatterns.HOME_RSS.matcher(newsUrl)
+                    .replaceFirst(feed[0] + ".rss"), DailyInfoMessages.TIN.formatted(feed[1])) : newsSection(DailyLimits.HEADLINES);
             return Decision.of(Optional.of(section.isEmpty() ? DailyInfoMessages.CHUA_LAY_DUOC_TIN_LUC
                     : section + (feed != null && !byTopic ? DailyInfoMessages.MINH_CHUA_LOC_DUOC_TIN : "")));
         }
@@ -164,12 +176,14 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     /** Tên nơi là phần còn lại sau khi bỏ các từ hỏi thời tiết. */
     private Decision<Optional<String>> findPlace(DailyQuestion turn) {
-        turn.where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(turn.clean).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
+        turn.where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(turn.clean).replaceAll(" ")).replaceAll(" ")
+                .replaceAll("\\s+", " ").strip();
         var tricky = DailyInfoPatterns.TRICKY_PLACE.matcher(turn.clean);
         if (tricky.find()) turn.where = tricky.group(1);
         turn.place = place(turn.userId);
         if (turn.where.length() >= 2) {
-            boolean named = tricky.reset().find() || turn.where.chars().anyMatch(Character::isUpperCase) || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(turn.f).matches();
+            boolean named = tricky.reset().find() || turn.where.chars().anyMatch(Character::isUpperCase)
+                    || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(turn.f).matches();
             if (!named || turn.where.length() > DailyLimits.MAX_PLACE_ASKED) return Decision.of(Optional.empty());
             UserPlace found = find(turn.where);
             if (found == null) return Decision.of(Optional.of(DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI.formatted(turn.where)));
@@ -192,13 +206,18 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         } else {
             var wd = DailyInfoPatterns.THU_HAI_BA_TU.matcher(turn.f);
             if (wd.find()) {
-                int d = wd.group(2) != null ? 7 : wd.group(1).matches("\\d") ? Integer.parseInt(wd.group(1)) - 1 : List.of("hai", "ba", "tu", "nam", "sau", "bay").indexOf(wd.group(1)) + 1;
+                int d = wd.group(2) != null ? 7 : wd.group(1).matches("\\d") ? Integer.parseInt(wd.group(1)) - 1
+                        : List.of("hai", "ba", "tu", "nam", "sau", "bay").indexOf(wd.group(1)) + 1;
                 from = to = DailyInfoPatterns.TUAN_SAU_TOI.matcher(turn.f).matches() ? today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
                         : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
             } else if (DailyInfoPatterns.TUAN_MAY_NGAY_TOI.matcher(turn.f).matches()) to = today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD);
         }
-        if (from.isBefore(today) || from.isAfter(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD))) return Decision.of(Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD).format(DateTimeFormatter.ofPattern("dd/MM")))));
-        if (from.equals(today) && to.equals(today)) return Decision.of(Optional.of(turn.where.length() < 2 ? today(turn.userId, turn.zone) : orSorry(now(turn.place, turn.zone))));
+        if (from.isBefore(today)
+                || from.isAfter(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD)))
+                    return Decision.of(Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(
+                            today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD).format(DateTimeFormatter.ofPattern("dd/MM")))));
+        if (from.equals(today) && to.equals(today)) return Decision.of(Optional.of(turn.where.length() < 2 ? today(turn.userId, turn.zone)
+                : orSorry(now(turn.place, turn.zone))));
         return Decision.of(Optional.of(orSorry(days(turn.place, turn.zone, today, from, to))));
     }
 
@@ -296,7 +315,8 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         if (body == null) return "";
         try {
             var daily = (Map<?, ?>) body.get("daily");
-            var out = new StringBuilder(DailyInfoMessages.THOI_TIET).append(p.name()).append(": ").append(sky(((Number) first(daily, "weather_code")).intValue()))
+            var out = new StringBuilder(DailyInfoMessages.THOI_TIET).append(p.name()).append(": ")
+                    .append(sky(((Number) first(daily, "weather_code")).intValue()))
                     .append(DailyInfoMessages.BAY_GIO).append(degrees(((Map<?, ?>) body.get("current")).get("temperature_2m")))
                     .append(DailyInfoMessages.CA_NGAY).append(degrees(first(daily, "temperature_2m_min")))
                     .append(DailyInfoMessages.DEN).append(degrees(first(daily, "temperature_2m_max")));
@@ -325,7 +345,8 @@ public class DailyInfoServiceImpl implements DailyInfoService {
                 Object rain = ((List<?>) daily.get("precipitation_probability_max")).get(i);
                 out.append("\n").append(VnFormat.dayName(d.getDayOfWeek())).append(d.format(DateTimeFormatter.ofPattern(" dd/MM")))
                         .append(": ").append(sky(((Number) codes.get(i)).intValue()))
-                        .append(", ").append(degrees(((List<?>) daily.get("temperature_2m_min")).get(i))).append(DailyInfoMessages.DEN).append(degrees(((List<?>) daily.get("temperature_2m_max")).get(i)));
+                        .append(", ").append(degrees(((List<?>) daily.get("temperature_2m_min")).get(i))).append(DailyInfoMessages.DEN)
+                                .append(degrees(((List<?>) daily.get("temperature_2m_max")).get(i)));
                 if (rain instanceof Number n) out.append(DailyInfoMessages.KHA_NANG_MUA_2).append(n.intValue()).append('%');
                 shown++;
             }

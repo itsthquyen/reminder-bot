@@ -92,7 +92,8 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
         if (BudgetPatterns.ALL.equals(talking)) return more(message);
         if (talking != null && STILL_LEFT.matcher(said).matches()) return Optional.of(daily(message));
         // Vừa ghi một khoản chi xong thì đã đổi chuyện, nhưng các câu này chỉ có nghĩa khi có hạn mức
-        boolean aboutLimit = STILL_LEFT.matcher(said).matches() || CAN_BUY.matcher(said).matches() || WHAT_IF.matcher(said).matches() || DAILY_CATEGORY.matcher(said).matches();
+        boolean aboutLimit = STILL_LEFT.matcher(said).matches() || CAN_BUY.matcher(said).matches() || WHAT_IF.matcher(said).matches()
+                || DAILY_CATEGORY.matcher(said).matches();
         return aboutLimit && insights.allowance(message.userId(), null, message.today()).isPresent() ? more(message) : Optional.empty();
     }
 
@@ -143,8 +144,10 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
         contexts.open(message.accountId(), kind(), "", from.toString());
         var a = found.get();
         if (a.left() <= 0) return result.say(InsightMessages.DAILY_OVER.formatted(money(a.limit()), money(-a.left())));
-        String text = InsightMessages.DAILY.formatted(category == null ? InsightMessages.MONTH : InsightMessages.CATEGORY.formatted(category), money(a.perDay()),
-                from.equals(message.today()) ? "" : InsightMessages.FROM_DAY.formatted(DAY.format(from)), money(a.limit()), money(a.spent()), money(a.left()), a.daysLeft());
+        String text = InsightMessages.DAILY.formatted(category == null ? InsightMessages.MONTH
+                : InsightMessages.CATEGORY.formatted(category), money(a.perDay()),
+                from.equals(message.today()) ? "" : InsightMessages.FROM_DAY.formatted(DAY.format(from)), money(a.limit()),
+                        money(a.spent()), money(a.left()), a.daysLeft());
         return result.say(a.unpaidBills() > 0 ? text + InsightMessages.DAILY_BILLS.formatted(money(a.unpaidBills())) : text);
     }
 
@@ -159,7 +162,8 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
         var from = FROM_DAY.matcher(said);
         if (from.matches()) {
             var parsed = parser.parse(message.original(from, 1), message.now());
-            if (parsed.eventAt() != null) return Optional.of(allowance(message, null, parsed.eventAt().toLocalDate(), "from", parsed.eventAt().toLocalDate().toString()));
+            if (parsed.eventAt() != null) return Optional.of(allowance(message, null, parsed.eventAt().toLocalDate(), "from",
+                    parsed.eventAt().toLocalDate().toString()));
         }
         return check(message).or(() -> byCategory(message));
     }
@@ -178,7 +182,8 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
     }
 
     private Optional<FeatureResult> explain(FeatureMessage message) {
-        return insights.allowance(message.userId(), null, message.today()).map(a -> FeatureResult.of(InsightCodes.BUDGET_EXPLAIN).say(InsightMessages.EXPLAIN.formatted(
+        return insights.allowance(message.userId(), null, message.today())
+                .map(a -> FeatureResult.of(InsightCodes.BUDGET_EXPLAIN).say(InsightMessages.EXPLAIN.formatted(
                 money(a.limit() - a.spent()), a.unpaidBills() > 0 ? InsightMessages.EXPLAIN_BILLS.formatted(money(a.unpaidBills())) : "", a.daysLeft())));
     }
 
@@ -195,7 +200,8 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
         var after = new Allowance(a.category(), a.limit(), a.spent() + amount.getAsLong(), a.unpaidBills(), a.daysLeft());
         String text = left < 0 ? InsightMessages.CHECK_OVER.formatted(money(amount.getAsLong()), money(-left))
                 : (buy ? InsightMessages.CHECK_OK : InsightMessages.WHAT_IF).formatted(money(amount.getAsLong()), money(after.perDay()));
-        return Optional.of(FeatureResult.of(buy ? InsightCodes.BUDGET_CHECK : InsightCodes.BUDGET_WHAT_IF).with(ResultFields.AMOUNT, amount.getAsLong()).say(text));
+        return Optional.of(FeatureResult.of(buy ? InsightCodes.BUDGET_CHECK : InsightCodes.BUDGET_WHAT_IF)
+                .with(ResultFields.AMOUNT, amount.getAsLong()).say(text));
     }
 
     // ------------------------------------------------------------------ chưa có hạn mức
@@ -209,19 +215,23 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
         }
         if (LAST_MONTH.matcher(said).matches()) return Optional.of(likeLastMonth(message));
         if (SUGGEST.matcher(said).matches()) return Optional.of(suggest(message));
-        if (WEEKLY_PERIOD.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.PERIOD, "week").say(InsightMessages.PERIOD_NOTE));
+        if (WEEKLY_PERIOD.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.BUDGET_SET)
+                .with(ResultFields.PERIOD, "week").say(InsightMessages.PERIOD_NOTE));
         var payDay = PAY_DAY.matcher(said);
-        if (payDay.matches()) return Optional.of(FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.START_DAY, payDay.group(1)).say(InsightMessages.PERIOD_NOTE));
+        if (payDay.matches()) return Optional.of(FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.START_DAY, payDay.group(1))
+                .say(InsightMessages.PERIOD_NOTE));
         var amount = MoneyWordsReader.only(MONTHLY_AMOUNT.matcher(message.text()).replaceAll(""));
         return amount.isPresent() ? Optional.of(setLimit(amount.getAsLong())) : Optional.empty();
     }
 
     private FeatureResult setLimit(long amount) {
-        return FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, "all").with(ResultFields.AMOUNT, amount).run(InsightMessages.TOTAL_COMMAND.formatted(amount));
+        return FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, "all").with(ResultFields.AMOUNT, amount)
+                .run(InsightMessages.TOTAL_COMMAND.formatted(amount));
     }
 
     private static FeatureResult limitFor(String named, String category, long amount) {
-        return FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, named).with(ResultFields.AMOUNT, amount).run(InsightMessages.RAISE_COMMAND.formatted(category, amount));
+        return FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, named).with(ResultFields.AMOUNT, amount)
+                .run(InsightMessages.RAISE_COMMAND.formatted(category, amount));
     }
 
     private FeatureResult likeLastMonth(FeatureMessage message) {
@@ -233,7 +243,9 @@ public class DailyAllowanceHandlerImpl implements FeatureHandler {
 
     private FeatureResult suggest(FeatureMessage message) {
         long usual = insights.usualMonth(message.userId(), message.today());
-        return FeatureResult.of(InsightCodes.BUDGET_SUGGEST).say(usual <= 0 ? InsightMessages.SUGGEST_NONE : InsightMessages.SUGGEST.formatted(money(usual), money(usual), money(usual)));
+        return FeatureResult.of(InsightCodes.BUDGET_SUGGEST)
+                .say(usual <= 0 ? InsightMessages.SUGGEST_NONE
+                : InsightMessages.SUGGEST.formatted(money(usual), money(usual), money(usual)));
     }
 
     // ------------------------------------------------------------------ bỏ khoản ra khỏi hạn mức

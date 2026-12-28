@@ -45,13 +45,15 @@ public final class RentView {
     }
 
     public static String split(List<RentPart> parts) {
-        return parts.size() < 2 ? "" : RentMessages.SPLIT.formatted(parts.size(), parts.stream().map(p -> RentMessages.SPLIT_LINE.formatted(p.name(), money(p.amount()), notes(p))).collect(Collectors.joining()));
+        return parts.size() < 2 ? "" : RentMessages.SPLIT.formatted(parts.size(), parts.stream()
+                .map(p -> RentMessages.SPLIT_LINE.formatted(p.name(), money(p.amount()), notes(p))).collect(Collectors.joining()));
     }
 
     private static String notes(RentPart part) {
         var share = part.share();
         if (share == null) return "";
-        return (share.getRatioPercent() == RentConstants.FULL_RATIO ? "" : RentMessages.HALF_NOTE.formatted(share.getRatioPercent())) + (share.getFromDay() <= 1 ? "" : RentMessages.FROM_NOTE.formatted(share.getFromDay()))
+        return (share.getRatioPercent() == RentConstants.FULL_RATIO ? "" : RentMessages.HALF_NOTE.formatted(share.getRatioPercent()))
+                + (share.getFromDay() <= 1 ? "" : RentMessages.FROM_NOTE.formatted(share.getFromDay()))
                 + (share.getExtra() == 0 ? "" : RentMessages.EXTRA_NOTE.formatted(money(share.getExtra()))) + (part.paid() ? RentMessages.PAID_NOTE : "");
     }
 }

@@ -25,7 +25,9 @@ public class BudgetRepositoryImpl implements BudgetRepository {
     private static final String INSERT_FINANCE_BUDGET =
             "insert into finance_budget(user_id,month_start,category,amount) values(?,?,?,?)";
     private static final String FIND_SPENDING_ENTRY_BY_USER_ID_AND_IS_INCOME_AND_SPENT_ON =
-            "select id,label_enc,amount,category_override,refund_of from spending_entry where user_id=? and is_income=false and spent_on>=? and spent_on<? and id not in (select entry_id from budget_excluded_entry) and (refund_of is null or refund_of not in (select entry_id from budget_excluded_entry))";
+            "select id,label_enc,amount,category_override,refund_of from spending_entry where user_id=? and is_income=false and "
+            + "spent_on>=? and spent_on<? and id not in (select entry_id from budget_excluded_entry) and (refund_of is null or refund_of "
+            + "not in (select entry_id from budget_excluded_entry))";
     private static final String FIND_FINANCE_BUDGET_BY_USER_ID_AND_MONTH_START =
             "select id,category,amount,revision from finance_budget where user_id=? and month_start=? order by id desc";
     private static final String INSERT_FINANCE_RULE =
@@ -45,7 +47,8 @@ public class BudgetRepositoryImpl implements BudgetRepository {
 
     @Override
     public List<CategoryRule> findFinanceRuleByUserId(long uid) {
-        return db.query(FIND_FINANCE_RULE_BY_USER_ID, (rs,i)->new CategoryRule(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getString(3),rs.getLong(4)), uid);
+        return db.query(FIND_FINANCE_RULE_BY_USER_ID,
+                (rs,i)->new CategoryRule(rs.getLong(1),crypto.decryptText(rs.getString(2)),rs.getString(3),rs.getLong(4)), uid);
     }
 
     @Override
@@ -59,7 +62,8 @@ public class BudgetRepositoryImpl implements BudgetRepository {
     }
 
     @Override
-    public void findSpendingEntryByUserIdAndIsIncomeAndSpentOn(HashMap<String,Long> sums, Map<Long,List<EntryPart>> parts, long uid, LocalDate first, LocalDate spentOn) {
+    public void findSpendingEntryByUserIdAndIsIncomeAndSpentOn(HashMap<String,Long> sums, Map<Long,List<EntryPart>> parts, long uid,
+            LocalDate first, LocalDate spentOn) {
         db.query(FIND_SPENDING_ENTRY_BY_USER_ID_AND_IS_INCOME_AND_SPENT_ON, rs->{
                     long amount=rs.getLong(3)*(rs.getObject(5)==null?1:-1);
                     sums.merge(BudgetPatterns.ALL,amount,Math::addExact);
@@ -77,7 +81,8 @@ public class BudgetRepositoryImpl implements BudgetRepository {
 
     @Override
     public List<BudgetLimit> findFinanceBudgetByUserIdAndMonthStart(long uid, LocalDate first) {
-        return db.query(FIND_FINANCE_BUDGET_BY_USER_ID_AND_MONTH_START, (rs,i)->new BudgetLimit(rs.getLong(1),rs.getString(2),rs.getLong(3),0,rs.getLong(4)), uid, first);
+        return db.query(FIND_FINANCE_BUDGET_BY_USER_ID_AND_MONTH_START,
+                (rs,i)->new BudgetLimit(rs.getLong(1),rs.getString(2),rs.getLong(3),0,rs.getLong(4)), uid, first);
     }
 
     @Override

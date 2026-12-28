@@ -80,7 +80,8 @@ public class MoneyPlanCommitServiceImpl implements MoneyPlanCommitService {
                 var dst=wallets.require(turn.uid,turn.p.destination());
                 if(src.balance()<turn.p.total()+turn.p.fee()) return Decision.of(MoneyPlanMessages.SO_DU_KHONG_CHUA_GHI);
                 long id=wallets.transfer(turn.uid,turn.p.wallet(),turn.p.destination(),turn.p.total(),turn.p.fee(),turn.today);
-                return Decision.of(MoneyPlanMessages.DA_GHI_CHUYEN_VI_PHI.formatted(id, src.name(), dst.name(), money(turn.p.total()), money(turn.p.fee()), money(src.balance()-turn.p.total()-turn.p.fee())));
+                return Decision.of(MoneyPlanMessages.DA_GHI_CHUYEN_VI_PHI.formatted(id, src.name(), dst.name(), money(turn.p.total()),
+                        money(turn.p.fee()), money(src.balance()-turn.p.total()-turn.p.fee())));
             }
             case "SHARE" -> {
                 var current=debts.side(turn.uid,true);
@@ -111,6 +112,7 @@ public class MoneyPlanCommitServiceImpl implements MoneyPlanCommitService {
     }
 
     private void addEntry(long uid,MoneyPlan p,InterpretedLine line,Long bill) {
-        repository.insertSpendingEntry(uid, p.trip(), p.wallet(), bill, p.day(), crypto.encryptText(line.label()), line.income(), line.amount(), line.income()?null:budgets.category(uid,line.label()));
+        repository.insertSpendingEntry(uid, p.trip(), p.wallet(), bill, p.day(), crypto.encryptText(line.label()), line.income(),
+                line.amount(), line.income()?null:budgets.category(uid,line.label()));
     }
 }

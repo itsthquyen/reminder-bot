@@ -26,7 +26,8 @@ public final class TimetableView {
         return groups.values().stream().map(g -> {
             var first = g.getFirst();
             String days = g.stream().map(s -> VnFormat.dayName(s.getDay())).collect(Collectors.joining(TimetableMessages.AND_NAMES));
-            return TimetableMessages.LINE.formatted(first.getTitle(), days, VnFormat.time(first.getStartTime()), place(first.getPlace()) + (first.getNote() == null ? "" : TimetableMessages.NOTE.formatted(first.getNote())),
+            return TimetableMessages.LINE.formatted(first.getTitle(), days, VnFormat.time(first.getStartTime()), place(first.getPlace())
+                    + (first.getNote() == null ? "" : TimetableMessages.NOTE.formatted(first.getNote())),
                     first.getUntilOn() == null ? every(first) : TimetableMessages.LINE_UNTIL.formatted(DAY.format(first.getUntilOn())) + every(first));
         }).collect(Collectors.joining());
     }
@@ -40,10 +41,12 @@ public final class TimetableView {
     }
 
     public static String times(List<ClassTime> classes) {
-        return classes.stream().map(c -> TimetableMessages.LIST_SLOT.formatted(VnFormat.time(c.at()), c.title(), place(c.place()))).collect(Collectors.joining());
+        return classes.stream().map(c -> TimetableMessages.LIST_SLOT.formatted(VnFormat.time(c.at()), c.title(), place(c.place())))
+                .collect(Collectors.joining());
     }
 
     public static String reminder(ClassTime c) {
-        return (c.kind() == SlotKind.SHIFT ? TimetableMessages.REMIND_SHIFT : TimetableMessages.REMIND).formatted(c.title(), VnFormat.time(c.at()), place(c.place()));
+        return (c.kind() == SlotKind.SHIFT ? TimetableMessages.REMIND_SHIFT : TimetableMessages.REMIND)
+                .formatted(c.title(), VnFormat.time(c.at()), place(c.place()));
     }
 }

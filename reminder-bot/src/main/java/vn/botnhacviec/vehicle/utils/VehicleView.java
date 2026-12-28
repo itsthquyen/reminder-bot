@@ -41,14 +41,16 @@ public final class VehicleView {
 
     public static String describe(Vehicle vehicle, VehiclePlan plan, LocalDate today) {
         String kind = capital(plan.getKind());
-        if (plan.isPapers()) return plan.getDueOn().isBefore(today) ? VehicleMessages.QUERY_PAPER_OVER.formatted(kind, vehicle.getName(), DAY.format(plan.getDueOn()))
+        if (plan.isPapers()) return plan.getDueOn().isBefore(today)
+                ? VehicleMessages.QUERY_PAPER_OVER.formatted(kind, vehicle.getName(), DAY.format(plan.getDueOn()))
                 : VehicleMessages.QUERY_PAPER.formatted(kind, vehicle.getName(), ChronoUnit.DAYS.between(today, plan.getDueOn()), DAY.format(plan.getDueOn()));
         String last = plan.getLastOn() == null ? "?" : DAY.format(plan.getLastOn());
         String at = plan.getLastKm() == null ? "" : VehicleMessages.AT_KM.formatted(km(plan.getLastKm()));
         String next = next(plan);
         if (next.isEmpty()) return VehicleMessages.QUERY_NO_PLAN.formatted(kind, vehicle.getName(), last, at);
         Integer now = vehicle.estimate(today);
-        String left = plan.nextKm() == null || now == null ? "" : (plan.nextKm() >= now ? VehicleMessages.QUERY_LEFT : VehicleMessages.QUERY_OVER).formatted(km(plan.nextKm() - now));
+        String left = plan.nextKm() == null || now == null ? ""
+                : (plan.nextKm() >= now ? VehicleMessages.QUERY_LEFT : VehicleMessages.QUERY_OVER).formatted(km(plan.nextKm() - now));
         return VehicleMessages.QUERY_SERVICE.formatted(kind, vehicle.getName(), last, at, next, left);
     }
 }

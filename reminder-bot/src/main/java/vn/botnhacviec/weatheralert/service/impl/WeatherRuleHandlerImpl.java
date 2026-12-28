@@ -56,7 +56,8 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
     @Override
     public Optional<FeatureResult> handle(FeatureMessage message) {
         String said = message.folded();
-        if (LIST.matcher(said).matches() && (said.contains(WeatherAlertWords.THOI_TIET) || !rules.all(message.userId()).isEmpty())) return Optional.of(list(message));
+        if (LIST.matcher(said).matches() && (said.contains(WeatherAlertWords.THOI_TIET)
+                || !rules.all(message.userId()).isEmpty())) return Optional.of(list(message));
         if (REMOVE_ALL.matcher(said).matches()) return Optional.of(removeAll(message));
         return declare(message);
     }
@@ -86,12 +87,15 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
         var kind = kindOf(sky);
         String action = message.original(rule, 3);
         Matcher degrees = ABOVE.matcher(sky);
-        int threshold = kind == WeatherKind.HEAT || kind == WeatherKind.COLD ? degrees.matches() ? Integer.parseInt(degrees.group(1)) : kind.threshold() : kind.threshold();
+        int threshold = kind == WeatherKind.HEAT || kind == WeatherKind.COLD ? degrees.matches() ? Integer.parseInt(degrees.group(1))
+                : kind.threshold() : kind.threshold();
         boolean seasonal = kind == WeatherKind.HEAT || kind == WeatherKind.COLD || kind == WeatherKind.WIND;
         LocalDate day = EVERY_DAY.matcher(sky).matches() || seasonal ? null : when.date(message.original(rule, 1), message.now()).orElse(null);
-        String part = MORNING.matcher(sky).matches() ? WeatherAlertConstants.MORNING : AFTERNOON.matcher(sky).matches() ? WeatherAlertConstants.AFTERNOON : EVENING.matcher(sky).matches() ? WeatherAlertConstants.EVENING : null;
+        String part = MORNING.matcher(sky).matches() ? WeatherAlertConstants.MORNING : AFTERNOON.matcher(sky).matches()
+                ? WeatherAlertConstants.AFTERNOON : EVENING.matcher(sky).matches() ? WeatherAlertConstants.EVENING : null;
         if (day == null && part != null && sky.contains(WeatherAlertWords.SAU_NAY)) day = message.today();
-        LocalTime at = rule.group(2) == null ? when.time(message.original(rule, 1), message.now()).orElse(null) : when.time(message.original(rule, 2), message.now()).orElse(null);
+        LocalTime at = rule.group(2) == null ? when.time(message.original(rule, 1), message.now()).orElse(null)
+                : when.time(message.original(rule, 2), message.now()).orElse(null);
         if (at == null) at = usual(message, day, part);
         var added = rules.add(new WeatherRule(message.userId(), kind, threshold, action, day, part, at));
         if (added.isEmpty()) return Optional.of(FeatureResult.ask(WeatherAlertMessages.LIMIT.formatted(WeatherAlertConstants.MAX_RULES)));
@@ -138,8 +142,10 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> condition(FeatureMessage message, WeatherRule rule) {
         String said = message.folded();
         if (RAIN_ONLY.matcher(said).matches()) return Optional.of(set(message, rule, r -> { }).with(ResultFields.WHEN, rule.getKind().code()));
-        if (HEAVY_ONLY.matcher(said).matches()) return Optional.of(set(message, rule, r -> r.setThreshold(WeatherAlertConstants.HEAVY_RAIN_PERCENT)).with(ResultFields.WHEN, "heavy_rain"));
-        if (DAILY.matcher(said).matches()) return Optional.of(set(message, rule, r -> r.setOnDay(null)).with(ResultFields.WHEN, rule.getKind().code()).with(ResultFields.REPEAT, "daily"));
+        if (HEAVY_ONLY.matcher(said).matches()) return Optional.of(set(message, rule,
+                r -> r.setThreshold(WeatherAlertConstants.HEAVY_RAIN_PERCENT)).with(ResultFields.WHEN, "heavy_rain"));
+        if (DAILY.matcher(said).matches()) return Optional.of(set(message, rule, r -> r.setOnDay(null))
+                .with(ResultFields.WHEN, rule.getKind().code()).with(ResultFields.REPEAT, "daily"));
         if (WEEKDAYS.matcher(said).matches()) return Optional.of(set(message, rule, r -> {
             r.setOnDay(null);
             r.setWeekdaysOnly(true);
@@ -148,9 +154,11 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
         if (ELSE_NEXT.matcher(said).matches()) return Optional.of(set(message, rule, r -> r.setNextDayIfNot(true)).with(ResultFields.ELSE, "next_day"));
         if (ELSE_SKIP.matcher(said).matches()) return Optional.of(set(message, rule, r -> r.setNextDayIfNot(false)).with(ResultFields.ELSE, "skip"));
         Matcher chance = CHANCE.matcher(said);
-        if (chance.matches()) return Optional.of(set(message, rule, r -> r.setThreshold(Math.clamp(Integer.parseInt(chance.group(1)), 1, 100))).with(ResultFields.PERCENT, chance.group(1)));
+        if (chance.matches()) return Optional.of(set(message, rule,
+                r -> r.setThreshold(Math.clamp(Integer.parseInt(chance.group(1)), 1, 100))).with(ResultFields.PERCENT, chance.group(1)));
         Matcher raise = RAISE.matcher(said);
-        if (raise.matches()) return Optional.of(set(message, rule, r -> r.setThreshold(Integer.parseInt(raise.group(1)))).with(rule.getKind() == WeatherKind.COLD ? "below" : "above", raise.group(1)));
+        if (raise.matches()) return Optional.of(set(message, rule, r -> r.setThreshold(Integer.parseInt(raise.group(1))))
+                .with(rule.getKind() == WeatherKind.COLD ? "below" : "above", raise.group(1)));
         return AIR.matcher(said).matches() ? Optional.of(FeatureResult.ask(WeatherAlertMessages.AIR)) : Optional.empty();
     }
 
@@ -158,13 +166,18 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> also(FeatureMessage message, WeatherRule rule) {
         String said = message.folded();
         Matcher below = ALSO_BELOW.matcher(said);
-        if (below.matches()) return add(message, rule.copy(WeatherKind.COLD, Integer.parseInt(below.group(1)), null)).map(r -> r.with(ResultFields.BELOW, below.group(1)));
+        if (below.matches()) return add(message, rule.copy(WeatherKind.COLD, Integer.parseInt(below.group(1)), null))
+                .map(r -> r.with(ResultFields.BELOW, below.group(1)));
         Matcher above = ALSO_ABOVE.matcher(said);
-        if (above.matches()) return add(message, rule.copy(WeatherKind.HEAT, Integer.parseInt(above.group(1)), null)).map(r -> r.with(ResultFields.ABOVE, above.group(1)));
-        if (ALSO_WIND.matcher(said).matches()) return add(message, rule.copy(WeatherKind.WIND, WeatherKind.WIND.threshold(), rule.getOnDay())).map(r -> r.with(ResultFields.WHEN, WeatherKind.WIND.code()));
+        if (above.matches()) return add(message, rule.copy(WeatherKind.HEAT, Integer.parseInt(above.group(1)), null))
+                .map(r -> r.with(ResultFields.ABOVE, above.group(1)));
+        if (ALSO_WIND.matcher(said).matches()) return add(message,
+                rule.copy(WeatherKind.WIND, WeatherKind.WIND.threshold(), rule.getOnDay()))
+                .map(r -> r.with(ResultFields.WHEN, WeatherKind.WIND.code()));
         Matcher day = ALSO_DAY.matcher(said);
         var date = day.matches() ? when.date(message.original(day, 1), message.now()) : Optional.<LocalDate>empty();
-        return date.flatMap(d -> add(message, rule.copy(rule.getKind(), rule.getThreshold(), d)).map(r -> r.with(ResultFields.WHEN, rule.getKind().code()).with(ResultFields.DATE, d)));
+        return date.flatMap(d -> add(message, rule.copy(rule.getKind(), rule.getThreshold(), d))
+                .map(r -> r.with(ResultFields.WHEN, rule.getKind().code()).with(ResultFields.DATE, d)));
     }
 
     private Optional<FeatureResult> add(FeatureMessage message, WeatherRule rule) {
@@ -191,18 +204,23 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
         Matcher more = ADD_ITEM.matcher(said);
         if (more.matches()) {
             String item = message.original(more, 1);
-            return Optional.of(set(message, rule, r -> r.setAction(r.getAction() + ", " + item)).with(ResultFields.ITEM, items(rule.getAction()).replace(", ", ",")));
+            return Optional.of(set(message, rule, r -> r.setAction(r.getAction() + ", " + item))
+                    .with(ResultFields.ITEM, items(rule.getAction()).replace(", ", ",")));
         }
         Matcher other = CHANGE_ACTION.matcher(said);
-        if (other.matches() && when.time(message.text(), message.now()).isEmpty()) return Optional.of(set(message, rule, r -> r.setAction(message.original(other, 1))));
+        if (other.matches() && when.time(message.text(), message.now())
+                .isEmpty()) return Optional.of(set(message, rule, r -> r.setAction(message.original(other, 1))));
         Matcher invite = INVITE.matcher(said);
         if (invite.matches()) return Optional.of(set(message, rule, r -> r.setNote(message.text())).with(ResultFields.NOTE, message.original(invite, 1)));
         if (SAME_DAY_FORECAST.matcher(said).matches())
-            return Optional.of(FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY).with(ResultFields.DATE, "same").run(WeatherAlertMessages.FORECAST_COMMAND.formatted(rule.getOnDay() == null ? "" : rule.getOnDay().format(DateTimeFormatter.ofPattern("d/M")))));
+            return Optional.of(FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY).with(ResultFields.DATE, "same")
+                    .run(WeatherAlertMessages.FORECAST_COMMAND.formatted(rule.getOnDay() == null ? ""
+                    : rule.getOnDay().format(DateTimeFormatter.ofPattern("d/M")))));
         if (!REMIND_ANYWAY.matcher(said).matches()) return Optional.empty();
         LocalDate day = rule.getOnDay() == null ? message.today().plusDays(1) : rule.getOnDay();
         rules.remove(rule);
-        return Optional.of(FeatureResult.command(WeatherAlertMessages.REMIND_COMMAND.formatted(rule.getAction(), rule.getCheckAt(), day.format(DateTimeFormatter.ofPattern("d/M/yyyy")))));
+        return Optional.of(FeatureResult.command(WeatherAlertMessages.REMIND_COMMAND.formatted(rule.getAction(), rule.getCheckAt(),
+                day.format(DateTimeFormatter.ofPattern("d/M/yyyy")))));
     }
 
     private Optional<FeatureResult> schedule(FeatureMessage message, WeatherRule rule) {
@@ -219,7 +237,8 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
             return Optional.of(set(message, rule, r -> r.setUntilOn(last)).with(ResultFields.UNTIL, last));
         }
         Matcher wrong = WRONG_DAY.matcher(said);
-        if (wrong.matches()) return when.date(message.original(wrong, 1), message.now()).map(d -> set(message, rule, r -> r.setOnDay(d)).with(ResultFields.DATE, d));
+        if (wrong.matches()) return when.date(message.original(wrong, 1), message.now())
+                .map(d -> set(message, rule, r -> r.setOnDay(d)).with(ResultFields.DATE, d));
         Matcher at = AT_TIME.matcher(said);
         if (!at.matches() || !WhenPatterns.CLOCK.matcher(at.group(1)).matches()) return Optional.empty();
         return when.time(message.original(at, 1), message.now()).map(t -> set(message, rule, r -> {
@@ -234,7 +253,8 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
         var all = rules.all(message.userId());
         if (!all.isEmpty()) open(message, all.getLast());
         return FeatureResult.of(WeatherAlertCodes.WEATHER_RULE_LIST).say(all.isEmpty() ? WeatherAlertMessages.LIST_NONE
-                : WeatherAlertMessages.LIST.formatted(all.stream().map(r -> WeatherAlertMessages.LIST_LINE.formatted(WeatherRuleView.describe(r))).collect(Collectors.joining())));
+                : WeatherAlertMessages.LIST.formatted(all.stream()
+                        .map(r -> WeatherAlertMessages.LIST_LINE.formatted(WeatherRuleView.describe(r))).collect(Collectors.joining())));
     }
 
     private Optional<FeatureResult> remove(FeatureMessage message, WeatherRule rule) {
@@ -252,7 +272,9 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
         var found = rules.all(message.userId()).stream().filter(r -> r.getKind() == wanted).toList();
         found.forEach(rules::remove);
         return Optional.of(FeatureResult.of(WeatherAlertCodes.WEATHER_RULE_REMOVE).with(ResultFields.WHEN, wanted.code())
-                .say(found.isEmpty() ? WeatherAlertMessages.LIST_NONE : WeatherAlertMessages.REMOVED.formatted(WeatherAlertMessages.REMOVED_ONE.formatted(found.getLast().getAction(), WeatherRuleView.condition(found.getLast())))));
+                .say(found.isEmpty() ? WeatherAlertMessages.LIST_NONE
+                        : WeatherAlertMessages.REMOVED.formatted(WeatherAlertMessages.REMOVED_ONE.formatted(found.getLast().getAction(),
+                        WeatherRuleView.condition(found.getLast())))));
     }
 
     private FeatureResult removed(FeatureMessage message, WeatherRule rule) {
@@ -265,6 +287,7 @@ public class WeatherRuleHandlerImpl implements FeatureHandler {
     private FeatureResult removeAll(FeatureMessage message) {
         rules.all(message.userId()).forEach(rules::remove);
         contexts.close(message.accountId());
-        return FeatureResult.of(WeatherAlertCodes.WEATHER_RULE_REMOVE).with(ResultFields.WHEN, "all").say(WeatherAlertMessages.REMOVED.formatted(WeatherAlertMessages.REMOVED_ALL));
+        return FeatureResult.of(WeatherAlertCodes.WEATHER_RULE_REMOVE).with(ResultFields.WHEN, "all")
+                .say(WeatherAlertMessages.REMOVED.formatted(WeatherAlertMessages.REMOVED_ALL));
     }
 }

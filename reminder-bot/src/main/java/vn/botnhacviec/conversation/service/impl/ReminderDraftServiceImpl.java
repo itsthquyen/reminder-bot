@@ -56,7 +56,8 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
         focus.put(account,FocusSlot.REMINDER_DRAFT,draft,time.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
         String title = at == null ? ReminderDraftMessages.GHI_CHU : ReminderDraftMessages.LICH.formatted(WHEN.format(at));
         String warning = at == null || automatic ? "" : conflict(u,at);
-        return ReminderDraftMessages.CHUA_LUU_NHAN_XAC_HOAC.formatted(title, content, warning, (at == null ? ReminderDraftMessages.GHI_CHU_2 : ReminderDraftMessages.LICH_2));
+        return ReminderDraftMessages.CHUA_LUU_NHAN_XAC_HOAC.formatted(title, content, warning,
+                (at == null ? ReminderDraftMessages.GHI_CHU_2 : ReminderDraftMessages.LICH_2));
     }
 
     @Override
@@ -91,7 +92,9 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
         var free = free(u,date,busy(u,date,null),date.atTime(8,0));
         if (free.isEmpty()) return ReminderDraftMessages.KHONG_CON_KHOANG_TRONG_30;
         if (m.group(2) == null || text.contains("?") || m.group().startsWith(ConversationWords.TIM_GIO_TRONG))
-            return ReminderDraftMessages.GIO_TRONG_NGAY_NHAN_XEP.formatted(date.format(DateTimeFormatter.ofPattern("dd/MM")), String.join(", ",free.stream().limit(ConversationLimits.FREE_TIMES_FIRST).map(t -> VnFormat.time(t.toLocalTime())).toList()));
+            return ReminderDraftMessages.GIO_TRONG_NGAY_NHAN_XEP.formatted(date.format(DateTimeFormatter.ofPattern("dd/MM")),
+                    String.join(", ",free.stream().limit(ConversationLimits.FREE_TIMES_FIRST).map(t -> VnFormat.time(t.toLocalTime()))
+                    .toList()));
         return preview(u,account,normalized.substring(m.start(2),m.end(2)),free.getFirst(),true);
     }
 
@@ -101,9 +104,14 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
         int b = switch (part) { case ConversationWords.SANG -> 12; case ConversationWords.TRUA -> 14; case ConversationWords.CHIEU -> 18; default -> 21; };
         var free = free(u,date,busy(u,date,null),date.atTime(a,0)).stream().filter(t -> t.getHour() < b).toList();
         String day = VnFormat.dayName(date.getDayOfWeek()) + " " + date.format(DateTimeFormatter.ofPattern("dd/MM"))
-                + switch (part) { case ConversationWords.SANG -> ReminderDraftMessages.BUOI_SANG; case ConversationWords.TRUA -> ReminderDraftMessages.BUOI_TRUA; case ConversationWords.CHIEU -> ReminderDraftMessages.BUOI_CHIEU; case ConversationWords.TOI -> ReminderDraftMessages.BUOI_TOI; default -> ""; };
+                + switch (part) { case ConversationWords.SANG -> ReminderDraftMessages.BUOI_SANG; case ConversationWords.TRUA ->
+                        ReminderDraftMessages.BUOI_TRUA;
+                        case ConversationWords.CHIEU -> ReminderDraftMessages.BUOI_CHIEU;
+                        case ConversationWords.TOI -> ReminderDraftMessages.BUOI_TOI; default -> ""; };
         if (free.isEmpty()) return ReminderDraftMessages.BAN_KHONG_CON_KHOANG_TRONG.formatted(day);
-        return ReminderDraftMessages.GIO_TRONG_DAT_LICH_NHAC.formatted(day, String.join(", ",free.stream().limit(ConversationLimits.FREE_TIMES_SHOWN).map(t -> VnFormat.time(t.toLocalTime())).toList()), date.format(DateTimeFormatter.ofPattern("d/M")), VnFormat.time(free.getFirst().toLocalTime()));
+        return ReminderDraftMessages.GIO_TRONG_DAT_LICH_NHAC.formatted(day,
+                String.join(", ",free.stream().limit(ConversationLimits.FREE_TIMES_SHOWN).map(t -> VnFormat.time(t.toLocalTime()))
+                .toList()), date.format(DateTimeFormatter.ofPattern("d/M")), VnFormat.time(free.getFirst().toLocalTime()));
     }
 
     private List<LocalDateTime> busy(AppUser u,LocalDate date,Long ignoreId) {
@@ -126,7 +134,8 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     }
 
     private static boolean overlaps(List<LocalDateTime> busy, LocalDateTime at) {
-        return busy.stream().anyMatch(t -> t.isAfter(at.minusMinutes(ConversationLimits.SLOT_MINUTES)) && t.isBefore(at.plusMinutes(ConversationLimits.SLOT_MINUTES)));
+        return busy.stream().anyMatch(t -> t.isAfter(at.minusMinutes(ConversationLimits.SLOT_MINUTES))
+                && t.isBefore(at.plusMinutes(ConversationLimits.SLOT_MINUTES)));
     }
 
     private List<LocalDateTime> free(AppUser u, LocalDate date,List<LocalDateTime> busy,LocalDateTime from) {

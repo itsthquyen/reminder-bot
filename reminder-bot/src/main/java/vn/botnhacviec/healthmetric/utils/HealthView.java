@@ -30,7 +30,9 @@ public final class HealthView {
     }
 
     public static String water(int ml) {
-        return ml < 1000 ? HealthMessages.MILLILITRES.formatted(ml) : HealthMessages.LITRES.formatted(BigDecimal.valueOf(ml).divide(LITRE, 2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString().replace('.', ','));
+        return ml < 1000 ? HealthMessages.MILLILITRES.formatted(ml)
+                : HealthMessages.LITRES.formatted(BigDecimal.valueOf(ml).divide(LITRE, 2, RoundingMode.HALF_UP).stripTrailingZeros()
+                .toPlainString().replace('.', ','));
     }
 
     public static String value(HealthMetric m) {

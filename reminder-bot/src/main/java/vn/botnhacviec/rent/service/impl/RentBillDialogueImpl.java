@@ -64,22 +64,26 @@ public class RentBillDialogueImpl implements RentBillDialogue {
 
     private Optional<FeatureResult> total(FeatureMessage message, RentRoom room) {
         String said = message.folded();
-        if (TOTAL.matcher(said).matches() || TOTAL_DIRECT.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_CALCULATE).say(table(message, room)));
+        if (TOTAL.matcher(said).matches() || TOTAL_DIRECT.matcher(said)
+                .matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_CALCULATE).say(table(message, room)));
         if (SHARE.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_SHARE).say(RentMessages.SHARE.formatted(table(message, room))));
         if (SPLIT.matcher(said).matches() || SPLIT_DIRECT.matcher(said).matches())
             return Optional.of(FeatureResult.of(RentCodes.RENT_SPLIT).say(room.getPeopleCount() < 2 ? RentMessages.NEED_PEOPLE : table(message, room)));
         Matcher used = USED.matcher(said);
         if (!used.matches()) return Optional.empty();
         rent.changeMonth(room, month(message), m -> m.setElectricUsed(Integer.parseInt(used.group(1))));
-        return Optional.of(FeatureResult.of(RentCodes.RENT_USAGE).with(ResultFields.KIND, "electric").with(ResultFields.VALUE, used.group(1)).say(table(message, room)));
+        return Optional.of(FeatureResult.of(RentCodes.RENT_USAGE).with(ResultFields.KIND, "electric")
+                .with(ResultFields.VALUE, used.group(1)).say(table(message, room)));
     }
 
     /** Có người chỉ ở nửa tháng, vào giữa tháng hoặc dùng riêng máy lạnh. */
     private Optional<FeatureResult> adjust(FeatureMessage message, RentRoom room) {
         Matcher half = HALF.matcher(message.folded());
-        if (half.matches()) return Optional.of(share(message, room, message.original(half, half.group(1) != null ? 1 : 2), s -> s.setRatioPercent(RentConstants.HALF_RATIO)).with(ResultFields.RATIO, "half"));
+        if (half.matches()) return Optional.of(share(message, room, message.original(half, half.group(1) != null ? 1 : 2),
+                s -> s.setRatioPercent(RentConstants.HALF_RATIO)).with(ResultFields.RATIO, "half"));
         Matcher from = FROM_DAY.matcher(message.folded());
-        if (from.matches()) return Optional.of(share(message, room, message.original(from, 1), s -> s.setFromDay(Math.clamp(Integer.parseInt(from.group(2)), 1, 31))).with(ResultFields.FROM, from.group(2)));
+        if (from.matches()) return Optional.of(share(message, room, message.original(from, 1),
+                s -> s.setFromDay(Math.clamp(Integer.parseInt(from.group(2)), 1, 31))).with(ResultFields.FROM, from.group(2)));
         Matcher extra = EXTRA.matcher(message.folded());
         if (!extra.matches()) return Optional.empty();
         long amount = RentTermReader.value(message.original(extra, 2));
@@ -100,14 +104,17 @@ public class RentBillDialogueImpl implements RentBillDialogue {
         if (qr.matches()) {
             String name = message.original(qr, 1);
             long amount = part(message, room, rent.person(room, name)).map(RentPart::amount).orElse(0L);
-            return Optional.of(codes.show(message, QrRequest.of(amount, RentMessages.QR_NOTE.formatted(message.today().getMonthValue())).from(name, false), RentCodes.QR_CREATE));
+            return Optional.of(codes.show(message, QrRequest.of(amount, RentMessages.QR_NOTE.formatted(message.today().getMonthValue()))
+                    .from(name, false), RentCodes.QR_CREATE));
         }
         if (LANDLORD_PAID.matcher(said).matches()) {
             rent.changeMonth(room, month(message), m -> m.setLandlordPaidOn(message.today()));
             String total = money(rent.bill(room, month(message)).total());
-            return Optional.of(FeatureResult.of(RentCodes.RENT_PAID).with(ResultFields.PERSON, "landlord").say(RentMessages.LANDLORD_PAID.formatted(RentView.month(month(message)), total, total)));
+            return Optional.of(FeatureResult.of(RentCodes.RENT_PAID).with(ResultFields.PERSON, "landlord")
+                    .say(RentMessages.LANDLORD_PAID.formatted(RentView.month(month(message)), total, total)));
         }
-        if (UNPAID.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_QUERY).with(ResultFields.FIELD, "unpaid").say(unpaid(message, room)));
+        if (UNPAID.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_QUERY).with(ResultFields.FIELD, "unpaid")
+                .say(unpaid(message, room)));
         Matcher paid = PERSON_PAID.matcher(said);
         return paid.matches() ? paid(message, room, message.original(paid, 1), said) : Optional.empty();
     }
@@ -122,7 +129,8 @@ public class RentBillDialogueImpl implements RentBillDialogue {
         var recorded = rent.recordDebts(room, month(message), message.today());
         String shown = RentView.month(month(message));
         if (recorded.isEmpty()) return result.say(RentMessages.DEBTS_DONE.formatted(shown));
-        return result.say(RentMessages.DEBTS.formatted(shown, recorded.stream().map(p -> RentMessages.SPLIT_LINE.formatted(p.name(), money(p.amount()), "")).collect(Collectors.joining())));
+        return result.say(RentMessages.DEBTS.formatted(shown, recorded.stream()
+                .map(p -> RentMessages.SPLIT_LINE.formatted(p.name(), money(p.amount()), "")).collect(Collectors.joining())));
     }
 
     /** “Lan trả rồi” có thể là trả nợ, nên chữ “trả” chỉ tính khi Lan là người trong phòng. */
@@ -134,7 +142,9 @@ public class RentBillDialogueImpl implements RentBillDialogue {
         long amount = part(message, room, person).map(RentPart::amount).orElse(0L);
         rent.paid(room, month(message), person, message.today());
         String waiting = waiting(message, room);
-        return Optional.of(FeatureResult.of(RentCodes.RENT_PAID).with(ResultFields.PERSON, name).say(RentMessages.PERSON_PAID.formatted(name, money(amount), RentView.month(month(message)), waiting.isEmpty() ? RentMessages.ALL_PAID : RentMessages.STILL.formatted(waiting))));
+        return Optional.of(FeatureResult.of(RentCodes.RENT_PAID).with(ResultFields.PERSON, name)
+                .say(RentMessages.PERSON_PAID.formatted(name, money(amount), RentView.month(month(message)), waiting.isEmpty()
+                ? RentMessages.ALL_PAID : RentMessages.STILL.formatted(waiting))));
     }
 
     private String waiting(FeatureMessage message, RentRoom room) {
@@ -156,15 +166,24 @@ public class RentBillDialogueImpl implements RentBillDialogue {
         LocalDate before = now.minusMonths(1);
         var query = FeatureResult.of(RentCodes.RENT_QUERY);
         if (COMPARE.matcher(said).matches()) return Optional.of(FeatureResult.of(RentCodes.RENT_COMPARE).say(compare(room, now, before)));
-        if (PREVIOUS_TOTAL.matcher(said).matches()) return Optional.of(query.with(ResultFields.MONTH, "previous").say(known(room, before) ? RentView.bill(room, rent.bill(room, before), rent.parts(room, before)) : RentMessages.NO_MONTH.formatted(RentView.month(before))));
+        if (PREVIOUS_TOTAL.matcher(said).matches()) return Optional.of(query.with(ResultFields.MONTH, "previous")
+                .say(known(room, before) ? RentView.bill(room, rent.bill(room, before), rent.parts(room, before))
+                : RentMessages.NO_MONTH.formatted(RentView.month(before))));
         if (PREVIOUS_ELECTRIC.matcher(said).matches()) {
             Integer used = rent.bill(room, before).electricUsed();
-            return Optional.of(query.with(ResultFields.FIELD, "electric").with(ResultFields.MONTH, "previous").say(used == null ? RentMessages.ELECTRIC_UNKNOWN.formatted(RentView.month(before)) : RentMessages.ELECTRIC_USED.formatted(RentView.month(before), used)));
+            return Optional.of(query.with(ResultFields.FIELD, "electric").with(ResultFields.MONTH, "previous")
+                    .say(used == null ? RentMessages.ELECTRIC_UNKNOWN.formatted(RentView.month(before))
+                    : RentMessages.ELECTRIC_USED.formatted(RentView.month(before), used)));
         }
-        if (DUE.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "due").say(room.getDueDay() == null ? RentMessages.DUE_UNKNOWN : RentMessages.DUE_ON.formatted(DAY.format(RentServiceImpl.dueDate(room, message.today())), room.getRemindBefore())));
-        if (PRICE.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "electric_price").say(room.getElectricPrice() == null ? RentMessages.PRICE_UNKNOWN : RentMessages.PRICE.formatted(money(room.getElectricPrice()))));
+        if (DUE.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "due")
+                .say(room.getDueDay() == null ? RentMessages.DUE_UNKNOWN
+                : RentMessages.DUE_ON.formatted(DAY.format(RentServiceImpl.dueDate(room, message.today())), room.getRemindBefore())));
+        if (PRICE.matcher(said).matches()) return Optional.of(query.with(ResultFields.FIELD, "electric_price")
+                .say(room.getElectricPrice() == null ? RentMessages.PRICE_UNKNOWN
+                : RentMessages.PRICE.formatted(money(room.getElectricPrice()))));
         if (YEAR.matcher(said).matches()) return Optional.of(query.with(ResultFields.RANGE, "year").say(year(message, room)));
-        return PHOTO.matcher(said).matches() ? Optional.of(FeatureResult.ask(RentMessages.PHOTO.formatted(reading(room, before), reading(room, now)))) : Optional.empty();
+        return PHOTO.matcher(said).matches() ? Optional.of(FeatureResult.ask(RentMessages.PHOTO.formatted(reading(room, before),
+                reading(room, now)))) : Optional.empty();
     }
 
     private boolean known(RentRoom room, LocalDate month) {
@@ -172,7 +191,8 @@ public class RentBillDialogueImpl implements RentBillDialogue {
     }
 
     private String reading(RentRoom room, LocalDate month) {
-        return rent.months(room).stream().filter(m -> m.getMonth().equals(month)).map(RentMonth::getElectricReading).filter(Objects::nonNull).map(String::valueOf).findFirst().orElse(RentMessages.UNKNOWN_READING);
+        return rent.months(room).stream().filter(m -> m.getMonth().equals(month)).map(RentMonth::getElectricReading)
+                .filter(Objects::nonNull).map(String::valueOf).findFirst().orElse(RentMessages.UNKNOWN_READING);
     }
 
     private String compare(RentRoom room, LocalDate now, LocalDate before) {
@@ -180,14 +200,18 @@ public class RentBillDialogueImpl implements RentBillDialogue {
         RentBill old = rent.bill(room, before);
         if (old.electricUsed() == null) return RentMessages.COMPARE_NONE.formatted(money(bill.total()), bill.missing());
         long change = bill.total() - old.total();
-        String lines = IntStream.range(0, Math.min(bill.lines().size(), old.lines().size())).filter(i -> bill.lines().get(i).amount() != old.lines().get(i).amount())
-                .mapToObj(i -> RentMessages.COMPARE_LINE.formatted(bill.lines().get(i).label(), money(old.lines().get(i).amount()), money(bill.lines().get(i).amount()))).collect(Collectors.joining());
-        return RentMessages.COMPARE.formatted(money(bill.total()), change >= 0 ? RentMessages.MORE : RentMessages.LESS, money(Math.abs(change)), money(old.total()), lines);
+        String lines = IntStream.range(0, Math.min(bill.lines().size(), old.lines().size()))
+                .filter(i -> bill.lines().get(i).amount() != old.lines().get(i).amount())
+                .mapToObj(i -> RentMessages.COMPARE_LINE.formatted(bill.lines().get(i).label(), money(old.lines().get(i).amount()),
+                        money(bill.lines().get(i).amount()))).collect(Collectors.joining());
+        return RentMessages.COMPARE.formatted(money(bill.total()), change >= 0 ? RentMessages.MORE
+                : RentMessages.LESS, money(Math.abs(change)), money(old.total()), lines);
     }
 
     /** Chỉ cộng những tháng có số điện hoặc đã đóng, không đoán các tháng trống. */
     private String year(FeatureMessage message, RentRoom room) {
-        var counted = rent.months(room).stream().filter(m -> m.getMonth().getYear() == message.today().getYear()).filter(m -> m.getLandlordPaidOn() != null || rent.bill(room, m.getMonth()).electricUsed() != null).toList();
+        var counted = rent.months(room).stream().filter(m -> m.getMonth().getYear() == message.today().getYear())
+                .filter(m -> m.getLandlordPaidOn() != null || rent.bill(room, m.getMonth()).electricUsed() != null).toList();
         return RentMessages.YEAR.formatted(money(counted.stream().mapToLong(m -> rent.bill(room, m.getMonth()).total()).sum()), counted.size());
     }
 }

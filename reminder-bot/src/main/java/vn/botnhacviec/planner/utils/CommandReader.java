@@ -91,7 +91,8 @@ public final class CommandReader {
         turn.m=PURCHASE.matcher(turn.normalized);
         if(turn.m.matches()) return Decision.of(command(PlannerFeature.IF_BUY)+turn.m.group(1)+(turn.m.group(2).equals("k")?"k":"tr")+SEPARATOR+WITHIN_WEEK);
         turn.m=STOCK.matcher(turn.normalized);
-        if(turn.m.matches()) return Decision.of(command(PlannerFeature.STOCK)+turn.m.group(2)+SEPARATOR+turn.m.group(1)+SEPARATOR+turn.m.group(3).replace(" ",""));
+        if(turn.m.matches())
+            return Decision.of(command(PlannerFeature.STOCK)+turn.m.group(2)+SEPARATOR+turn.m.group(1)+SEPARATOR+turn.m.group(3).replace(" ",""));
         turn.m=MINIMUM.matcher(turn.normalized);
         if(turn.m.matches()) return Decision.of(command(PlannerFeature.MINIMUM_STOCK)+turn.m.group(2)+SEPARATOR+turn.m.group(1).replace(" ",""));
         turn.m=METER.matcher(turn.normalized);
@@ -102,13 +103,17 @@ public final class CommandReader {
     /** Chia buổi, khóa tháng, so giá. */
     private static Decision<String> plansAndMonths(NaturalCommand turn) {
         turn.m=SESSIONS.matcher(turn.normalized);
-        if(turn.m.matches()) return Decision.of(command(PlannerFeature.SPLIT_SESSIONS)+turn.m.group(2)+SEPARATOR+Math.multiplyExact(Integer.parseInt(turn.m.group(1)),TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+turn.m.group(3)+SEPARATOR+WITHIN_WEEK);
+        if(turn.m.matches())
+            return Decision.of(command(PlannerFeature.SPLIT_SESSIONS)+turn.m.group(2)+SEPARATOR+Math.multiplyExact(
+                    Integer.parseInt(turn.m.group(1)),TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+turn.m.group(3)+SEPARATOR+WITHIN_WEEK);
         turn.m=UNLINK.matcher(turn.normalized);
         if(turn.m.matches()) return Decision.of(command(PlannerFeature.DEVICE)+PlannerWords.NGAT+SEPARATOR+turn.m.group(1));
         turn.m=LOCK_MONTH.matcher(turn.normalized);
         if(turn.m.matches()) return Decision.of(command(PlannerFeature.CLOSE_MONTH)+turn.m.group(2)+"-"+"%02d".formatted(Integer.parseInt(turn.m.group(1))));
         turn.m=HOME_PRICE.matcher(turn.normalized);
-        if(turn.m.matches()) return Decision.of(command(PlannerFeature.COMPARE_PRICES)+PlannerWords.GOI+SEPARATOR+turn.m.group(1)+":"+turn.m.group(2)+","+turn.m.group(3)+":"+turn.m.group(4));
+        if(turn.m.matches())
+            return Decision.of(command(PlannerFeature.COMPARE_PRICES)+PlannerWords.GOI+SEPARATOR+turn.m.group(1)+":"+turn.m.group(
+                    2)+","+turn.m.group(3)+":"+turn.m.group(4));
         return Decision.next();
     }
 
@@ -118,7 +123,8 @@ public final class CommandReader {
         if(turn.m.matches() && !turn.normalized.contains("?") && !turn.normalized.contains(" neu ")) {
             long count="mot".equals(turn.m.group(5))?1:Integer.parseInt(turn.m.group(5));
             return Decision.of(command(PlannerFeature.APPOINTMENT)+turn.m.group(1)+" "+turn.m.group(2)+":"+Objects.requireNonNullElse(turn.m.group(3),"00")
-                    +SEPARATOR+count*("phut".equals(turn.m.group(6))?1:TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+turn.text.substring(turn.m.start(4),turn.m.end(4)));
+                    +SEPARATOR+count*("phut".equals(turn.m.group(6))?1:TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+turn.text.substring(
+                            turn.m.start(4),turn.m.end(4)));
         }
         turn.m=FREE.matcher(turn.normalized);
         if(turn.m.matches()) return Decision.of(command(PlannerFeature.FREE_TIME)+turn.m.group(1)+SEPARATOR+turn.m.group(2));

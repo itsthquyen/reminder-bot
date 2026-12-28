@@ -78,36 +78,50 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
         turn.when = EverydayText.period(turn.f, turn.today);
         // Ngân sách
         turn.category = spending.categoryIn(turn.f);
-        if (ExpenseQuestionTranslatorPatterns.CON_DUOC_TIEU_XAI.matcher(turn.f).matches() || ExpenseQuestionTranslatorPatterns.CON_LAI_BAO_NHIEU.matcher(turn.f).matches() && turn.category != null)
-            return Decision.of(PhraseStep.as(turn.category == null ? ExpenseQuestionTranslatorCommands.NGAN_SACH : ExpenseQuestionTranslatorCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(turn.category)));
-        if (ExpenseQuestionTranslatorPatterns.QUA_TAY_VUNG_TIEU.matcher(turn.f).matches() && ExpenseQuestionTranslatorPatterns.KHONG_CHUA_KO.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("/taichinh"));
+        if (ExpenseQuestionTranslatorPatterns.CON_DUOC_TIEU_XAI.matcher(turn.f).matches()
+                || ExpenseQuestionTranslatorPatterns.CON_LAI_BAO_NHIEU.matcher(turn.f).matches() && turn.category != null)
+            return Decision.of(PhraseStep.as(turn.category == null ? ExpenseQuestionTranslatorCommands.NGAN_SACH
+                    : ExpenseQuestionTranslatorCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(turn.category)));
+        if (ExpenseQuestionTranslatorPatterns.QUA_TAY_VUNG_TIEU.matcher(turn.f).matches()
+                && ExpenseQuestionTranslatorPatterns.KHONG_CHUA_KO.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as("/taichinh"));
         return Decision.next();
     }
 
     /** Chuyến đi, ví. */
     private Decision<PhraseStep> tripsAndWallets(ExpenseQuestion turn) {
         // Chuyến đi
-        if (ExpenseQuestionTranslatorPatterns.TONG_CHI_CA_CHUYEN.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI_CHUYEN_NAY));
-        if (ExpenseQuestionTranslatorPatterns.CAC_MAY_NHUNG_CHUYEN.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_CHUYEN));
+        if (ExpenseQuestionTranslatorPatterns.TONG_CHI_CA_CHUYEN.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI_CHUYEN_NAY));
+        if (ExpenseQuestionTranslatorPatterns.CAC_MAY_NHUNG_CHUYEN.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_CHUYEN));
         // Ví
-        if (ExpenseQuestionTranslatorPatterns.VI_NAO_CAI_CON.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_VI));
+        if (ExpenseQuestionTranslatorPatterns.VI_NAO_CAI_CON.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_VI));
         for (String wallet : spending.walletNames(turn.uid))
-            if (ExpenseQuestionTranslatorPatterns.walletBalance(ChatLanguage.fold(wallet)).matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.VI_CON_BAO_NHIEU.formatted(wallet)));
+            if (ExpenseQuestionTranslatorPatterns.walletBalance(ChatLanguage.fold(wallet)).matcher(turn.f)
+                    .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.VI_CON_BAO_NHIEU.formatted(wallet)));
         return Decision.next();
     }
 
     /** Nợ. */
     private Decision<PhraseStep> debts(ExpenseQuestion turn) {
         // Nợ
-        if (ExpenseQuestionTranslatorPatterns.NHUNG_AI_VAN_CON.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.AI_NO_TOI));
-        if (ExpenseQuestionTranslatorPatterns.NO_NAN_CONG_TINH.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO));
+        if (ExpenseQuestionTranslatorPatterns.NHUNG_AI_VAN_CON.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.AI_NO_TOI));
+        if (ExpenseQuestionTranslatorPatterns.NO_NAN_CONG_TINH.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO));
         if (ExpenseQuestionTranslatorPatterns.KHOAN_CAI_MON_NO.matcher(turn.f).matches()) {
             var all = financeFocusService.balances(turn.uid);
-            if (all.size() == 1) return Decision.of(PhraseStep.as(all.getFirst().receivable() ? ExpenseQuestionTranslatorCommands.CON_NO_TOI_BAO_NHIEU.formatted(all.getFirst().name()) : ExpenseQuestionTranslatorCommands.TOI_CON_NO_BAO_NHIEU.formatted(all.getFirst().name())));
+            if (all.size() == 1) return Decision.of(PhraseStep.as(all.getFirst().receivable()
+                    ? ExpenseQuestionTranslatorCommands.CON_NO_TOI_BAO_NHIEU.formatted(all.getFirst().name())
+                    : ExpenseQuestionTranslatorCommands.TOI_CON_NO_BAO_NHIEU.formatted(all.getFirst().name())));
             return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO));
         }
         // Vừa nói chuyện chi tiêu thì "hôm nay bao nhiêu" là hỏi tổng chi
-        if (!turn.when.isEmpty() && RecentKind.EXPENSE.equals(conversationMemoryService.recent(turn.account).last()) && ExpenseQuestionTranslatorPatterns.THE_VAY_CON_HOM.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted(turn.when)));
+        if (!turn.when.isEmpty() && RecentKind.EXPENSE.equals(conversationMemoryService.recent(turn.account).last())
+                && ExpenseQuestionTranslatorPatterns.THE_VAY_CON_HOM.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted(turn.when)));
         return Decision.next();
     }
 
@@ -116,14 +130,18 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
         // Khoản lớn nhất, trung bình
         if (ExpenseQuestionTranslatorPatterns.KHOAN_MUC_CAI_THU.matcher(turn.f).matches())
             return Decision.of(biggest(turn.uid, turn.account, turn.when.isEmpty() ? ExpenseQuestionTranslatorMessages.THANG_NAY : turn.when, turn.today));
-        if (ExpenseQuestionTranslatorPatterns.TRUNG_BINH_QUAN_TIEU.matcher(turn.f).matches()) return Decision.of(PhraseStep.say(expenseReportService.average(turn.uid, turn.today)));
+        if (ExpenseQuestionTranslatorPatterns.TRUNG_BINH_QUAN_TIEU.matcher(turn.f)
+                .matches()) return Decision.of(PhraseStep.say(expenseReportService.average(turn.uid, turn.today)));
         if (ExpenseQuestionTranslatorPatterns.CHI_TIEU_THANG_NAY.matcher(turn.f).matches())
             return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.THANG_NAY_TOI_TIEU_NHIEU));
         if (ExpenseQuestionTranslatorPatterns.CHO_MINH_TOI_XEM.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("thu chi " + turn.when));
         if (ExpenseQuestionTranslatorPatterns.CHO_MINH_TOI_XEM_2.matcher(turn.f).matches() && !turn.when.isEmpty()
-                || ExpenseQuestionTranslatorPatterns.HOM_NAY_QUA_KIA.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.CHI_TIET_THU.formatted(turn.when)));
+                || ExpenseQuestionTranslatorPatterns.HOM_NAY_QUA_KIA.matcher(turn.f)
+                        .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.CHI_TIET_THU.formatted(turn.when)));
         if (ExpenseQuestionTranslatorPatterns.DOT_XAI_TIEU_NUONG.matcher(turn.f).matches() && turn.category == null
-                && !ExpenseQuestionTranslatorPatterns.THU_KIEM_LUONG_NO.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted((turn.when.isEmpty() ? ExpenseQuestionTranslatorMessages.HOM_NAY : turn.when))));
+                && !ExpenseQuestionTranslatorPatterns.THU_KIEM_LUONG_NO.matcher(turn.f)
+                        .matches()) return Decision.of(PhraseStep.as(ExpenseQuestionTranslatorCommands.TONG_CHI.formatted(
+                                (turn.when.isEmpty() ? ExpenseQuestionTranslatorMessages.HOM_NAY : turn.when))));
         return Decision.of(null);
     }
 
@@ -131,7 +149,9 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
     public PhraseStep biggest(long uid, long account, String when, LocalDate today) {
         var id = expenseReportService.largestId(uid, when, today);
         var old = conversationMemoryService.recent(account);
-        id.ifPresent(x -> conversationMemoryService.remember(account, new RecentItem(old.reminder(), x, old.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS));
+        id.ifPresent(x -> conversationMemoryService.remember(account,
+                new RecentItem(old.reminder(), x, old.note(), RecentKind.EXPENSE, time.now().getEpochSecond()),
+                TalkTimeouts.RECENT_ITEM_SECONDS));
         conversationMemoryService.topic(account, TopicKind.EXPENSE_REPORT, when);
         return PhraseStep.say(expenseReportService.largest(uid, when, today));
     }

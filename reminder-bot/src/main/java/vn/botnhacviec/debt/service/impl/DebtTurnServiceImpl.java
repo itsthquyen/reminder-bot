@@ -88,7 +88,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
             return Decision.of(replies.report(ledger.side(turn.uid,false).stream().filter(d->d.amount()>0).toList(),false));
         }
         boolean opposite=DebtConversationPatterns.NO_TRA_LAI_TOI.matcher(turn.text).matches();
-        if((!DebtConversationPatterns.ACTION.matcher(turn.f).find() || opposite && !turn.f.startsWith(DebtWords.TOI_) && !turn.f.startsWith(DebtWords.DA_TRA_)) && !turn.f.startsWith(DebtWords.LICH_SU_)) {
+        if((!DebtConversationPatterns.ACTION.matcher(turn.f).find() || opposite && !turn.f.startsWith(DebtWords.TOI_)
+                && !turn.f.startsWith(DebtWords.DA_TRA_)) && !turn.f.startsWith(DebtWords.LICH_SU_)) {
             String incoming=incomingDebts.incoming(turn.uid,turn.text,turn.f,turn.raw.contains("?") || turn.raw.contains("\n"),turn.today,turn.state,turn.now);
             if(incoming!=null) return Decision.of(incoming);
         }
@@ -98,7 +99,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
     /** "trả rồi", "tôi trả Lan rồi" mà chưa nói số tiền. */
     private Decision<String> payAskedPerson(DebtTurn turn) {
         turn.follow=turn.state.debt!=0;
-        if(turn.pending!=null && turn.pending.action().equals(DebtCodes.PAY_AMOUNT) && MONEY.matcher(turn.f).matches() && !turn.raw.contains("?")) return Decision.of(payAsked(turn.uid, turn.f, turn.state, turn.pending, turn.now));
+        if(turn.pending!=null && turn.pending.action().equals(DebtCodes.PAY_AMOUNT) && MONEY.matcher(turn.f).matches()
+                && !turn.raw.contains("?")) return Decision.of(payAsked(turn.uid, turn.f, turn.state, turn.pending, turn.now));
         if(!turn.raw.contains("?") && DebtConversationPatterns.TOI_MINH_TUI_DA_2.matcher(turn.f).matches()
                 && !DebtConversationPatterns.NOT_HET_ROI_CHUA.matcher(turn.f).matches()) {
             var prefix=DebtConversationPatterns.TOI_MINH_TUI_DA_3.matcher(turn.f);
@@ -120,7 +122,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
     private Decision<String> anotherPerson(DebtTurn turn) {
         if(turn.follow && DebtConversationPatterns.THE_VAY_CON_1.matcher(turn.f).matches() && !MoneyIntent.money(turn.f)) {
             DebtView current=replies.find(turn.uid,turn.state.debt);
-            String who=DebtConversationPatterns.THI_SAO_NHIEU_VAY.matcher(DebtConversationPatterns.THE_VAY_CON_BEN.matcher(turn.f).replaceFirst("")).replaceFirst("");
+            String who=DebtConversationPatterns.THI_SAO_NHIEU_VAY.matcher(DebtConversationPatterns.THE_VAY_CON_BEN.matcher(turn.f)
+                    .replaceFirst("")).replaceFirst("");
             if(current!=null && !DebtConversationPatterns.BAO_NHIEU_AI_LAI.matcher(who).matches()) {
                 var matches=ledger.side(turn.uid,current.receivable()).stream().filter(d->folded(d.name()).equals(who)).toList();
                 if(matches.size()==1) {
@@ -139,13 +142,15 @@ public class DebtTurnServiceImpl implements DebtTurnService {
         if(DebtConversationPatterns.TONG_HOP_XEM_CONG.matcher(turn.f).matches()) return Decision.of(summary(turn.uid, turn.state));
         if(turn.follow && DebtConversationPatterns.THE_CON_AI_NUA.matcher(turn.f).matches()) return Decision.of(others(turn.uid, turn.f, turn.state));
         if(turn.pending!=null && turn.pending.action().equals(DebtCodes.MORE_DEBT) && !turn.raw.contains("?")
-                && DebtConversationPatterns.TRA_THEM_DA_VAY.matcher(turn.f).matches()) return Decision.of(resolveExtra(turn.uid, turn.f, turn.state, turn.pending, turn.now));
+                && DebtConversationPatterns.TRA_THEM_DA_VAY.matcher(turn.f)
+                        .matches()) return Decision.of(resolveExtra(turn.uid, turn.f, turn.state, turn.pending, turn.now));
         if(turn.follow && DebtConversationPatterns.CONG_THEM_NUA.matcher(turn.f).matches() && !turn.raw.contains("?")) {
             var d=replies.find(turn.uid,turn.state.debt);
             long value=replies.amount(turn.f.substring(turn.f.lastIndexOf(' ')+1));
             if(d!=null && value>0) {
                 turn.state.ask(DebtCodes.MORE_DEBT,d.id(),d.revision(),value,"",turn.now);
-                return Decision.of(DebtConversationMessages.VOI_LA_CHUA_GHI.formatted(d.name(), money(value), (d.receivable()?DebtConversationMessages.NHAN_LAI_HAY_CHO_VAY:DebtConversationMessages.TRA_THEM_HAY_VAY)));
+                return Decision.of(DebtConversationMessages.VOI_LA_CHUA_GHI.formatted(d.name(), money(value),
+                        (d.receivable()?DebtConversationMessages.NHAN_LAI_HAY_CHO_VAY:DebtConversationMessages.TRA_THEM_HAY_VAY)));
             }
         }
         return Decision.next();
@@ -153,7 +158,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
 
     /** "nhầm, trả 50k", "còn bao nhiêu", lịch sử trả. */
     private Decision<String> askBalance(DebtTurn turn) {
-        if(turn.follow && DebtConversationPatterns.NHAM_2.matcher(turn.f).matches()) turn.f=DebtConversationPatterns.NHAM_3.matcher(turn.f).replaceFirst(DebtConversationMessages.NHAM_TRA);
+        if(turn.follow && DebtConversationPatterns.NHAM_2.matcher(turn.f).matches()) turn.f=DebtConversationPatterns.NHAM_3.matcher(turn.f)
+                .replaceFirst(DebtConversationMessages.NHAM_TRA);
         if(turn.follow && DebtConversationPatterns.CON_BAO_NHIEU_TIEN.matcher(turn.f).matches()) {
             DebtView d=replies.find(turn.uid,turn.state.debt);
             return Decision.of(d==null?DebtConversationPatterns.GUIDE:replies.balance(d,d.amount()));
@@ -168,7 +174,10 @@ public class DebtTurnServiceImpl implements DebtTurnService {
             var choices=ledger.side(turn.uid,false).stream().filter(d->d.amount()>0 && d.name().equalsIgnoreCase(turn.text)).toList();
             if(choices.size()==1) return Decision.of(replies.preview(turn.state, choices.getFirst(),DebtCodes.PAY,turn.pending.amount(),turn.now));
         }
-        if(turn.pending!=null && turn.pending.action().startsWith("DEBT_") && (DebtConversationPatterns.DONG_XAC_NHAN_CO_2.matcher(turn.f).matches() || turn.pending.action().equals(DebtCodes.DEBT_PAY) && DebtConversationPatterns.UH_VANG_DA_TRA.matcher(turn.f).matches()) && !turn.raw.contains("?")) {
+        if(turn.pending!=null && turn.pending.action().startsWith("DEBT_")
+                && (DebtConversationPatterns.DONG_XAC_NHAN_CO_2.matcher(turn.f).matches()
+                || turn.pending.action().equals(DebtCodes.DEBT_PAY) && DebtConversationPatterns.UH_VANG_DA_TRA.matcher(turn.f).matches())
+                && !turn.raw.contains("?")) {
             DebtView d=replies.find(turn.uid,turn.pending.target());
             if(d==null || d.revision()!=turn.pending.revision()) return Decision.of(DebtConversationMessages.SO_DU_DA_THAY_DOI_2);
             return Decision.of(replies.apply(turn.uid,turn.state,d,turn.pending.action().substring(5),turn.pending.amount(),turn.today));
@@ -179,7 +188,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
     /** Hoàn tác lần trả vừa ghi; tiền người khác trả mình thì không phải sổ nợ. */
     private Decision<String> notMine(DebtTurn turn) {
         if(turn.follow && !turn.raw.contains("?") && (DebtConversationPatterns.THOI_HOAN_TAC_HUY.matcher(turn.f).matches()
-                || DebtConversationPatterns.NHAM_LUC_NAY_DA.matcher(turn.f).matches())) return Decision.of(fixLastPayment(turn.uid, turn.f, turn.state, turn.now));
+                || DebtConversationPatterns.NHAM_LUC_NAY_DA.matcher(turn.f).matches())) return Decision.of(fixLastPayment(turn.uid, turn.f,
+                        turn.state, turn.now));
         if(DebtConversationPatterns.TRA_LAI_TOI_MINH.matcher(turn.f).matches() && MoneyIntent.money(turn.f)
                 && (!DebtConversationPatterns.ACTION.matcher(turn.f).find() || DebtConversationPatterns.TRA_LAI_TOI_MINH_2.matcher(turn.text).matches()))
             return Decision.of(DebtConversationMessages.DAY_LA_TIEN_NGUOI_KHAC);
@@ -197,7 +207,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
         turn.borrow=turn.a.group(2)!=null;
         turn.paying=turn.a.group(3)!=null;
         if(turn.paying && (DebtConversationPatterns.TIEN_PHI_LUONG_HOA.matcher(turn.folded).matches() && !turn.a.group().contains(DebtWords.TRA_NO)
-                || !MoneyIntent.money(turn.f) && !turn.f.contains(DebtWords.TRA_HET) && !turn.f.contains(DebtWords.TRA_NOT) && !turn.f.contains(DebtWords.TRA_NO))) return Decision.of(null);
+                || !MoneyIntent.money(turn.f) && !turn.f.contains(DebtWords.TRA_HET) && !turn.f.contains(DebtWords.TRA_NOT)
+                        && !turn.f.contains(DebtWords.TRA_NO))) return Decision.of(null);
         var query=DebtConversationPatterns.QUERY.matcher(turn.folded);
         if(turn.set && query.find()) {
             String name=turn.rest.substring(0,query.start());
@@ -205,7 +216,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
             turn.state.debt(rows.size()==1?rows.getFirst().id():0);
             return Decision.of(replies.report(rows,false));
         }
-        if(turn.raw.contains("?") || turn.raw.contains("\n") || DebtConversationPatterns.CHUA_KHONG_SE_DU.matcher(turn.f).matches()) return Decision.of(DebtConversationPatterns.GUIDE);
+        if(turn.raw.contains("?") || turn.raw.contains("\n")
+                || DebtConversationPatterns.CHUA_KHONG_SE_DU.matcher(turn.f).matches()) return Decision.of(DebtConversationPatterns.GUIDE);
         turn.full=turn.paying && DebtConversationPatterns.HET_NOT.matcher(turn.a.group(3)).matches();
         return Decision.next();
     }
@@ -216,7 +228,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
         turn.name=turn.rest;
         if(!turn.full) {
             var m=MONEY.matcher(turn.folded);
-            if(!m.find() || m.end()!=turn.folded.length() || m.start()>0 && turn.rest.charAt(m.start()-1)!=' ') return Decision.of(DebtConversationPatterns.GUIDE);
+            if(!m.find() || m.end()!=turn.folded.length() || m.start()>0
+                    && turn.rest.charAt(m.start()-1)!=' ') return Decision.of(DebtConversationPatterns.GUIDE);
             turn.amount=replies.amount(m.group());
             if(turn.amount<0) return Decision.of(DebtConversationPatterns.GUIDE);
             turn.name=turn.rest.substring(0,m.start()).strip();
@@ -257,7 +270,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
             return Decision.of(DebtConversationMessages.BAN_DA_TRA_HAY_MUON.formatted(turn.d.name(), money(turn.amount)));
         }
         if(turn.paying && (turn.amount==0 || turn.amount>turn.d.amount()))
-            return Decision.of(DebtConversationMessages.CHUA_GHI_SO_TIEN_VUOT.formatted(replies.balance(turn.d,turn.d.amount()), money(turn.amount-turn.d.amount())));
+            return Decision.of(DebtConversationMessages.CHUA_GHI_SO_TIEN_VUOT.formatted(replies.balance(turn.d,turn.d.amount()),
+                    money(turn.amount-turn.d.amount())));
         if(turn.set && turn.d.amount()==turn.amount) { turn.state.debt(turn.d.id()); return Decision.of(replies.owed(turn.d.name(),turn.amount)); }
         if(turn.borrow && turn.amount>MoneyLimits.MAX_AMOUNT-turn.d.amount()) return Decision.of(DebtConversationPatterns.GUIDE);
         return Decision.next();
@@ -267,7 +281,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
     private Decision<String> saveDebt(DebtTurn turn) {
         String kind=turn.set?DebtCodes.SET:turn.borrow?DebtCodes.BORROW:DebtCodes.PAY;
         var last=ledger.history(turn.uid,turn.d.id()).getFirst();
-        if(turn.set || turn.full || turn.paying && turn.amount==turn.d.amount() || (last.kind().equals(kind) || turn.borrow && last.kind().equals(DebtCodes.OPENING)) &&
+        if(turn.set || turn.full || turn.paying && turn.amount==turn.d.amount()
+                || (last.kind().equals(kind) || turn.borrow && last.kind().equals(DebtCodes.OPENING)) &&
                 Math.abs(last.afterVnd()-last.beforeVnd())==turn.amount && turn.now-last.createdAt()<120)
             return Decision.of(replies.preview(turn.state,turn.d,kind,turn.amount,turn.now));
         return Decision.of(replies.apply(turn.uid,turn.state,turn.d,kind,turn.amount,turn.today));
@@ -315,7 +330,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
     /** Lịch sử trả nợ của một người. */
     private String history(long uid, String f, FinanceContext state) {
         String name=DebtConversationPatterns.LICH_SU_TRA_NO_2.matcher(f).replaceFirst("");
-        var rows=ledger.side(uid,f.startsWith(DebtWords.LICH_SU_PHAI_THU)).stream().filter(d->name.isBlank()?d.id()==state.debt:folded(d.name()).equals(name)).toList();
+        var rows=ledger.side(uid,f.startsWith(DebtWords.LICH_SU_PHAI_THU)).stream()
+                .filter(d->name.isBlank()?d.id()==state.debt:folded(d.name()).equals(name)).toList();
         if(rows.size()!=1) return DebtConversationMessages.GUI_TEN_CU_THE_VI;
         DebtView d=rows.getFirst();
         state.debt(d.id());
@@ -345,7 +361,8 @@ public class DebtTurnServiceImpl implements DebtTurnService {
         boolean undo=!f.contains(DebtWords.NHAM);
         long amount=undo?0:replies.amount(DebtConversationPatterns.CO_THOI.matcher(DebtConversationPatterns.TRA.matcher(f).replaceFirst("")).replaceFirst(""));
         if(amount<0 || amount>last.beforeVnd()) return DebtConversationPatterns.GUIDE;
-        return DebtConversationMessages.SAU_XAC_NHAN_CON.formatted(replies.preview(state,d,undo?DebtCodes.UNDO:DebtCodes.CORRECT,amount,now), money(last.beforeVnd()-amount));
+        return DebtConversationMessages.SAU_XAC_NHAN_CON.formatted(replies.preview(state,d,undo?DebtCodes.UNDO:DebtCodes.CORRECT,amount,
+                now), money(last.beforeVnd()-amount));
     }
 
     /** Số tiền trả lời cho câu “đã trả bao nhiêu”. */

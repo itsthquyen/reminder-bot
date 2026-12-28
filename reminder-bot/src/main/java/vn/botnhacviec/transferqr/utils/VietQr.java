@@ -15,7 +15,8 @@ public final class VietQr {
     public static String payload(String bin, String account, long amount, String note) {
         String receiver = field("00", bin) + field("01", account);
         String napas = field("00", TransferQrConstants.NAPAS_AID) + field("01", receiver) + field("02", TransferQrConstants.TO_ACCOUNT);
-        var out = new StringBuilder(field("00", "01")).append(field("01", amount > 0 ? "12" : "11")).append(field("38", napas)).append(field("53", TransferQrConstants.CURRENCY_VND));
+        var out = new StringBuilder(field("00", "01")).append(field("01", amount > 0 ? "12" : "11")).append(field("38", napas))
+                .append(field("53", TransferQrConstants.CURRENCY_VND));
         if (amount > 0) out.append(field("54", Long.toString(amount)));
         out.append(field("58", TransferQrConstants.COUNTRY));
         String purpose = purpose(note);

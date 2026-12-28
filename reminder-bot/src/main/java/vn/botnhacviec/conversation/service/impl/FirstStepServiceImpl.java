@@ -76,7 +76,8 @@ public class FirstStepServiceImpl implements FirstStepService {
         else if (draft.at() == null) t.reply().send(assistant.saveText(t.user(), draft.content(), t.out()));
         else if (!draft.zone().equals(t.user().getTimezone()) || !draft.at().isAfter(time.nowIn(t.user().zone()))
                 || draft.automatic() && !plans.stillFree(t.user(), draft.at())) t.say(ConversationMessages.GIO_DA_QUA_HOAC_LICH);
-        else reminderCommandService.saveReminder(t.ctx(), new ParseResult(draft.at(), null, null, draft.content(), false, null), draft.content(), t.reply(), null);
+        else reminderCommandService.saveReminder(t.ctx(), new ParseResult(draft.at(), null, null, draft.content(), false, null),
+                draft.content(), t.reply(), null);
         return true;
     }
 

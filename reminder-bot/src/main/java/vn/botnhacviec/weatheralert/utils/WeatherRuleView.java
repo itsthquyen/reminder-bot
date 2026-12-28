@@ -28,15 +28,19 @@ public final class WeatherRuleView {
 
     public static String describe(WeatherRule rule) {
         String at = VnFormat.time(rule.getCheckAt());
-        String when = rule.getOnDay() != null ? (rule.isEveningBefore() ? WeatherAlertMessages.WHEN_DAY_EVENING : WeatherAlertMessages.WHEN_DAY).formatted(DAY.format(rule.getOnDay()), at)
-                : (rule.isEveningBefore() ? WeatherAlertMessages.WHEN_EVENING : rule.isWeekdaysOnly() ? WeatherAlertMessages.WHEN_WEEKDAYS : WeatherAlertMessages.WHEN_DAILY).formatted(at);
+        String when = rule.getOnDay() != null ? (rule.isEveningBefore() ? WeatherAlertMessages.WHEN_DAY_EVENING
+                : WeatherAlertMessages.WHEN_DAY).formatted(DAY.format(rule.getOnDay()), at)
+                : (rule.isEveningBefore() ? WeatherAlertMessages.WHEN_EVENING : rule.isWeekdaysOnly() ? WeatherAlertMessages.WHEN_WEEKDAYS
+                        : WeatherAlertMessages.WHEN_DAILY).formatted(at);
         if (rule.getUntilOn() != null) when += WeatherAlertMessages.UNTIL.formatted(DAY.format(rule.getUntilOn()));
         String action = rule.getAction() + (rule.getNote() == null ? "" : WeatherAlertMessages.RULE_NOTE.formatted(rule.getNote()));
-        return WeatherAlertMessages.RULE.formatted(when, condition(rule), action, (rule.isNextDayIfNot() ? WeatherAlertMessages.ELSE_NEXT : "") + (rule.isTellIfNot() ? WeatherAlertMessages.TELL : ""));
+        return WeatherAlertMessages.RULE.formatted(when, condition(rule), action,
+                (rule.isNextDayIfNot() ? WeatherAlertMessages.ELSE_NEXT : "") + (rule.isTellIfNot() ? WeatherAlertMessages.TELL : ""));
     }
 
     public static String day(LocalDate day, LocalDate today) {
-        return day.equals(today) ? WeatherAlertMessages.TODAY : day.equals(today.plusDays(1)) ? WeatherAlertMessages.TOMORROW : VnFormat.dayName(day.getDayOfWeek()) + " " + DAY.format(day);
+        return day.equals(today) ? WeatherAlertMessages.TODAY : day.equals(today.plusDays(1)) ? WeatherAlertMessages.TOMORROW
+                : VnFormat.dayName(day.getDayOfWeek()) + " " + DAY.format(day);
     }
 
     public static String fired(WeatherRule rule, SkyWindow sky, LocalDate target, LocalDate today, String place) {
@@ -52,7 +56,8 @@ public final class WeatherRuleView {
     }
 
     public static String calm(WeatherRule rule, SkyWindow sky, LocalDate target, LocalDate today, String place) {
-        return WeatherAlertMessages.NOT_FIRED.formatted(day(target, today), place, sky.rainChance(), Math.round(sky.coldest()), Math.round(sky.hottest()), rule.getAction());
+        return WeatherAlertMessages.NOT_FIRED.formatted(day(target, today), place, sky.rainChance(), Math.round(sky.coldest()),
+                Math.round(sky.hottest()), rule.getAction());
     }
 
     public static String moved(WeatherRule rule, SkyWindow sky, LocalDate target, LocalDate today) {

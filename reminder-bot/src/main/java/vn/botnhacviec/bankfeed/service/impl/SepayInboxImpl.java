@@ -46,7 +46,8 @@ public class SepayInboxImpl implements SepayInbox {
         if (connection.isEmpty() || !signed(connection.get().getSecret(), signature, timestamp, body) || !fresh(timestamp)) return Outcome.REFUSED;
         try {
             var t = json.readValue(body, SepayTransaction.class);
-            if (t.id() == null || t.transferAmount() == null || t.transferAmount() <= 0 || t.transferAmount() > BankFeedConstants.MAX_AMOUNT || t.transferType() == null) return Outcome.UNREADABLE;
+            if (t.id() == null || t.transferAmount() == null || t.transferAmount() <= 0
+                    || t.transferAmount() > BankFeedConstants.MAX_AMOUNT || t.transferType() == null) return Outcome.UNREADABLE;
             boolean outgoing = !BankFeedConstants.IN.equals(t.transferType());
             feed.receive(connection.get(), t.id().toString(), t.transferAmount(), outgoing, t.content() == null ? "" : t.content(), day(t.transactionDate()));
             return Outcome.ACCEPTED;
@@ -72,7 +73,8 @@ public class SepayInboxImpl implements SepayInbox {
             mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), BankFeedConstants.HMAC));
             mac.update((timestamp + ".").getBytes(StandardCharsets.UTF_8));
             String expected = HexFormat.of().formatHex(mac.doFinal(body));
-            return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), signature.substring(BankFeedConstants.SIGNATURE_PREFIX.length()).getBytes(StandardCharsets.UTF_8));
+            return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8),
+                    signature.substring(BankFeedConstants.SIGNATURE_PREFIX.length()).getBytes(StandardCharsets.UTF_8));
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
         }

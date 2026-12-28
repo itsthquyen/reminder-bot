@@ -57,11 +57,13 @@ public class StatementHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> receive(FeatureMessage message, String fileName, byte[] data) {
-        boolean waiting = contexts.current(message.accountId()).filter(c -> c.kind() == kind()).isPresent() || START.matcher(message.folded()).matches() || message.folded().contains(StatementWords.SAO_KE);
+        boolean waiting = contexts.current(message.accountId()).filter(c -> c.kind() == kind()).isPresent()
+                || START.matcher(message.folded()).matches() || message.folded().contains(StatementWords.SAO_KE);
         boolean spreadsheet = SPREADSHEET.matcher(fileName).matches();
         if (!spreadsheet) {
             if (!waiting) return Optional.empty();
-            return Optional.of(FeatureResult.ask(OLD_SPREADSHEET.matcher(fileName).matches() ? StatementMessages.OLD_EXCEL : PDF.matcher(fileName).matches() ? StatementMessages.NEED_EXCEL : StatementMessages.NOT_STATEMENT));
+            return Optional.of(FeatureResult.ask(OLD_SPREADSHEET.matcher(fileName).matches() ? StatementMessages.OLD_EXCEL
+                    : PDF.matcher(fileName).matches() ? StatementMessages.NEED_EXCEL : StatementMessages.NOT_STATEMENT));
         }
         if (data.length > StatementConstants.MAX_BYTES) return Optional.of(FeatureResult.ask(StatementMessages.TOO_BIG));
         if (startsWith(data, OLD_OFFICE)) return Optional.of(FeatureResult.ask(StatementMessages.OLD_EXCEL));
@@ -84,7 +86,8 @@ public class StatementHandlerImpl implements FeatureHandler {
 
     private FeatureResult unknownColumns(FeatureMessage message, StatementTable table) {
         contexts.open(message.accountId(), kind(), StatementConstants.WAIT_FILE_STEP, "");
-        return FeatureResult.ask(StatementMessages.NO_COLUMNS.formatted(table.titles().isEmpty() ? "" : StatementMessages.TITLES_SEEN.formatted(String.join(", ", table.titles()))));
+        return FeatureResult.ask(StatementMessages.NO_COLUMNS.formatted(table.titles().isEmpty() ? ""
+                : StatementMessages.TITLES_SEEN.formatted(String.join(", ", table.titles()))));
     }
 
     private FeatureResult open(FeatureMessage message, StatementTable table, String hash) {
@@ -93,8 +96,10 @@ public class StatementHandlerImpl implements FeatureHandler {
             var statement = same.get();
             boolean waiting = statement.getCommittedAt() == null;
             contexts.open(message.accountId(), kind(), waiting ? StatementConstants.DRAFT_STEP : StatementConstants.DONE_STEP, "");
-            return FeatureResult.of(StatementCodes.STATEMENT_DUPLICATE_FILE).say(waiting ? StatementMessages.FILE_WAITING.formatted(StatementView.preview(statement, statements.rows(statement)))
-                    : StatementMessages.FILE_KNOWN.formatted(StatementView.day(LocalDate.ofInstant(Instant.ofEpochSecond(statement.getCommittedAt()), message.context().user().zone()))));
+            return FeatureResult.of(StatementCodes.STATEMENT_DUPLICATE_FILE)
+                    .say(waiting ? StatementMessages.FILE_WAITING.formatted(StatementView.preview(statement, statements.rows(statement)))
+                    : StatementMessages.FILE_KNOWN.formatted(StatementView.day(
+                            LocalDate.ofInstant(Instant.ofEpochSecond(statement.getCommittedAt()), message.context().user().zone()))));
         }
         var from = wantedFrom(message);
         var draft = statements.create(message.userId(), hash, table.lines());
@@ -125,7 +130,8 @@ public class StatementHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
-        return handle(message).or(() -> help(message, context)).or(() -> columns(message)).or(() -> review.answer(message, context)).or(() -> startDay(message, context));
+        return handle(message).or(() -> help(message, context)).or(() -> columns(message)).or(() -> review.answer(message, context))
+                .or(() -> startDay(message, context));
     }
 
     /** Nói ngày bắt đầu trước khi gửi tệp thì nhớ lại, có tệp mới lọc. */
@@ -134,7 +140,8 @@ public class StatementHandlerImpl implements FeatureHandler {
         if (!context.at(StatementConstants.WAIT_FILE_STEP) || !from.matches()) return Optional.empty();
         return when.date(message.original(from, 1), message.now()).map(day -> {
             contexts.open(message.accountId(), kind(), StatementConstants.WAIT_FILE_STEP, bank(context) + StatementConstants.SEPARATOR + day);
-            return FeatureResult.of(StatementCodes.STATEMENT_FILTER).with(ResultFields.FROM, day).say(StatementMessages.FROM_SAVED.formatted(StatementView.day(day)));
+            return FeatureResult.of(StatementCodes.STATEMENT_FILTER).with(ResultFields.FROM, day)
+                    .say(StatementMessages.FROM_SAVED.formatted(StatementView.day(day)));
         });
     }
 
@@ -144,7 +151,8 @@ public class StatementHandlerImpl implements FeatureHandler {
     }
 
     private Optional<LocalDate> wantedFrom(FeatureMessage message) {
-        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(StatementConstants.WAIT_FILE_STEP) && c.value().contains(StatementConstants.SEPARATOR))
+        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(StatementConstants.WAIT_FILE_STEP)
+                && c.value().contains(StatementConstants.SEPARATOR))
                 .map(c -> LocalDate.parse(c.value().substring(c.value().indexOf(StatementConstants.SEPARATOR) + 1)));
     }
 
@@ -153,7 +161,8 @@ public class StatementHandlerImpl implements FeatureHandler {
         var help = FeatureResult.of(StatementCodes.STATEMENT_HELP);
         if (WHERE.matcher(said).matches()) {
             String bank = context.at(StatementConstants.WAIT_FILE_STEP) ? bank(context) : "";
-            return Optional.of(help.with(ResultFields.TOPIC, "download").with(ResultFields.BANK, bank.isEmpty() ? null : bank).say(StatementMessages.HELP_DOWNLOAD.formatted(bank.isEmpty() ? StatementMessages.ANY_BANK : " " + bank)));
+            return Optional.of(help.with(ResultFields.TOPIC, "download").with(ResultFields.BANK, bank.isEmpty() ? null : bank)
+                    .say(StatementMessages.HELP_DOWNLOAD.formatted(bank.isEmpty() ? StatementMessages.ANY_BANK : " " + bank)));
         }
         if (PASSWORD.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "password").say(StatementMessages.HELP_PASSWORD));
         if (PRIVACY.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "privacy").say(StatementMessages.HELP_PRIVACY));
@@ -166,7 +175,8 @@ public class StatementHandlerImpl implements FeatureHandler {
         Matcher m = COLUMNS.matcher(message.folded());
         if (!m.matches()) return Optional.empty();
         var old = statements.layout(message.userId()).orElse(new ColumnLayout(-1, -1, -1, -1, -1));
-        var layout = new ColumnLayout(column(m.group(1), old.date()), column(m.group(2), old.content()), column(m.group(3), -1), column(m.group(4), -1), column(m.group(5), -1));
+        var layout = new ColumnLayout(column(m.group(1), old.date()), column(m.group(2), old.content()), column(m.group(3), -1),
+                column(m.group(4), -1), column(m.group(5), -1));
         if (!layout.usable()) return Optional.of(FeatureResult.ask(StatementMessages.NO_COLUMNS.formatted("")));
         statements.saveLayout(message.userId(), layout);
         return Optional.of(FeatureResult.of(StatementCodes.STATEMENT_COLUMNS).say(StatementMessages.LAYOUT_SAVED));

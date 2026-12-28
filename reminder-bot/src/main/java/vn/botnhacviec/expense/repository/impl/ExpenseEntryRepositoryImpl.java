@@ -141,6 +141,7 @@ public class ExpenseEntryRepositoryImpl implements ExpenseEntryRepository {
     @Override
     public List<EntryView> findLatestEntries(long uid, int limit) {
         return db.query("select id,label_enc,amount,is_income,spent_on from spending_entry where user_id=? and refund_of is null order by id desc limit ?",
-                (rs, i) -> new EntryView(rs.getLong(1), crypto.decryptText(rs.getString(2)), rs.getLong(3), rs.getBoolean(4), rs.getDate(5).toLocalDate()), uid, limit);
+                (rs, i) -> new EntryView(rs.getLong(1), crypto.decryptText(rs.getString(2)), rs.getLong(3), rs.getBoolean(4), rs.getDate(5)
+                        .toLocalDate()), uid, limit);
     }
 }

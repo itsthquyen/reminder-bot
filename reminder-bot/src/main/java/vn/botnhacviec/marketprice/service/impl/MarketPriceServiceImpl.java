@@ -88,7 +88,8 @@ public class MarketPriceServiceImpl implements MarketPriceService {
         var before = history.find(q.item().name(), today.minusDays(PriceConstants.WEEK_DAYS), today.minusDays(1));
         if (before.isEmpty()) return true;
         BigDecimal last = before.getLast().sell();
-        boolean ok = q.sell().subtract(last).abs().multiply(BigDecimal.valueOf(100)).divide(last, 2, RoundingMode.HALF_UP).intValue() <= PriceConstants.SUSPICIOUS_PERCENT;
+        boolean ok = q.sell().subtract(last).abs().multiply(BigDecimal.valueOf(100)).divide(last, 2, RoundingMode.HALF_UP)
+                .intValue() <= PriceConstants.SUSPICIOUS_PERCENT;
         if (!ok) log.warn("Bỏ giá {} vì lệch quá xa so với lần trước", q.item());
         return ok;
     }

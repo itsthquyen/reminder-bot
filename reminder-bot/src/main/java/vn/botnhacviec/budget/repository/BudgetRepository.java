@@ -17,7 +17,8 @@ public interface BudgetRepository {
 
     int insertFinanceBudget(long uid, LocalDate month, String category, long value);
 
-    void findSpendingEntryByUserIdAndIsIncomeAndSpentOn(HashMap<String,Long> sums, Map<Long,List<EntryPart>> parts, long uid, LocalDate first, LocalDate spentOn);
+    void findSpendingEntryByUserIdAndIsIncomeAndSpentOn(HashMap<String,Long> sums, Map<Long,List<EntryPart>> parts, long uid,
+            LocalDate first, LocalDate spentOn);
 
     List<BudgetLimit> findFinanceBudgetByUserIdAndMonthStart(long uid, LocalDate first);
 

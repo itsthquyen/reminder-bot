@@ -78,8 +78,10 @@ public class VoiceReplyServiceImpl implements VoiceReplyService {
         synchronized (lastReplies) {
             lastReplies.put(context.account().getId(), text);
         }
-        if (!speech.ready() || !wanted(context, setting, spoken) || VoicePatterns.SENSITIVE.matcher(ChatLanguage.fold(text).replace('\n', ' ')).matches()) return;
-        speech.speak(SpokenTextFormatter.spoken(text, setting.isHideAmount(), setting.isShortOnly()), setting.getSpeed(), setting.getVolume()).ifPresent(audio -> {
+        if (!speech.ready() || !wanted(context, setting, spoken)
+                || VoicePatterns.SENSITIVE.matcher(ChatLanguage.fold(text).replace('\n', ' ')).matches()) return;
+        speech.speak(SpokenTextFormatter.spoken(text, setting.isHideAmount(), setting.isShortOnly()), setting.getSpeed(),
+                setting.getVolume()).ifPresent(audio -> {
             try {
                 adapter.sendVoice(chatId, audio);
             } catch (RuntimeException e) {

@@ -31,7 +31,8 @@ public class SpeechSynthesisServiceImpl implements SpeechSynthesisService {
 
     @Override
     public boolean ready() {
-        return enabled && Files.isRegularFile(VoiceConstants.RUNTIME.resolve(VoiceConstants.SCRIPT)) && Files.isRegularFile(VoiceConstants.RUNTIME.resolve(VoiceConstants.MODEL));
+        return enabled && Files.isRegularFile(VoiceConstants.RUNTIME.resolve(VoiceConstants.SCRIPT))
+                && Files.isRegularFile(VoiceConstants.RUNTIME.resolve(VoiceConstants.MODEL));
     }
 
     @Override
@@ -45,12 +46,15 @@ public class SpeechSynthesisServiceImpl implements SpeechSynthesisService {
             Path out = dir.resolve("voice.ogg");
             Files.writeString(in, text);
             Path runtime = VoiceConstants.RUNTIME.toAbsolutePath();
-            var builder = new ProcessBuilder(List.of("node", runtime.resolve(VoiceConstants.SCRIPT).toString(), in.toString(), out.toString(), Integer.toString(speed), Integer.toString(volume)))
+            var builder = new ProcessBuilder(List.of("node", runtime.resolve(VoiceConstants.SCRIPT).toString(), in.toString(),
+                    out.toString(), Integer.toString(speed), Integer.toString(volume)))
                     .redirectError(ProcessBuilder.Redirect.DISCARD).redirectOutput(ProcessBuilder.Redirect.DISCARD);
             String arch = System.getProperty("os.arch").contains("aarch64") ? "arm64" : "x64";
-            builder.environment().merge(LIBRARIES, runtime.resolve("node_modules").resolve("sherpa-onnx-linux-" + arch).toString(), (old, mine) -> mine + ":" + old);
+            builder.environment().merge(LIBRARIES, runtime.resolve("node_modules").resolve("sherpa-onnx-linux-" + arch).toString(),
+                    (old, mine) -> mine + ":" + old);
             process = builder.start();
-            boolean done = process.waitFor(VoiceConstants.TIMEOUT_SECONDS, TimeUnit.SECONDS) && process.exitValue() == 0 && Files.isRegularFile(out) && Files.size(out) <= VoiceConstants.MAX_AUDIO;
+            boolean done = process.waitFor(VoiceConstants.TIMEOUT_SECONDS, TimeUnit.SECONDS) && process.exitValue() == 0
+                    && Files.isRegularFile(out) && Files.size(out) <= VoiceConstants.MAX_AUDIO;
             return done ? Optional.of(Files.readAllBytes(out)) : Optional.empty();
         } catch (IOException e) {
             log.warn("Không đọc được thành tiếng: {}", e.getMessage());

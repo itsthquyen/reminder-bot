@@ -71,7 +71,8 @@ public class JournalHandlerImpl implements FeatureHandler {
         var known = settings(message, true).or(() -> reader.answer(message, context)).or(() -> write(message));
         if (known.isPresent()) return known;
         if (context.at(JournalConstants.ASKED_STEP)) return answer(message, LocalDate.parse(context.value()));
-        return context.at(JournalConstants.WROTE_STEP) ? edit(message, LocalDate.parse(context.value())) : pageCommands(message, LocalDate.parse(context.value().isEmpty() ? message.today().toString() : context.value()));
+        return context.at(JournalConstants.WROTE_STEP) ? edit(message, LocalDate.parse(context.value()))
+                : pageCommands(message, LocalDate.parse(context.value().isEmpty() ? message.today().toString() : context.value()));
     }
 
     private void open(FeatureMessage message, String step, LocalDate day) {
@@ -104,7 +105,8 @@ public class JournalHandlerImpl implements FeatureHandler {
             x.setWeekendOnly(true);
             if (x.getAskAt() == null) x.setAskAt(USUAL_TIME);
         });
-        return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_SET).with(ResultFields.DAYS, "weekend").say(JournalMessages.WEEKEND.formatted(VnFormat.time(s.getAskAt()))));
+        return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_SET).with(ResultFields.DAYS, "weekend")
+                .say(JournalMessages.WEEKEND.formatted(VnFormat.time(s.getAskAt()))));
     }
 
     private FeatureResult askAt(FeatureMessage message, LocalTime at) {
@@ -121,7 +123,8 @@ public class JournalHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> write(FeatureMessage message) {
         String said = message.folded();
         Matcher yesterday = APPEND_YESTERDAY.matcher(said);
-        if (yesterday.matches()) return Optional.of(add(message, message.today().minusDays(1), message.original(yesterday, 1)).with(ResultFields.DATE, message.today().minusDays(1)));
+        if (yesterday.matches()) return Optional.of(add(message, message.today().minusDays(1), message.original(yesterday, 1))
+                .with(ResultFields.DATE, message.today().minusDays(1)));
         Matcher write = WRITE.matcher(said);
         if (!write.matches() || NOT_WRITING.matcher(said).matches() || message.question()) return Optional.empty();
         return Optional.of(add(message, OF_YESTERDAY.matcher(said).matches() ? message.today().minusDays(1) : message.today(), message.original(write, 1)));
@@ -131,14 +134,17 @@ public class JournalHandlerImpl implements FeatureHandler {
         var entry = journal.write(message.userId(), day, text);
         journal.changeSetting(message.userId(), s -> s.setSkipped(0));
         open(message, JournalConstants.WROTE_STEP, day);
-        return FeatureResult.of(JournalCodes.JOURNAL_ADD).with(ResultFields.TEXT, text).say(JournalMessages.ADDED.formatted(JournalReaderImpl.name(day), entry.getMood() == null ? "" : JournalMessages.MOOD.formatted(entry.getMood())));
+        return FeatureResult.of(JournalCodes.JOURNAL_ADD).with(ResultFields.TEXT, text)
+                .say(JournalMessages.ADDED.formatted(JournalReaderImpl.name(day), entry.getMood() == null ? ""
+                : JournalMessages.MOOD.formatted(entry.getMood())));
     }
 
     /** Câu hỏi gửi từ tối, ngữ cảnh ngắn đã hết nhưng vẫn trong ba giờ. Chỉ nhận câu kể, không nhận lệnh. */
     private Optional<FeatureResult> lateAnswer(FeatureMessage message) {
         var setting = journal.setting(message.userId());
         long now = message.now().atZone(message.context().user().zone()).toEpochSecond();
-        if (setting.getAskedAt() == null || now - setting.getAskedAt() > JournalConstants.ANSWER_HOURS * TimeUnits.SECONDS_PER_HOUR || setting.getSkipped() == 0) return Optional.empty();
+        if (setting.getAskedAt() == null || now - setting.getAskedAt() > JournalConstants.ANSWER_HOURS * TimeUnits.SECONDS_PER_HOUR
+                || setting.getSkipped() == 0) return Optional.empty();
         return answer(message, setting.getAskedOn());
     }
 
@@ -157,9 +163,12 @@ public class JournalHandlerImpl implements FeatureHandler {
             journal.mood(message.userId(), day, mood.get());
             journal.changeSetting(message.userId(), s -> s.setSkipped(0));
             open(message, JournalConstants.WROTE_STEP, day);
-            return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_ADD).with(ResultFields.MOOD, SCORE.matcher(said).matches() ? mood.get() : null).say(JournalMessages.MOOD_ONLY.formatted(JournalReaderImpl.name(day), mood.get())));
+            return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_ADD)
+                    .with(ResultFields.MOOD, SCORE.matcher(said).matches() ? mood.get() : null)
+                    .say(JournalMessages.MOOD_ONLY.formatted(JournalReaderImpl.name(day), mood.get())));
         }
-        boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches() || MoneyWordsReader.first(message.text()).isPresent() || guard.isOrder(kind(), message.text());
+        boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches()
+                || MoneyWordsReader.first(message.text()).isPresent() || guard.isOrder(kind(), message.text());
         String entryText=IntentBoundary.FILLER.matcher(message.raw().strip()).replaceFirst("");
         return business || entryText.isBlank() ? Optional.empty() : Optional.of(add(message, day, entryText));
     }
@@ -185,7 +194,8 @@ public class JournalHandlerImpl implements FeatureHandler {
             String text = message.original(edit, 1);
             journal.change(page.get(), e -> e.setContent(withoutLast(e, text)));
             open(message, JournalConstants.WROTE_STEP, day);
-            return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_EDIT).with(ResultFields.TEXT, text).say(JournalMessages.EDITED.formatted(JournalReaderImpl.name(day))));
+            return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_EDIT).with(ResultFields.TEXT, text)
+                    .say(JournalMessages.EDITED.formatted(JournalReaderImpl.name(day))));
         }
         return Optional.empty();
     }
@@ -194,7 +204,8 @@ public class JournalHandlerImpl implements FeatureHandler {
     public Optional<FeatureResult> absorb(FeatureMessage message, FeatureContext context) {
         if (!context.at(JournalConstants.WROTE_STEP)) return Optional.empty();
         String said = message.folded();
-        boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches() || MoneyWordsReader.first(message.text()).isPresent() || said.split(" ").length < 3;
+        boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches()
+                || MoneyWordsReader.first(message.text()).isPresent() || said.split(" ").length < 3;
         return business ? Optional.empty() : Optional.of(append(message, LocalDate.parse(context.value()), message.raw().strip()));
     }
 
@@ -223,7 +234,8 @@ public class JournalHandlerImpl implements FeatureHandler {
             LocalDate yesterday = message.today().minusDays(1);
             journal.move(message.userId(), page.get(), yesterday);
             open(message, JournalConstants.WROTE_STEP, yesterday);
-            return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_SET).with(ResultFields.DATE, yesterday).say(JournalMessages.MOVED.formatted(JournalReaderImpl.name(yesterday))));
+            return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_SET).with(ResultFields.DATE, yesterday)
+                    .say(JournalMessages.MOVED.formatted(JournalReaderImpl.name(yesterday))));
         }
         if (DELETE.matcher(said).matches()) {
             open(message, JournalConstants.DELETE_STEP, day);
@@ -231,7 +243,8 @@ public class JournalHandlerImpl implements FeatureHandler {
         }
         if (LOCK.matcher(said).matches()) return Optional.of(FeatureResult.of(JournalCodes.JOURNAL_LOCK).say(JournalMessages.LOCK));
         if (PHOTO.matcher(said).matches()) return Optional.of(FeatureResult.ask(JournalMessages.PHOTO));
-        return TO_NOTE.matcher(said).matches() ? Optional.of(FeatureResult.command(JournalMessages.NOTE_COMMAND.formatted(page.get().getContent()))) : Optional.empty();
+        return TO_NOTE.matcher(said).matches() ? Optional.of(FeatureResult.command(JournalMessages.NOTE_COMMAND.formatted(page.get()
+                .getContent()))) : Optional.empty();
     }
 
     private Optional<FeatureResult> confirm(FeatureMessage message, FeatureContext context) {

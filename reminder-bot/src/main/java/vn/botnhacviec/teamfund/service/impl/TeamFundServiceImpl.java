@@ -49,7 +49,8 @@ public class TeamFundServiceImpl implements TeamFundService {
     private final GroupContextService contexts;
     private final TimeProvider time;
 
-    public TeamFundServiceImpl(TeamFundRepository funds, TeamFundMemberRepository people, TeamFundEntryRepository entries, TeamFundLogRepository logs, GroupMemberService members,
+    public TeamFundServiceImpl(TeamFundRepository funds, TeamFundMemberRepository people, TeamFundEntryRepository entries,
+            TeamFundLogRepository logs, GroupMemberService members,
                                TeamService team, TeamNotificationService groups, GroupContextService contexts, TimeProvider time) {
         this.funds = funds;
         this.people = people;
@@ -92,7 +93,8 @@ public class TeamFundServiceImpl implements TeamFundService {
         var known = members.find(fund.getWorkspaceId(), name);
         if (known.isPresent()) return member(fund, known.get().userId(), known.get().name());
         String wanted = ChatLanguage.fold(name);
-        return people.findByFundIdOrderById(fund.getId()).stream().filter(m -> ChatLanguage.fold(m.getName()).equals(wanted)).findFirst().orElseGet(() -> people.save(new TeamFundMember(fund.getId(), null, name)));
+        return people.findByFundIdOrderById(fund.getId()).stream().filter(m -> ChatLanguage.fold(m.getName()).equals(wanted)).findFirst()
+                .orElseGet(() -> people.save(new TeamFundMember(fund.getId(), null, name)));
     }
 
     @Override
@@ -160,7 +162,8 @@ public class TeamFundServiceImpl implements TeamFundService {
     }
 
     private boolean remind(TeamFund fund, LocalDate today) {
-        if (fund.getDueOn() == null || today.isBefore(fund.getDueOn().minusDays(fund.getRemindBefore())) || today.isAfter(fund.getDueOn()) || today.equals(fund.getRemindedOn())) return false;
+        if (fund.getDueOn() == null || today.isBefore(fund.getDueOn().minusDays(fund.getRemindBefore())) || today.isAfter(fund.getDueOn())
+                || today.equals(fund.getRemindedOn())) return false;
         var board = board(fund);
         if (board.unpaid().isEmpty()) return false;
         change(fund, f -> f.setRemindedOn(today));

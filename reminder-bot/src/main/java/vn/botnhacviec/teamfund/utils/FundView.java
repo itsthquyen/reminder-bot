@@ -44,7 +44,8 @@ public final class FundView {
     }
 
     private static String line(FundBoard board, TeamFundEntry entry) {
-        String who = entry.getKind() == FundEntryKind.ADVANCE && board.member(entry.getMemberId()) != null ? " (" + board.member(entry.getMemberId()).getName() + ")" : "";
+        String who = entry.getKind() == FundEntryKind.ADVANCE && board.member(entry.getMemberId()) != null
+                ? " (" + board.member(entry.getMemberId()).getName() + ")" : "";
         return FundMessages.LINE.formatted(day(entry.getDay()), label(entry) + who, money(entry.getAmount()));
     }
 
@@ -63,7 +64,8 @@ public final class FundView {
 
     public static String export(FundBoard board) {
         String payers = board.payers().stream().map(m -> FundMessages.PERSON_LINE.formatted(m.getName(), money(board.paid(m)))).collect(Collectors.joining());
-        String rest = (board.expenses().isEmpty() ? "" : FundMessages.EXPORT_EXPENSES.formatted(lines(board))) + (board.unpaid().isEmpty() ? "" : FundMessages.EXPORT_WAITING.formatted(names(board.unpaid())));
+        String rest = (board.expenses().isEmpty() ? "" : FundMessages.EXPORT_EXPENSES.formatted(lines(board)))
+                + (board.unpaid().isEmpty() ? "" : FundMessages.EXPORT_WAITING.formatted(names(board.unpaid())));
         return FundMessages.EXPORT.formatted(board.fund().getName(), money(board.collected()), money(board.spent()), money(board.balance()), payers, rest);
     }
 }

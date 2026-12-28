@@ -50,13 +50,15 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
     @Override
     public void focus(long uid,long account,PersonalItemView item,String step) {
         clear(account);
-        repository.insertPersonalContext(account, uid, item.id(), step, item.revision(), now()+(step.equals(PersonalItemCodes.OPEN)?TalkTimeouts.CONTEXT_SECONDS:TalkTimeouts.CONFIRMATION_SECONDS));
+        repository.insertPersonalContext(account, uid, item.id(), step, item.revision(),
+                now()+(step.equals(PersonalItemCodes.OPEN)?TalkTimeouts.CONTEXT_SECONDS:TalkTimeouts.CONFIRMATION_SECONDS));
     }
 
     @Override
     public long amount(String text) {
         var m=MONEY.matcher(ChatLanguage.fold(normalizeMoney(text)));
-        if(!m.matches() || m.group(2)==null && !PersonalItemConversationPatterns.AMOUNT_PATTERN.matcher(m.group(1)).matches()) throw new IllegalArgumentException();
+        if(!m.matches() || m.group(2)==null && !PersonalItemConversationPatterns.AMOUNT_PATTERN.matcher(m.group(1))
+                .matches()) throw new IllegalArgumentException();
         long n=parseAmount(m.group(1),m.group(2));
         if(n<=0 || n>MoneyLimits.MAX_AMOUNT) throw new IllegalArgumentException();
         return n;
@@ -74,16 +76,24 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
     public String describe(PersonalItemView i,LocalDate date) {
         String base="#"+i.id()+" · "+i.title();
         return base+switch(i.kind()) {
-            case PersonalItemKind.HABIT -> PersonalItemConversationMessages.NGAY_THANG_NAY_CHUOI.formatted(i.days(), i.streak(), (i.logged()?PersonalItemConversationMessages.HOM_NAY_DA_XONG:""));
+            case PersonalItemKind.HABIT -> PersonalItemConversationMessages.NGAY_THANG_NAY_CHUOI.formatted(i.days(), i.streak(),
+                    (i.logged()?PersonalItemConversationMessages.HOM_NAY_DA_XONG:""));
             case PersonalItemKind.GOAL -> {
                 long months=i.due()==null?1:Math.max(1,ChronoUnit.MONTHS.between(YearMonth.from(date),YearMonth.from(i.due())));
                 long left=i.amount()-i.progress();
-                yield PersonalItemConversationMessages.CON.formatted(money(i.progress()), money(i.amount()), money(left), (i.due()==null?"":PersonalItemConversationMessages.HAN_THANG.formatted(DAY.format(i.due()), money((left+months-1)/months))));
+                yield PersonalItemConversationMessages.CON.formatted(money(i.progress()), money(i.amount()), money(left),
+                        (i.due()==null?"":PersonalItemConversationMessages.HAN_THANG.formatted(DAY.format(i.due()),
+                        money((left+months-1)/months))));
             }
-            case PersonalItemKind.BILL -> " · "+money(i.amount())+" · "+DAY.format(i.due())+(i.logged()?PersonalItemConversationMessages.DA_DONG:date.isAfter(i.due())?PersonalItemConversationMessages.QUA_HAN:PersonalItemConversationMessages.CHUA_DONG);
-            case PersonalItemKind.TASK -> " · "+switch(i.stage()){case PersonalItemCodes.DONE->PersonalItemConversationMessages.DA_XONG;case PersonalItemCodes.DOING->PersonalItemConversationMessages.DANG_LAM;default->PersonalItemConversationMessages.CHO_LAM;}+
+            case PersonalItemKind.BILL ->
+                    " · "+money(i.amount())+" · "+DAY.format(i.due())+(i.logged()?PersonalItemConversationMessages.DA_DONG:date.isAfter(
+                            i.due())?PersonalItemConversationMessages.QUA_HAN:PersonalItemConversationMessages.CHUA_DONG);
+            case PersonalItemKind.TASK ->
+                    " · "+stage(i.stage())+
                     (i.due()==null?"":" · "+DAY.format(i.due()));
-            case PersonalItemKind.CONTACT -> " · "+i.detail()+(i.due()==null?"":PersonalItemConversationMessages.SINH_NHAT_CON_NGAY.formatted(DAY.format(i.due()), ChronoUnit.DAYS.between(date,i.due())));
+            case PersonalItemKind.CONTACT ->
+                    " · "+i.detail()+(i.due()==null?"":PersonalItemConversationMessages.SINH_NHAT_CON_NGAY.formatted(DAY.format(i.due()),
+                    ChronoUnit.DAYS.between(date,i.due())));
             case PersonalItemKind.DOCUMENT -> " · "+i.detail().substring(0,Math.min(i.detail().length(),PersonalItemLimits.DOCUMENT_PREVIEW));
             default -> i.detail().isBlank()?"":" · "+i.detail();
         };
@@ -105,7 +115,8 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
     @Override
     public String pending(long uid,long account,PersonalItemView item,String action,long value) {
         if(action.equals(PersonalItemCodes.PAY) && item.logged()) return PersonalItemConversationMessages.HOA_DON_NAY_DA_DONG;
-        focus(uid,account,item,action.equals(PersonalItemCodes.ADD)||action.equals(PersonalItemCodes.WITHDRAW)?(action.equals(PersonalItemCodes.ADD)?"+":"-")+value:action);
+        focus(uid,account,item,
+                action.equals(PersonalItemCodes.ADD)||action.equals(PersonalItemCodes.WITHDRAW)?(action.equals(PersonalItemCodes.ADD)?"+":"-")+value:action);
         String detail=switch(action) {
             case PersonalItemCodes.PAY -> PersonalItemConversationMessages.GHI_CHI_TU_VI_MAC.formatted(MONTH.format(book.today(uid)), money(item.amount()));
             case PersonalItemCodes.ADD -> PersonalItemConversationMessages.GOP_CHI_THEO_DOI_MUC.formatted(money(value));
@@ -118,7 +129,8 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
 
     @Override
     public String person(long uid, String key, PersonalItemFocus ctx) {
-        key = PersonalItemConversationPatterns.TOI_MINH.matcher(PersonalItemConversationPatterns.CUA.matcher(ChatLanguage.fold(key)).replaceFirst("")).replaceFirst("");
+        key = PersonalItemConversationPatterns.TOI_MINH.matcher(PersonalItemConversationPatterns.CUA.matcher(ChatLanguage.fold(key))
+                .replaceFirst("")).replaceFirst("");
         if (PersonalItemConversationPatterns.CO_AY_ANH_BAN.matcher(key).matches()) {
             if (ctx == null) return null;
             PersonalItemView item = book.get(uid, ctx.id());
@@ -135,7 +147,8 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
         PersonalItemView contact = find(uid,PersonalItemKind.CONTACT,key);
         if (contact != null) return contact.title();
         for (var item : book.view(uid).items()) {
-            if (item.kind().equals(PersonalItemKind.MEMORY) && PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches()
+            if (item.kind().equals(PersonalItemKind.MEMORY)
+                    && PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches()
                     && ChatLanguage.fold(item.detail()).equals(key)) return item.detail();
         }
         return null;
@@ -144,5 +157,13 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
     @Override
     public List<PersonalItemView> tasks(long uid,long parent) {
         return book.view(uid).items().stream().filter(i->Objects.equals(i.parent(),parent)).sorted(Comparator.comparingLong(PersonalItemView::id)).toList();
+    }
+
+    private static String stage(String stage) {
+        return switch (stage) {
+            case PersonalItemCodes.DONE -> PersonalItemConversationMessages.DA_XONG;
+            case PersonalItemCodes.DOING -> PersonalItemConversationMessages.DANG_LAM;
+            default -> PersonalItemConversationMessages.CHO_LAM;
+        };
     }
 }

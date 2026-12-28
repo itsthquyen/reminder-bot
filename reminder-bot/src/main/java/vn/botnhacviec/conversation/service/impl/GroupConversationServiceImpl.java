@@ -127,11 +127,13 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         }
         switch (turn.cmd) {
             case ConversationWords.PLAN -> planner.said(actor, ws, turn.msg.externalChatId(), turn.arg, turn.adapter.supportsButtons()).ifPresent(reply::send);
-            case ConversationWords.START, ConversationWords.HELP, ConversationWords.HUONGDAN -> reply.send(OutgoingMessage.of(TeamReplyBuilder.groupHelp(facts.botName())));
+            case ConversationWords.START, ConversationWords.HELP,
+                    ConversationWords.HUONGDAN -> reply.send(OutgoingMessage.of(TeamReplyBuilder.groupHelp(facts.botName())));
             case "doi_han" -> {
                 groupTasks.moveDeadline(actor,ws,reply,focus.get(actor.account().getId(),ws.getId(),AssignedTask.class),turn.arg);
             }
-            case ConversationWords.GIAO -> groupTasks.assign(turn.msg.text(), turn.msg.text().indexOf(' ') < 0 ? turn.msg.text().length() : turn.msg.text().indexOf(' '), turn.msg, actor, ws, reply);
+            case ConversationWords.GIAO -> groupTasks.assign(turn.msg.text(), turn.msg.text().indexOf(' ') < 0 ? turn.msg.text().length()
+                    : turn.msg.text().indexOf(' '), turn.msg, actor, ws, reply);
             case ConversationWords.TIENDO, ConversationWords.PROGRESS -> reply.send(TeamReplyBuilder.progress(team.progress(ws.getId()), team::nameOf,
                     ws.zone(), facts.today(ws)));
             case ConversationWords.XONG, ConversationWords.DONE -> groupTasks.change(turn.arg, actor.user(), ws, reply, true);

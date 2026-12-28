@@ -22,10 +22,15 @@ public final class PollView {
 
     public static OutgoingMessage board(PollBoard board) {
         var options = board.options();
-        String lines = IntStream.range(0, options.size()).mapToObj(i -> PollMessages.OPTION.formatted(i + 1, options.get(i).getTitle(), votes(board, options.get(i)))).collect(Collectors.joining());
+        String lines = IntStream.range(0, options.size())
+                .mapToObj(i -> PollMessages.OPTION.formatted(i + 1, options.get(i).getTitle(), votes(board, options.get(i))))
+                .collect(Collectors.joining());
         String how = board.poll().isMultiple() ? PollMessages.HOW_MANY : PollMessages.HOW;
-        if (board.poll().getStatus() != PollStatus.OPEN) return OutgoingMessage.of(PollMessages.BOARD.formatted(board.poll().getQuestion(), lines, "", result(board)));
-        var buttons = IntStream.range(0, options.size()).mapToObj(i -> List.of(new Button(PollMessages.BUTTON.formatted(i + 1, options.get(i).getTitle()), BUTTON + options.get(i).getId()))).toList();
+        if (board.poll().getStatus() != PollStatus.OPEN) return OutgoingMessage.of(PollMessages.BOARD.formatted(board.poll().getQuestion(),
+                lines, "", result(board)));
+        var buttons = IntStream.range(0, options.size())
+                .mapToObj(i -> List.of(new Button(PollMessages.BUTTON.formatted(i + 1, options.get(i).getTitle()), BUTTON + options.get(i)
+                .getId()))).toList();
         return new OutgoingMessage(PollMessages.BOARD.formatted(board.poll().getQuestion(), lines, "", how), buttons);
     }
 
@@ -55,7 +60,9 @@ public final class PollView {
         var leaders = board.leaders();
         if (leaders.isEmpty()) return PollMessages.NOBODY_YET;
         int votes = board.votes(leaders.getFirst());
-        String rest = board.options().stream().filter(o -> !leaders.contains(o) && board.votes(o) > 0).map(o -> " " + o.getTitle() + " " + board.votes(o) + ".").collect(Collectors.joining());
-        return leaders.size() > 1 ? PollMessages.LEADING_TIE.formatted(titles(leaders), votes, rest) : PollMessages.LEADING.formatted(leaders.getFirst().getTitle(), votes, rest);
+        String rest = board.options().stream().filter(o -> !leaders.contains(o) && board.votes(o) > 0)
+                .map(o -> " " + o.getTitle() + " " + board.votes(o) + ".").collect(Collectors.joining());
+        return leaders.size() > 1 ? PollMessages.LEADING_TIE.formatted(titles(leaders), votes, rest)
+                : PollMessages.LEADING.formatted(leaders.getFirst().getTitle(), votes, rest);
     }
 }

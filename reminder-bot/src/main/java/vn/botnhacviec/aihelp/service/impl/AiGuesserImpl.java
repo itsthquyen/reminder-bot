@@ -43,7 +43,8 @@ public class AiGuesserImpl implements PhraseGuesser {
 
     @Override
     public Optional<Suggestion> guess(FeatureMessage message) {
-        if (!help.available() || message.text().length() > AiHelpConstants.MAX_TEXT || ChatLanguage.sensitive(message.text()) || SECRET.matcher(message.folded()).matches()) return Optional.empty();
+        if (!help.available() || message.text().length() > AiHelpConstants.MAX_TEXT || ChatLanguage.sensitive(message.text())
+                || SECRET.matcher(message.folded()).matches()) return Optional.empty();
         var setting = help.setting(message.userId());
         boolean money = MoneyWordsReader.first(message.text()).isPresent();
         if (!setting.isEnabled() || setting.isExcludeMoney() && money || !help.allowed(message.userId(), message.today())) return Optional.empty();
@@ -51,13 +52,16 @@ public class AiGuesserImpl implements PhraseGuesser {
         var command = ask(masked);
         help.record(message.userId(), message.today(), masked.text(), command.isPresent());
         // AI không được tự nghĩ ra số tiền
-        return command.filter(c -> !MONEY_COMMAND.matcher(ChatLanguage.fold(c)).matches() || sameAmount(masked.text(), c)).map(c -> Suggestion.of(AiHelpCodes.COMMAND, c));
+        return command.filter(c -> !MONEY_COMMAND.matcher(ChatLanguage.fold(c)).matches() || sameAmount(masked.text(), c))
+                .map(c -> Suggestion.of(AiHelpCodes.COMMAND, c));
     }
 
     private Optional<String> ask(OutboundMasker.Masked masked) {
         try {
-            return claude.getObject().answer(AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(masked.text()), "", AiHelpMessages.NOTHING).map(String::strip)
-                    .filter(a -> !a.contains("\n") && a.length() <= AiHelpConstants.MAX_COMMAND && !ChatLanguage.fold(a).startsWith(ChatLanguage.fold(AiHelpMessages.NOTHING)))
+            return claude.getObject().answer(AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(masked.text()), "",
+                    AiHelpMessages.NOTHING).map(String::strip)
+                    .filter(a -> !a.contains("\n") && a.length() <= AiHelpConstants.MAX_COMMAND
+                            && !ChatLanguage.fold(a).startsWith(ChatLanguage.fold(AiHelpMessages.NOTHING)))
                     .map(masked::restore).filter(c -> ALLOWED.matcher(ChatLanguage.fold(c)).matches());
         } catch (RuntimeException e) {
             log.warn("Hỏi AI lỗi: {}", e.getMessage());

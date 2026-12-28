@@ -63,7 +63,8 @@ public class TimetableShiftDialogueImpl implements TimetableShiftDialogue {
 
     private Optional<FeatureResult> declare(FeatureMessage message, String shift) {
         String said = message.folded();
-        var at = when.time(message.text(), message.now()).orElse(TimetableConstants.SHIFT_TIMES.getOrDefault(ChatLanguage.fold(shift), TimetableConstants.DEFAULT_SHIFT_TIME));
+        var at = when.time(message.text(), message.now())
+                .orElse(TimetableConstants.SHIFT_TIMES.getOrDefault(ChatLanguage.fold(shift), TimetableConstants.DEFAULT_SHIFT_TIME));
         var days = new ArrayList<>(List.of(DayOfWeek.values()));
         Matcher off = SHIFT_OFF.matcher(said);
         if (off.find()) days.removeAll(reader.days(off.group(1)));
@@ -73,7 +74,8 @@ public class TimetableShiftDialogueImpl implements TimetableShiftDialogue {
             days.removeIf(d -> d.getValue() < first.getValue());
         }
         boolean thisWeek = said.startsWith(TimetableWords.TUAN_NAY);
-        timetable.all(message.userId()).stream().filter(s -> s.getKind() == SlotKind.SHIFT).map(TimetableSlot::getTitle).distinct().forEach(t -> timetable.remove(message.userId(), t));
+        timetable.all(message.userId()).stream().filter(s -> s.getKind() == SlotKind.SHIFT).map(TimetableSlot::getTitle).distinct()
+                .forEach(t -> timetable.remove(message.userId(), t));
         LocalDate monday = message.today().with(DayOfWeek.MONDAY);
         var added = timetable.add(message.userId(), SlotKind.SHIFT, new SlotDraft(shift, days, at, null), monday, thisWeek ? monday.plusDays(6) : null);
         if (added.isEmpty()) return Optional.of(FeatureResult.ask(TimetableMessages.LIMIT.formatted(TimetableConstants.MAX_SLOTS)));
@@ -93,7 +95,8 @@ public class TimetableShiftDialogueImpl implements TimetableShiftDialogue {
         open(message);
         if (WEEKEND.matcher(ChatLanguage.fold(span)).matches()) {
             LocalDate saturday = message.today().with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
-            return Optional.of(FeatureResult.of(TimetableCodes.SHIFT_QUERY).with(ResultFields.WEEK, "weekend").say(day(message, saturday) + "\n" + day(message, saturday.plusDays(1))));
+            return Optional.of(FeatureResult.of(TimetableCodes.SHIFT_QUERY).with(ResultFields.WEEK, "weekend")
+                    .say(day(message, saturday) + "\n" + day(message, saturday.plusDays(1))));
         }
         return when.date(span, message.now()).map(d -> FeatureResult.of(TimetableCodes.SHIFT_QUERY).with(ResultFields.DATE, d).say(day(message, d)));
     }
@@ -113,17 +116,21 @@ public class TimetableShiftDialogueImpl implements TimetableShiftDialogue {
             String with = swap.group(3) == null ? null : message.original(swap, 3);
             var old = shifts(message).stream().map(TimetableSlot::getTitle).findFirst().orElse(shift);
             timetable.skip(message.userId(), old, day.get(), day.get());
-            timetable.once(message.userId(), shift, day.get(), TimetableConstants.SHIFT_TIMES.getOrDefault(ChatLanguage.fold(shift), TimetableConstants.DEFAULT_SHIFT_TIME));
+            timetable.once(message.userId(), shift, day.get(),
+                    TimetableConstants.SHIFT_TIMES.getOrDefault(ChatLanguage.fold(shift), TimetableConstants.DEFAULT_SHIFT_TIME));
             open(message);
-            return Optional.of(FeatureResult.of(TimetableCodes.SHIFT_ONCE).with(ResultFields.DATE, day.get()).with(ResultFields.SHIFT, shift).with(ResultFields.WITH, with)
-                    .say(TimetableMessages.SHIFT_SWAPPED.formatted(TimetableView.DAY.format(day.get()), shift, with == null ? "" : TimetableMessages.SHIFT_WITH.formatted(with))));
+            return Optional.of(FeatureResult.of(TimetableCodes.SHIFT_ONCE).with(ResultFields.DATE, day.get())
+                    .with(ResultFields.SHIFT, shift).with(ResultFields.WITH, with)
+                    .say(TimetableMessages.SHIFT_SWAPPED.formatted(TimetableView.DAY.format(day.get()), shift, with == null ? ""
+                            : TimetableMessages.SHIFT_WITH.formatted(with))));
         }
         Matcher covered = SHIFT_COVERED.matcher(message.folded());
         if (!covered.matches()) return Optional.empty();
         return when.date(message.original(covered, 2), message.now()).map(day -> {
             shifts(message).stream().map(TimetableSlot::getTitle).distinct().forEach(t -> timetable.skip(message.userId(), t, day, day));
             open(message);
-            return FeatureResult.of(TimetableCodes.SHIFT_SKIP).with(ResultFields.DATE, day).say(TimetableMessages.SHIFT_COVERED.formatted(TimetableView.DAY.format(day)));
+            return FeatureResult.of(TimetableCodes.SHIFT_SKIP).with(ResultFields.DATE, day)
+                    .say(TimetableMessages.SHIFT_COVERED.formatted(TimetableView.DAY.format(day)));
         });
     }
 
@@ -143,6 +150,7 @@ public class TimetableShiftDialogueImpl implements TimetableShiftDialogue {
         int minutes = Math.min(Integer.parseInt(before.group(1)), TimetableConstants.MAX_BEFORE_MINUTES);
         shifts(message).stream().map(TimetableSlot::getTitle).distinct().forEach(t -> timetable.change(message.userId(), t, s -> s.setBeforeMinutes(minutes)));
         open(message);
-        return Optional.of(FeatureResult.of(TimetableCodes.SHIFT_SET).with(ResultFields.BEFORE, minutes).say(TimetableMessages.SHIFT_ADDED.formatted(TimetableView.lines(shifts(message)), VnFormat.duration(minutes))));
+        return Optional.of(FeatureResult.of(TimetableCodes.SHIFT_SET).with(ResultFields.BEFORE, minutes)
+                .say(TimetableMessages.SHIFT_ADDED.formatted(TimetableView.lines(shifts(message)), VnFormat.duration(minutes))));
     }
 }

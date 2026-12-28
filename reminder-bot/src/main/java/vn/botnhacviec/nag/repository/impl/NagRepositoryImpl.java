@@ -25,7 +25,8 @@ public class NagRepositoryImpl implements NagRepository {
     private static final String FIND_SETTING = "select enabled,every_minutes,quiet_night from reminder_nag_setting where user_id=?";
     private static final String UPDATE_SETTING = "update reminder_nag_setting set enabled=?,every_minutes=?,quiet_night=? where user_id=?";
     private static final String INSERT_SETTING = "insert into reminder_nag_setting(enabled,every_minutes,quiet_night,user_id) values(?,?,?,?)";
-    private static final RowMapper<Nag> NAG = (rs, i) -> new Nag(rs.getLong(1), rs.getLong(2), rs.getInt(3), rs.getInt(4), rs.getInt(5), rs.getObject(6, Long.class));
+    private static final RowMapper<Nag> NAG = (rs, i) ->
+            new Nag(rs.getLong(1), rs.getLong(2), rs.getInt(3), rs.getInt(4), rs.getInt(5), rs.getObject(6, Long.class));
 
     private final JdbcTemplate db;
 

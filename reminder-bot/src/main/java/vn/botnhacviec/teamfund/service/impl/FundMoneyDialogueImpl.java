@@ -98,13 +98,15 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
 
     private void claim(GroupMessage message, FundBoard board, TeamFundMember member) {
         boolean waiting = board.claims().stream().anyMatch(c -> member.getId().equals(c.getMemberId()));
-        if (!waiting) funds.add(board.fund(), FundEntryKind.PAYMENT, FundEntryStatus.CLAIMED, member.getId(), Math.max(board.missing(member), board.due(member)), null, message.today(), message.userId());
+        if (!waiting) funds.add(board.fund(), FundEntryKind.PAYMENT, FundEntryStatus.CLAIMED, member.getId(),
+                Math.max(board.missing(member), board.due(member)), null, message.today(), message.userId());
     }
 
     private FeatureResult claimed(GroupMessage message, FundBoard board, String who) {
         long amount = again(board).claims().stream().mapToLong(TeamFundEntry::getAmount).sum();
         open(message, FundConstants.TALK_STEP, "");
-        return FeatureResult.of(FundCodes.FUND_CLAIM).with(ResultFields.PERSON, who).say(FundMessages.CLAIMED.formatted(who.replace(",", ", "), money(amount), team.nameOf(board.fund().getTreasurerId())));
+        return FeatureResult.of(FundCodes.FUND_CLAIM).with(ResultFields.PERSON, who)
+                .say(FundMessages.CLAIMED.formatted(who.replace(",", ", "), money(amount), team.nameOf(board.fund().getTreasurerId())));
     }
 
     private FeatureResult accept(GroupMessage message, FundBoard board) {
@@ -122,7 +124,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         claims.forEach(c -> funds.changeEntry(c, e -> e.setStatus(FundEntryStatus.VOID)));
         String who = FundView.names(claims.stream().map(c -> board.member(c.getMemberId())).toList());
         open(message, FundConstants.TALK_STEP, "");
-        return FeatureResult.of(FundCodes.FUND_CLAIM_REJECT).with(ResultFields.PERSON, who.replace(", ", ",")).say(FundMessages.CLAIM_REJECTED.formatted(who, who));
+        return FeatureResult.of(FundCodes.FUND_CLAIM_REJECT).with(ResultFields.PERSON, who.replace(", ", ","))
+                .say(FundMessages.CLAIM_REJECTED.formatted(who, who));
     }
 
     // ------------------------------------------------------------------ thủ quỹ xác nhận
@@ -133,15 +136,19 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         Matcher some = PAID_AMOUNT.matcher(said);
         if (some.matches() && FundNames.person(message.original(some, 1))) {
             if (!treasurer(message, board)) return Optional.of(onlyTreasurer(board));
-            return Optional.of(pay(message, board, List.of(funds.member(board.fund(), message.original(some, 1))), MoneyWordsReader.first(message.original(some, 2))));
+            return Optional.of(pay(message, board, List.of(funds.member(board.fund(), message.original(some, 1))),
+                    MoneyWordsReader.first(message.original(some, 2))));
         }
         Matcher paid = PAID.matcher(said);
         if (paid.matches()) {
             var names = FundNames.split(message.original(paid, 1));
-            if (names.stream().allMatch(FundNames::person)) return Optional.of(!treasurer(message, board) ? onlyTreasurer(board) : pay(message, board, names.stream().map(n -> funds.member(board.fund(), n)).toList(), OptionalLong.empty()));
+            if (names.stream().allMatch(FundNames::person)) return Optional.of(!treasurer(message, board) ? onlyTreasurer(board)
+                    : pay(message, board, names.stream().map(n -> funds.member(board.fund(), n)).toList(), OptionalLong.empty()));
         }
         Matcher wrong = NOT_THEM.matcher(said);
-        if (wrong.matches() && talk.at(FundConstants.PAID_STEP) && FundNames.person(message.original(wrong, 1)) && treasurer(message, board)) return Optional.of(move(message, board, Long.parseLong(talk.value()), message.original(wrong, 1)));
+        if (wrong.matches() && talk.at(FundConstants.PAID_STEP) && FundNames.person(message.original(wrong, 1))
+                && treasurer(message, board)) return Optional.of(move(message, board, Long.parseLong(talk.value()),
+                message.original(wrong, 1)));
         Matcher left = LEFT_GROUP.matcher(said);
         if (!left.matches() || !FundNames.person(message.original(left, 1))) return Optional.empty();
         String name = message.original(left, 1);
@@ -154,7 +161,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         if (!paid.matches()) return Optional.empty();
         var names = FundNames.split(message.original(paid, 1));
         boolean known = names.stream().allMatch(n -> members.find(board.fund().getWorkspaceId(), n).isPresent());
-        return known && treasurer(message, board) ? Optional.of(pay(message, board, names.stream().map(n -> funds.member(board.fund(), n)).toList(), OptionalLong.empty())) : Optional.empty();
+        return known && treasurer(message, board) ? Optional.of(pay(message, board, names.stream().map(n -> funds.member(board.fund(), n))
+                .toList(), OptionalLong.empty())) : Optional.empty();
     }
 
     /** Không nói số tiền thì tính phần còn thiếu của từng người. */
@@ -163,7 +171,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         TeamFundEntry last = null;
         for (var member : who) {
             long value = amount.isPresent() ? amount.getAsLong() : board.missing(member) > 0 ? board.missing(member) : 0;
-            board.claims().stream().filter(c -> member.getId().equals(c.getMemberId())).forEach(c -> funds.changeEntry(c, e -> e.setStatus(FundEntryStatus.VOID)));
+            board.claims().stream().filter(c -> member.getId().equals(c.getMemberId()))
+                    .forEach(c -> funds.changeEntry(c, e -> e.setStatus(FundEntryStatus.VOID)));
             if (value == 0) continue;
             last = funds.add(board.fund(), FundEntryKind.PAYMENT, FundEntryStatus.DONE, member.getId(), value, null, message.today(), message.userId());
             total += value;
@@ -171,24 +180,30 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         String names = FundView.names(who);
         if (total > 0) funds.log(board.fund(), FundMessages.LOG_PAID.formatted(message.name(), names, money(total)));
         open(message, last == null ? FundConstants.TALK_STEP : FundConstants.PAID_STEP, last == null ? "" : last.getId().toString());
-        return paid(board, names.replace(", ", ","), who.size() == 1 || amount.isPresent() ? total : total / who.size()).with(ResultFields.AMOUNT, total == 0 ? null : who.isEmpty() ? null : amount.isPresent() ? amount.getAsLong() : total / who.size());
+        return paid(board, names.replace(", ", ","), who.size() == 1 || amount.isPresent() ? total : total / who.size())
+                .with(ResultFields.AMOUNT, total == 0 ? null : who.isEmpty() ? null : amount.isPresent() ? amount.getAsLong()
+                : total / who.size());
     }
 
     private FeatureResult paid(FundBoard board, String who, long amount) {
         var now = again(board);
-        return FeatureResult.of(FundCodes.FUND_PAID).with(ResultFields.PERSON, who).with(ResultFields.AMOUNT, amount == 0 ? null : amount).say(FundMessages.PAID.formatted(who.replace(",", ", "), money(amount), money(now.balance()), FundView.waiting(now)));
+        return FeatureResult.of(FundCodes.FUND_PAID).with(ResultFields.PERSON, who).with(ResultFields.AMOUNT, amount == 0 ? null : amount)
+                .say(FundMessages.PAID.formatted(who.replace(",", ", "), money(amount), money(now.balance()), FundView.waiting(now)));
     }
 
     private FeatureResult everyone(GroupMessage message, FundBoard board) {
         long total = 0;
         for (var member : board.unpaid()) {
-            funds.add(board.fund(), FundEntryKind.PAYMENT, FundEntryStatus.DONE, member.getId(), board.missing(member), null, message.today(), message.userId());
+            funds.add(board.fund(), FundEntryKind.PAYMENT, FundEntryStatus.DONE, member.getId(), board.missing(member), null,
+                    message.today(), message.userId());
             total += board.missing(member);
         }
         board.claims().forEach(c -> funds.changeEntry(c, e -> e.setStatus(FundEntryStatus.VOID)));
         funds.log(board.fund(), FundMessages.LOG_PAID.formatted(message.name(), FundView.names(board.unpaid()), money(total)));
         open(message, FundConstants.TALK_STEP, "");
-        return FeatureResult.of(FundCodes.FUND_PAID).with(ResultFields.PERSON, "all").say(FundMessages.PAID_ALL.formatted(money(total), money(again(board).balance())) + FundMessages.PAID_ALL_NOTE.formatted(board.members().size()));
+        return FeatureResult.of(FundCodes.FUND_PAID).with(ResultFields.PERSON, "all")
+                .say(FundMessages.PAID_ALL.formatted(money(total), money(again(board).balance()))
+                + FundMessages.PAID_ALL_NOTE.formatted(board.members().size()));
     }
 
     /** “Nhầm, Nam”: khoản vừa ghi là của người khác. */
@@ -199,7 +214,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         funds.changeEntry(entry, e -> e.setMemberId(right.getId()));
         funds.log(board.fund(), FundMessages.LOG_MOVED.formatted(message.name(), wrong, right.getName()));
         open(message, FundConstants.PAID_STEP, Long.toString(entryId));
-        return FeatureResult.of(FundCodes.FUND_PAID).with(ResultFields.PERSON, right.getName()).with(ResultFields.AMOUNT, entry.getAmount()).say(FundMessages.MOVED.formatted(right.getName(), wrong, money(again(board).balance())));
+        return FeatureResult.of(FundCodes.FUND_PAID).with(ResultFields.PERSON, right.getName()).with(ResultFields.AMOUNT, entry.getAmount())
+                .say(FundMessages.MOVED.formatted(right.getName(), wrong, money(again(board).balance())));
     }
 
     // ------------------------------------------------------------------ chi
@@ -209,9 +225,11 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         Matcher spend = EXPENSE.matcher(said);
         if (spend.matches()) return Optional.of(expense(message, board, MoneyWordsReader.first(message.original(spend, 1)), message.original(spend, 2)));
         Matcher labelFirst = EXPENSE_LABEL_FIRST.matcher(said);
-        if (labelFirst.matches()) return Optional.of(expense(message, board, MoneyWordsReader.first(message.original(labelFirst, 2)), message.original(labelFirst, 1)));
+        if (labelFirst.matches()) return Optional.of(expense(message, board, MoneyWordsReader.first(message.original(labelFirst, 2)),
+                message.original(labelFirst, 1)));
         Matcher advance = ADVANCE.matcher(said);
-        if (advance.matches() && FundNames.person(message.original(advance, 1))) return Optional.of(advance(message, board, message.original(advance, 1), MoneyWordsReader.first(message.original(advance, 2)), message.original(advance, 3)));
+        if (advance.matches() && FundNames.person(message.original(advance, 1))) return Optional.of(advance(message, board,
+                message.original(advance, 1), MoneyWordsReader.first(message.original(advance, 2)), message.original(advance, 3)));
         if (!talk.at(FundConstants.EXPENSE_STEP)) return Optional.empty();
         var entry = board.entries().stream().filter(e -> Long.toString(e.getId()).equals(talk.value())).findFirst();
         if (entry.isEmpty()) return Optional.empty();
@@ -221,7 +239,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         }
         Matcher amount = NEW_AMOUNT.matcher(said);
         var value = amount.matches() ? MoneyWordsReader.first(message.original(amount, 1)) : OptionalLong.empty();
-        return value.isEmpty() ? Optional.empty() : Optional.of(!treasurer(message, board) ? onlyTreasurer(board) : edit(message, board, entry.get(), value.getAsLong()));
+        return value.isEmpty() ? Optional.empty() : Optional.of(!treasurer(message, board) ? onlyTreasurer(board)
+                : edit(message, board, entry.get(), value.getAsLong()));
     }
 
     private FeatureResult expense(GroupMessage message, FundBoard board, OptionalLong amount, String label) {
@@ -234,7 +253,9 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         funds.log(board.fund(), FundMessages.LOG_EXPENSE.formatted(message.name(), money(entry.getAmount()), FundView.label(entry)));
         open(message, FundConstants.EXPENSE_STEP, entry.getId().toString());
         long left = again(board).balance();
-        return FeatureResult.of(FundCodes.FUND_EXPENSE).with(ResultFields.LABEL, what).with(ResultFields.AMOUNT, entry.getAmount()).say(FundMessages.EXPENSE.formatted(money(entry.getAmount()), FundView.label(entry), money(left)) + (left < 0 ? FundMessages.EXPENSE_NEGATIVE : ""));
+        return FeatureResult.of(FundCodes.FUND_EXPENSE).with(ResultFields.LABEL, what).with(ResultFields.AMOUNT, entry.getAmount())
+                .say(FundMessages.EXPENSE.formatted(money(entry.getAmount()), FundView.label(entry), money(left))
+                + (left < 0 ? FundMessages.EXPENSE_NEGATIVE : ""));
     }
 
     private FeatureResult edit(GroupMessage message, FundBoard board, TeamFundEntry entry, long amount) {
@@ -243,7 +264,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         funds.log(board.fund(), FundMessages.LOG_EXPENSE_EDIT.formatted(message.name(), FundView.label(entry), money(entry.getAmount()), money(amount)));
         funds.changeEntry(entry, e -> e.setAmount(amount));
         open(message, FundConstants.EXPENSE_STEP, entry.getId().toString());
-        return FeatureResult.of(FundCodes.FUND_EXPENSE_EDIT).with(ResultFields.AMOUNT, amount).say(FundMessages.EXPENSE_EDITED.formatted(FundView.label(entry), money(amount), money(again(board).balance())));
+        return FeatureResult.of(FundCodes.FUND_EXPENSE_EDIT).with(ResultFields.AMOUNT, amount)
+                .say(FundMessages.EXPENSE_EDITED.formatted(FundView.label(entry), money(amount), money(again(board).balance())));
     }
 
     private Optional<FeatureResult> confirmDelete(GroupMessage message, FundBoard board, FeatureContext talk) {
@@ -255,7 +277,8 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         if (!yes || entry.isEmpty()) return Optional.of(FeatureResult.of(FundCodes.NONE).say(FundMessages.KEPT));
         funds.changeEntry(entry.get(), e -> e.setStatus(FundEntryStatus.VOID));
         funds.log(board.fund(), FundMessages.LOG_EXPENSE_DELETE.formatted(message.name(), FundView.label(entry.get()), money(entry.get().getAmount())));
-        return Optional.of(FeatureResult.of(FundCodes.FUND_EXPENSE_DELETE).say(FundMessages.EXPENSE_DELETED.formatted(FundView.label(entry.get()), money(again(board).balance()))));
+        return Optional.of(FeatureResult.of(FundCodes.FUND_EXPENSE_DELETE)
+                .say(FundMessages.EXPENSE_DELETED.formatted(FundView.label(entry.get()), money(again(board).balance()))));
     }
 
     // ------------------------------------------------------------------ ứng, trả lại
@@ -264,10 +287,13 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
         if (!treasurer(message, board)) return onlyTreasurer(board);
         if (amount.isEmpty()) return FeatureResult.ask(FundMessages.NOTHING_TO_REFUND.formatted(name, name));
         var member = funds.member(board.fund(), name);
-        var entry = funds.add(board.fund(), FundEntryKind.ADVANCE, FundEntryStatus.DONE, member.getId(), amount.getAsLong(), label == null || label.isBlank() ? null : label, message.today(), message.userId());
+        var entry = funds.add(board.fund(), FundEntryKind.ADVANCE, FundEntryStatus.DONE, member.getId(), amount.getAsLong(), label == null
+                || label.isBlank() ? null : label, message.today(), message.userId());
         funds.log(board.fund(), FundMessages.LOG_ADVANCE.formatted(message.name(), member.getName(), money(entry.getAmount())));
         open(message, FundConstants.TALK_STEP, "");
-        return FeatureResult.of(FundCodes.FUND_ADVANCE).with(ResultFields.PERSON, member.getName()).with(ResultFields.AMOUNT, entry.getAmount()).say(FundMessages.ADVANCED.formatted(member.getName(), money(entry.getAmount()), FundView.label(entry), member.getName()));
+        return FeatureResult.of(FundCodes.FUND_ADVANCE).with(ResultFields.PERSON, member.getName())
+                .with(ResultFields.AMOUNT, entry.getAmount())
+                .say(FundMessages.ADVANCED.formatted(member.getName(), money(entry.getAmount()), FundView.label(entry), member.getName()));
     }
 
     private Optional<FeatureResult> refunds(GroupMessage message, FundBoard board) {
@@ -276,7 +302,9 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
             int at = over.group(1) != null ? 1 : 3;
             var amount = MoneyWordsReader.first(message.original(over, at + 1));
             if (!FundNames.person(message.original(over, at)) || amount.isEmpty()) return Optional.empty();
-            return Optional.of(!treasurer(message, board) ? onlyTreasurer(board) : giveBack(message, board, funds.member(board.fund(), message.original(over, at)), amount.getAsLong(), over.group(1) != null));
+            return Optional.of(!treasurer(message, board) ? onlyTreasurer(board)
+                    : giveBack(message, board, funds.member(board.fund(), message.original(over, at)), amount.getAsLong(),
+                    over.group(1) != null));
         }
         Matcher refund = REFUND.matcher(message.folded());
         if (!refund.matches() || !FundNames.person(message.original(refund, 1))) return Optional.empty();
@@ -295,12 +323,14 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
 
     /** Trả tiền ứng: khoản ứng thành khoản chi thật của quỹ. */
     private FeatureResult settle(GroupMessage message, FundBoard board, TeamFundMember member) {
-        var advances = board.entries().stream().filter(e -> e.getKind() == FundEntryKind.ADVANCE && e.getStatus() == FundEntryStatus.DONE && member.getId().equals(e.getMemberId())).toList();
+        var advances = board.entries().stream().filter(e -> e.getKind() == FundEntryKind.ADVANCE && e.getStatus() == FundEntryStatus.DONE
+                && member.getId().equals(e.getMemberId())).toList();
         var result = FeatureResult.of(FundCodes.FUND_REFUND).with(ResultFields.PERSON, member.getName());
         if (advances.isEmpty()) return result.say(FundMessages.NOTHING_TO_REFUND.formatted(member.getName(), member.getName()));
         for (var advance : advances) {
             funds.changeEntry(advance, e -> e.setStatus(FundEntryStatus.VOID));
-            funds.add(board.fund(), FundEntryKind.EXPENSE, FundEntryStatus.DONE, member.getId(), advance.getAmount(), advance.getLabel(), message.today(), message.userId());
+            funds.add(board.fund(), FundEntryKind.EXPENSE, FundEntryStatus.DONE, member.getId(), advance.getAmount(), advance.getLabel(),
+                    message.today(), message.userId());
         }
         return refunded(message, board, member, advances.stream().mapToLong(TeamFundEntry::getAmount).sum());
     }
@@ -308,6 +338,7 @@ public class FundMoneyDialogueImpl implements FundMoneyDialogue {
     private FeatureResult refunded(GroupMessage message, FundBoard board, TeamFundMember member, long amount) {
         funds.log(board.fund(), FundMessages.LOG_REFUND.formatted(message.name(), member.getName(), money(amount)));
         open(message, FundConstants.TALK_STEP, "");
-        return FeatureResult.of(FundCodes.FUND_REFUND).with(ResultFields.PERSON, member.getName()).with(ResultFields.AMOUNT, amount).say(FundMessages.REFUNDED.formatted(member.getName(), money(amount), money(again(board).balance())));
+        return FeatureResult.of(FundCodes.FUND_REFUND).with(ResultFields.PERSON, member.getName()).with(ResultFields.AMOUNT, amount)
+                .say(FundMessages.REFUNDED.formatted(member.getName(), money(amount), money(again(board).balance())));
     }
 }

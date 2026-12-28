@@ -212,7 +212,8 @@ public class MedicineServiceImpl implements MedicineService {
     public void missed(UserContext context, Medicine medicine, LocalTime at) {
         LocalDate today = time.nowIn(context.user().zone()).toLocalDate();
         long from = today.atTime(at).minusHours(1).atZone(context.user().zone()).toEpochSecond();
-        var dose = doses.findByMedicineIdInAndDueAtBetweenOrderByDueAt(List.of(medicine.getId()), from, from + 2 * TimeUnits.SECONDS_PER_HOUR).stream().findFirst()
+        var dose = doses.findByMedicineIdInAndDueAtBetweenOrderByDueAt(List.of(medicine.getId()), from, from
+                + 2 * TimeUnits.SECONDS_PER_HOUR).stream().findFirst()
                 .orElseGet(() -> new DoseLog(medicine.getId(), from + TimeUnits.SECONDS_PER_HOUR, DoseStatus.DUE));
         dose.record(DoseStatus.MISSED, time.now().getEpochSecond());
         doses.save(dose);

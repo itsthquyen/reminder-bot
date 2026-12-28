@@ -56,7 +56,8 @@ public class ConversationFocusRepositoryImpl implements ConversationFocusReposit
 
     @Override
     public List<String> findPayloadEncOfConversationFocusByAccountIdAndWorkspaceIdAndExpiresAt(long account, long workspace, long expiresAt) {
-        return db.queryForList(FIND_PAYLOAD_ENC_OF_CONVERSATION_FOCUS_BY_ACCOUNT_ID_AND_WORKSPACE_ID_AND_EXPIRES_AT, String.class, account, workspace, expiresAt);
+        return db.queryForList(FIND_PAYLOAD_ENC_OF_CONVERSATION_FOCUS_BY_ACCOUNT_ID_AND_WORKSPACE_ID_AND_EXPIRES_AT, String.class, account,
+                workspace, expiresAt);
     }
 
     @Override
@@ -66,7 +67,8 @@ public class ConversationFocusRepositoryImpl implements ConversationFocusReposit
 
     @Override
     public List<String> lockPayloadEncOfConversationFocusByAccountIdAndWorkspaceIdAndExpiresAt(long account, long workspace, long expiresAt) {
-        return db.queryForList(LOCK_PAYLOAD_ENC_OF_CONVERSATION_FOCUS_BY_ACCOUNT_ID_AND_WORKSPACE_ID_AND_EXPIRES_AT, String.class, account, workspace, expiresAt);
+        return db.queryForList(LOCK_PAYLOAD_ENC_OF_CONVERSATION_FOCUS_BY_ACCOUNT_ID_AND_WORKSPACE_ID_AND_EXPIRES_AT, String.class, account,
+                workspace, expiresAt);
     }
 
     @Override

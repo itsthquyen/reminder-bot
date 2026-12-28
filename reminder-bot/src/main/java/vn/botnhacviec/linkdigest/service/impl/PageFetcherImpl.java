@@ -66,7 +66,8 @@ public class PageFetcherImpl implements PageFetcher {
             if (!found.stream().allMatch(allowed)) throw new PrivateAddressException(host);
             return found;
         };
-        this.client = new OkHttpClient.Builder().dns(checked).proxy(Proxy.NO_PROXY).cookieJar(CookieJar.NO_COOKIES).followRedirects(false).followSslRedirects(false).callTimeout(LinkConstants.TIMEOUT)
+        this.client = new OkHttpClient.Builder().dns(checked).proxy(Proxy.NO_PROXY).cookieJar(CookieJar.NO_COOKIES).followRedirects(false)
+                .followSslRedirects(false).callTimeout(LinkConstants.TIMEOUT)
                 .addNetworkInterceptor(chain -> {
                     // Kiểm thêm một lần nữa đúng địa chỉ đã nối
                     var remote = (InetSocketAddress) chain.connection().route().socketAddress();
@@ -84,7 +85,8 @@ public class PageFetcherImpl implements PageFetcher {
                 if (next == null || !SCHEMES.contains(next.scheme()) || !next.username().isEmpty()) return PageResult.failed(LinkProblem.NOT_WEB);
                 if (!portAllowed.test(next)) return PageResult.failed(LinkProblem.PRIVATE_ADDRESS);
                 // Địa chỉ viết thẳng bằng số không qua bước phân giải tên, nên kiểm trước khi nối
-                if (LinkPatterns.NUMERIC_HOST.matcher(next.host()).matches() && !allowed.test(InetAddress.getByName(next.host()))) return PageResult.failed(LinkProblem.PRIVATE_ADDRESS);
+                if (LinkPatterns.NUMERIC_HOST.matcher(next.host()).matches()
+                        && !allowed.test(InetAddress.getByName(next.host()))) return PageResult.failed(LinkProblem.PRIVATE_ADDRESS);
                 if (needsLogin(next)) return PageResult.failed(LinkProblem.NEEDS_LOGIN);
                 var request = new Request.Builder().url(next).header("User-Agent", LinkConstants.AGENT).header("Accept", LinkConstants.ACCEPT).build();
                 try (Response response = client.newCall(request).execute()) {

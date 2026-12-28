@@ -47,7 +47,8 @@ public class TeamServiceImpl implements TeamService {
     private final GroupMembershipService membership;
     private final TaskChangeService changes;
 
-    public TeamServiceImpl(WorkspaceRepository workspaces, TaskRepository tasks, ShareLinkRepository shares, AppUserRepository users, ChannelAccountRepository accounts, TimeProvider time,
+    public TeamServiceImpl(WorkspaceRepository workspaces, TaskRepository tasks, ShareLinkRepository shares, AppUserRepository users,
+            ChannelAccountRepository accounts, TimeProvider time,
                        AppProperties props, GroupMembershipService membership, TaskChangeService changes) {
         this.changes = changes;
         this.membership = membership;

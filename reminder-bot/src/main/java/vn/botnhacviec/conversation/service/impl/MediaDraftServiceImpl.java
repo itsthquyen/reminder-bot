@@ -30,7 +30,8 @@ public class MediaDraftServiceImpl implements MediaDraftService {
     private final ChoicePromptService choicePromptService;
     private final ReminderDraftService plans;
 
-    public MediaDraftServiceImpl(MoneyPhraseTranslator moneyPhraseTranslator, ReminderCommandService reminderCommandService, ExpenseConversationService spending,
+    public MediaDraftServiceImpl(MoneyPhraseTranslator moneyPhraseTranslator, ReminderCommandService reminderCommandService,
+            ExpenseConversationService spending,
                                  VietnameseTimeParser parser, TimeProvider time, ChoicePromptService choicePromptService, ReminderDraftService plans) {
         this.moneyPhraseTranslator = moneyPhraseTranslator;
         this.reminderCommandService = reminderCommandService;
@@ -51,14 +52,17 @@ public class MediaDraftServiceImpl implements MediaDraftService {
         var money = spending.mediaPreview(user,account,heard,voice,direction);
         if (money.isPresent()) {
             var draft = money.get();
-            return new OutgoingMessage((voice ? ConversationMessages.RECOGNIZED_TEXT.formatted(text) : ConversationMessages.RECOGNIZED_TEXT_2) + draft.text(),draft.buttons());
+            return new OutgoingMessage((voice ? ConversationMessages.RECOGNIZED_TEXT.formatted(text)
+                    : ConversationMessages.RECOGNIZED_TEXT_2) + draft.text(),draft.buttons());
         }
         if (voice) {
             // Lịch lặp, nhắc trước hoặc chưa nói giờ: đọc lại và chờ người dùng đồng ý
             var parsed = parser.parse(ChatLanguage.reminder(heard),time.nowIn(user.zone()));
             boolean asked = ConversationPatterns.NHAC_DAT_LICH_HEN.matcher(ChatLanguage.fold(heard)).matches();
-            if (parsed.ok() && !ConversationPatterns.HUY_XOA_DUNG_NHAC.matcher(ChatLanguage.fold(heard)).matches() && !heard.contains("?") && !heard.contains("\n")
-                    && ChatInputParser.notePrefix(heard).isEmpty() && (!asked || parsed.recurrence() != null || parsed.remindBefore() != null || parsed.timeDefaulted())) {
+            if (parsed.ok() && !ConversationPatterns.HUY_XOA_DUNG_NHAC.matcher(ChatLanguage.fold(heard)).matches() && !heard.contains("?")
+                    && !heard.contains("\n")
+                    && ChatInputParser.notePrefix(heard).isEmpty()
+                            && (!asked || parsed.recurrence() != null || parsed.remindBefore() != null || parsed.timeDefaulted())) {
                 var offer = choicePromptService.propose(user,account,heard,parsed).text();
                 if (offer.contains(ConversationMessages.NHAN)) return ReplyBuilder.text(ConversationMessages.RECOGNIZED_TEXT_3.formatted(text, offer));
             }

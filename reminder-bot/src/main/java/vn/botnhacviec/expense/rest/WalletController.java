@@ -83,7 +83,8 @@ public class WalletController {
             if(d==null || d.plan()==null) throw ApiException.badRequest(d==null?WalletApiMessages.CAN_TEN_TUNG_NGUOI_VA:d.answer());
             String token=UUID.randomUUID().toString();
             repository.deleteFinanceProposalByUserIdAndScopeKeyAndApplied(uid, scope(auth));
-            repository.insertFinanceProposal(token, uid, scope(auth), crypto.encryptText(plans.encode(d.plan())), clock.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
+            repository.insertFinanceProposal(token, uid, scope(auth), crypto.encryptText(plans.encode(d.plan())), clock.now()
+                    .getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
             return new WalletPreviewDto(token,d.plan().preview());
         });
     }
@@ -100,7 +101,8 @@ public class WalletController {
         if(Boolean.TRUE.equals(rows.getFirst().get("applied"))) return new WalletReceiptDto(data);
         String result;
         try { result=plans.commit(uid,plans.decode(data),today(uid)); }
-        catch(IllegalArgumentException | ArithmeticException ex) {throw new ApiException(HttpCodes.CONFLICT,WalletApiMessages.CHUA_GHI.formatted(ex.getMessage()));}
+        catch(IllegalArgumentException | ArithmeticException ex) {throw new ApiException(HttpCodes.CONFLICT,
+                WalletApiMessages.CHUA_GHI.formatted(ex.getMessage()));}
         if(!result.startsWith(WalletApiMessages.DA)) throw new ApiException(HttpCodes.CONFLICT,result);
         repository.updateFinanceProposalAppliedPayloadEncByTokenAndUserId(crypto.encryptText(result), token.toString(), uid);
         return new WalletReceiptDto(result);

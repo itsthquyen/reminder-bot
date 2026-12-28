@@ -101,7 +101,8 @@ public class PollTalkServiceImpl implements PollTalkService {
         if (board.options().size() >= PollConstants.MAX_OPTIONS) return FeatureResult.ask(PollMessages.TOO_MANY.formatted(PollConstants.MAX_OPTIONS));
         polls.addOption(board.poll(), title.length() > PollConstants.MAX_TITLE ? title.substring(0, PollConstants.MAX_TITLE) : title);
         open(message, PollConstants.TALK_STEP, "");
-        return FeatureResult.of(PollCodes.POLL_ADD).with(ResultFields.OPTION, title).with(ResultFields.BY, message.name()).say(PollView.board(polls.board(board.poll())));
+        return FeatureResult.of(PollCodes.POLL_ADD).with(ResultFields.OPTION, title).with(ResultFields.BY, message.name())
+                .say(PollView.board(polls.board(board.poll())));
     }
 
     /** Giờ đã qua trong ngày thì hiểu là ngày mai. */
@@ -133,22 +134,31 @@ public class PollTalkServiceImpl implements PollTalkService {
         if (LEADING.matcher(said).matches()) return Optional.of(FeatureResult.of(PollCodes.POLL_RESULT).say(PollView.leading(board)));
         if (MISSING.matcher(said).matches()) {
             String waiting = waiting(message, board);
-            return Optional.of(FeatureResult.of(PollCodes.POLL_RESULT).with(ResultFields.FIELD, "missing").say(waiting.isEmpty() ? PollMessages.REMIND_NONE : PollMessages.MISSING.formatted(waiting)));
+            return Optional.of(FeatureResult.of(PollCodes.POLL_RESULT).with(ResultFields.FIELD, "missing")
+                    .say(waiting.isEmpty() ? PollMessages.REMIND_NONE : PollMessages.MISSING.formatted(waiting)));
         }
         if (REMIND.matcher(said).matches()) {
             String waiting = waiting(message, board);
-            return Optional.of(FeatureResult.of(PollCodes.POLL_REMIND).say(waiting.isEmpty() ? PollMessages.REMIND_NONE : PollMessages.REMIND.formatted(waiting, board.poll().getQuestion())));
+            return Optional.of(FeatureResult.of(PollCodes.POLL_REMIND)
+                    .say(waiting.isEmpty() ? PollMessages.REMIND_NONE
+                    : PollMessages.REMIND.formatted(waiting, board.poll().getQuestion())));
         }
         Matcher who = WHO.matcher(said);
-        if (who.matches()) return TeamPollHandlerImpl.option(board, who.group(1)).map(o -> FeatureResult.of(PollCodes.POLL_RESULT).with(ResultFields.OPTION, o.getTitle())
-                .say(board.poll().isAnonymous() ? PollMessages.HIDDEN : board.votes(o) == 0 ? PollMessages.WHO_NONE.formatted(o.getTitle()) : PollMessages.WHO.formatted(o.getTitle(), String.join(", ", board.voters().get(o.getId())))));
-        if (TIE_HELP.matcher(said).matches()) return Optional.of(FeatureResult.of(PollCodes.POLL_HELP).with(ResultFields.TOPIC, "tie").say(PollMessages.TIE_HELP));
+        if (who.matches()) return TeamPollHandlerImpl.option(board, who.group(1))
+                .map(o -> FeatureResult.of(PollCodes.POLL_RESULT).with(ResultFields.OPTION, o.getTitle())
+                .say(board.poll().isAnonymous() ? PollMessages.HIDDEN : board.votes(o) == 0 ? PollMessages.WHO_NONE.formatted(o.getTitle())
+                        : PollMessages.WHO.formatted(o.getTitle(), String.join(", ", board.voters().get(o.getId())))));
+        if (TIE_HELP.matcher(said).matches()) return Optional.of(FeatureResult.of(PollCodes.POLL_HELP).with(ResultFields.TOPIC, "tie")
+                .say(PollMessages.TIE_HELP));
         if (!TIE.matcher(said).matches() || board.leaders().isEmpty()) return Optional.empty();
-        return Optional.of(FeatureResult.of(PollCodes.POLL_TIE).say((board.leaders().size() > 1 ? PollMessages.TIE_NOW : PollMessages.TIE_NOT).formatted(PollView.titles(board.leaders()))));
+        return Optional.of(FeatureResult.of(PollCodes.POLL_TIE)
+                .say((board.leaders().size() > 1 ? PollMessages.TIE_NOW : PollMessages.TIE_NOT)
+                .formatted(PollView.titles(board.leaders()))));
     }
 
     private String waiting(GroupMessage message, PollBoard board) {
-        return members.members(message.groupId()).stream().filter(m -> !board.voted().contains(m.userId())).map(GroupMember::name).collect(Collectors.joining(", "));
+        return members.members(message.groupId()).stream().filter(m -> !board.voted().contains(m.userId())).map(GroupMember::name)
+                .collect(Collectors.joining(", "));
     }
 
     /** Việc hay làm sau khi chốt: đặt nhắc cho nhóm, chia tiền, mở lại. */
@@ -165,8 +175,10 @@ public class PollTalkServiceImpl implements PollTalkService {
             open(message, PollConstants.RESTART_STEP, "");
             return Optional.of(FeatureResult.ask(PollMessages.ASK_RESTART));
         }
-        if (HISTORY.matcher(said).matches()) return Optional.of(FeatureResult.of(PollCodes.POLL_HISTORY).say(polls.before(message.groupId(), board.poll().getId())
-                .map(b -> PollMessages.HISTORY.formatted(b.poll().getQuestion(), b.leaders().isEmpty() ? PollMessages.NOTHING : PollView.titles(b.leaders()))).orElse(PollMessages.HISTORY_NONE)));
+        if (HISTORY.matcher(said).matches()) return Optional.of(FeatureResult.of(PollCodes.POLL_HISTORY)
+                .say(polls.before(message.groupId(), board.poll().getId())
+                .map(b -> PollMessages.HISTORY.formatted(b.poll().getQuestion(), b.leaders().isEmpty() ? PollMessages.NOTHING
+                        : PollView.titles(b.leaders()))).orElse(PollMessages.HISTORY_NONE)));
         Matcher split = SPLIT.matcher(said);
         if (split.matches()) return split(message, board, split);
         Matcher time = SET_TIME.matcher(said);
@@ -179,7 +191,8 @@ public class PollTalkServiceImpl implements PollTalkService {
         LocalDateTime fire = when.date(said, message.now()).map(d -> d.atTime(at)).orElseGet(() -> next(message, at));
         String chosen = board.leaders().size() == 1 ? board.poll().getQuestion() + ", " + board.leaders().getFirst().getTitle() : board.poll().getQuestion();
         notices.schedule(message.groupId(), PollMessages.NOTICE.formatted(chosen), fire.atZone(message.group().get().zone()).toInstant());
-        return FeatureResult.of(PollCodes.TEAM_REMINDER_ADD).with(ResultFields.TIME, at).say(PollMessages.NOTICE_SET.formatted(VnFormat.when(fire, message.today()), chosen));
+        return FeatureResult.of(PollCodes.TEAM_REMINDER_ADD).with(ResultFields.TIME, at)
+                .say(PollMessages.NOTICE_SET.formatted(VnFormat.when(fire, message.today()), chosen));
     }
 
     private Optional<FeatureResult> split(GroupMessage message, PollBoard board, Matcher split) {
@@ -190,7 +203,8 @@ public class PollTalkServiceImpl implements PollTalkService {
         if (people < 2) return Optional.of(result.say(PollMessages.SHARED_UNKNOWN.formatted(message.original(split, 1))));
         long each = total.getAsLong() / people / 1000 * 1000;
         long rest = total.getAsLong() - each * people;
-        return Optional.of(result.say(PollMessages.SHARED_BILL.formatted(money(total.getAsLong()), people, money(each), rest == 0 ? "" : PollMessages.SHARED_REST.formatted(money(rest)))));
+        return Optional.of(result.say(PollMessages.SHARED_BILL.formatted(money(total.getAsLong()), people, money(each), rest == 0 ? ""
+                : PollMessages.SHARED_REST.formatted(money(rest)))));
     }
 
     private Optional<FeatureResult> confirm(GroupMessage message, PollBoard board, FeatureContext talk) {
@@ -206,6 +220,7 @@ public class PollTalkServiceImpl implements PollTalkService {
         var option = board.options().stream().filter(o -> o.getId().toString().equals(talk.value())).findFirst();
         if (option.isEmpty()) return Optional.empty();
         polls.removeOption(board.poll(), option.get().getId());
-        return Optional.of(FeatureResult.of(PollCodes.POLL_REMOVE).with(ResultFields.OPTION, option.get().getTitle()).say(PollView.board(polls.board(board.poll()))));
+        return Optional.of(FeatureResult.of(PollCodes.POLL_REMOVE).with(ResultFields.OPTION, option.get().getTitle())
+                .say(PollView.board(polls.board(board.poll()))));
     }
 }

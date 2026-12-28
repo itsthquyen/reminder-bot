@@ -14,7 +14,8 @@ public interface ExpenseBatchRepository {
 
     Long countFinanceWalletByIdAndUserIdAndArchived(Long id, Long uid);
 
-    int insertSpendingEntry(Long uid, Long tripId, java.sql.Date spentOn, long amount, String labelEnc, boolean isIncome, Object categoryOverride, Long walletId);
+    int insertSpendingEntry(Long uid, Long tripId, java.sql.Date spentOn, long amount, String labelEnc, boolean isIncome,
+            Object categoryOverride, Long walletId);
 
     String findTimezoneOfAppUserById(Long uid);
 

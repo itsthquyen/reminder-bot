@@ -58,7 +58,10 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
         String token = Long.toString(ThreadLocalRandom.current().nextLong(1L << 40), 36);
         focus.put(account, FocusSlot.CHOICES, new ChoiceList(token, List.of(options), template), time.now().getEpochSecond() + TalkTimeouts.CHOICE_SECONDS);
         var rows = new ArrayList<List<OutgoingMessage.Button>>();
-        for (int i = 0; i < options.length; i++) rows.add(List.of(new OutgoingMessage.Button(options[i].label().length() > ConversationLimits.MAX_BUTTON_LABEL ? options[i].label().substring(0, ConversationLimits.MAX_BUTTON_LABEL - 1) + "…" : options[i].label(), "opt:" + token + ":" + i)));
+        for (int i = 0; i < options.length; i++) rows.add(List.of(new OutgoingMessage.Button(options[i].label()
+                .length() > ConversationLimits.MAX_BUTTON_LABEL
+                ? options[i].label().substring(0, ConversationLimits.MAX_BUTTON_LABEL - 1) + "…"
+                : options[i].label(), "opt:" + token + ":" + i)));
         return new OutgoingMessage(ChoicePromptMessages.BAM_CHON_HOAC_NHAN_SO.formatted(question, options.length), rows);
     }
 
@@ -79,18 +82,26 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
         boolean late = now.getHour() >= ConversationLimits.EVENING_HOUR;
         return ask(account, ChoicePromptMessages.BAN_MUON_MINH_NHAC_LUC.formatted(task), null,
                 new ChoiceOption(ChoicePromptMessages.ASK_TIME_TEXT_30_PHUT_NUA, ChoicePromptMessages.NHAC_TOI_30_PHUT_NUA.formatted(task)),
-                late ? new ChoiceOption(ChoicePromptMessages.SANG_MAI_08_00, ChoicePromptMessages.NHAC_TOI_SANG_MAI.formatted(task)) : new ChoiceOption(ChoicePromptMessages.TOI_NAY_20_00, ChoicePromptMessages.NHAC_TOI_HOM_NAY.formatted(task)),
-                late ? new ChoiceOption(ChoicePromptMessages.TOI_MAI_20_00, ChoicePromptMessages.NHAC_TOI_MAI.formatted(task)) : new ChoiceOption(ChoicePromptMessages.SANG_MAI_08_00, ChoicePromptMessages.NHAC_TOI_SANG_MAI.formatted(task)));
+                late ? new ChoiceOption(ChoicePromptMessages.SANG_MAI_08_00, ChoicePromptMessages.NHAC_TOI_SANG_MAI.formatted(task))
+                        : new ChoiceOption(ChoicePromptMessages.TOI_NAY_20_00, ChoicePromptMessages.NHAC_TOI_HOM_NAY.formatted(task)),
+                late ? new ChoiceOption(ChoicePromptMessages.TOI_MAI_20_00, ChoicePromptMessages.NHAC_TOI_MAI.formatted(task))
+                        : new ChoiceOption(ChoicePromptMessages.SANG_MAI_08_00, ChoicePromptMessages.NHAC_TOI_SANG_MAI.formatted(task)));
     }
 
     @Override
     public OutgoingMessage unsure(long account, String text, boolean question, OutgoingMessage plain) {
         String s = text.strip();
-        if (s.length() < 3 || s.length() > ConversationLimits.MAX_UNSURE_TEXT || s.startsWith("/") || ChatLanguage.sensitive(s) || !ChoicePromptPatterns.UNSURE_PATTERN_2.matcher(s).matches()) return plain;
+        if (s.length() < 3 || s.length() > ConversationLimits.MAX_UNSURE_TEXT || s.startsWith("/") || ChatLanguage.sensitive(s)
+                || !ChoicePromptPatterns.UNSURE_PATTERN_2.matcher(s).matches()) return plain;
         if (question) return ask(account, ChoicePromptMessages.MINH_KHONG_THAY_BAN_LUU, null,
-                new ChoiceOption(ChoicePromptMessages.LICH_SAP_TOI, "/list"), new ChoiceOption(ChoicePromptMessages.CHI_TIEU_HOM_NAY, ChoicePromptMessages.TONG_CHI_HOM_NAY), new ChoiceOption(ChoicePromptMessages.GHI_CHU_DA_LUU, "/ghichu"));
-        return ask(account, ChoicePromptMessages.MINH_CHUA_THAY_THOI_GIAN.formatted((s.length() > ConversationLimits.MAX_QUOTE ? s.substring(0, ConversationLimits.MAX_QUOTE - 1) + "…" : s)), null,
-                new ChoiceOption(ChoicePromptMessages.NHAC_MINH_VIEC_NAY, ChoicePromptMessages.NHAC_TOI.formatted(s)), new ChoiceOption(ChoicePromptMessages.LUU_THANH_GHI_CHU, "ghi: " + s), new ChoiceOption(ChoicePromptMessages.TIM_TRONG_GHI_CHU, "/tim " + s));
+                new ChoiceOption(ChoicePromptMessages.LICH_SAP_TOI, "/list"),
+                        new ChoiceOption(ChoicePromptMessages.CHI_TIEU_HOM_NAY, ChoicePromptMessages.TONG_CHI_HOM_NAY),
+                        new ChoiceOption(ChoicePromptMessages.GHI_CHU_DA_LUU, "/ghichu"));
+        return ask(account, ChoicePromptMessages.MINH_CHUA_THAY_THOI_GIAN.formatted((s.length() > ConversationLimits.MAX_QUOTE
+                ? s.substring(0, ConversationLimits.MAX_QUOTE - 1) + "…" : s)), null,
+                new ChoiceOption(ChoicePromptMessages.NHAC_MINH_VIEC_NAY, ChoicePromptMessages.NHAC_TOI.formatted(s)),
+                        new ChoiceOption(ChoicePromptMessages.LUU_THANH_GHI_CHU, "ghi: " + s),
+                        new ChoiceOption(ChoicePromptMessages.TIM_TRONG_GHI_CHU, "/tim " + s));
     }
 
     @Override
@@ -103,7 +114,8 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
             String amount = EverydayText.compact(spoken.substring(m.start(1), m.end(1)));
             String who = (spoken.substring(0, m.start(1)) + " " + spoken.substring(m.end(1))).replaceAll("\\s+", " ").strip();
             String about = who.isEmpty() ? "" : " " + who;
-            var options = new ArrayList<ChoiceOption>(List.of(new ChoiceOption(ChoicePromptMessages.CHI.formatted(amount, about), "chi" + about + " " + amount), new ChoiceOption(ChoicePromptMessages.THU.formatted(amount, about), "thu " + amount + about)));
+            var options = new ArrayList<ChoiceOption>(List.of(new ChoiceOption(ChoicePromptMessages.CHI.formatted(amount, about), "chi"
+                    + about + " " + amount), new ChoiceOption(ChoicePromptMessages.THU.formatted(amount, about), "thu " + amount + about)));
             if (ChoicePromptPatterns.ANH_CHI_EM_CO.matcher(who).matches()) {
                 options.add(new ChoiceOption(ChoicePromptMessages.MUON_MINH.formatted(who, amount), ChoicePromptMessages.MUON_TOI.formatted(who, amount)));
                 options.add(new ChoiceOption(ChoicePromptMessages.MINH_MUON.formatted(who, amount), ChoicePromptMessages.TOI_NO.formatted(who, amount)));
@@ -115,7 +127,8 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
                 var last = expenseEntryService.latest(uid, ConversationLimits.RECENT_ENTRIES).stream().filter(e -> e.id() == recent.entry()).findFirst();
                 if (last.isPresent()) {
                     String fixed = EverydayText.money(spending.value(amount));
-                    options.addFirst(new ChoiceOption(ChoicePromptMessages.SUA_THANH.formatted(last.get().label(), fixed), ChoicePromptMessages.SUA_KHOAN.formatted(last.get().id(), spending.value(amount))));
+                    options.addFirst(new ChoiceOption(ChoicePromptMessages.SUA_THANH.formatted(last.get().label(), fixed),
+                            ChoicePromptMessages.SUA_KHOAN.formatted(last.get().id(), spending.value(amount))));
                     question = ChoicePromptMessages.BAN_MUON_SUA_THANH_HAY.formatted(last.get().label(), fixed, question);
                 }
             }
@@ -125,7 +138,8 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
             var m = ChoicePromptPatterns.CHOICES_PATTERN_3.matcher(spoken);
             if (!m.matches()) return reply;
             long n = Long.parseLong(m.group(2));
-            return ask(account, reply.text(), null, new ChoiceOption(EverydayText.money(n * 1000), m.group(1) + " " + n + "k"), new ChoiceOption(EverydayText.money(n * 1_000_000), m.group(1) + " " + n + "tr"));
+            return ask(account, reply.text(), null, new ChoiceOption(EverydayText.money(n * 1000), m.group(1) + " " + n + "k"),
+                    new ChoiceOption(EverydayText.money(n * 1_000_000), m.group(1) + " " + n + "tr"));
         }
         return reply;
     }
@@ -140,13 +154,20 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
         String plain = ChoicePromptMessages.MINH_CHUA_DAT_LICH_MUON;
         var now = time.nowIn(user.zone());
         String task = parsed.content() == null ? "" : parsed.content().strip();
-        if (!parsed.ok() || task.length() < 2 || task.length() > ConversationLimits.MAX_TASK || text.strip().endsWith("?") || TimeWords.leftover(task).isPresent()
+        if (!parsed.ok() || task.length() < 2 || task.length() > ConversationLimits.MAX_TASK || text.strip().endsWith("?")
+                || TimeWords.leftover(task).isPresent()
                 || TimeWords.refusal(text, now.toLocalDate()).isPresent() || ExpenseCommandParser.moneyStatement(text) || ChatLanguage.sensitive(text)
                 || ChoicePromptPatterns.RIENG_THI_LA_BAY.matcher(ChatLanguage.fold(task)).matches()
                 || ChoicePromptPatterns.HOM_QUA_KIA_DA.matcher(TextNormalizer.lower(text)).matches())
             return OutgoingMessage.of(plain);
-        focus.put(account, FocusSlot.PROPOSED_REMINDER, new ProposedReminder(ChoicePromptPatterns.NHAC_TOI_MINH_TUI.matcher(text).replaceFirst(""), task, parsed.recurrence() == null ? parsed.eventAt().toString() : null), time.now().getEpochSecond() + TalkTimeouts.CONFIRMATION_SECONDS);
-        return OutgoingMessage.of(ChoicePromptMessages.MINH_CHUA_DAT_LICH_NHAC.formatted(task, (parsed.recurrence() == null ? ChoicePromptMessages.LUC.formatted(VnFormat.when(parsed.eventAt(), now.toLocalDate())) : parsed.recurrence().describe()), (parsed.remindBefore() == null ? "" : ChoicePromptMessages.NHAC_TRUOC.formatted(VnFormat.duration((int) parsed.remindBefore().toMinutes())))));
+        focus.put(account, FocusSlot.PROPOSED_REMINDER,
+                new ProposedReminder(ChoicePromptPatterns.NHAC_TOI_MINH_TUI.matcher(text).replaceFirst(""), task,
+                parsed.recurrence() == null ? parsed.eventAt().toString() : null), time.now().getEpochSecond()
+                + TalkTimeouts.CONFIRMATION_SECONDS);
+        return OutgoingMessage.of(ChoicePromptMessages.MINH_CHUA_DAT_LICH_NHAC.formatted(task,
+                (parsed.recurrence() == null ? ChoicePromptMessages.LUC.formatted(VnFormat.when(parsed.eventAt(), now.toLocalDate()))
+                : parsed.recurrence().describe()), (parsed.remindBefore() == null ? ""
+                : ChoicePromptMessages.NHAC_TRUOC.formatted(VnFormat.duration((int) parsed.remindBefore().toMinutes())))));
     }
 
     @Override

@@ -45,20 +45,27 @@ public class DraftFollowUpResolverImpl implements DraftFollowUpResolver {
             String rest = spoken.substring(0, amount.start(1)) + " " + spoken.substring(amount.end(1));
             int row = row(lines, rest, plain);
             if (row >= 0) return new PhraseStep(null, spending.editDraft(uid, account, row, spending.value(value)));
-            String label = String.join(" ", FollowUpText.left(rest, FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.THEM_QUEN_CA_CONG_MON), plain));
-            if (MoneyFollowUpResolverPatterns.THEM_QUEN_CON_NUA.matcher(m).matches() && !label.isEmpty() && label.split(" ").length <= ConversationLimits.MAX_LABEL_WORDS)
+            String label = String.join(" ", FollowUpText.left(rest,
+                    FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.THEM_QUEN_CA_CONG_MON), plain));
+            if (MoneyFollowUpResolverPatterns.THEM_QUEN_CON_NUA.matcher(m).matches() && !label.isEmpty()
+                    && label.split(" ").length <= ConversationLimits.MAX_LABEL_WORDS)
                 return new PhraseStep(null, spending.addToDraft(uid, account, label, spending.value(value)));
             return null;
         }
         var bare = MoneyFollowUpResolverPatterns.DRAFT_PATTERN_2.matcher(g);
-        if (bare.matches() && row(lines, bare.group(1), plain) >= 0 && FollowUpText.left(s.substring(bare.end(2)), FollowUpText.Words.of(FollowUpTextPatterns.BASE), plain).isEmpty())
+        if (bare.matches() && row(lines, bare.group(1), plain) >= 0
+                && FollowUpText.left(s.substring(bare.end(2)), FollowUpText.Words.of(FollowUpTextPatterns.BASE), plain).isEmpty())
             return new PhraseStep(null, spending.editDraft(uid, account, row(lines, bare.group(1), plain), Long.parseLong(bare.group(2)) * 1000));
         if (MoneyFollowUpResolverPatterns.BO_XOA_KHONG_CO.matcher(g).matches()) {
             int row = row(lines, MoneyFollowUpResolverPatterns.BO_XOA_KHONG_CO_2.matcher(s).replaceAll(" "), plain);
             if (row >= 0) return new PhraseStep(null, spending.editDraft(uid, account, row, 0));
         }
-        if (MoneyFollowUpResolverPatterns.YES_WORD.matcher(g).matches() && !MoneyFollowUpResolverPatterns.NO_WORD.matcher(f).matches() && FollowUpText.left(s, YES, plain).isEmpty()) return approve(uid, account);
-        if (MoneyFollowUpResolverPatterns.NO_WORD.matcher(f).matches() && FollowUpText.left(s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.LUU_GHI_HUY_KHONG_KO), plain).isEmpty()) return PhraseStep.as(MoneyFollowUpResolverCommands.HUY);
+        if (MoneyFollowUpResolverPatterns.YES_WORD.matcher(g).matches() && !MoneyFollowUpResolverPatterns.NO_WORD.matcher(f).matches()
+                && FollowUpText.left(s, YES, plain).isEmpty()) return approve(uid, account);
+        if (MoneyFollowUpResolverPatterns.NO_WORD.matcher(f).matches()
+                && FollowUpText.left(s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
+                MoneyFollowUpResolverMessages.LUU_GHI_HUY_KHONG_KO), plain)
+                .isEmpty()) return PhraseStep.as(MoneyFollowUpResolverCommands.HUY);
         return null;
     }
 
@@ -74,7 +81,12 @@ public class DraftFollowUpResolverImpl implements DraftFollowUpResolver {
         String f = ChatLanguage.fold(text);
         var at = MoneyFollowUpResolverPatterns.DONG_CAI_KHOAN_MON.matcher(f);
         if (at.find()) {
-            int i = switch (at.group(1)) { case ConversationWords.DAU_TIEN, ConversationWords.DAU, ConversationWords.NHAT -> 1; case ConversationWords.HAI -> 2; case ConversationWords.BA -> 3; case ConversationWords.BON -> 4; case ConversationWords.CUOI -> lines.size(); default -> Integer.parseInt(at.group(1)); };
+            int i = switch (at.group(1)) { case ConversationWords.DAU_TIEN, ConversationWords.DAU,
+                    ConversationWords.NHAT -> 1;
+                    case ConversationWords.HAI -> 2;
+                    case ConversationWords.BA -> 3;
+                    case ConversationWords.BON -> 4;
+                    case ConversationWords.CUOI -> lines.size(); default -> Integer.parseInt(at.group(1)); };
             return i >= 1 && i <= lines.size() ? i - 1 : -1;
         }
         String key = TextNormalizer.fold(String.join(" ", FollowUpText.left(text, FollowUpText.MONEY_FILL, plain)));

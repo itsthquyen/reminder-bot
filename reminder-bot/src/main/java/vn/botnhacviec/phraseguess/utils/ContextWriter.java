@@ -41,7 +41,8 @@ public final class ContextWriter {
     /** “5 triệu 500” mà chỉ nhặt được “5 triệu” thì sửa sai số tiền, thà không sửa. */
     private static boolean wholeAmount(String text, List<Span> spans) {
         var said = MoneyWordsReader.first(text);
-        return said.isPresent() && spans.stream().filter(s -> s.kind() == SpanKind.MONEY).findFirst().map(s -> said.equals(MoneyWordsReader.first(s.text()))).orElse(false);
+        return said.isPresent() && spans.stream().filter(s -> s.kind() == SpanKind.MONEY).findFirst()
+                .map(s -> said.equals(MoneyWordsReader.first(s.text()))).orElse(false);
     }
 
     private static Optional<String> fill(String command, List<Span> spans, String topic) {
@@ -60,7 +61,10 @@ public final class ContextWriter {
         if (place.equals(TOPIC)) return topic;
         if (place.equals(REF)) return " ";
         var kind = SpanKind.valueOf(place);
-        var found = spans.stream().filter(s -> s.kind() == kind).map(CommandWriter::clean).filter(s -> !s.isEmpty() && !(kind == SpanKind.WHAT && NOT_A_NAME.matcher(s).matches()) && !(kind == SpanKind.WHEN && AMOUNT_OF_MONEY.matcher(s).matches()) && !(kind == SpanKind.MONEY && BARE_NUMBER.matcher(s).matches())).toList();
+        var found = spans.stream().filter(s -> s.kind() == kind).map(CommandWriter::clean)
+                .filter(s -> !s.isEmpty() && !(kind == SpanKind.WHAT && NOT_A_NAME.matcher(s).matches())
+                && !(kind == SpanKind.WHEN && AMOUNT_OF_MONEY.matcher(s).matches())
+                && !(kind == SpanKind.MONEY && BARE_NUMBER.matcher(s).matches())).toList();
         if (found.isEmpty()) return "";
         // “9h sáng … thứ 7”: hai đoạn thời gian đứng rời nhau vẫn là một thời điểm
         return kind == SpanKind.WHEN ? String.join(" ", found) : found.getFirst();

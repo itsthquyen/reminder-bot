@@ -57,7 +57,8 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
     private final TransactionTemplate tx;
     private final PlannerFormService forms;
 
-    public PlannerTalkServiceImpl(PlannerService planner, PlannerBoardRepository store, TimeProvider clock, TransactionTemplate tx, SpokenTurnService spoken, PlannerSessionService sessions, PlannerFormService forms) {
+    public PlannerTalkServiceImpl(PlannerService planner, PlannerBoardRepository store, TimeProvider clock, TransactionTemplate tx,
+            SpokenTurnService spoken, PlannerSessionService sessions, PlannerFormService forms) {
         this.forms = forms;
         this.sessions = sessions;
         this.spoken = spoken;
@@ -117,7 +118,9 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
         if (form.isPresent()) {
             // Không có nút thì một chữ số là chọn nút, để bên ngoài đổi thành lượt bấm
             if (turn.typed == null && !turn.buttons && ONE_DIGIT.matcher(turn.text.strip()).matches()) return Decision.of(Optional.empty());
-            if (turn.typed == null || turn.group != null && answersForm(turn.typed)) return Decision.of(Optional.of(answered(turn.place, form.get(), turn.typed == null ? turn.text.strip() : turn.typed)));
+            if (turn.typed == null || turn.group != null
+                    && answersForm(turn.typed)) return Decision.of(Optional.of(answered(turn.place, form.get(), turn.typed == null
+                    ? turn.text.strip() : turn.typed)));
             sessions.leave(turn.user, turn.group);
         }
         return Decision.next();
@@ -125,7 +128,8 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
 
     /** Chạy lệnh gõ tay. */
     private Decision<Optional<OutgoingMessage>> runCommand(SaidTurn turn) {
-        var outcome = planner.run(turn.user, turn.group, turn.chat, turn.typed == null ? turn.text.strip() : turn.group == null ? LENH + turn.typed : turn.typed);
+        var outcome = planner.run(turn.user, turn.group, turn.chat, turn.typed == null ? turn.text.strip() : turn.group == null
+                ? LENH + turn.typed : turn.typed);
         return Decision.of(Optional.ofNullable(outcome).map(o -> PlannerScreens.outcome(o, null, 0)));
     }
 
@@ -226,7 +230,8 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
                 case PlannerButton.AREA -> screen(area(place, PlannerArea.valueOf(parts[1]), Long.parseLong(parts[2]), Integer.parseInt(parts[3])));
                 case PlannerButton.ACTION -> screen(finish(place, start(place, PlannerActions.find(parts[1]).orElseThrow(), Long.parseLong(parts[2]))));
                 case PlannerButton.OPTION, PlannerButton.SKIP, PlannerButton.ENOUGH, PlannerButton.STOP -> step(place, parts);
-                case PlannerButton.SAVE, PlannerButton.DISCARD, PlannerButton.RETIME, PlannerButton.REVIEW -> draft(place, parts[0], Long.parseLong(parts[1]), parts[2]);
+                case PlannerButton.SAVE, PlannerButton.DISCARD, PlannerButton.RETIME,
+                        PlannerButton.REVIEW -> draft(place, parts[0], Long.parseLong(parts[1]), parts[2]);
                 case PlannerButton.UNDO -> undo(place, Long.parseLong(parts[1]), parts[2]);
                 default -> stale();
             };
@@ -262,7 +267,8 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
         }
         if (form.values().size() != Integer.parseInt(parts[2])) return stale();
         var fields = PlannerActions.find(form.action()).orElseThrow().fields();
-        if (parts[0].equals(PlannerButton.OPTION)) return screen(finish(place, forms.advance(place, form.answered(form.options().get(Integer.parseInt(parts[3])).value()))));
+        if (parts[0].equals(PlannerButton.OPTION)) return screen(finish(place,
+                forms.advance(place, form.answered(form.options().get(Integer.parseInt(parts[3])).value()))));
         if (!fields.get(form.values().size()).optional()) return stale();
         var next = form.answered("");
         while (parts[0].equals(PlannerButton.ENOUGH) && next.values().size() < fields.size()) next = next.answered("");

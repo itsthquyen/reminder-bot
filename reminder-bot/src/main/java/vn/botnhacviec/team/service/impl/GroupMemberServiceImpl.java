@@ -29,7 +29,8 @@ public class GroupMemberServiceImpl implements GroupMemberService {
     private final AppUserRepository users;
     private final ChannelAccountRepository accounts;
 
-    public GroupMemberServiceImpl(WorkspaceChatRepository chats, WorkspaceMemberRepository members, AppUserRepository users, ChannelAccountRepository accounts) {
+    public GroupMemberServiceImpl(WorkspaceChatRepository chats, WorkspaceMemberRepository members, AppUserRepository users,
+            ChannelAccountRepository accounts) {
         this.chats = chats;
         this.members = members;
         this.users = users;
@@ -44,13 +45,15 @@ public class GroupMemberServiceImpl implements GroupMemberService {
     @Override
     public List<GroupMember> members(long workspaceId) {
         return members.findByWorkspaceId(workspaceId).stream().map(WorkspaceMember::getUserId).map(users::findById).flatMap(Optional::stream)
-                .filter(u -> u.getDisplayName() != null && !u.getDisplayName().isBlank()).sorted(Comparator.comparing(AppUser::getId)).map(u -> new GroupMember(u.getId(), u.getDisplayName())).toList();
+                .filter(u -> u.getDisplayName() != null && !u.getDisplayName().isBlank()).sorted(Comparator.comparing(AppUser::getId))
+                        .map(u -> new GroupMember(u.getId(), u.getDisplayName())).toList();
     }
 
     @Override
     public Optional<GroupMember> find(long workspaceId, String name) {
         var all = members(workspaceId);
-        if (name.startsWith(AT)) return all.stream().filter(m -> accounts.findByUserIdOrderByPrimaryDescIdAsc(m.userId()).stream().anyMatch(a -> name.substring(1).equalsIgnoreCase(a.getUsername()))).findFirst();
+        if (name.startsWith(AT)) return all.stream().filter(m -> accounts.findByUserIdOrderByPrimaryDescIdAsc(m.userId()).stream()
+                .anyMatch(a -> name.substring(1).equalsIgnoreCase(a.getUsername()))).findFirst();
         String wanted = ChatLanguage.fold(name);
         // “Lan” tìm được “Nguyễn Thị Lan”, nhưng hai người cùng khớp thì không đoán
         var exact = all.stream().filter(m -> ChatLanguage.fold(m.name()).equals(wanted)).toList();

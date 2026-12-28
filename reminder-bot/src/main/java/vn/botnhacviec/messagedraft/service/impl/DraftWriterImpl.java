@@ -51,7 +51,8 @@ public class DraftWriterImpl implements DraftWriter {
     private List<String> templates(Draft draft) {
         var out = new ArrayList<>(templates.getOrDefault(draft.kind().code() + "|" + draft.tone().code(), List.of()));
         if (draft.tone() == DraftTone.ENGLISH && !out.isEmpty()) return out;
-        for (var tone : List.of(DraftTone.POLITE, DraftTone.CLOSE, DraftTone.GENTLE, DraftTone.SHORT)) templates.getOrDefault(draft.kind().code() + "|" + tone.code(), List.of()).stream().filter(t -> !out.contains(t)).forEach(out::add);
+        for (var tone : List.of(DraftTone.POLITE, DraftTone.CLOSE, DraftTone.GENTLE, DraftTone.SHORT)) templates.getOrDefault(draft.kind()
+                .code() + "|" + tone.code(), List.of()).stream().filter(t -> !out.contains(t)).forEach(out::add);
         return out;
     }
 
@@ -86,7 +87,9 @@ public class DraftWriterImpl implements DraftWriter {
         String call = to.isEmpty() ? DraftWords.DEFAULT_CALL : lookup(DraftWords.CALLS, to, draft.get(Draft.TO));
         values.put(Draft.TO, name.isEmpty() ? call : call.equals(DraftWords.DEFAULT_CALL) ? name : call + " " + name);
         values.putIfAbsent(Draft.ME, lookup(DraftWords.SELF, to, DraftWords.DEFAULT_SELF));
-        values.put(Draft.TO + ENGLISH_SUFFIX, !name.isEmpty() ? name : Character.isUpperCase(draft.get(Draft.TO).isEmpty() ? 'a' : draft.get(Draft.TO).charAt(0)) ? draft.get(Draft.TO) : DraftWords.DEFAULT_CALL_EN);
+        values.put(Draft.TO + ENGLISH_SUFFIX, !name.isEmpty() ? name
+                : Character.isUpperCase(draft.get(Draft.TO).isEmpty() ? 'a' : draft.get(Draft.TO).charAt(0)) ? draft.get(Draft.TO)
+                : DraftWords.DEFAULT_CALL_EN);
         values.put(Draft.REASON + ENGLISH_SUFFIX, lookup(DraftWords.REASONS_EN, ChatLanguage.fold(draft.get(Draft.REASON)), ""));
         return values;
     }
@@ -97,7 +100,9 @@ public class DraftWriterImpl implements DraftWriter {
 
     /** Cụm trong [[…]] thiếu thông tin thì bỏ cả cụm; {Me} là {me} viết hoa. */
     private static String fill(String text, Map<String, String> values) {
-        String shorter = OPTIONAL.matcher(text).replaceAll(m -> Matcher.quoteReplacement(SLOT.matcher(m.group(1)).results().allMatch(s -> !value(values, s.group(1)).isEmpty()) ? m.group(1) : ""));
+        String shorter = OPTIONAL.matcher(text).replaceAll(m ->
+                Matcher.quoteReplacement(SLOT.matcher(m.group(1)).results().allMatch(s -> !value(values, s.group(1)).isEmpty())
+                ? m.group(1) : ""));
         return SLOT.matcher(shorter).replaceAll(m -> Matcher.quoteReplacement(value(values, m.group(1)))).replaceAll(" +", " ").strip();
     }
 

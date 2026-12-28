@@ -94,7 +94,8 @@ public class PomodoroServiceImpl implements PomodoroService {
     @Override
     public List<FocusRound> rounds(UserContext context, LocalDate from, LocalDate until) {
         ZoneId zone = context.user().zone();
-        return rounds.findByUserIdAndStartedAtBetweenOrderById(context.user().getId(), from.atStartOfDay(zone).toEpochSecond(), until.atStartOfDay(zone).toEpochSecond() - 1);
+        return rounds.findByUserIdAndStartedAtBetweenOrderById(context.user().getId(), from.atStartOfDay(zone).toEpochSecond(),
+                until.atStartOfDay(zone).toEpochSecond() - 1);
     }
 
     @Override
@@ -136,7 +137,8 @@ public class PomodoroServiceImpl implements PomodoroService {
             if (last) x.end(SessionStatus.WAITING);
             else x.rest(x.getRestMinutes(), now());
         });
-        return PomodoroMessages.TIME_UP.formatted(s.getTask(), s.getRoundNo(), s.getRounds(), last ? PomodoroMessages.TIME_UP_LAST : PomodoroMessages.TIME_UP_REST.formatted(VnFormat.duration(s.getRestMinutes())));
+        return PomodoroMessages.TIME_UP.formatted(s.getTask(), s.getRoundNo(), s.getRounds(), last ? PomodoroMessages.TIME_UP_LAST
+                : PomodoroMessages.TIME_UP_REST.formatted(VnFormat.duration(s.getRestMinutes())));
     }
 
     private String restOver(FocusSession s) {
@@ -146,6 +148,7 @@ public class PomodoroServiceImpl implements PomodoroService {
             x.run(now());
         });
         ZoneId zone = users.findById(s.getUserId()).orElseThrow().zone();
-        return PomodoroMessages.REST_OVER.formatted(s.getRoundNo(), s.getRounds(), s.getTask(), VnFormat.time(LocalTime.ofInstant(Instant.ofEpochSecond(s.getEndsAt()), zone)));
+        return PomodoroMessages.REST_OVER.formatted(s.getRoundNo(), s.getRounds(), s.getTask(),
+                VnFormat.time(LocalTime.ofInstant(Instant.ofEpochSecond(s.getEndsAt()), zone)));
     }
 }

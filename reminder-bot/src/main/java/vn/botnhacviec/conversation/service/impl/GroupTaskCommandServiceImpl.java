@@ -67,7 +67,8 @@ public class GroupTaskCommandServiceImpl implements GroupTaskCommandService {
         if(moved.isEmpty()) reply.send(OutgoingMessage.of(GroupConversationMessages.VIEC_DA_DOI_HOAC_BAN));
         else {
             focus.put(actor.account().getId(),ws.getId(),new AssignedTask(task.id(),deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
-            reply.send(OutgoingMessage.of(GroupConversationMessages.DA_DOI_HAN_DEN.formatted(task.id(), moved.get().getTitle(), parsed.eventAt().format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")))));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.DA_DOI_HAN_DEN.formatted(task.id(), moved.get().getTitle(),
+                    parsed.eventAt().format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")))));
         }
     }
 
@@ -181,7 +182,8 @@ public class GroupTaskCommandServiceImpl implements GroupTaskCommandService {
     /** Giao việc và báo vào nhóm. */
     private Decision<Boolean> save(AssignTurn turn) {
         TaskAssignment a = team.assign(turn.ws, turn.actor.user(), turn.assignee, turn.title, turn.deadline);
-        focus.put(turn.actor.account().getId(),turn.ws.getId(),new AssignedTask(a.task().getId(),turn.deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
+        focus.put(turn.actor.account().getId(),turn.ws.getId(),new AssignedTask(a.task().getId(),turn.deadline),time.now()
+                .getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
         log.info("Nhóm {}: giao việc #{} cho người dùng {}", turn.ws.getId(), a.task().getId(), turn.assignee.getId());
         turn.reply.send(TeamReplyBuilder.assigned(a.task(), team.nameOf(turn.assignee.getId()), turn.assigneeAcc.isDmOpen(),
                 a.reminders(), facts.botName(), turn.zone, facts.today(turn.ws)));

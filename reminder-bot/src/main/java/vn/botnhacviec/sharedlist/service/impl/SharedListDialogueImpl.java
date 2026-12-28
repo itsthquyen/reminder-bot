@@ -84,15 +84,18 @@ public class SharedListDialogueImpl implements SharedListDialogue {
     }
 
     private FeatureResult check(ListTalk talk, SharedItem item) {
-        if (item.getCheckedBy() != null && !item.getCheckedBy().equals(talk.speaker())) return FeatureResult.of("SHARED_CONFLICT").with(ResultFields.ITEM, item.getTitle()).say(SharedListMessages.CONFLICT.formatted(item.getTitle(), item.getCheckedBy()));
+        if (item.getCheckedBy() != null && !item.getCheckedBy().equals(talk.speaker())) return FeatureResult.of("SHARED_CONFLICT")
+                .with(ResultFields.ITEM, item.getTitle()).say(SharedListMessages.CONFLICT.formatted(item.getTitle(), item.getCheckedBy()));
         lists.change(item, i -> i.setCheckedBy(talk.speaker()));
         touch(talk, item);
-        return FeatureResult.of("SHARED_CHECK").with(ResultFields.ITEM, item.getTitle()).with(ResultFields.BY, talk.speaker()).say(checked(talk, item.getTitle()));
+        return FeatureResult.of("SHARED_CHECK").with(ResultFields.ITEM, item.getTitle()).with(ResultFields.BY, talk.speaker())
+                .say(checked(talk, item.getTitle()));
     }
 
     private String checked(ListTalk talk, String what) {
         var left = lists.board(talk.board().list()).open();
-        return left.isEmpty() ? SharedListMessages.CHECKED_LAST.formatted(talk.speaker(), what) : SharedListMessages.CHECKED.formatted(talk.speaker(), what, SharedListView.titles(left));
+        return left.isEmpty() ? SharedListMessages.CHECKED_LAST.formatted(talk.speaker(), what)
+                : SharedListMessages.CHECKED.formatted(talk.speaker(), what, SharedListView.titles(left));
     }
 
     private FeatureResult myPart(ListTalk talk) {
@@ -109,7 +112,8 @@ public class SharedListDialogueImpl implements SharedListDialogue {
             i.setCost(amount);
         });
         touch(talk, item);
-        return FeatureResult.of(SharedListCodes.EXPENSE_SHARED).with(ResultFields.LABEL, item.getTitle()).with(ResultFields.AMOUNT, amount).with(ResultFields.PERSON, talk.speaker())
+        return FeatureResult.of(SharedListCodes.EXPENSE_SHARED).with(ResultFields.LABEL, item.getTitle()).with(ResultFields.AMOUNT, amount)
+                .with(ResultFields.PERSON, talk.speaker())
                 .say(SharedListMessages.COST_SET.formatted(talk.speaker(), item.getTitle(), money(amount), money(lists.board(talk.board().list()).cost())));
     }
 
@@ -129,18 +133,22 @@ public class SharedListDialogueImpl implements SharedListDialogue {
         if (give.matches() && PersonNames.person(talk.said().original(give, 1))) {
             var items = items(talk, talk.said().original(give, 2));
             // “Giao Lan đặt bánh hạn thứ 6” có hạn riêng thì là việc được giao, không phải món trong danh sách
-            if (items.isEmpty() && said.contains(SharedListWords.SAU_MUA_) && !said.contains(SharedListWords.SAU_HAN_)) items = fresh(talk, talk.said().original(give, 2)).map(List::of).orElse(List.of());
+            if (items.isEmpty() && said.contains(SharedListWords.SAU_MUA_) && !said.contains(SharedListWords.SAU_HAN_)) items =
+                    fresh(talk, talk.said().original(give, 2)).map(List::of).orElse(List.of());
             if (!items.isEmpty()) return Optional.of(assign(talk, items, talk.said().original(give, 1)));
         }
         if (!WITHDRAW.matcher(said).matches()) return Optional.empty();
         var mine = talk.board().open().stream().filter(i -> talk.speaker().equals(i.getAssignee())).toList();
         mine.forEach(i -> lists.change(i, x -> x.setAssignee(null)));
-        return Optional.of(FeatureResult.of("SHARED_UNASSIGN").with(ResultFields.PERSON, talk.speaker()).say(mine.isEmpty() ? SharedListMessages.NOT_MINE.formatted(talk.speaker()) : SharedListMessages.DROPPED_OUT.formatted(talk.speaker(), SharedListView.titles(mine))));
+        return Optional.of(FeatureResult.of("SHARED_UNASSIGN").with(ResultFields.PERSON, talk.speaker())
+                .say(mine.isEmpty() ? SharedListMessages.NOT_MINE.formatted(talk.speaker())
+                : SharedListMessages.DROPPED_OUT.formatted(talk.speaker(), SharedListView.titles(mine))));
     }
 
     /** Món chưa có trong danh sách mà nói rõ là đi mua thì thêm vào luôn. */
     private Optional<SharedItem> fresh(ListTalk talk, String title) {
-        boolean item = title.split(" ").length <= SharedListConstants.MAX_WORDS && !CHAT.matcher(ChatLanguage.fold(title)).matches() && MoneyWordsReader.first(title).isEmpty();
+        boolean item = title.split(" ").length <= SharedListConstants.MAX_WORDS && !CHAT.matcher(ChatLanguage.fold(title)).matches()
+                && MoneyWordsReader.first(title).isEmpty();
         return item ? lists.add(talk.board(), title, talk.speaker()) : Optional.empty();
     }
 
@@ -160,7 +168,9 @@ public class SharedListDialogueImpl implements SharedListDialogue {
     private FeatureResult assign(ListTalk talk, List<SharedItem> items, String person) {
         items.forEach(i -> lists.change(i, x -> x.setAssignee(person)));
         touch(talk, items.getLast());
-        return FeatureResult.of("SHARED_ASSIGN").with(ResultFields.ITEM, String.join(",", items.stream().map(SharedItem::getTitle).toList())).with(ResultFields.PERSON, person).say(SharedListMessages.TAKEN.formatted(person, SharedListView.titles(items)));
+        return FeatureResult.of("SHARED_ASSIGN").with(ResultFields.ITEM,
+                String.join(",", items.stream().map(SharedItem::getTitle).toList())).with(ResultFields.PERSON, person)
+                .say(SharedListMessages.TAKEN.formatted(person, SharedListView.titles(items)));
     }
 
     private FeatureResult takeAll(ListTalk talk) {
@@ -168,7 +178,8 @@ public class SharedListDialogueImpl implements SharedListDialogue {
         var free = last.map(List::of).orElseGet(() -> talk.board().open().stream().filter(i -> i.getAssignee() == null).toList());
         if (free.isEmpty()) return FeatureResult.of("SHARED_ASSIGN").say(SharedListMessages.LEFT_NONE);
         free.forEach(i -> lists.change(i, x -> x.setAssignee(talk.speaker())));
-        return FeatureResult.of("SHARED_ASSIGN").with(ResultFields.PERSON, talk.speaker()).say(SharedListMessages.TAKEN_ALL.formatted(talk.speaker(), SharedListView.titles(free)));
+        return FeatureResult.of("SHARED_ASSIGN").with(ResultFields.PERSON, talk.speaker())
+                .say(SharedListMessages.TAKEN_ALL.formatted(talk.speaker(), SharedListView.titles(free)));
     }
 
     // ------------------------------------------------------------------ bỏ món
@@ -180,10 +191,12 @@ public class SharedListDialogueImpl implements SharedListDialogue {
         Matcher have = HAVE.matcher(said);
         if (have.matches()) return find(talk, talk.said().original(have, 1)).map(i -> {
             touch(talk, i);
-            return FeatureResult.of("SHARED_CONFLICT").with(ResultFields.ITEM, i.getTitle()).say(SharedListMessages.HAVE_ALREADY.formatted(i.getTitle(), i.getTitle()));
+            return FeatureResult.of("SHARED_CONFLICT").with(ResultFields.ITEM, i.getTitle())
+                    .say(SharedListMessages.HAVE_ALREADY.formatted(i.getTitle(), i.getTitle()));
         });
         Matcher dont = DONT_BUY.matcher(said);
-        if (dont.matches()) return find(talk, talk.said().original(dont, 1)).map(i -> askDrop(talk, i)).or(() -> Optional.of(FeatureResult.ask(SharedListMessages.QUERY_UNKNOWN.formatted(talk.said().original(dont, 1)))));
+        if (dont.matches()) return find(talk, talk.said().original(dont, 1)).map(i -> askDrop(talk, i))
+                .or(() -> Optional.of(FeatureResult.ask(SharedListMessages.QUERY_UNKNOWN.formatted(talk.said().original(dont, 1)))));
         if (DROP_LAST.matcher(said).matches()) return last(talk).map(i -> drop(talk, i));
         Matcher drop = DROP.matcher(said);
         return drop.matches() ? find(talk, talk.said().original(drop, 1)).map(i -> drop(talk, i)) : Optional.empty();
@@ -217,13 +230,15 @@ public class SharedListDialogueImpl implements SharedListDialogue {
         if (wordy.matches()) return Optional.of(add(talk, ItemWords.split(talk.said().original(wordy, 1))));
         Matcher add = ADD.matcher(said);
         Matcher more = MORE.matcher(said);
-        String what = add.matches() ? talk.said().original(add, 1) : more.matches() && !CHAT.matcher(more.group(1)).matches() ? talk.said().original(more, 1) : null;
+        String what = add.matches() ? talk.said().original(add, 1) : more.matches() && !CHAT.matcher(more.group(1)).matches()
+                ? talk.said().original(more, 1) : null;
         if (what == null || MoneyWordsReader.first(what).isPresent()) return Optional.empty();
         return Optional.of(add(talk, ItemWords.split(what)));
     }
 
     private FeatureResult add(ListTalk talk, List<String> titles) {
-        if (talk.board().items().size() + titles.size() > SharedListConstants.MAX_ITEMS) return FeatureResult.ask(SharedListMessages.FULL.formatted(SharedListConstants.MAX_ITEMS));
+        if (talk.board().items().size()
+                + titles.size() > SharedListConstants.MAX_ITEMS) return FeatureResult.ask(SharedListMessages.FULL.formatted(SharedListConstants.MAX_ITEMS));
         var added = new ArrayList<SharedItem>();
         var known = new ArrayList<String>();
         for (String title : titles) lists.add(lists.board(talk.board().list()), title, talk.speaker()).ifPresentOrElse(added::add, () -> known.add(title));
@@ -233,7 +248,8 @@ public class SharedListDialogueImpl implements SharedListDialogue {
             return FeatureResult.of("SHARED_ADD").with(ResultFields.ITEM, String.join(",", titles)).with(ResultFields.BY, talk.speaker()).say("🛒" + extra);
         }
         touch(talk, added.getLast());
-        return FeatureResult.of("SHARED_ADD").with(ResultFields.ITEM, String.join(",", titles)).with(ResultFields.BY, talk.speaker()).say(SharedListMessages.ADDED.formatted(SharedListView.titles(added), extra));
+        return FeatureResult.of("SHARED_ADD").with(ResultFields.ITEM, String.join(",", titles)).with(ResultFields.BY, talk.speaker())
+                .say(SharedListMessages.ADDED.formatted(SharedListView.titles(added), extra));
     }
 
     public static String key(String name) {

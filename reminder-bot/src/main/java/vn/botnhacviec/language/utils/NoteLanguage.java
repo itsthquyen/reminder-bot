@@ -10,7 +10,8 @@ public final class NoteLanguage {
     private NoteLanguage() {}
 
     private static String question(String input) {
-        String text=NoteLanguagePatterns.NHE_NHI_NHA_VOI.matcher(NoteLanguagePatterns.QUESTION_PATTERN.matcher(input.strip()).replaceFirst("").strip()).replaceFirst("");
+        String text=NoteLanguagePatterns.NHE_NHI_NHA_VOI.matcher(NoteLanguagePatterns.QUESTION_PATTERN.matcher(input.strip())
+                .replaceFirst("").strip()).replaceFirst("");
         return NoteLanguagePatterns.POLITE.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
     }
 
@@ -29,7 +30,8 @@ public final class NoteLanguage {
 
     public static boolean recall(String input) {
         String f=question(input);
-        return NoteLanguagePatterns.RELATIVE.matcher(f).matches() || NoteLanguagePatterns.READ.matcher(f).find() || NoteLanguagePatterns.SAVED.matcher(f).matches()
+        return NoteLanguagePatterns.RELATIVE.matcher(f).matches() || NoteLanguagePatterns.READ.matcher(f).find()
+                || NoteLanguagePatterns.SAVED.matcher(f).matches()
                 || NoteLanguagePatterns.RECENT.matcher(f).matches() || NoteLanguagePatterns.FIND_TOPIC.matcher(f).matches() &&
                         (f.contains(" nao ") || f.contains(" gi ") || input.contains("?") || f.startsWith("trong "))
                 || NoteLanguagePatterns.GHI_CHU_NOTE_NAO.matcher(f).matches()
@@ -81,9 +83,14 @@ public final class NoteLanguage {
         f=NoteLanguagePatterns.GAN_DAY_MOI_GHI.matcher(f).replaceFirst("");
         if (NoteLanguagePatterns.TOPIC_PATTERN.matcher(f).matches())
             f=NoteLanguagePatterns.TIM_LOC_XEM_LIET_2.matcher(f).replaceFirst("");
-        return NoteLanguagePatterns.MOI_NHAT_GAN_CUOI.matcher(NoteLanguagePatterns.VE_LIEN_QUAN_DEN.matcher(NoteLanguagePatterns.LA_GI_CO.matcher(NoteLanguagePatterns.MOI_NHAT_GAN_CUOI_2.matcher(NoteLanguagePatterns.TOI_MINH_TUI_EM.matcher(NoteLanguagePatterns.GHI_CHU_NOTE.matcher(f).replaceFirst("").strip()).replaceFirst("")
+        return Rewrite.apply(NoteLanguagePatterns.MOI_NHAT_GAN_CUOI_2.matcher(
+                NoteLanguagePatterns.TOI_MINH_TUI_EM.matcher(NoteLanguagePatterns.GHI_CHU_NOTE.matcher(f).replaceFirst("").strip())
+                .replaceFirst("")
                 .strip()).replaceFirst("")
-                .strip()).replaceFirst("")).replaceFirst("")).replaceFirst("").strip();
+                .strip(),
+                Rewrite.first(NoteLanguagePatterns.LA_GI_CO, ""),
+                Rewrite.first(NoteLanguagePatterns.VE_LIEN_QUAN_DEN, ""),
+                Rewrite.first(NoteLanguagePatterns.MOI_NHAT_GAN_CUOI, "")).strip();
     }
 
     public static boolean newest(String input) {
@@ -91,7 +98,11 @@ public final class NoteLanguage {
     }
 
     public static String protectNames(String input) {
-        return NoteLanguagePatterns.NHU.matcher(NoteLanguagePatterns.NHI.matcher(NoteLanguagePatterns.HONG.matcher(NoteLanguagePatterns.MINH.matcher(input).replaceAll("tenminh")).replaceAll("tenhong")).replaceAll("tennhi")).replaceAll("tennhu");
+        return Rewrite.apply(input,
+                Rewrite.every(NoteLanguagePatterns.MINH, "tenminh"),
+                Rewrite.every(NoteLanguagePatterns.HONG, "tenhong"),
+                Rewrite.every(NoteLanguagePatterns.NHI, "tennhi"),
+                Rewrite.every(NoteLanguagePatterns.NHU, "tennhu"));
     }
 
     /** Match the label and name only, never reuse a stored value as a query. */

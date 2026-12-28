@@ -76,7 +76,9 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         if (WEEKLY_OFF.matcher(said).matches()) return Optional.of(turnOff(message));
         if (WEEKLY_SHOW.matcher(said).matches() && said.contains(InsightWords.TUAN)) return Optional.of(show(message, message.today(), null));
         var wrong = WRONG_CATEGORY.matcher(said);
-        if (wrong.matches() && wrong.group(1) != null && ExpenseCategory.find(wrong.group(2)) != null) return retag(message, message.original(wrong, 2), ExpenseCategory.find(wrong.group(2)));
+        if (wrong.matches() && wrong.group(1) != null
+                && ExpenseCategory.find(wrong.group(2)) != null) return retag(message, message.original(wrong, 2),
+                ExpenseCategory.find(wrong.group(2)));
         if (LIST_LIMITS.matcher(said).matches()) return Optional.of(FeatureResult.command(InsightMessages.LIMITS_COMMAND));
         String focus = topics.current(message);
         return focus == null ? alertLevel(message, null) : alertLevel(message, focus).or(() -> limit(message, focus)).or(() -> entries(message, focus));
@@ -91,7 +93,8 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> retag(FeatureMessage message, String named, ExpenseCategory category) {
         var latest = book.latest(message.userId(), 1);
         if (latest.isEmpty()) return Optional.empty();
-        return Optional.of(FeatureResult.of(InsightCodes.EXPENSE_CATEGORY).with(ResultFields.CATEGORY, named).say(book.tagEntry(message.userId(), latest.getFirst().id(), category.group())));
+        return Optional.of(FeatureResult.of(InsightCodes.EXPENSE_CATEGORY).with(ResultFields.CATEGORY, named)
+                .say(book.tagEntry(message.userId(), latest.getFirst().id(), category.group())));
     }
 
     // ------------------------------------------------------------------ mức báo
@@ -101,7 +104,8 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         var percent = ALERT_PERCENT.matcher(said);
         if (percent.matches()) return Optional.of(level(message, focus, Integer.parseInt(percent.group(1))).with(ResultFields.PERCENT, percent.group(1)));
         if (ALERT_NEAR.matcher(said).matches()) return Optional.of(level(message, focus, InsightConstants.NEAR_PERCENT));
-        if (ALERT_OVER.matcher(said).matches()) return Optional.of(level(message, focus, InsightConstants.FULL_PERCENT).with(ResultFields.PERCENT, InsightConstants.FULL_PERCENT));
+        if (ALERT_OVER.matcher(said).matches()) return Optional.of(level(message, focus, InsightConstants.FULL_PERCENT)
+                .with(ResultFields.PERCENT, InsightConstants.FULL_PERCENT));
         if (ALERT_ONCE.matcher(said).matches()) {
             alerts.change(message.userId(), s -> s.setOnceOnly(true));
             return Optional.of(FeatureResult.of(InsightCodes.BUDGET_ALERT_SET).with(ResultFields.ONCE, true).say(InsightMessages.ALERT_ONCE));
@@ -127,7 +131,8 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         int percent = alerts.setting(message.userId()).getPercent();
         String near = budgets.limits(message.userId(), message.today()).stream().filter(l -> l.spent() * 100 >= l.amount() * percent)
                 .map(BudgetLimit::category).collect(Collectors.joining(", "));
-        return FeatureResult.of(InsightCodes.BUDGET_ALERT_STATUS).say(InsightMessages.ALERT_STATUS.formatted(percent, near.isEmpty() ? InsightMessages.ALERT_STATUS_NONE : near));
+        return FeatureResult.of(InsightCodes.BUDGET_ALERT_STATUS)
+                .say(InsightMessages.ALERT_STATUS.formatted(percent, near.isEmpty() ? InsightMessages.ALERT_STATUS_NONE : near));
     }
 
     // ------------------------------------------------------------------ đổi hạn mức đang nói tới
@@ -144,9 +149,11 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         }
         if (NEXT_MONTH_SAME.matcher(said).matches()) return Optional.of(repeat(message, focus));
         if (!DAILY_UNTIL_END.matcher(said).matches()) return Optional.empty();
-        return insights.allowance(message.userId(), BudgetPatterns.ALL.equals(focus) ? null : focus, message.today()).map(a -> FeatureResult.of(InsightCodes.BUDGET_DAILY).with(ResultFields.CATEGORY, field(focus))
+        return insights.allowance(message.userId(), BudgetPatterns.ALL.equals(focus) ? null : focus, message.today())
+                .map(a -> FeatureResult.of(InsightCodes.BUDGET_DAILY).with(ResultFields.CATEGORY, field(focus))
                 .say(a.left() <= 0 ? InsightMessages.DAILY_OVER.formatted(money(a.limit()), money(-a.left()))
-                        : InsightMessages.DAILY.formatted(InsightMessages.CATEGORY.formatted(focus), money(a.perDay()), "", money(a.limit()), money(a.spent()), money(a.left()), a.daysLeft())));
+                        : InsightMessages.DAILY.formatted(InsightMessages.CATEGORY.formatted(focus), money(a.perDay()), "",
+                                money(a.limit()), money(a.spent()), money(a.left()), a.daysLeft())));
     }
 
     /** Các khoản đã làm hạn mức này gần hết. */
@@ -166,23 +173,28 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         if (amount.isEmpty()) return Optional.empty();
         boolean absolute = raise.group(2).equals(InsightWords.LEN) || raise.group(2).equals(InsightWords.XUONG);
         if (absolute) return Optional.of(set(field(focus), focus, amount.getAsLong()));
-        long now = budgets.limits(message.userId(), message.today()).stream().filter(l -> l.category().equals(focus)).mapToLong(BudgetLimit::amount).findFirst().orElse(0);
+        long now = budgets.limits(message.userId(), message.today()).stream().filter(l -> l.category().equals(focus))
+                .mapToLong(BudgetLimit::amount).findFirst().orElse(0);
         long next = raise.group(2).equals(InsightWords.THEM) ? now + amount.getAsLong() : now - amount.getAsLong();
         if (now == 0 || next <= 0) return Optional.of(FeatureResult.ask(InsightMessages.NO_LIMIT_TO_RAISE));
-        return Optional.of(FeatureResult.of(InsightCodes.BUDGET_ADD).with(ResultFields.CATEGORY, field(focus)).with(ResultFields.AMOUNT, amount.getAsLong()).run(InsightMessages.RAISE_COMMAND.formatted(focus, next)));
+        return Optional.of(FeatureResult.of(InsightCodes.BUDGET_ADD).with(ResultFields.CATEGORY, field(focus))
+                .with(ResultFields.AMOUNT, amount.getAsLong()).run(InsightMessages.RAISE_COMMAND.formatted(focus, next)));
     }
 
     private static FeatureResult set(String named, String category, long amount) {
-        return FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, named).with(ResultFields.AMOUNT, amount).run(InsightMessages.RAISE_COMMAND.formatted(category, amount));
+        return FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, named).with(ResultFields.AMOUNT, amount)
+                .run(InsightMessages.RAISE_COMMAND.formatted(category, amount));
     }
 
     private FeatureResult repeat(FeatureMessage message, String focus) {
         var current = budgets.limits(message.userId(), message.today()).stream().filter(l -> l.category().equals(focus)).findFirst();
         if (current.isEmpty()) return FeatureResult.ask(InsightMessages.NO_LIMIT_TO_REPEAT);
         LocalDate next = message.today().withDayOfMonth(1).plusMonths(1);
-        long existing = budgets.limits(message.userId(), next).stream().filter(l -> l.category().equals(focus)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
+        long existing = budgets.limits(message.userId(), next).stream().filter(l -> l.category().equals(focus)).mapToLong(BudgetLimit::id)
+                .findFirst().orElse(0);
         budgets.setLimit(message.userId(), next, focus, current.get().amount(), existing);
-        return FeatureResult.of(InsightCodes.BUDGET_REPEAT).with(ResultFields.CATEGORY, field(focus)).say(InsightMessages.REPEATED.formatted(focus, money(current.get().amount())));
+        return FeatureResult.of(InsightCodes.BUDGET_REPEAT).with(ResultFields.CATEGORY, field(focus))
+                .say(InsightMessages.REPEATED.formatted(focus, money(current.get().amount())));
     }
 
     private static String field(String category) {
@@ -197,12 +209,17 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         if (WEEKLY_LAST.matcher(said).matches()) return Optional.of(show(message, message.today().minusWeeks(1), "previous"));
         if (OFF.matcher(said).matches()) return Optional.of(turnOff(message));
         if (WEEKLY_SKIP.matcher(said).matches()) return Optional.of(skip(message));
-        if (STYLE_SHORT.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(true), InsightMessages.WEEKLY_SHORT).with(ResultFields.STYLE, "short"));
-        if (STYLE_FULL.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(false), InsightMessages.WEEKLY_SET).with(ResultFields.STYLE, "full"));
-        if (WITH_COMPARE.matcher(said).matches()) return Optional.of(change(message, s -> { }, InsightMessages.WEEKLY_COMPARED).with(ResultFields.COMPARE, true));
+        if (STYLE_SHORT.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(true),
+                InsightMessages.WEEKLY_SHORT).with(ResultFields.STYLE, "short"));
+        if (STYLE_FULL.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(false), InsightMessages.WEEKLY_SET)
+                .with(ResultFields.STYLE, "full"));
+        if (WITH_COMPARE.matcher(said).matches()) return Optional.of(change(message, s -> { }, InsightMessages.WEEKLY_COMPARED)
+                .with(ResultFields.COMPARE, true));
         if (WITH_CHART.matcher(said).matches()) return Optional.of(change(message, s -> { }, InsightMessages.WEEKLY_CHART).with(ResultFields.CHART, true));
-        if (WITH_DEBTS.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(false), InsightMessages.WEEKLY_SET).with(ResultFields.DEBTS, true));
-        if (WITH_BILLS_TOO.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(false), InsightMessages.WEEKLY_SET).with(ResultFields.BILLS, true));
+        if (WITH_DEBTS.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(false), InsightMessages.WEEKLY_SET)
+                .with(ResultFields.DEBTS, true));
+        if (WITH_BILLS_TOO.matcher(said).matches()) return Optional.of(change(message, s -> s.setWeeklyShort(false),
+                InsightMessages.WEEKLY_SET).with(ResultFields.BILLS, true));
         if (WEEKLY_TIME.matcher(said).matches()) return time(message);
         return weeklyDetail(message);
     }
@@ -211,20 +228,23 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         LocalDate monday = message.today().with(DayOfWeek.MONDAY);
         if (LARGEST.matcher(message.folded()).matches()) {
             contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
-            return Optional.of(FeatureResult.of(InsightCodes.REPORT_LARGEST).with(ResultFields.RANGE, "week").say(insights.describeLargest(message.userId(), null, monday, message.today())));
+            return Optional.of(FeatureResult.of(InsightCodes.REPORT_LARGEST).with(ResultFields.RANGE, "week")
+                    .say(insights.describeLargest(message.userId(), null, monday, message.today())));
         }
         var asked = DAILY_CATEGORY.matcher(message.folded());
         var category = asked.matches() ? ExpenseCategory.find(asked.group(1)) : null;
         if (category == null) return Optional.empty();
         contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
-        return Optional.of(FeatureResult.of(InsightCodes.REPORT_CATEGORY).with(ResultFields.CATEGORY, message.original(asked, 1)).with(ResultFields.RANGE, "week")
+        return Optional.of(FeatureResult.of(InsightCodes.REPORT_CATEGORY).with(ResultFields.CATEGORY, message.original(asked, 1))
+                .with(ResultFields.RANGE, "week")
                 .say(insights.entriesSince(message.userId(), category.name(), monday, message.today())));
     }
 
     private FeatureResult turnOn(FeatureMessage message) {
         var at = when(message);
         var setting = alerts.change(message.userId(), s -> {
-            if (s.getWeeklyDay() == null || at.isPresent()) s.setWeeklyDay(at.orElseGet(() -> message.today().with(InsightConstants.WEEKLY_DAY).atTime(InsightConstants.WEEKLY_AT)).getDayOfWeek().getValue());
+            if (s.getWeeklyDay() == null || at.isPresent()) s.setWeeklyDay(at.orElseGet(() -> message.today()
+                    .with(InsightConstants.WEEKLY_DAY).atTime(InsightConstants.WEEKLY_AT)).getDayOfWeek().getValue());
             if (at.isPresent() && CLOCK.matcher(message.folded()).find()) s.setWeeklyAt(at.get().toLocalTime());
         });
         contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");

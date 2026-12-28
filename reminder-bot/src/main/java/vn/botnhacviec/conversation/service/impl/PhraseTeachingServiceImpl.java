@@ -145,7 +145,8 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
             var meaning = expand(user.getId(), input);
             String value = meaning.orElse(input);
             if (ChatLanguage.password(value)) return say(PhraseTeachingMessages.MINH_KHONG_HIEN_THI_THU);
-            return say(PhraseTeachingMessages.CHI_XEM_THU_CHUA_THAY.formatted((meaning.isEmpty() ? PhraseTeachingMessages.CHUA_CO_MAU_KHOP : PhraseTeachingMessages.HIEU_LA.formatted(value)), describe(user, value)));
+            return say(PhraseTeachingMessages.CHI_XEM_THU_CHUA_THAY.formatted((meaning.isEmpty() ? PhraseTeachingMessages.CHUA_CO_MAU_KHOP
+                    : PhraseTeachingMessages.HIEU_LA.formatted(value)), describe(user, value)));
         }
         if (hint != null && hint.waiting() && hint.user() == user.getId().longValue() && !text.startsWith("/")) {
             if (PhraseTeachingPatterns.HUY_THOI_BO_QUA.matcher(f).matches()) return say(PhraseTeachingMessages.DA_HUY_CHUA_HOC_MAU);
@@ -163,11 +164,13 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
             case SCHEDULE -> PhraseTeachingMessages.XEM_LICH;
             case NOTES -> PhraseTeachingMessages.XEM_GHI_CHU;
             case IGNORE -> PhraseTeachingMessages.KHONG_THUC_HIEN;
-            case TRY_TIME -> ExpenseCommandParser.moneyStatement(value) ? PhraseTeachingMessages.GHI_SO_NHU_KHI_BAN.formatted(value) : PhraseTeachingMessages.CHUA_CO_YEU_CAU_RO;
+            case TRY_TIME -> ExpenseCommandParser.moneyStatement(value) ? PhraseTeachingMessages.GHI_SO_NHU_KHI_BAN.formatted(value)
+                    : PhraseTeachingMessages.CHUA_CO_YEU_CAU_RO;
             case REMIND -> {
                 var parsed = parser.parse(ChatLanguage.reminder(value), time.nowIn(user.zone()));
                 if (!parsed.ok()) yield PhraseTeachingMessages.CHUA_RO_CACH_XU_LY;
-                yield PhraseTeachingMessages.DAT_NHAC.formatted(parsed.eventAt().format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")), parsed.content(), (parsed.recurrence() == null ? "" : " · " + parsed.recurrence().describe()));
+                yield PhraseTeachingMessages.DAT_NHAC.formatted(parsed.eventAt().format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")),
+                        parsed.content(), (parsed.recurrence() == null ? "" : " · " + parsed.recurrence().describe()));
             }
         };
     }
@@ -198,7 +201,8 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
     private Decision<OutgoingMessage> checkLength(Lecture turn) {
         turn.key = ChatLanguage.fold(turn.phrase);
         String value = ChatLanguage.fold(turn.meaning);
-        if (turn.phrase.length() < 2 || turn.phrase.length() > ConversationLimits.MAX_PHRASE || turn.meaning.isBlank() || turn.meaning.length() > ConversationLimits.MAX_MEANING
+        if (turn.phrase.length() < 2 || turn.phrase.length() > ConversationLimits.MAX_PHRASE || turn.meaning.isBlank()
+                || turn.meaning.length() > ConversationLimits.MAX_MEANING
                 || reserved(turn.key) || reserved(value) || turn.key.equals(value) || ChatInputParser.notePrefix(turn.phrase).isPresent()
                 || turn.key.matches("\\d+")) {
             return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.CHON_CAU_RIENG_DAI_2));
@@ -213,7 +217,8 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         }
         turn.template = turn.phrase.endsWith(" {x}");
         if (turn.template != turn.meaning.contains("{x}") || turn.phrase.contains("{") && !PhraseTeachingPatterns.TEACH_PATTERN.matcher(turn.phrase).matches()
-                || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.phrase.replace("{x}", "")).matches() || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.meaning.replace("{x}", "")).matches()
+                || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.phrase.replace("{x}", "")).matches()
+                        || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.meaning.replace("{x}", "")).matches()
                 || turn.meaning.indexOf("{x}") != turn.meaning.lastIndexOf("{x}") || turn.meaning.startsWith("{x}")) {
             return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.DAT_CUOI_CAU_MAU_VA));
         }
@@ -227,14 +232,17 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         if (known.size() >= ConversationLimits.MAX_PHRASES && old.isEmpty()) return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM));
         String description = describe(turn.user, turn.meaning);
         if (description.startsWith(PhraseTeachingMessages.CHUA) && !turn.template) return Decision.of(OutgoingMessage.of(description));
-        String question = PhraseTeachingMessages.CHI_LUU_MAU_CHUA_THUC.formatted((old.isPresent() ? PhraseTeachingMessages.THAY_NGHIA_CU_CUA : PhraseTeachingMessages.HOC_CACH_HIEU), turn.phrase, turn.meaning, (turn.template ? PhraseTeachingMessages.PHAN_SE_DUOC_THAY_BANG : description));
+        String question = PhraseTeachingMessages.CHI_LUU_MAU_CHUA_THUC.formatted((old.isPresent()
+                ? PhraseTeachingMessages.THAY_NGHIA_CU_CUA : PhraseTeachingMessages.HOC_CACH_HIEU), turn.phrase, turn.meaning,
+                (turn.template ? PhraseTeachingMessages.PHAN_SE_DUOC_THAY_BANG : description));
         return Decision.of(prompt(turn.user.getId(), turn.account, turn.phrase, turn.meaning, old.map(Lesson::id).orElse(0L), question));
     }
 
     private OutgoingMessage list(Long uid, int page) {
         var all = lessons(uid);
         int start = (page - 1) * ConversationLimits.PHRASES_PER_PAGE;
-        if (start >= all.size()) return OutgoingMessage.of(all.isEmpty() ? PhraseTeachingMessages.CHUA_CO_MAU_NAO_NHAN : PhraseTeachingMessages.HET_DANH_SACH_XEM_DAHOC);
+        if (start >= all.size()) return OutgoingMessage.of(all.isEmpty() ? PhraseTeachingMessages.CHUA_CO_MAU_NAO_NHAN
+                : PhraseTeachingMessages.HET_DANH_SACH_XEM_DAHOC);
         var sb = new StringBuilder(PhraseTeachingMessages.MAU_DA_HOC.formatted(all.size()));
         all.stream().skip(start).limit(ConversationLimits.PHRASES_PER_PAGE).forEach(l -> sb.append("\n#").append(l.id()).append(" · ")
                 .append(l.phrase()).append(" → ").append(l.meaning()).append("\n"));
@@ -250,7 +258,8 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
 
     private OutgoingMessage prompt(Long uid, Long account, String phrase, String meaning, long previous, String question) {
         String token = UUID.randomUUID().toString();
-        drafts.put(account, new Draft(uid, token, crypto.encryptText(phrase), crypto.encryptText(meaning), previous, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)));
+        drafts.put(account, new Draft(uid, token, crypto.encryptText(phrase), crypto.encryptText(meaning), previous, time.now()
+                .plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)));
         return new OutgoingMessage(PhraseTeachingMessages.XAC_NHAN_TRONG_5_PHUT.formatted(question), List.of(List.of(
                 new Button(meaning == null ? PhraseTeachingMessages.QUEN_MAU : PhraseTeachingMessages.HOC_CACH_NAY, "learn:y:" + token),
                 new Button(PhraseTeachingMessages.HUY, "learn:n:" + token))));

@@ -33,7 +33,8 @@ public final class BankFeedView {
 
     /** Nội dung ngân hàng ghi, bỏ số tài khoản và mã giao dịch dài. */
     public static String label(BankFeedEvent event) {
-        String text = MerchantReader.category(event.getContent()) != null ? MerchantReader.merchant(event.getContent()) : MerchantReader.withoutNumbers(event.getContent());
+        String text = MerchantReader.category(event.getContent()) != null ? MerchantReader.merchant(event.getContent())
+                : MerchantReader.withoutNumbers(event.getContent());
         return text.isBlank() ? MerchantReader.merchant(event.getContent()) : text;
     }
 
@@ -43,7 +44,8 @@ public final class BankFeedView {
     }
 
     public static OutgoingMessage ask(BankFeedConnection connection, BankFeedEvent event, String category) {
-        String text = (event.isOutgoing() ? BankFeedMessages.EVENT_OUT.formatted(connection.getBank(), money(event.getAmount()), label(event), category == null ? BankFeedMessages.UNKNOWN_CATEGORY : category)
+        String text = (event.isOutgoing() ? BankFeedMessages.EVENT_OUT.formatted(connection.getBank(), money(event.getAmount()),
+                label(event), category == null ? BankFeedMessages.UNKNOWN_CATEGORY : category)
                 : BankFeedMessages.EVENT_IN.formatted(connection.getBank(), money(event.getAmount()), label(event)));
         var skip = new Button(BankFeedMessages.SKIP_BUTTON, BUTTON + SKIP + event.getId());
         if (event.isOutgoing() && category == null) return new OutgoingMessage(text, List.of(List.of(skip)));
@@ -52,6 +54,8 @@ public final class BankFeedView {
     }
 
     public static String lines(List<BankFeedEvent> events) {
-        return events.stream().limit(BankFeedConstants.LISTED).map(e -> BankFeedMessages.PENDING_LINE.formatted(day(e), e.isOutgoing() ? "−" : "+", money(e.getAmount()), label(e))).collect(Collectors.joining());
+        return events.stream().limit(BankFeedConstants.LISTED)
+                .map(e -> BankFeedMessages.PENDING_LINE.formatted(day(e), e.isOutgoing() ? "−" : "+", money(e.getAmount()), label(e)))
+                .collect(Collectors.joining());
     }
 }

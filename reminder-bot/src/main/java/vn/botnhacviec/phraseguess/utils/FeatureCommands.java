@@ -32,7 +32,8 @@ public final class FeatureCommands {
         this.hasher = hasher;
         try (var in = new BufferedReader(new InputStreamReader(FeatureCommands.class.getResourceAsStream(resource), StandardCharsets.UTF_8))) {
             in.lines().map(l -> l.split("\t")).filter(c -> c.length == 3).forEach(c ->
-                    byAction.computeIfAbsent(key(c[0], c[1]), k -> new ArrayList<>()).add(new Template(c[2], features(FEATURE_PLACE.matcher(c[2]).replaceAll(" ")))));
+                    byAction.computeIfAbsent(key(c[0], c[1]), k -> new ArrayList<>())
+                            .add(new Template(c[2], features(FEATURE_PLACE.matcher(c[2]).replaceAll(" ")))));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -54,7 +55,8 @@ public final class FeatureCommands {
     /** Những câu chuẩn điền được, giống lời người dùng nhất đứng đầu. */
     public List<String> closest(String feature, String action, String text, List<Span> spans, int limit) {
         var said = features(text);
-        return byAction.getOrDefault(key(feature, action), List.of()).stream().sorted(Comparator.comparingDouble((Template t) -> likeness(said, t.features())).reversed())
+        return byAction.getOrDefault(key(feature, action), List.of()).stream()
+                .sorted(Comparator.comparingDouble((Template t) -> likeness(said, t.features())).reversed())
                 .map(t -> fill(t.text(), text, spans)).flatMap(Optional::stream).distinct().limit(limit).toList();
     }
 
@@ -77,6 +79,8 @@ public final class FeatureCommands {
         var fixed = LITERAL_NUMBER.matcher(template).results().toList();
         if (fixed.isEmpty()) return Optional.of(template);
         var said = LITERAL_NUMBER.matcher(text).results().toList();
-        return fixed.size() == 1 && said.size() == 1 ? Optional.of(LITERAL_NUMBER.matcher(template).replaceFirst(Matcher.quoteReplacement(said.getFirst().group()))) : Optional.empty();
+        return fixed.size() == 1 && said.size() == 1
+                ? Optional.of(LITERAL_NUMBER.matcher(template).replaceFirst(Matcher.quoteReplacement(said.getFirst().group())))
+                : Optional.empty();
     }
 }

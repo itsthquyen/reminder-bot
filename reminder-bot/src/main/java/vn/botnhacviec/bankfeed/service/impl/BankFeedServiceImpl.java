@@ -58,8 +58,10 @@ public class BankFeedServiceImpl implements BankFeedService {
     private final boolean enabled;
     private final SecureRandom random = new SecureRandom();
 
-    public BankFeedServiceImpl(BankFeedConnectionRepository connections, BankFeedEventRepository events, LedgerEntryRepository entries, StatementImportService statements, WalletService wallets,
-                               UserNotificationService notifications, AppUserRepository users, CryptoService crypto, TimeProvider time, AppProperties props, @Value("${app.bank-feed.enabled:false}") boolean enabled) {
+    public BankFeedServiceImpl(BankFeedConnectionRepository connections, BankFeedEventRepository events, LedgerEntryRepository entries,
+            StatementImportService statements, WalletService wallets,
+                               UserNotificationService notifications, AppUserRepository users, CryptoService crypto, TimeProvider time,
+                                       AppProperties props, @Value("${app.bank-feed.enabled:false}") boolean enabled) {
         this.connections = connections;
         this.events = events;
         this.entries = entries;
@@ -143,12 +145,14 @@ public class BankFeedServiceImpl implements BankFeedService {
     private void tell(BankFeedConnection connection, BankFeedEvent event) {
         event.setNotified(true);
         events.save(event);
-        notifications.send(connection.getUserId(), BankFeedView.ask(connection, event, category(connection.getUserId(), event)), FeatureKind.BANK_FEED, BankFeedConstants.EVENT_STEP, event.getId().toString());
+        notifications.send(connection.getUserId(), BankFeedView.ask(connection, event, category(connection.getUserId(), event)),
+                FeatureKind.BANK_FEED, BankFeedConstants.EVENT_STEP, event.getId().toString());
     }
 
     @Override
     public int tellNight() {
-        Map<Long, List<BankFeedEvent>> waiting = events.findByStateAndNotifiedFalse(FeedEventState.PENDING).stream().collect(Collectors.groupingBy(BankFeedEvent::getConnectionId));
+        Map<Long, List<BankFeedEvent>> waiting = events.findByStateAndNotifiedFalse(FeedEventState.PENDING).stream()
+                .collect(Collectors.groupingBy(BankFeedEvent::getConnectionId));
         int told = 0;
         for (var group : waiting.entrySet()) {
             var connection = connections.findById(group.getKey()).orElseThrow();
@@ -157,7 +161,9 @@ public class BankFeedServiceImpl implements BankFeedService {
             group.getValue().forEach(e -> e.setNotified(true));
             events.saveAll(group.getValue());
             if (group.getValue().size() == 1) tell(connection, group.getValue().getFirst());
-            else notifications.send(connection.getUserId(), OutgoingMessage.of(BankFeedMessages.MORNING.formatted(group.getValue().size(), BankFeedView.lines(group.getValue()))), FeatureKind.BANK_FEED, BankFeedConstants.EVENT_STEP, group.getValue().getLast().getId().toString());
+            else notifications.send(connection.getUserId(),
+                    OutgoingMessage.of(BankFeedMessages.MORNING.formatted(group.getValue().size(), BankFeedView.lines(group.getValue()))),
+                    FeatureKind.BANK_FEED, BankFeedConstants.EVENT_STEP, group.getValue().getLast().getId().toString());
             told++;
         }
         return told;

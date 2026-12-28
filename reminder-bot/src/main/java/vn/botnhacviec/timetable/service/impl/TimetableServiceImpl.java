@@ -111,11 +111,13 @@ public class TimetableServiceImpl implements TimetableService {
         for (var slot : known) {
             boolean off = changes.stream().anyMatch(e -> e.isSkipped() && (e.getSlotId() == null || e.getSlotId().equals(slot.getId())));
             boolean replaced = changes.stream().anyMatch(e -> !e.isSkipped() && slot.getId().equals(e.getSlotId()));
-            if (slot.fallsOn(day) && !off && !replaced) out.add(new ClassTime(slot.getId(), slot.getKind(), slot.getTitle(), day, slot.getStartTime(), slot.getPlace(), slot.getNote(), slot.getBeforeMinutes()));
+            if (slot.fallsOn(day) && !off && !replaced) out.add(new ClassTime(slot.getId(), slot.getKind(), slot.getTitle(), day,
+                    slot.getStartTime(), slot.getPlace(), slot.getNote(), slot.getBeforeMinutes()));
         }
         for (var e : changes) if (!e.isSkipped()) {
             var of = known.stream().filter(s -> s.getId().equals(e.getSlotId()) || same(s.getTitle(), e.getTitle())).findFirst();
-            out.add(new ClassTime(0, of.map(TimetableSlot::getKind).orElse(SlotKind.CLASS), e.getTitle(), day, e.getStartTime(), of.map(TimetableSlot::getPlace).orElse(null),
+            out.add(new ClassTime(0, of.map(TimetableSlot::getKind).orElse(SlotKind.CLASS), e.getTitle(), day, e.getStartTime(),
+                    of.map(TimetableSlot::getPlace).orElse(null),
                     of.map(TimetableSlot::getNote).orElse(null), of.map(TimetableSlot::getBeforeMinutes).orElse(TimetableConstants.BEFORE_MINUTES)));
         }
         out.sort(Comparator.comparing(ClassTime::at));
@@ -152,7 +154,8 @@ public class TimetableServiceImpl implements TimetableService {
     public Optional<ClassTime> next(long userId, String title, LocalDate today, LocalTime now) {
         for (int i = 0; i < TimetableConstants.LOOK_AHEAD_DAYS; i++) {
             LocalDate day = today.plusDays(i);
-            var found = on(userId, day).stream().filter(c -> title == null || same(c.title(), title)).filter(c -> !day.equals(today) || c.at().isAfter(now)).findFirst();
+            var found = on(userId, day).stream().filter(c -> title == null || same(c.title(), title))
+                    .filter(c -> !day.equals(today) || c.at().isAfter(now)).findFirst();
             if (found.isPresent()) return found;
         }
         return Optional.empty();
@@ -166,7 +169,8 @@ public class TimetableServiceImpl implements TimetableService {
             LocalDateTime now = users.findById(userId).map(u -> time.nowIn(u.zone())).orElse(null);
             if (now == null) continue;
             for (LocalDate day : List.of(now.toLocalDate(), now.toLocalDate().plusDays(1))) for (var c : on(userId, day)) if (due(c, now) && claim(userId, c)) {
-                notifications.send(userId, OutgoingMessage.of(TimetableView.reminder(c)), FeatureKind.TIMETABLE, c.kind() == SlotKind.SHIFT ? TimetableConstants.SHIFT_STEP : "", c.title());
+                notifications.send(userId, OutgoingMessage.of(TimetableView.reminder(c)), FeatureKind.TIMETABLE, c.kind() == SlotKind.SHIFT
+                        ? TimetableConstants.SHIFT_STEP : "", c.title());
                 sent++;
             }
         }

@@ -47,7 +47,8 @@ public class FinanceController {
     private final DebtLedgerService ledger;
     private final EntryWriteService entries;
 
-    public FinanceController(DataSource source, FinanceApiRepository repository, AccountGuardService guard, EntryPartRepository entryParts, DebtLedgerService ledger,FinancePolicyService policy,BudgetService budgets,WalletService wallets, EntryWriteService entries) {
+    public FinanceController(DataSource source, FinanceApiRepository repository, AccountGuardService guard, EntryPartRepository entryParts,
+            DebtLedgerService ledger,FinancePolicyService policy,BudgetService budgets,WalletService wallets, EntryWriteService entries) {
         this.entries = entries;
         this.wallets=wallets;
         this.budgets=budgets;
@@ -79,7 +80,8 @@ public class FinanceController {
             else expense=Math.addExact(expense,row.amount());
         }
         return new ReportDto(today,from,to,income,expense,trip==null||trip==0?ledger.repayments(uid,from,to.plusDays(1)):0,
-                trip==null||trip==0?ledger.principal(uid,from,to.plusDays(1),true):0,wallets.advanced(uid,trip,from,to.plusDays(1)),wallets.list(uid),budgets.limits(uid,today),trips,rows);
+                trip==null||trip==0?ledger.principal(uid,from,to.plusDays(1),true):0,wallets.advanced(uid,trip,from,to.plusDays(1)),
+                        wallets.list(uid),budgets.limits(uid,today),trips,rows);
     }
 
     /** Xuất giao dịch và tổng hợp của khoảng đang xem ra tệp Excel. Chỉ đọc dữ liệu của chính người dùng. */
@@ -88,7 +90,8 @@ public class FinanceController {
     public void exportXlsx(@RequestAttribute(WebRequests.USER_ID) Long uid,
                            @RequestParam(required=false) LocalDate from, @RequestParam(required=false) LocalDate to,
                            @RequestParam(required=false) Long trip, jakarta.servlet.http.HttpServletResponse res) throws IOException {
-        if (guard.take("finance-export/"+uid,ExpenseLimits.EXPORTS_PER_MINUTE)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,FinanceApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
+        if (guard.take("finance-export/"+uid,ExpenseLimits.EXPORTS_PER_MINUTE)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,
+                FinanceApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
         var r = report(uid,from,to,trip);
         var tripNames = new HashMap<Long,String>();
         r.trips().forEach(t -> tripNames.put(t.id(),t.title()));
@@ -96,8 +99,10 @@ public class FinanceController {
         r.wallets().forEach(w -> walletNames.put(w.id(),w.name()));
 
         var rows = new ArrayList<List<Object>>();
-        rows.add(List.of(new XlsxWriter.Head(FinanceApiMessages.NGAY),new XlsxWriter.Head(FinanceApiMessages.LOAI),new XlsxWriter.Head(FinanceApiMessages.DANH_MUC),
-                new XlsxWriter.Head(FinanceApiMessages.MO_TA),new XlsxWriter.Head(FinanceApiMessages.SO_TIEN),new XlsxWriter.Head(FinanceApiMessages.CHUYEN),new XlsxWriter.Head(FinanceApiMessages.VI)));
+        rows.add(List.of(new XlsxWriter.Head(FinanceApiMessages.NGAY),new XlsxWriter.Head(FinanceApiMessages.LOAI),
+                new XlsxWriter.Head(FinanceApiMessages.DANH_MUC),
+                new XlsxWriter.Head(FinanceApiMessages.MO_TA),new XlsxWriter.Head(FinanceApiMessages.SO_TIEN),
+                        new XlsxWriter.Head(FinanceApiMessages.CHUYEN),new XlsxWriter.Head(FinanceApiMessages.VI)));
         var byCategory = new TreeMap<String,Long>();
         for (var e : r.entries()) {
             String kind = e.income() ? "Thu" : e.refundOf()!=null ? FinanceApiMessages.HOAN_CHI : "Chi";
@@ -121,7 +126,8 @@ public class FinanceController {
         byCategory.entrySet().stream().sorted(Map.Entry.<String,Long>comparingByValue().reversed())
                 .forEach(c -> summary.add(Arrays.asList(c.getKey(),c.getValue())));
         summary.add(new ArrayList<>());
-        summary.add(List.of(new XlsxWriter.Head(FinanceApiMessages.NGAN_SACH_THANG_NAY),new XlsxWriter.Head(FinanceApiMessages.HAN_MUC),new XlsxWriter.Head(FinanceApiMessages.DA_CHI)));
+        summary.add(List.of(new XlsxWriter.Head(FinanceApiMessages.NGAN_SACH_THANG_NAY),new XlsxWriter.Head(FinanceApiMessages.HAN_MUC),
+                new XlsxWriter.Head(FinanceApiMessages.DA_CHI)));
         r.budgets().forEach(b -> summary.add(Arrays.asList(b.category(),b.amount(),b.spent())));
 
         res.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");

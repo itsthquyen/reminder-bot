@@ -34,7 +34,8 @@ public class TeamTaskHandlerImpl implements GroupFeatureHandler {
     private final TimeProvider time;
     private final TelegramProperties telegram;
 
-    public TeamTaskHandlerImpl(TeamService team, GroupMemberService members, UserService users, VietnameseTimeParser parser, TimeProvider time, TelegramProperties telegram) {
+    public TeamTaskHandlerImpl(TeamService team, GroupMemberService members, UserService users, VietnameseTimeParser parser,
+            TimeProvider time, TelegramProperties telegram) {
         this.team = team;
         this.members = members;
         this.users = users;
@@ -74,7 +75,9 @@ public class TeamTaskHandlerImpl implements GroupFeatureHandler {
         var assignee = users.find(member.userId()).orElseThrow();
         var made = team.assign(ws, message.speaker().get().user(), assignee, title, deadline);
         boolean reachable = users.accountsOf(member.userId()).stream().anyMatch(ChannelAccount::isDmOpen);
-        return FeatureResult.of(TeamTaskCodes.TASK_ASSIGN).with(ResultFields.PERSON, member.name()).with(ResultFields.DUE, dated ? due.eventAt().toLocalDate() : null).with(ResultFields.ITEM, title)
-                .say(TeamReplyBuilder.assigned(made.task(), team.nameOf(member.userId()), reachable, made.reminders(), telegram.username(), ws.zone(), now.toLocalDate()));
+        return FeatureResult.of(TeamTaskCodes.TASK_ASSIGN).with(ResultFields.PERSON, member.name())
+                .with(ResultFields.DUE, dated ? due.eventAt().toLocalDate() : null).with(ResultFields.ITEM, title)
+                .say(TeamReplyBuilder.assigned(made.task(), team.nameOf(member.userId()), reachable, made.reminders(), telegram.username(),
+                        ws.zone(), now.toLocalDate()));
     }
 }

@@ -34,7 +34,8 @@ public class MoneyPlanRepositoryImpl implements MoneyPlanRepository {
     private static final String UPDATE_PERSONAL_DEBT_AMOUNT_CLOSED_BY_USER_ID_AND_ID_AND_REVISION =
             "update personal_debt set amount=?,closed=?,revision=revision+1 where user_id=? and id=? and revision=?";
     private static final String INSERT_DEBT_EVENT =
-            "insert into debt_event(user_id,debt_id,bill_id,kind,before_vnd,after_vnd,paid,occurred_on,created_at,reversal_of) values(?,?,?,'VOID_ADVANCE',?,?,0,?,?,?)";
+            "insert into debt_event(user_id,debt_id,bill_id,kind,before_vnd,after_vnd,paid,occurred_on,created_at,reversal_of) "
+            + "values(?,?,?,'VOID_ADVANCE',?,?,0,?,?,?)";
     private static final String INSERT_SHARED_BILL =
             "insert into shared_bill(user_id,wallet_id,trip_id,label_enc,booked_on,total,own_share) values(?,?,?,?,?,?,?)";
     private static final String FIND_SHARED_BILL_BY_USER_ID =
@@ -110,18 +111,24 @@ public class MoneyPlanRepositoryImpl implements MoneyPlanRepository {
     }
 
     @Override
-    public int insertSpendingEntry(long uid, Long tripId, Long walletId, Long bill, LocalDate spentOn, String labelEnc, boolean isIncome, long amount, Object categoryOverride) {
+    public int insertSpendingEntry(long uid, Long tripId, Long walletId, Long bill, LocalDate spentOn, String labelEnc, boolean isIncome,
+            long amount, Object categoryOverride) {
         return db.update(INSERT_SPENDING_ENTRY, uid, tripId, walletId, bill, spentOn, labelEnc, isIncome, amount, categoryOverride);
     }
 
     @Override
     public List<String> findWalletTransferByUserId(long uid) {
-        return db.query(FIND_WALLET_TRANSFER_BY_USER_ID, (r,i)->MoneyPlanMessages.PHI_2.formatted(DAY.format(r.getObject(1,LocalDate.class)), crypto.decryptText(r.getString(2)), crypto.decryptText(r.getString(3)), money(r.getLong(4)), money(r.getLong(5))), uid);
+        return db.query(FIND_WALLET_TRANSFER_BY_USER_ID,
+                (r,i)->MoneyPlanMessages.PHI_2.formatted(DAY.format(r.getObject(1,LocalDate.class)), crypto.decryptText(r.getString(2)),
+                crypto.decryptText(r.getString(3)), money(r.getLong(4)), money(r.getLong(5))), uid);
     }
 
     @Override
     public List<String> findSharedBillByUserId2(long uid) {
-        return db.query(FIND_SHARED_BILL_BY_USER_ID2, (r,i)->MoneyPlanMessages.TONG_UNG.formatted((r.getObject(6)==null?"":MoneyPlanMessages.HISTORY_TEXT), r.getLong(1), DAY.format(r.getObject(2,LocalDate.class)), crypto.decryptText(r.getString(3)), money(r.getLong(4)), money(r.getLong(4)-r.getLong(5))), uid);
+        return db.query(FIND_SHARED_BILL_BY_USER_ID2,
+                (r,i)->MoneyPlanMessages.TONG_UNG.formatted((r.getObject(6)==null?"":MoneyPlanMessages.HISTORY_TEXT), r.getLong(1),
+                DAY.format(r.getObject(2,LocalDate.class)), crypto.decryptText(r.getString(3)), money(r.getLong(4)),
+                money(r.getLong(4)-r.getLong(5))), uid);
     }
 
     @Override

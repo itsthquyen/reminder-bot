@@ -27,7 +27,8 @@ public class GroupContextServiceImpl implements GroupContextService {
     @Override
     @Transactional(readOnly = true)
     public Optional<FeatureContext> current(long workspaceId) {
-        return talks.findById(workspaceId).filter(t -> t.getExpiresAt() > time.now().getEpochSecond()).map(t -> new FeatureContext(t.getKind(), t.getStep(), t.getTalkValue()));
+        return talks.findById(workspaceId).filter(t -> t.getExpiresAt() > time.now().getEpochSecond())
+                .map(t -> new FeatureContext(t.getKind(), t.getStep(), t.getTalkValue()));
     }
 
     @Override

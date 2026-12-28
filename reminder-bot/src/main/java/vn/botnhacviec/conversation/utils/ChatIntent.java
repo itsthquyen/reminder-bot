@@ -47,7 +47,9 @@ public enum ChatIntent {
         if (ChatIntentPatterns.XEM_LIET_KE_DS.matcher(turn.f).matches()) return Decision.of(NOTES);
         if (NoteLanguage.recall(turn.text)) return Decision.of(ASK);
         if (ChatIntentPatterns.XEM_DS_DANH_SACH.matcher(turn.f).matches()) return Decision.of(SCHEDULE);
-        if (turn.f.startsWith(ConversationWords.NHAC_LAI_) && (ChatIntentPatterns.FIELD_START.matcher(turn.f.substring("nhac lai ".length())).find() || turn.f.startsWith(ConversationWords.NHAC_LAI_CHO_))
+        if (turn.f.startsWith(ConversationWords.NHAC_LAI_)
+                && (ChatIntentPatterns.FIELD_START.matcher(turn.f.substring("nhac lai ".length())).find()
+                || turn.f.startsWith(ConversationWords.NHAC_LAI_CHO_))
                 && !ChatIntentPatterns.MAI_HOM_NAY_NGAY.matcher(turn.f).matches()) return Decision.of(ASK);
         return Decision.next();
     }
@@ -85,7 +87,8 @@ public enum ChatIntent {
         if (!story && ChatIntentPatterns.MINH_TOI_TUI_EM_3.matcher(turn.f).matches()
                 || ChatIntentPatterns.TEN_NHA_CONG_TY.matcher(turn.f).matches()
                 || ChatIntentPatterns.DETECT_PATTERN_1_40_CO_SDT.matcher(turn.f).matches()) return Decision.of(SAVE);
-        if (!story && ChatIntentPatterns.PLACE.matcher(turn.f).find() && !ChatIntentPatterns.MAI_HOM_NAY_NGAY_2.matcher(turn.f).matches()) return Decision.of(SAVE);
+        if (!story && ChatIntentPatterns.PLACE.matcher(turn.f).find()
+                && !ChatIntentPatterns.MAI_HOM_NAY_NGAY_2.matcher(turn.f).matches()) return Decision.of(SAVE);
         return Decision.next();
     }
 

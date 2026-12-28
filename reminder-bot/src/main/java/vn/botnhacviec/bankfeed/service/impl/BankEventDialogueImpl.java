@@ -45,7 +45,8 @@ public class BankEventDialogueImpl implements BankEventDialogue {
     private final DebtLedgerService debts;
     private final FeatureContextService contexts;
 
-    public BankEventDialogueImpl(BankFeedService feed, StatementImportService statements, LedgerEntryRepository entries, DebtLedgerService debts, FeatureContextService contexts) {
+    public BankEventDialogueImpl(BankFeedService feed, StatementImportService statements, LedgerEntryRepository entries,
+            DebtLedgerService debts, FeatureContextService contexts) {
         this.feed = feed;
         this.statements = statements;
         this.entries = entries;
@@ -72,7 +73,9 @@ public class BankEventDialogueImpl implements BankEventDialogue {
     private FeatureResult pending(FeatureMessage message) {
         var waiting = feed.pending(message.userId());
         if (!waiting.isEmpty()) open(message, BankFeedConstants.EVENT_STEP, waiting.getFirst());
-        return FeatureResult.of(BankFeedCodes.BANK_EVENT_PENDING).say(waiting.isEmpty() ? BankFeedMessages.PENDING_NONE : BankFeedMessages.PENDING.formatted(waiting.size(), BankFeedView.lines(waiting)));
+        return FeatureResult.of(BankFeedCodes.BANK_EVENT_PENDING)
+                .say(waiting.isEmpty() ? BankFeedMessages.PENDING_NONE
+                : BankFeedMessages.PENDING.formatted(waiting.size(), BankFeedView.lines(waiting)));
     }
 
     // ------------------------------------------------------------------ ghi, bỏ qua, hỏi
@@ -82,11 +85,13 @@ public class BankEventDialogueImpl implements BankEventDialogue {
         String label = BankFeedView.label(event);
         feed.accept(message.userId(), event, event.getAmount(), label, category);
         open(message, BankFeedConstants.WROTE_STEP, event);
-        return FeatureResult.of(BankFeedCodes.BANK_EVENT_ACCEPT).with(ResultFields.CATEGORY, category).with(ResultFields.AMOUNT, event.getAmount()).say(accepted(event, event.getAmount(), label, category));
+        return FeatureResult.of(BankFeedCodes.BANK_EVENT_ACCEPT).with(ResultFields.CATEGORY, category)
+                .with(ResultFields.AMOUNT, event.getAmount()).say(accepted(event, event.getAmount(), label, category));
     }
 
     private static String accepted(BankFeedEvent event, long amount, String label, String category) {
-        return BankFeedMessages.ACCEPTED.formatted(event.isOutgoing() ? BankFeedMessages.OUT : BankFeedMessages.INCOME, money(amount), label, category == null ? "" : BankFeedMessages.IN_CATEGORY.formatted(category));
+        return BankFeedMessages.ACCEPTED.formatted(event.isOutgoing() ? BankFeedMessages.OUT
+                : BankFeedMessages.INCOME, money(amount), label, category == null ? "" : BankFeedMessages.IN_CATEGORY.formatted(category));
     }
 
     @Override
@@ -104,8 +109,11 @@ public class BankEventDialogueImpl implements BankEventDialogue {
         String said = message.folded();
         if (SKIP.matcher(said).matches()) return Optional.of(skip(message, event));
         if (SKIP_DUPLICATE.matcher(said).matches()) return Optional.of(skip(message, event).with(ResultFields.REASON, "duplicate"));
-        if (EXPLAIN.matcher(said).matches()) return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_EXPLAIN).say(BankFeedMessages.EXPLAIN.formatted(feed.connection(event).getBank(), BankFeedView.day(event), event.isOutgoing() ? BankFeedMessages.OUT : BankFeedMessages.INCOME, money(event.getAmount()), event.getContent())));
-        if (NOT_ME.matcher(said).matches()) return Optional.of(FeatureResult.of(BankFeedCodes.BANK_HELP).with(ResultFields.TOPIC, "unknown_transaction").say(BankFeedMessages.HELP_UNKNOWN));
+        if (EXPLAIN.matcher(said).matches()) return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_EXPLAIN)
+                .say(BankFeedMessages.EXPLAIN.formatted(feed.connection(event).getBank(), BankFeedView.day(event), event.isOutgoing()
+                ? BankFeedMessages.OUT : BankFeedMessages.INCOME, money(event.getAmount()), event.getContent())));
+        if (NOT_ME.matcher(said).matches()) return Optional.of(FeatureResult.of(BankFeedCodes.BANK_HELP)
+                .with(ResultFields.TOPIC, "unknown_transaction").say(BankFeedMessages.HELP_UNKNOWN));
         if (LATER.matcher(said).matches()) {
             contexts.close(message.accountId());
             return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_LATER).say(BankFeedMessages.LATER));
@@ -124,7 +132,8 @@ public class BankEventDialogueImpl implements BankEventDialogue {
             String who = message.original(bought, 1);
             owe(message, who, event.getAmount(), true);
             close(message, event);
-            return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_AS_DEBT).with(ResultFields.PERSON, who).with(ResultFields.AMOUNT, event.getAmount()).say(BankFeedMessages.AS_DEBT.formatted(who, money(event.getAmount()))));
+            return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_AS_DEBT).with(ResultFields.PERSON, who)
+                    .with(ResultFields.AMOUNT, event.getAmount()).say(BankFeedMessages.AS_DEBT.formatted(who, money(event.getAmount()))));
         }
         Matcher split = SPLIT.matcher(said);
         if (split.matches() && event.isOutgoing()) {
@@ -133,16 +142,19 @@ public class BankEventDialogueImpl implements BankEventDialogue {
             feed.accept(message.userId(), event, mine, BankFeedView.label(event), feed.category(message.userId(), event));
             owe(message, who, event.getAmount() - mine, true);
             open(message, BankFeedConstants.WROTE_STEP, event);
-            return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_SPLIT).with(ResultFields.PERSON, who).say(BankFeedMessages.SPLIT.formatted(money(mine), who, money(event.getAmount() - mine))));
+            return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_SPLIT).with(ResultFields.PERSON, who)
+                    .say(BankFeedMessages.SPLIT.formatted(money(mine), who, money(event.getAmount() - mine))));
         }
         Matcher of = DEBT_OF.matcher(said);
         if (of.matches() && PersonNames.person(message.original(of, 1))) return Optional.of(pay(message, event, message.original(of, 1)));
-        if (DEBT_BACK.matcher(said).matches()) return Optional.of(event.isOutgoing() ? FeatureResult.ask(BankFeedMessages.DEBT_WHO) : pay(message, event, BankFeedView.sender(event)));
+        if (DEBT_BACK.matcher(said).matches()) return Optional.of(event.isOutgoing() ? FeatureResult.ask(BankFeedMessages.DEBT_WHO)
+                : pay(message, event, BankFeedView.sender(event)));
         if (!SENT_BY_MISTAKE.matcher(said).matches() || event.isOutgoing()) return Optional.empty();
         String who = BankFeedView.sender(event);
         owe(message, who, event.getAmount(), false);
         close(message, event);
-        return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_AS_OWE).with(ResultFields.PERSON, who).with(ResultFields.AMOUNT, event.getAmount()).say(BankFeedMessages.AS_OWE.formatted(who, money(event.getAmount()))));
+        return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_AS_OWE).with(ResultFields.PERSON, who)
+                .with(ResultFields.AMOUNT, event.getAmount()).say(BankFeedMessages.AS_OWE.formatted(who, money(event.getAmount()))));
     }
 
     private Optional<DebtView> debt(FeatureMessage message, String person, boolean receivable) {
@@ -179,13 +191,17 @@ public class BankEventDialogueImpl implements BankEventDialogue {
         if (rule.matches()) return group(rule.group(2)).map(g -> {
             String merchant = message.original(rule, 1);
             statements.remember(message.userId(), merchant, g);
-            return FeatureResult.of(BankFeedCodes.BANK_RULE).with(ResultFields.MERCHANT, merchant).with(ResultFields.CATEGORY, message.original(rule, 2)).say(BankFeedMessages.RULE.formatted(merchant, g));
+            return FeatureResult.of(BankFeedCodes.BANK_RULE).with(ResultFields.MERCHANT, merchant)
+                    .with(ResultFields.CATEGORY, message.original(rule, 2)).say(BankFeedMessages.RULE.formatted(merchant, g));
         });
-        if (ACCEPT.matcher(said).matches()) return Optional.of(accept(message, event, feed.category(message.userId(), event)).with(ResultFields.CATEGORY, null));
+        if (ACCEPT.matcher(said).matches()) return Optional.of(accept(message, event, feed.category(message.userId(), event))
+                .with(ResultFields.CATEGORY, null));
         // “Ăn trưa 50k” là khoản khác, không phải tên nhóm
         if (message.question() || MoneyWordsReader.first(message.text()).isPresent() || said.split(" ").length > 5) return Optional.empty();
         Matcher into = ACCEPT_INTO.matcher(said);
-        boolean sure = into.matches() && (into.start(1) > 0 || StatementPatterns.BILL_WORDS.matcher(said).matches() || group(said).filter(g -> ChatLanguage.fold(g).contains(said) || said.contains(ChatLanguage.fold(g))).isPresent() || ExpenseCategory.known(sentence(message.text())));
+        boolean sure = into.matches() && (into.start(1) > 0 || StatementPatterns.BILL_WORDS.matcher(said).matches()
+                || group(said).filter(g -> ChatLanguage.fold(g).contains(said) || said.contains(ChatLanguage.fold(g))).isPresent()
+                || ExpenseCategory.known(sentence(message.text())));
         return sure ? group(into.group(1)).map(g -> accept(message, event, g).with(ResultFields.CATEGORY, message.original(into, 1))) : Optional.empty();
     }
 
@@ -203,21 +219,27 @@ public class BankEventDialogueImpl implements BankEventDialogue {
             return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_AS_REFUND).say(BankFeedMessages.REFUND.formatted(money(event.getAmount()))));
         }
         if (KEEP_FOR.matcher(said).matches()) return Optional.of(FeatureResult.ask(BankFeedMessages.WHOSE.formatted(BankFeedView.sender(event))));
-        if (STILL_OWES.matcher(said).matches()) return Optional.of(FeatureResult.of(BankFeedCodes.DEBT_QUERY).with(ResultFields.PERSON, BankFeedView.sender(event)).run(BankFeedMessages.DEBT_QUERY.formatted(BankFeedView.sender(event))));
+        if (STILL_OWES.matcher(said).matches()) return Optional.of(FeatureResult.of(BankFeedCodes.DEBT_QUERY)
+                .with(ResultFields.PERSON, BankFeedView.sender(event))
+                .run(BankFeedMessages.DEBT_QUERY.formatted(BankFeedView.sender(event))));
         if (ACCEPT.matcher(said).matches()) return Optional.of(accept(message, event, null).with(ResultFields.INCOME, true));
         Matcher income = INCOME.matcher(said);
         if (!income.matches() || MoneyWordsReader.first(message.text()).isPresent()) return Optional.empty();
         String source = message.original(income, 1);
         feed.accept(message.userId(), event, event.getAmount(), message.text(), null);
         open(message, BankFeedConstants.WROTE_STEP, event);
-        return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_ACCEPT).with(ResultFields.INCOME, true).with(ResultFields.SOURCE, source).with(ResultFields.AMOUNT, event.getAmount()).say(accepted(event, event.getAmount(), message.text(), null)));
+        return Optional.of(FeatureResult.of(BankFeedCodes.BANK_EVENT_ACCEPT).with(ResultFields.INCOME, true)
+                .with(ResultFields.SOURCE, source).with(ResultFields.AMOUNT, event.getAmount())
+                .say(accepted(event, event.getAmount(), message.text(), null)));
     }
 
     // ------------------------------------------------------------------ vừa ghi xong
 
     private Optional<FeatureResult> written(FeatureMessage message, BankFeedEvent event) {
         String said = message.folded();
-        if (STILL_OWES.matcher(said).matches() && !event.isOutgoing()) return Optional.of(FeatureResult.of(BankFeedCodes.DEBT_QUERY).with(ResultFields.PERSON, BankFeedView.sender(event)).run(BankFeedMessages.DEBT_QUERY.formatted(BankFeedView.sender(event))));
+        if (STILL_OWES.matcher(said).matches() && !event.isOutgoing()) return Optional.of(FeatureResult.of(BankFeedCodes.DEBT_QUERY)
+                .with(ResultFields.PERSON, BankFeedView.sender(event))
+                .run(BankFeedMessages.DEBT_QUERY.formatted(BankFeedView.sender(event))));
         if (event.getEntryId() == null) return Optional.empty();
         if (DELETE.matcher(said).matches()) {
             entries.delete(message.userId(), List.of(event.getEntryId()));
@@ -233,7 +255,8 @@ public class BankEventDialogueImpl implements BankEventDialogue {
         int at = change.group(1) != null ? 1 : 2;
         return group(change.group(at)).map(g -> {
             entries.changeCategory(message.userId(), List.of(event.getEntryId()), g);
-            return FeatureResult.of(BankFeedCodes.EXPENSE_CATEGORY).with(ResultFields.CATEGORY, message.original(change, at)).say(BankFeedMessages.CATEGORY_CHANGED.formatted(g));
+            return FeatureResult.of(BankFeedCodes.EXPENSE_CATEGORY).with(ResultFields.CATEGORY, message.original(change, at))
+                    .say(BankFeedMessages.CATEGORY_CHANGED.formatted(g));
         });
     }
 }

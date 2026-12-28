@@ -57,7 +57,8 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
             var title = known(message, message.original(remove, remove.group(1) != null ? 1 : 2));
             if (title.isPresent()) return Optional.of(removed(message, title.get(), TimetableMessages.REMOVED, TimetableCodes.SLOT_REMOVE));
         }
-        return context == null || context.value().isEmpty() || timetable.named(message.userId(), context.value()).isEmpty() ? Optional.empty() : edit(message, context.value());
+        return context == null || context.value().isEmpty() || timetable.named(message.userId(), context.value()).isEmpty()
+                ? Optional.empty() : edit(message, context.value());
     }
 
     private Optional<String> known(FeatureMessage message, String mention) {
@@ -68,10 +69,12 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
 
     private Optional<FeatureResult> edit(FeatureMessage message, String title) {
         String said = message.folded();
-        if (SAVE.matcher(said).matches()) return Optional.of(FeatureResult.of(TimetableCodes.SLOT_SAVE).with(ResultFields.SUBJECT, title).say(TimetableMessages.SAVED));
+        if (SAVE.matcher(said).matches()) return Optional.of(FeatureResult.of(TimetableCodes.SLOT_SAVE).with(ResultFields.SUBJECT, title)
+                .say(TimetableMessages.SAVED));
         if (NOT_SURE.matcher(said).matches()) return Optional.of(removed(message, title, TimetableMessages.DROPPED, TimetableCodes.NONE));
         if (ENDS_ABOUT.matcher(said).matches()) return Optional.of(FeatureResult.ask(TimetableMessages.ASK_UNTIL).with(ResultFields.SUBJECT, title));
-        if (ONLINE.matcher(said).matches()) return Optional.of(set(message, title, s -> s.setPlace(TimetableMessages.ONLINE)).with(ResultFields.PLACE, "online"));
+        if (ONLINE.matcher(said).matches()) return Optional.of(set(message, title, s -> s.setPlace(TimetableMessages.ONLINE))
+                .with(ResultFields.PLACE, "online"));
         if (EVERY_TWO_WEEKS.matcher(said).matches()) return Optional.of(set(message, title, s -> s.setEveryWeeks(2)).with(ResultFields.EVERY, "2w"));
         Matcher before = BEFORE.matcher(said);
         if (before.matches()) {
@@ -79,7 +82,8 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
             return Optional.of(set(message, title, s -> s.setBeforeMinutes(minutes)).with(ResultFields.BEFORE, minutes));
         }
         Matcher until = UNTIL.matcher(said);
-        if (until.matches()) return when.date(until.group(1), message.now()).map(day -> set(message, title, s -> s.setUntilOn(day)).with(ResultFields.UNTIL, day));
+        if (until.matches()) return when.date(until.group(1), message.now())
+                .map(day -> set(message, title, s -> s.setUntilOn(day)).with(ResultFields.UNTIL, day));
         Matcher parity = PARITY.matcher(said);
         if (parity.matches()) return Optional.of(parity(message, title, parity.group(1).equals(TimetableWords.CHAN)));
         Matcher teacher = TEACHER.matcher(said);
@@ -91,7 +95,9 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
         Matcher forGood = CHANGE_FOR_GOOD.matcher(message.folded());
         Matcher correct = CORRECT_TIME.matcher(message.folded());
         if (!forGood.matches() && !correct.matches() && !WhenPatterns.CLOCK.matcher(message.folded()).matches()) return Optional.empty();
-        return when.time(message.text(), message.now()).map(at -> set(message, title, s -> s.setStartTime(at)).with(ResultFields.TIME, at).with(ResultFields.FROM, forGood.matches() ? "next" : null));
+        return when.time(message.text(), message.now())
+                .map(at -> set(message, title, s -> s.setStartTime(at)).with(ResultFields.TIME, at)
+                .with(ResultFields.FROM, forGood.matches() ? "next" : null));
     }
 
     private Optional<FeatureResult> place(FeatureMessage message, String title) {
@@ -115,7 +121,8 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
     private FeatureResult set(FeatureMessage message, String title, Consumer<TimetableSlot> change) {
         timetable.change(message.userId(), title, change);
         contexts.open(message.accountId(), FeatureKind.TIMETABLE, "", title);
-        return FeatureResult.of(TimetableCodes.SLOT_SET).with(ResultFields.SUBJECT, title).say(TimetableMessages.CHANGED.formatted(TimetableView.lines(timetable.named(message.userId(), title))));
+        return FeatureResult.of(TimetableCodes.SLOT_SET).with(ResultFields.SUBJECT, title)
+                .say(TimetableMessages.CHANGED.formatted(TimetableView.lines(timetable.named(message.userId(), title))));
     }
 
     private FeatureResult removed(FeatureMessage message, String title, String text, String action) {
@@ -148,7 +155,8 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
         if (range.matches()) {
             var from = when.date(range.group(1), message.now());
             var to = when.date(range.group(2), message.now());
-            if (from.isPresent() && to.isPresent()) return Optional.of(skip(message, null, from.get(), to.get()).with(ResultFields.FROM, from.get()).with(ResultFields.TO, to.get()));
+            if (from.isPresent() && to.isPresent()) return Optional.of(skip(message, null, from.get(), to.get())
+                    .with(ResultFields.FROM, from.get()).with(ResultFields.TO, to.get()));
         }
         Matcher subject = OFF_SUBJECT.matcher(said);
         if (subject.matches()) {
@@ -187,8 +195,10 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
     private FeatureResult skip(FeatureMessage message, String title, LocalDate from, LocalDate to) {
         timetable.skip(message.userId(), title, from, to);
         contexts.open(message.accountId(), FeatureKind.TIMETABLE, TimetableConstants.SKIPPED_STEP, title == null ? "" : title);
-        String span = from.equals(to) ? VnFormat.dayName(from.getDayOfWeek()) + " " + TimetableView.DAY.format(from) : TimetableMessages.SKIPPED_RANGE.formatted(TimetableView.DAY.format(from), TimetableView.DAY.format(to));
-        return FeatureResult.of(TimetableCodes.SLOT_SKIP).with(ResultFields.SUBJECT, title).say(TimetableMessages.SKIPPED.formatted(span, title == null ? "" : TimetableMessages.OF_SUBJECT.formatted(title)));
+        String span = from.equals(to) ? VnFormat.dayName(from.getDayOfWeek()) + " " + TimetableView.DAY.format(from)
+                : TimetableMessages.SKIPPED_RANGE.formatted(TimetableView.DAY.format(from), TimetableView.DAY.format(to));
+        return FeatureResult.of(TimetableCodes.SLOT_SKIP).with(ResultFields.SUBJECT, title)
+                .say(TimetableMessages.SKIPPED.formatted(span, title == null ? "" : TimetableMessages.OF_SUBJECT.formatted(title)));
     }
 
     private Optional<FeatureResult> makeUp(FeatureMessage message) {
@@ -198,7 +208,8 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
             var title = known(message, when.withoutDate(when.withoutTime(rest)));
             var day = when.date(rest, message.now());
             var at = when.time(rest, message.now());
-            if (title.isPresent() && day.isPresent() && at.isPresent()) return Optional.of(once(message, title.get(), day.get(), at.get()).with(ResultFields.DATE, day.get()));
+            if (title.isPresent() && day.isPresent() && at.isPresent()) return Optional.of(once(message, title.get(), day.get(), at.get())
+                    .with(ResultFields.DATE, day.get()));
         }
         Matcher move = MOVE_ONCE.matcher(message.folded());
         if (!move.matches()) return Optional.empty();
@@ -206,14 +217,16 @@ public class TimetableEditDialogueImpl implements TimetableEditDialogue {
         var at = when.time(message.original(move, 3), message.now());
         if (title.isEmpty() || at.isEmpty()) return Optional.empty();
         LocalDate day = when.date(message.original(move, 1), message.now())
-                .orElseGet(() -> timetable.next(message.userId(), title.get(), message.today(), message.now().toLocalTime()).map(c -> c.day()).orElse(message.today()));
+                .orElseGet(() -> timetable.next(message.userId(), title.get(), message.today(), message.now().toLocalTime())
+                        .map(c -> c.day()).orElse(message.today()));
         return Optional.of(once(message, title.get(), day, at.get()));
     }
 
     private FeatureResult once(FeatureMessage message, String title, LocalDate day, LocalTime at) {
         timetable.once(message.userId(), title, day, at);
         contexts.open(message.accountId(), FeatureKind.TIMETABLE, "", title);
-        int before = timetable.named(message.userId(), title).stream().mapToInt(TimetableSlot::getBeforeMinutes).findFirst().orElse(TimetableConstants.BEFORE_MINUTES);
+        int before = timetable.named(message.userId(), title).stream().mapToInt(TimetableSlot::getBeforeMinutes).findFirst()
+                .orElse(TimetableConstants.BEFORE_MINUTES);
         return FeatureResult.of(TimetableCodes.SLOT_ONCE).with(ResultFields.SUBJECT, title).with(ResultFields.TIME, at)
                 .say(TimetableMessages.ONCE.formatted(title, VnFormat.when(day.atTime(at), message.today()), VnFormat.duration(before)));
     }

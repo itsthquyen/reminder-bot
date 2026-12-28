@@ -43,7 +43,8 @@ public class HouseholdServiceImpl implements HouseholdService {
     private final TimeProvider time;
     private final SecureRandom random = new SecureRandom();
 
-    public HouseholdServiceImpl(HouseholdRepository households, HouseholdMemberRepository members, HouseholdInviteRepository invites, HouseholdEntryRepository entries, TimeProvider time) {
+    public HouseholdServiceImpl(HouseholdRepository households, HouseholdMemberRepository members, HouseholdInviteRepository invites,
+            HouseholdEntryRepository entries, TimeProvider time) {
         this.households = households;
         this.members = members;
         this.invites = invites;
@@ -74,7 +75,8 @@ public class HouseholdServiceImpl implements HouseholdService {
     @Transactional(readOnly = true)
     public Optional<HouseholdBook> named(long userId, String name) {
         String wanted = ChatLanguage.fold(name);
-        return members.findByUserIdOrderByUsedAtDescIdDesc(userId).stream().map(this::book).filter(b -> ChatLanguage.fold(b.wallet().getName()).equals(wanted)).findFirst();
+        return members.findByUserIdOrderByUsedAtDescIdDesc(userId).stream().map(this::book)
+                .filter(b -> ChatLanguage.fold(b.wallet().getName()).equals(wanted)).findFirst();
     }
 
     @Override
@@ -93,7 +95,8 @@ public class HouseholdServiceImpl implements HouseholdService {
     @Override
     public HouseholdBook create(long userId, String person, String name) {
         long now = time.now().toEpochMilli();
-        var wallet = households.save(new Household(name.length() > HouseholdConstants.MAX_NAME ? name.substring(0, HouseholdConstants.MAX_NAME) : name, userId, now));
+        var wallet = households.save(new Household(name.length() > HouseholdConstants.MAX_NAME
+                ? name.substring(0, HouseholdConstants.MAX_NAME) : name, userId, now));
         return book(members.save(new HouseholdMember(wallet.getId(), userId, person, HouseholdRole.OWNER, now)));
     }
 
@@ -109,7 +112,8 @@ public class HouseholdServiceImpl implements HouseholdService {
     public String invite(HouseholdBook book, HouseholdRole role) {
         require(book);
         String letters = HouseholdConstants.CODE_LETTERS;
-        String code = random.ints(HouseholdConstants.CODE_LENGTH, 0, letters.length()).mapToObj(i -> String.valueOf(letters.charAt(i))).collect(Collectors.joining());
+        String code = random.ints(HouseholdConstants.CODE_LENGTH, 0, letters.length()).mapToObj(i -> String.valueOf(letters.charAt(i)))
+                .collect(Collectors.joining());
         invites.save(new HouseholdInvite(book.wallet().getId(), hash(code), role, time.now().plus(HouseholdConstants.INVITE_FOR).getEpochSecond()));
         return code;
     }
@@ -143,7 +147,8 @@ public class HouseholdServiceImpl implements HouseholdService {
         require(book);
         if (!book.writable()) throw new IllegalStateException("read only");
         changeMember(book, book.me(), m -> m.setUsedAt(time.now().toEpochMilli()));
-        return entries.save(new HouseholdEntry(book.wallet().getId(), kind, amount, label, category, day, book.me().getUserId(), book.me().getName(), payer == null ? book.me().getName() : payer));
+        return entries.save(new HouseholdEntry(book.wallet().getId(), kind, amount, label, category, day, book.me().getUserId(), book.me()
+                .getName(), payer == null ? book.me().getName() : payer));
     }
 
     private void requireEntry(HouseholdBook book, HouseholdEntry entry) {

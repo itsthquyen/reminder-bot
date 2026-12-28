@@ -47,7 +47,9 @@ public final class FollowUpText {
     /** Các từ còn lại sau khi bỏ từ đệm, giữ nguyên thứ tự. */
     public static List<String> left(String text, Words fill, boolean plain) {
         var out = new ArrayList<String>();
-        for (String w : FollowUpTextPatterns.LEFT_PATTERN.split(FollowUpTextPatterns.LUC_NAY_HOI.matcher(FollowUpTextPatterns.VUA_ROI.matcher(TextNormalizer.lower(text)).replaceAll(FollowUpTextMessages.VUA)).replaceAll(" "))) {
+        for (String w : FollowUpTextPatterns.LEFT_PATTERN.split(
+                FollowUpTextPatterns.LUC_NAY_HOI.matcher(FollowUpTextPatterns.VUA_ROI.matcher(TextNormalizer.lower(text))
+                .replaceAll(FollowUpTextMessages.VUA)).replaceAll(" "))) {
             if (w.isEmpty() || fill.has(w, plain)) continue;
             out.add(w);
         }
@@ -82,7 +84,9 @@ public final class FollowUpText {
         String unit = TextNormalizer.fold(TextNormalizer.lower(m.group(2))), count = TextNormalizer.fold(TextNormalizer.lower(m.group(1)));
         double k = count.equals(ConversationWords.NUA) ? .5 : count.equals(ConversationWords.MOT) ? 1 : Integer.parseInt(count);
         if (m.group(3) != null) k += .5;
-        return new Span(Math.round(k * (unit.startsWith("p") ? 1 : unit.startsWith(ConversationWords.NGAY) ? TimeUnits.MINUTES_PER_DAY : unit.startsWith(ConversationWords.TUAN) ? TimeUnits.MINUTES_PER_WEEK : 60)), rest, unit.equals(ConversationWords.GIO) && !count.equals(ConversationWords.NUA));
+        return new Span(Math.round(k * (unit.startsWith("p") ? 1 : unit.startsWith(ConversationWords.NGAY) ? TimeUnits.MINUTES_PER_DAY
+                : unit.startsWith(ConversationWords.TUAN) ? TimeUnits.MINUTES_PER_WEEK : 60)), rest, unit.equals(ConversationWords.GIO)
+                && !count.equals(ConversationWords.NUA));
     }
 
     public static boolean marked(String raw) {
@@ -95,7 +99,8 @@ public final class FollowUpText {
         if (FollowUpTextPatterns.NGAY_THUONG_LAM_VIEC.matcher(f).matches()) out.addAll(EnumSet.range(DayOfWeek.MONDAY, DayOfWeek.FRIDAY));
         var range = FollowUpTextPatterns.THU_HAI_BA_TU.matcher(f);
         if (range.find()) {
-            int a = EverydayText.weekday(range.group(1)), b = FollowUpTextPatterns.CHU_NHAT_CN.matcher(range.group(2)).matches() ? 7 : EverydayText.weekday(range.group(2));
+            int a = EverydayText.weekday(range.group(1)), b = FollowUpTextPatterns.CHU_NHAT_CN.matcher(range.group(2)).matches() ? 7
+                    : EverydayText.weekday(range.group(2));
             for (int i = a; i <= b; i++) out.add(DayOfWeek.of(i));
         }
         var one = FollowUpTextPatterns.THU_HAI_BA_TU_2.matcher(f);

@@ -49,7 +49,8 @@ public class SpokenQuestionServiceImpl implements SpokenQuestionService {
         UserContext ctx = users.resolve(msg);
         ChatReply reply = new ChatReply(sender,adapter,msg.externalChatId(),ctx.account().getId());
         reply.send(ReplyBuilder.text(ConversationMessages.ANSWER_SPOKEN_TEXT.formatted(text)));
-        var typed = IncomingMessage.text(msg.channel(),msg.externalUserId(),msg.externalChatId(),true,msg.displayName(),text + "?").withSourceId(msg.messageId());
+        var typed = IncomingMessage.text(msg.channel(),msg.externalUserId(),msg.externalChatId(),true,msg.displayName(),text + "?")
+                .withSourceId(msg.messageId());
         var step = everyday.early(ctx,text + "?");
         if (step.reply() != null) reply.send(step.reply());
         else understanding.answer(ctx,typed,reply,outputs.open(reply),step.text() == null ? text + "?" : step.text());

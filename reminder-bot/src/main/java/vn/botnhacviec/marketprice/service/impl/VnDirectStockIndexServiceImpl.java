@@ -37,7 +37,8 @@ public class VnDirectStockIndexServiceImpl implements StockIndexService {
     private List<StockIndex> latest = List.of();
     private Instant until = Instant.EPOCH;
 
-    public VnDirectStockIndexServiceImpl(RestClient.Builder builder, TimeProvider time, @Value("${app.prices.stock-url:https://api-finfo.vndirect.com.vn/v4/vnmarket_prices}") String url) {
+    public VnDirectStockIndexServiceImpl(RestClient.Builder builder, TimeProvider time,
+            @Value("${app.prices.stock-url:https://api-finfo.vndirect.com.vn/v4/vnmarket_prices}") String url) {
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(PriceConstants.CONNECT_TIMEOUT).build());
         factory.setReadTimeout(PriceConstants.READ_TIMEOUT);
         this.http = builder.clone().requestFactory(factory).build();
@@ -67,11 +68,13 @@ public class VnDirectStockIndexServiceImpl implements StockIndexService {
     public static List<StockIndex> parse(Map<String, Object> body) {
         if (body == null || !(body.get("data") instanceof List<?> rows)) return List.of();
         return Arrays.stream(StockIndexCode.values()).map(code -> rows.stream().filter(Map.class::isInstance).map(r -> (Map<?, ?>) r)
-                .filter(r -> code.name().equals(r.get("code"))).map(r -> read(code, r)).max(Comparator.comparing(StockIndex::day)).orElse(null)).filter(Objects::nonNull).toList();
+                .filter(r -> code.name().equals(r.get("code"))).map(r -> read(code, r)).max(Comparator.comparing(StockIndex::day))
+                        .orElse(null)).filter(Objects::nonNull).toList();
     }
 
     private static StockIndex read(StockIndexCode code, Map<?, ?> row) {
-        return new StockIndex(code.label(), LocalDate.parse(row.get("date").toString()), number(row.get("close")), number(row.get("change")), number(row.get("pctChange")), number(row.get("accumulatedVal")),
+        return new StockIndex(code.label(), LocalDate.parse(row.get("date").toString()), number(row.get("close")),
+                number(row.get("change")), number(row.get("pctChange")), number(row.get("accumulatedVal")),
                 number(row.get("advances")).intValue(), number(row.get("declines")).intValue());
     }
 

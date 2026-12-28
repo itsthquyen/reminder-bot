@@ -131,7 +131,8 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
             LocalDate day = now.toLocalDate().plusDays(i);
             for (var c : timetable.on(user.getId(), day)) {
                 Instant from = c.start().atZone(user.zone()).toInstant();
-                ics.event("tkb-" + c.slotId() + "-" + day + "@botnhacviec", feed.isShowTitles() ? c.title() : CalendarFeedMessages.BUSY, feed.isShowTitles() ? c.place() : null, from,
+                ics.event("tkb-" + c.slotId() + "-" + day + "@botnhacviec", feed.isShowTitles() ? c.title()
+                        : CalendarFeedMessages.BUSY, feed.isShowTitles() ? c.place() : null, from,
                         from.plus(Duration.ofMinutes(CalendarFeedConstants.EVENT_MINUTES)), time.now(), false);
             }
         }
@@ -146,7 +147,8 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
         for (int i = 0; i < CalendarFeedConstants.MAX_REPEATS && at.isBefore(last); i++) {
             Instant from = at.atZone(user.zone()).toInstant();
             ics.event("nhac-" + r.getId() + "-" + from.getEpochSecond() + "@botnhacviec", titles ? r.getContent() : CalendarFeedMessages.BUSY, null, from,
-                    from.plus(Duration.ofMinutes(r.getDurationMinutes()==null ? CalendarFeedConstants.EVENT_MINUTES : r.getDurationMinutes())), time.now(), false);
+                    from.plus(Duration.ofMinutes(r.getDurationMinutes()==null ? CalendarFeedConstants.EVENT_MINUTES
+                            : r.getDurationMinutes())), time.now(), false);
             if (rule == null) return;
             at = rule.afterOccurrence(at);
         }
@@ -176,7 +178,8 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
         var user = users.findById(Long.valueOf(parts[0]));
         if (user.isEmpty()) return Optional.empty();
         var ics = new IcsWriter(CalendarFeedMessages.CALENDAR_NAME);
-        for (String id : Arrays.asList(parts[2].split(","))) reminders.any(user.get().getId(), Long.parseLong(id)).ifPresent(r -> add(ics, r, user.get(), time.nowIn(user.get().zone()), true));
+        for (String id : Arrays.asList(parts[2].split(","))) reminders.any(user.get().getId(), Long.parseLong(id))
+                .ifPresent(r -> add(ics, r, user.get(), time.nowIn(user.get().zone()), true));
         return Optional.of(ics.finish());
     }
 }

@@ -68,7 +68,9 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
         String said = message.folded();
         var draft = Draft.decode(context.value());
         if (SECRET.matcher(said).matches()) return Optional.of(FeatureResult.ask(TransferQrMessages.NO_SECRET));
-        if (context.at(TransferQrConstants.REMOVE_STEP) || context.at(TransferQrConstants.REPLACE_STEP)) return confirm(message, draft, context.at(TransferQrConstants.REMOVE_STEP));
+        if (context.at(TransferQrConstants.REMOVE_STEP)
+                || context.at(TransferQrConstants.REPLACE_STEP)) return confirm(message, draft,
+                context.at(TransferQrConstants.REMOVE_STEP));
         var help = help(message, draft);
         if (help.isPresent()) return help;
         if (SWITCH.matcher(said).matches() && codes.profile(message.userId()).isPresent()) return replace(message);
@@ -83,10 +85,12 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
 
     private Optional<FeatureResult> help(FeatureMessage message, Draft draft) {
         String said = message.folded();
-        String topic = ASK_PRIVACY.matcher(said).matches() ? "privacy" : ASK_TRANSFER.matcher(said).matches() ? "no_transfer" : ASK_MULTIPLE.matcher(said).matches() ? "multiple" : null;
+        String topic = ASK_PRIVACY.matcher(said).matches() ? "privacy" : ASK_TRANSFER.matcher(said).matches() ? "no_transfer"
+                : ASK_MULTIPLE.matcher(said).matches() ? "multiple" : null;
         if (topic == null) return Optional.empty();
         open(message, TransferQrConstants.PROFILE_STEP, draft);
-        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_HELP).with(ResultFields.TOPIC, topic).say(topic.equals(TransferQrWords.PRIVACY) ? TransferQrMessages.HELP_PRIVACY
+        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_HELP).with(ResultFields.TOPIC, topic)
+                .say(topic.equals(TransferQrWords.PRIVACY) ? TransferQrMessages.HELP_PRIVACY
                 : topic.equals(TransferQrWords.MULTIPLE) ? TransferQrMessages.HELP_MULTIPLE : TransferQrMessages.HELP_NO_TRANSFER));
     }
 
@@ -100,12 +104,14 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
         boolean hasHolder = holder.find();
         if (bank.isEmpty() && !hasAccount && !hasHolder) return Optional.empty();
         // Chỉ nhắc tới ngân hàng trong một câu khác thì không phải trả lời
-        if (!hasAccount && bank.isPresent() && !PROFILE_ONLY.matcher(message.folded()).matches() && !WRONG.matcher(message.folded()).matches()) return Optional.empty();
+        if (!hasAccount && bank.isPresent() && !PROFILE_ONLY.matcher(message.folded()).matches()
+                && !WRONG.matcher(message.folded()).matches()) return Optional.empty();
         var draft = new Draft(bank.orElse(old.bank()), hasAccount ? account.group(1) : old.account(), hasHolder ? message.original(holder, 1) : old.holder());
         open(message, TransferQrConstants.PROFILE_STEP, draft);
         if (draft.account().isEmpty()) return Optional.of(FeatureResult.ask(TransferQrMessages.ASK_ACCOUNT.formatted(draft.label())));
         if (draft.bank().isEmpty()) return Optional.of(FeatureResult.ask(TransferQrMessages.ASK_BANK.formatted(draft.account())));
-        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_PROFILE_DRAFT).with(ResultFields.BANK, draft.label()).with(ResultFields.ACCOUNT, draft.account())
+        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_PROFILE_DRAFT).with(ResultFields.BANK, draft.label())
+                .with(ResultFields.ACCOUNT, draft.account())
                 .say(TransferQrMessages.CONFIRM.formatted(draft.label(), draft.account(), name(draft.holder()))));
     }
 
@@ -116,7 +122,8 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
     private FeatureResult save(FeatureMessage message, Draft draft) {
         codes.saveProfile(message.userId(), Bank.valueOf(draft.bank()), draft.account(), draft.holder().isEmpty() ? null : draft.holder());
         open(message, TransferQrConstants.PROFILE_STEP, new Draft("", "", ""));
-        return FeatureResult.of(TransferQrCodes.BANK_PROFILE_SAVE).with(ResultFields.BANK, draft.label()).say(TransferQrMessages.SAVED.formatted(draft.label(), draft.account()));
+        return FeatureResult.of(TransferQrCodes.BANK_PROFILE_SAVE).with(ResultFields.BANK, draft.label())
+                .say(TransferQrMessages.SAVED.formatted(draft.label(), draft.account()));
     }
 
     private Optional<FeatureResult> replace(FeatureMessage message) {
@@ -147,7 +154,9 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
     private FeatureResult show(FeatureMessage message) {
         var profile = codes.profile(message.userId());
         open(message, TransferQrConstants.PROFILE_STEP, new Draft("", "", ""));
-        return FeatureResult.of(TransferQrCodes.BANK_PROFILE_SHOW).say(profile.map(p -> TransferQrMessages.SHOW.formatted(label(p), p.getAccount(), name(p.getHolder()))).orElse(TransferQrMessages.SHOW_NONE));
+        return FeatureResult.of(TransferQrCodes.BANK_PROFILE_SHOW)
+                .say(profile.map(p -> TransferQrMessages.SHOW.formatted(label(p), p.getAccount(), name(p.getHolder())))
+                .orElse(TransferQrMessages.SHOW_NONE));
     }
 
     private FeatureResult remove(FeatureMessage message) {

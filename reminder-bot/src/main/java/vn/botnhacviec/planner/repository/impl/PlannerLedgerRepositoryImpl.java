@@ -119,7 +119,8 @@ public class PlannerLedgerRepositoryImpl implements PlannerLedgerRepository {
                 (r,i)->Map.entry(r.getLong(1),crypto.decryptText(r.getString(2))),uid);
         List<String> out=new ArrayList<>();
         for(var trip:trips) if(trip.getValue().equalsIgnoreCase(name)) {
-            out.addAll(db.query("select id,spent_on,label_enc,amount,refund_of from spending_entry where user_id=? and trip_id=? and not is_income order by spent_on",
+            out.addAll(db.query("select id,spent_on,label_enc,amount,refund_of from spending_entry where user_id=? and trip_id=? and not "
+                    + "is_income order by spent_on",
                     (r,i)->r.getLong(1)+" | "+r.getDate(2)+" | "+crypto.decryptText(r.getString(3))+" | "
                             +(r.getObject(5)==null?1:-1)*r.getLong(4),uid,trip.getKey()));
         }

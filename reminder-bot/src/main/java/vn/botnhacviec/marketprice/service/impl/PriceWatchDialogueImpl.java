@@ -88,7 +88,8 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
     private FeatureResult watch(FeatureMessage message, PriceItem item, Consumer<PriceWatch> change, String text) {
         var saved = watches.change(message.userId(), item, change);
         open(message, item);
-        return FeatureResult.of(PriceCodes.PRICE_WATCH_ADD).with(ResultFields.KIND, item.kind().code()).with(ResultFields.CODE, item.name()).say(saved.isEmpty() ? PriceMessages.LIMIT.formatted(PriceConstants.MAX_WATCHES) : text);
+        return FeatureResult.of(PriceCodes.PRICE_WATCH_ADD).with(ResultFields.KIND, item.kind().code()).with(ResultFields.CODE, item.name())
+                .say(saved.isEmpty() ? PriceMessages.LIMIT.formatted(PriceConstants.MAX_WATCHES) : text);
     }
 
     private FeatureResult daily(FeatureMessage message, PriceItem item) {
@@ -100,7 +101,8 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
     private String describe(FeatureMessage message) {
         var s = watches.setting(message.userId());
         String names = watches.all(message.userId()).stream().filter(PriceWatch::isDaily).map(w -> w.getItem().label()).collect(Collectors.joining(", "));
-        return PriceMessages.WATCHING.formatted(VnFormat.time(s.getSendAt()), names, (s.isWeekdaysOnly() ? PriceMessages.WEEKDAYS : "") + (s.isBigOnly() ? PriceMessages.BIG_ONLY : ""));
+        return PriceMessages.WATCHING.formatted(VnFormat.time(s.getSendAt()), names, (s.isWeekdaysOnly() ? PriceMessages.WEEKDAYS : "")
+                + (s.isBigOnly() ? PriceMessages.BIG_ONLY : ""));
     }
 
     // ------------------------------------------------------------------ mức báo
@@ -110,9 +112,12 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
         Matcher above = ABOVE.matcher(message.folded());
         var price = MoneyWordsReader.first(message.text());
         if (price.isEmpty()) return Optional.empty();
-        if (below.matches() || above.matches()) return Optional.of(alert(message, fitting(item, price.getAsLong()), BigDecimal.valueOf(price.getAsLong()), below.matches()));
+        if (below.matches() || above.matches()) return Optional.of(alert(message, fitting(item, price.getAsLong()),
+                BigDecimal.valueOf(price.getAsLong()), below.matches()));
         var current = watches.all(message.userId()).stream().filter(w -> w.getItem() == item && (w.getAbove() != null || w.getBelow() != null)).findFirst();
-        return OTHER_LEVEL.matcher(message.folded()).matches() && current.isPresent() ? Optional.of(alert(message, item, BigDecimal.valueOf(price.getAsLong()), current.get().getBelow() != null)) : Optional.empty();
+        return OTHER_LEVEL.matcher(message.folded()).matches() && current.isPresent()
+                ? Optional.of(alert(message, item, BigDecimal.valueOf(price.getAsLong()), current.get().getBelow() != null))
+                : Optional.empty();
     }
 
     /** “dưới 150 triệu” chỉ có thể là vàng, “trên 27 nghìn” chỉ có thể là ngoại tệ, dù vừa nói về thứ khác. */
@@ -128,9 +133,11 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
             w.setLastSide(null);
         });
         open(message, item);
-        var result = FeatureResult.of(PriceCodes.PRICE_ALERT_SET).with(ResultFields.KIND, item.kind().code()).with(below ? "below" : "above", price.stripTrailingZeros().toPlainString());
+        var result = FeatureResult.of(PriceCodes.PRICE_ALERT_SET).with(ResultFields.KIND, item.kind().code())
+                .with(below ? "below" : "above", price.stripTrailingZeros().toPlainString());
         if (saved.isEmpty()) return result.say(PriceMessages.LIMIT.formatted(PriceConstants.MAX_WATCHES));
-        String text = (below ? PriceMessages.ALERT_BELOW : PriceMessages.ALERT_ABOVE).formatted(PriceView.capital(item.label()), PriceView.money(price), saved.get().isOnceOnly() ? PriceMessages.ONCE : "");
+        String text = (below ? PriceMessages.ALERT_BELOW : PriceMessages.ALERT_ABOVE)
+                .formatted(PriceView.capital(item.label()), PriceView.money(price), saved.get().isOnceOnly() ? PriceMessages.ONCE : "");
         return result.say(prices.supported(item.kind()) ? text : text + "\n" + missing(item));
     }
 
@@ -151,15 +158,20 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
         if (removed.isEmpty()) return Optional.empty();
         // “bỏ vàng ra” là bỏ mọi loại vàng
         boolean anyGold = ANY_GOLD.matcher(less.group(1)).matches();
-        watches.all(message.userId()).stream().filter(w -> anyGold ? w.getItem().kind() == PriceKind.GOLD : w.getItem() == removed.get()).forEach(watches::remove);
+        watches.all(message.userId()).stream().filter(w -> anyGold ? w.getItem().kind() == PriceKind.GOLD : w.getItem() == removed.get())
+                .forEach(watches::remove);
         open(message, item);
-        return Optional.of(FeatureResult.of(PriceCodes.PRICE_WATCH_REMOVE).with(ResultFields.KIND, removed.get().kind().code()).say(PriceMessages.WATCH_REMOVED.formatted(message.original(less, 1))));
+        return Optional.of(FeatureResult.of(PriceCodes.PRICE_WATCH_REMOVE).with(ResultFields.KIND, removed.get().kind().code())
+                .say(PriceMessages.WATCH_REMOVED.formatted(message.original(less, 1))));
     }
 
     private FeatureResult show(FeatureMessage message, PriceItem item) {
         open(message, item);
         var all = watches.all(message.userId());
-        return FeatureResult.of(PriceCodes.PRICE_WATCH_LIST).say(all.isEmpty() ? PriceMessages.WATCH_NONE : PriceMessages.WATCH_LIST.formatted(all.stream().map(w -> PriceMessages.WATCH_LINE.formatted(PriceView.capital(w.getItem().label()),
+        return FeatureResult.of(PriceCodes.PRICE_WATCH_LIST)
+                .say(all.isEmpty() ? PriceMessages.WATCH_NONE
+                : PriceMessages.WATCH_LIST.formatted(all.stream()
+                .map(w -> PriceMessages.WATCH_LINE.formatted(PriceView.capital(w.getItem().label()),
                 w.isDaily() ? PriceMessages.LINE_DAILY : "", w.getBelow() == null ? "" : PriceMessages.LINE_BELOW.formatted(PriceView.money(w.getBelow())),
                 w.getAbove() == null ? "" : PriceMessages.LINE_ABOVE.formatted(PriceView.money(w.getAbove())))).collect(Collectors.joining())));
     }

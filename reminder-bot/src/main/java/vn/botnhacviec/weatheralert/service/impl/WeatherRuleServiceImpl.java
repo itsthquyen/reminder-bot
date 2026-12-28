@@ -93,7 +93,8 @@ public class WeatherRuleServiceImpl implements WeatherRuleService {
             return false;
         }
         LocalDateTime due = today.atTime(rule.getCheckAt());
-        boolean wanted = rule.getOnDay() == null ? !rule.isWeekdaysOnly() || target.getDayOfWeek().getValue() <= DayOfWeek.FRIDAY.getValue() : rule.getOnDay().equals(target);
+        boolean wanted = rule.getOnDay() == null ? !rule.isWeekdaysOnly()
+                || target.getDayOfWeek().getValue() <= DayOfWeek.FRIDAY.getValue() : rule.getOnDay().equals(target);
         boolean already = rule.getLastCheckedOn() != null && !rule.getLastCheckedOn().isBefore(today);
         if (!wanted || already || now.isBefore(due) || now.isAfter(due.plusMinutes(WeatherAlertConstants.RETRY_MINUTES))) return false;
         var place = forecasts.placeOf(user.getId());
@@ -105,8 +106,12 @@ public class WeatherRuleServiceImpl implements WeatherRuleService {
     }
 
     private static SkyWindow window(WeatherRule rule, List<HourForecast> hours, LocalDate day, LocalDateTime now) {
-        int from = WeatherAlertConstants.AFTERNOON.equals(rule.getPart()) ? WeatherAlertConstants.AFTERNOON_FROM : WeatherAlertConstants.EVENING.equals(rule.getPart()) ? WeatherAlertConstants.EVENING_FROM : WeatherAlertConstants.DAY_FROM;
-        int until = WeatherAlertConstants.MORNING.equals(rule.getPart()) ? WeatherAlertConstants.MORNING_TO : WeatherAlertConstants.AFTERNOON.equals(rule.getPart()) ? WeatherAlertConstants.EVENING_FROM : WeatherAlertConstants.DAY_TO;
+        int from = WeatherAlertConstants.AFTERNOON.equals(rule.getPart()) ? WeatherAlertConstants.AFTERNOON_FROM
+                : WeatherAlertConstants.EVENING.equals(rule.getPart()) ? WeatherAlertConstants.EVENING_FROM
+                : WeatherAlertConstants.DAY_FROM;
+        int until = WeatherAlertConstants.MORNING.equals(rule.getPart()) ? WeatherAlertConstants.MORNING_TO
+                : WeatherAlertConstants.AFTERNOON.equals(rule.getPart()) ? WeatherAlertConstants.EVENING_FROM
+                : WeatherAlertConstants.DAY_TO;
         LocalDateTime start = day.atTime(from, 0);
         // Giờ đã qua trong ngày thì không tính
         return SkyWindow.of(hours, now.isAfter(start) ? now.withMinute(0).withSecond(0).withNano(0) : start, day.atTime(until, 0));

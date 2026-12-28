@@ -50,7 +50,8 @@ public class ExpenseBatchRepositoryImpl implements ExpenseBatchRepository {
     }
 
     @Override
-    public int insertSpendingEntry(Long uid, Long tripId, java.sql.Date spentOn, long amount, String labelEnc, boolean isIncome, Object categoryOverride, Long walletId) {
+    public int insertSpendingEntry(Long uid, Long tripId, java.sql.Date spentOn, long amount, String labelEnc, boolean isIncome,
+            Object categoryOverride, Long walletId) {
         return db.update(INSERT_SPENDING_ENTRY, uid, tripId, spentOn, amount, labelEnc, isIncome, categoryOverride, walletId);
     }
 

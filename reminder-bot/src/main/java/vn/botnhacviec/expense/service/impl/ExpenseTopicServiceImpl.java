@@ -52,7 +52,8 @@ public class ExpenseTopicServiceImpl implements ExpenseTopicService {
     public Decision<Optional<OutgoingMessage>> backToTopic(ExpenseSentence turn) {
         turn.state=memory.load(turn.uid,turn.account);
         String topic=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
-        if(turn.state.pending!=null && turn.state.pending.action().equals(ExpenseCodes.NO_SOURCE) && ExpenseConversationPatterns.XAC_NHAN_6.matcher(topic).matches()) {
+        if(turn.state.pending!=null && turn.state.pending.action().equals(ExpenseCodes.NO_SOURCE)
+                && ExpenseConversationPatterns.XAC_NHAN_6.matcher(topic).matches()) {
             var draft=turn.state.pending;
             turn.state.pending=null;
             if(memory.now()>=draft.expires() || !turn.raw.strip().endsWith(" "+draft.amount())) {
@@ -77,7 +78,9 @@ public class ExpenseTopicServiceImpl implements ExpenseTopicService {
     /** Mở lại đúng chuyện trước đó. */
     private Decision<Optional<OutgoingMessage>> reopenTopic(ExpenseSentence turn, String topic) {
         boolean finance=ExpenseConversationPatterns.THU_CHI_BAO_CAO.matcher(topic).matches();
-        var previous=pending.get(turn.account,finance?FocusSlot.FINANCE_CONTEXT:topic.endsWith(ExpenseWords.PHAI_THU)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,FinanceContext.class);
+        var previous=pending.get(turn.account,
+                finance?FocusSlot.FINANCE_CONTEXT:topic.endsWith(ExpenseWords.PHAI_THU)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,
+                FinanceContext.class);
         sessions.clear(turn.account);
         if(previous==null) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.CHU_DE_DA_HET_HAN));
         previous.pending=null;
@@ -87,13 +90,16 @@ public class ExpenseTopicServiceImpl implements ExpenseTopicService {
                 return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.CHUA_XAC_DINH_DUOC_NGUOI));
             memory.save(turn.uid,turn.account,previous);
             var d=debt.get();
-            return Decision.of(ExpenseConversationServiceImpl.reply((d.receivable()?ExpenseConversationMessages.CON_NO_BAN.formatted(d.name()):ExpenseConversationMessages.BAN_CON_NO.formatted(d.name()))+" "+money(d.amount())+"."));
+            return Decision.of(ExpenseConversationServiceImpl.reply(
+                    (d.receivable()?ExpenseConversationMessages.CON_NO_BAN.formatted(
+                    d.name()):ExpenseConversationMessages.BAN_CON_NO.formatted(d.name()))+" "+money(d.amount())+"."));
         }
         if(previous.entry!=0) {
             var labels=repository.findLabelEncOfSpendingEntryByUserIdAndIdAndRevision(turn.uid, previous.entry, previous.revision);
             if(labels.isEmpty()) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.KHOAN_NAY_DA_THAY_DOI));
             memory.save(turn.uid,turn.account,previous);
-            return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.DANG_XEM_KHOAN_BAN_CO.formatted(previous.entry, crypto.decryptText(labels.getFirst()))));
+            return Decision.of(ExpenseConversationServiceImpl.reply(
+                    ExpenseConversationMessages.DANG_XEM_KHOAN_BAN_CO.formatted(previous.entry, crypto.decryptText(labels.getFirst()))));
         }
         if(previous.report==null) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.KHONG_CON_BAO_CAO_DE));
         var report=previous.report;

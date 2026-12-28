@@ -24,14 +24,21 @@ public enum MoneyIntent {
     private static final Pattern PLAN = words("nhac|nho|dat lich|hen gio|ngmai|nmai|smai|cmai|mai|mot ngay nua|ngay kia|tuan sau|thang sau"
             + "|thu [2-7]|chu nhat|cn|se|sap|du tinh|du kien|dinh|can|phai|ke hoach|moi ngay|hang ngay|hang thang|moi thang|hang tuan"
             + "|moi (?:sang|trua|chieu|toi)|(?:phut|tieng|gio|ngay|tuan) nua|\\d+(?:p|h) (?:nua|nx)");
-    private static final Pattern NEGATIVE = words("khong|ko|chua|k|chang|dung mua|huy|gia su|neu|khong phai|gia bao nhieu|dinh gia|bao gia|co nen|du khong|con thieu");
-    private static final Pattern OTHER_DATA = words("stk|sdt|otp|cccd|ghi chu|ghi nho|luu|tim|sua|xoa|ma pin|usd|eur|dola|ngan sach|han muc|du toan|con lai|so du");
-    private static final Pattern IN = words("thu nhap|thu ve|thu duoc|nhan|luong|thuong|hoan tien|tien vao|tien ve|kiem duoc|lai duoc|ban duoc|ban hang|khach tra|duoc tra|duoc cho|duoc tang|duoc chuyen|duoc gui|tip|li xi|tien cong|co tuc|tro cap"
+    private static final Pattern NEGATIVE =
+            words("khong|ko|chua|k|chang|dung mua|huy|gia su|neu|khong phai|gia bao nhieu|dinh gia|bao gia|co nen|du khong|con thieu");
+    private static final Pattern OTHER_DATA =
+            words("stk|sdt|otp|cccd|ghi chu|ghi nho|luu|tim|sua|xoa|ma pin|usd|eur|dola|ngan sach|han muc|du toan|con lai|so du");
+    private static final Pattern IN =
+            words("thu nhap|thu ve|thu duoc|nhan|luong|thuong|hoan tien|tien vao|tien ve|kiem duoc|lai duoc|ban duoc|ban hang|khach "
+                    + "tra|duoc tra|duoc cho|duoc tang|duoc chuyen|duoc gui|tip|li xi|tien cong|co tuc|tro cap"
             + "|(?:me|bo|ba|cha|anh|chi|ban|ong|ba ngoai|cong ty|sep|khach) (?:vua |moi |da )?(?:cho|tang|gui|chuyen|ck|tra)"
             + "|(?:cho|chuyen|ck|gui|tra|tang) (?:minh|toi|tui|em|t)");
-    private static final Pattern OUT = words("an|uong|com|pho|bun|mi|banh|hu tieu|tra sua|ca phe|cafe|cf|coffee|nuoc|do an|nha hang|an vat|mua|sam|sieu thi|di cho"
+    private static final Pattern OUT =
+            words("an|uong|com|pho|bun|mi|banh|hu tieu|tra sua|ca phe|cafe|cf|coffee|nuoc|do an|nha hang|an vat|mua|sam|sieu thi|di cho"
             + "|xang|xe om|grab|be bike|taxi|gui xe|do xe|ve xe|ve tau|ve may bay|di xe|xe buyt|phi duong|cuoc xe"
-            + "|tra da|khach san|nha nghi|homestay|thue|nha tro|tien nha|tien tro|tien dien|tien mang|internet|hoc phi|vien phi|kham|thuoc|cat toc|ve phim|xem phim|ship|shopee|thanh toan|dong tien|nap tien|bieu|dong ho|dong hui|ung ho|quyen gop|cong duc|mung cuoi|phi|nop|phat|chuyen cho|gui cho|tra tien|tra no|het|ton|chi tieu|tieu|da chi|vua chi");
+            + "|tra da|khach san|nha nghi|homestay|thue|nha tro|tien nha|tien tro|tien dien|tien mang|internet|hoc phi|vien "
+            + "phi|kham|thuoc|cat toc|ve phim|xem phim|ship|shopee|thanh toan|dong tien|nap tien|bieu|dong ho|dong hui|ung ho|quyen "
+            + "gop|cong duc|mung cuoi|phi|nop|phat|chuyen cho|gui cho|tra tien|tra no|het|ton|chi tieu|tieu|da chi|vua chi");
     private static final Pattern DONE = words("vua|da|xong|roi|luc nay|hoi nay|ban nay|khi nay");
     private static final Pattern PERIOD = words("sang nay|trua nay|chieu nay|toi nay|dem nay");
 
@@ -128,7 +135,8 @@ public enum MoneyIntent {
         if (MoneyIntentPatterns.GIFT_EACH.matcher(turn.f).matches()) return Decision.of(SKIP);
         if (MoneyIntentPatterns.GIFT_TO_ME.matcher(turn.f).matches()) return Decision.of(INCOME);
         if (MoneyIntentPatterns.GIFT_FROM_ME.matcher(turn.f).matches()) return Decision.of(EXPENSE);
-        if (words("vay|muon tien|cho muon|chuyen khoan noi bo|rut tien").matcher(ChatLanguage.fold(ChatLanguage.maskProducts(turn.text))).find()) return Decision.of(AMBIGUOUS);
+        if (words("vay|muon tien|cho muon|chuyen khoan noi bo|rut tien").matcher(ChatLanguage.fold(ChatLanguage.maskProducts(turn.text)))
+                .find()) return Decision.of(AMBIGUOUS);
         return Decision.next();
     }
 
@@ -138,7 +146,9 @@ public enum MoneyIntent {
         if (turn.expense != null && (MoneyIntentPatterns.NGAY_THANG_NAM_BUOI.matcher(turn.f).matches()
                 || words("uoc tinh|du tru|du toan|tham khao|gia niem yet|don gia|gia ban|bao gia|trung binh").matcher(turn.f).find())) return Decision.of(SKIP);
         if (turn.expense != null && !MoneyIntentPatterns.DUOC_HOAN_TIEN_THU.matcher(turn.f).matches()
-                && (turn.explicit && !turn.f.contains(MoneyIntentWords.HET_CA) || words("mua|dong hoc|tra phi|phi app|phi grab|phi san|gui tien ve nha|bieu bo|bieu me|mung cuoi").matcher(turn.f).find()))
+                && (turn.explicit && !turn.f.contains(MoneyIntentWords.HET_CA)
+                        || words("mua|dong hoc|tra phi|phi app|phi grab|phi san|gui tien ve nha|bieu bo|bieu me|mung cuoi").matcher(turn.f)
+                        .find()))
             return Decision.of(EXPENSE);
         return Decision.next();
     }
@@ -150,7 +160,8 @@ public enum MoneyIntent {
         if (MoneyIntentPatterns.TRA_LUONG_CHO_TIEN.matcher(turn.f).matches()
                 && !turn.f.contains(MoneyIntentWords.DUOC) && !turn.f.contains(MoneyIntentWords.KHACH_TRA)) return Decision.of(EXPENSE);
         String incomeText = turn.f.replace("phi thuong nien","phi nam").replace("bao hiem nhan tho","bao hiem");
-        if (IncomeSource.earned(incomeText) || IN.matcher(incomeText).find() || MoneyIntentPatterns.THU_BAN.matcher(turn.f).matches() || MoneyIntentPatterns.DUOC_CHO_CHUYEN_TANG.matcher(turn.f).matches()
+        if (IncomeSource.earned(incomeText) || IN.matcher(incomeText).find() || MoneyIntentPatterns.THU_BAN.matcher(turn.f).matches()
+                || MoneyIntentPatterns.DUOC_CHO_CHUYEN_TANG.matcher(turn.f).matches()
                 || MoneyIntentPatterns.DUOC_NHAN_VE_CONG.matcher(turn.f).matches() && !OUT.matcher(turn.f).find()) return Decision.of(INCOME);
         return Decision.next();
     }

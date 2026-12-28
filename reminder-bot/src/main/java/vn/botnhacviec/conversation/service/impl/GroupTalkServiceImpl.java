@@ -82,7 +82,9 @@ public class GroupTalkServiceImpl implements GroupTalkService {
         var words = new StringBuilder(turn.plain);
         for (Mention m : turn.named) for (int i = m.offset(); i < m.offset() + m.length() && i < words.length(); i++) words.setCharAt(i, ' ');
         // Câu không còn @tên nào, dùng để hiểu ý. Giao việc thì dùng plain vì cần vị trí @tên.
-        turn.s = GroupConversationPatterns.NHE_NHA_VAY_THE.matcher(GroupConversationPatterns.SPEAK_PATTERN.matcher(TextNormalizer.nfc(words.toString()).replaceAll("\\s+", " ").strip()).replaceFirst("")).replaceAll("").strip();
+        turn.s = GroupConversationPatterns.NHE_NHA_VAY_THE.matcher(
+                GroupConversationPatterns.SPEAK_PATTERN.matcher(TextNormalizer.nfc(words.toString()).replaceAll("\\s+", " ").strip())
+                .replaceFirst("")).replaceAll("").strip();
         turn.f = ChatLanguage.fold(turn.s);
         var assign = GroupConversationPatterns.ASSIGN.matcher(turn.plain);
         if (assign.find()) {
@@ -109,7 +111,8 @@ public class GroupTalkServiceImpl implements GroupTalkService {
             return Decision.of(true);
         }
         if (GroupConversationPatterns.LINK_WEB_TRINH_DUYET.matcher(turn.f).matches()) {
-            turn.reply.send(OutgoingMessage.of(GroupConversationMessages.XEM_TIEN_DO_NHOM_TREN.formatted(team.shareUrl(team.createShareLink(turn.ws.getId(), turn.actor.user().getId())))));
+            turn.reply.send(OutgoingMessage.of(GroupConversationMessages.XEM_TIEN_DO_NHOM_TREN.formatted(
+                    team.shareUrl(team.createShareLink(turn.ws.getId(), turn.actor.user().getId())))));
             return Decision.of(true);
         }
         return Decision.next();
@@ -152,8 +155,10 @@ public class GroupTalkServiceImpl implements GroupTalkService {
                     : GroupConversationPatterns.VIEC_NO_CAI_DO.matcher(move.group(2)).matches() ? null : matching(turn.open, move.group(2), turn.who);
             var recent = focus.get(turn.actor.account().getId(), turn.ws.getId(), AssignedTask.class);
             if (hits == null && recent == null) turn.reply.send(OutgoingMessage.of(GroupConversationMessages.BAN_MUON_DOI_VIEC_NAO));
-            else if (hits != null && hits.size() != 1) turn.reply.send(pick(hits, GroupConversationMessages.DOI_VIEC_SANG.formatted(turn.s.substring(move.start(3))), turn.ws));
-            else groupTasks.moveDeadline(turn.actor, turn.ws, turn.reply, hits == null ? recent : new AssignedTask(hits.getFirst().getId(), hits.getFirst().getDeadline()), turn.s.substring(move.start(3)));
+            else if (hits != null && hits.size() != 1) turn.reply.send(pick(hits,
+                    GroupConversationMessages.DOI_VIEC_SANG.formatted(turn.s.substring(move.start(3))), turn.ws));
+            else groupTasks.moveDeadline(turn.actor, turn.ws, turn.reply, hits == null ? recent
+                    : new AssignedTask(hits.getFirst().getId(), hits.getFirst().getDeadline()), turn.s.substring(move.start(3)));
             return Decision.of(true);
         }
         return Decision.next();
@@ -200,8 +205,12 @@ public class GroupTalkServiceImpl implements GroupTalkService {
     }
 
     private String lines(List<Task> tasks, Workspace ws) {
-        return String.join("\n", tasks.stream().limit(ConversationLimits.GROUP_TASKS_SHOWN).map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.LINES_TEXT : "⏳ #") + t.getId() + " " + t.getTitle() + " — " + team.nameOf(t.getAssigneeId())
-                + (t.getDeadline() == null ? "" : GroupConversationMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.getDeadline(), ws.zone()), facts.today(ws))))).toList());
+        return String.join("\n", tasks.stream().limit(ConversationLimits.GROUP_TASKS_SHOWN)
+                .map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.LINES_TEXT : "⏳ #") + t.getId() + " " + t.getTitle() + " — "
+                + team.nameOf(t.getAssigneeId())
+                + (t.getDeadline() == null ? ""
+                        : GroupConversationMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.getDeadline(), ws.zone()),
+                        facts.today(ws))))).toList());
     }
 
     private OutgoingMessage pick(List<Task> hits, String example, Workspace ws) {

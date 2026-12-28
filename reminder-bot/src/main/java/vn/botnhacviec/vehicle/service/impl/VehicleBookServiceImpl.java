@@ -147,7 +147,9 @@ public class VehicleBookServiceImpl implements VehicleBookService {
         if (key == null || key.equals(plan.getWarnedFor())) return false;
         plan.setWarnedFor(key);
         plans.save(plan);
-        return notifications.send(vehicle.getUserId(), OutgoingMessage.of(VehicleMessages.NOTIFY_PAPER.formatted(VehicleView.capital(plan.getKind()), vehicle.getName(), left, VehicleView.DAY.format(plan.getDueOn()))), FeatureKind.VEHICLE, "", new VehicleTopic(vehicle, plan.getKind()).encode());
+        return notifications.send(vehicle.getUserId(),
+                OutgoingMessage.of(VehicleMessages.NOTIFY_PAPER.formatted(VehicleView.capital(plan.getKind()), vehicle.getName(), left,
+                VehicleView.DAY.format(plan.getDueOn()))), FeatureKind.VEHICLE, "", new VehicleTopic(vehicle, plan.getKind()).encode());
     }
 
     private boolean service(Vehicle vehicle, VehiclePlan plan, LocalDate today) {
@@ -158,12 +160,16 @@ public class VehicleBookServiceImpl implements VehicleBookService {
         if (!byKm && !byDay || key.equals(plan.getWarnedFor())) return false;
         plan.setWarnedFor(key);
         plans.save(plan);
-        return notifications.send(vehicle.getUserId(), OutgoingMessage.of(VehicleMessages.NOTIFY_SERVICE.formatted(plan.getKind(), vehicle.getName(), VehicleView.next(plan), plan.getKind())), FeatureKind.VEHICLE, "", new VehicleTopic(vehicle, plan.getKind()).encode());
+        return notifications.send(vehicle.getUserId(),
+                OutgoingMessage.of(VehicleMessages.NOTIFY_SERVICE.formatted(plan.getKind(), vehicle.getName(), VehicleView.next(plan),
+                plan.getKind())), FeatureKind.VEHICLE, "", new VehicleTopic(vehicle, plan.getKind()).encode());
     }
 
     private boolean askOdometer(Vehicle vehicle, LocalDate today) {
         if (!vehicle.isAskMonthly() || vehicle.getLastAskedOn() != null && vehicle.getLastAskedOn().isAfter(today.minusMonths(1))) return false;
         change(vehicle, v -> v.setLastAskedOn(today));
-        return notifications.send(vehicle.getUserId(), OutgoingMessage.of(VehicleMessages.NOTIFY_ODOMETER.formatted(VehicleView.capital(vehicle.getName()))), FeatureKind.VEHICLE, "", new VehicleTopic(vehicle, "").encode());
+        return notifications.send(vehicle.getUserId(),
+                OutgoingMessage.of(VehicleMessages.NOTIFY_ODOMETER.formatted(VehicleView.capital(vehicle.getName()))), FeatureKind.VEHICLE,
+                "", new VehicleTopic(vehicle, "").encode());
     }
 }

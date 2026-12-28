@@ -47,7 +47,8 @@ public class PlannerAnswerServiceImpl implements PlannerAnswerService {
     public List<PlannerOption> quick(PlannerField field, Turn t) {
         if (!field.quick().isEmpty()) return field.quick();
         return switch (field.ask()) {
-            case DAY -> List.of(day(TODAY, t.today), day(TOMORROW, t.today.plusDays(1)), day(AFTER_TOMORROW, t.today.plusDays(2)), day(NEXT_WEEK, t.today.plusDays(WEEK)));
+            case DAY -> List.of(day(TODAY, t.today), day(TOMORROW, t.today.plusDays(1)), day(AFTER_TOMORROW, t.today.plusDays(2)),
+                    day(NEXT_WEEK, t.today.plusDays(WEEK)));
             case PAST_DAY -> List.of(day(TODAY, t.today), day(YESTERDAY, t.today.minusDays(1)), day(DAY_BEFORE, t.today.minusDays(2)));
             case TIME -> HOURS_OF_DAY.stream().map(h -> new PlannerOption(h, h)).toList();
             case MINUTES -> DURATIONS.stream().map(m -> new PlannerOption(duration(m), String.valueOf(m))).toList();
@@ -99,10 +100,12 @@ public class PlannerAnswerServiceImpl implements PlannerAnswerService {
 
     private LocalDate day(String folded, String text, Turn t) {
         if (Commands.TIME.matcher(folded).matches()) return null;
-        if (folded.equals(PlannerWords.HOM_NAY) || folded.equals(PlannerWords.MAI) || AHEAD.matcher(folded).matches() || ISO_DAY.matcher(folded).matches()) return t.date(folded);
+        if (folded.equals(PlannerWords.HOM_NAY) || folded.equals(PlannerWords.MAI) || AHEAD.matcher(folded).matches()
+                || ISO_DAY.matcher(folded).matches()) return t.date(folded);
         var exact = DAY_MONTH.matcher(folded);
         if (exact.matches()) {
-            var day = LocalDate.of(exact.group(3) == null ? t.today.getYear() : Integer.parseInt(exact.group(3)), Integer.parseInt(exact.group(2)), Integer.parseInt(exact.group(1)));
+            var day = LocalDate.of(exact.group(3) == null ? t.today.getYear()
+                    : Integer.parseInt(exact.group(3)), Integer.parseInt(exact.group(2)), Integer.parseInt(exact.group(1)));
             return exact.group(3) == null && day.isBefore(t.today) ? day.plusYears(1) : day;
         }
         var parsed = parser.parse(DAY_PROBE.formatted(text), t.local(t.now));
@@ -115,7 +118,8 @@ public class PlannerAnswerServiceImpl implements PlannerAnswerService {
         if (folded.equals(DAY_BEFORE_FOLDED)) return t.today.minusDays(2);
         var exact = DAY_MONTH.matcher(folded);
         if (!exact.matches()) return null;
-        var day = LocalDate.of(exact.group(3) == null ? t.today.getYear() : Integer.parseInt(exact.group(3)), Integer.parseInt(exact.group(2)), Integer.parseInt(exact.group(1)));
+        var day = LocalDate.of(exact.group(3) == null ? t.today.getYear()
+                : Integer.parseInt(exact.group(3)), Integer.parseInt(exact.group(2)), Integer.parseInt(exact.group(1)));
         return exact.group(3) == null && day.isAfter(t.today) ? day.minusYears(1) : day;
     }
 

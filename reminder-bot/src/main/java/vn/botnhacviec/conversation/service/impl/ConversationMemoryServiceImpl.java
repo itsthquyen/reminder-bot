@@ -64,7 +64,8 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         ids.add(sent.reminderId());
         focus.put(sent.accountId(), FocusSlot.FIRED_REMINDER, new FiredReminders(List.copyOf(ids), now), now + TalkTimeouts.FIRED_REMINDER_SECONDS);
         var old = recent(sent.accountId());
-        remember(sent.accountId(), new RecentItem(sent.reminderId(), old.entry(), old.note(), RecentKind.FIRED_REMINDER, time.now().getEpochSecond()), TalkTimeouts.FIRED_REMINDER_SECONDS);
+        remember(sent.accountId(), new RecentItem(sent.reminderId(), old.entry(), old.note(), RecentKind.FIRED_REMINDER, time.now()
+                .getEpochSecond()), TalkTimeouts.FIRED_REMINDER_SECONDS);
     }
 
     @Override
@@ -85,7 +86,8 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     @Override
     public void touchedNotes(long account, List<Long> ids) {
         var old = recent(account);
-        remember(account, new RecentItem(old.reminder(), old.entry(), ids.size() == 1 ? ids.getFirst() : null, RecentKind.NOTE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
+        remember(account, new RecentItem(old.reminder(), old.entry(), ids.size() == 1 ? ids.getFirst()
+                : null, RecentKind.NOTE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
@@ -110,15 +112,19 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
             topic(account, TopicKind.BUDGET, limit.group(1));
             return;
         }
-        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_MONEY_TEXT) || ConversationMemoryPatterns.TONG_CHI_BAO_NHIEU.matcher(f).matches() && !ConversationMemoryPatterns.ENTRY.matcher(reply).matches()) {
+        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_MONEY_TEXT)
+                || ConversationMemoryPatterns.TONG_CHI_BAO_NHIEU.matcher(f).matches()
+                && !ConversationMemoryPatterns.ENTRY.matcher(reply).matches()) {
             topic(account, TopicKind.EXPENSE_REPORT, EverydayText.period(f, today));
             return;
         }
         var m = ConversationMemoryPatterns.ENTRY.matcher(reply);
         var old = recent(account);
-        if (m.matches()) remember(account, new RecentItem(old.reminder(), Long.valueOf(m.group(1)), old.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
+        if (m.matches()) remember(account, new RecentItem(old.reminder(), Long.valueOf(m.group(1)), old.note(), RecentKind.EXPENSE,
+                time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
         else if (ConversationMemoryPatterns.NO_TRA.matcher(reply).matches() && !reply.startsWith(ConversationMemoryMessages.CHUA))
-            remember(account, new RecentItem(old.reminder(), old.entry(), old.note(), RecentKind.DEBT, time.now().getEpochSecond()), TalkTimeouts.RECENT_ITEM_SECONDS);
+            remember(account, new RecentItem(old.reminder(), old.entry(), old.note(), RecentKind.DEBT, time.now().getEpochSecond()),
+                    TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
@@ -129,7 +135,8 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         long now = time.now().getEpochSecond();
         focus.put(account, FocusSlot.RECORDED_BATCH, new RecordedBatch(ids), now + TalkTimeouts.RECENT_ITEM_SECONDS);
         focus.clear(account, FocusSlot.TALK_TOPIC);
-        focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent(account).reminder(), ids.size() == 1 ? ids.getFirst() : null, null, RecentKind.EXPENSE, now), now + TalkTimeouts.RECENT_ITEM_SECONDS);
+        focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent(account).reminder(), ids.size() == 1 ? ids.getFirst()
+                : null, null, RecentKind.EXPENSE, now), now + TalkTimeouts.RECENT_ITEM_SECONDS);
     }
 
     @Override
@@ -149,7 +156,9 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
 
     @Override
     public void forget(long account) {
-        for (FocusSlot slot : List.of(FocusSlot.RECENT_ITEM, FocusSlot.WAITING_FOR_TIME, FocusSlot.RECORDED_BATCH, FocusSlot.HEARD_PRICES, FocusSlot.BUYING_ITEM, FocusSlot.PROPOSED_REMINDER, FocusSlot.TALK_TOPIC, FocusSlot.CHOICES, FocusSlot.FIRED_REMINDER)) focus.clear(account, slot);
+        for (FocusSlot slot : List.of(FocusSlot.RECENT_ITEM, FocusSlot.WAITING_FOR_TIME, FocusSlot.RECORDED_BATCH, FocusSlot.HEARD_PRICES,
+                FocusSlot.BUYING_ITEM, FocusSlot.PROPOSED_REMINDER, FocusSlot.TALK_TOPIC, FocusSlot.CHOICES,
+                FocusSlot.FIRED_REMINDER)) focus.clear(account, slot);
     }
 
     @Override

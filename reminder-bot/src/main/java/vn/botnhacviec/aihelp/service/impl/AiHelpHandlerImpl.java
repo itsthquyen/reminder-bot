@@ -44,7 +44,8 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
     private final FeatureContextService contexts;
     private final TimeProvider time;
 
-    public AiHelpHandlerImpl(AiHelpService help, @Qualifier("ruleGuesser") PhraseGuesser rules, @Qualifier("aiGuesser") PhraseGuesser ai, FeatureContextService contexts, TimeProvider time) {
+    public AiHelpHandlerImpl(AiHelpService help, @Qualifier("ruleGuesser") PhraseGuesser rules, @Qualifier("aiGuesser") PhraseGuesser ai,
+            FeatureContextService contexts, TimeProvider time) {
         this.help = help;
         this.rules = rules;
         this.ai = ai;
@@ -63,7 +64,8 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
         contexts.open(message.accountId(), kind(), AiHelpConstants.CONFIRM_STEP, guess.command());
         var result = FeatureResult.of(AiHelpCodes.AI_SUGGEST).with(ResultFields.COMMAND, guess.action());
         for (var field : guess.fields().entrySet()) result = result.with(field.getKey(), field.getValue());
-        return result.say(AiHelpMessages.GUESS.formatted(guess.command()), List.of(List.of(new Button(AiHelpMessages.YES, BUTTON + YES), new Button(AiHelpMessages.NO, BUTTON + NO))));
+        return result.say(AiHelpMessages.GUESS.formatted(guess.command()),
+                List.of(List.of(new Button(AiHelpMessages.YES, BUTTON + YES), new Button(AiHelpMessages.NO, BUTTON + NO))));
     }
 
     @Override
@@ -74,7 +76,8 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
-        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(AiHelpConstants.CONFIRM_STEP)).map(c -> decide(message, c, data.equals(YES)));
+        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(AiHelpConstants.CONFIRM_STEP))
+                .map(c -> decide(message, c, data.equals(YES)));
     }
 
     private FeatureResult decide(FeatureMessage message, FeatureContext context, boolean yes) {
@@ -100,7 +103,9 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
     public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
         if (context.at(AiHelpConstants.CONFIRM_STEP) || context.at(AiHelpConstants.CLEAR_STEP)) {
             boolean yes = AGREE.matcher(message.folded()).matches();
-            if (yes || ItemWordPatterns.NO.matcher(message.folded()).matches() || REFUSE.matcher(message.folded()).matches()) return Optional.of(context.at(AiHelpConstants.CLEAR_STEP) ? clear(message, yes) : decide(message, context, yes));
+            if (yes || ItemWordPatterns.NO.matcher(message.folded()).matches()
+                    || REFUSE.matcher(message.folded()).matches()) return Optional.of(context.at(AiHelpConstants.CLEAR_STEP)
+                    ? clear(message, yes) : decide(message, context, yes));
         }
         if (SECRET.matcher(message.folded()).matches()) return Optional.of(FeatureResult.ask(AiHelpMessages.SECRET));
         return handle(message).or(() -> settings(message)).or(() -> ask(message));
@@ -159,10 +164,15 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
         if (STATUS.matcher(said).matches()) {
             var setting = help.setting(message.userId());
             boolean on = setting.isEnabled() && help.available();
-            return Optional.of(FeatureResult.of(AiHelpCodes.AI_STATUS).say(AiHelpMessages.STATUS.formatted(on ? AiHelpMessages.STATUS_ON : AiHelpMessages.STATUS_OFF, help.usedToday(message.userId(), message.today()), setting.getDailyLimit())));
+            return Optional.of(FeatureResult.of(AiHelpCodes.AI_STATUS)
+                    .say(AiHelpMessages.STATUS.formatted(on ? AiHelpMessages.STATUS_ON
+                    : AiHelpMessages.STATUS_OFF, help.usedToday(message.userId(), message.today()), setting.getDailyLimit())));
         }
         if (!HISTORY.matcher(said).matches()) return Optional.empty();
         var sent = help.history(message.userId());
-        return Optional.of(FeatureResult.of(AiHelpCodes.AI_HISTORY).say(sent.isEmpty() ? AiHelpMessages.HISTORY_NONE : AiHelpMessages.HISTORY.formatted(sent.stream().limit(AiHelpConstants.HISTORY_SHOWN).map(AiRequest::getMasked).map(AiHelpMessages.HISTORY_LINE::formatted).collect(Collectors.joining()))));
+        return Optional.of(FeatureResult.of(AiHelpCodes.AI_HISTORY)
+                .say(sent.isEmpty() ? AiHelpMessages.HISTORY_NONE
+                : AiHelpMessages.HISTORY.formatted(sent.stream().limit(AiHelpConstants.HISTORY_SHOWN).map(AiRequest::getMasked)
+                .map(AiHelpMessages.HISTORY_LINE::formatted).collect(Collectors.joining()))));
     }
 }

@@ -105,7 +105,9 @@ public class BudgetServiceImpl implements BudgetService {
 
     private static String describe(BudgetLimit l,long projected) {
         long left=l.amount()-l.spent()-projected;
-        return BudgetMessages.DA_CHI.formatted(l.category(), money(l.spent()), money(l.amount()), (projected>0?BudgetMessages.NEU_CHI_THEM.formatted(money(projected)):""), (left<0?BudgetMessages.VUOT:BudgetMessages.CON), money(Math.abs(left)));
+        return BudgetMessages.DA_CHI.formatted(l.category(), money(l.spent()), money(l.amount()),
+                (projected>0?BudgetMessages.NEU_CHI_THEM.formatted(money(projected)):""), (left<0?BudgetMessages.VUOT:BudgetMessages.CON),
+                money(Math.abs(left)));
     }
 
     @Override
@@ -137,7 +139,8 @@ public class BudgetServiceImpl implements BudgetService {
     public String warning(long uid,LocalDate date,String category,String detail) {
         StringBuilder result=new StringBuilder();
         for(var l:limits(uid,date)) {
-            if((l.category().equals(BudgetPatterns.ALL) || l.category().equals(category) || l.category().equals(detail)) && alerts.shouldWarn(uid,date,l.category(),l.amount(),l.spent()))
+            if((l.category().equals(BudgetPatterns.ALL) || l.category().equals(category) || l.category().equals(detail))
+                    && alerts.shouldWarn(uid,date,l.category(),l.amount(),l.spent()))
                 result.append(BudgetMessages.HAN_MUC).append(MONTH.format(date)).append(" · ").append(describe(l,0));
         }
         return result.toString();
@@ -278,7 +281,8 @@ public class BudgetServiceImpl implements BudgetService {
         var value=MONEY.matcher(rest);
         if(value.find()) {
             long n=amount(value.group());
-            turn.category=categoryName(BudgetPatterns.LA_THANH.matcher((rest.substring(0,value.start())+" "+rest.substring(value.end())).strip()).replaceFirst(""));
+            turn.category=categoryName(BudgetPatterns.LA_THANH.matcher((rest.substring(0,value.start())+" "+rest.substring(value.end()))
+                    .strip()).replaceFirst(""));
             if(turn.category==null || n==0 || previous || turn.text.contains("?") || value.find())
                 return Decision.of(BudgetMessages.CHUA_LUU_VI_DU_DAT);
             String key=turn.category;

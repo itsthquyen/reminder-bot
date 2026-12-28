@@ -51,7 +51,8 @@ public class FinancePlannerServiceImpl implements FinancePlannerService {
             case PlannerFeature.CLOSE_MONTH -> close(t);
             default -> throw new PlannerRejectedException(SAI_THAO_TAC);
         };
-        if(t.changed && t.id!=PlannerFeature.CLOSE_MONTH && t.id!=PlannerFeature.CASH_FLOW && t.id!=PlannerFeature.TRIP_RECEIPTS && t.id!=PlannerFeature.RECONCILE)
+        if(t.changed && t.id!=PlannerFeature.CLOSE_MONTH && t.id!=PlannerFeature.CASH_FLOW && t.id!=PlannerFeature.TRIP_RECEIPTS
+                && t.id!=PlannerFeature.RECONCILE)
             check(!db.closed(t.uid,t.today),THANG_NAY_DA_KHOA_SO);
         return result;
     }

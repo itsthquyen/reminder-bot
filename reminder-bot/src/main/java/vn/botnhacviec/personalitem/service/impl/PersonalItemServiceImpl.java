@@ -74,8 +74,11 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
         var view = view(uid);
         var stats = view.stats();
         long delta = stats.expense() - stats.previousExpense();
-        return PersonalItemMessages.THU_CHI_TRU_SO_VOI.formatted(SpendingText.money(stats.income()), SpendingText.money(stats.expense()), SpendingText.money(stats.income()-stats.expense()), (delta == 0 ? PersonalItemMessages.KHONG_DOI :
-                    (delta > 0 ? PersonalItemMessages.TANG : PersonalItemMessages.GIAM) + SpendingText.money(Math.abs(delta))), SpendingText.money(stats.forecast()), SpendingText.money(stats.unpaid()), budgets.outlook(uid,view.today(),false));
+        return PersonalItemMessages.THU_CHI_TRU_SO_VOI.formatted(SpendingText.money(stats.income()), SpendingText.money(stats.expense()),
+                SpendingText.money(stats.income()-stats.expense()), (delta == 0 ? PersonalItemMessages.KHONG_DOI :
+                    (delta > 0 ? PersonalItemMessages.TANG : PersonalItemMessages.GIAM) + SpendingText.money(Math.abs(delta))),
+                            SpendingText.money(stats.forecast()), SpendingText.money(stats.unpaid()),
+                            budgets.outlook(uid,view.today(),false));
     }
 
     @Override
@@ -92,7 +95,8 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
         if(!ok) throw ApiException.badRequest(message);
     }
 
-    private static final Set<String> KINDS=Set.of(PersonalItemKind.MEMORY,PersonalItemKind.CONTACT,PersonalItemKind.PROJECT,PersonalItemKind.TASK,PersonalItemKind.BILL,PersonalItemKind.GOAL,PersonalItemKind.HABIT,PersonalItemKind.DOCUMENT);
+    private static final Set<String> KINDS=Set.of(PersonalItemKind.MEMORY,PersonalItemKind.CONTACT,PersonalItemKind.PROJECT,
+            PersonalItemKind.TASK,PersonalItemKind.BILL,PersonalItemKind.GOAL,PersonalItemKind.HABIT,PersonalItemKind.DOCUMENT);
     private static final Set<String> FINANCE=Set.of(PersonalItemKind.BILL,PersonalItemKind.GOAL);
 
     private static LocalDate next(int day,YearMonth month) {
@@ -122,7 +126,8 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
             if(kind.equals(PersonalItemKind.CONTACT) && date!=null) date=birthday(date,now);
             if(kind.equals(PersonalItemKind.BILL)) date=next(cycle,YearMonth.from(now));
             String detail=row.detail();
-            if(kind.equals(PersonalItemKind.DOCUMENT) && only==null && detail.length()>PersonalItemLimits.LIST_PREVIEW) detail=detail.substring(0,PersonalItemLimits.LIST_PREVIEW)+"…";
+            if(kind.equals(PersonalItemKind.DOCUMENT) && only==null
+                    && detail.length()>PersonalItemLimits.LIST_PREVIEW) detail=detail.substring(0,PersonalItemLimits.LIST_PREVIEW)+"…";
             return new PersonalItemView(id,kind,row.title(),detail,date,row.parentId(),
                     row.blockedBy(),row.stage(),row.priority(),row.amount(),cycle,
                     row.revision(),row.reminderId(),log.values().stream().mapToLong(Long::longValue).sum(),
@@ -160,8 +165,10 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
             if(row.kind().equals(PersonalItemKind.GOAL)) saved+=row.progress();
         }
         var max=repository.findSpendingEntryByUserIdAndIsIncomeAndRefundOf(uid, first, date);
-        return new PersonalItemOverview(date,items,new PersonalItemStats(income,expense,previous,Math.round((double)expense/date.getDayOfMonth()*date.lengthOfMonth()),fixed,unpaid,saved,
-                max.isEmpty()?0:((Number)max.getFirst().get("amount")).longValue(),max.isEmpty()?"":crypto.decryptText((String)max.getFirst().get("label_enc"))));
+        return new PersonalItemOverview(date,items,new PersonalItemStats(income,expense,previous,
+                Math.round((double)expense/date.getDayOfMonth()*date.lengthOfMonth()),fixed,unpaid,saved,
+                max.isEmpty()?0:((Number)max.getFirst().get("amount")).longValue(),
+                        max.isEmpty()?"":crypto.decryptText((String)max.getFirst().get("label_enc"))));
     }
 
     @Override
@@ -203,8 +210,12 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
         if(FINANCE.contains(turn.kind)) policy.check(turn.uid);
         if(turn.old!=null) check(turn.old.kind().equals(turn.kind) && Objects.equals(turn.body.revision(),turn.old.revision()),PersonalItemPatterns.STALE);
         if(turn.kind.equals(PersonalItemKind.CONTACT) && turn.body.due()!=null && turn.body.due().getYear()!=PersonalItemLimits.ANY_YEAR)
-            turn.body=new PersonalItemInput(turn.kind,turn.title,turn.detail,MonthDay.from(turn.body.due()).atYear(PersonalItemLimits.ANY_YEAR),turn.body.parent(),turn.body.blockedBy(),turn.body.priority(),turn.body.amount(),turn.body.cycleDay(),turn.body.revision());
-        check(!turn.title.isEmpty() && turn.title.length()<=PersonalItemLimits.MAX_TITLE && turn.detail.length()<=(turn.kind.equals(PersonalItemKind.DOCUMENT)?PersonalItemLimits.MAX_DOCUMENT:PersonalItemLimits.MAX_DETAIL),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
+            turn.body=new PersonalItemInput(turn.kind,turn.title,turn.detail,MonthDay.from(turn.body.due())
+                    .atYear(PersonalItemLimits.ANY_YEAR),turn.body.parent(),turn.body.blockedBy(),turn.body.priority(),turn.body.amount(),
+                    turn.body.cycleDay(),turn.body.revision());
+        check(!turn.title.isEmpty() && turn.title.length()<=PersonalItemLimits.MAX_TITLE
+                && turn.detail.length()<=(turn.kind.equals(PersonalItemKind.DOCUMENT)?PersonalItemLimits.MAX_DOCUMENT:PersonalItemLimits.MAX_DETAIL),
+                PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
         check(!ChatLanguage.sensitive(turn.title),PersonalItemMessages.KHONG_DUA_MA_BAO_MAT);
         return Decision.next();
     }
@@ -223,8 +234,10 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     private Decision<PersonalItemView> checkDates(ItemDraft turn) {
         if(turn.kind.equals(PersonalItemKind.BILL) && turn.old!=null && turn.old.logged())
             check(turn.amount==turn.old.amount(),PersonalItemMessages.HOAN_TAC_THANH_TOAN_THANG);
-        if(turn.kind.equals(PersonalItemKind.BILL)) check(turn.body.cycleDay()!=null && turn.body.cycleDay()>=1 && turn.body.cycleDay()<=31,PersonalItemMessages.NGAY_THANH_TOAN_TU_1);
-        if(turn.kind.equals(PersonalItemKind.HABIT) && turn.body.cycleDay()!=null) check(turn.body.cycleDay()>=0 && turn.body.cycleDay()<=23,PersonalItemMessages.GIO_NHAC_TU_0_DEN);
+        if(turn.kind.equals(PersonalItemKind.BILL)) check(turn.body.cycleDay()!=null && turn.body.cycleDay()>=1
+                && turn.body.cycleDay()<=31,PersonalItemMessages.NGAY_THANH_TOAN_TU_1);
+        if(turn.kind.equals(PersonalItemKind.HABIT) && turn.body.cycleDay()!=null) check(turn.body.cycleDay()>=0
+                && turn.body.cycleDay()<=23,PersonalItemMessages.GIO_NHAC_TU_0_DEN);
         if(turn.body.due()!=null) check(turn.body.due().getYear()>=1 && turn.body.due().getYear()<=9999,PersonalItemMessages.NGAY_KHONG_HOP_LE);
         return Decision.next();
     }
@@ -233,19 +246,22 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     private Decision<PersonalItemView> checkTask(ItemDraft turn) {
         if(turn.kind.equals(PersonalItemKind.TASK)) {
             check(turn.body.parent()!=null && get(turn.uid,turn.body.parent()).kind().equals(PersonalItemKind.PROJECT),PersonalItemMessages.CHON_DU_AN_HOP_LE);
-            if(turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)) check(turn.detail.lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
+            if(turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)) check(turn.detail.lines()
+                    .noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
             if(turn.old!=null) check(Objects.equals(turn.old.parent(),turn.body.parent()),PersonalItemMessages.KHONG_DOI_DU_AN_CUA);
             Long dep=turn.body.blockedBy();
             Set<Long> visited=new HashSet<>();
             while(dep!=null) {
                 check(!dep.equals(turn.id) && visited.add(dep),PersonalItemMessages.KHONG_THE_TAO_VONG_PHU);
                 var task=get(turn.uid,dep);
-                check(task.kind().equals(PersonalItemKind.TASK) && Objects.equals(task.parent(),turn.body.parent()),PersonalItemMessages.VIEC_PHU_THUOC_PHAI_CUNG);
+                check(task.kind().equals(PersonalItemKind.TASK)
+                        && Objects.equals(task.parent(),turn.body.parent()),PersonalItemMessages.VIEC_PHU_THUOC_PHAI_CUNG);
                 dep=task.blockedBy();
             }
         } else check(turn.body.parent()==null && turn.body.blockedBy()==null,PersonalItemMessages.CHI_CONG_VIEC_DUOC_GAN);
         if(!turn.kind.equals(PersonalItemKind.DOCUMENT)) {
-            var others=repository.findTitleEncOfPersonalItemByUserIdAndKindAndId(turn.uid, turn.kind, Objects.requireNonNullElse(turn.body.parent(),0L), Objects.requireNonNullElse(turn.id,0L));
+            var others=repository.findTitleEncOfPersonalItemByUserIdAndKindAndId(turn.uid, turn.kind,
+                    Objects.requireNonNullElse(turn.body.parent(),0L), Objects.requireNonNullElse(turn.id,0L));
             check(others.stream().map(crypto::decryptText).noneMatch(turn.title::equalsIgnoreCase),PersonalItemMessages.TEN_DA_TON_TAI_CHON);
         }
         return Decision.next();
@@ -254,13 +270,17 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     /** Đặt lại lời nhắc rồi lưu. */
     private Decision<PersonalItemView> store(ItemDraft turn) {
         if(turn.old!=null) itemReminders.cancel(turn.uid,turn.old.reminder()); 
-        Long reminder=turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)?null:itemReminders.schedule(turn.uid,turn.kind,turn.title,turn.body.due(),turn.body.cycleDay());
+        Long reminder=turn.old!=null && turn.old.stage()
+                .equals(PersonalItemCodes.DONE)?null:itemReminders.schedule(turn.uid,turn.kind,turn.title,turn.body.due(),
+                turn.body.cycleDay());
         String enc=crypto.encryptText(turn.title);
         String desc=crypto.encryptText(turn.detail);
         if(turn.id==null) {
-            repository.insertPersonalItem(turn.uid, turn.kind, enc, desc, turn.body.due(), turn.body.parent(), turn.body.blockedBy(), turn.priority, turn.amount, turn.body.cycleDay(), reminder, turn.now);
+            repository.insertPersonalItem(turn.uid, turn.kind, enc, desc, turn.body.due(), turn.body.parent(), turn.body.blockedBy(),
+                    turn.priority, turn.amount, turn.body.cycleDay(), reminder, turn.now);
             turn.id=repository.findPersonalItemByUserId(turn.uid);
-        } else repository.updatePersonalItemTitleEncDetailEncByUserIdAndId(enc, desc, turn.body.due(), turn.body.blockedBy(), turn.priority, turn.amount, turn.body.cycleDay(), reminder, turn.uid, turn.id);
+        } else repository.updatePersonalItemTitleEncDetailEncByUserIdAndId(enc, desc, turn.body.due(), turn.body.blockedBy(),
+                turn.priority, turn.amount, turn.body.cycleDay(), reminder, turn.uid, turn.id);
         return Decision.of(get(turn.uid,turn.id));
     }
 
@@ -275,7 +295,8 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
         switch(action) {
             case PersonalItemCodes.TODO,PersonalItemCodes.DOING,PersonalItemCodes.DONE -> {
                 check(item.kind().equals(PersonalItemKind.TASK),PersonalItemMessages.DAY_KHONG_PHAI_CONG_VIEC);
-                if(action.equals(PersonalItemCodes.DONE)) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.VAN_CON_MUC_KIEM_TRA);
+                if(action.equals(PersonalItemCodes.DONE)) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),
+                        PersonalItemMessages.VAN_CON_MUC_KIEM_TRA);
                 if(!action.equals(PersonalItemCodes.TODO) && item.blockedBy()!=null)
                     check(get(uid,item.blockedBy()).stage().equals(PersonalItemCodes.DONE),PersonalItemMessages.HAY_HOAN_THANH_VIEC_PHU);
                 if(!action.equals(PersonalItemCodes.DONE)) check(repository.countPersonalItemByBlockedByAndStage(id)==0,
@@ -288,7 +309,8 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
             case PersonalItemCodes.PAY -> {
                 check(item.kind().equals(PersonalItemKind.BILL) && !item.logged(),PersonalItemMessages.HOA_DON_DA_THANH_TOAN);
                 var period=now.withDayOfMonth(1);
-                ledger.insertRecurring(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()), wallets.primary(uid), id, period);
+                ledger.insertRecurring(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()),
+                        wallets.primary(uid), id, period);
                 repository.insertPersonalEvent(id, now, item.amount(), period.toString());
             }
             case PersonalItemCodes.LOG,PersonalItemCodes.UNLOG -> {
@@ -316,7 +338,8 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
         var row=attached.getFirst();
         long id=((Number)row.get("id")).longValue();
         return switch(row.get("kind").toString()) {
-            case PersonalItemKind.BILL -> new RepeatDecision(null,repository.countSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(uid, id, date.withDayOfMonth(1))>0);
+            case PersonalItemKind.BILL -> new RepeatDecision(null,
+                    repository.countSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(uid, id, date.withDayOfMonth(1))>0);
             case PersonalItemKind.HABIT -> new RepeatDecision(null,repository.countPersonalEventByItemIdAndEventDay(id, date)>0);
             case PersonalItemKind.CONTACT -> new RepeatDecision(repository.findDueOnOfPersonalItemByIdAndUserId(id, uid),false);
             default -> new RepeatDecision(null,false);

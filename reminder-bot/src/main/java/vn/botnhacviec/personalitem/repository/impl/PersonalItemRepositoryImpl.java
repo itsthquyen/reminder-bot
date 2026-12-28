@@ -18,19 +18,23 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     private static final String FIND_PERSONAL_EVENT_BY_ITEM_ID =
             "select id,event_day,kind,amount from personal_event where item_id=? order by id desc limit 100";
     private static final String SUM_SPENDING_ENTRY_BY_USER_ID_AND_SPENT_ON_AND_IS_INCOME =
-            "select coalesce(sum(case when refund_of is null then amount else -amount end),0) from spending_entry where user_id=? and spent_on between ? and ? and is_income=?";
+            "select coalesce(sum(case when refund_of is null then amount else -amount end),0) from spending_entry where user_id=? and "
+            + "spent_on between ? and ? and is_income=?";
     private static final String FIND_SPENDING_ENTRY_BY_USER_ID_AND_IS_INCOME_AND_REFUND_OF =
-            "select amount,label_enc from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between ? and ? order by amount desc,id desc limit 1";
+            "select amount,label_enc from spending_entry where user_id=? and is_income=false and refund_of is null and spent_on between "
+            + "? and ? order by amount desc,id desc limit 1";
     private static final String UPDATE_REMINDER_STATUS_BY_ID_AND_USER_ID_AND_STATUS =
             "update reminder set status='CANCELLED' where id=? and user_id=? and status='PENDING'";
     private static final String FIND_TITLE_ENC_OF_PERSONAL_ITEM_BY_USER_ID_AND_KIND_AND_ID =
             "select title_enc from personal_item where user_id=? and kind=? and coalesce(parent_id,0)=? and id<>?";
     private static final String INSERT_PERSONAL_ITEM =
-            "insert into personal_item(user_id,kind,title_enc,detail_enc,due_on,parent_id,blocked_by,priority,amount,cycle_day,reminder_id,created_on) values(?,?,?,?,?,?,?,?,?,?,?,?)";
+            "insert into personal_item(user_id,kind,title_enc,detail_enc,due_on,parent_id,blocked_by,priority,amount,cycle_day,reminder_id,created_on)"
+            + " values(?,?,?,?,?,?,?,?,?,?,?,?)";
     private static final String FIND_PERSONAL_ITEM_BY_USER_ID =
             "select max(id) from personal_item where user_id=?";
     private static final String UPDATE_PERSONAL_ITEM_TITLE_ENC_DETAIL_ENC_BY_USER_ID_AND_ID =
-            "update personal_item set title_enc=?,detail_enc=?,due_on=?,blocked_by=?,priority=?,amount=?,cycle_day=?,reminder_id=?,revision=revision+1 where user_id=? and id=?";
+            "update personal_item set "
+            + "title_enc=?,detail_enc=?,due_on=?,blocked_by=?,priority=?,amount=?,cycle_day=?,reminder_id=?,revision=revision+1 where user_id=? and id=?";
     private static final String COUNT_PERSONAL_ITEM_BY_BLOCKED_BY_AND_STAGE =
             "select count(*) from personal_item where blocked_by=? and stage<>'TODO'";
     private static final String UPDATE_PERSONAL_ITEM_STAGE_REMINDER_ID_BY_ID_AND_USER_ID =
@@ -73,7 +77,10 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     @Override
     public void findPersonalEventByUserId(long uid, Long only, Map<Long,Map<LocalDate,Long>> history) {
         String filter = only == null ? "" : " and p.id=?";
-        db.query("select e.item_id,e.event_day,e.amount from personal_event e join personal_item p on p.id=e.item_id where p.user_id=?"+filter, r->{history.computeIfAbsent(r.getLong(1),k->new HashMap<>()).merge(r.getObject(2,LocalDate.class),r.getLong(3),Math::addExact);}, only == null ? new Object[]{uid} : new Object[]{uid, only});
+        db.query("select e.item_id,e.event_day,e.amount from personal_event e join personal_item p on p.id=e.item_id where "
+                + "p.user_id=?"+filter, r->{history.computeIfAbsent(r.getLong(1),k->new HashMap<>())
+                        .merge(r.getObject(2,LocalDate.class),r.getLong(3),Math::addExact);}, only == null ? new Object[]{uid}
+                        : new Object[]{uid, only});
     }
 
     @Override
@@ -83,7 +90,8 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
 
     @Override
     public List<PersonalItemEvent> findPersonalEventByItemId(long id) {
-        return db.query(FIND_PERSONAL_EVENT_BY_ITEM_ID, (r,i)->new PersonalItemEvent(r.getLong(1),r.getObject(2,LocalDate.class),r.getString(3),r.getLong(4)), id);
+        return db.query(FIND_PERSONAL_EVENT_BY_ITEM_ID,
+                (r,i)->new PersonalItemEvent(r.getLong(1),r.getObject(2,LocalDate.class),r.getString(3),r.getLong(4)), id);
     }
 
     @Override
@@ -107,7 +115,8 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     }
 
     @Override
-    public int insertPersonalItem(long uid, String kind, String enc, String desc, LocalDate dueOn, Long parentId, Long blockedBy, int priority, long amount, Integer cycleDay, Long reminder, LocalDate now) {
+    public int insertPersonalItem(long uid, String kind, String enc, String desc, LocalDate dueOn, Long parentId, Long blockedBy,
+            int priority, long amount, Integer cycleDay, Long reminder, LocalDate now) {
         return db.update(INSERT_PERSONAL_ITEM, uid, kind, enc, desc, dueOn, parentId, blockedBy, priority, amount, cycleDay, reminder, now);
     }
 
@@ -117,8 +126,10 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     }
 
     @Override
-    public int updatePersonalItemTitleEncDetailEncByUserIdAndId(String enc, String desc, LocalDate dueOn, Long blockedBy, int priority, long amount, Integer cycleDay, Long reminder, long uid, Long id) {
-        return db.update(UPDATE_PERSONAL_ITEM_TITLE_ENC_DETAIL_ENC_BY_USER_ID_AND_ID, enc, desc, dueOn, blockedBy, priority, amount, cycleDay, reminder, uid, id);
+    public int updatePersonalItemTitleEncDetailEncByUserIdAndId(String enc, String desc, LocalDate dueOn, Long blockedBy, int priority,
+            long amount, Integer cycleDay, Long reminder, long uid, Long id) {
+        return db.update(UPDATE_PERSONAL_ITEM_TITLE_ENC_DETAIL_ENC_BY_USER_ID_AND_ID, enc, desc, dueOn, blockedBy, priority, amount,
+                cycleDay, reminder, uid, id);
     }
 
     @Override

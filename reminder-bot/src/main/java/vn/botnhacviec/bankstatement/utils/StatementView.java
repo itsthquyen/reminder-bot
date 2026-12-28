@@ -41,11 +41,14 @@ public final class StatementView {
 
     public static String preview(StatementImport draft, List<StatementRow> rows) {
         String notes = note(StatementMessages.PREVIEW_DUPLICATE, count(rows, r -> r.getState() == StatementRowState.DUPLICATE))
-                + note(StatementMessages.PREVIEW_OWN, count(rows, r -> r.getState() == StatementRowState.EXCLUDED && r.getKind() == StatementRowKind.OWN_TRANSFER))
-                + note(StatementMessages.PREVIEW_EXCLUDED, count(rows, r -> r.getState() == StatementRowState.EXCLUDED && r.getKind() != StatementRowKind.OWN_TRANSFER))
+                + note(StatementMessages.PREVIEW_OWN, count(rows, r -> r.getState() == StatementRowState.EXCLUDED
+                        && r.getKind() == StatementRowKind.OWN_TRANSFER))
+                + note(StatementMessages.PREVIEW_EXCLUDED,
+                        count(rows, r -> r.getState() == StatementRowState.EXCLUDED && r.getKind() != StatementRowKind.OWN_TRANSFER))
                 + note(StatementMessages.PREVIEW_UNKNOWN, count(rows, StatementView::unknown));
         Predicate<StatementRow> out = StatementRow::isOutgoing;
-        return StatementMessages.PREVIEW.formatted(day(draft.getFirstDay()), day(draft.getLastDay()), rows.size(), money(total(rows, out)), count(rows, out), money(total(rows, out.negate())), count(rows, out.negate()),
+        return StatementMessages.PREVIEW.formatted(day(draft.getFirstDay()), day(draft.getLastDay()), rows.size(), money(total(rows, out)),
+                count(rows, out), money(total(rows, out.negate())), count(rows, out.negate()),
                 notes, rows(rows.stream().filter(StatementRow::ready).toList()), StatementMessages.NEXT);
     }
 
@@ -54,8 +57,11 @@ public final class StatementView {
     }
 
     public static String rows(List<StatementRow> rows) {
-        String shown = rows.stream().limit(StatementConstants.PREVIEW_ROWS).map(r -> StatementMessages.ROW.formatted(r.getRowNo(), DAY.format(r.getDay()), r.isOutgoing() ? StatementMessages.OUT : StatementMessages.IN, money(r.getAmount()), r.getMerchant(), what(r))).collect(Collectors.joining());
-        return rows.size() <= StatementConstants.PREVIEW_ROWS ? shown : shown + StatementMessages.ROW_MORE.formatted(rows.size() - StatementConstants.PREVIEW_ROWS);
+        String shown = rows.stream().limit(StatementConstants.PREVIEW_ROWS)
+                .map(r -> StatementMessages.ROW.formatted(r.getRowNo(), DAY.format(r.getDay()), r.isOutgoing() ? StatementMessages.OUT
+                : StatementMessages.IN, money(r.getAmount()), r.getMerchant(), what(r))).collect(Collectors.joining());
+        return rows.size() <= StatementConstants.PREVIEW_ROWS ? shown
+                : shown + StatementMessages.ROW_MORE.formatted(rows.size() - StatementConstants.PREVIEW_ROWS);
     }
 
     private static String what(StatementRow row) {

@@ -23,13 +23,15 @@ public record ReviewSession(long cardId, int left, boolean weak, List<Long> deck
     }
 
     public String pack() {
-        return String.join(SEPARATOR, Long.toString(cardId), Integer.toString(left), Boolean.toString(weak), decks.stream().map(String::valueOf).collect(Collectors.joining(",")));
+        return String.join(SEPARATOR, Long.toString(cardId), Integer.toString(left), Boolean.toString(weak), decks.stream()
+                .map(String::valueOf).collect(Collectors.joining(",")));
     }
 
     public static ReviewSession unpack(String packed) {
         String[] p = packed.split(SEPARATOR, -1);
         if (p.length < 4) return everything();
-        return new ReviewSession(Long.parseLong(p[0]), Integer.parseInt(p[1]), Boolean.parseBoolean(p[2]), p[3].isEmpty() ? List.of() : Arrays.stream(p[3].split(",")).map(Long::valueOf).toList());
+        return new ReviewSession(Long.parseLong(p[0]), Integer.parseInt(p[1]), Boolean.parseBoolean(p[2]), p[3].isEmpty() ? List.of()
+                : Arrays.stream(p[3].split(",")).map(Long::valueOf).toList());
     }
 
     public ReviewSession asking(long card) {

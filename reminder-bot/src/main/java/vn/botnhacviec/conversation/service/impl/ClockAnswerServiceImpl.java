@@ -32,21 +32,25 @@ public class ClockAnswerServiceImpl implements ClockAnswerService {
     public Optional<String> answer(FeatureMessage message) {
         String said = message.folded();
         if (NOT_A_CLOCK_QUESTION.matcher(said).matches()) return Optional.empty();
-        if (TODAY_DATE.matcher(said).matches()) return Optional.of(PlainQuestionMessages.TODAY.formatted(VnFormat.dayName(message.today().getDayOfWeek()), DAY.format(message.today())));
+        if (TODAY_DATE.matcher(said).matches()) return Optional.of(PlainQuestionMessages.TODAY.formatted(VnFormat.dayName(message.today()
+                .getDayOfWeek()), DAY.format(message.today())));
         if (!ASK_TIME.matcher(said).matches()) return Optional.empty();
         for (var place : WorldClockPlaces.ZONES.entrySet()) {
             Matcher name = place.getKey().matcher(said);
             if (!name.find()) continue;
             LocalDateTime there = time.nowIn(place.getValue());
             String where = PLACE_PREFIX.matcher(message.text().substring(name.start(), name.end())).replaceFirst("");
-            return Optional.of(PlainQuestionMessages.TIME_THERE.formatted(where, VnFormat.time(there.toLocalTime()), VnFormat.dayName(there.getDayOfWeek()), DAY.format(there.toLocalDate()), difference(message.now(), there)));
+            return Optional.of(PlainQuestionMessages.TIME_THERE.formatted(where, VnFormat.time(there.toLocalTime()),
+                    VnFormat.dayName(there.getDayOfWeek()), DAY.format(there.toLocalDate()), difference(message.now(), there)));
         }
         if (SOMEWHERE_ELSE.matcher(said).matches()) return Optional.of(PlainQuestionMessages.UNKNOWN_PLACE);
-        return Optional.of(PlainQuestionMessages.TIME_HERE.formatted(VnFormat.time(message.now().toLocalTime()), VnFormat.dayName(message.today().getDayOfWeek()), DAY.format(message.today())));
+        return Optional.of(PlainQuestionMessages.TIME_HERE.formatted(VnFormat.time(message.now().toLocalTime()),
+                VnFormat.dayName(message.today().getDayOfWeek()), DAY.format(message.today())));
     }
 
     private static String difference(LocalDateTime here, LocalDateTime there) {
-        long minutes = Math.round(Duration.between(here, there).toMinutes() / (double) ConversationLimits.ZONE_STEP_MINUTES) * ConversationLimits.ZONE_STEP_MINUTES;
+        long minutes = Math.round(Duration.between(here, there)
+                .toMinutes() / (double) ConversationLimits.ZONE_STEP_MINUTES) * ConversationLimits.ZONE_STEP_MINUTES;
         return minutes == 0 ? "" : (minutes > 0 ? PlainQuestionMessages.AHEAD : PlainQuestionMessages.BEHIND).formatted(VnFormat.duration(Math.abs(minutes)));
     }
 }
