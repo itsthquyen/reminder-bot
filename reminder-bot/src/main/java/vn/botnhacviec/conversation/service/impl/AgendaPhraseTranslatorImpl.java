@@ -155,27 +155,27 @@ public class AgendaPhraseTranslatorImpl implements AgendaPhraseTranslator {
             String key = EverydayText.noun(when.group(1));
             var hits = reminders.upcoming(turn.user.getId()).stream()
                     .filter(r -> !key.isEmpty() && (" " + ChatLanguage.fold(r.getContent()) + " ").contains(" " + key + " ")).toList();
-            if (!hits.isEmpty()) return Decision.of(PhraseStep.say(AgendaPhraseTranslatorMessages.AGENDA_TEXT.formatted(String.join("\n",
+            if (!hits.isEmpty()) return Decision.of(PhraseStep.say(AgendaPhraseTranslatorMessages.DAY_TITLE.formatted(String.join("\n",
                     hits.stream().limit(ConversationLimits.MATCHES_SHOWN)
                     .map(r -> r.getContent() + " · " + VnFormat.when(EverydayText.at(r, turn.user), turn.today)).toList()))));
         }
         // "cho mình xem các báo thức đã đặt", "lời nhắc tiếp theo là gì", "cuộc họp với Nam mấy giờ"
-        if (!AgendaPhraseTranslatorPatterns.AGENDA_PATTERN.matcher(turn.f).matches()
+        if (!AgendaPhraseTranslatorPatterns.HAS_ITEM_WORD.matcher(turn.f).matches()
                 || !AgendaPhraseTranslatorPatterns.XEM_HIEN_THI_LIET.matcher(turn.f).matches()
                 || AgendaPhraseTranslatorPatterns.HAY_LAM_ON_GIUP.matcher(turn.f).matches()
                         && !AgendaPhraseTranslatorPatterns.MAY_GIO_NAO_KHI.matcher(turn.f).matches()
                 || AgendaPhraseTranslatorPatterns.AM_LICH_DUONG_SU.matcher(turn.f).matches()) return Decision.of(null);
         String rest =
                 Rewrite.apply(turn.f,
-                        Rewrite.every(AgendaPhraseTranslatorPatterns.AGENDA_PATTERN_3, " "),
+                        Rewrite.every(AgendaPhraseTranslatorPatterns.ITEM_WORD, " "),
                         Rewrite.every(AgendaPhraseTranslatorPatterns.CHO_MINH_TOI_TUI, " "),
-                        Rewrite.every(AgendaPhraseTranslatorPatterns.AGENDA_PATTERN_2, " "))
+                        Rewrite.every(AgendaPhraseTranslatorPatterns.NOT_PLAIN_CHARS, " "))
                         .replaceAll("\\s+", " ").strip();
         if (rest.isEmpty()) return Decision.of(turn.from == null ? PhraseStep.as("/list")
                 : showAgenda(turn.user, turn.account, turn.from, turn.to, turn.part, turn.today));
         var hits = reminders.upcoming(turn.user.getId()).stream()
                 .filter(r -> (" " + ChatLanguage.fold(r.getContent()) + " ").contains(" " + rest + " ")).toList();
-        return Decision.of(hits.isEmpty() ? null : PhraseStep.say(AgendaPhraseTranslatorMessages.AGENDA_TEXT.formatted(String.join("\n",
+        return Decision.of(hits.isEmpty() ? null : PhraseStep.say(AgendaPhraseTranslatorMessages.DAY_TITLE.formatted(String.join("\n",
                 hits.stream().limit(ConversationLimits.MATCHES_SHOWN)
                 .map(r -> r.getContent() + " · " + VnFormat.when(EverydayText.at(r, turn.user), turn.today)).toList()))));
     }
@@ -194,7 +194,7 @@ public class AgendaPhraseTranslatorImpl implements AgendaPhraseTranslator {
                 at = rule.nextAfter(at);
             }
         }
-        String title = AgendaPhraseTranslatorMessages.AGENDA_TEXT_TEXT.formatted((from.equals(to)
+        String title = AgendaPhraseTranslatorMessages.DAY_AND_ITEMS.formatted((from.equals(to)
                 ? VnFormat.dayName(from.getDayOfWeek()) + " " + EverydayText.DAY.format(from)
                         : EverydayText.DAY.format(from) + " – " + EverydayText.DAY.format(to)),
                         switch (part) { case ConversationWords.SANG -> AgendaPhraseTranslatorMessages.BUOI_SANG;

@@ -52,8 +52,8 @@ public class MediaDraftServiceImpl implements MediaDraftService {
         var money = spending.mediaPreview(user,account,heard,voice,direction);
         if (money.isPresent()) {
             var draft = money.get();
-            return new OutgoingMessage((voice ? ConversationMessages.RECOGNIZED_TEXT.formatted(text)
-                    : ConversationMessages.RECOGNIZED_TEXT_2) + draft.text(),draft.buttons());
+            return new OutgoingMessage((voice ? ConversationMessages.HEARD_LINE.formatted(text)
+                    : ConversationMessages.RECEIPT_MARK) + draft.text(),draft.buttons());
         }
         if (voice) {
             // Lịch lặp, nhắc trước hoặc chưa nói giờ: đọc lại và chờ người dùng đồng ý
@@ -64,9 +64,9 @@ public class MediaDraftServiceImpl implements MediaDraftService {
                     && ChatInputParser.notePrefix(heard).isEmpty()
                             && (!asked || parsed.recurrence() != null || parsed.remindBefore() != null || parsed.timeDefaulted())) {
                 var offer = choicePromptService.propose(user,account,heard,parsed).text();
-                if (offer.contains(ConversationMessages.NHAN)) return ReplyBuilder.text(ConversationMessages.RECOGNIZED_TEXT_3.formatted(text, offer));
+                if (offer.contains(ConversationMessages.NHAN)) return ReplyBuilder.text(ConversationMessages.HEARD_THEN_REPLY.formatted(text, offer));
             }
-            return ReplyBuilder.text(ConversationMessages.RECOGNIZED_TEXT_3.formatted(text, plans.voice(user,account,heard)));
+            return ReplyBuilder.text(ConversationMessages.HEARD_THEN_REPLY.formatted(text, plans.voice(user,account,heard)));
         }
         return ReplyBuilder.text(ConversationMessages.CHUA_GHI_CAN_MOT_TONG.formatted((ChatLanguage.sensitive(text) ? "" : "\n" + text)));
     }

@@ -41,7 +41,7 @@ public final class DialogueVietnamesePatterns {
             Pattern.compile("(?:bua ni|hom ni|bua nay|hom nay|nay|hnay) (?:tui |minh |toi |t )?(?:da )?(?:xai|tieu|chi|ton|het)(?: het| tong)? (?:nhieu|bao nhieu|bao nhiu|bn|bnh|may dong|may tien)(?: tien)?(?: roi| vay| dzay| z| za| ta| ha| rua| bot| nhi)*");
     public static final Pattern LAI = Pattern.compile("(?iuU).*\\blãi\\b.*");
     public static final Pattern TOI_MINH_TUI_TO = Pattern.compile("^(?:toi|minh|tui|to|em|t|da|vua|moi) .*");
-    public static final Pattern EXPAND_PATTERN = Pattern.compile("[\\p{L} ]+");
+    public static final Pattern LETTERS_ONLY = Pattern.compile("[\\p{L} ]+");
     public static final Pattern TRA = Pattern.compile("(?iuU)^(?:trà|trá) .*");
     public static final Pattern DA_MOI_VUA = Pattern.compile("^"+ME+"(?:da|moi|vua) .*");
     public static final Pattern ROI_RUI_XONG_DO = Pattern.compile(".* (?:roi|rui|r|xong|roi do)$");

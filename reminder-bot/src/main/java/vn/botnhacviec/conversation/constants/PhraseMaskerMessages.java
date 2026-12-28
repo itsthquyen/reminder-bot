@@ -4,9 +4,9 @@ package vn.botnhacviec.conversation.constants;
 public final class PhraseMaskerMessages {
 
     // mask
-    public static final String MASK_TEXT = "[đường dẫn]";
-    public static final String MASK_TEXT_2 = "[tên]";
-    public static final String MASK_TEXT_3 = "[số]";
+    public static final String HIDDEN_LINK = "[đường dẫn]";
+    public static final String HIDDEN_NAME = "[tên]";
+    public static final String HIDDEN_NUMBER = "[số]";
 
     private PhraseMaskerMessages() {
     }

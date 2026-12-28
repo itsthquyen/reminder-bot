@@ -17,11 +17,11 @@ public final class TransactionInterpreterPatterns {
         """;
 
     // prepare
-    public static final Pattern PREPARE_PATTERN = Pattern.compile(".*[<>{}?@=:/].*");
+    public static final Pattern UNSUPPORTED_CHARS = Pattern.compile(".*[<>{}?@=:/].*");
     public static final Pattern NHAC_MAI_SAP_SE = 
             Pattern.compile(".*\\b(?:nhac|mai|sap|se|neu|ko|hok|khong|du tinh|gia su|dinh|bao nhieu|tuan sau|hom qua|hom kia|ngay|thang|vi|chuyen|vay|muon|tra no|no|ung|chia|hoan|tong|trong do|gom|rut|du kien|xoa|sua|sdt|cccd|otp|usd|eur)\\b.*");
-    public static final Pattern PREPARE_PATTERN_2 = Pattern.compile(".*\\d.*");
-    public static final Pattern PREPARE_PATTERN_3 = Pattern.compile("<M\\d+>");
+    public static final Pattern HAS_DIGIT = Pattern.compile(".*\\d.*");
+    public static final Pattern AMOUNT_SLOT = Pattern.compile("<M\\d+>");
     public static final Pattern THU_CHI = Pattern.compile("THU|CHI");
     public static final Pattern PREPARE_PATTERN_0_79 = Pattern.compile("[\\p{L}][\\p{L} '.-]{0,79}");
     public static final Pattern VA_ROI = Pattern.compile("(?iuU)\\s*(?:;|,\\s+|\\s+(?:và|va|rồi|roi)\\s+)\\s*");

@@ -44,7 +44,7 @@ public final class TimeWordsPatterns {
     public static final Pattern TI_NUA_LAT_CHUT = Pattern.compile(F + "\\b(?:tí nữa|lát nữa|chút nữa|tẹo nữa|lát)(?= .*\\d)[, ]+");
     public static final Pattern TI_NUA_LAT_CHUT_2 = 
             Pattern.compile(F + "\\b(?:tí nữa|lát nữa|chút nữa|tẹo nữa|tí|lát)(?: tầm| khoảng| chừng| độ)? (\\d{1,3}) ?(phút|p|tiếng)(?! ?\\d)(?: nữa)?\\b");
-    public static final Pattern NORMALIZE_PATTERN_2 = Pattern.compile(" {2,}");
+    public static final Pattern EXTRA_SPACES = Pattern.compile(" {2,}");
 
     // holidays
     public static final Pattern DEM_NGAY_DIP_LE = 

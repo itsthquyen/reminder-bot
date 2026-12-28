@@ -43,7 +43,7 @@ public final class TeamReplyBuilder {
             sb.append(TeamReplyBuilderMessages.KHONG_CO_HAN);
         }
         if (!canDm) {
-            sb.append(TeamReplyBuilderMessages.ASSIGNED_TEXT).append(assigneeName).append(TeamReplyBuilderMessages.CHUA_NHAN_RIENG_VOI)
+            sb.append(TeamReplyBuilderMessages.WARNING_MARK).append(assigneeName).append(TeamReplyBuilderMessages.CHUA_NHAN_RIENG_VOI)
                     .append(botUsername == null || botUsername.isBlank() ? "bot" : "@" + botUsername)
                     .append(TeamReplyBuilderMessages.NEN_MINH_SE_NHAC_TRONG);
         }
@@ -61,7 +61,7 @@ public final class TeamReplyBuilder {
             return OutgoingMessage.of(sb.append(TeamReplyBuilderMessages.CHUA_CO_VIEC_NAO_GIAO).toString());
         }
         for (Task t : open) {
-            sb.append('\n').append(t.isOverdue(p.now()) ? TeamReplyBuilderMessages.PROGRESS_TEXT : "⏳ #").append(t.getId()).append(' ')
+            sb.append('\n').append(t.isOverdue(p.now()) ? TeamReplyBuilderMessages.OPEN_TASK_MARK : "⏳ #").append(t.getId()).append(' ')
                     .append(t.getTitle()).append(" — ").append(names.apply(t.getAssigneeId()));
             if (t.getDeadline() != null) {
                 sb.append(TeamReplyBuilderMessages.HAN_2).append(when(t.getDeadline(), zone, today));
@@ -72,7 +72,7 @@ public final class TeamReplyBuilder {
             if (shown++ == 5) {
                 break;
             }
-            sb.append(TeamReplyBuilderMessages.PROGRESS_TEXT_2).append(t.getId()).append(' ').append(t.getTitle()).append(" — ")
+            sb.append(TeamReplyBuilderMessages.DONE_TASK_MARK).append(t.getId()).append(' ').append(t.getTitle()).append(" — ")
                     .append(names.apply(t.getAssigneeId()));
         }
         sb.append(TeamReplyBuilderMessages.XONG_VIEC_NAO_THI_GO)
@@ -87,7 +87,7 @@ public final class TeamReplyBuilder {
         StringBuilder sb = new StringBuilder(TeamReplyBuilderMessages.VIEC_NHOM_CUA_BAN.formatted(list.size()));
         for (MyTask m : list) {
             Task t = m.task();
-            sb.append('\n').append(t.isOverdue(now) ? TeamReplyBuilderMessages.PROGRESS_TEXT : "⏳ #").append(t.getId()).append(' ')
+            sb.append('\n').append(t.isOverdue(now) ? TeamReplyBuilderMessages.OPEN_TASK_MARK : "⏳ #").append(t.getId()).append(' ')
                     .append(t.getTitle()).append(" [").append(m.workspaceName()).append(']');
             if (t.getDeadline() != null) {
                 sb.append(TeamReplyBuilderMessages.HAN_2).append(when(t.getDeadline(), zone, today));

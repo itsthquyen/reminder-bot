@@ -14,7 +14,7 @@ public final class EverydayTextMessages {
     public static final String HOM_NAY = "hôm nay";
 
     // money
-    public static final String MONEY_TEXT = "%,d đ";
+    public static final String AMOUNT_IN_DONG = "%,d đ";
 
     private EverydayTextMessages() {
     }

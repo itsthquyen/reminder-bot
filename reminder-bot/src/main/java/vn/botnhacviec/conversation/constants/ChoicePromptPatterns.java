@@ -6,13 +6,13 @@ import java.util.regex.Pattern;
 public final class ChoicePromptPatterns {
 
     // unsure
-    public static final Pattern UNSURE_PATTERN_2 = Pattern.compile("(?sU).*\\p{L}{2,}.*");
+    public static final Pattern HAS_WORD = Pattern.compile("(?sU).*\\p{L}{2,}.*");
 
     // choices
-    public static final Pattern CHOICES_PATTERN = Pattern.compile("[.!?]+$");
-    public static final Pattern CHOICES_PATTERN_2 = Pattern.compile(EverydayTextPatterns.AMT);
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
+    public static final Pattern AMOUNT = Pattern.compile(EverydayTextPatterns.AMT);
     public static final Pattern ANH_CHI_EM_CO = Pattern.compile("(?U)(?:(?:anh|chị|em|cô|chú|bác|bạn) )?\\p{Lu}\\p{L}*(?: \\p{Lu}\\p{L}*)?");
-    public static final Pattern CHOICES_PATTERN_3 = Pattern.compile("^(.+) (\\d{1,3})$");
+    public static final Pattern NAME_THEN_NUMBER = Pattern.compile("^(.+) (\\d{1,3})$");
 
     // propose
     public static final Pattern RIENG_THI_LA_BAY = 

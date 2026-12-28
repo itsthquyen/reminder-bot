@@ -152,7 +152,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
 
     /** Một khoản trong danh sách. */
     private Decision<Optional<OutgoingMessage>> readItem(BatchPreview batch, String part) {
-        String input = ExpenseBatchPatterns.PREVIEW_PATTERN.matcher(part.strip().replaceAll("\\s+", " ")).replaceFirst("");
+        String input = ExpenseBatchPatterns.ENDING_STOPS.matcher(part.strip().replaceAll("\\s+", " ")).replaceFirst("");
         try {
             var explicit = day(ChatLanguage.fold(input), batch.today);
             if (explicit != null) batch.day = explicit;

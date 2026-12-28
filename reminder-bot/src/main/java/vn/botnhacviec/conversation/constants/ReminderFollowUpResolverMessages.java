@@ -8,7 +8,7 @@ public final class ReminderFollowUpResolverMessages {
             "ok oke okie ừ uh vâng dạ rồi mình tôi vừa mới đánh dấu đã cho hết xong xuôi làm hoàn thành done lâu đó nhé nha đấy à uống gọi tắt ăn đi tưới nộp mua việc này";
 
     // fired
-    public static final String FIRED_TEXT = "👍";
+    public static final String THUMBS_UP = "👍";
     public static final String LAN_TOI = "\n🔁 Lần tới: %s";
     public static final String DA_DANH_DAU_XONG = "✅ Đã đánh dấu xong: %s%s";
     public static final String NHAC_TIEP_SAU_HOAN_DOI = 
@@ -36,10 +36,10 @@ public final class ReminderFollowUpResolverMessages {
             "nó hàng mỗi hằng theo ngày tuần tháng nào cũng hôm đều nhắc lặp chạy một 1 lần lịch cố định kỳ như cứ daily";
     public static final String AY_THE_MAY_GIO_HOM = 
             "ấy thế mấy giờ hôm nào đặt gì đấy lịch lúc rồi xem lại nhắc đọc chưa đã được lưu khi ngày bữa việc mai";
-    public static final String REMINDER_TEXT = "\n🔁 %s";
+    public static final String REPEAT_LINE = "\n🔁 %s";
     public static final String DA_DAT_ROI_TOI_GIO = "📅 %s · %s%s\nĐã đặt rồi, tới giờ mình nhắc bạn.";
     public static final String MAY_GIO_KHI_NAO_LUC = "mấy giờ khi nào lúc hôm ngày ấy thế bữa";
-    public static final String REMINDER_TEXT_2 = "📅 %s · %s";
+    public static final String WHEN_AND_WHAT = "📅 %s · %s";
     public static final String DUOC_KHONG = "được không";
     public static final String KHONG_PHAI = "không phải";
     public static final String CUNG_VAY_THE_NHU_CA = "cũng vậy thế y như cả thêm nhắc giờ đó chang copy lịch lúc";

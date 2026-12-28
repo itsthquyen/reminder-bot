@@ -62,7 +62,7 @@ public class MessageSendingServiceImpl implements MessageSendingService {
 
     @Override
     public Optional<String> resolveChoice(Long accountId, String text) {
-        if (text == null || !MessageSendingPatterns.RESOLVE_CHOICE_PATTERN.matcher(text.strip()).matches()) {
+        if (text == null || !MessageSendingPatterns.ONE_DIGIT.matcher(text.strip()).matches()) {
             return Optional.empty();
         }
         int n = Integer.parseInt(text.strip());

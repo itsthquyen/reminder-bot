@@ -125,7 +125,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
                         .ifPresent(x->x.setStatus(Reminder.Status.CANCELLED)));
                 return Decision.of(true);
             }
-            String balance=String.format(java.util.Locale.GERMANY,ReminderDeliveryMessages.DELIVER_TEXT,debt.get().amount());
+            String balance=String.format(java.util.Locale.GERMANY,ReminderDeliveryMessages.AMOUNT_IN_DONG,debt.get().amount());
             job.msg=new OutgoingMessage(ReminderDeliveryMessages.HIEN_CON_NO_DANH_DAU.formatted(job.msg.text(), debt.get().name(), balance),job.msg.buttons());
         }
         return Decision.next();

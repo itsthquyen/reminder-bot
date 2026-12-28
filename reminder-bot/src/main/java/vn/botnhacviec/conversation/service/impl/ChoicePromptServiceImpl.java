@@ -92,7 +92,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
     public OutgoingMessage unsure(long account, String text, boolean question, OutgoingMessage plain) {
         String s = text.strip();
         if (s.length() < 3 || s.length() > ConversationLimits.MAX_UNSURE_TEXT || s.startsWith("/") || ChatLanguage.sensitive(s)
-                || !ChoicePromptPatterns.UNSURE_PATTERN_2.matcher(s).matches()) return plain;
+                || !ChoicePromptPatterns.HAS_WORD.matcher(s).matches()) return plain;
         if (question) return ask(account, ChoicePromptMessages.MINH_KHONG_THAY_BAN_LUU, null,
                 new ChoiceOption(ChoicePromptMessages.LICH_SAP_TOI, "/list"),
                         new ChoiceOption(ChoicePromptMessages.CHI_TIEU_HOM_NAY, ChoicePromptMessages.TONG_CHI_HOM_NAY),
@@ -107,9 +107,9 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
     @Override
     public OutgoingMessage choices(long uid, long account, String text, OutgoingMessage reply) {
         if (!reply.buttons().isEmpty()) return reply;
-        String spoken = MoneyWords.expand(ChoicePromptPatterns.CHOICES_PATTERN.matcher(TextNormalizer.nfc(text).strip()).replaceFirst(""));
+        String spoken = MoneyWords.expand(ChoicePromptPatterns.ENDING_PUNCTUATION.matcher(TextNormalizer.nfc(text).strip()).replaceFirst(""));
         if (reply.text().startsWith(ChoicePromptMessages.DAY_LA_TIEN_VAO_HAY)) {
-            var m = ChoicePromptPatterns.CHOICES_PATTERN_2.matcher(ChatLanguage.fold(spoken));
+            var m = ChoicePromptPatterns.AMOUNT.matcher(ChatLanguage.fold(spoken));
             if (!m.find()) return reply;
             String amount = EverydayText.compact(spoken.substring(m.start(1), m.end(1)));
             String who = (spoken.substring(0, m.start(1)) + " " + spoken.substring(m.end(1))).replaceAll("\\s+", " ").strip();
@@ -135,7 +135,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
             return ask(account, question, null, options.toArray(ChoiceOption[]::new));
         }
         if (reply.text().startsWith(ChoicePromptMessages.SO_TIEN_CHUA_CO_DON)) {
-            var m = ChoicePromptPatterns.CHOICES_PATTERN_3.matcher(spoken);
+            var m = ChoicePromptPatterns.NAME_THEN_NUMBER.matcher(spoken);
             if (!m.matches()) return reply;
             long n = Long.parseLong(m.group(2));
             return ask(account, reply.text(), null, new ChoiceOption(EverydayText.money(n * 1000), m.group(1) + " " + n + "k"),

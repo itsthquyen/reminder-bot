@@ -8,6 +8,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.daily.constants.NewsFeeds;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
@@ -49,20 +50,6 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     private static final int MORNING_HEADLINES = 5;
     private static final String HOME_FEED = "/home.rss";
     private static final String HOT_FEED = "/su-kien.rss";
-    /** Chủ đề → tên tệp RSS và tên hiện cho người dùng. */
-    private static final Map<String, String[]> FEEDS =
-            Map.ofEntries(feed("the thao", "the-thao", DailyInfoMessages.THE_THAO), feed("bong da", "the-thao", DailyInfoMessages.THE_THAO),
-            feed("kinh te", "kinh-doanh", "kinh doanh"), feed("kinh doanh", "kinh-doanh", "kinh doanh"),
-                    feed("tai chinh", "kinh-doanh", "kinh doanh"), feed("chung khoan", "kinh-doanh", "kinh doanh"),
-            feed("the gioi", "the-gioi", DailyInfoMessages.THE_GIOI), feed("quoc te", "the-gioi", DailyInfoMessages.THE_GIOI),
-                    feed("phap luat", "phap-luat", DailyInfoMessages.PHAP_LUAT), feed("giai tri", "giai-tri", DailyInfoMessages.GIAI_TRI),
-                    feed("showbiz", "giai-tri", DailyInfoMessages.GIAI_TRI),
-            feed("cong nghe", "cong-nghe", DailyInfoMessages.CONG_NGHE), feed("suc khoe", "suc-khoe", DailyInfoMessages.SUC_KHOE),
-                    feed("giao duc", "giao-duc", DailyInfoMessages.GIAO_DUC),
-            feed("thoi su", "thoi-su", DailyInfoMessages.THOI_SU), feed("chinh tri", "thoi-su", DailyInfoMessages.THOI_SU),
-                    feed("trong nuoc", "thoi-su", DailyInfoMessages.THOI_SU));
-
-    private static Map.Entry<String, String[]> feed(String word, String file, String name) { return Map.entry(word, new String[]{file, name}); }
 
     private static final UserPlace DEFAULT = new UserPlace(DailyInfoMessages.HA_NOI, 21.0285, 105.8542);
     private record Cached<T>(T value, Instant until) {}
@@ -135,7 +122,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     /** Hỏi thời tiết, tin tức hay đặt nơi mặc định. */
     private Decision<Optional<String>> readQuestion(DailyQuestion turn) {
         turn.text = TextNormalizer.nfc(turn.text);
-        turn.clean = DailyInfoPatterns.REPLY_PATTERN.matcher(turn.text.strip()).replaceFirst("").strip();
+        turn.clean = DailyInfoPatterns.ENDING_PUNCTUATION.matcher(turn.text.strip()).replaceFirst("").strip();
         turn.f = ChatLanguage.fold(turn.clean);
         if (turn.f.length() > DailyLimits.MAX_QUESTION) return Decision.of(Optional.empty());
         turn.command = DailyInfoPatterns.COMMAND.matcher(turn.f);
@@ -162,7 +149,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
                 : turn.set.group(2))));
         if (turn.news) {
             var topic = DailyInfoPatterns.TOPIC.matcher(turn.f);
-            String[] feed = topic.find() ? FEEDS.get(topic.group(1)) : null;
+            String[] feed = topic.find() ? NewsFeeds.BY_TOPIC.get(topic.group(1)) : null;
             // Chỉ nguồn mặc định có tệp riêng cho từng chủ đề
             boolean byTopic = feed != null && newsUrl.endsWith("/home.rss");
             String section = byTopic ? newsSection(DailyLimits.HEADLINES, DailyInfoPatterns.HOME_RSS.matcher(newsUrl)
@@ -176,7 +163,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     /** Tên nơi là phần còn lại sau khi bỏ các từ hỏi thời tiết. */
     private Decision<Optional<String>> findPlace(DailyQuestion turn) {
-        turn.where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(turn.clean).replaceAll(" ")).replaceAll(" ")
+        turn.where = DailyInfoPatterns.NOT_LETTER_OR_SPACE.matcher(DailyInfoPatterns.WORDS.matcher(turn.clean).replaceAll(" ")).replaceAll(" ")
                 .replaceAll("\\s+", " ").strip();
         var tricky = DailyInfoPatterns.TRICKY_PLACE.matcher(turn.clean);
         if (tricky.find()) turn.where = tricky.group(1);
@@ -384,7 +371,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     private String newsSection(int count, String url, String title) {
         var headlines = headlines(url);
         if (headlines.isEmpty()) return "";
-        var out = new StringBuilder(DailyInfoMessages.NEWS_SECTION_TEXT).append(title).append(DailyInfoMessages.DAN_TRI);
+        var out = new StringBuilder(DailyInfoMessages.NEWS_MARK).append(title).append(DailyInfoMessages.DAN_TRI);
         headlines.stream().limit(count).forEach(h -> out.append("\n• ").append(h.title()).append('\n').append(h.link()));
         return out.toString();
     }

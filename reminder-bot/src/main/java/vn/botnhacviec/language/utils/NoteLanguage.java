@@ -10,7 +10,7 @@ public final class NoteLanguage {
     private NoteLanguage() {}
 
     private static String question(String input) {
-        String text=NoteLanguagePatterns.NHE_NHI_NHA_VOI.matcher(NoteLanguagePatterns.QUESTION_PATTERN.matcher(input.strip())
+        String text=NoteLanguagePatterns.NHE_NHI_NHA_VOI.matcher(NoteLanguagePatterns.ENDING_PUNCTUATION.matcher(input.strip())
                 .replaceFirst("").strip()).replaceFirst("");
         return NoteLanguagePatterns.POLITE.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
     }
@@ -81,7 +81,7 @@ public final class NoteLanguage {
         if(about.matches()) return NoteLanguagePatterns.MOI_NHAT_GAN_VAY.matcher(about.group(1)).replaceFirst("").strip();
         f=NoteLanguagePatterns.READ.matcher(f).replaceFirst("").strip();
         f=NoteLanguagePatterns.GAN_DAY_MOI_GHI.matcher(f).replaceFirst("");
-        if (NoteLanguagePatterns.TOPIC_PATTERN.matcher(f).matches())
+        if (NoteLanguagePatterns.HAS_TAG.matcher(f).matches())
             f=NoteLanguagePatterns.TIM_LOC_XEM_LIET_2.matcher(f).replaceFirst("");
         return Rewrite.apply(NoteLanguagePatterns.MOI_NHAT_GAN_CUOI_2.matcher(
                 NoteLanguagePatterns.TOI_MINH_TUI_EM.matcher(NoteLanguagePatterns.GHI_CHU_NOTE.matcher(f).replaceFirst("").strip())

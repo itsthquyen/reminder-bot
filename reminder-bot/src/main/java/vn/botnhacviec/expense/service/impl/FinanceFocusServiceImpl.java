@@ -77,7 +77,7 @@ public class FinanceFocusServiceImpl implements FinanceFocusService {
 
     @Override
     public Optional<Long> debtForReminder(long uid,long account,String text) {
-        String f=FinanceFocusPatterns.DEBT_FOR_REMINDER_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("");
+        String f=FinanceFocusPatterns.ENDING_STOPS.matcher(ChatLanguage.fold(text)).replaceFirst("");
         if(!f.contains(ExpenseWords.NHAC) || !f.contains(ExpenseWords.TRA_)) return Optional.empty();
         var state=memory.load(uid,account);
         var matches=ledger.side(uid,false).stream().filter(d->d.amount()>0 && (

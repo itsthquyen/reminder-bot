@@ -19,13 +19,13 @@ public final class ExpenseCommandParserPatterns {
     public static final Pattern RECEIPTS = Pattern.compile("\\b(?:thu nhap|tong thu|khoan thu|tien vao|thu ve|thu duoc|kiem duoc|nhan (?:duoc )?(?:bao nhieu|bn|may tien)|thu bao nhieu|luong (?:bao nhieu|bn))\\b");
 
     // titleEdit
-    public static final Pattern TITLE_EDIT_PATTERN = Pattern.compile("[ \\t]+");
+    public static final Pattern SPACES = Pattern.compile("[ \\t]+");
     public static final Pattern SUA_DOI = Pattern.compile("(?iuU)^(?:sữa|đợi|đói) .*");
     public static final Pattern THANH_SANG_LA = Pattern.compile("(?iuU)^(?:thành|thanh|sang|là|la) +");
     public static final Pattern THANH_SANG_LA_2 = Pattern.compile("thanh|sang|la");
 
     // fixCommand
-    public static final Pattern FIX_COMMAND_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
 
     // period
     public static final Pattern HOM_NAY_QUA_KIA = 

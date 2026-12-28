@@ -39,7 +39,7 @@ public class DraftFollowUpResolverImpl implements DraftFollowUpResolver {
         if (lines.isEmpty()) return null;
         boolean plain = FollowUpText.plain(s);
         String spoken = FollowUpText.spokenMoney(s), m = ChatLanguage.fold(spoken);
-        var amount = MoneyFollowUpResolverPatterns.DRAFT_PATTERN.matcher(m);
+        var amount = MoneyFollowUpResolverPatterns.AMOUNT.matcher(m);
         if (amount.find()) {
             String value = EverydayText.compact(spoken.substring(amount.start(1), amount.end(1)));
             String rest = spoken.substring(0, amount.start(1)) + " " + spoken.substring(amount.end(1));
@@ -52,7 +52,7 @@ public class DraftFollowUpResolverImpl implements DraftFollowUpResolver {
                 return new PhraseStep(null, spending.addToDraft(uid, account, label, spending.value(value)));
             return null;
         }
-        var bare = MoneyFollowUpResolverPatterns.DRAFT_PATTERN_2.matcher(g);
+        var bare = MoneyFollowUpResolverPatterns.LABEL_THEN_NUMBER.matcher(g);
         if (bare.matches() && row(lines, bare.group(1), plain) >= 0
                 && FollowUpText.left(s.substring(bare.end(2)), FollowUpText.Words.of(FollowUpTextPatterns.BASE), plain).isEmpty())
             return new PhraseStep(null, spending.editDraft(uid, account, row(lines, bare.group(1), plain), Long.parseLong(bare.group(2)) * 1000));

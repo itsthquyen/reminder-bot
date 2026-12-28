@@ -11,7 +11,7 @@ public final class AssistantPatterns {
     public static final Pattern WIFI_MANG = Pattern.compile(".*\\b(?:wifi|mang)\\b.*");
 
     // deliver
-    public static final Pattern DELIVER_PATTERN = Pattern.compile("\\n{3,}");
+    public static final Pattern EXTRA_BLANK_LINES = Pattern.compile("\\n{3,}");
 
     private AssistantPatterns() {
     }

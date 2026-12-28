@@ -66,7 +66,7 @@ public class PrivateMessageServiceImpl implements PrivateMessageService {
         if (!adapter.supportsButtons()) {
             var choice = sender.resolveChoice(ctx.account().getId(), text);
             if (choice.isPresent()) return buttons.press(asButton(ctx, msg, adapter, choice.get()));
-            if (ConversationPatterns.ROUTE_PATTERN.matcher(text).matches()) {
+            if (ConversationPatterns.ONE_DIGIT.matcher(text).matches()) {
                 reply.send(ReplyBuilder.text(ConversationMessages.KHONG_CO_LUA_CHON_HOP));
                 return Optional.empty();
             }

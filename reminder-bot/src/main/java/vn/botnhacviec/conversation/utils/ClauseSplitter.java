@@ -118,7 +118,7 @@ public final class ClauseSplitter {
     }
 
     private static boolean money(String s) {
-        return MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(s))) && ClauseSplitterPatterns.MONEY_PATTERN_2.matcher(s).matches();
+        return MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(s))) && ClauseSplitterPatterns.HAS_WORD.matcher(s).matches();
     }
 
     /** Một lời nhắc trọn vẹn: có việc và có giờ hoặc ngày, không lặp. */

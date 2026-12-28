@@ -57,7 +57,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
 
     private long price(String input) {
         var match=MONEY.matcher(ChatLanguage.fold(input));
-        if(!match.matches() || match.group(2)==null && !MoneyPlanPatterns.PRICE_PATTERN_0.matcher(match.group(1)).matches())
+        if(!match.matches() || match.group(2)==null && !MoneyPlanPatterns.PLAIN_PRICE.matcher(match.group(1)).matches())
             throw new IllegalArgumentException(MoneyPlanMessages.CAN_SO_TIEN_KEM_DON);
         long n=parseAmount(match.group(1),match.group(2));
         if(n<0 || n>MoneyLimits.MAX_AMOUNT) throw new IllegalArgumentException(MoneyPlanMessages.VUOT_GIOI_HAN_SO_TIEN);
@@ -111,7 +111,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
 
     /** Hoàn tác, xem ví, xem số dư; câu của bộ khác thì nhường. */
     private Decision<MoneyPlanDecision> showWallets(PlanDraft plan) {
-        plan.text=MoneyPlanPatterns.PARSE_PATTERN.matcher(normalizeMoney(TextNormalizer.nfc(plan.raw.strip())).replaceAll("\\s+"," ")).replaceFirst("").strip();
+        plan.text=MoneyPlanPatterns.ENDING_PUNCTUATION.matcher(normalizeMoney(TextNormalizer.nfc(plan.raw.strip())).replaceAll("\\s+"," "))
+                .replaceFirst("").strip();
         plan.f=ChatLanguage.fold(plan.text);
         var undo=MoneyPlanPatterns.HOAN_TAC_HUY_HOA.matcher(plan.f);
         if(plan.ai==null && undo.matches() && !plan.raw.contains("?")) return Decision.of(undos.reversal(plan.uid,undo.group(1),plan.day));
@@ -306,7 +307,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             plan.self=true;
             return Decision.next();
         }
-        if(!MoneyPlanPatterns.PARSE_PATTERN_2.matcher(name).matches() || name.length()>ExpenseLimits.MAX_PERSON_NAME || !seen.add(key)
+        if(!MoneyPlanPatterns.PERSON_NAME.matcher(name).matches() || name.length()>ExpenseLimits.MAX_PERSON_NAME || !seen.add(key)
                 || MoneyPlanPatterns.NGUOI_CA_TOI_TINH.matcher(key).matches())
             return Decision.of(MoneyPlanDecision.say(MoneyPlanMessages.TEN_BI_TRUNG_HOAC_CHUA));
         String who=name;

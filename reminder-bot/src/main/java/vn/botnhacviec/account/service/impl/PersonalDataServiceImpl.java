@@ -66,7 +66,7 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         var entries = new ArrayList<Map<String,Object>>();
         try (ZipOutputStream zip = new ZipOutputStream(output)) {
             for(var doc:repository.findPersonalDocumentByUserId(uid)) {
-                String name=PersonalDataPatterns.EXPORT_PATTERN.matcher(crypto.decryptText((String)doc.get("title_enc"))).replaceAll("_");
+                String name=PersonalDataPatterns.UNSAFE_FILE_NAME.matcher(crypto.decryptText((String)doc.get("title_enc"))).replaceAll("_");
                 zip.putNextEntry(new ZipEntry("documents/"+doc.get("item_id")+"-"+name));
                 zip.write(crypto.decrypt(Base64.getDecoder().decode((String)doc.get("data_enc"))));
                 zip.closeEntry();

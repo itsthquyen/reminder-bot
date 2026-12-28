@@ -47,7 +47,7 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
     /** “Sửa thành 90k” khi sổ có nhiều người mà chưa rõ đang nói về ai: đưa tên cho bấm, không đoán. */
     private PhraseStep whose(long uid, long account, String s, boolean plain) {
         String spoken = FollowUpText.spokenMoney(s);
-        var amount = DebtFollowUpResolverPatterns.DEBT_PATTERN.matcher(ChatLanguage.fold(spoken));
+        var amount = DebtFollowUpResolverPatterns.AMOUNT.matcher(ChatLanguage.fold(spoken));
         var open = financeFocusService.balances(uid);
         if (open.isEmpty() || !amount.find() || !FollowUpText.marked(s) || EverydayText.bareAmount(s)) return null;
         String value = EverydayText.compact(spoken.substring(amount.start(1), amount.end(1)));
@@ -131,7 +131,7 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
 
     /** Câu có số tiền. */
     private Decision<PhraseStep> withAmount(DebtTalk turn) {
-        turn.amount = DebtFollowUpResolverPatterns.DEBT_PATTERN.matcher(turn.m);
+        turn.amount = DebtFollowUpResolverPatterns.AMOUNT.matcher(turn.m);
         if (turn.amount.find()) {
             return amountSaid(turn);
         }

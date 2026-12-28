@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class MessageSendingPatterns {
 
     // resolveChoice
-    public static final Pattern RESOLVE_CHOICE_PATTERN = Pattern.compile("[1-9]");
+    public static final Pattern ONE_DIGIT = Pattern.compile("[1-9]");
 
     private MessageSendingPatterns() {
     }

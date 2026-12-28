@@ -144,7 +144,7 @@ public class ExpenseSummaryServiceImpl implements ExpenseSummaryService {
                 : sum.month.plusMonths(1).atDay(1);
         Boolean onlyIncome = sum.scope == ReportScope.BOTH ? null : sum.scope == ReportScope.INCOME;
         sum.rows = repository.findReportRows(sum.uid, onlyIncome, sum.trip == null ? null : sum.trip.id(), sum.from, sum.to);
-        sum.result = new StringBuilder(ExpenseReportMessages.SUMMARY_TEXT)
+        sum.result = new StringBuilder(ExpenseReportMessages.SUMMARY_MARK)
                 .append(sum.trip == null ? ExpenseReportMessages.TAT_CA_GIAO_DICH : sum.trip.display());
         sum.source = sum.scope == ReportScope.INCOME ? IncomeSource.find(sum.f) : null;
         if (sum.source != null) {

@@ -37,12 +37,12 @@ public final class EverydayTextPatterns {
     public static final String HOW_MUCH = "(?:bao nhieu|bao nhiu|nhieu|nhiu|may dong|may tien|may|bn|bnh|the nao)(?: tien| dong)?(?: roi| the| nua| hen| ro)*";
 
     // bareAmount
-    public static final Pattern BARE_AMOUNT_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern CHI = Pattern.compile("^chi ");
-    public static final Pattern BARE_AMOUNT_PATTERN_2 = Pattern.compile(AMT);
+    public static final Pattern AMOUNT = Pattern.compile(AMT);
 
     // amountOnly
-    public static final Pattern AMOUNT_ONLY_PATTERN = Pattern.compile("[^\\p{L}\\d]+");
+    public static final Pattern NOT_LETTER_OR_DIGIT = Pattern.compile("[^\\p{L}\\d]+");
 
     // near
     public static final Pattern GIO_RUOI = Pattern.compile(F + "(?<!\\d)(\\d{1,2})(?:[:hg]| ?giờ| ?gio| rưỡi| ruoi)");

@@ -12,9 +12,9 @@ public final class ReminderReplyMessages {
     public static final String BAN_CHUA_CO_VIEC_NAO = "📭 Bạn chưa có việc nào sắp tới.";
     public static final String HET_DANH_SACH_XEM_LAI = "Hết danh sách. Xem lại bằng /list.";
     public static final String VIEC_SAP_TOI_2 = "📋 Việc sắp tới (%s)\n";
-    public static final String LIST_TEXT = "🔁 ";
+    public static final String REPEAT_MARK = "🔁 ";
     public static final String DEN_GIO = "⏰ Đến giờ: ";
-    public static final String DUE_TEXT = "\n🕗 ";
+    public static final String DUE_TIME_MARK = "\n🕗 ";
     public static final String CON = "\n📌 Còn ";
     public static final String NUA_LA_DEN_GIO = " nữa là đến giờ";
     public static final String LAN_TOI = "\n🔁 Lần tới: ";

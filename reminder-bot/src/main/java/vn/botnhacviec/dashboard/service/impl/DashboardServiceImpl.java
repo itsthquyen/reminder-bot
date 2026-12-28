@@ -159,7 +159,7 @@ public class DashboardServiceImpl implements DashboardService {
                 next = rule.nextAfter(start.minusMinutes(1));
             }
             while (next.isBefore(end)) {
-                out.add(new CalendarEventDto("reminder", r.getId(), DashboardMessages.CALENDAR_TEXT.formatted(r.getContent()), next.toString(),
+                out.add(new CalendarEventDto("reminder", r.getId(), DashboardMessages.REPEAT_TITLE.formatted(r.getContent()), next.toString(),
                         DashboardCodes.PENDING, null));
                 next = rule.afterOccurrence(next);
             }
@@ -168,7 +168,7 @@ public class DashboardServiceImpl implements DashboardService {
             if (t.deadlineAt() != null) {
                 LocalDateTime d = LocalDateTime.parse(t.deadlineAt());
                 if (!d.isBefore(start) && d.isBefore(end)) {
-                    out.add(new CalendarEventDto("task", t.id(), DashboardMessages.CALENDAR_TEXT_2.formatted(t.title()), t.deadlineAt(),
+                    out.add(new CalendarEventDto("task", t.id(), DashboardMessages.TASK_TITLE.formatted(t.title()), t.deadlineAt(),
                             t.status(), t.group()));
                 }
             }

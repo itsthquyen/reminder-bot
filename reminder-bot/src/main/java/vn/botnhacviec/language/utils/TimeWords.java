@@ -99,7 +99,7 @@ public final class TimeWords {
                 Rewrite.every(TimeWordsPatterns.NUA, TimeWordsMessages.NUA));
         s = holidays(s, today);
         s = repeats(s);
-        return TimeWordsPatterns.NORMALIZE_PATTERN_2.matcher(s).replaceAll(" ").strip();
+        return TimeWordsPatterns.EXTRA_SPACES.matcher(s).replaceAll(" ").strip();
     }
 
     private record Lunar(int start, int end, int day, int month, Optional<LocalDate> date) {

@@ -29,7 +29,7 @@ public final class ItemEditPatterns {
             + "(?: #(\\d{1,18}))?(?: di)?(?: nhe| nha| dum| giup minh| giup toi)?$");
 
     // handle
-    public static final Pattern HANDLE_PATTERN = Pattern.compile("[.!]+$");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
     public static final Pattern SUA_DOI_LAI_CAI = 
             Pattern.compile("(?:sua|doi)(?: lai)? (?:cai|khoan|giao dich) (?:vua roi|vua ghi|hoi nay|luc nay) (?:thanh|sang) \\d+(?:k|tr|d)");
     public static final Pattern CAI_MUC_VUA_ROI = Pattern.compile("(?:cai|muc) (?:vua roi|luc nay) huy(?: di)?");
@@ -53,14 +53,14 @@ public final class ItemEditPatterns {
     public static final Pattern SUA_DOI_LAI_THANH = Pattern.compile("(?:sua|doi)(?: lai)? (?:thanh |khoan thu ).*\\d.*");
     public static final Pattern RIENG_MAI_HOM_NAY = Pattern.compile("rieng (?:mai|hom nay) .+");
     public static final Pattern HUY_XOA_KHONG_KO = Pattern.compile("huy|huy xoa|khong|ko|k|khong xoa|dung xoa|thoi|bo qua|giu nguyen|cancel");
-    public static final Pattern HANDLE_PATTERN_2 = Pattern.compile("#?\\d{1,18}");
+    public static final Pattern NUMBERED_ID = Pattern.compile("#?\\d{1,18}");
     public static final Pattern OK_CO_DONG_XAC_2 = Pattern.compile("ok|co|dong y|xac nhan|yes|uh|u");
     public static final Pattern GHI_CHU_ANH_THONG = Pattern.compile(".*\\b(?:ghi chu|anh|thong tin)\\b.*");
     public static final Pattern LICH_LOI_NHAC = Pattern.compile(".*\\b(?:lich|loi nhac)\\b.*");
     public static final Pattern HUY_SUA_BO_QUA = Pattern.compile("(?:huy|huy sua|bo qua|thoi|khong sua nua|giu nguyen|cancel)[.!]*");
     public static final Pattern SUA_DOI_CHINH = Pattern.compile("^(?:sữa|đợi|đói|đội|chính)\\b.*");
     public static final Pattern SUA_DOI_CHINH_CAP = Pattern.compile("sua|doi|chinh|cap nhat");
-    public static final Pattern HANDLE_PATTERN_3 = Pattern.compile("#\\d{1,18}");
+    public static final Pattern HASH_ID = Pattern.compile("#\\d{1,18}");
     public static final Pattern SUA_CHINH_DOI_CAP = Pattern.compile("^(?:sua|chinh sua|doi|cap nhat|edit)(?: lai| thanh| sang| ghi chu| #|$).*");
     public static final Pattern NGMAI_MAI_HOM_NAY = Pattern.compile(".*\\b(?:ngmai|mai|hom nay|hnay|ngay kia|thu [2-7]|\\d+[hg]\\d*|\\d+p nx)\\b.*");
 

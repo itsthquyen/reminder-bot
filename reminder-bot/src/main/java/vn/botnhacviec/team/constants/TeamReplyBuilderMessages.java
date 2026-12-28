@@ -27,7 +27,7 @@ public final class TeamReplyBuilderMessages {
     public static final String TRUOC_1_NGAY_VA_2 = " trước 1 ngày và 2 giờ";
     public static final String TRUOC_HAN = " trước hạn";
     public static final String KHONG_CO_HAN = "\n(không có hạn)";
-    public static final String ASSIGNED_TEXT = "\n⚠️ ";
+    public static final String WARNING_MARK = "\n⚠️ ";
     public static final String CHUA_NHAN_RIENG_VOI = " chưa nhắn riêng với ";
     public static final String NEN_MINH_SE_NHAC_TRONG = " nên mình sẽ nhắc trong nhóm. Nhắn /start riêng với mình để nhận nhắc riêng nhé!";
     public static final String XONG = "✔️ Xong";
@@ -38,9 +38,9 @@ public final class TeamReplyBuilderMessages {
     public static final String DANG_LAM = " đang làm · 🔴 ";
     public static final String TRE_HAN = " trễ hạn\n";
     public static final String CHUA_CO_VIEC_NAO_GIAO = "\nChưa có việc nào. Giao việc: /giao @ten việc thứ 5 20h";
-    public static final String PROGRESS_TEXT = "🔴 #";
+    public static final String OPEN_TASK_MARK = "🔴 #";
     public static final String HAN_2 = " — hạn ";
-    public static final String PROGRESS_TEXT_2 = "\n✅ #";
+    public static final String DONE_TASK_MARK = "\n✅ #";
     public static final String XONG_VIEC_NAO_THI_GO = "\n\nXong việc nào thì gõ /xong <số>, vd /xong ";
 
     // myTasks

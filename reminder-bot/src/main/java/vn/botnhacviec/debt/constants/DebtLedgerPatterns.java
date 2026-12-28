@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class DebtLedgerPatterns {
 
     // create
-    public static final Pattern CREATE_PATTERN = Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
+    public static final Pattern PERSON_NAME = Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
 
     private DebtLedgerPatterns() {
     }

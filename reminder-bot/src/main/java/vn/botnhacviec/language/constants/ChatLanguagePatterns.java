@@ -32,8 +32,8 @@ public final class ChatLanguagePatterns {
     public static final Pattern LAM_NOP_BT = Pattern.compile("(?iu)(\\b(?:làm|lam|nộp|nop)\\s+)bt\\b");
     public static final Pattern BTVN = Pattern.compile("(?iuU)\\bbtvn\\b");
     public static final Pattern NHAC_REMIND_MK_TO = Pattern.compile("(?iu)^(?:nhac|nhắc|remind)\\s+(?:t|m|mk|tớ|to|tui|mình|mình ơi)\\s+");
-    public static final Pattern REMINDER_PATTERN = Pattern.compile("(?iuU)\\b(\\d{1,2})[hg]([0-5]\\d)p\\b");
-    public static final Pattern REMINDER_PATTERN_2 = Pattern.compile("(?iuU)\\b(\\d{1,2})[hg]r\\b");
+    public static final Pattern HOUR_MINUTE_P = Pattern.compile("(?iuU)\\b(\\d{1,2})[hg]([0-5]\\d)p\\b");
+    public static final Pattern HALF_HOUR_SHORT = Pattern.compile("(?iuU)\\b(\\d{1,2})[hg]r\\b");
     public static final Pattern TIENG_NX_NUA = Pattern.compile("(?iuU)\\b(\\d{1,2})\\s*(?:h|g|tieng|tiếng)\\s*(?:nx|nua|nữa)\\b");
     public static final Pattern PH_PHUT_MINS_NUA = Pattern.compile("(?iuU)\\b(\\d{1,3})\\s*(?:ph|phut|p|mins?)\\s*(?:nua|nữa|nx)\\b");
     public static final Pattern NUA_NX = Pattern.compile("(?iuU)\\b(\\d{1,3})\\s*['’]\\s*(?:nua|nữa|nx)\\b");

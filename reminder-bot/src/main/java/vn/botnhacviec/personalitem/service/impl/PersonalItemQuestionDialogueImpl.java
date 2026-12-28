@@ -106,7 +106,7 @@ public class PersonalItemQuestionDialogueImpl implements PersonalItemQuestionDia
             PersonalItemView stored=talk.find(t.uid(),PersonalItemKind.MEMORY,
                     salary?PersonalItemConversationMessages.NGAY_NHAN_LUONG:PersonalItemConversationMessages.GIO_LAM_VIEC);
             if(stored==null) return Answer.of(PersonalItemConversationMessages.CHUA_CO_THONG_TIN_NAY);
-            if(salary && PersonalItemConversationPatterns.ROUTE_PATTERN_3.matcher(stored.detail()).matches()) {
+            if(salary && PersonalItemConversationPatterns.DAY_OF_MONTH.matcher(stored.detail()).matches()) {
                 int day=Integer.parseInt(stored.detail());
                 var date=book.today(t.uid());
                 var month=YearMonth.from(date);
@@ -198,7 +198,7 @@ public class PersonalItemQuestionDialogueImpl implements PersonalItemQuestionDia
     /** Hỏi sinh nhật và thông tin đã nhớ. */
     private Optional<Answer> personQuestion(PersonalItemTurn t) {
         var recall=PersonalItemConversationPatterns.CON_BAO_LAU_DEN.matcher(t.f());
-        if(recall.matches() && !PersonalItemConversationPatterns.ROUTE_PATTERN_2.matcher(t.f()).matches()) {
+        if(recall.matches() && !PersonalItemConversationPatterns.HAS_DATE.matcher(t.f()).matches()) {
             String name = talk.person(t.uid(),recall.group(1),t.ctx());
             var item = name == null ? null : talk.find(t.uid(),PersonalItemKind.CONTACT,name);
             if (item != null) talk.focus(t.uid(),t.account(),item,PersonalItemCodes.OPEN);

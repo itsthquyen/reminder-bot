@@ -93,7 +93,7 @@ public class ShownItemMemoryServiceImpl implements ShownItemMemoryService {
 
     @Override
     public Optional<String> noteReference(AppUser user, long account, String raw) {
-        String input=ShownItemMemoryPatterns.NOTE_REFERENCE_PATTERN.matcher(TextNormalizer.nfc(raw.strip())).replaceFirst("").strip();
+        String input=ShownItemMemoryPatterns.ENDING_PUNCTUATION.matcher(TextNormalizer.nfc(raw.strip())).replaceFirst("").strip();
         String f=ChatLanguage.fold(input);
         var item=ShownItemMemoryPatterns.DOC_XEM_MO_GUI.matcher(f);
         if(!item.matches() && !NoteLanguage.followUp(input)) return Optional.empty();

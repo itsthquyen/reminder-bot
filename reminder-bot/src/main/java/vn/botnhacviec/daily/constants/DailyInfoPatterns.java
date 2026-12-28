@@ -23,10 +23,10 @@ public final class DailyInfoPatterns {
     public static final Pattern WORDS = Pattern.compile("(?iuU)\\b(?:thời tiết|thoi tiet|dự báo|trời|troi|hôm nay|hom nay|ngày mai|ngay mai|mai|mốt|ngày kia|ngay kia|cuối tuần|cuoi tuan|tuần này|tuan nay|tuần tới|sáng|chiều|tối|trưa|đêm|nay|này|sao|thế nào|the nao|ra sao|như nào|bao nhiêu độ|bao nhieu do|mấy độ|có|co|sẽ|bị|lại|cần|phải|nên|mưa|mua|nắng|lạnh|nóng|bão|đẹp|lắm|không|khong|ko|k|hông|mang|cầm|đem|theo|ô|dù|áo mưa|đi|ở|tại|o|tai|ngoài|xem|cho|mình|tôi|tui|biết|ta|nhỉ|nhé|là|gì|thì|thứ \\p{L}+|thứ \\d|chủ nhật|hai|ba|tư|năm|sáu|bảy|to|nhiều|như|hiện|hiện tại|hiện nay|bây giờ|giờ|lúc|vào|của|ngay|trong|tuần|tới|sau|nữa|lát|buổi|ngày|nhiệt độ|khí hậu|điều kiện|khả năng|phải không|hay|hơn|làm ơn|vui lòng|hãy|kiểm tra|báo cáo|nói|bên|mặc|dùng|bôi|đeo|áo khoác|áo ấm|áo len|kem chống nắng|kính râm|thấy|tuyết|nào|đang|rơi|nơi|đây|chi tiết|tóm tắt|hỏi|được|bạn|bot|nhé|ạ|vậy|thế|giúp|tháng|cả|mấy|những|các|ẩm|ướt|mát|ấm|rét|âm u|u ám)\\b");
 
     // reply
-    public static final Pattern REPLY_PATTERN = Pattern.compile("[?!.]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[?!.]+$");
     public static final Pattern BAT_KY_CU_TAT = Pattern.compile("(?iuU)\\b(?:bất kỳ|bất cứ|tất cả)\\b");
     public static final Pattern HOME_RSS = Pattern.compile("home\\.rss$");
-    public static final Pattern REPLY_PATTERN_2 = Pattern.compile("[^\\p{L} ]");
+    public static final Pattern NOT_LETTER_OR_SPACE = Pattern.compile("[^\\p{L} ]");
     public static final Pattern TAI_DI_THOI_TIET = Pattern.compile(".*\\b(?:o|tai|di)\\b.*|.*thoi tiet .+");
     public static final Pattern NGAY_KIA_MOT = Pattern.compile(".*\\b(?:ngay kia|ngay mot)\\b.*");
     public static final Pattern MOT = Pattern.compile("(?iuU).*\\bmốt\\b.*");

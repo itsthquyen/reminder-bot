@@ -93,7 +93,7 @@ public final class ExpenseConversationMessages {
             "🧳 Đang ghi cho %s. Gửi từng khoản như “ăn sáng 35k” hoặc “50k”. Nhắn “kết thúc chuyến” khi xong.";
     public static final String BAN_CHUA_TAO_CHUYEN_NAO = "Bạn chưa tạo chuyến nào. Nhắn “bắt đầu chuyến Đà Lạt” nhé.";
     public static final String CAC_CHUYEN_GAN_DAY = "🧳 Các chuyến gần đây";
-    public static final String RESPOND_TEXT = "🟢 ";
+    public static final String OPEN_TRIP_MARK = "🟢 ";
     public static final String XEM_LAI_BANG_TONG_CHI = "\nXem lại bằng “tổng chi chuyến #…”";
     public static final String KHONG_CO_CHUYEN_DANG_MO = "Không có chuyến đang mở.";
     public static final String DA_KET_THUC_CHUYEN_CAC = "Đã kết thúc chuyến. Các khoản sau sẽ không vào chuyến này.\n%s";

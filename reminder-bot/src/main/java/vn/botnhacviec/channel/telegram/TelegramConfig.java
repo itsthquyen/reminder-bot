@@ -63,7 +63,7 @@ public class TelegramConfig {
         this.props = props;
         this.telegram = telegram;
         if (telegram.webhookMode()) {
-            if (telegram.webhookSecret() == null || !TelegramConfigPatterns.SETUP_PATTERN.matcher(telegram.webhookSecret()).matches()) {
+            if (telegram.webhookSecret() == null || !TelegramConfigPatterns.VALID_SECRET.matcher(telegram.webhookSecret()).matches()) {
                 throw new IllegalStateException(TelegramConfigMessages.TELEGRAM_MODE_WEBHOOK_CAN_SECRET);
             }
             if (!props.baseUrl().startsWith("https://")) {

@@ -54,7 +54,7 @@ public final class ReminderReplies {
         for (int i = offset; i < end; i++) {
             Reminder r = items.get(i);
             String header = i == offset ? ReminderReplyMessages.VIEC_SAP_TOI_2.formatted(items.size()) : "";
-            var message = ItemActions.reminder(header + (i + 1) + ". " + (r.isRecurring() ? ReminderReplyMessages.LIST_TEXT : "")
+            var message = ItemActions.reminder(header + (i + 1) + ". " + (r.isRecurring() ? ReminderReplyMessages.REPEAT_MARK : "")
                     + VnFormat.when(local(r.getEventAt(), zone), today) + " — " + r.getContent(), r.getId());
             result.add(i + 1 == end && end < items.size() ? ItemActions.more(message, "reminder", end) : message);
         }
@@ -63,7 +63,7 @@ public final class ReminderReplies {
 
     public static OutgoingMessage due(Reminder r, ZoneId zone, LocalDate today, Instant nextOccurrence) {
         StringBuilder sb = new StringBuilder(ReminderReplyMessages.DEN_GIO).append(r.getContent());
-        sb.append(ReminderReplyMessages.DUE_TEXT).append(VnFormat.when(local(r.getEventAt(), zone), today));
+        sb.append(ReminderReplyMessages.DUE_TIME_MARK).append(VnFormat.when(local(r.getEventAt(), zone), today));
         if (r.getRemindBeforeMinutes() != null) {
             sb.append(ReminderReplyMessages.CON).append(VnFormat.duration(r.getRemindBeforeMinutes())).append(ReminderReplyMessages.NUA_LA_DEN_GIO);
         }

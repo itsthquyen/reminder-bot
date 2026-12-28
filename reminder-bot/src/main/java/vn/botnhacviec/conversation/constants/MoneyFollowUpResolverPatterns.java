@@ -9,9 +9,9 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern NO_WORD = Pattern.compile(".*\\b(?:khong|ko|k|dung (?:luu|ghi)|khoi|thoi|huy|bo|sai|chua)\\b.*");
 
     // draft
-    public static final Pattern DRAFT_PATTERN = Pattern.compile(EverydayTextPatterns.AMT);
+    public static final Pattern AMOUNT = Pattern.compile(EverydayTextPatterns.AMT);
     public static final Pattern THEM_QUEN_CON_NUA = Pattern.compile("(?:^|.* )(?:them|quen|con|nua|ca|cong)(?: .*|$)");
-    public static final Pattern DRAFT_PATTERN_2 = Pattern.compile("^(.+?) (\\d{1,3})(?: .*)?$");
+    public static final Pattern LABEL_THEN_NUMBER = Pattern.compile("^(.+?) (\\d{1,3})(?: .*)?$");
     public static final Pattern BO_XOA_KHONG_CO = Pattern.compile(".*\\b(?:bo|xoa|khong co|khoi|tru)\\b.+");
     public static final Pattern BO_XOA_KHONG_CO_2 = Pattern.compile(FollowUpTextPatterns.F + "\\b(?:bỏ|xóa|xoá|không có|khỏi|trừ|bo|xoa|khong co|ra|đi)\\b");
 
@@ -57,7 +57,7 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern THOI = Pattern.compile(".*\\b(?:thoi|a)$");
     public static final Pattern QUEN_CON_CA_VA = Pattern.compile("^(?:a )?(?:quen|con|ca|va|voi)\\b.*");
     public static final Pattern HO_NGUOI_TA_BAN = Pattern.compile(".*\\b(?:ho|nguoi ta|ban|bao|noi|khac|kia)\\b.*");
-    public static final Pattern MONEY_PATTERN = Pattern.compile("^(.*?)\\b(\\d{1,3})\\b(.*)$");
+    public static final Pattern AROUND_NUMBER = Pattern.compile("^(.*?)\\b(\\d{1,3})\\b(.*)$");
     public static final Pattern HOM_QUA_HQUA_WA = 
             Pattern.compile("(hom qua|hqua|hom wa|h\\.qua|toi qua|hom kia|bua qua|(?:ngay )?\\d{1,2}/\\d{1,2}|ngay \\d{1,2})");
     public static final Pattern CON_THE_VAY_VA = Pattern.compile("(?:con|the|vay|va)\\b.*");
@@ -66,9 +66,9 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern CA_HAI_BA_BON = Pattern.compile(FollowUpTextPatterns.F + "\\bcả (?:hai|ba|bốn|\\d)\\b|\\btất cả\\b");
     public static final Pattern NGAY = Pattern.compile("^ngay ");
     public static final Pattern HQUA_HOM_WA_QUA = Pattern.compile("^(?:hqua|hom wa|h\\.qua|toi qua|bua qua)$");
-    public static final Pattern MONEY_PATTERN_2 = Pattern.compile("\\d{1,2}");
+    public static final Pattern DAY_NUMBER = Pattern.compile("\\d{1,2}");
     public static final Pattern XOA_BO_HUY_GO = Pattern.compile(".*\\b(?:xoa|bo|huy|go|khong tinh|thua|undo|hoan tac)\\b.*");
-    public static final Pattern MONEY_PATTERN_3 = Pattern.compile(".*\\d.*");
+    public static final Pattern HAS_DIGIT = Pattern.compile(".*\\d.*");
     public static final Pattern KHOAN_CAI_MON_TRUOC_2 = Pattern.compile(".*\\b(?:khoan|cai|mon) (?:truoc|kia)\\b.*");
     public static final Pattern KHOAN_MON_TIEN = Pattern.compile(".*\\b(?:khoan|mon|tien)\\b.*");
     public static final Pattern CAI_KHOAN_NAY_DO = 
@@ -80,7 +80,7 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern XEP_CHUYEN_CHO_PHAN = 
             Pattern.compile("^(?:(?:xep|chuyen|cho|phan loai|tinh|gan|dua)(?: no| khoan nay| cai nay)? ?(?:vao|sang|la)?(?: nhom| muc| loai)?|nhom|muc) (.+?)(?: nhe| nha| di)*$");
     public static final Pattern THEM_LAN_NUA_HET = Pattern.compile(".*\\b(?:them|lan nua|y het|y chang)\\b.*");
-    public static final Pattern MONEY_PATTERN_4 = Pattern.compile(".*\\d{2,}.*");
+    public static final Pattern HAS_TWO_DIGITS = Pattern.compile(".*\\d{2,}.*");
     public static final Pattern THOI_THEM_LAI_DI = Pattern.compile("(?:thoi )?(?:them|lai)(?: di)?");
     public static final Pattern GHI_SAI_NHAM_LON = Pattern.compile("(?:ghi )?(?:sai|nham|lon)(?: roi| tien| so tien| mat| het| roi do)*");
     public static final Pattern THU_TRU_CHI_CON = Pattern.compile("thu tru chi (?:con |la |con lai )*(?:bao nhieu|nhieu|nhiu|bn).*");

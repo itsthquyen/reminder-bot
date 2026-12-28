@@ -121,7 +121,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
 
     /** Câu có số tiền rõ ràng: "45k mới đúng". */
     private Decision<PhraseStep> withAmount(MoneyFollowUp turn) {
-        turn.amount = MoneyFollowUpResolverPatterns.DRAFT_PATTERN.matcher(turn.m);
+        turn.amount = MoneyFollowUpResolverPatterns.AMOUNT.matcher(turn.m);
         if (turn.amount.find()) {
             return amountSaid(turn);
         }
@@ -242,7 +242,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
 
     /** Số trơn: "60 mới đúng", "rau 20 chứ". */
     private Decision<PhraseStep> bareNumber(MoneyFollowUp turn) {
-        var bare = MoneyFollowUpResolverPatterns.MONEY_PATTERN.matcher(turn.g);
+        var bare = MoneyFollowUpResolverPatterns.AROUND_NUMBER.matcher(turn.g);
         if (bare.matches() && turn.fixing && turn.live && FollowUpText.timed(TimeWords.normalize(turn.s, turn.today)) == null) {
             var words = FollowUpText.left(bare.group(1) + " " + bare.group(3), FollowUpText.MONEY_FILL, true);
             var hit = words.isEmpty() ? turn.current : EverydayText.byLabel(turn.latest, String.join(" ", words));
@@ -255,7 +255,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
 
     /** "xóa khoản đó", "bỏ ly cà phê". */
     private Decision<PhraseStep> remove(MoneyFollowUp turn) {
-        if (MoneyFollowUpResolverPatterns.XOA_BO_HUY_GO.matcher(turn.g).matches() && !MoneyFollowUpResolverPatterns.MONEY_PATTERN_3.matcher(turn.g).matches()) {
+        if (MoneyFollowUpResolverPatterns.XOA_BO_HUY_GO.matcher(turn.g).matches() && !MoneyFollowUpResolverPatterns.HAS_DIGIT.matcher(turn.g).matches()) {
             var words = FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
                     MoneyFollowUpResolverMessages.XOA_BO_HUY_GO_KHONG), turn.plain);
             var firstHalf = words.isEmpty() && turn.raw.contains(",")

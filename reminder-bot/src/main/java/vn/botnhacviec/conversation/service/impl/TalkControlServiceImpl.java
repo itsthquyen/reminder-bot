@@ -53,7 +53,7 @@ public class TalkControlServiceImpl implements TalkControlService {
         }
         if (photoRecall.byOrder(t.ctx(), intent, t.out(), t.reply())) return true;
         if (!channels.get(t.msg().channel()).orElseThrow().supportsButtons()
-                && !ConversationPatterns.ROUTE_PATTERN.matcher(text).matches()) sender.clearChoices(t.account());
+                && !ConversationPatterns.ONE_DIGIT.matcher(text).matches()) sender.clearChoices(t.account());
         var training = coach.control(t.user(), t.account(), text);
         if (training.isEmpty()) return false;
         spending.clear(t.account());

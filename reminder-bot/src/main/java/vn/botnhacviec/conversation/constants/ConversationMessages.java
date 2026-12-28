@@ -43,15 +43,15 @@ public final class ConversationMessages {
     public static final String CHI_XAC_NHAN_XOA_TRONG = "Chỉ xác nhận xóa trong chat riêng.";
 
     // answerSpoken
-    public static final String ANSWER_SPOKEN_TEXT = "🎙️ %s";
+    public static final String HEARD = "🎙️ %s";
 
     // recognized
     public static final String KHONG_THE_TAO_BAN_NHAP = "Không thể tạo bản nháp từ nội dung trống, quá dài hoặc nhạy cảm. Chưa lưu.";
     public static final String CAU_NAY_CO_VE_KHONG = "🎙️ %s\nCâu này có vẻ không phải khoản bạn vừa thu hay chi nên chưa ghi.";
-    public static final String RECOGNIZED_TEXT = "🎙️ %s\n";
-    public static final String RECOGNIZED_TEXT_2 = "🧾 ";
+    public static final String HEARD_LINE = "🎙️ %s\n";
+    public static final String RECEIPT_MARK = "🧾 ";
     public static final String NHAN = "Nhắn “ừ”";
-    public static final String RECOGNIZED_TEXT_3 = "🎙️ %s\n%s";
+    public static final String HEARD_THEN_REPLY = "🎙️ %s\n%s";
     public static final String CHUA_GHI_CAN_MOT_TONG = 
             "Chưa ghi. Cần một tổng tiền rõ ràng. Với ảnh chuyển khoản, gửi lại kèm /ocr thu hoặc /ocr chi.%s";
 

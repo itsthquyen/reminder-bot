@@ -51,7 +51,7 @@ public class ExpenseTopicServiceImpl implements ExpenseTopicService {
     @Override
     public Decision<Optional<OutgoingMessage>> backToTopic(ExpenseSentence turn) {
         turn.state=memory.load(turn.uid,turn.account);
-        String topic=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
+        String topic=ExpenseConversationPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
         if(turn.state.pending!=null && turn.state.pending.action().equals(ExpenseCodes.NO_SOURCE)
                 && ExpenseConversationPatterns.XAC_NHAN_6.matcher(topic).matches()) {
             var draft=turn.state.pending;

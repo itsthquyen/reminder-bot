@@ -11,13 +11,13 @@ public final class BudgetPatterns {
     public static final String STALE="Hạn mức hoặc quy tắc đã thay đổi. Hãy kiểm tra lại.";
 
     // category
-    public static final Pattern CATEGORY_PATTERN = Pattern.compile("[^a-z0-9]+");
+    public static final Pattern NOT_CATEGORY_CHARS = Pattern.compile("[^a-z0-9]+");
 
     // categoryName
     public static final Pattern TAT_CA_TONG_CHI = Pattern.compile("tat ca|tong|chi tieu|chung");
 
     // handle
-    public static final Pattern HANDLE_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern XAC_NHAN_DONG_OK = Pattern.compile("xac nhan|dong y|ok");
     public static final Pattern BO_QUY_TAC_1 = Pattern.compile("bo quy tac #?[0-9]{1,18}");
     public static final Pattern HANDLE_PATTERN_1_39 = Pattern.compile("[\\p{L}][\\p{L} ]{1,39}");

@@ -16,7 +16,7 @@ public final class SpokenAmount {
         var m=SpokenAmountPatterns.END.matcher(text);
         if(!m.find()) return text;
         String lead=text.substring(0,m.start(1));
-        if(!SpokenAmountPatterns.INTENT.matcher(ChatLanguage.fold(lead)).find() || SpokenAmountPatterns.EXPAND_PATTERN.matcher(lead).matches()) return text;
+        if(!SpokenAmountPatterns.INTENT.matcher(ChatLanguage.fold(lead)).find() || SpokenAmountPatterns.HAS_DIGIT_OR_HASH.matcher(lead).matches()) return text;
         String words=TextNormalizer.lower(m.group(1)).replace(SpokenAmountMessages.CU,SpokenAmountMessages.TRIEU)
                 .replace(SpokenAmountMessages.NGAN,SpokenAmountMessages.NGHIN);
         boolean half=words.endsWith(SpokenAmountMessages.RUOI);

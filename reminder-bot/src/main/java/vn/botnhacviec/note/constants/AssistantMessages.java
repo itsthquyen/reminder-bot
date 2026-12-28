@@ -25,8 +25,8 @@ public final class AssistantMessages {
     public static final String KHONG_CON_GHI_CHU_GO = "Không còn ghi chú. Gõ /ghichu để xem lại.";
     public static final String GHI_CHU_CUA_BAN = "🗂️ Ghi chú của bạn (%s)";
     public static final String MAT_KHAU_DA_AN = "🔒 Mật khẩu (đã ẩn)";
-    public static final String LIST_TEXT = "📸 #";
-    public static final String LIST_TEXT_2 = "📝 #";
+    public static final String PHOTO_MARK = "📸 #";
+    public static final String NOTE_MARK = "📝 #";
     public static final String XEM_THEM = "Xem thêm ›";
 
     // search

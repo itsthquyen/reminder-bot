@@ -22,7 +22,7 @@ public final class NoteSearchRankerPatterns {
             Pattern.compile("\\b(?:ghi chu|ghi nho|luu lai|da luu|luu|tim lai|nhac lai|doc lai|xem lai|cho xem|tra cuu|o dau|cho nao|de dau|cat dau|de o dau|cat o dau|so may|ngay nao|hom nao|luc nao|ten gi|moi nhat|gan nhat)\\b");
     public static final Pattern DE_CAT_NAM_CHO = 
             Pattern.compile("\\b(?:de|cat|nam o|nam cho|vay ta|ta|nha ban|hom bua|thong tin|cho xin|nhac lai)\\b");
-    public static final Pattern KEYWORDS_PATTERN = Pattern.compile("[^\\p{L}\\p{N}]+");
+    public static final Pattern BETWEEN_WORDS = Pattern.compile("[^\\p{L}\\p{N}]+");
 
     // fold
     public static final Pattern SAC_PIN_DU_PHONG = Pattern.compile("\\b(?:sac pin du phong|pin du phong)\\b");

@@ -154,7 +154,7 @@ public class AssistantServiceImpl implements AssistantService {
         for (; end < all.size() && shown.size() < NoteLimits.NOTES_PER_PAGE; end++) {
             NoteView n = all.get(end);
             String body = ChatLanguage.password(n.fullText()) ? AssistantMessages.MAT_KHAU_DA_AN : preview(n, NoteLimits.LIST_PREVIEW);
-            String entry = "\n\n" + (n.isPhoto() ? AssistantMessages.LIST_TEXT : AssistantMessages.LIST_TEXT_2) + n.id()
+            String entry = "\n\n" + (n.isPhoto() ? AssistantMessages.PHOTO_MARK : AssistantMessages.NOTE_MARK) + n.id()
                     + " (" + date(n.createdAt(), user.zone()) + ")\n" + body;
             if (!shown.isEmpty() && text.length() + entry.length() > NoteLimits.MAX_LIST_REPLY) break;
             text.append(entry);
@@ -185,7 +185,7 @@ public class AssistantServiceImpl implements AssistantService {
                 out.send(ItemActions.note(AssistantMessages.DA_AN_NOI_DUNG_NHAY.formatted(header, n.id()),n.id()));
                 continue;
             }
-            out.send(ItemActions.note(header + (n.isPhoto() ? AssistantMessages.LIST_TEXT : AssistantMessages.LIST_TEXT_2) + n.id()
+            out.send(ItemActions.note(header + (n.isPhoto() ? AssistantMessages.PHOTO_MARK : AssistantMessages.NOTE_MARK) + n.id()
                     + " (" + date(n.createdAt(), user.zone()) + ")\n" + body, n.id()));
             if (n.isPhoto()) out.sendPhoto(n, AssistantMessages.ANH.formatted(n.id(), caption(n)));
         }
@@ -227,7 +227,7 @@ public class AssistantServiceImpl implements AssistantService {
         while (m.find()) {
             photos.add(Long.parseLong(m.group(1)));
         }
-        String text = AssistantPatterns.DELIVER_PATTERN.matcher(AssistantPatterns.PHOTO_MARKER.matcher(answer).replaceAll("")).replaceAll("\n\n").strip();
+        String text = AssistantPatterns.EXTRA_BLANK_LINES.matcher(AssistantPatterns.PHOTO_MARKER.matcher(answer).replaceAll("")).replaceAll("\n\n").strip();
         if (!text.isEmpty()) {
             out.send(OutgoingMessage.of(text));
         }

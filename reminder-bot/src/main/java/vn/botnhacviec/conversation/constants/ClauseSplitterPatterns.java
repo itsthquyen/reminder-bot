@@ -26,7 +26,7 @@ public final class ClauseSplitterPatterns {
     public static final Pattern NHAC_MINH_TOI_TUI = Pattern.compile(F + "\\b(?:nhắc|nhac)(?: (?:mình|tôi|tui|minh|toi))?\\s");
 
     // money
-    public static final Pattern MONEY_PATTERN_2 = Pattern.compile("(?U).*\\p{L}{2,}.*");
+    public static final Pattern HAS_WORD = Pattern.compile("(?U).*\\p{L}{2,}.*");
 
     /** “uống thuốc 8h và 20h, còn 30 viên”: vẫn là một việc. */
     public static final Pattern JUST_ANOTHER_HOUR = Pattern.compile("^\\d{1,2} ?(?:h|gio|:) ?\\d{0,2}(?: (?:sang|trua|chieu|toi))?\\s*,.*\\b(?:vien|goi|ong|ml|giot|lan)\\b.*");

@@ -93,7 +93,7 @@ public final class Sentence {
     }
 
     private static String trimOnce(String text) {
-        String s = VietnameseTimeParserPatterns.CONTENT_PATTERN.matcher(text).replaceAll("");
+        String s = VietnameseTimeParserPatterns.OUTER_PUNCTUATION.matcher(text).replaceAll("");
         String low = TextNormalizer.lower(s);
         for (String filler : TimeParserWords.LEADING_FILLER) {
             if (low.equals(filler) || low.startsWith(filler + " ") || low.startsWith(filler + ",")) {

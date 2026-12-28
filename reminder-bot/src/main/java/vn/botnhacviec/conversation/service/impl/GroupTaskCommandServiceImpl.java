@@ -193,7 +193,7 @@ public class GroupTaskCommandServiceImpl implements GroupTaskCommandService {
     @Override
     public void change(String arg, AppUser actor, Workspace ws, GroupReply reply, boolean done) {
         String num = arg.replace("#", "").strip();
-        if (!GroupConversationPatterns.CHANGE_PATTERN.matcher(num).matches()) {
+        if (!GroupConversationPatterns.ID_NUMBER.matcher(num).matches()) {
             reply.send(OutgoingMessage.of(done ? GroupConversationMessages.GO_XONG_SO_VIEC_VD
                     : GroupConversationMessages.GO_HUYVIEC_SO_VIEC_VD));
             return;

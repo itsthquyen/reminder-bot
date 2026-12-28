@@ -109,7 +109,7 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
         turn.p=turn.state.pending;
         turn.state.pending=null;
         turn.old=pending.get(turn.account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class);
-        turn.intent = ExpenseConversationPatterns.WITH_WALLET_PATTERN_2.matcher(ChatLanguage.fold(turn.raw).strip()).replaceFirst("");
+        turn.intent = ExpenseConversationPatterns.ENDING_STOPS.matcher(ChatLanguage.fold(turn.raw).strip()).replaceFirst("");
         if (turn.p != null && ExpenseConversationPatterns.THOI_DUNG_SUA_KHOAN.matcher(turn.intent).matches())
             return Decision.of(reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY));
         if (turn.intent.equals(ExpenseWords.XAC_NHAN_XOA_KHOAN)) {
@@ -142,10 +142,10 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
 
     /** Đồng ý ghi lặp lại, xem khoản đang nói. */
     private Decision<Optional<OutgoingMessage>> repeatOrShow(ExpenseTurn turn) {
-        turn.text=normalizeMoney(ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" "));
+        turn.text=normalizeMoney(ExpenseConversationPatterns.SPACES.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" "));
         if(ExpenseConversationPatterns.NAY_AN_CHI_THU.matcher(ChatLanguage.fold(turn.text))
                 .matches()) turn.text=ExpenseConversationMessages.HOM.formatted(turn.text);
-        turn.f=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
+        turn.f=ExpenseConversationPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
         if(turn.p!=null && turn.p.action().equals(ExpenseCodes.REPEAT) && turn.p.expires()>turn.now
                 && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(turn.f).matches() && !turn.raw.contains("?")) {
             var trips=repository.findSpendingTripByUserIdAndActive(turn.uid);

@@ -14,8 +14,8 @@ public final class MoneyPhraseTranslatorPatterns {
     public static final Pattern PIECE = Pattern.compile("(.+?)[ :]" + EverydayTextPatterns.AMT + "(?:[ ,;+]+|$)");
 
     // heardAs
-    public static final Pattern HEARD_AS_PATTERN = Pattern.compile("[.!]+$");
-    public static final Pattern HEARD_AS_PATTERN_2 = Pattern.compile("[ \\t]+");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
+    public static final Pattern SPACES = Pattern.compile("[ \\t]+");
 
     // moneyEdits
     public static final Pattern BI_TRUNG_ROI_GHI = Pattern.compile("(?:bi )?trung(?: roi)?(?:[, ].*)?|(?:ghi )?nham(?: roi)?");
@@ -29,8 +29,8 @@ public final class MoneyPhraseTranslatorPatterns {
             Pattern.compile("(?:nay|do|kia|vua roi|vua ghi|hoi nay|luc nay|(?:chi|thu)?\\s?#?\\d+.*|dau tien|cuoi.*|thu .*)(?: .*)?");
     public static final Pattern UA_OI_UH_THOI = 
             Pattern.compile("^(?:(?:a|ua|oi|uh|y|thoi) )*(?:(?:quen|nham|ghi nham|go nham|sai|sai roi|nham roi)[, ]+)?(?:khoan |tien |cai )?(\\p{L}.*?) (\\d[\\d.,]*(?: ?(?:k|tr\\d{0,3}k?|trieu|nghin|ngan|cu|dong|d|₫))?) (?:moi dung|moi phai|co|chu|chu khong phai .+)$");
-    public static final Pattern MONEY_EDITS_PATTERN = Pattern.compile("\\d{1,3}");
-    public static final Pattern MONEY_EDITS_PATTERN_2 = Pattern.compile(".*\\D.*");
+    public static final Pattern SHORT_NUMBER = Pattern.compile("\\d{1,3}");
+    public static final Pattern HAS_NON_DIGIT = Pattern.compile(".*\\D.*");
     public static final Pattern CHUYEN_DOI_CA_TAT = 
             Pattern.compile("^(?:(?:chuyen|doi) )?(?:ca|tat ca|het|toan bo)(?: (?:\\d{1,2}|hai|ba|bon|nam|may))?(?: (?:khoan|cai|mon))?(?: (?:do|nay|kia|vua roi))?(?: deu)? (?:la|sang|qua|ve|cua) (?:ngay )?" + PAST_DAY + "(?: co| chu| moi dung| ma)?$");
     public static final Pattern KHOAN_TIEN_CAI_LA = 
@@ -55,8 +55,8 @@ public final class MoneyPhraseTranslatorPatterns {
             Pattern.compile("(?:(?:a |ua )?(?:ghi )?nham(?: roi)?[, ]+|thoi[, ]+|bi trung(?: roi)?[, ]+|trung roi[, ]+)?(?:xoa(?: bot)?(?: giup)?(?: mot| 1)?(?: (?:cai|khoan|giao dich))?|(?:bo|huy)(?: bot)?(?: giup)?(?: mot| 1)? (?:cai|khoan|giao dich))(?: (?:vua roi|vua ghi|nay|do|hoi nay|luc nay|di))*(?: giup minh| di)*|hoan tac|undo");
 
     // heard
-    public static final Pattern HEARD_PATTERN = Pattern.compile(EverydayTextPatterns.AMT);
-    public static final Pattern HEARD_PATTERN_2 = Pattern.compile("[^\\p{L}\\d ]");
+    public static final Pattern AMOUNT = Pattern.compile(EverydayTextPatterns.AMT);
+    public static final Pattern NOT_LETTER_OR_DIGIT = Pattern.compile("[^\\p{L}\\d ]");
     public static final Pattern DANG_DO_NAY_KIA = 
             Pattern.compile(EverydayTextPatterns.F + "\\b(?:đang|đó|này|kia|ấy|sale|còn|giá|giảm|xuống|lên|tới|chỉ|có|bán|nghe|nói|bảo|là|mới|vừa|tậu|mua|hết|tận)\\b");
 
@@ -127,9 +127,9 @@ public final class MoneyPhraseTranslatorPatterns {
             Pattern.compile("^(.+?) (?:het )?" + EverydayTextPatterns.AMT + ",? (?:gom|bao gom|trong do)(?: co)? (.+)$");
     public static final Pattern GOM_TRONG_DO_BAO = 
             Pattern.compile(".*\\b(?:gom|trong do|bao gom|tong|con lai|tu .* den|chia|no|vay|muon|tra lai|giam|thieu|khoang|hoac|hay|neu|thue|tru|luong|thuong|thu|nhan|ung|rut|atm)\\b.*");
-    public static final Pattern ITEMS_PATTERN = Pattern.compile(".*\\d.*");
+    public static final Pattern HAS_DIGIT = Pattern.compile(".*\\d.*");
     public static final Pattern VA_VOI_ROI_CONG = Pattern.compile(EverydayTextPatterns.F + "^(?:và|với|rồi|cộng|\\+|,)\\s*");
-    public static final Pattern ITEMS_PATTERN_2 = Pattern.compile(".*\\p{L}{2,}.*");
+    public static final Pattern HAS_WORD = Pattern.compile(".*\\p{L}{2,}.*");
     public static final Pattern HOM_QUA_KIA_NAY = 
             Pattern.compile(EverydayTextPatterns.F + "^(?:hôm qua|hôm kia|hôm nay|sáng|trưa|tối|chi|mua|ăn|uống|\\d{1,2}/).*");
 

@@ -26,7 +26,7 @@ public final class ExpenseEntryEditPatterns {
     // handle
     public static final Pattern CON_LAI_LA_VE = 
             Pattern.compile("(?:con lai (?!la ).+|(?:ve xe|ve tau|khach san|may bay|an uong|taxi|an sang|an trua|an toi) \\d.*)");
-    public static final Pattern HANDLE_PATTERN = Pattern.compile("[.!]+$");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
     public static final Pattern DONG_XAC_NHAN_OK_2 = Pattern.compile("dong y|xac nhan|ok|co");
     public static final Pattern TOI_SHOP_DUOC_VUA = Pattern.compile("^(?:toi |shop |duoc |vua |da )*(?:hoan|hoan tien) .*");
     public static final Pattern SUA = Pattern.compile("(?iuU)^sữa .*");

@@ -44,11 +44,11 @@ public class SpokenQuestionServiceImpl implements SpokenQuestionService {
     @Override
     public boolean answerSpoken(IncomingMessage msg,String raw) {
         if (!EverydayText.readOnly(raw)) return false;
-        String text = ConversationPatterns.ANSWER_SPOKEN_PATTERN.matcher(raw.strip()).replaceFirst("");
+        String text = ConversationPatterns.ENDING_PUNCTUATION.matcher(raw.strip()).replaceFirst("");
         ChannelAdapter adapter = channels.get(msg.channel()).orElseThrow();
         UserContext ctx = users.resolve(msg);
         ChatReply reply = new ChatReply(sender,adapter,msg.externalChatId(),ctx.account().getId());
-        reply.send(ReplyBuilder.text(ConversationMessages.ANSWER_SPOKEN_TEXT.formatted(text)));
+        reply.send(ReplyBuilder.text(ConversationMessages.HEARD.formatted(text)));
         var typed = IncomingMessage.text(msg.channel(),msg.externalUserId(),msg.externalChatId(),true,msg.displayName(),text + "?")
                 .withSourceId(msg.messageId());
         var step = everyday.early(ctx,text + "?");

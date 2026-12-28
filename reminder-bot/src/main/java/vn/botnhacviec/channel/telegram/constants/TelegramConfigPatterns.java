@@ -8,7 +8,7 @@ public final class TelegramConfigPatterns {
     public static final String SECRET_CHARS = "[A-Za-z0-9_-]{16,256}";
 
     // setup
-    public static final Pattern SETUP_PATTERN = Pattern.compile(SECRET_CHARS);
+    public static final Pattern VALID_SECRET = Pattern.compile(SECRET_CHARS);
 
     private TelegramConfigPatterns() {
     }

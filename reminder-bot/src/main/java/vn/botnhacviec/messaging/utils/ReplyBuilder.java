@@ -19,7 +19,7 @@ public final class ReplyBuilder {
 
     public static OutgoingMessage welcome(String name) {
         String hi = name == null || name.isBlank() ? ReplyBuilderMessages.CHAO_BAN : ReplyBuilderMessages.CHAO.formatted(name);
-        return new OutgoingMessage(ReplyBuilderMessages.WELCOME_TEXT.formatted(hi, ReplyBuilderPatterns.HELP), MENU);
+        return new OutgoingMessage(ReplyBuilderMessages.GREETING_THEN_BODY.formatted(hi, ReplyBuilderPatterns.HELP), MENU);
     }
 
     public static OutgoingMessage help() {
@@ -33,7 +33,7 @@ public final class ReplyBuilder {
 
     /** Câu mẫu để người mới làm thử bằng một lần bấm: khóa sau "try:" → câu chạy như tự gõ. */
     private static final java.util.Map<String, String> TRY_OUT = java.util.Map.of(
-            "soon", ReplyBuilderMessages.TRY_SOON_TEXT, "tomorrow", ReplyBuilderMessages.TRY_TOMORROW_TEXT);
+            "soon", ReplyBuilderMessages.TRY_SOON_SENTENCE, "tomorrow", ReplyBuilderMessages.TRY_TOMORROW_SENTENCE);
 
     /** Câu lệnh chạy hộ khi bấm nút menu hoặc nút làm thử, null nếu là nút khác. */
     public static String tapped(String data) {
@@ -43,7 +43,7 @@ public final class ReplyBuilder {
 
     public static OutgoingMessage start(String name) {
         String hi = name == null || name.isBlank() ? ReplyBuilderMessages.CHAO_BAN : ReplyBuilderMessages.CHAO.formatted(name);
-        return new OutgoingMessage(ReplyBuilderMessages.START_TEXT.formatted(hi), MENU);
+        return new OutgoingMessage(ReplyBuilderMessages.GREETING_WITH_EXAMPLES.formatted(hi), MENU);
     }
 
     public static OutgoingMessage tryOut() {

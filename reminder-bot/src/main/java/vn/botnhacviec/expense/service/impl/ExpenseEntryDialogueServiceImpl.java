@@ -99,7 +99,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
 
     /** Câu nói tiếp về báo cáo vừa xem: "còn hôm qua". */
     private Decision<Optional<String>> readFollowUp(EntryTurn turn) {
-        turn.text = ExpenseConversationPatterns.HANDLE_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip()).replace('−', '-')
+        turn.text = ExpenseConversationPatterns.ENDING_PUNCTUATION.matcher(TextNormalizer.nfc(turn.raw.strip()).replace('−', '-')
                 .replaceAll("\\s+", " ")).replaceFirst("").strip();
         turn.f = ChatLanguage.fold(turn.text);
         var change = ExpenseCommandParser.fixCommand(turn.text);
@@ -148,7 +148,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
         if (turn.report && ExpenseConversationPatterns.MAI_NGAY_KIA_TUAN.matcher(turn.f).matches() && !turn.question)
             return Decision.of(Optional.empty());
         if (!turn.open && !turn.close && !turn.list && !turn.fix && !turn.report && !MoneyIntent.money(turn.f)
-                && !ExpenseConversationPatterns.RESPOND_PATTERN_2.matcher(turn.f).matches()
+                && !ExpenseConversationPatterns.ID_NUMBER.matcher(turn.f).matches()
                         && !PREFIX.matcher(turn.f).find()) return Decision.of(Optional.empty());
         return Decision.next();
     }
@@ -166,7 +166,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
             if (turn.close) return Decision.of(closeTrip(uid, current, today, turn.state));
             if (turn.fix) return Decision.of(Optional.of(expenseEntryService.correct(uid, turn.f, today)));
             if(turn.f.startsWith(ExpenseWords.RIENG_KHOAN_NAY_DE_CA_NHAN)) {
-                turn.text=ExpenseConversationPatterns.RESPOND_PATTERN_4.matcher(turn.text.substring("rieng khoan nay de ca nhan".length())).replaceFirst("");
+                turn.text=ExpenseConversationPatterns.LEADING_COMMA.matcher(turn.text.substring("rieng khoan nay de ca nhan".length())).replaceFirst("");
             }
             if (turn.f.startsWith(ExpenseWords.RIENG_KHOAN_NAY_DE_CA_NHAN) || turn.f.contains(ExpenseWords.TONG_TIEN_RA)
                     || turn.f.contains(ExpenseWords.CHI_SINH_HOAT)) current=null;
@@ -200,7 +200,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
 
     /** Mở chuyến mới hoặc quay lại chuyến đã có. */
     private Optional<String> openTrip(long uid, List<SpendingTrip> trips, String title) {
-        if (title.isEmpty() || title.length() > ExpenseLimits.MAX_TRIP_NAME || ExpenseConversationPatterns.RESPOND_PATTERN_3.matcher(title).matches())
+        if (title.isEmpty() || title.length() > ExpenseLimits.MAX_TRIP_NAME || ExpenseConversationPatterns.INVALID_HASH_ID.matcher(title).matches())
             return Optional.of(ExpenseConversationMessages.DAT_TEN_CHUYEN_TU_1);
         SpendingTrip selected = trips.stream().filter(t -> ("#" + t.id()).equals(title)
                 || ChatLanguage.fold(t.title()).equals(ChatLanguage.fold(title))).findFirst().orElse(null);
@@ -218,7 +218,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
         if (trips.isEmpty()) return Optional.of(ExpenseConversationMessages.BAN_CHUA_TAO_CHUYEN_NAO);
         StringBuilder sb = new StringBuilder(ExpenseConversationMessages.CAC_CHUYEN_GAN_DAY);
         trips.stream().limit(ExpenseLimits.TRIPS_SHOWN)
-                .forEach(t -> sb.append("\n").append(t.active() ? ExpenseConversationMessages.RESPOND_TEXT : "").append(t.display()));
+                .forEach(t -> sb.append("\n").append(t.active() ? ExpenseConversationMessages.OPEN_TRIP_MARK : "").append(t.display()));
         return Optional.of(sb.append(ExpenseConversationMessages.XEM_LAI_BANG_TONG_CHI).toString());
     }
 
@@ -311,7 +311,7 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
                 || ExpenseConversationPatterns.TONG_KET_HOP_THONG.matcher(f).matches();
         if (scope != ReportScope.EXPENSE && (question || !MoneyIntent.money(f))) report = true;
         if (ExpenseConversationPatterns.THU_CHI_TONG_TIEU.matcher(f).matches()
-                && ExpenseConversationPatterns.RESPOND_PATTERN.matcher(f).matches() && !MoneyIntent.money(f)) report = true;
+                && ExpenseConversationPatterns.TWO_DATES.matcher(f).matches() && !MoneyIntent.money(f)) report = true;
         if (scope == ReportScope.EXPENSE && (ExpenseCategory.query(f)
                 || !ExpenseCommandParser.foodFilter(f).isEmpty() && (question || ExpenseCommandParserPatterns.COST_QUERY.matcher(f).find()))) {
             report = true;

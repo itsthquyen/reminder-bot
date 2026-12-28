@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class ShownItemMemoryPatterns {
 
     // noteReference
-    public static final Pattern NOTE_REFERENCE_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern DOC_XEM_MO_GUI = 
             Pattern.compile("^(?:(?:doc|xem|mo|gui)(?: lai)? )?(?:ghi chu|note|cai|muc) (?:thu |so )?(dau tien|dau|cuoi|cuoi cung|nhat|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi|[1-9]\\d?)$");
 

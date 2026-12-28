@@ -62,7 +62,7 @@ public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
                     && NoteFollowUpResolverPatterns.VUA_MOI_CAI_DO.matcher(turn.g).matches()
                     && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
                     NoteFollowUpResolverMessages.GI_DAY_LUU_GHI_CHU), plain).isEmpty())
-                return Decision.of(PhraseStep.say(NoteFollowUpResolverMessages.NOTE_TEXT.formatted(turn.recent.note(), text)));
+                return Decision.of(PhraseStep.say(NoteFollowUpResolverMessages.NOTE_LINE.formatted(turn.recent.note(), text)));
             if (NoteFollowUpResolverPatterns.XOA_BO_HUY_GO.matcher(turn.g).matches() && FollowUpText.left(turn.s, FollowUpText.DROP, plain).isEmpty())
                 return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.XOA_DI));
             var add = NoteFollowUpResolverPatterns.VA_THEM_LA_VAO.matcher(turn.f);
@@ -73,8 +73,8 @@ public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
             var value = FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE,
                     NoteFollowUpResolverMessages.ROI_GIO_BAY_THANH), plain);
             if (value.size() == 1 && !turn.f.equals(ChatLanguage.fold(value.getFirst())) && !MoneyMention.has(turn.g)
-                    && NoteFollowUpResolverPatterns.NOTE_PATTERN.matcher(value.getFirst()).matches()
-                    && NoteFollowUpResolverPatterns.NOTE_PATTERN_2.matcher(ChatLanguage.fold(text)).matches())
+                    && NoteFollowUpResolverPatterns.CODE_WORD.matcher(value.getFirst()).matches()
+                    && NoteFollowUpResolverPatterns.HAS_DIGIT.matcher(ChatLanguage.fold(text)).matches())
                 return Decision.of(PhraseStep.as(NoteFollowUpResolverCommands.SUA_GHI_CHU_THANH_2.formatted(turn.recent.note(),
                         ItemEditText.replaceValue(text, original(turn.s, value.getFirst())))));
         }

@@ -38,7 +38,7 @@ public final class MediaMoney {
             var item = MediaMoneyPatterns.PRODUCT.matcher(f);
             if (!item.matches() || items.size() > ExpenseLimits.MAX_BATCH) continue;
             String label = line.substring(0,item.end(1));
-            if (!MediaMoneyPatterns.RECEIPT_PATTERN.matcher(label).matches() || ChatLanguage.sensitive(label)
+            if (!MediaMoneyPatterns.HAS_LETTER.matcher(label).matches() || ChatLanguage.sensitive(label)
                     || MediaMoneyPatterns.VAT_THUE_TONG_GIAM.matcher(item.group(1)).matches()) continue;
             long price = digits(item.group(2));
             if (price > 0) items.add(new Row(label,price,false,today));
@@ -70,7 +70,7 @@ public final class MediaMoney {
 
     private static List<Row> line(String text, LocalDateTime now) {
         if (text.contains("?") || ChatLanguage.sensitive(text)) return List.of();
-        String input = NaturalVietnamese.expand(MediaMoneyPatterns.LINE_PATTERN.matcher(text).replaceFirst("")).strip();
+        String input = NaturalVietnamese.expand(MediaMoneyPatterns.ENDING_STOPS.matcher(text).replaceFirst("")).strip();
         String f = ChatLanguage.fold(ChatLanguage.maskProducts(input));
         if (!MediaMoneyPatterns.MINH_TOI_TUI_EM.matcher(f).matches()
                 || MediaMoneyPatterns.SUA_LAI_XOA_HUY.matcher(f).matches()

@@ -126,7 +126,7 @@ public class MoneyPlanRepositoryImpl implements MoneyPlanRepository {
     @Override
     public List<String> findSharedBillByUserId2(long uid) {
         return db.query(FIND_SHARED_BILL_BY_USER_ID2,
-                (r,i)->MoneyPlanMessages.TONG_UNG.formatted((r.getObject(6)==null?"":MoneyPlanMessages.HISTORY_TEXT), r.getLong(1),
+                (r,i)->MoneyPlanMessages.TONG_UNG.formatted((r.getObject(6)==null?"":MoneyPlanMessages.UNDONE_MARK), r.getLong(1),
                 DAY.format(r.getObject(2,LocalDate.class)), crypto.decryptText(r.getString(3)), money(r.getLong(4)),
                 money(r.getLong(4)-r.getLong(5))), uid);
     }

@@ -19,16 +19,16 @@ public final class ItemEditText {
         if (ChatIntent.detect(value) == ChatIntent.SAVE || ItemEditTextPatterns.LA.matcher(after).matches()) return value;
         var split = ItemEditTextPatterns.ASSIGN.matcher(before);
         if (split.find() && !before.startsWith(ConversationWords.HTTP)
-                && !ItemEditTextPatterns.REPLACE_VALUE_PATTERN.matcher(before.substring(0, split.start())).matches()) {
+                && !ItemEditTextPatterns.ENDS_WITH_DIGIT.matcher(before.substring(0, split.start())).matches()) {
             return original.substring(0, split.end()) + value;
         }
         var place = ItemEditTextPatterns.DE_GUI_CAT_NAM.matcher(before);
         if (place.find()) {
             var floor = ItemEditTextPatterns.TANG.matcher(before);
-            if (floor.find() && ItemEditTextPatterns.REPLACE_VALUE_PATTERN_2.matcher(after).matches()) return original.substring(0, floor.start() + 5) + value;
+            if (floor.find() && ItemEditTextPatterns.CODE_WORD.matcher(after).matches()) return original.substring(0, floor.start() + 5) + value;
             return original.substring(0, place.end()) + value;
         }
-        var last = ItemEditTextPatterns.REPLACE_VALUE_PATTERN_3.matcher(before);
+        var last = ItemEditTextPatterns.LAST_WORD.matcher(before);
         if (last.find() && ItemEditTextPatterns.MK_MAT_KHAU_PASS.matcher(before).matches()) {
             return original.substring(0, last.start()) + " " + value;
         }

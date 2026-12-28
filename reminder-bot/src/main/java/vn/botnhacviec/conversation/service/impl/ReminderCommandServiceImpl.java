@@ -85,7 +85,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public boolean answerSchedule(UserContext ctx, String text, ChatReply reply) {
         AppUser user = ctx.user();
-        String f = ReminderCommandPatterns.ANSWER_SCHEDULE_PATTERN.matcher(ChatLanguage.fold(ChatLanguage.reminder(text))).replaceAll("");
+        String f = ReminderCommandPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(ChatLanguage.reminder(text))).replaceAll("");
         Matcher day = ReminderCommandPatterns.XEM_LICH_HOM_NAY.matcher(f);
         if (!day.matches()) return false;
         LocalDate date = today(user).plusDays(switch (day.group(1)) {
@@ -170,7 +170,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public void delete(UserContext ctx, String arg, ChatReply reply) {
         List<Integer> nums = numbers(arg);
-        if (nums.isEmpty() || !ReminderCommandPatterns.DELETE_PATTERN.matcher(arg).matches()) {
+        if (nums.isEmpty() || !ReminderCommandPatterns.LIST_OF_NUMBERS.matcher(arg).matches()) {
             reply.send(ReplyBuilder.text(ReminderCommandMessages.GO_XOA_KEM_SO_THU));
             return;
         }
@@ -180,7 +180,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public void edit(AppUser user, String arg, ChatReply reply) {
         String[] p = arg.split("\\s+", 2);
-        if (p.length < 2 || !ReminderCommandPatterns.EDIT_PATTERN.matcher(p[0]).matches()) {
+        if (p.length < 2 || !ReminderCommandPatterns.LIST_NUMBER.matcher(p[0]).matches()) {
             reply.send(ReplyBuilder.text(ReminderCommandMessages.GO_SUA_SO_THU_TU));
             return;
         }
@@ -205,7 +205,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     @Override
     public void completeTask(UserContext ctx, String arg, ChatReply reply, IncomingMessage msg) {
         String num = arg.replace("#", "").strip();
-        if (!ReminderCommandPatterns.COMPLETE_TASK_PATTERN.matcher(num).matches()) {
+        if (!ReminderCommandPatterns.ID_NUMBER.matcher(num).matches()) {
             reply.send(ReplyBuilder.text(ReminderCommandMessages.GO_XONG_SO_VIEC_VD));
             return;
         }
@@ -237,8 +237,8 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
 
     private static List<Integer> numbers(String s) {
         List<Integer> out = new ArrayList<>();
-        for (String p : ReminderCommandPatterns.NUMBERS_PATTERN.split(s)) {
-            if (ReminderCommandPatterns.EDIT_PATTERN.matcher(p).matches() && !out.contains(Integer.parseInt(p))) {
+        for (String p : ReminderCommandPatterns.BETWEEN_NUMBERS.split(s)) {
+            if (ReminderCommandPatterns.LIST_NUMBER.matcher(p).matches() && !out.contains(Integer.parseInt(p))) {
                 out.add(Integer.parseInt(p));
             }
         }

@@ -124,7 +124,7 @@ public class FollowUpServiceImpl implements FollowUpService {
                 reminderFollowUpResolver.fired(user, account, recent, s, g, f, now, false);
         if (step == null) step = reminderFollowUpResolver.reminder(ctx, account, recent, s, g, raw, now, talking);
         if (step == null && !question) step = debtFollowUpResolver.debt(uid, account, recent, s, g, now);
-        if (step == null && !FollowUpPatterns.APPLY_PATTERN.matcher(raw).matches()) step =
+        if (step == null && !FollowUpPatterns.PLUS_OR_MINUS.matcher(raw).matches()) step =
                 moneyFollowUpResolver.money(uid, account, recent, s, g, raw, now.toLocalDate(), talking);
         if (step == null) step = noteFollowUpResolver.note(user, account, recent, s, g, f);
         return step;

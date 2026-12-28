@@ -211,7 +211,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
                 else turn.text=ExpenseEntryEditMessages.TRONG_DO.formatted(turn.text);
             }
         }
-        turn.f=ExpenseEntryEditPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
+        turn.f=ExpenseEntryEditPatterns.ENDING_STOPS.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
         String meta=metadata(turn.uid,turn.text,turn.date,turn.s,turn.p,turn.now);
         if(meta!=null) return Decision.of(meta);
         String change=billParts.changePart(turn.uid,turn.text,turn.s,turn.p,turn.now);

@@ -47,7 +47,7 @@ public final class FollowUpText {
     /** Các từ còn lại sau khi bỏ từ đệm, giữ nguyên thứ tự. */
     public static List<String> left(String text, Words fill, boolean plain) {
         var out = new ArrayList<String>();
-        for (String w : FollowUpTextPatterns.LEFT_PATTERN.split(
+        for (String w : FollowUpTextPatterns.NOT_CONTENT_CHARS.split(
                 FollowUpTextPatterns.LUC_NAY_HOI.matcher(FollowUpTextPatterns.VUA_ROI.matcher(TextNormalizer.lower(text))
                 .replaceAll(FollowUpTextMessages.VUA)).replaceAll(" "))) {
             if (w.isEmpty() || fill.has(w, plain)) continue;

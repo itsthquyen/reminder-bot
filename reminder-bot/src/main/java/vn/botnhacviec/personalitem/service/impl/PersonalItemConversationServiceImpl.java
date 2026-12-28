@@ -84,7 +84,7 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
     public String handle(long uid,long account,String source,String raw) {
         if(raw.isBlank() || raw.contains("\n")) {talk.clear(account);return null;}
         String text=TextNormalizer.nfc(raw).strip().replaceAll("\\s+"," ");
-        String f=PersonalItemConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
+        String f=PersonalItemConversationPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
         if(PersonalItemConversationPatterns.TAO_MUC_TIEU_THEM.matcher(f).matches() &&
                 (text.contains("?") || ChatLanguage.negative(text))) return PersonalItemConversationMessages.CHUA_LUU_HAY_GUI_MOT;
         if(!PersonalItemConversationPatterns.TOPIC.matcher(f).matches()
@@ -144,7 +144,7 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
                 book.remove(t.uid(),t.ctx().id(),t.ctx().version());
                 return Answer.of(PersonalItemConversationMessages.DA_XOA_MUC.formatted(t.ctx().id()));
             }
-            long value=PersonalItemConversationPatterns.ROUTE_PATTERN.matcher(t.ctx().step()).matches()?Long.parseLong(t.ctx().step()):0;
+            long value=PersonalItemConversationPatterns.SIGNED_NUMBER.matcher(t.ctx().step()).matches()?Long.parseLong(t.ctx().step()):0;
             PersonalItemView item=book.change(t.uid(),t.ctx().id(),t.ctx().version(),
                     value>0?PersonalItemCodes.ADD:value<0?PersonalItemCodes.WITHDRAW:t.ctx().step(),Math.abs(value));
             talk.focus(t.uid(),t.account(),item,PersonalItemCodes.OPEN);

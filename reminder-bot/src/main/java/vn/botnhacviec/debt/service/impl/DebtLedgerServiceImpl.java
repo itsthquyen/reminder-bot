@@ -71,7 +71,7 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         policy.check(uid);
         repository.lockAppUserById(uid);
         if(value<=0 || value>MoneyLimits.MAX_AMOUNT || name==null || name.length()>DebtLimits.MAX_NAME ||
-                !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,
+                !DebtLedgerPatterns.PERSON_NAME.matcher(name).matches()) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,
                         DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
         if(side(uid,receivable).stream().anyMatch(d->ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(name))))
             throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.TEN_DA_CO_TRONG_SO);

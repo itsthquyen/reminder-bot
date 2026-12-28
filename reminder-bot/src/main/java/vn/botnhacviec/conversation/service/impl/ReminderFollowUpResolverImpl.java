@@ -234,14 +234,14 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
                         ReminderFollowUpResolverMessages.AY_THE_MAY_GIO_HOM), turn.plain).isEmpty())
             return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.DA_DAT_ROI_TOI_GIO.formatted(turn.focus.getContent(),
                     VnFormat.when(EverydayText.at(turn.focus, turn.user), turn.now.toLocalDate()),
-                    (turn.focus.isRecurring() ? ReminderFollowUpResolverMessages.REMINDER_TEXT.formatted(turn.focus.recurrenceRule()
+                    (turn.focus.isRecurring() ? ReminderFollowUpResolverMessages.REPEAT_LINE.formatted(turn.focus.recurrenceRule()
                     .describe()) : ""))));
 
         if (ReminderFollowUpResolverPatterns.MAY_GIO_KHI_NAO.matcher(turn.g).matches() && FollowUpText.timed(turn.n) == null) {
             var hits = named(turn.items, FollowUpText.left(turn.s,
                     FollowUpText.Words.of(FollowUpTextPatterns.BASE, ReminderFollowUpResolverMessages.MAY_GIO_KHI_NAO_LUC), turn.plain));
             if (hits.size() == 1)
-                return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.REMINDER_TEXT_2.formatted(hits.getFirst().getContent(),
+                return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.WHEN_AND_WHAT.formatted(hits.getFirst().getContent(),
                         VnFormat.when(EverydayText.at(hits.getFirst(), turn.user), turn.now.toLocalDate()))));
         }
         return Decision.next();

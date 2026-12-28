@@ -65,7 +65,7 @@ public final class VietnameseTimeParserPatterns {
     public static final Pattern VA = Pattern.compile("(?s).*[,/&-].*|.*\\bva\\b.*");
 
     // content
-    public static final Pattern CONTENT_PATTERN = Pattern.compile("^[\\s,.;:!?\\-–—]+|[\\s,.;:!?\\-–—]+$");
+    public static final Pattern OUTER_PUNCTUATION = Pattern.compile("^[\\s,.;:!?\\-–—]+|[\\s,.;:!?\\-–—]+$");
 
     private VietnameseTimeParserPatterns() {
     }

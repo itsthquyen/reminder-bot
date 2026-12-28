@@ -4,7 +4,7 @@ package vn.botnhacviec.reminder.constants;
 public final class ReminderDeliveryMessages {
 
     // deliver
-    public static final String DELIVER_TEXT = "%,d đ";
+    public static final String AMOUNT_IN_DONG = "%,d đ";
     public static final String HIEN_CON_NO_DANH_DAU = "%s\nHiện còn nợ %s %s. Đánh dấu xong chỉ đóng lời nhắc.";
     public static final String CO_LOI_NHAC_DEN_GIO = "🔒 Có lời nhắc đến giờ. Mở /dangnhap để xem.";
     public static final String OI = "📌 %s ơi!\n%s";

@@ -83,7 +83,7 @@ public class FiredReminderResolverImpl implements FiredReminderResolver {
         turn.item = found.get();
         turn.plain = FollowUpText.plain(turn.s);
         if (ReminderFollowUpResolverPatterns.UH_OK_OKE_BIET.matcher(turn.f)
-                .matches()) return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.FIRED_TEXT));
+                .matches()) return Decision.of(PhraseStep.say(ReminderFollowUpResolverMessages.THUMBS_UP));
         // Đúng việc vừa nhắc thì hiểu là đã làm: "uống rồi" sau "uống thuốc"
         String first = ChatLanguage.fold(turn.item.getContent()).split(" ")[0];
         if (ReminderFollowUpResolverPatterns.XONG_ROI_DONE_HOAN.matcher(turn.f).matches()

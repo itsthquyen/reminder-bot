@@ -59,7 +59,7 @@ public final class DebtPhraseTranslatorPatterns {
     public static final Pattern CHIA_SHARE_CON_LAI = Pattern.compile(".*\\b(?:chia|share|con lai (?:minh|toi)|cung chia)\\b.*");
     public static final Pattern CHIA_TAY_TINH_CA = Pattern.compile(".*\\b(?:chia tay|tinh ca (?:toi|minh)|ca toi|ca minh)\\b.*");
     public static final Pattern TOI_TRA_CHIA_DEU = Pattern.compile("^toi tra .* chia deu toi.*");
-    public static final Pattern SPLITS_PATTERN = Pattern.compile(EverydayTextPatterns.AMT);
+    public static final Pattern AMOUNT = Pattern.compile(EverydayTextPatterns.AMT);
     public static final Pattern TRA_CHI_THANH_TOAN = 
             Pattern.compile("^(?:" + EverydayTextPatterns.ME + ")?(?:tra|chi|thanh toan) " + EverydayTextPatterns.AMT + "(?: (.+?))?, ?" + NAME + " " + EverydayTextPatterns.AMT + ",? con lai (?:minh|toi|tui)$");
     public static final Pattern CHIA_SHARE_DEU_DOI = 

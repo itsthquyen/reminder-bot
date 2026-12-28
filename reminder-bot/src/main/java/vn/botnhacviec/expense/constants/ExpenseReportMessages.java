@@ -12,7 +12,7 @@ public final class ExpenseReportMessages {
     public static final String THANG_NAY_BAN_CHI_TRUNG = "📊 Tháng này bạn chi trung bình %s mỗi ngày · Tổng %s trong %s ngày.";
 
     // webAsk
-    public static final String WEB_ASK_TEXT = "📊";
+    public static final String CHART_MARK = "📊";
 
     // ask
     public static final String KIEM_TRA_LAI_KHOANG_NGAY = "Kiểm tra lại khoảng ngày.";
@@ -27,7 +27,7 @@ public final class ExpenseReportMessages {
     public static final String BAN_CHON_NGAY_HOAC_THANG = 
             "Bạn chọn ngày hoặc tháng cụ thể, ví dụ “tổng chi 15/12/2026” hoặc “tổng chi tháng 12/2026”.";
     public static final String BAN_CHON_KHOANG_NGAY_HOAC = "Bạn chọn khoảng ngày hoặc một tháng nhé.";
-    public static final String SUMMARY_TEXT = "📊 ";
+    public static final String SUMMARY_MARK = "📊 ";
     public static final String TAT_CA_GIAO_DICH = "Tất cả giao dịch";
     public static final String TOAN_KY = " · toàn kỳ";
     public static final String TONG_THU = "\nTổng thu ";

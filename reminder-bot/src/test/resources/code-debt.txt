@@ -30,7 +30,6 @@ hàm quá 20 nhánh | planner/service/impl/PlannerAnswerServiceImpl.java read | 
 hàm quá 20 nhánh | planner/service/impl/PlannerChoiceServiceImpl.java list | 24
 hàm quá 20 nhánh | planner/service/impl/PlannerServiceImpl.java route | 22
 hàm quá 20 nhánh | planner/service/impl/SpokenCommandServiceImpl.java match | 22
-lớp quá 400 dòng | daily/service/impl/DailyInfoServiceImpl.java | 410
 mẫu nhận dạng phải ở constants | debt/utils/DebtLanguage.java | 1
 mẫu nhận dạng phải ở constants | ledger/utils/MoneyIntent.java | 1
 mẫu nhận dạng phải ở constants | note/utils/NoteVocabulary.java | 1

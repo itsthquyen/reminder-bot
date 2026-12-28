@@ -156,14 +156,14 @@ public class BriefingServiceImpl implements BriefingService {
         var due = i.due();
         return switch (i.kind()) {
             case PersonalItemKind.BILL -> !i.logged() && due != null && !due.isAfter(today)
-                    ? BriefingMessages.BRIEFING_TEXT_2.formatted(i.title(),
-                            String.format(Locale.GERMANY, BriefingMessages.BRIEFING_TEXT, i.amount()),
+                    ? BriefingMessages.MONEY_LINE.formatted(i.title(),
+                            String.format(Locale.GERMANY, BriefingMessages.AMOUNT_SUFFIX, i.amount()),
                             (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.DEN_HAN_HOM_NAY)) : null;
             case PersonalItemKind.CONTACT -> due != null && !due.isAfter(today.plusDays(BriefingLimits.CONTACT_DAYS_AHEAD))
                     ? BriefingMessages.SINH_NHAT.formatted(i.title(), (due.equals(today) ? BriefingMessages.HOM_NAY :
                         BriefingMessages.SAU_NGAY.formatted(ChronoUnit.DAYS.between(today, due)))) : null;
             case PersonalItemKind.TASK -> !BriefingCodes.DONE.equals(i.stage()) && due != null && !due.isAfter(today)
-                    ? BriefingMessages.BRIEFING_TEXT_3.formatted(i.title(),
+                    ? BriefingMessages.TASK_LINE.formatted(i.title(),
                             (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.HAN_HOM_NAY)) : null;
             case PersonalItemKind.HABIT -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(),
                     (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));

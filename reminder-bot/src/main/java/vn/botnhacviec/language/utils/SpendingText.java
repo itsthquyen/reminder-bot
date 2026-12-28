@@ -38,7 +38,7 @@ public final class SpendingText {
     public record Entry(long amount, LocalDate day, String label) {}
 
     public static String money(long amount) {
-        return String.format(Locale.GERMANY, SpendingTextMessages.MONEY_TEXT, amount);
+        return String.format(Locale.GERMANY, SpendingTextMessages.AMOUNT_IN_DONG, amount);
     }
 
     public static LocalDate day(String f, LocalDate today) {
@@ -72,9 +72,9 @@ public final class SpendingText {
         String right = SpendingTextPatterns.NGAY.matcher(m.group(2)).replaceFirst("");
         if (SpendingTextPatterns.DATE.matcher(f.substring(0, m.start()) + " " + f.substring(m.end())).find() || m.find())
             throw new DateTimeException(SpendingTextMessages.QUA_NHIEU_NGAY);
-        if (SpendingTextPatterns.REPORT_RANGE_PATTERN.matcher(left).matches() && SpendingTextPatterns.REPORT_RANGE_PATTERN_2.matcher(right).matches())
+        if (SpendingTextPatterns.DAY_MONTH.matcher(left).matches() && SpendingTextPatterns.DAY_MONTH_YEAR.matcher(right).matches())
             left += right.substring(right.lastIndexOf('/'));
-        if (SpendingTextPatterns.REPORT_RANGE_PATTERN.matcher(right).matches() && SpendingTextPatterns.REPORT_RANGE_PATTERN_2.matcher(left).matches())
+        if (SpendingTextPatterns.DAY_MONTH.matcher(right).matches() && SpendingTextPatterns.DAY_MONTH_YEAR.matcher(left).matches())
             right += left.substring(left.lastIndexOf('/'));
         LocalDate start = day(left, today);
         LocalDate end = day(right, today);
@@ -118,8 +118,8 @@ public final class SpendingText {
         String digits = found.group(1);
         String unit = found.group(2);
         String label = (text.substring(0, found.start()) + " " + text.substring(found.end())).strip().replaceAll("\\s+", " ");
-        if (unit == null && !explicit && !label.isEmpty() && !SpendingTextPatterns.PARSE_PATTERN.matcher(digits).matches()) return null;
-        if (unit == null && SpendingTextPatterns.PARSE_PATTERN_0.matcher(digits).matches()) return null;
+        if (unit == null && !explicit && !label.isEmpty() && !SpendingTextPatterns.AMOUNT_WITHOUT_UNIT.matcher(digits).matches()) return null;
+        if (unit == null && SpendingTextPatterns.INVALID_AMOUNT.matcher(digits).matches()) return null;
         long amount = parseAmount(digits, unit);
         if (amount <= 0 || amount > MoneyLimits.MAX_AMOUNT || label.length() > SpendingTextWords.MAX_LABEL)
             throw new IllegalArgumentException(SpendingTextMessages.KIEM_TRA_LAI_SO_TIEN);
@@ -128,13 +128,13 @@ public final class SpendingText {
     }
 
     private static boolean clear(MatchResult m) {
-        return m.group(2) != null || SpendingTextPatterns.CLEAR_PATTERN.matcher(m.group(1)).matches();
+        return m.group(2) != null || SpendingTextPatterns.WRITTEN_AMOUNT.matcher(m.group(1)).matches();
     }
 
     public static long parseAmount(String digits, String unit) {
-        if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN.matcher(digits).matches()
+        if (SpendingTextPatterns.GROUPED_THOUSANDS.matcher(digits).matches()
                 && (unit == null || SpendingTextPatterns.DONG_VND.matcher(unit).matches())) digits = digits.replaceAll("[.,]", "");
-        else if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN_2.matcher(digits)
+        else if (SpendingTextPatterns.TWO_SEPARATORS.matcher(digits)
                 .matches()) throw new IllegalArgumentException(SpendingTextMessages.BAN_GHI_RO_SO_TIEN);
         long factor = switch (unit == null ? "" : unit) {
             case "k", "nghin", "ngan" -> 1000;

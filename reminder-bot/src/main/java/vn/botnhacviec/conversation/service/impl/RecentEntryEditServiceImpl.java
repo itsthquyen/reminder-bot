@@ -52,7 +52,7 @@ public class RecentEntryEditServiceImpl implements RecentEntryEditService {
             if (FollowUpText.left(MoneyFollowUpResolverPatterns.CA_HAI_BA_BON.matcher(rest).replaceAll(" "), DAY_FILL, turn.plain).isEmpty()) {
                 String word = MoneyFollowUpResolverPatterns.NGAY.matcher(MoneyFollowUpResolverPatterns.HQUA_HOM_WA_QUA.matcher(past.group())
                         .replaceFirst("hom qua")).replaceFirst("");
-                var date = EverydayText.pastDay(MoneyFollowUpResolverPatterns.MONEY_PATTERN_2.matcher(word).matches()
+                var date = EverydayText.pastDay(MoneyFollowUpResolverPatterns.DAY_NUMBER.matcher(word).matches()
                         ? word + "/" + turn.today.getMonthValue() : word, turn.today);
                 if (date == null) return Decision.of(PhraseStep.say(MoneyFollowUpResolverMessages.NGAY_CHI_KHONG_HOP_LE));
                 String shown = date.equals(turn.today.minusDays(1)) ? MoneyFollowUpResolverMessages.HOM_QUA : date.getDayOfMonth() + "/" + date.getMonthValue();
@@ -99,7 +99,7 @@ public class RecentEntryEditServiceImpl implements RecentEntryEditService {
             }
             // "thêm ly nữa": mua thêm đúng món đó
             if (MoneyFollowUpResolverPatterns.THEM_LAN_NUA_HET.matcher(turn.g).matches() && spending.categoryIn(turn.g) == null
-                    && !MoneyFollowUpResolverPatterns.MONEY_PATTERN_4.matcher(turn.g).matches()
+                    && !MoneyFollowUpResolverPatterns.HAS_TWO_DIGITS.matcher(turn.g).matches()
                     && FollowUpText.left(turn.s, FollowUpText.Words.of(FollowUpTextPatterns.BASE,
                     MoneyFollowUpResolverMessages.THEM_MOT_1_CAI_LY), turn.plain).isEmpty()
                     && !MoneyFollowUpResolverPatterns.THOI_THEM_LAI_DI.matcher(turn.g).matches())

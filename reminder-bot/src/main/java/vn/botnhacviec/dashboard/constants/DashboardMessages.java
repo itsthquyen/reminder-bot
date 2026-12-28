@@ -14,8 +14,8 @@ public final class DashboardMessages {
 
     // calendar
     public static final String KHOANG_NGAY_KHONG_HOP_LE = "Khoảng ngày không hợp lệ (tối đa 62 ngày)";
-    public static final String CALENDAR_TEXT = "🔁 %s";
-    public static final String CALENDAR_TEXT_2 = "📌 %s";
+    public static final String REPEAT_TITLE = "🔁 %s";
+    public static final String TASK_TITLE = "📌 %s";
 
     // addNote
     public static final String NOI_DUNG_GHI_CHU_DANG = "Nội dung ghi chú đang trống";

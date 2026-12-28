@@ -112,7 +112,7 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
             topic(account, TopicKind.BUDGET, limit.group(1));
             return;
         }
-        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_MONEY_TEXT)
+        if (reply.startsWith(ConversationMemoryMessages.MONEY_REPLY_MARK)
                 || ConversationMemoryPatterns.TONG_CHI_BAO_NHIEU.matcher(f).matches()
                 && !ConversationMemoryPatterns.ENTRY.matcher(reply).matches()) {
             topic(account, TopicKind.EXPENSE_REPORT, EverydayText.period(f, today));
@@ -146,8 +146,8 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
 
     @Override
     public void touchedDaily(long account, String text, String reply) {
-        if (reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT)) topic(account, TopicKind.NEWS, "");
-        if (!reply.startsWith(ConversationMemoryMessages.TOUCHED_DAILY_TEXT_2)) return;
+        if (reply.startsWith(ConversationMemoryMessages.NEWS_REPLY_MARK)) topic(account, TopicKind.NEWS, "");
+        if (!reply.startsWith(ConversationMemoryMessages.WEATHER_REPLY_MARK)) return;
         String f = ChatLanguage.fold(text), place = ConversationMemoryPatterns.THOI_TIET.matcher(reply).replaceFirst("$1");
         var when = ConversationMemoryPatterns.HOM_NAY_NGAY_MAI.matcher(f);
         String day = when.find() ? text.length() == f.length() ? text.substring(when.start(), when.end()) : when.group() : ConversationMemoryMessages.HOM_NAY;

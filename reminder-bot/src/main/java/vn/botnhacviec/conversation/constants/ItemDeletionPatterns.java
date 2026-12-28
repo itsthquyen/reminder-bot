@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class ItemDeletionPatterns {
 
     // askNote
-    public static final Pattern ASK_NOTE_PATTERN = Pattern.compile("#?\\d{1,12}");
+    public static final Pattern NUMBERED_ID = Pattern.compile("#?\\d{1,12}");
 
     private ItemDeletionPatterns() {
     }

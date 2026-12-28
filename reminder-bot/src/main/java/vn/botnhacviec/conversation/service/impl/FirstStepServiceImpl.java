@@ -99,7 +99,7 @@ public class FirstStepServiceImpl implements FirstStepService {
         if (personal == null) return false;
         if (ConversationMessages.CHUA_CO_NGAY_SINH_NHAT.equals(personal)) {
             // Ngày sinh có thể đang nằm trong ghi chú, ví dụ "vợ mình sinh ngày 8/3"
-            var who = ConversationPatterns.SINH_NHAT_CUA_LA.matcher(ConversationPatterns.ROUTE_PATTERN_2.matcher(intent).replaceFirst(""));
+            var who = ConversationPatterns.SINH_NHAT_CUA_LA.matcher(ConversationPatterns.ENDING_PUNCTUATION.matcher(intent).replaceFirst(""));
             if (who.find() && assistant.search(t.user(), who.group(1) + " sinh", t.out())) return true;
         }
         spending.clear(t.account());

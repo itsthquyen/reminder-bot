@@ -31,20 +31,20 @@ public final class EverydayText {
     public static LocalTime eventTime(Reminder r, AppUser user) { return at(r, user).toLocalTime(); }
 
     public static boolean bareAmount(String raw) {
-        String f = EverydayTextPatterns.BARE_AMOUNT_PATTERN.matcher(
+        String f = EverydayTextPatterns.ENDING_PUNCTUATION.matcher(
                 EverydayTextPatterns.CHI.matcher(ChatLanguage.fold(MoneyWords.expand("chi " + raw.strip()))).replaceFirst(""))
                 .replaceAll("").strip();
-        return EverydayTextPatterns.BARE_AMOUNT_PATTERN_2.matcher(f).matches();
+        return EverydayTextPatterns.AMOUNT.matcher(f).matches();
     }
 
     /** Số tiền duy nhất trong câu nếu ngoài nó chỉ còn từ đệm. */
     public static String amountOnly(String s, FollowUpText.Words fill, String more) {
         String spoken = MoneyWords.expand(s);
-        var m = EverydayTextPatterns.BARE_AMOUNT_PATTERN_2.matcher(ChatLanguage.fold(spoken));
+        var m = EverydayTextPatterns.AMOUNT.matcher(ChatLanguage.fold(spoken));
         if (!m.find()) return null;
         String value = compact(spoken.substring(m.start(1), m.end(1)));
         var extra = Set.of(more.split(" "));
-        for (String w : EverydayTextPatterns.AMOUNT_ONLY_PATTERN.split(TextNormalizer.lower(spoken.substring(0, m.start(1)) + " "
+        for (String w : EverydayTextPatterns.NOT_LETTER_OR_DIGIT.split(TextNormalizer.lower(spoken.substring(0, m.start(1)) + " "
                 + spoken.substring(m.end(1)))))
             if (!w.isEmpty() && !fill.has(w, false) && !extra.contains(w)) return null;
         return value;
@@ -139,7 +139,7 @@ public final class EverydayText {
         return exact.size() == 1 ? exact.getFirst() : null;
     }
 
-    public static String money(long n) { return String.format(Locale.GERMANY, EverydayTextMessages.MONEY_TEXT, n); }
+    public static String money(long n) { return String.format(Locale.GERMANY, EverydayTextMessages.AMOUNT_IN_DONG, n); }
 
     public static String noun(String part) {
         return part == null ? "" : EverydayTextPatterns.CAI_LICH_NHAC_BAO.matcher(part).replaceAll(" ")

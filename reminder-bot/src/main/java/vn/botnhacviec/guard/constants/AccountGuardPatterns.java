@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class AccountGuardPatterns {
 
     // setup
-    public static final Pattern SETUP_PATTERN = Pattern.compile("\\s*,\\s*");
+    public static final Pattern COMMA = Pattern.compile("\\s*,\\s*");
 
     // valid
     public static final Pattern VALID_PATTERN_6_12 = Pattern.compile("[0-9]{6,12}");

@@ -95,7 +95,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
 
     /** Chọn bằng số: "1", "cái thứ hai". */
     private Decision<PhraseStep> byNumber(PickTurn turn) {
-        turn.f = EverydayPhrasePatterns.PICK_PATTERN.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
+        turn.f = EverydayPhrasePatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
         turn.n = turn.o.items().size();
         var m = EverydayPhrasePatterns.PICK.matcher(turn.f);
         if (m.matches()) {
@@ -134,7 +134,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     /** Chọn bằng tên của gợi ý. */
     private Decision<PhraseStep> byLabel(PickTurn turn) {
         var named = turn.o.items().stream().filter(x -> turn.f.length() >= 3
-                && EverydayPhrasePatterns.PICK_PATTERN_2.matcher(ChatLanguage.fold(x.label())).replaceAll("").strip().concat(" ")
+                && EverydayPhrasePatterns.NOT_DATE_CHARS.matcher(ChatLanguage.fold(x.label())).replaceAll("").strip().concat(" ")
                 .startsWith(turn.f + " ") && !EverydayPhrasePatterns.THU.matcher(turn.f).matches()).toList();
         if (named.size() == 1) return Decision.of(run(turn.ctx, named.getFirst().text()));
         if (turn.o.template() != null && EverydayPhrasePatterns.NGAY_HOM_QUA_KIA.matcher(turn.f)
@@ -168,7 +168,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         }
         // Đồng ý xóa bằng câu có nói rõ là xóa. "ok", "ừ" trơn vẫn chưa đủ, vì xóa rồi không lấy lại được.
         if (shownItemMemoryService.confirming(turn.account)) {
-            String said = EverydayPhrasePatterns.EARLY_PATTERN.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
+            String said = EverydayPhrasePatterns.ENDING_STOPS.matcher(ChatLanguage.fold(turn.raw)).replaceFirst("").strip();
             if (EverydayPhrasePatterns.UH_OK_OKE_OKIE.matcher(said).matches()) return Decision.of(PhraseStep.as(EverydayPhraseCommands.XAC_NHAN_XOA));
             if (EverydayPhrasePatterns.CHAC_CHAN_ROI_MA.matcher(said).matches()) return Decision.of(PhraseStep.as("ok"));
             if (EverydayPhrasePatterns.NHAM_THOI_KHONG_KHOAN.matcher(said).matches()) return Decision.of(PhraseStep.as(EverydayPhraseCommands.HUY));
@@ -201,7 +201,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     /** Bỏ lời chào và tiếng đệm rồi xem có phải câu dành cho bộ khác không. */
     private Decision<PhraseStep> readSentence(EarlySentence turn) {
         turn.s = Rewrite.apply(turn.text,
-                Rewrite.first(EverydayPhrasePatterns.PICK_PATTERN, ""),
+                Rewrite.first(EverydayPhrasePatterns.ENDING_PUNCTUATION, ""),
                 Rewrite.first(EverydayTextPatterns.HEAD, ""),
                 Rewrite.first(EverydayTextPatterns.TAIL, "")).strip();
         if (turn.s.isEmpty()) return Decision.of(PhraseStep.NONE);
@@ -285,7 +285,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         var m = EverydayPhrasePatterns.TU_GIO_NAY_KHI.matcher(f);
         if (!m.matches()) return null;
         return PhraseStep.say(EverydayPhraseMessages.DE_DAY_MINH_CACH_NOI.formatted(
-                EverydayPhrasePatterns.TEACHING_PATTERN.matcher(s.substring(m.start(1), m.end(1))).replaceAll(""),
+                EverydayPhrasePatterns.QUOTE_MARKS.matcher(s.substring(m.start(1), m.end(1))).replaceAll(""),
                 s.substring(m.start(2), m.end(2))));
     }
 

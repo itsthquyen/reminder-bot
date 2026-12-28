@@ -213,7 +213,7 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
         if (!DebtPhraseTranslatorPatterns.CHIA_SHARE_CON_LAI.matcher(turn.g).matches()
                 || DebtPhraseTranslatorPatterns.CHIA_TAY_TINH_CA.matcher(turn.g).matches()
                 || DebtPhraseTranslatorPatterns.TOI_TRA_CHIA_DEU.matcher(turn.g).matches()) return Decision.of(null);
-        turn.sum = DebtPhraseTranslatorPatterns.SPLITS_PATTERN.matcher(turn.g);
+        turn.sum = DebtPhraseTranslatorPatterns.AMOUNT.matcher(turn.g);
         if (!turn.sum.find()) return Decision.of(null);
         turn.amount = EverydayText.compact(turn.s.substring(turn.sum.start(1), turn.sum.end(1)));
         // Có phần riêng của từng người: "mình trả 500k tiền ăn, Nam 200k còn lại mình"
@@ -235,7 +235,7 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
 
     /** Chia khoản gì. */
     private Decision<PhraseStep> readLabel(SplitPhrase turn) {
-        turn.after = DebtPhraseTranslatorPatterns.SPLITS_PATTERN.matcher(DebtPhraseTranslatorPatterns.NHE_NHA_DI.matcher(turn.tail.group(2))
+        turn.after = DebtPhraseTranslatorPatterns.AMOUNT.matcher(DebtPhraseTranslatorPatterns.NHE_NHA_DI.matcher(turn.tail.group(2))
                 .replaceAll("")).replaceFirst("").strip();
         String head = (turn.s.substring(0, turn.tail.start())).strip();
         if (turn.s.toLowerCase(Locale.ROOT).startsWith(ConversationWords.SHARE_)) {

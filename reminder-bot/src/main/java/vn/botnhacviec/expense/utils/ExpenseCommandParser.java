@@ -20,7 +20,7 @@ import static vn.botnhacviec.language.utils.SpendingText.*;
 public final class ExpenseCommandParser {
 
     public static Optional<TitleEdit> titleEdit(String input) {
-        String text=ExpenseCommandParserPatterns.TITLE_EDIT_PATTERN.matcher(TextNormalizer.nfc(input.strip())).replaceAll(" ");
+        String text=ExpenseCommandParserPatterns.SPACES.matcher(TextNormalizer.nfc(input.strip())).replaceAll(" ");
         var m=ExpenseCommandParserPatterns.TITLE.matcher(ChatLanguage.fold(text));
         if(!m.matches() || text.endsWith("?") || ExpenseCommandParserPatterns.SUA_DOI.matcher(text).matches()) return Optional.empty();
         String type=m.group(1)==null?"":m.group(1);
@@ -32,7 +32,7 @@ public final class ExpenseCommandParser {
 
     /** Lệnh sửa tiền: có chữ “khoản”, hoặc mã # kèm số tiền (để không lấn sang “/sua 2 9h” của lịch nhắc). */
     public static Optional<EntryFix> fixCommand(String raw) {
-        String f = ExpenseCommandParserPatterns.FIX_COMMAND_PATTERN.matcher(ChatLanguage.fold(TextNormalizer.nfc(raw))
+        String f = ExpenseCommandParserPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(TextNormalizer.nfc(raw))
                 .replaceAll("\\s+", " ")).replaceFirst("").strip();
         var m = ExpenseCommandParserPatterns.FIX.matcher(f);
         if (!m.matches() || m.group(1) == null && (m.group(2) == null || !MONEY.matcher(m.group(4)).matches()))

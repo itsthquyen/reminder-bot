@@ -33,7 +33,7 @@ public final class GroupConversationMessages {
             "Mình chưa hiểu nên chưa đổi gì. Bạn thử:\n• %s giao @Nam làm slide thứ 5 20h\n• %s tiến độ\n• %s xong việc 12\n• %s dời việc 12 sang mai 15h\nXem đủ lệnh bằng /help";
 
     // lines
-    public static final String LINES_TEXT = "🔴 #";
+    public static final String OPEN_TASK_MARK = "🔴 #";
     public static final String HAN = " — hạn %s";
 
     // pick

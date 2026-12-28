@@ -11,10 +11,10 @@ public final class MoneyPlanPatterns {
     public static final Pattern FRONT=Pattern.compile("^(?:(?:toi|minh|tui) )?(?:da |vua )?(?:ung (?:ho|cho)|tra (?:ho|giup)) (.+)$");
 
     // price
-    public static final Pattern PRICE_PATTERN_0 = Pattern.compile("[1-9]\\d{3,7}|0");
+    public static final Pattern PLAIN_PRICE = Pattern.compile("[1-9]\\d{3,7}|0");
 
     // parse
-    public static final Pattern PARSE_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern HOAN_TAC_HUY_HOA = 
             Pattern.compile("^(?:hoan tac|huy) (?:hoa don chung|hoa don ung ho|ung ho)(?: #?([0-9]{1,18})| vua roi| gan nhat)?$");
     public static final Pattern DANH_SACH_VI_CAC = Pattern.compile("danh sach vi|cac vi|so du vi|tong tien cac vi|toi co nhung vi nao|/vi");
@@ -34,7 +34,7 @@ public final class MoneyPlanPatterns {
     public static final Pattern CHIA_DEU_NGUOI = Pattern.compile(".*chia deu [0-9]+ nguoi.*");
     public static final Pattern VA_VOI = Pattern.compile("(?iuU)\\s*[,;]\\s*|\\s+(?:và|va|với|voi|&)\\s+");
     public static final Pattern TOI_MINH_TUI_TO = Pattern.compile("(?iuU)^(tôi|toi|mình|tui|tớ|t)$");
-    public static final Pattern PARSE_PATTERN_2 = Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
+    public static final Pattern PERSON_NAME = Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
     public static final Pattern NGUOI_CA_TOI_TINH = 
             Pattern.compile(".*\\b(?:nguoi|ca toi|tinh|khong|roi|het|them|cho|tra|vi|chua|ngay|nhac|mai nay|hom qua)\\b.*");
     public static final Pattern NHAC_DU_KIEN_TINH = Pattern.compile(".*\\b(?:nhac|du kien|du tinh|neu|chua|mai se|sap|hom qua|hom kia)\\b.*");

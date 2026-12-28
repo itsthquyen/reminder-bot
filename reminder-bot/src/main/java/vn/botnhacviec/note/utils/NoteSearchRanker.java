@@ -126,7 +126,7 @@ public final class NoteSearchRanker {
         if (q != null && Pattern.compile(NoteSearchRankerMessages.BVE).matcher(q).find()) out.add("ve");
         String cleaned=NoteSearchRankerPatterns.GHI_CHU_NHO_LUU.matcher(fold(q)).replaceAll(" ");
         cleaned=NoteSearchRankerPatterns.DE_CAT_NAM_CHO.matcher(cleaned).replaceAll(" ");
-        for (String w : NoteSearchRankerPatterns.KEYWORDS_PATTERN.split(cleaned)) {
+        for (String w : NoteSearchRankerPatterns.BETWEEN_WORDS.split(cleaned)) {
             if (!w.isBlank() && !STOPWORDS.contains(w) && (w.length() >= 2 || w.chars().allMatch(Character::isDigit))) {
                 out.add(w);
             }
@@ -159,7 +159,7 @@ public final class NoteSearchRanker {
                 Rewrite.every(NoteSearchRankerPatterns.VI_TIEN_BOP_CAI, "vi"),
                 Rewrite.every(NoteSearchRankerPatterns.MAT_KINH_CAN, "kinh"),
                 Rewrite.every(NoteSearchRankerPatterns.SAC_PIN_DU_PHONG, "sac du phong"),
-                Rewrite.every(NoteSearchRankerPatterns.KEYWORDS_PATTERN, " ")));
+                Rewrite.every(NoteSearchRankerPatterns.BETWEEN_WORDS, " ")));
     }
 
     private NoteSearchRanker() {

@@ -57,7 +57,7 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
     @Override
     public long amount(String text) {
         var m=MONEY.matcher(ChatLanguage.fold(normalizeMoney(text)));
-        if(!m.matches() || m.group(2)==null && !PersonalItemConversationPatterns.AMOUNT_PATTERN.matcher(m.group(1))
+        if(!m.matches() || m.group(2)==null && !PersonalItemConversationPatterns.PLAIN_AMOUNT.matcher(m.group(1))
                 .matches()) throw new IllegalArgumentException();
         long n=parseAmount(m.group(1),m.group(2));
         if(n<=0 || n>MoneyLimits.MAX_AMOUNT) throw new IllegalArgumentException();
@@ -138,9 +138,9 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
             if (item.kind().equals(PersonalItemKind.CONTACT)) return item.title();
             if (!item.kind().equals(PersonalItemKind.MEMORY)) return null;
             if (item.title().startsWith(PersonalItemConversationPatterns.PREF)) return item.title().substring(PersonalItemConversationPatterns.PREF.length());
-            return PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches() ? item.detail() : null;
+            return PersonalItemConversationPatterns.RELATION_WORD.matcher(ChatLanguage.fold(item.title())).matches() ? item.detail() : null;
         }
-        if (PersonalItemConversationPatterns.PERSON_PATTERN.matcher(key).matches()) {
+        if (PersonalItemConversationPatterns.RELATION_WORD.matcher(key).matches()) {
             PersonalItemView relation = find(uid,PersonalItemKind.MEMORY,key);
             return relation == null ? null : relation.detail();
         }
@@ -148,7 +148,7 @@ public class PersonalItemTalkServiceImpl implements PersonalItemTalkService {
         if (contact != null) return contact.title();
         for (var item : book.view(uid).items()) {
             if (item.kind().equals(PersonalItemKind.MEMORY)
-                    && PersonalItemConversationPatterns.PERSON_PATTERN.matcher(ChatLanguage.fold(item.title())).matches()
+                    && PersonalItemConversationPatterns.RELATION_WORD.matcher(ChatLanguage.fold(item.title())).matches()
                     && ChatLanguage.fold(item.detail()).equals(key)) return item.detail();
         }
         return null;

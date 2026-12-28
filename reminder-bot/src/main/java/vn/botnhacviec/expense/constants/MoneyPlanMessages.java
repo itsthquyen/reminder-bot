@@ -80,7 +80,7 @@ public final class MoneyPlanMessages {
 
     // history
     public static final String PHI_2 = "%s · %s → %s · %s · phí %s";
-    public static final String HISTORY_TEXT = "[Đã hoàn tác] ";
+    public static final String UNDONE_MARK = "[Đã hoàn tác] ";
     public static final String TONG_UNG = "%s#%s · %s · %s · Tổng %s · Ứng %s";
     public static final String CHUYEN_GIUA_CAC_VI = "Chuyển giữa các ví";
     public static final String HOA_DON_UNG_HO = "Hóa đơn ứng hộ";

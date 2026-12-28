@@ -17,7 +17,7 @@ public final class FollowUpPatterns {
 
     // apply
     public static final Pattern LICH = Pattern.compile("(?s)^lịch #(\\d{1,18}): (.+)$");
-    public static final Pattern APPLY_PATTERN = Pattern.compile("\\s*[+-].*");
+    public static final Pattern PLUS_OR_MINUS = Pattern.compile("\\s*[+-].*");
 
     // book
     public static final Pattern CON_CO_NHUNG_VIEC = 

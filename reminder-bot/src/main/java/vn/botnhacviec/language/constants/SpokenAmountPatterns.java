@@ -9,7 +9,7 @@ public final class SpokenAmountPatterns {
     public static final Pattern INTENT=Pattern.compile("\\b(?:an|uong|mua|chi|thu|tra|vay|muon|thieu|no|luong|thuong|nhan|taxi|ca phe|cf|do xang|grab|tieu|xai|phi|com|bun|pho|banh|doi|sua|nham|het|gia)\\b");
 
     // expand
-    public static final Pattern EXPAND_PATTERN = Pattern.compile(".*[\\d#].*");
+    public static final Pattern HAS_DIGIT_OR_HASH = Pattern.compile(".*[\\d#].*");
 
     private SpokenAmountPatterns() {
     }

@@ -184,7 +184,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
     private Decision<PhraseStep> budgetTopic(TopicTurn turn) {
         String value = EverydayText.amountOnly(turn.s, FollowUpText.MONEY_FILL, TopicFollowUpResolverMessages.IT_NHIEU_QUA_DAT_NGAN);
         if (value != null) return Decision.of(PhraseStep.as(TopicFollowUpResolverCommands.DAT_NGAN_SACH.formatted(turn.topic.detail(), value)));
-        var other = TopicFollowUpResolverPatterns.TOPIC_PATTERN.matcher(ChatLanguage.fold(MoneyWords.expand(turn.s)));
+        var other = TopicFollowUpResolverPatterns.AMOUNT.matcher(ChatLanguage.fold(MoneyWords.expand(turn.s)));
         String category = spending.categoryIn(turn.g);
         if (category != null && TopicFollowUpResolverPatterns.CON_BAO_NHIEU_NHIU.matcher(turn.g)
                 .matches()) return Decision.of(PhraseStep.as(TopicFollowUpResolverCommands.NGAN_SACH_CON_BAO_NHIEU.formatted(category)));

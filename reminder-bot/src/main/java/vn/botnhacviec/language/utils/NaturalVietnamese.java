@@ -43,7 +43,8 @@ public final class NaturalVietnamese {
         String f=ChatLanguage.fold(said.text);
         if(NaturalVietnamesePatterns.GHI_LUU_CHU_NHO.matcher(f).matches()) return Decision.of(said.text);
         said.q=said.text.endsWith("?");
-        said.s=NaturalVietnamesePatterns.TAIL.matcher(NaturalVietnamesePatterns.EXPAND_PATTERN.matcher(said.text).replaceFirst("")).replaceFirst("").strip();
+        said.s=NaturalVietnamesePatterns.TAIL.matcher(NaturalVietnamesePatterns.ENDING_PUNCTUATION.matcher(said.text).replaceFirst(""))
+                .replaceFirst("").strip();
         said.key=ChatLanguage.fold(said.s);
         return Decision.next();
     }
@@ -54,7 +55,7 @@ public final class NaturalVietnamese {
             var reminder = NaturalVietnamesePatterns.MAI_NGAY_HNAY_HOM.matcher(said.key);
             if (reminder.matches()) {
                 String day = reminder.group(1);
-                if (NaturalVietnamesePatterns.EXPAND_PATTERN_2.matcher(day).matches()) day = NaturalVietnameseMessages.THU.formatted(day.substring(1));
+                if (NaturalVietnamesePatterns.WEEKDAY_SHORT.matcher(day).matches()) day = NaturalVietnameseMessages.THU.formatted(day.substring(1));
                 return Decision.of(NaturalVietnameseMessages.NHAC_2.formatted((day.equals("hnay") ? NaturalVietnameseMessages.HOM_NAY
                         : day), reminder.group(2), said.s.substring(reminder.start(3))));
             }

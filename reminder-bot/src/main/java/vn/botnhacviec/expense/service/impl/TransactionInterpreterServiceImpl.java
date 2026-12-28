@@ -70,7 +70,7 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
         turn.text=normalizeMoney(TextNormalizer.nfc(request.group(1).strip())).replaceAll("\\s+"," ");
         turn.f=ChatLanguage.fold(turn.text);
         if(turn.text.length()>ExpenseLimits.MAX_AI_TEXT || ChatLanguage.sensitive(turn.text) || ChatLanguage.negative(turn.text)
-                || TransactionInterpreterPatterns.PREPARE_PATTERN.matcher(turn.text).matches()
+                || TransactionInterpreterPatterns.UNSUPPORTED_CHARS.matcher(turn.text).matches()
                 || TransactionInterpreterPatterns.NHAC_MAI_SAP_SE.matcher(turn.f).matches())
             return Decision.of(fail(TransactionInterpreterMessages.CHI_GUI_CAC_KHOAN_THU));
         return Decision.next();
@@ -95,8 +95,8 @@ public class TransactionInterpreterServiceImpl implements TransactionInterpreter
         }
         turn.masked.append(turn.text.substring(pos));
         if(turn.amounts.isEmpty()
-                || TransactionInterpreterPatterns.PREPARE_PATTERN_2.matcher(
-                        TransactionInterpreterPatterns.PREPARE_PATTERN_3.matcher(turn.masked.toString()).replaceAll("")).matches())
+                || TransactionInterpreterPatterns.HAS_DIGIT.matcher(
+                        TransactionInterpreterPatterns.AMOUNT_SLOT.matcher(turn.masked.toString()).replaceAll("")).matches())
             return Decision.of(fail(TransactionInterpreterMessages.CAN_GHI_RO_SO_TIEN));
         return Decision.next();
     }

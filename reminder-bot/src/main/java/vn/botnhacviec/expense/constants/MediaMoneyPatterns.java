@@ -11,12 +11,12 @@ public final class MediaMoneyPatterns {
     public static final Pattern PRODUCT = Pattern.compile("^(.{2,80}?)\\s+" + VALUE);
 
     // receipt
-    public static final Pattern RECEIPT_PATTERN = Pattern.compile(".*\\p{L}.*");
+    public static final Pattern HAS_LETTER = Pattern.compile(".*\\p{L}.*");
     public static final Pattern VAT_THUE_TONG_GIAM = 
             Pattern.compile(".*\\b(?:vat|thue|tong|giam|chiet khau|khach dua|tien thua|tien mat|thanh toan|ma gd|stk|tai khoan|hotline)\\b.*");
 
     // line
-    public static final Pattern LINE_PATTERN = Pattern.compile("[.!]+$");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
     public static final Pattern MINH_TOI_TUI_EM = 
             Pattern.compile("^(?:(?:minh|toi|tui|em|hom nay|hom qua|sang nay|trua nay|chieu nay|toi nay|toi qua|nay|vua|moi|da) )*(?:chi|thu|an|uong|ca phe|tra|mua|do|luong|thuong|tien|dong|nop|gui xe|taxi|grab|di|cat toc|sua|kham|bia|com|pho|bun|banh) .+");
     public static final Pattern SUA_LAI_XOA_HUY = 

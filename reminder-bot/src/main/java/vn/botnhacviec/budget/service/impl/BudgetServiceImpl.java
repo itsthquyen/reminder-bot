@@ -57,7 +57,7 @@ public class BudgetServiceImpl implements BudgetService {
 
     @Override
     public String category(long uid,String label) {
-        String normalized=" "+BudgetPatterns.CATEGORY_PATTERN.matcher(ChatLanguage.fold(label)).replaceAll(" ").strip()+" ";
+        String normalized=" "+BudgetPatterns.NOT_CATEGORY_CHARS.matcher(ChatLanguage.fold(label)).replaceAll(" ").strip()+" ";
         return rules(uid).stream().filter(r->normalized.contains(" "+ChatLanguage.fold(r.phrase())+" "))
                 .max(Comparator.comparingInt(r->r.phrase().length())).map(CategoryRule::category).orElse(null);
     }
@@ -186,7 +186,7 @@ public class BudgetServiceImpl implements BudgetService {
 
     /** Đồng ý đổi hạn mức hoặc quy tắc đang chờ. */
     private Decision<String> confirmChange(BudgetTurn turn) {
-        turn.f=BudgetPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
+        turn.f=BudgetPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
         boolean confirm=turn.p!=null && BudgetPatterns.XAC_NHAN_DONG_OK.matcher(turn.f).matches() && !turn.text.contains("?");
         if(confirm && turn.p.action().equals(BudgetCodes.BUDGET)) {
             if(turn.today.withDayOfMonth(1).toEpochDay()!=turn.p.revision()) return Decision.of(BudgetMessages.DA_DOI_THANG_CHUA_LUU);

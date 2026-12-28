@@ -34,20 +34,20 @@ public final class SpendingTextPatterns {
     public static final Pattern TUAN_NAY_TRUOC = Pattern.compile(".*\\btuan (nay|truoc)\\b.*");
     public static final Pattern TU_NGAY_DEN_HET = Pattern.compile(".*\\b(?:tu (?:ngay )?\\d+/\\d+.*\\bden|den (?:het )?(?:ngay )?\\d+/\\d+)\\b.*");
     public static final Pattern NGAY = Pattern.compile("^ngay ");
-    public static final Pattern REPORT_RANGE_PATTERN = Pattern.compile("\\d+/\\d+");
-    public static final Pattern REPORT_RANGE_PATTERN_2 = Pattern.compile("\\d+/\\d+/\\d{4}");
+    public static final Pattern DAY_MONTH = Pattern.compile("\\d+/\\d+");
+    public static final Pattern DAY_MONTH_YEAR = Pattern.compile("\\d+/\\d+/\\d{4}");
 
     // parse
-    public static final Pattern PARSE_PATTERN = Pattern.compile(".*[.,].*|[1-9]\\d{3,7}");
-    public static final Pattern PARSE_PATTERN_0 = Pattern.compile("0\\d+|\\d{9,}");
+    public static final Pattern AMOUNT_WITHOUT_UNIT = Pattern.compile(".*[.,].*|[1-9]\\d{3,7}");
+    public static final Pattern INVALID_AMOUNT = Pattern.compile("0\\d+|\\d{9,}");
 
     // clear
-    public static final Pattern CLEAR_PATTERN = Pattern.compile("[1-9]\\d{3,7}|\\d{1,3}(?:[.,]\\d{3})+");
+    public static final Pattern WRITTEN_AMOUNT = Pattern.compile("[1-9]\\d{3,7}|\\d{1,3}(?:[.,]\\d{3})+");
 
     // parseAmount
-    public static final Pattern PARSE_AMOUNT_PATTERN = Pattern.compile("\\d{1,3}([.,]\\d{3})+");
+    public static final Pattern GROUPED_THOUSANDS = Pattern.compile("\\d{1,3}([.,]\\d{3})+");
     public static final Pattern DONG_VND = Pattern.compile("dong|d|vnd|₫");
-    public static final Pattern PARSE_AMOUNT_PATTERN_2 = Pattern.compile(".*[.,].*[.,].*");
+    public static final Pattern TWO_SEPARATORS = Pattern.compile(".*[.,].*[.,].*");
 
     // cleanLabel
     public static final Pattern MINH_TOI_TUI_TO = Pattern.compile("(?iuU)^(?:(?:mình|minh|tôi|tui|tớ|t|em|vừa|vua|đã|da|mới|moi)\\s+)+");

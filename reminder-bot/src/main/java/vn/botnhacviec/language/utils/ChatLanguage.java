@@ -62,8 +62,8 @@ public final class ChatLanguage {
                 Rewrite.every(ChatLanguagePatterns.NUA_NX, ChatLanguageMessages.REMINDER_TEXT_1_PHUT_NUA),
                 Rewrite.every(ChatLanguagePatterns.PH_PHUT_MINS_NUA, ChatLanguageMessages.REMINDER_TEXT_1_PHUT_NUA),
                 Rewrite.every(ChatLanguagePatterns.TIENG_NX_NUA, ChatLanguageMessages.REMINDER_TEXT_1_TIENG_NUA),
-                Rewrite.every(ChatLanguagePatterns.REMINDER_PATTERN_2, ChatLanguageMessages.REMINDER_TEXT_1_GIO_RUOI),
-                Rewrite.every(ChatLanguagePatterns.REMINDER_PATTERN, "$1h$2"),
+                Rewrite.every(ChatLanguagePatterns.HALF_HOUR_SHORT, ChatLanguageMessages.REMINDER_TEXT_1_GIO_RUOI),
+                Rewrite.every(ChatLanguagePatterns.HOUR_MINUTE_P, "$1h$2"),
                 Rewrite.every(ChatLanguagePatterns.NHAC_REMIND_MK_TO, ChatLanguageMessages.NHAC),
                 Rewrite.every(ChatLanguagePatterns.BTVN, ChatLanguageMessages.BAI_TAP_VE_NHA),
                 Rewrite.every(ChatLanguagePatterns.LAM_NOP_BT, ChatLanguageMessages.BAI_TAP));

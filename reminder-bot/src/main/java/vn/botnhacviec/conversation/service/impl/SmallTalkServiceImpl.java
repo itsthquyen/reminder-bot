@@ -116,7 +116,7 @@ public class SmallTalkServiceImpl implements SmallTalkService {
                     ? today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
                     : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
         }
-        return EverydayText.onDate(EverydayPhrasePatterns.NAMED_PATTERN.matcher(date).matches() ? "ngay " + date : date, today);
+        return EverydayText.onDate(EverydayPhrasePatterns.DAY_NUMBER.matcher(date).matches() ? "ngay " + date : date, today);
     }
 
     @Override
@@ -147,7 +147,7 @@ public class SmallTalkServiceImpl implements SmallTalkService {
         turn.user = turn.ctx.user();
         turn.account = turn.ctx.account().getId();
         turn.s = Rewrite.apply(TextNormalizer.nfc(turn.raw).strip().replaceAll("\\s+", " "),
-                Rewrite.first(EverydayPhrasePatterns.PICK_PATTERN, ""),
+                Rewrite.first(EverydayPhrasePatterns.ENDING_PUNCTUATION, ""),
                 Rewrite.first(EverydayTextPatterns.HEAD, ""),
                 Rewrite.first(EverydayTextPatterns.TAIL, "")).strip();
         turn.f = ChatLanguage.fold(turn.s);
@@ -189,7 +189,7 @@ public class SmallTalkServiceImpl implements SmallTalkService {
         }
         if (EverydayPhrasePatterns.OK_OKE_OKIE_OKI.matcher(turn.f).matches() || turn.f.contains(" ")
                 && EverydayPhrasePatterns.SMALL_TALK.matcher(turn.f)
-                .matches()) return Decision.of(PhraseStep.say(EverydayPhraseMessages.LATE_TEXT));
+                .matches()) return Decision.of(PhraseStep.say(EverydayPhraseMessages.THUMBS_UP));
         if (EverydayPhrasePatterns.DONG_XAC_NHAN_HUY.matcher(turn.f).matches())
             return Decision.of(PhraseStep.say(EverydayPhraseMessages.HIEN_KHONG_CO_GI_DANG));
         return Decision.next();

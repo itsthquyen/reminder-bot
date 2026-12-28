@@ -73,8 +73,8 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
 
     @Override
     public String heardAs(String raw, LocalDate today) {
-        String s = MoneyPhraseTranslatorPatterns.HEARD_AS_PATTERN.matcher(
-                MoneyPhraseTranslatorPatterns.HEARD_AS_PATTERN_2.matcher(TextNormalizer.nfc(raw).strip()).replaceAll(" ")).replaceFirst("");
+        String s = MoneyPhraseTranslatorPatterns.ENDING_STOPS.matcher(
+                MoneyPhraseTranslatorPatterns.SPACES.matcher(TextNormalizer.nfc(raw).strip()).replaceAll(" ")).replaceFirst("");
         if (s.contains("\n") || s.contains("?") || s.startsWith("/")) return s;
         s = MoneyPhraseTranslatorPatterns.CORRECTED.matcher(MoneyPhraseTranslatorPatterns.FILLER.matcher(s).replaceAll("")).replaceAll("").strip();
         s = EverydayTextPatterns.TAIL.matcher(EverydayTextPatterns.HEAD.matcher(s).replaceFirst("")).replaceFirst("").strip();
@@ -100,10 +100,10 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
     // ------------------------------------------------------------------ giá vừa nghe
 
     private void heard(long account, String spoken, String g) {
-        var m = MoneyPhraseTranslatorPatterns.HEARD_PATTERN.matcher(g);
+        var m = MoneyPhraseTranslatorPatterns.AMOUNT.matcher(g);
         if (!m.find()) return;
         String label =
-                MoneyPhraseTranslatorPatterns.HEARD_PATTERN_2.matcher(
+                MoneyPhraseTranslatorPatterns.NOT_LETTER_OR_DIGIT.matcher(
                         MoneyPhraseTranslatorPatterns.DANG_DO_NAY_KIA.matcher(spoken.substring(0, m.start(1))).replaceAll(" "))
                         .replaceAll(" ").replaceAll("\\s+", " ").strip();
         if (label.length() < 2 || label.length() > ConversationLimits.MAX_PRICE_LABEL) return;
@@ -357,11 +357,11 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         if (whole.matches())
             return PhraseStep.as(MoneyPhraseTranslatorCommands.TONG_GOM.formatted(
                     EverydayText.compact(s.substring(whole.start(2), whole.end(2))), s.substring(whole.start(3))));
-        var amounts = MoneyPhraseTranslatorPatterns.HEARD_PATTERN.matcher(g);
+        var amounts = MoneyPhraseTranslatorPatterns.AMOUNT.matcher(g);
         int n = 0;
         while (amounts.find()) n++;
         if (n < 2 || MoneyPhraseTranslatorPatterns.GOM_TRONG_DO_BAO.matcher(g).matches()) return null;
-        String body = s.contains(":") && !MoneyPhraseTranslatorPatterns.ITEMS_PATTERN.matcher(g.substring(0, g.indexOf(':'))).matches()
+        String body = s.contains(":") && !MoneyPhraseTranslatorPatterns.HAS_DIGIT.matcher(g.substring(0, g.indexOf(':'))).matches()
                 ? s.substring(s.indexOf(':') + 1).strip() : s;
         var lines = new ArrayList<String>();
         var m = MoneyPhraseTranslatorPatterns.PIECE.matcher(ChatLanguage.fold(body));
@@ -369,7 +369,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         while (m.find() && m.start() == end) {
             String label = MoneyPhraseTranslatorPatterns.VA_VOI_ROI_CONG.matcher(body.substring(m.start(1), m.end(1))).replaceFirst("")
                     .replaceFirst(":$", "").strip();
-            if (!MoneyPhraseTranslatorPatterns.ITEMS_PATTERN_2.matcher(label).matches()) return null;
+            if (!MoneyPhraseTranslatorPatterns.HAS_WORD.matcher(label).matches()) return null;
             lines.add((MoneyPhraseTranslatorPatterns.HOM_QUA_KIA_NAY.matcher(label).matches() ? "" : "chi ") + label + " "
                     + EverydayText.compact(body.substring(m.start(2), m.end(2))));
             end = m.end();

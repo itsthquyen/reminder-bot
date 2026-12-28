@@ -102,7 +102,7 @@ public class ItemEditServiceImpl implements ItemEditService {
         }
         turn.text = TextNormalizer.nfc(turn.raw);
         turn.f = ChatLanguage.fold(turn.text);
-        turn.command = ItemEditPatterns.HANDLE_PATTERN.matcher(turn.f.replaceAll("\\s+", " ")).replaceFirst("").strip();
+        turn.command = ItemEditPatterns.ENDING_STOPS.matcher(turn.f.replaceAll("\\s+", " ")).replaceFirst("").strip();
         if (turn.current == null && ItemEditPatterns.SUA_DOI_LAI_CAI.matcher(turn.command).matches())
             return Decision.of(Optional.empty());
         return Decision.next();
@@ -249,7 +249,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                 shownItemMemoryService.clear(turn.account);
                 return Decision.of(ItemEditText.say(ItemEditMessages.DA_HUY_YEU_CAU_XOA));
             }
-            if (turn.current.step() == ItemEditStep.CHOOSE_DELETE && ItemEditPatterns.HANDLE_PATTERN_2.matcher(turn.command).matches()) {
+            if (turn.current.step() == ItemEditStep.CHOOSE_DELETE && ItemEditPatterns.NUMBERED_ID.matcher(turn.command).matches()) {
                 return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, turn.command.replace("#", ""), false));
             }
             if (ItemEditPatterns.OK_CO_DONG_XAC_2.matcher(turn.command).matches()) {
@@ -300,7 +300,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                 && !(turn.current != null && turn.current.reminder() && ItemEditPatterns.CLOCK.matcher(turn.f.substring(turn.match.end())).matches())) {
             turn.edit = false;
         }
-        turn.select = waiting && ItemEditPatterns.HANDLE_PATTERN_3.matcher(turn.f).matches();
+        turn.select = waiting && ItemEditPatterns.HASH_ID.matcher(turn.f).matches();
         if (!turn.edit && !waiting) return Decision.of(Optional.empty());
         if (turn.current == null) {
             if (!ItemEditPatterns.SUA_CHINH_DOI_CAP.matcher(turn.f).matches()) return Decision.of(Optional.empty());

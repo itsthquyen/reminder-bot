@@ -18,9 +18,9 @@ public final class MoneyWordsPatterns {
     public static final Pattern DONG = Pattern.compile("đồng|đ");
 
     // small
-    public static final Pattern SMALL_PATTERN = Pattern.compile("\\d{1,3}");
+    public static final Pattern SHORT_NUMBER = Pattern.compile("\\d{1,3}");
     public static final Pattern TRAM = Pattern.compile("trăm|tram");
-    public static final Pattern SMALL_PATTERN_2 = Pattern.compile("\\d{2}");
+    public static final Pattern TWO_DIGITS = Pattern.compile("\\d{2}");
     public static final Pattern LINH_LE = Pattern.compile("linh|lẻ");
     public static final Pattern CHUC_MUOI = Pattern.compile("chục|chuc|mươi");
     public static final Pattern MUOI_CHUC = Pattern.compile("mươi|chục");
@@ -28,7 +28,7 @@ public final class MoneyWordsPatterns {
 
     // amount
     public static final Pattern CU_TRIEU = Pattern.compile("củ|triệu");
-    public static final Pattern AMOUNT_PATTERN = Pattern.compile(".*\\d");
+    public static final Pattern ENDS_WITH_DIGIT = Pattern.compile(".*\\d");
     public static final Pattern TR_TRIEU = Pattern.compile("\\d{1,3}(?:tr|triệu)");
     public static final Pattern HET_TON_MAT_TOI = Pattern.compile("hết|tốn|mất|toi|giá|tầm|khoảng");
     public static final Pattern CU_CHEO_TOI = Pattern.compile("củ|chẹo|tỏi");

@@ -109,7 +109,7 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
 
     @Override
     public OutgoingMessage askNote(AppUser user, Long account, String arg) {
-        if (!ItemDeletionPatterns.ASK_NOTE_PATTERN.matcher(arg).matches()) return OutgoingMessage.of(ItemDeletionMessages.GO_XOAGHICHU_KEM_MA_TRONG);
+        if (!ItemDeletionPatterns.NUMBERED_ID.matcher(arg).matches()) return OutgoingMessage.of(ItemDeletionMessages.GO_XOAGHICHU_KEM_MA_TRONG);
         long id = Long.parseLong(arg.replace("#", ""));
         ShownItems target = new ShownItems(false, List.of(id), ItemEditStep.VIEW, time.now(), null);
         return askDelete(user, account, target, null, false).orElseThrow();

@@ -11,20 +11,20 @@ public final class EverydayPhrasePatterns {
     public static final Pattern VIETNAM = Pattern.compile("viet nam|vn|ha noi|sai gon|tp ?hcm|hcm|(?:thanh pho |tp )?ho chi minh|da nang|hue|hai phong|can tho|da lat|nha trang|vung tau|long an|quang ninh|ha long|phu quoc|day|do|minh|cho (?:minh|toi)|thanh pho(?: nay)?");
 
     // pick
-    public static final Pattern PICK_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern KHONG_PHAI_KO_CAI = 
             Pattern.compile("(?:khong phai|khong|ko)(?: phai)?(?: cai)?(?: nao)?(?: ca| het)?|thoi(?: khoi)?|khoi|ke(?: di)?|bo qua|huy|khong can");
     public static final Pattern MINH_TOI_LA_KHOAN = 
             Pattern.compile("(?:(?:minh|toi|la|khoan) )*(?:chi|tien ra|tra|tra cho ho|chi ra|minh tra|dua ho)(?: do| ra| nhe| nha| di| thoi)*");
     public static final Pattern MINH_TOI_LA_KHOAN_2 = 
             Pattern.compile("(?:(?:minh|toi|la|khoan) )*(?:thu|tien vao|nhan|nhan duoc|duoc nhan|ho dua(?: minh)?|thu vao)(?: do| vao| nhe| nha| di| thoi)*");
-    public static final Pattern PICK_PATTERN_2 = Pattern.compile("[^a-z0-9/: ]");
+    public static final Pattern NOT_DATE_CHARS = Pattern.compile("[^a-z0-9/: ]");
     public static final Pattern THU = Pattern.compile("thu [2-7]");
     public static final Pattern NGAY_HOM_QUA_KIA = 
             Pattern.compile("(?:ngay |hom )?(?:hom )?(?:qua|kia|nay|\\d{1,2}(?:/\\d{1,2})?|\\d{1,2}/\\d{1,2}/\\d{4})");
 
     // early
-    public static final Pattern EARLY_PATTERN = Pattern.compile("[.!]+$");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
     public static final Pattern UH_OK_OKE_OKIE = 
             Pattern.compile("(?:(?:u|uh|ok|oke|okie|vang|co|yes|dung roi|dong y|chac chan)[, ]+)?(?:xoa|huy|bo)(?: di| luon| luon di| no di| lich do| giup minh| het)+|(?:(?:u|uh|ok|oke|okie|vang|co|yes|dung roi|dong y|chac chan)[, ]+)(?:xoa|huy|bo)(?: di| luon| nhe| nha)*");
     public static final Pattern CHAC_CHAN_ROI_MA = Pattern.compile("chac chan(?: roi| ma)?|dung roi|u|uh|vang");
@@ -47,7 +47,7 @@ public final class EverydayPhrasePatterns {
     // teaching
     public static final Pattern TU_GIO_NAY_KHI = 
             Pattern.compile("^(?:tu gio|tu nay|khi)(?: ma)? (?:(?:toi|minh|t|tui) )?noi [\"“']?(.+?)[\"”']? (?:la hieu(?: la)?|nghia la|co nghia la|thi hieu(?: la)?|tuc la|la) (.+)$");
-    public static final Pattern TEACHING_PATTERN = Pattern.compile("[\"“”']");
+    public static final Pattern QUOTE_MARKS = Pattern.compile("[\"“”']");
 
     // clockQuestion
     public static final Pattern VAY_THE_NHI_ROI = Pattern.compile("(?: (?:vay|the|nhi|roi|a|khong|dung khong))+$");
@@ -76,7 +76,7 @@ public final class EverydayPhrasePatterns {
     public static final Pattern NGAY_THU_HAI_BA = 
             Pattern.compile("(?:ngay )?(?:thu ([2-7]|hai|ba|tu|nam|sau|bay)|(chu nhat))(?: (tuan (?:sau|toi)|tuan nay|toi|nay))?");
     public static final Pattern TUAN_SAU_TOI = Pattern.compile("tuan (?:sau|toi)");
-    public static final Pattern NAMED_PATTERN = Pattern.compile("\\d{1,2}");
+    public static final Pattern DAY_NUMBER = Pattern.compile("\\d{1,2}");
 
     // late
     public static final Pattern CONG_TRU_NHAN_CHIA = 

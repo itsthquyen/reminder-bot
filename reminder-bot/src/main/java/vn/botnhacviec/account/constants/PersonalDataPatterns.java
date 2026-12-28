@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class PersonalDataPatterns {
 
     // export
-    public static final Pattern EXPORT_PATTERN = Pattern.compile("[^\\p{L}0-9._ -]");
+    public static final Pattern UNSAFE_FILE_NAME = Pattern.compile("[^\\p{L}0-9._ -]");
 
     /** Một tên đứng riêng thành chữ, đúng cả hoa thường (tên “An” không trùng “an toàn”), để bỏ tên người đã xóa tài khoản. */
     public static Pattern name(String name) {

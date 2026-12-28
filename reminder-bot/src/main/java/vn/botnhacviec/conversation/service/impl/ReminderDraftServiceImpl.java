@@ -65,7 +65,7 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
 
     @Override
     public String voice(AppUser u,long account,String raw) {
-        String input = ReminderDraftPatterns.VOICE_PATTERN.matcher(raw.strip()).replaceFirst("");
+        String input = ReminderDraftPatterns.ENDING_STOPS.matcher(raw.strip()).replaceFirst("");
         String f = ChatLanguage.fold(input);
         if (input.contains("?") || input.contains("\n") || ChatLanguage.sensitive(input))
             return ReminderDraftMessages.CHUA_CO_LENH_RO_RANG;
@@ -83,7 +83,7 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     @Override
     public String auto(AppUser u,long account,String text) {
         String normalized = TextNormalizer.nfc(text).replaceAll("\\s+"," ").strip();
-        var m = ReminderDraftPatterns.AUTO.matcher(ReminderDraftPatterns.AUTO_PATTERN.matcher(ChatLanguage.fold(normalized)).replaceFirst(""));
+        var m = ReminderDraftPatterns.AUTO.matcher(ReminderDraftPatterns.ENDING_PUNCTUATION.matcher(ChatLanguage.fold(normalized)).replaceFirst(""));
         if (!m.matches()) return null;
         LocalDate today = time.nowIn(u.zone()).toLocalDate();
         LocalDate date = today.plusDays(switch(m.group(1)) { case ConversationWords.HOM_NAY -> 0; case ConversationWords.NGAY_KIA -> 2; default -> 1; });

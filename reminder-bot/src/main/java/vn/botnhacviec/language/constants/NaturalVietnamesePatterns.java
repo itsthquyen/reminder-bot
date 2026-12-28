@@ -25,10 +25,10 @@ public final class NaturalVietnamesePatterns {
             Pattern.compile("(?iuU)^(?:(?:đặt|dat|tạo|tao) )?(?:báo thức|bao thuc|lời nhắc|loi nhac|lịch nhắc|lich nhac)(?: cho)? (?=.+\\d|\\d|mai |mỗi |hằng |hàng )");
     public static final Pattern GHI_LUU_CHU_NHO = 
             Pattern.compile("^(?:ghi:|luu |ghi chu|ghi nho|note:|hoc:|tim |ai:|nhac lai cho|mat khau|pass |doi ten vi).*");
-    public static final Pattern EXPAND_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern MAI_NGAY_HNAY_HOM = 
             Pattern.compile("^(mai|ngay mai|hnay|hom nay|t[2-7]) (\\d{1,2}[hg]\\d{0,2}) (?:nhac|nhak|nhacc|nhca) (?:t|toi|minh|tui) (.+)$");
-    public static final Pattern EXPAND_PATTERN_2 = Pattern.compile("t[2-7]");
+    public static final Pattern WEEKDAY_SHORT = Pattern.compile("t[2-7]");
     public static final Pattern HOM_QUA_HQUA_HQA = Pattern.compile("^(?:hom qua|hqua|hqa) (?:quen ghi|quen luu) (\\d+(?:k|tr|d)) (.+)$");
     public static final Pattern THU_NO_TRA_VAY = Pattern.compile(".*\\b(?:thu|no|tra|vay|muon|luong|chuyen|nhan|cho)\\b.*");
     public static final Pattern VUA_MOI_AN_SANG = 

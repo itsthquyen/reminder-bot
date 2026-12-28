@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class ExpenseReportPatterns {
 
     // webAsk
-    public static final Pattern WEB_ASK_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern THE_CON_HOM_NAY = 
             Pattern.compile("(?:the |con )?(?:hom nay|hom qua|hom kia|thang nay|thang truoc|tuan nay|tuan truoc|thang \\d{1,2}(?:/\\d{4})?)(?: thi sao)?");
 

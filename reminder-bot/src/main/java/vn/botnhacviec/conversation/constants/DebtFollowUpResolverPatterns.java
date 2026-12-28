@@ -13,7 +13,7 @@ public final class DebtFollowUpResolverPatterns {
     public static final Pattern NHAC = Pattern.compile(".*\\bnhac\\b.*");
     public static final Pattern NHAC_MINH_TOI_TUI = 
             Pattern.compile("^(.*\\bnhac\\b(?: (?:minh|toi|tui))?(?: .*?)?) ?\\b(doi|hoi|goi|thu|tra)(?: (?:no|han|ong ay|ba ay|ho|ban ay))?(?: (?:tien|no))?$");
-    public static final Pattern DEBT_PATTERN = Pattern.compile(EverydayTextPatterns.AMT);
+    public static final Pattern AMOUNT = Pattern.compile(EverydayTextPatterns.AMT);
     public static final Pattern DA_VUA_MOI_NHAN = Pattern.compile("(?:da |vua |moi )?(?:nhan lai|tra them) .*");
     public static final Pattern NHAM_LON_SAI_LUC = Pattern.compile(".*\\b(?:nham|lon|sai|luc nay|hoi nay)\\b.*");
     public static final Pattern VAY_MUON_LAY_THEM = Pattern.compile(".*\\b(?:vay|muon|lay) (?:them|tiep)\\b.*");

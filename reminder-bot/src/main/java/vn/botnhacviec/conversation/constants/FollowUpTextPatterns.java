@@ -23,7 +23,7 @@ public final class FollowUpTextPatterns {
     public static final Pattern DURATION = Pattern.compile(F + "(?<![\\p{L}\\d])(?:(nửa|nua|một|mot|\\d{1,3}) ?(tiếng|tieng|giờ|gio|phút|phut|ph|p|ngày|ngay|tuần|tuan)(?: (rưỡi|ruoi))?|(tiếng|tieng)(?= (?:nữa|nua|sau)))(?![\\p{L}\\d])");
 
     // left
-    public static final Pattern LEFT_PATTERN = Pattern.compile("[^\\p{L}\\d/#:]+");
+    public static final Pattern NOT_CONTENT_CHARS = Pattern.compile("[^\\p{L}\\d/#:]+");
     public static final Pattern LUC_NAY_HOI = Pattern.compile("lúc nãy|luc nay|hồi nãy|hoi nay");
     public static final Pattern VUA_ROI = Pattern.compile("\\bvừa rồi\\b|\\bvua roi\\b");
 

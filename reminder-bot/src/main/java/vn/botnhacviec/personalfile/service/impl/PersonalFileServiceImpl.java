@@ -47,7 +47,7 @@ public class PersonalFileServiceImpl implements PersonalFileService {
     @Transactional
     public PersonalItemView store(long uid,String filename,byte[] data) {
         guard.lockRow(uid);
-        String name=PersonalFilePatterns.STORE_PATTERN.matcher(Objects.toString(filename,"")).replaceAll("_").strip();
+        String name=PersonalFilePatterns.UNSAFE_NAME_CHARS.matcher(Objects.toString(filename,"")).replaceAll("_").strip();
         DocumentTextExtractor.check(!name.isBlank() && name.length()<=PersonalFileLimits.MAX_FILE_NAME,PersonalFileMessages.TEN_TEP_TOI_DA_KY);
         DocumentTextExtractor.check(guard.usage(uid)+data.length<=guard.quota(),PersonalFileMessages.KHONG_DU_DUNG_LUONG);
         String text=DocumentTextExtractor.extract(name,data).strip();

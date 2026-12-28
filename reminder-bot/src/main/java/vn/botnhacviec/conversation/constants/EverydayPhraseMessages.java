@@ -37,7 +37,7 @@ public final class EverydayPhraseMessages {
     public static final String NO_BAN_NHAN_TRA_HET = "%s nợ bạn %s: nhắn “%s trả hết rồi”";
     public static final String BAN_NO_NHAN_DA_TRA = "Bạn nợ %s %s: nhắn “đã trả hết nợ %s”";
     public static final String BAN_XONG_VIEC_NAO_NHAN = "Bạn xong việc nào?\n• “%s” %s: nhắn “hủy lịch %s” để khỏi nhắc nữa\n• %s\nChưa đổi gì.";
-    public static final String LATE_TEXT = "👍";
+    public static final String THUMBS_UP = "👍";
     public static final String HIEN_KHONG_CO_GI_DANG = 
             "Hiện không có gì đang chờ bạn xác nhận hay hủy, mình chưa đổi gì. Muốn bỏ khoản vừa ghi, nhắn “xóa khoản vừa rồi”. Muốn bỏ một lịch, nhắn “hủy lịch” kèm tên.";
     public static final String KHONG_CO_GI_DAU_CAN = "Không có gì đâu 😊 Cần nhắc việc hay ghi chi tiêu thì cứ nhắn mình.";

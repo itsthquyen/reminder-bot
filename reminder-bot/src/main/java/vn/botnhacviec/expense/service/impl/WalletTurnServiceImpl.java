@@ -88,8 +88,8 @@ public class WalletTurnServiceImpl implements WalletTurnService {
         turn.uid=turn.user.getId();
         turn.now=memory.now();
         turn.today=time.nowIn(turn.user.zone()).toLocalDate();
-        turn.text=ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" ");
-        turn.f=ExpenseConversationPatterns.WITH_WALLET_PATTERN_2.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
+        turn.text=ExpenseConversationPatterns.SPACES.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" ");
+        turn.f=ExpenseConversationPatterns.ENDING_STOPS.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
         // “khoan” trong “sua khoan vua ghi” là danh từ, không phải yêu cầu tạm dừng.
         if(turn.ai==null && !ExpenseConversationPatterns.RECENT_CORRECTION.matcher(turn.f).matches()
                 && NaturalVietnamese.hypothetical(IncomeSource.intentText(turn.text))
@@ -120,7 +120,7 @@ public class WalletTurnServiceImpl implements WalletTurnService {
         }
         if(turn.draft!=null && turn.draft.action().equals(ExpenseCodes.PEOPLE) && turn.now<turn.draft.expires() && !turn.raw.contains("?")
                 && !ExpenseConversationPatterns.HUY_THOI_KHONG_BO.matcher(turn.f).matches()
-                        && ExpenseConversationPatterns.WITH_WALLET_PATTERN_1.matcher(turn.text).matches()) {
+                        && ExpenseConversationPatterns.WALLET_NAMES.matcher(turn.text).matches()) {
             String[] names=ExpenseConversationPatterns.VA_VOI.split(turn.text);
             turn.s.pending=null;
             if(names.length!=turn.draft.target()-1) return Decision.of(ExpenseConversationServiceImpl.reply(ExpenseConversationMessages.SO_TEN_CHUA_KHOP_GUI));

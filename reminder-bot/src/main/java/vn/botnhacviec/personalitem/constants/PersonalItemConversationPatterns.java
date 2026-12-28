@@ -36,30 +36,30 @@ public final class PersonalItemConversationPatterns {
     public static final String PREF = "Sở thích của ";
 
     // handle
-    public static final Pattern HANDLE_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern TAO_MUC_TIEU_THEM = 
             Pattern.compile("^(?:tao muc tieu|them hoa don|moi thang ngay|toi muon mua|muc tieu|them thoi quen|tao du an|them viec|theo doi thoi quen) .*");
     public static final Pattern TAICHINH_DU_BAO_NGAN = Pattern.compile("/taichinh|du bao ngan sach|canh bao ngan sach");
 
     // amount
-    public static final Pattern AMOUNT_PATTERN = Pattern.compile("[1-9]\\d{3,7}");
+    public static final Pattern PLAIN_AMOUNT = Pattern.compile("[1-9]\\d{3,7}");
 
     // person
     public static final Pattern TOI_MINH = Pattern.compile(" (?:toi|minh)$");
     public static final Pattern CUA = Pattern.compile("^cua ");
     public static final Pattern CO_AY_ANH_BAN = Pattern.compile("co ay|anh ay|ban ay|nguoi ay|em ay");
-    public static final Pattern PERSON_PATTERN = Pattern.compile(RELATION);
+    public static final Pattern RELATION_WORD = Pattern.compile(RELATION);
 
     // route
     public static final Pattern DONG_XAC_NHAN_OK = Pattern.compile("dong y|xac nhan|ok|huy|thoi|khong");
     public static final Pattern HUY_THOI_KHONG = Pattern.compile("huy|thoi|khong");
-    public static final Pattern ROUTE_PATTERN = Pattern.compile("[+-]\\d+");
+    public static final Pattern SIGNED_NUMBER = Pattern.compile("[+-]\\d+");
     public static final Pattern DUOC_KHONG_KO_HAY = Pattern.compile(".*\\b(?:duoc khong|duoc ko|duoc k|hay khong|hay la)\\b.*");
     public static final Pattern GHI_CHU_LUU_NOTE = Pattern.compile("^(ghi:|ghi chu |luu |note:|hoc:|nhac |dat lich |hen gio ).*");
     public static final Pattern XEM_MUC_XOA_CA = Pattern.compile("xem muc #\\d{1,18}|xoa muc ca nhan #\\d{1,18}");
     public static final Pattern BAO_GIO_KHI_NAO = 
             Pattern.compile("(?:bao gio|khi nao) toi (?:duoc )?nhan luong|gio lam viec (?:cua toi )?(?:la gi|the nao)");
-    public static final Pattern ROUTE_PATTERN_3 = Pattern.compile("[1-9]|[12][0-9]|3[01]");
+    public static final Pattern DAY_OF_MONTH = Pattern.compile("[1-9]|[12][0-9]|3[01]");
     public static final Pattern TOI_MINH_HAY_THUONG = Pattern.compile("(?:toi|minh) (?:hay |thuong )(?:uong|an) gi");
     public static final Pattern XEM_TIEN_DO_QUY = Pattern.compile("(?:xem|tien do) quy .+");
     public static final Pattern XEM_TIEN_DO_QUY_2 = Pattern.compile("^(?:xem|tien do) quy ");
@@ -72,7 +72,7 @@ public final class PersonalItemConversationPatterns {
     public static final Pattern NEU_CHUA_KHONG_CO = Pattern.compile(".*\\b(?:neu|chua|khong|co le|hinh nhu|khum|ko)\\b.*");
     public static final Pattern CON_BAO_LAU_DEN = 
             Pattern.compile("^(?:(?:con bao lau den|bao gio den|may ngay nua den) )?sinh nhat (.+?)(?: la ngay nao| khi nao| ngay nao| con bao nhieu ngay)?$");
-    public static final Pattern ROUTE_PATTERN_2 = Pattern.compile(".*\\d/\\d.*");
+    public static final Pattern HAS_DATE = Pattern.compile(".*\\d/\\d.*");
     public static final Pattern TOI_MINH_HAY_THUONG_3 = 
             Pattern.compile("(?:toi|minh) (?:hay |thuong )?thich (?:gi|uong gi|an gi)|(?:nguoi yeu|ban than|vo|chong) toi (?:ten )?la ai|(?:nguoi yeu|ban than|vo|chong) toi ten gi");
     public static final Pattern TOI = Pattern.compile(" toi ");

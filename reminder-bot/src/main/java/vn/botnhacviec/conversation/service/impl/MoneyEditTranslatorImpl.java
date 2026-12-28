@@ -148,9 +148,9 @@ public class MoneyEditTranslatorImpl implements MoneyEditTranslator {
         if (turn.named.matches()) {
             var hit = EverydayText.byLabel(turn.latest, turn.named.group(1));
             String value = EverydayText.compact(turn.spoken.substring(turn.named.start(2), turn.named.end(2)));
-            if (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN.matcher(value).matches() && hit != null) value = hit.amount() % 1000 == 0
+            if (MoneyPhraseTranslatorPatterns.SHORT_NUMBER.matcher(value).matches() && hit != null) value = hit.amount() % 1000 == 0
                     && hit.amount() < 1_000_000 ? value + "k" : null;
-            if (hit != null && value != null && (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN_2.matcher(value).matches()
+            if (hit != null && value != null && (MoneyPhraseTranslatorPatterns.HAS_NON_DIGIT.matcher(value).matches()
                     || value.length() > 3)) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN.formatted(hit.id(),
                     value)));
         }
@@ -200,7 +200,7 @@ public class MoneyEditTranslatorImpl implements MoneyEditTranslator {
         var fix = MoneyPhraseTranslatorPatterns.UA_OI_UH_THOI_2.matcher(turn.g);
         if (fix.matches() && !MoneyPhraseTranslatorPatterns.TR_TRIEU_NGHIN_NGAN.matcher(turn.g).matches()) {
             String value = EverydayText.compact(turn.spoken.substring(fix.start(1), fix.end(1)));
-            if (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN.matcher(value).matches()) value = turn.current.amount() % 1000 == 0
+            if (MoneyPhraseTranslatorPatterns.SHORT_NUMBER.matcher(value).matches()) value = turn.current.amount() % 1000 == 0
                     && turn.current.amount() < 1_000_000 ? value + "k" : null;
             if (value != null) return Decision.of(PhraseStep.as(turn.live ? MoneyPhraseTranslatorCommands.SUA_THANH.formatted(value)
                     : MoneyPhraseTranslatorCommands.SUA_KHOAN_2.formatted(turn.id, value)));

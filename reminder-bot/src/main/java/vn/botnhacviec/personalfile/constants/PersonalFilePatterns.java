@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public final class PersonalFilePatterns {
 
     // store
-    public static final Pattern STORE_PATTERN = Pattern.compile("[\\p{Cntrl}\\\\/]");
+    public static final Pattern UNSAFE_NAME_CHARS = Pattern.compile("[\\p{Cntrl}\\\\/]");
 
     // recognize
     public static final Pattern AARCH_ARM = Pattern.compile("aarch64|arm64");

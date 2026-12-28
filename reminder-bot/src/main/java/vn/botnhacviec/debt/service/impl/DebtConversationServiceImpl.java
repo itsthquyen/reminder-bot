@@ -103,7 +103,7 @@ public class DebtConversationServiceImpl implements DebtConversationService {
 
     /** Báo cáo trả nợ, xác nhận việc đang chờ. */
     private Decision<String> reportOrConfirm(DebtSentence said) {
-        said.text=DebtConversationPatterns.HANDLE_PATTERN.matcher(said.raw.strip().replaceAll("\\s+"," ")).replaceFirst("").strip();
+        said.text=DebtConversationPatterns.ENDING_PUNCTUATION.matcher(said.raw.strip().replaceAll("\\s+"," ")).replaceFirst("").strip();
         said.f=folded(said.text);
         String payments=paymentReport(said.uid,said.f,said.today);
         if(payments!=null) {said.state.debt(0);return Decision.of(payments);}

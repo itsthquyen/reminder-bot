@@ -50,7 +50,7 @@ public final class ExpenseConversationPatterns {
     public static final Pattern HIEUSAI_BOT_CHUA_HIEU = Pattern.compile("/hieusai|bot chua hieu gi|thong ke cau chua hieu");
     public static final Pattern NHAC_GHI_LUU_TIM = Pattern.compile("(?s).*(?:\\bnhac\\b|^ghi:|^luu |^tim ).*");
     public static final Pattern NO_TRA_CHI_THU = Pattern.compile(".*\\b(?:no|tra|chi|thu|chuyen|dong y|xac nhan)\\b.*");
-    public static final Pattern HANDLE_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern XAC_NHAN_6 = Pattern.compile("xac nhan [0-9]{6}");
     public static final Pattern NHAC_GHI_CHU_LUU = 
             Pattern.compile("(?s).*(?:\\b(?:nhac|ghi chu|luu|tim|ngay mai|bao nhieu|tong chi|tong thu)\\b|^ghi:|^/).*");
@@ -60,13 +60,13 @@ public final class ExpenseConversationPatterns {
     public static final Pattern THOI_SUA_DOI_THANH = Pattern.compile("(?:\\d+.* thoi|(?:sua |doi thanh |trong do |bao gom |con lai la ).*)");
 
     // withWallet
-    public static final Pattern WITH_WALLET_PATTERN = Pattern.compile("[ \\t]+");
-    public static final Pattern WITH_WALLET_PATTERN_2 = Pattern.compile("[.!]+$");
+    public static final Pattern SPACES = Pattern.compile("[ \\t]+");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
     public static final Pattern NHAC_DAT_LICH_HEN = Pattern.compile("(?s).*(?:\\b(?:nhac|dat lich|hen gio|ghi chu|luu|tim)\\b|^ghi:|^note:|^/).*");
     public static final Pattern DONG_XAC_NHAN_OK = Pattern.compile("dong y|xac nhan|ok|co");
     public static final Pattern HUY_THOI_KHONG_BO = 
             Pattern.compile("huy|thoi|khong|bo qua|.*\\b(?:thu chi|tong|hom nay|hom qua|thang nay|thang truoc|ghi chu|nhac|so du|ngan sach|danh sach|bao nhieu|lich su|tuan nay|tai khoan|no ai|ai no)\\b.*");
-    public static final Pattern WITH_WALLET_PATTERN_1 = Pattern.compile("[\\p{L} ,;&'-]{1,300}");
+    public static final Pattern WALLET_NAMES = Pattern.compile("[\\p{L} ,;&'-]{1,300}");
     public static final Pattern VA_VOI = Pattern.compile("(?iuU)\\s*[,;]\\s*|\\s+(?:và|va|với|voi|&)\\s+");
     public static final Pattern HUY_THOI_KHONG_BO_2 = Pattern.compile("huy|thoi|khong|bo qua");
     public static final Pattern GHI_CHU_LUU_TIM = Pattern.compile("(?s)^(?:ghi:|ghi chu |luu |tim |note:|nhac |dat lich |hen gio ).*");
@@ -146,11 +146,11 @@ public final class ExpenseConversationPatterns {
             Pattern.compile(".*\\b(?:chi|tieu|ton|het) (?:het )?(?:bn|bao nhieu|bao nhieu tien|bao nhiu|may tien)\\b.*");
     public static final Pattern TONG_KET_HOP_THONG = Pattern.compile("(?:tong ket|tong hop|thong ke) chuyen(?: di| nay)?");
     public static final Pattern THU_CHI_TONG_TIEU = Pattern.compile(".*\\b(?:thu chi|tong chi|tong thu|chi tieu|da chi|da tieu|thu nhap)\\b.*");
-    public static final Pattern RESPOND_PATTERN = Pattern.compile(".*\\d{1,2}/\\d{1,2}.*\\d{1,2}/\\d{1,2}.*");
+    public static final Pattern TWO_DATES = Pattern.compile(".*\\d{1,2}/\\d{1,2}.*\\d{1,2}/\\d{1,2}.*");
     public static final Pattern MAI_NGAY_KIA_TUAN = Pattern.compile(".*\\b(?:mai|ngay kia|tuan sau|moi ngay|hang ngay|hang thang|\\d+[hg]\\d*)\\b.*");
-    public static final Pattern RESPOND_PATTERN_2 = Pattern.compile("\\d{1,8}");
-    public static final Pattern RESPOND_PATTERN_3 = Pattern.compile("#(?!\\d{1,18}$).*");
-    public static final Pattern RESPOND_PATTERN_4 = Pattern.compile("^,? *");
+    public static final Pattern ID_NUMBER = Pattern.compile("\\d{1,8}");
+    public static final Pattern INVALID_HASH_ID = Pattern.compile("#(?!\\d{1,18}$).*");
+    public static final Pattern LEADING_COMMA = Pattern.compile("^,? *");
     public static final Pattern CHUYEN_NAY_DI_DANG = Pattern.compile(".*\\bchuyen (?!nay|di |dang mo).*");
     public static final Pattern VAY_MUON_CHUYEN_KHOAN = Pattern.compile(".*\\b(?:vay|muon|chuyen khoan|tra no|rut tien)\\b.*");
     public static final Pattern DI = Pattern.compile("di [a-z ]+");

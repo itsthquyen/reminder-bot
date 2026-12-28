@@ -58,7 +58,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         this.repository = repository;
         this.clock = clock;
         this.crypto = crypto;
-        admins = new HashSet<>(Arrays.asList(AccountGuardPatterns.SETUP_PATTERN.split(ids.strip())));
+        admins = new HashSet<>(Arrays.asList(AccountGuardPatterns.COMMA.split(ids.strip())));
         admins.remove("");
         if (limit < 1 || quota < 1) throw new IllegalArgumentException(AccountGuardMessages.KIEM_TRA_GIOI_HAN_TIN);
         this.limit = limit;

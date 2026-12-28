@@ -95,9 +95,9 @@ public final class MoneyWords {
         n.hundreds = 0;
         n.at = n.i;
         n.sawHundred = false;
-        int lead = MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches() ? Integer.parseInt(n.w) : DIGITS.indexOf(n.w);
+        int lead = MoneyWordsPatterns.SHORT_NUMBER.matcher(n.w).matches() ? Integer.parseInt(n.w) : DIGITS.indexOf(n.w);
         if (MoneyWordsPatterns.TRAM.matcher(word(n.t, n.i + 1)).matches() && lead >= 0
-                && (lead <= 9 || MoneyWordsPatterns.SMALL_PATTERN_2.matcher(n.w).matches() && !half(n.w))) {
+                && (lead <= 9 || MoneyWordsPatterns.TWO_DIGITS.matcher(n.w).matches() && !half(n.w))) {
             n.hundreds = lead;
             n.at = n.i + 2;
             n.sawHundred = true;
@@ -115,7 +115,7 @@ public final class MoneyWords {
         n.rest = 0;
         n.next = n.at;
         String second = word(n.t, n.at + 1);
-        if (MoneyWordsPatterns.SMALL_PATTERN.matcher(n.w).matches()) {
+        if (MoneyWordsPatterns.SHORT_NUMBER.matcher(n.w).matches()) {
             n.rest = Integer.parseInt(n.w);
             n.next = n.at + 1;
             if (MoneyWordsPatterns.CHUC_MUOI.matcher(second).matches()) { n.rest *= 10; n.next++; }
@@ -187,7 +187,7 @@ public final class MoneyWords {
         if (turn.w.equals(MoneyWordsMessages.NUA) && scale(word(turn.t, turn.i
                 + 1)) >= 1_000_000L) return Decision.of(new Read(scale(word(turn.t, turn.i + 1)) / 2, turn.i + 2, false));
         // "củ hai", "củ rưỡi", "trăm hai", "trăm rưỡi" = một đơn vị cộng thêm
-        if (MoneyWordsPatterns.CU_TRIEU.matcher(turn.w).matches() && !MoneyWordsPatterns.AMOUNT_PATTERN.matcher(turn.prev).matches()
+        if (MoneyWordsPatterns.CU_TRIEU.matcher(turn.w).matches() && !MoneyWordsPatterns.ENDS_WITH_DIGIT.matcher(turn.prev).matches()
                 && DIGITS.indexOf(turn.prev) < 0) {
             String n = word(turn.t, turn.i + 1);
             if (half(n)) return Decision.of(new Read(1_500_000, turn.i + 2, false));
@@ -215,7 +215,7 @@ public final class MoneyWords {
         if (turn.group == null) return Decision.of(null);
         turn.total = 0;
         turn.at = turn.group[1];
-        turn.words = !MoneyWordsPatterns.SMALL_PATTERN.matcher(turn.w).matches();
+        turn.words = !MoneyWordsPatterns.SHORT_NUMBER.matcher(turn.w).matches();
         turn.split = turn.group[2] == 1;
         turn.unit = word(turn.t, turn.at);
         turn.size = scale(turn.unit);

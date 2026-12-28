@@ -28,7 +28,7 @@ public final class TopicFollowUpResolverPatterns {
             Pattern.compile("(?:tin )?(?:the thao|bong da|kinh te|kinh doanh|the gioi|phap luat|giai tri|cong nghe|suc khoe|giao duc|thoi su).*");
     public static final Pattern CO_GI = Pattern.compile(FollowUpTextPatterns.F + " có gì.*");
     public static final Pattern TIN = Pattern.compile(FollowUpTextPatterns.F + "^tin ");
-    public static final Pattern TOPIC_PATTERN = Pattern.compile(EverydayTextPatterns.AMT);
+    public static final Pattern AMOUNT = Pattern.compile(EverydayTextPatterns.AMT);
     public static final Pattern CON_BAO_NHIEU_NHIU = Pattern.compile(".*\\bcon\\b.*\\b(?:bao nhieu|nhieu|nhiu|bn)\\b.*");
     public static final Pattern CON_XAI_TIEU_DA = 
             Pattern.compile("(?:con|xai|tieu|da tieu|da xai|chi)?(?: lai| duoc tieu| duoc xai| duoc)?(?: het)? ?(?:bao nhieu|nhieu|nhiu|may|bn)(?: nua| roi)*");

@@ -39,7 +39,7 @@ public final class DebtConversationPatterns {
     public static final Pattern TONG_XEM_BAO_NHIEU = Pattern.compile(".*\\b(?:tong|xem|bao nhieu|bn|bao cao|thong ke|chi tiet|cho ai|tu ai)\\b.*");
 
     // handle
-    public static final Pattern HANDLE_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern DONG_XAC_NHAN_CO = Pattern.compile("dong y|xac nhan|co|ok|(?:u |uh |vang )?da tra roi");
     public static final Pattern TRA_LAI = Pattern.compile("(?iuU).*\\b(?:trả|tra)\\b.*\\blãi\\b.*");
     public static final Pattern TRA_LAI_BOT_THEM = 
@@ -91,7 +91,7 @@ public final class DebtConversationPatterns {
     public static final Pattern CHUA_KHONG_SE_DU = Pattern.compile(".*\\b(chua|khong|se|du kien|neu|nhac|bao nhieu|gan|khoang|hon)\\b.*");
     public static final Pattern HET_NOT = Pattern.compile(".* (het|not)");
     public static final Pattern DA_VUA_MOI = Pattern.compile("^(da|vua|moi) .*");
-    public static final Pattern HANDLE_TURN_PATTERN = Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
+    public static final Pattern PERSON_NAME = Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
     public static final Pattern AI_VA_THEM_HAY = Pattern.compile(".*\\b(ai|va|them|hay|la|phai|tra|duoc)\\b.*");
 
     private DebtConversationPatterns() {

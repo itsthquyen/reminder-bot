@@ -10,11 +10,11 @@ public final class ItemEditTextPatterns {
 
     // replaceValue
     public static final Pattern LA = Pattern.compile(".*\\s+la\\s+.+");
-    public static final Pattern REPLACE_VALUE_PATTERN = Pattern.compile(".*\\d$");
+    public static final Pattern ENDS_WITH_DIGIT = Pattern.compile(".*\\d$");
     public static final Pattern DE_GUI_CAT_NAM = Pattern.compile("\\b(?:de|gui|cat|nam) (?:o |tai |trong |tren |duoi )?");
     public static final Pattern TANG = Pattern.compile("\\btang \\S+$");
-    public static final Pattern REPLACE_VALUE_PATTERN_2 = Pattern.compile("[a-z]?\\d+");
-    public static final Pattern REPLACE_VALUE_PATTERN_3 = Pattern.compile("\\s+\\S+$");
+    public static final Pattern CODE_WORD = Pattern.compile("[a-z]?\\d+");
+    public static final Pattern LAST_WORD = Pattern.compile("\\s+\\S+$");
     public static final Pattern MK_MAT_KHAU_PASS = Pattern.compile("^(?:mk|mat khau|pass|sdt|stk|email|sn|sinh nhat|ma cua|so dien thoai) .+");
 
     // position

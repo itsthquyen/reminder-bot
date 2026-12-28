@@ -42,7 +42,7 @@ public final class AgendaPhraseTranslatorPatterns {
     public static final Pattern LUU_GHI_NHO_HOP = Pattern.compile(".*\\b(?:luu|ghi|nho|hop voi ai)\\b.*");
     public static final Pattern CAI_LICH_CUOC_BUOI = 
             Pattern.compile("^(?:cai |lich |cuoc |buoi )?(.+?) (?:la |vao )?(?:luc )?(?:may gio|luc nao|khi nao|hom nao|ngay nao)(?: ay| the)?$");
-    public static final Pattern AGENDA_PATTERN = Pattern.compile(".*\\b" + ITEM + "\\b.*");
+    public static final Pattern HAS_ITEM_WORD = Pattern.compile(".*\\b" + ITEM + "\\b.*");
     public static final Pattern XEM_HIEN_THI_LIET = 
             Pattern.compile(".*\\b(?:xem|hien thi|liet ke|cho (?:toi|minh) biet|dua cho|kiem tra|nhung|cac|tat ca|nao|gi|khi nao|may gio|bao nhieu|tiep theo|ke tiep|sap toi|sap den|chua|khong)\\b.*");
     public static final Pattern HAY_LAM_ON_GIUP = 
@@ -50,10 +50,10 @@ public final class AgendaPhraseTranslatorPatterns {
     public static final Pattern MAY_GIO_NAO_KHI = Pattern.compile(".*\\b(?:may gio|nao|khi nao|luc nao)\\b.*");
     public static final Pattern AM_LICH_DUONG_SU = 
             Pattern.compile(".*\\b(?:am lich|duong lich|lich su|lich chieu|lich thi dau|lich nghi|du lich)\\b.*");
-    public static final Pattern AGENDA_PATTERN_2 = Pattern.compile("[^a-z0-9 ]");
+    public static final Pattern NOT_PLAIN_CHARS = Pattern.compile("[^a-z0-9 ]");
     public static final Pattern CHO_MINH_TOI_TUI = 
             Pattern.compile("\\b(?:cho|minh|toi|tui|em|biet|xem|hien thi|hien tai|hien|liet ke|danh sach|dua|kiem tra|mo|nhung|cac|tat ca|bat ky|nao|gi|la|khi|luc|may|gio|bao nhieu|bao|nhieu|tiep theo|ke tiep|sap|toi|den|toi day|da|duoc|dang|dat|cai|len|co|con|cua|chua|khong|vui long|lam on|hay|ban|the|trong|vao|ngay|thang|tuan|nay|sau|mai|hom|kia|mot|sang|trua|chieu|dem|thu|hai|ba|tu|nam|bay|chu nhat|cn|t[2-7]|\\d+|/|thi|o|ve|va|reo|keu|bat dau|dien ra|thoi gian|a|nhi|a nhi|roi|xay ra)\\b");
-    public static final Pattern AGENDA_PATTERN_3 = Pattern.compile("\\b" + ITEM + "\\b");
+    public static final Pattern ITEM_WORD = Pattern.compile("\\b" + ITEM + "\\b");
 
     private AgendaPhraseTranslatorPatterns() {
     }

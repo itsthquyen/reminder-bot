@@ -7,7 +7,7 @@ public final class SpendingTextMessages {
     public static final String HOM_QUA = "hôm qua ";
 
     // money
-    public static final String MONEY_TEXT = "%,d đ";
+    public static final String AMOUNT_IN_DONG = "%,d đ";
 
     // day
     public static final String NHIEU_NGAY = "Nhiều ngày";

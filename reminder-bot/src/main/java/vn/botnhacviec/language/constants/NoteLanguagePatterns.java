@@ -43,7 +43,7 @@ public final class NoteLanguagePatterns {
 
     // question
     public static final Pattern NHE_NHI_NHA_VOI = Pattern.compile(",? (?:nhé|nhe|nhỉ|nha|với|dùm mình|giúp mình|hộ mình|giúp tôi|đi bạn|được không)$");
-    public static final Pattern QUESTION_PATTERN = Pattern.compile("[?!.]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[?!.]+$");
 
     // fieldQuestion
     public static final Pattern DAT_LICH_HEN_GIO = Pattern.compile(".*\\b(?:dat lich|hen gio|phut nua|gio nua|tieng nua)\\b.*");
@@ -78,7 +78,7 @@ public final class NoteLanguagePatterns {
             Pattern.compile("(?:xem|gui|doc|mo|tim) lai (?:cai|muc|thong tin|noi dung) (?:vua|moi) (?:luu|ghi)");
     public static final Pattern MOI_NHAT_GAN_VAY = Pattern.compile(" (?:moi nhat|gan nhat|vay|khong)$");
     public static final Pattern GAN_DAY_MOI_GHI = Pattern.compile("^(?:gan day|moi day|moi ghi|moi nhat|gan nhat)(?: cua "+ME+")?$");
-    public static final Pattern TOPIC_PATTERN = Pattern.compile(".*#[a-z][a-z0-9_-]*");
+    public static final Pattern HAS_TAG = Pattern.compile(".*#[a-z][a-z0-9_-]*");
     public static final Pattern TIM_LOC_XEM_LIET_2 = Pattern.compile("^(?:(?:tim|loc|xem|liet ke) (?:lai )?)?(?:gan nhan |co the |the )?(?=#)");
     public static final Pattern MOI_NHAT_GAN_CUOI = Pattern.compile(" (?:moi nhat|gan nhat|cuoi cung|(?:minh |toi )?da luu|da ghi|vay|khong|nhe)$");
     public static final Pattern VE_LIEN_QUAN_DEN = 

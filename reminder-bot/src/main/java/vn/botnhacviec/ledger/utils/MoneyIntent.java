@@ -45,7 +45,7 @@ public enum MoneyIntent {
     public static boolean money(String f) {
         var m = SpendingTextPatterns.MONEY.matcher(PlainTalkDetector.maskMeasuredNumbers(MoneyIntentPatterns.SIGNED.matcher(f).replaceFirst("")));
         while (m.find()) {
-            if (m.group(2) != null || MoneyIntentPatterns.MONEY_PATTERN.matcher(m.group(1)).matches()) return true;
+            if (m.group(2) != null || MoneyIntentPatterns.WRITTEN_AMOUNT.matcher(m.group(1)).matches()) return true;
         }
         return false;
     }
@@ -87,7 +87,7 @@ public enum MoneyIntent {
         turn.keywords = MoneyIntentPatterns.SOUR_FOOD.matcher(ExpenseCategory.intentWords(turn.keywords)).replaceAll("$1");
         turn.keywords = MoneyIntentPatterns.SMALL_ONES.matcher(turn.keywords).replaceAll("$1");
         if (PLAN.matcher(turn.keywords).find() || OTHER_DATA.matcher(turn.keywords.replace("tra sua","tra milk")).find() || ChatLanguage.password(turn.text)
-                || MoneyIntentPatterns.DETECT_PATTERN.matcher(turn.f).matches()) return Decision.of(OTHER);
+                || MoneyIntentPatterns.FOREIGN_OR_FORMULA.matcher(turn.f).matches()) return Decision.of(OTHER);
         return Decision.next();
     }
 

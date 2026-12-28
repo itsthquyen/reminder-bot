@@ -15,10 +15,10 @@ public final class MoneyIntentPatterns {
     public static final Pattern SIGNED = Pattern.compile("^[+-]\\s*(?=\\d)");
 
     // money
-    public static final Pattern MONEY_PATTERN = Pattern.compile("[1-9]\\d{3,7}|\\d{1,3}(?:[.,]\\d{3})+");
+    public static final Pattern WRITTEN_AMOUNT = Pattern.compile("[1-9]\\d{3,7}|\\d{1,3}(?:[.,]\\d{3})+");
 
     // detect
-    public static final Pattern DETECT_PATTERN = Pattern.compile(".*[$€£?=].*");
+    public static final Pattern FOREIGN_OR_FORMULA = Pattern.compile(".*[$€£?=].*");
     public static final Pattern NGAY_MOT_TOI_THU = Pattern.compile(".*\\b(?:ngay mot|toi thu|sang thu|chieu thu)\\b.*");
     public static final Pattern CHIEU_NAY_TOI_DEM = Pattern.compile(".*\\b(?:chieu nay|toi nay|dem nay)\\b.*");
     public static final Pattern NGAY_THANG_NAM_BUOI = Pattern.compile(".*?/\\s*(?:ngay|thang|nam|buoi|lan|gio|suat|cai|chiec)\\b.*");

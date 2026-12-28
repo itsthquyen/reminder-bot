@@ -136,7 +136,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         }
         if (PhraseTeachingPatterns.QUEN_MAU.matcher(f).matches()) {
             String arg = PhraseTeachingPatterns.QUEN_MAU_2.matcher(f).replaceFirst("");
-            if (!PhraseTeachingPatterns.CONTROL_PATTERN.matcher(arg).matches()) return say(PhraseTeachingMessages.XEM_DAHOC_ROI_NHAN_QUEN);
+            if (!PhraseTeachingPatterns.ID_NUMBER.matcher(arg).matches()) return say(PhraseTeachingMessages.XEM_DAHOC_ROI_NHAN_QUEN);
             return Optional.of(forget(user.getId(), account, Long.parseLong(arg)));
         }
         if (f.equals("/thu") || f.startsWith("/thu ")) {
@@ -216,9 +216,9 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
             return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.MINH_KHONG_HOC_MAU_CHUA));
         }
         turn.template = turn.phrase.endsWith(" {x}");
-        if (turn.template != turn.meaning.contains("{x}") || turn.phrase.contains("{") && !PhraseTeachingPatterns.TEACH_PATTERN.matcher(turn.phrase).matches()
-                || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.phrase.replace("{x}", "")).matches()
-                        || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.meaning.replace("{x}", "")).matches()
+        if (turn.template != turn.meaning.contains("{x}") || turn.phrase.contains("{") && !PhraseTeachingPatterns.ENDS_WITH_SLOT.matcher(turn.phrase).matches()
+                || PhraseTeachingPatterns.HAS_BRACES.matcher(turn.phrase.replace("{x}", "")).matches()
+                        || PhraseTeachingPatterns.HAS_BRACES.matcher(turn.meaning.replace("{x}", "")).matches()
                 || turn.meaning.indexOf("{x}") != turn.meaning.lastIndexOf("{x}") || turn.meaning.startsWith("{x}")) {
             return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.DAT_CUOI_CAU_MAU_VA));
         }
@@ -270,7 +270,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
     public Optional<String> answer(Long uid, Long account, String text) {
         Draft draft = drafts.get(account);
         if (draft == null || draft.user() != uid.longValue() || !time.now().isBefore(draft.until())) return Optional.empty();
-        String f = PhraseTeachingPatterns.ANSWER_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
+        String f = PhraseTeachingPatterns.ENDING_STOPS.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
         if (PhraseTeachingPatterns.DONG_OK_OKE_UH.matcher(f).matches()) return Optional.of(press(uid, account, "learn:y:" + draft.token()));
         return PhraseTeachingPatterns.HUY_THOI_KHONG_BO.matcher(f).matches() ? Optional.of(press(uid, account, "learn:n:" + draft.token())) : Optional.empty();
     }

@@ -13,7 +13,7 @@ public final class GroupConversationPatterns {
 
     // speak
     public static final Pattern NHE_NHA_VAY_THE = Pattern.compile("(?iuU)(?: (?:nhé|nha|nhe|ạ|vậy|thế|nhỉ|với|giúp mình|giùm mình|hộ mình|bot))+$");
-    public static final Pattern SPEAK_PATTERN = Pattern.compile("[.!?]+$");
+    public static final Pattern ENDING_PUNCTUATION = Pattern.compile("[.!?]+$");
     public static final Pattern NHO_HAY_GIUP_MINH = 
             Pattern.compile("^(?:nho |hay |giup minh )?(?:giao viec|giao|phan cong|phan viec|phan)(?: cho)? (?:minh|toi|tui|em)\\b.*");
     public static final Pattern NHE_NHA_GIUP_MINH = Pattern.compile("(?iuU)(?<=\\s)(?:nhé|nha|nhe|ạ|giúp mình|giùm mình)(?=[\\s.!]*$)");
@@ -40,7 +40,7 @@ public final class GroupConversationPatterns {
     public static final Pattern CAI_VIEC_TASK_PHAN = Pattern.compile("^(?:cai|viec|task|phan) ");
 
     // change
-    public static final Pattern CHANGE_PATTERN = Pattern.compile("\\d{1,9}");
+    public static final Pattern ID_NUMBER = Pattern.compile("\\d{1,9}");
 
     private GroupConversationPatterns() {
     }

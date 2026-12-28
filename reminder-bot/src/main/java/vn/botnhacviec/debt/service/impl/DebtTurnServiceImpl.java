@@ -81,7 +81,7 @@ public class DebtTurnServiceImpl implements DebtTurnService {
 
     /** "sổ nợ", và câu người khác nợ mình. */
     private Decision<String> debtList(DebtTurn turn) {
-        turn.text=DebtConversationPatterns.HANDLE_PATTERN.matcher(turn.raw.strip().replaceAll("\\s+"," ")).replaceFirst("").strip();
+        turn.text=DebtConversationPatterns.ENDING_PUNCTUATION.matcher(turn.raw.strip().replaceAll("\\s+"," ")).replaceFirst("").strip();
         turn.f=folded(turn.text);
         if(DebtConversationPatterns.SO_NO_DANH_SACH.matcher(turn.f).matches()) {
             turn.state.debt(0);
@@ -239,7 +239,7 @@ public class DebtTurnServiceImpl implements DebtTurnService {
             turn.state.ask(DebtCodes.WHO,0,0,turn.amount,"",turn.now);
             return Decision.of(DebtConversationMessages.BAN_DA_TRA_CHO_AI.formatted(money(turn.amount)));
         }
-        if(!turn.name.isBlank() && (turn.name.length()>DebtLimits.MAX_NAME || !DebtConversationPatterns.HANDLE_TURN_PATTERN.matcher(turn.name).matches()
+        if(!turn.name.isBlank() && (turn.name.length()>DebtLimits.MAX_NAME || !DebtConversationPatterns.PERSON_NAME.matcher(turn.name).matches()
                 || DebtConversationPatterns.AI_VA_THEM_HAY.matcher(ChatLanguage.fold(turn.name)).matches())) return Decision.of(DebtConversationPatterns.GUIDE);
         return Decision.next();
     }

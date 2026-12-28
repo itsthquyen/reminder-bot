@@ -83,7 +83,7 @@ public class GroupTalkServiceImpl implements GroupTalkService {
         for (Mention m : turn.named) for (int i = m.offset(); i < m.offset() + m.length() && i < words.length(); i++) words.setCharAt(i, ' ');
         // Câu không còn @tên nào, dùng để hiểu ý. Giao việc thì dùng plain vì cần vị trí @tên.
         turn.s = GroupConversationPatterns.NHE_NHA_VAY_THE.matcher(
-                GroupConversationPatterns.SPEAK_PATTERN.matcher(TextNormalizer.nfc(words.toString()).replaceAll("\\s+", " ").strip())
+                GroupConversationPatterns.ENDING_PUNCTUATION.matcher(TextNormalizer.nfc(words.toString()).replaceAll("\\s+", " ").strip())
                 .replaceFirst("")).replaceAll("").strip();
         turn.f = ChatLanguage.fold(turn.s);
         var assign = GroupConversationPatterns.ASSIGN.matcher(turn.plain);
@@ -206,7 +206,7 @@ public class GroupTalkServiceImpl implements GroupTalkService {
 
     private String lines(List<Task> tasks, Workspace ws) {
         return String.join("\n", tasks.stream().limit(ConversationLimits.GROUP_TASKS_SHOWN)
-                .map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.LINES_TEXT : "⏳ #") + t.getId() + " " + t.getTitle() + " — "
+                .map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.OPEN_TASK_MARK : "⏳ #") + t.getId() + " " + t.getTitle() + " — "
                 + team.nameOf(t.getAssigneeId())
                 + (t.getDeadline() == null ? ""
                         : GroupConversationMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.getDeadline(), ws.zone()),

@@ -9,7 +9,7 @@ public final class FinanceFocusPatterns {
     public static final Pattern PAY_CORRECT_UNDO = Pattern.compile("PAY|CORRECT|UNDO");
 
     // debtForReminder
-    public static final Pattern DEBT_FOR_REMINDER_PATTERN = Pattern.compile("[.!]+$");
+    public static final Pattern ENDING_STOPS = Pattern.compile("[.!]+$");
 
     private FinanceFocusPatterns() {
     }
