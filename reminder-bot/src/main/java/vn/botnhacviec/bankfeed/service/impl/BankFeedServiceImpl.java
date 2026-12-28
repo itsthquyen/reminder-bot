@@ -13,7 +13,6 @@ import vn.botnhacviec.bankfeed.repository.BankFeedConnectionRepository;
 import vn.botnhacviec.bankfeed.repository.BankFeedEventRepository;
 import vn.botnhacviec.bankfeed.service.BankFeedService;
 import vn.botnhacviec.bankfeed.utils.BankFeedView;
-import vn.botnhacviec.bankstatement.repository.StatementEntryRepository;
 import vn.botnhacviec.bankstatement.service.StatementImportService;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
@@ -21,6 +20,7 @@ import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.service.UserNotificationService;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.wallet.service.WalletService;
 
@@ -47,7 +47,7 @@ public class BankFeedServiceImpl implements BankFeedService {
 
     private final BankFeedConnectionRepository connections;
     private final BankFeedEventRepository events;
-    private final StatementEntryRepository entries;
+    private final LedgerEntryRepository entries;
     private final StatementImportService statements;
     private final WalletService wallets;
     private final UserNotificationService notifications;
@@ -58,7 +58,7 @@ public class BankFeedServiceImpl implements BankFeedService {
     private final boolean enabled;
     private final SecureRandom random = new SecureRandom();
 
-    public BankFeedServiceImpl(BankFeedConnectionRepository connections, BankFeedEventRepository events, StatementEntryRepository entries, StatementImportService statements, WalletService wallets,
+    public BankFeedServiceImpl(BankFeedConnectionRepository connections, BankFeedEventRepository events, LedgerEntryRepository entries, StatementImportService statements, WalletService wallets,
                                UserNotificationService notifications, AppUserRepository users, CryptoService crypto, TimeProvider time, AppProperties props, @Value("${app.bank-feed.enabled:false}") boolean enabled) {
         this.connections = connections;
         this.events = events;

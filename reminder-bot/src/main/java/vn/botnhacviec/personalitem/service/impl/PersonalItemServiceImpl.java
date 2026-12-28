@@ -2,6 +2,7 @@ package vn.botnhacviec.personalitem.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.MoneyLimits;
@@ -52,12 +53,14 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     private final AccountGuardService guard;
     private final UserService users;
     private final ReminderService reminders;
+    private final LedgerEntryRepository ledger;
     private final WalletService wallets;
     private final FinancePolicyService policy;
     private final BudgetService budgets;
 
     public PersonalItemServiceImpl(PersonalItemRepository repository,CryptoService crypto,TimeProvider time,AccountGuardService guard,UserService users,
-              ReminderService reminders,WalletService wallets,FinancePolicyService policy,BudgetService budgets) {
+              ReminderService reminders,WalletService wallets,FinancePolicyService policy,BudgetService budgets, LedgerEntryRepository ledger) {
+        this.ledger = ledger;
         this.repository = repository;this.crypto=crypto;this.time=time;this.guard=guard;this.users=users;
         this.reminders=reminders;this.wallets=wallets;this.policy=policy;this.budgets=budgets;
     }
@@ -278,7 +281,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             case PersonalItemCodes.PAY -> {
                 check(item.kind().equals(PersonalItemKind.BILL) && !item.logged(),PersonalItemMessages.HOA_DON_DA_THANH_TOAN);
                 var period=now.withDayOfMonth(1);
-                repository.insertSpendingEntry(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()), wallets.primary(uid), id, period);
+                ledger.insertRecurring(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()), wallets.primary(uid), id, period);
                 repository.insertPersonalEvent(id, now, item.amount(), period.toString());
             }
             case PersonalItemCodes.LOG,PersonalItemCodes.UNLOG -> {
@@ -321,7 +324,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         var bill=get(uid,id);
         check(bill.kind().equals(PersonalItemKind.BILL) && bill.revision()==revision && bill.logged(),PersonalItemPatterns.STALE);
         var period=today(uid).withDayOfMonth(1);
-        check(repository.deleteSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(uid, id, period)==1,PersonalItemPatterns.STALE);
+        check(ledger.deleteRecurring(uid, id, period)==1,PersonalItemPatterns.STALE);
         repository.deletePersonalEventByItemIdAndPeriodKey(id, period.toString());
         repository.updatePersonalItemRevisionByIdAndUserId(id, uid);
     }

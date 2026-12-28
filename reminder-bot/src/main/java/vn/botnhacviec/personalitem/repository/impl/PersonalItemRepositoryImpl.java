@@ -35,8 +35,6 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
             "select count(*) from personal_item where blocked_by=? and stage<>'TODO'";
     private static final String UPDATE_PERSONAL_ITEM_STAGE_REMINDER_ID_BY_ID_AND_USER_ID =
             "update personal_item set stage=?,reminder_id=? where id=? and user_id=?";
-    private static final String INSERT_SPENDING_ENTRY =
-            "insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period) values(?,?,?,?,false,?,?,?,?)";
     private static final String INSERT_PERSONAL_EVENT =
             "insert into personal_event(item_id,event_day,kind,amount,period_key) values(?,?,'PAY',?,?)";
     private static final String INSERT_PERSONAL_EVENT2 =
@@ -55,8 +53,6 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
             "select count(*) from personal_event where item_id=? and event_day=?";
     private static final String FIND_DUE_ON_OF_PERSONAL_ITEM_BY_ID_AND_USER_ID =
             "select due_on from personal_item where id=? and user_id=?";
-    private static final String DELETE_SPENDING_ENTRY_BY_USER_ID_AND_RECURRING_ID_AND_RECURRING_PERIOD =
-            "delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?";
     private static final String UPDATE_PERSONAL_ITEM_DETAIL_ENC_BY_USER_ID_AND_ID =
             "update personal_item set detail_enc=?,revision=revision+1 where user_id=? and id=?";
     private static final String COUNT_PERSONAL_ITEM_BY_PARENT_ID_AND_BLOCKED_BY =
@@ -136,11 +132,6 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     }
 
     @Override
-    public int insertSpendingEntry(long uid, LocalDate now, long amount, String labelEnc, String categoryOverride, Long walletId, long id, LocalDate period) {
-        return db.update(INSERT_SPENDING_ENTRY, uid, now, amount, labelEnc, categoryOverride, walletId, id, period);
-    }
-
-    @Override
     public int insertPersonalEvent(long id, LocalDate now, long amount, String periodKey) {
         return db.update(INSERT_PERSONAL_EVENT, id, now, amount, periodKey);
     }
@@ -183,11 +174,6 @@ public class PersonalItemRepositoryImpl implements PersonalItemRepository {
     @Override
     public LocalDate findDueOnOfPersonalItemByIdAndUserId(long id, long uid) {
         return db.queryForObject(FIND_DUE_ON_OF_PERSONAL_ITEM_BY_ID_AND_USER_ID, LocalDate.class, id, uid);
-    }
-
-    @Override
-    public int deleteSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(long uid, long id, LocalDate period) {
-        return db.update(DELETE_SPENDING_ENTRY_BY_USER_ID_AND_RECURRING_ID_AND_RECURRING_PERIOD, uid, id, period);
     }
 
     @Override

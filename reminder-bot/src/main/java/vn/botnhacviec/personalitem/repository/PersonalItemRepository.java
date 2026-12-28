@@ -33,8 +33,6 @@ public interface PersonalItemRepository {
 
     int updatePersonalItemStageReminderIdByIdAndUserId(String action, Long reminder, long id, long uid);
 
-    int insertSpendingEntry(long uid, LocalDate now, long amount, String labelEnc, String categoryOverride, Long walletId, long id, LocalDate period);
-
     int insertPersonalEvent(long id, LocalDate now, long amount, String periodKey);
 
     int insertPersonalEvent2(long id, LocalDate now, String periodKey);
@@ -52,8 +50,6 @@ public interface PersonalItemRepository {
     Long countPersonalEventByItemIdAndEventDay(long id, LocalDate date);
 
     LocalDate findDueOnOfPersonalItemByIdAndUserId(long id, long uid);
-
-    int deleteSpendingEntryByUserIdAndRecurringIdAndRecurringPeriod(long uid, long id, LocalDate period);
 
     int updatePersonalItemDetailEncByUserIdAndId(String detailEnc, long uid, long id);
 

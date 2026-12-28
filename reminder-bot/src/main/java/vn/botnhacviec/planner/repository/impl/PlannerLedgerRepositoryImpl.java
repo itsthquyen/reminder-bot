@@ -1,8 +1,8 @@
 package vn.botnhacviec.planner.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.planner.domain.Cash;
 import vn.botnhacviec.planner.domain.LedgerEntry;
@@ -12,13 +12,14 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 @Repository
 public class PlannerLedgerRepositoryImpl implements PlannerLedgerRepository {
     private final JdbcTemplate db;
     private final CryptoService crypto;
-    public PlannerLedgerRepositoryImpl(JdbcTemplate db,CryptoService crypto) {
+    private final LedgerEntryRepository ledger;
+    public PlannerLedgerRepositoryImpl(JdbcTemplate db, CryptoService crypto, LedgerEntryRepository ledger) {
+        this.ledger = ledger;
         this.db=db;
         this.crypto=crypto;
     }
@@ -89,25 +90,12 @@ public class PlannerLedgerRepositoryImpl implements PlannerLedgerRepository {
 
     @Override
     public void refund(long uid,long id,long amount,LocalDate day) {
-        int count=db.update("insert into spending_entry(user_id,trip_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,refund_of) "
-                +"select user_id,trip_id,?,?,label_enc,false,category_override,wallet_id,id from spending_entry where user_id=? and id=?",
-                day,amount,uid,id);
-        if(count!=1) throw new IllegalStateException();
+        ledger.insertRefund(uid, day, amount, id);
     }
 
     @Override
     public long split(long uid,Long wallet,LocalDate day,String label,long amount,Map<String,Long> parts) {
-        var key=new GeneratedKeyHolder();
-        db.update(c->{
-            var stmt=c.prepareStatement("insert into spending_entry(user_id,wallet_id,spent_on,label_enc,amount) values(?,?,?,?,?)",new String[]{"id"});
-            stmt.setLong(1,uid);
-            stmt.setObject(2,wallet);
-            stmt.setObject(3,day);
-            stmt.setString(4,crypto.encryptText(label));
-            stmt.setLong(5,amount);
-            return stmt;
-        },key);
-        long id=Objects.requireNonNull(key.getKey()).longValue();
+        long id=ledger.insert(uid, day, amount, crypto.encryptText(label), false, null, wallet);
         parts.forEach((name,value)->db.update("insert into spending_part(user_id,entry_id,label_enc,amount,remainder) values(?,?,?,?,false)",
                 uid,id,crypto.encryptText(name),value));
         return id;
@@ -117,7 +105,7 @@ public class PlannerLedgerRepositoryImpl implements PlannerLedgerRepository {
     public void merge(long uid,long keep,long duplicate) {
         db.update("update statement_row set entry_id=? where entry_id=?",keep,duplicate);
         db.update("update bank_feed_event set entry_id=? where entry_id=?",keep,duplicate);
-        if(db.update("delete from spending_entry where id=? and user_id=?",duplicate,uid)!=1) throw new IllegalStateException();
+        if(ledger.deleteOne(uid, duplicate)!=1) throw new IllegalStateException();
     }
 
     @Override

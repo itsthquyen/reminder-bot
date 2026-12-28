@@ -11,7 +11,6 @@ import vn.botnhacviec.bankfeed.service.BankFeedService;
 import vn.botnhacviec.bankfeed.utils.BankFeedView;
 import vn.botnhacviec.bankstatement.constants.StatementMessages;
 import vn.botnhacviec.bankstatement.constants.StatementPatterns;
-import vn.botnhacviec.bankstatement.repository.StatementEntryRepository;
 import vn.botnhacviec.bankstatement.service.StatementImportService;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
@@ -25,6 +24,7 @@ import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.feature.utils.PersonNames;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.ledger.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,11 +41,11 @@ public class BankEventDialogueImpl implements BankEventDialogue {
 
     private final BankFeedService feed;
     private final StatementImportService statements;
-    private final StatementEntryRepository entries;
+    private final LedgerEntryRepository entries;
     private final DebtLedgerService debts;
     private final FeatureContextService contexts;
 
-    public BankEventDialogueImpl(BankFeedService feed, StatementImportService statements, StatementEntryRepository entries, DebtLedgerService debts, FeatureContextService contexts) {
+    public BankEventDialogueImpl(BankFeedService feed, StatementImportService statements, LedgerEntryRepository entries, DebtLedgerService debts, FeatureContextService contexts) {
         this.feed = feed;
         this.statements = statements;
         this.entries = entries;

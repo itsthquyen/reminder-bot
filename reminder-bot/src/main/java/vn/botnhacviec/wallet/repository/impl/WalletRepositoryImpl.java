@@ -34,8 +34,6 @@ public class WalletRepositoryImpl implements WalletRepository {
             "insert into wallet_transfer(user_id,source_id,destination_id,amount,booked_on) values(?,?,?,?,?)";
     private static final String FIND_WALLET_TRANSFER_BY_USER_ID =
             "select max(id) from wallet_transfer where user_id=?";
-    private static final String INSERT_SPENDING_ENTRY =
-            "insert into spending_entry(user_id,wallet_id,transfer_id,amount,spent_on,is_income,label_enc) values(?,?,?,?,?,false,?)";
 
     private final JdbcTemplate db;
     private final CryptoService crypto;
@@ -84,11 +82,6 @@ public class WalletRepositoryImpl implements WalletRepository {
     @Override
     public Long findWalletTransferByUserId(long uid) {
         return db.queryForObject(FIND_WALLET_TRANSFER_BY_USER_ID, Long.class, uid);
-    }
-
-    @Override
-    public int insertSpendingEntry(long uid, long from, long id, long fee, LocalDate day, String labelEnc) {
-        return db.update(INSERT_SPENDING_ENTRY, uid, from, id, fee, day, labelEnc);
     }
 
     @Override

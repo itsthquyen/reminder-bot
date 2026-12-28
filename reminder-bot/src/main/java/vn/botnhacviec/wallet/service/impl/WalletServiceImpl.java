@@ -1,6 +1,7 @@
 package vn.botnhacviec.wallet.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.wallet.constants.WalletMessages;
@@ -19,8 +20,10 @@ import static vn.botnhacviec.language.utils.SpendingText.*;
 public class WalletServiceImpl implements WalletService {
     private final WalletRepository repository;
     private final CryptoService crypto;
+    private final LedgerEntryRepository ledger;
 
-    public WalletServiceImpl(WalletRepository repository,CryptoService crypto) {
+    public WalletServiceImpl(WalletRepository repository, CryptoService crypto, LedgerEntryRepository ledger) {
+        this.ledger = ledger;
         this.repository = repository;
         this.crypto=crypto;
     }
@@ -111,7 +114,7 @@ public class WalletServiceImpl implements WalletService {
     public long transfer(long uid,long from,long to,long amount,long fee,LocalDate day) {
         repository.insertWalletTransfer(uid, from, to, amount, day);
         long id=repository.findWalletTransferByUserId(uid);
-        if(fee>0) repository.insertSpendingEntry(uid, from, id, fee, day, crypto.encryptText(WalletMessages.PHI_CHUYEN_VI));
+        if(fee>0) ledger.insertTransferFee(uid, from, id, fee, day, crypto.encryptText(WalletMessages.PHI_CHUYEN_VI));
         return id;
     }
 

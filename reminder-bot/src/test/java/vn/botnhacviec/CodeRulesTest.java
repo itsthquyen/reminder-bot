@@ -44,6 +44,10 @@ class CodeRulesTest {
     private static final Pattern NEEDED = Pattern.compile("(?m)^ {4}(?:private )?(?:final )?[A-Z][\\w<>, .]* \\w+;$");
     private static final Pattern MODULE_NAME = Pattern.compile("\\bvn\\.botnhacviec\\.([a-z]\\w*)\\.");
 
+    /** Sổ thu chi: chỉ expense và ledger được ghi, account được xuất và xóa dữ liệu cá nhân. */
+    private static final Pattern LEDGER_WRITE = Pattern.compile("(?i)(?:insert into|update|delete from) spending_entry\\b");
+    private static final Pattern LEDGER_OWNERS = Pattern.compile("(?:expense|ledger|account)/.*");
+
     /** Tên quy tắc | file → số chỗ vi phạm. */
     private final Map<String, Integer> found = new TreeMap<>();
 
@@ -76,6 +80,8 @@ class CodeRulesTest {
         if (!constants) add("mã HTTP phải có tên", path, count(HTTP_CODE, code));
         if (!path.contains("/repository/impl/") && code.contains("JdbcTemplate")) add("JdbcTemplate chỉ ở repository/impl", path, 1);
         if (!implementation && !path.startsWith("config/") && Pattern.compile("import .*\\.impl\\.").matcher(code).find()) add("không gọi thẳng lớp Impl", path, 1);
+
+        if (!LEDGER_OWNERS.matcher(path).matches()) add("ghi vào sổ thu chi phải qua gói ledger", path, count(LEDGER_WRITE, code));
 
         int text = 0;
         int sql = 0;

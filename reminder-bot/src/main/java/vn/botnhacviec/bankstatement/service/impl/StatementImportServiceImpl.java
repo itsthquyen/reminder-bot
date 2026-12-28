@@ -13,7 +13,6 @@ import vn.botnhacviec.bankstatement.domain.StatementRule;
 import vn.botnhacviec.bankstatement.dto.ColumnLayout;
 import vn.botnhacviec.bankstatement.dto.CommitSummary;
 import vn.botnhacviec.bankstatement.dto.StatementLine;
-import vn.botnhacviec.bankstatement.repository.StatementEntryRepository;
 import vn.botnhacviec.bankstatement.repository.StatementImportRepository;
 import vn.botnhacviec.bankstatement.repository.StatementLayoutRepository;
 import vn.botnhacviec.bankstatement.repository.StatementRowRepository;
@@ -25,6 +24,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.nio.charset.StandardCharsets;
@@ -52,14 +52,14 @@ public class StatementImportServiceImpl implements StatementImportService {
     private final StatementRowRepository rows;
     private final StatementRuleRepository rules;
     private final StatementLayoutRepository layouts;
-    private final StatementEntryRepository entries;
+    private final LedgerEntryRepository entries;
     private final DebtLedgerService debts;
     private final WalletService wallets;
     private final CryptoService crypto;
     private final TimeProvider time;
 
     public StatementImportServiceImpl(StatementImportRepository imports, StatementRowRepository rows, StatementRuleRepository rules, StatementLayoutRepository layouts,
-                                      StatementEntryRepository entries, DebtLedgerService debts, WalletService wallets, CryptoService crypto, TimeProvider time) {
+                                      LedgerEntryRepository entries, DebtLedgerService debts, WalletService wallets, CryptoService crypto, TimeProvider time) {
         this.imports = imports;
         this.rows = rows;
         this.rules = rules;

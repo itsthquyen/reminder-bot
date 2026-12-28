@@ -1,17 +1,18 @@
-package vn.botnhacviec.bankstatement.repository.impl;
+package vn.botnhacviec.ledger.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
-import vn.botnhacviec.bankstatement.repository.StatementEntryRepository;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 @Repository
-public class StatementEntryRepositoryImpl implements StatementEntryRepository {
+public class LedgerEntryRepositoryImpl implements LedgerEntryRepository {
 
     private static final String COUNT_SIMILAR =
             "select count(*) from spending_entry where user_id=? and amount=? and is_income=? and spent_on between ? and ?";
@@ -22,11 +23,16 @@ public class StatementEntryRepositoryImpl implements StatementEntryRepository {
     private static final String DELETE_REFUNDS = "delete from spending_entry where user_id=? and refund_of=?";
     private static final String DELETE = "delete from spending_entry where user_id=? and id=?";
     private static final String CHANGE_CATEGORY = "update spending_entry set category_override=?,revision=revision+1 where user_id=? and id=?";
+    private static final String INSERT_RECURRING =
+            "insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period) values(?,?,?,?,false,?,?,?,?)";
+    private static final String DELETE_RECURRING = "delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?";
+    private static final String INSERT_TRANSFER_FEE =
+            "insert into spending_entry(user_id,wallet_id,transfer_id,amount,spent_on,is_income,label_enc) values(?,?,?,?,?,false,?)";
     private static final String ID = "id";
 
     private final JdbcTemplate db;
 
-    public StatementEntryRepositoryImpl(JdbcTemplate db) {
+    public LedgerEntryRepositoryImpl(JdbcTemplate db) {
         this.db = db;
     }
 
@@ -53,7 +59,7 @@ public class StatementEntryRepositoryImpl implements StatementEntryRepository {
             for (int i = 0; i < values.length; i++) statement.setObject(i + 1, values[i]);
             return statement;
         }, key);
-        return key.getKey().longValue();
+        return Objects.requireNonNull(key.getKey()).longValue();
     }
 
     @Override
@@ -67,5 +73,25 @@ public class StatementEntryRepositoryImpl implements StatementEntryRepository {
     @Override
     public int changeCategory(long userId, List<Long> entryIds, String category) {
         return entryIds.stream().mapToInt(id -> db.update(CHANGE_CATEGORY, category, userId, id)).sum();
+    }
+
+    @Override
+    public int deleteOne(long userId, long entryId) {
+        return db.update(DELETE, userId, entryId);
+    }
+
+    @Override
+    public void insertRecurring(long userId, LocalDate day, long amount, String labelEnc, String category, Long walletId, long itemId, LocalDate period) {
+        db.update(INSERT_RECURRING, userId, day, amount, labelEnc, category, walletId, itemId, period);
+    }
+
+    @Override
+    public int deleteRecurring(long userId, long itemId, LocalDate period) {
+        return db.update(DELETE_RECURRING, userId, itemId, period);
+    }
+
+    @Override
+    public void insertTransferFee(long userId, long walletId, long transferId, long fee, LocalDate day, String labelEnc) {
+        db.update(INSERT_TRANSFER_FEE, userId, walletId, transferId, fee, day, labelEnc);
     }
 }

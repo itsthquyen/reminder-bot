@@ -8,7 +8,6 @@ import vn.botnhacviec.bankfeed.constants.BankFeedMessages;
 import vn.botnhacviec.bankfeed.dto.BankAlert;
 import vn.botnhacviec.bankfeed.service.PastedAlertDialogue;
 import vn.botnhacviec.bankfeed.utils.BankAlertParser;
-import vn.botnhacviec.bankstatement.repository.StatementEntryRepository;
 import vn.botnhacviec.bankstatement.service.StatementImportService;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.service.CryptoService;
@@ -20,6 +19,7 @@ import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureRouterService;
+import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.format.DateTimeFormatter;
@@ -37,13 +37,13 @@ public class PastedAlertDialogueImpl implements PastedAlertDialogue {
     private static final String BUTTON = FeatureRouterService.BUTTON_PREFIX + FeatureKind.BANK_FEED.key() + ":";
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM");
 
-    private final StatementEntryRepository entries;
+    private final LedgerEntryRepository entries;
     private final StatementImportService statements;
     private final WalletService wallets;
     private final CryptoService crypto;
     private final FeatureContextService contexts;
 
-    public PastedAlertDialogueImpl(StatementEntryRepository entries, StatementImportService statements, WalletService wallets, CryptoService crypto, FeatureContextService contexts) {
+    public PastedAlertDialogueImpl(LedgerEntryRepository entries, StatementImportService statements, WalletService wallets, CryptoService crypto, FeatureContextService contexts) {
         this.entries = entries;
         this.statements = statements;
         this.wallets = wallets;

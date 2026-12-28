@@ -22,9 +22,8 @@ dòng quá 160 ký tự | bankfeed/service/impl/BankFeedServiceImpl.java | 5
 dòng quá 160 ký tự | bankfeed/service/impl/PastedAlertDialogueImpl.java | 7
 dòng quá 160 ký tự | bankfeed/service/impl/SepayInboxImpl.java | 2
 dòng quá 160 ký tự | bankfeed/utils/BankFeedView.java | 3
-dòng quá 160 ký tự | bankstatement/repository/impl/StatementEntryRepositoryImpl.java | 2
 dòng quá 160 ký tự | bankstatement/service/impl/StatementHandlerImpl.java | 10
-dòng quá 160 ký tự | bankstatement/service/impl/StatementImportServiceImpl.java | 13
+dòng quá 160 ký tự | bankstatement/service/impl/StatementImportServiceImpl.java | 12
 dòng quá 160 ký tự | bankstatement/service/impl/StatementReviewDialogueImpl.java | 19
 dòng quá 160 ký tự | bankstatement/utils/StatementTableParser.java | 3
 dòng quá 160 ký tự | bankstatement/utils/StatementView.java | 5
@@ -164,6 +163,7 @@ dòng quá 160 ký tự | language/utils/SpendingText.java | 4
 dòng quá 160 ký tự | language/utils/SpokenAmount.java | 2
 dòng quá 160 ký tự | language/utils/TimeWords.java | 8
 dòng quá 160 ký tự | language/utils/VietnameseTimeParser.java | 8
+dòng quá 160 ký tự | ledger/repository/impl/LedgerEntryRepositoryImpl.java | 3
 dòng quá 160 ký tự | ledger/utils/MoneyIntent.java | 7
 dòng quá 160 ký tự | linkdigest/service/impl/LinkDigestHandlerImpl.java | 12
 dòng quá 160 ký tự | linkdigest/service/impl/PageFetcherImpl.java | 2
@@ -198,7 +198,7 @@ dòng quá 160 ký tự | personalfile/utils/DocumentTextExtractor.java | 2
 dòng quá 160 ký tự | personalitem/dto/PersonalItemStats.java | 1
 dòng quá 160 ký tự | personalitem/repository/PersonalItemRepository.java | 2
 dòng quá 160 ký tự | personalitem/repository/impl/PersonalItemConversationRepositoryImpl.java | 1
-dòng quá 160 ký tự | personalitem/repository/impl/PersonalItemRepositoryImpl.java | 10
+dòng quá 160 ký tự | personalitem/repository/impl/PersonalItemRepositoryImpl.java | 9
 dòng quá 160 ký tự | personalitem/service/impl/PersonalItemConversationServiceImpl.java | 13
 dòng quá 160 ký tự | personalitem/service/impl/PersonalItemQuestionDialogueImpl.java | 13
 dòng quá 160 ký tự | personalitem/service/impl/PersonalItemRecordDialogueImpl.java | 21
