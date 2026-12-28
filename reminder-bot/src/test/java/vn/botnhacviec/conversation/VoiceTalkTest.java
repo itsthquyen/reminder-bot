@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
+import vn.botnhacviec.conversation.service.SpokenQuestionService;
+import vn.botnhacviec.conversation.service.MediaDraftService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -22,6 +24,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** Chữ nhận từ giọng nói: chỉ đọc thì trả lời ngay, có ghi thì luôn đọc lại và chờ xác nhận. */
 class VoiceTalkTest extends FlowTestBase {
+    @Autowired private MediaDraftService drafts;
+    @Autowired private SpokenQuestionService spokenQuestions;
     @Autowired JdbcTemplate db;
     @Autowired ConversationService bot;
     @Autowired UserService users;
@@ -40,7 +44,7 @@ class VoiceTalkTest extends FlowTestBase {
     }
     private IncomingMessage message(String text) { return IncomingMessage.text(Channel.TELEGRAM, chat, chat, true, "An", text); }
     private String say(String text) { bot.handle(message(text)); return tg.last(chat).text(); }
-    private OutgoingMessage voice(String text) { return bot.recognized(user, account, true, text, ""); }
+    private OutgoingMessage voice(String text) { return drafts.recognized(user, account, true, text, ""); }
     private long count(String table) { return db.queryForObject("select count(*) from " + table + " where user_id=?", Long.class, user.getId()); }
 
     @Test void moneyIsAlwaysReadBackFirst() {
@@ -71,14 +75,14 @@ class VoiceTalkTest extends FlowTestBase {
         say("ăn trưa 50k");
         say("nhắc mình mai 8h họp");
         say("ghi: xe để ở hầm B2");
-        assertThat(bot.answerSpoken(message("/voice"), "Hôm nay chi bao nhiêu.")).isTrue();
+        assertThat(spokenQuestions.answerSpoken(message("/voice"), "Hôm nay chi bao nhiêu.")).isTrue();
         assertThat(tg.last(chat).text()).contains("50.000");
-        assertThat(bot.answerSpoken(message("/voice"), "Mai mình có việc gì?")).isTrue();
+        assertThat(spokenQuestions.answerSpoken(message("/voice"), "Mai mình có việc gì?")).isTrue();
         assertThat(tg.last(chat).text()).contains("08:00", "Họp");
-        assertThat(bot.answerSpoken(message("/voice"), "Xe để ở đâu.")).isTrue();
+        assertThat(spokenQuestions.answerSpoken(message("/voice"), "Xe để ở đâu.")).isTrue();
         assertThat(tg.last(chat).text()).contains("hầm B2");
         for (var text : List.of("Xóa khoản ăn trưa đi được không", "Đồng ý", "Ăn sáng 35 nghìn", "Hủy lịch họp mai có được không", "Đổi mã PIN thế nào", "Tắt bản tin được không"))
-            assertThat(bot.answerSpoken(message("/voice"), text)).as(text).isFalse();
+            assertThat(spokenQuestions.answerSpoken(message("/voice"), text)).as(text).isFalse();
         assertThat(count("spending_entry")).isOne();
         assertThat(count("reminder")).isOne();
         assertThat(count("note")).isOne();

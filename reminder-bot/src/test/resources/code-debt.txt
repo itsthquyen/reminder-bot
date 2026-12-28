@@ -42,7 +42,6 @@ dòng quá 160 ký tự | conversation/service/impl/ChoicePromptServiceImpl.java
 dòng quá 160 ký tự | conversation/service/impl/ClockAnswerServiceImpl.java | 4
 dòng quá 160 ký tự | conversation/service/impl/ContextTalkServiceImpl.java | 13
 dòng quá 160 ký tự | conversation/service/impl/ConversationMemoryServiceImpl.java | 8
-dòng quá 160 ký tự | conversation/service/impl/ConversationServiceImpl.java | 4
 dòng quá 160 ký tự | conversation/service/impl/DebtFollowUpResolverImpl.java | 19
 dòng quá 160 ký tự | conversation/service/impl/DebtPhraseTranslatorImpl.java | 19
 dòng quá 160 ký tự | conversation/service/impl/EverydayPhraseServiceImpl.java | 16
@@ -50,7 +49,7 @@ dòng quá 160 ký tự | conversation/service/impl/ExpenseQuestionTranslatorImp
 dòng quá 160 ký tự | conversation/service/impl/FiredReminderResolverImpl.java | 10
 dòng quá 160 ký tự | conversation/service/impl/FirstStepServiceImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/FollowUpServiceImpl.java | 9
-dòng quá 160 ký tự | conversation/service/impl/GroupConversationServiceImpl.java | 3
+dòng quá 160 ký tự | conversation/service/impl/GroupConversationServiceImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/GroupTalkServiceImpl.java | 6
 dòng quá 160 ký tự | conversation/service/impl/GroupTaskCommandServiceImpl.java | 1
 dòng quá 160 ký tự | conversation/service/impl/IncomingFileServiceImpl.java | 2
@@ -75,9 +74,9 @@ dòng quá 160 ký tự | conversation/service/impl/ReminderTimeEditServiceImpl.
 dòng quá 160 ký tự | conversation/service/impl/SettingPhraseTranslatorImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/ShownItemMemoryServiceImpl.java | 1
 dòng quá 160 ký tự | conversation/service/impl/SmallTalkServiceImpl.java | 18
+dòng quá 160 ký tự | conversation/service/impl/SpokenQuestionServiceImpl.java | 1
 dòng quá 160 ký tự | conversation/service/impl/TalkResetServiceImpl.java | 1
 dòng quá 160 ký tự | conversation/service/impl/TopicFollowUpResolverImpl.java | 19
-dòng quá 160 ký tự | conversation/service/impl/UnderstandingServiceImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/WeekdayRuleResolverImpl.java | 5
 dòng quá 160 ký tự | conversation/utils/ChatIntent.java | 2
 dòng quá 160 ký tự | conversation/utils/ClauseSplitter.java | 8
@@ -335,10 +334,8 @@ hàm quá 60 dòng | conversation/service/impl/ChatCommandServiceImpl.java | 1
 hàm quá 60 dòng | conversation/service/impl/GroupTaskCommandServiceImpl.java | 1
 hàm quá 60 dòng | personalfile/utils/DocumentTextExtractor.java | 1
 không gọi thẳng lớp Impl | channel/zalo/ZaloConfig.java | 1
-lớp cần quá 10 thành phần | conversation/service/impl/ConversationServiceImpl.java | 30
 lớp cần quá 10 thành phần | conversation/service/impl/EverydayPhraseServiceImpl.java | 13
 lớp cần quá 10 thành phần | conversation/service/impl/FirstStepServiceImpl.java | 15
-lớp cần quá 10 thành phần | conversation/service/impl/UnderstandingServiceImpl.java | 22
 lớp cần quá 10 thành phần | dashboard/service/impl/DashboardServiceImpl.java | 11
 lớp cần quá 10 thành phần | expense/rest/FinanceController.java | 11
 lớp cần quá 10 thành phần | expense/service/impl/ExpenseConversationServiceImpl.java | 15
@@ -361,6 +358,5 @@ mẫu nhận dạng phải ở constants | language/utils/SpendingText.java | 4
 mẫu nhận dạng phải ở constants | ledger/utils/MoneyIntent.java | 1
 mẫu nhận dạng phải ở constants | note/utils/NoteSearchRanker.java | 22
 mẫu nhận dạng phải ở constants | note/utils/NoteVocabulary.java | 1
-tên gói viết thẳng trong mã | conversation/service/impl/GroupFeatureReplyServiceImpl.java | 5
 tên gói viết thẳng trong mã | feature/service/impl/FeatureRouterServiceImpl.java | 2
 tên gói viết thẳng trong mã | team/service/impl/TeamServiceImpl.java | 1

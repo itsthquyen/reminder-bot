@@ -3,6 +3,11 @@ package vn.botnhacviec.conversation.constants;
 /** Từ khóa so khớp trong câu người dùng, đã bỏ dấu và viết thường. Tên có SAU_ hoặc _ ở cuối là từ kèm dấu cách. */
 public final class ConversationWords {
 
+    // Tiền tố của nút bấm
+    public static final String SPEND_BUTTON = "spend:";
+    public static final String BATCH_BUTTON = "batch:";
+    public static final String CHOICE_BUTTON = "opt:";
+
     private ConversationWords() {
     }
 

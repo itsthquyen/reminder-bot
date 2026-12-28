@@ -3,6 +3,9 @@ package vn.botnhacviec.conversation.service.impl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.user.service.UserService;
+import vn.botnhacviec.team.service.TeamService;
+import vn.botnhacviec.planner.service.PlannerTalkService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.conversation.constants.GroupConversationMessages;
@@ -15,14 +18,11 @@ public class GroupFeatureReplyServiceImpl implements GroupFeatureReplyService {
     private static final Logger log = LoggerFactory.getLogger(GroupFeatureReplyServiceImpl.class);
 
     private final GroupFeatureRouter features;
+    private final PlannerTalkService planner;
+    private final TeamService team;
+    private final UserService users;
 
-    private final vn.botnhacviec.planner.service.PlannerTalkService planner;
-    private final vn.botnhacviec.team.service.TeamService team;
-    private final vn.botnhacviec.user.service.UserService users;
-
-    public GroupFeatureReplyServiceImpl(GroupFeatureRouter features,
-            @org.springframework.context.annotation.Lazy vn.botnhacviec.planner.service.PlannerTalkService planner,
-            vn.botnhacviec.team.service.TeamService team,vn.botnhacviec.user.service.UserService users) {
+    public GroupFeatureReplyServiceImpl(GroupFeatureRouter features, PlannerTalkService planner, TeamService team, UserService users) {
         this.features = features;
         this.planner=planner;
         this.team=team;

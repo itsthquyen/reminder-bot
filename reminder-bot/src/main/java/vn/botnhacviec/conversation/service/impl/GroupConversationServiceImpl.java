@@ -1,7 +1,5 @@
 package vn.botnhacviec.conversation.service.impl;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.dto.AssignedTask;
 import vn.botnhacviec.conversation.service.GroupTalkService;
@@ -33,10 +31,7 @@ import java.util.Locale;
 
 @Service
 public class GroupConversationServiceImpl implements GroupConversationService {
-    @Autowired
-    @Lazy
-    private PlannerTalkService planner;
-
+    private final PlannerTalkService planner;
     private final UserService users;
     private final TeamService team;
     private final TelegramProperties telegram;
@@ -46,7 +41,10 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     private final GroupTaskCommandService groupTasks;
     private final GroupTalkService groupTalk;
 
-    public GroupConversationServiceImpl(UserService users, TeamService team, TelegramProperties telegram,ConversationFocusService focus,GroupFeatureReplyService features, GroupFactsService facts, GroupTaskCommandService groupTasks, GroupTalkService groupTalk) {
+    public GroupConversationServiceImpl(PlannerTalkService planner, UserService users, TeamService team, TelegramProperties telegram,
+            ConversationFocusService focus, GroupFeatureReplyService features, GroupFactsService facts, GroupTaskCommandService groupTasks,
+            GroupTalkService groupTalk) {
+        this.planner = planner;
         this.groupTalk = groupTalk;
         this.groupTasks = groupTasks;
         this.facts = facts;

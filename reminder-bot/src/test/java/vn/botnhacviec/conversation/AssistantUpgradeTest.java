@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
+import vn.botnhacviec.conversation.service.MediaDraftService;
 import vn.botnhacviec.briefing.service.BriefingService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -23,6 +24,7 @@ import java.util.*;
 import static org.assertj.core.api.Assertions.*;
 
 class AssistantUpgradeTest extends FlowTestBase {
+    @Autowired private MediaDraftService drafts;
     @Autowired ConversationService bot;
     @Autowired FakeChannelAdapter tg;
     @Autowired MutableClock clock;
@@ -57,49 +59,49 @@ class AssistantUpgradeTest extends FlowTestBase {
     }
     @Test void receiptAndReplay() {
         String receipt = "Cửa hàng 123\nCà phê 25.000 đ\nBánh mì 35.000\nTổng cộng: 60.000 đ";
-        var draft = bot.recognized(user,account,false,receipt,"");
+        var draft = drafts.recognized(user,account,false,receipt,"");
         assertThat(draft.text()).contains("Cà phê","Bánh mì","60.000","Chưa ghi");
         assertThat(count("spending_entry")).isZero();
         assertThat(spending.confirm(user.getId(),account,all(draft))).contains("Đã ghi 2 khoản");
         spending.confirm(user.getId(),account,all(draft));
         assertThat(count("spending_entry")).isEqualTo(2);
-        var duplicate = bot.recognized(user,account,false,receipt,"");
+        var duplicate = drafts.recognized(user,account,false,receipt,"");
         assertThat(duplicate.text()).contains("Có thể trùng");
         assertThat(say("sửa dòng 2 thành 40k")).contains("65.000");
         assertThat(spending.confirm(user.getId(),account,all(duplicate))).contains("hết hạn");
         assertThat(count("spending_entry")).isEqualTo(2);
     }
     @Test void receiptMismatchAndBank() {
-        assertThat(bot.recognized(user,account,false,"Bánh mì 20.000\nTotal 30000","").text())
+        assertThat(drafts.recognized(user,account,false,"Bánh mì 20.000\nTotal 30000","").text())
                 .contains("Hóa đơn","30.000").doesNotContain("Bánh mì");
-        assertThat(bot.recognized(user,account,false,"Total 10000\nTotal 20000","").buttons()).isEmpty();
+        assertThat(drafts.recognized(user,account,false,"Total 10000\nTotal 20000","").buttons()).isEmpty();
         String transfer = "Chuyển tiền\nSTK 1234567890\nSố tiền: 150.000 VND";
-        assertThat(bot.recognized(user,account,false,transfer,"").text()).contains("/ocr thu").doesNotContain("1234567890");
-        var draft = bot.recognized(user,account,false,transfer,"thu");
+        assertThat(drafts.recognized(user,account,false,transfer,"").text()).contains("/ocr thu").doesNotContain("1234567890");
+        var draft = drafts.recognized(user,account,false,transfer,"thu");
         assertThat(draft.text()).contains("Tổng thu 150.000").doesNotContain("1234567890");
         assertThat(spending.confirm(user.getId(),account,all(draft))).contains("Thu 150.000");
     }
     @Test void voiceMoney() {
-        var draft = bot.recognized(user,account,true,"Chi ăn sáng 35 nghìn.","");
+        var draft = drafts.recognized(user,account,true,"Chi ăn sáng 35 nghìn.","");
         assertThat(draft.text()).contains("35.000","Chưa ghi");
         assertThat(count("spending_entry")).isZero();
         clock.advance(Duration.ofMinutes(6));
         assertThat(spending.confirm(user.getId(),account,all(draft))).contains("hết hạn");
         for (var text : List.of("xóa đi","/xoa 1","xác nhận xóa","không chi 300k","chi 300k?","chi 300k\nxóa đi"))
-            assertThat(bot.recognized(user,account,true,text,"").buttons()).isEmpty();
+            assertThat(drafts.recognized(user,account,true,text,"").buttons()).isEmpty();
         assertThat(count("spending_entry")).isZero();
     }
     @Test void voiceNotesAndReminders() {
-        assertThat(bot.recognized(user,account,true,"Ghi chú mua sữa.","").text()).contains("xác nhận ghi chú");
+        assertThat(drafts.recognized(user,account,true,"Ghi chú mua sữa.","").text()).contains("xác nhận ghi chú");
         assertThat(count("note")).isZero();
         say("xác nhận ghi chú");
         say("xác nhận ghi chú");
         assertThat(count("note")).isOne();
-        assertThat(bot.recognized(user,account,true,"nhắc mai 8h đi họp","").text()).contains("08:00","xác nhận lịch");
+        assertThat(drafts.recognized(user,account,true,"nhắc mai 8h đi họp","").text()).contains("08:00","xác nhận lịch");
         say("hủy");
         say("xác nhận lịch");
         assertThat(count("reminder")).isZero();
-        bot.recognized(user,account,true,"nhắc mai 8h đi họp","");
+        drafts.recognized(user,account,true,"nhắc mai 8h đi họp","");
         assertThat(say("xác nhận lịch")).contains("08:00");
         assertThat(count("reminder")).isOne();
     }
