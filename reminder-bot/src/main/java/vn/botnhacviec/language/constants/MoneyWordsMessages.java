@@ -27,6 +27,9 @@ public final class MoneyWordsMessages {
     public static final String CHUC = "chục";
     public static final String CU = "củ";
 
+    /** Đơn vị ghi sau số tiền đã đổi ra số. */
+    public static final String CURRENCY = "đ";
+
     private MoneyWordsMessages() {
     }
 }

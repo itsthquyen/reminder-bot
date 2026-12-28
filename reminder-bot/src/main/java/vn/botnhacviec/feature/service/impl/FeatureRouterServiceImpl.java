@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.IntentBoundary;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.feature.constants.FeatureConstants;
 import vn.botnhacviec.feature.dto.FeatureActed;
@@ -50,8 +52,8 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
         var message = FeatureMessage.of(context, text, time.nowIn(context.user().zone()));
         if (message.text().isEmpty()) return Optional.empty();
         var talking = contexts.current(message.accountId());
-        var clarification=vn.botnhacviec.feature.constants.IntentBoundary.clarify(text,
-                talking.filter(c->c.kind()==vn.botnhacviec.feature.constants.FeatureKind.TRANSFER_QR).isPresent());
+        var clarification=IntentBoundary.clarify(text,
+                talking.filter(c->c.kind()==FeatureKind.TRANSFER_QR).isPresent());
         if(clarification!=null) return announce(message,FeatureResult.ask(clarification));
         if (talking.isPresent()) for (var handler : handlers) {
             if (handler.kind() != talking.get().kind()) continue;

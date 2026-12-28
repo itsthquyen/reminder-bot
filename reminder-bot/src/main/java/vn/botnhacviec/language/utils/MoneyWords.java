@@ -1,5 +1,6 @@
 package vn.botnhacviec.language.utils;
 
+import vn.botnhacviec.language.constants.NumberWords;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.language.constants.MoneyWordsMessages;
 import vn.botnhacviec.language.constants.MoneyWordsPatterns;
@@ -47,7 +48,7 @@ public final class MoneyWords {
             int end = last.end();
             if (next < tokens.size() && MoneyWordsPatterns.DONG.matcher(tokens.get(next).word()).matches()) { end = tokens.get(next).end(); next++; }
             if (!read.plain()) {
-                out.append(text, from, first.start()).append(read.value()).append("đ");
+                out.append(text, from, first.start()).append(read.value()).append(MoneyWordsMessages.CURRENCY);
                 from = end;
             }
             i = next;
@@ -58,13 +59,7 @@ public final class MoneyWords {
     private static String word(List<Token> t, int i) { return i < t.size() ? t.get(i).word() : ""; }
 
     private static long scale(String unit) {
-        return switch (unit) {
-            case "nghìn", "ngàn", "ngìn", "nghin", "ngan", "k" -> 1_000L;
-            case "triệu", "trieu", "tr", "củ", "chẹo" -> 1_000_000L;
-            case "tỷ", "tỉ", "tỏi" -> 1_000_000_000L;
-            case "lít", "lốp", "sọi" -> 100_000L;
-            default -> 0L;
-        };
+        return NumberWords.scale(unit);
     }
 
     private static boolean half(String word) { return word.equals(MoneyWordsMessages.RUOI) || word.equals(MoneyWordsMessages.RUOI_2) || word.equals("ruoi"); }
@@ -145,7 +140,7 @@ public final class MoneyWords {
     }
 
     private static int digit(String w) {
-        return switch (w) { case "mốt" -> 1; case "tư" -> 4; case "lăm", "nhăm" -> 5; default -> DIGITS.indexOf(w); };
+        return NumberWords.unit(w);
     }
 
     private static Read amount(List<Token> t, int i, boolean hasAmount) {

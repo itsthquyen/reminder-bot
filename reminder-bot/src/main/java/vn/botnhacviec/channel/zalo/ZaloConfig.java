@@ -8,15 +8,11 @@ import org.springframework.context.annotation.ConditionContext;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.type.AnnotatedTypeMetadata;
-import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.channel.zalo.constants.ZaloConfigMessages;
 import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
 import vn.botnhacviec.channel.zalo.job.ZaloTokenJob;
-import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
-import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
-import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 
 /** Bật Zalo khi ZALO_ENABLED=true và có ZALO_APP_ID, ZALO_APP_SECRET. */
@@ -36,12 +32,6 @@ public class ZaloConfig {
     @Bean
     public ZaloApiClient zaloApiClient(RestClient.Builder builder, ZaloProperties zalo) {
         return new ZaloApiClient(builder, zalo.apiUrl(), zalo.oauthUrl(), zalo.appId(), zalo.appSecret());
-    }
-
-    @Bean
-    public ZaloTokenService zaloTokenService(PlatformTokenRepository repo, ZaloApiClient api, TimeProvider time,
-                                      TransactionTemplate tx) {
-        return new ZaloTokenServiceImpl(repo, api, time, tx);
     }
 
     @Bean

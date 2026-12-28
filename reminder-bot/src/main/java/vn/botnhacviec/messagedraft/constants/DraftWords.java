@@ -51,6 +51,11 @@ public final class DraftWords {
         REASONS_EN.put(Pattern.compile("^(?:" + said + ")$"), english);
     }
 
+    // Giọng của tin nhắn, ghi trong kết quả
+    public static final String TONE_RESPECT = "kính trọng";
+    public static final String TONE_NOT_CORNY = "không sến";
+    public static final String TONE_KEEP_PEACE = "giữ hòa khí";
+
     private DraftWords() {
     }
 

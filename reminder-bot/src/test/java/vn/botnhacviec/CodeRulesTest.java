@@ -34,7 +34,8 @@ class CodeRulesTest {
     private static final Pattern TEXT = Pattern.compile("\"((?:[^\"\\\\\\n]|\\\\.)*)\"");
     private static final Pattern VIETNAMESE = Pattern.compile("[à-ỹđÀ-ỸĐ]");
     private static final Pattern SQL = Pattern.compile("(?is)^\\s*(?:select\\s.+\\sfrom|insert into|update \\w+ set|delete from|merge into)\\b.*");
-    private static final Pattern INLINE_REGEX = Pattern.compile("\\.(?:matches|replaceAll|replaceFirst)\\(\"[^\"]*[a-zA-Z]{2,}[^\"]*\"|Pattern\\.compile\\(\"");
+    /** Mẫu viết thẳng: có ký hiệu của biểu thức chính quy. Chữ dùng để thay vào thì không tính. */
+    private static final Pattern INLINE_REGEX = Pattern.compile("\\.(?:matches|replaceAll|replaceFirst)\\(\"(?=[^\"]*[\\\\\\[(|+*?^])[^\"]*[a-zA-Z]{2,}[^\"]*\"|Pattern\\.compile\\(\"");
     private static final Pattern TIME_NUMBER = Pattern.compile("getEpochSecond\\(\\) ?\\+ ?\\d{2,}|plusSeconds\\(\\d{2,}|\\bnow\\(\\) ?\\+ ?\\d{3,}");
     private static final Pattern HTTP_CODE = Pattern.compile("(?:new ApiException|ResponseEntity\\.status|setStatus)\\(\\d{3}");
     /** Đầu một hàm, kể cả khi danh sách tham số xuống dòng. */

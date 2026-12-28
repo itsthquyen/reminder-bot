@@ -74,6 +74,8 @@ public final class StatementMessages {
     /** Nhóm chi của “hóa đơn”. */
     public static final String LIVING = "Sinh hoạt";
 
+    public static final String ANY_BANK = " ngân hàng";
+
     private StatementMessages() {
     }
 }

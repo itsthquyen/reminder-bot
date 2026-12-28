@@ -189,10 +189,10 @@ public class DraftEditorImpl implements DraftEditor {
     private Optional<FeatureResult> tone(FeatureMessage message, Draft draft) {
         String said = message.folded();
         if (message.question()) return Optional.empty();
-        if (OLD.matcher(said).matches()) return Optional.of(show(message, draft.tone(DraftTone.RESPECT), FeatureResult.of(DraftCodes.DRAFT_SET).with(ResultFields.TONE, "kính trọng")));
+        if (OLD.matcher(said).matches()) return Optional.of(show(message, draft.tone(DraftTone.RESPECT), FeatureResult.of(DraftCodes.DRAFT_SET).with(ResultFields.TONE, DraftWords.TONE_RESPECT)));
         if (DONT_OFFEND.matcher(said).matches()) {
             boolean corny = said.contains(DraftWords.SEN);
-            return Optional.of(show(message, draft.tone(corny ? DraftTone.SHORT : DraftTone.GENTLE), FeatureResult.of(DraftCodes.DRAFT_SET).with(ResultFields.TONE, corny ? "không sến" : "giữ hòa khí")));
+            return Optional.of(show(message, draft.tone(corny ? DraftTone.SHORT : DraftTone.GENTLE), FeatureResult.of(DraftCodes.DRAFT_SET).with(ResultFields.TONE, corny ? DraftWords.TONE_NOT_CORNY : DraftWords.TONE_KEEP_PEACE)));
         }
         if (said.split(" ").length > DraftConstants.MAX_TONE_WORDS) return Optional.empty();
         Matcher tone = TONE.matcher(said);

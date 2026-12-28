@@ -81,6 +81,9 @@ public final class RentMessages {
     public static final String TODAY = "Hôm nay";
     public static final String IN_DAYS = "Còn %d ngày nữa";
 
+    public static final String WHOLE_HOUSE_NAME = "phòng trọ";
+    public static final String ELECTRICITY = "điện";
+
     private RentMessages() {
     }
 }

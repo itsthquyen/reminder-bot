@@ -1,5 +1,6 @@
 package vn.botnhacviec.language.utils;
 
+import vn.botnhacviec.language.constants.NumberWords;
 import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.language.constants.TimeWordsMessages;
 import vn.botnhacviec.language.constants.TimeWordsPatterns;
@@ -39,7 +40,7 @@ public final class TimeWords {
     }
 
     private static int unit(String word) {
-        return switch (word) { case "mốt" -> 1; case "tư" -> 4; case "lăm", "nhăm" -> 5; default -> DIGITS.indexOf(word); };
+        return NumberWords.unit(word);
     }
 
     /** Lấy phần cuối dài nhất là một số, ví dụ "mười hai bảy" → "mười hai 7". */

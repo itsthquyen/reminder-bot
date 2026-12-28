@@ -2,7 +2,10 @@ package vn.botnhacviec.channel.zalo.service.impl;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Conditional;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import vn.botnhacviec.channel.zalo.ZaloConfig;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.zalo.ZaloApiClient;
@@ -16,6 +19,8 @@ import vn.botnhacviec.common.TimeProvider;
 import java.time.Duration;
 import java.time.Instant;
 
+@Service
+@Conditional(ZaloConfig.OnZaloActive.class)
 public class ZaloTokenServiceImpl implements ZaloTokenService {
 
     /** Làm mới khi token còn dưới khoảng này. */

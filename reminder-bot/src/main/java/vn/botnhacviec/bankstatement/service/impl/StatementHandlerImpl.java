@@ -153,7 +153,7 @@ public class StatementHandlerImpl implements FeatureHandler {
         var help = FeatureResult.of(StatementCodes.STATEMENT_HELP);
         if (WHERE.matcher(said).matches()) {
             String bank = context.at(StatementConstants.WAIT_FILE_STEP) ? bank(context) : "";
-            return Optional.of(help.with(ResultFields.TOPIC, "download").with(ResultFields.BANK, bank.isEmpty() ? null : bank).say(StatementMessages.HELP_DOWNLOAD.formatted(bank.isEmpty() ? " ngân hàng" : " " + bank)));
+            return Optional.of(help.with(ResultFields.TOPIC, "download").with(ResultFields.BANK, bank.isEmpty() ? null : bank).say(StatementMessages.HELP_DOWNLOAD.formatted(bank.isEmpty() ? StatementMessages.ANY_BANK : " " + bank)));
         }
         if (PASSWORD.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "password").say(StatementMessages.HELP_PASSWORD));
         if (PRIVACY.matcher(said).matches()) return Optional.of(help.with(ResultFields.TOPIC, "privacy").say(StatementMessages.HELP_PRIVACY));

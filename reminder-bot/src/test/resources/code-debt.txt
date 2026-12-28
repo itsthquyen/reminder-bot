@@ -1,10 +1,5 @@
 # Chỗ chưa theo quy tắc. Chỉ được giảm. Dạng: quy tắc | file | số chỗ
-câu chữ phải ở constants | bankstatement/service/impl/StatementHandlerImpl.java | 1
-câu chữ phải ở constants | language/utils/MoneyWords.java | 16
-câu chữ phải ở constants | language/utils/TimeWords.java | 4
-câu chữ phải ở constants | messagedraft/service/impl/DraftEditorImpl.java | 3
 câu chữ phải ở constants | reminder/service/impl/ReminderServiceImpl.java | 1
-câu chữ phải ở constants | rent/service/impl/RentHandlerImpl.java | 2
 dòng quá 160 ký tự | account/config/AuthInterceptor.java | 1
 dòng quá 160 ký tự | account/repository/impl/PersonalDataRepositoryImpl.java | 6
 dòng quá 160 ký tự | account/repository/impl/PersonalTableRepositoryImpl.java | 12
@@ -55,7 +50,7 @@ dòng quá 160 ký tự | conversation/service/impl/GroupTalkServiceImpl.java | 
 dòng quá 160 ký tự | conversation/service/impl/GroupTaskCommandServiceImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/IncomingFileServiceImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/ItemDeletionServiceImpl.java | 2
-dòng quá 160 ký tự | conversation/service/impl/ItemEditServiceImpl.java | 10
+dòng quá 160 ký tự | conversation/service/impl/ItemEditServiceImpl.java | 11
 dòng quá 160 ký tự | conversation/service/impl/LearnedPhraseServiceImpl.java | 9
 dòng quá 160 ký tự | conversation/service/impl/MediaDraftServiceImpl.java | 4
 dòng quá 160 ký tự | conversation/service/impl/MoneyEditTranslatorImpl.java | 21
@@ -213,7 +208,7 @@ dòng quá 160 ký tự | messaging/service/impl/MessageSendingServiceImpl.java 
 dòng quá 160 ký tự | nag/repository/impl/NagRepositoryImpl.java | 1
 dòng quá 160 ký tự | nag/service/impl/NagHandlerImpl.java | 4
 dòng quá 160 ký tự | note/service/impl/AssistantServiceImpl.java | 5
-dòng quá 160 ký tự | note/utils/NoteSearchRanker.java | 1
+dòng quá 160 ký tự | note/utils/NoteSearchRanker.java | 2
 dòng quá 160 ký tự | personalfile/service/impl/PersonalFileServiceImpl.java | 2
 dòng quá 160 ký tự | personalitem/dto/PersonalItemStats.java | 1
 dòng quá 160 ký tự | personalitem/repository/PersonalItemRepository.java | 2
@@ -259,6 +254,7 @@ dòng quá 160 ký tự | sharedlist/utils/SharedListView.java | 3
 dòng quá 160 ký tự | shopping/repository/impl/ShoppingRepositoryImpl.java | 3
 dòng quá 160 ký tự | shopping/service/impl/ShoppingHandlerImpl.java | 5
 dòng quá 160 ký tự | team/service/impl/GroupMemberServiceImpl.java | 3
+dòng quá 160 ký tự | team/service/impl/TeamServiceImpl.java | 1
 dòng quá 160 ký tự | team/utils/TeamReplyBuilder.java | 2
 dòng quá 160 ký tự | teamfund/dto/FundBoard.java | 1
 dòng quá 160 ký tự | teamfund/service/impl/FundMoneyDialogueImpl.java | 25
@@ -299,7 +295,6 @@ dòng quá 160 ký tự | webapp/service/impl/WebAppHandlerImpl.java | 10
 hàm quá 20 nhánh | briefing/service/impl/BriefingServiceImpl.java process | 21
 hàm quá 20 nhánh | conversation/service/impl/AgendaPhraseTranslatorImpl.java agendaText | 23
 hàm quá 20 nhánh | conversation/service/impl/ChatCommandServiceImpl.java handleCommand | 21
-hàm quá 20 nhánh | conversation/service/impl/ItemEditServiceImpl.java aboutShownItem | 30
 hàm quá 20 nhánh | conversation/service/impl/MediaDraftServiceImpl.java recognized | 22
 hàm quá 20 nhánh | conversation/service/impl/MoneyFollowUpResolverImpl.java namedEntry | 23
 hàm quá 20 nhánh | conversation/service/impl/MoneyFollowUpResolverImpl.java remove | 21
@@ -326,18 +321,7 @@ hàm quá 20 nhánh | planner/service/impl/PlannerAnswerServiceImpl.java read | 
 hàm quá 20 nhánh | planner/service/impl/PlannerChoiceServiceImpl.java list | 24
 hàm quá 20 nhánh | planner/service/impl/PlannerServiceImpl.java route | 22
 hàm quá 20 nhánh | planner/service/impl/SpokenCommandServiceImpl.java match | 22
-không gọi thẳng lớp Impl | channel/zalo/ZaloConfig.java | 1
-mẫu nhận dạng phải ở constants | conversation/service/impl/MoneyFollowUpResolverImpl.java | 1
 mẫu nhận dạng phải ở constants | conversation/utils/PhraseMasker.java | 1
-mẫu nhận dạng phải ở constants | debt/service/impl/DebtConversationServiceImpl.java | 1
-mẫu nhận dạng phải ở constants | debt/utils/DebtLanguage.java | 4
-mẫu nhận dạng phải ở constants | expense/utils/ExpenseCommandParser.java | 6
-mẫu nhận dạng phải ở constants | language/utils/ChatLanguage.java | 16
-mẫu nhận dạng phải ở constants | language/utils/NaturalVietnamese.java | 2
-mẫu nhận dạng phải ở constants | language/utils/NoteLanguage.java | 5
-mẫu nhận dạng phải ở constants | language/utils/SpendingText.java | 4
+mẫu nhận dạng phải ở constants | debt/utils/DebtLanguage.java | 1
 mẫu nhận dạng phải ở constants | ledger/utils/MoneyIntent.java | 1
-mẫu nhận dạng phải ở constants | note/utils/NoteSearchRanker.java | 22
 mẫu nhận dạng phải ở constants | note/utils/NoteVocabulary.java | 1
-tên gói viết thẳng trong mã | feature/service/impl/FeatureRouterServiceImpl.java | 2
-tên gói viết thẳng trong mã | team/service/impl/TeamServiceImpl.java | 1

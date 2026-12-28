@@ -109,7 +109,7 @@ public class RentHandlerImpl implements FeatureHandler {
         // “Tiền phòng 3tr” trơn là một khoản chi, phải có thêm dấu hiệu đang khai phòng
         boolean declaring = m.group(3) != null || !terms.isEmpty() || A_MONTH.matcher(m.group(5)).matches() || m.group(1).startsWith(RentWords.TINH) || m.group(1).endsWith(RentWords.THUE_);
         if (!declaring) return Optional.empty();
-        String name = m.group(2).equals(WHOLE_HOUSE) ? "phòng trọ" : message.original(m, 2).toLowerCase(Locale.ROOT);
+        String name = m.group(2).equals(WHOLE_HOUSE) ? RentMessages.WHOLE_HOUSE_NAME : message.original(m, 2).toLowerCase(Locale.ROOT);
         var room = rent.save(message.userId(), name, price);
         terms.forEach(t -> rent.set(room, t, month(message)));
         open(message, RentConstants.TALK_STEP, terms.isEmpty() ? RentField.RENT.name() : terms.getLast().field().name());
@@ -135,7 +135,7 @@ public class RentHandlerImpl implements FeatureHandler {
         Integer old = rent.electricBefore(room, month(message));
         if (electric.isPresent() && old != null && electric.get().value() < old) {
             open(message, RentConstants.LOWER_STEP, Long.toString(electric.get().value()));
-            return FeatureResult.ask(RentMessages.LOWER.formatted("điện", electric.get().value(), old));
+            return FeatureResult.ask(RentMessages.LOWER.formatted(RentMessages.ELECTRICITY, electric.get().value(), old));
         }
         terms.forEach(t -> rent.set(room, t, month(message)));
         open(message, RentConstants.TALK_STEP, terms.getFirst().field().name());
