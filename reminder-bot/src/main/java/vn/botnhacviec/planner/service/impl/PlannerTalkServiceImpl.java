@@ -3,6 +3,7 @@ package vn.botnhacviec.planner.service.impl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.planner.constants.Commands;
@@ -86,29 +87,64 @@ public class PlannerTalkServiceImpl implements PlannerTalkService {
 
     @Override
     public Optional<OutgoingMessage> said(UserContext user, Workspace group, String chat, String text, boolean buttons) {
-        var place = new SpokenSession(user, group, chat);
-        String typed = group == null ? typed(text) : text.strip();
-        if(enabled && group==null && typed==null && !text.startsWith("/") && !text.contains("|")) {
-            var natural=natural(place,text.strip(),buttons);
-            if(natural.isPresent()) return natural;
-        } else if(enabled) spoken.clear(place);
-        if (typed == null && text.startsWith("/")) {
-            sessions.leave(user, group);
-            return Optional.empty();
+        return Decision.firstOf(new SaidTurn(user, group, chat, text, buttons), null,
+                this::spoken, this::menuOrForm, this::runCommand);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class SaidTurn {
+        private final UserContext user;
+        private final Workspace group;
+        private final String chat;
+        private final String text;
+        private final boolean buttons;
+        private SpokenSession place;
+        private String typed;
+
+        private SaidTurn(UserContext user, Workspace group, String chat, String text, boolean buttons) {
+            this.user = user;
+            this.group = group;
+            this.chat = chat;
+            this.text = text;
+            this.buttons = buttons;
         }
-        if (typed != null && typed.isEmpty()) {
-            sessions.leave(user, group);
-            return Optional.of(PlannerScreens.menu(group != null));
+    }
+
+    /** Nói tự nhiên với /plan, không gõ lệnh. */
+    private Decision<Optional<OutgoingMessage>> spoken(SaidTurn turn) {
+        turn.place = new SpokenSession(turn.user, turn.group, turn.chat);
+        turn.typed = turn.group == null ? typed(turn.text) : turn.text.strip();
+        if(enabled && turn.group==null && turn.typed==null && !turn.text.startsWith("/") && !turn.text.contains("|")) {
+            var natural=natural(turn.place,turn.text.strip(),turn.buttons);
+            if(natural.isPresent()) return Decision.of(natural);
+        } else if(enabled) spoken.clear(turn.place);
+        return Decision.next();
+    }
+
+    /** Mở menu, hoặc trả lời câu hỏi từng bước. */
+    private Decision<Optional<OutgoingMessage>> menuOrForm(SaidTurn turn) {
+        if (turn.typed == null && turn.text.startsWith("/")) {
+            sessions.leave(turn.user, turn.group);
+            return Decision.of(Optional.empty());
         }
-        var form = sessions.form(place);
+        if (turn.typed != null && turn.typed.isEmpty()) {
+            sessions.leave(turn.user, turn.group);
+            return Decision.of(Optional.of(PlannerScreens.menu(turn.group != null)));
+        }
+        var form = sessions.form(turn.place);
         if (form.isPresent()) {
             // Không có nút thì một chữ số là chọn nút, để bên ngoài đổi thành lượt bấm
-            if (typed == null && !buttons && ONE_DIGIT.matcher(text.strip()).matches()) return Optional.empty();
-            if (typed == null || group != null && answersForm(typed)) return Optional.of(answered(place, form.get(), typed == null ? text.strip() : typed));
-            sessions.leave(user, group);
+            if (turn.typed == null && !turn.buttons && ONE_DIGIT.matcher(turn.text.strip()).matches()) return Decision.of(Optional.empty());
+            if (turn.typed == null || turn.group != null && answersForm(turn.typed)) return Decision.of(Optional.of(answered(turn.place, form.get(), turn.typed == null ? turn.text.strip() : turn.typed)));
+            sessions.leave(turn.user, turn.group);
         }
-        var outcome = planner.run(user, group, chat, typed == null ? text.strip() : group == null ? LENH + typed : typed);
-        return Optional.ofNullable(outcome).map(o -> PlannerScreens.outcome(o, null, 0));
+        return Decision.next();
+    }
+
+    /** Chạy lệnh gõ tay. */
+    private Decision<Optional<OutgoingMessage>> runCommand(SaidTurn turn) {
+        var outcome = planner.run(turn.user, turn.group, turn.chat, turn.typed == null ? turn.text.strip() : turn.group == null ? LENH + turn.typed : turn.typed);
+        return Decision.of(Optional.ofNullable(outcome).map(o -> PlannerScreens.outcome(o, null, 0)));
     }
 
     @Override

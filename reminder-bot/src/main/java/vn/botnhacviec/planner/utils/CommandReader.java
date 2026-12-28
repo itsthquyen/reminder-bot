@@ -1,9 +1,11 @@
 package vn.botnhacviec.planner.utils;
 
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.planner.constants.PlannerFeature;
 import vn.botnhacviec.planner.constants.PlannerWords;
 
+import java.util.regex.Matcher;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -59,37 +61,69 @@ public final class CommandReader {
 
     /** Lệnh /plan ứng với một câu nói quen thuộc. Null nếu không nhận ra. */
     public static String natural(String text) {
-        String normalized=fold(text);
-        if(text.contains(SEPARATOR) || text.contains("\n")) return null;
-        if(CHANGE.matcher(normalized).matches() || DURATION.matcher(normalized).matches()
-                || BUFFER.matcher(normalized).matches() || normalized.equals(DROP)) return ADJUST+normalized;
-        if(LEFTOVER.matcher(normalized).matches()) return String.valueOf(PlannerFeature.OVERDUE);
-        var m=PURCHASE.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.IF_BUY)+m.group(1)+(m.group(2).equals("k")?"k":"tr")+SEPARATOR+WITHIN_WEEK;
-        m=STOCK.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.STOCK)+m.group(2)+SEPARATOR+m.group(1)+SEPARATOR+m.group(3).replace(" ","");
-        m=MINIMUM.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.MINIMUM_STOCK)+m.group(2)+SEPARATOR+m.group(1).replace(" ","");
-        m=METER.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.METER)+m.group(1)+SEPARATOR+m.group(2)+SEPARATOR+m.group(3);
-        m=SESSIONS.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.SPLIT_SESSIONS)+m.group(2)+SEPARATOR+Math.multiplyExact(Integer.parseInt(m.group(1)),TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+m.group(3)+SEPARATOR+WITHIN_WEEK;
-        m=UNLINK.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.DEVICE)+PlannerWords.NGAT+SEPARATOR+m.group(1);
-        m=LOCK_MONTH.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.CLOSE_MONTH)+m.group(2)+"-"+"%02d".formatted(Integer.parseInt(m.group(1)));
-        m=HOME_PRICE.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.COMPARE_PRICES)+PlannerWords.GOI+SEPARATOR+m.group(1)+":"+m.group(2)+","+m.group(3)+":"+m.group(4);
-        m=APPOINTMENT.matcher(normalized);
-        if(m.matches() && !normalized.contains("?") && !normalized.contains(" neu ")) {
-            long count="mot".equals(m.group(5))?1:Integer.parseInt(m.group(5));
-            return command(PlannerFeature.APPOINTMENT)+m.group(1)+" "+m.group(2)+":"+Objects.requireNonNullElse(m.group(3),"00")
-                    +SEPARATOR+count*("phut".equals(m.group(6))?1:TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+text.substring(m.start(4),m.end(4));
+        return Decision.firstOf(new NaturalCommand(text), null,
+                CommandReader::askLater, CommandReader::homeAndMoney, CommandReader::plansAndMonths, CommandReader::appointments);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class NaturalCommand {
+        private final String text;
+        private String normalized;
+        private Matcher m;
+
+        private NaturalCommand(String text) {
+            this.text = text;
         }
-        m=FREE.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.FREE_TIME)+m.group(1)+SEPARATOR+m.group(2);
-        m=SPARE.matcher(normalized);
-        if(m.matches()) return command(PlannerFeature.SPARE_TIME)+m.group(1);
-        return null;
+    }
+
+    /** Câu có lệnh, dời giờ: để bộ khác đọc. */
+    private static Decision<String> askLater(NaturalCommand turn) {
+        turn.normalized=fold(turn.text);
+        if(turn.text.contains(SEPARATOR) || turn.text.contains("\n")) return Decision.of(null);
+        if(CHANGE.matcher(turn.normalized).matches() || DURATION.matcher(turn.normalized).matches()
+                || BUFFER.matcher(turn.normalized).matches() || turn.normalized.equals(DROP)) return Decision.of(ADJUST+turn.normalized);
+        if(LEFTOVER.matcher(turn.normalized).matches()) return Decision.of(String.valueOf(PlannerFeature.OVERDUE));
+        return Decision.next();
+    }
+
+    /** Mua sắm, kho đồ, đồng hồ điện nước. */
+    private static Decision<String> homeAndMoney(NaturalCommand turn) {
+        turn.m=PURCHASE.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.IF_BUY)+turn.m.group(1)+(turn.m.group(2).equals("k")?"k":"tr")+SEPARATOR+WITHIN_WEEK);
+        turn.m=STOCK.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.STOCK)+turn.m.group(2)+SEPARATOR+turn.m.group(1)+SEPARATOR+turn.m.group(3).replace(" ",""));
+        turn.m=MINIMUM.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.MINIMUM_STOCK)+turn.m.group(2)+SEPARATOR+turn.m.group(1).replace(" ",""));
+        turn.m=METER.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.METER)+turn.m.group(1)+SEPARATOR+turn.m.group(2)+SEPARATOR+turn.m.group(3));
+        return Decision.next();
+    }
+
+    /** Chia buổi, khóa tháng, so giá. */
+    private static Decision<String> plansAndMonths(NaturalCommand turn) {
+        turn.m=SESSIONS.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.SPLIT_SESSIONS)+turn.m.group(2)+SEPARATOR+Math.multiplyExact(Integer.parseInt(turn.m.group(1)),TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+turn.m.group(3)+SEPARATOR+WITHIN_WEEK);
+        turn.m=UNLINK.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.DEVICE)+PlannerWords.NGAT+SEPARATOR+turn.m.group(1));
+        turn.m=LOCK_MONTH.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.CLOSE_MONTH)+turn.m.group(2)+"-"+"%02d".formatted(Integer.parseInt(turn.m.group(1))));
+        turn.m=HOME_PRICE.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.COMPARE_PRICES)+PlannerWords.GOI+SEPARATOR+turn.m.group(1)+":"+turn.m.group(2)+","+turn.m.group(3)+":"+turn.m.group(4));
+        return Decision.next();
+    }
+
+    /** Hẹn, giờ rảnh. */
+    private static Decision<String> appointments(NaturalCommand turn) {
+        turn.m=APPOINTMENT.matcher(turn.normalized);
+        if(turn.m.matches() && !turn.normalized.contains("?") && !turn.normalized.contains(" neu ")) {
+            long count="mot".equals(turn.m.group(5))?1:Integer.parseInt(turn.m.group(5));
+            return Decision.of(command(PlannerFeature.APPOINTMENT)+turn.m.group(1)+" "+turn.m.group(2)+":"+Objects.requireNonNullElse(turn.m.group(3),"00")
+                    +SEPARATOR+count*("phut".equals(turn.m.group(6))?1:TimeUnits.MINUTES_PER_HOUR)+SEPARATOR+turn.text.substring(turn.m.start(4),turn.m.end(4)));
+        }
+        turn.m=FREE.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.FREE_TIME)+turn.m.group(1)+SEPARATOR+turn.m.group(2));
+        turn.m=SPARE.matcher(turn.normalized);
+        if(turn.m.matches()) return Decision.of(command(PlannerFeature.SPARE_TIME)+turn.m.group(1));
+        return Decision.of(null);
     }
 }

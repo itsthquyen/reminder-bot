@@ -2,6 +2,7 @@ package vn.botnhacviec.channel.telegram;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage.Mention;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -38,44 +39,73 @@ public class TelegramUpdateHandler {
     }
 
     public static Optional<IncomingMessage> toIncoming(Update u) {
-        if (u.myChatMember() != null) {
-            return botMembership(u.myChatMember());
+        return Decision.firstOf(new UpdateReading(u), null,
+                TelegramUpdateHandler::buttonOrMembership, TelegramUpdateHandler::readMessage, TelegramUpdateHandler::attachment);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class UpdateReading {
+        private final Update u;
+        private Message m;
+        private boolean photo;
+        private boolean imageFile;
+        private IncomingMessage in;
+
+        private UpdateReading(Update u) {
+            this.u = u;
         }
-        if (u.callbackQuery() != null) {
-            CallbackQuery cq = u.callbackQuery();
+    }
+
+    /** Bấm nút, hoặc bot được thêm vào, bị xóa khỏi nhóm. */
+    private static Decision<Optional<IncomingMessage>> buttonOrMembership(UpdateReading reading) {
+        if (reading.u.myChatMember() != null) {
+            return Decision.of(botMembership(reading.u.myChatMember()));
+        }
+        if (reading.u.callbackQuery() != null) {
+            CallbackQuery cq = reading.u.callbackQuery();
             if (cq.from() == null) {
-                return Optional.empty();
+                return Decision.of(Optional.empty());
             }
             Message m = cq.message();
             String chatId = m != null && m.chat() != null ? String.valueOf(m.chat().id()) : String.valueOf(cq.from().id());
             boolean priv = m == null || m.chat() == null || m.chat().isPrivate();
-            return Optional.of(new IncomingMessage(Channel.TELEGRAM, String.valueOf(cq.from().id()), chatId, priv,
+            return Decision.of(Optional.of(new IncomingMessage(Channel.TELEGRAM, String.valueOf(cq.from().id()), chatId, priv,
                     cq.from().displayName(), cq.from().username(), m == null || m.chat() == null ? null : m.chat().title(),
                     null, List.of(), cq.id(), cq.data() == null ? "" : cq.data(),
                     m == null ? null : String.valueOf(m.messageId()), m == null ? null : m.text(),
-                    IncomingMessage.Event.CALLBACK));
+                    IncomingMessage.Event.CALLBACK)));
         }
-        Message m = u.message();
-        if (m == null || m.from() == null || m.chat() == null || m.from().isBot()) {
-            return Optional.empty();
+        reading.m = reading.u.message();
+        if (reading.m == null || reading.m.from() == null || reading.m.chat() == null || reading.m.from().isBot()) {
+            return Decision.of(Optional.empty());
         }
-        boolean photo = m.photo() != null && !m.photo().isEmpty();
-        boolean imageFile = m.document() != null && m.document().isImage();
-        String text = photo || imageFile ? (m.caption() == null ? "" : m.caption()) : (m.text() == null ? "" : m.text());
-        IncomingMessage in = new IncomingMessage(Channel.TELEGRAM, String.valueOf(m.from().id()),
-                String.valueOf(m.chat().id()), m.chat().isPrivate(), m.from().displayName(), m.from().username(),
-                m.chat().title(), text, photo ? List.of() : mentions(m, text), null, null, String.valueOf(u.updateId()), null,
-                IncomingMessage.Event.MESSAGE).referring(m.messageId(),m.replyTo()==null?null:m.replyTo().messageId());
+        return Decision.next();
+    }
+
+    /** Tin chữ hoặc chú thích ảnh. */
+    private static Decision<Optional<IncomingMessage>> readMessage(UpdateReading reading) {
+        reading.photo = reading.m.photo() != null && !reading.m.photo().isEmpty();
+        reading.imageFile = reading.m.document() != null && reading.m.document().isImage();
+        String text = reading.photo || reading.imageFile ? (reading.m.caption() == null ? "" : reading.m.caption()) : (reading.m.text() == null ? "" : reading.m.text());
+        reading.in = new IncomingMessage(Channel.TELEGRAM, String.valueOf(reading.m.from().id()),
+                String.valueOf(reading.m.chat().id()), reading.m.chat().isPrivate(), reading.m.from().displayName(), reading.m.from().username(),
+                reading.m.chat().title(), text, reading.photo ? List.of() : mentions(reading.m, text), null, null, String.valueOf(reading.u.updateId()), null,
+                IncomingMessage.Event.MESSAGE).referring(reading.m.messageId(),reading.m.replyTo()==null?null:reading.m.replyTo().messageId());
+        return Decision.next();
+    }
+
+    /** Giọng nói, tài liệu, ảnh. */
+    private static Decision<Optional<IncomingMessage>> attachment(UpdateReading reading) {
         // Ảnh: lấy kích cỡ lớn nhất (phần tử cuối)
-        if(m.chat().isPrivate() && m.voice()!=null && m.voice().fileId()!=null)
-            return Optional.of(in.withPhoto("voice:"+m.voice().fileId()));
-        if(m.chat().isPrivate() && !imageFile && m.document()!=null && m.document().fileId()!=null &&
-                m.document().fileName()!=null && TelegramUpdateHandlerPatterns.PDF_DOCX_XLSX_TXT.matcher(m.document().fileName()).matches()) {
-            String filename=java.util.Base64.getUrlEncoder().encodeToString(m.document().fileName().getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            return Optional.of(in.withPhoto("file:"+filename+":"+m.document().fileId()));
+        if(reading.m.chat().isPrivate() && reading.m.voice()!=null && reading.m.voice().fileId()!=null)
+            return Decision.of(Optional.of(reading.in.withPhoto("voice:"+reading.m.voice().fileId())));
+        if(reading.m.chat().isPrivate() && !reading.imageFile && reading.m.document()!=null && reading.m.document().fileId()!=null &&
+                reading.m.document().fileName()!=null && TelegramUpdateHandlerPatterns.PDF_DOCX_XLSX_TXT.matcher(reading.m.document().fileName()).matches()) {
+            String filename=java.util.Base64.getUrlEncoder().encodeToString(reading.m.document().fileName().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return Decision.of(Optional.of(reading.in.withPhoto("file:"+filename+":"+reading.m.document().fileId())));
         }
-        if (photo) return Optional.of(in.withPhoto(m.photo().getLast().fileId()));
-        return Optional.of(imageFile ? in.withPhoto(TelegramApiClientPatterns.DOCUMENT + m.document().fileId()) : in);
+        if (reading.photo) return Decision.of(Optional.of(reading.in.withPhoto(reading.m.photo().getLast().fileId())));
+        return Decision.of(Optional.of(reading.imageFile ? reading.in.withPhoto(TelegramApiClientPatterns.DOCUMENT + reading.m.document().fileId()) : reading.in));
     }
 
     /** Bot được thêm vào / bị xóa khỏi nhóm. */

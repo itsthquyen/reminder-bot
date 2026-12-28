@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.constants.ContextTalkConstants;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.TopicKind;
@@ -25,6 +26,7 @@ import vn.botnhacviec.phraseguess.constants.PhraseGuessPatterns;
 import vn.botnhacviec.phraseguess.dto.ContextGuess;
 import vn.botnhacviec.phraseguess.service.ContextGuesserService;
 
+import java.util.regex.Matcher;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -107,37 +109,68 @@ public class ContextTalkServiceImpl implements ContextTalkService {
 
     /** Vài câu nói tiếp mà phần lõi hay đọc nhầm thành việc khác. Câu gọn nào cũng được hỏi lại hoặc hoàn tác được. */
     private Optional<String> direct(long account, String text) {
-        String said = ChatLanguage.fold(text), last = memory.recent(account).last();
-        var named = NAMED_FIX.matcher(said);
-        if (named.matches() && said.length() == text.length() && memory.recent(account).entry() != null) {
+        return Decision.firstOf(new DirectTalk(account, text), null,
+                this::namedThing, this::reminderOrDebt, this::recentEntry);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class DirectTalk {
+        private final long account;
+        private final String text;
+        private String said;
+        private String last;
+        private Matcher recalled;
+
+        private DirectTalk(long account, String text) {
+            this.account = account;
+            this.text = text;
+        }
+    }
+
+    /** Gọi đúng tên khoản, mã QR, chỗ để đồ. */
+    private Decision<Optional<String>> namedThing(DirectTalk turn) {
+        turn.said = ChatLanguage.fold(turn.text);
+        turn.last = memory.recent(turn.account).last();
+        var named = NAMED_FIX.matcher(turn.said);
+        if (named.matches() && turn.said.length() == turn.text.length() && memory.recent(turn.account).entry() != null) {
             int name = named.group(1) == null ? 3 : 1;
-            return Optional.of(NAMED_IS.formatted(text.substring(named.start(name), named.end(name)), named.group(name + 1)));
+            return Decision.of(Optional.of(NAMED_IS.formatted(turn.text.substring(named.start(name), named.end(name)), named.group(name + 1))));
         }
-        var back = BACK_TO.matcher(said);
-        if (back.matches() && said.length() == text.length() && memory.recent(account).entry() != null) return Optional.of(NAMED_IS.formatted(text.substring(back.start(1), back.end(1)), back.group(2)));
-        var qr = QR_AMOUNT.matcher(said);
-        if (qr.matches() && features.current(account).filter(f -> f.kind() == FeatureKind.TRANSFER_QR).isPresent()) return Optional.of(QR_IS.formatted(qr.group(1)));
-        if (features.current(account).filter(f -> f.kind() == FeatureKind.KEEPING_PLACE).isPresent()) {
-            var place = NOT_THERE.matcher(text.strip());
-            return place.matches() ? Optional.of(PLACED.formatted(place.group(1))) : Optional.empty();
+        var back = BACK_TO.matcher(turn.said);
+        if (back.matches() && turn.said.length() == turn.text.length() && memory.recent(turn.account).entry() != null) return Decision.of(Optional.of(NAMED_IS.formatted(turn.text.substring(back.start(1), back.end(1)), back.group(2))));
+        var qr = QR_AMOUNT.matcher(turn.said);
+        if (qr.matches() && features.current(turn.account).filter(f -> f.kind() == FeatureKind.TRANSFER_QR).isPresent()) return Decision.of(Optional.of(QR_IS.formatted(qr.group(1))));
+        if (features.current(turn.account).filter(f -> f.kind() == FeatureKind.KEEPING_PLACE).isPresent()) {
+            var place = NOT_THERE.matcher(turn.text.strip());
+            return Decision.of(place.matches() ? Optional.of(PLACED.formatted(place.group(1))) : Optional.empty());
         }
-        var dropped = NAMED_DROP.matcher(said);
-        if (dropped.matches() && said.length() == text.length() && memory.recent(account).entry() != null) return Optional.of(NAMED_OFF.formatted(text.substring(dropped.start(1), dropped.end(1))));
-        if (RecentKind.REMINDER.equals(last)) return aboutReminder(said, text.strip());
-        var recalled = RECALLED.matcher(said);
-        if (RecentKind.DEBT.equals(last)) return recalled.matches() ? Optional.of(DEBT_IS.formatted(recalled.group(1))) : SETTLED.matcher(said).matches() ? Optional.of(DEBT_DONE) : Optional.empty();
-        if (!RecentKind.EXPENSE.equals(last)) return Optional.empty();
-        if (recalled.matches()) return Optional.of(AMOUNT_IS.formatted(recalled.group(1)));
-        var added = ADDED_ON.matcher(said);
-        if (added.matches()) return Optional.of(ADD_IS.formatted(added.group(1) == null ? added.group(2) : added.group(1)));
-        if (WAS_YESTERDAY.matcher(said).matches() || YESTERDAY.matcher(said).matches()) return Optional.of(DAY_BEFORE);
-        if (NOT_PAID.matcher(said).matches()) return Optional.of(DROP_ENTRY);
-        var total = ALL_IN.matcher(said);
-        if (total.matches()) return Optional.of(AMOUNT_IS.formatted(total.group(1)));
-        var received = RECEIVED.matcher(said);
-        if (received.matches() && RECEIVED_LESS.matcher(said).matches()) return Optional.of(AMOUNT_IS.formatted(received.group(1)));
-        var renamed = SAME_PRICE.matcher(text.strip());
-        return renamed.matches() ? Optional.of(NAME_IS.formatted(renamed.group(1))) : Optional.empty();
+        var dropped = NAMED_DROP.matcher(turn.said);
+        if (dropped.matches() && turn.said.length() == turn.text.length() && memory.recent(turn.account).entry() != null) return Decision.of(Optional.of(NAMED_OFF.formatted(turn.text.substring(dropped.start(1), dropped.end(1)))));
+        return Decision.next();
+    }
+
+    /** Đang nói về lịch hoặc khoản nợ. */
+    private Decision<Optional<String>> reminderOrDebt(DirectTalk turn) {
+        if (RecentKind.REMINDER.equals(turn.last)) return Decision.of(aboutReminder(turn.said, turn.text.strip()));
+        turn.recalled = RECALLED.matcher(turn.said);
+        if (RecentKind.DEBT.equals(turn.last)) return Decision.of(turn.recalled.matches() ? Optional.of(DEBT_IS.formatted(turn.recalled.group(1))) : SETTLED.matcher(turn.said).matches() ? Optional.of(DEBT_DONE) : Optional.empty());
+        return Decision.next();
+    }
+
+    /** Đang nói về khoản vừa ghi. */
+    private Decision<Optional<String>> recentEntry(DirectTalk turn) {
+        if (!RecentKind.EXPENSE.equals(turn.last)) return Decision.of(Optional.empty());
+        if (turn.recalled.matches()) return Decision.of(Optional.of(AMOUNT_IS.formatted(turn.recalled.group(1))));
+        var added = ADDED_ON.matcher(turn.said);
+        if (added.matches()) return Decision.of(Optional.of(ADD_IS.formatted(added.group(1) == null ? added.group(2) : added.group(1))));
+        if (WAS_YESTERDAY.matcher(turn.said).matches() || YESTERDAY.matcher(turn.said).matches()) return Decision.of(Optional.of(DAY_BEFORE));
+        if (NOT_PAID.matcher(turn.said).matches()) return Decision.of(Optional.of(DROP_ENTRY));
+        var total = ALL_IN.matcher(turn.said);
+        if (total.matches()) return Decision.of(Optional.of(AMOUNT_IS.formatted(total.group(1))));
+        var received = RECEIVED.matcher(turn.said);
+        if (received.matches() && RECEIVED_LESS.matcher(turn.said).matches()) return Decision.of(Optional.of(AMOUNT_IS.formatted(received.group(1))));
+        var renamed = SAME_PRICE.matcher(turn.text.strip());
+        return Decision.of(renamed.matches() ? Optional.of(NAME_IS.formatted(renamed.group(1))) : Optional.empty());
     }
 
     private static Optional<String> aboutReminder(String said, String text) {

@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
@@ -172,29 +173,62 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
     }
 
     private OutgoingMessage teach(AppUser user, Long account, String phrase, String meaning) {
-        String key = ChatLanguage.fold(phrase);
-        String value = ChatLanguage.fold(meaning);
-        if (phrase.length() < 2 || phrase.length() > ConversationLimits.MAX_PHRASE || meaning.isBlank() || meaning.length() > ConversationLimits.MAX_MEANING
-                || reserved(key) || reserved(value) || key.equals(value) || ChatInputParser.notePrefix(phrase).isPresent()
-                || key.matches("\\d+")) {
-            return OutgoingMessage.of(PhraseTeachingMessages.CHON_CAU_RIENG_DAI_2);
+        return Decision.firstOf(new Lecture(user, account, phrase, meaning), null,
+                this::checkLength, this::checkTemplate, this::askToSave);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class Lecture {
+        private final AppUser user;
+        private final Long account;
+        private final String phrase;
+        private final String meaning;
+        private String key;
+        private boolean template;
+
+        private Lecture(AppUser user, Long account, String phrase, String meaning) {
+            this.user = user;
+            this.account = account;
+            this.phrase = phrase;
+            this.meaning = meaning;
         }
-        if (ChatLanguage.password(phrase) || ChatLanguage.password(meaning)) {
-            return OutgoingMessage.of(PhraseTeachingMessages.MINH_KHONG_HOC_MAU_CHUA);
+    }
+
+    /** Mẫu và nghĩa có độ dài hợp lệ, không phải lệnh. */
+    private Decision<OutgoingMessage> checkLength(Lecture turn) {
+        turn.key = ChatLanguage.fold(turn.phrase);
+        String value = ChatLanguage.fold(turn.meaning);
+        if (turn.phrase.length() < 2 || turn.phrase.length() > ConversationLimits.MAX_PHRASE || turn.meaning.isBlank() || turn.meaning.length() > ConversationLimits.MAX_MEANING
+                || reserved(turn.key) || reserved(value) || turn.key.equals(value) || ChatInputParser.notePrefix(turn.phrase).isPresent()
+                || turn.key.matches("\\d+")) {
+            return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.CHON_CAU_RIENG_DAI_2));
         }
-        boolean template = phrase.endsWith(" {x}");
-        if (template != meaning.contains("{x}") || phrase.contains("{") && !PhraseTeachingPatterns.TEACH_PATTERN.matcher(phrase).matches()
-                || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(phrase.replace("{x}", "")).matches() || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(meaning.replace("{x}", "")).matches()
-                || meaning.indexOf("{x}") != meaning.lastIndexOf("{x}") || meaning.startsWith("{x}")) {
-            return OutgoingMessage.of(PhraseTeachingMessages.DAT_CUOI_CAU_MAU_VA);
+        return Decision.next();
+    }
+
+    /** Không dạy mật khẩu; {x} phải có ở cả hai vế. */
+    private Decision<OutgoingMessage> checkTemplate(Lecture turn) {
+        if (ChatLanguage.password(turn.phrase) || ChatLanguage.password(turn.meaning)) {
+            return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.MINH_KHONG_HOC_MAU_CHUA));
         }
-        var known = lessons(user.getId());
-        var old = known.stream().filter(l -> ChatLanguage.fold(l.phrase()).equals(key)).findFirst();
-        if (known.size() >= ConversationLimits.MAX_PHRASES && old.isEmpty()) return OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM);
-        String description = describe(user, meaning);
-        if (description.startsWith(PhraseTeachingMessages.CHUA) && !template) return OutgoingMessage.of(description);
-        String question = PhraseTeachingMessages.CHI_LUU_MAU_CHUA_THUC.formatted((old.isPresent() ? PhraseTeachingMessages.THAY_NGHIA_CU_CUA : PhraseTeachingMessages.HOC_CACH_HIEU), phrase, meaning, (template ? PhraseTeachingMessages.PHAN_SE_DUOC_THAY_BANG : description));
-        return prompt(user.getId(), account, phrase, meaning, old.map(Lesson::id).orElse(0L), question);
+        turn.template = turn.phrase.endsWith(" {x}");
+        if (turn.template != turn.meaning.contains("{x}") || turn.phrase.contains("{") && !PhraseTeachingPatterns.TEACH_PATTERN.matcher(turn.phrase).matches()
+                || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.phrase.replace("{x}", "")).matches() || PhraseTeachingPatterns.TEACH_PATTERN_2.matcher(turn.meaning.replace("{x}", "")).matches()
+                || turn.meaning.indexOf("{x}") != turn.meaning.lastIndexOf("{x}") || turn.meaning.startsWith("{x}")) {
+            return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.DAT_CUOI_CAU_MAU_VA));
+        }
+        return Decision.next();
+    }
+
+    /** Hiện nghĩa bot hiểu được rồi hỏi có lưu không. */
+    private Decision<OutgoingMessage> askToSave(Lecture turn) {
+        var known = lessons(turn.user.getId());
+        var old = known.stream().filter(l -> ChatLanguage.fold(l.phrase()).equals(turn.key)).findFirst();
+        if (known.size() >= ConversationLimits.MAX_PHRASES && old.isEmpty()) return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM));
+        String description = describe(turn.user, turn.meaning);
+        if (description.startsWith(PhraseTeachingMessages.CHUA) && !turn.template) return Decision.of(OutgoingMessage.of(description));
+        String question = PhraseTeachingMessages.CHI_LUU_MAU_CHUA_THUC.formatted((old.isPresent() ? PhraseTeachingMessages.THAY_NGHIA_CU_CUA : PhraseTeachingMessages.HOC_CACH_HIEU), turn.phrase, turn.meaning, (turn.template ? PhraseTeachingMessages.PHAN_SE_DUOC_THAY_BANG : description));
+        return Decision.of(prompt(turn.user.getId(), turn.account, turn.phrase, turn.meaning, old.map(Lesson::id).orElse(0L), question));
     }
 
     private OutgoingMessage list(Long uid, int page) {
