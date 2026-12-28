@@ -1,4 +1,4 @@
-package vn.botnhacviec.account.constants;
+package vn.botnhacviec.guard.constants;
 
 public final class AccountGuardConstants {
 

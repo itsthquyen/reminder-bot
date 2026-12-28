@@ -2,7 +2,6 @@ package vn.botnhacviec.calendarfeed.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.calendarfeed.constants.CalendarFeedConstants;
 import vn.botnhacviec.calendarfeed.constants.CalendarFeedMessages;
 import vn.botnhacviec.calendarfeed.domain.CalendarFeed;
@@ -11,6 +10,7 @@ import vn.botnhacviec.calendarfeed.service.CalendarFeedService;
 import vn.botnhacviec.calendarfeed.utils.IcsWriter;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.common.utils.SessionTokens;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.reminder.domain.Reminder;

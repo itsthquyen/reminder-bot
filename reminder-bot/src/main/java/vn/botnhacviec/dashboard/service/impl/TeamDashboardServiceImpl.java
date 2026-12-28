@@ -2,11 +2,12 @@ package vn.botnhacviec.dashboard.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.domain.ChannelAccount;
+import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.dashboard.constants.DashboardMessages;
 import vn.botnhacviec.dashboard.dto.GroupDetailDto;
 import vn.botnhacviec.dashboard.dto.GroupMemberDto;
@@ -19,11 +20,10 @@ import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.dto.TaskAssignment;
 import vn.botnhacviec.team.dto.TeamProgress;
 import vn.botnhacviec.team.service.TeamNotificationService;
-import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.service.TeamService.ChangeOutcome;
+import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
 import vn.botnhacviec.user.domain.AppUser;
-import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.domain.WorkspaceMember;
 import vn.botnhacviec.user.repository.WorkspaceMemberRepository;
@@ -46,17 +46,17 @@ public class TeamDashboardServiceImpl implements TeamDashboardService {
     private final WorkspaceMemberRepository members;
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
-    private final AppProperties props;
+    private final TelegramProperties telegram;
 
     public TeamDashboardServiceImpl(UserService users, TeamService team, TeamNotificationService notifier, WorkspaceMemberRepository members,
-            VietnameseTimeParser parser, TimeProvider time, AppProperties props) {
+            VietnameseTimeParser parser, TimeProvider time, TelegramProperties telegram) {
         this.users = users;
         this.team = team;
         this.notifier = notifier;
         this.members = members;
         this.parser = parser;
         this.time = time;
-        this.props = props;
+        this.telegram = telegram;
     }
 
     @Override
@@ -112,7 +112,7 @@ public class TeamDashboardServiceImpl implements TeamDashboardService {
         TaskAssignment a = team.assign(ws, actor, assignee, title, deadline);
         boolean canDm = users.accountsOf(target).stream().anyMatch(ChannelAccount::isDmOpen);
         notifier.sendToGroup(groupId, TeamReplyBuilder.assigned(a.task(), team.nameOf(target), canDm, a.reminders(),
-                props.telegram().username(), zone, today(actor)));
+                telegram.username(), zone, today(actor)));
         return task(a.task(), ws, actor.zone(), today(actor), time.now());
     }
 

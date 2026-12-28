@@ -1,7 +1,7 @@
 package vn.botnhacviec.planner.repository;
 
-import vn.botnhacviec.planner.domain.Board;
 import vn.botnhacviec.planner.domain.Board.Draft;
+import vn.botnhacviec.planner.domain.Board;
 import vn.botnhacviec.planner.domain.PlannerSnapshot;
 
 import java.time.Instant;

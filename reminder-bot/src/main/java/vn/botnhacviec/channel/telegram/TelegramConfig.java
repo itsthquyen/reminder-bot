@@ -11,11 +11,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.channel.IncomingMessageHandler;
 import vn.botnhacviec.channel.telegram.constants.TelegramConfigMessages;
 import vn.botnhacviec.channel.telegram.constants.TelegramConfigPatterns;
 import vn.botnhacviec.channel.telegram.constants.TelegramWebhookApiPatterns;
 import vn.botnhacviec.config.AppProperties;
-import vn.botnhacviec.conversation.service.ConversationService;
 
 import java.util.List;
 import java.util.Map;
@@ -57,12 +57,13 @@ public class TelegramConfig {
             Map.of("command", "help", "description", TelegramConfigMessages.HUONG_DAN_CACH_NHAN));
 
     private final AppProperties props;
+    private final TelegramProperties telegram;
 
-    public TelegramConfig(AppProperties props) {
+    public TelegramConfig(AppProperties props, TelegramProperties telegram) {
         this.props = props;
-        AppProperties.Telegram t = props.telegram();
-        if (t.webhookMode()) {
-            if (t.webhookSecret() == null || !TelegramConfigPatterns.SETUP_PATTERN.matcher(t.webhookSecret()).matches()) {
+        this.telegram = telegram;
+        if (telegram.webhookMode()) {
+            if (telegram.webhookSecret() == null || !TelegramConfigPatterns.SETUP_PATTERN.matcher(telegram.webhookSecret()).matches()) {
                 throw new IllegalStateException(TelegramConfigMessages.TELEGRAM_MODE_WEBHOOK_CAN_SECRET);
             }
             if (!props.baseUrl().startsWith("https://")) {
@@ -73,7 +74,7 @@ public class TelegramConfig {
 
     @Bean
     public TelegramApiClient telegramApiClient(RestClient.Builder builder) {
-        return new TelegramApiClient(builder, props.telegram().apiUrl(), props.telegram().token());
+        return new TelegramApiClient(builder, telegram.apiUrl(), telegram.token());
     }
 
     @Bean
@@ -82,7 +83,7 @@ public class TelegramConfig {
     }
 
     @Bean
-    public TelegramUpdateHandler telegramUpdateHandler(ConversationService conversation) {
+    public TelegramUpdateHandler telegramUpdateHandler(IncomingMessageHandler conversation) {
         return new TelegramUpdateHandler(conversation);
     }
 
@@ -105,9 +106,9 @@ public class TelegramConfig {
                 api.setMenuWebApp(TelegramConfigMessages.MO_APP, props.baseUrl().replaceAll("/+$", "") + "/app/");
                 log.info("✅ Telegram: nút menu mở dashboard (Mini App)");
             }
-            if (props.telegram().webhookMode()) {
+            if (telegram.webhookMode()) {
                 String url = props.baseUrl().replaceAll("/+$", "") + TelegramWebhookApiPatterns.PATH;
-                api.setWebhook(url, props.telegram().webhookSecret());
+                api.setWebhook(url, telegram.webhookSecret());
                 log.info("✅ Telegram: đã đăng ký webhook {}", url);
             }
         } catch (TelegramApiException ex) {

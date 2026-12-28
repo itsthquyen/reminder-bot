@@ -4,14 +4,13 @@ import javax.sql.DataSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.common.utils.WebRequests;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.constants.ExpenseLimits;
 import vn.botnhacviec.expense.constants.FinanceApiMessages;
@@ -23,6 +22,7 @@ import vn.botnhacviec.expense.repository.FinanceApiRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.expense.utils.XlsxWriter;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
 
@@ -70,7 +70,7 @@ public class FinanceController {
 
     @GetMapping
     @Transactional(readOnly=true)
-    public ReportDto report(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
+    public ReportDto report(@RequestAttribute(WebRequests.USER_ID) Long uid,
                          @RequestParam(required=false) LocalDate from, @RequestParam(required=false) LocalDate to,
                          @RequestParam(required=false) Long trip) {
         LocalDate today = today(uid);
@@ -95,7 +95,7 @@ public class FinanceController {
     /** Xuất giao dịch và tổng hợp của khoảng đang xem ra tệp Excel. Chỉ đọc dữ liệu của chính người dùng. */
     @GetMapping("/export.xlsx")
     @Transactional(readOnly=true)
-    public void exportXlsx(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
+    public void exportXlsx(@RequestAttribute(WebRequests.USER_ID) Long uid,
                            @RequestParam(required=false) LocalDate from, @RequestParam(required=false) LocalDate to,
                            @RequestParam(required=false) Long trip, jakarta.servlet.http.HttpServletResponse res) throws IOException {
         if (guard.take("finance-export/"+uid,ExpenseLimits.EXPORTS_PER_MINUTE)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,FinanceApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
@@ -144,7 +144,7 @@ public class FinanceController {
     /** Thu và chi từng tháng gần nhất (tối đa 12), dùng cho biểu đồ xu hướng. Hoàn chi trừ vào chi. */
     @GetMapping("/trend")
     @Transactional(readOnly=true)
-    public List<MonthDto> trend(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestParam(defaultValue="6") int months) {
+    public List<MonthDto> trend(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestParam(defaultValue="6") int months) {
         if (months<1 || months>ExpenseLimits.MAX_REPORT_MONTHS) throw ApiException.badRequest(FinanceApiMessages.CHON_TU_1_DEN_12);
         var first = today(uid).withDayOfMonth(1).minusMonths(months-1L);
         var sums = new TreeMap<String,long[]>();
@@ -186,7 +186,7 @@ public class FinanceController {
     }
 
     @PutMapping("/budget") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void setLimit(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody BudgetInputDto body) {
+    public void setLimit(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestBody BudgetInputDto body) {
         policy.check(uid);
         guard.lockRow(uid);
         var date=today(uid);
@@ -198,15 +198,15 @@ public class FinanceController {
     }
 
     @PostMapping @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void add(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestBody EntryInputDto body) { save(uid,null,body); }
+    public void add(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestBody EntryInputDto body) { save(uid,null,body); }
 
     @PutMapping("/{id}") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void edit(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody EntryInputDto body) {
+    public void edit(@RequestAttribute(WebRequests.USER_ID) Long uid,@PathVariable long id,@RequestBody EntryInputDto body) {
         save(uid,id,body);
     }
 
     @DeleteMapping("/{id}") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id, @RequestParam(required=false) Long revision) {
+    public void delete(@RequestAttribute(WebRequests.USER_ID) Long uid,@PathVariable long id, @RequestParam(required=false) Long revision) {
         policy.check(uid);
         guard.lockRow(uid);
         checkMutable(uid,id,revision);

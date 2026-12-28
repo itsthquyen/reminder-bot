@@ -11,7 +11,7 @@ import vn.botnhacviec.account.dto.CredentialsDto;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.common.constants.HttpCodes;
-import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.common.utils.WebRequests;
 
 import java.util.Map;
 
@@ -64,7 +64,7 @@ public class AuthController {
 
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpServletRequest req) {
-        auth.logout(AuthInterceptor.bearer(req));
+        auth.logout(WebRequests.bearer(req));
         return ResponseEntity.noContent().build();
     }
 }

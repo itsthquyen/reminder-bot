@@ -11,6 +11,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.channel.zalo.constants.ZaloConstants;
 import vn.botnhacviec.channel.zalo.domain.PlatformToken;
 import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
@@ -19,7 +20,6 @@ import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.support.MutableClock;
-import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Duration;
 import java.time.Instant;

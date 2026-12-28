@@ -2,6 +2,7 @@ package vn.botnhacviec.feature.job;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import vn.botnhacviec.feature.service.FeatureJob;
 
@@ -19,6 +20,7 @@ public class FeatureTickJob {
         this.jobs = jobs;
     }
 
+    @Scheduled(fixedDelayString = "${app.scheduler.poll-interval:30s}", initialDelayString = "15s")
     public void tick() {
         for (var job : jobs) {
             try {

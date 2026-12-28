@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import vn.botnhacviec.account.utils.SessionTokens;
-import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.common.utils.SessionTokens;
+import vn.botnhacviec.common.utils.WebRequests;
 import vn.botnhacviec.dashboard.dto.AskResultDto;
 import vn.botnhacviec.dashboard.dto.CalendarEventDto;
 import vn.botnhacviec.dashboard.dto.GroupDetailDto;
@@ -57,47 +57,47 @@ public class AppApiController {
     }
 
     @GetMapping("/me")
-    public MeDto me(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public MeDto me(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return svc.me(uid);
     }
 
     @GetMapping("/overview")
-    public OverviewDto overview(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public OverviewDto overview(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return svc.overview(uid);
     }
 
     // ---------------------------------------------------------------- nhắc việc
 
     @GetMapping("/reminders")
-    public List<ReminderDto> reminders(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<ReminderDto> reminders(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return svc.reminders(uid);
     }
 
     @PostMapping("/reminders")
-    public ReminderDto createReminder(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b) {
+    public ReminderDto createReminder(@RequestAttribute(WebRequests.USER_ID) Long uid, @RequestBody TextBody b) {
         return svc.createReminder(uid, b.text());
     }
 
     @PutMapping("/reminders/{id}")
-    public ReminderDto editReminder(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
+    public ReminderDto editReminder(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id,
                                      @RequestBody TextBody b) {
         return svc.editReminder(uid, id, b.text());
     }
 
     @PostMapping("/reminders/{id}/done")
-    public ResponseEntity<Void> done(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public ResponseEntity<Void> done(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         svc.act(uid, id, Action.DONE);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/reminders/{id}")
-    public ResponseEntity<Void> cancel(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public ResponseEntity<Void> cancel(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         svc.act(uid, id, Action.CANCEL);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/calendar")
-    public List<CalendarEventDto> calendar(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
+    public List<CalendarEventDto> calendar(@RequestAttribute(WebRequests.USER_ID) Long uid,
                                         @RequestParam LocalDate from, @RequestParam LocalDate to) {
         return svc.calendar(uid, from, to);
     }
@@ -105,24 +105,24 @@ public class AppApiController {
     // ---------------------------------------------------------------- ghi chú
 
     @GetMapping("/notes")
-    public List<NoteDto> notes(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,
+    public List<NoteDto> notes(@RequestAttribute(WebRequests.USER_ID) Long uid,
                                @RequestParam(required = false) String q) {
         return svc.notes(uid, q);
     }
 
     @PostMapping("/notes")
-    public NoteDto addNote(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b) {
+    public NoteDto addNote(@RequestAttribute(WebRequests.USER_ID) Long uid, @RequestBody TextBody b) {
         return svc.addNote(uid, b.text());
     }
 
     @DeleteMapping("/notes/{id}")
-    public ResponseEntity<Void> deleteNote(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public ResponseEntity<Void> deleteNote(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         svc.deleteNote(uid, id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/notes/{id}/photo")
-    public ResponseEntity<byte[]> photo(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public ResponseEntity<byte[]> photo(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         PhotoDto p = svc.photo(uid, id);
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofHours(1)).cachePrivate())
@@ -131,41 +131,41 @@ public class AppApiController {
     }
 
     @PostMapping("/ask")
-    public AskResultDto ask(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody TextBody b, jakarta.servlet.http.HttpServletRequest req) {
+    public AskResultDto ask(@RequestAttribute(WebRequests.USER_ID) Long uid, @RequestBody TextBody b, jakarta.servlet.http.HttpServletRequest req) {
         return svc.ask(uid, b.text(),SessionTokens.sha256(req.getHeader("Authorization")));
     }
 
     // ---------------------------------------------------------------- nhóm
 
     @GetMapping("/groups")
-    public List<GroupSummaryDto> groups(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<GroupSummaryDto> groups(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return teams.groups(uid);
     }
 
     @GetMapping("/groups/{id}")
-    public GroupDetailDto group(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public GroupDetailDto group(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         return teams.group(uid, id);
     }
 
     @PostMapping("/groups/{id}/tasks")
-    public TaskDto assign(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
+    public TaskDto assign(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id,
                            @RequestBody AssignBody b) {
         return teams.assign(uid, id, b.text(), b.assigneeId());
     }
 
     @GetMapping("/tasks")
-    public List<TaskDto> myTasks(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public List<TaskDto> myTasks(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return teams.myTasks(uid);
     }
 
     @PostMapping("/tasks/{id}/done")
-    public ResponseEntity<Void> taskDone(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public ResponseEntity<Void> taskDone(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         teams.changeTask(uid, id, true);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/tasks/{id}/cancel")
-    public ResponseEntity<Void> taskCancel(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
+    public ResponseEntity<Void> taskCancel(@RequestAttribute(WebRequests.USER_ID) Long uid, @PathVariable long id) {
         teams.changeTask(uid, id, false);
         return ResponseEntity.noContent().build();
     }
@@ -173,12 +173,12 @@ public class AppApiController {
     // ---------------------------------------------------------------- cài đặt
 
     @GetMapping("/settings")
-    public SettingsDto settings(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public SettingsDto settings(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return svc.settings(uid);
     }
 
     @PutMapping("/settings")
-    public SettingsDto updateSettings(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @RequestBody SettingsBody b) {
+    public SettingsDto updateSettings(@RequestAttribute(WebRequests.USER_ID) Long uid, @RequestBody SettingsBody b) {
         return svc.updateSettings(uid, b.digestTime(), b.quietFrom(), b.quietTo());
     }
 }

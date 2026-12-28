@@ -5,20 +5,14 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
-import vn.botnhacviec.conversation.repository.ChatLessonRepository;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
-import vn.botnhacviec.expense.service.ExpenseEntryService;
-import vn.botnhacviec.note.repository.NoteRepository;
-import vn.botnhacviec.reminder.repository.ReminderRepository;
-import vn.botnhacviec.team.repository.TaskRepository;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.user.constants.UserMessages;
 import vn.botnhacviec.user.domain.AppUser;
-import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.LinkCode;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.domain.WorkspaceMember;
@@ -51,36 +45,23 @@ public class UserServiceImpl implements UserService {
     private final WorkspaceMemberRepository members;
     private final ChannelAccountRepository accounts;
     private final LinkCodeRepository linkCodes;
-    private final ReminderRepository reminders;
-    private final TaskRepository tasks;
-    private final NoteRepository notes;
-    private final ChatLessonRepository lessons;
     private final AccountGuardService guard;
-    private final ExpenseConversationService spending;
-    private final ExpenseEntryService expenseEntryService;
     private final TimeProvider time;
     private final AppProperties props;
     private final TransactionTemplate tx;
     private final ApplicationEventPublisher events;
 
     public UserServiceImpl(AppUserRepository users, WorkspaceRepository workspaces, WorkspaceMemberRepository members,
-                       ChannelAccountRepository accounts, LinkCodeRepository linkCodes, ReminderRepository reminders,
-                       TaskRepository tasks, NoteRepository notes, TimeProvider time, AppProperties props,
-                       TransactionTemplate tx, ChatLessonRepository lessons, ExpenseConversationService spending, ExpenseEntryService expenseEntryService,
+                       ChannelAccountRepository accounts, LinkCodeRepository linkCodes, TimeProvider time, AppProperties props,
+                       TransactionTemplate tx,
                        AccountGuardService guard, ApplicationEventPublisher events) {
         this.events = events;
         this.guard = guard;
-        this.spending = spending;
-        this.expenseEntryService = expenseEntryService;
-        this.lessons = lessons;
-        this.notes = notes;
         this.users = users;
         this.workspaces = workspaces;
         this.members = members;
         this.accounts = accounts;
         this.linkCodes = linkCodes;
-        this.reminders = reminders;
-        this.tasks = tasks;
         this.time = time;
         this.props = props;
         this.tx = tx;
@@ -249,13 +230,7 @@ public class UserServiceImpl implements UserService {
         for (ChannelAccount a : accounts.findByUserIdOrderByPrimaryDescIdAsc(fromId)) {
             a.moveTo(targetId);
         }
-        reminders.moveWorkspace(current.personal().getId(), targetPersonal.getId());
-        reminders.moveUser(fromId, targetId);
-        tasks.reassignAll(fromId, targetId);
-        notes.moveUser(fromId, targetId);
-        lessons.moveUser(fromId, targetId);
-        expenseEntryService.moveUser(fromId, targetId);
-        events.publishEvent(new AccountsMerged(fromId, targetId));
+        events.publishEvent(new AccountsMerged(fromId, targetId, current.personal().getId(), targetPersonal.getId()));
         for (WorkspaceMember m : members.findByUserId(fromId)) {
             if (m.getWorkspaceId().equals(current.personal().getId())) {
                 continue;

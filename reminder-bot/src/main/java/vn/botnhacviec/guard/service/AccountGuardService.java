@@ -1,4 +1,4 @@
-package vn.botnhacviec.account.service;
+package vn.botnhacviec.guard.service;
 
 import vn.botnhacviec.channel.IncomingMessage;
 

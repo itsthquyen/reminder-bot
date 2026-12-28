@@ -10,10 +10,10 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.client.ClaudeClient;
+import vn.botnhacviec.note.config.AiProperties;
 import vn.botnhacviec.note.constants.AssistantMessages;
 import vn.botnhacviec.note.constants.AssistantPatterns;
 import vn.botnhacviec.note.constants.NoteLimits;
@@ -62,7 +62,7 @@ public class AssistantServiceImpl implements AssistantService {
     private final TeamService team;
     private final TimeProvider time;
     private final ExecutorService executor;
-    private final AppProperties props;
+    private final AiProperties aiSettings;
     private record Session(Long uid,String scope) {}
     private final Map<Session, Memory> memory = new ConcurrentHashMap<>();
 
@@ -71,14 +71,14 @@ public class AssistantServiceImpl implements AssistantService {
 
     public AssistantServiceImpl(NoteService notes, ObjectProvider<ClaudeClient> claude, ReminderService reminders,
                             TeamService team, TimeProvider time,
-                            @Qualifier("messageExecutor") ExecutorService executor, AppProperties props) {
+                            @Qualifier("messageExecutor") ExecutorService executor, AiProperties aiSettings) {
         this.notes = notes;
         this.claude = claude;
         this.reminders = reminders;
         this.team = team;
         this.time = time;
         this.executor = executor;
-        this.props = props;
+        this.aiSettings = aiSettings;
     }
 
     @Override
@@ -243,7 +243,7 @@ public class AssistantServiceImpl implements AssistantService {
     private String knowledge(AppUser user, List<NoteView> all, String question) {
         all = all.stream().filter(n -> !ChatLanguage.sensitive(n.fullText())).toList();
         ZoneId zone = user.zone();
-        int max = props.ai().maxNotesInContext();
+        int max = aiSettings.maxNotesInContext();
         List<NoteView> chosen = all;
         if (all.size() > max) {
             // Quá nhiều: lấy ghi chú khớp từ khóa + ghi chú mới nhất

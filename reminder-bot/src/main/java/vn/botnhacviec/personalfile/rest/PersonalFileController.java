@@ -4,7 +4,7 @@ import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import vn.botnhacviec.common.exception.ApiException;
-import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.common.utils.WebRequests;
 import vn.botnhacviec.personalfile.constants.PersonalFileApiMessages;
 import vn.botnhacviec.personalfile.dto.MediaReading;
 import vn.botnhacviec.personalfile.service.PersonalFileService;
@@ -20,12 +20,12 @@ public class PersonalFileController {
     public PersonalFileController(PersonalFileService files) {this.files=files;}
 
     @PostMapping
-    public PersonalItemView upload(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestParam MultipartFile file) throws IOException {
+    public PersonalItemView upload(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestParam MultipartFile file) throws IOException {
         return files.store(uid,file.getOriginalFilename(),file.getBytes());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<byte[]> download(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id) {
+    public ResponseEntity<byte[]> download(@RequestAttribute(WebRequests.USER_ID) Long uid,@PathVariable long id) {
         var result=files.download(uid,id);
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .header(HttpHeaders.CONTENT_DISPOSITION,ContentDisposition.attachment().filename(result.name(),StandardCharsets.UTF_8).build().toString())

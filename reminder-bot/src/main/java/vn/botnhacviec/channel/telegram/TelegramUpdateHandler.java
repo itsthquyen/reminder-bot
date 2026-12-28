@@ -3,8 +3,9 @@ package vn.botnhacviec.channel.telegram;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import vn.botnhacviec.channel.Channel;
-import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.IncomingMessage.Mention;
+import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.IncomingMessageHandler;
 import vn.botnhacviec.channel.telegram.TelegramDtos.CallbackQuery;
 import vn.botnhacviec.channel.telegram.TelegramDtos.ChatMemberUpdated;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Message;
@@ -12,20 +13,19 @@ import vn.botnhacviec.channel.telegram.TelegramDtos.MessageEntity;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.constants.TelegramApiClientPatterns;
 import vn.botnhacviec.channel.telegram.constants.TelegramUpdateHandlerPatterns;
-import vn.botnhacviec.conversation.service.ConversationService;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** Chuyển Update của Telegram thành {@link IncomingMessage} rồi giao cho {@link ConversationService}. */
+/** Chuyển Update của Telegram thành {@link IncomingMessage} rồi giao cho {@link IncomingMessageHandler}. */
 public class TelegramUpdateHandler {
 
     private static final Logger log = LoggerFactory.getLogger(TelegramUpdateHandler.class);
 
-    private final ConversationService conversation;
+    private final IncomingMessageHandler conversation;
 
-    public TelegramUpdateHandler(ConversationService conversation) {
+    public TelegramUpdateHandler(IncomingMessageHandler conversation) {
         this.conversation = conversation;
     }
 

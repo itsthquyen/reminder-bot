@@ -1,4 +1,4 @@
-package vn.botnhacviec.user.domain;
+package vn.botnhacviec.channel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

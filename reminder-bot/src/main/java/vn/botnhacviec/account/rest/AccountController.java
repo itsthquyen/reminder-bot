@@ -11,18 +11,18 @@ import vn.botnhacviec.account.dto.AccountChangeDto;
 import vn.botnhacviec.account.dto.CredentialsDto;
 import vn.botnhacviec.account.dto.PinDto;
 import vn.botnhacviec.account.repository.AccountApiRepository;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.PersonalDataService;
-import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
-import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.common.utils.SessionTokens;
+import vn.botnhacviec.common.utils.WebRequests;
 import vn.botnhacviec.conversation.dto.SharedPhrase;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.note.service.AssistantService;
 
 import java.io.IOException;
@@ -62,9 +62,9 @@ public class AccountController {
     }
 
     private static String session(HttpServletRequest req) {
-        return SessionTokens.sha256(AuthInterceptor.bearer(req).strip());
+        return SessionTokens.sha256(WebRequests.bearer(req).strip());
     }
-    private static long uid(HttpServletRequest req) { return (Long)req.getAttribute(AuthInterceptor.USER_ID); }
+    private static long uid(HttpServletRequest req) { return (Long)req.getAttribute(WebRequests.USER_ID); }
 
     @GetMapping
     public Map<String,Object> state(HttpServletRequest req) {

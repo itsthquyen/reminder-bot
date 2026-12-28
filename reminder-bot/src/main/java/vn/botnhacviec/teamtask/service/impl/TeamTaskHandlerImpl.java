@@ -1,8 +1,9 @@
 package vn.botnhacviec.teamtask.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.channel.domain.ChannelAccount;
+import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureResult;
@@ -15,7 +16,6 @@ import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
 import vn.botnhacviec.teamtask.constants.TeamTaskCodes;
 import vn.botnhacviec.teamtask.constants.TeamTaskPatterns;
-import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.service.UserService;
 
 import java.time.Instant;
@@ -32,15 +32,15 @@ public class TeamTaskHandlerImpl implements GroupFeatureHandler {
     private final UserService users;
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
-    private final AppProperties props;
+    private final TelegramProperties telegram;
 
-    public TeamTaskHandlerImpl(TeamService team, GroupMemberService members, UserService users, VietnameseTimeParser parser, TimeProvider time, AppProperties props) {
+    public TeamTaskHandlerImpl(TeamService team, GroupMemberService members, UserService users, VietnameseTimeParser parser, TimeProvider time, TelegramProperties telegram) {
         this.team = team;
         this.members = members;
         this.users = users;
         this.parser = parser;
         this.time = time;
-        this.props = props;
+        this.telegram = telegram;
     }
 
     @Override
@@ -75,6 +75,6 @@ public class TeamTaskHandlerImpl implements GroupFeatureHandler {
         var made = team.assign(ws, message.speaker().get().user(), assignee, title, deadline);
         boolean reachable = users.accountsOf(member.userId()).stream().anyMatch(ChannelAccount::isDmOpen);
         return FeatureResult.of(TeamTaskCodes.TASK_ASSIGN).with(ResultFields.PERSON, member.name()).with(ResultFields.DUE, dated ? due.eventAt().toLocalDate() : null).with(ResultFields.ITEM, title)
-                .say(TeamReplyBuilder.assigned(made.task(), team.nameOf(member.userId()), reachable, made.reminders(), props.telegram().username(), ws.zone(), now.toLocalDate()));
+                .say(TeamReplyBuilder.assigned(made.task(), team.nameOf(member.userId()), reachable, made.reminders(), telegram.username(), ws.zone(), now.toLocalDate()));
     }
 }

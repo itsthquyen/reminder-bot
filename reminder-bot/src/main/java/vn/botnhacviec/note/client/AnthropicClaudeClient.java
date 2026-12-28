@@ -15,7 +15,7 @@ import com.anthropic.models.beta.messages.BetaTextBlockParam;
 import com.anthropic.models.beta.messages.MessageCreateParams;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.note.config.AiProperties;
 import vn.botnhacviec.note.constants.AnthropicClaudeClientMessages;
 import vn.botnhacviec.note.constants.AnthropicClaudeClientPatterns;
 import vn.botnhacviec.note.constants.NoteLimits;
@@ -40,9 +40,9 @@ public class AnthropicClaudeClient implements ClaudeClient {
     private static final Logger log = LoggerFactory.getLogger(AnthropicClaudeClient.class);
 
     private final AnthropicClient client;
-    private final AppProperties.Ai cfg;
+    private final AiProperties cfg;
 
-    public AnthropicClaudeClient(AppProperties.Ai cfg) {
+    public AnthropicClaudeClient(AiProperties cfg) {
         this(cfg, cfg.apiKey() != null && !cfg.apiKey().isBlank()
                 ? AnthropicOkHttpClient.builder().apiKey(cfg.apiKey()).build()
                 // Không có ANTHROPIC_API_KEY thì SDK tự dùng thông tin đăng nhập của `ant auth login` (nếu có)
@@ -50,7 +50,7 @@ public class AnthropicClaudeClient implements ClaudeClient {
     }
 
     /** Dùng trong test: truyền client trỏ tới server giả. */
-    public AnthropicClaudeClient(AppProperties.Ai cfg, AnthropicClient client) {
+    public AnthropicClaudeClient(AiProperties cfg, AnthropicClient client) {
         this.cfg = cfg;
         this.client = client;
         log.info("✅ Trợ lý AI: dùng model {}", cfg.model());

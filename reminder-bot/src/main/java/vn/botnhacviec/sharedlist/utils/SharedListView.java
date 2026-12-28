@@ -1,7 +1,7 @@
 package vn.botnhacviec.sharedlist.utils;
 
-import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
+import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.sharedlist.constants.SharedListMessages;
 import vn.botnhacviec.sharedlist.domain.SharedItem;
 import vn.botnhacviec.sharedlist.dto.SharedBoard;

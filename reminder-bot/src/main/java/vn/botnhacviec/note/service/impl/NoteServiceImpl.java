@@ -2,12 +2,12 @@ package vn.botnhacviec.note.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.config.NotesProperties;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.constants.NoteLimits;
@@ -41,13 +41,13 @@ public class NoteServiceImpl implements NoteService {
     private final Path mediaDir;
     private final AccountGuardService guard;
 
-    public NoteServiceImpl(NoteRepository notes, CryptoService crypto, TimeProvider time, AppProperties props,
+    public NoteServiceImpl(NoteRepository notes, CryptoService crypto, TimeProvider time, NotesProperties notesSettings,
                        AccountGuardService guard) {
         this.guard = guard;
         this.notes = notes;
         this.crypto = crypto;
         this.time = time;
-        this.mediaDir = Path.of(props.notes().dataDir(), "media");
+        this.mediaDir = Path.of(notesSettings.dataDir(), "media");
     }
 
     @Override

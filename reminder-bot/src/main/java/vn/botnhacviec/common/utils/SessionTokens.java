@@ -1,4 +1,4 @@
-package vn.botnhacviec.account.utils;
+package vn.botnhacviec.common.utils;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

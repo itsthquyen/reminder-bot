@@ -8,13 +8,14 @@ import vn.botnhacviec.account.domain.WebLogin;
 import vn.botnhacviec.account.domain.WebSession;
 import vn.botnhacviec.account.repository.WebLoginRepository;
 import vn.botnhacviec.account.repository.WebSessionRepository;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.WebAuthService;
-import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.account.utils.TelegramInitData;
 import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.utils.SessionTokens;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.user.service.UserService;
 
 import java.security.SecureRandom;
@@ -36,17 +37,19 @@ public class WebAuthServiceImpl implements WebAuthService {
     private final UserService users;
     private final TimeProvider time;
     private final AppProperties props;
+    private final TelegramProperties telegram;
     private final ObjectMapper json;
     private final AccountGuardService guard;
 
     public WebAuthServiceImpl(WebLoginRepository logins, WebSessionRepository sessions, UserService users,
-                          TimeProvider time, AppProperties props, ObjectMapper json, AccountGuardService guard) {
+                          TimeProvider time, AppProperties props, TelegramProperties telegram, ObjectMapper json, AccountGuardService guard) {
         this.guard = guard;
         this.logins = logins;
         this.sessions = sessions;
         this.users = users;
         this.time = time;
         this.props = props;
+        this.telegram = telegram;
         this.json = json;
     }
 
@@ -84,7 +87,7 @@ public class WebAuthServiceImpl implements WebAuthService {
     @Transactional
     public Optional<String> telegram(String initData) {
         Instant now = time.now();
-        return TelegramInitData.validate(initData, props.telegram().token(), now, INIT_DATA_MAX_AGE, json)
+        return TelegramInitData.validate(initData, telegram.token(), now, INIT_DATA_MAX_AGE, json)
                 .map(u -> users.resolveMentioned(Channel.TELEGRAM, String.valueOf(u.id()), u.displayName()))
                 .filter(ctx -> !guard.suspended(ctx.user().getId()))
                 .map(ctx -> newSession(ctx.user().getId(), now));

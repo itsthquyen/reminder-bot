@@ -5,8 +5,8 @@ import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.note.client.AnthropicClaudeClient;
+import vn.botnhacviec.note.config.AiProperties;
 
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
@@ -55,7 +55,7 @@ class AnthropicClaudeClientTest {
                 .baseUrl("http://127.0.0.1:" + server.getAddress().getPort())
                 .maxRetries(0)
                 .build();
-        return new AnthropicClaudeClient(new AppProperties.Ai(true, null, model, "medium", 300), http);
+        return new AnthropicClaudeClient(new AiProperties(true, null, model, "medium", 300), http);
     }
 
     private static String message(String stopReason, String text) {

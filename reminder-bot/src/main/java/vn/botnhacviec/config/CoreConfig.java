@@ -3,7 +3,6 @@ package vn.botnhacviec.config;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import vn.botnhacviec.language.utils.VietnameseTimeParser;
 
 import java.time.Clock;
 import java.util.concurrent.ExecutorService;
@@ -17,11 +16,6 @@ public class CoreConfig {
     @ConditionalOnMissingBean
     public Clock clock() {
         return Clock.systemUTC();
-    }
-
-    @Bean
-    public VietnameseTimeParser vietnameseTimeParser() {
-        return new VietnameseTimeParser();
     }
 
     /** Luồng ảo để xử lý tin nhắn webhook mà không chặn request. */

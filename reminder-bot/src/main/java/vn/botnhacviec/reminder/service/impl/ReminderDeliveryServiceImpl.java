@@ -4,16 +4,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.config.SchedulerProperties;
 import vn.botnhacviec.conversation.service.MessageSendingService;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.debt.service.DebtLedgerService;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.constants.ReminderConstants;
@@ -27,7 +28,6 @@ import vn.botnhacviec.reminder.service.ReminderDeliveryService;
 import vn.botnhacviec.team.service.TeamNotificationService;
 import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.user.domain.AppUser;
-import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.user.repository.ChannelAccountRepository;
 
@@ -57,7 +57,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
     private final DeliveryLogRepository logs;
     private final ChannelRegistry channels;
     private final TimeProvider time;
-    private final AppProperties props;
+    private final SchedulerProperties scheduling;
     private final TransactionTemplate tx;
     private final MessageSendingService sender;
     @org.springframework.beans.factory.annotation.Autowired
@@ -68,7 +68,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
 
     public ReminderDeliveryServiceImpl(ReminderRepository reminders, AppUserRepository users, ChannelAccountRepository accounts,
                            DeliveryLogRepository logs, ChannelRegistry channels, TimeProvider time,
-                           AppProperties props, TransactionTemplate tx, MessageSendingService sender, TeamService team,
+                           SchedulerProperties scheduling, TransactionTemplate tx, MessageSendingService sender, TeamService team,
                            TeamNotificationService notifier, AccountGuardService guard,
                            DebtLedgerService ledger,PersonalItemService organizer) {
         this.organizer=organizer;
@@ -80,7 +80,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
         this.logs = logs;
         this.channels = channels;
         this.time = time;
-        this.props = props;
+        this.scheduling = scheduling;
         this.tx = tx;
         this.sender = sender;
         this.team = team;
@@ -240,7 +240,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
                 }
             } else if (retry) {
                 x.markFailed(now.plus(Duration.ofMinutes(1L << Math.min(x.getAttempts(), 5))),
-                        props.scheduler().maxAttempts());
+                        scheduling.maxAttempts());
             } else if (ne != null) {
                 // Lặp lại nhưng không có kênh nào nhắn được lúc này → bỏ lần này, giữ lịch các lần sau
                 x.advanceRecurring(ne, nf, now);

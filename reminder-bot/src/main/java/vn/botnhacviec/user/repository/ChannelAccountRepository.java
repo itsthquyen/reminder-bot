@@ -2,7 +2,7 @@ package vn.botnhacviec.user.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import vn.botnhacviec.channel.Channel;
-import vn.botnhacviec.user.domain.ChannelAccount;
+import vn.botnhacviec.channel.domain.ChannelAccount;
 
 import java.util.List;
 import java.util.Optional;

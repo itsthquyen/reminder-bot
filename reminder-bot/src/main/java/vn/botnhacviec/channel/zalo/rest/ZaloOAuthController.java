@@ -12,6 +12,7 @@ import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.zalo.ZaloApiClient;
 import vn.botnhacviec.channel.zalo.ZaloApiException;
 import vn.botnhacviec.channel.zalo.ZaloConfig;
+import vn.botnhacviec.channel.zalo.ZaloProperties;
 import vn.botnhacviec.channel.zalo.constants.ZaloOAuthApiMessages;
 import vn.botnhacviec.channel.zalo.constants.ZaloOAuthApiPatterns;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
@@ -43,6 +44,7 @@ public class ZaloOAuthController {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final AppProperties props;
+    private final ZaloProperties zalo;
     private final ZaloApiClient api;
     private final ZaloTokenService tokens;
     private final TimeProvider time;
@@ -52,8 +54,9 @@ public class ZaloOAuthController {
     private record Pending(String verifier, Instant expires) {
     }
 
-    public ZaloOAuthController(AppProperties props, ZaloApiClient api, ZaloTokenService tokens, TimeProvider time) {
+    public ZaloOAuthController(AppProperties props, ZaloProperties zalo, ZaloApiClient api, ZaloTokenService tokens, TimeProvider time) {
         this.props = props;
+        this.zalo = zalo;
         this.api = api;
         this.tokens = tokens;
         this.time = time;
@@ -72,8 +75,8 @@ public class ZaloOAuthController {
         String verifier = randomUrlSafe(ChannelLimits.VERIFIER_BYTES);
         String state = randomUrlSafe(ChannelLimits.STATE_BYTES);
         pending.put(state, new Pending(verifier, now.plus(STATE_TTL)));
-        URI uri = UriComponentsBuilder.fromUriString(props.zalo().oauthUrl() + "/v4/oa/permission")
-                .queryParam("app_id", props.zalo().appId())
+        URI uri = UriComponentsBuilder.fromUriString(zalo.oauthUrl() + "/v4/oa/permission")
+                .queryParam("app_id", zalo.appId())
                 .queryParam("redirect_uri", props.baseUrl().replaceAll("/+$", "") + ZaloOAuthApiPatterns.CALLBACK)
                 .queryParam("code_challenge", challenge(verifier))
                 .queryParam("state", state)

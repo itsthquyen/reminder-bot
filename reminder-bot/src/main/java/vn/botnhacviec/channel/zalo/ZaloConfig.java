@@ -12,6 +12,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.channel.zalo.constants.ZaloConfigMessages;
 import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
+import vn.botnhacviec.channel.zalo.job.ZaloTokenJob;
 import vn.botnhacviec.channel.zalo.repository.PlatformTokenRepository;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.channel.zalo.service.impl.ZaloTokenServiceImpl;
@@ -25,17 +26,16 @@ public class ZaloConfig {
 
     private static final Logger log = LoggerFactory.getLogger(ZaloConfig.class);
 
-    public ZaloConfig(AppProperties props) {
-        if (props.zalo().oaSecretKey() == null || props.zalo().oaSecretKey().isBlank()) {
+    public ZaloConfig(AppProperties props, ZaloProperties zalo) {
+        if (zalo.oaSecretKey() == null || zalo.oaSecretKey().isBlank()) {
             throw new IllegalStateException(ZaloConfigMessages.ZALO_ENABLED_TRUE_CAN_OA);
         }
         log.info("Zalo OA: đã bật. Webhook: {}{}", props.baseUrl(), ZaloWebhookApiPatterns.PATH);
     }
 
     @Bean
-    public ZaloApiClient zaloApiClient(RestClient.Builder builder, AppProperties props) {
-        AppProperties.Zalo z = props.zalo();
-        return new ZaloApiClient(builder, z.apiUrl(), z.oauthUrl(), z.appId(), z.appSecret());
+    public ZaloApiClient zaloApiClient(RestClient.Builder builder, ZaloProperties zalo) {
+        return new ZaloApiClient(builder, zalo.apiUrl(), zalo.oauthUrl(), zalo.appId(), zalo.appSecret());
     }
 
     @Bean
@@ -45,8 +45,13 @@ public class ZaloConfig {
     }
 
     @Bean
-    public ZaloAdapter zaloAdapter(ZaloApiClient api, ZaloTokenService tokens, AppProperties props) {
-        return new ZaloAdapter(api, tokens, props.zalo().messagingWindow());
+    public ZaloTokenJob zaloTokenJob(ZaloTokenService tokens) {
+        return new ZaloTokenJob(tokens);
+    }
+
+    @Bean
+    public ZaloAdapter zaloAdapter(ZaloApiClient api, ZaloTokenService tokens, ZaloProperties zalo) {
+        return new ZaloAdapter(api, tokens, zalo.messagingWindow());
     }
 
     public static class OnZaloActive implements Condition {

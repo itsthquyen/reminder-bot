@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -17,13 +16,14 @@ import vn.botnhacviec.conversation.service.ItemDeletionService;
 import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
-import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.user.service.UserService.LinkOutcome;
+import vn.botnhacviec.user.service.UserService;
 
 import java.util.Locale;
 

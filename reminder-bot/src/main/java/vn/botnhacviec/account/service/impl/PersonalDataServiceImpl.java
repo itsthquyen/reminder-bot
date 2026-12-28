@@ -7,10 +7,10 @@ import vn.botnhacviec.account.constants.PersonalDataMessages;
 import vn.botnhacviec.account.constants.PersonalDataPatterns;
 import vn.botnhacviec.account.constants.PersonalTables;
 import vn.botnhacviec.account.repository.PersonalDataRepository;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PersonalDataService;
 import vn.botnhacviec.account.service.PersonalTableService;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
 

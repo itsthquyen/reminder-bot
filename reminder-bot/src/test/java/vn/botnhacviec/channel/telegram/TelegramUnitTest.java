@@ -11,7 +11,6 @@ import vn.botnhacviec.channel.telegram.TelegramDtos.Message;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.TelegramDtos.User;
 import vn.botnhacviec.channel.telegram.rest.TelegramWebhookController;
-import vn.botnhacviec.config.AppProperties;
 
 import java.util.List;
 import java.util.Map;
@@ -151,14 +150,7 @@ class TelegramUnitTest {
     @Test
     void webhookRejectsWrongSecret() {
         TelegramUpdateHandler handler = Mockito.mock(TelegramUpdateHandler.class);
-        AppProperties props = new AppProperties("https://bot.example.com", "Asia/Ho_Chi_Minh",
-                new AppProperties.Scheduler(true, java.time.Duration.ofSeconds(30), 50, 3, java.time.Duration.ofMinutes(5)),
-                new AppProperties.Telegram(true, "t", "b", "webhook", "secret_1234567890abc", "https://api.telegram.org"),
-                new AppProperties.Zalo(false, null, null, null, "https://openapi.zalo.me", "https://oauth.zaloapp.com",
-                        java.time.Duration.ofDays(7)),
-                new AppProperties.Billing(false, 5, 1), null,
-                new AppProperties.Ai(false, null, "claude-opus-5-5", "medium", 300),
-                new AppProperties.Notes(null, "./data", false));
+        TelegramProperties props = new TelegramProperties(true, "t", "b", "webhook", "secret_1234567890abc", "https://api.telegram.org");
         try (ExecutorService ex = Executors.newVirtualThreadPerTaskExecutor()) {
             TelegramWebhookController c = new TelegramWebhookController(handler, ex, props);
             Update u = new Update(1, null, null);

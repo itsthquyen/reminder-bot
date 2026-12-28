@@ -3,8 +3,6 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.account.constants.AccountLimits;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -44,6 +42,8 @@ import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.feature.service.FeatureRouterService;
 import vn.botnhacviec.feature.service.GroupFeatureRouter;
+import vn.botnhacviec.guard.constants.GuardLimits;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.utils.RegionalTime;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
@@ -188,13 +188,13 @@ public class ConversationServiceImpl implements ConversationService {
     private boolean blocked(IncomingMessage msg, ChannelAdapter adapter) {
         int gate = guard.inbound(msg);
         String command = msg.text() == null || msg.hasPhoto() || msg.isCallback() ? "" : msg.text().strip().toLowerCase(Locale.ROOT);
-        if (gate != 0 && !(gate == AccountLimits.GATE_CHAT_LOCKED && ConversationPatterns.WHILE_LOCKED.contains(command))) {
+        if (gate != 0 && !(gate == GuardLimits.GATE_CHAT_LOCKED && ConversationPatterns.WHILE_LOCKED.contains(command))) {
             String reason = switch(gate) {
-                case AccountLimits.GATE_BLOCKED -> ConversationMessages.TAI_KHOAN_DANG_BI_KHOA;
-                case AccountLimits.GATE_CHAT_LOCKED -> ConversationMessages.CHAT_DA_KHOA_VAO_CAI.formatted(msg.channel().name());
+                case GuardLimits.GATE_BLOCKED -> ConversationMessages.TAI_KHOAN_DANG_BI_KHOA;
+                case GuardLimits.GATE_CHAT_LOCKED -> ConversationMessages.CHAT_DA_KHOA_VAO_CAI.formatted(msg.channel().name());
                 default -> ConversationMessages.BAN_GUI_QUA_NHANH_VUI;
             };
-            if (gate != AccountLimits.GATE_TOO_FAST && msg.privateChat()) {
+            if (gate != GuardLimits.GATE_TOO_FAST && msg.privateChat()) {
                 if (msg.isCallback()) adapter.acknowledge(msg,reason,null);
                 else adapter.send(msg.externalChatId(), ReplyBuilder.text(reason));
             }

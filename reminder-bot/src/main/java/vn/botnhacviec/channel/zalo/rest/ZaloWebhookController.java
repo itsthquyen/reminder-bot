@@ -10,12 +10,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.ObjectMapper;
+import vn.botnhacviec.channel.IncomingMessageHandler;
 import vn.botnhacviec.channel.zalo.ZaloConfig;
+import vn.botnhacviec.channel.zalo.ZaloProperties;
 import vn.botnhacviec.channel.zalo.ZaloWebhook;
 import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
 import vn.botnhacviec.common.constants.HttpCodes;
-import vn.botnhacviec.config.AppProperties;
-import vn.botnhacviec.conversation.service.ConversationService;
 
 import java.util.concurrent.ExecutorService;
 
@@ -26,18 +26,18 @@ public class ZaloWebhookController {
 
     private static final Logger log = LoggerFactory.getLogger(ZaloWebhookController.class);
 
-    private final ConversationService conversation;
+    private final IncomingMessageHandler conversation;
     private final ExecutorService executor;
     private final ObjectMapper json;
-    private final AppProperties.Zalo cfg;
+    private final ZaloProperties cfg;
 
-    public ZaloWebhookController(ConversationService conversation,
+    public ZaloWebhookController(IncomingMessageHandler conversation,
                                  @Qualifier("messageExecutor") ExecutorService executor,
-                                 ObjectMapper json, AppProperties props) {
+                                 ObjectMapper json, ZaloProperties zalo) {
         this.conversation = conversation;
         this.executor = executor;
         this.json = json;
-        this.cfg = props.zalo();
+        this.cfg = zalo;
     }
 
     @PostMapping(ZaloWebhookApiPatterns.PATH)

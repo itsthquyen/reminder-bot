@@ -4,12 +4,12 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.dashboard.constants.DashboardCodes;
 import vn.botnhacviec.dashboard.constants.DashboardLimits;
@@ -31,14 +31,15 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.note.config.AiProperties;
 import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.reminder.domain.Reminder;
-import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
 import vn.botnhacviec.reminder.service.ReminderService.ActionOutcome;
 import vn.botnhacviec.reminder.service.ReminderService.CreateOutcome;
+import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.service.UserService;
@@ -68,10 +69,11 @@ public class DashboardServiceImpl implements DashboardService {
     private final ChannelRegistry channels;
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
-    private final AppProperties props;
+    private final TelegramProperties telegram;
+    private final AiProperties aiSettings;
 
     public DashboardServiceImpl(UserService users, ReminderService reminders, NoteService notes, AssistantService assistant,
-            ChannelRegistry channels, VietnameseTimeParser parser, TimeProvider time, AppProperties props,
+            ChannelRegistry channels, VietnameseTimeParser parser, TimeProvider time, TelegramProperties telegram, AiProperties aiSettings,
             ExpenseReportService expenseReportService, TeamDashboardService teams) {
         this.teams = teams;
         this.expenseReportService = expenseReportService;
@@ -82,7 +84,8 @@ public class DashboardServiceImpl implements DashboardService {
         this.channels = channels;
         this.parser = parser;
         this.time = time;
-        this.props = props;
+        this.telegram = telegram;
+        this.aiSettings = aiSettings;
     }
 
     @Override
@@ -94,7 +97,7 @@ public class DashboardServiceImpl implements DashboardService {
     public MeDto me(long uid) {
         AppUser u = user(uid);
         return new MeDto(u.getId(), u.getDisplayName() == null ? DashboardMessages.BAN : u.getDisplayName(), u.getTimezone(),
-                assistant.aiEnabled(), props.telegram().username());
+                assistant.aiEnabled(), telegram.username());
     }
 
     @Override
@@ -257,7 +260,7 @@ public class DashboardServiceImpl implements DashboardService {
                 .map(a -> new ChannelAccountDto(a.getChannel().name(), a.getUsername(), a.isDmOpen(), a.isPrimary())).toList();
         return new SettingsDto(u.getDisplayName(), u.getTimezone(), t(u.getDigestTime()), t(u.getQuietFrom()),
                 t(u.getQuietTo()), ctx.personal().effectivePlan(time.now()).name(), assistant.aiEnabled(),
-                assistant.aiEnabled() ? props.ai().model() : null, accs);
+                assistant.aiEnabled() ? aiSettings.model() : null, accs);
     }
 
     @Override

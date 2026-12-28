@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
+import org.springframework.scheduling.config.ScheduledTaskHolder;
 import vn.botnhacviec.aihelp.service.AiHelpService;
 import vn.botnhacviec.note.client.ClaudeClient;
 
@@ -34,5 +35,13 @@ class ServerStartupTest {
     void startsWithoutAi() {
         assertThat(context.getBeansOfType(ClaudeClient.class)).isEmpty();
         assertThat(aiHelp.available()).isFalse();
+    }
+
+    /** Mỗi gói tự đặt lịch bằng @Scheduled. Thiếu một việc ở đây nghĩa là lời nhắc hoặc bản tin sẽ không bao giờ chạy. */
+    @Test
+    void everyPeriodicJobIsScheduled() {
+        var jobs = context.getBean(ScheduledTaskHolder.class).getScheduledTasks().stream().map(Object::toString).toList();
+        assertThat(jobs).anyMatch(j -> j.contains("ReminderDispatchJob.tick")).anyMatch(j -> j.contains("FeatureTickJob.tick"))
+                .anyMatch(j -> j.contains("BriefingJob.tick")).anyMatch(j -> j.contains("TeamSummaryJob.tick"));
     }
 }

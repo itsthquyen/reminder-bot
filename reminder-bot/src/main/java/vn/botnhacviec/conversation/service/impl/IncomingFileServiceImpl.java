@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.common.exception.ApiException;
@@ -14,6 +13,7 @@ import vn.botnhacviec.conversation.service.MediaDraftService;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureRouterService;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.personalfile.service.PersonalFileService;

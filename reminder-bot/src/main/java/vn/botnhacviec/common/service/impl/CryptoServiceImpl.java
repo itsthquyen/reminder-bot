@@ -3,9 +3,9 @@ package vn.botnhacviec.common.service.impl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.config.NotesProperties;
 import vn.botnhacviec.common.constants.CryptoMessages;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.config.AppProperties;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -31,11 +31,11 @@ public class CryptoServiceImpl implements CryptoService {
 
     private final SecretKey key;
 
-    public CryptoServiceImpl(AppProperties props) {
-        this.key = new SecretKeySpec(loadKey(props.notes()), "AES");
+    public CryptoServiceImpl(NotesProperties notesSettings) {
+        this.key = new SecretKeySpec(loadKey(notesSettings), "AES");
     }
 
-    private static byte[] loadKey(AppProperties.Notes cfg) {
+    private static byte[] loadKey(NotesProperties cfg) {
         if (cfg.encryptionKey() != null && !cfg.encryptionKey().isBlank()) {
             byte[] k = Base64.getDecoder().decode(cfg.encryptionKey().strip());
             if (k.length != 32) {

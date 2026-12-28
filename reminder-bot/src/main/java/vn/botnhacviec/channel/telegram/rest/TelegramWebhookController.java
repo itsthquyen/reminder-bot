@@ -9,10 +9,10 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import vn.botnhacviec.channel.telegram.TelegramConfig;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
+import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.channel.telegram.TelegramUpdateHandler;
 import vn.botnhacviec.channel.telegram.constants.TelegramWebhookApiPatterns;
 import vn.botnhacviec.common.constants.HttpCodes;
-import vn.botnhacviec.config.AppProperties;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -32,10 +32,10 @@ public class TelegramWebhookController {
 
     public TelegramWebhookController(TelegramUpdateHandler handler,
                                      @Qualifier("messageExecutor") ExecutorService executor,
-                                     AppProperties props) {
+                                     TelegramProperties telegram) {
         this.handler = handler;
         this.executor = executor;
-        this.secret = props.telegram().webhookSecret().getBytes(StandardCharsets.UTF_8);
+        this.secret = telegram.webhookSecret().getBytes(StandardCharsets.UTF_8);
     }
 
     @PostMapping(TelegramWebhookApiPatterns.PATH)

@@ -1,9 +1,9 @@
-package vn.botnhacviec.account.repository.impl;
+package vn.botnhacviec.guard.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-import vn.botnhacviec.account.dto.ChannelLock;
-import vn.botnhacviec.account.repository.AccountGuardRepository;
+import vn.botnhacviec.guard.dto.ChannelLock;
+import vn.botnhacviec.guard.repository.AccountGuardRepository;
 
 import java.security.*;
 import java.time.*;

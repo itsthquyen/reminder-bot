@@ -4,9 +4,9 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
+import vn.botnhacviec.reminder.config.BillingProperties;
 import vn.botnhacviec.reminder.constants.ReminderConstants;
 import vn.botnhacviec.reminder.constants.ReminderMessages;
 import vn.botnhacviec.reminder.constants.ReminderPatterns;
@@ -30,13 +30,13 @@ public class ReminderServiceImpl implements ReminderService {
 
     private final ReminderRepository reminders;
     private final TimeProvider time;
-    private final AppProperties props;
+    private final BillingProperties billing;
     private final ApplicationEventPublisher events;
 
-    public ReminderServiceImpl(ReminderRepository reminders, TimeProvider time, AppProperties props, ApplicationEventPublisher events) {
+    public ReminderServiceImpl(ReminderRepository reminders, TimeProvider time, BillingProperties billing, ApplicationEventPublisher events) {
         this.reminders = reminders;
         this.time = time;
-        this.props = props;
+        this.billing = billing;
         this.events = events;
     }
 
@@ -75,7 +75,7 @@ public class ReminderServiceImpl implements ReminderService {
     }
 
     private Optional<String> checkLimits(UserContext ctx, boolean recurring, Instant now) {
-        AppProperties.Billing b = props.billing();
+        BillingProperties b = billing;
         if (!b.enforceLimits() || ctx.personal().effectivePlan(now) != Workspace.Plan.FREE) {
             return Optional.empty();
         }

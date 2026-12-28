@@ -6,13 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ChannelAdapter;
-import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.IncomingMessage.Mention;
+import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.channel.domain.ChannelAccount;
+import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.GroupConversationMessages;
@@ -29,11 +30,10 @@ import vn.botnhacviec.planner.service.PlannerTalkService;
 import vn.botnhacviec.team.domain.ShareLink;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.dto.TaskAssignment;
-import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.service.TeamService.ChangeOutcome;
+import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
 import vn.botnhacviec.user.domain.AppUser;
-import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.service.UserService;
@@ -58,20 +58,20 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     private final TeamService team;
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
-    private final AppProperties props;
+    private final TelegramProperties telegram;
     private final ConversationFocusService focus;
     private final GroupFeatureReplyService features;
     private record AssignedTask(long id,Instant deadline) {}
 
     public GroupConversationServiceImpl(UserService users, TeamService team, VietnameseTimeParser parser, TimeProvider time,
-                             AppProperties props,ConversationFocusService focus,GroupFeatureReplyService features) {
+                             TelegramProperties telegram,ConversationFocusService focus,GroupFeatureReplyService features) {
         this.features = features;
         this.focus=focus;
         this.users = users;
         this.team = team;
         this.parser = parser;
         this.time = time;
-        this.props = props;
+        this.telegram = telegram;
     }
 
     @Override
@@ -93,7 +93,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             int at = cmd.indexOf('@');
             if (at >= 0) {
                 String target = cmd.substring(at + 1);
-                String me = props.telegram().username();
+                String me = telegram.username();
                 if (me != null && !me.isBlank() && !target.equalsIgnoreCase(me)) {
                     return; // lệnh gửi cho bot khác trong nhóm
                 }
@@ -149,7 +149,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     }
 
     private boolean isBot(Mention m) {
-        String me = props.telegram().username();
+        String me = telegram.username();
         return me != null && !me.isBlank() && me.equalsIgnoreCase(m.username());
     }
 
@@ -383,7 +383,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     }
 
     private String botName() {
-        return props.telegram().username();
+        return telegram.username();
     }
 
     private record Reply(ChannelAdapter adapter, String chatId) {

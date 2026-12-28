@@ -1,4 +1,4 @@
-package vn.botnhacviec.account.constants;
+package vn.botnhacviec.guard.constants;
 
 /** Câu trả lời của AccountGuardService. Chỗ %s được điền bằng formatted(). */
 public final class AccountGuardMessages {

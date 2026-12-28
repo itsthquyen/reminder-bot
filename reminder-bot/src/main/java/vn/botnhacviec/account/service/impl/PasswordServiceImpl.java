@@ -10,13 +10,14 @@ import vn.botnhacviec.account.constants.PasswordMessages;
 import vn.botnhacviec.account.constants.PasswordPatterns;
 import vn.botnhacviec.account.dto.CredentialsDto;
 import vn.botnhacviec.account.repository.PasswordRepository;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.guard.constants.GuardLimits;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.user.service.UserService;
@@ -52,7 +53,7 @@ public class PasswordServiceImpl implements PasswordService {
     }
 
     private static byte[] derive(String password, byte[] salt, int rounds) {
-        var spec = new PBEKeySpec(password.toCharArray(), salt, rounds, AccountLimits.HASH_BITS);
+        var spec = new PBEKeySpec(password.toCharArray(), salt, rounds, GuardLimits.HASH_BITS);
         try {
             return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
         } catch (GeneralSecurityException e) {
@@ -61,7 +62,7 @@ public class PasswordServiceImpl implements PasswordService {
     }
 
     private static String hash(String password) {
-        byte[] salt = new byte[AccountLimits.SALT_BYTES];
+        byte[] salt = new byte[GuardLimits.SALT_BYTES];
         RANDOM.nextBytes(salt);
         var b64 = Base64.getEncoder();
         return ROUNDS + ":" + b64.encodeToString(salt) + ":" + b64.encodeToString(derive(password, salt, ROUNDS));
@@ -70,7 +71,7 @@ public class PasswordServiceImpl implements PasswordService {
     private static boolean matches(String password, String stored) {
         if (password == null || password.length() > AccountLimits.MAX_PASSWORD) return false;
         if (stored == null) {
-            derive(password, new byte[AccountLimits.SALT_BYTES], ROUNDS);
+            derive(password, new byte[GuardLimits.SALT_BYTES], ROUNDS);
             return false;
         }
         String[] parts = stored.split(":");

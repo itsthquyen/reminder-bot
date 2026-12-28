@@ -5,17 +5,17 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ResponseStatus;
-import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.config.AuthInterceptor;
+import vn.botnhacviec.common.utils.WebRequests;
 import vn.botnhacviec.expense.dto.MoneyPlanDecision;
 import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.expense.service.MoneyPlanService;
 import vn.botnhacviec.expense.service.TransactionInterpreterService;
+import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.constants.WalletApiMessages;
 import vn.botnhacviec.wallet.dto.WalletOverviewDto;
@@ -64,12 +64,12 @@ public class WalletController {
     }
 
     @GetMapping
-    public WalletOverviewDto get(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
+    public WalletOverviewDto get(@RequestAttribute(WebRequests.USER_ID) Long uid) {
         return new WalletOverviewDto(wallets.list(uid),plans.history(uid,true),plans.history(uid,false),interpreter.enabled());
     }
 
     @PostMapping("/preview")
-    public WalletPreviewDto preview(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestHeader("Authorization") String auth,
+    public WalletPreviewDto preview(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestHeader("Authorization") String auth,
                            @RequestBody WalletRequestDto body) {
         policy.check(uid);
         if(body.text()==null || body.text().isBlank() || body.text().length()>1500) throw ApiException.badRequest(WalletApiMessages.NHAP_TOI_DA_KY_TU);
@@ -90,7 +90,7 @@ public class WalletController {
 
     @Transactional
     @PostMapping("/{token}/confirm")
-    public WalletReceiptDto confirm(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestHeader("Authorization") String auth,
+    public WalletReceiptDto confirm(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestHeader("Authorization") String auth,
                            @PathVariable UUID token) {
         policy.check(uid);
         guard.lockRow(uid);
@@ -108,7 +108,7 @@ public class WalletController {
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{token}")
-    public void cancel(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestHeader("Authorization") String auth,@PathVariable UUID token) {
+    public void cancel(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestHeader("Authorization") String auth,@PathVariable UUID token) {
         repository.deleteFinanceProposalByTokenAndUserIdAndScopeKey(token.toString(), uid, scope(auth));
     }
 }

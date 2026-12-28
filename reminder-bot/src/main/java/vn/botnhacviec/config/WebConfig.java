@@ -1,23 +1,11 @@
 package vn.botnhacviec.config;
 
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-
-    private final AuthInterceptor auth;
-
-    public WebConfig(AuthInterceptor auth) {
-        this.auth = auth;
-    }
-
-    @Override
-    public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(auth).addPathPatterns("/api/app/**");
-    }
 
     /** Dashboard (React) nằm ở /app/ — trang gốc chuyển hướng tới đó. */
     @Override

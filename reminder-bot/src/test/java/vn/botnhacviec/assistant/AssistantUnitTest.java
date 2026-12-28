@@ -1,9 +1,9 @@
 package vn.botnhacviec.assistant;
 
 import org.junit.jupiter.api.Test;
+import vn.botnhacviec.common.config.NotesProperties;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.common.service.impl.CryptoServiceImpl;
-import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.note.client.AnthropicClaudeClient;
 import vn.botnhacviec.note.utils.ImageTypeDetector;
 import vn.botnhacviec.note.utils.NoteSearchRanker;
@@ -15,13 +15,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class AssistantUnitTest {
 
-    private static AppProperties.Notes notesCfg(String key) {
-        return new AppProperties.Notes(key, "target/test-data", true);
-    }
-
-    private static AppProperties props(String key) {
-        return new AppProperties("http://localhost", "Asia/Ho_Chi_Minh", null, null, null, null, null,
-                new AppProperties.Ai(false, null, "claude-opus-5-5", "medium", 300), notesCfg(key));
+    private static NotesProperties props(String key) {
+        return new NotesProperties(key, "target/test-data", true);
     }
 
     private static final String KEY_A = Base64.getEncoder().encodeToString(new byte[32]);

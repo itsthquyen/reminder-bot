@@ -1,7 +1,7 @@
 package vn.botnhacviec.channel;
 
 import vn.botnhacviec.channel.constants.OutgoingMessageMessages;
-import vn.botnhacviec.user.domain.ChannelAccount;
+import vn.botnhacviec.channel.domain.ChannelAccount;
 
 import java.time.Instant;
 import java.util.Optional;

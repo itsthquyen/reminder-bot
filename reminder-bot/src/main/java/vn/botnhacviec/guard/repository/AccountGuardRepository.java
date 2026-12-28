@@ -1,6 +1,6 @@
-package vn.botnhacviec.account.repository;
+package vn.botnhacviec.guard.repository;
 
-import vn.botnhacviec.account.dto.ChannelLock;
+import vn.botnhacviec.guard.dto.ChannelLock;
 
 import java.security.*;
 import java.time.*;

@@ -2,8 +2,8 @@ package vn.botnhacviec.user.service;
 
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.user.domain.AppUser;
-import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.dto.UserContext;
 
 import java.time.LocalTime;

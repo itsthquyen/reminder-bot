@@ -1,4 +1,4 @@
-package vn.botnhacviec.account.service.impl;
+package vn.botnhacviec.guard.service.impl;
 
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
@@ -11,18 +11,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
-import vn.botnhacviec.account.constants.AccountGuardConstants;
-import vn.botnhacviec.account.constants.AccountGuardMessages;
-import vn.botnhacviec.account.constants.AccountGuardPatterns;
-import vn.botnhacviec.account.constants.AccountLimits;
-import vn.botnhacviec.account.repository.AccountGuardRepository;
-import vn.botnhacviec.account.service.AccountGuardService;
-import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.common.utils.SessionTokens;
+import vn.botnhacviec.guard.constants.AccountGuardConstants;
+import vn.botnhacviec.guard.constants.AccountGuardMessages;
+import vn.botnhacviec.guard.constants.AccountGuardPatterns;
+import vn.botnhacviec.guard.constants.GuardLimits;
+import vn.botnhacviec.guard.repository.AccountGuardRepository;
+import vn.botnhacviec.guard.service.AccountGuardService;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -76,9 +76,9 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     public synchronized int take(String key, int max) {
         long now = now();
         var q = buckets.computeIfAbsent(key, k -> new ArrayDeque<>());
-        if (buckets.size() > AccountLimits.MAX_RATE_BUCKETS) buckets.remove(buckets.keySet().iterator().next());
-        while (!q.isEmpty() && q.peekFirst() <= now - AccountLimits.RATE_WINDOW_SECONDS) q.removeFirst();
-        if (q.size() > max) return AccountLimits.GATE_TOO_FAST;
+        if (buckets.size() > GuardLimits.MAX_RATE_BUCKETS) buckets.remove(buckets.keySet().iterator().next());
+        while (!q.isEmpty() && q.peekFirst() <= now - GuardLimits.RATE_WINDOW_SECONDS) q.removeFirst();
+        if (q.size() > max) return GuardLimits.GATE_TOO_FAST;
         q.addLast(now);
         return q.size() > max ? 1 : 0;
     }
@@ -98,11 +98,11 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         var rows = repository.findChannelAccountByChannelAndExternalUserId(msg.channel().name(), msg.externalUserId());
         if (rows.isEmpty()) return 0;
         var row = rows.getFirst();
-        if (Boolean.TRUE.equals(row.get("suspended"))) return AccountLimits.GATE_BLOCKED;
+        if (Boolean.TRUE.equals(row.get("suspended"))) return GuardLimits.GATE_BLOCKED;
         result = take("user/" + row.get("user_id"), limit);
         if (result != 0) return result;
         if (msg.privateChat() && Boolean.TRUE.equals(row.get("secured"))
-                && locked(msg.channel().name(), ((Number)row.get("unlocked_until")).longValue())) return AccountLimits.GATE_CHAT_LOCKED;
+                && locked(msg.channel().name(), ((Number)row.get("unlocked_until")).longValue())) return GuardLimits.GATE_CHAT_LOCKED;
         return 0;
     }
 
@@ -199,7 +199,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         repository.updateChannelAccountUnlockedUntilByUserIdAndChannel2(uid);
     }
     private static byte[] derive(String pin, byte[] salt) {
-        var spec = new PBEKeySpec(pin.toCharArray(), salt, AccountLimits.PIN_ROUNDS, AccountLimits.HASH_BITS);
+        var spec = new PBEKeySpec(pin.toCharArray(), salt, GuardLimits.PIN_ROUNDS, GuardLimits.HASH_BITS);
         try { return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded(); }
         catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
         finally { spec.clearPassword(); }
@@ -220,8 +220,8 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         String[] hash = crypto.decryptText(cipher).split(":");
         if (!valid(pin) || !MessageDigest.isEqual(Base64.getDecoder().decode(hash[1]),derive(pin,Base64.getDecoder().decode(hash[0])))) {
             int n = ((Number)row.get("pin_failures")).intValue()+1;
-            repository.updateAppUserPinFailuresPinRetryAtById(n>=AccountLimits.MAX_PIN_FAILURES?0:n, n>=AccountLimits.MAX_PIN_FAILURES?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
-            throw new ApiException(n>=AccountLimits.MAX_PIN_FAILURES?HttpCodes.TOO_MANY_REQUESTS:HttpCodes.FORBIDDEN, n>=AccountLimits.MAX_PIN_FAILURES?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
+            repository.updateAppUserPinFailuresPinRetryAtById(n>=GuardLimits.MAX_PIN_FAILURES?0:n, n>=GuardLimits.MAX_PIN_FAILURES?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
+            throw new ApiException(n>=GuardLimits.MAX_PIN_FAILURES?HttpCodes.TOO_MANY_REQUESTS:HttpCodes.FORBIDDEN, n>=GuardLimits.MAX_PIN_FAILURES?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
         }
         repository.updateAppUserPinFailuresPinRetryAtById2(uid);
     }
@@ -231,7 +231,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     public void setPin(long uid,String current,String next,String session) {
         if (!valid(next)) throw ApiException.badRequest(AccountGuardMessages.PIN_CAN_6_12_CHU);
         verify(uid,current,false);
-        byte[] salt = new byte[AccountLimits.SALT_BYTES];
+        byte[] salt = new byte[GuardLimits.SALT_BYTES];
         RANDOM.nextBytes(salt);
         var enc = Base64.getEncoder();
         var hash = enc.encodeToString(salt)+":"+enc.encodeToString(derive(next,salt));
