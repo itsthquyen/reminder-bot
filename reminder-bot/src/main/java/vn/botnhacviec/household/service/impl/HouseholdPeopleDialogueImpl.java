@@ -74,6 +74,10 @@ public class HouseholdPeopleDialogueImpl implements HouseholdPeopleDialogue {
     public Optional<FeatureResult> answer(FeatureMessage message, HouseholdBook book, FeatureContext context) {
         var confirmed = confirm(message, book, context);
         if (confirmed.isPresent()) return confirmed;
+        if(message.folded().startsWith("moi ") && message.folded().endsWith(" vao")) {
+            var invitation=invites(message,book);
+            if(invitation.isPresent()) return invitation;
+        }
         return help(message, book).or(() -> invites(message, book)).or(() -> roles(message, book)).or(() -> leaving(message, book));
     }
 

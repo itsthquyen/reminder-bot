@@ -30,6 +30,8 @@ import static vn.botnhacviec.household.constants.HouseholdPatterns.*;
 public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
 
     private static final String PERSONAL = "personal";
+    @org.springframework.beans.factory.annotation.Autowired
+    private vn.botnhacviec.wallet.service.WalletService personalWallets;
 
     private final HouseholdService households;
     private final FeatureContextService contexts;
@@ -199,7 +201,7 @@ public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
         String name = book.wallet().getName();
         if (BALANCE.matcher(said).matches()) return Optional.of(FeatureResult.of("WALLET_BALANCE").with("wallet", name)
                 .say(HouseholdMessages.BALANCE.formatted(name, money(book.balance()), money(book.wallet().getOpening() + book.sum(HouseholdEntryKind.CONTRIBUTION)), money(book.sum(HouseholdEntryKind.EXPENSE)))));
-        if (PERSONAL_BALANCE.matcher(said).matches()) return Optional.of(FeatureResult.of("WALLET_BALANCE").with("wallet", PERSONAL).run(HouseholdMessages.PERSONAL_BALANCE));
+        if (PERSONAL_BALANCE.matcher(said).matches()) return Optional.of(FeatureResult.of("WALLET_BALANCE").with("wallet", PERSONAL).say(personalWallets.show(message.userId())));
         if (MY_OWN.matcher(said).matches()) return Optional.of(FeatureResult.of("REPORT_TOTAL").with("wallet", PERSONAL).run(HouseholdMessages.PERSONAL_REPORT));
         Matcher alert = ALERT.matcher(said);
         if (alert.matches()) {

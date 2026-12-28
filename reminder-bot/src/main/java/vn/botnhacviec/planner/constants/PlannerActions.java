@@ -26,6 +26,9 @@ public final class PlannerActions {
     private static final PlannerField REASON = ask(TEXT, "Lý do là gì?");
 
     private static final List<PlannerAction> ALL = List.of(
+            of("ton", LICH, "Việc đã quá hạn", "77"),
+            of("henDem", null, "Đặt cuộc hẹn có giờ chuẩn bị", "68|{1} {2}|{3}|{0}|{4}",
+                    ask(TEXT,"Hẹn việc gì?"),DAY_FIELD,TIME_FIELD,ask(MINUTES,"Kéo dài bao lâu?"),ask(MINUTES,"Chừa bao lâu trước giờ hẹn?")),
             of("hen", LICH, "➕ Đặt cuộc hẹn", "68|{1} {2}|{3}|{0}", ask(TEXT, "Hẹn việc gì? Ví dụ “gặp khách”."), DAY_FIELD, TIME_FIELD, ask(MINUTES, "Kéo dài bao lâu?")),
             of("doi", LICH, "🕒 Dời một lịch", "72|{0}|{1} {2}", ask(REMINDER_ONCE, "Dời lịch nào?"), ask(DAY, "Dời sang ngày nào?"), TIME_FIELD),
             of("saptoi", LICH, "📋 Lịch sắp tới", "67"),

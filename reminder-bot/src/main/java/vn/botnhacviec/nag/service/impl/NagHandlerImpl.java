@@ -65,6 +65,14 @@ public class NagHandlerImpl implements FeatureHandler {
     public Optional<FeatureResult> handle(FeatureMessage message) {
         String said = message.folded();
         if (NOT_A_REQUEST.matcher(said).matches()) return Optional.empty();
+        var ordinal=vn.botnhacviec.feature.constants.IntentBoundary.ORDINAL.matcher(said);
+        if(ordinal.matches()) {
+            var list=reminders.upcoming(message.userId()).stream().sorted(java.util.Comparator.comparing(Reminder::getId)).toList();
+            int index=ordinal.group(1).equals("cuoi")?list.size()-1:ItemWords.ordinal(said,list.size());
+            int every=Integer.parseInt(ordinal.group(2));
+            if(index<0 || index>=list.size() || every<1) return Optional.of(FeatureResult.ask(NagMessages.WHICH));
+            return Optional.of(enable(message,List.of(list.get(index)),every,null));
+        }
         var answered = nags.ringing(message.userId()).flatMap(nag -> reminders.any(message.userId(), nag.reminderId()).flatMap(r -> answer(message, nag, r)));
         if (answered.isPresent()) return answered;
         return setting(message).or(() -> status(message)).or(() -> off(message)).or(() -> on(message));
@@ -72,6 +80,21 @@ public class NagHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> followUp(FeatureMessage message, FeatureContext context) {
+        var timed=ADD_TIMED.matcher(message.folded());
+        if(!message.question() && timed.matches() && !HAS_INSIST.matcher(message.folded()).matches()) {
+            var parsed=parser.parse(ChatLanguage.reminder(message.original(timed,1)),message.now());
+            if(parsed.ok() && !parsed.timeDefaulted()) {
+                return Optional.of(switch(reminders.create(message.context(),parsed,message.raw())) {
+                    case ReminderService.CreateOutcome.LimitReached limit -> FeatureResult.ask(limit.reason());
+                    case ReminderService.CreateOutcome.Created created -> {
+                        var reminder=created.reminder();
+                        memory.touchedReminder(message.accountId(),reminder.getId());
+                        yield FeatureResult.of("REMINDER_ADD").with("item",reminder.getContent())
+                                .say(ADDED_TIMED.formatted(reminder.getContent(),VnFormat.when(parsed.eventAt(),message.today())));
+                    }
+                });
+            }
+        }
         var every = EVERY_ONLY.matcher(message.folded());
         if (every.matches() && !context.value().isEmpty()) return byId(message, context.value()).map(r -> enable(message, List.of(r), Integer.valueOf(every.group(1)), null));
         if (!context.at(ASK_MINUTES)) return Optional.empty();
@@ -253,13 +276,16 @@ public class NagHandlerImpl implements FeatureHandler {
         var upcoming = reminders.upcoming(message.userId());
         var newest = upcoming.stream().sorted(java.util.Comparator.comparing(Reminder::getId)).toList();
         if (BOTH.matcher(message.folded()).matches() && newest.size() > 1) return Optional.of(newest.subList(newest.size() - 2, newest.size()));
-        int at = ItemWords.ordinal(message.folded(), newest.size());
-        if (at >= 0) return Optional.of(List.of(newest.get(at)));
         var named = ITEM_MENTION.matcher(message.folded());
         if (named.matches()) {
             var hit = ItemWords.find(upcoming, Reminder::getContent, named.group(1) != null ? named.group(1) : named.group(2));
             if (hit.isPresent()) return hit.map(List::of);
+            String label=named.group(1)!=null?named.group(1):named.group(2);
+            if(!label.equals("nay") && !label.equals("do") && ItemWords.ordinal(message.folded(),newest.size())<0)
+                return Optional.empty();
         }
+        int at = ItemWords.ordinal(message.folded(), newest.size());
+        if (at >= 0) return Optional.of(List.of(newest.get(at)));
         Long recent = memory.recent(message.accountId()).reminder();
         return recent == null ? Optional.empty() : reminders.any(message.userId(), recent)
                 .filter(r -> r.getStatus() != Reminder.Status.CANCELLED).map(List::of);

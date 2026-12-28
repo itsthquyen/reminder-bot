@@ -229,6 +229,8 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
         Matcher without = COMPARE_WITHOUT.matcher(said);
         if (without.matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 1), List.of(message.original(without, 1))).with("exclude", message.original(without, 1)));
         if (MONTHLY_AVERAGE.matcher(said).matches()) return Optional.of(average(message));
+        if(vn.botnhacviec.feature.constants.IntentBoundary.DAY_PEAK.matcher(said).matches())
+            return Optional.of(FeatureResult.of("REPORT_LARGEST").with("by","day").say(insights.largestDay(message.userId(),today)));
         if (LARGEST_MONTH.matcher(said).matches()) return Optional.of(FeatureResult.of("REPORT_LARGEST").with("by", "month").say(insights.largestMonth(message.userId(), today)));
         Matcher other = OTHER_CATEGORY.matcher(said);
         if (!other.matches() || ExpenseCategory.find(other.group(1)) == null) return Optional.empty();

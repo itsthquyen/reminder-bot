@@ -50,6 +50,9 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
         var message = FeatureMessage.of(context, text, time.nowIn(context.user().zone()));
         if (message.text().isEmpty()) return Optional.empty();
         var talking = contexts.current(message.accountId());
+        var clarification=vn.botnhacviec.feature.constants.IntentBoundary.clarify(text,
+                talking.filter(c->c.kind()==vn.botnhacviec.feature.constants.FeatureKind.TRANSFER_QR).isPresent());
+        if(clarification!=null) return announce(message,FeatureResult.ask(clarification));
         if (talking.isPresent()) for (var handler : handlers) {
             if (handler.kind() != talking.get().kind()) continue;
             var result = attempt(handler, () -> handler.followUp(message, talking.get()));

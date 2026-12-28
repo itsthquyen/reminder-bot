@@ -13,7 +13,7 @@ public final class PlannerTalkText {
     public static final String STEP = "%s · bước %d/%d\n%s";
     public static final String OPTIONAL = "\nKhông cần thì bấm Bỏ qua.";
     public static final String TYPE_NAME = "\nKhông thấy? Gõ vài chữ trong tên.";
-    public static final String TYPE_IN_GROUP = "\nTrong nhóm, gõ /plan rồi tới câu trả lời.";
+    public static final String TYPE_IN_GROUP = "\nTrong nhóm, mở đầu câu trả lời bằng “bot ơi” hoặc /plan.";
     public static final String NOTHING_TO_PICK = "Chưa có mục nào để chọn ở bước “%s”.";
     public static final String STOPPED = "Đã dừng. Chưa có gì thay đổi.";
     public static final String STALE = "Nút này đã dùng rồi hoặc hết hạn. Không có gì thay đổi thêm.";

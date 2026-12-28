@@ -38,6 +38,7 @@ public interface SpendingInsightService {
 
     String describeLargest(long userId, String category, LocalDate from, LocalDate today);
 
+    String largestDay(long userId, LocalDate today);
     String largestMonth(long userId, LocalDate today);
 
     String weeklyReport(long userId, LocalDate anyDay, boolean brief);

@@ -174,6 +174,15 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
     }
 
     @Override
+    public String largestDay(long userId, LocalDate today) {
+        var days=new java.util.TreeMap<LocalDate,Long>();
+        rows(userId,null,today.withDayOfMonth(1),today.plusDays(1),List.of()).forEach(r->days.merge(r.day(),r.amount(),Long::sum));
+        return days.entrySet().stream().max(Map.Entry.comparingByValue())
+                .map(e->InsightMessages.LARGEST_DAY.formatted(SpendingText.DAY.format(e.getKey()),money(e.getValue())))
+                .orElse(InsightMessages.NO_DAYS);
+    }
+
+    @Override
     public String largestMonth(long userId, LocalDate today) {
         var months = new HashMap<Integer, Long>();
         rows(userId, null, today.withDayOfYear(1), today.plusDays(1), List.of()).forEach(r -> months.merge(r.day().getMonthValue(), r.amount(), Long::sum));

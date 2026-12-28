@@ -20,6 +20,8 @@ public interface PlannerTalkService {
      */
     Optional<OutgoingMessage> said(UserContext user, Workspace group, String chat, String text, boolean buttons);
 
+    Optional<OutgoingMessage> spokenGroup(UserContext user, Workspace group, String chat, String text);
+
     PlannerScreen pressed(UserContext user, Workspace group, String chat, String data);
 
     /** Bỏ câu hỏi đang dở vì người dùng đã chuyển sang việc khác. */

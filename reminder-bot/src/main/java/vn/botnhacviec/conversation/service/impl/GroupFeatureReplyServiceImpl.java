@@ -16,12 +16,30 @@ public class GroupFeatureReplyServiceImpl implements GroupFeatureReplyService {
 
     private final GroupFeatureRouter features;
 
-    public GroupFeatureReplyServiceImpl(GroupFeatureRouter features) {
+    private final vn.botnhacviec.planner.service.PlannerTalkService planner;
+    private final vn.botnhacviec.team.service.TeamService team;
+    private final vn.botnhacviec.user.service.UserService users;
+
+    public GroupFeatureReplyServiceImpl(GroupFeatureRouter features,
+            @org.springframework.context.annotation.Lazy vn.botnhacviec.planner.service.PlannerTalkService planner,
+            vn.botnhacviec.team.service.TeamService team,vn.botnhacviec.user.service.UserService users) {
         this.features = features;
+        this.planner=planner;
+        this.team=team;
+        this.users=users;
     }
 
     @Override
     public boolean answer(IncomingMessage message, String spoken, ChannelAdapter adapter) {
+        if(spoken!=null) {
+            var speaker=users.resolve(message);
+            var room=team.ensureGroup(message.channel(),message.externalChatId(),message.chatTitle(),speaker.user());
+            var answer=planner.spokenGroup(speaker,room,message.externalChatId(),spoken);
+            if(answer.isPresent()) {
+                adapter.send(message.externalChatId(),answer.get());
+                return true;
+            }
+        }
         var result = features.route(message, spoken == null ? message.text() : spoken.strip(), spoken != null);
         if (result.isEmpty()) return false;
         if (result.get().reply() == null) return true;

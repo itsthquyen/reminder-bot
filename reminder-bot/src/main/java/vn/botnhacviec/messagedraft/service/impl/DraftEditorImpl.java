@@ -153,7 +153,12 @@ public class DraftEditorImpl implements DraftEditor {
         if (name.matches()) return Optional.of(show(message, draft.with(Draft.NAME, message.original(name, 1)), set.with("name", message.original(name, 1))));
         Matcher both = BOTH.matcher(said);
         if (both.matches()) return Optional.of(show(message, draft.with(Draft.TO, message.original(both, 1)).with(Draft.NAME, null), FeatureResult.of("DRAFT_NEW").with("recipient", message.original(both, 1))));
-        Matcher to = RECIPIENT.matcher(said);
+        Matcher to = vn.botnhacviec.feature.constants.IntentBoundary.LANDLORD.matcher(vn.botnhacviec.language.utils.ChatLanguage.fold(message.raw()));
+        if(to.matches()) {
+            String recipient=message.raw().substring(to.start(1)).strip();
+            return Optional.of(show(message,draft.with(Draft.TO,recipient).with(Draft.ME,null),set.with("recipient",recipient)));
+        }
+        to=RECIPIENT.matcher(said);
         return to.matches() ? Optional.of(show(message, draft.with(Draft.TO, message.original(to, 1)).with(Draft.ME, null), set.with("recipient", message.original(to, 1)))) : Optional.empty();
     }
 

@@ -155,7 +155,8 @@ public class JournalHandlerImpl implements FeatureHandler {
             return Optional.of(FeatureResult.of("JOURNAL_ADD").with("mood", SCORE.matcher(said).matches() ? mood.get() : null).say(JournalMessages.MOOD_ONLY.formatted(JournalReaderImpl.name(day), mood.get())));
         }
         boolean business = message.question() || OTHER_BUSINESS.matcher(said).matches() || MoneyWordsReader.first(message.text()).isPresent() || guard.isOrder(kind(), message.text());
-        return business ? Optional.empty() : Optional.of(add(message, day, message.raw().strip()));
+        String entryText=vn.botnhacviec.feature.constants.IntentBoundary.FILLER.matcher(message.raw().strip()).replaceFirst("");
+        return business || entryText.isBlank() ? Optional.empty() : Optional.of(add(message, day, entryText));
     }
 
     private static Optional<Integer> mood(String said) {

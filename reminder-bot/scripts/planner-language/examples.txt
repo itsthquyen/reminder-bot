@@ -1,0 +1,146 @@
+# Nhãn hành động, rồi các cách nói. Thứ tự ô theo PlannerActions. Dữ liệu giả.
+hen|hẹn {0} lúc {t2}|đặt hẹn {0} vào {d1}|{d1} {t2} {0} khoảng {m3}|hẹn {0} {d1} {t2} trong {m3}|đặt cuộc hẹn|đặt lịch hẹn {0}|hẹn {0} {d1} lúc {t2} trong {m3}|{d1} {t2} {0} trong {m3}|hẹn {0} lúc {t2} {d1} khoảng {m3}|đặt hẹn {0} {d1} {t2}|đặt lịch {0} {d1} lúc {t2} trong {m3}|hẹn {0} {d1} lúc {t2}|{d1} lúc {t2} hẹn {0} trong {m3}|tạo cuộc hẹn {0} vào {d1}
+trung|kiểm tra trùng lịch|{d0} {t1} trong {m2} có trùng lịch không|{d0} lúc {t1} có vướng lịch gì không|kiểm tra lịch {d0} lúc {t1} trong {m2}|có trùng lịch {d0} lúc {t1} không|{d0} {t1} có trùng lịch không
+trong|{d0} rảnh {m1} lúc nào|tìm khung trống {m1} {d0}|tìm giờ trống|tìm giờ trống {d0} trong {m1}|{d0} rảnh lúc nào trong {m1}|{d0} có rảnh {m1} không|{d0} có khung giờ nào trống {m1} không|tìm {m1} rảnh {d0}|{d0} trống lúc nào để {2} {m1}|{d0} rảnh lúc nào để {2} {m1}|xem giờ trống {d0}|tìm chỗ trống {m1} vào {d0}
+khung|giờ làm việc từ {t0} đến {t1}|đổi khung giờ làm việc từ {t0} tới {t1}
+dem|chừa giờ chuẩn bị|chừa {m1} trước lịch {0}|chừa {m1} đi đường trước {0}|thêm {m1} chuẩn bị cho {0}|dành {m1} trước buổi {0} để chuẩn bị
+doi|dời một lịch|dời lịch {0} sang {d1} {t2}|chuyển lịch {0} sang {t2} {d1}|dời cuộc hẹn {0} sang {d1} lúc {t2}|dời lịch {0} sang {d1}|đổi giờ hẹn {0} thành {t2} {d1}|lùi lịch {0} sang {d1} lúc {t2}
+loat|dời cả ngày|dời toàn bộ lịch {d0} sang {d1}|dời hết lịch {d0} sang {d1} trừ {2}|chuyển tất cả lịch {d0} sang {d1}|dời việc cá nhân {d0} sang {d1} trừ {2}|dời cả lịch {d0} sang {d1}
+rieng|đổi riêng buổi tới|riêng buổi {0} tới đổi sang {t1}|chỉ dời buổi {0} kế tiếp sang {t1}|đổi riêng lịch {0} lần tới thành {t1}
+cakip|tạo lịch ca theo chu kỳ|xếp lịch làm ca từ {d0} lặp {n2} chu kỳ|lịch ca từ {d0} theo chu kỳ {1} lặp {n2} lần|làm ca luân phiên từ {d0}|xếp ca xoay vòng
+nghi|bật chế độ đi nghỉ|nghỉ từ {d0} đến hết {d1} vẫn nhắc {2}|đi nghỉ từ {d0} đến {d1}|tạm ngừng nhắc từ {d0} tới {d1}|nghỉ từ {d0} đến {d1} trừ {2}
+huynghi|hủy kỳ nghỉ từ {d0}|bỏ chế độ đi nghỉ từ {d0}
+ton|còn việc gì tồn|còn việc nào quá hạn|xem lịch quá hạn|việc gì trễ hạn rồi|xem việc tồn đọng
+quahan|dọn lịch quá hạn|xử lý việc quá hạn {0}|dọn việc trễ hạn
+viec|thêm việc chờ|thêm việc chờ {0}|để đó khi nào rảnh thì {0}|lúc nào rảnh thì {0}|thêm {0} vào danh sách việc chờ|thêm việc {0} mất {m1} hạn {d3}|thêm việc {0} mất {m1} thuộc dự án {4}|việc chờ {0} khoảng {m1}|thêm việc chờ {0} mất {m1} hạn {d3} dự án {4}
+dsviec|xem việc đang chờ|có việc gì chưa xếp lịch|cho xem hộp việc chờ
+xongviec|đánh dấu xong việc {0}|hoàn thành việc chờ {0}
+ranh|đang rảnh nên làm gì|rảnh {m0} nên làm gì|có {m0} thì làm gì|giờ có {m0} thì làm gì|có việc nào làm trong {m0} không|tôi rảnh {m0} làm gì bây giờ
+chia|chia việc thành nhiều buổi|chia {m1} {0} thành {n2} buổi đến {d3}|chia {m1} {0} thành {n2} buổi|chia {0} thành {n2} buổi mỗi tuần|chia {0} tổng {m1} thành {n2} buổi trước {d3}|chia {m1} {0} thành {n2} buổi tuần này
+sau|đặt việc phụ thuộc|chỉ {0} sau khi xong {1}|{0} sau khi hoàn thành {1}|làm {0} sau khi xong {1}|việc {0} phải chờ {1} xong
+luumau|lưu dự án {0} làm mẫu|tạo mẫu từ dự án {0}|dùng {0} làm mẫu dự án
+taomau|tạo dự án {1} theo mẫu {0} từ {d2}|tạo dự án từ mẫu {0}|làm dự án mới theo mẫu {0}
+nguoc|lập kế hoạch ngược|tính ngược từ hạn {0} {d1}|{d1} {0} cần làm trước những gì|hạn {0} là {d1} gồm {2}|lên kế hoạch ngược cho {0} hạn {d1}
+cho|chờ phản hồi|chờ {1} phản hồi về {0} đến {d2}|chờ {1} duyệt {0} đến {d2}|đợi {1} trả lời về {0} tới {d2}
+danhan|đã nhận phản hồi về {0}|đã có câu trả lời cho {0}
+tap|tập trung {m1} cho việc {0}|tập trung làm {0} trong {m1}|bắt đầu tập trung {0} {m1}|tập trung làm {0} {m1}|mở phiên tập trung cho {0}|tập trung vào việc {0} trong {m1}
+phien|tiếp tục phiên tập trung|xem phiên tập trung|kết thúc phiên tập trung|tạm dừng phiên tập trung
+vuot|việc nào mất gấp đôi dự tính|tuần này việc nào tốn gấp đôi dự tính|xem việc vượt giờ|việc nào lâu gấp đôi dự kiến
+tai|kiểm tra tải công việc|đến {d0} có làm kịp không|từ giờ đến {d0} có quá tải không|liệu có kịp trước {d0} không|tuần sau có kịp không
+coc|đặt cọc|đặt cọc {p1} cho {0} chờ hoàn|đặt cọc {p1} chờ hoàn|cọc {0} {p1} chờ hoàn|đặt cọc {0} {p1}|đặt cọc cho {0} {p1}|đặt cọc {p1} cho {0}
+nhancoc|nhận lại tiền cọc {0} {p1}|{0} hoàn cọc {p1}|lấy lại cọc {p1} từ {0}
+dscoc|còn tiền cọc nào chưa hoàn|xem các khoản đặt cọc
+hoan|shop hoàn {p1} cho đơn {0}|hoàn tiền một phần|hoàn {p1} cho hóa đơn {0}|được hoàn {p1} cho đơn {0}|shop trả lại {p1} cho đơn {0}|hoàn lại {p1} cho đơn hàng {0}
+tach|tách hóa đơn|tách hóa đơn {0} {p1} gồm {2}|chia hóa đơn {0} tổng {p1} thành {2}|hóa đơn {0} {p1} gồm {2}|siêu thị {p1} gồm {2}
+trungkhoan|tìm giao dịch trùng|đối chiếu giao dịch {d0}|{d0} có khoản nào ghi trùng không|kiểm tra khoản trùng {d0}
+ghep|ghép giao dịch trùng {d0}|gộp khoản ghi trùng {d0}
+kiemvi|kiểm kê ví|đếm lại ví còn {p0}|đếm lại còn {p0}|kiểm kê ví còn {p0} do {1}|tiền thực tế trong ví là {p0}
+ung|ứng hộ công ty|ứng {p1} mua {0} cho công ty|ứng hộ {0} {p1}|chi hộ công ty {p1} mua {0}|ứng {p1} mua {0}|ứng trước cho công ty {p1} tiền {0}
+nhanung|công ty trả lại {p1} tiền {0}|nhận lại tiền ứng {0} {p1}
+dsung|công ty còn nợ khoản ứng nào|xem khoản chi hộ công ty
+quyettoan|quyết toán chuyến đi|gom chứng từ công tác {0}|quyết toán chuyến {0}|xem hóa đơn còn thiếu của chuyến {0}
+dong|dự báo dòng tiền|dòng tiền đến {d0}|xem dòng tiền tới {d0}|từ giờ đến {d0} hôm nào thiếu tiền|từ giờ đến ngày lương hôm nào có thể thiếu tiền
+dukien|dự kiến {0} {1} {p3} vào {d2}|thêm khoản dự kiến {0} {1} ngày {d2} số tiền {p3}
+bodukien|bỏ khoản dự kiến {0}
+mua|nếu chi thêm {p0} thì sao|mua {5} {p0} thì còn bao nhiêu tiền|nếu mua {5} {p0} thì sao|nếu mua {5} giá {p0} thì còn bao nhiêu đến {d1}|thử mua {5} {p0} đến {d1}|giả sử chi {p0} thì sao
+khoaso|khóa sổ tháng {0}|chốt sổ tháng {0}|khóa sổ thu chi tháng {0}|khóa sổ tháng
+moso|mở lại sổ tháng {0} vì {1}|mở khóa sổ tháng {0}
+kho|nhập đồ vào kho|nhà còn {n1} túi {0} mỗi túi {q2}|nhập kho {n1} gói {0} mỗi gói {q2}|trong kho còn {n1} hộp {0} mỗi hộp {q2}|nhập kho {0}
+dskho|trong kho còn gì|nhà mình còn những gì|kiểm tra kho đồ
+dungkho|đã dùng {q1} {0} trong kho|trừ {q1} {0} trong kho
+themkho|thêm {q1} {0} vào kho|nhập thêm {q1} {0}
+nguong|đặt ngưỡng đi chợ|dưới {q1} thì mua thêm {0}|khi {0} còn dưới {q1} thì thêm vào danh sách đi chợ|báo khi {0} còn dưới {q1}|còn dưới {q1} {0} thì thêm vào danh sách đi chợ
+mon|lưu công thức|lưu công thức {0} cho {n1} người gồm {2}|món {0} cho {n1} người cần {2}|ghi công thức {0} cho {n1} phần
+xemmon|nấu {0} cho {n1} người cần bao nhiêu|xem công thức {0} cho {n1} người|tính nguyên liệu {0} cho {n1} người
+thucdon|đi chợ theo thực đơn|đi chợ nấu {0} cho {n1} người|nấu {0} cho {n1} người cần mua gì|lên danh sách đi chợ cho món {0}
+sogia|so giá theo đơn vị|so giá {0} giữa {1}|so giá {0} gồm {1}|gói nào rẻ hơn
+chiso|ghi số {0} tháng này {n1}|chỉ số {0} mới là {n1}|ghi chỉ số điện nước|công tơ {0} hiện tại {n1}
+thung|đóng thùng {0} để ở {1} gồm {2}|cất {2} vào thùng {0} ở {1}|đóng {2} vào thùng {0}|ghi đồ chuyển nhà
+timdo|{0} ở thùng nào|tìm {0} trong thùng nào
+hanhly|lập danh sách hành lý|soạn hành lý đi {0} {n1} ngày gồm {2}|chuẩn bị hành lý đi {0} {n1} ngày|hành lý đi {0} trong {n1} ngày gồm {2}
+xephanhly|đã xếp {2} cho chuyến {0} lượt {1}
+xemhanhly|xem hành lý chuyến {0} lượt {1}
+choan|đã cho {0} ăn bữa {1}|mình cho {0} ăn {1} rồi|ghi bữa ăn thú cưng
+moinuoi|mời {1} chăm thú cưng {0}
+oknuoi|đồng ý chăm thú cưng {0}
+dontre|mình nhận đón {0} {d1}|để mình đón {0} {d1}|nhận đón bé {0} vào {d1}
+aidon|ai đón {0} {d1}|{d1} ai đón {0}|ai đón bé {0} vào {d1}
+duphong|đăng ký đón dự phòng cho {0} {d1}
+moidon|mời {1} đón trẻ {0}
+okdon|đồng ý đón trẻ {0}
+moca|mở ca trực|mở ca {0} {d1} lúc {t2} trong {m3} cần {n4} người|mở {n4} chỗ trực {d1}|mở ca {0} cần {n4} người
+dsca|xem bảng ca|còn ca nào trống|xem các ca trực
+nhanca|nhận ca {0}|cho mình trực ca {0}
+boca|bỏ ca {0}
+doica|đề nghị đổi ca|đổi ca {0} lấy ca {1} với {2}|đổi ca {0} với {2}|xin đổi ca {0} sang ca {1} của {2}
+nhandoi|đồng ý đổi ca {0}
+hang|vào hàng chờ ca {0}|xếp mình vào hàng chờ ca {0}|đủ người rồi xếp mình vào hàng chờ|đăng ký chờ ca {0}
+chot|chốt bình chọn|chốt phương án {0} vì {1}|chốt phương án {0} theo bình chọn|chốt kết quả bình chọn {0}
+xemchot|xem lại quyết định {0}
+giao|giao việc sau họp|theo quyết định {0} giao {1} cho {2} hạn {d3}|tạo việc từ biên bản {0}|từ biên bản tạo ba đầu việc
+chiquy|đề nghị chi quỹ {p1} cho {0}|xin chi quỹ {0} {p1}|tạo đề nghị chi quỹ
+duyet|duyệt chi quỹ {0}|đồng ý duyệt khoản {0}
+nguongquy|khoản trên {p0} cần hai người duyệt|đặt ngưỡng duyệt quỹ {p0}
+capduyet|thêm {0} làm người duyệt quỹ
+chiase|chia sẻ danh sách|cho {1} xem danh sách {0} đến {d2}|chia sẻ danh sách {0} cho {1} đến {d2} gồm {3}
+xemds|xem danh sách được chia sẻ {0}
+thuquyen|thu quyền xem danh sách {0} của {1}
+tiendo|tiến độ nhóm đến đâu rồi|xem trước tiến độ nhóm|xem trước báo cáo nhóm|báo cáo tiến độ nhóm thế nào
+guitiendo|gửi tiến độ vào nhóm|chia sẻ tiến độ với nhóm
+nhatky|xem lịch sử thay đổi|xem lịch sử thay đổi của {0}|ai sửa {0} gần đây
+lsnhom|lịch sử thay đổi trong nhóm của {0}|ai đổi hạn việc {0}
+noilich|tạo liên kết lịch cho {0}|tạo đường dẫn lịch riêng cho {0}|thêm thiết bị xem lịch {0}
+ngatlich|ngắt lịch trên {0}|thu hồi liên kết lịch của {0}|xóa quyền xem lịch trên {0}
+# Những câu dưới đây chỉ có nghĩa khi đang tiếp tục việc đã nêu.
+hen>hen|đổi thành {m3}|đổi sang {t2}|lúc {t2} nhé|sửa thành {m3}|chuyển qua {d1}|đổi thành {t2} {d1}|còn {d1} thì sao
+trong>trong|còn {d0} thì sao|thế {d0}|còn {d0}|nếu cần {m1} thì sao
+trung>trung|còn {d0} thì sao|thế lúc {t1}
+doi>doi|đổi sang {t2}|chuyển qua {d1}
+nghi>nghi|đến hết {d1}|trừ {2}
+ranh>ranh|nếu có {m0} thì sao|còn {m0} thì sao
+tap>tap|đổi thành {m1}|chỉ {m1} thôi
+dong>dong|còn {d0} thì sao|còn {d0}|đến {d0}
+mua>mua|nếu {p0} thì sao|còn {p0} thì sao|còn {d1} thì sao
+coc>coc|đổi thành {p1}|sửa còn {p1}|ý mình là {p1}
+ung>ung|đổi thành {p1}|sửa còn {p1}
+hoan>hoan|đổi thành {p1}|sửa còn {p1}
+xemmon>xemmon|còn {n1} người|nếu {n1} người thì sao
+thucdon>thucdon|còn {n1} người|nếu {n1} người thì sao
+aidon>aidon|còn {d1} thì sao|còn {d1}
+kiemvi>kiemvi|đổi thành {p0}
+chiquy>chiquy|đổi thành {p1}
+trungkhoan>trungkhoan|còn {d0} thì sao|còn {d0}
+tai>tai|còn {d0} thì sao
+hen>hen|sửa giờ thành {t2}|thế {t2} thì sao|dời sang {d1} lúc {t2}|sửa ngày thành {d1}|chuyển sang {d1} lúc {t2}|đổi tên thành {0}
+dem>dem|chừa {m1} thôi|đổi thành {m1}
+loat>loat|trừ {2}|chuyển sang {d1}
+rieng>rieng|sửa giờ thành {t1}|đổi sang {t1}
+cakip>cakip|bắt đầu {d0}|lặp {n2} lần
+viec>viec|sửa tên thành {0}|đặt hạn {d3}|mất {m1} thôi
+chia>chia|chia {n2} buổi thôi|sửa thành {n2} buổi|xong trước {d3}
+sau>sau|sau khi xong {1}
+taomau>taomau|bắt đầu từ {d2}
+nguoc>nguoc|hạn mới là {d1}
+cho>cho|đến {d2} nhé|đổi thành {d2}
+nhancoc>nhancoc|sửa thành {p1}|đổi thành {p1}
+nhanung>nhanung|sửa thành {p1}|đổi thành {p1}
+dukien>dukien|đổi thành {p3}|dời sang {d2}
+tach>tach|tổng đúng là {p1}|sửa các mục thành {2}
+khoaso>khoaso|tháng {0} cơ
+kho>kho|mỗi gói {q2}|mỗi túi {q2}|đổi thành {n1} gói
+nguong>nguong|đổi thành {q1}
+mon>mon|đổi thành {n1} người
+sogia>sogia|lưu ở {2}
+chiso>chiso|số đúng là {n1}|đổi thành {n1}
+thung>thung|để ở {1}
+hanhly>hanhly|đi {n1} ngày thôi
+choan>choan|đổi thành bữa {1}
+dontre>dontre|chuyển sang {d1}
+moca>moca|đổi thành {n4} người|bắt đầu {t2}|chuyển sang {d1}
+doica>doica|đổi với {2}
+hang>hang|đổi sang ca {0}
+chot>chot|chọn phương án {0} cơ
+giao>giao|đổi hạn sang {d3}|giao cho {2} cơ
+chiase>chiase|chỉ cho xem đến {d2}
+noilich>noilich|đổi tên thành {0}
+ngatlich>ngatlich|ý mình là máy {0}

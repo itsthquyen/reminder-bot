@@ -76,10 +76,20 @@ class Choices {
             case BAG -> names(board.bags.keySet());
             case BAG_ITEM -> unpacked(t, fold(values.get(0)), fold(values.get(1)));
             case POLL, DECISION, PAYMENT, MEMBER, SHIFT, SHIFT_MINE, SWAP, SHARED_LIST -> inGroup(ask, t);
-            case HISTORY -> names(board.history.keySet());
+            case HISTORY -> history(t);
             case DEVICE -> names(board.links);
             default -> List.of();
         };
+    }
+
+    private List<PlannerOption> history(Turn t) {
+        var all=new java.util.ArrayList<>(names(t.board.history.keySet()));
+        if(t.group && t.admin && t.privateChannel) {
+            var progress=team.progress(t.ws);
+            java.util.stream.Stream.concat(progress.open().stream(),progress.recentlyDone().stream())
+                    .forEach(task->all.add(option(task.getTitle(),"#"+task.getId())));
+        }
+        return all;
     }
 
     private List<PlannerOption> inGroup(PlannerAsk ask, Turn t) {

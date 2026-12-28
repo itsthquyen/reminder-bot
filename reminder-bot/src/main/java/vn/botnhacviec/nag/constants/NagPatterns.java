@@ -4,6 +4,8 @@ import java.util.regex.Pattern;
 
 /** Mẫu câu nhắc tới khi xong, viết trên câu đã bỏ dấu. */
 public final class NagPatterns {
+    public static final Pattern ADD_TIMED = Pattern.compile("^them (.{2,100} luc \\d{1,2}(?:[h:]\\d{0,2}| gio)(?: .*)?)$");
+    public static final String ADDED_TIMED = "Đã thêm lịch %s · %s.";
 
     private static final String INSIST = "(?:nhac (?:dai|hoai|lien tuc|suot|tiep)|nhac (?:toi|den) (?:khi|luc)(?: nao)?(?: minh| toi| em)?(?: lam| bam)? xong|nhac cho (?:toi|den) khi (?:minh |toi )?(?:lam |bam )?xong)";
 

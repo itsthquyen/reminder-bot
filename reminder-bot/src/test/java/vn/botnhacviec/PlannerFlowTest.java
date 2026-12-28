@@ -80,6 +80,85 @@ class PlannerFlowTest extends FlowTestBase {
                 .map(d->"\n/plan lưu "+d.substring(d.lastIndexOf(':')+1)).collect(Collectors.joining());
     }
 
+    private String plain(String text,boolean group) {
+        if(!group) return telegram(text).split("\n/plan ")[0];
+        String room="-"+chat;
+        bot.handle(IncomingMessage.text(Channel.TELEGRAM,chat,room,false,"An","bot ơi "+text)
+                .withGroup("Nhà",List.of()).withSourceId(UUID.randomUUID().toString()));
+        return telegram.last(room).text();
+    }
+
+    @TestFactory Stream<DynamicTest> naturalVietnamese() throws Exception {
+        var lines=java.nio.file.Files.readAllLines(java.nio.file.Path.of("src/test/resources/corpus/planner-chat.psv"));
+        assertThat(lines).hasSize(50);
+        return IntStream.rangeClosed(68,117).mapToObj(n->DynamicTest.dynamicTest("Vietnamese "+n,()->{
+            setup();
+            db.update("update app_user set display_name='Bình' where id=?",other);
+            probe(n);
+            boolean group=n>=108 && n<=113;
+            String[] sample=lines.get(n-68).split("\\|");
+            String result="";
+            for(String turn:sample[0].split(" >> ")) result=plain(turn,group);
+            assertThat(result).as("feature %d · %s",n,sample[0]).containsIgnoringCase(sample[1]);
+            if(!Set.of(69,70,79,86,87,91,94,95,96,101,102,115,116).contains(n))
+                assertThat(result).as("feature %d",n).startsWith("Xem trước");
+            if(result.startsWith("Xem trước")) assertThat(plain("lưu",group)).as("feature %d",n).startsWith("Đã lưu");
+        }));
+    }
+
+    @Test void sameFollowUpUsesTheRightActiveAction() {
+        assertThat(telegram("Tìm giờ trống hôm nay trong 45 phút")).contains("10:01");
+        assertThat(telegram("còn mai thì sao?")).contains("08:00","08:45");
+        assertThat(telegram("Dòng tiền đến hôm nay")).contains("Ví mặc định");
+        assertThat(telegram("còn mai thì sao?")).contains("Ví mặc định","17/12/2026");
+        assertThat(telegram("dat coc 1tr cho nha tro")).contains("1000000");
+        assertThat(telegram("đổi thành 800k")).contains("800000");
+        assertThat(telegram("hủy")).containsIgnoringCase("hủy");
+        assertThat(say("88")).doesNotContain("800000");
+    }
+
+    @Test void ambiguousNamesRequireAPickBeforeMoving() {
+        long one=seedReminder(false,false);
+        long two=seedReminder(false,false);
+        assertThat(telegram("Dời lịch học sang mai 17h")).contains("Dời lịch nào");
+        assertThat(telegram("cái thứ hai")).contains("17:00","Xem trước");
+        assertThat(telegram("đồng ý!")).startsWith("Đã lưu");
+        assertThat(reminders.findById(one).orElseThrow().getEventAt()).isEqualTo(NOW.plusSeconds(86400));
+        assertThat(reminders.findById(two).orElseThrow().getEventAt()).isEqualTo(NOW.plusSeconds(111600));
+    }
+
+    @Test void returnedDepositUsesTheTrackedClaimWithoutCountingIncome() {
+        assertThat(telegram("Đặt cọc 2 triệu cho nhà")).startsWith("Xem trước");
+        assertThat(telegram("lưu")).startsWith("Đã lưu");
+        assertThat(telegram("nhận lại tiền cọc nhà 500k")).contains("1500000");
+        assertThat(telegram("lưu")).startsWith("Đã lưu");
+        assertThat(say("88")).contains("1500000");
+        assertThat(db.queryForObject("select count(*) from spending_entry where user_id=?",Long.class,uid)).isZero();
+    }
+
+    @Test void multiSlotReplyAndInterruptedConfirmation() {
+        assertThat(telegram("Đặt lịch hẹn họp lớp")).contains("Ngày nào");
+        assertThat(telegram("14h mai trong 1 tiếng")).contains("14:00","15:00","họp lớp");
+        assertThat(telegram("đổi sang 16h")).contains("16:00","17:00");
+        assertThat(telegram("lưu")).startsWith("Đã lưu");
+        assertThat(reminders.findPersonal(uid,Reminder.Status.PENDING)).hasSize(1);
+        assertThat(telegram("Đặt cọc 900k cho khách sạn")).startsWith("Xem trước");
+        assertThat(telegram("Xem việc đang chờ")).doesNotContain("900000");
+        telegram("lưu");
+        assertThat(say("88")).doesNotContain("900000");
+    }
+
+    @Test void changingTopicsAndChoosingGroup() {
+        String extra="-"+UUID.randomUUID();
+        team.ensureGroup(Channel.TELEGRAM,extra,"Nhà mới",a.user());
+        assertThat(telegram("Xem trước tiến độ nhóm")).contains("nhóm nào");
+        assertThat(telegram("Nhà mới")).contains("đang làm 0");
+        assertThat(telegram("Nhóm Nhà: xem bảng ca")).contains("Chưa có dữ liệu");
+        assertThat(telegram("Đặt cọc cho khách sạn 1tr")).startsWith("Xem trước");
+        assertThat(telegram("thôi khỏi")).containsIgnoringCase("hủy");
+        assertThat(say("88")).doesNotContain("1000000");
+    }
+
     @Test void actualChatWithCorrectionExpiryAndStalePreview() {
         assertThat(telegram("/plan ?")).contains("68 ","117 ");
         String first=telegram("Mai 9h gặp khách khoảng một tiếng");

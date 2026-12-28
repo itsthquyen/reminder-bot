@@ -46,6 +46,8 @@ Mở Telegram khi bot đã kết nối, nhắn `/start` rồi thử *“nhắc t
 
 ### Kế hoạch cá nhân và nhóm
 
+Bạn có thể nhắn “Đặt lịch hẹn họp lớp”, tiếp tục bằng “14h mai trong 1 tiếng”, rồi “đổi sang 16h” và “lưu”. Trong nhóm, gọi “Bot ơi” ở đầu mỗi tin. Xem [50 ví dụ tiếng Việt và cách train lại](../Documents/28-HOI-THOAI-TU-NHIEN.md).
+
 Gõ `/plan` để mở menu, bot hỏi từng bước rồi cho xem trước với nút Lưu, Đổi giờ, Hủy. Vẫn gõ lệnh được, ví dụ `/plan hẹn|mai 09:00|45|họp`; `/plan ?` liệt kê các lệnh 68–117. Xem [bảng lệnh và cách dùng theo ngữ cảnh](../Documents/24-HUONG-DAN-PLAN.md).
 
 ### Nhắn tự nhiên trong chat riêng

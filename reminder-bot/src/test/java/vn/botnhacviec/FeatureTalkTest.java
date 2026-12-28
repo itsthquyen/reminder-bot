@@ -114,6 +114,8 @@ class FeatureTalkTest extends FlowTestBase {
         int offset = Integer.getInteger("feature.offset", 0);
         var wanted = System.getProperty("feature.ids", "");
         var report = new ArrayList<String>();
+        var regressions = java.util.Set.of("01-0672","01-0870","01-1002","04-0210","07-0584","07-0980","08-0056","08-0903","10-0210","10-0254","11-0485","11-1046","12-0694","12-0815","14-0111","14-0496","14-1035","15-0188","17-0727","18-0177","25-0254","29-0540");
+        var broken = new ArrayList<String>();
         var tooLow = new ArrayList<String>();
         for (var entry : scores().entrySet()) {
             if (!wanted.isEmpty() && !List.of(wanted.split(",")).contains(entry.getKey())) continue;
@@ -125,6 +127,7 @@ class FeatureTalkTest extends FlowTestBase {
                 String[] c = line.split("\\|", -1);
                 boolean held = c[3].equals("cất riêng");
                 var verdict = play(c, held ? null : report);
+                if(regressions.contains(c[0]) && verdict!=Verdict.RIGHT) broken.add(c[0]+" "+verdict);
                 (held ? sealed : open)[verdict.ordinal()]++;
             }
             System.out.printf("FEATURE %s mở: đúng %d, chưa hiểu %d, ghi sai %d, bỏ qua %d · cất riêng: đúng %d, chưa hiểu %d, ghi sai %d, bỏ qua %d%n",
@@ -133,6 +136,7 @@ class FeatureTalkTest extends FlowTestBase {
         }
         Files.write(REPORT, report);
         assertThat(ear.failures).isEmpty();
+        assertThat(broken).as("22 tình huống từng ghi sai").isEmpty();
         if (wanted.isEmpty()) assertThat(tooLow).isEmpty();
     }
 

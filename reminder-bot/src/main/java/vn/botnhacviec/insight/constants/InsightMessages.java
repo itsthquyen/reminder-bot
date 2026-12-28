@@ -1,6 +1,8 @@
 package vn.botnhacviec.insight.constants;
 
 public final class InsightMessages {
+    public static final String LARGEST_DAY = "📊 Ngày chi nhiều nhất tháng này là %s, tổng %s.";
+    public static final String NO_DAYS = "Chưa có khoản chi trong tháng này.";
 
     // tiêu được bao nhiêu
     public static final String DAILY = "💡 %s còn tiêu được khoảng %s mỗi ngày%s.\nHạn mức %s · đã chi %s · còn %s cho %d ngày.";

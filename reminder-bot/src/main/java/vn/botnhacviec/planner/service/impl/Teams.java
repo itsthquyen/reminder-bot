@@ -177,10 +177,10 @@ class Teams {
         String name=t.key(2);
         if(t.key(1).equals("ngat")) {
             check(t.board.links.remove(name),KHONG_CO_THIET_BI_NAY);
-            return t.write(NGAT+name+BAN_DA_TAI_CO_THE_VAN_CON,()->store.device(t.uid,name,null));
+            return t.write(NGAT+t.arg(2)+BAN_DA_TAI_CO_THE_VAN_CON,()->store.device(t.uid,name,null));
         }
         check(t.key(1).equals("them") && t.board.links.add(name),TEN_THIET_BI_TRUNG_HOAC_LENH_SAI);
-        return t.write(TAO_LIEN_KET+name+AI_CO_LIEN_KET_DEU_CO_THE,()->{
+        return t.write(TAO_LIEN_KET+t.arg(2)+AI_CO_LIEN_KET_DEU_CO_THE,()->{
             var feed=calendar.open(t.uid);
             byte[] bytes=new byte[vn.botnhacviec.calendarfeed.constants.CalendarFeedConstants.TOKEN_BYTES];
             new java.security.SecureRandom().nextBytes(bytes);
