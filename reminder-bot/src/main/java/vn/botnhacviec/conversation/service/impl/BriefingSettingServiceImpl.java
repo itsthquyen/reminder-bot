@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.BriefingSettingMessages;
 import vn.botnhacviec.conversation.constants.BriefingSettingPatterns;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.BriefingSettingService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
@@ -18,7 +19,6 @@ import java.util.regex.Matcher;
 
 @Service
 public class BriefingSettingServiceImpl implements BriefingSettingService {
-
 
     private final UserService users;
 
@@ -36,7 +36,7 @@ public class BriefingSettingServiceImpl implements BriefingSettingService {
         String[] times = arg.strip().split("\\s+");
         if (times.length == 2) {
             LocalTime morning = ChatInputParser.clock(times[0]).orElse(null);
-            LocalTime evening = times[1].equals("giu") ? Optional.ofNullable(user.getBriefingEvening()).orElse(LocalTime.of(21, 0))
+            LocalTime evening = times[1].equals(ConversationWords.GIU) ? Optional.ofNullable(user.getBriefingEvening()).orElse(LocalTime.of(21, 0))
                     : ChatInputParser.clock(times[1]).orElse(null);
             if (morning != null && morning.isBefore(LocalTime.NOON)
                     && evening != null && !evening.isBefore(LocalTime.NOON)) {
@@ -90,6 +90,6 @@ public class BriefingSettingServiceImpl implements BriefingSettingService {
 
     private static boolean isOff(String arg) {
         String a = arg.strip().toLowerCase(Locale.ROOT);
-        return a.equals("tat") || a.equals(BriefingSettingMessages.TAT) || a.equals("off");
+        return a.equals(ConversationWords.TAT) || a.equals(BriefingSettingMessages.TAT) || a.equals(ConversationWords.OFF);
     }
 }

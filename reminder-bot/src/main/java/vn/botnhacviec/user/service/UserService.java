@@ -12,7 +12,6 @@ import java.util.Optional;
 
 public interface UserService {
 
-
     sealed interface LinkOutcome {
         record Linked(AppUser target) implements LinkOutcome {
         }

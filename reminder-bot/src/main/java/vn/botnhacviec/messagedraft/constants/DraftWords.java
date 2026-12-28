@@ -53,4 +53,14 @@ public final class DraftWords {
 
     private DraftWords() {
     }
+
+    // Từ khóa so khớp trong câu người dùng, đã bỏ dấu và viết thường
+    public static final String BA = "ba";
+    public static final String CUOI = "cuoi";
+    public static final String DAU = "dau";
+    public static final String DAU_TIEN = "dau tien";
+    public static final String HAI = "hai";
+    public static final String NHAT = "nhat";
+    public static final String SEN = "sen";
+    public static final String SE_ = "se ";
 }

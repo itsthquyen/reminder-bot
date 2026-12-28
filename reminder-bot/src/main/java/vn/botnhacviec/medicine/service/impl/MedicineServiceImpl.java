@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.service.FeatureContextService;
@@ -31,6 +32,7 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -161,7 +163,7 @@ public class MedicineServiceImpl implements MedicineService {
     }
 
     private long since() {
-        return time.now().getEpochSecond() - MedicineConstants.ANSWER_HOURS * 3600L;
+        return time.now().getEpochSecond() - MedicineConstants.ANSWER_HOURS * TimeUnits.SECONDS_PER_HOUR;
     }
 
     @Override
@@ -210,8 +212,8 @@ public class MedicineServiceImpl implements MedicineService {
     public void missed(UserContext context, Medicine medicine, LocalTime at) {
         LocalDate today = time.nowIn(context.user().zone()).toLocalDate();
         long from = today.atTime(at).minusHours(1).atZone(context.user().zone()).toEpochSecond();
-        var dose = doses.findByMedicineIdInAndDueAtBetweenOrderByDueAt(List.of(medicine.getId()), from, from + 2 * 3600).stream().findFirst()
-                .orElseGet(() -> new DoseLog(medicine.getId(), from + 3600, DoseStatus.DUE));
+        var dose = doses.findByMedicineIdInAndDueAtBetweenOrderByDueAt(List.of(medicine.getId()), from, from + 2 * TimeUnits.SECONDS_PER_HOUR).stream().findFirst()
+                .orElseGet(() -> new DoseLog(medicine.getId(), from + TimeUnits.SECONDS_PER_HOUR, DoseStatus.DUE));
         dose.record(DoseStatus.MISSED, time.now().getEpochSecond());
         doses.save(dose);
     }
@@ -242,7 +244,7 @@ public class MedicineServiceImpl implements MedicineService {
     @Override
     public int finishDue() {
         int finished = 0;
-        LocalDate earliest = LocalDate.ofInstant(time.now(), java.time.ZoneOffset.MAX);
+        LocalDate earliest = LocalDate.ofInstant(time.now(), ZoneOffset.MAX);
         for (var medicine : medicines.findByActiveTrueAndEndOnBefore(earliest)) {
             var user = users.findById(medicine.getUserId());
             LocalDateTime now = user.map(u -> time.nowIn(u.zone())).orElse(null);

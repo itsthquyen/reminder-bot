@@ -337,7 +337,7 @@ class PlannerFlowTest extends FlowTestBase {
         }
     }
 
-    @Autowired vn.botnhacviec.planner.service.impl.Offers offers;
+    @Autowired vn.botnhacviec.planner.service.ShiftOfferService offers;
     @Autowired vn.botnhacviec.reminder.service.ReminderDeliveryService delivery;
 
     @Test void ordinaryVietnameseAndFollowUp() {
@@ -387,7 +387,7 @@ class PlannerFlowTest extends FlowTestBase {
         save(prefix+"108|ca|bỏ");
         assertThat(say(third,prefix+"108|ca|nhận")).contains("Chưa lưu");
         clock.set(NOW.plusSeconds(1801));
-        offers.runDue();
+        offers.advanceDue();
         assertThat(say(b,prefix+"108|ca|nhận")).contains("Chưa lưu");
         save(third,prefix+"108|ca|nhận");
     }

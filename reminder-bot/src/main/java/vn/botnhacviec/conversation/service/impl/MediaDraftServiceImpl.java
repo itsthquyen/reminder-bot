@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
@@ -43,7 +44,7 @@ public class MediaDraftServiceImpl implements MediaDraftService {
     @Override
     public OutgoingMessage recognized(AppUser user,long account,boolean voice,String raw,String direction) {
         String text = raw.strip();
-        if (text.isBlank() || text.length() >= 2500 || voice && ChatLanguage.sensitive(text))
+        if (text.isBlank() || text.length() >= ConversationLimits.MAX_MEDIA_TEXT || voice && ChatLanguage.sensitive(text))
             return ReplyBuilder.text(ConversationMessages.KHONG_THE_TAO_BAN_NHAP);
         String heard = voice ? moneyPhraseTranslator.heardAs(text,reminderCommandService.today(user)) : text;
         if (voice && EverydayText.notMine(heard)) return ReplyBuilder.text(ConversationMessages.CAU_NAY_CO_VE_KHONG.formatted(text));

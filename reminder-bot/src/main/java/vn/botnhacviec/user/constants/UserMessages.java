@@ -8,4 +8,7 @@ public final class UserMessages {
 
     private UserMessages() {
     }
+
+    // mention
+    public static final String BAN = "bạn";
 }

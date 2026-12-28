@@ -13,18 +13,6 @@ import java.util.*;
  */
 public interface EverydayPhraseService {
 
-
-
-
-
-
-
-
-
-
-
-
-
     PhraseStep early(UserContext ctx, String raw);
 
     /** quoted: người dùng trả lời đúng một tin cũ, nên không suy ra từ việc vừa làm. */

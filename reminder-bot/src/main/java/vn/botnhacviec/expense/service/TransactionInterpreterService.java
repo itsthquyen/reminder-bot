@@ -10,8 +10,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 /** The provider can assign source amounts to labels, never choose IDs or execute operations. */
 public interface TransactionInterpreterService {
 
-
-
     boolean enabled();
 
     boolean requested(String text);

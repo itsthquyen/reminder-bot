@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.channel.ChannelException;
+import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.zalo.ZaloApiClient;
 import vn.botnhacviec.channel.zalo.constants.ZaloConstants;
 import vn.botnhacviec.channel.zalo.constants.ZaloTokenMessages;
@@ -41,7 +42,7 @@ public class ZaloTokenServiceImpl implements ZaloTokenService {
             throw new ChannelException(ChannelException.Kind.PERMANENT,
                     ZaloTokenMessages.CHUA_KET_NOI_ZALO_OA);
         }
-        if (t.getExpiresAt().isBefore(time.now().plus(Duration.ofMinutes(5)))) {
+        if (t.getExpiresAt().isBefore(time.now().plus(Duration.ofMinutes(ChannelLimits.TOKEN_MARGIN_MINUTES)))) {
             refreshIfNeeded();
             t = tx.execute(s -> repo.findById(ZaloConstants.NAME).orElseThrow());
         }

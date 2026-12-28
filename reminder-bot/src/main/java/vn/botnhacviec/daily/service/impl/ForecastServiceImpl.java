@@ -8,6 +8,7 @@ import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.daily.constants.DailyCodes;
 import vn.botnhacviec.daily.constants.DailyInfoMessages;
 import vn.botnhacviec.daily.constants.DailyInfoPatterns;
 import vn.botnhacviec.daily.constants.ForecastConstants;
@@ -71,7 +72,7 @@ public class ForecastServiceImpl implements ForecastService {
             });
             var results = body == null ? null : (List<?>) body.get("results");
             if (results == null) return Optional.empty();
-            return results.stream().map(r -> (Map<?, ?>) r).filter(r -> "VN".equals(r.get("country_code"))).findFirst()
+            return results.stream().map(r -> (Map<?, ?>) r).filter(r -> DailyCodes.VN.equals(r.get("country_code"))).findFirst()
                     .map(r -> new UserPlace(String.valueOf(r.get("name")), number(r.get("latitude")), number(r.get("longitude"))));
         } catch (RuntimeException e) {
             log.warn("Không tìm được nơi xem dự báo: {}", e.getClass().getSimpleName());

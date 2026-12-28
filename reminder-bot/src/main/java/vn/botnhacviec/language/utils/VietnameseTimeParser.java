@@ -1,20 +1,24 @@
 package vn.botnhacviec.language.utils;
 
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.language.constants.TimeWordsPatterns;
 import vn.botnhacviec.language.constants.VietnameseTimeParserMessages;
 import vn.botnhacviec.language.constants.VietnameseTimeParserPatterns;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 
+import vn.botnhacviec.language.constants.DayPeriod;
 import java.time.DateTimeException;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.MonthDay;
 import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
@@ -38,14 +42,6 @@ import java.util.regex.Pattern;
  * Lớp này không giữ trạng thái, dùng chung được cho nhiều luồng.
  */
 public class VietnameseTimeParser {
-
-
-
-
-
-
-
-
 
     /** Dạng có dấu đúng của các từ dễ nhầm (khi người dùng gõ có dấu). */
     private static final Map<String, List<String>> ACCENTED = Map.of(
@@ -81,28 +77,6 @@ public class VietnameseTimeParser {
     private static final List<String> TRAILING_FILLER = List.of(
             VietnameseTimeParserMessages.VAO_LUC, "vao luc", VietnameseTimeParserMessages.LUC, "luc", VietnameseTimeParserMessages.VAO, "vao", VietnameseTimeParserMessages.NHE, "nhe", "nha", VietnameseTimeParserMessages.NHA, "nhen", VietnameseTimeParserMessages.VA, "va");
 
-    public enum Period {
-        SANG(LocalTime.of(8, 0)), TRUA(LocalTime.of(12, 0)), CHIEU(LocalTime.of(14, 0)),
-        TOI(LocalTime.of(20, 0)), DEM(LocalTime.of(22, 0));
-
-        public final LocalTime defaultTime;
-
-        Period(LocalTime t) {
-            this.defaultTime = t;
-        }
-
-        public static Period of(String folded) {
-            return switch (folded) {
-                case "sang" -> SANG;
-                case "trua" -> TRUA;
-                case "chieu" -> CHIEU;
-                case "toi" -> TOI;
-                case "dem", "khuya" -> DEM;
-                default -> null;
-            };
-        }
-    }
-
     /** Đọc câu với thời điểm hiện tại {@code now} (giờ địa phương người dùng). */
     public ParseResult parse(String input, LocalDateTime now) {
         if (input == null || input.isBlank()) {
@@ -123,7 +97,7 @@ public class VietnameseTimeParser {
             String rest = VietnameseTimeParserPatterns.MOI_HANG_TUAN_VAO.matcher((input.substring(0, weeks.start()) + " " + input.substring(weeks.end()))).replaceAll(" ").replaceAll("\\s+", " ").strip();
             ParseResult first = parse(rest, now);
             if (first.ok() && first.recurrence() == null && VietnameseTimeParserPatterns.THU_CHU_NHAT_CN.matcher(rest).find())
-                return new ParseResult(first.eventAt(), Recurrence.interval(first.eventAt(), TimeWords.weeks(weeks.toMatchResult()) * 10080),
+                return new ParseResult(first.eventAt(), Recurrence.interval(first.eventAt(), TimeWords.weeks(weeks.toMatchResult()) * TimeUnits.MINUTES_PER_WEEK),
                         first.remindBefore(), first.content(), first.timeDefaulted(), null);
         }
         Ctx c = new Ctx(ReminderLanguage.normalize(input,today));
@@ -137,16 +111,16 @@ public class VietnameseTimeParser {
             m = c.find(VietnameseTimeParserPatterns.REMIND_BEFORE_2, x -> true);
         }
         if (m != null) {
-            before = toDuration(Integer.parseInt(m.group(1)), m.group(2));
+            before = ClockRules.toDuration(Integer.parseInt(m.group(1)), m.group(2));
             c.use(m);
         }
 
         int interval=0;
         LocalDate starts=null;
-        java.time.MonthDay annual=null;
+        MonthDay annual=null;
         m=c.find(VietnameseTimeParserPatterns.INTERVAL, x -> true);
         if(m!=null) {
-            interval=Math.toIntExact(toDuration(Integer.parseInt(m.group(1)),m.group(2)).toMinutes());
+            interval=Math.toIntExact(ClockRules.toDuration(Integer.parseInt(m.group(1)),m.group(2)).toMinutes());
             if(interval<=0 || before!=null && before.toMinutes()>=interval) return invalid(c);
             c.use(m);
         }
@@ -157,7 +131,7 @@ public class VietnameseTimeParser {
             if(md==null) md=c.find(VietnameseTimeParserPatterns.DATE_TEXT,x->true);
             if(md==null || md.group(3)!=null || interval>0) return invalid(c);
             try {
-                annual=java.time.MonthDay.of(Integer.parseInt(md.group(2)), Integer.parseInt(md.group(1)));
+                annual=MonthDay.of(Integer.parseInt(md.group(2)), Integer.parseInt(md.group(1)));
             } catch (DateTimeException ex) { return invalid(c); }
             c.use(md);
         }
@@ -168,7 +142,7 @@ public class VietnameseTimeParser {
                 case "mai" -> today.plusDays(1);
                 case "hom nay" -> today;
                 case "ngay kia" -> today.plusDays(2);
-                default -> safeDate(parts.length==3?Integer.parseInt(parts[2]):today.getYear(),
+                default -> ClockRules.safeDate(parts.length==3?Integer.parseInt(parts[2]):today.getYear(),
                         Integer.parseInt(parts[1]),Integer.parseInt(parts[0]));
             };
             if(starts==null) return invalid(c);
@@ -215,7 +189,7 @@ public class VietnameseTimeParser {
         if(exact!=null && (freq!=null || !exact.isAfter(now))) return invalid(c);
         Set<DayOfWeek> days = EnumSet.noneOf(DayOfWeek.class);
         int monthDay = 0;
-        Period period = null;
+        DayPeriod period = null;
 
         if (exact == null && freq == null) {
             m = c.find(VietnameseTimeParserPatterns.MONTHLY_1, x -> c.accentOk(x, 2));
@@ -246,7 +220,7 @@ public class VietnameseTimeParser {
                 if (m != null) {
                     freq = Recurrence.Freq.DAILY;
                     if (m.group(3) != null) {
-                        period = Period.of(m.group(3));
+                        period = DayPeriod.of(m.group(3));
                     }
                     c.use(m);
                 }
@@ -301,15 +275,15 @@ public class VietnameseTimeParser {
                 if (y != null && y < 100) {
                     y += 2000;
                 }
-                LocalDate candidate = safeDate(y == null ? today.getYear() : y, mo, d);
+                LocalDate candidate = ClockRules.safeDate(y == null ? today.getYear() : y, mo, d);
                 if (candidate==null && y==null && mo==2 && d==29) {
-                    for(int i=1;i<=8 && candidate==null;i++) candidate=safeDate(today.getYear()+i,mo,d);
+                    for(int i=1;i<=8 && candidate==null;i++) candidate=ClockRules.safeDate(today.getYear()+i,mo,d);
                 }
                 if(candidate==null) return invalid(c);
                 if (candidate != null) {
                     if (y == null && candidate.isBefore(today)) {
                         for(int i=1;i<=8;i++) {
-                            candidate=safeDate(today.getYear()+i,mo,d);
+                            candidate=ClockRules.safeDate(today.getYear()+i,mo,d);
                             if(candidate!=null) break;
                         }
                     }
@@ -395,7 +369,7 @@ public class VietnameseTimeParser {
                     default -> today.plusDays(2); // ngày kia, mốt
                 };
                 if (m.group(1) != null) {
-                    period = Period.of(m.group(1));
+                    period = DayPeriod.of(m.group(1));
                 }
                 c.use(m);
             }
@@ -421,15 +395,15 @@ public class VietnameseTimeParser {
         }
 
         // 8. Giờ
-        List<LocalTime> slots=new java.util.ArrayList<>();
+        List<LocalTime> slots=new ArrayList<>();
         m=c.find(VietnameseTimeParserPatterns.SLOT_LIST,x->true);
         if(m!=null) {
             if(freq!=Recurrence.Freq.DAILY || period!=null) return invalid(c);
             var items=VietnameseTimeParserPatterns.SLOT_ITEM.matcher(m.group());
             while(items.find()) {
                 String minutes=items.group(2)==null?"0":items.group(2);
-                if(!validHm(items.group(1),minutes)) return invalid(c);
-                int h=adjust(Integer.parseInt(items.group(1)),items.group(3)==null?null:Period.of(items.group(3)))[0];
+                if(!ClockRules.validHm(items.group(1),minutes)) return invalid(c);
+                int h=ClockRules.adjust(Integer.parseInt(items.group(1)),items.group(3)==null?null:DayPeriod.of(items.group(3)))[0];
                 slots.add(LocalTime.of(h,Integer.parseInt(minutes)));
             }
             c.use(m);
@@ -438,7 +412,7 @@ public class VietnameseTimeParser {
         int minute = 0;
         if (exact == null) {
             MatchResult t;
-            if ((t = c.find(VietnameseTimeParserPatterns.TIME_KEM, x -> validHm(x.group(1), x.group(2)))) != null) {
+            if ((t = c.find(VietnameseTimeParserPatterns.TIME_KEM, x -> ClockRules.validHm(x.group(1), x.group(2)))) != null) {
                 int h = Integer.parseInt(t.group(1));
                 int k = Integer.parseInt(t.group(2));
                 hour = (h + 23) % 24;
@@ -447,21 +421,21 @@ public class VietnameseTimeParser {
                     hour = h;
                     minute = 0;
                 }
-            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_RUOI, x -> validHm(x.group(1), "0"))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_RUOI, x -> ClockRules.validHm(x.group(1), "0"))) != null) {
                 hour = Integer.parseInt(t.group(1));
                 minute = 30;
-            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_COLON, x -> validHm(x.group(1), x.group(2)))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_COLON, x -> ClockRules.validHm(x.group(1), x.group(2)))) != null) {
                 hour = Integer.parseInt(t.group(1));
                 minute = Integer.parseInt(t.group(2));
-            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_HM, x -> validHm(x.group(1), x.group(2) == null ? "0" : x.group(2)))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_HM, x -> ClockRules.validHm(x.group(1), x.group(2) == null ? "0" : x.group(2)))) != null) {
                 hour = Integer.parseInt(t.group(1));
                 minute = t.group(2) == null ? 0 : Integer.parseInt(t.group(2));
-            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_LUC, x -> validHm(x.group(1), "0"))) != null) {
+            } else if ((t = c.find(VietnameseTimeParserPatterns.TIME_LUC, x -> ClockRules.validHm(x.group(1), "0"))) != null) {
                 hour = Integer.parseInt(t.group(1));
             }
             if (t != null) {
                 c.use(t);
-                Period adjacent = adjacentPeriod(c, t.start(), t.end());
+                DayPeriod adjacent = adjacentPeriod(c, t.start(), t.end());
                 if (period == null) period = adjacent;
             }
         }
@@ -471,7 +445,7 @@ public class VietnameseTimeParser {
             MatchResult p = c.find(VietnameseTimeParserPatterns.PERIOD_ALONE, x -> c.accentOk(x, 1)
                     && !VietnameseTimeParserPatterns.AN_BUA_COM_DO.matcher(c.folded.substring(0,x.start(1))).matches());
             if (p != null) {
-                period = Period.of(p.group(1));
+                period = DayPeriod.of(p.group(1));
                 c.use(p);
             }
         }
@@ -495,7 +469,7 @@ public class VietnameseTimeParser {
         int dayShift = 0;
         LocalTime time;
         if (hour >= 0) {
-            int[] adj = adjust(hour, period);
+            int[] adj = ClockRules.adjust(hour, period);
             hour = adj[0];
             dayShift = adj[1];
             time = LocalTime.of(hour, minute);
@@ -516,7 +490,7 @@ public class VietnameseTimeParser {
                     first=now.plusMinutes(interval);
                     defaulted=false;
                 } else if(starts!=null) first=starts.atTime(time);
-                else if(interval>=1440 && interval%1440==0) first=today.plusDays(interval/1440).atTime(time);
+                else if(interval>=TimeUnits.MINUTES_PER_DAY && interval%TimeUnits.MINUTES_PER_DAY==0) first=today.plusDays(interval/TimeUnits.MINUTES_PER_DAY).atTime(time);
                 else first=today.atTime(time);
                 rec=Recurrence.interval(first,interval);
             } else if (annual!=null) rec=Recurrence.yearly(annual,time);
@@ -652,89 +626,20 @@ public class VietnameseTimeParser {
         return DayOfWeek.SUNDAY;
     }
 
-    private static Period adjacentPeriod(Ctx c, int start, int end) {
+    private static DayPeriod adjacentPeriod(Ctx c, int start, int end) {
         Matcher after = VietnameseTimeParserPatterns.PERIOD_AFTER.matcher(c.folded).region(end, c.folded.length()).useTransparentBounds(true);
         if (after.lookingAt() && c.isFree(end, after.end()) && c.accentOk(after.toMatchResult(), 1)) {
             c.use(end, after.end());
-            return Period.of(after.group(1));
+            return DayPeriod.of(after.group(1));
         }
         Matcher bef = VietnameseTimeParserPatterns.PERIOD_BEFORE.matcher(c.folded).region(0, start)
                 .useTransparentBounds(true).useAnchoringBounds(true);
         if (bef.find() && c.isFree(bef.start(), start) && c.accentOk(bef.toMatchResult(), 1)) {
             if (!VietnameseTimeParserPatterns.AN_BUA_COM_DO.matcher(c.folded.substring(0,bef.start(1))).matches())
                 c.use(bef.start(), start);
-            return Period.of(bef.group(1));
+            return DayPeriod.of(bef.group(1));
         }
         return null;
-    }
-
-    /** Đổi giờ theo buổi. Trả về {giờ, số ngày cộng thêm}. */
-    public static int[] adjust(int h, Period p) {
-        int shift = 0;
-        if (p == null) {
-            if (h >= 1 && h <= 5) {
-                h += 12; // "3h họp" thường là 15h
-            }
-        } else {
-            switch (p) {
-                case SANG -> {
-                    if (h == 12) {
-                        h = 0;
-                    }
-                }
-                case TRUA -> {
-                    if (h >= 1 && h <= 4) {
-                        h += 12;
-                    }
-                }
-                case CHIEU -> {
-                    if (h >= 1 && h <= 11) {
-                        h += 12;
-                    }
-                }
-                case TOI -> {
-                    if (h >= 5 && h <= 11) {
-                        h += 12;
-                    } else if (h == 12) {
-                        h = 0;
-                        shift = 1;
-                    }
-                }
-                case DEM -> {
-                    if (h >= 7 && h <= 11) {
-                        h += 12;
-                    } else if (h == 12) {
-                        h = 0;
-                        shift = 1;
-                    }
-                }
-            }
-        }
-        return new int[]{h, shift};
-    }
-
-    private static boolean validHm(String h, String m) {
-        int hh = Integer.parseInt(h);
-        int mm = Integer.parseInt(m);
-        return hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59;
-    }
-
-    private static Duration toDuration(int n, String unit) {
-        return switch (unit) {
-            case "phut", "p" -> Duration.ofMinutes(n);
-            case "tieng", "gio", "h" -> Duration.ofHours(n);
-            case "ngay" -> Duration.ofDays(n);
-            case "tuan" -> Duration.ofDays(7L * n);
-            default -> throw new IllegalArgumentException(unit);
-        };
-    }
-
-    private static LocalDate safeDate(int y, int m, int d) {
-        try {
-            return LocalDate.of(y, m, d);
-        } catch (DateTimeException e) {
-            return null;
-        }
     }
 
     // ------------------------------------------------------------------ Ctx

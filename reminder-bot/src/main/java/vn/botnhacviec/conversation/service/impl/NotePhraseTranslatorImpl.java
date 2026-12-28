@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.NotePhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.NotePhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.NotePhraseTranslatorPatterns;
@@ -13,10 +12,8 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 
-import java.time.*;
-import java.util.*;
+import java.util.List;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Service
 public class NotePhraseTranslatorImpl implements NotePhraseTranslator {
@@ -56,7 +53,7 @@ public class NotePhraseTranslatorImpl implements NotePhraseTranslator {
         if (m.matches()) return PhraseStep.as(NotePhraseTranslatorCommands.TIEN_DO_QUY.formatted(s.substring(m.start(1), m.end(1))));
         m = NotePhraseTranslatorPatterns.TAO_LAP_BAT_DAU.matcher(f);
         if (m.matches()) return PhraseStep.as(NotePhraseTranslatorCommands.THEO_DOI_THOI_QUEN.formatted(s.substring(m.start(1), m.end(1))));
-        m = Pattern.compile("^(?:hom nay|nay|bua nay)(?: " + EverydayTextPatterns.ME.strip() + ")? ?(?:da )?(.+?)(?: xong)?(?: roi)?$").matcher(f);
+        m = NotePhraseTranslatorPatterns.DONE_TODAY.matcher(f);
         if (m.matches() && organizer.lookup(uid, PersonalItemKind.HABIT, s.substring(m.start(1), m.end(1))).isPresent()) return PhraseStep.as(NotePhraseTranslatorCommands.HOM_NAY_DA.formatted(s.substring(m.start(1), m.end(1))));
         m = NotePhraseTranslatorPatterns.DUOC_MAY_BAO_NHIEU.matcher(f);
         if (m.matches() && organizer.lookup(uid, PersonalItemKind.HABIT, s.substring(m.start(1), m.end(1))).isPresent()) return PhraseStep.as(NotePhraseTranslatorCommands.THONG_KE_THOI_QUEN);

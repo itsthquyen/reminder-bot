@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import vn.botnhacviec.bankfeed.constants.BankFeedConstants;
 import vn.botnhacviec.bankfeed.service.SepayInbox;
+import vn.botnhacviec.common.constants.HttpCodes;
 
 import java.util.Map;
 
@@ -28,7 +29,7 @@ public class BankFeedController {
                                                         @RequestHeader(value = BankFeedConstants.TIMESTAMP_HEADER, required = false) String timestamp, @RequestBody byte[] body) {
         return switch (inbox.receive(token, signature, timestamp, body)) {
             case ACCEPTED -> ResponseEntity.ok(Map.of("success", true));
-            case REFUSED -> ResponseEntity.status(403).body(Map.of("success", false));
+            case REFUSED -> ResponseEntity.status(HttpCodes.FORBIDDEN).body(Map.of("success", false));
             case UNREADABLE -> ResponseEntity.badRequest().body(Map.of("success", false));
         };
     }

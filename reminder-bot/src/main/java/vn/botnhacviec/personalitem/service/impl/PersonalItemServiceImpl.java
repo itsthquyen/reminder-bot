@@ -13,7 +13,9 @@ import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.personalitem.constants.PersonalItemCodes;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
+import vn.botnhacviec.personalitem.constants.PersonalItemLimits;
 import vn.botnhacviec.personalitem.constants.PersonalItemMessages;
 import vn.botnhacviec.personalitem.constants.PersonalItemPatterns;
 import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
@@ -28,10 +30,18 @@ import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
 
-import java.time.*;
-import java.util.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.MonthDay;
+import java.time.YearMonth;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
@@ -110,7 +120,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             if(kind.equals(PersonalItemKind.CONTACT) && date!=null) date=birthday(date,now);
             if(kind.equals(PersonalItemKind.BILL)) date=next(cycle,YearMonth.from(now));
             String detail=row.detail();
-            if(kind.equals(PersonalItemKind.DOCUMENT) && only==null && detail.length()>300) detail=detail.substring(0,300)+"…";
+            if(kind.equals(PersonalItemKind.DOCUMENT) && only==null && detail.length()>PersonalItemLimits.LIST_PREVIEW) detail=detail.substring(0,PersonalItemLimits.LIST_PREVIEW)+"…";
             return new PersonalItemView(id,kind,row.title(),detail,date,row.parentId(),
                     row.blockedBy(),row.stage(),row.priority(),row.amount(),cycle,
                     row.revision(),row.reminderId(),log.values().stream().mapToLong(Long::longValue).sum(),
@@ -160,7 +170,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         String label;
         switch(kind) {
             case PersonalItemKind.BILL -> {
-                rule=Recurrence.monthly(cycle,LocalTime.of(8,0));
+                rule=Recurrence.monthly(cycle,PersonalItemLimits.MORNING);
                 at=rule.nextAfter(now);
                 label=PersonalItemMessages.DEN_HAN_THANH_TOAN.formatted(title);
             }
@@ -172,13 +182,13 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             }
             case PersonalItemKind.CONTACT -> {
                 if(due==null) return null;
-                at=birthday(due,now.toLocalDate()).atTime(8,0);
-                if(!at.isAfter(now)) at=MonthDay.from(due).atYear(at.getYear()+1).atTime(8,0);
+                at=birthday(due,now.toLocalDate()).atTime(PersonalItemLimits.MORNING);
+                if(!at.isAfter(now)) at=MonthDay.from(due).atYear(at.getYear()+1).atTime(PersonalItemLimits.MORNING);
                 label=PersonalItemMessages.SINH_NHAT.formatted(title);
             }
             case PersonalItemKind.TASK,PersonalItemKind.GOAL -> {
                 if(due==null) return null;
-                at=due.atTime(9,0);
+                at=due.atTime(PersonalItemLimits.TASK_TIME);
                 if(!at.isAfter(now)) return null;
                 label=(kind.equals(PersonalItemKind.TASK)?PersonalItemMessages.HAN_CONG_VIEC:PersonalItemMessages.HAN_TIET_KIEM)+title;
             }
@@ -203,13 +213,13 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         check(kind!=null && KINDS.contains(kind),PersonalItemMessages.LOAI_MUC_KHONG_HOP_LE);
         if(FINANCE.contains(kind)) policy.check(uid);
         if(old!=null) check(old.kind().equals(kind) && Objects.equals(body.revision(),old.revision()),PersonalItemPatterns.STALE);
-        if(kind.equals(PersonalItemKind.CONTACT) && body.due()!=null && body.due().getYear()!=2000)
-            body=new PersonalItemInput(kind,title,detail,MonthDay.from(body.due()).atYear(2000),body.parent(),body.blockedBy(),body.priority(),body.amount(),body.cycleDay(),body.revision());
-        check(!title.isEmpty() && title.length()<=160 && detail.length()<=(kind.equals(PersonalItemKind.DOCUMENT)?30000:3000),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
+        if(kind.equals(PersonalItemKind.CONTACT) && body.due()!=null && body.due().getYear()!=PersonalItemLimits.ANY_YEAR)
+            body=new PersonalItemInput(kind,title,detail,MonthDay.from(body.due()).atYear(PersonalItemLimits.ANY_YEAR),body.parent(),body.blockedBy(),body.priority(),body.amount(),body.cycleDay(),body.revision());
+        check(!title.isEmpty() && title.length()<=PersonalItemLimits.MAX_TITLE && detail.length()<=(kind.equals(PersonalItemKind.DOCUMENT)?PersonalItemLimits.MAX_DOCUMENT:PersonalItemLimits.MAX_DETAIL),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
         check(!ChatLanguage.sensitive(title),PersonalItemMessages.KHONG_DUA_MA_BAO_MAT);
         long amount=body.amount()==null?0:body.amount();
         int priority=body.priority()==null?2:body.priority();
-        check(priority>=1 && priority<=3,PersonalItemMessages.UU_TIEN_TU_1_DEN);
+        check(priority>=1 && priority<=PersonalItemLimits.LOWEST_PRIORITY,PersonalItemMessages.UU_TIEN_TU_1_DEN);
         if(FINANCE.contains(kind)) check(amount>0 && amount<=MoneyLimits.MAX_AMOUNT,PersonalItemMessages.NHAP_SO_TIEN_DUONG_TOI);
         if(kind.equals(PersonalItemKind.GOAL) && old!=null) check(amount>=old.progress(),PersonalItemMessages.MUC_TIEU_THAP_HON_SO);
         if(kind.equals(PersonalItemKind.BILL) && old!=null && old.logged())
@@ -219,7 +229,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         if(body.due()!=null) check(body.due().getYear()>=1 && body.due().getYear()<=9999,PersonalItemMessages.NGAY_KHONG_HOP_LE);
         if(kind.equals(PersonalItemKind.TASK)) {
             check(body.parent()!=null && get(uid,body.parent()).kind().equals(PersonalItemKind.PROJECT),PersonalItemMessages.CHON_DU_AN_HOP_LE);
-            if(old!=null && old.stage().equals("DONE")) check(detail.lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
+            if(old!=null && old.stage().equals(PersonalItemCodes.DONE)) check(detail.lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
             if(old!=null) check(Objects.equals(old.parent(),body.parent()),PersonalItemMessages.KHONG_DOI_DU_AN_CUA);
             Long dep=body.blockedBy();
             Set<Long> visited=new HashSet<>();
@@ -235,7 +245,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
             check(others.stream().map(crypto::decryptText).noneMatch(title::equalsIgnoreCase),PersonalItemMessages.TEN_DA_TON_TAI_CHON);
         }
         if(old!=null) cancel(uid,old.reminder()); 
-        Long reminder=old!=null && old.stage().equals("DONE")?null:schedule(uid,kind,title,body.due(),body.cycleDay());
+        Long reminder=old!=null && old.stage().equals(PersonalItemCodes.DONE)?null:schedule(uid,kind,title,body.due(),body.cycleDay());
         String enc=crypto.encryptText(title),desc=crypto.encryptText(detail);
         if(id==null) {
             repository.insertPersonalItem(uid, kind, enc, desc, body.due(), body.parent(), body.blockedBy(), priority, amount, body.cycleDay(), reminder, now);
@@ -253,33 +263,33 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         if(FINANCE.contains(item.kind())) policy.check(uid);
         LocalDate now=today(uid);
         switch(action) {
-            case "TODO","DOING","DONE" -> {
+            case PersonalItemCodes.TODO,PersonalItemCodes.DOING,PersonalItemCodes.DONE -> {
                 check(item.kind().equals(PersonalItemKind.TASK),PersonalItemMessages.DAY_KHONG_PHAI_CONG_VIEC);
-                if(action.equals("DONE")) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.VAN_CON_MUC_KIEM_TRA);
-                if(!action.equals("TODO") && item.blockedBy()!=null)
-                    check(get(uid,item.blockedBy()).stage().equals("DONE"),PersonalItemMessages.HAY_HOAN_THANH_VIEC_PHU);
-                if(!action.equals("DONE")) check(repository.countPersonalItemByBlockedByAndStage(id)==0,
+                if(action.equals(PersonalItemCodes.DONE)) check(item.detail().lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.VAN_CON_MUC_KIEM_TRA);
+                if(!action.equals(PersonalItemCodes.TODO) && item.blockedBy()!=null)
+                    check(get(uid,item.blockedBy()).stage().equals(PersonalItemCodes.DONE),PersonalItemMessages.HAY_HOAN_THANH_VIEC_PHU);
+                if(!action.equals(PersonalItemCodes.DONE)) check(repository.countPersonalItemByBlockedByAndStage(id)==0,
                         PersonalItemMessages.CO_VIEC_PHU_THUOC_DA);
                 Long reminder=item.reminder();
-                if(action.equals("DONE")) { cancel(uid,reminder);reminder=null; }
-                else if(item.stage().equals("DONE")) reminder=schedule(uid,item.kind(),item.title(),item.due(),null);
+                if(action.equals(PersonalItemCodes.DONE)) { cancel(uid,reminder);reminder=null; }
+                else if(item.stage().equals(PersonalItemCodes.DONE)) reminder=schedule(uid,item.kind(),item.title(),item.due(),null);
                 repository.updatePersonalItemStageReminderIdByIdAndUserId(action, reminder, id, uid);
             }
-            case "PAY" -> {
+            case PersonalItemCodes.PAY -> {
                 check(item.kind().equals(PersonalItemKind.BILL) && !item.logged(),PersonalItemMessages.HOA_DON_DA_THANH_TOAN);
                 var period=now.withDayOfMonth(1);
                 repository.insertSpendingEntry(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()), wallets.primary(uid), id, period);
                 repository.insertPersonalEvent(id, now, item.amount(), period.toString());
             }
-            case "LOG","UNLOG" -> {
+            case PersonalItemCodes.LOG,PersonalItemCodes.UNLOG -> {
                 check(item.kind().equals(PersonalItemKind.HABIT),PersonalItemMessages.CHON_THOI_QUEN);
-                if(action.equals("LOG") && !item.logged())
+                if(action.equals(PersonalItemCodes.LOG) && !item.logged())
                     repository.insertPersonalEvent2(id, now, now.toString());
-                else if(action.equals("UNLOG")) repository.deletePersonalEventByItemIdAndPeriodKey(id, now.toString());
+                else if(action.equals(PersonalItemCodes.UNLOG)) repository.deletePersonalEventByItemIdAndPeriodKey(id, now.toString());
             }
-            case "ADD","WITHDRAW" -> {
+            case PersonalItemCodes.ADD,PersonalItemCodes.WITHDRAW -> {
                 check(item.kind().equals(PersonalItemKind.GOAL) && amount>0 && amount<=MoneyLimits.MAX_AMOUNT,PersonalItemMessages.KIEM_TRA_SO_TIEN_TIET);
-                long delta=action.equals("ADD")?amount:-amount;
+                long delta=action.equals(PersonalItemCodes.ADD)?amount:-amount;
                 check(item.progress()+delta>=0 && item.progress()+delta<=item.amount(),PersonalItemMessages.SO_DU_QUY_PHAI_NAM);
                 repository.insertPersonalEvent3(id, now, action, delta);
             }
@@ -322,7 +332,7 @@ public class PersonalItemServiceImpl implements PersonalItemService {
         guard.lockRow(uid);
         var item=get(uid,id);
         check(item.kind().equals(PersonalItemKind.TASK) && item.revision()==revision,PersonalItemPatterns.STALE);
-        check(!item.stage().equals("DONE"),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC_2);
+        check(!item.stage().equals(PersonalItemCodes.DONE),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC_2);
         String[] parts=item.detail().split("\\R",-1);
         check(line>=0 && line<parts.length,PersonalItemMessages.DONG_KHONG_HOP_LE);
         String value=parts[line];

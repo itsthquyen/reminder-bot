@@ -1,11 +1,13 @@
 package vn.botnhacviec.personalfile.service.impl;
 
+import javax.xml.stream.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.personalfile.constants.PersonalFileLimits;
 import vn.botnhacviec.personalfile.constants.PersonalFileMessages;
 import vn.botnhacviec.personalfile.constants.PersonalFilePatterns;
 import vn.botnhacviec.personalfile.dto.FileDownload;
@@ -18,12 +20,14 @@ import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 
-import java.io.*;
+import java.io.IOException;
 import java.nio.file.*;
-import java.util.*;
+import java.util.Base64;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.zip.*;
-import javax.xml.stream.*;
 
 @Service
 public class PersonalFileServiceImpl implements PersonalFileService {
@@ -32,24 +36,22 @@ public class PersonalFileServiceImpl implements PersonalFileService {
     private final PersonalFileRepository repository;
     private final AccountGuardService guard;
     private final String ocr,whisper;
-    private final java.util.concurrent.Semaphore slots=new java.util.concurrent.Semaphore(1);
+    private final Semaphore slots=new Semaphore(1);
 
     public PersonalFileServiceImpl(PersonalItemService book,CryptoService crypto,PersonalFileRepository repository,AccountGuardService guard,
                   @Value("${APP_TESSERACT:}") String ocr,@Value("${APP_WHISPER:}") String whisper) {
         this.book=book; this.crypto=crypto; this.repository = repository; this.guard=guard; this.ocr=ocr; this.whisper=whisper;
     }
 
-
-
     @Override
     @Transactional
     public PersonalItemView store(long uid,String filename,byte[] data) {
         guard.lockRow(uid);
         String name=PersonalFilePatterns.STORE_PATTERN.matcher(Objects.toString(filename,"")).replaceAll("_").strip();
-        DocumentTextExtractor.check(!name.isBlank() && name.length()<=150,PersonalFileMessages.TEN_TEP_TOI_DA_KY);
+        DocumentTextExtractor.check(!name.isBlank() && name.length()<=PersonalFileLimits.MAX_FILE_NAME,PersonalFileMessages.TEN_TEP_TOI_DA_KY);
         DocumentTextExtractor.check(guard.usage(uid)+data.length<=guard.quota(),PersonalFileMessages.KHONG_DU_DUNG_LUONG);
         String text=DocumentTextExtractor.extract(name,data).strip();
-        if(text.length()>30000)text=text.substring(0,30000);
+        if(text.length()>PersonalFileLimits.MAX_TEXT)text=text.substring(0,PersonalFileLimits.MAX_TEXT);
         var item=book.save(uid,null,new PersonalItemInput(PersonalItemKind.DOCUMENT,name,text,null,null,null,null,null,null,null));
         repository.insertPersonalDocument(item.id(), Base64.getEncoder().encodeToString(crypto.encrypt(data)), data.length);
         return item;
@@ -91,11 +93,11 @@ public class PersonalFileServiceImpl implements PersonalFileService {
                 builder.environment().put("LD_LIBRARY_PATH",local.getParent().resolve("node_modules").resolve("sherpa-onnx-linux-"+arch)+(old.isBlank()?"":":"+old));
             }
             process=builder.start();
-            DocumentTextExtractor.check(process.waitFor(60,TimeUnit.SECONDS) && process.exitValue()==0 && Files.isRegularFile(output) && Files.size(output)<200000,PersonalFileMessages.KHONG_NHAN_DANG_DUOC_HAY);
+            DocumentTextExtractor.check(process.waitFor(PersonalFileLimits.READER_SECONDS,TimeUnit.SECONDS) && process.exitValue()==0 && Files.isRegularFile(output) && Files.size(output)<200000,PersonalFileMessages.KHONG_NHAN_DANG_DUOC_HAY);
             String text=Files.readString(output).strip();
             DocumentTextExtractor.check(!text.isEmpty(),PersonalFileMessages.KHONG_TIM_THAY_NOI_DUNG);
-            String hint=voice?text.substring(0,Math.min(text.length(),800)):DocumentTextExtractor.receipt(text);
-            return new MediaReading(text.substring(0,Math.min(2500,text.length())),hint);
+            String hint=voice?text.substring(0,Math.min(text.length(),PersonalFileLimits.MAX_VOICE_HINT)):DocumentTextExtractor.receipt(text);
+            return new MediaReading(text.substring(0,Math.min(PersonalFileLimits.MAX_READING,text.length())),hint);
         } catch(IOException ex) {throw ApiException.badRequest(PersonalFileMessages.KIEM_TRA_CONG_CU_NHAN);}
         catch(InterruptedException ex) {Thread.currentThread().interrupt();throw ApiException.badRequest(PersonalFileMessages.DA_DUNG_NHAN_DANG);}
         finally {
@@ -110,5 +112,4 @@ public class PersonalFileServiceImpl implements PersonalFileService {
             if(dir!=null) try {Files.deleteIfExists(dir);} catch(IOException ignored) {}
         }
     }
-
 }

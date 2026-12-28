@@ -2,6 +2,7 @@ package vn.botnhacviec.transferqr.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
@@ -29,8 +30,8 @@ public class QrPresenterImpl implements QrPresenter {
     @Override
     public FeatureResult show(FeatureMessage message, QrRequest request, String action) {
         contexts.open(message.accountId(), FeatureKind.TRANSFER_QR, TransferQrConstants.QR_STEP, request.encode());
-        var result = FeatureResult.of(action).with("amount", request.amount() == 0 ? "none" : request.amount()).with("note", request.note().isEmpty() ? null : request.note())
-                .with("person", request.person().isEmpty() ? null : request.person());
+        var result = FeatureResult.of(action).with(ResultFields.AMOUNT, request.amount() == 0 ? "none" : request.amount()).with(ResultFields.NOTE, request.note().isEmpty() ? null : request.note())
+                .with(ResultFields.PERSON, request.person().isEmpty() ? null : request.person());
         var profile = codes.profile(message.userId()).filter(p -> request.bank() == null || p.getBankBin().equals(request.bank().bin()));
         if (profile.isEmpty()) return result.say(TransferQrMessages.DRAFT.formatted(amount(request), note(request)) + "\n"
                 + (request.bank() == null ? TransferQrMessages.ASK_PROFILE : TransferQrMessages.ASK_ACCOUNT.formatted(request.bank().label())));

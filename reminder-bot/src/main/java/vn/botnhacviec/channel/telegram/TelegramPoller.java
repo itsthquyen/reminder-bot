@@ -3,7 +3,9 @@ package vn.botnhacviec.channel.telegram;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.SmartLifecycle;
+import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
+import vn.botnhacviec.common.constants.HttpCodes;
 
 import java.util.List;
 
@@ -52,7 +54,7 @@ public class TelegramPoller implements SmartLifecycle {
         }
         log.info("Telegram: bắt đầu long polling");
         long offset = 0;
-        long backoffMs = 1000;
+        long backoffMs = ChannelLimits.FIRST_BACKOFF_MS;
         while (running) {
             try {
                 List<Update> updates = api.getUpdates(offset, TelegramApiClient.POLL_TIMEOUT);
@@ -60,23 +62,23 @@ public class TelegramPoller implements SmartLifecycle {
                     offset = Math.max(offset, u.updateId() + 1);
                     handler.handle(u);
                 }
-                backoffMs = 1000;
+                backoffMs = ChannelLimits.FIRST_BACKOFF_MS;
             } catch (TelegramApiException e) {
                 if (!running) {
                     break;
                 }
-                if (e.errorCode() == 401 || e.errorCode() == 404) {
+                if (e.errorCode() == HttpCodes.UNAUTHORIZED || e.errorCode() == HttpCodes.NOT_FOUND) {
                     log.error("Telegram từ chối token (sai TELEGRAM_BOT_TOKEN?): {}. Dừng polling.", e.getMessage());
                     running = false;
                     break;
                 }
-                if (e.errorCode() == 409) {
+                if (e.errorCode() == HttpCodes.CONFLICT) {
                     log.warn("Telegram báo xung đột: đang có nơi khác chạy bot này (máy khác hoặc webhook). {}", e.getMessage());
                 } else {
                     log.warn("Lỗi polling, thử lại sau {} giây: {}", backoffMs / 1000, e.getMessage());
                 }
                 sleep(backoffMs);
-                backoffMs = Math.min(backoffMs * 2, 60_000);
+                backoffMs = Math.min(backoffMs * 2, ChannelLimits.MAX_BACKOFF_MS);
             }
         }
         log.info("Telegram: đã dừng long polling");

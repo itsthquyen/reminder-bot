@@ -111,4 +111,7 @@ public final class DebtConversationMessages {
 
     private DebtConversationMessages() {
     }
+
+    // handleTurn
+    public static final String NHAM_TRA = "nham tra ";
 }

@@ -96,4 +96,9 @@ public final class WeatherAlertPatterns {
 
     private WeatherAlertPatterns() {
     }
+
+    public static final Pattern MONDAY_TO_FRIDAY = Pattern.compile("^chi tu thu 2 (?:toi|den) thu 6$");
+    public static final Pattern DAY_OF_WEEK = Pattern.compile("thu [2-7]|thu (?:hai|ba|tu|nam|sau|bay)|chu nhat");
+    public static final Pattern LATE_OR_EARLY = Pattern.compile(".*\\b(?:tre|muon|som)\\b.*");
+    public static final Pattern DEGREES = Pattern.compile(".*\\d{2} do.*");
 }

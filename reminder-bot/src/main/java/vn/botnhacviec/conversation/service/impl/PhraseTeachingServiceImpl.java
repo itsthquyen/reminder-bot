@@ -8,6 +8,7 @@ import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.PhraseTeachingMessages;
 import vn.botnhacviec.conversation.constants.PhraseTeachingPatterns;
 import vn.botnhacviec.conversation.domain.ChatLesson;
@@ -22,6 +23,8 @@ import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.user.domain.AppUser;
 
 import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -85,11 +88,11 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
     @Override
     public OutgoingMessage offer(Long uid, Long account, String text, OutgoingMessage fallback) {
         String phrase = clean(text);
-        if (phrase.length() < 2 || phrase.length() > 100 || reserved(ChatLanguage.fold(phrase))
+        if (phrase.length() < 2 || phrase.length() > ConversationLimits.MAX_PHRASE || reserved(ChatLanguage.fold(phrase))
                 || ChatLanguage.password(phrase) || phrase.matches("\\d+")) return fallback;
         String token = UUID.randomUUID().toString();
         hints.put(account, new Hint(uid, token, crypto.encryptText(phrase), false, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS)));
-        var rows = new java.util.ArrayList<>(fallback.buttons());
+        var rows = new ArrayList<>(fallback.buttons());
         rows.addAll(List.of(List.of(new Button(PhraseTeachingMessages.DAY_CAU_NAY, "teach:" + token)),
                 List.of(new Button(PhraseTeachingMessages.GUI_CAU_NAY_DE_DAY, "share:" + token))));
         return new OutgoingMessage(fallback.text(), rows);
@@ -163,7 +166,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
             case REMIND -> {
                 var parsed = parser.parse(ChatLanguage.reminder(value), time.nowIn(user.zone()));
                 if (!parsed.ok()) yield PhraseTeachingMessages.CHUA_RO_CACH_XU_LY;
-                yield PhraseTeachingMessages.DAT_NHAC.formatted(parsed.eventAt().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")), parsed.content(), (parsed.recurrence() == null ? "" : " · " + parsed.recurrence().describe()));
+                yield PhraseTeachingMessages.DAT_NHAC.formatted(parsed.eventAt().format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")), parsed.content(), (parsed.recurrence() == null ? "" : " · " + parsed.recurrence().describe()));
             }
         };
     }
@@ -171,7 +174,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
     private OutgoingMessage teach(AppUser user, Long account, String phrase, String meaning) {
         String key = ChatLanguage.fold(phrase);
         String value = ChatLanguage.fold(meaning);
-        if (phrase.length() < 2 || phrase.length() > 100 || meaning.isBlank() || meaning.length() > 500
+        if (phrase.length() < 2 || phrase.length() > ConversationLimits.MAX_PHRASE || meaning.isBlank() || meaning.length() > ConversationLimits.MAX_MEANING
                 || reserved(key) || reserved(value) || key.equals(value) || ChatInputParser.notePrefix(phrase).isPresent()
                 || key.matches("\\d+")) {
             return OutgoingMessage.of(PhraseTeachingMessages.CHON_CAU_RIENG_DAI_2);
@@ -187,7 +190,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         }
         var known = lessons(user.getId());
         var old = known.stream().filter(l -> ChatLanguage.fold(l.phrase()).equals(key)).findFirst();
-        if (known.size() >= 100 && old.isEmpty()) return OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM);
+        if (known.size() >= ConversationLimits.MAX_PHRASES && old.isEmpty()) return OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM);
         String description = describe(user, meaning);
         if (description.startsWith(PhraseTeachingMessages.CHUA) && !template) return OutgoingMessage.of(description);
         String question = PhraseTeachingMessages.CHI_LUU_MAU_CHUA_THUC.formatted((old.isPresent() ? PhraseTeachingMessages.THAY_NGHIA_CU_CUA : PhraseTeachingMessages.HOC_CACH_HIEU), phrase, meaning, (template ? PhraseTeachingMessages.PHAN_SE_DUOC_THAY_BANG : description));
@@ -196,12 +199,12 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
 
     private OutgoingMessage list(Long uid, int page) {
         var all = lessons(uid);
-        int start = (page - 1) * 5;
+        int start = (page - 1) * ConversationLimits.PHRASES_PER_PAGE;
         if (start >= all.size()) return OutgoingMessage.of(all.isEmpty() ? PhraseTeachingMessages.CHUA_CO_MAU_NAO_NHAN : PhraseTeachingMessages.HET_DANH_SACH_XEM_DAHOC);
         var sb = new StringBuilder(PhraseTeachingMessages.MAU_DA_HOC.formatted(all.size()));
-        all.stream().skip(start).limit(5).forEach(l -> sb.append("\n#").append(l.id()).append(" · ")
+        all.stream().skip(start).limit(ConversationLimits.PHRASES_PER_PAGE).forEach(l -> sb.append("\n#").append(l.id()).append(" · ")
                 .append(l.phrase()).append(" → ").append(l.meaning()).append("\n"));
-        if (start + 5 < all.size()) sb.append("\nTrang sau /dahoc ").append(page + 1);
+        if (start + ConversationLimits.PHRASES_PER_PAGE < all.size()) sb.append("\nTrang sau /dahoc ").append(page + 1);
         return OutgoingMessage.of(sb.append(PhraseTeachingMessages.QUEN_MOT_MAU_BANG_KEM).toString());
     }
 

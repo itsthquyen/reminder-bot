@@ -44,7 +44,7 @@ public class TeamServiceImpl implements TeamService {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     @org.springframework.beans.factory.annotation.Autowired
-    private vn.botnhacviec.team.repository.impl.TaskHistory history;
+    private vn.botnhacviec.team.repository.TaskHistoryRepository history;
     private final WorkspaceRepository workspaces;
     private final WorkspaceMemberRepository members;
     private final WorkspaceChatRepository chats;
@@ -121,7 +121,6 @@ public class TeamServiceImpl implements TeamService {
         return workspaces.findById(id);
     }
 
-
     @Override
     @Transactional
     public TaskAssignment assign(Workspace ws, AppUser actor, AppUser assignee, String title, Instant deadline) {
@@ -167,7 +166,6 @@ public class TeamServiceImpl implements TeamService {
         return count;
     }
 
-
     @Override
     @Transactional
     public ChangeOutcome complete(long taskId, AppUser actor, Long workspaceId) {
@@ -208,7 +206,6 @@ public class TeamServiceImpl implements TeamService {
         return new ChangeOutcome.Ok(t);
     }
 
-
     @Override
     @Transactional(readOnly = true)
     public TeamProgress progress(Long workspaceId) {
@@ -220,7 +217,6 @@ public class TeamServiceImpl implements TeamService {
                         now.minus(Duration.ofDays(7))),
                 now);
     }
-
 
     @Override
     @Transactional(readOnly = true)

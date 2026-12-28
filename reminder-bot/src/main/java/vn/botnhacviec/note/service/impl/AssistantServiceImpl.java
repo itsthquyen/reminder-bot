@@ -16,6 +16,7 @@ import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.client.ClaudeClient;
 import vn.botnhacviec.note.constants.AssistantMessages;
 import vn.botnhacviec.note.constants.AssistantPatterns;
+import vn.botnhacviec.note.constants.NoteLimits;
 import vn.botnhacviec.note.dto.NoteView;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
@@ -54,7 +55,6 @@ public class AssistantServiceImpl implements AssistantService {
     private static final int MAX_PHOTOS_PER_ANSWER = 5;
     private static final Duration MEMORY_TTL = Duration.ofMinutes(30);
     private static final int MEMORY_TURNS = 3;
-
 
     private final NoteService notes;
     private final ObjectProvider<ClaudeClient> claude;
@@ -149,12 +149,12 @@ public class AssistantServiceImpl implements AssistantService {
         List<List<OutgoingMessage.Button>> buttons = new ArrayList<>();
         List<Long> shown = new ArrayList<>();
         int end = offset;
-        for (; end < all.size() && shown.size() < 10; end++) {
+        for (; end < all.size() && shown.size() < NoteLimits.NOTES_PER_PAGE; end++) {
             NoteView n = all.get(end);
-            String body = ChatLanguage.password(n.fullText()) ? AssistantMessages.MAT_KHAU_DA_AN : preview(n, 300);
+            String body = ChatLanguage.password(n.fullText()) ? AssistantMessages.MAT_KHAU_DA_AN : preview(n, NoteLimits.LIST_PREVIEW);
             String entry = "\n\n" + (n.isPhoto() ? AssistantMessages.LIST_TEXT : AssistantMessages.LIST_TEXT_2) + n.id()
                     + " (" + date(n.createdAt(), user.zone()) + ")\n" + body;
-            if (!shown.isEmpty() && text.length() + entry.length() > 3500) break;
+            if (!shown.isEmpty() && text.length() + entry.length() > NoteLimits.MAX_LIST_REPLY) break;
             text.append(entry);
             shown.add(n.id());
             buttons.add(ItemActions.note("", n.id()).buttons().getFirst().stream()
@@ -167,7 +167,7 @@ public class AssistantServiceImpl implements AssistantService {
 
     @Override
     public boolean search(AppUser user, String query, Out out) {
-        List<NoteView> hits = notes.lookup(user.getId(),user.zone(),query,5);
+        List<NoteView> hits = notes.lookup(user.getId(),user.zone(),query,NoteLimits.SEARCH_RESULTS);
         out.focusNotes(hits.stream().map(NoteView::id).toList());
         if (hits.isEmpty()) {
             return false;
@@ -176,8 +176,8 @@ public class AssistantServiceImpl implements AssistantService {
         boolean broad=NoteLanguage.recall(query) && NoteLanguage.topic(query).isBlank();
         for (NoteView n : hits) {
             String header = shown++ == 0 ? AssistantMessages.TIM_THAY_GHI_CHU.formatted(hits.size()) : "";
-            String body = hits.size()==1 && n.content()!=null ? n.content() : preview(n,600);
-            if(body.length()>3700) body=body.substring(0,3700)+"…";
+            String body = hits.size()==1 && n.content()!=null ? n.content() : preview(n,NoteLimits.SEARCH_PREVIEW);
+            if(body.length()>NoteLimits.MAX_REPLY) body=body.substring(0,NoteLimits.MAX_REPLY)+"…";
             if ((ChatLanguage.sensitive(n.fullText()) && broad) || (ChatLanguage.password(n.fullText())
                     && !ChatLanguage.password(query) && !AssistantPatterns.WIFI_MANG.matcher(ChatLanguage.terms(query)).matches())) {
                 out.send(ItemActions.note(AssistantMessages.DA_AN_NOI_DUNG_NHAY.formatted(header, n.id()),n.id()));
@@ -274,12 +274,12 @@ public class AssistantServiceImpl implements AssistantService {
         LocalDate today = time.nowIn(zone).toLocalDate();
         List<Reminder> upcoming = reminders.upcoming(user.getId());
         sb.append(AssistantMessages.LICH_NHAC_SAP_TOI).append(upcoming.size()).append(") ---\n");
-        upcoming.stream().filter(r->!ChatLanguage.sensitive(r.getContent()) && r.getDebtId()==null).limit(50).forEach(r -> sb.append("- ")
+        upcoming.stream().filter(r->!ChatLanguage.sensitive(r.getContent()) && r.getDebtId()==null).limit(NoteLimits.CONTEXT_ITEMS).forEach(r -> sb.append("- ")
                 .append(VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), zone), today)).append(": ")
                 .append(r.getContent()).append(r.isRecurring() ? AssistantMessages.LAP_LAI : "").append('\n'));
         List<MyTask> tasks = team.openTasksOf(user.getId());
         sb.append(AssistantMessages.VIEC_NHOM_DANG_CHO).append(tasks.size()).append(") ---\n");
-        tasks.stream().filter(t->!ChatLanguage.sensitive(t.task().getTitle())).limit(50).forEach(t -> sb.append("- #").append(t.task().getId()).append(' ')
+        tasks.stream().filter(t->!ChatLanguage.sensitive(t.task().getTitle())).limit(NoteLimits.CONTEXT_ITEMS).forEach(t -> sb.append("- #").append(t.task().getId()).append(' ')
                 .append(t.task().getTitle()).append(AssistantMessages.NHOM).append(t.workspaceName()).append(']')
                 .append(t.task().getDeadline() == null ? "" : AssistantMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.task().getDeadline(), zone), today)))
                 .append('\n'));
@@ -292,7 +292,7 @@ public class AssistantServiceImpl implements AssistantService {
         memory.compute(session, (k, m) -> {
             Deque<String[]> turns = m == null || m.updated().plus(MEMORY_TTL).isBefore(time.now())
                     ? new ArrayDeque<>() : new ArrayDeque<>(m.turns());
-            turns.addLast(new String[]{q, a.length() > 500 ? a.substring(0, 500) : a});
+            turns.addLast(new String[]{q, a.length() > NoteLimits.MAX_REMEMBERED_ANSWER ? a.substring(0, NoteLimits.MAX_REMEMBERED_ANSWER) : a});
             while (turns.size() > MEMORY_TURNS) {
                 turns.removeFirst();
             }
@@ -330,7 +330,7 @@ public class AssistantServiceImpl implements AssistantService {
     }
 
     private static String caption(NoteView n) {
-        return n.content() == null ? "" : ": " + (n.content().length() > 200 ? n.content().substring(0, 200) : n.content());
+        return n.content() == null ? "" : ": " + (n.content().length() > NoteLimits.CONTEXT_PREVIEW ? n.content().substring(0, NoteLimits.CONTEXT_PREVIEW) : n.content());
     }
 
     private static String sampleQuestion(String text) {
@@ -338,5 +338,4 @@ public class AssistantServiceImpl implements AssistantService {
         int is = t.toLowerCase().indexOf(AssistantMessages.LA);
         return is > 0 ? AssistantMessages.LA_GI.formatted(t.substring(0, is)) : t.split("\\s+")[0] + "…?";
     }
-
 }

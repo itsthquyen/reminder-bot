@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.PlainQuestionMessages;
 import vn.botnhacviec.conversation.constants.WorldClockPlaces;
 import vn.botnhacviec.conversation.service.ClockAnswerService;
@@ -45,7 +46,7 @@ public class ClockAnswerServiceImpl implements ClockAnswerService {
     }
 
     private static String difference(LocalDateTime here, LocalDateTime there) {
-        long minutes = Math.round(Duration.between(here, there).toMinutes() / 15.0) * 15;
+        long minutes = Math.round(Duration.between(here, there).toMinutes() / (double) ConversationLimits.ZONE_STEP_MINUTES) * ConversationLimits.ZONE_STEP_MINUTES;
         return minutes == 0 ? "" : (minutes > 0 ? PlainQuestionMessages.AHEAD : PlainQuestionMessages.BEHIND).formatted(VnFormat.duration(Math.abs(minutes)));
     }
 }

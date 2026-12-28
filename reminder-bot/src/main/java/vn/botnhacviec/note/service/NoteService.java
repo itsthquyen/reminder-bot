@@ -11,8 +11,6 @@ import java.util.Optional;
 /** Lưu, đọc, tìm, xóa ghi chú cá nhân. Mã hóa/giải mã ở đây — phần còn lại của app chỉ thấy chữ thường. */
 public interface NoteService {
 
-
-
     Optional<NoteView> latestPhoto(Long userId);
 
     NoteView saveText(Long userId, String text);

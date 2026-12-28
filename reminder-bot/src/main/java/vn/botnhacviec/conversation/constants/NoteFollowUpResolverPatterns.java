@@ -22,4 +22,8 @@ public final class NoteFollowUpResolverPatterns {
 
     private NoteFollowUpResolverPatterns() {
     }
+
+    public static Pattern exactly(String text) {
+        return Pattern.compile("(?iu)" + Pattern.quote(text));
+    }
 }

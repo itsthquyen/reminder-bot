@@ -29,4 +29,13 @@ public final class DebtFollowUpResolverPatterns {
 
     private DebtFollowUpResolverPatterns() {
     }
+
+    public static Pattern exactly(String name) {
+        return Pattern.compile("(?iu)" + Pattern.quote(name));
+    }
+
+    /** “cho Lan” đứng riêng, không dính vào chữ khác. */
+    public static Pattern toPerson(String name) {
+        return Pattern.compile("(?iuU)(?<!\\p{L})cho " + Pattern.quote(name) + "(?!\\p{L})");
+    }
 }

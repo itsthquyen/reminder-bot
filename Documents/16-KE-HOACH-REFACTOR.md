@@ -18,6 +18,19 @@
 
 Danh sách nợ chưa về 0 như R9 đặt ra. Phần còn lại nằm trong `reminder-bot/src/test/resources/code-debt.txt`. `CodeRulesTest` chặn không cho nợ tăng, và 30 tính năng mới không thêm dòng nào vào đó.
 
+### Đợt 2, 28/12/2026
+
+| Việc | Kết quả |
+|---|---|
+| Gói `planner` | 12 lớp xử lý có interface và Impl. Số 67–117 có tên trong `PlannerFeature`. Logic đọc câu rời khỏi `constants` |
+| Con số nghiệp vụ, mã HTTP | Có tên trong `...Limits`, `HttpCodes`, `TimeUnits` |
+| Mã việc, trạng thái, từ khóa | Có tên trong `...Codes`, `...Words`, `ResultFields` |
+| Lớp quá 400 dòng | Từ 6 còn 1: `VietnameseTimeParser`, từ 844 xuống 749 dòng |
+| Lớp `ConversationServiceImpl` | Tách thành nhận tin (`ConversationService`), hiểu câu (`UnderstandingService`) và việc xét trước (`FirstStepService`) |
+| `CodeRulesTest` | Thêm hai luật: lớp xử lý phải có interface, mã HTTP phải có tên |
+
+Còn lại trong `code-debt.txt`: 24 cặp gói gọi vòng, 23 file có hàm dài hơn 60 dòng, 6 file có mẫu nhận dạng ngoài `constants`.
+
 ## 1. Tóm tắt
 
 - **Service chỉ là interface.** Toàn bộ code nằm trong `service/impl/...ServiceImpl.java`, giống HR-V5.

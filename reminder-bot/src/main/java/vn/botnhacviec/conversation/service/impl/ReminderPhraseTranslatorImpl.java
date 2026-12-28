@@ -3,7 +3,10 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.ReminderPhraseTranslatorMessages;
@@ -27,12 +30,17 @@ import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.time.*;
-import java.util.*;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 @Service
 public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
-
 
     private final ReminderService reminders;
     private final TimeProvider time;
@@ -69,7 +77,7 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
         var items = reminders.upcoming(user.getId());
         var ordinal = ReminderPhraseTranslatorPatterns.CAI_SO_LICH_MUC.matcher(part == null ? "" : part);
         if (ordinal.find() && !items.isEmpty()) {
-            int i = switch (ordinal.group(1)) { case "dau tien", "dau", "nhat" -> 1; case "hai" -> 2; case "ba" -> 3; case "cuoi" -> items.size(); default -> Integer.parseInt(ordinal.group(1)); };
+            int i = switch (ordinal.group(1)) { case ConversationWords.DAU_TIEN, ConversationWords.DAU, ConversationWords.NHAT -> 1; case ConversationWords.HAI -> 2; case ConversationWords.BA -> 3; case ConversationWords.CUOI -> items.size(); default -> Integer.parseInt(ordinal.group(1)); };
             return i >= 1 && i <= items.size() ? new Found(items.get(i - 1)) : new Ask(ReminderPhraseTranslatorMessages.KHONG_CO_LICH_SO_XEM.formatted(i));
         }
         String key = EverydayText.noun(part);
@@ -90,7 +98,7 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
     private String list(List<Reminder> items, AppUser user) {
         var today = time.nowIn(user.zone()).toLocalDate();
         var all = reminders.upcoming(user.getId()).stream().map(Reminder::getId).toList();
-        return String.join("\n", items.stream().limit(8).map(r -> (all.indexOf(r.getId()) + 1) + ". " + VnFormat.when(EverydayText.at(r, user), today) + " — " + r.getContent()).toList());
+        return String.join("\n", items.stream().limit(ConversationLimits.REMINDER_LINES).map(r -> (all.indexOf(r.getId()) + 1) + ". " + VnFormat.when(EverydayText.at(r, user), today) + " — " + r.getContent()).toList());
     }
 
     @Override
@@ -106,9 +114,9 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
     }
 
     private static int minutes(String amount, String unit) {
-        if (amount.startsWith("nua")) return unit != null && unit.startsWith("ngay") ? 720 : 30;
-        int n = amount.equals("mot") ? 1 : Integer.parseInt(amount.replaceAll("\\D", ""));
-        return unit.startsWith("p") ? n : unit.startsWith("ngay") ? n * 1440 : n * 60;
+        if (amount.startsWith(ConversationWords.NUA)) return unit != null && unit.startsWith(ConversationWords.NGAY) ? 720 : 30;
+        int n = amount.equals(ConversationWords.MOT) ? 1 : Integer.parseInt(amount.replaceAll("\\D", ""));
+        return unit.startsWith("p") ? n : unit.startsWith(ConversationWords.NGAY) ? n * TimeUnits.MINUTES_PER_DAY : n * TimeUnits.MINUTES_PER_HOUR;
     }
 
     @Override
@@ -132,8 +140,8 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
         if (m.matches() && target(user, recent, "", true) instanceof Found hit) {
             var at = EverydayText.at(hit.item(), user);
             var rule = switch (m.group(1)) {
-                case "ngay" -> Recurrence.daily(at.toLocalTime());
-                case "tuan" -> Recurrence.weekly(Set.of(at.getDayOfWeek()), at.toLocalTime());
+                case ConversationWords.NGAY -> Recurrence.daily(at.toLocalTime());
+                case ConversationWords.TUAN -> Recurrence.weekly(Set.of(at.getDayOfWeek()), at.toLocalTime());
                 default -> Recurrence.monthly(at.getDayOfMonth(), at.toLocalTime());
             };
             return changed(user, account, hit.item(), at, rule, true, null, null);
@@ -170,7 +178,7 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
         // Bỏ một lần của lịch lặp
         if (ReminderPhraseTranslatorPatterns.MAI_NGAY_HOM_NAY.matcher(f).matches()
                 && target(user, recent, "", true) instanceof Found hit && hit.item().isRecurring()
-                && (f.startsWith("lan ") || EverydayText.at(hit.item(), user).toLocalDate().equals(ReminderPhraseTranslatorPatterns.NGAY_MAI.matcher(f).matches() ? now.toLocalDate().plusDays(1) : now.toLocalDate()))) {
+                && (f.startsWith(ConversationWords.LAN_) || EverydayText.at(hit.item(), user).toLocalDate().equals(ReminderPhraseTranslatorPatterns.NGAY_MAI.matcher(f).matches() ? now.toLocalDate().plusDays(1) : now.toLocalDate()))) {
             var next = hit.item().recurrenceRule().nextAfter(EverydayText.at(hit.item(), user));
             return changed(user, account, hit.item(), next, null, false, null, null);
         }
@@ -201,17 +209,17 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
             var step = move(user, account, recent, (before + " " + middle).strip(), s.substring(m.start(5)), now, mentions);
             if (step != null) return step;
         }
-        if (RecentKind.REMINDER.equals(recent.last()) && s.length() < 40 && time.now().getEpochSecond() - recent.at() <= 120) {
+        if (RecentKind.REMINDER.equals(recent.last()) && s.length() < ConversationLimits.MAX_SHORT_REPLY && time.now().getEpochSecond() - recent.at() <= ConversationLimits.UNDO_SECONDS) {
             var step = move(user, account, recent, "", ReminderPhraseTranslatorPatterns.THOI_NHAM_SUA_LAI.matcher(s).replaceFirst(""), now, true);
             if (step != null) return step;
         }
         // Vừa đặt lịch xong mà nhắn "hủy": hỏi lại đúng lịch đó
-        if (ReminderPhraseTranslatorPatterns.THOI_HUY_DI.matcher(f).matches() && RecentKind.REMINDER.equals(recent.last()) && time.now().getEpochSecond() - recent.at() <= 120) f = "huy lich nay";
+        if (ReminderPhraseTranslatorPatterns.THOI_HUY_DI.matcher(f).matches() && RecentKind.REMINDER.equals(recent.last()) && time.now().getEpochSecond() - recent.at() <= ConversationLimits.UNDO_SECONDS) f = "huy lich nay";
         // Hủy
         if (ReminderPhraseTranslatorPatterns.THOI_HUY_XOA_BO.matcher(f).matches() && !ReminderPhraseTranslatorPatterns.KHOAN_CHI_TIEU_NO_2.matcher(f).matches()) {
             String part = ReminderPhraseTranslatorPatterns.NUA_DI_NHE.matcher(ReminderPhraseTranslatorPatterns.THOI_HUY_XOA_BO_2.matcher(f).replaceFirst("")).replaceAll("");
             boolean bare = EverydayText.noun(part).isEmpty();
-            boolean about = mentions || f.equals("huy lich nay");
+            boolean about = mentions || f.equals(ConversationWords.HUY_LICH_NAY);
             if (about || !bare || ReminderPhraseTranslatorPatterns.CAI.matcher(part).matches() && RecentKind.REMINDER.equals(recent.last())) {
                 var found = target(user, recent, part, about);
                 if (found instanceof Ask ask) return PhraseStep.say(ask.text());
@@ -298,7 +306,7 @@ public class ReminderPhraseTranslatorImpl implements ReminderPhraseTranslator {
         m = ReminderPhraseTranslatorPatterns.DAT_TAO_THEM_CAI.matcher(s);
         if (out == null && m.matches()) out = ReminderPhraseTranslatorMessages.NHAC_TOI_2.formatted(ReminderPhraseTranslatorPatterns.RANG_TOI_MINH_CO.matcher(m.group(1)).replaceFirst(""));
         var wake = ReminderPhraseTranslatorPatterns.WAKE.matcher(f);
-        if (out == null && !f.contains("nhac") && wake.matches() && ReminderPhraseTranslatorPatterns.DANH_THUC_GOI_KEU.matcher(low).matches() && (wake.group(2) != null || low.contains(ReminderPhraseTranslatorMessages.DANH_THUC)
+        if (out == null && !f.contains(ConversationWords.NHAC) && wake.matches() && ReminderPhraseTranslatorPatterns.DANH_THUC_GOI_KEU.matcher(low).matches() && (wake.group(2) != null || low.contains(ReminderPhraseTranslatorMessages.DANH_THUC)
                 || ReminderPhraseTranslatorPatterns.GOI_KEU_MINH_TOI.matcher(low).matches())) {
             String task = wake.group(3).isBlank() || wake.group(2) == null && low.contains(ReminderPhraseTranslatorMessages.DANH_THUC) ? ReminderPhraseTranslatorMessages.DAY : wake.group(2) == null ? "" : ReminderPhraseTranslatorMessages.DAY;
             String lead = s.substring(0, wake.end(1)).strip();

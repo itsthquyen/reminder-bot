@@ -12,8 +12,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface ExpenseEntryEditService {
 
-
-
     Map<Long,List<EntryPart>> parts(long uid);
 
     boolean linked(long uid,long id);

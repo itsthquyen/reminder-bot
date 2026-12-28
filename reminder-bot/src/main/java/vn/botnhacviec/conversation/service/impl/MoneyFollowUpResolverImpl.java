@@ -3,6 +3,9 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.constants.ClauseSplitterPatterns;
 import vn.botnhacviec.conversation.constants.ContextTalkConstants;
+import vn.botnhacviec.conversation.constants.ConversationCodes;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverMessages;
@@ -13,7 +16,6 @@ import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.conversation.service.MoneyFollowUpResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
@@ -26,8 +28,10 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.TimeWords;
 
-import java.time.*;
-import java.util.*;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Function;
 
 @Service
 public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
@@ -69,7 +73,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
             int row = row(lines, rest, plain);
             if (row >= 0) return new PhraseStep(null, spending.editDraft(uid, account, row, spending.value(value)));
             String label = String.join(" ", FollowUpText.left(rest, FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.THEM_QUEN_CA_CONG_MON), plain));
-            if (MoneyFollowUpResolverPatterns.THEM_QUEN_CON_NUA.matcher(m).matches() && !label.isEmpty() && label.split(" ").length <= 5)
+            if (MoneyFollowUpResolverPatterns.THEM_QUEN_CON_NUA.matcher(m).matches() && !label.isEmpty() && label.split(" ").length <= ConversationLimits.MAX_LABEL_WORDS)
                 return new PhraseStep(null, spending.addToDraft(uid, account, label, spending.value(value)));
             return null;
         }
@@ -97,7 +101,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
         String f = ChatLanguage.fold(text);
         var at = MoneyFollowUpResolverPatterns.DONG_CAI_KHOAN_MON.matcher(f);
         if (at.find()) {
-            int i = switch (at.group(1)) { case "dau tien", "dau", "nhat" -> 1; case "hai" -> 2; case "ba" -> 3; case "bon" -> 4; case "cuoi" -> lines.size(); default -> Integer.parseInt(at.group(1)); };
+            int i = switch (at.group(1)) { case ConversationWords.DAU_TIEN, ConversationWords.DAU, ConversationWords.NHAT -> 1; case ConversationWords.HAI -> 2; case ConversationWords.BA -> 3; case ConversationWords.BON -> 4; case ConversationWords.CUOI -> lines.size(); default -> Integer.parseInt(at.group(1)); };
             return i >= 1 && i <= lines.size() ? i - 1 : -1;
         }
         String key = TextNormalizer.fold(String.join(" ", FollowUpText.left(text, FollowUpText.MONEY_FILL, plain)));
@@ -119,11 +123,11 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
             if (MoneyFollowUpResolverPatterns.UH_OK_OKE_OKIE.matcher(f).matches()) return PhraseStep.as(MoneyFollowUpResolverCommands.XAC_NHAN_XOA_KHOAN);
             return null;
         }
-        if (action.equals("DIRECTION")) {
+        if (action.equals(ConversationCodes.DIRECTION)) {
             if (MoneyFollowUpResolverPatterns.MINH_TOI_LA_KHOAN.matcher(f).matches()) return PhraseStep.as("chi");
             if (MoneyFollowUpResolverPatterns.MINH_TOI_LA_KHOAN_2.matcher(f).matches()) return PhraseStep.as("thu");
         }
-        if (action.equals("UNIT")) {
+        if (action.equals(ConversationCodes.UNIT)) {
             if (MoneyFollowUpResolverPatterns.LA_NGHIN_NGAN_KA.matcher(f).matches()) return PhraseStep.as("k");
             var exact = MoneyFollowUpResolverPatterns.LA_NGHIN_NGAN_TR.matcher(f);
             if (exact.matches()) return PhraseStep.as(financeFocusService.pendingText(uid, account) + " " + exact.group(1).replaceAll("\\s+", ""));
@@ -142,7 +146,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
         // Giá người khác mua không phải lời sửa khoản của mình
         if (ContextTalkConstants.SOMEONE_ELSE.matcher(ChatLanguage.fold(raw)).matches()) return null;
         boolean live = RecentKind.EXPENSE.equals(recent.last()), plain = FollowUpText.plain(s);
-        var latest = expenseEntryService.latest(uid, 20);
+        var latest = expenseEntryService.latest(uid, ConversationLimits.RECENT_ENTRIES);
         if (latest.isEmpty() || !live && !RecentKind.REMINDER.equals(recent.last()) && !RecentKind.FIRED_REMINDER.equals(recent.last()) && !rfNamed(raw)) return null;
         var current = recent.entry() == null ? null : latest.stream().filter(e -> e.id() == recent.entry()).findFirst().orElse(null);
         var batch = conversationMemoryService.batch(account, latest);
@@ -187,7 +191,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
             boolean restated = words.size() < before;
             var mentioned = mentioned(latest, rf);
             if (live && !added(restF) && mentioned != null) return MoneyFollowUpResolverPatterns.THAT_ENTRY.matcher(g).matches() ? fix(uid, account, mentioned, value) : sameOrNew(account, mentioned, value);
-            if (words.isEmpty() || words.size() > 4) return null;
+            if (words.isEmpty() || words.size() > ConversationLimits.MAX_ENTRY_WORDS) return null;
             var hit = EverydayText.byLabel(latest, TextNormalizer.fold(String.join(" ", words)));
             if (hit == null) {
                 // "bữa trưa" cũng là "ăn trưa"
@@ -294,8 +298,8 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
         return hits.size() == 1 && !said.strip().equals(ChatLanguage.fold(hits.getFirst().label())) ? hits.getFirst() : null;
     }
 
-    private PhraseStep choose(long account, List<EntryView> latest, String question, java.util.function.Function<EntryView, String> text) {
-        return new PhraseStep(null, choicePromptService.ask(account, question, null, latest.stream().limit(4)
+    private PhraseStep choose(long account, List<EntryView> latest, String question, Function<EntryView, String> text) {
+        return new PhraseStep(null, choicePromptService.ask(account, question, null, latest.stream().limit(ConversationLimits.ENTRY_CHOICES)
                 .map(e -> new ChoiceOption(e.label() + " · " + EverydayText.money(e.amount()) + " · " + e.day().getDayOfMonth() + "/" + e.day().getMonthValue(), text.apply(e))).toArray(ChoiceOption[]::new)));
     }
 

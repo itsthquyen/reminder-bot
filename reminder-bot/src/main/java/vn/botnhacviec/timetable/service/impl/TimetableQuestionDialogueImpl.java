@@ -3,14 +3,17 @@ package vn.botnhacviec.timetable.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.ItemWords;
-import vn.botnhacviec.feature.utils.WhenReader;
+import vn.botnhacviec.timetable.constants.TimetableCodes;
 import vn.botnhacviec.timetable.constants.TimetableConstants;
 import vn.botnhacviec.timetable.constants.TimetableMessages;
+import vn.botnhacviec.timetable.constants.TimetableWords;
 import vn.botnhacviec.timetable.domain.TimetableSlot;
 import vn.botnhacviec.timetable.dto.ClassTime;
 import vn.botnhacviec.timetable.service.TimetableQuestionDialogue;
@@ -48,11 +51,11 @@ public class TimetableQuestionDialogueImpl implements TimetableQuestionDialogue 
         Matcher day = DAY_QUERY.matcher(said);
         if (day.matches()) {
             var date = when.date(message.original(day, day.group(1) != null ? 1 : 2), message.now());
-            if (date.isPresent()) return Optional.of(none ? FeatureResult.of("SLOT_QUERY").with("date", date.get()).say(TimetableMessages.NOTHING) : day(message, date.get()));
+            if (date.isPresent()) return Optional.of(none ? FeatureResult.of(TimetableCodes.SLOT_QUERY).with(ResultFields.DATE, date.get()).say(TimetableMessages.NOTHING) : day(message, date.get()));
         }
         if (none) return Optional.empty();
         Matcher week = WEEK_QUERY.matcher(said);
-        if (week.matches()) return Optional.of(week(message, week.group(1).equals("sau")));
+        if (week.matches()) return Optional.of(week(message, week.group(1).equals(TimetableWords.SAU)));
         return about(message).or(() -> context == null ? Optional.empty() : more(message, context));
     }
 
@@ -89,18 +92,18 @@ public class TimetableQuestionDialogueImpl implements TimetableQuestionDialogue 
 
     private FeatureResult query(FeatureMessage message, String step, String value) {
         contexts.open(message.accountId(), FeatureKind.TIMETABLE, step, value);
-        return FeatureResult.of("SLOT_QUERY");
+        return FeatureResult.of(TimetableCodes.SLOT_QUERY);
     }
 
     private FeatureResult day(FeatureMessage message, LocalDate day) {
         var classes = timetable.on(message.userId(), day);
-        return query(message, TimetableConstants.ASKED_STEP, day.toString()).with("date", day).with("day", TimetableConstants.DAY_CODES.get(day.getDayOfWeek().getValue() - 1))
+        return query(message, TimetableConstants.ASKED_STEP, day.toString()).with(ResultFields.DATE, day).with(ResultFields.DAY, TimetableConstants.DAY_CODES.get(day.getDayOfWeek().getValue() - 1))
                 .say(classes.isEmpty() ? TimetableMessages.DAY_NONE.formatted(name(day)) : TimetableMessages.DAY.formatted(name(day), TimetableView.times(classes)));
     }
 
     private FeatureResult list(FeatureMessage message) {
         var slots = timetable.all(message.userId());
-        if (slots.isEmpty()) return FeatureResult.of("SLOT_LIST").say(TimetableMessages.NOTHING);
+        if (slots.isEmpty()) return FeatureResult.of(TimetableCodes.SLOT_LIST).say(TimetableMessages.NOTHING);
         contexts.open(message.accountId(), FeatureKind.TIMETABLE, "", slots.getFirst().getTitle());
         var text = new StringBuilder();
         DayOfWeek shown = null;
@@ -109,7 +112,7 @@ public class TimetableQuestionDialogueImpl implements TimetableQuestionDialogue 
             shown = s.getDay();
             text.append(TimetableMessages.LIST_SLOT.formatted(VnFormat.time(s.getStartTime()), s.getTitle(), TimetableView.place(s.getPlace())));
         }
-        return FeatureResult.of("SLOT_LIST").say(TimetableMessages.LIST.formatted(text));
+        return FeatureResult.of(TimetableCodes.SLOT_LIST).say(TimetableMessages.LIST.formatted(text));
     }
 
     private FeatureResult week(FeatureMessage message, boolean next) {
@@ -119,7 +122,7 @@ public class TimetableQuestionDialogueImpl implements TimetableQuestionDialogue 
             var classes = timetable.on(message.userId(), monday.plusDays(i));
             if (!classes.isEmpty()) text.append(TimetableMessages.LIST_DAY.formatted(name(monday.plusDays(i)))).append(TimetableView.times(classes));
         }
-        return query(message, "", "").with("week", next ? "next" : "this").say(text.isEmpty() ? TimetableMessages.WEEK_NONE : TimetableMessages.LIST.formatted(text));
+        return query(message, "", "").with(ResultFields.WEEK, next ? "next" : "this").say(text.isEmpty() ? TimetableMessages.WEEK_NONE : TimetableMessages.LIST.formatted(text));
     }
 
     /** subject null là mọi môn. */
@@ -130,23 +133,23 @@ public class TimetableQuestionDialogueImpl implements TimetableQuestionDialogue 
             if ((title == null || c.title().equals(title)) && c.start().isAfter(message.now())) classes.add(c);
         var text = new StringBuilder();
         for (var c : classes) text.append(TimetableMessages.LIST_SLOT.formatted(VnFormat.when(c.start(), message.today()), c.title(), TimetableView.place(c.place())));
-        return query(message, "", title == null ? "" : title).with("subject", title).say(TimetableMessages.REMAINING.formatted(classes.size(), title == null ? "" : title, text));
+        return query(message, "", title == null ? "" : title).with(ResultFields.SUBJECT, title).say(TimetableMessages.REMAINING.formatted(classes.size(), title == null ? "" : title, text));
     }
 
     private FeatureResult next(FeatureMessage message, String title) {
         var found = timetable.next(message.userId(), title, message.today(), message.now().toLocalTime());
-        return query(message, "", title).with("subject", title).say(found.map(c -> TimetableMessages.NEXT.formatted(title, VnFormat.when(c.start(), message.today()), TimetableView.place(c.place())))
+        return query(message, "", title).with(ResultFields.SUBJECT, title).say(found.map(c -> TimetableMessages.NEXT.formatted(title, VnFormat.when(c.start(), message.today()), TimetableView.place(c.place())))
                 .orElse(TimetableMessages.NEXT_NONE.formatted(title)));
     }
 
     private FeatureResult days(FeatureMessage message, String title) {
-        return query(message, "", title).with("subject", title).say(TimetableMessages.WHICH_DAYS.formatted(title, TimetableView.lines(timetable.named(message.userId(), title))));
+        return query(message, "", title).with(ResultFields.SUBJECT, title).say(TimetableMessages.WHICH_DAYS.formatted(title, TimetableView.lines(timetable.named(message.userId(), title))));
     }
 
     private FeatureResult where(FeatureMessage message, FeatureContext context) {
         List<ClassTime> classes = context.at(TimetableConstants.ASKED_STEP) ? timetable.on(message.userId(), LocalDate.parse(context.value()))
                 : timetable.next(message.userId(), context.value().isEmpty() ? null : context.value(), message.today(), message.now().toLocalTime()).map(List::of).orElse(List.of());
-        var result = FeatureResult.of("SLOT_QUERY").with("field", "place");
+        var result = FeatureResult.of(TimetableCodes.SLOT_QUERY).with(ResultFields.FIELD, "place");
         if (classes.isEmpty()) return result.say(TimetableMessages.WEEK_NONE);
         var lines = classes.stream().map(c -> c.place() == null ? TimetableMessages.PLACE_UNKNOWN.formatted(c.title()) : TimetableMessages.PLACE.formatted(c.title(), c.place())).toList();
         return result.say(String.join("\n", lines));
@@ -155,7 +158,7 @@ public class TimetableQuestionDialogueImpl implements TimetableQuestionDialogue 
     /** Khoảng trống giữa các buổi, coi mỗi buổi khoảng hai tiếng. */
     private FeatureResult free(FeatureMessage message, LocalDate day) {
         var classes = timetable.on(message.userId(), day);
-        var result = query(message, TimetableConstants.ASKED_STEP, day.toString()).with("free", true).with("day", TimetableConstants.DAY_CODES.get(day.getDayOfWeek().getValue() - 1));
+        var result = query(message, TimetableConstants.ASKED_STEP, day.toString()).with(ResultFields.FREE, true).with(ResultFields.DAY, TimetableConstants.DAY_CODES.get(day.getDayOfWeek().getValue() - 1));
         if (classes.isEmpty()) return result.say(TimetableMessages.FREE_ALL.formatted(name(day)));
         var ranges = new ArrayList<String>();
         LocalTime from = TimetableConstants.DAY_STARTS;

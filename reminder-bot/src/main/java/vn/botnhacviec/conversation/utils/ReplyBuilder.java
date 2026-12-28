@@ -24,7 +24,6 @@ public final class ReplyBuilder {
     private ReplyBuilder() {
     }
 
-
     public static OutgoingMessage welcome(String name) {
         String hi = name == null || name.isBlank() ? ReplyBuilderMessages.CHAO_BAN : ReplyBuilderMessages.CHAO.formatted(name);
         return new OutgoingMessage(ReplyBuilderMessages.WELCOME_TEXT.formatted(hi, ReplyBuilderPatterns.HELP), MENU);

@@ -33,7 +33,6 @@ public class FinanceReplyDeliveryServiceImpl implements FinanceReplyDeliveryServ
         this.guard=guard;
     }
 
-
     @Scheduled(fixedDelay=30000)
     public void retry() {
         long now=memory.now();

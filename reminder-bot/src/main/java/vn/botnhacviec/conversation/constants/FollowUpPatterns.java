@@ -32,4 +32,9 @@ public final class FollowUpPatterns {
 
     private FollowUpPatterns() {
     }
+
+    /** Báo đã làm xong một thói quen. {@code title} đã bỏ dấu. */
+    public static Pattern didHabit(String title) {
+        return Pattern.compile("(?:hom nay |nay )?(?:da )?(?:lam |tap |xong)(?:xong )?(?:roi)?|(?:hom nay|nay) (?:da )?(?:lam|xong|lam xong)(?: roi)?|danh dau(?: cho)?(?: hom nay| nay)?|(?:hom nay |nay |vua |da )*" + Pattern.quote(title) + "(?: xong)?(?: roi)?");
+    }
 }

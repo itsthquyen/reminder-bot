@@ -7,6 +7,8 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.ReminderCommandMessages;
 import vn.botnhacviec.conversation.constants.ReminderCommandPatterns;
 import vn.botnhacviec.conversation.constants.TopicKind;
@@ -34,6 +36,7 @@ import vn.botnhacviec.user.dto.UserContext;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -85,13 +88,13 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         Matcher day = ReminderCommandPatterns.XEM_LICH_HOM_NAY.matcher(f);
         if (!day.matches()) return false;
         LocalDate date = today(user).plusDays(switch (day.group(1)) {
-            case "hom nay" -> 0;
-            case "mai", "ngay mai" -> 1;
+            case ConversationWords.HOM_NAY -> 0;
+            case ConversationWords.MAI, ConversationWords.NGAY_MAI -> 1;
             default -> 2;
         });
         String topic = day.group(2) == null ? "" : ReminderCommandPatterns.MINH_TOI_TUI_CO.matcher(day.group(2)).replaceAll("")
                 .replaceAll("\\s+", " ").strip();
-        StringBuilder result = new StringBuilder(ReminderCommandMessages.LICH_NHAC_NGAY.formatted(date.format(java.time.format.DateTimeFormatter.ofPattern(DateFormats.DAY))));
+        StringBuilder result = new StringBuilder(ReminderCommandMessages.LICH_NHAC_NGAY.formatted(date.format(DateTimeFormatter.ofPattern(DateFormats.DAY))));
         int count = 0;
         for (Reminder item : reminders.upcoming(user.getId())) {
             LocalDateTime when = LocalDateTime.ofInstant(item.getEventAt(), user.zone());
@@ -102,7 +105,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
                 reply.send(ItemActions.reminder((count == 0 ? result + "\n" : "")
                         + VnFormat.time(when.toLocalTime()) + " — " + item.getContent()
                         + (item.isRecurring() ? " · " + item.recurrenceRule().describe() : ""), item.getId()));
-                if (++count == 20) break;
+                if (++count == ConversationLimits.REMINDERS_SHOWN) break;
             }
         }
         if (count == 0 && !topic.isEmpty() && !ReminderCommandPatterns.LICH_MAY_GIO_CO.matcher(f).matches()) return false;

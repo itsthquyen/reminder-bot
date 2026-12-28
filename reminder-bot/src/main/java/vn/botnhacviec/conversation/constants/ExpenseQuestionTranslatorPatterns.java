@@ -44,4 +44,9 @@ public final class ExpenseQuestionTranslatorPatterns {
 
     private ExpenseQuestionTranslatorPatterns() {
     }
+
+    /** Hỏi số dư của một ví. {@code wallet} đã bỏ dấu. */
+    public static Pattern walletBalance(String wallet) {
+        return Pattern.compile("(?:vi )?" + Pattern.quote(wallet) + " con(?: lai)? " + EverydayTextPatterns.HOW_MUCH + "|(?:con|the|vay) (?:vi )?" + Pattern.quote(wallet) + "(?: thi sao| sao| the nao)?");
+    }
 }

@@ -1,14 +1,19 @@
 package vn.botnhacviec.expense.utils;
 
+import vn.botnhacviec.expense.constants.ExpenseLimits;
+import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.constants.MediaMoneyMessages;
 import vn.botnhacviec.expense.constants.MediaMoneyPatterns;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
 
-import java.time.*;
-import java.util.*;
+import java.time.DateTimeException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 /** Dữ liệu nhận dạng chỉ tạo dòng nháp, không đi qua bộ xử lý lệnh. */
@@ -23,14 +28,14 @@ public final class MediaMoney {
             String line = raw.strip().replaceAll("\\s+", " ");
             String f = ChatLanguage.fold(line);
             var total = MediaMoneyPatterns.TOTAL.matcher(f);
-            if (f.contains("chuyen khoan") || f.contains("chuyen tien")) transfer = true;
+            if (f.contains(ExpenseWords.CHUYEN_KHOAN) || f.contains(ExpenseWords.CHUYEN_TIEN)) transfer = true;
             if (total.matches()) {
-                transfer |= total.group(1).startsWith("so tien") || total.group(1).startsWith("gia tri");
+                transfer |= total.group(1).startsWith(ExpenseWords.SO_TIEN) || total.group(1).startsWith(ExpenseWords.GIA_TRI);
                 totals.add(digits(total.group(2)));
                 continue;
             }
             var item = MediaMoneyPatterns.PRODUCT.matcher(f);
-            if (!item.matches() || items.size() > 20) continue;
+            if (!item.matches() || items.size() > ExpenseLimits.MAX_BATCH) continue;
             String label = line.substring(0,item.end(1));
             if (!MediaMoneyPatterns.RECEIPT_PATTERN.matcher(label).matches() || ChatLanguage.sensitive(label)
                     || MediaMoneyPatterns.VAT_THUE_TONG_GIAM.matcher(item.group(1)).matches()) continue;
@@ -40,9 +45,9 @@ public final class MediaMoney {
         if (totals.size() != 1 || totals.contains(0L)) return List.of();
         long total = totals.iterator().next();
         if (transfer && direction.isEmpty()) return List.of();
-        if (!transfer && !direction.equals("thu") && !items.isEmpty() && items.size() <= 20
+        if (!transfer && !direction.equals(ExpenseWords.THU) && !items.isEmpty() && items.size() <= ExpenseLimits.MAX_BATCH
                 && items.stream().mapToLong(Row::amount).sum() == total) return List.copyOf(items);
-        return List.of(new Row(transfer ? MediaMoneyMessages.CHUYEN_KHOAN : MediaMoneyMessages.HOA_DON,total,direction.equals("thu"),today));
+        return List.of(new Row(transfer ? MediaMoneyMessages.CHUYEN_KHOAN : MediaMoneyMessages.HOA_DON,total,direction.equals(ExpenseWords.THU),today));
     }
 
     private static long digits(String text) {
@@ -56,7 +61,7 @@ public final class MediaMoney {
         var rows = new ArrayList<Row>();
         for (String part : text.split("\\n")) {
             var row = line(part,now);
-            if (row.size() != 1 || rows.size() == 20) return List.of();
+            if (row.size() != 1 || rows.size() == ExpenseLimits.MAX_BATCH) return List.of();
             rows.add(row.getFirst());
         }
         return List.copyOf(rows);

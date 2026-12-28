@@ -19,7 +19,6 @@ import static vn.botnhacviec.feature.constants.FeatureMessagePatterns.*;
  */
 public record FeatureMessage(UserContext context, String raw, String text, String folded, boolean question, LocalDateTime now) {
 
-
     public static FeatureMessage of(UserContext context, String raw, LocalDateTime now) {
         String text = SPACES.matcher(TextNormalizer.nfc(raw).strip()).replaceAll(" ");
         boolean question = text.endsWith("?");

@@ -3,13 +3,16 @@ package vn.botnhacviec.transferqr.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.transferqr.constants.Bank;
+import vn.botnhacviec.transferqr.constants.TransferQrCodes;
 import vn.botnhacviec.transferqr.constants.TransferQrConstants;
 import vn.botnhacviec.transferqr.constants.TransferQrMessages;
+import vn.botnhacviec.transferqr.constants.TransferQrWords;
 import vn.botnhacviec.transferqr.domain.BankProfile;
 import vn.botnhacviec.transferqr.service.BankProfileDialogue;
 import vn.botnhacviec.transferqr.service.TransferQrService;
@@ -54,7 +57,7 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
         String said = message.folded();
         if (SETUP.matcher(said).matches()) {
             open(message, TransferQrConstants.PROFILE_STEP, new Draft("", "", ""));
-            return Optional.of(FeatureResult.of("BANK_PROFILE_START").say(TransferQrMessages.ASK_PROFILE));
+            return Optional.of(FeatureResult.of(TransferQrCodes.BANK_PROFILE_START).say(TransferQrMessages.ASK_PROFILE));
         }
         if (SHOW_PROFILE.matcher(said).matches()) return Optional.of(show(message));
         return REMOVE_PROFILE.matcher(said).matches() ? Optional.of(remove(message)) : Optional.empty();
@@ -73,7 +76,7 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
         if (complete && ItemWordPatterns.YES.matcher(said).matches()) return Optional.of(save(message, draft));
         if (CANCEL_PROFILE.matcher(said).matches()) {
             contexts.close(message.accountId());
-            return Optional.of(FeatureResult.of("BANK_PROFILE_CANCEL").say(TransferQrMessages.CANCELLED));
+            return Optional.of(FeatureResult.of(TransferQrCodes.BANK_PROFILE_CANCEL).say(TransferQrMessages.CANCELLED));
         }
         return fill(message, draft);
     }
@@ -83,8 +86,8 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
         String topic = ASK_PRIVACY.matcher(said).matches() ? "privacy" : ASK_TRANSFER.matcher(said).matches() ? "no_transfer" : ASK_MULTIPLE.matcher(said).matches() ? "multiple" : null;
         if (topic == null) return Optional.empty();
         open(message, TransferQrConstants.PROFILE_STEP, draft);
-        return Optional.of(FeatureResult.of("BANK_HELP").with("topic", topic).say(topic.equals("privacy") ? TransferQrMessages.HELP_PRIVACY
-                : topic.equals("multiple") ? TransferQrMessages.HELP_MULTIPLE : TransferQrMessages.HELP_NO_TRANSFER));
+        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_HELP).with(ResultFields.TOPIC, topic).say(topic.equals(TransferQrWords.PRIVACY) ? TransferQrMessages.HELP_PRIVACY
+                : topic.equals(TransferQrWords.MULTIPLE) ? TransferQrMessages.HELP_MULTIPLE : TransferQrMessages.HELP_NO_TRANSFER));
     }
 
     /** Lấy ngân hàng, số tài khoản, tên có trong câu và hỏi phần còn thiếu. */
@@ -102,7 +105,7 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
         open(message, TransferQrConstants.PROFILE_STEP, draft);
         if (draft.account().isEmpty()) return Optional.of(FeatureResult.ask(TransferQrMessages.ASK_ACCOUNT.formatted(draft.label())));
         if (draft.bank().isEmpty()) return Optional.of(FeatureResult.ask(TransferQrMessages.ASK_BANK.formatted(draft.account())));
-        return Optional.of(FeatureResult.of("BANK_PROFILE_DRAFT").with("bank", draft.label()).with("account", draft.account())
+        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_PROFILE_DRAFT).with(ResultFields.BANK, draft.label()).with(ResultFields.ACCOUNT, draft.account())
                 .say(TransferQrMessages.CONFIRM.formatted(draft.label(), draft.account(), name(draft.holder()))));
     }
 
@@ -113,7 +116,7 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
     private FeatureResult save(FeatureMessage message, Draft draft) {
         codes.saveProfile(message.userId(), Bank.valueOf(draft.bank()), draft.account(), draft.holder().isEmpty() ? null : draft.holder());
         open(message, TransferQrConstants.PROFILE_STEP, new Draft("", "", ""));
-        return FeatureResult.of("BANK_PROFILE_SAVE").with("bank", draft.label()).say(TransferQrMessages.SAVED.formatted(draft.label(), draft.account()));
+        return FeatureResult.of(TransferQrCodes.BANK_PROFILE_SAVE).with(ResultFields.BANK, draft.label()).say(TransferQrMessages.SAVED.formatted(draft.label(), draft.account()));
     }
 
     private Optional<FeatureResult> replace(FeatureMessage message) {
@@ -132,19 +135,19 @@ public class BankProfileDialogueImpl implements BankProfileDialogue {
     private Optional<FeatureResult> confirm(FeatureMessage message, Draft draft, boolean removing) {
         if (ItemWordPatterns.NO.matcher(message.folded()).matches()) {
             contexts.close(message.accountId());
-            return Optional.of(FeatureResult.of("NONE").say(TransferQrMessages.KEPT));
+            return Optional.of(FeatureResult.of(TransferQrCodes.NONE).say(TransferQrMessages.KEPT));
         }
         if (!ItemWordPatterns.YES.matcher(message.folded()).matches()) return Optional.empty();
         if (!removing) return Optional.of(save(message, draft));
         codes.removeProfile(message.userId());
         contexts.close(message.accountId());
-        return Optional.of(FeatureResult.of("BANK_PROFILE_REMOVE").say(TransferQrMessages.REMOVED));
+        return Optional.of(FeatureResult.of(TransferQrCodes.BANK_PROFILE_REMOVE).say(TransferQrMessages.REMOVED));
     }
 
     private FeatureResult show(FeatureMessage message) {
         var profile = codes.profile(message.userId());
         open(message, TransferQrConstants.PROFILE_STEP, new Draft("", "", ""));
-        return FeatureResult.of("BANK_PROFILE_SHOW").say(profile.map(p -> TransferQrMessages.SHOW.formatted(label(p), p.getAccount(), name(p.getHolder()))).orElse(TransferQrMessages.SHOW_NONE));
+        return FeatureResult.of(TransferQrCodes.BANK_PROFILE_SHOW).say(profile.map(p -> TransferQrMessages.SHOW.formatted(label(p), p.getAccount(), name(p.getHolder()))).orElse(TransferQrMessages.SHOW_NONE));
     }
 
     private FeatureResult remove(FeatureMessage message) {

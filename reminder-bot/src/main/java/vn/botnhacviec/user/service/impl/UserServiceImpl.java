@@ -86,7 +86,6 @@ public class UserServiceImpl implements UserService {
         this.tx = tx;
     }
 
-
     @Override
     public UserContext resolve(Channel channel, String externalUserId, String externalChatId, String displayName) {
         return resolve(IncomingMessage.text(channel, externalUserId, externalChatId, true, displayName, null));
@@ -226,7 +225,6 @@ public class UserServiceImpl implements UserService {
         linkCodes.save(new LinkCode(code, userId, now.plus(LINK_CODE_TTL)));
         return code;
     }
-
 
     @Override
     @Transactional

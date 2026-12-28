@@ -7,7 +7,6 @@ import java.util.*;
 
 public interface PasswordService {
 
-
     String register(CredentialsDto c, String ip);
 
     String login(CredentialsDto c, String ip);

@@ -8,7 +8,9 @@ import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.telegram.constants.TelegramAdapterMessages;
+import vn.botnhacviec.common.constants.HttpCodes;
 
+import java.net.URI;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -139,8 +141,8 @@ public class TelegramAdapter implements ChannelAdapter {
     }
 
     private static boolean localLink(String link) {
-        String host = java.net.URI.create(link).getHost();
-        return !"https".equalsIgnoreCase(java.net.URI.create(link).getScheme())
+        String host = URI.create(link).getHost();
+        return !"https".equalsIgnoreCase(URI.create(link).getScheme())
                 || "localhost".equalsIgnoreCase(host) || "127.0.0.1".equals(host) || "[::1]".equals(host);
     }
 
@@ -170,10 +172,10 @@ public class TelegramAdapter implements ChannelAdapter {
 
     public static ChannelException translate(TelegramApiException e) {
         String msg = e.getMessage() == null ? "" : e.getMessage().toLowerCase(Locale.ROOT);
-        if (e.isNetwork() || e.errorCode() == 429 || e.errorCode() >= 500) {
+        if (e.isNetwork() || e.errorCode() == HttpCodes.TOO_MANY_REQUESTS || e.errorCode() >= HttpCodes.INTERNAL_SERVER_ERROR) {
             return new ChannelException(ChannelException.Kind.TEMPORARY, e.getMessage(), e);
         }
-        if (e.errorCode() == 403 || msg.contains("chat not found") || msg.contains("user is deactivated")) {
+        if (e.errorCode() == HttpCodes.FORBIDDEN || msg.contains("chat not found") || msg.contains("user is deactivated")) {
             return new ChannelException(ChannelException.Kind.BLOCKED, e.getMessage(), e);
         }
         return new ChannelException(ChannelException.Kind.PERMANENT, e.getMessage(), e);

@@ -3,6 +3,8 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.ReminderFollowUpResolverCommands;
@@ -13,7 +15,6 @@ import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.ReminderFollowUpResolver;
 import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
@@ -31,9 +32,16 @@ import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.time.*;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.DayOfWeek;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.IntFunction;
 
 @Service
 public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
@@ -74,7 +82,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         // Đúng việc vừa nhắc thì hiểu là đã làm: "uống rồi" sau "uống thuốc"
         String first = ChatLanguage.fold(item.getContent()).split(" ")[0];
         if (ReminderFollowUpResolverPatterns.XONG_ROI_DONE_HOAN.matcher(f).matches() && !ReminderFollowUpResolverPatterns.CHUA_KHONG_NUA_LAI.matcher(f).matches()
-                && (FollowUpText.left(f, DONE, true).isEmpty() || f.matches("(?:da |vua |moi )?" + Pattern.quote(first) + "(?: xong)?(?: roi)?(?: nhe| nha)?"))) {
+                && (FollowUpText.left(f, DONE, true).isEmpty() || ReminderFollowUpResolverPatterns.didTask(first).matcher(f).matches())) {
             var which = which(user, account, item, chosen, f);
             if (which != null) return which;
             reminders.act(user, item.getId(), ReminderService.Action.DONE);
@@ -118,7 +126,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         String first = ChatLanguage.fold(item.getContent()).split(" ")[0];
         if (said.contains(first) && several.stream().filter(r -> ChatLanguage.fold(r.getContent()).startsWith(first)).count() == 1) return null;
         return new PhraseStep(null, choicePromptService.ask(account, ReminderFollowUpResolverMessages.MINH_VUA_NHAC_VIEC_BAN.formatted(several.size()), null,
-                several.stream().limit(6).map(r -> new ChoiceOption(r.getContent(), ReminderFollowUpResolverMessages.LICH.formatted(r.getId(), said))).toArray(ChoiceOption[]::new)));
+                several.stream().limit(ConversationLimits.REMINDER_CHOICES).map(r -> new ChoiceOption(r.getContent(), ReminderFollowUpResolverMessages.LICH.formatted(r.getId(), said))).toArray(ChoiceOption[]::new)));
     }
 
     private static final class PartTime {
@@ -133,8 +141,8 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
     private Ref refer(AppUser user, RecentItem recent, List<Reminder> items, String s) {
         String f = ChatLanguage.fold(s);
         var m = ReminderFollowUpResolverPatterns.CAI_LICH_VIEC_MUC.matcher(f);
-        if (items.size() > 1 && m.find() && !(ReminderFollowUpResolverPatterns.HAI_BA_SAU.matcher(m.group()).matches() && !m.group().contains("thu") && !m.group(1).equals("sau"))) {
-            int i = switch (m.group(1)) { case "dau tien", "dau", "nhat" -> 1; case "hai" -> 2; case "ba" -> 3; case "bon" -> 4; case "sau", "cuoi", "sau cung", "cuoi cung" -> items.size(); default -> Integer.parseInt(m.group(1)); };
+        if (items.size() > 1 && m.find() && !(ReminderFollowUpResolverPatterns.HAI_BA_SAU.matcher(m.group()).matches() && !m.group().contains(ConversationWords.THU) && !m.group(1).equals(ConversationWords.SAU))) {
+            int i = switch (m.group(1)) { case ConversationWords.DAU_TIEN, ConversationWords.DAU, ConversationWords.NHAT -> 1; case ConversationWords.HAI -> 2; case ConversationWords.BA -> 3; case ConversationWords.BON -> 4; case ConversationWords.SAU, ConversationWords.CUOI, ConversationWords.SAU_CUNG, ConversationWords.CUOI_CUNG -> items.size(); default -> Integer.parseInt(m.group(1)); };
             if (i <= items.size()) {
                 // Đặt trước chưa chắc tới trước: “cái đầu” có thể là hai lịch khác nhau. Gọi bằng số thì theo danh sách đã xem
                 var said = items.stream().sorted(Comparator.comparing(Reminder::getId)).toList().get(i - 1);
@@ -154,7 +162,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         m = ReminderFollowUpResolverPatterns.CAI_LICH_BUOI_SANG.matcher(f);
         if (items.size() > 1 && m.find()) {
             String part = m.group(1);
-            var hits = items.stream().filter(r -> { int h = EverydayText.eventTime(r, user).getHour(); return switch (part) { case "sang" -> h < 11; case "trua" -> h >= 11 && h < 14; case "chieu" -> h >= 12 && h < 18; default -> h >= 18; }; }).toList();
+            var hits = items.stream().filter(r -> { int h = EverydayText.eventTime(r, user).getHour(); return switch (part) { case ConversationWords.SANG -> h < 11; case ConversationWords.TRUA -> h >= 11 && h < 14; case ConversationWords.CHIEU -> h >= 12 && h < 18; default -> h >= 18; }; }).toList();
             if (hits.size() == 1) return new Ref(hits.getFirst(), cut(s, m.start(), m.end()), null);
         }
         return new Ref(null, s, null);
@@ -173,7 +181,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         var user = ctx.user();
         String low = TextNormalizer.lower(s);
         if (ReminderFollowUpResolverPatterns.PAST.matcher(low).matches() || ReminderFollowUpResolverPatterns.NEU_GIA_SU_KHONG.matcher(g).matches()
-                || g.contains("ghi chu") && !ReminderFollowUpResolverPatterns.THEM_GHI_CHU.matcher(g).matches()) return null;
+                || g.contains(ConversationWords.GHI_CHU) && !ReminderFollowUpResolverPatterns.THEM_GHI_CHU.matcher(g).matches()) return null;
         var items = reminders.upcoming(user.getId());
         if (items.isEmpty()) return null;
         boolean live = recent.reminder() != null && (RecentKind.REMINDER.equals(recent.last()) || RecentKind.FIRED_REMINDER.equals(recent.last()));
@@ -193,7 +201,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         if (ReminderFollowUpResolverPatterns.HUY_XOA_BO_KHOI.matcher(tf).matches() && !ReminderFollowUpResolverPatterns.THI.matcher(tf).matches() && FollowUpText.timed(n) == null) {
             var words = FollowUpText.left(t, FollowUpText.DROP, plain);
             if (words.isEmpty() && focus != null && (live && !talking || pointed)) return drop(user, account, focus);
-            if (!words.isEmpty() && words.size() <= 5) {
+            if (!words.isEmpty() && words.size() <= ConversationLimits.MAX_REMINDER_WORDS) {
                 var hits = named(items, words);
                 if (hits.size() == 1) return drop(user, account, hits.getFirst());
                 if (hits.size() > 1) return several(user, account, hits, ReminderFollowUpResolverMessages.BAN_MUON_HUY_LICH_NAO, i -> ReminderFollowUpResolverMessages.HUY_CAI_SO.formatted(i), now);
@@ -220,8 +228,8 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
                 var at = EverydayText.at(focus, user);
                 String unit = every.group(1) != null ? every.group(1) : every.group(2) == null ? "ngay" : every.group(2);
                 var rule = switch (unit) {
-                    case "tuan" -> Recurrence.weekly(Set.of(at.getDayOfWeek()), at.toLocalTime());
-                    case "thang" -> Recurrence.monthly(at.getDayOfMonth(), at.toLocalTime());
+                    case ConversationWords.TUAN -> Recurrence.weekly(Set.of(at.getDayOfWeek()), at.toLocalTime());
+                    case ConversationWords.THANG -> Recurrence.monthly(at.getDayOfMonth(), at.toLocalTime());
                     default -> Recurrence.daily(at.toLocalTime());
                 };
                 return reminderPhraseTranslator.changed(user, account, focus, at, rule, true, null, null);
@@ -258,7 +266,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         if (also && timed.date() && !timed.clock() && live && !talking && focus != null && !focus.isRecurring()
                 && FollowUpText.left(timed.rest(), FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, ReminderFollowUpResolverMessages.CUNG_VAY_THE_NHU_CA), plain).isEmpty()) {
             var parsed = parser.parse(ReminderFollowUpResolverMessages.NHAC.formatted(timed.phrase()), now);
-            if (parsed.ok()) return PhraseStep.as(ReminderFollowUpResolverCommands.NHAC_TOI.formatted(VnFormat.time(EverydayText.eventTime(focus, user)).replace(':', 'h'), parsed.eventAt().format(java.time.format.DateTimeFormatter.ofPattern("d/M/yyyy")), focus.getContent()));
+            if (parsed.ok()) return PhraseStep.as(ReminderFollowUpResolverCommands.NHAC_TOI.formatted(VnFormat.time(EverydayText.eventTime(focus, user)).replace(':', 'h'), parsed.eventAt().format(DateTimeFormatter.ofPattern("d/M/yyyy")), focus.getContent()));
         }
         if (live && !talking && !words.isEmpty() && timed.clock() && (also || ReminderFollowUpResolverPatterns.CON_VA_THEM_TIEN.matcher(ChatLanguage.fold(raw)).matches()) && named(items, words).isEmpty()) {
             String task = ReminderFollowUpResolverPatterns.NUA_NHE_NHA.matcher(ReminderFollowUpResolverPatterns.CON_VA_CA_THEM.matcher(timed.rest()).replaceFirst("")).replaceFirst("").replaceAll("\\s+", " ").strip();
@@ -287,9 +295,9 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         return new PhraseStep(null, new OutgoingMessage(ReminderFollowUpResolverMessages.LUC.formatted(item.getContent(), VnFormat.time(EverydayText.eventTime(item, user)), prompt.text()), prompt.buttons()));
     }
 
-    private PhraseStep several(AppUser user, long account, List<Reminder> hits, String question, java.util.function.IntFunction<String> text, LocalDateTime now) {
+    private PhraseStep several(AppUser user, long account, List<Reminder> hits, String question, IntFunction<String> text, LocalDateTime now) {
         var all = reminders.upcoming(user.getId()).stream().map(Reminder::getId).toList();
-        return new PhraseStep(null, choicePromptService.ask(account, question, null, hits.stream().limit(6)
+        return new PhraseStep(null, choicePromptService.ask(account, question, null, hits.stream().limit(ConversationLimits.REMINDER_CHOICES)
                 .map(r -> new ChoiceOption(r.getContent() + " · " + VnFormat.when(EverydayText.at(r, user), now.toLocalDate()), text.apply(all.indexOf(r.getId()) + 1))).toArray(ChoiceOption[]::new)));
     }
 
@@ -305,7 +313,7 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         if (FollowUpText.span(s) != null || FollowUpText.timed(TimeWords.normalize(s, now.toLocalDate())) != null || MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(s)))) return null;
         String whole = raw.strip(), wf = ChatLanguage.fold(whole);
         var add = ReminderFollowUpResolverPatterns.VA_THOI_NHO_MANG.matcher(wf);
-        if (wf.startsWith("va ") && !add.matches()) add = ReminderFollowUpResolverPatterns.VA_MANG_CAM_DEM.matcher(wf);
+        if (wf.startsWith(ConversationWords.VA_) && !add.matches()) add = ReminderFollowUpResolverPatterns.VA_MANG_CAM_DEM.matcher(wf);
         if (add.matches()) {
             String extra = whole.substring(add.start(1), add.end(1));
             return reminderPhraseTranslator.changed(user, account, item, null, null, false, null, item.getContent() + " (" + extra + ")");

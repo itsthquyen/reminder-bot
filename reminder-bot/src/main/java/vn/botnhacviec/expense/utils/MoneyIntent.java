@@ -2,6 +2,7 @@ package vn.botnhacviec.expense.utils;
 
 import vn.botnhacviec.conversation.utils.PlainTalkDetector;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
+import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.constants.IncomeSource;
 import vn.botnhacviec.expense.constants.MoneyIntentPatterns;
 import vn.botnhacviec.expense.constants.SpendingTextPatterns;
@@ -70,10 +71,10 @@ public enum MoneyIntent {
         var period = PERIOD.matcher(f);
         if (!completed && period.find()) {
             int hour = switch (period.group()) {
-                case "sang nay" -> 8;
-                case "trua nay" -> 12;
-                case "chieu nay" -> 14;
-                case "toi nay" -> 20;
+                case ExpenseWords.SANG_NAY -> 8;
+                case ExpenseWords.TRUA_NAY -> 12;
+                case ExpenseWords.CHIEU_NAY -> 14;
+                case ExpenseWords.TOI_NAY -> 20;
                 default -> 22;
             };
             if (now.getHour() < hour) return OTHER;
@@ -88,12 +89,12 @@ public enum MoneyIntent {
         if (expense != null && (MoneyIntentPatterns.NGAY_THANG_NAM_BUOI.matcher(f).matches()
                 || words("uoc tinh|du tru|du toan|tham khao|gia niem yet|don gia|gia ban|bao gia|trung binh").matcher(f).find())) return SKIP;
         if (expense != null && !MoneyIntentPatterns.DUOC_HOAN_TIEN_THU.matcher(f).matches()
-                && (explicit && !f.contains("het ca") || words("mua|dong hoc|tra phi|phi app|phi grab|phi san|gui tien ve nha|bieu bo|bieu me|mung cuoi").matcher(f).find()))
+                && (explicit && !f.contains(ExpenseWords.HET_CA) || words("mua|dong hoc|tra phi|phi app|phi grab|phi san|gui tien ve nha|bieu bo|bieu me|mung cuoi").matcher(f).find()))
             return EXPENSE;
-        if (words("khach (?:vua |moi |da )?tra tien").matcher(f).find() && !f.contains("tra tien cho khach"))
+        if (words("khach (?:vua |moi |da )?tra tien").matcher(f).find() && !f.contains(ExpenseWords.TRA_TIEN_CHO_KHACH))
             return INCOME;
         if (MoneyIntentPatterns.TRA_LUONG_CHO_TIEN.matcher(f).matches()
-                && !f.contains("duoc") && !f.contains("khach tra")) return EXPENSE;
+                && !f.contains(ExpenseWords.DUOC) && !f.contains(ExpenseWords.KHACH_TRA)) return EXPENSE;
         String incomeText = f.replace("phi thuong nien","phi nam").replace("bao hiem nhan tho","bao hiem");
         if (IncomeSource.earned(incomeText) || IN.matcher(incomeText).find() || MoneyIntentPatterns.THU_BAN.matcher(f).matches() || MoneyIntentPatterns.DUOC_CHO_CHUYEN_TANG.matcher(f).matches()
                 || MoneyIntentPatterns.DUOC_NHAN_VE_CONG.matcher(f).matches() && !OUT.matcher(f).find()) return INCOME;

@@ -1,19 +1,15 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.SettingPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.SettingPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.SettingPhraseTranslatorPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.SettingPhraseTranslator;
 
-import java.time.*;
-import java.util.*;
-
 @Service
 public class SettingPhraseTranslatorImpl implements SettingPhraseTranslator {
-
-
 
     public SettingPhraseTranslatorImpl() {
     }
@@ -23,9 +19,9 @@ public class SettingPhraseTranslatorImpl implements SettingPhraseTranslator {
     private static String hhmm(String f) {
         var m = SettingPhraseTranslatorPatterns.GIO_RUOI_SANG_TRUA.matcher(f);
         if (!m.find()) return null;
-        int h = Integer.parseInt(m.group(1)), min = m.group(2) == null ? 0 : m.group(2).equals("ruoi") ? 30 : Integer.parseInt(m.group(2));
+        int h = Integer.parseInt(m.group(1)), min = m.group(2) == null ? 0 : m.group(2).equals(ConversationWords.RUOI) ? 30 : Integer.parseInt(m.group(2));
         if (m.group(3) != null && SettingPhraseTranslatorPatterns.CHIEU_TOI_DEM.matcher(m.group(3)).matches() && h < 12 && h > 4) h += 12;
-        if (m.group(3) != null && m.group(3).equals("dem") && h == 12) h = 0;
+        if (m.group(3) != null && m.group(3).equals(ConversationWords.DEM) && h == 12) h = 0;
         return h > 23 || min > 59 ? null : String.format("%02d:%02d", h, min);
     }
 
@@ -62,7 +58,7 @@ public class SettingPhraseTranslatorImpl implements SettingPhraseTranslator {
         if (SettingPhraseTranslatorPatterns.CHO_MINH_TOI_XIN.matcher(f).matches())
             return PhraseStep.as("/dangnhap");
         if (SettingPhraseTranslatorPatterns.XUAT_TAI_EXPORT_SAO.matcher(f).matches())
-            return PhraseStep.say(SettingPhraseTranslatorMessages.LAM_TREN_WEB_DE_CO.formatted((f.startsWith("xoa") || f.startsWith("huy") ? SettingPhraseTranslatorMessages.XOA_TAI_KHOAN : SettingPhraseTranslatorMessages.XUAT_DU_LIEU)));
+            return PhraseStep.say(SettingPhraseTranslatorMessages.LAM_TREN_WEB_DE_CO.formatted((f.startsWith(ConversationWords.XOA) || f.startsWith(ConversationWords.HUY) ? SettingPhraseTranslatorMessages.XOA_TAI_KHOAN : SettingPhraseTranslatorMessages.XUAT_DU_LIEU)));
         if (SettingPhraseTranslatorPatterns.XEM_CAI_DAT_HIEN.matcher(f).matches()) return PhraseStep.as("/caidat");
         if (SettingPhraseTranslatorPatterns.BOT_BAN_LUU_GIU.matcher(f).matches())
             return PhraseStep.as("/privacy");

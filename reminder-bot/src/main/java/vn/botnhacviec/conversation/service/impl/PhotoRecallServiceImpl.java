@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.PhotoRecallService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
@@ -31,9 +32,9 @@ public class PhotoRecallServiceImpl implements PhotoRecallService {
         if (!ConversationPatterns.XEM_GUI_LAI_ANH.matcher(folded).matches()) return false;
         String ordinal = folded.substring(folded.lastIndexOf(' ') + 1);
         int index = switch (ordinal) {
-            case "nhat" -> 1;
-            case "hai" -> 2;
-            case "ba" -> 3;
+            case ConversationWords.NHAT -> 1;
+            case ConversationWords.HAI -> 2;
+            case ConversationWords.BA -> 3;
             default -> Integer.parseInt(ordinal);
         };
         var photo = shown.photo(context.account().getId(), index).flatMap(id -> notes.find(context.user().getId(), id)).filter(NoteView::isPhoto);

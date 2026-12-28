@@ -63,4 +63,6 @@ public final class VehiclePatterns {
 
     private VehiclePatterns() {
     }
+
+    public static final Pattern ABOUT_NOW = Pattern.compile("(?:gio|nay|hien|bay gio|no|xe)\\b.*");
 }

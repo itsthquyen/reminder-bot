@@ -1,5 +1,6 @@
 package vn.botnhacviec.conversation.constants;
 
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Mẫu câu ConversationService dùng để nhận ý. Biên dịch sẵn một lần. */
@@ -37,4 +38,7 @@ public final class ConversationPatterns {
 
     private ConversationPatterns() {
     }
+
+    /** Các lệnh vẫn dùng được khi chat đang khóa bằng mã PIN. */
+    public static final Set<String> WHILE_LOCKED = Set.of("/dangnhap", "/login", "/pin", "/khoa", "/privacy", "/help", "/start", "/id");
 }

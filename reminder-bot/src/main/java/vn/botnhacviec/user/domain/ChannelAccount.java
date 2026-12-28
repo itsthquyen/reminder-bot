@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import vn.botnhacviec.channel.Channel;
+import vn.botnhacviec.user.constants.UserMessages;
 
 import java.time.Instant;
 
@@ -82,7 +83,7 @@ public class ChannelAccount {
         if (username != null && !username.isBlank()) {
             return "@" + username;
         }
-        return fallbackName == null || fallbackName.isBlank() ? "bạn" : fallbackName;
+        return fallbackName == null || fallbackName.isBlank() ? UserMessages.BAN : fallbackName;
     }
 
     public void moveTo(Long newUserId) {

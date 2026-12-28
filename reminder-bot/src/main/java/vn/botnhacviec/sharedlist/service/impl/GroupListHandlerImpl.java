@@ -2,6 +2,7 @@ package vn.botnhacviec.sharedlist.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.dto.GroupMessage;
@@ -11,6 +12,7 @@ import vn.botnhacviec.feature.service.GroupFeatureRouter;
 import vn.botnhacviec.feature.utils.ItemWords;
 import vn.botnhacviec.sharedlist.constants.SharedListConstants;
 import vn.botnhacviec.sharedlist.constants.SharedListMessages;
+import vn.botnhacviec.sharedlist.constants.SharedListWords;
 import vn.botnhacviec.sharedlist.domain.SharedItem;
 import vn.botnhacviec.sharedlist.dto.ListTalk;
 import vn.botnhacviec.sharedlist.dto.SharedBoard;
@@ -59,7 +61,7 @@ public class GroupListHandlerImpl implements GroupFeatureHandler {
         if (created.isPresent()) return created;
         String said = message.folded();
         // Nhóm đã nói sang chuyện khác: chỉ nhận câu nhắc rõ danh sách, hoặc báo đã mua đúng một món đang chờ
-        boolean listed = ADD_TO_LIST.matcher(said).matches() || LEFT.matcher(said).matches() && said.contains("danh sach");
+        boolean listed = ADD_TO_LIST.matcher(said).matches() || LEFT.matcher(said).matches() && said.contains(SharedListWords.DANH_SACH);
         Matcher bought = BOUGHT.matcher(said);
         if (!listed && !bought.matches()) return Optional.empty();
         var board = board(message);
@@ -85,7 +87,7 @@ public class GroupListHandlerImpl implements GroupFeatureHandler {
         var item = board.flatMap(b -> b.open().stream().filter(i -> i.getId().toString().equals(data)).findFirst());
         if (item.isEmpty()) return Optional.empty();
         lists.change(item.get(), i -> i.setCheckedBy(message.name()));
-        return Optional.of(FeatureResult.of("SHARED_CHECK").with("item", item.get().getTitle()).with("by", message.name()).say(SharedListView.board(lists.board(board.get().list()), BUTTON, "")));
+        return Optional.of(FeatureResult.of("SHARED_CHECK").with(ResultFields.ITEM, item.get().getTitle()).with(ResultFields.BY, message.name()).say(SharedListView.board(lists.board(board.get().list()), BUTTON, "")));
     }
 
     // ------------------------------------------------------------------ lập danh sách
@@ -104,9 +106,9 @@ public class GroupListHandlerImpl implements GroupFeatureHandler {
     }
 
     private FeatureResult created(GroupMessage message, String name, List<String> items) {
-        String title = name.isBlank() || SharedListDialogueImpl.key(name).equals("chung") ? SharedListMessages.DEFAULT_NAME : Character.toUpperCase(name.strip().charAt(0)) + name.strip().substring(1);
+        String title = name.isBlank() || SharedListDialogueImpl.key(name).equals(SharedListWords.CHUNG) ? SharedListMessages.DEFAULT_NAME : Character.toUpperCase(name.strip().charAt(0)) + name.strip().substring(1);
         var board = lists.createForGroup(message.groupId(), title, items, message.name());
         contexts.open(message.groupId(), kind(), SharedListConstants.TALK_STEP, "");
-        return FeatureResult.of("SHARED_CREATE").with("item", String.join(",", board.items().stream().map(SharedItem::getTitle).toList())).say(SharedListView.board(board, BUTTON, SharedListMessages.HOW));
+        return FeatureResult.of("SHARED_CREATE").with(ResultFields.ITEM, String.join(",", board.items().stream().map(SharedItem::getTitle).toList())).say(SharedListView.board(board, BUTTON, SharedListMessages.HOW));
     }
 }

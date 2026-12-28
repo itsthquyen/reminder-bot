@@ -3,14 +3,16 @@ package vn.botnhacviec.vehicle.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.ItemWords;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
-import vn.botnhacviec.feature.utils.WhenReader;
+import vn.botnhacviec.vehicle.constants.VehicleCodes;
 import vn.botnhacviec.vehicle.constants.VehicleConstants;
 import vn.botnhacviec.vehicle.constants.VehicleMessages;
 import vn.botnhacviec.vehicle.domain.Vehicle;
@@ -98,7 +100,7 @@ public class VehicleHandlerImpl implements FeatureHandler {
         }
         open(message, last, "", "");
         String lines = vehicles.all(message.userId()).stream().map(v -> VehicleMessages.LINE.formatted(VehicleView.capital(v.getName()))).collect(Collectors.joining());
-        return Optional.of(FeatureResult.of("VEHICLE_ADD").with("vehicle", names.stream().map(Optional::get).collect(Collectors.joining(","))).say(VehicleMessages.VEHICLES.formatted(lines)));
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ADD).with(ResultFields.VEHICLE, names.stream().map(Optional::get).collect(Collectors.joining(","))).say(VehicleMessages.VEHICLES.formatted(lines)));
     }
 
     /** Lần bảo dưỡng kèm số km. */
@@ -135,7 +137,7 @@ public class VehicleHandlerImpl implements FeatureHandler {
         String next = vehicles.plan(vehicle, kind).map(VehicleView::next).orElse("");
         String at = km == null ? "" : VehicleMessages.AT_KM.formatted(VehicleView.km(km));
         String day = VehicleView.DAY.format(message.today());
-        return FeatureResult.of("VEHICLE_SERVICE_LOG").with("vehicle", vehicle.getName()).with("kind", kind).with("km", km)
+        return FeatureResult.of(VehicleCodes.VEHICLE_SERVICE_LOG).with(ResultFields.VEHICLE, vehicle.getName()).with(ResultFields.KIND, kind).with(ResultFields.KM, km)
                 .say(next.isEmpty() ? VehicleMessages.LOGGED.formatted(kind, vehicle.getName(), day, at) : VehicleMessages.LOGGED_AGAIN.formatted(kind, vehicle.getName(), day, at, next));
     }
 
@@ -152,7 +154,7 @@ public class VehicleHandlerImpl implements FeatureHandler {
             p.setWarnedFor(null);
         });
         open(message, vehicle.get(), kind.get(), "");
-        return Optional.of(FeatureResult.of("VEHICLE_PLAN_SET").with("kind", kind.get()).with("due", day)
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_PLAN_SET).with(ResultFields.KIND, kind.get()).with(ResultFields.DUE, day)
                 .say(VehicleMessages.PAPER_SET.formatted(VehicleView.capital(kind.get()), vehicle.get().getName(), VehicleView.DAY.format(day), VehicleView.days(plan.warnDays()))));
     }
 
@@ -179,7 +181,7 @@ public class VehicleHandlerImpl implements FeatureHandler {
         }
         readings.forEach(r -> vehicles.change(r.vehicle(), v -> v.drive(r.km(), message.today())));
         open(message, readings.getLast().vehicle(), "", "");
-        return Optional.of(FeatureResult.of("VEHICLE_ODOMETER").with("km", readings.stream().map(r -> Integer.toString(r.km())).collect(Collectors.joining(",")))
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ODOMETER).with(ResultFields.KM, readings.stream().map(r -> Integer.toString(r.km())).collect(Collectors.joining(",")))
                 .say(readings.stream().map(r -> VehicleMessages.ODOMETER.formatted(VehicleView.capital(r.vehicle().getName()), VehicleView.km(r.km()))).collect(Collectors.joining("\n"))));
     }
 
@@ -198,8 +200,8 @@ public class VehicleHandlerImpl implements FeatureHandler {
         boolean yes = ItemWordPatterns.YES.matcher(message.folded()).matches();
         if (!yes && !ItemWordPatterns.NO.matcher(message.folded()).matches()) return Optional.empty();
         contexts.close(message.accountId());
-        if (!yes) return Optional.of(FeatureResult.of("NONE").say(VehicleMessages.KEPT));
+        if (!yes) return Optional.of(FeatureResult.of(VehicleCodes.NONE).say(VehicleMessages.KEPT));
         vehicles.remove(vehicle);
-        return Optional.of(FeatureResult.of("VEHICLE_REMOVE").with("vehicle", vehicle.getName()).say(VehicleMessages.REMOVED.formatted(vehicle.getName())));
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_REMOVE).with(ResultFields.VEHICLE, vehicle.getName()).say(VehicleMessages.REMOVED.formatted(vehicle.getName())));
     }
 }

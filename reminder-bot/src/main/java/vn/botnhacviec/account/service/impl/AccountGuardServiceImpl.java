@@ -1,24 +1,44 @@
 package vn.botnhacviec.account.service.impl;
 
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import vn.botnhacviec.account.constants.AccountGuardConstants;
 import vn.botnhacviec.account.constants.AccountGuardMessages;
 import vn.botnhacviec.account.constants.AccountGuardPatterns;
+import vn.botnhacviec.account.constants.AccountLimits;
 import vn.botnhacviec.account.repository.AccountGuardRepository;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.utils.SessionTokens;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 
-import java.security.*;
-import java.util.*;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
-import javax.sql.DataSource;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.GeneralSecurityException;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Deque;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @Service
 public class AccountGuardServiceImpl implements AccountGuardService {
@@ -56,9 +76,9 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     public synchronized int take(String key, int max) {
         long now = now();
         var q = buckets.computeIfAbsent(key, k -> new ArrayDeque<>());
-        if (buckets.size() > 50000) buckets.remove(buckets.keySet().iterator().next());
-        while (!q.isEmpty() && q.peekFirst() <= now - 60) q.removeFirst();
-        if (q.size() > max) return 2;
+        if (buckets.size() > AccountLimits.MAX_RATE_BUCKETS) buckets.remove(buckets.keySet().iterator().next());
+        while (!q.isEmpty() && q.peekFirst() <= now - AccountLimits.RATE_WINDOW_SECONDS) q.removeFirst();
+        if (q.size() > max) return AccountLimits.GATE_TOO_FAST;
         q.addLast(now);
         return q.size() > max ? 1 : 0;
     }
@@ -78,11 +98,11 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         var rows = repository.findChannelAccountByChannelAndExternalUserId(msg.channel().name(), msg.externalUserId());
         if (rows.isEmpty()) return 0;
         var row = rows.getFirst();
-        if (Boolean.TRUE.equals(row.get("suspended"))) return 3;
+        if (Boolean.TRUE.equals(row.get("suspended"))) return AccountLimits.GATE_BLOCKED;
         result = take("user/" + row.get("user_id"), limit);
         if (result != 0) return result;
         if (msg.privateChat() && Boolean.TRUE.equals(row.get("secured"))
-                && locked(msg.channel().name(), ((Number)row.get("unlocked_until")).longValue())) return 4;
+                && locked(msg.channel().name(), ((Number)row.get("unlocked_until")).longValue())) return AccountLimits.GATE_CHAT_LOCKED;
         return 0;
     }
 
@@ -122,40 +142,40 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     @Override
     public void queueDeletion(String path) {
         repository.insertMediaCleanup(path);
-        org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
-                new org.springframework.transaction.support.TransactionSynchronization() {
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
                     public void afterCommit() { removeFile(path); }
                 });
     }
     @Override
     public void cleanupIfRollback(String path) {
-        org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
-                new org.springframework.transaction.support.TransactionSynchronization() {
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
                     public void afterCompletion(int status) {
                         if(status==STATUS_ROLLED_BACK) removeFile(path);
                     }
                 });
     }
     private void removeFile(String path) {
-        try { java.nio.file.Files.deleteIfExists(java.nio.file.Path.of(path)); }
-        catch (java.io.IOException ignored) { /* scheduled retry */ }
+        try { Files.deleteIfExists(Path.of(path)); }
+        catch (IOException ignored) { /* scheduled retry */ }
     }
-    @org.springframework.scheduling.annotation.Scheduled(fixedDelay=300000)
+    @Scheduled(fixedDelay=300000)
     public void cleanup() {
         for(String file:repository.findFilePathOfMediaCleanup()) {
             removeFile(file);
-            if(java.nio.file.Files.notExists(java.nio.file.Path.of(file)))
+            if(Files.notExists(Path.of(file)))
                 repository.deleteMediaCleanupByFilePath(file);
         }
     }
-    @org.springframework.context.event.EventListener(org.springframework.boot.context.event.ApplicationReadyEvent.class)
+    @EventListener(ApplicationReadyEvent.class)
     public void backfill() {
         for(var row:repository.findNoteByMediaBytesAndMediaPath()) {
-            var path=java.nio.file.Path.of((String)row.get("media_path"));
+            var path=Path.of((String)row.get("media_path"));
             try {
-                if(java.nio.file.Files.isRegularFile(path))
-                    repository.updateNoteMediaBytesById(crypto.decrypt(java.nio.file.Files.readAllBytes(path)).length, row.get("id"));
-            } catch(java.io.IOException e) { throw new IllegalStateException(AccountGuardMessages.KHONG_DOC_DUOC_KHO_ANH,e); }
+                if(Files.isRegularFile(path))
+                    repository.updateNoteMediaBytesById(crypto.decrypt(Files.readAllBytes(path)).length, row.get("id"));
+            } catch(IOException e) { throw new IllegalStateException(AccountGuardMessages.KHONG_DOC_DUOC_KHO_ANH,e); }
         }
     }
     @Override
@@ -179,7 +199,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
         repository.updateChannelAccountUnlockedUntilByUserIdAndChannel2(uid);
     }
     private static byte[] derive(String pin, byte[] salt) {
-        var spec = new PBEKeySpec(pin.toCharArray(), salt, 600000, 256);
+        var spec = new PBEKeySpec(pin.toCharArray(), salt, AccountLimits.PIN_ROUNDS, AccountLimits.HASH_BITS);
         try { return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded(); }
         catch (GeneralSecurityException e) { throw new IllegalStateException(e); }
         finally { spec.clearPassword(); }
@@ -196,12 +216,12 @@ public class AccountGuardServiceImpl implements AccountGuardService {
             if (required) throw ApiException.forbidden(AccountGuardMessages.HAY_DAT_PIN_TRUOC);
             return;
         }
-        if (((Number)row.get("pin_retry_at")).longValue()>now()) throw new ApiException(429,AccountGuardMessages.PIN_TAM_KHOA_THU_LAI);
+        if (((Number)row.get("pin_retry_at")).longValue()>now()) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,AccountGuardMessages.PIN_TAM_KHOA_THU_LAI);
         String[] hash = crypto.decryptText(cipher).split(":");
         if (!valid(pin) || !MessageDigest.isEqual(Base64.getDecoder().decode(hash[1]),derive(pin,Base64.getDecoder().decode(hash[0])))) {
             int n = ((Number)row.get("pin_failures")).intValue()+1;
-            repository.updateAppUserPinFailuresPinRetryAtById(n>=5?0:n, n>=5?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
-            throw new ApiException(n>=5?429:403, n>=5?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
+            repository.updateAppUserPinFailuresPinRetryAtById(n>=AccountLimits.MAX_PIN_FAILURES?0:n, n>=AccountLimits.MAX_PIN_FAILURES?now()+AccountGuardConstants.UNLOCK_SECONDS:0, uid);
+            throw new ApiException(n>=AccountLimits.MAX_PIN_FAILURES?HttpCodes.TOO_MANY_REQUESTS:HttpCodes.FORBIDDEN, n>=AccountLimits.MAX_PIN_FAILURES?AccountGuardMessages.PIN_TAM_KHOA_15_PHUT:AccountGuardMessages.PIN_KHONG_DUNG);
         }
         repository.updateAppUserPinFailuresPinRetryAtById2(uid);
     }
@@ -211,7 +231,7 @@ public class AccountGuardServiceImpl implements AccountGuardService {
     public void setPin(long uid,String current,String next,String session) {
         if (!valid(next)) throw ApiException.badRequest(AccountGuardMessages.PIN_CAN_6_12_CHU);
         verify(uid,current,false);
-        byte[] salt = new byte[16];
+        byte[] salt = new byte[AccountLimits.SALT_BYTES];
         RANDOM.nextBytes(salt);
         var enc = Base64.getEncoder();
         var hash = enc.encodeToString(salt)+":"+enc.encodeToString(derive(next,salt));

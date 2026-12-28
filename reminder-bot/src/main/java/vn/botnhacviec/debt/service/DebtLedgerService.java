@@ -10,9 +10,6 @@ import java.util.UUID;
 
 public interface DebtLedgerService {
 
-
-
-
     List<DebtView> all(long uid);
 
     List<DebtView> side(long uid,boolean receivable);

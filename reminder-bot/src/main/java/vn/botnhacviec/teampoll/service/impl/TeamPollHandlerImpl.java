@@ -2,6 +2,7 @@ package vn.botnhacviec.teampoll.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.dto.GroupMessage;
@@ -9,8 +10,10 @@ import vn.botnhacviec.feature.service.GroupContextService;
 import vn.botnhacviec.feature.service.GroupFeatureHandler;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.team.service.GroupMemberService;
+import vn.botnhacviec.teampoll.constants.PollCodes;
 import vn.botnhacviec.teampoll.constants.PollConstants;
 import vn.botnhacviec.teampoll.constants.PollMessages;
+import vn.botnhacviec.teampoll.constants.PollWords;
 import vn.botnhacviec.teampoll.domain.TeamPollOption;
 import vn.botnhacviec.teampoll.dto.PollBoard;
 import vn.botnhacviec.teampoll.service.PollTalkService;
@@ -65,7 +68,7 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
         if (draft.options().size() > PollConstants.MAX_OPTIONS) return FeatureResult.ask(PollMessages.TOO_MANY.formatted(PollConstants.MAX_OPTIONS));
         var board = polls.create(message.groupId(), message.userId(), draft.question(), draft.options());
         contexts.open(message.groupId(), kind(), PollConstants.TALK_STEP, "");
-        return FeatureResult.of("POLL_CREATE").say(PollView.board(board));
+        return FeatureResult.of(PollCodes.POLL_CREATE).say(PollView.board(board));
     }
 
     @Override
@@ -81,7 +84,7 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
         var board = polls.open(message.groupId()).filter(b -> b.options().stream().anyMatch(o -> o.getId() == option));
         if (board.isEmpty()) return Optional.empty();
         polls.vote(board.get().poll(), option, message.userId());
-        return Optional.of(FeatureResult.of("POLL_VOTE").with("person", message.name()).say(PollView.board(polls.board(board.get().poll()))));
+        return Optional.of(FeatureResult.of(PollCodes.POLL_VOTE).with(ResultFields.PERSON, message.name()).say(PollView.board(polls.board(board.get().poll()))));
     }
 
     private Optional<FeatureResult> vote(GroupMessage message, PollBoard board) {
@@ -89,7 +92,7 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
         if (message.said().question()) return Optional.empty();
         if (ABSTAIN.matcher(said).matches()) {
             polls.abstain(board.poll(), message.userId());
-            return Optional.of(FeatureResult.of("POLL_ABSTAIN").with("person", message.name()).say(PollMessages.ABSTAINED.formatted(message.name())));
+            return Optional.of(FeatureResult.of(PollCodes.POLL_ABSTAIN).with(ResultFields.PERSON, message.name()).say(PollMessages.ABSTAINED.formatted(message.name())));
         }
         Matcher two = TWO_NUMBERS.matcher(said);
         if (two.matches()) return Optional.of(two(message, board, Integer.parseInt(two.group(1)), Integer.parseInt(two.group(2))));
@@ -124,16 +127,16 @@ public class TeamPollHandlerImpl implements GroupFeatureHandler {
         polls.vote(board.poll(), option.getId(), message.userId());
         contexts.open(message.groupId(), kind(), PollConstants.TALK_STEP, "");
         String title = board.poll().isAnonymous() ? "" : option.getTitle();
-        return FeatureResult.of("POLL_VOTE").with("option", option.getTitle()).with("person", message.name())
+        return FeatureResult.of(PollCodes.POLL_VOTE).with(ResultFields.OPTION, option.getTitle()).with(ResultFields.PERSON, message.name())
                 .say(title.isEmpty() ? PollMessages.VOTED_HIDDEN.formatted(message.name()) : PollMessages.VOTED.formatted(message.name(), title));
     }
 
     private static Optional<TeamPollOption> ordinal(String said, List<TeamPollOption> options) {
         int at = switch (said) {
-            case "hai" -> 2;
-            case "ba" -> 3;
-            case "tu" -> 4;
-            case "cuoi", "cuoi cung" -> options.size();
+            case PollWords.HAI -> 2;
+            case PollWords.BA -> 3;
+            case PollWords.TU -> 4;
+            case PollWords.CUOI, PollWords.CUOI_CUNG -> options.size();
             default -> 1;
         };
         return at <= options.size() ? Optional.of(options.get(at - 1)) : Optional.empty();

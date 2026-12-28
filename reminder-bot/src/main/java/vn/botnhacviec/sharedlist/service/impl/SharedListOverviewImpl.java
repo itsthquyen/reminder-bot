@@ -2,10 +2,12 @@ package vn.botnhacviec.sharedlist.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.ItemWords;
 import vn.botnhacviec.feature.utils.PersonNames;
-import vn.botnhacviec.feature.utils.WhenReader;
+import vn.botnhacviec.sharedlist.constants.SharedListCodes;
 import vn.botnhacviec.sharedlist.constants.SharedListConstants;
 import vn.botnhacviec.sharedlist.constants.SharedListMessages;
 import vn.botnhacviec.sharedlist.domain.SharedItem;
@@ -16,6 +18,7 @@ import vn.botnhacviec.sharedlist.utils.SharedListView;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -45,7 +48,7 @@ public class SharedListOverviewImpl implements SharedListOverview {
             boolean yes = ItemWordPatterns.YES.matcher(talk.said().folded()).matches();
             if (yes || ItemWordPatterns.NO.matcher(talk.said().folded()).matches()) {
                 talk.remember().accept(SharedListConstants.TALK_STEP, "");
-                return Optional.of(yes ? close(talk) : FeatureResult.of("NONE").say(SharedListMessages.KEPT));
+                return Optional.of(yes ? close(talk) : FeatureResult.of(SharedListCodes.NONE).say(SharedListMessages.KEPT));
             }
         }
         return ask(talk).or(() -> whole(talk)).or(() -> removed(talk)).or(() -> loose(talk));
@@ -55,7 +58,7 @@ public class SharedListOverviewImpl implements SharedListOverview {
 
     private Optional<FeatureResult> ask(ListTalk talk) {
         String said = talk.said().folded();
-        if (LEFT.matcher(said).matches()) return Optional.of(FeatureResult.of("SHARED_LIST").with("status", "open").say(talk.board().open().isEmpty() ? SharedListMessages.LEFT_NONE : SharedListView.text(talk.board())));
+        if (LEFT.matcher(said).matches()) return Optional.of(FeatureResult.of("SHARED_LIST").with(ResultFields.STATUS, "open").say(talk.board().open().isEmpty() ? SharedListMessages.LEFT_NONE : SharedListView.text(talk.board())));
         Matcher buys = WHO_BUYS.matcher(said);
         if (buys.matches()) return Optional.of(status(talk, talk.said().original(buys, buys.group(1) != null ? 1 : 2), null));
         Matcher has = WHO_HAS.matcher(said);
@@ -67,7 +70,7 @@ public class SharedListOverviewImpl implements SharedListOverview {
         String key = SharedListDialogueImpl.key(name);
         var bought = talk.board().items().stream().filter(i -> i.getCheckedBy() != null && SharedListDialogueImpl.key(i.getCheckedBy()).equals(key)).toList();
         var holding = talk.board().open().stream().filter(i -> i.getAssignee() != null && SharedListDialogueImpl.key(i.getAssignee()).equals(key)).toList();
-        return Optional.of(FeatureResult.of("SHARED_QUERY").with("person", name).say(SharedListMessages.PERSON.formatted(name, orNothing(bought), orNothing(holding))));
+        return Optional.of(FeatureResult.of("SHARED_QUERY").with(ResultFields.PERSON, name).say(SharedListMessages.PERSON.formatted(name, orNothing(bought), orNothing(holding))));
     }
 
     /** “Cho tôi biết có gì trong danh sách”: hỏi vòng vo thì đưa cả danh sách. */
@@ -82,7 +85,7 @@ public class SharedListOverviewImpl implements SharedListOverview {
     }
 
     private static FeatureResult status(ListTalk talk, String title, String field) {
-        var result = FeatureResult.of("SHARED_QUERY").with("item", title).with("field", field);
+        var result = FeatureResult.of("SHARED_QUERY").with(ResultFields.ITEM, title).with(ResultFields.FIELD, field);
         var item = ItemWords.find(talk.board().items(), SharedItem::getTitle, title);
         if (item.isEmpty()) return result.say(SharedListMessages.QUERY_UNKNOWN.formatted(title));
         var i = item.get();
@@ -92,7 +95,7 @@ public class SharedListOverviewImpl implements SharedListOverview {
 
     private static String remind(ListTalk talk) {
         if (talk.board().open().isEmpty()) return SharedListMessages.LEFT_NONE;
-        var byPerson = talk.board().open().stream().collect(Collectors.groupingBy(i -> i.getAssignee() == null ? SharedListMessages.REMIND_NOBODY : i.getAssignee(), java.util.LinkedHashMap::new, Collectors.toList()));
+        var byPerson = talk.board().open().stream().collect(Collectors.groupingBy(i -> i.getAssignee() == null ? SharedListMessages.REMIND_NOBODY : i.getAssignee(), LinkedHashMap::new, Collectors.toList()));
         return SharedListMessages.REMIND.formatted(byPerson.entrySet().stream().map(e -> SharedListMessages.SPLIT_LINE.formatted(e.getKey(), SharedListView.titles(e.getValue()))).collect(Collectors.joining()));
     }
 
@@ -103,22 +106,22 @@ public class SharedListOverviewImpl implements SharedListOverview {
         Matcher due = DUE.matcher(said);
         if (due.matches()) return when.date(talk.said().original(due, 1), talk.said().now()).map(d -> {
             lists.changeList(talk.board().list(), l -> l.setDueOn(d));
-            return FeatureResult.of("SHARED_SET").with("due", d).say(SharedListMessages.DUE_SET.formatted(DAY.format(d)));
+            return FeatureResult.of("SHARED_SET").with(ResultFields.DUE, d).say(SharedListMessages.DUE_SET.formatted(DAY.format(d)));
         });
         Matcher split = SPLIT.matcher(said);
-        if (split.matches()) return Optional.of(FeatureResult.of("SHARED_SPLIT").with("people", split.group(1)).say(split(talk, Integer.parseInt(split.group(1)))));
+        if (split.matches()) return Optional.of(FeatureResult.of("SHARED_SPLIT").with(ResultFields.PEOPLE, split.group(1)).say(split(talk, Integer.parseInt(split.group(1)))));
         if (CLOSE.matcher(said).matches()) return Optional.of(close(talk));
         if (DELETE_LIST.matcher(said).matches() && !DROP_FROM.matcher(said).matches()) {
             talk.remember().accept(SharedListConstants.CLOSE_STEP, "");
             return Optional.of(FeatureResult.ask(SharedListMessages.ASK_CLOSE.formatted(talk.board().list().getName(), talk.board().open().size())));
         }
         Matcher total = TOTAL.matcher(said);
-        if (total.matches()) return Optional.of(FeatureResult.of("EXPENSE_SPLIT").say(total(talk, total.group(1) == null ? talk.people().size() : Integer.parseInt(total.group(1)))));
+        if (total.matches()) return Optional.of(FeatureResult.of(SharedListCodes.EXPENSE_SPLIT).say(total(talk, total.group(1) == null ? talk.people().size() : Integer.parseInt(total.group(1)))));
         Matcher replace = REPLACE.matcher(said);
         if (!replace.matches()) return Optional.empty();
         String old = talk.said().original(replace, 1);
         String other = talk.said().original(replace, 2);
-        return Optional.of(FeatureResult.of("SHARED_REPLACE_ASK").with("item", old).with("by", other).say(SharedListMessages.REPLACE.formatted(old, other, other, old)));
+        return Optional.of(FeatureResult.of("SHARED_REPLACE_ASK").with(ResultFields.ITEM, old).with(ResultFields.BY, other).say(SharedListMessages.REPLACE.formatted(old, other, other, old)));
     }
 
     private FeatureResult close(ListTalk talk) {
@@ -158,7 +161,7 @@ public class SharedListOverviewImpl implements SharedListOverview {
             var result = FeatureResult.of("SHARED_RESTORE");
             if (gone.isEmpty()) return Optional.of(result.say(SharedListMessages.NOTHING_REMOVED));
             lists.change(gone.getFirst(), i -> i.setRemovedBy(null));
-            return Optional.of(result.with("item", gone.getFirst().getTitle()).say(SharedListMessages.RESTORED.formatted(gone.getFirst().getTitle())));
+            return Optional.of(result.with(ResultFields.ITEM, gone.getFirst().getTitle()).say(SharedListMessages.RESTORED.formatted(gone.getFirst().getTitle())));
         }
         if (!HISTORY.matcher(said).matches()) return Optional.empty();
         String lines = gone.stream().limit(SharedListConstants.HISTORY_SHOWN).map(i -> SharedListMessages.HISTORY_LINE.formatted(i.getTitle(), i.getRemovedBy())).collect(Collectors.joining());

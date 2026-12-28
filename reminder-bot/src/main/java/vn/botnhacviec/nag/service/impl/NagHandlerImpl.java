@@ -5,6 +5,8 @@ import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.dto.ProposedReminder;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.IntentBoundary;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
@@ -16,8 +18,10 @@ import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.nag.constants.NagCodes;
 import vn.botnhacviec.nag.constants.NagConstants;
 import vn.botnhacviec.nag.constants.NagMessages;
+import vn.botnhacviec.nag.constants.NagWords;
 import vn.botnhacviec.nag.dto.Nag;
 import vn.botnhacviec.nag.dto.NagSetting;
 import vn.botnhacviec.nag.service.NagService;
@@ -26,6 +30,7 @@ import vn.botnhacviec.reminder.service.ReminderService;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -65,10 +70,10 @@ public class NagHandlerImpl implements FeatureHandler {
     public Optional<FeatureResult> handle(FeatureMessage message) {
         String said = message.folded();
         if (NOT_A_REQUEST.matcher(said).matches()) return Optional.empty();
-        var ordinal=vn.botnhacviec.feature.constants.IntentBoundary.ORDINAL.matcher(said);
+        var ordinal=IntentBoundary.ORDINAL.matcher(said);
         if(ordinal.matches()) {
-            var list=reminders.upcoming(message.userId()).stream().sorted(java.util.Comparator.comparing(Reminder::getId)).toList();
-            int index=ordinal.group(1).equals("cuoi")?list.size()-1:ItemWords.ordinal(said,list.size());
+            var list=reminders.upcoming(message.userId()).stream().sorted(Comparator.comparing(Reminder::getId)).toList();
+            int index=ordinal.group(1).equals(NagWords.CUOI)?list.size()-1:ItemWords.ordinal(said,list.size());
             int every=Integer.parseInt(ordinal.group(2));
             if(index<0 || index>=list.size() || every<1) return Optional.of(FeatureResult.ask(NagMessages.WHICH));
             return Optional.of(enable(message,List.of(list.get(index)),every,null));
@@ -89,7 +94,7 @@ public class NagHandlerImpl implements FeatureHandler {
                     case ReminderService.CreateOutcome.Created created -> {
                         var reminder=created.reminder();
                         memory.touchedReminder(message.accountId(),reminder.getId());
-                        yield FeatureResult.of("REMINDER_ADD").with("item",reminder.getContent())
+                        yield FeatureResult.of(NagCodes.REMINDER_ADD).with(ResultFields.ITEM,reminder.getContent())
                                 .say(ADDED_TIMED.formatted(reminder.getContent(),VnFormat.when(parsed.eventAt(),message.today())));
                     }
                 });
@@ -114,39 +119,39 @@ public class NagHandlerImpl implements FeatureHandler {
         if (SNOOZE_VAGUE.matcher(said).matches()) return Optional.of(snooze(message, reminder, NagConstants.VAGUE_SNOOZE_MINUTES));
         if (NOT_DONE.matcher(said).matches()) {
             contexts.open(message.accountId(), kind(), ASK_MINUTES, String.valueOf(reminder.getId()));
-            return Optional.of(FeatureResult.ask(NagMessages.ASK_HOW_LONG.formatted(item)).with("item", item));
+            return Optional.of(FeatureResult.ask(NagMessages.ASK_HOW_LONG.formatted(item)).with(ResultFields.ITEM, item));
         }
-        if (ANNOYED.matcher(said).matches()) return Optional.of(FeatureResult.ask(NagMessages.ASK_DONE.formatted(item)).with("item", item));
+        if (ANNOYED.matcher(said).matches()) return Optional.of(FeatureResult.ask(NagMessages.ASK_DONE.formatted(item)).with(ResultFields.ITEM, item));
         if (TOO_OFTEN.matcher(said).matches()) {
             contexts.open(message.accountId(), kind(), "", String.valueOf(reminder.getId()));
-            return Optional.of(FeatureResult.ask(NagMessages.ASK_LESS.formatted(item, VnFormat.duration(nag.everyMinutes()))).with("item", item));
+            return Optional.of(FeatureResult.ask(NagMessages.ASK_LESS.formatted(item, VnFormat.duration(nag.everyMinutes()))).with(ResultFields.ITEM, item));
         }
         if (TURN_OFF.matcher(said).matches()) return Optional.of(disable(message, reminder));
         if (TOMORROW.matcher(said).matches()) return Optional.of(tomorrow(message, reminder));
         var drop = DROP_TODAY.matcher(said);
         if (!drop.matches() || !mentions(item, drop.group(1))) return Optional.empty();
         reminders.act(message.context().user(), reminder.getId(), ReminderService.Action.CANCEL);
-        return Optional.of(FeatureResult.of("REMINDER_CANCEL").with("item", item).say(NagMessages.OFF.formatted(item)));
+        return Optional.of(FeatureResult.of(NagCodes.REMINDER_CANCEL).with(ResultFields.ITEM, item).say(NagMessages.OFF.formatted(item)));
     }
 
     private FeatureResult finish(FeatureMessage message, Reminder reminder) {
         reminders.act(message.context().user(), reminder.getId(), ReminderService.Action.DONE);
         nags.stopRinging(reminder.getId());
         memory.answered(message.accountId(), reminder.getId());
-        return FeatureResult.of("NAG_DONE").with("item", reminder.getContent()).say(NagMessages.DONE.formatted(reminder.getContent()));
+        return FeatureResult.of(NagCodes.NAG_DONE).with(ResultFields.ITEM, reminder.getContent()).say(NagMessages.DONE.formatted(reminder.getContent()));
     }
 
     private FeatureResult snooze(FeatureMessage message, Reminder reminder, int minutes) {
         nags.snooze(reminder.getId(), minutes);
         contexts.open(message.accountId(), kind(), "", String.valueOf(reminder.getId()));
-        return FeatureResult.of("NAG_SNOOZE").with("item", reminder.getContent()).with("minutes", minutes)
+        return FeatureResult.of(NagCodes.NAG_SNOOZE).with(ResultFields.ITEM, reminder.getContent()).with(ResultFields.MINUTES, minutes)
                 .say(NagMessages.SNOOZED.formatted(VnFormat.duration(minutes), reminder.getContent()));
     }
 
     private FeatureResult tomorrow(FeatureMessage message, Reminder reminder) {
         LocalDateTime at = message.today().plusDays(1).atTime(LocalDateTime.ofInstant(reminder.getEventAt(), message.context().user().zone()).toLocalTime());
         reminders.act(message.context().user(), reminder.getId(), ReminderService.Action.TOMORROW);
-        return FeatureResult.of("REMINDER_MOVE").with("item", reminder.getContent()).with("date", at.toLocalDate())
+        return FeatureResult.of(NagCodes.REMINDER_MOVE).with(ResultFields.ITEM, reminder.getContent()).with(ResultFields.DATE, at.toLocalDate())
                 .say(NagMessages.SNOOZED_TO.formatted(VnFormat.when(at, message.today()), reminder.getContent()));
     }
 
@@ -156,21 +161,21 @@ public class NagHandlerImpl implements FeatureHandler {
         String said = message.folded();
         NagSetting old = nags.setting(message.userId());
         NagSetting changed = null;
-        var result = FeatureResult.of("NAG_DEFAULT");
+        var result = FeatureResult.of(NagCodes.NAG_DEFAULT);
         var minutes = DEFAULT_MINUTES.matcher(said);
         if (DEFAULT_ON.matcher(said).matches()) {
             changed = new NagSetting(true, old.everyMinutes(), old.quietNight());
-            result = result.with("on", true).say(NagMessages.DEFAULT_ON.formatted(VnFormat.duration(old.everyMinutes())));
+            result = result.with(ResultFields.ON, true).say(NagMessages.DEFAULT_ON.formatted(VnFormat.duration(old.everyMinutes())));
         } else if (DEFAULT_OFF.matcher(said).matches()) {
             changed = new NagSetting(false, old.everyMinutes(), old.quietNight());
-            result = result.with("on", false).say(NagMessages.DEFAULT_OFF);
+            result = result.with(ResultFields.ON, false).say(NagMessages.DEFAULT_OFF);
         } else if (QUIET_NIGHT.matcher(said).matches()) {
             changed = new NagSetting(old.enabled(), old.everyMinutes(), true);
-            result = result.with("quiet", true).say(NagMessages.QUIET_NIGHT);
+            result = result.with(ResultFields.QUIET, true).say(NagMessages.QUIET_NIGHT);
         } else if (minutes.matches()) {
             int every = Math.clamp(Integer.parseInt(minutes.group(1)), NagConstants.MIN_MINUTES, NagConstants.MAX_MINUTES);
             changed = new NagSetting(old.enabled(), every, old.quietNight());
-            result = result.with("every", every).say(NagMessages.DEFAULT_MINUTES.formatted(VnFormat.duration(every)));
+            result = result.with(ResultFields.EVERY, every).say(NagMessages.DEFAULT_MINUTES.formatted(VnFormat.duration(every)));
         }
         if (changed == null) return Optional.empty();
         nags.saveSetting(message.userId(), changed);
@@ -186,7 +191,7 @@ public class NagHandlerImpl implements FeatureHandler {
             text.append(NagMessages.LIST_LINE.formatted(r.getContent(), VnFormat.duration(nag.everyMinutes())));
             if (nag.sentCount() > 0) text.append(NagMessages.LIST_COUNT.formatted(nag.sentCount()));
         });
-        return Optional.of(FeatureResult.of("NAG_STATUS").with("item", String.join(",", names)).say(names.isEmpty() ? NagMessages.NONE_ON : text.toString()));
+        return Optional.of(FeatureResult.of(NagCodes.NAG_STATUS).with(ResultFields.ITEM, String.join(",", names)).say(names.isEmpty() ? NagMessages.NONE_ON : text.toString()));
     }
 
     // ------------------------------------------------------------------ bật, tắt
@@ -201,7 +206,7 @@ public class NagHandlerImpl implements FeatureHandler {
     private FeatureResult disable(FeatureMessage message, Reminder reminder) {
         nags.disable(reminder.getId());
         contexts.open(message.accountId(), kind(), "", String.valueOf(reminder.getId()));
-        return FeatureResult.of("NAG_OFF").with("item", reminder.getContent()).say(NagMessages.OFF.formatted(reminder.getContent()));
+        return FeatureResult.of(NagCodes.NAG_OFF).with(ResultFields.ITEM, reminder.getContent()).say(NagMessages.OFF.formatted(reminder.getContent()));
     }
 
     private Optional<FeatureResult> on(FeatureMessage message) {
@@ -254,7 +259,7 @@ public class NagHandlerImpl implements FeatureHandler {
                 var nag = nags.enable(message.userId(), reminder.getId(), every, max);
                 memory.touchedReminder(message.accountId(), reminder.getId());
                 contexts.open(message.accountId(), kind(), "", String.valueOf(reminder.getId()));
-                yield FeatureResult.of("NAG_ON").with("item", reminder.getContent()).with("every", nag.everyMinutes())
+                yield FeatureResult.of(NagCodes.NAG_ON).with(ResultFields.ITEM, reminder.getContent()).with(ResultFields.EVERY, nag.everyMinutes())
                         .say(NagMessages.CREATED.formatted(reminder.getContent(), VnFormat.when(parsed.eventAt(), message.today()),
                                 VnFormat.duration(nag.everyMinutes()), nag.maxTimes()));
             }
@@ -266,22 +271,22 @@ public class NagHandlerImpl implements FeatureHandler {
         for (var item : items) last = nags.enable(message.userId(), item.getId(), every, max);
         contexts.open(message.accountId(), kind(), "", String.valueOf(items.getLast().getId()));
         String names = items.stream().map(Reminder::getContent).collect(Collectors.joining(","));
-        var result = FeatureResult.of("NAG_ON").with("item", names).with("every", last.everyMinutes());
-        if (max != null) result = result.with("max", max);
+        var result = FeatureResult.of(NagCodes.NAG_ON).with(ResultFields.ITEM, names).with(ResultFields.EVERY, last.everyMinutes());
+        if (max != null) result = result.with(ResultFields.MAX, max);
         return result.say(NagMessages.ON.formatted(names, VnFormat.duration(last.everyMinutes()), last.maxTimes()));
     }
 
     /** Lịch được nhắc tới trong câu, hoặc lịch vừa làm. */
     private Optional<List<Reminder>> target(FeatureMessage message) {
         var upcoming = reminders.upcoming(message.userId());
-        var newest = upcoming.stream().sorted(java.util.Comparator.comparing(Reminder::getId)).toList();
+        var newest = upcoming.stream().sorted(Comparator.comparing(Reminder::getId)).toList();
         if (BOTH.matcher(message.folded()).matches() && newest.size() > 1) return Optional.of(newest.subList(newest.size() - 2, newest.size()));
         var named = ITEM_MENTION.matcher(message.folded());
         if (named.matches()) {
             var hit = ItemWords.find(upcoming, Reminder::getContent, named.group(1) != null ? named.group(1) : named.group(2));
             if (hit.isPresent()) return hit.map(List::of);
             String label=named.group(1)!=null?named.group(1):named.group(2);
-            if(!label.equals("nay") && !label.equals("do") && ItemWords.ordinal(message.folded(),newest.size())<0)
+            if(!label.equals(NagWords.NAY) && !label.equals(NagWords.DO) && ItemWords.ordinal(message.folded(),newest.size())<0)
                 return Optional.empty();
         }
         int at = ItemWords.ordinal(message.folded(), newest.size());

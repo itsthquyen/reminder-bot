@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
+import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.zalo.ZaloApiClient;
 import vn.botnhacviec.channel.zalo.ZaloApiException;
 import vn.botnhacviec.channel.zalo.ZaloConfig;
@@ -15,6 +16,7 @@ import vn.botnhacviec.channel.zalo.constants.ZaloOAuthApiMessages;
 import vn.botnhacviec.channel.zalo.constants.ZaloOAuthApiPatterns;
 import vn.botnhacviec.channel.zalo.service.ZaloTokenService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.config.AppProperties;
 
 import java.net.URI;
@@ -60,15 +62,15 @@ public class ZaloOAuthController {
     @GetMapping("/zalo/oauth/start")
     public ResponseEntity<String> start(@RequestParam(value = "key", required = false) String key) {
         String admin = props.adminKey();
-        if (admin == null || admin.length() < 16 || key == null
+        if (admin == null || admin.length() < ChannelLimits.MIN_ADMIN_KEY || key == null
                 || !MessageDigest.isEqual(admin.getBytes(StandardCharsets.UTF_8), key.getBytes(StandardCharsets.UTF_8))) {
-            return ResponseEntity.status(403).contentType(MediaType.TEXT_PLAIN)
+            return ResponseEntity.status(HttpCodes.FORBIDDEN).contentType(MediaType.TEXT_PLAIN)
                     .body(ZaloOAuthApiMessages.SAI_KHOA_QUAN_TRI_APP);
         }
         Instant now = time.now();
         pending.values().removeIf(p -> p.expires().isBefore(now));
-        String verifier = randomUrlSafe(32);
-        String state = randomUrlSafe(16);
+        String verifier = randomUrlSafe(ChannelLimits.VERIFIER_BYTES);
+        String state = randomUrlSafe(ChannelLimits.STATE_BYTES);
         pending.put(state, new Pending(verifier, now.plus(STATE_TTL)));
         URI uri = UriComponentsBuilder.fromUriString(props.zalo().oauthUrl() + "/v4/oa/permission")
                 .queryParam("app_id", props.zalo().appId())
@@ -76,7 +78,7 @@ public class ZaloOAuthController {
                 .queryParam("code_challenge", challenge(verifier))
                 .queryParam("state", state)
                 .encode().build().toUri();
-        return ResponseEntity.status(302).header(HttpHeaders.LOCATION, uri.toString()).build();
+        return ResponseEntity.status(HttpCodes.FOUND).header(HttpHeaders.LOCATION, uri.toString()).build();
     }
 
     @GetMapping(ZaloOAuthApiPatterns.CALLBACK)
@@ -84,13 +86,13 @@ public class ZaloOAuthController {
                                            @RequestParam(value = "state", required = false) String state) {
         Pending p = state == null ? null : pending.remove(state);
         if (code == null || p == null || p.expires().isBefore(time.now())) {
-            return text(400, ZaloOAuthApiMessages.YEU_CAU_KHONG_HOP_LE);
+            return text(HttpCodes.BAD_REQUEST, ZaloOAuthApiMessages.YEU_CAU_KHONG_HOP_LE);
         }
         try {
             tokens.store(api.exchangeCode(code, p.verifier()));
-            return text(200, ZaloOAuthApiMessages.DA_KET_NOI_ZALO_OA);
+            return text(HttpCodes.OK, ZaloOAuthApiMessages.DA_KET_NOI_ZALO_OA);
         } catch (ZaloApiException e) {
-            return text(502, ZaloOAuthApiMessages.KHONG_LAY_DUOC_TOKEN_TU.formatted(e.getMessage()));
+            return text(HttpCodes.BAD_GATEWAY, ZaloOAuthApiMessages.KHONG_LAY_DUOC_TOKEN_TU.formatted(e.getMessage()));
         }
     }
 

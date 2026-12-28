@@ -4,6 +4,7 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.note.constants.NoteSearchRankerMessages;
 import vn.botnhacviec.note.constants.NoteSearchRankerPatterns;
+import vn.botnhacviec.note.constants.NoteWords;
 import vn.botnhacviec.note.dto.NoteView;
 
 import java.util.ArrayList;
@@ -11,6 +12,8 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public final class NoteSearchRanker {
 
@@ -48,9 +51,9 @@ public final class NoteSearchRanker {
                     if (!stored.equals(person) && (stored.startsWith(person+" ") || person.startsWith(stored+" "))) continue;
                 }
             }
-            if (hay.contains(" pass ")) {
-                if (!words.contains("pass") && !words.contains("wifi") && !words.contains("mang")) continue;
-                if (words.stream().anyMatch(w -> !w.equals("mang") && !hay.contains(" " + w + " "))) continue;
+            if (hay.contains(NoteWords.SAU_PASS_)) {
+                if (!words.contains(NoteWords.PASS) && !words.contains(NoteWords.WIFI) && !words.contains(NoteWords.MANG)) continue;
+                if (words.stream().anyMatch(w -> !w.equals(NoteWords.MANG) && !hay.contains(" " + w + " "))) continue;
             }
             int score = 0, matched=0;
             boolean matchedSpecific = false;
@@ -63,8 +66,8 @@ public final class NoteSearchRanker {
                     matchedSpecific |= !label;
                 }
             }
-            if (typed && matched<words.size() && !words.contains("pass")) continue;
-            if (matched<words.size() && !words.contains("pass") && ChatLanguage.sensitive(n.fullText())) continue;
+            if (typed && matched<words.size() && !words.contains(NoteWords.PASS)) continue;
+            if (matched<words.size() && !words.contains(NoteWords.PASS) && ChatLanguage.sensitive(n.fullText())) continue;
             if (score > 0 && (!specific || matchedSpecific)) {
                 hits.add(new Hit(n, score,matched==words.size()));
             }
@@ -80,9 +83,8 @@ public final class NoteSearchRanker {
             "email", "bienso", "wifi", "cccd", "mssv", "mst", "hochieu", "chiakhoa", "madon",
             "madatcho", "mavan", "mahopdong", "link", "banglai", "baohanh", "macua", "maphong");
 
-
     public static Set<String> tags(String text) {
-        return NoteSearchRankerPatterns.TAG.matcher(ChatLanguage.fold(text)).results().map(m->m.group(1)).collect(java.util.stream.Collectors.toSet());
+        return NoteSearchRankerPatterns.TAG.matcher(ChatLanguage.fold(text)).results().map(m->m.group(1)).collect(Collectors.toSet());
     }
 
     public static boolean hasField(String question) {
@@ -102,7 +104,7 @@ public final class NoteSearchRanker {
     public static Set<String> keywords(String q) {
         Set<String> out = new LinkedHashSet<>();
         // “vé” và từ nối “về” cùng thành “ve” sau khi bỏ dấu.
-        if (q != null && java.util.regex.Pattern.compile(NoteSearchRankerMessages.BVE).matcher(q).find()) out.add("ve");
+        if (q != null && Pattern.compile(NoteSearchRankerMessages.BVE).matcher(q).find()) out.add("ve");
         String cleaned=NoteSearchRankerPatterns.GHI_CHU_NHO_LUU.matcher(fold(q)).replaceAll(" ");
         cleaned=NoteSearchRankerPatterns.DE_CAT_NAM_CHO.matcher(cleaned).replaceAll(" ");
         for (String w : NoteSearchRankerPatterns.KEYWORDS_PATTERN.split(cleaned)) {

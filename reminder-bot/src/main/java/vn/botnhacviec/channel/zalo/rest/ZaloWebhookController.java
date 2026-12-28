@@ -13,6 +13,7 @@ import tools.jackson.databind.ObjectMapper;
 import vn.botnhacviec.channel.zalo.ZaloConfig;
 import vn.botnhacviec.channel.zalo.ZaloWebhook;
 import vn.botnhacviec.channel.zalo.constants.ZaloWebhookApiPatterns;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.conversation.service.ConversationService;
 
@@ -50,7 +51,7 @@ public class ZaloWebhookController {
         }
         if (!ZaloWebhook.verify(signature, cfg.appId(), body, event.timestamp(), cfg.oaSecretKey())) {
             log.warn("Zalo webhook: chữ ký không hợp lệ (sự kiện {})", event.eventName());
-            return ResponseEntity.status(403).build();
+            return ResponseEntity.status(HttpCodes.FORBIDDEN).build();
         }
         ZaloWebhook.toIncoming(event).ifPresent(m -> executor.submit(() -> {
             try {

@@ -13,8 +13,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 /** Monthly limits include personal and trip expenses. Principal repayments are separate. */
 public interface BudgetService {
 
-
-
     String category(long uid,String label);
 
     void setLimit(long uid,LocalDate today,String category,long value,long expectedId);

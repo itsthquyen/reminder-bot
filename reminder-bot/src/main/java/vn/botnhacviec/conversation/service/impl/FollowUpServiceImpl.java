@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.FollowUpCommands;
 import vn.botnhacviec.conversation.constants.FollowUpMessages;
 import vn.botnhacviec.conversation.constants.FollowUpPatterns;
@@ -10,7 +11,6 @@ import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.DebtFollowUpResolver;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.conversation.service.FollowUpService;
 import vn.botnhacviec.conversation.service.MoneyFollowUpResolver;
 import vn.botnhacviec.conversation.service.NoteFollowUpResolver;
@@ -27,9 +27,8 @@ import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.time.*;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * Hiểu câu nói tiếp: "à 9h cơ", "cái kia hủy đi", "nó trả 200k rồi", "còn hôm qua?".
@@ -65,8 +64,6 @@ public class FollowUpServiceImpl implements FollowUpService {
         this.plans = plans;
     }
 
-
-
     /** Bỏ phần rào đón: "8h sớm quá, 9h đi" → "9h đi"; "không phải 50k, 60k" → "60k". */
     public static String core(String s) {
         String t = FollowUpPatterns.KHONG_PHAI_NHAM_SAI.matcher(FollowUpPatterns.QUESTION_TAIL.matcher(s.strip()).replaceFirst("")).replaceFirst("").strip();
@@ -87,7 +84,6 @@ public class FollowUpServiceImpl implements FollowUpService {
         return t;
     }
 
-
     /** Cụm giờ, ngày nếu ngoài nó câu chỉ còn từ đệm. Null nếu câu còn ý khác. */
     public static String onlyTime(String raw, LocalDate today) {
         String s = core(raw), n = TimeWords.normalize(s, today);
@@ -105,7 +101,7 @@ public class FollowUpServiceImpl implements FollowUpService {
         var topic = conversationMemoryService.topic(account);
         boolean talking = topic != null;
         String s = core(raw), g = ChatLanguage.fold(s);
-        if (s.isEmpty() || s.length() > 90 || plans.pending(account)) return null;
+        if (s.isEmpty() || s.length() > ConversationLimits.MAX_FOLLOW_UP || plans.pending(account)) return null;
 
         // Lựa chọn khi nhiều lời nhắc tới cùng lúc: "lịch #12: xong rồi"
         var about = FollowUpPatterns.LICH.matcher(raw);
@@ -125,7 +121,6 @@ public class FollowUpServiceImpl implements FollowUpService {
         return step;
     }
 
-
     // ------------------------------------------------------------------ dự án, thói quen đang mở
 
     private PhraseStep book(long uid, long account, String s, String g, String raw) {
@@ -141,15 +136,13 @@ public class FollowUpServiceImpl implements FollowUpService {
             }
             String whole = raw.strip(), wf = ChatLanguage.fold(whole);
             var add = FollowUpPatterns.QUEN_THEM_BO_SUNG.matcher(wf);
-            if (add.matches() && !FollowUpPatterns.GI_NAO_DAU_BAO.matcher(wf).matches() && add.group(1).split(" ").length <= 8) return PhraseStep.as(FollowUpCommands.THEM_VIEC.formatted(whole.substring(add.start(1), add.end(1))));
+            if (add.matches() && !FollowUpPatterns.GI_NAO_DAU_BAO.matcher(wf).matches() && add.group(1).split(" ").length <= ConversationLimits.MAX_ADDED_WORDS) return PhraseStep.as(FollowUpCommands.THEM_VIEC.formatted(whole.substring(add.start(1), add.end(1))));
         }
         if (open[0].equals(PersonalItemKind.HABIT)) {
             String title = ChatLanguage.fold(open[1]);
-            if (g.matches("(?:hom nay |nay )?(?:da )?(?:lam |tap |xong)(?:xong )?(?:roi)?|(?:hom nay|nay) (?:da )?(?:lam|xong|lam xong)(?: roi)?|danh dau(?: cho)?(?: hom nay| nay)?|(?:hom nay |nay |vua |da )*" + Pattern.quote(title) + "(?: xong)?(?: roi)?")) return PhraseStep.as(FollowUpCommands.HOM_NAY_DA.formatted(open[1]));
+            if (FollowUpPatterns.didHabit(title).matcher(g).matches()) return PhraseStep.as(FollowUpCommands.HOM_NAY_DA.formatted(open[1]));
             if (FollowUpPatterns.CHUOI_DUOC_BAO_NHIEU.matcher(g).matches()) return PhraseStep.as(FollowUpCommands.THONG_KE_THOI_QUEN);
         }
         return null;
     }
-
-
 }

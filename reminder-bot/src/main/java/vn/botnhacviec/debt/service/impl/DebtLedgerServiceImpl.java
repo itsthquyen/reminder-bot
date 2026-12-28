@@ -3,11 +3,14 @@ package vn.botnhacviec.debt.service.impl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.debt.constants.DebtCodes;
 import vn.botnhacviec.debt.constants.DebtLedgerMessages;
 import vn.botnhacviec.debt.constants.DebtLedgerPatterns;
+import vn.botnhacviec.debt.constants.DebtLimits;
 import vn.botnhacviec.debt.dto.DebtEventView;
 import vn.botnhacviec.debt.dto.DebtPaymentTotal;
 import vn.botnhacviec.debt.dto.DebtView;
@@ -18,6 +21,8 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -48,9 +53,9 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
     }
 
     private List<DebtEventView> events(long uid,String clause,Object... values) {
-        var args=new java.util.ArrayList<Object>();
+        var args=new ArrayList<Object>();
         args.add(uid);
-        java.util.Collections.addAll(args,values);
+        Collections.addAll(args,values);
         return repository.findDebtEventByUserId(clause, args.toArray());
     }
 
@@ -64,10 +69,10 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
     public DebtView create(long uid,String name,long value,LocalDate date,boolean receivable) {
         policy.check(uid);
         repository.lockAppUserById(uid);
-        if(value<=0 || value>MoneyLimits.MAX_AMOUNT || name==null || name.length()>100 ||
-                !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(422,DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
+        if(value<=0 || value>MoneyLimits.MAX_AMOUNT || name==null || name.length()>DebtLimits.MAX_NAME ||
+                !DebtLedgerPatterns.CREATE_PATTERN.matcher(name).matches()) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.KIEM_TRA_TEN_VA_SO);
         if(side(uid,receivable).stream().anyMatch(d->ChatLanguage.fold(d.name()).equals(ChatLanguage.fold(name))))
-            throw new ApiException(409,DebtLedgerMessages.TEN_DA_CO_TRONG_SO);
+            throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.TEN_DA_CO_TRONG_SO);
         return new DebtView(open(uid,name,value,date,receivable),name,value,0,receivable);
     }
 
@@ -83,7 +88,6 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
     public long repayments(long uid, LocalDate from, LocalDate until) {
         return principal(uid,from,until,false);
     }
-
 
     @Override
     public List<DebtPaymentTotal> payments(long uid, boolean receivable, LocalDate from, LocalDate until) {
@@ -103,16 +107,16 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
         var previous=events(uid,"and request_key=?",key.toString());
         if(!previous.isEmpty()) {
             var old=previous.getFirst();
-            if(!"UNDO".equals(old.kind()) || !Long.valueOf(eventId).equals(old.reversalOf()))
-                throw new ApiException(409,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG);
+            if(!DebtCodes.UNDO.equals(old.kind()) || !Long.valueOf(eventId).equals(old.reversalOf()))
+                throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG);
             return old;
         }
         var rows=events(uid,"and id=?",eventId);
         if(rows.isEmpty()) throw ApiException.notFound(DebtLedgerMessages.KHONG_CO_GIAO_DICH_NAY);
         var event=rows.getFirst();
-        if(!event.kind().equals("PAY") || history(uid,event.debtId()).getFirst().id()!=eventId)
-            throw new ApiException(409,DebtLedgerMessages.CHI_HOAN_TAC_KHOAN_TRA);
-        return change(uid,event.debtId(),revision,"UNDO",0,event.day(),key);
+        if(!event.kind().equals(DebtCodes.PAY) || history(uid,event.debtId()).getFirst().id()!=eventId)
+            throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.CHI_HOAN_TAC_KHOAN_TRA);
+        return change(uid,event.debtId(),revision,DebtCodes.UNDO,0,event.day(),key);
     }
 
     @Override
@@ -131,18 +135,18 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
             if(!previous.isEmpty()) {
                 DebtEventView e=previous.getFirst();
                 if(e.debtId()!=id || !e.kind().equals(kind) || e.paid()!=value || wallet!=null && !wallet.equals(e.walletId()))
-                    throw new ApiException(409,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG_2);
+                    throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.MA_YEU_CAU_DA_DUNG_2);
                 return e;
             }
         }
         var row=all(uid).stream().filter(d->d.id()==id).findFirst().orElseThrow(()->ApiException.notFound(DebtLedgerMessages.KHONG_CO_KHOAN_NO_NAY));
-        if(row.revision()!=revision) throw new ApiException(409,DebtLedgerMessages.SO_DU_DA_THAY_DOI);
+        if(row.revision()!=revision) throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.SO_DU_DA_THAY_DOI);
         long before=row.amount(), after, paid=0;
         Long reversal=null;
-        if(value<0 || value>MoneyLimits.MAX_AMOUNT) throw new ApiException(422,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
+        if(value<0 || value>MoneyLimits.MAX_AMOUNT) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.SO_TIEN_KHONG_HOP_LE);
         switch(kind) {
-            case "PAY" -> {
-                if(value==0 || value>before) throw new ApiException(422,DebtLedgerMessages.KIEM_TRA_SO_TIEN);
+            case DebtCodes.PAY -> {
+                if(value==0 || value>before) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.KIEM_TRA_SO_TIEN);
                 if(wallet==null) wallet=wallets.primary(uid);
                 if(wallet!=null) {
                     try { wallets.require(uid,wallet); }
@@ -151,12 +155,12 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
                 paid=value;
                 after=before-paid;
             }
-            case "SET" -> after=value;
-            case "BORROW" -> after=before+value;
-            case "UNDO","CORRECT" -> {
+            case DebtCodes.SET -> after=value;
+            case DebtCodes.BORROW -> after=before+value;
+            case DebtCodes.UNDO,DebtCodes.CORRECT -> {
                 var last=history(uid,id).getFirst();
-                if(!last.kind().equals("PAY") || value>last.beforeVnd())
-                    throw new ApiException(409,DebtLedgerMessages.CHI_SUA_HOAC_HOAN_TAC);
+                if(!last.kind().equals(DebtCodes.PAY) || value>last.beforeVnd())
+                    throw new ApiException(HttpCodes.CONFLICT,DebtLedgerMessages.CHI_SUA_HOAC_HOAN_TAC);
                 wallet=last.walletId();
                 reversal=last.id();
                 paid=value-last.paid();
@@ -165,7 +169,7 @@ public class DebtLedgerServiceImpl implements DebtLedgerService {
             }
             default -> throw new IllegalArgumentException(DebtLedgerMessages.KHONG_RO_LOAI_THAY_DOI);
         }
-        if(after>MoneyLimits.MAX_AMOUNT) throw new ApiException(422,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
+        if(after>MoneyLimits.MAX_AMOUNT) throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,DebtLedgerMessages.SO_DU_VUOT_GIOI_HAN);
         // V10 requires a positive amount. A closed debt keeps its last positive value internally.
         repository.updatePersonalDebtClosedAmountByUserIdAndId(after==0, after==0?before:after, uid, id);
         if(after==0) repository.updateReminderStatusByUserIdAndDebtIdAndStatus(uid, id);

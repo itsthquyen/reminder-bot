@@ -2,15 +2,18 @@ package vn.botnhacviec.vehicle.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.ItemWords;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
-import vn.botnhacviec.feature.utils.WhenReader;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.vehicle.constants.VehicleCodes;
 import vn.botnhacviec.vehicle.constants.VehicleConstants;
 import vn.botnhacviec.vehicle.constants.VehicleMessages;
+import vn.botnhacviec.vehicle.constants.VehicleWords;
 import vn.botnhacviec.vehicle.domain.ServiceLog;
 import vn.botnhacviec.vehicle.domain.Vehicle;
 import vn.botnhacviec.vehicle.domain.VehiclePlan;
@@ -22,6 +25,7 @@ import vn.botnhacviec.vehicle.utils.VehicleView;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
@@ -65,7 +69,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         String said = message.folded();
         Matcher wrong = WRONG_KM.matcher(said);
         Matcher now = ODOMETER.matcher(said);
-        if (wrong.matches() || now.matches() && MoneyWordsReader.only(message.text()).isEmpty() || now.matches() && said.matches("(?:gio|nay|hien|bay gio|no|xe)\\b.*")) {
+        if (wrong.matches() || now.matches() && MoneyWordsReader.only(message.text()).isEmpty() || now.matches() && ABOUT_NOW.matcher(said).matches()) {
             int km = VehicleReader.number(wrong.matches() ? wrong.group(1) : now.group(1));
             vehicles.change(v, x -> x.drive(km, message.today()));
             if (wrong.matches() && !kind.isEmpty() && VehicleReader.paper(kind).isEmpty()) {
@@ -73,14 +77,14 @@ public class VehicleDialogueImpl implements VehicleDialogue {
                 vehicles.changePlan(v, kind, false, p -> p.setLastKm(km));
             }
             open(message, v, kind);
-            return Optional.of(FeatureResult.of("VEHICLE_ODOMETER").with("km", km).say(VehicleMessages.ODOMETER.formatted(VehicleView.capital(v.getName()), VehicleView.km(km))));
+            return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_ODOMETER).with(ResultFields.KM, km).say(VehicleMessages.ODOMETER.formatted(VehicleView.capital(v.getName()), VehicleView.km(km))));
         }
         Matcher monthly = MONTHLY_KM.matcher(said);
         if (monthly.matches()) {
             int km = VehicleReader.number(monthly.group(1));
             vehicles.change(v, x -> x.setMonthlyKm(km));
             open(message, v, kind);
-            return Optional.of(FeatureResult.of("VEHICLE_SET").with("monthly_km", km).say(VehicleMessages.MONTHLY.formatted(v.getName(), VehicleView.km(km))));
+            return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_SET).with(ResultFields.MONTHLY_KM, km).say(VehicleMessages.MONTHLY.formatted(v.getName(), VehicleView.km(km))));
         }
         boolean on = ASK_MONTHLY.matcher(said).matches();
         if (!on && !DO_NOT_ASK.matcher(said).matches()) return Optional.empty();
@@ -89,7 +93,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
             x.setLastAskedOn(message.today());
         });
         open(message, v, kind);
-        return Optional.of(FeatureResult.of("VEHICLE_SET").with("ask_odometer", on ? "monthly" : "off").say(on ? VehicleMessages.ASK_MONTHLY_ON.formatted(v.getName()) : VehicleMessages.ASK_MONTHLY_OFF));
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_SET).with(ResultFields.ASK_ODOMETER, on ? "monthly" : "off").say(on ? VehicleMessages.ASK_MONTHLY_ON.formatted(v.getName()) : VehicleMessages.ASK_MONTHLY_OFF));
     }
 
     // ------------------------------------------------------------------ mốc nhắc
@@ -99,7 +103,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         Matcher km = EVERY_KM.matcher(message.folded());
         if (km.matches()) {
             int every = VehicleReader.number(km.group(1));
-            return Optional.of(planned(message, v, vehicles.changePlan(v, kind, false, p -> p.setEveryKm(every))).with("every_km", every));
+            return Optional.of(planned(message, v, vehicles.changePlan(v, kind, false, p -> p.setEveryKm(every))).with(ResultFields.EVERY_KM, every));
         }
         Matcher months = EVERY_MONTHS.matcher(message.folded());
         if (!months.matches()) return Optional.empty();
@@ -107,12 +111,12 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         return Optional.of(planned(message, v, vehicles.changePlan(v, kind, false, p -> {
             p.setEveryMonths(every);
             if (p.getLastOn() == null) p.setLastOn(message.today());
-        })).with("every_months", every));
+        })).with(ResultFields.EVERY_MONTHS, every));
     }
 
     private FeatureResult planned(FeatureMessage message, Vehicle v, VehiclePlan plan) {
         open(message, v, plan.getKind());
-        return FeatureResult.of("VEHICLE_PLAN_SET").with("kind", plan.getKind()).say(VehicleMessages.PLAN_SET.formatted(VehicleView.capital(plan.getKind()), v.getName(), VehicleView.next(plan)));
+        return FeatureResult.of(VehicleCodes.VEHICLE_PLAN_SET).with(ResultFields.KIND, plan.getKind()).say(VehicleMessages.PLAN_SET.formatted(VehicleView.capital(plan.getKind()), v.getName(), VehicleView.next(plan)));
     }
 
     // ------------------------------------------------------------------ giấy tờ
@@ -124,7 +128,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         if (other.matches() && named.isPresent()) return when.date(other.group(2), message.now()).map(d -> due(message, v, named.get(), d));
         boolean aboutPaper = !kind.isEmpty() && VehicleReader.paper(kind).isPresent();
         Matcher done = FINISHED.matcher(said);
-        if (done.matches() && (named.isPresent() || aboutPaper)) return Optional.of(keep(message, v, kind, FeatureResult.ask(VehicleMessages.ASK_RENEW.formatted(named.orElse(kind))).with("kind", named.orElse(kind))));
+        if (done.matches() && (named.isPresent() || aboutPaper)) return Optional.of(keep(message, v, kind, FeatureResult.ask(VehicleMessages.ASK_RENEW.formatted(named.orElse(kind))).with(ResultFields.KIND, named.orElse(kind))));
         if (!aboutPaper) return Optional.empty();
         Matcher correct = CORRECT_DATE.matcher(said);
         var current = vehicles.plan(v, kind).map(VehiclePlan::getDueOn);
@@ -133,14 +137,14 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         if (renewed.matches()) {
             if (renewed.group(1) == null || current.isEmpty()) return Optional.of(keep(message, v, kind, FeatureResult.ask(VehicleMessages.ASK_RENEW.formatted(kind))));
             int n = count(renewed.group(1));
-            return Optional.of(due(message, v, kind, renewed.group(2).equals("nam") ? current.get().plusYears(n) : current.get().plusMonths(n)));
+            return Optional.of(due(message, v, kind, renewed.group(2).equals(VehicleWords.NAM) ? current.get().plusYears(n) : current.get().plusMonths(n)));
         }
         Matcher before = BEFORE.matcher(said);
         return before.matches() ? Optional.of(warnBefore(message, v, kind, before.group(1))) : Optional.empty();
     }
 
     private static int count(String said) {
-        return switch (said) { case "mot" -> 1; case "hai" -> 2; case "ba" -> 3; default -> Integer.parseInt(said); };
+        return switch (said) { case VehicleWords.MOT -> 1; case VehicleWords.HAI -> 2; case VehicleWords.BA -> 3; default -> Integer.parseInt(said); };
     }
 
     private FeatureResult due(FeatureMessage message, Vehicle v, String kind, LocalDate day) {
@@ -148,21 +152,21 @@ public class VehicleDialogueImpl implements VehicleDialogue {
             p.setDueOn(day);
             p.setWarnedFor(null);
         });
-        return papered(message, v, plan).with("due", day);
+        return papered(message, v, plan).with(ResultFields.DUE, day);
     }
 
     private FeatureResult papered(FeatureMessage message, Vehicle v, VehiclePlan plan) {
         open(message, v, plan.getKind());
-        return FeatureResult.of("VEHICLE_PLAN_SET").with("kind", plan.getKind())
+        return FeatureResult.of(VehicleCodes.VEHICLE_PLAN_SET).with(ResultFields.KIND, plan.getKind())
                 .say(VehicleMessages.PAPER_SET.formatted(VehicleView.capital(plan.getKind()), v.getName(), VehicleView.DAY.format(plan.getDueOn()), VehicleView.days(plan.warnDays())));
     }
 
     private FeatureResult warnBefore(FeatureMessage message, Vehicle v, String kind, String said) {
         var days = new ArrayList<String>();
         Matcher span = SPAN.matcher(said);
-        while (span.find()) days.add(Integer.toString(count(span.group(1)) * switch (span.group(2)) { case "tuan" -> 7; case "thang" -> VehicleConstants.DAYS_PER_MONTH; default -> 1; }));
+        while (span.find()) days.add(Integer.toString(count(span.group(1)) * switch (span.group(2)) { case VehicleWords.TUAN -> 7; case VehicleWords.THANG -> VehicleConstants.DAYS_PER_MONTH; default -> 1; }));
         String value = String.join(",", days);
-        return papered(message, v, vehicles.changePlan(v, kind, true, p -> p.setBeforeDays(value))).with("before_days", value);
+        return papered(message, v, vehicles.changePlan(v, kind, true, p -> p.setBeforeDays(value))).with(ResultFields.BEFORE_DAYS, value);
     }
 
     private FeatureResult keep(FeatureMessage message, Vehicle v, String kind, FeatureResult result) {
@@ -189,7 +193,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         Matcher at = DONE_AT.matcher(said);
         if (at.matches()) {
             vehicles.changeLastLog(v, log -> log.setNote(message.text()));
-            return Optional.of(keep(message, v, kind, FeatureResult.of("VEHICLE_LOG_NOTE").with("note", message.original(at, 1)).say(VehicleMessages.NOTE.formatted(message.text()))));
+            return Optional.of(keep(message, v, kind, FeatureResult.of(VehicleCodes.VEHICLE_LOG_NOTE).with(ResultFields.NOTE, message.original(at, 1)).say(VehicleMessages.NOTE.formatted(message.text()))));
         }
         return Optional.empty();
     }
@@ -198,7 +202,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
 
     private Optional<FeatureResult> question(FeatureMessage message, Vehicle v, String kind) {
         String said = message.folded();
-        if (SOON.matcher(said).matches()) return Optional.of(papersSoon(message).with("group", "papers"));
+        if (SOON.matcher(said).matches()) return Optional.of(papersSoon(message).with(ResultFields.GROUP, "papers"));
         if (KM_LEFT.matcher(said).matches() && !kind.isEmpty() || EXPIRED.matcher(said).matches() && !kind.isEmpty()) return Optional.of(status(message, v, kind));
         Matcher again = WHEN_AGAIN.matcher(said);
         if (again.matches()) {
@@ -212,7 +216,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
 
     private FeatureResult status(FeatureMessage message, Vehicle v, String kind) {
         open(message, v, kind);
-        return FeatureResult.of("VEHICLE_QUERY").with("kind", kind).say(vehicles.plan(v, kind).map(p -> VehicleView.describe(v, p, message.today()))
+        return FeatureResult.of(VehicleCodes.VEHICLE_QUERY).with(ResultFields.KIND, kind).say(vehicles.plan(v, kind).map(p -> VehicleView.describe(v, p, message.today()))
                 .orElse(VehicleMessages.QUERY_NONE.formatted(kind, v.getName(), kind, v.getName())));
     }
 
@@ -220,7 +224,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         LocalDate until = message.today().plusDays(VehicleConstants.SOON_DAYS);
         String lines = vehicles.all(message.userId()).stream().flatMap(v -> vehicles.plans(v).stream().filter(p -> p.isPapers() && !p.getDueOn().isAfter(until))
                 .map(p -> VehicleMessages.LINE.formatted(VehicleView.describe(v, p, message.today())))).collect(Collectors.joining());
-        return FeatureResult.of("VEHICLE_QUERY").say(lines.isEmpty() ? VehicleMessages.PAPERS_NONE : VehicleMessages.PAPERS.formatted(lines));
+        return FeatureResult.of(VehicleCodes.VEHICLE_QUERY).say(lines.isEmpty() ? VehicleMessages.PAPERS_NONE : VehicleMessages.PAPERS.formatted(lines));
     }
 
     /** Câu hỏi cho cả sổ xe. */
@@ -230,14 +234,14 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         var kind = VehicleReader.service(message.text()).or(() -> VehicleReader.paper(message.text()));
         if (due.matches() && kind.isPresent()) {
             String lines = vehicles.all(message.userId()).stream().flatMap(v -> vehicles.plan(v, kind.get()).stream().map(p -> VehicleMessages.LINE.formatted(VehicleView.describe(v, p, message.today())))).collect(Collectors.joining());
-            return Optional.of(FeatureResult.of("VEHICLE_QUERY").with("kind", kind.get()).say(lines.isEmpty() ? VehicleMessages.QUERY_NONE.formatted(kind.get(), VehicleConstants.DEFAULT_NAME, kind.get(), VehicleConstants.DEFAULT_NAME) : lines.strip()));
+            return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_QUERY).with(ResultFields.KIND, kind.get()).say(lines.isEmpty() ? VehicleMessages.QUERY_NONE.formatted(kind.get(), VehicleConstants.DEFAULT_NAME, kind.get(), VehicleConstants.DEFAULT_NAME) : lines.strip()));
         }
         Matcher cost = COST_QUERY.matcher(said);
         if (!cost.matches()) return Optional.empty();
         return known(message, message.original(cost, 1)).map(v -> {
-            var paid = vehicles.logs(v).stream().map(ServiceLog::getCost).filter(java.util.Objects::nonNull).toList();
+            var paid = vehicles.logs(v).stream().map(ServiceLog::getCost).filter(Objects::nonNull).toList();
             open(message, v, "");
-            return FeatureResult.of("VEHICLE_COST").with("vehicle", v.getName()).say(paid.isEmpty() ? VehicleMessages.COST_NONE.formatted(v.getName())
+            return FeatureResult.of(VehicleCodes.VEHICLE_COST).with(ResultFields.VEHICLE, v.getName()).say(paid.isEmpty() ? VehicleMessages.COST_NONE.formatted(v.getName())
                     : VehicleMessages.COST.formatted(VehicleView.capital(v.getName()), money(paid.stream().mapToLong(Long::longValue).sum()), paid.size()));
         });
     }
@@ -251,24 +255,24 @@ public class VehicleDialogueImpl implements VehicleDialogue {
             if (v.isPresent()) {
                 String number = message.original(plate, 2);
                 vehicles.change(v.get(), x -> x.setPlate(number));
-                return Optional.of(keep(message, v.get(), "", FeatureResult.of("VEHICLE_SET").with("vehicle", v.get().getName()).with("plate", number).say(VehicleMessages.PLATE.formatted(v.get().getName(), number))));
+                return Optional.of(keep(message, v.get(), "", FeatureResult.of(VehicleCodes.VEHICLE_SET).with(ResultFields.VEHICLE, v.get().getName()).with(ResultFields.PLATE, number).say(VehicleMessages.PLATE.formatted(v.get().getName(), number))));
             }
         }
         Matcher lent = LENT.matcher(said);
         if (lent.matches() && known(message, message.original(lent, 2)).isPresent()) return Optional.of(FeatureResult.ask(VehicleMessages.LENT.formatted(message.text())));
         if (OTHER_VEHICLE.matcher(said).matches()) {
             var all = vehicles.all(message.userId());
-            if (all.size() > 1) return Optional.of(select(message, all.getFirst()).as("VEHICLE_QUERY"));
+            if (all.size() > 1) return Optional.of(select(message, all.getFirst()).as(VehicleCodes.VEHICLE_QUERY));
         }
         Matcher chosen = SELECT.matcher(said);
         if (!chosen.matches() || VehicleReader.name(message.text()).isEmpty()) return Optional.empty();
-        return vehicles.all(message.userId()).stream().filter(v -> ChatLanguage.fold(v.getName()).equals(chosen.group(1))).findFirst().map(v -> select(message, v).with("vehicle", v.getName()));
+        return vehicles.all(message.userId()).stream().filter(v -> ChatLanguage.fold(v.getName()).equals(chosen.group(1))).findFirst().map(v -> select(message, v).with(ResultFields.VEHICLE, v.getName()));
     }
 
     private FeatureResult select(FeatureMessage message, Vehicle v) {
         open(message, v, "");
         String plans = vehicles.plans(v).stream().map(p -> VehicleMessages.LINE.formatted(VehicleView.describe(v, p, message.today()))).collect(Collectors.joining());
-        return FeatureResult.of("VEHICLE_SELECT").say(VehicleMessages.SELECTED.formatted(v.getName()) + plans);
+        return FeatureResult.of(VehicleCodes.VEHICLE_SELECT).say(VehicleMessages.SELECTED.formatted(v.getName()) + plans);
     }
 
     /** “mới thay nhớt xong”: nhiều xe thì hỏi xe nào. */
@@ -283,7 +287,7 @@ public class VehicleDialogueImpl implements VehicleDialogue {
         }
         vehicles.done(all.getFirst(), kind.get(), message.today(), null);
         open(message, all.getFirst(), kind.get());
-        return Optional.of(FeatureResult.of("VEHICLE_SERVICE_LOG").with("vehicle", all.getFirst().getName()).with("kind", kind.get())
+        return Optional.of(FeatureResult.of(VehicleCodes.VEHICLE_SERVICE_LOG).with(ResultFields.VEHICLE, all.getFirst().getName()).with(ResultFields.KIND, kind.get())
                 .say(VehicleMessages.LOGGED.formatted(kind.get(), all.getFirst().getName(), VehicleView.DAY.format(message.today()), "")));
     }
 }

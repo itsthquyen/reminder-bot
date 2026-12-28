@@ -9,8 +9,6 @@ import java.util.*;
  */
 public interface DailyInfoService {
 
-
-
     /** Trả lời nếu tin nhắn hỏi thời tiết, tin tức hoặc đổi nơi xem. Empty = không phải việc của phần này. */
     Optional<String> reply(long userId, ZoneId zone, String text);
 

@@ -62,4 +62,11 @@ public final class PricePatterns {
 
     private PricePatterns() {
     }
+
+    /** “bao nhiêu đô cho 1 triệu”: hỏi số ngoại tệ, không hỏi số tiền đồng. */
+    public static final Pattern AMOUNT_ASKED_FIRST = Pattern.compile(".*\\bbao nhieu (?:dong )?[a-z ]{2,14} (?:cho|de co|tren) .*");
+    public static final Pattern HAS_DIGIT = Pattern.compile(".*\\d.*");
+    /** Tên hàng có sẵn số: xăng 95, dầu E5, vàng 9999. */
+    public static final Pattern NAME_WITH_NUMBER = Pattern.compile(".*(?:95|e5|9999).*");
+    public static final Pattern GROUPED_NUMBER = Pattern.compile("\\d{1,3}(?:[.,]\\d{3})+");
 }

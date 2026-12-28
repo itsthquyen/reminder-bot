@@ -4,10 +4,12 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
+import vn.botnhacviec.marketprice.constants.PriceCodes;
 import vn.botnhacviec.marketprice.constants.PriceConstants;
 import vn.botnhacviec.marketprice.constants.PriceItem;
 import vn.botnhacviec.marketprice.constants.PriceKind;
@@ -20,6 +22,7 @@ import vn.botnhacviec.marketprice.utils.PriceView;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
 
@@ -62,7 +65,7 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
         if (amount.isEmpty() || rate.isEmpty()) return Optional.empty();
         var talk = PriceTalk.of(item.get()).amount(amount.get()).side(true);
         long vnd = rounded(talk, rate.get().sell().multiply(amount.get())).longValue();
-        return Optional.of(convert(message, talk).as("DEBT_ADD").run(PriceMessages.OWES_COMMAND.formatted(message.original(owes, 1), vnd)));
+        return Optional.of(convert(message, talk).as(PriceCodes.DEBT_ADD).run(PriceMessages.OWES_COMMAND.formatted(message.original(owes, 1), vnd)));
     }
 
     private void open(FeatureMessage message, PriceTalk talk) {
@@ -79,7 +82,7 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
 
     private FeatureResult convert(FeatureMessage message, PriceTalk talk) {
         open(message, talk);
-        var result = FeatureResult.of("PRICE_CONVERT").with("code", talk.item().name()).with("amount", talk.amount().stripTrailingZeros().toPlainString());
+        var result = FeatureResult.of(PriceCodes.PRICE_CONVERT).with(ResultFields.CODE, talk.item().name()).with(ResultFields.AMOUNT, talk.amount().stripTrailingZeros().toPlainString());
         return result.say(rate(talk).map(r -> PriceMessages.CONVERTED.formatted(PriceView.number(talk.amount()), talk.item().label(), PriceView.money(rounded(talk, r.multiply(talk.amount()))),
                 talk.sellSide() ? PriceMessages.SIDE_SELL : PriceMessages.SIDE_BUY, PriceView.money(r))).orElse(PriceMessages.SOURCE_DOWN));
     }
@@ -94,18 +97,18 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
         Matcher back = BACKWARDS.matcher(said);
         var vnd = MoneyWordsReader.first(message.text());
         if (back.matches() && vnd.isPresent()) return Optional.of(backwards(message, talk, vnd.getAsLong()));
-        if (SELL_SIDE.matcher(said).matches()) return Optional.of(convert(message, talk.side(true)).with("side", "sell"));
-        if (BUY_SIDE.matcher(said).matches()) return Optional.of(convert(message, talk.side(false)).with("side", "buy"));
-        if (ROUND.matcher(said).matches()) return Optional.of(convert(message, talk.round()).with("round", true));
+        if (SELL_SIDE.matcher(said).matches()) return Optional.of(convert(message, talk.side(true)).with(ResultFields.SIDE, "sell"));
+        if (BUY_SIDE.matcher(said).matches()) return Optional.of(convert(message, talk.side(false)).with(ResultFields.SIDE, "buy"));
+        if (ROUND.matcher(said).matches()) return Optional.of(convert(message, talk.round()).with(ResultFields.ROUND, true));
         Matcher currency = MORE.matcher(said);
-        if (!currency.matches() || currency.group(1).split(" ").length > 4 || currency.group(1).matches(".*\\d.*")) return Optional.empty();
+        if (!currency.matches() || currency.group(1).split(" ").length > 4 || HAS_DIGIT.matcher(currency.group(1)).matches()) return Optional.empty();
         return PriceItem.in(message.original(currency, 1)).filter(i -> i.kind() == PriceKind.FX).map(i -> convert(message, talk.item(i)));
     }
 
     /** Có tiền Việt, mua được bao nhiêu ngoại tệ: phải tính theo giá bán của ngân hàng. */
     private FeatureResult backwards(FeatureMessage message, PriceTalk talk, long vnd) {
         open(message, talk);
-        return FeatureResult.of("PRICE_CONVERT").with("vnd", vnd).with("code", talk.item().name()).say(rate(talk.side(true)).map(r -> PriceMessages.CONVERTED_BACK.formatted(PriceView.money(BigDecimal.valueOf(vnd)),
+        return FeatureResult.of(PriceCodes.PRICE_CONVERT).with(ResultFields.VND, vnd).with(ResultFields.CODE, talk.item().name()).say(rate(talk.side(true)).map(r -> PriceMessages.CONVERTED_BACK.formatted(PriceView.money(BigDecimal.valueOf(vnd)),
                 PriceView.number(BigDecimal.valueOf(vnd).divide(r, 2, RoundingMode.DOWN)), talk.item().label(), PriceMessages.SIDE_SELL, PriceView.money(r))).orElse(PriceMessages.SOURCE_DOWN));
     }
 
@@ -120,8 +123,8 @@ public class PriceConvertDialogueImpl implements PriceDialogue {
         Matcher lent = LENT.matcher(said);
         if (lent.matches()) return Optional.of(FeatureResult.command(PriceMessages.DEBT_COMMAND.formatted(message.original(lent, 1), vnd)));
         Matcher label = LABEL.matcher(said);
-        var latest = label.matches() ? book.latest(message.userId(), 1) : java.util.List.<EntryView>of();
-        if (!latest.isEmpty()) return Optional.of(FeatureResult.of("EXPENSE_LABEL").with("label", message.original(label, 1))
+        var latest = label.matches() ? book.latest(message.userId(), 1) : List.<EntryView>of();
+        if (!latest.isEmpty()) return Optional.of(FeatureResult.of(PriceCodes.EXPENSE_LABEL).with(ResultFields.LABEL, message.original(label, 1))
                 .run(PriceMessages.LABEL_COMMAND.formatted(latest.getFirst().id(), message.original(label, 1))));
         if (!REMEMBER.matcher(said).matches()) return Optional.empty();
         return Optional.of(FeatureResult.command(PriceMessages.NOTE_COMMAND.formatted(talk.item().label(), PriceView.DAY.format(message.today()), PriceView.money(rate.get()))));

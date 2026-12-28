@@ -4,11 +4,14 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.daily.dto.HourForecast;
 import vn.botnhacviec.daily.dto.UserPlace;
 import vn.botnhacviec.daily.service.ForecastService;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.weatheralert.constants.WeatherAlertCodes;
 import vn.botnhacviec.weatheralert.constants.WeatherAlertConstants;
 import vn.botnhacviec.weatheralert.constants.WeatherAlertMessages;
+import vn.botnhacviec.weatheralert.constants.WeatherAlertWords;
 import vn.botnhacviec.weatheralert.constants.WeatherKind;
 import vn.botnhacviec.weatheralert.domain.RainAlertTime;
 import vn.botnhacviec.weatheralert.dto.SkyWindow;
@@ -18,6 +21,8 @@ import vn.botnhacviec.weatheralert.utils.WeatherRuleView;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Optional;
 
 import static vn.botnhacviec.weatheralert.constants.WeatherAlertPatterns.*;
@@ -40,7 +45,7 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
                 : ADVICE.matcher(said).matches() ? "advice" : TEMPERATURE.matcher(said).matches() ? "temperature" : null;
         boolean sameDay = SAME_DAY_FORECAST.matcher(said).matches();
         var then = THEN_DAY.matcher(said);
-        if (then.matches()) return Optional.of(FeatureResult.of("WEATHER_QUERY").with("date", said.contains("kia") ? message.today().plusDays(2) : said.contains("toi") ? message.today() : message.today().plusDays(1))
+        if (then.matches()) return Optional.of(FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY).with(ResultFields.DATE, said.contains(WeatherAlertWords.KIA) ? message.today().plusDays(2) : said.contains(WeatherAlertWords.TOI) ? message.today() : message.today().plusDays(1))
                 .run(WeatherAlertMessages.FORECAST_COMMAND.formatted(message.original(then, 1))));
         boolean untilDry = WHEN_STOPS.matcher(said).matches();
         if (field == null && !sameDay && !untilDry) return Optional.empty();
@@ -49,7 +54,7 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
         LocalDate day = trip.map(RainAlertTime::getOnDay).orElse(message.today());
         LocalDateTime from = day.equals(message.today()) ? message.now().withMinute(0).withSecond(0).withNano(0) : day.atTime(WeatherAlertConstants.DAY_FROM, 0);
         var sky = SkyWindow.of(forecasts.hours(place, message.context().user().zone()), from, day.atTime(WeatherAlertConstants.DAY_TO, 0));
-        var result = FeatureResult.of("WEATHER_QUERY").with("field", field).with("date", sameDay ? "same" : null);
+        var result = FeatureResult.of(WeatherAlertCodes.WEATHER_QUERY).with(ResultFields.FIELD, field).with(ResultFields.DATE, sameDay ? "same" : null);
         if (sky.empty()) return Optional.of(result.say(WeatherAlertMessages.NO_FORECAST));
         if (untilDry) return Optional.of(whenDry(sky, place, day));
         return Optional.of(result.say(sameDay ? advice(sky, place, day, message.today()) : text(field, sky, place, day, message.today())));
@@ -57,8 +62,8 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
 
     /** Bot không thấy trời thật, chỉ hẹn giờ theo lúc dự báo hết mưa. */
     private static FeatureResult whenDry(SkyWindow sky, UserPlace place, LocalDate day) {
-        var result = FeatureResult.of("RAIN_ALERT_ADD").with("when", "stop");
-        return sky.firstRain().map(s -> result.run(WeatherAlertMessages.STOP_COMMAND.formatted(s.until().getHour(), s.until().toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern("d/M")))))
+        var result = FeatureResult.of(WeatherAlertCodes.RAIN_ALERT_ADD).with(ResultFields.WHEN, "stop");
+        return sky.firstRain().map(s -> result.run(WeatherAlertMessages.STOP_COMMAND.formatted(s.until().getHour(), s.until().toLocalDate().format(DateTimeFormatter.ofPattern("d/M")))))
                 .orElseGet(() -> result.say(WeatherAlertMessages.NO_RAIN.formatted(place.name(), sky.rainChance())));
     }
 
@@ -66,9 +71,9 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
         return switch (field) {
             case "rain_end" -> sky.firstRain().map(s -> WeatherAlertMessages.RAIN_ENDS.formatted(place.name(), s.from().getHour(), s.until().getHour()))
                     .orElse(WeatherAlertMessages.NO_RAIN.formatted(place.name(), sky.rainChance()));
-            case "intensity" -> WeatherAlertMessages.INTENSITY.formatted(place.name(), String.valueOf(sky.rainAmount()).replace('.', ','), sky.heavy() ? WeatherAlertMessages.IS_HEAVY : WeatherAlertMessages.IS_LIGHT);
+            case WeatherAlertWords.INTENSITY -> WeatherAlertMessages.INTENSITY.formatted(place.name(), String.valueOf(sky.rainAmount()).replace('.', ','), sky.heavy() ? WeatherAlertMessages.IS_HEAVY : WeatherAlertMessages.IS_LIGHT);
             case "dry_window" -> dry(sky, place);
-            case "temperature" -> WeatherAlertMessages.TEMPERATURE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(java.util.Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()));
+            case WeatherAlertWords.TEMPERATURE -> WeatherAlertMessages.TEMPERATURE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()));
             default -> advice(sky, place, day, today);
         };
     }
@@ -88,6 +93,6 @@ public class RainQuestionReaderImpl implements RainQuestionReader {
     private static String advice(SkyWindow sky, UserPlace place, LocalDate day, LocalDate today) {
         String bring = sky.rainChance() >= WeatherAlertConstants.RAIN_PERCENT ? WeatherAlertMessages.BRING_RAIN : sky.coldest() <= WeatherKind.COLD.threshold() ? WeatherAlertMessages.BRING_WARM
                 : sky.hottest() >= WeatherKind.HEAT.threshold() ? WeatherAlertMessages.BRING_SUN : WeatherAlertMessages.BRING_LIGHT;
-        return WeatherAlertMessages.ADVICE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(java.util.Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()), sky.rainChance(), bring);
+        return WeatherAlertMessages.ADVICE.formatted(place.name(), WeatherRuleView.day(day, today).toLowerCase(Locale.ROOT), Math.round(sky.coldest()), Math.round(sky.hottest()), sky.rainChance(), bring);
     }
 }

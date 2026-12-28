@@ -4,13 +4,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
+import vn.botnhacviec.note.constants.NoteLimits;
 import vn.botnhacviec.note.constants.NoteMessages;
 import vn.botnhacviec.note.constants.NotePatterns;
+import vn.botnhacviec.note.constants.NoteWords;
 import vn.botnhacviec.note.domain.Note;
 import vn.botnhacviec.note.dto.NoteDeletionTarget;
 import vn.botnhacviec.note.dto.NoteView;
@@ -32,8 +35,6 @@ import java.util.Optional;
 @Service
 public class NoteServiceImpl implements NoteService {
 
-
-
     private final NoteRepository notes;
     private final CryptoService crypto;
     private final TimeProvider time;
@@ -48,7 +49,6 @@ public class NoteServiceImpl implements NoteService {
         this.time = time;
         this.mediaDir = Path.of(props.notes().dataDir(), "media");
     }
-
 
     @Override
     public Optional<NoteView> latestPhoto(Long userId) {
@@ -67,8 +67,8 @@ public class NoteServiceImpl implements NoteService {
     public NoteView savePhoto(Long userId, String caption, String channel, String ref, byte[] bytes, String mediaType) {
         guard.lockRow(userId);
         long size = bytes == null ? 0 : bytes.length;
-        if (size > 10_485_760 || size + guard.usage(userId) > guard.quota()) {
-            throw new ApiException(413, NoteMessages.ANH_VUOT_HAN_MUC_XEM);
+        if (size > NoteLimits.MAX_IMAGE_BYTES || size + guard.usage(userId) > guard.quota()) {
+            throw new ApiException(HttpCodes.CONTENT_TOO_LARGE, NoteMessages.ANH_VUOT_HAN_MUC_XEM);
         }
         String c = caption == null || caption.isBlank() ? null : crypto.encryptText(truncate(caption));
         Note n = notes.save(new Note(userId, Note.Kind.PHOTO, c, time.now()));
@@ -144,7 +144,6 @@ public class NoteServiceImpl implements NoteService {
         }
     }
 
-
     @Override
     public Optional<NoteDeletionTarget> deletionTarget(Long userId, long id) {
         return notes.findById(id).filter(n -> n.getUserId().equals(userId))
@@ -198,16 +197,16 @@ public class NoteServiceImpl implements NoteService {
     private static boolean inPeriod(LocalDate date,LocalDate today,String period) {
         LocalDate monday=today.minusDays(today.getDayOfWeek().getValue()-1);
         return switch(period) {
-            case "hom nay" -> date.equals(today);
-            case "hom qua" -> date.equals(today.minusDays(1));
-            case "hom kia" -> date.equals(today.minusDays(2));
-            case "tuan nay" -> !date.isBefore(monday) && !date.isAfter(today);
-            case "tuan truoc" -> !date.isBefore(monday.minusWeeks(1)) && date.isBefore(monday);
-            case "thang nay" -> date.withDayOfMonth(1).equals(today.withDayOfMonth(1));
-            case "thang truoc" -> date.withDayOfMonth(1).equals(today.withDayOfMonth(1).minusMonths(1));
+            case NoteWords.HOM_NAY -> date.equals(today);
+            case NoteWords.HOM_QUA -> date.equals(today.minusDays(1));
+            case NoteWords.HOM_KIA -> date.equals(today.minusDays(2));
+            case NoteWords.TUAN_NAY -> !date.isBefore(monday) && !date.isAfter(today);
+            case NoteWords.TUAN_TRUOC -> !date.isBefore(monday.minusWeeks(1)) && date.isBefore(monday);
+            case NoteWords.THANG_NAY -> date.withDayOfMonth(1).equals(today.withDayOfMonth(1));
+            case NoteWords.THANG_TRUOC -> date.withDayOfMonth(1).equals(today.withDayOfMonth(1).minusMonths(1));
             default -> {
                 String[] parts=period.substring(period.indexOf(' ')+1).split("/");
-                boolean day=period.startsWith("ngay ");
+                boolean day=period.startsWith(NoteWords.NGAY_);
                 int monthIndex=day?1:0;
                 int year=parts.length>monthIndex+1?Integer.parseInt(parts[monthIndex+1]):today.getYear();
                 yield date.getYear()==year && date.getMonthValue()==Integer.parseInt(parts[monthIndex])
@@ -220,14 +219,6 @@ public class NoteServiceImpl implements NoteService {
     public List<NoteView> search(List<NoteView> all, String query, int limit) {
         return NoteSearchRanker.rank(all,query,limit);
     }
-
-
-
-
-
-
-
-
 
     private NoteView view(Note n) {
         return new NoteView(n.getId(), n.getKind(), crypto.decryptText(n.getContentEnc()),

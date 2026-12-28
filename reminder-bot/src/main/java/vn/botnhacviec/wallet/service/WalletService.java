@@ -11,8 +11,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface WalletService {
 
-
-
     List<WalletView> list(long uid);
 
     Long primary(long uid);

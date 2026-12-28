@@ -54,4 +54,6 @@ public final class NotePhraseTranslatorPatterns {
 
     private NotePhraseTranslatorPatterns() {
     }
+
+    public static final Pattern DONE_TODAY = Pattern.compile("^(?:hom nay|nay|bua nay)(?: " + EverydayTextPatterns.ME.strip() + ")? ?(?:da )?(.+?)(?: xong)?(?: roi)?$");
 }

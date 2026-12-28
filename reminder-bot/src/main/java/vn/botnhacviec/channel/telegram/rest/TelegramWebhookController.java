@@ -11,6 +11,7 @@ import vn.botnhacviec.channel.telegram.TelegramConfig;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.TelegramUpdateHandler;
 import vn.botnhacviec.channel.telegram.constants.TelegramWebhookApiPatterns;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.config.AppProperties;
 
 import java.nio.charset.StandardCharsets;
@@ -24,7 +25,6 @@ import java.util.concurrent.ExecutorService;
 @RestController
 @Conditional({TelegramConfig.OnTelegramActive.class, TelegramConfig.OnWebhook.class})
 public class TelegramWebhookController {
-
 
     private final TelegramUpdateHandler handler;
     private final ExecutorService executor;
@@ -42,7 +42,7 @@ public class TelegramWebhookController {
     public ResponseEntity<Void> receive(@RequestHeader(value = TelegramWebhookApiPatterns.SECRET_HEADER, required = false) String header,
                                         @RequestBody Update update) {
         if (header == null || !MessageDigest.isEqual(secret, header.getBytes(StandardCharsets.UTF_8))) {
-            return ResponseEntity.status(403).build();
+            return ResponseEntity.status(HttpCodes.FORBIDDEN).build();
         }
         // Trả 200 ngay, xử lý ở luồng khác để Telegram không gửi lại
         executor.submit(() -> handler.handle(update));

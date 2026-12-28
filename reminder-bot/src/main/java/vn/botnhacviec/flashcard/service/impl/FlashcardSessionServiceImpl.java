@@ -2,10 +2,12 @@ package vn.botnhacviec.flashcard.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.flashcard.constants.FlashcardCodes;
 import vn.botnhacviec.flashcard.constants.FlashcardConstants;
 import vn.botnhacviec.flashcard.constants.FlashcardMessages;
 import vn.botnhacviec.flashcard.constants.ReviewGrade;
@@ -44,28 +46,28 @@ public class FlashcardSessionServiceImpl implements FlashcardSessionService {
     public Optional<FeatureResult> start(FeatureMessage message, boolean talking) {
         String said = message.folded();
         var all = ReviewSession.everything();
-        var result = FeatureResult.of("REVIEW_START");
+        var result = FeatureResult.of(FlashcardCodes.REVIEW_START);
         if (START.matcher(said).matches()) return Optional.of(begin(message, result, all, ""));
         Matcher deck = START_DECK.matcher(said);
         if (deck.matches()) {
             String name = message.original(deck, 1);
             var found = flashcards.deck(message.userId(), name);
-            if (found.isEmpty()) return Optional.of(empty(message, result.with("deck", name), FlashcardMessages.DECK_NONE.formatted(name) + " " + FlashcardMessages.HOW_TO_ADD));
+            if (found.isEmpty()) return Optional.of(empty(message, result.with(ResultFields.DECK, name), FlashcardMessages.DECK_NONE.formatted(name) + " " + FlashcardMessages.HOW_TO_ADD));
             flashcards.useDeck(message.userId(), name);
-            return Optional.of(begin(message, result.with("deck", name), new ReviewSession(0, ReviewSession.UNLIMITED, false, List.of(found.get().getId())), ""));
+            return Optional.of(begin(message, result.with(ResultFields.DECK, name), new ReviewSession(0, ReviewSession.UNLIMITED, false, List.of(found.get().getId())), ""));
         }
-        if (START_WEAK.matcher(said).matches()) return Optional.of(begin(message, result.with("filter", "weak"), all.onlyWeak(), ""));
+        if (START_WEAK.matcher(said).matches()) return Optional.of(begin(message, result.with(ResultFields.FILTER, "weak"), all.onlyWeak(), ""));
         if (!talking) return Optional.empty();
         if (START_NOW.matcher(said).matches()) return Optional.of(begin(message, result, all, ""));
         Matcher some = START_SOME.matcher(said);
-        if (some.matches()) return Optional.of(begin(message, result.with("limit", some.group(1)), all.limit(Math.max(1, Integer.parseInt(some.group(1)))), ""));
+        if (some.matches()) return Optional.of(begin(message, result.with(ResultFields.LIMIT, some.group(1)), all.limit(Math.max(1, Integer.parseInt(some.group(1)))), ""));
         Matcher mix = MIX.matcher(said);
         if (!mix.matches()) return Optional.empty();
         String name = message.original(mix, 1);
         var found = flashcards.deck(message.userId(), name);
-        if (found.isEmpty()) return Optional.of(empty(message, result.with("deck_add", name), FlashcardMessages.DECK_NONE.formatted(name)));
+        if (found.isEmpty()) return Optional.of(empty(message, result.with(ResultFields.DECK_ADD, name), FlashcardMessages.DECK_NONE.formatted(name)));
         var session = contexts.current(message.accountId()).filter(c -> c.kind() == FeatureKind.FLASHCARD && c.at(FlashcardConstants.ASKED_STEP)).map(c -> ReviewSession.unpack(c.value())).orElse(all);
-        return Optional.of(begin(message, result.with("deck_add", name), session.plus(found.get().getId()), FlashcardMessages.MIXED.formatted(found.get().getName())));
+        return Optional.of(begin(message, result.with(ResultFields.DECK_ADD, name), session.plus(found.get().getId()), FlashcardMessages.MIXED.formatted(found.get().getName())));
     }
 
     private FeatureResult empty(FeatureMessage message, FeatureResult result, String text) {
@@ -120,7 +122,7 @@ public class FlashcardSessionServiceImpl implements FlashcardSessionService {
         if (SPREAD.matcher(said).matches()) return Optional.of(spread(message));
         if (STOP.matcher(said).matches()) {
             contexts.open(message.accountId(), FeatureKind.FLASHCARD, FlashcardConstants.DONE_STEP, "");
-            return Optional.of(FeatureResult.of("REVIEW_STOP").say(FlashcardMessages.STOPPED.formatted(reviews.due(message.userId(), message.today()).total())));
+            return Optional.of(FeatureResult.of(FlashcardCodes.REVIEW_STOP).say(FlashcardMessages.STOPPED.formatted(reviews.due(message.userId(), message.today()).total())));
         }
         if (!context.at(FlashcardConstants.ASKED_STEP)) return Optional.empty();
         var session = ReviewSession.unpack(context.value());
@@ -134,39 +136,39 @@ public class FlashcardSessionServiceImpl implements FlashcardSessionService {
         if (SHOW.matcher(said).matches()) return Optional.of(show(card));
         if (HINT.matcher(said).matches()) {
             String answer = side(message, card, false);
-            return Optional.of(FeatureResult.of("REVIEW_HINT").say(FlashcardMessages.HINT.formatted(answer.substring(0, answer.offsetByCodePoints(0, 1)), answer.codePointCount(0, answer.length()))));
+            return Optional.of(FeatureResult.of(FlashcardCodes.REVIEW_HINT).say(FlashcardMessages.HINT.formatted(answer.substring(0, answer.offsetByCodePoints(0, 1)), answer.codePointCount(0, answer.length()))));
         }
         if (SKIP.matcher(said).matches()) {
             flashcards.change(card, c -> c.setDueOn(message.today().plusDays(1)));
-            return Optional.of(ask(message, FeatureResult.of("REVIEW_SKIP"), session.oneDone(), FlashcardMessages.SKIPPED.formatted(card.getFront()) + "\n\n"));
+            return Optional.of(ask(message, FeatureResult.of(FlashcardCodes.REVIEW_SKIP), session.oneDone(), FlashcardMessages.SKIPPED.formatted(card.getFront()) + "\n\n"));
         }
         return WRONG.matcher(said).matches() ? Optional.of(FeatureResult.ask(FlashcardMessages.ASK_EDIT.formatted(card.getFront(), card.getFront()))) : Optional.empty();
     }
 
     private FeatureResult show(Flashcard card) {
-        return FeatureResult.of("REVIEW_SHOW").say(FlashcardMessages.ANSWER.formatted(card.getFront(), card.getBack(), FlashcardView.example(card)), List.of(FlashcardView.gradeButtons(card.getId())));
+        return FeatureResult.of(FlashcardCodes.REVIEW_SHOW).say(FlashcardMessages.ANSWER.formatted(card.getFront(), card.getBack(), FlashcardView.example(card)), List.of(FlashcardView.gradeButtons(card.getId())));
     }
 
     private FeatureResult grade(FeatureMessage message, ReviewSession session, Flashcard card, ReviewGrade grade) {
         reviews.grade(card, grade, message.today());
         String said = FlashcardMessages.GRADED.formatted(card.getFront(), card.getBack(), grade.label().toLowerCase(Locale.ROOT), FlashcardView.again(card.getDueOn(), message.today()));
-        return ask(message, FeatureResult.of("REVIEW_GRADE").with("grade", grade.code()), session.oneDone(), said + "\n\n");
+        return ask(message, FeatureResult.of(FlashcardCodes.REVIEW_GRADE).with(ResultFields.GRADE, grade.code()), session.oneDone(), said + "\n\n");
     }
 
     private Optional<FeatureResult> regrade(FeatureMessage message, ReviewGrade grade) {
-        return reviews.regrade(message.userId(), grade, message.today()).map(c -> FeatureResult.of("REVIEW_REGRADE").with("grade", grade.code())
+        return reviews.regrade(message.userId(), grade, message.today()).map(c -> FeatureResult.of(FlashcardCodes.REVIEW_REGRADE).with(ResultFields.GRADE, grade.code())
                 .say(FlashcardMessages.REGRADED.formatted(c.getFront(), grade.label().toLowerCase(Locale.ROOT), FlashcardView.again(c.getDueOn(), message.today()))));
     }
 
     private FeatureResult status(FeatureMessage message) {
         var due = reviews.due(message.userId(), message.today());
-        return FeatureResult.of("REVIEW_STATUS").say(FlashcardMessages.STATUS.formatted(due.total(), due.old(), due.fresh()));
+        return FeatureResult.of(FlashcardCodes.REVIEW_STATUS).say(FlashcardMessages.STATUS.formatted(due.total(), due.old(), due.fresh()));
     }
 
     private FeatureResult spread(FeatureMessage message) {
         int perDay = Math.max(1, flashcards.decks(message.userId()).stream().findFirst().map(FlashcardDeck::getNewPerDay).orElse(FlashcardConstants.NEW_PER_DAY));
         int moved = reviews.spread(message.userId(), message.today(), perDay);
-        return FeatureResult.of("DECK_SPREAD").say(moved == 0 ? FlashcardMessages.SPREAD_NONE.formatted(reviews.due(message.userId(), message.today()).old()) : FlashcardMessages.SPREAD.formatted(perDay, moved, perDay));
+        return FeatureResult.of(FlashcardCodes.DECK_SPREAD).say(moved == 0 ? FlashcardMessages.SPREAD_NONE.formatted(reviews.due(message.userId(), message.today()).old()) : FlashcardMessages.SPREAD.formatted(perDay, moved, perDay));
     }
 
     @Override

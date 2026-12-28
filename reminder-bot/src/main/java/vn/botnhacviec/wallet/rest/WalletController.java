@@ -1,10 +1,13 @@
 package vn.botnhacviec.wallet.rest;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
@@ -26,7 +29,8 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.HexFormat;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/app/wallets")
@@ -91,18 +95,18 @@ public class WalletController {
         policy.check(uid);
         guard.lockRow(uid);
         var rows=repository.findFinanceProposalByUserIdAndScopeKeyAndToken(uid, scope(auth), token.toString(), clock.now().getEpochSecond());
-        if(rows.isEmpty()) throw new ApiException(409,WalletApiMessages.BAN_XEM_TRUOC_KHONG_CON);
+        if(rows.isEmpty()) throw new ApiException(HttpCodes.CONFLICT,WalletApiMessages.BAN_XEM_TRUOC_KHONG_CON);
         String data=crypto.decryptText((String)rows.getFirst().get("payload_enc"));
         if(Boolean.TRUE.equals(rows.getFirst().get("applied"))) return new WalletReceiptDto(data);
         String result;
         try { result=plans.commit(uid,plans.decode(data),today(uid)); }
-        catch(IllegalArgumentException | ArithmeticException ex) {throw new ApiException(409,WalletApiMessages.CHUA_GHI.formatted(ex.getMessage()));}
-        if(!result.startsWith(WalletApiMessages.DA)) throw new ApiException(409,result);
+        catch(IllegalArgumentException | ArithmeticException ex) {throw new ApiException(HttpCodes.CONFLICT,WalletApiMessages.CHUA_GHI.formatted(ex.getMessage()));}
+        if(!result.startsWith(WalletApiMessages.DA)) throw new ApiException(HttpCodes.CONFLICT,result);
         repository.updateFinanceProposalAppliedPayloadEncByTokenAndUserId(crypto.encryptText(result), token.toString(), uid);
         return new WalletReceiptDto(result);
     }
 
-    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{token}")
     public void cancel(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@RequestHeader("Authorization") String auth,@PathVariable UUID token) {
         repository.deleteFinanceProposalByTokenAndUserIdAndScopeKey(token.toString(), uid, scope(auth));

@@ -17,8 +17,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public final class ExpenseCommandParser {
 
-
-
     public static Optional<TitleEdit> titleEdit(String input) {
         String text=ExpenseCommandParserPatterns.TITLE_EDIT_PATTERN.matcher(TextNormalizer.nfc(input.strip())).replaceAll(" ");
         var m=ExpenseCommandParserPatterns.TITLE.matcher(ChatLanguage.fold(text));
@@ -41,9 +39,6 @@ public final class ExpenseCommandParser {
 
     /** Có đúng cụm tiền rõ ràng, dùng để mô tả mẫu câu người dùng dạy. */
     public static boolean moneyStatement(String text) { return MoneyIntent.money(ChatLanguage.fold(normalizeMoney(text))); }
-
-
-
 
     public static ExpenseCategory expenseFilter(String f) {
         var meal = ExpenseCommandParserPatterns.MEAL.matcher(f);
@@ -68,9 +63,6 @@ public final class ExpenseCommandParser {
                 && !ExpenseCommandParserPatterns.CALO_KCAL_GAM_KILOGRAM.matcher(f).matches()) return "an uong";
         return "";
     }
-
-
-
 
     public static ReportScope reportScope(String f) {
         if (ExpenseCommandParserPatterns.NET.matcher(f).find()) return ReportScope.BOTH;

@@ -9,7 +9,6 @@ import java.util.*;
 /** Bản nháp theo tài khoản. Giữ mốc giờ đã xem trước kể cả khi xác nhận qua nửa đêm. */
 public interface ReminderDraftService {
 
-
     void clear(long account);
 
     ReminderDraft take(long uid,long account);

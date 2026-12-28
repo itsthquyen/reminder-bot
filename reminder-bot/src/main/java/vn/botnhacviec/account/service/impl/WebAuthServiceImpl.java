@@ -3,6 +3,7 @@ package vn.botnhacviec.account.service.impl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
+import vn.botnhacviec.account.constants.AccountLimits;
 import vn.botnhacviec.account.domain.WebLogin;
 import vn.botnhacviec.account.domain.WebSession;
 import vn.botnhacviec.account.repository.WebLoginRepository;
@@ -99,7 +100,7 @@ public class WebAuthServiceImpl implements WebAuthService {
         return sessions.findById(SessionTokens.sha256(sessionToken.strip()))
                 .filter(s -> s.getExpiresAt().isAfter(now))
                 .map(s -> {
-                    if (s.getLastSeenAt().plus(Duration.ofMinutes(5)).isBefore(now)) {
+                    if (s.getLastSeenAt().plus(Duration.ofMinutes(AccountLimits.SESSION_TOUCH_MINUTES)).isBefore(now)) {
                         s.seen(now);
                     }
                     return s.getUserId();
@@ -127,11 +128,10 @@ public class WebAuthServiceImpl implements WebAuthService {
     }
 
     private static String randomToken() {
-        byte[] b = new byte[32];
+        byte[] b = new byte[AccountLimits.TOKEN_BYTES];
         RANDOM.nextBytes(b);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(b);
     }
-
 
     @Override
     @Transactional(readOnly = true)

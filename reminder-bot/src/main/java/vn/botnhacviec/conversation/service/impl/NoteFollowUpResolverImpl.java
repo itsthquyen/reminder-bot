@@ -8,7 +8,6 @@ import vn.botnhacviec.conversation.constants.NoteFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.NoteFollowUpResolver;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
@@ -17,10 +16,6 @@ import vn.botnhacviec.conversation.utils.ItemEditText;
 import vn.botnhacviec.conversation.utils.MoneyMention;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.user.domain.AppUser;
-
-import java.time.*;
-import java.util.*;
-import java.util.regex.Pattern;
 
 @Service
 public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
@@ -59,7 +54,7 @@ public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
     }
 
     private static String original(String s, String lower) {
-        var m = Pattern.compile("(?iu)" + Pattern.quote(lower)).matcher(s);
+        var m = NoteFollowUpResolverPatterns.exactly(lower).matcher(s);
         return m.find() ? m.group() : lower;
     }
 }

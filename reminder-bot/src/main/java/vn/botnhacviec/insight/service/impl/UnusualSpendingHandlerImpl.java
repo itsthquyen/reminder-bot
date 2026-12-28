@@ -6,20 +6,25 @@ import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.IntentBoundary;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
+import vn.botnhacviec.insight.constants.InsightCodes;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.insight.constants.InsightMessages;
+import vn.botnhacviec.insight.constants.InsightWords;
 import vn.botnhacviec.insight.domain.MoneyAlertSetting;
 import vn.botnhacviec.insight.dto.Period;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,19 +65,19 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
     @Override
     public Optional<FeatureResult> handle(FeatureMessage message) {
         String said = message.folded();
-        if (UNUSUAL_ON.matcher(said).matches()) return Optional.of(set(message, s -> s.setUnusual(true), null).with("on", true));
+        if (UNUSUAL_ON.matcher(said).matches()) return Optional.of(set(message, s -> s.setUnusual(true), null).with(ResultFields.ON, true));
         if (UNUSUAL_OFF.matcher(said).matches()) return Optional.of(off(message));
         if (ANY_UNUSUAL.matcher(said).matches()) return Optional.of(any(message));
         if (COMPARE_TOP.matcher(said).matches()) return Optional.of(compare(message, null, Period.monthToDate(message.today(), 1), List.of())
-                .with("field", said.contains("tang") ? "top_increase" : "top_decrease"));
+                .with(ResultFields.FIELD, said.contains(InsightWords.TANG) ? "top_increase" : "top_decrease"));
         var topic = memory.topic(message.accountId());
         // Vừa xem báo cáo chi: phần báo cáo tự hiểu “so với tháng trước”, “còn đi lại”, đúng cả chuyến đi đang lọc
         boolean reading = topic != null && TopicKind.EXPENSE_REPORT.equals(topic.kind());
-        if (COMPARE.matcher(said).matches() && !reading) return Optional.of(compare(message, null, Period.monthToDate(message.today(), 1), List.of()).with("with", "last_month"));
+        if (COMPARE.matcher(said).matches() && !reading) return Optional.of(compare(message, null, Period.monthToDate(message.today(), 1), List.of()).with(ResultFields.WITH, "last_month"));
         var category = COMPARE_CATEGORY.matcher(said);
         if (category.matches() && ExpenseCategory.find(category.group(1)) != null)
             return Optional.of(compare(message, ExpenseCategory.find(category.group(1)).group(), Period.monthToDate(message.today(), 1), List.of()));
-        if (CHART.matcher(said).matches()) return Optional.of(FeatureResult.of("REPORT_CHART").say(InsightMessages.CHART));
+        if (CHART.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.REPORT_CHART).say(InsightMessages.CHART));
         return reading && BEYOND_REPORT.matcher(said).matches() ? comparing(message, null) : Optional.empty();
     }
 
@@ -88,14 +93,14 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> alerted(FeatureMessage message, String category) {
         String said = message.folded();
         var stay = Optional.of(category);
-        if (WHICH_ONES.matcher(said).matches()) return stay.map(c -> FeatureResult.of("UNUSUAL_EXPLAIN").with("category", c).say(insights.largestOf(message.userId(), c, message.today())));
-        if (HAS_REASON.matcher(said).matches()) return stay.map(c -> mute(message, "UNUSUAL_NOTE", c, InsightMessages.UNUSUAL_NOTED));
-        if (IT_IS_FINE.matcher(said).matches()) return stay.map(c -> mute(message, "UNUSUAL_IGNORE", c, InsightMessages.UNUSUAL_OFF_CATEGORY));
-        if (STOP_CATEGORY.matcher(said).matches()) return stay.map(c -> mute(message, "UNUSUAL_OFF", c, InsightMessages.UNUSUAL_OFF_CATEGORY));
-        if (ACKNOWLEDGED.matcher(said).matches()) return Optional.of(FeatureResult.of("ACK").say(InsightMessages.NOTED));
+        if (WHICH_ONES.matcher(said).matches()) return stay.map(c -> FeatureResult.of(InsightCodes.UNUSUAL_EXPLAIN).with(ResultFields.CATEGORY, c).say(insights.largestOf(message.userId(), c, message.today())));
+        if (HAS_REASON.matcher(said).matches()) return stay.map(c -> mute(message, InsightCodes.UNUSUAL_NOTE, c, InsightMessages.UNUSUAL_NOTED));
+        if (IT_IS_FINE.matcher(said).matches()) return stay.map(c -> mute(message, InsightCodes.UNUSUAL_IGNORE, c, InsightMessages.UNUSUAL_OFF_CATEGORY));
+        if (STOP_CATEGORY.matcher(said).matches()) return stay.map(c -> mute(message, InsightCodes.UNUSUAL_OFF, c, InsightMessages.UNUSUAL_OFF_CATEGORY));
+        if (ACKNOWLEDGED.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.ACK).say(InsightMessages.NOTED));
         var limit = LIMIT_THIS.matcher(said);
         var amount = MoneyWordsReader.first(message.text());
-        if (limit.matches() && amount.isPresent()) return Optional.of(FeatureResult.of("BUDGET_SET").with("category", category).with("amount", amount.getAsLong())
+        if (limit.matches() && amount.isPresent()) return Optional.of(FeatureResult.of(InsightCodes.BUDGET_SET).with(ResultFields.CATEGORY, category).with(ResultFields.AMOUNT, amount.getAsLong())
                 .run(InsightMessages.RAISE_COMMAND.formatted(category, amount.getAsLong())));
         if (EXCLUDE_ENTRY.matcher(said).matches()) return Optional.of(exclude(message, category));
         return entries(message, category).or(() -> comparing(message, category, true));
@@ -105,9 +110,9 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
         String said = message.folded();
         LocalDate today = message.today();
         LocalDate first = today.withDayOfMonth(1);
-        if (SHOW_ENTRIES.matcher(said).matches()) return Optional.of(FeatureResult.of("REPORT_CATEGORY").with("category", category).with("detail", true)
+        if (SHOW_ENTRIES.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.REPORT_CATEGORY).with(ResultFields.CATEGORY, category).with(ResultFields.DETAIL, true)
                 .say(insights.entriesSince(message.userId(), category, first, today)));
-        if (THIS_WEEK_BETTER.matcher(said).matches()) return Optional.of(FeatureResult.of("REPORT_CATEGORY").with("category", category).with("range", "week")
+        if (THIS_WEEK_BETTER.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.REPORT_CATEGORY).with(ResultFields.CATEGORY, category).with(ResultFields.RANGE, "week")
                 .say(insights.compare(message.userId(), category, Period.weekToDate(today), List.of())));
         if (REMIND_SAVING.matcher(said).matches()) return Optional.of(FeatureResult.command(InsightMessages.REMIND_COMMAND.formatted(category,
                 first.plusMonths(1).getMonthValue(), first.plusMonths(1).getYear())));
@@ -115,7 +120,7 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
         if (largest.isEmpty()) return Optional.empty();
         var wrong = WRONG_CATEGORY.matcher(said);
         if (!wrong.matches() || ExpenseCategory.find(wrong.group(2)) == null) return Optional.empty();
-        return Optional.of(FeatureResult.of("EXPENSE_CATEGORY").with("category", message.original(wrong, 2))
+        return Optional.of(FeatureResult.of(InsightCodes.EXPENSE_CATEGORY).with(ResultFields.CATEGORY, message.original(wrong, 2))
                 .say(book.tagEntry(message.userId(), largest.get().id(), ExpenseCategory.find(wrong.group(2)).group())));
     }
 
@@ -123,12 +128,12 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
         var largest = insights.largestSince(message.userId(), category, message.today().withDayOfMonth(1), message.today());
         if (largest.isEmpty()) return FeatureResult.ask(InsightMessages.EXCLUDE_NONE);
         alerts.excludeFromBudget(message.userId(), largest.get().id(), true);
-        return FeatureResult.of("EXPENSE_EXCLUDE").say(InsightMessages.EXCLUDED_LARGEST.formatted(money(largest.get().amount())));
+        return FeatureResult.of(InsightCodes.EXPENSE_EXCLUDE).say(InsightMessages.EXCLUDED_LARGEST.formatted(money(largest.get().amount())));
     }
 
     private FeatureResult mute(FeatureMessage message, String action, String category, String text) {
         alerts.muteUnusual(message.userId(), message.today(), category);
-        return FeatureResult.of(action).with("category", category).say(text.formatted(category));
+        return FeatureResult.of(action).with(ResultFields.CATEGORY, category).say(text.formatted(category));
     }
 
     // ------------------------------------------------------------------ lựa chọn
@@ -137,11 +142,11 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
         String said = message.folded();
         if (OFF.matcher(said).matches()) return Optional.of(off(message));
         if (UNUSUAL_STATUS.matcher(said).matches()) return Optional.of(status(message));
-        if (UNUSUAL_NEW_USER.matcher(said).matches()) return Optional.of(FeatureResult.of("UNUSUAL_HELP").with("topic", "history")
+        if (UNUSUAL_NEW_USER.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.UNUSUAL_HELP).with(ResultFields.TOPIC, "history")
                 .say(InsightMessages.UNUSUAL_HELP.formatted(InsightConstants.MIN_HISTORY_MONTHS)));
-        if (UNUSUAL_NOW.matcher(said).matches()) return Optional.of(set(message, s -> s.setUnusualNow(true), InsightMessages.UNUSUAL_NOW).with("when", "immediately"));
-        if (UNUSUAL_WEEKLY.matcher(said).matches()) return Optional.of(set(message, s -> s.setUnusualNow(false), InsightMessages.UNUSUAL_WEEKLY).with("when", "weekly"));
-        if (UNUSUAL_ONCE.matcher(said).matches()) return Optional.of(set(message, s -> { }, InsightMessages.UNUSUAL_ONCE).with("once", true));
+        if (UNUSUAL_NOW.matcher(said).matches()) return Optional.of(set(message, s -> s.setUnusualNow(true), InsightMessages.UNUSUAL_NOW).with(ResultFields.WHEN, "immediately"));
+        if (UNUSUAL_WEEKLY.matcher(said).matches()) return Optional.of(set(message, s -> s.setUnusualNow(false), InsightMessages.UNUSUAL_WEEKLY).with(ResultFields.WHEN, "weekly"));
+        if (UNUSUAL_ONCE.matcher(said).matches()) return Optional.of(set(message, s -> { }, InsightMessages.UNUSUAL_ONCE).with(ResultFields.ONCE, true));
         return numbers(message).or(() -> lists(message));
     }
 
@@ -149,15 +154,15 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
         Matcher times = UNUSUAL_TIMES.matcher(message.folded());
         if (times.matches()) {
             int percent = times.group(1) != null ? 150 : times.group(2) != null ? 200 : times.group(3) != null ? 300 : 100 + Integer.parseInt(times.group(4));
-            return Optional.of(set(message, s -> s.setUnusualPercent(percent), null).with("percent", percent));
+            return Optional.of(set(message, s -> s.setUnusualPercent(percent), null).with(ResultFields.PERCENT, percent));
         }
         var amount = MoneyWordsReader.first(message.text());
         if (UNUSUAL_MIN.matcher(message.folded()).matches() && amount.isPresent())
-            return Optional.of(set(message, s -> s.setUnusualMin(amount.getAsLong()), null).with("min_amount", amount.getAsLong()));
+            return Optional.of(set(message, s -> s.setUnusualMin(amount.getAsLong()), null).with(ResultFields.MIN_AMOUNT, amount.getAsLong()));
         Matcher months = UNUSUAL_MONTHS.matcher(message.folded());
         if (!months.matches()) return Optional.empty();
         int count = Math.clamp(Integer.parseInt(months.group(1)), InsightConstants.MIN_HISTORY_MONTHS, InsightConstants.MAX_HISTORY_MONTHS);
-        return Optional.of(set(message, s -> s.setUnusualMonths(count), InsightMessages.UNUSUAL_MONTHS_SET.formatted(count)).with("months", count));
+        return Optional.of(set(message, s -> s.setUnusualMonths(count), InsightMessages.UNUSUAL_MONTHS_SET.formatted(count)).with(ResultFields.MONTHS, count));
     }
 
     private Optional<FeatureResult> lists(FeatureMessage message) {
@@ -172,7 +177,7 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
             String phrase = MONEY_WORD.matcher(part.strip()).replaceFirst("");
             if (!phrase.isBlank() && !phrases.contains(phrase) && phrases.size() < InsightConstants.MAX_LIST) phrases.add(phrase);
         }
-        return Optional.of(set(message, s -> s.setExcluded(phrases), InsightMessages.UNUSUAL_EXCLUDED.formatted(String.join(", ", phrases))).with("exclude", String.join(",", phrases)));
+        return Optional.of(set(message, s -> s.setExcluded(phrases), InsightMessages.UNUSUAL_EXCLUDED.formatted(String.join(", ", phrases))).with(ResultFields.EXCLUDE, String.join(",", phrases)));
     }
 
     private FeatureResult watch(FeatureMessage message, String named, List<String> already, String field) {
@@ -187,30 +192,30 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
     private FeatureResult set(FeatureMessage message, Consumer<MoneyAlertSetting> change, String text) {
         var setting = alerts.change(message.userId(), change);
         contexts.open(message.accountId(), kind(), SETTING, "");
-        return FeatureResult.of("UNUSUAL_SET").say(text != null ? text
+        return FeatureResult.of(InsightCodes.UNUSUAL_SET).say(text != null ? text
                 : InsightMessages.UNUSUAL_ON.formatted(times(setting), setting.getUnusualMonths(), money(setting.getUnusualMin())));
     }
 
     private FeatureResult off(FeatureMessage message) {
         alerts.change(message.userId(), s -> s.setUnusual(false));
-        return FeatureResult.of("UNUSUAL_OFF").say(InsightMessages.UNUSUAL_OFF);
+        return FeatureResult.of(InsightCodes.UNUSUAL_OFF).say(InsightMessages.UNUSUAL_OFF);
     }
 
     private FeatureResult status(FeatureMessage message) {
         var setting = alerts.setting(message.userId());
-        return FeatureResult.of("UNUSUAL_STATUS").say(setting.isUnusual()
+        return FeatureResult.of(InsightCodes.UNUSUAL_STATUS).say(setting.isUnusual()
                 ? InsightMessages.UNUSUAL_STATUS_ON.formatted(times(setting), money(setting.getUnusualMin())) : InsightMessages.UNUSUAL_STATUS_OFF);
     }
 
     private static String times(MoneyAlertSetting setting) {
-        return InsightMessages.TIMES.formatted(java.math.BigDecimal.valueOf(setting.getUnusualPercent(), 2).stripTrailingZeros().toPlainString().replace('.', ','));
+        return InsightMessages.TIMES.formatted(BigDecimal.valueOf(setting.getUnusualPercent(), 2).stripTrailingZeros().toPlainString().replace('.', ','));
     }
 
     private FeatureResult any(FeatureMessage message) {
         var found = insights.unusual(message.userId(), message.today());
-        if (found.isEmpty()) return FeatureResult.of("UNUSUAL_QUERY").say(InsightMessages.UNUSUAL_NOTHING);
+        if (found.isEmpty()) return FeatureResult.of(InsightCodes.UNUSUAL_QUERY).say(InsightMessages.UNUSUAL_NOTHING);
         contexts.open(message.accountId(), kind(), InsightConstants.ALERTED_STEP, found.getFirst().category());
-        return FeatureResult.of("UNUSUAL_QUERY").say(found.stream().map(u -> InsightMessages.UNUSUAL_FOUND.formatted(u.category(), money(u.amount()), money(u.usual())))
+        return FeatureResult.of(InsightCodes.UNUSUAL_QUERY).say(found.stream().map(u -> InsightMessages.UNUSUAL_FOUND.formatted(u.category(), money(u.amount()), money(u.usual())))
                 .collect(Collectors.joining("\n")));
     }
 
@@ -223,33 +228,33 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> comparing(FeatureMessage message, String category, boolean alerting) {
         String said = message.folded();
         LocalDate today = message.today();
-        if (COMPARE.matcher(said).matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 1), List.of()).with("with", "last_month"));
-        if (COMPARE_LAST_YEAR.matcher(said).matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 12), List.of()).with("with", "last_year"));
-        if (COMPARE_WEEK.matcher(said).matches()) return Optional.of(compare(message, category, Period.weekToDate(today), List.of()).with("by", "week"));
+        if (COMPARE.matcher(said).matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 1), List.of()).with(ResultFields.WITH, "last_month"));
+        if (COMPARE_LAST_YEAR.matcher(said).matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 12), List.of()).with(ResultFields.WITH, "last_year"));
+        if (COMPARE_WEEK.matcher(said).matches()) return Optional.of(compare(message, category, Period.weekToDate(today), List.of()).with(ResultFields.BY, "week"));
         Matcher without = COMPARE_WITHOUT.matcher(said);
-        if (without.matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 1), List.of(message.original(without, 1))).with("exclude", message.original(without, 1)));
+        if (without.matches()) return Optional.of(compare(message, category, Period.monthToDate(today, 1), List.of(message.original(without, 1))).with(ResultFields.EXCLUDE, message.original(without, 1)));
         if (MONTHLY_AVERAGE.matcher(said).matches()) return Optional.of(average(message));
-        if(vn.botnhacviec.feature.constants.IntentBoundary.DAY_PEAK.matcher(said).matches())
-            return Optional.of(FeatureResult.of("REPORT_LARGEST").with("by","day").say(insights.largestDay(message.userId(),today)));
-        if (LARGEST_MONTH.matcher(said).matches()) return Optional.of(FeatureResult.of("REPORT_LARGEST").with("by", "month").say(insights.largestMonth(message.userId(), today)));
+        if(IntentBoundary.DAY_PEAK.matcher(said).matches())
+            return Optional.of(FeatureResult.of(InsightCodes.REPORT_LARGEST).with(ResultFields.BY,"day").say(insights.largestDay(message.userId(),today)));
+        if (LARGEST_MONTH.matcher(said).matches()) return Optional.of(FeatureResult.of(InsightCodes.REPORT_LARGEST).with(ResultFields.BY, "month").say(insights.largestMonth(message.userId(), today)));
         Matcher other = OTHER_CATEGORY.matcher(said);
         if (!other.matches() || ExpenseCategory.find(other.group(1)) == null) return Optional.empty();
         if (!alerting) {
             contexts.open(message.accountId(), kind(), COMPARING, "");
-            return Optional.of(FeatureResult.of("REPORT_CATEGORY").with("category", message.original(other, 1))
+            return Optional.of(FeatureResult.of(InsightCodes.REPORT_CATEGORY).with(ResultFields.CATEGORY, message.original(other, 1))
                     .say(insights.entriesSince(message.userId(), ExpenseCategory.find(other.group(1)).group(), today.withDayOfMonth(1), today)));
         }
-        return Optional.of(compare(message, ExpenseCategory.find(other.group(1)).group(), Period.monthToDate(today, 1), List.of()).with("category", message.original(other, 1)));
+        return Optional.of(compare(message, ExpenseCategory.find(other.group(1)).group(), Period.monthToDate(today, 1), List.of()).with(ResultFields.CATEGORY, message.original(other, 1)));
     }
 
     private FeatureResult average(FeatureMessage message) {
         long usual = insights.usualMonth(message.userId(), message.today());
         contexts.open(message.accountId(), kind(), COMPARING, "");
-        return FeatureResult.of("REPORT_AVERAGE").with("range", "month").say(usual == 0 ? InsightMessages.AVERAGE_NONE : InsightMessages.AVERAGE.formatted(money(usual)));
+        return FeatureResult.of(InsightCodes.REPORT_AVERAGE).with(ResultFields.RANGE, "month").say(usual == 0 ? InsightMessages.AVERAGE_NONE : InsightMessages.AVERAGE.formatted(money(usual)));
     }
 
     private FeatureResult compare(FeatureMessage message, String category, Period period, List<String> excluded) {
         contexts.open(message.accountId(), kind(), COMPARING, category == null ? "" : category);
-        return FeatureResult.of("REPORT_COMPARE").with("category", category).say(insights.compare(message.userId(), category, period, excluded));
+        return FeatureResult.of(InsightCodes.REPORT_COMPARE).with(ResultFields.CATEGORY, category).say(insights.compare(message.userId(), category, period, excluded));
     }
 }

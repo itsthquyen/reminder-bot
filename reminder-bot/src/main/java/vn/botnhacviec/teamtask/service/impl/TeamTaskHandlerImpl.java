@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.dto.GroupMessage;
 import vn.botnhacviec.feature.service.GroupFeatureHandler;
@@ -12,6 +13,7 @@ import vn.botnhacviec.team.dto.GroupMember;
 import vn.botnhacviec.team.service.GroupMemberService;
 import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
+import vn.botnhacviec.teamtask.constants.TeamTaskCodes;
 import vn.botnhacviec.teamtask.constants.TeamTaskPatterns;
 import vn.botnhacviec.user.domain.ChannelAccount;
 import vn.botnhacviec.user.service.UserService;
@@ -72,7 +74,7 @@ public class TeamTaskHandlerImpl implements GroupFeatureHandler {
         var assignee = users.find(member.userId()).orElseThrow();
         var made = team.assign(ws, message.speaker().get().user(), assignee, title, deadline);
         boolean reachable = users.accountsOf(member.userId()).stream().anyMatch(ChannelAccount::isDmOpen);
-        return FeatureResult.of("TASK_ASSIGN").with("person", member.name()).with("due", dated ? due.eventAt().toLocalDate() : null).with("item", title)
+        return FeatureResult.of(TeamTaskCodes.TASK_ASSIGN).with(ResultFields.PERSON, member.name()).with(ResultFields.DUE, dated ? due.eventAt().toLocalDate() : null).with(ResultFields.ITEM, title)
                 .say(TeamReplyBuilder.assigned(made.task(), team.nameOf(member.userId()), reachable, made.reminders(), props.telegram().username(), ws.zone(), now.toLocalDate()));
     }
 }

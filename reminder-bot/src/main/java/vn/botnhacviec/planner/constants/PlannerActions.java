@@ -7,6 +7,7 @@ import vn.botnhacviec.planner.dto.PlannerOption;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import static vn.botnhacviec.planner.constants.PlannerArea.*;
 import static vn.botnhacviec.planner.constants.PlannerAsk.*;
@@ -20,6 +21,12 @@ import static vn.botnhacviec.planner.dto.PlannerAction.Access.SHARED;
 public final class PlannerActions {
 
     public static final String NEW_APPOINTMENT = "hen";
+    public static final String APPOINTMENT_WITH_BUFFER = "henDem";
+    public static final String SPLIT_ORDER = "tach";
+    public static final String OPEN_SHIFT = "moca";
+    public static final String FOCUS_STEP = "phien";
+    public static final String IF_BUY = "mua";
+    public static final String TAKE_DEPOSIT_BACK = "nhancoc";
 
     private static final PlannerField DAY_FIELD = ask(DAY, "Ngày nào?");
     private static final PlannerField TIME_FIELD = ask(TIME, "Lúc mấy giờ?");
@@ -27,9 +34,9 @@ public final class PlannerActions {
 
     private static final List<PlannerAction> ALL = List.of(
             of("ton", LICH, "Việc đã quá hạn", "77"),
-            of("henDem", null, "Đặt cuộc hẹn có giờ chuẩn bị", "68|{1} {2}|{3}|{0}|{4}",
+            of(APPOINTMENT_WITH_BUFFER, null, "Đặt cuộc hẹn có giờ chuẩn bị", "68|{1} {2}|{3}|{0}|{4}",
                     ask(TEXT,"Hẹn việc gì?"),DAY_FIELD,TIME_FIELD,ask(MINUTES,"Kéo dài bao lâu?"),ask(MINUTES,"Chừa bao lâu trước giờ hẹn?")),
-            of("hen", LICH, "➕ Đặt cuộc hẹn", "68|{1} {2}|{3}|{0}", ask(TEXT, "Hẹn việc gì? Ví dụ “gặp khách”."), DAY_FIELD, TIME_FIELD, ask(MINUTES, "Kéo dài bao lâu?")),
+            of(NEW_APPOINTMENT, LICH, "➕ Đặt cuộc hẹn", "68|{1} {2}|{3}|{0}", ask(TEXT, "Hẹn việc gì? Ví dụ “gặp khách”."), DAY_FIELD, TIME_FIELD, ask(MINUTES, "Kéo dài bao lâu?")),
             of("doi", LICH, "🕒 Dời một lịch", "72|{0}|{1} {2}", ask(REMINDER_ONCE, "Dời lịch nào?"), ask(DAY, "Dời sang ngày nào?"), TIME_FIELD),
             of("saptoi", LICH, "📋 Lịch sắp tới", "67"),
             of("trong", LICH, "🔎 Tìm giờ trống", "70|{0}|{1}", DAY_FIELD, ask(MINUTES, "Cần trống bao lâu?")),
@@ -54,7 +61,7 @@ public final class PlannerActions {
             of("xongviec", VIEC, "✔️ Đánh dấu xong", "78|xong|{0}", ask(JOB, "Việc nào xong rồi?")),
             of("ranh", VIEC, "⏱️ Đang rảnh, làm gì?", "79|{0}", ask(MINUTES, "Bạn rảnh bao lâu?")),
             of("tap", VIEC, "🎯 Bắt đầu tập trung", "85|{0}|{1}", ask(JOB, "Làm việc nào?"), ask(MINUTES, "Tập trung bao lâu?")),
-            of("phien", VIEC, "⏯️ Phiên đang chạy", "85|{0}", choose("Bạn muốn làm gì?", "Xem", "xem", "Tạm dừng", "dừng", "Làm tiếp", "tiếp", "Kết thúc", "xong")),
+            of(FOCUS_STEP, VIEC, "⏯️ Phiên đang chạy", "85|{0}", choose("Bạn muốn làm gì?", "Xem", "xem", "Tạm dừng", "dừng", "Làm tiếp", "tiếp", "Kết thúc", "xong")),
             of("chia", VIEC, "🧩 Chia việc thành nhiều buổi", "80|{0}|{1}|{2}|{3}", ask(TEXT, "Việc gì?"),
                     choose(MINUTES, "Tổng cộng bao lâu?", "1 tiếng", "60", "2 tiếng", "120", "3 tiếng", "180", "5 tiếng", "300"), ask(COUNT, "Chia mấy buổi?"), ask(DAY, "Xong trước ngày nào?")),
             of("tai", VIEC, "📊 Có kịp không?", "87|{0}", ask(DAY, "Tính tới ngày nào?")),
@@ -70,11 +77,11 @@ public final class PlannerActions {
 
             of("hoan", TIEN, "↩️ Được hoàn tiền", "89|{0}|{1}", ask(ENTRY, "Hoàn cho khoản nào?"), ask(MONEY, "Hoàn bao nhiêu?")),
             of("coc", TIEN, "🔒 Đặt cọc", "88|{0}|{1}", ask(TEXT, "Cọc cho ai, việc gì?"), ask(MONEY, "Bao nhiêu tiền?")),
-            of("nhancoc", TIEN, "Nhận lại tiền cọc", "88|{0}|nhận|{1}", ask(CLAIM_DEPOSIT, "Khoản cọc nào?"), ask(MONEY, "Nhận lại bao nhiêu?")),
+            of(TAKE_DEPOSIT_BACK, TIEN, "Nhận lại tiền cọc", "88|{0}|nhận|{1}", ask(CLAIM_DEPOSIT, "Khoản cọc nào?"), ask(MONEY, "Nhận lại bao nhiêu?")),
             of("ung", TIEN, "🏢 Ứng tiền cho công ty", "93|{0}|{1}", ask(TEXT, "Ứng cho việc gì?"), ask(MONEY, "Bao nhiêu tiền?")),
             of("nhanung", TIEN, "Công ty trả lại", "93|{0}|nhận|{1}", ask(CLAIM_COMPANY, "Khoản ứng nào?"), ask(MONEY, "Trả bao nhiêu?")),
-            of("tach", TIEN, "🧾 Tách một hóa đơn", "90|{0}|{1}|{2}", ask(TEXT, "Hóa đơn ở đâu?"), ask(MONEY, "Tổng cộng bao nhiêu?"), ask(PAIRS, "Gồm những gì? Ví dụ “đồ ăn 350k, đồ nhà 150k”.")),
-            of("mua", TIEN, "🤔 Nếu mua thì sao?", "96|{0}|{1}", ask(MONEY, "Món đó bao nhiêu tiền?"), ask(DAY, "Xem số dư tới ngày nào?")),
+            of(SPLIT_ORDER, TIEN, "🧾 Tách một hóa đơn", "90|{0}|{1}|{2}", ask(TEXT, "Hóa đơn ở đâu?"), ask(MONEY, "Tổng cộng bao nhiêu?"), ask(PAIRS, "Gồm những gì? Ví dụ “đồ ăn 350k, đồ nhà 150k”.")),
+            of(IF_BUY, TIEN, "🤔 Nếu mua thì sao?", "96|{0}|{1}", ask(MONEY, "Món đó bao nhiêu tiền?"), ask(DAY, "Xem số dư tới ngày nào?")),
             of("dong", TIEN, "📈 Dòng tiền sắp tới", "95|{0}", ask(DAY, "Xem tới ngày nào?")),
             of("dukien", TIEN, "Thêm khoản dự kiến", "95|{0}|{1}|{2}|{3}", choose("Thu hay chi?", "Thu", "thu", "Chi", "chi"), ask(TEXT, "Khoản gì?"), DAY_FIELD, ask(MONEY, "Bao nhiêu tiền?")),
             of("bodukien", TIEN, "Bỏ khoản dự kiến", "95|bỏ|{0}", ask(FLOW, "Bỏ khoản nào?")),
@@ -109,7 +116,7 @@ public final class PlannerActions {
             of("hang", NHOM, "Xếp hàng chờ ca", Access.MEMBER, "110|{0}", ask(SHIFT, "Chờ ca nào?")),
             of("doica", NHOM, "🔄 Đề nghị đổi ca", Access.MEMBER, "109|{0}|{1}|{2}", ask(SHIFT_MINE, "Ca của bạn?"), ask(SHIFT, "Đổi lấy ca nào?"), ask(MEMBER, "Đổi với ai?")),
             of("nhandoi", NHOM, "Đồng ý đổi ca", Access.MEMBER, "109|nhận|{0}", ask(SWAP, "Lời đề nghị nào?")),
-            of("moca", NHOM, "➕ Mở ca", ADMIN, "108|{0}|{1} {2}|{3}|{4}", ask(TEXT, "Tên ca?"), DAY_FIELD, TIME_FIELD, ask(MINUTES, "Kéo dài bao lâu?"), ask(COUNT, "Cần mấy người?")),
+            of(OPEN_SHIFT, NHOM, "➕ Mở ca", ADMIN, "108|{0}|{1} {2}|{3}|{4}", ask(TEXT, "Tên ca?"), DAY_FIELD, TIME_FIELD, ask(MINUTES, "Kéo dài bao lâu?"), ask(COUNT, "Cần mấy người?")),
             of("xemchot", NHOM, "Xem quyết định", Access.MEMBER, "111|{0}", ask(DECISION, "Quyết định nào?")),
             of("chot", NHOM, "🗳️ Chốt bình chọn", ADMIN, "111|{0}|{1}", ask(POLL, "Chốt mục nào?"), REASON),
             of("giao", NHOM, "📌 Giao việc sau họp", ADMIN, "112|{0}|{1}:{2}:{3}", ask(DECISION, "Theo quyết định nào?"), ask(NAME, "Việc gì?"), ask(MEMBER, "Giao cho ai?"), ask(DAY, "Hạn ngày nào?")),
@@ -177,6 +184,6 @@ public final class PlannerActions {
     }
 
     private static List<PlannerOption> options(String... pairs) {
-        return java.util.stream.IntStream.range(0, pairs.length / 2).mapToObj(i -> new PlannerOption(pairs[2 * i], pairs[2 * i + 1])).toList();
+        return IntStream.range(0, pairs.length / 2).mapToObj(i -> new PlannerOption(pairs[2 * i], pairs[2 * i + 1])).toList();
     }
 }

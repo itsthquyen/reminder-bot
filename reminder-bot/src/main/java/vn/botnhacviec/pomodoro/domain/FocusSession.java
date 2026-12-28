@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.common.repository.EncryptedTextConverter;
 import vn.botnhacviec.pomodoro.constants.PomodoroConstants;
 import vn.botnhacviec.pomodoro.constants.SessionStatus;
@@ -78,13 +79,13 @@ public class FocusSession {
     public void run(long now) {
         status = SessionStatus.RUNNING;
         startedAt = now;
-        endsAt = now + minutes * 60L;
+        endsAt = now + minutes * TimeUnits.SECONDS_PER_MINUTE;
         leftSeconds = null;
     }
 
     public void rest(int restFor, long now) {
         status = SessionStatus.RESTING;
-        endsAt = now + restFor * 60L;
+        endsAt = now + restFor * TimeUnits.SECONDS_PER_MINUTE;
     }
 
     public void pause(long now) {
@@ -94,7 +95,7 @@ public class FocusSession {
     }
 
     public void resume(long now) {
-        endsAt = now + (leftSeconds == null ? minutes * 60L : leftSeconds);
+        endsAt = now + (leftSeconds == null ? minutes * TimeUnits.SECONDS_PER_MINUTE : leftSeconds);
         leftSeconds = null;
         status = SessionStatus.RUNNING;
     }
@@ -107,7 +108,7 @@ public class FocusSession {
 
     /** Đổi độ dài hiệp đang chạy, tính từ lúc bắt đầu hiệp. */
     public void lengthen(int newMinutes) {
-        if (endsAt != null) endsAt += (newMinutes - minutes) * 60L;
+        if (endsAt != null) endsAt += (newMinutes - minutes) * TimeUnits.SECONDS_PER_MINUTE;
         minutes = newMinutes;
     }
 

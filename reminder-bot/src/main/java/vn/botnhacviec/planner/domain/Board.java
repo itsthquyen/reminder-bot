@@ -1,14 +1,24 @@
 package vn.botnhacviec.planner.domain;
 
-import java.time.*;
-import java.util.*;
+import vn.botnhacviec.planner.constants.PlannerLimits;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /** One encrypted aggregate per workspace. Changes are serialized on the workspace row. */
 public class Board {
     public Map<String,Job> jobs = new LinkedHashMap<>();
     public Map<String,List<Job>> templates = new LinkedHashMap<>();
     public Timer timer;
-    public LocalTime from=LocalTime.of(8,0), until=LocalTime.of(18,0);
+    public LocalTime from=PlannerLimits.WORK_START, until=PlannerLimits.WORK_END;
     public Map<String,Claim> claims=new LinkedHashMap<>();
     public Map<String,Flow> flows=new LinkedHashMap<>();
     public Map<String,Stock> stocks=new LinkedHashMap<>();
@@ -27,7 +37,7 @@ public class Board {
     public Map<String,Long> volunteers=new LinkedHashMap<>();
     public Set<Long> reviewers=new LinkedHashSet<>();
     public Set<String> links=new LinkedHashSet<>();
-    public long threshold=1000000;
+    public long threshold=PlannerLimits.DEFAULT_APPROVAL_THRESHOLD;
 
     public static class Job {
         public String name,project="",after="",waiting="";

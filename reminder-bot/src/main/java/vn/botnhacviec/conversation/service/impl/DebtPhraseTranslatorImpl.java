@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.DebtPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.DebtPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.DebtPhraseTranslatorPatterns;
@@ -13,13 +14,12 @@ import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
-import java.time.*;
-import java.util.*;
+import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.regex.Matcher;
 
 @Service
 public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
-
 
     private final ExpenseConversationService spending;
     private final FinanceFocusService financeFocusService;
@@ -43,7 +43,7 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
         m = DebtPhraseTranslatorPatterns.CON_DANG_THIEU_NO.matcher(g);
         if (m.matches()) return PhraseStep.as(DebtPhraseTranslatorCommands.TOI_NO.formatted(person(s.substring(m.start(1), m.end(1))), EverydayText.compact(s.substring(m.start(2), m.end(2)))));
         m = DebtPhraseTranslatorPatterns.VUA_MOI_DA_VAY.matcher(g);
-        if (m.matches() && !DebtPhraseTranslatorPatterns.THEM_TAM_TIEN_TOI.matcher(m.group(1)).matches() && !g.contains("vay them")) return PhraseStep.as(DebtPhraseTranslatorCommands.VAY_CUA.formatted(person(s.substring(m.start(1), m.end(1))), EverydayText.compact(s.substring(m.start(2), m.end(2)))));
+        if (m.matches() && !DebtPhraseTranslatorPatterns.THEM_TAM_TIEN_TOI.matcher(m.group(1)).matches() && !g.contains(ConversationWords.VAY_THEM)) return PhraseStep.as(DebtPhraseTranslatorCommands.VAY_CUA.formatted(person(s.substring(m.start(1), m.end(1))), EverydayText.compact(s.substring(m.start(2), m.end(2)))));
         m = DebtPhraseTranslatorPatterns.DANG_CON_VUA_MOI.matcher(g);
         if (m.matches()) {
             int a = m.group(1) != null ? 1 : 3;
@@ -126,7 +126,7 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
     public PhraseStep splits(String s, String g) {
         // "ứng tiền vé xe cho Tú 250k", "mình trả hộ Lan vé phim 120k"
         var m = DebtPhraseTranslatorPatterns.VUA_DA_UNG_TRA.matcher(g);
-        if (m.matches() && !g.startsWith("dong ho ")) return PhraseStep.as(DebtPhraseTranslatorCommands.UNG_HO.formatted(person(s.substring(m.start(1), m.end(1))), EverydayText.compact(s.substring(m.start(2), m.end(2)))));
+        if (m.matches() && !g.startsWith(ConversationWords.DONG_HO_)) return PhraseStep.as(DebtPhraseTranslatorCommands.UNG_HO.formatted(person(s.substring(m.start(1), m.end(1))), EverydayText.compact(s.substring(m.start(2), m.end(2)))));
         m = DebtPhraseTranslatorPatterns.TOI_MINH_TUI_VUA.matcher(s);
         if (m.matches()) return PhraseStep.as(DebtPhraseTranslatorCommands.UNG_HO.formatted(m.group(1), m.group(2)));
         if (!DebtPhraseTranslatorPatterns.CHIA_SHARE_CON_LAI.matcher(g).matches() || DebtPhraseTranslatorPatterns.CHIA_TAY_TINH_CA.matcher(g).matches() || DebtPhraseTranslatorPatterns.TOI_TRA_CHIA_DEU.matcher(g).matches()) return null;
@@ -142,7 +142,7 @@ public class DebtPhraseTranslatorImpl implements DebtPhraseTranslator {
         if (!tail.find()) return null;
         String after = DebtPhraseTranslatorPatterns.SPLITS_PATTERN.matcher(DebtPhraseTranslatorPatterns.NHE_NHA_DI.matcher(tail.group(2)).replaceAll("")).replaceFirst("").strip();
         String head = (s.substring(0, tail.start())).strip();
-        if (s.toLowerCase(Locale.ROOT).startsWith("share ")) {
+        if (s.toLowerCase(Locale.ROOT).startsWith(ConversationWords.SHARE_)) {
             var share = DebtPhraseTranslatorPatterns.SHARE_TIEN_VOI_CUNG.matcher(s);
             if (!share.matches()) return null;
             head = share.group(1);

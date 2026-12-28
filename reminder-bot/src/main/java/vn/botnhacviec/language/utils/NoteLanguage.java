@@ -9,7 +9,6 @@ import java.util.Optional;
 public final class NoteLanguage {
     private NoteLanguage() {}
 
-
     private static String question(String input) {
         String text=NoteLanguagePatterns.NHE_NHI_NHA_VOI.matcher(NoteLanguagePatterns.QUESTION_PATTERN.matcher(input.strip()).replaceFirst("").strip()).replaceFirst("");
         return NoteLanguagePatterns.POLITE.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
@@ -94,7 +93,6 @@ public final class NoteLanguage {
     public static String protectNames(String input) {
         return NoteLanguagePatterns.NHU.matcher(NoteLanguagePatterns.NHI.matcher(NoteLanguagePatterns.HONG.matcher(NoteLanguagePatterns.MINH.matcher(input).replaceAll("tenminh")).replaceAll("tenhong")).replaceAll("tennhi")).replaceAll("tennhu");
     }
-
 
     /** Match the label and name only, never reuse a stored value as a query. */
     public record Contact(String field,String person) {}

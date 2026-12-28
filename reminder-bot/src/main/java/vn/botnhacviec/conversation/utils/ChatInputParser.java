@@ -10,7 +10,6 @@ import java.util.regex.Matcher;
 
 public final class ChatInputParser {
 
-
     /** "ghi: …", "ghi nhớ: …", "lưu: …", "note: …" → nội dung cần lưu. */
     public static Optional<String> notePrefix(String text) {
         return NoteLanguage.save(text);

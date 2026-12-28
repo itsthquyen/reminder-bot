@@ -10,4 +10,7 @@ public final class DocumentTextExtractorPatterns {
 
     private DocumentTextExtractorPatterns() {
     }
+
+    /** Dòng tổng tiền trên hóa đơn. */
+    public static final Pattern TOTAL_LINE = Pattern.compile("^(?:tong cong|tong tien|thanh tien|can thanh toan|total|tong thanh toan)\\s*[:=]?\\s*([0-9]{1,3}(?:[., ]\\d{3})+|\\d{4,12})\\s*(?:d|vnd|dong|₫)?$");
 }

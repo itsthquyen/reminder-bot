@@ -14,10 +14,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface ExpenseConversationService {
 
-
-
-
-
     void forget(Long account);
 
     Optional<OutgoingMessage> mediaPreview(AppUser user, long account, String text, boolean voice, String direction);

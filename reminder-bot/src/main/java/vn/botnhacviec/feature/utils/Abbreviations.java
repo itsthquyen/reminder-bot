@@ -5,7 +5,6 @@ import static vn.botnhacviec.feature.constants.AbbreviationWords.*;
 /** Viết đủ các chữ hay gõ tắt, để mẫu câu chỉ cần viết một lần. */
 public final class Abbreviations {
 
-
     private Abbreviations() {
     }
 

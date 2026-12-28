@@ -27,6 +27,7 @@ import vn.botnhacviec.dashboard.dto.ReminderDto;
 import vn.botnhacviec.dashboard.dto.SettingsDto;
 import vn.botnhacviec.dashboard.dto.TaskDto;
 import vn.botnhacviec.dashboard.service.DashboardService;
+import vn.botnhacviec.dashboard.service.TeamDashboardService;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
 
 import java.time.Duration;
@@ -39,9 +40,11 @@ import java.util.List;
 public class AppApiController {
 
     private final DashboardService svc;
+    private final TeamDashboardService teams;
 
-    public AppApiController(DashboardService svc) {
+    public AppApiController(DashboardService svc, TeamDashboardService teams) {
         this.svc = svc;
+        this.teams = teams;
     }
 
     public record TextBody(String text) {
@@ -136,34 +139,34 @@ public class AppApiController {
 
     @GetMapping("/groups")
     public List<GroupSummaryDto> groups(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
-        return svc.groups(uid);
+        return teams.groups(uid);
     }
 
     @GetMapping("/groups/{id}")
     public GroupDetailDto group(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
-        return svc.group(uid, id);
+        return teams.group(uid, id);
     }
 
     @PostMapping("/groups/{id}/tasks")
     public TaskDto assign(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id,
                            @RequestBody AssignBody b) {
-        return svc.assign(uid, id, b.text(), b.assigneeId());
+        return teams.assign(uid, id, b.text(), b.assigneeId());
     }
 
     @GetMapping("/tasks")
     public List<TaskDto> myTasks(@RequestAttribute(AuthInterceptor.USER_ID) Long uid) {
-        return svc.myTasks(uid);
+        return teams.myTasks(uid);
     }
 
     @PostMapping("/tasks/{id}/done")
     public ResponseEntity<Void> taskDone(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
-        svc.changeTask(uid, id, true);
+        teams.changeTask(uid, id, true);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/tasks/{id}/cancel")
     public ResponseEntity<Void> taskCancel(@RequestAttribute(AuthInterceptor.USER_ID) Long uid, @PathVariable long id) {
-        svc.changeTask(uid, id, false);
+        teams.changeTask(uid, id, false);
         return ResponseEntity.noContent().build();
     }
 

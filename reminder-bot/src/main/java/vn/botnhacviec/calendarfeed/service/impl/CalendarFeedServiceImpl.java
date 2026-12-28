@@ -39,7 +39,7 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     @org.springframework.beans.factory.annotation.Autowired
-    private vn.botnhacviec.planner.repository.impl.PlannerStore devices;
+    private vn.botnhacviec.planner.repository.PlannerBoardRepository devices;
     private final CalendarFeedRepository feeds;
     private final ReminderService reminders;
     private final TimetableService timetable;

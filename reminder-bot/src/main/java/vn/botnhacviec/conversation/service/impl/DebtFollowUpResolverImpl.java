@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.DebtFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.DebtFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.DebtFollowUpResolverPatterns;
@@ -12,7 +13,6 @@ import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.DebtFollowUpResolver;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.expense.dto.DebtBalance;
@@ -20,9 +20,7 @@ import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
-import java.time.*;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.LocalDateTime;
 
 @Service
 public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
@@ -74,7 +72,7 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
         // "thứ 6 nhắc mình đòi nó": bot phải nhớ "nó" là ai
         if (DebtFollowUpResolverPatterns.NHAC.matcher(g).matches()) {
             var ask = DebtFollowUpResolverPatterns.NHAC_MINH_TOI_TUI.matcher(g);
-            if (ask.matches()) return PhraseStep.as(s.substring(0, ask.end(1)).strip() + " " + s.substring(ask.start(2), ask.end(2)) + " " + (ask.group(2).equals("tra") ? "" : DebtFollowUpResolverCommands.NO) + who + " " + last.amount() / 1000 + "k");
+            if (ask.matches()) return PhraseStep.as(s.substring(0, ask.end(1)).strip() + " " + s.substring(ask.start(2), ask.end(2)) + " " + (ask.group(2).equals(ConversationWords.TRA) ? "" : DebtFollowUpResolverCommands.NO) + who + " " + last.amount() / 1000 + "k");
             return null;
         }
         var amount = DebtFollowUpResolverPatterns.DEBT_PATTERN.matcher(m);
@@ -94,12 +92,12 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
             var other = FollowUpText.left(rest, FollowUpText.Words.of(FollowUpTextPatterns.BASE, DebtFollowUpResolverMessages.CUNG_NUA_VAY_MUON_CA), plain);
             if (!other.isEmpty() && other.size() <= 3 && DebtFollowUpResolverPatterns.CUNG_NUA_CON_THI.matcher(rf).matches() && last.receivable()) {
                 String name = String.join(" ", other);
-                var original = Pattern.compile("(?iu)" + Pattern.quote(name)).matcher(rest);
+                var original = DebtFollowUpResolverPatterns.exactly(name).matcher(rest);
                 if (original.find() && Character.isUpperCase(original.group().charAt(0))) return PhraseStep.as(DebtFollowUpResolverCommands.MUON_TOI.formatted(original.group(), value));
             }
             return null;
         }
-        String unnamed = ChatLanguage.fold(s).equals(ChatLanguage.fold(who)) ? s : Pattern.compile("(?iuU)(?<!\\p{L})cho " + Pattern.quote(who) + "(?!\\p{L})").matcher(s).replaceFirst("");
+        String unnamed = ChatLanguage.fold(s).equals(ChatLanguage.fold(who)) ? s : DebtFollowUpResolverPatterns.toPerson(who).matcher(s).replaceFirst("");
         if (DebtFollowUpResolverPatterns.TRA_DUA_GUI_CHUYEN_2.matcher(g).matches() && DebtFollowUpResolverPatterns.HET_DU_XONG_ROI.matcher(g).matches() && !DebtFollowUpResolverPatterns.CHUA_KHONG_MAI_SE.matcher(g).matches()
                 && FollowUpText.left(unnamed, FollowUpText.Words.of(FollowUpTextPatterns.BASE, DebtFollowUpResolverMessages.NO_HAN_ONG_CO_HO_2), plain).isEmpty())
             return PhraseStep.as(last.receivable() ? DebtFollowUpResolverCommands.TRA_TOI_2.formatted(who, last.amount()) : DebtFollowUpResolverCommands.DA_TRA_HET_NO.formatted(who));

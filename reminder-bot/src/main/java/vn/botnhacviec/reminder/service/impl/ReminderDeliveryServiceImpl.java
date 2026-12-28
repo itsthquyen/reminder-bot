@@ -61,7 +61,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
     private final TransactionTemplate tx;
     private final MessageSendingService sender;
     @org.springframework.beans.factory.annotation.Autowired
-    private vn.botnhacviec.planner.repository.impl.PlannerStore holidays;
+    private vn.botnhacviec.planner.repository.PlannerBoardRepository holidays;
     private final TeamService team;
     private final TeamNotificationService notifier;
     private final AccountGuardService guard;

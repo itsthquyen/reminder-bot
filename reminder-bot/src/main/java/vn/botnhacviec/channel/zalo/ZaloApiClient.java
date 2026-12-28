@@ -7,10 +7,13 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.zalo.constants.ZaloApiClientMessages;
 
+import java.net.URI;
 import java.net.http.HttpClient;
 import java.time.Duration;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -45,9 +48,9 @@ public class ZaloApiClient {
     }
 
     private static RestClient.Builder withTimeouts(RestClient.Builder builder) {
-        HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+        HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(ChannelLimits.CONNECT_SECONDS)).build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(20));
+        factory.setReadTimeout(Duration.ofSeconds(ChannelLimits.ZALO_READ_SECONDS));
         return builder.clone().requestFactory(factory);
     }
 
@@ -56,8 +59,8 @@ public class ZaloApiClient {
     /** Chỉ tải từ máy chủ ảnh của Zalo, để địa chỉ lạ không khiến máy chủ gọi ra ngoài. */
     public static boolean trustedImageUrl(String url) {
         try {
-            var uri = java.net.URI.create(url);
-            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(java.util.Locale.ROOT);
+            var uri = URI.create(url);
+            String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
             boolean scheme = "https".equals(uri.getScheme()) || "http".equals(uri.getScheme());
             return scheme && uri.getUserInfo() == null && (host.equals("zdn.vn") || host.endsWith(".zdn.vn")
                     || host.equals("zalo.me") || host.endsWith(".zalo.me"));
@@ -70,7 +73,7 @@ public class ZaloApiClient {
     public byte[] downloadImage(String url) {
         if (url == null || !trustedImageUrl(url)) return null;
         try {
-            return files.get().uri(java.net.URI.create(url)).exchange((req, res) -> {
+            return files.get().uri(URI.create(url)).exchange((req, res) -> {
                 if (!res.getStatusCode().is2xxSuccessful()) return null;
                 byte[] body = res.getBody().readNBytes(MAX_IMAGE + 1);
                 return body.length > MAX_IMAGE ? null : body;

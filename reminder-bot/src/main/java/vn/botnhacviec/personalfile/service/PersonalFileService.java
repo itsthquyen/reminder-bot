@@ -12,8 +12,6 @@ import javax.xml.stream.*;
 
 public interface PersonalFileService {
 
-
-
     PersonalItemView store(long uid,String filename,byte[] data);
 
     FileDownload download(long uid,long id);

@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.account.service.AccountGuardService;
+import vn.botnhacviec.briefing.constants.BriefingCodes;
+import vn.botnhacviec.briefing.constants.BriefingLimits;
 import vn.botnhacviec.briefing.constants.BriefingMessages;
 import vn.botnhacviec.briefing.service.BriefingService;
 import vn.botnhacviec.channel.ChannelAdapter;
@@ -30,6 +32,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -151,16 +154,16 @@ public class BriefingServiceImpl implements BriefingService {
             String alerts = organizer.budgetAlerts(user.getId(),today);
             if (!alerts.isEmpty()) lines.append("\n").append(alerts);
         }
-        var linked = new java.util.HashSet<Long>();
+        var linked = new HashSet<Long>();
         for (var i : view.items()) {
             var due = i.due();
             String line = switch (i.kind()) {
                 case PersonalItemKind.BILL -> !i.logged() && due != null && !due.isAfter(today)
                         ? BriefingMessages.BRIEFING_TEXT_2.formatted(i.title(), String.format(Locale.GERMANY, BriefingMessages.BRIEFING_TEXT, i.amount()), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.DEN_HAN_HOM_NAY)) : null;
-                case PersonalItemKind.CONTACT -> due != null && !due.isAfter(today.plusDays(7))
+                case PersonalItemKind.CONTACT -> due != null && !due.isAfter(today.plusDays(BriefingLimits.CONTACT_DAYS_AHEAD))
                         ? BriefingMessages.SINH_NHAT.formatted(i.title(), (due.equals(today) ? BriefingMessages.HOM_NAY :
                             BriefingMessages.SAU_NGAY.formatted(ChronoUnit.DAYS.between(today, due)))) : null;
-                case PersonalItemKind.TASK -> !"DONE".equals(i.stage()) && due != null && !due.isAfter(today)
+                case PersonalItemKind.TASK -> !BriefingCodes.DONE.equals(i.stage()) && due != null && !due.isAfter(today)
                         ? BriefingMessages.BRIEFING_TEXT_3.formatted(i.title(), (due.isBefore(today) ? BriefingMessages.QUA_HAN : BriefingMessages.HAN_HOM_NAY)) : null;
                 case PersonalItemKind.HABIT -> BriefingMessages.CHUOI_NGAY.formatted(i.title(), i.streak(), (i.logged() ? BriefingMessages.DA_XONG : BriefingMessages.CHUA_DANH_DAU));
                 default -> null;
@@ -176,7 +179,7 @@ public class BriefingServiceImpl implements BriefingService {
                     .append(" — ").append(r.getContent());
         }
         if (lines.indexOf("\n") < 0) lines.append(BriefingMessages.KHONG_CO_VIEC_CAN_NHAC);
-        if (lines.length() > 3700) return OutgoingMessage.of(BriefingMessages.XEM_THEM_TREN_WEB.formatted(lines.substring(0, 3650)));
+        if (lines.length() > BriefingLimits.MAX_LENGTH) return OutgoingMessage.of(BriefingMessages.XEM_THEM_TREN_WEB.formatted(lines.substring(0, BriefingLimits.CUT_LENGTH)));
         return OutgoingMessage.of(lines.toString());
     }
 }

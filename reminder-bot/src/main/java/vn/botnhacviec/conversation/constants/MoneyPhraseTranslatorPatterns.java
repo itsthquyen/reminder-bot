@@ -135,4 +135,14 @@ public final class MoneyPhraseTranslatorPatterns {
 
     private MoneyPhraseTranslatorPatterns() {
     }
+
+    /** Chuyển tiền ra khỏi một ví. {@code wallet} đã bỏ dấu. */
+    public static Pattern moveOut(String wallet) {
+        return Pattern.compile("^(?:vi )?" + Pattern.quote(wallet) + " (?:chuyen|rut) " + EverydayTextPatterns.AMT + " (?:qua|sang|ra|ve|vao) (?:vi )?(.+)$");
+    }
+
+    /** Khoản chi trả bằng một ví. {@code wallet} đã bỏ dấu. */
+    public static Pattern paidWith(String wallet) {
+        return Pattern.compile("^(.+) (?:bang|qua|tu|vao) " + Pattern.quote(wallet) + "$");
+    }
 }

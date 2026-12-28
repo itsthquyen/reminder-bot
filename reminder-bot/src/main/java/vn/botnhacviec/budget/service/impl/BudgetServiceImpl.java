@@ -1,14 +1,18 @@
 package vn.botnhacviec.budget.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.budget.constants.BudgetCodes;
 import vn.botnhacviec.budget.constants.BudgetConstants;
+import vn.botnhacviec.budget.constants.BudgetLimits;
 import vn.botnhacviec.budget.constants.BudgetMessages;
 import vn.botnhacviec.budget.constants.BudgetPatterns;
+import vn.botnhacviec.budget.constants.BudgetWords;
 import vn.botnhacviec.budget.dto.BudgetLimit;
 import vn.botnhacviec.budget.dto.CategoryRule;
 import vn.botnhacviec.budget.repository.BudgetRepository;
 import vn.botnhacviec.budget.service.BudgetAlertPolicy;
 import vn.botnhacviec.budget.service.BudgetService;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
@@ -19,7 +23,13 @@ import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
@@ -54,9 +64,9 @@ public class BudgetServiceImpl implements BudgetService {
     public void setLimit(long uid,LocalDate today,String category,long value,long expectedId) {
         var month=today.withDayOfMonth(1);
         if(!BudgetPatterns.ALL.equals(category) && !ExpenseCategory.known(category) || value<0 || value>MoneyLimits.MAX_AMOUNT)
-            throw new ApiException(422,BudgetMessages.DANH_MUC_HOAC_SO_TIEN);
+            throw new ApiException(HttpCodes.UNPROCESSABLE_CONTENT,BudgetMessages.DANH_MUC_HOAC_SO_TIEN);
         long last=limits(uid,today).stream().filter(l->l.category().equals(category)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
-        if(expectedId!=last) throw new ApiException(409,BudgetPatterns.STALE);
+        if(expectedId!=last) throw new ApiException(HttpCodes.CONFLICT,BudgetPatterns.STALE);
         if(value==0) {
             repository.deleteFinanceBudgetByUserIdAndMonthStartAndCategory(uid, month, category);
             return;
@@ -144,7 +154,7 @@ public class BudgetServiceImpl implements BudgetService {
     public String handle(long uid,String text,LocalDate today,FinanceContext s,PendingFinanceAction p,long now) {
         String f=BudgetPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
         boolean confirm=p!=null && BudgetPatterns.XAC_NHAN_DONG_OK.matcher(f).matches() && !text.contains("?");
-        if(confirm && p.action().equals("BUDGET")) {
+        if(confirm && p.action().equals(BudgetCodes.BUDGET)) {
             if(today.withDayOfMonth(1).toEpochDay()!=p.revision()) return BudgetMessages.DA_DOI_THANG_CHUA_LUU;
             long last=limits(uid,today).stream().filter(l->l.category().equals(p.text())).mapToLong(BudgetLimit::id).findFirst().orElse(0);
             if(last!=p.target()) return BudgetPatterns.STALE;
@@ -154,7 +164,7 @@ public class BudgetServiceImpl implements BudgetService {
             if(p.amount()==0) return BudgetMessages.DA_BO_HAN_MUC_THANG.formatted(p.text(), MONTH.format(today));
             return BudgetMessages.DA_LUU_HAN_MUC_THANG.formatted(MONTH.format(today), p.text(), money(p.amount()));
         }
-        if(confirm && p.action().equals("CATEGORY")) {
+        if(confirm && p.action().equals(BudgetCodes.CATEGORY)) {
             String[] fields=p.text().split("\\|",2);
             var existing=rule(uid,fields[0]);
             if(existing==null && p.target()==0)
@@ -163,11 +173,11 @@ public class BudgetServiceImpl implements BudgetService {
             else repository.updateFinanceRuleCategoryByIdAndUserId(fields[1], p.target(), uid);
             return BudgetMessages.DA_LUU_QUY_TAC_CHI.formatted(fields[0], fields[1]);
         }
-        if(confirm && p.action().equals("REMOVE_RULE")) {
+        if(confirm && p.action().equals(BudgetCodes.REMOVE_RULE)) {
             return repository.deleteFinanceRuleByIdAndUserIdAndRevision(p.target(), uid, p.revision())==1?
                     BudgetMessages.DA_BO_QUY_TAC_CAC:BudgetPatterns.STALE;
         }
-        if(f.equals("quy tac chi tieu")) {
+        if(f.equals(BudgetWords.QUY_TAC_CHI_TIEU)) {
             var out=new StringBuilder(BudgetMessages.QUY_TAC_CHI_TIEU);
             for(var r:rules(uid)) out.append("\n#").append(r.id()).append(" · ").append(r.phrase()).append(" → ").append(r.category());
             return out.toString();
@@ -176,7 +186,7 @@ public class BudgetServiceImpl implements BudgetService {
             long id=Long.parseLong(f.replaceAll("\\D",""));
             var selected=rules(uid).stream().filter(r->r.id()==id).findFirst();
             if(selected.isEmpty()) return BudgetMessages.KHONG_TIM_THAY_QUY_TAC;
-            s.ask("REMOVE_RULE",id,selected.get().revision(),0,"",now);
+            s.ask(BudgetCodes.REMOVE_RULE,id,selected.get().revision(),0,"",now);
             return BudgetMessages.BO_QUY_TAC_NHAN_DONG.formatted(selected.get().phrase());
         }
         var rule=BudgetPatterns.RULE.matcher(f);
@@ -187,20 +197,20 @@ public class BudgetServiceImpl implements BudgetService {
                     BudgetPatterns.TRA_NO_THU_CHI.matcher(ChatLanguage.fold(phrase)).matches())
                 return BudgetMessages.VI_DU_LAN_NAO_GRAB;
             var existing=rule(uid,phrase);
-            if(existing==null && rules(uid).size()>=50) return BudgetMessages.DA_DU_50_QUY_TAC;
-            s.ask("CATEGORY",existing==null?0:existing.id(),existing==null?0:existing.revision(),0,phrase+"|"+category,now);
+            if(existing==null && rules(uid).size()>=BudgetLimits.MAX_RULES) return BudgetMessages.DA_DU_50_QUY_TAC;
+            s.ask(BudgetCodes.CATEGORY,existing==null?0:existing.id(),existing==null?0:existing.revision(),0,phrase+"|"+category,now);
             return BudgetMessages.KHOAN_CHI_MOI_CO_CUM.formatted(phrase, category);
         }
 
         long projected=0;
         String category=null;
-        boolean previous=f.contains("thang truoc");
+        boolean previous=f.contains(BudgetWords.THANG_TRUOC);
         LocalDate date=previous?today.minusMonths(1):today;
         if(BudgetPatterns.BO_NGAN_SACH_HAN.matcher(f).matches() && !text.contains("?")) {
             String key=categoryName(BudgetPatterns.THANG_NAY.matcher(BudgetPatterns.BO_NGAN_SACH_HAN_2.matcher(f).replaceFirst("")).replaceFirst(""));
             var chosen=limits(uid,today).stream().filter(l->l.category().equals(key)).findFirst();
             if(chosen.isEmpty()) return BudgetMessages.KHONG_THAY_HAN_MUC_CAN;
-            s.ask("BUDGET",chosen.get().id(),today.withDayOfMonth(1).toEpochDay(),0,key,now);
+            s.ask(BudgetCodes.BUDGET,chosen.get().id(),today.withDayOfMonth(1).toEpochDay(),0,key,now);
             return BudgetMessages.BO_HAN_MUC_THANG_NHAN.formatted(key, MONTH.format(today));
         }
         var limit=BudgetPatterns.LIMIT.matcher(f);
@@ -214,7 +224,7 @@ public class BudgetServiceImpl implements BudgetService {
                     return BudgetMessages.CHUA_LUU_VI_DU_DAT;
                 String key=category;
                 long last=limits(uid,today).stream().filter(l->l.category().equals(key)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
-                s.ask("BUDGET",last,today.withDayOfMonth(1).toEpochDay(),n,category,now);
+                s.ask(BudgetCodes.BUDGET,last,today.withDayOfMonth(1).toEpochDay(),n,category,now);
                 return BudgetMessages.DAT_HAN_MUC_THANG_LA.formatted(category, MONTH.format(today), money(n));
             }
             String query=BudgetPatterns.CON_BAO_NHIEU_BN.matcher(rest).replaceFirst("").strip();

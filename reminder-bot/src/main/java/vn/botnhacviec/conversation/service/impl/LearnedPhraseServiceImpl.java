@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.aihelp.service.HardPhraseService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.constants.ChoicePromptMessages;
+import vn.botnhacviec.conversation.constants.ConversationCodes;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.constants.LearnedPhraseIntents;
 import vn.botnhacviec.conversation.constants.RecentKind;
@@ -15,6 +16,7 @@ import vn.botnhacviec.conversation.service.ContextTalkService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.LearnedPhraseService;
 import vn.botnhacviec.conversation.utils.ChatIntent;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureActed;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
@@ -121,7 +123,7 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
         if (answer.command() != null) return FeatureResult.of(FeatureResult.GUESS_RUN).run(answer.command());
         if (answer.say() != null) return FeatureResult.ask(answer.say());
         var options = answer.options().stream().map(o -> new ChoiceOption(o.label(), o.command())).toArray(ChoiceOption[]::new);
-        var result = FeatureResult.of("GUESS_ASK").with("options", answer.options().stream().map(GuessAnswer.Option::intent).collect(Collectors.joining(","))).say(choices.ask(account, answer.ask(), null, options));
+        var result = FeatureResult.of(ConversationCodes.GUESS_ASK).with(ResultFields.OPTIONS, answer.options().stream().map(GuessAnswer.Option::intent).collect(Collectors.joining(","))).say(choices.ask(account, answer.ask(), null, options));
         events.publishEvent(new FeatureActed(account, result));
         return result;
     }

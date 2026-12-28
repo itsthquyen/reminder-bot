@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.utils;
 
 import vn.botnhacviec.conversation.constants.ChatIntentPatterns;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -8,8 +9,6 @@ import vn.botnhacviec.language.utils.TextNormalizer;
 /** Phân loại chat riêng. Chỉ lưu tự động nếu có dấu hiệu khai báo cụ thể. */
 public enum ChatIntent {
     SAVE, ASK, NOTES, SCHEDULE, TRY_TIME, REMIND, IGNORE;
-
-
 
     /** "X là Y" chỉ là điều cần lưu khi đúng chữ "là", không phải "lá", "la", và không phải câu hỏi hay câu chỉ trỏ. */
     private static boolean states(String text, String f) {
@@ -28,7 +27,7 @@ public enum ChatIntent {
         if (ChatIntentPatterns.XEM_LIET_KE_DS.matcher(f).matches()) return NOTES;
         if (NoteLanguage.recall(text)) return ASK;
         if (ChatIntentPatterns.XEM_DS_DANH_SACH.matcher(f).matches()) return SCHEDULE;
-        if (f.startsWith("nhac lai ") && (ChatIntentPatterns.FIELD_START.matcher(f.substring("nhac lai ".length())).find() || f.startsWith("nhac lai cho "))
+        if (f.startsWith(ConversationWords.NHAC_LAI_) && (ChatIntentPatterns.FIELD_START.matcher(f.substring("nhac lai ".length())).find() || f.startsWith(ConversationWords.NHAC_LAI_CHO_))
                 && !ChatIntentPatterns.MAI_HOM_NAY_NGAY.matcher(f).matches()) return ASK;
         if (ChatIntentPatterns.DUNG_KHOI_KHONG_KO_2.matcher(f).matches()) return IGNORE;
         if (ChatIntentPatterns.REQUEST.matcher(text).find()

@@ -2,6 +2,7 @@ package vn.botnhacviec.aihelp.service.impl;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.aihelp.constants.AiHelpCodes;
 import vn.botnhacviec.aihelp.constants.AiHelpConstants;
 import vn.botnhacviec.aihelp.constants.AiHelpMessages;
 import vn.botnhacviec.aihelp.domain.AiRequest;
@@ -13,6 +14,7 @@ import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
@@ -59,7 +61,7 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
 
     private FeatureResult propose(FeatureMessage message, Suggestion guess) {
         contexts.open(message.accountId(), kind(), AiHelpConstants.CONFIRM_STEP, guess.command());
-        var result = FeatureResult.of("AI_SUGGEST").with("command", guess.action());
+        var result = FeatureResult.of(AiHelpCodes.AI_SUGGEST).with(ResultFields.COMMAND, guess.action());
         for (var field : guess.fields().entrySet()) result = result.with(field.getKey(), field.getValue());
         return result.say(AiHelpMessages.GUESS.formatted(guess.command()), List.of(List.of(new Button(AiHelpMessages.YES, BUTTON + YES), new Button(AiHelpMessages.NO, BUTTON + NO))));
     }
@@ -77,7 +79,7 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
 
     private FeatureResult decide(FeatureMessage message, FeatureContext context, boolean yes) {
         contexts.close(message.accountId());
-        return yes ? FeatureResult.command(context.value()) : FeatureResult.of("NONE").say(AiHelpMessages.DROPPED);
+        return yes ? FeatureResult.command(context.value()) : FeatureResult.of(AiHelpCodes.NONE).say(AiHelpMessages.DROPPED);
     }
 
     @Override
@@ -87,9 +89,9 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
         if (OFF.matcher(said).matches()) return Optional.of(off(message));
         if (WHY.matcher(said).matches()) {
             open(message, AiHelpConstants.TALK_STEP);
-            return Optional.of(FeatureResult.of("AI_HELP").with("topic", "why").say(AiHelpMessages.HELP_WHY));
+            return Optional.of(FeatureResult.of(AiHelpCodes.AI_HELP).with(ResultFields.TOPIC, "why").say(AiHelpMessages.HELP_WHY));
         }
-        if (FORGET.matcher(said).matches()) return Optional.of(FeatureResult.of("CONTEXT_FORGET").run(AiHelpMessages.FORGET));
+        if (FORGET.matcher(said).matches()) return Optional.of(FeatureResult.of(AiHelpCodes.CONTEXT_FORGET).run(AiHelpMessages.FORGET));
         if (SECRET.matcher(said).matches()) return Optional.empty();
         return rules.guess(message).map(g -> propose(message, g));
     }
@@ -113,13 +115,13 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
     private FeatureResult on(FeatureMessage message) {
         help.change(message.userId(), s -> s.setEnabled(true));
         open(message, AiHelpConstants.TALK_STEP);
-        return FeatureResult.of("AI_ON").say(help.available() ? AiHelpMessages.ON : AiHelpMessages.NOT_AVAILABLE);
+        return FeatureResult.of(AiHelpCodes.AI_ON).say(help.available() ? AiHelpMessages.ON : AiHelpMessages.NOT_AVAILABLE);
     }
 
     private FeatureResult off(FeatureMessage message) {
         help.change(message.userId(), s -> s.setEnabled(false));
         open(message, AiHelpConstants.TALK_STEP);
-        return FeatureResult.of("AI_OFF").say(AiHelpMessages.OFF);
+        return FeatureResult.of(AiHelpCodes.AI_OFF).say(AiHelpMessages.OFF);
     }
 
     private Optional<FeatureResult> settings(FeatureMessage message) {
@@ -129,11 +131,11 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
         if (limit.matches()) {
             int count = Math.clamp(Integer.parseInt(limit.group(1)), 0, AiHelpConstants.MAX_DAILY_LIMIT);
             help.change(message.userId(), s -> s.setDailyLimit(count));
-            return Optional.of(FeatureResult.of("AI_SET").with("daily_limit", limit.group(1)).say(AiHelpMessages.LIMIT.formatted(count)));
+            return Optional.of(FeatureResult.of(AiHelpCodes.AI_SET).with(ResultFields.DAILY_LIMIT, limit.group(1)).say(AiHelpMessages.LIMIT.formatted(count)));
         }
         if (NOT_MONEY.matcher(said).matches()) {
             help.change(message.userId(), s -> s.setExcludeMoney(true));
-            return Optional.of(FeatureResult.of("AI_SET").with("exclude", "money").say(AiHelpMessages.NOT_MONEY));
+            return Optional.of(FeatureResult.of(AiHelpCodes.AI_SET).with(ResultFields.EXCLUDE, "money").say(AiHelpMessages.NOT_MONEY));
         }
         if (AUTO.matcher(said).matches()) return Optional.of(FeatureResult.ask(AiHelpMessages.ALWAYS_ASKS));
         if (!CLEAR.matcher(said).matches()) return Optional.empty();
@@ -143,24 +145,24 @@ public class AiHelpHandlerImpl implements FeatureHandler, HardPhraseService {
 
     private FeatureResult clear(FeatureMessage message, boolean yes) {
         open(message, AiHelpConstants.TALK_STEP);
-        if (!yes) return FeatureResult.of("NONE").say(AiHelpMessages.KEPT);
+        if (!yes) return FeatureResult.of(AiHelpCodes.NONE).say(AiHelpMessages.KEPT);
         help.clearHistory(message.userId());
-        return FeatureResult.of("AI_HISTORY_CLEAR").say(AiHelpMessages.CLEARED);
+        return FeatureResult.of(AiHelpCodes.AI_HISTORY_CLEAR).say(AiHelpMessages.CLEARED);
     }
 
     private Optional<FeatureResult> ask(FeatureMessage message) {
         String said = message.folded();
-        var info = FeatureResult.of("AI_HELP");
-        if (PRIVACY.matcher(said).matches()) return Optional.of(info.with("topic", "privacy").say(AiHelpMessages.HELP_PRIVACY));
-        if (MASKING.matcher(said).matches()) return Optional.of(info.with("topic", "masking").say(AiHelpMessages.HELP_MASKING));
-        if (PRICE.matcher(said).matches()) return Optional.of(info.with("topic", "price").say(AiHelpMessages.HELP_PRICE));
+        var info = FeatureResult.of(AiHelpCodes.AI_HELP);
+        if (PRIVACY.matcher(said).matches()) return Optional.of(info.with(ResultFields.TOPIC, "privacy").say(AiHelpMessages.HELP_PRIVACY));
+        if (MASKING.matcher(said).matches()) return Optional.of(info.with(ResultFields.TOPIC, "masking").say(AiHelpMessages.HELP_MASKING));
+        if (PRICE.matcher(said).matches()) return Optional.of(info.with(ResultFields.TOPIC, "price").say(AiHelpMessages.HELP_PRICE));
         if (STATUS.matcher(said).matches()) {
             var setting = help.setting(message.userId());
             boolean on = setting.isEnabled() && help.available();
-            return Optional.of(FeatureResult.of("AI_STATUS").say(AiHelpMessages.STATUS.formatted(on ? AiHelpMessages.STATUS_ON : AiHelpMessages.STATUS_OFF, help.usedToday(message.userId(), message.today()), setting.getDailyLimit())));
+            return Optional.of(FeatureResult.of(AiHelpCodes.AI_STATUS).say(AiHelpMessages.STATUS.formatted(on ? AiHelpMessages.STATUS_ON : AiHelpMessages.STATUS_OFF, help.usedToday(message.userId(), message.today()), setting.getDailyLimit())));
         }
         if (!HISTORY.matcher(said).matches()) return Optional.empty();
         var sent = help.history(message.userId());
-        return Optional.of(FeatureResult.of("AI_HISTORY").say(sent.isEmpty() ? AiHelpMessages.HISTORY_NONE : AiHelpMessages.HISTORY.formatted(sent.stream().limit(AiHelpConstants.HISTORY_SHOWN).map(AiRequest::getMasked).map(AiHelpMessages.HISTORY_LINE::formatted).collect(Collectors.joining()))));
+        return Optional.of(FeatureResult.of(AiHelpCodes.AI_HISTORY).say(sent.isEmpty() ? AiHelpMessages.HISTORY_NONE : AiHelpMessages.HISTORY.formatted(sent.stream().limit(AiHelpConstants.HISTORY_SHOWN).map(AiRequest::getMasked).map(AiHelpMessages.HISTORY_LINE::formatted).collect(Collectors.joining()))));
     }
 }

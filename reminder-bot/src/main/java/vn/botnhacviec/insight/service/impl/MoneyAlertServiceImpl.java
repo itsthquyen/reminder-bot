@@ -8,6 +8,7 @@ import vn.botnhacviec.budget.repository.BudgetExclusionRepository;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.feature.constants.FeatureKind;
@@ -116,7 +117,7 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
     @Override
     public int sendUnusual() {
         Instant now = time.now();
-        if (now.isBefore(unusualCheckedAt.plusSeconds(InsightConstants.UNUSUAL_CHECK_MINUTES * 60L)) && !now.isBefore(unusualCheckedAt)) return 0;
+        if (now.isBefore(unusualCheckedAt.plusSeconds(InsightConstants.UNUSUAL_CHECK_MINUTES * TimeUnits.SECONDS_PER_MINUTE)) && !now.isBefore(unusualCheckedAt)) return 0;
         unusualCheckedAt = now;
         int sent = 0;
         for (var setting : settings.findByUnusualTrueAndUnusualNowTrue()) {

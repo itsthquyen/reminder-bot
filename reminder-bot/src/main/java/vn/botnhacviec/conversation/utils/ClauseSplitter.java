@@ -2,6 +2,8 @@ package vn.botnhacviec.conversation.utils;
 
 import vn.botnhacviec.conversation.constants.ClauseSplitterMessages;
 import vn.botnhacviec.conversation.constants.ClauseSplitterPatterns;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -21,12 +23,12 @@ public final class ClauseSplitter {
 
     public static List<String> split(String raw, LocalDateTime now, VietnameseTimeParser parser) {
         String text = TextNormalizer.nfc(raw).strip();
-        if (text.length() > 200 || ClauseSplitterPatterns.BANK_NOTICE.matcher(ChatLanguage.fold(text)).matches() || text.contains("\n") || text.startsWith("/") || ClauseSplitterPatterns.HOC_DAY_BOT_BAN.matcher(ChatLanguage.fold(text)).matches()) return List.of(text);
+        if (text.length() > ConversationLimits.MAX_SPLIT_TEXT || ClauseSplitterPatterns.BANK_NOTICE.matcher(ChatLanguage.fold(text)).matches() || text.contains("\n") || text.startsWith("/") || ClauseSplitterPatterns.HOC_DAY_BOT_BAN.matcher(ChatLanguage.fold(text)).matches()) return List.of(text);
         var cut = ClauseSplitterPatterns.CUT.matcher(text);
         while (cut.find()) {
             String a = text.substring(0, cut.start()).strip(), b = text.substring(cut.end()).strip();
             if (a.length() < 3 || b.length() < 3) continue;
-            boolean then = ChatLanguage.fold(text.substring(cut.start(), cut.end())).strip().equals("thi");
+            boolean then = ChatLanguage.fold(text.substring(cut.start(), cut.end())).strip().equals(ConversationWords.THI);
             var parts = then && !ClauseSplitterPatterns.REMIND.matcher(a).matches() ? Optional.<List<String>>empty() : pair(a, b, now, parser);
             if (parts.isPresent()) return parts.get();
         }

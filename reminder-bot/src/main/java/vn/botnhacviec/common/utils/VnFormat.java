@@ -1,6 +1,7 @@
 package vn.botnhacviec.common.utils;
 
 import vn.botnhacviec.common.constants.DateFormats;
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.common.constants.VnFormatMessages;
 
 import java.time.DayOfWeek;
@@ -53,11 +54,11 @@ public final class VnFormat {
 
     /** "1 ngày", "2 giờ", "30 phút", "1 giờ 30 phút". */
     public static String duration(long minutes) {
-        if (minutes % (24 * 60) == 0) {
-            return VnFormatMessages.NGAY.formatted(minutes / (24 * 60));
+        if (minutes % TimeUnits.MINUTES_PER_DAY == 0) {
+            return VnFormatMessages.NGAY.formatted(minutes / TimeUnits.MINUTES_PER_DAY);
         }
-        long h = minutes / 60;
-        long m = minutes % 60;
+        long h = minutes / TimeUnits.MINUTES_PER_HOUR;
+        long m = minutes % TimeUnits.MINUTES_PER_HOUR;
         if (h == 0) {
             return VnFormatMessages.PHUT.formatted(m);
         }

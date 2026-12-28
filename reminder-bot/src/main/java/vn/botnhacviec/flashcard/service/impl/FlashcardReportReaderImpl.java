@@ -1,8 +1,10 @@
 package vn.botnhacviec.flashcard.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.flashcard.constants.FlashcardCodes;
 import vn.botnhacviec.flashcard.constants.FlashcardConstants;
 import vn.botnhacviec.flashcard.constants.FlashcardMessages;
 import vn.botnhacviec.flashcard.constants.ReviewGrade;
@@ -38,11 +40,11 @@ public class FlashcardReportReaderImpl implements FlashcardReportReader {
     @Override
     public Optional<FeatureResult> answer(FeatureMessage message) {
         String said = message.folded();
-        var report = FeatureResult.of("REVIEW_REPORT");
-        if (WEEK.matcher(said).matches()) return Optional.of(report.with("range", "week").say(week(message)));
-        if (WEAK.matcher(said).matches()) return Optional.of(report.with("field", "weak").say(weak(message)));
-        if (STREAK.matcher(said).matches()) return Optional.of(report.with("field", "streak").say(streak(message)));
-        return FINISH.matcher(said).matches() ? Optional.of(report.with("field", "finish_date").say(finish(message))) : Optional.empty();
+        var report = FeatureResult.of(FlashcardCodes.REVIEW_REPORT);
+        if (WEEK.matcher(said).matches()) return Optional.of(report.with(ResultFields.RANGE, "week").say(week(message)));
+        if (WEAK.matcher(said).matches()) return Optional.of(report.with(ResultFields.FIELD, "weak").say(weak(message)));
+        if (STREAK.matcher(said).matches()) return Optional.of(report.with(ResultFields.FIELD, "streak").say(streak(message)));
+        return FINISH.matcher(said).matches() ? Optional.of(report.with(ResultFields.FIELD, "finish_date").say(finish(message))) : Optional.empty();
     }
 
     private String week(FeatureMessage message) {

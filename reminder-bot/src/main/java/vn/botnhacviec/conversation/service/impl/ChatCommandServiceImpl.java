@@ -7,6 +7,7 @@ import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.constants.ChatCommandMessages;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.BriefingSettingService;
@@ -75,46 +76,46 @@ public class ChatCommandServiceImpl implements ChatCommandService {
         AppUser user = ctx.user();
 
         switch (cmd) {
-            case "start" -> {
+            case ConversationWords.START -> {
                 reply.send(ReplyBuilder.start(user.getDisplayName()));
                 reply.send(ReplyBuilder.tryOut());
             }
-            case "help", "huongdan", "trogiup" -> reply.send(ReplyBuilder.help());
-            case "menu" -> reply.send(ReplyBuilder.menu());
-            case "id" -> reply.send(ReplyBuilder.text(ChatCommandMessages.MA_CUA_BAN_LA.formatted(msg.channel(), msg.externalUserId())));
-            case "privacy" -> reply.send(ReplyBuilder.text(ChatCommandMessages.QUYEN_RIENG_TU_XUAT_VA.formatted(webAuth.dashboardUrl())));
-            case "pin" -> reply.send(ReplyBuilder.text(ChatCommandMessages.KHONG_GUI_PIN_VAO_CHAT));
-            case "khoa" -> {
+            case ConversationWords.HELP, ConversationWords.HUONGDAN, ConversationWords.TROGIUP -> reply.send(ReplyBuilder.help());
+            case ConversationWords.MENU -> reply.send(ReplyBuilder.menu());
+            case ConversationWords.ID -> reply.send(ReplyBuilder.text(ChatCommandMessages.MA_CUA_BAN_LA.formatted(msg.channel(), msg.externalUserId())));
+            case ConversationWords.PRIVACY -> reply.send(ReplyBuilder.text(ChatCommandMessages.QUYEN_RIENG_TU_XUAT_VA.formatted(webAuth.dashboardUrl())));
+            case ConversationWords.PIN -> reply.send(ReplyBuilder.text(ChatCommandMessages.KHONG_GUI_PIN_VAO_CHAT));
+            case ConversationWords.KHOA -> {
                 assistant.clearMemory(user.getId());
                 guard.lock(user.getId());
                 reply.send(ReplyBuilder.text(guard.protectedByPin(user.getId()) ? ChatCommandMessages.DA_KHOA_CAC_PHIEN_VA : ChatCommandMessages.BAN_CHUA_CO_PIN_XEM));
             }
-            case "list", "ds", "danhsach" -> reminderCommandService.listReminders(user, out, 0);
-            case "xoa", "del", "delete" -> reminderCommandService.delete(ctx, arg, reply);
-            case "sua", "edit" -> reminderCommandService.edit(user, arg, reply);
-            case "caidat", "settings" -> reply.send(ReplyBuilder.settings(user, ctx.personal(), time.now()));
-            case "tomtat" -> briefingSettingService.digest(user, arg, reply);
-            case "bantin" -> {
+            case ConversationWords.LIST, ConversationWords.DS, ConversationWords.DANHSACH -> reminderCommandService.listReminders(user, out, 0);
+            case ConversationWords.XOA, ConversationWords.DEL, ConversationWords.DELETE -> reminderCommandService.delete(ctx, arg, reply);
+            case ConversationWords.SUA, ConversationWords.EDIT -> reminderCommandService.edit(user, arg, reply);
+            case ConversationWords.CAIDAT, ConversationWords.SETTINGS -> reply.send(ReplyBuilder.settings(user, ctx.personal(), time.now()));
+            case ConversationWords.TOMTAT -> briefingSettingService.digest(user, arg, reply);
+            case ConversationWords.BANTIN -> {
                 briefingSettingService.briefing(user, arg, reply);
                 ChatInputParser.clock(arg.strip().split("\\s+")[0]).ifPresent(t -> conversationMemoryService.topic(ctx.account().getId(), TopicKind.BRIEFING, t.toString()));
             }
-            case "yenlang" -> briefingSettingService.quiet(user, arg, reply);
-            case "cuatoi", "viec" -> reply.send(TeamReplyBuilder.myTasks(team.openTasksOf(user.getId()), user.zone(),
+            case ConversationWords.YENLANG -> briefingSettingService.quiet(user, arg, reply);
+            case ConversationWords.CUATOI, ConversationWords.VIEC -> reply.send(TeamReplyBuilder.myTasks(team.openTasksOf(user.getId()), user.zone(),
                     reminderCommandService.today(user), time.now()));
-            case "xong", "done" -> reminderCommandService.completeTask(ctx, arg, reply, msg);
-            case "lienket", "link" -> link(ctx, arg, reply);
-            case "dangnhap", "login", "web", "app", "dashboard" -> reply.send(OutgoingMessage.login(webAuth.createLoginLink(user.getId())));
-            case "ghi", "luu", "note" -> reply.send(assistant.saveText(user, arg, out));
-            case "ghichu", "notes" -> assistant.list(user, out, 0);
-            case "xoaghichu" -> reply.send(itemDeletionService.askNote(user, ctx.account().getId(), arg));
-            case "tim", "timkiem", "search" -> {
+            case ConversationWords.XONG, ConversationWords.DONE -> reminderCommandService.completeTask(ctx, arg, reply, msg);
+            case ConversationWords.LIENKET, ConversationWords.LINK -> link(ctx, arg, reply);
+            case ConversationWords.DANGNHAP, ConversationWords.LOGIN, ConversationWords.WEB, ConversationWords.APP, ConversationWords.DASHBOARD -> reply.send(OutgoingMessage.login(webAuth.createLoginLink(user.getId())));
+            case ConversationWords.GHI, ConversationWords.LUU, ConversationWords.NOTE -> reply.send(assistant.saveText(user, arg, out));
+            case ConversationWords.GHICHU, ConversationWords.NOTES -> assistant.list(user, out, 0);
+            case ConversationWords.XOAGHICHU -> reply.send(itemDeletionService.askNote(user, ctx.account().getId(), arg));
+            case ConversationWords.TIM, ConversationWords.TIMKIEM, ConversationWords.SEARCH -> {
                 if (arg.isBlank()) {
                     reply.send(ReplyBuilder.text(ChatCommandMessages.GO_TIM_TU_KHOA_VI));
                 } else if (!assistant.search(user, arg, out)) {
                     reply.send(ReplyBuilder.text(ChatCommandMessages.KHONG_TIM_THAY_GHI_CHU.formatted(arg)));
                 }
             }
-            case "hoi", "ask" -> {
+            case ConversationWords.HOI, ConversationWords.ASK -> {
                 if (arg.isBlank()) {
                     reply.send(ReplyBuilder.text(ChatCommandMessages.GO_HOI_CAU_VI_DU));
                 } else if (!assistant.answer(user, arg, out)) {

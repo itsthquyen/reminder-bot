@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.aihelp.constants.AiHelpCodes;
 import vn.botnhacviec.aihelp.constants.AiHelpConstants;
 import vn.botnhacviec.aihelp.constants.AiHelpMessages;
 import vn.botnhacviec.aihelp.dto.Suggestion;
@@ -50,7 +51,7 @@ public class AiGuesserImpl implements PhraseGuesser {
         var command = ask(masked);
         help.record(message.userId(), message.today(), masked.text(), command.isPresent());
         // AI không được tự nghĩ ra số tiền
-        return command.filter(c -> !MONEY_COMMAND.matcher(ChatLanguage.fold(c)).matches() || sameAmount(masked.text(), c)).map(c -> Suggestion.of("COMMAND", c));
+        return command.filter(c -> !MONEY_COMMAND.matcher(ChatLanguage.fold(c)).matches() || sameAmount(masked.text(), c)).map(c -> Suggestion.of(AiHelpCodes.COMMAND, c));
     }
 
     private Optional<String> ask(OutboundMasker.Masked masked) {

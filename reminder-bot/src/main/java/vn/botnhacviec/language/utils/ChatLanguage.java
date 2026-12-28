@@ -11,13 +11,10 @@ public final class ChatLanguage {
         return TextNormalizer.fold(TextNormalizer.lower(TextNormalizer.nfc(text))).strip();
     }
 
-
     public static String terms(String text) {
         return ChatLanguagePatterns.MST_MA_SO_THUE.matcher(ChatLanguagePatterns.MSSV_MA_SINH_VIEN.matcher(ChatLanguagePatterns.NTN_NHU_NAO.matcher(ChatLanguagePatterns.KO_KH_KHONG_HOK.matcher(ChatLanguagePatterns.BN_BNH_BNHIU_BAO.matcher(ChatLanguagePatterns.CAN_CUOC_CONG_DAN.matcher(ChatLanguagePatterns.EMAIL_MAIL.matcher(ChatLanguagePatterns.BIEN_SO_XE_BSX.matcher(ChatLanguagePatterns.SINH_NHAT_SNHAT_SN.matcher(ChatLanguagePatterns.DIA_CHI_DCHI_DC.matcher(ChatLanguagePatterns.TAI_KHOAN_TK.matcher(ChatLanguagePatterns.SO_TAI_KHOAN_TK.matcher(ChatLanguagePatterns.SO_DIEN_THOAI_SDT.matcher(ChatLanguagePatterns.WI_FI_WF.matcher(ChatLanguagePatterns.PASSWORD.matcher(fold(text)).replaceAll("pass")).replaceAll("wifi")).replaceAll("sdt")).replaceAll("stk")).replaceAll("taikhoan")).replaceAll("diachi")).replaceAll("sinhnhat")).replaceAll("bienso")).replaceAll("email")).replaceAll("cccd")).replaceAll("bao nhieu")).replaceAll("khong")).replaceAll("the nao")).replaceAll("mssv")).replaceAll("mst")
                 .replaceAll("\\s+", " ");
     }
-
-
 
     /** Che tên hàng trước khi dò từ khóa. Chỉ dùng để phân loại, không dùng làm nội dung lưu. */
     public static String maskProducts(String text) {

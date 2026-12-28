@@ -118,4 +118,9 @@ public final class EverydayPhrasePatterns {
 
     private EverydayPhrasePatterns() {
     }
+
+    /** Điều đã kể về một người hoặc con vật. {@code subject} đã được Pattern.quote. */
+    public static Pattern factAbout(String subject) {
+        return Pattern.compile(EverydayPhraseMessages.BI_DI_UNG_THICH_GHET.formatted(subject));
+    }
 }

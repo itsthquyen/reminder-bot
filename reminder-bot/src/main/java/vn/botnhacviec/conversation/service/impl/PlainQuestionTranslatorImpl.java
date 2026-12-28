@@ -2,6 +2,7 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.PlainQuestionMessages;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
@@ -21,6 +22,7 @@ import vn.botnhacviec.user.dto.UserContext;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 import static vn.botnhacviec.conversation.constants.PlainQuestionPatterns.*;
 
@@ -68,7 +70,7 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
             if (!alarm.equals(PhraseStep.NONE)) return alarm;
         }
         var rename = RENAME_LAST.matcher(said);
-        var latest = rename.matches() ? book.latest(context.user().getId(), 1) : java.util.List.<EntryView>of();
+        var latest = rename.matches() ? book.latest(context.user().getId(), 1) : List.<EntryView>of();
         if (!latest.isEmpty()) return PhraseStep.as(PlainQuestionMessages.RENAME_COMMAND.formatted(latest.getFirst().id(), message.original(rename, 1)));
         var clock = clocks.answer(message);
         if (clock.isPresent()) return PhraseStep.say(clock.get());
@@ -99,7 +101,7 @@ public class PlainQuestionTranslatorImpl implements PlainQuestionTranslator {
             if (parsed.ok()) return new PhraseStep(null, choices.propose(context, message.text(), parsed));
         }
         // “còn bn ngày nữa tới tết”: chỉ mở viết tắt cho câu hỏi ngắn, không động vào nội dung cần lưu nguyên văn
-        boolean shortQuestion = text.length() <= MAX_EXPANDED_LENGTH && !text.contains(":") && said.contains("bao nhieu") && !ChatLanguage.fold(text).contains("bao nhieu");
+        boolean shortQuestion = text.length() <= MAX_EXPANDED_LENGTH && !text.contains(":") && said.contains(ConversationWords.BAO_NHIEU) && !ChatLanguage.fold(text).contains(ConversationWords.BAO_NHIEU);
         return shortQuestion ? PhraseStep.as(message.text()) : PhraseStep.NONE;
     }
 

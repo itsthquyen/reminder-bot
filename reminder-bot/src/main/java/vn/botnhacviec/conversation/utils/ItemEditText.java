@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.utils;
 
 import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.ItemEditTextPatterns;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
@@ -9,17 +10,15 @@ import java.util.Optional;
 
 public final class ItemEditText {
 
-
-
     public static String replaceValue(String old, String value) {
         if (old == null) return value;
         String original = TextNormalizer.nfc(old);
         String before = ChatLanguage.fold(original);
         String after = ChatLanguage.fold(value);
-        if (after.startsWith("toan bo ")) return value.substring(8).strip();
+        if (after.startsWith(ConversationWords.TOAN_BO_)) return value.substring(8).strip();
         if (ChatIntent.detect(value) == ChatIntent.SAVE || ItemEditTextPatterns.LA.matcher(after).matches()) return value;
         var split = ItemEditTextPatterns.ASSIGN.matcher(before);
-        if (split.find() && !before.startsWith("http") && !ItemEditTextPatterns.REPLACE_VALUE_PATTERN.matcher(before.substring(0, split.start())).matches()) {
+        if (split.find() && !before.startsWith(ConversationWords.HTTP) && !ItemEditTextPatterns.REPLACE_VALUE_PATTERN.matcher(before.substring(0, split.start())).matches()) {
             return original.substring(0, split.end()) + value;
         }
         var place = ItemEditTextPatterns.DE_GUI_CAT_NAM.matcher(before);
@@ -36,18 +35,18 @@ public final class ItemEditText {
     }
 
     public static int position(String word, int size) {
-        if (word.startsWith("cuoi")) return size;
+        if (word.startsWith(ConversationWords.CUOI)) return size;
         return switch (ItemEditTextPatterns.THU_SO.matcher(word).replaceFirst("")) {
-            case "dau", "dau tien", "nhat" -> 1;
-            case "hai" -> 2;
-            case "ba" -> 3;
-            case "tu", "bon" -> 4;
-            case "nam" -> 5;
-            case "sau" -> 6;
-            case "bay" -> 7;
-            case "tam" -> 8;
-            case "chin" -> 9;
-            case "muoi" -> 10;
+            case ConversationWords.DAU, ConversationWords.DAU_TIEN, ConversationWords.NHAT -> 1;
+            case ConversationWords.HAI -> 2;
+            case ConversationWords.BA -> 3;
+            case ConversationWords.TU, ConversationWords.BON -> 4;
+            case ConversationWords.NAM -> 5;
+            case ConversationWords.SAU -> 6;
+            case ConversationWords.BAY -> 7;
+            case ConversationWords.TAM -> 8;
+            case ConversationWords.CHIN -> 9;
+            case ConversationWords.MUOI -> 10;
             default -> Integer.parseInt(word.substring(word.indexOf(' ') + 1));
         };
     }

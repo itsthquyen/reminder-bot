@@ -15,6 +15,7 @@ import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.weatheralert.constants.WeatherAlertConstants;
 import vn.botnhacviec.weatheralert.constants.WeatherAlertMessages;
+import vn.botnhacviec.weatheralert.constants.WeatherAlertWords;
 import vn.botnhacviec.weatheralert.domain.RainAlertSetting;
 import vn.botnhacviec.weatheralert.domain.RainAlertTime;
 import vn.botnhacviec.weatheralert.dto.SkyWindow;
@@ -22,6 +23,7 @@ import vn.botnhacviec.weatheralert.repository.RainAlertSettingRepository;
 import vn.botnhacviec.weatheralert.repository.RainAlertTimeRepository;
 import vn.botnhacviec.weatheralert.service.RainAlertService;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -118,7 +120,7 @@ public class RainAlertServiceImpl implements RainAlertService {
         Integer claimed = transactions.execute(tx -> times.claim(at.getId(), today));
         if (claimed == null || claimed == 0 || sky.rainChance() < WeatherAlertConstants.RAIN_PERCENT || setting.isHeavyOnly() && !sky.heavy()) return false;
         change(user.getId(), s -> s.setWarnedDay(today));
-        long minutes = java.time.Duration.between(now, leaving).toMinutes();
+        long minutes = Duration.between(now, leaving).toMinutes();
         return notifications.send(user.getId(), OutgoingMessage.of(WeatherAlertMessages.WARN.formatted(VnFormat.duration(Math.max(1, minutes)), going(at.getLabel()), place.name(),
                 sky.rainChance(), sky.heavy() ? WeatherAlertMessages.WARN_HEAVY : "", advice(setting.getVehicle()))), FeatureKind.RAIN_ALERT, WeatherAlertConstants.WARNED_STEP, "");
     }
@@ -134,6 +136,6 @@ public class RainAlertServiceImpl implements RainAlertService {
 
     private static String advice(String vehicle) {
         String v = vehicle == null ? "" : ChatLanguage.fold(vehicle);
-        return v.contains("bo") || v.contains("buyt") ? WeatherAlertMessages.WARN_WALK : v.contains("o to") || v.contains("hoi") || v.contains("taxi") ? "" : WeatherAlertMessages.WARN_BIKE;
+        return v.contains(WeatherAlertWords.BO) || v.contains(WeatherAlertWords.BUYT) ? WeatherAlertMessages.WARN_WALK : v.contains(WeatherAlertWords.O_TO) || v.contains(WeatherAlertWords.HOI) || v.contains(WeatherAlertWords.TAXI) ? "" : WeatherAlertMessages.WARN_BIKE;
     }
 }

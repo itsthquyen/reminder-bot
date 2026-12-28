@@ -7,6 +7,7 @@ import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.ChoicePromptMessages;
 import vn.botnhacviec.conversation.constants.ChoicePromptPatterns;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.ChoiceList;
 import vn.botnhacviec.conversation.dto.ChoiceOption;
@@ -27,8 +28,9 @@ import vn.botnhacviec.language.utils.TimeWords;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.time.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class ChoicePromptServiceImpl implements ChoicePromptService {
@@ -53,10 +55,10 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
 
     @Override
     public OutgoingMessage ask(long account, String question, String template, ChoiceOption... options) {
-        String token = Long.toString(java.util.concurrent.ThreadLocalRandom.current().nextLong(1L << 40), 36);
+        String token = Long.toString(ThreadLocalRandom.current().nextLong(1L << 40), 36);
         focus.put(account, FocusSlot.CHOICES, new ChoiceList(token, List.of(options), template), time.now().getEpochSecond() + TalkTimeouts.CHOICE_SECONDS);
         var rows = new ArrayList<List<OutgoingMessage.Button>>();
-        for (int i = 0; i < options.length; i++) rows.add(List.of(new OutgoingMessage.Button(options[i].label().length() > 40 ? options[i].label().substring(0, 39) + "…" : options[i].label(), "opt:" + token + ":" + i)));
+        for (int i = 0; i < options.length; i++) rows.add(List.of(new OutgoingMessage.Button(options[i].label().length() > ConversationLimits.MAX_BUTTON_LABEL ? options[i].label().substring(0, ConversationLimits.MAX_BUTTON_LABEL - 1) + "…" : options[i].label(), "opt:" + token + ":" + i)));
         return new OutgoingMessage(ChoicePromptMessages.BAM_CHON_HOAC_NHAN_SO.formatted(question, options.length), rows);
     }
 
@@ -74,7 +76,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
         long account = ctx.account().getId();
         conversationMemoryService.waitForTime(account, task);
         var now = time.nowIn(ctx.user().zone());
-        boolean late = now.getHour() >= 19;
+        boolean late = now.getHour() >= ConversationLimits.EVENING_HOUR;
         return ask(account, ChoicePromptMessages.BAN_MUON_MINH_NHAC_LUC.formatted(task), null,
                 new ChoiceOption(ChoicePromptMessages.ASK_TIME_TEXT_30_PHUT_NUA, ChoicePromptMessages.NHAC_TOI_30_PHUT_NUA.formatted(task)),
                 late ? new ChoiceOption(ChoicePromptMessages.SANG_MAI_08_00, ChoicePromptMessages.NHAC_TOI_SANG_MAI.formatted(task)) : new ChoiceOption(ChoicePromptMessages.TOI_NAY_20_00, ChoicePromptMessages.NHAC_TOI_HOM_NAY.formatted(task)),
@@ -84,10 +86,10 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
     @Override
     public OutgoingMessage unsure(long account, String text, boolean question, OutgoingMessage plain) {
         String s = text.strip();
-        if (s.length() < 3 || s.length() > 200 || s.startsWith("/") || ChatLanguage.sensitive(s) || !ChoicePromptPatterns.UNSURE_PATTERN_2.matcher(s).matches()) return plain;
+        if (s.length() < 3 || s.length() > ConversationLimits.MAX_UNSURE_TEXT || s.startsWith("/") || ChatLanguage.sensitive(s) || !ChoicePromptPatterns.UNSURE_PATTERN_2.matcher(s).matches()) return plain;
         if (question) return ask(account, ChoicePromptMessages.MINH_KHONG_THAY_BAN_LUU, null,
                 new ChoiceOption(ChoicePromptMessages.LICH_SAP_TOI, "/list"), new ChoiceOption(ChoicePromptMessages.CHI_TIEU_HOM_NAY, ChoicePromptMessages.TONG_CHI_HOM_NAY), new ChoiceOption(ChoicePromptMessages.GHI_CHU_DA_LUU, "/ghichu"));
-        return ask(account, ChoicePromptMessages.MINH_CHUA_THAY_THOI_GIAN.formatted((s.length() > 60 ? s.substring(0, 59) + "…" : s)), null,
+        return ask(account, ChoicePromptMessages.MINH_CHUA_THAY_THOI_GIAN.formatted((s.length() > ConversationLimits.MAX_QUOTE ? s.substring(0, ConversationLimits.MAX_QUOTE - 1) + "…" : s)), null,
                 new ChoiceOption(ChoicePromptMessages.NHAC_MINH_VIEC_NAY, ChoicePromptMessages.NHAC_TOI.formatted(s)), new ChoiceOption(ChoicePromptMessages.LUU_THANH_GHI_CHU, "ghi: " + s), new ChoiceOption(ChoicePromptMessages.TIM_TRONG_GHI_CHU, "/tim " + s));
     }
 
@@ -110,7 +112,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
             var recent = conversationMemoryService.recent(account);
             // Vừa ghi một khoản rồi nhắn số trơn: có thể là đang sửa khoản đó
             if (who.isEmpty() && RecentKind.EXPENSE.equals(recent.last()) && recent.entry() != null) {
-                var last = expenseEntryService.latest(uid, 20).stream().filter(e -> e.id() == recent.entry()).findFirst();
+                var last = expenseEntryService.latest(uid, ConversationLimits.RECENT_ENTRIES).stream().filter(e -> e.id() == recent.entry()).findFirst();
                 if (last.isPresent()) {
                     String fixed = EverydayText.money(spending.value(amount));
                     options.addFirst(new ChoiceOption(ChoicePromptMessages.SUA_THANH.formatted(last.get().label(), fixed), ChoicePromptMessages.SUA_KHOAN.formatted(last.get().id(), spending.value(amount))));
@@ -138,7 +140,7 @@ public class ChoicePromptServiceImpl implements ChoicePromptService {
         String plain = ChoicePromptMessages.MINH_CHUA_DAT_LICH_MUON;
         var now = time.nowIn(user.zone());
         String task = parsed.content() == null ? "" : parsed.content().strip();
-        if (!parsed.ok() || task.length() < 2 || task.length() > 100 || text.strip().endsWith("?") || TimeWords.leftover(task).isPresent()
+        if (!parsed.ok() || task.length() < 2 || task.length() > ConversationLimits.MAX_TASK || text.strip().endsWith("?") || TimeWords.leftover(task).isPresent()
                 || TimeWords.refusal(text, now.toLocalDate()).isPresent() || ExpenseCommandParser.moneyStatement(text) || ChatLanguage.sensitive(text)
                 || ChoicePromptPatterns.RIENG_THI_LA_BAY.matcher(ChatLanguage.fold(task)).matches()
                 || ChoicePromptPatterns.HOM_QUA_KIA_DA.matcher(TextNormalizer.lower(text)).matches())

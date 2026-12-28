@@ -94,7 +94,6 @@ public final class TimeWords {
         return TimeWordsPatterns.NORMALIZE_PATTERN_2.matcher(s).replaceAll(" ").strip();
     }
 
-
     private record Lunar(int start, int end, int day, int month, Optional<LocalDate> date) {
         String name() {
             return TimeWordsMessages.AM_LICH.formatted((day == 15 ? TimeWordsMessages.RAM : (day <= 10 ? TimeWordsMessages.MUNG : TimeWordsMessages.NGAY) + day)
@@ -171,7 +170,6 @@ public final class TimeWords {
         return Optional.of(new LunarRepeat(found.day(), found.month(), (s.substring(0, found.start()) + date.format(DAY) + s.substring(found.end())).strip()));
     }
 
-
     private static boolean twoLunarDays(String s) {
         return TimeWordsPatterns.MUNG_MONG_1_MOT.matcher(s).matches();
     }
@@ -202,7 +200,6 @@ public final class TimeWords {
             return TimeWordsMessages.MOI_NGAY.formatted(slots, (m.group(2) == null ? "" : m.group(2)));
         });
     }
-
 
     public static int weeks(MatchResult m) {
         if (m.group(1) == null) return 2;
@@ -239,7 +236,6 @@ public final class TimeWords {
             return Optional.of(TimeWordsMessages.BAN_MUON_MINH_NHAC_VAO);
         return Optional.empty();
     }
-
 
     /** Phần chỉ thời gian còn sót trong nội dung sau khi đọc: dấu hiệu bot đã hiểu thiếu. */
     public static Optional<String> leftover(String content) {

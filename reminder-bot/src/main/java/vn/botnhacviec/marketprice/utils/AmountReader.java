@@ -1,5 +1,8 @@
 package vn.botnhacviec.marketprice.utils;
 
+import vn.botnhacviec.marketprice.constants.PricePatterns;
+import vn.botnhacviec.marketprice.constants.PriceWords;
+
 import java.math.BigDecimal;
 import java.util.Optional;
 
@@ -12,13 +15,13 @@ public final class AmountReader {
     public static Optional<BigDecimal> read(String folded) {
         String said = folded.strip();
         BigDecimal word = switch (said) {
-            case "mot" -> BigDecimal.ONE;
-            case "hai" -> BigDecimal.TWO;
-            case "ba" -> new BigDecimal(3);
-            case "nam" -> new BigDecimal(5);
-            case "nua" -> new BigDecimal("0.5");
-            case "muoi" -> BigDecimal.TEN;
-            case "mot tram" -> new BigDecimal(100);
+            case PriceWords.MOT -> BigDecimal.ONE;
+            case PriceWords.HAI -> BigDecimal.TWO;
+            case PriceWords.BA -> new BigDecimal(3);
+            case PriceWords.NAM -> new BigDecimal(5);
+            case PriceWords.NUA -> new BigDecimal("0.5");
+            case PriceWords.MUOI -> BigDecimal.TEN;
+            case PriceWords.MOT_TRAM -> new BigDecimal(100);
             default -> null;
         };
         if (word != null) return Optional.of(word);
@@ -27,10 +30,10 @@ public final class AmountReader {
         if (split == 0) return Optional.empty();
         String digits = said.substring(0, split).replaceAll("[.,]$", "");
         // 1.000 là một nghìn; 1,5 hoặc 99.95 là số lẻ
-        BigDecimal n = new BigDecimal(digits.matches("\\d{1,3}(?:[.,]\\d{3})+") ? digits.replaceAll("[.,]", "") : digits.replace(',', '.'));
+        BigDecimal n = new BigDecimal(PricePatterns.GROUPED_NUMBER.matcher(digits).matches() ? digits.replaceAll("[.,]", "") : digits.replace(',', '.'));
         return Optional.of(n.multiply(switch (said.substring(split).strip()) {
             case "nghin", "ngan", "k" -> new BigDecimal(1000);
-            case "trieu", "tr" -> new BigDecimal(1_000_000);
+            case PriceWords.TRIEU, PriceWords.TR -> new BigDecimal(1_000_000);
             default -> BigDecimal.ONE;
         }));
     }

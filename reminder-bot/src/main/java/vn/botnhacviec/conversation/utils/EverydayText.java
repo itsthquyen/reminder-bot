@@ -1,6 +1,8 @@
 package vn.botnhacviec.conversation.utils;
 
 import vn.botnhacviec.common.constants.DateFormats;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.EverydayTextMessages;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.expense.dto.EntryView;
@@ -11,13 +13,18 @@ import vn.botnhacviec.language.utils.TimeWords;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.user.domain.AppUser;
 
-import java.time.*;
+import java.time.DateTimeException;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public final class EverydayText {
-
-
 
     public static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern(DateFormats.DAY);
 
@@ -46,12 +53,10 @@ public final class EverydayText {
         return EverydayTextPatterns.NOT_MINE.matcher(low).matches() || EverydayTextPatterns.NAMED_OTHER.matcher(text).matches() || EverydayTextPatterns.MEASURE.matcher(low).matches() || EverydayTextPatterns.DIALECT_QUESTION.matcher(low).matches();
     }
 
-
-
     /** Câu nói chỉ để hỏi, không có từ nào có thể làm đổi dữ liệu. Chỉ những câu này được trả lời thẳng từ giọng nói. */
     public static boolean readOnly(String text) {
         String low = TextNormalizer.lower(TextNormalizer.nfc(text)).strip();
-        return low.length() <= 120 && !low.contains("\n") && !low.startsWith("/") && !ChatLanguage.sensitive(text)
+        return low.length() <= ConversationLimits.MAX_EVERYDAY_TEXT && !low.contains("\n") && !low.startsWith("/") && !ChatLanguage.sensitive(text)
                 && EverydayTextPatterns.ASKING.matcher(low).matches() && !EverydayTextPatterns.CHANGING.matcher(low).matches() && !MoneyMention.has(ChatLanguage.fold(MoneyWords.expand(low)));
     }
 
@@ -107,8 +112,8 @@ public final class EverydayText {
 
     /** Ngày đã qua trong năm nay, null nếu sai hoặc ở tương lai. */
     public static LocalDate pastDay(String word, LocalDate today) {
-        if (word.equals("hom qua") || word.equals("bua qua")) return today.minusDays(1);
-        if (word.equals("hom kia")) return today.minusDays(2);
+        if (word.equals(ConversationWords.HOM_QUA) || word.equals(ConversationWords.BUA_QUA)) return today.minusDays(1);
+        if (word.equals(ConversationWords.HOM_KIA)) return today.minusDays(2);
         try {
             String[] p = word.split("/");
             var day = LocalDate.of(today.getYear(), Integer.parseInt(p[1]), Integer.parseInt(p[0]));
@@ -128,24 +133,12 @@ public final class EverydayText {
         return exact.size() == 1 ? exact.getFirst() : null;
     }
 
-
-
-
-
-
     public static String money(long n) { return String.format(Locale.GERMANY, EverydayTextMessages.MONEY_TEXT, n); }
-
-
-
-
-
-
 
     public static String noun(String part) {
         return part == null ? "" : EverydayTextPatterns.CAI_LICH_NHAC_BAO.matcher(part).replaceAll(" ")
                 .replaceAll("\\s+", " ").strip();
     }
-
 
     private EverydayText() {
     }

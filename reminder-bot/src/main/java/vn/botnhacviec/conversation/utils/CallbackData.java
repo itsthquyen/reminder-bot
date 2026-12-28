@@ -1,5 +1,6 @@
 package vn.botnhacviec.conversation.utils;
 
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
 
 import java.util.Optional;
@@ -31,7 +32,7 @@ public final class CallbackData {
             case "d" -> Action.DONE;
             case "s10" -> Action.SNOOZE_10;
             case "s60" -> Action.SNOOZE_60;
-            case "tm" -> Action.TOMORROW;
+            case ConversationWords.TM -> Action.TOMORROW;
             case "c" -> Action.CANCEL;
             default -> null;
         };

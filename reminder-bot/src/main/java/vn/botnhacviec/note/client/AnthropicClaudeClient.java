@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.note.constants.AnthropicClaudeClientMessages;
 import vn.botnhacviec.note.constants.AnthropicClaudeClientPatterns;
+import vn.botnhacviec.note.constants.NoteLimits;
 
 import java.util.ArrayList;
 import java.util.Base64;
@@ -37,7 +38,6 @@ import java.util.stream.Collectors;
 public class AnthropicClaudeClient implements ClaudeClient {
 
     private static final Logger log = LoggerFactory.getLogger(AnthropicClaudeClient.class);
-
 
     private final AnthropicClient client;
     private final AppProperties.Ai cfg;
@@ -98,7 +98,7 @@ public class AnthropicClaudeClient implements ClaudeClient {
     private MessageCreateParams.Builder base() {
         MessageCreateParams.Builder b = MessageCreateParams.builder()
                 .model(cfg.model())
-                .maxTokens(16000L)
+                .maxTokens(NoteLimits.MAX_AI_TOKENS)
                 .outputConfig(BetaOutputConfig.builder().effort(effort()).build());
         if (supportsServerFallbacks(cfg.model())) {
             b.fallbacksDefault().addBeta(AnthropicBeta.SERVER_SIDE_FALLBACK_2026_07_01);

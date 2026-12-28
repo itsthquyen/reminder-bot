@@ -10,6 +10,7 @@ import vn.botnhacviec.account.constants.AuthApiMessages;
 import vn.botnhacviec.account.dto.CredentialsDto;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.config.AuthInterceptor;
 
 import java.util.Map;
@@ -49,7 +50,7 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest req) {
         return auth.exchange(req.token())
                 .map(t -> ResponseEntity.ok(Map.of("token", t)))
-                .orElse(ResponseEntity.status(401).body(Map.of("error",
+                .orElse(ResponseEntity.status(HttpCodes.UNAUTHORIZED).body(Map.of("error",
                         AuthApiMessages.LINK_DANG_NHAP_KHONG_DUNG)));
     }
 
@@ -58,7 +59,7 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> telegram(@RequestBody TelegramRequest req) {
         return auth.telegram(req.initData())
                 .map(t -> ResponseEntity.ok(Map.of("token", t)))
-                .orElse(ResponseEntity.status(401).body(Map.of("error", AuthApiMessages.KHONG_XAC_THUC_DUOC_TU)));
+                .orElse(ResponseEntity.status(HttpCodes.UNAUTHORIZED).body(Map.of("error", AuthApiMessages.KHONG_XAC_THUC_DUOC_TU)));
     }
 
     @PostMapping("/logout")

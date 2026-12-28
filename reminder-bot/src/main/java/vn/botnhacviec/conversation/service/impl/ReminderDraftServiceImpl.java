@@ -4,6 +4,8 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.ReminderDraftMessages;
 import vn.botnhacviec.conversation.constants.ReminderDraftPatterns;
 import vn.botnhacviec.conversation.dto.ReminderDraft;
@@ -18,9 +20,12 @@ import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 
-import java.time.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ReminderDraftServiceImpl implements ReminderDraftService {
@@ -46,7 +51,7 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     }
 
     private String preview(AppUser u,long account,String content,LocalDateTime at,boolean automatic) {
-        if (content.isBlank() || content.length() > 500) return ReminderDraftMessages.NOI_DUNG_CAN_DAI_TU;
+        if (content.isBlank() || content.length() > ConversationLimits.MAX_REMINDER) return ReminderDraftMessages.NOI_DUNG_CAN_DAI_TU;
         var draft = new ReminderDraft(u.getId(),content,at,u.getTimezone(),automatic,UUID.randomUUID().toString());
         focus.put(account,FocusSlot.REMINDER_DRAFT,draft,time.now().getEpochSecond()+TalkTimeouts.CONFIRMATION_SECONDS);
         String title = at == null ? ReminderDraftMessages.GHI_CHU : ReminderDraftMessages.LICH.formatted(WHEN.format(at));
@@ -80,31 +85,31 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
         var m = ReminderDraftPatterns.AUTO.matcher(ReminderDraftPatterns.AUTO_PATTERN.matcher(ChatLanguage.fold(normalized)).replaceFirst(""));
         if (!m.matches()) return null;
         LocalDate today = time.nowIn(u.zone()).toLocalDate();
-        LocalDate date = today.plusDays(switch(m.group(1)) { case "hom nay" -> 0; case "ngay kia" -> 2; default -> 1; });
+        LocalDate date = today.plusDays(switch(m.group(1)) { case ConversationWords.HOM_NAY -> 0; case ConversationWords.NGAY_KIA -> 2; default -> 1; });
         if (m.group(2) != null && ReminderDraftPatterns.GIO_SANG_CHIEU_TOI.matcher(m.group(2)).matches())
             return ReminderDraftMessages.DE_DAT_DUNG_GIO_NHAN;
         var free = free(u,date,busy(u,date,null),date.atTime(8,0));
         if (free.isEmpty()) return ReminderDraftMessages.KHONG_CON_KHOANG_TRONG_30;
-        if (m.group(2) == null || text.contains("?") || m.group().startsWith("tim gio trong"))
-            return ReminderDraftMessages.GIO_TRONG_NGAY_NHAN_XEP.formatted(date.format(DateTimeFormatter.ofPattern("dd/MM")), String.join(", ",free.stream().limit(5).map(t -> VnFormat.time(t.toLocalTime())).toList()));
+        if (m.group(2) == null || text.contains("?") || m.group().startsWith(ConversationWords.TIM_GIO_TRONG))
+            return ReminderDraftMessages.GIO_TRONG_NGAY_NHAN_XEP.formatted(date.format(DateTimeFormatter.ofPattern("dd/MM")), String.join(", ",free.stream().limit(ConversationLimits.FREE_TIMES_FIRST).map(t -> VnFormat.time(t.toLocalTime())).toList()));
         return preview(u,account,normalized.substring(m.start(2),m.end(2)),free.getFirst(),true);
     }
 
     @Override
     public String freeTimes(AppUser u, LocalDate date, String part) {
-        int a = switch (part) { case "trua" -> 11; case "chieu" -> 13; case "toi" -> 18; default -> 8; };
-        int b = switch (part) { case "sang" -> 12; case "trua" -> 14; case "chieu" -> 18; default -> 21; };
+        int a = switch (part) { case ConversationWords.TRUA -> 11; case ConversationWords.CHIEU -> 13; case ConversationWords.TOI -> 18; default -> 8; };
+        int b = switch (part) { case ConversationWords.SANG -> 12; case ConversationWords.TRUA -> 14; case ConversationWords.CHIEU -> 18; default -> 21; };
         var free = free(u,date,busy(u,date,null),date.atTime(a,0)).stream().filter(t -> t.getHour() < b).toList();
         String day = VnFormat.dayName(date.getDayOfWeek()) + " " + date.format(DateTimeFormatter.ofPattern("dd/MM"))
-                + switch (part) { case "sang" -> ReminderDraftMessages.BUOI_SANG; case "trua" -> ReminderDraftMessages.BUOI_TRUA; case "chieu" -> ReminderDraftMessages.BUOI_CHIEU; case "toi" -> ReminderDraftMessages.BUOI_TOI; default -> ""; };
+                + switch (part) { case ConversationWords.SANG -> ReminderDraftMessages.BUOI_SANG; case ConversationWords.TRUA -> ReminderDraftMessages.BUOI_TRUA; case ConversationWords.CHIEU -> ReminderDraftMessages.BUOI_CHIEU; case ConversationWords.TOI -> ReminderDraftMessages.BUOI_TOI; default -> ""; };
         if (free.isEmpty()) return ReminderDraftMessages.BAN_KHONG_CON_KHOANG_TRONG.formatted(day);
-        return ReminderDraftMessages.GIO_TRONG_DAT_LICH_NHAC.formatted(day, String.join(", ",free.stream().limit(8).map(t -> VnFormat.time(t.toLocalTime())).toList()), date.format(DateTimeFormatter.ofPattern("d/M")), VnFormat.time(free.getFirst().toLocalTime()));
+        return ReminderDraftMessages.GIO_TRONG_DAT_LICH_NHAC.formatted(day, String.join(", ",free.stream().limit(ConversationLimits.FREE_TIMES_SHOWN).map(t -> VnFormat.time(t.toLocalTime())).toList()), date.format(DateTimeFormatter.ofPattern("d/M")), VnFormat.time(free.getFirst().toLocalTime()));
     }
 
     private List<LocalDateTime> busy(AppUser u,LocalDate date,Long ignoreId) {
         var times = new ArrayList<LocalDateTime>();
-        var from = date.atStartOfDay().minusMinutes(30);
-        var until = date.plusDays(1).atStartOfDay().plusMinutes(30);
+        var from = date.atStartOfDay().minusMinutes(ConversationLimits.SLOT_MINUTES);
+        var until = date.plusDays(1).atStartOfDay().plusMinutes(ConversationLimits.SLOT_MINUTES);
         for (var item : reminders.upcoming(u.getId())) {
             if (item.getId().equals(ignoreId)) continue;
             var event = LocalDateTime.ofInstant(item.getEventAt(),u.zone());
@@ -121,16 +126,16 @@ public class ReminderDraftServiceImpl implements ReminderDraftService {
     }
 
     private static boolean overlaps(List<LocalDateTime> busy, LocalDateTime at) {
-        return busy.stream().anyMatch(t -> t.isAfter(at.minusMinutes(30)) && t.isBefore(at.plusMinutes(30)));
+        return busy.stream().anyMatch(t -> t.isAfter(at.minusMinutes(ConversationLimits.SLOT_MINUTES)) && t.isBefore(at.plusMinutes(ConversationLimits.SLOT_MINUTES)));
     }
 
     private List<LocalDateTime> free(AppUser u, LocalDate date,List<LocalDateTime> busy,LocalDateTime from) {
         var result = new ArrayList<LocalDateTime>();
         var now = time.nowIn(u.zone());
-        for (var t = date.atTime(8,0); t.isBefore(date.atTime(21,0)); t = t.plusMinutes(30)) {
+        for (var t = date.atTime(8,0); t.isBefore(date.atTime(21,0)); t = t.plusMinutes(ConversationLimits.SLOT_MINUTES)) {
             if (t.isBefore(from) || !t.isAfter(now) || overlaps(busy,t)) continue;
             boolean quiet = false;
-            for (int i=0; i<30; i++) if (u.isQuiet(t.plusMinutes(i).toLocalTime())) { quiet=true; break; }
+            for (int i=0; i<ConversationLimits.SLOT_MINUTES; i++) if (u.isQuiet(t.plusMinutes(i).toLocalTime())) { quiet=true; break; }
             if (!quiet) result.add(t);
         }
         return result;

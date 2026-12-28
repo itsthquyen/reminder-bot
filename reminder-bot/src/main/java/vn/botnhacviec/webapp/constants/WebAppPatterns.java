@@ -65,4 +65,7 @@ public final class WebAppPatterns {
 
     private WebAppPatterns() {
     }
+
+    public static final Pattern APPLE_PHONE = Pattern.compile("iphone|ipad");
+    public static final Pattern COMPUTER = Pattern.compile("may tinh|laptop|mac");
 }

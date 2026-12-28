@@ -6,6 +6,7 @@ import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.ItemDeletionMessages;
 import vn.botnhacviec.conversation.constants.ItemDeletionPatterns;
 import vn.botnhacviec.conversation.constants.ItemEditTextPatterns;
@@ -124,11 +125,11 @@ public class ItemDeletionServiceImpl implements ItemDeletionService {
             versions.put(r.getId(), r.getUpdatedAt());
             String title = r.getContent().replaceAll("\\s+", " ");
             if (ChatLanguage.password(title)) title = ItemDeletionMessages.DA_AN_NOI_DUNG;
-            if (title.length() > 64) title = title.substring(0, 64) + "…";
+            if (title.length() > ConversationLimits.MAX_TITLE_SHOWN) title = title.substring(0, ConversationLimits.MAX_TITLE_SHOWN) + "…";
             question.append("\n").append(n).append(". ").append(title).append(" · ")
                     .append(VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), time.nowIn(user.zone()).toLocalDate()));
             if (r.isRecurring()) question.append(ItemDeletionMessages.HUY_CA_LICH_LAP);
-            if (question.length() > 3600) return OutgoingMessage.of(ItemDeletionMessages.DANH_SACH_QUA_DAI_DE);
+            if (question.length() > ConversationLimits.MAX_DELETE_LIST) return OutgoingMessage.of(ItemDeletionMessages.DANH_SACH_QUA_DAI_DE);
         }
         return prompt(account, true, versions, question.toString());
     }

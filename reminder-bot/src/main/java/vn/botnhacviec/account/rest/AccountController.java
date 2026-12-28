@@ -3,8 +3,10 @@ package vn.botnhacviec.account.rest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.account.constants.AccountApiMessages;
+import vn.botnhacviec.account.constants.AccountLimits;
 import vn.botnhacviec.account.dto.AccountChangeDto;
 import vn.botnhacviec.account.dto.CredentialsDto;
 import vn.botnhacviec.account.dto.PinDto;
@@ -13,6 +15,7 @@ import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.PersonalDataService;
 import vn.botnhacviec.account.utils.SessionTokens;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.conversation.dto.SharedPhrase;
@@ -23,7 +26,11 @@ import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.note.service.AssistantService;
 
 import java.io.IOException;
-import java.util.*;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/app/account")
@@ -69,7 +76,7 @@ public class AccountController {
                 "channels",repository.findChannelAccountByUserIdAndDmOpen(uid));
     }
     @DeleteMapping("/context")
-    @org.springframework.transaction.annotation.Transactional
+    @Transactional
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void forgetContext(HttpServletRequest request) {
         long id=uid(request);
@@ -115,7 +122,7 @@ public class AccountController {
     public void export(HttpServletRequest req,HttpServletResponse res,@RequestBody PinDto body) throws IOException {
         long id = uid(req);
         guard.verify(id,body.pin(),true);
-        if (guard.take("export/"+id,3)!=0) throw new ApiException(429,AccountApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
+        if (guard.take("export/"+id,AccountLimits.SESSION_REVOKES_PER_MINUTE)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,AccountApiMessages.CHO_MOT_PHUT_TRUOC_KHI);
         res.setContentType("application/zip");
         res.setHeader("Content-Disposition","attachment; filename=bot-nhac-viec.zip");
         personal.export(id,res.getOutputStream());
@@ -136,22 +143,22 @@ public class AccountController {
     public Map<String,Object> admin(HttpServletRequest req,@RequestParam(defaultValue="") String q,
                                      @RequestParam(defaultValue="0") int page) {
         requireAdmin(uid(req));
-        if (page<0 || page>1000000 || q.length()>100) throw ApiException.badRequest(AccountApiMessages.BO_LOC_KHONG_HOP_LE);
+        if (page<0 || page>AccountLimits.MAX_PAGE || q.length()>AccountLimits.MAX_SEARCH) throw ApiException.badRequest(AccountApiMessages.BO_LOC_KHONG_HOP_LE);
         String where = " from app_user u where (exists(select 1 from channel_account a where a.user_id=u.id) or exists(select 1 from web_password p where p.user_id=u.id))";
         String filter = " and (lower(u.display_name) like ? or cast(u.id as varchar)=?)";
         String like = "%"+q.toLowerCase(Locale.ROOT).strip()+"%";
         long total = repository.run(where);
         long banned = repository.run2(where);
-        long active = repository.countChannelAccountByLastInboundAt(java.sql.Timestamp.from(java.time.Instant.ofEpochSecond(guard.now()-604800)));
+        long active = repository.countChannelAccountByLastInboundAt(Timestamp.from(Instant.ofEpochSecond(guard.now()-AccountLimits.ACTIVE_WINDOW_SECONDS)));
         long matched = repository.run3(where, filter, like, q);
-        var rows = repository.findChannelAccountByUserId2(where, filter, like, q, page*20);
+        var rows = repository.findChannelAccountByUserId2(where, filter, like, q, page*AccountLimits.PAGE_SIZE);
         return Map.of("total",total,"blocked",banned,"active",active,"matched",matched,"users",rows);
     }
     /** Câu người dùng tự gửi để dạy bot, đã che số và tên, không kèm người gửi. */
     @GetMapping("/admin/phrases")
     public List<SharedPhrase> phrases(HttpServletRequest req) {
         requireAdmin(uid(req));
-        return phrases.all(200);
+        return phrases.all(AccountLimits.PHRASES_SHOWN);
     }
     @DeleteMapping("/admin/phrases/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

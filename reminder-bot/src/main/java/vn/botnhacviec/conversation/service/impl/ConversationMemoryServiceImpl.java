@@ -1,5 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
@@ -23,12 +24,12 @@ import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.reminder.dto.ReminderSent;
 
-import java.time.*;
-import java.util.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class ConversationMemoryServiceImpl implements ConversationMemoryService {
-
 
     private final TimeProvider time;
     private final ConversationFocusService focus;
@@ -57,7 +58,7 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
     }
 
     /** Bot vừa nhắc: "xong rồi", "15 phút nữa nhắc lại" sẽ nói về việc này. */
-    @org.springframework.context.event.EventListener
+    @EventListener
     public void reminded(ReminderSent sent) {
         long now = time.now().getEpochSecond();
         var before = focus.get(sent.accountId(), FocusSlot.FIRED_REMINDER, FiredReminders.class);
@@ -66,7 +67,7 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
         ids.add(sent.reminderId());
         focus.put(sent.accountId(), FocusSlot.FIRED_REMINDER, new FiredReminders(List.copyOf(ids), now), now + TalkTimeouts.FIRED_REMINDER_SECONDS);
         var old = recent(sent.accountId());
-        remember(sent.accountId(), new RecentItem(sent.reminderId(), old.entry(), old.note(), RecentKind.FIRED_REMINDER, time.now().getEpochSecond()), 6 * 3600);
+        remember(sent.accountId(), new RecentItem(sent.reminderId(), old.entry(), old.note(), RecentKind.FIRED_REMINDER, time.now().getEpochSecond()), TalkTimeouts.FIRED_REMINDER_SECONDS);
     }
 
     @Override

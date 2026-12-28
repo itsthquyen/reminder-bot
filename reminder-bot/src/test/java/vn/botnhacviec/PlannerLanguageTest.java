@@ -2,14 +2,14 @@ package vn.botnhacviec;
 
 import org.junit.jupiter.api.Test;
 import vn.botnhacviec.language.utils.ChatLanguage;
-import vn.botnhacviec.planner.service.impl.SpokenModel;
+import vn.botnhacviec.planner.service.impl.SpokenCommandServiceImpl;
 import java.nio.file.*;
 import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class PlannerLanguageTest {
     @Test void recognitionIsStableUnderVietnameseSpellingAndPoliteness() throws Exception {
-        var model=new SpokenModel();
+        var model=new SpokenCommandServiceImpl();
         var examples=Files.readAllLines(Path.of("src/test/resources/corpus/planner-chat.psv"));
         assertThat(examples).hasSize(50);
         int feature=67;
@@ -26,7 +26,7 @@ class PlannerLanguageTest {
     }
 
     @Test void ambiguousTextAndNegativesNeverSelectAnActionOnTheirOwn() throws Exception {
-        var model=new SpokenModel();
+        var model=new SpokenCommandServiceImpl();
         for(String s:List.of("Mình không muốn đặt cọc 1tr","Đừng đặt lịch hẹn ăn trưa","Nói chung là mệt","Mai tôi có hẹn rồi",
                 "Chưa cần chia sẻ danh sách","Ví dụ đặt cọc 1tr cho A","Đừng dời lịch họp sang mai","Ăn sáng 35k",
                 "Chưa mua vé","Đổi thành 200k","Còn mai thì sao?","Hôm nay ai đi đón con cũng được",
@@ -35,7 +35,7 @@ class PlannerLanguageTest {
     }
 
     @Test void keepMeaningfulAccentsAndOptionalParticles() throws Exception {
-        var model=new SpokenModel();
+        var model=new SpokenCommandServiceImpl();
         assertThat(model.parse("Dùng Hội thảo làm mẫu dự án",null).action().key()).isEqualTo("luumau");
         assertThat(model.parse("Đừng dùng Hội thảo làm mẫu dự án",null)).isNull();
         assertThat(model.parse("Chờ Hội duyệt thiết kế đến mai",null).action().key()).isEqualTo("cho");
@@ -44,7 +44,7 @@ class PlannerLanguageTest {
     }
 
     @Test void contextChangesMeaningAndSlotPosition() throws Exception {
-        var model=new SpokenModel();
+        var model=new SpokenCommandServiceImpl();
         for(String action:List.of("hen","trong","trung","dong","mua","aidon","tai","trungkhoan")) {
             var guess=model.parse("còn mai thì sao?",action);
             assertThat(guess).as(action).isNotNull();

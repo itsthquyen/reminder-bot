@@ -8,7 +8,7 @@ import java.util.List;
 /** Only complete amounts with explicit units at the end of a transaction. */
 public final class SpokenAmount {
     private SpokenAmount() {}
-    private static final List<String> DIGITS=List.of(SpokenAmountMessages.KHONG,SpokenAmountMessages.MOT,"hai","ba",SpokenAmountMessages.BON,SpokenAmountMessages.NAM,SpokenAmountMessages.SAU,SpokenAmountMessages.BAY,SpokenAmountMessages.TAM,SpokenAmountMessages.CHIN);
+    private static final List<String> DIGITS=List.of(SpokenAmountMessages.KHONG,SpokenAmountMessages.MOT,SpokenAmountMessages.HAI,SpokenAmountMessages.BA,SpokenAmountMessages.BON,SpokenAmountMessages.NAM,SpokenAmountMessages.SAU,SpokenAmountMessages.BAY,SpokenAmountMessages.TAM,SpokenAmountMessages.CHIN);
 
     public static String expand(String text) {
         var m=SpokenAmountPatterns.END.matcher(text);
@@ -38,7 +38,7 @@ public final class SpokenAmount {
                 result=n*1000L+50000;
             } else return text;
         }
-        return result==0?text:lead+result+"đ";
+        return result==0?text:lead+result+SpokenAmountMessages.DONG;
     }
 
     private static int number(String words) {
@@ -50,7 +50,7 @@ public final class SpokenAmount {
             n=first*100;
             i=2;
             if(i==a.length) return n;
-            if(a[i].equals("linh") || a[i].equals(SpokenAmountMessages.LE)) {
+            if(a[i].equals(SpokenAmountMessages.LINH) || a[i].equals(SpokenAmountMessages.LE)) {
                 if(a.length!=4) return -1;
                 int digit=DIGITS.indexOf(a[3]);
                 return digit>0?n+digit:-1;
@@ -66,9 +66,9 @@ public final class SpokenAmount {
         if(i==a.length) return n;
         if(i+1!=a.length) return -1;
         int unit=switch(a[i]) {
-            case "mốt" -> n%100>=20?1:-1;
-            case "tư" -> n%100>=20?4:-1;
-            case "lăm" -> n%100>=10?5:-1;
+            case SpokenAmountMessages.MOT_CUOI -> n%100>=20?1:-1;
+            case SpokenAmountMessages.TU_CUOI -> n%100>=20?4:-1;
+            case SpokenAmountMessages.LAM_CUOI -> n%100>=10?5:-1;
             default -> DIGITS.indexOf(a[i]);
         };
         return unit>0?n+unit:-1;

@@ -17,7 +17,6 @@ import java.util.Optional;
 /** Nghiệp vụ nhóm: tạo nhóm, giao việc, hoàn thành, tiến độ, link chia sẻ. */
 public interface TeamService {
 
-
     sealed interface ChangeOutcome {
         record Ok(Task task) implements ChangeOutcome {
         }
@@ -31,8 +30,6 @@ public interface TeamService {
         record AlreadyClosed(Task task) implements ChangeOutcome {
         }
     }
-
-
 
     // ------------------------------------------------------------------ nhóm
 

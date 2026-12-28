@@ -25,7 +25,6 @@ import java.util.Optional;
 @Service
 public class ReminderButtonServiceImpl implements ReminderButtonService {
 
-
     private final ReminderService reminders;
     private final TeamService team;
     private final TeamNotificationService notifier;

@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.ExpenseEntryMessages;
 import vn.botnhacviec.expense.constants.ExpenseEntryPatterns;
+import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.constants.FinancePolicyConstants;
 import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.dto.FinanceContext;
@@ -15,6 +16,7 @@ import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.expense.service.FinancePolicyService;
 
+import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -41,14 +43,14 @@ public class ExpenseEntryServiceImpl implements ExpenseEntryService {
     @Override
     public String renameEntry(long uid,TitleEdit edit,FinanceContext state) {
         long id=edit.id();
-        if(edit.type().equals("ghi chu") || edit.type().equals("anh")) return ExpenseEntryMessages.KHONG_TIM_THAY_GHI_CHU.formatted(id);
+        if(edit.type().equals(ExpenseWords.GHI_CHU) || edit.type().equals(ExpenseWords.ANH)) return ExpenseEntryMessages.KHONG_TIM_THAY_GHI_CHU.formatted(id);
         if(edit.title().length()>250) return ExpenseEntryMessages.TIEU_DE_TOI_DA_KY;
         var rows=repository.findSpendingEntryByUserIdAndId(uid, id);
         if(rows.isEmpty()) return ExpenseEntryMessages.KHONG_TIM_THAY_MUC_TRONG.formatted(id);
         if(actions.linked(uid,id)) return ExpenseEntryMessages.KHONG_THE_DOI_TRUC_TIEP;
         var row=rows.getFirst();
         boolean income=(boolean)row.get("is_income");
-        if(edit.type().equals("khoan chi") && income || edit.type().equals("khoan thu") && !income)
+        if(edit.type().equals(ExpenseWords.KHOAN_CHI) && income || edit.type().equals(ExpenseWords.KHOAN_THU) && !income)
             return ExpenseEntryMessages.LOAI_GIAO_DICH_KHONG_KHOP;
         long version=((Number)row.get("revision")).longValue();
         if(state.entry==id && state.revision!=version) return ExpenseEntryMessages.KHOAN_DA_THAY_DOI_HAY;
@@ -73,7 +75,7 @@ public class ExpenseEntryServiceImpl implements ExpenseEntryService {
     @Override
     @Transactional
     public String moveEntry(long uid,long id,LocalDate day) {
-        return change(uid,id,"spent_on=?",java.sql.Date.valueOf(day),ExpenseEntryMessages.DA_SUA_KHOAN_SANG_NGAY.formatted(id, DAY.format(day)));
+        return change(uid,id,"spent_on=?",Date.valueOf(day),ExpenseEntryMessages.DA_SUA_KHOAN_SANG_NGAY.formatted(id, DAY.format(day)));
     }
 
     @Override

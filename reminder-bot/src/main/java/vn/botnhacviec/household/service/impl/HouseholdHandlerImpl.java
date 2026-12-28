@@ -2,12 +2,14 @@ package vn.botnhacviec.household.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
+import vn.botnhacviec.household.constants.HouseholdCodes;
 import vn.botnhacviec.household.constants.HouseholdConstants;
 import vn.botnhacviec.household.constants.HouseholdMessages;
 import vn.botnhacviec.household.dto.HouseholdBook;
@@ -87,7 +89,7 @@ public class HouseholdHandlerImpl implements FeatureHandler {
         var known = households.named(message.userId(), name);
         var book = known.orElseGet(() -> households.create(message.userId(), message.context().user().getDisplayName(), name));
         open(message, book);
-        return FeatureResult.of(known.isPresent() ? "WALLET_SELECT" : "HOUSEHOLD_CREATE").with("wallet", name).say(known.isPresent() ? text.formatted(name) : HouseholdMessages.CREATED.formatted(name, name));
+        return FeatureResult.of(known.isPresent() ? HouseholdCodes.WALLET_SELECT : HouseholdCodes.HOUSEHOLD_CREATE).with(ResultFields.WALLET, name).say(known.isPresent() ? text.formatted(name) : HouseholdMessages.CREATED.formatted(name, name));
     }
 
     private boolean justWrote(FeatureMessage message) {
@@ -106,17 +108,17 @@ public class HouseholdHandlerImpl implements FeatureHandler {
         if (back) {
             households.writeBy(message.userId(), null);
             contexts.open(message.accountId(), kind(), HouseholdConstants.TALK_STEP, book.get().wallet().getId().toString());
-            return Optional.of(FeatureResult.of("WALLET_SELECT").with("wallet", "personal").say(HouseholdMessages.PERSONAL));
+            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_SELECT).with(ResultFields.WALLET, "personal").say(HouseholdMessages.PERSONAL));
         }
         if (status) {
             var writing = contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(HouseholdConstants.IN_STEP)).flatMap(c -> households.open(message.userId(), Long.parseLong(c.value().split(HouseholdConstants.SEPARATOR)[0]))).or(() -> households.writesTo(message.userId()));
-            return Optional.of(FeatureResult.of("WALLET_STATUS").say(writing.map(b -> HouseholdMessages.STATUS_SHARED.formatted(b.wallet().getName())).orElse(HouseholdMessages.STATUS_PERSONAL)));
+            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_STATUS).say(writing.map(b -> HouseholdMessages.STATUS_SHARED.formatted(b.wallet().getName())).orElse(HouseholdMessages.STATUS_PERSONAL)));
         }
         var chosen = standard.group(1) == null ? book : households.named(message.userId(), message.original(standard, 1)).or(() -> book);
         households.writeBy(message.userId(), chosen.get());
         open(message, chosen.get());
         String name = chosen.get().wallet().getName();
-        return Optional.of(FeatureResult.of("WALLET_DEFAULT").with("wallet", name).say(HouseholdMessages.DEFAULT.formatted(name)));
+        return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_DEFAULT).with(ResultFields.WALLET, name).say(HouseholdMessages.DEFAULT.formatted(name)));
     }
 
     private Optional<FeatureResult> settings(FeatureMessage message, HouseholdBook book) {
@@ -125,18 +127,18 @@ public class HouseholdHandlerImpl implements FeatureHandler {
         if (rename.matches() && book.owner()) {
             String name = message.original(rename, 1).toLowerCase(Locale.ROOT);
             households.change(book, w -> w.setName(name));
-            return Optional.of(FeatureResult.of("HOUSEHOLD_RENAME").with("name", name).say(HouseholdMessages.RENAMED.formatted(name)));
+            return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_RENAME).with(ResultFields.NAME, name).say(HouseholdMessages.RENAMED.formatted(name)));
         }
         Matcher opening = OPENING.matcher(said);
         if (opening.matches() && book.owner()) {
             var amount = MoneyWordsReader.first(message.original(opening, 1));
             if (amount.isEmpty()) return Optional.empty();
             households.change(book, w -> w.setOpening(amount.getAsLong()));
-            return Optional.of(FeatureResult.of("WALLET_SET").with("opening", amount.getAsLong()).say(HouseholdMessages.OPENING.formatted(book.wallet().getName(), money(amount.getAsLong()))));
+            return Optional.of(FeatureResult.of(HouseholdCodes.WALLET_SET).with(ResultFields.OPENING, amount.getAsLong()).say(HouseholdMessages.OPENING.formatted(book.wallet().getName(), money(amount.getAsLong()))));
         }
         if (!CANCEL.matcher(said).matches() || !book.owner() || !book.entries().isEmpty() || book.members().size() > 1) return Optional.empty();
         households.disband(book);
         contexts.close(message.accountId());
-        return Optional.of(FeatureResult.of("HOUSEHOLD_CANCEL").say(HouseholdMessages.CANCELLED.formatted(book.wallet().getName())));
+        return Optional.of(FeatureResult.of(HouseholdCodes.HOUSEHOLD_CANCEL).say(HouseholdMessages.CANCELLED.formatted(book.wallet().getName())));
     }
 }

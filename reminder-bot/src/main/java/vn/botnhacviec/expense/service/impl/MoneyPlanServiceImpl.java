@@ -7,6 +7,9 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
+import vn.botnhacviec.expense.constants.ExpenseCodes;
+import vn.botnhacviec.expense.constants.ExpenseLimits;
+import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.constants.MoneyPlanMessages;
 import vn.botnhacviec.expense.constants.MoneyPlanPatterns;
 import vn.botnhacviec.expense.dto.DebtEventUndo;
@@ -22,10 +25,14 @@ import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.regex.Matcher;
 
 import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.service.TransactionInterpreterService.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 @Service
@@ -63,8 +70,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
 
     private MoneyPlanDecision say(String s) {return new MoneyPlanDecision(null,s);}
     private String walletName(long uid,Long id) {return id==null?MoneyPlanMessages.CHUA_GAN_VI:wallets.require(uid,id).name();}
-    private static String piece(String text,java.util.regex.Matcher m,int i) { return text.substring(m.start(i),m.end(i)).strip(); }
-
+    private static String piece(String text,Matcher m,int i) { return text.substring(m.start(i),m.end(i)).strip(); }
 
     private List<DebtEventUndo> reversible(long uid,long id,long expected) {
         var rows=repository.findDebtEventByDebtIdAndId(uid, id);
@@ -80,7 +86,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             var out=new StringBuilder(MoneyPlanMessages.HOAN_TAC_HOA_DON_BO.formatted(id, bill.label(), money(own), money(total), walletName(uid,wid)));
             for(var u:reversible(uid,id,total-own)) out.append("\n").append(u.name()).append(MoneyPlanMessages.PHAI_THU)
                     .append(money(u.after())).append(" → ").append(money(u.before()));
-            return new MoneyPlan("REVERSE","",day,wid,id,null,total,own,List.of(),List.of(),out.toString());
+            return new MoneyPlan(ExpenseCodes.REVERSE,"",day,wid,id,null,total,own,List.of(),List.of(),out.toString());
         }).toList();
         if(bills.isEmpty()) return say(MoneyPlanMessages.KHONG_TIM_THAY_HOA_DON);
         return new MoneyPlanDecision(bills.getFirst(),null);
@@ -129,7 +135,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         var transfer=MoneyPlanPatterns.TRANSFER.matcher(f);
         var change=MoneyPlanPatterns.DUNG_VI_CHON_MAC.matcher(f);
         if(ai!=null) {
-            kind="BATCH";
+            kind=ExpenseCodes.BATCH;
             label=ai.source();
             lines=ai.lines();
             trip=trip(uid);
@@ -141,7 +147,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             }
             out.append("\nThu ").append(money(income)).append(" · Chi ").append(money(expense));
         } else if(creation.matches()) {
-            kind="CREATE";
+            kind=ExpenseCodes.CREATE;
             String body=piece(text,creation,1);
             var price=MONEY.matcher(ChatLanguage.fold(body));
             if(price.find() && price.end()==body.length() && price.start()>0 && body.charAt(price.start()-1)==' ') {
@@ -154,14 +160,14 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         } else if(change.matches()) {
             var w=wallets.named(uid,piece(text,change,1));
             wallet=w.id();
-            kind=f.startsWith("luu tru")?"ARCHIVE":f.startsWith("doi ten")?"RENAME":"DEFAULT";
-            if(kind.equals("RENAME")) {
+            kind=f.startsWith(ExpenseWords.LUU_TRU)?ExpenseCodes.ARCHIVE:f.startsWith(ExpenseWords.DOI_TEN)?ExpenseCodes.RENAME:ExpenseCodes.DEFAULT;
+            if(kind.equals(ExpenseCodes.RENAME)) {
                 if(change.group(2)==null) return say(MoneyPlanMessages.VI_DU_DOI_TEN_TIEN);
                 label=wallets.cleanName(uid,piece(text,change,2),wallet);
                 out.append(MoneyPlanMessages.DOI_TEN_VI).append(w.name()).append(" → ").append(label);
-            } else out.append(kind.equals("DEFAULT")?MoneyPlanMessages.DAT_VI_MAC_DINH:MoneyPlanMessages.LUU_TRU_VI).append(w.name());
+            } else out.append(kind.equals(ExpenseCodes.DEFAULT)?MoneyPlanMessages.DAT_VI_MAC_DINH:MoneyPlanMessages.LUU_TRU_VI).append(w.name());
         } else if(transfer.matches()) {
-            kind="MOVE";
+            kind=ExpenseCodes.MOVE;
             wallet=wallets.named(uid,piece(text,transfer,2)).id();
             to=wallets.named(uid,piece(text,transfer,3)).id();
             total=price(transfer.group(1));
@@ -175,7 +181,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                     .append("\n").append(dst.name()).append(MoneyPlanMessages.CO).append(money(dst.balance()+total));
         } else {
             if(!MoneyPlanPatterns.CHIA_DEU_CHO_UNG.matcher(f).matches())
-                return f.startsWith("chuyen ") && f.contains(" vi ")?say(MoneyPlanMessages.VI_DU_CHUYEN_TU_SANG):null;
+                return f.startsWith(ExpenseWords.CHUYEN_) && f.contains(ExpenseWords.SAU_VI_)?say(MoneyPlanMessages.VI_DU_CHUYEN_TU_SANG):null;
             var selection=wallets.select(uid,text,wallet);
             wallet=selection.wallet();
             String body=selection.text();
@@ -185,8 +191,8 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
             boolean equal=split.matches();
             if(!equal && !front.matches()) return say(MoneyPlanMessages.VI_DU_TOI_TRA_TIEN);
             if(MoneyPlanPatterns.CHIA_DEU_NGUOI.matcher(folded).matches()) return null;
-            if(equal && !folded.contains("chia deu") && !folded.contains("chia cho")
-                    && !folded.contains("chia toi") && !folded.contains("chia minh")) return say(MoneyPlanMessages.GHI_RO_CHIA_DEU_VA);
+            if(equal && !folded.contains(ExpenseWords.CHIA_DEU) && !folded.contains(ExpenseWords.CHIA_CHO)
+                    && !folded.contains(ExpenseWords.CHIA_TOI) && !folded.contains(ExpenseWords.CHIA_MINH)) return say(MoneyPlanMessages.GHI_RO_CHIA_DEU_VA);
             String names;
             if(equal) {
                 var portion=piece(body,split,1);
@@ -201,9 +207,9 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 label=MoneyPlanMessages.UNG_HO;
             }
             if(label.isBlank()) label=MoneyPlanMessages.HOA_DON_CHUNG;
-            if(label.length()>150 || total<0) return say(MoneyPlanMessages.HAY_RUT_NGAN_MO_TA);
+            if(label.length()>ExpenseLimits.MAX_SHARED_LABEL || total<0) return say(MoneyPlanMessages.HAY_RUT_NGAN_MO_TA);
             String[] people=MoneyPlanPatterns.VA_VOI.split(names, -1);
-            if(people.length>15 || people.length<1) return say(MoneyPlanMessages.MOI_LAN_TOI_DA_15);
+            if(people.length>ExpenseLimits.MAX_SHARED_PEOPLE || people.length<1) return say(MoneyPlanMessages.MOI_LAN_TOI_DA_15);
             Set<String> seen=new HashSet<>();
             var items=new ArrayList<MoneyPlanShare>();
             long each=total/people.length;
@@ -226,7 +232,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                     self=true;
                     continue;
                 }
-                if(!MoneyPlanPatterns.PARSE_PATTERN_2.matcher(name).matches() || name.length()>60 || !seen.add(key)
+                if(!MoneyPlanPatterns.PARSE_PATTERN_2.matcher(name).matches() || name.length()>ExpenseLimits.MAX_PERSON_NAME || !seen.add(key)
                         || MoneyPlanPatterns.NGUOI_CA_TOI_TINH.matcher(key).matches())
                     return say(MoneyPlanMessages.TEN_BI_TRUNG_HOAC_CHUA);
                 String who=name;
@@ -249,7 +255,7 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
         if(ai==null && (ChatLanguage.negative(text) || raw.contains("?") || ChatLanguage.sensitive(text)
                 || MoneyPlanPatterns.NHAC_DU_KIEN_TINH.matcher(f).matches()))
             return say(MoneyPlanMessages.CAU_NAY_CHUA_XAC_DINH);
-        if(kind.equals("SHARE") || kind.equals("BATCH")) {
+        if(kind.equals("SHARE") || kind.equals(ExpenseCodes.BATCH)) {
             out.append("\n").append(walletName(uid,wallet)).append(" · ").append(trip==null?MoneyPlanMessages.CA_NHAN:MoneyPlanMessages.CHUYEN.formatted(trip));
         }
         out.append("\n").append(DAY.format(day)).append(MoneyPlanMessages.CHI_GHI_SO_KHONG_CHUYEN);
@@ -260,15 +266,15 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
     public String commit(long uid,MoneyPlan p,LocalDate today) {
         if(!p.day().equals(today)) return MoneyPlanMessages.DA_SANG_NGAY_KHAC_HAY;
         if(p.wallet()!=null) wallets.require(uid,p.wallet());
-        if((p.kind().equals("SHARE") || p.kind().equals("BATCH")) && !Objects.equals(trip(uid),p.trip()))
+        if((p.kind().equals("SHARE") || p.kind().equals(ExpenseCodes.BATCH)) && !Objects.equals(trip(uid),p.trip()))
             return MoneyPlanMessages.CHUYEN_DANG_MO_DA_THAY;
         switch(p.kind()) {
-            case "REVERSE" -> {return reverse(uid,p);}
-            case "CREATE" -> wallets.create(uid,p.label(),p.total());
-            case "DEFAULT" -> wallets.choose(uid,p.wallet());
-            case "RENAME" -> wallets.rename(uid,p.wallet(),p.label());
-            case "ARCHIVE" -> wallets.archive(uid,p.wallet());
-            case "MOVE" -> {
+            case ExpenseCodes.REVERSE -> {return reverse(uid,p);}
+            case ExpenseCodes.CREATE -> wallets.create(uid,p.label(),p.total());
+            case ExpenseCodes.DEFAULT -> wallets.choose(uid,p.wallet());
+            case ExpenseCodes.RENAME -> wallets.rename(uid,p.wallet(),p.label());
+            case ExpenseCodes.ARCHIVE -> wallets.archive(uid,p.wallet());
+            case ExpenseCodes.MOVE -> {
                 var src=wallets.require(uid,p.wallet());
                 var dst=wallets.require(uid,p.destination());
                 if(src.balance()<p.total()+p.fee()) return MoneyPlanMessages.SO_DU_KHONG_CHUA_GHI;
@@ -289,12 +295,12 @@ public class MoneyPlanServiceImpl implements MoneyPlanService {
                 for(var share:p.shares()) {
                     long id=share.debtId();
                     if(id==0) id=debts.open(uid,share.name(),share.amount(),today,true);
-                    else debts.change(uid,id,share.revision(),"BORROW",share.amount(),today,null);
+                    else debts.change(uid,id,share.revision(),ExpenseCodes.BORROW,share.amount(),today,null);
                     repository.updateDebtEventBillIdKindByUserIdAndDebtId(bill, uid, id);
                 }
                 return MoneyPlanMessages.DA_GHI_HOA_DON_CHUNG.formatted(bill, p.preview());
             }
-            case "BATCH" -> {
+            case ExpenseCodes.BATCH -> {
                 for(var line:p.lines()) addEntry(uid,p,line,null);
                 return MoneyPlanMessages.DA_GHI_KHOAN.formatted(p.lines().size(), p.preview());
             }

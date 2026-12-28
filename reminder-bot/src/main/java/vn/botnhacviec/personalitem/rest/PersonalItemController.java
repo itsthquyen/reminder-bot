@@ -5,7 +5,9 @@ import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AuthInterceptor;
 import vn.botnhacviec.personalitem.constants.PersonalItemApiMessages;
+import vn.botnhacviec.personalitem.constants.PersonalItemCodes;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
+import vn.botnhacviec.personalitem.constants.PersonalItemLimits;
 import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
 import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
@@ -46,11 +48,11 @@ public class PersonalItemController {
     @PostMapping("/{id}/action")
     public PersonalItemView act(@RequestAttribute(AuthInterceptor.USER_ID) Long uid,@PathVariable long id,@RequestBody Action body) {
         if(body.action()==null || body.revision()==null) throw ApiException.badRequest(PersonalItemApiMessages.THIEU_THAO_TAC_HOAC_PHIEN);
-        if(body.action().equals("UNDO_PAY")) {
+        if(body.action().equals(PersonalItemCodes.UNDO_PAY)) {
             organizer.undoPayment(uid,id,body.revision());
             return organizer.get(uid,id);
         }
-        if(body.action().equals("CHECK") && body.amount()!=null && body.amount()>=0 && body.amount()<3000)
+        if(body.action().equals(PersonalItemCodes.CHECK) && body.amount()!=null && body.amount()>=0 && body.amount()<PersonalItemLimits.MAX_CHECKLIST_LINE)
             return organizer.toggle(uid,id,body.revision(),body.amount().intValue());
         return organizer.change(uid,id,body.revision(),body.action(),body.amount()==null?0:body.amount());
     }

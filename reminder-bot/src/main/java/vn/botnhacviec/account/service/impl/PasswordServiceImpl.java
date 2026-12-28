@@ -1,8 +1,11 @@
 package vn.botnhacviec.account.service.impl;
 
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.account.constants.AccountLimits;
 import vn.botnhacviec.account.constants.PasswordMessages;
 import vn.botnhacviec.account.constants.PasswordPatterns;
 import vn.botnhacviec.account.dto.CredentialsDto;
@@ -11,16 +14,19 @@ import vn.botnhacviec.account.service.AccountGuardService;
 import vn.botnhacviec.account.service.PasswordService;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.config.AppProperties;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.user.service.UserService;
 
-import java.security.*;
-import java.util.*;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
+import java.security.GeneralSecurityException;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.Locale;
+import java.util.Objects;
 
 @Service
 public class PasswordServiceImpl implements PasswordService {
@@ -46,7 +52,7 @@ public class PasswordServiceImpl implements PasswordService {
     }
 
     private static byte[] derive(String password, byte[] salt, int rounds) {
-        var spec = new PBEKeySpec(password.toCharArray(), salt, rounds, 256);
+        var spec = new PBEKeySpec(password.toCharArray(), salt, rounds, AccountLimits.HASH_BITS);
         try {
             return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
         } catch (GeneralSecurityException e) {
@@ -55,16 +61,16 @@ public class PasswordServiceImpl implements PasswordService {
     }
 
     private static String hash(String password) {
-        byte[] salt = new byte[16];
+        byte[] salt = new byte[AccountLimits.SALT_BYTES];
         RANDOM.nextBytes(salt);
         var b64 = Base64.getEncoder();
         return ROUNDS + ":" + b64.encodeToString(salt) + ":" + b64.encodeToString(derive(password, salt, ROUNDS));
     }
 
     private static boolean matches(String password, String stored) {
-        if (password == null || password.length() > 256) return false;
+        if (password == null || password.length() > AccountLimits.MAX_PASSWORD) return false;
         if (stored == null) {
-            derive(password, new byte[16], ROUNDS);
+            derive(password, new byte[AccountLimits.SALT_BYTES], ROUNDS);
             return false;
         }
         String[] parts = stored.split(":");
@@ -81,25 +87,25 @@ public class PasswordServiceImpl implements PasswordService {
     }
 
     private void store(long uid, String name, String password, boolean existing) {
-        if (password == null || password.length() < 12 || password.length() > 256 || password.isBlank()
+        if (password == null || password.length() < AccountLimits.MIN_PASSWORD || password.length() > AccountLimits.MAX_PASSWORD || password.isBlank()
                 || password.strip().equalsIgnoreCase(name))
             throw ApiException.badRequest(PasswordMessages.DUNG_MAT_KHAU_12_KY);
         try {
             if (existing) repository.updateWebPasswordLoginNamePasswordHashByUserId(name, hash(password), uid);
             else repository.insertWebPassword(name, hash(password), uid);
         } catch (DuplicateKeyException e) {
-            throw new ApiException(409,PasswordMessages.TEN_DANG_NHAP_DA_DUOC);
+            throw new ApiException(HttpCodes.CONFLICT,PasswordMessages.TEN_DANG_NHAP_DA_DUOC);
         }
     }
 
     private void limit(String key, int max) {
-        if (guard.take(key,max)!=0) throw new ApiException(429,PasswordMessages.BAN_THU_QUA_NHIEU_LAN);
+        if (guard.take(key,max)!=0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,PasswordMessages.BAN_THU_QUA_NHIEU_LAN);
     }
 
     @Override
     @Transactional
     public String register(CredentialsDto c, String ip) {
-        limit("register/"+ip,5);
+        limit("register/"+ip,AccountLimits.REGISTRATIONS_PER_MINUTE);
         var name = name(c);
         var user = users.saveAndFlush(new AppUser(name, props.defaultTimezone(), null, clock.now()));
         store(user.getId(),name,c.password(),false);
@@ -110,12 +116,12 @@ public class PasswordServiceImpl implements PasswordService {
     @Override
     @Transactional
     public String login(CredentialsDto c, String ip) {
-        limit("signin/"+ip,40);
+        limit("signin/"+ip,AccountLimits.LOGINS_PER_IP);
         var name = name(c);
-        limit("password/"+name,8);
+        limit("password/"+name,AccountLimits.LOGINS_PER_ACCOUNT);
         var rows = repository.findWebPasswordByLoginName(name);
         String stored = rows.isEmpty() ? null : (String) rows.getFirst().get("password_hash");
-        if (!matches(c.password(),stored)) throw new ApiException(401,PasswordMessages.TEN_DANG_NHAP_HOAC_MAT);
+        if (!matches(c.password(),stored)) throw new ApiException(HttpCodes.UNAUTHORIZED,PasswordMessages.TEN_DANG_NHAP_HOAC_MAT);
         long uid = ((Number)rows.getFirst().get("user_id")).longValue();
         guard.lockRow(uid);
         if (guard.suspended(uid) || repository.countWebPasswordByUserIdAndPasswordHash(uid, stored)==0) throw ApiException.forbidden(PasswordMessages.TAI_KHOAN_KHONG_KHA_DUNG);
@@ -131,7 +137,7 @@ public class PasswordServiceImpl implements PasswordService {
     @Override
     @Transactional(noRollbackFor=PinFailure.class)
     public void configure(long uid, String session, CredentialsDto c) {
-        limit("configure/"+uid,8);
+        limit("configure/"+uid,AccountLimits.LOGINS_PER_ACCOUNT);
         guard.lockRow(uid);
         var passwords = repository.findPasswordHashOfWebPasswordByUserId(uid);
         if (!passwords.isEmpty() && !matches(c.currentPassword(),passwords.getFirst()))

@@ -9,4 +9,7 @@ public final class OutgoingMessageMessages {
 
     private OutgoingMessageMessages() {
     }
+
+    // sendPhoto
+    public static final String NO_PHOTO = "\n(nền tảng này chưa hỗ trợ gửi ảnh)";
 }

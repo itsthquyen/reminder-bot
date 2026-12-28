@@ -4,6 +4,8 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.EverydayPhraseCommands;
 import vn.botnhacviec.conversation.constants.EverydayPhraseMessages;
 import vn.botnhacviec.conversation.constants.EverydayPhrasePatterns;
@@ -44,14 +46,20 @@ import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
-import java.time.*;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
+import java.util.Locale;
+import java.util.Map;
 
 @Service
 public class EverydayPhraseServiceImpl implements EverydayPhraseService {
-
 
     private final ConversationFocusService focus;
     private final ReminderService reminders;
@@ -95,13 +103,12 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         this.follow = follow;
     }
 
-
     private PhraseStep pick(UserContext ctx, long account, ChoiceList o, String raw) {
         String f = EverydayPhrasePatterns.PICK_PATTERN.matcher(ChatLanguage.fold(raw)).replaceFirst("").strip();
         int n = o.items().size();
         var m = EverydayPhrasePatterns.PICK.matcher(f);
         if (m.matches()) {
-            int i = switch (m.group(1)) { case "mot", "nhat", "dau", "dau tien" -> 1; case "hai" -> 2; case "ba" -> 3; case "bon", "tu" -> 4; case "nam" -> 5; case "giua" -> (n + 1) / 2; case "cuoi", "cuoi cung" -> n; default -> Integer.parseInt(m.group(1)); };
+            int i = switch (m.group(1)) { case ConversationWords.MOT, ConversationWords.NHAT, ConversationWords.DAU, ConversationWords.DAU_TIEN -> 1; case ConversationWords.HAI -> 2; case ConversationWords.BA -> 3; case ConversationWords.BON, ConversationWords.TU -> 4; case ConversationWords.NAM -> 5; case ConversationWords.GIUA -> (n + 1) / 2; case ConversationWords.CUOI, ConversationWords.CUOI_CUNG -> n; default -> Integer.parseInt(m.group(1)); };
             if (i >= 1 && i <= n) return run(ctx, o.items().get(i - 1).text());
             focus.put(account, FocusSlot.CHOICES, o, time.now().getEpochSecond() + TalkTimeouts.CHOICE_SECONDS);
             return PhraseStep.say(EverydayPhraseMessages.KHONG_CO_LUA_CHON_BAN.formatted(m.group(1), n));
@@ -127,13 +134,6 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         return step.equals(PhraseStep.NONE) ? PhraseStep.as(text) : step;
     }
 
-
-
-
-
-
-
-
     @Override
     public PhraseStep early(UserContext ctx, String raw) { return early(ctx, raw, false); }
 
@@ -157,7 +157,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         var notice = PlainTalkDetector.replyToPastedNotice(raw);
         if (notice.isPresent()) return PhraseStep.say(notice.get());
         // Đang chờ trả lời một bước sửa hoặc xóa: để nguyên cho bước đó.
-        if (raw.startsWith("/") || raw.contains("\n") || raw.length() > 400 || shownItemMemoryService.waiting(account)) {
+        if (raw.startsWith("/") || raw.contains("\n") || raw.length() > ConversationLimits.MAX_PHRASE_TEXT || shownItemMemoryService.waiting(account)) {
             focus.clear(account, FocusSlot.WAITING_FOR_TIME);
             focus.clear(account, FocusSlot.PROPOSED_REMINDER);
             return PhraseStep.NONE;
@@ -240,22 +240,6 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         return PhraseStep.say(EverydayPhraseMessages.DE_DAY_MINH_CACH_NOI.formatted(EverydayPhrasePatterns.TEACHING_PATTERN.matcher(s.substring(m.start(1), m.end(1))).replaceAll(""), s.substring(m.start(2), m.end(2))));
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     private static final Map<String, String> ZONES = Map.ofEntries(Map.entry("nhat", "Asia/Tokyo"), Map.entry("nhat ban", "Asia/Tokyo"), Map.entry("tokyo", "Asia/Tokyo"),
             Map.entry("han quoc", "Asia/Seoul"), Map.entry("han", "Asia/Seoul"), Map.entry("seoul", "Asia/Seoul"), Map.entry("trung quoc", "Asia/Shanghai"), Map.entry("bac kinh", "Asia/Shanghai"),
             Map.entry("dai loan", "Asia/Taipei"), Map.entry("singapore", "Asia/Singapore"), Map.entry("thai lan", "Asia/Bangkok"), Map.entry("an do", "Asia/Kolkata"), Map.entry("dubai", "Asia/Dubai"),
@@ -268,7 +252,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     private static String clockQuestion(String f, LocalDateTime now, AppUser user) {
         String q = EverydayPhrasePatterns.VAY_THE_NHI_ROI.matcher(EverydayPhrasePatterns.NAY_BOT_BAN_OI.matcher(f).replaceFirst("")).replaceFirst("").strip();
         var time = EverydayPhrasePatterns.BAY_GIO_HIEN_TAI.matcher(q);
-        if (time.matches() && !q.equals("gio") && !q.equals("thoi gian")) {
+        if (time.matches() && !q.equals(ConversationWords.GIO) && !q.equals(ConversationWords.THOI_GIAN)) {
             String place = time.group(1) != null ? time.group(1) : time.group(2) != null ? time.group(2) : time.group(3);
             if (place == null || EverydayPhrasePatterns.VIETNAM.matcher(place).matches()) return EverydayPhraseMessages.BAY_GIO_LA.formatted(VnFormat.time(now.toLocalTime()), (place == null ? "." : EverydayPhraseMessages.GIO_VIET_NAM));
             String zone = ZONES.get(place);
@@ -292,7 +276,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         var left = EverydayPhrasePatterns.CON_BAO_NHIEU_MAY.matcher(q);
         if (left.matches()) {
             LocalDate day = named(left.group(1) != null ? left.group(1) : left.group(2), today);
-            if (day != null) return EverydayPhraseMessages.CON_NGAY_NUA_VAO.formatted(java.time.temporal.ChronoUnit.DAYS.between(today, day), VnFormat.dayName(day.getDayOfWeek()), EverydayText.DAY.format(day));
+            if (day != null) return EverydayPhraseMessages.CON_NGAY_NUA_VAO.formatted(ChronoUnit.DAYS.between(today, day), VnFormat.dayName(day.getDayOfWeek()), EverydayText.DAY.format(day));
         }
         return null;
     }
@@ -306,8 +290,8 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
             var wd = EverydayPhrasePatterns.NGAY_THU_HAI_BA.matcher(phrase);
             if (!wd.matches()) return null;
             int d = wd.group(2) != null ? 7 : EverydayText.weekday(wd.group(1));
-            return wd.group(3) != null && EverydayPhrasePatterns.TUAN_SAU_TOI.matcher(wd.group(3)).matches() ? today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
-                    : today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
+            return wd.group(3) != null && EverydayPhrasePatterns.TUAN_SAU_TOI.matcher(wd.group(3)).matches() ? today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
+                    : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
         }
         return EverydayText.onDate(EverydayPhrasePatterns.NAMED_PATTERN.matcher(date).matches() ? "ngay " + date : date, today);
     }
@@ -323,10 +307,10 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
         // Tính nhanh, ngày giờ
         var math = EverydayPhrasePatterns.CONG_TRU_NHAN_CHIA.matcher(f);
         if (math.matches()) {
-            var a = new java.math.BigDecimal(math.group(1).replace(',', '.'));
-            var b = new java.math.BigDecimal(math.group(3).replace(',', '.'));
+            var a = new BigDecimal(math.group(1).replace(',', '.'));
+            var b = new BigDecimal(math.group(3).replace(',', '.'));
             if (EverydayPhrasePatterns.CHIA.matcher(math.group(2)).matches() && b.signum() == 0) return PhraseStep.say(EverydayPhraseMessages.KHONG_CHIA_DUOC_CHO_0);
-            var r = switch (math.group(2)) { case "+", "cong" -> a.add(b); case "-", "tru" -> a.subtract(b); case "/", ":", "chia" -> a.divide(b, 4, java.math.RoundingMode.HALF_UP); default -> a.multiply(b); };
+            var r = switch (math.group(2)) { case "+", "cong" -> a.add(b); case "-", "tru" -> a.subtract(b); case "/", ":", "chia" -> a.divide(b, 4, RoundingMode.HALF_UP); default -> a.multiply(b); };
             return PhraseStep.say("= " + r.stripTrailingZeros().toPlainString().replace('.', ','));
         }
         var clock = clockQuestion(f, now, user);
@@ -371,7 +355,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
             return PhraseStep.NONE;
         }
         String subject = EverydayPhraseMessages.VO_CHONG_CON_TRAI_GAI;
-        var about = Pattern.compile(EverydayPhraseMessages.BI_DI_UNG_THICH_GHET.formatted(subject));
+        var about = EverydayPhrasePatterns.factAbout(subject);
         // "Con gái tên Bống": chữ đầu câu viết hoa vẫn là từ chỉ người thân
         if (about.matcher(s).matches() || about.matcher(s.substring(0, 1).toLowerCase(Locale.ROOT) + s.substring(1)).matches()
                 || EverydayPhrasePatterns.LATE_PATTERN_2_30_GUI_DE.matcher(low).matches() && !EverydayPhrasePatterns.MAI_HOM_NAY_NHAC.matcher(f).matches()

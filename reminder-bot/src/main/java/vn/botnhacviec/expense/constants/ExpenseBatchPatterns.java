@@ -19,4 +19,9 @@ public final class ExpenseBatchPatterns {
 
     private ExpenseBatchPatterns() {
     }
+
+    /** Ba nút dưới danh sách chờ ghi: ghi khoản mới, ghi tất cả, hủy. */
+    public static Pattern answers(String token) {
+        return Pattern.compile("batch:(?:new|all|no):" + Pattern.quote(token));
+    }
 }

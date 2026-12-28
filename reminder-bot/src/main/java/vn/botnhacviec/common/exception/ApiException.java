@@ -3,6 +3,7 @@ package vn.botnhacviec.common.exception;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import vn.botnhacviec.common.constants.HttpCodes;
 
 import java.util.Map;
 
@@ -17,15 +18,15 @@ public class ApiException extends RuntimeException {
     }
 
     public static ApiException badRequest(String m) {
-        return new ApiException(400, m);
+        return new ApiException(HttpCodes.BAD_REQUEST, m);
     }
 
     public static ApiException notFound(String m) {
-        return new ApiException(404, m);
+        return new ApiException(HttpCodes.NOT_FOUND, m);
     }
 
     public static ApiException forbidden(String m) {
-        return new ApiException(403, m);
+        return new ApiException(HttpCodes.FORBIDDEN, m);
     }
 
     public int status() {

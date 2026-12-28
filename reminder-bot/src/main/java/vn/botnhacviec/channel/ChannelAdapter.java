@@ -1,5 +1,6 @@
 package vn.botnhacviec.channel;
 
+import vn.botnhacviec.channel.constants.OutgoingMessageMessages;
 import vn.botnhacviec.user.domain.ChannelAccount;
 
 import java.time.Instant;
@@ -63,6 +64,6 @@ public interface ChannelAdapter {
     }
 
     default void sendPhoto(String chatId, String photoRef, byte[] backup, String caption) {
-        send(chatId, OutgoingMessage.of(caption + "\n(nền tảng này chưa hỗ trợ gửi ảnh)"));
+        send(chatId, OutgoingMessage.of(caption + OutgoingMessageMessages.NO_PHOTO));
     }
 }

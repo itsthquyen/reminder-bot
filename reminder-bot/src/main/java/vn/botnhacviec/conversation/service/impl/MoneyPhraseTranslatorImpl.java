@@ -4,8 +4,10 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.DebtFollowUpResolverPatterns;
+import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorPatterns;
@@ -34,14 +36,19 @@ import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.user.domain.AppUser;
 
-import java.time.*;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 @Service
 public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
-
 
     private final ExpenseConversationService spending;
     private final FinanceFocusService financeFocusService;
@@ -107,7 +114,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             var last = financeFocusService.lastBalance(uid, account);
             if (fix.matches() && last.isPresent() && !financeFocusService.lastDebtWasPayment(uid, account)) return PhraseStep.as((last.get().receivable() ? MoneyPhraseTranslatorCommands.NO_TOI.formatted(last.get().name()) : MoneyPhraseTranslatorCommands.TOI_NO.formatted(last.get().name())) + EverydayText.compact(spoken.substring(fix.start(1), fix.end(1))));
         }
-        var latest = expenseEntryService.latest(uid, 20);
+        var latest = expenseEntryService.latest(uid, ConversationLimits.RECENT_ENTRIES);
         if (latest.isEmpty()) return null;
         var current = RecentKind.EXPENSE.equals(recent.last()) ? latest.stream().filter(e -> e.id() == Objects.requireNonNullElse(recent.entry(), 0L)).findFirst().orElse(null) : null;
         // Nêu tên khoản: "sửa khoản ăn trưa thành 70k", "xăng là 90k", "xóa khoản ăn trưa"
@@ -171,7 +178,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         if (move.matches()) {
             LocalDate day = EverydayText.pastDay(move.group(1), today);
             if (day == null) return PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE);
-            if (live) return PhraseStep.as(MoneyPhraseTranslatorCommands.KHOAN_NAY_LA.formatted((move.group(1).equals("hom qua") || move.group(1).equals("bua qua") ? MoneyPhraseTranslatorMessages.HOM_QUA : EverydayText.DAY.format(day))));
+            if (live) return PhraseStep.as(MoneyPhraseTranslatorCommands.KHOAN_NAY_LA.formatted((move.group(1).equals(ConversationWords.HOM_QUA) || move.group(1).equals(ConversationWords.BUA_QUA) ? MoneyPhraseTranslatorMessages.HOM_QUA : EverydayText.DAY.format(day))));
             return PhraseStep.say(expenseEntryService.moveEntry(uid, current.id(), day));
         }
         if (MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO.matcher(f).matches()) return PhraseStep.say(expenseEntryService.flipEntry(uid, current.id(), true));
@@ -195,11 +202,11 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         var m = MoneyPhraseTranslatorPatterns.HEARD_PATTERN.matcher(g);
         if (!m.find()) return;
         String label = MoneyPhraseTranslatorPatterns.HEARD_PATTERN_2.matcher(MoneyPhraseTranslatorPatterns.DANG_DO_NAY_KIA.matcher(spoken.substring(0, m.start(1))).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
-        if (label.length() < 2 || label.length() > 60) return;
+        if (label.length() < 2 || label.length() > ConversationLimits.MAX_PRICE_LABEL) return;
         var old = focus.get(account, FocusSlot.HEARD_PRICES, HeardPrices.class);
         var items = new ArrayList<HeardPrice>(old == null ? List.of() : old.items());
         items.addFirst(new HeardPrice(label, EverydayText.compact(spoken.substring(m.start(1), m.end(1)))));
-        focus.put(account, FocusSlot.HEARD_PRICES, new HeardPrices(List.copyOf(items.subList(0, Math.min(3, items.size())))), time.now().getEpochSecond() + TalkTimeouts.CONTEXT_SECONDS);
+        focus.put(account, FocusSlot.HEARD_PRICES, new HeardPrices(List.copyOf(items.subList(0, Math.min(ConversationLimits.HEARD_PRICES, items.size())))), time.now().getEpochSecond() + TalkTimeouts.CONTEXT_SECONDS);
     }
 
     @Override
@@ -233,8 +240,8 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         if (weekday.find()) {
             int d = weekday.group(3) != null ? 7 : weekday.group(2) != null ? Integer.parseInt(weekday.group(2)) - 1 : weekday.group(1).matches("\\d") ? Integer.parseInt(weekday.group(1)) - 1
                     : List.of("hai", "ba", MoneyPhraseTranslatorMessages.TU, MoneyPhraseTranslatorMessages.NAM, MoneyPhraseTranslatorMessages.SAU, MoneyPhraseTranslatorMessages.BAY).indexOf(TextNormalizer.lower(weekday.group(1))) + 1;
-            var day = today.with(java.time.temporal.TemporalAdjusters.previous(DayOfWeek.of(d)));
-            if (MoneyPhraseTranslatorPatterns.TUAN_TRUOC_ROI.matcher(TextNormalizer.lower(weekday.group())).matches()) day = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks(1).plusDays(d - 1);
+            var day = today.with(TemporalAdjusters.previous(DayOfWeek.of(d)));
+            if (MoneyPhraseTranslatorPatterns.TUAN_TRUOC_ROI.matcher(TextNormalizer.lower(weekday.group())).matches()) day = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks(1).plusDays(d - 1);
             s = (s.substring(0, weekday.start()) + day.format(DateTimeFormatter.ofPattern("d/M/yyyy")) + s.substring(weekday.end())).strip();
             f = ChatLanguage.fold(s);
             low = TextNormalizer.lower(s);
@@ -258,7 +265,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
 {
             var vague = MoneyPhraseTranslatorPatterns.CUOI_TUAN_TRUOC_ROI_2.matcher(s);
             String template = vague.find() ? "{} " + (s.substring(0, vague.start()) + " " + s.substring(vague.end())).replaceAll("\\s+", " ").strip() : "{} " + s;
-            var saturday = today.with(java.time.temporal.TemporalAdjusters.previous(DayOfWeek.MONDAY)).minusDays(2);
+            var saturday = today.with(TemporalAdjusters.previous(DayOfWeek.MONDAY)).minusDays(2);
             if (today.getDayOfWeek() == DayOfWeek.MONDAY) saturday = today.minusDays(2);
             boolean weekend = low.contains(MoneyPhraseTranslatorMessages.CUOI_TUAN);
             LocalDate a = weekend ? saturday : today.minusDays(1), b = weekend ? saturday.plusDays(1) : today.minusDays(2);
@@ -293,7 +300,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
             return PhraseStep.say(MoneyPhraseTranslatorMessages.KHOAN_NAY_LA_NGAY_NAO_2.formatted(month.group(1)));
         // "sửa điện thoại 300k" là đi sửa đồ, không phải sửa khoản đã ghi
         var repair = MoneyPhraseTranslatorPatterns.SUA_THANH_KHOAN_LAI.matcher(g);
-        if (repair.matches() && low.startsWith(MoneyPhraseTranslatorMessages.SUA) && EverydayText.byLabel(expenseEntryService.latest(uid, 50), repair.group(1)) == null) return PhraseStep.as("chi " + spoken);
+        if (repair.matches() && low.startsWith(MoneyPhraseTranslatorMessages.SUA) && EverydayText.byLabel(expenseEntryService.latest(uid, ConversationLimits.OLDER_ENTRIES), repair.group(1)) == null) return PhraseStep.as("chi " + spoken);
         PhraseStep step = debtPhraseTranslator.debts(uid, spoken, g);
         if (step == null) step = debtPhraseTranslator.splits(spoken, g);
         if (step == null) step = budgetsAndWallets(uid, account, spoken, g);
@@ -321,9 +328,9 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         m = MoneyPhraseTranslatorPatterns.RUT_CHUYEN_NAP_TU.matcher(g);
         if (m.matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.CHUYEN_TU_VI_SANG.formatted(EverydayText.compact(s.substring(m.start(1), m.end(1))), s.substring(m.start(2), m.end(2)), s.substring(m.start(3))));
         for (String wallet : spending.walletNames(uid)) {
-            var out = Pattern.compile("^(?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + " (?:chuyen|rut) " + EverydayTextPatterns.AMT + " (?:qua|sang|ra|ve|vao) (?:vi )?(.+)$").matcher(g);
+            var out = MoneyPhraseTranslatorPatterns.moveOut(ChatLanguage.fold(wallet)).matcher(g);
             if (out.matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.CHUYEN_TU_VI_SANG.formatted(EverydayText.compact(s.substring(out.start(1), out.end(1))), wallet, s.substring(out.start(2))));
-            var by = Pattern.compile("^(.+) (?:bang|qua|tu|vao) " + Pattern.quote(ChatLanguage.fold(wallet)) + "$").matcher(g);
+            var by = MoneyPhraseTranslatorPatterns.paidWith(ChatLanguage.fold(wallet)).matcher(g);
             if (by.matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.TU_VI.formatted(s.substring(0, by.end(1)), wallet));
         }
         return null;
@@ -348,7 +355,7 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
         m = MoneyPhraseTranslatorPatterns.CONG_TY_SEP_BEN.matcher(g);
         if (m.matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.THU_TIEN.formatted(plain(s.substring(m.start(2), m.end(2))), s.substring(m.start(1), m.end(1))));
         m = MoneyPhraseTranslatorPatterns.DUOC_HOAN_TIEN.matcher(g);
-        if (m.matches() && EverydayText.byLabel(expenseEntryService.latest(uid, 50), m.group(1)) == null) return PhraseStep.as(MoneyPhraseTranslatorCommands.THU_HOAN_TIEN.formatted(plain(s.substring(m.start(2), m.end(2))), s.substring(m.start(1), m.end(1))));
+        if (m.matches() && EverydayText.byLabel(expenseEntryService.latest(uid, ConversationLimits.OLDER_ENTRIES), m.group(1)) == null) return PhraseStep.as(MoneyPhraseTranslatorCommands.THU_HOAN_TIEN.formatted(plain(s.substring(m.start(2), m.end(2))), s.substring(m.start(1), m.end(1))));
         return null;
     }
 

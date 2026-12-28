@@ -3,11 +3,13 @@ package vn.botnhacviec.keeping.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.keeping.constants.KeepingCodes;
 import vn.botnhacviec.keeping.constants.KeepingConstants;
 import vn.botnhacviec.keeping.constants.KeepingMessages;
 import vn.botnhacviec.keeping.domain.KeptItem;
@@ -100,8 +102,8 @@ public class KeepingHandlerImpl implements FeatureHandler {
         var before = keeping.all(message.userId()).stream().filter(k -> ChatLanguage.fold(k.getItem()).equals(ChatLanguage.fold(item))).findFirst().map(KeptItem::getPlace);
         var saved = keeping.add(message.userId(), item, place);
         open(message, saved, "");
-        if (before.isEmpty()) return FeatureResult.of("PLACE_ADD").with("item", item).with("place", place).say(KeepingMessages.SAVED.formatted(item, place, item));
-        return FeatureResult.of("PLACE_MOVE").with("item", item).with("place", place)
+        if (before.isEmpty()) return FeatureResult.of(KeepingCodes.PLACE_ADD).with(ResultFields.ITEM, item).with(ResultFields.PLACE, place).say(KeepingMessages.SAVED.formatted(item, place, item));
+        return FeatureResult.of(KeepingCodes.PLACE_MOVE).with(ResultFields.ITEM, item).with(ResultFields.PLACE, place)
                 .say(before.get().equalsIgnoreCase(place) ? KeepingMessages.SAME.formatted(item, place) : KeepingMessages.MOVED.formatted(item, place, before.get()));
     }
 
@@ -128,7 +130,7 @@ public class KeepingHandlerImpl implements FeatureHandler {
         var all = keeping.all(message.userId());
         if (LIST.matcher(said).matches()) return Optional.of(list(message, all));
         if (all.isEmpty()) return Optional.empty();
-        if (LATEST.matcher(said).matches()) return Optional.of(where(message, all.getFirst()).with("item", "latest"));
+        if (LATEST.matcher(said).matches()) return Optional.of(where(message, all.getFirst()).with(ResultFields.ITEM, "latest"));
         Matcher contents = CONTENTS.matcher(said);
         if (contents.matches()) return Optional.of(contents(message, message.original(contents, contents.group(1) != null ? 1 : 2), all));
         Matcher where = WHERE.matcher(said);
@@ -137,14 +139,14 @@ public class KeepingHandlerImpl implements FeatureHandler {
 
     private FeatureResult where(FeatureMessage message, KeptItem k) {
         open(message, k, "");
-        return FeatureResult.of("PLACE_QUERY").with("item", k.getItem()).say(KeepingMessages.WHERE.formatted(k.getItem(), k.getPlace(),
+        return FeatureResult.of(KeepingCodes.PLACE_QUERY).with(ResultFields.ITEM, k.getItem()).say(KeepingMessages.WHERE.formatted(k.getItem(), k.getPlace(),
                 k.getDetail() == null ? "" : KeepingMessages.DETAIL.formatted(k.getDetail()), k.getHolder() == null ? "" : KeepingMessages.HELD.formatted(k.getHolder())));
     }
 
     private FeatureResult list(FeatureMessage message, List<KeptItem> all) {
-        if (all.isEmpty()) return FeatureResult.of("PLACE_LIST").say(KeepingMessages.ALL_NONE);
+        if (all.isEmpty()) return FeatureResult.of(KeepingCodes.PLACE_LIST).say(KeepingMessages.ALL_NONE);
         open(message, all.getFirst(), "");
-        return FeatureResult.of("PLACE_LIST").say(KeepingMessages.ALL.formatted(all.stream().map(k -> KeepingMessages.ALL_LINE.formatted(k.getItem(), k.getPlace(),
+        return FeatureResult.of(KeepingCodes.PLACE_LIST).say(KeepingMessages.ALL.formatted(all.stream().map(k -> KeepingMessages.ALL_LINE.formatted(k.getItem(), k.getPlace(),
                 k.getHolder() == null ? "" : KeepingMessages.HELD.formatted(k.getHolder()))).collect(Collectors.joining())));
     }
 
@@ -152,7 +154,7 @@ public class KeepingHandlerImpl implements FeatureHandler {
         String wanted = ChatLanguage.fold(place);
         var there = all.stream().filter(k -> ChatLanguage.fold(k.getPlace()).contains(wanted) || wanted.contains(ChatLanguage.fold(k.getPlace()))).toList();
         if (!there.isEmpty()) open(message, there.getFirst(), "");
-        return FeatureResult.of("PLACE_LIST").with("place", place).say(there.isEmpty() ? KeepingMessages.IN_PLACE_NONE.formatted(place)
+        return FeatureResult.of(KeepingCodes.PLACE_LIST).with(ResultFields.PLACE, place).say(there.isEmpty() ? KeepingMessages.IN_PLACE_NONE.formatted(place)
                 : KeepingMessages.IN_PLACE.formatted(place, there.stream().map(KeptItem::getItem).collect(Collectors.joining(KeepingMessages.AND))));
     }
 
@@ -170,47 +172,47 @@ public class KeepingHandlerImpl implements FeatureHandler {
             String holder = message.original(lent, lent.group(1) != null ? 1 : 2);
             keeping.change(k, x -> x.setHolder(holder));
             open(message, k, "");
-            return Optional.of(set(k).with("holder", holder).say(KeepingMessages.LENT.formatted(k.getItem(), holder)));
+            return Optional.of(set(k).with(ResultFields.HOLDER, holder).say(KeepingMessages.LENT.formatted(k.getItem(), holder)));
         }
         if (RETURNED.matcher(said).matches() && k.getHolder() != null) {
             keeping.change(k, x -> x.setHolder(null));
             open(message, k, "");
-            return Optional.of(set(k).with("holder", "none").say(KeepingMessages.RETURNED.formatted(k.getItem(), k.getPlace())));
+            return Optional.of(set(k).with(ResultFields.HOLDER, "none").say(KeepingMessages.RETURNED.formatted(k.getItem(), k.getPlace())));
         }
         Matcher detail = DETAIL.matcher(said);
         if (!detail.matches()) return Optional.empty();
         String where = message.original(detail, 1);
         keeping.change(k, x -> x.setDetail(where));
         open(message, k, "");
-        return Optional.of(set(k).with("note", where).say(KeepingMessages.DETAIL_SET.formatted(k.getItem(), where)));
+        return Optional.of(set(k).with(ResultFields.NOTE, where).say(KeepingMessages.DETAIL_SET.formatted(k.getItem(), where)));
     }
 
     private static FeatureResult set(KeptItem k) {
-        return FeatureResult.of("PLACE_SET").with("item", k.getItem());
+        return FeatureResult.of(KeepingCodes.PLACE_SET).with(ResultFields.ITEM, k.getItem());
     }
 
     private FeatureResult move(FeatureMessage message, KeptItem k, String place) {
         String old = k.getPlace();
         keeping.move(k, place);
         open(message, k, "");
-        return FeatureResult.of("PLACE_MOVE").with("item", k.getItem()).with("place", place).say(KeepingMessages.MOVED.formatted(k.getItem(), place, old));
+        return FeatureResult.of(KeepingCodes.PLACE_MOVE).with(ResultFields.ITEM, k.getItem()).with(ResultFields.PLACE, place).say(KeepingMessages.MOVED.formatted(k.getItem(), place, old));
     }
 
     private Optional<FeatureResult> talk(FeatureMessage message, KeptItem k) {
         String said = message.folded();
         String before = k.getOldPlaces().isEmpty() ? KeepingMessages.NOTHING_BEFORE : String.join(KeepingMessages.AND, k.getOldPlaces());
-        if (BEFORE.matcher(said).matches()) return Optional.of(keep(message, k, FeatureResult.of("PLACE_HISTORY").with("item", k.getItem())
+        if (BEFORE.matcher(said).matches()) return Optional.of(keep(message, k, FeatureResult.of(KeepingCodes.PLACE_HISTORY).with(ResultFields.ITEM, k.getItem())
                 .say(k.getOldPlaces().isEmpty() ? KeepingMessages.HISTORY_NONE.formatted(k.getItem(), k.getPlace()) : KeepingMessages.HISTORY.formatted(k.getItem(), before, k.getPlace()))));
         if (OTHER.matcher(said).matches()) {
             var other = keeping.all(message.userId()).stream().filter(o -> !o.getId().equals(k.getId())).findFirst();
-            if (other.isPresent()) return Optional.of(where(message, other.get()).with("item", "other"));
+            if (other.isPresent()) return Optional.of(where(message, other.get()).with(ResultFields.ITEM, "other"));
         }
         if (REMOVE.matcher(said).matches()) {
             open(message, k, REMOVING);
             return Optional.of(FeatureResult.ask(KeepingMessages.ASK_REMOVE.formatted(k.getItem())));
         }
         if (LOCK.matcher(said).matches()) return Optional.of(keep(message, k, FeatureResult.ask(KeepingMessages.LOCK)));
-        if (LOST.matcher(said).matches()) return Optional.of(keep(message, k, FeatureResult.ask(KeepingMessages.LOST.formatted(before)).with("item", k.getItem())));
+        if (LOST.matcher(said).matches()) return Optional.of(keep(message, k, FeatureResult.ask(KeepingMessages.LOST.formatted(before)).with(ResultFields.ITEM, k.getItem())));
         return NOT_FOUND.matcher(said).matches() ? Optional.of(keep(message, k, FeatureResult.ask(KeepingMessages.NOT_FOUND.formatted(k.getPlace(), before)))) : Optional.empty();
     }
 
@@ -223,8 +225,8 @@ public class KeepingHandlerImpl implements FeatureHandler {
         boolean yes = ItemWordPatterns.YES.matcher(message.folded()).matches();
         if (!yes && !ItemWordPatterns.NO.matcher(message.folded()).matches()) return Optional.empty();
         contexts.close(message.accountId());
-        if (!yes) return Optional.of(FeatureResult.of("NONE").say(KeepingMessages.KEPT));
+        if (!yes) return Optional.of(FeatureResult.of(KeepingCodes.NONE).say(KeepingMessages.KEPT));
         keeping.remove(k);
-        return Optional.of(FeatureResult.of("PLACE_REMOVE").with("item", k.getItem()).say(KeepingMessages.REMOVED.formatted(k.getItem())));
+        return Optional.of(FeatureResult.of(KeepingCodes.PLACE_REMOVE).with(ResultFields.ITEM, k.getItem()).say(KeepingMessages.REMOVED.formatted(k.getItem())));
     }
 }

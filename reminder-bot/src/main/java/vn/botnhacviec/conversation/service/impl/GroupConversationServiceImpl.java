@@ -2,6 +2,8 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -11,6 +13,8 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.config.AppProperties;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.GroupConversationMessages;
 import vn.botnhacviec.conversation.constants.GroupConversationPatterns;
 import vn.botnhacviec.conversation.service.GroupConversationService;
@@ -21,6 +25,7 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.planner.service.PlannerTalkService;
 import vn.botnhacviec.team.domain.ShareLink;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.dto.TaskAssignment;
@@ -35,18 +40,19 @@ import vn.botnhacviec.user.service.UserService;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
 @Service
 public class GroupConversationServiceImpl implements GroupConversationService {
-
     private static final Logger log = LoggerFactory.getLogger(GroupConversationServiceImpl.class);
-    @org.springframework.beans.factory.annotation.Autowired
-    @org.springframework.context.annotation.Lazy
-    private vn.botnhacviec.planner.service.PlannerTalkService planner;
+    @Autowired
+    @Lazy
+    private PlannerTalkService planner;
 
     private final UserService users;
     private final TeamService team;
@@ -109,17 +115,17 @@ public class GroupConversationServiceImpl implements GroupConversationService {
             return;
         }
         switch (cmd) {
-            case "plan" -> planner.said(actor, ws, msg.externalChatId(), arg, adapter.supportsButtons()).ifPresent(reply::send);
-            case "start", "help", "huongdan" -> reply.send(OutgoingMessage.of(TeamReplyBuilder.groupHelp(botName())));
+            case ConversationWords.PLAN -> planner.said(actor, ws, msg.externalChatId(), arg, adapter.supportsButtons()).ifPresent(reply::send);
+            case ConversationWords.START, ConversationWords.HELP, ConversationWords.HUONGDAN -> reply.send(OutgoingMessage.of(TeamReplyBuilder.groupHelp(botName())));
             case "doi_han" -> {
                 moveDeadline(actor,ws,reply,focus.get(actor.account().getId(),ws.getId(),AssignedTask.class),arg);
             }
-            case "giao" -> assign(msg.text(), msg.text().indexOf(' ') < 0 ? msg.text().length() : msg.text().indexOf(' '), msg, actor, ws, reply);
-            case "tiendo", "progress" -> reply.send(TeamReplyBuilder.progress(team.progress(ws.getId()), team::nameOf,
+            case ConversationWords.GIAO -> assign(msg.text(), msg.text().indexOf(' ') < 0 ? msg.text().length() : msg.text().indexOf(' '), msg, actor, ws, reply);
+            case ConversationWords.TIENDO, ConversationWords.PROGRESS -> reply.send(TeamReplyBuilder.progress(team.progress(ws.getId()), team::nameOf,
                     ws.zone(), today(ws)));
-            case "xong", "done" -> change(arg, actor.user(), ws, reply, true);
-            case "huyviec" -> change(arg, actor.user(), ws, reply, false);
-            case "web" -> {
+            case ConversationWords.XONG, ConversationWords.DONE -> change(arg, actor.user(), ws, reply, true);
+            case ConversationWords.HUYVIEC -> change(arg, actor.user(), ws, reply, false);
+            case ConversationWords.WEB -> {
                 ShareLink link = team.createShareLink(ws.getId(), actor.user().getId());
                 reply.send(OutgoingMessage.of(GroupConversationMessages.XEM_TIEN_DO_NHOM_TREN.formatted(team.shareUrl(link))));
             }
@@ -138,10 +144,9 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         if(moved.isEmpty()) reply.send(OutgoingMessage.of(GroupConversationMessages.VIEC_DA_DOI_HOAC_BAN));
         else {
             focus.put(actor.account().getId(),ws.getId(),new AssignedTask(task.id(),deadline),time.now().getEpochSecond()+TalkTimeouts.CONTEXT_SECONDS);
-            reply.send(OutgoingMessage.of(GroupConversationMessages.DA_DOI_HAN_DEN.formatted(task.id(), moved.get().getTitle(), parsed.eventAt().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")))));
+            reply.send(OutgoingMessage.of(GroupConversationMessages.DA_DOI_HAN_DEN.formatted(task.id(), moved.get().getTitle(), parsed.eventAt().format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy")))));
         }
     }
-
 
     private boolean isBot(Mention m) {
         String me = props.telegram().username();
@@ -151,7 +156,7 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     /** Câu gọi đích danh bot, phần gọi tên thay bằng khoảng trắng để vị trí @tên không đổi. Null nếu không gọi bot. */
     private String addressed(IncomingMessage msg) {
         String text = msg.text();
-        if (text == null || text.isBlank() || text.length() > 1000) return null;
+        if (text == null || text.isBlank() || text.length() > ConversationLimits.MAX_GROUP_TEXT) return null;
         boolean called = false;
         var plain = new StringBuilder(text);
         for (Mention m : msg.mentions()) {
@@ -166,7 +171,6 @@ public class GroupConversationServiceImpl implements GroupConversationService {
         }
         return called ? plain.toString() : null;
     }
-
 
     private void speak(IncomingMessage msg, String plain, UserContext actor, Workspace ws, Reply reply) {
         var named = msg.mentions().stream().filter(m -> !isBot(m)).toList();
@@ -269,8 +273,8 @@ public class GroupConversationServiceImpl implements GroupConversationService {
     }
 
     private String lines(List<Task> tasks, Workspace ws) {
-        return String.join("\n", tasks.stream().limit(10).map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.LINES_TEXT : "⏳ #") + t.getId() + " " + t.getTitle() + " — " + team.nameOf(t.getAssigneeId())
-                + (t.getDeadline() == null ? "" : GroupConversationMessages.HAN.formatted(VnFormat.when(java.time.LocalDateTime.ofInstant(t.getDeadline(), ws.zone()), today(ws))))).toList());
+        return String.join("\n", tasks.stream().limit(ConversationLimits.GROUP_TASKS_SHOWN).map(t -> (t.isOverdue(time.now()) ? GroupConversationMessages.LINES_TEXT : "⏳ #") + t.getId() + " " + t.getTitle() + " — " + team.nameOf(t.getAssigneeId())
+                + (t.getDeadline() == null ? "" : GroupConversationMessages.HAN.formatted(VnFormat.when(LocalDateTime.ofInstant(t.getDeadline(), ws.zone()), today(ws))))).toList());
     }
 
     private OutgoingMessage pick(List<Task> hits, String example, Workspace ws) {

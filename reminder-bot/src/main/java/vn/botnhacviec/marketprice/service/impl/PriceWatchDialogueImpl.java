@@ -3,17 +3,20 @@ package vn.botnhacviec.marketprice.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.constants.WhenPatterns;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
-import vn.botnhacviec.feature.utils.WhenReader;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.marketprice.constants.PriceCodes;
 import vn.botnhacviec.marketprice.constants.PriceConstants;
 import vn.botnhacviec.marketprice.constants.PriceItem;
 import vn.botnhacviec.marketprice.constants.PriceKind;
 import vn.botnhacviec.marketprice.constants.PriceMessages;
+import vn.botnhacviec.marketprice.constants.PriceWords;
 import vn.botnhacviec.marketprice.domain.PriceWatch;
 import vn.botnhacviec.marketprice.domain.PriceWatchSetting;
 import vn.botnhacviec.marketprice.dto.PriceTalk;
@@ -70,10 +73,10 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
         }
         Matcher change = WATCH_CHANGE.matcher(message.folded());
         if (!change.matches()) return Optional.empty();
-        boolean down = change.group(2).equals("giam") || change.group(2).equals("xuong");
+        boolean down = change.group(2).equals(PriceWords.GIAM) || change.group(2).equals(PriceWords.XUONG);
         return item(message.original(change, 1)).map(i -> {
             var now = prices.quote(i).map(Quote::sell);
-            return now.isEmpty() ? watch(message, i, w -> { }, missing(i)) : alert(message, i, now.get(), down).as("PRICE_WATCH_ADD");
+            return now.isEmpty() ? watch(message, i, w -> { }, missing(i)) : alert(message, i, now.get(), down).as(PriceCodes.PRICE_WATCH_ADD);
         });
     }
 
@@ -85,7 +88,7 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
     private FeatureResult watch(FeatureMessage message, PriceItem item, Consumer<PriceWatch> change, String text) {
         var saved = watches.change(message.userId(), item, change);
         open(message, item);
-        return FeatureResult.of("PRICE_WATCH_ADD").with("kind", item.kind().code()).with("code", item.name()).say(saved.isEmpty() ? PriceMessages.LIMIT.formatted(PriceConstants.MAX_WATCHES) : text);
+        return FeatureResult.of(PriceCodes.PRICE_WATCH_ADD).with(ResultFields.KIND, item.kind().code()).with(ResultFields.CODE, item.name()).say(saved.isEmpty() ? PriceMessages.LIMIT.formatted(PriceConstants.MAX_WATCHES) : text);
     }
 
     private FeatureResult daily(FeatureMessage message, PriceItem item) {
@@ -125,7 +128,7 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
             w.setLastSide(null);
         });
         open(message, item);
-        var result = FeatureResult.of("PRICE_ALERT_SET").with("kind", item.kind().code()).with(below ? "below" : "above", price.stripTrailingZeros().toPlainString());
+        var result = FeatureResult.of(PriceCodes.PRICE_ALERT_SET).with(ResultFields.KIND, item.kind().code()).with(below ? "below" : "above", price.stripTrailingZeros().toPlainString());
         if (saved.isEmpty()) return result.say(PriceMessages.LIMIT.formatted(PriceConstants.MAX_WATCHES));
         String text = (below ? PriceMessages.ALERT_BELOW : PriceMessages.ALERT_ABOVE).formatted(PriceView.capital(item.label()), PriceView.money(price), saved.get().isOnceOnly() ? PriceMessages.ONCE : "");
         return result.say(prices.supported(item.kind()) ? text : text + "\n" + missing(item));
@@ -139,7 +142,7 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
         if (WATCH_OFF.matcher(said).matches()) {
             watches.clear(message.userId());
             contexts.close(message.accountId());
-            return Optional.of(FeatureResult.of("PRICE_WATCH_OFF").say(PriceMessages.WATCH_OFF));
+            return Optional.of(FeatureResult.of(PriceCodes.PRICE_WATCH_OFF).say(PriceMessages.WATCH_OFF));
         }
         Matcher more = WATCH_MORE.matcher(said);
         if (more.matches()) return item(message.original(more, 1)).map(i -> daily(message, i));
@@ -150,13 +153,13 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
         boolean anyGold = ANY_GOLD.matcher(less.group(1)).matches();
         watches.all(message.userId()).stream().filter(w -> anyGold ? w.getItem().kind() == PriceKind.GOLD : w.getItem() == removed.get()).forEach(watches::remove);
         open(message, item);
-        return Optional.of(FeatureResult.of("PRICE_WATCH_REMOVE").with("kind", removed.get().kind().code()).say(PriceMessages.WATCH_REMOVED.formatted(message.original(less, 1))));
+        return Optional.of(FeatureResult.of(PriceCodes.PRICE_WATCH_REMOVE).with(ResultFields.KIND, removed.get().kind().code()).say(PriceMessages.WATCH_REMOVED.formatted(message.original(less, 1))));
     }
 
     private FeatureResult show(FeatureMessage message, PriceItem item) {
         open(message, item);
         var all = watches.all(message.userId());
-        return FeatureResult.of("PRICE_WATCH_LIST").say(all.isEmpty() ? PriceMessages.WATCH_NONE : PriceMessages.WATCH_LIST.formatted(all.stream().map(w -> PriceMessages.WATCH_LINE.formatted(PriceView.capital(w.getItem().label()),
+        return FeatureResult.of(PriceCodes.PRICE_WATCH_LIST).say(all.isEmpty() ? PriceMessages.WATCH_NONE : PriceMessages.WATCH_LIST.formatted(all.stream().map(w -> PriceMessages.WATCH_LINE.formatted(PriceView.capital(w.getItem().label()),
                 w.isDaily() ? PriceMessages.LINE_DAILY : "", w.getBelow() == null ? "" : PriceMessages.LINE_BELOW.formatted(PriceView.money(w.getBelow())),
                 w.getAbove() == null ? "" : PriceMessages.LINE_ABOVE.formatted(PriceView.money(w.getAbove())))).collect(Collectors.joining())));
     }
@@ -167,17 +170,17 @@ public class PriceWatchDialogueImpl implements PriceDialogue {
         String said = message.folded();
         if (ONCE.matcher(said).matches()) {
             watches.change(message.userId(), item, w -> w.setOnceOnly(true));
-            return Optional.of(show(message, item).as("PRICE_ALERT_SET").with("once", true));
+            return Optional.of(show(message, item).as(PriceCodes.PRICE_ALERT_SET).with(ResultFields.ONCE, true));
         }
-        if (BIG_ONLY.matcher(said).matches()) return Optional.of(set(message, item, s -> s.setBigOnly(true)).with("min_change", true));
-        if (NO_WEEKEND.matcher(said).matches()) return Optional.of(set(message, item, s -> s.setWeekdaysOnly(true)).with("weekdays", true));
+        if (BIG_ONLY.matcher(said).matches()) return Optional.of(set(message, item, s -> s.setBigOnly(true)).with(ResultFields.MIN_CHANGE, true));
+        if (NO_WEEKEND.matcher(said).matches()) return Optional.of(set(message, item, s -> s.setWeekdaysOnly(true)).with(ResultFields.WEEKDAYS, true));
         if (!WhenPatterns.CLOCK.matcher(said).find()) return Optional.empty();
-        return when.time(message.text(), message.now()).map(at -> set(message, item, s -> s.setSendAt(at)).with("time", at));
+        return when.time(message.text(), message.now()).map(at -> set(message, item, s -> s.setSendAt(at)).with(ResultFields.TIME, at));
     }
 
     private FeatureResult set(FeatureMessage message, PriceItem item, Consumer<PriceWatchSetting> change) {
         watches.changeSetting(message.userId(), change);
         open(message, item);
-        return FeatureResult.of("PRICE_WATCH_SET").say(describe(message));
+        return FeatureResult.of(PriceCodes.PRICE_WATCH_SET).say(describe(message));
     }
 }

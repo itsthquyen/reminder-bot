@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
@@ -13,8 +14,10 @@ import vn.botnhacviec.feature.utils.ItemWords;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.medicine.constants.DoseStatus;
+import vn.botnhacviec.medicine.constants.MedicineCodes;
 import vn.botnhacviec.medicine.constants.MedicineConstants;
 import vn.botnhacviec.medicine.constants.MedicineMessages;
+import vn.botnhacviec.medicine.constants.MedicineWords;
 import vn.botnhacviec.medicine.domain.Medicine;
 import vn.botnhacviec.medicine.service.MedicineReportReader;
 import vn.botnhacviec.medicine.service.MedicineService;
@@ -24,12 +27,15 @@ import vn.botnhacviec.nag.service.NagService;
 import vn.botnhacviec.phraseguess.service.IntentGuesserService;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
+import java.util.stream.Stream;
 
 import static vn.botnhacviec.medicine.constants.MedicinePatterns.*;
 
@@ -117,7 +123,7 @@ public class MedicineHandlerImpl implements FeatureHandler {
             if (hasStock) x.setStock(count(stock.group(1)));
         });
         open(message, m, "");
-        return FeatureResult.of("MEDICINE_ADD").with("name", name).say(MedicineMessages.ADDED.formatted(MedicineView.name(m), describe(m)));
+        return FeatureResult.of(MedicineCodes.MEDICINE_ADD).with(ResultFields.NAME, name).say(MedicineMessages.ADDED.formatted(MedicineView.name(m), describe(m)));
     }
 
     private static void setDose(Medicine medicine, Matcher dose) {
@@ -127,11 +133,11 @@ public class MedicineHandlerImpl implements FeatureHandler {
 
     private static BigDecimal count(String said) {
         return switch (said) {
-            case "nua" -> new BigDecimal("0.5");
-            case "mot" -> BigDecimal.ONE;
-            case "hai" -> BigDecimal.TWO;
-            case "ba" -> new BigDecimal(3);
-            case "bon" -> new BigDecimal(4);
+            case MedicineWords.NUA -> new BigDecimal("0.5");
+            case MedicineWords.MOT -> BigDecimal.ONE;
+            case MedicineWords.HAI -> BigDecimal.TWO;
+            case MedicineWords.BA -> new BigDecimal(3);
+            case MedicineWords.BON -> new BigDecimal(4);
             default -> new BigDecimal(said.replace(',', '.'));
         };
     }
@@ -145,12 +151,12 @@ public class MedicineHandlerImpl implements FeatureHandler {
         if (SKIP.matcher(said).matches()) {
             medicines.record(message.context(), m, DoseStatus.SKIPPED);
             open(message, m, "");
-            return Optional.of(named("DOSE_SKIP", m).say(MedicineMessages.SKIPPED.formatted(MedicineView.name(m))));
+            return Optional.of(named(MedicineCodes.DOSE_SKIP, m).say(MedicineMessages.SKIPPED.formatted(MedicineView.name(m))));
         }
         if (UNDO.matcher(said).matches()) {
             boolean undone = medicines.undoTaken(message.context(), m);
             open(message, m, MedicineConstants.DUE_STEP);
-            return Optional.of(undone ? named("DOSE_UNDO", m).say(MedicineMessages.UNDONE.formatted(MedicineView.name(m))) : FeatureResult.ask(MedicineMessages.NOTHING_TO_UNDO));
+            return Optional.of(undone ? named(MedicineCodes.DOSE_UNDO, m).say(MedicineMessages.UNDONE.formatted(MedicineView.name(m))) : FeatureResult.ask(MedicineMessages.NOTHING_TO_UNDO));
         }
         var snooze = SNOOZE.matcher(said);
         if (snooze.matches()) {
@@ -158,7 +164,7 @@ public class MedicineHandlerImpl implements FeatureHandler {
             nags.enable(message.userId(), m.getReminderId(), null, 1);
             nags.snooze(m.getReminderId(), minutes);
             open(message, m, MedicineConstants.DUE_STEP);
-            return Optional.of(named("DOSE_SNOOZE", m).with("minutes", minutes).say(MedicineMessages.SNOOZED.formatted(VnFormat.duration(minutes), MedicineView.name(m))));
+            return Optional.of(named(MedicineCodes.DOSE_SNOOZE, m).with(ResultFields.MINUTES, minutes).say(MedicineMessages.SNOOZED.formatted(VnFormat.duration(minutes), MedicineView.name(m))));
         }
         var missed = MISSED.matcher(said);
         if (!missed.matches()) return Optional.empty();
@@ -166,13 +172,13 @@ public class MedicineHandlerImpl implements FeatureHandler {
         LocalTime at = medicines.times(m).stream().filter(t -> DoseTimes.partOf(t).equals(part)).findFirst().orElse(DoseTimes.usual(part));
         medicines.missed(message.context(), m, at);
         open(message, m, "");
-        return Optional.of(named("DOSE_MISSED", m).say(MedicineMessages.MISSED.formatted(MedicineView.name(m), VnFormat.time(at))));
+        return Optional.of(named(MedicineCodes.DOSE_MISSED, m).say(MedicineMessages.MISSED.formatted(MedicineView.name(m), VnFormat.time(at))));
     }
 
     private FeatureResult taken(FeatureMessage message, Medicine m) {
         boolean recorded = medicines.record(message.context(), m, DoseStatus.TAKEN);
         open(message, m, MedicineConstants.TAKEN_STEP);
-        if (!recorded) return named("DOSE_TAKEN", m).say(MedicineMessages.ALREADY_TAKEN);
+        if (!recorded) return named(MedicineCodes.DOSE_TAKEN, m).say(MedicineMessages.ALREADY_TAKEN);
         var text = new StringBuilder(MedicineMessages.TAKEN.formatted(MedicineView.name(m), VnFormat.time(message.now().toLocalTime())));
         var left = medicines.daysLeft(m);
         if (left.isPresent() && m.getStock().signum() == 0) {
@@ -182,7 +188,7 @@ public class MedicineHandlerImpl implements FeatureHandler {
                 text.append("\n").append(MedicineMessages.FINISHED.formatted(MedicineView.name(m)));
             }
         } else if (left.isPresent() && left.get() <= m.getLowStockDays() && !m.isUntilEmpty()) text.append(MedicineMessages.LOW_STOCK.formatted(MedicineView.name(m), left.get()));
-        return named("DOSE_TAKEN", m).say(text.toString());
+        return named(MedicineCodes.DOSE_TAKEN, m).say(text.toString());
     }
 
     // ------------------------------------------------------------------ giờ uống
@@ -193,7 +199,7 @@ public class MedicineHandlerImpl implements FeatureHandler {
             var times = medicines.times(m);
             medicines.setEveryDays(message.context(), m, 2);
             String note = times.size() > 1 ? MedicineMessages.EVERY_ONE_TIME.formatted(VnFormat.time(times.getFirst())) : "";
-            return Optional.of(changed(message, m, note).with("every", "2d"));
+            return Optional.of(changed(message, m, note).with(ResultFields.EVERY, "2d"));
         }
         var remove = REMOVE_PART.matcher(said);
         if (remove.matches()) return Optional.of(removePart(message, m, remove.group(1)));
@@ -202,30 +208,30 @@ public class MedicineHandlerImpl implements FeatureHandler {
             var wanted = DoseTimes.parse(change.group(1));
             if (wanted.isEmpty()) return Optional.empty();
             medicines.setTimes(message.context(), m, wanted.size() > 1 ? wanted : replaceNearest(medicines.times(m), wanted.getFirst()));
-            return Optional.of(changed(message, m, "").with("time", wanted.getFirst()));
+            return Optional.of(changed(message, m, "").with(ResultFields.TIME, wanted.getFirst()));
         }
         var days = FOR_DAYS.matcher(said);
-        if (days.matches()) return Optional.of(set(message, m, x -> x.setEndOn(message.today().plusDays(Integer.parseInt(days.group(1)) - 1L))).with("days", days.group(1)));
+        if (days.matches()) return Optional.of(set(message, m, x -> x.setEndOn(message.today().plusDays(Integer.parseInt(days.group(1)) - 1L))).with(ResultFields.DAYS, days.group(1)));
         if (!UNTIL_EMPTY.matcher(said).matches()) return Optional.empty();
-        var result = set(message, m, x -> x.setUntilEmpty(true)).with("until", "stock_out");
+        var result = set(message, m, x -> x.setUntilEmpty(true)).with(ResultFields.UNTIL, "stock_out");
         return Optional.of(m.getStock() == null ? result.say(MedicineMessages.ASK_STOCK_FIRST.formatted(MedicineView.name(m), m.getUnit())) : result);
     }
 
     private static List<LocalTime> replaceNearest(List<LocalTime> times, LocalTime wanted) {
-        var nearest = times.stream().min(java.util.Comparator.comparingLong(t -> Math.abs(java.time.Duration.between(t, wanted).toMinutes()))).orElse(wanted);
-        return java.util.stream.Stream.concat(times.stream().filter(t -> !t.equals(nearest)), java.util.stream.Stream.of(wanted)).sorted().toList();
+        var nearest = times.stream().min(Comparator.comparingLong(t -> Math.abs(Duration.between(t, wanted).toMinutes()))).orElse(wanted);
+        return Stream.concat(times.stream().filter(t -> !t.equals(nearest)), Stream.of(wanted)).sorted().toList();
     }
 
     private FeatureResult removePart(FeatureMessage message, Medicine m, String part) {
         var times = medicines.times(m);
         var kept = times.stream().filter(t -> !DoseTimes.partOf(t).equals(part)).toList();
-        var result = named("MEDICINE_SET", m).with("remove", MedicineConstants.PART_CODES.get(part));
+        var result = named(MedicineCodes.MEDICINE_SET, m).with(ResultFields.REMOVE, MedicineConstants.PART_CODES.get(part));
         open(message, m, "");
         String spoken = MedicineConstants.PART_NAMES.get(part);
         if (kept.size() == times.size()) return result.say(MedicineMessages.NO_SUCH_TIME.formatted(MedicineView.name(m), spoken, MedicineView.times(times)));
         if (kept.isEmpty()) return result.say(MedicineMessages.CANNOT_REMOVE.formatted(MedicineView.name(m), m.getName()));
         medicines.setTimes(message.context(), m, kept);
-        return changed(message, m, "").with("remove", MedicineConstants.PART_CODES.get(part));
+        return changed(message, m, "").with(ResultFields.REMOVE, MedicineConstants.PART_CODES.get(part));
     }
 
     // ------------------------------------------------------------------ liều lượng, số còn
@@ -241,19 +247,19 @@ public class MedicineHandlerImpl implements FeatureHandler {
                 if (hasDose) setDose(x, dose);
                 if (hasStock) x.setStock(count(stock.group(1)));
             });
-            return Optional.of(result.with("dose", hasDose ? count(dose.group(1)).toPlainString() : null).with("stock", hasStock ? stock.group(1) : null));
+            return Optional.of(result.with(ResultFields.DOSE, hasDose ? count(dose.group(1)).toPlainString() : null).with(ResultFields.STOCK, hasStock ? stock.group(1) : null));
         }
         var only = DOSE_ONLY.matcher(said);
-        if (only.matches()) return Optional.of(set(message, m, x -> setDose(x, only)).with("dose", count(only.group(1)).toPlainString()));
-        if (OUT.matcher(said).matches()) return Optional.of(set(message, m, x -> x.setStock(BigDecimal.ZERO)).with("stock", 0));
+        if (only.matches()) return Optional.of(set(message, m, x -> setDose(x, only)).with(ResultFields.DOSE, count(only.group(1)).toPlainString()));
+        if (OUT.matcher(said).matches()) return Optional.of(set(message, m, x -> x.setStock(BigDecimal.ZERO)).with(ResultFields.STOCK, 0));
         var more = BOUGHT_MORE.matcher(said);
         if (more.matches()) {
             var result = set(message, m, x -> x.setStock((x.getStock() == null ? BigDecimal.ZERO : x.getStock()).add(new BigDecimal(more.group(1)))));
-            return Optional.of(result.as("MEDICINE_STOCK_ADD").with("count", more.group(1)));
+            return Optional.of(result.as(MedicineCodes.MEDICINE_STOCK_ADD).with(ResultFields.COUNT, more.group(1)));
         }
         if (BOUGHT_BOX.matcher(said).matches()) return Optional.of(keep(message, m, FeatureResult.ask(MedicineMessages.ASK_COUNT)));
         var low = LOW_STOCK.matcher(said);
-        if (low.matches()) return Optional.of(set(message, m, x -> x.setLowStockDays(Integer.parseInt(low.group(1)))).with("low_stock_days", low.group(1)));
+        if (low.matches()) return Optional.of(set(message, m, x -> x.setLowStockDays(Integer.parseInt(low.group(1)))).with(ResultFields.LOW_STOCK_DAYS, low.group(1)));
         var cost = MoneyWordsReader.first(message.text());
         if (!COST.matcher(said).matches() || cost.isEmpty()) return Optional.empty();
         return Optional.of(FeatureResult.command(MedicineMessages.EXPENSE_COMMAND.formatted(m.getName(), cost.getAsLong())));
@@ -266,19 +272,19 @@ public class MedicineHandlerImpl implements FeatureHandler {
         var meal = WITH_MEAL.matcher(said);
         if (meal.matches()) {
             String note = message.original(meal, 1);
-            return Optional.of(set(message, m, x -> x.setNote(note)).with("note", note));
+            return Optional.of(set(message, m, x -> x.setNote(note)).with(ResultFields.NOTE, note));
         }
         var person = OF_PERSON.matcher(said);
         if (person.matches()) {
             String who = message.original(person, 1);
-            return Optional.of(set(message, m, x -> x.setPerson(who)).with("name", m.getName()).with("person", who));
+            return Optional.of(set(message, m, x -> x.setPerson(who)).with(ResultFields.NAME, m.getName()).with(ResultFields.PERSON, who));
         }
         if (UNTIL_DONE.matcher(said).matches()) {
             var nag = nags.enable(message.userId(), m.getReminderId(), null, null);
             open(message, m, "");
-            return Optional.of(FeatureResult.of("NAG_ON").with("item", m.getName()).say(MedicineMessages.NAG_ON.formatted(MedicineView.name(m), VnFormat.duration(nag.everyMinutes()))));
+            return Optional.of(FeatureResult.of(MedicineCodes.NAG_ON).with(ResultFields.ITEM, m.getName()).say(MedicineMessages.NAG_ON.formatted(MedicineView.name(m), VnFormat.duration(nag.everyMinutes()))));
         }
-        if (SAVE.matcher(said).matches()) return Optional.of(keep(message, m, FeatureResult.of("ACK").say(MedicineMessages.SAVED)));
+        if (SAVE.matcher(said).matches()) return Optional.of(keep(message, m, FeatureResult.of(MedicineCodes.ACK).say(MedicineMessages.SAVED)));
         var stop = STOP_ALL.matcher(said);
         if (stop.matches()) {
             var chosen = stop.group(1) == null ? Optional.of(m) : ItemWords.find(medicines.active(message.userId()), Medicine::getName, stop.group(1));
@@ -292,15 +298,15 @@ public class MedicineHandlerImpl implements FeatureHandler {
     }
 
     private Optional<FeatureResult> confirm(FeatureMessage message, Medicine m, boolean stopping) {
-        if (ItemWordPatterns.NO.matcher(message.folded()).matches()) return Optional.of(keep(message, m, FeatureResult.of("NONE").say(MedicineMessages.KEPT)));
+        if (ItemWordPatterns.NO.matcher(message.folded()).matches()) return Optional.of(keep(message, m, FeatureResult.of(MedicineCodes.NONE).say(MedicineMessages.KEPT)));
         if (!ItemWordPatterns.YES.matcher(message.folded()).matches()) return Optional.empty();
         if (stopping) {
             medicines.stop(message.context(), m);
             contexts.close(message.accountId());
-            return Optional.of(named("MEDICINE_STOP", m).say(MedicineMessages.STOPPED.formatted(MedicineView.name(m))));
+            return Optional.of(named(MedicineCodes.MEDICINE_STOP, m).say(MedicineMessages.STOPPED.formatted(MedicineView.name(m))));
         }
         medicines.clearDoses(message.userId());
-        return Optional.of(keep(message, m, FeatureResult.of("DOSE_LOG_CLEAR").say(MedicineMessages.CLEARED)));
+        return Optional.of(keep(message, m, FeatureResult.of(MedicineCodes.DOSE_LOG_CLEAR).say(MedicineMessages.CLEARED)));
     }
 
     // ------------------------------------------------------------------ dùng chung
@@ -312,7 +318,7 @@ public class MedicineHandlerImpl implements FeatureHandler {
 
     private FeatureResult changed(FeatureMessage message, Medicine m, String note) {
         open(message, m, "");
-        return named("MEDICINE_SET", m).say(MedicineMessages.CHANGED.formatted(MedicineView.name(m), describe(m)) + note);
+        return named(MedicineCodes.MEDICINE_SET, m).say(MedicineMessages.CHANGED.formatted(MedicineView.name(m), describe(m)) + note);
     }
 
     private String describe(Medicine m) {
@@ -329,6 +335,6 @@ public class MedicineHandlerImpl implements FeatureHandler {
     }
 
     private static FeatureResult named(String action, Medicine m) {
-        return FeatureResult.of(action).with("name", m.getName());
+        return FeatureResult.of(action).with(ResultFields.NAME, m.getName());
     }
 }

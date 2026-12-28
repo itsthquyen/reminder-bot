@@ -4,13 +4,15 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.expense.dto.DebtBalance;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
-import vn.botnhacviec.feature.utils.WhenReader;
+import vn.botnhacviec.messagedraft.constants.DraftCodes;
 import vn.botnhacviec.messagedraft.constants.DraftConstants;
 import vn.botnhacviec.messagedraft.constants.DraftKind;
 import vn.botnhacviec.messagedraft.constants.DraftMessages;
@@ -25,6 +27,7 @@ import vn.botnhacviec.messagedraft.service.DraftWriter;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
@@ -74,7 +77,7 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         if (draft.isEmpty() && LONG_WRITING.matcher(message.folded()).matches()) return Optional.of(FeatureResult.ask(DraftMessages.ONLY_SHORT));
         return draft.map(d -> {
             contexts.open(message.accountId(), kind(), DraftConstants.TALK_STEP, d.pack());
-            return FeatureResult.of("DRAFT_NEW").with("kind", d.kind().code()).with("recipient", d.get(Draft.TO)).say(DraftMessages.DRAFT.formatted(writer.write(d)) + DraftMessages.CHANGE);
+            return FeatureResult.of(DraftCodes.DRAFT_NEW).with(ResultFields.KIND, d.kind().code()).with(ResultFields.RECIPIENT, d.get(Draft.TO)).say(DraftMessages.DRAFT.formatted(writer.write(d)) + DraftMessages.CHANGE);
         });
     }
 
@@ -87,7 +90,7 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
         }
         Matcher refuse = REFUSE.matcher(said);
         if (refuse.matches()) {
-            var amount = refuse.group(2) == null ? java.util.OptionalLong.empty() : MoneyWordsReader.first(message.original(refuse, 2));
+            var amount = refuse.group(2) == null ? OptionalLong.empty() : MoneyWordsReader.first(message.original(refuse, 2));
             return Optional.of(Draft.of(DraftKind.REFUSE, DraftTone.POLITE).with(Draft.TO, message.original(refuse, 1)).with(Draft.AMOUNT, amount.isPresent() ? money(amount.getAsLong()) : ""));
         }
         Matcher last = DEBT_LAST.matcher(said);
@@ -144,6 +147,6 @@ public class MessageDraftHandlerImpl implements FeatureHandler {
 
     private FeatureResult mine(FeatureMessage message) {
         var all = saved.findByUserIdOrderByIdDesc(message.userId());
-        return FeatureResult.of("DRAFT_LIST").say(all.isEmpty() ? DraftMessages.LIST_NONE : DraftMessages.LIST.formatted(all.stream().limit(DraftConstants.MAX_LISTED).map(MessageDraft::getText).map(DraftMessages.LIST_LINE::formatted).collect(Collectors.joining())));
+        return FeatureResult.of(DraftCodes.DRAFT_LIST).say(all.isEmpty() ? DraftMessages.LIST_NONE : DraftMessages.LIST.formatted(all.stream().limit(DraftConstants.MAX_LISTED).map(MessageDraft::getText).map(DraftMessages.LIST_LINE::formatted).collect(Collectors.joining())));
     }
 }

@@ -1,17 +1,22 @@
 package vn.botnhacviec.conversation.utils;
 
+import vn.botnhacviec.common.constants.TimeUnits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.FollowUpTextMessages;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
-import java.time.*;
-import java.util.*;
+import java.time.DayOfWeek;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.StringJoiner;
 
 public final class FollowUpText {
-
 
     // ------------------------------------------------------------------ từ đệm
 
@@ -25,8 +30,6 @@ public final class FollowUpText {
         }
         public boolean has(String word, boolean plain) { return exact.contains(word) || plain && folded.contains(word); }
     }
-
-
 
     public static final Words TIME_FILL = Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpTextMessages.VAO_LUC_GIO_LICH_CUNG);
 
@@ -50,11 +53,6 @@ public final class FollowUpText {
         }
         return out;
     }
-
-
-
-
-
 
     public record Timed(String phrase, String rest) {
         public boolean clock() { return FollowUpTextPatterns.CLOCK.matcher(phrase).find(); }
@@ -82,9 +80,9 @@ public final class FollowUpText {
         String rest = n.substring(0, m.start()) + " " + n.substring(m.end());
         if (m.group(4) != null) return new Span(60, rest, false);
         String unit = TextNormalizer.fold(TextNormalizer.lower(m.group(2))), count = TextNormalizer.fold(TextNormalizer.lower(m.group(1)));
-        double k = count.equals("nua") ? .5 : count.equals("mot") ? 1 : Integer.parseInt(count);
+        double k = count.equals(ConversationWords.NUA) ? .5 : count.equals(ConversationWords.MOT) ? 1 : Integer.parseInt(count);
         if (m.group(3) != null) k += .5;
-        return new Span(Math.round(k * (unit.startsWith("p") ? 1 : unit.startsWith("ngay") ? 1440 : unit.startsWith("tuan") ? 10080 : 60)), rest, unit.equals("gio") && !count.equals("nua"));
+        return new Span(Math.round(k * (unit.startsWith("p") ? 1 : unit.startsWith(ConversationWords.NGAY) ? TimeUnits.MINUTES_PER_DAY : unit.startsWith(ConversationWords.TUAN) ? TimeUnits.MINUTES_PER_WEEK : 60)), rest, unit.equals(ConversationWords.GIO) && !count.equals(ConversationWords.NUA));
     }
 
     public static boolean marked(String raw) {

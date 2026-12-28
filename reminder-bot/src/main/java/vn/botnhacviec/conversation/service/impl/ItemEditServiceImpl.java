@@ -6,6 +6,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.ItemEditMessages;
 import vn.botnhacviec.conversation.constants.ItemEditPatterns;
 import vn.botnhacviec.conversation.dto.ItemEditStep;
@@ -64,8 +65,6 @@ public class ItemEditServiceImpl implements ItemEditService {
         this.time = time;
     }
 
-
-
     @Override
     public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw) {
         ShownItems current = focus.get(account, FocusSlot.SHOWN_ITEMS,ShownItems.class);
@@ -108,7 +107,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                 int n = ItemEditText.position(ordinal.group(2), current.ids().size());
                 if (n < 1 || n > current.ids().size()) return ItemEditText.say(ItemEditMessages.KHONG_CO_VI_TRI_NAY);
                 String id = current.ids().get(n - 1).toString();
-                boolean remove = ordinal.group(1) == null ? current.step() == ItemEditStep.CHOOSE_DELETE : ordinal.group(1).equals("xoa");
+                boolean remove = ordinal.group(1) == null ? current.step() == ItemEditStep.CHOOSE_DELETE : ordinal.group(1).equals(ConversationWords.XOA);
                 if (remove && ordinal.group(3) == null) return itemDeletionService.askDelete(user, account, current, id, false);
                 if (remove || current.step() == ItemEditStep.CHOOSE_DELETE) {
                     shownItemMemoryService.clear(account);
@@ -118,17 +117,17 @@ public class ItemEditServiceImpl implements ItemEditService {
                 text = ItemEditMessages.SUA.formatted(id, (ordinal.group(3) == null ? "" : ItemEditMessages.THANH.formatted(normalized.substring(ordinal.start(3)))));
             }
             if (ItemEditPatterns.CAI_MUC_LICH_GHI.matcher(command).matches()) {
-                if (command.contains("lich") && !current.reminder() || command.contains("ghi chu") && current.reminder())
+                if (command.contains(ConversationWords.LICH) && !current.reminder() || command.contains(ConversationWords.GHI_CHU) && current.reminder())
                     return ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI);
                 return itemDeletionService.askDelete(user, account, current, null, false);
             }
             var shift = ItemEditPatterns.SHIFT.matcher(command);
             if (current.reminder() && shift.matches()) {
-                int hour = switch (shift.group(1)) { case "sang" -> 8; case "chieu" -> 14; default -> 20; };
+                int hour = switch (shift.group(1)) { case ConversationWords.SANG -> 8; case ConversationWords.CHIEU -> 14; default -> 20; };
                 text = ItemEditMessages.DOI_SANG_THU.formatted(shift.group(2), hour);
             }
             if (ItemEditPatterns.SUA_DOI_CHINH_LAI.matcher(command).matches()
-                    && current.reminder() == command.contains("ghi chu") && !command.contains("#"))
+                    && current.reminder() == command.contains(ConversationWords.GHI_CHU) && !command.contains("#"))
                 return ItemEditText.say(ItemEditMessages.KHAC_LOAI_MUC_VUA_XEM);
             f = ChatLanguage.fold(text);
         }
@@ -138,7 +137,7 @@ public class ItemEditServiceImpl implements ItemEditService {
         if(title.isPresent()) {
             var request=title.get();
             long id=request.id();
-            boolean explicitNote=request.type().equals("ghi chu") || request.type().equals("anh");
+            boolean explicitNote=request.type().equals(ConversationWords.GHI_CHU) || request.type().equals(ConversationWords.ANH);
             if(!explicitNote && !request.type().isEmpty()) return Optional.empty();
             boolean focused=current!=null && !current.reminder() && current.ids().contains(id);
             if(!focused || explicitNote) {
@@ -146,7 +145,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                 if(item.isEmpty()) return explicitNote?ItemEditText.say(ItemEditMessages.KHONG_TIM_THAY_GHI_CHU.formatted(id)):Optional.empty();
                 if(!explicitNote && focus.hasEntry(user.getId(),id))
                     return ItemEditText.say(ItemEditMessages.BAN_CO_CA_GHI_CHU.formatted(id, id, id));
-                if(request.type().equals("anh") && !item.get().isPhoto()) return ItemEditText.say(ItemEditMessages.MUC_NAY_KHONG_PHAI_ANH);
+                if(request.type().equals(ConversationWords.ANH) && !item.get().isPhoto()) return ItemEditText.say(ItemEditMessages.MUC_NAY_KHONG_PHAI_ANH);
                 var version=focused && current.versions()!=null?current.versions().get(id):
                         notes.deletionTarget(user.getId(),id).map(NoteDeletionTarget::updatedAt).orElse(null);
                 if(version==null || !notes.updateUnchanged(user.getId(),id,request.title(),version))
@@ -155,7 +154,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                 return Optional.of(ItemActions.note(ItemEditMessages.DA_SUA.formatted((item.get().isPhoto()?ItemEditMessages.CHU_THICH_ANH:ItemEditMessages.GHI_CHU), id),id));
             }
         }
-        if(f.startsWith("sua dong ") || current==null && f.equals("doi tong")) return Optional.empty();
+        if(f.startsWith(ConversationWords.SUA_DONG_) || current==null && f.equals(ConversationWords.DOI_TONG)) return Optional.empty();
         if(current==null && ItemEditPatterns.TR_NGHIN_TRIEU.matcher(f).matches() && ItemEditPatterns.SUA_DOI_LAI_THANH.matcher(f).matches()) return Optional.empty();
         if(current!=null && current.reminder() && ItemEditPatterns.RIENG_MAI_HOM_NAY.matcher(command).matches()) {
             var parsed=parser.parse(command.substring(6)+" nhac",time.nowIn(user.zone()));
@@ -163,7 +162,7 @@ public class ItemEditServiceImpl implements ItemEditService {
             return ItemEditText.say(reminders.changeOccurrence(user,current.ids().getFirst(),parsed.eventAt())
                     ?ItemEditMessages.DA_DOI_RIENG_LAN_NHAC:ItemEditMessages.CHI_DOI_DUOC_LAN_LAP);
         }
-        if (command.equals("xac nhan xoa")) {
+        if (command.equals(ConversationWords.XAC_NHAN_XOA)) {
             return itemDeletionService.confirmDelete(user, account, current);
         }
         if (current != null && (current.step() == ItemEditStep.CHOOSE_DELETE || current.step() == ItemEditStep.CONFIRM_DELETE)) {
@@ -187,7 +186,7 @@ public class ItemEditServiceImpl implements ItemEditService {
                 shownItemMemoryService.clear(account);
                 return ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI);
             }
-            return itemDeletionService.askDelete(user, account, current, deletion.group(1), command.contains(" anh"));
+            return itemDeletionService.askDelete(user, account, current, deletion.group(1), command.contains(ConversationWords.SAU_ANH));
         }
         if (current != null && (current.step() == ItemEditStep.CHOOSE_DELETE || current.step() == ItemEditStep.CONFIRM_DELETE)) {
             shownItemMemoryService.clear(account);
@@ -288,8 +287,6 @@ public class ItemEditServiceImpl implements ItemEditService {
         shownItemMemoryService.remember(account, new ShownItems(current.reminder(), ids, ItemEditStep.EDIT, time.now().plusSeconds(TalkTimeouts.CONFIRMATION_SECONDS), null,current.versions()));
     }
 
-
-
     private Optional<OutgoingMessage> changeTime(AppUser user, Long account, long id, String value,Instant shown) {
         var target = reminders.upcoming(user.getId()).stream().filter(r -> r.getId() == id).findFirst();
         if (target.isEmpty()) {
@@ -321,5 +318,4 @@ public class ItemEditServiceImpl implements ItemEditService {
         var r = changed.get();
         return Optional.of(ItemActions.reminder(ItemEditMessages.DA_SUA_LICH.formatted(r.getContent(), VnFormat.when(LocalDateTime.ofInstant(r.getEventAt(), user.zone()), now.toLocalDate()), plans.conflict(user,LocalDateTime.ofInstant(r.getEventAt(), user.zone()),id)), id));
     }
-
 }

@@ -1,13 +1,17 @@
 package vn.botnhacviec.language.dto;
 
+import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.language.utils.LunarCalendar;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.MonthDay;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
@@ -73,7 +77,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         return new Recurrence(Freq.LUNAR, null, day, time, null, month, List.of());
     }
 
-    public static Recurrence yearly(java.time.MonthDay date, LocalTime time) {
+    public static Recurrence yearly(MonthDay date, LocalTime time) {
         return new Recurrence(Freq.YEARLY,null,0,time,date.atYear(2000),0,List.of());
     }
 
@@ -100,7 +104,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
             case INTERVAL -> {
                 LocalDateTime first=anchor.atTime(time);
                 if (after.isBefore(first)) return first;
-                long elapsed=java.time.temporal.ChronoUnit.MINUTES.between(first,after);
+                long elapsed=ChronoUnit.MINUTES.between(first,after);
                 return first.plusMinutes((elapsed / intervalMinutes + 1) * intervalMinutes);
             }
             case LUNAR -> {
@@ -108,7 +112,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
                 return c.isAfter(after) ? c : lunarDate(start.plusDays(1)).atTime(time);
             }
             case YEARLY -> {
-                var date=java.time.MonthDay.from(anchor);
+                var date=MonthDay.from(anchor);
                 var candidate=date.atYear(start.getYear()).atTime(time);
                 return candidate.isAfter(after) ? candidate : date.atYear(start.getYear()+1).atTime(time);
             }
@@ -160,7 +164,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
             case MONTHLY -> "MONTHLY|" + monthDay + "|" + time.format(HM);
             case INTERVAL -> "INTERVAL|" + intervalMinutes + "|" + anchor + "|" + time.format(HM);
             case LUNAR -> "LUNAR|" + (monthDay == NEW_AND_FULL_MOON ? "1,15" : monthDay) + "|" + intervalMinutes + "|" + time.format(HM);
-            case YEARLY -> "YEARLY|" + java.time.MonthDay.from(anchor) + "|" + time.format(HM);
+            case YEARLY -> "YEARLY|" + MonthDay.from(anchor) + "|" + time.format(HM);
         };
     }
 
@@ -170,7 +174,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
         }
         String[] p = s.split("\\|");
         return switch (Freq.valueOf(p[0])) {
-            case DAILY -> dailyAt(java.util.Arrays.stream(p[1].split(",")).map(t->LocalTime.parse(t,HM)).toList());
+            case DAILY -> dailyAt(Arrays.stream(p[1].split(",")).map(t->LocalTime.parse(t,HM)).toList());
             case WEEKLY -> {
                 EnumSet<DayOfWeek> set = EnumSet.noneOf(DayOfWeek.class);
                 for (String c : p[1].split(",")) {
@@ -181,7 +185,7 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
             case MONTHLY -> monthly(Integer.parseInt(p[1]), LocalTime.parse(p[2], HM));
             case INTERVAL -> interval(LocalDate.parse(p[2]).atTime(LocalTime.parse(p[3],HM)),Integer.parseInt(p[1]));
             case LUNAR -> lunar(p[1].equals("1,15") ? NEW_AND_FULL_MOON : Integer.parseInt(p[1]), Integer.parseInt(p[2]), LocalTime.parse(p[3], HM));
-            case YEARLY -> yearly(java.time.MonthDay.parse(p[1]),LocalTime.parse(p[2],HM));
+            case YEARLY -> yearly(MonthDay.parse(p[1]),LocalTime.parse(p[2],HM));
         };
     }
 
@@ -202,9 +206,9 @@ public record Recurrence(Freq freq, Set<DayOfWeek> days, int monthDay, LocalTime
                     + (intervalMinutes == 0 ? " âm lịch hằng tháng " : " tháng " + (intervalMinutes == 1 ? "Giêng" : intervalMinutes == 12 ? "Chạp" : intervalMinutes) + " âm lịch hằng năm ") + t;
             case YEARLY -> "ngày " + anchor.format(DateTimeFormatter.ofPattern("dd/MM")) + " hằng năm " + t;
             case INTERVAL -> {
-                if (intervalMinutes % 10080 == 0) yield "mỗi " + intervalMinutes/10080 + " tuần " + t;
-                if (intervalMinutes % 1440 == 0) yield "mỗi " + intervalMinutes/1440 + " ngày " + t;
-                if (intervalMinutes % 60 == 0) yield "mỗi " + intervalMinutes/60 + " giờ";
+                if (intervalMinutes % TimeUnits.MINUTES_PER_WEEK == 0) yield "mỗi " + intervalMinutes/TimeUnits.MINUTES_PER_WEEK + " tuần " + t;
+                if (intervalMinutes % TimeUnits.MINUTES_PER_DAY == 0) yield "mỗi " + intervalMinutes/TimeUnits.MINUTES_PER_DAY + " ngày " + t;
+                if (intervalMinutes % TimeUnits.MINUTES_PER_HOUR == 0) yield "mỗi " + intervalMinutes/TimeUnits.MINUTES_PER_HOUR + " giờ";
                 yield "mỗi " + intervalMinutes + " phút";
             }
         };

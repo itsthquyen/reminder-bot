@@ -3,7 +3,6 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
-import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorCommands;
 import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorMessages;
 import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorPatterns;
@@ -21,9 +20,7 @@ import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.user.domain.AppUser;
 
-import java.time.*;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.LocalDate;
 
 @Service
 public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator {
@@ -61,7 +58,7 @@ public class ExpenseQuestionTranslatorImpl implements ExpenseQuestionTranslator 
         // Ví
         if (ExpenseQuestionTranslatorPatterns.VI_NAO_CAI_CON.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.DANH_SACH_VI);
         for (String wallet : spending.walletNames(uid))
-            if (f.matches("(?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + " con(?: lai)? " + EverydayTextPatterns.HOW_MUCH + "|(?:con|the|vay) (?:vi )?" + Pattern.quote(ChatLanguage.fold(wallet)) + "(?: thi sao| sao| the nao)?")) return PhraseStep.as(ExpenseQuestionTranslatorCommands.VI_CON_BAO_NHIEU.formatted(wallet));
+            if (ExpenseQuestionTranslatorPatterns.walletBalance(ChatLanguage.fold(wallet)).matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.VI_CON_BAO_NHIEU.formatted(wallet));
         // Nợ
         if (ExpenseQuestionTranslatorPatterns.NHUNG_AI_VAN_CON.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.AI_NO_TOI);
         if (ExpenseQuestionTranslatorPatterns.NO_NAN_CONG_TINH.matcher(f).matches()) return PhraseStep.as(ExpenseQuestionTranslatorCommands.CONG_NO);

@@ -60,4 +60,9 @@ public final class TopicFollowUpResolverPatterns {
 
     private TopicFollowUpResolverPatterns() {
     }
+
+    /** Hỏi lại đúng khoảng thời gian đang xem. {@code when} đã bỏ dấu. */
+    public static Pattern sameTime(String when) {
+        return Pattern.compile("(?:(?:con|the|vay) )?" + Pattern.quote(when) + "(?: thi sao| nua)?");
+    }
 }

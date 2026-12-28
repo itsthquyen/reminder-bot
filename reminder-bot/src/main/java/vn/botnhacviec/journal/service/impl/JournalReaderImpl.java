@@ -3,13 +3,16 @@ package vn.botnhacviec.journal.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
-import vn.botnhacviec.feature.utils.WhenReader;
+import vn.botnhacviec.feature.service.WhenReader;
+import vn.botnhacviec.journal.constants.JournalCodes;
 import vn.botnhacviec.journal.constants.JournalConstants;
 import vn.botnhacviec.journal.constants.JournalMessages;
+import vn.botnhacviec.journal.constants.JournalWords;
 import vn.botnhacviec.journal.constants.MoodWords;
 import vn.botnhacviec.journal.domain.JournalEntry;
 import vn.botnhacviec.journal.service.JournalReader;
@@ -22,6 +25,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
@@ -52,7 +56,7 @@ public class JournalReaderImpl implements JournalReader {
         String said = message.folded();
         LocalDate today = message.today();
         boolean talking = context != null;
-        if (PRIVACY.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of("JOURNAL_HELP").with("topic", "privacy").say(JournalMessages.PRIVACY)));
+        if (PRIVACY.matcher(said).matches()) return Optional.of(keep(message, FeatureResult.of(JournalCodes.JOURNAL_HELP).with(ResultFields.TOPIC, "privacy").say(JournalMessages.PRIVACY)));
         if (THIS_MONTH.matcher(said).matches()) return Optional.of(list(message, today.withDayOfMonth(1)));
         Matcher wrote = WROTE_ON.matcher(said);
         if (wrote.matches()) return day(message, wrote.group(1)).map(d -> show(message, d, said(d, today)));
@@ -75,9 +79,9 @@ public class JournalReaderImpl implements JournalReader {
 
     private Optional<LocalDate> day(FeatureMessage message, String said) {
         return switch (said) {
-            case "hom qua" -> Optional.of(message.today().minusDays(1));
-            case "hom kia" -> Optional.of(message.today().minusDays(2));
-            case "hom nay" -> Optional.of(message.today());
+            case JournalWords.HOM_QUA -> Optional.of(message.today().minusDays(1));
+            case JournalWords.HOM_KIA -> Optional.of(message.today().minusDays(2));
+            case JournalWords.HOM_NAY -> Optional.of(message.today());
             default -> when.date(said, message.now()).map(d -> d.isAfter(message.today()) ? d.minusYears(1) : d);
         };
     }
@@ -89,7 +93,7 @@ public class JournalReaderImpl implements JournalReader {
 
     private FeatureResult show(FeatureMessage message, LocalDate day, String date) {
         contexts.open(message.accountId(), FeatureKind.JOURNAL, JournalConstants.SHOWN_STEP, day.toString());
-        return FeatureResult.of("JOURNAL_SHOW").with("date", date).say(journal.on(message.userId(), day).map(e -> JournalMessages.SHOW.formatted(name(day), e.getMood() == null ? "" : JournalMessages.MOOD.formatted(e.getMood()), e.getContent()))
+        return FeatureResult.of(JournalCodes.JOURNAL_SHOW).with(ResultFields.DATE, date).say(journal.on(message.userId(), day).map(e -> JournalMessages.SHOW.formatted(name(day), e.getMood() == null ? "" : JournalMessages.MOOD.formatted(e.getMood()), e.getContent()))
                 .orElse(JournalMessages.SHOW_NONE.formatted(name(day))));
     }
 
@@ -104,25 +108,25 @@ public class JournalReaderImpl implements JournalReader {
 
     private FeatureResult list(FeatureMessage message, LocalDate from) {
         var found = journal.all(message.userId()).stream().filter(e -> !e.getDay().isBefore(from)).toList();
-        return keep(message, FeatureResult.of("JOURNAL_LIST").with("range", "month").say(found.isEmpty() ? JournalMessages.LIST_NONE.formatted(JournalMessages.THIS_MONTH)
+        return keep(message, FeatureResult.of(JournalCodes.JOURNAL_LIST).with(ResultFields.RANGE, "month").say(found.isEmpty() ? JournalMessages.LIST_NONE.formatted(JournalMessages.THIS_MONTH)
                 : JournalMessages.LIST.formatted(JournalMessages.THIS_MONTH, found.size(), lines(found))));
     }
 
     private FeatureResult search(FeatureMessage message, String words) {
         String wanted = ChatLanguage.fold(words);
         var found = journal.all(message.userId()).stream().filter(e -> ChatLanguage.fold(e.getContent()).contains(wanted)).toList();
-        return keep(message, FeatureResult.of("JOURNAL_SEARCH").with("text", words).say(found.isEmpty() ? JournalMessages.FOUND_NONE.formatted(words) : JournalMessages.FOUND.formatted(found.size(), words, lines(found))));
+        return keep(message, FeatureResult.of(JournalCodes.JOURNAL_SEARCH).with(ResultFields.TEXT, words).say(found.isEmpty() ? JournalMessages.FOUND_NONE.formatted(words) : JournalMessages.FOUND.formatted(found.size(), words, lines(found))));
     }
 
     private FeatureResult count(FeatureMessage message) {
         var all = journal.all(message.userId());
         long month = all.stream().filter(e -> !e.getDay().isBefore(message.today().withDayOfMonth(1))).count();
-        return keep(message, FeatureResult.of("JOURNAL_REPORT").with("field", "count").say(JournalMessages.COUNT.formatted(all.size(), month)));
+        return keep(message, FeatureResult.of(JournalCodes.JOURNAL_REPORT).with(ResultFields.FIELD, "count").say(JournalMessages.COUNT.formatted(all.size(), month)));
     }
 
     private FeatureResult mood(FeatureMessage message) {
-        var moods = journal.all(message.userId()).stream().filter(e -> !e.getDay().isBefore(message.today().with(DayOfWeek.MONDAY))).map(JournalEntry::getMood).filter(java.util.Objects::nonNull).toList();
-        var result = FeatureResult.of("JOURNAL_REPORT").with("field", "mood");
+        var moods = journal.all(message.userId()).stream().filter(e -> !e.getDay().isBefore(message.today().with(DayOfWeek.MONDAY))).map(JournalEntry::getMood).filter(Objects::nonNull).toList();
+        var result = FeatureResult.of(JournalCodes.JOURNAL_REPORT).with(ResultFields.FIELD, "mood");
         if (moods.isEmpty()) return keep(message, result.say(JournalMessages.MOOD_NONE));
         long good = moods.stream().filter(m -> m >= MoodWords.GOOD_FROM).count();
         String average = BigDecimal.valueOf(moods.stream().mapToInt(Integer::intValue).sum()).divide(BigDecimal.valueOf(moods.size()), 1, RoundingMode.HALF_UP).toPlainString().replace('.', ',');
@@ -131,6 +135,6 @@ public class JournalReaderImpl implements JournalReader {
 
     private FeatureResult export(FeatureMessage message) {
         var all = journal.all(message.userId());
-        return keep(message, FeatureResult.of("EXPORT").with("kind", "journal").say(JournalMessages.EXPORT.formatted(Math.min(all.size(), JournalConstants.MAX_LISTED), lines(all))));
+        return keep(message, FeatureResult.of(JournalCodes.EXPORT).with(ResultFields.KIND, "journal").say(JournalMessages.EXPORT.formatted(Math.min(all.size(), JournalConstants.MAX_LISTED), lines(all))));
     }
 }

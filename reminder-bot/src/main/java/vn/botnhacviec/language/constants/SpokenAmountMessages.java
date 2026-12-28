@@ -31,4 +31,12 @@ public final class SpokenAmountMessages {
 
     private SpokenAmountMessages() {
     }
+
+    public static final String DONG = "đ";
+    public static final String MOT_CUOI = "mốt";
+    public static final String TU_CUOI = "tư";
+    public static final String LAM_CUOI = "lăm";
+    public static final String LINH = "linh";
+    public static final String HAI = "hai";
+    public static final String BA = "ba";
 }

@@ -1,6 +1,8 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.TopicFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.TopicFollowUpResolverMessages;
@@ -9,7 +11,6 @@ import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.TalkTopic;
 import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
-import vn.botnhacviec.conversation.service.EverydayPhraseService.*;
 import vn.botnhacviec.conversation.service.ExpenseQuestionTranslator;
 import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
 import vn.botnhacviec.conversation.service.TopicFollowUpResolver;
@@ -23,9 +24,12 @@ import vn.botnhacviec.language.utils.TimeWords;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.user.domain.AppUser;
 
-import java.time.*;
-import java.util.*;
-import java.util.regex.Pattern;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.YearMonth;
+import java.time.temporal.TemporalAdjusters;
 
 @Service
 public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
@@ -57,17 +61,17 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
         if (TopicFollowUpResolverPatterns.THANG_TUAN_NAM_VUA.matcher(g).matches()) return topic.kind().equals(TopicKind.EXPENSE_REPORT) ? PhraseStep.NONE : null;
         boolean bare = g.equals(x);
         String when = switch (x) {
-            case "ca tuan", "tuan", "ca tuan nay" -> "tuan nay";
-            case "ca thang", "thang" -> "thang nay";
-            case "nay", "hnay", "bua nay" -> "hom nay";
-            case "hqua" -> "hom qua";
+            case ConversationWords.CA_TUAN, ConversationWords.TUAN, ConversationWords.CA_TUAN_NAY -> "tuan nay";
+            case ConversationWords.CA_THANG, ConversationWords.THANG -> "thang nay";
+            case ConversationWords.NAY, ConversationWords.HNAY, ConversationWords.BUA_NAY -> "hom nay";
+            case ConversationWords.HQUA -> "hom qua";
             default -> x;
         };
         boolean period = TopicFollowUpResolverPatterns.HOM_NAY_QUA_KIA.matcher(when).matches();
         switch (topic.kind()) {
             case TopicKind.EXPENSE_REPORT -> {
                 if (period && TopicFollowUpResolverPatterns.HOM_TUAN_NAY_TRUOC.matcher(when).matches())
-                    return g.matches("(?:(?:con|the|vay) )?" + Pattern.quote(when) + "(?: thi sao| nua)?") ? PhraseStep.NONE : PhraseStep.as(TopicFollowUpResolverCommands.CON.formatted(accent(when)));
+                    return TopicFollowUpResolverPatterns.sameTime(when).matcher(g).matches() ? PhraseStep.NONE : PhraseStep.as(TopicFollowUpResolverCommands.CON.formatted(accent(when)));
                 String asked = EverydayText.period(g, today);
                 if (TopicFollowUpResolverPatterns.LON_NHAT_TON_TO.matcher(g).matches() && !asked.isEmpty()) return expenseQuestionTranslator.biggest(user.getId(), account, asked, today);
                 // Câu đã nêu cả nhóm lẫn kỳ thì bộ thu chi hiểu trọn vẹn
@@ -76,14 +80,14 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
                 if (TopicFollowUpResolverPatterns.LON_NHAT_TON_TO.matcher(g).matches()) return expenseQuestionTranslator.biggest(user.getId(), account, kept, today);
                 if (TopicFollowUpResolverPatterns.LIET_KE_CHI_TIET.matcher(g).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.CHI_TIET_THU.formatted(kept));
                 String category = spending.categoryIn(x);
-                if (category == null && TopicFollowUpResolverPatterns.RIENG_CHI.matcher(g).matches() && !period && x.split(" ").length <= 3 && !TopicFollowUpResolverPatterns.HOM_TUAN_THANG_NGAY.matcher(x).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(spoken, kept));
+                if (category == null && TopicFollowUpResolverPatterns.RIENG_CHI.matcher(g).matches() && !period && x.split(" ").length <= ConversationLimits.MAX_CATEGORY_WORDS && !TopicFollowUpResolverPatterns.HOM_TUAN_THANG_NGAY.matcher(x).matches()) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(spoken, kept));
                 if (category != null && !MoneyMention.has(g) && FollowUpText.left(TopicFollowUpResolverPatterns.DO_XE.matcher(x).replaceAll(" "), FollowUpText.Words.of(FollowUpTextPatterns.BASE), true).size() <= 3) return PhraseStep.as(TopicFollowUpResolverCommands.TONG_CHI.formatted(category, kept));
             }
             case TopicKind.AGENDA -> {
                 if (!period) return null;
                 String part = TopicFollowUpResolverPatterns.SANG_TRUA_CHIEU_TOI.matcher(when).replaceFirst("$1");
                 if (TopicFollowUpResolverPatterns.SANG_TRUA_CHIEU_TOI_2.matcher(part).matches()) {
-                    var date = when.endsWith(" mai") ? today.plusDays(1) : when.endsWith(" nay") ? today : LocalDate.parse(topic.detail());
+                    var date = when.endsWith(ConversationWords.SAU_MAI) ? today.plusDays(1) : when.endsWith(ConversationWords.SAU_NAY) ? today : LocalDate.parse(topic.detail());
                     return agendaPhraseTranslator.showAgenda(user, account, date, date, part, today);
                 }
                 var range = range(when, today);
@@ -121,7 +125,7 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
                 var old = LocalTime.parse(topic.detail());
                 String n = TimeWords.normalize(s, today);
                 var span = FollowUpText.span(n);
-                if (span != null && FollowUpText.left(span.rest(), FollowUpText.SHIFT_FILL, FollowUpText.plain(s)).isEmpty() && TopicFollowUpResolverPatterns.SOM_TRE_MUON_LUI.matcher(g).matches()) return PhraseStep.as("/bantin " + old.plusMinutes(g.contains("som") ? -span.minutes() : span.minutes()) + " giu");
+                if (span != null && FollowUpText.left(span.rest(), FollowUpText.SHIFT_FILL, FollowUpText.plain(s)).isEmpty() && TopicFollowUpResolverPatterns.SOM_TRE_MUON_LUI.matcher(g).matches()) return PhraseStep.as("/bantin " + old.plusMinutes(g.contains(ConversationWords.SOM) ? -span.minutes() : span.minutes()) + " giu");
                 var timed = FollowUpText.timed(n);
                 if (timed != null && timed.clock() && FollowUpText.left(timed.rest(), FollowUpText.TIME_FILL, FollowUpText.plain(s)).isEmpty()) {
                     var parsed = parser.parse(TopicFollowUpResolverMessages.NHAC.formatted(timed.phrase()), today.atStartOfDay());
@@ -142,14 +146,14 @@ public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
         if (TopicFollowUpResolverPatterns.HOM_NAY_2.matcher(when).matches()) a = b = today;
         else if (TopicFollowUpResolverPatterns.NGAY_MAI_2.matcher(when).matches()) a = b = today.plusDays(1);
         else if (TopicFollowUpResolverPatterns.MOT_NGAY_KIA_2.matcher(when).matches()) a = b = today.plusDays(2);
-        else if (when.equals("tuan nay")) { a = today; b = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); }
-        else if (TopicFollowUpResolverPatterns.TUAN_SAU_TOI_2.matcher(when).matches()) { a = today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)); b = a.plusDays(6); }
-        else if (when.equals("cuoi tuan")) { b = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); a = b.minusDays(1).isBefore(today) ? today : b.minusDays(1); }
-        else if (when.equals("thang nay")) { a = today; b = YearMonth.from(today).atEndOfMonth(); }
-        else if (when.equals("thang sau")) { a = YearMonth.from(today).plusMonths(1).atDay(1); b = YearMonth.from(a).atEndOfMonth(); }
+        else if (when.equals(ConversationWords.TUAN_NAY)) { a = today; b = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); }
+        else if (TopicFollowUpResolverPatterns.TUAN_SAU_TOI_2.matcher(when).matches()) { a = today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)); b = a.plusDays(6); }
+        else if (when.equals(ConversationWords.CUOI_TUAN)) { b = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); a = b.minusDays(1).isBefore(today) ? today : b.minusDays(1); }
+        else if (when.equals(ConversationWords.THANG_NAY)) { a = today; b = YearMonth.from(today).atEndOfMonth(); }
+        else if (when.equals(ConversationWords.THANG_SAU)) { a = YearMonth.from(today).plusMonths(1).atDay(1); b = YearMonth.from(a).atEndOfMonth(); }
         else {
             var d = FollowUpText.days(when);
-            if (d.size() == 1) a = b = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(d.iterator().next()));
+            if (d.size() == 1) a = b = today.with(TemporalAdjusters.nextOrSame(d.iterator().next()));
             else { a = b = EverydayText.onDate(accent(when), today); if (a == null) return null; }
         }
         return new LocalDate[]{a, b};

@@ -10,9 +10,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.linkdigest.constants.LinkConstants;
 import vn.botnhacviec.linkdigest.constants.LinkPatterns;
 import vn.botnhacviec.linkdigest.constants.LinkProblem;
+import vn.botnhacviec.linkdigest.constants.LinkWords;
 import vn.botnhacviec.linkdigest.dto.PageResult;
 import vn.botnhacviec.linkdigest.service.PageFetcher;
 import vn.botnhacviec.linkdigest.utils.PageReader;
@@ -106,11 +108,11 @@ public class PageFetcherImpl implements PageFetcher {
     }
 
     private static PageResult content(HttpUrl url, Response response) throws IOException {
-        if (response.code() == 401 || response.code() == 403) return PageResult.failed(LinkProblem.NEEDS_LOGIN);
+        if (response.code() == HttpCodes.UNAUTHORIZED || response.code() == HttpCodes.FORBIDDEN) return PageResult.failed(LinkProblem.NEEDS_LOGIN);
         if (!response.isSuccessful() || response.body() == null) return PageResult.failed(LinkProblem.UNREACHABLE);
         var type = response.body().contentType();
-        boolean html = type != null && type.subtype().contains("html");
-        if (type == null || !type.type().equals("text") && !html) return PageResult.failed(LinkProblem.NOT_TEXT);
+        boolean html = type != null && type.subtype().contains(LinkWords.HTML);
+        if (type == null || !type.type().equals(LinkWords.TEXT) && !html) return PageResult.failed(LinkProblem.NOT_TEXT);
         var source = response.body().source();
         // Trang dài quá thì chỉ đọc phần đầu
         source.request(LinkConstants.MAX_BYTES);

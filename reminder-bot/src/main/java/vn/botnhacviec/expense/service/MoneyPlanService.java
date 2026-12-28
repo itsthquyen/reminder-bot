@@ -13,9 +13,6 @@ import static vn.botnhacviec.expense.utils.SpendingText.*;
 
 public interface MoneyPlanService {
 
-
-
-
     String encode(MoneyPlan p);
 
     MoneyPlan decode(String s);

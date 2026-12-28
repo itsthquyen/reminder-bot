@@ -10,7 +10,6 @@ import java.util.List;
  */
 public interface SharedPhraseService {
 
-
     String send(long uid, String raw);
 
     String withdraw(long uid);

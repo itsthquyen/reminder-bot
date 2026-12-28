@@ -4,6 +4,7 @@ import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.rent.constants.RentConstants;
 import vn.botnhacviec.rent.constants.RentField;
 import vn.botnhacviec.rent.constants.RentPatterns;
+import vn.botnhacviec.rent.constants.RentWords;
 import vn.botnhacviec.rent.dto.RentTerm;
 
 import java.util.ArrayList;
@@ -49,7 +50,7 @@ public final class RentTermReader {
         for (var pattern : RentPatterns.TERMS.entrySet()) {
             Matcher m = pattern.getKey().matcher(rest);
             if (!m.find()) continue;
-            boolean first = pattern.getValue() == RentField.OLD_ELECTRIC && !m.group().contains("thang truoc");
+            boolean first = pattern.getValue() == RentField.OLD_ELECTRIC && !m.group().contains(RentWords.THANG_TRUOC);
             terms.add(new RentTerm(pattern.getValue(), value(m.group(1)), first));
             erase(rest, m);
         }

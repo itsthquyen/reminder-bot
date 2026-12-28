@@ -28,7 +28,6 @@ import java.util.Optional;
 @Service
 public class ReminderServiceImpl implements ReminderService {
 
-
     private final ReminderRepository reminders;
     private final TimeProvider time;
     private final AppProperties props;
@@ -40,7 +39,6 @@ public class ReminderServiceImpl implements ReminderService {
         this.props = props;
         this.events = events;
     }
-
 
     @Override
     @Transactional
@@ -269,8 +267,6 @@ public class ReminderServiceImpl implements ReminderService {
         r.snooze(when);
         return Optional.of(r);
     }
-
-
 
     @Override
     @Transactional

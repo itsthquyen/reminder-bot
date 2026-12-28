@@ -90,4 +90,9 @@ public final class ReminderFollowUpResolverPatterns {
 
     private ReminderFollowUpResolverPatterns() {
     }
+
+    /** Nhắc lại đúng tên việc để báo đã xong. {@code task} đã bỏ dấu. */
+    public static Pattern didTask(String task) {
+        return Pattern.compile("(?:da |vua |moi )?" + Pattern.quote(task) + "(?: xong)?(?: roi)?(?: nhe| nha)?");
+    }
 }

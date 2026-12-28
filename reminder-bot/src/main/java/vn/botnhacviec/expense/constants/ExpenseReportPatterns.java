@@ -31,4 +31,8 @@ public final class ExpenseReportPatterns {
 
     private ExpenseReportPatterns() {
     }
+
+    public static Pattern word(String text) {
+        return Pattern.compile("\\b"+Pattern.quote(text)+"\\b");
+    }
 }

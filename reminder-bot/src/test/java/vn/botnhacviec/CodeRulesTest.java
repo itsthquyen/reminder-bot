@@ -32,6 +32,7 @@ class CodeRulesTest {
     private static final Pattern SQL = Pattern.compile("(?is)^\\s*(?:select\\s.+\\sfrom|insert into|update \\w+ set|delete from|merge into)\\b.*");
     private static final Pattern INLINE_REGEX = Pattern.compile("\\.(?:matches|replaceAll|replaceFirst)\\(\"[^\"]*[a-zA-Z]{2,}[^\"]*\"|Pattern\\.compile\\(\"");
     private static final Pattern TIME_NUMBER = Pattern.compile("getEpochSecond\\(\\) ?\\+ ?\\d{2,}|plusSeconds\\(\\d{2,}|\\bnow\\(\\) ?\\+ ?\\d{3,}");
+    private static final Pattern HTTP_CODE = Pattern.compile("(?:new ApiException|ResponseEntity\\.status|setStatus)\\(\\d{3}");
     private static final Pattern METHOD = Pattern.compile("^ {4}(?! )(?:@\\w+(?:\\([^)]*\\))? )*(?:(?:public|private|protected|static|final|synchronized) )*[\\w<>\\[\\], .?]+ (\\w+)\\(.*\\{\\s*$");
     private static final Pattern STATEMENT = Pattern.compile("^ {4}(?:if|for|while|else|switch|try|return)\\b.*");
 
@@ -62,6 +63,9 @@ class CodeRulesTest {
 
         if (path.matches(".*/service/[^/]+\\.java") && !code.contains("public interface " + name)) add("service phải là interface", path, 1);
         if (code.contains("@Service") && !(path.contains("/service/impl/") && name.endsWith("Impl"))) add("@Service chỉ ở service/impl", path, 1);
+        if (path.matches(".*/(?:service|repository)/impl/[^/]+\\.java") && !(name.endsWith("Impl") && code.contains(" implements "))) add("lớp xử lý phải có interface và tên ...Impl", path, 1);
+        if (code.contains("@Component") && path.matches(".*/(?:service|utils)/.*")) add("lớp xử lý phải có interface và tên ...Impl", path, 1);
+        if (!constants) add("mã HTTP phải có tên", path, count(HTTP_CODE, code));
         if (!path.contains("/repository/impl/") && code.contains("JdbcTemplate")) add("JdbcTemplate chỉ ở repository/impl", path, 1);
         if (!implementation && !path.startsWith("config/") && Pattern.compile("import .*\\.impl\\.").matcher(code).find()) add("không gọi thẳng lớp Impl", path, 1);
 

@@ -5,6 +5,7 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
+import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
@@ -18,6 +19,7 @@ import vn.botnhacviec.household.constants.HouseholdRole;
 import vn.botnhacviec.household.domain.HouseholdMember;
 import vn.botnhacviec.household.dto.HouseholdBook;
 import vn.botnhacviec.household.service.HouseholdService;
+import vn.botnhacviec.sharedlist.constants.SharedListCodes;
 import vn.botnhacviec.sharedlist.constants.SharedListConstants;
 import vn.botnhacviec.sharedlist.constants.SharedListMessages;
 import vn.botnhacviec.sharedlist.domain.SharedItem;
@@ -103,7 +105,7 @@ public class PrivateListHandlerImpl implements FeatureHandler {
         var item = board.flatMap(b -> b.open().stream().filter(i -> i.getId().toString().equals(data)).findFirst());
         if (item.isEmpty()) return Optional.empty();
         lists.change(item.get(), i -> i.setCheckedBy(home.get().me().getName()));
-        return Optional.of(FeatureResult.of("SHARED_CHECK").with("item", item.get().getTitle()).say(SharedListView.board(lists.board(board.get().list()), BUTTON, "")));
+        return Optional.of(FeatureResult.of("SHARED_CHECK").with(ResultFields.ITEM, item.get().getTitle()).say(SharedListView.board(lists.board(board.get().list()), BUTTON, "")));
     }
 
     /** Báo người đã nhờ báo; người đã rời ví thì thôi. */
@@ -119,14 +121,14 @@ public class PrivateListHandlerImpl implements FeatureHandler {
         boolean on = NOTIFY_ON.matcher(said).matches();
         if (on || NOTIFY_OFF.matcher(said).matches()) {
             lists.watch(book.wallet().getId(), message.userId(), on);
-            return Optional.of(FeatureResult.of("SHARED_SET").with("notify", on).say(on ? SharedListMessages.NOTIFY_ON : SharedListMessages.NOTIFY_OFF));
+            return Optional.of(FeatureResult.of("SHARED_SET").with(ResultFields.NOTIFY, on).say(on ? SharedListMessages.NOTIFY_ON : SharedListMessages.NOTIFY_OFF));
         }
         Matcher invite = INVITE.matcher(said);
         if (invite.matches() && PersonNames.person(message.original(invite, 1))) {
             String name = message.original(invite, 1);
             if (!book.owner()) return Optional.of(FeatureResult.ask(SharedListMessages.OWNER_ONLY));
             String code = households.invite(book, HouseholdRole.MEMBER);
-            return Optional.of(FeatureResult.of("SHARED_INVITE").with("person", name).say(SharedListMessages.INVITE.formatted(code, name, code, book.wallet().getName())));
+            return Optional.of(FeatureResult.of("SHARED_INVITE").with(ResultFields.PERSON, name).say(SharedListMessages.INVITE.formatted(code, name, code, book.wallet().getName())));
         }
         Matcher remove = REMOVE_MEMBER.matcher(said);
         if (!remove.matches() || !PersonNames.person(message.original(remove, 1))) return Optional.empty();
@@ -140,9 +142,9 @@ public class PrivateListHandlerImpl implements FeatureHandler {
         boolean yes = ItemWordPatterns.YES.matcher(message.folded()).matches();
         if (!yes && !ItemWordPatterns.NO.matcher(message.folded()).matches()) return Optional.empty();
         contexts.open(message.accountId(), kind(), SharedListConstants.TALK_STEP, "");
-        if (!yes) return Optional.of(FeatureResult.of("NONE").say(SharedListMessages.KEPT));
+        if (!yes) return Optional.of(FeatureResult.of(SharedListCodes.NONE).say(SharedListMessages.KEPT));
         String name = context.value();
-        var result = FeatureResult.of("SHARED_REMOVE_MEMBER").with("person", name);
+        var result = FeatureResult.of("SHARED_REMOVE_MEMBER").with(ResultFields.PERSON, name);
         var member = households.others(book).stream().filter(m -> SharedListDialogueImpl.key(m.getName()).equals(SharedListDialogueImpl.key(name))).findFirst();
         if (member.isPresent()) households.remove(book, member.get());
         else households.revokeInvites(book);
@@ -154,14 +156,14 @@ public class PrivateListHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> move(FeatureMessage message, SharedBoard board, FeatureContext context) {
         var last = board.items().stream().filter(i -> i.getId().toString().equals(context.value())).findFirst().or(() -> board.open().reversed().stream().findFirst());
         if (TO_PRIVATE.matcher(message.folded()).matches()) {
-            var result = FeatureResult.of("SHOPPING_MOVE").with("to", "private");
+            var result = FeatureResult.of(SharedListCodes.SHOPPING_MOVE).with(ResultFields.TO, "private");
             if (last.isEmpty()) return Optional.of(result.say(SharedListMessages.NOTHING_REMOVED));
             String title = last.get().getTitle();
             shopping.add(message.userId(), null, List.of(title));
             lists.change(last.get(), i -> i.setRemovedBy(message.context().user().getDisplayName()));
-            return Optional.of(result.with("item", title).say(SharedListMessages.MOVED_PRIVATE.formatted(title)));
+            return Optional.of(result.with(ResultFields.ITEM, title).say(SharedListMessages.MOVED_PRIVATE.formatted(title)));
         }
         if (!TO_SHARED.matcher(message.folded()).matches()) return Optional.empty();
-        return Optional.of(FeatureResult.of("SHOPPING_MOVE").with("to", "shared").say(SharedListMessages.MOVED_SHARED.formatted(last.map(SharedItem::getTitle).orElse(SharedListMessages.NOTHING))));
+        return Optional.of(FeatureResult.of(SharedListCodes.SHOPPING_MOVE).with(ResultFields.TO, "shared").say(SharedListMessages.MOVED_SHARED.formatted(last.map(SharedItem::getTitle).orElse(SharedListMessages.NOTHING))));
     }
 }

@@ -10,8 +10,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.daily.constants.DailyCodes;
 import vn.botnhacviec.daily.constants.DailyInfoMessages;
 import vn.botnhacviec.daily.constants.DailyInfoPatterns;
+import vn.botnhacviec.daily.constants.DailyLimits;
+import vn.botnhacviec.daily.constants.DailyWords;
 import vn.botnhacviec.daily.dto.NewsHeadline;
 import vn.botnhacviec.daily.dto.UserPlace;
 import vn.botnhacviec.daily.repository.DailyInfoRepository;
@@ -21,12 +24,19 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
 import java.net.http.HttpClient;
+import java.time.DateTimeException;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.*;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -78,10 +88,10 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     }
 
     private static RestClient.Builder withTimeouts(RestClient.Builder builder) {
-        var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
+        var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(DailyLimits.CONNECT_SECONDS))
                 .followRedirects(HttpClient.Redirect.NORMAL).build();
         var factory = new JdkClientHttpRequestFactory(client);
-        factory.setReadTimeout(Duration.ofSeconds(8));
+        factory.setReadTimeout(Duration.ofSeconds(DailyLimits.READ_SECONDS));
         return builder.clone().requestFactory(factory);
     }
 
@@ -90,7 +100,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         text = TextNormalizer.nfc(text);
         String clean = DailyInfoPatterns.REPLY_PATTERN.matcher(text.strip()).replaceFirst("").strip();
         String f = ChatLanguage.fold(clean);
-        if (f.length() > 90) return Optional.empty();
+        if (f.length() > DailyLimits.MAX_QUESTION) return Optional.empty();
         var command = DailyInfoPatterns.COMMAND.matcher(f);
         var set = DailyInfoPatterns.SET.matcher(f);
         // "bất kỳ", "tất cả" bỏ dấu trùng "bật", "tắt"
@@ -98,7 +108,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         boolean asks = (DailyInfoPatterns.WEATHER.matcher(clean).find() || DailyInfoPatterns.GEAR.matcher(text.strip()).find()) && !DailyInfoPatterns.NOT_WEATHER.matcher(clean).find();
         if (command.matches()) {
             if (!enabled) return Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN);
-            if (command.group(1).equals("tintuc")) news = true;
+            if (command.group(1).equals(DailyWords.TINTUC)) news = true;
             else if (command.group(2) != null) return Optional.of(choose(userId, zone, command.group(2)));
             else return Optional.of(today(userId, zone));
         }
@@ -110,7 +120,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
             String[] feed = topic.find() ? FEEDS.get(topic.group(1)) : null;
             // Chỉ nguồn mặc định có tệp riêng cho từng chủ đề
             boolean byTopic = feed != null && newsUrl.endsWith("/home.rss");
-            String section = byTopic ? newsSection(5, DailyInfoPatterns.HOME_RSS.matcher(newsUrl).replaceFirst(feed[0] + ".rss"), DailyInfoMessages.TIN.formatted(feed[1])) : newsSection(5);
+            String section = byTopic ? newsSection(DailyLimits.HEADLINES, DailyInfoPatterns.HOME_RSS.matcher(newsUrl).replaceFirst(feed[0] + ".rss"), DailyInfoMessages.TIN.formatted(feed[1])) : newsSection(DailyLimits.HEADLINES);
             return Optional.of(section.isEmpty() ? DailyInfoMessages.CHUA_LAY_DUOC_TIN_LUC
                     : section + (feed != null && !byTopic ? DailyInfoMessages.MINH_CHUA_LOC_DUOC_TIN : ""));
         }
@@ -121,7 +131,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         UserPlace place = place(userId);
         if (where.length() >= 2) {
             boolean named = tricky.reset().find() || where.chars().anyMatch(Character::isUpperCase) || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(f).matches();
-            if (!named || where.length() > 40) return Optional.empty();
+            if (!named || where.length() > DailyLimits.MAX_PLACE_ASKED) return Optional.empty();
             UserPlace found = find(where);
             if (found == null) return Optional.of(DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI.formatted(where));
             place = found;
@@ -131,18 +141,18 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         if (DailyInfoPatterns.NGAY_KIA_MOT.matcher(f).matches() || DailyInfoPatterns.MOT.matcher(clean).matches()) from = to = today.plusDays(2);
         else if (DailyInfoPatterns.MAI.matcher(f).matches()) from = to = today.plusDays(1);
         else if (dated(f, today) != null) from = to = dated(f, today);
-        else if (f.contains("cuoi tuan")) {
-            from = today.getDayOfWeek() == DayOfWeek.SUNDAY ? today : today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
-            to = today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
+        else if (f.contains(DailyWords.CUOI_TUAN)) {
+            from = today.getDayOfWeek() == DayOfWeek.SUNDAY ? today : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
+            to = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
         } else {
             var wd = DailyInfoPatterns.THU_HAI_BA_TU.matcher(f);
             if (wd.find()) {
                 int d = wd.group(2) != null ? 7 : wd.group(1).matches("\\d") ? Integer.parseInt(wd.group(1)) - 1 : List.of("hai", "ba", "tu", "nam", "sau", "bay").indexOf(wd.group(1)) + 1;
-                from = to = DailyInfoPatterns.TUAN_SAU_TOI.matcher(f).matches() ? today.with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
-                        : today.with(java.time.temporal.TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
-            } else if (DailyInfoPatterns.TUAN_MAY_NGAY_TOI.matcher(f).matches()) to = today.plusDays(6);
+                from = to = DailyInfoPatterns.TUAN_SAU_TOI.matcher(f).matches() ? today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
+                        : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
+            } else if (DailyInfoPatterns.TUAN_MAY_NGAY_TOI.matcher(f).matches()) to = today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD);
         }
-        if (from.isBefore(today) || from.isAfter(today.plusDays(6))) return Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(today.plusDays(6).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM"))));
+        if (from.isBefore(today) || from.isAfter(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD))) return Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD).format(DateTimeFormatter.ofPattern("dd/MM"))));
         if (from.equals(today) && to.equals(today)) return Optional.of(where.length() < 2 ? today(userId, zone) : orSorry(now(place, zone)));
         return Optional.of(orSorry(days(place, zone, today, from, to)));
     }
@@ -153,7 +163,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
         try {
             var day = LocalDate.of(today.getYear(), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(1)));
             return day.isBefore(today) ? day.plusYears(1) : day;
-        } catch (java.time.DateTimeException e) { return null; }
+        } catch (DateTimeException e) { return null; }
     }
 
     private static String orSorry(String section) {
@@ -195,7 +205,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
                     .retrieve().body(new ParameterizedTypeReference<Map<String, Object>>() {});
             var results = body == null ? null : (List<?>) body.get("results");
             if (results == null || results.isEmpty()) return null;
-            Map<?, ?> found = (Map<?, ?>) results.stream().filter(r -> "VN".equals(((Map<?, ?>) r).get("country_code")))
+            Map<?, ?> found = (Map<?, ?>) results.stream().filter(r -> DailyCodes.VN.equals(((Map<?, ?>) r).get("country_code")))
                     .map(r -> (Object) r).findFirst().orElse(results.getFirst());
             return new UserPlace(String.valueOf(found.get("name")), ((Number) found.get("latitude")).doubleValue(),
                     ((Number) found.get("longitude")).doubleValue());
@@ -206,7 +216,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     }
 
     private String choose(long userId, ZoneId zone, String typed) {
-        if (typed.strip().length() > 60) return DailyInfoMessages.TEN_NOI_DAI_QUA_VI;
+        if (typed.strip().length() > DailyLimits.MAX_PLACE_NAME) return DailyInfoMessages.TEN_NOI_DAI_QUA_VI;
         UserPlace p = find(typed);
         if (p == null) return DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI_2;
         repository.updateAppUserPlaceNamePlaceLatById(p.name(), p.lat(), p.lon(), userId);
@@ -227,7 +237,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
                             + "&timezone={z}&forecast_days=7", p.lat(), p.lon(), zone.getId())
                     .retrieve().body(new ParameterizedTypeReference<Map<String, Object>>() {});
             if (body == null || !(body.get("daily") instanceof Map<?, ?>)) return null;
-            if (weather.size() > 500) weather.clear();
+            if (weather.size() > DailyLimits.MAX_CACHED_PLACES) weather.clear();
             weather.put(key, new Cached<>(body, time.now().plus(CACHE)));
             return body;
         } catch (RuntimeException e) {
@@ -247,7 +257,7 @@ public class DailyInfoServiceImpl implements DailyInfoService {
                     .append(DailyInfoMessages.DEN).append(degrees(first(daily, "temperature_2m_max")));
             if (first(daily, "precipitation_probability_max") instanceof Number rain) {
                 out.append(DailyInfoMessages.KHA_NANG_MUA).append(rain.intValue()).append('%');
-                if (rain.intValue() >= 50) out.append(DailyInfoMessages.NHO_MANG_AO_MUA);
+                if (rain.intValue() >= DailyLimits.UMBRELLA_PERCENT) out.append(DailyInfoMessages.NHO_MANG_AO_MUA);
             }
             return out.toString();
         } catch (RuntimeException e) {
@@ -265,10 +275,10 @@ public class DailyInfoServiceImpl implements DailyInfoService {
             var out = new StringBuilder(DailyInfoMessages.THOI_TIET).append(p.name());
             int shown = 0;
             for (var d = from; !d.isAfter(to); d = d.plusDays(1)) {
-                int i = (int) java.time.temporal.ChronoUnit.DAYS.between(today, d);
+                int i = (int) ChronoUnit.DAYS.between(today, d);
                 if (i < 0 || i >= codes.size()) continue;
                 Object rain = ((List<?>) daily.get("precipitation_probability_max")).get(i);
-                out.append("\n").append(VnFormat.dayName(d.getDayOfWeek())).append(d.format(java.time.format.DateTimeFormatter.ofPattern(" dd/MM")))
+                out.append("\n").append(VnFormat.dayName(d.getDayOfWeek())).append(d.format(DateTimeFormatter.ofPattern(" dd/MM")))
                         .append(": ").append(sky(((Number) codes.get(i)).intValue()))
                         .append(", ").append(degrees(((List<?>) daily.get("temperature_2m_min")).get(i))).append(DailyInfoMessages.DEN).append(degrees(((List<?>) daily.get("temperature_2m_max")).get(i)));
                 if (rain instanceof Number n) out.append(DailyInfoMessages.KHA_NANG_MUA_2).append(n.intValue()).append('%');
@@ -331,6 +341,4 @@ public class DailyInfoServiceImpl implements DailyInfoService {
             return List.of();
         }
     }
-
-
 }

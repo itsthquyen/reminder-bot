@@ -1,5 +1,6 @@
 package vn.botnhacviec.expense.service.impl;
 
+import javax.sql.DataSource;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -11,6 +12,8 @@ import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.ExpenseBatchMessages;
 import vn.botnhacviec.expense.constants.ExpenseBatchPatterns;
 import vn.botnhacviec.expense.constants.ExpenseCategory;
+import vn.botnhacviec.expense.constants.ExpenseLimits;
+import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.constants.IncomeSource;
 import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.repository.ExpenseBatchRepository;
@@ -23,9 +26,18 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.user.domain.AppUser;
 
-import java.time.*;
-import java.util.*;
-import javax.sql.DataSource;
+import java.sql.Date;
+import java.time.DateTimeException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
 
 import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
 import static vn.botnhacviec.expense.utils.SpendingText.*;
@@ -51,7 +63,6 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     @Override
     public void clear(Long account) { drafts.clear(account, FocusSlot.EXPENSE_BATCH); }
 
-
     private boolean exists(long uid, Long trip, LocalDate day, long amount, boolean income) {
         return repository.countSameEntry(uid, trip, day, amount, income) > 0;
     }
@@ -75,7 +86,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
             } else parts.add(line);
         }
         if (parts.size() < 2 || parts.stream().noneMatch(p -> MoneyIntent.money(ChatLanguage.fold(p)))) return Optional.empty();
-        if (parts.size() > 20) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.MOI_LAN_TOI_DA_20));
+        if (parts.size() > ExpenseLimits.MAX_BATCH) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.MOI_LAN_TOI_DA_20));
         long uid = user.getId();
         var trips = repository.findSpendingTripByUserIdAndActive(uid);
         Long trip = trips.isEmpty() ? null : trips.getFirst();
@@ -105,7 +116,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
                 if (duplicate) sb.append(ExpenseBatchMessages.CO_THE_TRUNG);
                 if (incoming) income += entry.amount();
                 else expense += entry.amount();
-                if (sb.length() > 3300) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DANH_SACH_QUA_DAI_BAN));
+                if (sb.length() > ExpenseLimits.MAX_BATCH_REPLY) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.DANH_SACH_QUA_DAI_BAN));
             } catch (DateTimeException | IllegalArgumentException | ArithmeticException ex) {
                 return unclear(items.size());
             }
@@ -167,7 +178,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     @Override
     public OutgoingMessage add(long uid,long account,String label,long amount) {
         Draft old=live(uid,account);
-        if(old==null || old.items().size()>=20 || amount<=0 || amount>MoneyLimits.MAX_AMOUNT) return OutgoingMessage.of(ExpenseBatchMessages.CHUA_THEM_DUOC_DONG_NAY);
+        if(old==null || old.items().size()>=ExpenseLimits.MAX_BATCH || amount<=0 || amount>MoneyLimits.MAX_AMOUNT) return OutgoingMessage.of(ExpenseBatchMessages.CHUA_THEM_DUOC_DONG_NAY);
         var items=new ArrayList<>(old.items());
         var day=items.getFirst().day();
         items.add(new Item(day,amount,crypto.encryptText(label),false,exists(uid,old.trip(),day,amount,false)));
@@ -179,7 +190,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         var m=ExpenseBatchPatterns.SUA_DONG_THU_NHAT.matcher(ChatLanguage.fold(text));
         if(!m.matches()) return Optional.empty();
         var old=drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
-        int index=switch(m.group(1)) {case "nhat"->1; case "hai"->2; case "ba"->3; default->Integer.parseInt(m.group(1));};
+        int index=switch(m.group(1)) {case ExpenseWords.NHAT ->1; case ExpenseWords.HAI ->2; case ExpenseWords.BA ->3; default->Integer.parseInt(m.group(1));};
         if(old==null || old.user()!=uid || index>old.items().size()) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.KHONG_CO_DONG_NAY_TRONG));
         var price=MONEY.matcher(m.group(2));
         if(!price.matches()) return Optional.of(OutgoingMessage.of(ExpenseBatchMessages.VI_DU_SUA_DONG_2));
@@ -237,7 +248,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
     public String confirm(Long uid, Long account, String data) {
         Draft d = drafts.get(account, FocusSlot.EXPENSE_BATCH,Draft.class);
         if (d == null || uid.longValue() != d.user() || !time.now().isBefore(d.expires())
-                || !data.matches("batch:(?:new|all|no):" + d.token()) || !drafts.consume(account, FocusSlot.EXPENSE_BATCH,d))
+                || !ExpenseBatchPatterns.answers(d.token()).matcher(data).matches() || !drafts.consume(account, FocusSlot.EXPENSE_BATCH,d))
             return ExpenseBatchMessages.YEU_CAU_DA_HET_HAN;
         if (data.startsWith("batch:no:")) return ExpenseBatchMessages.DA_HUY_CHUA_GHI_KHOAN;
         repository.lockAppUserById(uid);
@@ -252,7 +263,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
         }
         long income = 0, expense = 0;
         for (Item i : selected) {
-            repository.insertSpendingEntry(uid, d.trip(), java.sql.Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(), i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())), d.wallet());
+            repository.insertSpendingEntry(uid, d.trip(), Date.valueOf(i.day()), i.amount(), i.encrypted(), i.income(), i.income()?null:budgets.category(uid,crypto.decryptText(i.encrypted())), d.wallet());
             if (i.income()) income += i.amount();
             else expense += i.amount();
         }

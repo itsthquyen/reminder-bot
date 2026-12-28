@@ -2,15 +2,12 @@ package vn.botnhacviec.dashboard.service;
 
 import vn.botnhacviec.dashboard.dto.AskResultDto;
 import vn.botnhacviec.dashboard.dto.CalendarEventDto;
-import vn.botnhacviec.dashboard.dto.GroupDetailDto;
-import vn.botnhacviec.dashboard.dto.GroupSummaryDto;
 import vn.botnhacviec.dashboard.dto.MeDto;
 import vn.botnhacviec.dashboard.dto.NoteDto;
 import vn.botnhacviec.dashboard.dto.OverviewDto;
 import vn.botnhacviec.dashboard.dto.PhotoDto;
 import vn.botnhacviec.dashboard.dto.ReminderDto;
 import vn.botnhacviec.dashboard.dto.SettingsDto;
-import vn.botnhacviec.dashboard.dto.TaskDto;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
 import vn.botnhacviec.user.domain.AppUser;
 
@@ -19,19 +16,6 @@ import java.util.List;
 
 /** Ghép dữ liệu cho web dashboard. Mọi thao tác đều kiểm tra quyền theo người dùng đang đăng nhập. */
 public interface DashboardService {
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     // ================================================================== chung
     AppUser user(long uid);
@@ -63,18 +47,6 @@ public interface DashboardService {
     PhotoDto photo(long uid, long id);
 
     AskResultDto ask(long uid, String question,String session);
-
-    // ================================================================== nhóm
-    List<GroupSummaryDto> groups(long uid);
-
-    GroupDetailDto group(long uid, long groupId);
-
-    /** Giao việc từ web: "làm slide thứ 5 20h" + người được giao (mặc định: chính mình). Báo vào nhóm chat. */
-    TaskDto assign(long uid, long groupId, String text, Long assigneeId);
-
-    void changeTask(long uid, long taskId, boolean done);
-
-    List<TaskDto> myTasks(long uid);
 
     // ================================================================== cài đặt
     SettingsDto settings(long uid);

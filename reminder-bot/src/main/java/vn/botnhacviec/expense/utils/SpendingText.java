@@ -3,6 +3,8 @@ package vn.botnhacviec.expense.utils;
 import vn.botnhacviec.common.constants.DateFormats;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.conversation.utils.PlainTalkDetector;
+import vn.botnhacviec.expense.constants.ExpenseLimits;
+import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.constants.SpendingTextMessages;
 import vn.botnhacviec.expense.constants.SpendingTextPatterns;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -13,6 +15,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.regex.MatchResult;
 
 public final class SpendingText {
     private SpendingText() {}
@@ -40,9 +43,9 @@ public final class SpendingText {
         var m = SpendingTextPatterns.DATE.matcher(f);
         if (!m.find()) return null;
         LocalDate result = switch (m.group(1).substring(m.group(1).lastIndexOf(' ') + 1)) {
-            case "nay" -> today;
-            case "qua" -> today.minusDays(1);
-            case "kia" -> today.minusDays(2);
+            case ExpenseWords.NAY -> today;
+            case ExpenseWords.QUA -> today.minusDays(1);
+            case ExpenseWords.KIA -> today.minusDays(2);
             default -> LocalDate.of(m.group(4) == null ? today.getYear() : Integer.parseInt(m.group(4)),
                     Integer.parseInt(m.group(3)), Integer.parseInt(m.group(2)));
         };
@@ -55,7 +58,7 @@ public final class SpendingText {
     public static DateRange reportRange(String f, LocalDate today) {
         if (SpendingTextPatterns.TUAN_NAY_TRUOC.matcher(f).matches()) {
             LocalDate monday=today.minusDays(today.getDayOfWeek().getValue()-1);
-            return f.contains("tuan truoc")?new DateRange(monday.minusWeeks(1),monday.minusDays(1)):new DateRange(monday,today);
+            return f.contains(ExpenseWords.TUAN_TRUOC)?new DateRange(monday.minusWeeks(1),monday.minusDays(1)):new DateRange(monday,today);
         }
         var m = SpendingTextPatterns.RANGE.matcher(f);
         if (!m.find()) {
@@ -81,8 +84,8 @@ public final class SpendingText {
         var m = SpendingTextPatterns.PERIOD.matcher(f);
         if (!m.find()) return null;
         return switch (m.group(1)) {
-            case "nay" -> YearMonth.from(today);
-            case "truoc" -> YearMonth.from(today).minusMonths(1);
+            case ExpenseWords.NAY -> YearMonth.from(today);
+            case ExpenseWords.TRUOC -> YearMonth.from(today).minusMonths(1);
             default -> YearMonth.of(m.group(2) == null ? today.getYear() : Integer.parseInt(m.group(2)),
                     Integer.parseInt(m.group(1)));
         };
@@ -115,13 +118,13 @@ public final class SpendingText {
         if (unit == null && !explicit && !label.isEmpty() && !SpendingTextPatterns.PARSE_PATTERN.matcher(digits).matches()) return null;
         if (unit == null && SpendingTextPatterns.PARSE_PATTERN_0.matcher(digits).matches()) return null;
         long amount = parseAmount(digits, unit);
-        if (amount <= 0 || amount > MoneyLimits.MAX_AMOUNT || label.length() > 250)
+        if (amount <= 0 || amount > MoneyLimits.MAX_AMOUNT || label.length() > ExpenseLimits.MAX_LABEL)
             throw new IllegalArgumentException(SpendingTextMessages.KIEM_TRA_LAI_SO_TIEN);
         if (date != null && date.isAfter(today)) throw new IllegalArgumentException(SpendingTextMessages.NGAY_CHI_TUONG_LAI_MINH);
         return new Entry(amount, date == null ? today : date, MoneyIntent.cleanLabel(label));
     }
 
-    private static boolean clear(java.util.regex.MatchResult m) {
+    private static boolean clear(MatchResult m) {
         return m.group(2) != null || SpendingTextPatterns.CLEAR_PATTERN.matcher(m.group(1)).matches();
     }
 
@@ -130,7 +133,7 @@ public final class SpendingText {
         else if (SpendingTextPatterns.PARSE_AMOUNT_PATTERN_2.matcher(digits).matches()) throw new IllegalArgumentException(SpendingTextMessages.BAN_GHI_RO_SO_TIEN);
         long factor = switch (unit == null ? "" : unit) {
             case "k", "nghin", "ngan" -> 1000;
-            case "tr", "trieu" -> 1000000;
+            case ExpenseWords.TR, ExpenseWords.TRIEU -> 1000000;
             default -> 1;
         };
         if (factor == 1 && (digits.contains(".") || digits.contains(","))) throw new IllegalArgumentException(SpendingTextMessages.GHI_SO_DONG_NGUYEN_VI);

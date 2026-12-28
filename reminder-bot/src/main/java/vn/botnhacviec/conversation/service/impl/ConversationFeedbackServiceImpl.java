@@ -3,6 +3,7 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.conversation.constants.ConversationFeedbackMessages;
+import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.FeedbackReason;
 import vn.botnhacviec.conversation.dto.FeedbackCount;
 import vn.botnhacviec.conversation.repository.ConversationFeedbackRepository;
@@ -22,11 +23,11 @@ public class ConversationFeedbackServiceImpl implements ConversationFeedbackServ
         repository.lockAppUserById(uid);
         int n=repository.updateConversationFeedbackOccurrencesByUserIdAndObservedOnAndReason(uid, date, reason.name());
         if(n==0) repository.insertConversationFeedback(uid, date, reason.name());
-        repository.deleteConversationFeedbackByUserIdAndObservedOn(uid, date.minusDays(27));
+        repository.deleteConversationFeedbackByUserIdAndObservedOn(uid, date.minusDays(ConversationLimits.FEEDBACK_KEPT_DAYS));
     }
 
     private List<FeedbackCount> week(long uid,LocalDate date) {
-        return repository.sumConversationFeedbackByUserIdAndObservedOn(uid, date.minusDays(6), date);
+        return repository.sumConversationFeedbackByUserIdAndObservedOn(uid, date.minusDays(ConversationLimits.FEEDBACK_SHOWN_DAYS), date);
     }
 
     @Override

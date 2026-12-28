@@ -1,15 +1,22 @@
 package vn.botnhacviec.channel.telegram;
 
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import tools.jackson.databind.ObjectMapper;
+import vn.botnhacviec.channel.constants.ChannelLimits;
 import vn.botnhacviec.channel.telegram.TelegramDtos.TgResponse;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.TelegramDtos.User;
 import vn.botnhacviec.channel.telegram.constants.TelegramApiClientMessages;
 import vn.botnhacviec.channel.telegram.constants.TelegramApiClientPatterns;
+import vn.botnhacviec.common.constants.HttpCodes;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -33,10 +40,10 @@ public class TelegramApiClient {
 
     public TelegramApiClient(RestClient.Builder builder, String apiUrl, String token) {
         this.token = token;
-        HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10))
+        HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(ChannelLimits.CONNECT_SECONDS))
                 .followRedirects(HttpClient.Redirect.NORMAL).build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
-        factory.setReadTimeout(Duration.ofSeconds(POLL_TIMEOUT + 20L));
+        factory.setReadTimeout(Duration.ofSeconds(POLL_TIMEOUT + ChannelLimits.POLL_MARGIN_SECONDS));
         this.rest = builder.clone()
                 .baseUrl(apiUrl + "/bot" + token)
                 .requestFactory(factory)
@@ -73,23 +80,22 @@ public class TelegramApiClient {
         });
     }
 
-
     /** Tải file người dùng gửi (bot tải được tối đa 20 MB). */
     public byte[] downloadFile(String fileId) {
         if (fileId.startsWith(TelegramApiClientPatterns.DOCUMENT)) fileId = fileId.substring(TelegramApiClientPatterns.DOCUMENT.length());
         TelegramDtos.TgFile f = call("getFile", Map.of("file_id", fileId),
                 new ParameterizedTypeReference<TgResponse<TelegramDtos.TgFile>>() {
                 });
-        if (f != null && f.fileSize() != null && f.fileSize() > 10_485_760L)
-            throw new TelegramApiException(413,TelegramApiClientMessages.ANH_VUOT_10_MIB,null,false);
+        if (f != null && f.fileSize() != null && f.fileSize() > ChannelLimits.MAX_IMAGE_BYTES)
+            throw new TelegramApiException(HttpCodes.CONTENT_TOO_LARGE,TelegramApiClientMessages.ANH_VUOT_10_MIB,null,false);
         if (f == null || f.filePath() == null) {
             throw new TelegramApiException(0, TelegramApiClientMessages.TELEGRAM_KHONG_TRA_DUONG_DAN, null, false);
         }
         try {
             byte[] data = files.get().uri("/" + f.filePath()).exchange((request,response) -> {
                 if (!response.getStatusCode().is2xxSuccessful()) return null;
-                byte[] body = response.getBody().readNBytes(10_485_761);
-                return body.length > 10_485_760 ? null : body;
+                byte[] body = response.getBody().readNBytes(ChannelLimits.MAX_IMAGE_BYTES + 1);
+                return body.length > ChannelLimits.MAX_IMAGE_BYTES ? null : body;
             });
             if (data == null) {
                 throw new TelegramApiException(0, TelegramApiClientMessages.FILE_RONG, null, true);
@@ -109,7 +115,7 @@ public class TelegramApiClient {
         if (document) body.put("document", fileId.substring(TelegramApiClientPatterns.DOCUMENT.length()));
         else body.put("photo", fileId);
         if (caption != null) {
-            body.put("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
+            body.put("caption", caption.length() > ChannelLimits.MAX_CAPTION ? caption.substring(0, ChannelLimits.MAX_CAPTION) : caption);
         }
         call(document ? "sendDocument" : "sendPhoto", body, new ParameterizedTypeReference<TgResponse<Object>>() {
         });
@@ -117,11 +123,11 @@ public class TelegramApiClient {
 
     /** Tải ảnh lên từ bộ nhớ (dùng khi file_id không còn dùng được). */
     public void uploadPhoto(String chatId, byte[] image, String caption, Map<String, Object> keyboard) {
-        var form = new org.springframework.util.LinkedMultiValueMap<String, Object>();
+        var form = new LinkedMultiValueMap<String, Object>();
         form.add("chat_id", chatId);
         if (keyboard != null) form.add("reply_markup", JSON.writeValueAsString(keyboard));
         if (caption != null) {
-            form.add("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
+            form.add("caption", caption.length() > ChannelLimits.MAX_CAPTION ? caption.substring(0, ChannelLimits.MAX_CAPTION) : caption);
         }
         form.add("photo", file(image, "photo.jpg"));
         upload("/sendPhoto", form);
@@ -129,14 +135,14 @@ public class TelegramApiClient {
 
     /** Gửi tin thoại, dữ liệu là OGG mã hóa Opus. */
     public void uploadVoice(String chatId, byte[] ogg) {
-        var form = new org.springframework.util.LinkedMultiValueMap<String, Object>();
+        var form = new LinkedMultiValueMap<String, Object>();
         form.add("chat_id", chatId);
         form.add("voice", file(ogg, "voice.ogg"));
         upload("/sendVoice", form);
     }
 
-    private static org.springframework.core.io.Resource file(byte[] data, String name) {
-        return new org.springframework.core.io.ByteArrayResource(data) {
+    private static Resource file(byte[] data, String name) {
+        return new ByteArrayResource(data) {
             @Override
             public String getFilename() {
                 return name;
@@ -144,7 +150,7 @@ public class TelegramApiClient {
         };
     }
 
-    private void upload(String method, org.springframework.util.MultiValueMap<String, Object> form) {
+    private void upload(String method, MultiValueMap<String, Object> form) {
         TgResponse<Object> r;
         try {
             r = rest.post().uri(method).contentType(MediaType.MULTIPART_FORM_DATA).body(form)
@@ -159,7 +165,7 @@ public class TelegramApiClient {
         }
     }
 
-    private static final tools.jackson.databind.ObjectMapper JSON = new tools.jackson.databind.ObjectMapper();
+    private static final ObjectMapper JSON = new ObjectMapper();
 
     public void answerCallbackQuery(String callbackId, String text) {
         Map<String, Object> body = new LinkedHashMap<>();
