@@ -84,7 +84,7 @@ Sửa giao diện web cho nhanh: để bot chạy, mở cửa sổ khác, vào `
 ```mermaid
 flowchart TD
     A[Telegram / Zalo] --> B[ChannelAdapter<br/>đổi về IncomingMessage]
-    B --> C[ConversationService<br/>chặn spam, khóa PIN, tách nhiều việc]
+    B --> C[ConversationService<br/>chặn spam, khóa PIN, tách nhiều việc, chuyển nút bấm]
     C --> D[UnderstandingService<br/>thử lần lượt từng phần]
     D --> E[Các tính năng riêng<br/>thuốc, phòng trọ, giá vàng…]
     D --> F[FirstStepService<br/>bản nháp chờ xác nhận, mục cá nhân]
@@ -122,6 +122,9 @@ Các gói chính:
 | `conversation` | Nhận tin, hiểu câu, nhớ ngữ cảnh |
 | `language` | Đọc ngày giờ, số tiền, tiếng Việt không dấu |
 | `phraseguess` | Chạy mô hình đoán ý |
+| `messaging` | Gửi tin và dựng câu trả lời |
+| `ledger` | Sổ thu chi: các gói khác muốn ghi khoản tiền thì đi qua đây |
+| `guard` | Chặn spam và khóa PIN |
 | `feature` | Khung chung để thêm một tính năng |
 | `reminder`, `expense`, `debt`, `wallet`, `budget`, `note`, `planner`, `team` | Các tính năng lớn |
 | `account`, `dashboard`, `config` | Đăng nhập, trang web, cấu hình |
@@ -155,10 +158,12 @@ budget/
 | Giới hạn, thời hạn | `...Limits`, `...Constants` | `NoteLimits.MAX_IMAGE_BYTES` |
 | Mã HTTP, đơn vị thời gian | `common/constants` | `HttpCodes.CONFLICT` |
 
-3. **Mỗi hàm một việc**, tối đa 60 dòng. Mỗi lớp tối đa 400 dòng.
-4. **Không sửa tệp Flyway đã chạy.** Cần đổi thì thêm tệp số mới.
+3. **Mỗi hàm một việc**, tối đa 60 dòng và 20 nhánh rẽ. Mỗi lớp tối đa 400 dòng và cần tối đa 10 thành phần khác. Dòng mã tối đa 160 ký tự.
+4. **Các gói không gọi vòng nhau** và không chạm vào `impl` của nhau. Cần báo cho nhiều gói thì phát sự kiện, như `AccountsMerged`.
+5. **Nhiều luật nối tiếp** thì viết thành dãy bước có tên với `Decision`, theo đúng thứ tự ưu tiên. Ví dụ các `TimeRule` trong `language/time`.
+6. **Không sửa tệp Flyway đã chạy.** Cần đổi thì thêm tệp số mới.
 
-`CodeRulesTest` kiểm tra tự động phần lớn các quy tắc này. Chỗ cũ chưa sửa kịp nằm trong `src/test/resources/code-debt.txt`, và con số ở đó chỉ được giảm.
+`CodeRulesTest` và `ModuleBoundaryTest` kiểm tra tự động phần lớn các quy tắc này. Chỗ cũ chưa sửa kịp nằm trong `src/test/resources/code-debt.txt`, và con số ở đó chỉ được giảm.
 
 ### Thêm một tính năng
 
@@ -187,6 +192,17 @@ mvn test "-Dtest=VietnameseTimeParserTest"
 | `BotFlowTest`, `AssistantFlowTest` | Cả luồng từ tin nhắn tới câu trả lời |
 | `WrongWriteTest` | Những câu từng làm bot ghi sai dữ liệu |
 | `CodeRulesTest` | Quy tắc cấu trúc mã |
+| `ModuleBoundaryTest` | Các gói không gọi vòng và không chạm `impl` của nhau |
+
+**Sửa mã mà không muốn bot trả lời khác đi** thì chụp lại câu trả lời trước và sau, rồi so (chạy trong Git Bash):
+
+```bash
+mvn -o test-compile
+scripts/reply-snapshot.sh chup /tmp/truoc
+# sửa mã, biên dịch lại
+scripts/reply-snapshot.sh chup /tmp/sau
+scripts/reply-snapshot.sh so /tmp/truoc /tmp/sau
+```
 
 Để chạy với PostgreSQL thật, đặt `TEST_DB_URL`, `TEST_DB_USER` và `TEST_DB_PASSWORD` trỏ tới một cơ sở dữ liệu **trống**, vì kiểm thử có tạo và xóa dữ liệu.
 

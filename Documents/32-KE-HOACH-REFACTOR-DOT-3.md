@@ -1,7 +1,42 @@
 # 32 · Kế hoạch refactor đợt 3
 
-> Lập ngày 29/12/2026, đo trên bản `a8cc290` (nhánh `develop`). Chưa sửa dòng mã nào.
+> Lập ngày 29/12/2026, đo trên bản `a8cc290` (nhánh `develop`). **Đã làm xong cả bảy đợt A đến G trong ngày**, kết quả ở mục 0.
+> Từ mục 1 trở đi là kế hoạch ban đầu, giữ nguyên để đối chiếu.
 > Tiếp nối [file 16](16-KE-HOACH-REFACTOR.md). Các quy tắc ở mục 5 của file đó vẫn giữ nguyên.
+
+## 0. Kết quả
+
+| Vấn đề | Trước | Mục tiêu | Sau |
+|---|---:|---:|---:|
+| Cụm gói dính nhau lớn nhất | 31 gói | Không còn | **Không còn** |
+| Cặp gói gọi vòng trực tiếp | 26 | 0 | **0** |
+| Hàm có hơn 40 nhánh rẽ | 30 | 0 | **0** |
+| Hàm có hơn 20 nhánh rẽ | 88 | Dưới 30 | **29**, nhiều nhất 28 nhánh |
+| Hàm dài hơn 60 dòng | 30 | 0 | **0** |
+| Lớp dài hơn 400 dòng | 1 | 0 | **0** |
+| Lớp cần hơn 10 thành phần khác | 12 | 0 | **0** |
+| Dòng dài hơn 160 ký tự, không tính `constants` | 1.735 | 0 | **1**, là một dòng XML của tệp Excel |
+| Gói tự ghi vào `spending_entry` | 8 | 1 | **2** (`ledger` và `expense`), cộng phần xuất và xóa dữ liệu cá nhân |
+| Hằng tên chung chung như `HANDLE_PATTERN` | 186 | | **0** |
+| Hằng có đuôi số như `..._2` | 274 | | **215** |
+
+**Bot vẫn trả lời như cũ.** Bản cuối: 12.653 kiểm thử đạt. Sau mỗi đợt, mọi câu trả lời và dữ liệu ghi xuống được so với bản gốc: toàn bộ kiểm thử, cộng khoảng 9.000 đoạn hội thoại nối tiếp. Bộ đọc ngày giờ được so riêng trên 603.307 câu, mỗi câu ở 3 thời điểm.
+
+**Làm khác kế hoạch**
+
+| Kế hoạch | Đã làm | Vì sao |
+|---|---|---|
+| F dùng Spotless | Ngắt dòng dài bằng script, chỉ thêm xuống dòng | Bộ định dạng sẵn có sẽ viết lại gần hết các tệp, khó đọc phần khác nhau |
+| G khai `service`, `dto` là phần mở | Mở mọi gói con, và viết luật riêng cấm chạm `impl` của gói khác | Spring Modulith tính gói con `impl` chung với `service`, nên khai theo kế hoạch thì không chặn được gì. Đã thử phá để kiểm chứng |
+
+**Chưa sạch hết**
+
+- 29 hàm còn 21 đến 28 nhánh.
+- 215 hằng có đuôi số, và nhiều hằng vẫn đặt tên theo vài chữ đầu của câu, như `SUA_DOI_LAI_CAI`.
+- 3 tệp còn mẫu nhận dạng ghép lúc chạy nên nằm ngoài `constants`, và 1 chỗ câu chữ trong `ReminderServiceImpl`.
+- Chưa chạy bộ câu mẫu của Duckling. Đó là việc thêm tính năng, không phải refactor.
+
+**Công cụ để lại:** `scripts/reply-snapshot.sh` (so câu trả lời trước và sau khi sửa), `CodeRulesTest` và `ModuleBoundaryTest`.
 
 ## 1. Tóm tắt
 
@@ -198,7 +233,7 @@ Nếu chỉ muốn làm một thứ, hãy làm A1: nó giúp mọi lần sửa s
 
 ## 8. Việc còn lại ngoài refactor
 
-- Bản `a8cc290` chưa thử trên PostgreSQL và chưa deploy. Nên làm trước khi bắt đầu đợt B.
+- ~~Bản `a8cc290` chưa thử trên PostgreSQL và chưa deploy.~~ Đã thử và deploy ngày 29/12/2026, trước đợt B.
 - Cảnh báo khi bot hỏng, bản sao lưu ngoài máy chủ và kiểm thử tự động trên GitHub vẫn chưa có, xem đợt 1 của [file 26](26-KE-HOACH-HIEN-DAI-HOA.md).
 - Máy chủ khởi động chậm, có lần ngắt gần 3 phút, chưa rõ vì sao.
 - Ghi sai dữ liệu còn 1,2% trên tập khóa, mục tiêu là dưới 1%. Xem [file 30](30-TRAIN-NGU-CANH-100000-DOAN.md).
