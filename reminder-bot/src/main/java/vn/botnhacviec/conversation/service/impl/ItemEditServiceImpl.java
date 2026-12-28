@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.channel.ItemActions;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
@@ -19,6 +20,7 @@ import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.conversation.utils.ItemEditText;
+import vn.botnhacviec.expense.dto.TitleEdit;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
 import vn.botnhacviec.focus.constants.FocusSlot;
 import vn.botnhacviec.focus.service.ConversationFocusService;
@@ -35,6 +37,7 @@ import vn.botnhacviec.reminder.constants.ReminderConstants;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 
+import java.util.regex.Matcher;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -67,200 +70,291 @@ public class ItemEditServiceImpl implements ItemEditService {
 
     @Override
     public Optional<OutgoingMessage> handle(AppUser user, Long account, String raw) {
-        ShownItems current = focus.get(account, FocusSlot.SHOWN_ITEMS,ShownItems.class);
-        if (current != null && !time.now().isBefore(current.until())) {
-            focus.consume(account,0,current);
-            current = null;
+        return Decision.firstOf(new EditTurn(user, account, raw), Optional.empty(),
+                this::readCommand, this::cancelled, this::aboutShownItem, this::renameByNumber, this::oneOccurrence, this::confirmingDelete,
+                this::askDelete, this::editRequested, this::anotherIntent, this::chooseItem, this::saveEdit);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class EditTurn {
+        private final AppUser user;
+        private final Long account;
+        private final String raw;
+        private ShownItems current;
+        private String text;
+        private String f;
+        private String command;
+        private Matcher match;
+        private boolean edit;
+        private boolean select;
+        private String value;
+        private long id;
+
+        private EditTurn(AppUser user, Long account, String raw) {
+            this.user = user;
+            this.account = account;
+            this.raw = raw;
         }
-        String text = TextNormalizer.nfc(raw);
-        String f = ChatLanguage.fold(text);
-        String command = ItemEditPatterns.HANDLE_PATTERN.matcher(f.replaceAll("\\s+", " ")).replaceFirst("").strip();
-        if (current == null && ItemEditPatterns.SUA_DOI_LAI_CAI.matcher(command).matches())
-            return Optional.empty();
-        if (current != null && current.step() != ItemEditStep.VIEW &&
-                (ItemEditPatterns.CANCEL.matcher(command).matches() || ItemEditPatterns.CAI_MUC_VUA_ROI.matcher(command).matches())) {
-            shownItemMemoryService.clear(account);
-            return ItemEditText.say(current.step() == ItemEditStep.EDIT ? ItemEditMessages.DA_HUY_SUA_NOI_DUNG
-                    : ItemEditMessages.DA_HUY_YEU_CAU_XOA);
+    }
+
+    /** Bỏ mục đã hết hạn, đọc câu; câu không nói tới mục nào thì thôi. */
+    private Decision<Optional<OutgoingMessage>> readCommand(EditTurn turn) {
+        turn.current = focus.get(turn.account, FocusSlot.SHOWN_ITEMS,ShownItems.class);
+        if (turn.current != null && !time.now().isBefore(turn.current.until())) {
+            focus.consume(turn.account,0,turn.current);
+            turn.current = null;
         }
-        if (current != null && (ItemEditPatterns.SUA_DOI_CHINH_XOA.matcher(command).matches()
-                || current.step() == ItemEditStep.EDIT && ItemEditPatterns.NEU_GIA_SU_HAY.matcher(command).matches())) {
-            shownItemMemoryService.clear(account);
-            return ItemEditText.say(ItemEditMessages.CHUA_THAY_DOI_GI_HAY);
+        turn.text = TextNormalizer.nfc(turn.raw);
+        turn.f = ChatLanguage.fold(turn.text);
+        turn.command = ItemEditPatterns.HANDLE_PATTERN.matcher(turn.f.replaceAll("\\s+", " ")).replaceFirst("").strip();
+        if (turn.current == null && ItemEditPatterns.SUA_DOI_LAI_CAI.matcher(turn.command).matches())
+            return Decision.of(Optional.empty());
+        return Decision.next();
+    }
+
+    /** "hủy" khi đang sửa hoặc đang chờ xóa. */
+    private Decision<Optional<OutgoingMessage>> cancelled(EditTurn turn) {
+        if (turn.current != null && turn.current.step() != ItemEditStep.VIEW &&
+                (ItemEditPatterns.CANCEL.matcher(turn.command).matches() || ItemEditPatterns.CAI_MUC_VUA_ROI.matcher(turn.command).matches())) {
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(ItemEditText.say(turn.current.step() == ItemEditStep.EDIT ? ItemEditMessages.DA_HUY_SUA_NOI_DUNG
+                    : ItemEditMessages.DA_HUY_YEU_CAU_XOA));
         }
-        if (current != null && current.step() != ItemEditStep.CONFIRM_DELETE && !text.contains("\n")) {
-            if (current.step() == ItemEditStep.EDIT && !ItemEditPatterns.THANH_LA_SANG_SUA.matcher(command).matches()
-                    && (ItemEditPatterns.AN_SANG_TRUA_TOI.matcher(command).matches()
-                    || ItemEditPatterns.TONG_CHI_THU_TIET.matcher(command).matches()))
-                return Optional.empty();
-            if (current.step() == ItemEditStep.EDIT && ItemEditPatterns.OK_CO_DONG_XAC.matcher(command).matches())
-                return ItemEditText.say(ItemEditMessages.CHUA_SUA_GI_HAY_GUI);
-            if (ItemEditPatterns.SUA_DOI_XOA_CHINH.matcher(command).matches()) {
-                shownItemMemoryService.clear(account);
-                return ItemEditText.say(ItemEditMessages.CHUA_THAY_DOI_GI_HAY_2);
+        if (turn.current != null && (ItemEditPatterns.SUA_DOI_CHINH_XOA.matcher(turn.command).matches()
+                || turn.current.step() == ItemEditStep.EDIT && ItemEditPatterns.NEU_GIA_SU_HAY.matcher(turn.command).matches())) {
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(ItemEditText.say(ItemEditMessages.CHUA_THAY_DOI_GI_HAY));
+        }
+        return Decision.next();
+    }
+
+    /** Câu nói về mục vừa xem: "sửa cái đầu", "dời sang chiều thứ 6". */
+    private Decision<Optional<OutgoingMessage>> aboutShownItem(EditTurn turn) {
+        if (turn.current != null && turn.current.step() != ItemEditStep.CONFIRM_DELETE && !turn.text.contains("\n")) {
+            if (turn.current.step() == ItemEditStep.EDIT && !ItemEditPatterns.THANH_LA_SANG_SUA.matcher(turn.command).matches()
+                    && (ItemEditPatterns.AN_SANG_TRUA_TOI.matcher(turn.command).matches()
+                    || ItemEditPatterns.TONG_CHI_THU_TIET.matcher(turn.command).matches()))
+                return Decision.of(Optional.empty());
+            if (turn.current.step() == ItemEditStep.EDIT && ItemEditPatterns.OK_CO_DONG_XAC.matcher(turn.command).matches())
+                return Decision.of(ItemEditText.say(ItemEditMessages.CHUA_SUA_GI_HAY_GUI));
+            if (ItemEditPatterns.SUA_DOI_XOA_CHINH.matcher(turn.command).matches()) {
+                shownItemMemoryService.clear(turn.account);
+                return Decision.of(ItemEditText.say(ItemEditMessages.CHUA_THAY_DOI_GI_HAY_2));
             }
-            if (ItemEditPatterns.SUA_DOI_CHINH_XOA_2.matcher(command).matches()
-                    && !ItemEditPatterns.POSITION.matcher(command).matches())
-                return ItemEditText.say(ItemEditMessages.CHUA_RO_VI_TRI_HAY);
-            var ordinal = ItemEditPatterns.POSITION.matcher(command);
-            if (!current.reminder() && ordinal.matches() && (ordinal.group(1) != null || current.step() != ItemEditStep.VIEW)) {
-                int n = ItemEditText.position(ordinal.group(2), current.ids().size());
-                if (n < 1 || n > current.ids().size()) return ItemEditText.say(ItemEditMessages.KHONG_CO_VI_TRI_NAY);
-                String id = current.ids().get(n - 1).toString();
-                boolean remove = ordinal.group(1) == null ? current.step() == ItemEditStep.CHOOSE_DELETE : ordinal.group(1).equals(ConversationWords.XOA);
-                if (remove && ordinal.group(3) == null) return itemDeletionService.askDelete(user, account, current, id, false);
-                if (remove || current.step() == ItemEditStep.CHOOSE_DELETE) {
-                    shownItemMemoryService.clear(account);
-                    return ItemEditText.say(ItemEditMessages.DA_DUNG_YEU_CAU_XOA);
-                }
-                String normalized = text.strip().replaceAll("\\s+", " ");
-                text = ItemEditMessages.SUA.formatted(id, (ordinal.group(3) == null ? "" : ItemEditMessages.THANH.formatted(normalized.substring(ordinal.start(3)))));
+            if (ItemEditPatterns.SUA_DOI_CHINH_XOA_2.matcher(turn.command).matches()
+                    && !ItemEditPatterns.POSITION.matcher(turn.command).matches())
+                return Decision.of(ItemEditText.say(ItemEditMessages.CHUA_RO_VI_TRI_HAY));
+            var ordinal = ItemEditPatterns.POSITION.matcher(turn.command);
+            if (!turn.current.reminder() && ordinal.matches() && (ordinal.group(1) != null || turn.current.step() != ItemEditStep.VIEW)) {
+                var byPositionDone = byPosition(turn, ordinal);
+                if (byPositionDone.decided()) return byPositionDone;
             }
-            if (ItemEditPatterns.CAI_MUC_LICH_GHI.matcher(command).matches()) {
-                if (command.contains(ConversationWords.LICH) && !current.reminder() || command.contains(ConversationWords.GHI_CHU) && current.reminder())
-                    return ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI);
-                return itemDeletionService.askDelete(user, account, current, null, false);
+            if (ItemEditPatterns.CAI_MUC_LICH_GHI.matcher(turn.command).matches()) {
+                if (turn.command.contains(ConversationWords.LICH) && !turn.current.reminder() || turn.command.contains(ConversationWords.GHI_CHU) && turn.current.reminder())
+                    return Decision.of(ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI));
+                return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, null, false));
             }
-            var shift = ItemEditPatterns.SHIFT.matcher(command);
-            if (current.reminder() && shift.matches()) {
+            var shift = ItemEditPatterns.SHIFT.matcher(turn.command);
+            if (turn.current.reminder() && shift.matches()) {
                 int hour = switch (shift.group(1)) { case ConversationWords.SANG -> 8; case ConversationWords.CHIEU -> 14; default -> 20; };
-                text = ItemEditMessages.DOI_SANG_THU.formatted(shift.group(2), hour);
+                turn.text = ItemEditMessages.DOI_SANG_THU.formatted(shift.group(2), hour);
             }
-            if (ItemEditPatterns.SUA_DOI_CHINH_LAI.matcher(command).matches()
-                    && current.reminder() == command.contains(ConversationWords.GHI_CHU) && !command.contains("#"))
-                return ItemEditText.say(ItemEditMessages.KHAC_LOAI_MUC_VUA_XEM);
-            f = ChatLanguage.fold(text);
+            if (ItemEditPatterns.SUA_DOI_CHINH_LAI.matcher(turn.command).matches()
+                    && turn.current.reminder() == turn.command.contains(ConversationWords.GHI_CHU) && !turn.command.contains("#"))
+                return Decision.of(ItemEditText.say(ItemEditMessages.KHAC_LOAI_MUC_VUA_XEM));
+            turn.f = ChatLanguage.fold(turn.text);
         }
-        if (current != null && current.step() == ItemEditStep.EDIT && ItemEditPatterns.XOA_KHOAN_SUA_GIAO.matcher(command).matches())
-            return Optional.empty();
-        var title=ExpenseCommandParser.titleEdit(text);
+        return Decision.next();
+    }
+
+    /** "sửa cái thứ hai", "xóa cái cuối". */
+    private Decision<Optional<OutgoingMessage>> byPosition(EditTurn turn, Matcher ordinal) {
+        int n = ItemEditText.position(ordinal.group(2), turn.current.ids().size());
+        if (n < 1 || n > turn.current.ids().size()) return Decision.of(ItemEditText.say(ItemEditMessages.KHONG_CO_VI_TRI_NAY));
+        String id = turn.current.ids().get(n - 1).toString();
+        boolean remove = ordinal.group(1) == null ? turn.current.step() == ItemEditStep.CHOOSE_DELETE : ordinal.group(1).equals(ConversationWords.XOA);
+        if (remove && ordinal.group(3) == null) return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, id, false));
+        if (remove || turn.current.step() == ItemEditStep.CHOOSE_DELETE) {
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(ItemEditText.say(ItemEditMessages.DA_DUNG_YEU_CAU_XOA));
+        }
+        String normalized = turn.text.strip().replaceAll("\\s+", " ");
+        turn.text = ItemEditMessages.SUA.formatted(id, (ordinal.group(3) == null ? "" : ItemEditMessages.THANH.formatted(normalized.substring(ordinal.start(3)))));
+        return Decision.next();
+    }
+
+    /** "sửa tên ghi chú 12 thành …". */
+    private Decision<Optional<OutgoingMessage>> renameByNumber(EditTurn turn) {
+        if (turn.current != null && turn.current.step() == ItemEditStep.EDIT && ItemEditPatterns.XOA_KHOAN_SUA_GIAO.matcher(turn.command).matches())
+            return Decision.of(Optional.empty());
+        var title=ExpenseCommandParser.titleEdit(turn.text);
         if(title.isPresent()) {
             var request=title.get();
             long id=request.id();
             boolean explicitNote=request.type().equals(ConversationWords.GHI_CHU) || request.type().equals(ConversationWords.ANH);
-            if(!explicitNote && !request.type().isEmpty()) return Optional.empty();
-            boolean focused=current!=null && !current.reminder() && current.ids().contains(id);
+            if(!explicitNote && !request.type().isEmpty()) return Decision.of(Optional.empty());
+            boolean focused=turn.current!=null && !turn.current.reminder() && turn.current.ids().contains(id);
             if(!focused || explicitNote) {
-                var item=notes.find(user.getId(),id);
-                if(item.isEmpty()) return explicitNote?ItemEditText.say(ItemEditMessages.KHONG_TIM_THAY_GHI_CHU.formatted(id)):Optional.empty();
-                if(!explicitNote && focus.hasEntry(user.getId(),id))
-                    return ItemEditText.say(ItemEditMessages.BAN_CO_CA_GHI_CHU.formatted(id, id, id));
-                if(request.type().equals(ConversationWords.ANH) && !item.get().isPhoto()) return ItemEditText.say(ItemEditMessages.MUC_NAY_KHONG_PHAI_ANH);
-                var version=focused && current.versions()!=null?current.versions().get(id):
-                        notes.deletionTarget(user.getId(),id).map(NoteDeletionTarget::updatedAt).orElse(null);
-                if(version==null || !notes.updateUnchanged(user.getId(),id,request.title(),version))
-                    return ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI);
-                shownItemMemoryService.notes(account,List.of(id));
-                return Optional.of(ItemActions.note(ItemEditMessages.DA_SUA.formatted((item.get().isPhoto()?ItemEditMessages.CHU_THICH_ANH:ItemEditMessages.GHI_CHU), id),id));
+                return renameNote(turn, request, id, explicitNote, focused);
             }
         }
-        if(f.startsWith(ConversationWords.SUA_DONG_) || current==null && f.equals(ConversationWords.DOI_TONG)) return Optional.empty();
-        if(current==null && ItemEditPatterns.TR_NGHIN_TRIEU.matcher(f).matches() && ItemEditPatterns.SUA_DOI_LAI_THANH.matcher(f).matches()) return Optional.empty();
-        if(current!=null && current.reminder() && ItemEditPatterns.RIENG_MAI_HOM_NAY.matcher(command).matches()) {
-            var parsed=parser.parse(command.substring(6)+" nhac",time.nowIn(user.zone()));
-            if(!parsed.ok() || parsed.timeDefaulted()) return ItemEditText.say(ItemEditMessages.HAY_GHI_GIO_CU_THE);
-            return ItemEditText.say(reminders.changeOccurrence(user,current.ids().getFirst(),parsed.eventAt())
-                    ?ItemEditMessages.DA_DOI_RIENG_LAN_NHAC:ItemEditMessages.CHI_DOI_DUOC_LAN_LAP);
+        return Decision.next();
+    }
+
+    /** Đổi tên ghi chú theo mã, chỉ khi ghi chú chưa đổi từ lúc hiện ra. */
+    private Decision<Optional<OutgoingMessage>> renameNote(EditTurn turn, TitleEdit request, long id, boolean explicitNote, boolean focused) {
+        var item=notes.find(turn.user.getId(),id);
+        if(item.isEmpty()) return Decision.of(explicitNote?ItemEditText.say(ItemEditMessages.KHONG_TIM_THAY_GHI_CHU.formatted(id)):Optional.empty());
+        if(!explicitNote && focus.hasEntry(turn.user.getId(),id))
+            return Decision.of(ItemEditText.say(ItemEditMessages.BAN_CO_CA_GHI_CHU.formatted(id, id, id)));
+        if(request.type().equals(ConversationWords.ANH) && !item.get().isPhoto()) return Decision.of(ItemEditText.say(ItemEditMessages.MUC_NAY_KHONG_PHAI_ANH));
+        var version=focused && turn.current.versions()!=null?turn.current.versions().get(id):
+                notes.deletionTarget(turn.user.getId(),id).map(NoteDeletionTarget::updatedAt).orElse(null);
+        if(version==null || !notes.updateUnchanged(turn.user.getId(),id,request.title(),version))
+            return Decision.of(ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI));
+        shownItemMemoryService.notes(turn.account,List.of(id));
+        return Decision.of(Optional.of(ItemActions.note(ItemEditMessages.DA_SUA.formatted((item.get().isPhoto()?ItemEditMessages.CHU_THICH_ANH:ItemEditMessages.GHI_CHU), id),id)));
+    }
+
+    /** Câu của sổ thu chi thì nhường; "riêng mai 9h" thì chỉ dời một lần nhắc. */
+    private Decision<Optional<OutgoingMessage>> oneOccurrence(EditTurn turn) {
+        if(turn.f.startsWith(ConversationWords.SUA_DONG_) || turn.current==null && turn.f.equals(ConversationWords.DOI_TONG)) return Decision.of(Optional.empty());
+        if(turn.current==null && ItemEditPatterns.TR_NGHIN_TRIEU.matcher(turn.f).matches() && ItemEditPatterns.SUA_DOI_LAI_THANH.matcher(turn.f).matches()) return Decision.of(Optional.empty());
+        if(turn.current!=null && turn.current.reminder() && ItemEditPatterns.RIENG_MAI_HOM_NAY.matcher(turn.command).matches()) {
+            var parsed=parser.parse(turn.command.substring(6)+" nhac",time.nowIn(turn.user.zone()));
+            if(!parsed.ok() || parsed.timeDefaulted()) return Decision.of(ItemEditText.say(ItemEditMessages.HAY_GHI_GIO_CU_THE));
+            return Decision.of(ItemEditText.say(reminders.changeOccurrence(turn.user,turn.current.ids().getFirst(),parsed.eventAt())
+                    ?ItemEditMessages.DA_DOI_RIENG_LAN_NHAC:ItemEditMessages.CHI_DOI_DUOC_LAN_LAP));
         }
-        if (command.equals(ConversationWords.XAC_NHAN_XOA)) {
-            return itemDeletionService.confirmDelete(user, account, current);
+        return Decision.next();
+    }
+
+    /** Đang chọn mục để xóa hoặc chờ xác nhận xóa. */
+    private Decision<Optional<OutgoingMessage>> confirmingDelete(EditTurn turn) {
+        if (turn.command.equals(ConversationWords.XAC_NHAN_XOA)) {
+            return Decision.of(itemDeletionService.confirmDelete(turn.user, turn.account, turn.current));
         }
-        if (current != null && (current.step() == ItemEditStep.CHOOSE_DELETE || current.step() == ItemEditStep.CONFIRM_DELETE)) {
-            if (ItemEditPatterns.HUY_XOA_KHONG_KO.matcher(command).matches()) {
-                shownItemMemoryService.clear(account);
-                return ItemEditText.say(ItemEditMessages.DA_HUY_YEU_CAU_XOA);
+        if (turn.current != null && (turn.current.step() == ItemEditStep.CHOOSE_DELETE || turn.current.step() == ItemEditStep.CONFIRM_DELETE)) {
+            if (ItemEditPatterns.HUY_XOA_KHONG_KO.matcher(turn.command).matches()) {
+                shownItemMemoryService.clear(turn.account);
+                return Decision.of(ItemEditText.say(ItemEditMessages.DA_HUY_YEU_CAU_XOA));
             }
-            if (current.step() == ItemEditStep.CHOOSE_DELETE && ItemEditPatterns.HANDLE_PATTERN_2.matcher(command).matches()) {
-                return itemDeletionService.askDelete(user, account, current, command.replace("#", ""), false);
+            if (turn.current.step() == ItemEditStep.CHOOSE_DELETE && ItemEditPatterns.HANDLE_PATTERN_2.matcher(turn.command).matches()) {
+                return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, turn.command.replace("#", ""), false));
             }
-            if (ItemEditPatterns.OK_CO_DONG_XAC_2.matcher(command).matches()) {
-                return ItemEditText.say(current.step() == ItemEditStep.CHOOSE_DELETE ? ItemEditMessages.BAN_CHON_MOT_MA_TRONG
-                        : ItemEditMessages.CHUA_XOA_NHAN_DUNG_XAC);
+            if (ItemEditPatterns.OK_CO_DONG_XAC_2.matcher(turn.command).matches()) {
+                return Decision.of(ItemEditText.say(turn.current.step() == ItemEditStep.CHOOSE_DELETE ? ItemEditMessages.BAN_CHON_MOT_MA_TRONG
+                        : ItemEditMessages.CHUA_XOA_NHAN_DUNG_XAC));
             }
         }
-        var deletion = ItemEditPatterns.DELETE.matcher(command);
+        return Decision.next();
+    }
+
+    /** "xóa cái này", "xóa ghi chú 5". */
+    private Decision<Optional<OutgoingMessage>> askDelete(EditTurn turn) {
+        var deletion = ItemEditPatterns.DELETE.matcher(turn.command);
         if (deletion.matches()) {
-            if (current == null) return ItemEditText.say(ItemEditMessages.MINH_CHUA_BIET_BAN_MUON);
-            if (current.reminder() && ItemEditPatterns.GHI_CHU_ANH_THONG.matcher(command).matches()
-                    || !current.reminder() && ItemEditPatterns.LICH_LOI_NHAC.matcher(command).matches()) {
-                shownItemMemoryService.clear(account);
-                return ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI);
+            if (turn.current == null) return Decision.of(ItemEditText.say(ItemEditMessages.MINH_CHUA_BIET_BAN_MUON));
+            if (turn.current.reminder() && ItemEditPatterns.GHI_CHU_ANH_THONG.matcher(turn.command).matches()
+                    || !turn.current.reminder() && ItemEditPatterns.LICH_LOI_NHAC.matcher(turn.command).matches()) {
+                shownItemMemoryService.clear(turn.account);
+                return Decision.of(ItemEditText.say(ItemEditMessages.MUC_VUA_XEM_KHAC_LOAI));
             }
-            return itemDeletionService.askDelete(user, account, current, deletion.group(1), command.contains(ConversationWords.SAU_ANH));
+            return Decision.of(itemDeletionService.askDelete(turn.user, turn.account, turn.current, deletion.group(1), turn.command.contains(ConversationWords.SAU_ANH)));
         }
-        if (current != null && (current.step() == ItemEditStep.CHOOSE_DELETE || current.step() == ItemEditStep.CONFIRM_DELETE)) {
-            shownItemMemoryService.clear(account);
-            return Optional.empty();
+        if (turn.current != null && (turn.current.step() == ItemEditStep.CHOOSE_DELETE || turn.current.step() == ItemEditStep.CONFIRM_DELETE)) {
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(Optional.empty());
         }
-        boolean waiting = current != null && current.step() == ItemEditStep.EDIT;
-        if (waiting && ItemEditPatterns.HUY_SUA_BO_QUA.matcher(f).matches()) {
-            shownItemMemoryService.clear(account);
-            return ItemEditText.say(ItemEditMessages.DA_HUY_SUA_NOI_DUNG);
+        return Decision.next();
+    }
+
+    /** Câu này có phải lời sửa mục vừa xem không. */
+    private Decision<Optional<OutgoingMessage>> editRequested(EditTurn turn) {
+        boolean waiting = turn.current != null && turn.current.step() == ItemEditStep.EDIT;
+        if (waiting && ItemEditPatterns.HUY_SUA_BO_QUA.matcher(turn.f).matches()) {
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(ItemEditText.say(ItemEditMessages.DA_HUY_SUA_NOI_DUNG));
         }
         // Mã không thuộc ghi chú vừa xem mà kèm số tiền → để sổ thu chi xử lý.
-        var money = ExpenseCommandParser.fixCommand(text);
-        if (money.isPresent() && (current == null || current.reminder() || !current.ids().contains(money.get().id()))) {
-            return Optional.empty();
+        var money = ExpenseCommandParser.fixCommand(turn.text);
+        if (money.isPresent() && (turn.current == null || turn.current.reminder() || !turn.current.ids().contains(money.get().id()))) {
+            return Decision.of(Optional.empty());
         }
-        var match = ItemEditPatterns.EDIT.matcher(f);
-        boolean edit = match.find() && !ItemEditPatterns.SUA_DOI_CHINH.matcher(TextNormalizer.lower(text)).matches();
+        turn.match = ItemEditPatterns.EDIT.matcher(turn.f);
+        turn.edit = turn.match.find() && !ItemEditPatterns.SUA_DOI_CHINH.matcher(TextNormalizer.lower(turn.text)).matches();
         // “Sửa xe mai 8h” và “đổi mật khẩu ...” có thể là việc mới.
-        if (edit && match.end() < text.length()
-                && ItemEditPatterns.SUA_DOI_CHINH_CAP.matcher(f.substring(0, match.end()).strip()).matches()
-                && !(current != null && current.reminder() && ItemEditPatterns.CLOCK.matcher(f.substring(match.end())).matches())) {
-            edit = false;
+        if (turn.edit && turn.match.end() < turn.text.length()
+                && ItemEditPatterns.SUA_DOI_CHINH_CAP.matcher(turn.f.substring(0, turn.match.end()).strip()).matches()
+                && !(turn.current != null && turn.current.reminder() && ItemEditPatterns.CLOCK.matcher(turn.f.substring(turn.match.end())).matches())) {
+            turn.edit = false;
         }
-        boolean select = waiting && ItemEditPatterns.HANDLE_PATTERN_3.matcher(f).matches();
-        if (!edit && !waiting) return Optional.empty();
-        if (current == null) {
-            if (!ItemEditPatterns.SUA_CHINH_DOI_CAP.matcher(f).matches()) return Optional.empty();
-            return ItemEditText.say(ItemEditMessages.MINH_CHUA_BIET_BAN_MUON_2);
+        turn.select = waiting && ItemEditPatterns.HANDLE_PATTERN_3.matcher(turn.f).matches();
+        if (!turn.edit && !waiting) return Decision.of(Optional.empty());
+        if (turn.current == null) {
+            if (!ItemEditPatterns.SUA_CHINH_DOI_CAP.matcher(turn.f).matches()) return Decision.of(Optional.empty());
+            return Decision.of(ItemEditText.say(ItemEditMessages.MINH_CHUA_BIET_BAN_MUON_2));
         }
-        if (!edit && !select && !ItemEditPatterns.VALUE.matcher(f).find()) {
-            ChatIntent next = ChatIntent.detect(text);
-            if (ChatInputParser.notePrefix(text).isPresent() || next == ChatIntent.ASK
+        return Decision.next();
+    }
+
+    /** Đang chờ nội dung mới nhưng người dùng lại nói việc khác. */
+    private Decision<Optional<OutgoingMessage>> anotherIntent(EditTurn turn) {
+        if (!turn.edit && !turn.select && !ItemEditPatterns.VALUE.matcher(turn.f).find()) {
+            ChatIntent next = ChatIntent.detect(turn.text);
+            if (ChatInputParser.notePrefix(turn.text).isPresent() || next == ChatIntent.ASK
                     || next == ChatIntent.SCHEDULE || next == ChatIntent.NOTES || next == ChatIntent.IGNORE
-                    || next == ChatIntent.REMIND || text.endsWith("?")) return Optional.empty();
-            if (!current.reminder() && next == ChatIntent.TRY_TIME
-                    && ItemEditPatterns.NGMAI_MAI_HOM_NAY.matcher(f).matches()
-                    && parser.parse(ChatLanguage.reminder(text), time.nowIn(user.zone())).ok()) return Optional.empty();
+                    || next == ChatIntent.REMIND || turn.text.endsWith("?")) return Decision.of(Optional.empty());
+            if (!turn.current.reminder() && next == ChatIntent.TRY_TIME
+                    && ItemEditPatterns.NGMAI_MAI_HOM_NAY.matcher(turn.f).matches()
+                    && parser.parse(ChatLanguage.reminder(turn.text), time.nowIn(turn.user.zone())).ok()) return Decision.of(Optional.empty());
         }
-        String value = select ? "" : edit ? text.substring(match.end()).strip() : text;
-        if (!edit && !select) {
-            var prefix = ItemEditPatterns.VALUE.matcher(f);
-            if (prefix.find()) value = text.substring(prefix.end()).strip();
+        return Decision.next();
+    }
+
+    /** Tách nội dung mới và chọn mục cần sửa. */
+    private Decision<Optional<OutgoingMessage>> chooseItem(EditTurn turn) {
+        turn.value = turn.select ? "" : turn.edit ? turn.text.substring(turn.match.end()).strip() : turn.text;
+        if (!turn.edit && !turn.select) {
+            var prefix = ItemEditPatterns.VALUE.matcher(turn.f);
+            if (prefix.find()) turn.value = turn.text.substring(prefix.end()).strip();
         }
-        String number = select ? f.substring(1) : edit ? match.group(1) : null;
-        if (number != null && (current.reminder() || !current.ids().contains(Long.valueOf(number)))) {
-            return ItemEditText.say(ItemEditMessages.MA_NAY_KHONG_NAM_TRONG);
+        String number = turn.select ? turn.f.substring(1) : turn.edit ? turn.match.group(1) : null;
+        if (number != null && (turn.current.reminder() || !turn.current.ids().contains(Long.valueOf(number)))) {
+            return Decision.of(ItemEditText.say(ItemEditMessages.MA_NAY_KHONG_NAM_TRONG));
         }
-        if (current.ids().size() > 1 && number == null) {
-            waitFor(account, current, current.ids());
-            return ItemEditText.say(ItemEditMessages.BAN_MUON_SUA_GHI_CHU.formatted(current.ids().stream()
-                    .map(id -> "#" + id).collect(Collectors.joining(", "))));
+        if (turn.current.ids().size() > 1 && number == null) {
+            waitFor(turn.account, turn.current, turn.current.ids());
+            return Decision.of(ItemEditText.say(ItemEditMessages.BAN_MUON_SUA_GHI_CHU.formatted(turn.current.ids().stream()
+                    .map(id -> "#" + id).collect(Collectors.joining(", ")))));
         }
-        long id = number == null ? current.ids().getFirst() : Long.parseLong(number);
-        if (value.isEmpty()) {
-            waitFor(account, current, List.of(id));
-            return ItemEditText.say(ItemEditMessages.NHAN_HUY_DE_GIU_NGUYEN.formatted((current.reminder() ? ItemEditMessages.BAN_MUON_DOI_LICH_VUA
-                    : ItemEditMessages.BAN_MUON_SUA_GHI_CHU_2.formatted(id))));
+        turn.id = number == null ? turn.current.ids().getFirst() : Long.parseLong(number);
+        if (turn.value.isEmpty()) {
+            waitFor(turn.account, turn.current, List.of(turn.id));
+            return Decision.of(ItemEditText.say(ItemEditMessages.NHAN_HUY_DE_GIU_NGUYEN.formatted((turn.current.reminder() ? ItemEditMessages.BAN_MUON_DOI_LICH_VUA
+                    : ItemEditMessages.BAN_MUON_SUA_GHI_CHU_2.formatted(turn.id)))));
         }
-        Instant shown=current.versions()==null?null:current.versions().get(id);
-        if(shown==null) return ItemEditText.say(ItemEditMessages.MUC_NAY_DA_THAY_DOI);
-        if (current.reminder()) return changeTime(user, account, id, value,shown);
-        var item = notes.find(user.getId(), id);
+        return Decision.next();
+    }
+
+    /** Lưu nội dung mới nếu mục chưa bị ai đổi. */
+    private Decision<Optional<OutgoingMessage>> saveEdit(EditTurn turn) {
+        Instant shown=turn.current.versions()==null?null:turn.current.versions().get(turn.id);
+        if(shown==null) return Decision.of(ItemEditText.say(ItemEditMessages.MUC_NAY_DA_THAY_DOI));
+        if (turn.current.reminder()) return Decision.of(changeTime(turn.user, turn.account, turn.id, turn.value,shown));
+        var item = notes.find(turn.user.getId(), turn.id);
         if (item.isEmpty()) {
-            shownItemMemoryService.clear(account);
-            return ItemEditText.say(ItemEditMessages.GHI_CHU_NAY_KHONG_CON);
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(ItemEditText.say(ItemEditMessages.GHI_CHU_NAY_KHONG_CON));
         }
-        String replacement = item.get().isPhoto() ? value : ItemEditText.replaceValue(item.get().content(), value);
-        if (replacement.length() > NoteSearchRanker.MAX_TEXT) return ItemEditText.say(ItemEditMessages.NOI_DUNG_QUA_DAI_BAN);
-        if (!notes.updateUnchanged(user.getId(), id, replacement,shown)) {
-            shownItemMemoryService.clear(account);
-            return ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI_2);
+        String replacement = item.get().isPhoto() ? turn.value : ItemEditText.replaceValue(item.get().content(), turn.value);
+        if (replacement.length() > NoteSearchRanker.MAX_TEXT) return Decision.of(ItemEditText.say(ItemEditMessages.NOI_DUNG_QUA_DAI_BAN));
+        if (!notes.updateUnchanged(turn.user.getId(), turn.id, replacement,shown)) {
+            shownItemMemoryService.clear(turn.account);
+            return Decision.of(ItemEditText.say(ItemEditMessages.GHI_CHU_DA_THAY_DOI_2));
         }
-        shownItemMemoryService.notes(account, List.of(id));
-        return Optional.of(ItemActions.note(ItemEditMessages.DA_SUA_2.formatted((item.get().isPhoto() ? ItemEditMessages.CHU_THICH_ANH : ItemEditMessages.GHI_CHU), id), id));
+        shownItemMemoryService.notes(turn.account, List.of(turn.id));
+        return Decision.of(Optional.of(ItemActions.note(ItemEditMessages.DA_SUA_2.formatted((item.get().isPhoto() ? ItemEditMessages.CHU_THICH_ANH : ItemEditMessages.GHI_CHU), turn.id), turn.id)));
     }
 
     @Override

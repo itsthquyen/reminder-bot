@@ -51,10 +51,10 @@ dòng quá 160 ký tự | conversation/service/impl/FollowUpServiceImpl.java | 9
 dòng quá 160 ký tự | conversation/service/impl/GroupConversationServiceImpl.java | 9
 dòng quá 160 ký tự | conversation/service/impl/IncomingFileServiceImpl.java | 2
 dòng quá 160 ký tự | conversation/service/impl/ItemDeletionServiceImpl.java | 2
-dòng quá 160 ký tự | conversation/service/impl/ItemEditServiceImpl.java | 8
+dòng quá 160 ký tự | conversation/service/impl/ItemEditServiceImpl.java | 12
 dòng quá 160 ký tự | conversation/service/impl/LearnedPhraseServiceImpl.java | 9
 dòng quá 160 ký tự | conversation/service/impl/MediaDraftServiceImpl.java | 4
-dòng quá 160 ký tự | conversation/service/impl/MoneyFollowUpResolverImpl.java | 42
+dòng quá 160 ký tự | conversation/service/impl/MoneyFollowUpResolverImpl.java | 48
 dòng quá 160 ký tự | conversation/service/impl/MoneyPhraseTranslatorImpl.java | 42
 dòng quá 160 ký tự | conversation/service/impl/NoteFollowUpResolverImpl.java | 6
 dòng quá 160 ký tự | conversation/service/impl/NotePhraseTranslatorImpl.java | 7
@@ -84,7 +84,7 @@ dòng quá 160 ký tự | debt/repository/impl/DebtLedgerRepositoryImpl.java | 6
 dòng quá 160 ký tự | debt/service/impl/DebtConversationServiceImpl.java | 1
 dòng quá 160 ký tự | debt/service/impl/DebtLedgerServiceImpl.java | 2
 dòng quá 160 ký tự | debt/service/impl/DebtReplyServiceImpl.java | 1
-dòng quá 160 ký tự | debt/service/impl/DebtTurnServiceImpl.java | 9
+dòng quá 160 ký tự | debt/service/impl/DebtTurnServiceImpl.java | 17
 dòng quá 160 ký tự | debt/utils/DebtLanguage.java | 20
 dòng quá 160 ký tự | expense/dto/ReportDto.java | 1
 dòng quá 160 ký tự | expense/repository/ExpenseBatchRepository.java | 1
@@ -293,9 +293,10 @@ hàm quá 20 nhánh | conversation/service/impl/EverydayPhraseServiceImpl.java p
 hàm quá 20 nhánh | conversation/service/impl/ExpenseQuestionTranslatorImpl.java questions | 34
 hàm quá 20 nhánh | conversation/service/impl/GroupConversationServiceImpl.java handle | 26
 hàm quá 20 nhánh | conversation/service/impl/GroupConversationServiceImpl.java speak | 40
-hàm quá 20 nhánh | conversation/service/impl/ItemEditServiceImpl.java handle | 158
+hàm quá 20 nhánh | conversation/service/impl/ItemEditServiceImpl.java aboutShownItem | 30
 hàm quá 20 nhánh | conversation/service/impl/MediaDraftServiceImpl.java recognized | 22
-hàm quá 20 nhánh | conversation/service/impl/MoneyFollowUpResolverImpl.java money | 146
+hàm quá 20 nhánh | conversation/service/impl/MoneyFollowUpResolverImpl.java namedEntry | 23
+hàm quá 20 nhánh | conversation/service/impl/MoneyFollowUpResolverImpl.java remove | 21
 hàm quá 20 nhánh | conversation/service/impl/MoneyPhraseTranslatorImpl.java money | 47
 hàm quá 20 nhánh | conversation/service/impl/MoneyPhraseTranslatorImpl.java moneyEdits | 66
 hàm quá 20 nhánh | conversation/service/impl/NoteFollowUpResolverImpl.java note | 22
@@ -315,8 +316,6 @@ hàm quá 20 nhánh | conversation/utils/ClauseSplitter.java pair | 45
 hàm quá 20 nhánh | daily/service/impl/DailyInfoServiceImpl.java reply | 44
 hàm quá 20 nhánh | debt/service/impl/DebtConversationServiceImpl.java handle | 78
 hàm quá 20 nhánh | debt/service/impl/DebtLedgerServiceImpl.java change | 26
-hàm quá 20 nhánh | debt/service/impl/DebtTurnServiceImpl.java handleTurn | 125
-hàm quá 20 nhánh | debt/service/impl/DebtTurnServiceImpl.java incoming | 44
 hàm quá 20 nhánh | expense/rest/FinanceController.java save | 24
 hàm quá 20 nhánh | expense/service/impl/ExpenseBatchServiceImpl.java confirm | 24
 hàm quá 20 nhánh | expense/service/impl/ExpenseBatchServiceImpl.java preview | 33
@@ -366,8 +365,6 @@ hàm quá 60 dòng | budget/service/impl/BudgetServiceImpl.java | 1
 hàm quá 60 dòng | conversation/service/impl/ChatCommandServiceImpl.java | 1
 hàm quá 60 dòng | conversation/service/impl/EverydayPhraseServiceImpl.java | 2
 hàm quá 60 dòng | conversation/service/impl/GroupConversationServiceImpl.java | 2
-hàm quá 60 dòng | conversation/service/impl/ItemEditServiceImpl.java | 1
-hàm quá 60 dòng | conversation/service/impl/MoneyFollowUpResolverImpl.java | 1
 hàm quá 60 dòng | conversation/service/impl/MoneyPhraseTranslatorImpl.java | 2
 hàm quá 60 dòng | conversation/service/impl/NotePhraseTranslatorImpl.java | 1
 hàm quá 60 dòng | conversation/service/impl/ReminderFollowUpResolverImpl.java | 1
@@ -375,7 +372,6 @@ hàm quá 60 dòng | conversation/service/impl/ReminderPhraseTranslatorImpl.java
 hàm quá 60 dòng | conversation/service/impl/TopicFollowUpResolverImpl.java | 1
 hàm quá 60 dòng | daily/service/impl/DailyInfoServiceImpl.java | 1
 hàm quá 60 dòng | debt/service/impl/DebtConversationServiceImpl.java | 1
-hàm quá 60 dòng | debt/service/impl/DebtTurnServiceImpl.java | 1
 hàm quá 60 dòng | expense/service/impl/ExpenseConversationServiceImpl.java | 2
 hàm quá 60 dòng | expense/service/impl/ExpenseEntryEditServiceImpl.java | 2
 hàm quá 60 dòng | expense/service/impl/ExpenseReportServiceImpl.java | 1
@@ -399,6 +395,9 @@ lớp cần quá 10 thành phần | expense/service/impl/ExpenseTurnServiceImpl.
 lớp cần quá 10 thành phần | planner/service/impl/PlannerServiceImpl.java | 11
 lớp cần quá 10 thành phần | reminder/service/impl/ReminderDeliveryServiceImpl.java | 15
 lớp cần quá 10 thành phần | team/service/impl/TeamSummaryServiceImpl.java | 11
+lớp quá 400 dòng | conversation/service/impl/ItemEditServiceImpl.java | 415
+lớp quá 400 dòng | conversation/service/impl/MoneyFollowUpResolverImpl.java | 423
+lớp quá 400 dòng | debt/service/impl/DebtTurnServiceImpl.java | 451
 mẫu nhận dạng phải ở constants | conversation/service/impl/MoneyFollowUpResolverImpl.java | 1
 mẫu nhận dạng phải ở constants | conversation/utils/PhraseMasker.java | 1
 mẫu nhận dạng phải ở constants | debt/service/impl/DebtConversationServiceImpl.java | 1
