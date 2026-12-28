@@ -1,6 +1,5 @@
 package vn.botnhacviec.household.service.impl;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.feature.constants.FeatureKind;
@@ -36,14 +35,15 @@ import static vn.botnhacviec.household.constants.HouseholdPatterns.*;
 public class HouseholdMoneyDialogueImpl implements HouseholdMoneyDialogue {
 
     private static final String PERSONAL = "personal";
-    @Autowired
-    private WalletService personalWallets;
+    private final WalletService personalWallets;
 
     private final HouseholdService households;
     private final FeatureContextService contexts;
     private final UserNotificationService notifications;
 
-    public HouseholdMoneyDialogueImpl(HouseholdService households, FeatureContextService contexts, UserNotificationService notifications) {
+    public HouseholdMoneyDialogueImpl(HouseholdService households, FeatureContextService contexts,
+            UserNotificationService notifications, WalletService personalWallets) {
+        this.personalWallets = personalWallets;
         this.households = households;
         this.contexts = contexts;
         this.notifications = notifications;
