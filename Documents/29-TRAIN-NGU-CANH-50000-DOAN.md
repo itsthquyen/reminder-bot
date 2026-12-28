@@ -1,6 +1,6 @@
 # 29. Train thêm 50.000 đoạn ngữ cảnh
 
-> Làm ngày 28/12/2026 trên nhánh `train-ngu-canh`, nối tiếp [bộ 20.000 đoạn](27-KE-HOACH-TRAIN-NGU-CANH-20000-DOAN.md). Chưa gộp vào `develop`, chưa deploy.
+> Làm ngày 28/12/2026 trên nhánh `train-ngu-canh`, nối tiếp [bộ 20.000 đoạn](27-KE-HOACH-TRAIN-NGU-CANH-20000-DOAN.md). Đã gộp vào `develop` và deploy cùng ngày. Nối tiếp ở [30](30-TRAIN-NGU-CANH-100000-DOAN.md).
 
 ## Bộ mới có gì
 

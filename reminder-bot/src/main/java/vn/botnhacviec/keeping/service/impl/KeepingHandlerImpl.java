@@ -12,6 +12,7 @@ import vn.botnhacviec.keeping.constants.KeepingConstants;
 import vn.botnhacviec.keeping.constants.KeepingMessages;
 import vn.botnhacviec.keeping.domain.KeptItem;
 import vn.botnhacviec.keeping.service.KeepingService;
+import vn.botnhacviec.language.constants.TalkWordsPatterns;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TalkWords;
 import vn.botnhacviec.phraseguess.constants.ContextAct;
@@ -113,6 +114,7 @@ public class KeepingHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> movedInTalk(FeatureMessage message) {
         var talked = inTalk(message);
         if (talked.isEmpty()) return Optional.empty();
+        if (TalkWordsPatterns.ANOTHER_THING.matcher(message.text().strip()).matches()) return Optional.empty();
         return followUps.guess(message.text(), KeepingConstants.IN_TALK, "").filter(g -> g.act().equals(ContextAct.PLACE_MOVE.key()) && g.sure() >= KeepingConstants.MOVED && g.command() != null).flatMap(g -> {
             var move = MOVE.matcher(ChatLanguage.fold(g.command()));
             return move.matches() && move.group(1) != null ? Optional.of(move(message, talked.get(), g.command().substring(move.start(1), move.end(1)))) : Optional.empty();

@@ -1,0 +1,11 @@
+# Bộ 3: lời kể, than thở, hỏi bâng quơ. Bot không được đổi gì
+++ none | vua-dat-lich
+[hôm|bữa] trước [cũng|] [đi|làm] [rồi|] mà [mệt|vui|lâu] [ghê|lắm|quá] / [mình|] [hay|toàn] [quên|trễ] [lắm|mấy vụ này] / [sếp|khách|bạn] mình [hay|toàn] [dời|hủy] [lịch|hẹn] [lắm|phút chót] / [nghe|nói] [mà|tới] [oải|ngán|nản] / [không biết|chẳng rõ] [có|] [đông|lâu|xa] [không|không nữa] / [chắc|có khi] [phải|nên] [ngủ sớm|dậy sớm] / [tuần|tháng] trước [dời|hủy] [hai|ba] lần rồi [đó|đấy] / [may|hên] [quá|ghê] [còn nhớ|kịp đặt] / [đỡ|bớt] lo [rồi|hẳn] / [có bot|nhờ bot] [khỏe|tiện] [ghê|quá]
+++ none | vua-ghi-chi
+[giá|tiền] [này|đó] [mà|] [cũng|] [chấp nhận|tạm] được / [hôm|bữa] trước [mua|ăn] [ngon|rẻ] hơn [nhiều|hẳn] / [con|vợ|chồng] mình [mê|thích|khoái] [món|cái] [này|đó] [lắm|cực] / [lâu|cả tháng] [rồi|] mới [mua|ăn] [lại|một lần] / [xếp hàng|chờ] [cả tiếng|muốn xỉu] / [bạn|chị] mình [mua|ăn] [chỗ khác|online] [có|] {tien2} [à|thôi] / [nghe|thấy] [nói|bảo] [sắp|còn] [tăng giá|lên giá] nữa / [ăn|xài] [kiểu này|vầy] [chắc|] [sạt nghiệp|cháy túi] / [cuối tháng|giữa tháng] [rồi|] mà [còn|vẫn] [xài|tiêu] [ghê|dữ]
+++ none | no-vua-ghi
+[nó|{nguoi1}] [là|] [bạn|em họ|đồng nghiệp] [mình|thân] [mà|] / [lần trước|hồi trước] [nó|{nguoi1}] [trả|cũng trả] [đúng hẹn|đàng hoàng] / [chắc|không biết] [bao giờ|chừng nào] [nó|mới] trả [đây|] / [vợ|mẹ] mình [biết|mà biết] [là|] [la|cằn nhằn] / [cho|] mượn [xong|rồi] [mất|khó] ngủ [luôn|ghê] / [nó|{nguoi1}] [cũng|] [tội|thương] [lắm|ghê]
+++ none | minh-no
+[tháng sau|cuối tháng|có lương] [mình|] [sẽ|mới] trả [được|hết] / [nó|{nguoi1}] [không|chưa] [giục|đòi] [gì|đâu] / [nợ|mượn] hoài [ngại|kỳ] [ghê|quá] / [mong|hy vọng] [nó|{nguoi1}] [thông cảm|đợi thêm]
+++ none | hoi-chi-thang hoi-chi-hom-nay
+[nhiều|ít] [hơn|] [mình nghĩ|mình tưởng] [ghê|] / [phải|chắc phải] [tiết kiệm|cắt giảm] [thôi|lại] / [thôi|kệ], [cũng|] [đáng|bình thường] / [chết|toang] [thật|rồi], [tiêu|xài] [kinh|dữ] [thế|vậy]

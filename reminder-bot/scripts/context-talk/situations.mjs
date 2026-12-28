@@ -16,7 +16,7 @@ export function expand(text) {
 const choices = line => line.split(' / ').flatMap(expand).filter(Boolean)
 /** Mẫu câu gốc của từng cách nói: mọi biến thể “[a|b]” của một mẫu phải nằm chung một tập. */
 const origins = new Map()
-/** Bộ 1 đã chia tập xong; bộ 2 không được chuyển câu khóa sang tập dạy. */
+/** Bộ trước đã chia tập xong; bộ sau không được chuyển câu khóa sang tập dạy. */
 let frozen = new Map()
 /** Một mẫu nhiều lựa chọn có thể sinh hàng trăm câu; giữ ít để mẫu nào cũng được nghe như nhau. */
 const PER_PATTERN = 12
@@ -33,12 +33,12 @@ const ASKED = {'remind.weekly': 'lap lai moi tuan', 'remind.daily': 'lap lai moi
     'budget.query': 'ngan sach', 'debt.query': 'cong no', 'list.show': 'xem danh sach di cho', 'place.query': 'xem ghi chu vua roi', 'note.ask': 'xem ghi chu vua roi', 'med.query': 'xem danh sach thuoc', 'med.taken': 'uong thuoc roi', 'focus.left': 'con bao lau', 'focus.stop': 'dung',
     'remind.done': 'xong roi', 'remind.nag': 'nhac dai cai nay', 'debt.repaid': 'tra roi', 'debt.repay': 'tra roi', 'expense.delete': 'xoa khoan', 'note.delete': 'xoa ghi chu vua roi', 'agenda.day': 'ngay kia co lich gi', 'weather.ask#ngay': 'thoi tiet ngay kia', 'bot.stop': 'thoi'}
 
-/** Bộ 1 chỉ đọc situations, bộ 2 đọc thêm situations-2 và values-2.txt. */
-const DIRS = {1: ['situations'], 2: ['situations', 'situations-2']}
+/** Bộ 1 chỉ đọc situations, bộ 2 đọc thêm situations-2 và values-2.txt, bộ 3 đọc thêm situations-3 và values-3.txt. */
+const DIRS = {1: ['situations'], 2: ['situations', 'situations-2'], 3: ['situations', 'situations-2', 'situations-3']}
 
 export function readValues(set = 1) {
     const out = {}
-    for (const line of ['values.txt', ...(set === 2 ? ['values-2.txt'] : [])].flatMap(f => fs.readFileSync(path.join(HERE, f), 'utf8').split(/\r?\n/))) {
+    for (const line of ['values.txt', ...[2, 3].filter(n => n <= set).map(n => `values-${n}.txt`)].flatMap(f => fs.readFileSync(path.join(HERE, f), 'utf8').split(/\r?\n/))) {
         if (line[0] !== '$') continue
         const cut = line.indexOf('=')
         out[line.slice(1, cut)] = line.slice(cut + 1).split('|').map(v => { const [show, value] = v.split('~'); return {show, value} })
@@ -48,7 +48,7 @@ export function readValues(set = 1) {
 
 /** Mỗi tình huống: mã, nhóm việc, các lượt mở đầu, và các việc có thể xảy ra ở câu cuối. */
 export function readSituations(set = 1) {
-    if (set === 2) { origins.clear(); frozen = new Map(); readSituations(1); frozen = new Map(origins) }
+    if (set > 1) { readSituations(set - 1); frozen = new Map(origins) } else { origins.clear(); frozen = new Map() }
     const all = [], problems = [], extra = []
     for (const file of DIRS[set].flatMap(d => fs.readdirSync(path.join(HERE, d)).filter(f => f.endsWith('.txt')).sort().map(f => d + '/' + f))) {
         let now, act

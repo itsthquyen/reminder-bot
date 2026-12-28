@@ -28,7 +28,7 @@ public final class ReminderFollowUpResolverPatterns {
     public static final Pattern HAI_BA_SAU = Pattern.compile(".* (?:hai|ba|sau)");
     public static final Pattern CAI_LICH_KIA_CON = Pattern.compile("\\b(?:cai |lich )(?:kia|con lai)\\b");
     public static final Pattern CAI_LICH_LUC_GIO = 
-            Pattern.compile("\\b(?:cai |lich )?(?:luc )?(\\d{1,2})(?:h|g|:| gio)(\\d{2})?(?= (?:doi|doi lich|chuyen|sang|thanh|dat)|$)");
+            Pattern.compile("\\b(?:cai |lich )?(?:luc )?(\\d{1,2})(?:h|g|:| gio)(\\d{2})?(?= (?:doi|doi lich|chuyen|sang(?= \\S)|thanh|dat)|$)");
     public static final Pattern THOI_HUY_XOA_BO = Pattern.compile("^(?:thoi )?(?:huy|xoa|bo|khoi).*");
     public static final Pattern CAI_LICH_BUOI_SANG = 
             Pattern.compile("\\b(?:cai |lich )(?:buoi )?(sang|trua|chieu|toi)\\b(?= (?:doi|chuyen|sang|thanh|huy|bo)|$)");

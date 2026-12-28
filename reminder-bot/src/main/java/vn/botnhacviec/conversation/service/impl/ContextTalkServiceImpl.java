@@ -10,6 +10,7 @@ import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ContextTalkService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.expense.dto.DebtInTalk;
+import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.focus.constants.FocusSlot;
@@ -29,6 +30,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static vn.botnhacviec.conversation.constants.ContextTalkConstants.*;
+import static vn.botnhacviec.conversation.constants.ContextTalkPatterns.*;
 
 @Service
 public class ContextTalkServiceImpl implements ContextTalkService {
@@ -81,8 +83,16 @@ public class ContextTalkServiceImpl implements ContextTalkService {
         return PhraseGuessPatterns.MAKE_BELIEVE.matcher(ChatLanguage.fold(text)).matches();
     }
 
+    /** “Khoản khách sạn là 850k” khi đang nói chuyện tiền: phần lõi đã hiểu và chờ “đồng ý”. */
+    private boolean understoodAlready(long account, String text) {
+        var named = NAMED_FIX.matcher(ChatLanguage.fold(text));
+        return named.matches() && named.group(1) == null && RecentKind.EXPENSE.equals(memory.recent(account).last());
+    }
+
     private Optional<ContextGuess> reliable(long account, String text) {
-        return guess(account, text).filter(g -> g.command() != null && g.sure() >= (g.gentle() ? FAIRLY : CERTAIN) && !dreaming(text));
+        if (understoodAlready(account, text)) return Optional.empty();
+        return guess(account, text).filter(g -> g.command() != null && g.sure() >= (g.gentle() ? FAIRLY : CERTAIN) && !dreaming(text))
+                .filter(g -> !g.act().equals(ContextAct.PLACE_MOVE.key()) || !TalkWordsPatterns.ANOTHER_THING.matcher(text.strip()).matches());
     }
 
     @Override
@@ -95,8 +105,65 @@ public class ContextTalkServiceImpl implements ContextTalkService {
         return !ChatLanguage.fold(plain(account, text)).equals(ChatLanguage.fold(text));
     }
 
+    /** Vài câu nói tiếp mà phần lõi hay đọc nhầm thành việc khác. Câu gọn nào cũng được hỏi lại hoặc hoàn tác được. */
+    private Optional<String> direct(long account, String text) {
+        String said = ChatLanguage.fold(text), last = memory.recent(account).last();
+        var named = NAMED_FIX.matcher(said);
+        if (named.matches() && said.length() == text.length() && memory.recent(account).entry() != null) {
+            int name = named.group(1) == null ? 3 : 1;
+            return Optional.of(NAMED_IS.formatted(text.substring(named.start(name), named.end(name)), named.group(name + 1)));
+        }
+        var back = BACK_TO.matcher(said);
+        if (back.matches() && said.length() == text.length() && memory.recent(account).entry() != null) return Optional.of(NAMED_IS.formatted(text.substring(back.start(1), back.end(1)), back.group(2)));
+        var qr = QR_AMOUNT.matcher(said);
+        if (qr.matches() && features.current(account).filter(f -> f.kind() == FeatureKind.TRANSFER_QR).isPresent()) return Optional.of(QR_IS.formatted(qr.group(1)));
+        if (features.current(account).filter(f -> f.kind() == FeatureKind.KEEPING_PLACE).isPresent()) {
+            var place = NOT_THERE.matcher(text.strip());
+            return place.matches() ? Optional.of(PLACED.formatted(place.group(1))) : Optional.empty();
+        }
+        var dropped = NAMED_DROP.matcher(said);
+        if (dropped.matches() && said.length() == text.length() && memory.recent(account).entry() != null) return Optional.of(NAMED_OFF.formatted(text.substring(dropped.start(1), dropped.end(1))));
+        if (RecentKind.REMINDER.equals(last)) return aboutReminder(said, text.strip());
+        var recalled = RECALLED.matcher(said);
+        if (RecentKind.DEBT.equals(last)) return recalled.matches() ? Optional.of(DEBT_IS.formatted(recalled.group(1))) : SETTLED.matcher(said).matches() ? Optional.of(DEBT_DONE) : Optional.empty();
+        if (!RecentKind.EXPENSE.equals(last)) return Optional.empty();
+        if (recalled.matches()) return Optional.of(AMOUNT_IS.formatted(recalled.group(1)));
+        var added = ADDED_ON.matcher(said);
+        if (added.matches()) return Optional.of(ADD_IS.formatted(added.group(1) == null ? added.group(2) : added.group(1)));
+        if (WAS_YESTERDAY.matcher(said).matches() || YESTERDAY.matcher(said).matches()) return Optional.of(DAY_BEFORE);
+        if (NOT_PAID.matcher(said).matches()) return Optional.of(DROP_ENTRY);
+        var total = ALL_IN.matcher(said);
+        if (total.matches()) return Optional.of(AMOUNT_IS.formatted(total.group(1)));
+        var received = RECEIVED.matcher(said);
+        if (received.matches() && RECEIVED_LESS.matcher(said).matches()) return Optional.of(AMOUNT_IS.formatted(received.group(1)));
+        var renamed = SAME_PRICE.matcher(text.strip());
+        return renamed.matches() ? Optional.of(NAME_IS.formatted(renamed.group(1))) : Optional.empty();
+    }
+
+    private static Optional<String> aboutReminder(String said, String text) {
+        if (STOP_REMINDING.matcher(said).matches() || DROP_IT.matcher(said).matches() || DROP_RECENT.matcher(said).matches() || DROP_TO_REDO.matcher(said).matches()) return Optional.of(CANCEL_IT);
+        var early = EARLY.matcher(said);
+        if (early.matches()) return Optional.of(REMIND_EARLY.formatted(early.group(1) == null ? early.group(2) : early.group(1)));
+        if (EVERY_WEEK.matcher(said).matches()) return Optional.of(WEEKLY);
+        if (EVERY_DAY.matcher(said).matches()) return Optional.of(DAILY);
+        var both = NEW_DAY_AND_TIME.matcher(said);
+        if (both.matches() && said.length() == text.length()) return Optional.of(MOVE_TO_BOTH.formatted(text.substring(both.start(2), both.end(2)), text.substring(both.start(1), both.end(1))));
+        var time = NEW_TIME.matcher(said);
+        if (time.matches() && said.length() == text.length()) {
+            int which = time.group(1) == null ? 2 : 1;
+            return Optional.of(MOVE_TO.formatted(text.substring(time.start(which), time.end(which))));
+        }
+        if (KEEP_REMINDING.matcher(text).matches()) return Optional.of(KEEP_ON);
+        var renamed = NEW_TASK_NAME.matcher(text);
+        if (!renamed.matches()) renamed = SAME_TIME.matcher(text);
+        return renamed.matches() ? Optional.of(NAME_IS.formatted(renamed.group(1))) : Optional.empty();
+    }
+
     @Override
     public String correction(long account, String text) {
+        if (understoodAlready(account, text)) return text;
+        var direct = direct(account, text);
+        if (direct.isPresent()) return direct.get();
         // Riêng khoản nợ thì câu ngắn cũng nhận ra trước: phần lõi luôn hỏi lại trước khi sửa sổ nợ
         boolean wordy = SPACE.split(text.strip()).length >= WORDY;
         String said = ChatLanguage.fold(text);
@@ -105,7 +172,7 @@ public class ContextTalkServiceImpl implements ContextTalkService {
 
     @Override
     public boolean moves(long account, String text, String content) {
-        return TalkWordsPatterns.MOVING.matcher(TextNormalizer.lower(content)).matches() && guess(account, text).filter(g -> g.act().equals(ContextAct.REMIND_MOVE.key()) && g.sure() >= FAIRLY).isPresent();
+        return !TASK_TO_MOVE.matcher(text).matches() && TalkWordsPatterns.MOVING.matcher(TextNormalizer.lower(content)).matches() && guess(account, text).filter(g -> g.act().equals(ContextAct.REMIND_MOVE.key()) && g.sure() >= FAIRLY).isPresent();
     }
 
     @Override

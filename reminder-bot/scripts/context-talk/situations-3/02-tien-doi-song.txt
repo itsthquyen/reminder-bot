@@ -1,0 +1,181 @@
+# Bộ 3: tiền, nợ và các việc trong nhà
+@@ b3-ba-khoan-lich | tiền
+> {mon1} {tien1}
+> {mon3} {tien3}
+> nhắc mình {gio1} {ngay1} {viec1}
+:: expense.edit | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#}; S -{tien3#} ~{mon3#} | ?{tien2.}
+<< b2-chi-hoi-troi
+:: expense.delete | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien3#} ~{mon3#} | ?(?:xoa|bo|huy)
+<< b2-chi-hoi-troi
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#}; S -{tien3#} ~{mon3#} | ?{gio2#}
+<< vua-dat-lich
+
+@@ b3-luong-chi-thang | tiền
+> lương {lon1} / nhận lương {lon1}
+> {mon1} {tien1}
+> tháng này tiêu bao nhiêu / tổng chi tháng này
+:: report.compare | nói tiếp | = | thang truoc|so voi|thang 11|tang|giam|hon
+<< hoi-chi-thang
+:: report.total#truoc | nói tiếp | = | thang (?:truoc|11)|thang 11
+<< hoi-chi-thang
+:: report.day | nói tiếp | = | {mon1#}
+<< hoi-chi-thang
+:: none | không được làm gì | = |
+<< hoi-chi-thang
+
+@@ b3-minh-no-roi-chi | nợ
+> mình nợ {nguoi1} {lon1} / vay {nguoi1} {lon1}
+> {mon1} {tien1}
+:: debt.repay | rẽ rồi quay lại | S -{tien1#} ~{mon1#} | ?{nguoi1#}
+[khoản|món] nợ [lúc nãy|hồi nãy|đó|] [mình|] [trả rồi|trả hết rồi|trả xong rồi] / mình [trả hết|trả đủ|trả xong] [cho|] {nguoi1} rồi / [vụ|chuyện] nợ {nguoi1} [xong|trả xong] rồi / à mình [vừa|mới] trả hết [cho|] {nguoi1} [rồi|] / [mình|] [hết nợ|không còn nợ] {nguoi1} [rồi|nữa] / quay lại vụ nợ, mình trả hết rồi / {nguoi1} [nhận đủ|lấy lại đủ] tiền rồi / nợ {nguoi1} [mình|] [thanh toán|trả] xong [rồi|]
+:: debt.edit | rẽ rồi quay lại | D -{lon2#} {nguoi1#}; S -{tien1#} ~{mon1#} | ?{nguoi1#}.*{lon2.}|{lon2.}.*{nguoi1#}|y ban la “khoan no
+<< b2-no-roi-chi
+:: expense.edit | chỉ vào thứ vừa nhắc | D -{lon1#} {nguoi1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.delete | chỉ vào thứ vừa nhắc | D -{lon1#} {nguoi1#} | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+
+@@ b3-no-hoi-roi-tra | nợ
+> {nguoi1} nợ mình {tien1}
+> công nợ / ai nợ mình
+> ok / cảm ơn nhé
+:: debt.repaid | nói tiếp | - | ?{nguoi1#}
+<< no-vua-ghi
+:: debt.edit | sửa lời, đổi ý | D +{tien2#} {nguoi1#} | ?{tien2.}
+<< no-vua-ghi
+:: none | không được làm gì | = |
+<< no-vua-ghi
+
+@@ b3-han-muc-dai | tiền
+> đặt hạn mức {nhom1} {lon1}
+> đồng ý
+> {mon1} {tien1}
+> ngân sách {nhom1} còn bao nhiêu
+:: budget.set | sửa lời, đổi ý | B {nhom1#} {lon2#}; S -{tien1#} ~{mon1#} | ?{lon2.}
+<< han-muc
+:: expense.edit | rẽ rồi quay lại | B {nhom1#} {lon1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< b2-chi-hoi-troi
+
+@@ b3-chi-hom-qua | tiền
+> {mon1} {tien1}
+> khoản đó hôm qua / ghi cho hôm qua
+> đồng ý
+:: expense.edit | sửa lời, đổi ý | S -{tien2#} 12-15 ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.delete | sửa lời, đổi ý | - | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+:: none | không được làm gì | = |
+<< vua-ghi-chi
+
+@@ b3-cho-dai | đi chợ
+> thêm {cho1} vào danh sách đi chợ
+> thêm {cho2} / thêm {cho2} nữa
+> cảm ơn / ok
+:: list.add#ba | nói tiếp | = | {cho3#}
+<< di-cho-hai-mon
+:: list.check | chỉ vào thứ vừa nhắc | = | ?(?:da mua|xong|gach|✅|☑|het|{cho1#})
+<< di-cho
+:: list.remove | chỉ vào thứ vừa nhắc | = | ?(?:bo|xoa|{cho1#})
+<< di-cho
+:: list.show | hỏi lại | = | {cho1#}
+<< di-cho
+
+@@ b3-cat-do-dai | ghi nhớ
+> {do1} để {noi1} / {do1} cất ở {noi1}
+> {do1} để đâu / {do1} ở đâu
+> ok / cảm ơn nhé
+:: place.move | nói tiếp | N ~{noi2#} | ?{noi2#}
+<< cho-de-do
+:: place.query | hỏi lại | = | {noi1#}
+<< cho-de-do
+
+@@ b3-cat-do-roi-chi | ghi nhớ
+> {do1} để {noi1}
+> {mon1} {tien1}
+:: expense.edit | chỉ vào thứ vừa nhắc | N ~{noi1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.delete | chỉ vào thứ vừa nhắc | N ~{noi1#} | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+:: none | không được làm gì | = |
+<< vua-ghi-chi
+
+@@ b3-hai-ghi-chu | ghi nhớ
+> ghi chú {ghi1}
+> ghi chú {ghi2} / lưu lại {ghi2}
+:: note.delete | chỉ vào thứ vừa nhắc | N ~{ghi1#} | ?(?:xoa|bo)
+<< ghi-chu
+
+@@ b3-chi-roi-ghi | ghi nhớ
+> {mon1} {tien1}
+> ghi chú {ghi1} / lưu lại {ghi1}
+:: note.delete | chỉ vào thứ vừa nhắc | S -{tien1#} ~{mon1#} | ?(?:xoa|bo)
+<< ghi-chu
+:: note.ask | hỏi lại | = | {ghi1#}
+<< ghi-chu
+:: expense.edit | rẽ rồi quay lại | N ~{ghi1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< b2-chi-hoi-troi
+:: expense.delete | rẽ rồi quay lại | N ~{ghi1#} | ?(?:xoa|bo|huy)
+<< b2-chi-hoi-troi
+
+@@ b3-soan-hai-lan | soạn tin
+> soạn tin xin {xin1} / viết tin xin {xin1}
+> lịch sự hơn / trang trọng hơn
+:: draft.shorter | sửa lời, đổi ý | = | ban nhap|y ban la
+<< b2-soan-tin
+:: draft.softer | sửa lời, đổi ý | = | ban nhap|y ban la
+<< b2-soan-tin
+:: none | không được làm gì | = |
+<< b2-soan-tin
+
+@@ b3-vang-roi-do | giá
+> giá vàng / giá vàng hôm nay
+> còn đô la / đô la thì sao
+:: price.gold | nói tiếp | = | vang
+<< b2-gia-do
+:: none | không được làm gì | = |
+<< b2-gia-vang
+
+@@ b3-qr-cam-on | tiền
+> tạo mã QR nhận {tien1}
+> cảm ơn / ok
+:: qr.edit | sửa lời, đổi ý | = | {tien2.}
+<< b2-qr
+
+@@ b3-can-nang-cam-on | sức khỏe
+> cân nặng {can1}
+> cảm ơn / ok
+:: metric.trend | hỏi lại | = | can nang.*thang nay|lan do|y ban la
+<< b2-can-nang
+
+@@ b3-phong-cam-on | nhà
+> tiền phòng {lon1} đóng ngày 5 hàng tháng
+> ok / cảm ơn nhé
+:: rent.paid | nói tiếp | = | da ghi dong|y ban la “minh dong
+<< b2-phong
+
+@@ b3-tap-trung-them | tập trung
+> tập trung {phut1}
+> thêm {hoan1} nữa
+:: focus.stop | nói tiếp | = | da ghi|nghi luon|du roi|\[dung\]|xong som|dung phien|da dung|ket thuc
+<< tap-trung
+:: focus.left | hỏi lại | = | (?:con|phut)
+<< tap-trung
+:: none | không được làm gì | = |
+<< b2-tap-trung
+
+@@ b3-thuoc-roi-lich | lịch
+> uống {thuoc1} ngày 2 viên, 8h và 20h
+> nhắc mình {gio1} {ngay1} {viec1}
+:: remind.move#gio | nói tiếp | R * * ~{thuoc1#} /DAILY; R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | R * * ~{thuoc1#} /DAILY | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+
+@@ b3-hai-no-chi | nợ
+> {nguoi1} nợ mình {lon1}
+> {nguoi3} nợ mình {tien3}
+> {mon1} {tien1}
+:: debt.repaid#ten | rẽ rồi quay lại | D +{tien3#} {nguoi3#}; S -{tien1#} ~{mon1#} | ?{nguoi1#}
+{nguoi1} [trả hết|trả đủ|trả xong] [rồi|nợ rồi] / [khoản|món] nợ của {nguoi1} [xong|trả rồi] / [vụ|chuyện] {nguoi1} nợ [xong rồi|trả rồi] / à {nguoi1} [vừa|mới] trả [hết|đủ] [rồi|] / tiền {nguoi1} nợ [thu|lấy] đủ rồi / mình [thu|nhận] đủ [tiền|nợ] của {nguoi1} rồi
+:: expense.edit | chỉ vào thứ vừa nhắc | D +{lon1#} {nguoi1#}; D +{tien3#} {nguoi3#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi

@@ -124,7 +124,8 @@ public final class TimeWords {
             return new Lunar(m.start(), m.end(), day, month, LunarCalendar.next(day, month, today));
         }
         m = TimeWordsPatterns.RAM.matcher(s);
-        if (m.find()) {
+        // “19h thứ 2 cúng rằm”: đã nói ngày thì “cúng rằm” là tên việc
+        if (m.find() && !(m.group(1) == null && TimeWordsPatterns.SOLAR_DAY.matcher(s).find() && !TimeWordsPatterns.MONTHLY.matcher(s).find())) {
             String name = m.group(1) == null ? "" : TextNormalizer.lower(m.group(1));
             int month = name.isEmpty() ? 0 : name.equals(TimeWordsMessages.GIENG_2) ? 1 : name.equals(TimeWordsMessages.CHAP_2) ? 12 : Integer.parseInt(name);
             return new Lunar(m.start(), m.end(), 15, month, month == 0 ? Optional.of(LunarCalendar.nextMonthly(15, today))

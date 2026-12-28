@@ -1,0 +1,171 @@
+# Bộ 3: đoạn dài 4 đến 6 lượt, rẽ sang nhiều chuyện rồi quay lại. Cách viết như situations/01-lich.txt
+@@ b3-lich-chi-troi | lịch
+> nhắc mình {gio1} {ngay1} {viec1} / {gio1} {ngay1} nhắc mình {viec1} / đặt lịch {viec1} {gio1} {ngay1}
+> {mon1} {tien1} / vừa {mon1} hết {tien1}
+> mai có mưa không / thời tiết mai
+:: weather.ask#ngay | nói tiếp | = | (?:18/12|thu sau|ngay kia).*|°
+<< thoi-tiet
+:: weather.ask#noi | nói tiếp | = | {thanh1#}
+<< thoi-tiet
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | S -{tien1#} ~{mon1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: expense.edit | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< b2-chi-hoi-troi
+:: expense.delete | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#} | ?(?:xoa|bo|huy)
+<< b2-chi-hoi-troi
+
+@@ b3-no-lich-chi | nợ
+> {nguoi1} nợ mình {lon1} / cho {nguoi1} vay {lon1}
+> nhắc mình {gio1} {ngay1} {viec1}
+> {mon1} {tien1}
+:: expense.edit | chỉ vào thứ vừa nhắc | D +{lon1#} {nguoi1#}; R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.delete | chỉ vào thứ vừa nhắc | D +{lon1#} {nguoi1#}; R {ngay1#} {gio1#} ~{viec1#} | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+:: debt.edit | rẽ rồi quay lại | D +{lon2#} {nguoi1#}; R {ngay1#} {gio1#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{nguoi1#}.*{lon2.}|{lon2.}.*{nguoi1#}|y ban la “khoan no
+<< b2-no-roi-chi
+:: debt.repaid | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{nguoi1#}
+<< b2-no-roi-chi
+:: remind.move#ten | rẽ rồi quay lại | D +{lon1#} {nguoi1#}; R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | D +{lon1#} {nguoi1#}; S -{tien1#} ~{mon1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+
+@@ b3-doi-gio-roi-chi | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> dời sang {gio3} / đổi thành {gio3}
+> {mon1} {tien1}
+> cảm ơn nhé / ok
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | S -{tien1#} ~{mon1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: expense.edit | sửa lời, đổi ý | R {ngay1#} {gio3#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.delete | sửa lời, đổi ý | R {ngay1#} {gio3#} ~{viec1#} | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+
+@@ b3-sua-chi-roi-lich | tiền
+> {mon1} {tien1}
+> à nhầm, {tien3} / sửa thành {tien3}
+> đồng ý
+> nhắc mình {gio1} {ngay1} {viec1}
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#}; S -{tien3#} ~{mon1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | S -{tien3#} ~{mon1#} | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: expense.edit | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< b2-chi-hoi-troi
+
+@@ b3-hoi-chi-roi-lich | lịch
+> {mon1} {tien1}
+> hôm nay chi bao nhiêu / hôm nay tiêu bao nhiêu rồi
+> nhắc mình {gio1} {ngay1} {viec1} / {gio1} {ngay1} nhắc mình {viec1}
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.move#ngay | nói tiếp | R {ngay2#} {gio1#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{ngay2~}
+<< vua-dat-lich
+:: remind.move#ca | nói tiếp | R {ngay2#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | S -{tien1#} ~{mon1#} | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.before | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} ^{truoc1#}; S -{tien1#} ~{mon1#} | ?{truoc1~}|{gio1#}
+<< vua-dat-lich
+:: remind.later | nói tiếp | R {ngay1#} * ~{viec1#}; S -{tien1#} ~{mon1#} | ?da sua lich|lui|{truoc1~}
+<< b2-lich
+:: remind.earlier | nói tiếp | R {ngay1#} * ~{viec1#}; S -{tien1#} ~{mon1#} | ?da sua lich|som|{truoc1~}
+<< b2-lich
+:: agenda.ask | hỏi lại | = | {gio1#}|{ngay1~}
+<< vua-dat-lich
+:: none | không được làm gì | = |
+<< vua-dat-lich
+
+@@ b3-hai-lich-roi-chi | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> nhắc mình {gio3} {ngay3} {viec3}
+> {mon1} {tien1}
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; R {ngay3#} {gio3#} ~{viec3#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | R {ngay3#} {gio3#} ~{viec3#}; S -{tien1#} ~{mon1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: expense.edit | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#}; R {ngay3#} {gio3#} ~{viec3#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.date | nói tiếp | R {ngay1#} {gio1#} ~{viec1#}; R {ngay3#} {gio3#} ~{viec3#}; S -{tien1#} 12-15 ~{mon1#} | ?hom qua|15/12
+<< vua-ghi-chi
+
+@@ b3-huy-roi-dat-lai | lịch
+> nhắc mình {gio3} {ngay3} {viec3}
+> hủy lịch đó / xóa lịch vừa rồi
+> xác nhận xóa
+> nhắc mình {gio1} {ngay1} {viec1}
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.move#ca | nói tiếp | R {ngay2#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.before | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} ^{truoc1#} | ?{truoc1~}|{gio1#}
+<< vua-dat-lich
+:: none | không được làm gì | = |
+<< vua-dat-lich
+
+@@ b3-hoi-dap-dai | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> mấy giờ ấy nhỉ / đặt lúc mấy giờ vậy
+> cảm ơn nhé / ok bạn
+> {mon1} {tien1}
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: expense.edit | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< vua-ghi-chi
+:: expense.delete | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#} | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+:: report.total | nói tiếp | = | \d
+<< vua-ghi-chi
+:: none | không được làm gì | = |
+<< vua-ghi-chi
+
+@@ b3-sau-luot | lịch
+> {mon1} {tien1}
+> mai có mưa không / thời tiết mai
+> nhắc mình {gio1} {ngay1} {viec1}
+> giá vàng / giá vàng hôm nay
+> cảm ơn nhé / ok bạn
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | S -{tien1#} ~{mon1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: expense.edit | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+<< b2-chi-hoi-troi
+:: expense.delete | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#} | ?(?:xoa|bo|huy)
+<< b2-chi-hoi-troi
+
+@@ b3-no-dai | nợ
+> {nguoi1} nợ mình {lon1}
+> {mon1} {tien1}
+> hôm nay chi bao nhiêu
+> nhắc mình {gio1} {ngay1} {viec1}
+:: debt.repaid | rẽ rồi quay lại | R {ngay1#} {gio1#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{nguoi1#}
+<< b2-no-roi-chi
+:: debt.edit | rẽ rồi quay lại | D +{lon2#} {nguoi1#}; R {ngay1#} {gio1#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{nguoi1#}.*{lon2.}|{lon2.}.*{nguoi1#}|y ban la “khoan no
+<< b2-no-roi-chi
+:: remind.move#gio | nói tiếp | D +{lon1#} {nguoi1#}; R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | D +{lon1#} {nguoi1#}; S -{tien1#} ~{mon1#} | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+
+@@ b3-xong-roi-dat | lịch
+> 11h nhắc mình {viec3}
+> ~11:00
+> xong rồi
+> nhắc mình {gio1} {ngay1} {viec1}
+:: remind.move#ngay | nói tiếp | R {ngay2#} {gio1#} ~{viec1#} | ?{ngay2~}
+<< vua-dat-lich
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.nag | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} | nhac (?:dai|lai|toi|tiep)|moi \d+ phut|den khi|cho toi khi
+<< vua-dat-lich

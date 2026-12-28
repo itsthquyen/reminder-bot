@@ -1,14 +1,14 @@
 // Cho bot chạy các đoạn hội thoại thật trên máy này rồi cộng điểm. Chạy trong thư mục reminder-bot, sau khi biên dịch test:
-//   node scripts/context-talk/score.mjs [do|khoa|day] [lấy 1 trên n đoạn] [--tat không dùng bộ đoán ngữ cảnh] [--bo2 bộ 50.000 đoạn] [--hoan-canh ghi lại states.tsv]
+//   node scripts/context-talk/score.mjs [do|khoa|day] [lấy 1 trên n đoạn] [--tat không dùng bộ đoán ngữ cảnh] [--bo2 bộ 50.000 đoạn] [--bo3 bộ 100.000 đoạn] [--hoan-canh ghi lại states.tsv]
 import {spawn} from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import {HERE_DIR} from './situations.mjs'
 
-const set = process.argv[2] ?? 'do', step = Number(process.argv[3] ?? 1), PARTS = 6, SECOND = process.argv.includes('--bo2'), target = path.join(HERE_DIR, '../../target')
+const set = process.argv[2] ?? 'do', step = Number(process.argv[3] ?? 1), PARTS = 6, FILE = process.argv.includes('--bo3') ? 'dialogues-3.psv' : process.argv.includes('--bo2') ? 'dialogues-2.psv' : '', target = path.join(HERE_DIR, '../../target')
 const ours = kind => fs.readdirSync(target).filter(f => f.startsWith(`context-${kind}-${set}-`)).map(f => path.join(target, f))
 for (const kind of ['summary', 'report', 'states']) ours(kind).forEach(f => fs.rmSync(f))
-const codes = await Promise.all(Array.from({length: PARTS}, (_, i) => new Promise(done => spawn('mvn', ['-q', '-B', 'surefire:test', '-Dtest=ContextDialogueTest', `-Dcontext.set=${set}`, `-Dcontext.step=${step * PARTS}`, `-Dcontext.offset=${i * step}`, ...(SECOND ? ['-Dcontext.file=src/test/resources/corpus/context-talk/dialogues-2.psv'] : []), ...(process.argv.includes('--tat') ? ['-DCONTEXT_GUESS_ENABLED=false'] : [])], {shell: true, stdio: 'ignore'}).on('close', done))))
+const codes = await Promise.all(Array.from({length: PARTS}, (_, i) => new Promise(done => spawn('mvn', ['-q', '-B', 'surefire:test', '-Dtest=ContextDialogueTest', `-Dcontext.set=${set}`, `-Dcontext.step=${step * PARTS}`, `-Dcontext.offset=${i * step}`, ...(FILE ? [`-Dcontext.file=src/test/resources/corpus/context-talk/${FILE}`] : []), ...(process.argv.includes('--tat') ? ['-DCONTEXT_GUESS_ENABLED=false'] : [])], {shell: true, stdio: 'ignore'}).on('close', done))))
 if (codes.some(Boolean)) console.log('Có phần chạy lỗi, xem target/surefire-reports')
 const lines = kind => ours(kind).flatMap(f => fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map(l => l.split('\t')))
 const sum = new Map()

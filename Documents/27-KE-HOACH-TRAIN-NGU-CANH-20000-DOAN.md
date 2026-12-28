@@ -1,7 +1,7 @@
 # 27 · Kế hoạch train ngữ cảnh: 20.000 đoạn hội thoại
 
 > Lập ngày 28/12/2026 trên mã nguồn `e631b8a`, nối tiếp [kế hoạch 20](20-KE-HOACH-TRAIN-30000-DONG.md) và [kết quả 22](22-TRAIN-60000-DONG-30-TINH-NANG.md).
-> **Đã train đủ 20.000 đoạn trong ngày**, trên nhánh `train-ngu-canh`. Chưa gộp vào `develop`, chưa deploy.
+> **Đã train đủ 20.000 đoạn trong ngày**, trên nhánh `train-ngu-canh`. Đã gộp vào `develop` và deploy cùng ngày.
 
 ## Đợt sửa ghi sai, làm sau khi train
 

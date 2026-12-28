@@ -15,7 +15,7 @@ public final class NagPatterns {
     public static final Pattern HAS_INSIST = Pattern.compile(".*\\b" + INSIST + "\\b.*");
     public static final Pattern NOT_A_REQUEST = Pattern.compile("^.*\\b(?:la gi|nao|bao gio|may gio)$|^(?:sep|me|bo|vo|chong|thang|con|co|thay|ban(?! dem)|no|ong|ba|chi|anh) .*\\bnhac (?:hoai|dai)\\b.*|^ghi(?: lai| chu)?\\b.*|.*\\b(?:day|mua) dai\\b.*");
 
-    public static final Pattern TURN_ON = Pattern.compile("^(?:cai (?:nay|do) quan trong.*|.*\\bhay quen lam\\b.*|.*\\bchua thay (?:minh|toi) tra loi thi nhac tiep\\b.*|.*\\bnhac lai mot lan\\b.*|.*\\bgoi toi tap\\b.*"
+    public static final Pattern TURN_ON = Pattern.compile("^(?:cai (?:nay|do) quan trong.*|.*\\bhay quen lam(?:[ ,]+(?:nen |thi |ma |cu |nho )*nhac\\b.*|(?:[ ,]+(?:nhe|nha|a|do|day))*)|.*\\bchua thay (?:minh|toi) tra loi thi nhac tiep\\b.*|.*\\bnhac lai mot lan\\b.*|.*\\bgoi toi tap\\b.*"
             + "|.*\\b(?:khong de y|quen) thi reo tiep\\b.*|(?:dung|khong) cho (?:minh|toi) lo di\\b.*|bam (?:minh|toi) toi cung\\b.*|(?:cu |nhac |lai |lien tuc )*(?:moi )?\\d{1,3} phut (?:nhac|mot lan|1 lan|lai|den khi xong|toi khi xong)\\b.*)$");
     public static final Pattern EVERY = Pattern.compile("\\b(\\d{1,3}) ?(?:phut|p)\\b");
     public static final Pattern EVERY_ONLY = Pattern.compile("^(?:cu )?(\\d{1,3}) ?(?:phut|p)(?: nhac)?(?: lai)? (?:mot|1) lan(?: thoi)?$");

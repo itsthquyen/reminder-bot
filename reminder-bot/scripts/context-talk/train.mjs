@@ -11,13 +11,13 @@ import {block, shrink, write, zip} from '../intent-model/pack.mjs'
 import {borrowed, tag, trainSpans} from '../intent-model/spans.mjs'
 import {filler, HERE_DIR, readOthers, readSituations, readValues} from './situations.mjs'
 
-const ROOT = path.join(HERE_DIR, '../..'), CORPUS = ['dialogues.psv', 'dialogues-2.psv'].map(f => path.join(ROOT, 'src/test/resources/corpus/context-talk', f))
+const ROOT = path.join(HERE_DIR, '../..'), CORPUS = ['dialogues.psv', 'dialogues-2.psv', 'dialogues-3.psv'].map(f => path.join(ROOT, 'src/test/resources/corpus/context-talk', f))
 const MODEL = path.join(ROOT, 'src/main/resources/model/context-acts.bin.gz'), SPANS = path.join(ROOT, 'src/main/resources/model/context-spans.bin.gz')
 const ALLOWED = path.join(ROOT, 'src/main/resources/model/context-allowed.tsv')
 const PARITY = path.join(ROOT, 'src/test/resources/model/context-parity.tsv')
 const LIMIT = Number(process.argv[2]) || Infinity
 const OPTIONS = {bits: 16, epochs: 6}, SPAN_OPTIONS = {bits: 15, epochs: 4}
-const MESSY_WEIGHT = .5, OTHER_WEIGHT = .5, SAFE_WEIGHT = 2, OTHERS = 24000, NEW_THINGS = 14000, CHECKED = 3000, ASIDE = 26000
+const MESSY_WEIGHT = .5, OTHER_WEIGHT = .5, SAFE_WEIGHT = 2, OTHERS = 40000, NEW_THINGS = 26000, CHECKED = 3000, ASIDE = 48000
 /** Việc mới nói đủ ý, hoặc việc phần lõi đã làm tốt: không đổi câu, để phần lõi lo. */
 const OTHER = 'other', LEAVE = new Set(['metric.edit', 'metric.add', 'note.add', 'expense.add', 'debt.add', 'remind.add', 'weather.rule'])
 const NOTHING = 'none', IDLE = new Set(['none', 'bot.hello'])
@@ -41,7 +41,7 @@ const TAUGHT = Math.min(OTHERS, mixedUp.length - CHECKED)
 const others = mixedUp.slice(0, TAUGHT).map((text, i) => ({text, state: pick(random(hash('hoàn cảnh ' + i)), known), label: OTHER, weight: OTHER_WEIGHT}))
 
 // Đặt thêm một lịch, ghi thêm một khoản ngay sau cái trước là chuyện thường ngày: tưởng nhầm thành sửa cái cũ thì mất dữ liệu
-const {all: situations} = readSituations(2), values = readValues(2), openers = situations.flatMap(s => s.before.flat()).filter(t => !/^[~+]/.test(t) && t.split(' ').length > 1)
+const {all: situations} = readSituations(3), values = readValues(3), openers = situations.flatMap(s => s.before.flat()).filter(t => !/^[~+]/.test(t) && t.split(' ').length > 1)
 const fresh = Array.from({length: NEW_THINGS}, (_, i) => { const rng = random(hash('mở đầu ' + i)); return {text: filler(values, rng)(pick(rng, openers).replace(/(\D)[1-9]\}/g, (m, c) => c + (1 + Math.floor(rng() * 3)) + '}')), state: pick(rng, known), label: OTHER, weight: 1} })
 // Câu hỏi tiếp dùng làm lượt giữa (“còn mấy phút”) không phải việc mới trong chính hoàn cảnh của nó
 const follow = new Set(all.map(r => r.text.toLowerCase()))
@@ -63,7 +63,7 @@ write(MODEL, zip(block(model)))
 
 // Bộ nhặt chi tiết riêng cho câu nói tiếp
 const file = path.join(os.tmpdir(), 'context-marks.tsv')
-const marking = CORPUS.map((f, i) => { const n = all.filter(r => r.code[0] === 'CD'[i]).length, out = file + i; execFileSync(process.execPath, [path.join(HERE_DIR, 'build.mjs'), String(n), out, ...(i ? ['--bo2'] : [])], {stdio: 'ignore'}); const text = fs.readFileSync(out, 'utf8'); fs.rmSync(out); return text }).join('\n')
+const marking = CORPUS.map((f, i) => { const n = all.filter(r => r.code[0] === 'CDE'[i]).length, out = file + i; execFileSync(process.execPath, [path.join(HERE_DIR, 'build.mjs'), String(n), out, ...(i ? [`--bo${i + 1}`] : [])], {stdio: 'ignore'}); const text = fs.readFileSync(out, 'utf8'); fs.rmSync(out); return text }).join('\n')
 const real = fs.readFileSync(path.join(HERE_DIR, '../phrase-corpus/real-outside.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.replace(/[^\p{L}\s]/gu, '').toLowerCase())
 const marks = marking.split('\n').map(l => l.split('\t')).filter(c => c[0] === 'dạy').slice(0, LIMIT).map(c => ({intent: SAME[c[2]] ?? c[2], marked: c[3]}))
 const spans = shrink(trainSpans([...marks, ...marks.map((r, i) => borrowed(r, real, 'nc' + i))], SPAN_OPTIONS))

@@ -186,7 +186,7 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
             if (words.size() > 1) words = FollowUpText.left(String.join(" ", words), ONLY, false);
             boolean restated = words.size() < before;
             var mentioned = mentioned(latest, rf);
-            if (live && !added(restF) && mentioned != null) return sameOrNew(account, mentioned, value);
+            if (live && !added(restF) && mentioned != null) return MoneyFollowUpResolverPatterns.THAT_ENTRY.matcher(g).matches() ? fix(uid, account, mentioned, value) : sameOrNew(account, mentioned, value);
             if (words.isEmpty() || words.size() > 4) return null;
             var hit = EverydayText.byLabel(latest, TextNormalizer.fold(String.join(" ", words)));
             if (hit == null) {

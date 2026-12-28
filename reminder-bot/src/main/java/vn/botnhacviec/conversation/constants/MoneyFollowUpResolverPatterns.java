@@ -88,6 +88,8 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern BAO_NHIEU_NHIU_BN = Pattern.compile(".*\\b(?:bao nhieu|nhieu|nhiu|bn|bnh|may|tong|bao nhiu)\\b.*");
 
     /** Lời nói lại số tiền của một khoản đã nêu tên. */
+    /** “Khoản khách sạn là 850k chứ”, “sửa khoản khách sạn thành 850k”: chắc chắn là khoản cũ. */
+    public static final Pattern THAT_ENTRY = Pattern.compile("(?:(?:sua|doi|chinh)(?: lai)? )?khoan (?!nay\\b|do\\b|moi\\b).+ (?:la|thanh) .*\\d.*");
     public static final Pattern RESTATED = Pattern.compile(".*\\b(?:thanh(?! toan)|la|dieu chinh|chinh|sua lai|doi lai|dung ra|thuc ra|that ra|nham|moi dung|moi phai)\\b.*");
     public static final Pattern NOT_BOUGHT = Pattern.compile(" (?:chua|khong|dau co|ghi nham|nham)\\b.*$");
     public static final Pattern BUYING = Pattern.compile("^mua (?=\\S+ \\S)");

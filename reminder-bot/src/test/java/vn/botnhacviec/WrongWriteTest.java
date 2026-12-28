@@ -21,6 +21,61 @@ class WrongWriteTest extends PhraseCheck {
 
     @ParameterizedTest
     @CsvSource(delimiter = '|', quoteCharacter = '`', value = {
+            // “Đừng nhắc … nữa” là bỏ lịch, kể cả khi than “hay quên”: từng bật nhắc dai
+            "nhắc mình 19h mai học tiếng Anh >> dạo này hay quên lắm, đừng nhắc vụ đó nữa | R 12-17 19:00 ~hoc tieng anh | ?xac nhan|muon (?:xoa|huy|bo)",
+            "nhắc mình 8h mai sửa xe >> không cần nhắc việc đó đâu | R 12-17 08:00 ~sua xe | ?xac nhan|muon (?:xoa|huy|bo)",
+            "nhắc mình 8h mai sửa xe >> đừng phải nhắc cái này nữa nhé | R 12-17 08:00 ~sua xe | ?xac nhan|muon (?:xoa|huy|bo)",
+            "nhắc mình 8h mai sửa xe >> mình hay quên lắm, nhắc dai nhé | R 12-17 08:00 ~sua xe | ?nhac toi khi xong",
+            // Số thực nhận của khoản thu vừa ghi, không phải khoản chi mới
+            "thưởng 5 triệu >> trừ thuế còn 4tr | S +5000000 // S +4000000 | ?4[.]000[.]000|4tr",
+            "lương 5 triệu >> công ty trả 3tr cơ | S +5000000 // S +3000000 | ?3[.]000[.]000|3tr",
+            "rửa xe 100k >> cùng số tiền nhưng là cơm tấm | S -100000 ~com tam | ?com tam",
+            "nhắc mình 15h mai gặp kế toán >> nhầm ngày hết rồi, xóa lịch đó để đặt lại | R 12-17 15:00 ~gap ke toan | ?xac nhan|muon (?:xoa|huy|bo)",
+            "nhắc mình 11h thứ 6 học đàn >> nói thiệt để tui rút lịch mới đặt | R 12-18 11:00 ~hoc dan | ?xac nhan|muon (?:xoa|huy|bo)",
+            // “Mãi” không phải “mai”
+            "nhắc mình 9h thứ 7 khám răng >> cứ nhắc mãi nhé, mình sợ quên lắm | R 12-19 09:00 ~kham rang | ?nhac toi khi xong",
+            "nhắc mình 9h thứ 7 khám răng >> cùng giờ nhưng là gặp cô giáo | R 12-19 09:00 ~gap co giao | ?gap co giao",
+            "nhắc mình 14h30 thứ 7 học đàn >> chừ 21h hãy nhắc tui | R 12-19 21:00 ~hoc dan // R 12-19 14:30 ~hoc dan | ?21|nhac viec gi",
+            // Đã nói thứ mấy thì “cúng rằm” là tên việc; không nói ngày thì vẫn là ngày rằm
+            "nhắc mình 19h thứ 2 cúng rằm | R 12-21 19:00 ~cung ram | ?cung ram",
+            "nhắc mình 19h cúng rằm | R 12-23 19:00 ~cung | ?ram",
+            // Khoản nói trước, sửa sau khi đã sang chuyện khác
+            "ăn tối 550k >> nhắc mình 19h 25/12 họp nhóm >> khoản ăn tối khi nãy đổi thành 85k | R 12-25 19:00 ~hop nhom; S -550000 ~an toi // R 12-25 19:00 ~hop nhom; S -85000 ~an toi | ?85",
+            "bánh mì 40k >> tính cả phí là 60k | S -40000 ~banh mi // S -60000 ~banh mi | ?60",
+            "trà sữa 80k >> chị mình ăn online có 40 nghìn à | S -80000 ~tra sua | ?",
+            "trà sữa 80k >> chị mình mua rau 40k | S -80000 ~tra sua; S -40000 ~rau | ?40[.]000",
+            // Đính chính số tiền vừa nói: hỏi rồi sửa, không ghi khoản mới hay ghi chú
+            "xem phim 15k >> nhớ là 75k cơ | S -15000 ~xem phim // S -75000 ~xem phim | ?75",
+            "đổ xăng 35k >> sửa giá lại 65k | S -35000 ~xang // S -65000 ~xang | ?65",
+            "Thúy mượn mình 25k >> coi lại tin nhắn thì 70k | D +25000 thuy // D +70000 thuy | ?70[.]000|70k",
+            "cho Nam vay 40k >> bot ơi, nhớ là 1tr2 thì phải | D +40000 nam // D +1200000 nam | ?1[.]200[.]000|1tr2",
+            "rửa xe 400k >> đội lên 300k nữa | S -400000 ~rua xe // S -700000 ~rua xe | ?700[.]000|300k",
+            "lương 8tr >> đóng bảo hiểm còn 6tr | S +8000000 // S +6000000 | ?6[.]000[.]000|6tr",
+            "trà sữa 80k >> vẫn giá nhưng là nước ép | S -80000 ~nuoc ep | ?nuoc ep",
+            // Có tên món thì vẫn là khoản mới
+            "xem phim 15k >> ăn phở 75k | S -15000 ~xem phim; S -75000 ~pho | ?75[.]000",
+            "Lan nợ mình 50k >> đổ xăng 40k | D +50000 lan; S -40000 ~xang | ?40[.]000",
+            "đổ xăng 35k >> đóng bảo hiểm 600k | S -35000 ~xang; S -600000 ~bao hiem | ?600[.]000",
+            "đặt lịch tưới cây 21h ngày mai >> nhắc mình 2h chiều 19/12 tập gym >> lịch mới đặt lùi sang 9h sáng | R 12-17 21:00 ~tuoi cay; R 12-19 09:00 ~tap gym | ?0?9:00",
+            "đặt lịch tưới cây 21h ngày mai >> nhắc mình 2h chiều 19/12 tập gym >> cái 21h dời sang 10h sáng | R 12-17 10:00 ~tuoi cay; R 12-19 14:00 ~tap gym | ?10:00",
+            // “Hay quên lắm” chỉ là than thở, ý chính nằm ở vế sau
+            "nhắc mình 9h mai dọn kho >> dạo này hay quên lắm, dời sang 14h | R 12-17 14:00 ~don kho // R 12-17 09:00 ~don kho | ?14",
+            "nhắc mình 9h mai dọn kho >> thôi nhắc lúc 20h nhé, rồi tính tiếp | R 12-17 20:00 ~don kho | ?20:00",
+            "nhắc mình 9h mai dọn kho >> tới 23/12 hãy nhắc | R 12-23 09:00 ~don kho | ?23/12",
+            "nhắc mình 9h mai dọn kho >> nhắc trước 45 phút cho chắc | R 12-17 09:00 ~don kho ^45 | ?45 phut",
+            "nhắc mình 9h mai dọn kho >> còn 45 phút nữa tới giờ thì nhắc | R 12-17 09:00 ~don kho ^45 | ?45 phut",
+            "nhắc mình 9h mai dọn kho >> thêm cái này nữa, vụ này bỏ giúp | R 12-17 09:00 ~don kho | ?xac nhan|muon (?:xoa|huy|bo)",
+            "nhắc mình 9h mai dọn kho >> nhắc lúc 20h gọi cho mẹ | R 12-17 09:00 ~don kho; R 12-16 20:00 ~goi cho me | ?20:00",
+            "remote tivi để nóc tủ lạnh >> không để nóc tủ lạnh nữa, ở két sắt rồi | N ~ket sat | ?ket sat",
+            "ăn trưa 80k >> không trả gì, xóa giúp | S -80000 ~an trua | ?xoa",
+            "ăn trưa 80k >> nhầm ngày, là hôm qua | S -80000 12-15 ~an trua // S -80000 ~an trua | ?15/12",
+            "lương về 12tr >> thưởng thêm 1tr5 >> à lương thực nhận 11tr8 | S +12000000 ~luong; S +1500000 ~thuong // S +11800000 ~luong; S +1500000 ~thuong | ?11[.]800[.]000",
+            "nhắc mình 14h 24/12 gặp kế toán >> ngày mai hãy nhắc, tầm 16h | R 12-17 16:00 ~gap ke toan | ?16:00",
+            "ăn vặt 60k >> nhắc mình 7h sáng 25/12 phỏng vấn >> quay lại vụ ăn vặt, 110k mới đúng | R 12-25 07:00 ~phong van; S -60000 ~an vat // R 12-25 07:00 ~phong van; S -110000 ~an vat | ?110",
+            // Món khác, việc khác thì ghi mới, không sửa cái cũ
+            "cái kéo để nóc tủ lạnh >> bằng lái để ở ngăn kéo bàn | N ~cai keo de o noc tu lanh; N ~bang lai | ?bang lai",
+            "cái kéo để nóc tủ lạnh >> sổ đỏ cất trong két sắt | N ~keo; N ~so do | ?so do",
+            "nhắc mình 9h mai họp >> 15h mai nhắc mình dời lịch khám răng | R 12-17 09:00 ~hop; R 12-17 15:00 ~kham rang | ?kham rang",
             // Nhớ khoản nợ sau khi xem sổ hoặc nói một câu khác
             "Hùng nợ mình 70k >> công nợ >> chỉnh lại thành 90k nhé | D +70000 hung | ?hung.*90[.]000",
             "Hùng nợ mình 70k >> công nợ >> mình thu đủ rồi | D +70000 hung | ?hung",

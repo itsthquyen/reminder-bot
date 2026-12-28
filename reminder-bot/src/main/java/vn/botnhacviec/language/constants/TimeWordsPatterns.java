@@ -18,6 +18,7 @@ public final class TimeWordsPatterns {
     public static final Pattern TET = Pattern.compile(F + "\\b(?:(?:mùng|mồng|mung|mong|ngày) )?(\\d{1,2}) (?:tết|tet)\\b");
     public static final Pattern EVE = Pattern.compile(F + "\\b(?:đêm )?giao thừa\\b");
     public static final Pattern RAM = Pattern.compile(F + "\\b(?:ngày )?rằm(?: tháng (giêng|chạp|\\d{1,2}))?(?: (?:tháng )?(?:này|tới|sắp tới))?(?: " + AL + ")?(?![\\p{L}\\d])");
+    public static final Pattern SOLAR_DAY = Pattern.compile(F + "\\b(?:hôm nay|mai|mốt|ngày kia|thứ (?:[2-7]|hai|ba|tư|năm|sáu|bảy)|chủ nhật|\\d{1,2}/\\d{1,2}(?! ?" + AL + "))(?![\\p{L}\\d])");
     public static final Pattern NAMED = Pattern.compile(F + "\\b(?:(?:mùng|mồng|ngày) )?(\\d{1,2})(?: tháng)? (chạp|giêng)\\b");
     public static final Pattern DATED = Pattern.compile(F + "\\b(?:(?:mùng|mồng|ngày) )?(\\d{1,2})(?: tháng |/|-)(\\d{1,2}) ?" + AL + "(?![\\p{L}\\d])");
     public static final Pattern FIRST = Pattern.compile(F + "\\b(?:mùng|mồng) (\\d{1,2}) " + AL + "(?![\\p{L}\\d])");
