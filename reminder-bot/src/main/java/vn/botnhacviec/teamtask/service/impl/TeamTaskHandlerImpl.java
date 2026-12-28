@@ -9,7 +9,7 @@ import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.dto.GroupMessage;
 import vn.botnhacviec.feature.service.GroupFeatureHandler;
-import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.team.dto.GroupMember;
 import vn.botnhacviec.team.service.GroupMemberService;
 import vn.botnhacviec.team.service.TeamService;

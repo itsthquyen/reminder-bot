@@ -2,7 +2,6 @@
 câu chữ phải ở constants | bankstatement/service/impl/StatementHandlerImpl.java | 1
 câu chữ phải ở constants | language/utils/MoneyWords.java | 16
 câu chữ phải ở constants | language/utils/TimeWords.java | 4
-câu chữ phải ở constants | language/utils/VietnameseTimeParser.java | 1
 câu chữ phải ở constants | messagedraft/service/impl/DraftEditorImpl.java | 3
 câu chữ phải ở constants | reminder/service/impl/ReminderServiceImpl.java | 1
 câu chữ phải ở constants | rent/service/impl/RentHandlerImpl.java | 2
@@ -153,6 +152,7 @@ dòng quá 160 ký tự | journal/service/impl/JournalReaderImpl.java | 9
 dòng quá 160 ký tự | journal/service/impl/JournalServiceImpl.java | 4
 dòng quá 160 ký tự | keeping/service/impl/KeepingHandlerImpl.java | 18
 dòng quá 160 ký tự | language/dto/Recurrence.java | 2
+dòng quá 160 ký tự | language/time/rule/HourRule.java | 1
 dòng quá 160 ký tự | language/utils/ChatLanguage.java | 2
 dòng quá 160 ký tự | language/utils/LunarCalendar.java | 1
 dòng quá 160 ký tự | language/utils/MoneyWords.java | 5
@@ -162,7 +162,6 @@ dòng quá 160 ký tự | language/utils/ReminderLanguage.java | 5
 dòng quá 160 ký tự | language/utils/SpendingText.java | 4
 dòng quá 160 ký tự | language/utils/SpokenAmount.java | 2
 dòng quá 160 ký tự | language/utils/TimeWords.java | 8
-dòng quá 160 ký tự | language/utils/VietnameseTimeParser.java | 8
 dòng quá 160 ký tự | ledger/repository/impl/LedgerEntryRepositoryImpl.java | 3
 dòng quá 160 ký tự | ledger/utils/MoneyIntent.java | 7
 dòng quá 160 ký tự | linkdigest/service/impl/LinkDigestHandlerImpl.java | 12
@@ -345,7 +344,6 @@ hàm quá 20 nhánh | language/utils/SpendingText.java parse | 22
 hàm quá 20 nhánh | language/utils/SpokenAmount.java number | 23
 hàm quá 20 nhánh | language/utils/TimeWords.java lunar | 21
 hàm quá 20 nhánh | language/utils/TimeWords.java refusal | 22
-hàm quá 20 nhánh | language/utils/VietnameseTimeParser.java parse | 196
 hàm quá 20 nhánh | ledger/utils/MoneyIntent.java detect | 64
 hàm quá 20 nhánh | linkdigest/utils/PublicAddress.java publicV4 | 25
 hàm quá 20 nhánh | medicine/service/impl/MedicineHandlerImpl.java declare | 21
@@ -386,7 +384,6 @@ hàm quá 60 dòng | expense/service/impl/MoneyPlanServiceImpl.java | 1
 hàm quá 60 dòng | expense/service/impl/TransactionInterpreterServiceImpl.java | 1
 hàm quá 60 dòng | language/utils/MoneyWords.java | 1
 hàm quá 60 dòng | language/utils/NaturalVietnamese.java | 1
-hàm quá 60 dòng | language/utils/VietnameseTimeParser.java | 1
 hàm quá 60 dòng | personalfile/utils/DocumentTextExtractor.java | 1
 hàm quá 60 dòng | reminder/service/impl/ReminderDeliveryServiceImpl.java | 1
 không gọi thẳng lớp Impl | channel/zalo/ZaloConfig.java | 1
@@ -402,7 +399,6 @@ lớp cần quá 10 thành phần | expense/service/impl/ExpenseTurnServiceImpl.
 lớp cần quá 10 thành phần | planner/service/impl/PlannerServiceImpl.java | 11
 lớp cần quá 10 thành phần | reminder/service/impl/ReminderDeliveryServiceImpl.java | 15
 lớp cần quá 10 thành phần | team/service/impl/TeamSummaryServiceImpl.java | 11
-lớp quá 400 dòng | language/utils/VietnameseTimeParser.java | 749
 mẫu nhận dạng phải ở constants | conversation/service/impl/MoneyFollowUpResolverImpl.java | 1
 mẫu nhận dạng phải ở constants | conversation/utils/PhraseMasker.java | 1
 mẫu nhận dạng phải ở constants | debt/service/impl/DebtConversationServiceImpl.java | 1

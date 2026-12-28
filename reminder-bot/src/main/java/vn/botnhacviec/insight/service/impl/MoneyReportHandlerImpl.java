@@ -22,7 +22,7 @@ import vn.botnhacviec.insight.domain.MoneyAlertSetting;
 import vn.botnhacviec.insight.service.BudgetFocusService;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
-import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
 import java.time.DayOfWeek;

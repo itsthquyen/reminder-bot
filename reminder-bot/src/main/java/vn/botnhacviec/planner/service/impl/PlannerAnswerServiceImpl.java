@@ -1,7 +1,7 @@
 package vn.botnhacviec.planner.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.planner.constants.Commands;
 import vn.botnhacviec.planner.constants.PlannerAsk;
 import vn.botnhacviec.planner.constants.PlannerLimits;

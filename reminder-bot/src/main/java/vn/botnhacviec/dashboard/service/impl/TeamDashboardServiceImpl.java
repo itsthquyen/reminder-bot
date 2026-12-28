@@ -15,7 +15,7 @@ import vn.botnhacviec.dashboard.dto.GroupSummaryDto;
 import vn.botnhacviec.dashboard.dto.TaskDto;
 import vn.botnhacviec.dashboard.service.TeamDashboardService;
 import vn.botnhacviec.language.dto.ParseResult;
-import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.dto.TaskAssignment;
 import vn.botnhacviec.team.dto.TeamProgress;

@@ -2,7 +2,7 @@ package vn.botnhacviec.language.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.language.time.VietnameseTimeParser;
 
 @Configuration
 public class LanguageConfig {
