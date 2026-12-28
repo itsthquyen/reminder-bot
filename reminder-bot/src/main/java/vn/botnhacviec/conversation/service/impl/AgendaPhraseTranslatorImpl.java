@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.AgendaPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.AgendaPhraseTranslatorMessages;
@@ -49,51 +50,97 @@ public class AgendaPhraseTranslatorImpl implements AgendaPhraseTranslator {
 
     @Override
     public PhraseStep agenda(AppUser user, long account, String s, String f, String low, LocalDateTime now) {
-        if (AgendaPhraseTranslatorPatterns.TIEU_CHI_XAI_AN.matcher(f).matches()) return null;
+        return Decision.firstOf(new AgendaTurn(user, account, s, f, low, now), null,
+                this::readDays, this::freeTime, this::showDays, this::whenIs);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class AgendaTurn {
+        private final AppUser user;
+        private final long account;
+        private final String s;
+        private final String f;
+        private final String low;
+        private final LocalDateTime now;
+        private LocalDate today;
+        private LocalDate from;
+        private LocalDate to;
+        private String part;
+
+        private AgendaTurn(AppUser user, long account, String s, String f, String low, LocalDateTime now) {
+            this.user = user;
+            this.account = account;
+            this.s = s;
+            this.f = f;
+            this.low = low;
+            this.now = now;
+        }
+    }
+
+    /** Câu hỏi về ngày nào. */
+    private Decision<PhraseStep> readDays(AgendaTurn turn) {
+        if (AgendaPhraseTranslatorPatterns.TIEU_CHI_XAI_AN.matcher(turn.f).matches()) return Decision.of(null);
         // Dạng ngắn này đã có danh sách kèm nút sửa, xóa từng lịch
-        if (AgendaPhraseTranslatorPatterns.HOM_NAY_MAI_NGAY.matcher(f).matches()) return null;
-        LocalDate today = now.toLocalDate(), from = null, to = null;
-        var wd = AgendaPhraseTranslatorPatterns.THU_HAI_BA_TU.matcher(f);
+        if (AgendaPhraseTranslatorPatterns.HOM_NAY_MAI_NGAY.matcher(turn.f).matches()) return Decision.of(null);
+        turn.today = turn.now.toLocalDate();
+        turn.from = null;
+        turn.to = null;
+        var wd = AgendaPhraseTranslatorPatterns.THU_HAI_BA_TU.matcher(turn.f);
         if (wd.find()) {
             int d = wd.group(1) != null ? Integer.parseInt(wd.group(1)) - 1 : wd.group(3) != null ? Integer.parseInt(wd.group(3)) - 1
                     : wd.group(4) != null ? 7 : List.of("hai", "ba", "tu", "nam", "sau", "bay").indexOf(wd.group(2)) + 1;
-            from = to = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
-        } else if (AgendaPhraseTranslatorPatterns.TUAN_NAY.matcher(f).matches()) { from = today; to = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); }
-        else if (AgendaPhraseTranslatorPatterns.TUAN_SAU_TOI.matcher(f).matches()) { from = today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)); to = from.plusDays(6); }
-        else if (AgendaPhraseTranslatorPatterns.NGAY_KIA_MOT.matcher(f).matches() && AgendaPhraseTranslatorPatterns.NGAY_KIA_MOT_2.matcher(low).matches()) from = to = today.plusDays(2);
-        else if (AgendaPhraseTranslatorPatterns.MAI.matcher(f).matches()) from = to = today.plusDays(1);
-        else if (AgendaPhraseTranslatorPatterns.HOM_NAY_TOI_CHIEU.matcher(f).matches()) from = to = today;
-        else if (EverydayText.onDate(s, today) != null) from = to = EverydayText.onDate(s, today);
-        else if (AgendaPhraseTranslatorPatterns.THANG_NAY.matcher(f).matches()) { from = today; to = YearMonth.from(today).atEndOfMonth(); }
-        else if (AgendaPhraseTranslatorPatterns.THANG_SAU_TOI.matcher(f).matches()) { from = YearMonth.from(today).plusMonths(1).atDay(1); to = YearMonth.from(from).atEndOfMonth(); }
-        else if (AgendaPhraseTranslatorPatterns.SAP_TOI.matcher(f).matches()) { from = today; to = today.plusDays(ConversationLimits.AGENDA_DAYS); }
-        String part = AgendaPhraseTranslatorPatterns.SANG.matcher(f).matches() ? "sang" : AgendaPhraseTranslatorPatterns.TRUA.matcher(f).matches() ? "trua" : AgendaPhraseTranslatorPatterns.CHIEU.matcher(f).matches() ? "chieu"
-                : AgendaPhraseTranslatorPatterns.TOI_DEM.matcher(low).matches() ? "toi" : "";
-        boolean free = AgendaPhraseTranslatorPatterns.RANH_TRONG_SLOT_KHOANG.matcher(f).matches() && AgendaPhraseTranslatorPatterns.LUC_NAO_KHI_MAY.matcher(f).matches();
-        if (free && from != null && from.equals(to)) return PhraseStep.say(plans.freeTimes(user, from, part));
-        var arrange = AgendaPhraseTranslatorPatterns.HOM_NAY_MAI_NGAY_2.matcher(f);
-        if (arrange.matches()) return PhraseStep.as(AgendaPhraseTranslatorCommands.XEP_LICH.formatted(s.substring(0, arrange.end(1)), s.substring(arrange.start(2))));
-        boolean ask = AgendaPhraseTranslatorPatterns.CO_NHUNG_LICH_HEN.matcher(f).matches()
-                || AgendaPhraseTranslatorPatterns.GI_NAO_KHONG.matcher(f).matches() && AgendaPhraseTranslatorPatterns.LICH_HEN_BAN_RANH.matcher(f).matches();
-        if (AgendaPhraseTranslatorPatterns.CON_CO_DANG_MAY.matcher(f).matches()
-                || from == null && AgendaPhraseTranslatorPatterns.CHO_MINH_TOI_XEM.matcher(f).matches()
-                || from == null && AgendaPhraseTranslatorPatterns.MINH_TOI_CO_DANG.matcher(f).matches()) return PhraseStep.as("/list");
-        if (ask && from != null && !AgendaPhraseTranslatorPatterns.LUU_GHI_NHO_HOP.matcher(f).matches()) return showAgenda(user, account, from, to, part, today);
+            turn.from = turn.to = turn.today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
+        } else if (AgendaPhraseTranslatorPatterns.TUAN_NAY.matcher(turn.f).matches()) { turn.from = turn.today; turn.to = turn.today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)); }
+        else if (AgendaPhraseTranslatorPatterns.TUAN_SAU_TOI.matcher(turn.f).matches()) { turn.from = turn.today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)); turn.to = turn.from.plusDays(6); }
+        else if (AgendaPhraseTranslatorPatterns.NGAY_KIA_MOT.matcher(turn.f).matches() && AgendaPhraseTranslatorPatterns.NGAY_KIA_MOT_2.matcher(turn.low).matches()) turn.from = turn.to = turn.today.plusDays(2);
+        else if (AgendaPhraseTranslatorPatterns.MAI.matcher(turn.f).matches()) turn.from = turn.to = turn.today.plusDays(1);
+        else if (AgendaPhraseTranslatorPatterns.HOM_NAY_TOI_CHIEU.matcher(turn.f).matches()) turn.from = turn.to = turn.today;
+        else if (EverydayText.onDate(turn.s, turn.today) != null) turn.from = turn.to = EverydayText.onDate(turn.s, turn.today);
+        else if (AgendaPhraseTranslatorPatterns.THANG_NAY.matcher(turn.f).matches()) { turn.from = turn.today; turn.to = YearMonth.from(turn.today).atEndOfMonth(); }
+        else if (AgendaPhraseTranslatorPatterns.THANG_SAU_TOI.matcher(turn.f).matches()) { turn.from = YearMonth.from(turn.today).plusMonths(1).atDay(1); turn.to = YearMonth.from(turn.from).atEndOfMonth(); }
+        else if (AgendaPhraseTranslatorPatterns.SAP_TOI.matcher(turn.f).matches()) { turn.from = turn.today; turn.to = turn.today.plusDays(ConversationLimits.AGENDA_DAYS); }
+        return Decision.next();
+    }
+
+    /** Buổi nào, và "mai rảnh lúc nào". */
+    private Decision<PhraseStep> freeTime(AgendaTurn turn) {
+        turn.part = AgendaPhraseTranslatorPatterns.SANG.matcher(turn.f).matches() ? "sang" : AgendaPhraseTranslatorPatterns.TRUA.matcher(turn.f).matches() ? "trua" : AgendaPhraseTranslatorPatterns.CHIEU.matcher(turn.f).matches() ? "chieu"
+                : AgendaPhraseTranslatorPatterns.TOI_DEM.matcher(turn.low).matches() ? "toi" : "";
+        boolean free = AgendaPhraseTranslatorPatterns.RANH_TRONG_SLOT_KHOANG.matcher(turn.f).matches() && AgendaPhraseTranslatorPatterns.LUC_NAO_KHI_MAY.matcher(turn.f).matches();
+        if (free && turn.from != null && turn.from.equals(turn.to)) return Decision.of(PhraseStep.say(plans.freeTimes(turn.user, turn.from, turn.part)));
+        var arrange = AgendaPhraseTranslatorPatterns.HOM_NAY_MAI_NGAY_2.matcher(turn.f);
+        if (arrange.matches()) return Decision.of(PhraseStep.as(AgendaPhraseTranslatorCommands.XEP_LICH.formatted(turn.s.substring(0, arrange.end(1)), turn.s.substring(arrange.start(2)))));
+        return Decision.next();
+    }
+
+    /** "mai có lịch gì không". */
+    private Decision<PhraseStep> showDays(AgendaTurn turn) {
+        boolean ask = AgendaPhraseTranslatorPatterns.CO_NHUNG_LICH_HEN.matcher(turn.f).matches()
+                || AgendaPhraseTranslatorPatterns.GI_NAO_KHONG.matcher(turn.f).matches() && AgendaPhraseTranslatorPatterns.LICH_HEN_BAN_RANH.matcher(turn.f).matches();
+        if (AgendaPhraseTranslatorPatterns.CON_CO_DANG_MAY.matcher(turn.f).matches()
+                || turn.from == null && AgendaPhraseTranslatorPatterns.CHO_MINH_TOI_XEM.matcher(turn.f).matches()
+                || turn.from == null && AgendaPhraseTranslatorPatterns.MINH_TOI_CO_DANG.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("/list"));
+        if (ask && turn.from != null && !AgendaPhraseTranslatorPatterns.LUU_GHI_NHO_HOP.matcher(turn.f).matches()) return Decision.of(showAgenda(turn.user, turn.account, turn.from, turn.to, turn.part, turn.today));
+        return Decision.next();
+    }
+
+    /** "cái họp là lúc mấy giờ", "lời nhắc tiếp theo là gì". */
+    private Decision<PhraseStep> whenIs(AgendaTurn turn) {
         // "cái họp là lúc mấy giờ ấy nhỉ"
-        var when = AgendaPhraseTranslatorPatterns.CAI_LICH_CUOC_BUOI.matcher(f);
+        var when = AgendaPhraseTranslatorPatterns.CAI_LICH_CUOC_BUOI.matcher(turn.f);
         if (when.matches()) {
             String key = EverydayText.noun(when.group(1));
-            var hits = reminders.upcoming(user.getId()).stream().filter(r -> !key.isEmpty() && (" " + ChatLanguage.fold(r.getContent()) + " ").contains(" " + key + " ")).toList();
-            if (!hits.isEmpty()) return PhraseStep.say(AgendaPhraseTranslatorMessages.AGENDA_TEXT.formatted(String.join("\n", hits.stream().limit(ConversationLimits.MATCHES_SHOWN).map(r -> r.getContent() + " · " + VnFormat.when(EverydayText.at(r, user), today)).toList())));
+            var hits = reminders.upcoming(turn.user.getId()).stream().filter(r -> !key.isEmpty() && (" " + ChatLanguage.fold(r.getContent()) + " ").contains(" " + key + " ")).toList();
+            if (!hits.isEmpty()) return Decision.of(PhraseStep.say(AgendaPhraseTranslatorMessages.AGENDA_TEXT.formatted(String.join("\n", hits.stream().limit(ConversationLimits.MATCHES_SHOWN).map(r -> r.getContent() + " · " + VnFormat.when(EverydayText.at(r, turn.user), turn.today)).toList()))));
         }
         // "cho mình xem các báo thức đã đặt", "lời nhắc tiếp theo là gì", "cuộc họp với Nam mấy giờ"
-        if (!AgendaPhraseTranslatorPatterns.AGENDA_PATTERN.matcher(f).matches() || !AgendaPhraseTranslatorPatterns.XEM_HIEN_THI_LIET.matcher(f).matches()
-                || AgendaPhraseTranslatorPatterns.HAY_LAM_ON_GIUP.matcher(f).matches() && !AgendaPhraseTranslatorPatterns.MAY_GIO_NAO_KHI.matcher(f).matches()
-                || AgendaPhraseTranslatorPatterns.AM_LICH_DUONG_SU.matcher(f).matches()) return null;
-        String rest = AgendaPhraseTranslatorPatterns.AGENDA_PATTERN_2.matcher(AgendaPhraseTranslatorPatterns.CHO_MINH_TOI_TUI.matcher(AgendaPhraseTranslatorPatterns.AGENDA_PATTERN_3.matcher(f).replaceAll(" ")).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
-        if (rest.isEmpty()) return from == null ? PhraseStep.as("/list") : showAgenda(user, account, from, to, part, today);
-        var hits = reminders.upcoming(user.getId()).stream().filter(r -> (" " + ChatLanguage.fold(r.getContent()) + " ").contains(" " + rest + " ")).toList();
-        return hits.isEmpty() ? null : PhraseStep.say(AgendaPhraseTranslatorMessages.AGENDA_TEXT.formatted(String.join("\n", hits.stream().limit(ConversationLimits.MATCHES_SHOWN).map(r -> r.getContent() + " · " + VnFormat.when(EverydayText.at(r, user), today)).toList())));
+        if (!AgendaPhraseTranslatorPatterns.AGENDA_PATTERN.matcher(turn.f).matches() || !AgendaPhraseTranslatorPatterns.XEM_HIEN_THI_LIET.matcher(turn.f).matches()
+                || AgendaPhraseTranslatorPatterns.HAY_LAM_ON_GIUP.matcher(turn.f).matches() && !AgendaPhraseTranslatorPatterns.MAY_GIO_NAO_KHI.matcher(turn.f).matches()
+                || AgendaPhraseTranslatorPatterns.AM_LICH_DUONG_SU.matcher(turn.f).matches()) return Decision.of(null);
+        String rest = AgendaPhraseTranslatorPatterns.AGENDA_PATTERN_2.matcher(AgendaPhraseTranslatorPatterns.CHO_MINH_TOI_TUI.matcher(AgendaPhraseTranslatorPatterns.AGENDA_PATTERN_3.matcher(turn.f).replaceAll(" ")).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
+        if (rest.isEmpty()) return Decision.of(turn.from == null ? PhraseStep.as("/list") : showAgenda(turn.user, turn.account, turn.from, turn.to, turn.part, turn.today));
+        var hits = reminders.upcoming(turn.user.getId()).stream().filter(r -> (" " + ChatLanguage.fold(r.getContent()) + " ").contains(" " + rest + " ")).toList();
+        return Decision.of(hits.isEmpty() ? null : PhraseStep.say(AgendaPhraseTranslatorMessages.AGENDA_TEXT.formatted(String.join("\n", hits.stream().limit(ConversationLimits.MATCHES_SHOWN).map(r -> r.getContent() + " · " + VnFormat.when(EverydayText.at(r, turn.user), turn.today)).toList()))));
     }
 
     private String agendaText(AppUser user, LocalDate from, LocalDate to, String part, LocalDate today) {

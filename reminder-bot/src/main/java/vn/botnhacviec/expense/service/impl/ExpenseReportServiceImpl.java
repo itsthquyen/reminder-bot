@@ -3,6 +3,7 @@ package vn.botnhacviec.expense.service.impl;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
@@ -166,37 +167,62 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
     @Override
     @Transactional(readOnly=true)
     public Optional<String> ask(AppUser user,String text) {
-        String f=ExpenseCommandParser.reportLanguage(ExpenseReportPatterns.WEB_ASK_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip());
-        if(ChatLanguage.password(text)) return Optional.empty();
-        long uid=user.getId();
-        if(ExpenseReportPatterns.DANH_SACH_VI_SO.matcher(f).matches()) return Optional.of(wallets.show(uid));
-        if(ExpenseReportPatterns.LICH_SU_UNG_HO.matcher(f).matches()) return Optional.of(plans.history(uid,f.contains(ExpenseWords.CHUYEN_VI)));
-        LocalDate today=time.nowIn(user.zone()).toLocalDate();
-        String paymentReport=debts.paymentReport(uid,f,today);
-        if(paymentReport!=null) return Optional.of(paymentReport);
-        String alias=DebtLanguage.queryAlias(f);
-        if(alias!=null) return Optional.ofNullable(debts.handle(uid,alias+"?",today,new FinanceContext(),null,memory.now()));
-        var debtQuery=DebtLanguage.parse(ExpenseReportPatterns.WEB_ASK_PATTERN.matcher(TextNormalizer.nfc(text.strip())).replaceFirst("").strip());
+        return Decision.firstOf(new WebQuestion(user, text), null,
+                this::walletsAndDebts, this::budgetsAndTotals);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class WebQuestion {
+        private final AppUser user;
+        private final String text;
+        private String f;
+        private long uid;
+        private LocalDate today;
+
+        private WebQuestion(AppUser user, String text) {
+            this.user = user;
+            this.text = text;
+        }
+    }
+
+    /** Ví, lịch sử ứng hộ và công nợ. */
+    private Decision<Optional<String>> walletsAndDebts(WebQuestion turn) {
+        turn.f=ExpenseCommandParser.reportLanguage(ExpenseReportPatterns.WEB_ASK_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip());
+        if(ChatLanguage.password(turn.text)) return Decision.of(Optional.empty());
+        turn.uid=turn.user.getId();
+        if(ExpenseReportPatterns.DANH_SACH_VI_SO.matcher(turn.f).matches()) return Decision.of(Optional.of(wallets.show(turn.uid)));
+        if(ExpenseReportPatterns.LICH_SU_UNG_HO.matcher(turn.f).matches()) return Decision.of(Optional.of(plans.history(turn.uid,turn.f.contains(ExpenseWords.CHUYEN_VI))));
+        turn.today=time.nowIn(turn.user.zone()).toLocalDate();
+        String paymentReport=debts.paymentReport(turn.uid,turn.f,turn.today);
+        if(paymentReport!=null) return Decision.of(Optional.of(paymentReport));
+        String alias=DebtLanguage.queryAlias(turn.f);
+        if(alias!=null) return Decision.of(Optional.ofNullable(debts.handle(turn.uid,alias+"?",turn.today,new FinanceContext(),null,memory.now())));
+        var debtQuery=DebtLanguage.parse(ExpenseReportPatterns.WEB_ASK_PATTERN.matcher(TextNormalizer.nfc(turn.text.strip())).replaceFirst("").strip());
         if(debtQuery!=null && (debtQuery.kind()==DebtLanguage.Kind.ASK_DUE || debtQuery.kind()==DebtLanguage.Kind.ASK_OWE))
-            return Optional.ofNullable(debts.handle(uid,debtQuery.canonical()+"?",today,new FinanceContext(),null,memory.now()));
-        if(ExpenseReportPatterns.CONG_NO_HAI_CHIEU.matcher(f).matches())
-            return Optional.ofNullable(debts.handle(uid,text,today,new FinanceContext(),null,memory.now()));
-        if(ExpenseReportPatterns.NGAN_SACH_HAN_MUC.matcher(f).matches() && !MoneyIntent.money(f))
-            return Optional.ofNullable(budgets.handle(uid,text+"?",today,new FinanceContext(),null,memory.now()));
-        if(ExpenseReportPatterns.TOI_MINH_DANG_CON.matcher(f).matches()
-                && !MoneyIntent.money(f)) {
+            return Decision.of(Optional.ofNullable(debts.handle(turn.uid,debtQuery.canonical()+"?",turn.today,new FinanceContext(),null,memory.now())));
+        return Decision.next();
+    }
+
+    /** Ngân sách, tổng thu chi. */
+    private Decision<Optional<String>> budgetsAndTotals(WebQuestion turn) {
+        if(ExpenseReportPatterns.CONG_NO_HAI_CHIEU.matcher(turn.f).matches())
+            return Decision.of(Optional.ofNullable(debts.handle(turn.uid,turn.text,turn.today,new FinanceContext(),null,memory.now())));
+        if(ExpenseReportPatterns.NGAN_SACH_HAN_MUC.matcher(turn.f).matches() && !MoneyIntent.money(turn.f))
+            return Decision.of(Optional.ofNullable(budgets.handle(turn.uid,turn.text+"?",turn.today,new FinanceContext(),null,memory.now())));
+        if(ExpenseReportPatterns.TOI_MINH_DANG_CON.matcher(turn.f).matches()
+                && !MoneyIntent.money(turn.f)) {
             var state=new FinanceContext();
-            return Optional.ofNullable(debts.handle(uid,f.startsWith(ExpenseWords.LICH_SU)?text:text+"?",today,state,null,memory.now()));
+            return Decision.of(Optional.ofNullable(debts.handle(turn.uid,turn.f.startsWith(ExpenseWords.LICH_SU)?turn.text:turn.text+"?",turn.today,state,null,memory.now())));
         }
-        if((ExpenseCommandParser.reportScope(f)==ReportScope.INCOME || ExpenseCategory.query(f) || ExpenseReportPatterns.THU_CHI_TONG_TIEN.matcher(f).matches())
-                && !MoneyIntent.money(f) && !f.contains(ExpenseWords.CHUYEN)) {
-            var scope=ExpenseCommandParser.reportScope(f);
-            try { return Optional.ofNullable(summary(uid,null,f,today,scope,new FinanceContext())); }
-            catch(DateTimeException | IllegalArgumentException ex) { return Optional.of(ExpenseReportMessages.KIEM_TRA_LAI_KHOANG_NGAY); }
+        if((ExpenseCommandParser.reportScope(turn.f)==ReportScope.INCOME || ExpenseCategory.query(turn.f) || ExpenseReportPatterns.THU_CHI_TONG_TIEN.matcher(turn.f).matches())
+                && !MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.CHUYEN)) {
+            var scope=ExpenseCommandParser.reportScope(turn.f);
+            try { return Decision.of(Optional.ofNullable(summary(turn.uid,null,turn.f,turn.today,scope,new FinanceContext()))); }
+            catch(DateTimeException | IllegalArgumentException ex) { return Decision.of(Optional.of(ExpenseReportMessages.KIEM_TRA_LAI_KHOANG_NGAY)); }
         }
-        if(MoneyIntent.money(f) || ExpenseReportPatterns.TRA_NO_SO_KHOAN.matcher(f).matches())
-            return Optional.of(ExpenseReportMessages.HOI_DAP_CHI_TRA_CUU);
-        return Optional.empty();
+        if(MoneyIntent.money(turn.f) || ExpenseReportPatterns.TRA_NO_SO_KHOAN.matcher(turn.f).matches())
+            return Decision.of(Optional.of(ExpenseReportMessages.HOI_DAP_CHI_TRA_CUU));
+        return Decision.of(Optional.empty());
     }
 
     @Override

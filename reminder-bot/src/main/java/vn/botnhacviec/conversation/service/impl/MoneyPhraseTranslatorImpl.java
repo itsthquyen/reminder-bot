@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
@@ -36,6 +37,7 @@ import vn.botnhacviec.language.utils.MoneyWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.user.domain.AppUser;
 
+import java.util.regex.Matcher;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -101,99 +103,159 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
 
     @Override
     public PhraseStep moneyEdits(AppUser user, long account, String s, String f, LocalDate today, boolean question) {
+        return Decision.firstOf(new MoneyEdit(user, account, s, f, today, question), null,
+                this::canEdit, this::byName, this::rightAmount, this::moveTogether, this::newAmount, this::changeDetails);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class MoneyEdit {
+        private final AppUser user;
+        private final long account;
+        private final String s;
+        private final String f;
+        private final LocalDate today;
+        private final boolean question;
+        private long uid;
+        private RecentItem recent;
+        private String spoken;
+        private String g;
+        private List<EntryView> latest;
+        private EntryView current;
+        private Matcher named;
+        private String id;
+        private boolean live;
+
+        private MoneyEdit(AppUser user, long account, String s, String f, LocalDate today, boolean question) {
+            this.user = user;
+            this.account = account;
+            this.s = s;
+            this.f = f;
+            this.today = today;
+            this.question = question;
+        }
+    }
+
+    /** Đang chờ xác nhận hoặc là chuyện nợ thì nhường. */
+    private Decision<PhraseStep> canEdit(MoneyEdit turn) {
         // “Khoản nợ sửa lại 250k” là chuyện nợ, không phải khoản chi vừa ghi
-        if (DebtFollowUpResolverPatterns.THE_DEBT.matcher(s).lookingAt()) return null;
-        long uid = user.getId();
-        if (financeFocusService.awaiting(uid, account) && MoneyPhraseTranslatorPatterns.BI_TRUNG_ROI_GHI.matcher(f).matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.HUY);
+        if (DebtFollowUpResolverPatterns.THE_DEBT.matcher(turn.s).lookingAt()) return Decision.of(null);
+        turn.uid = turn.user.getId();
+        if (financeFocusService.awaiting(turn.uid, turn.account) && MoneyPhraseTranslatorPatterns.BI_TRUNG_ROI_GHI.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.HUY));
         // Đang chờ xác nhận thì mọi câu hủy, đồng ý, bổ sung thuộc về thao tác đó.
-        if (question || MoneyPhraseTranslatorPatterns.NHAC_BAO_NHIEU_NGAN.matcher(f).matches() || financeFocusService.awaiting(uid, account)) return null;
-        var recent = conversationMemoryService.recent(account);
-        String spoken = MoneyWords.expand(s), g = ChatLanguage.fold(spoken);
-        if (RecentKind.DEBT.equals(recent.last())) {
-            var fix = MoneyPhraseTranslatorPatterns.UA_NHAM_GHI_QUEN.matcher(g);
-            var last = financeFocusService.lastBalance(uid, account);
-            if (fix.matches() && last.isPresent() && !financeFocusService.lastDebtWasPayment(uid, account)) return PhraseStep.as((last.get().receivable() ? MoneyPhraseTranslatorCommands.NO_TOI.formatted(last.get().name()) : MoneyPhraseTranslatorCommands.TOI_NO.formatted(last.get().name())) + EverydayText.compact(spoken.substring(fix.start(1), fix.end(1))));
+        if (turn.question || MoneyPhraseTranslatorPatterns.NHAC_BAO_NHIEU_NGAN.matcher(turn.f).matches() || financeFocusService.awaiting(turn.uid, turn.account)) return Decision.of(null);
+        turn.recent = conversationMemoryService.recent(turn.account);
+        turn.spoken = MoneyWords.expand(turn.s);
+        turn.g = ChatLanguage.fold(turn.spoken);
+        if (RecentKind.DEBT.equals(turn.recent.last())) {
+            var fix = MoneyPhraseTranslatorPatterns.UA_NHAM_GHI_QUEN.matcher(turn.g);
+            var last = financeFocusService.lastBalance(turn.uid, turn.account);
+            if (fix.matches() && last.isPresent() && !financeFocusService.lastDebtWasPayment(turn.uid, turn.account)) return Decision.of(PhraseStep.as((last.get().receivable() ? MoneyPhraseTranslatorCommands.NO_TOI.formatted(last.get().name()) : MoneyPhraseTranslatorCommands.TOI_NO.formatted(last.get().name())) + EverydayText.compact(turn.spoken.substring(fix.start(1), fix.end(1)))));
         }
-        var latest = expenseEntryService.latest(uid, ConversationLimits.RECENT_ENTRIES);
-        if (latest.isEmpty()) return null;
-        var current = RecentKind.EXPENSE.equals(recent.last()) ? latest.stream().filter(e -> e.id() == Objects.requireNonNullElse(recent.entry(), 0L)).findFirst().orElse(null) : null;
+        return Decision.next();
+    }
+
+    /** Nêu tên khoản: "sửa khoản ăn trưa thành 70k", "xóa khoản ăn trưa". */
+    private Decision<PhraseStep> byName(MoneyEdit turn) {
+        turn.latest = expenseEntryService.latest(turn.uid, ConversationLimits.RECENT_ENTRIES);
+        if (turn.latest.isEmpty()) return Decision.of(null);
+        turn.current = RecentKind.EXPENSE.equals(turn.recent.last()) ? turn.latest.stream().filter(e -> e.id() == Objects.requireNonNullElse(turn.recent.entry(), 0L)).findFirst().orElse(null) : null;
         // Nêu tên khoản: "sửa khoản ăn trưa thành 70k", "xăng là 90k", "xóa khoản ăn trưa"
-        var named = MoneyPhraseTranslatorPatterns.SUA_DOI_LAI_KHOAN.matcher(g);
-        if (named.matches()) {
-            int a = named.group(1) != null ? 1 : 3;
-            var hit = EverydayText.byLabel(latest, named.group(a));
-            if (hit != null) return PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN.formatted(hit.id(), EverydayText.compact(spoken.substring(named.start(a + 1), named.end(a + 1)))));
+        turn.named = MoneyPhraseTranslatorPatterns.SUA_DOI_LAI_KHOAN.matcher(turn.g);
+        if (turn.named.matches()) {
+            int a = turn.named.group(1) != null ? 1 : 3;
+            var hit = EverydayText.byLabel(turn.latest, turn.named.group(a));
+            if (hit != null) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN.formatted(hit.id(), EverydayText.compact(turn.spoken.substring(turn.named.start(a + 1), turn.named.end(a + 1))))));
         }
-        named = MoneyPhraseTranslatorPatterns.XOA_BO_HUY_GIUP.matcher(f);
-        if (named.matches() && !MoneyPhraseTranslatorPatterns.NAY_DO_KIA_VUA.matcher(named.group(1)).matches()) {
-            var hit = EverydayText.byLabel(latest, named.group(1));
+        turn.named = MoneyPhraseTranslatorPatterns.XOA_BO_HUY_GIUP.matcher(turn.f);
+        if (turn.named.matches() && !MoneyPhraseTranslatorPatterns.NAY_DO_KIA_VUA.matcher(turn.named.group(1)).matches()) {
+            var hit = EverydayText.byLabel(turn.latest, turn.named.group(1));
             if (hit != null) {
-                focus.put(account, FocusSlot.RECENT_ITEM, new RecentItem(recent.reminder(), hit.id(), recent.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), time.now().getEpochSecond() + TalkTimeouts.RECENT_ITEM_SECONDS);
-                return PhraseStep.as(MoneyPhraseTranslatorCommands.XOA_KHOAN.formatted(hit.id()));
+                focus.put(turn.account, FocusSlot.RECENT_ITEM, new RecentItem(turn.recent.reminder(), hit.id(), turn.recent.note(), RecentKind.EXPENSE, time.now().getEpochSecond()), time.now().getEpochSecond() + TalkTimeouts.RECENT_ITEM_SECONDS);
+                return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.XOA_KHOAN.formatted(hit.id())));
             }
         }
+        return Decision.next();
+    }
+
+    /** "thịt 85 mới đúng": nêu tên khoản và số tiền đúng. */
+    private Decision<PhraseStep> rightAmount(MoneyEdit turn) {
         // "thịt 85 mới đúng": nêu tên khoản và số tiền đúng
-        named = MoneyPhraseTranslatorPatterns.UA_OI_UH_THOI.matcher(g);
-        if (named.matches()) {
-            var hit = EverydayText.byLabel(latest, named.group(1));
-            String value = EverydayText.compact(spoken.substring(named.start(2), named.end(2)));
+        turn.named = MoneyPhraseTranslatorPatterns.UA_OI_UH_THOI.matcher(turn.g);
+        if (turn.named.matches()) {
+            var hit = EverydayText.byLabel(turn.latest, turn.named.group(1));
+            String value = EverydayText.compact(turn.spoken.substring(turn.named.start(2), turn.named.end(2)));
             if (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN.matcher(value).matches() && hit != null) value = hit.amount() % 1000 == 0 && hit.amount() < 1_000_000 ? value + "k" : null;
-            if (hit != null && value != null && (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN_2.matcher(value).matches() || value.length() > 3)) return PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN.formatted(hit.id(), value));
+            if (hit != null && value != null && (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN_2.matcher(value).matches() || value.length() > 3)) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN.formatted(hit.id(), value)));
         }
-        var batch = focus.get(account, FocusSlot.RECORDED_BATCH, RecordedBatch.class);
-        var together = batch == null ? List.<EntryView>of() : latest.stream().filter(e -> batch.ids().contains(e.id())).sorted(Comparator.comparingLong(EntryView::id)).toList();
-        var all = MoneyPhraseTranslatorPatterns.CHUYEN_DOI_CA_TAT.matcher(f);
+        return Decision.next();
+    }
+
+    /** Nhiều khoản vừa ghi cùng lúc: chuyển ngày cả nhóm hoặc một khoản. */
+    private Decision<PhraseStep> moveTogether(MoneyEdit turn) {
+        var batch = focus.get(turn.account, FocusSlot.RECORDED_BATCH, RecordedBatch.class);
+        var together = batch == null ? List.<EntryView>of() : turn.latest.stream().filter(e -> batch.ids().contains(e.id())).sorted(Comparator.comparingLong(EntryView::id)).toList();
+        var all = MoneyPhraseTranslatorPatterns.CHUYEN_DOI_CA_TAT.matcher(turn.f);
         if (all.matches() && together.size() > 1) {
-            var day = EverydayText.pastDay(all.group(1), today);
-            if (day == null) return PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE);
-            together.forEach(e -> expenseEntryService.moveEntry(uid, e.id(), day));
-            return PhraseStep.say(MoneyPhraseTranslatorMessages.DA_CHUYEN_KHOAN_SANG_NGAY.formatted(together.size(), EverydayText.DAY.format(day), EverydayText.labels(together)));
+            var day = EverydayText.pastDay(all.group(1), turn.today);
+            if (day == null) return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE));
+            together.forEach(e -> expenseEntryService.moveEntry(turn.uid, e.id(), day));
+            return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.DA_CHUYEN_KHOAN_SANG_NGAY.formatted(together.size(), EverydayText.DAY.format(day), EverydayText.labels(together))));
         }
-        var one = MoneyPhraseTranslatorPatterns.KHOAN_TIEN_CAI_LA.matcher(f);
-        if (one.matches() && EverydayText.byLabel(latest, one.group(1)) != null) {
-            var day = EverydayText.pastDay(one.group(2), today);
-            return PhraseStep.say(day == null ? MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE : expenseEntryService.moveEntry(uid, EverydayText.byLabel(latest, one.group(1)).id(), day));
+        var one = MoneyPhraseTranslatorPatterns.KHOAN_TIEN_CAI_LA.matcher(turn.f);
+        if (one.matches() && EverydayText.byLabel(turn.latest, one.group(1)) != null) {
+            var day = EverydayText.pastDay(one.group(2), turn.today);
+            return Decision.of(PhraseStep.say(day == null ? MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE : expenseEntryService.moveEntry(turn.uid, EverydayText.byLabel(turn.latest, one.group(1)).id(), day)));
         }
-        if (together.size() > 1 && RecentKind.EXPENSE.equals(recent.last()) && (current == null || batch.ids().contains(current.id())) && MoneyPhraseTranslatorPatterns.MOVED.matcher(f).matches()) {
-            String day = MoneyPhraseTranslatorPatterns.HOM_BUA_QUA_KIA.matcher(s.substring(MoneyPhraseTranslatorPatterns.MOVED.matcher(f).replaceFirst("").length())).replaceFirst("$1");
-            return PhraseStep.say(MoneyPhraseTranslatorMessages.BAN_VUA_LUU_KHOAN_CUNG.formatted(together.size(), EverydayText.labels(together), together.size(), day, together.getFirst().label(), day));
+        if (together.size() > 1 && RecentKind.EXPENSE.equals(turn.recent.last()) && (turn.current == null || batch.ids().contains(turn.current.id())) && MoneyPhraseTranslatorPatterns.MOVED.matcher(turn.f).matches()) {
+            String day = MoneyPhraseTranslatorPatterns.HOM_BUA_QUA_KIA.matcher(turn.s.substring(MoneyPhraseTranslatorPatterns.MOVED.matcher(turn.f).replaceFirst("").length())).replaceFirst("$1");
+            return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.BAN_VUA_LUU_KHOAN_CUNG.formatted(together.size(), EverydayText.labels(together), together.size(), day, together.getFirst().label(), day)));
         }
-        if (current == null) return null;
-        String id = "#" + current.id();
+        return Decision.next();
+    }
+
+    /** Số tiền mới hoặc cộng thêm vào khoản vừa ghi. */
+    private Decision<PhraseStep> newAmount(MoneyEdit turn) {
+        if (turn.current == null) return Decision.of(null);
+        turn.id = "#" + turn.current.id();
         // Vẫn đang nói về khoản này thì dùng luồng sửa sẵn có, luôn cho xem trước. Đã đổi chủ đề thì gọi đúng mã.
-        boolean live = financeFocusService.entryFocus(uid, account) == current.id();
-        if (live && MoneyPhraseTranslatorPatterns.SUA_DOI_LAI_THANH.matcher(f).matches()) return null;
+        turn.live = financeFocusService.entryFocus(turn.uid, turn.account) == turn.current.id();
+        if (turn.live && MoneyPhraseTranslatorPatterns.SUA_DOI_LAI_THANH.matcher(turn.f).matches()) return Decision.of(null);
         // Số tiền mới
-        var fix = MoneyPhraseTranslatorPatterns.UA_OI_UH_THOI_2.matcher(g);
-        if (fix.matches() && !MoneyPhraseTranslatorPatterns.TR_TRIEU_NGHIN_NGAN.matcher(g).matches()) {
-            String value = EverydayText.compact(spoken.substring(fix.start(1), fix.end(1)));
-            if (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN.matcher(value).matches()) value = current.amount() % 1000 == 0 && current.amount() < 1_000_000 ? value + "k" : null;
-            if (value != null) return PhraseStep.as(live ? MoneyPhraseTranslatorCommands.SUA_THANH.formatted(value) : MoneyPhraseTranslatorCommands.SUA_KHOAN_2.formatted(id, value));
+        var fix = MoneyPhraseTranslatorPatterns.UA_OI_UH_THOI_2.matcher(turn.g);
+        if (fix.matches() && !MoneyPhraseTranslatorPatterns.TR_TRIEU_NGHIN_NGAN.matcher(turn.g).matches()) {
+            String value = EverydayText.compact(turn.spoken.substring(fix.start(1), fix.end(1)));
+            if (MoneyPhraseTranslatorPatterns.MONEY_EDITS_PATTERN.matcher(value).matches()) value = turn.current.amount() % 1000 == 0 && turn.current.amount() < 1_000_000 ? value + "k" : null;
+            if (value != null) return Decision.of(PhraseStep.as(turn.live ? MoneyPhraseTranslatorCommands.SUA_THANH.formatted(value) : MoneyPhraseTranslatorCommands.SUA_KHOAN_2.formatted(turn.id, value)));
         }
         // Cộng thêm vào khoản
-        var add = MoneyPhraseTranslatorPatterns.THEM_CONG_VAO_CHO.matcher(g);
-        if (add.matches()) return PhraseStep.as((live ? MoneyPhraseTranslatorCommands.SUA_THANH_2 : MoneyPhraseTranslatorCommands.SUA_KHOAN_3.formatted(id)) + (current.amount() + spending.value(EverydayText.compact(spoken.substring(add.start(1), add.end(1))))) + "đ");
+        var add = MoneyPhraseTranslatorPatterns.THEM_CONG_VAO_CHO.matcher(turn.g);
+        if (add.matches()) return Decision.of(PhraseStep.as((turn.live ? MoneyPhraseTranslatorCommands.SUA_THANH_2 : MoneyPhraseTranslatorCommands.SUA_KHOAN_3.formatted(turn.id)) + (turn.current.amount() + spending.value(EverydayText.compact(turn.spoken.substring(add.start(1), add.end(1))))) + "đ"));
+        return Decision.next();
+    }
+
+    /** Ngày, chiều thu chi, danh mục, tên của khoản vừa ghi. */
+    private Decision<PhraseStep> changeDetails(MoneyEdit turn) {
         // Ngày khác
-        var move = MoneyPhraseTranslatorPatterns.MOVED.matcher(f);
+        var move = MoneyPhraseTranslatorPatterns.MOVED.matcher(turn.f);
         if (move.matches()) {
-            LocalDate day = EverydayText.pastDay(move.group(1), today);
-            if (day == null) return PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE);
-            if (live) return PhraseStep.as(MoneyPhraseTranslatorCommands.KHOAN_NAY_LA.formatted((move.group(1).equals(ConversationWords.HOM_QUA) || move.group(1).equals(ConversationWords.BUA_QUA) ? MoneyPhraseTranslatorMessages.HOM_QUA : EverydayText.DAY.format(day))));
-            return PhraseStep.say(expenseEntryService.moveEntry(uid, current.id(), day));
+            LocalDate day = EverydayText.pastDay(move.group(1), turn.today);
+            if (day == null) return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_CHI_KHONG_HOP_LE));
+            if (turn.live) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.KHOAN_NAY_LA.formatted((move.group(1).equals(ConversationWords.HOM_QUA) || move.group(1).equals(ConversationWords.BUA_QUA) ? MoneyPhraseTranslatorMessages.HOM_QUA : EverydayText.DAY.format(day)))));
+            return Decision.of(PhraseStep.say(expenseEntryService.moveEntry(turn.uid, turn.current.id(), day)));
         }
-        if (MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO.matcher(f).matches()) return PhraseStep.say(expenseEntryService.flipEntry(uid, current.id(), true));
-        if (MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO_2.matcher(f).matches()) return PhraseStep.say(expenseEntryService.flipEntry(uid, current.id(), false));
-        var tag = MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO_3.matcher(f);
+        if (MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO.matcher(turn.f).matches()) return Decision.of(PhraseStep.say(expenseEntryService.flipEntry(turn.uid, turn.current.id(), true)));
+        if (MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO_2.matcher(turn.f).matches()) return Decision.of(PhraseStep.say(expenseEntryService.flipEntry(turn.uid, turn.current.id(), false)));
+        var tag = MoneyPhraseTranslatorPatterns.CAI_KHOAN_NAY_DO_3.matcher(turn.f);
         if (tag.matches()) {
             String category = spending.exactCategory(tag.group(1));
-            if (category != null && live) return PhraseStep.as(MoneyPhraseTranslatorCommands.KHOAN_NAY_LA.formatted(category));
-            if (category != null) return PhraseStep.say(expenseEntryService.tagEntry(uid, current.id(), category));
+            if (category != null && turn.live) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.KHOAN_NAY_LA.formatted(category)));
+            if (category != null) return Decision.of(PhraseStep.say(expenseEntryService.tagEntry(turn.uid, turn.current.id(), category)));
         }
-        var rename = MoneyPhraseTranslatorPatterns.DOI_SUA_TEN_NOI.matcher(f);
-        if (rename.matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN_THANH.formatted(id, s.substring(rename.start(1))));
-        if (MoneyPhraseTranslatorPatterns.UA_GHI_NHAM_ROI.matcher(f).matches())
-            return PhraseStep.as(MoneyPhraseTranslatorCommands.XOA_KHOAN_2.formatted(id));
-        return null;
+        var rename = MoneyPhraseTranslatorPatterns.DOI_SUA_TEN_NOI.matcher(turn.f);
+        if (rename.matches()) return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.SUA_KHOAN_THANH.formatted(turn.id, turn.s.substring(rename.start(1)))));
+        if (MoneyPhraseTranslatorPatterns.UA_GHI_NHAM_ROI.matcher(turn.f).matches())
+            return Decision.of(PhraseStep.as(MoneyPhraseTranslatorCommands.XOA_KHOAN_2.formatted(turn.id)));
+        return Decision.of(null);
     }
 
     // ------------------------------------------------------------------ giá vừa nghe
@@ -235,82 +297,139 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
 
     @Override
     public PhraseStep money(long uid, long account, String s, String f, String low, boolean question, LocalDate today) {
-        if (MoneyPhraseTranslatorPatterns.NHAC_BAO_THUC_GHI.matcher(f).matches() || question) return null;
-        var weekday = MoneyPhraseTranslatorPatterns.PAST_WEEKDAY.matcher(s);
+        return Decision.firstOf(new MoneyPhrase(uid, account, s, f, low, question, today), null,
+                this::pastWeekday, this::onDay, this::withoutMoney, this::unclearMoney, this::otherMonth, this::translateMoney);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class MoneyPhrase {
+        private final long uid;
+        private final long account;
+        private String s;
+        private String f;
+        private String low;
+        private final boolean question;
+        private final LocalDate today;
+        private String original;
+        private String spoken;
+        private String g;
+
+        private MoneyPhrase(long uid, long account, String s, String f, String low, boolean question, LocalDate today) {
+            this.uid = uid;
+            this.account = account;
+            this.s = s;
+            this.f = f;
+            this.low = low;
+            this.question = question;
+            this.today = today;
+        }
+    }
+
+    /** "thứ 6 tuần trước ăn 50k": đổi ra ngày cụ thể. */
+    private Decision<PhraseStep> pastWeekday(MoneyPhrase turn) {
+        if (MoneyPhraseTranslatorPatterns.NHAC_BAO_THUC_GHI.matcher(turn.f).matches() || turn.question) return Decision.of(null);
+        var weekday = MoneyPhraseTranslatorPatterns.PAST_WEEKDAY.matcher(turn.s);
         if (weekday.find()) {
             int d = weekday.group(3) != null ? 7 : weekday.group(2) != null ? Integer.parseInt(weekday.group(2)) - 1 : weekday.group(1).matches("\\d") ? Integer.parseInt(weekday.group(1)) - 1
                     : List.of("hai", "ba", MoneyPhraseTranslatorMessages.TU, MoneyPhraseTranslatorMessages.NAM, MoneyPhraseTranslatorMessages.SAU, MoneyPhraseTranslatorMessages.BAY).indexOf(TextNormalizer.lower(weekday.group(1))) + 1;
-            var day = today.with(TemporalAdjusters.previous(DayOfWeek.of(d)));
-            if (MoneyPhraseTranslatorPatterns.TUAN_TRUOC_ROI.matcher(TextNormalizer.lower(weekday.group())).matches()) day = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks(1).plusDays(d - 1);
-            s = (s.substring(0, weekday.start()) + day.format(DateTimeFormatter.ofPattern("d/M/yyyy")) + s.substring(weekday.end())).strip();
-            f = ChatLanguage.fold(s);
-            low = TextNormalizer.lower(s);
+            var day = turn.today.with(TemporalAdjusters.previous(DayOfWeek.of(d)));
+            if (MoneyPhraseTranslatorPatterns.TUAN_TRUOC_ROI.matcher(TextNormalizer.lower(weekday.group())).matches()) day = turn.today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).minusWeeks(1).plusDays(d - 1);
+            turn.s = (turn.s.substring(0, weekday.start()) + day.format(DateTimeFormatter.ofPattern("d/M/yyyy")) + turn.s.substring(weekday.end())).strip();
+            turn.f = ChatLanguage.fold(turn.s);
+            turn.low = TextNormalizer.lower(turn.s);
         }
-        String original = s;
+        return Decision.next();
+    }
+
+    /** "ngày 20 đóng tiền": bỏ dấu thì "đóng" trùng "đồng"; ngày chi mơ hồ thì hỏi lại. */
+    private Decision<PhraseStep> onDay(MoneyPhrase turn) {
+        turn.original = turn.s;
         // "ngày 20 đóng tiền": bỏ dấu thì "đóng" trùng "đồng", từng bị ghi thành 20 đồng
-        s = MoneyPhraseTranslatorPatterns.DONG.matcher(s).replaceAll(MoneyPhraseTranslatorMessages.NOP);
-        String spoken = MoneyWords.expand(s), g = ChatLanguage.fold(spoken);
-        var onDay = MoneyPhraseTranslatorPatterns.NGAY_HOM_THANG_NGHIN.matcher(spoken);
-        if (MoneyMention.has(g) && onDay.find() && !MoneyPhraseTranslatorPatterns.MOI_THANG_HANG_NGAY.matcher(g).matches()) {
+        turn.s = MoneyPhraseTranslatorPatterns.DONG.matcher(turn.s).replaceAll(MoneyPhraseTranslatorMessages.NOP);
+        turn.spoken = MoneyWords.expand(turn.s);
+        turn.g = ChatLanguage.fold(turn.spoken);
+        var onDay = MoneyPhraseTranslatorPatterns.NGAY_HOM_THANG_NGHIN.matcher(turn.spoken);
+        if (MoneyMention.has(turn.g) && onDay.find() && !MoneyPhraseTranslatorPatterns.MOI_THANG_HANG_NGAY.matcher(turn.g).matches()) {
             int d = Integer.parseInt(onDay.group(1));
-            if (d >= 1 && d <= today.getDayOfMonth()) {
-                spoken = spoken.substring(0, onDay.start()) + d + "/" + today.getMonthValue() + spoken.substring(onDay.end());
-                g = ChatLanguage.fold(spoken);
+            if (d >= 1 && d <= turn.today.getDayOfMonth()) {
+                turn.spoken = turn.spoken.substring(0, onDay.start()) + d + "/" + turn.today.getMonthValue() + turn.spoken.substring(onDay.end());
+                turn.g = ChatLanguage.fold(turn.spoken);
             } else if (d <= 31)
-                return PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_THANG_NAY_CHUA_TOI.formatted(d, d, today.minusMonths(1).getMonthValue(), d));
+                return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.NGAY_THANG_NAY_CHUA_TOI.formatted(d, d, turn.today.minusMonths(1).getMonthValue(), d)));
         }
         // Ngày chi mơ hồ: ghi vào hôm nay là sai, nên hỏi lại
-        if (MoneyMention.has(g) && MoneyPhraseTranslatorPatterns.CUOI_TUAN_TRUOC_ROI.matcher(low).matches()
-                && !MoneyPhraseTranslatorPatterns.NO_VAY_MUON_LUONG.matcher(g).matches())
+        if (MoneyMention.has(turn.g) && MoneyPhraseTranslatorPatterns.CUOI_TUAN_TRUOC_ROI.matcher(turn.low).matches()
+                && !MoneyPhraseTranslatorPatterns.NO_VAY_MUON_LUONG.matcher(turn.g).matches())
 {
-            var vague = MoneyPhraseTranslatorPatterns.CUOI_TUAN_TRUOC_ROI_2.matcher(s);
-            String template = vague.find() ? "{} " + (s.substring(0, vague.start()) + " " + s.substring(vague.end())).replaceAll("\\s+", " ").strip() : "{} " + s;
-            var saturday = today.with(TemporalAdjusters.previous(DayOfWeek.MONDAY)).minusDays(2);
-            if (today.getDayOfWeek() == DayOfWeek.MONDAY) saturday = today.minusDays(2);
-            boolean weekend = low.contains(MoneyPhraseTranslatorMessages.CUOI_TUAN);
-            LocalDate a = weekend ? saturday : today.minusDays(1), b = weekend ? saturday.plusDays(1) : today.minusDays(2);
+            var vague = MoneyPhraseTranslatorPatterns.CUOI_TUAN_TRUOC_ROI_2.matcher(turn.s);
+            String template = vague.find() ? "{} " + (turn.s.substring(0, vague.start()) + " " + turn.s.substring(vague.end())).replaceAll("\\s+", " ").strip() : "{} " + turn.s;
+            var saturday = turn.today.with(TemporalAdjusters.previous(DayOfWeek.MONDAY)).minusDays(2);
+            if (turn.today.getDayOfWeek() == DayOfWeek.MONDAY) saturday = turn.today.minusDays(2);
+            boolean weekend = turn.low.contains(MoneyPhraseTranslatorMessages.CUOI_TUAN);
+            LocalDate a = weekend ? saturday : turn.today.minusDays(1);
+            LocalDate b = weekend ? saturday.plusDays(1) : turn.today.minusDays(2);
             var short_ = DateTimeFormatter.ofPattern("d/M");
-            return new PhraseStep(null, choicePromptService.ask(account, MoneyPhraseTranslatorMessages.KHOAN_NAY_LA_NGAY_NAO, template,
+            return Decision.of(new PhraseStep(null, choicePromptService.ask(turn.account, MoneyPhraseTranslatorMessages.KHOAN_NAY_LA_NGAY_NAO, template,
                     new ChoiceOption(VnFormat.dayName(a.getDayOfWeek()) + " " + a.format(short_), template.replace("{}", a.format(short_))),
-                    new ChoiceOption(VnFormat.dayName(b.getDayOfWeek()) + " " + b.format(short_), template.replace("{}", b.format(short_)))));
+                    new ChoiceOption(VnFormat.dayName(b.getDayOfWeek()) + " " + b.format(short_), template.replace("{}", b.format(short_))))));
         }
-        boolean has = MoneyMention.has(g);
-        var slang = MoneyPhraseTranslatorPatterns.CANH_THOI_ROI.matcher(low);
+        return Decision.next();
+    }
+
+    /** Câu không có số tiền rõ ràng. */
+    private Decision<PhraseStep> withoutMoney(MoneyPhrase turn) {
+        boolean has = MoneyMention.has(turn.g);
+        var slang = MoneyPhraseTranslatorPatterns.CANH_THOI_ROI.matcher(turn.low);
         if (!has && slang.matches())
-            return PhraseStep.say(MoneyPhraseTranslatorMessages.LA_BAO_NHIEU_TIEN_TU.formatted(slang.group(1), s.substring(0, slang.start(1)).strip()));
-        if (!has && MoneyPhraseTranslatorPatterns.CA_PHE_CAFE_CF.matcher(f).matches()) return PhraseStep.as("mua " + s);
-        if (!has) return spoken.equals(original) ? debtPhraseTranslator.debtWithoutAmount(uid, account, s, f) : PhraseStep.as(spoken);
-        spoken = MoneyPhraseTranslatorPatterns.TR_TRIEU_NGHIN_THANG.matcher(spoken).replaceFirst("$1");
-        g = ChatLanguage.fold(spoken);
+            return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.LA_BAO_NHIEU_TIEN_TU.formatted(slang.group(1), turn.s.substring(0, slang.start(1)).strip())));
+        if (!has && MoneyPhraseTranslatorPatterns.CA_PHE_CAFE_CF.matcher(turn.f).matches()) return Decision.of(PhraseStep.as("mua " + turn.s));
+        if (!has) return Decision.of(turn.spoken.equals(turn.original) ? debtPhraseTranslator.debtWithoutAmount(turn.uid, turn.account, turn.s, turn.f) : PhraseStep.as(turn.spoken));
+        return Decision.next();
+    }
+
+    /** Số không phải tiền, tiền của người khác, "nó" không rõ là ai. */
+    private Decision<PhraseStep> unclearMoney(MoneyPhrase turn) {
+        turn.spoken = MoneyPhraseTranslatorPatterns.TR_TRIEU_NGHIN_THANG.matcher(turn.spoken).replaceFirst("$1");
+        turn.g = ChatLanguage.fold(turn.spoken);
         // "nó mua xe 200k": bỏ dấu thì "nó" trùng "nợ", từng bị ghi thành khoản nợ
-        if (MoneyPhraseTranslatorPatterns.NO_HAN_ONG_BA.matcher(low).matches()) return PhraseStep.say(MoneyPhraseTranslatorMessages.MINH_CHUA_RO_LA_AI.formatted(low.split(" ")[0]));
+        if (MoneyPhraseTranslatorPatterns.NO_HAN_ONG_BA.matcher(turn.low).matches()) return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.MINH_CHUA_RO_LA_AI.formatted(turn.low.split(" ")[0])));
         // Không ai chi 20 đồng: thường là 20 nghìn nói tắt, hoặc con số không phải tiền
-        var coins = MoneyPhraseTranslatorPatterns.DONG_2.matcher(g);
+        var coins = MoneyPhraseTranslatorPatterns.DONG_2.matcher(turn.g);
         if (coins.find() && Integer.parseInt(coins.group(1)) < 500)
-            return PhraseStep.say(MoneyPhraseTranslatorMessages.BAN_MUON_NOI_DONG_HAY.formatted(coins.group(1), coins.group(1), coins.group(1)));
-        if (EverydayTextPatterns.MEASURE.matcher(low).matches()) return PhraseStep.say(MoneyPhraseTranslatorMessages.CON_SO_NAY_CO_VE);
-        if (EverydayTextPatterns.DIALECT_QUESTION.matcher(low).matches()) return PhraseStep.say(MoneyPhraseTranslatorMessages.MINH_HIEU_DAY_LA_CAU);
-        if (EverydayTextPatterns.NOT_MINE.matcher(low).matches() || EverydayTextPatterns.NAMED_OTHER.matcher(s).matches()) {
-            heard(account, spoken, g);
-            return PhraseStep.say(MoneyPhraseTranslatorMessages.CAU_NAY_CO_VE_KHONG);
+            return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.BAN_MUON_NOI_DONG_HAY.formatted(coins.group(1), coins.group(1), coins.group(1))));
+        if (EverydayTextPatterns.MEASURE.matcher(turn.low).matches()) return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.CON_SO_NAY_CO_VE));
+        if (EverydayTextPatterns.DIALECT_QUESTION.matcher(turn.low).matches()) return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.MINH_HIEU_DAY_LA_CAU));
+        if (EverydayTextPatterns.NOT_MINE.matcher(turn.low).matches() || EverydayTextPatterns.NAMED_OTHER.matcher(turn.s).matches()) {
+            heard(turn.account, turn.spoken, turn.g);
+            return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.CAU_NAY_CO_VE_KHONG));
         }
+        return Decision.next();
+    }
+
+    /** Tháng khác, và "sửa điện thoại 300k" là đi sửa đồ. */
+    private Decision<PhraseStep> otherMonth(MoneyPhrase turn) {
         // "tháng 11 nộp thuế 500k": tháng khác tháng này thì chưa rõ ngày
-        var month = MoneyPhraseTranslatorPatterns.THANG.matcher(g);
-        if (month.matches() && Integer.parseInt(month.group(1)) != today.getMonthValue())
-            return PhraseStep.say(MoneyPhraseTranslatorMessages.KHOAN_NAY_LA_NGAY_NAO_2.formatted(month.group(1)));
+        var month = MoneyPhraseTranslatorPatterns.THANG.matcher(turn.g);
+        if (month.matches() && Integer.parseInt(month.group(1)) != turn.today.getMonthValue())
+            return Decision.of(PhraseStep.say(MoneyPhraseTranslatorMessages.KHOAN_NAY_LA_NGAY_NAO_2.formatted(month.group(1))));
         // "sửa điện thoại 300k" là đi sửa đồ, không phải sửa khoản đã ghi
-        var repair = MoneyPhraseTranslatorPatterns.SUA_THANH_KHOAN_LAI.matcher(g);
-        if (repair.matches() && low.startsWith(MoneyPhraseTranslatorMessages.SUA) && EverydayText.byLabel(expenseEntryService.latest(uid, ConversationLimits.OLDER_ENTRIES), repair.group(1)) == null) return PhraseStep.as("chi " + spoken);
-        PhraseStep step = debtPhraseTranslator.debts(uid, spoken, g);
-        if (step == null) step = debtPhraseTranslator.splits(spoken, g);
-        if (step == null) step = budgetsAndWallets(uid, account, spoken, g);
-        if (step == null) step = priced(spoken, g);
-        if (step == null) step = income(uid, spoken, g);
-        if (step == null) step = items(spoken, g);
-        if (step != null) return step;
+        var repair = MoneyPhraseTranslatorPatterns.SUA_THANH_KHOAN_LAI.matcher(turn.g);
+        if (repair.matches() && turn.low.startsWith(MoneyPhraseTranslatorMessages.SUA) && EverydayText.byLabel(expenseEntryService.latest(turn.uid, ConversationLimits.OLDER_ENTRIES), repair.group(1)) == null) return Decision.of(PhraseStep.as("chi " + turn.spoken));
+        return Decision.next();
+    }
+
+    /** Hỏi lần lượt từng bộ hiểu câu tiền. */
+    private Decision<PhraseStep> translateMoney(MoneyPhrase turn) {
+        PhraseStep step = debtPhraseTranslator.debts(turn.uid, turn.spoken, turn.g);
+        if (step == null) step = debtPhraseTranslator.splits(turn.spoken, turn.g);
+        if (step == null) step = budgetsAndWallets(turn.uid, turn.account, turn.spoken, turn.g);
+        if (step == null) step = priced(turn.spoken, turn.g);
+        if (step == null) step = income(turn.uid, turn.spoken, turn.g);
+        if (step == null) step = items(turn.spoken, turn.g);
+        if (step != null) return Decision.of(step);
         // Câu chi tiền mở đầu bằng từ của sổ cá nhân ("sinh nhật bạn hết 800k") phải vào sổ chi
-        if (MoneyPhraseTranslatorPatterns.SINH_NHAT_DU_AN.matcher(g).matches()) return PhraseStep.as("chi " + spoken);
-        return spoken.equals(original) ? null : PhraseStep.as(spoken);
+        if (MoneyPhraseTranslatorPatterns.SINH_NHAT_DU_AN.matcher(turn.g).matches()) return Decision.of(PhraseStep.as("chi " + turn.spoken));
+        return Decision.of(turn.spoken.equals(turn.original) ? null : PhraseStep.as(turn.spoken));
     }
 
     private PhraseStep budgetsAndWallets(long uid, long account, String s, String g) {
