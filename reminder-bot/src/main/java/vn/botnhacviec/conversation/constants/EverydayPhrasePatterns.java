@@ -113,6 +113,9 @@ public final class EverydayPhrasePatterns {
     public static final Pattern MAI_HOM_NAY_NHAC = Pattern.compile(".*\\b(?:mai|hom nay|nhac|\\d+h\\d*)\\b.*");
     public static final Pattern BE_CAO_NANG = Pattern.compile("(?U)^bé \\p{L}+ (?:cao|nặng) .+");
 
+    /** Khen, ừ hử cho qua: không nhờ gì. */
+    public static final Pattern SMALL_TALK = Pattern.compile("(?:ok|oke|oki|okie|okela|u|um|vang|da|duoc|on|ngon|tot|gioi|dinh|xin|chuan|tuyet|hay|tien|nhanh|dung|yen tam|biet)(?: (?:roi|lam|qua|vay|ghe|luon|that|do|y minh|la|nha|nhe|a|ban|bot|bn))*(?: (?:cam on|cam on ban|cam on bot))?");
+
     private EverydayPhrasePatterns() {
     }
 }

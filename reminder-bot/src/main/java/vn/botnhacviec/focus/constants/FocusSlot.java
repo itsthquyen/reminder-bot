@@ -30,7 +30,9 @@ public enum FocusSlot {
     /** Lời nhắc bot vừa gửi. */
     FIRED_REMINDER(-28),
     /** Tính năng mới đang nói dở, xem FeatureContextService. */
-    FEATURE(-30);
+    FEATURE(-30),
+    /** Khoản nợ đang nói tới. Phiên thu chi bị xóa mỗi lần bot đọc thử một câu khác, nên giữ riêng ở đây. */
+    DEBT_TALK(-31);
 
     private final long key;
 

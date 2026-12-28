@@ -1,0 +1,17 @@
+# Than thở, kể chuyện, cảm ơn, giả định: bot không được đổi gì
+++ none | vua-dat-lich
+[hy vọng|mong] [kịp|suôn sẻ|không trễ|trời không mưa] / [lo|hồi hộp|run] [ghê|quá|thật] / [lần trước|hôm bữa] [trễ|quên|đi muộn] [mất|bị la] [luôn|] / [đường|chỗ] đó [hay|toàn] [kẹt xe|đông] / [không|chẳng] [muốn|ham] đi [tí nào|lắm] / [bận|mệt] [bù đầu|quá trời] / [sếp|khách|cô] [này|đó] [khó tính|kỹ tính] lắm / [tuần|tháng] này [nhiều việc|bận] [ghê|kinh khủng] / [nếu|lỡ] [trễ|quên|không đi] thì [chết|toi|bị mắng] / [phải|giá mà|ước gì] [có|được] [người đi cùng|xe đưa|nghỉ ở nhà] / [hay là|không biết có nên] [rủ|gọi] [ai|bạn] đi cùng / việc này [mệt|khó|dễ] [lắm|thôi] / [để|rồi] [xem|coi] sao / chắc [cũng|sẽ] [lâu|nhanh] thôi / [nghĩ|nhắc] tới đã [mệt|ngán]
+++ none | vua-ghi-chi
+[ngon|dở|được|ổn|tệ] [phết|quá|ghê|lắm] / [quán|chỗ|tiệm] [đó|này] [đông|vắng|xa|phục vụ tốt] [lắm|ghê|quá] / [dạo này|giờ] [cái gì|đồ] cũng [tăng giá|đắt|lên giá] / [hồi trước|năm ngoái|lúc trước] [có|chỉ] {tien2} [thôi|à] / [bạn|đồng nghiệp] [mình|] [trả|mua] có {tien2} [thôi|à] / [nếu|phải chi|giá mà] [trả giá|đi chợ|mua online] thì [được|còn] {tien2} / [tưởng|cứ nghĩ] [có|chỉ] {tien2} [thôi|chứ] / [đáng|xứng] [đồng tiền|giá] / [no|đã|sướng] [quá|ghê] / [lương|tiền] [chưa về|sắp hết] mà [xài|tiêu] hoài / [tháng|tuần] này [xài|tiêu] [hơi|] [nhiều|lố] rồi / [mai|lần sau] [tự nấu|mang cơm|đi xe buýt] cho [rẻ|lành] / [tiết kiệm|nhịn] [thôi|lại] / [vợ|mẹ] [biết|thấy] [chắc la|mắng chết]
+++ none | no-vua-ghi
+[nó|{nguoi1}] [hứa|bảo|nói] [tuần sau|tháng sau|mai mốt] [trả|gửi] / [lần nào|lúc nào] cũng [hẹn|khất|vậy] / [ngại|khó] [đòi|nói] [quá|ghê] / [bạn bè|người nhà] mà, [kệ|biết sao giờ] / [nó|{nguoi1}] [đang|cũng] [khó khăn|kẹt tiền|thất nghiệp] / [tin|thương] nó [nên|mới] cho mượn / [chắc|sợ] [mất luôn|không đòi được] / [cho|coi như] [mất|cho luôn] [cũng|thì] [đành|được] / lần sau [không|đừng] cho [mượn|vay] nữa / [mong|hy vọng] nó [nhớ|trả sớm|trả đúng hẹn]
+++ none | minh-no
+[ráng|cố] [trả|gom] [sớm|dần] [thôi|] / [chưa|không] [có|đủ] tiền [trả|để trả] / [nó|{nguoi1}] [tốt|dễ thương|không đòi] [lắm|gì hết] / [lương|tiền] về [sẽ|mình] trả / [ngại|xấu hổ] [ghê|quá|với nó] / [thiếu|nợ] người ta [khó ngủ|áy náy] [ghê|lắm]
+++ none | hoi-chi-thang hoi-chi-hom-nay
+[ôi|trời|chết] [nhiều|ghê|dữ] [vậy|quá|thật] / [bảo sao|hèn gì] [hết tiền|cháy túi|nghèo] / [cũng|thế là] [ít|ổn|đỡ] [hơn mình nghĩ|rồi] / [phải|chắc] [cắt|giảm|bớt] [cà phê|trà sữa|ăn ngoài] [lại|thôi] / [vợ|chồng] [mà|] [thấy|biết] [chắc|là] [la|xỉu] / [giật|hết] [mình|hồn] / [tháng sau|từ mai] [tiết kiệm|nhịn|bớt lại]
+++ none | thoi-tiet thoi-tiet-noi
+[lạnh|nóng|mưa] [hoài|suốt|quá] [vậy|trời|] / [thích|ghét] [mưa|lạnh|nắng] [ghê|quá|] / [đi chơi|phơi đồ|đi biển] [được|ngon] rồi / [mặc|đem] [gì|áo gì] [ta|nhỉ|bây giờ] / [thời tiết|trời] [thất thường|đỏng đảnh] [quá|ghê]
+++ none | di-cho
+[chợ|siêu thị] [xa|đông|đóng cửa] [quá|rồi|lắm] / [nấu|ăn] [gì|món gì] [đây|bây giờ|ta] / [rau|thịt|cá] [đắt|lên giá] [ghê|quá] / [lười|ngại] [nấu|đi chợ] [quá|ghê]
+++ bot.hello | vua-dat-lich vua-ghi-chi doi-hai-lan
+[cảm ơn|cám ơn|thanks|tks|thank you] [nha|nhé|bot|bạn|nhiều|] / [ok|oke|oki|okie] [nha|nhé|bot|la|rồi|] / [tốt|giỏi|đỉnh|xịn|chuẩn|tuyệt] [lắm|quá|vậy|ghê|] / [yên tâm|an tâm] rồi / [được|ổn|ngon] rồi [đó|nha|] / [bot|bạn] [giỏi|tiện|nhanh] [quá|ghê|thật] / [ừ|ừm|vâng|dạ] [cảm ơn|được rồi|tốt] / [chuẩn|đúng] [luôn|rồi|ý mình] / biết rồi [nha|nhé|]

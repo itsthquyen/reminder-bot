@@ -1,0 +1,99 @@
+# Bộ 2: thêm cách nói cho các việc đã có, nhất là nói vòng, nói lý do, nói tiếng địa phương
+++ remind.move#gio | vua-dat-lich hoi-lich-mai
+[sếp|khách|cô giáo|bên kia] [bận|kẹt] [lúc đó|giờ đó], [dời|chuyển] [qua|sang] {gio2} / [sếp|khách|bên kia] [xin|muốn|đòi] [đổi|dời] [qua|sang|thành] {gio2} / [họp|hẹn] [lại|dời] [lúc|vào] {gio2} [nha|nhé|] / mình [bận|vướng] tới {gio2} [lận|mới rảnh] / {gio2} [mới|thì mới] [có mặt|tới được|rảnh] / chắc [phải|chừng|tầm] {gio2} [mới được|mới kịp] / [cho|để] tới {gio2} [luôn|đi] / [giờ|lúc] đó [sớm|trễ|kẹt|nắng] quá, {gio2} [đi|nhé] / [điều chỉnh|cập nhật|thay đổi] [giờ|lịch] [thành|sang] {gio2} / [giờ mới|giờ đúng] là {gio2} / nhắc [lúc|vào] {gio2} [thay vì giờ đó|mới phải|nhé] / {gio2} [nghe|có vẻ] [ổn|hợp lý] hơn / [bỏ giờ cũ|quên giờ cũ đi], [lấy|để] {gio2} / [lùi|dời|dịch] [cái hẹn|cuộc hẹn|buổi đó] [sang|qua|tới] {gio2} / đừng nhắc giờ đó, {gio2} [hãy|mới] nhắc / [kịp|xong việc] thì cũng {gio2} rồi, [để|dời] {gio2} / [ấn định|chốt lại] {gio2}
+++ remind.move#ngay | vua-dat-lich
+[sếp|khách|cô giáo|bên kia] [bận|kẹt] [hôm đó|bữa đó], [dời|chuyển] [qua|sang] {ngay2} / [hôm|bữa] đó [bận|kẹt|vướng] rồi, [để|dời] {ngay2} / [dời|hoãn|lùi|dịch] [cuộc hẹn|buổi đó|qua] [sang|tới] {ngay2} / vẫn giờ đó nhưng [{ngay2}|qua {ngay2}|dời {ngay2}] / {ngay2} mình mới [rảnh|có nhà|đi được] / [đổi|sửa] ngày [thành|sang|qua] {ngay2} / ngày [đúng|mới] là {ngay2} / [hẹn|để] lại {ngay2} [nha|nhé|đi] / không phải hôm đó, {ngay2} [cơ|mới đúng] / [giữ|vẫn] giờ, đổi ngày [thành|qua] {ngay2} / [chắc|có lẽ] [để|dời] {ngay2} [đi|nhé] / {ngay2} [tiện|hợp|ổn] hơn
+++ remind.move#ca | vua-dat-lich
+[dời|chuyển|hẹn|đổi] [lại|qua|sang] {gio2} {ngay2} [nhé|giúp|] / {ngay2} [tầm|lúc|cỡ] {gio2} [đi|nhé|mới rảnh] / [sếp|khách|bên kia] [hẹn lại|dời sang|chốt] {gio2} {ngay2} / [để|cho] {ngay2} {gio2} [đi|cho chắc] / [lịch|giờ] mới là {gio2} {ngay2} / [bận rồi|kẹt rồi], {ngay2} {gio2} [nhé|đi] / không phải, {gio2} {ngay2} [cơ|mới đúng] / [cập nhật|sửa] [thành|lại] {ngay2} [lúc|] {gio2}
+++ remind.cancel | vua-dat-lich hoi-lich-mai
+[khách|bên kia|sếp|họ] [hủy|bỏ|hoãn] rồi, [xóa giúp|bỏ lịch đi|khỏi nhắc] / [mình|] [không|hông|ko] [đi|làm|tham gia] nữa, [xóa đi|bỏ nhé|hủy giúp] / [lịch|cái|vụ] [đó|này|vừa đặt] [bỏ|hủy|dẹp] [giúp|luôn] [đi|nhé|] / [rút|gỡ|xóa] [cái lịch|lời nhắc|cái nhắc] [đó|này|vừa rồi] [đi|giúp|] / [nhờ|phiền] [hủy|xóa] [giúp|hộ] [lịch đó|cái đó|lời nhắc vừa rồi] / [thôi|đừng] nhắc [vụ đó|việc đó|cái đó] nữa / [xong|giải quyết] [trước|sớm] rồi, [xóa|hủy] lịch [đi|nhé] / đặt [nhầm|lộn] [rồi|], [xóa|hủy|bỏ] [đi|giúp] / lịch này [thừa|dư|trùng] rồi, [xóa|bỏ] [đi|] / [không cần|khỏi] [lịch|lời nhắc] [này|đó] [nữa|đâu] / cho [hủy|xóa] [lịch|cái] vừa đặt / dẹp vụ đó đi
+++ remind.before | vua-dat-lich
+[báo|kêu|gọi|nhắc|hú] [mình|] trước {truoc1} [nha|nhé|giúp|cho kịp|] / [cần|muốn] [biết|được nhắc] trước {truoc1} / [cho|] [chuông|báo] [trước|sớm] {truoc1} [nhé|] / [để|cho] mình [chuẩn bị|kịp đi], nhắc trước {truoc1} / [đặt|cài|để] [nhắc|báo] trước {truoc1} / tới trước {truoc1} thì [báo|nhắc|gọi] [mình|] / [nhớ|phải] nhắc trước [khoảng|cỡ|] {truoc1} / nhắc trước giờ đó {truoc1}
+++ remind.nag | vua-dat-lich
+nhắc [đi nhắc lại|hoài|liên tục|dai] [cho tới khi|đến khi|tới khi] mình [làm xong|bấm xong|trả lời] / [chưa|không] [làm|xong] thì [nhắc|kêu] [tiếp|hoài|nữa] [nhé|] / [cứ|phải] nhắc [mãi|hoài|liên tục] [cái này|] [nhé|giúp] / đừng nhắc một lần rồi thôi / mình lì lắm, nhắc nhiều vào / nhắc tới khi nào mình chịu làm thì thôi
+++ agenda.ask | vua-dat-lich
+[lịch|cái hẹn|cuộc hẹn] [đó|này] [là|] [mấy giờ|hôm nào|ngày mấy|khi nào] [vậy|ấy nhỉ|nhỉ|] / [vừa|mới] [đặt|hẹn] [mấy giờ|hôm nào|lúc nào] [ta|vậy|nhỉ] / [nhắc|kiểm tra] lại [giờ|ngày] [giúp|xem] / mình [quên|không nhớ] mất [giờ|ngày] rồi, [mấy giờ|hôm nào] [vậy|nhỉ] / [đúng|có phải] [giờ|ngày] nào [ấy nhỉ|vậy] / xem lại [cái|lịch] vừa đặt
+++ remind.done | bot-vua-nhac
+[mình|em|tui|] [đã|vừa|mới] [làm|xử lý|giải quyết] [xong|rồi] [rồi|nha|nhé|] / [xong|rồi] [xuôi|cả|hết] rồi / [oke|ok|ừ] [làm|xong] rồi [nha|nhé|] / [đã|] [hoàn thành|hoàn tất] [rồi|nhé|] / [đánh dấu|tick] [xong|hoàn thành] [giúp|đi|] / [khỏi|đừng] nhắc nữa, [xong|làm] rồi / [việc|cái] [này|đó] [xong|làm] rồi [nhé|] / [xong|làm] từ [sáng|trước|hồi nãy] rồi
+++ remind.snooze | bot-vua-nhac
+[chờ|đợi|cho] [mình|em|] [thêm|] {hoan1} [nữa|nhé|đã] / {hoan1} [nữa|sau] [kêu|gọi|báo|nhắc] [lại|mình|tiếp] [nhé|] / [đang|] [bận|lái xe|họp|ăn] [chút|tí|], {hoan1} nữa [nhắc|kêu] [lại|] / [tạm|] [hoãn|để] {hoan1} [đã|nhé|đi] / [từ từ|khoan], {hoan1} nữa / [ngủ|nằm] thêm {hoan1} [nữa|đã] / [lùi|trì hoãn] {hoan1} [nhé|] / tí nữa, [chừng|cỡ|tầm] {hoan1} [nữa|]
+++ expense.edit | vua-ghi-chi
+[tính|đếm|xem] lại [thì|] [là|có|hết] {tien2} [thôi|cơ|] / [hóa đơn|bill] [ghi|là|có] {tien2} [mà|cơ|thôi|] / [mình|em|tui] [gõ|bấm|nói|nhớ] [nhầm|lộn|sai], {tien2} [mới đúng|cơ|nha] / [sai|lộn|nhầm] [số|tiền|giá] rồi, [{tien2}|{tien2} cơ|phải là {tien2}] / [khoản|cái|số] [đó|này] [là|phải là|đúng ra là] {tien2} [nhé|thôi|] / [giá|số tiền] [đúng|chính xác|thật] là {tien2} / [chỉnh|cập nhật|điều chỉnh|thay] [lại|thành|số tiền thành] {tien2} [giúp|nhé|] / [có|đúng] {tien2} [thôi|à] [bạn ơi|bot ơi|] / {tien2} [chứ|đâu phải] [không phải|] {tien1} / trả có {tien2} thôi / [tổng|cả thảy] [là|có] {tien2} [cơ|thôi|mới đúng] / thiếu mất, {tien2} mới đủ / họ tính {tien2} [cơ|lận]
+++ expense.delete | vua-ghi-chi
+[khoản|cái] [đó|này|vừa ghi] [không|chưa] [mua|trả|xài], [xóa|bỏ] [đi|giúp] / [chưa|không có] [mua|trả|chi] [đâu|gì hết], [xóa|bỏ] [đi|nhé] / [người khác|vợ|chồng|bạn] [trả|mua] [rồi|chứ không phải mình], [xóa|bỏ] [đi|giúp] / [xóa|bỏ|gỡ|rút] [giúp|hộ|dùm] [khoản|cái] [đó|này|vừa ghi|vừa rồi] / [trùng|ghi hai lần|ghi dư] rồi, [xóa|bỏ] [bớt|đi|cái vừa rồi] / [đừng|khỏi|không] [tính|ghi|lưu] [khoản|cái] [đó|này|vừa rồi] [nữa|] / [trả hàng|hoàn tiền] rồi, xóa [khoản đó|đi] / [cho|] [hủy|xóa] [khoản|mục] [vừa ghi|mới nhập|này]
+++ expense.date | vua-ghi-chi
+[khoản|cái] [đó|này] [mua|trả|chi] [từ|hồi|] hôm qua [rồi|lận|cơ|] / [mua|trả|xài|ăn] [từ|hồi|] hôm qua [mà|lận|cơ|chứ] / [chuyển|dời|đổi|ghi] [ngày|khoản đó|] [sang|về|thành|lùi về] hôm qua [giúp|nhé|] / [ngày|đúng] là hôm qua [nhé|cơ|] / [không phải|đâu phải] hôm nay, [hôm qua|của hôm qua] [cơ|] / quên ghi từ hôm qua / tối qua [mua|ăn] chứ không phải nay
+++ expense.category | vua-ghi-chi
+[chuyển|cho|xếp|để|đưa|bỏ|dời] [khoản đó|nó|cái này|] [vào|sang|qua] [nhóm|mục|phần|loại|] {nhom1} [nhé|giúp|đi|] / [cái|khoản] [này|đó] [là|tính là|thuộc] {nhom1} [chứ|mà|nhé|] / [nhóm|loại|mục] [đúng|phải] là {nhom1} / [phân|xếp] [loại|nhóm] {nhom1} [giúp|] / gắn [nhãn|nhóm] {nhom1}
+++ report.total | vua-ghi-chi vua-ghi-hai-khoan
+[từ sáng|nãy|sáng|nay] [tới giờ|giờ] [chi|tiêu|xài|hết] [bao nhiêu|mấy|nhiêu] [rồi|] / [xem|cho xem|báo] [tổng|tổng chi] [hôm nay|ngày hôm nay] / [nay|hôm nay] [tốn|bay|đi] [bao nhiêu|mấy] [tiền|] rồi / [cộng|gom] [hết|lại] [hôm nay|] [xem|coi] [bao nhiêu|được mấy]
+++ report.total#truoc | hoi-chi-thang
+[tháng trước|tháng rồi] [chi|tiêu|xài|tốn|hết] [bao nhiêu|mấy|nhiêu] / [xem|coi|cho xem] [cả|luôn|lại] tháng trước / [còn|vậy|thế] tháng trước [tiêu|hết|là] [bao nhiêu|mấy] / [lùi|lui] lại tháng trước
+++ report.total#nay | hoi-chi-thang
+[riêng|chỉ|tính riêng] hôm nay [bao nhiêu|mấy|hết nhiêu|thôi] / [còn|vậy|thế] [hôm nay|nay] [tiêu|hết|xài] [bao nhiêu|mấy] / [xem|coi] [riêng|] hôm nay
+++ report.category | hoi-chi-thang
+[phần|khoản|mục|nhóm] {nhom1} [thì|] [sao|bao nhiêu|hết mấy|tốn nhiêu] / [chỉ|riêng|tính riêng] {nhom1} [bao nhiêu|hết mấy|thôi|] / {nhom1} [tốn|hết|ngốn|chiếm] [bao nhiêu|mấy|nhiêu] [rồi|] / [xem|lọc|coi] [riêng|mục|nhóm] {nhom1} / trong đó [tiền|phần] {nhom1} là bao nhiêu
+++ report.day | hoi-chi-thang
+[tiền|mà] [đi|bay|chảy] [đâu|vào đâu] [hết|] [vậy|thế|rồi] / [liệt kê|kể|đọc|bày] [hết|từng khoản|chi tiết] [ra|xem|cho mình] / [gồm|có] [những|] [gì|khoản nào|món nào] [trong đó|vậy|] / xem [từng|các] [khoản|món|mục] / [cụ thể|chi tiết] [từng khoản|từng món|] [xem|nào|giúp]
+++ report.compare | hoi-chi-thang
+[so|đối chiếu] [với|] tháng [trước|rồi] [đi|xem|thế nào|] / [nhiều|ít|cao|thấp] hơn tháng [trước|rồi] [không|bao nhiêu|à] / [tăng|giảm] [bao nhiêu|mấy] so với tháng trước / tháng trước [nhiều|ít] hơn [không|hả]
+++ expense.edit#cuoi | vua-ghi-hai-khoan
+[khoản|cái|món] [sau|cuối|vừa ghi|mới nhất] [là|phải là|đúng ra] {tien3} [cơ|nhé|] / [khoản|cái] {mon2} [phải là|đúng ra là|chỉ|có] {tien3} [thôi|cơ|] / {mon2} [chỉ|có] {tien3} [thôi|cơ|mà] / [tính|xem] lại {mon2} [là|có] {tien3}
+++ expense.edit#dau | vua-ghi-hai-khoan
+[khoản|cái|món] [đầu|đầu tiên|trước] [là|phải là|đúng ra] {tien3} [cơ|nhé|] / [khoản|cái] {mon1} [phải là|đúng ra là|chỉ|có] {tien3} [thôi|cơ|] / {mon1} [chỉ|có] {tien3} [thôi|cơ|mà] / [tính|xem] lại {mon1} [là|có] {tien3} / [chỉnh|điều chỉnh|cập nhật] {mon1} [thành|còn] {tien3}
+++ expense.delete#dau | vua-ghi-hai-khoan
+{mon1} [chưa|không] [mua|trả], [xóa|bỏ] [đi|giúp] / [đừng|khỏi] tính {mon1} [nữa|nhé] / [gỡ|rút|xóa|bỏ] [món|khoản|cái] {mon1} [ra|giúp|đi] / [khoản|cái|món] [đầu|đầu tiên] [bỏ|xóa] [giúp|nhé|]
+++ income.edit | vua-ghi-thu
+[tính|xem] lại [là|có] {lon2} [thôi|cơ|] / [về|nhận|được] [có|] {lon2} thôi / [họ|công ty] [chuyển|trả] {lon2} [cơ|thôi] / [số|tiền] [đúng|thật] là {lon2} / [chỉnh|cập nhật] [lại|thành] {lon2} / [nhầm|lộn|sai] [số|] rồi, {lon2} [cơ|mới đúng|]
+++ debt.edit | no-vua-ghi minh-no
+[tính|nhớ|xem] lại [thì|] [là|có] {tien2} [thôi|cơ|] / [số|khoản] [đó|này|nợ này] [là|phải là|đúng ra là] {tien2} [nhé|cơ|] / [gõ|nhớ|ghi] [nhầm|lộn|sai], {tien2} [mới đúng|cơ|nha] / [có|đúng] {tien2} [thôi|à] / [chỉnh|cập nhật|điều chỉnh] [lại|thành|số nợ thành] {tien2} [giúp|nhé|] / {tien2} [chứ|đâu phải] [không phải|] {tien1} / nợ [có|đúng] {tien2} thôi / [thật ra|đúng ra|chính xác] [là|] {tien2} [nhé|cơ|]
+++ debt.repaid | no-vua-ghi
+[nó|{nguoi1}] [vừa|mới|đã] [ck|bank|chuyển khoản|gửi|đưa] [lại|trả|đủ|hết] [rồi|nha|] / [nhận|lấy] [đủ|lại|hết] [tiền|] rồi [nhé|] / [xong|hết] nợ [rồi|với nó rồi] / [nó|{nguoi1}] [hết|sạch] nợ [rồi|] / [khoản|vụ|món] [này|đó] [xong|trả xong|thu xong] rồi / [gạch|xóa] nợ cho [nó|{nguoi1}] [đi|nhé], trả đủ rồi / tiền về [đủ|tài khoản] rồi / [nó|{nguoi1}] [trả|hoàn] [đủ|hết|xong xuôi] [rồi|nhé]
+++ debt.repay | minh-no
+[mình|em|] [vừa|mới|đã] [ck|bank|gửi|hoàn|thanh toán] [trả|đủ|hết|xong] [cho nó|cho {nguoi1}|] [rồi|nha] / [xong|hết|sạch] nợ [rồi|với nó rồi] / [khoản|vụ|món] [này|đó] [mình|] [trả xong|xong] rồi / [trả|hoàn] [đủ|hết|xong xuôi] [rồi|nhé] / [gạch|xóa] [khoản|món] này [đi|nhé], trả rồi / đưa đủ tiền cho [nó|{nguoi1}] rồi
+++ debt.query | no-vua-ghi
+[xem|cho xem|mở] [sổ nợ|công nợ|danh sách nợ] / [còn|có] [những ai|ai] [thiếu|nợ|chưa trả] [tiền|] [mình|] [nữa|] [không|] / [tổng|cộng] [nợ|tiền cho vay] [bao nhiêu|là mấy|hết mấy]
+++ note.delete | ghi-chu
+[ghi chú|cái] [này|đó|vừa lưu] [bỏ|xóa] [đi|giúp|nhé] / [lưu|ghi] [nhầm|lộn|thừa] rồi, [xóa|bỏ đi|xóa giúp] / [đừng|khỏi|không cần] [lưu|giữ] [cái đó|ghi chú này|nữa] / [xóa|bỏ|gỡ] [giúp|hộ] [ghi chú|cái] [vừa lưu|vừa rồi|đó|này]
+++ note.ask | ghi-chu
+[vừa|mới] [ghi|lưu|note] [gì|cái gì] [ấy nhỉ|vậy|thế|] / [mở|đọc|xem] [lại|giúp] [ghi chú|cái] [vừa lưu|đó|vừa rồi] / [bạn|bot] [lưu|ghi] [thế nào|ra sao|là gì] [rồi|vậy|] / [lưu|ghi] đúng chưa, [đọc lại|cho xem] / nhắc lại [ghi chú|cái] vừa lưu
+++ place.move | cho-de-do
+[giờ|bây giờ|nay|hiện] [nó|] [nằm|để|cất] [ở|trong|] {noi2} [rồi|nhé|] / [mình|vợ|chồng|mẹ|bố|con] [dời|chuyển|cất|dọn] [nó|] [sang|qua|vào] {noi2} rồi / [đổi|dời|chuyển] chỗ [sang|qua|về] {noi2} [rồi|nhé|] / [tìm thấy|thấy] [ở|trong] {noi2} [rồi|này|] / [không phải|đâu có] {noi1}, [ở|để ở] {noi2} [cơ|mới đúng|] / [nhầm|lộn|quên], [để|cất|ở] {noi2} / [cập nhật|sửa] [chỗ|lại] [là|thành] {noi2}
+++ place.query | cho-de-do
+[vừa|mới] [cất|để|bỏ] [đâu|ở đâu|chỗ nào] [vậy|ấy nhỉ|ta] / [nó|cái đó] [nằm|để|ở] [đâu|chỗ nào] [rồi|vậy|nhỉ] / {do1} [cất|nằm|để] [đâu|ở đâu|chỗ nào] [rồi|vậy|ấy nhỉ|] / tìm {do1} [giúp|ở đâu] / [quên|không nhớ] [chỗ|để đâu] rồi, [ở đâu|đâu] [vậy|nhỉ]
+++ list.add | di-cho
+[cho|ghi|viết|bỏ] [thêm|vào|vô] {cho2} [nữa|luôn|nhé|] / {cho2} [cũng|] [hết|sắp hết] rồi, [thêm vào|ghi vào] / [quên|sót] [mất|] {cho2} [nữa|luôn|] / [mua|lấy] [thêm|cả|luôn] {cho2} [nữa|nhé|] / [cần|thiếu] [cả|thêm|] {cho2} [nữa|] / và {cho2} [nữa|]
+++ list.check | di-cho
+{cho1} [mua|lấy|có] rồi [nhé|nha|] / [xong|gạch|tick] {cho1} [rồi|đi|nhé|] / [vừa|mới|đã] [mua|bỏ giỏ|lấy] {cho1} [rồi|xong|] / [món|cái] đó [mua|lấy|có] rồi
+++ list.remove | di-cho
+[bỏ|xóa|gạch|gỡ] {cho1} [ra|khỏi danh sách|giúp|đi] / [khỏi|không|đừng] [mua|lấy] {cho1} [nữa|] / {cho1} [còn|ở nhà còn], [bỏ|khỏi] [ra|mua] / [nhà còn|vẫn còn] {cho1}, bỏ ra
+++ list.show | di-cho
+[cần|phải|định] mua [những gì|gì|mấy món] [vậy|nhỉ|] / [đọc|mở|xem|cho xem] [lại|] danh sách [đi chợ|đó|] / [danh sách|trong đó] [có|còn] [gì|những gì|mấy món] [rồi|] / còn thiếu [gì|món nào] [không|nữa]
+++ focus.stop | tap-trung
+[dừng|ngưng|kết thúc|tắt|nghỉ] [phiên này|tập trung|sớm|ngay] [đi|nhé|giúp|] / [mệt|bận|có khách] [rồi|quá], [dừng|nghỉ] [đi|thôi|nhé] / [không|hết] [tập trung|làm] [nổi|được] nữa, [dừng đi|nghỉ] / [stop|dừng lại] [đi|giúp|]
+++ focus.left | tap-trung
+[còn|được] [mấy|bao nhiêu] phút [nữa|rồi] [vậy|nhỉ|] / [sắp|gần] [xong|hết] [chưa|giờ chưa] / [khi nào|bao giờ|mấy giờ] [thì|] [xong|hết|nghỉ] / [xem|coi] còn [bao lâu|mấy phút]
+++ med.taken | thuoc
+[mình|em|bà|] [đã|vừa|mới] uống [thuốc|xong|rồi] [rồi|nhé|] / [uống|dùng] [thuốc|viên đó] [xong|rồi] [nhé|] / [tick|đánh dấu] [đã uống|uống rồi]
+++ med.query | thuoc
+[xem|mở|cho xem] [lịch|danh sách|giờ] [uống thuốc|thuốc] / [còn|đang] [phải|] uống [những|] thuốc [gì|nào] / [giờ|lúc] nào [phải|] uống [thuốc|]
+++ weather.ask#ngay | thoi-tiet
+[còn|thế|vậy] [hôm kia|ngày kia|ngày mốt] [trời|] [sao|thế nào|có mưa không] / [xem|coi] [luôn|cả|thêm] ngày kia / ngày kia [có mưa|trời đẹp|nắng|nóng] không [nhỉ|]
+++ weather.ask#noi | thoi-tiet
+[còn|thế|vậy] [ở|trong|ngoài|] {thanh1} [sao|thế nào|thì sao] / [xem|coi|kiểm tra] [cho|giúp|] {thanh1} [luôn|nữa|] / {thanh1} [trời|thời tiết] [thế nào|sao|ra sao] / mình đang ở {thanh1} [cơ|mà], [ở đó|thời tiết] [thế nào|sao]
+++ budget.set | han-muc han-muc-roi-chi
+[tăng|giảm|nâng|hạ] [xuống|lên|thành|còn] {lon2} [đi|nhé|giúp|] / [tháng này|đợt này] [cần|muốn] [nhiều|ít] hơn, {lon2} [đi|nhé] / [chỉnh|cập nhật|đặt lại] [thành|là|] {lon2} [giúp|nhé|] / {lon2} [thôi|cho chắc|là đủ|mới đủ] / [nhầm|lộn], {lon2} [cơ|mới đúng]
+++ budget.query | han-muc
+[còn|dư] [được|lại|] [bao nhiêu|mấy|nhiêu] [nữa|rồi|] / [đã|] [xài|tiêu|dùng] [hết|mất|] [bao nhiêu|mấy] [rồi|] / [sắp|đã] [vượt|lố|hết] [chưa|không] / [xem|coi] [hạn mức|ngân sách] [còn bao nhiêu|đó|]
+++ bot.stop | thieu-gio
+[thôi|à thôi] [khỏi|không cần|bỏ] [nhắc|đặt|đi] [nữa|nhé|] / [để|] mình tự [nhớ|lo] [được|] [rồi|] / [không|ko|hông] [đặt|nhắc] nữa / [bỏ|hủy] [qua|đi|cái đó] [nhé|] / [quên|kệ] [đi|nó đi]
+++ remind.add | thieu-gio
+[chắc|cỡ|tầm|khoảng|vào|lúc] {gio1} {ngay1} [đi|nhé|] / {ngay1} [cỡ|tầm|lúc] {gio1} [đi|nhé|được không|] / [cho|để|đặt] {gio1} {ngay1} [đi|nhé|] / [đúng|] {gio1} {ngay1} nha / {gio1} [vào|] {ngay1} [cho|giúp] mình
+++ place.move | cho-de-do
+[chỗ đó|chỗ cũ|{noi1}] [chật|ẩm|không an toàn] [quá|lắm], [để|dời|cất] [sang|qua|vào] {noi2} / [đâu phải|không còn ở|chẳng phải] {noi1}, [để|nằm|cất] [ở|trong] {noi2} [mà|đó] / {noi2} chứ [không phải|đâu phải] {noi1} / [bỏ|lấy ra khỏi] {noi1}, [cất|để] vào {noi2} / [kiểm tra|xem] lại thì [nó|] [ở|nằm ở] {noi2}
+++ remind.cancel | vua-dat-lich
+[khỏi|không|đừng] [phải|cần] nhắc [cái|vụ|việc] [đó|này] [nữa|đâu] [nhé|] / [mình|] [đổi ý|suy nghĩ lại] rồi, [khỏi|đừng] nhắc [nữa|] / [bể|toang] kèo rồi, [hủy|xóa] [giúp|đi] / [không|hết] cần [đi|làm] [nữa|] rồi, [xóa|bỏ] [đi|giúp]
+++ debt.repaid | no-vua-ghi
+[món|khoản|chỗ tiền] [đó|này|nợ] [lấy|đòi|nhận] [lại|đủ|được] rồi / [đòi|lấy|gom] [được|đủ|lại] [tiền|hết] rồi [nhé|] / [coi như|vậy là] [nó|{nguoi1}] [hết|xong] nợ
+++ none | vua-ghi-chi hoi-chi-hom-nay
+[thằng|con|anh|chị] [bạn|đồng nghiệp] [mua|ăn] có {tien2} [thôi|hà|à] / [người ta|nhà bên|hàng xóm] [mua|bán] [có|được giá] {tien2} [thôi|à|] / [chỗ|quán|tiệm] [kia|khác|cũ] [bán|lấy] [có|chỉ] {tien2} [thôi|à|]

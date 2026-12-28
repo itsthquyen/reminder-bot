@@ -23,6 +23,8 @@ public final class ReminderFollowUpResolverPatterns {
     // refer
     public static final Pattern CAI_LICH_VIEC_MUC = 
             Pattern.compile("\\b(?:cai|lich|viec|muc|so)(?: so| thu)? (dau tien|dau|nhat|hai|ba|bon|sau cung|cuoi cung|cuoi|sau|[1-9])\\b(?!h|:|/| gio| ruoi| tieng| phut)");
+    public static final Pattern HOUSE = Pattern.compile("(?iu)\\s*nhà$");
+    public static final Pattern BY_NUMBER = Pattern.compile(".*(?:\\bso |\\d)\\S*");
     public static final Pattern HAI_BA_SAU = Pattern.compile(".* (?:hai|ba|sau)");
     public static final Pattern CAI_LICH_KIA_CON = Pattern.compile("\\b(?:cai |lich )(?:kia|con lai)\\b");
     public static final Pattern CAI_LICH_LUC_GIO = 

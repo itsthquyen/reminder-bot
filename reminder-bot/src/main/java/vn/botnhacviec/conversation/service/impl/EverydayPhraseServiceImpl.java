@@ -341,7 +341,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
                         : EverydayPhraseMessages.BAN_NO_NHAN_DA_TRA.formatted(debt.name(), EverydayText.money(debt.amount()), debt.name()))));
             }
         }
-        if (EverydayPhrasePatterns.OK_OKE_OKIE_OKI.matcher(f).matches()) return PhraseStep.say(EverydayPhraseMessages.LATE_TEXT);
+        if (EverydayPhrasePatterns.OK_OKE_OKIE_OKI.matcher(f).matches() || f.contains(" ") && EverydayPhrasePatterns.SMALL_TALK.matcher(f).matches()) return PhraseStep.say(EverydayPhraseMessages.LATE_TEXT);
         if (EverydayPhrasePatterns.DONG_XAC_NHAN_HUY.matcher(f).matches())
             return PhraseStep.say(EverydayPhraseMessages.HIEN_KHONG_CO_GI_DANG);
         // Trò chuyện

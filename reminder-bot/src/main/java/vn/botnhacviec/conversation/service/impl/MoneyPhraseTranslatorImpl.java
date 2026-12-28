@@ -5,6 +5,7 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
+import vn.botnhacviec.conversation.constants.DebtFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorCommands;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.MoneyPhraseTranslatorPatterns;
@@ -93,6 +94,8 @@ public class MoneyPhraseTranslatorImpl implements MoneyPhraseTranslator {
 
     @Override
     public PhraseStep moneyEdits(AppUser user, long account, String s, String f, LocalDate today, boolean question) {
+        // “Khoản nợ sửa lại 250k” là chuyện nợ, không phải khoản chi vừa ghi
+        if (DebtFollowUpResolverPatterns.THE_DEBT.matcher(s).lookingAt()) return null;
         long uid = user.getId();
         if (financeFocusService.awaiting(uid, account) && MoneyPhraseTranslatorPatterns.BI_TRUNG_ROI_GHI.matcher(f).matches()) return PhraseStep.as(MoneyPhraseTranslatorCommands.HUY);
         // Đang chờ xác nhận thì mọi câu hủy, đồng ý, bổ sung thuộc về thao tác đó.

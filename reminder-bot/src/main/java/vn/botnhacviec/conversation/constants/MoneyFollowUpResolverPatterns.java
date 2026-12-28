@@ -87,6 +87,11 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern TONG_CHI_TAT_CA = Pattern.compile("tong chi .*|.*\\b(?:tat ca|ca nhan|chuyen)\\b.*|con .*");
     public static final Pattern BAO_NHIEU_NHIU_BN = Pattern.compile(".*\\b(?:bao nhieu|nhieu|nhiu|bn|bnh|may|tong|bao nhiu)\\b.*");
 
+    /** Lời nói lại số tiền của một khoản đã nêu tên. */
+    public static final Pattern RESTATED = Pattern.compile(".*\\b(?:thanh(?! toan)|la|dieu chinh|chinh|sua lai|doi lai|dung ra|thuc ra|that ra|nham|moi dung|moi phai)\\b.*");
+    public static final Pattern NOT_BOUGHT = Pattern.compile(" (?:chua|khong|dau co|ghi nham|nham)\\b.*$");
+    public static final Pattern BUYING = Pattern.compile("^mua (?=\\S+ \\S)");
+
     private MoneyFollowUpResolverPatterns() {
     }
 }

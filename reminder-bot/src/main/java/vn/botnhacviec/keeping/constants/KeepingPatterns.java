@@ -13,6 +13,9 @@ public final class KeepingPatterns {
     public static final Pattern IS_AT = Pattern.compile("^" + LEAD + "(.+?) (?:(?:dang |thi |gio |hien )*(?:de|cat|nam|treo|bo) (?:o|trong|tai|vao)|(?:dang |thi |gio |hien )*(?:de|o)) (?!dau\\b|cho nao\\b)(.+)$");
     public static final Pattern SPOT_FIRST = Pattern.compile("^" + SPOT + ".*");
     public static final Pattern NOT_AN_ITEM = Pattern.compile("(?:de |cat )?(?:mai|mot|hom|lat|chut|danh|toi|minh|no|anh|chi|em|ban|ai|gio|cai do|quan|hang|cong ty|truong|benh vien|khong|chua|thay|cung|a|nha|cho)\\b.*|.*\\b(?:tien|luong|gio|phut|mat khau|pass|dia chi|song|lam viec|ban do|khong)\\b.*");
+    /** “Đâu có két sắt, …”: nói chỗ cũ sai, không phải tên món. */
+    public static final Pattern DENIED = Pattern.compile("(?iu).*(?<!\\p{L})(?:không phải|đâu có|đâu phải|chẳng phải|không còn)(?!\\p{L}).*");
+    public static final Pattern SPOT_END = Pattern.compile("(?iu)\\s+(?:rồi|nhé|nha|cơ|mới đúng)$");
     public static final Pattern NOT_KEEPING = Pattern.compile(".*\\btieu de\\b.*|^.*\\b(?:dang xem|dang ngoi|dang ngu|dang lam)\\b.*|^(?:(?:tat|bat|mo) (?:(?:cac |het |may )?(?:bong )?den|quat|tivi|tv|dieu hoa|may lanh)|van tat)\\b.*|^(?:lam the nao|lam sao|tai sao|vi sao)\\b.*|^(?:ghi|luu|note)(?: chu)? ?:.*|^(?:mua|ban|chi|nhac|dat lich|hen|hoc|tim|xoa|huy)\\b.*|.*\\b(?:nhac (?:minh|toi)|de (?:mai|danh|lat|sau)|cat canh)\\b.*|.*\\d{1,3} ?(?:k|tr|trieu|nghin|ngan)\\b.*");
 
     // ---- hỏi

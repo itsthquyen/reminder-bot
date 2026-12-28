@@ -1,0 +1,17 @@
+# Giá trị thêm cho bộ 2: cùng tên với values.txt thì thay cả danh sách
+$viec=họp khách~hop khach|khám răng~kham rang|đón con~don con|nộp báo cáo~nop bao cao|gọi cho mẹ~goi cho me|tưới cây~tuoi cay|đi siêu thị~di sieu thi|họp phụ huynh~hop phu huynh|lấy áo~lay ao|tập gym~tap gym|sửa xe~sua xe|gặp luật sư~gap luat su|học đàn~hoc dan|giao hàng~giao hang|tiêm phòng cho bé~tiem phong|phỏng vấn~phong van|thay nhớt~thay nhot|gửi hồ sơ~gui ho so|cắt cỏ~cat co|lấy thuốc~lay thuoc|đi đám cưới~di dam cuoi|học tiếng Anh~hoc tieng anh|dọn kho~don kho|đi bơi~di boi|gặp kế toán~gap ke toan|nấu cơm~nau com
+$ngay=mai~12-17|ngày kia~12-18|thứ 6~12-18|thứ 7~12-19|chủ nhật~12-20|thứ 2~12-21|19/12~12-19|22/12~12-22|ngày mai~12-17|thứ 3~12-22|23/12~12-23|thứ bảy~12-19|thứ hai~12-21
+$mon=ăn trưa~an trua|cà phê~ca phe|đổ xăng~xang|mua rau~rau|trà sữa~tra sua|ăn phở~pho|gửi xe~gui xe|mua sách~sach|cắt tóc~cat toc|mua thuốc~thuoc|bánh mì~banh mi|vé xe~ve xe|ăn sáng~an sang|rửa xe~rua xe|xem phim~xem phim|mua trái cây~trai cay|bún bò~bun bo|taxi~taxi|giặt ủi~giat ui|mua hoa~hoa
+$tien=50k~50000|35k~35000|120k~120000|70k~70000|200k~200000|45k~45000|90k~90000|15k~15000|300k~300000|25k~25000|1tr2~1200000|80 nghìn~80000|65k~65000|180k~180000|250k~250000|1tr1~1100000|40 nghìn~40000|75k~75000|550k~550000
+$lon=2tr~2000000|3tr~3000000|5 triệu~5000000|1tr5~1500000|4tr~4000000|10tr~10000000|6tr~6000000|7 triệu~7000000|2tr5~2500000|8tr~8000000
+$nguoi=Nam~nam|Hùng~hung|Lan~lan|Minh~minh|Thảo~thao|Long~long|Trang~trang|Phúc~phuc|Hải~hai|Yến~yen|Dũng~dung|Quân~quan|Ngọc~ngoc|Vy~vy|Khoa~khoa|Đức~duc|Tuấn~tuan
+$do=hộ chiếu~ho chieu|chìa khóa xe~chia khoa xe|sổ đỏ~so do|máy khoan~may khoan|thẻ ngân hàng~the ngan hang|cái kéo~keo|sạc điện thoại~sac dien thoai|bằng lái~bang lai|giấy khai sinh~khai sinh|đồng hồ~dong ho|kính râm~kinh ram|bảo hiểm xe~bao hiem xe
+$noi=ngăn kéo bàn~ngan keo ban|tủ quần áo~tu quan ao|kệ sách~ke sach|nóc tủ lạnh~noc tu lanh|trong cốp xe~cop xe|balo đen~balo den|hộp thiếc~hop thiec|két sắt~ket sat|tủ giày~tu giay|gầm giường~gam giuong
+$cho=trứng~trung|sữa~sua|gạo~gao|nước mắm~nuoc mam|rau muống~rau muong|thịt bò~thit bo|bột giặt~bot giat|dầu ăn~dau an|cà chua~ca chua|khoai tây~khoai tay|mì gói~mi goi|cá thu~ca thu|đậu hũ~dau hu|hành lá~hanh la|chuối~chuoi|giấy vệ sinh~giay ve sinh
+$ten=họp đối tác~hop doi tac|đi khám bệnh~di kham benh|gặp cô giáo~gap co giao|sửa máy lạnh~sua may lanh|đưa bà đi chùa~dua ba di chua|họp online~hop online|chuyển nhà~chuyen nha|thi bằng lái~thi bang lai
+$kem=mang hợp đồng~mang hop dong|mặc áo trắng~mac ao trang|mang theo laptop~mang theo laptop|đi cổng sau~di cong sau|nhớ gọi trước~nho goi truoc|mang theo sổ~mang theo so
+$monm=trà đào~tra dao|bún chả~bun cha|mua vở~mua vo|nước ép~nuoc ep|cơm tấm~com tam|phí giao hàng~phi giao hang
+$can=65kg~65 kg|58kg~58 kg|72kg~72 kg|49kg~49 kg
+$xin=nghỉ ốm~nghi om|nghỉ phép~nghi phep|về sớm~ve som|đi muộn~di muon
+$ma=B12~b12|A07~a07|X99~x99|M24~m24
+$ma=B12~b12|A07~a07|X99~x99|M24~m24

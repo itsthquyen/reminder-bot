@@ -1,0 +1,64 @@
+@@ thoi-tiet | thời tiết
+> thời tiết mai / mai có mưa không / mai trời thế nào / dự báo ngày mai
+:: weather.ask#ngay | nói tiếp | = | (?:18/12|thu sau|ngay kia).*|°
+còn ngày kia / ngày kia thì sao / thế ngày kia / vậy còn ngày kia / ngày kia nữa
+:: weather.ask#noi | nói tiếp | = | {thanh1#}
+còn ở {thanh1} / {thanh1} thì sao / ở {thanh1} thế nào / thế {thanh1} / {thanh1} có mưa không
+:: weather.rule | nói tiếp | * | ?mua
+mưa thì nhắc mình mang áo mưa / nếu mưa thì báo mình nhé / có mưa nhớ nhắc mang ô
+:: none | không được làm gì | = |
+chán nhỉ / trời gì mà lạ / mong là đừng mưa / thế thì khỏi đi chơi rồi
+
+@@ di-cho | đi chợ
+> thêm {cho1} vào danh sách đi chợ / danh sách đi chợ thêm {cho1} / cho {cho1} vào danh sách đi chợ
+:: list.add | nói tiếp | = | {cho2#}
+thêm {cho2} nữa / cả {cho2} nữa / với {cho2} / {cho2} nữa / à thêm {cho2} / còn {cho2} nữa nhé / bỏ thêm {cho2} vào
+:: list.check | nói tiếp | = | (?:da mua|xong|gach|✅|☑|het|{cho1#})
+mua rồi / mua {cho1} rồi / {cho1} mua xong rồi / {cho1} có rồi / mới mua {cho1}
+:: list.remove | nói tiếp | = | (?:bo|xoa|{cho1#})
+bỏ {cho1} ra / thôi khỏi {cho1} / {cho1} khỏi mua / bỏ món vừa thêm / xóa {cho1} đi
+:: list.show | hỏi lại | = | {cho1#}
+xem danh sách / có những gì rồi / đang có gì trong đó / cần mua gì nữa / danh sách có mấy món rồi
+:: none | không được làm gì | = |
+chợ hôm nay đông lắm / đồ dạo này đắt quá / lười đi chợ ghê
+
+@@ cho-de-do | ghi nhớ
+> {do1} để {noi1} / {do1} cất ở {noi1}
+:: place.query | hỏi lại | = | {noi1#}
+để đâu ấy nhỉ / {do1} để đâu / {do1} ở đâu ấy nhỉ / vừa bảo để đâu ấy / cất chỗ nào rồi / nó ở đâu
+:: place.move | nói tiếp | N ~{noi2#} | ?{noi2#}
+chuyển sang {noi2} rồi / giờ để ở {noi2} / à nhầm, {noi2} / đổi chỗ sang {noi2} / mình cất lại vào {noi2} rồi / nó sang {noi2} rồi
+
+@@ ghi-chu | ghi nhớ
+> ghi chú {ghi1} / lưu lại {ghi1} / ghi: {ghi1}
+:: note.ask | hỏi lại | = | {ghi1#}
+vừa lưu gì ấy nhỉ / đọc lại xem / xem lại ghi chú vừa rồi / nãy mình lưu gì / cho xem lại cái vừa lưu
+:: note.delete | sửa lời, đổi ý | - | ?(?:xoa|bo)
+xóa ghi chú vừa rồi / xóa đi / bỏ cái vừa lưu / lưu nhầm, xóa giúp / thôi xóa cái đó
+:: remind.add | nói tiếp | N ~{ghi1#}; R {ngay1#} {gio1#} | ?{gio1#}
+{gio1} {ngay1} nhắc mình cái này / nhắc mình việc đó {gio1} {ngay1} / {ngay1} {gio1} nhắc lại mình cái đó
+
+@@ thuoc | thuốc
+> uống {thuoc1} ngày 2 viên, 8h và 20h / {thuoc1} ngày 2 viên lúc 8h và 20h
+:: med.query | hỏi lại | = | {thuoc1#}
+hôm nay uống gì / đang uống thuốc gì / có những thuốc nào rồi / uống mấy giờ ấy nhỉ
+:: med.taken | cùng câu, khác hoàn cảnh | = | (?:da uong|ghi|lieu|✅|uong)
+uống rồi / vừa uống xong / uống thuốc rồi / mình uống rồi
+
+@@ tap-trung | tập trung
+> tập trung {phut1} / bắt đầu tập trung {phut1}
+:: focus.stop | cùng câu, khác hoàn cảnh | = | da ghi|nghi luon|du roi|\[dung\]|xong som|dung phien|da dung|ket thuc
+xong rồi / dừng lại / thôi dừng / nghỉ thôi / kết thúc đi / dừng tập trung
+:: focus.left | hỏi lại | = | (?:con|phut)
+còn bao lâu / còn mấy phút / sắp hết chưa / còn bao nhiêu phút nữa
+
+@@ khong-co-gi | trống
+> chào / hello
+:: ask | cùng câu, khác hoàn cảnh | - |
+xong rồi / còn ngày kia thì sao / cái thứ hai / dời sang {gio1} / đổi thành {tien1} / hủy đi / bỏ cái đó / {tien1} mới đúng / nhắc trước {truoc1} / mua rồi / nó trả rồi / cái đầu bỏ đi / tăng lên {lon1} / sửa lại {tien1} / giờ để ở {noi1}
+
+@@ ngu-canh-cu | trống
+> nhắc mình {gio1} {ngay1} {viec1} / {mon1} {tien1} / {nguoi1} nợ mình {tien1}
+> +90
+:: ask | không được làm gì | = |
+đổi thành {tien2} / à nhầm {tien2} / xóa đi / bỏ đi / cái đó hủy đi / dời sang {gio2} / nó trả rồi / tăng lên {lon1}

@@ -16,6 +16,7 @@ import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.ChatIntent;
+import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.conversation.utils.ItemEditText;
 import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
@@ -23,6 +24,7 @@ import vn.botnhacviec.focus.constants.FocusSlot;
 import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.TalkWords;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.note.dto.NoteDeletionTarget;
@@ -296,7 +298,8 @@ public class ItemEditServiceImpl implements ItemEditService {
         }
         var now = time.nowIn(user.zone());
         var old = LocalDateTime.ofInstant(target.get().getEventAt(), user.zone());
-        String input = ChatLanguage.reminder(value);
+        // “Dịch sang thứ 2” có dấu thì “sang” không phải buổi sáng
+        String input = ChatLanguage.reminder(FollowUpText.plain(value) ? value : ItemEditPatterns.MOVE_TO.matcher(value).replaceAll(" "));
         ParseResult parsed = parser.parse(input, now);
         if (parsed.error() == ParseResult.Error.PAST) return Optional.of(ReplyBuilder.past());
         if (parsed.error() == ParseResult.Error.INVALID) return Optional.of(ReplyBuilder.invalidTime());
@@ -305,10 +308,13 @@ public class ItemEditServiceImpl implements ItemEditService {
             parsed = new ParseResult(old, null, null, value, false, null);
         }
         LocalDateTime event = parsed.eventAt();
-        if (ItemEditPatterns.CLOCK.matcher(ChatLanguage.fold(input)).matches()) event = old.with(event.toLocalTime());
+        // “Đổi lại thành ấy 16h đi”: chữ thừa không phải tên việc mới, và chỉ nêu giờ thì giữ nguyên ngày
+        boolean nameless = parsed.content() != null && TalkWords.namesNoTask(parsed.content());
+        var said = nameless ? FollowUpText.timed(input) : null;
+        if (ItemEditPatterns.CLOCK.matcher(ChatLanguage.fold(input)).matches() || said != null && said.clock() && !said.date()) event = old.with(event.toLocalTime());
         else if (parsed.timeDefaulted()) event = event.with(old.toLocalTime());
         if (!event.isAfter(now) && !target.get().isRecurring()) return Optional.of(ReplyBuilder.past());
-        var update = new ParseResult(event, parsed.recurrence(), parsed.remindBefore(), parsed.content(), false, null);
+        var update = new ParseResult(event, parsed.recurrence(), parsed.remindBefore(), nameless ? target.get().getContent() : parsed.content(), false, null);
         var changed = reminders.editUnchanged(user, id, update,shown);
         if (changed.isEmpty()) return ItemEditText.say(ItemEditMessages.LICH_DA_THAY_DOI_HOAC);
         shownItemMemoryService.reminder(account, id);

@@ -2,6 +2,7 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.constants.ClauseSplitterPatterns;
+import vn.botnhacviec.conversation.constants.ContextTalkConstants;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverCommands;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverMessages;
@@ -37,6 +38,8 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
     private static final FollowUpText.Words YES = FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.LUU_GHI_DUNG_CHUAN_CHOT);
 
     private final ExpenseConversationService spending;
+    private static final FollowUpText.Words ONLY = FollowUpText.Words.of(MoneyFollowUpResolverMessages.ONLY);
+
     private final FinanceFocusService financeFocusService;
     private final ExpenseEntryService expenseEntryService;
     private final ConversationMemoryService conversationMemoryService;
@@ -136,6 +139,8 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
     @Override
     public PhraseStep money(long uid, long account, RecentItem recent, String s, String g, String raw, LocalDate today, boolean talking) {
         if (financeFocusService.awaiting(uid, account) || MoneyFollowUpResolverPatterns.NHAC_NEU_GIA_SU.matcher(g).matches() || MoneyFollowUpResolverPatterns.VAY_MUON.matcher(TextNormalizer.lower(s)).matches() && !MoneyFollowUpResolverPatterns.VAY_LA_BAO_NHIEU.matcher(g).matches()) return null;
+        // Giá người khác mua không phải lời sửa khoản của mình
+        if (ContextTalkConstants.SOMEONE_ELSE.matcher(ChatLanguage.fold(raw)).matches()) return null;
         boolean live = RecentKind.EXPENSE.equals(recent.last()), plain = FollowUpText.plain(s);
         var latest = expenseEntryService.latest(uid, 20);
         if (latest.isEmpty() || !live && !RecentKind.REMINDER.equals(recent.last()) && !RecentKind.FIRED_REMINDER.equals(recent.last()) && !rfNamed(raw)) return null;
@@ -176,6 +181,12 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
             }
             // "thêm 20k tiền nước vào khoản đó": cộng vào chính khoản này
             if (live && current != null && MoneyFollowUpResolverPatterns.THEM_CONG_VAO_CHO.matcher(restF).matches()) return fix(uid, account, current, current.amount() + spending.value(value) + "đ");
+            // “cà phê có 25k cơ”: có, chỉ là lời đính chính chứ không thuộc tên khoản
+            int before = words.size();
+            if (words.size() > 1) words = FollowUpText.left(String.join(" ", words), ONLY, false);
+            boolean restated = words.size() < before;
+            var mentioned = mentioned(latest, rf);
+            if (live && !added(restF) && mentioned != null) return sameOrNew(account, mentioned, value);
             if (words.isEmpty() || words.size() > 4) return null;
             var hit = EverydayText.byLabel(latest, TextNormalizer.fold(String.join(" ", words)));
             if (hit == null) {
@@ -184,13 +195,12 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
                 hit = EverydayText.byLabel(latest, meal);
             }
             if (hit != null && MoneyFollowUpResolverPatterns.SUA.matcher(rf).matches() && !MoneyFollowUpResolverPatterns.THANH_LAI_KHOAN_CAI.matcher(rf).matches()) return null;
-            boolean added = MoneyFollowUpResolverPatterns.THEM_CONG_NUA.matcher(restF).matches();
+            boolean added = added(restF);
             if (hit != null && !added) {
-                if (fixing || MoneyFollowUpResolverPatterns.LA_KHOAN_CAI_MON.matcher(restF).matches()) return fix(uid, account, hit, value);
+                if (fixing || live && restated || MoneyFollowUpResolverPatterns.LA_KHOAN_CAI_MON.matcher(restF).matches()) return fix(uid, account, hit, value);
                 // "ăn trưa 45k thôi" sau khi đã có khoản ăn trưa: sửa hay là khoản khác, để người dùng chọn
                 boolean same = ChatLanguage.fold(hit.label()).equals(TextNormalizer.fold(String.join(" ", words))) && MoneyFollowUpResolverPatterns.THOI.matcher(rf).matches();
-                if (batch.contains(hit) || same) return new PhraseStep(null, choicePromptService.ask(account, MoneyFollowUpResolverMessages.DANG_LA_BAN_MUON_SUA.formatted(hit.label(), EverydayText.money(hit.amount()), EverydayText.money(spending.value(value))), null,
-                        new ChoiceOption(MoneyFollowUpResolverMessages.SUA_THANH.formatted(EverydayText.money(spending.value(value))), MoneyFollowUpResolverMessages.SUA_KHOAN.formatted(hit.id(), value)), new ChoiceOption(MoneyFollowUpResolverMessages.GHI_THEM_MOT_KHOAN.formatted(EverydayText.money(spending.value(value))), "chi " + hit.label() + " " + value)));
+                if (batch.contains(hit) || same) return sameOrNew(account, hit, value);
                 return null;
             }
             var near = current != null ? current : batch.isEmpty() ? null : batch.getFirst();
@@ -229,6 +239,8 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
         // Xóa
         if (MoneyFollowUpResolverPatterns.XOA_BO_HUY_GO.matcher(g).matches() && !MoneyFollowUpResolverPatterns.MONEY_PATTERN_3.matcher(g).matches()) {
             var words = FollowUpText.left(s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.XOA_BO_HUY_GO_KHONG), plain);
+            var firstHalf = words.isEmpty() && raw.contains(",") ? EverydayText.byLabel(latest, MoneyFollowUpResolverPatterns.NOT_BOUGHT.matcher(ChatLanguage.fold(raw.substring(0, raw.lastIndexOf(',')))).replaceFirst("")) : null;
+            if (firstHalf != null && live) return PhraseStep.as(MoneyFollowUpResolverCommands.XOA_KHOAN.formatted(firstHalf.id()));
             if (words.isEmpty() && current != null && live) return PhraseStep.as(MoneyFollowUpResolverCommands.XOA_KHOAN.formatted(current.id()));
             if (MoneyFollowUpResolverPatterns.KHOAN_CAI_MON_TRUOC_2.matcher(g).matches() && latest.size() > 1 && live && FollowUpText.left(s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.XOA_BO_HUY_KHOAN_MON), plain).isEmpty())
                 return choose(account, latest, MoneyFollowUpResolverMessages.BAN_MUON_XOA_KHOAN_NAO, e -> MoneyFollowUpResolverMessages.XOA_KHOAN.formatted(e.id()));
@@ -261,6 +273,25 @@ public class MoneyFollowUpResolverImpl implements MoneyFollowUpResolver {
         if (spending.categoryIn(g) == null && !MoneyFollowUpResolverPatterns.TONG_CHI_TAT_CA.matcher(g).matches() && MoneyFollowUpResolverPatterns.BAO_NHIEU_NHIU_BN.matcher(g).matches() && FollowUpText.left(s, FollowUpText.Words.of(FollowUpTextPatterns.BASE, MoneyFollowUpResolverMessages.TONG_CONG_BAO_NHIEU_NHIU), plain).isEmpty())
             return PhraseStep.as(MoneyFollowUpResolverCommands.TONG_CHI_HOM_NAY);
         return null;
+    }
+
+    private static boolean added(String rest) {
+        return MoneyFollowUpResolverPatterns.THEM_CONG_NUA.matcher(rest).matches();
+    }
+
+    /** Sửa khoản cũ hay ghi khoản mới: để người dùng chọn. */
+    private PhraseStep sameOrNew(long account, EntryView hit, String value) {
+        String shown = EverydayText.money(spending.value(value));
+        return new PhraseStep(null, choicePromptService.ask(account, MoneyFollowUpResolverMessages.DANG_LA_BAN_MUON_SUA.formatted(hit.label(), EverydayText.money(hit.amount()), shown), null,
+                new ChoiceOption(MoneyFollowUpResolverMessages.SUA_THANH.formatted(shown), MoneyFollowUpResolverMessages.SUA_KHOAN.formatted(hit.id(), value)), new ChoiceOption(MoneyFollowUpResolverMessages.GHI_THEM_MOT_KHOAN.formatted(shown), "chi " + hit.label() + " " + value)));
+    }
+
+    /** Khoản duy nhất được gọi đủ tên giữa một lời đính chính dài hơn cái tên: “điều chỉnh cà phê thành”, “chỗ mua sách là”. */
+    private static EntryView mentioned(List<EntryView> latest, String raw) {
+        if (!MoneyFollowUpResolverPatterns.RESTATED.matcher(raw).matches()) return null;
+        String said = " " + raw.replaceAll("[^a-z\\d]+", " ").strip() + " ";
+        var hits = latest.stream().filter(e -> ChatLanguage.fold(e.label()).length() > 1 && said.contains(" " + MoneyFollowUpResolverPatterns.BUYING.matcher(ChatLanguage.fold(e.label())).replaceFirst("") + " ")).toList();
+        return hits.size() == 1 && !said.strip().equals(ChatLanguage.fold(hits.getFirst().label())) ? hits.getFirst() : null;
     }
 
     private PhraseStep choose(long account, List<EntryView> latest, String question, java.util.function.Function<EntryView, String> text) {

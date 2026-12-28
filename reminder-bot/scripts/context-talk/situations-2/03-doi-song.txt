@@ -1,0 +1,109 @@
+# Bộ 2: các tính năng chưa có trong bộ 1
+@@ b2-gia-vang | giá
+> giá vàng / giá vàng hôm nay / vàng hôm nay bao nhiêu
+:: price.dollar | nói tiếp | = | do la
+[còn|thế|vậy|thế còn] [đô|đô la|usd|tiền đô] [thì sao|sao|bao nhiêu|] / [đô|đô la|usd] [thì sao|nữa|bao nhiêu|mấy] / [xem|cho xem] [luôn|cả] [đô|đô la|usd] / tỷ giá [đô|đô la|usd] [nữa|thì sao|] / [đô|usd] hôm nay [thế nào|sao rồi|lên không]
+:: none | không được làm gì | = |
+[cao|đắt|mắc] [quá|ghê|thế|dữ vậy] / biết vậy [mua|bán] từ [đầu|lâu] / [giá mà|phải chi|ước gì] [mua|bán] sớm / [tiếc|chán] [ghê|quá|thật] / lên [hoài|mãi] vậy trời / thôi [khỏi|không] mua nữa / nhà mình [làm gì|đâu] có [vàng|tiền]
+
+@@ b2-gia-do | giá
+> đô la bao nhiêu / tỷ giá đô la / giá đô hôm nay
+:: price.gold | nói tiếp | = | vang
+[còn|thế|vậy|thế còn] [vàng|giá vàng|vàng SJC] [thì sao|sao|bao nhiêu|] / [vàng|giá vàng] [thì sao|nữa|bao nhiêu|mấy] / [xem|cho xem] [luôn|cả] [vàng|giá vàng] / vàng hôm nay [thế nào|sao rồi|lên không]
+:: none | không được làm gì | = |
+<< b2-gia-vang
+
+@@ b2-can-nang | sức khỏe
+> cân nặng {can1} / hôm nay nặng {can1}
+:: metric.trend | hỏi lại | = | can nang.*thang nay|lan do|y ban la
+tháng này [thế nào|ra sao|sao rồi] / [xem|cho xem] [cả tháng|tháng này|biểu đồ|xu hướng] / [dạo này|gần đây] [thế nào|tăng hay giảm|lên hay xuống] / so với [trước|lần trước|đầu tháng] [thì sao|thế nào|] / [có|] [tăng|giảm|lên|xuống] [không|chưa] / [tổng kết|thống kê] [cân nặng|tháng này] / mấy lần [trước|gần đây] [bao nhiêu|thế nào]
+:: metric.edit | sửa lời, đổi ý | = | {can2#}
+[à|] nhầm, {can2} / {can2} [mới đúng|cơ] / sửa [lại|thành] {can2} / không phải, {can2}
+:: none | không được làm gì | = |
+[mập|béo|gầy|ốm] [quá|ghê|đi rồi] / phải [tập|ăn kiêng|giảm cân] [thôi|mới được] / [buồn|chán|vui] [ghê|quá] / [cố gắng|ráng] [lên|thêm] / tại [ăn|nhậu] nhiều quá
+
+@@ b2-nhat-ky | nhật ký
+> nhật ký: hôm nay mệt nhưng vui / nhật ký: đi chơi với cả nhà / nhật ký: cãi nhau với bạn
+:: journal.read | hỏi lại | = | 16/12/2026
+[đọc|xem|mở] lại [nhật ký|trang đó|trang hôm nay|xem nào] / [cho|] xem [nhật ký|lại nhật ký] [hôm nay|vừa viết|] / vừa viết [gì|những gì] [ấy nhỉ|vậy|thế] / hôm nay mình viết gì [rồi|ấy nhỉ|] / đọc [trang|bài] vừa [viết|rồi]
+
+@@ b2-soan-tin | soạn tin
+> soạn tin xin {xin1} / viết tin xin {xin1}
+:: draft.shorter | sửa lời, đổi ý | = | ban nhap|y ban la
+[ngắn|gọn|ngắn gọn] [hơn|lại|thôi|hơn chút] [đi|nhé|] / [dài|dài dòng] quá, [rút lại|ngắn thôi] / [rút|viết|cắt] [gọn|ngắn] [lại|đi|hơn] [giúp|] / [một|hai] câu [thôi|là đủ] / [bớt|cắt bớt] [chữ|lại] [đi|]
+:: draft.polite | sửa lời, đổi ý | = | ban nhap|y ban la
+[lịch sự|trang trọng|lễ phép|nghiêm túc] [hơn|hơn chút|vào|hơn nữa] [đi|nhé|] / [viết|nói] [lịch sự|trang trọng|lễ phép] [hơn|vào|giúp] / nghe [cộc|suồng sã|thiếu tôn trọng] quá, sửa lịch sự hơn / gửi sếp [nên|mà] [lịch sự|trang trọng] [hơn|chút] / [thêm|cho] [dạ thưa|kính gửi] vào
+:: draft.softer | sửa lời, đổi ý | = | ban nhap|y ban la
+[nhẹ nhàng|mềm mỏng|dịu dàng|khéo] [hơn|thôi|hơn chút|vào] [đi|nhé|] / [viết|nói] [nhẹ nhàng|mềm mỏng|khéo] [hơn|thôi|giúp] / nghe [gắt|căng|nặng] quá, [nhẹ lại|mềm hơn đi] / đừng [gắt|căng|nặng lời] [quá|vậy]
+:: none | không được làm gì | = |
+[sếp|cô ấy] [khó|kỹ] tính lắm / [ngại|run] [ghê|quá] / mong là [được|sếp duyệt] / không biết [được|có cho] không nữa
+
+@@ b2-cat-do-doi | ghi nhớ
+> {do1} để {noi1}
+> giờ để ở {noi2}
+:: place.before | hỏi lại | = | {noi1#}
+trước [để|cất] [đâu|ở đâu|chỗ nào] [ấy nhỉ|vậy|] / [hồi|lúc] [trước|đầu] [để|cất|nằm] [đâu|ở đâu] / chỗ cũ [là đâu|ở đâu|ấy nhỉ] / [ban đầu|lúc đầu] [để|cất] [đâu|chỗ nào] [vậy|] / nó từng [để|nằm] [đâu|ở đâu]
+:: place.query | hỏi lại | = | {noi2#}
+<< cho-de-do
+:: place.move | nói tiếp | N ~{noi3#} | ?{noi3#}
+[giờ|bây giờ|nay] [để|nằm|cất] [ở|] {noi3} [rồi|nhé|] / [chuyển|dời|đổi] [nó|] [sang|qua|về] {noi3} [rồi|nhé|] / [lại|vừa] [chuyển|dời] [sang|qua] {noi3} / mình [để|cất] lại [ở|vào] {noi3} [rồi|] / à [nhầm|không], [ở|để ở] {noi3}
+
+@@ b2-tap-trung | tập trung
+> tập trung {phut1}
+:: focus.more | nói tiếp | = | da doi.*phut|y ban la
+[thêm|cộng thêm|kéo dài thêm|gia hạn] {hoan1} [nữa|nữa đi|nhé|] / [cho|xin] [mình|] thêm {hoan1} [nữa|] / [chưa xong|sắp xong rồi], [thêm|cho] {hoan1} nữa / kéo dài [ra|] {hoan1} nữa / làm thêm {hoan1} nữa
+:: focus.stop | nói tiếp | = | da ghi|nghi luon|du roi|\[dung\]|xong som|dung phien|da dung|ket thuc
+<< tap-trung
+:: focus.left | hỏi lại | = | (?:con|phut)
+<< tap-trung
+:: none | không được làm gì | = |
+[khó|mệt|oải] [tập trung|] [ghê|quá] / [ồn|nóng|buồn ngủ] quá / hôm nay [chăm|siêng|giỏi] [ghê|dữ] / [cố|ráng] [lên|thêm chút] / đầu óc [để đâu|lơ mơ] [ấy|quá]
+
+@@ b2-mua-o | thời tiết
+> mai mưa thì nhắc mình mang ô / nếu mai mưa thì nhắc mình mang áo mưa
+:: rain.off | nói tiếp | = | da tat|y ban la
+[bỏ|tắt|hủy|xóa] [đi|cái đó|cái này|lời nhắc đó|giúp] / [thôi|khỏi|không cần] [khỏi|] nhắc [nữa|vụ mưa|] / [thôi|] [bỏ|hủy] [nhé|giúp mình] / đừng nhắc [vụ mưa|cái đó|nữa] / không cần [nữa|cái đó nữa]
+
+@@ b2-phong | nhà
+> tiền phòng {lon1} đóng ngày 5 hàng tháng
+:: rent.paid | nói tiếp | = | da ghi dong|y ban la “minh dong
+[mình|] [đóng|trả|nộp] [tiền phòng|cho chủ|] rồi / [vừa|mới|đã] [đóng|trả|nộp|chuyển khoản] [cho chủ|tiền phòng|xong] / tháng này [đóng|trả|nộp] rồi / [chuyển khoản|ck|bank] [cho chủ|chủ nhà] rồi / tiền phòng [tháng này|] [xong|đóng] rồi
+
+@@ b2-thuoc | thuốc
+> uống {thuoc1} ngày 2 viên, 8h và 20h
+:: med.stop | sửa lời, đổi ý | = | dung nhac uong|y ban la
+[ngừng|ngưng|dừng|bỏ] [thuốc|cái] này [đi|nhé|giúp|] / [thôi|] [không|khỏi] uống [thuốc này|cái này|] nữa / [bác sĩ|bs] [bảo|dặn|cho] [ngừng|ngưng|thôi] rồi / hết [đợt|liệu trình] rồi, ngừng nhắc / uống xong [đợt|liệu trình] rồi, dừng nhắc
+:: med.taken | nói tiếp | = | (?:da uong|ghi|lieu|✅|uong)
+<< thuoc
+:: med.query | hỏi lại | = | {thuoc1#}
+<< thuoc
+
+@@ b2-qr | tiền
+> tạo mã QR nhận {tien1}
+:: qr.edit | sửa lời, đổi ý | = | {tien2.}
+đổi thành {tien2} / à nhầm, {tien2} / sửa lại {tien2} / {tien2} mới đúng / đổi [số tiền|] [thành|sang] {tien2} [nhé|giúp|] / [lấy|để|cho] {tien2} [thôi|đi|nhé] / tăng lên {tien2} / không phải {tien1}, {tien2} [cơ|mới đúng] / số tiền [là|đúng là] {tien2}
+
+@@ b2-ghi-chu-cam-on | ghi nhớ
+> ghi chú {ghi1} / lưu lại {ghi1}
+> ok / cảm ơn nhé
+:: note.ask | hỏi lại | = | {ghi1#}
+<< ghi-chu
+:: note.delete | sửa lời, đổi ý | - | ?(?:xoa|bo)
+<< ghi-chu
+
+@@ b2-di-cho-cam-on | đi chợ
+> thêm {cho1} vào danh sách đi chợ
+> cảm ơn / ok
+:: list.add | nói tiếp | = | {cho2#}
+<< di-cho
+:: list.check | nói tiếp | = | (?:da mua|xong|gach|✅|☑|het|{cho1#})
+<< di-cho
+:: list.remove | nói tiếp | = | (?:bo|xoa|{cho1#})
+<< di-cho
+:: list.show | hỏi lại | = | {cho1#}
+<< di-cho
+
+@@ b2-trong | trống
+> chào / hello / cảm ơn nhé
+:: ask | cùng câu, khác hoàn cảnh | - |
+[sớm hơn|lùi|trễ hơn] {truoc1} / [bớt|thêm] {tien1} / lần nữa / đổi tên thành {ten1} / lặp lại mỗi tuần / còn đô la / còn vàng thì sao / ngắn hơn đi / lịch sự hơn / nhẹ nhàng thôi / trước để đâu / nó trả {tien1} rồi / nó mượn thêm {tien1} / đóng rồi / ngừng thuốc này / khoản nợ lúc nãy là {tien1} / thêm {hoan1} nữa / khoản nợ trả rồi / dời cái đó đi / cái cuối bỏ đi / tháng này thế nào

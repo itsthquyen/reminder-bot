@@ -58,6 +58,8 @@ public final class ConversationMessages {
     // sendPhoto
     public static final String KHONG_GUI_LAI_DUOC_ANH = "Không gửi lại được ảnh #%s lúc này.";
 
+    public static final String REMIND_WHAT = "Bạn muốn mình nhắc việc gì? Nhắn cả câu nhé, ví dụ “14h mai nhắc mình nộp báo cáo”. Mình chưa đặt lịch.";
+
     private ConversationMessages() {
     }
 }

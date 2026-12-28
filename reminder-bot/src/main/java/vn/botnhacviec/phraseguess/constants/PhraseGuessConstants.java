@@ -7,6 +7,11 @@ public final class PhraseGuessConstants {
     public static final String SPAN_MODEL = "/model/spans.bin.gz";
 
     public static final String FEATURE_MODELS = "/model/feature-actions.bin.gz";
+    /** Bộ đoán câu nói tiếp, nhìn cả hoàn cảnh. */
+    public static final String CONTEXT_MODEL = "/model/context-acts.bin.gz";
+    /** Mỗi dòng: mẩu hoàn cảnh, các việc có thể xảy ra trong đó. */
+    public static final String CONTEXT_ALLOWED = "/model/context-allowed.tsv";
+    public static final String CONTEXT_SPAN_MODEL = "/model/context-spans.bin.gz";
     /** Mỗi dòng: tính năng, việc, câu chuẩn. */
     public static final String FEATURE_COMMANDS = "/model/feature-commands.tsv";
     /** Câu của việc khác, tính năng đang nói dở không nên nhận. */

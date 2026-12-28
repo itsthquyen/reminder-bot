@@ -32,8 +32,19 @@ public final class PhraseGuessPatterns {
     public static final Pattern LINK = Pattern.compile("(?:https?://|www\\.)\\S+|\\b[a-z0-9-]+\\.(?:vn|com|net|org)/\\S+", Pattern.CASE_INSENSITIVE);
     /** Từ đệm hay dính ở hai đầu phần nhặt được. */
     public static final Pattern LOOSE_ENDS = Pattern.compile("^(?:(?:cái|vụ|chuyện|món|là|thì)\\s+)+(?=\\S)|(?:\\s+(?:ấy|đó|này|ni|nớ|rứa|vậy|nhé|nha|nghen|nghe|hí|thôi|luôn|với|và|là|thì|giúp|giùm|hộ))+$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    public static final Pattern NOT_THAT_ONE = Pattern.compile("(?iu)^(.*?)(?<!\\p{L})(?<!chứ )(?:không phải|đâu có|đâu phải|chẳng phải|không còn)(?: ở| là| để)* [^,]{2,40},\\s*(?=\\S)");
     /** Chữ chỉ thay cho tên việc, đứng một mình thì chưa biết là gì. */
     public static final Pattern PRONOUN = Pattern.compile("(?:nó|đó|này|kia|ấy|cái (?:đó|này|kia|ấy)|vụ (?:đó|này)|việc (?:đó|này)|gì|mấy|bao nhiêu)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** Câu nói tiếp chỉ mục nói trước, không phải mục mới nhất. */
+    public static final Pattern FIRST_ONE = Pattern.compile("(?iu)(?<!\\p{L})(?:cái|khoản|lịch|vụ) (?:đầu tiên|đầu|thứ nhất|trước đó|trước)(?!\\p{L})");
+    /** “115k mới đúng” không bao giờ là giờ hẹn. */
+    public static final Pattern AMOUNT_OF_MONEY = Pattern.compile("(?iu)[\\d.,]+\\s*(?:k|tr|triệu|nghìn|ngàn|đ|đồng)\\d*");
+    /** “85 mới đúng” sau khi ghi nhiều món: chưa rõ là 85 nghìn hay món nào, để phần lõi hỏi. */
+    public static final Pattern BARE_NUMBER = Pattern.compile("\\d{1,3}");
+    /** Kể chuyện đã qua thì không phải lời dời lịch. */
+    public static final Pattern PAST_DAY = Pattern.compile("(?iu)(?<!\\p{L})(?:hôm qua|tối qua|đêm qua|hôm kia|tuần trước|bữa qua)(?!\\p{L})");
+    /** Lời chỉ chung chung, không phải tên mục. */
+    public static final Pattern NOT_A_NAME = Pattern.compile("(?iu)(?:(?:cái|khoản|lịch|vụ|việc|món|ghi chú|số|tiền)\\s*)*(?:(?:vừa|mới|sau|cuối|đầu|trước|thứ|lúc nãy|hồi nãy|nãy|này|đó|kia|ấy|nó|giờ)(?:\\s.*)?)?");
     /** “Thêm mua sữa vào danh sách”: chữ mua là thừa. */
     public static final Pattern BUYING = Pattern.compile("^(?:(?:cần|đi|nhớ) )?mua(?: thêm)? (?=\\S)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 

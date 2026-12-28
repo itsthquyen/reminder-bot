@@ -13,6 +13,7 @@ public final class MoneyFollowUpResolverMessages {
     public static final String LUU_GHI_HUY_KHONG_KO = "lưu ghi hủy huỷ không ko k khỏi đừng bỏ xóa xoá sai rồi nữa";
 
     // money
+    public static final String ONLY = "có chỉ mỗi xem";
     public static final String KHOAN_TIEN_SO_HET_GO = "khoản tiền số hết gõ chính xác thực ra hóa hoá tăng giảm nâng hạ đơn món thêm cộng vào chi";
     public static final String GIAM_BOT_TRU_DUOC_DI = "giảm bớt trừ được đi khuyến mãi mại voucher mã tiền ra rồi";
     public static final String KHOAN_MON_TIEN_TRUOC_DAU = "khoản món tiền trước đầu tiên thứ nhất hai ba";

@@ -12,7 +12,7 @@ public final class ReminderFollowUpResolverMessages {
     public static final String LAN_TOI = "\n🔁 Lần tới: %s";
     public static final String DA_DANH_DAU_XONG = "✅ Đã đánh dấu xong: %s%s";
     public static final String NHAC_TIEP_SAU_HOAN_DOI = 
-            "nhắc tiếp sau hoãn đợi chờ snooze khoan từ lát chưa làm bận đang xong tẹo giờ nay cùng vào lúc báo gọi kêu nhở";
+            "trong nhắc tiếp sau hoãn đợi chờ snooze khoan từ lát chưa làm bận đang xong tẹo giờ nay cùng vào lúc báo gọi kêu nhở";
     public static final String NHAC = "nhắc %s";
     public static final String GIO_NAY_DA_QUA_ROI = "Giờ này đã qua rồi. Bạn chọn giờ khác nhé. Chưa đổi lịch.";
     public static final String SE_NHAC_LAI = "⏰ Sẽ nhắc lại: %s\n%s";
@@ -52,6 +52,9 @@ public final class ReminderFollowUpResolverMessages {
     // weekdays
     public static final String MAI_NAY_HOM_BUA_NGAY = "mai nay hôm bữa ngày nghỉ khỏi trừ bỏ nhắc không cần ra tạm một 1 đừng";
     public static final String RIENG_CHI_NHAC_LUC_VAO = "riêng chỉ nhắc lúc vào hàng tuần";
+
+    /** Quanh giờ mới chỉ còn chừng này chữ lạ thì cả câu là lời dời lịch. */
+    public static final int FEW_WORDS = 8;
 
     private ReminderFollowUpResolverMessages() {
     }

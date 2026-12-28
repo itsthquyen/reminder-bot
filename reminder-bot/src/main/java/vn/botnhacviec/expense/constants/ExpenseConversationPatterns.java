@@ -155,6 +155,9 @@ public final class ExpenseConversationPatterns {
     public static final Pattern VAY_MUON_CHUYEN_KHOAN = Pattern.compile(".*\\b(?:vay|muon|chuyen khoan|tra no|rut tien)\\b.*");
     public static final Pattern DI = Pattern.compile("di [a-z ]+");
 
+    /** Câu trả lời là danh sách nợ. Danh sách có nhiều người thì “sửa thành 90k” không còn rõ là của ai. */
+    public static final Pattern DEBT_BOOK = Pattern.compile("Công nợ ·|(?:Người đang nợ bạn|Sổ nợ)\\n");
+
     private ExpenseConversationPatterns() {
     }
 }

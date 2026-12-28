@@ -76,6 +76,14 @@ abstract class PhraseCheck extends FlowTestBase {
     }
 
     record Phrase(boolean measured, String group, String talk, String state, String reply) {}
+    void beforeLast(Phrase phrase, String chat) {
+    }
+
+    /** Phần của tin bot gửi được đem ra so. */
+    String heard(vn.botnhacviec.channel.OutgoingMessage message) {
+        return message.text();
+    }
+
     enum Result { RIGHT, MISSED, WRONG }
 
     Result check(Phrase phrase, String[] actual) {
@@ -87,6 +95,7 @@ abstract class PhraseCheck extends FlowTestBase {
         for (int i = 0; i < turns.length; i++) {
             if (i == turns.length - 1) {
                 before = state(chat);
+                beforeLast(phrase, chat);
                 sent = tg.sent.size();
             }
             if (turns[i].strip().matches("~\\d{1,2}:\\d{2}")) {
@@ -95,11 +104,16 @@ abstract class PhraseCheck extends FlowTestBase {
                 scheduler.tick();
                 continue;
             }
+            if (turns[i].strip().matches("\\+\\d+")) {
+                // Bao nhiêu phút trôi qua mà không ai nói gì
+                clock.advance(java.time.Duration.ofMinutes(Long.parseLong(turns[i].strip().substring(1))));
+                continue;
+            }
             bot.handle(IncomingMessage.text(Channel.TELEGRAM, chat, chat, true, "T", turns[i].strip())
                     .withSourceId(chat + "/" + i));
         }
         var after = state(chat);
-        String raw = String.join("\n", tg.sent.subList(sent, tg.sent.size()).stream().filter(m -> m.chatId().equals(chat) && !m.message().text().startsWith("Chào T!")).map(m -> m.message().text()).toList());
+        String raw = String.join("\n", tg.sent.subList(sent, tg.sent.size()).stream().filter(m -> m.chatId().equals(chat) && !m.message().text().startsWith("Chào T!")).map(m -> heard(m.message())).toList());
         String reply = ChatLanguage.fold(raw).replaceAll("\\s+", " ");
         actual[0] = String.join("; ", after);
         actual[1] = raw.replaceAll("\\s+", " ");
@@ -110,7 +124,7 @@ abstract class PhraseCheck extends FlowTestBase {
         boolean unchanged = after.equals(before);
         boolean expected = false;
         for (String option : phrase.state().split(" // "))
-            expected |= option.strip().equals("=") ? unchanged : matches(option.strip(), after);
+            expected |= option.strip().equals("*") || option.strip().equals("=") ? option.strip().equals("*") || unchanged : matches(option.strip(), after);
         if (expected && (preview || regex.isEmpty() || answers)) return Result.RIGHT;
         if (preview && unchanged && answers) return Result.RIGHT;
         return unchanged ? Result.MISSED : Result.WRONG;

@@ -13,6 +13,9 @@ import vn.botnhacviec.keeping.constants.KeepingMessages;
 import vn.botnhacviec.keeping.domain.KeptItem;
 import vn.botnhacviec.keeping.service.KeepingService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.TalkWords;
+import vn.botnhacviec.phraseguess.constants.ContextAct;
+import vn.botnhacviec.phraseguess.service.ContextGuesserService;
 import vn.botnhacviec.phraseguess.service.IntentGuesserService;
 
 import java.util.List;
@@ -31,8 +34,10 @@ public class KeepingHandlerImpl implements FeatureHandler {
     private final KeepingService keeping;
     private final FeatureContextService contexts;
     private final IntentGuesserService guesser;
+    private final ContextGuesserService followUps;
 
-    public KeepingHandlerImpl(KeepingService keeping, FeatureContextService contexts, IntentGuesserService guesser) {
+    public KeepingHandlerImpl(KeepingService keeping, FeatureContextService contexts, IntentGuesserService guesser, ContextGuesserService followUps) {
+        this.followUps = followUps;
         this.keeping = keeping;
         this.contexts = contexts;
         this.guesser = guesser;
@@ -75,6 +80,15 @@ public class KeepingHandlerImpl implements FeatureHandler {
         if (!put.matches() && !at.matches()) return Optional.empty();
         String item = message.original(found, 1);
         String place = message.original(found, 2);
+        // “Nhầm, để ở tủ quần áo” là sửa chỗ, không phải món đồ tên “nhầm”
+        if (TalkWords.only(item) || DENIED.matcher(item).matches()) {
+            if (!SPOT_FIRST.matcher(found.group(2)).matches()) return Optional.empty();
+            return Optional.of(inTalk(message).map(k -> move(message, k, SPOT_END.matcher(place).replaceFirst(""))).orElseGet(() -> FeatureResult.ask(KeepingMessages.WHICH_ITEM.formatted(place))));
+        }
+        if (keeping.named(message.userId(), item).isEmpty()) {
+            var moved = movedInTalk(message);
+            if (moved.isPresent()) return moved;
+        }
         boolean spot = SPOT_FIRST.matcher(found.group(2)).matches();
         boolean known = keeping.all(message.userId()).stream().anyMatch(k -> ChatLanguage.fold(k.getPlace()).equals(found.group(2)) || ChatLanguage.fold(k.getItem()).equals(found.group(1)));
         if (!spot && !known || NOT_AN_ITEM.matcher(found.group(1)).matches() || found.group(1).split(" ").length > 6 || found.group(2).split(" ").length > 8 || guesser.contradicts(message.text(), KeepingConstants.CLOSE_INTENTS)) return Optional.empty();
@@ -88,6 +102,21 @@ public class KeepingHandlerImpl implements FeatureHandler {
         if (before.isEmpty()) return FeatureResult.of("PLACE_ADD").with("item", item).with("place", place).say(KeepingMessages.SAVED.formatted(item, place, item));
         return FeatureResult.of("PLACE_MOVE").with("item", item).with("place", place)
                 .say(before.get().equalsIgnoreCase(place) ? KeepingMessages.SAME.formatted(item, place) : KeepingMessages.MOVED.formatted(item, place, before.get()));
+    }
+
+    /** Món đang nói tới trong chat này. */
+    private Optional<KeptItem> inTalk(FeatureMessage message) {
+        return contexts.current(message.accountId()).filter(c -> c.kind() == kind() && !c.value().isEmpty()).flatMap(c -> keeping.find(message.userId(), Long.parseLong(c.value())));
+    }
+
+    /** “Mẹ mình cất vào balo đen rồi” ngay sau khi hỏi cái kéo: cái kéo đổi chỗ, không phải món tên “mẹ mình”. */
+    private Optional<FeatureResult> movedInTalk(FeatureMessage message) {
+        var talked = inTalk(message);
+        if (talked.isEmpty()) return Optional.empty();
+        return followUps.guess(message.text(), KeepingConstants.IN_TALK, "").filter(g -> g.act().equals(ContextAct.PLACE_MOVE.key()) && g.sure() >= KeepingConstants.MOVED && g.command() != null).flatMap(g -> {
+            var move = MOVE.matcher(ChatLanguage.fold(g.command()));
+            return move.matches() && move.group(1) != null ? Optional.of(move(message, talked.get(), g.command().substring(move.start(1), move.end(1)))) : Optional.empty();
+        });
     }
 
     // ------------------------------------------------------------------ hỏi
