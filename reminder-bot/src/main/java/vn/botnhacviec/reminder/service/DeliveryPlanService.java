@@ -1,7 +1,7 @@
 package vn.botnhacviec.reminder.service;
 
-import vn.botnhacviec.reminder.dto.Delivery;
 import vn.botnhacviec.common.dto.Decision;
+import vn.botnhacviec.reminder.dto.Delivery;
 
 /** Lần nhắc kế tiếp, và khi nào thì bỏ qua lần này. */
 public interface DeliveryPlanService {

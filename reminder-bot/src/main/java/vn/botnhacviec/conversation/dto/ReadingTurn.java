@@ -1,7 +1,7 @@
 package vn.botnhacviec.conversation.dto;
 
-import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.messaging.dto.ChatReply;
 import vn.botnhacviec.messaging.utils.ReplyBuilder;
 import vn.botnhacviec.note.service.AssistantService;

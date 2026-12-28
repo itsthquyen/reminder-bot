@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.AgendaPhraseTranslatorCommands;
@@ -16,6 +15,7 @@ import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 

@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.SpokenQuestionService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -9,6 +8,7 @@ import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.service.AssistantOutputService;
 import vn.botnhacviec.conversation.service.EverydayPhraseService;
+import vn.botnhacviec.conversation.service.SpokenQuestionService;
 import vn.botnhacviec.conversation.service.UnderstandingService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.messaging.dto.ChatReply;

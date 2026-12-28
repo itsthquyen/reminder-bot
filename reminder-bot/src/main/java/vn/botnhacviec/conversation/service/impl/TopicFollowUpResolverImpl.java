@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.ConversationWords;
@@ -22,6 +21,7 @@ import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.language.utils.TimeWords;
 import vn.botnhacviec.user.domain.AppUser;
 

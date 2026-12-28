@@ -1,8 +1,8 @@
 package vn.botnhacviec.note.utils;
 
-import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.note.constants.NoteSearchRankerMessages;
 import vn.botnhacviec.note.constants.NoteSearchRankerPatterns;
 import vn.botnhacviec.note.constants.NoteWords;

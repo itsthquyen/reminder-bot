@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.TalkControlService;
 import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
@@ -11,6 +10,7 @@ import vn.botnhacviec.conversation.service.PhotoRecallService;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
+import vn.botnhacviec.conversation.service.TalkControlService;
 import vn.botnhacviec.conversation.service.TalkResetService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.messaging.service.MessageSendingService;

@@ -1,12 +1,12 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.ReminderCreationTranslator;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.ReminderPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.ReminderPhraseTranslatorPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
+import vn.botnhacviec.conversation.service.ReminderCreationTranslator;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TimeWords;
 import java.time.LocalDate;

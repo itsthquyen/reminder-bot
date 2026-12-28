@@ -1,8 +1,5 @@
 package vn.botnhacviec.reminder.dto;
 
-import vn.botnhacviec.reminder.dto.DeliveryAttempt;
-import vn.botnhacviec.reminder.dto.DueReminder;
-import vn.botnhacviec.reminder.dto.RepeatDecision;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderDeliveryService;

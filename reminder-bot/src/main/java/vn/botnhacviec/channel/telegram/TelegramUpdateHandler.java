@@ -2,7 +2,6 @@ package vn.botnhacviec.channel.telegram;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage.Mention;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -14,6 +13,7 @@ import vn.botnhacviec.channel.telegram.TelegramDtos.MessageEntity;
 import vn.botnhacviec.channel.telegram.TelegramDtos.Update;
 import vn.botnhacviec.channel.telegram.constants.TelegramApiClientPatterns;
 import vn.botnhacviec.channel.telegram.constants.TelegramUpdateHandlerPatterns;
+import vn.botnhacviec.common.dto.Decision;
 
 import java.util.ArrayList;
 import java.util.List;

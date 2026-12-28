@@ -1,13 +1,13 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.WeekdayRuleResolver;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.ReminderFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.ReminderFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
+import vn.botnhacviec.conversation.service.WeekdayRuleResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.language.dto.Recurrence;

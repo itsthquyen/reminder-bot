@@ -1,6 +1,5 @@
 package vn.botnhacviec.conversation.dto;
 
-import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 import java.time.LocalDateTime;

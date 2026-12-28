@@ -1,10 +1,8 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.language.utils.Rewrite;
-import vn.botnhacviec.conversation.service.SmallTalkService;
-import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.EverydayPhraseCommands;
@@ -14,10 +12,12 @@ import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
+import vn.botnhacviec.conversation.service.SmallTalkService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.LunarCalendar;
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;

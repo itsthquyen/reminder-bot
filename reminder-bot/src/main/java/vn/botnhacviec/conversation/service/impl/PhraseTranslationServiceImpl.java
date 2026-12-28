@@ -1,18 +1,18 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.PhraseTranslationService;
-import vn.botnhacviec.conversation.dto.EarlySentence;
-import vn.botnhacviec.conversation.service.SmallTalkService;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.constants.EverydayPhrasePatterns;
+import vn.botnhacviec.conversation.dto.EarlySentence;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
 import vn.botnhacviec.conversation.service.ExpenseQuestionTranslator;
 import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
 import vn.botnhacviec.conversation.service.NotePhraseTranslator;
+import vn.botnhacviec.conversation.service.PhraseTranslationService;
 import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
 import vn.botnhacviec.conversation.service.SettingPhraseTranslator;
+import vn.botnhacviec.conversation.service.SmallTalkService;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
 @Service

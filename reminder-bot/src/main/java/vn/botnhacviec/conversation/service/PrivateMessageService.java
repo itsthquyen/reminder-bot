@@ -1,8 +1,8 @@
 package vn.botnhacviec.conversation.service;
 
 import vn.botnhacviec.channel.ChannelAdapter;
-import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.user.dto.UserContext;
 
 import java.util.Optional;
 /** Tin trong chat riêng: chữ, ảnh, tệp, giọng nói. */

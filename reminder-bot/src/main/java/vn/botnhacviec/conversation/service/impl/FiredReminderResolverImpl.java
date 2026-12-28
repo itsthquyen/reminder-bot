@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.FiredReminderResolver;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.ConversationLimits;
@@ -12,6 +11,7 @@ import vn.botnhacviec.conversation.dto.ChoiceOption;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
+import vn.botnhacviec.conversation.service.FiredReminderResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.focus.dto.RecentItem;

@@ -1,8 +1,8 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.PlainQuestionMessages;
 import vn.botnhacviec.conversation.dto.PhraseStep;

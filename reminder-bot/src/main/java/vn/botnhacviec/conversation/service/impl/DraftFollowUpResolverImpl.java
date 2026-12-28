@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.DraftFollowUpResolver;
 import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
@@ -10,6 +9,7 @@ import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.MoneyFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
+import vn.botnhacviec.conversation.service.DraftFollowUpResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.expense.dto.EntryView;

@@ -1,8 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.language.utils.Rewrite;
-import vn.botnhacviec.conversation.service.ReminderChangeService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.EverydayTextPatterns;
@@ -10,6 +8,7 @@ import vn.botnhacviec.conversation.constants.ReminderPhraseTranslatorMessages;
 import vn.botnhacviec.conversation.constants.ReminderPhraseTranslatorPatterns;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
+import vn.botnhacviec.conversation.service.ReminderChangeService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.EverydayText;
@@ -17,6 +16,7 @@ import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;

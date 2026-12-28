@@ -1,8 +1,8 @@
 package vn.botnhacviec.conversation.utils;
 
-import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.conversation.constants.PhraseMaskerMessages;
 import vn.botnhacviec.conversation.constants.PhraseMaskerPatterns;
+import vn.botnhacviec.language.utils.Rewrite;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
 public final class PhraseMasker {

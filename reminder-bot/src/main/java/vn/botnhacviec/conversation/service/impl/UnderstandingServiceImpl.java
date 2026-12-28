@@ -1,7 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.SentenceAnswerService;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.conversation.dto.ReadingTurn;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
@@ -9,6 +8,7 @@ import vn.botnhacviec.conversation.service.ContextTalkService;
 import vn.botnhacviec.conversation.service.EverydayPhraseService;
 import vn.botnhacviec.conversation.service.LearnedPhraseService;
 import vn.botnhacviec.conversation.service.PlainQuestionTranslator;
+import vn.botnhacviec.conversation.service.SentenceAnswerService;
 import vn.botnhacviec.conversation.service.UnderstandingService;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;

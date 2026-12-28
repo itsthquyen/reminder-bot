@@ -1,7 +1,6 @@
 package vn.botnhacviec.expense.dto;
 
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.expense.dto.InterpretedTransactions;
 import vn.botnhacviec.ledger.dto.FinanceContext;
 import vn.botnhacviec.user.domain.AppUser;
 

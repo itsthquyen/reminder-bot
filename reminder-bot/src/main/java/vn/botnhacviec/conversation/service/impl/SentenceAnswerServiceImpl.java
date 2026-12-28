@@ -1,17 +1,17 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.PlainTalkService;
-import vn.botnhacviec.conversation.service.MoneyTurnService;
-import vn.botnhacviec.conversation.service.ShownItemTurnService;
-import vn.botnhacviec.conversation.service.SentenceAnswerService;
 import vn.botnhacviec.conversation.constants.ConversationLimits;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.dto.ReadingTurn;
 import vn.botnhacviec.conversation.service.ContextTalkService;
 import vn.botnhacviec.conversation.service.FirstStepService;
+import vn.botnhacviec.conversation.service.MoneyTurnService;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
+import vn.botnhacviec.conversation.service.PlainTalkService;
+import vn.botnhacviec.conversation.service.SentenceAnswerService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
+import vn.botnhacviec.conversation.service.ShownItemTurnService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.language.utils.NaturalVietnamese;

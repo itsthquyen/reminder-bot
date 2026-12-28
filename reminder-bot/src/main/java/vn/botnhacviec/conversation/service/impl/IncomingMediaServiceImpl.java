@@ -1,13 +1,13 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.conversation.service.SpokenQuestionService;
-import vn.botnhacviec.conversation.service.IncomingMediaService;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.conversation.service.AssistantOutputService;
 import vn.botnhacviec.conversation.service.IncomingFileService;
+import vn.botnhacviec.conversation.service.IncomingMediaService;
 import vn.botnhacviec.conversation.service.MediaDraftService;
+import vn.botnhacviec.conversation.service.SpokenQuestionService;
 import vn.botnhacviec.conversation.service.TalkResetService;
 import vn.botnhacviec.conversation.service.UnderstandingService;
 import vn.botnhacviec.messaging.dto.ChatReply;
