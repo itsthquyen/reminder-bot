@@ -15,9 +15,6 @@ import vn.botnhacviec.expense.constants.ExpenseConversationMessages;
 import vn.botnhacviec.expense.constants.ExpenseConversationPatterns;
 import vn.botnhacviec.expense.constants.ExpenseLimits;
 import vn.botnhacviec.expense.constants.ExpenseWords;
-import vn.botnhacviec.expense.constants.FinancePolicyConstants;
-import vn.botnhacviec.expense.constants.IncomeSource;
-import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.PendingEntryChange;
 import vn.botnhacviec.expense.repository.ExpenseConversationRepository;
 import vn.botnhacviec.expense.service.ExpenseBatchService;
@@ -25,12 +22,16 @@ import vn.botnhacviec.expense.service.ExpenseEntryDialogueService;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.service.ExpenseTurnService;
 import vn.botnhacviec.expense.service.FinanceContextService;
-import vn.botnhacviec.expense.service.FinancePolicyService;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.focus.constants.FocusSlot;
 import vn.botnhacviec.focus.service.ConversationFocusService;
+import vn.botnhacviec.language.constants.SpendingTextWords;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
+import vn.botnhacviec.ledger.constants.FinancePolicyConstants;
+import vn.botnhacviec.ledger.constants.IncomeSource;
+import vn.botnhacviec.ledger.dto.FinanceContext;
+import vn.botnhacviec.ledger.service.FinancePolicyService;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 import vn.botnhacviec.user.domain.AppUser;
 
 import java.time.DateTimeException;
@@ -39,8 +40,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class ExpenseTurnServiceImpl implements ExpenseTurnService {
@@ -181,7 +182,7 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
                 text=(income?"+":"-")+p.amount()+"đ "+ExpenseConversationPatterns.THU_CHI_TIEN_VAO.matcher(text).replaceFirst("");
             }
             if(p!=null && p.action().equals(ExpenseCodes.BONUS) && ExpenseConversationPatterns.CUNG_HOM_QUA_NAY.matcher(f).matches())
-                text=p.text()+(f.endsWith(ExpenseWords.QUA)?ExpenseConversationMessages.HOM_QUA:ExpenseConversationMessages.HOM_NAY);
+                text=p.text()+(f.endsWith(SpendingTextWords.QUA)?ExpenseConversationMessages.HOM_QUA:ExpenseConversationMessages.HOM_NAY);
             if(ExpenseConversationPatterns.CON_THUONG_THEM.matcher(f).matches() && MoneyIntent.money(f) && !text.contains("?")) {
                 state.ask(ExpenseCodes.BONUS,0,0,0,text.substring(4),now);
                 return reply(ExpenseConversationMessages.KHOAN_THUONG_NHAN_HOM_QUA);

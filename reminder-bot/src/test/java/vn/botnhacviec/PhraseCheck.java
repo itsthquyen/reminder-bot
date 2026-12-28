@@ -26,8 +26,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.regex.Pattern;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 /** Chạy một đoạn hội thoại rồi so dữ liệu thật trong cơ sở dữ liệu với đáp án: đúng, chưa hiểu hay ghi sai. */
 abstract class PhraseCheck extends FlowTestBase {
     static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");

@@ -1,9 +1,9 @@
 package vn.botnhacviec.personalitem.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 import vn.botnhacviec.personalitem.constants.PersonalItemCodes;
 import vn.botnhacviec.personalitem.constants.PersonalItemConversationMessages;
 import vn.botnhacviec.personalitem.constants.PersonalItemConversationPatterns;
@@ -22,7 +22,7 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Optional;
 
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class PersonalItemRecordDialogueImpl implements PersonalItemRecordDialogue {

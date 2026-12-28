@@ -7,10 +7,8 @@ import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.dto.ExpenseRow;
 import vn.botnhacviec.expense.repository.ExpenseReportRepository;
-import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.insight.constants.InsightMessages;
 import vn.botnhacviec.insight.domain.MoneyAlertSetting;
@@ -21,6 +19,8 @@ import vn.botnhacviec.insight.repository.MoneyAlertSettingRepository;
 import vn.botnhacviec.insight.repository.SpendingAlertRepository;
 import vn.botnhacviec.insight.service.SpendingInsightService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.SpendingText;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 @Service
 @Transactional(readOnly = true)

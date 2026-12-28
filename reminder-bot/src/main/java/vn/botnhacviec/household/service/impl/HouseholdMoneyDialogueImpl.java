@@ -3,13 +3,12 @@ package vn.botnhacviec.household.service.impl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.conversation.service.UserNotificationService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.feature.utils.PersonNames;
 import vn.botnhacviec.household.constants.HouseholdCodes;
@@ -23,13 +22,14 @@ import vn.botnhacviec.household.service.HouseholdMoneyDialogue;
 import vn.botnhacviec.household.service.HouseholdService;
 import vn.botnhacviec.household.utils.HouseholdView;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.household.constants.HouseholdPatterns.*;
 
 @Service

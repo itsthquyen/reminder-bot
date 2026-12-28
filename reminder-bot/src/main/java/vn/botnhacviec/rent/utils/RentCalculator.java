@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 /** Tính tiền phòng một tháng và chia cho từng người. */
 public final class RentCalculator {

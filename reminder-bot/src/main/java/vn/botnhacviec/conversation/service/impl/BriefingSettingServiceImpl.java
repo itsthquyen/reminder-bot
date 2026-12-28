@@ -5,10 +5,10 @@ import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.conversation.constants.BriefingSettingMessages;
 import vn.botnhacviec.conversation.constants.BriefingSettingPatterns;
 import vn.botnhacviec.conversation.constants.ConversationWords;
-import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.BriefingSettingService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
-import vn.botnhacviec.conversation.utils.ReplyBuilder;
+import vn.botnhacviec.messaging.dto.ChatReply;
+import vn.botnhacviec.messaging.utils.ReplyBuilder;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.service.UserService;
 

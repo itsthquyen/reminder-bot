@@ -8,7 +8,6 @@ public final class ExpenseLimits {
 
     public static final int EXPORTS_PER_MINUTE = 10;
     public static final int MAX_REPORT_MONTHS = 12;
-    public static final int MAX_LABEL = 250;
     public static final int MAX_BATCH = 20;
     public static final int MAX_BATCH_REPLY = 3300;
     public static final int MAX_SHARED_PEOPLE = 15;

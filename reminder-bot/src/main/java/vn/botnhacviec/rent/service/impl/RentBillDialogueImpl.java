@@ -30,7 +30,7 @@ import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.rent.constants.RentPatterns.*;
 
 @Service

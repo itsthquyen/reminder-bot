@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 public final class HouseholdView {
 

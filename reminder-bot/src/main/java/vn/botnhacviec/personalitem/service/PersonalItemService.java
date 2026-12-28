@@ -4,15 +4,12 @@ import vn.botnhacviec.personalitem.dto.PersonalItemEvent;
 import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
-import vn.botnhacviec.personalitem.dto.RepeatDecision;
+import vn.botnhacviec.reminder.service.RepeatPolicy;
 
 import java.time.*;
 import java.util.*;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
-
-public interface PersonalItemService {
+public interface PersonalItemService extends RepeatPolicy {
 
     String budgetAlerts(long uid, LocalDate date);
 
@@ -31,8 +28,6 @@ public interface PersonalItemService {
     PersonalItemView save(long uid,Long id,PersonalItemInput body);
 
     PersonalItemView change(long uid,long id,long revision,String action,long amount);
-
-    RepeatDecision repeat(long uid,long reminderId,LocalDate date);
 
     void undoPayment(long uid,long id,long revision);
 

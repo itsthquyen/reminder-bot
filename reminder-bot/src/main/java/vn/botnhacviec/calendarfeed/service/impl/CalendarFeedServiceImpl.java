@@ -6,6 +6,7 @@ import vn.botnhacviec.calendarfeed.constants.CalendarFeedConstants;
 import vn.botnhacviec.calendarfeed.constants.CalendarFeedMessages;
 import vn.botnhacviec.calendarfeed.domain.CalendarFeed;
 import vn.botnhacviec.calendarfeed.repository.CalendarFeedRepository;
+import vn.botnhacviec.calendarfeed.service.CalendarDevices;
 import vn.botnhacviec.calendarfeed.service.CalendarFeedService;
 import vn.botnhacviec.calendarfeed.utils.IcsWriter;
 import vn.botnhacviec.common.TimeProvider;
@@ -38,8 +39,7 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    @org.springframework.beans.factory.annotation.Autowired
-    private vn.botnhacviec.planner.repository.PlannerBoardRepository devices;
+    private final CalendarDevices devices;
     private final CalendarFeedRepository feeds;
     private final ReminderService reminders;
     private final TimetableService timetable;
@@ -49,7 +49,8 @@ public class CalendarFeedServiceImpl implements CalendarFeedService {
     private final TimeProvider time;
 
     public CalendarFeedServiceImpl(CalendarFeedRepository feeds, ReminderService reminders, TimetableService timetable, AppUserRepository users,
-                                   CryptoService crypto, AppProperties props, TimeProvider time) {
+                                   CryptoService crypto, AppProperties props, TimeProvider time, CalendarDevices devices) {
+        this.devices = devices;
         this.feeds = feeds;
         this.reminders = reminders;
         this.timetable = timetable;

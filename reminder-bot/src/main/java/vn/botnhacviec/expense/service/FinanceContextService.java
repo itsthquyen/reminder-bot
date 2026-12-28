@@ -1,8 +1,8 @@
 package vn.botnhacviec.expense.service;
 
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.expense.dto.EntryReference;
-import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.EntryReference;
+import vn.botnhacviec.ledger.dto.FinanceContext;
 
 public interface FinanceContextService {
 

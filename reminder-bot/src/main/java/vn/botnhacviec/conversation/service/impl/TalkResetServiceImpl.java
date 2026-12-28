@@ -2,13 +2,13 @@ package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
-import vn.botnhacviec.conversation.service.MessageSendingService;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.service.TalkResetService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.messaging.service.MessageSendingService;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.user.dto.UserContext;

@@ -5,7 +5,6 @@ import vn.botnhacviec.budget.constants.BudgetPatterns;
 import vn.botnhacviec.budget.dto.BudgetLimit;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
@@ -24,6 +23,7 @@ import vn.botnhacviec.insight.service.BudgetFocusService;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -36,7 +36,7 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.insight.constants.InsightPatterns.*;
 
 /** Mức báo của hạn mức và tổng kết tiền hằng tuần. */

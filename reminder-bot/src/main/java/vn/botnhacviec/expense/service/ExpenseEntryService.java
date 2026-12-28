@@ -1,15 +1,14 @@
 package vn.botnhacviec.expense.service;
 
 import vn.botnhacviec.expense.dto.EntryView;
-import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.dto.TitleEdit;
+import vn.botnhacviec.ledger.dto.FinanceContext;
 
 import java.time.LocalDate;
 import java.util.List;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 public interface ExpenseEntryService {
 

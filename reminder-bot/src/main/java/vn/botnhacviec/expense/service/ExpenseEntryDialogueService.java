@@ -1,6 +1,6 @@
 package vn.botnhacviec.expense.service;
 
-import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.FinanceContext;
 import vn.botnhacviec.user.domain.AppUser;
 
 import java.util.Optional;

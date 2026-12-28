@@ -13,8 +13,7 @@ import vn.botnhacviec.wallet.service.WalletService;
 import java.time.LocalDate;
 import java.util.*;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class WalletServiceImpl implements WalletService {

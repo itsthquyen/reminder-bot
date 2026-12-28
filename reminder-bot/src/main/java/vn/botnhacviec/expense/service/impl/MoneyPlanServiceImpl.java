@@ -32,8 +32,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class MoneyPlanServiceImpl implements MoneyPlanService {

@@ -2,8 +2,8 @@ package vn.botnhacviec.expense.repository;
 
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.expense.dto.EntryDto;
-import vn.botnhacviec.expense.dto.EntryPart;
 import vn.botnhacviec.expense.dto.TripDto;
+import vn.botnhacviec.ledger.dto.EntryPart;
 
 import java.time.*;
 import java.util.*;

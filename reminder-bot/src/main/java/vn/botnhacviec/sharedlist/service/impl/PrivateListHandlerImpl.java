@@ -2,7 +2,6 @@ package vn.botnhacviec.sharedlist.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
 import vn.botnhacviec.feature.constants.ResultFields;
@@ -12,6 +11,7 @@ import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
 import vn.botnhacviec.feature.service.FeatureRouterService;
+import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.feature.utils.ItemWords;
 import vn.botnhacviec.feature.utils.PersonNames;
 import vn.botnhacviec.household.constants.HouseholdMessages;

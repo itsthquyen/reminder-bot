@@ -6,8 +6,7 @@ import vn.botnhacviec.wallet.dto.WalletView;
 import java.time.LocalDate;
 import java.util.*;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 public interface WalletService {
 

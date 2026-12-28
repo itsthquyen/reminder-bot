@@ -118,6 +118,10 @@ public class AccountGuardServiceImpl implements AccountGuardService {
                 && admins.contains(accounts.getFirst().get("external_user_id"));
     }
     @Override
+    public void requireAdmin(long userId) {
+        if (!admin(userId) || !protectedByPin(userId)) throw ApiException.forbidden(AccountGuardMessages.CAN_QUYEN_QUAN_TRI_VA);
+    }
+    @Override
     public boolean hasPassword(long id) {
         return repository.countWebPasswordByUserId(id)>0;
     }

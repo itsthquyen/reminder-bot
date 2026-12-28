@@ -1,7 +1,6 @@
 package vn.botnhacviec.expense.repository;
 
 import vn.botnhacviec.expense.dto.EditableEntry;
-import vn.botnhacviec.expense.dto.EntryPart;
 
 import java.time.*;
 import java.time.LocalDate;
@@ -9,8 +8,6 @@ import java.util.*;
 
 /** Truy vấn cơ sở dữ liệu của ExpenseEntryEditService. */
 public interface ExpenseEntryEditRepository {
-
-    void findSpendingPartByUserId(Map<Long,List<EntryPart>> result, long uid);
 
     Long countSpendingEntryByEntryId(long uid, long id);
 

@@ -16,8 +16,8 @@ import vn.botnhacviec.debt.dto.DebtPaymentTotal;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.repository.DebtLedgerRepository;
 import vn.botnhacviec.debt.service.DebtLedgerService;
-import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.service.FinancePolicyService;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;

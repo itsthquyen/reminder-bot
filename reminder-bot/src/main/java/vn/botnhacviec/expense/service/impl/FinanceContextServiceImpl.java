@@ -7,10 +7,10 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.constants.FinanceContextPatterns;
-import vn.botnhacviec.expense.dto.EntryReference;
-import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.repository.FinanceContextRepository;
 import vn.botnhacviec.expense.service.FinanceContextService;
+import vn.botnhacviec.ledger.dto.EntryReference;
+import vn.botnhacviec.ledger.dto.FinanceContext;
 
 @Service
 public final class FinanceContextServiceImpl implements FinanceContextService {

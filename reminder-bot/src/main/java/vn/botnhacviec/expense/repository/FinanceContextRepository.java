@@ -1,6 +1,6 @@
 package vn.botnhacviec.expense.repository;
 
-import vn.botnhacviec.expense.dto.EntryReference;
+import vn.botnhacviec.ledger.dto.EntryReference;
 
 import java.time.*;
 import java.util.*;

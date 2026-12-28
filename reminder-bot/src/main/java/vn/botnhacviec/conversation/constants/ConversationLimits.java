@@ -21,8 +21,6 @@ public final class ConversationLimits {
     public static final int MAX_TASK = 100;
     /** Múi giờ chỉ lệch nhau theo bội số 15 phút. */
     public static final int ZONE_STEP_MINUTES = 15;
-    public static final int FEEDBACK_KEPT_DAYS = 27;
-    public static final int FEEDBACK_SHOWN_DAYS = 6;
     public static final int MAX_FOLLOW_UP = 90;
     public static final int MAX_ADDED_WORDS = 8;
     public static final int MAX_GROUP_TEXT = 1_000;
@@ -57,4 +55,6 @@ public final class ConversationLimits {
     public static final int MAX_SPLIT_TEXT = 200;
     public static final int MAX_EVERYDAY_TEXT = 120;
     public static final int MAX_PHRASE_TEXT = 400;
+    /** Số câu người dùng gửi để dạy bot hiện ở trang quản trị. */
+    public static final int SHARED_PHRASES_SHOWN = 200;
 }

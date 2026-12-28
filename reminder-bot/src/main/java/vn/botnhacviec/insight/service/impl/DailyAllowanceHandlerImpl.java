@@ -6,7 +6,6 @@ import vn.botnhacviec.budget.constants.BudgetPatterns;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.dto.ExpenseRow;
 import vn.botnhacviec.expense.repository.ExpenseReportRepository;
 import vn.botnhacviec.expense.service.FinanceFocusService;
@@ -25,6 +24,7 @@ import vn.botnhacviec.insight.service.BudgetFocusService;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -34,8 +34,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-import static vn.botnhacviec.expense.utils.SpendingText.DAY;
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.DAY;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.insight.constants.InsightPatterns.*;
 
 /** “Hôm nay tiêu được bao nhiêu”, “mua cái 500k được không”. */

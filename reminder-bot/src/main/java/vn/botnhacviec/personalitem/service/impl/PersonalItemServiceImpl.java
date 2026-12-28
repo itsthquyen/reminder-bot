@@ -7,12 +7,12 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.expense.service.FinancePolicyService;
-import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.SpendingText;
+import vn.botnhacviec.ledger.service.FinancePolicyService;
 import vn.botnhacviec.personalitem.constants.PersonalItemCodes;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
 import vn.botnhacviec.personalitem.constants.PersonalItemLimits;
@@ -23,9 +23,9 @@ import vn.botnhacviec.personalitem.dto.PersonalItemInput;
 import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.dto.PersonalItemStats;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
-import vn.botnhacviec.personalitem.dto.RepeatDecision;
 import vn.botnhacviec.personalitem.repository.PersonalItemRepository;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
+import vn.botnhacviec.reminder.dto.RepeatDecision;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
@@ -42,7 +42,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class PersonalItemServiceImpl implements PersonalItemService {

@@ -25,6 +25,8 @@ public final class AccountGuardMessages {
     public static final String KHONG_DUOC_DOI_TRANG_THAI = "Không được đổi trạng thái tài khoản này.";
     public static final String KHONG_TIM_THAY_NGUOI_DUNG = "Không tìm thấy người dùng.";
 
+    public static final String CAN_QUYEN_QUAN_TRI_VA = "Cần quyền quản trị và PIN.";
+
     private AccountGuardMessages() {
     }
 }

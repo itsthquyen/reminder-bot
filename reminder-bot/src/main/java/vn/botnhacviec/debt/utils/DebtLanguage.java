@@ -2,13 +2,13 @@ package vn.botnhacviec.debt.utils;
 
 import vn.botnhacviec.debt.constants.DebtLanguageMessages;
 import vn.botnhacviec.debt.constants.DebtLanguagePatterns;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 
 import java.util.List;
 import java.util.regex.Pattern;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.MONEY;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.MONEY;
 
 /** Normalize a complete utterance, keeping the original spelling of the counterparty. */
 public final class DebtLanguage {

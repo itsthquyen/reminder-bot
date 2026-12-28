@@ -2,12 +2,12 @@ package vn.botnhacviec.medicine.service.impl;
 
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
+import vn.botnhacviec.language.utils.SpendingText;
 import vn.botnhacviec.medicine.constants.DoseStatus;
 import vn.botnhacviec.medicine.constants.MedicineCodes;
 import vn.botnhacviec.medicine.constants.MedicineConstants;

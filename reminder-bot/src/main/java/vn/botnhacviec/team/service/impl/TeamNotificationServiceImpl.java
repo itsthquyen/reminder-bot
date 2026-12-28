@@ -26,6 +26,11 @@ public class TeamNotificationServiceImpl implements TeamNotificationService {
     }
 
     @Override
+    public String nameOf(Long userId) {
+        return team.nameOf(userId);
+    }
+
+    @Override
     public boolean sendToGroup(Long workspaceId, OutgoingMessage m) {
         Optional<WorkspaceChat> chat = team.chatOf(workspaceId);
         if (chat.isEmpty()) {

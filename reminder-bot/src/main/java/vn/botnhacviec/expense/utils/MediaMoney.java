@@ -6,6 +6,7 @@ import vn.botnhacviec.expense.constants.MediaMoneyMessages;
 import vn.botnhacviec.expense.constants.MediaMoneyPatterns;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -14,7 +15,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 /** Dữ liệu nhận dạng chỉ tạo dòng nháp, không đi qua bộ xử lý lệnh. */
 public final class MediaMoney {

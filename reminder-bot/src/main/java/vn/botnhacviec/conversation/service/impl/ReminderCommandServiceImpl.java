@@ -12,7 +12,6 @@ import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.constants.ReminderCommandMessages;
 import vn.botnhacviec.conversation.constants.ReminderCommandPatterns;
 import vn.botnhacviec.conversation.constants.TopicKind;
-import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ItemDeletionService;
@@ -20,15 +19,17 @@ import vn.botnhacviec.conversation.service.ReminderButtonService;
 import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
-import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TimeWords;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
+import vn.botnhacviec.messaging.dto.ChatReply;
+import vn.botnhacviec.messaging.utils.ReplyBuilder;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService.CreateOutcome;
 import vn.botnhacviec.reminder.service.ReminderService;
+import vn.botnhacviec.reminder.utils.ReminderReplies;
 import vn.botnhacviec.team.service.TeamService.ChangeOutcome;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
@@ -78,7 +79,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
 
     @Override
     public void listReminders(AppUser user, AssistantService.Out out, int offset) {
-        ReplyBuilder.list(reminders.upcoming(user.getId()), user.zone(), today(user), offset).forEach(out::send);
+        ReminderReplies.list(reminders.upcoming(user.getId()), user.zone(), today(user), offset).forEach(out::send);
     }
 
     @Override
@@ -160,7 +161,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
                 conversationMemoryService.touchedReminder(ctx.account().getId(), c.reminder().getId());
                 String lunar = TimeWords.lunarNote(text, today(user)).map(n -> "\n" + n).orElse("");
                 int index = indexOf(user.getId(), c.reminder().getId());
-                var message = ReplyBuilder.created(c.reminder(), index, parsed.timeDefaulted(), c.fireAdjusted(), zone, today(user));
+                var message = ReminderReplies.created(c.reminder(), index, parsed.timeDefaulted(), c.fireAdjusted(), zone, today(user));
                 reply.send(new OutgoingMessage(message.text()+lunar+conflict,message.buttons()));
             }
         }

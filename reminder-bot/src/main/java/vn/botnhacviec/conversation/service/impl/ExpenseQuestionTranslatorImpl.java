@@ -9,7 +9,6 @@ import vn.botnhacviec.conversation.constants.ExpenseQuestionTranslatorPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
-import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.ExpenseQuestionTranslator;
 import vn.botnhacviec.conversation.utils.EverydayText;
@@ -17,6 +16,7 @@ import vn.botnhacviec.conversation.utils.MoneyMention;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
+import vn.botnhacviec.focus.dto.RecentItem;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.user.domain.AppUser;
 

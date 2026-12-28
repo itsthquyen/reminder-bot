@@ -9,13 +9,13 @@ import vn.botnhacviec.debt.constants.DebtLimits;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.debt.service.DebtReplyService;
-import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.FinanceContext;
 
 import java.time.LocalDate;
 import java.util.List;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class DebtReplyServiceImpl implements DebtReplyService {

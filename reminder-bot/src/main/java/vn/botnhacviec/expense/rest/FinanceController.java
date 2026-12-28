@@ -20,9 +20,11 @@ import vn.botnhacviec.expense.dto.MonthDto;
 import vn.botnhacviec.expense.dto.ReportDto;
 import vn.botnhacviec.expense.repository.FinanceApiRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
-import vn.botnhacviec.expense.service.FinancePolicyService;
 import vn.botnhacviec.expense.utils.XlsxWriter;
 import vn.botnhacviec.guard.service.AccountGuardService;
+import vn.botnhacviec.language.constants.SpendingTextWords;
+import vn.botnhacviec.ledger.repository.EntryPartRepository;
+import vn.botnhacviec.ledger.service.FinancePolicyService;
 import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
 
@@ -46,16 +48,18 @@ public class FinanceController {
     private final TimeProvider time;
     private final UserService users;
     private final ExpenseEntryEditService actions;
+    private final EntryPartRepository entryParts;
     private final FinancePolicyService policy;
     private final BudgetService budgets;
     private final WalletService wallets;
     private final DebtLedgerService ledger;
 
-    public FinanceController(DataSource source, FinanceApiRepository repository, CryptoService crypto, AccountGuardService guard, TimeProvider time, UserService users, ExpenseEntryEditService actions, DebtLedgerService ledger,FinancePolicyService policy,BudgetService budgets,WalletService wallets) {
+    public FinanceController(DataSource source, FinanceApiRepository repository, CryptoService crypto, AccountGuardService guard, TimeProvider time, UserService users, ExpenseEntryEditService actions, EntryPartRepository entryParts, DebtLedgerService ledger,FinancePolicyService policy,BudgetService budgets,WalletService wallets) {
         this.wallets=wallets;
         this.budgets=budgets;
         this.policy=policy;
         this.actions=actions;
+        this.entryParts = entryParts;
         this.ledger=ledger;
         this.repository = repository;
         this.crypto = crypto;
@@ -81,7 +85,7 @@ public class FinanceController {
         var trips = repository.findSpendingTripByUserId(uid);
         if (trip != null && trip != 0 && trips.stream().noneMatch(t -> t.id()==trip))
             throw ApiException.notFound(FinanceApiMessages.KHONG_CO_CHUYEN_NAY);
-        var parts=actions.parts(uid);
+        var parts=entryParts.partsOf(uid);
         var rows = repository.findEntries(uid, from, to, trip, parts);
         long income=0,expense=0;
         for(var row:rows) {
@@ -157,7 +161,7 @@ public class FinanceController {
         if (body.amount()==null || body.amount().stripTrailingZeros().scale()>0 || body.amount().signum()<=0
                 || body.amount().compareTo(BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0)
             throw ApiException.badRequest(FinanceApiMessages.NHAP_SO_DONG_NGUYEN_DUONG);
-        if (body.label()==null || body.label().isBlank() || body.label().length()>ExpenseLimits.MAX_LABEL || body.income()==null
+        if (body.label()==null || body.label().isBlank() || body.label().length()>SpendingTextWords.MAX_LABEL || body.income()==null
                 || body.day()==null || body.day().getYear()<1 || body.day().isAfter(today(uid)))
             throw ApiException.badRequest(FinanceApiMessages.KIEM_TRA_MO_TA_LOAI);
         policy.check(uid);

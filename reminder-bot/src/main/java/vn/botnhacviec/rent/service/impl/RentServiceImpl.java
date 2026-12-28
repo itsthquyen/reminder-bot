@@ -4,10 +4,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.rent.constants.RentConstants;
 import vn.botnhacviec.rent.constants.RentMessages;
@@ -37,7 +37,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 @Service
 @Transactional

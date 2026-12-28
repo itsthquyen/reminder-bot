@@ -6,11 +6,10 @@ câu chữ phải ở constants | language/utils/VietnameseTimeParser.java | 1
 câu chữ phải ở constants | messagedraft/service/impl/DraftEditorImpl.java | 3
 câu chữ phải ở constants | reminder/service/impl/ReminderServiceImpl.java | 1
 câu chữ phải ở constants | rent/service/impl/RentHandlerImpl.java | 2
-dòng quá 160 ký tự | account/repository/impl/AccountGuardRepositoryImpl.java | 2
+dòng quá 160 ký tự | account/config/AuthInterceptor.java | 1
 dòng quá 160 ký tự | account/repository/impl/PersonalDataRepositoryImpl.java | 6
 dòng quá 160 ký tự | account/repository/impl/PersonalTableRepositoryImpl.java | 12
-dòng quá 160 ký tự | account/rest/AccountController.java | 2
-dòng quá 160 ký tự | account/service/impl/AccountGuardServiceImpl.java | 3
+dòng quá 160 ký tự | account/rest/AccountController.java | 3
 dòng quá 160 ký tự | account/service/impl/PasswordServiceImpl.java | 1
 dòng quá 160 ký tự | aihelp/service/impl/AiGuesserImpl.java | 4
 dòng quá 160 ký tự | aihelp/service/impl/AiHelpHandlerImpl.java | 6
@@ -29,14 +28,13 @@ dòng quá 160 ký tự | bankstatement/service/impl/StatementImportServiceImpl.
 dòng quá 160 ký tự | bankstatement/service/impl/StatementReviewDialogueImpl.java | 19
 dòng quá 160 ký tự | bankstatement/utils/StatementTableParser.java | 3
 dòng quá 160 ký tự | bankstatement/utils/StatementView.java | 5
-dòng quá 160 ký tự | briefing/service/impl/BriefingServiceImpl.java | 6
+dòng quá 160 ký tự | briefing/service/impl/BriefingServiceImpl.java | 7
 dòng quá 160 ký tự | budget/repository/BudgetRepository.java | 1
 dòng quá 160 ký tự | budget/repository/impl/BudgetRepositoryImpl.java | 4
 dòng quá 160 ký tự | budget/service/impl/BudgetServiceImpl.java | 3
 dòng quá 160 ký tự | calendarfeed/rest/CalendarFeedController.java | 1
 dòng quá 160 ký tự | calendarfeed/service/impl/CalendarFeedHandlerImpl.java | 13
 dòng quá 160 ký tự | calendarfeed/service/impl/CalendarFeedServiceImpl.java | 3
-dòng quá 160 ký tự | conversation/repository/impl/ConversationFeedbackRepositoryImpl.java | 3
 dòng quá 160 ký tự | conversation/service/impl/AgendaPhraseTranslatorImpl.java | 14
 dòng quá 160 ký tự | conversation/service/impl/AssistantOutputServiceImpl.java | 1
 dòng quá 160 ký tự | conversation/service/impl/BriefingSettingServiceImpl.java | 1
@@ -58,7 +56,6 @@ dòng quá 160 ký tự | conversation/service/impl/ItemDeletionServiceImpl.java
 dòng quá 160 ký tự | conversation/service/impl/ItemEditServiceImpl.java | 8
 dòng quá 160 ký tự | conversation/service/impl/LearnedPhraseServiceImpl.java | 9
 dòng quá 160 ký tự | conversation/service/impl/MediaDraftServiceImpl.java | 4
-dòng quá 160 ký tự | conversation/service/impl/MessageSendingServiceImpl.java | 1
 dòng quá 160 ký tự | conversation/service/impl/MoneyFollowUpResolverImpl.java | 42
 dòng quá 160 ký tự | conversation/service/impl/MoneyPhraseTranslatorImpl.java | 42
 dòng quá 160 ký tự | conversation/service/impl/NoteFollowUpResolverImpl.java | 6
@@ -81,7 +78,6 @@ dòng quá 160 ký tự | conversation/utils/EverydayText.java | 5
 dòng quá 160 ký tự | conversation/utils/FollowUpText.java | 3
 dòng quá 160 ký tự | conversation/utils/ItemEditText.java | 1
 dòng quá 160 ký tự | conversation/utils/PhraseMasker.java | 1
-dòng quá 160 ký tự | conversation/utils/ReplyBuilder.java | 1
 dòng quá 160 ký tự | daily/service/impl/DailyInfoServiceImpl.java | 13
 dòng quá 160 ký tự | daily/service/impl/ForecastServiceImpl.java | 2
 dòng quá 160 ký tự | dashboard/service/impl/DashboardServiceImpl.java | 1
@@ -107,6 +103,7 @@ dòng quá 160 ký tự | expense/repository/impl/FinanceContextRepositoryImpl.j
 dòng quá 160 ký tự | expense/repository/impl/FinanceReplyDeliveryRepositoryImpl.java | 1
 dòng quá 160 ký tự | expense/repository/impl/MoneyPlanRepositoryImpl.java | 4
 dòng quá 160 ký tự | expense/rest/FinanceController.java | 8
+dòng quá 160 ký tự | expense/rest/WalletController.java | 2
 dòng quá 160 ký tự | expense/service/impl/ExpenseBatchServiceImpl.java | 10
 dòng quá 160 ký tự | expense/service/impl/ExpenseConversationServiceImpl.java | 8
 dòng quá 160 ký tự | expense/service/impl/ExpenseEntryDialogueServiceImpl.java | 13
@@ -119,11 +116,10 @@ dòng quá 160 ký tự | expense/service/impl/FinanceReplyDeliveryServiceImpl.j
 dòng quá 160 ký tự | expense/service/impl/MoneyPlanServiceImpl.java | 5
 dòng quá 160 ký tự | expense/service/impl/TransactionInterpreterServiceImpl.java | 5
 dòng quá 160 ký tự | expense/utils/ExpenseCommandParser.java | 2
-dòng quá 160 ký tự | expense/utils/MoneyIntent.java | 7
-dòng quá 160 ký tự | expense/utils/SpendingText.java | 4
 dòng quá 160 ký tự | expense/utils/XlsxWriter.java | 1
 dòng quá 160 ký tự | feature/service/impl/GroupContextServiceImpl.java | 1
 dòng quá 160 ký tự | feature/service/impl/GroupFeatureRouterImpl.java | 3
+dòng quá 160 ký tự | feedback/repository/impl/ConversationFeedbackRepositoryImpl.java | 3
 dòng quá 160 ký tự | flashcard/dto/CardState.java | 1
 dòng quá 160 ký tự | flashcard/dto/ReviewSession.java | 2
 dòng quá 160 ký tự | flashcard/service/impl/FlashcardHandlerImpl.java | 22
@@ -134,6 +130,8 @@ dòng quá 160 ký tự | flashcard/service/impl/FlashcardSessionServiceImpl.jav
 dòng quá 160 ký tự | flashcard/utils/FlashcardView.java | 2
 dòng quá 160 ký tự | flashcard/utils/SpacedRepetitionCalculator.java | 1
 dòng quá 160 ký tự | focus/repository/impl/ConversationFocusRepositoryImpl.java | 2
+dòng quá 160 ký tự | guard/repository/impl/AccountGuardRepositoryImpl.java | 2
+dòng quá 160 ký tự | guard/service/impl/AccountGuardServiceImpl.java | 3
 dòng quá 160 ký tự | healthmetric/service/impl/HealthMetricHandlerImpl.java | 21
 dòng quá 160 ký tự | healthmetric/service/impl/HealthMetricServiceImpl.java | 3
 dòng quá 160 ký tự | healthmetric/service/impl/HealthReportReaderImpl.java | 20
@@ -162,9 +160,11 @@ dòng quá 160 ký tự | language/utils/MoneyWords.java | 5
 dòng quá 160 ký tự | language/utils/NaturalVietnamese.java | 5
 dòng quá 160 ký tự | language/utils/NoteLanguage.java | 4
 dòng quá 160 ký tự | language/utils/ReminderLanguage.java | 5
+dòng quá 160 ký tự | language/utils/SpendingText.java | 4
 dòng quá 160 ký tự | language/utils/SpokenAmount.java | 2
 dòng quá 160 ký tự | language/utils/TimeWords.java | 8
 dòng quá 160 ký tự | language/utils/VietnameseTimeParser.java | 8
+dòng quá 160 ký tự | ledger/utils/MoneyIntent.java | 7
 dòng quá 160 ký tự | linkdigest/service/impl/LinkDigestHandlerImpl.java | 12
 dòng quá 160 ký tự | linkdigest/service/impl/PageFetcherImpl.java | 2
 dòng quá 160 ký tự | linkdigest/utils/PageReader.java | 1
@@ -188,6 +188,7 @@ dòng quá 160 ký tự | medicine/utils/MedicineView.java | 1
 dòng quá 160 ký tự | messagedraft/service/impl/DraftEditorImpl.java | 20
 dòng quá 160 ký tự | messagedraft/service/impl/DraftWriterImpl.java | 3
 dòng quá 160 ký tự | messagedraft/service/impl/MessageDraftHandlerImpl.java | 11
+dòng quá 160 ký tự | messaging/service/impl/MessageSendingServiceImpl.java | 1
 dòng quá 160 ký tự | nag/repository/impl/NagRepositoryImpl.java | 1
 dòng quá 160 ký tự | nag/service/impl/NagHandlerImpl.java | 4
 dòng quá 160 ký tự | note/service/impl/AssistantServiceImpl.java | 5
@@ -222,6 +223,7 @@ dòng quá 160 ký tự | planner/utils/CommandReader.java | 1
 dòng quá 160 ký tự | planner/utils/PlannerScreens.java | 3
 dòng quá 160 ký tự | pomodoro/service/impl/PomodoroHandlerImpl.java | 22
 dòng quá 160 ký tự | pomodoro/service/impl/PomodoroServiceImpl.java | 3
+dòng quá 160 ký tự | reminder/utils/ReminderReplies.java | 1
 dòng quá 160 ký tự | rent/service/impl/RentBillDialogueImpl.java | 19
 dòng quá 160 ký tự | rent/service/impl/RentHandlerImpl.java | 12
 dòng quá 160 ký tự | rent/service/impl/RentServiceImpl.java | 5
@@ -267,7 +269,6 @@ dòng quá 160 ký tự | voicereply/service/impl/SpeechSynthesisServiceImpl.jav
 dòng quá 160 ký tự | voicereply/service/impl/VoiceReplyHandlerImpl.java | 9
 dòng quá 160 ký tự | voicereply/service/impl/VoiceReplyServiceImpl.java | 2
 dòng quá 160 ký tự | voicereply/utils/SpokenTextFormatter.java | 2
-dòng quá 160 ký tự | wallet/rest/WalletController.java | 2
 dòng quá 160 ký tự | weatheralert/service/impl/RainAlertHandlerImpl.java | 18
 dòng quá 160 ký tự | weatheralert/service/impl/RainAlertServiceImpl.java | 5
 dòng quá 160 ký tự | weatheralert/service/impl/RainQuestionReaderImpl.java | 9
@@ -275,63 +276,6 @@ dòng quá 160 ký tự | weatheralert/service/impl/WeatherRuleHandlerImpl.java 
 dòng quá 160 ký tự | weatheralert/service/impl/WeatherRuleServiceImpl.java | 3
 dòng quá 160 ký tự | weatheralert/utils/WeatherRuleView.java | 5
 dòng quá 160 ký tự | webapp/service/impl/WebAppHandlerImpl.java | 10
-gói nằm trong cụm gọi vòng | account | 1
-gói nằm trong cụm gọi vòng | aihelp | 1
-gói nằm trong cụm gọi vòng | briefing | 1
-gói nằm trong cụm gọi vòng | budget | 1
-gói nằm trong cụm gọi vòng | calendarfeed | 1
-gói nằm trong cụm gọi vòng | channel | 1
-gói nằm trong cụm gọi vòng | common | 1
-gói nằm trong cụm gọi vòng | config | 1
-gói nằm trong cụm gọi vòng | conversation | 1
-gói nằm trong cụm gọi vòng | daily | 1
-gói nằm trong cụm gọi vòng | debt | 1
-gói nằm trong cụm gọi vòng | expense | 1
-gói nằm trong cụm gọi vòng | feature | 1
-gói nằm trong cụm gọi vòng | focus | 1
-gói nằm trong cụm gọi vòng | language | 1
-gói nằm trong cụm gọi vòng | marketprice | 1
-gói nằm trong cụm gọi vòng | note | 1
-gói nằm trong cụm gọi vòng | personalfile | 1
-gói nằm trong cụm gọi vòng | personalitem | 1
-gói nằm trong cụm gọi vòng | phraseguess | 1
-gói nằm trong cụm gọi vòng | planner | 1
-gói nằm trong cụm gọi vòng | reminder | 1
-gói nằm trong cụm gọi vòng | shopping | 1
-gói nằm trong cụm gọi vòng | team | 1
-gói nằm trong cụm gọi vòng | teamfund | 1
-gói nằm trong cụm gọi vòng | teampoll | 1
-gói nằm trong cụm gọi vòng | timetable | 1
-gói nằm trong cụm gọi vòng | transferqr | 1
-gói nằm trong cụm gọi vòng | user | 1
-gói nằm trong cụm gọi vòng | voicereply | 1
-gói nằm trong cụm gọi vòng | wallet | 1
-hai gói gọi vòng | account ↔ config | 1
-hai gói gọi vòng | account ↔ conversation | 1
-hai gói gọi vòng | account ↔ expense | 1
-hai gói gọi vòng | account ↔ note | 1
-hai gói gọi vòng | account ↔ user | 1
-hai gói gọi vòng | budget ↔ expense | 1
-hai gói gọi vòng | calendarfeed ↔ planner | 1
-hai gói gọi vòng | channel ↔ config | 1
-hai gói gọi vòng | channel ↔ conversation | 1
-hai gói gọi vòng | channel ↔ user | 1
-hai gói gọi vòng | common ↔ config | 1
-hai gói gọi vòng | config ↔ reminder | 1
-hai gói gọi vòng | config ↔ team | 1
-hai gói gọi vòng | conversation ↔ expense | 1
-hai gói gọi vòng | conversation ↔ reminder | 1
-hai gói gọi vòng | conversation ↔ team | 1
-hai gói gọi vòng | conversation ↔ user | 1
-hai gói gọi vòng | debt ↔ expense | 1
-hai gói gọi vòng | expense ↔ user | 1
-hai gói gọi vòng | expense ↔ wallet | 1
-hai gói gọi vòng | note ↔ user | 1
-hai gói gọi vòng | personalitem ↔ reminder | 1
-hai gói gọi vòng | planner ↔ reminder | 1
-hai gói gọi vòng | reminder ↔ team | 1
-hai gói gọi vòng | reminder ↔ user | 1
-hai gói gọi vòng | team ↔ user | 1
 hàm quá 20 nhánh | briefing/service/impl/BriefingServiceImpl.java briefing | 27
 hàm quá 20 nhánh | briefing/service/impl/BriefingServiceImpl.java process | 21
 hàm quá 20 nhánh | budget/service/impl/BudgetServiceImpl.java handle | 58
@@ -393,16 +337,16 @@ hàm quá 20 nhánh | expense/service/impl/MoneyPlanServiceImpl.java commit | 24
 hàm quá 20 nhánh | expense/service/impl/MoneyPlanServiceImpl.java parse | 96
 hàm quá 20 nhánh | expense/service/impl/TransactionInterpreterServiceImpl.java prepare | 40
 hàm quá 20 nhánh | expense/utils/MediaMoney.java receipt | 22
-hàm quá 20 nhánh | expense/utils/MoneyIntent.java detect | 64
-hàm quá 20 nhánh | expense/utils/SpendingText.java parse | 22
 hàm quá 20 nhánh | language/utils/DialogueVietnamese.java expand | 24
 hàm quá 20 nhánh | language/utils/MoneyWords.java amount | 52
 hàm quá 20 nhánh | language/utils/MoneyWords.java small | 30
 hàm quá 20 nhánh | language/utils/NaturalVietnamese.java expand | 57
+hàm quá 20 nhánh | language/utils/SpendingText.java parse | 22
 hàm quá 20 nhánh | language/utils/SpokenAmount.java number | 23
 hàm quá 20 nhánh | language/utils/TimeWords.java lunar | 21
 hàm quá 20 nhánh | language/utils/TimeWords.java refusal | 22
 hàm quá 20 nhánh | language/utils/VietnameseTimeParser.java parse | 196
+hàm quá 20 nhánh | ledger/utils/MoneyIntent.java detect | 64
 hàm quá 20 nhánh | linkdigest/utils/PublicAddress.java publicV4 | 25
 hàm quá 20 nhánh | medicine/service/impl/MedicineHandlerImpl.java declare | 21
 hàm quá 20 nhánh | note/utils/ImageTypeDetector.java mediaType | 22
@@ -450,28 +394,27 @@ lớp cần quá 10 thành phần | conversation/service/impl/ConversationServic
 lớp cần quá 10 thành phần | conversation/service/impl/EverydayPhraseServiceImpl.java | 13
 lớp cần quá 10 thành phần | conversation/service/impl/FirstStepServiceImpl.java | 15
 lớp cần quá 10 thành phần | conversation/service/impl/UnderstandingServiceImpl.java | 22
+lớp cần quá 10 thành phần | dashboard/service/impl/DashboardServiceImpl.java | 11
+lớp cần quá 10 thành phần | expense/rest/FinanceController.java | 11
 lớp cần quá 10 thành phần | expense/service/impl/ExpenseConversationServiceImpl.java | 15
 lớp cần quá 10 thành phần | expense/service/impl/ExpenseReportServiceImpl.java | 11
 lớp cần quá 10 thành phần | expense/service/impl/ExpenseTurnServiceImpl.java | 11
 lớp cần quá 10 thành phần | planner/service/impl/PlannerServiceImpl.java | 11
-lớp cần quá 10 thành phần | reminder/service/impl/ReminderDeliveryServiceImpl.java | 14
+lớp cần quá 10 thành phần | reminder/service/impl/ReminderDeliveryServiceImpl.java | 15
 lớp cần quá 10 thành phần | team/service/impl/TeamSummaryServiceImpl.java | 11
-lớp cần quá 10 thành phần | user/service/impl/UserServiceImpl.java | 16
 lớp quá 400 dòng | language/utils/VietnameseTimeParser.java | 749
 mẫu nhận dạng phải ở constants | conversation/service/impl/MoneyFollowUpResolverImpl.java | 1
 mẫu nhận dạng phải ở constants | conversation/utils/PhraseMasker.java | 1
 mẫu nhận dạng phải ở constants | debt/service/impl/DebtConversationServiceImpl.java | 1
 mẫu nhận dạng phải ở constants | debt/utils/DebtLanguage.java | 4
 mẫu nhận dạng phải ở constants | expense/utils/ExpenseCommandParser.java | 6
-mẫu nhận dạng phải ở constants | expense/utils/MoneyIntent.java | 1
-mẫu nhận dạng phải ở constants | expense/utils/SpendingText.java | 4
 mẫu nhận dạng phải ở constants | language/utils/ChatLanguage.java | 16
 mẫu nhận dạng phải ở constants | language/utils/NaturalVietnamese.java | 2
 mẫu nhận dạng phải ở constants | language/utils/NoteLanguage.java | 5
+mẫu nhận dạng phải ở constants | language/utils/SpendingText.java | 4
+mẫu nhận dạng phải ở constants | ledger/utils/MoneyIntent.java | 1
 mẫu nhận dạng phải ở constants | note/utils/NoteSearchRanker.java | 22
 mẫu nhận dạng phải ở constants | note/utils/NoteVocabulary.java | 1
-tên gói viết thẳng trong mã | calendarfeed/service/impl/CalendarFeedServiceImpl.java | 1
 tên gói viết thẳng trong mã | conversation/service/impl/GroupFeatureReplyServiceImpl.java | 5
 tên gói viết thẳng trong mã | feature/service/impl/FeatureRouterServiceImpl.java | 2
-tên gói viết thẳng trong mã | reminder/service/impl/ReminderDeliveryServiceImpl.java | 2
 tên gói viết thẳng trong mã | team/service/impl/TeamServiceImpl.java | 1

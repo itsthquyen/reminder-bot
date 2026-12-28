@@ -1,5 +1,6 @@
 package vn.botnhacviec.account.service.impl;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
@@ -11,8 +12,8 @@ import vn.botnhacviec.account.service.PersonalDataService;
 import vn.botnhacviec.account.service.PersonalTableService;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.guard.service.AccountGuardService;
-import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
+import vn.botnhacviec.user.dto.ContextForgotten;
 
 import java.io.*;
 import java.util.*;
@@ -25,18 +26,18 @@ public class PersonalDataServiceImpl implements PersonalDataService {
     private final AccountGuardService guard;
     private final CryptoService crypto;
     private final NoteService notes;
-    private final AssistantService assistant;
+    private final ApplicationEventPublisher events;
     private final ObjectMapper json;
     private final PersonalTableService personalTables;
 
     public PersonalDataServiceImpl(DataSource source, PersonalDataRepository repository, AccountGuardService guard, CryptoService crypto, NoteService notes,
-                        AssistantService assistant, ObjectMapper json, PersonalTableService personalTables) {
+                        ApplicationEventPublisher events, ObjectMapper json, PersonalTableService personalTables) {
         this.personalTables = personalTables;
         this.repository = repository;
         this.guard = guard;
         this.crypto = crypto;
         this.notes = notes;
-        this.assistant = assistant;
+        this.events = events;
         this.json = json;
     }
 
@@ -131,6 +132,6 @@ public class PersonalDataServiceImpl implements PersonalDataService {
         if(personalTables.stillShared(uid) || repository.countTaskByCreatedBy(uid)>0)
             repository.anonymizeUser(uid, PersonalDataMessages.DELETED_USER_NAME);
         else repository.deleteAppUserById(uid);
-        assistant.clearMemory(uid);
+        events.publishEvent(new ContextForgotten(uid, List.of()));
     }
 }

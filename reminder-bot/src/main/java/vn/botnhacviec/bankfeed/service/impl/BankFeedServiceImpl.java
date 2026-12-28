@@ -19,8 +19,8 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AppProperties;
-import vn.botnhacviec.conversation.service.UserNotificationService;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.wallet.service.WalletService;
 

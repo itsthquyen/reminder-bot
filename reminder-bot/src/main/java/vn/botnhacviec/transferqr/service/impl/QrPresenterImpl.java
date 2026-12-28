@@ -14,7 +14,7 @@ import vn.botnhacviec.transferqr.dto.QrRequest;
 import vn.botnhacviec.transferqr.service.QrPresenter;
 import vn.botnhacviec.transferqr.service.TransferQrService;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 @Service
 public class QrPresenterImpl implements QrPresenter {

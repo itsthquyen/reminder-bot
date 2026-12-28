@@ -1,6 +1,6 @@
 package vn.botnhacviec.conversation.service;
 
-import vn.botnhacviec.conversation.dto.ChatReply;
+import vn.botnhacviec.messaging.dto.ChatReply;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.user.dto.UserContext;
 

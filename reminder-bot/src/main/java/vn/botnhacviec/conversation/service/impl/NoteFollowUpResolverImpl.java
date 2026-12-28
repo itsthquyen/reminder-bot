@@ -7,13 +7,13 @@ import vn.botnhacviec.conversation.constants.NoteFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.NoteFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
-import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.NoteFollowUpResolver;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.conversation.utils.ItemEditText;
 import vn.botnhacviec.conversation.utils.MoneyMention;
+import vn.botnhacviec.focus.dto.RecentItem;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.user.domain.AppUser;
 

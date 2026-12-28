@@ -15,7 +15,6 @@ import vn.botnhacviec.bankstatement.repository.StatementEntryRepository;
 import vn.botnhacviec.bankstatement.service.StatementImportService;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
@@ -25,13 +24,14 @@ import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.feature.utils.PersonNames;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
 
 import static vn.botnhacviec.bankfeed.constants.BankFeedPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 @Service
 public class BankEventDialogueImpl implements BankEventDialogue {

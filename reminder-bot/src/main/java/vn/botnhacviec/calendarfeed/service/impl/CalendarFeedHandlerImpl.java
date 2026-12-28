@@ -7,7 +7,6 @@ import vn.botnhacviec.calendarfeed.constants.CalendarFeedMessages;
 import vn.botnhacviec.calendarfeed.constants.CalendarFeedWords;
 import vn.botnhacviec.calendarfeed.domain.CalendarFeed;
 import vn.botnhacviec.calendarfeed.service.CalendarFeedService;
-import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ResultFields;
 import vn.botnhacviec.feature.dto.FeatureContext;
@@ -15,6 +14,9 @@ import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.dto.RecentItem;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;
 
@@ -39,13 +41,13 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
 
     private final CalendarFeedService feeds;
     private final ReminderService reminders;
-    private final ConversationMemoryService memory;
+    private final ConversationFocusService focus;
     private final FeatureContextService contexts;
 
-    public CalendarFeedHandlerImpl(CalendarFeedService feeds, ReminderService reminders, ConversationMemoryService memory, FeatureContextService contexts) {
+    public CalendarFeedHandlerImpl(CalendarFeedService feeds, ReminderService reminders, ConversationFocusService focus, FeatureContextService contexts) {
         this.feeds = feeds;
         this.reminders = reminders;
-        this.memory = memory;
+        this.focus = focus;
         this.contexts = contexts;
     }
 
@@ -152,7 +154,8 @@ public class CalendarFeedHandlerImpl implements FeatureHandler {
 
     /** Lịch vừa nói tới, hoặc lịch mới đặt nhất. */
     private Optional<Reminder> latest(FeatureMessage message) {
-        Long recent = memory.recent(message.accountId()).reminder();
+        var touched = focus.get(message.accountId(), FocusSlot.RECENT_ITEM, RecentItem.class);
+        Long recent = touched == null ? null : touched.reminder();
         var upcoming = reminders.upcoming(message.userId());
         return upcoming.stream().filter(r -> r.getId().equals(recent)).findFirst().or(() -> upcoming.stream().max(Comparator.comparing(Reminder::getId)));
     }

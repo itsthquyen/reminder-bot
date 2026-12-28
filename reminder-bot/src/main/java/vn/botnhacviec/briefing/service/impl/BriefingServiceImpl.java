@@ -13,7 +13,6 @@ import vn.botnhacviec.channel.ChannelRegistry;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.daily.service.DailyInfoService;
 import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.marketprice.service.MarketNewsService;
@@ -22,6 +21,7 @@ import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;
+import vn.botnhacviec.reminder.utils.ReminderReplies;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.user.repository.ChannelAccountRepository;
@@ -100,7 +100,7 @@ public class BriefingServiceImpl implements BriefingService {
         // Lấy thời tiết, tin, giá trước khi vào giao dịch; nguồn lỗi thì gửi phần còn lại
         String extra = evening ? "" : morningNews(u);
         if (!personal && items.isEmpty() && extra.isEmpty()) return false;
-        OutgoingMessage message = join(personal ? briefing(organizer.view(u.getId()), items, u, evening) : ReplyBuilder.digest(items, u.zone(), today), extra);
+        OutgoingMessage message = join(personal ? briefing(organizer.view(u.getId()), items, u, evening) : ReminderReplies.digest(items, u.zone(), today), extra);
         OutgoingMessage locked = items.isEmpty() && !extra.isEmpty() ? OutgoingMessage.of(extra) : join(OutgoingMessage.of(BriefingMessages.BAN_CO_VIEC_HOM_NAY), extra);
         // Kiểm tra lại dưới khóa để hai tiến trình không cùng gửi một khung giờ.
         boolean claimed = Boolean.TRUE.equals(tx.execute(s -> users.findLockedById(u.getId()).map(current -> {

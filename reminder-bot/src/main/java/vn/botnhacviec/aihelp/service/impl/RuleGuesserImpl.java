@@ -18,7 +18,7 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 
 import static vn.botnhacviec.aihelp.constants.HardPhrasePatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 /** Đoán bằng mẫu câu, miễn phí và không gửi gì ra ngoài. */
 @Service("ruleGuesser")

@@ -3,45 +3,39 @@ package vn.botnhacviec.expense.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.ExpenseCodes;
 import vn.botnhacviec.expense.constants.ExpenseEntryEditMessages;
 import vn.botnhacviec.expense.constants.ExpenseEntryEditPatterns;
 import vn.botnhacviec.expense.constants.ExpenseLimits;
 import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.dto.EditableEntry;
-import vn.botnhacviec.expense.dto.EntryPart;
-import vn.botnhacviec.expense.dto.FinanceContext;
-import vn.botnhacviec.expense.dto.PendingFinanceAction;
 import vn.botnhacviec.expense.repository.ExpenseEntryEditRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryEditService;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.dto.EntryPart;
+import vn.botnhacviec.ledger.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.PendingFinanceAction;
+import vn.botnhacviec.ledger.repository.EntryPartRepository;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
     private final ExpenseEntryEditRepository repository;
     private final CryptoService crypto;
+    private final EntryPartRepository parts;
 
-    public ExpenseEntryEditServiceImpl(ExpenseEntryEditRepository repository,CryptoService crypto) {
+    public ExpenseEntryEditServiceImpl(ExpenseEntryEditRepository repository,CryptoService crypto, EntryPartRepository parts) {
         this.repository = repository;
         this.crypto=crypto;
-    }
-
-    @Override
-    public Map<Long,List<EntryPart>> parts(long uid) {
-        Map<Long,List<EntryPart>> result=new HashMap<>();
-        repository.findSpendingPartByUserId(result, uid);
-        return result;
+        this.parts = parts;
     }
 
     @Override
@@ -107,7 +101,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         if(!choose && !commit && (!ExpenseEntryEditPatterns.SUA_THANH.matcher(f).matches() || s.entry==0 || f.contains("?"))) return null;
         long id=choose||commit?p.target():s.entry;
         long version=choose||commit?p.revision():s.revision;
-        var original=parts(uid).getOrDefault(id,List.of());
+        var original=parts.partsOf(uid).getOrDefault(id,List.of());
         if(original.isEmpty()) return choose||commit?ExpenseEntryEditPatterns.STALE:null;
         String command=choose||commit?p.text():f;
         int pos=command.lastIndexOf(" thanh ");
@@ -217,7 +211,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         String shortForm=ChatLanguage.fold(text);
         if(s.entry!=0 && !text.contains("?") && !text.contains("\n") &&
                 ExpenseEntryEditPatterns.CON_LAI_LA_VE.matcher(shortForm).matches()) {
-            boolean remaining=parts(uid).getOrDefault(s.entry,List.of()).stream().anyMatch(EntryPart::remainder);
+            boolean remaining=parts.partsOf(uid).getOrDefault(s.entry,List.of()).stream().anyMatch(EntryPart::remainder);
             if(remaining) {
                 if(shortForm.startsWith(ExpenseWords.CON_LAI_)) text=ExpenseEntryEditMessages.CON_LAI_LA.formatted(text.substring("con lai ".length()));
                 else text=ExpenseEntryEditMessages.TRONG_DO.formatted(text);
@@ -282,7 +276,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
         String message;
         List<EntryPart> allocation=new ArrayList<>();
         if(split) {
-            var old=parts(uid).getOrDefault(id,List.of());
+            var old=parts.partsOf(uid).getOrDefault(id,List.of());
             if(f.startsWith(ExpenseWords.CON_LAI_LA_)) {
                 String name=text.substring(11).strip();
                 if(name.isBlank() || name.length()>ExpenseLimits.MAX_TRIP_NAME || MoneyIntent.money(f)) return ExpenseEntryEditMessages.CHI_GUI_TEN_CHO_PHAN;
@@ -307,7 +301,7 @@ public class ExpenseEntryEditServiceImpl implements ExpenseEntryEditService {
             message=out.toString();
             if(message.length()>ExpenseLimits.MAX_REPLY) return ExpenseEntryEditMessages.DANH_SACH_QUA_DAI_HAY;
         } else if(refund) {
-            if(parts(uid).containsKey(id)) return ExpenseEntryEditMessages.KHOAN_NAY_DA_TACH_CHUA;
+            if(parts.partsOf(uid).containsKey(id)) return ExpenseEntryEditMessages.KHOAN_NAY_DA_TACH_CHUA;
             long returned=repository.sumSpendingEntryByUserIdAndRefundOf(uid, id);
             if(value>item.amount()-returned) return ExpenseEntryEditMessages.TIEN_HOAN_VUOT_GIA_TRI.formatted(money(item.amount()-returned));
             message=ExpenseEntryEditMessages.HOAN_CHO_CHI_RONG_CON.formatted(money(value), id, item.label(), money(item.amount()-returned-value));

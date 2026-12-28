@@ -28,7 +28,7 @@ import java.util.Optional;
 
 import static vn.botnhacviec.bankfeed.constants.BankFeedPatterns.ACCEPT;
 import static vn.botnhacviec.bankfeed.constants.BankFeedPatterns.SKIP;
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 @Service
 @Transactional

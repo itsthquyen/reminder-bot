@@ -1,7 +1,7 @@
 package vn.botnhacviec.debt.service;
 
 import vn.botnhacviec.debt.dto.DebtView;
-import vn.botnhacviec.expense.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.FinanceContext;
 
 import java.time.LocalDate;
 import java.util.List;

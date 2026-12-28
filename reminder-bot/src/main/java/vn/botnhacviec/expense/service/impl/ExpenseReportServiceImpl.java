@@ -10,29 +10,29 @@ import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.debt.service.DebtConversationService;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.debt.utils.DebtLanguage;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.ExpenseCommandParserPatterns;
 import vn.botnhacviec.expense.constants.ExpenseLimits;
 import vn.botnhacviec.expense.constants.ExpenseReportMessages;
 import vn.botnhacviec.expense.constants.ExpenseReportPatterns;
 import vn.botnhacviec.expense.constants.ExpenseWords;
-import vn.botnhacviec.expense.constants.IncomeSource;
-import vn.botnhacviec.expense.constants.ReportScope;
-import vn.botnhacviec.expense.dto.EntryReference;
 import vn.botnhacviec.expense.dto.ExpenseRow;
-import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.dto.WebReportKey;
 import vn.botnhacviec.expense.dto.WebReportState;
 import vn.botnhacviec.expense.repository.ExpenseReportRepository;
-import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.service.MoneyPlanService;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.constants.IncomeSource;
+import vn.botnhacviec.ledger.constants.ReportScope;
+import vn.botnhacviec.ledger.dto.EntryReference;
+import vn.botnhacviec.ledger.dto.FinanceContext;
+import vn.botnhacviec.ledger.repository.EntryPartRepository;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.wallet.service.WalletService;
@@ -47,7 +47,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class ExpenseReportServiceImpl implements ExpenseReportService {
@@ -62,7 +62,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
     private final DebtConversationService debts;
     private final BudgetService budgets;
     private final NoteService notes;
-    private final ExpenseEntryEditService actions;
+    private final EntryPartRepository entryParts;
     private final DebtLedgerService ledger;
 
     public ExpenseReportServiceImpl(
@@ -75,7 +75,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
             DebtConversationService debts,
             BudgetService budgets,
             NoteService notes,
-            ExpenseEntryEditService actions,
+            EntryPartRepository entryParts,
             DebtLedgerService ledger) {
         this.memory = memory;
         this.repository = repository;
@@ -86,7 +86,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         this.debts = debts;
         this.budgets = budgets;
         this.notes = notes;
-        this.actions = actions;
+        this.entryParts = entryParts;
         this.ledger = ledger;
     }
 
@@ -252,7 +252,7 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
         var expenseGroups = new TreeMap<String,Long>();
         var expenseItems = new TreeMap<String,TreeMap<String,Long>>();
         if (scope != ReportScope.INCOME) {
-            var parts = actions.parts(uid);
+            var parts = entryParts.partsOf(uid);
             var selected = new ArrayList<ExpenseRow>();
             for (var row : rows) {
                 if (row.income()) continue;

@@ -2,7 +2,7 @@ package vn.botnhacviec.budget.repository;
 
 import vn.botnhacviec.budget.dto.BudgetLimit;
 import vn.botnhacviec.budget.dto.CategoryRule;
-import vn.botnhacviec.expense.dto.EntryPart;
+import vn.botnhacviec.ledger.dto.EntryPart;
 
 import java.time.*;
 import java.time.LocalDate;

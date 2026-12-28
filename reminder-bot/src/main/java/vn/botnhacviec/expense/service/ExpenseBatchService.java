@@ -8,8 +8,7 @@ import vn.botnhacviec.user.domain.AppUser;
 import java.time.*;
 import java.util.*;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 public interface ExpenseBatchService {
 

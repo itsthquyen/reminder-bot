@@ -5,9 +5,6 @@ import vn.botnhacviec.expense.dto.DebtBalance;
 import java.util.List;
 import java.util.Optional;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
-
 public interface FinanceFocusService {
 
     /** Bot đang hỏi thêm điều gì về tiền: UNIT, DIRECTION…, null nếu không hỏi gì. */

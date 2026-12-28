@@ -4,9 +4,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import vn.botnhacviec.debt.utils.DebtLanguage;
-import vn.botnhacviec.expense.constants.SpendingTextPatterns;
-import vn.botnhacviec.expense.utils.SpendingText;
+import vn.botnhacviec.language.constants.SpendingTextPatterns;
 import vn.botnhacviec.language.utils.NaturalVietnamese;
+import vn.botnhacviec.language.utils.SpendingText;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;

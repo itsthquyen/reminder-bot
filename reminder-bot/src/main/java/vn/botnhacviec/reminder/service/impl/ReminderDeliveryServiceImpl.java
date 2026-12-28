@@ -2,6 +2,7 @@ package vn.botnhacviec.reminder.service.impl;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.channel.ChannelAdapter;
@@ -11,12 +12,11 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.config.SchedulerProperties;
-import vn.botnhacviec.conversation.service.MessageSendingService;
-import vn.botnhacviec.conversation.utils.ReplyBuilder;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.dto.Recurrence;
-import vn.botnhacviec.personalitem.service.PersonalItemService;
+import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.messaging.service.MessageSendingService;
 import vn.botnhacviec.reminder.constants.ReminderConstants;
 import vn.botnhacviec.reminder.constants.ReminderDeliveryMessages;
 import vn.botnhacviec.reminder.domain.DeliveryLog;
@@ -24,9 +24,11 @@ import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.dto.ReminderSent;
 import vn.botnhacviec.reminder.repository.DeliveryLogRepository;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
+import vn.botnhacviec.reminder.service.GroupReminderSender;
 import vn.botnhacviec.reminder.service.ReminderDeliveryService;
-import vn.botnhacviec.team.service.TeamNotificationService;
-import vn.botnhacviec.team.service.TeamService;
+import vn.botnhacviec.reminder.service.ReminderPause;
+import vn.botnhacviec.reminder.service.RepeatPolicy;
+import vn.botnhacviec.reminder.utils.ReminderReplies;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.user.repository.ChannelAccountRepository;
@@ -44,13 +46,10 @@ import java.util.Optional;
 @Service
 public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
 
-    @org.springframework.beans.factory.annotation.Autowired
-    private org.springframework.context.ApplicationEventPublisher events;
-
     private static final Logger log = LoggerFactory.getLogger(ReminderDeliveryServiceImpl.class);
 
     private final DebtLedgerService ledger;
-    private final PersonalItemService organizer;
+    private final RepeatPolicy repeats;
     private final ReminderRepository reminders;
     private final AppUserRepository users;
     private final ChannelAccountRepository accounts;
@@ -60,18 +59,19 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
     private final SchedulerProperties scheduling;
     private final TransactionTemplate tx;
     private final MessageSendingService sender;
-    @org.springframework.beans.factory.annotation.Autowired
-    private vn.botnhacviec.planner.repository.PlannerBoardRepository holidays;
-    private final TeamService team;
-    private final TeamNotificationService notifier;
+    private final ReminderPause holidays;
+    private final ApplicationEventPublisher events;
+    private final GroupReminderSender group;
     private final AccountGuardService guard;
 
     public ReminderDeliveryServiceImpl(ReminderRepository reminders, AppUserRepository users, ChannelAccountRepository accounts,
                            DeliveryLogRepository logs, ChannelRegistry channels, TimeProvider time,
-                           SchedulerProperties scheduling, TransactionTemplate tx, MessageSendingService sender, TeamService team,
-                           TeamNotificationService notifier, AccountGuardService guard,
-                           DebtLedgerService ledger,PersonalItemService organizer) {
-        this.organizer=organizer;
+                           SchedulerProperties scheduling, TransactionTemplate tx, MessageSendingService sender, GroupReminderSender group,
+                           AccountGuardService guard,
+                           DebtLedgerService ledger, RepeatPolicy repeats, ReminderPause holidays, ApplicationEventPublisher events) {
+        this.repeats = repeats;
+        this.holidays = holidays;
+        this.events = events;
         this.ledger=ledger;
         this.guard=guard;
         this.reminders = reminders;
@@ -83,8 +83,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
         this.scheduling = scheduling;
         this.tx = tx;
         this.sender = sender;
-        this.team = team;
-        this.notifier = notifier;
+        this.group = group;
     }
 
     private record Snapshot(Reminder reminder, AppUser user, List<ChannelAccount> accounts) {
@@ -146,7 +145,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
             nextFire = f;
         }
 
-        var repeat=organizer.repeat(user.getId(),reminderId,r.getEventAt().atZone(zone).toLocalDate());
+        var repeat=repeats.repeat(user.getId(),reminderId,r.getEventAt().atZone(zone).toLocalDate());
         if(repeat.birthday()!=null) {
             var md=java.time.MonthDay.from(repeat.birthday());
             int year=localNow.getYear()+1;
@@ -154,7 +153,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
             nextFire=nextEvent;
         }
         boolean away = r.getGroupTaskId()==null && r.getDebtId()==null && holidays.skip(user.getId(), r.getFireAt(),
-                vn.botnhacviec.language.utils.ChatLanguage.fold(r.getContent()));
+                ChatLanguage.fold(r.getContent()));
         if (away && nextEvent==null) {
             tx.executeWithoutResult(st -> reminders.findById(reminderId).filter(x -> x.getStatus()==Reminder.Status.SENDING)
                     .ifPresent(x -> x.setStatus(Reminder.Status.CANCELLED)));
@@ -166,7 +165,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
                     .ifPresent(x->x.advanceRecurring(event,scheduled,now)));
             return;
         }
-        OutgoingMessage msg = ReplyBuilder.due(r, zone, localNow.toLocalDate(), nextEvent);
+        OutgoingMessage msg = ReminderReplies.due(r, zone, localNow.toLocalDate(), nextEvent);
         if(r.getDebtId()!=null) {
             var debt=ledger.all(user.getId()).stream().filter(d->r.getDebtId().equals(d.id()) && d.amount()>0).findFirst();
             if(debt.isEmpty()) {
@@ -207,9 +206,9 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
         }
         // Việc nhóm mà người được giao chưa nhắn riêng với bot → nhắc trong nhóm, có gọi tên
         if (!sent && r.getGroupTaskId() != null) {
-            OutgoingMessage inGroup = new OutgoingMessage(ReminderDeliveryMessages.OI.formatted(team.nameOf(user.getId()), msg.text()),
+            OutgoingMessage inGroup = new OutgoingMessage(ReminderDeliveryMessages.OI.formatted(group.nameOf(user.getId()), msg.text()),
                     msg.buttons());
-            if (notifier.sendToGroup(r.getWorkspaceId(), inGroup)) {
+            if (group.sendToGroup(r.getWorkspaceId(), inGroup)) {
                 attempts.add(new Attempt(null, true, ReminderDeliveryMessages.GUI_TRONG_NHOM));
                 sent = true;
             }

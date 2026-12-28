@@ -5,17 +5,12 @@ import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.constants.ExpenseCodes;
 import vn.botnhacviec.expense.constants.ExpenseCommandParserPatterns;
 import vn.botnhacviec.expense.constants.ExpenseConversationMessages;
 import vn.botnhacviec.expense.constants.ExpenseConversationPatterns;
 import vn.botnhacviec.expense.constants.ExpenseLimits;
 import vn.botnhacviec.expense.constants.ExpenseWords;
-import vn.botnhacviec.expense.constants.IncomeSource;
-import vn.botnhacviec.expense.constants.ReportScope;
-import vn.botnhacviec.expense.dto.FinanceContext;
-import vn.botnhacviec.expense.dto.ReportContext;
 import vn.botnhacviec.expense.dto.SpendingTrip;
 import vn.botnhacviec.expense.repository.ExpenseConversationRepository;
 import vn.botnhacviec.expense.service.ExpenseEntryDialogueService;
@@ -23,9 +18,14 @@ import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.utils.ExpenseCommandParser;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.constants.IncomeSource;
+import vn.botnhacviec.ledger.constants.ReportScope;
+import vn.botnhacviec.ledger.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.ReportContext;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.wallet.service.WalletService;
 
@@ -35,8 +35,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueService {

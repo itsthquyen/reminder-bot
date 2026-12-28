@@ -37,7 +37,7 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.teamfund.constants.FundPatterns.*;
 
 /** “Quỹ đá bóng mỗi người 100k hạn 30/12”, “ai chưa đóng”, “đóng quỹ”. */

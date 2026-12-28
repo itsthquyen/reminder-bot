@@ -31,7 +31,7 @@ import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.rent.constants.RentPatterns.*;
 
 /** “Phòng 3tr, điện 3.500 một số, nước 100k một người”, “số điện tháng này 1.250”, “chia tiền trọ”. */

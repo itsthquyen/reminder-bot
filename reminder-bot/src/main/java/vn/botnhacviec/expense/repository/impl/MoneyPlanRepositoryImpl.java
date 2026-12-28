@@ -12,9 +12,7 @@ import java.time.*;
 import java.time.LocalDate;
 import java.util.*;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.service.TransactionInterpreterService.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Repository
 public class MoneyPlanRepositoryImpl implements MoneyPlanRepository {

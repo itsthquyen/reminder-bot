@@ -1,8 +1,8 @@
 package vn.botnhacviec.conversation.service;
 
 import vn.botnhacviec.channel.IncomingMessage;
-import vn.botnhacviec.conversation.dto.ChatReply;
 import vn.botnhacviec.language.dto.ParseResult;
+import vn.botnhacviec.messaging.dto.ChatReply;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;

@@ -11,7 +11,6 @@ import vn.botnhacviec.bankstatement.domain.StatementRow;
 import vn.botnhacviec.bankstatement.service.StatementImportService;
 import vn.botnhacviec.bankstatement.service.StatementReviewDialogue;
 import vn.botnhacviec.bankstatement.utils.StatementView;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.ItemWordPatterns;
 import vn.botnhacviec.feature.constants.ResultFields;
@@ -22,6 +21,7 @@ import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.WhenReader;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -32,7 +32,7 @@ import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
 import static vn.botnhacviec.bankstatement.constants.StatementPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 @Service
 public class StatementReviewDialogueImpl implements StatementReviewDialogue {

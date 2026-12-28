@@ -12,9 +12,9 @@ import vn.botnhacviec.expense.constants.TransactionInterpreterPatterns;
 import vn.botnhacviec.expense.dto.InterpretedLine;
 import vn.botnhacviec.expense.dto.InterpretedTransactions;
 import vn.botnhacviec.expense.service.TransactionInterpreterService;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 import vn.botnhacviec.note.client.ClaudeClient;
 
 import java.time.LocalDate;
@@ -22,8 +22,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class TransactionInterpreterServiceImpl implements TransactionInterpreterService {

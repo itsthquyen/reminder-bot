@@ -5,10 +5,10 @@ import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.dto.EntryDto;
-import vn.botnhacviec.expense.dto.EntryPart;
 import vn.botnhacviec.expense.dto.TripDto;
 import vn.botnhacviec.expense.repository.FinanceApiRepository;
-import vn.botnhacviec.expense.utils.MoneyIntent;
+import vn.botnhacviec.ledger.dto.EntryPart;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 
 import java.time.*;
 import java.util.*;

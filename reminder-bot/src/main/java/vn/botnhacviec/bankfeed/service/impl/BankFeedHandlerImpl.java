@@ -32,7 +32,7 @@ import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
 import static vn.botnhacviec.bankfeed.constants.BankFeedPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 
 /** “Nối ngân hàng Vietcombank”, cài đặt và hỏi đáp quanh việc tự nhận giao dịch. */
 @Service

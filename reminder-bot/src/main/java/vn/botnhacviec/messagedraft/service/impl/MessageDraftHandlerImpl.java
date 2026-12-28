@@ -31,7 +31,7 @@ import java.util.OptionalLong;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.messagedraft.constants.DraftPatterns.*;
 
 /** “Viết tin xin sếp nghỉ mai vì ốm”. Bot chỉ soạn, người dùng tự gửi. */

@@ -9,9 +9,8 @@ import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TimeUnits;
-import vn.botnhacviec.conversation.service.UserNotificationService;
-import vn.botnhacviec.expense.utils.SpendingText;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.insight.constants.InsightMessages;
 import vn.botnhacviec.insight.domain.MoneyAlertSetting;
@@ -20,6 +19,7 @@ import vn.botnhacviec.insight.repository.MoneyAlertSettingRepository;
 import vn.botnhacviec.insight.repository.SpendingAlertRepository;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
+import vn.botnhacviec.language.utils.SpendingText;
 import vn.botnhacviec.user.repository.AppUserRepository;
 
 import java.time.Instant;

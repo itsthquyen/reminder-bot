@@ -1,9 +1,9 @@
 package vn.botnhacviec.feature.utils;
 
-import vn.botnhacviec.expense.constants.SpendingTextPatterns;
-import vn.botnhacviec.expense.utils.SpendingText;
+import vn.botnhacviec.language.constants.SpendingTextPatterns;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.MoneyWords;
+import vn.botnhacviec.language.utils.SpendingText;
 
 import java.util.OptionalLong;
 import java.util.regex.Matcher;

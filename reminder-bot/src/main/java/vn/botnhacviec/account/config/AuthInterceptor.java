@@ -5,6 +5,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
+import vn.botnhacviec.account.constants.AccountLimits;
+import vn.botnhacviec.account.constants.AuthApiMessages;
 import vn.botnhacviec.account.rest.AccountController;
 import vn.botnhacviec.account.service.WebAuthService;
 import vn.botnhacviec.common.constants.HttpCodes;
@@ -36,17 +38,17 @@ public class AuthInterceptor implements HandlerInterceptor {
         if (uid.isEmpty()) {
             res.setStatus(HttpCodes.UNAUTHORIZED);
             res.setContentType("application/json;charset=UTF-8");
-            res.getWriter().write("{\"error\":\"Chưa đăng nhập hoặc phiên đã hết hạn\"}");
+            res.getWriter().write(AuthApiMessages.SESSION_EXPIRED_JSON);
             return false;
         }
         req.setAttribute(WebRequests.USER_ID, uid.get());
-        if (guard.suspended(uid.get())) throw ApiException.forbidden("Tài khoản đã bị khóa.");
-        if (guard.take("web/"+uid.get(),180) != 0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,"Quá nhiều yêu cầu. Hãy thử lại sau một phút.");
+        if (guard.suspended(uid.get())) throw ApiException.forbidden(AuthApiMessages.ACCOUNT_SUSPENDED);
+        if (guard.take("web/" + uid.get(), AccountLimits.WEB_REQUESTS_PER_MINUTE) != 0) throw new ApiException(HttpCodes.TOO_MANY_REQUESTS,AuthApiMessages.TOO_MANY_REQUESTS);
         boolean bootstrap = handler instanceof HandlerMethod h
                 && h.getBeanType() == AccountController.class
                 && Set.of("state","unlock","lock","configurePassword").contains(h.getMethod().getName());
         if (!bootstrap && !guard.unlocked(uid.get(), SessionTokens.sha256(WebRequests.bearer(req).strip())))
-            throw new ApiException(HttpCodes.LOCKED,"Hãy mở khóa bằng PIN.");
+            throw new ApiException(HttpCodes.LOCKED,AuthApiMessages.UNLOCK_WITH_PIN);
         return true;
     }
 }

@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.phraseguess.constants.PhraseGuessPatterns.*;
 
 /** Viết lại câu vòng vo thành câu lệnh chuẩn mà bot chắc chắn hiểu. */

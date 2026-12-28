@@ -2,8 +2,8 @@ package vn.botnhacviec.expense.repository.impl;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-import vn.botnhacviec.expense.dto.EntryReference;
 import vn.botnhacviec.expense.repository.FinanceContextRepository;
+import vn.botnhacviec.ledger.dto.EntryReference;
 
 import java.time.*;
 import java.util.*;

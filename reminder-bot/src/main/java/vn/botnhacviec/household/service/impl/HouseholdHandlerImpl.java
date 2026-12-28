@@ -21,7 +21,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Matcher;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.household.constants.HouseholdPatterns.*;
 
 /** “Tạo ví gia đình”, “chọn ví chung”, “quay lại ví riêng”. */

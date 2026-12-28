@@ -10,7 +10,6 @@ import vn.botnhacviec.conversation.constants.FollowUpTextPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.ChoiceOption;
 import vn.botnhacviec.conversation.dto.PhraseStep;
-import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
 import vn.botnhacviec.conversation.service.DebtFollowUpResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
@@ -18,6 +17,7 @@ import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.expense.dto.DebtBalance;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
+import vn.botnhacviec.focus.dto.RecentItem;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.time.LocalDateTime;

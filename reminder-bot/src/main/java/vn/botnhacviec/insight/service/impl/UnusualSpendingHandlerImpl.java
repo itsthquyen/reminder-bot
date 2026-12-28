@@ -3,7 +3,6 @@ package vn.botnhacviec.insight.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.feature.constants.FeatureKind;
 import vn.botnhacviec.feature.constants.IntentBoundary;
@@ -23,6 +22,7 @@ import vn.botnhacviec.insight.dto.Period;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -33,7 +33,7 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
-import static vn.botnhacviec.expense.utils.SpendingText.money;
+import static vn.botnhacviec.language.utils.SpendingText.money;
 import static vn.botnhacviec.insight.constants.InsightPatterns.*;
 
 /** Chi cao bất thường và so sánh với tháng trước. */

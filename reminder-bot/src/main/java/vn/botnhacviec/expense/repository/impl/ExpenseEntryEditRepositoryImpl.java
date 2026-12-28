@@ -4,7 +4,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.expense.dto.EditableEntry;
-import vn.botnhacviec.expense.dto.EntryPart;
 import vn.botnhacviec.expense.repository.ExpenseEntryEditRepository;
 
 import java.time.*;
@@ -14,8 +13,6 @@ import java.util.*;
 @Repository
 public class ExpenseEntryEditRepositoryImpl implements ExpenseEntryEditRepository {
 
-    private static final String FIND_SPENDING_PART_BY_USER_ID =
-            "select entry_id,label_enc,amount,remainder from spending_part where user_id=? order by id";
     private static final String COUNT_SPENDING_ENTRY_BY_ENTRY_ID =
             "select count(*) from spending_entry where user_id=? and (refund_of=? or (id=? and (recurring_id is not null or transfer_id is not null or bill_id is not null or refund_of is not null or exists(select 1 from spending_part where entry_id=?))))";
     private static final String FIND_SPENDING_TRIP_BY_USER_ID_AND_ACTIVE =
@@ -58,13 +55,6 @@ public class ExpenseEntryEditRepositoryImpl implements ExpenseEntryEditRepositor
         this.crypto = crypto;
     }
 
-    @Override
-    public void findSpendingPartByUserId(Map<Long,List<EntryPart>> result, long uid) {
-        db.query(FIND_SPENDING_PART_BY_USER_ID, rs->{
-            result.computeIfAbsent(rs.getLong(1),k->new ArrayList<>()).add(
-                    new EntryPart(crypto.decryptText(rs.getString(2)),rs.getLong(3),rs.getBoolean(4)));
-        }, uid);
-    }
 
     @Override
     public Long countSpendingEntryByEntryId(long uid, long id) {

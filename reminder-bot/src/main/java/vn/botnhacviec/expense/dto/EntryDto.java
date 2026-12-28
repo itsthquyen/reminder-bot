@@ -1,7 +1,8 @@
 package vn.botnhacviec.expense.dto;
 
 import org.springframework.web.bind.annotation.*;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.dto.EntryPart;
 
 import java.time.LocalDate;
 import java.util.List;

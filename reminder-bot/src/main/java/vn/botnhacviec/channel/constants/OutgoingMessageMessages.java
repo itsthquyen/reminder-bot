@@ -12,4 +12,7 @@ public final class OutgoingMessageMessages {
 
     // sendPhoto
     public static final String NO_PHOTO = "\n(nền tảng này chưa hỗ trợ gửi ảnh)";
+
+    /** Gọi một người khi không biết tên. */
+    public static final String UNKNOWN_NAME = "bạn";
 }

@@ -1,10 +1,8 @@
 package vn.botnhacviec.team.service;
 
-import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.reminder.service.GroupReminderSender;
 
 /** Gửi tin vào nhóm chat của một workspace nhóm. */
-public interface TeamNotificationService {
+public interface TeamNotificationService extends GroupReminderSender {
 
-    /** @return true nếu gửi được */
-    boolean sendToGroup(Long workspaceId, OutgoingMessage m);
 }

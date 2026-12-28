@@ -10,6 +10,12 @@ public final class AuthApiMessages {
     // telegram
     public static final String KHONG_XAC_THUC_DUOC_TU = "Không xác thực được từ Telegram";
 
+    // AuthInterceptor
+    public static final String SESSION_EXPIRED_JSON = "{\"error\":\"Chưa đăng nhập hoặc phiên đã hết hạn\"}";
+    public static final String ACCOUNT_SUSPENDED = "Tài khoản đã bị khóa.";
+    public static final String TOO_MANY_REQUESTS = "Quá nhiều yêu cầu. Hãy thử lại sau một phút.";
+    public static final String UNLOCK_WITH_PIN = "Hãy mở khóa bằng PIN.";
+
     private AuthApiMessages() {
     }
 }

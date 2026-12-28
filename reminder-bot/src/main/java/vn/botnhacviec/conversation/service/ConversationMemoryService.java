@@ -1,9 +1,9 @@
 package vn.botnhacviec.conversation.service;
 
 import vn.botnhacviec.conversation.dto.PhraseStep;
-import vn.botnhacviec.conversation.dto.RecentItem;
 import vn.botnhacviec.conversation.dto.TalkTopic;
 import vn.botnhacviec.expense.dto.EntryView;
+import vn.botnhacviec.focus.dto.RecentItem;
 
 import java.time.*;
 import java.util.*;

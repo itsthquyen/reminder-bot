@@ -11,17 +11,17 @@ import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.debt.service.DebtReplyService;
 import vn.botnhacviec.debt.service.DebtTurnService;
-import vn.botnhacviec.expense.dto.FinanceContext;
-import vn.botnhacviec.expense.dto.PendingFinanceAction;
-import vn.botnhacviec.expense.utils.MoneyIntent;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.PendingFinanceAction;
+import vn.botnhacviec.ledger.utils.MoneyIntent;
 
 import java.time.LocalDate;
 import java.util.List;
 
 import static vn.botnhacviec.debt.utils.DebtText.folded;
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class DebtTurnServiceImpl implements DebtTurnService {

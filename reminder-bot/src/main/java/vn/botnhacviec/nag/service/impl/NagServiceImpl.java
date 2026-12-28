@@ -4,8 +4,7 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.conversation.service.UserNotificationService;
-import vn.botnhacviec.conversation.utils.ReplyBuilder;
+import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.nag.constants.NagConstants;
 import vn.botnhacviec.nag.constants.NagMessages;
 import vn.botnhacviec.nag.dto.Nag;
@@ -16,6 +15,7 @@ import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.dto.ReminderAnswered;
 import vn.botnhacviec.reminder.dto.ReminderSent;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
+import vn.botnhacviec.reminder.utils.ReminderReplies;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.repository.AppUserRepository;
 
@@ -131,7 +131,7 @@ public class NagServiceImpl implements NagService {
         if (!repository.advance(nag, last ? 0 : count, last ? null : later(nag.everyMinutes()))) return false;
         String content = reminder.get().getContent();
         return notifications.send(user.get().getId(), last ? OutgoingMessage.of(NagMessages.GAVE_UP.formatted(content, nag.maxTimes()))
-                : new OutgoingMessage(NagMessages.AGAIN.formatted(count, content), ReplyBuilder.dueButtons(nag.reminderId())));
+                : new OutgoingMessage(NagMessages.AGAIN.formatted(count, content), ReminderReplies.dueButtons(nag.reminderId())));
     }
 
     /** Giây kết thúc giờ yên lặng, hoặc null nếu bây giờ nhắc được. */

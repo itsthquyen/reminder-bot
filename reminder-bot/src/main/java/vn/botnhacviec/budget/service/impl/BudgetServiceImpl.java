@@ -16,11 +16,11 @@ import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
-import vn.botnhacviec.expense.constants.ExpenseCategory;
-import vn.botnhacviec.expense.dto.FinanceContext;
-import vn.botnhacviec.expense.dto.PendingFinanceAction;
-import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.ledger.constants.ExpenseCategory;
+import vn.botnhacviec.ledger.dto.FinanceContext;
+import vn.botnhacviec.ledger.dto.PendingFinanceAction;
+import vn.botnhacviec.ledger.repository.EntryPartRepository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -31,21 +31,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import static vn.botnhacviec.expense.constants.SpendingTextPatterns.*;
-import static vn.botnhacviec.expense.utils.SpendingText.*;
+import static vn.botnhacviec.language.constants.SpendingTextPatterns.*;
+import static vn.botnhacviec.language.utils.SpendingText.*;
 
 @Service
 public class BudgetServiceImpl implements BudgetService {
     private static final List<String> CATEGORIES=ExpenseCategory.GROUPS;
     private final BudgetRepository repository;
     private final CryptoService crypto;
-    private final ExpenseEntryEditService actions;
+    private final EntryPartRepository entryParts;
     private final BudgetAlertPolicy alerts;
 
-    public BudgetServiceImpl(BudgetRepository repository,CryptoService crypto,ExpenseEntryEditService actions,BudgetAlertPolicy alerts) {
+    public BudgetServiceImpl(BudgetRepository repository,CryptoService crypto,EntryPartRepository entryParts,BudgetAlertPolicy alerts) {
         this.repository = repository;
         this.crypto=crypto;
-        this.actions=actions;
+        this.entryParts=entryParts;
         this.alerts=alerts;
     }
 
@@ -85,7 +85,7 @@ public class BudgetServiceImpl implements BudgetService {
 
     private Map<String,Long> spending(long uid,LocalDate first) {
         var sums=new HashMap<String,Long>();
-        var parts=actions.parts(uid);
+        var parts=entryParts.partsOf(uid);
         repository.findSpendingEntryByUserIdAndIsIncomeAndSpentOn(sums, parts, uid, first, first.plusMonths(1));
         return sums;
     }

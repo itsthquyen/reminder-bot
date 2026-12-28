@@ -11,7 +11,6 @@ public final class AccountApiMessages {
     public static final String CAN_NHAP_DUNG_CUM_XAC = "Cần nhập đúng cụm xác nhận.";
 
     // requireAdmin
-    public static final String CAN_QUYEN_QUAN_TRI_VA = "Cần quyền quản trị và PIN.";
 
     // admin
     public static final String BO_LOC_KHONG_HOP_LE = "Bộ lọc không hợp lệ.";

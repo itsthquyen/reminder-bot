@@ -50,4 +50,7 @@ public interface AccountGuardService {
     void unlockChat(long uid,String channel);
 
     void suspend(long actor,long id, boolean value);
+
+    /** Chỉ chủ bot đã đặt PIN mới dùng được phần quản trị. */
+    void requireAdmin(long userId);
 }

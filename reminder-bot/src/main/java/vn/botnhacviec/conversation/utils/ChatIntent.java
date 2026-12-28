@@ -4,6 +4,7 @@ import vn.botnhacviec.conversation.constants.ChatIntentPatterns;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.NoteLanguage;
+import vn.botnhacviec.language.utils.PlainTalkDetector;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
 /** Phân loại chat riêng. Chỉ lưu tự động nếu có dấu hiệu khai báo cụ thể. */
