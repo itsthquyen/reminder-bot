@@ -4,8 +4,11 @@ import org.springframework.stereotype.Service;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.constants.FinanceFocusPatterns;
 import vn.botnhacviec.expense.dto.DebtBalance;
+import vn.botnhacviec.expense.dto.DebtInTalk;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.util.List;
@@ -19,10 +22,19 @@ public class FinanceFocusServiceImpl implements FinanceFocusService {
 
     private final FinanceContextService memory;
     private final DebtLedgerService ledger;
+    private final ConversationFocusService focus;
 
-    public FinanceFocusServiceImpl(FinanceContextService memory, DebtLedgerService ledger) {
+    public FinanceFocusServiceImpl(FinanceContextService memory, DebtLedgerService ledger, ConversationFocusService focus) {
         this.memory = memory;
         this.ledger = ledger;
+        this.focus = focus;
+    }
+
+    private long debtInTalk(long uid,long account) {
+        long id=memory.load(uid,account).debt;
+        if(id!=0) return id;
+        var kept=focus.get(account,FocusSlot.DEBT_TALK,DebtInTalk.class);
+        return kept==null?0:kept.id();
     }
 
     @Override
@@ -44,7 +56,7 @@ public class FinanceFocusServiceImpl implements FinanceFocusService {
 
     @Override
     public Optional<DebtBalance> lastBalance(long uid,long account) {
-        long id=memory.load(uid,account).debt;
+        long id=debtInTalk(uid,account);
         return ledger.all(uid).stream().filter(d->d.id()==id && d.amount()>0).findFirst().map(d->new DebtBalance(d.name(),d.amount(),d.receivable()));
     }
 
@@ -56,7 +68,7 @@ public class FinanceFocusServiceImpl implements FinanceFocusService {
 
     @Override
     public boolean lastDebtWasPayment(long uid,long account) {
-        long id=memory.load(uid,account).debt;
+        long id=debtInTalk(uid,account);
         if(id==0) return false;
         var history=ledger.history(uid,id);
         return !history.isEmpty() && FinanceFocusPatterns.PAY_CORRECT_UNDO.matcher(history.getFirst().kind()).matches();

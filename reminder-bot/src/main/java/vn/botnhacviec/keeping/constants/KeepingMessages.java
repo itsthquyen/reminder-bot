@@ -28,6 +28,8 @@ public final class KeepingMessages {
     public static final String NOTE_TEXT = "%s để ở %s";
     public static final String AND = ", ";
 
+    public static final String WHICH_ITEM = "Món nào để ở %s vậy bạn? Nhắn kèm tên món giúp mình, ví dụ “chìa khóa để ở tủ giày”. Mình chưa lưu.";
+
     private KeepingMessages() {
     }
 }

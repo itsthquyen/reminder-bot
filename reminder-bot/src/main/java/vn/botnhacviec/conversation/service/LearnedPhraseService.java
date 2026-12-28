@@ -23,6 +23,9 @@ public interface LearnedPhraseService {
     /** Quy tắc định lưu thành ghi chú, nhưng câu này gần như chắc chắn là việc khác. */
     boolean doubtsNote(UserContext context, String text);
 
+    /** Có giờ mà không nêu việc gì: “tới 16h chủ nhật hãy nhắc”. */
+    boolean namesNoTask(UserContext context, String text);
+
     /** Quy tắc định đặt nhắc, nhưng câu này gần như chắc chắn là việc khác. */
     boolean doubtsReminder(String text);
 }

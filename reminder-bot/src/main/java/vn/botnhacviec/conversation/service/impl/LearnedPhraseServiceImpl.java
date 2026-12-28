@@ -11,6 +11,7 @@ import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.constants.TopicKind;
 import vn.botnhacviec.conversation.dto.ChoiceOption;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
+import vn.botnhacviec.conversation.service.ContextTalkService;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.LearnedPhraseService;
 import vn.botnhacviec.conversation.utils.ChatIntent;
@@ -20,12 +21,14 @@ import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
+import vn.botnhacviec.language.utils.TalkWords;
 import vn.botnhacviec.language.utils.VietnameseTimeParser;
 import vn.botnhacviec.phraseguess.constants.GuessTopic;
 import vn.botnhacviec.phraseguess.constants.PhraseGuessConstants;
 import vn.botnhacviec.phraseguess.dto.GuessAnswer;
 import vn.botnhacviec.phraseguess.service.FeatureGuesserService;
 import vn.botnhacviec.phraseguess.service.IntentGuesserService;
+import vn.botnhacviec.reminder.constants.ReminderPatterns;
 import vn.botnhacviec.user.dto.UserContext;
 
 import java.util.List;
@@ -44,8 +47,10 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
     private final ApplicationEventPublisher events;
+    private final ContextTalkService contextTalk;
 
-    public LearnedPhraseServiceImpl(IntentGuesserService guesser, FeatureGuesserService featureGuesser, FeatureContextService features, HardPhraseService hardPhrases, ChoicePromptService choices, ConversationMemoryService memory, VietnameseTimeParser parser, TimeProvider time, ApplicationEventPublisher events) {
+    public LearnedPhraseServiceImpl(IntentGuesserService guesser, FeatureGuesserService featureGuesser, FeatureContextService features, HardPhraseService hardPhrases, ChoicePromptService choices, ConversationMemoryService memory, VietnameseTimeParser parser, TimeProvider time, ApplicationEventPublisher events, ContextTalkService contextTalk) {
+        this.contextTalk = contextTalk;
         this.events = events;
         this.parser = parser;
         this.time = time;
@@ -86,6 +91,11 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
     @Override
     public Optional<FeatureResult> lastTry(UserContext context, String text) {
         long account = context.account().getId();
+        var suggested = contextTalk.suggest(account, text);
+        if (suggested.isPresent()) {
+            events.publishEvent(new FeatureActed(account, suggested.get()));
+            return suggested;
+        }
         // Câu có ngày giờ thì phần đề nghị đặt lịch hợp hơn, trừ khi chắc chắn là việc khác
         if (ChatIntent.detect(text) == ChatIntent.TRY_TIME && !doubtsReminder(text) && canPropose(context, text)) return inFeature(context, text, false).or(() -> hardPhrases.lastTry(context, text));
         return inFeature(context, text, true).or(() -> guesser.answer(text, topic(account)).map(a -> reply(account, a))).or(() -> hardPhrases.lastTry(context, text));
@@ -137,7 +147,7 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
 
     @Override
     public boolean betterThan(UserContext context, String reply, String text) {
-        return ConversationPatterns.VAGUE_MONEY.matcher(reply).lookingAt() || ConversationPatterns.OFF_TOPIC_MONEY.matcher(reply).lookingAt() && fitsFeature(context, text, PhraseGuessConstants.LIKELY) || ConversationPatterns.MONEY_GUESS.matcher(reply).lookingAt() && guesser.contradicts(text, LearnedPhraseIntents.MONEY);
+        return ConversationPatterns.HESITANT.matcher(reply).lookingAt() && contextTalk.knows(context.account().getId(), text) || ConversationPatterns.VAGUE_MONEY.matcher(reply).lookingAt() || ConversationPatterns.OFF_TOPIC_MONEY.matcher(reply).lookingAt() && fitsFeature(context, text, PhraseGuessConstants.LIKELY) || ConversationPatterns.MONEY_GUESS.matcher(reply).lookingAt() && guesser.contradicts(text, LearnedPhraseIntents.MONEY);
     }
 
     @Override
@@ -147,7 +157,16 @@ public class LearnedPhraseServiceImpl implements LearnedPhraseService {
 
     @Override
     public boolean doubtsNote(UserContext context, String text) {
-        return fitsFeature(context, text, PhraseGuessConstants.DOUBT) || !ConversationPatterns.FACT.matcher(ChatLanguage.fold(text)).matches() && guesser.contradicts(text, LearnedPhraseIntents.NOTES);
+        return TalkWords.emptyStatement(text) || contextTalk.idle(context.account().getId(), text) || contextTalk.knows(context.account().getId(), text) || fitsFeature(context, text, PhraseGuessConstants.DOUBT) || !ConversationPatterns.FACT.matcher(ChatLanguage.fold(text)).matches() && guesser.contradicts(text, LearnedPhraseIntents.NOTES);
+    }
+
+    @Override
+    public boolean namesNoTask(UserContext context, String text) {
+        var parsed = parsed(context, text);
+        if (!parsed.ok() || parsed.content() == null || parsed.content().isBlank()) return false;
+        // “Nhắc lại trong 10 phút nữa” ngay sau lời nhắc: bộ đọc giờ đặt tên tạm là “Nhắc nhở”
+        boolean again = parsed.content().equalsIgnoreCase(ReminderPatterns.DEFAULT_CONTENT) && RecentKind.FIRED_REMINDER.equals(memory.recent(context.account().getId()).last());
+        return again || TalkWords.namesNoTask(parsed.content()) || contextTalk.moves(context.account().getId(), text, parsed.content());
     }
 
     @Override

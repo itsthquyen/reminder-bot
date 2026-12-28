@@ -1,0 +1,27 @@
+# mẩu hoàn cảnh, rồi các việc có thể xảy ra. Tạo bằng scripts/context-talk/train.mjs
+debt=due	debt.edit,debt.more,debt.part,debt.query,debt.repaid,expense.delete,expense.edit,remind.cancel,remind.move
+debt=owe	debt.edit,debt.more,debt.part,debt.query,debt.repay
+had=D	debt.edit,debt.part,debt.repaid,expense.delete,expense.edit
+had=R	debt.edit,debt.repaid,expense.delete,expense.edit,note.ask,note.delete,remind.cancel,remind.move,report.category,report.compare
+last=D	debt.edit,debt.more,debt.part,debt.query,debt.repaid,debt.repay,remind.cancel,remind.move
+last=F	remind.done,remind.move,remind.snooze
+last=N	note.ask,note.delete,remind.cancel,remind.move
+last=R	agenda.ask,agenda.day,agenda.range,price.dollar,remind.before,remind.cancel,remind.daily,remind.detail,remind.done,remind.earlier,remind.later,remind.move,remind.nag,remind.rename,remind.weekly,weather.ask
+last=S	budget.set,debt.edit,debt.part,debt.repaid,expense.again,expense.category,expense.date,expense.delete,expense.edit,expense.less,expense.more,expense.rename,price.dollar,remind.cancel,remind.move,report.category,report.compare,report.day,report.total,weather.ask
+talk=health-metric	metric.trend
+talk=journal	journal.read
+talk=keeping-place	place.before,place.move,place.query
+talk=market-price	expense.delete,expense.edit,price.dollar,price.gold,remind.move
+talk=medicine	med.query,med.stop,med.taken
+talk=message-draft	draft.polite,draft.shorter,draft.softer
+talk=money-report	budget.set
+talk=pomodoro	focus.left,focus.more,focus.stop
+talk=rent	rent.paid
+talk=shopping	list.add,list.check,list.remove,list.show
+talk=transfer-qr	qr.edit
+talk=weather-rule	rain.off
+topic=A	agenda.day,agenda.range,remind.cancel,remind.move
+topic=B	budget.query,budget.set
+topic=Q	budget.set,expense.edit,remind.cancel,remind.move,report.category,report.compare,report.day,report.total
+topic=W	expense.delete,expense.edit,remind.cancel,remind.later,remind.move,weather.ask
+wait=time	bot.stop

@@ -69,6 +69,10 @@ app:
   phrase-guess:
     enabled: ${PHRASE_GUESS_ENABLED:true}
 
+  # Hiểu câu nói tiếp nhờ nhớ đang nói về chuyện gì. Tắt thì quay về như trước 28/12/2026.
+  context-guess:
+    enabled: ${CONTEXT_GUESS_ENABLED:true}
+
   # Giá vàng lấy từ bảng giá PNJ, không cần khóa. Có khóa miễn phí của VNAppMob thì ưu tiên nguồn đó.
   # Chứng khoán lấy từ VNDirect. Đặt PNJ_GOLD_URL hoặc STOCK_URL rỗng để tắt.
   prices:

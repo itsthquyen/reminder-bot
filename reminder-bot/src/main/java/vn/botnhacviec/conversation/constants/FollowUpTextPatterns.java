@@ -8,7 +8,7 @@ public final class FollowUpTextPatterns {
     public static final String F = "(?iuU)";
     public static final String BASE = "à ạ á ơ ờ ừ ừm ưm uh ừa ok oke okie oki ơi thôi mà đi nhé nha nhá nhen nghen nghe hen hỉ hè hí hề ha ik ie nka nhoa nhỉ bạn b bot má vs với dùm giùm giúp hộ cho mình tôi tui t tớ mk luôn lun "
             + "cơ chứ lận đấy đó vậy nữa nx lại thì là mới ms đúng trúng hơn cái vừa này kia nãy hồi nhầm lộn sai quên ý hẳn xíu tí chút còn và";
-    public static final String CHANGE = "để lấy chốt đổi dời chuyển sửa chỉnh set update cập nhật nhích đẩy hoãn lùi lui đặt thành sang qua qa tới đến về lên xuống kéo tính lệnh ghi";
+    public static final String CHANGE = "để lấy chốt đổi dời dịch chuyển sửa chỉnh set update cập nhật nhích đẩy hoãn lùi lui đặt thành sang qua qa tới đến về lên xuống kéo tính lệnh ghi";
     // ------------------------------------------------------------------ giờ và ngày
 
     public static final String PART = "(?:sáng|trưa|chiều|tối|đêm)";

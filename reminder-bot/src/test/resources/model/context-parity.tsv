@@ -1,0 +1,201 @@
+# hoàn cảnh|câu|việc chắc nhất|độ chắc|nhãn từng chữ
+talk=shopping|ghi vô đậu hũ luôn|list.add|0.9406|O O WHAT WHAT O
+last=D,debt=owe|nói chứ sửa thành 300k giúp|debt.edit|0.9117|O O O O MONEY O
+last=S,topic=Q|cao hơn tháng trước à nhỉ|report.compare|0.4812|O O WHEN WHEN O O
+last=R|không biết nói sao nhưng mà nhờ hủy lịch đó, rồi tính tiếp|remind.cancel|0.9843|O O O O O O O O O O O O O
+last=D,debt=owe|mà bot ơi, em vừa bank trả cho nó rồi|debt.repay|0.8494|O O O WHO O O O O O O
+last=R|sửa lại 3h chiều hộ mình|remind.move|0.9958|O O WHEN WHEN O O
+last=S|đổi thành 50k nhé|expense.edit|0.9938|O O MONEY O
+last=S|tổng cộng nay là mấy|report.total|0.9888|O O O O O
+last=D,had=R,debt=due|tính lại là 550k|debt.edit|0.9942|O O O MONEY
+last=F|cái đó làm rồi|remind.done|0.9852|O O O O
+talk=medicine|thuốc nào uống lúc nào|med.query|0.9955|O O O O O
+topic=W|hy vọng mai đỡ hơn|none|0.9995|O O O O O
+last=S|bot ơi, đổi thành 180k nhé|expense.edit|0.9834|O O O O MONEY O
+last=D,debt=owe|chèn ơi tui mới thanh toán trả cho Dũng rồi|debt.repay|0.5124|O O O O O O O O WHO O
+last=R,topic=W|răng mà ngày mốt nắng không hè|weather.ask|0.7936|O O O O O O O
+talk=message-draft|ngại quá|none|0.9107|O O
+last=R|bot ơi dịch qua tới ấy thứ 7|remind.move|0.9661|O O O O O O WHEN WHEN
+talk=keeping-place|không phải ngăn kéo bàn, để thì là ở kệ sách cơ|place.move|0.9824|O O WHERE WHERE WHERE O O O O WHERE WHERE O
+last=D,debt=due|nghe này để xem mình thu được rồi|debt.repaid|0.4599|O O O O O O O O
+last=S|nè gom hết bữa nay coi được mấy ta|report.total|0.9532|O O O O O O O O O
+last=D,debt=due|thêm cái này nữa, vụ này xong rồi, để còn sắp xếp|debt.repaid|0.3897|O O O O O O O O O O O O
+last=S|khoản này không xài, bỏ giúp|expense.delete|0.9995|O O O O O O
+last=R|sai ngày rồi, ngày mai cơ|remind.move|0.9189|O O O WHEN WHEN O
+last=R|nhờ hủy lịch này|remind.cancel|0.9999|O O O O
+last=S|món đầu phải là 300k|expense.edit|0.9984|O O O O MONEY
+last=S|thêm cà phê 25k|other|0.9336|O WHAT WHAT MONEY
+last=R|đừng nhắc cái này nữa|remind.cancel|0.9645|O O O O O
+last=D,debt=due|thôi được rồi, hình như 25k thì phải|debt.edit|0.7796|O O O O O MONEY O O
+last=D,debt=due|ê bot ơi 90k ừ mới chính xác|debt.edit|0.9787|O O O MONEY O O O O
+last=F|ờ, mà này, 14h 22/12 nhắc lại mình, đỡ phải nhớ|remind.move|0.6635|O O O WHEN WHEN O O O O O O
+last=R|14h30 thì mới có mặt|none|0.4272|WHEN O O O O
+last=R|người ta hủy rồi, bỏ giúp|remind.cancel|0.9998|O O O O O O
+last=S|này hình như ấy 120k cơ|expense.edit|0.9972|O O O O MONEY O
+last=D,debt=due|hey món này trả xong rùi nka|debt.repaid|0.9767|O O O O O O O
+last=D,debt=owe|dạo này đầu óc để đâu ấy, chỉnh thành 200k|debt.edit|0.9669|O O O O O O O O O MONEY
+last=R|à thì nhờ xóa lịch đó|remind.cancel|0.9997|O O O O O O
+talk=keeping-place|ban đầu để chỗ nào|place.query|0.8318|O O O O O
+last=S,topic=Q|z cả thg nài hết mấy nhể|report.total|0.7652|O O O O O O O
+last=S,topic=Q|kể từng khoản cho mình|report.day|0.9693|O O O O O
+last=D,debt=due|tổng tiền cho vay hết mấy thế|other|0.3828|O O O O O O O
+last=R|khỏi cần nhắc việc này nữa|remind.cancel|0.9997|O O O O O O
+last=S,topic=W|khoản ăn phở lúc nãy bỏ đi|expense.delete|0.9901|O WHAT WHAT O O O O
+last=F|vụ này xong rồi|remind.done|0.9964|O O O O
+last=R|nhờ hủy lịch đó|remind.cancel|0.9999|O O O O
+last=R|cái đó xong rồi nhé|remind.done|0.9684|O O O O O
+last=S|trà sữa chỉ 120k mà|none|0.4779|O O O MONEY O
+last=D,debt=due|Khoa trả bớt 200k|other|0.8025|WHO O O MONEY
+last=R|à này, nhờ hủy lịch này, đỡ phải nhớ|remind.cancel|0.9916|O O O O O O O O O
+last=D,debt=due|kệ|other|0.4921|O
+last=D,debt=owe|chỉnh thành 65k|debt.edit|0.9967|O O MONEY
+last=S,topic=Q|dạo này đầu óc để đâu ấy, phải tiết kiệm thôi, nói chung là thế|none|0.9613|O O O O O O O O O O O O O O O
+last=S,topic=Q|vợ mà thấy chắc xỉu|none|0.9447|O O O O O
+talk=medicine|ghi nhận là uống r nha:))|med.taken|0.5501|O O O O O O
+last=D,debt=due|ý là tổng tiền cho vay hết mấy vậy ta|other|0.5256|O O O O O O O O O O
+last=D,debt=due|nói cho lẹ, hình như 250k thì phải|debt.edit|0.7651|O O O O O MONEY O O
+last=D,debt=owe|khoản đó xong rồi|debt.repay|0.9934|O O O O
+last=D,debt=due|đổi thành 300k nhé|debt.edit|0.9767|O O MONEY O
+last=S|cập nhật thành 300k giúp|expense.edit|0.9979|O O O MONEY O
+last=S|nghe này à rút lại khoản vừa rồi|expense.delete|0.7713|O O O O O O O O
+last=D,debt=due|ước gì đừng dính tới tiền bạc|none|0.9993|O O O O O O O
+last=S,debt=due,had=D|cái vừa ghi không xài, xóa giúp|expense.delete|0.9986|O O O O O O O
+last=R|sếp đó khó tính lắm|none|0.8609|O O O O O
+last=S|trời ơi coi lại có 2tr5|expense.edit|0.9101|O O O O O MONEY
+last=D,debt=due|thu lại rồi|debt.repaid|0.9610|O O O
+last=R|cái vừa rồi dời sang 9h sáng|remind.move|0.9986|O O O O O WHEN WHEN
+last=S,topic=Q|kệ|report.day|0.6600|O
+last=R|à mà khỏi nhắc mình nữa nhé, để mình còn tính|remind.cancel|0.9453|O O O O O O O O O O O
+last=R|thôi nhắc việc đó nữa|remind.cancel|0.9984|O O O O O
+last=S|hình như 15k mới đúng|expense.edit|0.9894|O O MONEY O O
+last=R|lùi qua sang ngày mai|remind.move|0.9933|O O O WHEN WHEN
+last=R|ê bot khỏi cần nhắc cái nài nữa nhá nha|remind.cancel|0.9941|O O O O O O O O O O
+last=R|không cần nhắc mình nữa đâu|remind.cancel|0.9863|O O O O O O
+last=R|bỏ đi|remind.cancel|1.0000|O O
+last=D,had=R,debt=due|b ơi vụ đó xong ròi|debt.repaid|0.7890|O O O O O O
+last=D,debt=due|cộng tiền cho vay bao nhiêu|debt.query|0.5015|O O O O O O
+last=R|ý là cho xóa lịch mới đặt|remind.cancel|0.9894|O O O O O O O
+last=D,had=R,debt=due|nì khoản ni trả xong rồi|debt.repaid|0.9675|O O O O O O
+last=R|à ừm chuyển thành thành mai 9h sáng|remind.move|0.9981|O O O O O WHEN WHEN WHEN
+last=R,topic=W|hỏi hơi ngớ ngẩn nhưng mà mình đang ở Hà Nội mà, thời tiết thế nào hả bot|other|0.7931|O O O O O O O O O WHERE WHERE O O O O O O O
+last=R|đừng nhắc cái này nữa|remind.cancel|0.9645|O O O O O
+last=R|thôi được rồi, đừng nhắc việc đó nữa|remind.cancel|0.9889|O O O O O O O O
+last=R|hoãn lại 22/12|remind.move|0.9952|O O WHEN
+last=D,debt=due|hình như 45k mới đúng|debt.edit|0.9952|O O MONEY O O
+last=R|họ hủy rồi, bỏ giúp|remind.cancel|0.9999|O O O O O
+last=R|nhân tiện lùi lịch này sang thứ 3|remind.move|0.9935|O O O O O O WHEN WHEN
+last=S|xem lại là 5 triệu ấy thôi|expense.edit|0.9885|O O O MONEY MONEY O O
+last=R|bot ơi 20h ấy mới có mặt|remind.move|0.5425|O O WHEN O O O O
+last=D,debt=due|đang bận tay nên nói luôn, khoản này xong rồi|debt.repaid|0.8847|O O O O O O O O O O
+last=R|9h sáng mới rảnh|remind.move|0.9983|WHEN WHEN O O
+last=R,topic=A|đừng nhắc vụ đó nữa|remind.cancel|0.9975|O O O O O
+last=D,debt=due|chỉnh lại là 50k nhé|debt.edit|0.9980|O O O MONEY O
+last=S|ừm hình như 40 nghìn ừm mới đúng|expense.edit|0.9456|O O O MONEY MONEY O O O
+talk=shopping|này bot ơi, ghi vô gạo luôn|list.add|0.9319|O O O O O WHAT O
+last=S|chết quên, bạn trả có 200k thôi, mà thôi cứ thế đi|none|0.5698|O O O O O MONEY O O O O O O
+last=R|ý là khỏi nhắc tui nữa|remind.cancel|0.9915|O O O O O O
+last=D,debt=due|sửa lại thành 300k|debt.edit|0.9989|O O O MONEY
+talk=keeping-place|dời sang ngăn kéo bàn|place.move|0.9979|O O WHERE WHERE WHERE
+last=S,talk=market-price|ê xiền bún bò lc nãy bỏ giúp|expense.delete|0.8499|O O O O O O O O
+last=N|rút lại ghi chú vừa rồi|note.ask|0.8174|O O O O O O
+last=D,debt=due|chắc phải khoản đó xong rồi|debt.repaid|0.9281|O O O O O O
+last=S|chỉnh lại là 180k nhé|expense.edit|0.9998|O O O MONEY O
+last=D,debt=due|chắc phải thôi kệ, mình sợ quên lắm|none|0.8054|O O O O O O O O
+last=D,debt=owe|nè chỉnh lại thành 65k nha|debt.edit|0.9851|O O O O MONEY O
+last=D,debt=owe|à bot ơi vụ này thì là trả xong rồi|debt.repay|0.9720|O O O O O O O O O O
+last=S|tổng nay bn z b|report.total|0.9430|O O O O O
+last=D,debt=due|hình như 200k thì phải|debt.edit|0.8936|O O MONEY O O
+last=D,debt=due|rồi giờ thu được rồi, đại khái thế|debt.repaid|0.4406|O O O O O O O O
+last=D,debt=owe|gạch món này à mà nhé, trả rồi|debt.repay|0.7693|O O O O O O O O
+last=S|hình như 25k thì phải|expense.edit|0.7589|O O MONEY O O
+last=S|giặt ủi có 35k mà|expense.edit|0.7191|O O O MONEY O
+last=S|cộng hết coi bao nhiêu|report.total|0.9870|O O O O O
+last=R|lú quá, sửa lại 14h nhé, nói chung là thế|remind.move|0.9928|O O O O WHEN O O O O O
+last=S|nhập nhầm, 3tr|expense.edit|0.9781|O O MONEY
+last=S,topic=Q|nói nhỏ chứ vợ thấy là la|none|0.9279|O O O O O O O
+last=R|chuyển lịch sang thứ 7|remind.move|0.9981|O O O WHEN WHEN
+last=D,debt=due|nghe này kiểu tổng tiền cho vay bao nhiêu|other|0.6491|O O O O O O O O O
+last=D,debt=due|ok giờ thì khoản này trả xong rồi, có gì nói sau|debt.repaid|0.9726|O O O O O O O O O O O O
+last=S|món cuối phải là 120k nhé|expense.edit|0.9898|O O O O MONEY O
+last=S|hey đồng nghiệp mik trả có 120k thoi kk|none|0.6984|O O O O O O MONEY O O
+last=R|để lúc 3h chiều|remind.move|0.9884|O O WHEN WHEN
+last=D,had=R,debt=due|bot ơi vụ đó xong r|debt.repaid|0.4819|O O O O O O
+last=D,debt=due|90k ờ thì mới chuẩn|debt.edit|0.3995|MONEY O O O O
+last=R|lùi qua sang 22/12|remind.move|0.9990|O O O WHEN
+last=R|bot ơi dời buổi đó sang ngày kia:))|remind.move|0.9861|O O O O O O WHEN WHEN
+talk=transfer-qr|đổi thành 180k nhé|qr.edit|0.8238|O O MONEY O
+last=R|hẹn lúc nào ấy nhỉ|agenda.ask|0.9999|O O O O O
+last=S|ghi vào hôm qua giúp|expense.date|0.9997|O O WHEN WHEN O
+last=S,topic=Q|đặt ngân sách 10tr nhé|budget.set|0.9708|O O O MONEY O
+last=S|suýt quên mất, bỏ đi|expense.delete|0.9957|O O O O O
+last=S|tính tổng ngày hôm nay đi nhỉ|report.total|0.9962|O O O WHEN WHEN O O
+last=D,debt=owe|mình chuyển khoản cho nó rồi|debt.repay|0.9952|O O O O O O
+last=R,topic=A|dạo này đầu óc để đâu ấy, kẹt giờ đó, chuyển qua 3h chiều|remind.move|0.9988|O O O O O O O O O O O O WHEN WHEN
+last=R|nhờ bỏ lịch này|remind.cancel|0.9979|O O O O
+last=R|à còn chuyện này nữa, bỏ đi|remind.cancel|0.9972|O O O O O O O
+last=D,debt=due|chết, sửa thành 90k giúp, chắc vậy|debt.edit|0.6149|O O O MONEY O O O
+last=S,topic=Q|chừ tháng ni chỉ được tiêu 10tr|other|0.5010|O O O O O O MONEY
+last=S|điều chỉnh lại 1tr2 giúp|expense.edit|0.9913|O O O MONEY O
+last=R,topic=W|mình đang ở Đà Lạt cơ, thời tiết thế nào|weather.ask|0.5984|O O O WHERE WHERE O O O O O
+last=D,debt=due|à, còn một việc nữa, điều chỉnh thành 550k nhé|debt.edit|0.9600|O O O O O O O O MONEY O
+last=S|ừm, trời đất, khoản vừa ghi không mua, xóa đi, vậy đó|expense.delete|0.9934|O O O O O O O O O O O O
+talk=transfer-qr|đổi thành 120k nhá hen|remind.move|0.4766|O O MONEY O O
+last=R,talk=market-price|đô mấy|other|0.8668|O O
+last=R|ờ thì kẹt giờ đó, chuyển qua 15h|remind.move|0.9999|O O O O O O O WHEN
+last=R|lịch vừa rùi đổi sang 20h nhé|remind.move|0.9992|O O O O O WHEN O
+last=S|cuối tháng đói rồi|other|0.6362|O O O O
+last=R|này à mà thôi kệ|none|0.6278|O O O O O
+talk=medicine|lúc nào uống thuốc vậy|med.query|0.9714|O O O O O
+last=S|180k nha bạn|other|0.7362|MONEY O O
+last=S,topic=Q|ít hơn tháng trước không hả bot|report.compare|0.9130|O O WHEN WHEN O O O
+last=S|hình như 65k cơ|expense.edit|0.9939|O O MONEY O
+last=S|nói thiệt ghi vào bữa qua giúp|expense.date|0.9900|O O O O O O O
+last=R|tắt lời nhắc đó đi|remind.cancel|0.9996|O O O O O
+last=R|nhờ bỏ lịch này|remind.cancel|0.9979|O O O O
+last=S|tổng hôm nay hết mấy|report.total|0.9998|O WHEN WHEN O O
+last=D,debt=owe|nè chỉnh lại là 300k hen|debt.edit|0.9927|O O O O MONEY O
+last=S|bạn mua có 65k à|none|0.9920|O O O MONEY O
+last=R|alo hẹn lc nào ấy nhỉ z b|agenda.ask|0.9919|O O O O O O O O
+last=D,debt=due|chỉnh thành 70k giúp|debt.edit|0.9980|O O MONEY O
+talk=keeping-place|này cất qua tủ quần áo kiểu nhé|place.move|0.9892|O O O WHERE WHERE WHERE O O
+last=R|không cần nhắc mình nữa đâu|remind.cancel|0.9863|O O O O O O
+last=R|đừng nhắc vụ đó nữa|remind.cancel|0.9984|O O O O O
+last=R|khỏi nhắc mk nữa nka|remind.cancel|0.9891|O O O O O
+talk=medicine|thuốc nào uống khi nào|med.query|0.9848|O O O O O
+last=S|bỏ đi|expense.delete|1.0000|O O
+last=R|khách hủy rồi, xóa đi|remind.cancel|0.9999|O O O O O
+topic=W|ngày kia nắng không|weather.ask|0.8957|WHEN WHEN O O
+last=F|việc này làm r:))|remind.done|0.9617|O O O O
+last=D,debt=due|này đổi thành để xem 90k nhé|debt.edit|0.9880|O O O O O MONEY O
+last=D,debt=due|hình như 50k cơ|debt.edit|0.9882|O O MONEY O
+last=N|ừm, ê bot, bạn lưu đúng chưa thế|other|0.6532|O O O O O O O O
+last=R|ui chao sửa lại 14h30 giùm tui|remind.move|0.9629|O O O O WHEN O O
+last=D,debt=due|thu đủ rồi|debt.repaid|0.9938|O O O
+last=R|20h mới tới được|remind.move|0.9716|WHEN O O O
+last=S|thay lại 1tr2 nhé|expense.edit|0.9686|O O MONEY O
+last=S,topic=Q|vợ mà thấy là la|none|0.8472|O O O O O
+topic=W|mốt trời đẹp không hen dậy ta|other|0.4692|O O O O O O O
+last=R|dịch qua sang ngày mai|remind.move|0.9895|O O O WHEN WHEN
+last=D,debt=due|chết, hình như 80 nghìn mới đúng, mà thôi cứ thế đi|debt.edit|0.9114|O O O MONEY MONEY O O O O O O O
+last=R|khỏi cần nhắc vụ đó nữa|remind.cancel|0.9998|O O O O O O
+last=S,talk=market-price|ừm, nghe này, usd mấy|price.dollar|0.4737|O O O O O
+last=D,debt=due|ê, đang ngồi rảnh thì nhớ ra, 250k mới chính xác|debt.edit|0.9905|O O O O O O O MONEY O O O
+last=R|sửa lại 20h giúp|remind.move|0.9924|O O WHEN O
+last=S|khoản đó chưa xài, xóa đi|expense.delete|0.9998|O O O O O O
+last=D,debt=due|80 nghìn à thì mới chính xác|debt.edit|0.9894|MONEY MONEY O O O O O
+last=R|khỏi cần nhắc mình nữa đâu|remind.cancel|0.9900|O O O O O O
+last=R|không nhắc nữa|remind.cancel|0.9850|O O O
+last=S|nói thiệt bữa qua mới đúng|expense.date|0.8787|O O O O O O
+last=S|tổng nay hết mấy|report.total|0.9995|O O O O
+last=S,topic=Q|cho chắc ăn, vợ mà thấy chắc xỉu|none|0.8850|O O O O O O O O
+last=D,debt=due|ok rồi, chỉnh thành 15k nhé, rồi tính tiếp|debt.edit|0.9804|O O O O MONEY O O O O
+last=S|tổng cộng hôm nay hết mấy|report.total|1.0000|O O WHEN WHEN O O
+last=R|thôi nhắc vụ đó nữa|remind.cancel|0.9991|O O O O O
+last=D,debt=owe|chỉnh số nợ thành 35k giúp|debt.edit|0.9928|O O O O MONEY O
+last=S|tuyệt|other|0.6341|O
+last=R|uii nhờ bỏ lịch này nha|remind.cancel|0.9920|O O O O O O
+last=S|khoản vừa ghi đổi thành 45k|expense.edit|0.9950|O O O O O MONEY
+last=R|hẹn lúc nào ấy nhỉ|agenda.ask|0.9999|O O O O O
+last=N,had=R|ê bn lưu đúng chưa z|other|0.5314|O O O O O O
+last=R|nhờ bỏ lịch đó|remind.cancel|0.9986|O O O O
+last=S|quên béng mất, gom lại hôm nay coi được mấy nhỉ|report.total|0.9229|O O O O O WHEN WHEN O O O O

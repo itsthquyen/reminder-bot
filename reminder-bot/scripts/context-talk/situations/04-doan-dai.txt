@@ -1,0 +1,155 @@
+# Đoạn dài hơn: nhiều lượt, xen chuyện khác, sửa đi sửa lại
+@@ dat-roi-hoi-gio | lịch
+> nhắc mình {gio1} {ngay1} {viec1} / {gio1} {ngay1} nhắc mình {viec1}
+> mấy giờ ấy nhỉ / đặt lúc mấy giờ vậy
+:: remind.move#gio | sửa lời, đổi ý | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+
+@@ doi-hai-lan | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> dời sang {gio2} / đổi thành {gio2}
+:: remind.move#gio | sửa lời, đổi ý | R {ngay1#} {gio3#} ~{viec1#} | ?{gio3#}
+thôi {gio3} đi / à không, {gio3} / đổi lại {gio3} nhé / nghĩ lại thì {gio3} / {gio3} chắc hơn / lại đổi nữa, {gio3} / xin lỗi, {gio3} mới đúng / lần cuối, {gio3} / dời tiếp sang {gio3} / chuyển qua {gio3} luôn đi / để {gio3} cho chắc
+:: remind.before | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} ^{truoc1#} | ?{truoc1~}|{gio2#}
+<< vua-dat-lich
+:: remind.nag | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} | ?nhac (?:dai|lai|toi|tiep)|moi \d+ phut
+<< vua-dat-lich
+:: bot.hello | không được làm gì | = |
+<< vua-dat-lich
+
+@@ ba-lich | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> nhắc mình {gio2} {ngay2} {viec2}
+> nhắc mình {gio3} {ngay3} {viec3}
+:: remind.move#ten | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#}; R {ngay2#} {gio4#} ~{viec2#}; R {ngay3#} {gio3#} ~{viec3#} | ?{gio4#}
+{viec2} dời sang {gio4} / dời {viec2} sang {gio4} / cái {viec2} để {gio4} đi / vụ {viec2} chuyển qua {gio4} / {viec2} đổi thành {gio4} / riêng {viec2} thì {gio4} / đổi giờ {viec2} qua {gio4} / {viec2} {gio4} mới đúng / lịch {viec2} lùi tới {gio4}
+:: remind.cancel#ten | chỉ vào thứ vừa nhắc | R {ngay2#} {gio2#} ~{viec2#}; R {ngay3#} {gio3#} ~{viec3#} | ?{viec1#}
+hủy {viec1} / bỏ cái {viec1} đi / {viec1} không cần nữa / {viec1} hủy rồi, xóa giúp / xóa lịch {viec1} / đừng nhắc {viec1} nữa / vụ {viec1} dẹp đi / riêng {viec1} thì bỏ
+:: agenda.range | nói tiếp | = | ?{viec3#}
+<< hoi-lich-mai
+
+@@ lich-xen-hai-chuyen | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> {mon1} {tien1}
+> hôm nay chi bao nhiêu
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+à cái {viec1} dời sang {gio2} / {viec1} đổi thành {gio2} nhé / dời {viec1} sang {gio2} / quay lại chuyện {viec1}, để {gio2} đi / lịch {viec1} chuyển qua {gio2} / vụ {viec1} lúc nãy đổi sang {gio2} / quên mất, {viec1} dời {gio2}
+:: remind.cancel#ten | rẽ rồi quay lại | S -{tien1#} ~{mon1#} | ?{viec1#}
+à cái {viec1} bỏ đi / hủy {viec1} giúp / {viec1} khỏi nhắc nữa / xóa lịch {viec1} / vụ {viec1} lúc nãy hủy nhé
+:: report.category | nói tiếp | = | {nhom1#}
+<< hoi-chi-thang
+:: report.compare | nói tiếp | = | ?truoc|so voi|tang|giam|hon|hom qua
+<< hoi-chi-thang
+
+@@ sua-tien-hai-lan | tiền
+> {mon1} {tien1}
+> à nhầm, {tien2} / sửa thành {tien2}
+> đồng ý
+:: expense.edit | sửa lời, đổi ý | S -{tien3#} ~{mon1#} | ?{tien3.}
+thôi {tien3} mới đúng / lại nhầm, {tien3} / à không, {tien3} / xin lỗi, {tien3} cơ / đổi lại {tien3} / xem lại thì {tien3} / hóa đơn ghi {tien3} / sửa lần nữa, {tien3} / ý mình là {tien3} / chốt là {tien3} nhé
+:: expense.delete | sửa lời, đổi ý | - | ?(?:xoa|bo|huy)
+<< vua-ghi-chi
+:: expense.date | nói tiếp | S -{tien2#} 12-15 ~{mon1#} | ?hom qua|15/12
+<< vua-ghi-chi
+
+@@ ba-khoan | tiền
+> {mon1} {tien1}
+> {mon2} {tien2}
+> {mon3} {tien3}
+:: expense.edit#ten | chỉ vào thứ vừa nhắc | S -{tien1#} ~{mon1#}; S -{tien4#} ~{mon2#}; S -{tien3#} ~{mon3#} | ?{tien4.}
+{mon2} là {tien4} mới đúng / khoản {mon2} sửa thành {tien4} / sửa {mon2} thành {tien4} / cái {mon2} {tien4} cơ / tiền {mon2} đổi thành {tien4} / {mon2} {tien4} thôi, ghi nhầm / chỉnh {mon2} lại {tien4}
+:: expense.delete#ten | chỉ vào thứ vừa nhắc | S -{tien2#} ~{mon2#}; S -{tien3#} ~{mon3#} | ?{mon1#}|{tien1.}
+xóa {mon1} / bỏ khoản {mon1} / {mon1} ghi nhầm, xóa đi / đừng tính {mon1} / khoản {mon1} bỏ nhé / gỡ khoản {mon1} ra
+:: report.total | nói tiếp | = | {tong123.}
+<< vua-ghi-chi
+
+@@ hoi-chi-hom-nay | tiền
+> {mon1} {tien1}
+> hôm nay chi bao nhiêu / hôm nay tiêu bao nhiêu rồi
+:: report.total#thang | nói tiếp | = | ?thang (?:nay|12)|12/2026|y ban la “thang nay chi bao nhieu
+còn tháng này / cả tháng này thì sao / thế tháng này / tháng này bao nhiêu / vậy cả tháng này hết mấy / tháng này thì sao
+:: report.total#truoc | nói tiếp | = | thang (?:truoc|11)|11/2026
+<< hoi-chi-thang
+:: report.category | nói tiếp | = | {nhom1#}
+<< hoi-chi-thang
+:: expense.edit | rẽ rồi quay lại | S -{tien2#} ~{mon1#} | ?{tien2.}
+sửa khoản {mon1} thành {tien2} / {mon1} {tien2} mới đúng / khoản vừa rồi {tien2} cơ / sửa lại {tien2} / ghi nhầm, {tien2} mới đúng / khoản đó sửa thành {tien2}
+:: none | không được làm gì | = |
+<< vua-ghi-chi
+
+@@ no-roi-hoi | nợ
+> {nguoi1} nợ mình {tien1}
+> ai nợ mình / công nợ
+:: debt.repaid | nói tiếp | - | ?{nguoi1#}
+<< no-vua-ghi
+:: debt.edit | rẽ rồi quay lại | D +{tien2#} {nguoi1#} | ?{tien2.}
+<< no-vua-ghi
+:: none | không được làm gì | = |
+<< no-vua-ghi
+
+@@ no-hai-nguoi | nợ
+> {nguoi1} nợ mình {tien1}
+> {nguoi2} nợ mình {tien2}
+:: debt.repaid#ten | chỉ vào thứ vừa nhắc | D +{tien2#} {nguoi2#} | ?{nguoi1#}
+{nguoi1} trả rồi / {nguoi1} trả hết rồi / {nguoi1} trả mình đủ rồi / {nguoi1} vừa trả xong / {nguoi1} chuyển khoản trả rồi / nợ của {nguoi1} xong rồi
+:: debt.query | nói tiếp | = | {nguoi1#}
+<< no-vua-ghi
+
+@@ han-muc-roi-chi | tiền
+> đặt hạn mức ăn uống {lon1}
+> đồng ý
+> ngân sách ăn uống còn bao nhiêu
+:: budget.set | nói tiếp | B an uong {lon2#} | ?{lon2.}
+<< han-muc
+:: none | không được làm gì | = |
+ít quá nhỉ / hy vọng đủ / lại phải nhịn rồi / thế cũng được / căng thật
+
+@@ di-cho-hai-mon | đi chợ
+> thêm {cho1} vào danh sách đi chợ
+> thêm {cho2} / thêm {cho2} nữa
+:: list.add#ba | nói tiếp | = | {cho3#}
+{cho3} nữa / thêm cả {cho3} / với {cho3} nữa / à còn {cho3} / quên {cho3} / thêm {cho3} luôn / nhà cũng hết {cho3} / cần thêm {cho3}
+:: list.check | chỉ vào thứ vừa nhắc | = | ?(?:da mua|xong|gach|✅|☑|het|{cho1#})
+<< di-cho
+:: list.remove | chỉ vào thứ vừa nhắc | = | ?(?:bo|xoa|{cho1#})
+<< di-cho
+:: list.show | hỏi lại | = | {cho1#}
+<< di-cho
+
+@@ thoi-tiet-noi | thời tiết
+> thời tiết {thanh1} mai / mai ở {thanh1} có mưa không
+:: weather.ask#ngay | nói tiếp | = | (?:18/12|thu sau|ngay kia).*|°
+<< thoi-tiet
+:: weather.ask#noi2 | nói tiếp | = | {thanh2#}
+còn {thanh2} / {thanh2} thì sao / thế ở {thanh2} / vậy còn {thanh2} / {thanh2} có mưa không / đổi sang {thanh2} / xem {thanh2} nữa / ở {thanh2} thì thế nào
+:: none | không được làm gì | = |
+<< thoi-tiet
+
+@@ de-do-roi-hoi | ghi nhớ
+> {do1} để {noi1}
+> {do1} để đâu / {do1} ở đâu
+:: place.move | nói tiếp | N ~{noi2#} | ?{noi2#}
+<< cho-de-do
+
+@@ ghi-roi-xem | ghi nhớ
+> ghi chú {ghi1}
+> xem ghi chú vừa rồi
+:: note.delete | nói tiếp | - | ?(?:xoa|bo)
+<< ghi-chu
+
+@@ tap-trung-hoi | tập trung
+> tập trung {phut1}
+> còn bao lâu / còn mấy phút
+:: focus.stop | nói tiếp | = | da ghi|xong som|dung phien|da dung|ket thuc|nghi luon|du roi|\[dung\]
+<< tap-trung
+
+@@ hoan-roi-xong | lịch
+> nhắc mình 11h {viec1}
+> ~11:00
+> nhắc lại sau {hoan1}
+:: remind.done | cùng câu, khác hoàn cảnh | - | ?(?:tot|gioi|hay|xong|tuyet|hoan thanh|✅|👍|da)
+<< bot-vua-nhac
+:: remind.move#ca | nói tiếp | R {ngay2#} {gio2#} ~{viec1#} | ?{gio2#}
+<< bot-vua-nhac

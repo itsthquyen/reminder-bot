@@ -1,0 +1,20 @@
+# Giá trị giả. chữ người dùng gõ~giá trị máy so. Hôm nay là thứ Tư 16/12/2026, 10:00
+$viec=họp khách~hop khach|khám răng~kham rang|đón con~don con|nộp báo cáo~nop bao cao|gọi cho mẹ~goi cho me|tưới cây~tuoi cay|đi siêu thị~di sieu thi|họp phụ huynh~hop phu huynh|lấy áo~lay ao|tập gym~tap gym|sửa xe~sua xe|gặp luật sư~gap luat su|học đàn~hoc dan|giao hàng~giao hang
+$ngay=mai~12-17|ngày kia~12-18|thứ 6~12-18|thứ 7~12-19|chủ nhật~12-20|thứ 2~12-21|19/12~12-19|22/12~12-22|ngày mai~12-17
+$gio=8h~08:00|9h~09:00|10h~10:00|11h~11:00|14h~14:00|15h~15:00|16h~16:00|19h~19:00|20h~20:00|8h30~08:30|3h chiều~15:00|7h tối~19:00|9h sáng~09:00|14h30~14:30
+$truoc=15 phút~15|30 phút~30|1 tiếng~60|10 phút~10|2 tiếng~120|45 phút~45
+$mon=ăn trưa~an trua|cà phê~ca phe|đổ xăng~xang|mua rau~rau|trà sữa~tra sua|ăn phở~pho|gửi xe~gui xe|mua sách~sach|cắt tóc~cat toc|mua thuốc~thuoc|bánh mì~banh mi|vé xe~ve xe
+$tien=50k~50000|35k~35000|120k~120000|70k~70000|200k~200000|45k~45000|90k~90000|15k~15000|300k~300000|25k~25000|1tr2~1200000|80 nghìn~80000
+$lon=2tr~2000000|3tr~3000000|5 triệu~5000000|1tr5~1500000|4tr~4000000|10tr~10000000
+$nguoi=Nam~nam|Hùng~hung|Lan~lan|Minh~minh|Thảo~thao|Long~long|Trang~trang|Phúc~phuc|Hải~hai|Yến~yen
+$nhom=ăn uống~an uong|cà phê~ca phe|mua sắm~mua sam|xăng xe~xang|giải trí~giai tri
+$cho=trứng~trung|sữa~sua|gạo~gao|nước mắm~nuoc mam|rau muống~rau muong|thịt bò~thit bo|bột giặt~bot giat|dầu ăn~dau an|cà chua~ca chua|khoai tây~khoai tay|mì gói~mi goi
+$do=hộ chiếu~ho chieu|chìa khóa xe~chia khoa xe|sổ đỏ~so do|máy khoan~may khoan|thẻ ngân hàng~the ngan hang|cái kéo~keo|sạc điện thoại~sac dien thoai|bằng lái~bang lai
+$noi=ngăn kéo bàn~ngan keo ban|tủ quần áo~tu quan ao|kệ sách~ke sach|nóc tủ lạnh~noc tu lanh|trong cốp xe~cop xe|balo đen~balo den|hộp thiếc~hop thiec
+$ghi=mã cửa là 2580~2580|wifi quán là meovang9~meovang9|size giày con là 31~31|số tủ là B12~b12|biển số xe là 59A1 23456~59a1 23456|mã đơn là HX77~hx77
+$thanh=Đà Lạt~da lat|Hà Nội~ha noi|Sài Gòn~ho chi minh
+$thuoc=vitamin C~vitamin c|canxi~canxi|thuốc ho~thuoc ho|men vi sinh~men vi sinh
+$phut=25 phút~25|30 phút~30|45 phút~45|15 phút~15|50 phút~50
+$hoan=10 phút~10|15 phút~15|20 phút~20|30 phút~30|25 phút~25
+
+$n=2~2|3~3|4~4|5~5|12~12

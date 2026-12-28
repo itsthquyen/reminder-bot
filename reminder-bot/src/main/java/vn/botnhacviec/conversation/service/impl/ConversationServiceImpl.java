@@ -54,6 +54,7 @@ public class ConversationServiceImpl implements ConversationService {
     @org.springframework.beans.factory.annotation.Autowired
     @org.springframework.context.annotation.Lazy
     private PlannerReplyService planner;
+    private final ContextTalkService contextTalk;
     private static final int MAX_INPUT = 4000;
     private final ChannelRegistry channels;
     private final AssistantService assistant;
@@ -102,7 +103,8 @@ public class ConversationServiceImpl implements ConversationService {
                                DailyInfoService dailyInfo,
                                EverydayPhraseService everyday, PlainQuestionTranslator plainQuestions, MediaDraftService mediaDrafts, IncomingFileService incomingFiles, TeachingButtonService teachingButtons, VoiceReplyService voiceReplies, TalkResetService talkReset, PhotoRecallService photoRecall, LearnedPhraseService learned, GroupFeatureReplyService groupFeatures, FeatureContextService featureContexts, AssistantOutputService outputs, ConversationMemoryService conversationMemoryService, ChoicePromptService choicePromptService,
                                SharedPhraseService shared, ChatCommandService chatCommandService, ReminderCommandService reminderCommandService,
-                               FeatureRouterService features) {
+                               FeatureRouterService features, ContextTalkService contextTalk) {
+        this.contextTalk = contextTalk;
         this.features = features;
         this.chatCommandService = chatCommandService;
         this.reminderCommandService = reminderCommandService;
@@ -253,6 +255,7 @@ public class ConversationServiceImpl implements ConversationService {
     private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text) { understand(ctx, msg, reply, out, text, 0); }
     private void understand(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text, int depth) {
         boolean choosing = choicePromptService.waiting(ctx.account().getId(), text);
+        if (!choosing && depth == 0 && msg.replyTo() == null) text = contextTalk.correction(ctx.account().getId(), text);
         var feature = choosing || msg.replyTo() != null ? Optional.<FeatureResult>empty() : features.route(ctx, text);
         if (feature.isPresent()) {
             answerFeature(ctx, msg, reply, out, feature.get());
@@ -273,6 +276,11 @@ public class ConversationServiceImpl implements ConversationService {
     /** Câu không bộ nào hiểu: thử lớp đời thường lần cuối trước khi trả lời "chưa hiểu". */
     private boolean understoodLate(UserContext ctx, IncomingMessage msg, ChatReply reply, AssistantService.Out out, String text, int depth) {
         if (depth > 0) return false;
+        String plain = contextTalk.plain(ctx.account().getId(), text);
+        if (!plain.equals(text)) {
+            understand(ctx, msg, reply, out, plain, depth + 1);
+            return true;
+        }
         var step = everyday.late(ctx, text);
         if (step.reply() != null) reply.send(step.reply());
         else if (step.text() != null) route(ctx, msg, reply, out, step.text(), depth + 1);
@@ -382,6 +390,7 @@ public class ConversationServiceImpl implements ConversationService {
         text=NaturalVietnamese.expand(text);
         if (!text.startsWith("/")) {
             Optional<OutgoingMessage> response = edits.handle(ctx.user(), ctx.account().getId(), text);
+            if (response.isPresent() && learned.betterThan(ctx, response.get().text(), text) && understoodLate(ctx, msg, reply, out, text, depth)) return;
             if (response.isPresent()) {
                 spending.clear(ctx.account().getId());
                 reply.send(response.get());
@@ -409,9 +418,16 @@ public class ConversationServiceImpl implements ConversationService {
         // A time-first request can contain a complete financial phrase including a name and amount.
         if (ChatInputParser.notePrefix(text).isEmpty() && ChatIntent.detect(text)==ChatIntent.REMIND) {
             spending.clear(ctx.account().getId());
+            // “Tới 16h chủ nhật hãy nhắc”: không nêu việc thì là nói về lời nhắc đang bàn, đừng đặt lịch tên “tới hãy”
+            if (linkedDebt.isEmpty() && learned.namesNoTask(ctx, text)) {
+                if (!understoodLate(ctx, msg, reply, out, text, depth)) reply.send(ReplyBuilder.text(ConversationMessages.REMIND_WHAT));
+                return;
+            }
             if (linkedDebt.isPresent() || !learned.doubtsReminder(text) || !understoodLate(ctx, msg, reply, out, text, depth)) reminderCommandService.createReminder(ctx,text,reply,linkedDebt.orElse(null));
             return;
         }
+        var correction = depth == 0 ? contextTalk.correctionToConfirm(chatAccount, text) : Optional.<FeatureResult>empty();
+        if (correction.isPresent()) { answerFeature(ctx, msg, reply, out, correction.get()); return; }
         var expense = spending.handle(ctx.user(), ctx.account().getId(), text, msg,null);
         if (expense.isPresent()) {
             if (learned.betterThan(ctx, expense.get().text(), text) && understoodLate(ctx, msg, reply, out, text, depth)) return;

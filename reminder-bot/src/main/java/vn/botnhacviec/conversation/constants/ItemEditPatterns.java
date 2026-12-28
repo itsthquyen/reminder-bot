@@ -64,6 +64,8 @@ public final class ItemEditPatterns {
     public static final Pattern SUA_CHINH_DOI_CAP = Pattern.compile("^(?:sua|chinh sua|doi|cap nhat|edit)(?: lai| thanh| sang| ghi chu| #|$).*");
     public static final Pattern NGMAI_MAI_HOM_NAY = Pattern.compile(".*\\b(?:ngmai|mai|hom nay|hnay|ngay kia|thu [2-7]|\\d+[hg]\\d*|\\d+p nx)\\b.*");
 
+    public static final Pattern MOVE_TO = Pattern.compile("(?iu)(?<!\\p{L})sang(?=\\s+(?:thứ|ngày|tuần|chủ|cn|mai|mốt|\\d))");
+
     private ItemEditPatterns() {
     }
 }

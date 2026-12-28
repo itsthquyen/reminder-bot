@@ -23,6 +23,15 @@ export class Hasher {
     }
 }
 
+/** Câu nói tiếp trong một hoàn cảnh. Phải giống TextFeatures.inContext. */
+export function inContext(hasher, text, state) {
+    const out = new Set(hasher.features(text)), add = s => out.add(hasher.of(s)), sorted = [...state].sort()
+    const p = fold(text.normalize('NFC').toLowerCase().replace(/\d+[\d.,:/hk%]*/g, '#').replace(/[^\p{L}#\s]/gu, ' ').replace(/\s+/g, ' ').trim()).split(' ')
+    add('state ' + sorted.join(','))
+    for (const s of sorted) { add('s ' + s); for (let i = 0; i < p.length; i++) { add('x ' + s + '|' + p[i]); if (i) add('X ' + s + '|' + p[i - 1] + ' ' + p[i]) } }
+    return Int32Array.from(out)
+}
+
 function score(weights, x, K, p) {
     p.fill(0)
     for (const f of x) { const b = f * K; for (let k = 0; k < K; k++) p[k] += weights[b + k] }
@@ -64,4 +73,5 @@ export function guess(model, text, topic) {
     return ranked(model, p)
 }
 const ranked = (model, p) => [...p].map((v, k) => [model.labels[k], v]).sort((a, b) => b[1] - a[1])
+export function rank(model, x) { const p = new Float64Array(model.K); score(model.weights, x, model.K, p); return ranked(model, p) }
 export function best(model, x) { const p = new Float64Array(model.K); score(model.weights, x, model.K, p); return ranked(model, p)[0] }

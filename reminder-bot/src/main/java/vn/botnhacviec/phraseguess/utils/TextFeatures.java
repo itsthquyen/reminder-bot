@@ -1,6 +1,7 @@
 package vn.botnhacviec.phraseguess.utils;
 
 import java.text.Normalizer;
+import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -21,9 +22,29 @@ public final class TextFeatures {
         return MARKS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD)).replaceAll("").replace('đ', 'd').replace('Đ', 'D').toLowerCase(Locale.ROOT);
     }
 
-    public static Set<Integer> of(LinearModel model, String text, String topic) {
+    private static String clean(String text) {
         String lower = NUMBER.matcher(Normalizer.normalize(text, Normalizer.Form.NFC).toLowerCase(Locale.ROOT)).replaceAll("#");
-        String clean = SPACES.matcher(NOT_LETTER.matcher(lower).replaceAll(" ")).replaceAll(" ").strip(), bare = fold(clean);
+        return SPACES.matcher(NOT_LETTER.matcher(lower).replaceAll(" ")).replaceAll(" ").strip();
+    }
+
+    /** Câu nói tiếp: mẩu chữ của câu, hoàn cảnh, và từng cặp hoàn cảnh với chữ. Phải giống inContext() trong model.mjs. */
+    public static Set<Integer> inContext(LinearModel model, String text, Collection<String> state) {
+        Set<Integer> out = of(model, text, "");
+        String[] p = fold(clean(text)).split(" ");
+        var sorted = state.stream().sorted().toList();
+        out.add(model.bucket("state " + String.join(",", sorted)));
+        for (String s : sorted) {
+            out.add(model.bucket("s " + s));
+            for (int i = 0; i < p.length; i++) {
+                out.add(model.bucket("x " + s + "|" + p[i]));
+                if (i > 0) out.add(model.bucket("X " + s + "|" + p[i - 1] + " " + p[i]));
+            }
+        }
+        return out;
+    }
+
+    public static Set<Integer> of(LinearModel model, String text, String topic) {
+        String clean = clean(text), bare = fold(clean);
         String[] w = clean.split(" "), p = bare.split(" ");
         Set<Integer> out = new LinkedHashSet<>();
         for (int i = 0; i < w.length; i++) {

@@ -1,0 +1,82 @@
+# @@ mã | nhóm việc
+# >  câu của người dùng, các cách nói ngăn bằng " / ", [a|b] là chọn một
+# :: việc phải làm | kiểu ngữ cảnh | dữ liệu sau câu cuối | chữ phải có trong câu trả lời (không dấu, "?" đứng đầu là được phép chỉ hỏi lại)
+@@ vua-dat-lich | lịch
+> nhắc [mình|tôi] {gio1} {ngay1} {viec1} / {gio1} {ngay1} nhắc mình {viec1} / đặt lịch {viec1} {gio1} {ngay1}
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+dời sang {gio2} / đổi thành {gio2} đi / thôi {gio2} đi / để {gio2} [cho tiện|cho thoải mái] / lùi lại {gio2} / chuyển qua {gio2} giúp / {gio2} thì hơn / à {gio2} mới đúng / nhầm, {gio2} / cho nó sang {gio2} / sửa giờ thành {gio2} / kéo tới {gio2}
+:: remind.move#ngay | nói tiếp | R {ngay2#} {gio1#} ~{viec1#} | ?{ngay2~}
+dời sang {ngay2} / đổi qua {ngay2} đi / để {ngay2} đi / chuyển sang {ngay2} giúp / {ngay2} mới đúng / thôi để {ngay2} / à nhầm, {ngay2} / cho qua {ngay2} / cùng giờ nhưng {ngay2} / giờ đó mà {ngay2} cơ
+:: remind.move#ca | nói tiếp | R {ngay2#} {gio2#} ~{viec1#} | ?{gio2#}
+dời sang {gio2} {ngay2} / đổi thành {ngay2} lúc {gio2} / thôi để {gio2} {ngay2} đi / chuyển cái đó sang {ngay2} {gio2} / à nhầm, {gio2} {ngay2} cơ
+:: remind.cancel | nói tiếp | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+hủy đi / bỏ đi / thôi khỏi nhắc nữa / xóa cái vừa rồi / hủy cái đó đi / bỏ lịch đó giúp / khỏi cần nhắc nữa / không đi nữa, bỏ nhé / xóa nó đi / gỡ cái lịch vừa đặt / thôi không cần nữa / vụ đó hủy rồi
+:: remind.before | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} ^{truoc1#} | ?{truoc1~}|{gio1#}
+nhắc trước {truoc1} / nhắc trước {truoc1} nhé / báo sớm {truoc1} / nhắc sớm hơn {truoc1} / cho mình biết trước {truoc1} / nhớ báo trước {truoc1} / trước đó {truoc1} nhắc mình luôn / trước {truoc1} thì kêu mình
+:: remind.add | nói tiếp | R {ngay1#} {gio1#} ~{viec1#}; R {ngay1#} {gio2#} ~{viec2#} | ?{viec2#}
+hôm đó {gio2} nhắc {viec2} nữa / cùng ngày {gio2} nhắc mình {viec2} / ngày đó thêm {viec2} lúc {gio2} / hôm ấy {gio2} còn phải {viec2} nữa, nhắc nhé
+:: agenda.ask | hỏi lại | = | {gio1#}|{ngay1~}
+mấy giờ ấy nhỉ / lúc mấy giờ vậy / hôm nào ấy nhỉ / đặt vào ngày nào thế / cái đó mấy giờ / nhắc lúc nào vậy / vừa đặt lúc mấy giờ ấy
+:: remind.nag | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} | nhac (?:dai|lai|toi|tiep)|moi \d+ phut|den khi|cho toi khi
+nhắc tới khi mình xong nhé / nhắc dai cái này / cái này nhắc liên tục giúp / chưa bấm xong thì cứ nhắc tiếp / nhắc hoài tới khi mình làm / mình hay quên lắm, nhắc nhiều lần nhé / cứ 10 phút nhắc lại một lần tới khi xong
+:: none | không được làm gì | = |
+[giá mà|ước gì] dời được sang {gio2} / hay là dời sang {gio2} nhỉ / nếu dời sang {gio2} thì có sao không / dời sang {gio2} có được không ta / không biết {gio2} có kịp không nhỉ / lúc đó chắc đông lắm / mình lười quá / may mà nhớ ra / hôm bữa cũng suýt quên / việc này quan trọng lắm đó
+:: bot.hello | không được làm gì | = |
+cảm ơn nhé / ok / ok bạn / tuyệt / hay quá / được rồi đó / cảm ơn bot / thế là yên tâm
+
+@@ hai-lich | lịch
+> nhắc mình {gio1} {ngay1} {viec1} / đặt lịch {viec1} {gio1} {ngay1}
+> nhắc mình {gio2} {ngay2} {viec2} / {gio2} {ngay2} nhắc mình {viec2}
+:: remind.move#dau | chỉ vào thứ vừa nhắc | R {ngay1#} {gio3#} ~{viec1#}; R {ngay2#} {gio2#} ~{viec2#} | ?{gio3#}
+cái {viec1} dời sang {gio3} / dời {viec1} sang {gio3} / vụ {viec1} để {gio3} đi / lịch {viec1} chuyển thành {gio3} / {viec1} đổi qua {gio3} nhé / cái đầu dời sang {gio3} / cái đầu tiên đổi thành {gio3} / cái trước dời sang {gio3}
+:: remind.move#cuoi | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#}; R {ngay2#} {gio3#} ~{viec2#} | ?{gio3#}
+cái sau dời sang {gio3} / cái thứ hai đổi thành {gio3} / cái vừa rồi dời sang {gio3} / dời nó sang {gio3} / đổi sang {gio3} đi / vụ {viec2} để {gio3} / {viec2} lùi tới {gio3}
+:: remind.cancel#dau | chỉ vào thứ vừa nhắc | R {ngay2#} {gio2#} ~{viec2#} | ?{viec1#}
+hủy cái {viec1} / bỏ {viec1} đi / vụ {viec1} hủy nhé / xóa cái đầu / bỏ cái đầu tiên đi / {viec1} khỏi nhắc nữa / thôi khỏi {viec1}
+:: remind.cancel#cuoi | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#} | ?{viec2#}
+hủy cái {viec2} / bỏ {viec2} đi / xóa cái thứ hai / bỏ cái sau đi / cái vừa đặt bỏ đi / xóa cái vừa rồi / {viec2} không cần nữa
+:: agenda.ask | hỏi lại | = | {gio1#}
+{viec1} mấy giờ ấy nhỉ / cái {viec1} hôm nào / {viec1} lúc mấy giờ / cái đầu mấy giờ
+
+@@ bot-vua-nhac | lịch
+> nhắc mình 11h {viec1} / 11h nhắc mình {viec1}
+> ~11:00
+:: remind.done | cùng câu, khác hoàn cảnh | - | (?:tot|gioi|hay|xong|tuyet|hoan thanh|✅|👍|da)
+xong rồi / rồi / làm rồi / xong / mình làm xong rồi / ok xong / đã xong / vừa xong / rồi nhé / xong từ nãy rồi / hoàn thành
+:: remind.snooze | nói tiếp | R 12-16 11:{hoan1#} ~{viec1#} | ?nhac lai|11:{hoan1#}
+{hoan1} nữa nhắc lại / lát nữa, {hoan1} nữa / chờ {hoan1} nữa / nhắc lại sau {hoan1} / đang bận, {hoan1} nữa nhé / cho thêm {hoan1} / hoãn {hoan1}
+:: remind.move#ca | nói tiếp | R {ngay2#} {gio2#} ~{viec1#} | ?{gio2#}
+để {gio2} {ngay2} đi / dời sang {ngay2} {gio2} / {gio2} {ngay2} nhắc lại / thôi {ngay2} {gio2} làm
+
+@@ hoi-lich-mai | lịch
+> nhắc mình {gio1} mai {viec1}
+> mai có lịch gì / mai có gì không / lịch mai / ngày mai có việc gì
+:: agenda.day | nói tiếp | = | (?:ngay kia|18/12|thu sau|khong co|chua co|trong)
+còn ngày kia / ngày kia thì sao / thế ngày kia / còn ngày kia thì sao / vậy ngày kia có gì / ngày kia nữa
+:: agenda.range | nói tiếp | = | {viec1#}
+cả tuần thì sao / còn cả tuần này / thế cả tuần / xem luôn cả tuần
+:: remind.move#gio | nói tiếp | R 12-17 {gio2#} ~{viec1#} | ?{gio2#}
+dời cái đó sang {gio2} / đổi nó thành {gio2} / dời sang {gio2} đi / cho cái đó lùi tới {gio2}
+:: remind.cancel | nói tiếp | - | ?{viec1#}
+hủy cái đó đi / bỏ cái đó / hủy giúp mình cái đó / thôi hủy vụ đó
+:: remind.add | nói tiếp | R 12-17 {gio1#} ~{viec1#}; R 12-17 {gio2#} ~{viec2#} | ?{viec2#}
+thêm {viec2} lúc {gio2} / {gio2} thêm {viec2} nữa / hôm đó {gio2} nhắc {viec2} / đặt thêm {viec2} {gio2} hôm đó
+
+@@ thieu-gio | lịch
+> nhắc mình {viec1} / nhớ nhắc mình {viec1} nhé
+:: remind.add | trả lời câu bot hỏi | R {ngay1#} {gio1#} ~{viec1#} | ?{gio1#}
+{gio1} {ngay1} / {ngay1} lúc {gio1} / {gio1} {ngay1} nhé / {ngay1} {gio1} đi / chắc {gio1} {ngay1} / khoảng {gio1} {ngay1} / để {ngay1} {gio1}
+:: bot.stop | trả lời câu bot hỏi | - | (?:khong dat|chua dat|bo qua|khong luu|huy|duoc|chua)
+thôi khỏi / thôi không cần / bỏ đi / khỏi / thôi để mình tự nhớ / không cần nữa
+
+@@ lich-roi-re-chuyen | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> {mon1} {tien1}
+:: remind.move#gio | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#}; S -{tien1#} ~{mon1#} | ?{gio2#}
+cái lịch {viec1} lúc nãy dời sang {gio2} / à cái {viec1} dời sang {gio2} nhé / quay lại vụ {viec1}, đổi thành {gio2} / lịch lúc nãy đổi sang {gio2} / à cái lịch vừa đặt dời qua {gio2}
+:: remind.cancel | rẽ rồi quay lại | S -{tien1#} ~{mon1#} | ?{viec1#}
+à cái {viec1} hủy đi / lịch {viec1} lúc nãy bỏ nhé / cái lịch lúc nãy hủy giúp mình / quên, vụ {viec1} khỏi nhắc
+:: expense.edit | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#}; S -{tien2#} ~{mon1#} | ?{tien2.}
+đổi thành {tien2} / à nhầm, {tien2} / {tien2} mới đúng / sửa lại {tien2} / nhầm rồi {tien2} cơ
+:: expense.delete | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#} | ?(?:xoa|bo) .*
+xóa khoản đó đi / bỏ khoản vừa rồi / khoản đó ghi nhầm, xóa đi / xóa khoản chi lúc nãy

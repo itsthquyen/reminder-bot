@@ -63,10 +63,11 @@ public final class NoteLanguagePatterns {
 
     // save
     public static final Pattern DUNG_LUU_KHOI_CHUA = 
-            Pattern.compile(".*\\b(?:dung luu|khoi luu|chua can luu|luu chua|da ghi chua|hay khong|chua nhi|co khong)\\b[.!?]*$");
+            Pattern.compile(".*\\b(?:dung luu|khoi luu|chua can luu|luu chua|luu (?:dung|duoc|xong|lai|roi|het|du|gi)(?: roi)? chua|da ghi chua|hay khong|chua nhi|co khong)\\b[.!?]*$");
+    public static final Pattern SAVED_YET = Pattern.compile("(?:(?:đúng|được|xong|rồi|lại|đủ|hết) )*chưa(?!\\p{L}).*");
     public static final Pattern NHO_RANG = Pattern.compile("(?s).*\\b(?:nhổ|nhỏ|nhỡ|răng)\\b.*");
     public static final Pattern KHON_HAM_SUA_SAU = Pattern.compile("^(?:khon|ham|sua|sau|het|\\d+).*");
-    public static final Pattern SAU_LAI_GIUP_HO = Pattern.compile("sau|lai|giup|ho|dum|gium|chua|gi|gi nhi|gi khong");
+    public static final Pattern SAU_LAI_GIUP_HO = Pattern.compile("sau|lai|giup|ho|dum|gium|chua|gi|gi nhi|gi khong|nham\\b.*|(?:la |cho )?(?:ngay )?(?:hom qua|hqua|hom kia|bua qua|hom nay)(?: nhe| nha| di| giup)*");
     public static final Pattern GHI_GIUP_HO_DUM = Pattern.compile("^ghi (?:giup|ho|dum|gium) .*");
     public static final Pattern KHOAN_THU_CHI_NO = Pattern.compile("^(?:khoan )?(?:thu|chi|no|vay|tra|nhac)\\b.*");
     public static final Pattern NHE_NHA_BOT_GIUM = 

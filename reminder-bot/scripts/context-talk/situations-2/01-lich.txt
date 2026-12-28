@@ -1,0 +1,131 @@
+# Bộ 2: lịch nhắc. Cách viết như situations/01-lich.txt
+@@ b2-lich | lịch
+> nhắc [mình|tôi] {gio1} {ngay1} {viec1} / {gio1} {ngay1} nhắc mình {viec1} / đặt lịch {viec1} {gio1} {ngay1}
+:: remind.earlier | nói tiếp | R {ngay1#} * ~{viec1#} | ?da sua lich|som|{truoc1~}
+[sớm|sớm hơn] {truoc1} [đi|nhé|giúp mình|] / [cho|để] [sớm|sớm lên] {truoc1} [đi|nhé|] / [đẩy|dời|kéo|đưa] [nó|lịch|] lên {truoc1} / [đẩy|dời|kéo] [sớm|sớm lại] {truoc1} [nhé|] / lịch [đó|này] sớm hơn {truoc1} [mới kịp|đi] / họ báo [sớm hơn|đến sớm] {truoc1} / [chắc|phải] đi sớm hơn {truoc1} / tăng lên sớm {truoc1} / [giờ|lịch] bắt đầu sớm hơn {truoc1} / rút lên sớm hơn {truoc1} / cho nó sớm thêm {truoc1} nữa
+:: remind.later | nói tiếp | R {ngay1#} * ~{viec1#} | ?da sua lich|lui|{truoc1~}
+[lùi|trễ|muộn|chậm] [lại|thêm|hơn|] {truoc1} [đi|nhé|giúp mình|] / [cho|để] [trễ|lùi|muộn] {truoc1} [đi|nhé] / [đẩy|dời|kéo] [lùi|lui|xuống|chậm] {truoc1} [nhé|] / mình [tới|đến|về] trễ {truoc1}, lùi [lại|giúp] / lịch [đó|này] trễ hơn {truoc1} / họ [báo|xin] [lùi|trễ] {truoc1} / [chắc|phải] trễ thêm {truoc1} / [cho mình|xin] thêm {truoc1} nữa rồi hẵng nhắc / kẹt xe, lùi {truoc1} / muộn hơn {truoc1} thì kịp / delay {truoc1} [nhé|đi] / nới ra thêm {truoc1}
+:: remind.rename | sửa lời, đổi ý | R {ngay1#} {gio1#} ~{ten1#} | ?{ten1#}
+[đổi|sửa] [tên|nội dung|việc] [thành|lại là|sang] {ten1} [nhé|giúp mình|] / không phải {viec1}, [là|mà là] {ten1} / {ten1} chứ không phải {viec1} / [ghi|viết|để] [nhầm|lộn], [việc là|là] {ten1} / việc [đó|này] [đúng ra|thật ra] là {ten1} / [sửa|thay] {viec1} [thành|bằng] {ten1} / cùng giờ nhưng là {ten1} / ghi lại là {ten1} / tên đúng là {ten1} / đổi thành việc {ten1}
+:: remind.detail | nói tiếp | R {ngay1#} {gio1#} ~{kem1#} | ?{kem1#}
+thêm ghi chú {kem1} / [ghi thêm|ghi chú thêm|note thêm] [là|] {kem1} / [kèm|kèm theo] lời nhắc {kem1} / bổ sung [là|] {kem1} / [nhớ|nhắc] kèm {kem1} / viết thêm vào đó [là|] {kem1} / thêm vào lịch đó [là|] {kem1} / [ghi|note] thêm vào đó {kem1} nhé
+:: remind.weekly | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} /WEEKLY | ?hang tuan|moi tuan
+[lặp|lặp lại] [mỗi|hằng|hàng] tuần [nhé|đi|giúp mình|] / tuần nào cũng [vậy|nhắc|thế] [nhé|] / [mỗi|hằng] tuần [nhắc|kêu] [mình|] [một lần|] [cái này|] / [cái này|việc này] [mỗi|hằng] tuần [một lần|đều có] / đều đặn [mỗi|hằng] tuần [nhé|] / cứ [mỗi|đến] tuần [thì|lại] nhắc / đặt [lặp|cố định] [mỗi|hằng] tuần / tuần nào cũng có, lặp lại giúp
+:: remind.daily | nói tiếp | R * {gio1#} ~{viec1#} /DAILY | ?moi ngay|hang ngay
+[lặp|lặp lại] [mỗi|hằng|hàng] ngày [nhé|đi|giúp mình|] / ngày nào cũng [vậy|nhắc|thế] [nhé|] / [mỗi|hằng] ngày [nhắc|kêu] [mình|] [cái này|] / [cái này|việc này] ngày nào cũng [làm|có] / đều đặn [mỗi|hằng] ngày [nhé|] / đặt [lặp|cố định] [mỗi|hằng] ngày / bữa nào cũng nhắc nhé
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.move#ngay | nói tiếp | R {ngay2#} {gio1#} ~{viec1#} | ?{ngay2~}
+<< vua-dat-lich
+:: remind.move#ca | nói tiếp | R {ngay2#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.before | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} ^{truoc1#} | ?{truoc1~}|{gio1#}
+<< vua-dat-lich
+:: none | không được làm gì | = |
+<< vua-dat-lich
+:: bot.hello | không được làm gì | = |
+<< vua-dat-lich
+
+@@ b2-lich-cam-on | lịch
+> nhắc mình {gio1} {ngay1} {viec1} / {gio1} {ngay1} nhắc mình {viec1}
+> cảm ơn nhé / ok bạn / ok cảm ơn / hay quá
+:: remind.move#gio | nói tiếp | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.move#ngay | nói tiếp | R {ngay2#} {gio1#} ~{viec1#} | ?{ngay2~}
+<< vua-dat-lich
+:: remind.cancel | sửa lời, đổi ý | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.later | nói tiếp | R {ngay1#} * ~{viec1#} | ?da sua lich|lui|{truoc1~}
+<< b2-lich
+:: remind.earlier | nói tiếp | R {ngay1#} * ~{viec1#} | ?da sua lich|som|{truoc1~}
+<< b2-lich
+:: agenda.ask | hỏi lại | = | {gio1#}|{ngay1~}
+<< vua-dat-lich
+
+@@ b2-doi-ten-roi | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> đổi tên thành {ten1}
+:: remind.move#gio | sửa lời, đổi ý | R {ngay1#} {gio2#} ~{ten1#} | ?{gio2#}
+<< vua-dat-lich
+:: remind.later | nói tiếp | R {ngay1#} * ~{ten1#} | ?da sua lich|lui|{truoc1~}
+<< b2-lich
+:: remind.earlier | nói tiếp | R {ngay1#} * ~{ten1#} | ?da sua lich|som|{truoc1~}
+<< b2-lich
+:: remind.cancel | sửa lời, đổi ý | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.weekly | nói tiếp | R {ngay1#} {gio1#} ~{ten1#} /WEEKLY | ?hang tuan|moi tuan
+<< b2-lich
+
+@@ b2-lich-lap | lịch
+> mỗi ngày {gio1} nhắc mình {viec1} / ngày nào cũng {gio1} nhắc mình {viec1}
+:: remind.move#gio | nói tiếp | R * {gio2#} ~{viec1#} /DAILY | ?{gio2#}
+<< vua-dat-lich
+:: remind.cancel | nói tiếp | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: remind.rename | sửa lời, đổi ý | R * {gio1#} ~{ten1#} /DAILY | ?{ten1#}
+<< b2-lich
+:: remind.later | nói tiếp | R * * ~{viec1#} /DAILY | ?da sua lich|lui|{truoc1~}
+<< b2-lich
+:: remind.earlier | nói tiếp | R * * ~{viec1#} /DAILY | ?da sua lich|som|{truoc1~}
+<< b2-lich
+:: none | không được làm gì | = |
+<< vua-dat-lich
+
+@@ b2-lich-hoi-troi | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> mai có mưa không / thời tiết mai / mai trời thế nào
+:: weather.ask#ngay | nói tiếp | = | (?:18/12|thu sau|ngay kia).*|°
+<< thoi-tiet
+:: weather.ask#noi | nói tiếp | = | {thanh1#}
+<< thoi-tiet
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | - | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: remind.later | nói tiếp | R {ngay1#} * ~{viec1#} | ?da sua lich|lui|{truoc1~}
+<< b2-lich
+
+@@ b2-lich-roi-no | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> {nguoi1} nợ mình {tien1}
+:: remind.move#ten | rẽ rồi quay lại | D +{tien1#} {nguoi1#}; R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | D +{tien1#} {nguoi1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: debt.edit | sửa lời, đổi ý | R {ngay1#} {gio1#} ~{viec1#}; D +{tien2#} {nguoi1#} | ?{tien2.}
+<< no-vua-ghi
+:: debt.repaid | nói tiếp | R {ngay1#} {gio1#} ~{viec1#} | ?{nguoi1#}
+<< no-vua-ghi
+
+@@ b2-lich-roi-ghi | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> ghi chú {ghi1} / lưu lại {ghi1}
+:: remind.move#ten | rẽ rồi quay lại | N ~{ghi1#}; R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+:: remind.cancel#ten | rẽ rồi quay lại | N ~{ghi1#} | ?{viec1#}
+<< lich-xen-hai-chuyen
+:: note.delete | chỉ vào thứ vừa nhắc | R {ngay1#} {gio1#} ~{viec1#} | ?(?:xoa|bo)
+<< ghi-chu
+:: note.ask | hỏi lại | = | {ghi1#}
+<< ghi-chu
+
+@@ b2-lich-gia-vang | lịch
+> nhắc mình {gio1} {ngay1} {viec1}
+> giá vàng / giá vàng hôm nay
+:: price.dollar | nói tiếp | = | do la
+<< b2-gia-vang
+:: remind.move#ten | rẽ rồi quay lại | R {ngay1#} {gio2#} ~{viec1#} | ?{gio2#}
+<< lich-xen-hai-chuyen
+
+@@ b2-hoan-hai-lan | lịch
+> 11h nhắc mình {viec1}
+> ~11:00
+> nhắc lại sau {hoan1}
+:: remind.later | nói tiếp | R * * ~{viec1#} | ?lui|nhac lai|da sua lich
+<< b2-lich
+:: remind.cancel | sửa lời, đổi ý | - | ?xac nhan|muon (?:xoa|huy|bo)|da (?:xoa|huy)
+<< vua-dat-lich
+:: none | không được làm gì | = |
+<< vua-dat-lich

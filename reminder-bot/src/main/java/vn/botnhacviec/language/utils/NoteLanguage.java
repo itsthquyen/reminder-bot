@@ -55,6 +55,8 @@ public final class NoteLanguage {
                 || prefix.endsWith("nho rang ") && NoteLanguagePatterns.KHON_HAM_SUA_SAU.matcher(f.substring(m.end())).matches())
             return Optional.empty();
         String value=text.substring(m.end()).strip();
+        // “Lưu đúng chưa, đọc lại coi” là câu hỏi. Phải so chữ có dấu vì “lưu chùa Bái Đính” là ghi chú thật
+        if(NoteLanguagePatterns.SAVED_YET.matcher(TextNormalizer.lower(value)).matches()) return Optional.empty();
         if(value.isEmpty() || NoteLanguagePatterns.SAU_LAI_GIUP_HO.matcher(ChatLanguage.fold(value)).matches()) return Optional.empty();
         if(NoteLanguagePatterns.GHI_GIUP_HO_DUM.matcher(f).matches() &&
                 NoteLanguagePatterns.KHOAN_THU_CHI_NO.matcher(ChatLanguage.fold(value)).matches()) return Optional.empty();

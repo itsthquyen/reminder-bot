@@ -135,7 +135,12 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         var m = ReminderFollowUpResolverPatterns.CAI_LICH_VIEC_MUC.matcher(f);
         if (items.size() > 1 && m.find() && !(ReminderFollowUpResolverPatterns.HAI_BA_SAU.matcher(m.group()).matches() && !m.group().contains("thu") && !m.group(1).equals("sau"))) {
             int i = switch (m.group(1)) { case "dau tien", "dau", "nhat" -> 1; case "hai" -> 2; case "ba" -> 3; case "bon" -> 4; case "sau", "cuoi", "sau cung", "cuoi cung" -> items.size(); default -> Integer.parseInt(m.group(1)); };
-            if (i <= items.size()) return new Ref(items.get(i - 1), cut(s, m.start(), m.end()), null);
+            if (i <= items.size()) {
+                // Đặt trước chưa chắc tới trước: “cái đầu” có thể là hai lịch khác nhau. Gọi bằng số thì theo danh sách đã xem
+                var said = items.stream().sorted(Comparator.comparing(Reminder::getId)).toList().get(i - 1);
+                boolean unclear = !said.getId().equals(items.get(i - 1).getId()) && !ReminderFollowUpResolverPatterns.BY_NUMBER.matcher(m.group()).matches();
+                return new Ref(items.get(i - 1), cut(s, m.start(), m.end()), unclear ? List.of(said, items.get(i - 1)) : null);
+            }
         }
         m = ReminderFollowUpResolverPatterns.CAI_LICH_KIA_CON.matcher(f);
         if (m.find() && items.size() == 2 && recent.reminder() != null)
@@ -177,6 +182,12 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         Reminder focus = ref.item() != null ? ref.item() : recent.reminder() == null ? null : items.stream().filter(r -> r.getId().equals(recent.reminder())).findFirst().orElse(null);
         boolean pointed = ref.item() != null;
         String t = ref.rest(), tf = ChatLanguage.fold(t), n = TimeWords.normalize(t, now.toLocalDate());
+
+        if (ref.several() != null && live && !talking) {
+            var to = FollowUpText.timed(n);
+            if (to != null && FollowUpText.left(to.rest(), FollowUpText.TIME_FILL, plain).size() <= ReminderFollowUpResolverMessages.FEW_WORDS)
+                return several(user, account, ref.several(), ReminderFollowUpResolverMessages.BAN_MUON_DOI_LICH_NAO.formatted(to.phrase()), i -> ReminderFollowUpResolverMessages.DOI_CAI_SO_SANG.formatted(i, to.phrase()), now);
+        }
 
         // Hủy: "bỏ đi", "không cần nữa", "khỏi đá bóng nữa, xóa đi", "cái họp bỏ đi"
         if (ReminderFollowUpResolverPatterns.HUY_XOA_BO_KHOI.matcher(tf).matches() && !ReminderFollowUpResolverPatterns.THI.matcher(tf).matches() && FollowUpText.timed(n) == null) {
@@ -305,6 +316,8 @@ public class ReminderFollowUpResolverImpl implements ReminderFollowUpResolver {
         var direct = ReminderFollowUpResolverPatterns.LA_NHAM_KHONG_PHAI.matcher(wf);
         if (at < 0 && direct.matches()) { at = direct.start(1); end = direct.end(1); }
         if (at < 0) return null;
+        // Mẫu câu đọc trên chữ bỏ dấu nên “chuyển nhà” bị cắt mất “nhà” như thể là “nha”
+        if (ReminderFollowUpResolverPatterns.HOUSE.matcher(whole.substring(end)).lookingAt()) end = whole.length();
         String title = whole.substring(at, end).strip();
         return title.length() < 2 || title.matches("\\d+") ? null : reminderPhraseTranslator.changed(user, account, item, null, null, false, null, title);
     }

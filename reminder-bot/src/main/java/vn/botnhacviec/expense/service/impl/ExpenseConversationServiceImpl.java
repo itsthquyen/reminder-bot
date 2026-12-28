@@ -22,6 +22,7 @@ import vn.botnhacviec.expense.constants.ExpenseConversationPatterns;
 import vn.botnhacviec.expense.constants.FinancePolicyConstants;
 import vn.botnhacviec.expense.constants.IncomeSource;
 import vn.botnhacviec.expense.constants.ReportScope;
+import vn.botnhacviec.expense.dto.DebtInTalk;
 import vn.botnhacviec.expense.dto.EntryView;
 import vn.botnhacviec.expense.dto.FinanceContext;
 import vn.botnhacviec.expense.dto.InterpretedTransactions;
@@ -83,9 +84,7 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
     @Override
     public void forget(Long account) {
         clear(account);
-        pending.clear(account, FocusSlot.DEBT_CONTEXT);
-        pending.clear(account, FocusSlot.FINANCE_CONTEXT);
-        pending.clear(account, FocusSlot.RECEIVABLE_CONTEXT);
+        for (var slot : List.of(FocusSlot.DEBT_CONTEXT, FocusSlot.FINANCE_CONTEXT, FocusSlot.RECEIVABLE_CONTEXT, FocusSlot.DEBT_TALK)) pending.clear(account, slot);
     }
 
     @Override
@@ -262,6 +261,8 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
                 if(problem!=null) feedback.record(uid,time.nowIn(user.zone()).toLocalDate(),problem);
             }
             memory.save(uid,account,state);
+            if(state.debt!=0) pending.put(account,FocusSlot.DEBT_TALK,new DebtInTalk(state.debt,ledger.side(uid,true).stream().anyMatch(d->d.id()==state.debt)),memory.now()+TalkTimeouts.RECENT_ITEM_SECONDS);
+            else if(ExpenseConversationPatterns.DEBT_BOOK.matcher(result.get().text()).lookingAt() && ledger.all(uid).stream().filter(d->d.amount()>0).count()>1) pending.clear(account,FocusSlot.DEBT_TALK);
             if(state.pending==null && (state.debt!=0 || state.report!=null || state.entry!=0))
                 pending.put(account,state.debt==0?FocusSlot.FINANCE_CONTEXT:
                         ledger.side(uid,true).stream().anyMatch(d->d.id()==state.debt)?FocusSlot.RECEIVABLE_CONTEXT:FocusSlot.DEBT_CONTEXT,state,memory.now()+TalkTimeouts.CONTEXT_SECONDS);
@@ -272,7 +273,6 @@ public class ExpenseConversationServiceImpl implements ExpenseConversationServic
 
     @Override
     public void delivered(long account,String source) { memory.delivered(account,source); }
-
 
     private Optional<OutgoingMessage> withWallet(AppUser user,long account,String raw,FinanceContext s,
                                                  InterpretedTransactions ai) {

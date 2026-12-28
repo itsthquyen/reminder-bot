@@ -1,0 +1,93 @@
+@@ vua-ghi-chi | tiền
+> {mon1} {tien1} / vừa {mon1} hết {tien1} / {mon1} mất {tien1}
+:: expense.edit | sửa lời, đổi ý | S -{tien2#} ~{mon1#} | ?{tien2.}
+à nhầm, {tien2} / {tien2} mới đúng / đổi thành {tien2} / sửa lại {tien2} / nhầm rồi, {tien2} cơ / không phải, {tien2} / thực ra là {tien2} / ý mình là {tien2} / à {tien2} chứ / ghi lại thành {tien2} / chính xác là {tien2} / sửa thành {tien2} giúp / lộn, {tien2}
+:: expense.delete | sửa lời, đổi ý | - | ?(?:xoa|bo|huy)
+xóa đi / bỏ khoản đó / xóa khoản vừa rồi / ghi nhầm rồi, xóa giúp / thôi xóa đi / bỏ đi / khoản này không phải của mình, xóa nhé / hủy khoản đó
+:: expense.add | nói tiếp | S -{tien1#} ~{mon1#}; S -{tien2#} ~{mon2#} | ?{mon2#}
+{mon2} {tien2} nữa / thêm {mon2} {tien2} / với {mon2} {tien2} / còn {mon2} {tien2} / rồi {mon2} hết {tien2} / à thêm {tien2} {mon2} nữa / xong đi {mon2} {tien2}
+:: expense.date | nói tiếp | S -{tien1#} 12-15 ~{mon1#} | ?hom qua|15/12
+hôm qua cơ / của hôm qua / khoản đó hôm qua / là hôm qua nhé / tính cho hôm qua / ghi vào hôm qua giúp / à hôm qua chứ không phải hôm nay
+:: expense.category | nói tiếp | S -{tien1#} ~{mon1#} | ?(?:nhom|{nhom1#})
+tính vào {nhom1} / cho vào nhóm {nhom1} / xếp vào {nhom1} giúp / khoản đó thuộc nhóm {nhom1} / để mục {nhom1} nhé
+:: report.total | nói tiếp | = | \d
+hôm nay hết bao nhiêu rồi / vậy hôm nay tiêu bao nhiêu / tổng cộng hôm nay bao nhiêu / nãy giờ hết mấy rồi / tính ra hôm nay hết nhiêu
+:: none | không được làm gì | = |
+đắt quá / tiếc tiền ghê / giá mà {tien2} thôi / lần trước có {tien2} à / nếu {tien2} thì đỡ / quán này ngon lắm / lần sau không ăn nữa / hôm bữa {tien2} mà nay lên rồi / phải chi rẻ hơn
+:: bot.hello | không được làm gì | = |
+ok / cảm ơn / được rồi / ok bạn / hay lắm
+
+@@ vua-ghi-hai-khoan | tiền
+> {mon1} {tien1}
+> {mon2} {tien2}
+:: expense.edit#dau | chỉ vào thứ vừa nhắc | S -{tien3#} ~{mon1#}; S -{tien2#} ~{mon2#} | ?{tien3.}
+khoản {mon1} đổi thành {tien3} / {mon1} là {tien3} mới đúng / sửa {mon1} thành {tien3} / cái {mon1} sửa lại {tien3} / khoản đầu đổi thành {tien3} / khoản trước sửa thành {tien3}
+:: expense.edit#cuoi | chỉ vào thứ vừa nhắc | S -{tien1#} ~{mon1#}; S -{tien3#} ~{mon2#} | ?{tien3.}
+khoản sau đổi thành {tien3} / khoản vừa rồi sửa thành {tien3} / {mon2} {tien3} mới đúng / khoản {mon2} sửa lại {tien3} / à nhầm {tien3} / cái cuối là {tien3}
+:: expense.delete#dau | chỉ vào thứ vừa nhắc | S -{tien2#} ~{mon2#} | ?{mon1#}
+xóa khoản {mon1} / bỏ cái {mon1} / khoản đầu xóa đi / {mon1} ghi nhầm, bỏ nhé / xóa khoản trước đó
+:: expense.delete#cuoi | chỉ vào thứ vừa nhắc | S -{tien1#} ~{mon1#} | ?(?:xoa|bo|{mon2#})
+xóa khoản {mon2} / khoản sau xóa đi / xóa khoản vừa rồi / bỏ cái cuối / cái vừa ghi bỏ đi
+:: report.total | nói tiếp | = | {tong12.}
+tổng cộng bao nhiêu / hết bao nhiêu rồi / cộng lại là mấy / hai khoản hết nhiêu / hôm nay hết mấy
+
+@@ hoi-chi-thang | tiền
+> {mon1} {tien1}
+> tháng này [tiêu|chi] bao nhiêu / tháng này hết bao nhiêu rồi / tổng chi tháng này
+:: report.total#truoc | nói tiếp | = | thang (?:truoc|11)|thang 11
+còn tháng trước / tháng trước thì sao / thế tháng trước / tháng trước nữa / vậy tháng trước hết mấy
+:: report.total#nay | nói tiếp | = | hom nay|16/12
+còn hôm nay / hôm nay thôi / riêng hôm nay thì sao / thế hôm nay / chỉ tính hôm nay
+:: report.category | nói tiếp | = | {nhom1#}
+riêng {nhom1} thì sao / trong đó {nhom1} bao nhiêu / còn {nhom1} / {nhom1} chiếm mấy phần / thế {nhom1} hết nhiêu
+:: report.day | nói tiếp | = | {mon1#}
+gồm những khoản nào / chi tiết xem nào / kể ra từng khoản / tiêu vào những gì / liệt kê ra đi / mua những gì mà nhiều thế
+:: report.compare | nói tiếp | = | thang truoc|so voi|thang 11|tang|giam|hon
+so với tháng trước thì sao / nhiều hơn tháng trước không / có tăng không / hơn hay kém tháng trước
+:: budget.set | nói tiếp | S -{tien1#} ~{mon1#}; B  {lon1#} | ?{lon1.}|han muc
+đặt hạn mức {lon1} đi / giới hạn {lon1} thôi / cho mức tối đa {lon1} / tháng này không quá {lon1}
+:: none | không được làm gì | = |
+nhiều thế / sao tốn vậy trời / tháng này nghèo rồi / tiêu hoang quá / phải tiết kiệm thôi
+
+@@ vua-ghi-thu | tiền
+> lương {lon1} / nhận lương {lon1} / thưởng {lon1}
+:: income.edit | sửa lời, đổi ý | S +{lon2#} | ?{lon2.}
+à nhầm, {lon2} / {lon2} mới đúng / sửa lại {lon2} / đổi thành {lon2} / thực ra {lon2} thôi
+:: expense.delete | sửa lời, đổi ý | - | ?(?:xoa|bo|huy)
+xóa đi / xóa khoản vừa rồi / ghi nhầm, xóa giúp
+:: expense.add | nói tiếp | S +{lon1#}; S -{tien1#} ~{mon1#} | ?{mon1#}
+{mon1} hết {tien1} / rồi {mon1} {tien1} / xong {mon1} mất {tien1}
+
+@@ no-vua-ghi | nợ
+> {nguoi1} nợ mình {tien1} / cho {nguoi1} vay {tien1} / {nguoi1} mượn mình {tien1}
+:: debt.edit | sửa lời, đổi ý | D +{tien2#} {nguoi1#} | ?{tien2.}
+à nhầm, {tien2} / {tien2} mới đúng / sửa lại {tien2} / đổi thành {tien2} / không phải, {tien2} cơ
+:: debt.repaid | nói tiếp | - | ?{nguoi1#}
+nó trả rồi / {nguoi1} trả hết rồi / trả rồi nhé / nó vừa trả xong / {nguoi1} trả đủ rồi / đã nhận lại đủ
+:: debt.query | nói tiếp | = | {nguoi1#}|{tien1.}
+ai đang nợ mình / tổng cộng ai nợ mình / giờ nợ nần sao rồi / còn ai nợ nữa không / nó nợ mình bao nhiêu / {nguoi1} còn nợ bao nhiêu
+:: debt.add | nói tiếp | D +{tien1#} {nguoi1#}; D +{tien2#} {nguoi2#} | ?{nguoi2#}
+{nguoi2} cũng nợ {tien2} / cả {nguoi2} nữa, {tien2} / thêm {nguoi2} nợ {tien2} / {nguoi2} thì {tien2}
+:: remind.add | nói tiếp | D +{tien1#} {nguoi1#}; R {ngay1#} {gio1#} | ?{gio1#}
+{gio1} {ngay1} nhắc mình đòi / nhắc mình đòi nó {gio1} {ngay1} / {ngay1} {gio1} nhắc mình hỏi lại vụ này
+:: none | không được làm gì | = |
+không biết bao giờ mới trả / nó hay quên lắm / chắc khó đòi / tội nghiệp nó / lần trước cũng vậy
+
+@@ minh-no | nợ
+> mình nợ {nguoi1} {tien1} / mượn {nguoi1} {tien1} / vay {nguoi1} {tien1}
+:: debt.repay | nói tiếp | - | ?{nguoi1#}
+trả rồi / mình trả hết rồi / vừa trả xong / đã trả đủ cho nó / trả nó rồi nhé / chuyển khoản trả rồi
+:: debt.edit | sửa lời, đổi ý | D -{tien2#} {nguoi1#} | ?{tien2.}
+à nhầm, {tien2} / {tien2} mới đúng / sửa lại {tien2}
+:: debt.query | nói tiếp | = | {nguoi1#}|{tien1.}
+mình còn nợ ai nữa / tổng mình nợ bao nhiêu / đang nợ những ai / nợ nần sao rồi
+:: none | không được làm gì | = |
+ngại ghê / phải trả sớm thôi / mắc nợ hoài mệt quá
+
+@@ han-muc | tiền
+> đặt hạn mức {nhom1} {lon1} / đặt ngân sách {nhom1} {lon1}
+> đồng ý
+:: budget.set | sửa lời, đổi ý | B {nhom1#} {lon2#} | ?{lon2.}
+tăng lên {lon2} / à nhầm, {lon2} / đổi thành {lon2} / {lon2} mới đúng / cho lên {lon2} đi / sửa lại {lon2} / để {lon2} thôi
+:: budget.query | hỏi lại | = | {nhom1#}|{lon1.}|con
+còn bao nhiêu / dùng bao nhiêu rồi / còn được tiêu bao nhiêu / vượt chưa

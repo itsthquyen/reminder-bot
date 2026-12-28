@@ -5,6 +5,8 @@ import java.util.regex.Pattern;
 /** Mẫu câu DebtFollowUpResolver dùng để nhận ý. Biên dịch sẵn một lần. */
 public final class DebtFollowUpResolverPatterns {
 
+    public static final Pattern THE_DEBT = Pattern.compile("(?iu)(?:(?:cái|vụ|à|còn|quay lại)\\s+)*(?:khoản nợ|món nợ|vụ nợ|chuyện nợ)(?:\\s+(?:lúc nãy|hồi nãy|khi nãy|vừa rồi|vừa ghi|đó|này|kia|ấy))*[,\\s]+(?:là\\s+)?");
+
     // debt
     public static final Pattern CON_NHUNG_AI_NUA = 
             Pattern.compile("(?:con )?(?:nhung )?ai (?:nua |con )?(?:chua tra|no|chua dua|chua gui)(?: minh| toi| tien)*|con (?:nhung )?ai(?: nua)?|(?:tong(?: cong)?|moi nguoi|ho|con)(?: (?:ho|moi nguoi|con|dang|phai))* (?:no|thu)(?: (?:minh|toi|la|tat ca))* (?:bao nhieu|nhieu|nhiu|bn).*");
@@ -19,8 +21,8 @@ public final class DebtFollowUpResolverPatterns {
     public static final Pattern TRA_DUA_GUI_CHUYEN = Pattern.compile(".*\\b(?:tra|dua|gui|chuyen|ck|nhan|thu|hoan|thanh toan)\\b.*");
     public static final Pattern CUNG_NUA_CON_THI = Pattern.compile(".*\\b(?:cung|nua|con|thi|ca|muon|vay)\\b.*");
     public static final Pattern TRA_DUA_GUI_CHUYEN_2 = 
-            Pattern.compile(".*\\b(?:tra|dua|gui|chuyen|ck|nhan|thanh toan|het no|xong no|chuyen khoan)\\b.*");
-    public static final Pattern HET_DU_XONG_ROI = Pattern.compile(".*\\b(?:het|du|xong|roi)\\b.*");
+            Pattern.compile(".*\\b(?:tra|dua|gui|chuyen|ck|bank|nhan|thu|thanh toan|het no|xong no|chuyen khoan)\\b.*");
+    public static final Pattern HET_DU_XONG_ROI = Pattern.compile(".*\\b(?:het|du|xong|roi|goi|rui)\\b.*");
     public static final Pattern CHUA_KHONG_MAI_SE = Pattern.compile(".*\\b(?:chua|khong|mai|se|hua)\\b.*");
     public static final Pattern BAO_NHIEU_NHIU_MAY = Pattern.compile(".*\\b(?:bao nhieu|nhieu|nhiu|may|bn|bnh)\\b.*");
     public static final Pattern MOI_NGUOI_TONG_CONG = Pattern.compile(".*\\b(?:moi nguoi|tong cong)\\b.*");
