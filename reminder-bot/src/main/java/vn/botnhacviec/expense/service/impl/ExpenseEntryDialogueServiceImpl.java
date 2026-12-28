@@ -1,6 +1,7 @@
 package vn.botnhacviec.expense.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
@@ -29,6 +30,7 @@ import vn.botnhacviec.ledger.utils.MoneyIntent;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.wallet.service.WalletService;
 
+import java.util.regex.Matcher;
 import java.sql.Date;
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -64,61 +66,114 @@ public class ExpenseEntryDialogueServiceImpl implements ExpenseEntryDialogueServ
 
     @Override
     public Optional<String> respond(AppUser user, Long account, String raw,FinanceContext state) {
-        String text = ExpenseConversationPatterns.HANDLE_PATTERN.matcher(TextNormalizer.nfc(raw.strip()).replace('−', '-').replaceAll("\\s+", " ")).replaceFirst("").strip();
-        String f = ChatLanguage.fold(text);
-        var change = ExpenseCommandParser.fixCommand(text);
-        if (change.isPresent()) f = "sua khoan #" + change.get().id() + " " + change.get().value();
-        var prior=state.report;
-        f=ExpenseCommandParser.reportLanguage(f);
-        if(prior!=null && prior.scope().equals(ExpenseCodes.INCOME) && IncomeSource.followUp(f))
-            f="tong thu "+f+" "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
-        if(f.equals(ExpenseWords.CON_BAO_NHIEU) && prior!=null)  f="thu chi "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
-        boolean byCategory=prior!=null && ExpenseCategory.followUp(f);
-        boolean compare=prior!=null && ExpenseConversationPatterns.THE_SO_VOI_THANG.matcher(f).matches();
-        boolean follow=prior!=null && (compare || byCategory || ExpenseConversationPatterns.THE_VAY_CON_HOM.matcher(f).matches());
-        if(follow) f=continued(f,prior,byCategory,compare);
-        state.debt(0);
-        if(ExpenseConversationPatterns.DU_BAO_NHIEU_CON.matcher(f).matches()) f="thu chi "+f;
-        if(ExpenseConversationPatterns.HOM_NAY_QUA_THANG.matcher(f).matches())
-            f="tong thu "+f;
-        if (f.equals("/chitieu") || f.equals("/chuyen")) return Optional.of(ExpenseConversationPatterns.HELP);
-        if (f.startsWith("/") && !f.startsWith("/chuyen ")) return Optional.empty();
-        if (ExpenseConversationPatterns.GHI_CHU_LUU_NOTE.matcher(f).matches()) return Optional.empty();
-        var start = ExpenseConversationPatterns.START.matcher(f);
-        boolean open = start.find();
-        boolean close = ExpenseConversationPatterns.KET_THUC_DONG_CHUYEN.matcher(f).matches();
-        boolean list = ExpenseConversationPatterns.XEM_DANH_SACH_CHUYEN.matcher(f).matches();
-        boolean fix = f.startsWith(ExpenseWords.SUA_KHOAN_);
-        if (!open && !fix && (ChatLanguage.password(text) || ExpenseConversationPatterns.NHAC_GHI_NHO_DAT.matcher(f).matches())) return Optional.empty();
-        boolean question = raw.endsWith("?") || ExpenseConversationPatterns.BAO_NHIEU_NHIU_BN.matcher(f).matches();
-        ReportScope scope = ExpenseCommandParser.reportScope(f);
-        boolean report = !fix && (follow || asksReport(raw, f, scope, question));
-        if (report && ExpenseConversationPatterns.MAI_NGAY_KIA_TUAN.matcher(f).matches() && !question)
-            return Optional.empty();
-        if (!open && !close && !list && !fix && !report && !MoneyIntent.money(f)
-                && !ExpenseConversationPatterns.RESPOND_PATTERN_2.matcher(f).matches() && !PREFIX.matcher(f).find()) return Optional.empty();
-        long uid = user.getId();
-        LocalDate today = time.nowIn(user.zone()).toLocalDate();
+        return Decision.firstOf(new EntryTurn(user, account, raw, state), null,
+                this::readFollowUp, this::notExpense, this::readKind, this::checkReport, this::run);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class EntryTurn {
+        private final AppUser user;
+        private final Long account;
+        private final String raw;
+        private final FinanceContext state;
+        private String text;
+        private String f;
+        private boolean compare;
+        private boolean follow;
+        private Matcher start;
+        private boolean open;
+        private boolean close;
+        private boolean list;
+        private boolean fix;
+        private boolean question;
+        private ReportScope scope;
+        private boolean report;
+
+        private EntryTurn(AppUser user, Long account, String raw, FinanceContext state) {
+            this.user = user;
+            this.account = account;
+            this.raw = raw;
+            this.state = state;
+        }
+    }
+
+    /** Câu nói tiếp về báo cáo vừa xem: "còn hôm qua". */
+    private Decision<Optional<String>> readFollowUp(EntryTurn turn) {
+        turn.text = ExpenseConversationPatterns.HANDLE_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip()).replace('−', '-').replaceAll("\\s+", " ")).replaceFirst("").strip();
+        turn.f = ChatLanguage.fold(turn.text);
+        var change = ExpenseCommandParser.fixCommand(turn.text);
+        if (change.isPresent()) turn.f = "sua khoan #" + change.get().id() + " " + change.get().value();
+        var prior=turn.state.report;
+        turn.f=ExpenseCommandParser.reportLanguage(turn.f);
+        if(prior!=null && prior.scope().equals(ExpenseCodes.INCOME) && IncomeSource.followUp(turn.f))
+            turn.f="tong thu "+turn.f+" "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
+        if(turn.f.equals(ExpenseWords.CON_BAO_NHIEU) && prior!=null)  turn.f="thu chi "+prior.period()+(prior.trip()==null?" tat ca":" chuyen #"+prior.trip());
+        boolean byCategory=prior!=null && ExpenseCategory.followUp(turn.f);
+        turn.compare=prior!=null && ExpenseConversationPatterns.THE_SO_VOI_THANG.matcher(turn.f).matches();
+        turn.follow=prior!=null && (turn.compare || byCategory || ExpenseConversationPatterns.THE_VAY_CON_HOM.matcher(turn.f).matches());
+        if(turn.follow) turn.f=continued(turn.f,prior,byCategory,turn.compare);
+        return Decision.next();
+    }
+
+    /** Câu lệnh, ghi chú: nhường bộ khác. */
+    private Decision<Optional<String>> notExpense(EntryTurn turn) {
+        turn.state.debt(0);
+        if(ExpenseConversationPatterns.DU_BAO_NHIEU_CON.matcher(turn.f).matches()) turn.f="thu chi "+turn.f;
+        if(ExpenseConversationPatterns.HOM_NAY_QUA_THANG.matcher(turn.f).matches())
+            turn.f="tong thu "+turn.f;
+        if (turn.f.equals("/chitieu") || turn.f.equals("/chuyen")) return Decision.of(Optional.of(ExpenseConversationPatterns.HELP));
+        if (turn.f.startsWith("/") && !turn.f.startsWith("/chuyen ")) return Decision.of(Optional.empty());
+        if (ExpenseConversationPatterns.GHI_CHU_LUU_NOTE.matcher(turn.f).matches()) return Decision.of(Optional.empty());
+        return Decision.next();
+    }
+
+    /** Mở chuyến, đóng chuyến, xem, sửa hay báo cáo. */
+    private Decision<Optional<String>> readKind(EntryTurn turn) {
+        turn.start = ExpenseConversationPatterns.START.matcher(turn.f);
+        turn.open = turn.start.find();
+        turn.close = ExpenseConversationPatterns.KET_THUC_DONG_CHUYEN.matcher(turn.f).matches();
+        turn.list = ExpenseConversationPatterns.XEM_DANH_SACH_CHUYEN.matcher(turn.f).matches();
+        turn.fix = turn.f.startsWith(ExpenseWords.SUA_KHOAN_);
+        if (!turn.open && !turn.fix && (ChatLanguage.password(turn.text) || ExpenseConversationPatterns.NHAC_GHI_NHO_DAT.matcher(turn.f).matches())) return Decision.of(Optional.empty());
+        return Decision.next();
+    }
+
+    /** Có phải câu hỏi báo cáo không, có hỏi về tương lai không. */
+    private Decision<Optional<String>> checkReport(EntryTurn turn) {
+        turn.question = turn.raw.endsWith("?") || ExpenseConversationPatterns.BAO_NHIEU_NHIU_BN.matcher(turn.f).matches();
+        turn.scope = ExpenseCommandParser.reportScope(turn.f);
+        turn.report = !turn.fix && (turn.follow || asksReport(turn.raw, turn.f, turn.scope, turn.question));
+        if (turn.report && ExpenseConversationPatterns.MAI_NGAY_KIA_TUAN.matcher(turn.f).matches() && !turn.question)
+            return Decision.of(Optional.empty());
+        if (!turn.open && !turn.close && !turn.list && !turn.fix && !turn.report && !MoneyIntent.money(turn.f)
+                && !ExpenseConversationPatterns.RESPOND_PATTERN_2.matcher(turn.f).matches() && !PREFIX.matcher(turn.f).find()) return Decision.of(Optional.empty());
+        return Decision.next();
+    }
+
+    /** Làm đúng việc đã đọc được. */
+    private Decision<Optional<String>> run(EntryTurn turn) {
+        long uid = turn.user.getId();
+        LocalDate today = time.nowIn(turn.user.zone()).toLocalDate();
         try {
             repository.lockAppUserById(uid);
             List<SpendingTrip> trips = expenseEntryService.trips(uid);
             SpendingTrip current = trips.stream().filter(SpendingTrip::active).findFirst().orElse(null);
-            if (open) return openTrip(uid, trips, text.substring(start.end()).strip());
-            if (list) return listTrips(trips);
-            if (close) return closeTrip(uid, current, today, state);
-            if (fix) return Optional.of(expenseEntryService.correct(uid, f, today));
-            if(f.startsWith(ExpenseWords.RIENG_KHOAN_NAY_DE_CA_NHAN)) {
-                text=ExpenseConversationPatterns.RESPOND_PATTERN_4.matcher(text.substring("rieng khoan nay de ca nhan".length())).replaceFirst("");
+            if (turn.open) return Decision.of(openTrip(uid, trips, turn.text.substring(turn.start.end()).strip()));
+            if (turn.list) return Decision.of(listTrips(trips));
+            if (turn.close) return Decision.of(closeTrip(uid, current, today, turn.state));
+            if (turn.fix) return Decision.of(Optional.of(expenseEntryService.correct(uid, turn.f, today)));
+            if(turn.f.startsWith(ExpenseWords.RIENG_KHOAN_NAY_DE_CA_NHAN)) {
+                turn.text=ExpenseConversationPatterns.RESPOND_PATTERN_4.matcher(turn.text.substring("rieng khoan nay de ca nhan".length())).replaceFirst("");
             }
-            if (f.startsWith(ExpenseWords.RIENG_KHOAN_NAY_DE_CA_NHAN) || f.contains(ExpenseWords.TONG_TIEN_RA) || f.contains(ExpenseWords.CHI_SINH_HOAT)) current=null;
-            if (report) return report(uid, f, trips, current, scope, compare, today, state);
-            return entry(user, raw, text, f, question, current, today, state);
+            if (turn.f.startsWith(ExpenseWords.RIENG_KHOAN_NAY_DE_CA_NHAN) || turn.f.contains(ExpenseWords.TONG_TIEN_RA) || turn.f.contains(ExpenseWords.CHI_SINH_HOAT)) current=null;
+            if (turn.report) return Decision.of(report(uid, turn.f, trips, current, turn.scope, turn.compare, today, turn.state));
+            return Decision.of(entry(turn.user, turn.raw, turn.text, turn.f, turn.question, current, today, turn.state));
         } catch (DateTimeException e) {
-            return Optional.of(ExpenseConversationMessages.NGAY_HOAC_THANG_KHONG_HOP);
+            return Decision.of(Optional.of(ExpenseConversationMessages.NGAY_HOAC_THANG_KHONG_HOP));
         } catch (ArithmeticException e) {
-            return Optional.of(ExpenseConversationMessages.SO_TIEN_KHONG_HOP_LE_2);
+            return Decision.of(Optional.of(ExpenseConversationMessages.SO_TIEN_KHONG_HOP_LE_2));
         } catch (IllegalArgumentException e) {
-            return Optional.of(e.getMessage());
+            return Decision.of(Optional.of(e.getMessage()));
         }
     }
 

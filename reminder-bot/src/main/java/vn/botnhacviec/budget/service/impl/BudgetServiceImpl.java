@@ -1,6 +1,7 @@
 package vn.botnhacviec.budget.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.constants.BudgetCodes;
 import vn.botnhacviec.budget.constants.BudgetConstants;
 import vn.botnhacviec.budget.constants.BudgetLimits;
@@ -22,6 +23,7 @@ import vn.botnhacviec.ledger.dto.FinanceContext;
 import vn.botnhacviec.ledger.dto.PendingFinanceAction;
 import vn.botnhacviec.ledger.repository.EntryPartRepository;
 
+import java.util.regex.Matcher;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -152,103 +154,158 @@ public class BudgetServiceImpl implements BudgetService {
 
     @Override
     public String handle(long uid,String text,LocalDate today,FinanceContext s,PendingFinanceAction p,long now) {
-        String f=BudgetPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
-        boolean confirm=p!=null && BudgetPatterns.XAC_NHAN_DONG_OK.matcher(f).matches() && !text.contains("?");
-        if(confirm && p.action().equals(BudgetCodes.BUDGET)) {
-            if(today.withDayOfMonth(1).toEpochDay()!=p.revision()) return BudgetMessages.DA_DOI_THANG_CHUA_LUU;
-            long last=limits(uid,today).stream().filter(l->l.category().equals(p.text())).mapToLong(BudgetLimit::id).findFirst().orElse(0);
-            if(last!=p.target()) return BudgetPatterns.STALE;
-            setLimit(uid,today,p.text(),p.amount(),p.target());
-            s.debt(0);
-            s.budget=p.text();
-            if(p.amount()==0) return BudgetMessages.DA_BO_HAN_MUC_THANG.formatted(p.text(), MONTH.format(today));
-            return BudgetMessages.DA_LUU_HAN_MUC_THANG.formatted(MONTH.format(today), p.text(), money(p.amount()));
-        }
-        if(confirm && p.action().equals(BudgetCodes.CATEGORY)) {
-            String[] fields=p.text().split("\\|",2);
-            var existing=rule(uid,fields[0]);
-            if(existing==null && p.target()==0)
-                repository.insertFinanceRule(uid, crypto.encryptText(fields[0]), fields[1]);
-            else if(existing==null || existing.id()!=p.target() || existing.revision()!=p.revision()) return BudgetPatterns.STALE;
-            else repository.updateFinanceRuleCategoryByIdAndUserId(fields[1], p.target(), uid);
-            return BudgetMessages.DA_LUU_QUY_TAC_CHI.formatted(fields[0], fields[1]);
-        }
-        if(confirm && p.action().equals(BudgetCodes.REMOVE_RULE)) {
-            return repository.deleteFinanceRuleByIdAndUserIdAndRevision(p.target(), uid, p.revision())==1?
-                    BudgetMessages.DA_BO_QUY_TAC_CAC:BudgetPatterns.STALE;
-        }
-        if(f.equals(BudgetWords.QUY_TAC_CHI_TIEU)) {
-            var out=new StringBuilder(BudgetMessages.QUY_TAC_CHI_TIEU);
-            for(var r:rules(uid)) out.append("\n#").append(r.id()).append(" · ").append(r.phrase()).append(" → ").append(r.category());
-            return out.toString();
-        }
-        if(BudgetPatterns.BO_QUY_TAC_1.matcher(f).matches() && !text.contains("?")) {
-            long id=Long.parseLong(f.replaceAll("\\D",""));
-            var selected=rules(uid).stream().filter(r->r.id()==id).findFirst();
-            if(selected.isEmpty()) return BudgetMessages.KHONG_TIM_THAY_QUY_TAC;
-            s.ask(BudgetCodes.REMOVE_RULE,id,selected.get().revision(),0,"",now);
-            return BudgetMessages.BO_QUY_TAC_NHAN_DONG.formatted(selected.get().phrase());
-        }
-        var rule=BudgetPatterns.RULE.matcher(f);
-        if(rule.matches() && !text.contains("?")) {
-            String phrase=text.substring(rule.start(1),rule.end(1));
-            String category=categoryName(rule.group(2));
-            if(category==null || !CATEGORIES.contains(category) || !BudgetPatterns.HANDLE_PATTERN_1_39.matcher(phrase).matches() ||
-                    BudgetPatterns.TRA_NO_THU_CHI.matcher(ChatLanguage.fold(phrase)).matches())
-                return BudgetMessages.VI_DU_LAN_NAO_GRAB;
-            var existing=rule(uid,phrase);
-            if(existing==null && rules(uid).size()>=BudgetLimits.MAX_RULES) return BudgetMessages.DA_DU_50_QUY_TAC;
-            s.ask(BudgetCodes.CATEGORY,existing==null?0:existing.id(),existing==null?0:existing.revision(),0,phrase+"|"+category,now);
-            return BudgetMessages.KHOAN_CHI_MOI_CO_CUM.formatted(phrase, category);
-        }
+        return Decision.firstOf(new BudgetTurn(uid, text, today, s, p, now), null,
+                this::confirmChange, this::rules, this::readLimit, this::showLimits);
+    }
 
-        long projected=0;
-        String category=null;
-        boolean previous=f.contains(BudgetWords.THANG_TRUOC);
-        LocalDate date=previous?today.minusMonths(1):today;
-        if(BudgetPatterns.BO_NGAN_SACH_HAN.matcher(f).matches() && !text.contains("?")) {
-            String key=categoryName(BudgetPatterns.THANG_NAY.matcher(BudgetPatterns.BO_NGAN_SACH_HAN_2.matcher(f).replaceFirst("")).replaceFirst(""));
-            var chosen=limits(uid,today).stream().filter(l->l.category().equals(key)).findFirst();
-            if(chosen.isEmpty()) return BudgetMessages.KHONG_THAY_HAN_MUC_CAN;
-            s.ask(BudgetCodes.BUDGET,chosen.get().id(),today.withDayOfMonth(1).toEpochDay(),0,key,now);
-            return BudgetMessages.BO_HAN_MUC_THANG_NHAN.formatted(key, MONTH.format(today));
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class BudgetTurn {
+        private final long uid;
+        private final String text;
+        private final LocalDate today;
+        private final FinanceContext s;
+        private final PendingFinanceAction p;
+        private final long now;
+        private String f;
+        private long projected;
+        private String category;
+        private LocalDate date;
+
+        private BudgetTurn(long uid, String text, LocalDate today, FinanceContext s, PendingFinanceAction p, long now) {
+            this.uid = uid;
+            this.text = text;
+            this.today = today;
+            this.s = s;
+            this.p = p;
+            this.now = now;
         }
-        var limit=BudgetPatterns.LIMIT.matcher(f);
+    }
+
+    /** Đồng ý đổi hạn mức hoặc quy tắc đang chờ. */
+    private Decision<String> confirmChange(BudgetTurn turn) {
+        turn.f=BudgetPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
+        boolean confirm=turn.p!=null && BudgetPatterns.XAC_NHAN_DONG_OK.matcher(turn.f).matches() && !turn.text.contains("?");
+        if(confirm && turn.p.action().equals(BudgetCodes.BUDGET)) {
+            if(turn.today.withDayOfMonth(1).toEpochDay()!=turn.p.revision()) return Decision.of(BudgetMessages.DA_DOI_THANG_CHUA_LUU);
+            long last=limits(turn.uid,turn.today).stream().filter(l->l.category().equals(turn.p.text())).mapToLong(BudgetLimit::id).findFirst().orElse(0);
+            if(last!=turn.p.target()) return Decision.of(BudgetPatterns.STALE);
+            setLimit(turn.uid,turn.today,turn.p.text(),turn.p.amount(),turn.p.target());
+            turn.s.debt(0);
+            turn.s.budget=turn.p.text();
+            if(turn.p.amount()==0) return Decision.of(BudgetMessages.DA_BO_HAN_MUC_THANG.formatted(turn.p.text(), MONTH.format(turn.today)));
+            return Decision.of(BudgetMessages.DA_LUU_HAN_MUC_THANG.formatted(MONTH.format(turn.today), turn.p.text(), money(turn.p.amount())));
+        }
+        if(confirm && turn.p.action().equals(BudgetCodes.CATEGORY)) {
+            String[] fields=turn.p.text().split("\\|",2);
+            var existing=rule(turn.uid,fields[0]);
+            if(existing==null && turn.p.target()==0)
+                repository.insertFinanceRule(turn.uid, crypto.encryptText(fields[0]), fields[1]);
+            else if(existing==null || existing.id()!=turn.p.target() || existing.revision()!=turn.p.revision()) return Decision.of(BudgetPatterns.STALE);
+            else repository.updateFinanceRuleCategoryByIdAndUserId(fields[1], turn.p.target(), turn.uid);
+            return Decision.of(BudgetMessages.DA_LUU_QUY_TAC_CHI.formatted(fields[0], fields[1]));
+        }
+        if(confirm && turn.p.action().equals(BudgetCodes.REMOVE_RULE)) {
+            return Decision.of(repository.deleteFinanceRuleByIdAndUserIdAndRevision(turn.p.target(), turn.uid, turn.p.revision())==1?
+                    BudgetMessages.DA_BO_QUY_TAC_CAC:BudgetPatterns.STALE);
+        }
+        return Decision.next();
+    }
+
+    /** Xem, bỏ, đặt quy tắc danh mục. */
+    private Decision<String> rules(BudgetTurn turn) {
+        if(turn.f.equals(BudgetWords.QUY_TAC_CHI_TIEU)) {
+            var out=new StringBuilder(BudgetMessages.QUY_TAC_CHI_TIEU);
+            for(var r:rules(turn.uid)) out.append("\n#").append(r.id()).append(" · ").append(r.phrase()).append(" → ").append(r.category());
+            return Decision.of(out.toString());
+        }
+        if(BudgetPatterns.BO_QUY_TAC_1.matcher(turn.f).matches() && !turn.text.contains("?")) {
+            long id=Long.parseLong(turn.f.replaceAll("\\D",""));
+            var selected=rules(turn.uid).stream().filter(r->r.id()==id).findFirst();
+            if(selected.isEmpty()) return Decision.of(BudgetMessages.KHONG_TIM_THAY_QUY_TAC);
+            turn.s.ask(BudgetCodes.REMOVE_RULE,id,selected.get().revision(),0,"",turn.now);
+            return Decision.of(BudgetMessages.BO_QUY_TAC_NHAN_DONG.formatted(selected.get().phrase()));
+        }
+        var rule=BudgetPatterns.RULE.matcher(turn.f);
+        if(rule.matches() && !turn.text.contains("?")) {
+            return newRule(turn, rule);
+        }
+        return Decision.next();
+    }
+
+    /** "cà phê tính vào ăn uống". */
+    private Decision<String> newRule(BudgetTurn turn, Matcher rule) {
+        String phrase=turn.text.substring(rule.start(1),rule.end(1));
+        String category=categoryName(rule.group(2));
+        if(category==null || !CATEGORIES.contains(category) || !BudgetPatterns.HANDLE_PATTERN_1_39.matcher(phrase).matches() ||
+                BudgetPatterns.TRA_NO_THU_CHI.matcher(ChatLanguage.fold(phrase)).matches())
+            return Decision.of(BudgetMessages.VI_DU_LAN_NAO_GRAB);
+        var existing=rule(turn.uid,phrase);
+        if(existing==null && rules(turn.uid).size()>=BudgetLimits.MAX_RULES) return Decision.of(BudgetMessages.DA_DU_50_QUY_TAC);
+        turn.s.ask(BudgetCodes.CATEGORY,existing==null?0:existing.id(),existing==null?0:existing.revision(),0,phrase+"|"+category,turn.now);
+        return Decision.of(BudgetMessages.KHOAN_CHI_MOI_CO_CUM.formatted(phrase, category));
+    }
+
+    /** Đặt, bỏ hoặc hỏi hạn mức. */
+    private Decision<String> readLimit(BudgetTurn turn) {
+        turn.projected=0;
+        turn.category=null;
+        boolean previous=turn.f.contains(BudgetWords.THANG_TRUOC);
+        turn.date=previous?turn.today.minusMonths(1):turn.today;
+        if(BudgetPatterns.BO_NGAN_SACH_HAN.matcher(turn.f).matches() && !turn.text.contains("?")) {
+            String key=categoryName(BudgetPatterns.THANG_NAY.matcher(BudgetPatterns.BO_NGAN_SACH_HAN_2.matcher(turn.f).replaceFirst("")).replaceFirst(""));
+            var chosen=limits(turn.uid,turn.today).stream().filter(l->l.category().equals(key)).findFirst();
+            if(chosen.isEmpty()) return Decision.of(BudgetMessages.KHONG_THAY_HAN_MUC_CAN);
+            turn.s.ask(BudgetCodes.BUDGET,chosen.get().id(),turn.today.withDayOfMonth(1).toEpochDay(),0,key,turn.now);
+            return Decision.of(BudgetMessages.BO_HAN_MUC_THANG_NHAN.formatted(key, MONTH.format(turn.today)));
+        }
+        var limit=BudgetPatterns.LIMIT.matcher(turn.f);
         if(limit.matches()) {
-            String rest=BudgetPatterns.THANG_NAY_TRUOC.matcher(Objects.toString(limit.group(1),"")).replaceAll("").strip();
-            var value=MONEY.matcher(rest);
-            if(value.find()) {
-                long n=amount(value.group());
-                category=categoryName(BudgetPatterns.LA_THANH.matcher((rest.substring(0,value.start())+" "+rest.substring(value.end())).strip()).replaceFirst(""));
-                if(category==null || n==0 || previous || text.contains("?") || value.find())
-                    return BudgetMessages.CHUA_LUU_VI_DU_DAT;
-                String key=category;
-                long last=limits(uid,today).stream().filter(l->l.category().equals(key)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
-                s.ask(BudgetCodes.BUDGET,last,today.withDayOfMonth(1).toEpochDay(),n,category,now);
-                return BudgetMessages.DAT_HAN_MUC_THANG_LA.formatted(category, MONTH.format(today), money(n));
-            }
-            String query=BudgetPatterns.CON_BAO_NHIEU_BN.matcher(rest).replaceFirst("").strip();
-            if(!query.isEmpty()) {
-                category=categoryName(query);
-                if(category==null) return BudgetMessages.DANH_MUC_HO_TRO_GOM.formatted(String.join(", ",CATEGORIES));
-            }
-        } else if(s.budget!=null && BudgetPatterns.THE_CON_THANG_TRUOC.matcher(f).matches()) {
-            category=s.budget;
-        } else if(s.budget!=null && BudgetPatterns.NEU_MUA_CHI_TIEU.matcher(f).matches()) {
-            var price=MONEY.matcher(f);
-            if(!price.find() || (projected=amount(price.group()))==0 || price.find()) return BudgetMessages.GUI_MOT_SO_TIEN_MUON;
-            category=s.budget;
-        } else return null;
-        var limits=limits(uid,date);
-        String filter=category;
+            var setOrAskDone = setOrAsk(turn, limit, previous);
+            if (setOrAskDone.decided()) return setOrAskDone;
+        } else if(turn.s.budget!=null && BudgetPatterns.THE_CON_THANG_TRUOC.matcher(turn.f).matches()) {
+            turn.category=turn.s.budget;
+        } else if(turn.s.budget!=null && BudgetPatterns.NEU_MUA_CHI_TIEU.matcher(turn.f).matches()) {
+            var price=MONEY.matcher(turn.f);
+            if(!price.find() || (turn.projected=amount(price.group()))==0 || price.find()) return Decision.of(BudgetMessages.GUI_MOT_SO_TIEN_MUON);
+            turn.category=turn.s.budget;
+        } else return Decision.of(null);
+        return Decision.next();
+    }
+
+    /** "ngân sách ăn uống 2 triệu", "ngân sách ăn uống còn bao nhiêu". */
+    private Decision<String> setOrAsk(BudgetTurn turn, Matcher limit, boolean previous) {
+        String rest=BudgetPatterns.THANG_NAY_TRUOC.matcher(Objects.toString(limit.group(1),"")).replaceAll("").strip();
+        var value=MONEY.matcher(rest);
+        if(value.find()) {
+            long n=amount(value.group());
+            turn.category=categoryName(BudgetPatterns.LA_THANH.matcher((rest.substring(0,value.start())+" "+rest.substring(value.end())).strip()).replaceFirst(""));
+            if(turn.category==null || n==0 || previous || turn.text.contains("?") || value.find())
+                return Decision.of(BudgetMessages.CHUA_LUU_VI_DU_DAT);
+            String key=turn.category;
+            long last=limits(turn.uid,turn.today).stream().filter(l->l.category().equals(key)).mapToLong(BudgetLimit::id).findFirst().orElse(0);
+            turn.s.ask(BudgetCodes.BUDGET,last,turn.today.withDayOfMonth(1).toEpochDay(),n,turn.category,turn.now);
+            return Decision.of(BudgetMessages.DAT_HAN_MUC_THANG_LA.formatted(turn.category, MONTH.format(turn.today), money(n)));
+        }
+        String query=BudgetPatterns.CON_BAO_NHIEU_BN.matcher(rest).replaceFirst("").strip();
+        if(!query.isEmpty()) {
+            turn.category=categoryName(query);
+            if(turn.category==null) return Decision.of(BudgetMessages.DANH_MUC_HO_TRO_GOM.formatted(String.join(", ",CATEGORIES)));
+        }
+        return Decision.next();
+    }
+
+    /** Hiện hạn mức còn lại. */
+    private Decision<String> showLimits(BudgetTurn turn) {
+        var limits=limits(turn.uid,turn.date);
+        String filter=turn.category;
         var selected=limits.stream().filter(l->filter==null || l.category().equals(filter)).toList();
-        s.debt(0);
-        s.budget=selected.size()==1?selected.getFirst().category():filter;
-        if(selected.isEmpty()) return BudgetMessages.CHUA_DAT_HAN_MUC_PHU.formatted(MONTH.format(date));
-        StringBuilder out=new StringBuilder(BudgetMessages.NGAN_SACH_MOI_CHUYEN_VA.formatted(MONTH.format(date)));
-        for(var l:selected) out.append("\n").append(describe(l,projected));
-        if(projected>0) out.append(BudgetMessages.CHI_MO_PHONG_CHUA_GHI);
-        return out.toString();
+        turn.s.debt(0);
+        turn.s.budget=selected.size()==1?selected.getFirst().category():filter;
+        if(selected.isEmpty()) return Decision.of(BudgetMessages.CHUA_DAT_HAN_MUC_PHU.formatted(MONTH.format(turn.date)));
+        StringBuilder out=new StringBuilder(BudgetMessages.NGAN_SACH_MOI_CHUYEN_VA.formatted(MONTH.format(turn.date)));
+        for(var l:selected) out.append("\n").append(describe(l,turn.projected));
+        if(turn.projected>0) out.append(BudgetMessages.CHI_MO_PHONG_CHUA_GHI);
+        return Decision.of(out.toString());
     }
 
     private CategoryRule rule(long uid,String phrase) {

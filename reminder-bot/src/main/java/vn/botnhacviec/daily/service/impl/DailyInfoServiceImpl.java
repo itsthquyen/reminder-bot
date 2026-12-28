@@ -8,6 +8,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.daily.constants.DailyCodes;
@@ -23,6 +24,7 @@ import vn.botnhacviec.daily.utils.NewsFeedParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 
+import java.util.regex.Matcher;
 import java.net.http.HttpClient;
 import java.time.DateTimeException;
 import java.time.DayOfWeek;
@@ -97,64 +99,107 @@ public class DailyInfoServiceImpl implements DailyInfoService {
 
     @Override
     public Optional<String> reply(long userId, ZoneId zone, String text) {
-        text = TextNormalizer.nfc(text);
-        String clean = DailyInfoPatterns.REPLY_PATTERN.matcher(text.strip()).replaceFirst("").strip();
-        String f = ChatLanguage.fold(clean);
-        if (f.length() > DailyLimits.MAX_QUESTION) return Optional.empty();
-        var command = DailyInfoPatterns.COMMAND.matcher(f);
-        var set = DailyInfoPatterns.SET.matcher(f);
-        // "bất kỳ", "tất cả" bỏ dấu trùng "bật", "tắt"
-        boolean news = DailyInfoPatterns.NEWS.matcher(ChatLanguage.fold(DailyInfoPatterns.BAT_KY_CU_TAT.matcher(clean).replaceAll(" ").replaceAll("\\s+", " "))).matches();
-        boolean asks = (DailyInfoPatterns.WEATHER.matcher(clean).find() || DailyInfoPatterns.GEAR.matcher(text.strip()).find()) && !DailyInfoPatterns.NOT_WEATHER.matcher(clean).find();
-        if (command.matches()) {
-            if (!enabled) return Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN);
-            if (command.group(1).equals(DailyWords.TINTUC)) news = true;
-            else if (command.group(2) != null) return Optional.of(choose(userId, zone, command.group(2)));
-            else return Optional.of(today(userId, zone));
+        return Decision.firstOf(new DailyQuestion(userId, zone, text), null,
+                this::readQuestion, this::commands, this::findPlace, this::forecast);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class DailyQuestion {
+        private final long userId;
+        private final ZoneId zone;
+        private String text;
+        private String clean;
+        private String f;
+        private Matcher command;
+        private Matcher set;
+        private boolean news;
+        private boolean asks;
+        private String where;
+        private UserPlace place;
+
+        private DailyQuestion(long userId, ZoneId zone, String text) {
+            this.userId = userId;
+            this.zone = zone;
+            this.text = text;
         }
-        if (!news && !set.matches() && !asks) return Optional.empty();
-        if (!enabled) return Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN);
-        if (set.matches()) return Optional.of(choose(userId, zone, set.group(1) != null ? set.group(1) : set.group(2)));
-        if (news) {
-            var topic = DailyInfoPatterns.TOPIC.matcher(f);
+    }
+
+    /** Hỏi thời tiết, tin tức hay đặt nơi mặc định. */
+    private Decision<Optional<String>> readQuestion(DailyQuestion turn) {
+        turn.text = TextNormalizer.nfc(turn.text);
+        turn.clean = DailyInfoPatterns.REPLY_PATTERN.matcher(turn.text.strip()).replaceFirst("").strip();
+        turn.f = ChatLanguage.fold(turn.clean);
+        if (turn.f.length() > DailyLimits.MAX_QUESTION) return Decision.of(Optional.empty());
+        turn.command = DailyInfoPatterns.COMMAND.matcher(turn.f);
+        turn.set = DailyInfoPatterns.SET.matcher(turn.f);
+        // "bất kỳ", "tất cả" bỏ dấu trùng "bật", "tắt"
+        turn.news = DailyInfoPatterns.NEWS.matcher(ChatLanguage.fold(DailyInfoPatterns.BAT_KY_CU_TAT.matcher(turn.clean).replaceAll(" ").replaceAll("\\s+", " "))).matches();
+        turn.asks = (DailyInfoPatterns.WEATHER.matcher(turn.clean).find() || DailyInfoPatterns.GEAR.matcher(turn.text.strip()).find()) && !DailyInfoPatterns.NOT_WEATHER.matcher(turn.clean).find();
+        return Decision.next();
+    }
+
+    /** Các lệnh và phần tin tức. */
+    private Decision<Optional<String>> commands(DailyQuestion turn) {
+        if (turn.command.matches()) {
+            if (!enabled) return Decision.of(Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN));
+            if (turn.command.group(1).equals(DailyWords.TINTUC)) turn.news = true;
+            else if (turn.command.group(2) != null) return Decision.of(Optional.of(choose(turn.userId, turn.zone, turn.command.group(2))));
+            else return Decision.of(Optional.of(today(turn.userId, turn.zone)));
+        }
+        if (!turn.news && !turn.set.matches() && !turn.asks) return Decision.of(Optional.empty());
+        if (!enabled) return Decision.of(Optional.of(DailyInfoMessages.PHAN_THOI_TIET_VA_TIN));
+        if (turn.set.matches()) return Decision.of(Optional.of(choose(turn.userId, turn.zone, turn.set.group(1) != null ? turn.set.group(1) : turn.set.group(2))));
+        if (turn.news) {
+            var topic = DailyInfoPatterns.TOPIC.matcher(turn.f);
             String[] feed = topic.find() ? FEEDS.get(topic.group(1)) : null;
             // Chỉ nguồn mặc định có tệp riêng cho từng chủ đề
             boolean byTopic = feed != null && newsUrl.endsWith("/home.rss");
             String section = byTopic ? newsSection(DailyLimits.HEADLINES, DailyInfoPatterns.HOME_RSS.matcher(newsUrl).replaceFirst(feed[0] + ".rss"), DailyInfoMessages.TIN.formatted(feed[1])) : newsSection(DailyLimits.HEADLINES);
-            return Optional.of(section.isEmpty() ? DailyInfoMessages.CHUA_LAY_DUOC_TIN_LUC
-                    : section + (feed != null && !byTopic ? DailyInfoMessages.MINH_CHUA_LOC_DUOC_TIN : ""));
+            return Decision.of(Optional.of(section.isEmpty() ? DailyInfoMessages.CHUA_LAY_DUOC_TIN_LUC
+                    : section + (feed != null && !byTopic ? DailyInfoMessages.MINH_CHUA_LOC_DUOC_TIN : "")));
         }
         // Phần còn lại sau khi bỏ các từ hỏi thời tiết là tên nơi, ví dụ "cuối tuần đi Đà Lạt thời tiết sao"
-        String where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(clean).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
-        var tricky = DailyInfoPatterns.TRICKY_PLACE.matcher(clean);
-        if (tricky.find()) where = tricky.group(1);
-        UserPlace place = place(userId);
-        if (where.length() >= 2) {
-            boolean named = tricky.reset().find() || where.chars().anyMatch(Character::isUpperCase) || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(f).matches();
-            if (!named || where.length() > DailyLimits.MAX_PLACE_ASKED) return Optional.empty();
-            UserPlace found = find(where);
-            if (found == null) return Optional.of(DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI.formatted(where));
-            place = found;
+        return Decision.next();
+    }
+
+    /** Tên nơi là phần còn lại sau khi bỏ các từ hỏi thời tiết. */
+    private Decision<Optional<String>> findPlace(DailyQuestion turn) {
+        turn.where = DailyInfoPatterns.REPLY_PATTERN_2.matcher(DailyInfoPatterns.WORDS.matcher(turn.clean).replaceAll(" ")).replaceAll(" ").replaceAll("\\s+", " ").strip();
+        var tricky = DailyInfoPatterns.TRICKY_PLACE.matcher(turn.clean);
+        if (tricky.find()) turn.where = tricky.group(1);
+        turn.place = place(turn.userId);
+        if (turn.where.length() >= 2) {
+            boolean named = tricky.reset().find() || turn.where.chars().anyMatch(Character::isUpperCase) || DailyInfoPatterns.TAI_DI_THOI_TIET.matcher(turn.f).matches();
+            if (!named || turn.where.length() > DailyLimits.MAX_PLACE_ASKED) return Decision.of(Optional.empty());
+            UserPlace found = find(turn.where);
+            if (found == null) return Decision.of(Optional.of(DailyInfoMessages.MINH_KHONG_TIM_THAY_NOI.formatted(turn.where)));
+            turn.place = found;
         }
-        LocalDate today = time.nowIn(zone).toLocalDate();
-        LocalDate from = today, to = today;
-        if (DailyInfoPatterns.NGAY_KIA_MOT.matcher(f).matches() || DailyInfoPatterns.MOT.matcher(clean).matches()) from = to = today.plusDays(2);
-        else if (DailyInfoPatterns.MAI.matcher(f).matches()) from = to = today.plusDays(1);
-        else if (dated(f, today) != null) from = to = dated(f, today);
-        else if (f.contains(DailyWords.CUOI_TUAN)) {
+        return Decision.next();
+    }
+
+    /** Hỏi ngày nào thì trả lời dự báo ngày đó. */
+    private Decision<Optional<String>> forecast(DailyQuestion turn) {
+        LocalDate today = time.nowIn(turn.zone).toLocalDate();
+        LocalDate from = today;
+        LocalDate to = today;
+        if (DailyInfoPatterns.NGAY_KIA_MOT.matcher(turn.f).matches() || DailyInfoPatterns.MOT.matcher(turn.clean).matches()) from = to = today.plusDays(2);
+        else if (DailyInfoPatterns.MAI.matcher(turn.f).matches()) from = to = today.plusDays(1);
+        else if (dated(turn.f, today) != null) from = to = dated(turn.f, today);
+        else if (turn.f.contains(DailyWords.CUOI_TUAN)) {
             from = today.getDayOfWeek() == DayOfWeek.SUNDAY ? today : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SATURDAY));
             to = today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
         } else {
-            var wd = DailyInfoPatterns.THU_HAI_BA_TU.matcher(f);
+            var wd = DailyInfoPatterns.THU_HAI_BA_TU.matcher(turn.f);
             if (wd.find()) {
                 int d = wd.group(2) != null ? 7 : wd.group(1).matches("\\d") ? Integer.parseInt(wd.group(1)) - 1 : List.of("hai", "ba", "tu", "nam", "sau", "bay").indexOf(wd.group(1)) + 1;
-                from = to = DailyInfoPatterns.TUAN_SAU_TOI.matcher(f).matches() ? today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
+                from = to = DailyInfoPatterns.TUAN_SAU_TOI.matcher(turn.f).matches() ? today.with(TemporalAdjusters.next(DayOfWeek.MONDAY)).plusDays(d - 1)
                         : today.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(d)));
-            } else if (DailyInfoPatterns.TUAN_MAY_NGAY_TOI.matcher(f).matches()) to = today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD);
+            } else if (DailyInfoPatterns.TUAN_MAY_NGAY_TOI.matcher(turn.f).matches()) to = today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD);
         }
-        if (from.isBefore(today) || from.isAfter(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD))) return Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD).format(DateTimeFormatter.ofPattern("dd/MM"))));
-        if (from.equals(today) && to.equals(today)) return Optional.of(where.length() < 2 ? today(userId, zone) : orSorry(now(place, zone)));
-        return Optional.of(orSorry(days(place, zone, today, from, to)));
+        if (from.isBefore(today) || from.isAfter(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD))) return Decision.of(Optional.of(DailyInfoMessages.MINH_CHI_XEM_DUOC_DU.formatted(today.plusDays(DailyLimits.FORECAST_DAYS_AHEAD).format(DateTimeFormatter.ofPattern("dd/MM")))));
+        if (from.equals(today) && to.equals(today)) return Decision.of(Optional.of(turn.where.length() < 2 ? today(turn.userId, turn.zone) : orSorry(now(turn.place, turn.zone))));
+        return Decision.of(Optional.of(orSorry(days(turn.place, turn.zone, today, from, to))));
     }
 
     private static LocalDate dated(String f, LocalDate today) {

@@ -245,136 +245,225 @@ public class ExpenseReportServiceImpl implements ExpenseReportService {
 
     @Override
     public String summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope,FinanceContext state) {
-        var pair = ExpenseCommandParserPatterns.MONTH_PAIR.matcher(f);
-        YearMonth firstMonth = null, lastMonth = null;
+        return Decision.firstOf(new Summary(uid, trip, f, today, scope, state), null,
+                this::readPeriod, this::readRows, this::groupByCategory, this::writePeriod, this::addUp, this::writeTotals, this::writeGroups,
+                this::writeNotes, this::writeLines);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class Summary {
+        private final long uid;
+        private final SpendingTrip trip;
+        private String f;
+        private final LocalDate today;
+        private final ReportScope scope;
+        private final FinanceContext state;
+        private YearMonth firstMonth;
+        private YearMonth lastMonth;
+        private DateRange range;
+        private LocalDate day;
+        private YearMonth month;
+        private LocalDate from;
+        private LocalDate to;
+        private List<ExpenseRow> rows;
+        private StringBuilder result;
+        private IncomeSource source;
+        private ExpenseCategory filter;
+        private TreeMap<String, Long> expenseGroups;
+        private TreeMap<String, TreeMap<String, Long>> expenseItems;
+        private boolean byMonth;
+        private boolean detail;
+        private TreeMap<String, Long> sources;
+        private TreeMap<LocalDate, Long> groups;
+        private TreeMap<LocalDate, Long> receipts;
+        private TreeMap<LocalDate, Long> costs;
+        private long income;
+        private long expense;
+
+        private Summary(long uid, SpendingTrip trip, String f, LocalDate today, ReportScope scope, FinanceContext state) {
+            this.uid = uid;
+            this.trip = trip;
+            this.f = f;
+            this.today = today;
+            this.scope = scope;
+            this.state = state;
+        }
+    }
+
+    /** Đọc kỳ báo cáo: khoảng tháng, khoảng ngày, một ngày hoặc một tháng. */
+    private Decision<String> readPeriod(Summary sum) {
+        var pair = ExpenseCommandParserPatterns.MONTH_PAIR.matcher(sum.f);
+        sum.firstMonth = null;
+        sum.lastMonth = null;
         if (pair.find()) {
-            int year = pair.group(3)==null ? today.getYear() : Integer.parseInt(pair.group(3));
-            firstMonth = YearMonth.of(year, Integer.parseInt(pair.group(1)));
-            lastMonth = YearMonth.of(year, Integer.parseInt(pair.group(2)));
-            if (firstMonth.isAfter(lastMonth)) return ExpenseReportMessages.HAY_GHI_THANG_TRUOC_ROI;
-            f = pair.replaceFirst("").strip();
+            int year = pair.group(3)==null ? sum.today.getYear() : Integer.parseInt(pair.group(3));
+            sum.firstMonth = YearMonth.of(year, Integer.parseInt(pair.group(1)));
+            sum.lastMonth = YearMonth.of(year, Integer.parseInt(pair.group(2)));
+            if (sum.firstMonth.isAfter(sum.lastMonth)) return Decision.of(ExpenseReportMessages.HAY_GHI_THANG_TRUOC_ROI);
+            sum.f = pair.replaceFirst("").strip();
         }
-        DateRange range = reportRange(f, today);
-        LocalDate day = range == null ? day(f, today) : null;
-        YearMonth month = month(f, today);
-        if (firstMonth != null) {
-            if (range!=null || day!=null || month!=null) return ExpenseReportMessages.BAN_CHON_MOT_KHOANG_THANG;
-            range = new DateRange(firstMonth.atDay(1), lastMonth.atEndOfMonth());
+        sum.range = reportRange(sum.f, sum.today);
+        sum.day = sum.range == null ? day(sum.f, sum.today) : null;
+        sum.month = month(sum.f, sum.today);
+        if (sum.firstMonth != null) {
+            if (sum.range!=null || sum.day!=null || sum.month!=null) return Decision.of(ExpenseReportMessages.BAN_CHON_MOT_KHOANG_THANG);
+            sum.range = new DateRange(sum.firstMonth.atDay(1), sum.lastMonth.atEndOfMonth());
         }
-        if (range == null && day == null && month == null && ExpenseReportPatterns.TUAN_NAM_NAY_TRUOC.matcher(f).matches())
-            return ExpenseReportMessages.BAN_CHON_NGAY_HOAC_THANG;
-        if ((range != null || day != null) && month != null) return ExpenseReportMessages.BAN_CHON_KHOANG_NGAY_HOAC;
-        LocalDate from = range != null ? range.start() : day != null ? day : month == null ? null : month.atDay(1);
-        LocalDate to = range != null ? range.end().plusDays(1) : day != null ? day.plusDays(1) : month == null ? null : month.plusMonths(1).atDay(1);
-        Boolean onlyIncome = scope == ReportScope.BOTH ? null : scope == ReportScope.INCOME;
-        var rows = repository.findReportRows(uid, onlyIncome, trip == null ? null : trip.id(), from, to);
-        var result = new StringBuilder(ExpenseReportMessages.SUMMARY_TEXT).append(trip == null ? ExpenseReportMessages.TAT_CA_GIAO_DICH : name(trip));
-        var source = scope == ReportScope.INCOME ? IncomeSource.find(f) : null;
-        if (source != null) {
-            rows = rows.stream().filter(r -> source.title.equals(IncomeSource.category(crypto.decryptText(r.label())))).toList();
-            result.append(" · ").append(source.title);
+        if (sum.range == null && sum.day == null && sum.month == null && ExpenseReportPatterns.TUAN_NAM_NAY_TRUOC.matcher(sum.f).matches())
+            return Decision.of(ExpenseReportMessages.BAN_CHON_NGAY_HOAC_THANG);
+        if ((sum.range != null || sum.day != null) && sum.month != null) return Decision.of(ExpenseReportMessages.BAN_CHON_KHOANG_NGAY_HOAC);
+        return Decision.next();
+    }
+
+    /** Lấy các khoản trong kỳ, lọc theo nguồn thu nếu có hỏi. */
+    private Decision<String> readRows(Summary sum) {
+        sum.from = sum.range != null ? sum.range.start() : sum.day != null ? sum.day : sum.month == null ? null : sum.month.atDay(1);
+        sum.to = sum.range != null ? sum.range.end().plusDays(1) : sum.day != null ? sum.day.plusDays(1) : sum.month == null ? null : sum.month.plusMonths(1).atDay(1);
+        Boolean onlyIncome = sum.scope == ReportScope.BOTH ? null : sum.scope == ReportScope.INCOME;
+        sum.rows = repository.findReportRows(sum.uid, onlyIncome, sum.trip == null ? null : sum.trip.id(), sum.from, sum.to);
+        sum.result = new StringBuilder(ExpenseReportMessages.SUMMARY_TEXT).append(sum.trip == null ? ExpenseReportMessages.TAT_CA_GIAO_DICH : name(sum.trip));
+        sum.source = sum.scope == ReportScope.INCOME ? IncomeSource.find(sum.f) : null;
+        if (sum.source != null) {
+            sum.rows = sum.rows.stream().filter(r -> sum.source.title.equals(IncomeSource.category(crypto.decryptText(r.label())))).toList();
+            sum.result.append(" · ").append(sum.source.title);
         }
-        var filter = scope == ReportScope.EXPENSE ? ExpenseCommandParser.expenseFilter(f) : null;
-        var expenseGroups = new TreeMap<String,Long>();
-        var expenseItems = new TreeMap<String,TreeMap<String,Long>>();
-        if (scope != ReportScope.INCOME) {
-            var parts = entryParts.partsOf(uid);
+        return Decision.next();
+    }
+
+    /** Lọc và cộng theo danh mục chi, kể cả các phần đã tách. */
+    private Decision<String> groupByCategory(Summary sum) {
+        sum.filter = sum.scope == ReportScope.EXPENSE ? ExpenseCommandParser.expenseFilter(sum.f) : null;
+        sum.expenseGroups = new TreeMap<String,Long>();
+        sum.expenseItems = new TreeMap<String,TreeMap<String,Long>>();
+        if (sum.scope != ReportScope.INCOME) {
+            var parts = entryParts.partsOf(sum.uid);
             var selected = new ArrayList<ExpenseRow>();
-            for (var row : rows) {
+            for (var row : sum.rows) {
                 if (row.income()) continue;
                 var items = parts.get(row.id());
                 if (items == null) {
                     var tag = ExpenseCategory.classify(crypto.decryptText(row.label()),row.category());
-                    if (filter != null && !filter.includes(tag)) continue;
-                    addExpense(expenseGroups,expenseItems,tag,row.amount());
-                    if (filter != null) selected.add(row);
+                    if (sum.filter != null && !sum.filter.includes(tag)) continue;
+                    addExpense(sum.expenseGroups,sum.expenseItems,tag,row.amount());
+                    if (sum.filter != null) selected.add(row);
                 } else for (var part : items) {
                     var tag = ExpenseCategory.classify(part.label(),part.category());
-                    if (filter != null && !filter.includes(tag)) continue;
-                    addExpense(expenseGroups,expenseItems,tag,part.amount());
-                    if (filter != null) selected.add(new ExpenseRow(row.id(),row.day(),part.amount(),
+                    if (sum.filter != null && !sum.filter.includes(tag)) continue;
+                    addExpense(sum.expenseGroups,sum.expenseItems,tag,part.amount());
+                    if (sum.filter != null) selected.add(new ExpenseRow(row.id(),row.day(),part.amount(),
                             crypto.encryptText(part.label()),false,row.revision(),part.category()));
                 }
             }
             // Keep the original invoice count and totals unless filtering individual parts.
-            if (filter != null) {
-                rows = selected;
-                result.append(" · ").append(filter.display());
+            if (sum.filter != null) {
+                sum.rows = selected;
+                sum.result.append(" · ").append(sum.filter.display());
             }
         }
-        if (scope==ReportScope.EXPENSE && rows.isEmpty() && savedBill(uid,f)) return null;
-        if (range != null) result.append(" · ").append(DAY.format(range.start())).append(" – ").append(DAY.format(range.end()));
-        else result.append(day != null ? " · " + DAY.format(day) : month != null ? " · " + MONTH.format(month) : ExpenseReportMessages.TOAN_KY);
-        boolean byMonth = firstMonth != null || f.contains(ExpenseWords.THEO_THANG) || from == null && !f.contains(ExpenseWords.THEO_NGAY) && trip == null;
-        boolean detail = day != null || f.contains(ExpenseWords.CHI_TIET) || (source != null || filter != null) && !f.contains(ExpenseWords.THEO_);
-        var sources = new TreeMap<String, Long>();
-        var groups = new TreeMap<LocalDate, Long>();
-        var receipts = new TreeMap<LocalDate, Long>();
-        var costs = new TreeMap<LocalDate, Long>();
-        long income = 0, expense = 0;
-        for (ExpenseRow row : rows) {
-            if (row.income() && source == null)
-                sources.merge(IncomeSource.category(crypto.decryptText(row.label())), row.amount(), Math::addExact);
-            long signed = scope == ReportScope.BOTH && !row.income() ? -row.amount() : row.amount();
-            LocalDate key = byMonth ? row.day().withDayOfMonth(1) : row.day();
-            groups.merge(key, signed, Math::addExact);
-            if (scope == ReportScope.BOTH) (row.income() ? receipts : costs).merge(key, row.amount(), Math::addExact);
-            if (row.income()) income = Math.addExact(income, row.amount());
-            else expense = Math.addExact(expense, row.amount());
+        return Decision.next();
+    }
+
+    /** Dòng ghi kỳ báo cáo, và chọn cách bày: từng khoản, theo ngày hay theo tháng. */
+    private Decision<String> writePeriod(Summary sum) {
+        if (sum.scope==ReportScope.EXPENSE && sum.rows.isEmpty() && savedBill(sum.uid,sum.f)) return Decision.of(null);
+        if (sum.range != null) sum.result.append(" · ").append(DAY.format(sum.range.start())).append(" – ").append(DAY.format(sum.range.end()));
+        else sum.result.append(sum.day != null ? " · " + DAY.format(sum.day) : sum.month != null ? " · " + MONTH.format(sum.month) : ExpenseReportMessages.TOAN_KY);
+        sum.byMonth = sum.firstMonth != null || sum.f.contains(ExpenseWords.THEO_THANG) || sum.from == null && !sum.f.contains(ExpenseWords.THEO_NGAY) && sum.trip == null;
+        sum.detail = sum.day != null || sum.f.contains(ExpenseWords.CHI_TIET) || (sum.source != null || sum.filter != null) && !sum.f.contains(ExpenseWords.THEO_);
+        return Decision.next();
+    }
+
+    /** Cộng thu, chi theo ngày, tháng và theo nguồn. */
+    private Decision<String> addUp(Summary sum) {
+        sum.sources = new TreeMap<String, Long>();
+        sum.groups = new TreeMap<LocalDate, Long>();
+        sum.receipts = new TreeMap<LocalDate, Long>();
+        sum.costs = new TreeMap<LocalDate, Long>();
+        sum.income = 0;
+        sum.expense = 0;
+        for (ExpenseRow row : sum.rows) {
+            if (row.income() && sum.source == null)
+                sum.sources.merge(IncomeSource.category(crypto.decryptText(row.label())), row.amount(), Math::addExact);
+            long signed = sum.scope == ReportScope.BOTH && !row.income() ? -row.amount() : row.amount();
+            LocalDate key = sum.byMonth ? row.day().withDayOfMonth(1) : row.day();
+            sum.groups.merge(key, signed, Math::addExact);
+            if (sum.scope == ReportScope.BOTH) (row.income() ? sum.receipts : sum.costs).merge(key, row.amount(), Math::addExact);
+            if (row.income()) sum.income = Math.addExact(sum.income, row.amount());
+            else sum.expense = Math.addExact(sum.expense, row.amount());
         }
-        if (scope != ReportScope.EXPENSE) result.append(ExpenseReportMessages.TONG_THU).append(money(income));
-        if (scope != ReportScope.INCOME) {
-            result.append(ExpenseReportMessages.TONG_CHI).append(money(expense));
-            long returned=-rows.stream().filter(r->r.amount()<0).mapToLong(ExpenseRow::amount).sum();
-            if(returned>0) result.append(ExpenseReportMessages.GOC).append(money(expense+returned)).append(ExpenseReportMessages.HOAN).append(money(returned)).append(")");
+        return Decision.next();
+    }
+
+    /** Tổng thu, tổng chi, chênh lệch. */
+    private Decision<String> writeTotals(Summary sum) {
+        if (sum.scope != ReportScope.EXPENSE) sum.result.append(ExpenseReportMessages.TONG_THU).append(money(sum.income));
+        if (sum.scope != ReportScope.INCOME) {
+            sum.result.append(ExpenseReportMessages.TONG_CHI).append(money(sum.expense));
+            long returned=-sum.rows.stream().filter(r->r.amount()<0).mapToLong(ExpenseRow::amount).sum();
+            if(returned>0) sum.result.append(ExpenseReportMessages.GOC).append(money(sum.expense+returned)).append(ExpenseReportMessages.HOAN).append(money(returned)).append(")");
         }
-        if (scope == ReportScope.BOTH) result.append(ExpenseReportMessages.CHENH_LECH_THU_CHI).append(money(income - expense));
-        result.append(" · ").append(rows.size()).append(ExpenseReportMessages.KHOAN);
-        if (!sources.isEmpty()) {
-            result.append(ExpenseReportMessages.THU_THEO_NGUON);
-            sources.forEach((name,total) -> result.append("\n• ").append(name).append(" · ").append(money(total)));
+        if (sum.scope == ReportScope.BOTH) sum.result.append(ExpenseReportMessages.CHENH_LECH_THU_CHI).append(money(sum.income - sum.expense));
+        sum.result.append(" · ").append(sum.rows.size()).append(ExpenseReportMessages.KHOAN);
+        return Decision.next();
+    }
+
+    /** Chia theo nguồn thu và danh mục chi. */
+    private Decision<String> writeGroups(Summary sum) {
+        if (!sum.sources.isEmpty()) {
+            sum.result.append(ExpenseReportMessages.THU_THEO_NGUON);
+            sum.sources.forEach((name,total) -> sum.result.append("\n• ").append(name).append(" · ").append(money(total)));
         }
-        if (!expenseGroups.isEmpty() && (filter == null || filter.detail().isEmpty())) {
-            result.append(ExpenseReportMessages.CHI_THEO_DANH_MUC);
-            for (var entry : expenseGroups.entrySet()) {
-                result.append("\n• ").append(entry.getKey()).append(" · ").append(money(entry.getValue()));
-                if (filter != null || f.contains(ExpenseWords.THEO_DANH_MUC) || f.contains(ExpenseWords.THEO_NHOM)) {
-                    for (var item : expenseItems.get(entry.getKey()).entrySet()) {
-                        result.append("\n  – ").append(item.getKey()).append(" · ").append(money(item.getValue()));
+        if (!sum.expenseGroups.isEmpty() && (sum.filter == null || sum.filter.detail().isEmpty())) {
+            sum.result.append(ExpenseReportMessages.CHI_THEO_DANH_MUC);
+            for (var entry : sum.expenseGroups.entrySet()) {
+                sum.result.append("\n• ").append(entry.getKey()).append(" · ").append(money(entry.getValue()));
+                if (sum.filter != null || sum.f.contains(ExpenseWords.THEO_DANH_MUC) || sum.f.contains(ExpenseWords.THEO_NHOM)) {
+                    for (var item : sum.expenseItems.get(entry.getKey()).entrySet()) {
+                        sum.result.append("\n  – ").append(item.getKey()).append(" · ").append(money(item.getValue()));
                     }
                 }
             }
         }
-        if (detail && firstMonth != null) {
-            for (YearMonth m = firstMonth; !m.isAfter(lastMonth); m=m.plusMonths(1))
-                result.append("\n").append(MONTH.format(m)).append(" · ").append(money(groups.getOrDefault(m.atDay(1),0L)));
+        return Decision.next();
+    }
+
+    /** Ghi chú thêm: tiền ứng hộ, tiền ra khỏi ví. */
+    private Decision<String> writeNotes(Summary sum) {
+        if (sum.detail && sum.firstMonth != null) {
+            for (YearMonth m = sum.firstMonth; !m.isAfter(sum.lastMonth); m=m.plusMonths(1))
+                sum.result.append("\n").append(MONTH.format(m)).append(" · ").append(money(sum.groups.getOrDefault(m.atDay(1),0L)));
         }
-        if (scope == ReportScope.BOTH) result.append(ExpenseReportMessages.CHI_TINH_KHOAN_DA_GHI);
-        state.shown=detail?rows.stream().limit(30).map(r->new EntryReference(r.id(),r.revision())).toList():List.of();
-        long advanced=wallets.advanced(uid,trip==null?null:trip.id(),from,to);
-        if(advanced>0 && scope!=ReportScope.INCOME && filter==null) result.append(ExpenseReportMessages.UNG_HO).append(money(advanced));
-        if(trip==null && (scope==ReportScope.BOTH || f.contains(ExpenseWords.TIEN_RA))) { 
-            long paid=ledger.repayments(uid,from,to);
-            long collected=ledger.principal(uid,from,to,true);
-            if(collected!=0) result.append(ExpenseReportMessages.THU_HOI_NO).append(money(collected)).append(ExpenseReportMessages.TACH_KHOI_THU_NHAP);
-            result.append(ExpenseReportMessages.TRA_NO_GOC).append(money(paid)).append(ExpenseReportMessages.TONG_TIEN_RA).append(money(expense+paid+advanced));
+        if (sum.scope == ReportScope.BOTH) sum.result.append(ExpenseReportMessages.CHI_TINH_KHOAN_DA_GHI);
+        sum.state.shown=sum.detail?sum.rows.stream().limit(30).map(r->new EntryReference(r.id(),r.revision())).toList():List.of();
+        long advanced=wallets.advanced(sum.uid,sum.trip==null?null:sum.trip.id(),sum.from,sum.to);
+        if(advanced>0 && sum.scope!=ReportScope.INCOME && sum.filter==null) sum.result.append(ExpenseReportMessages.UNG_HO).append(money(advanced));
+        if(sum.trip==null && (sum.scope==ReportScope.BOTH || sum.f.contains(ExpenseWords.TIEN_RA))) { 
+            long paid=ledger.repayments(sum.uid,sum.from,sum.to);
+            long collected=ledger.principal(sum.uid,sum.from,sum.to,true);
+            if(collected!=0) sum.result.append(ExpenseReportMessages.THU_HOI_NO).append(money(collected)).append(ExpenseReportMessages.TACH_KHOI_THU_NHAP);
+            sum.result.append(ExpenseReportMessages.TRA_NO_GOC).append(money(paid)).append(ExpenseReportMessages.TONG_TIEN_RA).append(money(sum.expense+paid+advanced));
         }
-        if (detail) {
-            for (ExpenseRow row : rows) {
-                if (result.length() > 3400) { result.append(ExpenseReportMessages.CON_KHOAN_KHAC_TONG_DA); break; }
-                result.append("\n#").append(row.id()).append(" · ").append(DAY.format(row.day())).append(" · ")
+        return Decision.next();
+    }
+
+    /** Liệt kê từng khoản hoặc từng kỳ. */
+    private Decision<String> writeLines(Summary sum) {
+        if (sum.detail) {
+            for (ExpenseRow row : sum.rows) {
+                if (sum.result.length() > 3400) { sum.result.append(ExpenseReportMessages.CON_KHOAN_KHAC_TONG_DA); break; }
+                sum.result.append("\n#").append(row.id()).append(" · ").append(DAY.format(row.day())).append(" · ")
                         .append(crypto.decryptText(row.label())).append(row.income() ? " · +" : row.amount()<0?ExpenseReportMessages.HOAN_2:" · −").append(money(Math.abs(row.amount())));
             }
         } else {
-            for (var group : groups.descendingMap().entrySet()) {
-                if (result.length() > ExpenseLimits.MAX_REPORT) { result.append(ExpenseReportMessages.CON_KY_KHAC_TONG_DA); break; }
-                result.append("\n").append((byMonth ? MONTH : DAY).format(group.getKey()));
-                if (scope == ReportScope.BOTH) {
-                    result.append(" · Thu ").append(money(receipts.getOrDefault(group.getKey(), 0L)))
-                            .append(" · Chi ").append(money(costs.getOrDefault(group.getKey(), 0L)));
-                } else result.append(" · ").append(money(group.getValue()));
+            for (var group : sum.groups.descendingMap().entrySet()) {
+                if (sum.result.length() > ExpenseLimits.MAX_REPORT) { sum.result.append(ExpenseReportMessages.CON_KY_KHAC_TONG_DA); break; }
+                sum.result.append("\n").append((sum.byMonth ? MONTH : DAY).format(group.getKey()));
+                if (sum.scope == ReportScope.BOTH) {
+                    sum.result.append(" · Thu ").append(money(sum.receipts.getOrDefault(group.getKey(), 0L)))
+                            .append(" · Chi ").append(money(sum.costs.getOrDefault(group.getKey(), 0L)));
+                } else sum.result.append(" · ").append(money(group.getValue()));
             }
         }
-        return result.toString();
+        return Decision.of(sum.result.toString());
     }
 }

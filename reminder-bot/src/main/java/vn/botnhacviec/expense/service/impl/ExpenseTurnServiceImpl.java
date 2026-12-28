@@ -2,6 +2,8 @@ package vn.botnhacviec.expense.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.ledger.dto.PendingFinanceAction;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -76,119 +78,200 @@ public class ExpenseTurnServiceImpl implements ExpenseTurnService {
 
     @Override
     public Optional<OutgoingMessage> route(AppUser user,Long account,String raw,FinanceContext state) {
-        long uid=user.getId();
-        long now=memory.now();
-        var p=state.pending;
-        state.pending=null;
-        var old=pending.get(account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class);
-        String intent = ExpenseConversationPatterns.WITH_WALLET_PATTERN_2.matcher(ChatLanguage.fold(raw).strip()).replaceFirst("");
-        if (p != null && ExpenseConversationPatterns.THOI_DUNG_SUA_KHOAN.matcher(intent).matches())
-            return reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY);
-        if (intent.equals(ExpenseWords.XAC_NHAN_XOA_KHOAN)) {
-            if (old == null) return reply(ExpenseConversationMessages.KHONG_CO_YEU_CAU_XOA);
-            return reply(confirm(uid, account, "spend:y:" + old.token()));
+        return Decision.firstOf(new ExpenseTurn(user, account, raw, state), null,
+                this::confirmDelete, this::askDelete, this::repeatOrShow, this::stopPending, this::moneyTurn);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class ExpenseTurn {
+        private final AppUser user;
+        private final Long account;
+        private final String raw;
+        private final FinanceContext state;
+        private long uid;
+        private long now;
+        private PendingFinanceAction p;
+        private PendingEntryChange old;
+        private String intent;
+        private String text;
+        private String f;
+        private LocalDate day;
+
+        private ExpenseTurn(AppUser user, Long account, String raw, FinanceContext state) {
+            this.user = user;
+            this.account = account;
+            this.raw = raw;
+            this.state = state;
         }
-        if(old!=null) pending.clear(account, FocusSlot.EXPENSE_CONFIRMATION);
-        var correction = ExpenseConversationPatterns.RECENT_CORRECTION.matcher(intent);
+    }
+
+    /** Dừng sửa, xác nhận xóa, sửa khoản vừa ghi. */
+    private Decision<Optional<OutgoingMessage>> confirmDelete(ExpenseTurn turn) {
+        turn.uid=turn.user.getId();
+        turn.now=memory.now();
+        turn.p=turn.state.pending;
+        turn.state.pending=null;
+        turn.old=pending.get(turn.account, FocusSlot.EXPENSE_CONFIRMATION,PendingEntryChange.class);
+        turn.intent = ExpenseConversationPatterns.WITH_WALLET_PATTERN_2.matcher(ChatLanguage.fold(turn.raw).strip()).replaceFirst("");
+        if (turn.p != null && ExpenseConversationPatterns.THOI_DUNG_SUA_KHOAN.matcher(turn.intent).matches())
+            return Decision.of(reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY));
+        if (turn.intent.equals(ExpenseWords.XAC_NHAN_XOA_KHOAN)) {
+            if (turn.old == null) return Decision.of(reply(ExpenseConversationMessages.KHONG_CO_YEU_CAU_XOA));
+            return Decision.of(reply(confirm(turn.uid, turn.account, "spend:y:" + turn.old.token())));
+        }
+        if(turn.old!=null) pending.clear(turn.account, FocusSlot.EXPENSE_CONFIRMATION);
+        var correction = ExpenseConversationPatterns.RECENT_CORRECTION.matcher(turn.intent);
         if (correction.matches()) {
-            if (state.entry == 0 || p != null || !state.shown.isEmpty())
-                return reply(ExpenseConversationMessages.CHUA_RO_GIAO_DICH_HAY);
-            return route(user,account,ExpenseConversationMessages.SUA_THANH.formatted(correction.group(1)),state);
+            if (turn.state.entry == 0 || turn.p != null || !turn.state.shown.isEmpty())
+                return Decision.of(reply(ExpenseConversationMessages.CHUA_RO_GIAO_DICH_HAY));
+            return Decision.of(route(turn.user,turn.account,ExpenseConversationMessages.SUA_THANH.formatted(correction.group(1)),turn.state));
         }
-        if (old != null && ExpenseConversationPatterns.THOI_DUNG_XOA_KHOAN.matcher(intent).matches())
-            return reply(ExpenseConversationMessages.DA_GIU_GIAO_DICH);
-        var ordinalDelete = ExpenseConversationPatterns.XOA_KHOAN_GIAO_DICH.matcher(intent);
-        if (ordinalDelete.matches()) return deleteShown(user, account, ordinalDelete.group(1), p != null, state);
-        if (ExpenseConversationPatterns.XOA_BO_HUY_KHOAN.matcher(intent).matches()) {
-            if (state.entry == 0 || p != null || !state.shown.isEmpty())
-                return reply(ExpenseConversationMessages.CHUA_RO_KHOAN_CAN_XOA);
-            return normal(user,account,ExpenseConversationMessages.XOA_KHOAN.formatted(state.entry),null,state);
+        return Decision.next();
+    }
+
+    /** "thôi đừng xóa", "xóa khoản thứ 2". */
+    private Decision<Optional<OutgoingMessage>> askDelete(ExpenseTurn turn) {
+        if (turn.old != null && ExpenseConversationPatterns.THOI_DUNG_XOA_KHOAN.matcher(turn.intent).matches())
+            return Decision.of(reply(ExpenseConversationMessages.DA_GIU_GIAO_DICH));
+        var ordinalDelete = ExpenseConversationPatterns.XOA_KHOAN_GIAO_DICH.matcher(turn.intent);
+        if (ordinalDelete.matches()) return Decision.of(deleteShown(turn.user, turn.account, ordinalDelete.group(1), turn.p != null, turn.state));
+        if (ExpenseConversationPatterns.XOA_BO_HUY_KHOAN.matcher(turn.intent).matches()) {
+            if (turn.state.entry == 0 || turn.p != null || !turn.state.shown.isEmpty())
+                return Decision.of(reply(ExpenseConversationMessages.CHUA_RO_KHOAN_CAN_XOA));
+            return Decision.of(normal(turn.user,turn.account,ExpenseConversationMessages.XOA_KHOAN.formatted(turn.state.entry),null,turn.state));
         }
-        String text=normalizeMoney(ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(raw.strip())).replaceAll(" "));
-        if(ExpenseConversationPatterns.NAY_AN_CHI_THU.matcher(ChatLanguage.fold(text)).matches()) text=ExpenseConversationMessages.HOM.formatted(text);
-        String f=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(text)).replaceFirst("").strip();
-        if(p!=null && p.action().equals(ExpenseCodes.REPEAT) && p.expires()>now && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(f).matches() && !raw.contains("?")) {
-            var trips=repository.findSpendingTripByUserIdAndActive(uid);
-            if(p.target()!=(trips.isEmpty()?0:trips.getFirst()) || p.revision()!=time.nowIn(user.zone()).toLocalDate().toEpochDay())
-                return reply(ExpenseConversationMessages.NGAY_HOAC_CHUYEN_DA_DOI);
-            state.recentUntil=0;
-            return normal(user,account,p.text(),old,state);
+        return Decision.next();
+    }
+
+    /** Đồng ý ghi lặp lại, xem khoản đang nói. */
+    private Decision<Optional<OutgoingMessage>> repeatOrShow(ExpenseTurn turn) {
+        turn.text=normalizeMoney(ExpenseConversationPatterns.WITH_WALLET_PATTERN.matcher(TextNormalizer.nfc(turn.raw.strip())).replaceAll(" "));
+        if(ExpenseConversationPatterns.NAY_AN_CHI_THU.matcher(ChatLanguage.fold(turn.text)).matches()) turn.text=ExpenseConversationMessages.HOM.formatted(turn.text);
+        turn.f=ExpenseConversationPatterns.HANDLE_PATTERN.matcher(ChatLanguage.fold(turn.text)).replaceFirst("").strip();
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.REPEAT) && turn.p.expires()>turn.now && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(turn.f).matches() && !turn.raw.contains("?")) {
+            var trips=repository.findSpendingTripByUserIdAndActive(turn.uid);
+            if(turn.p.target()!=(trips.isEmpty()?0:trips.getFirst()) || turn.p.revision()!=time.nowIn(turn.user.zone()).toLocalDate().toEpochDay())
+                return Decision.of(reply(ExpenseConversationMessages.NGAY_HOAC_CHUYEN_DA_DOI));
+            turn.state.recentUntil=0;
+            return Decision.of(normal(turn.user,turn.account,turn.p.text(),turn.old,turn.state));
         }
-        if(ExpenseConversationPatterns.CAI_KHOAN_GIAO_DICH.matcher(f).matches()) return showEntry(uid, state);
-        if(f.contains(ExpenseWords.THU_CHI) && ExpenseConversationPatterns.NO.matcher(f).matches())
-            return reply(ExpenseConversationMessages.BAN_MUON_XEM_SO_NO);
-        if(text.contains("?") && ExpenseConversationPatterns.DONG_XAC_NHAN_OK_2.matcher(f).matches())
-            return reply(ExpenseConversationMessages.MINH_CHUA_THAY_DOI_GI);
-        if(p!=null && ExpenseConversationPatterns.HUY_THOI_BO_QUA.matcher(f).matches()) return reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY);
-        if(p!=null && now>=p.expires()) {
-            p=null;
-            if(ExpenseConversationPatterns.DONG_XAC_NHAN_OK.matcher(f).matches()) return reply(ExpenseConversationMessages.YEU_CAU_DA_HET_HAN);
+        if(ExpenseConversationPatterns.CAI_KHOAN_GIAO_DICH.matcher(turn.f).matches()) return Decision.of(showEntry(turn.uid, turn.state));
+        if(turn.f.contains(ExpenseWords.THU_CHI) && ExpenseConversationPatterns.NO.matcher(turn.f).matches())
+            return Decision.of(reply(ExpenseConversationMessages.BAN_MUON_XEM_SO_NO));
+        return Decision.next();
+    }
+
+    /** Hủy hoặc hết hạn việc đang chờ xác nhận. */
+    private Decision<Optional<OutgoingMessage>> stopPending(ExpenseTurn turn) {
+        if(turn.text.contains("?") && ExpenseConversationPatterns.DONG_XAC_NHAN_OK_2.matcher(turn.f).matches())
+            return Decision.of(reply(ExpenseConversationMessages.MINH_CHUA_THAY_DOI_GI));
+        if(turn.p!=null && ExpenseConversationPatterns.HUY_THOI_BO_QUA.matcher(turn.f).matches()) return Decision.of(reply(ExpenseConversationMessages.DA_HUY_CHUA_GHI_THAY));
+        if(turn.p!=null && turn.now>=turn.p.expires()) {
+            turn.p=null;
+            if(ExpenseConversationPatterns.DONG_XAC_NHAN_OK.matcher(turn.f).matches()) return Decision.of(reply(ExpenseConversationMessages.YEU_CAU_DA_HET_HAN));
         }
-        if(!ExpenseConversationPatterns.GHI_CHU_NOTE_LUU.matcher(f).matches() && !ChatLanguage.password(text)) {
-            LocalDate day=time.nowIn(user.zone()).toLocalDate();
-            if(ChatLanguage.negative(IncomeSource.intentText(text)) && !f.contains(ExpenseWords.NHAC) &&
-                    (MoneyIntent.money(f) || ExpenseConversationPatterns.TRA_VAY_NO.matcher(f).matches()))
-                return reply(ExpenseConversationMessages.DAY_LA_CAU_PHU_DINH);
-            if(p!=null && p.action().equals(ExpenseCodes.UNIT) && !text.contains("?")) {
-                String answer=ExpenseConversationPatterns.NGHIN_NGAN_TR_TRIEU.matcher(f).matches() && p.amount()>0?p.amount()+f:f;
-                var money=MONEY.matcher(answer);
-                if(money.matches() && money.group(2)!=null) {
-                    String completed=(p.text()+" "+answer).strip();
-                    return route(user,account,completed,state);
-                }
-            }
-            if(!f.contains(ExpenseWords.NHAC) && ExpenseConversationPatterns.LIT_XI_CHAI_THOI.matcher(f).matches()) return askSlangUnit(text, f, state, now);
-            if(ExpenseConversationPatterns.MUA_CHI_TIEU_DO.matcher(f).matches()
-                    && !f.contains(ExpenseWords.NHAC) && !f.contains(ExpenseWords.THANG_) && !f.contains(ExpenseWords.NGAY_) && !MoneyIntent.money(f)) {
-                if(!text.contains("?")) state.ask(ExpenseCodes.UNIT,0,0,Long.parseLong(f.substring(f.lastIndexOf(' ')+1)),
-                        text.substring(0,text.lastIndexOf(' ')),now);
-                return reply(ExpenseConversationMessages.SO_TIEN_CHUA_CO_DON);
-            }
-            String budget=budgets.handle(uid,text,day,state,p,now);
-            if(budget!=null) return reply(budget);
-            if(ExpenseConversationPatterns.NEU_GIA_SU_TOI.matcher(f).matches()) return whatIf(uid, f, day);
-            if(ExpenseConversationPatterns.TOI_MINH_DA_VUA.matcher(f).matches() && !text.contains("?")
-                    && !ExpenseConversationPatterns.CHUA_NHAC_MAI_KHONG.matcher(f).matches()) return withdrawalFee(f, state, now);
-            if(ExpenseConversationPatterns.CHI_TIEU.matcher(f).matches() && f.startsWith(ExpenseWords.THANG_NAY_CHI_TIEU_) && MoneyIntent.money(f))
-                return reply(ExpenseConversationMessages.BAN_DAT_HAN_MUC_HAY);
-            if(ExpenseConversationPatterns.LUONG_THU_NHAP_CHAY.matcher(f).matches() && MoneyIntent.money(f)) return netIncome(text, f, state, now);
-            if(p!=null && p.action().equals(ExpenseCodes.NET) && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(f).matches())
-                return normal(user,account,p.text(),old,state);
-            var changedBatch=batch.editDraft(uid,account,text);
-            if(changedBatch.isPresent()) return changedBatch;
-            if(f.contains(ExpenseWords.CHIA_DEU) && MoneyIntent.money(f) && !f.contains(ExpenseWords.NHAC)) return shareEvenly(text, f, state, now);
-            String debt=debts.handle(uid,text,day,state,p,now);
-            if(debt!=null) {
-                batch.clear(account);
-                return reply(debt);
-            }
-            if(ExpenseConversationPatterns.DU_DINH_SAP_TRA.matcher(ChatLanguage.fold(IncomeSource.intentText(text))).matches()
-                    && MoneyIntent.money(f) && !f.contains(ExpenseWords.NHAC)) return reply(ExpenseConversationMessages.MINH_CHUA_GHI_GIAO_DICH);
-            if(ExpenseConversationPatterns.CHUYEN_KHOAN_NOI_BO.matcher(f).matches()
-                    && MoneyIntent.money(f) && !f.contains(ExpenseWords.NHAC))
-                return reply(ExpenseConversationMessages.CHUA_GHI_THU_CHI_NEU);
-            try {
-                String action=actions.handle(uid,text,day,state,p,now);
-                if(action!=null) {
-                    batch.clear(account);
-                    return reply(action);
-                }
-            } catch(IllegalArgumentException | ArithmeticException | DateTimeException ex) {
-                return reply(ExpenseConversationMessages.KIEM_TRA_LAI_NGAY_NOI);
-            }
-            if(p!=null && p.action().equals(ExpenseCodes.DIRECTION) && ExpenseConversationPatterns.CHI_THU_TIEN_VAO.matcher(f).matches() && !MoneyIntent.money(f)
-                    && !text.contains("?") && !ExpenseConversationPatterns.THU_CHI_THANG_TUAN.matcher(f).matches()) {
-                boolean income=ExpenseConversationPatterns.THU_TIEN_VAO.matcher(f).matches();
-                text=(income?"+":"-")+p.amount()+"đ "+ExpenseConversationPatterns.THU_CHI_TIEN_VAO.matcher(text).replaceFirst("");
-            }
-            if(p!=null && p.action().equals(ExpenseCodes.BONUS) && ExpenseConversationPatterns.CUNG_HOM_QUA_NAY.matcher(f).matches())
-                text=p.text()+(f.endsWith(SpendingTextWords.QUA)?ExpenseConversationMessages.HOM_QUA:ExpenseConversationMessages.HOM_NAY);
-            if(ExpenseConversationPatterns.CON_THUONG_THEM.matcher(f).matches() && MoneyIntent.money(f) && !text.contains("?")) {
-                state.ask(ExpenseCodes.BONUS,0,0,0,text.substring(4),now);
-                return reply(ExpenseConversationMessages.KHOAN_THUONG_NHAN_HOM_QUA);
+        return Decision.next();
+    }
+
+    /** Câu về tiền, không phải ghi chú hay mật khẩu. */
+    private Decision<Optional<OutgoingMessage>> moneyTurn(ExpenseTurn turn) {
+        if(!ExpenseConversationPatterns.GHI_CHU_NOTE_LUU.matcher(turn.f).matches() && !ChatLanguage.password(turn.text)) {
+            var moneyTalkDone = moneyTalk(turn);
+            if (moneyTalkDone.decided()) return moneyTalkDone;
+        }
+        return Decision.of(normal(turn.user,turn.account,turn.text,turn.old,turn.state));
+    }
+
+    /** Các cách nói về tiền, xét theo thứ tự. */
+    private Decision<Optional<OutgoingMessage>> moneyTalk(ExpenseTurn turn) {
+        return Decision.tryEach(turn, this::unitAndSlang, this::budgetAndGuess, this::netAndShare, this::debtOrTransfer, this::directionAndBonus);
+    }
+
+    /** Câu phủ định, trả lời đơn vị tiền, tiếng lóng "lít", "xị". */
+    private Decision<Optional<OutgoingMessage>> unitAndSlang(ExpenseTurn turn) {
+        turn.day=time.nowIn(turn.user.zone()).toLocalDate();
+        if(ChatLanguage.negative(IncomeSource.intentText(turn.text)) && !turn.f.contains(ExpenseWords.NHAC) &&
+                (MoneyIntent.money(turn.f) || ExpenseConversationPatterns.TRA_VAY_NO.matcher(turn.f).matches()))
+            return Decision.of(reply(ExpenseConversationMessages.DAY_LA_CAU_PHU_DINH));
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.UNIT) && !turn.text.contains("?")) {
+            String answer=ExpenseConversationPatterns.NGHIN_NGAN_TR_TRIEU.matcher(turn.f).matches() && turn.p.amount()>0?turn.p.amount()+turn.f:turn.f;
+            var money=MONEY.matcher(answer);
+            if(money.matches() && money.group(2)!=null) {
+                String completed=(turn.p.text()+" "+answer).strip();
+                return Decision.of(route(turn.user,turn.account,completed,turn.state));
             }
         }
-        return normal(user,account,text,old,state);
+        if(!turn.f.contains(ExpenseWords.NHAC) && ExpenseConversationPatterns.LIT_XI_CHAI_THOI.matcher(turn.f).matches()) return Decision.of(askSlangUnit(turn.text, turn.f, turn.state, turn.now));
+        if(ExpenseConversationPatterns.MUA_CHI_TIEU_DO.matcher(turn.f).matches()
+                && !turn.f.contains(ExpenseWords.NHAC) && !turn.f.contains(ExpenseWords.THANG_) && !turn.f.contains(ExpenseWords.NGAY_) && !MoneyIntent.money(turn.f)) {
+            if(!turn.text.contains("?")) turn.state.ask(ExpenseCodes.UNIT,0,0,Long.parseLong(turn.f.substring(turn.f.lastIndexOf(' ')+1)),
+                    turn.text.substring(0,turn.text.lastIndexOf(' ')),turn.now);
+            return Decision.of(reply(ExpenseConversationMessages.SO_TIEN_CHUA_CO_DON));
+        }
+        return Decision.next();
+    }
+
+    /** Ngân sách, giả sử, và câu nói đã chi mà chưa rõ. */
+    private Decision<Optional<OutgoingMessage>> budgetAndGuess(ExpenseTurn turn) {
+        String budget=budgets.handle(turn.uid,turn.text,turn.day,turn.state,turn.p,turn.now);
+        if(budget!=null) return Decision.of(reply(budget));
+        if(ExpenseConversationPatterns.NEU_GIA_SU_TOI.matcher(turn.f).matches()) return Decision.of(whatIf(turn.uid, turn.f, turn.day));
+        if(ExpenseConversationPatterns.TOI_MINH_DA_VUA.matcher(turn.f).matches() && !turn.text.contains("?")
+                && !ExpenseConversationPatterns.CHUA_NHAC_MAI_KHONG.matcher(turn.f).matches()) return Decision.of(withdrawalFee(turn.f, turn.state, turn.now));
+        if(ExpenseConversationPatterns.CHI_TIEU.matcher(turn.f).matches() && turn.f.startsWith(ExpenseWords.THANG_NAY_CHI_TIEU_) && MoneyIntent.money(turn.f))
+            return Decision.of(reply(ExpenseConversationMessages.BAN_DAT_HAN_MUC_HAY));
+        return Decision.next();
+    }
+
+    /** Thu nhập trừ chi phí, sửa bản nháp, chia đều. */
+    private Decision<Optional<OutgoingMessage>> netAndShare(ExpenseTurn turn) {
+        if(ExpenseConversationPatterns.LUONG_THU_NHAP_CHAY.matcher(turn.f).matches() && MoneyIntent.money(turn.f)) return Decision.of(netIncome(turn.text, turn.f, turn.state, turn.now));
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.NET) && ExpenseConversationPatterns.DONG_XAC_NHAN.matcher(turn.f).matches())
+            return Decision.of(normal(turn.user,turn.account,turn.p.text(),turn.old,turn.state));
+        var changedBatch=batch.editDraft(turn.uid,turn.account,turn.text);
+        if(changedBatch.isPresent()) return Decision.of(changedBatch);
+        if(turn.f.contains(ExpenseWords.CHIA_DEU) && MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.NHAC)) return Decision.of(shareEvenly(turn.text, turn.f, turn.state, turn.now));
+        return Decision.next();
+    }
+
+    /** Sổ nợ, dự định trả, chuyển tiền giữa các khoản của mình. */
+    private Decision<Optional<OutgoingMessage>> debtOrTransfer(ExpenseTurn turn) {
+        String debt=debts.handle(turn.uid,turn.text,turn.day,turn.state,turn.p,turn.now);
+        if(debt!=null) {
+            batch.clear(turn.account);
+            return Decision.of(reply(debt));
+        }
+        if(ExpenseConversationPatterns.DU_DINH_SAP_TRA.matcher(ChatLanguage.fold(IncomeSource.intentText(turn.text))).matches()
+                && MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.NHAC)) return Decision.of(reply(ExpenseConversationMessages.MINH_CHUA_GHI_GIAO_DICH));
+        if(ExpenseConversationPatterns.CHUYEN_KHOAN_NOI_BO.matcher(turn.f).matches()
+                && MoneyIntent.money(turn.f) && !turn.f.contains(ExpenseWords.NHAC))
+            return Decision.of(reply(ExpenseConversationMessages.CHUA_GHI_THU_CHI_NEU));
+        try {
+            String action=actions.handle(turn.uid,turn.text,turn.day,turn.state,turn.p,turn.now);
+            if(action!=null) {
+                batch.clear(turn.account);
+                return Decision.of(reply(action));
+            }
+        } catch(IllegalArgumentException | ArithmeticException | DateTimeException ex) {
+            return Decision.of(reply(ExpenseConversationMessages.KIEM_TRA_LAI_NGAY_NOI));
+        }
+        return Decision.next();
+    }
+
+    /** Trả lời thu hay chi, tiền thưởng thêm. */
+    private Decision<Optional<OutgoingMessage>> directionAndBonus(ExpenseTurn turn) {
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.DIRECTION) && ExpenseConversationPatterns.CHI_THU_TIEN_VAO.matcher(turn.f).matches() && !MoneyIntent.money(turn.f)
+                && !turn.text.contains("?") && !ExpenseConversationPatterns.THU_CHI_THANG_TUAN.matcher(turn.f).matches()) {
+            boolean income=ExpenseConversationPatterns.THU_TIEN_VAO.matcher(turn.f).matches();
+            turn.text=(income?"+":"-")+turn.p.amount()+"đ "+ExpenseConversationPatterns.THU_CHI_TIEN_VAO.matcher(turn.text).replaceFirst("");
+        }
+        if(turn.p!=null && turn.p.action().equals(ExpenseCodes.BONUS) && ExpenseConversationPatterns.CUNG_HOM_QUA_NAY.matcher(turn.f).matches())
+            turn.text=turn.p.text()+(turn.f.endsWith(SpendingTextWords.QUA)?ExpenseConversationMessages.HOM_QUA:ExpenseConversationMessages.HOM_NAY);
+        if(ExpenseConversationPatterns.CON_THUONG_THEM.matcher(turn.f).matches() && MoneyIntent.money(turn.f) && !turn.text.contains("?")) {
+            turn.state.ask(ExpenseCodes.BONUS,0,0,0,turn.text.substring(4),turn.now);
+            return Decision.of(reply(ExpenseConversationMessages.KHOAN_THUONG_NHAN_HOM_QUA));
+        }
+        return Decision.next();
     }
 
     private static Optional<OutgoingMessage> reply(String message) {

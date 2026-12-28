@@ -2,6 +2,7 @@ package vn.botnhacviec.personalitem.service.impl;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.MoneyLimits;
@@ -209,52 +210,101 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     @Override
     @Transactional
     public PersonalItemView save(long uid,Long id,PersonalItemInput body) {
-        guard.lockRow(uid);
-        var now=today(uid);
-        PersonalItemView old=id==null?null:get(uid,id);
-        String kind=body.kind(), title=Objects.toString(body.title(),"").strip(), detail=Objects.toString(body.detail(),"").strip();
-        check(kind!=null && KINDS.contains(kind),PersonalItemMessages.LOAI_MUC_KHONG_HOP_LE);
-        if(FINANCE.contains(kind)) policy.check(uid);
-        if(old!=null) check(old.kind().equals(kind) && Objects.equals(body.revision(),old.revision()),PersonalItemPatterns.STALE);
-        if(kind.equals(PersonalItemKind.CONTACT) && body.due()!=null && body.due().getYear()!=PersonalItemLimits.ANY_YEAR)
-            body=new PersonalItemInput(kind,title,detail,MonthDay.from(body.due()).atYear(PersonalItemLimits.ANY_YEAR),body.parent(),body.blockedBy(),body.priority(),body.amount(),body.cycleDay(),body.revision());
-        check(!title.isEmpty() && title.length()<=PersonalItemLimits.MAX_TITLE && detail.length()<=(kind.equals(PersonalItemKind.DOCUMENT)?PersonalItemLimits.MAX_DOCUMENT:PersonalItemLimits.MAX_DETAIL),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
-        check(!ChatLanguage.sensitive(title),PersonalItemMessages.KHONG_DUA_MA_BAO_MAT);
-        long amount=body.amount()==null?0:body.amount();
-        int priority=body.priority()==null?2:body.priority();
-        check(priority>=1 && priority<=PersonalItemLimits.LOWEST_PRIORITY,PersonalItemMessages.UU_TIEN_TU_1_DEN);
-        if(FINANCE.contains(kind)) check(amount>0 && amount<=MoneyLimits.MAX_AMOUNT,PersonalItemMessages.NHAP_SO_TIEN_DUONG_TOI);
-        if(kind.equals(PersonalItemKind.GOAL) && old!=null) check(amount>=old.progress(),PersonalItemMessages.MUC_TIEU_THAP_HON_SO);
-        if(kind.equals(PersonalItemKind.BILL) && old!=null && old.logged())
-            check(amount==old.amount(),PersonalItemMessages.HOAN_TAC_THANH_TOAN_THANG);
-        if(kind.equals(PersonalItemKind.BILL)) check(body.cycleDay()!=null && body.cycleDay()>=1 && body.cycleDay()<=31,PersonalItemMessages.NGAY_THANH_TOAN_TU_1);
-        if(kind.equals(PersonalItemKind.HABIT) && body.cycleDay()!=null) check(body.cycleDay()>=0 && body.cycleDay()<=23,PersonalItemMessages.GIO_NHAC_TU_0_DEN);
-        if(body.due()!=null) check(body.due().getYear()>=1 && body.due().getYear()<=9999,PersonalItemMessages.NGAY_KHONG_HOP_LE);
-        if(kind.equals(PersonalItemKind.TASK)) {
-            check(body.parent()!=null && get(uid,body.parent()).kind().equals(PersonalItemKind.PROJECT),PersonalItemMessages.CHON_DU_AN_HOP_LE);
-            if(old!=null && old.stage().equals(PersonalItemCodes.DONE)) check(detail.lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
-            if(old!=null) check(Objects.equals(old.parent(),body.parent()),PersonalItemMessages.KHONG_DOI_DU_AN_CUA);
-            Long dep=body.blockedBy();
+        return Decision.firstOf(new ItemDraft(uid, id, body), null,
+                this::checkKind, this::checkNumbers, this::checkDates, this::checkTask, this::store);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class ItemDraft {
+        private final long uid;
+        private Long id;
+        private PersonalItemInput body;
+        private LocalDate now;
+        private PersonalItemView old;
+        private String kind;
+        private String title;
+        private String detail;
+        private long amount;
+        private int priority;
+
+        private ItemDraft(long uid, Long id, PersonalItemInput body) {
+            this.uid = uid;
+            this.id = id;
+            this.body = body;
+        }
+    }
+
+    /** Loại mục, phiên bản, tiêu đề và nội dung. */
+    private Decision<PersonalItemView> checkKind(ItemDraft turn) {
+        guard.lockRow(turn.uid);
+        turn.now=today(turn.uid);
+        turn.old=turn.id==null?null:get(turn.uid,turn.id);
+        turn.kind=turn.body.kind();
+        turn.title=Objects.toString(turn.body.title(),"").strip();
+        turn.detail=Objects.toString(turn.body.detail(),"").strip();
+        check(turn.kind!=null && KINDS.contains(turn.kind),PersonalItemMessages.LOAI_MUC_KHONG_HOP_LE);
+        if(FINANCE.contains(turn.kind)) policy.check(turn.uid);
+        if(turn.old!=null) check(turn.old.kind().equals(turn.kind) && Objects.equals(turn.body.revision(),turn.old.revision()),PersonalItemPatterns.STALE);
+        if(turn.kind.equals(PersonalItemKind.CONTACT) && turn.body.due()!=null && turn.body.due().getYear()!=PersonalItemLimits.ANY_YEAR)
+            turn.body=new PersonalItemInput(turn.kind,turn.title,turn.detail,MonthDay.from(turn.body.due()).atYear(PersonalItemLimits.ANY_YEAR),turn.body.parent(),turn.body.blockedBy(),turn.body.priority(),turn.body.amount(),turn.body.cycleDay(),turn.body.revision());
+        check(!turn.title.isEmpty() && turn.title.length()<=PersonalItemLimits.MAX_TITLE && turn.detail.length()<=(turn.kind.equals(PersonalItemKind.DOCUMENT)?PersonalItemLimits.MAX_DOCUMENT:PersonalItemLimits.MAX_DETAIL),PersonalItemMessages.KIEM_TRA_TEN_VA_DO);
+        check(!ChatLanguage.sensitive(turn.title),PersonalItemMessages.KHONG_DUA_MA_BAO_MAT);
+        return Decision.next();
+    }
+
+    /** Số tiền, mức ưu tiên. */
+    private Decision<PersonalItemView> checkNumbers(ItemDraft turn) {
+        turn.amount=turn.body.amount()==null?0:turn.body.amount();
+        turn.priority=turn.body.priority()==null?2:turn.body.priority();
+        check(turn.priority>=1 && turn.priority<=PersonalItemLimits.LOWEST_PRIORITY,PersonalItemMessages.UU_TIEN_TU_1_DEN);
+        if(FINANCE.contains(turn.kind)) check(turn.amount>0 && turn.amount<=MoneyLimits.MAX_AMOUNT,PersonalItemMessages.NHAP_SO_TIEN_DUONG_TOI);
+        if(turn.kind.equals(PersonalItemKind.GOAL) && turn.old!=null) check(turn.amount>=turn.old.progress(),PersonalItemMessages.MUC_TIEU_THAP_HON_SO);
+        return Decision.next();
+    }
+
+    /** Ngày thanh toán, giờ nhắc, hạn. */
+    private Decision<PersonalItemView> checkDates(ItemDraft turn) {
+        if(turn.kind.equals(PersonalItemKind.BILL) && turn.old!=null && turn.old.logged())
+            check(turn.amount==turn.old.amount(),PersonalItemMessages.HOAN_TAC_THANH_TOAN_THANG);
+        if(turn.kind.equals(PersonalItemKind.BILL)) check(turn.body.cycleDay()!=null && turn.body.cycleDay()>=1 && turn.body.cycleDay()<=31,PersonalItemMessages.NGAY_THANH_TOAN_TU_1);
+        if(turn.kind.equals(PersonalItemKind.HABIT) && turn.body.cycleDay()!=null) check(turn.body.cycleDay()>=0 && turn.body.cycleDay()<=23,PersonalItemMessages.GIO_NHAC_TU_0_DEN);
+        if(turn.body.due()!=null) check(turn.body.due().getYear()>=1 && turn.body.due().getYear()<=9999,PersonalItemMessages.NGAY_KHONG_HOP_LE);
+        return Decision.next();
+    }
+
+    /** Việc thuộc dự án nào, chờ việc nào. */
+    private Decision<PersonalItemView> checkTask(ItemDraft turn) {
+        if(turn.kind.equals(PersonalItemKind.TASK)) {
+            check(turn.body.parent()!=null && get(turn.uid,turn.body.parent()).kind().equals(PersonalItemKind.PROJECT),PersonalItemMessages.CHON_DU_AN_HOP_LE);
+            if(turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)) check(turn.detail.lines().noneMatch(line->line.startsWith("[ ] ")),PersonalItemMessages.HAY_MO_LAI_VIEC_TRUOC);
+            if(turn.old!=null) check(Objects.equals(turn.old.parent(),turn.body.parent()),PersonalItemMessages.KHONG_DOI_DU_AN_CUA);
+            Long dep=turn.body.blockedBy();
             Set<Long> visited=new HashSet<>();
             while(dep!=null) {
-                check(!dep.equals(id) && visited.add(dep),PersonalItemMessages.KHONG_THE_TAO_VONG_PHU);
-                var task=get(uid,dep);
-                check(task.kind().equals(PersonalItemKind.TASK) && Objects.equals(task.parent(),body.parent()),PersonalItemMessages.VIEC_PHU_THUOC_PHAI_CUNG);
+                check(!dep.equals(turn.id) && visited.add(dep),PersonalItemMessages.KHONG_THE_TAO_VONG_PHU);
+                var task=get(turn.uid,dep);
+                check(task.kind().equals(PersonalItemKind.TASK) && Objects.equals(task.parent(),turn.body.parent()),PersonalItemMessages.VIEC_PHU_THUOC_PHAI_CUNG);
                 dep=task.blockedBy();
             }
-        } else check(body.parent()==null && body.blockedBy()==null,PersonalItemMessages.CHI_CONG_VIEC_DUOC_GAN);
-        if(!kind.equals(PersonalItemKind.DOCUMENT)) {
-            var others=repository.findTitleEncOfPersonalItemByUserIdAndKindAndId(uid, kind, Objects.requireNonNullElse(body.parent(),0L), Objects.requireNonNullElse(id,0L));
-            check(others.stream().map(crypto::decryptText).noneMatch(title::equalsIgnoreCase),PersonalItemMessages.TEN_DA_TON_TAI_CHON);
+        } else check(turn.body.parent()==null && turn.body.blockedBy()==null,PersonalItemMessages.CHI_CONG_VIEC_DUOC_GAN);
+        if(!turn.kind.equals(PersonalItemKind.DOCUMENT)) {
+            var others=repository.findTitleEncOfPersonalItemByUserIdAndKindAndId(turn.uid, turn.kind, Objects.requireNonNullElse(turn.body.parent(),0L), Objects.requireNonNullElse(turn.id,0L));
+            check(others.stream().map(crypto::decryptText).noneMatch(turn.title::equalsIgnoreCase),PersonalItemMessages.TEN_DA_TON_TAI_CHON);
         }
-        if(old!=null) cancel(uid,old.reminder()); 
-        Long reminder=old!=null && old.stage().equals(PersonalItemCodes.DONE)?null:schedule(uid,kind,title,body.due(),body.cycleDay());
-        String enc=crypto.encryptText(title),desc=crypto.encryptText(detail);
-        if(id==null) {
-            repository.insertPersonalItem(uid, kind, enc, desc, body.due(), body.parent(), body.blockedBy(), priority, amount, body.cycleDay(), reminder, now);
-            id=repository.findPersonalItemByUserId(uid);
-        } else repository.updatePersonalItemTitleEncDetailEncByUserIdAndId(enc, desc, body.due(), body.blockedBy(), priority, amount, body.cycleDay(), reminder, uid, id);
-        return get(uid,id);
+        return Decision.next();
+    }
+
+    /** Đặt lại lời nhắc rồi lưu. */
+    private Decision<PersonalItemView> store(ItemDraft turn) {
+        if(turn.old!=null) cancel(turn.uid,turn.old.reminder()); 
+        Long reminder=turn.old!=null && turn.old.stage().equals(PersonalItemCodes.DONE)?null:schedule(turn.uid,turn.kind,turn.title,turn.body.due(),turn.body.cycleDay());
+        String enc=crypto.encryptText(turn.title);
+        String desc=crypto.encryptText(turn.detail);
+        if(turn.id==null) {
+            repository.insertPersonalItem(turn.uid, turn.kind, enc, desc, turn.body.due(), turn.body.parent(), turn.body.blockedBy(), turn.priority, turn.amount, turn.body.cycleDay(), reminder, turn.now);
+            turn.id=repository.findPersonalItemByUserId(turn.uid);
+        } else repository.updatePersonalItemTitleEncDetailEncByUserIdAndId(enc, desc, turn.body.due(), turn.body.blockedBy(), turn.priority, turn.amount, turn.body.cycleDay(), reminder, turn.uid, turn.id);
+        return Decision.of(get(turn.uid,turn.id));
     }
 
     @Override

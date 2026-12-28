@@ -1,5 +1,6 @@
 package vn.botnhacviec.language.utils;
 
+import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.language.constants.NaturalVietnameseMessages;
 import vn.botnhacviec.language.constants.NaturalVietnamesePatterns;
 
@@ -16,74 +17,119 @@ public final class NaturalVietnamese {
     }
 
     public static String expand(String raw) {
-        if(raw.startsWith("/") || raw.contains("\n") || ChatLanguage.sensitive(raw)) return raw;
-        String text=NaturalVietnamesePatterns.FILLER.matcher(TextNormalizer.nfc(raw)).replaceFirst("").strip();
-        text=NaturalVietnamesePatterns.DAT_TAO_BAO_THUC.matcher(text).replaceFirst(NaturalVietnameseMessages.NHAC);
-        String f=ChatLanguage.fold(text);
-        if(NaturalVietnamesePatterns.GHI_LUU_CHU_NHO.matcher(f).matches()) return text;
-        boolean q=text.endsWith("?");
-        String s=NaturalVietnamesePatterns.TAIL.matcher(NaturalVietnamesePatterns.EXPAND_PATTERN.matcher(text).replaceFirst("")).replaceFirst("").strip();
-        String key=ChatLanguage.fold(s);
-        if (!q && !hypothetical(s)) {
-            var reminder = NaturalVietnamesePatterns.MAI_NGAY_HNAY_HOM.matcher(key);
+        return Decision.firstOf(new SpokenText(raw), null,
+                NaturalVietnamese::readText, NaturalVietnamese::remindersFirst, NaturalVietnamese::shortReplies,
+                NaturalVietnamese::askForLists, NaturalVietnamese::askTotals, NaturalVietnamese::moneyWords);
+    }
+
+    /** Câu đang đọc và những gì các bước trước đã biết. */
+    private static final class SpokenText {
+        private final String raw;
+        private String text;
+        private boolean q;
+        private String s;
+        private String key;
+
+        private SpokenText(String raw) {
+            this.raw = raw;
+        }
+    }
+
+    /** Câu lệnh, nhiều dòng, thông tin nhạy cảm: để nguyên. */
+    private static Decision<String> readText(SpokenText said) {
+        if(said.raw.startsWith("/") || said.raw.contains("\n") || ChatLanguage.sensitive(said.raw)) return Decision.of(said.raw);
+        said.text=NaturalVietnamesePatterns.FILLER.matcher(TextNormalizer.nfc(said.raw)).replaceFirst("").strip();
+        said.text=NaturalVietnamesePatterns.DAT_TAO_BAO_THUC.matcher(said.text).replaceFirst(NaturalVietnameseMessages.NHAC);
+        String f=ChatLanguage.fold(said.text);
+        if(NaturalVietnamesePatterns.GHI_LUU_CHU_NHO.matcher(f).matches()) return Decision.of(said.text);
+        said.q=said.text.endsWith("?");
+        said.s=NaturalVietnamesePatterns.TAIL.matcher(NaturalVietnamesePatterns.EXPAND_PATTERN.matcher(said.text).replaceFirst("")).replaceFirst("").strip();
+        said.key=ChatLanguage.fold(said.s);
+        return Decision.next();
+    }
+
+    /** Các cách nhờ nhắc nói tắt. */
+    private static Decision<String> remindersFirst(SpokenText said) {
+        if (!said.q && !hypothetical(said.s)) {
+            var reminder = NaturalVietnamesePatterns.MAI_NGAY_HNAY_HOM.matcher(said.key);
             if (reminder.matches()) {
                 String day = reminder.group(1);
                 if (NaturalVietnamesePatterns.EXPAND_PATTERN_2.matcher(day).matches()) day = NaturalVietnameseMessages.THU.formatted(day.substring(1));
-                return NaturalVietnameseMessages.NHAC_2.formatted((day.equals("hnay") ? NaturalVietnameseMessages.HOM_NAY : day), reminder.group(2), s.substring(reminder.start(3)));
+                return Decision.of(NaturalVietnameseMessages.NHAC_2.formatted((day.equals("hnay") ? NaturalVietnameseMessages.HOM_NAY : day), reminder.group(2), said.s.substring(reminder.start(3))));
             }
-            var yesterday = NaturalVietnamesePatterns.HOM_QUA_HQUA_HQA.matcher(key);
-            if (yesterday.matches() && !NaturalVietnamesePatterns.THU_NO_TRA_VAY.matcher(key).matches())
-                return NaturalVietnameseMessages.CHI_HOM_QUA.formatted(s.substring(yesterday.start(1)));
-            var pair = NaturalVietnamesePatterns.VUA_MOI_AN_SANG.matcher(key);
+            var yesterday = NaturalVietnamesePatterns.HOM_QUA_HQUA_HQA.matcher(said.key);
+            if (yesterday.matches() && !NaturalVietnamesePatterns.THU_NO_TRA_VAY.matcher(said.key).matches())
+                return Decision.of(NaturalVietnameseMessages.CHI_HOM_QUA.formatted(said.s.substring(yesterday.start(1))));
+            var pair = NaturalVietnamesePatterns.VUA_MOI_AN_SANG.matcher(said.key);
             if (pair.matches()) {
                 // Cùng đơn vị k với món đầu. Luôn qua bản xem trước nhiều dòng, không tự ghi.
-                if (pair.group(4).isEmpty() && pair.group(3).length() > 3) return text;
-                return NaturalVietnameseMessages.CHI_CA_PHE.formatted(s.substring(pair.start(1),pair.end(1)), pair.group(2), pair.group(3));
+                if (pair.group(4).isEmpty() && pair.group(3).length() > 3) return Decision.of(said.text);
+                return Decision.of(NaturalVietnameseMessages.CHI_CA_PHE.formatted(said.s.substring(pair.start(1),pair.end(1)), pair.group(2), pair.group(3)));
             }
         }
-        if(!q && !key.startsWith("huy ") && !NaturalVietnamesePatterns.NHAC_HEN_GIO_GHI.matcher(key).matches() && !key.contains("#")) {
-            String priced=SpokenAmount.expand(s);
-            if(!priced.equals(s)) {
-                s=priced;
-                key=ChatLanguage.fold(s);
-                text=s;
+        if(!said.q && !said.key.startsWith("huy ") && !NaturalVietnamesePatterns.NHAC_HEN_GIO_GHI.matcher(said.key).matches() && !said.key.contains("#")) {
+            String priced=SpokenAmount.expand(said.s);
+            if(!priced.equals(said.s)) {
+                said.s=priced;
+                said.key=ChatLanguage.fold(said.s);
+                said.text=said.s;
             }
         }
-        String turn=DialogueVietnamese.expand(s,key,q);
-        if(turn!=null) return turn;
-        if(NaturalVietnamesePatterns.OKE_OKIE_OKI_OKELA.matcher(key).matches())
-            return q?raw:NaturalVietnameseMessages.DONG;
-        if(NaturalVietnamesePatterns.THOI_BO_KHOI_DI.matcher(key).matches()) return NaturalVietnameseMessages.HUY;
-        if(NaturalVietnamesePatterns.THE_VAY_CON_HO.matcher(key).matches()) return NaturalVietnameseMessages.CON_HOM_QUA;
-        if(NaturalVietnamesePatterns.THE_VAY_CON_HNAY.matcher(key).matches()) return NaturalVietnameseMessages.CON_HOM_NAY;
-        if(NaturalVietnamesePatterns.THE_VAY_CON_THANG.matcher(key).matches()) return NaturalVietnameseMessages.CON_THANG_TRUOC;
-        if(NaturalVietnamesePatterns.THE_VAY_CON_TUAN.matcher(key).matches()) return NaturalVietnameseMessages.CON_TUAN_TRUOC;
-        if(NaturalVietnamesePatterns.THE_VAY_CON_BAO.matcher(key).matches()) return NaturalVietnameseMessages.CON_BAO_NHIEU;
-        if(NaturalVietnamesePatterns.MINH_TUI_TOI_EM.matcher(key).matches()) return NaturalVietnameseMessages.TOI_NO_AI;
-        if(NaturalVietnamesePatterns.CON_NHUNG_AI_DANG.matcher(key).matches()) return NaturalVietnameseMessages.AI_NO_TOI;
-        if(NaturalVietnamesePatterns.XEM_KIEM_TRA_CAC.matcher(key).matches()) return NaturalVietnameseMessages.DANH_SACH_VI;
-        if(NaturalVietnamesePatterns.HOAN_TAC_BO_HUY.matcher(key).matches()) return q?raw:NaturalVietnameseMessages.HOAN_TAC_UNG_HO;
-        if(NaturalVietnamesePatterns.NHAC_HEN_GIO_DAT.matcher(key).matches()) {
-            if(NaturalVietnamesePatterns.NEG.matcher(s).find() && NaturalVietnamesePatterns.DUNG_KHONG_HOK_KHUM.matcher(key).matches()) return NaturalVietnameseMessages.KHONG_NHAC;
-            return NaturalVietnamesePatterns.PHUT_PH_SAU.matcher(NaturalVietnamesePatterns.NUA_TIENG_SAU.matcher(NaturalVietnamesePatterns.BUA_MOT_NGAY.matcher(NaturalVietnamesePatterns.NHAC_GIUM_DUM_GIUP.matcher(NaturalVietnamesePatterns.NHO_NHAC.matcher(NaturalVietnamesePatterns.NHO_NHAC_MINH_TUI.matcher(s).replaceFirst(NaturalVietnameseMessages.NHAC_TOI)).replaceFirst(NaturalVietnameseMessages.NHAC)).replaceFirst(NaturalVietnameseMessages.NHAC_TOI)).replaceAll(NaturalVietnameseMessages.NGAY_KIA)).replaceAll(NaturalVietnameseMessages.EXPAND_TEXT_30_PHUT_NUA)).replaceAll(NaturalVietnameseMessages.EXPAND_TEXT_1_PHUT_NUA)+(q?"?":"");
+        return Decision.next();
+    }
+
+    /** Câu nói tiếp thật ngắn: "còn hôm qua", "thôi bỏ đi". */
+    private static Decision<String> shortReplies(SpokenText said) {
+        String turn=DialogueVietnamese.expand(said.s,said.key,said.q);
+        if(turn!=null) return Decision.of(turn);
+        if(NaturalVietnamesePatterns.OKE_OKIE_OKI_OKELA.matcher(said.key).matches())
+            return Decision.of(said.q?said.raw:NaturalVietnameseMessages.DONG);
+        if(NaturalVietnamesePatterns.THOI_BO_KHOI_DI.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.HUY);
+        if(NaturalVietnamesePatterns.THE_VAY_CON_HO.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.CON_HOM_QUA);
+        if(NaturalVietnamesePatterns.THE_VAY_CON_HNAY.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.CON_HOM_NAY);
+        if(NaturalVietnamesePatterns.THE_VAY_CON_THANG.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.CON_THANG_TRUOC);
+        if(NaturalVietnamesePatterns.THE_VAY_CON_TUAN.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.CON_TUAN_TRUOC);
+        if(NaturalVietnamesePatterns.THE_VAY_CON_BAO.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.CON_BAO_NHIEU);
+        return Decision.next();
+    }
+
+    /** Hỏi nợ, hỏi ví, hoàn tác, xem lịch. */
+    private static Decision<String> askForLists(SpokenText said) {
+        if(NaturalVietnamesePatterns.MINH_TUI_TOI_EM.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TOI_NO_AI);
+        if(NaturalVietnamesePatterns.CON_NHUNG_AI_DANG.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.AI_NO_TOI);
+        if(NaturalVietnamesePatterns.XEM_KIEM_TRA_CAC.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.DANH_SACH_VI);
+        if(NaturalVietnamesePatterns.HOAN_TAC_BO_HUY.matcher(said.key).matches()) return Decision.of(said.q?said.raw:NaturalVietnameseMessages.HOAN_TAC_UNG_HO);
+        if(NaturalVietnamesePatterns.NHAC_HEN_GIO_DAT.matcher(said.key).matches()) {
+            if(NaturalVietnamesePatterns.NEG.matcher(said.s).find() && NaturalVietnamesePatterns.DUNG_KHONG_HOK_KHUM.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.KHONG_NHAC);
+            return Decision.of(NaturalVietnamesePatterns.PHUT_PH_SAU.matcher(NaturalVietnamesePatterns.NUA_TIENG_SAU.matcher(NaturalVietnamesePatterns.BUA_MOT_NGAY.matcher(NaturalVietnamesePatterns.NHAC_GIUM_DUM_GIUP.matcher(NaturalVietnamesePatterns.NHO_NHAC.matcher(NaturalVietnamesePatterns.NHO_NHAC_MINH_TUI.matcher(said.s).replaceFirst(NaturalVietnameseMessages.NHAC_TOI)).replaceFirst(NaturalVietnameseMessages.NHAC)).replaceFirst(NaturalVietnameseMessages.NHAC_TOI)).replaceAll(NaturalVietnameseMessages.NGAY_KIA)).replaceAll(NaturalVietnameseMessages.EXPAND_TEXT_30_PHUT_NUA)).replaceAll(NaturalVietnameseMessages.EXPAND_TEXT_1_PHUT_NUA)+(said.q?"?":""));
         }
-        if(NaturalVietnamesePatterns.BAO_NHIEU_NHIU_BN.matcher(key).matches() && !NaturalVietnamesePatterns.MONEY.matcher(s).find()) {
-            String when=NaturalVietnamesePatterns.HQUA_QUA_HOM_WA.matcher(key).matches()?NaturalVietnameseMessages.HOM_QUA:
-                    NaturalVietnamesePatterns.THANG_ROI_TRC_TRUOC.matcher(key).matches()?NaturalVietnameseMessages.THANG_TRUOC:
-                    key.contains("thang nay")?NaturalVietnameseMessages.THANG_NAY:key.contains("tuan nay")?NaturalVietnameseMessages.TUAN_NAY:
-                    NaturalVietnamesePatterns.HNAY_HOMNAY_NAY_BUA.matcher(key).matches()?NaturalVietnameseMessages.HOM_NAY:"";
-            if(!when.isEmpty() && !NaturalVietnamesePatterns.CHUYEN_VI_NGAN_SACH.matcher(key).matches() && !key.contains("/")) {
-                if(NaturalVietnamesePatterns.AN_UONG_TIEN_COM.matcher(key).matches()) return NaturalVietnameseMessages.TIEN_AN_BAO_NHIEU.formatted(when);
-                if(NaturalVietnamesePatterns.DI_LAI_LUU_TRU.matcher(key).matches()) return NaturalVietnamesePatterns.HQUA_HQA_QUA.matcher(NaturalVietnamesePatterns.HNAY_HOMNAY.matcher(s).replaceAll(NaturalVietnameseMessages.HOM_NAY)).replaceAll(NaturalVietnameseMessages.HOM_QUA)+"?";
-                if(NaturalVietnamesePatterns.TIEU_CHI_XAI_TON.matcher(key).matches()) return NaturalVietnameseMessages.TONG_CHI.formatted(when);
-                if(NaturalVietnamesePatterns.THU_KIEM_DUOC_NHAN.matcher(key).matches()) return NaturalVietnameseMessages.TONG_THU.formatted(when);
+        return Decision.next();
+    }
+
+    /** "hôm qua hết bao nhiêu". */
+    private static Decision<String> askTotals(SpokenText said) {
+        if(NaturalVietnamesePatterns.BAO_NHIEU_NHIU_BN.matcher(said.key).matches() && !NaturalVietnamesePatterns.MONEY.matcher(said.s).find()) {
+            String when=NaturalVietnamesePatterns.HQUA_QUA_HOM_WA.matcher(said.key).matches()?NaturalVietnameseMessages.HOM_QUA:
+                    NaturalVietnamesePatterns.THANG_ROI_TRC_TRUOC.matcher(said.key).matches()?NaturalVietnameseMessages.THANG_TRUOC:
+                    said.key.contains("thang nay")?NaturalVietnameseMessages.THANG_NAY:said.key.contains("tuan nay")?NaturalVietnameseMessages.TUAN_NAY:
+                    NaturalVietnamesePatterns.HNAY_HOMNAY_NAY_BUA.matcher(said.key).matches()?NaturalVietnameseMessages.HOM_NAY:"";
+            if(!when.isEmpty() && !NaturalVietnamesePatterns.CHUYEN_VI_NGAN_SACH.matcher(said.key).matches() && !said.key.contains("/")) {
+                if(NaturalVietnamesePatterns.AN_UONG_TIEN_COM.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TIEN_AN_BAO_NHIEU.formatted(when));
+                if(NaturalVietnamesePatterns.DI_LAI_LUU_TRU.matcher(said.key).matches()) return Decision.of(NaturalVietnamesePatterns.HQUA_HQA_QUA.matcher(NaturalVietnamesePatterns.HNAY_HOMNAY.matcher(said.s).replaceAll(NaturalVietnameseMessages.HOM_NAY)).replaceAll(NaturalVietnameseMessages.HOM_QUA)+"?");
+                if(NaturalVietnamesePatterns.TIEU_CHI_XAI_TON.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TONG_CHI.formatted(when));
+                if(NaturalVietnamesePatterns.THU_KIEM_DUOC_NHAN.matcher(said.key).matches()) return Decision.of(NaturalVietnameseMessages.TONG_THU.formatted(when));
             }
         }
-        if(!NaturalVietnamesePatterns.MONEY.matcher(s).find() || hypothetical(text) || q) return text;
-        s=NaturalVietnamesePatterns.DO_XAG_XG.matcher(s).replaceAll(NaturalVietnameseMessages.DO_XANG);
-        String value=NaturalVietnamesePatterns.TR_CU_NGHIN_NGAN.matcher(NaturalVietnamesePatterns.DO_XAG_XG_XA.matcher(NaturalVietnamesePatterns.GRAB_BIKE_GRABBIKE_XE.matcher(NaturalVietnamesePatterns.CAFE_CA_PHE_FE.matcher(NaturalVietnamesePatterns.COM_TRUA_NAY.matcher(NaturalVietnamesePatterns.LUONG_DA_VE_ROI.matcher(NaturalVietnamesePatterns.TOI_TUI_MINH_EM.matcher(NaturalVietnamesePatterns.TOI_TUI_MINH_EM_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI.matcher(NaturalVietnamesePatterns.HNAY_HOMNAY_BUA_NAY.matcher(NaturalVietnamesePatterns.HQUA_QUA_HOM_WA_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_3.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_4.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_5.matcher(NaturalVietnamesePatterns.TUI_MINH_MOI_TO.matcher(s).replaceFirst(NaturalVietnameseMessages.DA_TRA)).replaceFirst(NaturalVietnameseMessages.DA_TRA)).replaceFirst(NaturalVietnameseMessages.TOI_NO)).replaceFirst(NaturalVietnameseMessages.NHAM)).replaceFirst("$1 ")).replaceFirst(NaturalVietnameseMessages.HOM_QUA_2)).replaceFirst(NaturalVietnameseMessages.HOM_NAY_2)).replaceFirst("chi ")).replaceFirst(NaturalVietnameseMessages.UNG_HO)).replaceFirst(NaturalVietnameseMessages.UNG_HO)).replaceFirst(NaturalVietnameseMessages.LUONG_VE)).replaceFirst(NaturalVietnameseMessages.AN_TRUA)).replaceFirst(NaturalVietnameseMessages.CA_PHE)).replaceFirst("grab ")).replaceFirst(NaturalVietnameseMessages.DO_XANG_2)).replaceFirst("$1");
-        if(NaturalVietnamesePatterns.TUI_MINH_TOI_EM.matcher(value).matches() && NaturalVietnamesePatterns.ROI_RUI_XONG_DO.matcher(s).matches())
+        return Decision.next();
+    }
+
+    /** Từ lóng về tiền: "đổ xăg 50k". */
+    private static Decision<String> moneyWords(SpokenText said) {
+        if(!NaturalVietnamesePatterns.MONEY.matcher(said.s).find() || hypothetical(said.text) || said.q) return Decision.of(said.text);
+        said.s=NaturalVietnamesePatterns.DO_XAG_XG.matcher(said.s).replaceAll(NaturalVietnameseMessages.DO_XANG);
+        String value=NaturalVietnamesePatterns.TR_CU_NGHIN_NGAN.matcher(NaturalVietnamesePatterns.DO_XAG_XG_XA.matcher(NaturalVietnamesePatterns.GRAB_BIKE_GRABBIKE_XE.matcher(NaturalVietnamesePatterns.CAFE_CA_PHE_FE.matcher(NaturalVietnamesePatterns.COM_TRUA_NAY.matcher(NaturalVietnamesePatterns.LUONG_DA_VE_ROI.matcher(NaturalVietnamesePatterns.TOI_TUI_MINH_EM.matcher(NaturalVietnamesePatterns.TOI_TUI_MINH_EM_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI.matcher(NaturalVietnamesePatterns.HNAY_HOMNAY_BUA_NAY.matcher(NaturalVietnamesePatterns.HQUA_QUA_HOM_WA_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_2.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_3.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_4.matcher(NaturalVietnamesePatterns.TUI_MINH_TO_TOI_5.matcher(NaturalVietnamesePatterns.TUI_MINH_MOI_TO.matcher(said.s).replaceFirst(NaturalVietnameseMessages.DA_TRA)).replaceFirst(NaturalVietnameseMessages.DA_TRA)).replaceFirst(NaturalVietnameseMessages.TOI_NO)).replaceFirst(NaturalVietnameseMessages.NHAM)).replaceFirst("$1 ")).replaceFirst(NaturalVietnameseMessages.HOM_QUA_2)).replaceFirst(NaturalVietnameseMessages.HOM_NAY_2)).replaceFirst("chi ")).replaceFirst(NaturalVietnameseMessages.UNG_HO)).replaceFirst(NaturalVietnameseMessages.UNG_HO)).replaceFirst(NaturalVietnameseMessages.LUONG_VE)).replaceFirst(NaturalVietnameseMessages.AN_TRUA)).replaceFirst(NaturalVietnameseMessages.CA_PHE)).replaceFirst("grab ")).replaceFirst(NaturalVietnameseMessages.DO_XANG_2)).replaceFirst("$1");
+        if(NaturalVietnamesePatterns.TUI_MINH_TOI_EM.matcher(value).matches() && NaturalVietnamesePatterns.ROI_RUI_XONG_DO.matcher(said.s).matches())
             value=NaturalVietnamesePatterns.TUI_MINH_TOI_EM_2.matcher(value).replaceFirst(NaturalVietnameseMessages.DA_TRA);
-        return value;
+        return Decision.of(value);
     }
 }
