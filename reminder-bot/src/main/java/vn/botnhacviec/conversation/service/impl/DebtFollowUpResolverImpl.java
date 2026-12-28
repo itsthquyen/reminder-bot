@@ -16,7 +16,6 @@ import vn.botnhacviec.conversation.service.DebtFollowUpResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.expense.dto.DebtBalance;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.focus.dto.RecentItem;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -35,13 +34,11 @@ public class DebtFollowUpResolverImpl implements DebtFollowUpResolver {
     /** Sửa sổ nợ luôn có bước xác nhận, nên lời còn ngờ ngợ cũng nhận. */
     private static final FollowUpText.Words GUESSING = FollowUpText.Words.of(FollowUpTextPatterns.BASE, FollowUpTextPatterns.CHANGE, FollowUpTextMessages.KHOAN_TIEN_SO_HET_TONG, DebtFollowUpResolverMessages.GUESSING);
 
-    private final ExpenseConversationService spending;
     private final FinanceFocusService financeFocusService;
     private final ChoicePromptService choices;
 
-    public DebtFollowUpResolverImpl(ExpenseConversationService spending, FinanceFocusService financeFocusService, ChoicePromptService choices) {
+    public DebtFollowUpResolverImpl(FinanceFocusService financeFocusService, ChoicePromptService choices) {
         this.choices = choices;
-        this.spending = spending;
         this.financeFocusService = financeFocusService;
     }
 

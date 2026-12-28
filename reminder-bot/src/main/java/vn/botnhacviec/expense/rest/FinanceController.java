@@ -4,12 +4,11 @@ import javax.sql.DataSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import vn.botnhacviec.expense.service.EntryWriteService;
 import vn.botnhacviec.budget.service.BudgetService;
-import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.constants.MoneyLimits;
 import vn.botnhacviec.common.exception.ApiException;
-import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.common.utils.WebRequests;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.expense.constants.ExpenseLimits;
@@ -19,13 +18,10 @@ import vn.botnhacviec.expense.dto.EntryInputDto;
 import vn.botnhacviec.expense.dto.MonthDto;
 import vn.botnhacviec.expense.dto.ReportDto;
 import vn.botnhacviec.expense.repository.FinanceApiRepository;
-import vn.botnhacviec.expense.service.ExpenseEntryEditService;
 import vn.botnhacviec.expense.utils.XlsxWriter;
 import vn.botnhacviec.guard.service.AccountGuardService;
-import vn.botnhacviec.language.constants.SpendingTextWords;
 import vn.botnhacviec.ledger.repository.EntryPartRepository;
 import vn.botnhacviec.ledger.service.FinancePolicyService;
-import vn.botnhacviec.user.service.UserService;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.io.IOException;
@@ -43,33 +39,23 @@ import java.util.TreeMap;
 @RequestMapping("/api/app/finance")
 public class FinanceController {
     private final FinanceApiRepository repository;
-    private final CryptoService crypto;
     private final AccountGuardService guard;
-    private final TimeProvider time;
-    private final UserService users;
-    private final ExpenseEntryEditService actions;
     private final EntryPartRepository entryParts;
     private final FinancePolicyService policy;
     private final BudgetService budgets;
     private final WalletService wallets;
     private final DebtLedgerService ledger;
+    private final EntryWriteService entries;
 
-    public FinanceController(DataSource source, FinanceApiRepository repository, CryptoService crypto, AccountGuardService guard, TimeProvider time, UserService users, ExpenseEntryEditService actions, EntryPartRepository entryParts, DebtLedgerService ledger,FinancePolicyService policy,BudgetService budgets,WalletService wallets) {
+    public FinanceController(DataSource source, FinanceApiRepository repository, AccountGuardService guard, EntryPartRepository entryParts, DebtLedgerService ledger,FinancePolicyService policy,BudgetService budgets,WalletService wallets, EntryWriteService entries) {
+        this.entries = entries;
         this.wallets=wallets;
         this.budgets=budgets;
         this.policy=policy;
-        this.actions=actions;
         this.entryParts = entryParts;
         this.ledger=ledger;
         this.repository = repository;
-        this.crypto = crypto;
         this.guard = guard;
-        this.time = time;
-        this.users = users;
-    }
-
-    private LocalDate today(long uid) {
-        return time.nowIn(users.find(uid).orElseThrow(() -> ApiException.notFound(FinanceApiMessages.KHONG_CO_TAI_KHOAN)).zone()).toLocalDate();
     }
 
     @GetMapping
@@ -77,7 +63,7 @@ public class FinanceController {
     public ReportDto report(@RequestAttribute(WebRequests.USER_ID) Long uid,
                          @RequestParam(required=false) LocalDate from, @RequestParam(required=false) LocalDate to,
                          @RequestParam(required=false) Long trip) {
-        LocalDate today = today(uid);
+        LocalDate today = entries.today(uid);
         if (from == null) from = today.withDayOfMonth(1);
         if (to == null) to = today;
         if (from.isAfter(to) || from.getYear()<1 || to.getYear()>9999)
@@ -150,50 +136,18 @@ public class FinanceController {
     @Transactional(readOnly=true)
     public List<MonthDto> trend(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestParam(defaultValue="6") int months) {
         if (months<1 || months>ExpenseLimits.MAX_REPORT_MONTHS) throw ApiException.badRequest(FinanceApiMessages.CHON_TU_1_DEN_12);
-        var first = today(uid).withDayOfMonth(1).minusMonths(months-1L);
+        var first = entries.today(uid).withDayOfMonth(1).minusMonths(months-1L);
         var sums = new TreeMap<String,long[]>();
         for (int i=0;i<months;i++) sums.put(first.plusMonths(i).toString().substring(0,7),new long[2]);
         repository.findSpendingEntryByUserIdAndSpentOn(sums, uid, Date.valueOf(first));
         return sums.entrySet().stream().map(e -> new MonthDto(e.getKey(),e.getValue()[0],e.getValue()[1])).toList();
     }
 
-    private void save(long uid, Long id, EntryInputDto body) {
-        if (body.amount()==null || body.amount().stripTrailingZeros().scale()>0 || body.amount().signum()<=0
-                || body.amount().compareTo(BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0)
-            throw ApiException.badRequest(FinanceApiMessages.NHAP_SO_DONG_NGUYEN_DUONG);
-        if (body.label()==null || body.label().isBlank() || body.label().length()>SpendingTextWords.MAX_LABEL || body.income()==null
-                || body.day()==null || body.day().getYear()<1 || body.day().isAfter(today(uid)))
-            throw ApiException.badRequest(FinanceApiMessages.KIEM_TRA_MO_TA_LOAI);
-        policy.check(uid);
-        guard.lockRow(uid);
-        if(id!=null) checkMutable(uid,id,body.revision());
-        if (body.tripId()!=null && repository.countSpendingTripByIdAndUserId(body.tripId(), uid)!=1)
-            throw ApiException.notFound(FinanceApiMessages.KHONG_CO_CHUYEN_NAY);
-        String label=crypto.encryptText(body.label().strip());
-        var day=Date.valueOf(body.day());
-        Long wallet=body.walletId();
-        if(wallet==null) wallet=id==null?wallets.primary(uid):repository.findWalletIdOfSpendingEntryByUserIdAndId(uid, id);
-        if(wallet!=null && wallet==0) wallet=null;
-        if(wallet!=null) {
-            try { wallets.require(uid,wallet); } catch(IllegalArgumentException ex) {throw ApiException.notFound(FinanceApiMessages.KHONG_CO_VI_NAY);}
-        }
-        if(id==null) repository.insertSpendingEntry(uid, body.tripId(), day, body.amount().longValueExact(), label, body.income(), body.income()?null:budgets.category(uid,body.label()), wallet);
-        else if(repository.updateSpendingEntryRevisionTripIdByIdAndUserId(body.tripId(), day, body.amount().longValueExact(), label, body.income(), body.income(), wallet, id, uid)!=1)
-            throw ApiException.notFound(FinanceApiMessages.KHONG_CO_GIAO_DICH_NAY);
-    }
-
-    private void checkMutable(long uid,long id,Long revision) {
-        if(actions.linked(uid,id)) throw new ApiException(HttpCodes.CONFLICT,FinanceApiMessages.KHONG_THE_SUA_TRUC_TIEP);
-        var versions=repository.findRevisionOfSpendingEntryByUserIdAndId(uid, id);
-        if(versions.isEmpty()) throw ApiException.notFound(FinanceApiMessages.KHONG_CO_GIAO_DICH_NAY);
-        if(revision!=null && !revision.equals(versions.getFirst())) throw new ApiException(HttpCodes.CONFLICT,FinanceApiMessages.DU_LIEU_DA_DOI_HAY);
-    }
-
     @PutMapping("/budget") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
     public void setLimit(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestBody BudgetInputDto body) {
         policy.check(uid);
         guard.lockRow(uid);
-        var date=today(uid);
+        var date=entries.today(uid);
         if(!date.withDayOfMonth(1).equals(body.month()) || body.category()==null || body.expectedId()==null ||
                 body.amount()==null || body.amount().signum()<0 || body.amount().stripTrailingZeros().scale()>0 ||
                 body.amount().compareTo(BigDecimal.valueOf(MoneyLimits.MAX_AMOUNT))>0)
@@ -202,18 +156,18 @@ public class FinanceController {
     }
 
     @PostMapping @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void add(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestBody EntryInputDto body) { save(uid,null,body); }
+    public void add(@RequestAttribute(WebRequests.USER_ID) Long uid,@RequestBody EntryInputDto body) { entries.save(uid,null,body); }
 
     @PutMapping("/{id}") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
     public void edit(@RequestAttribute(WebRequests.USER_ID) Long uid,@PathVariable long id,@RequestBody EntryInputDto body) {
-        save(uid,id,body);
+        entries.save(uid,id,body);
     }
 
     @DeleteMapping("/{id}") @Transactional @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@RequestAttribute(WebRequests.USER_ID) Long uid,@PathVariable long id, @RequestParam(required=false) Long revision) {
         policy.check(uid);
         guard.lockRow(uid);
-        checkMutable(uid,id,revision);
+        entries.checkMutable(uid,id,revision);
         if(repository.deleteSpendingEntryByIdAndUserId(id, uid)!=1)
             throw ApiException.notFound(FinanceApiMessages.KHONG_CO_GIAO_DICH_NAY);
     }

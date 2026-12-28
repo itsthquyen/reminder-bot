@@ -16,7 +16,6 @@ import vn.botnhacviec.conversation.dto.WaitingReminder;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.expense.dto.EntryView;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.focus.constants.FocusSlot;
 import vn.botnhacviec.focus.dto.RecentItem;
@@ -33,13 +32,11 @@ public class ConversationMemoryServiceImpl implements ConversationMemoryService 
 
     private final TimeProvider time;
     private final ConversationFocusService focus;
-    private final ExpenseConversationService spending;
     private final ExpenseEntryService expenseEntryService;
 
-    public ConversationMemoryServiceImpl(TimeProvider time, ConversationFocusService focus, ExpenseConversationService spending, ExpenseEntryService expenseEntryService) {
+    public ConversationMemoryServiceImpl(TimeProvider time, ConversationFocusService focus, ExpenseEntryService expenseEntryService) {
         this.time = time;
         this.focus = focus;
-        this.spending = spending;
         this.expenseEntryService = expenseEntryService;
     }
 

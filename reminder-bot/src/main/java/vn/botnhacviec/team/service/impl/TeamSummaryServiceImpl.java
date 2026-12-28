@@ -4,13 +4,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
-import vn.botnhacviec.channel.ChannelAdapter;
-import vn.botnhacviec.channel.ChannelRegistry;
+import vn.botnhacviec.team.service.MemberMessageService;
 import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.channel.domain.ChannelAccount;
 import vn.botnhacviec.common.TimeProvider;
-import vn.botnhacviec.guard.service.AccountGuardService;
-import vn.botnhacviec.messaging.service.MessageSendingService;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.domain.WorkspaceChat;
 import vn.botnhacviec.team.dto.TeamProgress;
@@ -21,7 +17,6 @@ import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.service.TeamSummaryService;
 import vn.botnhacviec.team.utils.TeamReplyBuilder;
 import vn.botnhacviec.user.domain.Workspace;
-import vn.botnhacviec.user.repository.ChannelAccountRepository;
 import vn.botnhacviec.user.repository.WorkspaceRepository;
 
 import java.time.DayOfWeek;
@@ -31,7 +26,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class TeamSummaryServiceImpl implements TeamSummaryService {
@@ -42,26 +36,19 @@ public class TeamSummaryServiceImpl implements TeamSummaryService {
     private final TaskRepository tasks;
     private final WorkspaceChatRepository chats;
     private final WorkspaceRepository workspaces;
-    private final ChannelAccountRepository accounts;
-    private final ChannelRegistry channels;
-    private final MessageSendingService sender;
     private final TeamService team;
     private final TeamNotificationService notifier;
     private final TimeProvider time;
     private final TransactionTemplate tx;
-    private final AccountGuardService guard;
+    private final MemberMessageService memberMessages;
 
     public TeamSummaryServiceImpl(TaskRepository tasks, WorkspaceChatRepository chats, WorkspaceRepository workspaces,
-                    ChannelAccountRepository accounts, ChannelRegistry channels, MessageSendingService sender,
                     TeamService team, TeamNotificationService notifier, TimeProvider time, TransactionTemplate tx,
-                    AccountGuardService guard) {
-        this.guard = guard;
+                    MemberMessageService memberMessages) {
+        this.memberMessages = memberMessages;
         this.tasks = tasks;
         this.chats = chats;
         this.workspaces = workspaces;
-        this.accounts = accounts;
-        this.channels = channels;
-        this.sender = sender;
         this.team = team;
         this.notifier = notifier;
         this.time = time;
@@ -96,7 +83,7 @@ public class TeamSummaryServiceImpl implements TeamSummaryService {
             OutgoingMessage m = TeamReplyBuilder.overdue(t, team.nameOf(t.getAssigneeId()), ws.zone(), today);
             notifier.sendToGroup(ws.getId(), m);
             if (t.getAssigneeId() != null) {
-                dm(t.getAssigneeId(), m, now);
+                memberMessages.dm(t.getAssigneeId(), m, now);
             }
         }
         return overdue.size();
@@ -131,18 +118,4 @@ public class TeamSummaryServiceImpl implements TeamSummaryService {
         return sent;
     }
 
-    private void dm(Long userId, OutgoingMessage m, Instant now) {
-        for (ChannelAccount acc : accounts.findByUserIdOrderByPrimaryDescIdAsc(userId)) {
-            if (guard.chatLocked(acc.getId())) continue;
-            Optional<ChannelAdapter> a = channels.get(acc.getChannel());
-            if (a.isPresent() && a.get().canSendNow(acc, now)) {
-                try {
-                    sender.send(a.get(), acc.getExternalChatId(), acc.getId(), m);
-                    return;
-                } catch (RuntimeException e) {
-                    log.warn("Nhắn riêng báo trễ hạn lỗi: {}", e.getMessage());
-                }
-            }
-        }
-    }
 }

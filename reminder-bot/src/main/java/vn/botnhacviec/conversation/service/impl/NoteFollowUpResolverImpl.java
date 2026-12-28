@@ -8,7 +8,6 @@ import vn.botnhacviec.conversation.constants.NoteFollowUpResolverMessages;
 import vn.botnhacviec.conversation.constants.NoteFollowUpResolverPatterns;
 import vn.botnhacviec.conversation.constants.RecentKind;
 import vn.botnhacviec.conversation.dto.PhraseStep;
-import vn.botnhacviec.conversation.service.ItemEditService;
 import vn.botnhacviec.conversation.service.NoteFollowUpResolver;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.FollowUpText;
@@ -21,11 +20,9 @@ import vn.botnhacviec.user.domain.AppUser;
 @Service
 public class NoteFollowUpResolverImpl implements NoteFollowUpResolver {
 
-    private final ItemEditService edits;
     private final ShownItemMemoryService shownItemMemoryService;
 
-    public NoteFollowUpResolverImpl(ItemEditService edits, ShownItemMemoryService shownItemMemoryService) {
-        this.edits = edits;
+    public NoteFollowUpResolverImpl(ShownItemMemoryService shownItemMemoryService) {
         this.shownItemMemoryService = shownItemMemoryService;
     }
 

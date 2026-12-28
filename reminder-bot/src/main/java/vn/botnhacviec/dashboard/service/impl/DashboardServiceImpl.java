@@ -1,22 +1,20 @@
 package vn.botnhacviec.dashboard.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.dashboard.service.DashboardSettingService;
+import vn.botnhacviec.dashboard.service.WebAskService;
+import vn.botnhacviec.dashboard.service.WebUserService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.ChannelRegistry;
-import vn.botnhacviec.channel.OutgoingMessage;
-import vn.botnhacviec.channel.telegram.TelegramProperties;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.DateFormats;
-import vn.botnhacviec.common.constants.HttpCodes;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.utils.VnFormat;
-import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.dashboard.constants.DashboardCodes;
 import vn.botnhacviec.dashboard.constants.DashboardLimits;
 import vn.botnhacviec.dashboard.constants.DashboardMessages;
 import vn.botnhacviec.dashboard.dto.AskResultDto;
 import vn.botnhacviec.dashboard.dto.CalendarEventDto;
-import vn.botnhacviec.dashboard.dto.ChannelAccountDto;
 import vn.botnhacviec.dashboard.dto.MeDto;
 import vn.botnhacviec.dashboard.dto.NoteDto;
 import vn.botnhacviec.dashboard.dto.OverviewDto;
@@ -26,14 +24,10 @@ import vn.botnhacviec.dashboard.dto.SettingsDto;
 import vn.botnhacviec.dashboard.dto.TaskDto;
 import vn.botnhacviec.dashboard.service.DashboardService;
 import vn.botnhacviec.dashboard.service.TeamDashboardService;
-import vn.botnhacviec.expense.service.ExpenseReportService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.language.time.VietnameseTimeParser;
-import vn.botnhacviec.language.utils.NoteLanguage;
-import vn.botnhacviec.note.config.AiProperties;
 import vn.botnhacviec.note.dto.NoteView;
-import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.note.service.NoteService;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
@@ -47,7 +41,6 @@ import vn.botnhacviec.user.service.UserService;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -64,45 +57,39 @@ public class DashboardServiceImpl implements DashboardService {
     private final UserService users;
     private final ReminderService reminders;
     private final NoteService notes;
-    private final AssistantService assistant;
-    private final ExpenseReportService expenseReportService;
     private final ChannelRegistry channels;
     private final VietnameseTimeParser parser;
     private final TimeProvider time;
-    private final TelegramProperties telegram;
-    private final AiProperties aiSettings;
+    private final WebUserService webUsers;
+    private final WebAskService webAsk;
+    private final DashboardSettingService settingPages;
 
-    public DashboardServiceImpl(UserService users, ReminderService reminders, NoteService notes, AssistantService assistant,
-            ChannelRegistry channels, VietnameseTimeParser parser, TimeProvider time, TelegramProperties telegram, AiProperties aiSettings,
-            ExpenseReportService expenseReportService, TeamDashboardService teams) {
+    public DashboardServiceImpl(UserService users, ReminderService reminders, NoteService notes, ChannelRegistry channels, VietnameseTimeParser parser, TimeProvider time, TeamDashboardService teams, WebUserService webUsers, WebAskService webAsk, DashboardSettingService settingPages) {
+        this.settingPages = settingPages;
+        this.webAsk = webAsk;
+        this.webUsers = webUsers;
         this.teams = teams;
-        this.expenseReportService = expenseReportService;
         this.users = users;
         this.reminders = reminders;
         this.notes = notes;
-        this.assistant = assistant;
         this.channels = channels;
         this.parser = parser;
         this.time = time;
-        this.telegram = telegram;
-        this.aiSettings = aiSettings;
     }
 
     @Override
     public AppUser user(long uid) {
-        return users.find(uid).orElseThrow(() -> new ApiException(HttpCodes.UNAUTHORIZED, DashboardMessages.TAI_KHOAN_KHONG_CON_TON));
+        return webUsers.user(uid);
     }
 
     @Override
     public MeDto me(long uid) {
-        AppUser u = user(uid);
-        return new MeDto(u.getId(), u.getDisplayName() == null ? DashboardMessages.BAN : u.getDisplayName(), u.getTimezone(),
-                assistant.aiEnabled(), telegram.username());
+        return settingPages.me(uid);
     }
 
     @Override
     public OverviewDto overview(long uid) {
-        AppUser u = user(uid);
+        AppUser u = webUsers.user(uid);
         ZoneId zone = u.zone();
         LocalDate today = time.nowIn(zone).toLocalDate();
         List<Reminder> up = reminders.upcoming(uid);
@@ -117,7 +104,7 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public List<ReminderDto> reminders(long uid) {
-        AppUser u = user(uid);
+        AppUser u = webUsers.user(uid);
         LocalDate today = time.nowIn(u.zone()).toLocalDate();
         return reminders.upcoming(uid).stream().map(r -> view(r, u.zone(), today)).toList();
     }
@@ -135,7 +122,7 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public ReminderDto editReminder(long uid, long id, String text) {
-        AppUser u = user(uid);
+        AppUser u = webUsers.user(uid);
         ParseResult p = parse(u, text);
         return reminders.editById(u, id, p).map(r -> view(r, u.zone(), today(u)))
                 .orElseThrow(() -> ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_NHAC_NAY));
@@ -143,7 +130,7 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public void act(long uid, long id, Action action) {
-        if (reminders.act(user(uid), id, action) instanceof ActionOutcome.NotFound) {
+        if (reminders.act(webUsers.user(uid), id, action) instanceof ActionOutcome.NotFound) {
             throw ApiException.notFound(DashboardMessages.KHONG_TIM_THAY_NHAC_NAY);
         }
     }
@@ -153,7 +140,7 @@ public class DashboardServiceImpl implements DashboardService {
         if (to.isBefore(from) || Duration.between(from.atStartOfDay(), to.atStartOfDay()).toDays() > DashboardLimits.MAX_CALENDAR_DAYS) {
             throw ApiException.badRequest(DashboardMessages.KHOANG_NGAY_KHONG_HOP_LE);
         }
-        AppUser u = user(uid);
+        AppUser u = webUsers.user(uid);
         ZoneId zone = u.zone();
         LocalDateTime start = from.atStartOfDay();
         LocalDateTime end = to.plusDays(1).atStartOfDay();
@@ -189,7 +176,7 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public List<NoteDto> notes(long uid, String q) {
-        AppUser u = user(uid);
+        AppUser u = webUsers.user(uid);
         List<NoteView> list = q == null || q.isBlank() ? notes.all(uid) : notes.lookup(uid,u.zone(),q,DashboardLimits.SEARCH_RESULTS);
         return list.stream().map(n -> note(n, u.zone())).toList();
     }
@@ -199,7 +186,7 @@ public class DashboardServiceImpl implements DashboardService {
         if (text == null || text.isBlank()) {
             throw ApiException.badRequest(DashboardMessages.NOI_DUNG_GHI_CHU_DANG);
         }
-        return note(notes.saveText(uid, text.strip()), user(uid).zone());
+        return note(notes.saveText(uid, text.strip()), webUsers.user(uid).zone());
     }
 
     @Override
@@ -223,56 +210,17 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Override
     public AskResultDto ask(long uid, String question,String session) {
-        if (question == null || question.isBlank()) {
-            throw ApiException.badRequest(DashboardMessages.BAN_MUON_HOI_GI);
-        }
-        List<String> texts = new ArrayList<>();
-        List<Long> photos = new ArrayList<>();
-        if(!NoteLanguage.recall(question) && !NoteLanguage.fieldQuestion(question)) {
-            var finance=expenseReportService.webAsk(user(uid),session,question.strip());
-            if(finance.isPresent()) return new AskResultDto(List.of(finance.get()),List.of());
-        }
-        boolean answered = assistant.answer(user(uid), question.strip(), new AssistantService.Out() {
-            @Override
-            public String scope() { return "web-"+session; }
-            @Override
-            public void send(OutgoingMessage m) {
-                texts.add(m.text());
-            }
-
-            @Override
-            public void sendPhoto(NoteView note, String caption) {
-                photos.add(note.id());
-            }
-        });
-        if (!answered) {
-            texts.add(assistant.aiEnabled() ? DashboardMessages.MINH_KHONG_TRA_LOI_DUOC
-                    : DashboardMessages.MINH_KHONG_THAY_GHI_CHU);
-        }
-        return new AskResultDto(texts, photos);
+        return webAsk.ask(uid, question, session);
     }
 
     @Override
     public SettingsDto settings(long uid) {
-        AppUser u = user(uid);
-        UserContext ctx = users.contextOf(uid);
-        List<ChannelAccountDto> accs = users.accountsOf(uid).stream()
-                .map(a -> new ChannelAccountDto(a.getChannel().name(), a.getUsername(), a.isDmOpen(), a.isPrimary())).toList();
-        return new SettingsDto(u.getDisplayName(), u.getTimezone(), t(u.getDigestTime()), t(u.getQuietFrom()),
-                t(u.getQuietTo()), ctx.personal().effectivePlan(time.now()).name(), assistant.aiEnabled(),
-                assistant.aiEnabled() ? aiSettings.model() : null, accs);
+        return settingPages.settings(uid);
     }
 
     @Override
     public SettingsDto updateSettings(long uid, String digest, String quietFrom, String quietTo) {
-        users.updateDigest(uid, time(digest));
-        LocalTime qf = time(quietFrom);
-        LocalTime qt = time(quietTo);
-        if ((qf == null) != (qt == null) || qf != null && qf.equals(qt)) {
-            throw ApiException.badRequest(DashboardMessages.GIO_YEN_LANG_CAN_DU);
-        }
-        users.updateQuiet(uid, qf, qt);
-        return settings(uid);
+        return settingPages.updateSettings(uid, digest, quietFrom, quietTo);
     }
 
     private ParseResult parse(AppUser u, String text) {
@@ -307,16 +255,4 @@ public class DashboardServiceImpl implements DashboardService {
                 LocalDateTime.ofInstant(n.createdAt(), zone).format(DMY), n.isPhoto());
     }
 
-    private static String t(LocalTime t) {
-        return t == null ? null : VnFormat.time(t);
-    }
-
-    private static LocalTime time(String s) {
-        if (s == null || s.isBlank()) {
-            return null;
-        }
-        // Dùng lại bộ đọc giờ "7h", "07:30" của phần chat
-        return ChatInputParser.parseClock(s)
-                .orElseThrow(() -> ApiException.badRequest(DashboardMessages.GIO_KHONG_HOP_LE.formatted(s)));
-    }
 }

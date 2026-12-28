@@ -18,7 +18,6 @@ import vn.botnhacviec.conversation.service.ReminderFollowUpResolver;
 import vn.botnhacviec.conversation.service.TopicFollowUpResolver;
 import vn.botnhacviec.conversation.utils.FollowUpText;
 import vn.botnhacviec.conversation.utils.MoneyMention;
-import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.FinanceFocusService;
 import vn.botnhacviec.focus.dto.RecentItem;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -40,7 +39,6 @@ import java.time.LocalDateTime;
 public class FollowUpServiceImpl implements FollowUpService {
 
     private final ConversationMemoryService conversationMemoryService;
-    private final ExpenseConversationService spending;
     private final FinanceFocusService financeFocusService;
     private final PersonalItemConversationService organizer;
     private final ReminderDraftService plans;
@@ -51,14 +49,13 @@ public class FollowUpServiceImpl implements FollowUpService {
     private final ReminderFollowUpResolver reminderFollowUpResolver;
     private final TopicFollowUpResolver topicFollowUpResolver;
 
-    public FollowUpServiceImpl(ConversationMemoryService conversationMemoryService, ExpenseConversationService spending, FinanceFocusService financeFocusService, PersonalItemConversationService organizer, ReminderDraftService plans, DebtFollowUpResolver debtFollowUpResolver, MoneyFollowUpResolver moneyFollowUpResolver, NoteFollowUpResolver noteFollowUpResolver, ReminderFollowUpResolver reminderFollowUpResolver, TopicFollowUpResolver topicFollowUpResolver) {
+    public FollowUpServiceImpl(ConversationMemoryService conversationMemoryService, FinanceFocusService financeFocusService, PersonalItemConversationService organizer, ReminderDraftService plans, DebtFollowUpResolver debtFollowUpResolver, MoneyFollowUpResolver moneyFollowUpResolver, NoteFollowUpResolver noteFollowUpResolver, ReminderFollowUpResolver reminderFollowUpResolver, TopicFollowUpResolver topicFollowUpResolver) {
         this.debtFollowUpResolver = debtFollowUpResolver;
         this.moneyFollowUpResolver = moneyFollowUpResolver;
         this.noteFollowUpResolver = noteFollowUpResolver;
         this.reminderFollowUpResolver = reminderFollowUpResolver;
         this.topicFollowUpResolver = topicFollowUpResolver;
         this.conversationMemoryService = conversationMemoryService;
-        this.spending = spending;
         this.financeFocusService = financeFocusService;
         this.organizer = organizer;
         this.plans = plans;

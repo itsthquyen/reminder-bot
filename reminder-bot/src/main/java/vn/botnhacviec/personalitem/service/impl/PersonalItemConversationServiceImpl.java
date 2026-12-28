@@ -7,7 +7,6 @@ import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.guard.service.AccountGuardService;
-import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.personalitem.constants.PersonalItemCodes;
@@ -46,14 +45,12 @@ public class PersonalItemConversationServiceImpl implements PersonalItemConversa
     private final TransactionTemplate tx;
     private final CryptoService crypto;
     private final AccountGuardService guard;
-    private final VietnameseTimeParser parser;
     public PersonalItemConversationServiceImpl(PersonalItemService book, PersonalItemConversationRepository repository, TransactionTemplate tx, CryptoService crypto,
-            AccountGuardService guard, VietnameseTimeParser parser, PersonalItemTalkService talk, PersonalItemQuestionDialogue questions, PersonalItemRecordDialogue records) {
+            AccountGuardService guard, PersonalItemTalkService talk, PersonalItemQuestionDialogue questions, PersonalItemRecordDialogue records) {
         this.questions = questions;
         this.records = records;
         this.talk = talk;
-        this.book=book;this.repository = repository;this.tx=tx;this.crypto=crypto;this.guard=guard;this.parser=parser;
-    }
+        this.book=book;this.repository = repository;this.tx=tx;this.crypto=crypto;this.guard=guard;    }
 
     @Override
     @Scheduled(fixedDelay=300000)

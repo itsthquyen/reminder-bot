@@ -1,27 +1,22 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.channel.ChannelRegistry;
+import vn.botnhacviec.conversation.service.DailyQuestionService;
+import vn.botnhacviec.conversation.service.TalkControlService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.dto.ReadingTurn;
-import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.FirstStepService;
-import vn.botnhacviec.conversation.service.PhotoRecallService;
 import vn.botnhacviec.conversation.service.PhraseTeachingService;
 import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
-import vn.botnhacviec.conversation.service.SharedPhraseService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
-import vn.botnhacviec.conversation.service.TalkResetService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
-import vn.botnhacviec.daily.service.DailyInfoService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.utils.ChatLanguage;
-import vn.botnhacviec.messaging.service.MessageSendingService;
 import vn.botnhacviec.note.service.AssistantService;
 import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 
@@ -30,39 +25,28 @@ import java.util.Optional;
 @Service
 public class FirstStepServiceImpl implements FirstStepService {
 
-    private final ChannelRegistry channels;
     private final AssistantService assistant;
     private final ShownItemMemoryService shownItemMemoryService;
     private final ReminderDraftService plans;
     private final PhraseTeachingService coach;
     private final PersonalItemConversationService organizer;
     private final ExpenseConversationService spending;
-    private final DailyInfoService dailyInfo;
-    private final TalkResetService talkReset;
-    private final PhotoRecallService photoRecall;
-    private final SharedPhraseService shared;
-    private final ConversationMemoryService conversationMemoryService;
-    private final MessageSendingService sender;
     private final TimeProvider time;
     private final ReminderCommandService reminderCommandService;
+    private final TalkControlService talkControl;
+    private final DailyQuestionService dailyQuestions;
 
-    public FirstStepServiceImpl(ChannelRegistry channels, AssistantService assistant, ShownItemMemoryService shownItemMemoryService, ReminderDraftService plans,
-            PhraseTeachingService coach, PersonalItemConversationService organizer, ExpenseConversationService spending, DailyInfoService dailyInfo,
-            TalkResetService talkReset, PhotoRecallService photoRecall, SharedPhraseService shared, ConversationMemoryService conversationMemoryService,
-            MessageSendingService sender, TimeProvider time, ReminderCommandService reminderCommandService) {
-        this.channels = channels;
+    public FirstStepServiceImpl(AssistantService assistant, ShownItemMemoryService shownItemMemoryService, ReminderDraftService plans,
+            PhraseTeachingService coach, PersonalItemConversationService organizer, ExpenseConversationService spending, TimeProvider time,
+            ReminderCommandService reminderCommandService, TalkControlService talkControl, DailyQuestionService dailyQuestions) {
+        this.dailyQuestions = dailyQuestions;
+        this.talkControl = talkControl;
         this.assistant = assistant;
         this.shownItemMemoryService = shownItemMemoryService;
         this.plans = plans;
         this.coach = coach;
         this.organizer = organizer;
         this.spending = spending;
-        this.dailyInfo = dailyInfo;
-        this.talkReset = talkReset;
-        this.photoRecall = photoRecall;
-        this.shared = shared;
-        this.conversationMemoryService = conversationMemoryService;
-        this.sender = sender;
         this.time = time;
         this.reminderCommandService = reminderCommandService;
     }
@@ -72,7 +56,7 @@ public class FirstStepServiceImpl implements FirstStepService {
         String intent = ChatLanguage.fold(text);
         var note = ChatInputParser.notePrefix(text);
         return confirmsDraft(t, intent) || proposesReminder(t, text) || personalItem(t, text, intent, note.isPresent())
-                || dailyInfo(t, text) || control(t, text, intent) || saveNote(t, note);
+                || dailyQuestions.dailyInfo(t, text) || talkControl.control(t, text, intent) || saveNote(t, note);
     }
 
     /** “Xác nhận”, “hủy” cho lời nhắc hoặc ghi chú vừa xem trước. */
@@ -121,35 +105,6 @@ public class FirstStepServiceImpl implements FirstStepService {
         coach.clear(t.account());
         shownItemMemoryService.clear(t.account());
         t.say(personal);
-        return true;
-    }
-
-    private boolean dailyInfo(ReadingTurn t, String text) {
-        var daily = dailyInfo.reply(t.uid(), t.user().zone(), text);
-        if (daily.isEmpty()) return false;
-        conversationMemoryService.touchedDaily(t.account(), text, daily.get());
-        t.say(daily.get());
-        return true;
-    }
-
-    /** Rút lại câu đã góp, quên ngữ cảnh, gọi lại ảnh, dạy cách nói. */
-    private boolean control(ReadingTurn t, String text, String intent) {
-        if (ConversationPatterns.XOA_RUT_LAI_THU.matcher(intent).matches()) {
-            t.say(shared.withdraw(t.uid()));
-            return true;
-        }
-        if (intent.equals(ConversationWords.QUEN_NGU_CANH)) {
-            talkReset.forget(t.ctx());
-            t.say(ConversationMessages.DA_QUEN_NGU_CANH_TAM);
-            return true;
-        }
-        if (photoRecall.byOrder(t.ctx(), intent, t.out(), t.reply())) return true;
-        if (!channels.get(t.msg().channel()).orElseThrow().supportsButtons() && !ConversationPatterns.ROUTE_PATTERN.matcher(text).matches()) sender.clearChoices(t.account());
-        var training = coach.control(t.user(), t.account(), text);
-        if (training.isEmpty()) return false;
-        spending.clear(t.account());
-        shownItemMemoryService.clear(t.account());
-        t.reply().send(training.get());
         return true;
     }
 

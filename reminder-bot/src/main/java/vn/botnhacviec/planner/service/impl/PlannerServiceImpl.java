@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
+import vn.botnhacviec.planner.service.PlannerDispatchService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.planner.constants.Commands;
 import vn.botnhacviec.planner.constants.PlannerFeature;
@@ -16,14 +17,8 @@ import vn.botnhacviec.planner.domain.Turn;
 import vn.botnhacviec.planner.dto.PlannerOutcome.State;
 import vn.botnhacviec.planner.dto.PlannerOutcome;
 import vn.botnhacviec.planner.repository.PlannerBoardRepository;
-import vn.botnhacviec.planner.service.AgendaPlannerService;
-import vn.botnhacviec.planner.service.FinancePlannerService;
-import vn.botnhacviec.planner.service.HomePlannerService;
 import vn.botnhacviec.planner.service.PlannerService;
 import vn.botnhacviec.planner.service.PlannerUndoService;
-import vn.botnhacviec.planner.service.ProjectPlannerService;
-import vn.botnhacviec.planner.service.RosterPlannerService;
-import vn.botnhacviec.planner.service.TeamPlannerService;
 import vn.botnhacviec.planner.utils.CommandReader;
 import vn.botnhacviec.user.domain.Workspace;
 import vn.botnhacviec.user.dto.UserContext;
@@ -44,12 +39,6 @@ import static vn.botnhacviec.planner.utils.PlannerInput.*;
 @Service
 public class PlannerServiceImpl implements PlannerService {
     private final PlannerBoardRepository store;
-    private final AgendaPlannerService agenda;
-    private final ProjectPlannerService projects;
-    private final FinancePlannerService finances;
-    private final HomePlannerService home;
-    private final RosterPlannerService rosters;
-    private final TeamPlannerService teams;
     private final TimeProvider clock;
     private final WorkspaceRepository workspaces;
     private final TransactionTemplate tx;
@@ -59,18 +48,13 @@ public class PlannerServiceImpl implements PlannerService {
     private static final Duration TTL=Duration.ofMinutes(10);
     @Value("${app.planner.enabled:true}")
     private boolean enabled;
+    private final PlannerDispatchService dispatch;
 
-    public PlannerServiceImpl(PlannerBoardRepository store,AgendaPlannerService agenda,ProjectPlannerService projects,FinancePlannerService finances,HomePlannerService home,
-                              RosterPlannerService rosters,TeamPlannerService teams,PlannerUndoService rewind,TimeProvider clock,
+    public PlannerServiceImpl(PlannerBoardRepository store,PlannerUndoService rewind,TimeProvider clock,
                               WorkspaceRepository workspaces,
-                              TransactionTemplate tx) {
+                              TransactionTemplate tx, PlannerDispatchService dispatch) {
+        this.dispatch = dispatch;
         this.store=store;
-        this.agenda=agenda;
-        this.projects=projects;
-        this.finances=finances;
-        this.home=home;
-        this.rosters=rosters;
-        this.teams=teams;
         this.rewind=rewind;
         this.clock=clock;
         this.workspaces=workspaces;
@@ -188,7 +172,7 @@ public class PlannerServiceImpl implements PlannerService {
         t.privateChannel=group==null;
         verify(t);
         Board before=save?store.copy(snapshot.board()):null;
-        String message=run(t);
+        String message=dispatch.execute(t);
         check(message.length()<PlannerLimits.MAX_ANSWER,KET_QUA_DAI_HAY_THU_HEP_PHAM);
         if(!t.changed) return new PlannerOutcome(State.SHOWN,message,via,t.id,null);
         String proof=message+t.proof;
@@ -226,12 +210,4 @@ public class PlannerServiceImpl implements PlannerService {
         } else check(!PlannerFeature.needsGroup(t.id),CAN_MA_NHOM_VI_DU_PLAN_12);
     }
 
-    private String run(Turn t) {
-        if(t.id<=PlannerFeature.OVERDUE) return agenda.handle(t);
-        if(t.id<=PlannerFeature.WORKLOAD) return projects.handle(t);
-        if(t.id<=PlannerFeature.CLOSE_MONTH) return finances.handle(t);
-        if(t.id<=PlannerFeature.LUGGAGE) return home.handle(t);
-        if(t.id<=PlannerFeature.SHIFT_QUEUE) return rosters.handle(t);
-        return teams.handle(t);
-    }
 }

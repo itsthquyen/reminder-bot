@@ -1,6 +1,8 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.service.PhraseTranslationService;
+import vn.botnhacviec.conversation.dto.EarlySentence;
 import vn.botnhacviec.conversation.service.SmallTalkService;
 import vn.botnhacviec.common.dto.Decision;
 import vn.botnhacviec.common.TimeProvider;
@@ -15,17 +17,9 @@ import vn.botnhacviec.conversation.dto.ChoiceList;
 import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.ProposedReminder;
 import vn.botnhacviec.conversation.dto.WaitingReminder;
-import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
 import vn.botnhacviec.conversation.service.ConversationMemoryService;
 import vn.botnhacviec.conversation.service.EverydayPhraseService;
-import vn.botnhacviec.conversation.service.ExpenseQuestionTranslator;
 import vn.botnhacviec.conversation.service.FollowUpService;
-import vn.botnhacviec.conversation.service.ItemEditService;
-import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
-import vn.botnhacviec.conversation.service.NotePhraseTranslator;
-import vn.botnhacviec.conversation.service.ReminderDraftService;
-import vn.botnhacviec.conversation.service.ReminderPhraseTranslator;
-import vn.botnhacviec.conversation.service.SettingPhraseTranslator;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.conversation.utils.ChatInputParser;
 import vn.botnhacviec.conversation.utils.EverydayText;
@@ -39,9 +33,7 @@ import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.PlainTalkDetector;
 import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.language.utils.TimeWords;
-import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.reminder.service.ReminderService;
-import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
 import java.time.LocalDateTime;
@@ -54,39 +46,23 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     private final ReminderService reminders;
     public final VietnameseTimeParser parser;
     private final ExpenseConversationService spending;
-    public final PersonalItemConversationService organizer;
-    public final ItemEditService edits;
     public final ShownItemMemoryService shownItemMemoryService;
     private final FollowUpService follow;
-    public final ReminderDraftService plans;
     private final TimeProvider time;
 
-    private final AgendaPhraseTranslator agendaPhraseTranslator;
     private final ConversationMemoryService conversationMemoryService;
-    private final MoneyPhraseTranslator moneyPhraseTranslator;
-    private final ExpenseQuestionTranslator expenseQuestionTranslator;
-    private final NotePhraseTranslator notePhraseTranslator;
-    private final ReminderPhraseTranslator reminderPhraseTranslator;
-    private final SettingPhraseTranslator settingPhraseTranslator;
     private final SmallTalkService smallTalk;
+    private final PhraseTranslationService translations;
 
-    public EverydayPhraseServiceImpl(ConversationFocusService focus, ReminderService reminders, VietnameseTimeParser parser, ExpenseConversationService spending, PersonalItemConversationService organizer, ItemEditService edits, ShownItemMemoryService shownItemMemoryService, ReminderDraftService plans, TimeProvider time, AgendaPhraseTranslator agendaPhraseTranslator, ConversationMemoryService conversationMemoryService, MoneyPhraseTranslator moneyPhraseTranslator, ExpenseQuestionTranslator expenseQuestionTranslator, NotePhraseTranslator notePhraseTranslator, ReminderPhraseTranslator reminderPhraseTranslator, SettingPhraseTranslator settingPhraseTranslator, FollowUpService follow, SmallTalkService smallTalk) {
+    public EverydayPhraseServiceImpl(ConversationFocusService focus, ReminderService reminders, VietnameseTimeParser parser, ExpenseConversationService spending, ShownItemMemoryService shownItemMemoryService, TimeProvider time, ConversationMemoryService conversationMemoryService, FollowUpService follow, SmallTalkService smallTalk, PhraseTranslationService translations) {
+        this.translations = translations;
         this.smallTalk = smallTalk;
-        this.agendaPhraseTranslator = agendaPhraseTranslator;
         this.conversationMemoryService = conversationMemoryService;
-        this.moneyPhraseTranslator = moneyPhraseTranslator;
-        this.expenseQuestionTranslator = expenseQuestionTranslator;
-        this.notePhraseTranslator = notePhraseTranslator;
-        this.reminderPhraseTranslator = reminderPhraseTranslator;
-        this.settingPhraseTranslator = settingPhraseTranslator;
         this.focus = focus;
         this.reminders = reminders;
         this.parser = parser;
         this.spending = spending;
-        this.organizer = organizer;
-        this.edits = edits;
         this.shownItemMemoryService = shownItemMemoryService;
-        this.plans = plans;
         this.time = time;
         this.follow = follow;
     }
@@ -161,35 +137,12 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
 
     @Override
     public PhraseStep early(UserContext ctx, String raw, boolean quoted) {
-        return Decision.firstOf(new EarlyTurn(ctx, raw, quoted), null,
-                this::answerChoice, this::notOurs, this::readSentence, this::answerWaiting, this::followUp, this::translate);
-    }
-
-    /** Câu đang đọc và những gì các bước trước đã biết. */
-    private static final class EarlyTurn {
-        private final UserContext ctx;
-        private final String raw;
-        private final boolean quoted;
-        private AppUser user;
-        private long account;
-        private String text;
-        private String s;
-        private String f;
-        private String low;
-        private boolean question;
-        private long uid;
-        private LocalDateTime now;
-        private PhraseStep step;
-
-        private EarlyTurn(UserContext ctx, String raw, boolean quoted) {
-            this.ctx = ctx;
-            this.raw = raw;
-            this.quoted = quoted;
-        }
+        return Decision.firstOf(new EarlySentence(ctx, raw, quoted), null,
+                this::answerChoice, this::notOurs, this::readSentence, this::answerWaiting, this::followUp, translations::translate);
     }
 
     /** Đang chờ chọn một trong các gợi ý, hoặc chờ đồng ý xóa. */
-    private Decision<PhraseStep> answerChoice(EarlyTurn turn) {
+    private Decision<PhraseStep> answerChoice(EarlySentence turn) {
         turn.user = turn.ctx.user();
         turn.account = turn.ctx.account().getId();
         var options = focus.get(turn.account, FocusSlot.CHOICES, ChoiceList.class);
@@ -209,7 +162,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     }
 
     /** Tin dán từ nơi khác, câu lệnh, câu đang trả lời bước sửa: để nguyên. */
-    private Decision<PhraseStep> notOurs(EarlyTurn turn) {
+    private Decision<PhraseStep> notOurs(EarlySentence turn) {
         var notice = PlainTalkDetector.replyToPastedNotice(turn.raw);
         if (notice.isPresent()) return Decision.of(PhraseStep.say(notice.get()));
         // Đang chờ trả lời một bước sửa hoặc xóa: để nguyên cho bước đó.
@@ -228,7 +181,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     }
 
     /** Bỏ lời chào và tiếng đệm rồi xem có phải câu dành cho bộ khác không. */
-    private Decision<PhraseStep> readSentence(EarlyTurn turn) {
+    private Decision<PhraseStep> readSentence(EarlySentence turn) {
         turn.s = EverydayTextPatterns.TAIL.matcher(EverydayTextPatterns.HEAD.matcher(EverydayPhrasePatterns.PICK_PATTERN.matcher(turn.text).replaceFirst("")).replaceFirst("")).replaceFirst("").strip();
         if (turn.s.isEmpty()) return Decision.of(PhraseStep.NONE);
         turn.f = ChatLanguage.fold(turn.s);
@@ -242,7 +195,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     }
 
     /** Bot đang chờ giờ, hoặc vừa đề nghị một lịch. */
-    private Decision<PhraseStep> answerWaiting(EarlyTurn turn) {
+    private Decision<PhraseStep> answerWaiting(EarlySentence turn) {
         turn.uid = turn.user.getId();
         turn.now = time.nowIn(turn.user.zone());
 
@@ -263,7 +216,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     }
 
     /** Trả lời lịch bot vừa đề nghị: đồng ý, từ chối, hoặc đổi giờ. */
-    private Decision<PhraseStep> answerProposed(EarlyTurn turn, ProposedReminder proposed) {
+    private Decision<PhraseStep> answerProposed(EarlySentence turn, ProposedReminder proposed) {
         focus.clear(turn.account, FocusSlot.PROPOSED_REMINDER);
         if (EverydayPhrasePatterns.UH_OK_OKE_OKIE_2.matcher(turn.f).matches()) return Decision.of(PhraseStep.as(EverydayPhraseCommands.NHAC_TOI_2.formatted(proposed.text())));
         if (EverydayPhrasePatterns.KHONG_THOI_KHOI_HUY.matcher(turn.f).matches()) return Decision.of(PhraseStep.say(EverydayPhraseMessages.DUOC_MINH_KHONG_DAT_LICH));
@@ -285,7 +238,7 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
     }
 
     /** Dạy bot, nói tiếp chuyện vừa rồi, đồng ý một việc đang chờ. */
-    private Decision<PhraseStep> followUp(EarlyTurn turn) {
+    private Decision<PhraseStep> followUp(EarlySentence turn) {
         if (EverydayPhrasePatterns.HOC_DAY_BOT_BAN.matcher(turn.f).matches()) return Decision.of(PhraseStep.NONE);
         turn.step = teaching(turn.s, turn.f);
         if (turn.step == null && !turn.quoted) turn.step = follow.apply(turn.ctx, turn.account, turn.s, turn.f, turn.now, turn.question);
@@ -300,23 +253,6 @@ public class EverydayPhraseServiceImpl implements EverydayPhraseService {
             }
         }
         return Decision.next();
-    }
-
-    /** Hỏi lần lượt từng bộ hiểu câu, bộ nào nhận thì dừng. */
-    private Decision<PhraseStep> translate(EarlyTurn turn) {
-        if (turn.step == null) turn.step = moneyPhraseTranslator.bought(turn.account, turn.s, turn.f);
-        if (turn.step == null) turn.step = settingPhraseTranslator.settings(turn.f, turn.low);
-        if (turn.step == null) turn.step = reminderPhraseTranslator.reminderEdits(turn.ctx, turn.account, turn.s, turn.f, turn.now, turn.question);
-        if (turn.step == null) turn.step = moneyPhraseTranslator.moneyEdits(turn.user, turn.account, turn.s, turn.f, turn.now.toLocalDate(), turn.question);
-        if (turn.step == null) turn.step = reminderPhraseTranslator.reminderCreation(turn.s, turn.f, turn.low, turn.now.toLocalDate());
-        // "hôm nay âm lịch ngày mấy" có chữ "hôm nay… lịch" nên phải trả lời trước phần xem lịch
-        if (turn.step == null && EverydayPhrasePatterns.AM.matcher(turn.f).matches() && smallTalk.clockQuestion(turn.f, turn.now, turn.user) != null) turn.step = PhraseStep.say(smallTalk.clockQuestion(turn.f, turn.now, turn.user));
-        if (turn.step == null) turn.step = agendaPhraseTranslator.agenda(turn.user, turn.account, turn.s, turn.f, turn.low, turn.now);
-        if (turn.step == null) turn.step = expenseQuestionTranslator.questions(turn.user, turn.account, turn.s, turn.f, turn.low, turn.now.toLocalDate());
-        if (turn.step == null) turn.step = notePhraseTranslator.notebook(turn.uid, turn.s, turn.f, turn.low);
-        if (turn.step == null) turn.step = moneyPhraseTranslator.money(turn.uid, turn.account, turn.s, turn.f, turn.low, turn.question, turn.now.toLocalDate());
-        if (turn.step == null && !turn.text.equals(TextNormalizer.nfc(turn.raw).strip().replaceAll("\\s+", " "))) return Decision.of(PhraseStep.as(turn.text));
-        return Decision.of(turn.step == null ? PhraseStep.NONE : turn.step);
     }
 
     private static PhraseStep teaching(String s, String f) {

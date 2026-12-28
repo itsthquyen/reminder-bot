@@ -13,7 +13,6 @@ import vn.botnhacviec.conversation.dto.PhraseStep;
 import vn.botnhacviec.conversation.dto.TalkTopic;
 import vn.botnhacviec.conversation.service.AgendaPhraseTranslator;
 import vn.botnhacviec.conversation.service.ExpenseQuestionTranslator;
-import vn.botnhacviec.conversation.service.MoneyPhraseTranslator;
 import vn.botnhacviec.conversation.service.TopicFollowUpResolver;
 import vn.botnhacviec.conversation.utils.EverydayText;
 import vn.botnhacviec.conversation.utils.FollowUpText;
@@ -35,18 +34,15 @@ import java.time.temporal.TemporalAdjusters;
 @Service
 public class TopicFollowUpResolverImpl implements TopicFollowUpResolver {
 
-    private final MoneyPhraseTranslator moneyPhraseTranslator;
     private final ExpenseQuestionTranslator expenseQuestionTranslator;
     private final ExpenseConversationService spending;
     private final AgendaPhraseTranslator agendaPhraseTranslator;
     private final VietnameseTimeParser parser;
 
-    public TopicFollowUpResolverImpl(
-            MoneyPhraseTranslator moneyPhraseTranslator, ExpenseQuestionTranslator expenseQuestionTranslator,
+    public TopicFollowUpResolverImpl(ExpenseQuestionTranslator expenseQuestionTranslator,
             ExpenseConversationService spending,
             AgendaPhraseTranslator agendaPhraseTranslator,
             VietnameseTimeParser parser) {
-        this.moneyPhraseTranslator = moneyPhraseTranslator;
         this.expenseQuestionTranslator = expenseQuestionTranslator;
         this.spending = spending;
         this.agendaPhraseTranslator = agendaPhraseTranslator;
