@@ -353,8 +353,10 @@ class AssistantFlowTest extends FlowTestBase {
     void aiReadsPhotoAndAnswersWithThePhoto() throws Exception {
         ai.enabled = true;
         sendPhoto("bill-" + chat, JPEG, "hóa đơn điện");
-        long id = idFrom(last(), "Đã lưu ảnh #");
-        assertThat(last()).contains("đang đọc nội dung ảnh");
+        // Ảnh được đọc ở luồng khác, nên lúc này tin cuối cùng có thể đã là nội dung ảnh
+        String saved = awaitText("Đã lưu ảnh #");
+        long id = idFrom(saved, "Đã lưu ảnh #");
+        assertThat(saved).contains("đang đọc nội dung ảnh");
         assertThat(awaitText("🔍 Ảnh #" + id)).contains("486.000đ");
 
         ai.answerer = k -> "Tiền điện tháng 11 là 486.000đ (ghi chú #" + id + ").\n[ANH:#" + id + "]\n[ANH:#999999999]";

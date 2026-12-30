@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25, cache: maven }
       - run: mvn -B -ntp verify
+      - if: failure()
+        run: python3 ../.github/failed-tests.py target/surefire-reports
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: bao-cao-h2, path: reminder-bot/target/surefire-reports, retention-days: 7 }
@@ -47,6 +49,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25, cache: maven }
       - run: mvn -B -ntp test -Dtest='*FlowTest,GroupTalkTest,PersonalDialogueTest,WrongWriteTest,AccountControlTest,EntryQuickActionTest,HeartbeatTest'
+      - if: failure()
+        run: python3 ../.github/failed-tests.py target/surefire-reports
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: bao-cao-postgres, path: reminder-bot/target/surefire-reports, retention-days: 7 }
