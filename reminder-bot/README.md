@@ -28,6 +28,7 @@ Bot đọc tiếng Việt bằng bộ luật và mô hình nhỏ chạy ngay tro
 | Kế hoạch | Lịch hẹn có thời lượng, giờ trống, dự án, ca trực, dòng tiền | `/plan` |
 | Cuộc sống | Thuốc, sức khỏe, phòng trọ, xe, thời khóa biểu, đi chợ, thời tiết, giá vàng | `mai có mưa không` |
 | Nhóm chat | Giao việc, bình chọn, quỹ, tổng kết tuần | `/giao @nam làm slide thứ 5 20h` |
+| Tin AI | Báo ngay tin lớn, gom tin thường hai lần mỗi ngày | `bật tin AI` |
 | Trang web | Lịch, thu chi, ghi chú, việc nhóm, cài đặt | `/dangnhap` |
 
 Mỗi tính năng là một gói riêng và phần lớn tắt được bằng `FEATURES_DISABLED`. Xem đủ cách nói ở [hướng dẫn sử dụng](../Documents/31-HUONG-DAN-SU-DUNG-BOT.md).
@@ -253,6 +254,8 @@ Trước khi mở cho nhiều người dùng, xem [DEPLOY.md](DEPLOY.md): phân 
 | `ZALO_ENABLED` và các biến `ZALO_...` | tắt | Zalo OA |
 | `ZALO_BOT_ENABLED`, `ZALO_BOT_TOKEN`, `ZALO_BOT_WEBHOOK_SECRET` | tắt | Zalo Bot, đường dự phòng, khác Zalo OA |
 | `AI_MONTHLY_LIMIT` | `1000` | Trần số câu khó cả bot hỏi AI mỗi tháng |
+| `AI_NEWS_ENABLED` | `true` | Theo dõi tin AI. Chỉ gọi các trang khi có người đã nhắn “bật tin AI” |
+| `AI_NEWS_SUMMARY`, `AI_NEWS_MONTHLY_LIMIT` | `false`, `1000` | Tóm tắt tin bằng tiếng Việt, cần `AI_ENABLED` và tốn tiền API |
 | `HEARTBEAT_URL`, `HEARTBEAT_BACKUP_URL` | trống | Báo nhịp cho dịch vụ giám sát, xem [DEPLOY.md](DEPLOY.md) |
 | `GOLD_PRICE_KEY` | trống | Khóa lấy giá vàng |
 | `BANK_FEED_ENABLED` | `false` | Nhận giao dịch ngân hàng qua SePay |

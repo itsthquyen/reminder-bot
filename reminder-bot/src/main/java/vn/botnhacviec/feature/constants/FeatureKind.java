@@ -33,7 +33,9 @@ public enum FeatureKind {
     LINK_DIGEST("link-digest"),
     MESSAGE_DRAFT("message-draft"),
     AI_HELP("ai-help"),
-    JOURNAL("journal");
+    JOURNAL("journal"),
+    /** Đứng cuối: “theo dõi thêm …” chỉ là của tin AI khi không tính năng nào khác nhận. */
+    AI_NEWS("ai-news");
 
     private final String key;
 

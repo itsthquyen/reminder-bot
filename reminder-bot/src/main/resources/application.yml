@@ -61,6 +61,12 @@ app:
     oa-secret-key: ${ZALO_OA_SECRET_KEY:}
     messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
 
+  # Theo dõi tin AI. Chỉ gọi các trang khi có người đã bật. summary cần AI_ENABLED và tốn tiền API.
+  ai-news:
+    enabled: ${AI_NEWS_ENABLED:true}
+    summary: ${AI_NEWS_SUMMARY:false}
+    monthly-limit: ${AI_NEWS_MONTHLY_LIMIT:1000}
+
   # Zalo Bot Platform: chỉ cần token, không cần Official Account. Tắt thì không ảnh hưởng gì.
   zalo-bot:
     enabled: ${ZALO_BOT_ENABLED:false}

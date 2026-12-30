@@ -13,6 +13,9 @@ public interface WebPushService {
 
     void unsubscribe(long userId, String endpoint);
 
+    /** Như send nhưng tự đặt tiêu đề. Chat đang khóa PIN thì chỉ báo có tin. */
+    int notify(long userId, String title, String body);
+
     /** Trả về số máy đã nhận. Lỗi ở một máy không ảnh hưởng máy khác. */
     int send(long userId, String body);
 }

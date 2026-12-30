@@ -299,6 +299,7 @@ Danh sách `/ghichu` và `/list` hiển thị 5 mục mỗi lượt. Bấm **Xem
 | “thay lõi lọc nước, 3 tháng sau khi làm xong nhắc lại” | Bấm ✔️ Xong ngày nào thì 3 tháng sau ngày đó nhắc |
 | “luân phiên rửa bát: mẹ, Nam mỗi ngày 20h” | Nhắc kèm tên người tới lượt, bấm Xong thì sang người kế |
 | Bấm **👤 Việc của tôi** dưới tiến độ nhóm | Chỉ bạn thấy câu trả lời |
+| “bật tin AI” | Tin lớn về AI báo ngay, tin thường gom lúc 12:00 và 20:00. Chỉnh thêm ở [kế hoạch 35](35-KE-HOACH-THEO-DOI-TIN-AI.md) |
 | Web → Cài đặt → **Bật thông báo** | Lời nhắc hiện trên trình duyệt, kể cả khi không vào được Telegram |
 
 ### Sửa theo tin nhắn trước

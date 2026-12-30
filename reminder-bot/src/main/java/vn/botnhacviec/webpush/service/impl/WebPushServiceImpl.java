@@ -83,7 +83,7 @@ public class WebPushServiceImpl implements WebPushService, ReminderEcho {
             old.stream().skip(WebPushConstants.MAX_DEVICES - 1L).forEach(d -> repository.delete(userId, d.endpoint()));
             repository.save(userId, device, time.now());
         });
-        post(userId, device, WebPushMessages.TEST);
+        post(userId, device, WebPushMessages.TITLE, WebPushMessages.TEST);
     }
 
     public static boolean trusted(String endpoint) {
@@ -104,22 +104,34 @@ public class WebPushServiceImpl implements WebPushService, ReminderEcho {
 
     @Override
     public int send(long userId, String body) {
+        return sendAll(userId, WebPushMessages.TITLE, body);
+    }
+
+    private int sendAll(long userId, String title, String body) {
         int sent = 0;
-        for (var device : repository.findDevices(userId)) if (post(userId, device, body)) sent++;
+        for (var device : repository.findDevices(userId)) if (post(userId, device, title, body)) sent++;
         return sent;
+    }
+
+    private boolean locked(long userId) {
+        return accounts.findByUserIdOrderByPrimaryDescIdAsc(userId).stream().anyMatch(a -> guard.chatLocked(a.getId()));
+    }
+
+    @Override
+    public int notify(long userId, String title, String body) {
+        return sendAll(userId, title, locked(userId) ? WebPushMessages.LOCKED : body);
     }
 
     /** Chat đang khóa bằng PIN thì thông báo cũng không lộ nội dung. */
     @Override
     public boolean echo(long userId, String text) {
-        boolean locked = accounts.findByUserIdOrderByPrimaryDescIdAsc(userId).stream().anyMatch(a -> guard.chatLocked(a.getId()));
-        return send(userId, locked ? WebPushMessages.LOCKED : text) > 0;
+        return send(userId, locked(userId) ? WebPushMessages.LOCKED : text) > 0;
     }
 
-    private boolean post(long userId, PushDevice device, String body) {
+    private boolean post(long userId, PushDevice device, String title, String body) {
         try {
             String shown = body.length() > WebPushConstants.MAX_BODY ? body.substring(0, WebPushConstants.MAX_BODY) + "…" : body;
-            byte[] payload = json.writeValueAsString(Map.of("title", WebPushMessages.TITLE, "body", shown)).getBytes(StandardCharsets.UTF_8);
+            byte[] payload = json.writeValueAsString(Map.of("title", title, "body", shown)).getBytes(StandardCharsets.UTF_8);
             URI uri = URI.create(device.endpoint());
             PushKeys keys = keys();
             String token = PushCrypto.token("https://" + uri.getHost(), props.baseUrl(), time.now().plus(WebPushConstants.TOKEN_LIFE).getEpochSecond(), keys);

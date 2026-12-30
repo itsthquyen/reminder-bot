@@ -7,6 +7,7 @@ public final class HttpCodes {
     }
 
     public static final int OK = 200;
+    public static final int NOT_MODIFIED = 304;
     public static final int FOUND = 302;
     public static final int BAD_REQUEST = 400;
     public static final int UNAUTHORIZED = 401;
