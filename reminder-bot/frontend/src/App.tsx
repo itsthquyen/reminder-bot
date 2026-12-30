@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, auth, setUnauthorizedHandler, type Me } from './api'
-import { telegramApp } from './telegram'
+import { askHomeScreen, homeScreenAnswered, telegramApp } from './telegram'
 import { go, Spinner, useRoute } from './ui'
 import Login from './pages/Login'
 import Overview from './pages/Overview'
@@ -46,6 +46,9 @@ export default function App() {
   const [canSetup,setCanSetup] = useState(false)
   const [isAdmin,setAdmin] = useState(false)
   const [more,setMore]=useState(false)
+  const [askHome,setAskHome]=useState(false)
+  useEffect(()=>{if(me)askHomeScreen(Date.now(),()=>setAskHome(true))},[me])
+  const answerHome=(add:boolean)=>{setAskHome(false);homeScreenAnswered(add)}
   useEffect(()=>setMore(false),[route.path,authed])
 
   useEffect(() => {
@@ -152,7 +155,15 @@ export default function App() {
           </button>
         </div>
       </aside>
-      <main className="main">{page}</main>
+      <main className="main">
+        {askHome && <div className="card">
+          <b>Thêm bot ra màn hình chính?</b>
+          <p className="hint">Mở sổ thu chi và lịch bằng một lần bấm. Mình chỉ hỏi một lần.</p>
+          <button className="btn primary" onClick={()=>answerHome(true)}>Thêm</button>{' '}
+          <button className="btn" onClick={()=>answerHome(false)}>Không cần</button>
+        </div>}
+        {page}
+      </main>
       {more && <nav className="mobile-more" id="more-links">
         {extra.map(n=><a key={n.path} href={'#'+n.path} onClick={()=>setMore(false)}>{n.ico} {n.label}</a>)}
         <button className="btn" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?'Giao diện sáng':'Giao diện tối'}</button>

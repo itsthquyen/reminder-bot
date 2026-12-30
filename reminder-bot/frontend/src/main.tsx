@@ -1,10 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
-import { telegramApp } from './telegram'
+import { openRequestedPage, telegramApp } from './telegram'
 import { ToastProvider } from './ui'
 import './styles.css'
 
+openRequestedPage()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ToastProvider>
