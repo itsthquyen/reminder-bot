@@ -11,7 +11,6 @@ import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.language.utils.SpendingText;
-import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
 import vn.botnhacviec.ledger.service.FinancePolicyService;
 import vn.botnhacviec.personalitem.constants.PersonalItemCodes;
 import vn.botnhacviec.personalitem.constants.PersonalItemKind;
@@ -24,11 +23,11 @@ import vn.botnhacviec.personalitem.dto.PersonalItemOverview;
 import vn.botnhacviec.personalitem.dto.PersonalItemStats;
 import vn.botnhacviec.personalitem.dto.PersonalItemView;
 import vn.botnhacviec.personalitem.repository.PersonalItemRepository;
+import vn.botnhacviec.personalitem.service.BillRecordService;
 import vn.botnhacviec.personalitem.service.ItemReminderService;
 import vn.botnhacviec.personalitem.service.PersonalItemService;
 import vn.botnhacviec.reminder.dto.RepeatDecision;
 import vn.botnhacviec.user.service.UserService;
-import vn.botnhacviec.wallet.service.WalletService;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -50,18 +49,17 @@ public class PersonalItemServiceImpl implements PersonalItemService {
     private final TimeProvider time;
     private final AccountGuardService guard;
     private final UserService users;
-    private final LedgerEntryRepository ledger;
-    private final WalletService wallets;
+    private final BillRecordService bills;
     private final FinancePolicyService policy;
     private final BudgetService budgets;
     private final ItemReminderService itemReminders;
 
     public PersonalItemServiceImpl(PersonalItemRepository repository,CryptoService crypto,TimeProvider time,AccountGuardService guard,UserService users,
-              WalletService wallets,FinancePolicyService policy,BudgetService budgets, LedgerEntryRepository ledger, ItemReminderService itemReminders) {
+              FinancePolicyService policy,BudgetService budgets, BillRecordService bills, ItemReminderService itemReminders) {
         this.itemReminders = itemReminders;
-        this.ledger = ledger;
+        this.bills = bills;
         this.repository = repository;this.crypto=crypto;this.time=time;this.guard=guard;this.users=users;
-this.wallets=wallets;this.policy=policy;this.budgets=budgets;
+this.policy=policy;this.budgets=budgets;
     }
 
     @Override
@@ -308,10 +306,7 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
             }
             case PersonalItemCodes.PAY -> {
                 check(item.kind().equals(PersonalItemKind.BILL) && !item.logged(),PersonalItemMessages.HOA_DON_DA_THANH_TOAN);
-                var period=now.withDayOfMonth(1);
-                ledger.insertRecurring(uid, now, item.amount(), crypto.encryptText(item.title()), budgets.category(uid,item.title()),
-                        wallets.primary(uid), id, period);
-                repository.insertPersonalEvent(id, now, item.amount(), period.toString());
+                bills.record(uid, item, now, item.amount());
             }
             case PersonalItemCodes.LOG,PersonalItemCodes.UNLOG -> {
                 check(item.kind().equals(PersonalItemKind.HABIT),PersonalItemMessages.CHON_THOI_QUEN);
@@ -354,8 +349,7 @@ this.wallets=wallets;this.policy=policy;this.budgets=budgets;
         var bill=get(uid,id);
         check(bill.kind().equals(PersonalItemKind.BILL) && bill.revision()==revision && bill.logged(),PersonalItemPatterns.STALE);
         var period=today(uid).withDayOfMonth(1);
-        check(ledger.deleteRecurring(uid, id, period)==1,PersonalItemPatterns.STALE);
-        repository.deletePersonalEventByItemIdAndPeriodKey(id, period.toString());
+        check(bills.erase(uid, id, period),PersonalItemPatterns.STALE);
         repository.updatePersonalItemRevisionByIdAndUserId(id, uid);
     }
 

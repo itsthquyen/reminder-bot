@@ -10,6 +10,9 @@ public enum FeatureKind {
     TRANSFER_QR("transfer-qr"),
     BANK_FEED("bank-feed"),
     BANK_STATEMENT("bank-statement"),
+    /** Bảng các khoản bot tự ghi, và khoản trả đều hằng tháng. */
+    AUTO_LEDGER("auto-ledger"),
+    FIXED_COST("fixed-cost"),
     RENT("rent"),
     VEHICLE("vehicle"),
     POMODORO("pomodoro"),
@@ -34,6 +37,7 @@ public enum FeatureKind {
     MESSAGE_DRAFT("message-draft"),
     AI_HELP("ai-help"),
     JOURNAL("journal"),
+    AUTOPILOT("autopilot"),
     /** Đứng cuối: “theo dõi thêm …” chỉ là của tin nóng khi không tính năng nào khác nhận. */
     NEWS_WATCH("news-watch");
 

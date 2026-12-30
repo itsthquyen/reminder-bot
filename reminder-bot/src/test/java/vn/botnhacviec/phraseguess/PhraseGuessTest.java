@@ -19,6 +19,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,6 +38,10 @@ class PhraseGuessTest {
     }
 
     /** Mô hình train bằng Node, chạy bằng Java: cắt chữ lệch một chút là đoán sai mà không báo lỗi. */
+    /** Các tính năng chỉ nghe câu rõ, chưa có bộ câu để học. */
+    private static final Set<FeatureKind> WITHOUT_GUESSER = EnumSet.of(FeatureKind.TEAM_TASK, FeatureKind.NEWS_WATCH, FeatureKind.AUTO_LEDGER,
+            FeatureKind.FIXED_COST, FeatureKind.AUTOPILOT);
+
     @Test
     void javaCutsAndScoresExactlyLikeTheTrainer() throws IOException {
         for (String[] row : rows("model/intent-parity.tsv")) {
@@ -114,7 +120,7 @@ class PhraseGuessTest {
 
     @Test
     void everyFeatureKindHasItsOwnGuesser() {
-        assertThat(Arrays.stream(FeatureKind.values()).filter(k -> k != FeatureKind.TEAM_TASK && k != FeatureKind.NEWS_WATCH)).allSatisfy(k -> assertThat(FEATURES.guess(k.key(), "còn gì nữa")).as(k.key()).isNotEmpty());
+        assertThat(Arrays.stream(FeatureKind.values()).filter(k -> !WITHOUT_GUESSER.contains(k))).allSatisfy(k -> assertThat(FEATURES.guess(k.key(), "còn gì nữa")).as(k.key()).isNotEmpty());
     }
 
     private static List<String> offered(FeatureKind kind, String text) {

@@ -28,6 +28,9 @@ public class LedgerEntryRepositoryImpl implements LedgerEntryRepository {
             "insert into spending_entry(user_id,spent_on,amount,label_enc,is_income,category_override,wallet_id,recurring_id,recurring_period)"
             + " values(?,?,?,?,false,?,?,?,?)";
     private static final String DELETE_RECURRING = "delete from spending_entry where user_id=? and recurring_id=? and recurring_period=?";
+    private static final String ATTACH_RECURRING =
+            "update spending_entry set recurring_id=?,recurring_period=?,label_enc=coalesce(cast(? as varchar(2000)),label_enc),"
+            + "category_override=coalesce(cast(? as varchar(40)),category_override),revision=revision+1 where user_id=? and id=? and recurring_id is null";
     private static final String INSERT_TRANSFER_FEE =
             "insert into spending_entry(user_id,wallet_id,transfer_id,amount,spent_on,is_income,label_enc) values(?,?,?,?,?,false,?)";
     private static final String ID = "id";
@@ -84,13 +87,18 @@ public class LedgerEntryRepositoryImpl implements LedgerEntryRepository {
     }
 
     @Override
-    public void insertRecurring(long userId, LocalDate day, long amount, String labelEnc, String category, Long walletId, long itemId, LocalDate period) {
-        db.update(INSERT_RECURRING, userId, day, amount, labelEnc, category, walletId, itemId, period);
+    public long insertRecurring(long userId, LocalDate day, long amount, String labelEnc, String category, Long walletId, long itemId, LocalDate period) {
+        return insertReturningId(INSERT_RECURRING, userId, Date.valueOf(day), amount, labelEnc, category, walletId, itemId, Date.valueOf(period));
     }
 
     @Override
     public int deleteRecurring(long userId, long itemId, LocalDate period) {
         return db.update(DELETE_RECURRING, userId, itemId, period);
+    }
+
+    @Override
+    public int attachRecurring(long userId, long entryId, String labelEnc, String category, long itemId, LocalDate period) {
+        return db.update(ATTACH_RECURRING, itemId, period, labelEnc, category, userId, entryId);
     }
 
     @Override

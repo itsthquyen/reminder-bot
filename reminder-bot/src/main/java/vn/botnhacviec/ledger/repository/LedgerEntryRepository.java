@@ -21,10 +21,13 @@ public interface LedgerEntryRepository {
     /** Xóa đúng một khoản, giữ các khoản hoàn tiền của nó. Trả về số dòng đã xóa. */
     int deleteOne(long userId, long entryId);
 
-    /** Khoản chi sinh từ hóa đơn định kỳ của kỳ này. */
-    void insertRecurring(long userId, LocalDate day, long amount, String labelEnc, String category, Long walletId, long itemId, LocalDate period);
+    /** Khoản chi sinh từ hóa đơn định kỳ của kỳ này. Trả về mã khoản. */
+    long insertRecurring(long userId, LocalDate day, long amount, String labelEnc, String category, Long walletId, long itemId, LocalDate period);
 
     int deleteRecurring(long userId, long itemId, LocalDate period);
+
+    /** Khoản đã có trong sổ chính là hóa đơn định kỳ của kỳ này. labelEnc và category null thì giữ như cũ. */
+    int attachRecurring(long userId, long entryId, String labelEnc, String category, long itemId, LocalDate period);
 
     /** Phí của một lần chuyển tiền giữa hai ví. */
     void insertTransferFee(long userId, long walletId, long transferId, long fee, LocalDate day, String labelEnc);
