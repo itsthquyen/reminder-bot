@@ -513,7 +513,7 @@ class SpendingFlowTest extends FlowTestBase {
         assertThat(say("mai 8h nộp bài")).contains("chưa đặt lịch");
         assertThat(say("ghi: vé 90k")).contains("Đã lưu ghi chú");
         assertThat(say("sđt Lan là 0900000000")).contains("Đã lưu ghi chú");
-        assertThat(say("30k ăn và 50k xe")).contains("từng số tiền");
+        assertThat(say("30k ăn và 50k xe")).contains("Tổng chi 80.000 đ", "Chưa ghi sổ");
         say("hết 35k chưa?");
         say("không chi 50k");
         assertThat(say("tổng chi hôm nay")).contains("0 khoản");

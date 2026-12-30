@@ -57,6 +57,8 @@ public final class ExpenseBatchMessages {
     public static final String PHAT_HIEN_THEM_KHOAN_CO = "Phát hiện thêm khoản có thể trùng. Chưa ghi, bạn gửi lại để kiểm tra nhé.";
     public static final String DA_GHI_KHOAN = "Đã ghi %s khoản%s%s%s";
 
+    public static final String GUESSED = " ❓ mình đoán là khoản chi";
+
     private ExpenseBatchMessages() {
     }
 }

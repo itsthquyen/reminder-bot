@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 /** Mẫu câu ExpenseBatchService dùng để nhận ý. Biên dịch sẵn một lần. */
 public final class ExpenseBatchPatterns {
 
-    public static final Pattern SEPARATOR = Pattern.compile("(?iuU)\\s+(?:và|va|với|voi|rồi|roi|&)\\s+|;\\s*|,\\s+");
+    public static final Pattern SEPARATOR = Pattern.compile("(?iuU)\\s+(?:và|va|với|voi|rồi|roi|&)\\s+|;\\s*|,\\s+|(?<=\\p{L}{2}),(?=\\d)");
     public static final Pattern PERIOD_LABEL = Pattern.compile("(?iuU)^(sáng|trưa|tối|sang|trua|toi)\\s+(?:(?:tôi|mình|toi|minh)\\s+)?(?:ăn|an)(?=\\s|$)");
 
     // preview
@@ -16,6 +16,9 @@ public final class ExpenseBatchPatterns {
 
     // editDraft
     public static final Pattern SUA_DONG_THU_NHAT = Pattern.compile("^sua dong (?:thu )?(nhat|hai|ba|[1-9][0-9]?) (?:thanh )?(.+)$");
+
+    /** Vay mượn, chuyển khoản không được đoán là khoản chi. */
+    public static final Pattern BORROWED = Pattern.compile("\\b(?:vay|muon|no|chuyen|ck|gui|dua|tra|rut|nap|tien)\\b");
 
     private ExpenseBatchPatterns() {
     }

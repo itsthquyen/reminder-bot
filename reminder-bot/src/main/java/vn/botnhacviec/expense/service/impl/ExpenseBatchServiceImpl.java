@@ -157,9 +157,11 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
             var explicit = day(ChatLanguage.fold(input), batch.today);
             if (explicit != null) batch.day = explicit;
             var intent = MoneyIntent.detect(input, batch.today, time.nowIn(batch.user.zone()).toLocalTime(), batch.trip != null);
+            boolean guessed = intent == MoneyIntent.AMBIGUOUS && !ExpenseBatchPatterns.BORROWED.matcher(ChatLanguage.fold(input)).find();
+            if (guessed) intent = MoneyIntent.EXPENSE;
             if (intent != MoneyIntent.EXPENSE && intent != MoneyIntent.INCOME) return Decision.of(unclear(batch.items.size()));
             Entry entry = parse(MoneyIntent.prepare(input), batch.today);
-            if (entry == null || batch.day.isAfter(batch.today)) return Decision.of(unclear(batch.items.size()));
+            if (entry == null || batch.day.isAfter(batch.today) || guessed && entry.label().isBlank()) return Decision.of(unclear(batch.items.size()));
             boolean incoming = intent == MoneyIntent.INCOME;
             String label = ExpenseBatchPatterns.PERIOD_LABEL.matcher(entry.label()).replaceFirst(ExpenseBatchMessages.AN_1);
             if (label.isBlank()) label = incoming ? ExpenseBatchMessages.THU_KHAC : ExpenseBatchMessages.CHI_KHAC;
@@ -169,6 +171,7 @@ public class ExpenseBatchServiceImpl implements ExpenseBatchService {
                     .append(incoming ? " +" : " −").append(money(entry.amount()))
                     .append(" · ").append(incoming ? IncomeSource.category(label)
                             : ExpenseCategory.classify(label,budgets.category(batch.uid,label)).display());
+            if (guessed) batch.sb.append(ExpenseBatchMessages.GUESSED);
             if (duplicate) batch.sb.append(ExpenseBatchMessages.CO_THE_TRUNG);
             if (incoming) batch.income += entry.amount();
             else batch.expense += entry.amount();

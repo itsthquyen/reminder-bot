@@ -29,8 +29,10 @@ public final class DebtPhraseTranslatorPatterns {
     public static final Pattern LAI = Pattern.compile("(?U).*\\blãi\\b.*");
     public static final Pattern DA_TRA_CHO = 
             Pattern.compile("^(?:" + EverydayTextPatterns.ME + ")?(?:da )?tra (?:cho )?" + NAME + " " + EverydayTextPatterns.AMT + "$");
+    /** Trà sữa, trà đá: món uống, không phải trả tiền ai. */
+    private static final String TEA = " (?:sua|da|dao|chanh|tac|xanh|den|o long|gung|sen|vai|tranh|mat ong|thao moc|hoa cuc)\\b";
     public static final Pattern TRA_VOI_VA_ROI = 
-            Pattern.compile(".*\\btra [a-z ]+ " + EverydayTextPatterns.AMT + " (?:voi|va|,|roi) (?:tra )?[a-z ]+ " + EverydayTextPatterns.AMT + "$");
+            Pattern.compile(".*\\btra(?!" + TEA + ") [a-z ]+ " + EverydayTextPatterns.AMT + " (?:voi|va|,|roi) (?:tra )?[a-z ]+ " + EverydayTextPatterns.AMT + "$");
     public static final Pattern TRA_UNG_DONG_MUA = 
             Pattern.compile("^" + NAME + " (?:tra|ung|dong|mua)(?: tien)? (?:ho|giup|gium|dum) (?:toi|minh|tui)(?: tien)?(?: .+?)? " + EverydayTextPatterns.AMT + "$");
 
