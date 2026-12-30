@@ -2,6 +2,11 @@ package vn.botnhacviec.expense.constants;
 
 /** Giới hạn của sổ thu chi. */
 public final class ExpenseLimits {
+    /** Hóa đơn cũ hơn thì coi như đọc sai ngày. */
+    public static final int RECEIPT_DAYS = 366;
+    /** Tên nơi bán nằm trong mấy dòng đầu. */
+    public static final int RECEIPT_HEADER_LINES = 4;
+
 
     private ExpenseLimits() {
     }

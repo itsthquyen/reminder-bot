@@ -3,14 +3,19 @@ package vn.botnhacviec.conversation.service.impl;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
+import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.exception.ApiException;
 import vn.botnhacviec.conversation.constants.ConversationMessages;
 import vn.botnhacviec.conversation.constants.ConversationPatterns;
+import vn.botnhacviec.conversation.dto.PhotoReplyWithReceipt;
 import vn.botnhacviec.conversation.dto.ReceivedFile;
 import vn.botnhacviec.conversation.service.IncomingFileService;
 import vn.botnhacviec.conversation.service.MediaDraftService;
 import vn.botnhacviec.feature.dto.FeatureResult;
 import vn.botnhacviec.feature.service.FeatureRouterService;
+import vn.botnhacviec.focus.constants.FocusSlot;
+import vn.botnhacviec.focus.service.ConversationFocusService;
 import vn.botnhacviec.guard.service.AccountGuardService;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.messaging.dto.ChatReply;
@@ -35,14 +40,18 @@ public class IncomingFileServiceImpl implements IncomingFileService {
     private final AssistantService assistant;
     private final FeatureRouterService features;
     private final AccountGuardService guard;
+    private final ConversationFocusService focus;
+    private final TimeProvider time;
 
     public IncomingFileServiceImpl(PersonalFileService files, MediaDraftService drafts, AssistantService assistant,
-            FeatureRouterService features, AccountGuardService guard) {
+            FeatureRouterService features, AccountGuardService guard, ConversationFocusService focus, TimeProvider time) {
         this.files = files;
         this.drafts = drafts;
         this.assistant = assistant;
         this.features = features;
         this.guard = guard;
+        this.focus = focus;
+        this.time = time;
     }
 
     @Override
@@ -113,7 +122,25 @@ public class IncomingFileServiceImpl implements IncomingFileService {
         if (data.isEmpty()) return ReceivedFile.DONE;
         var feature = wanted(context, message, ConversationMessages.ANH_GUI, data.get());
         if (feature.isPresent()) return new ReceivedFile(feature.get(), null);
-        assistant.savePhoto(context.user(), message.channel().name(), message.photoRef(), data.get(), message.text(), out);
+        assistant.savePhoto(context.user(), message.channel().name(), message.photoRef(), data.get(), message.text(),
+                files.canRead(false) && adapter.supportsButtons() ? offeringReceipt(context, message.photoRef(), out) : out);
         return ReceivedFile.DONE;
+    }
+
+    /** Thêm nút Đọc hóa đơn vào tin báo đã lưu ảnh. */
+    private AssistantService.Out offeringReceipt(UserContext context, String ref, AssistantService.Out out) {
+        focus.put(context.account().getId(), FocusSlot.LAST_PHOTO, ref, time.now().getEpochSecond() + TalkTimeouts.CONTEXT_SECONDS);
+        return new PhotoReplyWithReceipt(out);
+    }
+
+    @Override
+    public void readLastPhoto(UserContext context, ChatReply reply, ChannelAdapter adapter) {
+        String ref = focus.get(context.account().getId(), FocusSlot.LAST_PHOTO, String.class);
+        try {
+            if (ref == null) reply.send(ReplyBuilder.text(ConversationMessages.PHOTO_GONE));
+            else receipt(context, ref, "", reply, adapter);
+        } catch (ApiException e) {
+            reply.send(ReplyBuilder.text(e.getMessage()));
+        }
     }
 }

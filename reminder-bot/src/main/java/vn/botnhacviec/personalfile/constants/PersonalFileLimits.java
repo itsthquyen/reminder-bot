@@ -10,6 +10,8 @@ public final class PersonalFileLimits {
     /** Số chữ đọc được giữ lại để tìm kiếm. */
     public static final int MAX_TEXT = 30_000;
     public static final int READER_SECONDS = 60;
+    /** Chờ tệp trước đọc xong tối đa bao lâu. */
+    public static final int QUEUE_SECONDS = 30;
     public static final int MAX_VOICE_HINT = 800;
     public static final int MAX_READING = 2500;
     public static final int MAX_PDF_PAGES = 80;

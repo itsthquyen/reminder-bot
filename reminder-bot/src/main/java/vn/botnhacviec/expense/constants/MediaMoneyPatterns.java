@@ -11,6 +11,9 @@ public final class MediaMoneyPatterns {
     public static final Pattern PRODUCT = Pattern.compile("^(.{2,80}?)\\s+" + VALUE);
 
     // receipt
+    public static final Pattern PRINTED_DAY = Pattern.compile("(?<!\\d)(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4}|\\d{2})(?!\\d)");
+    public static final Pattern SHOP = Pattern.compile("(?U)[\\p{L}][\\p{L} &'.-]{2,58}");
+    public static final Pattern NOT_SHOP = Pattern.compile("\\b(?:hoa don|phieu|bill|receipt|invoice|ngay|dia chi|dc|so|ban|thu ngan|khach|tong|chuyen|xin|cam on|welcome)\\b");
     public static final Pattern HAS_LETTER = Pattern.compile(".*\\p{L}.*");
     public static final Pattern VAT_THUE_TONG_GIAM = 
             Pattern.compile(".*\\b(?:vat|thue|tong|giam|chiet khau|khach dua|tien thua|tien mat|thanh toan|ma gd|stk|tai khoan|hotline)\\b.*");

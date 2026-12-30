@@ -16,5 +16,8 @@ public interface PersonalFileService {
 
     FileDownload download(long uid,long id);
 
+    /** Máy chủ có cài bộ đọc giọng nói hoặc hóa đơn không. */
+    boolean canRead(boolean voice);
+
     MediaReading recognize(boolean voice,byte[] data);
 }

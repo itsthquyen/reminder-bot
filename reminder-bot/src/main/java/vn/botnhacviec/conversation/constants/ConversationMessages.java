@@ -60,6 +60,9 @@ public final class ConversationMessages {
 
     public static final String REMIND_WHAT = "Bạn muốn mình nhắc việc gì? Nhắn cả câu nhé, ví dụ “14h mai nhắc mình nộp báo cáo”. Mình chưa đặt lịch.";
 
+    public static final String READ_RECEIPT = "🧾 Đọc hóa đơn";
+    public static final String PHOTO_GONE = "Mình không còn giữ ảnh vừa rồi. Bạn gửi lại ảnh kèm chữ “đọc hóa đơn” nhé.";
+
     private ConversationMessages() {
     }
 }

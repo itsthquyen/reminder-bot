@@ -32,7 +32,9 @@ public enum FocusSlot {
     /** Tính năng mới đang nói dở, xem FeatureContextService. */
     FEATURE(-30),
     /** Khoản nợ đang nói tới. Phiên thu chi bị xóa mỗi lần bot đọc thử một câu khác, nên giữ riêng ở đây. */
-    DEBT_TALK(-31);
+    DEBT_TALK(-31),
+    /** Ảnh vừa gửi, để bấm “Đọc hóa đơn”. */
+    LAST_PHOTO(-32);
 
     private final long key;
 

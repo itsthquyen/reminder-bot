@@ -36,7 +36,7 @@ public class PersonalFileServiceImpl implements PersonalFileService {
     private final PersonalFileRepository repository;
     private final AccountGuardService guard;
     private final String ocr,whisper;
-    private final Semaphore slots=new Semaphore(1);
+    private final Semaphore slots=new Semaphore(1,true);
 
     public PersonalFileServiceImpl(PersonalItemService book,CryptoService crypto,PersonalFileRepository repository,AccountGuardService guard,
                   @Value("${APP_TESSERACT:}") String ocr,@Value("${APP_WHISPER:}") String whisper) {
@@ -65,16 +65,32 @@ public class PersonalFileServiceImpl implements PersonalFileService {
         return new FileDownload(item.title(),crypto.decrypt(Base64.getDecoder().decode(rows.getFirst())));
     }
 
+    private static Path reader() {
+        return Path.of("media-runtime","read.mjs").toAbsolutePath();
+    }
+
+    @Override
+    public boolean canRead(boolean voice) {
+        return !(voice?whisper:ocr).isBlank() || Files.isRegularFile(reader()) && Files.isDirectory(reader().getParent().resolve("node_modules"));
+    }
+
+    /** Máy nhỏ chỉ đọc một tệp mỗi lúc; tệp sau chờ một lát rồi mới báo bận. */
+    private boolean waitTurn() {
+        try {
+            return slots.tryAcquire(PersonalFileLimits.QUEUE_SECONDS,TimeUnit.SECONDS);
+        } catch(InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+    }
+
     @Override
     public MediaReading recognize(boolean voice,byte[] data) {
         String binary=voice?whisper:ocr;
-        Path local=Path.of("media-runtime","read.mjs").toAbsolutePath();
-        if(binary.isBlank()) {
-            DocumentTextExtractor.check(Files.isRegularFile(local) && Files.isDirectory(local.getParent().resolve("node_modules")),
-                    PersonalFileMessages.MAY_CHU_CHUA_CAU_HINH);
-        }
+        Path local=reader();
+        DocumentTextExtractor.check(canRead(voice),PersonalFileMessages.MAY_CHU_CHUA_CAU_HINH);
         DocumentTextExtractor.check(data.length>0 && data.length<=DocumentTextExtractor.MAX,PersonalFileMessages.TEP_NHAN_DANG_TOI_DA);
-        DocumentTextExtractor.check(slots.tryAcquire(),PersonalFileMessages.DANG_DOC_MOT_TEP_KHAC);
+        DocumentTextExtractor.check(waitTurn(),PersonalFileMessages.DANG_DOC_MOT_TEP_KHAC);
         Path dir=null;
         Process process=null;
         try {

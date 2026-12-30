@@ -22,6 +22,8 @@ public final class MediaMoney {
     public record Row(String label, long amount, boolean income, LocalDate day) {}
 
     public static List<Row> receipt(String text, LocalDate today, String direction) {
+        LocalDate day = receiptDay(text, today);
+        String shop = shop(text);
         var totals = new HashSet<Long>();
         var items = new ArrayList<Row>();
         boolean transfer = false;
@@ -41,14 +43,37 @@ public final class MediaMoney {
             if (!MediaMoneyPatterns.HAS_LETTER.matcher(label).matches() || ChatLanguage.sensitive(label)
                     || MediaMoneyPatterns.VAT_THUE_TONG_GIAM.matcher(item.group(1)).matches()) continue;
             long price = digits(item.group(2));
-            if (price > 0) items.add(new Row(label,price,false,today));
+            if (price > 0) items.add(new Row(label,price,false,day));
         }
         if (totals.size() != 1 || totals.contains(0L)) return List.of();
         long total = totals.iterator().next();
         if (transfer && direction.isEmpty()) return List.of();
         if (!transfer && !direction.equals(ExpenseWords.THU) && !items.isEmpty() && items.size() <= ExpenseLimits.MAX_BATCH
                 && items.stream().mapToLong(Row::amount).sum() == total) return List.copyOf(items);
-        return List.of(new Row(transfer ? MediaMoneyMessages.CHUYEN_KHOAN : MediaMoneyMessages.HOA_DON,total,direction.equals(ExpenseWords.THU),today));
+        return List.of(new Row(transfer ? MediaMoneyMessages.CHUYEN_KHOAN : shop,total,direction.equals(ExpenseWords.THU),day));
+    }
+
+    /** Ngày in trên hóa đơn. Không có, đọc sai hoặc quá xa thì coi như hôm nay; người dùng còn xem lại trước khi lưu. */
+    private static LocalDate receiptDay(String text, LocalDate today) {
+        var match = MediaMoneyPatterns.PRINTED_DAY.matcher(text);
+        while (match.find()) {
+            int year = Integer.parseInt(match.group(3));
+            try {
+                var day = LocalDate.of(year < 100 ? 2000 + year : year, Integer.parseInt(match.group(2)), Integer.parseInt(match.group(1)));
+                if (!day.isAfter(today) && day.isAfter(today.minusDays(ExpenseLimits.RECEIPT_DAYS))) return day;
+            } catch (DateTimeException ex) {
+                // số trông giống ngày nhưng không phải, xem tiếp
+            }
+        }
+        return today;
+    }
+
+    /** Tên nơi bán thường nằm ở vài dòng đầu, không có số và không phải chữ “hóa đơn”. */
+    private static String shop(String text) {
+        return text.lines().map(l -> l.strip().replaceAll("\\s+", " ")).filter(l -> !l.isEmpty()).limit(ExpenseLimits.RECEIPT_HEADER_LINES)
+                .filter(l -> MediaMoneyPatterns.SHOP.matcher(l).matches() && !ChatLanguage.sensitive(l)
+                        && !MediaMoneyPatterns.NOT_SHOP.matcher(ChatLanguage.fold(l)).find())
+                .findFirst().orElse(MediaMoneyMessages.HOA_DON);
     }
 
     private static long digits(String text) {
