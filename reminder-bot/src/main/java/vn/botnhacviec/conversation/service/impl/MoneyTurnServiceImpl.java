@@ -1,6 +1,7 @@
 package vn.botnhacviec.conversation.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.conversation.constants.ConversationWords;
 import vn.botnhacviec.conversation.dto.ReadingTurn;
 import vn.botnhacviec.conversation.service.ChatCommandService;
 import vn.botnhacviec.conversation.service.ChoicePromptService;
@@ -10,6 +11,9 @@ import vn.botnhacviec.conversation.service.MoneyTurnService;
 import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.expense.service.ExpenseConversationService;
 import vn.botnhacviec.expense.service.TransactionInterpreterService;
+import vn.botnhacviec.feature.service.EntrySavedListener;
+
+import java.util.List;
 
 @Service
 public class MoneyTurnServiceImpl implements MoneyTurnService {
@@ -21,11 +25,12 @@ public class MoneyTurnServiceImpl implements MoneyTurnService {
     private final ReminderCommandService reminderCommandService;
     private final ChoicePromptService choicePromptService;
     private final LearnedPhraseService learned;
+    private final List<EntrySavedListener> savedListeners;
 
     public MoneyTurnServiceImpl(ExpenseConversationService spending, TransactionInterpreterService interpreter,
             ChatCommandService chatCommandService, ConversationMemoryService conversationMemoryService,
             ReminderCommandService reminderCommandService, ChoicePromptService choicePromptService,
-            LearnedPhraseService learned) {
+            LearnedPhraseService learned, List<EntrySavedListener> savedListeners) {
         this.spending = spending;
         this.interpreter = interpreter;
         this.chatCommandService = chatCommandService;
@@ -33,6 +38,7 @@ public class MoneyTurnServiceImpl implements MoneyTurnService {
         this.reminderCommandService = reminderCommandService;
         this.choicePromptService = choicePromptService;
         this.learned = learned;
+        this.savedListeners = savedListeners;
     }
 
     @Override
@@ -54,7 +60,11 @@ public class MoneyTurnServiceImpl implements MoneyTurnService {
         if (expense.isEmpty()) return false;
         if (learned.betterThan(t.ctx(), expense.get().text(), text) && t.understoodLate(text)) return true;
         conversationMemoryService.touchedMoney(t.account(), expense.get().text(), text, reminderCommandService.today(t.user()));
-        if (t.reply().send(choicePromptService.choices(t.uid(), t.account(), text, expense.get()))) spending.delivered(t.account(), t.msg().messageId());
+        if (t.reply().send(choicePromptService.choices(t.uid(), t.account(), text, expense.get()))) {
+            spending.delivered(t.account(), t.msg().messageId());
+            if (expense.get().buttons().stream().flatMap(List::stream).anyMatch(b -> b.data().startsWith(ConversationWords.ENTRY_BUTTON)))
+                savedListeners.forEach(l -> l.afterSaved(t.user()).ifPresent(t.reply()::send));
+        }
         return true;
     }
 }

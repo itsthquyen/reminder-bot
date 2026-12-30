@@ -21,7 +21,9 @@ import vn.botnhacviec.insight.constants.InsightWords;
 import vn.botnhacviec.insight.domain.MoneyAlertSetting;
 import vn.botnhacviec.insight.service.BudgetFocusService;
 import vn.botnhacviec.insight.service.MoneyAlertService;
+import vn.botnhacviec.insight.service.MoneyHabitService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
+import vn.botnhacviec.insight.utils.WeeklyButtons;
 import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.ledger.constants.ExpenseCategory;
 
@@ -52,9 +54,11 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
     private final FeatureContextService contexts;
     private final VietnameseTimeParser parser;
     private final ExpenseEntryService book;
+    private final MoneyHabitService habits;
 
     public MoneyReportHandlerImpl(MoneyAlertService alerts, SpendingInsightService insights, BudgetService budgets, BudgetFocusService topics,
-                                  FeatureContextService contexts, VietnameseTimeParser parser, ExpenseEntryService book) {
+                                  FeatureContextService contexts, VietnameseTimeParser parser, ExpenseEntryService book,
+                                  MoneyHabitService habits) {
         this.alerts = alerts;
         this.insights = insights;
         this.budgets = budgets;
@@ -62,6 +66,7 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         this.contexts = contexts;
         this.parser = parser;
         this.book = book;
+        this.habits = habits;
     }
 
     @Override
@@ -72,6 +77,8 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
     @Override
     public Optional<FeatureResult> handle(FeatureMessage message) {
         String said = message.folded();
+        var habit = habits.say(message);
+        if (habit.isPresent()) return habit;
         if (WEEKLY_ON.matcher(said).matches()) return Optional.of(turnOn(message));
         if (WEEKLY_OFF.matcher(said).matches()) return Optional.of(turnOff(message));
         if (WEEKLY_SHOW.matcher(said).matches() && said.contains(InsightWords.TUAN)) return Optional.of(show(message, message.today(), null));
@@ -82,6 +89,11 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         if (LIST_LIMITS.matcher(said).matches()) return Optional.of(FeatureResult.command(InsightMessages.LIMITS_COMMAND));
         String focus = topics.current(message);
         return focus == null ? alertLevel(message, null) : alertLevel(message, focus).or(() -> limit(message, focus)).or(() -> entries(message, focus));
+    }
+
+    @Override
+    public Optional<FeatureResult> press(FeatureMessage message, String data) {
+        return habits.press(message, data);
     }
 
     @Override
@@ -291,10 +303,11 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
 
     private FeatureResult show(FeatureMessage message, LocalDate day, String week) {
         contexts.open(message.accountId(), kind(), InsightConstants.WEEKLY_STEP, "");
-        return FeatureResult.of(InsightCodes.WEEKLY_REPORT_SHOW).with(ResultFields.WEEK, week).say(insights.weeklyReport(message.userId(), day, false));
+        return FeatureResult.of(InsightCodes.WEEKLY_REPORT_SHOW).with(ResultFields.WEEK, week)
+                .say(WeeklyButtons.under(insights.weeklyReport(message.userId(), day, false)));
     }
 
-    private static String describe(MoneyAlertSetting setting) {
+    static String describe(MoneyAlertSetting setting) {
         return InsightMessages.WEEKLY_ON.formatted(VnFormat.dayName(DayOfWeek.of(setting.getWeeklyDay())), VnFormat.time(setting.getWeeklyAt()));
     }
 }

@@ -36,7 +36,7 @@ public final class PersonalTables {
     /** Bảng con đứng trước bảng cha. */
     public static final List<Owned> OWNED = List.of(
             many("planner_closed_month","first_day"), many("planner_cash"), many("planner_break","starts_at"), many("planner_device","device_hash"),
-            many("reminder_nag"), one("reminder_nag_setting"), one("budget_alert_setting"), many("unusual_alert_log", "month_start", "category"), many("budget_alert_state", "month_start", "category"),
+            many("reminder_nag"), one("reminder_nag_setting"), one("money_habit"), one("budget_alert_setting"), many("unusual_alert_log", "month_start", "category"), many("budget_alert_state", "month_start", "category"),
             many("budget_excluded_entry"), many("medicine"), one("bank_profile"), many("timetable_exception"), many("timetable_slot"), many("weather_rule"), one("rain_alert_setting"), many("rain_alert_time"),
             many("vehicle"), many("focus_session"), many("focus_round"), one("focus_goal"), many("kept_item"), one("calendar_feed"), many("price_watch"), one("price_watch_setting"),
             many("health_metric"), one("health_setting"), many("journal_entry", "entry_date"), one("journal_setting"), many("flashcard_review"), many("flashcard"), many("flashcard_deck"), one("flashcard_setting"),

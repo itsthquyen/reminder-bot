@@ -19,6 +19,7 @@ import vn.botnhacviec.insight.repository.MoneyAlertSettingRepository;
 import vn.botnhacviec.insight.repository.SpendingAlertRepository;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
+import vn.botnhacviec.insight.utils.WeeklyButtons;
 import vn.botnhacviec.language.utils.SpendingText;
 import vn.botnhacviec.user.repository.AppUserRepository;
 
@@ -108,7 +109,7 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
             if (now.isBefore(due) || now.isAfter(due.plusMinutes(InsightConstants.WEEKLY_WINDOW_MINUTES))) continue;
             Integer claimed = transactions.execute(tx -> settings.claimWeekly(setting.getUserId(), now.toLocalDate()));
             if (claimed == null || claimed == 0) continue;
-            notifications.send(setting.getUserId(), OutgoingMessage.of(insights.weeklyReport(setting.getUserId(), now.toLocalDate(),
+            notifications.send(setting.getUserId(), WeeklyButtons.under(insights.weeklyReport(setting.getUserId(), now.toLocalDate(),
                     setting.isWeeklyShort())), FeatureKind.MONEY_REPORT, InsightConstants.WEEKLY_STEP, "");
             sent++;
         }
