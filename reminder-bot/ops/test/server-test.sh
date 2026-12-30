@@ -109,7 +109,7 @@ ok "không khởi động được thì giữ bản cũ" "$(cut -d' ' -f3 .ban)"
 at 12:30; tick; ok "bản lỗi không tải lại" "$(ls .cho 2>/dev/null)" ""
 echo lech > "$T/broken"; release 1799200000 ban-lech; tick; at 03:00; tick; ok "lệch số liệu thì giữ bản cũ" "$(cut -d' ' -f3 .ban)" ban-moi
 echo that > "$T/broken"; release 1799300000 ban-loi-that; at 12:40; tick; at 03:00; tick
-ok "lỗi lúc chạy thật thì quay lại" "$(cut -d' ' -f3 .ban)" ban-moi; ok "gắn lại ảnh cũ" "$(grep -c 'tag bot-app-truoc bot-app' "$T/calls")" 1
+ok "lỗi lúc chạy thật thì quay lại" "$(cut -d' ' -f3 .ban)" ban-moi; ok "xóa luôn bản sao dữ liệu" "$(grep -c 'docker rm -f botthu' "$T/calls")" 0; has "xóa kèm volume" "docker rm -f -v botthu-app botthu-db" "$T/calls"; ok "gắn lại ảnh cũ" "$(grep -c 'tag bot-app-truoc bot-app' "$T/calls")" 1
 echo 0 > "$T/broken"; release 1799400000 ban-tot; at 12:50; tick; at 03:00; tick; ok "bản sau vẫn lên được" "$(cut -d' ' -f3 .ban)" ban-tot
 sh ops/release.sh lui > "$T/lui" 2>&1; has "lùi tay được" "Đã quay lại bản trước" "$T/lui"; at 13:00; tick; ok "lùi rồi thì không tự lên lại" "$(ls .cho 2>/dev/null)" ""
 ;;

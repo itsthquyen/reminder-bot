@@ -18,7 +18,8 @@ fi
 counts='select (select count(*) from app_user),(select count(*) from reminder),(select count(*) from spending_entry)'
 live() { docker compose exec -T db sh -c "psql -tAU \$POSTGRES_USER botnhacviec -c \"$counts\"" </dev/null; }
 cleanup() {
-  docker rm -f botthu-app botthu-db >/dev/null 2>&1 || :
+  # -v: database thử chứa bản sao dữ liệu thật, phải xóa cùng container chứ không để lại trên ổ đĩa
+  docker rm -f -v botthu-app botthu-db >/dev/null 2>&1 || :
   docker network rm botthu >/dev/null 2>&1 || :
   rm -rf .dong-goi
 }
