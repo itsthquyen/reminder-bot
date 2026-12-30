@@ -90,6 +90,16 @@ public class TelegramAdapter implements ChannelAdapter {
     }
 
     @Override
+    public boolean reachable() {
+        try {
+            return api.getMe() != null;
+        } catch (TelegramApiException e) {
+            log.warn("Telegram không trả lời: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
     public void sendVoice(String chatId, byte[] ogg) {
         api.uploadVoice(chatId, ogg);
     }

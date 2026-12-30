@@ -41,6 +41,11 @@ public interface ChannelAdapter {
         send(callback.externalChatId(), message);
     }
 
+    /** Hỏi thử nền tảng xem mã truy cập còn dùng được và mạng còn thông không. */
+    default boolean reachable() {
+        return true;
+    }
+
     /** Nền tảng có nút bấm không. Không có → bot gửi "1 = …, 2 = …" và hiểu khi người dùng trả lời số. */
     default boolean supportsButtons() {
         return true;

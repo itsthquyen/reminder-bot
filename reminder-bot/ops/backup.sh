@@ -53,6 +53,8 @@ save() {
   mv "$candidate" "$root/$stamp"
   work=''
   echo "Backup complete $stamp"
+  # Cho bot biết sao lưu còn chạy. Bảng này có từ bản V44, bản cũ hơn thì bỏ qua.
+  psql -X -q -c 'insert into backup_log(finished_at) values (now())' >/dev/null 2>&1 || echo "Backup log not written" >&2
   find "$root" -mindepth 1 -maxdepth 1 -type d -name '????????T??????Z' | sort -r | tail -n +15 |
   while IFS= read -r old; do
     echo "$old" | grep -Eq '^/backups/[0-9]{8}T[0-9]{6}Z$' && test -f "$old/SHA256SUMS" && rm -rf -- "$old"
