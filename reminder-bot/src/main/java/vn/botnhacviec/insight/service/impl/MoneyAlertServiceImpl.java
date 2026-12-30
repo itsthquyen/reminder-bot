@@ -1,5 +1,6 @@
 package vn.botnhacviec.insight.service.impl;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -10,6 +11,8 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TimeUnits;
 import vn.botnhacviec.feature.constants.FeatureKind;
+import vn.botnhacviec.feature.constants.NoticeTopic;
+import vn.botnhacviec.feature.dto.NoticeSent;
 import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.insight.constants.InsightConstants;
 import vn.botnhacviec.insight.constants.InsightMessages;
@@ -41,11 +44,12 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
     private final AppUserRepository users;
     private final TimeProvider time;
     private final TransactionTemplate transactions;
+    private final ApplicationEventPublisher events;
     private Instant unusualCheckedAt = Instant.EPOCH;
 
     public MoneyAlertServiceImpl(MoneyAlertSettingRepository settings, SpendingAlertRepository alerts, BudgetExclusionRepository exclusions,
                                  BudgetService budgets, SpendingInsightService insights, UserNotificationService notifications,
-                                 AppUserRepository users, TimeProvider time, TransactionTemplate transactions) {
+                                 AppUserRepository users, TimeProvider time, TransactionTemplate transactions, ApplicationEventPublisher events) {
         this.settings = settings;
         this.alerts = alerts;
         this.exclusions = exclusions;
@@ -55,6 +59,7 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
         this.users = users;
         this.time = time;
         this.transactions = transactions;
+        this.events = events;
     }
 
     @Override
@@ -99,6 +104,18 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<Long> monthlyReaders() {
+        return settings.findByMonthlyOnTrue().stream().map(MoneyAlertSetting::getUserId).toList();
+    }
+
+    @Override
+    @Transactional
+    public boolean claimMonthly(long userId, LocalDate day) {
+        return settings.claimMonthly(userId, day) == 1;
+    }
+
+    @Override
     public int sendWeekly() {
         int sent = 0;
         // Hai ngày liền kề vì người ở múi giờ khác có thể đã sang ngày
@@ -111,6 +128,7 @@ public class MoneyAlertServiceImpl implements MoneyAlertService {
             if (claimed == null || claimed == 0) continue;
             notifications.send(setting.getUserId(), WeeklyButtons.under(insights.weeklyReport(setting.getUserId(), now.toLocalDate(),
                     setting.isWeeklyShort())), FeatureKind.MONEY_REPORT, InsightConstants.WEEKLY_STEP, "");
+            events.publishEvent(new NoticeSent(setting.getUserId(), NoticeTopic.WEEKLY, now.toLocalDate()));
             sent++;
         }
         return sent;

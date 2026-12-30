@@ -37,6 +37,12 @@ public class MoneyAlertSetting {
     @Column(name = "last_weekly_on")
     private LocalDate lastWeeklyOn;
 
+    @Column(name = "monthly_on", nullable = false)
+    private boolean monthlyOn;
+
+    @Column(name = "last_monthly_on")
+    private LocalDate lastMonthlyOn;
+
     @Column(name = "weekly_short", nullable = false)
     private boolean weeklyShort;
 
@@ -70,6 +76,12 @@ public class MoneyAlertSetting {
     }
 
     public Long getUserId() { return userId; }
+
+    public boolean isMonthlyOn() { return monthlyOn; }
+
+    public void setMonthlyOn(boolean monthlyOn) { this.monthlyOn = monthlyOn; }
+
+    public LocalDate getLastMonthlyOn() { return lastMonthlyOn; }
 
     public int getPercent() { return percent; }
 

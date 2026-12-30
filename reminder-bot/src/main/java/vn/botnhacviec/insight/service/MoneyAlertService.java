@@ -3,6 +3,7 @@ package vn.botnhacviec.insight.service;
 import vn.botnhacviec.insight.domain.MoneyAlertSetting;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.function.Consumer;
 
 /** Lựa chọn báo tiền của người dùng và việc tự báo theo giờ. */
@@ -23,6 +24,12 @@ public interface MoneyAlertService {
 
     /** Không tính một khoản vào hạn mức, hoặc tính lại. */
     void excludeFromBudget(long userId, long entryId, boolean excluded);
+
+    /** Những người muốn nhận tổng kết tháng. */
+    List<Long> monthlyReaders();
+
+    /** Giành quyền gửi tổng kết tháng trong ngày này. False nếu đã gửi. */
+    boolean claimMonthly(long userId, LocalDate day);
 
     /** Gửi các tổng kết tuần đã tới giờ. Trả về số người nhận. */
     int sendWeekly();

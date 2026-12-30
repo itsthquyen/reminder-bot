@@ -22,6 +22,7 @@ public final class TelegramConfigMessages {
     public static final String TIM_GHI_CHU_VD_WIFI = "Tìm ghi chú, vd: /tim wifi";
     public static final String HOI_TRO_LY_VD_PASS = "Hỏi trợ lý, vd: /hoi pass wifi nhà Nam";
     public static final String MO_DASHBOARD_TREN_WEB = "Mở dashboard trên web";
+    public static final String BAT_TAT_VIEC_TU_LAM = "Bật tắt những việc bot tự làm";
     public static final String XEM_CAI_DAT = "Xem cài đặt";
     public static final String GIO_TOM_TAT_BUOI_SANG = "Giờ tóm tắt buổi sáng, vd: /tomtat 07:00";
     public static final String GIO_KHONG_LAM_PHIEN_VD = "Giờ không làm phiền, vd: /yenlang 23:00-06:00";

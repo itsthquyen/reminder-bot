@@ -38,6 +38,8 @@ public final class InsightMessages {
     public static final String ALERT_ONCE = "Được, mỗi hạn mức mình chỉ báo một lần khi sắp hết và một lần khi hết.";
     public static final String REPEATED = "Đã đặt luôn hạn mức tháng sau: %s %s. Các tháng sau nữa bạn đặt lại giúp mình.";
     public static final String RAISE_COMMAND = "đặt ngân sách %s %d đồng";
+    /** Đơn vị ghép sau số tiền trong câu lệnh. */
+    public static final String DONG = " đồng";
     public static final String TOTAL_COMMAND = "đặt ngân sách tất cả %s";
     public static final String NO_LIMIT_TO_RAISE = "Chưa có hạn mức nào để nâng. Ví dụ “đặt ngân sách ăn uống 3tr”.";
 

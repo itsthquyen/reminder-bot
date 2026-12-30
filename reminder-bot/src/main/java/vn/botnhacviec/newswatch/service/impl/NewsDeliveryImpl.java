@@ -1,10 +1,13 @@
 package vn.botnhacviec.newswatch.service.impl;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.utils.VnFormat;
+import vn.botnhacviec.feature.constants.NoticeTopic;
+import vn.botnhacviec.feature.dto.NoticeSent;
 import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.newswatch.constants.DigestTime;
 import vn.botnhacviec.newswatch.constants.NewsFormat;
@@ -31,6 +34,7 @@ import vn.botnhacviec.webpush.service.WebPushService;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -57,10 +61,11 @@ public class NewsDeliveryImpl implements NewsDelivery {
     private final NewsFetcher fetcher;
     private final TimeProvider time;
     private final TransactionTemplate tx;
+    private final ApplicationEventPublisher events;
     private final Map<Long, Instant> paused = new ConcurrentHashMap<>();
 
     public NewsDeliveryImpl(NewsRepository news, NewsReaderRepository readers, AppUserRepository users, UserNotificationService notifications,
-            WebPushService push, NewsFetcher fetcher, TimeProvider time, TransactionTemplate tx) {
+            WebPushService push, NewsFetcher fetcher, TimeProvider time, TransactionTemplate tx, ApplicationEventPublisher events) {
         this.news = news;
         this.readers = readers;
         this.users = users;
@@ -69,6 +74,7 @@ public class NewsDeliveryImpl implements NewsDelivery {
         this.fetcher = fetcher;
         this.time = time;
         this.tx = tx;
+        this.events = events;
     }
 
     /** Một chuyện sắp gửi và cách gửi: vì là tin lớn, hay vì có từ khóa. */
@@ -213,7 +219,10 @@ public class NewsDeliveryImpl implements NewsDelivery {
             return true;
         }));
         if (!mine || choice.stories().isEmpty()) return 0;
-        if (notifications.send(userId, NewsView.digest(title, choice.chosen(), choice.more()))) return 1;
+        if (notifications.send(userId, NewsView.digest(title, choice.chosen(), choice.more()))) {
+            events.publishEvent(new NoticeSent(userId, NoticeTopic.NEWS, LocalDate.parse(slot.substring(0, slot.indexOf('/')))));
+            return 1;
+        }
         giveBack(userId, choice.stories(), now);
         readers.releaseDigest(userId);
         return 0;

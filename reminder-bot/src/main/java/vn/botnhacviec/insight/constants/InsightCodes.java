@@ -40,6 +40,9 @@ public final class InsightCodes {
     public static final String UNUSUAL_STATUS = "UNUSUAL_STATUS";
     public static final String EVENING_LOG_OFF = "EVENING_LOG_OFF";
     public static final String EVENING_LOG_ON = "EVENING_LOG_ON";
+    public static final String MONTHLY_REPORT_OFF = "MONTHLY_REPORT_OFF";
+    public static final String MONTHLY_REPORT_ON = "MONTHLY_REPORT_ON";
+    public static final String MONTHLY_REPORT_SHOW = "MONTHLY_REPORT_SHOW";
     public static final String WEEKLY_REPORT_OFF = "WEEKLY_REPORT_OFF";
     public static final String WEEKLY_REPORT_ON = "WEEKLY_REPORT_ON";
     public static final String WEEKLY_REPORT_SET = "WEEKLY_REPORT_SET";

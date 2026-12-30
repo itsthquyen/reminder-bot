@@ -15,8 +15,15 @@ public interface MoneyAlertSettingRepository extends JpaRepository<MoneyAlertSet
 
     List<MoneyAlertSetting> findByUnusualTrueAndUnusualNowTrue();
 
+    List<MoneyAlertSetting> findByMonthlyOnTrue();
+
     /** Giành quyền gửi tổng kết của ngày này. Trả về 0 nếu tiến trình khác đã gửi. */
     @Modifying
     @Query("update MoneyAlertSetting s set s.lastWeeklyOn = :day where s.userId = :userId and (s.lastWeeklyOn is null or s.lastWeeklyOn < :day)")
     int claimWeekly(@Param("userId") long userId, @Param("day") LocalDate day);
+
+    /** Như trên, cho tổng kết tháng. */
+    @Modifying
+    @Query("update MoneyAlertSetting s set s.lastMonthlyOn = :day where s.userId = :userId and (s.lastMonthlyOn is null or s.lastMonthlyOn < :day)")
+    int claimMonthly(@Param("userId") long userId, @Param("day") LocalDate day);
 }

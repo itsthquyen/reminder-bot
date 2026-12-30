@@ -51,6 +51,7 @@ public class TelegramConfig {
             Map.of("command", "tim", "description", TelegramConfigMessages.TIM_GHI_CHU_VD_WIFI),
             Map.of("command", "hoi", "description", TelegramConfigMessages.HOI_TRO_LY_VD_PASS),
             Map.of("command", "dangnhap", "description", TelegramConfigMessages.MO_DASHBOARD_TREN_WEB),
+            Map.of("command", "tudong", "description", TelegramConfigMessages.BAT_TAT_VIEC_TU_LAM),
             Map.of("command", "caidat", "description", TelegramConfigMessages.XEM_CAI_DAT),
             Map.of("command", "tomtat", "description", TelegramConfigMessages.GIO_TOM_TAT_BUOI_SANG),
             Map.of("command", "yenlang", "description", TelegramConfigMessages.GIO_KHONG_LAM_PHIEN_VD),

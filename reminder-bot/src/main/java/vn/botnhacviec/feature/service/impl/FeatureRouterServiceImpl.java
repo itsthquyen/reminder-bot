@@ -13,6 +13,7 @@ import vn.botnhacviec.feature.dto.FeatureActed;
 import vn.botnhacviec.feature.dto.FeatureFailed;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.dto.FeatureResult;
+import vn.botnhacviec.feature.dto.FeatureUsed;
 import vn.botnhacviec.feature.service.AbsorbGuardService;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.feature.service.FeatureHandler;
@@ -58,11 +59,11 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
         if (talking.isPresent()) for (var handler : handlers) {
             if (handler.kind() != talking.get().kind()) continue;
             var result = attempt(handler, () -> handler.followUp(message, talking.get()));
-            if (result.isPresent()) return announce(message, result.get());
+            if (result.isPresent()) return announce(message, handler, result.get());
         }
         for (var handler : handlers) {
             var result = attempt(handler, () -> handler.handle(message));
-            if (result.isPresent()) return announce(message, result.get());
+            if (result.isPresent()) return announce(message, handler, result.get());
         }
         if (talking.isPresent() && !guard.isOrder(talking.get().kind(), text)) for (var handler : handlers) {
             if (handler.kind() != talking.get().kind()) continue;
@@ -88,7 +89,7 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
         if (parts.length < 3) return Optional.empty();
         var message = FeatureMessage.of(context, parts[2], time.nowIn(context.user().zone()));
         return handlers.stream().filter(h -> h.kind().key().equals(parts[1])).findFirst()
-                .flatMap(h -> h.press(message, parts[2])).flatMap(result -> announce(message, result));
+                .flatMap(h -> h.press(message, parts[2]).flatMap(result -> announce(message, h, result)));
     }
 
     /** Một tính năng lỗi thì bỏ qua nó, để người dùng vẫn được trả lời. */
@@ -100,6 +101,11 @@ public class FeatureRouterServiceImpl implements FeatureRouterService {
             events.publishEvent(new FeatureFailed(handler.kind(), e));
             return Optional.empty();
         }
+    }
+
+    private Optional<FeatureResult> announce(FeatureMessage message, FeatureHandler used, FeatureResult result) {
+        events.publishEvent(new FeatureUsed(message.userId(), used.kind()));
+        return announce(message, result);
     }
 
     private Optional<FeatureResult> announce(FeatureMessage message, FeatureResult result) {

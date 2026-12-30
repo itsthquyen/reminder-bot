@@ -22,6 +22,7 @@ import vn.botnhacviec.insight.domain.MoneyAlertSetting;
 import vn.botnhacviec.insight.service.BudgetFocusService;
 import vn.botnhacviec.insight.service.MoneyAlertService;
 import vn.botnhacviec.insight.service.MoneyHabitService;
+import vn.botnhacviec.insight.service.MonthlyReportService;
 import vn.botnhacviec.insight.service.SpendingInsightService;
 import vn.botnhacviec.insight.utils.WeeklyButtons;
 import vn.botnhacviec.language.time.VietnameseTimeParser;
@@ -55,10 +56,11 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
     private final VietnameseTimeParser parser;
     private final ExpenseEntryService book;
     private final MoneyHabitService habits;
+    private final MonthlyReportService monthly;
 
     public MoneyReportHandlerImpl(MoneyAlertService alerts, SpendingInsightService insights, BudgetService budgets, BudgetFocusService topics,
                                   FeatureContextService contexts, VietnameseTimeParser parser, ExpenseEntryService book,
-                                  MoneyHabitService habits) {
+                                  MoneyHabitService habits, MonthlyReportService monthly) {
         this.alerts = alerts;
         this.insights = insights;
         this.budgets = budgets;
@@ -67,6 +69,7 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         this.parser = parser;
         this.book = book;
         this.habits = habits;
+        this.monthly = monthly;
     }
 
     @Override
@@ -79,6 +82,8 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
         String said = message.folded();
         var habit = habits.say(message);
         if (habit.isPresent()) return habit;
+        var month = monthly.say(message);
+        if (month.isPresent()) return month;
         if (WEEKLY_ON.matcher(said).matches()) return Optional.of(turnOn(message));
         if (WEEKLY_OFF.matcher(said).matches()) return Optional.of(turnOff(message));
         if (WEEKLY_SHOW.matcher(said).matches() && said.contains(InsightWords.TUAN)) return Optional.of(show(message, message.today(), null));
@@ -93,7 +98,7 @@ public class MoneyReportHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
-        return habits.press(message, data);
+        return monthly.press(message, data).or(() -> habits.press(message, data));
     }
 
     @Override

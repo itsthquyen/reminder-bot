@@ -75,6 +75,7 @@ public final class NewsWatchMessages {
     public static final String BROKEN_LIST = "\n• Đang hỏng: %s";
     public static final String AND = " và ";
     /** Tên gọi trong câu lệnh: “tin chính trị”, hoặc “tin hot” khi nói về mọi chủ đề. */
+    public static final String NOTICE_WHEN = "chính trị và AI, tin lớn báo ngay, còn lại gom 7:00, 12:00, 20:00";
     public static final String CALLED = "tin %s";
     public static final String CALLED_ALL = "tin hot";
 
