@@ -12,14 +12,18 @@ if [ $# = 0 ]; then
   [ $bad = 0 ] && echo "ĐẠT HẾT"; exit $bad
 fi
 OPS=$PWD; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-bad=0; ok() { if [ "$2" = "$3" ]; then echo "  đạt: $1"; else echo "  HỎNG: $1 · mong “$3” · được “$2”"; bad=$((bad + 1)); fi; }
-has() { if grep -qF -- "$2" "$3" 2>/dev/null; then echo "  đạt: $1"; else echo "  HỎNG: $1 · không thấy “$2”"; bad=$((bad + 1)); fi; }
+bad=0
+wrong() { # trên GitHub thì hiện luôn trên trang kết quả, khỏi phải mở nhật ký
+  echo "  HỎNG: $1"; bad=$((bad + 1)); [ -z "${GITHUB_ACTIONS:-}" ] || echo "::error title=server-test::${1//$'\n'/%0A}"
+}
+ok() { if [ "$2" = "$3" ]; then echo "  đạt: $1"; else wrong "$1 · mong “$3” · được “$2”"; fi; }
+has() { if grep -qF -- "$2" "$3" 2>/dev/null; then echo "  đạt: $1"; else wrong "$1 · không thấy “$2”"; fi; }
 
 fresh() { # một máy chủ giả mới tinh
   cd "$T"; rm -rf bot web bin; mkdir -p bot/ops web bin bot/.tu-lo
   cp "$OPS"/server/*.sh "$OPS"/{backup,offsite}.sh bot/ops/
   printf 'TELEGRAM_BOT_TOKEN=123:abc\nAPP_ADMIN_TELEGRAM_IDS=777\n' > bot/.env
-  echo 200 > health; echo running > status; echo 100000 > age; : > sent; : > calls; echo 0 > broken; echo 12:00 > clock; echo 3 > weekday; "$REAL_DATE" -u +%Y%m%dT%H%M%SZ > stamp
+  echo 200 > health; echo running > status; echo 100000 > age; : > sent; : > calls; echo 0 > broken; echo 12:00 > clock; echo 3 > weekday; echo 0 > second; "$REAL_DATE" -u +%Y%m%dT%H%M%SZ > stamp
   cat > bin/docker <<'D'
 #!/usr/bin/env bash
 echo "docker $*" >> "$T/calls"
@@ -56,9 +60,11 @@ case $url in
   *releases/download/*) [ -f "$T/web/${url##*/}" ] && cp "$T/web/${url##*/}" "$out" || exit 22;;
 esac
 C
+  # Tên tệp jar cũ tính tới giây. Máy nhanh thay mấy bản trong cùng một giây, nên ở đây mỗi lần hỏi là một giây mới
   cat > bin/date <<'E'
 #!/usr/bin/env bash
-c=$(cat "$T/clock"); case "$*" in +%H%M) echo "${c/:/}";; +%H) echo "${c%:*}";; +%H:%M) echo "$c";; +%u) cat "$T/weekday";; *) exec "$REAL_DATE" "$@";; esac
+c=$(cat "$T/clock"); case "$*" in +%H%M) echo "${c/:/}";; +%H) echo "${c%:*}";; +%H:%M) echo "$c";; +%u) cat "$T/weekday";;
+  +%Y%m%d-%H%M%S) n=$(($(cat "$T/second") + 1)); echo $n > "$T/second"; printf '20260101-%06d\n' $n;; *) exec "$REAL_DATE" "$@";; esac
 E
   printf '#!/usr/bin/env bash\nexit 0\n' > bin/sleep; cp bin/sleep bin/flock; cp bin/sleep bin/nice
   printf '#!/usr/bin/env bash\nexec "$@"\n' > bin/nice
