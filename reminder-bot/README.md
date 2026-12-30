@@ -28,6 +28,7 @@ Bot đọc tiếng Việt bằng bộ luật và mô hình nhỏ chạy ngay tro
 | Kế hoạch | Lịch hẹn có thời lượng, giờ trống, dự án, ca trực, dòng tiền | `/plan` |
 | Cuộc sống | Thuốc, sức khỏe, phòng trọ, xe, thời khóa biểu, đi chợ, thời tiết, giá vàng | `mai có mưa không` |
 | Nhóm chat | Giao việc, bình chọn, quỹ, tổng kết tuần | `/giao @nam làm slide thứ 5 20h` |
+| Tự động | Tự ghi giao dịch ngân hàng, tự ghi tiền nhà hằng tháng, tổng kết tuần và tháng, bật tắt bằng một câu | `bật tự động` |
 | Tin nóng | Chính trị và AI: báo ngay tin lớn, gom tin còn lại ba lần mỗi ngày | `bật tin hot` |
 | Trang web | Lịch, thu chi, ghi chú, việc nhóm, cài đặt | `/dangnhap` |
 
@@ -112,7 +113,7 @@ reminder-bot/
 ├── frontend/                       giao diện web React
 ├── scripts/                        tạo bộ câu và train mô hình (Node)
 ├── media-runtime/                  đọc ảnh và nhận giọng nói
-└── ops/                            sao lưu
+└── ops/                            sao lưu, đưa lên máy chủ, phần máy chủ tự lo
 ```
 
 Các gói chính:
@@ -127,6 +128,7 @@ Các gói chính:
 | `ledger` | Sổ thu chi: các gói khác muốn ghi khoản tiền thì đi qua đây |
 | `guard` | Chặn spam và khóa PIN |
 | `feature` | Khung chung để thêm một tính năng |
+| `bankfeed`, `autoledger`, `autopilot` | Nhận tin ngân hàng, tự ghi sổ, bảng bật tắt những việc bot tự làm |
 | `reminder`, `expense`, `debt`, `wallet`, `budget`, `note`, `planner`, `team` | Các tính năng lớn |
 | `account`, `dashboard`, `config` | Đăng nhập, trang web, cấu hình |
 
@@ -181,7 +183,7 @@ Thêm nền tảng chat mới thì viết một `ChannelAdapter` và đổi tin 
 mvn test
 ```
 
-Hơn 12.600 ca, chạy vài phút và không cần cài thêm gì. Chạy riêng một lớp:
+Hơn 12.800 ca, chạy vài phút và không cần cài thêm gì. Chạy riêng một lớp:
 
 ```powershell
 mvn test "-Dtest=VietnameseTimeParserTest"
@@ -192,6 +194,7 @@ mvn test "-Dtest=VietnameseTimeParserTest"
 | `VietnameseTimeParserTest` | Câu có ngày giờ. Gặp câu bot hiểu sai thì thêm một dòng vào đây |
 | `BotFlowTest`, `AssistantFlowTest` | Cả luồng từ tin nhắn tới câu trả lời |
 | `WrongWriteTest` | Những câu từng làm bot ghi sai dữ liệu |
+| `AutoLedgerFlowTest` | Từ lúc điện thoại chuyển tin ngân hàng tới bảng buổi tối |
 | `CodeRulesTest` | Quy tắc cấu trúc mã |
 | `ModuleBoundaryTest` | Các gói không gọi vòng và không chạm `impl` của nhau |
 
@@ -204,6 +207,8 @@ scripts/reply-snapshot.sh chup /tmp/truoc
 scripts/reply-snapshot.sh chup /tmp/sau
 scripts/reply-snapshot.sh so /tmp/truoc /tmp/sau
 ```
+
+Các tệp chạy trên máy chủ có phép thử riêng, dùng Docker giả nên chạy được ở đâu cũng được: `bash ops/test/server-test.sh`.
 
 Để chạy với PostgreSQL thật, đặt `TEST_DB_URL`, `TEST_DB_USER` và `TEST_DB_PASSWORD` trỏ tới một cơ sở dữ liệu **trống**, vì kiểm thử có tạo và xóa dữ liệu.
 
@@ -229,6 +234,14 @@ docker compose logs --tail=50 app backup
 Bot tự đăng ký webhook, Caddy tự lấy chứng chỉ HTTPS, dữ liệu được sao lưu mỗi ngày vào `./backups`. Không có tên miền thì để `TELEGRAM_MODE=polling` và chạy `docker compose up -d --build db app`.
 
 > **Giữ `NOTES_ENCRYPTION_KEY` ở một nơi an toàn ngoài máy chủ.** Mất khóa là không đọc lại được ghi chú và các nội dung đã mã hóa.
+
+Lần sau đưa bản mới lên bằng một lệnh, chạy từ máy phát triển. Lệnh này thử trên bản sao dữ liệu trước, đạt mới thay, lỗi thì quay lại bản cũ:
+
+```bash
+DEPLOY_HOST=user@may-chu ops/deploy.sh
+```
+
+Muốn máy chủ **tự lên bản mới**, tự bật lại khi bot treo: chạy một lần `DEPLOY_HOST=user@may-chu ops/deploy.sh tu-lo`. Từ đó mỗi khi nhánh `main` có mã mới và đạt kiểm thử, GitHub tạo bản phát hành, 3 giờ sáng máy chủ tự lấy về thay. Chi tiết ở [tài liệu 38](../Documents/38-HUONG-DAN-TU-DONG.md).
 
 Trước khi mở cho nhiều người dùng, xem [DEPLOY.md](DEPLOY.md): phân quyền, sao lưu, diễn tập khôi phục.
 
@@ -259,6 +272,7 @@ Trước khi mở cho nhiều người dùng, xem [DEPLOY.md](DEPLOY.md): phân 
 | `HEARTBEAT_URL`, `HEARTBEAT_BACKUP_URL` | trống | Báo nhịp cho dịch vụ giám sát, xem [DEPLOY.md](DEPLOY.md) |
 | `GOLD_PRICE_KEY` | trống | Khóa lấy giá vàng |
 | `BANK_FEED_ENABLED` | `false` | Nhận giao dịch ngân hàng qua SePay |
+| `PHONE_FEED_ENABLED` | `true` | Nhận tin ngân hàng do điện thoại của người dùng tự chuyển tới |
 | `VOICE_REPLY_ENABLED` | `false` | Trả lời bằng giọng nói |
 
 Danh sách đầy đủ kèm chú thích nằm trong [.env.example](.env.example). Cách lấy khóa Telegram, Zalo và tên miền ở [hướng dẫn cấu hình](../Documents/02-HUONG-DAN-CAU-HINH.md).
@@ -268,6 +282,7 @@ Danh sách đầy đủ kèm chú thích nằm trong [.env.example](.env.example
 | Muốn | Đọc |
 |---|---|
 | Biết hết cách nói với bot | [31 · Hướng dẫn sử dụng](../Documents/31-HUONG-DAN-SU-DUNG-BOT.md) |
+| Nối ngân hàng, để bot tự ghi, tự báo | [38 · Hướng dẫn phần tự động](../Documents/38-HUONG-DAN-TU-DONG.md) |
 | Dùng `/plan` | [24 · Hướng dẫn /plan](../Documents/24-HUONG-DAN-PLAN.md) |
 | Hiểu quy tắc mã | [16 · Kế hoạch refactor](../Documents/16-KE-HOACH-REFACTOR.md) |
 | Train lại phần hiểu ngữ cảnh | [30 · Train ngữ cảnh](../Documents/30-TRAIN-NGU-CANH-100000-DOAN.md) |
