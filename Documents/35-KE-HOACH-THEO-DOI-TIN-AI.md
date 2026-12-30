@@ -2,6 +2,8 @@
 
 > Lập ngày 30/12/2026. Các nguồn dưới đây đã được gọi thử thật từ máy chủ của bot trong ngày này.
 
+> **Đã mở rộng:** bot theo dõi cả tin chính trị, bản gom có thêm buổi 7:00, và một câu “bật tin hot” bật cả hai. Cách dùng, nguồn và cách chấm điểm hiện nay nằm ở [tài liệu 36](36-TIN-NONG-CHINH-TRI-VA-AI.md). Phần dưới là kế hoạch ban đầu cho tin AI.
+
 ## Tình trạng (30/12/2026)
 
 **Đợt 1, 3 và 4 đã viết xong mã. Chưa đưa lên máy chủ, chưa gửi tin thật nào.** Đợt 2 cần bot chạy thật 7 ngày để chỉnh theo phản hồi của bạn.
