@@ -99,6 +99,7 @@ app:
     api-key: ${ANTHROPIC_API_KEY:}
     model: ${AI_MODEL:claude-opus-5-5}
     effort: ${AI_EFFORT:medium}
+    monthly-limit: ${AI_MONTHLY_LIMIT:1000}   # số câu khó cả bot được hỏi AI mỗi tháng
 
   notes:
     encryption-key: ${NOTES_ENCRYPTION_KEY:}

@@ -4,7 +4,7 @@ public final class AiHelpConstants {
 
     public static final int DAILY_LIMIT = 10;
     public static final int MAX_DAILY_LIMIT = 50;
-    /** Trần cho cả bot mỗi tháng, để hóa đơn không vượt ngoài dự tính. */
+    /** Trần mặc định cho cả bot mỗi tháng, đổi bằng AI_MONTHLY_LIMIT. */
     public static final int MONTHLY_LIMIT = 1000;
     public static final int MAX_TEXT = 300;
     public static final int MAX_COMMAND = 200;

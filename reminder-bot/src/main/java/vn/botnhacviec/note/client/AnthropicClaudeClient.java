@@ -131,7 +131,7 @@ public class AnthropicClaudeClient implements ClaudeClient {
 
     /** Các model có fallback phía server (Haiku thì không). */
     public static boolean supportsServerFallbacks(String model) {
-        return model.startsWith("claude-opus-5") || model.startsWith("claude-sonnet-5-5")
+        return model.startsWith("claude-opus-5") || model.startsWith("claude-sonnet-5-5") || model.startsWith("claude-sonnet-5-6")
                 || model.startsWith("claude-fable-5");
     }
 }

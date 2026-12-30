@@ -1,6 +1,7 @@
 package vn.botnhacviec.aihelp.service.impl;
 
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.aihelp.constants.AiHelpConstants;
@@ -22,11 +23,15 @@ public class AiHelpServiceImpl implements AiHelpService {
     private final AiSettingRepository settings;
     private final AiRequestRepository requests;
     private final ObjectProvider<ClaudeClient> claude;
+    /** Trần cho cả bot mỗi tháng, để hóa đơn không vượt ngoài dự tính. */
+    private final int monthlyLimit;
 
-    public AiHelpServiceImpl(AiSettingRepository settings, AiRequestRepository requests, ObjectProvider<ClaudeClient> claude) {
+    public AiHelpServiceImpl(AiSettingRepository settings, AiRequestRepository requests, ObjectProvider<ClaudeClient> claude,
+            @Value("${app.ai.monthly-limit:" + AiHelpConstants.MONTHLY_LIMIT + "}") int monthlyLimit) {
         this.settings = settings;
         this.requests = requests;
         this.claude = claude;
+        this.monthlyLimit = monthlyLimit;
     }
 
     @Override
@@ -59,7 +64,7 @@ public class AiHelpServiceImpl implements AiHelpService {
     @Transactional(readOnly = true)
     public boolean allowed(long userId, LocalDate today) {
         return usedToday(userId, today) < setting(userId).getDailyLimit()
-                && requests.countByAskedOnGreaterThanEqual(today.withDayOfMonth(1)) < AiHelpConstants.MONTHLY_LIMIT;
+                && requests.countByAskedOnGreaterThanEqual(today.withDayOfMonth(1)) < monthlyLimit;
     }
 
     @Override
