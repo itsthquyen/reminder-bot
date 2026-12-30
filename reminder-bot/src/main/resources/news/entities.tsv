@@ -1,0 +1,143 @@
+# Tên nước, tổ chức và hãng trong tiêu đề tin, tiếng Việt lẫn tiếng Anh, để nhận ra hai bài kể cùng một sự kiện.
+# Dạng: mã<TAB>tên|tên. Phân biệt chữ hoa. Dấu ? đứng trước tên một tiếng dễ lẫn với tên người, tên đất (ông Đức, Tuấn Anh).
+# Mã - nghĩa là cụm phải bỏ qua, ví dụ Mỹ Đình không phải nước Mỹ. Không ghi tên chính khách: tên họ viết giống nhau ở cả hai tiếng.
+-	Mỹ Đình|Mỹ Tho|Mỹ Xuyên|Mỹ Hào|Mỹ Lộc|Mỹ Đức|Mỹ Sơn|Mỹ Thuận|Mỹ Phước|Mỹ Linh|Mỹ Tâm|Phú Mỹ|Tân Mỹ|Bắc Mỹ|Nam Mỹ|Trung Mỹ|Mỹ Latinh|Mỹ Latin|Đức Trọng|Đức Hòa|Đức Thọ|Đức Phổ|Đức Cơ|Hồng Đức|Trung ương|Trung Ương|Trung Đông|Trung tâm|Trung Tâm|Triều Nguyễn|Hàn lâm|Thái Nguyên|Thái Bình|Áo dài
+US	?Mỹ|Hoa Kỳ|US|U.S|USA|United States|America|American|Americans|Washington|Nhà Trắng|White House|Lầu Năm Góc|Pentagon
+RU	?Nga|Russia|Russian|Russians|Moscow|Moskva|Matxcơva|Điện Kremlin|Kremlin
+UA	Ukraine|Ukrainian|Ukrainians|Kiev|Kyiv
+CN	Trung Quốc|?Trung|China|Chinese|Beijing|Bắc Kinh
+TW	Đài Loan|Taiwan|Taiwanese|Đài Bắc|Taipei
+HK	Hong Kong|Hồng Kông|Hồng Công
+JP	Nhật Bản|?Nhật|Japan|Japanese|Tokyo
+KR	Hàn Quốc|?Hàn|South Korea|South Korean|Seoul
+KP	Triều Tiên|?Triều|North Korea|North Korean|Pyongyang|Bình Nhưỡng
+VN	Việt Nam|Vietnam|Viet Nam|Vietnamese
+LA	Lào|Laos|Lao
+KH	Campuchia|Cambodia|Cambodian|Phnom Penh
+TH	Thái Lan|?Thái|Thailand|Thai|Bangkok
+MM	Myanmar
+PH	Philippines|Philippine|Filipino|Manila
+ID	Indonesia|Indonesian|Jakarta
+MY	Malaysia|Malaysian|Kuala Lumpur
+SG	Singapore|Singaporean
+IN	Ấn Độ|?Ấn|India|Indian|New Delhi
+PK	Pakistan|Pakistani|Islamabad
+BD	Bangladesh|Bangladeshi
+LK	Sri Lanka
+NP	Nepal
+AF	Afghanistan|Afghan|Taliban
+IR	Iran|Iranian|Iranians|Tehran|IRGC
+IQ	Iraq|Iraqi|Baghdad
+IL	Israel|Israeli|Israelis|Tel Aviv|IDF
+PS	Gaza|Dải Gaza|Hamas|Palestine|Palestinian|Palestinians|Bờ Tây|West Bank
+LB	Lebanon|Li Băng|Liban|Lebanese|Beirut|Hezbollah
+SY	Syria|Syrian|Damascus
+YE	Yemen|Yemeni|Houthi|Houthis
+SA	Ả Rập Xê Út|Ả Rập Saudi|Saudi Arabia|Saudi Arabian|Saudi|Riyadh
+AE	UAE|Abu Dhabi|Dubai
+QA	Qatar|Doha
+KW	Kuwait
+JO	Jordan
+TR	Thổ Nhĩ Kỳ|Turkey|Turkish|Türkiye|Ankara
+EG	Ai Cập|Egypt|Egyptian|Cairo
+GB	?Anh|Vương quốc Anh|UK|U.K|Britain|British|London
+IE	Ireland|Irish
+FR	?Pháp|France|French|Paris
+DE	?Đức|Germany|German|Berlin
+IT	?Ý|Italia|Italy|Italian|Rome
+VA	Vatican|Giáo hoàng|Pope
+ES	Tây Ban Nha|Spain|Spanish|Madrid
+PT	Bồ Đào Nha|Portugal|Portuguese
+NL	Hà Lan|Netherlands|Dutch
+BE	?Bỉ|Belgium|Belgian
+CH	Thụy Sĩ|Thuỵ Sĩ|Switzerland|Swiss
+AT	?Áo|Austria|Austrian
+PL	Ba Lan|Poland|Polish|Warsaw
+CZ	Séc|Czech
+SK	Slovakia|Slovak
+HU	Hungary|Hungarian|Budapest
+RO	Romania|Romanian
+BG	Bulgaria|Bulgarian
+RS	Serbia|Serbian|Belgrade
+XK	Kosovo
+GR	Hy Lạp|Greece|Greek
+FI	Phần Lan|Finland|Finnish
+SE	Thụy Điển|Thuỵ Điển|Sweden|Swedish
+NO	Na Uy|Norway|Norwegian
+DK	Đan Mạch|Denmark|Danish
+GL	Greenland
+EE	Estonia|Estonian
+LV	Latvia|Latvian
+LT	Lithuania|Litva|Lithuanian
+BY	Belarus|Belarusian|Minsk
+MD	Moldova|Moldovan
+GE	Georgia|Gruzia|Georgian
+AM	Armenia|Armenian
+AZ	Azerbaijan
+KZ	Kazakhstan
+CU	Cuba|Cuban|Cubans|Havana|La Habana
+VE	Venezuela|Venezuelan|Venezuelans|Caracas
+MX	Mexico|Mexican
+CA	Canada|Canadian|Canadians|Ottawa
+BR	Brazil|Brazilian
+AR	Argentina|Argentine
+CO	Colombia|Colombian
+CL	Chile|Chilean
+PE	Peru|Peruvian
+PA	Panama
+EC	Ecuador
+HT	Haiti|Haitian
+NG	Nigeria|Nigerian
+SD	Sudan|Sudanese
+SS	Nam Sudan|South Sudan
+ET	Ethiopia|Ethiopian
+SO	Somalia|Somaliland
+CD	Congo|CHDC Congo|DRC
+ZA	Nam Phi|South Africa|South African
+KE	Kenya
+ML	Mali
+NE	Niger
+BF	Burkina Faso
+LY	Libya
+AU	?Úc|Australia|Australian|Canberra
+NZ	New Zealand
+EU	EU|Liên minh châu Âu|Liên minh Châu Âu|Ủy ban châu Âu|European Union|European Commission|Brussels
+NATO	NATO
+UN	Liên Hợp Quốc|Liên hợp quốc|LHQ|UN|United Nations|Hội đồng Bảo an|Hội đồng bảo an|HĐBA|Security Council
+ASEAN	ASEAN
+APEC	APEC
+BRICS	BRICS
+G7	G7
+G20	G20
+WTO	WTO
+IMF	IMF
+IAEA	IAEA
+ICC	ICC
+UBKT	Ủy ban Kiểm tra Trung ương|Uỷ ban Kiểm tra Trung ương|Ủy ban kiểm tra Trung ương|Uỷ ban kiểm tra Trung ương
+BCT	Bộ Chính trị
+BBT	Ban Bí thư
+OPENAI	OpenAI|ChatGPT|GPT|Codex|Sora|Altman
+ANTHROPIC	Anthropic|Claude|Amodei
+GOOGLE	Google|Alphabet|Gemini|DeepMind|Gemma
+META	Meta|Llama|Zuckerberg|Facebook
+XAI	xAI|Grok|SpaceXSI
+MICROSOFT	Microsoft|Copilot|Nadella
+NVIDIA	Nvidia|NVIDIA|Jensen Huang
+APPLE	Apple|Siri
+AMAZON	Amazon|AWS
+DEEPSEEK	DeepSeek
+ALIBABA	Alibaba|Qwen
+MISTRAL	Mistral
+MOONSHOT	Moonshot|Kimi
+HUGGINGFACE	Hugging Face
+PERPLEXITY	Perplexity
+TESLA	Tesla
+SAMSUNG	Samsung
+TSMC	TSMC
+BYTEDANCE	ByteDance|TikTok
+TENCENT	Tencent
+HUAWEI	Huawei
+BAIDU	Baidu
+SOFTBANK	SoftBank
+INTEL	Intel
+AMD	AMD

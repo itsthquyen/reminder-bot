@@ -34,8 +34,8 @@ public enum FeatureKind {
     MESSAGE_DRAFT("message-draft"),
     AI_HELP("ai-help"),
     JOURNAL("journal"),
-    /** Đứng cuối: “theo dõi thêm …” chỉ là của tin AI khi không tính năng nào khác nhận. */
-    AI_NEWS("ai-news");
+    /** Đứng cuối: “theo dõi thêm …” chỉ là của tin nóng khi không tính năng nào khác nhận. */
+    NEWS_WATCH("news-watch");
 
     private final String key;
 

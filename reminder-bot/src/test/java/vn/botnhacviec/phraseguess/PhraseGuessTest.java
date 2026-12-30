@@ -114,7 +114,7 @@ class PhraseGuessTest {
 
     @Test
     void everyFeatureKindHasItsOwnGuesser() {
-        assertThat(Arrays.stream(FeatureKind.values()).filter(k -> k != FeatureKind.TEAM_TASK && k != FeatureKind.AI_NEWS)).allSatisfy(k -> assertThat(FEATURES.guess(k.key(), "còn gì nữa")).as(k.key()).isNotEmpty());
+        assertThat(Arrays.stream(FeatureKind.values()).filter(k -> k != FeatureKind.TEAM_TASK && k != FeatureKind.NEWS_WATCH)).allSatisfy(k -> assertThat(FEATURES.guess(k.key(), "còn gì nữa")).as(k.key()).isNotEmpty());
     }
 
     private static List<String> offered(FeatureKind kind, String text) {

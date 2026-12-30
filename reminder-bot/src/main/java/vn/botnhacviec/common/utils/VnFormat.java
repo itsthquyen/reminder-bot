@@ -52,6 +52,11 @@ public final class VnFormat {
         return rel == null ? s : s + " (" + rel + ")";
     }
 
+    /** "30/12". */
+    public static String dayMonth(LocalDate day) {
+        return day.format(DM);
+    }
+
     /** "1 ngày", "2 giờ", "30 phút", "1 giờ 30 phút". */
     public static String duration(long minutes) {
         if (minutes % TimeUnits.MINUTES_PER_DAY == 0) {
