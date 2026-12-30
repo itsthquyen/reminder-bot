@@ -4,12 +4,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.reminder.constants.ReminderCareConstants;
+import vn.botnhacviec.reminder.constants.ReminderDeliveryMessages;
 import vn.botnhacviec.reminder.dto.Delivery;
+import vn.botnhacviec.reminder.dto.DeliveryAttempt;
 import vn.botnhacviec.reminder.service.DeliveryPreparationService;
 import vn.botnhacviec.reminder.service.DeliveryRecordService;
 import vn.botnhacviec.reminder.service.DeliverySendingService;
 import vn.botnhacviec.reminder.service.MergedReminderService;
 import vn.botnhacviec.reminder.service.ReminderAlone;
+import vn.botnhacviec.reminder.service.ReminderEcho;
 import vn.botnhacviec.reminder.service.ReminderDeliveryService;
 
 import java.util.ArrayList;
@@ -27,14 +30,16 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
     private final DeliveryRecordService records;
     private final MergedReminderService merged;
     private final ReminderAlone alone;
+    private final ReminderEcho echo;
 
     public ReminderDeliveryServiceImpl(DeliveryPreparationService preparation, DeliverySendingService sending, DeliveryRecordService records,
-            MergedReminderService merged, ReminderAlone alone) {
+            MergedReminderService merged, ReminderAlone alone, ReminderEcho echo) {
         this.preparation = preparation;
         this.sending = sending;
         this.records = records;
         this.merged = merged;
         this.alone = alone;
+        this.echo = echo;
     }
 
     @Override
@@ -44,8 +49,18 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
     }
 
     private void finish(Delivery job) {
-        sending.send(job);
+        send(job);
         records.record(job);
+    }
+
+    /** Gửi qua chat rồi hiện thêm trên trình duyệt đã bật. Lỗi mạng tạm thời thì đợi lần thử lại, để không báo hai lần. */
+    private void send(Delivery job) {
+        sending.send(job);
+        if (!job.sent && job.temporary) return;
+        if (echo.echo(job.user.getId(), job.msg.text()) && !job.sent) {
+            job.attempts.add(new DeliveryAttempt(null, true, ReminderDeliveryMessages.SENT_BY_BROWSER));
+            job.sent = true;
+        }
     }
 
     @Override
@@ -73,7 +88,7 @@ public class ReminderDeliveryServiceImpl implements ReminderDeliveryService {
         }
         safely(first.reminderId, () -> {
             first.msg = merged.compose(jobs.stream().map(j -> j.r).toList(), first.user);
-            sending.send(first);
+            send(first);
         });
         for (Delivery job : jobs) safely(job.reminderId, () -> {
             job.attempts = first.attempts;

@@ -10,6 +10,8 @@ public final class ReminderDeliveryMessages {
     public static final String OI = "📌 %s ơi!\n%s";
     public static final String GUI_TRONG_NHOM = "gửi trong nhóm";
     public static final String KHONG_CO_KENH_NAO_NHAN = "Không có kênh nào nhắn được";
+    public static final String SENT_BY_BROWSER = "gửi bằng thông báo trình duyệt";
+
 
     private ReminderDeliveryMessages() {
     }

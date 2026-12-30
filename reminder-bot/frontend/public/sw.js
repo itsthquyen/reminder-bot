@@ -38,3 +38,20 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith(fetch(event.request).catch(() => caches.match(event.request)))
 })
+
+// Lời nhắc tới khi trang đang đóng. Nội dung đã mã hóa trên đường đi, chỉ trình duyệt này đọc được.
+self.addEventListener('push', event => {
+  let data = {}
+  try { data = event.data ? event.data.json() : {} } catch { /* tin hỏng thì vẫn báo chung */ }
+  event.waitUntil(self.registration.showNotification(data.title || '⏰ Nhắc việc', {
+    body: data.body || 'Bạn có lời nhắc đến giờ.', icon: '/app/icon-192.png', badge: '/app/icon-192.png', data: '/app/#/reminders',
+  }))
+})
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(open => {
+    const page = open.find(c => new URL(c.url).pathname.startsWith('/app/'))
+    return page ? page.focus() : self.clients.openWindow(event.notification.data)
+  }))
+})

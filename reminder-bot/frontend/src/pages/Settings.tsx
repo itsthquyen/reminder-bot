@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Security } from './Account'
+import PushCard from './PushCard'
 import { api, type Settings as S } from '../api'
 import { Loading, PageHead, useAction, useLoad } from '../ui'
 
-const CHANNEL: Record<string, string> = { TELEGRAM: '✈️ Telegram', ZALO: '💬 Zalo', MESSENGER: '💭 Messenger' }
+const CHANNEL: Record<string, string> = { TELEGRAM: '✈️ Telegram', ZALO: '💬 Zalo', ZALO_BOT: '💬 Zalo Bot', MESSENGER: '💭 Messenger' }
 
 export default function Settings({ onLogout }: { onLogout: () => void }) {
   const state = useLoad(() => api.get<S>('/api/app/settings'))
@@ -34,6 +35,7 @@ export default function Settings({ onLogout }: { onLogout: () => void }) {
     <>
       <PageHead title="⚙️ Cài đặt" />
       <Security/>
+      <PushCard/>
       <section className="card" style={{marginBottom:16}}>
         <h2>Ngữ cảnh hội thoại</h2>
         <p className="hint">Xác nhận có hiệu lực 5 phút. Bot nhớ thu chi và việc nhóm 15 phút, ghi chú và lịch vừa xem tối đa 30 phút.</p>
