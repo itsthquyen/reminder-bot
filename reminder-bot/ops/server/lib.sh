@@ -24,6 +24,6 @@ tell() {
   silent=false
   case $(date +%H) in 22|23|0[0-6]) silent=true;; esac
   printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" |
-    curl -sS -m 20 -o /dev/null -K - --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" -d "disable_notification=$silent" ||
-    log "Không nhắn được chủ bot"
+    curl -sS -m 20 -K - --data-urlencode "chat_id=$chat" --data-urlencode "text=$text" -d "disable_notification=$silent" 2>/dev/null |
+    grep -q '"ok":true' || log "Không nhắn được chủ bot"
 }

@@ -65,7 +65,7 @@ DEPLOY_HOST=user@may-chu ops/deploy.sh       # thử, đạt thì thay
 DEPLOY_HOST=user@may-chu ops/deploy.sh lui   # quay lại bản ngay trước
 ```
 
-Kiểm thử chạy trên GitHub ([test.yml](../.github/workflows/test.yml)), không chạy trên máy chủ nữa: máy chủ nhỏ bị giảm tốc sau nhiều phút chạy nặng, khiến lần khởi động ngay sau đó rất chậm. `ops/server/Dockerfile` tạo sẵn AOT cache của Java để khởi động nhanh hơn (đo trên máy phát triển: 11,9 giây còn 6,9 giây). `lui` chỉ đổi lại chương trình, không lùi cấu trúc dữ liệu.
+Kiểm thử chạy trên GitHub ([test.yml](../.github/workflows/test.yml)), không chạy trên máy chủ nữa: máy chủ nhỏ bị giảm tốc sau nhiều phút chạy nặng, khiến lần khởi động ngay sau đó rất chậm. `ops/server/Dockerfile` tạo sẵn AOT cache của Java để khởi động nhanh hơn (đo trên máy phát triển: 11,9 giây còn 6,9 giây; trên máy chủ thật ngày 30/12/2026 bot ngắt 27 giây, các lần trước đó 156 đến 174 giây). Đổi lại đóng gói mất 6 đến 8 phút, bot cũ vẫn chạy trong lúc đó, và phải nghỉ 4 phút trước khi thay thì mới nhanh như vậy. `lui` chỉ đổi lại chương trình, không lùi cấu trúc dữ liệu.
 
 ## Cảnh báo khi bot hỏng
 

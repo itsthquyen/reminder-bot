@@ -51,7 +51,7 @@ for ((i = 0; i < ${#args[@]}; i++)); do case ${args[i]} in -o) out=${args[i+1]};
 case $url in
   */actuator/health) code=$(cat "$T/health"); [ "$code" = im ] && { printf 000; exit 28; }; printf %s "$code";;
   *api.telegram.org*sendDocument) echo '{"ok":true,"result":{"message_id":42,"x":1}}';;
-  *api.telegram.org*) :;;
+  *api.telegram.org*) echo '{"ok":true}';;
   *latest/download/BAN) [ -f "$T/web/BAN" ] && cp "$T/web/BAN" "$out" || exit 22;;
   *releases/download/*) [ -f "$T/web/${url##*/}" ] && cp "$T/web/${url##*/}" "$out" || exit 22;;
 esac

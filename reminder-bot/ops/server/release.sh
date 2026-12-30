@@ -105,7 +105,8 @@ before=$(live); copy=$(docker exec botthu-db psql -tAU botuser thu -c "$counts")
 echo "Người dùng|lời nhắc|khoản thu chi: đang chạy $before, bản sao sau nâng cấp $copy"
 [ "$before" = "$copy" ] || { echo "Số liệu lệch. Bot đang chạy giữ nguyên."; exit 1; }
 cleanup
-if [ "$mode" = thu ]; then echo "Chỉ thử, chưa thay bản đang chạy"; docker image rm "$name-moi" >/dev/null; exit 0; fi
+# Giữ ảnh vừa đóng gói: lần sau thay thật bằng đúng tệp này thì khỏi đóng gói lại, trên máy nhỏ mất gần 5 phút
+if [ "$mode" = thu ]; then echo "Chỉ thử, chưa thay bản đang chạy"; exit 0; fi
 
 echo "3. Sao lưu rồi thay bản"
 docker compose exec -T backup sh /ops/backup.sh once </dev/null 2>&1 | tail -1
@@ -114,7 +115,8 @@ docker tag "$(docker inspect -f '{{.Image}}' "$running")" "$name-truoc"
 [ ! -f app.jar ] || cp -p app.jar "app.jar.ban-$(date +%Y%m%d-%H%M%S)"
 cp "$new/app.jar" app.jar; cp "$here/Dockerfile" Dockerfile
 docker tag "$name-moi" "$name"; docker image rm "$name-moi" >/dev/null
-echo "Nghỉ ${NGHI:-60} giây cho máy hồi sức sau khi đóng gói"; sleep "${NGHI:-60}"
+# Đóng gói vét hết sức của máy nhỏ. Đo ngày 30/12/2026: khởi động ngay mất 87 đến 97 giây, nghỉ 4 phút rồi mới thay thì chỉ 20 giây
+echo "Nghỉ ${NGHI:-240} giây cho máy hồi sức sau khi đóng gói"; sleep "${NGHI:-240}"
 if ! swap; then
   echo "Bản mới lỗi khi chạy thật, quay lại bản trước"
   docker tag "$name-truoc" "$name"; swap || echo "KHÔNG QUAY LẠI ĐƯỢC, cần xem ngay"; exit 1
