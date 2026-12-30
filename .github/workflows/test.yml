@@ -59,7 +59,10 @@ jobs:
         working-directory: reminder-bot
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck --severity=warning ops/*.sh ops/server/*.sh
+      # SC1111: dấu “ ” trong tin nhắn tiếng Việt là cố ý. Lỗi hiện ngay trên trang kết quả, khỏi phải mở nhật ký
+      - run: |
+          shellcheck --severity=warning --exclude=SC1111 --format=gcc ops/*.sh ops/server/*.sh > loi.txt && exit 0
+          sed -E 's#^([^:]+):([0-9]+):[0-9]+: (.*)$#::error file=reminder-bot/\1,line=\2::\3#' loi.txt; exit 1
       - run: bash ops/test/server-test.sh
   # Chỉ nhánh main, và chỉ khi mọi kiểm thử ở trên đã đạt. Máy chủ tự tới lấy bản này lúc 3 giờ sáng (ops/server/update.sh).
   release:
