@@ -180,7 +180,7 @@ Thêm nền tảng chat mới thì viết một `ChannelAdapter` và đổi tin 
 mvn test
 ```
 
-Hơn 12.000 ca, chạy vài phút và không cần cài thêm gì. Chạy riêng một lớp:
+Hơn 12.600 ca, chạy vài phút và không cần cài thêm gì. Chạy riêng một lớp:
 
 ```powershell
 mvn test "-Dtest=VietnameseTimeParserTest"
@@ -251,6 +251,9 @@ Trước khi mở cho nhiều người dùng, xem [DEPLOY.md](DEPLOY.md): phân 
 | `CONTEXT_GUESS_ENABLED` | `true` | Đoán câu nói tiếp theo ngữ cảnh |
 | `AI_ENABLED`, `ANTHROPIC_API_KEY`, `AI_MODEL` | tắt | Trợ lý AI |
 | `ZALO_ENABLED` và các biến `ZALO_...` | tắt | Zalo OA |
+| `ZALO_BOT_ENABLED`, `ZALO_BOT_TOKEN`, `ZALO_BOT_WEBHOOK_SECRET` | tắt | Zalo Bot, đường dự phòng, khác Zalo OA |
+| `AI_MONTHLY_LIMIT` | `1000` | Trần số câu khó cả bot hỏi AI mỗi tháng |
+| `HEARTBEAT_URL`, `HEARTBEAT_BACKUP_URL` | trống | Báo nhịp cho dịch vụ giám sát, xem [DEPLOY.md](DEPLOY.md) |
 | `GOLD_PRICE_KEY` | trống | Khóa lấy giá vàng |
 | `BANK_FEED_ENABLED` | `false` | Nhận giao dịch ngân hàng qua SePay |
 | `VOICE_REPLY_ENABLED` | `false` | Trả lời bằng giọng nói |

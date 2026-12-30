@@ -1,6 +1,7 @@
 # 26 · Kế hoạch hiện đại hóa bot
 
 > Lập ngày 28/12/2026, dựa trên mã nguồn `ab3f8f1` và bản đang chạy ở nvquyen.id.vn.
+> **Thứ tự ưu tiên mới nằm ở [kế hoạch 34](34-KE-HOACH-CAP-NHAT-BOT.md).**
 
 ## Đọc nhanh
 

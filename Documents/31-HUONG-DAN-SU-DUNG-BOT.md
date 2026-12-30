@@ -286,6 +286,21 @@ Trong chat riêng, mỗi tin xác nhận lưu và mỗi kết quả tra cứu gh
 
 Danh sách `/ghichu` và `/list` hiển thị 5 mục mỗi lượt. Bấm **Xem thêm** dưới mục cuối để tiếp tục. Nếu tin cũ chưa có nút, mở lại danh sách hoặc tìm bằng `/tim`.
 
+### Mới từ 30/12/2026
+
+| Bạn làm | Bot làm |
+|---|---|
+| Bấm **🏷️ Đổi nhóm** dưới khoản vừa ghi | Chuyển nhóm và nhớ cho lần sau |
+| Bấm **↩️ Hoàn tác** | Bỏ hẳn khoản đó khỏi sổ |
+| Sửa lại tin đã gửi trên Telegram, ví dụ 30k thành 35k | Sửa khoản trong sổ, báo số cũ và số mới. Chỉ với tin trong 7 ngày |
+| “nhắc tôi ghi chi tiêu mỗi tối 21h nếu chưa ghi” | Chỉ nhắc khi hôm đó chưa ghi gì. Tắt bằng “tắt nhắc ghi chi tiêu” |
+| “so với tháng trước” | Bảng từng nhóm chi, kèm nút mở trang Thu chi |
+| Gửi ảnh hóa đơn rồi bấm **🧾 Đọc hóa đơn** | Đọc tổng tiền, ngày, tên quán, cho xem trước rồi mới lưu. Cần máy chủ cài bộ đọc |
+| “thay lõi lọc nước, 3 tháng sau khi làm xong nhắc lại” | Bấm ✔️ Xong ngày nào thì 3 tháng sau ngày đó nhắc |
+| “luân phiên rửa bát: mẹ, Nam mỗi ngày 20h” | Nhắc kèm tên người tới lượt, bấm Xong thì sang người kế |
+| Bấm **👤 Việc của tôi** dưới tiến độ nhóm | Chỉ bạn thấy câu trả lời |
+| Web → Cài đặt → **Bật thông báo** | Lời nhắc hiện trên trình duyệt, kể cả khi không vào được Telegram |
+
 ### Sửa theo tin nhắn trước
 
 Trong chat riêng, bot nhớ mã mục vừa lưu, vừa tìm theo từ khóa hoặc lời nhắc vừa tạo trong tối đa 30 phút. Chuyển chủ đề có thể xóa ngữ cảnh tạm. Tham chiếu ghi chú, lịch, việc nhóm, báo cáo và nháp tài chính còn hạn được lưu trong cơ sở dữ liệu qua lần khởi động lại. Dữ liệu đã lưu vẫn còn.
