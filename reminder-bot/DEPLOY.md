@@ -92,3 +92,14 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:$HOME/.bot-offsite-k
 ## Bật đọc tin thoại và hóa đơn trên máy chủ
 
 Chạy `DEPLOY_HOST=user@may-chu ops/deploy.sh media` một lần, rồi deploy như thường. Bộ đọc chạy ngay trên máy chủ, không gửi tiếng hay ảnh đi đâu. Đo trên máy phát triển: đọc một tin thoại 6 giây cần khoảng 246 MB, một hóa đơn 128 MB, và mỗi lúc chỉ đọc một tệp. Muốn tắt: `docker image rm bot-co-media` rồi deploy lại.
+
+## Đường dự phòng khi Telegram khó vào
+
+**Thông báo trên trình duyệt** chạy sẵn, không cần cấu hình: mở trang web bằng Chrome hoặc Safari → Cài đặt → Bật thông báo. iPhone phải thêm trang vào màn hình chính trước.
+
+**Zalo Bot** (khác Zalo OA):
+
+1. Tạo bot ở [bot.zapps.me](https://bot.zapps.me/docs/), lấy token.
+2. Đặt `ZALO_BOT_ENABLED=true`, `ZALO_BOT_TOKEN` và `ZALO_BOT_WEBHOOK_SECRET` (`openssl rand -hex 32`) trong `.env`, tạo lại container app. Bot tự đăng ký webhook.
+3. Nhắn cho bot trên Zalo, rồi dùng /lienket để nối với tài khoản Telegram.
+4. **Phải thử trước khi trông cậy vào nó:** đặt lời nhắc sau 1, 3 và 8 ngày không nhắn gì. Tài liệu của Zalo không nói bot có được nhắn trước hay không. Số tin mỗi tháng cũng có hạn, hết thì Zalo trả lỗi 429.

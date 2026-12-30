@@ -61,6 +61,12 @@ app:
     oa-secret-key: ${ZALO_OA_SECRET_KEY:}
     messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
 
+  # Zalo Bot Platform: chỉ cần token, không cần Official Account. Tắt thì không ảnh hưởng gì.
+  zalo-bot:
+    enabled: ${ZALO_BOT_ENABLED:false}
+    token: ${ZALO_BOT_TOKEN:}
+    webhook-secret: ${ZALO_BOT_WEBHOOK_SECRET:}
+
   # Báo nhịp tim cho dịch vụ giám sát (ví dụ Healthchecks.io). Để trống thì tắt.
   heartbeat:
     url: ${HEARTBEAT_URL:}
