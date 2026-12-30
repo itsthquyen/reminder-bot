@@ -6,11 +6,14 @@ import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.constants.TalkTimeouts;
 import vn.botnhacviec.common.service.CryptoService;
+import vn.botnhacviec.expense.constants.EntryQuickActionConstants;
 import vn.botnhacviec.expense.constants.FinanceContextPatterns;
 import vn.botnhacviec.expense.repository.FinanceContextRepository;
 import vn.botnhacviec.expense.service.FinanceContextService;
 import vn.botnhacviec.ledger.dto.EntryReference;
 import vn.botnhacviec.ledger.dto.FinanceContext;
+
+import java.util.List;
 
 @Service
 public final class FinanceContextServiceImpl implements FinanceContextService {
@@ -65,9 +68,14 @@ public final class FinanceContextServiceImpl implements FinanceContextService {
     public void record(long uid,long account,String id,OutgoingMessage response,Long nativeId,FinanceContext state) {
         if(id!=null && !id.isBlank())
             repository.insertFinanceReceipt(account, uid, id, crypto.encryptText(json.writeValueAsString(response)),
-                    now()+TalkTimeouts.REPLAY_SECONDS, response.buttons().isEmpty()
+                    now()+TalkTimeouts.REPLAY_SECONDS, quickButtonsOnly(response)
                     && FinanceContextPatterns.DA_GHI_TRA_CAP.matcher(response.text()).matches()?now()+90:null, nativeId, state.entry!=0
                     && state.pending==null?state.entry:null, state.revision);
+    }
+
+    /** Tin chỉ có nút sửa nhanh: gửi lại được, không hỏi điều gì đang chờ. */
+    private static boolean quickButtonsOnly(OutgoingMessage response) {
+        return response.buttons().stream().flatMap(List::stream).allMatch(b->b.data().startsWith(EntryQuickActionConstants.PREFIX));
     }
 
     @Override

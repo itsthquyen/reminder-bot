@@ -33,7 +33,7 @@ public class MessageSendingServiceImpl implements MessageSendingService {
 
     @Override
     public void send(ChannelAdapter adapter, String chatId, Long accountId, OutgoingMessage m) {
-        if (adapter.supportsButtons() || m.buttons().isEmpty() || accountId == null) {
+        if (adapter.supportsButtons() || m.buttons().isEmpty() || accountId == null || onlyShortcuts(m)) {
             adapter.send(chatId, adapter.supportsButtons() ? m : OutgoingMessage.of(m.text()));
             return;
         }
@@ -53,6 +53,11 @@ public class MessageSendingServiceImpl implements MessageSendingService {
         tx.executeWithoutResult(s -> choices.save(new PendingChoice(accountId, data, time.now()
                 .plus(data.stream()
                 .anyMatch(d->d.startsWith("batch:")||d.startsWith("spend:")||d.startsWith("del:"))?Duration.ofMinutes(5):CHOICE_TTL))));
+    }
+
+    /** Nút sửa nhanh chỉ để tiện tay; hiện thành “1 = …” dưới mỗi khoản thì rối. */
+    private static boolean onlyShortcuts(OutgoingMessage m) {
+        return m.buttons().stream().flatMap(List::stream).allMatch(b -> b.data().startsWith(MessageSendingPatterns.SHORTCUT_PREFIX));
     }
 
     @Override

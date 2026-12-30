@@ -11,6 +11,7 @@ import vn.botnhacviec.expense.constants.ExpenseConversationPatterns;
 import vn.botnhacviec.expense.constants.ExpenseWords;
 import vn.botnhacviec.expense.dto.DebtInTalk;
 import vn.botnhacviec.expense.dto.ExpenseSentence;
+import vn.botnhacviec.expense.service.EntryQuickActionService;
 import vn.botnhacviec.expense.service.ExpenseBatchService;
 import vn.botnhacviec.expense.service.ExpenseEntryService;
 import vn.botnhacviec.expense.service.ExpenseSentenceService;
@@ -39,10 +40,12 @@ public class ExpenseSentenceServiceImpl implements ExpenseSentenceService {
     private final ConversationFocusService pending;
     private final ExpenseEntryService expenseEntryService;
     private final WalletTurnService walletTurns;
+    private final EntryQuickActionService quick;
 
     public ExpenseSentenceServiceImpl(ExpenseBatchService batch, TimeProvider time, FinanceContextService memory,
             DebtLedgerService ledger, FinancePolicyService policy, ConversationFeedbackService feedback,
-            ConversationFocusService pending, ExpenseEntryService expenseEntryService, WalletTurnService walletTurns) {
+            ConversationFocusService pending, ExpenseEntryService expenseEntryService, WalletTurnService walletTurns,
+            EntryQuickActionService quick) {
         this.batch = batch;
         this.time = time;
         this.memory = memory;
@@ -52,6 +55,7 @@ public class ExpenseSentenceServiceImpl implements ExpenseSentenceService {
         this.pending = pending;
         this.expenseEntryService = expenseEntryService;
         this.walletTurns = walletTurns;
+        this.quick = quick;
     }
 
     @Override
@@ -79,6 +83,7 @@ public class ExpenseSentenceServiceImpl implements ExpenseSentenceService {
                 if(problem!=null) feedback.record(turn.uid,time.nowIn(turn.user.zone()).toLocalDate(),problem);
             }
             memory.save(turn.uid,turn.account,turn.state);
+            result=result.map(r->quick.withActions(r,turn.state));
             if(turn.state.debt!=0) pending.put(turn.account,FocusSlot.DEBT_TALK,
                     new DebtInTalk(turn.state.debt,ledger.side(turn.uid,true).stream().anyMatch(d->d.id()==turn.state.debt)),
                     memory.now()+TalkTimeouts.RECENT_ITEM_SECONDS);

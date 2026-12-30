@@ -8,6 +8,9 @@ public final class MessageSendingPatterns {
     // resolveChoice
     public static final Pattern ONE_DIGIT = Pattern.compile("[1-9]");
 
+    /** Nút sửa nhanh dưới khoản vừa ghi. */
+    public static final String SHORTCUT_PREFIX = "entry:";
+
     private MessageSendingPatterns() {
     }
 }

@@ -10,9 +10,10 @@ import vn.botnhacviec.conversation.constants.ConversationPatterns;
 import vn.botnhacviec.conversation.dto.ButtonPress;
 import vn.botnhacviec.conversation.service.ButtonRouterService;
 import vn.botnhacviec.conversation.service.ConversationService;
+import vn.botnhacviec.conversation.service.EditedMessageService;
 import vn.botnhacviec.conversation.service.GroupConversationService;
+import vn.botnhacviec.conversation.service.OpenDraftService;
 import vn.botnhacviec.conversation.service.PrivateMessageService;
-import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
 import vn.botnhacviec.guard.constants.GuardLimits;
 import vn.botnhacviec.guard.service.AccountGuardService;
@@ -21,7 +22,6 @@ import vn.botnhacviec.language.utils.TextNormalizer;
 import vn.botnhacviec.messaging.dto.ChatReply;
 import vn.botnhacviec.messaging.service.MessageSendingService;
 import vn.botnhacviec.messaging.utils.ReplyBuilder;
-import vn.botnhacviec.personalitem.service.PersonalItemConversationService;
 import vn.botnhacviec.user.dto.UserContext;
 import vn.botnhacviec.user.service.UserService;
 import java.util.Locale;
@@ -35,29 +35,29 @@ public class ConversationServiceImpl implements ConversationService {
     private final GroupConversationService group;
     private final PrivateMessageService privateMessages;
     private final ButtonRouterService buttons;
-    private final PersonalItemConversationService organizer;
-    private final ReminderDraftService plans;
+    private final OpenDraftService drafts;
+    private final EditedMessageService edits;
     private final ShownItemMemoryService shownItems;
     private final MessageSendingService sender;
 
     public ConversationServiceImpl(ChannelRegistry channels, AccountGuardService guard, UserService users, GroupConversationService group,
-            PrivateMessageService privateMessages, ButtonRouterService buttons, PersonalItemConversationService organizer,
-            ReminderDraftService plans, ShownItemMemoryService shownItems, MessageSendingService sender) {
+            PrivateMessageService privateMessages, ButtonRouterService buttons, OpenDraftService drafts,
+            EditedMessageService edits, ShownItemMemoryService shownItems, MessageSendingService sender) {
         this.channels = channels;
         this.guard = guard;
         this.users = users;
         this.group = group;
         this.privateMessages = privateMessages;
         this.buttons = buttons;
-        this.organizer = organizer;
-        this.plans = plans;
+        this.drafts = drafts;
+        this.edits = edits;
         this.shownItems = shownItems;
         this.sender = sender;
     }
 
     @Override
     public void handle(IncomingMessage msg) {
-        String menu = msg.privateChat() && msg.text() != null && !msg.hasPhoto() && !msg.isCallback()
+        String menu = msg.privateChat() && msg.event() != IncomingMessage.Event.EDITED && msg.text() != null && !msg.hasPhoto() && !msg.isCallback()
                 ? ReplyBuilder.menuCommand(msg.text().strip()) : null;
         route(menu == null ? msg : IncomingMessage.text(msg.channel(), msg.externalUserId(), msg.externalChatId(),
                 true, msg.displayName(), menu).withUsername(msg.username()).withSourceId(msg.messageId()));
@@ -69,16 +69,14 @@ public class ConversationServiceImpl implements ConversationService {
                 .orElseThrow(() -> new IllegalStateException(ConversationMessages.CHUA_CAU_HINH_KENH.formatted(msg.channel())));
         if (blocked(msg, adapter)) return;
         if (msg.isCallback()) button(msg, adapter);
+        else if (msg.event() == IncomingMessage.Event.EDITED) edits.edited(users.resolve(msg), msg, adapter);
         else if (!msg.privateChat()) group.handle(msg, adapter);
         else privateChat(msg, adapter);
     }
 
     private void button(IncomingMessage msg, ChannelAdapter adapter) {
         UserContext ctx = users.resolve(msg);
-        if (msg.privateChat()) {
-            organizer.clear(ctx.account().getId());
-            plans.clear(ctx.account().getId());
-        }
+        if (msg.privateChat()) drafts.clear(ctx.account().getId());
         buttons.press(new ButtonPress(ctx, msg, adapter, msg.callbackData() == null ? "" : msg.callbackData())).ifPresent(this::handle);
     }
 

@@ -28,7 +28,12 @@ public final class TelegramDtos {
             @JsonProperty("update_id") long updateId,
             Message message,
             @JsonProperty("callback_query") CallbackQuery callbackQuery,
-            @JsonProperty("my_chat_member") ChatMemberUpdated myChatMember) {
+            @JsonProperty("my_chat_member") ChatMemberUpdated myChatMember,
+            @JsonProperty("edited_message") Message editedMessage) {
+
+        public Update(long updateId, Message message, CallbackQuery callbackQuery, ChatMemberUpdated myChatMember) {
+            this(updateId, message, callbackQuery, myChatMember, null);
+        }
 
         public Update(long updateId, Message message, CallbackQuery callbackQuery) {
             this(updateId, message, callbackQuery, null);

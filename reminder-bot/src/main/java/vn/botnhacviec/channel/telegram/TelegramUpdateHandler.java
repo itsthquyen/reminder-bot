@@ -40,7 +40,8 @@ public class TelegramUpdateHandler {
 
     public static Optional<IncomingMessage> toIncoming(Update u) {
         return Decision.firstOf(new UpdateReading(u), null,
-                TelegramUpdateHandler::buttonOrMembership, TelegramUpdateHandler::readMessage, TelegramUpdateHandler::attachment);
+                TelegramUpdateHandler::buttonOrMembership, TelegramUpdateHandler::pickMessage,
+                TelegramUpdateHandler::readMessage, TelegramUpdateHandler::attachment);
     }
 
     /** Câu đang đọc và những gì các bước trước đã biết. */
@@ -75,10 +76,19 @@ public class TelegramUpdateHandler {
                     m == null ? null : String.valueOf(m.messageId()), m == null ? null : m.text(),
                     IncomingMessage.Event.CALLBACK)));
         }
-        reading.m = reading.u.message();
+        return Decision.next();
+    }
+
+    /** Tin mới hoặc tin vừa được sửa, do người thật gửi. */
+    private static Decision<Optional<IncomingMessage>> pickMessage(UpdateReading reading) {
+        boolean edited = reading.u.message() == null && reading.u.editedMessage() != null;
+        reading.m = edited ? reading.u.editedMessage() : reading.u.message();
         if (reading.m == null || reading.m.from() == null || reading.m.chat() == null || reading.m.from().isBot()) {
             return Decision.of(Optional.empty());
         }
+        // Chỉ theo dõi việc sửa tin chữ trong chat riêng; sửa ảnh, vị trí, tin nhóm thì bỏ qua
+        if (edited) return Decision.of(reading.m.chat().isPrivate() && reading.m.text() != null
+                ? Optional.of(typed(reading, reading.m.text()).withEvent(IncomingMessage.Event.EDITED)) : Optional.empty());
         return Decision.next();
     }
 
@@ -88,11 +98,15 @@ public class TelegramUpdateHandler {
         reading.imageFile = reading.m.document() != null && reading.m.document().isImage();
         String text = reading.photo || reading.imageFile ? (reading.m.caption() == null ? "" : reading.m.caption())
                 : (reading.m.text() == null ? "" : reading.m.text());
-        reading.in = new IncomingMessage(Channel.TELEGRAM, String.valueOf(reading.m.from().id()),
+        reading.in = typed(reading, text);
+        return Decision.next();
+    }
+
+    private static IncomingMessage typed(UpdateReading reading, String text) {
+        return new IncomingMessage(Channel.TELEGRAM, String.valueOf(reading.m.from().id()),
                 String.valueOf(reading.m.chat().id()), reading.m.chat().isPrivate(), reading.m.from().displayName(), reading.m.from().username(),
                 reading.m.chat().title(), text, reading.photo ? List.of() : mentions(reading.m, text), null, null, String.valueOf(reading.u.updateId()), null,
                 IncomingMessage.Event.MESSAGE).referring(reading.m.messageId(),reading.m.replyTo()==null?null:reading.m.replyTo().messageId());
-        return Decision.next();
     }
 
     /** Giọng nói, tài liệu, ảnh. */

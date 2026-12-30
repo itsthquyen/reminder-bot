@@ -64,6 +64,8 @@ public record IncomingMessage(
 
     public enum Event {
         MESSAGE,
+        /** Người dùng sửa một tin đã gửi; nativeId là mã của tin đó, text là nội dung mới. */
+        EDITED,
         CALLBACK,
         /** Bot vừa được thêm vào nhóm. */
         BOT_ADDED,

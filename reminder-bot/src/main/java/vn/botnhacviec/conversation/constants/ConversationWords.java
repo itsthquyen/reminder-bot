@@ -6,6 +6,7 @@ public final class ConversationWords {
     // Tiền tố của nút bấm
     public static final String SPEND_BUTTON = "spend:";
     public static final String BATCH_BUTTON = "batch:";
+    public static final String ENTRY_BUTTON = "entry:";
     public static final String CHOICE_BUTTON = "opt:";
 
     private ConversationWords() {

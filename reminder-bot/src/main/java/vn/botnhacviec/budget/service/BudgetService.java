@@ -12,6 +12,9 @@ public interface BudgetService {
 
     String category(long uid,String label);
 
+    /** Nhớ cách xếp nhóm của người dùng: lần sau gặp tên này thì dùng nhóm này. */
+    void learnCategory(long uid,String phrase,String category);
+
     void setLimit(long uid,LocalDate today,String category,long value,long expectedId);
 
     List<BudgetLimit> limits(long uid,LocalDate date);

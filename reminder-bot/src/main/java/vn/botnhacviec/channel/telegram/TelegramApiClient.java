@@ -32,7 +32,7 @@ public class TelegramApiClient {
 
     /** Thời gian chờ tối đa của long polling (giây). */
     public static final int POLL_TIMEOUT = 50;
-    public static final List<String> ALLOWED_UPDATES = List.of("message", "callback_query", "my_chat_member");
+    public static final List<String> ALLOWED_UPDATES = List.of("message", "edited_message", "callback_query", "my_chat_member");
 
     private final RestClient rest;
     private final RestClient files;

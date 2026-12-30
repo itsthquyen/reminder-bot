@@ -63,6 +63,13 @@ public class BudgetServiceImpl implements BudgetService {
     }
 
     @Override
+    public void learnCategory(long uid,String phrase,String category) {
+        var existing=rule(uid,phrase);
+        if(existing==null) repository.insertFinanceRule(uid, crypto.encryptText(phrase), category);
+        else repository.updateFinanceRuleCategoryByIdAndUserId(category, existing.id(), uid);
+    }
+
+    @Override
     public void setLimit(long uid,LocalDate today,String category,long value,long expectedId) {
         var month=today.withDayOfMonth(1);
         if(!BudgetPatterns.ALL.equals(category) && !ExpenseCategory.known(category) || value<0 || value>MoneyLimits.MAX_AMOUNT)
