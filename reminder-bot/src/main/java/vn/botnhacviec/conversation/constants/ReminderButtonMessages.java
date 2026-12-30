@@ -8,6 +8,8 @@ public final class ReminderButtonMessages {
     public static final String NHAC_NAY_KHONG_CON_NUA = "Nhắc này không còn nữa";
     public static final String TUYET_VOI = "Tuyệt vời! 🎉";
     public static final String DA_XONG = "✔️ Đã xong";
+    public static final String DONE_AND_NEXT = "✔️ Đã xong. Lần sau: %s";
+    public static final String KEPT = "👌 Giữ nguyên, mình không hỏi nữa";
     public static final String DA_HUY = "Đã hủy";
     public static final String DA_HUY_NHAC_NAY = "❌ Đã hủy nhắc này";
     public static final String SE_NHAC_LAI_LUC = "Sẽ nhắc lại lúc %s";

@@ -7,12 +7,14 @@ import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.dto.Recurrence;
 import vn.botnhacviec.reminder.config.BillingProperties;
+import vn.botnhacviec.reminder.constants.ReminderCareConstants;
 import vn.botnhacviec.reminder.constants.ReminderConstants;
 import vn.botnhacviec.reminder.constants.ReminderMessages;
 import vn.botnhacviec.reminder.constants.ReminderPatterns;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.dto.ReminderAnswered;
 import vn.botnhacviec.reminder.repository.ReminderRepository;
+import vn.botnhacviec.reminder.service.ReminderCareService;
 import vn.botnhacviec.reminder.service.ReminderService;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.domain.Workspace;
@@ -33,7 +35,11 @@ public class ReminderServiceImpl implements ReminderService {
     private final BillingProperties billing;
     private final ApplicationEventPublisher events;
 
-    public ReminderServiceImpl(ReminderRepository reminders, TimeProvider time, BillingProperties billing, ApplicationEventPublisher events) {
+    private final ReminderCareService care;
+
+    public ReminderServiceImpl(ReminderRepository reminders, TimeProvider time, BillingProperties billing, ApplicationEventPublisher events,
+            ReminderCareService care) {
+        this.care = care;
         this.reminders = reminders;
         this.time = time;
         this.billing = billing;
@@ -279,8 +285,16 @@ public class ReminderServiceImpl implements ReminderService {
         events.publishEvent(new ReminderAnswered(user.getId(), reminderId, action == Action.DONE));
         Instant now = time.now();
         ZoneId zone = user.zone();
+        Instant again = care.answered(r, action, user).orElse(null);
         switch (action) {
+            case KEEP -> {
+                return new ActionOutcome.Ok(r, null);
+            }
             case DONE -> {
+                if (again != null) {
+                    r.schedule(again, again);
+                    return new ActionOutcome.Ok(r, again);
+                }
                 if (!r.isRecurring()) {
                     r.setStatus(Reminder.Status.DONE);
                 }
@@ -291,16 +305,7 @@ public class ReminderServiceImpl implements ReminderService {
                 return new ActionOutcome.Ok(r, null);
             }
             default -> {
-                Instant at = switch (action) {
-                    case SNOOZE_10 -> now.plus(Duration.ofMinutes(10));
-                    case SNOOZE_60 -> now.plus(Duration.ofHours(1));
-                    default -> {
-                        // "Mai": cùng giờ của việc, vào ngày mai
-                        LocalDateTime ev = LocalDateTime.ofInstant(r.getEventAt(), zone);
-                        LocalDateTime tomorrow = time.nowIn(zone).toLocalDate().plusDays(1).atTime(ev.toLocalTime());
-                        yield tomorrow.atZone(zone).toInstant();
-                    }
-                };
+                Instant at = snoozeTo(r, action, now, zone);
                 if (r.isRecurring()) {
                     // Nhắc lặp: không đụng lịch lặp, tạo một nhắc một lần riêng cho lần hoãn này
                     Reminder copy = new Reminder(r.getWorkspaceId(), r.getUserId(), r.getTargetAccountId(),
@@ -311,6 +316,24 @@ public class ReminderServiceImpl implements ReminderService {
                 return new ActionOutcome.Ok(r, at);
             }
         }
+    }
+
+    private Instant snoozeTo(Reminder r, Action action, Instant now, ZoneId zone) {
+        LocalDateTime local = time.nowIn(zone);
+        return switch (action) {
+            case SNOOZE_10 -> now.plus(Duration.ofMinutes(10));
+            case SNOOZE_15 -> now.plus(Duration.ofMinutes(15));
+            case SNOOZE_60 -> now.plus(Duration.ofHours(1));
+            case TONIGHT -> {
+                // Bấm muộn, đã qua giờ tối thì nhắc sau một giờ thay vì nhắc ngay
+                Instant tonight = local.toLocalDate().atTime(ReminderCareConstants.TONIGHT).atZone(zone).toInstant();
+                yield tonight.isAfter(now) ? tonight : now.plus(Duration.ofHours(1));
+            }
+            case MORNING -> local.toLocalDate().plusDays(1).atTime(ReminderCareConstants.MORNING).atZone(zone).toInstant();
+            // "Mai": cùng giờ của việc, vào ngày mai
+            default -> local.toLocalDate().plusDays(1).atTime(LocalDateTime.ofInstant(r.getEventAt(), zone).toLocalTime())
+                    .atZone(zone).toInstant();
+        };
     }
 
     // ------------------------------------------------------------------ tiện ích

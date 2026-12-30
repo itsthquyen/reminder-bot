@@ -49,13 +49,7 @@ public class ReminderDispatchJob {
         int batch = scheduling.batchSize();
         for (int round = 0; round < MAX_ROUNDS; round++) {
             List<Long> ids = claimDue(batch);
-            for (Long id : ids) {
-                try {
-                    delivery.deliver(id);
-                } catch (RuntimeException e) {
-                    log.error("Lỗi khi xử lý nhắc {}", id, e);
-                }
-            }
+            delivery.deliverAll(ids);
             total += ids.size();
             if (ids.size() < batch) {
                 break;

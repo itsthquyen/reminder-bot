@@ -1,5 +1,6 @@
 package vn.botnhacviec.conversation.service.impl;
 
+import vn.botnhacviec.reminder.service.MergedReminderService;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.ChannelAdapter;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -29,8 +30,11 @@ public class ReminderButtonServiceImpl implements ReminderButtonService {
     private final TeamService team;
     private final TeamNotificationService notifier;
     private final TimeProvider time;
+    private final MergedReminderService merged;
 
-    public ReminderButtonServiceImpl(ReminderService reminders, TeamService team, TeamNotificationService notifier, TimeProvider time) {
+    public ReminderButtonServiceImpl(ReminderService reminders, TeamService team, TeamNotificationService notifier, TimeProvider time,
+            MergedReminderService merged) {
+        this.merged = merged;
         this.reminders = reminders;
         this.team = team;
         this.notifier = notifier;
@@ -42,6 +46,11 @@ public class ReminderButtonServiceImpl implements ReminderButtonService {
         String data = msg.callbackData();
         if (data != null && data.startsWith(ReminderButtonPatterns.TASK_DONE)) {
             taskDone(msg, adapter, user, data.substring(ReminderButtonPatterns.TASK_DONE.length()));
+            return;
+        }
+        if (merged.owns(data)) {
+            merged.press(user, data, msg.messageText()).ifPresentOrElse(shown -> adapter.refresh(msg, shown),
+                    () -> adapter.acknowledge(msg, ReminderButtonMessages.NHAC_NAY_KHONG_CON_NUA, null));
             return;
         }
         Optional<CallbackData.Parsed> parsed = CallbackData.decode(data);
@@ -56,19 +65,24 @@ public class ReminderButtonServiceImpl implements ReminderButtonService {
         }
         switch (parsed.get().action()) {
             case DONE -> {
-                adapter.acknowledge(msg, ReminderButtonMessages.TUYET_VOI, ReminderButtonMessages.DA_XONG);
+                adapter.acknowledge(msg, ReminderButtonMessages.TUYET_VOI, ok.newTime() == null ? ReminderButtonMessages.DA_XONG
+                        : ReminderButtonMessages.DONE_AND_NEXT.formatted(when(ok, user)));
                 Reminder r = ok.reminder();
                 if (r.getGroupTaskId() != null) {
                     completeTask(r.getGroupTaskId(), user, msg);
                 }
             }
+            case KEEP -> adapter.acknowledge(msg, ReminderButtonMessages.KEPT, ReminderButtonMessages.KEPT);
             case CANCEL -> adapter.acknowledge(msg, ReminderButtonMessages.DA_HUY, ReminderButtonMessages.DA_HUY_NHAC_NAY);
             default -> {
-                String when = VnFormat.when(LocalDateTime.ofInstant(ok.newTime(), user.zone()),
-                        time.nowIn(user.zone()).toLocalDate());
+                String when = when(ok, user);
                 adapter.acknowledge(msg, ReminderButtonMessages.SE_NHAC_LAI_LUC.formatted(when), ReminderButtonMessages.NHAC_LAI_LUC.formatted(when));
             }
         }
+    }
+
+    private String when(ActionOutcome.Ok ok, AppUser user) {
+        return VnFormat.when(LocalDateTime.ofInstant(ok.newTime(), user.zone()), time.nowIn(user.zone()).toLocalDate());
     }
 
     private void taskDone(IncomingMessage msg, ChannelAdapter adapter, AppUser user, String idText) {

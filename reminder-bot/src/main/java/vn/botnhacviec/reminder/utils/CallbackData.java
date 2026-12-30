@@ -32,7 +32,11 @@ public final class CallbackData {
         Action a = switch (data.substring(0, i)) {
             case "d" -> Action.DONE;
             case "s10" -> Action.SNOOZE_10;
+            case "s15" -> Action.SNOOZE_15;
             case "s60" -> Action.SNOOZE_60;
+            case "tn" -> Action.TONIGHT;
+            case "mo" -> Action.MORNING;
+            case "k" -> Action.KEEP;
             case TOMORROW -> Action.TOMORROW;
             case "c" -> Action.CANCEL;
             default -> null;
@@ -51,7 +55,11 @@ public final class CallbackData {
         return switch (a) {
             case DONE -> "d";
             case SNOOZE_10 -> "s10";
+            case SNOOZE_15 -> "s15";
             case SNOOZE_60 -> "s60";
+            case TONIGHT -> "tn";
+            case MORNING -> "mo";
+            case KEEP -> "k";
             case TOMORROW -> "tm";
             case CANCEL -> "c";
         };

@@ -24,7 +24,14 @@ public interface ReminderService {
         }
     }
 
-    enum Action { DONE, SNOOZE_10, SNOOZE_60, TOMORROW, CANCEL }
+    /** SNOOZE_10 chỉ còn trên các tin gửi trước 30/12/2026. KEEP là giữ nguyên, đừng hỏi nữa. */
+    enum Action {
+        DONE, SNOOZE_10, SNOOZE_15, SNOOZE_60, TONIGHT, MORNING, TOMORROW, CANCEL, KEEP;
+
+        public boolean snooze() {
+            return this != DONE && this != CANCEL && this != KEEP;
+        }
+    }
 
     sealed interface ActionOutcome {
         record Ok(Reminder reminder, Instant newTime) implements ActionOutcome {

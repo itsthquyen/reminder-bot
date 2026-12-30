@@ -5,6 +5,7 @@ import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.language.dto.Recurrence;
+import vn.botnhacviec.reminder.constants.ReminderCareConstants;
 import vn.botnhacviec.reminder.constants.ReminderReplyMessages;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService.Action;
@@ -13,7 +14,10 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /** Dựng tin nhắn về lời nhắc: vừa đặt, tới giờ, danh sách, tóm tắt buổi sáng. */
 public final class ReminderReplies {
@@ -49,7 +53,7 @@ public final class ReminderReplies {
         if (items.isEmpty() || offset >= items.size()) {
             return List.of(OutgoingMessage.of(items.isEmpty() ? ReminderReplyMessages.BAN_CHUA_CO_VIEC_NAO : ReminderReplyMessages.HET_DANH_SACH_XEM_LAI));
         }
-        List<OutgoingMessage> result = new java.util.ArrayList<>();
+        List<OutgoingMessage> result = new ArrayList<>();
         int end = Math.min(items.size(), offset + ItemActions.PAGE);
         for (int i = offset; i < end; i++) {
             Reminder r = items.get(i);
@@ -73,13 +77,35 @@ public final class ReminderReplies {
         return new OutgoingMessage(sb.toString(), dueButtons(r.getId())).withMoments(List.of(moment(r.getEventAt(), zone, today)));
     }
 
-    /** Hàng nút dưới lời nhắc: Xong, hoãn 10 phút, 1 giờ, mai. */
+    /** Hàng nút dưới lời nhắc khi không biết người nhận hay hoãn kiểu nào. */
     public static List<List<Button>> dueButtons(long id) {
-        return List.of(
-                List.of(new Button(ReminderReplyMessages.XONG, CallbackData.encode(Action.DONE, id)),
-                        new Button(ReminderReplyMessages.DUE_TEXT_10_PHUT, CallbackData.encode(Action.SNOOZE_10, id))),
-                List.of(new Button(ReminderReplyMessages.DUE_TEXT_1_GIO, CallbackData.encode(Action.SNOOZE_60, id)),
-                        new Button(ReminderReplyMessages.MAI, CallbackData.encode(Action.TOMORROW, id))));
+        return dueButtons(id, null, Map.of());
+    }
+
+    /** Xong đứng đầu, rồi tới các kiểu hoãn; kiểu người này hay bấm đứng trước. now null thì bỏ nút Tối nay. */
+    public static List<List<Button>> dueButtons(long id, LocalDateTime now, Map<String, Integer> used) {
+        List<Action> snoozes = new ArrayList<>(List.of(Action.SNOOZE_15, Action.SNOOZE_60));
+        if (now != null && now.plusMinutes(ReminderCareConstants.TONIGHT_MARGIN_MINUTES).isBefore(now.toLocalDate().atTime(ReminderCareConstants.TONIGHT)))
+            snoozes.add(Action.TONIGHT);
+        snoozes.add(Action.MORNING);
+        snoozes.add(Action.TOMORROW);
+        snoozes.sort(Comparator.comparingInt(a -> -used.getOrDefault(a.name(), 0)));
+        List<Button> all = new ArrayList<>(List.of(new Button(ReminderReplyMessages.XONG, CallbackData.encode(Action.DONE, id))));
+        snoozes.forEach(a -> all.add(new Button(label(a), CallbackData.encode(a, id))));
+        List<List<Button>> rows = new ArrayList<>();
+        for (int i = 0; i < all.size(); i += ReminderCareConstants.BUTTONS_PER_ROW)
+            rows.add(List.copyOf(all.subList(i, Math.min(all.size(), i + ReminderCareConstants.BUTTONS_PER_ROW))));
+        return rows;
+    }
+
+    private static String label(Action action) {
+        return switch (action) {
+            case SNOOZE_15 -> ReminderReplyMessages.SNOOZE_15;
+            case SNOOZE_60 -> ReminderReplyMessages.DUE_TEXT_1_GIO;
+            case TONIGHT -> ReminderReplyMessages.TONIGHT;
+            case MORNING -> ReminderReplyMessages.MORNING;
+            default -> ReminderReplyMessages.MAI;
+        };
     }
 
     public static OutgoingMessage digest(List<Reminder> items, ZoneId zone, LocalDate today) {

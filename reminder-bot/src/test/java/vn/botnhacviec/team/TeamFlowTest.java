@@ -281,7 +281,7 @@ class TeamFlowTest extends FlowTestBase {
         clock.advance(Duration.ofMinutes(31));
         scheduler.tick();
         assertThat(zalo.last(z).text()).contains("Đến giờ: Uống nước")
-                .contains("1 = ✔️ Xong · 2 = ⏰ +10 phút · 3 = ⏰ +1 giờ · 4 = 📅 Mai");
+                .contains("1 = ✔️ Xong · 2 = ⏰ +15 phút · 3 = ⏰ +1 giờ");
 
         conversation.handle(IncomingMessage.text(Channel.ZALO, z, z, true, null, "2"));
         assertThat(zalo.acksTo(z).getLast().append()).startsWith("⏰ Nhắc lại lúc");

@@ -144,15 +144,15 @@ class BotFlowTest extends FlowTestBase {
         assertThat(reload(r).getStatus()).isEqualTo(Reminder.Status.SENT);
         assertThat(logs.findByReminderIdOrderByIdAsc(r.getId())).hasSize(1).allMatch(l -> l.isSuccess());
 
-        // Bấm +10 phút
-        press(buttonData(due, "⏰ +10"));
+        // Bấm +15 phút
+        press(buttonData(due, "⏰ +15"));
         Reminder snoozed = reload(r);
         assertThat(snoozed.getStatus()).isEqualTo(Reminder.Status.PENDING);
-        assertThat(snoozed.getFireAt()).isEqualTo(Instant.parse("2026-12-16T01:10:10Z"));
-        assertThat(fake.acksTo(chat).getLast().append()).startsWith("⏰ Nhắc lại lúc 08:10");
+        assertThat(snoozed.getFireAt()).isEqualTo(Instant.parse("2026-12-16T01:15:10Z"));
+        assertThat(fake.acksTo(chat).getLast().append()).startsWith("⏰ Nhắc lại lúc 08:15");
 
-        // Gửi lại sau 10 phút, bấm Xong
-        clock.advance(Duration.ofMinutes(10));
+        // Gửi lại sau 15 phút, bấm Xong
+        clock.advance(Duration.ofMinutes(15));
         scheduler.tick();
         press(buttonData(fake.last(chat), "✔️"));
         assertThat(reload(r).getStatus()).isEqualTo(Reminder.Status.DONE);

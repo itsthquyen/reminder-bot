@@ -1,5 +1,6 @@
 package vn.botnhacviec.nag.service.impl;
 
+import vn.botnhacviec.reminder.service.ReminderAlone;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import vn.botnhacviec.channel.OutgoingMessage;
@@ -26,7 +27,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class NagServiceImpl implements NagService {
+public class NagServiceImpl implements NagService, ReminderAlone {
 
     private static final LocalTime NIGHT_FROM = LocalTime.of(22, 0);
     private static final LocalTime NIGHT_TO = LocalTime.of(6, 0);
@@ -61,6 +62,12 @@ public class NagServiceImpl implements NagService {
     @Override
     public void disable(long reminderId) {
         repository.delete(reminderId);
+    }
+
+    /** Nhắc dai phải có tin riêng thì các lần nhắc lại mới rõ là việc nào. */
+    @Override
+    public boolean alone(long userId, long reminderId) {
+        return repository.find(reminderId).isPresent() || setting(userId).enabled();
     }
 
     @Override

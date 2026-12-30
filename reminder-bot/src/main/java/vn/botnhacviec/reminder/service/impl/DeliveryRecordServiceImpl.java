@@ -1,5 +1,6 @@
 package vn.botnhacviec.reminder.service.impl;
 
+import vn.botnhacviec.reminder.service.ReminderCareService;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -24,9 +25,12 @@ public class DeliveryRecordServiceImpl implements DeliveryRecordService {
     private final SchedulerProperties scheduling;
     private final TransactionTemplate tx;
     private final ApplicationEventPublisher events;
+    private final ReminderCareService care;
 
     public DeliveryRecordServiceImpl(ReminderRepository reminders, DeliveryLogRepository logs,
-            SchedulerProperties scheduling, TransactionTemplate tx, ApplicationEventPublisher events) {
+            SchedulerProperties scheduling, TransactionTemplate tx, ApplicationEventPublisher events,
+            ReminderCareService care) {
+        this.care = care;
         this.reminders = reminders;
         this.logs = logs;
         this.scheduling = scheduling;
@@ -51,6 +55,7 @@ public class DeliveryRecordServiceImpl implements DeliveryRecordService {
             if (ok) {
                 job.attempts.stream().filter(a -> a.success() && a.accountId() != null).findFirst()
                         .ifPresent(a -> events.publishEvent(new ReminderSent(a.accountId(), job.reminderId)));
+                care.sent(x);
                 if (ne != null) {
                     x.advanceRecurring(ne, nf, job.now);
                 } else {

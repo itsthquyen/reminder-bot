@@ -25,6 +25,7 @@ import vn.botnhacviec.nag.constants.NagWords;
 import vn.botnhacviec.nag.dto.Nag;
 import vn.botnhacviec.nag.dto.NagSetting;
 import vn.botnhacviec.nag.service.NagService;
+import vn.botnhacviec.nag.service.ReminderCareDialogue;
 import vn.botnhacviec.reminder.domain.Reminder;
 import vn.botnhacviec.reminder.service.ReminderService;
 
@@ -51,8 +52,12 @@ public class NagHandlerImpl implements FeatureHandler {
     private final FeatureContextService contexts;
     private final ConversationFocusService focus;
 
+    private final ReminderCareDialogue care;
+
     public NagHandlerImpl(NagService nags, ReminderService reminders, VietnameseTimeParser parser,
-                          ConversationMemoryService memory, FeatureContextService contexts, ConversationFocusService focus) {
+                          ConversationMemoryService memory, FeatureContextService contexts, ConversationFocusService focus,
+                          ReminderCareDialogue care) {
+        this.care = care;
         this.nags = nags;
         this.reminders = reminders;
         this.parser = parser;
@@ -68,6 +73,8 @@ public class NagHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> handle(FeatureMessage message) {
+        var cared = care.say(message);
+        if (cared.isPresent()) return cared;
         String said = message.folded();
         if (NOT_A_REQUEST.matcher(said).matches()) return Optional.empty();
         var ordinal=IntentBoundary.ORDINAL.matcher(said);
