@@ -59,6 +59,9 @@ public interface TeamService {
 
     TeamProgress progress(Long workspaceId);
 
+    /** Tiền tố nút xem việc của riêng mình trong nhóm. */
+    String MINE_BUTTON = "team:mine";
+
     List<MyTask> openTasksOf(Long userId);
 
     /** Tên để hiển thị trong nhóm: "@username" nếu có, không thì tên hiển thị. */

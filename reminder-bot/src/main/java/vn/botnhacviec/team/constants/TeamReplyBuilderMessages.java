@@ -65,6 +65,8 @@ public final class TeamReplyBuilderMessages {
     public static final String DONG_GOP = "\n\n🏆 Đóng góp:";
     public static final String VIEC_3 = " việc";
     public static final String CHUC_CA_NHOM_TUAN_MOI = "\n\nChúc cả nhóm tuần mới hiệu quả! 💪 Xem chi tiết: /tiendo";
+    public static final String MY_TASKS = "👤 Việc của tôi";
+
 
     private TeamReplyBuilderMessages() {
     }

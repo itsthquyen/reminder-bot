@@ -4,6 +4,7 @@ import vn.botnhacviec.channel.OutgoingMessage.Button;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.common.utils.VnFormat;
 import vn.botnhacviec.team.constants.TeamReplyBuilderMessages;
+import vn.botnhacviec.team.service.TeamService;
 import vn.botnhacviec.team.domain.Task;
 import vn.botnhacviec.team.dto.MyTask;
 import vn.botnhacviec.team.dto.TeamProgress;
@@ -77,7 +78,7 @@ public final class TeamReplyBuilder {
         }
         sb.append(TeamReplyBuilderMessages.XONG_VIEC_NAO_THI_GO)
                 .append(open.isEmpty() ? "12" : open.getFirst().getId());
-        return OutgoingMessage.of(sb.toString());
+        return new OutgoingMessage(sb.toString(), List.of(List.of(new OutgoingMessage.Button(TeamReplyBuilderMessages.MY_TASKS, TeamService.MINE_BUTTON))));
     }
 
     public static OutgoingMessage myTasks(List<MyTask> list, ZoneId zone, LocalDate today, Instant now) {
