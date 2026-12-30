@@ -2,7 +2,11 @@ package vn.botnhacviec.support;
 
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
+import vn.botnhacviec.bankfeed.constants.FeedChannel;
+import vn.botnhacviec.bankfeed.dto.BankTransaction;
+import vn.botnhacviec.bankfeed.dto.EventTrace;
 import vn.botnhacviec.bankfeed.service.BankFeedService;
+import vn.botnhacviec.bankfeed.service.BankIntakeService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.conversation.service.ConversationService;
@@ -53,8 +57,9 @@ public class TalkEvents {
     private final FakePages pages;
     private final PageMemory pageMemory;
     private final BankFeedService bankFeed;
+    private final BankIntakeService intake;
 
-    public TalkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram, FakePages pages, PageMemory pageMemory, BankFeedService bankFeed,
+    public TalkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram, FakePages pages, PageMemory pageMemory, BankFeedService bankFeed, BankIntakeService intake,
                       ObjectProvider<ConversationService> bot) {
         this.clock = clock;
         this.reminders = reminders;
@@ -65,6 +70,7 @@ public class TalkEvents {
         this.pages = pages;
         this.pageMemory = pageMemory;
         this.bankFeed = bankFeed;
+        this.intake = intake;
         this.bot = bot;
     }
 
@@ -131,9 +137,9 @@ public class TalkEvents {
     /** Ngân hàng báo một giao dịch: chiều tiền, số tiền, nội dung. */
     private boolean banked(String chat, Matcher event) {
         long user = db.queryForObject("select user_id from channel_account where external_user_id=?", Long.class, chat);
-        if (bankFeed.connections(user).isEmpty()) bankFeed.connect(user, "Vietcombank");
+        if (bankFeed.connections(user).isEmpty()) bankFeed.connect(user, "Vietcombank", FeedChannel.SEPAY);
         boolean outgoing = !event.group(1).matches(".*(?:cộng|nhận).*");
-        bankFeed.receive(bankFeed.connections(user).getFirst(), UUID.randomUUID().toString(), MoneyWordsReader.first(event.group(2)).orElseThrow(), outgoing, event.group(3), LocalDate.ofInstant(clock.instant(), ZoneId.of("Asia/Ho_Chi_Minh")));
+        intake.receive(bankFeed.connections(user).getFirst(), new BankTransaction(UUID.randomUUID().toString(), MoneyWordsReader.first(event.group(2)).orElseThrow(), outgoing, event.group(3), LocalDate.ofInstant(clock.instant(), ZoneId.of("Asia/Ho_Chi_Minh")), EventTrace.NONE));
         return true;
     }
 

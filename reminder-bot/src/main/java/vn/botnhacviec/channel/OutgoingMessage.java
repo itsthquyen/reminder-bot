@@ -32,6 +32,13 @@ public record OutgoingMessage(String text, List<List<Button>> buttons, String da
     public record Button(String label, String data) {
         /** Tiền tố của nút mở một trang web của bot, ví dụ web:/finance. */
         public static final String WEB = "web:";
+        /** Tiền tố của nút bấm vào thì chép phần chữ đi sau, để dán sang ứng dụng khác. */
+        public static final String COPY = "copy:";
+
+        /** Nút chạy ngay trên máy người dùng, bấm vào bot không nhận được gì. */
+        public boolean local() {
+            return data.startsWith(WEB) || data.startsWith(COPY);
+        }
     }
 
     /** rows: cột đầu là tên, các cột sau là số. */

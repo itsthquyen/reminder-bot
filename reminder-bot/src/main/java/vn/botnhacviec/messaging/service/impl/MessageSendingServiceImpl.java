@@ -42,7 +42,7 @@ public class MessageSendingServiceImpl implements MessageSendingService {
         int i = 1;
         for (List<OutgoingMessage.Button> row : m.buttons()) {
             for (OutgoingMessage.Button b : row) {
-                if (b.data().startsWith(OutgoingMessage.Button.WEB)) continue;
+                if (b.local()) continue;
                 if (i > 1) {
                     sb.append(" · ");
                 }
@@ -59,7 +59,7 @@ public class MessageSendingServiceImpl implements MessageSendingService {
     /** Nút sửa nhanh chỉ để tiện tay; hiện thành “1 = …” dưới mỗi khoản thì rối. */
     private static boolean onlyShortcuts(OutgoingMessage m) {
         return m.buttons().stream().flatMap(List::stream).allMatch(b -> b.data().startsWith(MessageSendingPatterns.SHORTCUT_PREFIX)
-                || b.data().startsWith(OutgoingMessage.Button.WEB));
+                || b.local());
     }
 
     @Override

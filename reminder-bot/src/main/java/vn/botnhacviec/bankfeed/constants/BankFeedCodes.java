@@ -7,6 +7,7 @@ public final class BankFeedCodes {
     }
 
     public static final String BANK_ALERT = "BANK_ALERT";
+    public static final String BANK_AUTO_SET = "BANK_AUTO_SET";
     public static final String BANK_CANCEL = "BANK_CANCEL";
     public static final String BANK_CONNECT = "BANK_CONNECT";
     public static final String BANK_DISCONNECT = "BANK_DISCONNECT";

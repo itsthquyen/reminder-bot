@@ -1,20 +1,28 @@
 package vn.botnhacviec.bankfeed.service;
 
+import vn.botnhacviec.bankfeed.constants.FeedChannel;
 import vn.botnhacviec.bankfeed.domain.BankFeedConnection;
 import vn.botnhacviec.bankfeed.domain.BankFeedEvent;
 import vn.botnhacviec.bankfeed.dto.NewConnection;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-/** Nhận giao dịch ngân hàng thành khoản chờ duyệt. Không bao giờ tự ghi vào sổ. */
+/** Các nơi báo giao dịch ngân hàng đang nối, và việc duyệt từng giao dịch. Việc nhận tin nằm ở BankIntakeService. */
 public interface BankFeedService {
 
+    /** Chủ bot có bật đường SePay không. */
     boolean enabled();
 
-    NewConnection connect(long userId, String bank);
+    /** Chủ bot có cho nhận tin từ điện thoại không. */
+    boolean phoneEnabled();
+
+    /** Tạo địa chỉ nhận tin. Địa chỉ cũ chưa từng nhận tin nào thì bỏ. */
+    NewConnection connect(long userId, String bank, FeedChannel channel);
+
+    /** Địa chỉ điện thoại cũ ngừng dùng được. Trả về số địa chỉ đã bỏ. */
+    int revokePhones(long userId);
 
     List<BankFeedConnection> connections(long userId);
 
@@ -22,9 +30,6 @@ public interface BankFeedService {
 
     /** Nối nào ứng với địa chỉ nhận tin này. */
     Optional<BankFeedConnection> byToken(String token);
-
-    /** Trả về true nếu là giao dịch mới; tin gửi lại lần hai thì bỏ qua. */
-    boolean receive(BankFeedConnection connection, String providerEventId, long amount, boolean outgoing, String content, LocalDate day);
 
     Optional<BankFeedEvent> event(long userId, long id);
 
@@ -40,7 +45,4 @@ public interface BankFeedService {
     void accept(long userId, BankFeedEvent event, long amount, String label, String category);
 
     void changeEvent(BankFeedEvent event, Consumer<BankFeedEvent> change);
-
-    /** Sáng ra báo gộp các giao dịch ban đêm. */
-    int tellNight();
 }

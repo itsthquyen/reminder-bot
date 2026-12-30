@@ -11,6 +11,17 @@ public final class BankFeedPatterns {
 
     // ---- nối, ngắt
     public static final Pattern CONNECT = Pattern.compile("^(?:noi|ket noi|lien ket|them) (?:voi )?(?:ngan hang|tai khoan)(?: ngan hang)? .+$|^tu (?:dong )?ghi giao dich .+$|^(?:minh )?muon bot tu biet khi tai khoan .+$");
+    /** “nối ngân hàng”, chưa nói ngân hàng nào. */
+    public static final Pattern CONNECT_ANY = Pattern.compile("^(?:noi|ket noi|lien ket|them) (?:voi )?(?:tai khoan )?ngan hang(?: (?:bang|qua) dien thoai)?(?: (?:giup|gium|di|nhe|nha|minh))*$");
+    public static final Pattern CONNECT_PHONE = Pattern.compile("^(?:noi|ket noi|lien ket) (?:voi )?dien thoai(?: (?:voi )?(?:bot|ngan hang))?(?: (?:giup|gium|di|nhe|nha|minh))*$");
+    public static final Pattern NEW_ADDRESS = Pattern.compile("^(?:doi|tao|cap|xin) (?:lai )?dia chi (?:moi )?(?:cua )?(?:dien thoai|ngan hang|nhan tin)(?: moi| khac)?$");
+    public static final Pattern AUTO_ON = Pattern.compile("^(?:bat|mo) (?:che do )?tu (?:dong )?ghi(?: (?:giao dich|chi tieu|ngan hang|tin ngan hang|luon|di|nhe))*$"
+            + "|^tu (?:dong )?ghi (?:giao dich|chi tieu)(?: ngan hang)?(?: (?:luon|di|nhe|giup minh))*$");
+    public static final Pattern AUTO_OFF = Pattern.compile("^(?:tat|bo|ngung|dung|thoi) (?:che do )?tu (?:dong )?ghi(?: (?:giao dich|chi tieu|ngan hang|tin ngan hang|di|nhe|nua))*$");
+    /** Vì sao tiền chỉ chuyển chỗ, để nói lại trong bảng buổi tối. */
+    public static final Pattern CASH = Pattern.compile("\\b(?:rut tien|atm|cash withdrawal)\\b");
+    public static final Pattern SAVING = Pattern.compile("\\b(?:tiet kiem|tat toan)\\b");
+    public static final Pattern TOP_UP = Pattern.compile("\\bnap (?:tien )?(?:vi|momo|zalopay)\\b");
     public static final Pattern MORE = Pattern.compile("^(?:them|noi them) (.+?)(?: nua)?$");
     public static final Pattern DISCONNECT = Pattern.compile("^(?:ngat|huy|tat|bo) (?:ket noi|noi|lien ket)(?: ngan hang)?$");
     public static final Pattern CANCEL = Pattern.compile("^(?:thoi[, ]*)?(?:de )?(?:minh |toi )?(?:tu )?nhap tay(?: cung duoc| thoi)?$");
@@ -50,6 +61,11 @@ public final class BankFeedPatterns {
     public static final Pattern CHANGE_CATEGORY = Pattern.compile("^(?:a )?(.+?) (?:moi dung|chu)$|^(?:a )?(?:nham|khong)[, ]+(.+)$");
     public static final Pattern DELETE = Pattern.compile("^(?:xoa|bo) khoan (?:do|nay|vua roi|vua ghi)$");
     public static final Pattern STILL_OWES = Pattern.compile("^(?:the )?con (?:thieu|no) bao nhieu(?: nua)?$");
+    /** Tiền ra mà nội dung nói tới vay nợ thì phải hỏi, vì có thể là trả nợ chứ không phải tiêu. */
+    public static final Pattern ABOUT_DEBT = Pattern.compile("\\b(?:tra no|tra tien (?:no|vay)|cho (?:vay|muon)|tra lai|hoan lai|vay|muon tien)\\b");
+    /** Tiền vào chắc chắn là thu nhập: lương, thưởng, lãi tiền gửi. */
+    public static final Pattern CLEAR_INCOME = Pattern.compile("\\b(?:(?:tra|chi|tt|thanh toan|nhan|tien|tam ung) luong|luong (?:t|thang|ky) ?\\d+|salary|payroll"
+            + "|(?:tien |chi |tra )thuong|tra lai (?:tien gui|tk|tai khoan)|lai (?:tien gui|nhap goc))\\b");
     /** Tên người chuyển trong nội dung ngân hàng ghi. */
     public static final Pattern SENDER = Pattern.compile("(?iu)^(?:từ |tu |của |cua )?(\\p{L}+(?: \\p{L}+){0,4}?)(?: (?:chuyển|chuyen|ck|gửi|gui|tra|trả)\\b.*)?$");
 

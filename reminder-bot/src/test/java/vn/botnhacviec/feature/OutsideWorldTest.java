@@ -68,7 +68,11 @@ class OutsideWorldTest extends FlowTestBase {
     }
 
     private Hook connect(String chat) {
-        String reply = say(chat, "nối ngân hàng Vietcombank");
+        say(chat, "nối ngân hàng Vietcombank");
+        var choice = telegram.last(chat);
+        String sepay = choice.buttons().stream().flatMap(List::stream).filter(b -> b.label().contains("SePay")).findFirst().orElseThrow().data();
+        bot.handle(IncomingMessage.callback(Channel.TELEGRAM, chat, chat, "An", UUID.randomUUID().toString(), sepay, "1", choice.text()));
+        String reply = telegram.last(chat).text();
         var url = URL.matcher(reply);
         var secret = SECRET.matcher(reply);
         assertThat(url.find() && secret.find()).as(reply).isTrue();

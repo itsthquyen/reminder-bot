@@ -11,8 +11,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import vn.botnhacviec.bankfeed.constants.FeedChannel;
 import vn.botnhacviec.bankfeed.constants.FeedDirection;
 import vn.botnhacviec.common.repository.EncryptedTextConverter;
+
+import java.time.LocalDate;
 
 /** Một tài khoản ngân hàng đang nối. */
 @Entity
@@ -50,6 +53,15 @@ public class BankFeedConnection {
     @Column(nullable = false)
     private boolean quiet;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 10)
+    private FeedChannel channel = FeedChannel.SEPAY;
+
+    /** Ngày gần nhất đã báo người dùng là có tin không đọc được. */
+    @Column(name = "unread_on")
+    private LocalDate unreadOn;
+
     @Column(name = "last_event_at")
     private Long lastEventAt;
 
@@ -59,9 +71,10 @@ public class BankFeedConnection {
     protected BankFeedConnection() {
     }
 
-    public BankFeedConnection(Long userId, String bank, String tokenHash, String secret, long createdAt) {
+    public BankFeedConnection(Long userId, String bank, FeedChannel channel, String tokenHash, String secret, long createdAt) {
         this.userId = userId;
         this.bank = bank;
+        this.channel = channel;
         this.tokenHash = tokenHash;
         this.secret = secret;
         this.createdAt = createdAt;
@@ -92,6 +105,12 @@ public class BankFeedConnection {
     public boolean isQuiet() { return quiet; }
 
     public void setQuiet(boolean quiet) { this.quiet = quiet; }
+
+    public FeedChannel getChannel() { return channel; }
+
+    public LocalDate getUnreadOn() { return unreadOn; }
+
+    public void setUnreadOn(LocalDate unreadOn) { this.unreadOn = unreadOn; }
 
     public Long getLastEventAt() { return lastEventAt; }
 

@@ -1,9 +1,11 @@
 package vn.botnhacviec.bankfeed.service.impl;
 
 import org.springframework.stereotype.Service;
+import vn.botnhacviec.autoledger.service.AutoLedgerService;
 import vn.botnhacviec.bankfeed.constants.BankFeedCodes;
 import vn.botnhacviec.bankfeed.constants.BankFeedConstants;
 import vn.botnhacviec.bankfeed.constants.BankFeedMessages;
+import vn.botnhacviec.bankfeed.constants.FeedChannel;
 import vn.botnhacviec.bankfeed.constants.FeedDirection;
 import vn.botnhacviec.bankfeed.constants.FeedEventState;
 import vn.botnhacviec.bankfeed.domain.BankFeedConnection;
@@ -41,12 +43,15 @@ public class BankFeedHandlerImpl implements FeatureHandler {
     private final BankFeedService feed;
     private final BankEventDialogue eventTalk;
     private final PastedAlertDialogue pasted;
+    private final AutoLedgerService ledger;
     private final FeatureContextService contexts;
 
-    public BankFeedHandlerImpl(BankFeedService feed, BankEventDialogue eventTalk, PastedAlertDialogue pasted, FeatureContextService contexts) {
+    public BankFeedHandlerImpl(BankFeedService feed, BankEventDialogue eventTalk, PastedAlertDialogue pasted, AutoLedgerService ledger,
+            FeatureContextService contexts) {
         this.feed = feed;
         this.eventTalk = eventTalk;
         this.pasted = pasted;
+        this.ledger = ledger;
         this.contexts = contexts;
     }
 
@@ -57,8 +62,26 @@ public class BankFeedHandlerImpl implements FeatureHandler {
 
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
-        if (data.equals(BankFeedConstants.ALERT_YES)
-                || data.equals(BankFeedConstants.ALERT_NO)) return pasted.press(message, data.equals(BankFeedConstants.ALERT_YES));
+        switch (data) {
+            case BankFeedConstants.ALERT_YES, BankFeedConstants.ALERT_NO -> {
+                return pasted.press(message, data.equals(BankFeedConstants.ALERT_YES));
+            }
+            case BankFeedConstants.ANDROID, BankFeedConstants.IPHONE, BankFeedConstants.SEPAY -> {
+                return Optional.of(connect(message, data));
+            }
+            case BankFeedConstants.AUTO_KEEP_GUIDE -> {
+                return Optional.of(FeatureResult.command(BankFeedMessages.AUTO_COMMAND));
+            }
+            case BankFeedConstants.AUTO_ON, BankFeedConstants.AUTO_OFF -> {
+                return Optional.of(turnAuto(message, data.equals(BankFeedConstants.AUTO_ON)));
+            }
+            default -> {
+                return review(message, data);
+            }
+        }
+    }
+
+    private Optional<FeatureResult> review(FeatureMessage message, String data) {
         var event = feed.event(message.userId(), Long.parseLong(data.substring(1))).filter(e -> e.getState() == FeedEventState.PENDING);
         return event.map(e -> data.startsWith(BankFeedView.SKIP) ? eventTalk.skip(message, e)
                 : eventTalk.accept(message, e, feed.category(message.userId(), e)));
@@ -69,18 +92,57 @@ public class BankFeedHandlerImpl implements FeatureHandler {
         String said = message.folded();
         var alert = pasted.read(message);
         if (alert.isPresent()) return alert;
-        if (CONNECT.matcher(said).matches()) return Bank.in(said).map(b -> connect(message, b));
+        if (CONNECT_ANY.matcher(said).matches() || CONNECT_PHONE.matcher(said).matches()) return Optional.of(choose(message, null));
+        if (CONNECT.matcher(said).matches()) return Bank.in(said).map(b -> choose(message, b));
+        if (AUTO_ON.matcher(said).matches()) return Optional.of(turnAuto(message, true));
+        if (AUTO_OFF.matcher(said).matches()) return Optional.of(turnAuto(message, false));
         if (feed.connections(message.userId()).isEmpty()) return Optional.empty();
+        if (NEW_ADDRESS.matcher(said).matches()) return Optional.of(newAddress(message));
+        if (DISCONNECT.matcher(said).matches()) return settings(message);
         if (PENDING.matcher(said).matches()) return eventTalk.answer(message, new FeatureContext(kind(), BankFeedConstants.CONNECT_STEP, ""));
         return STATUS.matcher(said).matches() ? Optional.of(status(message)) : Optional.empty();
     }
 
-    private FeatureResult connect(FeatureMessage message, Bank bank) {
+    // ------------------------------------------------------------------ nối
+
+    /** Nối bằng cách nào thì để người dùng chọn. bank null là chưa nói ngân hàng nào. */
+    private FeatureResult choose(FeatureMessage message, Bank bank) {
+        contexts.open(message.accountId(), kind(), BankFeedConstants.CONNECT_STEP, bank == null ? "" : bank.label());
+        var result = FeatureResult.of(BankFeedCodes.BANK_CONNECT).with(ResultFields.BANK, bank == null ? null : bank.label());
+        if (!feed.phoneEnabled() && !feed.enabled()) return result.say(BankFeedMessages.DISABLED);
+        String intro = BankFeedMessages.CHOOSE.formatted(bank == null ? BankFeedMessages.CHOOSE_ANY : bank.label());
+        return result.say(BankFeedView.choose(intro, feed.phoneEnabled(), feed.enabled()));
+    }
+
+    private FeatureResult connect(FeatureMessage message, String way) {
+        var result = FeatureResult.of(BankFeedCodes.BANK_CONNECT);
+        long userId = message.userId();
+        if (way.equals(BankFeedConstants.SEPAY)) {
+            if (!feed.enabled()) return result.say(BankFeedMessages.DISABLED);
+            String bank = contexts.current(message.accountId()).filter(c -> c.kind() == kind() && c.at(BankFeedConstants.CONNECT_STEP))
+                    .map(FeatureContext::value).filter(v -> !v.isEmpty()).orElse(BankFeedMessages.SOME_BANK);
+            var made = feed.connect(userId, bank, FeedChannel.SEPAY);
+            return result.say(BankFeedMessages.CONNECT.formatted(bank, made.url(), made.secret()));
+        }
+        if (!feed.phoneEnabled()) return result.say(BankFeedMessages.DISABLED);
+        var made = feed.connect(userId, BankFeedMessages.PHONE, FeedChannel.PHONE);
+        return result.say(BankFeedView.phoneGuide(way.equals(BankFeedConstants.ANDROID), made.url(), ledger.bankOn(userId)));
+    }
+
+    /** Địa chỉ cũ bị lộ, hoặc đổi điện thoại. */
+    private FeatureResult newAddress(FeatureMessage message) {
+        feed.revokePhones(message.userId());
         contexts.open(message.accountId(), kind(), BankFeedConstants.CONNECT_STEP, "");
-        var result = FeatureResult.of(BankFeedCodes.BANK_CONNECT).with(ResultFields.BANK, bank.label());
-        if (!feed.enabled()) return result.say(BankFeedMessages.DISABLED.formatted(bank.label()));
-        var made = feed.connect(message.userId(), bank.label());
-        return result.say(BankFeedMessages.CONNECT.formatted(bank.label(), made.url(), made.secret()));
+        return FeatureResult.of(BankFeedCodes.BANK_CONNECT).say(BankFeedView.choose(BankFeedMessages.ADDRESS_REVOKED, true, false));
+    }
+
+    private FeatureResult turnAuto(FeatureMessage message, boolean on) {
+        ledger.turnBank(message.userId(), on);
+        var result = FeatureResult.of(BankFeedCodes.BANK_AUTO_SET).with(ResultFields.ON, on);
+        if (!on) return result.say(BankFeedMessages.AUTO_IS_OFF);
+        if (!feed.connections(message.userId()).isEmpty()) return result.say(BankFeedMessages.AUTO_IS_ON.formatted(""));
+        contexts.open(message.accountId(), kind(), BankFeedConstants.CONNECT_STEP, "");
+        return result.say(BankFeedView.choose(BankFeedMessages.AUTO_IS_ON.formatted(BankFeedMessages.AUTO_NOT_CONNECTED), feed.phoneEnabled(), feed.enabled()));
     }
 
     @Override
@@ -112,17 +174,24 @@ public class BankFeedHandlerImpl implements FeatureHandler {
     private FeatureResult status(FeatureMessage message) {
         var all = feed.connections(message.userId());
         var zone = message.context().user().zone();
-        String lines = all.stream().map(c -> BankFeedMessages.STATUS_LINE.formatted(c.getBank(), c.getLastEventAt() == null ? BankFeedMessages.NO_EVENT
+        String lines = all.stream().map(c -> BankFeedMessages.STATUS_LINE.formatted(c.getBank(), c.getLastEventAt() == null ? silent(c)
                 : BankFeedMessages.LAST_EVENT.formatted(VnFormat.when(LocalDateTime.ofInstant(Instant.ofEpochSecond(c.getLastEventAt()),
                         zone), message.today())))).collect(Collectors.joining());
-        return FeatureResult.of(BankFeedCodes.BANK_STATUS).say(all.isEmpty() ? BankFeedMessages.NOT_CONNECTED : BankFeedMessages.STATUS.formatted(lines));
+        String auto = BankFeedMessages.STATUS_AUTO.formatted(ledger.bankOn(message.userId()) ? BankFeedMessages.IS_ON : BankFeedMessages.IS_OFF);
+        return FeatureResult.of(BankFeedCodes.BANK_STATUS)
+                .say(all.isEmpty() ? BankFeedMessages.NOT_CONNECTED : BankFeedMessages.STATUS.formatted(lines) + auto);
+    }
+
+    private static String silent(BankFeedConnection connection) {
+        return connection.getChannel() == FeedChannel.PHONE ? BankFeedMessages.PHONE_NO_EVENT : BankFeedMessages.NO_EVENT;
     }
 
     // ------------------------------------------------------------------ cài đặt
 
     private FeatureResult all(FeatureMessage message, Consumer<BankFeedConnection> change, FeatureResult result) {
-        feed.connections(message.userId()).forEach(c -> feed.change(c, change));
-        return result;
+        var mine = feed.connections(message.userId());
+        mine.forEach(c -> feed.change(c, change));
+        return mine.isEmpty() ? result.say(result.reply().text() + BankFeedMessages.NOT_CONNECTED_YET) : result;
     }
 
     private Optional<FeatureResult> settings(FeatureMessage message) {
@@ -141,7 +210,8 @@ public class BankFeedHandlerImpl implements FeatureHandler {
                     set.with(ResultFields.MIN, least.getAsLong()).say(BankFeedMessages.MINIMUM.formatted(money(least.getAsLong())))));
         }
         if (STATUS.matcher(said).matches()) return Optional.of(status(message));
-        if (AUTO.matcher(said).matches()) return Optional.of(FeatureResult.ask(BankFeedMessages.NEVER_AUTO));
+        if (AUTO.matcher(said).matches()) return Optional.of(FeatureResult.ask(BankFeedMessages.AUTO_ASK)
+                .say(BankFeedMessages.AUTO_ASK, BankFeedView.autoChoice()));
         if (CANCEL.matcher(said).matches()) {
             contexts.close(message.accountId());
             return Optional.of(FeatureResult.of(BankFeedCodes.BANK_CANCEL).say(BankFeedMessages.CANCELLED));
@@ -153,7 +223,7 @@ public class BankFeedHandlerImpl implements FeatureHandler {
                     : BankFeedMessages.ASK_DISCONNECT.formatted(all.stream().map(BankFeedConnection::getBank)
                     .collect(Collectors.joining(", ")))));
         }
-        return MORE.matcher(said).matches() ? Bank.in(said).map(b -> connect(message, b)) : Optional.empty();
+        return MORE.matcher(said).matches() ? Bank.in(said).map(b -> choose(message, b)) : Optional.empty();
     }
 
     private Optional<FeatureResult> confirmDisconnect(FeatureMessage message) {

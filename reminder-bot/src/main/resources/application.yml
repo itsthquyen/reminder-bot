@@ -97,9 +97,11 @@ app:
     pnj-url: ${PNJ_GOLD_URL:https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=00}
     stock-url: ${STOCK_URL:https://api-finfo.vndirect.com.vn/v4/vnmarket_prices}
 
-  # Tự nhận giao dịch ngân hàng qua SePay. Tắt cho tới khi chủ bot đăng ký và bật.
+  # Tự nhận giao dịch ngân hàng. enabled là qua SePay, tắt cho tới khi chủ bot đăng ký và bật.
+  # phone-enabled là điện thoại của người dùng tự chuyển tin báo tới, không qua bên thứ ba.
   bank-feed:
     enabled: ${BANK_FEED_ENABLED:false}
+    phone-enabled: ${PHONE_FEED_ENABLED:true}
 
   # Trả lời bằng giọng nói, chạy trên máy này. Cần đặt giọng vi_VN-vais1000-medium vào
   # media-runtime/models/vais1000 trước (khoảng 63 MB, giấy phép CC BY 4.0, phải ghi nguồn).

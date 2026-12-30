@@ -12,6 +12,8 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import vn.botnhacviec.bankfeed.constants.FeedEventState;
+import vn.botnhacviec.bankfeed.dto.BankTransaction;
+import vn.botnhacviec.bankfeed.dto.EventTrace;
 import vn.botnhacviec.common.repository.EncryptedTextConverter;
 
 import java.time.LocalDate;
@@ -55,16 +57,31 @@ public class BankFeedEvent {
     @Column(name = "entry_id")
     private Long entryId;
 
+    /** Ngân hàng đọc được trong tin; null thì lấy tên của nơi nối. */
+    @Column(length = 40)
+    private String bank;
+
+    /** Đuôi tài khoản, giờ, số dư: chỉ để nhận ra tin trùng. */
+    @Convert(converter = EncryptedTextConverter.class)
+    @Column(name = "trace_enc", length = 600)
+    private String trace;
+
+    @Column(name = "received_at")
+    private Long receivedAt;
+
     protected BankFeedEvent() {
     }
 
-    public BankFeedEvent(Long connectionId, String providerEventId, long amount, boolean outgoing, String content, LocalDate day) {
+    public BankFeedEvent(Long connectionId, BankTransaction transaction, String content, long receivedAt) {
         this.connectionId = connectionId;
-        this.providerEventId = providerEventId;
-        this.amount = amount;
-        this.outgoing = outgoing;
+        this.providerEventId = transaction.id();
+        this.amount = transaction.amount();
+        this.outgoing = transaction.outgoing();
         this.content = content;
-        this.day = day;
+        this.day = transaction.day();
+        this.bank = transaction.trace().bank();
+        this.trace = transaction.trace().pack();
+        this.receivedAt = receivedAt;
     }
 
     public Long getId() { return id; }
@@ -88,6 +105,12 @@ public class BankFeedEvent {
     public boolean isNotified() { return notified; }
 
     public void setNotified(boolean notified) { this.notified = notified; }
+
+    public String getBank() { return bank; }
+
+    public EventTrace getTrace() { return EventTrace.unpack(trace); }
+
+    public Long getReceivedAt() { return receivedAt; }
 
     public Long getEntryId() { return entryId; }
 

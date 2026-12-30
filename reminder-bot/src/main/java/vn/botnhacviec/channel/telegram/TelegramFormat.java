@@ -84,6 +84,10 @@ public final class TelegramFormat {
             out.put("web_app", Map.of("url", webBase + "/app/?go=" + page));
             return out;
         }
+        if (button.data().startsWith(Button.COPY)) {
+            out.put("copy_text", Map.of("text", button.data().substring(Button.COPY.length())));
+            return out;
+        }
         out.put("callback_data", button.data());
         if (TelegramFormatConstants.SAVE.matcher(button.label()).find()) out.put("style", TelegramFormatConstants.SUCCESS);
         else if (TelegramFormatConstants.DESTROY.matcher(button.label()).find()) out.put("style", TelegramFormatConstants.DANGER);

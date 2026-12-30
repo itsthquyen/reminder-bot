@@ -8,6 +8,7 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
 import vn.botnhacviec.bankfeed.service.BankFeedService;
+import vn.botnhacviec.bankfeed.service.BankIntakeService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.conversation.service.ConversationService;
 import vn.botnhacviec.feature.job.FeatureTickJob;
@@ -41,9 +42,9 @@ public class TestBeans {
     }
 
     @Bean
-    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram, FakePages pages, PageMemory pageMemory, BankFeedService bankFeed,
+    public TalkEvents talkEvents(MutableClock clock, ReminderDispatchJob reminders, FeatureTickJob features, FeatureContextService contexts, JdbcTemplate db, FakeChannelAdapter telegram, FakePages pages, PageMemory pageMemory, BankFeedService bankFeed, BankIntakeService intake,
                                  ObjectProvider<ConversationService> bot) {
-        return new TalkEvents(clock, reminders, features, contexts, db, telegram, pages, pageMemory, bankFeed, bot);
+        return new TalkEvents(clock, reminders, features, contexts, db, telegram, pages, pageMemory, bankFeed, intake, bot);
     }
 
     @Bean

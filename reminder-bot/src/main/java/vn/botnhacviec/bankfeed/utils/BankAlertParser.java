@@ -36,6 +36,34 @@ public final class BankAlertParser {
         return alert(plain.group(1), out, text, folded, today);
     }
 
+    /**
+     * Tin do điện thoại chuyển từ chính ứng dụng ngân hàng, nên đọc thoáng hơn tin người dùng dán vào:
+     * nhận cả tin chi tiêu bằng thẻ, và lấy dòng chữ cuối làm nội dung khi ngân hàng không ghi “ND”.
+     */
+    public static Optional<BankAlert> readNotice(String raw, LocalDate today) {
+        var alert = read(raw, today);
+        if (alert.isPresent()) return alert.map(a -> a.content().isEmpty() ? new BankAlert(a.amount(), a.outgoing(), lastWords(raw), a.day()) : a);
+        String text = SPACES.matcher(TextNormalizer.nfc(raw).strip()).replaceAll(" ");
+        String folded = ChatLanguage.fold(text);
+        if (SECRET.matcher(folded).find() || PROMOTION.matcher(folded).find() || !CARD.matcher(folded).find()) return Optional.empty();
+        Matcher spent = CARD_SPENT.matcher(BALANCE.matcher(folded).replaceAll(m -> " ".repeat(m.group().length())));
+        if (!spent.find() || MONEY_IN.matcher(folded).find()) return Optional.empty();
+        Matcher place = CARD_PLACE.matcher(folded);
+        String where = place.find(spent.end()) ? clean(text.substring(place.start(1), place.end(1))) : "";
+        long amount = Long.parseLong(spent.group(1).replaceAll("[.,]", ""));
+        return amount <= 0 ? Optional.empty() : Optional.of(new BankAlert(amount, true, where, day(folded, today)));
+    }
+
+    /** Dòng cuối cùng có chữ mà không phải số dư, số tài khoản hay số tiền. */
+    private static String lastWords(String raw) {
+        for (String line : raw.lines().toList().reversed()) {
+            String folded = ChatLanguage.fold(TextNormalizer.nfc(line));
+            boolean figures = ACCOUNT.matcher(folded).find() || BALANCE.matcher(folded).find() || SIGNED.matcher(folded).find() || CLOCK.matcher(folded).find();
+            if (!figures && HAS_WORDS.matcher(folded).find()) return clean(line);
+        }
+        return "";
+    }
+
     private static Optional<BankAlert> alert(String digits, boolean outgoing, String text, String folded, LocalDate today) {
         long amount = Long.parseLong(digits.replaceAll("[.,]", ""));
         return amount <= 0 ? Optional.empty() : Optional.of(new BankAlert(amount, outgoing, content(text, folded), day(folded, today)));
@@ -45,11 +73,16 @@ public final class BankAlertParser {
         for (var pattern : CONTENT) {
             Matcher found = pattern.matcher(folded);
             if (!found.find()) continue;
-            String words = SEPARATORS.matcher(text.substring(found.start(1), found.end(1))).replaceAll(" ");
-            String clean = SPACES.matcher(CODE.matcher(words).replaceAll(" ")).replaceAll(" ").strip();
-            return clean.length() > MAX_CONTENT ? clean.substring(0, MAX_CONTENT).strip() : clean;
+            return clean(text.substring(found.start(1), found.end(1)));
         }
         return "";
+    }
+
+    /** Bỏ mã giao dịch và dấu câu thừa. */
+    private static String clean(String part) {
+        String words = SEPARATORS.matcher(TextNormalizer.nfc(part)).replaceAll(" ");
+        String clean = SPACES.matcher(CODE.matcher(words).replaceAll(" ")).replaceAll(" ").strip();
+        return clean.length() > MAX_CONTENT ? clean.substring(0, MAX_CONTENT).strip() : clean;
     }
 
     private static LocalDate day(String folded, LocalDate today) {

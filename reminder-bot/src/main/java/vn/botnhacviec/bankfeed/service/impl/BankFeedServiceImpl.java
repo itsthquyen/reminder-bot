@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.bankfeed.constants.BankFeedConstants;
-import vn.botnhacviec.bankfeed.constants.BankFeedMessages;
+import vn.botnhacviec.bankfeed.constants.FeedChannel;
 import vn.botnhacviec.bankfeed.constants.FeedEventState;
 import vn.botnhacviec.bankfeed.domain.BankFeedConnection;
 import vn.botnhacviec.bankfeed.domain.BankFeedEvent;
@@ -14,28 +14,22 @@ import vn.botnhacviec.bankfeed.repository.BankFeedEventRepository;
 import vn.botnhacviec.bankfeed.service.BankFeedService;
 import vn.botnhacviec.bankfeed.utils.BankFeedView;
 import vn.botnhacviec.bankstatement.service.StatementImportService;
-import vn.botnhacviec.channel.OutgoingMessage;
+import vn.botnhacviec.budget.service.BudgetService;
 import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.common.service.CryptoService;
 import vn.botnhacviec.config.AppProperties;
-import vn.botnhacviec.feature.constants.FeatureKind;
-import vn.botnhacviec.feature.service.UserNotificationService;
 import vn.botnhacviec.ledger.repository.LedgerEntryRepository;
-import vn.botnhacviec.user.repository.AppUserRepository;
 import vn.botnhacviec.wallet.service.WalletService;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
-import java.time.LocalDate;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -50,34 +44,39 @@ public class BankFeedServiceImpl implements BankFeedService {
     private final LedgerEntryRepository entries;
     private final StatementImportService statements;
     private final WalletService wallets;
-    private final UserNotificationService notifications;
-    private final AppUserRepository users;
+    private final BudgetService budgets;
     private final CryptoService crypto;
     private final TimeProvider time;
     private final String baseUrl;
     private final boolean enabled;
+    private final boolean phoneEnabled;
     private final SecureRandom random = new SecureRandom();
 
     public BankFeedServiceImpl(BankFeedConnectionRepository connections, BankFeedEventRepository events, LedgerEntryRepository entries,
-            StatementImportService statements, WalletService wallets,
-                               UserNotificationService notifications, AppUserRepository users, CryptoService crypto, TimeProvider time,
-                                       AppProperties props, @Value("${app.bank-feed.enabled:false}") boolean enabled) {
+            StatementImportService statements, WalletService wallets, BudgetService budgets, CryptoService crypto, TimeProvider time,
+            AppProperties props, @Value("${app.bank-feed.enabled:false}") boolean enabled,
+            @Value("${app.bank-feed.phone-enabled:true}") boolean phoneEnabled) {
         this.connections = connections;
         this.events = events;
         this.entries = entries;
         this.statements = statements;
         this.wallets = wallets;
-        this.notifications = notifications;
-        this.users = users;
+        this.budgets = budgets;
         this.crypto = crypto;
         this.time = time;
         this.baseUrl = props.baseUrl();
         this.enabled = enabled;
+        this.phoneEnabled = phoneEnabled;
     }
 
     @Override
     public boolean enabled() {
         return enabled;
+    }
+
+    @Override
+    public boolean phoneEnabled() {
+        return phoneEnabled;
     }
 
     private String secret() {
@@ -97,11 +96,25 @@ public class BankFeedServiceImpl implements BankFeedService {
     // ------------------------------------------------------------------ nối
 
     @Override
-    public NewConnection connect(long userId, String bank) {
+    public NewConnection connect(long userId, String bank, FeedChannel channel) {
+        connections.findByUserIdAndActiveTrueOrderByIdDesc(userId).stream()
+                .filter(c -> channel == FeedChannel.PHONE && c.getChannel() == channel && c.getLastEventAt() == null).forEach(this::stop);
         String token = secret();
         String key = secret();
-        connections.save(new BankFeedConnection(userId, bank, hash(token), key, time.now().getEpochSecond()));
-        return new NewConnection(baseUrl + BankFeedConstants.PATH.replace(TOKEN, token), key);
+        connections.save(new BankFeedConnection(userId, bank, channel, hash(token), key, time.now().getEpochSecond()));
+        String path = channel == FeedChannel.PHONE ? BankFeedConstants.PHONE_PATH : BankFeedConstants.PATH;
+        return new NewConnection(baseUrl + path.replace(TOKEN, token), key);
+    }
+
+    private void stop(BankFeedConnection connection) {
+        change(connection, c -> c.setActive(false));
+    }
+
+    @Override
+    public int revokePhones(long userId) {
+        var phones = connections.findByUserIdAndActiveTrueOrderByIdDesc(userId).stream().filter(c -> c.getChannel() == FeedChannel.PHONE).toList();
+        phones.forEach(this::stop);
+        return phones.size();
     }
 
     @Override
@@ -120,53 +133,6 @@ public class BankFeedServiceImpl implements BankFeedService {
     @Transactional(readOnly = true)
     public Optional<BankFeedConnection> byToken(String token) {
         return connections.findByTokenHashAndActiveTrue(hash(token));
-    }
-
-    // ------------------------------------------------------------------ nhận giao dịch
-
-    @Override
-    public boolean receive(BankFeedConnection connection, String providerEventId, long amount, boolean outgoing, String content, LocalDate day) {
-        if (events.existsByConnectionIdAndProviderEventId(connection.getId(), providerEventId)) return false;
-        change(connection, c -> c.setLastEventAt(time.now().getEpochSecond()));
-        String text = content.length() > BankFeedConstants.MAX_CONTENT ? content.substring(0, BankFeedConstants.MAX_CONTENT) : content;
-        var event = new BankFeedEvent(connection.getId(), providerEventId, amount, outgoing, text, day);
-        if (!connection.getDirection().wants(outgoing) || amount < connection.getMinAmount()) {
-            event.setState(FeedEventState.SKIPPED);
-            events.save(event);
-            return true;
-        }
-        events.saveAndFlush(event);
-        int hour = users.findById(connection.getUserId()).map(u -> time.nowIn(u.zone()).getHour()).orElse(BankFeedConstants.NIGHT_UNTIL);
-        boolean night = connection.isQuiet() && (hour >= BankFeedConstants.NIGHT_FROM || hour < BankFeedConstants.NIGHT_UNTIL);
-        if (!night) tell(connection, event);
-        return true;
-    }
-
-    private void tell(BankFeedConnection connection, BankFeedEvent event) {
-        event.setNotified(true);
-        events.save(event);
-        notifications.send(connection.getUserId(), BankFeedView.ask(connection, event, category(connection.getUserId(), event)),
-                FeatureKind.BANK_FEED, BankFeedConstants.EVENT_STEP, event.getId().toString());
-    }
-
-    @Override
-    public int tellNight() {
-        Map<Long, List<BankFeedEvent>> waiting = events.findByStateAndNotifiedFalse(FeedEventState.PENDING).stream()
-                .collect(Collectors.groupingBy(BankFeedEvent::getConnectionId));
-        int told = 0;
-        for (var group : waiting.entrySet()) {
-            var connection = connections.findById(group.getKey()).orElseThrow();
-            int hour = users.findById(connection.getUserId()).map(u -> time.nowIn(u.zone()).getHour()).orElse(0);
-            if (hour < BankFeedConstants.NIGHT_UNTIL || hour >= BankFeedConstants.NIGHT_FROM) continue;
-            group.getValue().forEach(e -> e.setNotified(true));
-            events.saveAll(group.getValue());
-            if (group.getValue().size() == 1) tell(connection, group.getValue().getFirst());
-            else notifications.send(connection.getUserId(),
-                    OutgoingMessage.of(BankFeedMessages.MORNING.formatted(group.getValue().size(), BankFeedView.lines(group.getValue()))),
-                    FeatureKind.BANK_FEED, BankFeedConstants.EVENT_STEP, group.getValue().getLast().getId().toString());
-            told++;
-        }
-        return told;
     }
 
     // ------------------------------------------------------------------ duyệt
@@ -194,7 +160,10 @@ public class BankFeedServiceImpl implements BankFeedService {
     @Override
     @Transactional(readOnly = true)
     public String category(long userId, BankFeedEvent event) {
-        return event.isOutgoing() ? statements.suggest(userId, event.getContent()) : null;
+        if (!event.isOutgoing()) return null;
+        // Nhóm người dùng đã chọn cho tên này thắng danh sách người bán có sẵn
+        String learned = budgets.category(userId, BankFeedView.label(event));
+        return learned != null ? learned : statements.suggest(userId, event.getContent());
     }
 
     @Override
