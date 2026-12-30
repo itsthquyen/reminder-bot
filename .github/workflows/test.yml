@@ -50,3 +50,38 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: bao-cao-postgres, path: reminder-bot/target/surefire-reports, retention-days: 7 }
+  server:
+    name: Tệp tự chạy trên máy chủ
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: reminder-bot
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck --severity=warning ops/*.sh ops/server/*.sh
+      - run: bash ops/test/server-test.sh
+  # Chỉ nhánh main, và chỉ khi mọi kiểm thử ở trên đã đạt. Máy chủ tự tới lấy bản này lúc 3 giờ sáng (ops/server/update.sh).
+  release:
+    name: Phát hành
+    needs: [h2, postgres, server]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: reminder-bot
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25, cache: maven }
+      - run: mvn -B -ntp -DskipTests package
+      - run: bash ops/bundle.sh target/ban
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(cut -d' ' -f3 target/ban/BAN)
+          gh release create "$name" --target "$GITHUB_SHA" --title "$name" --notes-file target/ban/GHI-CHU.txt --latest target/ban/*

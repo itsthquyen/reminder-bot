@@ -77,13 +77,31 @@ Kiểm thử chạy trên GitHub ([test.yml](../.github/workflows/test.yml)), kh
 
 Nhịp báo không kèm dữ liệu nào của người dùng.
 
+## Máy chủ tự lo
+
+`DEPLOY_HOST=user@may-chu ops/deploy.sh tu-lo` thêm đúng một dòng cron, chạy `ops/tick.sh` mỗi phút. Từ đó máy chủ tự trông bot, tự lên bản phát hành mới lúc 3 giờ sáng, tự báo khi sao lưu ngừng chạy. Lịch từng việc, cách tắt và lưu ý an toàn nằm ở [tài liệu 38](../Documents/38-HUONG-DAN-TU-DONG.md).
+
+| Tệp | Việc |
+|---|---|
+| `ops/bundle.sh` | Gom một bản phát hành: jar, tệp máy chủ, tên bản, mã kiểm tra. Deploy bằng tay và GitHub dùng chung |
+| `ops/server/tick.sh` | Dòng cron duy nhất gọi tệp này, trong đó có lịch của mọi việc |
+| `ops/server/watch.sh` | Bot im 3 phút hoặc việc theo giờ đứng im thì bật lại, tối đa 3 lần một giờ |
+| `ops/server/update.sh` | Lấy bản mới từ trang phát hành, thay lúc 3 giờ sáng |
+| `ops/server/release.sh` | Thử trên bản sao dữ liệu, sao lưu, thay, quay lại khi lỗi |
+| `ops/server/cleanup.sh` | Dọn jar cũ, ảnh cũ của bot, bộ đệm đóng gói. Không đụng tới dữ liệu |
+| `ops/test/server-test.sh` | Thử các tệp trên với Docker giả |
+
+GitHub chỉ tạo bản phát hành khi nhánh `main` có mã mới và đạt mọi kiểm thử ([test.yml](../.github/workflows/test.yml)).
+
 ## Sao lưu ra ngoài máy chủ
 
-1. Cài `rclone` trên máy chủ, chạy `rclone config` để nối tới nơi lưu bạn chọn.
-2. Tạo mật khẩu: `openssl rand -base64 48 > ~/.bot-offsite-key && chmod 600 ~/.bot-offsite-key`. **Chép mật khẩu này và `NOTES_ENCRYPTION_KEY` vào trình quản lý mật khẩu của bạn.** Mất một trong hai thì không đọc lại được bản sao.
-3. Chạy thử `OFFSITE_REMOTE=ten-remote:bot-backup sh ops/offsite.sh`, rồi thêm vào cron mỗi ngày một lần.
+1. Tạo mật khẩu: `openssl rand -base64 48 > ~/.bot-offsite-key && chmod 600 ~/.bot-offsite-key`. **Chép mật khẩu này và `NOTES_ENCRYPTION_KEY` vào trình quản lý mật khẩu của bạn.** Mất một trong hai thì không đọc lại được bản sao.
+2. Chọn nơi lưu trong tệp `.offsite` ở thư mục bot:
+   - `OFFSITE_TELEGRAM=co`: gửi vào chat của chủ bot, tệp tối đa 48 MB, không cần cài gì thêm. Trong chat chỉ giữ bản ngày mới nhất và các bản Chủ nhật.
+   - `OFFSITE_REMOTE=ten-remote:bot-backup`: một nơi đã nối bằng `rclone config`. Giữ 7 bản ngày và 4 bản tuần.
+3. Chạy thử `sh ops/offsite.sh`. Đã bật phần tự lo thì từ đó 02:30 mỗi đêm tự chép, hỏng thì nhắn chủ bot.
 
-Bản sao được mã hóa trước khi rời máy chủ. Giữ 7 bản ngày và 4 bản tuần. Mở lại một bản:
+Bản sao được mã hóa trước khi rời máy chủ. Mở lại một bản:
 
 ```sh
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:$HOME/.bot-offsite-key -in 20261216T090953Z.tar.enc | tar -xf -
