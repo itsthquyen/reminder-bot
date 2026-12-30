@@ -1,0 +1,52 @@
+# Chạy mọi kiểm thử khi có mã mới, trên cả H2 lẫn PostgreSQL 17 như máy chủ thật.
+name: Kiểm thử
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  h2:
+    name: Toàn bộ trên H2
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: reminder-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25, cache: maven }
+      - run: mvn -B -ntp verify
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: bao-cao-h2, path: reminder-bot/target/surefire-reports, retention-days: 7 }
+  postgres:
+    name: Luồng chính trên PostgreSQL 17
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: reminder-bot
+    services:
+      db:
+        image: postgres:17
+        env: { POSTGRES_DB: tests, POSTGRES_USER: botuser, POSTGRES_PASSWORD: kiem-thu }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U botuser -d tests" --health-interval 5s --health-retries 10
+    env:
+      TEST_DB_URL: jdbc:postgresql://localhost:5432/tests
+      TEST_DB_USER: botuser
+      TEST_DB_PASSWORD: kiem-thu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25, cache: maven }
+      - run: mvn -B -ntp test -Dtest='*FlowTest,GroupTalkTest,PersonalDialogueTest,WrongWriteTest,AccountControlTest,EntryQuickActionTest,HeartbeatTest'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: bao-cao-postgres, path: reminder-bot/target/surefire-reports, retention-days: 7 }
