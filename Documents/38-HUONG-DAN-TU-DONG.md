@@ -96,7 +96,7 @@ Ba ngày liền gửi bản gom tin, ba tuần liền gửi tổng kết tuần,
 
 ## Phần máy chủ, dành cho chủ bot
 
-Bật một lần: `DEPLOY_HOST=user@may-chu ops/deploy.sh tu-lo`. Lệnh này thêm đúng một dòng cron, gọi `ops/tick.sh` mỗi phút.
+**Đã bật trên máy chủ từ 23:24 ngày 30/12/2026.** Bật bằng `DEPLOY_HOST=user@may-chu ops/deploy.sh tu-lo`: lệnh này thêm đúng một dòng cron, gọi `ops/tick.sh` mỗi phút.
 
 | Khi nào | Máy chủ tự làm |
 |---|---|

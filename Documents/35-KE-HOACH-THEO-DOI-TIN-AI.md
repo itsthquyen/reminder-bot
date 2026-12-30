@@ -6,7 +6,7 @@
 
 ## Tình trạng (30/12/2026)
 
-**Đợt 1, 3 và 4 đã viết xong mã. Chưa đưa lên máy chủ, chưa gửi tin thật nào.** Đợt 2 cần bot chạy thật 7 ngày để chỉnh theo phản hồi của bạn.
+**Đợt 1, 3 và 4 đã viết xong mã, đã đưa lên máy chủ tối 30/12/2026.** Đợt 2 cần bot chạy thật 7 ngày để chỉnh theo phản hồi của bạn.
 
 Khác với thiết kế ban đầu:
 - **Tin đã gửi không được sửa lại** khi có thêm nguồn. Bot chỉ cộng nguồn vào điểm, không gửi lần nữa.
@@ -100,7 +100,7 @@ Chống làm phiền:
 - Bài đã thấy lưu trong cơ sở dữ liệu, nên khởi động lại không báo lại và không sót bài ra trong lúc bot ngắt, miễn là bài còn trong RSS.
 - Nguồn im quá 30 ngày hoặc hỏng quá 24 giờ thì báo cho chủ bot, để khỏi tưởng là không có tin.
 - Bot tắt thì không ai báo tin. Vì vậy cần bật cảnh báo Healthchecks.io ở [kế hoạch 34](34-KE-HOACH-CAP-NHAT-BOT.md), hiện còn chờ tài khoản.
-- Muốn nhận cả khi không vào được Telegram thì bật thông báo trên trình duyệt. Phần này đã viết, chưa lên máy chủ, và đang chỉ dùng cho lời nhắc nên phải nối thêm.
+- Muốn nhận cả khi không vào được Telegram thì bật thông báo trên trình duyệt. Phần này đã viết và đã lên máy chủ, nhưng đang chỉ dùng cho lời nhắc nên phải nối thêm.
 
 ## An toàn
 

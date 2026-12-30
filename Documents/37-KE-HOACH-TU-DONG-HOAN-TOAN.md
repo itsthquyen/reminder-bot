@@ -1,7 +1,7 @@
 # 37 · Kế hoạch để bot tự động hoàn toàn
 
 > Lập ngày 30/12/2026, dựa trên mã hiện có, tình trạng máy chủ xem trong ngày và vài câu thử với bot.
-> **Bước 1 đến 3 đã viết mã ngày 30/12/2026.** Ô có dấu [x] là đã viết và đã qua kiểm thử tự động. Cách dùng: [38-HUONG-DAN-TU-DONG.md](38-HUONG-DAN-TU-DONG.md).
+> **Bước 0 đến 3 đã xong và đang chạy trên máy chủ từ 23:23 ngày 30/12/2026.** Ô có dấu [x] là đã làm và đã qua kiểm thử tự động; dòng “Xong khi” của mỗi bước cần dùng thật mới biết. Cách dùng: [38-HUONG-DAN-TU-DONG.md](38-HUONG-DAN-TU-DONG.md).
 
 ## Đọc nhanh
 
@@ -31,10 +31,10 @@
 
 ## Bước 0 · Đưa bản đang chờ lên
 
-- [ ] Push 4 commit tin nóng, đợi GitHub chạy xong kiểm thử trên PostgreSQL 17.
-- [ ] Chạy `ops/deploy.sh thu`: khởi động bản mới trên bản sao dữ liệu thật, so số người dùng, lời nhắc và khoản thu chi.
-- [ ] Đạt thì sao lưu rồi thay bản đang chạy. Bot ngắt khoảng 1 đến 3 phút.
-- [ ] Bạn nhắn bot `bật tin hot`.
+- [x] Push, đợi GitHub chạy xong kiểm thử trên PostgreSQL 17: đạt.
+- [x] Chạy `ops/deploy.sh thu`: khởi động bản mới trên bản sao dữ liệu thật, đủ 4 người dùng, 11 lời nhắc, 57 khoản thu chi.
+- [x] Đạt thì sao lưu rồi thay bản đang chạy. Bot ngắt 27 giây.
+- [ ] Bạn nhắn bot `bật tự động`.
 
 **Xong khi:** bot chạy bản mới, số liệu giữ nguyên, bạn nhận được bản gom đầu tiên.
 

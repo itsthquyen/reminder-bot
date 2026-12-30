@@ -5,7 +5,7 @@
 
 ## Tình trạng (cập nhật 30/12/2026)
 
-**Mã của cả 7 đợt đã viết xong, trừ các mục ghi “chưa làm”.** Chưa đưa lên máy chủ và chưa thử trên Telegram, Zalo thật.
+**Mã của cả 7 đợt đã viết xong, trừ các mục ghi “chưa làm”.** Đã đưa lên máy chủ tối 30/12/2026. Chưa ai thử hết trên Telegram thật, Zalo Bot còn tắt.
 
 > **Đính chính:** bản đầu của kế hoạch này nói bot chưa ghi được “ăn sáng 25k, cafe 15k”. Điều đó sai. Khi chạy thử, bot đã hiện hai khoản kèm nút Lưu cả 2. Đợt 1 chỉ sửa các câu còn lỗi như “30k ăn và 50k xe” và “đi chợ 12k và trà sữa 25k”.
 

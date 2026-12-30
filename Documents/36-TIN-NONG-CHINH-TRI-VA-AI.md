@@ -1,6 +1,6 @@
 # 36 · Tin nóng chính trị và AI, tự động 24/24
 
-> Viết ngày 30/12/2026. Mã đã xong, **chưa đưa lên máy chủ** nên bot đang chạy chưa gửi tin nào. Phần này mở rộng từ [kế hoạch 35](35-KE-HOACH-THEO-DOI-TIN-AI.md), vốn chỉ có tin AI.
+> Viết ngày 30/12/2026. Đã đưa lên máy chủ tối 30/12/2026, ai nhắn “bật tin hot” thì mới nhận. Phần này mở rộng từ [kế hoạch 35](35-KE-HOACH-THEO-DOI-TIN-AI.md), vốn chỉ có tin AI.
 
 ## Dùng thế nào
 
