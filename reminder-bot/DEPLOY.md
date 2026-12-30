@@ -54,3 +54,37 @@ Build image app trước bước giải nén nếu cần. Trước khi mở lạ
 - [ ] Thử giới hạn ảnh và tin, xuất ZIP, đọc ảnh, xóa tài khoản thử và kiểm tra tài khoản còn lại. Kiểm tra cả nội dung dùng chung sau khi chủ nhóm rời đi.
 - [ ] Kiểm tra webhook thật, backup ngoài máy chủ, phục hồi đầy đủ, cảnh báo lỗi, kiểm thử tải và rà soát bảo mật độc lập trước khi tăng số người dùng.
 
+
+## Deploy bằng một lệnh
+
+`ops/deploy.sh` đóng gói trên máy này, tải lên, thử trên bản sao dữ liệu, sao lưu rồi mới thay bản đang chạy. Bản mới lỗi lúc khởi động thì tự quay lại bản trước.
+
+```sh
+DEPLOY_HOST=user@may-chu ops/deploy.sh thu   # chỉ thử, không đụng bot đang chạy
+DEPLOY_HOST=user@may-chu ops/deploy.sh       # thử, đạt thì thay
+DEPLOY_HOST=user@may-chu ops/deploy.sh lui   # quay lại bản ngay trước
+```
+
+Kiểm thử chạy trên GitHub ([test.yml](../.github/workflows/test.yml)), không chạy trên máy chủ nữa: máy chủ nhỏ bị giảm tốc sau nhiều phút chạy nặng, khiến lần khởi động ngay sau đó rất chậm. `ops/server/Dockerfile` tạo sẵn AOT cache của Java để khởi động nhanh hơn (đo trên máy phát triển: 11,9 giây còn 6,9 giây). `lui` chỉ đổi lại chương trình, không lùi cấu trúc dữ liệu.
+
+## Cảnh báo khi bot hỏng
+
+1. Tạo tài khoản ở [Healthchecks.io](https://healthchecks.io) (gói miễn phí đủ dùng), tạo hai check:
+   - “Bot”: period 5 phút, grace 10 phút.
+   - “Sao lưu”: period 5 phút, grace 1 giờ. Bot tự báo hỏng khi quá 26 giờ chưa có bản sao lưu mới.
+2. Chép hai đường dẫn ping vào `HEARTBEAT_URL` và `HEARTBEAT_BACKUP_URL` trong `.env` rồi tạo lại container app.
+3. Thử: dừng app quá 15 phút trong giờ rảnh và kiểm tra có email báo.
+
+Nhịp báo không kèm dữ liệu nào của người dùng.
+
+## Sao lưu ra ngoài máy chủ
+
+1. Cài `rclone` trên máy chủ, chạy `rclone config` để nối tới nơi lưu bạn chọn.
+2. Tạo mật khẩu: `openssl rand -base64 48 > ~/.bot-offsite-key && chmod 600 ~/.bot-offsite-key`. **Chép mật khẩu này và `NOTES_ENCRYPTION_KEY` vào trình quản lý mật khẩu của bạn.** Mất một trong hai thì không đọc lại được bản sao.
+3. Chạy thử `OFFSITE_REMOTE=ten-remote:bot-backup sh ops/offsite.sh`, rồi thêm vào cron mỗi ngày một lần.
+
+Bản sao được mã hóa trước khi rời máy chủ. Giữ 7 bản ngày và 4 bản tuần. Mở lại một bản:
+
+```sh
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:$HOME/.bot-offsite-key -in 20261216T090953Z.tar.enc | tar -xf -
+```
