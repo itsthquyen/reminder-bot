@@ -1,5 +1,5 @@
 #!/bin/sh
-# Chạy trên máy chủ, được ops/deploy.sh gọi: release.sh that|thu|lui
+# Chạy trên máy chủ, được ops/deploy.sh gọi: release.sh that|thu|lui|media
 set -eu
 mode=${1:-that}
 umask 022
@@ -33,9 +33,16 @@ if [ "$mode" = lui ]; then
   swap; echo "Đã quay lại bản trước. Dữ liệu giữ nguyên."; exit 0
 fi
 
+if [ "$mode" = media ]; then
+  nice docker build -q -t bot-co-media -f media/Dockerfile.media media; rm -rf media
+  echo "Đã có bộ đọc giọng nói và hóa đơn. Lần deploy tới sẽ dùng."; exit 0
+fi
+
 echo "1. Đóng gói bản mới, bot cũ vẫn chạy"
 rm -rf .dong-goi && mkdir .dong-goi && mv app.jar.new .dong-goi/app.jar && mv Dockerfile.new .dong-goi/Dockerfile
-nice docker build -q -t "$name-moi" .dong-goi
+base=eclipse-temurin:25-jre
+[ -z "$(docker images -q bot-co-media)" ] || base=bot-co-media
+nice docker build -q --build-arg BASE=$base -t "$name-moi" .dong-goi
 echo "2. Thử trên bản sao dữ liệu"
 cleanup; docker network create --internal botthu >/dev/null
 docker run -d --name botthu-db --network botthu --memory 300m -e POSTGRES_USER=botuser -e POSTGRES_PASSWORD=thu -e POSTGRES_DB=thu postgres:17 >/dev/null

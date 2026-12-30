@@ -88,3 +88,7 @@ Bản sao được mã hóa trước khi rời máy chủ. Giữ 7 bản ngày v
 ```sh
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:$HOME/.bot-offsite-key -in 20261216T090953Z.tar.enc | tar -xf -
 ```
+
+## Bật đọc tin thoại và hóa đơn trên máy chủ
+
+Chạy `DEPLOY_HOST=user@may-chu ops/deploy.sh media` một lần, rồi deploy như thường. Bộ đọc chạy ngay trên máy chủ, không gửi tiếng hay ảnh đi đâu. Đo trên máy phát triển: đọc một tin thoại 6 giây cần khoảng 246 MB, một hóa đơn 128 MB, và mỗi lúc chỉ đọc một tệp. Muốn tắt: `docker image rm bot-co-media` rồi deploy lại.

@@ -3,6 +3,7 @@
 #   DEPLOY_HOST=user@may-chu ops/deploy.sh thu      # chỉ thử trên bản sao dữ liệu, không đụng bot đang chạy
 #   DEPLOY_HOST=user@may-chu ops/deploy.sh          # thử, đạt thì thay bản đang chạy
 #   DEPLOY_HOST=user@may-chu ops/deploy.sh lui      # quay lại bản ngay trước
+#   DEPLOY_HOST=user@may-chu ops/deploy.sh media    # một lần: cài bộ đọc giọng nói và hóa đơn (tải khoảng 300 MB)
 # Chỉ deploy bản đã commit và đã chạy hết kiểm thử (xem .github/workflows/test.yml).
 set -euo pipefail
 : "${DEPLOY_HOST:?Đặt DEPLOY_HOST, ví dụ user@1.2.3.4}"
@@ -10,7 +11,10 @@ DIR=${DEPLOY_DIR:-botnhacviec-v19}
 MODE=${1:-that}
 cd "$(dirname "$0")/.."
 SSH="ssh -o BatchMode=yes -o ServerAliveInterval=20 $DEPLOY_HOST"
-if [ "$MODE" != lui ]; then
+if [ "$MODE" = media ]; then
+  $SSH "mkdir -p $DIR/media"
+  scp -o BatchMode=yes -q ops/server/Dockerfile.media media-runtime/{package.json,package-lock.json,read.mjs,download.mjs} "$DEPLOY_HOST:$DIR/media/"
+elif [ "$MODE" != lui ]; then
   [ -z "$(git status --porcelain -- src pom.xml frontend/src ops)" ] || { echo "Còn thay đổi chưa commit, dừng lại." >&2; exit 1; }
   command -v mvn >/dev/null && mvn -q -B -DskipTests package
   JAR=$(ls target/reminder-bot-*.jar | head -1)
