@@ -79,7 +79,7 @@ public class TelegramConfig {
 
     @Bean
     public TelegramAdapter telegramAdapter(TelegramApiClient api) {
-        return new TelegramAdapter(api);
+        return new TelegramAdapter(api, props.baseUrl());
     }
 
     @Bean

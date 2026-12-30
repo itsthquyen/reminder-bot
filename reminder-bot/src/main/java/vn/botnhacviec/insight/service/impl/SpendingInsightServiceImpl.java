@@ -1,5 +1,7 @@
 package vn.botnhacviec.insight.service.impl;
 
+import vn.botnhacviec.channel.OutgoingMessage;
+import java.util.TreeSet;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.botnhacviec.budget.constants.BudgetPatterns;
@@ -256,6 +258,19 @@ public class SpendingInsightServiceImpl implements SpendingInsightService {
         changes.entrySet().stream().filter(e -> e.getValue() < 0).min(Map.Entry.comparingByValue())
                 .ifPresent(e -> out.append(InsightMessages.COMPARE_DROP.formatted(e.getKey(), money(-e.getValue()))));
         return out.toString();
+    }
+
+    @Override
+    public OutgoingMessage compareTable(long userId, Period period, List<String> excluded) {
+        var now = totalsByCategory(userId, period.from(), period.until(), excluded);
+        var then = totalsByCategory(userId, period.previousFrom(), period.previousUntil(), excluded);
+        var names = new TreeSet<>(now.keySet());
+        names.addAll(then.keySet());
+        var rows = names.stream().sorted(Comparator.comparingLong((String n) -> -now.getOrDefault(n, 0L)))
+                .map(n -> List.of(n, money(now.getOrDefault(n, 0L)), money(then.getOrDefault(n, 0L)))).toList();
+        var message = new OutgoingMessage(compare(userId, null, period, excluded),
+                List.of(List.of(new OutgoingMessage.Button(InsightMessages.OPEN_FINANCE, OutgoingMessage.Button.WEB + InsightConstants.FINANCE_PAGE))));
+        return rows.isEmpty() ? message : message.withTable(new OutgoingMessage.Table(InsightMessages.COMPARE_HEADER, rows));
     }
 
     private static long sum(Map<String, Long> totals) {

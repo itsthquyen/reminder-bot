@@ -80,7 +80,7 @@ public class MoneyHabitServiceImpl implements MoneyHabitService, EntrySavedListe
                 yield FeatureResult.of(InsightCodes.ACK).say(NOTHING_NOTED);
             }
             case COMPARE_MONTH -> FeatureResult.of(InsightCodes.REPORT_CATEGORY)
-                    .say(insights.compare(uid, null, Period.monthToDate(today, 1), List.of()));
+                    .say(insights.compareTable(uid, Period.monthToDate(today, 1), List.of()));
             case LARGEST -> FeatureResult.of(InsightCodes.REPORT_LARGEST)
                     .say(insights.describeLargest(uid, null, today.withDayOfMonth(1), today));
             default -> null;

@@ -39,6 +39,9 @@ public final class InsightConstants {
     public static final long WARNED_SECONDS = 900;
     public static final int MAX_LISTED_ENTRIES = 10;
 
+    /** Trang Thu chi trên web. */
+    public static final String FINANCE_PAGE = "/finance";
+
     private InsightConstants() {
     }
 }

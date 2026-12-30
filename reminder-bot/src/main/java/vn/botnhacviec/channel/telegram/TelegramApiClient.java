@@ -69,15 +69,38 @@ public class TelegramApiClient {
     }
 
     public void sendMessage(String chatId, String text, Map<String, Object> replyMarkup) {
+        sendMessage(chatId, text, replyMarkup, List.of());
+    }
+
+    /** entities: các mốc giờ trong tin, rỗng nếu không có. */
+    public void sendMessage(String chatId, String text, Map<String, Object> replyMarkup, List<Map<String, Object>> entities) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("chat_id", chatId(chatId));
         body.put("text", text);
         body.put("link_preview_options", Map.of("is_disabled", true));
+        if (!entities.isEmpty()) body.put("entities", entities);
         if (replyMarkup != null) {
             body.put("reply_markup", replyMarkup);
         }
         call("sendMessage", body, new ParameterizedTypeReference<TgResponse<Object>>() {
         });
+    }
+
+    /** Tin nhắn định dạng, dùng để hiện bảng. */
+    public void sendRichMessage(String chatId, String html, Map<String, Object> replyMarkup) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("chat_id", chatId(chatId));
+        body.put("rich_message", Map.of("html", html));
+        if (replyMarkup != null) body.put("reply_markup", replyMarkup);
+        call("sendRichMessage", body, new ParameterizedTypeReference<TgResponse<Object>>() {
+        });
+    }
+
+    /** Tin chỉ người vừa bấm nút thấy. Phải gửi trong 15 giây kể từ lúc bấm. */
+    public void sendPrivately(String callbackId, String text) {
+        call("sendMessage", Map.of("text", text, "ephemeral_message_parameters", Map.of("callback_query_id", callbackId)),
+                new ParameterizedTypeReference<TgResponse<Object>>() {
+                });
     }
 
     /** Tải file người dùng gửi (bot tải được tối đa 20 MB). */

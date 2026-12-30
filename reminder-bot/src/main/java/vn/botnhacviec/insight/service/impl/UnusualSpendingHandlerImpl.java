@@ -272,7 +272,8 @@ public class UnusualSpendingHandlerImpl implements FeatureHandler {
 
     private FeatureResult compare(FeatureMessage message, String category, Period period, List<String> excluded) {
         contexts.open(message.accountId(), kind(), COMPARING, category == null ? "" : category);
-        return FeatureResult.of(InsightCodes.REPORT_COMPARE).with(ResultFields.CATEGORY, category)
-                .say(insights.compare(message.userId(), category, period, excluded));
+        var result = FeatureResult.of(InsightCodes.REPORT_COMPARE).with(ResultFields.CATEGORY, category);
+        return category == null ? result.say(insights.compareTable(message.userId(), period, excluded))
+                : result.say(insights.compare(message.userId(), category, period, excluded));
     }
 }

@@ -41,6 +41,11 @@ public interface ChannelAdapter {
         send(callback.externalChatId(), message);
     }
 
+    /** Trả lời riêng người vừa bấm nút trong nhóm, cả nhóm không thấy. Không bảo đảm luôn tới nơi. */
+    default void whisper(IncomingMessage callback, String text) {
+        acknowledge(callback, text, null);
+    }
+
     /** Hỏi thử nền tảng xem mã truy cập còn dùng được và mạng còn thông không. */
     default boolean reachable() {
         return true;

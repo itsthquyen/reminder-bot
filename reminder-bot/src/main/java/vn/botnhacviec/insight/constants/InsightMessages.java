@@ -1,5 +1,7 @@
 package vn.botnhacviec.insight.constants;
 
+import java.util.List;
+
 public final class InsightMessages {
     public static final String LARGEST_DAY = "📊 Ngày chi nhiều nhất tháng này là %s, tổng %s.";
     public static final String NO_DAYS = "Chưa có khoản chi trong tháng này.";
@@ -110,6 +112,8 @@ public final class InsightMessages {
     public static final String LIMITS_COMMAND = "ngân sách";
 
     // so sánh
+    public static final List<String> COMPARE_HEADER = List.of("Nhóm", "Kỳ này", "Kỳ trước");
+    public static final String OPEN_FINANCE = "🌐 Xem trên web";
     public static final String COMPARE = "📊 %s từ %s tới hôm nay: %s\nCùng số ngày trước đó (%s – %s): %s · %s";
     public static final String COMPARE_ALL = "Tổng chi";
     public static final String COMPARE_MORE = "nhiều hơn %s";

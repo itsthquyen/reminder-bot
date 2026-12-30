@@ -119,18 +119,18 @@ class TelegramUnitTest {
         new TelegramAdapter(api).send("42", login);
         verify(api).sendMessage(Mockito.eq("42"), Mockito.argThat(s -> !s.contains("test-id") && s.contains("Sao chép")),
                 Mockito.eq(Map.of("inline_keyboard", List.of(List.of(Map.of("text", "📋 Sao chép liên kết",
-                        "copy_text", Map.of("text", link)))))));
+                        "copy_text", Map.of("text", link)))))), Mockito.eq(List.of()));
         String remote = "https://bot.example.com/app/#/login?t=test-id";
-        assertThat(TelegramAdapter.keyboard(OutgoingMessage.login(remote))).isEqualTo(
+        assertThat(new TelegramAdapter(Mockito.mock(TelegramApiClient.class)).keyboard(OutgoingMessage.login(remote))).isEqualTo(
                 Map.of("inline_keyboard", List.of(List.of(Map.of("text", "🖥️ Mở dashboard", "url", remote)))));
     }
 
     @Test
     void buildsInlineKeyboard() {
         OutgoingMessage m = new OutgoingMessage("x", List.of(List.of(new OutgoingMessage.Button("✔️ Xong", "d:1"))));
-        assertThat(TelegramAdapter.keyboard(m)).isEqualTo(
+        assertThat(new TelegramAdapter(Mockito.mock(TelegramApiClient.class)).keyboard(m)).isEqualTo(
                 Map.of("inline_keyboard", List.of(List.of(Map.of("text", "✔️ Xong", "callback_data", "d:1")))));
-        assertThat(TelegramAdapter.keyboard(OutgoingMessage.of("x"))).isNull();
+        assertThat(new TelegramAdapter(Mockito.mock(TelegramApiClient.class)).keyboard(OutgoingMessage.of("x"))).isNull();
     }
 
     @Test

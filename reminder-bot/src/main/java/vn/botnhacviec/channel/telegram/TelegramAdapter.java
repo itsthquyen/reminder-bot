@@ -8,6 +8,7 @@ import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.IncomingMessage;
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.telegram.constants.TelegramAdapterMessages;
+import vn.botnhacviec.channel.telegram.constants.TelegramFormatConstants;
 import vn.botnhacviec.common.constants.HttpCodes;
 
 import java.net.URI;
@@ -24,9 +25,16 @@ public class TelegramAdapter implements ChannelAdapter {
     private static final int MAX_TEXT = 4000;
 
     private final TelegramApiClient api;
+    /** Địa chỉ trang web, null khi không chạy trên https (Telegram không mở được). */
+    private final String webBase;
 
     public TelegramAdapter(TelegramApiClient api) {
+        this(api, "");
+    }
+
+    public TelegramAdapter(TelegramApiClient api, String baseUrl) {
         this.api = api;
+        this.webBase = baseUrl.startsWith("https://") ? baseUrl.replaceAll("/+$", "") : null;
     }
 
     @Override
@@ -45,9 +53,38 @@ public class TelegramAdapter implements ChannelAdapter {
             text = TelegramAdapterMessages.CHI_DUNG_MOT_LAN_TRONG.formatted(hint);
         }
         try {
-            api.sendMessage(chatId, text, keyboard(message));
+            if (message.table() != null && sentAsTable(chatId, message)) return;
+            api.sendMessage(chatId, text, keyboard(message), link == null ? TelegramFormat.entities(text, message.moments()) : List.of());
         } catch (TelegramApiException e) {
             throw translate(e);
+        }
+    }
+
+    /** Telegram từ chối kiểu tin này thì gửi chữ thường. Lỗi mạng thì ném ra, không gửi thêm bản thứ hai. */
+    private boolean sentAsTable(String chatId, OutgoingMessage message) {
+        try {
+            api.sendRichMessage(chatId, TelegramFormat.html(message.text(), message.table()), keyboard(message));
+            return true;
+        } catch (TelegramApiException e) {
+            if (e.isNetwork() || e.errorCode() != HttpCodes.BAD_REQUEST) throw e;
+            log.info("Không gửi được dạng bảng ({}), gửi chữ thường", e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public void whisper(IncomingMessage cb, String text) {
+        try {
+            api.sendPrivately(cb.callbackId(), text);
+            acknowledgeTap(cb);
+        } catch (TelegramApiException e) {
+            log.debug("Không gửi riêng được: {}", e.getMessage());
+            String brief = text.length() > TelegramFormatConstants.MAX_TOAST ? text.substring(0, TelegramFormatConstants.MAX_TOAST) + "…" : text;
+            try {
+                api.answerCallbackQuery(cb.callbackId(), brief);
+            } catch (TelegramApiException ignored) {
+                log.debug("answerCallbackQuery lỗi: {}", ignored.getMessage());
+            }
         }
     }
 
@@ -156,7 +193,7 @@ public class TelegramAdapter implements ChannelAdapter {
                 || "localhost".equalsIgnoreCase(host) || "127.0.0.1".equals(host) || "[::1]".equals(host);
     }
 
-    public static Map<String, Object> keyboard(OutgoingMessage m) {
+    Map<String, Object> keyboard(OutgoingMessage m) {
         String link = m.dashboardLink();
         if (link != null) {
             Map<String, Object> button = localLink(link)
@@ -174,10 +211,8 @@ public class TelegramAdapter implements ChannelAdapter {
                     .toList();
             return Map.of("keyboard", keys, "resize_keyboard", true, "is_persistent", true);
         }
-        List<List<Map<String, String>>> rows = m.buttons().stream()
-                .map(row -> row.stream().map(b -> Map.of("text", b.label(), "callback_data", b.data())).toList())
-                .toList();
-        return Map.of("inline_keyboard", rows);
+        var rows = TelegramFormat.rows(m, webBase);
+        return rows.isEmpty() ? null : Map.of("inline_keyboard", rows);
     }
 
     public static ChannelException translate(TelegramApiException e) {

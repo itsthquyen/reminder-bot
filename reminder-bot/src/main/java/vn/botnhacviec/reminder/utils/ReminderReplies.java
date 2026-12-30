@@ -42,7 +42,7 @@ public final class ReminderReplies {
                     .append(VnFormat.time(local(r.getEventAt(), zone).toLocalTime()))
                     .append(ReminderReplyMessages.DOI_GIO_SUA).append(index).append(" 9h");
         }
-        return ItemActions.reminder(sb.toString(), r.getId());
+        return ItemActions.reminder(sb.toString(), r.getId()).withMoments(List.of(moment(r.getEventAt(), zone, today)));
     }
 
     public static List<OutgoingMessage> list(List<Reminder> items, ZoneId zone, LocalDate today, int offset) {
@@ -70,7 +70,7 @@ public final class ReminderReplies {
         if (nextOccurrence != null) {
             sb.append(ReminderReplyMessages.LAN_TOI).append(VnFormat.when(local(nextOccurrence, zone), today));
         }
-        return new OutgoingMessage(sb.toString(), dueButtons(r.getId()));
+        return new OutgoingMessage(sb.toString(), dueButtons(r.getId())).withMoments(List.of(moment(r.getEventAt(), zone, today)));
     }
 
     /** Hàng nút dưới lời nhắc: Xong, hoãn 10 phút, 1 giờ, mai. */
@@ -94,6 +94,10 @@ public final class ReminderReplies {
         }
         sb.append(ReminderReplyMessages.XEM_TAT_CA_LIST);
         return OutgoingMessage.of(sb.toString());
+    }
+
+    private static OutgoingMessage.Moment moment(Instant at, ZoneId zone, LocalDate today) {
+        return new OutgoingMessage.Moment(VnFormat.when(local(at, zone), today), at);
     }
 
     private static LocalDateTime local(Instant i, ZoneId zone) {

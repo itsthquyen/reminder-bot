@@ -1,5 +1,6 @@
 package vn.botnhacviec.insight.service;
 
+import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.expense.dto.ExpenseRow;
 import vn.botnhacviec.insight.dto.Allowance;
 import vn.botnhacviec.insight.dto.Period;
@@ -42,6 +43,9 @@ public interface SpendingInsightService {
     String largestMonth(long userId, LocalDate today);
 
     String weeklyReport(long userId, LocalDate anyDay, boolean brief);
+
+    /** Như compare với mọi nhóm, kèm bảng từng nhóm và nút mở trang Thu chi. */
+    OutgoingMessage compareTable(long userId, Period period, List<String> excluded);
 
     /** category null là so tổng chi và nêu nhóm tăng, giảm nhiều nhất. */
     String compare(long userId, String category, Period period, List<String> excluded);
