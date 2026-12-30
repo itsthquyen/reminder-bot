@@ -72,7 +72,7 @@ public class TelegramApiClient {
         sendMessage(chatId, text, replyMarkup, List.of());
     }
 
-    /** entities: các mốc giờ trong tin, rỗng nếu không có. */
+    /** entities: các mốc giờ và liên kết trong tin, rỗng nếu không có. */
     public void sendMessage(String chatId, String text, Map<String, Object> replyMarkup, List<Map<String, Object>> entities) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("chat_id", chatId(chatId));
@@ -202,11 +202,13 @@ public class TelegramApiClient {
 
     /** Sửa nội dung tin; không gửi reply_markup nghĩa là gỡ hết nút. */
     /** Thay cả nội dung và hàng nút của một tin đã gửi. */
-    public void editMessage(String chatId, String messageId, String text, Map<String, Object> keyboard) {
+    public void editMessage(String chatId, String messageId, String text, Map<String, Object> keyboard, List<Map<String, Object>> entities) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("chat_id", chatId(chatId));
         body.put("message_id", Long.parseLong(messageId));
         body.put("text", text);
+        body.put("link_preview_options", Map.of("is_disabled", true));
+        if (!entities.isEmpty()) body.put("entities", entities);
         if (keyboard != null) body.put("reply_markup", keyboard);
         call("editMessageText", body, new ParameterizedTypeReference<TgResponse<Object>>() {
         });

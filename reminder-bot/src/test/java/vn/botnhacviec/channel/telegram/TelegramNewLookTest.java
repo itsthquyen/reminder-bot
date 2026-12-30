@@ -65,8 +65,18 @@ class TelegramNewLookTest {
     @Test
     void marksTheTimeInsideTheText() {
         Instant at = Instant.parse("2026-12-31T02:00:00Z");
-        var marks = TelegramFormat.entities("⏰ 09:00 · Thứ Năm", List.of(new OutgoingMessage.Moment("09:00", at), new OutgoingMessage.Moment("không có", at)));
+        var marks = TelegramFormat.entities("⏰ 09:00 · Thứ Năm", OutgoingMessage.of("⏰ 09:00 · Thứ Năm")
+                .withMoments(List.of(new OutgoingMessage.Moment("09:00", at), new OutgoingMessage.Moment("không có", at))));
         assertThat(marks).containsExactly(Map.of("type", "date_time", "offset", 2, "length", 5, "unix_time", at.getEpochSecond(), "date_time_format", ""));
+    }
+
+    @Test
+    void headlinesOpenTheirPagesAndPlainChannelsShowTheAddress() {
+        var message = OutgoingMessage.of("Tin sáng\n• Bão số 9\nBáo A\n• Bão số 9\nBáo B")
+                .withLinks(List.of(new OutgoingMessage.Link("Bão số 9", "https://a.vn/1"), new OutgoingMessage.Link("Bão số 9", "https://b.vn/2")));
+        assertThat(TelegramFormat.entities(message.text(), message)).containsExactly(
+                Map.of("type", "text_link", "offset", 11, "length", 8, "url", "https://a.vn/1"), Map.of("type", "text_link", "offset", 28, "length", 8, "url", "https://b.vn/2"));
+        assertThat(message.plainText()).isEqualTo("Tin sáng\n• Bão số 9\nhttps://a.vn/1\nBáo A\n• Bão số 9\nhttps://b.vn/2\nBáo B");
     }
 
     @Test

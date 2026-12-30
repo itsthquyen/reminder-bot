@@ -2,6 +2,7 @@ package vn.botnhacviec.channel.telegram;
 
 import vn.botnhacviec.channel.OutgoingMessage;
 import vn.botnhacviec.channel.OutgoingMessage.Button;
+import vn.botnhacviec.channel.OutgoingMessage.Link;
 import vn.botnhacviec.channel.OutgoingMessage.Moment;
 import vn.botnhacviec.channel.OutgoingMessage.Table;
 import vn.botnhacviec.channel.telegram.constants.TelegramFormatConstants;
@@ -13,7 +14,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Đổi bảng, mốc giờ và nút sang dạng riêng của Telegram. */
+/** Đổi bảng, mốc giờ, liên kết và nút sang dạng riêng của Telegram. */
 public final class TelegramFormat {
 
     private TelegramFormat() {
@@ -41,8 +42,21 @@ public final class TelegramFormat {
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }
 
-    /** Mốc giờ bấm vào thì hiện theo giờ máy người xem. Vị trí tính theo UTF-16, đúng như chuỗi của Java. */
-    public static List<Map<String, Object>> entities(String text, List<Moment> moments) {
+    /** Mốc giờ và liên kết nằm trong chữ. Vị trí tính theo UTF-16, đúng như chuỗi của Java. */
+    public static List<Map<String, Object>> entities(String text, OutgoingMessage message) {
+        List<Map<String, Object>> out = new ArrayList<>(moments(text, message.moments()));
+        int from = 0;
+        for (Link link : message.links()) {
+            int at = text.indexOf(link.shown(), from);
+            if (at < 0 || link.shown().isEmpty()) continue;
+            out.add(Map.of("type", "text_link", "offset", at, "length", link.shown().length(), "url", link.url()));
+            from = at + link.shown().length();
+        }
+        return out;
+    }
+
+    /** Mốc giờ bấm vào thì hiện theo giờ máy người xem. */
+    private static List<Map<String, Object>> moments(String text, List<Moment> moments) {
         List<Map<String, Object>> out = new ArrayList<>();
         int from = 0;
         for (Moment moment : moments) {

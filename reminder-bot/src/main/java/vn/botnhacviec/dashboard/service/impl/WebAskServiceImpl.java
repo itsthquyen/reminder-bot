@@ -43,7 +43,7 @@ public class WebAskServiceImpl implements WebAskService {
             public String scope() { return "web-"+session; }
             @Override
             public void send(OutgoingMessage m) {
-                texts.add(m.text());
+                texts.add(m.plainText());
             }
 
             @Override

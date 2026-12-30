@@ -49,7 +49,7 @@ public class ZaloAdapter implements ChannelAdapter {
     @Override
     public void send(String chatId, OutgoingMessage message) {
         try {
-            api.sendText(tokens.accessToken(), chatId, message.text());
+            api.sendText(tokens.accessToken(), chatId, message.plainText());
         } catch (ZaloApiException e) {
             throw new ChannelException(e.isNetwork() ? ChannelException.Kind.TEMPORARY : ChannelException.Kind.PERMANENT,
                     e.getMessage(), e);

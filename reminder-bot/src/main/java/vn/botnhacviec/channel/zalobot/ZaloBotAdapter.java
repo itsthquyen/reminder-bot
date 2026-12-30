@@ -35,7 +35,7 @@ public class ZaloBotAdapter implements ChannelAdapter {
 
     @Override
     public void send(String chatId, OutgoingMessage message) {
-        String text = message.text();
+        String text = message.plainText();
         // Tin dài thì cắt ở chỗ xuống dòng gần nhất, gửi thành nhiều tin
         while (!text.isEmpty()) {
             int end = Math.min(text.length(), ZaloBotConstants.MAX_TEXT);

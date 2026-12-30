@@ -54,7 +54,7 @@ public class TelegramAdapter implements ChannelAdapter {
         }
         try {
             if (message.table() != null && sentAsTable(chatId, message)) return;
-            api.sendMessage(chatId, text, keyboard(message), link == null ? TelegramFormat.entities(text, message.moments()) : List.of());
+            api.sendMessage(chatId, text, keyboard(message), link == null ? TelegramFormat.entities(text, message) : List.of());
         } catch (TelegramApiException e) {
             throw translate(e);
         }
@@ -180,7 +180,7 @@ public class TelegramAdapter implements ChannelAdapter {
             return;
         }
         try {
-            api.editMessage(cb.externalChatId(), cb.messageId(), message.text(), keyboard(message));
+            api.editMessage(cb.externalChatId(), cb.messageId(), message.text(), keyboard(message), TelegramFormat.entities(message.text(), message));
         } catch (TelegramApiException e) {
             // Nội dung không đổi hoặc tin quá cũ: không cần báo người dùng
             log.debug("Cập nhật tin lỗi: {}", e.getMessage());
