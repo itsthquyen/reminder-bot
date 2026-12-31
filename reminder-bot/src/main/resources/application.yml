@@ -69,6 +69,7 @@ app:
   news-watch:
     enabled: ${NEWS_WATCH_ENABLED:true}
     summary: ${NEWS_SUMMARY:false}
+    model: ${NEWS_SUMMARY_MODEL:claude-haiku-5-5}
     monthly-limit: ${NEWS_SUMMARY_MONTHLY_LIMIT:1000}
 
   # Zalo Bot Platform: chỉ cần token, không cần Official Account. Tắt thì không ảnh hưởng gì.

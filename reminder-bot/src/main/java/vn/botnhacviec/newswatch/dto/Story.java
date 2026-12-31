@@ -12,9 +12,11 @@ import java.util.List;
  *
  * @param breaking việc đáng kể vừa xảy ra, không phải diễn biến tiếp của việc đã nói nhiều
  * @param bigAt    lúc đủ điểm báo ngay lần đầu, null nếu chưa bao giờ đủ
+ * @param titleVi  tiêu đề tiếng Việt do AI viết, null nếu chưa có
+ * @param summary  tóm tắt tiếng Việt do AI viết, null nếu chưa có
  */
-public record Story(long id, NewsTopic topic, NewsTag tag, int score, String reasons, boolean breaking, long firstAt, Long bigAt, String summary,
-        List<StoryArticle> articles) {
+public record Story(long id, NewsTopic topic, NewsTag tag, int score, String reasons, boolean breaking, long firstAt, Long bigAt,
+        String titleVi, String summary, List<StoryArticle> articles) {
 
     /** Tên các báo đã đưa, báo sớm nhất trước. Hai chuyên mục của một báo chỉ tính một. */
     public List<String> papers() {

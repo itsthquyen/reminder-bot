@@ -101,6 +101,9 @@ public final class NewsWordPatterns {
     public static final Pattern SITE_SUFFIX = Pattern.compile("\\s+(?:[|\\\\]|–|—|-)\\s+(?:Anthropic|xAI|SpaceXSI|Mistral(?: AI)?|Meta(?: AI)?|AI at Meta)\\s*$");
     public static final Pattern HREF = Pattern.compile("href=[\"']([^\"'#?]+)");
     public static final Pattern NUMBER = Pattern.compile("\\d+(?:[.,]\\d+)*");
+    public static final Pattern SEPARATOR = Pattern.compile("[.,]");
+    /** “Dòng 1:”, “1. ”, “- ” mà AI lỡ viết ở đầu dòng. */
+    public static final Pattern LINE_MARK = Pattern.compile("(?iu)^(?:dòng ?\\d ?[:.)-] ?|\\d[.):] +|[-•*] +)");
     /** “Wed, 30 Dec 26 17:42:00 +07:00”: ngày kiểu RSS, chấp nhận năm hai số và múi giờ viết thiếu. */
     public static final Pattern RSS_DATE = Pattern.compile("(\\d{1,2}) ([A-Za-z]{3})[a-z]* (\\d{2}|\\d{4}) (\\d{1,2}):(\\d{2})(?::(\\d{2}))?(?: (?:GMT|UTC|Z)?([+-]\\d{1,2}):?(\\d{2})?)?");
     /** “12/30/2026 4:35:00 PM”: Tuổi Trẻ ghi tháng trước ngày, giờ Việt Nam. */

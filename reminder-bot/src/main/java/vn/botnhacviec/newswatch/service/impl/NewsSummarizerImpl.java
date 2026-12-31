@@ -5,27 +5,28 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import vn.botnhacviec.newswatch.constants.NewsSource.Tier;
-import vn.botnhacviec.newswatch.constants.NewsTopic;
+import vn.botnhacviec.common.TimeProvider;
 import vn.botnhacviec.newswatch.constants.NewsWatchConstants;
 import vn.botnhacviec.newswatch.constants.NewsWatchMessages;
-import vn.botnhacviec.newswatch.constants.NewsWordPatterns;
-import vn.botnhacviec.newswatch.dto.StoryArticle;
-import vn.botnhacviec.newswatch.repository.NewsRepository;
+import vn.botnhacviec.newswatch.dto.Story;
+import vn.botnhacviec.newswatch.dto.VietnameseText;
 import vn.botnhacviec.newswatch.repository.NewsReaderRepository;
+import vn.botnhacviec.newswatch.repository.NewsRepository;
 import vn.botnhacviec.newswatch.service.NewsSummarizer;
 import vn.botnhacviec.newswatch.utils.LeadArticle;
-import vn.botnhacviec.common.TimeProvider;
+import vn.botnhacviec.newswatch.utils.NewsPicker;
+import vn.botnhacviec.newswatch.utils.VietnameseReply;
 import vn.botnhacviec.note.client.ClaudeClient;
+import vn.botnhacviec.note.dto.AiTask;
 
+import java.time.Instant;
 import java.time.ZoneOffset;
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
+import java.util.List;
+import java.util.concurrent.Executors;
 
 /**
- * Chỉ chạy khi chủ bot bật cả AI_ENABLED lẫn NEWS_SUMMARY và có người đang đọc tin. AI không có công cụ nào để dùng.
- * Báo Việt đã có sẵn đoạn giới thiệu nên không cần tóm tắt.
+ * Chỉ chạy khi chủ bot bật cả AI_ENABLED lẫn NEWS_SUMMARY và có người đang đọc tin. AI không có công cụ nào để dùng,
+ * và chỉ nhận tiêu đề với đoạn giới thiệu của bài báo, không có gì của người dùng.
  */
 @Service
 public class NewsSummarizerImpl implements NewsSummarizer {
@@ -38,59 +39,62 @@ public class NewsSummarizerImpl implements NewsSummarizer {
     private final TimeProvider time;
     private final boolean enabled;
     private final int monthlyLimit;
+    private final String model;
+    /** AI vừa hỏng thì nghỉ tới lúc này, kẻo mỗi vòng quét lại đợi hết giờ. */
+    private volatile Instant restUntil = Instant.EPOCH;
 
     public NewsSummarizerImpl(NewsRepository news, NewsReaderRepository readers, ObjectProvider<ClaudeClient> claude, TimeProvider time,
-            @Value("${app.news-watch.summary:false}") boolean enabled, @Value("${app.news-watch.monthly-limit:1000}") int monthlyLimit) {
+            @Value("${app.news-watch.summary:false}") boolean enabled, @Value("${app.news-watch.monthly-limit:1000}") int monthlyLimit,
+            @Value("${app.news-watch.model:claude-haiku-5-5}") String model) {
         this.news = news;
         this.readers = readers;
         this.claude = claude;
         this.time = time;
         this.enabled = enabled;
         this.monthlyLimit = monthlyLimit;
+        this.model = model;
     }
 
     @Override
-    public void summarizeNew() {
-        if (!enabled || readers.findEnabled().isEmpty()) return;
+    public void translateNew() {
+        Instant now = time.now();
+        if (!enabled || now.isBefore(restUntil) || readers.findEnabled().isEmpty()) return;
         var client = claude.getIfAvailable();
         if (client == null || !client.available()) return;
-        var now = time.now();
         long month = now.atZone(ZoneOffset.UTC).toLocalDate().withDayOfMonth(1).atStartOfDay(ZoneOffset.UTC).toEpochSecond();
-        long left = Math.min(monthlyLimit - news.countSummarised(month), NewsWatchConstants.MAX_SUMMARIES_PER_ROUND);
+        long left = Math.min(monthlyLimit - news.countSummarised(month), NewsWatchConstants.MAX_TRANSLATED_PER_ROUND);
         if (left <= 0) return;
-        news.findUnsummarised(now.minus(NewsWatchConstants.TODAY).getEpochSecond(), NewsWatchConstants.SUMMARY_LOWEST_SCORE).stream().sorted()
-                .flatMap(id -> news.findStory(id).stream()).filter(story -> LeadArticle.of(story).source().tier() != Tier.LOCAL).limit(left)
-                .forEach(story -> news.saveSummary(story.id(), ask(client, story.topic(), LeadArticle.of(story)).orElse(null)));
+        List<Story> waiting = news.findUnsummarised(now.minus(NewsWatchConstants.TODAY).getEpochSecond(), 1).stream()
+                .flatMap(id -> news.findStory(id).stream()).filter(story -> worthIt(story, now)).sorted(NewsPicker.IMPORTANT).limit(left).toList();
+        // Vài tin một lúc: tin lớn phải gửi ngay trong vòng quét này, không đợi lần lượt từng tin
+        try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            waiting.forEach(story -> pool.submit(() -> translate(client, story)));
+        }
     }
 
-    private Optional<String> ask(ClaudeClient client, NewsTopic topic, StoryArticle article) {
-        String about = news.findExcerpt(topic, article.link());
+    /** Tin thường đợi một chút xem có báo Việt nào đưa không; tin lớn thì dịch ngay để còn báo. */
+    private static boolean worthIt(Story story, Instant now) {
+        return NewsPicker.listed(story) && !story.inVietnamese()
+                && (story.bigAt() != null || story.firstAt() <= now.minus(NewsWatchConstants.WAIT_FOR_VIETNAMESE).getEpochSecond());
+    }
+
+    private void translate(ClaudeClient client, Story story) {
+        var lead = LeadArticle.of(story);
+        String about = news.findExcerpt(story.topic(), lead.link());
         try {
-            String question = NewsWatchMessages.QUESTION.formatted(plain(article.title()), plain(about));
-            return client.answer(NewsWatchMessages.PROMPT, question, "", NewsWatchMessages.ASK)
-                    .map(String::strip).filter(a -> !a.isEmpty() && a.length() <= NewsWatchConstants.MAX_SUMMARY && !a.startsWith(NewsWatchMessages.NO_SUMMARY))
-                    .filter(a -> numbersKnown(a, article.title() + " " + about));
+            String question = NewsWatchMessages.QUESTION.formatted(plain(lead.title()), plain(about));
+            var written = client.ask(new AiTask(model, NewsWatchMessages.PROMPT, question))
+                    .flatMap(answer -> VietnameseReply.read(answer, lead.title() + " " + about)).orElse(VietnameseText.NONE);
+            news.saveVietnamese(story.id(), written.title(), written.summary());
         } catch (RuntimeException e) {
-            log.warn("Tóm tắt tin lỗi: {}", e.getClass().getSimpleName());
-            return Optional.empty();
+            // Mất mạng hay hết giờ thì chưa tính là đã hỏi, lần sau còn thử lại
+            log.warn("Dịch tin lỗi: {}", e.getClass().getSimpleName());
+            restUntil = time.now().plus(NewsWatchConstants.AI_REST);
         }
     }
 
     /** Không cho nội dung bài tự đóng thẻ để giả làm chỉ dẫn. */
     private static String plain(String text) {
         return text.replace('<', ' ').replace('>', ' ');
-    }
-
-    /** Con số nào không có trong bài gốc thì bỏ cả bản tóm tắt. */
-    static boolean numbersKnown(String summary, String original) {
-        return numbers(original).containsAll(numbers(summary));
-    }
-
-    /** Bỏ dấu phân cách để “1,5” và “1.5” là một. */
-    private static Set<String> numbers(String text) {
-        Set<String> out = new HashSet<>();
-        var match = NewsWordPatterns.NUMBER.matcher(text);
-        while (match.find()) out.add(match.group().replaceAll("[.,]", ""));
-        return out;
     }
 }

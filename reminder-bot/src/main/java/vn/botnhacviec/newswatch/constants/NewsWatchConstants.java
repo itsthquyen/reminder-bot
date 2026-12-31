@@ -123,10 +123,12 @@ public final class NewsWatchConstants {
     /** Nút Bật ngay, sau đó là tên chủ đề, để trống là mọi chủ đề. */
     public static final String TURN_ON = "on-";
 
-    // Tóm tắt bằng AI
-    public static final int SUMMARY_LOWEST_SCORE = 3;
+    // Viết lại bằng tiếng Việt nhờ AI
+    public static final int MAX_TITLE_VI = 200;
+    public static final int MIN_SUMMARY = 15;
     public static final int MAX_SUMMARY = 400;
-    public static final int MAX_SUMMARIES_PER_ROUND = 5;
+    public static final int MAX_TRANSLATED_PER_ROUND = 10;
+    public static final Duration AI_REST = Duration.ofMinutes(5);
 
     private NewsWatchConstants() {
     }

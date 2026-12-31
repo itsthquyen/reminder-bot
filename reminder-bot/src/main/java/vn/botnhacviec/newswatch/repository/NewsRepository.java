@@ -47,8 +47,8 @@ public interface NewsRepository {
 
     void saveExcerpt(NewsTopic topic, String link, String excerpt);
 
-    /** summary null là AI không tóm tắt được. */
-    void saveSummary(long storyId, String summary);
+    /** Bản tiếng Việt do AI viết. title null là AI không viết được, từ đó không hỏi lại chuyện này nữa. */
+    void saveVietnamese(long storyId, String title, String summary);
 
     Set<Long> findUnsummarised(long since, int lowestScore);
 

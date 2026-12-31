@@ -177,7 +177,7 @@ public class NewsDeliveryImpl implements NewsDelivery {
         Story first = claimed.getFirst();
         boolean ok = notifications.send(userId, claimed.size() == 1 ? one(first, LeadArticle.of(first), zone) : NewsView.many(reader.topic(), claimed));
         ok |= push.notify(userId, NewsWatchMessages.PUSH_TITLE.formatted(reader.topic().shown()),
-                String.join("\n", claimed.stream().map(s -> LeadArticle.of(s).title()).toList())) > 0;
+                String.join("\n", claimed.stream().map(NewsView::headline).toList())) > 0;
         if (ok) return 1;
         giveBack(userId, claimed, now);
         return 0;

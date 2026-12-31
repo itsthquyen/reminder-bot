@@ -47,7 +47,7 @@ public class NewsRepositoryImpl implements NewsRepository {
     /** Bài chỉ ghi nhớ thì tính theo giờ đăng, vì lúc mới bật bot thấy cả loạt bài cũ cùng một lúc. */
     private static final String FIND_TITLES = "select story_id,source,title,case when story_id is null then published_at else seen_at end from news_article "
             + "where topic=? and seen_at>=? and title<>'' order by id";
-    private static final String SELECT_STORY = "select id,topic,tag,score,reasons,breaking,first_at,big_at,summary from news_story";
+    private static final String SELECT_STORY = "select id,topic,tag,score,reasons,breaking,first_at,big_at,title_vi,summary from news_story";
     private static final String FIND_STORIES = SELECT_STORY + " where updated_at>=?";
     private static final String FIND_STORY = SELECT_STORY + " where id=?";
     private static final String SELECT_ARTICLE = "select a.id,a.story_id,a.source,a.link,a.title,a.published_at,a.seen_at from news_article a";
@@ -55,7 +55,7 @@ public class NewsRepositoryImpl implements NewsRepository {
     private static final String FIND_ARTICLES_OF = SELECT_ARTICLE + " where a.story_id=? order by a.id";
     private static final String FIND_EXCERPT = "select excerpt from news_article where topic=? and link_hash=?";
     private static final String SAVE_EXCERPT = "update news_article set excerpt=? where topic=? and link_hash=?";
-    private static final String SAVE_SUMMARY = "update news_story set summary=?,asked_ai=true where id=?";
+    private static final String SAVE_VIETNAMESE = "update news_story set title_vi=?,summary=?,asked_ai=true where id=?";
     private static final String FIND_UNSUMMARISED = "select id from news_story where asked_ai=false and first_at>=? and score>=?";
     private static final String COUNT_SUMMARISED = "select count(*) from news_story where asked_ai=true and first_at>=?";
     private static final String DELETE_STORIES = "delete from news_story where updated_at<?";
@@ -149,7 +149,8 @@ public class NewsRepositoryImpl implements NewsRepository {
 
     private static RowMapper<Story> story(Map<Long, List<StoryArticle>> articles) {
         return (rs, i) -> new Story(rs.getLong(1), NewsTopic.valueOf(rs.getString(2)), NewsTag.valueOf(rs.getString(3)), rs.getInt(4), rs.getString(5),
-                rs.getBoolean(6), rs.getLong(7), rs.getObject(8, Long.class), rs.getString(9), articles.getOrDefault(rs.getLong(1), List.of()));
+                rs.getBoolean(6), rs.getLong(7), rs.getObject(8, Long.class), rs.getString(9), rs.getString(10),
+                articles.getOrDefault(rs.getLong(1), List.of()));
     }
 
     @Override
@@ -163,8 +164,8 @@ public class NewsRepositoryImpl implements NewsRepository {
     }
 
     @Override
-    public void saveSummary(long storyId, String summary) {
-        db.update(SAVE_SUMMARY, summary, storyId);
+    public void saveVietnamese(long storyId, String title, String summary) {
+        db.update(SAVE_VIETNAMESE, title, summary, storyId);
     }
 
     @Override

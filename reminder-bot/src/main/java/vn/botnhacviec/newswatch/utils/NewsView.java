@@ -37,12 +37,13 @@ public final class NewsView {
      */
     public static OutgoingMessage one(Story story, StoryArticle lead, String excerpt, LocalDateTime posted, LocalDate today) {
         String detail = story.summary() != null ? story.summary() : lead.source().tier() == Tier.LOCAL ? brief(excerpt) : "";
-        String text = NewsWatchMessages.ONE.formatted(story.topic().shown(), lead.source().shown(), lead.title(),
+        String title = headline(story, lead);
+        String text = NewsWatchMessages.ONE.formatted(story.topic().shown(), lead.source().shown(), title,
                 detail.isBlank() ? "" : NewsWatchMessages.DETAIL.formatted(detail),
-                NewsWatchMessages.POSTED.formatted(VnFormat.when(posted, today)), carried(story));
+                NewsWatchMessages.POSTED.formatted(VnFormat.when(posted, today)), carried(story)) + (story.titleVi() == null ? "" : NewsWatchMessages.BY_AI);
         var less = new Button(NewsWatchMessages.LESS_BUTTON, BUTTON + NewsWatchConstants.LESS + ":" + story.id() + ":" + lead.id());
         var save = new Button(NewsWatchMessages.SAVE_BUTTON, BUTTON + NewsWatchConstants.SAVE + ":" + story.id() + ":" + lead.id());
-        return new OutgoingMessage(text, List.of(List.of(less, save))).withLinks(List.of(new Link(lead.title(), lead.link())));
+        return new OutgoingMessage(text, List.of(List.of(less, save))).withLinks(List.of(new Link(title, lead.link())));
     }
 
     private static String carried(Story story) {
@@ -70,7 +71,9 @@ public final class NewsView {
         var text = new StringBuilder(title);
         chosen.forEach((topic, stories) -> text.append(NewsWatchMessages.SECTION.formatted(topic.icon(), topic.shown().toUpperCase(Locale.ROOT)))
                 .append(lines(stories)));
-        var message = linked(text.toString(), chosen.values().stream().flatMap(List::stream).toList());
+        var all = chosen.values().stream().flatMap(List::stream).toList();
+        if (all.stream().anyMatch(s -> !LeadArticle.of(s).title().equals(headline(s)))) text.append(NewsWatchMessages.BY_AI_SOME);
+        var message = linked(text.toString(), all);
         if (!more) return message;
         return new OutgoingMessage(message.text(), List.of(List.of(new Button(NewsWatchMessages.MORE_BUTTON, BUTTON + NewsWatchConstants.MORE))))
                 .withLinks(message.links());
@@ -86,8 +89,13 @@ public final class NewsView {
         return OutgoingMessage.of(text).withLinks(stories.stream().map(s -> new Link(headline(s), LeadArticle.of(s).link())).toList());
     }
 
-    private static String headline(Story story) {
-        return story.summary() == null ? LeadArticle.of(story).title() : story.summary();
+    /** Tiêu đề tiếng Việt nếu có. Đã có báo Việt đưa thì dùng tiêu đề của báo đó. */
+    private static String headline(Story story, StoryArticle lead) {
+        return story.titleVi() == null || lead.source().tier() == Tier.LOCAL ? lead.title() : story.titleVi();
+    }
+
+    public static String headline(Story story) {
+        return headline(story, LeadArticle.of(story));
     }
 
     private static String lines(List<Story> stories) {

@@ -1,7 +1,11 @@
 package vn.botnhacviec.newswatch.service;
 
-/** Viết tóm tắt tiếng Việt bằng AI cho các tin đáng chú ý. Tắt mặc định. */
+/**
+ * Viết tiêu đề và tóm tắt tiếng Việt cho tin đáng gửi mà chỉ có báo nước ngoài đưa. Chạy ngay sau khi thu bài, ở luồng của phần tin nóng,
+ * nên lúc gửi thì bản tiếng Việt đã có sẵn.
+ */
 public interface NewsSummarizer {
 
-    void summarizeNew();
+    /** Tắt AI, hết lượt trong tháng hoặc AI đang hỏng thì không làm gì, tin vẫn gửi với tiêu đề gốc. */
+    void translateNew();
 }

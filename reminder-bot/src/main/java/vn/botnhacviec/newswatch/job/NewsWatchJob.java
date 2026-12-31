@@ -64,7 +64,7 @@ public class NewsWatchJob implements FeatureJob {
     public void round() {
         if (readers.findEnabled().isEmpty()) return;
         int fresh = collector.collect();
-        summarizer.summarizeNew();
+        summarizer.translateNew();
         // Không có bài mới thì mỗi phút xem một lần là đủ cho bản gom và tin chờ hết giờ yên lặng
         Instant now = time.now();
         if (fresh > 0 || !now.isBefore(deliveredAt.plus(NewsWatchConstants.DELIVER_EVERY))) {

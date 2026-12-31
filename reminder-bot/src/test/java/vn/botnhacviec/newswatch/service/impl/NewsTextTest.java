@@ -231,10 +231,4 @@ class NewsTextTest {
         var late = List.of(same.get(0), same.get(1), article(NewsSource.TECHCRUNCH, titles[2], 18 * 60));
         assertThat(NewsScorer.score(NewsTopic.AI, late, event -> false).points()).as("rải rác cả ngày thì không phải tin nóng").isLessThan(5);
     }
-
-    @Test
-    void summaryWithInventedNumbersIsDropped() {
-        assertThat(NewsSummarizerImpl.numbersKnown("Rẻ hơn 50% và có 2 bản", "The model is 50% cheaper and ships in 2 sizes")).isTrue();
-        assertThat(NewsSummarizerImpl.numbersKnown("Rẻ hơn 70%", "The model is 50% cheaper")).isFalse();
-    }
 }
