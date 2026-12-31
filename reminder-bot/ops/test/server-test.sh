@@ -50,11 +50,13 @@ D
   cat > bin/curl <<'C'
 #!/usr/bin/env bash
 out=; url=; args=("$@"); config=
-for ((i = 0; i < ${#args[@]}; i++)); do case ${args[i]} in -o) out=${args[i+1]};; -K) config=$(cat);; http*) url=${args[i]};; "text="*) echo "${args[i]#text=}" >> "$T/sent";; *document=@*) echo TEP >> "$T/sent";; esac; done
+for ((i = 0; i < ${#args[@]}; i++)); do case ${args[i]} in -o) out=${args[i+1]};; -K) config=$(cat);; http*) url=${args[i]};; "text="*) echo "${args[i]#text=}" >> "$T/sent";; *document=@*) echo TEP >> "$T/sent"; cp "${args[i]#*document=@}" "$T/da-gui";; esac; done
 [ -z "$config" ] || url=$(echo "$config" | sed 's/.*"\(.*\)"/\1/')
 case $url in
   */actuator/health) code=$(cat "$T/health"); [ "$code" = im ] && { printf 000; exit 28; }; printf %s "$code";;
-  *api.telegram.org*sendDocument) echo '{"ok":true,"result":{"message_id":42,"x":1}}';;
+  *api.telegram.org/file/*) if [ "$(cat "$T/broken")" = chat ]; then echo hong > "$out"; else cp "$T/da-gui" "$out"; fi;;
+  *api.telegram.org*sendDocument) echo '{"ok":true,"result":{"message_id":42,"document":{"file_name":"a.enc","file_id":"BQ-1","file_size":9}}}';;
+  *api.telegram.org*getFile) echo '{"ok":true,"result":{"file_id":"BQ-1","file_path":"documents\/file_1.enc"}}';;
   *api.telegram.org*) echo '{"ok":true}';;
   *latest/download/BAN) [ -f "$T/web/BAN" ] && cp "$T/web/BAN" "$out" || exit 22;;
   *releases/download/*) [ -f "$T/web/${url##*/}" ] && cp "$T/web/${url##*/}" "$out" || exit 22;;
@@ -134,7 +136,17 @@ echo 20261201T000000Z > "$T/stamp"; tick; has "sao lưu ngừng chạy thì báo
 at 02:30; tick; ok "chưa cài thì không chép" "$(cat "$T/sent")" ""
 echo OFFSITE_TELEGRAM=co > .offsite; export HOME=$T; rm -f "$T/.bot-offsite-key"; tick; has "thiếu mật khẩu thì báo" "Thiếu tệp mật khẩu" "$T/sent"
 echo khoa > "$T/.bot-offsite-key"; chmod 600 "$T/.bot-offsite-key"
-if [ "$(stat -c %a "$T/.bot-offsite-key")" = 600 ]; then tick; has "gửi bản mã hóa vào chat" TEP "$T/sent"; else echo "  bỏ qua: máy này không có quyền tệp kiểu Linux"; fi;;
+if [ "$(stat -c %a "$T/.bot-offsite-key")" = 600 ]; then
+  tick; has "gửi bản mã hóa vào chat" TEP "$T/sent"; ok "tải về thử thấy khớp thì im" "$(grep -c 'không khớp' "$T/sent")" 0
+  echo chat > "$T/broken"; : > "$T/sent"; tick; has "tải về không khớp thì báo" "không khớp" "$T/sent"; echo 0 > "$T/broken"
+  echo 7 > "$T/weekday"; : > "$T/sent"; tick; has "chưa cất khóa thì Chủ nhật nhắc" "chưa ai xác nhận đã cất mật khẩu" "$T/sent"
+  sh ops/offsite.sh da-cat >/dev/null; : > "$T/sent"; tick; ok "cất rồi thì thôi nhắc" "$(grep -c 'cất mật khẩu' "$T/sent")" 0
+  rm -f .offsite "$T/.bot-offsite-key"; echo NOTES_ENCRYPTION_KEY=khoa-ghi-chu >> .env
+  sh ops/offsite.sh bat > "$T/bat" 2>&1; has "một lệnh là bật xong" "Đã chép" "$T/bat"
+  made=$(cat "$T/.bot-offsite-key"); ok "có tạo mật khẩu, đủ dài" "$([ ${#made} -ge 60 ] && echo co)" co; ok "không hiện mật khẩu" "$(grep -cF "$made" "$T/bat")" 0
+  sh ops/offsite.sh bat >/dev/null 2>&1; ok "bật lại không đổi mật khẩu" "$(cat "$T/.bot-offsite-key")" "$made"
+  sh ops/offsite.sh xem-khoa > "$T/khoa"; has "xem được mật khẩu" "$made" "$T/khoa"; has "xem được khóa ghi chú" khoa-ghi-chu "$T/khoa"
+else echo "  bỏ qua: máy này không có quyền tệp kiểu Linux"; fi;;
 *) echo "server-test.sh [trong-bot|len-ban|ban-loi|viec-khac]" >&2; exit 2;;
 esac
 [ $bad = 0 ] || { echo "$bad chỗ hỏng"; tail -40 "$T/log"; exit 1; }
