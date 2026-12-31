@@ -19,6 +19,7 @@ import vn.botnhacviec.conversation.service.ReminderButtonService;
 import vn.botnhacviec.conversation.service.ReminderCommandService;
 import vn.botnhacviec.conversation.service.ReminderDraftService;
 import vn.botnhacviec.conversation.service.ShownItemMemoryService;
+import vn.botnhacviec.feature.service.ReminderSavedListener;
 import vn.botnhacviec.language.dto.ParseResult;
 import vn.botnhacviec.language.time.VietnameseTimeParser;
 import vn.botnhacviec.language.utils.ChatLanguage;
@@ -55,6 +56,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
     private final ShownItemMemoryService shownItemMemoryService;
     private final ItemDeletionService itemDeletionService;
     private final ReminderButtonService callbacks;
+    private final List<ReminderSavedListener> savedListeners;
 
     public ReminderCommandServiceImpl(
             ReminderService reminders,
@@ -65,7 +67,8 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
             ReminderDraftService plans,
             ShownItemMemoryService shownItemMemoryService,
             ItemDeletionService itemDeletionService,
-            ReminderButtonService callbacks) {
+            ReminderButtonService callbacks,
+            List<ReminderSavedListener> savedListeners) {
         this.reminders = reminders;
         this.conversationMemoryService = conversationMemoryService;
         this.parser = parser;
@@ -75,6 +78,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
         this.shownItemMemoryService = shownItemMemoryService;
         this.itemDeletionService = itemDeletionService;
         this.callbacks = callbacks;
+        this.savedListeners = savedListeners;
     }
 
     @Override
@@ -163,6 +167,7 @@ public class ReminderCommandServiceImpl implements ReminderCommandService {
                 int index = indexOf(user.getId(), c.reminder().getId());
                 var message = ReminderReplies.created(c.reminder(), index, parsed.timeDefaulted(), c.fireAdjusted(), zone, today(user));
                 reply.send(new OutgoingMessage(message.text()+lunar+conflict,message.buttons()));
+                savedListeners.stream().map(l -> l.afterReminder(ctx)).flatMap(Optional::stream).findFirst().ifPresent(reply::send);
             }
         }
     }

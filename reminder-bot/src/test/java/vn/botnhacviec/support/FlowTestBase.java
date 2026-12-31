@@ -18,6 +18,8 @@ import org.springframework.context.annotation.Import;
         "app.ai.enabled=false",
         "app.bank-feed.enabled=true",
         "app.daily.enabled=false",
+        // Lời mời chen thêm một tin sau khoản đầu tiên, nên có bài kiểm thử riêng
+        "app.autopilot.invite=false",
         "app.prices.pnj-url=",
         "app.prices.stock-url=",
         "app.notes.data-dir=target/test-data"

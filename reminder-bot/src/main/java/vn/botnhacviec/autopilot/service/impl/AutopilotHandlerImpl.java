@@ -57,6 +57,8 @@ public class AutopilotHandlerImpl implements FeatureHandler {
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
         if (data.equals(AutopilotConstants.ALL) || data.equals(AutopilotConstants.NONE))
             return Optional.of(turnAll(message, data.equals(AutopilotConstants.ALL)));
+        if (data.equals(AutopilotConstants.PICK)) return Optional.of(panel(message, SHOW, AutopilotMessages.PANEL));
+        if (data.equals(AutopilotConstants.DECLINE)) return Optional.of(FeatureResult.of(SHOW).say(AutopilotMessages.DECLINED));
         if (data.equals(AutopilotConstants.BIG_ONLY)) return Optional.of(FeatureResult.command(AutopilotMessages.BIG_COMMAND));
         if (data.startsWith(AutopilotConstants.KEEP)) return Optional.of(FeatureResult.of(SHOW).say(AutopilotMessages.KEPT));
         boolean stop = data.startsWith(AutopilotConstants.STOP);

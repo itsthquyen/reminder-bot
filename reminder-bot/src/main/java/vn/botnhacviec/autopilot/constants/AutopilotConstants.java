@@ -12,6 +12,9 @@ public final class AutopilotConstants {
     public static final String BIG_ONLY = "big";
     public static final String ALL = "all";
     public static final String NONE = "none";
+    /** Nút trong lời mời: mở bảng để chọn từng mục, hoặc không cần. */
+    public static final String PICK = "pick";
+    public static final String DECLINE = "no";
     /** Bước ngữ cảnh: vừa mở bảng bật tắt. */
     public static final String PANEL_STEP = "PANEL";
 

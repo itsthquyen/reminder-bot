@@ -6,10 +6,10 @@ public final class ReplyBuilderMessages {
     // welcome
     public static final String CHAO_BAN = "Chào bạn!";
     public static final String CHAO = "Chào %s!";
-    public static final String GREETING_THEN_BODY = "%s 👋\n\n%s";
 
     // start
-    public static final String GREETING_WITH_EXAMPLES = "%s 👋\n\nMình là bot nhắc việc. Bạn cứ nhắn như nói chuyện, ví dụ “mai 8h nộp bài” hoặc “ăn trưa 50k”.";
+    public static final String GREETING_WITH_EXAMPLES = "%s 👋\n\nMình là bot nhắc việc. Bạn cứ nhắn như nói chuyện, ví dụ “mai 8h nộp bài” hoặc “ăn trưa 50k”.\n"
+            + "Mình cũng tự gửi tin nóng, tổng kết và nhắc ghi sổ nếu bạn bật: nhắn “tự động”.";
     public static final String TRY_OUT = "👇 Thử ngay một lời nhắc thật, không thích thì bấm Hủy:";
     public static final String TRY_SOON = "⏰ 10 phút nữa uống nước";
     public static final String TRY_SOON_SENTENCE = "nhắc tôi 10 phút nữa uống nước";

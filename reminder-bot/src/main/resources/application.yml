@@ -61,6 +61,10 @@ app:
     oa-secret-key: ${ZALO_OA_SECRET_KEY:}
     messaging-window: ${ZALO_MESSAGING_WINDOW:7d}
 
+  # Mời bật phần tự động một lần, sau khi người dùng ghi được khoản đầu tiên hoặc đặt được lời nhắc đầu tiên.
+  autopilot:
+    invite: ${AUTOPILOT_INVITE:true}
+
   # Theo dõi tin nóng: chính trị và AI. Chỉ gọi các trang khi có người đã bật. summary cần AI_ENABLED và tốn tiền API.
   news-watch:
     enabled: ${NEWS_WATCH_ENABLED:true}

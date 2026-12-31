@@ -20,6 +20,13 @@ public final class AutopilotMessages {
     public static final Map<NoticeTopic, String> TIMES = Map.of(NoticeTopic.NEWS, "Ba ngày liền mình gửi bản gom tin nóng",
             NoticeTopic.WEEKLY, "Ba tuần liền mình gửi tổng kết tuần", NoticeTopic.MONTHLY, "Ba tháng liền mình gửi tổng kết tháng");
     public static final String STILL_WANT = "🤔 %s mà không thấy bạn bấm gì. Bạn còn muốn nhận không? Mình chỉ hỏi một lần này.";
+    public static final String INVITE = "🤖 Mình còn tự làm được mấy việc này, bật một lần là xong:";
+    public static final String INVITE_LINE = "\n• %s · %s";
+    public static final String INVITE_ONCE = "\nMình chỉ hỏi một lần. Lúc nào muốn thì nhắn “tự động”.";
+    public static final String INVITE_ALL = "✅ Bật hết";
+    public static final String INVITE_PICK = "Chọn từng mục";
+    public static final String INVITE_NO = "Không cần";
+    public static final String DECLINED = "Được, mình không hỏi lại. Lúc nào muốn thì nhắn “tự động”.";
     public static final String KEEP_BUTTON = "👍 Vẫn gửi";
     public static final String STOP_BUTTON = "🔕 Tắt";
     public static final String BIG_BUTTON = "🚨 Chỉ tin lớn";

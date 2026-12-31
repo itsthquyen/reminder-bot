@@ -17,9 +17,9 @@ public final class ReplyBuilder {
     private ReplyBuilder() {
     }
 
+    /** Người mới nhắn thẳng một câu, không bấm Start: chào ngắn thôi vì ngay sau đó còn câu trả lời cho việc họ nhờ. */
     public static OutgoingMessage welcome(String name) {
-        String hi = name == null || name.isBlank() ? ReplyBuilderMessages.CHAO_BAN : ReplyBuilderMessages.CHAO.formatted(name);
-        return new OutgoingMessage(ReplyBuilderMessages.GREETING_THEN_BODY.formatted(hi, ReplyBuilderPatterns.HELP), MENU);
+        return start(name);
     }
 
     public static OutgoingMessage help() {

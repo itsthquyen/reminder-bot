@@ -39,6 +39,15 @@ public final class AutopilotView {
         return new OutgoingMessage(text.append(AutopilotMessages.HINT).toString(), rows);
     }
 
+    /** Lời mời, chỉ kể những việc người này chưa bật. */
+    public static OutgoingMessage invite(List<AutoNotice> off, long userId) {
+        var text = new StringBuilder(AutopilotMessages.INVITE);
+        for (AutoNotice notice : off) text.append(AutopilotMessages.INVITE_LINE.formatted(notice.topic().shown(), notice.when(userId)));
+        return new OutgoingMessage(text.append(AutopilotMessages.INVITE_ONCE).toString(), List.of(
+                List.of(button(AutopilotMessages.INVITE_ALL, AutopilotConstants.ALL)),
+                List.of(button(AutopilotMessages.INVITE_PICK, AutopilotConstants.PICK), button(AutopilotMessages.INVITE_NO, AutopilotConstants.DECLINE))));
+    }
+
     /** Hỏi một lần khi người dùng lâu không bấm gì. */
     public static OutgoingMessage stillWant(NoticeTopic topic) {
         List<Button> row = new ArrayList<>();
