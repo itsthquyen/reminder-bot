@@ -15,6 +15,8 @@ import vn.botnhacviec.feature.job.FeatureTickJob;
 import vn.botnhacviec.feature.service.FeatureContextService;
 import vn.botnhacviec.linkdigest.service.PageMemory;
 import vn.botnhacviec.marketprice.constants.PriceKind;
+import vn.botnhacviec.newswatch.dto.FetchedPage;
+import vn.botnhacviec.newswatch.service.NewsFetcher;
 import vn.botnhacviec.reminder.job.ReminderDispatchJob;
 
 import java.time.Instant;
@@ -51,6 +53,16 @@ public class TestBeans {
     @Primary
     public FakeForecast fakeForecast(MutableClock clock) {
         return new FakeForecast(clock);
+    }
+
+    /**
+     * Không bài kiểm thử nào được gọi báo thật. features.tick() chạy cả phần tin nóng, nên hễ có người dùng thử đã bật tin
+     * là tin thật chảy vào kho dữ liệu dùng chung và làm hỏng bài khác.
+     */
+    @Bean
+    @Primary
+    public NewsFetcher noRealNews() {
+        return (url, etag, lastModified) -> new FetchedPage(true, true, new byte[0], etag, lastModified);
     }
 
     @Bean
