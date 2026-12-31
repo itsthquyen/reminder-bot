@@ -11,6 +11,7 @@ import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.note.client.ClaudeClient;
+import vn.botnhacviec.note.dto.AiTask;
 import vn.botnhacviec.user.domain.AppUser;
 import vn.botnhacviec.user.dto.UserContext;
 
@@ -58,16 +59,17 @@ class AiGuesserTest {
     }
 
     private Optional<String> answered(String text, String answer) {
-        when(claude.answer(anyString(), anyString(), anyString(), anyString())).thenReturn(Optional.ofNullable(answer));
+        when(claude.ask(any())).thenReturn(Optional.ofNullable(answer));
         return guesser.guess(said(text)).map(s -> s.command());
     }
 
     @Test
     void masksBeforeSending() {
         assertThat(answered("hôm nọ lan với Nguyễn Văn Tèo tốn mất 50k, xem https://a.vn/x, mail teo@x.vn", "chi gửi [TEN2] 50k")).contains("chi gửi Nguyễn Văn Tèo 50k");
-        var sent = ArgumentCaptor.forClass(String.class);
-        verify(claude).answer(anyString(), sent.capture(), anyString(), anyString());
-        assertThat(sent.getValue()).contains("50k").doesNotContain("Tèo", "lan ", "a.vn", "teo@x.vn");
+        var sent = ArgumentCaptor.forClass(AiTask.class);
+        verify(claude).ask(sent.capture());
+        assertThat(sent.getValue().model()).as("dùng model chung của bot").isNull();
+        assertThat(sent.getValue().text()).contains("50k").doesNotContain("Tèo", "lan ", "a.vn", "teo@x.vn");
         verify(help).record(anyLong(), any(), org.mockito.ArgumentMatchers.argThat(m -> !m.contains("Tèo")), anyBoolean());
     }
 
@@ -77,6 +79,13 @@ class AiGuesserTest {
             assertThat(answered("trưa nay cái bụng nó ngốn của mình 50k đó", bad)).as(bad).isEmpty();
         assertThat(answered("trưa nay cái bụng nó ngốn của mình 50k đó", "chi ăn trưa 50k")).contains("chi ăn trưa 50k");
         assertThat(answered("mai có gì vướng không ta", "lịch mai")).contains("lịch mai");
+    }
+
+    @Test
+    void slangUnitsAreAllowedButTheNumberMustBeTheOneSaid() {
+        assertThat(answered("hồi nãy quất tô bún 45 cành", "chi bún 45k")).contains("chi bún 45k");
+        assertThat(answered("hồi nãy quất tô bún 45 cành", "chi bún 450k")).isEmpty();
+        assertThat(answered("trưa nay cái bụng nó ngốn 50k đó", "chi ăn trưa 50tr")).as("câu đã rõ đơn vị thì phải đúng số tiền").isEmpty();
     }
 
     @Test
@@ -93,12 +102,12 @@ class AiGuesserTest {
         assertThat(answered("mật khẩu của mình là abc123", "ghi: abc123")).as("có mật khẩu").isEmpty();
         setting.setExcludeMoney(true);
         assertThat(answered("bay mất 50k rồi", "chi khoản khác 50k")).as("không gửi chuyện tiền").isEmpty();
-        verify(claude, never()).answer(anyString(), anyString(), anyString(), anyString());
+        verify(claude, never()).ask(any());
     }
 
     @Test
     void brokenConnectionIsNotAnError() {
-        when(claude.answer(anyString(), anyString(), anyString(), anyString())).thenThrow(new IllegalStateException("mất mạng"));
+        when(claude.ask(any())).thenThrow(new IllegalStateException("mất mạng"));
         assertThat(guesser.guess(said("câu gì đó khó hiểu"))).isEmpty();
     }
 
@@ -106,7 +115,7 @@ class AiGuesserTest {
     void accountNumbersNeverLeave() {
         assertThat(answered("chuyển vào số tài khoản 19012345678901 mất 50k", "chi khoản khác 50k")).isEmpty();
         assertThat(answered("gọi 0912 345 678 tốn 50k", "chi gọi điện 50k")).as("số điện thoại").isEmpty();
-        verify(claude, never()).answer(anyString(), anyString(), anyString(), anyString());
+        verify(claude, never()).ask(any());
         assertThat(OutboundMasker.mask("gửi về 19012345678901 nhé", List.of()).text()).isEqualTo("gửi về [SO1] nhé");
     }
 

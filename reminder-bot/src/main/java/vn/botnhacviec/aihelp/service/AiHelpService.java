@@ -17,6 +17,9 @@ public interface AiHelpService {
 
     void change(long userId, Consumer<AiSetting> change);
 
+    /** Người này chưa từng nói có hay không, nên được mời một lần. */
+    boolean undecided(long userId);
+
     long usedToday(long userId, LocalDate today);
 
     /** Còn lượt hôm nay của người này và còn trần tháng của cả bot. */

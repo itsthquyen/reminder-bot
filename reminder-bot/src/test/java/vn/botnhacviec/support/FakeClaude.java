@@ -1,6 +1,7 @@
 package vn.botnhacviec.support;
 
 import vn.botnhacviec.note.client.ClaudeClient;
+import vn.botnhacviec.note.dto.AiTask;
 
 import java.util.List;
 import java.util.Optional;
@@ -33,7 +34,19 @@ public class FakeClaude implements ClaudeClient {
         return Optional.ofNullable(answerer.apply(knowledge));
     }
 
+    /** Các việc nhỏ đã nhờ, để kiểm tra đã che tên chưa và dùng model nào. */
+    public final List<AiTask> tasks = new CopyOnWriteArrayList<>();
+    public volatile Function<AiTask, String> worker = t -> null;
+
+    @Override
+    public Optional<String> ask(AiTask task) {
+        tasks.add(task);
+        return Optional.ofNullable(worker.apply(task));
+    }
+
     public void reset() {
+        tasks.clear();
+        worker = t -> null;
         enabled = false;
         imageText = "Hóa đơn tiền điện tháng 11/2026\nSố tiền: 486.000đ";
         answerer = q -> "Mình không thấy bạn lưu thông tin này.";

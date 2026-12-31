@@ -6,6 +6,7 @@ import vn.botnhacviec.aihelp.constants.AiHelpMessages;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.note.client.AnthropicClaudeClient;
 import vn.botnhacviec.note.config.AiProperties;
+import vn.botnhacviec.note.dto.AiTask;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,11 +26,11 @@ class AiModelCompareTest {
     void compare() throws Exception {
         var rows = Files.readAllLines(SENTENCES).stream().filter(l -> !l.isBlank() && !l.startsWith("#")).map(l -> l.split("\\|")).toList();
         for (String model : System.getProperty("ai.compare").split(",")) {
-            var client = new AnthropicClaudeClient(new AiProperties(true, System.getenv("ANTHROPIC_API_KEY"), model.strip(), "low", 0));
+            var client = new AnthropicClaudeClient(new AiProperties(true, System.getenv("ANTHROPIC_API_KEY"), model.strip(), "low", 0, false));
             int right = 0, wrongWrite = 0;
             long started = System.nanoTime();
             for (String[] row : rows) {
-                String answer = client.answer(AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(row[0]), "", AiHelpMessages.NOTHING)
+                String answer = client.ask(new AiTask(null, AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(row[0])))
                         .orElse(AiHelpMessages.NOTHING).strip();
                 boolean ok = matches(row[1], answer);
                 if (ok) right++;

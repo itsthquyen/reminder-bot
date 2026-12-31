@@ -86,9 +86,9 @@ public class AssistantServiceImpl implements AssistantService {
         return ai() != null;
     }
 
-    /** AI đang dùng được, hoặc null. */
+    /** AI đang dùng được cho ghi chú, hoặc null. Phải bật riêng vì phần này gửi cả sổ ghi chú đi. */
     private ClaudeClient ai() {
-        ClaudeClient c = claude.getIfAvailable();
+        ClaudeClient c = aiSettings.notes() ? claude.getIfAvailable() : null;
         return c != null && c.available() ? c : null;
     }
 

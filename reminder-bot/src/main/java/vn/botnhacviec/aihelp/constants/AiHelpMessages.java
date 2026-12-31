@@ -5,6 +5,16 @@ public final class AiHelpMessages {
     public static final String GUESS = "🤔 Có phải bạn muốn: %s?";
     public static final String YES = "Đúng, làm đi";
     public static final String NO = "Không";
+    public static final String REMEMBERED = "👍 Nhớ rồi, lần sau bạn nói vậy là mình hiểu. Xem các câu đã học bằng /dahoc.";
+    public static final String OFFER_BUTTON = "🤖 Nhờ AI đoán giúp";
+    /** Phải nói rõ gửi gì đi đâu trước khi gửi, nên có thêm một lần bấm. */
+    public static final String OFFER = "🤖 Câu này sẽ được gửi tới Claude của hãng Anthropic (Mỹ), sau khi che tên người, số dài và đường dẫn. Hãng giữ câu đó khoảng 30 ngày. "
+            + "Đồng ý thì từ giờ câu nào mình không hiểu, mình cũng hỏi như vậy, và luôn hỏi lại bạn trước khi làm. Tắt bằng “tắt AI”.";
+    public static final String AGREE_BUTTON = "Đồng ý, hỏi luôn";
+    public static final String DECLINE_BUTTON = "Thôi";
+    public static final String DECLINED = "Được, mình không gửi gì đi. Lúc nào muốn thì nhắn “bật AI”.";
+    public static final String STILL_NOT = "🤔 AI cũng chưa đoán ra câu này. Bạn nói gọn hơn giúp mình, ví dụ “ăn trưa 50k” hoặc “mai 8h họp”.";
+    public static final String OFFER_GONE = "Nút này đã hết hạn. Bạn nhắn lại câu đó giúp mình nhé.";
     public static final String DROPPED = "Được, mình không ghi gì.";
     public static final String ON = "🤖 Đã bật. Câu nào mình không hiểu, mình che tên rồi hỏi AI, sau đó hỏi lại bạn trước khi làm.";
     public static final String NOT_AVAILABLE = "🤖 Chủ bot chưa bật AI nên chưa có câu nào được gửi đi. Mình ghi nhớ lựa chọn của bạn, và vẫn tự đoán được một số câu vòng vo.";
@@ -21,7 +31,7 @@ public final class AiHelpMessages {
     public static final String CLEARED = "🤖 Đã xóa lịch sử.";
     public static final String KEPT = "Được, mình giữ nguyên.";
     public static final String ALWAYS_ASKS = "Mình luôn hỏi lại, vì máy đoán có thể sai số tiền hoặc sai người.";
-    public static final String HELP_PRIVACY = "🤖 Khi AI bật, câu mình không hiểu được gửi tới Anthropic sau khi che tên và link. Câu có mật khẩu, số điện thoại hay số tài khoản thì không gửi. Khi tắt thì không gửi gì.";
+    public static final String HELP_PRIVACY = "🤖 Khi AI bật, câu mình không hiểu được gửi tới Anthropic sau khi che tên và link, hãng giữ khoảng 30 ngày. Câu có mật khẩu, số điện thoại hay số tài khoản thì không gửi. Khi tắt thì không gửi gì.";
     public static final String HELP_MASKING = "🤖 Rồi. “Lan trả 50k” thành “[TEN1] trả 50k” trước khi gửi, nhận về mình mới điền lại. Câu có số điện thoại hay số tài khoản thì mình không gửi luôn.";
     public static final String HELP_PRICE = "🤖 Bạn không phải trả gì. Chủ bot trả tiền cho mỗi câu gửi đi nên có giới hạn mỗi ngày và mỗi tháng.";
     public static final String HELP_WHY = "Mình hiểu theo mẫu câu có sẵn nên câu kể vòng vo hay bị trượt. Bạn nói gọn hơn, ví dụ “ăn trưa 50k”, hoặc nhắn “bật AI” để mình hỏi thêm AI khi bí.";

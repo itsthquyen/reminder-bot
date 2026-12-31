@@ -1,5 +1,7 @@
 package vn.botnhacviec.note.client;
 
+import vn.botnhacviec.note.dto.AiTask;
+
 import java.util.Optional;
 
 /** Gọi AI (Claude). Tách interface để test thay bằng bản giả và để app chạy được khi chưa có AI. */
@@ -27,4 +29,11 @@ public interface ClaudeClient {
      * @return empty nếu AI từ chối trả lời
      */
     Optional<String> answer(String system, String knowledge, String conversation, String question);
+
+    /**
+     * Làm một việc nhỏ. Có người đang đợi nên bỏ cuộc sau thời gian ngắn.
+     *
+     * @return empty nếu AI từ chối
+     */
+    Optional<String> ask(AiTask task);
 }

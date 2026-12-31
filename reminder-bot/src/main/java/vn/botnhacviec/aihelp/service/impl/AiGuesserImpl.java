@@ -11,12 +11,14 @@ import vn.botnhacviec.aihelp.dto.Suggestion;
 import vn.botnhacviec.aihelp.service.AiHelpService;
 import vn.botnhacviec.aihelp.service.PhraseGuesser;
 import vn.botnhacviec.aihelp.utils.OutboundMasker;
+import vn.botnhacviec.aihelp.utils.PhraseTemplates;
 import vn.botnhacviec.debt.dto.DebtView;
 import vn.botnhacviec.debt.service.DebtLedgerService;
 import vn.botnhacviec.feature.dto.FeatureMessage;
 import vn.botnhacviec.feature.utils.MoneyWordsReader;
 import vn.botnhacviec.language.utils.ChatLanguage;
 import vn.botnhacviec.note.client.ClaudeClient;
+import vn.botnhacviec.note.dto.AiTask;
 
 import java.util.Optional;
 
@@ -49,29 +51,31 @@ public class AiGuesserImpl implements PhraseGuesser {
         boolean money = MoneyWordsReader.first(message.text()).isPresent();
         if (!setting.isEnabled() || setting.isExcludeMoney() && money || !help.allowed(message.userId(), message.today())) return Optional.empty();
         var masked = OutboundMasker.mask(message.text(), debts.all(message.userId()).stream().map(DebtView::name).toList());
-        var command = ask(masked);
-        help.record(message.userId(), message.today(), masked.text(), command.isPresent());
+        var answer = ask(masked);
+        help.record(message.userId(), message.today(), masked.text(), answer.isPresent());
         // AI không được tự nghĩ ra số tiền
-        return command.filter(c -> !MONEY_COMMAND.matcher(ChatLanguage.fold(c)).matches() || sameAmount(masked.text(), c))
-                .map(c -> Suggestion.of(AiHelpCodes.COMMAND, c));
+        return answer.filter(a -> !MONEY_COMMAND.matcher(ChatLanguage.fold(a)).matches() || knownAmount(masked.text(), a))
+                .map(a -> Suggestion.of(AiHelpCodes.COMMAND, masked.restore(a)).learning(PhraseTemplates.of(masked.text(), a)));
     }
 
+    /** Câu lệnh AI trả về, tên vẫn còn che. Rỗng khi không phải một câu lệnh được phép. */
     private Optional<String> ask(OutboundMasker.Masked masked) {
         try {
-            return claude.getObject().answer(AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(masked.text()), "",
-                    AiHelpMessages.NOTHING).map(String::strip)
+            return claude.getObject().ask(new AiTask(null, AiHelpMessages.PROMPT, AiHelpMessages.QUESTION.formatted(masked.text()))).map(String::strip)
                     .filter(a -> !a.contains("\n") && a.length() <= AiHelpConstants.MAX_COMMAND
                             && !ChatLanguage.fold(a).startsWith(ChatLanguage.fold(AiHelpMessages.NOTHING)))
-                    .map(masked::restore).filter(c -> ALLOWED.matcher(ChatLanguage.fold(c)).matches());
+                    .filter(a -> ALLOWED.matcher(ChatLanguage.fold(masked.restore(a))).matches());
         } catch (RuntimeException e) {
-            log.warn("Hỏi AI lỗi: {}", e.getMessage());
+            log.warn("Hỏi AI lỗi: {}", e.getClass().getSimpleName());
             return Optional.empty();
         }
     }
 
-    private static boolean sameAmount(String said, String command) {
+    /** “200 cành” thì bộ đọc tiền chỉ thấy số 200; khi đó ít nhất con số AI trả về phải có trong câu, và người dùng còn xác nhận lại. */
+    private static boolean knownAmount(String said, String command) {
         var a = MoneyWordsReader.first(said);
         var b = MoneyWordsReader.first(command);
-        return a.isPresent() && b.isPresent() && a.getAsLong() == b.getAsLong();
+        if (a.isPresent() && a.getAsLong() >= AiHelpConstants.CLEAR_AMOUNT) return b.isPresent() && a.getAsLong() == b.getAsLong();
+        return PhraseTemplates.numbersWithin(command, said);
     }
 }

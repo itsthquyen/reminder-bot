@@ -1,5 +1,7 @@
 package vn.botnhacviec.note.constants;
 
+import java.time.Duration;
+
 /** Giới hạn của ghi chú và trợ lý. */
 public final class NoteLimits {
 
@@ -7,6 +9,8 @@ public final class NoteLimits {
     }
 
     public static final long MAX_AI_TOKENS = 16_000;
+    /** Đoán một câu hay dịch một tiêu đề: quá mức này thì thôi, trả lời theo cách cũ. */
+    public static final Duration AI_TASK_TIMEOUT = Duration.ofSeconds(25);
     public static final int NOTES_PER_PAGE = 10;
     public static final int LIST_PREVIEW = 300;
     public static final int MAX_LIST_REPLY = 3500;

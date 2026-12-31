@@ -2,6 +2,7 @@ package vn.botnhacviec.note.client;
 
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.RequestOptions;
 import com.anthropic.models.beta.AnthropicBeta;
 import com.anthropic.models.beta.messages.BetaBase64ImageSource;
 import com.anthropic.models.beta.messages.BetaCacheControlEphemeral;
@@ -19,6 +20,7 @@ import vn.botnhacviec.note.config.AiProperties;
 import vn.botnhacviec.note.constants.AnthropicClaudeClientMessages;
 import vn.botnhacviec.note.constants.AnthropicClaudeClientPatterns;
 import vn.botnhacviec.note.constants.NoteLimits;
+import vn.botnhacviec.note.dto.AiTask;
 
 import java.util.ArrayList;
 import java.util.Base64;
@@ -30,7 +32,7 @@ import java.util.stream.Collectors;
 /**
  * Gọi Claude qua SDK Java chính thức của Anthropic.
  * <ul>
- *   <li>Model mặc định {@code claude-opus-5-5}; đổi bằng AI_MODEL.</li>
+ *   <li>Model chung đổi bằng AI_MODEL; việc nhỏ có thể chọn model riêng.</li>
  *   <li>Bật "fallbacks" phía server: nếu model chính từ chối một yêu cầu, API tự chuyển sang model khác phù hợp.</li>
  *   <li>Phần chỉ dẫn + dữ liệu ghi chú được đánh dấu cache → hỏi liên tục rẻ và nhanh hơn.</li>
  * </ul>
@@ -39,14 +41,15 @@ public class AnthropicClaudeClient implements ClaudeClient {
 
     private static final Logger log = LoggerFactory.getLogger(AnthropicClaudeClient.class);
 
+    private static final RequestOptions SHORT = RequestOptions.builder().timeout(NoteLimits.AI_TASK_TIMEOUT).build();
+
     private final AnthropicClient client;
     private final AiProperties cfg;
 
     public AnthropicClaudeClient(AiProperties cfg) {
-        this(cfg, cfg.apiKey() != null && !cfg.apiKey().isBlank()
-                ? AnthropicOkHttpClient.builder().apiKey(cfg.apiKey()).build()
-                // Không có ANTHROPIC_API_KEY thì SDK tự dùng thông tin đăng nhập của `ant auth login` (nếu có)
-                : AnthropicOkHttpClient.fromEnv());
+        // Không có ANTHROPIC_API_KEY thì SDK tự dùng thông tin đăng nhập của `ant auth login` (nếu có)
+        this(cfg, cfg.apiKey() != null && !cfg.apiKey().isBlank() ? AnthropicOkHttpClient.builder().apiKey(cfg.apiKey()).maxRetries(1).build()
+                : AnthropicOkHttpClient.builder().fromEnv().maxRetries(1).build());
     }
 
     /** Dùng trong test: truyền client trỏ tới server giả. */
@@ -95,19 +98,32 @@ public class AnthropicClaudeClient implements ClaudeClient {
         return call(params);
     }
 
+    @Override
+    public Optional<String> ask(AiTask task) {
+        String model = task.model() == null || task.model().isBlank() ? cfg.model() : task.model();
+        return read(client.beta().messages().create(base(model).system(task.system()).addUserMessage(task.text()).build(), SHORT));
+    }
+
     private MessageCreateParams.Builder base() {
+        return base(cfg.model());
+    }
+
+    private MessageCreateParams.Builder base(String model) {
         MessageCreateParams.Builder b = MessageCreateParams.builder()
-                .model(cfg.model())
+                .model(model)
                 .maxTokens(NoteLimits.MAX_AI_TOKENS)
                 .outputConfig(BetaOutputConfig.builder().effort(effort()).build());
-        if (supportsServerFallbacks(cfg.model())) {
+        if (supportsServerFallbacks(model)) {
             b.fallbacksDefault().addBeta(AnthropicBeta.SERVER_SIDE_FALLBACK_2026_07_01);
         }
         return b;
     }
 
     private Optional<String> call(MessageCreateParams params) {
-        BetaMessage msg = client.beta().messages().create(params);
+        return read(client.beta().messages().create(params));
+    }
+
+    private static Optional<String> read(BetaMessage msg) {
         if (msg.stopReason().map(BetaStopReason.REFUSAL::equals).orElse(false)) {
             log.warn("Claude từ chối yêu cầu");
             return Optional.empty();

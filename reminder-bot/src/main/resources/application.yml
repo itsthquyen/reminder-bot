@@ -115,9 +115,11 @@ app:
   ai:
     enabled: ${AI_ENABLED:false}
     api-key: ${ANTHROPIC_API_KEY:}
-    model: ${AI_MODEL:claude-opus-5-5}
+    model: ${AI_MODEL:claude-opus-5-6}
     effort: ${AI_EFFORT:medium}
-    monthly-limit: ${AI_MONTHLY_LIMIT:1000}   # số câu khó cả bot được hỏi AI mỗi tháng
+    monthly-limit: ${AI_MONTHLY_LIMIT:200}   # số câu khó cả bot được hỏi AI mỗi tháng
+    # Cho AI đọc ghi chú và ảnh. Phần này gửi cả sổ ghi chú của người hỏi đi, nên tách riêng với việc đoán câu lạ
+    notes: ${AI_NOTES:false}
 
   notes:
     encryption-key: ${NOTES_ENCRYPTION_KEY:}

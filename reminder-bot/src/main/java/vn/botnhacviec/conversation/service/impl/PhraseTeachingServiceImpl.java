@@ -33,7 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class PhraseTeachingServiceImpl implements PhraseTeachingService {
-    private record Lesson(long id, String phrase, String meaning) {}
+    private record Lesson(long id, String phrase, String meaning, boolean byAi) {}
     private record Draft(long user, String token, String phraseEnc, String meaningEnc, long previous, Instant until) {}
     private final ConcurrentHashMap<Long, Draft> drafts = new ConcurrentHashMap<>();
     private record Hint(long user, String token, String encrypted, boolean waiting, Instant until) {}
@@ -52,7 +52,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
 
     private List<Lesson> lessons(Long uid) {
         return repo.findByUserIdOrderByIdDesc(uid).stream().map(l ->
-                new Lesson(l.id(), crypto.decryptText(l.triggerEnc()), crypto.decryptText(l.meaningEnc()))).toList();
+                new Lesson(l.id(), crypto.decryptText(l.triggerEnc()), crypto.decryptText(l.meaningEnc()), l.byAi())).toList();
     }
 
     private static String clean(String s) {
@@ -72,6 +72,8 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
         String result = null;
         int longest = 0;
         for (Lesson lesson : lessons(uid)) {
+            // Câu do AI đoán đi đường riêng, qua đủ các bước như câu mới
+            if (lesson.byAi()) continue;
             String key = ChatLanguage.fold(lesson.phrase());
             if (!key.endsWith(" {x}")) {
                 if (key.equals(f)) return Optional.of(lesson.meaning());
@@ -229,7 +231,8 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
     private Decision<OutgoingMessage> askToSave(Lecture turn) {
         var known = lessons(turn.user.getId());
         var old = known.stream().filter(l -> ChatLanguage.fold(l.phrase()).equals(turn.key)).findFirst();
-        if (known.size() >= ConversationLimits.MAX_PHRASES && old.isEmpty()) return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM));
+        long taught = known.stream().filter(l -> !l.byAi()).count();
+        if (taught >= ConversationLimits.MAX_PHRASES && old.isEmpty()) return Decision.of(OutgoingMessage.of(PhraseTeachingMessages.BAN_DA_CO_MAU_XEM));
         String description = describe(turn.user, turn.meaning);
         if (description.startsWith(PhraseTeachingMessages.CHUA) && !turn.template) return Decision.of(OutgoingMessage.of(description));
         String question = PhraseTeachingMessages.CHI_LUU_MAU_CHUA_THUC.formatted((old.isPresent()
@@ -245,7 +248,7 @@ public class PhraseTeachingServiceImpl implements PhraseTeachingService {
                 : PhraseTeachingMessages.HET_DANH_SACH_XEM_DAHOC);
         var sb = new StringBuilder(PhraseTeachingMessages.MAU_DA_HOC.formatted(all.size()));
         all.stream().skip(start).limit(ConversationLimits.PHRASES_PER_PAGE).forEach(l -> sb.append("\n#").append(l.id()).append(" · ")
-                .append(l.phrase()).append(" → ").append(l.meaning()).append("\n"));
+                .append(l.byAi() ? PhraseTeachingMessages.BY_AI : "").append(l.phrase()).append(" → ").append(l.meaning()).append("\n"));
         if (start + ConversationLimits.PHRASES_PER_PAGE < all.size()) sb.append("\nTrang sau /dahoc ").append(page + 1);
         return OutgoingMessage.of(sb.append(PhraseTeachingMessages.QUEN_MOT_MAU_BANG_KEM).toString());
     }

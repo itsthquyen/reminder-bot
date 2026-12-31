@@ -37,6 +37,9 @@ public final class ConversationLimits {
     public static final int MAX_PHRASE = 100;
     public static final int MAX_MEANING = 500;
     public static final int MAX_PHRASES = 100;
+    /** Câu do AI đoán đúng: dài hơn câu tự dạy vì là câu kể thật. */
+    public static final int MAX_AI_PHRASE = 300;
+    public static final int MAX_AI_PHRASES = 200;
     public static final int PHRASES_PER_PAGE = 5;
     public static final int REMINDERS_SHOWN = 20;
     public static final int MAX_REMINDER = 500;

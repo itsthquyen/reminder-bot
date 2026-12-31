@@ -48,6 +48,12 @@ public class AiHelpServiceImpl implements AiHelpService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public boolean undecided(long userId) {
+        return settings.findById(userId).isEmpty();
+    }
+
+    @Override
     public void change(long userId, Consumer<AiSetting> change) {
         var setting = setting(userId);
         change.accept(setting);

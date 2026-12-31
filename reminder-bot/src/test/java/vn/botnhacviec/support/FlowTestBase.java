@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Import;
         "app.zalo.enabled=false",
         "app.base-url=https://bot.example.com",
         "app.ai.enabled=false",
+        "app.ai.notes=true",
         "app.bank-feed.enabled=true",
         "app.daily.enabled=false",
         // Lời mời chen thêm một tin sau khoản đầu tiên, nên có bài kiểm thử riêng

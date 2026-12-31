@@ -14,6 +14,8 @@ public final class AiHelpCodes {
     public static final String AI_ON = "AI_ON";
     public static final String AI_SET = "AI_SET";
     public static final String AI_STATUS = "AI_STATUS";
+    public static final String AI_KNOWN = "AI_KNOWN";
+    public static final String AI_OFFER = "AI_OFFER";
     public static final String AI_SUGGEST = "AI_SUGGEST";
     public static final String COMMAND = "COMMAND";
     public static final String CONTEXT_FORGET = "CONTEXT_FORGET";

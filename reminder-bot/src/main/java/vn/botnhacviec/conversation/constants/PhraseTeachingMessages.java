@@ -20,6 +20,8 @@ public final class PhraseTeachingMessages {
     public static final String HIEU_LA = "Hiểu là “%s”";
     public static final String CHI_XEM_THU_CHUA_THAY = "🧪 Chỉ xem thử, chưa thay đổi dữ liệu.\n%s\n%s";
     public static final String DA_HUY_CHUA_HOC_MAU = "Đã hủy, chưa học mẫu nào.";
+    /** Đứng trước câu mà AI đoán và người dùng đã bấm Đúng. */
+    public static final String BY_AI = "🤖 ";
     public static final String DA_HET_THOI_GIAN_DAY = "Đã hết thời gian dạy câu này. Nhắn /hoc để bắt đầu lại.";
 
     // describe

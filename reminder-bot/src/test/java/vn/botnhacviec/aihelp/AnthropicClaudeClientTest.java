@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import vn.botnhacviec.note.client.AnthropicClaudeClient;
 import vn.botnhacviec.note.config.AiProperties;
+import vn.botnhacviec.note.dto.AiTask;
 
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
@@ -55,7 +56,7 @@ class AnthropicClaudeClientTest {
                 .baseUrl("http://127.0.0.1:" + server.getAddress().getPort())
                 .maxRetries(0)
                 .build();
-        return new AnthropicClaudeClient(new AiProperties(true, null, model, "medium", 300), http);
+        return new AnthropicClaudeClient(new AiProperties(true, null, model, "medium", 300, true), http);
     }
 
     private static String message(String stopReason, String text) {
@@ -95,6 +96,20 @@ class AnthropicClaudeClientTest {
     void refusalReturnsEmpty() {
         reply = message("refusal", "");
         assertThat(client("claude-opus-5-5").answer("S", "K", "", "q")).isEmpty();
+    }
+
+    /** Việc nhỏ chọn model riêng: dịch tin bằng Haiku trong khi bot dùng Opus. Haiku không có đường dự phòng phía máy chủ. */
+    @Test
+    void aSmallTaskPicksItsOwnModelAndSendsNothingElse() {
+        reply = message("end_turn", "Dòng một\\nDòng hai");
+        var client = client("claude-opus-5-6");
+        assertThat(client.ask(new AiTask("claude-haiku-5-5", "LỜI DẶN", "<tin>x</tin>"))).hasValue("Dòng một\nDòng hai");
+        assertThat(bodies.getFirst()).contains("\"model\":\"claude-haiku-5-5\"", "LỜI DẶN", "<tin>x</tin>", "\"effort\":\"medium\"")
+                .doesNotContain("fallbacks", "cache_control", "temperature", "thinking");
+        client.ask(new AiTask(null, "S", "T"));
+        assertThat(bodies.get(1)).contains("\"model\":\"claude-opus-5-6\"", "\"fallbacks\":\"default\"");
+        reply = message("refusal", "");
+        assertThat(client.ask(new AiTask(null, "S", "T"))).isEmpty();
     }
 
     @Test
