@@ -42,7 +42,7 @@ public class NewsRepositoryImpl implements NewsRepository {
     private static final String INSERT_STORY =
             "insert into news_story(topic,tag,score,reasons,breaking,first_at,updated_at,asked_ai) values(?,?,0,'',false,?,?,false)";
     private static final String LAST_STORY = "select max(id) from news_story";
-    private static final String UPDATE_STORY = "update news_story set tag=?,score=?,reasons=?,breaking=?,updated_at=? where id=?";
+    private static final String UPDATE_STORY = "update news_story set tag=?,score=?,reasons=?,breaking=?,updated_at=greatest(updated_at,?) where id=?";
     private static final String MARK_BIG = "update news_story set big_at=? where id=? and big_at is null";
     /** Bài chỉ ghi nhớ thì tính theo giờ đăng, vì lúc mới bật bot thấy cả loạt bài cũ cùng một lúc. */
     private static final String FIND_TITLES = "select story_id,source,title,case when story_id is null then published_at else seen_at end from news_article "
@@ -125,10 +125,10 @@ public class NewsRepositoryImpl implements NewsRepository {
     }
 
     @Override
-    public void updateStory(long storyId, Score score, long now) {
+    public void updateStory(long storyId, Score score, long at) {
         String reasons = score.reasons().length() <= MAX_REASONS ? score.reasons() : score.reasons().substring(0, MAX_REASONS);
-        db.update(UPDATE_STORY, score.tag().name(), score.points(), reasons, score.breaking(), now, storyId);
-        if (score.points() >= NewsWatchConstants.BIG) db.update(MARK_BIG, now, storyId);
+        db.update(UPDATE_STORY, score.tag().name(), score.points(), reasons, score.breaking(), at, storyId);
+        if (score.points() >= NewsWatchConstants.BIG) db.update(MARK_BIG, at, storyId);
     }
 
     @Override

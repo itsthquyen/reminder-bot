@@ -125,14 +125,7 @@ public class NewsCollectorImpl implements NewsCollector {
         var seen = repository.findSeen(source.topic(), wanted.stream().map(NewsItem::link).toList());
         var unseen = wanted.stream().filter(i -> !seen.contains(i.link())).toList();
         long newest = items.stream().filter(i -> i.at() != null).mapToLong(i -> i.at().getEpochSecond()).max().orElse(0);
-        // Lần đầu gặp nguồn này: ghi nhớ hết, không gửi dồn bài cũ
-        if (old == null || old.okAt() == 0) {
-            tx.executeWithoutResult(s -> {
-                unseen.forEach(i -> repository.remember(source, i, now));
-                succeeded(source, old, page, true, now, now);
-            });
-            return 0;
-        }
+        if (old == null || old.okAt() == 0) return meet(source, old, page, unseen, now);
         var complete = unseen.stream().filter(i -> i.title() != null || old(i, now)).toList();
         var bare = unseen.stream().filter(i -> i.title() == null && !old(i, now)).sorted(NEWEST).toList();
         var titled = new ArrayList<>(complete);
@@ -146,6 +139,19 @@ public class NewsCollectorImpl implements NewsCollector {
             succeeded(source, old, page, whole, titled.isEmpty() ? newest : now, now);
         });
         return titled.size();
+    }
+
+    /** Lần đầu gặp nguồn này: bài trong ngày tính theo giờ đăng để có ngay cái mà xem, bài cũ hơn hoặc không rõ ngày thì chỉ ghi nhớ. */
+    private int meet(NewsSource source, SourceState old, FetchedPage page, List<NewsItem> items, long now) {
+        long from = now - NewsWatchConstants.TODAY.toSeconds();
+        var today = source.format().dated() ? items.stream().filter(i -> i.title() != null && i.at() != null && i.at().getEpochSecond() >= from)
+                .sorted(NEWEST.reversed()).toList() : List.<NewsItem>of();
+        tx.executeWithoutResult(s -> {
+            items.stream().filter(i -> !today.contains(i)).forEach(i -> repository.remember(source, i, now));
+            today.forEach(i -> file(source, i, Math.min(now, i.at().getEpochSecond()), now));
+            succeeded(source, old, page, true, now, now);
+        });
+        return today.size();
     }
 
     /** Bài cũ hoặc ngoài chủ đề thì bỏ qua luôn, khỏi lưu. Nguồn không ghi ngày chắc chắn thì phải lưu, kẻo bài cũ thành bài mới. */
@@ -190,7 +196,7 @@ public class NewsCollectorImpl implements NewsCollector {
         repository.addArticle(id, source, item, at);
         if (!alone) index.add(new SeenTitle(id, source, item.title(), at));
         var story = repository.findStory(id).orElseThrow();
-        repository.updateStory(id, NewsScorer.score(story.topic(), story.articles(), event -> index.ongoing(id, event)), now);
+        repository.updateStory(id, NewsScorer.score(story.topic(), story.articles(), event -> index.ongoing(id, event)), at);
     }
 
     private TitleIndex index(NewsTopic topic, long now) {

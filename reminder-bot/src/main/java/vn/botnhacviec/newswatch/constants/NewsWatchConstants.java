@@ -1,6 +1,7 @@
 package vn.botnhacviec.newswatch.constants;
 
 import java.time.Duration;
+import java.time.LocalTime;
 import java.util.Set;
 
 /** Ngưỡng điểm, giới hạn và giờ của phần theo dõi tin nóng. */
@@ -87,10 +88,15 @@ public final class NewsWatchConstants {
     /** Tin chờ qua đêm vẫn còn đáng báo trong khoảng này. */
     public static final Duration STILL_FRESH = Duration.ofHours(18);
     public static final Duration DELIVER_EVERY = Duration.ofMinutes(1);
+    /** Người chưa đặt giờ yên lặng thì tin lớn vẫn không được đánh thức họ. */
+    public static final LocalTime NIGHT_FROM = LocalTime.of(22, 0);
+    public static final LocalTime NIGHT_UNTIL = LocalTime.of(7, 0);
     public static final Duration TODAY = Duration.ofHours(24);
     /** Trễ quá mức này thì bỏ bản gom đó. */
     public static final int DIGEST_WINDOW_MINUTES = 90;
     public static final Duration DIGEST_LOOK_BACK = Duration.ofHours(12);
+    /** Bản đầu tiên, gửi ngay khi vừa bật. Các bản sau mang giờ của mình. */
+    public static final int JUST_ON = 0;
     /** Số tin mỗi chủ đề trong một bản gom. */
     public static final int DIGEST_LINES = 8;
     /** Tin chính trị mới có một báo đưa, lại không phải việc vừa xảy ra, chỉ dùng để lấp chỗ trống. */
@@ -112,6 +118,8 @@ public final class NewsWatchConstants {
     public static final String LESS = "less";
     public static final String SAVE = "save";
     public static final String MORE = "more";
+    /** Nút Bật ngay, sau đó là tên chủ đề, để trống là mọi chủ đề. */
+    public static final String TURN_ON = "on-";
 
     // Tóm tắt bằng AI
     public static final int SUMMARY_LOWEST_SCORE = 3;

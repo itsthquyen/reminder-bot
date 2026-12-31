@@ -31,8 +31,8 @@ public interface NewsRepository {
 
     void addArticle(long storyId, NewsSource source, NewsItem item, long now);
 
-    /** Lưu điểm mới. Lần đầu đủ điểm báo ngay thì ghi luôn mốc giờ. */
-    void updateStory(long storyId, Score score, long now);
+    /** Lưu điểm mới. at là lúc coi như thấy bài vừa thêm; lần đầu đủ điểm báo ngay thì ghi luôn mốc đó. */
+    void updateStory(long storyId, Score score, long at);
 
     /** Tiêu đề các bài đã thấy từ mốc này, để so với bài mới. Bài chỉ ghi nhớ có storyId là 0. */
     List<SeenTitle> findTitles(NewsTopic topic, long since);

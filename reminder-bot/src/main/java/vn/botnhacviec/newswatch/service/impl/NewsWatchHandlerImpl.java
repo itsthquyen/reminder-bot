@@ -21,6 +21,7 @@ import vn.botnhacviec.newswatch.repository.NewsRepository;
 import vn.botnhacviec.newswatch.service.NewsDelivery;
 import vn.botnhacviec.newswatch.service.SourceWatchService;
 import vn.botnhacviec.newswatch.utils.LeadArticle;
+import vn.botnhacviec.newswatch.utils.NewsView;
 import vn.botnhacviec.note.service.NoteService;
 
 import java.util.ArrayList;
@@ -102,6 +103,7 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
         if (!ABOUT_NEWS.matcher(said).find()) return Optional.empty();
         if (ON.matcher(said).matches()) return Optional.of(turnOn(message));
         var mine = settings(message.userId());
+        if (MISSING.matcher(said).matches()) return Optional.of(missing(said, mine));
         if (WHY.matcher(said).matches()) return readers.find(message.userId()).isEmpty() ? Optional.empty() : Optional.of(why(message));
         var brief = FOLLOW_SHORT.matcher(said);
         if (brief.matches() && !enabled(mine).isEmpty()) return Optional.of(follow(mine, enabled(mine), message.original(brief, 1)));
@@ -119,13 +121,15 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
         return named.isEmpty() ? EnumSet.allOf(NewsTopic.class) : named;
     }
 
-    /** Chỉ nhận tin có từ lúc bật, không gửi dồn tin cũ. */
+    /** Tin có trước lúc bật chỉ nằm trong bản đầu tiên, không báo dồn từng tin. */
     private FeatureResult turnOn(FeatureMessage message) {
         var topics = orAll(named(message.folded()));
         var mine = settings(message.userId());
-        for (NewsTopic topic : topics) if (!mine.get(topic).enabled()) readers.save(mine.get(topic).withEnabled(true, time.now().getEpochSecond()));
+        var off = topics.stream().filter(t -> !mine.get(t).enabled()).toList();
+        off.forEach(t -> readers.save(mine.get(t).withEnabled(true, time.now().getEpochSecond())));
         return FeatureResult.of(NewsWatchCodes.ON).say(NewsWatchMessages.ON.formatted(names(topics), called(topics),
-                topics.contains(NewsTopic.POLITICS) ? NewsWatchMessages.EXAMPLE_POLITICS : NewsWatchMessages.EXAMPLE_AI));
+                topics.contains(NewsTopic.POLITICS) ? NewsWatchMessages.EXAMPLE_POLITICS : NewsWatchMessages.EXAMPLE_AI,
+                off.isEmpty() ? "" : NewsWatchMessages.FIRST_SOON));
     }
 
     private FeatureResult turnOff(String said, Map<NewsTopic, Reader> mine) {
@@ -139,8 +143,21 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
         var topics = named(said).isEmpty() ? enabled(mine) : named(said);
         boolean subscribed = topics.stream().anyMatch(t -> mine.get(t).enabled());
         if (!subscribed && !topics.contains(NewsTopic.AI)) return Optional.empty();
-        String none = subscribed ? NewsWatchMessages.NOTHING.formatted(names(topics)) : NewsWatchMessages.NOT_ON.formatted(called(topics));
-        return Optional.of(FeatureResult.of(NewsWatchCodes.SHOW).say(delivery.today(userId(mine), topics).orElse(OutgoingMessage.of(none))));
+        boolean reading = topics.stream().map(mine::get).anyMatch(r -> r.enabled() && r.justOn());
+        var none = !subscribed ? notOn(topics) : OutgoingMessage.of(reading ? NewsWatchMessages.READING : NewsWatchMessages.NOTHING.formatted(names(topics)));
+        return Optional.of(FeatureResult.of(NewsWatchCodes.SHOW).say(delivery.today(userId(mine), topics).orElse(none)));
+    }
+
+    private static OutgoingMessage notOn(Set<NewsTopic> topics) {
+        return NewsView.offer(NewsWatchMessages.NOT_ON.formatted(called(topics)), topics);
+    }
+
+    /** “Sao không thấy tin AI”: phần lớn là vì chưa bật. */
+    private static FeatureResult missing(String said, Map<NewsTopic, Reader> mine) {
+        var topics = orAll(named(said));
+        Set<NewsTopic> off = topics.stream().filter(t -> !mine.get(t).enabled()).collect(Collectors.toCollection(() -> EnumSet.noneOf(NewsTopic.class)));
+        return FeatureResult.of(NewsWatchCodes.STATUS).say(off.isEmpty()
+                ? OutgoingMessage.of(NewsWatchMessages.WATCHING.formatted(names(topics), called(topics))) : notOn(off));
     }
 
     private Optional<FeatureResult> more(String said, Map<NewsTopic, Reader> mine) {
@@ -245,6 +262,11 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
     @Override
     public Optional<FeatureResult> press(FeatureMessage message, String data) {
         if (data.equals(NewsWatchConstants.MORE)) return Optional.of(FeatureResult.command(NewsWatchMessages.MORE_SAID));
+        if (data.startsWith(NewsWatchConstants.TURN_ON)) {
+            String one = data.substring(NewsWatchConstants.TURN_ON.length());
+            var topics = one.isEmpty() ? EnumSet.allOf(NewsTopic.class) : EnumSet.of(NewsTopic.valueOf(one));
+            return Optional.of(FeatureResult.command(NewsWatchMessages.ON_SAID.formatted(called(topics))));
+        }
         var parts = PRESSED.matcher(data);
         if (!parts.matches()) return Optional.empty();
         var found = news.findStory(Long.parseLong(parts.group(2)));

@@ -4,11 +4,13 @@
 
 ## Dùng thế nào
 
-Nhắn bot một lần: **`bật tin hot`**. Từ đó bot tự làm, không cần hỏi lại.
+Nhắn bot một lần: **`bật tin hot`**, hoặc `bật tự động` để mở cả tổng kết tuần, tháng. **Chưa nhắn thì bot không đọc báo và không gửi gì.** Từ đó bot tự làm, không cần hỏi lại.
 
+- **Vài phút sau khi bật:** bot gửi ngay một bản tin nóng 24 giờ qua, để bạn thấy là đang chạy.
 - **Tin lớn: báo ngay,** kèm vài dòng giới thiệu của báo và tên các báo cùng đưa.
 - **Tin còn lại: gom vào 7:00, 12:00 và 20:00,** mỗi chủ đề tối đa 8 tin. Bấm **📋 Xem thêm** để đọc tiếp.
-- **Giờ yên lặng của bạn:** bot giữ tin lại, hết giờ mới gửi.
+- **Ban đêm từ 22:00 tới 7:00:** bot giữ tin lại, sáng mới gửi. Bạn đã đặt giờ yên lặng riêng thì theo giờ đó.
+- **Tin lớn dần lên:** mới là một dòng trong bản gom sáng, tới trưa có thêm nhiều báo đưa thì bot vẫn báo ngay.
 
 | Nhắn cho bot | Kết quả |
 |---|---|
@@ -18,10 +20,11 @@ Nhắn bot một lần: **`bật tin hot`**. Từ đó bot tự làm, không c�
 | `xem thêm tin hot` | Các tin tiếp theo, giống nút Xem thêm |
 | `theo dõi thêm Biển Đông` | Tin nào nhắc tới từ này cũng báo ngay. Bỏ bằng `bỏ theo dõi Biển Đông` |
 | `tin chính trị tất cả` / `tin chính trị chỉ tin lớn` | Đổi mức báo ngay |
-| `tin hot ban đêm vẫn báo` | Báo cả trong giờ yên lặng |
+| `tin hot ban đêm vẫn báo` | Báo cả ban đêm |
 | `tin AI báo cả sự cố` | Báo khi dịch vụ OpenAI, Anthropic trục trặc |
 | `tin hot trạng thái` | Xem lựa chọn của bạn và nguồn nào đang hỏng |
 | `sao tin này báo ngay` | Bot nói điểm và lý do |
+| `sao không thấy tin AI` | Chưa bật thì bot nói cách bật, kèm nút **📡 Bật ngay** |
 
 Dưới mỗi tin báo ngay có hai nút: **👎 Bớt loại này** (bấm ba lần cho cùng một kiểu tin thì bot thôi báo ngay kiểu đó) và **🔖 Lưu lại** (lưu vào ghi chú).
 
@@ -46,7 +49,20 @@ Từ **5 điểm** thì báo ngay. Mọi quy tắc đều nói được lý do, 
 - “Lên án vụ tấn công”, “họp về vụ tấn công” là phản ứng, không được tính là việc vừa xảy ra.
 - Đã báo một điểm nóng thì trong 24 giờ, diễn biến tiếp để dành cho bản gom, trừ khi có việc mới đáng kể ở đó.
 
-**AI:** trang chính thức của hãng +3, ra mắt model hoặc sản phẩm +3, kiện tụng, thâu tóm, rò rỉ hoặc luật +2, có tên hãng lớn +1, nhiều báo cùng đưa như trên, bài hướng dẫn −4. Hãng lớn có model mới trên OpenRouter là đủ 5 điểm.
+**AI**, đo số báo trong 12 giờ, vì tin thường ra ban đêm giờ Việt Nam rồi sáng và trưa hôm sau báo Việt mới viết lại:
+
+| Dấu hiệu | Điểm |
+|---|---:|
+| Trang chính thức của hãng | +3 |
+| Ra mắt model hoặc sản phẩm | +3 |
+| Kiện tụng, bị tố, thâu tóm, rò rỉ, luật, lệnh cấm | +2 |
+| Có tên hãng hoặc model lớn | +1 |
+| 2 báo / 3 báo / từ 5 báo cùng đưa | +2 / +4 / +5 |
+| Bài hướng dẫn | −4 |
+| Hãng lớn có model mới trên OpenRouter | 5 |
+
+- **Ba báo cùng nói về một hãng lớn là đủ báo ngay.**
+- **Hai hãng ít khi đi cùng nhau** mà cùng có mặt trong hai bài trong một ngày, ví dụ SpaceX và Anthropic, thì bot coi là một chuyện dù mỗi báo viết một kiểu, một thứ tiếng.
 
 **Chống làm phiền:** mỗi chủ đề tối đa 2 tin mỗi giờ và 6 tin mỗi ngày. Từ khóa riêng tối đa 6 tin mỗi giờ và 30 tin mỗi ngày. Phần vượt vào bản gom.
 
@@ -91,9 +107,32 @@ Mình cho mã của bot đọc lại tin từ sáng 28/12 tới chiều 30/12/20
 
 Lần chạy này chưa có bài của báo nước ngoài trong ngày 28/12, vì danh sách của họ chỉ giữ khoảng một ngày. Chạy thật thì vụ Cuba có thể được báo sớm hơn.
 
+## Vì sao ngày 31/12/2026 không có tin nào
+
+Cả ngày 31/12 chủ bot không nhận được tin nóng. Kiểm tra trên máy chủ cho thấy **chưa ai nhắn “bật tin hot”**, nên bot chưa đọc nguồn nào. Khi soát lại bằng tin thật của ngày đó còn thấy năm chỗ phải sửa:
+
+| Chỗ hụt | Đã sửa |
+|---|---|
+| Lần đầu bật, bot chỉ ghi nhớ bài đang có rồi im tới khi có bài mới. Chạy thử trên máy chủ: 8 phút sau khi bật vẫn chưa có gì để gửi | Gửi ngay bản tin 24 giờ qua |
+| Hỏi bot “sao không thấy tin AI”, hay nhắn “gửi tin AI mỗi ngày cho tôi” thì bot không hiểu | Hiểu, và có nút bật ngay |
+| Ai chưa đặt giờ yên lặng thì tin lớn lúc 2 giờ sáng vẫn kêu | Mặc định giữ từ 22:00 tới 7:00 |
+| Tin đã là một dòng trong bản gom thì sau đó có thêm bảy báo đưa cũng không báo nữa | Lớn lên sau bản gom thì vẫn báo |
+| Một chuyện AI mỗi báo viết một kiểu nên bị đếm thành nhiều chuyện lẻ | Nhận ra qua cặp hãng, thêm loại “bị tố, bị cáo buộc”, đếm trong 12 giờ |
+
+Chạy lại tin thật bằng mã đã sửa, tin AI báo ngay trong ba ngày:
+
+| Lúc báo | Tin | Mã cũ |
+|---|---|---|
+| 30/12 10:39 | Google bị đánh cắp mã của hai mô hình Gemini | không báo |
+| 30/12 15:09 | Qwen ra mắt Qwen-Image-3.5 | có báo |
+| 31/12 07:16 | SpaceX bị cáo buộc dùng Claude để huấn luyện Grok | không báo |
+
+Không có hai chuyện nào bị gộp nhầm. Tin chính trị tăng lên nhiều nhất 3 tin báo ngay một ngày.
+
 ## Giới hạn
 
 - **Bot so chữ trong tiêu đề,** không hiểu nội dung. Hai báo dùng chữ quá khác nhau thì một chuyện có thể hiện thành hai dòng.
+- **Vài tin AI hai ngày này vẫn thành nhiều dòng,** như vụ Giám đốc AI của Meta xin lỗi và vụ ứng dụng Claude quét máy người dùng, vì tiêu đề không có điểm chung nào ngoài tên hãng.
 - **Tin lớn chỉ có một báo đưa** thì chờ báo thứ hai mới báo ngay. Trang chính thức của hãng AI không phải chờ.
 - **Tiêu đề báo nước ngoài giữ nguyên tiếng Anh.** Muốn có tóm tắt tiếng Việt thì bật `NEWS_SUMMARY`, cần khóa API và tốn tiền.
 - **Chưa kiểm tra:** gửi thật trên Telegram, và chạy lâu ngày trên máy chủ. Nên xem lại mức điểm sau khoảng một tuần dùng thật.

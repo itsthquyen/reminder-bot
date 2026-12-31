@@ -63,12 +63,15 @@ class NewsWatchFlowTest extends FlowTestBase {
         for (String table : List.of("news_sent", "news_less", "news_reader", "news_article", "news_story", "news_source"))
             db.update("delete from " + table);
         tg.clearFailures();
+        clock.set(START.minus(Duration.ofHours(1)));
+        publish(NewsSource.OPENAI, "Introducing GPT-5 for everyone", "cu");
         clock.set(START);
         chat = UUID.randomUUID().toString();
         collector = freshBot();
-        publish(NewsSource.OPENAI, "Introducing GPT-5 for everyone", "cu");
         say("bật tin AI");
         collector.collect();
+        // Bản đầu tiên ngay sau khi bật có bài kiểm thử riêng
+        delivery.deliver();
     }
 
     /** Một bộ thu mới tinh, như khi bot vừa khởi động lại. */
@@ -163,13 +166,16 @@ class NewsWatchFlowTest extends FlowTestBase {
     }
 
     @Test
-    void turningOnAgainDoesNotBringTheNewsOfTheDaysOff() {
+    void turningOnAgainBringsOneDigestInsteadOfOldAlerts() {
         run(5);
         say("tắt tin AI");
         publish(NewsSource.OPENAI, "Introducing GPT-6", "gpt-6");
         clock.advance(Duration.ofHours(9));
-        say("bật tin AI");
-        assertThat(run(10)).isEmpty();
+        assertThat(say("bật tin AI")).contains("Vài phút nữa mình gửi tin 24 giờ qua");
+        var first = run(10);
+        assertThat(first).hasSize(1);
+        assertThat(first.getFirst().text()).startsWith("📰 Tin nóng 24 giờ qua").contains("Introducing GPT-6").doesNotContain("GPT-5");
+        assertThat(say("bật tin AI")).as("đang bật sẵn thì không hứa gửi nữa").doesNotContain("Vài phút nữa");
         publish(NewsSource.DEEPMIND, "Introducing Gemini 4", "gemini-4");
         assertThat(run(5)).hasSize(1);
     }
@@ -237,6 +243,113 @@ class NewsWatchFlowTest extends FlowTestBase {
     }
 
     @Test
+    void nightHoldsNewsEvenWhenNoQuietHoursAreSet() {
+        // 22:00, tài khoản này chưa đặt giờ yên lặng
+        clock.set(Instant.parse("2026-11-04T15:00:00Z"));
+        publish(NewsSource.OPENAI, "Introducing GPT-6", "gpt-6");
+        assertThat(run(10)).isEmpty();
+        clock.set(Instant.parse("2026-11-04T23:59:00Z"));
+        assertThat(run(1)).as("06:59 vẫn giữ, 07:00 thì gửi").hasSize(1);
+        assertThat(tg.last(chat).text()).contains("Introducing GPT-6");
+    }
+
+    // ------------------------------------------------------------------ vừa bật
+
+    /** Một người mới, bot chưa từng đọc nguồn nào, bài đã có sẵn trên các trang từ mấy giờ trước. */
+    private void newcomer(Instant at) {
+        for (String table : List.of("news_sent", "news_reader", "news_article", "news_story", "news_source")) db.update("delete from " + table);
+        feeds.clear();
+        clock.set(at.minus(Duration.ofHours(30)));
+        publish(NewsSource.OPENAI, "Introducing GPT-5 for everyone", "cu");
+        clock.set(at.minus(Duration.ofHours(5)));
+        publish(NewsSource.DEEPMIND, "Introducing Gemini 4", "gemini-4");
+        publish(NewsSource.VNEXPRESS_WORLD, "Mỹ tập kích vào Venezuela", "a");
+        clock.set(at.minus(Duration.ofHours(4)));
+        publish(NewsSource.DAN_TRI, "Mỹ tấn công Venezuela trong đêm", "a");
+        clock.set(at.minus(Duration.ofMinutes(20)));
+        publish(NewsSource.TECHCRUNCH, "Regulators open antitrust case over Nvidia chip bundling", "a");
+        clock.set(at);
+        collector = freshBot();
+        chat = UUID.randomUUID().toString();
+    }
+
+    @Test
+    void firstDigestComesRightAfterTurningOn() {
+        // 15:00, còn năm tiếng nữa mới tới bản gom tối
+        newcomer(Instant.parse("2026-11-04T08:00:00Z"));
+        assertThat(say("tin AI hôm nay")).contains("Bạn chưa bật tin AI");
+        assertThat(say("bật tin hot")).contains("Vài phút nữa mình gửi tin 24 giờ qua");
+        assertThat(say("tin hot")).contains("Mình đang đọc các báo");
+        var sent = run(10);
+        assertThat(sent).as("một bản duy nhất, không báo dồn tin cũ").hasSize(1);
+        assertThat(sent.getFirst().text()).startsWith("📰 Tin nóng 24 giờ qua").contains("🌏 CHÍNH TRỊ", "Venezuela", "🤖 AI", "Introducing Gemini 4", "Nvidia")
+                .doesNotContain("GPT-5");
+        publish(NewsSource.OPENAI, "Introducing GPT-6", "gpt-6");
+        assertThat(run(5)).as("từ đây tin lớn báo ngay như thường").hasSize(1);
+        clock.set(Instant.parse("2026-11-04T12:59:00Z"));
+        publish(NewsSource.TECHCRUNCH, "Google tests a new look for Gemini", "b");
+        var evening = run(10);
+        assertThat(evening).hasSize(1);
+        assertThat(evening.getFirst().text()).contains("Tin nóng tối 04/11", "new look").doesNotContain("Nvidia", "Venezuela", "GPT-6");
+    }
+
+    @Test
+    void firstDigestReplacesTheOneThatIsDueAtThatMoment() {
+        // 12:05, bản gom trưa đang tới lượt
+        newcomer(Instant.parse("2026-11-04T05:05:00Z"));
+        say("bật tin hot");
+        assertThat(run(20)).hasSize(1);
+        assertThat(tg.last(chat).text()).startsWith("📰 Tin nóng 24 giờ qua");
+    }
+
+    @Test
+    void firstDigestIsTriedAgainWhenItCouldNotBeSent() {
+        newcomer(Instant.parse("2026-11-04T08:00:00Z"));
+        say("bật tự động");
+        tg.failFor(chat, ChannelException.Kind.TEMPORARY);
+        assertThat(run(5)).isEmpty();
+        tg.clearFailures();
+        assertThat(run(12)).hasSize(1);
+        assertThat(tg.last(chat).text()).startsWith("📰 Tin nóng 24 giờ qua");
+    }
+
+    @Test
+    void storyFromBeforeTurningOnStillBreaksWhenMorePapersCarryIt() {
+        newcomer(Instant.parse("2026-11-04T08:00:00Z"));
+        clock.set(Instant.parse("2026-11-04T07:50:00Z"));
+        publish(NewsSource.VNEXPRESS_WORLD, "Quân đội Peru đảo chính, chiếm quốc hội", "p");
+        clock.set(Instant.parse("2026-11-04T08:00:00Z"));
+        say("bật tin hot");
+        assertThat(run(5)).hasSize(1);
+        publish(NewsSource.DAN_TRI, "Quân đội Peru đảo chính, phong tỏa quốc hội", "p");
+        publish(NewsSource.VOV, "Đảo chính ở Peru, quân đội chiếm quốc hội", "p");
+        var sent = run(6);
+        assertThat(sent).as("mới là một dòng trong bản đầu tiên, giờ ba báo đưa thì phải báo").hasSize(1);
+        assertThat(sent.getFirst().text()).contains("Tin chính trị", "Peru", "3 báo đưa");
+        assertThat(run(10)).isEmpty();
+    }
+
+    @Test
+    void nightNewsThatGrowsDuringTheDayIsStillAnnounced() {
+        // Tin ra lúc 3 giờ sáng ở Mỹ, sáng ra chỉ là một dòng trong bản gom
+        clock.set(Instant.parse("2026-11-04T20:00:00Z"));
+        publish(NewsSource.THE_DECODER, "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers", "a");
+        run(5);
+        clock.set(Instant.parse("2026-11-05T00:00:10Z"));
+        var morning = run(3);
+        assertThat(morning).hasSize(1);
+        assertThat(morning.getFirst().text()).startsWith("☀️ Tin nóng sáng 05/11").contains("trained Grok on Claude");
+        // Tới trưa báo Việt mới viết lại, mỗi nơi một kiểu
+        clock.set(Instant.parse("2026-11-05T02:00:00Z"));
+        publish(NewsSource.DAN_TRI_TECH, "SpaceX bị cáo buộc bí mật dùng AI Claude để huấn luyện Grok", "b");
+        var sent = run(10);
+        assertThat(sent).hasSize(1);
+        assertThat(sent.getFirst().text()).contains("Tin AI · Dân trí", "SpaceX bị cáo buộc", "2 báo đưa: The Decoder, Dân trí");
+        publish(NewsSource.GENK, "SpaceX bị tố lén dùng Claude dạy Grok suốt hơn một năm, Elon Musk đáp trả", "c");
+        assertThat(run(15)).as("đã báo ngay rồi thì thôi").isEmpty();
+    }
+
+    @Test
     void ownKeywordsAreSentRightAway() {
         assertThat(say("theo dõi thêm Perplexity")).contains("Perplexity");
         publish(NewsSource.TECHCRUNCH, "Perplexity redesigns its browser", "a");
@@ -258,8 +371,8 @@ class NewsWatchFlowTest extends FlowTestBase {
 
     @Test
     void lessOfThisKindStopsAfterThreeTaps() {
-        // 21:35, sau bản gom cuối ngày
-        clock.set(Instant.parse("2026-11-04T14:35:00Z"));
+        // 13:35, sau bản gom trưa
+        clock.set(Instant.parse("2026-11-04T06:35:00Z"));
         run(5);
         String[] names = {"Introducing Sora 7 video studio", "Introducing Atlas browser memory", "Introducing Codex cloud workers"};
         for (String name : names) {
@@ -320,6 +433,7 @@ class NewsWatchFlowTest extends FlowTestBase {
     private void followPolitics() {
         assertThat(say("bật tin hot")).contains("chính trị và AI", "tắt tin hot");
         collector.collect();
+        delivery.deliver();
     }
 
     @Test
@@ -435,6 +549,9 @@ class NewsWatchFlowTest extends FlowTestBase {
     void topicsAreTurnedOnAndOffSeparately() {
         assertThat(say("tin chính trị")).as("chưa bật thì tin hằng ngày trả lời").doesNotContain("24 giờ qua");
         assertThat(say("tự động báo tin hot chính trị cho mình")).contains("Đã bật tin nóng: chính trị.");
+        assertThat(say("tin chính trị hôm nay")).contains("Mình đang đọc các báo");
+        run(1);
+        assertThat(say("tin chính trị hôm nay")).contains("chưa thấy tin chính trị nào");
         assertThat(say("tin hot trạng thái")).contains("🌏 Tin chính trị đang bật", "🤖 Tin AI đang bật");
         assertThat(say("tắt tin AI")).contains("Đã tắt tin nóng: AI.");
         assertThat(say("tin AI trạng thái")).contains("đang tắt");
@@ -453,8 +570,31 @@ class NewsWatchFlowTest extends FlowTestBase {
     }
 
     @Test
+    void askingWhyNothingCameOffersToTurnItOn() {
+        say("tắt tin hot");
+        for (String said : List.of("sao không thấy tin AI", "sao hôm nay không có tin AI nào", "sao cả ngày hôm nay tôi không thấy thông báo gì về AI", "sao chưa gửi tin AI cho mình"))
+            assertThat(say(said)).as(said).contains("Bạn chưa bật tin AI");
+        tap(tg.last(chat), "Bật ngay");
+        assertThat(tg.last(chat).text()).contains("Đã bật tin nóng: AI.");
+        assertThat(say("sao không thấy tin AI")).contains("Mình vẫn đang theo dõi tin AI", "tin AI tất cả");
+        assertThat(say("sao không thấy tin hot")).contains("Bạn chưa bật tin chính trị");
+    }
+
+    @Test
+    void understandsWantingNewsEveryDay() {
+        for (String said : List.of("gửi tin AI mỗi ngày cho tôi", "mỗi ngày gửi tin AI cho tôi", "sáng nào cũng gửi tin AI cho mình", "tôi muốn nhận tin AI", "cập nhật tin tức AI hằng ngày",
+                "bật thông báo AI", "mình muốn được nhận thông báo tin AI")) {
+            say("tắt tin AI");
+            assertThat(say(said)).as(said).contains("Đã bật tin nóng: AI.");
+        }
+        for (String said : List.of("gửi tin AI cho tôi", "cập nhật tin AI cho mình", "có gì mới về AI không", "gửi cho tôi tin AI"))
+            assertThat(say(said)).as(said).contains("Tin nóng 24 giờ qua");
+        for (String said : List.of("sao không thấy ai", "thông báo cho mẹ là tôi về muộn", "sao không báo cho tôi")) assertThat(say(said)).as(said).doesNotContain("tin AI", "tin nóng");
+    }
+
+    @Test
     void understandsHowPeopleAskAndLeavesOtherTalkAlone() {
-        assertThat(say("tin AI hôm nay")).contains("chưa thấy tin AI nào");
+        assertThat(say("tin AI hôm nay")).contains("Tin nóng 24 giờ qua", "GPT-5");
         assertThat(say("có tin AI mới thì báo ngay cho mình")).contains("Đã bật");
         assertThat(say("tin AI tất cả")).contains("có tin là báo");
         assertThat(say("tin AI chỉ tin lớn")).contains("chỉ tin lớn");

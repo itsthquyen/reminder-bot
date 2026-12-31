@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** Viết tin thành tin nhắn. Tiêu đề là chữ bấm được, kênh nào không có thì địa chỉ nằm ngay dưới. */
 public final class NewsView {
@@ -73,6 +74,12 @@ public final class NewsView {
         if (!more) return message;
         return new OutgoingMessage(message.text(), List.of(List.of(new Button(NewsWatchMessages.MORE_BUTTON, BUTTON + NewsWatchConstants.MORE))))
                 .withLinks(message.links());
+    }
+
+    /** Câu trả lời cho người chưa bật, kèm nút để bật luôn các chủ đề này. */
+    public static OutgoingMessage offer(String text, Set<NewsTopic> topics) {
+        String data = BUTTON + NewsWatchConstants.TURN_ON + (topics.size() > 1 ? "" : topics.iterator().next());
+        return new OutgoingMessage(text, List.of(List.of(new Button(NewsWatchMessages.ON_BUTTON, data))));
     }
 
     private static OutgoingMessage linked(String text, List<Story> stories) {

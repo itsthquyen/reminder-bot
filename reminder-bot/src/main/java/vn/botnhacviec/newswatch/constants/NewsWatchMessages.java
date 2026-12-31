@@ -37,20 +37,28 @@ public final class NewsWatchMessages {
 
     // Bật tắt
     public static final String ON = """
-            📡 Đã bật tin nóng: %1$s.
+            📡 Đã bật tin nóng: %1$s.%4$s
             • Tin lớn: báo ngay, thường trong vài phút sau khi đủ báo cùng đưa hoặc trang gốc đăng
             • Tin còn lại: gom lúc 7:00, 12:00 và 20:00
-            • Giờ yên lặng: giữ lại tới khi hết giờ
+            • Ban đêm: giữ lại tới 7:00, hoặc theo giờ yên lặng bạn đã đặt
 
             Chỉnh thêm: “%2$s tất cả”, “theo dõi thêm %3$s”, “%2$s ban đêm vẫn báo”. Tắt: “tắt %2$s”.""";
+    public static final String FIRST_SOON = " Vài phút nữa mình gửi tin 24 giờ qua.";
+    public static final String READING = "Mình đang đọc các báo, vài phút nữa gửi bạn tin 24 giờ qua.";
     public static final String EXAMPLE_POLITICS = "Biển Đông";
     public static final String EXAMPLE_AI = "Claude";
     public static final String OFF = "Đã tắt tin nóng: %s. Từ khóa của bạn vẫn được nhớ.";
     public static final String NOT_ON = "Bạn chưa bật %1$s. Nhắn “bật %1$s” để bắt đầu.";
+    public static final String ON_BUTTON = "📡 Bật ngay";
+    /** Câu mà nút Bật ngay gõ hộ. */
+    public static final String ON_SAID = "bật %s";
+    public static final String WATCHING = """
+            Mình vẫn đang theo dõi tin %1$s. Chỉ tin lớn mới báo ngay, tin còn lại nằm trong bản gom 7:00, 12:00 và 20:00.
+            Xem ngay thì nhắn “%2$s”. Muốn có tin nào báo tin đó thì nhắn “%2$s tất cả”.""";
     public static final String BIG_ONLY = "Được, tin %s: chỉ tin lớn mới báo ngay. Tin còn lại vào bản gom.";
     public static final String EVERYTHING = "Được, tin %1$s: có tin là báo, trừ hội nghị, bài hướng dẫn và bài phân tích. Nhiều quá thì nhắn “%2$s chỉ tin lớn”.";
-    public static final String NIGHT_ON = "Được, tin %s lớn sẽ báo cả trong giờ yên lặng.";
-    public static final String NIGHT_OFF = "Được, trong giờ yên lặng mình giữ tin %s lại, hết giờ mới gửi.";
+    public static final String NIGHT_ON = "Được, tin %s lớn sẽ báo cả ban đêm.";
+    public static final String NIGHT_OFF = "Được, ban đêm mình giữ tin %s lại, sáng mới gửi.";
     public static final String INCIDENTS_ON = "Được, mình báo cả khi dịch vụ của OpenAI, Anthropic gặp sự cố.";
     public static final String INCIDENTS_OFF = "Đã thôi báo sự cố dịch vụ.";
     public static final String FOLLOWED = "🔎 Có tin nhắc tới “%s” là mình báo ngay. Đang theo dõi: %s.";
@@ -63,7 +71,7 @@ public final class NewsWatchMessages {
     public static final String SAVED = "🔖 Đã lưu vào ghi chú #%s.";
     public static final String GONE = "Tin này cũ quá, mình không còn giữ.";
     public static final String NOTHING = "24 giờ qua mình chưa thấy tin %s nào đáng kể.";
-    public static final String STATUS = "%s Tin %s đang %s\n• Báo ngay: %s\n• Giờ yên lặng: %s%s\n• Từ khóa: %s\n• Thôi báo ngay: %s\n• Nguồn: %d, đọc được %d%s";
+    public static final String STATUS = "%s Tin %s đang %s\n• Báo ngay: %s\n• Ban đêm: %s%s\n• Từ khóa: %s\n• Thôi báo ngay: %s\n• Nguồn: %d, đọc được %d%s";
     public static final String STATUS_INCIDENTS = "\n• Sự cố dịch vụ: %s";
     public static final String IS_ON = "bật";
     public static final String IS_OFF = "tắt";

@@ -43,7 +43,7 @@ public class NewsNoticeImpl implements AutoNotice {
         return readers.find(userId).stream().anyMatch(Reader::enabled);
     }
 
-    /** Chỉ nhận tin có từ lúc bật, không gửi dồn tin cũ. */
+    /** Tin có trước lúc bật chỉ nằm trong bản đầu tiên, không báo dồn từng tin. */
     @Override
     public void turn(long userId, boolean on) {
         long now = time.now().getEpochSecond();

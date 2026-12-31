@@ -11,6 +11,7 @@ import vn.botnhacviec.newswatch.dto.Reader;
 import vn.botnhacviec.newswatch.repository.NewsReaderRepository;
 import vn.botnhacviec.common.service.CryptoService;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -24,13 +25,17 @@ public class NewsReaderRepositoryImpl implements NewsReaderRepository {
     private static final String SELECT = "select user_id,topic,enabled,everything,at_night,incidents,words_enc,since,digest_slot from news_reader";
     private static final String FIND = SELECT + " where user_id=?";
     private static final String FIND_ENABLED = SELECT + " where enabled=true order by user_id,topic";
-    private static final String UPDATE =
-            "update news_reader set enabled=?,everything=?,at_night=?,incidents=?,words_enc=?,since=? where user_id=? and topic=?";
+    /** Hàng đang tắt thì quên bản gom đã gửi, để bật lại là có ngay bản đầu tiên. */
+    private static final String UPDATE = "update news_reader set enabled=?,everything=?,at_night=?,incidents=?,words_enc=?,since=?,"
+            + "digest_slot=case when enabled then digest_slot end where user_id=? and topic=?";
     private static final String INSERT = "insert into news_reader(enabled,everything,at_night,incidents,words_enc,since,user_id,topic) values(?,?,?,?,?,?,?,?)";
     private static final String CLAIM_DIGEST = "update news_reader set digest_slot=? where user_id=? and (digest_slot is null or digest_slot<>?)";
-    private static final String RELEASE_DIGEST = "update news_reader set digest_slot=null where user_id=?";
+    private static final String RELEASE_DIGEST = "update news_reader set digest_slot=? where user_id=?";
     private static final String COUNT_STORY = "select count(*) from news_sent where user_id=? and story_id=?";
     private static final String CLAIM = "insert into news_sent(user_id,story_id,way,sent_at) values(?,?,?,?)";
+    private static final String RAISE = "update news_sent set way='" + NewsWatchConstants.NOW + "',sent_at=? where user_id=? and story_id=? and way='"
+            + NewsWatchConstants.DIGEST + "'";
+    private static final String FIND_DIGESTED = "select story_id,sent_at from news_sent where user_id=? and way='" + NewsWatchConstants.DIGEST + "'";
     private static final String RELEASE = "delete from news_sent where user_id=? and story_id=?";
     private static final String FIND_SENT = "select story_id from news_sent where user_id=?";
     private static final String FIND_SENT_SINCE = "select story_id from news_sent where user_id=? and way=? and sent_at>=?";
@@ -80,8 +85,8 @@ public class NewsReaderRepositoryImpl implements NewsReaderRepository {
     }
 
     @Override
-    public void releaseDigest(long userId) {
-        db.update(RELEASE_DIGEST, userId);
+    public void releaseDigest(long userId, String before) {
+        db.update(RELEASE_DIGEST, before, userId);
     }
 
     @Override
@@ -92,6 +97,20 @@ public class NewsReaderRepositoryImpl implements NewsReaderRepository {
         } catch (DuplicateKeyException e) {
             return false;
         }
+    }
+
+    @Override
+    public boolean raise(long userId, long storyId, long now) {
+        return db.update(RAISE, now, userId, storyId) == 1;
+    }
+
+    @Override
+    public Map<Long, Long> findDigested(long userId) {
+        Map<Long, Long> out = new HashMap<>();
+        db.query(FIND_DIGESTED, rs -> {
+            out.put(rs.getLong(1), rs.getLong(2));
+        }, userId);
+        return out;
     }
 
     @Override

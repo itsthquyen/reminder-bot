@@ -22,15 +22,21 @@ public interface NewsReaderRepository {
     /** Giành quyền gửi bản gom này. False nếu đã gửi. */
     boolean claimDigest(long userId, String slot);
 
-    /** Gửi bản gom hỏng, để lần sau gửi lại. */
-    void releaseDigest(long userId);
+    /** Gửi bản gom hỏng thì trả về như trước đó, để lần sau gửi lại. */
+    void releaseDigest(long userId, String before);
 
     /** Giành quyền gửi chuyện này. False nếu đã gửi. */
     boolean claim(long userId, long storyId, String way, long now);
 
+    /** Giành quyền báo ngay một chuyện mới chỉ nằm trong bản gom. False nếu đã báo rồi. */
+    boolean raise(long userId, long storyId, long now);
+
     void release(long userId, long storyId);
 
     Set<Long> findSent(long userId);
+
+    /** Các chuyện mới chỉ nằm trong bản gom và lúc gửi bản đó. */
+    Map<Long, Long> findDigested(long userId);
 
     /** Các chuyện đã gửi theo cách này từ mốc này. */
     Set<Long> findSent(long userId, String way, long since);

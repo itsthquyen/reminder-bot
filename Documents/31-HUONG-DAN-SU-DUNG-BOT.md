@@ -299,7 +299,7 @@ Danh sách `/ghichu` và `/list` hiển thị 5 mục mỗi lượt. Bấm **Xem
 | “thay lõi lọc nước, 3 tháng sau khi làm xong nhắc lại” | Bấm ✔️ Xong ngày nào thì 3 tháng sau ngày đó nhắc |
 | “luân phiên rửa bát: mẹ, Nam mỗi ngày 20h” | Nhắc kèm tên người tới lượt, bấm Xong thì sang người kế |
 | Bấm **👤 Việc của tôi** dưới tiến độ nhóm | Chỉ bạn thấy câu trả lời |
-| “bật tin hot” | Tin lớn về chính trị và AI báo ngay, tin còn lại gom lúc 7:00, 12:00 và 20:00. Muốn một chủ đề thì “bật tin chính trị” hoặc “bật tin AI”. Đủ các câu ở [tài liệu 36](36-TIN-NONG-CHINH-TRI-VA-AI.md) |
+| “bật tin hot” | Vài phút sau gửi ngay tin 24 giờ qua. Từ đó tin lớn về chính trị và AI báo ngay, tin còn lại gom lúc 7:00, 12:00 và 20:00. Muốn một chủ đề thì “bật tin chính trị” hoặc “bật tin AI”. Đủ các câu ở [tài liệu 36](36-TIN-NONG-CHINH-TRI-VA-AI.md) |
 | “bật tự động” | Mở hết: tin nóng, tổng kết tuần, tổng kết tháng, nhắc khi cả ngày chưa ghi. “tự động” để xem và bật tắt từng thứ, “tắt tự động” để tắt hết |
 | “nối điện thoại”, rồi “bật tự ghi” | Điện thoại tự chuyển tin ngân hàng tới bot, bot tự ghi vào sổ, 21:00 gửi một bảng để xem lại. Cách cài ở [tài liệu 38](38-HUONG-DAN-TU-DONG.md) |
 | “tiền nhà 3tr ngày 5 hằng tháng tự ghi” | Tới ngày tự ghi vào sổ, tối hôm trước báo một câu. Xem lại bằng “khoản cố định” |

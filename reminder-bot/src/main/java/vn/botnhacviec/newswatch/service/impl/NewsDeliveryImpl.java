@@ -36,6 +36,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -81,6 +82,21 @@ public class NewsDeliveryImpl implements NewsDelivery {
     private record Pick(Story story, String way) {
     }
 
+    /**
+     * Những gì cần biết về một người trước khi gửi.
+     *
+     * @param had      mọi chuyện đã gửi
+     * @param digested trong đó, những chuyện mới chỉ nằm trong bản gom và lúc gửi bản đó
+     */
+    private record Inbox(AppUser user, List<Story> recent, Set<Long> had, Map<Long, Long> digested) {
+
+        /** Tin đêm thường chỉ là một dòng trong bản gom sáng, tới trưa mới có thêm nhiều báo đưa. Lúc đó vẫn phải báo. */
+        boolean open(Story story) {
+            Long at = digested.get(story.id());
+            return !had.contains(story.id()) || at != null && story.bigAt() != null && story.bigAt() > at;
+        }
+    }
+
     @Override
     public int deliver() {
         var enabled = readers.findEnabled().stream().collect(Collectors.groupingBy(Reader::userId, LinkedHashMap::new, Collectors.toList()));
@@ -93,31 +109,45 @@ public class NewsDeliveryImpl implements NewsDelivery {
             if (paused.getOrDefault(userId, Instant.EPOCH).isAfter(now)) continue;
             var user = users.findById(userId);
             if (user.isEmpty()) continue;
-            Set<Long> had = readers.findSent(userId);
-            for (Reader reader : one.getValue()) sent += alert(reader, user.get(), recent, had, now);
+            var inbox = new Inbox(user.get(), recent, readers.findSent(userId), readers.findDigested(userId));
+            for (Reader reader : one.getValue()) sent += alert(reader, inbox, now);
             sent += digest(one.getValue(), user.get(), recent, now);
         }
         return sent;
     }
 
     private static List<Story> unsent(Reader reader, List<Story> stories, Set<Long> had) {
-        return stories.stream().filter(s -> s.topic() == reader.topic() && s.firstAt() >= reader.since() && !had.contains(s.id())).toList();
+        return stories.stream().filter(s -> s.topic() == reader.topic() && !had.contains(s.id())).toList();
+    }
+
+    /** Chuyện có từ lúc bật, hoặc có trước đó nhưng giờ mới thành tin lớn. Tin cũ hơn chỉ nằm trong bản gom, không báo dồn. */
+    private static boolean sinceTurnedOn(Reader reader, Story story) {
+        return story.firstAt() >= reader.since() || story.bigAt() != null && story.bigAt() >= reader.since();
+    }
+
+    /** Chưa đặt giờ yên lặng thì ban đêm vẫn giữ tin lại, kẻo tin lớn lúc 2 giờ sáng đánh thức người đọc. */
+    private static boolean resting(AppUser user, LocalTime at) {
+        if (user.getQuietFrom() != null && user.getQuietTo() != null) return user.isQuiet(at);
+        return !at.isBefore(NewsWatchConstants.NIGHT_FROM) || at.isBefore(NewsWatchConstants.NIGHT_UNTIL);
     }
 
     // ------------------------------------------------------------------ báo ngay
 
-    private int alert(Reader reader, AppUser user, List<Story> recent, Set<Long> had, Instant now) {
+    private int alert(Reader reader, Inbox inbox, Instant now) {
+        AppUser user = inbox.user();
         LocalDateTime local = LocalDateTime.ofInstant(now, user.zone());
-        if (user.isQuiet(local.toLocalTime()) && !reader.atNight()) return 0;
+        if (resting(user, local.toLocalTime()) && !reader.atNight()) return 0;
         long fresh = now.minus(NewsWatchConstants.STILL_FRESH).getEpochSecond();
         var muted = readers.findMuted(reader.userId(), reader.topic(), NewsWatchConstants.LESS_TO_MUTE);
         int room = room(reader, NewsWatchConstants.NOW, local, now), wordRoom = room(reader, NewsWatchConstants.WORD, local, now);
-        List<Story> alerted = new ArrayList<>(alerted(reader.userId(), recent, now));
+        List<Story> alerted = new ArrayList<>(alerted(reader.userId(), inbox.recent(), now));
         var words = new NewsWords(reader.words());
         List<Pick> picks = new ArrayList<>();
-        for (Story story : unsent(reader, recent, had).stream().filter(s -> newest(s) >= fresh).sorted(NewsPicker.IMPORTANT).toList()) {
+        var candidates = inbox.recent().stream().filter(s -> s.topic() == reader.topic() && inbox.open(s) && sinceTurnedOn(reader, s))
+                .filter(s -> newest(s) >= fresh);
+        for (Story story : candidates.sorted(NewsPicker.IMPORTANT).toList()) {
             if (story.tag() == NewsTag.INCIDENT && !reader.incidents()) continue;
-            if (wordRoom > 0 && words.follow(story)) {
+            if (wordRoom > 0 && !inbox.had().contains(story.id()) && words.follow(story)) {
                 picks.add(new Pick(story, NewsWatchConstants.WORD));
                 wordRoom--;
             } else if (room > 0 && !muted.contains(story.tag()) && worth(reader, story, alerted, now)) {
@@ -160,8 +190,8 @@ public class NewsDeliveryImpl implements NewsDelivery {
     /** Giành quyền trước khi gửi, để khởi động lại giữa chừng không gửi hai lần. Gửi hỏng thì trả lại để lần sau gửi. */
     private int send(Reader reader, List<Pick> picks, ZoneId zone, Instant now) {
         long userId = reader.userId();
-        var claimed = tx.execute(s -> picks.stream().filter(p -> readers.claim(userId, p.story().id(), p.way(), now.getEpochSecond()))
-                .map(Pick::story).toList());
+        long at = now.getEpochSecond();
+        var claimed = tx.execute(s -> picks.stream().filter(p -> claim(userId, p, at)).map(Pick::story).toList());
         if (claimed == null || claimed.isEmpty()) return 0;
         Story first = claimed.getFirst();
         boolean ok = notifications.send(userId, claimed.size() == 1 ? one(first, LeadArticle.of(first), zone) : NewsView.many(reader.topic(), claimed));
@@ -170,6 +200,10 @@ public class NewsDeliveryImpl implements NewsDelivery {
         if (ok) return 1;
         giveBack(userId, claimed, now);
         return 0;
+    }
+
+    private boolean claim(long userId, Pick pick, long at) {
+        return readers.claim(userId, pick.story().id(), pick.way(), at) || readers.raise(userId, pick.story().id(), at);
     }
 
     private void giveBack(long userId, List<Story> claimed, Instant now) {
@@ -196,23 +230,27 @@ public class NewsDeliveryImpl implements NewsDelivery {
 
     // ------------------------------------------------------------------ bản gom
 
-    /** Một tin nhắn cho mọi chủ đề đang bật, gửi sau giờ yên lặng nếu còn trong khung giờ của bản gom. */
+    /**
+     * Một tin nhắn cho mọi chủ đề đang bật, gửi sau giờ yên lặng nếu còn trong khung giờ của bản gom.
+     * Chủ đề vừa bật thì gửi ngay tin 24 giờ qua, để thấy là đang chạy chứ không phải ngồi đợi tới bản gom sau.
+     */
     private int digest(List<Reader> mine, AppUser user, List<Story> recent, Instant now) {
         LocalDateTime local = LocalDateTime.ofInstant(now, user.zone());
-        if (user.isQuiet(local.toLocalTime())) return 0;
-        for (DigestTime digest : DigestTime.values()) {
-            LocalDateTime due = local.toLocalDate().atTime(digest.hour(), 0);
-            if (local.isBefore(due) || local.isAfter(due.plusMinutes(NewsWatchConstants.DIGEST_WINDOW_MINUTES))) continue;
-            String slot = local.toLocalDate() + "/" + digest.hour();
-            var waiting = mine.stream().filter(r -> !slot.equals(r.digestSlot())).toList();
-            return waiting.isEmpty() ? 0 : gather(waiting, slot, digest.title().formatted(VnFormat.dayMonth(local.toLocalDate())), recent, now);
-        }
-        return 0;
+        boolean first = mine.stream().anyMatch(Reader::justOn);
+        if (!first && resting(user, local.toLocalTime())) return 0;
+        var due = DigestTime.due(local);
+        String slot = local.toLocalDate() + "/" + due.map(DigestTime::hour).orElse(NewsWatchConstants.JUST_ON);
+        var waiting = mine.stream().filter(r -> r.justOn() || due.isPresent() && !slot.equals(r.digestSlot())).toList();
+        if (waiting.isEmpty()) return 0;
+        String title = first ? NewsWatchMessages.TODAY : due.orElseThrow().title().formatted(VnFormat.dayMonth(local.toLocalDate()));
+        long from = now.minus(first ? NewsWatchConstants.TODAY : NewsWatchConstants.DIGEST_LOOK_BACK).getEpochSecond();
+        return gather(waiting, slot, title, recent.stream().filter(s -> newest(s) >= from).toList(), now);
     }
 
     private int gather(List<Reader> waiting, String slot, String title, List<Story> recent, Instant now) {
-        long userId = waiting.getFirst().userId(), from = now.minus(NewsWatchConstants.DIGEST_LOOK_BACK).getEpochSecond();
-        var choice = choose(userId, waiting, recent.stream().filter(s -> newest(s) >= from).toList());
+        long userId = waiting.getFirst().userId();
+        String before = waiting.stream().anyMatch(Reader::justOn) ? null : waiting.getFirst().digestSlot();
+        var choice = choose(userId, waiting, recent);
         boolean mine = Boolean.TRUE.equals(tx.execute(s -> {
             if (!readers.claimDigest(userId, slot)) return false;
             claim(userId, choice.stories(), now);
@@ -224,7 +262,7 @@ public class NewsDeliveryImpl implements NewsDelivery {
             return 1;
         }
         giveBack(userId, choice.stories(), now);
-        readers.releaseDigest(userId);
+        readers.releaseDigest(userId, before);
         return 0;
     }
 
