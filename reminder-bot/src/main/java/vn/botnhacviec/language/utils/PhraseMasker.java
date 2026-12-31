@@ -1,9 +1,7 @@
-package vn.botnhacviec.conversation.utils;
+package vn.botnhacviec.language.utils;
 
-import vn.botnhacviec.conversation.constants.PhraseMaskerMessages;
-import vn.botnhacviec.conversation.constants.PhraseMaskerPatterns;
-import vn.botnhacviec.language.utils.Rewrite;
-import vn.botnhacviec.language.utils.TextNormalizer;
+import vn.botnhacviec.language.constants.PhraseMaskerMessages;
+import vn.botnhacviec.language.constants.PhraseMaskerPatterns;
 
 public final class PhraseMasker {
 
@@ -15,7 +13,8 @@ public final class PhraseMasker {
                 Rewrite.every(PhraseMaskerPatterns.ACCOUNT_TAG, PhraseMaskerMessages.HIDDEN_NAME),
                 Rewrite.every(PhraseMaskerPatterns.LONG_NUMBER, PhraseMaskerMessages.HIDDEN_NUMBER));
         // Từ viết hoa không đứng đầu câu gần như luôn là tên riêng
-        s = PhraseMaskerPatterns.NAME_INSIDE.matcher(s).replaceAll(PhraseMaskerMessages.HIDDEN_NAME);
+        s = PhraseMaskerPatterns.NAME_INSIDE.matcher(s).replaceAll(m -> PhraseMaskerPatterns.NOT_A_PERSON.matcher(m.group()).matches() ? m.group()
+                : PhraseMaskerMessages.HIDDEN_NAME);
         // Đầu câu: "Nam nợ tôi", "Chị Hoa trả" là tên, còn "Mai họp" là ngày mai
         return PhraseMaskerPatterns.NO_TRA_MUON_VAY.matcher(s).replaceFirst(PhraseMaskerMessages.HIDDEN_NAME);
     }

@@ -2,6 +2,8 @@ package vn.botnhacviec.feature.constants;
 
 /** Các tính năng trong kế hoạch 17. Thứ tự khai báo là thứ tự được đọc câu trước. */
 public enum FeatureKind {
+    /** Đứng đầu: sau “góp ý:” là lời của người dùng, có nhắc tới giá vàng hay nợ nần cũng không phải nhờ việc đó. */
+    FEEDBACK("feedback"),
     TEAM_TASK("team-task"),
     TEAM_POLL("team-poll"),
     TEAM_FUND("team-fund"),

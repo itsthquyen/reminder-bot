@@ -20,7 +20,7 @@ public final class ClauseSplitterPatterns {
 
     // split
     public static final Pattern HOC_DAY_BOT_BAN = 
-            Pattern.compile("^(?:hoc|day bot|day ban) ?:.*|.*\\b(?:hoac|neu|gia su|gia ma)\\b.*|.*\\b(?:nghia la|la hieu)\\b.*");
+            Pattern.compile("^(?:hoc|day bot|day ban) ?:.*|^(?:gop y|phan hoi|feedback|de xuat|bao loi|bao bug)\\b.*|.*\\b(?:hoac|neu|gia su|gia ma)\\b.*|.*\\b(?:nghia la|la hieu)\\b.*");
 
     // pair
     public static final Pattern NHAC_MINH_TOI_TUI = Pattern.compile(F + "\\b(?:nhắc|nhac)(?: (?:mình|tôi|tui|minh|toi))?\\s");

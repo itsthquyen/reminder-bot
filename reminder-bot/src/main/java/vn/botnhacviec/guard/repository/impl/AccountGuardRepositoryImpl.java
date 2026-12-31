@@ -84,6 +84,8 @@ public class AccountGuardRepositoryImpl implements AccountGuardRepository {
     private static final String DELETE_SHARE_LINK_BY_CREATED_BY =
             "delete from share_link where created_by=?";
 
+    private static final String FIND_USER_IDS = "select user_id from channel_account where channel=? and external_user_id=?";
+
     private final JdbcTemplate db;
 
     public AccountGuardRepositoryImpl(JdbcTemplate db) {
@@ -98,6 +100,11 @@ public class AccountGuardRepositoryImpl implements AccountGuardRepository {
     @Override
     public Long countAppUserByIdAndSuspended(long id) {
         return db.queryForObject(COUNT_APP_USER_BY_ID_AND_SUSPENDED, Long.class, id);
+    }
+
+    @Override
+    public List<Long> findUserIds(String channel, String externalUserId) {
+        return db.queryForList(FIND_USER_IDS, Long.class, channel, externalUserId);
     }
 
     @Override

@@ -15,6 +15,8 @@ public interface AccountGuardRepository {
 
     List<Map<String,Object>> findChannelAccountByUserId(long id);
 
+    List<Long> findUserIds(String channel, String externalUserId);
+
     Long countWebPasswordByUserId(long id);
 
     Long countAppUserByIdAndPinHash(long id);

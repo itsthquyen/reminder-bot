@@ -10,7 +10,7 @@ import vn.botnhacviec.conversation.constants.SharedPhraseMessages;
 import vn.botnhacviec.conversation.dto.SharedPhrase;
 import vn.botnhacviec.conversation.repository.SharedPhraseRepository;
 import vn.botnhacviec.conversation.service.SharedPhraseService;
-import vn.botnhacviec.conversation.utils.PhraseMasker;
+import vn.botnhacviec.language.utils.PhraseMasker;
 import vn.botnhacviec.language.utils.ChatLanguage;
 
 import java.util.List;

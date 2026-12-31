@@ -56,6 +56,7 @@ public final class ReplyBuilderPatterns {
             /yenlang 23:00-06:00 – giờ không làm phiền (/yenlang tat để tắt)
             /cuatoi – việc nhóm được giao cho bạn · /xong 12 – xong việc #12
             /lienket – dùng chung với Zalo/Telegram
+            /tudong – những việc bot tự gửi · “góp ý: …” – nhắn người làm bot
             /help – xem lại hướng dẫn này
 
             👥 Làm nhóm: thêm mình vào nhóm Telegram rồi gõ /help trong nhóm.""";

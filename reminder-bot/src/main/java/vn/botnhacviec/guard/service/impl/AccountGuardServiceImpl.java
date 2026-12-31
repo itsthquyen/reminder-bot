@@ -118,6 +118,10 @@ public class AccountGuardServiceImpl implements AccountGuardService {
                 && admins.contains(accounts.getFirst().get("external_user_id"));
     }
     @Override
+    public List<Long> admins() {
+        return admins.stream().flatMap(external -> repository.findUserIds("TELEGRAM", external).stream()).filter(this::admin).distinct().toList();
+    }
+    @Override
     public void requireAdmin(long userId) {
         if (!admin(userId) || !protectedByPin(userId)) throw ApiException.forbidden(AccountGuardMessages.CAN_QUYEN_QUAN_TRI_VA);
     }

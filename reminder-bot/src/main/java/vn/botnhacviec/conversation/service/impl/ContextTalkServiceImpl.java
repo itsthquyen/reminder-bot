@@ -209,7 +209,7 @@ public class ContextTalkServiceImpl implements ContextTalkService {
 
     @Override
     public String correction(long account, String text) {
-        if (understoodAlready(account, text)) return text;
+        if (understoodAlready(account, text) || TO_THE_MAKER.matcher(ChatLanguage.fold(text)).matches()) return text;
         var direct = direct(account, text);
         if (direct.isPresent()) return direct.get();
         // Riêng khoản nợ thì câu ngắn cũng nhận ra trước: phần lõi luôn hỏi lại trước khi sửa sổ nợ

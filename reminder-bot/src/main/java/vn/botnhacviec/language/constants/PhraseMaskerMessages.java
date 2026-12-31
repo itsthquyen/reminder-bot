@@ -1,4 +1,4 @@
-package vn.botnhacviec.conversation.constants;
+package vn.botnhacviec.language.constants;
 
 /** Câu trả lời của PhraseMasker. Chỗ %s được điền bằng formatted(). */
 public final class PhraseMaskerMessages {

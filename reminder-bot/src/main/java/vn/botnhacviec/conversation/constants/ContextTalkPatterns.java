@@ -34,6 +34,8 @@ public final class ContextTalkPatterns {
     public static final Pattern AS_ALWAYS = Pattern.compile(SAME + "moi (?:hom|khi|ngay|bua|lan)" + END);
     public static final String REPEAT_YESTERDAY = "ghi như hôm qua";
     public static final String REPEAT_USUAL = "ghi như mọi khi";
+    /** “Góp ý: nút hoàn tác khó thấy”: nói với người làm bot, không phải nói tiếp chuyện cũ. */
+    public static final Pattern TO_THE_MAKER = Pattern.compile("^(?:gop y|phan hoi|feedback|de xuat|bao loi|bao bug)\\b.*");
     /** “Không trả gì, xóa giúp”. */
     public static final Pattern NOT_PAID = Pattern.compile(ContextTalkConstants.TALK_BEFORE + "(?:khong|chua|ko|hong)(?: co)? (?:tra|mua|xai|tieu)\\b[^,]*, ?(?:xoa|bo|huy)" + END);
     public static final String DROP_ENTRY = "xóa khoản vừa rồi";

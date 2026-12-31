@@ -22,6 +22,9 @@ public interface AccountGuardService {
 
     boolean admin(long id);
 
+    /** Các tài khoản quản lý bot, để gửi góp ý và cảnh báo. */
+    List<Long> admins();
+
     boolean hasPassword(long id);
 
     boolean protectedByPin(long id);

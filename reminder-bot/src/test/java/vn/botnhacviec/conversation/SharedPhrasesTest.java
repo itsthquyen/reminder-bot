@@ -2,7 +2,7 @@ package vn.botnhacviec.conversation;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import vn.botnhacviec.conversation.utils.PhraseMasker;
+import vn.botnhacviec.language.utils.PhraseMasker;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
