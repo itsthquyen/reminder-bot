@@ -1,6 +1,6 @@
 # 36 · Tin nóng chính trị và AI, tự động 24/24
 
-> Viết ngày 30/12/2026. Đã đưa lên máy chủ tối 30/12/2026, ai nhắn “bật tin hot” thì mới nhận. Phần này mở rộng từ [kế hoạch 35](35-KE-HOACH-THEO-DOI-TIN-AI.md), vốn chỉ có tin AI.
+> Viết ngày 30/12/2026. Đã đưa lên máy chủ tối 30/12/2026, bản sửa chạy từ 19:30 ngày 31/12/2026. Ai nhắn “bật tin hot” thì mới nhận. Phần này mở rộng từ [kế hoạch 35](35-KE-HOACH-THEO-DOI-TIN-AI.md), vốn chỉ có tin AI.
 
 ## Dùng thế nào
 
@@ -127,6 +127,8 @@ Chạy lại tin thật bằng mã đã sửa, tin AI báo ngay trong ba ngày:
 | 30/12 15:09 | Qwen ra mắt Qwen-Image-3.5 | có báo |
 | 31/12 07:16 | SpaceX bị cáo buộc dùng Claude để huấn luyện Grok | không báo |
 
+Bản sửa chạy trên máy chủ từ 19:30 ngày 31/12: đọc được cả 49 nguồn, bản tin đầu tiên tới Telegram 30 giây sau khi bật.
+
 Không có hai chuyện nào bị gộp nhầm. Tin chính trị tăng lên nhiều nhất 3 tin báo ngay một ngày.
 
 ## Giới hạn
@@ -135,7 +137,7 @@ Không có hai chuyện nào bị gộp nhầm. Tin chính trị tăng lên nhi�
 - **Vài tin AI hai ngày này vẫn thành nhiều dòng,** như vụ Giám đốc AI của Meta xin lỗi và vụ ứng dụng Claude quét máy người dùng, vì tiêu đề không có điểm chung nào ngoài tên hãng.
 - **Tin lớn chỉ có một báo đưa** thì chờ báo thứ hai mới báo ngay. Trang chính thức của hãng AI không phải chờ.
 - **Tiêu đề báo nước ngoài giữ nguyên tiếng Anh.** Muốn có tóm tắt tiếng Việt thì bật `NEWS_SUMMARY`, cần khóa API và tốn tiền.
-- **Chưa kiểm tra:** gửi thật trên Telegram, và chạy lâu ngày trên máy chủ. Nên xem lại mức điểm sau khoảng một tuần dùng thật.
+- **Chưa kiểm tra:** chạy lâu ngày trên máy chủ. Nên xem lại mức điểm sau khoảng một tuần dùng thật.
 
 ## Cho người sửa mã
 
