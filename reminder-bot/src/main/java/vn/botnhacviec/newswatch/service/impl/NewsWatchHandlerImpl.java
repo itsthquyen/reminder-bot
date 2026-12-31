@@ -19,6 +19,7 @@ import vn.botnhacviec.newswatch.dto.Story;
 import vn.botnhacviec.newswatch.repository.NewsReaderRepository;
 import vn.botnhacviec.newswatch.repository.NewsRepository;
 import vn.botnhacviec.newswatch.service.NewsDelivery;
+import vn.botnhacviec.newswatch.service.NewsDigestService;
 import vn.botnhacviec.newswatch.service.SourceWatchService;
 import vn.botnhacviec.newswatch.utils.LeadArticle;
 import vn.botnhacviec.newswatch.utils.NewsView;
@@ -45,15 +46,17 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
     private final NewsRepository news;
     private final NewsReaderRepository readers;
     private final NewsDelivery delivery;
+    private final NewsDigestService digests;
     private final SourceWatchService watch;
     private final NoteService notes;
     private final TimeProvider time;
 
-    public NewsWatchHandlerImpl(NewsRepository news, NewsReaderRepository readers, NewsDelivery delivery, SourceWatchService watch, NoteService notes,
-            TimeProvider time) {
+    public NewsWatchHandlerImpl(NewsRepository news, NewsReaderRepository readers, NewsDelivery delivery, NewsDigestService digests,
+            SourceWatchService watch, NoteService notes, TimeProvider time) {
         this.news = news;
         this.readers = readers;
         this.delivery = delivery;
+        this.digests = digests;
         this.watch = watch;
         this.notes = notes;
         this.time = time;
@@ -145,7 +148,7 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
         if (!subscribed && !topics.contains(NewsTopic.AI)) return Optional.empty();
         boolean reading = topics.stream().map(mine::get).anyMatch(r -> r.enabled() && r.justOn());
         var none = !subscribed ? notOn(topics) : OutgoingMessage.of(reading ? NewsWatchMessages.READING : NewsWatchMessages.NOTHING.formatted(names(topics)));
-        return Optional.of(FeatureResult.of(NewsWatchCodes.SHOW).say(delivery.today(userId(mine), topics).orElse(none)));
+        return Optional.of(FeatureResult.of(NewsWatchCodes.SHOW).say(digests.today(userId(mine), topics).orElse(none)));
     }
 
     private static OutgoingMessage notOn(Set<NewsTopic> topics) {
@@ -163,7 +166,7 @@ public class NewsWatchHandlerImpl implements FeatureHandler {
     private Optional<FeatureResult> more(String said, Map<NewsTopic, Reader> mine) {
         var topics = named(said).isEmpty() ? enabled(mine) : named(said);
         if (topics.stream().noneMatch(t -> mine.get(t).enabled())) return Optional.empty();
-        var next = delivery.more(userId(mine), topics).orElse(OutgoingMessage.of(NewsWatchMessages.NO_MORE));
+        var next = digests.more(userId(mine), topics).orElse(OutgoingMessage.of(NewsWatchMessages.NO_MORE));
         return Optional.of(FeatureResult.of(NewsWatchCodes.SHOW).say(next));
     }
 

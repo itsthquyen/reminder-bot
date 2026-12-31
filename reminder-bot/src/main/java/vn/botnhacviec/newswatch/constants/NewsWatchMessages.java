@@ -25,6 +25,8 @@ public final class NewsWatchMessages {
     public static final String LINE = "\n\n• %s\n%s";
     public static final String MORE_PAPERS = " và %d báo khác";
     public static final String TODAY = "📰 Tin nóng 24 giờ qua";
+    /** Đầu phần tin nóng khi đi chung với tin buổi sáng. */
+    public static final String MORNING_PART = "📰 Tin nóng từ tối qua";
     public static final String SECTION = "\n\n%s %s";
     public static final String PUSH_TITLE = "🚨 Tin %s";
     public static final String LESS_BUTTON = "👎 Bớt loại này";

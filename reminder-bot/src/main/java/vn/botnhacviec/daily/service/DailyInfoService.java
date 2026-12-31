@@ -12,6 +12,6 @@ public interface DailyInfoService {
     /** Trả lời nếu tin nhắn hỏi thời tiết, tin tức hoặc đổi nơi xem. Empty = không phải việc của phần này. */
     Optional<String> reply(long userId, ZoneId zone, String text);
 
-    /** Phần thêm vào bản tin sáng. Chuỗi rỗng nếu tắt hoặc nguồn lỗi. */
-    String morning(long userId, ZoneId zone);
+    /** Phần thêm vào bản tin sáng, news là có kèm tin nóng chung không. Chuỗi rỗng nếu tắt hoặc nguồn lỗi. */
+    String morning(long userId, ZoneId zone, boolean news);
 }

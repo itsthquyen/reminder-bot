@@ -99,6 +99,8 @@ public final class NewsWatchConstants {
     public static final int JUST_ON = 0;
     /** Số tin mỗi chủ đề trong một bản gom. */
     public static final int DIGEST_LINES = 8;
+    /** Trong tin buổi sáng còn có lịch, thời tiết và giá vàng, nên ít dòng hơn; phần còn lại nằm sau nút Xem thêm. */
+    public static final int MORNING_LINES = 5;
     /** Tin chính trị mới có một báo đưa, lại không phải việc vừa xảy ra, chỉ dùng để lấp chỗ trống. */
     public static final int MAX_SINGLE_LINES = 3;
     /** Đã báo một điểm nóng thì trong khoảng này các diễn biến tiếp để dành cho bản gom. */

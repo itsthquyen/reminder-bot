@@ -227,12 +227,12 @@ public class DailyInfoServiceImpl implements DailyInfoService {
     }
 
     @Override
-    public String morning(long userId, ZoneId zone) {
+    public String morning(long userId, ZoneId zone, boolean news) {
         if (!enabled) return "";
         var parts = new ArrayList<String>();
         String w = weatherSection(userId, zone);
         if (!w.isEmpty()) parts.add(w);
-        String n = hotNews();
+        String n = news ? hotNews() : "";
         if (!n.isEmpty()) parts.add(n);
         return String.join("\n\n", parts);
     }

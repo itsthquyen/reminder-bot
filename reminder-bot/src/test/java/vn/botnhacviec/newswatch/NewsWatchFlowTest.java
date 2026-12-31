@@ -13,6 +13,7 @@ import vn.botnhacviec.newswatch.repository.NewsRepository;
 import vn.botnhacviec.newswatch.service.NewsCollector;
 import vn.botnhacviec.newswatch.service.NewsDelivery;
 import vn.botnhacviec.newswatch.service.impl.NewsCollectorImpl;
+import vn.botnhacviec.briefing.service.BriefingService;
 import vn.botnhacviec.channel.Channel;
 import vn.botnhacviec.channel.ChannelException;
 import vn.botnhacviec.channel.IncomingMessage;
@@ -27,6 +28,8 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -52,6 +55,7 @@ class NewsWatchFlowTest extends FlowTestBase {
     @Autowired TransactionTemplate tx;
     @Autowired NewsRepository news;
     @Autowired NewsDelivery delivery;
+    @Autowired BriefingService briefing;
     @Autowired JdbcTemplate db;
     private final Map<NewsSource, List<String>> feeds = new ConcurrentHashMap<>();
     private final List<NewsSource> down = new ArrayList<>();
@@ -69,6 +73,8 @@ class NewsWatchFlowTest extends FlowTestBase {
         chat = UUID.randomUUID().toString();
         collector = freshBot();
         say("bật tin AI");
+        // Bản gom sáng đi chung với tin buổi sáng có bài kiểm thử riêng
+        morningMessageAt(null);
         collector.collect();
         // Bản đầu tiên ngay sau khi bật có bài kiểm thử riêng
         delivery.deliver();
@@ -123,6 +129,37 @@ class NewsWatchFlowTest extends FlowTestBase {
         return tg.last(chat).text();
     }
 
+    /** null là tắt tin buổi sáng. */
+    private void morningMessageAt(String time) {
+        say("/tomtat " + (time == null ? "tat" : time));
+        db.update("update app_user set last_digest_on=null where id=(select user_id from channel_account where external_user_id=?)", chat);
+    }
+
+    private static Instant vietnam(String local) {
+        return LocalDateTime.parse(local).atZone(ZoneId.of("Asia/Ho_Chi_Minh")).toInstant();
+    }
+
+    /** Như lúc chạy thật: mỗi phút cả phần tin nóng lẫn phần tin buổi sáng đều được gọi. */
+    private List<OutgoingMessage> bothJobs(String from, int minutes) {
+        clock.set(vietnam(from));
+        int before = tg.to(chat).size();
+        for (int i = 0; i < minutes; i++) {
+            collector.collect();
+            delivery.deliver();
+            briefing.run();
+            clock.advance(Duration.ofMinutes(1));
+        }
+        var all = tg.to(chat);
+        return List.copyOf(all.subList(before, all.size()));
+    }
+
+    private void newsOfTheNight() {
+        clock.set(vietnam("2026-11-04T21:30:00"));
+        publish(NewsSource.OPENAI, "OpenAI developer dashboard gets a darker theme", "dashboard");
+        publish(NewsSource.DEEPMIND, "Gemini app adds a study planner", "planner");
+        run(2);
+    }
+
     /** Cứ 30 giây một vòng quét, trong ngần ấy phút. Trả về các tin bot tự gửi. */
     private List<OutgoingMessage> run(int minutes) {
         int before = tg.to(chat).size();
@@ -138,6 +175,62 @@ class NewsWatchFlowTest extends FlowTestBase {
     private void tap(OutgoingMessage message, String label) {
         String data = message.buttons().stream().flatMap(List::stream).filter(b -> b.label().contains(label)).findFirst().orElseThrow().data();
         conversation.handle(IncomingMessage.callback(Channel.TELEGRAM, chat, chat, "Lan", UUID.randomUUID().toString(), data, "1", message.text()));
+    }
+
+    @Test
+    void sevenOClockIsOneMessageNotTwo() {
+        morningMessageAt("07:00");
+        newsOfTheNight();
+        say("nhắc tôi 9h sáng mai họp nhóm");
+        var sent = bothJobs("2026-11-05T06:55:00", 45);
+        assertThat(sent).as("một tin duy nhất, có cả việc hôm nay lẫn tin nóng").hasSize(1);
+        assertThat(sent.getFirst().text()).startsWith("☀️ Chào buổi sáng").containsSubsequence("Họp nhóm", "Tin nóng từ tối qua", "developer dashboard");
+        assertThat(sent.getFirst().links()).as("tiêu đề vẫn bấm được").extracting(OutgoingMessage.Link::url).contains("https://example.com/OPENAI/dashboard");
+        publish(NewsSource.OPENAI, "OpenAI adds another small dashboard", "nho");
+        assertThat(bothJobs("2026-11-05T11:55:00", 10)).as("bản trưa vẫn đi riêng, không nhắc lại tin sáng").singleElement()
+                .satisfies(m -> assertThat(m.text()).startsWith("📰 Tin nóng trưa").contains("another small dashboard").doesNotContain("developer dashboard"));
+    }
+
+    @Test
+    void theDigestWaitsForAMorningMessageThatComesALittleLater() {
+        morningMessageAt("07:45");
+        newsOfTheNight();
+        assertThat(bothJobs("2026-11-05T06:58:00", 45)).as("chưa tới giờ tin buổi sáng").isEmpty();
+        assertThat(bothJobs("2026-11-05T07:43:00", 40)).singleElement()
+                .satisfies(m -> assertThat(m.text()).contains("Chào buổi sáng", "Tin nóng từ tối qua", "developer dashboard"));
+    }
+
+    /** Chat đang khóa và hôm nay không có việc gì: chào thôi, đừng báo là có việc. */
+    @Test
+    void aLockedChatIsNotToldAboutWorkThatDoesNotExist() {
+        morningMessageAt("07:00");
+        newsOfTheNight();
+        db.update("update app_user set pin_hash='x' where id=(select user_id from channel_account where external_user_id=?)", chat);
+        db.update("update channel_account set unlocked_until=-1 where external_user_id=?", chat);
+        assertThat(bothJobs("2026-11-05T06:58:00", 10)).singleElement()
+                .satisfies(m -> assertThat(m.text()).startsWith("☀️ Chào buổi sáng!").contains("developer dashboard").doesNotContain("có việc hôm nay"));
+    }
+
+    @Test
+    void withoutAMorningMessageTheDigestGoesByItself() {
+        newsOfTheNight();
+        assertThat(bothJobs("2026-11-05T06:58:00", 40)).singleElement().satisfies(m -> assertThat(m.text()).startsWith("☀️ Tin nóng sáng 05/11"));
+        morningMessageAt("10:00");
+        clock.set(vietnam("2026-11-05T21:30:00"));
+        publish(NewsSource.OPENAI, "OpenAI adds another small dashboard", "nho");
+        assertThat(bothJobs("2026-11-06T06:58:00", 40)).as("tin buổi sáng lúc 10 giờ thì quá muộn để chờ").first()
+                .satisfies(m -> assertThat(m.text()).startsWith("☀️ Tin nóng sáng 06/11"));
+    }
+
+    @Test
+    void aMorningMessageThatCannotBeSentGivesTheDigestBack() {
+        morningMessageAt("07:00");
+        newsOfTheNight();
+        tg.failFor(chat, ChannelException.Kind.TEMPORARY);
+        assertThat(bothJobs("2026-11-05T07:00:00", 1)).isEmpty();
+        tg.clearFailures();
+        assertThat(bothJobs("2026-11-05T07:01:00", 3)).as("tin buổi sáng hỏng thì bản gom tự đi ở vòng sau").singleElement()
+                .satisfies(m -> assertThat(m.text()).startsWith("☀️ Tin nóng sáng 05/11").contains("developer dashboard"));
     }
 
     @Test

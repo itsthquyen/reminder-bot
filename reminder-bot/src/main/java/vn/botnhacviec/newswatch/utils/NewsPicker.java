@@ -36,6 +36,11 @@ public final class NewsPicker {
         return out;
     }
 
+    /** Lúc có bài mới nhất của chuyện này. */
+    public static long newest(Story story) {
+        return story.articles().stream().mapToLong(a -> Math.min(a.publishedAt(), a.seenAt())).max().orElse(0);
+    }
+
     private static boolean single(Story story) {
         return !story.breaking() && story.papers().size() == 1;
     }

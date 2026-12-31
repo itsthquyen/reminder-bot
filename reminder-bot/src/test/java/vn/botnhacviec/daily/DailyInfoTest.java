@@ -52,11 +52,11 @@ class DailyInfoTest {
         server.expect(requestTo(containsString("latitude=21.0285"))).andRespond(withSuccess(WEATHER, MediaType.APPLICATION_JSON));
         server.expect(requestTo("https://news.test/rss"))
                 .andRespond(withSuccess(NEWS.getBytes(StandardCharsets.UTF_8), MediaType.APPLICATION_XML));
-        String text = info.morning(1, ZONE);
+        String text = info.morning(1, ZONE, true);
         assertThat(text).contains("Hà Nội", "có mưa", "Bây giờ 16°C", "11°C đến 19°C", "Khả năng mưa 80%", "áo mưa",
                 "Tin một", "https://dantri.com.vn/a.htm").doesNotContain("javascript:");
         // Lần sau trong 20 phút lấy từ bộ nhớ đệm, không gọi lại
-        assertThat(info.morning(1, ZONE)).isEqualTo(text);
+        assertThat(info.morning(1, ZONE, true)).isEqualTo(text);
         server.verify();
     }
 
@@ -74,7 +74,7 @@ class DailyInfoTest {
     void sourceFailureLeavesTheBriefingAlone() {
         server.expect(requestTo(containsString("weather.test"))).andRespond(withServerError());
         server.expect(requestTo("https://news.test/rss")).andRespond(withServerError());
-        assertThat(info.morning(1, ZONE)).isEmpty();
+        assertThat(info.morning(1, ZONE, true)).isEmpty();
     }
 
     @Test

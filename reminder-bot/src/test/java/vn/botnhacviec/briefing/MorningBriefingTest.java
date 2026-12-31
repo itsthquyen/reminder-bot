@@ -21,6 +21,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 
@@ -41,7 +42,7 @@ class MorningBriefingTest extends FlowTestBase {
         chat = UUID.randomUUID().toString();
         clock.set(Instant.parse("2026-12-15T13:00:00Z"));
         when(daily.reply(anyLong(), any(), any())).thenReturn(Optional.empty());
-        when(daily.morning(anyLong(), any())).thenReturn("🌤 Thời tiết Hà Nội\n📰 Tin nóng hôm nay");
+        when(daily.morning(anyLong(), any(), anyBoolean())).thenReturn("🌤 Thời tiết Hà Nội\n📰 Tin nóng hôm nay");
         when(market.morning(any())).thenReturn("💰 Giá vàng\n📈 Chứng khoán");
         say("chào");
     }
@@ -82,7 +83,7 @@ class MorningBriefingTest extends FlowTestBase {
 
     @Test
     void nothingToSayMeansNoMessage() {
-        when(daily.morning(anyLong(), any())).thenReturn("");
+        when(daily.morning(anyLong(), any(), anyBoolean())).thenReturn("");
         when(market.morning(any())).thenReturn("");
         int sent = telegram.to(chat).size();
         morning();
