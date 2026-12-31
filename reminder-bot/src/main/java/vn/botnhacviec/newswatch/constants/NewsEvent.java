@@ -36,6 +36,8 @@ public enum NewsEvent {
     HACK(1, NewsTag.SECURITY, "đánh cắp|rò rỉ|tin tặc|hacker|bị hack|tấn công mạng",
             "stolen|steals?|stole|theft|hack|hacked|hackers?|breach|breached|leaks?|leaked|exfiltration|vulnerabilit(?:y|ies)", AI),
     LAWSUIT(2, NewsTag.LAW, "bị kiện|khởi kiện|kiện tụng|vụ kiện|kiện", "lawsuits?|sues?|sued|suing|antitrust|copyright", AI),
+    /** Trong tin chính trị thì ngày nào hai bên cũng tố nhau, nên chỉ dùng cho tin AI. */
+    ACCUSED(Integer.MAX_VALUE, NewsTag.LAW, "bị tố|bị cáo buộc|cáo buộc|tố cáo", "accus(?:es|ed|ing)|accusations?|alleg(?:es|ed|edly|ations?)", AI),
     BAN(2, NewsTag.LAW, "bị cấm|lệnh cấm|cấm bán|cấm xuất khẩu", "banned|bans?|export controls?|regulators?|regulations?", POLITICS, AI),
     DEAL(1, NewsTag.DEAL, "thâu tóm|mua lại|gọi vốn|ipo", "acquires?|acquired|acquiring|acquisition|merger|buys|raises|funding round|valuation|ipo", AI),
     /** Không tự nó là tin lớn, nhưng giúp nhận ra các báo đang nói cùng một chuyện. */

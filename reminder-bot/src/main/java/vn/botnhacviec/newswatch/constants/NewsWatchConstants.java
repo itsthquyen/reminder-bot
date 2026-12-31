@@ -16,9 +16,10 @@ public final class NewsWatchConstants {
     public static final int TWO_PAPERS_POINTS = 2;
     public static final int SOME_PAPERS_POINTS = 3;
     public static final int MANY_PAPERS_POINTS = 5;
-    public static final Duration SPREAD_WITHIN = Duration.ofHours(6);
 
     // Điểm tin AI
+    /** Ba báo cùng nói về một hãng lớn là đủ báo ngay: báo công nghệ ít khi cùng viết một chuyện nhỏ. */
+    public static final int SOME_PAPERS_AI_POINTS = 4;
     public static final int OFFICIAL_POINTS = 3;
     public static final int BLOG_POINTS = 1;
     public static final int RELEASE_POINTS = 3;
@@ -49,6 +50,8 @@ public final class NewsWatchConstants {
     public static final double COMMON_NAME = 0.01;
     public static final int FEW_TITLES = 3;
     public static final Duration REMEMBER_TITLES = Duration.ofHours(72);
+    /** Độ dài mã nước trong bảng tên. */
+    public static final int COUNTRY_CODE = 2;
 
     // Đọc nguồn
     public static final Duration TIMEOUT = Duration.ofSeconds(15);

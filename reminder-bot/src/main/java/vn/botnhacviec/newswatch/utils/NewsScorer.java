@@ -48,9 +48,9 @@ public final class NewsScorer {
     }
 
     /** Lúc nhiều nhất có mấy báo cùng đưa trong một khoảng ngắn. Không giảm khi thời gian trôi, để tin chờ qua đêm không mất điểm. */
-    static int papers(List<StoryArticle> articles) {
+    static int papers(NewsTopic topic, List<StoryArticle> articles) {
         return articles.stream().mapToInt(first -> (int) articles.stream()
-                .filter(a -> a.seenAt() >= first.seenAt() && a.seenAt() <= first.seenAt() + SPREAD_WITHIN.toSeconds())
+                .filter(a -> a.seenAt() >= first.seenAt() && a.seenAt() <= first.seenAt() + topic.spread().toSeconds())
                 .map(a -> a.source().shown()).distinct().count()).max().orElse(0);
     }
 
@@ -63,7 +63,7 @@ public final class NewsScorer {
 
     private static Score ai(List<StoryArticle> articles) {
         Score best = articles.stream().map(NewsScorer::article).max(Comparator.comparingInt(Score::points)).orElseThrow();
-        int papers = papers(articles), extra = spread(papers);
+        int papers = papers(NewsTopic.AI, articles), extra = Math.max(spread(papers), papers >= SOME_PAPERS ? SOME_PAPERS_AI_POINTS : 0);
         if (best.tag() == NewsTag.INCIDENT) return best;
         // Chỉ có báo Việt đưa lại, chưa thấy trang gốc hay báo chuyên ngành: chưa đủ để báo ngay
         boolean retold = papers < SOME_PAPERS && articles.stream().allMatch(a -> a.source().tier() == Tier.LOCAL);
@@ -114,7 +114,7 @@ public final class NewsScorer {
 
     private static Score politics(List<StoryArticle> articles, Predicate<NewsEvent> ongoing) {
         List<String> titles = articles.stream().map(a -> lower(a.title())).toList();
-        int papers = papers(articles), extra = spread(papers);
+        int papers = papers(NewsTopic.POLITICS, articles), extra = spread(papers);
         List<String> why = new ArrayList<>(extra > 0 ? List.of(NewsWatchMessages.WHY_SPREAD.formatted(papers)) : List.of());
         int points = POLITICS_POINTS + extra;
         if (2 * count(titles, NewsWordPatterns.CEREMONY) >= titles.size())

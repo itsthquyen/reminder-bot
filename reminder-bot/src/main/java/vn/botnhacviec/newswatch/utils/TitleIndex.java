@@ -79,7 +79,7 @@ public final class TitleIndex {
         double close = similarity(words, other.words());
         if (elsewhere(key, other.key())) close *= NewsWatchConstants.ELSEWHERE;
         if (close >= NewsWatchConstants.SAME_WORDS) return close;
-        return fresh && sameEvent(key, other.key()) ? NewsWatchConstants.SAME_WORDS + close / 2 : 0;
+        return fresh && (sameEvent(key, other.key()) || sameCompanies(key, other)) ? NewsWatchConstants.SAME_WORDS + close / 2 : 0;
     }
 
     /** Cùng cách nói nhưng khác nơi: “Đà Nẵng bổ nhiệm cán bộ” và “An Giang bổ nhiệm cán bộ”. */
@@ -94,6 +94,22 @@ public final class TitleIndex {
     private boolean sameEvent(NewsEvent event, EventKey one, EventKey two) {
         int need = needed(event), places = (int) one.places().stream().filter(two.places()::contains).count();
         return need > 0 && (places >= need || need == 1 && one.names().stream().anyMatch(name -> two.names().contains(name) && rare(name)));
+    }
+
+    /**
+     * Hai hãng ít khi đi cùng nhau mà nay có mặt trong cả hai bài thì là một chuyện, dù mỗi báo viết một kiểu, một thứ tiếng.
+     * Những cặp hay được đem ra so sánh như ChatGPT với Claude thì không nói lên điều gì.
+     */
+    private boolean sameCompanies(EventKey key, Entry other) {
+        var both = companies(key);
+        if (topic != NewsTopic.AI || both.size() != 2 || !both.equals(companies(other.key()))) return false;
+        long story = other.seen().storyId(), start = started.get(story);
+        return entries.stream().noneMatch(e -> e.seen().storyId() != story && e.seen().at() < start && e.key().places().containsAll(both));
+    }
+
+    /** Mã nước có hai chữ, dài hơn là tổ chức hoặc hãng. */
+    private static Set<String> companies(EventKey key) {
+        return key.places().stream().filter(code -> code.length() > NewsWatchConstants.COUNTRY_CODE).collect(Collectors.toSet());
     }
 
     /** Tên riêng ít gặp mới giúp nhận ra cùng một chuyện; tên lãnh đạo nước lớn thì ngày nào cũng có. */

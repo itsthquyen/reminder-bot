@@ -13,7 +13,7 @@ public final class NewsWordPatterns {
             + "|customer stor(?:y|ies)|case study|best .{0,30}deals|coupon|sponsored|build an?|building an?|getting started|mẹo|hướng dẫn|cách (?:dùng|tạo|viết|cài)"
             + "|\\d+ (?:ways|tips|things|lessons|reasons|tricks)|of our biggest|news we announced|year in review|in review|recap|look back"
             + "|khóa học|tuyển dụng|khuyến mãi|trên tay|đánh giá");
-    public static final Pattern ABOUT_AI = words("ai|a\\.i|trí tuệ nhân tạo|chatbot|openai|chatgpt|gpt|anthropic|claude|gemini|deepseek|llms?|nvidia|copilot|deepmind");
+    public static final Pattern ABOUT_AI = words("ai|a\\.i|trí tuệ nhân tạo|chatbot|openai|chatgpt|gpt|anthropic|claude|gemini|deepseek|llms?|nvidia|copilot|deepmind|grok|xai|qwen");
     /** Tên model có số: gpt-6, claude opus 5.6, grok 4.7, qwen-image-3.5. */
     public static final Pattern MODEL_NAME = Pattern.compile(
             "\\b(gpt|opus|sonnet|haiku|fable|gemini|gemma|llama|grok|qwen|kimi|deepseek|mistral|sora|veo|o)[a-z-]*[ -]?v?(\\d+(?:\\.\\d+)?)\\b");

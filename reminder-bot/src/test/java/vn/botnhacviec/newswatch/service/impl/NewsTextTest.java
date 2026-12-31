@@ -210,6 +210,29 @@ class NewsTextTest {
     }
 
     @Test
+    void anUnusualPairOfCompaniesIsOneStoryInAnyLanguage() {
+        String english = "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers", vietnamese = "Tỷ phú Elon Musk lên tiếng về việc sử dụng AI của Anthropic để huấn luyện Grok";
+        assertThat(joined(NewsTopic.AI, english, vietnamese)).isTrue();
+        assertThat(joined(NewsTopic.AI, "SpaceX bị cáo buộc bí mật dùng AI Claude để huấn luyện Grok", "SpaceX bị tố 'mượn' AI đối thủ huấn luyện Grok, tỉ phú Elon Musk phản pháo gì?")).isTrue();
+        assertThat(joined(NewsTopic.AI, "ChatGPT, Gemini và Claude bị cảnh báo vì sẵn sàng thay đổi lời khuyên y tế", "GPT-6.3 đấu cờ với Claude Fable 5.2: cái kết bất ngờ")).isFalse();
+        // Cặp này hôm trước đã đứng cạnh nhau trong một bài khác, nên không còn là dấu hiệu riêng của một chuyện
+        var index = new TitleIndex(NewsTopic.AI, List.of(new SeenTitle(0, NewsSource.VERGE, "Popular to-do app now works with ChatGPT and Claude", 0),
+                new SeenTitle(1, NewsSource.VERGE, "OpenAI and Anthropic share a stage in Paris", 7200)));
+        assertThat(index.storyOf("Chuyên gia chê cả ChatGPT lẫn Claude khi làm thơ", 10800)).isEmpty();
+        assertThat(joined(NewsTopic.POLITICS, "Nga cáo buộc Ukraine phá hoại đường ống dẫn khí", "Ukraine cáo buộc Nga bắt cóc trẻ em")).as("chính trị thì ngày nào cũng tố nhau").isFalse();
+    }
+
+    @Test
+    void threePapersOnABigCompanyAreEnoughForAi() {
+        String[] titles = {"Google thử giao diện khác cho trợ lý", "Google đổi giao diện trợ lý", "Trợ lý của Google có giao diện mới"};
+        var same = List.of(article(NewsSource.GENK, titles[0], 0), article(NewsSource.DAN_TRI_TECH, titles[1], 5 * 60), article(NewsSource.TECHCRUNCH, titles[2], 11 * 60));
+        assertThat(NewsScorer.score(NewsTopic.AI, same, event -> false).points()).isGreaterThanOrEqualTo(5);
+        assertThat(NewsScorer.score(NewsTopic.AI, same.subList(0, 2), event -> false).points()).isLessThan(5);
+        var late = List.of(same.get(0), same.get(1), article(NewsSource.TECHCRUNCH, titles[2], 18 * 60));
+        assertThat(NewsScorer.score(NewsTopic.AI, late, event -> false).points()).as("rải rác cả ngày thì không phải tin nóng").isLessThan(5);
+    }
+
+    @Test
     void summaryWithInventedNumbersIsDropped() {
         assertThat(NewsSummarizerImpl.numbersKnown("Rẻ hơn 50% và có 2 bản", "The model is 50% cheaper and ships in 2 sizes")).isTrue();
         assertThat(NewsSummarizerImpl.numbersKnown("Rẻ hơn 70%", "The model is 50% cheaper")).isFalse();
