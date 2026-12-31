@@ -286,6 +286,20 @@ Trong chat riêng, mỗi tin xác nhận lưu và mỗi kết quả tra cứu gh
 
 Danh sách `/ghichu` và `/list` hiển thị 5 mục mỗi lượt. Bấm **Xem thêm** dưới mục cuối để tiếp tục. Nếu tin cũ chưa có nút, mở lại danh sách hoặc tìm bằng `/tim`.
 
+### Bấm thay vì gõ, và những việc bot tự lo
+
+Phần này theo [kế hoạch 39](39-HUONG-CAP-NHAT-TIEP-THEO.md).
+
+| Bạn làm | Bot làm |
+|---|---|
+| Ghi cùng một khoản, cùng số tiền lần thứ ba trong 30 ngày | Đặt sẵn nút của khoản đó ở cuối khung chat, tối đa 3 nút. Bấm là ghi. Tắt bằng “tắt nút khoản quen” |
+| “khoản quen”, “khoản hay ghi”, “ghi nhanh” | Hiện các khoản quen mà hôm nay chưa ghi, bấm khoản nào ghi khoản đó |
+| “ghi như hôm qua”, “y như hôm qua” | Hiện các khoản của hôm qua để bấm ghi lại cho hôm nay. Khoản bạn vừa ghi giữ nguyên |
+| “góp ý: …”, “báo lỗi: …” | Che tên người và số dài rồi chuyển cho người làm bot. Người làm bot nhắn “xem góp ý” để đọc lại. Mỗi người 5 lời nhắn một ngày |
+| Ghi khoản đầu tiên hoặc đặt lời nhắc đầu tiên | Mời bật phần tự động, đúng một lần. Bấm **Bật hết**, **Chọn từng mục** hoặc **Không cần** |
+| Đang theo dõi tin nóng | 7:00 sáng chỉ còn một tin: việc hôm nay, thời tiết, giá vàng, rồi tin nóng. Đặt giờ khác từ 5:00 tới 8:30 thì tin nóng đi theo giờ đó |
+| Câu bot không hiểu, và chủ bot đã bật AI | Có nút **🤖 Nhờ AI đoán giúp**. Bot nói rõ gửi gì đi đâu, bạn đồng ý mới gửi. Bấm **Đúng** một lần là bot nhớ: câu cùng kiểu với tên khác, số khác cũng tự hiểu. Xem và bỏ câu đã học bằng `/dahoc`, `/quen 12` |
+
 ### Mới từ 30/12/2026
 
 | Bạn làm | Bot làm |
@@ -301,7 +315,7 @@ Danh sách `/ghichu` và `/list` hiển thị 5 mục mỗi lượt. Bấm **Xem
 | Bấm **👤 Việc của tôi** dưới tiến độ nhóm | Chỉ bạn thấy câu trả lời |
 | “bật tin hot” | Vài phút sau gửi ngay tin 24 giờ qua. Từ đó tin lớn về chính trị và AI báo ngay, tin còn lại gom lúc 7:00, 12:00 và 20:00. Muốn một chủ đề thì “bật tin chính trị” hoặc “bật tin AI”. Đủ các câu ở [tài liệu 36](36-TIN-NONG-CHINH-TRI-VA-AI.md) |
 | “bật tự động” | Mở hết: tin nóng, tổng kết tuần, tổng kết tháng, nhắc khi cả ngày chưa ghi. “tự động” để xem và bật tắt từng thứ, “tắt tự động” để tắt hết |
-| “nối điện thoại”, rồi “bật tự ghi” | Điện thoại tự chuyển tin ngân hàng tới bot, bot tự ghi vào sổ, 21:00 gửi một bảng để xem lại. Cách cài ở [tài liệu 38](38-HUONG-DAN-TU-DONG.md) |
+| “nối điện thoại”, rồi “bật tự ghi” | Điện thoại tự chuyển tin ngân hàng tới bot, bot tự ghi vào sổ, 21:00 gửi một bảng để xem lại. Android có tệp cài sẵn, iPhone cài từng bước ở trang **Nối điện thoại**. Xem [tài liệu 38](38-HUONG-DAN-TU-DONG.md) |
 | “tiền nhà 3tr ngày 5 hằng tháng tự ghi” | Tới ngày tự ghi vào sổ, tối hôm trước báo một câu. Xem lại bằng “khoản cố định” |
 | “bật tổng kết tháng”, “tổng kết tháng trước” | 8:00 mùng 1 gửi tổng kết tháng vừa qua, hoặc xem ngay |
 | “theo dõi thêm Biển Đông” | Đang bật tin hot thì tin nào nhắc tới từ này cũng báo ngay |

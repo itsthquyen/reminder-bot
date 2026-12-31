@@ -15,24 +15,26 @@
 
 ## Nối điện thoại để tự ghi chi tiêu
 
-Nhắn `nối điện thoại`, chọn Android hoặc iPhone. Bot gửi một địa chỉ riêng của bạn, có nút chép. **Địa chỉ này là bí mật và chỉ hiện một lần:** ai có nó thì gửi được giao dịch giả vào sổ của bạn. Lỡ lộ thì nhắn `đổi địa chỉ điện thoại`, địa chỉ cũ ngừng dùng được ngay.
+Nhắn `nối điện thoại`, chọn Android hoặc iPhone. Hoặc mở trang web → Cài đặt → **Nối điện thoại**: trang này đi từng bước, có nút chép, và dòng trên đầu tự chuyển sang ✅ khi tin đầu tiên tới.
+
+**Tệp cài sẵn và địa chỉ riêng là bí mật:** ai có nó thì gửi được giao dịch giả vào sổ của bạn. Lỡ lộ thì nhắn `đổi địa chỉ điện thoại`, địa chỉ cũ ngừng dùng được ngay.
 
 ### Android, dùng MacroDroid
 
-1. Cài **MacroDroid** từ CH Play, mở lên, cho phép đọc thông báo khi được hỏi.
-2. Thêm macro. Phần **Trigger** chọn `Notification` → `Notification Received` → chọn đúng ứng dụng ngân hàng → `Any text`.
-3. Phần **Action** chọn `HTTP Request`, kiểu `POST`, dán địa chỉ của bot vào ô URL.
-4. Vẫn trong `HTTP Request`, mở **Content Body**, kiểu `text/plain`, điền đúng dòng này:
+1. Cài **MacroDroid** từ CH Play, mở lên một lần, cho phép đọc thông báo khi được hỏi.
+2. Bấm vào tệp **bot-tin-ngan-hang.macro** bot gửi trong khung chat, chọn mở bằng MacroDroid. Điện thoại không hỏi thì vào MacroDroid → **Export/Import** → **Import**, rồi chọn tệp đó trong thư mục tải về.
+3. Lưu macro, rồi bấm chạy thử. Bot nhắn “Đã nối được với điện thoại của bạn” là xong.
 
-   ```
-   {not_app_name} {not_title} {notification}
-   ```
+Tệp đã điền sẵn địa chỉ của bạn và 18 ứng dụng: VCB Digibank, Techcombank, MB Bank, BIDV, VietinBank iPay, Agribank Plus, TPBank, ACB ONE, VPBank NEO, MyVIB, Sacombank Pay, HDBank, MSB, SeAMobile, SCB, Timo, CAKE, Shinhan SOL. Ngân hàng của bạn chưa có thì mở macro, bấm vào phần **Trigger** để thêm.
 
-5. Lưu lại rồi bấm chạy thử macro. Bot nhắn “Đã nối được với điện thoại của bạn” là xong.
+**Cài tay,** khi không mở được tệp:
 
-Bot nhận được tin mà không đọc ra số tiền thì thử đổi `{notification}` thành `{not_text_big}`: có ngân hàng để nội dung đầy đủ ở phần thông báo mở rộng.
+1. Thêm macro. Phần **Trigger** chọn `Notification` → `Notification Received` → chọn ứng dụng ngân hàng → `Any text`.
+2. Phần **Action** chọn `HTTP Request`, kiểu `POST`, dán địa chỉ lấy ở trang **Nối điện thoại** vào ô URL.
+3. Vẫn trong `HTTP Request`, mở **Content Body**, kiểu `text/plain`, điền đúng dòng `{not_app_name} {not_title} {notification}`. Bot nhận được tin mà không đọc ra số tiền thì đổi `{notification}` thành `{not_text_big}`.
+4. Lưu lại rồi bấm chạy thử.
 
-Tên các biến lấy từ [tài liệu của MacroDroid](https://macrodroidforum.com/wiki/index.php/Trigger:_Notification). Máy Xiaomi, Oppo, Vivo hay tắt ứng dụng chạy nền: vào cài đặt pin, cho MacroDroid chạy không giới hạn.
+Máy Xiaomi, Oppo, Vivo hay tắt ứng dụng chạy nền: vào cài đặt pin, cho MacroDroid chạy không giới hạn.
 
 ### iPhone, dùng Phím tắt
 
@@ -121,9 +123,17 @@ Ba ngày liền gửi bản gom tin, ba tuần liền gửi tổng kết tuần,
 
 ### Chép bản sao lưu ra ngoài
 
-1. Tạo mật khẩu trên máy chủ: `openssl rand -base64 48 > ~/.bot-offsite-key && chmod 600 ~/.bot-offsite-key`.
-2. **Chép mật khẩu này và `NOTES_ENCRYPTION_KEY` trong `.env` vào trình quản lý mật khẩu của bạn.** Mất một trong hai là không mở lại được bản sao.
-3. Tạo tệp `.offsite` trong thư mục bot, một trong hai dòng:
-   - `OFFSITE_TELEGRAM=co`: gửi tệp đã mã hóa vào chat của bạn với bot, không cần thêm tài khoản. Trong chat chỉ giữ bản ngày mới nhất và các bản Chủ nhật.
-   - `OFFSITE_REMOTE=ten-remote:thu-muc`: một nơi bạn đã nối bằng `rclone`.
-4. Thử ngay: `sh ops/offsite.sh`.
+1. Chạy một lệnh ở thư mục bot trên máy chủ: `sh ops/offsite.sh bat`. Lệnh này tạo mật khẩu (không hiện ra), chọn gửi vào chat của bạn với bot, chép thử một bản rồi tải về so lại.
+2. **Cất khóa:** chạy `sh ops/offsite.sh xem-khoa`, chép cả hai dòng vào trình quản lý mật khẩu, rồi chạy `sh ops/offsite.sh da-cat`. Mất một trong hai khóa là không mở lại được bản sao nào. Chưa chạy `da-cat` thì mỗi Chủ nhật máy chủ nhắc một lần.
+
+Từ đó 02:30 mỗi đêm bot gửi một tệp đã mã hóa vào chat. Lần nào máy chủ cũng tải tệp vừa gửi về và so từng byte; không khớp thì nhắn bạn. Trong chat chỉ giữ bản ngày mới nhất và các bản Chủ nhật.
+
+Muốn cất ở nơi khác thì sửa tệp `.offsite` thành `OFFSITE_REMOTE=ten-remote:thu-muc`, với một nơi bạn đã nối bằng `rclone`.
+
+### GitHub canh bot từ bên ngoài
+
+Máy chủ tắt hẳn thì bot không tự báo được. Vì vậy cứ 15 phút GitHub gọi thử bot một lần ([watch.yml](../.github/workflows/watch.yml)); gọi ba lần liền không được thì việc đó báo hỏng và GitHub gửi email cho bạn. Còn hỏng thì ba giờ mới nhắc lại một lần. Không cần thêm tài khoản nào.
+
+- **Chỉ chạy khi mã đã ở nhánh `main`.**
+- **Thử xem email có tới không:** trên GitHub vào **Actions → Canh bot → Run workflow**, điền một địa chỉ sai. Không thấy email thì xem **Settings → Notifications → Actions** của tài khoản GitHub.
+- GitHub có thể chạy trễ khi đông, và tự tắt lịch nếu kho mã 60 ngày không có gì mới. Lớp canh chính vẫn là máy chủ tự kiểm tra mỗi phút.

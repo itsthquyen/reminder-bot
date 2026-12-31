@@ -53,7 +53,7 @@ Máy chủ tự đi lấy bản mới, nên **không phải để khóa vào má
 - [x] Mỗi tuần dọn ảnh, bộ đệm Docker và jar cũ, giữ 3 bản gần nhất. Lần dọn đầu tiên sẽ hỏi bạn trước, chưa đồng ý thì không tự dọn.
 - [ ] Mỗi đêm mã hóa bản sao lưu rồi chép ra ngoài. Mã đã xong, thêm cách gửi thẳng vào chat của bạn với bot nên không cần thêm tài khoản. **Còn chờ bạn chọn nơi lưu và cất mật khẩu.**
 - [x] Tự khôi phục thử bản sao lưu. Phần này đã có sẵn và chạy mỗi ngày: bản nào không khôi phục được thì không được giữ. Mới thêm: quá 30 giờ chưa có bản mới thì nhắn bạn.
-- [ ] Nối Healthchecks.io để nhận email khi cả máy chủ tắt, lúc đó bot không tự báo được. **Còn chờ tài khoản của bạn.**
+- [x] Nhận email khi cả máy chủ tắt, lúc đó bot không tự báo được. Đổi sang cho GitHub gọi thử bot mỗi 15 phút nên không cần tài khoản Healthchecks.io, xem [kế hoạch 39](39-HUONG-CAP-NHAT-TIEP-THEO.md). Chạy từ khi mã vào nhánh `main`.
 
 **Xong khi:** ba bản liên tiếp tự lên mà không ai đụng tay; một bản cố ý làm hỏng thì bot tự giữ bản cũ và báo; tắt bot giữa chừng thì tự chạy lại trong 5 phút.
 

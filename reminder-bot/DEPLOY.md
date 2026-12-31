@@ -69,6 +69,10 @@ Kiểm thử chạy trên GitHub ([test.yml](../.github/workflows/test.yml)), kh
 
 ## Cảnh báo khi bot hỏng
 
+**GitHub canh sẵn, không phải cài gì:** [watch.yml](../.github/workflows/watch.yml) gọi thử `https://nvquyen.id.vn/actuator/health` mỗi 15 phút, ba lần liền không được thì GitHub gửi email cho người sửa lịch gần nhất. Đổi tên miền thì sửa địa chỉ trong tệp đó. Lịch chỉ chạy khi tệp đã ở nhánh `main`.
+
+**Healthchecks.io, nếu muốn biết nhanh hơn 15 phút:**
+
 1. Tạo tài khoản ở [Healthchecks.io](https://healthchecks.io) (gói miễn phí đủ dùng), tạo hai check:
    - “Bot”: period 5 phút, grace 10 phút.
    - “Sao lưu”: period 5 phút, grace 1 giờ. Bot tự báo hỏng khi quá 26 giờ chưa có bản sao lưu mới.
@@ -95,11 +99,18 @@ GitHub chỉ tạo bản phát hành khi nhánh `main` có mã mới và đạt 
 
 ## Sao lưu ra ngoài máy chủ
 
-1. Tạo mật khẩu: `openssl rand -base64 48 > ~/.bot-offsite-key && chmod 600 ~/.bot-offsite-key`. **Chép mật khẩu này và `NOTES_ENCRYPTION_KEY` vào trình quản lý mật khẩu của bạn.** Mất một trong hai thì không đọc lại được bản sao.
-2. Chọn nơi lưu trong tệp `.offsite` ở thư mục bot:
-   - `OFFSITE_TELEGRAM=co`: gửi vào chat của chủ bot, tệp tối đa 48 MB, không cần cài gì thêm. Trong chat chỉ giữ bản ngày mới nhất và các bản Chủ nhật.
-   - `OFFSITE_REMOTE=ten-remote:bot-backup`: một nơi đã nối bằng `rclone config`. Giữ 7 bản ngày và 4 bản tuần.
-3. Chạy thử `sh ops/offsite.sh`. Đã bật phần tự lo thì từ đó 02:30 mỗi đêm tự chép, hỏng thì nhắn chủ bot.
+```sh
+sh ops/offsite.sh bat        # tạo mật khẩu, gửi thử một bản vào chat của chủ bot rồi tải về so lại
+sh ops/offsite.sh xem-khoa   # hiện hai khóa để cất vào trình quản lý mật khẩu
+sh ops/offsite.sh da-cat     # cất xong, thôi nhắc
+```
+
+**Mất mật khẩu hoặc `NOTES_ENCRYPTION_KEY` thì không đọc lại được bản sao nào.** Đã bật phần tự lo thì từ đó 02:30 mỗi đêm tự chép, hỏng thì nhắn chủ bot.
+
+Nơi lưu nằm trong tệp `.offsite` ở thư mục bot:
+
+- `OFFSITE_TELEGRAM=co`: gửi vào chat của chủ bot, tệp tối đa 48 MB. Dưới 20 MB thì lần nào cũng tải về so từng byte. Trong chat chỉ giữ bản ngày mới nhất và các bản Chủ nhật.
+- `OFFSITE_REMOTE=ten-remote:bot-backup`: một nơi đã nối bằng `rclone config`. Giữ 7 bản ngày và 4 bản tuần.
 
 Bản sao được mã hóa trước khi rời máy chủ. Mở lại một bản:
 

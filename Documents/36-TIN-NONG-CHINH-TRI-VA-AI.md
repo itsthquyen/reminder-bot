@@ -9,6 +9,7 @@ Nhắn bot một lần: **`bật tin hot`**, hoặc `bật tự động` để m
 - **Vài phút sau khi bật:** bot gửi ngay một bản tin nóng 24 giờ qua, để bạn thấy là đang chạy.
 - **Tin lớn: báo ngay,** kèm vài dòng giới thiệu của báo và tên các báo cùng đưa.
 - **Tin còn lại: gom vào 7:00, 12:00 và 20:00,** mỗi chủ đề tối đa 8 tin. Bấm **📋 Xem thêm** để đọc tiếp.
+- **Bản sáng đi chung với tin buổi sáng:** việc hôm nay, thời tiết, giá vàng rồi tới tin nóng, mỗi chủ đề 5 tin. Bạn đặt giờ tin sáng từ 5:00 tới 8:30 thì tin nóng đi theo giờ đó; tắt tin sáng thì bản gom vẫn gửi riêng lúc 7:00.
 - **Ban đêm từ 22:00 tới 7:00:** bot giữ tin lại, sáng mới gửi. Bạn đã đặt giờ yên lặng riêng thì theo giờ đó.
 - **Tin lớn dần lên:** mới là một dòng trong bản gom sáng, tới trưa có thêm nhiều báo đưa thì bot vẫn báo ngay.
 
@@ -136,12 +137,22 @@ Không có hai chuyện nào bị gộp nhầm. Tin chính trị tăng lên nhi�
 - **Bot so chữ trong tiêu đề,** không hiểu nội dung. Hai báo dùng chữ quá khác nhau thì một chuyện có thể hiện thành hai dòng.
 - **Vài tin AI hai ngày này vẫn thành nhiều dòng,** như vụ Giám đốc AI của Meta xin lỗi và vụ ứng dụng Claude quét máy người dùng, vì tiêu đề không có điểm chung nào ngoài tên hãng.
 - **Tin lớn chỉ có một báo đưa** thì chờ báo thứ hai mới báo ngay. Trang chính thức của hãng AI không phải chờ.
-- **Tiêu đề báo nước ngoài giữ nguyên tiếng Anh.** Muốn có tóm tắt tiếng Việt thì bật `NEWS_SUMMARY`, cần khóa API và tốn tiền.
+- **Tiêu đề báo nước ngoài giữ nguyên tiếng Anh** cho tới khi chủ bot bật phần AI ở dưới.
 - **Chưa kiểm tra:** chạy lâu ngày trên máy chủ. Nên xem lại mức điểm sau khoảng một tuần dùng thật.
+
+## Tiêu đề tiếng Việt cho báo nước ngoài
+
+Đang tắt. Bật bằng ba dòng trong `.env` rồi tạo lại container app: `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…`, `NEWS_SUMMARY=true`.
+
+- **Tin nào được viết lại:** tin đủ điểm vào bản gom mà chưa có báo Việt nào đưa. Tin lớn viết ngay để còn báo; tin thường đợi 15 phút xem có báo Việt đưa không.
+- **Không bịa số:** con số nào không có trong bài gốc thì bỏ phần đó. Dưới tin luôn ghi rõ là do AI viết.
+- **Chi phí:** dùng Claude Haiku 5.5 (`NEWS_SUMMARY_MODEL`), tối đa 1.000 tin mỗi tháng (`NEWS_SUMMARY_MONTHLY_LIMIT`), ước tính không quá $0,4 mỗi tháng. Hết lượt hoặc AI hỏng thì tin vẫn gửi với tiêu đề gốc.
+- **Gửi gì đi:** chỉ tiêu đề và đoạn giới thiệu của bài báo, không có gì của người dùng.
 
 ## Cho người sửa mã
 
 - Gói `newswatch`. Thêm nguồn ở `NewsSource`, thêm loại sự việc ở `NewsEvent`, thêm tên nước và tổ chức ở `src/main/resources/news/entities.tsv`, mức điểm ở `NewsWatchConstants`.
+- `NewsDigestService` lo bản gom, `MorningNewsImpl` đưa bản sáng vào tin buổi sáng, `NewsSummarizer` viết tiếng Việt.
 - `TitleIndex` gộp bài cùng chuyện, `NewsScorer` chấm điểm, `NewsPicker` chọn tin cho bản gom, `LeadArticle` chọn bài đại diện.
 - Bảng `news_*` tạo ở `V47__news_watch.sql`.
 - Xem các nguồn còn đọc được không: `mvn test -Dtest=NewsWatchLiveTest -Dnews.live=2`.

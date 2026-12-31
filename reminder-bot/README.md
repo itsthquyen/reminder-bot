@@ -22,7 +22,7 @@ Bot đọc tiếng Việt bằng bộ luật và mô hình nhỏ chạy ngay tro
 | Nhóm | Làm được gì | Thử nhắn |
 |---|---|---|
 | Nhắc việc | Nhắc một lần, lặp lại, nhắc trước, nhắc dai tới khi xong, âm lịch | `mỗi sáng 7h nhắc tôi uống thuốc` |
-| Thu chi | Ghi khoản, nhiều ví, ngân sách, báo cáo, chuyến đi, đọc sao kê | `cà phê 35k` |
+| Thu chi | Ghi khoản, bấm nút ghi lại khoản quen, nhiều ví, ngân sách, báo cáo, chuyến đi, đọc sao kê | `cà phê 35k`, `ghi như hôm qua` |
 | Nợ | Ai nợ mình, mình nợ ai, trả từng phần, hoàn tác | `Nam nợ tôi 200k` |
 | Ghi chú | Lưu và tìm lại chữ, ảnh, tệp | `xe mình để tầng B2` |
 | Kế hoạch | Lịch hẹn có thời lượng, giờ trống, dự án, ca trực, dòng tiền | `/plan` |
@@ -30,7 +30,8 @@ Bot đọc tiếng Việt bằng bộ luật và mô hình nhỏ chạy ngay tro
 | Nhóm chat | Giao việc, bình chọn, quỹ, tổng kết tuần | `/giao @nam làm slide thứ 5 20h` |
 | Tự động | Tự ghi giao dịch ngân hàng, tự ghi tiền nhà hằng tháng, tổng kết tuần và tháng, bật tắt bằng một câu | `bật tự động` |
 | Tin nóng | Chính trị và AI: báo ngay tin lớn, gom tin còn lại ba lần mỗi ngày | `bật tin hot` |
-| Trang web | Lịch, thu chi, ghi chú, việc nhóm, cài đặt | `/dangnhap` |
+| Góp ý | Chuyển lời nhắn tới người làm bot, che tên và số trước khi gửi | `góp ý: nút Hoàn tác khó thấy quá` |
+| Trang web | Lịch, thu chi, ghi chú, việc nhóm, nối điện thoại, cài đặt | `/dangnhap` |
 
 Mỗi tính năng là một gói riêng và phần lớn tắt được bằng `FEATURES_DISABLED`. Xem đủ cách nói ở [hướng dẫn sử dụng](../Documents/31-HUONG-DAN-SU-DUNG-BOT.md).
 
@@ -128,7 +129,10 @@ Các gói chính:
 | `ledger` | Sổ thu chi: các gói khác muốn ghi khoản tiền thì đi qua đây |
 | `guard` | Chặn spam và khóa PIN |
 | `feature` | Khung chung để thêm một tính năng |
-| `bankfeed`, `autoledger`, `autopilot` | Nhận tin ngân hàng, tự ghi sổ, bảng bật tắt những việc bot tự làm |
+| `bankfeed`, `autoledger`, `autopilot` | Nhận tin ngân hàng, tự ghi sổ, bảng bật tắt và lời mời dùng những việc bot tự làm |
+| `usualentry` | Khoản quen: nút bấm là ghi, ghi lại như hôm qua |
+| `newswatch`, `briefing` | Theo dõi tin nóng, tin buổi sáng |
+| `aihelp`, `feedback` | Đoán câu lạ, đếm câu chưa hiểu, góp ý gửi chủ bot |
 | `reminder`, `expense`, `debt`, `wallet`, `budget`, `note`, `planner`, `team` | Các tính năng lớn |
 | `account`, `dashboard`, `config` | Đăng nhập, trang web, cấu hình |
 
@@ -183,7 +187,7 @@ Thêm nền tảng chat mới thì viết một `ChannelAdapter` và đổi tin 
 mvn test
 ```
 
-Hơn 12.800 ca, chạy vài phút và không cần cài thêm gì. Chạy riêng một lớp:
+Hơn 12.900 ca, chạy vài phút và không cần cài thêm gì. Chạy riêng một lớp:
 
 ```powershell
 mvn test "-Dtest=VietnameseTimeParserTest"
@@ -195,6 +199,7 @@ mvn test "-Dtest=VietnameseTimeParserTest"
 | `BotFlowTest`, `AssistantFlowTest` | Cả luồng từ tin nhắn tới câu trả lời |
 | `WrongWriteTest` | Những câu từng làm bot ghi sai dữ liệu |
 | `AutoLedgerFlowTest` | Từ lúc điện thoại chuyển tin ngân hàng tới bảng buổi tối |
+| `UsualEntryFlowTest` | Khoản quen, và câu “ghi như hôm qua” không làm sai sổ |
 | `CodeRulesTest` | Quy tắc cấu trúc mã |
 | `ModuleBoundaryTest` | Các gói không gọi vòng và không chạm `impl` của nhau |
 
@@ -263,12 +268,15 @@ Trước khi mở cho nhiều người dùng, xem [DEPLOY.md](DEPLOY.md): phân 
 | `APP_MESSAGES_PER_MINUTE` | `30` | Số tin mỗi người gửi được trong một phút |
 | `FEATURES_DISABLED` | trống | Tắt tính năng theo tên trong `FeatureKind` |
 | `CONTEXT_GUESS_ENABLED` | `true` | Đoán câu nói tiếp theo ngữ cảnh |
-| `AI_ENABLED`, `ANTHROPIC_API_KEY`, `AI_MODEL` | tắt | Trợ lý AI |
+| `AI_ENABLED`, `ANTHROPIC_API_KEY` | tắt | Bật AI. Riêng phần này chỉ mới cho phép đoán câu lạ, và từng người phải tự đồng ý |
+| `AI_MODEL`, `AI_MONTHLY_LIMIT` | `claude-opus-5-6`, `200` | Model đoán câu lạ và số câu tối đa mỗi tháng của cả bot |
+| `AI_NOTES` | `false` | Cho AI đọc ghi chú và ảnh khi người dùng hỏi. Gửi cả sổ ghi chú đi và tốn hơn nhiều |
 | `ZALO_ENABLED` và các biến `ZALO_...` | tắt | Zalo OA |
 | `ZALO_BOT_ENABLED`, `ZALO_BOT_TOKEN`, `ZALO_BOT_WEBHOOK_SECRET` | tắt | Zalo Bot, đường dự phòng, khác Zalo OA |
 | `AI_MONTHLY_LIMIT` | `1000` | Trần số câu khó cả bot hỏi AI mỗi tháng |
 | `NEWS_WATCH_ENABLED` | `true` | Theo dõi tin nóng chính trị và AI. Chỉ gọi các trang khi có người đã nhắn “bật tin hot” |
-| `NEWS_SUMMARY`, `NEWS_SUMMARY_MONTHLY_LIMIT` | `false`, `1000` | Tóm tắt tin nước ngoài bằng tiếng Việt, cần `AI_ENABLED` và tốn tiền API |
+| `NEWS_SUMMARY`, `NEWS_SUMMARY_MODEL`, `NEWS_SUMMARY_MONTHLY_LIMIT` | `false`, `claude-haiku-5-5`, `1000` | Tiêu đề và tóm tắt tiếng Việt cho tin chỉ có báo nước ngoài đưa, cần `AI_ENABLED` và tốn tiền API |
+| `AUTOPILOT_INVITE` | `true` | Mời mỗi người bật phần tự động một lần, sau việc đầu tiên họ làm được |
 | `HEARTBEAT_URL`, `HEARTBEAT_BACKUP_URL` | trống | Báo nhịp cho dịch vụ giám sát, xem [DEPLOY.md](DEPLOY.md) |
 | `GOLD_PRICE_KEY` | trống | Khóa lấy giá vàng |
 | `BANK_FEED_ENABLED` | `false` | Nhận giao dịch ngân hàng qua SePay |
@@ -286,5 +294,5 @@ Danh sách đầy đủ kèm chú thích nằm trong [.env.example](.env.example
 | Dùng `/plan` | [24 · Hướng dẫn /plan](../Documents/24-HUONG-DAN-PLAN.md) |
 | Hiểu quy tắc mã | [16 · Kế hoạch refactor](../Documents/16-KE-HOACH-REFACTOR.md) |
 | Train lại phần hiểu ngữ cảnh | [30 · Train ngữ cảnh](../Documents/30-TRAIN-NGU-CANH-100000-DOAN.md) |
-| Xem hướng phát triển | [26 · Kế hoạch hiện đại hóa](../Documents/26-KE-HOACH-HIEN-DAI-HOA.md) |
+| Xem hướng phát triển | [39 · Hướng cập nhật tiếp theo](../Documents/39-HUONG-CAP-NHAT-TIEP-THEO.md) |
 | Vận hành và khôi phục | [DEPLOY.md](DEPLOY.md) |
