@@ -26,6 +26,9 @@ public final class ReplyBuilder {
         return new OutgoingMessage(ReplyBuilderPatterns.HELP, MENU);
     }
 
+    /** Nút trên bàn phím menu mà chữ đi sau chính là câu người dùng sẽ gửi. */
+    public static final String SAY = "menu:say:";
+
     /** Nút menu: khóa sau "menu:" → câu lệnh chạy hộ người dùng khi bấm. */
     public static final java.util.Map<String, String> MENU_COMMANDS = java.util.Map.of(
             "list", "/list", "notes", "/ghichu", "today", ReplyBuilderMessages.TONG_CHI_HOM_NAY, "month", ReplyBuilderMessages.THU_CHI_THANG_NAY,
@@ -37,6 +40,7 @@ public final class ReplyBuilder {
 
     /** Câu lệnh chạy hộ khi bấm nút menu hoặc nút làm thử, null nếu là nút khác. */
     public static String tapped(String data) {
+        if (data.startsWith(SAY)) return data.substring(SAY.length());
         if (data.startsWith("menu:")) return MENU_COMMANDS.get(data.substring(5));
         return data.startsWith("try:") ? TRY_OUT.get(data.substring(4)) : null;
     }
@@ -60,7 +64,17 @@ public final class ReplyBuilder {
             List.of(new Button(ReplyBuilderMessages.MO_WEB, "menu:web"), new Button(ReplyBuilderMessages.HUONG_DAN, "menu:help")));
 
     public static OutgoingMessage menu() {
-        return new OutgoingMessage(ReplyBuilderMessages.BAM_DE_CHON_NHANH, MENU);
+        return menu(ReplyBuilderMessages.BAM_DE_CHON_NHANH);
+    }
+
+    /** Gửi lại bàn phím menu kèm một câu khác. */
+    public static OutgoingMessage menu(String text) {
+        return new OutgoingMessage(text, MENU);
+    }
+
+    /** Tin này mang theo bàn phím menu, không phải nút của riêng nó. */
+    public static boolean carriesMenu(OutgoingMessage message) {
+        return !message.buttons().isEmpty() && message.buttons().equals(MENU);
     }
 
     /** Câu lệnh ứng với chữ trên nút menu (bàn phím ghim gửi lại đúng chữ đó), hoặc null. */

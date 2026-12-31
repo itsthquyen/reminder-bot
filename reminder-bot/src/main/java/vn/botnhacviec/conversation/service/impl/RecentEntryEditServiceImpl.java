@@ -43,6 +43,8 @@ public class RecentEntryEditServiceImpl implements RecentEntryEditService {
 
     @Override
     public Decision<PhraseStep> anotherDay(MoneyFollowUp turn) {
+        // “Ghi như hôm qua” là ghi thêm khoản mới giống hôm qua, không phải dời khoản này về hôm qua
+        if (MoneyFollowUpResolverPatterns.SAME_AS_A_DAY.matcher(turn.rf).matches()) return Decision.next();
         var past = MoneyFollowUpResolverPatterns.HOM_QUA_HQUA_WA.matcher(turn.g);
         if (turn.live && !(turn.talking && MoneyFollowUpResolverPatterns.CON_THE_VAY_VA.matcher(turn.rf).matches())
                 && !MoneyFollowUpResolverPatterns.CON_THE_VAY_THI.matcher(turn.rf).matches() && past.find() && !past.find(past.end())) {

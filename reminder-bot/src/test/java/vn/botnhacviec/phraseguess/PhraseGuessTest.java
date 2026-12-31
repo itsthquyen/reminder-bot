@@ -40,7 +40,7 @@ class PhraseGuessTest {
     /** Mô hình train bằng Node, chạy bằng Java: cắt chữ lệch một chút là đoán sai mà không báo lỗi. */
     /** Các tính năng chỉ nghe câu rõ, chưa có bộ câu để học. */
     private static final Set<FeatureKind> WITHOUT_GUESSER = EnumSet.of(FeatureKind.TEAM_TASK, FeatureKind.NEWS_WATCH, FeatureKind.AUTO_LEDGER,
-            FeatureKind.FIXED_COST, FeatureKind.AUTOPILOT);
+            FeatureKind.FIXED_COST, FeatureKind.AUTOPILOT, FeatureKind.USUAL_ENTRY);
 
     @Test
     void javaCutsAndScoresExactlyLikeTheTrainer() throws IOException {

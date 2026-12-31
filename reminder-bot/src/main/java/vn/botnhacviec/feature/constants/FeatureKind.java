@@ -13,6 +13,7 @@ public enum FeatureKind {
     /** Bảng các khoản bot tự ghi, và khoản trả đều hằng tháng. */
     AUTO_LEDGER("auto-ledger"),
     FIXED_COST("fixed-cost"),
+    USUAL_ENTRY("usual-entry"),
     RENT("rent"),
     VEHICLE("vehicle"),
     POMODORO("pomodoro"),

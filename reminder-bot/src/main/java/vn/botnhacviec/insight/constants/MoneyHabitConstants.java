@@ -11,15 +11,8 @@ public final class MoneyHabitConstants {
     public static final int WINDOW_MINUTES = 90;
     /** Bấy nhiêu lần nhắc liền nhau mà không ghi gì thì tự dừng. */
     public static final int MAX_IGNORED = 3;
-    /** Đã ghi sổ đủ bấy nhiêu ngày mới mời bật. */
-    public static final int DAYS_BEFORE_INVITE = 7;
-    public static final int INVITE_LOOK_BACK_DAYS = 30;
 
     // Phần sau f:money-report: của nút
-    public static final String BOTH = "habit-both";
-    public static final String EVENING = "habit-evening";
-    public static final String WEEKLY = "habit-weekly";
-    public static final String DECLINE = "habit-no";
     public static final String NOTHING_TODAY = "habit-none";
     public static final String STOP = "habit-stop";
     public static final String COMPARE_MONTH = "month";

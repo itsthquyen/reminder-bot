@@ -16,8 +16,6 @@ public interface MoneyHabitRepository {
 
     void save(long userId, boolean on, LocalTime at);
 
-    void saveInvited(long userId, LocalTime at, LocalDate day);
-
     /** Giành quyền xét ngày này. False nếu tiến trình khác đã làm. */
     boolean claim(long userId, LocalDate day);
 

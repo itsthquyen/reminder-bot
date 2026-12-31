@@ -38,6 +38,7 @@ public final class ReplyBuilderPatterns {
             /pin – bảo vệ tài khoản · /khoa – khóa ngay · /privacy – quyền riêng tư
             /id – xem mã tài khoản của bạn trên kênh này
             /chitieu – “ăn sáng 35k”, “mẹ cho 500k”, “thu chi tháng này” hoặc “bắt đầu chuyến Đà Lạt”
+            “khoản quen” hoặc “ghi như hôm qua” – bấm nút để ghi lại, khỏi gõ
             /sotay – bộ nhớ, sinh nhật, dự án, hóa đơn, tiết kiệm và thói quen
             /hieusai – các lý do bot hỏi lại trong 7 ngày qua
             /hoc – dạy cách nói riêng, ví dụ “học: đi gym = nhắc tôi mỗi tối 7h tập gym”

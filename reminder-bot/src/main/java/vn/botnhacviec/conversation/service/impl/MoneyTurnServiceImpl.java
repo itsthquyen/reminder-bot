@@ -14,6 +14,7 @@ import vn.botnhacviec.expense.service.TransactionInterpreterService;
 import vn.botnhacviec.feature.service.EntrySavedListener;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class MoneyTurnServiceImpl implements MoneyTurnService {
@@ -63,7 +64,7 @@ public class MoneyTurnServiceImpl implements MoneyTurnService {
         if (t.reply().send(choicePromptService.choices(t.uid(), t.account(), text, expense.get()))) {
             spending.delivered(t.account(), t.msg().messageId());
             if (expense.get().buttons().stream().flatMap(List::stream).anyMatch(b -> b.data().startsWith(ConversationWords.ENTRY_BUTTON)))
-                savedListeners.forEach(l -> l.afterSaved(t.user()).ifPresent(t.reply()::send));
+                savedListeners.stream().map(l -> l.afterSaved(t.ctx())).flatMap(Optional::stream).findFirst().ifPresent(t.reply()::send);
         }
         return true;
     }

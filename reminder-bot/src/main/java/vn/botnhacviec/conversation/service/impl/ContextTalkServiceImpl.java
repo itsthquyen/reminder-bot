@@ -171,6 +171,8 @@ public class ContextTalkServiceImpl implements ContextTalkService {
     /** Đang nói về khoản vừa ghi. */
     private Decision<Optional<String>> recentEntry(DirectTalk turn) {
         if (!RecentKind.EXPENSE.equals(turn.last)) return Decision.of(Optional.empty());
+        if (LIKE_YESTERDAY.matcher(turn.said).matches()) return Decision.of(Optional.of(REPEAT_YESTERDAY));
+        if (AS_ALWAYS.matcher(turn.said).matches()) return Decision.of(Optional.of(REPEAT_USUAL));
         if (turn.recalled.matches()) return Decision.of(Optional.of(AMOUNT_IS.formatted(turn.recalled.group(1))));
         var added = ADDED_ON.matcher(turn.said);
         if (added.matches()) return Decision.of(Optional.of(ADD_IS.formatted(added.group(1) == null ? added.group(2) : added.group(1))));

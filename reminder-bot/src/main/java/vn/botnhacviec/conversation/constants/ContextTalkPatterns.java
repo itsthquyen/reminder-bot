@@ -28,6 +28,12 @@ public final class ContextTalkPatterns {
     public static final Pattern EVERY_DAY = Pattern.compile(LEAD + "(?:ngay|hom|bua) nao cung (?:nhac|vay|the|keu)" + END);
     public static final String DAILY = "lặp lại mỗi ngày";
 
+    /** “Y như hôm qua nhé”, “lặp lại hôm qua”, “như mọi hôm”: ghi thêm khoản mới, không sửa khoản vừa ghi. */
+    private static final String SAME = "(?:(?:thi|cu|van|lai|hom nay|chac) )*(?:y nhu|y het|y chang|giong|giong nhu|giong het|giong y|nhu|het nhu|lap lai)(?: (?:cua|luc|ngay))? ";
+    public static final Pattern LIKE_YESTERDAY = Pattern.compile(SAME + "hom qua" + END);
+    public static final Pattern AS_ALWAYS = Pattern.compile(SAME + "moi (?:hom|khi|ngay|bua|lan)" + END);
+    public static final String REPEAT_YESTERDAY = "ghi như hôm qua";
+    public static final String REPEAT_USUAL = "ghi như mọi khi";
     /** “Không trả gì, xóa giúp”. */
     public static final Pattern NOT_PAID = Pattern.compile(ContextTalkConstants.TALK_BEFORE + "(?:khong|chua|ko|hong)(?: co)? (?:tra|mua|xai|tieu)\\b[^,]*, ?(?:xoa|bo|huy)" + END);
     public static final String DROP_ENTRY = "xóa khoản vừa rồi";

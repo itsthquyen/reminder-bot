@@ -188,17 +188,4 @@ class EntryQuickActionTest extends FlowTestBase {
         habits.sendEvening();
         return tg.to(chat).size() - before;
     }
-
-    @Test
-    void invitesOnceAfterAWeekOfLogging() {
-        for (int day = 0; day < 9; day++) {
-            clock.set(NOON.plus(Duration.ofDays(day)));
-            say("cà phê " + (20 + day) + "k", day + 1);
-        }
-        List<OutgoingMessage> invites = tg.to(chat).stream().filter(m -> m.text().contains("Mình chỉ hỏi một lần")).toList();
-        assertThat(invites).hasSize(1);
-        press(invites.getFirst().buttons().getFirst().getFirst().data());
-        assertThat(db.queryForObject("select evening_on from money_habit where user_id=?", Boolean.class, user())).isTrue();
-        assertThat(db.queryForObject("select weekly_day from budget_alert_setting where user_id=?", Integer.class, user())).isEqualTo(7);
-    }
 }

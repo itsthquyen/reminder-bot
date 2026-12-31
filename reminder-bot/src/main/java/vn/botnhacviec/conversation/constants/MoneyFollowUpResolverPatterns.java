@@ -60,6 +60,9 @@ public final class MoneyFollowUpResolverPatterns {
     public static final Pattern AROUND_NUMBER = Pattern.compile("^(.*?)\\b(\\d{1,3})\\b(.*)$");
     public static final Pattern HOM_QUA_HQUA_WA = 
             Pattern.compile("(hom qua|hqua|hom wa|h\\.qua|toi qua|hom kia|bua qua|(?:ngay )?\\d{1,2}/\\d{1,2}|ngay \\d{1,2})");
+    /** So với một ngày khác, không phải nói khoản này là của ngày đó. */
+    public static final Pattern SAME_AS_A_DAY = Pattern.compile("(?!.*\\bhinh nhu\\b)(?:.* )?(?:nhu|giong|y nhu|y het|y chang|lap lai|chep lai|copy lai)"
+            + "(?: (?:nhu|het|y|cua|luc|ngay|khoan|cac khoan|may khoan))* (?:hom qua|hqua|hom wa|hom kia|bua qua).*");
     public static final Pattern CON_THE_VAY_VA = Pattern.compile("(?:con|the|vay|va)\\b.*");
     public static final Pattern CON_THE_VAY_THI = Pattern.compile("(?:con|the|vay) .*|.*\\b(?:thi sao|sao)$");
     public static final Pattern CA_HAI_2_BA = Pattern.compile(".*\\b(?:ca hai|ca 2|ca ba|ca \\d|tat ca|het)\\b.*");
