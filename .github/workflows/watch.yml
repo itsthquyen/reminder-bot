@@ -1,0 +1,32 @@
+# Canh bot từ ngoài máy chủ. Máy chủ tắt hẳn thì bot không tự báo được, nên GitHub gọi thử và gửi email khi không ai trả lời.
+# Lịch chỉ chạy trên nhánh main. Email tới người sửa dòng cron gần nhất, theo mục Actions trong cài đặt thông báo GitHub của họ.
+# Đây là lớp canh thứ hai: GitHub có thể chạy trễ khi đông, và tự tắt lịch nếu kho mã 60 ngày không có gì mới.
+name: Canh bot
+on:
+  schedule:
+    # Tránh đầu giờ, lúc GitHub hay chạy trễ
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      address:
+        description: Địa chỉ gọi thử. Điền một địa chỉ sai để xem email có tới không
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: canh-bot
+jobs:
+  watch:
+    name: Bot có trả lời không
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github }
+      - run: bash .github/watch-bot.sh
+        env:
+          ADDRESS: ${{ inputs.address || 'https://nvquyen.id.vn/actuator/health' }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
