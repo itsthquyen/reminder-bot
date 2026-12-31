@@ -79,13 +79,15 @@ public final class BankFeedView {
         return new OutgoingMessage(intro + (sepay ? BankFeedMessages.CHOOSE_SEPAY : ""), rows);
     }
 
-    /** Hướng dẫn cài trên điện thoại, kèm nút chép địa chỉ. */
-    public static OutgoingMessage phoneGuide(boolean android, String url, boolean auto) {
-        String guide = (android ? BankFeedMessages.ANDROID : BankFeedMessages.IPHONE).formatted(url);
+    /** Hướng dẫn cài trên điện thoại. file là đã gửi được tệp cài sẵn, khi đó không cần chép địa chỉ. */
+    public static OutgoingMessage phoneGuide(boolean android, boolean file, String url, boolean auto) {
+        String guide = file ? BankFeedMessages.ANDROID_FILE + BankFeedMessages.FILE_SECRET
+                : (android ? BankFeedMessages.ANDROID : BankFeedMessages.IPHONE).formatted(url) + BankFeedMessages.PHONE_SECRET;
         List<List<Button>> rows = new ArrayList<>();
-        rows.add(List.of(new Button(BankFeedMessages.COPY_BUTTON, Button.COPY + url)));
+        if (!file) rows.add(List.of(new Button(BankFeedMessages.COPY_BUTTON, Button.COPY + url)));
+        rows.add(List.of(new Button(BankFeedMessages.STEPS_BUTTON, Button.WEB + BankFeedConstants.SETUP_PAGE)));
         if (!auto) rows.add(List.of(button(BankFeedMessages.AUTO_ON_BUTTON, BankFeedConstants.AUTO_KEEP_GUIDE)));
-        return new OutgoingMessage(guide + BankFeedMessages.PHONE_SECRET, rows);
+        return new OutgoingMessage(guide, rows);
     }
 
     public static OutgoingMessage works(boolean auto) {

@@ -28,6 +28,9 @@ public interface BankFeedService {
 
     void change(BankFeedConnection connection, Consumer<BankFeedConnection> change);
 
+    /** Địa chỉ đầy đủ mà điện thoại gửi tin tới. */
+    String phoneAddress(String token);
+
     /** Nối nào ứng với địa chỉ nhận tin này. */
     Optional<BankFeedConnection> byToken(String token);
 

@@ -99,4 +99,20 @@ class PhoneNoticeTest {
     void foreignMoneyIsNotReadAsVietnamese() {
         for (String shown : new String[]{"$12.50", "12.50 US$", "€9", "0"}) assertThat(PhoneFeedConstants.VND.matcher(shown).matches()).as(shown).isFalse();
     }
+
+    /** Tin do tệp macro cài sẵn gửi: ngân hàng để số tiền ở phần mở rộng, ở phần ngắn, hoặc cả hai nơi. */
+    @Test
+    void theReadyMadeMacroSendsBothTheShortAndTheExpandedText() {
+        String full = "TK 0123456789 -52,000 VND lúc 30-12-2026 12:31. Số dư 1,948,000 VND. Ref GRAB";
+        assertThat(text("bnv1\nVCB Digibank\nThông báo VCB\nBạn có thông báo mới\n[[[\n" + full, "text/plain")).isEqualTo("VCB Digibank\nThông báo VCB\n" + full);
+        assertThat(text("bnv1\nVCB Digibank\nThông báo VCB\n" + full + "\n[[[\n", "text/plain")).isEqualTo("VCB Digibank\nThông báo VCB\n" + full);
+        assertThat(text("bnv1\nVCB Digibank\nThông báo VCB\n" + full + "\n[[[\n" + full, "text/plain")).as("hai bản giống nhau thì chỉ lấy một").containsOnlyOnce("GRAB");
+        assertThat(BankAlertParser.readNotice(text("bnv1\nVCB Digibank\nThông báo VCB\nBạn có thông báo mới\n[[[\n" + full, "text/plain"), TODAY).orElseThrow().amount()).isEqualTo(52_000);
+    }
+
+    @Test
+    void aTrialRunWithNothingToFillInIsJustEmpty() {
+        assertThat(text("bnv1\n{not_app_name}\n{not_title}\n{notification}\n[[[\n{not_text_big}", "text/plain")).isEmpty();
+        assertThat(text("bnv1\n\n\n\n[[[\n", "text/plain")).isEmpty();
+    }
 }

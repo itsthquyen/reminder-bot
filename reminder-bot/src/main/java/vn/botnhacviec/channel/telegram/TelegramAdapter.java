@@ -127,6 +127,16 @@ public class TelegramAdapter implements ChannelAdapter {
     }
 
     @Override
+    public boolean sendFile(String chatId, String name, byte[] data, String caption) {
+        try {
+            api.uploadDocument(chatId, name, data, caption);
+            return true;
+        } catch (TelegramApiException e) {
+            throw translate(e);
+        }
+    }
+
+    @Override
     public boolean reachable() {
         try {
             return api.getMe() != null;

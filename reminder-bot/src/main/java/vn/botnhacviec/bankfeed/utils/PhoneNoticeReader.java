@@ -21,6 +21,7 @@ public final class PhoneNoticeReader {
 
     public static PhoneNotice read(byte[] body, String contentType, ObjectMapper json) {
         String raw = new String(body, StandardCharsets.UTF_8).strip();
+        if (raw.startsWith(MACRO_MARK)) return text(fromMacro(raw.substring(MACRO_MARK.length())));
         String type = contentType == null ? "" : contentType.toLowerCase(Locale.ROOT);
         if (type.contains(FORM)) return text(form(raw));
         if (!raw.startsWith("{") && !raw.startsWith("[")) return text(raw);
@@ -34,6 +35,20 @@ public final class PhoneNoticeReader {
             // Thông báo có dấu ngoặc kép hoặc xuống dòng làm hỏng JSON do ứng dụng ghép tay: đọc như chữ thuần
             return text(raw);
         }
+    }
+
+    /** Có ngân hàng để số tiền ở phần mở rộng của thông báo, có nơi thì không có phần đó: lấy bản đủ hơn, không ghép cả hai. */
+    private static String fromMacro(String raw) {
+        String filled = UNFILLED.matcher(raw).replaceAll("");
+        int cut = filled.indexOf(EXPANDED_MARK);
+        String head = (cut < 0 ? filled : filled.substring(0, cut)).strip();
+        String expanded = cut < 0 ? "" : filled.substring(cut + EXPANDED_MARK.length()).strip();
+        if (expanded.isEmpty()) return head;
+        // Hai dòng đầu là tên ứng dụng và tiêu đề, còn lại là phần chữ ngắn
+        var lines = head.lines().toList();
+        String names = String.join("\n", lines.subList(0, Math.min(2, lines.size())));
+        String brief = String.join("\n", lines.subList(Math.min(2, lines.size()), lines.size()));
+        return expanded.length() > brief.length() ? names + "\n" + expanded : head;
     }
 
     private static PhoneNotice text(String text) {

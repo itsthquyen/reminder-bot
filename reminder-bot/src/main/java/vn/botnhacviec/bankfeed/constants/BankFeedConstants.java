@@ -36,6 +36,8 @@ public final class BankFeedConstants {
     public static final String IPHONE = "iphone";
     public static final String SEPAY = "sepay";
     public static final String NEW_ADDRESS = "new-address";
+    /** Trang web cài từng bước, có dòng báo tin đã tới chưa. */
+    public static final String SETUP_PAGE = "/phone";
     public static final String AUTO_ON = "auto-on";
     public static final String AUTO_OFF = "auto-off";
     /** Như bật tự ghi, nhưng trả lời bằng tin mới để hướng dẫn cài và địa chỉ bí mật vẫn còn trên màn hình. */

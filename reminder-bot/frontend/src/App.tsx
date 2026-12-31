@@ -13,6 +13,7 @@ import GroupDetail from './pages/GroupDetail'
 import Settings from './pages/Settings'
 import Finance from './pages/Finance'
 import Organizer from './pages/Organizer'
+import Phone from './pages/Phone'
 import { Admin, Unlock, type Access } from './pages/Account'
 
 const NAV = [
@@ -133,6 +134,7 @@ export default function App() {
       case '/ask': page = <Ask me={me} />; break
       case '/groups': page = <Groups />; break
       case '/settings': page = <Settings onLogout={logout} />; break
+      case '/phone': page = <Phone />; break
       case '/admin': page = <Admin self={me.id} />; break
       default: page = <Overview />
     }

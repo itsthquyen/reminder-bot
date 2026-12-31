@@ -156,6 +156,16 @@ public class TelegramApiClient {
         upload("/sendPhoto", form);
     }
 
+    /** Gửi một tệp từ bộ nhớ, giữ nguyên tên để điện thoại biết mở bằng ứng dụng nào. */
+    public void uploadDocument(String chatId, String name, byte[] data, String caption) {
+        var form = new LinkedMultiValueMap<String, Object>();
+        form.add("chat_id", chatId);
+        if (caption != null) form.add("caption", caption);
+        form.add("disable_content_type_detection", "true");
+        form.add("document", file(data, name));
+        upload("/sendDocument", form);
+    }
+
     /** Gửi tin thoại, dữ liệu là OGG mã hóa Opus. */
     public void uploadVoice(String chatId, byte[] ogg) {
         var form = new LinkedMultiValueMap<String, Object>();

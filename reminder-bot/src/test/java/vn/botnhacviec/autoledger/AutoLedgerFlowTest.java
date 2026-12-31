@@ -79,7 +79,9 @@ class AutoLedgerFlowTest extends FlowTestBase {
     private void connectPhone(boolean auto) {
         if (auto) say("bật tự ghi");
         say("nối điện thoại");
-        var url = URL.matcher(tap("Android"));
+        tap("Android");
+        // Địa chỉ nằm trong tệp macro bot gửi, không hiện trong khung chat
+        var url = URL.matcher(new String(telegram.filesTo(chat).getLast().data(), StandardCharsets.UTF_8));
         assertThat(url.find()).isTrue();
         token = url.group(1);
         assertThat(post("thử")).isEqualTo(200);
@@ -148,7 +150,7 @@ class AutoLedgerFlowTest extends FlowTestBase {
     @Test
     void turningAutoOnFromTheGuideKeepsTheAddressOnScreen() {
         say("nối điện thoại");
-        tap("Android");
+        tap("iPhone");
         var guide = last();
         assertThat(guide.buttons().getFirst().getFirst().data()).startsWith(OutgoingMessage.Button.COPY + "https://bot.example.com/webhook/dien-thoai/");
         int before = sent();

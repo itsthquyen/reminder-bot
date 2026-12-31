@@ -60,6 +60,11 @@ public interface ChannelAdapter {
     default void sendVoice(String chatId, byte[] ogg) {
     }
 
+    /** Gửi một tệp để người dùng mở bằng ứng dụng khác. False nếu nền tảng không gửi được tệp. */
+    default boolean sendFile(String chatId, String name, byte[] data, String caption) {
+        return false;
+    }
+
     /** Tải ảnh người dùng gửi (theo mã ảnh của nền tảng). Empty nếu nền tảng không hỗ trợ / lỗi. */
     default Optional<byte[]> downloadPhoto(String photoRef) {
         return Optional.empty();

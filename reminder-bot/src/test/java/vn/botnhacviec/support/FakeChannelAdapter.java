@@ -23,6 +23,23 @@ public class FakeChannelAdapter implements ChannelAdapter {
     public record Photo(String chatId, String ref, byte[] backup, String caption) {
     }
 
+    public record SentFile(String chatId, String name, byte[] data, String caption) {
+    }
+
+    public final List<SentFile> files = new CopyOnWriteArrayList<>();
+    /** false là nền tảng không gửi được tệp. */
+    public volatile boolean takesFiles = true;
+
+    @Override
+    public boolean sendFile(String chatId, String name, byte[] data, String caption) {
+        if (takesFiles) files.add(new SentFile(chatId, name, data, caption));
+        return takesFiles;
+    }
+
+    public List<SentFile> filesTo(String chatId) {
+        return files.stream().filter(f -> f.chatId().equals(chatId)).toList();
+    }
+
     public final List<Photo> photos = new CopyOnWriteArrayList<>();
     /** Ảnh "trên nền tảng" theo mã ảnh. */
     public final Map<String, byte[]> photoStore = new ConcurrentHashMap<>();

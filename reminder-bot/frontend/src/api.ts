@@ -112,6 +112,9 @@ export interface Overview {
   pendingCount: number; noteCount: number; groupCount: number
 }
 
+/** Việc cài điện thoại chuyển tin ngân hàng. lastAt và now tính bằng giây. */
+export interface PhoneSetup { available: boolean; made: boolean; lastAt: number | null; unread: boolean; auto: boolean; now: number }
+
 export interface Account { channel: string; username: string | null; dmOpen: boolean; primary: boolean }
 export interface Settings {
   name: string | null; timezone: string; digestTime: string | null; quietFrom: string | null; quietTo: string | null

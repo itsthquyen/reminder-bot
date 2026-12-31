@@ -50,6 +50,20 @@ public class UserNotificationServiceImpl implements UserNotificationService {
         return account.isPresent();
     }
 
+    @Override
+    public boolean sendFile(long userId, String name, byte[] data, String caption) {
+        if (guard.suspended(userId)) return false;
+        for (var account : accounts.findByUserIdOrderByPrimaryDescIdAsc(userId)) {
+            var adapter = channels.get(account.getChannel()).filter(a -> a.canSendNow(account, time.now()) && !guard.chatLocked(account.getId()));
+            try {
+                if (adapter.isPresent() && adapter.get().sendFile(account.getExternalChatId(), name, data, caption)) return true;
+            } catch (RuntimeException e) {
+                log.warn("Gửi tệp qua {} lỗi: {}", account.getChannel(), e.getMessage());
+            }
+        }
+        return false;
+    }
+
     /** Tài khoản đã nhận được tin, rỗng nếu không gửi được qua kênh nào. */
     private Optional<Long> deliver(long userId, OutgoingMessage message) {
         if (guard.suspended(userId)) return Optional.empty();

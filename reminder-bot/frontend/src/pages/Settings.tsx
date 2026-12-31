@@ -37,6 +37,11 @@ export default function Settings({ onLogout }: { onLogout: () => void }) {
       <Security/>
       <PushCard/>
       <section className="card" style={{marginBottom:16}}>
+        <h2>📱 Tự ghi từ tin ngân hàng</h2>
+        <p className="hint">Cài một lần trên điện thoại, từ đó tiêu tiền là bot tự biết.</p>
+        <a className="btn" href="#/phone">Nối điện thoại</a>
+      </section>
+      <section className="card" style={{marginBottom:16}}>
         <h2>Ngữ cảnh hội thoại</h2>
         <p className="hint">Xác nhận có hiệu lực 5 phút. Bot nhớ thu chi và việc nhóm 15 phút, ghi chú và lịch vừa xem tối đa 30 phút.</p>
         <button className="btn" disabled={busy} onClick={()=>{

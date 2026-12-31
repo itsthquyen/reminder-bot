@@ -102,8 +102,12 @@ public class BankFeedServiceImpl implements BankFeedService {
         String token = secret();
         String key = secret();
         connections.save(new BankFeedConnection(userId, bank, channel, hash(token), key, time.now().getEpochSecond()));
-        String path = channel == FeedChannel.PHONE ? BankFeedConstants.PHONE_PATH : BankFeedConstants.PATH;
-        return new NewConnection(baseUrl + path.replace(TOKEN, token), key);
+        return new NewConnection(channel == FeedChannel.PHONE ? phoneAddress(token) : baseUrl + BankFeedConstants.PATH.replace(TOKEN, token), key);
+    }
+
+    @Override
+    public String phoneAddress(String token) {
+        return baseUrl + BankFeedConstants.PHONE_PATH.replace(TOKEN, token);
     }
 
     private void stop(BankFeedConnection connection) {

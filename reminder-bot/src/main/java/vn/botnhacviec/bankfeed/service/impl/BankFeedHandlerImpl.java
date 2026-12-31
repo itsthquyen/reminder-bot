@@ -11,6 +11,7 @@ import vn.botnhacviec.bankfeed.constants.FeedEventState;
 import vn.botnhacviec.bankfeed.domain.BankFeedConnection;
 import vn.botnhacviec.bankfeed.service.BankEventDialogue;
 import vn.botnhacviec.bankfeed.service.BankFeedService;
+import vn.botnhacviec.bankfeed.service.PhoneSetupService;
 import vn.botnhacviec.bankfeed.service.PastedAlertDialogue;
 import vn.botnhacviec.bankfeed.utils.BankFeedView;
 import vn.botnhacviec.common.utils.VnFormat;
@@ -41,14 +42,16 @@ import static vn.botnhacviec.language.utils.SpendingText.money;
 public class BankFeedHandlerImpl implements FeatureHandler {
 
     private final BankFeedService feed;
+    private final PhoneSetupService phones;
     private final BankEventDialogue eventTalk;
     private final PastedAlertDialogue pasted;
     private final AutoLedgerService ledger;
     private final FeatureContextService contexts;
 
-    public BankFeedHandlerImpl(BankFeedService feed, BankEventDialogue eventTalk, PastedAlertDialogue pasted, AutoLedgerService ledger,
-            FeatureContextService contexts) {
+    public BankFeedHandlerImpl(BankFeedService feed, PhoneSetupService phones, BankEventDialogue eventTalk, PastedAlertDialogue pasted,
+            AutoLedgerService ledger, FeatureContextService contexts) {
         this.feed = feed;
+        this.phones = phones;
         this.eventTalk = eventTalk;
         this.pasted = pasted;
         this.ledger = ledger;
@@ -125,8 +128,9 @@ public class BankFeedHandlerImpl implements FeatureHandler {
             return result.say(BankFeedMessages.CONNECT.formatted(bank, made.url(), made.secret()));
         }
         if (!feed.phoneEnabled()) return result.say(BankFeedMessages.DISABLED);
-        var made = feed.connect(userId, BankFeedMessages.PHONE, FeedChannel.PHONE);
-        return result.say(BankFeedView.phoneGuide(way.equals(BankFeedConstants.ANDROID), made.url(), ledger.bankOn(userId)));
+        String address = phones.newAddress(userId);
+        boolean android = way.equals(BankFeedConstants.ANDROID);
+        return result.say(BankFeedView.phoneGuide(android, android && phones.sendMacro(userId, address), address, ledger.bankOn(userId)));
     }
 
     /** Địa chỉ cũ bị lộ, hoặc đổi điện thoại. */

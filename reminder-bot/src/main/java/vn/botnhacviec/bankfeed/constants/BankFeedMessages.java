@@ -53,6 +53,19 @@ public final class BankFeedMessages {
     public static final String AUTO_OFF_BUTTON = "Vẫn hỏi từng khoản";
     public static final String NEW_ADDRESS_BUTTON = "🔑 Tạo địa chỉ mới";
     public static final String PHONE = "Điện thoại";
+    /** Khi đã gửi được tệp cài sẵn vào khung chat. */
+    public static final String ANDROID_FILE = "🤖 Nối điện thoại Android\n\n"
+            + "1. Cài ứng dụng MacroDroid từ CH Play, mở lên một lần và cho phép đọc thông báo khi được hỏi.\n"
+            + "2. Bấm vào tệp bot-tin-ngan-hang.macro mình vừa gửi, chọn mở bằng MacroDroid. Điện thoại không hỏi thì mở MacroDroid → Export/Import → Import, "
+            + "rồi chọn tệp đó trong thư mục tải về.\n"
+            + "3. Lưu macro, rồi bấm chạy thử.\n\n"
+            + "Tệp có sẵn địa chỉ riêng của bạn và 18 ngân hàng phổ biến. Ngân hàng của bạn chưa có thì mở macro, bấm vào phần Trigger để thêm. "
+            + "Không mở được tệp thì bấm “Cài từng bước”.";
+    public static final String MACRO_CAPTION = "📎 Mở tệp này bằng MacroDroid. Trong tệp có địa chỉ riêng của bạn, đừng chuyển cho người khác.";
+    public static final String MACRO_NOT_SENT = "Chưa gửi được tệp vào khung chat Telegram. Bạn cài theo từng bước ở trang này, hoặc tạo lại địa chỉ rồi thử lại.";
+    public static final String STEPS_BUTTON = "📱 Cài từng bước";
+    public static final String FILE_SECRET = "\n\n🔑 Tệp này là bí mật: ai có nó thì gửi được giao dịch giả vào sổ của bạn. "
+            + "Lỡ lộ thì nhắn “đổi địa chỉ điện thoại”.\nCài xong, tin đầu tiên tới là mình báo ngay.";
     public static final String ANDROID = "🤖 Nối điện thoại Android\n\n"
             + "1. Cài ứng dụng MacroDroid từ CH Play rồi mở lên, cho phép đọc thông báo khi được hỏi.\n"
             + "2. Thêm macro. Phần Trigger (kích hoạt) chọn Notification → Notification Received → chọn đúng ứng dụng ngân hàng → Any text.\n"
